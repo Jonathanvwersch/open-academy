@@ -163,7 +163,7 @@ exercises:
     prompt: A reward model gives a long, padded reply a score of $5$ and a short, correct reply a score of $3$. Under the Bradley–Terry model, what probability does the reward model give that a person prefers the padded reply? Enter the probability as a decimal between 0 and 1, rounded to two decimal places. When real people compare the two, $30\%$ prefer the padded one, so this probability shows how far the proxy is off.
     answer: 0.88
     tolerance:
-      abs: 0.006
+      abs: 0
     common_wrong:
       - answer: 0.12
         category: math_error
@@ -171,7 +171,7 @@ exercises:
       - answer: 2
         category: misunderstood_definition
         feedback: That is the score difference. Turn it into a probability with the sigmoid.
-    solution: The Bradley–Terry probability is $\sigma(5-3)=\sigma(2)=1/(1+e^{-2})\approx0.88$. The reward model expects $88\%$ of people to prefer the padded reply, but only $30\%$ do.
+    solution: The Bradley–Terry probability is $\sigma(5-3)=\sigma(2)=1/(1+e^{-2})\approx0.88$. The model predicts an $88\%$ preference probability for the padded reply. In the observed comparisons, $30\%$ preferred it.
   - id: rh1-summary-overlap
     dimension: transfer
     type: mc
@@ -386,11 +386,11 @@ exercises:
         min: 0.7
         max: 0.9
         step: 0.1
-    answer_expr: p*log(p/0.5) + (1-p)*log((1-p)/0.5)
+    answer_expr: round(p*log(p/0.5) + (1-p)*log((1-p)/0.5), 2)
     tolerance:
-      abs: 0.006
+      abs: 0
     common_wrong:
-      - answer_expr: log(p/0.5)
+      - answer_expr: round(log(p/0.5), 2)
         category: math_error
         feedback: That is only the first reply's log ratio. Weight each reply's log ratio by its probability under the policy and add them.
     solution: Weight each log ratio by the policy's probability and add, ${{= p }}\ln\frac{ {{= p }} }{0.5}+{{= 1 - p }}\ln\frac{ {{= 1 - p }} }{0.5}\approx{{= round(p*log(p/0.5) + (1-p)*log((1-p)/0.5), 2) }}$ nats.
@@ -421,7 +421,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: Both numbers fall, so this doesn't show proxy gains alongside a drop in the held-out rating.
-    solution: Only in run A does the proxy score rise while people's rating falls between checkpoints. That's a warning sign of over-optimisation.
+    solution: Look at the run with ratings $6.0$, $6.8$ and $6.1$. Its proxy score rises while the last rating falls, a warning sign of over-optimisation.
   - id: rh2-robot-tidy
     dimension: transfer
     type: mc
@@ -596,14 +596,14 @@ exercises:
         min: 9
         max: 11
         step: 2
-    answer_expr: (a + b + c + 13) / 4 - 5.1
+    answer_expr: round((a + b + c + 13) / 4 - 5.1, 2)
     tolerance:
-      abs: 0.006
+      abs: 0
     common_wrong:
-      - answer_expr: a + b + c + 13 - 5.1
+      - answer_expr: round(a + b + c + 13 - 5.1, 2)
         category: math_error
         feedback: Use the average of the four log ratios for the later KL estimate, then subtract the earlier estimate.
-      - answer_expr: (a + b + c + 13) / 4
+      - answer_expr: round((a + b + c + 13) / 4, 2)
         category: incorrect_reasoning
         feedback: That gives the KL estimate at step 400. Compare it with the estimate at step 200.
     solution: The four log ratios average to ${{= (a + b + c + 13) / 4 }}$, so the KL estimate rose by ${{= (a + b + c + 13) / 4 }}-5.1={{= (a + b + c + 13) / 4 - 5.1 }}$ nats. More estimated drift with a higher proxy score is a reason to look at held-out ratings and sample replies, but it doesn't establish hacking.
@@ -641,7 +641,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: The late reply is longer, but length doesn't describe its agreement with the false claim.
-    solution: The late reply agrees with and flatters the user instead of correcting them, which is sycophancy. A reward model can learn to like it because people often rate agreeable replies highly.
+    solution: The late reply flatters the user and agrees with a false claim. A reward model can learn to favour this behaviour if it is rewarded in the training comparisons.
   - id: rh3-which-run
     dimension: transfer
     type: mc
@@ -664,7 +664,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: This run doesn't show a falling held-out rating or growing reply length.
-    solution: Run A is the most suspicious because the proxy score rises while the rating falls and replies get longer. Read samples to check what's behind those changes.
+    solution: The run that reaches $600$ words is the most suspicious because the proxy score rises while the rating falls and replies get longer. Read samples to check what's behind those changes.
   - id: rh3-special-case-code
     dimension: transfer
     type: mc
@@ -830,7 +830,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: That's the checkpoint selection part of early stopping. The KL penalty adjusts each reply's reward during training.
-    solution: The penalty subtracts $\beta$ times each reply's log ratio. The mean log ratio under the policy is its KL, so larger policy drift costs more on average.
+    solution: The penalty subtracts $\beta$ times each reply's log ratio. The expected log ratio under the policy is its KL from the reference, so larger KL costs more on average.
   - id: rh4-worked-self-explain
     lesson_only: true
     dimension: conceptual
@@ -879,14 +879,14 @@ exercises:
         min: 0.1
         max: 0.2
         step: 0.1
-    answer_expr: r - b*(lp - lr)
+    answer_expr: round(r - b*(lp - lr), 1)
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer_expr: r - (lp - lr)
         category: math_error
         feedback: Multiply the log ratio by $\beta$ before subtracting it.
-      - answer_expr: r + b*(lp - lr)
+      - answer_expr: round(r + b*(lp - lr), 1)
         category: math_error
         feedback: The policy made this reply more likely than the reference did, so the penalty is subtracted.
     solution: The log ratio is ${{= lp }}-({{= lr }})={{= lp - lr }}$, so $R={{= r }}-{{= b }}\times{{= lp - lr }}={{= r - b*(lp - lr) }}$.
@@ -1038,7 +1038,7 @@ exercises:
         text: The KL penalty.
         correct: false
         category: misunderstood_definition
-        feedback: The KL penalty adjusts each reward using that reply's log ratio. The mean log ratio gives the policy's KL from the reference.
+        feedback: The KL penalty adjusts each reward using that reply's log ratio. The expected log ratio gives the policy's KL from the reference.
       - id: d
         text: Retraining on new comparisons.
         correct: false

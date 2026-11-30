@@ -203,7 +203,7 @@ knowledge_points:
 
       $$\text{RMSE}=\sqrt{\text{MSE}}.$$
 
-      A square root is the positive or zero number that squares to the starting number. Lower is better for all three error scores. MSE and RMSE always rank models in the same order because a bigger MSE always has a bigger square root. RMSE is easier to report because it uses the units of the prices.
+      A square root is the positive or zero number that squares to the starting number. On the same test examples, lower error is better for all three scores. MSE and RMSE rank models in the same order because a bigger MSE always has a bigger square root. RMSE is easier to report because it uses the units of the prices.
     worked: |
       Let's compare A and B on the four sales. A small capital letter below a metric names the model: $\text{MAE}_A$ is model A's MAE. MSE and RMSE use the same notation.
 
@@ -230,7 +230,7 @@ knowledge_points:
 final: evm-explain
 summary: |
   - A confusion matrix counts examples by actual and predicted class. Accuracy is the fraction of all examples classified correctly, so it can hide missed fraud when fraud is rare.
-  - Precision is $\text{TP}/(\text{TP}+\text{FP})$, the fraction of flags that were right. Recall is $\text{TP}/(\text{TP}+\text{FN})$, the fraction of fraud cases that were flagged.
+  - Precision is $\text{TP}/(\text{TP}+\text{FP})$, the fraction of flags that were right. Recall is $\text{TP}/(\text{TP}+\text{FN})$, the fraction of fraud cases that were flagged. Each score is undefined if its denominator is zero.
   - MAE averages absolute errors, while RMSE is $\sqrt{\text{MSE}}$. Both error scores use the units of the thing predicted, such as thousands of pounds, but RMSE emphasises large misses more.
   - Choose metrics to reflect costly mistakes before model selection, and report the chosen model's scores on an untouched test set.
 

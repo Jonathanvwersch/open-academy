@@ -32,7 +32,7 @@ knowledge_points:
 
       ### Score a policy against the labels
 
-      Each named action is a category, so learning to choose an action is a classification problem. On each recorded row, we score a rule’s action as 1 if it differs from the expert’s, or 0 if they agree. The **action error rate** is the average of those scores, so it is the fraction of rows with a mismatch.
+      Each named action in this example is a category, so learning to choose among them is a classification problem. On each recorded row, we score a rule’s action as 1 if it differs from the expert’s, or 0 if they agree. The **action error rate** is the average of those scores, so it is the fraction of rows with a mismatch.
 
       $$\text{action error rate}=\frac{\text{number of mismatched actions}}{\text{number of labelled rows}}.$$
 
@@ -78,7 +78,7 @@ knowledge_points:
     explain: |
       ### What happens when a request is urgent?
 
-      A **state distribution** describes the share of decisions made in each state. **State distribution shift** means those shares change. Here we’ll compare the states in the training rows with the states that Rule B visits after training.
+      A **state distribution** describes the share of decisions made in each state. **State distribution shift** means those shares change. We’ll first compare the training rows with Rule B’s run on a different starting state. Then we’ll compare expert and learner runs from that same new start.
 
       Rule B is our **learner**, the policy we fitted to the training data. Our program starts ordinary requests in **new** and high-priority requests in **urgent**. Our demonstration only covered an ordinary request. Now the program receives a high-priority request. The expert would verify the account number first, as on an ordinary request. Rule B falls back to **route**. The program refuses to send a request that hasn’t been checked and marks it **unchecked**. Rule B tries to route it again and the request stays **unchecked**. Asked what to do in **unchecked**, the expert says to verify the account number.
 
@@ -147,8 +147,8 @@ knowledge_points:
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 195" role="img" aria-label="Run the learner and record the state at each decision. Ask the expert to label each state. Add the new rows to earlier rows, fit on all the rows, and run the updated learner.">
         <defs><marker id="il-arrow-dagger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
         <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
-          <text x="32" y="24"><tspan fill="#3b82f6" font-weight="700">Run learner</tspan><tspan> and record visited states</tspan></text>
-          <text x="32" y="70"><tspan fill="#10b981" font-weight="700">Ask expert</tspan><tspan> to label each recorded state</tspan></text>
+          <text x="32" y="24"><tspan fill="#3b82f6" font-weight="700">Run learner</tspan><tspan>&#160;and record visited states</tspan></text>
+          <text x="32" y="70"><tspan fill="#10b981" font-weight="700">Ask expert</tspan><tspan>&#160;to label each recorded state</tspan></text>
           <text x="32" y="116">Add the new rows to earlier rows</text>
           <text x="32" y="162">Train a policy on all rows</text>
           <path d="M21 30 V59" stroke="#737373" stroke-width="2" marker-end="url(#il-arrow-dagger)"/>

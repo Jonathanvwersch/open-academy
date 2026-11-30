@@ -36,7 +36,7 @@ knowledge_points:
 
       An **episode** goes from the start of a task to its end. Here it's one chat. If a transition ends the chat, the target is just the logged reward $r$.
 
-      Suppose both estimates at “details received” started at $10$. The logged outcomes brought the help link's estimate down to $4$. The form's estimate stayed at $10$ because the log never shows it being sent there. Asking for details leads to that state, so the form's higher estimate raises the target for asking for details.
+      Suppose both estimates at “details received” started at $10$. The logged outcomes brought the help link's estimate down to $4$. With separate Q-table entries for each state and action, the form’s estimate stayed at $10$. The log never shows it being sent there, so that entry never gets an update. Asking for details leads to that state, so the form's higher estimate raises the target for asking for details.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150" aria-label="Ask for details earns zero and leads to details received. At details received the help link is logged and scores 4, and the account form is unlogged and scores 10. The maximum uses 10.">
@@ -157,13 +157,13 @@ knowledge_points:
 
       **Importance sampling** estimates an average under one probability distribution by weighting observations from another. An unweighted average counts links one quarter of the time on average. We want them to count half the time. We need a weight that multiplies the old probability into the new one, so we divide the new probability by the old one.
 
-      For each of the $n$ logged chats, let $r_i$ be its reward. Let $p_i$ and $b_i$ be the probabilities of its reply in its state under the candidate and behaviour policies, respectively. Write $J$ for the candidate's expected return. The hat in $\widehat J$ marks our estimate:
+      For each of the $n$ logged chats, let $r_i$ be its reward. Let $p_i$ and $b_i$ be the probabilities of its reply in its state under the candidate and behaviour policies, respectively. Write $J$ for the candidate's expected return and $\widehat J$ for its estimate. The $\sum_{i=1}^n$ adds the weighted rewards across all $n$ chats.
 
       $$\widehat J=\frac{1}{n}\sum_{i=1}^{n}\frac{p_i}{b_i}r_i.$$
 
       ### When the estimate can mislead
 
-      These weights correct only for changes in reply probabilities. They assume both policies start in the same states at the same rates, and a given reply in a given state has the same chances of earning each reward.
+      These weights account for changes in reply probabilities. This calculation assumes both policies start in the same states at the same rates. It also assumes that a given reply in a given state has the same chances of earning each reward under either policy.
 
       If the behaviour policy never sends a reply the candidate can send, there's nothing to weight. Suppose the behaviour policy sends links $1\%$ of the time and the candidate sends them $50\%$ of the time. A link gets weight $50$ and a form gets $0.5/0.99\approx 0.505$.
 

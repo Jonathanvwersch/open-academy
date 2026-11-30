@@ -73,11 +73,11 @@ exercises:
         min: 2
         max: 4
         step: 1
-    answer_expr: R * 0.9^(k - 1)
+    answer_expr: R * 9^(k - 1) / 10^(k - 1)
     tolerance:
-      abs: 0.006
+      abs: 0
     common_wrong:
-      - answer_expr: R * 0.9^k
+      - answer_expr: round(R * 9^k / 10^k, 2)
         category: math_error
         feedback: The reward from move 1 is $r_1$, which is not discounted. The reward on move $k$ is multiplied by $\gamma^{k-1}$.
       - answer_expr: R
@@ -98,7 +98,7 @@ exercises:
         step: 1
     answer_expr: 2^(n - 1)
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: 2^n
         category: math_error
@@ -119,14 +119,14 @@ exercises:
       - id: b
         text: Yes. Moves away from the goal now cost more than moves toward it.
         correct: false
-        feedback: Every move costs exactly $-1$, whichever way it goes.
+        feedback: Every move before reaching the goal costs $-1$, whichever way it goes.
         category: misunderstood_definition
       - id: c
         text: Yes. The agent now gets a reward on every move, so the reward is no longer sparse.
         correct: false
         feedback: A reward on every move only helps if it differs between good and bad moves. These are all $-1$.
         category: incorrect_reasoning
-    solution: Every move gets the same $-1$, so until the agent reaches the goal, nothing in its rewards separates left from right.
+    solution: Every move before reaching the goal earns $-1$, so those rewards give the agent no clue which direction helps.
   - id: rdp-sparse-interpret
     dimension: conceptual
     type: mc
@@ -191,11 +191,11 @@ exercises:
       - id: a
         text: Rewards come only at the end of a game, and a weak player almost never sees a win.
         correct: true
-        feedback: This is a sparse reward. The agent must first stumble on a win before its rewards say what winning looks like.
+        feedback: This is a sparse reward. A loss gives feedback at the end of the game, and rare wins give little direct evidence about the moves that lead to them.
       - id: b
         text: Rewards of $+1$ and $-1$ are too small for an agent to notice.
         correct: false
-        feedback: The size of a reward can be scaled freely. The problem is how rarely a useful reward appears.
+        feedback: Even a larger reward would arrive only at the end of the game. The feedback still comes late.
         category: misunderstood_definition
       - id: c
         text: The $-1$ for losing makes the reward change on every move, which confuses the agent.
@@ -282,7 +282,7 @@ exercises:
       - abs(q - p - 1) > 0.001
     answer_expr: q - p
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: p - q
         category: math_error
@@ -306,17 +306,17 @@ exercises:
         step: 1
     constraints:
       - p != q
-    answer_expr: 0.9 * q - p
+    answer_expr: (9 * q - 10 * p) / 10
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: q - p
         category: math_error
         feedback: 'With a discount, the new potential is multiplied by $\gamma$: the bonus is $\gamma\Psi(s'')-\Psi(s)$.'
-      - answer_expr: 0.9 * (q - p)
+      - answer_expr: 9 * (q - p) / 10
         category: math_error
         feedback: Only the new potential $\Psi(s')$ is multiplied by $\gamma$; the old one is subtracted as it is.
-      - answer_expr: p - 0.9 * q
+      - answer_expr: (10 * p - 9 * q) / 10
         category: math_error
         feedback: 'The sign is the wrong way round: it is $\gamma\Psi(s'')-\Psi(s)$.'
     solution: The bonus is $\gamma\Psi(s')-\Psi(s)=0.9\times{{=q}}-{{=p}}={{=round((0.9*q-p)*10)/10}}$.
@@ -330,7 +330,7 @@ exercises:
       In a five-tile variant of the game, the character starts on tile 1. Each move gives $-1$, except the move into tile 5, which gives $+10$ and ends the episode. A move from tile $s$ to tile $s'$ also pays a bonus $\Psi(s')-\Psi(s)$, where the potential $\Psi$ of a tile is its number. The discount factor is $\gamma=1$. The agent moves right, left, then right four times. What is its total return, bonuses included?
     answer: 9
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 5
         category: incorrect_reasoning
@@ -421,7 +421,7 @@ exercises:
       A game agent moves a cursor toward a target. The designer uses potential-based shaping with discount factor $\gamma=1$. The potential $\Psi$ is minus the cursor's distance from the target in pixels. In one move, the cursor goes from $30$ to $20$ pixels away. What bonus does the agent get?
     answer: 10
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: -10
         category: math_error
@@ -534,7 +534,7 @@ exercises:
       - b != 2 * c + 1
     answer_expr: b - 2 * c
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: b - c
         category: math_error
@@ -702,7 +702,7 @@ exercises:
         weight: 0.5
         required: true
       - id: terminal
-        criterion: Set the potential of states where the episode ends to $0$ so shaping preserves which behaviour is best.
+        criterion: Set terminal potential to $0$, or give a condition that makes the discounted terminal potential the same on every path from a given start.
         weight: 0.5
         required: true
       - id: r3

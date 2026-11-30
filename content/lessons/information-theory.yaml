@@ -12,7 +12,7 @@ where_this_fits: |
 
   Information theory measures surprise, meaning how unexpected an outcome is given its probability.
 
-  A weather app predicts each day's main weather from three labels, sunny, cloudy or rainy, by assigning a probability to each. The most probable label is its pick. Accuracy counts how often that pick is right, but misses whether the app said 51% or 99%.
+  A weather app predicts each day's main weather from three labels, sunny, cloudy or rainy, by assigning a probability to each. The most probable label is its pick. Accuracy counts how often that pick is right, but ignores whether the app gave its pick 51% or 99%.
 
   Entropy averages the surprise of each outcome using its actual probability. Cross-entropy scores surprise using the forecast probabilities, while still averaging by how often each outcome occurs. That score is a loss, meaning a smaller number marks a better forecast. Subtracting entropy from cross-entropy gives Kullback–Leibler (KL) divergence, the extra surprise from mismatched forecast probabilities.
 knowledge_points:
@@ -53,7 +53,7 @@ knowledge_points:
 
       A base-two logarithm, $\log_2 x$, is the power of $2$ that equals $x$, counting doublings from $1$ to $x$: three doublings give $2^3=8$, so $\log_2 8=3$. Because $2^k$ rises smoothly, numbers between $2$ and $4$ have logarithms between $1$ and $2$, matching the curve above.
 
-      For **surprise**, write $r$ for the single outcome probability we are scoring, whereas $p$ names the whole distribution.
+      For **surprise**, write $r>0$ for the scored outcome's probability and $p$ for the whole distribution.
 
       $$\text{surprise}=\log_2\frac{1}{r}\text{ bits}$$
 
@@ -219,9 +219,9 @@ knowledge_points:
       ]
   - id: it-kl
     key_prereqs: [probability-basics, derivatives]
-    title: Measure the cost of wrong forecasts
+    title: Measure the cost of mismatched forecasts
     tldr: |
-      - Even a forecast matching the actual probabilities leaves some surprise, and that average is the entropy.
+      - A forecast matching the actual probabilities has average surprise equal to the entropy.
       - Subtracting it from cross-entropy gives KL divergence, the extra surprise from mismatched forecasts.
       - Lowering cross-entropy lowers that extra cost, which reaches zero when forecasts match actual probabilities.
     explain: |
@@ -233,7 +233,7 @@ knowledge_points:
 
       $$\mathrm{KL}(p\Vert q)=H(p,q)-H(p)$$
 
-      When $q=p$, both averages match, so KL is $0$. Shifting probability away from $p$ helps one outcome while hurting another, and because surprise climbs steeply near zero, the extra penalty outweighs the savings. Cross-entropy never falls below $H(p)$ and reaches it only at $q=p$, so KL is never negative (unproved here).
+      When $q=p$, both averages match, so KL is $0$. A forecast can lower surprise on some outcomes by giving them more probability. The resulting increase on other outcomes offsets any savings in the average. This is the nonnegativity property of KL. The average is unchanged only when $q=p$.
 
       On a fair coin, $p=(1/2,1/2)$, forecasting $q=(1/4,3/4)$ lowers tails' loss below $1$ bit but pushes heads to $2$ bits, raising the average above $1$ bit:
       $$\begin{aligned}\log_2 4&=2 &&\text{heads loss in bits}\\\log_2(4/3)&\approx0.415 &&\text{tails loss in bits}\\H(p,q)&\approx(2+0.415)/2\approx1.208 &&\text{average using equal chances}\\\mathrm{KL}(p\Vert q)&\approx1.208-1=0.208 &&\text{extra surprise above entropy}\end{aligned}$$

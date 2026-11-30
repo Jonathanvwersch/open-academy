@@ -21,7 +21,7 @@ exercises:
       - id: c
         text: The total return of the episode the action was part of.
         correct: false
-        feedback: "A return is a raw sum of rewards. The advantage subtracts the value of the state, so it says better or worse than usual."
+        feedback: "A return adds future rewards with discounting. An advantage compares the return for an action with the state’s usual return."
       - id: d
         text: "The probability that the policy picks $a$ in state $s$."
         correct: false
@@ -124,7 +124,7 @@ exercises:
         feedback: 'Multiply the value of the new tile by $\gamma=0.9$.'
       - answer_expr: 0.9 * b - a
         category: math_error
-        feedback: "Add the reward of $-1$ for the step."
+        feedback: "Form the one-step target by adding the reward of $-1$ to the discounted next value. Then subtract the value of the tile the character left."
       - answer_expr: a - (-1 + 0.9 * b)
         category: misapplied_technique
         feedback: "That has the sign flipped. Start from the one-step target and subtract the value of the tile it left."
@@ -398,7 +398,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      Compare repeated episodes that visit the same sequence of states. The critic's values for those states are fixed but inaccurate, and the discount factor is positive. The first reward is fixed, but rewards on later steps are random and independent of one another. For the first action, which choice of the GAE decay parameter $\lambda$ leans least on the critic's predictions for later states, and what does it cost?
+      Compare repeated episodes recorded through termination that visit the same sequence of states. The critic's values for those states are fixed but inaccurate, and the discount factor is positive. The first reward is fixed, but rewards on later steps are random and independent of one another. For the first action, which choice of the GAE decay parameter $\lambda$ leans least on the critic's predictions for later states, and what does it cost?
     options:
       - id: a
         text: '$\lambda$ close to $1$, at the cost of noisier estimates.'
@@ -538,13 +538,13 @@ exercises:
       pold: { min: 0.2, max: 0.5, step: 0.1 }
       pnew: { min: 0.1, max: 0.9, step: 0.1 }
     constraints: ["pold != 0.3", "pnew != pold"]
-    answer_expr: pnew / pold
-    tolerance: { abs: 0.001 }
+    answer_expr: round(pnew / pold, 2)
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: pold / pnew
+      - answer_expr: round(pold / pnew, 2)
         category: misunderstood_definition
         feedback: "The ratio puts the current policy on top: new probability over old."
-      - answer_expr: pnew - pold
+      - answer_expr: round(pnew - pold, 2)
         category: misunderstood_definition
         feedback: "The ratio divides the two probabilities."
     solution: '$\rho_t(\theta)={{=pnew}}/{{=pold}}={{=round(pnew/pold,2)}}$.'
@@ -586,7 +586,7 @@ exercises:
         text: "The ratio always lies between $0$ and $1$, which keeps the objective small."
         correct: false
         category: misunderstood_definition
-        feedback: "The ratio can be any positive number. It is above $1$ when an action got more likely."
+        feedback: "The ratio can be zero if the current probability is zero. It exceeds $1$ when the action got more likely."
       - id: c
         text: "The ratio replaces the advantage, so no critic is needed."
         correct: false
@@ -688,7 +688,7 @@ exercises:
       - id: a
         text: "PPO takes the smaller of the two, and $0.6<0.8$. Keeping the plain term keeps its slope, so the update can pull the probability back up."
         correct: true
-        feedback: "Yes. The minimum never hides a change that made things worse."
+        feedback: "The minimum preserves the drop in this sample's objective term when the action moves against its advantage."
       - id: b
         text: "The ratio $0.6$ is inside the clip range, so nothing is clipped."
         correct: false
@@ -805,7 +805,7 @@ exercises:
         category: incorrect_reasoning
         feedback: "Clipping only makes one sample's own term flat. Other samples can still move a ratio past the range."
       - id: b
-        text: "Clipping removes each sample's own push past the range, but the parameters are shared, so gradients from other samples can still move a ratio outside it. People often watch how far the policy moved and stop early."
+        text: "Clipping removes each sample's own push past the range, but the parameters are shared, so gradients from other samples can still move a ratio outside it."
         correct: true
         feedback: "Yes. Clipping is a soft limit on the objective."
       - id: c
@@ -947,7 +947,7 @@ exercises:
     knowledge_point: ppo-advantage
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A move earns reward $r$. The critic's estimate is $u$ for the state the move started in and $w$ for the state it landed in. With discount factor $\\gamma$, write the one-step advantage estimate. Type `gamma` for $\\gamma$."
+    prompt: "A move earns reward $r$ and the episode continues. The critic's estimate is $u$ for the state the move started in and $w$ for the state it landed in. With discount factor $\\gamma$, write the one-step advantage estimate. Type `gamma` for $\\gamma$."
     answer: "r + gamma*w - u"
     variables: { r: [-5, 10], gamma: [0.1, 0.99], u: [-10, 10], w: [-10, 10] }
     common_wrong:
@@ -1005,7 +1005,7 @@ exercises:
     knowledge_point: ppo-gae
     difficulty: 2
     est_minutes: 0.5
-    prompt: "GAE is computed backwards through an episode. At time $t$ the one-step error is $d$, and the GAE estimate at time $t+1$ is $n$. Write the GAE estimate at time $t$. Type `gamma` for $\\gamma$ and `lam` for $\\lambda$."
+    prompt: "GAE is computed backwards through an episode. At a step with one-step error $d$, the next step is still in the same episode and has GAE estimate $n$. The discount is $\\gamma$ and the GAE weight is $\\lambda$. Write the GAE estimate at time $t$. Type `gamma` for $\\gamma$ and `lam` for $\\lambda$."
     answer: "d + gamma*lam*n"
     variables: { d: [-5, 5], n: [-5, 5], gamma: [0.1, 0.99], lam: [0.05, 1] }
     solution: "$\\hat A_t=\\delta_t+\\gamma\\lambda\\hat A_{t+1}=d+\\gamma\\lambda n$."

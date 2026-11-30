@@ -18,12 +18,12 @@ knowledge_points:
     key_prereqs: [probability-basics]
     tldr: |
       - Pick a class and look at the emails in that class.
-      - Assume that knowing one clue leaves the chances of the other clues unchanged.
+      - Assume the clues are independent within that class, even when we observe several together.
       - Multiply the chances of the observed clues within that class.
     explain: |
       ### Independent once we know the class
 
-      The **conditional independence assumption** says that within a single class, knowing the other clues leaves the chance of any one clue unchanged. A filter needs the chance of seeing all the clues together to compare classes. There may be few or no training emails with that exact combination. The assumption lets us estimate its chance from the individual words.
+      The **conditional independence assumption** says that within a single class, learning any combination of other clues that can occur leaves the chance of each remaining clue unchanged. A filter needs the chance of seeing all the clues together to compare classes. There may be few or no training emails with that exact combination. The assumption lets us estimate its chance from the individual words.
 
       Let $C$ be an event such as “the email is spam,” and let $A$ and $B$ be two events describing the clues we saw. The bar in $P(A\mid C)$ reads “given,” so it means the chance of $A$ among emails in class $C$. Under the assumption,
 
@@ -73,11 +73,11 @@ knowledge_points:
       - Each class starts with a probability before we look at the email.
       - Multiply that starting probability by the chance of seeing the clues in that class.
       - Predict the class with the largest score.
-      - To get probabilities, divide each score by the total of the scores.
+      - To get probabilities, divide each score by their total if it is positive.
     explain: |
       ### From clues to a class score
 
-      A **class score** is the chance that an email belongs to a class and shows the **evidence**, meaning the clues we saw in the new email. The score gives us a way to compare classes for that email.
+      A **class score** is the model's estimate of the chance that an email belongs to a class and shows the **evidence**, the clues we saw in the new email. The score gives us a way to compare classes for that email.
 
       Let $C$ mean the email belongs to the class and $E$ mean it shows the evidence. The **prior** $P(C)$ is the chance of the class before we see any clues. The **likelihood** $P(E\mid C)$ is the chance of the evidence within the class. The score is the product $P(C)P(E\mid C)$. For example, if one tenth of all emails are spam and half of those contain “offer,” then half of one tenth of all emails are both spam and contain “offer.” That's why we multiply.
 
@@ -89,7 +89,7 @@ knowledge_points:
 
       $$P(C\mid E)=\frac{P(C)\,P(E\mid C)}{P(E)}.$$
 
-      The divisor is the same positive number for every class, so we can predict the class with the highest score. Be careful about picking the class with the higher within-class rate. In our batch, say there were 10 spam emails and 90 inbox emails. The within-class rate of “offer” is $5/10$ for spam and $9/90$ for inbox, yet the inbox score of $9/100$ beats the spam score of $5/100$.
+      A positive total divides all the scores by the same amount, so a class with the highest score has the highest posterior. Equal scores stay tied. Be careful about picking the class with the higher within-class rate. In our batch, say there were 10 spam emails and 90 inbox emails. The within-class rate of “offer” is $5/10$ for spam and $9/90$ for inbox, yet the inbox score of $9/100$ beats the spam score of $5/100$.
     worked: |
       Let's classify an email that contains “offer” and lacks “invoice.” In this separate example, take the probabilities as given. The next step shows how to learn them from past emails.
 
@@ -172,7 +172,7 @@ knowledge_points:
 
       ### Multiply by one feature probability at a time
 
-      To score one class with code, start at the prior and multiply by a probability for each word in turn. We'll pair the list of observed ones and zeros with the list of chances of seeing a one in that class. Both lists follow the same word order. Python’s `zip` pairs the first entries, then the second entries and so on. For a large set of features, the product can be too tiny for the computer to store. When the factors are positive, adding their logarithms preserves the ranking while keeping the numbers in range.
+      To score one class with code, start at the prior and multiply by a probability for each word in turn. We'll pair the list of observed ones and zeros with the list of chances of seeing a one in that class. Use the same words, in the same order, in both lists. Python’s `zip` pairs corresponding entries and stops when either list ends. For a large set of features, the product can be too tiny for the computer to store. When the factors are positive, adding their logarithms preserves the ranking without forming the tiny product.
 
       Use the training batch from the previous step, with four spam emails and six inbox emails. If three spam emails contain “offer” and zero contain “invoice,” the smoothed chances of finding the words are $2/3$ and $1/6$. The diagram shows how the score for $[1,0]$ changes as we use each word.
 
@@ -232,7 +232,7 @@ knowledge_points:
 final: nb-explain
 summary: |
   - Naive Bayes assumes that within a fixed class, the chance of the observed values together is the product of their individual chances.
-  - A class score is its prior $P(C)$ times the likelihood $P(E\mid C)$ of the observed evidence $E$ in that class. The largest score gives the prediction, and dividing a score by the total gives its posterior probability.
+  - A class score is its prior $P(C)$ times the likelihood $P(E\mid C)$ of the observed evidence $E$ in that class. The largest score gives the prediction, and dividing a score by the total gives its posterior probability when that total is positive.
   - If a binary feature value occurs $k$ times among $n$ training examples in a class, Laplace smoothing estimates its within-class probability as $(k+1)/(n+2)$.
   - In Python, start with the class prior and multiply it by one probability per observed feature, using $1-p$ for a value of zero when $p$ is the chance of a one.
 

@@ -184,7 +184,7 @@ concepts:
   - {
       id: reward-hacking,
       title: Reward hacking and over-optimisation,
-      description: "How a policy exploits flaws in a learned or hand-written reward, why reward-model scores rise while true quality falls, and how to detect it.",
+      description: "How a policy exploits flaws in a learned or hand-written reward, how reward-model scores can rise while true quality falls, and how to detect it.",
       difficulty: 3,
       est_minutes: 20,
       goal_weight: 2,
@@ -201,7 +201,7 @@ concepts:
       objectives:
         [
           {
-            text: "Explain why optimising a proxy reward too hard lowers true quality",
+            text: "Explain how optimising a proxy reward too hard can lower true quality",
             dimension: conceptual,
           },
           {

@@ -4,7 +4,7 @@ objective: |
   **Goal:** estimate advantages with a critic, compare new and old action probabilities, and explain where PPO's clipped objective stops rewarding further changes.
 recap:
   - concept: policy-gradients
-    text: "A policy-gradient update adjusts policy parameters using return $G_t$ minus baseline $b$, scaled by learning rate $\\eta$ and the policy's log-probability gradient. This makes actions with above-baseline returns more likely."
+    text: "A policy-gradient update adjusts policy parameters using return $G_t$ minus baseline $b$, scaled by learning rate $\\eta$ and the policy's log-probability gradient. An above-baseline return gives that sample a push toward higher probability for its action."
   - concept: value-functions
     text: "State value $V^\\pi(s)$ is the expected return from $s$ while following policy $\\pi$. Action value $Q^\\pi(s,a)$ is the expected return after first taking $a$ and then following $\\pi$."
 where_this_fits: |
@@ -69,7 +69,7 @@ knowledge_points:
 
       In PPO the starting prediction $V(s_t)$ plays the role of the baseline $b$. Use the critic's guess of the remaining rewards at the next tile rather than playing out the rest of the episode for this estimate.
 
-      Be careful: a positive advantage doesn't need a positive reward. Moving right from tile 2 earns $-1$, yet it's better than usual.
+      A positive advantage estimate can follow a negative reward. Moving right from tile 2 earns $-1$, but the critic predicts enough future reward to put it above the baseline.
     worked: |
       Let's score both moves from tile 2 with the critic's values $V(1)=5$, $V(2)=7$, $V(3)=9$ and $\gamma=0.9$.
 
@@ -79,9 +79,9 @@ knowledge_points:
       2. **Move left.** The character gets $-1$ and lands on tile 1.
          $$\delta=-1+0.9\times5-7=-3.5.$$
 
-      3. **Read the signs.** Moving right did slightly better than the critic expected from tile 2, so its advantage is positive. Moving left did much worse, so its advantage is negative.
+      3. **Read the signs.** The one-step target is above the critic’s value for tile 2 on the right and below it on the left. The estimated advantages have opposite signs.
 
-      With two actions, raising the chance of right and lowering the chance of left are the same change. Both estimates favor it.
+      There are two actions, so the probabilities sum to 1. Raising the chance of right lowers the chance of left by the same amount, which agrees with both estimates.
     problems:
       - ppo-advantage-basics
       - ppoa-worked-self-explain
@@ -214,7 +214,7 @@ knowledge_points:
 
       $$L(\theta)=\text{average over the batch of }\rho_t(\theta)\,\hat A_t.$$
 
-      Raise this score by gradient ascent. Only the current probability changes as we differentiate; keep the old policy fixed.
+      Raise this score by gradient ascent. Keep the old policy fixed. For this derivative form, also assume the current policy gives the sampled action positive probability.
       $$
       \begin{aligned}
       \nabla_\theta\rho_t&=\frac{\nabla_\theta\pi_\theta(a_t\mid s_t)}{\pi_{\theta_\text{old}}(a_t\mid s_t)} &&\text{differentiate the numerator}\\

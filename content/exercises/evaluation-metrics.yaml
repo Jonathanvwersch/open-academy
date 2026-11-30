@@ -608,7 +608,7 @@ exercises:
     knowledge_point: evm-count
     difficulty: 1
     est_minutes: 0.5
-    prompt: Write accuracy using the four confusion-matrix counts $\text{TP}$, $\text{TN}$, $\text{FP}$ and $\text{FN}$. Type `tp`, `tn`, `fp` and `fn` for those counts.
+    prompt: A nonempty test set has confusion-matrix counts $\text{TP}$, $\text{TN}$, $\text{FP}$ and $\text{FN}$. Write the accuracy. Type `tp`, `tn`, `fp` and `fn` for those counts.
     answer: (tp+tn)/(tp+tn+fp+fn)
     variables:
       {
@@ -669,7 +669,7 @@ exercises:
     est_minutes: 0.5
     prompt:
       A confusion matrix records true positives ($\text{TP}$), false positives ($\text{FP}$) and
-      false negatives ($\text{FN}$). Write the expression for precision, using the counts you need.
+      false negatives ($\text{FN}$). There is at least one predicted positive. Write the expression for precision, using the counts you need.
       Type `tp`, `fp` and `fn` for these counts.
     answer: tp/(tp+fp)
     variables:

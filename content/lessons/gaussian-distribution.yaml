@@ -108,7 +108,7 @@ knowledge_points:
 
       For any Gaussian, about 68%, 95% and 99.7% of its area lies within one, two and three standard deviations of its mean. Shifting the bell moves these intervals with it. Stretching it widens each interval and shrinks its heights in the same proportion, preserving the area.
 
-      Be careful when you use these percentages to check a curve's shape. You could flatten the peak by moving some area towards the edges of the innermost interval, and balance the spread by moving other area inward there. All three interval areas would stay the same.
+      Be careful when you use these percentages to check a curve's shape. The three areas summarise how much probability lies in each range. They do not tell us where the probability sits within those ranges, so check the full shape too.
     worked: |
       Let's use our Gaussian model to estimate how often a response time falls outside 96–104 ms. Let $X$ be a reading before rounding.
 
@@ -231,7 +231,7 @@ knowledge_points:
 
       In this example, more combinations give middle totals than extreme ones. One version of the **central limit theorem** says that a sum's shape, viewed in standard deviations from its mean, approaches a Gaussian as we add more independent contributions with the same distribution, some variation and a limited range. We roll more dice per total. Dividing each total by the number of dice gives the average, with the same shape on a narrower scale.
 
-      Other versions allow different effects under additional conditions. As a check, compare each stage's variance across requests with the sum of all the stage variances. A stage that accounts for most of that sum can dominate the shape.
+      Other versions allow different effects under additional conditions. For independent stages, the total variance is the sum of the separate variances. Compare each stage's share of that total. A stage that accounts for most of that sum can dominate the shape.
 
       ### Limitations
 
@@ -272,4 +272,4 @@ summary: |
   - The density at $x$ is $f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-z^2/2}$, where $z=(x-\mu)/\sigma$ is the signed distance from the centre in standard deviations. Greater spread makes the bell wider and lower.
   - Adding many independent small effects can give a bell-shaped total. Check whether the Gaussian captures the observed shape, including the frequency of large delays.
 
-  **Next:** Maximum likelihood means choosing the model settings that make the observed data most likely. For independent response times, we'll try different means and spreads and multiply the density heights at the same observed readings. A larger product means that the model puts more probability in narrow intervals around those readings taken together.
+  **Next:** Maximum likelihood means choosing the model settings that make the observed data most likely. For independent response times, we'll try different means with the spread held fixed and multiply the density heights at the same observed readings. A larger product means that the model puts more probability in narrow intervals around those readings taken together.

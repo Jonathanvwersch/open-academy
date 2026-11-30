@@ -85,8 +85,8 @@ exercises:
       easy: { min: 5, max: 7 }
       long: { min: 2, max: 4 }
       missed: { min: 1, max: 2 }
-    answer_expr: "missed / (easy + long + missed)"
-    tolerance: { abs: 0.000050000001 }
+    answer_expr: "round(missed / (easy + long + missed), 4)"
+    tolerance: { abs: 0.0000499999999 }
     common_wrong:
       - {
           answer_expr: "(easy + long) / (easy + long + missed)",

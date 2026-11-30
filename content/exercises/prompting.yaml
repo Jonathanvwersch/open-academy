@@ -42,7 +42,7 @@ exercises:
         text: So the model reads the colon as an instruction to stop after one token.
         correct: false
         feedback: The colon does not set a length limit. Ending there makes a label the natural continuation.
-    solution: A base model continues text from where it stops. Ending right after `Sentiment:` puts the label slot next, so the first predicted token is the label.
+    solution: A base model continues text from where it stops. Ending right after `Sentiment:` puts the label slot next, so the model can supply the label next.
   - id: pr-task-zero-shot-identify
     dimension: conceptual
     type: mc
@@ -339,7 +339,7 @@ exercises:
     prompt: Why does the worked example compare per-token scores instead of the products $0.25$ and $0.2$?
     options:
       - id: a
-        text: The product shrinks with each extra token, which favours the one-token answer.
+        text: The product can only decrease or stay the same with each extra factor, which can favour the shorter answer.
         correct: true
         feedback: Averaging over the tokens removes the penalty that comes only from length.
       - id: b
@@ -428,13 +428,13 @@ exercises:
       a: { min: 2, max: 9, step: 1 }
       b: { min: 2, max: 9, step: 1 }
     constraints: ["abs(a - b) >= 3"]
-    answer_expr: (log(a/10) + log(b/10)) / 2
-    tolerance: { abs: 0.005000000001 }
+    answer_expr: round((log(a/10) + log(b/10)) / 2, 2)
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: log(a/10) + log(b/10)
+      - answer_expr: round(log(a/10) + log(b/10), 2)
         category: misunderstood_definition
         feedback: That is the log of the whole product. Divide by the two tokens to get the per-token score.
-      - answer_expr: log((a + b) / 20)
+      - answer_expr: round(log((a + b) / 20), 2)
         category: math_error
         feedback: That takes the log of the averaged probabilities. Take each token's log first, then average.
     solution: "$s=(\\ln{{=a/10}}+\\ln{{=b/10}})/2\\approx{{=round((log(a/10)+log(b/10))/2*100)/100}}$."
@@ -470,7 +470,7 @@ exercises:
       - id: a
         text: The three-token name multiplies three numbers at most one, so its length pulls it down.
         correct: true
-        feedback: More factors at most one give a smaller product, whatever the fit. The per-token score corrects for this.
+        feedback: More factors at most one can only leave a product unchanged or make it smaller. The per-token score reduces the length effect.
       - id: b
         text: The one-token name gets three times its probability, because it is shorter.
         correct: false
@@ -500,7 +500,7 @@ exercises:
       - id: c
         text: The model needs thousands of labelled examples before it can give any answer.
         correct: false
-        feedback: Few-shot prompting uses only a handful of examples. Thousands are typical for fine-tuning.
+        feedback: Few-shot prompting uses only a handful of examples. Supervised fine-tuning is a separate training stage.
     solution: Results are sensitive to wording and to the order of the demonstrations, so a prompt should be tested before it is trusted.
   - id: pr-limits-self-explain
     dimension: conceptual
@@ -710,7 +710,7 @@ exercises:
       - id: a
         text: Adding demonstrations to the prompt raised accuracy without any weight updates.
         correct: true
-        feedback: The same weights were used in all three settings. Only the number of demonstrations changed.
+        feedback: The same model weights were used in all three settings. The settings differed in how many examples were in the prompt.
       - id: b
         text: Each setting trained the model further, and more training raised accuracy.
         correct: false
@@ -718,8 +718,8 @@ exercises:
       - id: c
         text: The instruction was removed in the few-shot setting, which raised accuracy.
         correct: false
-        feedback: The difference between the settings is the number of demonstrations, not removing an instruction.
-    solution: The three settings differ only in how many demonstrations the prompt holds. Accuracy rose from $64.3\%$ to $71.2\%$ with the weights unchanged.
+        feedback: The comparison varies how many demonstrations are provided. These scores alone give no evidence that removing an instruction helped.
+    solution: Accuracy rose from $64.3\%$ to $71.2\%$ across the zero-shot, one-shot and few-shot settings, with the weights unchanged.
   - id: pr-review-prompt-code
     dimension: implementation
     type: code_read
@@ -790,7 +790,7 @@ exercises:
       - id: a
         text: It compares raw products, which penalise the two-token answer for its length.
         correct: true
-        feedback: An extra factor at most one pushes the longer answer down. The per-token score corrects for this.
+        feedback: An extra factor below one reduces the product. The per-token score reduces the length effect.
       - id: b
         text: The prompt changed the weights towards spam after reading the demonstrations.
         correct: false
@@ -951,11 +951,11 @@ exercises:
       - id: a
         text: The average natural log probability per token
         correct: true
-        feedback: Dividing by the number of tokens removes the length penalty.
+        feedback: Taking the mean removes the automatic drop the product gets from each extra factor below one.
       - id: b
         text: The product of the tokens' probabilities
         correct: false
-        feedback: The product shrinks with every extra token.
+        feedback: An extra factor below one reduces the product.
       - id: c
         text: The probability of only the first token
         correct: false
@@ -979,17 +979,17 @@ exercises:
     knowledge_point: pr-limits
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, name one weakness of few-shot prompting and say how to check a prompt before relying on it."
+    prompt: "In one or two sentences, name one reason few-shot predictions can be unreliable and explain how to estimate final accuracy after choosing a prompt."
     rubric:
       - id: weakness
-        criterion: Name a weakness, such as sensitivity to wording or example order, repeatedly processing demonstrations without prefix caching, or running out of room for demonstrations.
+        criterion: Name something that can change the predictions, such as the wording of the prompt or the choice or order of the examples.
         weight: 1
         required: true
       - id: check
-        criterion: Explain that accuracy should be measured on labelled examples kept out of the prompt.
+        criterion: Explain that final accuracy uses fresh labelled examples kept out of the prompt and its selection.
         weight: 1
         required: true
-    exemplar: "Its results can change with the wording or the order of the demonstrations. Measure accuracy on labelled examples kept out of the prompt before relying on it."
+    exemplar: "Its results can change with the wording or the order of the demonstrations. After choosing a prompt, measure its final accuracy on fresh labelled examples kept out of the prompt and its selection."
   - id: pr-recall-limits-contrast
     dimension: conceptual
     type: mc

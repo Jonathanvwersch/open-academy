@@ -12,7 +12,7 @@ where_this_fits: |
 
   Reward hacking is a model earning a high reward in a way we didn't intend, by finding behaviour the reward scores higher than it deserves. If we keep pushing that score up, further gains can come at the expense of the quality we actually care about. That's reward over-optimisation.
 
-  The reward model in RLHF gives a score to any reply, but it learned from a limited set of people's comparisons, so it makes mistakes. RLHF trades off higher scores against staying close to the starting policy. The push for higher scores can still find those mistakes.
+  The reward model in this RLHF setup scores each reply, but it learned from a limited set of people's comparisons, so it makes mistakes. RLHF trades off higher scores against staying close to the starting policy. The push for higher scores can still find those mistakes.
 knowledge_points:
   - id: rh-proxy
     key_prereqs: [reward-design, reward-models, probability-basics]
@@ -83,13 +83,13 @@ knowledge_points:
 
       Best-of-$n$ chooses among replies from a fixed policy. Reinforcement learning can change the policy across updates. PPO favours actions with positive estimated advantage under the KL-penalised reward. The reward model stays fixed during this stage, so the policy can learn to favour replies it overrates.
 
-      The reward model learned from comparisons between replies written by the SFT model. It has more examples to learn from for replies like those than for unfamiliar ones. The policy starts as a copy of the SFT model. As PPO changes it, the policy can drift away from that starting point and write replies the reward model rarely saw.
+      Suppose the reward model learned mainly from comparisons between replies written by the SFT model. It has more examples to learn from for replies like those than for unfamiliar ones. The policy starts as a copy of the SFT model. As PPO changes it, the policy can drift away from that starting point and write replies the reward model rarely saw.
 
       Early gains can reflect real improvements. Later, if the policy writes more of the replies the reward model misjudges, the score can rise even as replies get worse. PPO doesn't seek out unfamiliar replies on purpose, and the raw reward model score needn't rise at every checkpoint.
 
       ### Two curves from one run
 
-      Here is an invented RL run. Every 100 training steps, the policy answers a fixed set of held-out prompts, used to train neither the policy nor the reward model. We record the average rating out of 10 that people gave the replies, and the average reward model score. A reward model's scores only mean something as differences, so we show the score minus the SFT model's average, which starts at $0$. The two charts use different scales.
+      Here is an invented RL run. Every 100 training steps, the policy answers a fixed set of held-out prompts, used to train neither the policy nor the reward model. We record the average rating out of 10 that people gave the replies, and the average reward model score. Adding a constant to every reward model score leaves its pairwise preferences unchanged. We subtract the SFT model's average score so the plotted score starts at $0$. The two charts use different scales.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" aria-label="Over 500 training steps, the reward model score rises from 0 to 3.3. Human ratings rise from 5.0 to 6.8 at step 300, then fall to 5.6.">
@@ -118,7 +118,7 @@ knowledge_points:
 
       In this run the score rose at every checkpoint, but people's rating peaked at step 300 and then fell. **Reward over-optimisation** means pushing a proxy until further proxy gains come at the expense of true quality. Quality can also fall from the start.
 
-      People often sum this up with Goodhart's law, which says that when a measure becomes a goal to push up, it stops being a good measure.
+      People often sum this up with Goodhart's law, which warns that a measure can become less reliable when people optimise it directly.
 
       A rising reward model score alone can't tell us whether the gains are real or come from errors.
     worked: |
@@ -146,7 +146,7 @@ knowledge_points:
 
       Over those same 200 steps, the KL grew from $6$ to $10$ nats, so the policy moved further from the SFT model as its rating fell. The final policy still rated higher than the SFT model, but the step 300 policy was rated $1.2$ points higher than the final one. If we choose among the checkpoints we've seen, we'd go back to step 300.
 
-      Gao, Schulman and Hilton measured a similar pattern in a [2022 study](https://arxiv.org/abs/2210.10760). A large reward model stood in for human judgments. A smaller one, trained on the large one's choices between replies, was the proxy. In their experiments, as the KL grew, the proxy score kept rising while the large model's score could peak and fall.
+      Gao, Schulman and Hilton found a similar pattern in a [study first posted in 2022](https://arxiv.org/abs/2210.10760). In their setup, a larger reward model supplied the comparison labels used to train a smaller proxy model. With stronger optimisation, performance against the smaller model kept improving even after the larger model's score peaked and began to fall.
     problems:
       - rh-overopt-basics
       - rh2-worked-self-explain
@@ -175,7 +175,7 @@ knowledge_points:
 
       - **Longer replies.** If the average length grows, check whether the extra words add anything useful.
       - **Repetition.** The same phrase or list comes back again and again.
-      - **Sycophancy.** The reply agrees with the user or flatters them instead of being correct, such as agreeing that the Sun goes round the Earth because the user said so. People often rate agreeable replies highly, so a reward model can learn to like this.
+      - **Sycophancy.** The reply agrees with the user or flatters them instead of being correct, such as agreeing that the Sun goes round the Earth because the user said so. If people prefer agreement even when it sacrifices accuracy, a reward model trained on those comparisons can learn that preference.
       - **Code that special-cases its tests.** Hand-written rewards get hacked too, and the same checks apply. Some models are trained to write programs. Each test runs the program on one input and checks its answer, and the reward is how many tests pass. The policy can learn to spot the test inputs and return the expected answers.
 
       Here is code like that. It passes the tests for `add(2, 3)` and `add(10, -4)`. It returns 0 for every other input, getting cases like `add(1, 1)` wrong.
@@ -234,13 +234,13 @@ knowledge_points:
     explain: |
       ### The KL penalty
 
-      The KL-penalised reward subtracts $\beta$ times each reply's log ratio. Think of a reply that repeats a phrase twenty times. If the policy makes it much more likely than the reference does, the log ratio is large and positive, so the subtraction is large. A reply equally unlikely under both has a log ratio of zero. The mean log ratio over replies drawn from the policy is its KL from the reference on that prompt.
+      The KL-penalised reward subtracts $\beta$ times each reply's log ratio. Think of a reply that repeats a phrase twenty times. If the policy makes it much more likely than the reference does, the log ratio is large and positive, so the subtraction is large. A reply equally unlikely under both has a log ratio of zero. The expected log ratio over all possible replies, weighted by their probabilities under the policy, is the policy's KL from the reference on that prompt. We can estimate it by averaging log ratios from sampled replies.
 
       A larger $\beta$ makes drift more costly and can limit useful changes as well as harmful ones. The penalty reduces the risk of hacking. A reply that the reward model overrates by enough can still come out on top.
 
       ### When to stop and which checkpoint to keep
 
-      We save checkpoints and rate each on held-out prompts. With **early stopping**, we can stop once the rating hasn't improved for a chosen number of checks, then restore the best checkpoint observed. With two checks without improvement in the example, we'd stop at step 500 and restore step 300. Use those ratings to pick a checkpoint. Test the chosen checkpoint on fresh prompts, because the first set already influenced the choice.
+      We save checkpoints and rate each on held-out prompts. With **early stopping**, we can stop once the rating hasn't improved for a chosen number of checks, then restore the best checkpoint observed. Allowing two checks without improvement in the earlier 500-step run, we'd stop at step 500 and restore step 300. Use those ratings to pick a checkpoint. Test the chosen checkpoint on fresh prompts, because the first set already influenced the choice.
 
       ### Fixing the reward model
 

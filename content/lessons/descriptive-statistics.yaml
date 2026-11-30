@@ -8,11 +8,11 @@ recap:
 where_this_fits: |
   ### What are the mean, variance and confidence intervals?
 
-  The mean gives the average, and variance measures how spread out the results are. Over endless trials, the average we'd get is the **long-run average**, or expected value. The fraction that would succeed is the **long-run success chance**.
+  The mean gives the average, and variance measures how spread out the results are. Over many independent trials under the same conditions, the average approaches the **long-run average**, or expected value, when it is finite. The fraction that succeeds approaches the **long-run success chance**.
 
-  A **confidence interval** is a range we calculate from our results to estimate a value such as the long-run success chance. If we repeat the experiment many times, about 95% of the intervals from a good 95% method capture that value.
+  A **confidence interval** uses the results to estimate a population value. Over repeated experiments, about 95% of intervals from a good 95% method capture that value.
 
-  A team writes checks for programming tasks. Its code assistant passes on 9 of 10 tasks after an update, up from 7 of 10. Could that be luck? We'll start with average response time because a success rate is also an average.
+  A code assistant passes 9 of 10 programming tasks after an update, up from 7 of 10. The two tests use independent samples under comparable conditions. Could that be luck? We'll start with average response time because a success rate is also an average.
 knowledge_points:
   - id: ds-centre-spread
     key_prereqs: []
@@ -53,7 +53,7 @@ knowledge_points:
 
       $$s^2=\frac{(x_1-\bar x)^2+\cdots+(x_n-\bar x)^2}{n-1}.$$
 
-      For independent trials under unchanged conditions, dividing by one less corrects for using the sample's own mean. The sample mean is the centre that makes the sum of squared distances smallest. Dividing by the full count would therefore underestimate the variance on average. We need at least two results for $n-1$ to be positive.
+      For independent trials from the same distribution with finite variance, dividing by one less corrects for using the sample mean. The sample mean is the centre that makes the sum of squared distances smallest. If there is any spread, dividing by the full count underestimates the variance on average. We need at least two results for $n-1$ to be positive.
 
       ### Spread in the original units
 
@@ -282,7 +282,7 @@ knowledge_points:
 
       If both versions answer the same tasks, their rates can rise together when the tasks are easy. Subtract the original outcome from the updated outcome task by task. For independent tasks, use the standard error of a mean on those differences.
 
-      Be careful about comparing separate intervals by eye. Suppose another test has 140 successes out of 200 before the update and 160 out of 200 after. The separate intervals overlap, from about 0.64 to 0.76 and from 0.74 to 0.86. The interval for the difference is about 0.01 to 0.19, which supports improvement.
+      Be careful about comparing separate intervals by eye. Another test compares independent samples under the same conditions, with 140 successes out of 200 before the update and 160 out of 200 after. The separate intervals overlap, from about 0.64 to 0.76 and from 0.74 to 0.86. The interval for the difference is about 0.01 to 0.19, which supports improvement.
     worked: |
       Let's compare both experiments using the difference in long-run success chances.
 

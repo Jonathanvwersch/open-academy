@@ -641,7 +641,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "The current reward is $r$ and the discount factor is $g$. The largest next action estimate among logged actions is $m$; the largest among all available actions is $u$. Give the target when only logged next actions can compete. Use * for multiplication."
+    prompt: "An action earns reward $r$ and reaches a nonterminal state. The discount factor is $g$. At that next state the largest estimate among logged actions is $m$ and the largest among all available actions is $u$. Give the target when only logged next actions can compete. Use * for multiplication."
     solution: "The target is $r+gm$ because only the logged actions can supply the maximum."
     knowledge_point: orl-limit-actions
     answer: "r+g*m"
