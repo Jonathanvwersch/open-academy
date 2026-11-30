@@ -115,7 +115,7 @@ Write at least one multistep problem per unit, after the unit's topics have ques
 
 1. Run the giveaway test (§1) on every question.
 2. Cold-read every stem with nothing else open, as it would appear in a mixed review. Rewrite any stem where a symbol, unit or quantity could mean two things (§2).
-3. Compute every numeric answer with a script (Python or Node), including every template combination.
+3. Compute every numeric answer independently with a script (Python or Node), including every legal template combination. Replay representative correct, equivalent and plausible wrong submissions through the production grader. Check that formula sampling covers valid cases that distinguish a tempting wrong rule, such as both signs, both parities and meaningful boundaries where the stem allows them. Require exact answers for exact counts and use a tolerance when the question calls for an approximation. If wrong-answer patterns overlap, check that the feedback the grader actually shows applies to either route.
 4. For each MC question, confirm exactly one option is correct and each wrong one has its own feedback.
 5. Check the step's mix: at least five questions, difficulties 1 to 3, and at least two angles per idea (§3), plus three recall questions (§6).
 6. Run `pnpm content:check`, `pnpm exec vitest run apps/api/tests/content/` and `pnpm check`.
@@ -124,4 +124,4 @@ Write at least one multistep problem per unit, after the unit's topics have ques
 
 ## 12. Reviewing existing questions
 
-To audit a set, read every question and apply §1 to §6 (and §10 for multistep problems). Rewrite only the ones that fail. Keep each exercise's `id`, `dimension`, `role`, `difficulty`, `lesson_only` and place in the lesson, because learner progress depends on them. Rewrite `prompt`, the answer, `options`, `feedback` and `solution` as needed, and change `type` if it makes a better question. If lesson text such as a `faded` block refers to the exercise, keep it consistent. Report each rewrite as `id`: the reason, then the old stem and the new stem.
+To audit a set, read every question and apply §1 to §6 and the answer checks in §11 (also apply §10 for multistep problems). Rewrite only the ones that fail. Keep each exercise's `id`, `dimension`, `role`, `difficulty`, `lesson_only` and place in the lesson, because learner progress depends on them. Rewrite `prompt`, the answer, `options`, `feedback` and `solution` as needed, and change `type` if it makes a better question. If lesson text such as a `faded` block refers to the exercise, keep it consistent. Report each rewrite as `id`: the reason, then the old stem and the new stem.

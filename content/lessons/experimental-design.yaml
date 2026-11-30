@@ -97,7 +97,7 @@ knowledge_points:
 
       We found a gap of 100 between N and our size-only line. A colleague compared N with an earlier version of that line and reported 150. Their comparison changed more than the inputs.
 
-      Each row reports a model's best validation error after trying learning rates. "Steps" is the training length for each try. A row with 5 rates means five separate training runs, followed by choosing the rate with the lowest validation error.
+      All three rows use the same sales split, the same order of training sales and the same rule for choosing starting weights. Each row reports the best validation error among the learning rates tried. "Steps" is the training length for each try. A row with 5 rates means five separate training runs, followed by choosing the rate with the lowest validation error.
 
       | Run | Steps | Rates tried | Error |
       | --- | --- | --- | --- |
@@ -135,7 +135,7 @@ knowledge_points:
       4. **Find the change from matching training and tuning.**
          $$550-500=50$$
 
-      Matching training and tuning reduces the gap by 50. These rows do not separate the effects of training length and tuning. The remaining gap of 100 is evidence for the new inputs, which we still need to check across repeated runs.
+      The gap shrinks by 50 after we match training and tuning. These rows do not separate the effects of training length and tuning. The remaining gap of 100 is evidence for the new inputs, which we still need to check across repeated runs.
     problems:
       - ed-one-change-basics
       - edp-one-change-self-explain
@@ -231,14 +231,14 @@ knowledge_points:
     tldr: |
       - Training makes some random choices, so the same run can score a little differently each time.
       - A random seed lets a random number generator repeat its choices.
-      - We run both models with the same seeds and find the score difference within each pair.
+      - Run the two models with matching seeds and compare their scores within each pair.
       - An improvement that repeats across seeds is stronger evidence than a win on a single seed.
     explain: |
       ### The same run, a different score
 
       Starting weights and the choice of training and validation sales can vary at random. A **random seed** is a starting number for the random number generator. Using the same seed repeats its choices. Some computations can still vary. Different seeds may change the choices and scores.
 
-      Keep the 150 test sales aside. Each seed splits the other 850 sales into training and validation sets and chooses starting weights. Within a seed, every model uses the same split and tuning effort. Across seeds, both the split and starting weights change.
+      Keep the 150 test sales aside. For each seed, we split the other 850 sales into training and validation sets and choose starting weights. Within a seed, every model uses the same split and tuning effort. A different seed can change both the split and the starting weights.
 
       ### Compare averages and variation
 
