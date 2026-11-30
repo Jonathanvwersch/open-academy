@@ -62,7 +62,7 @@ exercises:
     est_minutes: 2
     prompt: "A one-dimensional GAN has generator $G(z)=3z-1$ and discriminator $D(x)=\\sigma(2x-4)$, where $\\sigma(s)=1/(1+e^{-s})$. For a noise draw $z=1$, what is the discriminator probability $D(G(z))$?"
     answer: 0.5
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 2
         category: misapplied_technique
@@ -84,7 +84,7 @@ exercises:
       bg: { min: 1, max: 3, step: 1 }
       wd: { min: 2, max: 3, step: 1 }
     answer_expr: "wd * (2 * wg + bg) - 3"
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "wd * (2 * wg) + bg - 3"
         category: math_error
@@ -141,7 +141,7 @@ exercises:
       prob = discriminator(x_fake, 0.5, -2.0)
       print(prob)
     answer: 0.5
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: "`generator(2.0, 1.5, 1.0)` returns `1.5 * 2.0 + 1.0 = 4.0`. Then `discriminator(4.0, 0.5, -2.0)` computes score `0.5 * 4.0 - 2.0 = 0.0`, and `sigmoid(0.0)` returns `0.5`."
 
   - id: gan-minimax-basics
@@ -192,7 +192,7 @@ exercises:
         category: incorrect_reasoning
         feedback: "Averaging $0.6$ and $0.8$ gives $0.7$, whereas the optimal formula is the ratio $p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))=0.75$."
       - id: c
-        text: "Because $D^*_G(x)$ always adds $p_{\\text{data}}(x)$ and $p_g(x)$ and subtracts $0.05$."
+        text: "Because $D^*_G(x)$ subtracts $p_g(x)$ from $p_{\\text{data}}(x)$."
         correct: false
         category: incorrect_reasoning
         feedback: "$D^*_G(x)$ is the normalized ratio $p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$ obtained by setting the derivative of $a\\ln d + b\\ln(1-d)$ to zero."
@@ -243,7 +243,7 @@ exercises:
     est_minutes: 3
     prompt: "On a batch of one real sample $x$ and one generated sample $G(z)$, the discriminator outputs $D(x)=0.5$ and $D(G(z))=0.5$. What is the batch minimax value $\\hat V(D,G)=\\ln D(x)+\\ln(1-D(G(z)))$, rounded to two decimal places? (Use the natural logarithm $\\ln$.)"
     answer: -1.39
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 1.39
         category: math_error
@@ -293,7 +293,7 @@ exercises:
         text: "It trains $G$ to completion first with random labels, then trains $D$ once on the finished generator."
         correct: false
         category: misunderstood_definition
-        feedback: "$G$ needs $D$'s gradients to learn, so both networks must be updated in alternating phases."
+        feedback: "In this loop, $G$ learns through the current $D$, which has its own updates."
       - id: c
         text: "It updates both $D$ and $G$ by gradient descent on the exact same value $V(D,G)$ in one combined step."
         correct: false
@@ -339,7 +339,7 @@ exercises:
     est_minutes: 3
     prompt: "A one-dimensional GAN has generator $G(z)=z+b_g$ and frozen discriminator $D(x)=\\sigma(2x-2)$. At noise $z=0$ and generator bias $b_g=1$, we have $\\tilde x=G(0)=1$, score $s=0$, and $D(1)=0.5$. For the minimax generator loss $L_G=\\ln(1-D(G(z)))$, what is the gradient $\\partial L_G/\\partial b_g$?"
     answer: -1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 1
         category: math_error
@@ -361,7 +361,7 @@ exercises:
       b: { min: 1, max: 3, step: 1 }
     constraints: ["b + 0.25 * w != w"]
     answer_expr: "b + 0.25 * w"
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "b - 0.25 * w"
         category: math_error
@@ -427,6 +427,8 @@ exercises:
       - "d_fake * (-w_d)"
       - "-1 * d_fake * w_d"
       - "-1.0 * d_fake * w_d"
+      - "(-d_fake * w_d)"
+      - "(-1.0) * (d_fake * w_d)"
     solution: "The score slope of $\\ln(1-\\sigma(s))$ is `-d_fake`, and multiplying by the discriminator's local derivative `w_d` gives `-d_fake * w_d`."
 
   - id: gan-failures-basics
@@ -563,7 +565,7 @@ exercises:
       b_g = b_g - eta * grad_b_g
       print(round(b_g, 2))
     answer: 1.8
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: "The non-saturating gradient is `-(1.0 - 0.2) * 2.0 = -1.6`. Subtracting `0.5 * (-1.6) = -0.8` from `1.0` gives `1.8`."
 
   - id: gans-explain
@@ -666,7 +668,7 @@ exercises:
     est_minutes: 3
     prompt: "A one-dimensional discriminator $D(x)=\\sigma(w_d x+b_d)$ scores one real sample $x_{\\text{real}}=3$ with $D(3)=0.5$ and one generated sample $x_{\\text{fake}}=1$ with $D(1)=0.5$. For the minimax value $V=\\ln D(x_{\\text{real}})+\\ln(1-D(x_{\\text{fake}}))$, what is the gradient $\\partial V/\\partial w_d$?"
     answer: 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 2
         category: math_error
@@ -691,7 +693,7 @@ exercises:
       results = [round(optimal_d(pd, pg), 2) for pd, pg in pairs]
       print(results[-1])
     answer: 0.2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: "For the last pair `(0.1, 0.4)`, `optimal_d(0.1, 0.4)` computes `0.1 / (0.1 + 0.4) = 0.2`."
 
   - id: gan-review-impl-2
@@ -846,10 +848,10 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Write the optimal discriminator formula $D^*_G(x)$ in terms of `a` (for $p_{\\text{data}}(x)$) and `b` (for $p_g(x)$)."
+    prompt: "Write the optimal discriminator formula $D^*_G(x)$ in terms of `a` (for $p_{\\text{data}}(x)$) and `b` (for $p_g(x)$), where $a,b\\ge 0$ and $a+b>0$."
     answer: "a / (a + b)"
-    variables: { a: [0.1, 2.0], b: [0.1, 2.0] }
-    solution: "Setting the derivative of $a\\ln d+b\\ln(1-d)$ to zero yields $a/(a+b)$."
+    variables: { a: { values: [0, 0.1, 0.6, 1, 2, 3, 5] }, b: [0.01, 5] }
+    solution: "When both densities are positive, setting the slope of $a\\ln d+b\\ln(1-d)$ to zero gives $a/(a+b)$. If one density is zero, this ratio gives the ideal endpoint."
 
   - id: gan-recall-alternating-say
     knowledge_point: gan-alternating-training
@@ -960,5 +962,5 @@ exercises:
     est_minutes: 0.5
     prompt: "Write the non-saturating generator loss to minimize for a single generated sample in terms of `d` (for $D(G(z))$). Use `log(...)` for the natural logarithm."
     answer: "-log(d)"
-    variables: { d: [0.05, 0.95] }
+    variables: { d: { values: [0.01, 0.03, 0.05, 0.2, 0.5, 0.8, 0.95, 0.99] } }
     solution: "The non-saturating generator loss is $-\\ln D(G(z))$, written `-log(d)`."

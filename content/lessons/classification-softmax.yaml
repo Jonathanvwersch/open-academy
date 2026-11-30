@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is softmax?
 
-  Softmax maps a vector of class scores to a probability distribution over the classes. Each probability is positive and they sum to 1. Cross-entropy turns the probability given to the true class into a loss. A lower probability gives a larger loss.
+  Softmax maps a vector of finite class scores to a probability distribution over the classes. Each probability is positive and they sum to 1. Cross-entropy turns the probability given to the true class into a loss. A lower probability gives a larger loss.
 
   Why? Logistic regression answers yes-or-no questions, but many questions have more answers, such as whether an image shows a cat, a dog or a bird. The information theory lesson scored probabilities with cross-entropy but never said where they come from. A model's scores can be any numbers, so we need a way to turn several scores into one set of probabilities, and then a loss and a training step that work with them.
 knowledge_points:
@@ -95,7 +95,7 @@ knowledge_points:
         &=\frac{e^2}{e^2+e^1+1} &&\text{cancel the shared factor}
         \end{aligned}$$
         The same factor cancels for dog and bird. This works for any shared shift: adding $c$ multiplies numerator and denominator by $e^c$.
-      - Doubling the differences, giving 4, 2 and 0, makes the model more sure of cat, at about $0.87$, $0.12$ and $0.02$ after rounding.
+      - Doubling the differences, giving 4, 2 and 0, gives cat more probability. The rounded values $0.87$, $0.12$ and $0.02$ add to $1.01$. Before rounding they sum to $1$.
       - With three equal scores, each class gets $1/3$.
 
       Be careful not to read a score of 2 as "twice as likely" as a score of 1. In the ratio of two probabilities, the common denominator cancels, leaving $e^{z_1}/e^{z_2}=e^{z_1-z_2}$. An extra point in that difference multiplies the ratio by $e$. With two classes, subtract $z_2$ from both scores. That leaves $z=z_1-z_2$ and $0$ without changing either probability:
@@ -180,7 +180,7 @@ knowledge_points:
 
       Before rounding, each loss in the list is exactly 1 more than the one before, because each score is 1 lower. The worked example shows why.
 
-      Be careful not to think the other classes don't matter because the loss reads only $p_{\text{true}}$. All the probabilities share a total of 1. If the image shows a dog and the cat's score rises, cat takes a bigger share, so the dog's probability falls and the loss rises.
+      Be careful not to think the other classes don't matter because the loss reads only $p_{\text{true}}$. All the probabilities share a total of 1. If the image shows a dog and only the cat's score rises, cat takes a bigger share, so the dog's probability falls and the loss rises.
     worked: |
       Let's work out the loss if the image shows a dog, using the scores 2, 1 and 0 from the last step.
 
@@ -199,7 +199,7 @@ knowledge_points:
          &\approx2.41-1=1.41 &&\text{use }\ln T\approx\ln11.11\approx2.41
          \end{aligned}$$
 
-      Every class shares the same $\ln T$, so a score 1 lower always means a loss 1 higher. The dog's loss of $1.41$ is much bigger than a cat's $0.41$, because the model gave the dog only about a quarter of its probability.
+      When comparing possible labels for the same score vector, every class shares the same $\ln T$. A score 1 lower gives a loss 1 higher. The dog's loss of $1.41$ is much bigger than a cat's $0.41$, because the model gave the dog only about a quarter of its probability.
     problems:
       [
         sm-ce-basics,
