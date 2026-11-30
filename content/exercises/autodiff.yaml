@@ -6,7 +6,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 2
-    prompt: While a forward calculation that depends on a tracked weight runs, what does an eager reverse-mode automatic differentiation engine record?
+    prompt: While a forward calculation that depends on a tracked weight runs, what does an eager automatic differentiation engine record for the backward pass?
     options:
       - id: a
         text: The operations, their connections and values needed for derivatives.

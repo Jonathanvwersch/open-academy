@@ -151,7 +151,7 @@ knowledge_points:
 
       ### One backward step at a time
 
-      At each operation, a **backward step** multiplies the slope arriving for its output by a local derivative, which gives a slope for each of its inputs. So if we read the blue numbers from right to left, as the backward pass does, each one is the number to its right times a local derivative. The output layer $\hat y=w_2h$ has two inputs, so it sends one slope to $h$ and one to $w_2$.
+      At each operation, a **backward step** multiplies the slope arriving for its output by a local derivative, which gives a slope for each of its inputs. Start with slope $1$ at the loss, since a change to the loss changes itself by the same amount. Then work right to left to find the blue numbers. The output layer $\hat y=w_2h$ has two inputs, so it sends one slope to $h$ and one to $w_2$.
 
       ### The ReLU step
 
@@ -247,7 +247,7 @@ knowledge_points:
 
       $$\frac{\partial L}{\partial w}=X^\top G$$
 
-      For several neurons, suppose $W$ stores each neuron's weights in a column. Column $j$ of the score matrix $Z=XW$ then holds neuron $j$'s scores. Write $G_{ij}$ for the loss slope of score $Z_{ij}$. Each entry of $X^\top G$ pairs an input column with a slope column. With one neuron per row, as in the forward-pass lesson, the scores are $Z=XW^\top$ and the weight slopes are $G^\top X$. For either layout, add the entries in a neuron's column of $G$ to get its bias slope.
+      For several neurons, suppose $W$ stores each neuron's weights in a column. Column $j$ of the score matrix $Z=XW$ then holds neuron $j$'s scores. Write $G_{ij}$ for the loss slope of score $Z_{ij}$. Each entry of $X^\top G$ pairs an input column with a slope column. With one neuron per row, the product before bias and activation is $Z=XW^\top$. The weight slopes are $G^\top X$ in that layout. For either layout, add the entries in a neuron's column of $G$ to get its bias slope.
 
       ### ReLU on a whole array
 
@@ -318,7 +318,7 @@ knowledge_points:
 
       $$\frac{L(w+\varepsilon)-L(w-\varepsilon)}{2\varepsilon}$$
 
-      Comparing it with backpropagation's answer is a **gradient check**. Here are two mistakes it catches at $w=1$:
+      Comparing it with backpropagation's answer is a **gradient check**. Here are two reasons slope calculations can disagree at $w=1$:
 
       - Nudging only upwards is off because the curve bends:
 

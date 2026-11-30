@@ -22,7 +22,7 @@ knowledge_points:
     explain: |
       ### One calculation, three small operations
 
-      In the backpropagation lesson, we worked out slopes from a picture of the calculation that we drew ourselves. Software can't see our pictures, so it has to build its own while the calculation runs.
+      In the backpropagation lesson, we worked out slopes from a picture of the calculation that we drew ourselves. An eager engine builds its own record as it runs the calculation.
 
       We have one adjustable weight $w=2$, a fixed input $x=3$ and a fixed target $y=4$. The calculation has three operations:
 
@@ -48,7 +48,7 @@ knowledge_points:
 
       When we mark $w$ as **tracked** for gradients, the engine records every operation whose result depends on $w$, which here means $z$, $e$ and $L$. The fixed numbers $x$ and $y$ don't need slopes of their own, so we leave them untracked, yet the multiply still saves the value of $x$ because its local slope with respect to $w$ needs $x$.
 
-      An engine that records operations as they run is called **eager**. If an `if` statement chooses between two calculations, that run's record holds the branch that executed. The engine applies the derivative rules of the executed branch. At the boundary between branches, the whole calculation may have no derivative even though that branch has a slope.
+      An engine that records operations as they run is called **eager**. If an `if` statement chooses between two calculations, that run's record holds the branch that executed. The engine applies the derivative rules of the executed branch. For example, choose $3w$ when $w>0$ and $5w$ otherwise. At zero, the executed branch has slope $5$, but the whole function has no derivative because the two sides have different slopes.
     worked: |
       Let's follow the record as an autodiff engine builds it for $w=2$, $x=3$ and $y=4$, with only $w$ tracked for gradients.
 
@@ -98,7 +98,7 @@ knowledge_points:
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" aria-label="The same record walked backward. The slope of L with respect to itself is 1. Times 4 for the square gives 4 at e, times 1 for the subtraction gives 4 at z, and times 3 for the multiply gives 12 at w"><defs><marker id="ad2f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker><marker id="ad2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717"><path d="M116.0 70.0 L190.0 70.0" stroke="#737373" stroke-width="1.5" marker-end="url(#ad2f)"/><text x="153" y="40" fill="#737373" text-anchor="middle">× 3</text><path d="M282.0 70.0 L356.0 70.0" stroke="#737373" stroke-width="1.5" marker-end="url(#ad2f)"/><text x="319" y="40" fill="#737373" text-anchor="middle">− 4</text><path d="M448.0 70.0 L522.0 70.0" stroke="#737373" stroke-width="1.5" marker-end="url(#ad2f)"/><text x="485" y="40" fill="#737373" text-anchor="middle">square</text><rect x="28" y="50" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="70" y="75" text-anchor="middle">w = 2</text><rect x="194" y="50" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="236" y="75" text-anchor="middle">z = 6</text><rect x="360" y="50" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="402" y="75" text-anchor="middle">e = 2</text><rect x="526" y="50" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="568" y="75" text-anchor="middle">L = 4</text><path d="M204 135 L102 135" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ad2b)"/><text x="153" y="159" fill="#3b82f6" text-anchor="middle">× 3</text><path d="M370 135 L268 135" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ad2b)"/><text x="319" y="159" fill="#3b82f6" text-anchor="middle">× 1</text><path d="M536 135 L434 135" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ad2b)"/><text x="485" y="159" fill="#3b82f6" text-anchor="middle">× 4</text><text x="70" y="140" fill="#3b82f6" text-anchor="middle">12</text><text x="236" y="140" fill="#3b82f6" text-anchor="middle">4</text><text x="402" y="140" fill="#3b82f6" text-anchor="middle">4</text><text x="568" y="140" fill="#3b82f6" text-anchor="middle">1</text><text x="20" y="200" fill="#3b82f6" text-anchor="start">backward: slope of L, from right to left, times each local slope</text></g></svg>
       ```
 
-      If one value feeds two operations, its contributions add. For $L=w\cdot w$:
+      If one value is used twice, add its two contributions. For $L=w\cdot w$, the two uses feed the same multiply:
 
       $$
       \begin{aligned}
@@ -131,7 +131,7 @@ knowledge_points:
       4. **Go back through the multiply.** The local slope of $wx$ with respect to $w$ is the saved input $x=3$.
          $$\frac{dL}{dw}=4\times3=12$$
 
-      Here are the same steps in plain Python. Each forward pass saves the numbers that `backward` needs. The caller adds each returned slope to `grad_w`. We run the forward calculation again to show how a fresh record gives a second gradient contribution.
+      This plain-Python example writes the backward rules by hand. It saves values, but never builds an operation trace. The forward pass saves the numbers that `backward` needs. The example adds each returned slope to `grad_w`. We run the forward calculation again to show how a fresh record gives a second gradient contribution.
 
       ```python
       w = 2.0
@@ -173,7 +173,7 @@ knowledge_points:
       ]
   - id: ad-modes
     key_prereqs: [partial-derivatives, backpropagation]
-    title: "Forward or backward: which is faster"
+    title: "Count passes in each mode"
     tldr: |
       - The chain rule can carry slopes forward from the inputs or backward from the output.
       - When following one input or output at a time, count one forward pass per input or one backward pass per output. Reverse mode also needs the forward record.
@@ -198,7 +198,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      That one pass gives only $\partial s/\partial u$. To get $\partial s/\partial v$, we need a second pass that follows $v$ instead. The left of the diagram shows these two green passes, and the right shows reverse mode sending the slope of $s$ back to both inputs in one backward pass.
+      That one pass gives only $\partial s/\partial u$. To get $\partial s/\partial v$, we need a second pass that follows $v$ instead. On the left, the arrows mark the route each separate pass follows. On the right, one backward pass sends the slope of $s$ to both inputs.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" aria-label="The product s equals u times v at u equals 2 and v equals 3. On the left, forward mode needs two green passes, one following u to get slope 3 and one following v to get slope 2. On the right, reverse mode needs one blue backward pass from s, which gives both slopes, 3 and 2"><defs><marker id="ad3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker><marker id="ad3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717"><text x="20" y="30" fill="#171717" text-anchor="start">Forward mode: 2 passes</text><path d="M105.9 106.5 L194.1 128.5" stroke="#10b981" stroke-width="2" marker-end="url(#ad3g)"/><path d="M105.9 173.5 L194.1 151.5" stroke="#10b981" stroke-width="2" marker-end="url(#ad3g)"/><rect x="18" y="75" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="60" y="100" text-anchor="middle">u = 2</text><rect x="18" y="165" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="60" y="190" text-anchor="middle">v = 3</text><rect x="198" y="120" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="240" y="145" text-anchor="middle">s = 6</text><text x="20" y="240" fill="#10b981" text-anchor="start">pass 1 follows u: slope 3</text><text x="20" y="262" fill="#10b981" text-anchor="start">pass 2 follows v: slope 2</text><path d="M330 20 V270" stroke="#d4d4d4" stroke-width="1"/><text x="350" y="30" fill="#171717" text-anchor="start">Reverse mode: 1 backward pass</text><path d="M445.9 128.5 L534.1 106.5" stroke="#3b82f6" stroke-width="2" marker-end="url(#ad3b)"/><path d="M445.9 151.5 L534.1 173.5" stroke="#3b82f6" stroke-width="2" marker-end="url(#ad3b)"/><rect x="358" y="120" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="400" y="145" text-anchor="middle">s = 6</text><rect x="538" y="75" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="580" y="100" text-anchor="middle">u = 2</text><rect x="538" y="165" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="580" y="190" text-anchor="middle">v = 3</text><text x="490" y="102" fill="#3b82f6" text-anchor="middle">slope 3</text><text x="490" y="190" fill="#3b82f6" text-anchor="middle">slope 2</text><text x="350" y="240" fill="#3b82f6" text-anchor="start">one pass from s reaches both inputs</text></g></svg>

@@ -78,7 +78,7 @@ knowledge_points:
       3. **Square the error.** This completes the last operation.
          $$L=e^2=1^2=1.$$
 
-      The score is 1. For the next step, we'll keep $x=3$, $w=2$, and $e=1$, the numbers needed by the local derivative rules.
+      The score is 1. For the next step, we'll keep $x=3$, $w=2$, and $e=1$, the numbers we need to measure how the individual operations respond.
     problems:
       - cg-drawing-graphs-basics
       - cgp-why-order
@@ -189,7 +189,7 @@ knowledge_points:
     explain: |
       ### One number changes two sums
 
-      We now combine local derivatives to find how the final output responds. A derivative label tells us how a change travels along an arrow. For example, rate 3 on the arrow from $w$ into multiplication means a 0.1 increase in $w$ raises $p$ by 0.3.
+      We now combine local derivatives to find how the final output responds. A derivative label tells us how a change travels along an arrow. For example, the multiplication rate of 3 with respect to $w$ means a 0.1 increase in $w$ raises $p$ by 0.3.
 
       Use $y$ twice with $x=1$, $y=2$ and $z=4$:
 
@@ -237,7 +237,7 @@ knowledge_points:
       </svg>
       ```
 
-      ### Add the two changes in g
+      ### Add the two contributions to the slope
 
       A **path** follows arrows from one node to another; here, $y$ to the upper addition to multiplication is one path from $y$ to $g$. Multiply local derivatives along each path, then add the products to get the output derivative. Here there are two paths from $y$:
 
