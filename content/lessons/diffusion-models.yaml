@@ -12,7 +12,7 @@ where_this_fits: |
 
   A **diffusion model** learns to turn noise into new examples such as images or audio. A fixed process gradually adds Gaussian noise to real examples until mostly noise remains. The model learns to reverse that process. To generate something new, we draw fresh standard Gaussian noise and let the model denoise it.
 
-  Generating a detailed image from pure noise in one pass is hard because one network must invent every coarse shape and fine texture at once. Diffusion models split that problem into hundreds of tiny denoising steps.
+  Diffusion models split generation into many updates. One update can build on structure that earlier steps produced.
 knowledge_points:
   - id: diff-forward-process
     key_prereqs: [gaussian-distribution, vectors, probability-basics]
@@ -137,20 +137,20 @@ knowledge_points:
          $$x_2 = \sqrt{\alpha_1 \alpha_2}\, x_0 + \sqrt{\alpha_2(1 - \alpha_1)}\, \epsilon_1 + \sqrt{1 - \alpha_2}\, \epsilon_2$$
       3. The sum of independent Gaussian draws is Gaussian. Both noise terms have mean $0$, so their sum has mean $0$ and its variance is the sum of their variances.
          $$\alpha_2(1 - \alpha_1) + (1 - \alpha_2) = \alpha_2 - \alpha_1 \alpha_2 + 1 - \alpha_2 = 1 - \bar\alpha_2.$$
-      4. Rewrite that merged noise term as $\sqrt{1 - \bar\alpha_2}\,\epsilon$ for one fresh standard Gaussian vector $\epsilon$.
+      4. To draw from the same noise distribution, use $\sqrt{1-\bar\alpha_2}\,\epsilon$ with one fresh standard Gaussian vector $\epsilon$.
 
       Repeating this up to any step $t$ gives a direct one-shot equation called the **closed-form forward formula**:
 
       $$x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon.$$
 
-      Here $\epsilon$ is a single standard Gaussian vector replacing all $t$ noise draws at once. Given $x_0$, entry $i$ of $x_t$ is Gaussian with mean $\sqrt{\bar\alpha_t}\,x_{0,i}$ and variance $1 - \bar\alpha_t$.
+      One fresh $\epsilon$ samples the same distribution as the chain for that $x_0$. It gives a new draw. Given $x_0$, entry $i$ of $x_t$ is Gaussian with mean $\sqrt{\bar\alpha_t}\,x_{0,i}$ and variance $1 - \bar\alpha_t$.
 
       ### How signal and noise trade places over time
 
       The picture shows $\sqrt{\bar\alpha_t}$ (blue) and $\sqrt{1-\bar\alpha_t}$ (orange) for the linear schedule of Ho, Jain and Abbeel (2020), where $\beta_t$ rises in equal steps from $\beta_1 = 0.0001$ to $\beta_{1000} = 0.02$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" aria-label="Plot of signal weight sqrt(alpha_bar_t) in blue and noise weight sqrt(1 - alpha_bar_t) in orange across steps t from 0 to 1000 for the linear schedule from Ho and colleagues. The blue signal curve starts at 1.0 and drops smoothly to near 0 by t equals 1000. The orange noise curve starts at 0.0 and rises smoothly to 1.0. The two curves cross near t equals 260 at height 0.71.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" aria-label="Plot of signal weight sqrt(alpha_bar_t) in blue and noise weight sqrt(1 - alpha_bar_t) in orange across steps t from 0 to 1000 for the linear schedule from Ho and colleagues. The blue signal curve starts at 1.0 and drops smoothly to near 0 by t equals 1000. The orange noise curve starts at 0.0 and rises smoothly to just below 1.0. The two curves cross near t equals 260 at height 0.71.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717">
       <line x1="70" y1="200" x2="590" y2="200" stroke="#737373" stroke-width="1.5"/>
       <line x1="70" y1="25" x2="70" y2="200" stroke="#737373" stroke-width="1.5"/>
@@ -288,21 +288,21 @@ knowledge_points:
     tldr: |
       - Generation starts from standard Gaussian noise and steps backward to produce a new sample.
       - Each step removes a scaled fraction of the predicted noise and rescales the vector.
-      - Intermediate steps add fresh Gaussian noise for diversity; the final step adds none.
+      - Intermediate steps draw from a Gaussian around the predicted mean. The final step uses the mean directly.
       - Many small sequential steps make standard diffusion sampling slow.
     explain: |
       ### Stepping backward from pure noise
 
-      Once the noise predictor $\epsilon_\theta(x_t, t)$ is trained, we generate a brand-new example by running the **reverse process**. We start from a fresh standard Gaussian vector $x_T$ and step backward from $t = T$ down to $t = 1$, removing a little noise at each step until we produce a clean generated output $x_0$.
+      Once the noise predictor $\epsilon_\theta(x_t, t)$ is trained, we generate a brand-new example by running the **reverse process**. We start from a fresh standard Gaussian vector $x_T$ and step backward from $t = T$ down to $t = 1$ until we produce a generated example $x_0$.
 
-      At step $t$, Ho et al. (2020) compute the reverse step mean $\mu_\theta(x_t, t)$ and the next less-noisy vector $x_{t-1}$ with the **reverse sampling update**:
+      At step $t$, Ho et al. (2020) compute the reverse step mean $\mu_\theta(x_t, t)$ and the next vector $x_{t-1}$ with the **reverse sampling update**:
 
       $$\mu_\theta(x_t, t) = \frac{1}{\sqrt{\alpha_t}}\left(x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\,\epsilon_\theta(x_t, t)\right), \qquad x_{t-1} = \mu_\theta(x_t, t) + \sigma_t z.$$
 
       The estimated accumulated noise in $x_t$ is $\sqrt{1-\bar\alpha_t}\,\epsilon_\theta(x_t,t)$. The reverse update subtracts the fraction $\beta_t/(1-\bar\alpha_t)$ of that estimate, comparing this step's noise variance with all the noise variance so far. Then divide by $\sqrt{\alpha_t}$ to undo this step's shrinkage. Here $z$ is fresh standard Gaussian noise when $t > 1$ and $z = 0$ at the last step. We use $\sigma_t = \sqrt{\beta_t}$, one choice for the reverse standard deviation in the original paper.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" aria-label="Reverse denoising chain from left to right. Starting from fresh Gaussian noise xT, each step subtracts a scaled copy of predicted noise epsilon theta and adds smaller fresh noise sigma t z for t greater than 1. At the final step t equals 1, z is set to 0 to produce the clean generated sample x0.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" aria-label="Reverse denoising chain from left to right. Starting from fresh Gaussian noise xT, each step subtracts a scaled copy of predicted noise epsilon theta and adds scaled fresh noise sigma t z for t greater than 1. At the final step t equals 1, z is set to 0 to produce the clean generated sample x0.">
       <defs><marker id="dm4-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker><marker id="dm4-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="20" y="64" width="96" height="56" rx="8" fill="#ffffff" fill-opacity="0" stroke="#f59e0b" stroke-width="2.5"/>
@@ -313,27 +313,27 @@ knowledge_points:
       <text x="156" y="114" text-anchor="middle" font-size="13" fill="#f59e0b">+ σtz</text>
       <rect x="198" y="64" width="96" height="56" rx="8" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="2"/>
       <text x="246" y="88" text-anchor="middle" font-weight="600">x2</text>
-      <text x="246" y="108" text-anchor="middle" font-size="13" fill="#737373">rough shape</text>
+      <text x="246" y="108" text-anchor="middle" font-size="13" fill="#737373">earlier step</text>
       <path d="M296 92 H372" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#dm4-amber)"/>
       <text x="334" y="78" text-anchor="middle" font-size="13" fill="#f59e0b">t = 2</text>
       <text x="334" y="114" text-anchor="middle" font-size="13" fill="#f59e0b">+ σ2z</text>
       <rect x="376" y="64" width="96" height="56" rx="8" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="2"/>
       <text x="424" y="88" text-anchor="middle" font-weight="600">x1</text>
-      <text x="424" y="108" text-anchor="middle" font-size="13" fill="#737373">fine detail</text>
+      <text x="424" y="108" text-anchor="middle" font-size="13" fill="#737373">before output</text>
       <path d="M474 92 H524" stroke="#10b981" stroke-width="2.5" marker-end="url(#dm4-green)"/>
       <text x="499" y="78" text-anchor="middle" font-size="13" fill="#10b981">t = 1</text>
       <text x="499" y="114" text-anchor="middle" font-size="13" fill="#10b981">z = 0</text>
       <rect x="528" y="64" width="96" height="56" rx="8" fill="#ffffff" fill-opacity="0" stroke="#10b981" stroke-width="2.5"/>
       <text x="576" y="88" text-anchor="middle" font-weight="600">x0</text>
       <text x="576" y="108" text-anchor="middle" font-size="13" fill="#737373">generated</text>
-      <text x="320" y="164" text-anchor="middle" fill="#737373">Each step removes a small fraction of predicted noise and adds σtz until the last step.</text>
+      <text x="320" y="164" text-anchor="middle" fill="#737373">Use the reverse mean and add σtz except at the final step.</text>
       </g>
       </svg>
       ```
 
       ### Why we still add noise while denoising
 
-      It can look odd to add fresh noise $\sigma_t z$ during a denoising step. In this sampler, each intermediate step draws from a Gaussian centred at $\mu_\theta(x_t, t)$ with standard deviation $\sigma_t$. The draw lets the next vector vary even when the starting vector is the same. At the final step $t = 1$, we skip the fresh noise and return the predicted mean as $x_0$.
+      It can look odd to add fresh noise $\sigma_t z$ during a denoising step. In this sampler, each intermediate step draws from a Gaussian centred at $\mu_\theta(x_t, t)$ with standard deviation $\sigma_t$. The draw lets the next vector vary even when the starting vector is the same. A particular draw can move away from a clean example even as the process aims to generate clean-looking data. At the final step $t = 1$, we skip the fresh noise and return the predicted mean as $x_0$.
 
       ### Slow sampling with many steps
 

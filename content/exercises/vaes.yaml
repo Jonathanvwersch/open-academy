@@ -36,7 +36,7 @@ exercises:
     prompt: |
       An icon model's prior gives code $a$ probability $1/4$ and code $b$ probability $3/4$. The decoder gives a dot probability $3/4$ with $a$ and $1/4$ with $b$. What is the model's overall probability of generating a dot? Give a fraction or decimal.
     answer: 0.375
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       Weight each decoder probability by the prior probability for its code. The two routes give $(1/4)(3/4)+(3/4)(1/4)=3/8$.
   - id: vaes-worked-routes
@@ -112,7 +112,7 @@ exercises:
     prompt: |
       A glyph has three pixel values $(1,0,1)$. Sampling an image from the decoder gives $(0,1,0)$ after a prior code draw and $(1,1,0)$ after a code draw from the glyph's encoder distribution. What is the total squared pixel error of the reconstruction?
     answer: 2
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The reconstruction comes from the encoder draw, which uses the given glyph. The squared pixel misses add to $0^2+1^2+(-1)^2=2$.
   - id: vaes-new-audio
@@ -174,7 +174,7 @@ exercises:
       r: { min: 2, max: 5 }
       k: { min: 1, max: 3 }
     answer_expr: "-r - k"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     prompt: |
       On one icon, the decoder's average reconstruction log-likelihood under the encoder is $-{{=r}}$. The KL divergence from the encoder's distribution to the prior is ${{=k}}$. What is the ELBO for this icon?
     solution: |
@@ -215,7 +215,7 @@ exercises:
     prompt: |
       For one input, the VAE's ELBO is $-8$ and the true log-likelihood is $-5$. What is the KL divergence from the encoder's distribution to the true posterior?
     answer: 3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       This KL divergence is the gap from the ELBO up to the true log-likelihood, which is $-5-(-8)=3$.
   - id: vaes-bound-kl-order
@@ -302,7 +302,7 @@ exercises:
       s: { min: 3, max: 4 }
       n: { min: -3, max: -2 }
     answer_expr: "m + s * n"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     constraints: ["m + s * n != n"]
     prompt: |
       An encoder gives mean ${{=m}}$ and standard deviation ${{=s}}$ for an icon's Gaussian code. The standard Gaussian noise draw is ${{=n}}$. What code reaches the decoder?
@@ -346,7 +346,7 @@ exercises:
       after = latent_code(4, 5, -1.5)
       print(after - before)
     answer: -4.5
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: The same negative noise gives codes $1$ and $-3.5$ in the two calls. The change is $-3.5-1=-4.5$.
   - id: vaes-sample-complete
     dimension: implementation
@@ -362,6 +362,8 @@ exercises:
     accept:
       [
         "mean + std * noise",
+        "mean - (-std * noise)",
+        "(mean) + (std * noise)",
         "mean + noise * std",
         "std * noise + mean",
         "noise * std + mean",
@@ -388,7 +390,7 @@ exercises:
     prompt: |
       Two encoders give a Gaussian code for the same audio clip. Both report mean $1$. Their variances are $9$ and $4$, in that order. With a shared standard Gaussian noise draw of $-2$, how much greater is the second encoder's code than the first one's?
     answer: 2
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The square roots of the variances give standard deviations $3$ and $2$, so the codes are $-5$ and $-3$. The second code is greater by $2$.
   - id: vaes-kl-match
@@ -427,7 +429,7 @@ exercises:
     params:
       m: { min: 3, max: 6 }
     answer_expr: "m ^ 2 / 2"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     prompt: |
       A Gaussian VAE has encoder mean ${{=m}}$ and variance $1$ for one code, with a standard Gaussian prior. What is its KL penalty using natural logs?
     solution: |
@@ -469,7 +471,7 @@ exercises:
 
       print(round(gaussian_kl(0, 4, 1.386), 2))
     answer: 0.81
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The mean contributes zero, and the spread contributes $(4-1-1.386)/2=0.807$. The call rounds that to $0.81$.
   - id: vaes-loss-code
@@ -486,6 +488,7 @@ exercises:
     accept:
       [
         "kl - log_score",
+        "kl + (-1) * log_score",
         "-log_score + kl",
         "kl + (-log_score)",
         "(-log_score) + kl",
@@ -581,7 +584,7 @@ exercises:
     prompt: |
       An encoder for a Gaussian VAE outputs mean $-2$ and standard deviation $3$. A standard Gaussian noise draw produces code $4$. What was the noise draw?
     answer: 2
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: The code is the mean plus the scaled draw, so the scaled draw is $4-(-2)=6$. Divide by the standard deviation to get $2$.
   - id: vaes-review-variance
     dimension: math
@@ -592,7 +595,7 @@ exercises:
     prompt: |
       A VAE uses a single Gaussian code with encoder mean $1$ and standard deviation $2$. The prior is standard Gaussian. Use $1.386$ for $\ln 4$. The average reconstruction log score is $-2$. What is the negative ELBO? Round to two decimal places.
     answer: 3.31
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: Square the standard deviation to get variance $4$. The KL is $(1^2+4-1-1.386)/2=1.307$. Subtract the average reconstruction log score to get $1.307-(-2)=3.307$, which rounds to $3.31$.
   - id: vaes-review-bug
     dimension: implementation
@@ -638,6 +641,7 @@ exercises:
     accept:
       [
         "var - 1 - log_var",
+        "var + (-1) - log_var",
         "var - log_var - 1",
         "var - (1 + log_var)",
         "var - (log_var + 1)",
@@ -748,7 +752,7 @@ exercises:
     prompt: |
       A VAE can use two codes, low and high. The prior probability of low is $a$. The decoder's probabilities of a stripe with low and high are $b$ and $c$, respectively. Write the model's overall stripe probability in terms of $a$, $b$ and $c$. Type `*` for multiplication.
     answer: "a*b + (1-a)*c"
-    variables: { a: [0.1, 0.9], b: [0.1, 0.4], c: [0.5, 0.9] }
+    variables: { a: [0.1, 0.9], b: [0.1, 0.9], c: [0.1, 0.9] }
     solution: The high code gets the remaining prior probability $1-a$. Weight each decoder probability by its code's prior and add the results.
   - id: vaes-recall-bound-say
     dimension: conceptual
@@ -809,7 +813,7 @@ exercises:
     prompt: |
       For one input, $r$ is the decoder's average log-likelihood over codes from the encoder, and $k$ is the KL divergence from the encoder's distribution to the prior. Write the ELBO in terms of $r$ and $k$.
     answer: "r - k"
-    variables: { r: [-9, -1], k: [0, 5] }
+    variables: { r: [-9, 4], k: [0, 5] }
     solution: The bound rewards the reconstruction log score and subtracts the KL penalty, giving $r-k$.
   - id: vaes-recall-sampling-say
     dimension: conceptual

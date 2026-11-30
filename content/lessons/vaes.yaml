@@ -14,7 +14,7 @@ recap:
 where_this_fits: |
   ### What is a variational autoencoder?
 
-  A **variational autoencoder**, or **VAE**, is a probabilistic model that generates data from hidden codes. Its encoder learns to approximate the model's distribution of codes given an observed input. For example, it can describe the possible codes for an image with a bell curve. **Variational** refers to fitting that approximation by optimising a training score.
+  A **variational autoencoder**, or **VAE**, is a probabilistic model that generates data from hidden codes. Its encoder learns to approximate the model's distribution of codes given an observed input. For example, it can describe the possible codes for an image with a bell curve. **Variational** refers to choosing an approximate distribution from a family, such as bell curves, by optimising a training score.
 
   An ordinary autoencoder learns to copy an input through a code. A VAE also has a starting distribution of codes. Drawing from it lets the VAE generate an example without an input image.
 knowledge_points:
@@ -93,11 +93,11 @@ knowledge_points:
     tldr: |
       - Use the encoder to draw codes for an image. Ask the decoder to score the observed image for each code.
       - The encoder pays a penalty for moving its distribution away from the prior.
-      - The resulting score can reach the model's log-likelihood for the input or fall below it.
+      - The exact average minus the penalty gives a bound on the input's log-likelihood. An estimate using sampled codes can exceed the input's log-likelihood.
     explain: |
       ### Score the observed image
 
-      The **evidence lower bound**, or **ELBO**, is a training score at or below $\ln p(x)$. Here **evidence** means the marginal likelihood $p(x)$. We can estimate the ELBO using encoder draws even when $p(x)$ is hard to compute. Raising the ELBO raises the floor on $\ln p(x)$, and the gap can change.
+      The **evidence lower bound**, or **ELBO**, is a training score at or below $\ln p(x)$. Here **evidence** means the marginal likelihood $p(x)$. Encoder draws give an estimate even when $p(x)$ is hard to compute. The exact ELBO is a bound. A sample estimate can even exceed the log-likelihood. Raising the ELBO raises the floor on $\ln p(x)$, and the gap can change.
 
       To get the **reconstruction term**, keep the image fixed and average its decoder log scores over encoder codes. For the stripe, this gives $\tfrac13\ln(1/4)+\tfrac23\ln(3/4)$.
 
@@ -111,7 +111,7 @@ knowledge_points:
 
       ### What makes it a bound?
 
-      Let's find the gap $\ln p(x)-\mathcal L(x)$ by comparing the encoder with the true posterior.
+      Suppose the observed input has positive likelihood and the log scores below are finite on encoder draws. We find $\ln p(x)-\mathcal L(x)$ by comparing the encoder with the true posterior.
 
       1. Use the stripe calculation in symbols. The true posterior is $p(z)p(x\mid z)/p(x)$. Take logs.
          $$\ln p(z\mid x)=\ln p(z)+\ln p(x\mid z)-\ln p(x)$$
@@ -181,7 +181,7 @@ knowledge_points:
 
       Keep $\epsilon$ fixed and increase the encoder's mean by $0.1$. The code increases by $0.1$. If the decoder's score improves as the code increases, that points toward raising the encoder's mean to improve reconstruction. In training, the KL penalty also affects the update.
 
-      To estimate the average reconstruction term, we want several codes from the same encoder distribution. Draw $\epsilon$ independently for each code, then average the decoder log scores for those codes.
+      One code from the encoder gives an estimate of the average reconstruction term. Averaging decoder log scores over more independent draws makes the estimate less variable.
 
       ### When one bell is too simple
 

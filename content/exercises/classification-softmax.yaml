@@ -408,7 +408,7 @@ exercises:
     est_minutes: 2
     prompt:
       For one image, a softmax classifier assigns dog a probability of ${{=k}}/10$. The image shows a dog,
-      and the classifier's bias for dog is ${{=b}}$. What is that bias after one gradient-descent step on
+      and a bias added only to the dog score is ${{=b}}$. What is that bias after one gradient-descent step on
       this example's natural-log cross-entropy loss with learning rate $0.1$? Give two decimal places.
     params:
       k:
@@ -481,7 +481,7 @@ exercises:
     est_minutes: 3
     prompt:
       A digit reader uses feature $x=3$. The score for digit 7 is $z_7=w_7x+b_7$, with weight $w_7$
-      and bias $b_7$. Its softmax probability for 7 is 0.20, and the true digit is 7. Find the
+      and bias $b_7$. Other digit scores do not depend on $w_7$. Its softmax probability for 7 is 0.20, and the true digit is 7. Find the
       natural-log cross-entropy loss slope with respect to $w_7$, to two decimal places.
     answer: -2.4
     tolerance: { abs: 0.005 }
@@ -499,7 +499,7 @@ exercises:
     difficulty: 3
     est_minutes: 5
     prompt: "An image classifier gives cat, dog and bird scores $(3,1,1)$. The image shows a bird. Find (1) the softmax probability vector, (2) the cross-entropy loss using natural logs, and (3) the loss gradient with respect to the scores. Round only the final results to two decimal places."
-    solution: "Divide $(e^3,e,e)$ by $e^3+2e$ to get probabilities about $(0.79,0.11,0.11)$. Bird is true, so the loss is $-\\ln(e/(e^3+2e))\\approx2.24$. Subtracting $(0,0,1)$ from the unrounded probabilities gives slopes about $(0.79,0.11,-0.89)$."
+    solution: "Divide $(e^3,e,e)$ by $e^3+2e$ to get probabilities about $(0.79,0.11,0.11)$. The rounded entries add to 1.01, while the unrounded probabilities sum to 1. Bird is true, so the loss is $-\\ln(e/(e^3+2e))\\approx2.24$. Subtracting $(0,0,1)$ from the unrounded probabilities gives slopes about $(0.79,0.11,-0.89)$."
     rubric:
       - id: probabilities
         criterion: Give the softmax probability vector, approximately $(0.79,0.11,0.11)$ in cat, dog, bird order.
@@ -513,7 +513,7 @@ exercises:
         criterion: Give the score gradient, approximately $(0.79,0.11,-0.89)$ in cat, dog, bird order.
         weight: 1
         required: true
-    exemplar: "Divide $(e^3,e,e)$ by $e^3+2e$ to get probabilities about $(0.79,0.11,0.11)$. Bird is true, so the loss is $-\\ln(e/(e^3+2e))\\approx2.24$. Subtracting $(0,0,1)$ from the unrounded probabilities gives slopes about $(0.79,0.11,-0.89)$."
+    exemplar: "Divide $(e^3,e,e)$ by $e^3+2e$ to get probabilities about $(0.79,0.11,0.11)$. The rounded entries add to 1.01, while the unrounded probabilities sum to 1. Bird is true, so the loss is $-\\ln(e/(e^3+2e))\\approx2.24$. Subtracting $(0,0,1)$ from the unrounded probabilities gives slopes about $(0.79,0.11,-0.89)$."
   - id: sm-recall-softmax-say
     dimension: conceptual
     type: explain
@@ -653,7 +653,7 @@ exercises:
     knowledge_point: sm-gradient
     difficulty: 1
     est_minutes: 0.5
-    prompt: A softmax classifier takes one gradient descent step on cross-entropy for one labelled example, updating only its class biases. What happens to the class scores?
+    prompt: A classifier with several classes and finite scores takes one gradient-descent step with a positive rate on softmax cross-entropy for one labelled example. It updates only its class biases. What happens to the class scores?
     options:
       - id: a
         text: The true class's score goes up and every other score goes down.
@@ -675,7 +675,7 @@ exercises:
     knowledge_point: sm-gradient
     difficulty: 1
     est_minutes: 0.5
-    prompt: For softmax with natural-log cross-entropy, write the loss slope against one class score using its probability $p$ and one-hot label $y$.
+    prompt: For softmax with natural-log cross-entropy, write the loss slope against one class score using its probability $p$ and its one-hot label entry $y$.
     answer: p-y
     variables: { "p": [0.05, 0.95], "y": { "values": [0, 1] } }
     solution: The score slope is $p-y$.

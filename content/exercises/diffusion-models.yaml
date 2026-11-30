@@ -52,7 +52,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: A single pixel brightness before step $t$ is $x_{t-1} = {{= x0}}$, the noise schedule value is $\beta_t = 0.36$, and the standard Gaussian noise draw is $\epsilon_t = {{= eps}}$. What is the noisy value $x_t$ after one forward diffusion step? Give an exact decimal.
+    prompt: A single normalized pixel value before step $t$ is $x_{t-1} = {{= x0}}$, the noise schedule value is $\beta_t = 0.36$, and the standard Gaussian noise draw is $\epsilon_t = {{= eps}}$. What is the noisy value $x_t$ after one forward diffusion step? Give an exact decimal.
     params:
       x0: { min: -2, max: 2, step: 0.5 }
       eps: { min: -2, max: 2, step: 0.5 }
@@ -64,7 +64,7 @@ exercises:
       - "abs((0.8 * x0 + 0.6 * eps) - (0.64 * x0 + 0.36 * eps)) > 0.01"
       - "abs((0.8 * x0 + 0.6 * eps) - (0.6 * x0 + 0.8 * eps)) > 0.01"
     answer_expr: "0.8 * x0 + 0.6 * eps"
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000000001 }
     common_wrong:
       - answer_expr: "0.64 * x0 + 0.36 * eps"
         category: misapplied_technique
@@ -195,7 +195,7 @@ exercises:
       - "abs((1 - b1) * (1 - b2) - (1 - b1 - b2)) > 0.005"
       - "abs((1 - b1) * (1 - b2) - (b1 * b2)) > 0.005"
     answer_expr: "(1 - b1) * (1 - b2)"
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000000001 }
     common_wrong:
       - answer_expr: "1 - b1 - b2"
         category: misapplied_technique
@@ -251,6 +251,12 @@ exercises:
       - "(1 - beta_t) * running"
       - "running - running * beta_t"
       - "running - beta_t * running"
+      - "(running * (1.0 - beta_t))"
+      - "(running * (1 - beta_t))"
+      - "((1.0 - beta_t) * running)"
+      - "((1 - beta_t) * running)"
+      - "(running - running * beta_t)"
+      - "(running - beta_t * running)"
     solution: At each step, $\alpha_t = 1 - \beta_t$, and $\bar\alpha_t = \bar\alpha_{t-1} \cdot \alpha_t$, so we update `running = running * (1.0 - beta_t)`.
 
   - id: diff-jump-large-t
@@ -339,11 +345,11 @@ exercises:
       - "abs(((e1 - p1)^2 + (e2 - p2)^2) - p1) > 0.01"
       - "abs(((e1 - p1)^2 + (e2 - p2)^2) - p2) > 0.01"
     answer_expr: "(e1 - p1)^2 + (e2 - p2)^2"
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "abs(e1 - p1) + abs(e2 - p2)"
         category: misunderstood_definition
-        feedback: $L_{\text{simple}}$ uses squared differences, rather than absolute differences.
+        feedback: Square each coordinate difference and add those squares without dividing by the number of entries.
       - answer_expr: "((e1 - p1)^2 + (e2 - p2)^2) / 2"
         category: misapplied_technique
         feedback: The squared Euclidean norm $\|\epsilon - \hat\epsilon\|^2$ sums the squared entry errors without dividing by $2$.
@@ -486,7 +492,7 @@ exercises:
       - "abs(((xt - 0.45 * eh) / 0.8) - (xt - 0.45 * eh)) > 0.01"
       - "abs(((xt - 0.45 * eh) / 0.8) - xt) > 0.01"
     answer_expr: "(xt - 0.45 * eh) / 0.8"
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000000001 }
     common_wrong:
       - answer_expr: "xt - 0.45 * eh"
         category: math_error
@@ -547,12 +553,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: Why is generating a single image with a standard $T = 1000$ diffusion model much slower than generating one with a single-pass decoder?
+    prompt: Why does the original $T = 1000$ diffusion sampler need more sequential network evaluations per image than a single-pass decoder?
     options:
       - id: a
         text: The reverse chain must run the neural network $1000$ times in sequence because each step needs the previous output $x_t$.
         correct: true
-        feedback: Keeping $\beta_t$ tiny requires many sequential denoising steps that cannot be run in parallel for one image.
+        feedback: In this sampler, each step depends on the previous result for that image.
       - id: b
         text: The forward process must run $1000$ times during sampling before the reverse process can start.
         correct: false
@@ -588,7 +594,7 @@ exercises:
         criterion: Mention that intermediate reverse steps add fresh noise $\sigma_t z$ for diversity and set $z = 0$ at the final step $t = 1$.
         weight: 0.5
         required: false
-    exemplar: A diffusion model's fixed forward process gradually corrupts clean data $x_0$ by scaling it down and adding fresh Gaussian noise at each step in a variance-preserving way. During training, we avoid running hundreds of sequential steps by using the closed-form jump with cumulative product $\bar\alpha_t$ to create $x_t$ directly from $x_0$ and a single standard Gaussian draw $\epsilon$. A shared neural network reads $(x_t, t)$ and is trained with squared error to predict that added noise $\epsilon$. To generate a new example, we draw pure standard Gaussian noise $x_T$ and step backward from $t = T$ to $1$, subtracting a scaled fraction of the predicted noise at each step (adding smaller fresh noise for $t > 1$ and setting $z = 0$ at $t = 1$). Its main limitation is slow generation, because sampling runs the network hundreds of sequential times for one output.
+    exemplar: A diffusion model's fixed forward process gradually corrupts clean data $x_0$ by scaling it down and adding fresh independent Gaussian noise at each step. This keeps a coordinate’s variance at 1 when it starts at 1. During training, we avoid running hundreds of sequential steps by using the closed-form jump with cumulative product $\bar\alpha_t$ to create $x_t$ directly from $x_0$ and a single standard Gaussian draw $\epsilon$. A shared neural network reads $(x_t, t)$ and is trained with squared error to predict that added noise $\epsilon$. To generate a new example, we draw pure standard Gaussian noise $x_T$ and step backward from $t = T$ to $1$, subtracting a scaled fraction of the predicted noise at each step (adding scaled fresh noise for $t > 1$ and setting $z = 0$ at $t = 1$). Its main limitation is slow generation, because sampling runs the network hundreds of sequential times for one output.
     solution: Cover the fixed forward noising and closed-form jump, noise-prediction training with squared error, and iterative reverse sampling from pure noise along with its sequential speed bottleneck.
 
   # --- Standalone Review Questions (non-template, non-lesson_only) ---
@@ -598,7 +604,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 3
-    prompt: A single pixel brightness is $x_0 = 2.0$. One forward diffusion step uses noise variance $\beta_1 = 0.36$ and standard Gaussian noise draw $\epsilon_1 = -1.0$. What is $x_1$?
+    prompt: A single normalized pixel value is $x_0 = 2.0$. One forward diffusion step uses noise variance $\beta_1 = 0.36$ and standard Gaussian noise draw $\epsilon_1 = -1.0$. What is $x_1$?
     answer: 1.0
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -618,7 +624,7 @@ exercises:
     est_minutes: 3
     prompt: A three-step diffusion schedule uses constant noise variance $\beta_1 = \beta_2 = \beta_3 = 0.2$. What is the cumulative signal product $\bar\alpha_3 = \alpha_1 \alpha_2 \alpha_3$? Give an exact decimal.
     answer: 0.512
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.4
         category: misapplied_technique
@@ -701,6 +707,16 @@ exercises:
       - "x / sig - noi * eh / sig"
       - "x / sig - (eh * noi) / sig"
       - "x / sig - eh * noi / sig"
+      - "((x - noi * eh) / sig)"
+      - "((x - eh * noi) / sig)"
+      - "((1.0 / sig) * (x - noi * eh))"
+      - "((1 / sig) * (x - noi * eh))"
+      - "((1.0 / sig) * (x - eh * noi))"
+      - "((1 / sig) * (x - eh * noi))"
+      - "(x / sig - (noi * eh) / sig)"
+      - "(x / sig - noi * eh / sig)"
+      - "(x / sig - (eh * noi) / sig)"
+      - "(x / sig - eh * noi / sig)"
     solution: Rearranging $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1-\bar\alpha_t}\, \epsilon$ gives $\hat x_0 = (x_t - \sqrt{1-\bar\alpha_t}\,\hat\epsilon) / \sqrt{\bar\alpha_t}$, which is `(x - noi * eh) / sig`.
 
   - id: diff-rev-conceptual-1
@@ -840,7 +856,7 @@ exercises:
       - id: a
         text: The cumulative product $\bar\alpha_t = \alpha_1 \alpha_2 \cdots \alpha_t$
         correct: true
-        feedback: Multiplying each step's retention factor $\alpha_s = 1 - \beta_s$ gives the remaining signal variance $\bar\alpha_t$.
+        feedback: Multiplying each step's retention factor $\alpha_s = 1 - \beta_s$ gives the fraction $\bar\alpha_t$ of the original signal variance that remains.
       - id: b
         text: The single-step noise variance $\beta_t$
         correct: false
@@ -849,7 +865,7 @@ exercises:
         text: The single-step retention factor $\alpha_t = 1 - \beta_t$
         correct: false
         feedback: $\alpha_t$ is only for step $t$; you need the product across steps $1$ through $t$ for the cumulative signal fraction.
-    solution: $\bar\alpha_t = \alpha_1 \cdots \alpha_t$ is the cumulative signal variance remaining after $t$ forward steps.
+    solution: $\bar\alpha_t = \alpha_1 \cdots \alpha_t$ is the factor multiplying the original signal variance after $t$ forward steps.
 
   - id: diff-recall-jump-formula
     knowledge_point: diff-closed-form-jump
@@ -937,7 +953,7 @@ exercises:
     prompt: In one or two sentences, how does a diffusion model generate a new example from scratch, and what happens to the extra noise term $\sigma_t z$ at the final step $t = 1$?
     rubric:
       - id: reverse-chain
-        criterion: Explain that generation draws pure standard Gaussian noise $x_T$ and steps backward from $t = T$ down to $t = 1$ using the trained noise predictor to remove noise at each step.
+        criterion: Explain that generation draws pure standard Gaussian noise $x_T$ and steps backward from $t = T$ down to $t = 1$ using the trained noise predictor to compute each reverse update.
         weight: 1
         required: true
       - id: final-z-zero
@@ -983,5 +999,5 @@ exercises:
       x: [-2, 2]
       p: [-2, 2]
       b: [0.05, 0.5]
-      a: [0.05, 0.9]
+      a: [0.05, 0.5]
     solution: With $\alpha_t = 1 - \beta_t$, the reverse mean is $\frac{1}{\sqrt{1-\beta_t}}\left(x_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\hat\epsilon\right)$, written `(x - (b / sqrt(1 - a)) * p) / sqrt(1 - b)`.

@@ -47,7 +47,7 @@ knowledge_points:
       <path d="M505 118 L537 118" stroke="#3b82f6" stroke-width="2" fill="#ffffff" fill-opacity="0" marker-end="url(#gan1-arrow)"/>
       <text x="332" y="66" text-anchor="middle" fill="#f59e0b">G(z)</text>
       <text x="332" y="176" text-anchor="middle" fill="#10b981">x</text>
-      <text x="320" y="226" text-anchor="middle" fill="#737373">D scores one sample at a time: high for real data, low for G(z)</text>
+      <text x="320" y="226" text-anchor="middle" fill="#737373">Training rewards D for high scores on real data and low scores on G(z)</text>
       </g>
       </svg>
       ```
@@ -89,12 +89,12 @@ knowledge_points:
     tldr: |
       - Both networks play one game built from binary cross-entropy.
       - The discriminator maximizes the game score; the generator minimizes it.
-      - For any fixed generator, the optimal discriminator outputs real likelihood divided by real plus generated likelihood.
+      - For a fixed generator, an ideal discriminator takes the real density divided by the sum of both densities wherever that sum is positive.
       - When the two distributions match, the optimal discriminator outputs one half on samples from either source.
     explain: |
       ### One shared value function
 
-      In step 1, $D$ wanted $D(x)$ near $1$ for real samples and $D(G(z))$ near $0$ for generated samples, while $G$ wanted $D(G(z))$ near $1$. To write both goals in one formula, we write $\mathbb{E}_{x\sim p}[\text{quantity}]$ for the **expected value**: the probability-weighted average of that quantity when $x$ is sampled from distribution $p$.
+      Write $\mathbb{E}_{x\sim p}[\text{quantity}]$ for the **expected value**, the probability-weighted average when $x$ is drawn from $p$. This lets us combine both goals.
 
       The **GAN minimax game** is a two-player **zero-sum game**, where one player's gain is the other's loss. Both networks compete over one **value function** $V(D,G)$:
 
@@ -106,11 +106,11 @@ knowledge_points:
 
       $$\hat V(D,G) = \frac{1}{m}\sum_{i=1}^{m}\left[\ln D(x^{(i)}) + \ln(1 - D(G(z^{(i)})))\right].$$
 
-      Notice that $-\hat V(D,G)$ sums the binary cross-entropy loss on $m$ real samples (label $1$) and $m$ generated samples (label $0$), divided by $m$. Because of the minus sign, maximizing $V$ with respect to $D$ minimizes binary cross-entropy, pushing $D(x)$ towards $1$ and $D(G(z))$ towards $0$. Minimizing $V$ with respect to $G$ affects only the second term, pushing $G$ to produce samples where $D(G(z))$ is closer to $1$ so $\ln(1-D(G(z)))$ becomes more negative.
+      The negative value $-\hat V$ is total binary cross-entropy divided by $m$. Maximizing $\hat V$ trains $D$ to score real samples near $1$ and generated samples near $0$. Changing $G$ affects only the second term. To lower it, $G$ must raise $D(G(z))$.
 
       ### The optimal discriminator and the game's equilibrium
 
-      Hold $G$ fixed. At $x$, the real density $a=p_{\text{data}}(x)$ and generated density $b=p_g(x)$ give the term $f(d)=a\ln d + b\ln(1-d)$, where $d=D(x)$. When both densities are positive, set $f'(d)=0$.
+      A probability density describes how concentrated the probability is near each input. Hold $G$ fixed and let an ideal discriminator choose any output between $0$ and $1$, inclusive, at each input. At $x$, the real density $a=p_{\text{data}}(x)$ and generated density $b=p_g(x)$ give the term $f(d)=a\ln d + b\ln(1-d)$, where $d=D(x)$. When both densities are positive, set $f'(d)=0$.
 
       $$
       \begin{aligned}
@@ -120,7 +120,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The second derivative is $-a/d^2 - b/(1-d)^2 < 0$, so this is a maximum. If only real data occurs at $x$, the score is highest at $d=1$. If only generated data occurs there, the score is highest at $d=0$. A sigmoid discriminator can approach these endpoints. This gives the **optimal discriminator** wherever either density is positive.
+      The **second derivative** measures how the slope changes. Here it is $-a/d^2-b/(1-d)^2<0$. The slope falls through zero, so this point is the maximum. If $a>0$ and $b=0$, the score is highest at $d=1$. If $b>0$ and $a=0$, the score is highest at $d=0$. A sigmoid approaches the endpoints as its score tends to either infinity. This gives the **optimal discriminator** wherever either density is positive.
 
       $$D^*_G(x) = \frac{p_{\text{data}}(x)}{p_{\text{data}}(x) + p_g(x)}.$$
 
@@ -155,7 +155,7 @@ knowledge_points:
       1. **Evaluate $\hat V(D,G)$ on one batch.** Suppose $D$ outputs $0.8$ on both real samples and $0.2$ on both generated samples.
          $$\hat V(D,G) = \frac{1}{2}\left[\ln(0.8)+\ln(1-0.2)+\ln(0.8)+\ln(1-0.2)\right] = 2\ln(0.8) \approx -0.45$$
 
-      2. **Evaluate the equilibrium value.** When $p_g = p_{\text{data}}$ and $D^*_G$ outputs $0.5$ on every sample, the game reaches its global minimum against an optimal discriminator.
+      2. **Evaluate the equilibrium value.** If the generator can match the real distribution, the value against an ideal optimal discriminator is globally minimized when $p_g=p_{\text{data}}$. On samples from that distribution, $D^*_G$ returns $0.5$.
          $$V(D^*_G,G) = \ln(0.5)+\ln(0.5) = -\ln 4 \approx -1.39$$
 
       3. **Check $D^*_G(x)$ at three separate points.** Plug $p_{\text{data}}(x)$ and $p_g(x)$ into $D^*_G(x)=\frac{p_{\text{data}}(x)}{p_{\text{data}}(x)+p_g(x)}$:
@@ -163,7 +163,7 @@ knowledge_points:
       | $p_{\text{data}}(x)$ | $p_g(x)$ | $D^*_G(x)$ | Interpretation |
       | --- | --- | --- | --- |
       | $0.6$ | $0.2$ | $0.75$ | Real data is three times as dense here |
-      | $0.4$ | $0.4$ | $0.50$ | Both distributions match here |
+      | $0.4$ | $0.4$ | $0.50$ | The densities are equal at this point |
       | $0.1$ | $0.3$ | $0.25$ | Generated data is three times as dense here |
 
       When $p_g$ matches $p_{\text{data}}$, the optimal discriminator outputs $0.5$ on samples from either distribution, and $V(D^*_G, G)$ equals $-\ln 4$.
@@ -205,7 +205,7 @@ knowledge_points:
 
       Be careful about what "freezing $D$" means during the generator step. We do not update $\theta_d$, yet we still multiply by $D$'s current weights in the chain rule so gradients can reach $\theta_g$. Blocking gradients through $D$ would give the generator zero gradient and stop it from learning.
     worked: |
-      Let's run one full alternating step ($k=1$, $m=1$) on $G(z)=z+b_g$ and $D(x)=\sigma(w_d x+b_d)$, starting at $b_g=0$, $w_d=0$, $b_d=0$, with real sample $x=4$, noise $z=0$, and learning rate $\eta=0.5$.
+      Let's run one full alternating step ($k=1$, $m=1$) on $G(z)=z+b_g$ and $D(x)=\sigma(w_d x+b_d)$, starting at $b_g=0$, $w_d=0$, $b_d=0$, with real sample $x=4$ and learning rate $\eta=0.5$. Choose a noise input of $0$ for each phase so we can follow the arithmetic.
 
       1. **Run the discriminator forward pass.** Both inputs have score $0$, so both get probability $0.5$.
          $$\tilde x = 0+0=0,\qquad D(4)=\sigma(0)=0.5,\qquad D(0)=\sigma(0)=0.5$$
@@ -232,17 +232,18 @@ knowledge_points:
       def sigmoid(s):
           return 1.0 / (1.0 + math.exp(-s))
 
-      x_real, z, eta = 4.0, 0.0, 0.5
+      x_real, z_d, z_g, eta = 4.0, 0.0, 0.0, 0.5
       b_g, w_d, b_d = 0.0, 0.0, 0.0
 
       # 1. Update discriminator (ascent on V, generator frozen)
-      x_fake = z + b_g
+      x_fake = z_d + b_g
       d_real = sigmoid(w_d * x_real + b_d)
       d_fake = sigmoid(w_d * x_fake + b_d)
       w_d += eta * ((1.0 - d_real) * x_real - d_fake * x_fake)
       b_d += eta * ((1.0 - d_real) - d_fake)
 
       # 2. Update generator (descent on ln(1 - D(G(z))), discriminator frozen)
+      x_fake = z_g + b_g
       d_fake = sigmoid(w_d * x_fake + b_d)
       d_loss_d_bg = (-d_fake) * w_d * 1.0
       b_g -= eta * d_loss_d_bg
@@ -261,15 +262,15 @@ knowledge_points:
     key_prereqs: [derivatives, logistic-regression, backpropagation]
     title: "Keep gradients strong and outputs diverse"
     tldr: |
-      - Early in training, $D$ rejects generated samples easily, leaving the minimax generator curve nearly flat.
-      - Minimizing $-\ln D(G(z))$ for $G$ keeps early gradients strong with the same equilibrium.
+      - When $D$ confidently rejects a generated sample, the minimax loss is nearly flat as a function of its score.
+      - The non-saturating loss $-\ln D(G(z))$ gives a larger score slope in magnitude there.
       - Mode collapse happens when $G$ maps many noise inputs to the same few outputs.
     explain: |
       ### Why the minimax generator gradient vanishes
 
-      After a few early discriminator updates, $G$'s outputs still look very different from real data, so $D$ quickly learns to reject them with high confidence. On a generated sample, $D$'s score $s$ is large and negative, and $d=D(G(z))=\sigma(s)$ is close to $0$.
+      If $G$'s first outputs look very different from real data, $D$ may learn to reject them with high confidence. On a generated sample, $D$'s score $s$ is large and negative, and $d=D(G(z))=\sigma(s)$ is close to $0$.
 
-      In step 3, we found that the minimax generator objective $L_{\text{mm}}=\ln(1-\sigma(s))$ has score slope $-d$. When $d\approx 0$, that slope is also near $0$: the curve **saturates** (flattens out), leaving $G$ with almost zero gradient right when $G$ is performing worst.
+      In step 3, we found that the minimax generator objective $L_{\text{mm}}=\ln(1-\sigma(s))$ has score slope $-d$. When $d\approx 0$, that slope is also near $0$: the curve **saturates** (flattens out), making this factor of the generator gradient small.
 
       Goodfellow et al. (2014) replace only the generator's objective with the **non-saturating generator loss**: keep $D$'s objective unchanged, and train $G$ to maximize $\ln D(G(z))$, or equivalently minimize
 
@@ -300,7 +301,7 @@ knowledge_points:
 
       A **mode** is a peak or distinct group in the real data distribution. For example, server response times might cluster around $x=2$ and $x=8$ milliseconds. In **mode collapse**, the generator maps many different noise inputs $z$ to the same small set of outputs and misses the rest of $p_{\text{data}}$. When $D$ stays fixed, each noise input is rewarded for producing a sample that $D$ scores highly. Many inputs can end up in the same high-scoring region. When $D$ learns to reject those outputs, $G$ can jump to another region and the cycle can repeat.
 
-      Two practical limitations follow from this design (Goodfellow et al., 2014). First, $D$ and $G$ must stay synchronized—in particular, $G$ should not take many steps without updating $D$, or mode collapse can occur. Second, a GAN gives no explicit formula for $p_g(x)$: we can draw synthetic samples from $G$, yet we cannot directly compute the exact probability density of a test example $x$.
+      The original training loop updates $D$ regularly so it can respond to changes in $G$. In a typical GAN, $G$ gives us a way to draw samples. The training loop does not need to evaluate the generated density $p_g(x)$, which is often hard to compute.
     worked: |
       Let's compare the score slope of the minimax objective $L_{\text{mm}}=\ln(1-\sigma(s))$ and the non-saturating loss $L_{\text{ns}}=-\ln\sigma(s)$ when $D$ confidently rejects a generated sample at $s=-3$, and when $D$ is undecided at $s=0$.
 
@@ -319,7 +320,7 @@ knowledge_points:
       | $-2$ | $0.119$ | $-0.119$ | $-0.881$ |
       | $0$ | $0.500$ | $-0.500$ | $-0.500$ |
 
-      At $s=-3$, the non-saturating score slope is about $20$ times stronger than the minimax slope, preventing the score-slope factor in the generator's gradient from vanishing early in training (when the discriminator's downstream weights are non-zero).
+      At $s=-3$, the non-saturating score slope is about $20$ times as large in magnitude as the minimax slope. The final gradient still depends on the slopes from the score back to the generator weights.
     problems:
       - gan-failures-basics
       - gan-failures-self-explain
@@ -330,8 +331,8 @@ knowledge_points:
 final: gans-explain
 summary: |
   - A GAN trains two networks against each other. Here the generator $G(z;\theta_g)$ maps random noise $z\sim p_z$ to synthetic samples. The discriminator $D(x;\theta_d)\in(0,1)$ estimates the probability that a sample is real.
-  - Both networks play the minimax game $\min_G\max_D V(D,G)$. For a fixed $G$, the optimal discriminator is $D^*_G(x)=\frac{p_{\text{data}}(x)}{p_{\text{data}}(x)+p_g(x)}$ wherever $p_{\text{data}}(x)+p_g(x)>0$, reaching $D^*_G(x)=\frac{1}{2}$ and $V=-\ln 4$ when $p_g=p_{\text{data}}$.
+  - Both networks play the minimax game $\min_G\max_D V(D,G)$. For a fixed $G$, an ideal discriminator with freely chosen outputs in $[0,1]$ has optimum $D^*_G(x)=\frac{p_{\text{data}}(x)}{p_{\text{data}}(x)+p_g(x)}$ wherever $p_{\text{data}}(x)+p_g(x)>0$, reaching $D^*_G(x)=\frac{1}{2}$ and $V=-\ln 4$ when $p_g=p_{\text{data}}$.
   - Training alternates $k$ gradient-ascent steps on $D$ with one gradient-descent step on $G$, backpropagating through $D$ while leaving $\theta_d$ unchanged.
-  - Switching the generator to the non-saturating loss $-\ln D(G(z))$ keeps early score slopes strong, while keeping $G$ and $D$ synchronized helps prevent mode collapse.
+  - The non-saturating loss $-\ln D(G(z))$ gives a stronger score slope for confidently rejected samples. Mode collapse can still leave the generator producing only a few kinds of output.
 
   **Next:** Diffusion models take a different route to generation, learning to reverse a gradual noising process step by step.
