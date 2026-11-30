@@ -12,9 +12,11 @@ export function chosenActivity(
     : session.activities.find((activity) => activity.id === session.current.activityId);
 }
 
+export const sessionQueryKeyRoot = ['session'] as const;
+
 export const activeSessionQueryOptions = () =>
   queryOptions({
-    queryKey: ['session', 'active'] as const,
+    queryKey: [...sessionQueryKeyRoot, 'active'] as const,
     queryFn: () =>
       getJson<ActiveSessionPayload | null>('/api/sessions/active', 'Could not load active session'),
   });
@@ -27,7 +29,7 @@ export const todayQueryOptions = () =>
 
 export const sessionQueryOptions = (id: string) =>
   queryOptions({
-    queryKey: ['session', id] as const,
+    queryKey: [...sessionQueryKeyRoot, id] as const,
     queryFn: () =>
       getJson<SessionPayload>(`/api/sessions/${encodeURIComponent(id)}`, 'Session not found'),
   });

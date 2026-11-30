@@ -21,7 +21,7 @@ export const Route = createFileRoute('/session/$id')({
   }),
   loaderDeps: ({ search }) => ({ activity: search.activity }),
   loader: async ({ context, params, deps }) => {
-    const session = await context.queryClient.ensureQueryData(sessionQueryOptions(params.id));
+    const session = await context.queryClient.fetchQuery(sessionQueryOptions(params.id));
     const queryClient = context.queryClient;
     const activity = chosenActivity(session, deps.activity);
     const activities = activity ? [activity] : [];

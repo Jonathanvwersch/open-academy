@@ -2,12 +2,9 @@ import type { TodayPayload } from '@open-academy/engine/api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { apiFetch } from '../../api/authenticated-fetch.js';
-import { todayQueryOptions } from './queries.js';
+import { invalidateSessionPlanQueries } from '../course/queries.js';
 
-export function useStartSession(
-  sessionKind: TodayPayload['sessionKind'],
-  onStarted?: (session: { id: string }) => void | Promise<void>,
-) {
+export function useStartSession(sessionKind: TodayPayload['sessionKind']) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   return useMutation({
@@ -21,13 +18,7 @@ export function useStartSession(
       return response.json() as Promise<{ id: string }>;
     },
     onSuccess: async ({ id }) => {
-      if (onStarted) {
-        await onStarted({ id });
-        return;
-      }
-      queryClient.setQueryData(todayQueryOptions().queryKey, (current) =>
-        current ? { ...current, activeSessionId: id } : current,
-      );
+      void invalidateSessionPlanQueries(queryClient);
       await navigate({ to: '/session/$id', params: { id } });
     },
   });

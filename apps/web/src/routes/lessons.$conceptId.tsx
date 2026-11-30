@@ -12,7 +12,7 @@ export const Route = createFileRoute('/lessons/$conceptId')({
     step: typeof search.step === 'string' ? search.step : undefined,
   }),
   loader: async ({ context, params }) => {
-    const payload = await context.queryClient.ensureQueryData(
+    const payload = await context.queryClient.fetchQuery(
       lessonReviewQueryOptions(params.conceptId),
     );
     for (const [id, exercise] of Object.entries(payload.checks)) {

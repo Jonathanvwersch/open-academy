@@ -6,7 +6,7 @@ import { Markdown } from '../../components/markdown.js';
 import { SessionSkeleton } from '../../components/skeletons.js';
 import { Button } from '../../components/ui/button.js';
 import { readBrowserStorage, writeBrowserStorage } from '../../lib/browser-storage.js';
-import { invalidateSidebarQueries } from '../course/queries.js';
+import { invalidateLearningProgressQueries } from '../course/queries.js';
 import { exerciseQueryOptions } from '../exercises/queries.js';
 import { LessonRunner } from '../lessons/lesson-runner.js';
 import { lessonQueryOptions, lessonRunQueryOptions } from '../lessons/queries.js';
@@ -286,6 +286,7 @@ export function SessionPage() {
       })
         .then((response) => {
           if (!response.ok) throw new Error('Replan failed');
+          void invalidateLearningProgressQueries(queryClient);
           return queryClient.invalidateQueries({ queryKey: ['session', id] });
         })
         .catch(() => writeBrowserStorage('sessionStorage', key, null));
@@ -460,7 +461,7 @@ export function SessionPage() {
             await saveActivityProgress(id, activity.id, { complete: true });
             await Promise.all([
               queryClient.invalidateQueries({ queryKey: ['session', id] }),
-              invalidateSidebarQueries(queryClient),
+              invalidateLearningProgressQueries(queryClient),
             ]);
           }}
         />

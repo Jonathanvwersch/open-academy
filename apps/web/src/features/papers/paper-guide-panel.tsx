@@ -7,8 +7,10 @@ import { apiFetch } from '../../api/authenticated-fetch.js';
 import { Markdown } from '../../components/markdown.js';
 import { Button } from '../../components/ui/button.js';
 import { Textarea } from '../../components/ui/textarea.js';
+import { invalidateLearningProgressQueries } from '../course/queries.js';
 import { FeedbackPanel } from '../exercises/feedback-panel.js';
-import { studyMapQueryOptions } from '../map/queries.js';
+import { sessionQueryKeyRoot } from '../sessions/queries.js';
+import { paperQueryOptions, papersQueryOptions } from './queries.js';
 
 const paperGuideStorageKey = 'papers:guide-open';
 const paperReadingGuide = `1. **First pass, about 10 minutes.** Read the title, abstract, introduction, section headings, figures and conclusion. Work out what the paper claims and whether it matters to you.
@@ -168,9 +170,9 @@ export function PaperGuidePanel({
               setNotes((current) => ({ ...current }));
               if (!progressCreated.current) {
                 progressCreated.current = true;
-                void queryClient.invalidateQueries({ queryKey: ['papers'] });
+                void queryClient.invalidateQueries({ queryKey: papersQueryOptions().queryKey });
               }
-              void queryClient.invalidateQueries({ queryKey: ['paper', paperId] });
+              void queryClient.invalidateQueries({ queryKey: paperQueryOptions(paperId).queryKey });
             }
           })
           .catch(() => {
@@ -219,10 +221,10 @@ export function PaperGuidePanel({
       setGradingReason(result.reason ?? null);
       setSubmitted(true);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['paper', paperId] }),
-        queryClient.invalidateQueries({ queryKey: ['papers'] }),
-        queryClient.invalidateQueries({ queryKey: ['course'] }),
-        queryClient.invalidateQueries({ queryKey: studyMapQueryOptions().queryKey }),
+        queryClient.invalidateQueries({ queryKey: paperQueryOptions(paperId).queryKey }),
+        queryClient.invalidateQueries({ queryKey: papersQueryOptions().queryKey }),
+        invalidateLearningProgressQueries(queryClient),
+        queryClient.invalidateQueries({ queryKey: sessionQueryKeyRoot }),
       ]);
     } catch {
       setSummaryError('Summary could not be saved. Check your connection and try again.');

@@ -1,4 +1,3 @@
-import type { CoursePayload } from '@open-academy/engine/api';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi } from '@tanstack/react-router';
 import { useState } from 'react';
@@ -8,21 +7,18 @@ import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
 import { Input } from '../../components/ui/input.js';
 import { Label } from '../../components/ui/label.js';
-import { courseQueryKeyRoot } from '../course/queries.js';
+import { invalidateLearningProgressQueries } from '../course/queries.js';
+import { sessionQueryKeyRoot } from '../sessions/queries.js';
 import { projectQueryOptions } from './queries.js';
 
 const Route = getRouteApi('/projects/$projectId');
 export function ProjectPage() {
   const { projectId } = Route.useParams();
   const [error, setError] = useState('');
-  const [evidence, setEvidence] = useState<string | null>(null);
-  const [reflection, setReflection] = useState<Array<{ id: string; prompt: string }> | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const queryClient = useQueryClient();
   const { data } = useSuspenseQuery(projectQueryOptions(projectId));
-  const visibleEvidence = evidence ?? data.evidence;
-  const visibleReflection = reflection ?? data.reflection;
 
   async function upload(file?: File) {
     if (!file || uploading) return;
@@ -48,9 +44,9 @@ export function ProjectPage() {
       const submission = result.submission;
       const evidenceText = result.evidence ?? 'Results recorded';
       const reflectionQuestions = result.reflection ?? [];
-      setEvidence(evidenceText);
-      setReflection(reflectionQuestions);
-      queryClient.setQueryData(projectQueryOptions(projectId).queryKey, (current) =>
+      const { queryKey } = projectQueryOptions(projectId);
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueryData(queryKey, (current) =>
         current
           ? {
               ...current,
@@ -61,18 +57,10 @@ export function ProjectPage() {
             }
           : current,
       );
-      queryClient.setQueriesData<CoursePayload>({ queryKey: courseQueryKeyRoot }, (current) =>
-        current
-          ? {
-              ...current,
-              units: current.units.map((unit) =>
-                unit.project?.id === projectId
-                  ? { ...unit, project: { ...unit.project, status } }
-                  : unit,
-              ),
-            }
-          : current,
-      );
+      await Promise.all([
+        invalidateLearningProgressQueries(queryClient),
+        queryClient.invalidateQueries({ queryKey: sessionQueryKeyRoot }),
+      ]);
       setError('');
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Invalid results file');
@@ -150,16 +138,16 @@ export function ProjectPage() {
           ) : null}
         </CardContent>
       </Card>
-      {visibleEvidence ? (
+      {data.evidence ? (
         <Card>
           <CardHeader>
             <CardTitle>Project evidence</CardTitle>
           </CardHeader>
           <CardContent>
-            <p>{visibleEvidence}</p>
+            <p>{data.evidence}</p>
             <h3 className="mt-4 font-medium">Reflection questions</h3>
             <div className="mt-3 space-y-4">
-              {visibleReflection.map((exercise) => (
+              {data.reflection.map((exercise) => (
                 <div key={exercise.id}>
                   <Markdown>{exercise.prompt}</Markdown>
                 </div>

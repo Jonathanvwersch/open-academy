@@ -5,13 +5,11 @@ import { apiFetch } from '../../api/authenticated-fetch.js';
 import { Badge } from '../../components/ui/badge.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
-import { studyMapQueryOptions } from '../map/queries.js';
 import { StreakCard } from '../progress/streak-card.js';
-import { todayQueryOptions } from '../sessions/queries.js';
 import { useStartSession } from '../sessions/start-session.js';
 import { CourseStartCard } from './course-start-card.js';
 import { LearnProgressCard } from './learn-progress-card.js';
-import { coursesQueryOptions, learnQueryOptions } from './queries.js';
+import { coursesQueryOptions, invalidateSessionPlanQueries, learnQueryOptions } from './queries.js';
 
 function formatXp(amount: number) {
   return `${amount < 0 ? '−' : '+'}${Math.abs(amount)}`;
@@ -27,20 +25,7 @@ export function LearnPage() {
     ? (data.activeSubjects.find((subject) => subject.id === data.focusSubjectId)?.title ??
       data.focusSubjectId)
     : null;
-  const enterSession = async ({ id }: { id: string }) => {
-    queryClient.setQueryData(learnQueryOptions().queryKey, (current) =>
-      current ? { ...current, activeSessionId: id } : current,
-    );
-    queryClient.setQueryData(todayQueryOptions().queryKey, (current) =>
-      current ? { ...current, activeSessionId: id } : current,
-    );
-    await navigate({ to: '/session/$id', params: { id } });
-    await queryClient.invalidateQueries({
-      queryKey: learnQueryOptions().queryKey,
-      refetchType: 'none',
-    });
-  };
-  const startSession = useStartSession(today.sessionKind, enterSession);
+  const startSession = useStartSession(today.sessionKind);
   const startChoice = useMutation({
     mutationFn: async (focusConceptId: string) => {
       const response = await apiFetch('/api/sessions', {
@@ -51,7 +36,10 @@ export function LearnPage() {
       if (!response.ok) throw new Error('Could not start the selected lesson');
       return response.json() as Promise<{ id: string }>;
     },
-    onSuccess: enterSession,
+    onSuccess: ({ id }) => {
+      void invalidateSessionPlanQueries(queryClient);
+      return navigate({ to: '/session/$id', params: { id } });
+    },
   });
   const focusSubject = useMutation({
     mutationFn: async (subjectId: string | null) => {
@@ -77,16 +65,7 @@ export function LearnPage() {
         queryClient.setQueryData(learnQueryOptions().queryKey, context.previous);
       }
     },
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: studyMapQueryOptions().queryKey });
-    },
-    onSettled: async () => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: learnQueryOptions().queryKey }),
-        queryClient.invalidateQueries({ queryKey: todayQueryOptions().queryKey }),
-        queryClient.invalidateQueries({ queryKey: ['session'] }),
-      ]);
-    },
+    onSettled: () => invalidateSessionPlanQueries(queryClient),
   });
 
   if (today.needsCourseChoice) {

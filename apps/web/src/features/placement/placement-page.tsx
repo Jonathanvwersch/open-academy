@@ -10,6 +10,7 @@ import { ExerciseForm } from '../exercises/exercise-form.js';
 import {
   placementAnswerMutationOptions,
   placementNextQueryOptions,
+  placementResultsQueryOptions,
   startPlacementMutationOptions,
 } from './queries.js';
 
@@ -40,6 +41,9 @@ export function PlacementPage({
       if (!runId) return;
       await queryClient.invalidateQueries({
         queryKey: placementNextQueryOptions(runId).queryKey,
+      });
+      await queryClient.invalidateQueries({
+        queryKey: placementResultsQueryOptions(runId).queryKey,
       });
     },
   });

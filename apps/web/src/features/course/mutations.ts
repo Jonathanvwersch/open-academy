@@ -9,11 +9,12 @@ import {
 } from './queries.js';
 
 type EnrollmentStatus = 'active' | 'paused';
+type CatalogCourseStatus = CourseCatalogPayload['subjects'][number]['courses'][number]['status'];
 
 function updateCatalogStatus(
   catalog: CourseCatalogPayload | undefined,
   courseId: string,
-  status: EnrollmentStatus,
+  status: CatalogCourseStatus,
 ) {
   if (!catalog) return catalog;
   return {
@@ -54,7 +55,9 @@ function useOptimisticCourseStatus(
       const previousDetail = queryClient.getQueryData<CourseDetailPayload>(
         courseDetailQueryOptions(courseId).queryKey,
       );
-      const previousActiveCount = activeCourseCount(previousCatalog);
+      const previousStatus = previousCatalog?.subjects
+        .flatMap((subject) => subject.courses)
+        .find((course) => course.id === courseId)?.status;
       queryClient.setQueryData(
         coursesQueryKeyRoot,
         updateCatalogStatus(previousCatalog, courseId, status),
@@ -64,21 +67,19 @@ function useOptimisticCourseStatus(
         (current) => (current ? { ...current, status } : current),
       );
       return {
-        previousCatalog,
+        previousStatus,
         previousDetail,
         activeCountAfter:
-          previousActiveCount +
-          (status === 'active' &&
-          previousCatalog?.subjects.some((subject) =>
-            subject.courses.some((course) => course.id === courseId && course.status !== 'active'),
-          )
-            ? 1
-            : 0),
+          activeCourseCount(previousCatalog) +
+          (status === 'active' && previousStatus && previousStatus !== 'active' ? 1 : 0),
       };
     },
     onError: (_error, _status, context) => {
-      if (context?.previousCatalog) {
-        queryClient.setQueryData(coursesQueryKeyRoot, context.previousCatalog);
+      const previousStatus = context?.previousStatus;
+      if (previousStatus) {
+        queryClient.setQueryData<CourseCatalogPayload>(coursesQueryKeyRoot, (current) =>
+          updateCatalogStatus(current, courseId, previousStatus),
+        );
       }
       if (context?.previousDetail) {
         queryClient.setQueryData(

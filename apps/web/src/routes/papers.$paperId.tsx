@@ -16,7 +16,7 @@ export const Route = createFileRoute('/papers/$paperId')({
   pendingComponent: PaperSkeleton,
   validateSearch: searchSchema,
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(paperQueryOptions(params.paperId)),
+    context.queryClient.fetchQuery(paperQueryOptions(params.paperId)),
   errorComponent: () => (
     <RouteLoadError
       message="This paper could not be loaded."

@@ -59,7 +59,8 @@ jobs:
           tests/e2e/lesson-runner.spec.ts
           tests/e2e/learn-course.spec.ts
           tests/e2e/placement.spec.ts
-          --grep 'continuing a final question|Probability basics real-content|full lesson shows recap facts|session lesson shows recap facts|course shows an unpassed|loss functions shows its authored|legacy lesson review presents|lesson prose fills|authored course-structure|real-content results keep'
+          tests/e2e/timed-mixed-quiz.spec.ts
+          --grep 'continuing a final question|Probability basics real-content|full lesson shows recap facts|session lesson shows recap facts|course shows an unpassed|loss functions shows its authored|legacy lesson review presents|lesson prose fills|authored course-structure|real-content results keep|starts a quiz, preserves progress on refresh'
       - name: Test a generated course pack
         run: pnpm test:e2e:generated-pack
       - name: Upload browser failure details
