@@ -9,7 +9,7 @@ concepts:
       goal_weight: 3,
       dimensions: [conceptual, math],
       prereqs: [{ id: probability-basics }],
-      encompassings: [{ id: probability-basics, weight: 0.11 }],
+      encompassings: [{ id: probability-basics, weight: 0.17 }],
       objectives: [{ text: "Formalise a task as an MDP", dimension: conceptual }],
       status: authored,
     }
@@ -22,7 +22,7 @@ concepts:
       goal_weight: 3,
       dimensions: [conceptual, math],
       prereqs: [{ id: mdp }],
-      encompassings: [{ id: mdp, weight: 0.22 }, { id: probability-basics, weight: 0.04 }],
+      encompassings: [{ id: mdp, weight: 0.28 }, { id: probability-basics, weight: 0.06 }],
       objectives: [{ text: "Compute a discounted return", dimension: math }],
       status: authored,
     }
@@ -37,8 +37,8 @@ concepts:
       prereqs: [{ id: policies-returns }],
       encompassings:
         [
-          { id: policies-returns, weight: 0.23 },
-          { id: mdp, weight: 0.31 },
+          { id: policies-returns, weight: 0.35 },
+          { id: mdp, weight: 0.19 },
           { id: probability-basics, weight: 0.1 },
         ],
       confused_with: [q-learning],
@@ -56,10 +56,10 @@ concepts:
       prereqs: [{ id: value-functions }],
       encompassings:
         [
-          { id: value-functions, weight: 0.24 },
-          { id: mdp, weight: 0.11 },
+          { id: value-functions, weight: 0.22 },
+          { id: mdp, weight: 0.1 },
           { id: policies-returns, weight: 0.04 },
-          { id: probability-basics, weight: 0.04 },
+          { id: probability-basics, weight: 0.03 },
         ],
       objectives: [{ text: "Perform a Q-learning update", dimension: math }],
       status: authored,
@@ -74,7 +74,7 @@ concepts:
       dimensions: [conceptual],
       prereqs: [{ id: policies-returns }],
       encompassings:
-        [{ id: policies-returns, weight: 0.16 }, { id: probability-basics, weight: 0.21 }],
+        [{ id: policies-returns, weight: 0.1 }, { id: probability-basics, weight: 0.14 }],
       objectives: [{ text: "Explain the exploration problem", dimension: conceptual }],
       status: authored,
     }
@@ -86,14 +86,19 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, implementation],
-      prereqs: [{ id: q-learning }, { id: exploration }, { id: pytorch-basics }],
+      prereqs:
+        [
+          { id: q-learning },
+          { id: exploration },
+          { id: gradient-descent },
+          { id: pytorch-basics, strength: soft },
+        ],
       encompassings:
         [
-          { id: q-learning, weight: 0.18 },
+          { id: q-learning, weight: 0.19 },
           { id: exploration, weight: 0.01 },
-          { id: pytorch-basics, weight: 0.05 },
-          { id: gradient-descent, weight: 0.04 },
-          { id: loss-functions, weight: 0.03 },
+          { id: gradient-descent, weight: 0.02 },
+          { id: loss-functions, weight: 0.01 },
         ],
       objectives:
         [
@@ -125,10 +130,10 @@ concepts:
         ],
       encompassings:
         [
-          { id: policies-returns, weight: 0.09 },
-          { id: gradient-descent, weight: 0.06 },
-          { id: chain-rule, weight: 0.02 },
-          { id: maximum-likelihood, weight: 0.03 },
+          { id: policies-returns, weight: 0.12 },
+          { id: gradient-descent, weight: 0.05 },
+          { id: chain-rule, weight: 0.05 },
+          { id: maximum-likelihood, weight: 0.01 },
           { id: mdp, weight: 0.04 },
           { id: probability-basics, weight: 0.14 },
         ],
@@ -146,11 +151,11 @@ concepts:
       prereqs: [{ id: policy-gradients }, { id: value-functions }, { id: actor-critic }],
       encompassings:
         [
-          { id: policy-gradients, weight: 0.14 },
-          { id: value-functions, weight: 0.13 },
-          { id: policies-returns, weight: 0.07 },
-          { id: actor-critic, weight: 0.08 },
-          { id: monte-carlo-td, weight: 0.06 },
+          { id: policy-gradients, weight: 0.08 },
+          { id: value-functions, weight: 0.04 },
+          { id: policies-returns, weight: 0.1 },
+          { id: actor-critic, weight: 0.07 },
+          { id: monte-carlo-td, weight: 0.02 },
         ],
       objectives: [{ text: "Explain what PPO's clipping prevents", dimension: conceptual }],
       projects: [rl-sim],
@@ -165,7 +170,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation],
       prereqs: [{ id: mdp }],
-      encompassings: [{ id: mdp, weight: 0.11 }, { id: probability-basics, weight: 0.04 }],
+      encompassings: [{ id: mdp, weight: 0.27 }, { id: probability-basics, weight: 0.04 }],
       objectives: [{ text: "Write an environment interaction loop", dimension: implementation }],
       status: authored,
     }
@@ -178,7 +183,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, transfer],
       prereqs: [{ id: mdp }],
-      encompassings: [{ id: mdp, weight: 0.36 }, { id: probability-basics, weight: 0.02 }],
+      encompassings: [{ id: mdp, weight: 0.29 }, { id: probability-basics, weight: 0.01 }],
       objectives: [{ text: "Identify reward hacking risks", dimension: transfer }],
       status: authored,
     }
@@ -191,7 +196,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: exploration }],
-      encompassings: [{ id: exploration, weight: 0.14 }],
+      encompassings: [{ id: exploration, weight: 0.21 }],
       objectives:
         [
           { text: "Identify which rewards a stationary bandit reveals", dimension: conceptual },
@@ -212,7 +217,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: value-functions }],
-      encompassings: [{ id: value-functions, weight: 0.18 }],
+      encompassings: [{ id: value-functions, weight: 0.24 }],
       objectives:
         [
           {
@@ -241,9 +246,10 @@ concepts:
       prereqs: [{ id: value-functions }],
       encompassings:
         [
-          { id: value-functions, weight: 0.14 },
-          { id: policies-returns, weight: 0.1 },
-          { id: probability-basics, weight: 0.04 },
+          { id: value-functions, weight: 0.13 },
+          { id: policies-returns, weight: 0.13 },
+          { id: probability-basics, weight: 0.06 },
+          { id: mdp, weight: 0.01 },
         ],
       objectives:
         [
@@ -276,7 +282,7 @@ concepts:
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: q-learning }, { id: monte-carlo-td, strength: soft }],
       confused_with: [q-learning],
-      encompassings: [{ id: q-learning, weight: 0.20 }, { id: probability-basics, weight: 0.02 }],
+      encompassings: [{ id: q-learning, weight: 0.3 }, { id: probability-basics, weight: 0.03 }],
       objectives:
         [
           {
@@ -305,9 +311,9 @@ concepts:
       prereqs: [{ id: policy-gradients }, { id: monte-carlo-td }],
       encompassings:
         [
-          { id: policy-gradients, weight: 0.10 },
-          { id: monte-carlo-td, weight: 0.13 },
-          { id: value-functions, weight: 0.10 },
+          { id: policy-gradients, weight: 0.14 },
+          { id: monte-carlo-td, weight: 0.1 },
+          { id: value-functions, weight: 0.01 },
         ],
       objectives:
         [
@@ -337,13 +343,13 @@ concepts:
       prereqs: [{ id: policy-gradients }, { id: gaussian-distribution }],
       encompassings:
         [
-          { id: policy-gradients, weight: 0.18 },
-          { id: gaussian-distribution, weight: 0.11 },
-          { id: linear-regression, weight: 0.04 },
-          { id: derivatives, weight: 0.03 },
+          { id: policy-gradients, weight: 0.09 },
+          { id: gaussian-distribution, weight: 0.12 },
+          { id: linear-regression, weight: 0.02 },
+          { id: derivatives, weight: 0.02 },
           { id: maximum-likelihood, weight: 0.02 },
-          { id: chain-rule, weight: 0.06 },
-          { id: partial-derivatives, weight: 0.03 },
+          { id: chain-rule, weight: 0.05 },
+          { id: partial-derivatives, weight: 0.02 },
         ],
       objectives:
         [
@@ -373,9 +379,9 @@ concepts:
       prereqs: [{ id: policy-gradients }, { id: information-theory }],
       encompassings:
         [
-          { id: policy-gradients, weight: 0.02 },
-          { id: information-theory, weight: 0.09 },
-          { id: policies-returns, weight: 0.07 },
+          { id: policy-gradients, weight: 0.04 },
+          { id: information-theory, weight: 0.08 },
+          { id: policies-returns, weight: 0.13 },
         ],
       objectives:
         [
@@ -402,9 +408,9 @@ concepts:
       prereqs: [{ id: q-learning }, { id: dynamic-programming, strength: soft }],
       encompassings:
         [
-          { id: q-learning, weight: 0.16 },
-          { id: value-functions, weight: 0.02 },
-          { id: probability-basics, weight: 0.05 },
+          { id: q-learning, weight: 0.24 },
+          { id: value-functions, weight: 0.03 },
+          { id: probability-basics, weight: 0.06 },
         ],
       objectives:
         [
@@ -441,10 +447,9 @@ concepts:
       prereqs: [{ id: model-based-rl }, { id: bandits }],
       encompassings:
         [
-          { id: model-based-rl, weight: 0.08 },
-          { id: bandits, weight: 0.12 },
-          { id: mdp, weight: 0.04 },
-          { id: exploration, weight: 0.03 },
+          { id: model-based-rl, weight: 0.06 },
+          { id: bandits, weight: 0.08 },
+          { id: mdp, weight: 0.06 },
           { id: policies-returns, weight: 0.04 },
         ],
       objectives:
@@ -475,7 +480,7 @@ concepts:
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: supervised-learning }, { id: policies-returns }],
       encompassings:
-        [{ id: supervised-learning, weight: 0.11 }, { id: policies-returns, weight: 0.07 }],
+        [{ id: supervised-learning, weight: 0.17 }, { id: policies-returns, weight: 0.25 }],
       objectives:
         [
           {
@@ -502,13 +507,12 @@ concepts:
       est_minutes: 35,
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
-      prereqs: [{ id: q-learning }, { id: imitation-learning }],
+      prereqs: [{ id: q-learning }, { id: imitation-learning, strength: soft }],
       encompassings:
         [
-          { id: q-learning, weight: 0.12 },
-          { id: imitation-learning, weight: 0.01 },
-          { id: policies-returns, weight: 0.07 },
-          { id: probability-basics, weight: 0.05 },
+          { id: q-learning, weight: 0.13 },
+          { id: policies-returns, weight: 0.11 },
+          { id: probability-basics, weight: 0.03 },
         ],
       objectives:
         [

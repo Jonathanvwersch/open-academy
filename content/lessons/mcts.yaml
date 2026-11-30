@@ -91,7 +91,7 @@ knowledge_points:
       [mcts-tree-basics, mcts-tree-worked, mcts-tree-leaf, mcts-tree-trace, mcts-tree-terminal]
   - id: mcts-score-edges
     title: Decide which move to explore
-    key_prereqs: [bandits, exploration]
+    key_prereqs: [bandits]
     tldr: |
       - Give each move a score using its average result and a bonus.
       - The bonus favors moves with a high initial probability and few visits.

@@ -325,7 +325,7 @@ knowledge_points:
       - prnp-temp-code-read
       - prnp-temp-next-token
   - id: prn-student
-    key_prereqs: [classification-softmax, information-theory]
+    key_prereqs: [classification-softmax, information-theory, chain-rule]
     title: "Train a small model to copy a big one"
     tldr: |
       - The student learns from the teacher's soft targets, and usually from the labels too.
