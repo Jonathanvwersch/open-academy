@@ -9,6 +9,8 @@ recap:
     text: "Gradient descent trains a model by repeating one step: find the slope of the loss for each parameter, multiply it by a small learning rate $\\eta$ and subtract it, so $w_{\\text{new}}=w-\\eta\\times\\text{slope}$."
   - concept: probability-basics
     text: "A probability is a number from 0 to 1 saying how likely something is, with larger values indicating greater likelihood. If something has probability $p$, the chance that it doesn't happen is $1-p$."
+  - concept: chain-rule
+    text: "When a parameter changes the loss through an intermediate score, multiply the loss slope with respect to the score by the score slope with respect to the parameter."
 where_this_fits: |
   ### What is logistic regression?
 
@@ -268,7 +270,7 @@ knowledge_points:
       - lr-bce-transfer
       - lr-bce-squared-error
   - id: lr-gradient
-    key_prereqs: [gradient-descent, linear-regression, partial-derivatives]
+    key_prereqs: [chain-rule, gradient-descent, partial-derivatives]
     title: "Update the weight and bias"
 
     tldr: |

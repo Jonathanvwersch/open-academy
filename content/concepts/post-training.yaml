@@ -219,7 +219,7 @@ concepts:
       est_minutes: 25,
       goal_weight: 2,
       dimensions: [conceptual, transfer],
-      prereqs: [{ id: evaluation-metrics }, { id: sft, strength: soft }],
+      prereqs: [{ id: evaluation-metrics }, { id: train-test-split }, { id: sft, strength: soft }],
       encompassings:
         [{ id: evaluation-metrics, weight: 0.01 }, { id: train-test-split, weight: 0.15 }],
       objectives:

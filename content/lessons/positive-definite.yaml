@@ -13,7 +13,7 @@ where_this_fits: |
   We'll start by scoring weight changes by how much they affect a text model's prediction. Squaring the prediction change gives a score that can miss changes that cancel each other. Adding the square of each weight change gives a positive definite score that detects every nonzero change.
 knowledge_points:
   - id: pd-score-input
-    key_prereqs: [matrices]
+    key_prereqs: [matrices, dot-product]
     title: Give each vector a score
     tldr: |
       - A square matrix is symmetric when its entries match across the main diagonal, from top left to bottom right.
@@ -56,7 +56,7 @@ knowledge_points:
       The square is never negative, so $B$ is positive semidefinite. The last input scores zero even though the weights changed, so $B$ fails the positive definite test. The prediction on this document can't tell apart the two sets of weights.
     problems: [pd-form-basics, pd-form-self, pd-review-symmetry, pd-form-compute, pd-form-witness]
   - id: pd-check-eigenvalues
-    key_prereqs: [eigen-svd]
+    key_prereqs: [eigen-svd, matrices]
     title: Check the signs of eigenvalues
     tldr: |
       - You can build any input to a symmetric matrix by adding scaled copies of perpendicular eigenvectors.
@@ -131,7 +131,7 @@ knowledge_points:
     problems:
       [pd-eigen-basics, pd-eigen-self, pd-eigen-smallest, pd-eigen-classify, pd-eigen-similarity]
   - id: pd-find-factor
-    key_prereqs: [matrices]
+    key_prereqs: [matrices, eigen-svd]
     title: Write a matrix as a product
     tldr: |
       - A positive definite matrix is a product of a factor and its transpose.

@@ -274,14 +274,9 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
-      prereqs: [{ id: monte-carlo-td }, { id: q-learning }],
+      prereqs: [{ id: q-learning }, { id: monte-carlo-td, strength: soft }],
       confused_with: [q-learning],
-      encompassings:
-        [
-          { id: monte-carlo-td, weight: 0.15 },
-          { id: q-learning, weight: 0.20 },
-          { id: probability-basics, weight: 0.02 },
-        ],
+      encompassings: [{ id: q-learning, weight: 0.20 }, { id: probability-basics, weight: 0.02 }],
       objectives:
         [
           {

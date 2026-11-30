@@ -341,7 +341,12 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: eigen-svd }]
-    encompassings: [{ id: eigen-svd, weight: 0.09 }, { id: matrices, weight: 0.25 }]
+    encompassings:
+      [
+        { id: eigen-svd, weight: 0.09 },
+        { id: matrices, weight: 0.25 },
+        { id: dot-product, weight: 0.05 },
+      ]
     objectives:
       - {
           text: "Explain symmetry and the quadratic form tests for positive definiteness and positive semidefiniteness",

@@ -6,6 +6,8 @@ recap:
     text: "Overfitting means a model follows quirks of its training examples that don't carry over, so its training error is low but its validation error is much higher. We compare models by validation error and can stop training once it rises."
   - concept: loss-functions
     text: "The squared error $e^2$ has slope $2e$, so its pull weakens as the error gets small. The absolute error $|e|$ has slope $+1$ or $-1$ whatever the size of $e$, with a sharp corner at $0$."
+  - concept: gradient-descent
+    text: "Each gradient descent update subtracts the loss gradient multiplied by the learning rate. When the loss changes, the gradient and the update change with it."
 where_this_fits: |
   ### What is regularization?
 

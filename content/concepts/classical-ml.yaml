@@ -96,14 +96,13 @@ concepts:
     est_minutes: 20
     goal_weight: 3
     dimensions: [conceptual, transfer]
-    prereqs: [{ id: supervised-learning }, { id: gradient-descent }]
-    encompassings:
+    prereqs:
       [
-        { id: supervised-learning, weight: 0.14 },
-        { id: gradient-descent, weight: 0 },
-        { id: linear-regression, weight: 0 },
-        { id: loss-functions, weight: 0.02 },
+        { id: supervised-learning },
+        { id: loss-functions },
+        { id: gradient-descent, strength: soft },
       ]
+    encompassings: [{ id: supervised-learning, weight: 0.14 }, { id: loss-functions, weight: 0.02 }]
     objectives:
       - { text: "Explain the purpose of each split", dimension: conceptual }
       - { text: "Spot data leakage in an evaluation setup", dimension: transfer }
@@ -116,12 +115,19 @@ concepts:
     est_minutes: 35
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
-    prereqs: [{ id: linear-regression }, { id: gradient-descent }, { id: probability-basics }]
+    prereqs:
+      [
+        { id: linear-regression },
+        { id: gradient-descent },
+        { id: probability-basics },
+        { id: chain-rule },
+      ]
     encompassings:
       [
         { id: linear-regression, weight: 0.07 },
         { id: gradient-descent, weight: 0.02 },
         { id: probability-basics, weight: 0.05 },
+        { id: chain-rule, weight: 0.05 },
         { id: derivatives, weight: 0.07 },
         { id: loss-functions, weight: 0.01 },
         { id: partial-derivatives, weight: 0.06 },
@@ -150,7 +156,7 @@ concepts:
     est_minutes: 30
     goal_weight: 2
     dimensions: [conceptual, math]
-    prereqs: [{ id: overfitting }, { id: loss-functions }]
+    prereqs: [{ id: overfitting }, { id: loss-functions }, { id: gradient-descent }]
     encompassings:
       [
         { id: overfitting, weight: 0.06 },
@@ -182,13 +188,8 @@ concepts:
     est_minutes: 25
     goal_weight: 2
     dimensions: [conceptual, math]
-    prereqs: [{ id: train-test-split }]
-    encompassings:
-      [
-        { id: train-test-split, weight: 0 },
-        { id: loss-functions, weight: 0.11 },
-        { id: supervised-learning, weight: 0.07 },
-      ]
+    prereqs: [{ id: loss-functions }, { id: train-test-split, strength: soft }]
+    encompassings: [{ id: loss-functions, weight: 0.11 }, { id: supervised-learning, weight: 0.07 }]
     objectives:
       - { text: "Compute precision and recall from a confusion matrix", dimension: math }
     status: authored

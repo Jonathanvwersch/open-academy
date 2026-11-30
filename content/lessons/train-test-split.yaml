@@ -5,6 +5,8 @@ objective: |
 recap:
   - concept: supervised-learning
     text: "Training uses past house sales to fit a rule for predicting price. A sale's recorded price is its target, and squared error measures how far the prediction misses it."
+  - concept: loss-functions
+    text: "Mean squared error squares each prediction's difference from its target and averages those squares across the examples."
   - concept: gradient-descent
     text: "Gradient descent adjusts weights and bias to reduce the loss on training examples. Before fitting, we choose the learning rate $\\eta$, the factor that scales each update."
 where_this_fits: |
@@ -25,7 +27,7 @@ knowledge_points:
     explain: |
       ### Compare a fitted line with memorised prices
 
-      In the gradient descent lesson, we made a model's average squared error small on the sales it trained on. But we want the model for houses that haven't sold yet. Does a small training error tell us how far off those predictions will be? Let's find out with six past sales, with prices in thousands of pounds.
+      Fitting a price model can make its average squared error small on the sales it trained on. Does that tell us how far off its predictions will be for houses that haven't sold yet? Let's find out with six past sales, with prices in thousands of pounds.
 
       We set aside two sales for validation and train on the other four. The diagram shows the training sales in blue and the validation sales in green. The **line model**, $\hat y=3\times\text{size}+50$, is the line that minimises average squared error on the training sales. The **memoriser** stores their prices. It predicts for a new house by copying the price of the closest one in size. For example, a 130 m² house is closest to the stored 140 m² house. Below each house the diagram shows each model's prediction minus the sale price.
 
@@ -156,7 +158,7 @@ knowledge_points:
       </svg>
       ```
 
-      Gradient descent fits each model's weights to the 700 training sales. We compare the models on 150 validation sales and score the final choice on the other 150 sales, so that score played no part in any decision. A 70/15/15 split is one possible choice.
+      We fit each model's weights on the 700 training sales. We compare the models on 150 validation sales and score the final choice on the other 150 sales, so that score played no part in any decision. A 70/15/15 split is one possible choice.
 
       Be careful not to choose a model using its test score. A different set of sales would give each model a slightly different average error. When we pick the lowest score, we favour a model whose score may be low partly by chance. A separate test set didn't help the winner get picked, so it gives a fairer final estimate.
     worked: |
@@ -183,7 +185,7 @@ knowledge_points:
       - ttsp-why-separate-test
       - ttsp-swap-after-test
   - id: tts-hyperparameters
-    key_prereqs: [gradient-descent, linear-regression]
+    key_prereqs: [supervised-learning]
     title: "Choose the settings training can't learn"
 
     tldr: |
@@ -193,7 +195,7 @@ knowledge_points:
     explain: |
       ### What training learns, and what we choose
 
-      A **hyperparameter** is a setting for the model or training procedure chosen outside the process that fits the model's parameters. Gradient descent learns the weights and bias. We choose settings such as a learning rate $\eta$, a rule for changing that rate, or which inputs to use. Models A, B and C differ in which inputs we choose for them.
+      A **hyperparameter** is a setting we choose outside the process that fits the model's parameters. Fitting learns the weights and bias. A learning rate sets the size of each training update, so the rate or a rule for changing it is a hyperparameter. Models A, B and C differ in which inputs we choose for them.
 
       ### Choosing with the validation set
 
@@ -243,7 +245,7 @@ knowledge_points:
     worked: |
       Let's choose the inputs.
 
-      1. **Sort parameters from hyperparameters.** Gradient descent sets the weights and bias, which are parameters. We fix the inputs and learning rate ourselves, so they're hyperparameters.
+      1. **Sort parameters from hyperparameters.** Fitting learns the weights and bias, which are parameters. We choose the inputs and learning rate ourselves, so they're hyperparameters.
 
       2. **Train one model per input choice on the training sales.** In this comparison, adding inputs fits those 700 houses more closely.
          $$\text{A}=600,\qquad\text{B}=440,\qquad\text{C}=280$$

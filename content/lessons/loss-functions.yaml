@@ -17,7 +17,7 @@ where_this_fits: |
   Think of a model that must predict the same price for every house. A single very expensive sale can pull the best price higher with MSE than with MAE. We'll see how each loss counts a large miss.
 knowledge_points:
   - id: loss-measure-misses
-    key_prereqs: [supervised-learning, derivatives]
+    key_prereqs: [supervised-learning]
     title: "Turn many errors into one score"
 
     tldr: |
