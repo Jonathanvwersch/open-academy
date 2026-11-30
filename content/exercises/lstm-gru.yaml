@@ -60,7 +60,7 @@ exercises:
       t: { "min": 2, "max": 4, "step": 1 }
       g: { "min": 5, "max": 7, "step": 1 }
     answer_expr: "g * (1/2)^t"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       Multiply the final slope by $1/2$ once per update to get ${{= g }}\,(1/2)^{ {{= t }} }={{= g*(1/2)^t }}$.
 
@@ -73,7 +73,7 @@ exercises:
     prompt: |
       A recurrent text model has a one-number state. Its three updates have slopes $1/2$, $-1/2$ and $1/4$ with respect to their previous states, in that order. The loss has slope $4$ with respect to the last state. What is the loss slope with respect to the starting state?
     answer: -0.25
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       Follow the loss back through all three updates. Multiplying the slopes gives $4\cdot(1/4)\cdot(-1/2)\cdot(1/2)=-1/4$.
 
@@ -86,7 +86,7 @@ exercises:
     prompt: |
       A text model has a parameter gradient of $(6,8)$ on a training batch. The trainer uses gradient norm clipping with threshold $5$. What is the first component of the resulting gradient?
     answer: 3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The gradient's length is $\sqrt{6^2+8^2}=10$, so both components are scaled by $5/10$. The first becomes $6\cdot(5/10)=3$.
 
@@ -99,7 +99,7 @@ exercises:
     prompt: |
       Two recurrent models score search queries after three updates to their one-number states. Model A multiplies its old state by $1/2$ each time. Model B multiplies its old state by $2$. In both models the loss has slope $1$ with respect to the final state. How many times as large is the loss slope with respect to the starting state in B as in A?
     answer: 64
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The starting slopes are $(1/2)^3=1/8$ in A and $2^3=8$ in B. Their ratio is $8/(1/8)=64$.
 
@@ -163,7 +163,7 @@ exercises:
       old: { "min": 2, "max": 4, "step": 1 }
       score: { "min": 6, "max": 8, "step": 1 }
     answer_expr: "(old + 3 * score) / 4"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       Use $1/4$ of the old average and $3/4$ of the new score. The result is $(1/4)\cdot{{= old }}+(3/4)\cdot{{= score }}={{= (old+3*score)/4 }}$.
 
@@ -176,7 +176,7 @@ exercises:
     prompt: |
       A leaky average tracks validation scores. It gives the old average a share of $1/4$ at each update. There are two updates, and both input scores are held fixed. What is the slope of the final average with respect to the starting average?
     answer: 0.0625
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       One update has slope $1/4$ with respect to its old average. The two slopes multiply to give $1/16$.
 
@@ -195,7 +195,7 @@ exercises:
           average = keep * average + (1 - keep) * score
       print(average)
     answer: 5
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The running average is $4$ after the first score, $6$ after the second and $5$ after the third. Each result becomes the old value on the next pass.
 
@@ -259,7 +259,7 @@ exercises:
       c: { "min": 2, "max": 4, "step": 1 }
       a: { "min": 0.25, "max": 0.75, "step": 0.25 }
     answer_expr: "c / 2 + a / 4"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       Add the forget-gated old cell to the input-gated candidate. The sum is $(1/2)\cdot{{= c }}+(1/4)\cdot{{= a }}={{= c/2+a/4 }}$.
 
@@ -272,7 +272,7 @@ exercises:
     prompt: |
       An LSTM reads two more words. In order, its forget gates are $1/2$ and $3/4$, and its output gates are $1/4$ and $1/2$. Hold all gates and candidates fixed. What is the slope of the final cell value with respect to the starting cell value along the direct cell-to-cell path?
     answer: 0.375
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The forget gates supply the two slopes on the cell path. The chain rule gives $(1/2)\cdot(3/4)=3/8$.
 
@@ -322,6 +322,38 @@ exercises:
       - "(candidate * write) + cell * forget"
       - "candidate * write + (cell * forget)"
       - "(candidate * write) + (cell * forget)"
+      - "(forget * cell + write * candidate)"
+      - "(cell * forget + write * candidate)"
+      - "(forget * cell + candidate * write)"
+      - "(cell * forget + candidate * write)"
+      - "(write * candidate + forget * cell)"
+      - "(candidate * write + forget * cell)"
+      - "(write * candidate + cell * forget)"
+      - "(candidate * write + cell * forget)"
+      - "((forget * cell) + write * candidate)"
+      - "(forget * cell + (write * candidate))"
+      - "((forget * cell) + (write * candidate))"
+      - "((cell * forget) + write * candidate)"
+      - "(cell * forget + (write * candidate))"
+      - "((cell * forget) + (write * candidate))"
+      - "((forget * cell) + candidate * write)"
+      - "(forget * cell + (candidate * write))"
+      - "((forget * cell) + (candidate * write))"
+      - "((cell * forget) + candidate * write)"
+      - "(cell * forget + (candidate * write))"
+      - "((cell * forget) + (candidate * write))"
+      - "((write * candidate) + forget * cell)"
+      - "(write * candidate + (forget * cell))"
+      - "((write * candidate) + (forget * cell))"
+      - "((candidate * write) + forget * cell)"
+      - "(candidate * write + (forget * cell))"
+      - "((candidate * write) + (forget * cell))"
+      - "((write * candidate) + cell * forget)"
+      - "(write * candidate + (cell * forget))"
+      - "((write * candidate) + (cell * forget))"
+      - "((candidate * write) + cell * forget)"
+      - "(candidate * write + (cell * forget))"
+      - "((candidate * write) + (cell * forget))"
     solution: |
       Scale the stored cell by the forget gate and the candidate by the input gate, then add the results. The output gate acts on the exposed hidden state.
 
@@ -385,7 +417,7 @@ exercises:
       h: { "min": 0.5, "max": 0.75, "step": 0.25 }
       a: { "min": 0.125, "max": 0.375, "step": 0.125 }
     answer_expr: "(3 * h + a) / 4"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The candidate gets the remaining share of $1/4$. The blend is $(3/4)\cdot{{= h }}+(1/4)\cdot{{= a }}={{= (3*h+a)/4 }}$.
 
@@ -398,7 +430,7 @@ exercises:
     prompt: |
       A GRU with a one-number state forms a candidate for a word. Its input and previous state are both $1/2$. The input weight is $1$, the recurrent weight is $-4$, and the candidate bias is zero. What reset gate value makes the score going into $\tanh$ zero?
     answer: 0.25
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       With reset gate $r$, the score is $1\cdot(1/2)+(-4)\cdot r\cdot(1/2)=1/2-2r$. The score is zero at $r=1/4$.
 
@@ -417,7 +449,7 @@ exercises:
       candidate_score = input_weight * event + recurrent_weight * (reset * old)
       print(candidate_score)
     answer: 0.25
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The reset gate scales the old state to $1/8$. The recurrent weight makes its contribution $-1/4$, so the candidate score is $1/2-1/4=1/4$.
 
@@ -480,7 +512,7 @@ exercises:
     answer: "g * w^t"
     variables:
       g: [-3, 3]
-      w: { values: [-2, -1, -0.5, 0.5, 1, 2] }
+      w: [-2, 2]
       t: { values: [1, 2, 3, 4, 5] }
     solution: |
       The chain rule multiplies the final slope by one copy of the multiplier per update.
@@ -733,7 +765,7 @@ exercises:
     prompt: |
       An LSTM in a text model has updated cell value $c$, with $\tanh(c)=-1/2$. Its input gate is $1/2$ and its output gate is $1/4$. What hidden state does this cell produce?
     answer: -0.125
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The output gate scales the activated updated cell. The result is $(1/4)\cdot(-1/2)=-1/8$.
 
@@ -746,7 +778,7 @@ exercises:
     prompt: |
       A GRU for a search session starts at hidden state $1/2$. At each of the next two events its candidate is $-1/2$ and its update gate is $3/4$ in the old-state-share convention. What is its hidden state after both events?
     answer: 0.0625
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The first blend gives $1/4$. The second gives $(3/4)\cdot(1/4)+(1/4)\cdot(-1/2)=1/16$.
 
@@ -764,7 +796,7 @@ exercises:
           state = keep * state + (1 - keep) * candidate
       print(state)
     answer: -0.125
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The first blend gives $1/4$. The second gives $(1/2)\cdot(1/4)+(1/2)\cdot(-1/2)=-1/8$.
 
@@ -786,7 +818,7 @@ exercises:
           hidden = reveal * activated_cell
       print(cell)
     answer: 0.125
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |
       The cell is $1/4$ after the first word and $1/8$ after the second. The hidden state is separate from the cell carried to the next update.
 

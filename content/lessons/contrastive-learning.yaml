@@ -16,7 +16,7 @@ where_this_fits: |
 
   **Contrastive learning** trains an encoder so that the vectors of a **positive pair**, two inputs we know belong together, are more similar than the vectors of **negative pairs**, inputs we treat as unrelated. When the pairs come from unlabelled data, it is self-supervised.
 
-  SimCLR trained an image encoder on ImageNet's 1.28 million photos without labels. The authors froze the encoder and used labels to train a linear classifier on its vectors. With their widest encoder, that classifier reached 76.5% accuracy, close to a standard ResNet-50 trained with labels throughout.
+  SimCLR trained an encoder on 1.28 million ImageNet photos without using labels. The authors kept its weights fixed and used labelled data to train a linear classifier on its vectors. With the widest encoder, that classifier reached 76.5% accuracy, close to a supervised ResNet-50 image classifier.
 
 knowledge_points:
   - id: cl-pairs
@@ -68,7 +68,7 @@ knowledge_points:
 
       4. **Find its negatives.** The other views, B1, B2, C1 and C2, come from other photos. That is $2(N-1)=2\times2=4$ negatives.
 
-      The same counting works for every batch size. SimCLR found that bigger batches help, because each anchor gets more negatives. It tried batches from 256 to 8192 photos:
+      The same counting works for every batch size. Larger batches give each anchor more negatives. In the SimCLR experiments, this helped most in shorter training runs. The paper tested batches from 256 to 8192 photos.
 
       | Photos $N$ | Views $2N$ | Positives per view | Negatives per view $2(N-1)$ |
       | --- | --- | --- | --- |
@@ -89,13 +89,13 @@ knowledge_points:
     key_prereqs: [dot-product, vectors]
     title: "Score how alike two views are"
     tldr: |
-      - An encoder turns each view into a vector, and a small extra network called the projection head turns that into a shorter vector $z$.
+      - An encoder turns each view into a vector, and a small extra network called the projection head turns that into a projection vector $z$.
       - We compare two views by the cosine similarity of their $z$ vectors.
       - We then divide each score by a number $\tau$, called the temperature. A small $\tau$ makes the gaps between scores larger.
     explain: |
       ### From views to vectors
 
-      SimCLR passes each view through an **encoder** $f$, a neural network that turns the view into a **representation** vector $h$, playing the same role as an autoencoder's latent vector. A small extra network $g$, called the **projection head**, turns $h$ into a shorter vector $z=g(h)$, so each view goes view $\to h\to z$. The loss compares $z$ vectors.
+      SimCLR passes each view through an **encoder** $f$, a neural network that turns the view into a **representation** vector $h$, playing the same role as an autoencoder's latent vector. A small extra network $g$, called the **projection head**, turns $h$ into a projection vector $z=g(h)$, so each view goes view $\to h\to z$. The loss compares $z$ vectors.
 
       SimCLR judged these vectors by training a linear classifier on them. Using a nonlinear projection head during training improved the accuracy of a classifier using $h$ by more than 10 percentage points. The researchers kept $h$ for later tasks, since it also beat $z$ by more than 10 points. They suggest that the contrastive loss makes $z$ discard details such as colour that $h$ can keep.
 
@@ -115,7 +115,7 @@ knowledge_points:
       | 0.5 | 1.6 | 0 | −1.2 |
       | 0.1 | 8 | 0 | −6 |
 
-      The order never changes. Only the gaps grow. This matters because the next step turns the scaled scores into probabilities, and bigger gaps give more lopsided probabilities.
+      The order stays the same. Gaps between unequal scores grow as the temperature falls, so softmax gives more weight to the largest scores. Equal scores stay tied.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" aria-label="Four vectors drawn from one origin. The anchor z1 = (2, 0) points right. The positive z2 = (4, 3) points up and to the right, with cosine similarity 0.8 to the anchor. The negative z3 = (0, 1) points straight up, with cosine similarity 0. The negative z4 = (-3, 4) points up and to the left, with cosine similarity -0.6.">
@@ -154,7 +154,7 @@ knowledge_points:
     tldr: |
       - For each anchor, picking out its positive from the other $2N-1$ views is a classification, with the positive as the right answer.
       - Softmax over the scaled scores gives the positive a probability, and the loss is minus its natural log.
-      - A higher positive score or lower negative scores reduce the loss.
+      - With negatives present, raising only the positive score or lowering only a negative score reduces the loss.
     explain: |
       ### A classification over the batch
 
@@ -164,11 +164,11 @@ knowledge_points:
       $$\ell_{i,j}=-\ln\frac{\exp\big(\text{sim}(z_i,z_j)/\tau\big)}{\sum_{k\neq i}\exp\big(\text{sim}(z_i,z_k)/\tau\big)}.$$
       Here $\ell_{i,j}$ is the loss for anchor $i$ with positive $j$, and $\exp(x)$ means $e^x$. The sum runs over every view $k$ in the batch except the anchor itself. The fraction is the positive's softmax probability, so the loss is near 0 when that probability is near 1.
 
-      **Be careful:** leave the anchor out of the denominator. Its similarity with itself is always 1, so the positive could at best tie with it.
+      **Be careful:** leave the anchor out of the denominator. A nonzero anchor vector has cosine similarity 1 with itself, so the positive could at best tie with it.
 
       ### What the gradient does
 
-      Write $s_k$ for candidate $k$'s scaled score and $p_k$ for its softmax probability. The loss slope with respect to $s_k$ is $p_k-y_k$, where $y_k$ is 1 for the positive and 0 otherwise. The positive's slope is $p_j-1$, so raising that score reduces the loss. Each negative's slope is $p_k$, so lowering that score also helps. Training adjusts shared weights across all anchors, so individual scores can change together.
+      Write $s_k$ for candidate $k$'s scaled score and $p_k$ for its softmax probability. The loss slope with respect to $s_k$ is $p_k-y_k$, where $y_k$ is 1 for the positive and 0 otherwise. With at least one negative, the positive's slope $p_j-1$ is negative and each negative's slope $p_k$ is positive. Holding the other scores fixed, raising the positive score or lowering a negative score reduces this anchor's loss. Training adjusts shared weights across all anchors, so individual scores can change together.
 
       ### Temperature again
 
@@ -180,7 +180,7 @@ knowledge_points:
       | 0.5 | 0.79 | 0.23 |
       | 0.1 | 0.9997 | 0.0003 |
 
-      A smaller $\tau$ makes softmax sharper. The **hard negatives** have the highest similarities among the negatives, so each gets a larger loss slope than a less similar negative. The SimCLR authors found that $\tau=0.1$ worked best in their tests. At that temperature in our example, the positive is far enough ahead that its probability is near 1 and the loss is near 0.
+      When the scores differ, a smaller $\tau$ shifts more probability toward the highest scores. The **hard negatives** have the highest similarities among the negatives, so each gets a larger loss slope than a less similar negative. Of the temperatures SimCLR tested, $\tau=0.1$ gave the highest accuracy for its linear classifier. At that temperature in our example, the positive is far enough ahead that its probability is near 1 and the loss is near 0.
 
       The full loss averages $\ell_{i,j}$ over all $2N$ anchors. Every view takes a turn as the anchor, so both $\ell_{i,j}$ and $\ell_{j,i}$ count.
     worked: |
@@ -222,13 +222,13 @@ knowledge_points:
     key_prereqs: [dot-product, classification-softmax]
     title: "Match images with their captions"
     tldr: |
-      - CLIP trains an image encoder and a text encoder so that each image's vector is close to its own caption's vector.
+      - An image encoder and a text encoder learn to put each image's vector close to its own caption's vector.
       - In a batch of $N$ image–caption pairs, the $N$ true pairings are positives and the other $N^2-N$ pairings are negatives.
       - To classify an image, CLIP compares it with captions like "A photo of a dog." and picks the closest.
     explain: |
       ### Two encoders, one space
 
-      CLIP, which stands for Contrastive Language–Image Pre-training, applies contrastive learning to images paired with their captions. Pre-training means first training on a large general task. An image encoder turns each image into a vector and a text encoder turns each caption into a vector of the same length. Both vectors are scaled to length 1, so their dot product is their cosine similarity.
+      CLIP, which stands for Contrastive Language–Image Pre-training, applies contrastive learning to images paired with their captions. Pre-training means first training on a large general task. An image encoder turns each image into a vector and a text encoder turns each caption into a vector with the same number of entries. Both vectors are scaled to have length 1, so their dot product is their cosine similarity.
 
       A batch holds $N$ images with their $N$ captions. Comparing every image with every caption gives an $N\times N$ grid of cosine similarities. The $N$ true pairings sit on the diagonal, where row $i$ meets column $i$, and act as positives. The other $N^2-N$ pairings are negatives.
 

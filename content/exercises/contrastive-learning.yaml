@@ -56,7 +56,7 @@ exercises:
         max: 64
         step: 1
     answer_expr: 2 * (N - 1)
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: 2 * N - 1
         category: misunderstood_definition
@@ -94,7 +94,7 @@ exercises:
     est_minutes: 2
     prompt: A SimCLR-style method trains on batches of $1000$ unlabelled photos and makes two random views of each. For one view, its positive is the other view of the same photo and its negatives are all views of the other photos. How many negatives does one view have?
     answer: 1998
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 1999
         category: misunderstood_definition
@@ -227,9 +227,9 @@ exercises:
         correct: false
         feedback: The temperature was $0.5$. The $10$ is the product of the two lengths.
       - id: c
-        text: "Only $z_2$ determines the similarity, so divide its first entry by its length"
+        text: "The horizontal component of $z_2$ is $4$, so divide it by the length $2$ of $z_1$"
         correct: false
-        feedback: That happens to give $0.8$ here only because $z_1$ points along the first axis. Cosine similarity divides the dot product by both lengths.
+        feedback: That gives $2$, which is outside the cosine similarity range. Divide the dot product by both lengths.
     solution: $z_1\cdot z_2=2\cdot4+0\cdot3=8$, $\|z_1\|=2$ and $\|z_2\|=5$, so $\text{sim}=8/10=0.8$.
   - id: cls-scaled-score
     dimension: math
@@ -396,7 +396,7 @@ exercises:
         text: The anchor is a negative, and negatives are left out
         correct: false
         feedback: All negatives appear in the denominator. Only the anchor itself is left out.
-    solution: The cosine similarity of a vector with itself is $1$, the largest possible value. Keeping it would always take a large share of the probability, however well the encoder learns.
+    solution: The cosine similarity of a nonzero vector with itself is $1$, the largest possible value. Including the anchor would cap the positive's probability at $1/2$, since the anchor's own score is at least as high.
   - id: clo-loss-template
     dimension: math
     type: numeric
@@ -502,7 +502,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "`z` is a list of projection vectors for every view in a batch, `i` is an anchor's index, `j` is its positive's index, `tau` is the temperature and `cosine(u, v)` returns their cosine similarity. The function should return the NT-Xent loss for anchor `i`. `math.log` is the natural log, $\\ln$. It runs, but the loss never drops below about 0.69, however good the vectors are. Which line is wrong?"
+    prompt: "`z` is a list of nonzero projection vectors for every view in a batch, `i` is an anchor's index, `j` is its positive's index, `tau` is the temperature and `cosine(u, v)` returns their cosine similarity. The function should return the NT-Xent loss for anchor `i`. `math.log` is the natural log, $\\ln$. It runs, but the loss never drops below about 0.69, however good the vectors are. Which line is wrong?"
     code: |
       def loss_for_anchor(z, i, j, tau):
           total = 0.0
@@ -601,7 +601,7 @@ exercises:
         max: 20
         step: 1
     answer_expr: N * N - N
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: N * N
         category: misunderstood_definition
@@ -814,12 +814,11 @@ exercises:
     knowledge_point: cl-pairs
     difficulty: 1
     est_minutes: 0.5
-    prompt: A batch has $N$ photos with two random views each. Write the number of negatives for one view in terms of $N$. Type `N` for $N$.
+    prompt: A SimCLR batch has $N$ photos with two random views each. Write the number of negatives for one view in terms of $N$. Type `N` for $N$.
     answer: 2*(N-1)
     variables:
       N:
-        - 2
-        - 100
+        values: [1, 2, 3, 4, 5, 17, 64, 100]
     solution: There are $2N$ views. Removing the view and its positive leaves $2N-2=2(N-1)$.
   - id: clr-sim-say
     dimension: conceptual
@@ -869,17 +868,17 @@ exercises:
     knowledge_point: cl-similarity
     difficulty: 1
     est_minutes: 0.5
-    prompt: Two projection vectors have dot product $d$ and lengths $m$ and $n$. Write their scaled score for temperature $t$. Type `d`, `m`, `n` and `t`.
+    prompt: Two nonzero projection vectors have dot product $d$ and lengths $m$ and $n$. Write their scaled score for temperature $t>0$. Type `d`, `m`, `n` and `t`.
     answer: d/(m*n*t)
     variables:
       d:
         - -5
         - 5
       m:
-        - 1
+        - 2
         - 5
       n:
-        - 1
+        - 2.5
         - 5
       t:
         - 0.1
@@ -998,8 +997,7 @@ exercises:
     answer: N^2-N
     variables:
       N:
-        - 2
-        - 100
+        values: [1, 2, 3, 4, 5, 17, 64, 100]
     solution: There are $N^2$ pairings and $N$ of them are true pairs, leaving $N^2-N$.
   # final
   - id: cl-explain-contrastive
@@ -1008,7 +1006,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: A team has a million unlabelled product photos and wants an image encoder that gives similar products similar vectors. Explain how a SimCLR-style contrastive method could train it without labels. Say how positive and negative pairs are formed in a batch of $N$ photos, what the loss rewards, and why the views need colour changes as well as crops.
+    prompt: A team has a million unlabelled product photos and wants an image encoder that gives similar products similar vectors. Explain how a SimCLR-style contrastive method could train it without labels. Say how a batch of $N$ photos supplies positive and negative pairs without labels, what the loss rewards, and why adding colour changes to crops can help.
     rubric:
       - id: pairs
         criterion: Explain that two random augmentations of each photo form a positive pair and that views of the other photos are negatives, and that each view's negatives are the views of the other photos in the batch.
@@ -1026,5 +1024,5 @@ exercises:
         criterion: Explain that crops of one photo share its colours, so without colour changes the encoder could match views by colour alone and learn little about the products.
         weight: 1
         required: true
-    exemplar: Each photo in a batch of $N$ is changed in two random ways, such as a crop and a colour shift, and the two views form a positive pair. The other $2(N-1)$ views come from other photos and are negatives. For each view, the loss applies softmax to its cosine similarities with the other views, each divided by a temperature, and takes minus the log of the positive's probability, so it rewards the positive scoring higher than every negative. The pairs come from the photos themselves, so no labels are needed. Crops of one photo share its colours, so without colour changes the encoder could pair views by colour alone and learn little about the products.
-    solution: Contrastive training needs only to know which views came from the same photo. The loss pulls those views together and pushes other photos' views away, and colour changes stop the encoder from taking a colour shortcut.
+    exemplar: Each photo in a batch of $N$ gives two views. Each view uses its own randomly chosen changes, such as a crop and a colour shift. The two views form a positive pair. The other $2(N-1)$ views come from other photos and are negatives. For each view, the loss applies softmax to its cosine similarities with the other views, each divided by a temperature, and takes minus the log of the positive's probability, so it rewards the positive scoring higher than every negative. The pairs come from the photos themselves, so no labels are needed. Crops of one photo share its colours, so without colour changes the encoder could pair views by colour alone and learn little about the products.
+    solution: Contrastive training needs only to know which views came from the same photo. The loss pulls those views together and pushes other photos' views away, and colour changes make matching by colour alone less reliable.

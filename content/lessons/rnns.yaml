@@ -115,29 +115,29 @@ knowledge_points:
       Let's keep our one-number state. Write $a_t=w h_{t-1}+x_t$ for the score and $h_t=\operatorname{ReLU}(a_t)$ for the state. The last state is $h_T$, where $T$ is the number of steps. With target $y$, the squared-error loss is $L=(h_T-y)^2$, so we start with loss slope $2(h_T-y)$ for $h_T$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 122" role="img" aria-label="Read the arrows from right to left: from loss L to state h3, from h3 to h2, and from h2 to h1. Each state also sends a contribution down toward the same shared weight w.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 122" role="img" aria-label="Read the arrows from right to left: from loss L to state h3, from h3 to h2, and from h2 to h1. Each state came from a separate use of the same weight w. The downward arrows show the weight contributions from those three uses.">
         <path d="M310 28h-61m-49 0h-61m-49 0H29M43 44l135 50m-25-50l39 48m71-48l-55 48" stroke="#f59e0b" stroke-width="2"/>
         <path d="M249 28l8-5v10zM139 28l8-5v10zM29 28l8-5v10zM178 94l-9 2 4-9zM192 92l-9-3 8-6zM208 92l3-9 6 7z" fill="#f59e0b"/>
         <g fill="#171717" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">
           <text x="315" y="34">Loss L</text><text x="223" y="34">h₃</text><text x="113" y="34">h₂</text><text x="8" y="34">h₁</text>
-          <text x="200" y="114" text-anchor="middle">Shared weight w</text>
+          <text x="200" y="114" text-anchor="middle">Add contributions to w</text>
         </g>
       </svg>
       ```
 
       ### Compute slopes and weight contributions
 
-      Let $g_t$ be the arriving loss slope for $h_t$. Let $q_t$ be the loss slope for the score $a_t$. ReLU passes the slope through at a positive score and blocks it at a negative score. We also choose zero slope at a score of zero. Then:
+      Let $g_t$ be the arriving loss slope for $h_t$. Let $q_t$ be the loss slope for the score $a_t$. ReLU passes the slope through at a positive score and blocks it at a negative score. At a score of zero, ReLU has a corner, so its derivative does not exist. We choose to pass back zero there.
 
       $$
       \begin{aligned}
-      q_t &= g_t\,\operatorname{ReLU}'(a_t) \\
+      q_t &= \begin{cases}g_t & a_t>0\\0 & a_t\le 0\end{cases} \\
       g_{t-1} &= wq_t \\
-      \frac{\partial L}{\partial w} &= \sum_{t=1}^{T} q_t h_{t-1}
+      \text{weight slope from backprop} &= \sum_{t=1}^{T} q_t h_{t-1}
       \end{aligned}
       $$
 
-      The prime denotes the derivative of ReLU. The score changes by $w$ per unit change in the previous state, so $wq_t$ is the loss slope we pass back. To see what this use of $w$ contributes, imagine changing the weight in this update while leaving the previous state alone. The score changes by $h_{t-1}$ per unit change in the weight, giving the contribution $q_t h_{t-1}$.
+      This gives the loss derivative for the weight when all the ReLU scores are away from the corner. The score changes by $w$ per unit change in the previous state, so $wq_t$ is the loss slope we pass back. To see what this use of $w$ contributes, imagine changing the weight in this update while leaving the previous state alone. The score changes by $h_{t-1}$ per unit change in the weight, giving the contribution $q_t h_{t-1}$.
     worked: |
       Let's find the loss slope for $w=2$ in the traffic example. The saved states are $0$, $1$, $3$ and $6$, and the target is $y=5$. All three scores are positive, so $q_t=g_t$ on these steps.
 
@@ -199,7 +199,7 @@ knowledge_points:
       - A backward path multiplies one local derivative per link.
       - Many factors can make an early state's loss slope tiny or huge.
       - We can scale down the gradient, the vector of loss slopes, when it gets too large.
-      - We can save memory by stopping the backward pass after a fixed number of steps.
+      - We can save memory by splitting the sequence into chunks and stopping each backward pass at a chunk boundary.
     explain: |
       ### See how loss slopes change with distance
 
@@ -228,7 +228,7 @@ knowledge_points:
 
       ### Limitations
 
-      A tiny contribution from a distant input can make it hard to learn a prediction that depends on that input. Large gradients can cause oversized parameter changes. **Gradient clipping** can limit those changes by scaling a gradient down when its length exceeds a chosen limit. Clipping still leaves the small contributions small.
+      A tiny contribution from a distant input can make it hard to learn a prediction that depends on that input. Large gradients can cause oversized parameter changes. **Gradient clipping** scales a gradient down when its length exceeds a chosen limit. Clipping still leaves the small contributions small.
 
       The backward pass needs values from the forward pass. Saving those values for the whole sequence can take a lot of memory. **Truncated backpropagation through time** splits the sequence into chunks. It passes the state forward between chunks and stops the backward pass at each chunk boundary. That saves memory, but a loss in one chunk gives no direct backward signal to weight uses in earlier chunks.
     worked: |

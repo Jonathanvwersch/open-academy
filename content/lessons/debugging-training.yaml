@@ -27,19 +27,19 @@ knowledge_points:
     key_prereqs: [gradient-descent, loss-functions, sgd-minibatch]
     title: Read what the loss curve shows
     tldr: |
-      - A loss curve plots the loss after each training update.
+      - A loss curve plots loss measured at points during training.
       - In our example, the learning rate sets how far each update moves toward or past the best prediction.
-      - A small rate is slow, a good one is fast, and too large a rate makes the loss grow.
+      - In this example, a small rate lowers loss slowly, while too large a rate makes it grow.
       - A flat curve may just mean the model has reached its best.
     explain: |-
       ### Compare runs on the same requests
 
-      Imagine a web service handling API requests. Four requests took $1,3,5,7$ seconds. As in the minibatch lesson, the model predicts one response time $w$, in seconds, for every request. Here $w$ is a prediction, not a weight multiplying an input. We start at $w=0$ and use all requests per update, so there is no batch noise.
+      Imagine a web service answering requests sent by other programs. Four requests took $1,3,5,7$ seconds. As in the minibatch lesson, the model predicts one response time $w$, in seconds, for every request. Here $w$ is a prediction, not a weight multiplying an input. We start at $w=0$ and use all requests per update, so there is no batch noise.
 
       A **loss curve** records loss during training. Below, green, blue and red use three learning rates. Green approaches the lowest possible loss, $5$, at prediction $4$; we will see why below. Blue falls slowly, while red rises. Grey is buggy code that never changes $w$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 375" aria-label="Full-batch loss for four API requests. Green rate 0.25 approaches 5, blue rate 0.05 falls slowly, red rate 1.25 rises off the chart, and grey stays at 21 because w never changes."><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><text x="15" y="25">Loss</text><path d="M55 50 V245 H350" fill="#171717" fill-opacity="0" stroke="#737373"/><text x="48" y="250.00" text-anchor="end">0</text><text x="48" y="207.78" text-anchor="end">10</text><text x="48" y="165.56" text-anchor="end">20</text><text x="48" y="123.33" text-anchor="end">30</text><text x="48" y="81.11" text-anchor="end">40</text><circle cx="55" cy="156.33" r="3" fill="#171717"/><text x="62" y="149.33">21</text><text x="55.00" y="267" text-anchor="middle">0</text><text x="200.00" y="267" text-anchor="middle">3</text><text x="345.00" y="267" text-anchor="middle">6</text><text x="200" y="291" text-anchor="middle">Updates</text><path d="M55 223.89 H345" stroke="#737373" stroke-dasharray="4 4"/><text x="90" y="244">lowest possible loss 5</text><polyline points="55.00,156.33 103.33,207.00 151.67,219.67 200.00,222.83 248.33,223.62 296.67,223.82 345.00,223.87" fill="#171717" fill-opacity="0" stroke="#10b981" stroke-width="2.5"/><text x="25" y="315" fill="#10b981">— rate 0.25</text><polyline points="55.00,156.33 103.33,169.17 151.67,179.57 200.00,187.99 248.33,194.81 296.67,200.33 345.00,204.81" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="2.5"/><text x="25" y="333" fill="#3b82f6">— rate 0.05</text><text x="210" y="45" fill="#ef4444">off the chart</text><polyline points="55.00,156.33 103.33,71.89 107.63,55.00" fill="#171717" fill-opacity="0" stroke="#ef4444" stroke-width="2.5"/><text x="25" y="351" fill="#ef4444">— rate 1.25</text><polyline points="55.00,156.33 103.33,156.33 151.67,156.33 200.00,156.33 248.33,156.33 296.67,156.33 345.00,156.33" fill="#171717" fill-opacity="0" stroke="#737373" stroke-width="2.5"/><text x="25" y="369" fill="#737373">— w never changes (bug)</text></g></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 375" aria-label="Full-batch loss for four requests to a web service. Green rate 0.25 approaches 5, blue rate 0.05 falls slowly, red rate 1.25 rises off the chart, and grey stays at 21 because w never changes."><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><text x="15" y="25">Loss</text><path d="M55 50 V245 H350" fill="#171717" fill-opacity="0" stroke="#737373"/><text x="48" y="250.00" text-anchor="end">0</text><text x="48" y="207.78" text-anchor="end">10</text><text x="48" y="165.56" text-anchor="end">20</text><text x="48" y="123.33" text-anchor="end">30</text><text x="48" y="81.11" text-anchor="end">40</text><circle cx="55" cy="156.33" r="3" fill="#171717"/><text x="62" y="149.33">21</text><text x="55.00" y="267" text-anchor="middle">0</text><text x="200.00" y="267" text-anchor="middle">3</text><text x="345.00" y="267" text-anchor="middle">6</text><text x="200" y="291" text-anchor="middle">Updates</text><path d="M55 223.89 H345" stroke="#737373" stroke-dasharray="4 4"/><text x="90" y="244">lowest possible loss 5</text><polyline points="55.00,156.33 103.33,207.00 151.67,219.67 200.00,222.83 248.33,223.62 296.67,223.82 345.00,223.87" fill="#171717" fill-opacity="0" stroke="#10b981" stroke-width="2.5"/><text x="25" y="315" fill="#10b981">— rate 0.25</text><polyline points="55.00,156.33 103.33,169.17 151.67,179.57 200.00,187.99 248.33,194.81 296.67,200.33 345.00,204.81" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="2.5"/><text x="25" y="333" fill="#3b82f6">— rate 0.05</text><text x="210" y="45" fill="#ef4444">off the chart</text><polyline points="55.00,156.33 103.33,71.89 107.63,55.00" fill="#171717" fill-opacity="0" stroke="#ef4444" stroke-width="2.5"/><text x="25" y="351" fill="#ef4444">— rate 1.25</text><polyline points="55.00,156.33 103.33,156.33 151.67,156.33 200.00,156.33 248.33,156.33 296.67,156.33 345.00,156.33" fill="#171717" fill-opacity="0" stroke="#737373" stroke-width="2.5"/><text x="25" y="369" fill="#737373">— w never changes (bug)</text></g></svg>
       ```
 
       ### How far the prediction is from 4
@@ -87,7 +87,7 @@ knowledge_points:
 
       ### Levelling off is not always a bug
 
-      Green reaches the limit of a model that predicts one response time for every request. More information, such as each request's payload size, could help a richer model do better.
+      Green reaches the limit of a model that predicts one response time for every request. More information, such as each request's size in MB, could help a richer model do better.
 
       Be careful with minibatches. Unlike this full-batch run, their curves can wiggle up and down because batches differ. A short rise need not mean a bug, so judge whole-dataset loss after each epoch.
     worked: |-
@@ -123,19 +123,19 @@ knowledge_points:
     title: Train on two examples first
     tldr: |
       - Before a full run, train on two examples that the model can fit exactly.
-      - Correct code should drive their loss close to zero.
-      - If the loss stops well above zero, something in the updates, slopes or learning rate is wrong.
+      - On a simple test like our two-point line fit, correct updates should bring loss close to zero.
+      - If the test stalls, check the updates, slopes and learning rate.
       - Passing only shows the model can fit, so a wrong slope can still slip through.
     explain: |-
       ### Make a test with a known answer
 
-      The curve suggests a problem, but not which line of code to fix. Before another full run, pick two or a handful of training examples. A model with enough parameters can usually fit so few examples almost exactly, giving a target loss close to zero.
+      The curve suggests a problem, but not which line of code to fix. Before another full run, pick two or a handful of training examples. Pick a case with a known fit so you have a target loss to compare against.
 
-      Our web service now records payload size too. A $1$ MB request took $3$ seconds and a $2$ MB request took $5$ seconds. The model predicts:
+      Our web service now records the amount of data in each request. A $1$ MB request took $3$ seconds and a $2$ MB request took $5$ seconds. The model predicts:
 
       $$\hat y=wx+b.$$
 
-      Here $x$ is payload size in MB, $w$ is seconds per MB and $b$ is a bias in seconds. The line $2x+1$ fits both requests exactly, so zero loss is possible.
+      Here $x$ is the request size in MB, $w$ is seconds per MB and $b$ is a bias in seconds. The line $2x+1$ fits both requests exactly, so zero loss is possible.
 
       ### Training on the two requests again and again
 
@@ -147,7 +147,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      These charts show the first $20$ updates. Green is correct code updating both parameters; red is buggy code never updating $b$. Both fall quickly in the upper chart; the lower chart magnifies where each run's loss stops falling.
+      These charts show the first $20$ updates. Green is correct code updating both parameters; red is buggy code never updating $b$. Both fall quickly in the upper chart; the lower chart zooms in to show where the buggy run levels off.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 375" aria-label="Two-example loss over updates 0 to 20. Both runs fall from 17. The green correct run passes below 0.1, while the red run with b frozen approaches 0.1. The second plot magnifies losses below 0.2 from update 4 onward."><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><text x="15" y="25">Loss</text><path d="M55 50 V245 H350" fill="#171717" fill-opacity="0" stroke="#737373"/><text x="48" y="250.00" text-anchor="end">0</text><text x="48" y="155.00" text-anchor="end">9</text><text x="48" y="60.00" text-anchor="end">18</text><text x="55.00" y="267" text-anchor="middle">0</text><text x="200.00" y="267" text-anchor="middle">10</text><text x="345.00" y="267" text-anchor="middle">20</text><text x="200" y="291" text-anchor="middle">Updates</text><polyline points="55.00,65.56 69.50,227.21 84.00,243.21 98.50,244.80 113.00,244.96 127.50,244.97 142.00,244.97 156.50,244.97 171.00,244.98 185.50,244.98 200.00,244.98 214.50,244.98 229.00,244.98 243.50,244.98 258.00,244.98 272.50,244.98 287.00,244.98 301.50,244.98 316.00,244.98 330.50,244.98 345.00,244.98" fill="#171717" fill-opacity="0" stroke="#10b981" stroke-width="2.5"/><text x="25" y="315" fill="#10b981">— both parameters updated</text><polyline points="55.00,65.56 69.50,199.35 84.00,232.80 98.50,241.16 113.00,243.25 127.50,243.77 142.00,243.90 156.50,243.93 171.00,243.94 185.50,243.94 200.00,243.94 214.50,243.94 229.00,243.94 243.50,243.94 258.00,243.94 272.50,243.94 287.00,243.94 301.50,243.94 316.00,243.94 330.50,243.94 345.00,243.94" fill="#171717" fill-opacity="0" stroke="#ef4444" stroke-width="2.5"/><text x="25" y="333" fill="#ef4444">— b never updated</text></g></svg>
@@ -157,7 +157,7 @@ knowledge_points:
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 375" aria-label="Magnified two-example loss from update 4 to 20, with loss axis 0 to 0.2. Green approaches zero while red approaches 0.1."><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><text x="15" y="25">Loss</text><path d="M55 50 V245 H350" fill="#171717" fill-opacity="0" stroke="#737373"/><text x="48" y="250.00" text-anchor="end">0</text><text x="48" y="155.00" text-anchor="end">0.1</text><text x="48" y="60.00" text-anchor="end">0.2</text><text x="55.00" y="267" text-anchor="middle">4</text><text x="200.00" y="267" text-anchor="middle">12</text><text x="345.00" y="267" text-anchor="middle">20</text><text x="200" y="291" text-anchor="middle">Updates</text><polyline points="55.00,240.97 73.12,242.43 91.25,242.64 109.38,242.72 127.50,242.79 145.62,242.85 163.75,242.92 181.88,242.98 200.00,243.04 218.12,243.09 236.25,243.15 254.38,243.20 272.50,243.25 290.62,243.30 308.75,243.35 326.88,243.40 345.00,243.45" fill="#171717" fill-opacity="0" stroke="#10b981" stroke-width="2.5"/><text x="25" y="315" fill="#10b981">— both parameters updated</text><polyline points="55.00,87.29 73.12,134.32 91.25,146.08 109.38,149.02 127.50,149.76 145.62,149.94 163.75,149.98 181.88,150.00 200.00,150.00 218.12,150.00 236.25,150.00 254.38,150.00 272.50,150.00 290.62,150.00 308.75,150.00 326.88,150.00 345.00,150.00" fill="#171717" fill-opacity="0" stroke="#ef4444" stroke-width="2.5"/><text x="25" y="333" fill="#ef4444">— b never updated</text></g></svg>
       ```
 
-      **Overfitting a single batch** means repeatedly training on one small batch until loss is nearly zero. Usually we want predictions that work beyond the training examples. Here we deliberately ask the model to copy a few examples to test its code. If the model is flexible enough to fit these examples exactly, correct update code with a suitable rate should drive their loss close to zero.
+      **Overfitting a single batch** means repeatedly training on one small batch until loss is nearly zero. Usually we want predictions that work beyond the training examples. Here we deliberately ask the model to copy a few examples to test its code. For this line fit, enough correct updates at a suitable rate bring the loss close to zero.
 
       By update $20$, the red run's parameters have settled near $w=2.6$, $b=0$, and loss $0.1$. The worked example checks why. The red run's falling curve looks healthy, but the known zero-loss fit tells us to investigate.
 
@@ -171,7 +171,7 @@ knowledge_points:
 
       1. **Find the first error.** Subtract the first recorded time from its prediction.
          $$e_1=2.6(1)-3=-0.4.$$
-      2. **Find the second error.** Use the second request's payload size and time.
+      2. **Find the second error.** Use the second request's size in MB and time.
          $$e_2=2.6(2)-5=0.2.$$
       3. **Measure the remaining loss.** We square each error and average the results.
          $$L=\frac{(-0.4)^2+0.2^2}{2}=0.1.$$
@@ -208,7 +208,7 @@ knowledge_points:
     explain: |-
       ### A falling loss can hide a mistake
 
-      A tiny-batch success does not prove every slope correct. Take a request with payload size $x=2$ MB and target $y=5$ seconds. Use $w=1$, $b=0$:
+      A tiny-batch success does not prove every slope correct. Take a request with size $x=2$ MB and target $y=5$ seconds. Use $w=1$, $b=0$:
       $$
       \begin{aligned}
       \hat y&=1(2)+0=2 &&\text{predict the time}\\
@@ -233,7 +233,7 @@ knowledge_points:
 
       We divide by $2h$ because that is the distance between $w-h$ and $w+h$. A **gradient check** compares this numerical slope with the code slope, one parameter at a time.
 
-      Choose $h$ small enough that the curve is almost straight between nudges; the two nudged points then give the slope at $w$. Computers store numbers with limited digits, so subtracting nearly equal losses loses precision when $h$ is tiny. The right nudge depends on the scale of the weight and the calculation's precision. Here $0.01$ gives $-12$; the buggy code gives $-6$.
+      Choose $h$ small enough that the curve is almost straight between the nudged points. The slope between them then approximates the slope at $w$. Computers store numbers with limited digits, so subtracting nearly equal losses loses precision when $h$ is tiny. The right nudge depends on the scale of the weight and the calculation's precision. Here $0.01$ gives $-12$; the buggy code gives $-6$.
 
       The **relative difference** compares disagreement with slope size:
 
@@ -243,7 +243,7 @@ knowledge_points:
 
       ### Limitations
 
-      Large disagreements call for inspection. Close to zero, compare absolute differences too. Keep the calculation deterministic, and choose a smooth point: a nudge across a corner can measure two different slopes. Each check costs two loss computations, so check a few parameters, not all of a large model's millions of parameters. Be careful not to trust a formula just because loss falls.
+      Large disagreements call for inspection. Close to zero, compare absolute differences too. Keep the inputs, other model settings and random choices fixed for both loss calculations. Choose a smooth point because a nudge across a corner can measure two different slopes. Check a few parameters because each check needs two loss computations. Be careful not to trust a formula just because loss falls.
     worked: |-
       Let's check the weight slope for the request just introduced.
 
@@ -351,9 +351,9 @@ knowledge_points:
          $$
       2. **Check correct subtraction.** At the halved rate $0.625$, the gap multiplier is:
          $$m=1-2(0.625)=-0.25.$$
-      3. **Measure its first loss.** Square the multiplier once for the first update.
+      3. **Measure its first loss.** The first update multiplies the squared gap by $m^2$.
          $$L_1=5+16(0.0625)=6.$$
-      4. **Measure its second loss.** Square the multiplier again. The gap keeps shrinking.
+      4. **Measure its second loss.** The second update multiplies the squared gap by another $m^2$.
          $$L_2=5+16(0.00390625)=5.0625.$$
       5. **Check flipped addition.** Adding the slope gives multiplier $1+2\eta$. At the halved rate $0.125$:
          $$m=1+2(0.125)=1.25.$$
