@@ -13,7 +13,7 @@ test.afterAll(async () => {
   await db.$client.end();
 });
 
-test('The tortoise and the streak reflect persisted XP on Home and Progress at both screen sizes', async ({
+test('The tortoise and the streak reflect persisted XP on Learn and Progress at both screen sizes', async ({
   page,
 }) => {
   await page.route('**/api/**', (route) =>

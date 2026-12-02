@@ -23,7 +23,6 @@ import { HintLadder } from '../exercises/hint-ladder.js';
 import { LessonBlock } from '../lessons/lesson-block.js';
 import { LessonMarkdown, LessonSteps } from '../lessons/lesson-runner.js';
 import { renderTutorSvgCodeBlock, TutorLauncher } from '../tutor/tutor-sidebar.js';
-import { sessionActivityLabel } from './activity-label.js';
 import { InlineLessonCheck } from './inline-lesson-check.js';
 import { QuestionProgress, type QuestionState } from './question-progress.js';
 import { SessionActivityHeader } from './session-activity-header.js';
@@ -50,6 +49,7 @@ type SessionActivityViewProps = {
     headerTopics: NonNullable<SessionActivity['reviewTopics']>;
     multistepContext: ReactNode;
   };
+  activityTitle: string;
   activityLabel: string;
   lessonLink: { conceptId: string; from: string } | undefined;
   recapPoint: SessionRecapPoint | undefined;
@@ -82,6 +82,7 @@ export function SessionActivityView({
   exerciseId,
   currentResult,
   review,
+  activityTitle,
   activityLabel,
   lessonLink,
   recapPoint,
@@ -116,20 +117,6 @@ export function SessionActivityView({
       : activity.kind === 'quick_check'
         ? 'assessment'
         : 'practice';
-  const activityTitle =
-    (isMixedReview ? 'Mixed review' : undefined) ??
-    (activity.kind === 'lab' ? labProjectQuery.data?.project.title : undefined) ??
-    activity.multistep?.title ??
-    activity.conceptTitle ??
-    (activity.kind === 'paper'
-      ? 'Paper reading'
-      : activity.kind === 'review'
-        ? 'Review'
-        : activity.kind === 'lab'
-          ? 'Project'
-          : ['quick_check', 'assessment'].includes(activity.kind)
-            ? 'Quiz'
-            : sessionActivityLabel(activity.kind));
   const canSubmitAnswer =
     !currentResult ||
     currentResult.status === 'invalid' ||

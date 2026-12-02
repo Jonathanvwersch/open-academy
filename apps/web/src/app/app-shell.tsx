@@ -13,6 +13,10 @@ import { isPublicPath, normalizePath, PUBLIC_PATHS } from '../features/landing/p
 import { TutorContextProvider } from '../features/tutor/tutor-sidebar.js';
 import { hasAppShellHint } from '../lib/app-shell-hint.js';
 import { readBrowserStorage, writeBrowserStorage } from '../lib/browser-storage.js';
+import {
+  type LearningActivity,
+  LearningActivityContext,
+} from '../lib/current-learning-activity.js';
 import { hostRole } from '../lib/site-origins.js';
 import { AppSidebar, AppSidebarView } from './app-sidebar.js';
 
@@ -146,6 +150,7 @@ export function RootLayout() {
 
 function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathname: string }) {
   const contentRef = useCapturePageLayout();
+  const [learningActivity, setLearningActivity] = useState<LearningActivity | null>(null);
   const { sidebarOpen, updateSidebarOpen } = useAppSidebarOpenState();
   const isPaperReader = pathname.startsWith('/papers/');
   const isQuiz = pathname.startsWith('/quizzes/');
@@ -157,7 +162,7 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
         disableKeyboardShortcut
       >
         <SkipToContent />
-        <AppSidebar />
+        <AppSidebar learningActivity={learningActivity} />
         <SidebarInset
           className={isPaperReader ? 'h-dvh min-h-0 min-w-0 overflow-hidden' : 'min-w-0'}
         >
@@ -185,7 +190,9 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
               data-page-frame
               className={pageFrameClassName(pathname)}
             >
-              <Outlet />
+              <LearningActivityContext.Provider value={setLearningActivity}>
+                <Outlet />
+              </LearningActivityContext.Provider>
             </div>
           </TutorContextProvider>
         </SidebarInset>

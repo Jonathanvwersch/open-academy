@@ -103,7 +103,7 @@ test('desktop sidebar collapse persists across reload', async ({ page }) => {
   ).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Open Fixture course' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open Fixture switching course' })).toBeVisible();
-  const navRows = ['Home', 'Courses', 'Up next', 'Reviews', 'Progress'].map((name) =>
+  const navRows = ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress'].map((name) =>
     navigation.getByRole('link', { name, exact: true }),
   );
   const navBoxes = await Promise.all(navRows.map((row) => row.boundingBox()));
@@ -334,7 +334,7 @@ test('auth-pending shell shows the real sidebar without shifting navigation', as
     await expect.poll(() => authRequestStarted).toBe(true);
     await expect(shell).toBeVisible();
     const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-    for (const label of ['Home', 'Courses', 'Up next', 'Reviews', 'Progress']) {
+    for (const label of ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress']) {
       await expect(navigation.getByRole('link', { name: label, exact: true })).toBeVisible();
       await expect(navigation.getByText(label, { exact: true })).toBeVisible();
     }
@@ -350,7 +350,7 @@ test('auth-pending shell shows the real sidebar without shifting navigation', as
     expect(coursesRequests).toBe(0);
     expect(reviewsRequests).toBe(0);
 
-    const linkLabels = ['Home', 'Courses', 'Up next', 'Reviews', 'Progress', 'Settings'];
+    const linkLabels = ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress', 'Settings'];
     const pendingBoxes = await Promise.all(
       linkLabels.map((label) =>
         navigation.getByRole('link', { name: label, exact: true }).boundingBox(),
@@ -427,7 +427,7 @@ test('mobile auth-pending shell uses the real header and navigation', async ({
     await shell.getByRole('button', { name: 'Open navigation' }).click();
     const navigation = page.getByRole('navigation', { name: 'Main navigation' });
     await expect(navigation).toBeVisible();
-    await expect(navigation.getByRole('link', { name: 'Home', exact: true })).toBeVisible();
+    await expect(navigation.getByRole('link', { name: 'Learn', exact: true })).toBeVisible();
     await expect(navigation.getByTestId('sidebar-course-skeleton-group')).toHaveCount(2);
     await expect(navigation.getByTestId('sidebar-course-skeleton')).toHaveCount(4);
     await expect(navigation.getByTestId('reviews-due-skeleton')).toBeVisible();
@@ -761,7 +761,7 @@ test('collapsed navigation delays the first tooltip and opens the next one immed
   await page.goto('/');
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
   await navigation.getByRole('button', { name: 'Collapse navigation' }).click();
-  const home = navigation.getByRole('link', { name: 'Home', exact: true });
+  const home = navigation.getByRole('link', { name: 'Learn', exact: true });
   await home.hover();
   await expect(home).toHaveAttribute('data-state', 'closed');
   await expect(home).toHaveAttribute('data-state', 'delayed-open');
@@ -865,7 +865,7 @@ test('modified course-row clicks open the course in a new tab without changing e
   await newPage.close();
 });
 
-test('Home schedules the earlier course before another course in the same subject', async ({
+test('Learn schedules the earlier course before another course in the same subject', async ({
   page,
 }) => {
   await page.goto('/');

@@ -209,7 +209,7 @@ test('root auth pending renders the app-shell skeleton', async ({ page }) => {
   await expect(shell).toBeVisible();
   await expect(shell.getByTestId('route-skeleton')).toBeVisible();
   const navigation = shell.getByRole('navigation', { name: 'Main navigation' });
-  for (const label of ['Home', 'Courses', 'Up next', 'Reviews', 'Progress']) {
+  for (const label of ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress']) {
     await expect(navigation.getByRole('link', { name: label, exact: true })).toBeVisible();
   }
   await expect(navigation.getByRole('link', { name: 'Settings', exact: true })).toBeVisible();
@@ -294,7 +294,7 @@ test('settings edits stay accessible and the save spinner keeps its geometry', a
   }
   await expect(page.getByRole('status')).toContainText('Saved');
   expect(await (await page.request.get('/api/today')).json()).toMatchObject({ budgetMinutes: 90 });
-  await clickSidebarLink(page, 'Home');
+  await clickSidebarLink(page, 'Learn');
   await expect(page.getByRole('heading', { name: 'Next up', exact: true })).toBeVisible();
   await clickSidebarLink(page, 'Settings');
   await expect(page.getByLabel('Monday study goal', { exact: true })).toHaveValue('90');
@@ -495,7 +495,7 @@ test('full lessons and Back to session use one document and one review request',
   expect(await page.evaluate(() => performance.timeOrigin)).toBe(startedAt);
 });
 
-test('Home and tutor availability avoid building a second learning plan', async ({ page }) => {
+test('Learn and tutor availability avoid building a second learning plan', async ({ page }) => {
   let todayRequests = 0;
   let statusRequests = 0;
   page.on('request', (request) => {
@@ -529,7 +529,7 @@ test('plain Settings and Course pages do not load the Markdown and math renderer
   expect(markdownRequests).toEqual([]);
 });
 
-test('finishing a session returns Home without a reload or a stale Resume action', async ({
+test('finishing a session returns Learn without a reload or a stale Resume action', async ({
   page,
 }) => {
   const [session] = await db
@@ -553,7 +553,7 @@ test('finishing a session returns Home without a reload or a stale Resume action
   expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentStartedAt);
 });
 
-for (const failure of ['save response', 'save network', 'Home refresh'] as const) {
+for (const failure of ['save response', 'save network', 'Learn refresh'] as const) {
   test(`finishing a session reports a failed ${failure} and can retry`, async ({ page }) => {
     const [session] = await db
       .insert(studySessions)
@@ -574,7 +574,7 @@ for (const failure of ['save response', 'save network', 'Home refresh'] as const
     const pageErrors: string[] = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     const failedPath =
-      failure === 'Home refresh' ? '**/api/learn' : `**/api/sessions/${session.id}/end`;
+      failure === 'Learn refresh' ? '**/api/learn' : `**/api/sessions/${session.id}/end`;
     await page.route(failedPath, (route) =>
       failure === 'save network'
         ? route.abort('failed')

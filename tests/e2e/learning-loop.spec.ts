@@ -125,7 +125,7 @@ test('route loaders keep content stable under 300ms latency', async ({ page }) =
     fullPage: true,
   });
 
-  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await page.getByRole('link', { name: 'Learn', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
   await expect(page.getByRole('button', { name: /Start learning|Resume session/ })).toBeVisible();
   const db = createDb(env.TEST_DATABASE_URL);

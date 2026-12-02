@@ -71,7 +71,7 @@ export function LearnPage() {
   if (today.needsCourseChoice) {
     return (
       <section className="space-y-6">
-        <h1 className="sr-only">Home</h1>
+        <h1 className="sr-only">Learn</h1>
         <Card>
           <CardHeader>
             <CardTitle>Choose a course</CardTitle>
@@ -111,7 +111,7 @@ export function LearnPage() {
   if (today.courseStart.needed && courseToStart) {
     return (
       <section className="space-y-6">
-        <h1 className="sr-only">Home</h1>
+        <h1 className="sr-only">Learn</h1>
         <CourseStartCard
           courseId={courseToStart.id}
           courseTitle={courseToStart.title}
@@ -123,7 +123,7 @@ export function LearnPage() {
 
   return (
     <section className="space-y-6">
-      <h1 className="sr-only">Home</h1>
+      <h1 className="sr-only">Learn</h1>
       <StreakCard streak={data.streak} />
       <div className="grid gap-5 @min-[40rem]/page:grid-cols-2 @min-[40rem]/page:items-start">
         <div className="space-y-5">

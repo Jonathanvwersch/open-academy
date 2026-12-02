@@ -873,16 +873,16 @@ test('leaving after a step resumes on the next knowledge point', async ({ page }
   await page.setViewportSize({ width: 1280, height: 900 });
   const { sessionId, nextTitle } = await passFirstKnowledgePoint(page);
   await advanceToNextStep(page);
-  await page
-    .locator('[role="navigation"][aria-label="Main navigation"]')
-    .getByRole('link', { name: 'Home', exact: true })
-    .click();
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  const currentLesson = navigation.getByText('Supervised learning', { exact: true });
+  await expect(currentLesson).toHaveText('Supervised learning');
+  await navigation.getByRole('link', { name: 'Learn', exact: true }).click();
   await expect(page).toHaveURL('/');
-  const resume = page.getByRole('link', { name: 'Resume session', exact: true });
-  await expect(resume).toBeVisible();
-  await resume.click();
+  await expect(currentLesson).toHaveCount(0);
+  await page.getByRole('link', { name: 'Resume session', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/session/${sessionId}(?:\\?.*)?$`));
   await expect(page.getByRole('heading', { name: nextTitle, exact: true })).toBeVisible();
+  await expect(currentLesson).toBeVisible();
   await expect(page.getByTestId('kp-checkpoint')).toHaveCount(0);
   await expect(page.getByTestId('lesson-problem')).toBeVisible();
   const resumedRun = await currentRun(page);
