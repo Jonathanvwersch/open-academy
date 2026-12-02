@@ -155,45 +155,46 @@ export function validateEncompassings(
   }
 }
 
-export function findSupplementalPrerequisites(data: ContentSourceData, issues: ContentIssue[]) {
-  const concepts = new Map(data.concepts.map(({ value, file }) => [value.id, { value, file }]));
-
+export function findSupplementalPrerequisites(
+  data: ContentSourceData,
+  issues: ContentIssue[],
+  concepts: ReadonlyMap<string, ConceptEntry>,
+) {
   for (const { value: coreConcept, file } of data.concepts) {
     if (coreConcept.supplemental) continue;
     const visited = new Set<string>();
-    const reported = new Set<string>();
+    const path = [coreConcept.id];
 
-    const visit = (conceptId: string, path: string[]) => {
+    const visit = (conceptId: string) => {
       const entry = concepts.get(conceptId);
-      if (!entry) return;
-      if (entry.value.supplemental && !reported.has(conceptId)) {
-        reported.add(conceptId);
+      if (!entry || visited.has(conceptId)) return;
+      visited.add(conceptId);
+      path.push(conceptId);
+      if (entry.value.supplemental) {
         addIssue(
           issues,
           file,
           coreConcept.id,
-          `core topic "${coreConcept.title}" (${coreConcept.id}) has supplemental hard prerequisite "${entry.value.title}" (${conceptId}) through ${[...path, conceptId].join(' -> ')}`,
+          `core topic "${coreConcept.title}" (${coreConcept.id}) has supplemental hard prerequisite "${entry.value.title}" (${conceptId}) through ${path.join(' -> ')}`,
         );
       }
-      if (visited.has(conceptId)) return;
-      visited.add(conceptId);
       for (const prerequisite of entry.value.prereqs) {
         if (prerequisite.strength === 'hard') {
-          visit(prerequisite.id, [...path, conceptId]);
+          visit(prerequisite.id);
         }
       }
+      path.pop();
     };
 
     for (const prerequisite of coreConcept.prereqs) {
       if (prerequisite.strength === 'hard') {
-        visit(prerequisite.id, [coreConcept.id]);
+        visit(prerequisite.id);
       }
     }
   }
 }
 
-export function findCycles(data: ContentSourceData, issues: ContentIssue[]) {
-  const concepts = new Map(data.concepts.map(({ value, file }) => [value.id, { value, file }]));
+export function findCycles(concepts: ReadonlyMap<string, ConceptEntry>, issues: ContentIssue[]) {
   const active = new Set<string>();
   const visited = new Set<string>();
   const reported = new Set<string>();

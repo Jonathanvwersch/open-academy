@@ -10,8 +10,7 @@ import {
   type LessonEntry,
   messageOf,
   stringValues,
-  validateCurrencyText,
-  validateSvgText,
+  validateContentText,
 } from './validate-utils.js';
 
 const LESSON_CONTEXT_PROMPT =
@@ -229,8 +228,7 @@ export function validateExerciseRules(
     addIssue(issues, file, exercise.id, 'plain-text maths; wrap in $…$');
   }
   for (const text of stringValues(exercise)) {
-    validateSvgText(text, file, exercise.id, issues);
-    validateCurrencyText(text, file, exercise.id, issues);
+    validateContentText(text, file, exercise.id, issues);
   }
 }
 

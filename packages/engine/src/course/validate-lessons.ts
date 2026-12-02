@@ -8,8 +8,7 @@ import {
   type ExerciseEntry,
   type LessonEntry,
   stringValues,
-  validateCurrencyText,
-  validateSvgText,
+  validateContentText,
 } from './validate-utils.js';
 
 export function validateLessons(
@@ -43,8 +42,7 @@ export function validateLessons(
       }
     }
     for (const text of new Set(stringValues(value))) {
-      validateSvgText(text, file, value.concept, issues);
-      validateCurrencyText(text, file, value.concept, issues);
+      validateContentText(text, file, value.concept, issues);
     }
     if (lessonsByConcept.has(value.concept)) {
       addIssue(issues, file, value.concept, 'duplicate lesson for concept');

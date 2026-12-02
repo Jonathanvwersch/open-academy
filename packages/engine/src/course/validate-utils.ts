@@ -138,7 +138,12 @@ function svgIssue(source: string): string | null {
   return null;
 }
 
-export function validateSvgText(text: string, file: string, id: string, issues: ContentIssue[]) {
+export function validateContentText(
+  text: string,
+  file: string,
+  id: string,
+  issues: ContentIssue[],
+) {
   for (const match of text.matchAll(SVG_FENCE)) {
     const meta = match[1]?.trim();
     if (meta && meta !== 'academy-visual=eigen-directions') {
@@ -147,14 +152,7 @@ export function validateSvgText(text: string, file: string, id: string, issues: 
     const error = svgIssue(match[2] ?? '');
     if (error) addIssue(issues, file, id, `invalid SVG: ${error}`);
   }
-}
 
-export function validateCurrencyText(
-  text: string,
-  file: string,
-  id: string,
-  issues: ContentIssue[],
-) {
   if (CURRENCY_MARKERS.some((marker) => marker.test(text))) {
     addIssue(issues, file, id, 'currency prices must not use a dollar sign before a number');
   }

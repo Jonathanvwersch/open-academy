@@ -1,12 +1,7 @@
 import { isTemplate } from './templates.js';
 import type { ContentIssue, ContentSourceData } from './types.js';
 import { validateExerciseRules } from './validate-exercises.js';
-import {
-  addIssue,
-  type ConceptEntry,
-  validateCurrencyText,
-  validateSvgText,
-} from './validate-utils.js';
+import { addIssue, type ConceptEntry, validateContentText } from './validate-utils.js';
 
 export function validateMultisteps(
   data: ContentSourceData,
@@ -62,8 +57,7 @@ export function validateMultisteps(
       addIssue(issues, file, value.id, 'multistep must have at least 2 distinct concepts');
     }
     for (const text of [value.title, value.context]) {
-      validateSvgText(text, file, value.id, issues);
-      validateCurrencyText(text, file, value.id, issues);
+      validateContentText(text, file, value.id, issues);
     }
   }
 }

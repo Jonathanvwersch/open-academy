@@ -74,7 +74,7 @@ export function validateContent(data: ContentSourceData): ContentIssue[] {
   );
   validateExerciseKnowledgePointReferences(data, issues, lessonsByConcept, references);
   validateNotationUsage(data, issues, concepts, lessonsByConcept, exercisesByConcept);
-  findSupplementalPrerequisites(data, issues);
-  findCycles(data, issues);
+  findSupplementalPrerequisites(data, issues, concepts);
+  findCycles(concepts, issues);
   return issues;
 }
