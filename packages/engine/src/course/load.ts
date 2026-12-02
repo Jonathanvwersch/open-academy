@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, posix, relative } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
+import { groupBy } from '../group-by.js';
 import { ExerciseSchema, MultistepSchema } from './exercise-schemas.js';
 import { buildContentIndex } from './index.js';
 import {
@@ -18,6 +19,7 @@ import {
 } from './schemas.js';
 import type { ContentIndex, ContentIssue, ContentSourceData } from './types.js';
 import { validateContent } from './validate.js';
+import { messageOf } from './validate-utils.js';
 import { contentWarnings } from './warnings.js';
 
 const ConceptHeaderSchema = z
@@ -99,40 +101,35 @@ function parseContentData(
     papers: [],
   };
   const issues: ContentIssue[] = [];
+  const directoryFiles = groupBy(
+    Object.keys(files)
+      .filter((file) => file.endsWith('.yaml'))
+      .sort(),
+    (file) => posix.dirname(file),
+  );
+
+  function parseEntry<Value>(file: string, raw: unknown, schema: z.ZodType<Value>) {
+    const parsed = schema.safeParse(raw);
+    if (parsed.success) return { value: parsed.data, file };
+    addZodIssues(issues, file, raw, parsed.error);
+  }
+
   function parseDirectory<Value>(directory: string, schema: z.ZodType<Value>) {
-    const entries: Array<{ file: string; value: Value }> = [];
-    for (const file of yamlFiles(files, directory)) {
-      const raw = readYaml(files, file, issues);
-      const parsed = schema.safeParse(raw);
-      if (parsed.success) entries.push({ value: parsed.data, file });
-      else addZodIssues(issues, file, raw, parsed.error);
-    }
-    return entries;
+    return (directoryFiles.get(directory) ?? []).flatMap(
+      (file) => parseEntry(file, readYaml(files, file, issues), schema) ?? [],
+    );
   }
 
-  const curriculumRaw = readYaml(files, 'curriculum.yaml', issues);
-  if (curriculumRaw !== undefined) {
-    const parsed = CurriculumSchema.safeParse(curriculumRaw);
-    if (parsed.success) {
-      data.curriculum = { value: parsed.data, file: 'curriculum.yaml' };
-    } else {
-      addZodIssues(issues, 'curriculum.yaml', curriculumRaw, parsed.error);
-    }
+  function parseOptional<Value>(file: string, schema: z.ZodType<Value>) {
+    const raw = readYaml(files, file, issues);
+    if (raw !== undefined) return parseEntry(file, raw, schema);
   }
 
-  const sourceIndexRaw = readYaml(files, 'sources/index.yaml', issues);
-  if (sourceIndexRaw !== undefined) {
-    const parsed = SourceIndexSchema.safeParse(sourceIndexRaw);
-    if (parsed.success) {
-      data.sourceIndex = { value: parsed.data, file: 'sources/index.yaml' };
-    } else {
-      addZodIssues(issues, 'sources/index.yaml', sourceIndexRaw, parsed.error);
-    }
-  }
-
+  data.curriculum = parseOptional('curriculum.yaml', CurriculumSchema);
+  data.sourceIndex = parseOptional('sources/index.yaml', SourceIndexSchema);
   data.courses = parseDirectory('courses', CourseSchema);
 
-  for (const displayFile of yamlFiles(files, 'concepts')) {
+  for (const displayFile of directoryFiles.get('concepts') ?? []) {
     const raw = readYaml(files, displayFile, issues);
     const header = ConceptHeaderSchema.safeParse(raw);
     if (!header.success) {
@@ -159,7 +156,7 @@ function parseContentData(
 
   const lessonInputs = parseDirectory('lessons', LessonSchema);
 
-  for (const displayFile of yamlFiles(files, 'exercises')) {
+  for (const displayFile of directoryFiles.get('exercises') ?? []) {
     const raw = readYaml(files, displayFile, issues);
     const header = ExerciseHeaderSchema.safeParse(raw);
     if (!header.success) {
@@ -213,12 +210,7 @@ function parseContentData(
 
   const notationRaw = readYaml(files, 'notation.yaml', issues);
   if (notationRaw !== undefined) {
-    const parsed = NotationSchema.safeParse(notationRaw);
-    if (parsed.success) {
-      data.notation = { value: parsed.data, file: 'notation.yaml' };
-    } else {
-      addZodIssues(issues, 'notation.yaml', notationRaw, parsed.error);
-    }
+    data.notation = parseEntry('notation.yaml', notationRaw, NotationSchema);
   } else if (data.concepts.length > 0) {
     issues.push({
       file: 'notation.yaml',
@@ -285,12 +277,6 @@ async function directoryYamlFiles(directory: string): Promise<string[]> {
     }
     throw error;
   }
-}
-
-function yamlFiles(files: Record<string, string>, directory: string): string[] {
-  return Object.keys(files)
-    .filter((file) => posix.dirname(file) === directory && file.endsWith('.yaml'))
-    .sort();
 }
 
 function readYaml(
@@ -367,8 +353,4 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function isMissingFile(error: unknown): boolean {
   return isRecord(error) && error.code === 'ENOENT';
-}
-
-function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
 }
