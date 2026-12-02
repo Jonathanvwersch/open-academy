@@ -124,3 +124,39 @@ test('the quiz store excludes suspended cards from implicit repetition reads and
   ).toBe(false);
   expect((await regularStore.getReviewCard(learnerId, 'vectors', 'math'))?.dueAt).toEqual(dueAt);
 });
+
+test('XP summaries keep source detail for one learner date and streak credit on a net-negative day', async () => {
+  const [{ id: learnerId }, { id: otherLearnerId }] = await db
+    .insert(users)
+    .values([{ displayName: 'XP summary' }, { displayName: 'Other XP summary' }])
+    .returning();
+  learners.push(learnerId, otherLearnerId);
+  const store = drizzleLearnerStore(db);
+  const yesterday = '2026-01-17';
+  const today = '2026-01-18';
+  for (const [owner, localDate, sourceKey, amount] of [
+    [learnerId, yesterday, 'activity:passed', 4],
+    [learnerId, yesterday, 'activity:penalty', -7],
+    [learnerId, today, 'quiz:one', 10],
+    [learnerId, today, 'activity:two', 2],
+    [otherLearnerId, yesterday, 'activity:other', 100],
+  ] as const) {
+    await store.insertXpEventOnce(owner, {
+      kind: 'activity',
+      conceptId: null,
+      earnedAt: new Date(localDate),
+      localDate,
+      sourceKey,
+      amount,
+    });
+  }
+  const rows = await store.listXpSummary(learnerId, today);
+  expect(rows).toHaveLength(3);
+  expect(rows).toEqual(
+    expect.arrayContaining([
+      { localDate: yesterday, sourceKey: null, amount: -3, hasPositiveXp: true },
+      { localDate: today, sourceKey: 'quiz:one', amount: 10, hasPositiveXp: true },
+      { localDate: today, sourceKey: 'activity:two', amount: 2, hasPositiveXp: true },
+    ]),
+  );
+});

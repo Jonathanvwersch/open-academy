@@ -62,6 +62,17 @@ it('projects Done today from original timed quiz XP in memory, without counting 
       localDate: '2026-01-17',
     });
   }
+  // Yesterday contained a positive award even though its net XP was negative.
+  for (const amount of [4, -7]) {
+    await store.insertXpEventOnce(userId, {
+      kind: 'activity',
+      sourceKey: `activity:yesterday-${amount}`,
+      conceptId: null,
+      amount,
+      earnedAt: new Date('2026-01-16T12:00:00Z'),
+      localDate: '2026-01-16',
+    });
+  }
   const home = await getLearnHome(store, {
     userId,
     content,
@@ -78,5 +89,7 @@ it('projects Done today from original timed quiz XP in memory, without counting 
       completedAt: now.toISOString(),
     },
   ]);
-  expect(home.xp.today).toBe(13);
+  expect(home.xp).toMatchObject({ today: 13, total: 10 });
+  expect(home.xp.week.find((day) => day.date === '2026-01-16')?.xp).toBe(-3);
+  expect(home.streak.current).toBe(2);
 });

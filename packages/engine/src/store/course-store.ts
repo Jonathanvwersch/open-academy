@@ -38,7 +38,16 @@ export type CourseMasteryEvent = Pick<
   'conceptId' | 'fromState' | 'toState' | 'createdAt'
 >;
 
+export type XpSummaryRow = {
+  localDate: string;
+  amount: number;
+  hasPositiveXp: boolean;
+  sourceKey: string | null;
+};
+
 export interface CourseStore extends FlowStore {
+  // Keep individual sources on the requested date and summarize every other date.
+  listXpSummary(learnerId: Id, detailDate: string): Promise<XpSummaryRow[]>;
   listProjectProgress(learnerId: Id): Promise<CourseProjectProgress[]>;
   setProjectProgress(
     learnerId: Id,

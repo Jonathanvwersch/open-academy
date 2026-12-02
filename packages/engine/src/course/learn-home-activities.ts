@@ -25,7 +25,6 @@ import {
 import type { PlannedActivity, SchedulerState } from '../planner/types.js';
 import { estimateTaskXp, localDateKey } from '../progress/xp.js';
 import { quizOffer } from '../quizzes/quiz-offer.js';
-import type { XpEvent } from '../store/core-store.js';
 import type { CourseProjectProgress, CourseStore } from '../store/course-store.js';
 import type { LessonProblem, LessonRun } from '../store/lesson-store.js';
 import type { Activity, Session } from '../store/session-store.js';
@@ -46,7 +45,7 @@ export async function getLearnHomeActivities({
   runRows,
   projectRows,
   completedRows,
-  events,
+  xpBySource,
   prefs,
   studyCourseIds,
   runsByConcept,
@@ -65,7 +64,7 @@ export async function getLearnHomeActivities({
   runRows: LessonRun[];
   projectRows: CourseProjectProgress[];
   completedRows: Activity[];
-  events: XpEvent[];
+  xpBySource: ReadonlyMap<string, number>;
   prefs: SessionPreferences;
   studyCourseIds: string[];
   runsByConcept: Map<string, LessonRun>;
@@ -275,11 +274,7 @@ export async function getLearnHomeActivities({
   const mixedQuizXpByActivity = new Map<string, number>();
   for (const run of mixedQuizRuns) {
     if (!run.activityId) continue;
-    const runXp = events
-      .filter(
-        (event) => event.localDate === todayLocal && event.sourceKey === `mixed-quiz:${run.id}`,
-      )
-      .reduce((total, event) => total + event.amount, 0);
+    const runXp = xpBySource.get(`mixed-quiz:${run.id}`) ?? 0;
     mixedQuizXpByActivity.set(
       run.activityId,
       (mixedQuizXpByActivity.get(run.activityId) ?? 0) + runXp,
@@ -290,23 +285,12 @@ export async function getLearnHomeActivities({
       activity.kind === 'learn' && activity.conceptId
         ? runsByConcept.get(activity.conceptId)
         : undefined;
-    const activityXp = events
-      .filter(
-        (event) => event.sourceKey === `activity:${activity.id}` && event.localDate === todayLocal,
-      )
-      .reduce((total, event) => total + event.amount, 0);
+    const activityXp = xpBySource.get(`activity:${activity.id}`) ?? 0;
     const lessonXp =
       run?.completedAt &&
       activity.completedAt &&
       run.completedAt.getTime() === activity.completedAt.getTime()
-        ? events
-            .filter(
-              (event) =>
-                event.localDate === todayLocal &&
-                (event.sourceKey.startsWith(`kp:${run.id}:`) ||
-                  event.sourceKey === `quiz:${run.id}`),
-            )
-            .reduce((total, event) => total + event.amount, 0)
+        ? (xpBySource.get(`kp:${run.id}`) ?? 0) + (xpBySource.get(`quiz:${run.id}`) ?? 0)
         : 0;
     const mixedQuizXp =
       activity.kind === 'mixed_quiz' ? (mixedQuizXpByActivity.get(activity.id) ?? 0) : 0;

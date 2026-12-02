@@ -12,10 +12,12 @@ import {
   reviewCards,
   sessionActivities,
   studySessions,
+  xpEvents,
 } from './schema.js';
 
 export type DrizzleCourseStore = Pick<
   CourseStore,
+  | 'listXpSummary'
   | 'listActivityAttemptKeys'
   | 'listProjectProgress'
   | 'setProjectProgress'
@@ -32,6 +34,21 @@ export type DrizzleCourseStore = Pick<
 
 export function drizzleCourseStore(db: DrizzleConnection): DrizzleCourseStore {
   return {
+    async listXpSummary(learnerId, detailDate) {
+      const detailSource = sql<
+        string | null
+      >`case when ${xpEvents.localDate} = ${detailDate} then ${xpEvents.sourceKey} end`;
+      return db
+        .select({
+          localDate: xpEvents.localDate,
+          sourceKey: detailSource.as('detail_source'),
+          amount: sql`sum(${xpEvents.amount})`.mapWith(Number),
+          hasPositiveXp: sql<boolean>`bool_or(${xpEvents.amount} > 0)`,
+        })
+        .from(xpEvents)
+        .where(eq(xpEvents.userId, learnerId))
+        .groupBy(({ localDate, sourceKey }) => [localDate, sourceKey]);
+    },
     async listActivityAttemptKeys(learnerId, activityIds) {
       if (!activityIds.length) return [];
       return db

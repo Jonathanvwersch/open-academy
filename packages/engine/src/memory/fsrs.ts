@@ -154,18 +154,26 @@ export function retrievability(card: Card, now: Date, enableFuzz = true): number
   return fsrsScheduler(enableFuzz).retrievability(card, now);
 }
 
-export function startOfNextCalendarDay(now: Date, timezone: string): Date {
+// A planner pass checks many cards against the same clock and timezone.
+let lastDayBoundary: { time: number; timezone: string; midnight: number } | undefined;
+
+function nextMidnightTime(now: Date, timezone: string): number {
+  const time = now.getTime();
+  if (lastDayBoundary?.time === time && lastDayBoundary.timezone === timezone) {
+    return lastDayBoundary.midnight;
+  }
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: timezone,
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    second: 'numeric',
+    hourCycle: 'h23',
+  });
   const fields = (date: Date) => {
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: timezone,
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: 'numeric',
-      second: 'numeric',
-      hourCycle: 'h23',
-    }).formatToParts(date);
+    const parts = formatter.formatToParts(date);
     return Object.fromEntries(parts.map((part) => [part.type, Number(part.value)]));
   };
   const current = fields(now);
@@ -186,9 +194,14 @@ export function startOfNextCalendarDay(now: Date, timezone: string): Date {
     candidate += adjustment;
     if (adjustment === 0) break;
   }
-  return new Date(candidate);
+  lastDayBoundary = { time, timezone, midnight: candidate };
+  return candidate;
+}
+
+export function startOfNextCalendarDay(now: Date, timezone: string): Date {
+  return new Date(nextMidnightTime(now, timezone));
 }
 
 export function isDueToday(dueAt: Date | string, now: Date, timezone: string): boolean {
-  return new Date(dueAt).getTime() < startOfNextCalendarDay(now, timezone).getTime();
+  return new Date(dueAt).getTime() < nextMidnightTime(now, timezone);
 }
