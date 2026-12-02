@@ -1,0 +1,143 @@
+import { createHash } from 'node:crypto';
+import { gradeExercise } from '../lessons/grading/index.js';
+import type { Exercise } from './exercise-schemas.js';
+import { instantiateExercise, isTemplate } from './templates.js';
+import type { ContentIndex } from './types.js';
+
+export async function checkAuthoredAnswers(content: ContentIndex) {
+  const failures: string[] = [];
+  let exerciseCount = 0;
+  let commonWrongCount = 0;
+
+  for (const exercise of content.exercisesById.values()) {
+    await checkExercise(exercise);
+  }
+  return { failures, exerciseCount, commonWrongCount };
+
+  async function checkExercise(authoredExercise: Exercise) {
+    const templateExercise = isTemplate(authoredExercise);
+    const exercise = templateExercise
+      ? instantiateExercise(authoredExercise, 0).exercise
+      : authoredExercise;
+    const seed = seedForExercise(exercise.id);
+    const label = exercise.id;
+    const answer = authoredAnswer(exercise);
+    if (answer === undefined) {
+      failures.push(`${label}: no authored correct answer could be selected`);
+      return;
+    }
+    const correctResult = await gradeExercise(exercise, answer, { random: mulberry32(seed) });
+    exerciseCount += 1;
+    if (correctResult.status !== 'graded' || correctResult.correct !== 1) {
+      failures.push(`${label}: authored answer graded ${JSON.stringify(correctResult)}`);
+    }
+
+    if (
+      exercise.type === 'numeric' ||
+      exercise.type === 'expression' ||
+      (exercise.type === 'code_read' && 'answer' in exercise)
+    ) {
+      const earlierCommonWrong: CheckableCommonWrong[] = [];
+      for (const wrong of exercise.common_wrong ?? []) {
+        if (!('answer' in wrong)) continue;
+        const wrongResult = await gradeExercise(exercise, wrong.answer, {
+          random: mulberry32(seed),
+        });
+        commonWrongCount += 1;
+
+        let collision: CheckableCommonWrong | undefined;
+        for (const earlierWrong of earlierCommonWrong) {
+          if (await matchesEarlierCommonWrong(exercise, wrong.answer, earlierWrong, seed)) {
+            collision = earlierWrong;
+            break;
+          }
+        }
+        if (collision) {
+          if (templateExercise) {
+            earlierCommonWrong.push(wrong);
+            continue;
+          }
+          failures.push(
+            `${label}: common_wrong ${JSON.stringify(wrong.answer)} duplicates earlier common_wrong ${JSON.stringify(collision.answer)}`,
+          );
+          earlierCommonWrong.push(wrong);
+          continue;
+        }
+
+        if (wrongResult.status !== 'graded' || wrongResult.mistake_category !== wrong.category) {
+          failures.push(
+            `${label}: common_wrong ${JSON.stringify(wrong.answer)} expected ${wrong.category}, got ${JSON.stringify(wrongResult)}`,
+          );
+        }
+        earlierCommonWrong.push(wrong);
+      }
+    }
+  }
+}
+
+function authoredAnswer(exercise: Exercise): unknown {
+  switch (exercise.type) {
+    case 'mc':
+      return exercise.options.filter((option) => option.correct).map((option) => option.id);
+    case 'numeric':
+    case 'expression':
+      return exercise.type === 'numeric' && !('answer' in exercise) ? undefined : exercise.answer;
+    case 'text':
+    case 'code_complete':
+      return exercise.accept[0];
+    case 'code_read':
+      return 'answer' in exercise ? exercise.answer : exercise.accept[0];
+    case 'debug':
+      return {
+        line: exercise.buggy_line,
+        fixId: exercise.fix_options.find((option) => option.correct)?.id,
+      };
+    case 'explain':
+      return {
+        text: exercise.exemplar,
+        metCriteria: exercise.rubric.map((criterion) => criterion.id),
+      };
+  }
+}
+
+type CheckableCommonWrong = {
+  answer: string | number;
+  category: string;
+  feedback: string;
+  tolerance?: { abs?: number; rel?: number };
+};
+
+function seedForExercise(id: string): number {
+  return createHash('sha256').update(id).digest().readUInt32LE(0);
+}
+
+function mulberry32(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 0x1_0000_0000;
+  };
+}
+
+async function matchesEarlierCommonWrong(
+  exercise: Exercise,
+  answer: unknown,
+  earlierWrong: CheckableCommonWrong,
+  seed: number,
+): Promise<boolean> {
+  const earlierWrongExercise = {
+    ...exercise,
+    common_wrong: [earlierWrong],
+  } as Exercise;
+  const result = await gradeExercise(earlierWrongExercise, answer, {
+    random: mulberry32(seed),
+  });
+  return (
+    result.status === 'graded' &&
+    result.correct === 0 &&
+    result.mistake_category === earlierWrong.category
+  );
+}

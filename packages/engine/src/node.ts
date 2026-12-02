@@ -1,3 +1,4 @@
+export { checkAuthoredAnswers } from './course/check-authored-answers.js';
 export { buildContentIndex, getLessonPrerequisites, subjectForCourse } from './course/index.js';
 export {
   ContentValidationError,
