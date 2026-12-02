@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { checkAuthoredAnswers } from '../course/check-authored-answers.js';
 import { ContentValidationError } from '../course/load.js';
 import { loadContentReport, requirePack } from './command-context.js';
 import { walkYaml } from './pack-files.js';
@@ -9,7 +10,7 @@ export async function check(directory: string): Promise<number> {
   try {
     requirePack(directory);
     const { content, warnings } = await loadContentReport(directory);
-    const issues: string[] = [];
+    const { failures: issues } = await checkAuthoredAnswers(content);
     function scan(value: unknown, file: string, path: string) {
       if (typeof value === 'string' && /\bTODO\b/i.test(value)) {
         issues.push(`${file}: TODO field at ${path}`);
