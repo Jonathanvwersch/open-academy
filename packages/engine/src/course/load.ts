@@ -4,7 +4,6 @@ import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
 import { ExerciseSchema, MultistepSchema } from './exercise-schemas.js';
 import { buildContentIndex } from './index.js';
-import type { LessonInput } from './schemas.js';
 import {
   ConceptSchema,
   CourseSchema,
@@ -100,7 +99,16 @@ function parseContentData(
     papers: [],
   };
   const issues: ContentIssue[] = [];
-  const lessonInputs: Array<{ value: LessonInput; file: string }> = [];
+  function parseDirectory<Value>(directory: string, schema: z.ZodType<Value>) {
+    const entries: Array<{ file: string; value: Value }> = [];
+    for (const file of yamlFiles(files, directory)) {
+      const raw = readYaml(files, file, issues);
+      const parsed = schema.safeParse(raw);
+      if (parsed.success) entries.push({ value: parsed.data, file });
+      else addZodIssues(issues, file, raw, parsed.error);
+    }
+    return entries;
+  }
 
   const curriculumRaw = readYaml(files, 'curriculum.yaml', issues);
   if (curriculumRaw !== undefined) {
@@ -122,15 +130,7 @@ function parseContentData(
     }
   }
 
-  for (const displayFile of yamlFiles(files, 'courses')) {
-    const raw = readYaml(files, displayFile, issues);
-    const parsed = CourseSchema.safeParse(raw);
-    if (parsed.success) {
-      data.courses.push({ value: parsed.data, file: displayFile });
-    } else {
-      addZodIssues(issues, displayFile, raw, parsed.error);
-    }
-  }
+  data.courses = parseDirectory('courses', CourseSchema);
 
   for (const displayFile of yamlFiles(files, 'concepts')) {
     const raw = readYaml(files, displayFile, issues);
@@ -157,15 +157,7 @@ function parseContentData(
     });
   }
 
-  for (const displayFile of yamlFiles(files, 'lessons')) {
-    const raw = readYaml(files, displayFile, issues);
-    const parsed = LessonSchema.safeParse(raw);
-    if (parsed.success) {
-      lessonInputs.push({ value: parsed.data, file: displayFile });
-    } else {
-      addZodIssues(issues, displayFile, raw, parsed.error);
-    }
-  }
+  const lessonInputs = parseDirectory('lessons', LessonSchema);
 
   for (const displayFile of yamlFiles(files, 'exercises')) {
     const raw = readYaml(files, displayFile, issues);
@@ -203,15 +195,7 @@ function parseContentData(
     });
   }
 
-  for (const displayFile of yamlFiles(files, 'multisteps')) {
-    const raw = readYaml(files, displayFile, issues);
-    const parsed = MultistepSchema.safeParse(raw);
-    if (parsed.success) {
-      data.multisteps?.push({ value: parsed.data, file: displayFile });
-    } else {
-      addZodIssues(issues, displayFile, raw, parsed.error);
-    }
-  }
+  data.multisteps = parseDirectory('multisteps', MultistepSchema);
 
   const exercisesById = new Map(data.exercises.map(({ value }) => [value.id, value]));
   for (const lesson of lessonInputs) {
@@ -243,25 +227,9 @@ function parseContentData(
     });
   }
 
-  for (const displayFile of yamlFiles(files, 'projects')) {
-    const raw = readYaml(files, displayFile, issues);
-    const parsed = ProjectSchema.safeParse(raw);
-    if (parsed.success) {
-      data.projects.push({ value: parsed.data, file: displayFile });
-    } else {
-      addZodIssues(issues, displayFile, raw, parsed.error);
-    }
-  }
+  data.projects = parseDirectory('projects', ProjectSchema);
 
-  for (const displayFile of yamlFiles(files, 'papers')) {
-    const raw = readYaml(files, displayFile, issues);
-    const parsed = PaperSchema.safeParse(raw);
-    if (parsed.success) {
-      data.papers.push({ value: parsed.data, file: displayFile });
-    } else {
-      addZodIssues(issues, displayFile, raw, parsed.error);
-    }
-  }
+  data.papers = parseDirectory('papers', PaperSchema);
 
   if (validate) {
     issues.push(...validateContent(data));

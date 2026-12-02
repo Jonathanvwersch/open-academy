@@ -1,4 +1,5 @@
 import { type EvalFunction, type MathNode, parse } from 'mathjs';
+import { seededRandom } from '../seeded-random.js';
 import type { Exercise } from './exercise-schemas.js';
 
 type TemplateNumericExercise = Extract<Exercise, { type: 'numeric'; answer_expr: string }> & {
@@ -36,17 +37,6 @@ function compileExpression(expression: string, names: Set<string>): CompiledExpr
   const compiled = node.compile();
   compiledExpressions.set(key, compiled);
   return compiled;
-}
-
-function makeRandom(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let value = state;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 function sample(range: ParameterRange, random: () => number): number {
@@ -113,7 +103,7 @@ export function instantiateExercise(
   const commonWrong = (exercise.common_wrong ?? []).map((wrong) =>
     'answer_expr' in wrong ? compileExpression(wrong.answer_expr, parameterNames) : undefined,
   );
-  const random = makeRandom(seed);
+  const random = seededRandom(seed);
   let params: Record<string, number> | undefined;
   for (let attempt = 0; attempt < 200; attempt += 1) {
     const sampled = Object.fromEntries(

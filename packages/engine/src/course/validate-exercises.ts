@@ -280,11 +280,7 @@ export function validateExerciseKnowledgePointReferences(
     if (isTemplate(exercise)) {
       addIssue(issues, file, exercise.id, 'recall exercise must not be a template');
     }
-    if (
-      data.lessons.some((entry) =>
-        entry.value.knowledge_points?.some((point) => point.problems.includes(exercise.id)),
-      )
-    ) {
+    if (references.has(exercise.id)) {
       addIssue(
         issues,
         file,

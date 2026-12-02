@@ -6,7 +6,6 @@ import {
   type ConceptEntry,
   type LessonEntry,
   type ProjectEntry,
-  valueDomain,
 } from './validate-utils.js';
 
 export function validateConcepts(
@@ -16,26 +15,26 @@ export function validateConcepts(
   projects: Map<string, ProjectEntry>,
   domains: Set<string>,
 ) {
-  const seenConcepts = new Set<string>();
-  for (const { value, file } of data.concepts) {
-    if (seenConcepts.has(value.id)) {
+  const firstById = new Map<string, ContentSourceData['concepts'][number]>();
+  for (const entry of data.concepts) {
+    const { value, file } = entry;
+    const first = firstById.get(value.id);
+    if (first) {
       addIssue(issues, file, value.id, 'duplicate concept id');
+    } else {
+      firstById.set(value.id, entry);
     }
-    seenConcepts.add(value.id);
-    if (domains.size > 0 && !domains.has(valueDomain(value, data))) {
-      addIssue(issues, file, value.id, `unknown domain "${valueDomain(value, data)}"`);
+    const domain = first?.domain ?? entry.domain;
+    if (domains.size > 0 && !domains.has(domain)) {
+      addIssue(issues, file, value.id, `unknown domain "${domain}"`);
     }
   }
 
   for (const { value, domain, file } of data.concepts) {
+    const firstFile = firstById.get(value.id)?.file ?? file;
     for (const prerequisite of value.prereqs) {
       if (!concepts.has(prerequisite.id)) {
-        addIssue(
-          issues,
-          data.concepts.find((entry) => entry.value.id === value.id)?.file ?? 'concepts',
-          value.id,
-          `missing prerequisite "${prerequisite.id}"`,
-        );
+        addIssue(issues, firstFile, value.id, `missing prerequisite "${prerequisite.id}"`);
       }
     }
     for (const confusedId of value.confused_with ?? []) {
@@ -47,31 +46,16 @@ export function validateConcepts(
     }
     for (const relatedId of value.related) {
       if (!concepts.has(relatedId)) {
-        addIssue(
-          issues,
-          data.concepts.find((entry) => entry.value.id === value.id)?.file ?? 'concepts',
-          value.id,
-          `unknown related concept "${relatedId}"`,
-        );
+        addIssue(issues, firstFile, value.id, `unknown related concept "${relatedId}"`);
       }
     }
     for (const projectId of value.projects) {
       if (!projects.has(projectId)) {
-        addIssue(
-          issues,
-          data.concepts.find((entry) => entry.value.id === value.id)?.file ?? 'concepts',
-          value.id,
-          `unknown project "${projectId}"`,
-        );
+        addIssue(issues, firstFile, value.id, `unknown project "${projectId}"`);
       }
     }
     if (domains.size > 0 && !domains.has(domain)) {
-      addIssue(
-        issues,
-        data.concepts.find((entry) => entry.value.id === value.id)?.file ?? 'concepts',
-        value.id,
-        `domain "${domain}" is missing from the curriculum`,
-      );
+      addIssue(issues, firstFile, value.id, `domain "${domain}" is missing from the curriculum`);
     }
   }
 }
@@ -80,13 +64,14 @@ export function validateConceptCompleteness(
   data: ContentSourceData,
   issues: ContentIssue[],
   lessonsByConcept: Map<string, LessonEntry>,
+  exercisesByConcept: ReadonlyMap<string, ContentSourceData['exercises']>,
 ) {
   for (const { value, file } of data.concepts) {
+    const conceptExercises = exercisesByConcept.get(value.id) ?? [];
     if (value.status === 'authored') {
       if (!lessonsByConcept.has(value.id)) {
         addIssue(issues, file, value.id, 'authored concept is missing its lesson');
       }
-      const conceptExercises = data.exercises.filter((entry) => entry.concept === value.id);
       for (const dimension of value.dimensions) {
         const count = conceptExercises.filter(
           (entry) => entry.value.dimension === dimension && isReviewPoolExercise(entry.value),
@@ -124,7 +109,7 @@ export function validateConceptCompleteness(
           'stub concept must not have a lesson',
         );
       }
-      for (const exercise of data.exercises.filter((entry) => entry.concept === value.id)) {
+      for (const exercise of conceptExercises) {
         if (exercise.value.role !== 'diagnostic') {
           addIssue(
             issues,
@@ -138,8 +123,11 @@ export function validateConceptCompleteness(
   }
 }
 
-export function validateEncompassings(data: ContentSourceData, issues: ContentIssue[]) {
-  const concepts = new Map(data.concepts.map((entry) => [entry.value.id, entry]));
+export function validateEncompassings(
+  data: ContentSourceData,
+  issues: ContentIssue[],
+  concepts: Map<string, ConceptEntry>,
+) {
   for (const { value, file } of data.concepts) {
     const ancestors = hardAncestors(value.id, concepts);
     const seen = new Set<string>();

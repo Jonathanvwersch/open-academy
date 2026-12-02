@@ -1,3 +1,4 @@
+import { groupBy } from '../group-by.js';
 import type { ContentIssue, ContentSourceData } from './types.js';
 import {
   findCycles,
@@ -27,6 +28,7 @@ export function validateContent(data: ContentSourceData): ContentIssue[] {
   const exercises = new Map<string, ExerciseEntry>();
   const projects = new Map(data.projects.map(({ value, file }) => [value.id, { value, file }]));
   const domains = new Set(data.curriculum?.value.domains.map((domain) => domain.id) ?? []);
+  const exercisesByConcept = groupBy(data.exercises, (entry) => entry.concept);
   const seenExercises = new Set<string>();
   const sourceIds = new Set<string>();
 
@@ -47,21 +49,31 @@ export function validateContent(data: ContentSourceData): ContentIssue[] {
   validateMultisteps(data, issues, concepts, seenExercises);
   validateProjects(data, issues, concepts, exercises);
   validatePapers(data, issues, concepts);
-  const lessonsByConcept = validateLessons(data, issues, concepts, exercises, sourceIds);
-  validateConceptCompleteness(data, issues, lessonsByConcept);
+  const lessonsByConcept = validateLessons(
+    data,
+    issues,
+    concepts,
+    exercises,
+    sourceIds,
+    exercisesByConcept,
+  );
+  validateConceptCompleteness(data, issues, lessonsByConcept, exercisesByConcept);
 
   if (data.curriculum) {
     validateCurriculumGoals(data, issues, concepts);
     validateCourses(data, issues, concepts, projects);
   }
 
-  validateEncompassings(data, issues);
-  const { lessonsByConcept: kpLessonsByConcept, references } = validateKnowledgePointContent(
+  validateEncompassings(data, issues, concepts);
+  const references = validateKnowledgePointContent(
     data,
     issues,
+    concepts,
+    exercises,
+    lessonsByConcept,
   );
-  validateExerciseKnowledgePointReferences(data, issues, kpLessonsByConcept, references);
-  validateNotationUsage(data, issues);
+  validateExerciseKnowledgePointReferences(data, issues, lessonsByConcept, references);
+  validateNotationUsage(data, issues, concepts, lessonsByConcept, exercisesByConcept);
   findSupplementalPrerequisites(data, issues);
   findCycles(data, issues);
   return issues;

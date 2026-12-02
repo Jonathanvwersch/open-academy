@@ -4,19 +4,9 @@ export type ConceptEntry = {
   value: ContentSourceData['concepts'][number]['value'];
   file: string;
 };
-export type ExerciseEntry = {
-  concept: string;
-  file: string;
-  value: ContentSourceData['exercises'][number]['value'];
-};
-export type ProjectEntry = {
-  value: ContentSourceData['projects'][number]['value'];
-  file: string;
-};
-export type LessonEntry = {
-  file: string;
-  value: ContentSourceData['lessons'][number]['value'];
-};
+export type ExerciseEntry = ContentSourceData['exercises'][number];
+export type ProjectEntry = ContentSourceData['projects'][number];
+export type LessonEntry = ContentSourceData['lessons'][number];
 
 const SVG_FENCE = /```svg([^\r\n]*)\r?\n([\s\S]*?)```/gi;
 const CURRENCY_MARKERS = [
@@ -59,10 +49,6 @@ export function stringValues(
       .flatMap(([, child]) => stringValues(child, excludedKeys));
   }
   return [];
-}
-
-export function valueDomain(concept: { id: string }, data: ContentSourceData): string {
-  return data.concepts.find((entry) => entry.value.id === concept.id)?.domain ?? '<unknown>';
 }
 
 export function messageOf(error: unknown): string {

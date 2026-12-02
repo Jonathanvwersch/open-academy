@@ -6,6 +6,7 @@ import { calculateCredit } from '../memory/mastery.js';
 import { applyImplicitRepetitions, getTopicSpeed } from '../memory/mastery-service.js';
 import { updateActivityAndAdvance } from '../planner/activity-advance.js';
 import { localDateKey } from '../progress/xp.js';
+import { seededRandom } from '../seeded-random.js';
 import type { LessonQuizEvidence, LessonStore } from '../store/lesson-store.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
 import { resolveLessonExercise } from './lesson-exercises.js';
@@ -39,18 +40,12 @@ function lessonQuizEvidence(
   };
 }
 
-function seededRandom(seed: string): () => number {
+function quizRandom(seed: string): () => number {
   let state = 0x811c9dc5;
   for (const character of seed) {
     state = Math.imul(state ^ character.charCodeAt(0), 0x01000193);
   }
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let value = state;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 0x1_0000_0000;
-  };
+  return seededRandom(state);
 }
 
 export async function startLessonQuiz(
@@ -204,7 +199,7 @@ export async function answerLessonQuiz(
     const exercise = indexed ? resolveLessonExercise(indexed, item.seed) : undefined;
     if (!exercise) return { kind: 'invalid' as const };
     const graded = await grade(exercise, input.answer, {
-      random: seededRandom(item.id),
+      random: quizRandom(item.id),
       requireAnswer: true,
     });
     if (graded.status !== 'graded') return { kind: 'invalid' as const };
@@ -261,7 +256,7 @@ export async function submitLessonQuiz(
       if (!indexed) continue;
       const exercise = resolveLessonExercise(indexed, item.seed);
       if (!exercise) return { kind: 'invalid_answer' as const };
-      const graded = await host.grade(exercise, item.answer, { random: seededRandom(item.id) });
+      const graded = await host.grade(exercise, item.answer, { random: quizRandom(item.id) });
       if (graded.status !== 'graded') return { kind: 'invalid_answer' as const };
       pendingGrades.push({ item, evidence: lessonQuizEvidence(exercise, graded) });
     }

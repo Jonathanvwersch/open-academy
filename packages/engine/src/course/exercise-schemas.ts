@@ -211,13 +211,6 @@ export const ExerciseSchema = z
     }
   });
 
-export const ExerciseFileSchema = z
-  .object({
-    concept: IdSchema,
-    exercises: z.array(ExerciseSchema),
-  })
-  .strict();
-
 export const MultistepSchema = z
   .object({
     id: IdSchema,

@@ -1,5 +1,6 @@
 import type { Dimension } from '../course/schemas.js';
-import type { MasteryEvent, MasteryRecord } from './types.js';
+import { groupBy } from '../group-by.js';
+import { type MasteryEvent, type MasteryRecord, masteryRank } from './types.js';
 
 export interface DebtAttempt {
   conceptId: string;
@@ -54,8 +55,8 @@ export function deriveLearningDebt(input: {
     if (
       conceptual &&
       implementation &&
-      rank(conceptual.state) >= rank('independent') &&
-      rank(implementation.state) < rank('assisted')
+      masteryRank(conceptual.state) >= masteryRank('independent') &&
+      masteryRank(implementation.state) < masteryRank('assisted')
     ) {
       add({
         conceptId,
@@ -69,7 +70,7 @@ export function deriveLearningDebt(input: {
   for (const event of input.events) {
     if (
       (event.fromState === 'independent' || event.fromState === 'retained') &&
-      rank(event.toState) < rank(event.fromState)
+      masteryRank(event.toState) < masteryRank(event.fromState)
     ) {
       add({
         conceptId: event.conceptId,
@@ -142,17 +143,4 @@ export function deriveLearningDebt(input: {
     }
   }
   return [...debt.values()];
-}
-
-function groupBy<Value>(values: Value[], getKey: (value: Value) => string): Map<string, Value[]> {
-  const result = new Map<string, Value[]>();
-  for (const value of values) {
-    const key = getKey(value);
-    result.set(key, [...(result.get(key) ?? []), value]);
-  }
-  return result;
-}
-
-function rank(state: MasteryRecord['state']): number {
-  return ['not_assessed', 'introduced', 'assisted', 'independent', 'retained'].indexOf(state);
 }

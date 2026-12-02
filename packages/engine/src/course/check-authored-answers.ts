@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { gradeExercise } from '../lessons/grading/index.js';
+import { seededRandom } from '../seeded-random.js';
 import type { Exercise } from './exercise-schemas.js';
 import { instantiateExercise, isTemplate } from './templates.js';
 import type { ContentIndex } from './types.js';
@@ -26,7 +27,7 @@ export async function checkAuthoredAnswers(content: ContentIndex) {
       failures.push(`${label}: no authored correct answer could be selected`);
       return;
     }
-    const correctResult = await gradeExercise(exercise, answer, { random: mulberry32(seed) });
+    const correctResult = await gradeExercise(exercise, answer, { random: seededRandom(seed) });
     exerciseCount += 1;
     if (correctResult.status !== 'graded' || correctResult.correct !== 1) {
       failures.push(`${label}: authored answer graded ${JSON.stringify(correctResult)}`);
@@ -41,7 +42,7 @@ export async function checkAuthoredAnswers(content: ContentIndex) {
       for (const wrong of exercise.common_wrong ?? []) {
         if (!('answer' in wrong)) continue;
         const wrongResult = await gradeExercise(exercise, wrong.answer, {
-          random: mulberry32(seed),
+          random: seededRandom(seed),
         });
         commonWrongCount += 1;
 
@@ -111,17 +112,6 @@ function seedForExercise(id: string): number {
   return createHash('sha256').update(id).digest().readUInt32LE(0);
 }
 
-function mulberry32(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let value = state;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 0x1_0000_0000;
-  };
-}
-
 async function matchesEarlierCommonWrong(
   exercise: Exercise,
   answer: unknown,
@@ -133,7 +123,7 @@ async function matchesEarlierCommonWrong(
     common_wrong: [earlierWrong],
   } as Exercise;
   const result = await gradeExercise(earlierWrongExercise, answer, {
-    random: mulberry32(seed),
+    random: seededRandom(seed),
   });
   return (
     result.status === 'graded' &&
