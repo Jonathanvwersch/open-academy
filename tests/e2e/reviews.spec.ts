@@ -163,7 +163,7 @@ test('Reviews page shows due and upcoming topics at desktop and mobile widths', 
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Learn' })).toBeAttached();
+  await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeAttached();
 
   for (const viewport of [
     { width: 1440, height: 900, name: 'desktop' },
