@@ -9,7 +9,11 @@ import {
 } from './invariants/review-plan.js';
 import { emptyPlacementAuditState, recordLessonRunsAtWithdrawal } from './placement.js';
 import { createProfileReport, finishProfileReport } from './profile-report.js';
-import { scriptedScenarioContent, toGraphChangeContent } from './profile-scenarios.js';
+import {
+  scriptedScenarioContent,
+  selectScenarioTarget,
+  toGraphChangeContent,
+} from './profile-scenarios.js';
 import { isScriptedScenarioProfile, type SimulationProfile } from './profiles.js';
 import type {
   LearnerSimulationOptions,
@@ -34,26 +38,25 @@ function seedFor(profile: SimulationProfile): number {
   return seed >>> 0;
 }
 
-function weakPrereqsForProfile(profile: SimulationProfile): string[] {
-  return profile === 'gap' ? ['logistic-regression'] : [];
-}
-
 async function simulateProfile(
   createDriver: SimulatorDriverFactory,
   realContent: ContentIndex,
   options: LearnerSimulationOptions,
   profile: SimulationProfile,
+  target: ProfileSimulationReport['scenarioTarget'],
 ): Promise<ProfileSimulationReport> {
   const scriptedScenario = isScriptedScenarioProfile(profile);
   const timeZone = options.timeZone ?? (scriptedScenario ? 'UTC' : 'America/Los_Angeles');
   const startDate = options.startDate ?? (scriptedScenario ? '2026-01-14' : '2026-01-01');
   const seed = seedFor(profile);
-  const graphContent = toGraphChangeContent(realContent);
+  const graphContent =
+    profile === 'graph-change' && target ? toGraphChangeContent(realContent, target) : realContent;
   const initialContent = profile === 'graph-change' ? graphContent : realContent;
   const firstNow = localNoon(startDate, timeZone);
   const api = createDriver({ content: initialContent, timeZone, initialNow: firstNow, profile });
   const audit = api.audit;
   const report = createProfileReport(profile, seed, options);
+  if (target) report.scenarioTarget = target;
   const runtime: ProfileRuntime = {
     profile,
     seed,
@@ -64,7 +67,7 @@ async function simulateProfile(
     choiceStartability: new Map(),
     answered: 0,
     wrongAnswers: 0,
-    weakPrereqs: weakPrereqsForProfile(profile),
+    weakPrereqs: profile === 'gap' && target ? [target.prerequisiteId] : [],
     completedRemedialReviews: new Set(),
     lastHaltedPointIndex: new Map(),
     haltEvents: [],
@@ -187,11 +190,15 @@ export async function simulateLearners(
       if (scenarioProfile && !options.scenarioContent) {
         throw new Error(`Scripted scenario ${profile} requires fixture content`);
       }
-      const skipReason = scenarioCourseFilterSkipReason(
-        profile,
-        options.courseIds,
-        options.scenarioContent?.courses[0]?.id,
-      );
+      const target = selectScenarioTarget(content, profile, options.courseIds);
+      const skipReason =
+        (profile === 'gap' || profile === 'graph-change') && !target
+          ? 'No eligible prerequisite in the selected courses for this scenario'
+          : scenarioCourseFilterSkipReason(
+              profile,
+              options.courseIds,
+              options.scenarioContent?.courses[0]?.id,
+            );
       if (skipReason) {
         skippedProfiles.push({ profile, reason: skipReason });
         options.onProgress?.(`Skipping ${profile}: ${skipReason}`);
@@ -200,7 +207,7 @@ export async function simulateLearners(
       const profileContent = scenarioProfile
         ? scriptedScenarioContent(profile, options.scenarioContent ?? content)
         : content;
-      profiles.push(await simulateProfile(createDriver, profileContent, options, profile));
+      profiles.push(await simulateProfile(createDriver, profileContent, options, profile, target));
     }
   } finally {
     if (previousNodeEnv === undefined) delete process.env.NODE_ENV;

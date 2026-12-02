@@ -79,6 +79,10 @@ export function renderMarkdownReport(report: LearnerSimulationReport): string {
       '',
       `Seed: \`${profile.seed}\`. Finished all selected courses: **${profile.finishedAllCourses}**.`,
     );
+    if (profile.scenarioTarget) {
+      const { courseId, conceptId, prerequisiteId } = profile.scenarioTarget;
+      lines.push(`Scenario target in ${courseId}: ${conceptId} uses ${prerequisiteId}.`);
+    }
     if (profile.graphChangeDay !== undefined) {
       lines.push(`Graph-change content switched on day ${profile.graphChangeDay}.`);
     }

@@ -98,7 +98,7 @@ export const sourceLineAllowlist = {
     reason: 'Large review-invariant tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/simulate-learners.test.ts': {
-    max: 1540,
+    max: 1538,
     reason: 'Large simulator integration tests remain untouched for PR C.',
   },
   'apps/api/tests/lessons/lesson-runs.test.ts': {
