@@ -35,6 +35,8 @@ jobs:
         run: pnpm test
       - name: Build both apps
         run: pnpm build
+      - name: Test the installed engine package
+        run: pnpm test:installed-engine
       - name: Install browser
         run: pnpm exec playwright install --with-deps chromium
       - name: Run browser tests
