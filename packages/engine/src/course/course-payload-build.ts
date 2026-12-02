@@ -174,22 +174,8 @@ export function buildCoursePayload(
   const activeCourse = activeCourseFor(index, activeCourseId);
   const resolvedCourseId = activeCourse?.id;
   const reviewCardsByConcept = groupActiveReviewCards(reviewCards);
-  const units = activeCourse
-    ? buildUnits(
-        index,
-        activeCourse,
-        masteryRecords,
-        runs,
-        paperStatuses,
-        projectStatuses,
-        placedOutConcepts,
-        remediationFlags,
-        reviewCardsByConcept,
-      )
-    : [];
-  const done = (topic: { status: string }) => topic.status === 'complete';
-  const courses = index.courses.map((course) => {
-    const topics = buildUnits(
+  const unitsForCourse = (course: IndexedCourse) =>
+    buildUnits(
       index,
       course,
       masteryRecords,
@@ -199,7 +185,15 @@ export function buildCoursePayload(
       placedOutConcepts,
       remediationFlags,
       reviewCardsByConcept,
-    ).flatMap((unit) => unit.topics);
+    );
+  const activeUnits = activeCourse ? unitsForCourse(activeCourse) : [];
+  const firstTopicById = new Map<string, CourseTopic>();
+  const courses = index.courses.map((course) => {
+    const units = course === activeCourse ? activeUnits : unitsForCourse(course);
+    const topics = units.flatMap((unit) => unit.topics);
+    for (const topic of topics) {
+      if (!firstTopicById.has(topic.conceptId)) firstTopicById.set(topic.conceptId, topic);
+    }
     const progressTopics = topics.filter(
       (topic) => index.conceptsById.get(topic.conceptId)?.status !== 'stub',
     );
@@ -207,7 +201,7 @@ export function buildCoursePayload(
       id: course.id,
       title: course.title,
       description: course.description,
-      topicsDone: progressTopics.filter(done).length,
+      topicsDone: progressTopics.filter((topic) => topic.status === 'complete').length,
       topicsTotal: progressTopics.length,
       active: course.id === resolvedCourseId,
       started: startedCourseIds.has(course.id),
@@ -224,23 +218,7 @@ export function buildCoursePayload(
     ? courseFoundations(index, resolvedCourseId)
         .filter((concept) => topicState(concept).status !== 'complete')
         .map((concept, indexInFoundations) => {
-          const source = foundationSourceCourse(index, concept.id);
-          const topics = source
-            ? buildUnits(
-                index,
-                source,
-                masteryRecords,
-                runs,
-                paperStatuses,
-                projectStatuses,
-                placedOutConcepts,
-                remediationFlags,
-                reviewCardsByConcept,
-              )
-                .flatMap((unit) => unit.topics)
-                .filter((topic) => topic.conceptId === concept.id)
-            : [];
-          const topic = topics[0];
+          const topic = firstTopicById.get(concept.id);
           return topic
             ? { ...topic, number: `F${indexInFoundations + 1}` }
             : {
@@ -299,6 +277,6 @@ export function buildCoursePayload(
     currentUnit: currentLearnerUnit(state, index),
     buildsOn,
     foundations,
-    units,
+    units: activeUnits,
   };
 }

@@ -1,4 +1,5 @@
 import type { HintEventInput, HintEventReceipt, Settings } from './core-store.js';
+import type { XpSummaryRow } from './course-store.js';
 import type { MemoryStoreContext, MemoryStoreMethods } from './memory-store-state.js';
 import { compareAttempts } from './memory-store-state.js';
 
@@ -66,6 +67,29 @@ export function memoryAccountStore({
       data.hints.set(learnerId, [...(data.hints.get(learnerId) ?? []), inserted]);
       markWrite(learnerId);
       return { id: inserted.id };
+    },
+    async listXpSummary(learnerId, detailDate) {
+      assertOpen();
+      const daily = new Map<string, XpSummaryRow>();
+      const details: XpSummaryRow[] = [];
+      for (const { localDate, amount, sourceKey } of data.learners
+        .get(learnerId)
+        ?.xpEvents.values() ?? []) {
+        if (localDate === detailDate) {
+          details.push({ localDate, sourceKey, amount, hasPositiveXp: amount > 0 });
+        } else {
+          const day = daily.get(localDate) ?? {
+            localDate,
+            sourceKey: null,
+            amount: 0,
+            hasPositiveXp: false,
+          };
+          day.amount += amount;
+          day.hasPositiveXp ||= amount > 0;
+          daily.set(localDate, day);
+        }
+      }
+      return [...daily.values(), ...details];
     },
     async listXpEvents(learnerId, query) {
       assertOpen();

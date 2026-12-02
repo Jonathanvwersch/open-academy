@@ -1,4 +1,4 @@
-import { XP_PER_REMAINING_TOPIC } from '../progress/xp.js';
+import { shiftLocalDate, XP_PER_REMAINING_TOPIC } from '../progress/xp.js';
 import { SCHEDULER_CONFIG } from './config.js';
 
 export interface ProjectionCourse {
@@ -151,7 +151,7 @@ export function projectCourseFinishes(input: {
       if (topicCourse && topicDetails && !upcomingByConcept.has(topic.conceptId)) {
         upcomingByConcept.set(
           topic.conceptId,
-          projectedTopic(topicCourse, topicDetails, addLocalDays(input.today, day - 1)),
+          projectedTopic(topicCourse, topicDetails, shiftLocalDate(input.today, day - 1)),
         );
       }
       const spent = spendOnTopic(
@@ -175,7 +175,7 @@ export function projectCourseFinishes(input: {
     }
 
     if (topicsToday === 0) break;
-    const date = addLocalDays(input.today, day);
+    const date = shiftLocalDate(input.today, day);
     for (const course of courses) {
       if (
         unfinishedCourses.has(course.id) &&
@@ -287,10 +287,4 @@ function projectedTopic(
     unitTitle: topic.displayUnitTitle ?? topic.unitTitle ?? '',
     ...(date ? { date } : {}),
   };
-}
-
-function addLocalDays(localDate: string, days: number): string {
-  const date = new Date(`${localDate}T00:00:00.000Z`);
-  date.setUTCDate(date.getUTCDate() + days);
-  return date.toISOString().slice(0, 10);
 }

@@ -23,6 +23,7 @@ import {
   defaultAverageDailyXp,
   localDateKey,
   sessionKindForDate,
+  shiftLocalDate,
   weekXp,
   xpGoalFor,
 } from '../progress/xp.js';
@@ -36,15 +37,10 @@ import { subjectForCourse } from './index.js';
 import { getLearnHomeActivities } from './learn-home-activities.js';
 import { activeLearnTopics, buildProjectionCourses } from './learn-home-projections.js';
 
-function addLocalDays(localDate: string, days: number): string {
-  const date = new Date(`${localDate}T00:00:00.000Z`);
-  date.setUTCDate(date.getUTCDate() + days);
-  return date.toISOString().slice(0, 10);
-}
-
 export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
   const { userId, content: index, timeZone } = input;
   const now = input.now();
+  const todayLocal = localDateKey(now, timeZone);
   const reader = new CourseReader(store, input);
   const recentLearnCutoff = new Date(now.getTime() - 7 * 86_400_000);
   const [runRowsRaw, completedRowsRaw, projectRowsRaw] = await Promise.all([
@@ -71,11 +67,11 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
       (recentLearnMinutesByConcept[activity.conceptId] ?? 0) + activity.plannedMinutes;
   }
   const projectRows = projectRowsRaw.filter((project) => index.projectsById.has(project.projectId));
-  const [masteryRows, user, events, active, placementRuns, enrollments, completedPlacementRuns] =
+  const [masteryRows, user, xpRows, active, placementRuns, enrollments, completedPlacementRuns] =
     await Promise.all([
       store.listMastery(userId),
       reader.settings(),
-      store.listXpEvents(userId, {}),
+      store.listXpSummary(userId, todayLocal),
       reader.activeSession(now),
       activePlacementRuns(store, userId),
       reader.enrollments(),
@@ -135,11 +131,19 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
     activePlacementRuns: placementRuns,
   });
   const placedOutConcepts = placedOutConceptsFromGrants(completedPlacementRuns);
-  const todayLocal = localDateKey(now, timeZone);
-  const totalXp = events.reduce((total, event) => total + event.amount, 0);
-  const todayXp = events
-    .filter((event) => event.localDate === todayLocal)
-    .reduce((total, event) => total + event.amount, 0);
+  let totalXp = 0;
+  let todayXp = 0;
+  const xpBySource = new Map<string, number>();
+  for (const { sourceKey, amount } of xpRows) {
+    totalXp += amount;
+    if (sourceKey === null) continue;
+    todayXp += amount;
+    // Each knowledge point contributes to the same lesson run's XP.
+    const key = sourceKey.startsWith('kp:')
+      ? sourceKey.slice(0, sourceKey.lastIndexOf(':'))
+      : sourceKey;
+    xpBySource.set(key, (xpBySource.get(key) ?? 0) + amount);
+  }
   const projectStatuses = new Map(projectRows.map((row) => [row.projectId, row.status]));
   const runsByConcept = new Map(runRows.map((run) => [run.conceptId, run]));
   const problemsByRun = await getProblemsByRun(
@@ -186,7 +190,7 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
     runRows,
     projectRows,
     completedRows,
-    events,
+    xpBySource,
     prefs,
     studyCourseIds,
     runsByConcept,
@@ -298,7 +302,7 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
     projectionSchedulerState,
     index,
   );
-  const averageXp = averageDailyXp(events, todayLocal);
+  const averageXp = averageDailyXp(xpRows, todayLocal);
   const dailyXpAtPace = averageXp > 0 ? averageXp : defaultAverageDailyXp(prefs);
   const dailyXpAtGoal = defaultAverageDailyXp(prefs);
   const finishesAtPace = projectCourseFinishes({
@@ -323,7 +327,7 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
     const projection = projectCourseFinishes({
       courses,
       dailyXp: dailyXpAtPace,
-      today: addLocalDays(todayLocal, 1),
+      today: shiftLocalDate(todayLocal, 1),
       assumedDoneConceptIds: todayConceptIds,
       spentBySubject,
     });
@@ -411,7 +415,7 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
       ).size
     : 0;
   return {
-    streak: buildStreak(events, todayLocal),
+    streak: buildStreak(xpRows, todayLocal),
     today: {
       needsCourseChoice: needsChoice,
       courseStart: startState.courseStart,
@@ -430,7 +434,7 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
       total: totalXp,
       today: todayXp,
       goal: xpGoalFor(todayLocal, prefs),
-      week: weekXp(events, todayLocal, prefs),
+      week: weekXp(xpRows, todayLocal, prefs),
     },
     course: {
       title: coursePayload.course.title,

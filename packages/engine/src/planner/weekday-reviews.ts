@@ -1,17 +1,11 @@
 import type { ContentIndex } from '../course/types.js';
 import { isDueToday } from '../memory/fsrs.js';
-import { localDateKey } from '../progress/xp.js';
+import { localDateKey, shiftLocalDate } from '../progress/xp.js';
 import { scoreTerms } from './candidate-support.js';
 import { reviewCardPriority } from './review-candidates.js';
 import type { Candidate, ReviewSelectionTrace, SchedulerState } from './types.js';
 import type { WeekdayCoverage } from './weekday-coverage.js';
 import type { WeekdayPacking } from './weekday-packing.js';
-
-function shiftLocalDateKey(localDate: string, days: number) {
-  const date = new Date(`${localDate}T00:00:00.000Z`);
-  date.setUTCDate(date.getUTCDate() + days);
-  return date.toISOString().slice(0, 10);
-}
 
 export function trimReviewCandidates(
   candidates: Candidate[],
@@ -112,7 +106,7 @@ export function trimReviewCandidates(
           overdue:
             candidateForRanking.remediation === true ||
             (earliestDueAt !== undefined &&
-              localDateKey(new Date(earliestDueAt), timezone) <= shiftLocalDateKey(localToday, -2)),
+              localDateKey(new Date(earliestDueAt), timezone) <= shiftLocalDate(localToday, -2)),
         },
       ];
     });

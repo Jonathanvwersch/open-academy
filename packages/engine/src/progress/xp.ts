@@ -18,8 +18,6 @@ export const ACTIVITY_XP_SCALE = {
   repeatPenaltyMultiplier: 1,
 } as const;
 
-const DAY_MS = 86_400_000;
-
 export type ActivityXpReason = 'perfect_bonus' | 'rushed_answers';
 
 export interface ActivityAnswer {
@@ -136,7 +134,7 @@ export function coursePercent(topicsDone: number, topicsTotal: number): number {
 }
 
 export function averageDailyXp(events: readonly XpEventDate[], todayLocal: string): number {
-  const firstDate = addLocalDays(todayLocal, -13);
+  const firstDate = shiftLocalDate(todayLocal, -13);
   const total = events.reduce(
     (sum, event) =>
       event.localDate >= firstDate && event.localDate <= todayLocal ? sum + event.amount : sum,
@@ -172,10 +170,4 @@ export function localDateDifference(from: string, to: string): number {
     days += direction;
   }
   return days;
-}
-
-function addLocalDays(localDate: string, days: number): string {
-  const date = new Date(`${localDate}T00:00:00.000Z`);
-  date.setTime(date.getTime() + days * DAY_MS);
-  return date.toISOString().slice(0, 10);
 }

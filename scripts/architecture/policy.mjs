@@ -10,7 +10,6 @@ export const publicFeatureModules = {
     'features/sessions/start-session.ts',
     'features/progress/streak-card.tsx',
     'features/tutor/tutor-sidebar.tsx',
-    'features/course/use-switch-course.ts',
     'features/course/queries.ts',
     'features/auth/queries.ts',
     'features/landing/host-routing.ts',
