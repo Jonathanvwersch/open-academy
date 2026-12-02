@@ -4,8 +4,7 @@ import {
   type ConceptEntry,
   type ExerciseEntry,
   type ProjectEntry,
-  validateCurrencyText,
-  validateSvgText,
+  validateContentText,
 } from './validate-utils.js';
 
 export function validateProjects(
@@ -111,8 +110,7 @@ export function validatePapers(
       value.summary.exemplar,
       ...value.summary.rubric.map((criterion) => criterion.criterion),
     ]) {
-      validateSvgText(text, file, value.id, issues);
-      validateCurrencyText(text, file, value.id, issues);
+      validateContentText(text, file, value.id, issues);
     }
   }
 }

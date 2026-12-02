@@ -1,6 +1,7 @@
 import type { ContentIndex } from '../course/types.js';
 import type { EngineOperation } from '../engine/create-engine.js';
 import type { ImplicitRepetitionTraceEvent } from '../memory/mastery-service.js';
+import { seededRandom } from '../seeded-random.js';
 import type { SimulatorAudit, SimulatorFixtures } from './audit.js';
 
 /** One logical learner action. Each driver runs it; `httpRequestFor` gives its HTTP form. */
@@ -260,16 +261,7 @@ export interface SimulatorDriverInput {
 
 export type SimulatorDriverFactory = (input: SimulatorDriverInput) => SimulatorDriver;
 
-export function seededRandom(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let value = state;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 4_294_967_296;
-  };
-}
+export { seededRandom };
 
 export function decisionSeed(...parts: Array<string | number>): number {
   let seed = 2_166_136_261;

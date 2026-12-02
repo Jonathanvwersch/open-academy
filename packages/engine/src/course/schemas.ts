@@ -177,13 +177,6 @@ export const ConceptSchema = z
   })
   .strict();
 
-export const ConceptFileSchema = z
-  .object({
-    domain: IdSchema,
-    concepts: z.array(ConceptSchema),
-  })
-  .strict();
-
 export const NotationSchema = z
   .object({
     terms: z

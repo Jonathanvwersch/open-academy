@@ -1,22 +1,19 @@
 import { isTemplate } from './templates.js';
 import type { ContentIssue, ContentSourceData } from './types.js';
 import { validateExerciseRules } from './validate-exercises.js';
-import {
-  addIssue,
-  type ConceptEntry,
-  validateCurrencyText,
-  validateSvgText,
-} from './validate-utils.js';
+import { addIssue, type ConceptEntry, validateContentText } from './validate-utils.js';
 
 export function validateMultisteps(
   data: ContentSourceData,
   issues: ContentIssue[],
   concepts: Map<string, ConceptEntry>,
-  seenExercises: Set<string>,
+  exercises: ReadonlyMap<string, unknown>,
 ) {
+  if (!data.multisteps?.length) return;
+  const partIds = new Set<string>();
   const seenMultisteps = new Set<string>();
   const coursesById = new Map(data.courses.map(({ value }) => [value.id, value]));
-  for (const { value, file } of data.multisteps ?? []) {
+  for (const { value, file } of data.multisteps) {
     if (seenMultisteps.has(value.id)) {
       addIssue(issues, file, value.id, 'duplicate multistep id');
     }
@@ -46,10 +43,10 @@ export function validateMultisteps(
           `dimension "${exercise.dimension}" is not supported by concept "${conceptId}"`,
         );
       }
-      if (seenExercises.has(exercise.id)) {
+      if (exercises.has(exercise.id) || partIds.has(exercise.id)) {
         addIssue(issues, file, exercise.id, 'duplicate exercise id');
       }
-      seenExercises.add(exercise.id);
+      partIds.add(exercise.id);
       validateExerciseRules(exercise, file, issues, { sharedContext: value.context });
       if (isTemplate(exercise)) {
         addIssue(issues, file, exercise.id, 'multistep part exercise must not be a template');
@@ -62,8 +59,7 @@ export function validateMultisteps(
       addIssue(issues, file, value.id, 'multistep must have at least 2 distinct concepts');
     }
     for (const text of [value.title, value.context]) {
-      validateSvgText(text, file, value.id, issues);
-      validateCurrencyText(text, file, value.id, issues);
+      validateContentText(text, file, value.id, issues);
     }
   }
 }

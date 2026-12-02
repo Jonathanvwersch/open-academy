@@ -1,5 +1,11 @@
 import type { ContentIssue, ContentSourceData } from './types.js';
-import { addIssue, messageOf, stringValues } from './validate-utils.js';
+import {
+  addIssue,
+  type ConceptEntry,
+  type LessonEntry,
+  messageOf,
+  stringValues,
+} from './validate-utils.js';
 
 const AVOIDED_PROSE_EXCLUDED_KEYS = new Set([
   'accept',
@@ -26,11 +32,15 @@ const AVOIDED_PROSE_EXCLUDED_KEYS = new Set([
   'variables',
 ]);
 
-export function validateNotationUsage(data: ContentSourceData, issues: ContentIssue[]) {
+export function validateNotationUsage(
+  data: ContentSourceData,
+  issues: ContentIssue[],
+  concepts: Map<string, ConceptEntry>,
+  lessons: Map<string, LessonEntry>,
+  exercisesByConcept: ReadonlyMap<string, ContentSourceData['exercises']>,
+) {
   const notation = data.notation;
   if (!notation) return;
-  const concepts = new Map(data.concepts.map(({ value, file }) => [value.id, { value, file }]));
-  const lessons = new Map(data.lessons.map(({ value, file }) => [value.concept, { value, file }]));
   const lessonTexts = new Map(
     data.lessons.map(({ value }) => [
       value.concept,
@@ -44,12 +54,6 @@ export function validateNotationUsage(data: ContentSourceData, issues: ContentIs
       ].join('\n'),
     ]),
   );
-  const exercisesByConcept = new Map<string, typeof data.exercises>();
-  for (const exercise of data.exercises) {
-    const owned = exercisesByConcept.get(exercise.concept) ?? [];
-    owned.push(exercise);
-    exercisesByConcept.set(exercise.concept, owned);
-  }
   const searchableText = new Map(
     data.concepts.map(({ value: concept, file }) => {
       const lesson = lessons.get(concept.id);
@@ -97,10 +101,10 @@ export function validateNotationUsage(data: ContentSourceData, issues: ContentIs
     }
     seenTerms.add(term.id);
 
-    const patterns: Array<{ source: string; regex: RegExp }> = [];
+    const patterns: RegExp[] = [];
     for (const source of term.match) {
       try {
-        patterns.push({ source, regex: new RegExp(source, 'i') });
+        patterns.push(new RegExp(source, 'i'));
       } catch (error) {
         addIssue(
           issues,
@@ -126,7 +130,7 @@ export function validateNotationUsage(data: ContentSourceData, issues: ContentIs
       const lesson = lessons.get(conceptId);
       if (concept.value.status === 'authored' && lesson) {
         const lessonText = lessonTexts.get(conceptId) ?? '';
-        const teachesTerm = patterns.some(({ regex }) => regex.test(lessonText));
+        const teachesTerm = patterns.some((regex) => regex.test(lessonText));
         if (!teachesTerm) {
           addIssue(
             issues,
@@ -140,13 +144,13 @@ export function validateNotationUsage(data: ContentSourceData, issues: ContentIs
 
     for (const { value: concept } of data.concepts) {
       const path = conceptPaths.get(concept.id);
-      if (!path || [...introducedBy].some((id) => path.hardPath.has(id))) continue;
+      if (!path || term.introduced_by.some((id) => path.hardPath.has(id))) continue;
       const softPrerequisites = path.softPrerequisites;
       const softIntroducer = term.introduced_by.find((id) => softPrerequisites.has(id));
       const ownedText = searchableText.get(concept.id) ?? [];
       let match: ((typeof ownedText)[number] & { found: RegExpExecArray }) | undefined;
       for (const entry of ownedText) {
-        for (const { regex } of patterns) {
+        for (const regex of patterns) {
           const found = regex.exec(entry.text);
           if (found?.index !== undefined) {
             match = { ...entry, found };
@@ -176,31 +180,26 @@ function validateAvoidedProse(
   notationFile: string,
   issues: ContentIssue[],
 ) {
-  const prose = [
-    ...data.lessons.flatMap(({ value, file }) =>
-      stringValues(value, AVOIDED_PROSE_EXCLUDED_KEYS).map((text) => ({
-        file,
-        id: value.concept,
-        text,
-      })),
-    ),
-    ...data.exercises.flatMap(({ value, file }) =>
-      stringValues(value, AVOIDED_PROSE_EXCLUDED_KEYS).map((text) => ({
-        file,
-        id: value.id,
-        text,
-      })),
-    ),
-    ...data.projects.flatMap(({ value, file }) =>
-      stringValues(value, AVOIDED_PROSE_EXCLUDED_KEYS).map((text) => ({
-        file,
-        id: value.id,
-        text,
-      })),
-    ),
-  ];
+  const rules = data.notation?.value.avoid ?? [];
+  if (!rules.length) return;
 
-  for (const rule of data.notation?.value.avoid ?? []) {
+  function proseEntries(value: unknown, file: string, id: string) {
+    return stringValues(value, AVOIDED_PROSE_EXCLUDED_KEYS).map((text) => ({
+      file,
+      id,
+      text: text
+        .replace(/\{\{=\s*[^}]+?\s*\}\}/g, ' ')
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/~~~[\s\S]*?~~~/g, ' ')
+        .replace(/(`+)[\s\S]*?\1/g, ' '),
+    }));
+  }
+  const prose = [
+    ...data.lessons.flatMap(({ value, file }) => proseEntries(value, file, value.concept)),
+    ...data.exercises.flatMap(({ value, file }) => proseEntries(value, file, value.id)),
+    ...data.projects.flatMap(({ value, file }) => proseEntries(value, file, value.id)),
+  ];
+  for (const rule of rules) {
     let pattern: RegExp;
     try {
       pattern = new RegExp(rule.pattern, 'g');
@@ -214,12 +213,7 @@ function validateAvoidedProse(
       continue;
     }
     for (const entry of prose) {
-      const text = entry.text
-        .replace(/\{\{=\s*[^}]+?\s*\}\}/g, ' ')
-        .replace(/```[\s\S]*?```/g, ' ')
-        .replace(/~~~[\s\S]*?~~~/g, ' ')
-        .replace(/(`+)[\s\S]*?\1/g, ' ');
-      for (const match of text.matchAll(pattern)) {
+      for (const match of entry.text.matchAll(pattern)) {
         addIssue(issues, entry.file, entry.id, `"${match[0]}": ${rule.use}`);
       }
     }

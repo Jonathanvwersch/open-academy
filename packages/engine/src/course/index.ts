@@ -1,20 +1,14 @@
 import type { LessonPrerequisite } from '../api/lessons.js';
+import { groupBy } from '../group-by.js';
 import { contentVersion } from './hash.js';
-import type { Dimension, ExerciseRole } from './schemas.js';
+
 import type {
   ContentIndex,
   ContentSourceData,
   IndexedCourse,
   IndexedExercise,
   IndexedMultistep,
-  IndexedPaper,
 } from './types.js';
-
-function appendToMap<Key, Value>(map: Map<Key, Value[]>, key: Key, value: Value) {
-  const values = map.get(key) ?? [];
-  values.push(value);
-  map.set(key, values);
-}
 
 export function getLessonPrerequisites(
   index: ContentIndex,
@@ -39,11 +33,12 @@ export function getLessonPrerequisites(
   });
 }
 
+function versioned<Value extends object>({ value }: { value: Value }) {
+  return { ...value, contentVersion: contentVersion(value) };
+}
+
 export function buildContentIndex(data: ContentSourceData): ContentIndex {
-  const courses: IndexedCourse[] = data.courses.map(({ value }) => ({
-    ...value,
-    contentVersion: contentVersion(value),
-  }));
+  const courses: IndexedCourse[] = data.courses.map(versioned);
   const coursesById = new Map(courses.map((course) => [course.id, course]));
   const subjects = data.curriculum?.value.subjects ?? [];
   const fallbackSubjectTitle = data.curriculum?.value.subject?.title ?? 'Courses';
@@ -109,30 +104,11 @@ export function buildContentIndex(data: ContentSourceData): ContentIndex {
     }
   }
   const multistepsById = new Map(multisteps.map((multistep) => [multistep.id, multistep]));
-  const exercisesByConcept = new Map<string, IndexedExercise[]>();
-  const exercisesByDimension = new Map<Dimension, IndexedExercise[]>();
-  const exercisesByRole = new Map<ExerciseRole, IndexedExercise[]>();
-
-  for (const exercise of exercises) {
-    appendToMap(exercisesByConcept, exercise.concept, exercise);
-    appendToMap(exercisesByDimension, exercise.dimension, exercise);
-    appendToMap(exercisesByRole, exercise.role, exercise);
-  }
-
-  const lessons = data.lessons.map(({ value }) => ({
-    ...value,
-    contentVersion: contentVersion(value),
-  }));
+  const lessons = data.lessons.map(versioned);
   const lessonsByConcept = new Map(lessons.map((lesson) => [lesson.concept, lesson]));
-  const projects = data.projects.map(({ value }) => ({
-    ...value,
-    contentVersion: contentVersion(value),
-  }));
+  const projects = data.projects.map(versioned);
   const projectsById = new Map(projects.map((project) => [project.id, project]));
-  const papers: IndexedPaper[] = data.papers.map(({ value }) => ({
-    ...value,
-    contentVersion: contentVersion(value),
-  }));
+  const papers = data.papers.map(versioned);
   const papersById = new Map(papers.map((paper) => [paper.id, paper]));
 
   return {
@@ -148,9 +124,9 @@ export function buildContentIndex(data: ContentSourceData): ContentIndex {
     edges,
     exercises,
     exercisesById,
-    exercisesByConcept,
-    exercisesByDimension,
-    exercisesByRole,
+    exercisesByConcept: groupBy(exercises, (exercise) => exercise.concept),
+    exercisesByDimension: groupBy(exercises, (exercise) => exercise.dimension),
+    exercisesByRole: groupBy(exercises, (exercise) => exercise.role),
     lessons,
     lessonsByConcept,
     multisteps,

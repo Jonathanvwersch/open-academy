@@ -10,8 +10,7 @@ import {
   type LessonEntry,
   messageOf,
   stringValues,
-  validateCurrencyText,
-  validateSvgText,
+  validateContentText,
 } from './validate-utils.js';
 
 const LESSON_CONTEXT_PROMPT =
@@ -229,8 +228,7 @@ export function validateExerciseRules(
     addIssue(issues, file, exercise.id, 'plain-text maths; wrap in $…$');
   }
   for (const text of stringValues(exercise)) {
-    validateSvgText(text, file, exercise.id, issues);
-    validateCurrencyText(text, file, exercise.id, issues);
+    validateContentText(text, file, exercise.id, issues);
   }
 }
 
@@ -238,20 +236,20 @@ export function validateExercises(
   data: ContentSourceData,
   issues: ContentIssue[],
   concepts: Map<string, ConceptEntry>,
-  seenExercises: Set<string>,
-  exercises: Map<string, ExerciseEntry>,
 ) {
-  for (const { value, concept, file } of data.exercises) {
+  const exercises = new Map<string, ExerciseEntry>();
+  for (const entry of data.exercises) {
+    const { value, concept, file } = entry;
     if (!concepts.has(concept)) {
       addIssue(issues, file, value.id, `unknown concept "${concept}"`);
     }
-    if (seenExercises.has(value.id)) {
+    if (exercises.has(value.id)) {
       addIssue(issues, file, value.id, 'duplicate exercise id');
     }
-    seenExercises.add(value.id);
-    exercises.set(value.id, { concept, file, value });
+    exercises.set(value.id, entry);
     validateExerciseRules(value, file, issues);
   }
+  return exercises;
 }
 
 export function validateExerciseKnowledgePointReferences(
@@ -280,11 +278,7 @@ export function validateExerciseKnowledgePointReferences(
     if (isTemplate(exercise)) {
       addIssue(issues, file, exercise.id, 'recall exercise must not be a template');
     }
-    if (
-      data.lessons.some((entry) =>
-        entry.value.knowledge_points?.some((point) => point.problems.includes(exercise.id)),
-      )
-    ) {
+    if (references.has(exercise.id)) {
       addIssue(
         issues,
         file,

@@ -1,14 +1,14 @@
 import { isReviewPoolExercise } from './review-pool.js';
 import { isTemplate } from './templates.js';
 import type { ContentIssue, ContentSourceData } from './types.js';
+import { hardAncestors } from './validate-notation.js';
 import {
   addIssue,
   type ConceptEntry,
   type ExerciseEntry,
   type LessonEntry,
   stringValues,
-  validateCurrencyText,
-  validateSvgText,
+  validateContentText,
 } from './validate-utils.js';
 
 export function validateLessons(
@@ -17,6 +17,7 @@ export function validateLessons(
   concepts: Map<string, ConceptEntry>,
   exercises: Map<string, ExerciseEntry>,
   sourceIds: Set<string>,
+  exercisesByConcept: ReadonlyMap<string, ContentSourceData['exercises']>,
 ): Map<string, LessonEntry> {
   const lessonsByConcept = new Map<string, LessonEntry>();
   for (const { value, file } of data.lessons) {
@@ -41,8 +42,7 @@ export function validateLessons(
       }
     }
     for (const text of new Set(stringValues(value))) {
-      validateSvgText(text, file, value.concept, issues);
-      validateCurrencyText(text, file, value.concept, issues);
+      validateContentText(text, file, value.concept, issues);
     }
     if (lessonsByConcept.has(value.concept)) {
       addIssue(issues, file, value.concept, 'duplicate lesson for concept');
@@ -80,7 +80,7 @@ export function validateLessons(
   }
 
   for (const { value: lesson, file } of data.lessons) {
-    const conceptExercises = data.exercises.filter((entry) => entry.concept === lesson.concept);
+    const conceptExercises = exercisesByConcept.get(lesson.concept) ?? [];
     const dimensions = new Set(conceptExercises.map((entry) => entry.value.dimension));
     for (const dimension of dimensions) {
       const hasReviewableExercise = conceptExercises.some(
@@ -108,39 +108,20 @@ export function validateLessons(
 export function validateKnowledgePointContent(
   data: ContentSourceData,
   issues: ContentIssue[],
-): { lessonsByConcept: Map<string, LessonEntry>; references: Map<string, number> } {
-  const exercises = new Map(data.exercises.map((entry) => [entry.value.id, entry]));
-  const concepts = new Map(data.concepts.map(({ value }) => [value.id, value]));
-  const lessonsByConcept = new Map(
-    data.lessons.map(({ value, file }) => [value.concept, { value, file }]),
-  );
-  const authoredLessons = new Set(data.lessons.map(({ value }) => value.concept));
+  concepts: Map<string, ConceptEntry>,
+  exercises: Map<string, ExerciseEntry>,
+  lessonsByConcept: Map<string, LessonEntry>,
+) {
   const knowledgePointIds = new Set<string>();
   const references = new Map<string, number>();
-  const hardAncestorsFor = (conceptId: string) => {
-    const ancestors = new Set<string>();
-    const visited = new Set<string>();
-    const visit = (id: string) => {
-      if (visited.has(id)) return;
-      visited.add(id);
-      for (const prerequisite of concepts.get(id)?.prereqs ?? []) {
-        if (prerequisite.strength !== 'hard') continue;
-        ancestors.add(prerequisite.id);
-        visit(prerequisite.id);
-      }
-    };
-    visit(conceptId);
-    return ancestors;
-  };
-
   for (const { value: lesson, file } of data.lessons) {
     if (lesson.knowledge_points) {
-      const hardAncestors = hardAncestorsFor(lesson.concept);
+      const ancestors = hardAncestors(lesson.concept, concepts);
       for (const point of lesson.knowledge_points) {
         for (const prerequisiteId of point.key_prereqs ?? []) {
           if (!concepts.has(prerequisiteId)) {
             addIssue(issues, file, point.id, `key prerequisite "${prerequisiteId}" does not exist`);
-          } else if (!hardAncestors.has(prerequisiteId)) {
+          } else if (!ancestors.has(prerequisiteId)) {
             addIssue(
               issues,
               file,
@@ -151,7 +132,7 @@ export function validateKnowledgePointContent(
         }
       }
       if (lesson.recap) {
-        const prerequisites = concepts.get(lesson.concept)?.prereqs ?? [];
+        const prerequisites = concepts.get(lesson.concept)?.value.prereqs ?? [];
         const prerequisiteIds = new Set(prerequisites.map(({ id }) => id));
         const recapConcepts = new Set<string>();
         for (const recap of lesson.recap) {
@@ -163,7 +144,7 @@ export function validateKnowledgePointContent(
               `lesson recap concept "${recap.concept}" is not a prerequisite`,
             );
           }
-          if (!authoredLessons.has(recap.concept)) {
+          if (!lessonsByConcept.has(recap.concept)) {
             addIssue(
               issues,
               file,
@@ -191,7 +172,7 @@ export function validateKnowledgePointContent(
           }
         }
         for (const prerequisite of prerequisites) {
-          if (authoredLessons.has(prerequisite.id) && !recapConcepts.has(prerequisite.id)) {
+          if (lessonsByConcept.has(prerequisite.id) && !recapConcepts.has(prerequisite.id)) {
             addIssue(
               issues,
               file,
@@ -381,7 +362,7 @@ export function validateKnowledgePointContent(
     }
   }
 
-  return { lessonsByConcept, references };
+  return references;
 }
 
 function countKnowledgePointWords(text: string): number {

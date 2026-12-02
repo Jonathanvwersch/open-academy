@@ -1,4 +1,4 @@
-import type { IndexedConcept, IndexedExercise, IndexedLesson, IndexedProject } from './types.js';
+import type { IndexedConcept, IndexedExercise, IndexedLesson } from './types.js';
 
 const privateFields = new Set([
   'answer',
@@ -75,8 +75,4 @@ export function serializeLesson(lesson: IndexedLesson): Record<string, unknown> 
 
 export function serializeConcept(concept: IndexedConcept): Record<string, unknown> {
   return stripPrivateFields(concept) as Record<string, unknown>;
-}
-
-export function serializeProject(project: IndexedProject): Record<string, unknown> {
-  return stripPrivateFields(project) as Record<string, unknown>;
 }
