@@ -307,6 +307,7 @@ export interface ProfileSimulationReport {
   dayCap: number;
   daysSimulated: number;
   finishedAllCourses: boolean;
+  scenarioTarget?: { courseId: string; conceptId: string; prerequisiteId: string };
   graphChangeDay?: number;
   courses: CourseSimulationSummary[];
   dailyStats: DailySimulationStats[];

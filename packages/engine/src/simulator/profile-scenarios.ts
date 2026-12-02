@@ -1,7 +1,8 @@
 import { Rating, State } from 'ts-fsrs';
 import type { LearnPayload } from '../api/course.js';
 import type { TodayPayload } from '../api/sessions.js';
-import type { ContentEdge, ContentIndex } from '../course/types.js';
+import type { ContentIndex } from '../course/types.js';
+import { keyPrereqsForPoint } from '../graph/prerequisites.js';
 import {
   retrievability as fsrsRetrievability,
   newReviewCard,
@@ -13,64 +14,62 @@ import type { SimulatorDriver } from './driver.js';
 import { auditCoursePage } from './invariants/course-page.js';
 import type { SimulationProfile } from './profiles.js';
 import { readProgress } from './reads.js';
+import type { ProfileSimulationReport } from './report-types.js';
 import type { ProfileRuntime } from './runtime-types.js';
 import { auditHome } from './simulation-audits.js';
 import { fetchCoursePage } from './simulation-courses.js';
 
-const graphRemovedConcepts = new Set([
-  'inverses-linear-systems',
-  'rank-span',
-  'orthogonality-projections',
-]);
-const graphCourseId = 'maths-for-ml';
-const graphMilestoneConceptId = 'eigen-svd';
+type ScenarioTarget = NonNullable<ProfileSimulationReport['scenarioTarget']>;
 
-export function toGraphChangeContent(content: ContentIndex): ContentIndex {
-  const concepts = content.concepts
-    .filter((concept) => !graphRemovedConcepts.has(concept.id))
-    .map((concept) =>
-      concept.id === graphMilestoneConceptId
-        ? {
-            ...concept,
-            prereqs: [
-              { id: 'matrices', strength: 'hard' as const },
-              { id: 'determinants', strength: 'hard' as const },
-            ],
-          }
-        : concept,
-    );
-  const conceptsById = new Map(concepts.map((concept) => [concept.id, concept]));
-  const courses = content.courses.map((course) => ({
-    ...course,
-    units: course.units.map((unit) => ({
-      ...unit,
-      concepts: unit.concepts.filter((conceptId) => !graphRemovedConcepts.has(conceptId)),
-    })),
-  }));
-  const coursesById = new Map(courses.map((course) => [course.id, course]));
-  const edges: ContentEdge[] = concepts.flatMap((concept) =>
-    concept.prereqs.map((prerequisite) => ({
-      conceptId: concept.id,
-      prerequisiteId: prerequisite.id,
-      strength: prerequisite.strength,
-    })),
+export function selectScenarioTarget(
+  content: ContentIndex,
+  profile: SimulationProfile,
+  courseIds?: readonly string[],
+): ScenarioTarget | undefined {
+  if (profile !== 'gap' && profile !== 'graph-change') return undefined;
+  const courses = content.courses.filter((course) => !courseIds || courseIds.includes(course.id));
+  const selectedTopics = new Set(
+    courses.flatMap((course) => course.units.flatMap((unit) => unit.concepts)),
   );
-  const confusablesById = new Map(
-    [...content.confusablesById]
-      .filter(([conceptId]) => conceptsById.has(conceptId))
-      .map(([conceptId, related]) => [
-        conceptId,
-        new Set([...related].filter((relatedId) => conceptsById.has(relatedId))),
-      ]),
+  for (const course of courses) {
+    const topics = new Set(course.units.flatMap((unit) => unit.concepts));
+    for (const conceptId of topics) {
+      const concept = content.conceptsById.get(conceptId);
+      const lesson = content.lessonsByConcept.get(conceptId);
+      if (concept?.status !== 'authored' || !lesson) continue;
+      const candidates =
+        profile === 'gap'
+          ? (lesson.knowledge_points ?? []).flatMap((point) =>
+              keyPrereqsForPoint(content, conceptId, point.id),
+            )
+          : concept.prereqs.filter((edge) => edge.strength === 'hard').map((edge) => edge.id);
+      const prerequisiteId = candidates.find(
+        (id) =>
+          selectedTopics.has(id) &&
+          content.lessonsByConcept.has(id) &&
+          content.conceptsById.get(id)?.status === 'authored',
+      );
+      if (prerequisiteId) return { courseId: course.id, conceptId, prerequisiteId };
+    }
+  }
+  return undefined;
+}
+
+export function toGraphChangeContent(content: ContentIndex, target: ScenarioTarget): ContentIndex {
+  // Start with one missing prerequisite and restore the authored edge after the lesson.
+  const concepts = content.concepts.map((concept) =>
+    concept.id === target.conceptId
+      ? { ...concept, prereqs: concept.prereqs.filter((edge) => edge.id !== target.prerequisiteId) }
+      : concept,
   );
   return {
     ...content,
     concepts,
-    conceptsById,
-    courses,
-    coursesById,
-    edges,
-    confusablesById,
+    conceptsById: new Map(concepts.map((concept) => [concept.id, concept])),
+    edges: content.edges.filter(
+      (edge) =>
+        edge.conceptId !== target.conceptId || edge.prerequisiteId !== target.prerequisiteId,
+    ),
   };
 }
 
@@ -261,14 +260,16 @@ export async function maybeSwitchGraphContent(
   graphContent: ContentIndex,
   now: Date,
 ) {
+  const target = runtime.report.scenarioTarget;
   if (
+    !target ||
     runtime.profile !== 'graph-change' ||
     runtime.report.graphChangeDay !== undefined ||
-    courseId !== graphCourseId
+    !courseId
   ) {
     return graphContent;
   }
-  const run = await audit.latestLessonRun(api.userId ?? '', graphMilestoneConceptId);
+  const run = await audit.latestLessonRun(api.userId ?? '', target.conceptId);
   if (run?.status !== 'completed') return graphContent;
 
   api.setContent(realContent);
@@ -276,8 +277,8 @@ export async function maybeSwitchGraphContent(
   const progress = await readProgress(audit, api.userId ?? '');
   const today = await api.require<TodayPayload>({ kind: 'today' }, now);
   const learn = await api.require<LearnPayload>({ kind: 'learn' }, now);
-  const page = await fetchCoursePage(api, now, graphCourseId);
+  const page = await fetchCoursePage(api, now, target.courseId);
   await auditHome(api, now, runtime, day, courseId, today, learn, progress, realContent);
-  auditCoursePage(runtime, day, graphCourseId, page, progress, realContent);
+  auditCoursePage(runtime, day, target.courseId, page, progress, realContent);
   return realContent;
 }
