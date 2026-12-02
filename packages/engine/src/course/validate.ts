@@ -20,16 +20,14 @@ import {
 import { validateKnowledgePointContent, validateLessons } from './validate-lessons.js';
 import { validateMultisteps } from './validate-multisteps.js';
 import { validateNotationUsage } from './validate-notation.js';
-import { addIssue, type ExerciseEntry } from './validate-utils.js';
+import { addIssue } from './validate-utils.js';
 
 export function validateContent(data: ContentSourceData): ContentIssue[] {
   const issues: ContentIssue[] = [];
   const concepts = new Map(data.concepts.map(({ value, file }) => [value.id, { value, file }]));
-  const exercises = new Map<string, ExerciseEntry>();
   const projects = new Map(data.projects.map(({ value, file }) => [value.id, { value, file }]));
   const domains = new Set(data.curriculum?.value.domains.map((domain) => domain.id) ?? []);
   const exercisesByConcept = groupBy(data.exercises, (entry) => entry.concept);
-  const seenExercises = new Set<string>();
   const sourceIds = new Set<string>();
 
   for (const source of data.sourceIndex?.value.sources ?? []) {
@@ -45,8 +43,8 @@ export function validateContent(data: ContentSourceData): ContentIssue[] {
   }
 
   validateConcepts(data, issues, concepts, projects, domains);
-  validateExercises(data, issues, concepts, seenExercises, exercises);
-  validateMultisteps(data, issues, concepts, seenExercises);
+  const exercises = validateExercises(data, issues, concepts);
+  validateMultisteps(data, issues, concepts, exercises);
   validateProjects(data, issues, concepts, exercises);
   validatePapers(data, issues, concepts);
   const lessonsByConcept = validateLessons(

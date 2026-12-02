@@ -213,22 +213,18 @@ function hardDescendants(conceptId: string, content: ContentIndex): string[] {
   for (const concept of content.conceptsById.values()) {
     for (const prerequisite of concept.prereqs) {
       if (prerequisite.strength !== 'hard') continue;
-      dependents.set(prerequisite.id, [...(dependents.get(prerequisite.id) ?? []), concept.id]);
+      const children = dependents.get(prerequisite.id);
+      if (children) children.push(concept.id);
+      else dependents.set(prerequisite.id, [concept.id]);
     }
   }
-  const found: string[] = [];
+  // Set iteration visits newly added IDs in breadth-first order.
   const visited = new Set([conceptId]);
-  const queue = [conceptId];
-  while (queue.length > 0) {
-    const currentId = queue.shift() ?? '';
-    for (const dependentId of (dependents.get(currentId) ?? []).sort()) {
-      if (visited.has(dependentId)) continue;
-      visited.add(dependentId);
-      found.push(dependentId);
-      queue.push(dependentId);
-    }
+  for (const id of visited) {
+    for (const child of (dependents.get(id) ?? []).sort()) visited.add(child);
   }
-  return found;
+  visited.delete(conceptId);
+  return [...visited];
 }
 
 function timeOf(value: string | Date): number {

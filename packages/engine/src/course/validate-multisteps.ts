@@ -7,11 +7,13 @@ export function validateMultisteps(
   data: ContentSourceData,
   issues: ContentIssue[],
   concepts: Map<string, ConceptEntry>,
-  seenExercises: Set<string>,
+  exercises: ReadonlyMap<string, unknown>,
 ) {
+  if (!data.multisteps?.length) return;
+  const partIds = new Set<string>();
   const seenMultisteps = new Set<string>();
   const coursesById = new Map(data.courses.map(({ value }) => [value.id, value]));
-  for (const { value, file } of data.multisteps ?? []) {
+  for (const { value, file } of data.multisteps) {
     if (seenMultisteps.has(value.id)) {
       addIssue(issues, file, value.id, 'duplicate multistep id');
     }
@@ -41,10 +43,10 @@ export function validateMultisteps(
           `dimension "${exercise.dimension}" is not supported by concept "${conceptId}"`,
         );
       }
-      if (seenExercises.has(exercise.id)) {
+      if (exercises.has(exercise.id) || partIds.has(exercise.id)) {
         addIssue(issues, file, exercise.id, 'duplicate exercise id');
       }
-      seenExercises.add(exercise.id);
+      partIds.add(exercise.id);
       validateExerciseRules(exercise, file, issues, { sharedContext: value.context });
       if (isTemplate(exercise)) {
         addIssue(issues, file, exercise.id, 'multistep part exercise must not be a template');

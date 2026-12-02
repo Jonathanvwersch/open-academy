@@ -236,20 +236,20 @@ export function validateExercises(
   data: ContentSourceData,
   issues: ContentIssue[],
   concepts: Map<string, ConceptEntry>,
-  seenExercises: Set<string>,
-  exercises: Map<string, ExerciseEntry>,
 ) {
-  for (const { value, concept, file } of data.exercises) {
+  const exercises = new Map<string, ExerciseEntry>();
+  for (const entry of data.exercises) {
+    const { value, concept, file } = entry;
     if (!concepts.has(concept)) {
       addIssue(issues, file, value.id, `unknown concept "${concept}"`);
     }
-    if (seenExercises.has(value.id)) {
+    if (exercises.has(value.id)) {
       addIssue(issues, file, value.id, 'duplicate exercise id');
     }
-    seenExercises.add(value.id);
-    exercises.set(value.id, { concept, file, value });
+    exercises.set(value.id, entry);
     validateExerciseRules(value, file, issues);
   }
+  return exercises;
 }
 
 export function validateExerciseKnowledgePointReferences(
