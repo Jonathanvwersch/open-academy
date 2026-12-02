@@ -73,12 +73,12 @@ test('the course card visibly responds to both pointer hover and keyboard focus'
   expect(ring).not.toBe('none');
 });
 
-test('an unknown route explains the problem and offers a way back to Home', async ({ page }) => {
+test('an unknown route explains the problem and offers a way back to Learn', async ({ page }) => {
   await page.goto('/missing-design-review-page');
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { name: 'Page not found' })).toBeVisible();
-  await main.getByRole('link', { name: 'Back to Home' }).click();
-  await expect(page.getByRole('heading', { name: 'Home', level: 1 })).toBeAttached();
+  await main.getByRole('link', { name: 'Back to Learn' }).click();
+  await expect(page.getByRole('heading', { name: 'Learn', level: 1 })).toBeAttached();
 });
 
 test('browse, reading, and settings screens expose one main landmark and one page heading', async ({

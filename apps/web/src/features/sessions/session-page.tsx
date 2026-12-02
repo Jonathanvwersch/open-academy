@@ -3,10 +3,10 @@ import { getRouteApi, Link, useNavigate } from '@tanstack/react-router';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
 import { refreshQueries } from '../../api/refresh-queries.js';
-import { Markdown } from '../../components/markdown.js';
 import { SessionSkeleton } from '../../components/skeletons.js';
 import { Button } from '../../components/ui/button.js';
 import { readBrowserStorage, writeBrowserStorage } from '../../lib/browser-storage.js';
+import { useReportLearningActivity } from '../../lib/current-learning-activity.js';
 import { invalidateLearningProgressQueries } from '../course/queries.js';
 import { exerciseQueryOptions } from '../exercises/queries.js';
 import { LessonRunner } from '../lessons/lesson-runner.js';
@@ -17,6 +17,7 @@ import { useTutorSidebar } from '../tutor/tutor-sidebar.js';
 import { sessionActivityLabel } from './activity-label.js';
 import { PaperActivity } from './paper-activity.js';
 import { chosenActivity, sessionQueryOptions } from './queries.js';
+import { renderMultistepContext, sessionActivityDetails } from './session-activity-details.js';
 import { SessionActivityHeader } from './session-activity-header.js';
 import { SessionActivityView } from './session-activity-view.js';
 import { SessionCompletion } from './session-completion.js';
@@ -351,7 +352,13 @@ export function SessionPage() {
   });
   const { endSession, endingSession, endSessionError, continueLessonRunner } = actions;
 
-  if (!activity) {
+  const { activityTitle, headerTopics, isMixedReview, reviewTopicTitles } = sessionActivityDetails(
+    activity,
+    labProjectQuery.data?.project.title,
+  );
+  useReportLearningActivity(activityTitle, isMixedReview ? reviewTopicTitles : undefined);
+
+  if (!activity || activityTitle === undefined) {
     return (
       <SessionCompletion
         xp={sessionQuery.data.xp}
@@ -371,26 +378,7 @@ export function SessionPage() {
       />
     );
   }
-  const reviewTopics = activity.reviewTopics ?? [];
-  const headerTopics = activity.allReviewTopics ?? reviewTopics;
-  const isMixedReview = activity.kind === 'review' && headerTopics.length >= 2;
-  const reviewTopicTitles = headerTopics.map((topic) => topic.title).join(', ');
-  const multistepContext = activity.multistep ? (
-    <>
-      <div className="hidden rounded-lg border bg-card p-4 md:block">
-        <p className="text-sm font-medium">Context</p>
-        <div className="mt-2">
-          <Markdown>{activity.multistep.context}</Markdown>
-        </div>
-      </div>
-      <details className="rounded-lg border bg-card p-4 md:hidden">
-        <summary className="cursor-pointer text-sm font-medium">Problem context</summary>
-        <div className="mt-3">
-          <Markdown>{activity.multistep.context}</Markdown>
-        </div>
-      </details>
-    </>
-  ) : undefined;
+  const multistepContext = renderMultistepContext(activity.multistep?.context);
   if (showingRequestedCompletedActivity) {
     const title = isMixedReview
       ? 'Mixed review'
@@ -483,6 +471,7 @@ export function SessionPage() {
       exerciseId={exerciseId}
       currentResult={currentResult}
       review={{ isMixedReview, reviewTopicTitles, headerTopics, multistepContext }}
+      activityTitle={activityTitle}
       activityLabel={activityLabel}
       lessonLink={lessonLink}
       recapPoint={recapPoint}

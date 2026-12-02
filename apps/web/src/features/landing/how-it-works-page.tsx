@@ -36,9 +36,9 @@ const steps = [
   {
     title: 'Reviews come back before you forget',
     description:
-      'When you pass a topic, it returns for review a few days later, then at longer gaps. Reviews mix several topics, and passing a harder topic counts as practice for the topics under it. Home lists them each day, before your next new topic.',
+      'When you pass a topic, it returns for review a few days later, then at longer gaps. Reviews mix several topics, and passing a harder topic counts as practice for the topics under it. Learn lists them each day, before your next new topic.',
     image: homeScreenshot,
-    alt: "Home: today's plan with streak and next up",
+    alt: "Learn: today's plan with streak and next up",
   },
 ];
 

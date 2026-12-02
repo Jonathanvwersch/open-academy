@@ -82,7 +82,7 @@ async function markCourseStarted() {
   await enrollInDefaultCourse(db, userId);
 }
 
-test('Home shows XP and tasks, starts a session, and Course links to lessons and projects', async ({
+test('Learn shows XP and tasks, starts a session, and Course links to lessons and projects', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -109,8 +109,8 @@ test('Home shows XP and tasks, starts a session, and Course links to lessons and
     },
   ]);
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Home', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Learn', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
   const lessonTasks = page.locator('li').filter({ has: page.getByText('Lesson', { exact: true }) });
   await expect(lessonTasks.first()).toContainText('Linear algebra for ML');
@@ -198,7 +198,7 @@ test('Home shows XP and tasks, starts a session, and Course links to lessons and
   expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentStartedAt);
 });
 
-test('Home formats net-negative XP and keeps the weekly bar at zero', async ({ page }) => {
+test('Learn formats net-negative XP and keeps the weekly bar at zero', async ({ page }) => {
   await markCourseStarted();
   await db.insert(xpEvents).values({
     userId,
@@ -225,7 +225,7 @@ test('Home formats net-negative XP and keeps the weekly bar at zero', async ({ p
   ).toHaveCSS('height', '0px');
 });
 
-test('Home focus changes the plan and keeps outside reviews visible', async ({ page }) => {
+test('Learn focus changes the plan and keeps outside reviews visible', async ({ page }) => {
   let focusSubjectId: string | null = null;
   await page.route('**/api/learn', async (route) => {
     const response = await route.fetch();
@@ -307,7 +307,7 @@ test('Home focus changes the plan and keeps outside reviews visible', async ({ p
 
   await page.getByRole('link', { name: 'Up next', exact: true }).click();
   await expect(page.getByRole('link', { name: /Mathematics projected topic/ })).toBeVisible();
-  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await page.getByRole('link', { name: 'Learn', exact: true }).click();
 
   const focus = page.getByRole('group', { name: 'Study today' });
   const all = focus.getByRole('button', { name: 'All', exact: true });
@@ -331,7 +331,7 @@ test('Home focus changes the plan and keeps outside reviews visible', async ({ p
   await page.getByRole('link', { name: 'Up next', exact: true }).click();
   await expect(page.getByRole('link', { name: /AI projected topic/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /Mathematics projected topic/ })).toHaveCount(0);
-  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await page.getByRole('link', { name: 'Learn', exact: true }).click();
   await all.click();
   await expect(all).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('link', { name: 'Resume session', exact: true })).toBeVisible();
@@ -680,7 +680,7 @@ test('lab activities show project progress and finish without awarding XP', asyn
 test('navigation includes Up next and Lab redirects to Courses', async ({ page }) => {
   await page.goto('/');
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  for (const label of ['Home', 'Courses', 'Up next', 'Reviews', 'Progress', 'Settings']) {
+  for (const label of ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress', 'Settings']) {
     await expect(navigation.getByRole('link', { name: label, exact: true })).toBeVisible();
   }
 
@@ -689,7 +689,7 @@ test('navigation includes Up next and Lab redirects to Courses', async ({ page }
   await expect(page.getByRole('heading', { name: 'Courses', exact: true })).toBeVisible();
 });
 
-test('Home offers alternative lessons and starts the selected lesson', async ({ page }) => {
+test('Learn offers alternative lessons and starts the selected lesson', async ({ page }) => {
   await markCourseStarted();
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
@@ -758,7 +758,7 @@ test('Home offers alternative lessons and starts the selected lesson', async ({ 
       (activity) => activity.kind === 'learn' && activity.conceptId === chosen.conceptId,
     ),
   ).toBe(true);
-  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await page.getByRole('link', { name: 'Learn', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Resume session', exact: true })).toHaveAttribute(
     'href',
     `/session/${sessionId}`,
@@ -1174,7 +1174,7 @@ test('a fresh learner sees course choice without XP', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   await expect(page).toHaveTitle('Open Academy');
-  await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Choose a course' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Fixture course/ })).toBeVisible();
   await page.screenshot({

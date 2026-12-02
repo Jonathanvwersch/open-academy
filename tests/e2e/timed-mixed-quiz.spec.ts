@@ -378,11 +378,11 @@ test('starts a quiz, preserves progress on refresh, and unlocks a fresh retake o
       'You reviewed the topic from this retake. That was your one retake, so there is nothing more to do here. That topic stays in your normal reviews.',
     ),
   ).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'Back to Learn' })).toHaveAttribute('href', '/');
   await page.screenshot({ path: testInfo.outputPath('completed-retake-mobile.png') });
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.screenshot({ path: testInfo.outputPath('completed-retake-desktop.png') });
-  await page.getByRole('link', { name: 'Back to Home' }).click();
+  await page.getByRole('link', { name: 'Back to Learn' }).click();
   await expect(page).toHaveURL('/');
   await captureShellTransitionFrames(page, testInfo, 'desktop-exit-quiz');
   await expect(page.getByRole('heading', { name: 'Next up', exact: true })).toBeVisible();
@@ -406,7 +406,7 @@ test('starts a quiz, preserves progress on refresh, and unlocks a fresh retake o
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('academy.app-sidebar.open')))
     .toBe('false');
-  await page.getByRole('link', { name: 'Back to Home' }).click();
+  await page.getByRole('link', { name: 'Back to Learn' }).click();
   await expect(page).toHaveURL('/');
   await expect(page.getByRole('heading', { name: 'Next up', exact: true })).toBeVisible();
   await expect(desktopNavigation).toHaveAttribute('data-state', 'collapsed');

@@ -346,7 +346,7 @@ export function useSessionActions({
         await navigate({ to: '/' });
       }
     } catch {
-      setEndSessionError('Could not return Home. Please try again.');
+      setEndSessionError('Could not return to Learn. Please try again.');
     } finally {
       setEndingSession(false);
     }

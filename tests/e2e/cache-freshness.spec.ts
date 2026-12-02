@@ -93,7 +93,7 @@ test('paper notes refresh in an already-open reader in another tab', async ({ pa
   }
 });
 
-test('Home and Up next reuse the same fresh study plan', async ({ page }) => {
+test('Learn and Up next reuse the same fresh study plan', async ({ page }) => {
   let reads = 0;
   await page.route('**/api/learn', (route) => {
     reads += 1;

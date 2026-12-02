@@ -182,7 +182,7 @@ test('public pages fit mobile viewports with their navigation visible', async ({
   }
 });
 
-test('signing in from the landing page opens the signed-in Home page', async ({ page }) => {
+test('signing in from the landing page opens the signed-in Learn page', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   await page.getByRole('main').getByRole('link', { name: 'Sign in', exact: true }).first().click();
@@ -192,6 +192,6 @@ test('signing in from the landing page opens the signed-in Home page', async ({ 
   await page.getByRole('button', { name: 'Log in' }).click();
 
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Settings' }).first()).toBeVisible();
 });

@@ -27,6 +27,7 @@ import { Skeleton } from '../components/ui/skeleton.js';
 import { coursesQueryOptions } from '../features/course/queries.js';
 import { reviewsQueryOptions } from '../features/reviews/queries.js';
 import { useCurrentCourseId } from '../lib/current-course.js';
+import type { LearningActivity } from '../lib/current-learning-activity.js';
 
 const SIDEBAR_COURSE_GROUPS_KEY = 'academy.sidebar-course-groups';
 const SIDEBAR_COURSE_LAYOUT_KEY = `academy.sidebar-course-layout.${import.meta.env.PROD ? new URL(import.meta.url).pathname : 'dev-3'}`;
@@ -36,7 +37,7 @@ const COURSE_SKELETON_GROUP_KEYS = Array.from({ length: 12 }, (_, index) => `gro
 const COURSE_SKELETON_ROW_KEYS = Array.from({ length: 30 }, (_, index) => `row-${index + 1}`);
 
 const navigation = [
-  { label: 'Home', to: '/', icon: House },
+  { label: 'Learn', to: '/', icon: House },
   { label: 'Courses', to: '/courses', icon: BookOpen },
   { label: 'Up next', to: '/map', icon: ListOrdered },
   { label: 'Reviews', to: '/reviews', icon: RotateCcw },
@@ -101,6 +102,7 @@ function isActive(pathname: string, to: string) {
 }
 
 interface AppSidebarViewProps {
+  learningActivity?: LearningActivity | null;
   courses?: CourseCatalogPayload;
   loadingCourses: boolean;
   reviewsDue?: number;
@@ -108,6 +110,7 @@ interface AppSidebarViewProps {
 }
 
 export function AppSidebarView({
+  learningActivity,
   courses,
   loadingCourses,
   reviewsDue,
@@ -120,7 +123,7 @@ export function AppSidebarView({
   useEffect(() => {
     if (isQuiz) setOpenMobile(false);
   }, [isQuiz, setOpenMobile]);
-  const showCourseSection = state !== 'collapsed' || isMobile;
+  const showExpandedGroups = state !== 'collapsed' || isMobile;
   const activeCourseGroups =
     courses?.subjects
       .map((subject) => ({
@@ -141,7 +144,7 @@ export function AppSidebarView({
   }, [courses, loadingCourses]);
   useLayoutEffect(() => {
     const element = courseSection;
-    if (!element || !showCourseSection) return;
+    if (!element || !showExpandedGroups) return;
     const update = () => {
       const width = element.getBoundingClientRect().width;
       if (width > 0) setSidebarCourseLayout(readSidebarCourseLayout(width));
@@ -150,14 +153,14 @@ export function AppSidebarView({
     const observer = new ResizeObserver(update);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [courseSection, showCourseSection]);
+  }, [courseSection, showExpandedGroups]);
   useEffect(() => {
     const element = courseSection;
     const hasActiveCourses =
       courses?.subjects.some((subject) =>
         subject.courses.some((course) => course.status === 'active'),
       ) ?? false;
-    if (!element || loadingCourses || !showCourseSection || !hasActiveCourses) return;
+    if (!element || loadingCourses || !showExpandedGroups || !hasActiveCourses) return;
     let timer: ReturnType<typeof setTimeout>;
     let active = true;
     const capture = () => {
@@ -185,7 +188,7 @@ export function AppSidebarView({
       resize.disconnect();
       mutations.disconnect();
     };
-  }, [courseSection, courses, loadingCourses, showCourseSection]);
+  }, [courseSection, courses, loadingCourses, showExpandedGroups]);
   const closeMobile = () => {
     if (isMobile) setOpenMobile(false);
   };
@@ -313,11 +316,20 @@ export function AppSidebarView({
                 <SidebarMenuItem key={to}>
                   <SidebarMenuButton
                     asChild
-                    isActive={!isMobile && isActive(pathname, to)}
+                    isActive={
+                      !isMobile &&
+                      (isActive(pathname, to) ||
+                        (to === '/' && !showExpandedGroups && Boolean(learningActivity)))
+                    }
                     tooltip={label}
                     className="text-sm"
                   >
-                    <Link to={to} aria-label={label} onClick={closeMobile}>
+                    <Link
+                      to={to}
+                      aria-label={label}
+                      activeOptions={{ exact: to === '/' }}
+                      onClick={closeMobile}
+                    >
                       <Icon aria-hidden="true" />
                       <span>{label}</span>
                       {label === 'Reviews' && loadingReviews ? (
@@ -331,12 +343,32 @@ export function AppSidebarView({
                       ) : null}
                     </Link>
                   </SidebarMenuButton>
+                  {to === '/' && pathname !== '/' && showExpandedGroups && learningActivity ? (
+                    <SidebarMenu className="mt-0.5 ml-2 w-auto border-l border-sidebar-border pl-2">
+                      <SidebarMenuItem>
+                        <div
+                          aria-current="page"
+                          title={[learningActivity.title, learningActivity.subtitle]
+                            .filter(Boolean)
+                            .join(' · ')}
+                          className="min-w-0 rounded-md bg-sidebar-accent px-2 py-1.5 text-sm font-medium text-sidebar-accent-foreground"
+                        >
+                          <span className="block truncate">{learningActivity.title}</span>
+                          {learningActivity.subtitle ? (
+                            <span className="block truncate text-xs font-normal text-muted-foreground">
+                              {learningActivity.subtitle}
+                            </span>
+                          ) : null}
+                        </div>
+                      </SidebarMenuItem>
+                    </SidebarMenu>
+                  ) : null}
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-        {showCourseSection ? (
+        {showExpandedGroups ? (
           <div
             ref={setCourseSection}
             data-testid="sidebar-course-section"
@@ -443,11 +475,12 @@ export function AppSidebarView({
   );
 }
 
-export function AppSidebar() {
+export function AppSidebar({ learningActivity }: { learningActivity: LearningActivity | null }) {
   const coursesQuery = useQuery(coursesQueryOptions());
   const reviewsQuery = useQuery(reviewsQueryOptions());
   return (
     <AppSidebarView
+      learningActivity={learningActivity}
       courses={coursesQuery.data}
       loadingCourses={coursesQuery.isPending && !coursesQuery.data}
       reviewsDue={reviewsQuery.data?.dueNow}

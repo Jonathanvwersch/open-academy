@@ -12,7 +12,7 @@ export function PageNotFound() {
           The page may have moved or the address may be incorrect.
         </p>
         <Button asChild size="sm" className="mt-1">
-          <Link to="/">Back to Home</Link>
+          <Link to="/">Back to Learn</Link>
         </Button>
       </CardContent>
     </Card>

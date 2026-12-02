@@ -163,7 +163,7 @@ test('Reviews page shows due and upcoming topics at desktop and mobile widths', 
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Home' })).toBeAttached();
+  await expect(page.getByRole('heading', { name: 'Learn' })).toBeAttached();
 
   for (const viewport of [
     { width: 1440, height: 900, name: 'desktop' },
@@ -217,7 +217,7 @@ test('Reviews page notes only due topics omitted from today’s plan', async ({ 
   ).toHaveCount(0);
 });
 
-test('mixed reviews show their topics on Home and beside each session question', async ({
+test('mixed reviews show their topics on Learn and beside each session question', async ({
   page,
 }, testInfo) => {
   await db
@@ -254,6 +254,21 @@ test('mixed reviews show their topics on Home and beside each session question',
   await page.getByRole('button', { name: 'Start learning' }).click();
   await expect(page.getByRole('heading', { name: 'Mixed review' })).toBeVisible();
   await expect(page.getByText(/^From:/)).toBeVisible();
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  const learn = navigation.getByRole('link', { name: 'Learn', exact: true });
+  const currentActivity = navigation
+    .locator('[aria-current="page"]')
+    .filter({ hasText: 'Mixed review' });
+  const topicNames = /(?:Vectors, Linear models|Linear models, Vectors)/;
+  await expect(learn).not.toHaveAttribute('aria-current', 'page');
+  await expect(currentActivity.getByText('Mixed review', { exact: true })).toBeVisible();
+  await expect(currentActivity.getByText(topicNames)).toBeVisible();
+  await learn.click();
+  await expect(learn).toHaveAttribute('aria-current', 'page');
+  await expect(currentActivity).toHaveCount(0);
+  await page.getByRole('link', { name: 'Resume session', exact: true }).click();
+  await expect(currentActivity.getByText(topicNames)).toBeVisible();
+
   const sessionId = new URL(page.url()).pathname.split('/').at(-1);
   if (!sessionId) throw new Error('Could not get the session ID');
   const activities = await db
@@ -292,6 +307,10 @@ test('mixed reviews show their topics on Home and beside each session question',
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Mixed review' })).toBeVisible();
   await expect(page.getByText(`From: ${lastTopicTitle}`)).toBeVisible();
+  await expect(currentActivity.getByText(topicNames)).toBeVisible();
+  await expect(
+    navigation.getByTestId('sidebar-course-section').getByRole('link').first(),
+  ).toBeVisible();
   await page.screenshot({
     path: testInfo.outputPath('session-desktop.png'),
     fullPage: true,
@@ -300,6 +319,13 @@ test('mixed reviews show their topics on Home and beside each session question',
   await page.screenshot({
     path: testInfo.outputPath('session-mobile.png'),
     fullPage: true,
+  });
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await expect(currentActivity.getByText(topicNames)).toBeVisible();
+  await expect.poll(async () => Math.round((await navigation.boundingBox())?.x ?? -1)).toBe(0);
+  await page.screenshot({
+    path: testInfo.outputPath('session-mobile-navigation.png'),
+    animations: 'disabled',
   });
 });
 

@@ -3011,7 +3011,7 @@ test('tutor Context follows the session, lesson, and home pages', async ({ page 
     fullPage: true,
   });
 
-  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await page.getByRole('link', { name: 'Learn', exact: true }).click();
   await expect(page).toHaveURL('/');
 });
 

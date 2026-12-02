@@ -41,7 +41,7 @@ export function QuizResult({
       Continue session
     </Link>
   ) : (
-    <Link to="/">Back to Home</Link>
+    <Link to="/">Back to Learn</Link>
   );
 
   return (
@@ -111,7 +111,7 @@ export function QuizResult({
                   Skip the retake and continue session
                 </Link>
               ) : (
-                <Link to="/">Skip the retake and go Home</Link>
+                <Link to="/">Skip the retake and go to Learn</Link>
               )}
             </Button>
           </div>

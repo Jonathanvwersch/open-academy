@@ -26,9 +26,9 @@ const features = [
   {
     title: 'Your day',
     image: homeScreenshot,
-    alt: "Home: today's plan with streak and next up",
+    alt: "Learn: today's plan with streak and next up",
     description:
-      'Home plans your day: reviews of topics you are about to forget, then the next new topic.',
+      'Learn plans your day: reviews of topics you are about to forget, then the next new topic.',
   },
   {
     title: 'A course',
