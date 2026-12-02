@@ -15,7 +15,9 @@ declared workspace dependencies define the public boundary.
 
 `pnpm check` runs architecture checks, Biome, workspace types, curriculum validation and the
 checker and tooling tests, without a database or provider keys. `pnpm test:unit` runs database-free
-suites; `pnpm test` also starts PostgreSQL and runs API integration suites. Playwright journeys and
+suites, including Python lab verifiers. Run `pnpm labs:setup` once to install the lab requirements
+into the checkout’s `.venv`. Both test commands select that interpreter automatically.
+`pnpm test` also starts PostgreSQL and runs API integration suites. Playwright journeys and
 shared cross-app fixtures remain under root `tests/e2e` and `tests/fixtures`.
 
 `pnpm bootstrap` installs dependencies and configures this checkout's Git hooks. The pre-commit
