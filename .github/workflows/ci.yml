@@ -28,15 +28,7 @@ jobs:
       - name: Install locked dependencies
         run: pnpm bootstrap
       - name: Install Python lab dependencies
-        shell: bash
-        run: |
-          python3 -m venv .venv
-          requirements=()
-          for requirements_file in labs/*/requirements.txt; do
-            requirements+=(-r "$requirements_file")
-          done
-          .venv/bin/python -m pip install "${requirements[@]}"
-          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+        run: pnpm labs:setup
       - name: Check repository
         run: pnpm check
       - name: Run unit and API tests
