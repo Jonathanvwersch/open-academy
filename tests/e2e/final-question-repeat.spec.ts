@@ -23,7 +23,9 @@ test.beforeEach(async () => {
   await db.$client.end();
 });
 
-test('continuing a final question after lesson-run query GC opens the quiz', async ({ page }) => {
+test('@authored continuing a final question after lesson-run query GC opens the quiz', async ({
+  page,
+}) => {
   test.skip(
     process.env.PLAYWRIGHT_CONTENT_DIR !== 'content',
     'requires the authored mlp-forward-pass lesson; run with PLAYWRIGHT_CONTENT_DIR=content',
