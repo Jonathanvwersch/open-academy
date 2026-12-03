@@ -84,7 +84,10 @@ export type SchedulerFacts = {
 };
 
 export interface SessionStore extends CoreStore {
-  listSessions(learnerId: Id, query: SessionQuery): Promise<Session[]>;
+  listSessions(
+    learnerId: Id,
+    query: SessionQuery & { localDay?: { date: string; timeZone: string }; limit?: number },
+  ): Promise<Session[]>;
   lockSession(learnerId: Id, sessionId: Id): Promise<Session | undefined>;
   insertSession(learnerId: Id, session: NewRow<Session>): Promise<Session>;
   patchSessions(learnerId: Id, query: SessionQuery, patch: RowEdit<Session>): Promise<void>;

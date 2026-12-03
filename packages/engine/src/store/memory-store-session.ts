@@ -1,6 +1,7 @@
 import { startOfNextCalendarDay } from '../memory/fsrs.js';
 import { SCHEDULER_CONFIG } from '../planner/config.js';
 import { multistepIdOf } from '../planner/weekday-multisteps.js';
+import { localDateKey } from '../progress/xp.js';
 import { compareCompletedActivities } from './course-store.js';
 import type { MemoryStoreContext, MemoryStoreMethods } from './memory-store-state.js';
 import { compare, compareAttempts, type Hint } from './memory-store-state.js';
@@ -44,12 +45,16 @@ export function memorySessionStore({
           .filter(
             (row) =>
               (!query.ids || query.ids.includes(row.id)) &&
-              (query.status === undefined || row.status === query.status),
+              (query.status === undefined || row.status === query.status) &&
+              (!query.localDay ||
+                (row.startedAt !== null &&
+                  localDateKey(row.startedAt, query.localDay.timeZone) === query.localDay.date)),
           )
           .sort(
             (left, right) =>
               (right.startedAt?.getTime() ?? Infinity) - (left.startedAt?.getTime() ?? Infinity),
-          ),
+          )
+          .slice(0, query.limit),
       );
     },
     async lockSession(learnerId, sessionId) {
