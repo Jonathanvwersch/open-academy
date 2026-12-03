@@ -87,7 +87,7 @@ test('routes fit mobile viewports without horizontal page overflow', async ({ pa
       await expect(page.locator('h1').first()).toBeAttached();
       if (route === '/progress') {
         const topicsValue = page.getByText(/Topics done:/);
-        const studyValue = page.getByText(/Study time:/);
+        const studyValue = page.getByText(/Estimated study time:/);
         for (const value of [topicsValue, studyValue]) {
           const bounds = await value.boundingBox();
           expect(bounds?.height, `progress value wraps at ${width}px`).toBeLessThanOrEqual(32);

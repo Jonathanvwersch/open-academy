@@ -55,7 +55,7 @@ test('progress displays mastery and stats without debt or recent answers', async
   await expect(page.getByText(/Topics done:/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'By course' })).toBeVisible();
   await expect(page.getByText('Fixture subject', { exact: true })).toBeVisible();
-  await expect(page.getByText(/Study time:/)).toBeVisible();
+  await expect(page.getByText(/Estimated study time:/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Learning debt' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Recent answers' })).toHaveCount(0);
 });
