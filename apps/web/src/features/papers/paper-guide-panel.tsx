@@ -1,4 +1,4 @@
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ChevronDown } from 'lucide-react';
 import { Collapsible } from 'radix-ui';
 import type { RefObject } from 'react';
@@ -118,6 +118,7 @@ export function PaperGuidePanel({
   const [noteStatuses, setNoteStatuses] = useState<Record<string, 'saving' | 'saved' | 'error'>>(
     {},
   );
+  const pendingSaves = useRef(new Map<string, { timer: number; save: () => void }>());
   const noteWrites = useRef(new Map<string, Promise<void>>());
   const savedNotes = useRef({ ...progress?.notes });
   const editingSummary = useRef(false);
@@ -144,6 +145,7 @@ export function PaperGuidePanel({
       const id = question.id;
       const saved = savedNotes.current[id];
       if (
+        pendingSaves.current.has(id) ||
         noteWrites.current.has(id) ||
         (next[id] ?? '') !== (saved ?? '') ||
         persisted[id] === saved
@@ -173,65 +175,67 @@ export function PaperGuidePanel({
   }, [progress?.summary, progress?.summaryJudgement, submitting]);
 
   useEffect(() => {
-    const timers = paper.questions.map((question) => {
-      const text = notes[question.id];
-      if (
-        text === undefined ||
-        (text === (savedNotes.current[question.id] ?? '') && !noteWrites.current.has(question.id))
-      )
-        return undefined;
-      return window.setTimeout(() => {
-        const previousWrite = noteWrites.current.get(question.id) ?? Promise.resolve();
-        const write = previousWrite
-          .then(async () => {
-            if (notesRef.current[question.id] !== text) return;
-            if (text === (savedNotes.current[question.id] ?? '')) {
-              setNoteStatuses((current) => ({ ...current, [question.id]: 'saved' }));
-              return;
-            }
-            setNoteStatuses((current) => ({ ...current, [question.id]: 'saving' }));
-            const response = await apiFetch(`/api/papers/${encodeURIComponent(paperId)}/progress`, {
-              method: 'PUT',
-              headers: { 'content-type': 'application/json' },
-              body: JSON.stringify({ notes: { [question.id]: text } }),
-            });
-            if (response.ok) savedNotes.current[question.id] = text;
-            setNoteStatuses((current) => {
-              if (notesRef.current[question.id] !== text) return current;
-              if (!response.ok) {
-                return { ...current, [question.id]: 'error' };
-              }
-              return { ...current, [question.id]: 'saved' };
-            });
-            if (response.ok) {
-              // Reconcile the latest draft even when it matches the originally loaded note.
-              setNotes((current) => ({ ...current }));
-              if (!progressCreated.current) {
-                progressCreated.current = true;
-                void refreshQueries(queryClient, { queryKey: papersQueryOptions().queryKey });
-              }
-              void refreshQueries(queryClient, { queryKey: paperQueryOptions(paperId).queryKey });
-            }
-          })
-          .catch(() => {
-            setNoteStatuses((current) => {
-              if (notesRef.current[question.id] !== text) return current;
-              return { ...current, [question.id]: 'error' };
-            });
-          })
-          .finally(() => {
-            if (noteWrites.current.get(question.id) === write)
-              noteWrites.current.delete(question.id);
-          });
-        noteWrites.current.set(question.id, write);
-      }, 700);
-    });
+    const pending = pendingSaves.current;
     return () => {
-      for (const timer of timers) {
-        if (timer) window.clearTimeout(timer);
+      for (const { timer, save } of pending.values()) {
+        window.clearTimeout(timer);
+        save();
       }
+      pending.clear();
     };
-  }, [paper.questions, notes, paperId, progressCreated, queryClient]);
+  }, []);
+
+  const { mutateAsync: writeNote } = useMutation({
+    scope: { id: `paper-notes:${paperId}` },
+    mutationFn: ({ id, text }: { id: string; text: string }) =>
+      apiFetch(`/api/papers/${encodeURIComponent(paperId)}/progress`, {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ notes: { [id]: text } }),
+      }),
+  });
+
+  function scheduleNoteSave(id: string, text: string) {
+    setNoteStatuses((current) => ({ ...current, [id]: 'saving' }));
+    const previous = pendingSaves.current.get(id);
+    if (previous) window.clearTimeout(previous.timer);
+    const save = () => {
+      if (notesRef.current[id] !== text) return;
+      const write = writeNote({ id, text })
+        .then((response) => {
+          if (response.ok) savedNotes.current[id] = text;
+          setNoteStatuses((current) => {
+            if (notesRef.current[id] !== text) return current;
+            if (!response.ok) {
+              return { ...current, [id]: 'error' };
+            }
+            return { ...current, [id]: 'saved' };
+          });
+          if (response.ok) {
+            if (!progressCreated.current) {
+              progressCreated.current = true;
+              void refreshQueries(queryClient, { queryKey: papersQueryOptions().queryKey });
+            }
+            void refreshQueries(queryClient, { queryKey: paperQueryOptions(paperId).queryKey });
+          }
+        })
+        .catch(() => {
+          setNoteStatuses((current) => {
+            if (notesRef.current[id] !== text) return current;
+            return { ...current, [id]: 'error' };
+          });
+        })
+        .finally(() => {
+          if (noteWrites.current.get(id) === write) noteWrites.current.delete(id);
+        });
+      noteWrites.current.set(id, write);
+    };
+    const timer = window.setTimeout(() => {
+      pendingSaves.current.delete(id);
+      save();
+    }, 700);
+    pendingSaves.current.set(id, { timer, save });
+  }
 
   const submitSummary = async () => {
     if (submitting) return;
@@ -330,16 +334,7 @@ export function PaperGuidePanel({
               const value = event.target.value;
               notesRef.current = { ...notesRef.current, [question.id]: value };
               setNotes((current) => ({ ...current, [question.id]: value }));
-              setNoteStatuses((current) => {
-                const next = { ...current };
-                const saved = savedNotes.current[question.id];
-                if (value === (saved ?? '') && !noteWrites.current.has(question.id)) {
-                  if (saved === undefined) delete next[question.id];
-                  else next[question.id] = 'saved';
-                  return next;
-                }
-                return { ...current, [question.id]: 'saving' };
-              });
+              scheduleNoteSave(question.id, value);
             }}
           />
           {noteStatuses[question.id] ? (
@@ -359,7 +354,7 @@ export function PaperGuidePanel({
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => setNotes((current) => ({ ...current }))}
+              onClick={() => scheduleNoteSave(question.id, notesRef.current[question.id] ?? '')}
             >
               Retry saving note
             </Button>
