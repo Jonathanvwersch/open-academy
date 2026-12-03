@@ -51,7 +51,8 @@ export function memoryProgressStore({ data, ids, assertOpen, markWrite }: Memory
     async listProjectSubmissions(learnerId, query = {}) {
       assertOpen();
       return structuredClone(
-        [...(data.projectSubmissions.get(learnerId) ?? [])]
+        (data.projectSubmissions.get(learnerId) ?? [])
+          .filter((row) => query.projectId === undefined || row.projectId === query.projectId)
           .sort((left, right) => right.createdAt.getTime() - left.createdAt.getTime())
           .slice(0, query.limit),
       );

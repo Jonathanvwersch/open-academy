@@ -133,7 +133,7 @@ export const sourceLineAllowlist = {
     reason: 'Large quiz-command tests remain untouched for PR C.',
   },
   'packages/engine/src/store/learner-store.contract.ts': {
-    max: 1950,
+    max: 1949,
     reason: 'The learner-store contract suite remains untouched for PR C.',
   },
   'tests/e2e/app-sidebar.spec.ts': {

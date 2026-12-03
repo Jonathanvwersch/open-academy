@@ -81,7 +81,14 @@ export function drizzleCourseStore(db: DrizzleConnection): DrizzleCourseStore {
       const rows = db
         .select()
         .from(projectSubmissions)
-        .where(eq(projectSubmissions.userId, learnerId))
+        .where(
+          and(
+            eq(projectSubmissions.userId, learnerId),
+            query.projectId === undefined
+              ? undefined
+              : eq(projectSubmissions.projectId, query.projectId),
+          ),
+        )
         .orderBy(desc(projectSubmissions.createdAt));
       return query.limit === undefined ? rows : rows.limit(query.limit);
     },
