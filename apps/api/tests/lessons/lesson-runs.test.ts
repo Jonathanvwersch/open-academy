@@ -1302,7 +1302,7 @@ test('basics counts toward the two-correct streak and the XP award', async () =>
   expect(events[0]).toMatchObject({ kind: 'knowledge_point', amount: 10 });
 });
 
-test('asking the tutor never lowers credit or progress on a lesson answer', async () => {
+test('tutor help preserves answer credit and offers a second independent application', async () => {
   let run = (await (await startRun()).json()).run;
   let pending = run.pending;
   const firstAnswer = await answerProblem(
@@ -1338,13 +1338,13 @@ test('asking the tutor never lowers credit or progress on a lesson answer', asyn
   expect(assistedResponse.status).toBe(200);
   const assistedBody = await assistedResponse.json();
   expect(assistedBody).not.toHaveProperty('assisted');
-  expect(assistedBody.state.points[0]).toMatchObject({ status: 'passed', streak: 2 });
+  expect(assistedBody.state.points[0]).toMatchObject({ status: 'active', streak: 1 });
   expect(assistedBody.state.lastAnsweredProblem.result).not.toHaveProperty('assisted');
   const [assistedProblem] = await db
     .select()
     .from(lessonProblems)
     .where(eq(lessonProblems.id, pending.id));
-  expect(assistedProblem?.assisted).toBe(false);
+  expect(assistedProblem).toMatchObject({ applicationCheck: true, assisted: true });
   const [assistedAttempt] = await db
     .select()
     .from(attempts)
@@ -1365,7 +1365,7 @@ test('asking the tutor never lowers credit or progress on a lesson answer', asyn
   expect(unassistedResponse.status).toBe(200);
   const unassistedBody = await unassistedResponse.json();
   expect(unassistedBody.state.points[0]).toMatchObject({ status: 'passed', streak: 2 });
-  expect(unassistedBody.state.points[1]).toMatchObject({ status: 'active', streak: 1 });
+  expect(unassistedBody.state.points[1]).toMatchObject({ status: 'active', streak: 0 });
   const [unassistedProblem] = await db
     .select()
     .from(lessonProblems)
