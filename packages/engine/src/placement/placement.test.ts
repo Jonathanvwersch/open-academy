@@ -88,7 +88,7 @@ function makeContent(ids: string[], prerequisites: Record<string, string[]> = {}
 
 const chain = ['a', 'b', 'c', 'd', 'e'];
 
-test('a correct midpoint places it and its prerequisites and probes the remaining midpoint', () => {
+test('a correct midpoint requires an independent prerequisite probe before inferring branch credit', () => {
   const content = makeContent(chain, { b: ['a'], c: ['b'], d: ['c'], e: ['d'] });
   const state = createPlacementState('placement-test');
   const exercise = nextPlacementExercise(state, content);
@@ -98,8 +98,21 @@ test('a correct midpoint places it and its prerequisites and probes the remainin
     { conceptId: 'c', exerciseId: 'probe-c', correct: true },
     content,
   );
-  expect(next.known).toEqual(['c', 'b', 'a']);
-  expect(nextPlacementExercise(next, content)?.id).toBe('probe-e');
+  expect(next.known).toEqual(['c']);
+  expect(nextPlacementExercise(next, content)?.id).toBe('probe-b');
+  const missed = recordPlacementAnswer(
+    next,
+    { conceptId: 'b', exerciseId: 'probe-b', correct: false },
+    content,
+  );
+  expect(missed.known).toEqual(['c']);
+  const confirmed = recordPlacementAnswer(
+    next,
+    { conceptId: 'b', exerciseId: 'probe-b', correct: true },
+    content,
+  );
+  expect(confirmed.known).toEqual(['c', 'b', 'a']);
+  expect(nextPlacementExercise(confirmed, content)?.id).toBe('probe-e');
 });
 
 test('a wrong midpoint marks it and its hard dependents unknown', () => {
@@ -154,11 +167,11 @@ test('concepts with lesson runs are excluded and not credited through dependents
     [],
     lessonRuns,
   );
-  expect(state.known).toEqual(['c', 'b']);
+  expect(state.known).toEqual(['c']);
   expect(state.known).not.toContain('a');
 });
 
-test('a concept without a probe can still be placed out through a correct dependent', () => {
+test('a single correct dependent leaves an unprobeable prerequisite undetermined', () => {
   const content = makeContent(['a', 'b'], { b: ['a'] });
   content.exercisesByConcept.set('a', []);
   content.exercisesById.delete('probe-a');
@@ -167,7 +180,7 @@ test('a concept without a probe can still be placed out through a correct depend
     { conceptId: 'b', exerciseId: 'probe-b', correct: true },
     content,
   );
-  expect(state.known).toEqual(['b', 'a']);
+  expect(state.known).toEqual(['b']);
 });
 
 test('probe selection filters lesson problems and prefers difficulty two in authored order', () => {
@@ -219,6 +232,6 @@ test('concept exercises are restricted to diagnostic, check and core roles', () 
   content.exercisesByConcept.set('a', candidates);
   content.exercisesById = new Map(candidates.map((exercise) => [exercise.id, exercise]));
   expect(nextPlacementExercise(createPlacementState('placement-test'), content)?.id).toBe(
-    'role-check',
+    'role-diagnostic',
   );
 });

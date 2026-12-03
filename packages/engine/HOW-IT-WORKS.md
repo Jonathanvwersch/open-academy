@@ -208,8 +208,8 @@ A new learner can take a placement test for a course. It has at most 16 question
 
 ### The test
 
-- The engine asks about the topic in the middle of the topics that are not yet decided. **[Ours]**
-- A correct answer marks the topic as known, and also all its hard prerequisites. **[MA]**
+- The engine starts near the middle of the undecided topics. It prefers authored diagnostic questions and follows a correct answer with a separate hard-prerequisite probe when available. **[Ours]**
+- A correct answer marks its topic as known. After a correct answer on a dependent and an independent correct answer on its prerequisite, the engine can infer the hard prerequisites of the second topic. Other branches remain undecided. **[Ours]**
 - A wrong answer marks the topic as unknown, and also all the topics that build on it. **[MA]**
 
 ### Placement credit
@@ -217,7 +217,7 @@ A new learner can take a placement test for a course. It has at most 16 question
 Each known topic gets placement credit, stored as a grant. A grant has an origin and a state.
 
 - A grant is _direct_ when the learner answered a question on that topic. **[Ours]**
-- A grant is _inferred_ when only an answer on a later topic gave the credit. **[Ours]**
+- A grant is _inferred_ when correct answers on a dependent and its prerequisite gave the credit. **[Ours]**
 - A grant is _confirmed_ when the direct answers were correct, on time and without conflict. **[Ours]**
 - A grant is _conditional_ when a correct answer was too slow. **[MA]**
 - A grant is also _conditional_ when a hard prerequisite of the topic got a wrong answer. **[MA]**

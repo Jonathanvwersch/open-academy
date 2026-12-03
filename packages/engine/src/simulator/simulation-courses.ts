@@ -50,9 +50,15 @@ export async function startCourse(
   const topics = [...new Set(course?.units.flatMap((unit) => unit.concepts) ?? [])].filter(
     (conceptId) => content.conceptsById.get(conceptId)?.status !== 'stub',
   );
-  const knownTopics = new Set(topics.slice(0, Math.ceil(topics.length / 3)));
+  // Overplacement can include an early foundation the learner only guessed.
+  // A contiguous known prefix makes every inferred foundation genuinely known.
+  const knownTopics = new Set(
+    topics.slice(0, Math.ceil(topics.length / 3)).filter((_, i) => !overplaced || i % 3 !== 0),
+  );
   const guessedTopics = new Set(
-    overplaced ? topics.slice(knownTopics.size, Math.ceil((topics.length * 2) / 3)) : [],
+    overplaced
+      ? topics.slice(0, Math.ceil((topics.length * 2) / 3)).filter((id) => !knownTopics.has(id))
+      : [],
   );
   for (const conceptId of knownTopics) runtime.placement.trulyKnown.add(conceptId);
   for (let step = 0; step < 64; step += 1) {

@@ -76,27 +76,25 @@ export function placementProbeExercise(
   content: ContentIndex,
 ): IndexedExercise | undefined {
   const lesson = content.lessonsByConcept.get(conceptId);
-  const candidates = lesson?.knowledge_points?.length
-    ? lesson.knowledge_points.flatMap((point) =>
-        point.problems.flatMap((exerciseId) => {
-          const exercise = content.exercisesById.get(exerciseId);
-          return exercise ? [exercise] : [];
-        }),
-      )
-    : (content.exercisesByConcept.get(conceptId) ?? []).filter((exercise) =>
-        allowedRoles.has(exercise.role),
-      );
-  const eligible = candidates.filter(
-    (exercise) =>
-      exercise.role !== 'recall' &&
-      !exercise.lesson_only &&
-      !isTemplate(exercise) &&
-      allowedExerciseTypes.has(exercise.type),
+  const pool = content.exercisesByConcept.get(conceptId) ?? [];
+  const stepProblems = lesson?.knowledge_points?.flatMap((point) =>
+    point.problems.flatMap((id) => content.exercisesById.get(id) ?? []),
   );
-
-  for (const difficulty of preferredDifficulties) {
-    const exercise = eligible.find((candidate) => candidate.difficulty === difficulty);
-    if (exercise) return exercise;
+  const fallback = stepProblems?.length
+    ? stepProblems
+    : pool.filter((item) => allowedRoles.has(item.role));
+  for (const candidates of [pool.filter((item) => item.role === 'diagnostic'), fallback]) {
+    const eligible = candidates.filter(
+      (item) =>
+        item.role !== 'recall' &&
+        !item.lesson_only &&
+        !isTemplate(item) &&
+        allowedExerciseTypes.has(item.type),
+    );
+    for (const difficulty of preferredDifficulties) {
+      const exercise = eligible.find((item) => item.difficulty === difficulty);
+      if (exercise) return exercise;
+    }
   }
   return undefined;
 }
@@ -116,6 +114,19 @@ export function nextPlacementExercise(
       const exercise = placementProbeExercise(conceptId, content);
       return exercise ? [{ conceptId, exercise }] : [];
     });
+  const last = state.answers.at(-1);
+  if (last?.correct) {
+    // Test a separate prerequisite before inferring credit further down its branch.
+    const ancestorIds = transitiveHardPrerequisites(
+      last.conceptId,
+      content,
+      new Set(probeable.map((item) => item.conceptId).concat(state.known)),
+    );
+    for (const id of ancestorIds) {
+      const followUp = probeable.find((item) => item.conceptId === id);
+      if (followUp) return followUp.exercise;
+    }
+  }
   return probeable[Math.floor(probeable.length / 2)]?.exercise;
 }
 
@@ -134,11 +145,17 @@ export function recordPlacementAnswer(
   if (answer.correct) {
     known.add(answer.conceptId);
     unknown.delete(answer.conceptId);
-    for (const prerequisiteId of transitiveHardPrerequisites(
-      answer.conceptId,
-      content,
-      conceptIdSet,
-    )) {
+    const corroborated = state.answers.some(
+      (earlier) =>
+        earlier.correct &&
+        earlier.exerciseId !== answer.exerciseId &&
+        transitiveHardPrerequisites(earlier.conceptId, content, conceptIdSet).includes(
+          answer.conceptId,
+        ),
+    );
+    for (const prerequisiteId of corroborated
+      ? transitiveHardPrerequisites(answer.conceptId, content, conceptIdSet)
+      : []) {
       if (!known.has(prerequisiteId) && !unknown.has(prerequisiteId)) {
         known.add(prerequisiteId);
       }
