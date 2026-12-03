@@ -200,7 +200,7 @@ export async function readProgress(
       store.listMasteryEvents(userId, { limit: 100 }),
       store.listRemediationFlags(userId, { status: 'open' }),
       store.listProjectSubmissions(userId, { limit: 50 }),
-      store.listXpEvents(userId, {}),
+      store.listProgressXpDays?.(userId) ?? store.listXpEvents(userId, {}),
       store.listLessonRuns(userId),
       input.studyCourseIds(),
     ]);

@@ -5,8 +5,7 @@ import {
   courseStartStatus,
   placementRunIdsByCourse,
 } from '../graph/course-start.js';
-import { topicIsComplete } from '../graph/course-status.js';
-import { activeCourseFor, masteryKey } from '../graph/prerequisites.js';
+import { activeCourseFor } from '../graph/prerequisites.js';
 import { activePlacementRuns } from '../placement/diagnostic-commands.js';
 import { effectiveFocusSubjectId } from '../planner/course-context.js';
 import type { CourseStore } from '../store/course-store.js';
@@ -19,6 +18,7 @@ import {
 } from './course-payload.js';
 import { buildCoursePayload } from './course-payload-build.js';
 import { CourseReader, type CourseReadInput } from './course-reader.js';
+import { completedTopicIds, countCourseTopics } from './course-topic-counts.js';
 import { subjectForCourse } from './index.js';
 
 export async function getCourseCatalog(
@@ -48,22 +48,7 @@ export async function getCourseCatalog(
       recordStudy(row.conceptId, Date.parse(row.lastAssessedAt));
   }
   const activePlacementByCourse = placementRunIdsByCourse(placementRuns);
-  const masteryStates = new Map(
-    mastery.map((row) => [masteryKey(row.conceptId, row.dimension), row.state]),
-  );
-  const runStatuses = new Map(runs.map((run) => [run.conceptId, run.status]));
-  const complete = new Set(
-    index.concepts
-      .filter((concept) =>
-        topicIsComplete(
-          runStatuses.get(concept.id),
-          concept.dimensions.map(
-            (dimension) => masteryStates.get(masteryKey(concept.id, dimension)) ?? 'not_assessed',
-          ),
-        ),
-      )
-      .map((concept) => concept.id),
-  );
+  const complete = completedTopicIds(index, mastery, runs);
   const enrollmentByCourse = new Map(enrollments.map((row) => [row.courseId, row]));
   const courseOrder = orderCourseIdsBySubject(index);
   const subjects = new Map<string, CourseCatalogPayload['subjects'][number]['courses']>();
@@ -71,9 +56,7 @@ export async function getCourseCatalog(
     const course = index.coursesById.get(courseId);
     if (!course) continue;
     const courseConceptIds = course.units.flatMap((unit) => unit.concepts);
-    const topics = courseConceptIds.filter((id) => index.conceptsById.get(id)?.status !== 'stub');
-    const topicsTotal = topics.length;
-    const topicsDone = topics.filter((id) => complete.has(id)).length;
+    const { topicsTotal, topicsDone } = countCourseTopics(index, courseConceptIds, complete);
     const status =
       topicsTotal > 0 && topicsDone === topicsTotal
         ? 'completed'

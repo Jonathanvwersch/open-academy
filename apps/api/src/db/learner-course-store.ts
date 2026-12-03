@@ -18,6 +18,7 @@ import {
 export type DrizzleCourseStore = Pick<
   CourseStore,
   | 'listXpSummary'
+  | 'listProgressXpDays'
   | 'listActivityAttemptKeys'
   | 'listProjectProgress'
   | 'setProjectProgress'
@@ -34,6 +35,20 @@ export type DrizzleCourseStore = Pick<
 
 export function drizzleCourseStore(db: DrizzleConnection): DrizzleCourseStore {
   return {
+    async listProgressXpDays(learnerId) {
+      return db
+        .select({
+          localDate: xpEvents.localDate,
+          amount:
+            sql`coalesce(sum(${xpEvents.amount}) filter (where ${xpEvents.reason} is distinct from 'rushed_answers'),0)`.mapWith(
+              Number,
+            ),
+          hasPositiveXp: sql<boolean>`bool_or(${xpEvents.amount} > 0)`,
+        })
+        .from(xpEvents)
+        .where(eq(xpEvents.userId, learnerId))
+        .groupBy(xpEvents.localDate);
+    },
     async listXpSummary(learnerId, detailDate) {
       const detailSource = sql<
         string | null

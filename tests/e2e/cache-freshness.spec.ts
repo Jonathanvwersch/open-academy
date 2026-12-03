@@ -125,3 +125,23 @@ test('a page restored from browser history revalidates its cached data', async (
 
   await expect(page.getByText('Due now · 1', { exact: true })).toBeVisible();
 });
+
+test('a paper note survives immediate navigation away from the reader', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/papers/fixture-paper-one');
+  const note = page.getByRole('textbox', { name: 'claim note' });
+  await note.fill('Saved while leaving the reader');
+  const saved = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/api/papers/fixture-paper-one/progress') &&
+      response.request().method() === 'PUT' &&
+      response.request().postDataJSON()?.notes?.claim === 'Saved while leaving the reader',
+  );
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Progress', exact: true })
+    .click();
+  expect((await saved).ok()).toBe(true);
+  await page.goto('/papers/fixture-paper-one');
+  await expect(note).toHaveValue('Saved while leaving the reader');
+});
