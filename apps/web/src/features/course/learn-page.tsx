@@ -218,7 +218,10 @@ export function LearnPage() {
                     <li key={task.id} className="space-y-2 py-4 first:pt-0 last:pb-0">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 space-y-1">
-                          <Badge variant="secondary">{task.label}</Badge>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Badge variant="secondary">{task.label}</Badge>
+                            {task.inProgress ? <Badge variant="outline">In progress</Badge> : null}
+                          </div>
                           <h2 className="font-medium leading-6">{task.title}</h2>
                           {task.reviewTopics && task.reviewTopics.length > 1 ? (
                             <p className="text-sm text-muted-foreground">
