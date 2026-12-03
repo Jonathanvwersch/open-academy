@@ -1,5 +1,5 @@
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
-import { getRouteApi, Link } from '@tanstack/react-router';
+import { getRouteApi, Link, useRouter } from '@tanstack/react-router';
 import { ArrowLeft, Minus, Plus } from 'lucide-react';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { Document, Page, pdfjs } from 'react-pdf';
@@ -22,10 +22,12 @@ function LazyPage({
   pageNumber,
   width,
   aspectRatio,
+  recordAspect,
 }: {
   pageNumber: number;
   width: number;
   aspectRatio: number;
+  recordAspect: (page: number, ratio: number) => void;
 }) {
   const [visible, setVisible] = useState(false);
   const host = useRef<HTMLDivElement>(null);
@@ -34,9 +36,7 @@ function LazyPage({
     if (!node) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true);
-        }
+        setVisible(entries[0]?.isIntersecting ?? false);
       },
       { rootMargin: '500px 0px' },
     );
@@ -53,6 +53,10 @@ function LazyPage({
         <Page
           pageNumber={pageNumber}
           width={width}
+          onLoadSuccess={(page) => {
+            const viewport = page.getViewport({ scale: 1 });
+            recordAspect(pageNumber, viewport.height / viewport.width);
+          }}
           renderTextLayer
           renderAnnotationLayer
           loading={null}
@@ -63,14 +67,35 @@ function LazyPage({
   );
 }
 
+const writesByPaper = new Map<string, Promise<void>>();
+
 export function PaperReaderPage() {
   const { paperId } = Route.useParams();
+  const router = useRouter();
+  const navigatingAway = useRef(false);
+  useEffect(() => {
+    const before = router.subscribe('onBeforeNavigate', (event) => {
+      navigatingAway.current = event.pathChanged;
+    });
+    const resolved = router.subscribe('onResolved', () => {
+      navigatingAway.current = false;
+    });
+    return () => {
+      before();
+      resolved();
+    };
+  }, [router]);
   const { from, activity, courseId } = Route.useSearch();
   const { data } = useSuspenseQuery(paperQueryOptions(paperId));
   const queryClient = useQueryClient();
   const tutor = useTutorSidebar();
   const [pageCount, setPageCount] = useState(0);
   const [pageAspectRatios, setPageAspectRatios] = useState<Record<number, number>>({});
+  const recordAspect = useCallback((page: number, ratio: number) => {
+    setPageAspectRatios((previous) =>
+      previous[page] === ratio ? previous : { ...previous, [page]: ratio },
+    );
+  }, []);
   const [pageWidth, setPageWidth] = useState(0);
   const [pageHeight, setPageHeight] = useState(0);
   const [pageNumber, setPageNumber] = useState(data.progress?.lastPage ?? 1);
@@ -99,7 +124,7 @@ export function PaperReaderPage() {
   const viewer = useRef<HTMLDivElement>(null);
   const askTutorButton = useRef<HTMLButtonElement>(null);
   const progressCreated = useRef(Boolean(data.progress));
-  const pageWrite = useRef(Promise.resolve());
+  const pendingSave = useRef<(() => void) | undefined>(undefined);
   const savedPage = useRef(data.progress?.lastPage);
   const initialPage = useRef(data.progress?.lastPage ?? 1);
   const initialScrollDone = useRef(false);
@@ -141,8 +166,8 @@ export function PaperReaderPage() {
   }, [selected]);
 
   useEffect(() => {
-    const timeout = window.setTimeout(() => {
-      pageWrite.current = pageWrite.current
+    const save = () => {
+      const write = (writesByPaper.get(paperId) ?? Promise.resolve())
         .then(async () => {
           if (boundedPage === savedPage.current) return;
           const response = await apiFetch(`/api/papers/${encodeURIComponent(paperId)}/progress`, {
@@ -161,9 +186,29 @@ export function PaperReaderPage() {
         .catch(() => {
           /* A later page change retries this optional position update. */
         });
+      writesByPaper.set(paperId, write);
+      void write.then(() => {
+        if (writesByPaper.get(paperId) === write) writesByPaper.delete(paperId);
+      });
+    };
+    pendingSave.current =
+      boundedPage !== (savedPage.current ?? initialPage.current) || writesByPaper.has(paperId)
+        ? save
+        : undefined;
+    const timeout = window.setTimeout(() => {
+      pendingSave.current = undefined;
+      save();
     }, 1000);
     return () => window.clearTimeout(timeout);
   }, [boundedPage, paperId, queryClient]);
+
+  useEffect(
+    () => () => {
+      pendingSave.current?.();
+      pendingSave.current = undefined;
+    },
+    [],
+  );
 
   useEffect(() => {
     tutor.setContext({
@@ -185,10 +230,16 @@ export function PaperReaderPage() {
     const element = viewer.current;
     if (!element) return;
     const top = element.getBoundingClientRect().top;
-    const currentPage = Array.from(element.querySelectorAll<HTMLElement>('[data-page]')).find(
-      (page) => page.getBoundingClientRect().bottom > top + 32,
-    );
-    const nextPage = Number(currentPage?.dataset.page);
+    const pages = element.querySelector('.react-pdf__Document')?.children;
+    if (!pages?.length || navigatingAway.current) return;
+    let low = 0;
+    let high = pages.length - 1;
+    while (low < high) {
+      const middle = Math.floor((low + high) / 2);
+      if (pages[middle].getBoundingClientRect().bottom > top + 32) high = middle;
+      else low = middle + 1;
+    }
+    const nextPage = Number(pages[low].getAttribute('data-page'));
     if (nextPage > 0) setPageNumber(nextPage);
   }, []);
 
@@ -367,14 +418,9 @@ export function PaperReaderPage() {
               file={file}
               suspense={false}
               onLoadSuccess={async (document) => {
-                const aspects = await Promise.all(
-                  Array.from({ length: document.numPages }, async (_, index) => {
-                    const page = await document.getPage(index + 1);
-                    const viewport = page.getViewport({ scale: 1 });
-                    return [index + 1, viewport.height / viewport.width] as const;
-                  }),
-                );
-                setPageAspectRatios(Object.fromEntries(aspects));
+                const first = await document.getPage(1);
+                const viewport = first.getViewport({ scale: 1 });
+                recordAspect(1, viewport.height / viewport.width);
                 setPageCount(document.numPages);
               }}
               onLoadError={() => setPdfError(true)}
@@ -385,7 +431,8 @@ export function PaperReaderPage() {
                   <LazyPage
                     pageNumber={page}
                     width={(pageWidth * zoom) / 100}
-                    aspectRatio={pageAspectRatios[page] ?? Math.SQRT2}
+                    recordAspect={recordAspect}
+                    aspectRatio={pageAspectRatios[page] ?? pageAspectRatios[1] ?? Math.SQRT2}
                   />
                 </div>
               ))}

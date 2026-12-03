@@ -462,3 +462,20 @@ test('a measured paper loading layout preserves viewport clipping', async ({ pag
   }
   await expect(page.locator('.react-pdf__Page__canvas').first()).toBeVisible();
 });
+
+test('leaving the reader immediately saves the last page', async ({ page }) => {
+  await page.goto('/papers/fixture-paper-one');
+  await expect(page.locator('[data-page="1"] .react-pdf__Page__textContent')).toContainText(
+    'Fixture page one',
+  );
+  await expect(page.getByLabel('Go to page').locator('..')).toContainText('of 3');
+  await page.locator('[data-page="2"]').scrollIntoViewIfNeeded();
+  await expect(page.getByLabel('Go to page')).toHaveValue('2');
+  await page.getByRole('link', { name: 'Back to Courses', exact: true }).click();
+  await expect
+    .poll(async () => {
+      const response = await page.request.get('/api/papers/fixture-paper-one');
+      return (await response.json()).progress?.lastPage;
+    })
+    .toBe(2);
+});
