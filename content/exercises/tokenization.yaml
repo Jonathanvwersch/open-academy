@@ -308,7 +308,7 @@ exercises:
   - id: tok-bpe-first-merge
     dimension: conceptual
     type: mc
-    role: review
+    role: practice
     difficulty: 1
     est_minutes: 2
     prompt: 'A BPE tokenizer is trained on the text "sea see seen", splitting at the spaces first. Which pair does its first merge join?'
@@ -390,7 +390,7 @@ exercises:
   - id: tok-bpe-letters
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: In the training text "the cat sat on the mat", the letter t appears $5$ times, more than any other letter. Yet BPE's first merge joins a + t. Why?
@@ -526,7 +526,7 @@ exercises:
   - id: tok-enc-apply
     dimension: conceptual
     type: mc
-    role: review
+    role: practice
     difficulty: 1
     est_minutes: 2
     prompt: 'A BPE tokenizer learned two merges, in this order: s + e, then se + e. How does it split the new word "seed"?'
@@ -577,7 +577,7 @@ exercises:
   - id: tok-enc-bigger-vocab
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A team continues BPE training on the same text, adding merges until the vocabulary grows from $32{,}000$ to $128{,}000$ tokens. What changes for the model when it trains on that text?

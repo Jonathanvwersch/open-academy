@@ -458,7 +458,7 @@ exercises:
   - id: eigp-singular-sign
     dimension: conceptual
     type: mc
-    role: review
+    role: practice
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
@@ -524,7 +524,7 @@ exercises:
   - id: eigp-svd-no-eigen
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A $2\times2$ matrix has no real eigenvalues. What can you say about its SVD?
@@ -638,7 +638,7 @@ exercises:
   - id: eigp-count-rank
     dimension: math
     type: numeric
-    role: review
+    role: practice
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
@@ -687,7 +687,7 @@ exercises:
   - id: eigp-drop-error
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A matrix has singular values $9$, $4$ and $0.5$. You keep the two biggest pieces of its SVD. For a length-$1$ input, what is the most the copy's output can be off by?

@@ -319,9 +319,9 @@ knowledge_points:
     problems:
       - eig-svd-three-moves-basics
       - eigp-svd-self-explain
+      - eigp-singular-sign
       - eigp-longest-output-template
       - eigp-second-direction
-      - eigp-svd-no-eigen
       - eigp-robot-arm
   - id: eig-low-rank
     key_prereqs: [rank-span, orthogonality-projections]
@@ -403,8 +403,8 @@ knowledge_points:
     problems:
       - eig-low-rank-basics
       - eigp-low-rank-self-explain
+      - eigp-count-rank
       - eigp-storage-template
-      - eigp-drop-error
       - eigp-which-to-keep
       - eigp-piece-entry
       - eigp-image-compress

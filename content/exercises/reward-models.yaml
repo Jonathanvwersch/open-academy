@@ -78,7 +78,7 @@ exercises:
   - id: rmp-why-compare
     dimension: conceptual
     type: mc
-    role: review
+    role: practice
     difficulty: 1
     est_minutes: 1
     prompt: "Two raters read the same two responses. One gives them 9 and 6 out of 10, and the other gives them 5 and 2. Why do reward-model datasets ask people which of two responses is better, rather than for scores like these?"
@@ -204,7 +204,7 @@ exercises:
   - id: rmp-robot-pour
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 3
     est_minutes: 2
     prompt: "An assistant writes 5 email drafts for one prompt. A reviewer ranks the drafts from best to worst. A second reviewer ranks 4 drafts for another prompt. How many distinct chosen–rejected training pairs can be extracted from the two complete rankings in total?"
@@ -469,7 +469,7 @@ exercises:
   - id: rmp-loss-equal
     dimension: math
     type: numeric
-    role: review
+    role: practice
     difficulty: 1
     est_minutes: 1
     prompt: "A reward model gives a chosen response and a rejected response the same reward, $r_w=r_l=1$. What is the Bradley–Terry preference loss for this pair? Give two decimal places."
@@ -531,7 +531,7 @@ exercises:
   - id: rmp-right-order
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt:

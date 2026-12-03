@@ -287,7 +287,7 @@ exercises:
   - id: tbp-sublayers-order
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: Ignoring normalization, which pair of equations describes a transformer block?
@@ -667,7 +667,7 @@ exercises:
   - id: tbp-stack-shape
     dimension: conceptual
     type: mc
-    role: review
+    role: practice
     difficulty: 1
     est_minutes: 1
     prompt: A sequence of $T=7$ tokens, each of width $d=12$, passes through five transformer blocks of that width. What is the output shape before the output layer?
