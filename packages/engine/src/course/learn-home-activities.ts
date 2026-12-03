@@ -9,6 +9,7 @@ import {
   learnActivitiesWithUnmetPrerequisites,
   masteryKey,
 } from '../graph/prerequisites.js';
+import { groupBy } from '../group-by.js';
 import { isLessonRetryReady } from '../lessons/lesson-retry.js';
 import { deriveLessonState } from '../lessons/lesson-runner.js';
 import type { MasteryRecord } from '../memory/types.js';
@@ -26,7 +27,7 @@ import type { PlannedActivity, SchedulerState } from '../planner/types.js';
 import { estimateTaskXp, localDateKey } from '../progress/xp.js';
 import { quizOffer } from '../quizzes/quiz-offer.js';
 import type { CourseProjectProgress, CourseStore } from '../store/course-store.js';
-import type { LessonProblem, LessonRun } from '../store/lesson-store.js';
+import type { LessonRun } from '../store/lesson-store.js';
 import type { Activity, Session } from '../store/session-store.js';
 import type { CourseReader } from './course-reader.js';
 import { replanSessionActivities } from './progress-commands.js';
@@ -49,7 +50,6 @@ export async function getLearnHomeActivities({
   prefs,
   studyCourseIds,
   runsByConcept,
-  problemsByRun,
   completedConcept,
 }: {
   store: CourseStore;
@@ -68,7 +68,6 @@ export async function getLearnHomeActivities({
   prefs: SessionPreferences;
   studyCourseIds: string[];
   runsByConcept: Map<string, LessonRun>;
-  problemsByRun: Map<string, LessonProblem[]>;
   completedConcept: (conceptId: string | null | undefined) => boolean;
 }) {
   let activeSession = active ? await reader.session(active.id, active) : undefined;
@@ -140,61 +139,7 @@ export async function getLearnHomeActivities({
         now,
       );
 
-  const tasks = activities.map((activity, taskIndex) => {
-    const conceptId = activity.conceptId;
-    const concept = conceptId ? index.conceptsById.get(conceptId) : undefined;
-    const attemptedExerciseIds =
-      'id' in activity ? attemptedExerciseIdsByActivity.get(activity.id) : undefined;
-    const reviewTopics =
-      activity.kind === 'review'
-        ? reviewTopicsForActivity(activity, index, attemptedExerciseIds)
-        : [];
-    const lesson = conceptId ? index.lessonsByConcept.get(conceptId) : undefined;
-    const run = conceptId ? runsByConcept.get(conceptId) : undefined;
-    const lessonState =
-      activity.kind === 'learn' && lesson?.knowledge_points?.length
-        ? run
-          ? deriveLessonState(
-              lesson,
-              problemsByRun.get(run.id) ?? [],
-              index.exercisesById,
-              run.quizPassedAt,
-              run.attempt,
-            )
-          : {
-              points: lesson.knowledge_points.map(() => ({ status: 'active' })),
-            }
-        : undefined;
-    const prerequisites = (concept?.prereqs ?? []).map((prerequisite) => ({
-      id: prerequisite.id,
-      title: index.conceptsById.get(prerequisite.id)?.title ?? prerequisite.id,
-      done: completedConcept(prerequisite.id),
-    }));
-    const projectId = 'projectId' in activity ? activity.projectId : undefined;
-    const project = projectId ? index.projectsById.get(projectId) : undefined;
-    const reasonSummary = (activity.reason as { summary?: string }).summary;
-    return {
-      id: 'id' in activity ? activity.id : `planned-${taskIndex}`,
-      activityKind: activity.kind,
-      label: activityLabel(activity.kind),
-      ...(conceptId ? { conceptId } : {}),
-      ...(activity.kind === 'review' && reasonSummary?.includes(' before retrying ')
-        ? { reason: reasonSummary }
-        : {}),
-      title:
-        reviewTopics.length > 1
-          ? 'Mixed review'
-          : (reviewTopics[0]?.title ??
-            concept?.title ??
-            project?.title ??
-            titleForKind(activity.kind)),
-      ...(reviewTopics.length ? { reviewTopics } : {}),
-      xp: estimateTaskXp(activity, lessonState),
-      prerequisites,
-    };
-  });
-
-  const recommendedConceptId = tasks.find((task) => task.activityKind === 'learn')?.conceptId;
+  const recommendedConceptId = activities.find((activity) => activity.kind === 'learn')?.conceptId;
   const outlineConceptIds = Array.from(
     new Set([
       ...studyCourseIds.flatMap((courseId) => {
@@ -232,34 +177,88 @@ export async function getLearnHomeActivities({
         ) {
           return [];
         }
-        const lessonState = lesson.knowledge_points?.length
-          ? run
-            ? deriveLessonState(
-                lesson,
-                problemsByRun.get(run.id) ?? [],
-                index.exercisesById,
-                run.quizPassedAt,
-                run.attempt,
-              )
-            : { points: lesson.knowledge_points.map(() => ({ status: 'active' })) }
-          : undefined;
-        return [
-          {
-            conceptId,
-            title: concept.title,
-            xp: estimateTaskXp({ kind: 'learn', plannedMinutes: concept.est_minutes }, lessonState),
-            recommended: conceptId === recommendedConceptId,
-          },
-        ];
+        return [concept];
       });
-  const choices = eligibleChoices.slice(0, 5);
-  const recommendedChoice = eligibleChoices.find((choice) => choice.recommended);
-  if (
-    recommendedChoice &&
-    !choices.some((choice) => choice.conceptId === recommendedChoice.conceptId)
-  ) {
-    choices.push(recommendedChoice);
-  }
+  const selectedChoices = eligibleChoices.slice(0, 5);
+  const recommendedChoice = eligibleChoices.find((concept) => concept.id === recommendedConceptId);
+  if (recommendedChoice && !selectedChoices.includes(recommendedChoice))
+    selectedChoices.push(recommendedChoice);
+  const visibleConceptIds = new Set([
+    ...activities.flatMap((activity) =>
+      activity.kind === 'learn' && activity.conceptId ? [activity.conceptId] : [],
+    ),
+    ...selectedChoices.map((concept) => concept.id),
+  ]);
+  const runIds = [...visibleConceptIds].flatMap((id) => {
+    const run = runsByConcept.get(id);
+    return run && index.lessonsByConcept.get(id)?.knowledge_points?.length ? [run.id] : [];
+  });
+  const problemsByRun = groupBy(
+    runIds.length ? await store.listCourseLessonProblems(userId, runIds) : [],
+    (problem) => problem.runId,
+  );
+  const lessonStateFor = (id: string) => {
+    const lesson = index.lessonsByConcept.get(id);
+    if (!lesson?.knowledge_points?.length) return;
+    const run = runsByConcept.get(id);
+    return run
+      ? deriveLessonState(
+          lesson,
+          problemsByRun.get(run.id) ?? [],
+          index.exercisesById,
+          run.quizPassedAt,
+          run.attempt,
+        )
+      : { points: lesson.knowledge_points.map(() => ({ status: 'active' })) };
+  };
+  const choices = selectedChoices.map((concept) => ({
+    conceptId: concept.id,
+    title: concept.title,
+    recommended: concept.id === recommendedConceptId,
+    xp: estimateTaskXp(
+      { kind: 'learn', plannedMinutes: concept.est_minutes },
+      lessonStateFor(concept.id),
+    ),
+  }));
+  const tasks = activities.map((activity, taskIndex) => {
+    const conceptId = activity.conceptId;
+    const concept = conceptId ? index.conceptsById.get(conceptId) : undefined;
+    const attemptedExerciseIds =
+      'id' in activity ? attemptedExerciseIdsByActivity.get(activity.id) : undefined;
+    const reviewTopics =
+      activity.kind === 'review'
+        ? reviewTopicsForActivity(activity, index, attemptedExerciseIds)
+        : [];
+    const lessonState =
+      activity.kind === 'learn' && conceptId ? lessonStateFor(conceptId) : undefined;
+    const prerequisites = (concept?.prereqs ?? []).map((prerequisite) => ({
+      id: prerequisite.id,
+      title: index.conceptsById.get(prerequisite.id)?.title ?? prerequisite.id,
+      done: completedConcept(prerequisite.id),
+    }));
+    const projectId = 'projectId' in activity ? activity.projectId : undefined;
+    const project = projectId ? index.projectsById.get(projectId) : undefined;
+    const reasonSummary = (activity.reason as { summary?: string }).summary;
+    return {
+      id: 'id' in activity ? activity.id : `planned-${taskIndex}`,
+      activityKind: activity.kind,
+      label: activityLabel(activity.kind),
+      ...(conceptId ? { conceptId } : {}),
+      ...(activity.kind === 'review' && reasonSummary?.includes(' before retrying ')
+        ? { reason: reasonSummary }
+        : {}),
+      title:
+        reviewTopics.length > 1
+          ? 'Mixed review'
+          : (reviewTopics[0]?.title ??
+            concept?.title ??
+            project?.title ??
+            titleForKind(activity.kind)),
+      ...(reviewTopics.length ? { reviewTopics } : {}),
+      xp: estimateTaskXp(activity, lessonState),
+      prerequisites,
+    };
+  });
 
   const todayDone = completedRows.filter(
     (activity) =>
