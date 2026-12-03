@@ -288,7 +288,7 @@ exercises:
   - id: lsv-paging-waste
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: With 16-token KV-cache blocks allocated as needed, what is the most token slots one nonempty sequence can leave unused?
@@ -495,7 +495,7 @@ exercises:
   - id: lsv-parallel-replicas
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A chat service on one H100 GPU meets its inter-token latency target but cannot serve enough users. The model fits easily and more GPUs are available. Which change most directly adds serving capacity?
@@ -728,7 +728,7 @@ exercises:
   - id: lsv-prefill-overnight
     dimension: transfer
     type: mc
-    role: practice
+    role: review
     difficulty: 3
     est_minutes: 2
     prompt: An overnight job summarises 100,000 documents. Nobody watches the replies, the model fits on one GPU, and four identical GPUs are available. Which setup best prioritises total throughput over per-user token latency?

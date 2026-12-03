@@ -564,3 +564,50 @@ exercises:
     answer: 1.125
     tolerance: { abs: 0 }
     solution: "The assignment fractions are $(0.75,0.25)$ and the mean probabilities are $(0.625,0.375)$. Twice their dot product is $1.125$."
+  - id: mixture-of-experts-review-inactive
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt:
+      A token is routed to two of eight experts. A different token in the next request may be sent to a different
+      pair. Which storage estimate covers the expert weights needed to serve arbitrary requests without loading weights
+      between requests?
+    options:
+      - id: a
+        text: All eight experts
+        correct: true
+        feedback: Any expert may be selected by a later token.
+      - id: b
+        text: The two experts used by the first token
+        correct: false
+        feedback: This counts active weights for only that token.
+      - id: c
+        text: The six experts skipped by the first token
+        correct: false
+        feedback: The first pair must also be available for later tokens.
+    solution: Sparse activation reduces computation per token. Any of the stored experts can still receive a token.
+  - id: mixture-of-experts-review-capacity
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt:
+      A router sends almost every token in a batch to expert C. The system has plenty of unused capacity at
+      the other experts. Which change directly addresses this bottleneck during training?
+    options:
+      - id: a
+        text: Encourage a more balanced distribution of assignments
+        correct: true
+        feedback: This reduces the share of tokens queued for C.
+      - id: b
+        text: Always select the most frequently chosen expert
+        correct: false
+        feedback: That reinforces the current overload.
+      - id: c
+        text: Store another copy of every unselected weight on the same device
+        correct: false
+        feedback: Extra storage alone leaves the assignments unchanged.
+    solution: Use a load-balancing objective so batches distribute work more evenly across experts.

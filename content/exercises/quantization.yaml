@@ -422,7 +422,7 @@ exercises:
   - id: qzp-bf16-range
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: Some activations in a model reach values of about 100,000. Which 2-byte format can store them without overflowing?
@@ -636,7 +636,7 @@ exercises:
   - id: qzp-held-out
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A team chooses its activation scales by running a set of news articles through the model. Then it measures the quantised model's loss on those same articles. What is the problem with this test?

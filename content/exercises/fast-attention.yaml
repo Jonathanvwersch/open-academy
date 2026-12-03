@@ -545,7 +545,7 @@ exercises:
   - id: fa-online-mistake
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A kernel splits one query's keys into two blocks of equal size. It applies softmax separately within each block, forms each block's weighted sum of values, and outputs the average of the two results. Why can this give the wrong answer?
@@ -830,7 +830,7 @@ exercises:
   - id: fa-max-forgot-u
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt:

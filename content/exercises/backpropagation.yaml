@@ -298,7 +298,7 @@ exercises:
   - id: "bp-array-bias"
     dimension: "math"
     type: "numeric"
-    role: "practice"
+    role: review
     difficulty: 1
     est_minutes: 3
     prompt: >-
@@ -429,7 +429,7 @@ exercises:
   - id: "bp-check-gap"
     dimension: "math"
     type: "numeric"
-    role: "practice"
+    role: review
     difficulty: 1
     est_minutes: 3
     prompt: A gradient check at weight $w$ measures loss $L(w+0.1)=10.24$ and $L(w-0.1)=7.84$. What

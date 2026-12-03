@@ -82,7 +82,7 @@ exercises:
   - id: "rlvr1-which-checkable"
     dimension: "conceptual"
     type: "mc"
-    role: "practice"
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: "Which prompt suits a checker with a reference answer?"
@@ -304,7 +304,7 @@ exercises:
   - id: "rlvr2-code-read"
     dimension: "implementation"
     type: "code_read"
-    role: "practice"
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: "What does this Python code print?"
@@ -497,7 +497,7 @@ exercises:
   - id: "rlvr3-mean-baseline"
     dimension: "math"
     type: "numeric"
-    role: "practice"
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: "A GRPO group has rewards $1,0,0,1,1,1,0,1$. Find the advantage of a correct answer to 2 decimal places. Use population standard deviation and round only at the end."
@@ -735,7 +735,7 @@ exercises:
   - id: "rlvr4-token-advantage"
     dimension: "math"
     type: "numeric"
-    role: "practice"
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: "A checker scores only the finished answer. A 30-token answer has GRPO advantage -0.5. What advantage does its 10th token get?"
@@ -767,7 +767,7 @@ exercises:
   - id: "rlvr4-no-critic"
     dimension: "conceptual"
     type: "mc"
-    role: "practice"
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: "Compared with PPO in RLHF, what does GRPO with a checker leave out?"

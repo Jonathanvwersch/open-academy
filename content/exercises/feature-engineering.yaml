@@ -238,7 +238,7 @@ exercises:
           The story's number is one, so its prediction still includes the feature weight.
   - id: fe-label-predict
     dimension: implementation
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: |-
@@ -787,3 +787,26 @@ exercises:
           Say to add a feature that changes nonlinearly with word count, such as its square or cube, so the prediction can curve.
         weight: 1
         required: true
+  - id: feature-engineering-review-category-scale
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt:
+      A warehouse encodes the colors red, yellow and green as 1, 2 and 3 in a linear predictor with one color
+      weight. It expects an unrelated adjustment for each color. Which replacement permits that?
+    options:
+      - id: a
+        text: One 0-or-1 column per color
+        correct: true
+        feedback: The model can learn separate adjustments for the categories.
+      - id: b
+        text: One column with the three codes centered
+        correct: false
+        feedback: Centering keeps the spacing and the single color slope.
+      - id: c
+        text: One column with the three codes divided by three
+        correct: false
+        feedback: Rescaling keeps equal gaps between adjacent color predictions.
+    solution: Indicators let each category receive its own contribution without imposing a numeric ordering.

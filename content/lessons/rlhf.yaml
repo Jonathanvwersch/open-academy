@@ -86,7 +86,6 @@ knowledge_points:
     problems:
       - rlhf-rl-terms-basics
       - rlhf1-worked-self-explain
-      - rlhf1-state
       - rlhf1-token-rewards
       - rlhf1-logprob-template
       - rlhf1-which-trained
@@ -144,7 +143,6 @@ knowledge_points:
     problems:
       - rlhf-kl-reward-basics
       - rlhf2-worked-self-explain
-      - rlhf2-same-probability
       - rlhf2-penalty-template
       - rlhf2-large-beta
       - rlhf2-why-penalty
@@ -215,7 +213,6 @@ knowledge_points:
       - rlhf3-negative-sample
       - rlhf3-kl-template
       - rlhf3-zero-penalty
-      - rlhf3-compare-policies
       - rlhf3-robot-grasp
   - id: rlhf-pipeline
     key_prereqs: [ppo, reward-models, sft]
@@ -283,7 +280,6 @@ knowledge_points:
       - rlhf4-worked-self-explain
       - rlhf4-stage-people
       - rlhf4-token-template
-      - rlhf4-clipped-token
       - rlhf4-ref-vs-old
       - rlhf4-reward-model-loss
       - rlhf4-robot-towels

@@ -209,7 +209,7 @@ exercises:
   - id: pe-add-table-limit
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A model learns a table of position vectors from training texts that are at most 4 tokens long, so the table has rows for slots 1 to 4. What happens when it is given a 5-token text?
@@ -360,7 +360,7 @@ exercises:
   - id: pe-rotary-shift
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A rotary rule turns query and key vectors by a fixed angle per slot. Keep their unrotated vectors fixed. Which shift keeps the dot product the same for every choice of per-slot angle and unrotated vectors?

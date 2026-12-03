@@ -90,7 +90,7 @@ exercises:
   - id: sgm-sum-trap
     dimension: math
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt:
@@ -245,7 +245,7 @@ exercises:
   - id: sgm-short-batch
     dimension: math
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 3
     prompt: "You split ten training examples into batches of four and keep the short final batch. The examples in that batch have loss slopes $2$ and $6$. How many updates are in the epoch, and what is the final batch's average slope?"
@@ -405,7 +405,7 @@ exercises:
   - id: sgm-large-batch-trap
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: At the same parameters, which is a reasonable expectation when increasing the size of uniformly sampled batches?
@@ -698,3 +698,28 @@ exercises:
         correct: true
         feedback: "Both runs are scored on the same examples after the same time, so the loss measures comparable progress."
     solution: "Compare loss on the full dataset after equal elapsed time."
+  - id: sgd-minibatch-review-opposing
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt:
+      Two training examples have equal and opposite slopes for a weight at its current value. Plain SGD uses
+      their mean gradient and both examples in one batch. What happens to this weight on that update?
+    options:
+      - id: a
+        text: It stays at its current value
+        correct: true
+        feedback: The signed gradients average to zero.
+      - id: b
+        text: It moves in the direction favored by the last example
+        correct: false
+        feedback: The batch update uses both gradients before changing the weight.
+      - id: c
+        text: It moves by the average magnitude of the slopes
+        correct: false
+        feedback: The gradient average preserves signs.
+    solution:
+      Equal and opposite slopes cancel in the minibatch mean, so subtracting the scaled mean leaves the weight
+      unchanged.

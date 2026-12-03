@@ -204,7 +204,7 @@ exercises:
   - id: cgp-add-local
     dimension: "conceptual"
     type: "mc"
-    role: "practice"
+    role: review
     difficulty: 1
     est_minutes: 2
     prompt: "For $q=x+y$, what is $\\partial q/\\partial y$ with $x$ held fixed?"
@@ -363,7 +363,7 @@ exercises:
   - id: cgp-path-product
     dimension: "conceptual"
     type: "mc"
-    role: "practice"
+    role: review
     difficulty: 1
     est_minutes: 2
     prompt: "A single path has local derivatives 2, 4 and 3. What is its contribution to the output derivative?"

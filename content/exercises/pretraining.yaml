@@ -543,7 +543,7 @@ exercises:
   - id: ptp-smaller-drops
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: "On a scaling law where each tenfold increase in compute multiplies the loss by $0.9$, the loss goes $4$, $3.6$, $3.24$. Why is the second drop, $0.36$, smaller than the first, $0.4$?"
@@ -785,7 +785,7 @@ exercises:
   - id: ptp-base-model
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: 'A base model, straight out of pretraining, is given the text "What is the boiling point of water?". What does its training objective teach it to do with that text?'

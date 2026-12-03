@@ -110,7 +110,6 @@ knowledge_points:
     problems:
       - vf-state-value-basics
       - vfp-start-self-explain
-      - vfp-goal-cell-value
       - vfp-start-value-template
       - vfp-policy-changes-value
       - vfp-discount-first-reward
@@ -201,7 +200,6 @@ knowledge_points:
       - vfp-wall-self-explain
       - vfp-q-one-step-template
       - vfp-v-from-q-template
-      - vfp-q-reveals-better
       - vfp-q-left-forever
       - vfp-arm-three-actions
   - id: vf-bellman-expectation
@@ -281,7 +279,6 @@ knowledge_points:
       - vfp-backup-self-explain
       - vfp-next-cell-value-template
       - vfp-backup-policy-template
-      - vfp-first-backup-meaning
       - vfp-slippery-backup
       - vfp-goal-value-mistake
       - vfp-arm-retry-backup
@@ -361,7 +358,6 @@ knowledge_points:
       - vfp-average-or-max
       - vfp-optimal-backup-template
       - vfp-slow-spread
-      - vfp-wall-q-star
       - vfp-greedy-reward-mistake
       - vfp-drone-land-or-fly
 final: vf-explain-values

@@ -60,7 +60,7 @@ exercises:
   - id: gibp-int4-bytes
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: How many bytes per number does tightly packed INT4 use?
@@ -282,7 +282,7 @@ exercises:
   - id: gibp-where-weights
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: A language model with 8 billion parameters in BF16 is served on one 80 GB H100 SXM GPU. Where are its weights kept between one pass through the model and the next?
@@ -494,7 +494,7 @@ exercises:
   - id: gibp-faster-maths
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A new GPU can do twice as many FLOP/s as an old one and has the same memory bandwidth. For single-request decode, assume a full read of the 16-bit weights already dominates each step and ignore other traffic. What happens to the weights-only speed ceiling?
@@ -539,7 +539,7 @@ exercises:
   - id: gibp-int8-ceiling
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: Llama 3 8B is stored in INT8 on an H100 SXM GPU with memory bandwidth of 3.35 TB/s. For this estimate, use 8 billion weights and assume each decode pass reads every weight once. Ignore scales and other traffic. What is the weight-read ceiling in tokens per second for one conversation, rounded to the nearest whole number?

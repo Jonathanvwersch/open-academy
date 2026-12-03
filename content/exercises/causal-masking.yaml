@@ -142,7 +142,7 @@ exercises:
   - id: cm-hide-diagonal
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A programmer builds a mask that lets position $t$ attend only to positions $j<t$, so each token is also blocked from attending to itself. What goes wrong at position 1?
@@ -398,7 +398,7 @@ exercises:
   - id: cm-zero-last-row
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: A sentence has $T$ tokens. How does the causal mask change the attention weights of the last position, $t=T$?

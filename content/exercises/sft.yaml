@@ -65,7 +65,7 @@ exercises:
   - id: sft-role-boundary
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: "A toy chat template formats a pair as `<user>Continue: the cat sat on the<assistant>mat<end>`. Which text is the desired response, excluding its ending marker?"
@@ -85,7 +85,7 @@ exercises:
   - id: sft-format-versus-training
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: An engineer converts a dataset to a model's expected chat template but never runs training. Which statement describes the result?
@@ -207,7 +207,7 @@ exercises:
   - id: sft-first-response
     dimension: implementation
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 2
     prompt: In the four-token sequence “the cat sat on”, “the cat” is the prompt and “sat on” is the response. With one mask entry under each token in this order, which mask selects only the response prediction losses?

@@ -308,7 +308,7 @@ exercises:
   - id: tok-bpe-first-merge
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 2
     prompt: 'A BPE tokenizer is trained on the text "sea see seen", splitting at the spaces first. Which pair does its first merge join?'
@@ -526,7 +526,7 @@ exercises:
   - id: tok-enc-apply
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 2
     prompt: 'A BPE tokenizer learned two merges, in this order: s + e, then se + e. How does it split the new word "seed"?'

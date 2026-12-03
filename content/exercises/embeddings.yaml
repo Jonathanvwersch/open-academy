@@ -96,7 +96,7 @@ exercises:
   - id: embp-grid-shape
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A word-level tokenizer turns each word of "the cat sat on the mat" into one token, and each token is looked up in an embedding table of width $d=4$. How many numbers are in the grid of embeddings for the sentence?
@@ -266,7 +266,7 @@ exercises:
   - id: embp-onehot-write
     dimension: math
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 2
     prompt: A word vocabulary assigns cat ID 1, on ID 2, sat ID 3 and the ID 4. Which tuple is the one-hot row $u_2$ for "on"?
@@ -542,7 +542,7 @@ exercises:
   - id: embp-unused-row
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt:
@@ -570,7 +570,7 @@ exercises:
   - id: embp-same-vector-context
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A word vocabulary gives "bank" one token ID. Before adding context or position information, what does its token embedding table return for "bank" in "river bank" and "bank account"?

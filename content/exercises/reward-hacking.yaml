@@ -93,7 +93,7 @@ exercises:
   - id: rh1-more-replies
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: A team draws replies independently from the same policy. Each draw has a small but nonzero chance of being badly overrated. When the team draws $100$ replies instead of $4$, how does the chance of seeing at least one badly overrated reply change?
@@ -397,7 +397,7 @@ exercises:
   - id: rh2-which-curves
     dimension: transfer
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: Four RLHF runs are checked at three checkpoints. Each run lists its reward model score and then people's rating of held-out replies at each checkpoint. Which run gives the clearest evidence of reward over-optimisation?
@@ -610,7 +610,7 @@ exercises:
   - id: rh3-sycophancy
     dimension: transfer
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: |
@@ -932,7 +932,7 @@ exercises:
   - id: rh4-huge-beta
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: To be safe from reward hacking, a team sets the KL coefficient $\beta$ in RLHF very large. What is the most likely result?

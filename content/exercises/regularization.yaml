@@ -113,7 +113,7 @@ exercises:
   - id: rgp-total-loss
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt:
@@ -323,7 +323,7 @@ exercises:
   - id: rgp-pure-decay
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A model's weight $w$ starts at $5$, and the data loss has zero slope with respect to $w$
@@ -732,7 +732,7 @@ exercises:
   - id: rgp-which-penalty
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: A model has $50$ inputs, and you expect only a few of them to matter. Which penalty suits it best, and why?

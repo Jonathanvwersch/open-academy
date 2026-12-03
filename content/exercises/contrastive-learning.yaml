@@ -68,7 +68,7 @@ exercises:
   - id: clp-self-supervised
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: Which of these tasks trains a model by self-supervised learning?
@@ -234,7 +234,7 @@ exercises:
   - id: cls-scaled-score
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: Two SimCLR projection vectors have cosine similarity $0.6$. The temperature is $\tau=0.2$. What is their scaled score?
@@ -426,7 +426,7 @@ exercises:
   - id: clo-equal-negatives
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 3
     prompt: An anchor view has cosine similarity $0.6$ with its positive and $0$ with each of its two negatives. Its contrastive loss is $-\ln$ of the positive's softmax probability over the three similarities, each divided by the temperature $\tau=0.3$. Use a calculator to find the loss, to 2 decimal places.
@@ -460,7 +460,7 @@ exercises:
   - id: clo-temperature-effect
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: An anchor's cosine similarity with its positive is higher than with every negative. A contrastive loss divides the similarities by a temperature $\tau$, applies softmax, and takes $-\ln$ of the positive's probability. What happens if $\tau$ is lowered from $1$ to $0.1$?
@@ -613,7 +613,7 @@ exercises:
   - id: clc-zero-shot-pick
     dimension: transfer
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: An online shop wants to tag product photos as "shoe", "bag" or "hat". It has a trained CLIP-style model with an image encoder and a text encoder, but no labelled product photos. Which procedure fits?
@@ -689,7 +689,7 @@ exercises:
   - id: clc-diagonal-code
     dimension: implementation
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "In a CLIP-style batch, `probs[i][k]` is the softmax probability that image `i` picks caption `k`, and caption `i` is image `i`'s true caption. `math.log` is the natural log, $\\ln$. Which line adds image `i`'s cross-entropy to `loss`?"

@@ -163,7 +163,7 @@ exercises:
   - id: pr-policy-deterministic
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: >-
@@ -251,7 +251,7 @@ exercises:
   - id: pr-return-tool
     dimension: math
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: >-
@@ -433,7 +433,7 @@ exercises:
   - id: pr-discount-tool
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: "You want every reward in a finite episode to count fully, however late it arrives. Which discount should you choose?"
@@ -487,7 +487,7 @@ exercises:
   - id: pr-discount-mistake
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: >-

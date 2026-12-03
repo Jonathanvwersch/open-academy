@@ -381,7 +381,7 @@ exercises:
   - id: conv-channels-trap
     dimension: "conceptual"
     type: "mc"
-    role: "practice"
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "If image height and width double but channels and filters stay fixed, what happens to convolutional parameter count?"
@@ -558,7 +558,7 @@ exercises:
   - id: conv-field-trap
     dimension: "conceptual"
     type: "mc"
-    role: "practice"
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "Two convolutions in a row each use a 3×3 filter over neighbouring pixels, with stride 1 and no padding. How wide is a second-layer output cell's receptive field in the original input?"

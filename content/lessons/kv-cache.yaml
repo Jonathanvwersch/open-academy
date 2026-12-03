@@ -244,7 +244,6 @@ knowledge_points:
       - kvc-bytes-template
       - kvc-batch-template
       - kvc-unequal-lengths
-      - kvc-memory-mistake
       - kvc-budget-new-model
   - id: kvc-prefix
     key_prereqs: [causal-masking, prefill-decode]
@@ -305,7 +304,6 @@ knowledge_points:
       - kvc-prefix-basics
       - kvc-prefix-self
       - kvc-prefix-template
-      - kvc-middle-mistake
       - kvc-full-hit
       - kvc-prefix-new-setting
 final: kvc-explain-cache

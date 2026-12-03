@@ -384,7 +384,7 @@ exercises:
   - id: pb-expectation-fixed
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
@@ -548,7 +548,7 @@ exercises:
   - id: pb-conditional-fixed
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
@@ -874,3 +874,49 @@ exercises:
     answer: "a/b"
     variables: { "a": { "values": [1, 3, 5] }, "b": { "values": [6, 9, 12] } }
     solution: "Divide the count in both events by the count in the known event: $a/b$."
+  - id: probability-basics-review-condition
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt:
+      A transit survey records whether each rider took the bus and whether they bought a day pass. An analyst
+      wants the chance of a day pass given that the rider took the bus. Which riders belong in the denominator?
+    options:
+      - id: a
+        text: Everyone who took the bus
+        correct: true
+        feedback: The condition restricts attention to bus riders.
+      - id: b
+        text: Everyone who bought a day pass
+        correct: false
+        feedback: That denominator answers the reversed conditional question.
+      - id: c
+        text: Everyone who took the bus and bought a day pass
+        correct: false
+        feedback: That intersection supplies the numerator.
+    solution: Restrict the group to bus riders, then find the share of that group who bought a day pass.
+  - id: probability-basics-review-missing-mass
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt:
+      An hourly outage count can be any nonnegative integer. A monitor assigns probabilities 0.4, 0.4 and 0.1
+      to counts zero, one and two. Which event has the remaining probability?
+    options:
+      - id: a
+        text: All hours with at least three outages
+        correct: true
+        feedback: Those are precisely the outcomes missing from the three disjoint counts.
+      - id: b
+        text: Only hours with exactly three outages
+        correct: false
+        feedback: Four or more outages are also possible.
+      - id: c
+        text: All hours with one or more outages
+        correct: false
+        feedback: The listed one- and two-outage events already use some probability mass.
+    solution: Each hour has exactly one outage count. The unlisted counts start at three.

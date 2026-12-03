@@ -64,7 +64,7 @@ exercises:
   - id: iat-grid-index
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 2
     prompt: Using zero-based image array indices, which (row, column) pair names the top-left pixel?
@@ -223,7 +223,7 @@ exercises:
   - id: iat-reshape-trap
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: An HWC RGB array contains several pixel triples in row order. What goes wrong if you reshape it into three grids, each with height $H$ and width $W$, to make CHW planes?

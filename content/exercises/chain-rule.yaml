@@ -676,3 +676,27 @@ exercises:
         correct: true
         feedback: The route through $u$ contributes zero, and the route through $v$ has two nonzero factors.
     solution: Multiply the rates along each route and add the contributions. The route through $u$ gives zero, so only the route through $v$ affects the total.
+  - id: chain-rule-review-second-route
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt:
+      A calibration knob changes two sensor readings. For a small turn, the first reading changes at rate $a$
+      and the second at rate $b$. A score responds to the first reading with partial slope $u$ and to the second with
+      partial slope $v$. Which expression gives the local score change per unit turn?
+    options:
+      - id: a
+        text: $ua+vb$
+        correct: true
+        feedback: Each path multiplies the two slopes on that path, then the path contributions add.
+      - id: b
+        text: $uv+ab$
+        correct: false
+        feedback: This pairs the two score slopes together and the two sensor rates together.
+      - id: c
+        text: $(u+v)(a+b)$
+        correct: false
+        feedback: Expanding introduces cross terms between a sensor rate and the other sensor’s score slope.
+    solution: The first path contributes $ua$ and the second contributes $vb$. Add them to obtain the total slope.

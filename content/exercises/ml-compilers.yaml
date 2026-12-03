@@ -276,7 +276,7 @@ exercises:
   - id: mlcp-fusion-flops
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: 'A learner says: "Fusing the multiply-by-2, add-1 and square chain into one kernel makes the GPU do less arithmetic, and that''s why it''s faster." What''s wrong with this?'
@@ -533,7 +533,7 @@ exercises:
   - id: mlcp-extract
     dimension: implementation
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "A cost model says an addition costs 1, a multiplication costs 2 and a division costs 4, while numbers and variables cost nothing. In an e-graph, one group holds both $b\\times2$ and $b+b$. The top group holds one node, which divides that group by $3$. What is the cost of the cheapest version extraction can pick?"
@@ -758,7 +758,7 @@ exercises:
   - id: mlcp-shape-change
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A kernel was autotuned on an H100 for prefill on 4,096-token prompts. The server now also runs it during decode, one token at a time. What should you expect?

@@ -79,7 +79,7 @@ exercises:
   - id: sm-softmax-faded
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 2
     prompt:
@@ -271,7 +271,7 @@ exercises:
   - id: sm-ce-confusion
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A softmax classifier scores three classes. The true class is dog. If only the cat score rises while dog and bird scores stay fixed, what happens to the cross-entropy loss?
@@ -386,7 +386,7 @@ exercises:
   - id: sm-grad-faded
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 2
     prompt:

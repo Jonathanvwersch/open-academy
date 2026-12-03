@@ -79,7 +79,6 @@ knowledge_points:
       - cl-pairs-basics
       - clp-pairs-self-explain
       - clp-negatives-template
-      - clp-self-supervised
       - clp-big-batch
       - clp-colour-shortcut
       - clp-autoencoder-target
@@ -142,7 +141,6 @@ knowledge_points:
     problems:
       - cl-similarity-basics
       - cls-sim-self-explain
-      - cls-scaled-score
       - cls-cosine-template
       - cls-longer-vector
       - cls-temperature-gap
@@ -212,9 +210,7 @@ knowledge_points:
       - cl-loss-basics
       - clo-loss-self-explain
       - clo-loss-template
-      - clo-equal-negatives
       - clo-gradient
-      - clo-temperature-effect
       - clo-loss-code
       - clo-self-in-denominator
       - clo-sentence-pairs
@@ -271,11 +267,9 @@ knowledge_points:
       - cl-clip-basics
       - clc-clip-self-explain
       - clc-pairings-template
-      - clc-zero-shot-pick
       - clc-zero-shot-prob
       - clc-symmetric
       - clc-row-loss
-      - clc-diagonal-code
       - clc-ambiguous-label
 final: cl-explain-contrastive
 summary: |

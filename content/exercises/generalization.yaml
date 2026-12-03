@@ -598,3 +598,73 @@ exercises:
         correct: false
         feedback: "A training score measures fit to records the detector has already seen."
     solution: "Once the records helped choose the detector, they served as validation data. Score the chosen detector once on untouched records from the process it will inspect."
+  - id: generalization-review-lighting
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt:
+      A camera classifier scores well on a held-out set collected in daylight. It is going to run inside dim
+      warehouses. Which evaluation most directly tests whether that score carries over?
+    options:
+      - id: a
+        text: Score labeled images from the target warehouses
+        correct: true
+        feedback: These images measure performance under the new lighting.
+      - id: b
+        text: Score another random split of the daylight set
+        correct: false
+        feedback: Another split still measures daylight conditions.
+      - id: c
+        text: Score more training images from the daylight set
+        correct: false
+        feedback: Training examples measure the fit to already seen images.
+    solution: Evaluate under the conditions where the predictions will be used.
+  - id: generalization-review-repeated-records
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt:
+      A plant dataset contains five photographs per leaf taken seconds apart. The intended task is recognizing
+      disease on previously unseen leaves. Which split measures that?
+    options:
+      - id: a
+        text: Assign whole leaves to one side each
+        correct: true
+        feedback: All pictures of a held-out leaf are new to the model.
+      - id: b
+        text: Assign individual photographs at random
+        correct: false
+        feedback: Near-identical pictures of one leaf can land on both sides.
+      - id: c
+        text: Hold out the last picture of every leaf
+        correct: false
+        feedback: Training still contains other pictures of each test leaf.
+    solution: Keep the five photographs of each leaf together when splitting into training and evaluation sets.
+  - id: generalization-review-supplier-shift
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt:
+      A defect detector has high held-out accuracy at factory A. Factory B starts buying the same products from
+      a different supplier. You have a small labeling budget before deployment. Where would labels most directly reduce
+      uncertainty about B?
+    options:
+      - id: a
+        text: A representative sample of B’s incoming products
+        correct: true
+        feedback: The new supplier may change which defects and appearances occur at B.
+      - id: b
+        text: More products from A’s original validation batch
+        correct: false
+        feedback: These labels describe the old supplier mix.
+      - id: c
+        text: Products from A on which the model is most confident
+        correct: false
+        feedback: This leaves out less-confident cases and still samples factory A.
+    solution: Sample from B’s incoming products and compare predictions with their labels.
