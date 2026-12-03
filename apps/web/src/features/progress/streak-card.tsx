@@ -8,7 +8,9 @@ export function StreakCard({ streak }: { streak: StreakPayload }) {
     ? "Today's streak is complete."
     : streak.current > 0
       ? 'Earn XP today to keep your streak going.'
-      : 'Earn your first XP today to start a streak.';
+      : streak.longest > 0
+        ? 'Earn XP today to start a new streak.'
+        : 'Earn your first XP today to start a streak.';
   return (
     <Card data-testid="streak-card" className="@container/streak">
       <CardContent className="flex flex-col gap-4 @min-[36rem]/streak:flex-row @min-[36rem]/streak:items-center @min-[36rem]/streak:justify-between">

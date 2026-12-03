@@ -4,8 +4,7 @@ import { getJson } from '../../api/query-client.js';
 export const tutorStatusQueryOptions = () =>
   queryOptions({
     queryKey: ['tutor', 'status'] as const,
-    queryFn: ({ signal }) =>
-      getJson<TutorStatus>('/api/tutor/status', 'Tutor availability unavailable', signal),
+    queryFn: () => getJson<TutorStatus>('/api/tutor/status', 'Tutor availability unavailable'),
     staleTime: Infinity,
   });
 
