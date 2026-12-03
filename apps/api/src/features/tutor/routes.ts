@@ -4,24 +4,7 @@ import { z } from 'zod';
 import { tutorMessages, tutorThreads } from '../../db/schema.js';
 import type { ApiEnv, ApiServices } from '../../http/context.js';
 import { registerTutorMessageRoutes } from './message-routes.js';
-
-function threadTitleFromMessages() {
-  const firstUserMessage = sql<
-    string | null
-  >`(array_agg(${tutorMessages.content} order by ${tutorMessages.seq}) filter (where ${tutorMessages.role} = 'user'))[1]`;
-  const normalizedContent = sql<string | null>`nullif(
-    btrim(regexp_replace(${firstUserMessage}, '[[:space:]]+', ' ', 'g')),
-    ''
-  )`;
-  return sql<string>`coalesce(
-    case
-      when char_length(${normalizedContent}) > 80
-        then left(${normalizedContent}, 79) || '…'
-      else ${normalizedContent}
-    end,
-    'New chat'
-  )`;
-}
+import { formatThreadTitle } from './thread-title.js';
 
 export function registerTutorThreadRoutes(
   api: Hono<ApiEnv>,
@@ -32,21 +15,23 @@ export function registerTutorThreadRoutes(
     context.json({ tutorEnabled: deps.tutor(context) !== null }),
   );
   api.get('/tutor/threads', async (c) => {
+    const messageInThread = eq(tutorMessages.threadId, tutorThreads.id);
+    const firstQuestion = db
+      .select({ content: tutorMessages.content })
+      .from(tutorMessages)
+      .where(and(messageInThread, eq(tutorMessages.role, 'user')))
+      .orderBy(tutorMessages.seq)
+      .limit(1);
     const rows = await db
       .select({
         id: tutorThreads.id,
         conceptId: tutorThreads.conceptId,
-        title: threadTitleFromMessages(),
         updatedAt: tutorThreads.updatedAt,
-        messageCount: sql<number>`count(${tutorMessages.id})::int`,
-        lastMessagePreview: sql<
-          string | null
-        >`(array_agg(${tutorMessages.content} order by ${tutorMessages.seq}) filter (where ${tutorMessages.role} = 'user'))[1]`,
+        messageCount: db.$count(tutorMessages, messageInThread),
+        firstUserMessage: sql<string | null>`(${firstQuestion})`,
       })
       .from(tutorThreads)
-      .leftJoin(tutorMessages, eq(tutorMessages.threadId, tutorThreads.id))
       .where(eq(tutorThreads.userId, c.get('userId')))
-      .groupBy(tutorThreads.id)
       .orderBy(desc(tutorThreads.updatedAt), desc(tutorThreads.createdAt));
     const index = await deps.content();
     return c.json(
@@ -56,10 +41,10 @@ export function registerTutorThreadRoutes(
         conceptTitle: thread.conceptId
           ? (index.conceptsById.get(thread.conceptId)?.title ?? thread.conceptId)
           : null,
-        title: thread.title,
+        title: formatThreadTitle(thread.firstUserMessage),
         updatedAt: thread.updatedAt,
         messageCount: thread.messageCount,
-        lastMessagePreview: thread.lastMessagePreview?.slice(0, 140) ?? '',
+        lastMessagePreview: thread.firstUserMessage?.slice(0, 140) ?? '',
       })),
     );
   });
@@ -71,14 +56,11 @@ export function registerTutorThreadRoutes(
         id: tutorThreads.id,
         userId: tutorThreads.userId,
         conceptId: tutorThreads.conceptId,
-        title: threadTitleFromMessages(),
         createdAt: tutorThreads.createdAt,
         updatedAt: tutorThreads.updatedAt,
       })
       .from(tutorThreads)
-      .leftJoin(tutorMessages, eq(tutorMessages.threadId, tutorThreads.id))
       .where(and(eq(tutorThreads.id, c.req.param('id')), eq(tutorThreads.userId, c.get('userId'))))
-      .groupBy(tutorThreads.id)
       .limit(1);
     if (!thread) return c.json({ error: 'Thread not found' }, 404);
     const messages = await db
@@ -92,7 +74,13 @@ export function registerTutorThreadRoutes(
       .from(tutorMessages)
       .where(eq(tutorMessages.threadId, thread.id))
       .orderBy(tutorMessages.seq);
-    return c.json({ thread, messages });
+    return c.json({
+      thread: {
+        ...thread,
+        title: formatThreadTitle(messages.find((message) => message.role === 'user')?.content),
+      },
+      messages,
+    });
   });
   registerTutorMessageRoutes(api, deps);
 }
