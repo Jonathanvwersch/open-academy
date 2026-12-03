@@ -148,8 +148,15 @@ test('XP summaries keep source detail for one learner date and streak credit on 
       localDate,
       sourceKey,
       amount,
+      reason: amount < 0 ? 'rushed_answers' : null,
     });
   }
+  expect(await store.listProgressXpDays?.(learnerId)).toEqual(
+    expect.arrayContaining([
+      { localDate: yesterday, amount: 4, hasPositiveXp: true },
+      { localDate: today, amount: 12, hasPositiveXp: true },
+    ]),
+  );
   const rows = await store.listXpSummary(learnerId, today);
   expect(rows).toHaveLength(3);
   expect(rows).toEqual(
