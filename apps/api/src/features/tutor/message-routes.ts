@@ -7,6 +7,7 @@ import { tutorMessages, tutorThreads, users } from '../../db/schema.js';
 import type { ApiEnv, ApiServices } from '../../http/context.js';
 import { loadTutorPaper } from './paper-context.js';
 import { tutorFailureDetails } from './service.js';
+import { formatThreadTitle } from './thread-title.js';
 
 type Ctx = Context<ApiEnv>;
 const optionalNullable = <T extends z.ZodTypeAny>(schema: T) =>
@@ -37,11 +38,6 @@ export const tutorThreadBodySchema = z.object({
   pageNumber: optionalNullable(z.number().int().min(1)),
   selection: optionalNullable(z.string().trim().max(2000)),
 });
-
-function formatThreadTitle(question: string): string {
-  const collapsed = question.replace(/\s+/g, ' ').trim();
-  return collapsed.length > 80 ? `${collapsed.slice(0, 79)}…` : collapsed;
-}
 
 export function registerTutorMessageRoutes(
   api: Hono<ApiEnv>,

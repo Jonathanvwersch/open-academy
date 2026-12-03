@@ -588,9 +588,9 @@ test('skips saving a reply when the request signal aborts before the provider re
 });
 
 test('thread titles collapse whitespace and truncate the first user message to 80 characters', async () => {
-  const question = `  ${'first   question\t'.repeat(10)}  `;
+  const question = `  ${'📚first   question\t'.repeat(10)}  `;
   const normalized = question.trim().replace(/\s+/g, ' ');
-  const expectedTitle = `${normalized.slice(0, 79)}…`;
+  const expectedTitle = `${Array.from(normalized).slice(0, 79).join('')}…`;
   expect(normalized.length).toBeGreaterThan(80);
 
   const created = await (await send(question)).json();
