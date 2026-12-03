@@ -243,7 +243,7 @@ test('placement results keep foundations separate and hide an empty foundations 
   await expect(page.getByRole('heading', { name: 'Foundations you already know' })).toHaveCount(0);
 });
 
-test('real-content results keep known foundations separate from course topics', async ({
+test('@authored real-content results keep known foundations separate from course topics', async ({
   page,
 }) => {
   test.skip(

@@ -624,7 +624,7 @@ test('lesson course context links to its course and highlights the sidebar', asy
   await expect(page).toHaveURL(/\/courses\/fixture-course$/);
 });
 
-test('lesson prose fills the recap width on desktop and mobile', async ({ page }, testInfo) => {
+test('@authored recap prose fills desktop and mobile widths', async ({ page }, testInfo) => {
   test.skip(
     resolve(process.env.PLAYWRIGHT_CONTENT_DIR ?? 'tests/fixtures/content') !== resolve('content'),
     'Requires the full curriculum content; run with PLAYWRIGHT_CONTENT_DIR=content.',
