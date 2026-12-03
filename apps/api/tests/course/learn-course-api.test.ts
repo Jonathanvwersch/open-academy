@@ -1401,7 +1401,7 @@ test('planned Learn tasks and Course numbering are read-only', async () => {
   expect(await rowCounts()).toEqual(before);
 });
 
-test('course payload marks stub projects as unauthored', async () => {
+test('course payload exposes the authored inference project behind its prerequisites', async () => {
   await activateCourse('llm-inference');
 
   const course = (await (await get('/course')).json()) as {
@@ -1413,7 +1413,7 @@ test('course payload marks stub projects as unauthored', async () => {
 
   expect(project).toMatchObject({
     id: 'inference-engine',
-    authored: false,
+    authored: true,
     available: false,
   });
 });
