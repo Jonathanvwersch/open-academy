@@ -219,6 +219,46 @@ test('review feedback stays on the same question after a focus refetch until Con
   await expect(prompt).toContainText('What is the sum of the coordinates');
 });
 
+test('a completed question dot opens a read-only preview and preserves the current answer', async ({
+  page,
+}, testInfo) => {
+  const sessionId = await createReviewSession();
+  await page.goto(`/session/${sessionId}`);
+  const progress = page.getByTestId('question-progress');
+  const draft = page.getByLabel('Your answer');
+  await expect(progress.getByRole('button')).toHaveCount(0);
+  await answerCorrectly(page, '5');
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(progress).toContainText('Question 2 of 3');
+  await draft.fill('5');
+
+  const dot = progress.getByRole('button', { name: 'Review Question 1, correct' });
+  await expect(progress.getByRole('button')).toHaveCount(1);
+  const preview = page.getByRole('dialog', { name: 'Question 1', exact: true });
+  await dot.focus();
+  await page.keyboard.press('Enter');
+  await expect(preview).toContainText('Find the magnitude');
+  await expect(preview.getByRole('textbox')).toHaveCount(0);
+  await expect(preview.getByRole('button')).toHaveCount(1);
+  await page.screenshot({ path: testInfo.outputPath('question-preview-desktop.png') });
+  await page.keyboard.press('Escape');
+  await expect(preview).toBeHidden();
+  await expect(dot).toBeFocused();
+  await expect(draft).toHaveValue('5');
+
+  await answerCorrectly(page, '5');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await dot.click();
+  await expect(preview).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(preview).toContainText('Find the magnitude');
+  await page.screenshot({ path: testInfo.outputPath('question-preview-mobile.png') });
+  await preview.getByRole('button', { name: 'Close' }).click();
+  await expect(progress).toContainText('Question 2 of 3');
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(progress).toContainText('Question 3 of 3');
+});
+
 test('the last review answer stays visible after a focus refetch until Continue', async ({
   page,
 }) => {

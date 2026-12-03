@@ -311,7 +311,13 @@ export function LearnPage() {
                     >
                       <div className="min-w-0">
                         <p className="font-medium">{item.title}</p>
-                        <p className="text-muted-foreground">{item.label}</p>
+                        {item.reviewTopics?.length ? (
+                          <p className="text-muted-foreground">
+                            {item.reviewTopics.map((topic) => topic.title).join(', ')}
+                          </p>
+                        ) : item.label !== item.title ? (
+                          <p className="text-muted-foreground">{item.label}</p>
+                        ) : null}
                       </div>
                       <span className="shrink-0 text-muted-foreground">{formatXp(item.xp)} XP</span>
                     </li>
