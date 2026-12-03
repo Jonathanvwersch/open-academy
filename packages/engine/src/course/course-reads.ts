@@ -38,6 +38,15 @@ export async function getCourseCatalog(
   ]);
   const mastery = filterMasteryRecordsForContent(index, masteryRows);
   const runs = runsRaw.filter((run) => index.conceptsById.has(run.conceptId));
+  const lastStudyByTopic = new Map<string, number>();
+  function recordStudy(conceptId: string, time: number) {
+    lastStudyByTopic.set(conceptId, Math.max(lastStudyByTopic.get(conceptId) ?? 0, time));
+  }
+  for (const run of runs) recordStudy(run.conceptId, run.updatedAt.getTime());
+  for (const row of mastery) {
+    if (row.lastAssessedAt && !row.inferred)
+      recordStudy(row.conceptId, Date.parse(row.lastAssessedAt));
+  }
   const activePlacementByCourse = placementRunIdsByCourse(placementRuns);
   const complete = completedTopicIds(index, mastery, runs);
   const enrollmentByCourse = new Map(enrollments.map((row) => [row.courseId, row]));
@@ -60,6 +69,11 @@ export async function getCourseCatalog(
       description: course.description,
       topicsDone,
       topicsTotal,
+      lastStudiedAt:
+        courseConceptIds.reduce(
+          (latest, id) => Math.max(latest, lastStudyByTopic.get(id) ?? 0),
+          0,
+        ) || null,
       status,
       startNeeded:
         status === 'not_started' &&
