@@ -1,11 +1,16 @@
 import type { ContentIndex } from '../../course/types.js';
 import { isDueToday } from '../../memory/fsrs.js';
+import { SCHEDULER_CONFIG } from '../../planner/config.js';
 import { explainReviewSelection } from '../../planner/scheduler.js';
 import type { ReviewSelectionExplanation, SchedulerState } from '../../planner/types.js';
 import type { ProfileRuntime, SimActivity } from '../runtime-types.js';
 import { isReviewActivity } from '../runtime-types.js';
 import { addViolation, markChecked } from './audit-support.js';
-import { activityDueCoverage, dueTopicsCoveredByForAudit } from './review-coverage.js';
+import {
+  activityDueCoverage,
+  dueMultistepTopicsAtSelection,
+  dueTopicsCoveredByForAudit,
+} from './review-coverage.js';
 import {
   p16HasOverduePrecedenceViolation,
   p17ReviewFitsRemaining,
@@ -183,8 +188,21 @@ export function auditReviewPlanInvariants(
       }
     }
   }
+  // The planner chooses a multistep as a unit. Its other required parts may be early.
+  for (const activity of selectedPlanActivities.filter(({ kind }) => kind === 'multistep')) {
+    const duePartTopics = dueMultistepTopicsAtSelection(activity, state, content, now);
+    if (!duePartTopics) continue;
+    markChecked(runtime, 'P19');
+    if (duePartTopics.size < SCHEDULER_CONFIG.multistep.minimumDueTopics) {
+      addViolation(runtime, day, 'P19', activity.multistepId ?? activity.id, [], {
+        courseId,
+        evidenceConceptIds: [...duePartTopics],
+        details: `multistep tested only ${duePartTopics.size} due topics`,
+      });
+    }
+  }
   const reviewConceptIds = selectedPlanActivities
-    .filter(isReviewActivity)
+    .filter(({ kind }) => kind === 'review')
     .flatMap(reviewConceptIdsForActivity);
   for (const conceptId of selectedReviewConceptsForAudit(reviewConceptIds, explanations)) {
     markChecked(runtime, 'P19');

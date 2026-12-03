@@ -1,4 +1,4 @@
-import { Rating } from 'ts-fsrs';
+import { Rating, State } from 'ts-fsrs';
 import type { ContentIndex } from '../../course/types.js';
 import { buildEncompassingIndex, type EncompassingIndex } from '../../graph/encompassing.js';
 import { isDueToday, startOfNextCalendarDay } from '../../memory/fsrs.js';
@@ -74,6 +74,33 @@ export function dueTopicsCoveredByForAudit(
     }
   }
   return covered;
+}
+
+export function dueMultistepTopicsAtSelection(
+  activity: Pick<SimActivity, 'exerciseIds' | 'progress'>,
+  state: Pick<SchedulerState, 'cards' | 'timezone'>,
+  content: ContentIndex,
+  now: Date,
+): Set<string> | undefined {
+  // Answering a part can already have rescheduled the cards used to select this activity.
+  if (activity.progress?.completedExerciseIds?.length) return undefined;
+  const dimensions = new Set(
+    activity.exerciseIds.flatMap((id) => {
+      const exercise = content.exercisesById.get(id);
+      return exercise ? [`${exercise.concept}/${exercise.dimension}`] : [];
+    }),
+  );
+  return new Set(
+    state.cards
+      .filter(
+        (card) =>
+          card.fsrs &&
+          card.fsrs.state !== State.New &&
+          isDueToday(card.dueAt, now, state.timezone ?? 'UTC') &&
+          dimensions.has(`${card.conceptId}/${card.dimension}`),
+      )
+      .map(({ conceptId }) => conceptId),
+  );
 }
 
 export function activityDueCoverage(
