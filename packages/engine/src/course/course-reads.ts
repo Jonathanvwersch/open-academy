@@ -69,7 +69,11 @@ export async function getCourseCatalog(
       description: course.description,
       topicsDone,
       topicsTotal,
-      lastStudiedAt: Math.max(0, ...topics.map((id) => lastStudyByTopic.get(id) ?? 0)) || null,
+      lastStudiedAt:
+        courseConceptIds.reduce(
+          (latest, id) => Math.max(latest, lastStudyByTopic.get(id) ?? 0),
+          0,
+        ) || null,
       status,
       startNeeded:
         status === 'not_started' &&
