@@ -132,3 +132,35 @@ it('reads lesson problems only for the lesson shown in an active session', async
   expect(home.tasks).toMatchObject([{ conceptId: 'vectors' }]);
   expect(read.mock.calls).toEqual([[userId, [visible?.id]]]);
 });
+
+it('shows the resumable mixed review first and keeps the remaining plan in order', async () => {
+  const content = await loadContentFromDirectory(
+    fileURLToPath(new URL('../../../../tests/fixtures/content', import.meta.url)),
+  );
+  const now = new Date('2026-01-17T12:00:00Z');
+  const store = memoryStore();
+  const userId = 'learner';
+  const session = await store.insertSession(userId, sessionRow(now));
+  const [quiz, plannedReview, current] = await store.insertActivities(userId, session.id, [
+    activityRow(0, { kind: 'mixed_quiz', conceptId: null, exerciseIds: [] }),
+    activityRow(1, { kind: 'review', exerciseIds: ['vectors-fixture-1-basics'] }),
+    activityRow(2, {
+      kind: 'review',
+      conceptId: null,
+      status: 'in_progress',
+      exerciseIds: ['vectors-fixture-1-basics', 'derivatives-fixture-1-basics'],
+    }),
+  ]);
+  const home = await getLearnHome(store, {
+    userId,
+    content,
+    timeZone: 'UTC',
+    now: () => now,
+    reopenCompletedCourses: async () => {},
+  });
+  expect(home.activeSessionId).toBe(session.id);
+  expect(home.tasks.map((task) => task.id)).toEqual([current.id, quiz.id, plannedReview.id]);
+  expect(home.tasks.filter((task) => task.inProgress)).toMatchObject([
+    { id: current.id, title: 'Mixed review' },
+  ]);
+});

@@ -1,25 +1,6 @@
 import type { SessionActivity, SessionPayload } from '../api/sessions.js';
+import { selectSessionActivity } from '../planner/select-session-activity.js';
 import type { EngineRequest } from './types.js';
-
-const uncontinuedLesson = (item: SessionActivity) =>
-  item.kind === 'learn' &&
-  item.status === 'completed' &&
-  Boolean(item.conceptId) &&
-  !item.progress?.quizContinued;
-
-const completedFinal = (item: SessionActivity) =>
-  item.kind === 'learn' &&
-  (item.status === 'completed' || item.status === 'in_progress') &&
-  item.progress?.lessonRunnerContinued &&
-  !item.progress.finalQuestionContinued &&
-  (item.progress.completedExerciseIds ?? []).some((id) => item.exerciseIds.includes(id));
-
-function activeActivity(activities: SessionActivity[]) {
-  return (
-    activities.find((item) => item.status === 'in_progress') ??
-    activities.find((item) => item.status === 'planned')
-  );
-}
 
 export function currentActivity(
   activities: SessionActivity[],
@@ -45,18 +26,10 @@ export function currentActivity(
       ),
     };
   });
-  const lesson = withLessonState.find((item) => {
-    if (!uncontinuedLesson(item) || !item.conceptId) return false;
-    const runStatus = runStatuses.get(item.conceptId)?.status;
-    return (
-      runStatus === 'completed' ||
-      (runStatus === 'quiz' &&
-        (item.progress?.finalQuestionContinued || item.exerciseIds.length === 0))
-    );
-  });
-  const final = withLessonState.find(completedFinal);
-  const active = activeActivity(withLessonState);
-  const selected = lesson ?? final ?? active;
+  const { selected, final, active, lesson } = selectSessionActivity(
+    withLessonState,
+    (id) => runStatuses.get(id)?.status,
+  );
   const sessionActivities = withLessonState.map((activity) => {
     const completedIds = new Set(activity.progress?.completedExerciseIds ?? []);
     const exerciseId =

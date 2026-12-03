@@ -80,6 +80,7 @@ export interface LearnPayload {
   tasks: Array<{
     id: string;
     activityKind: string;
+    inProgress?: boolean;
     label: 'Lesson' | 'Review' | 'Practice' | 'Project' | 'Quiz';
     conceptId?: string;
     reviewTopics?: Array<{ conceptId: string; title: string }>;

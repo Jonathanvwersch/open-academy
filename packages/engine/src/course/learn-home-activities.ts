@@ -18,6 +18,7 @@ import {
   reviewTopicsForActivity,
 } from '../planner/review-topics.js';
 import { planSession } from '../planner/scheduler.js';
+import { selectSessionActivity, uncontinuedLesson } from '../planner/select-session-activity.js';
 import {
   type SessionKind,
   type SessionPreferences,
@@ -108,13 +109,46 @@ export async function getLearnHomeActivities({
     });
     activeSession = await reader.session(activeSession.id);
   }
-  const activeActivities =
+  const candidates =
     activeSession?.activities.filter(
       (activity) =>
-        (activity.status === 'planned' || activity.status === 'in_progress') &&
         sessionActivityIsInContent(index, activity) &&
-        labActivityReady(activity, masteryByKey, lessonRunState, index),
+        ((activity.status !== 'planned' && activity.status !== 'in_progress') ||
+          labActivityReady(activity, masteryByKey, lessonRunState, index)),
     ) ?? [];
+  const pendingRuns = candidates.flatMap((activity) => {
+    if (!uncontinuedLesson(activity) || !activity.conceptId) return [];
+    const run = runsByConcept.get(activity.conceptId);
+    const lesson = index.lessonsByConcept.get(activity.conceptId);
+    return run && run.status !== 'needs_retry' && lesson?.knowledge_points?.length
+      ? [{ run, lesson }]
+      : [];
+  });
+  const pendingProblems = groupBy(
+    pendingRuns.length
+      ? await store.listCourseLessonProblems(
+          userId,
+          pendingRuns.map(({ run }) => run.id),
+        )
+      : [],
+    (problem) => problem.runId,
+  );
+  const pendingStatuses = new Map(
+    pendingRuns.map(({ run, lesson }) => [
+      run.conceptId,
+      deriveLessonState(
+        lesson,
+        pendingProblems.get(run.id) ?? [],
+        index.exercisesById,
+        run.quizPassedAt,
+        run.attempt,
+      ).status,
+    ]),
+  );
+  const { selected } = selectSessionActivity(candidates, (id) => pendingStatuses.get(id));
+  const activeActivities = candidates.filter(
+    (activity) => activity.status === 'planned' || activity.status === 'in_progress',
+  );
   const inProgressReviewActivityIds = activeActivities
     .filter((activity) => activity.kind === 'review' && activity.status === 'in_progress')
     .map((activity) => activity.id);
@@ -124,7 +158,7 @@ export async function getLearnHomeActivities({
       )
     : new Map<string, Set<string>>();
   const activeSessionId =
-    activeSession && (activeSession.activities.length === 0 || activeActivities.length > 0)
+    activeSession && (activeSession.activities.length === 0 || selected)
       ? (active?.id ?? null)
       : null;
   const activities: Array<Activity | PlannedActivity> = activeSessionId
@@ -220,7 +254,10 @@ export async function getLearnHomeActivities({
       lessonStateFor(concept.id),
     ),
   }));
-  const tasks = activities.map((activity, taskIndex) => {
+  const taskActivities = selected
+    ? [selected, ...activeActivities.filter((item) => item.id !== selected.id)]
+    : activities;
+  const tasks = taskActivities.map((activity, taskIndex) => {
     const conceptId = activity.conceptId;
     const concept = conceptId ? index.conceptsById.get(conceptId) : undefined;
     const attemptedExerciseIds =
@@ -241,6 +278,9 @@ export async function getLearnHomeActivities({
     const reasonSummary = (activity.reason as { summary?: string }).summary;
     return {
       id: 'id' in activity ? activity.id : `planned-${taskIndex}`,
+      ...('id' in activity && activity.id === selected?.id && activity.status !== 'planned'
+        ? { inProgress: true }
+        : {}),
       activityKind: activity.kind,
       label: activityLabel(activity.kind),
       ...(conceptId ? { conceptId } : {}),
