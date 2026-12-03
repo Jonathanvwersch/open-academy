@@ -12,7 +12,7 @@ export async function watchReviewsCache(page: Page) {
           };
         }
       ).__academyQueryClient;
-      const state = queryClient?.getQueryState(['reviews']);
+      const state = queryClient?.getQueryState(['reviews', 'due-count']);
       return state?.data
         ? { dueNow: state.data.dueNow, updates: state.dataUpdateCount }
         : undefined;
