@@ -47,6 +47,7 @@ export function parseNumeric(value: unknown): number | undefined {
     }
     const numerator = Number(fractionMatch[1]);
     const denominator = Number(fractionMatch[2]);
+    if (!Number.isFinite(numerator) || !Number.isFinite(denominator)) return undefined;
     const quotient = numerator / denominator;
     return Number.isFinite(quotient) ? quotient : undefined;
   }

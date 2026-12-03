@@ -159,6 +159,9 @@ it('orders project submissions newest-first when creation times tie', async () =
 
   expect(await store.listProjectSubmissions(learnerId, { limit: 1 })).toEqual([second]);
   expect(first.id).not.toBe(second.id);
+  const restored = memoryStore({ projectSubmissions: new Map([[learnerId, [first, second]]]) });
+  const next = await restored.addProjectSubmission('another-learner', second);
+  expect([first.id, second.id]).not.toContain(next.id);
 });
 
 it('clears activity links for both learners when their seeded hint is shared', async () => {

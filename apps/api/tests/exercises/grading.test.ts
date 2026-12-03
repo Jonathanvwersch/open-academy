@@ -88,6 +88,10 @@ test('multiple choice uses a concise fallback when a wrong option has no feedbac
 
 test('numeric accepts fractions, scientific notation, tolerance, and common wrong answers', async () => {
   const exercise = required(content.exercisesById.get('vectors-magnitude'), 'numeric exercise');
+  if (exercise.type !== 'numeric') throw new Error('Expected a numeric exercise');
+  expect(await gradeExercise({ ...exercise, answer: 0 }, '1e307/1e309')).toMatchObject({
+    correct: 0,
+  });
   expect(await gradeExercise(exercise, '10/2')).toMatchObject({ correct: 1 });
   expect(await gradeExercise(exercise, '5e0')).toMatchObject({ correct: 1 });
   expect(await gradeExercise(exercise, '5.0000001')).toMatchObject({ correct: 1 });

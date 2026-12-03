@@ -73,7 +73,7 @@ export function selectInitialLessons(
   );
   const retryEligibleLessonConcepts = new Set(
     (state.lessonRuns ?? [])
-      .filter((run) => lessonRetryEligible(state, run.conceptId, now))
+      .filter((run) => lessonRetryEligible(state, run, now))
       .map((run) => run.conceptId),
   );
   const overdueRetryLessonConcepts = new Set(

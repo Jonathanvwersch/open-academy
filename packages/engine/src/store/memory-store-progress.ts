@@ -33,11 +33,8 @@ export function memoryProgressStore({ data, ids, assertOpen, markWrite }: Memory
         ),
       );
     },
-    async setProjectProgress(learnerId, { projectId, status, completedAt }) {
+    async setProjectProgress(learnerId, { projectId, status }) {
       assertOpen();
-      const progress = data.projectProgress.get(learnerId) ?? new Map();
-      progress.set(projectId, { status, completedAt: structuredClone(completedAt) });
-      data.projectProgress.set(learnerId, progress);
       const projection = data.schedulerProjections.get(learnerId) ?? { paperProgress: [] };
       data.schedulerProjections.set(learnerId, {
         ...projection,
@@ -59,9 +56,13 @@ export function memoryProgressStore({ data, ids, assertOpen, markWrite }: Memory
     },
     async addProjectSubmission(learnerId, submission) {
       assertOpen();
+      let id: string;
+      do {
+        id = `project-submission-${++ids.projectSubmissionCount}`;
+      } while (ids.seededSubmissionIds.has(id));
       const row = structuredClone({
         ...submission,
-        id: `project-submission-${++ids.projectSubmissionCount}`,
+        id,
         userId: learnerId,
       });
       data.projectSubmissions.set(learnerId, [

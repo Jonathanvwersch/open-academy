@@ -122,6 +122,40 @@ describe('buildProgress', () => {
     expect(result.streakDays).toBe(2);
   });
 
+  it('uses recent correct answers and the latest reported result of each project check', () => {
+    const project = content.projects[0];
+    const check = project.tests.find((test) => test.concepts.length > 0);
+    if (!check) throw new Error('Expected a project check with a concept');
+    const conceptId = check.concepts[0];
+    const attempt = {
+      id: 'a',
+      exerciseId: 'e',
+      conceptId,
+      dimension: 'implementation' as const,
+      correct: 1,
+      createdAt: new Date(),
+    };
+    const submission = (tests: { id: string; passed: boolean }[]) => ({
+      projectId: project.id,
+      results: { tests },
+    });
+    const failure = submission([{ id: check.id, passed: false }]);
+    const success = submission([{ id: check.id, passed: true }]);
+    const progress = (hints: number[], submissions: (typeof failure)[]) =>
+      buildProgress(
+        progressInput({
+          records: [initialMastery(conceptId, 'implementation')],
+          attempts: hints.map((hintsUsed) => ({ ...attempt, hintsUsed })),
+          submissions,
+        }),
+      ).debt.map((item) => item.reason);
+    expect(progress([0, 0, 0, 3, 3, 3], [success, failure])).toEqual([]);
+    expect(progress([3, 3, 3, 0, 0, 0], [submission([]), failure])).toEqual([
+      'high_hint_dependence',
+      'lab_test_failure',
+    ]);
+  });
+
   it('links learning debt to a course containing the topic', () => {
     const concept = content.concepts.find((item) =>
       content.courses.some((course) =>
