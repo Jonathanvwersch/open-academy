@@ -297,7 +297,7 @@ test('mixed placement credits placed-out topics, creates reviews, and keeps unkn
     const exercise = content.exercisesById.get(question.exercise.id);
     if (!exercise) throw new Error('Missing placement exercise in content');
     const body =
-      answerCount === 1
+      exercise.concept === 'derivatives'
         ? { exerciseId: exercise.id, dontKnow: true }
         : { exerciseId: exercise.id, answer: correctAnswer(exercise) };
     const response = await post(`/placement/${id}/answer`, body);
