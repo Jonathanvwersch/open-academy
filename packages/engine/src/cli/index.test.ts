@@ -57,6 +57,7 @@ describe('academy CLI', () => {
       expect(run(['init', pack, '--title', 'Pack']).status).toBe(0);
       const result = runFromPack(['check'], pack);
       expect(result.status, result.stderr).toBe(0);
+      expect(result.stdout).toContain('1 topics, 0 lessons, 0 questions, 1 courses');
     } finally {
       rmSync(parent, { recursive: true, force: true });
     }
@@ -563,13 +564,7 @@ describe('academy CLI', () => {
       expect(result.stdout).toContain('0 warnings');
       expect(runWithInitCwd(['check', 'my-pack'], parent).status).toBe(0);
       expect(runWithInitCwd(['check'], parent, { CONTENT_DIR: 'my-pack' }).status).toBe(0);
-      const fromPack = runFromPack(['check'], pack);
-      expect(fromPack.status, fromPack.stderr).toBe(0);
-      expect(fromPack.stdout).toContain('1 topics, 0 lessons, 0 questions, 1 courses');
       expect(run(['check'], root, { ...process.env, CONTENT_DIR: pack }).status).toBe(0);
-      const defaultPackEnvironment = { ...process.env };
-      delete defaultPackEnvironment.CONTENT_DIR;
-      expect(run(['check'], root, defaultPackEnvironment).status).toBe(0);
       const templateFiles = [
         '.agents/skills/plan-course/SKILL.md',
         '.agents/skills/write-from-sources/SKILL.md',

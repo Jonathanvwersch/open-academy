@@ -121,7 +121,7 @@ export const sourceLineAllowlist = {
     reason: 'The shared sidebar implementation keeps its stateful accessibility behavior together.',
   },
   'packages/engine/src/cli/index.test.ts': {
-    max: 1703,
+    max: 1698,
     reason: 'Large CLI integration tests remain untouched for PR C.',
   },
   'packages/engine/src/engine/create-engine.test.ts': {
