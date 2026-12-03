@@ -1,0 +1,59 @@
+id: forecast-selection
+course: ml-foundations
+title: Choose a forecast model
+context:
+  A forecaster compares models A and B on three equal-sized validation folds. Model A has errors 2, 4 and
+  6. Model B has errors 3, 3 and 3. The deployed model uses the sum-of-squares L2 convention with penalty coefficient
+  0.5.
+parts:
+  - concept: cross-validation
+    exercise:
+      id: forecast-selection-part-1
+      dimension: conceptual
+      type: mc
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: Which model would you select by cross-validation to minimize estimated error?
+      solution: The mean errors are 4 for A and 3 for B.
+      options:
+        - id: a
+          text: Model A
+          correct: false
+          feedback: Its best single fold has error 2, but its mean is 4.
+        - id: b
+          text: Model B
+          correct: true
+          feedback: Its mean error is 3.
+        - id: c
+          text: They tie
+          correct: false
+          feedback: The three-fold sums are 12 and 9.
+  - concept: bias-variance
+    exercise:
+      id: forecast-selection-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt:
+        Across refits at one input, the mean prediction is 8 and the true mean target is 6. What is the squared
+        bias?
+      solution: The squared bias is $(8-6)^2=4$.
+      answer: 4
+      tolerance:
+        abs: 1.0e-06
+  - concept: regularization
+    exercise:
+      id: forecast-selection-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: The deployed model has slopes 2 and −4. How much does its penalty add to the training objective?
+      solution: The penalty is $0.5(4+16)=10$.
+      answer: 10
+      tolerance:
+        abs: 1.0e-06

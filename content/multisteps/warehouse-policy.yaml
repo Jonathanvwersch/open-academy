@@ -1,0 +1,47 @@
+id: warehouse-policy
+course: reinforcement-learning
+title: Evaluate a warehouse policy
+context:
+  A cart earns reward 2 on its first step and 4 on its second, then ends. Its discount factor is 0.5. For
+  the first transition the current and next state-value predictions are 3 and 4. The current action-value estimate
+  is 3, the best next action-value estimate is 6 and the learning rate is 0.25.
+parts:
+  - concept: policies-returns
+    exercise:
+      id: warehouse-policy-part-1
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What return does the first step receive?
+      solution: The discounted return is $2+0.5(4)=4$.
+      answer: 4
+      tolerance:
+        abs: 1.0e-06
+  - concept: monte-carlo-td
+    exercise:
+      id: warehouse-policy-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What is the state-value TD error on the first transition?
+      solution: Subtract the current prediction from the target to get $2+0.5(4)-3=1$.
+      answer: 1
+      tolerance:
+        abs: 1.0e-06
+  - concept: q-learning
+    exercise:
+      id: warehouse-policy-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: Using Q-learning on the first transition, what is the updated estimate for its action?
+      solution: The target is 5 and the update gives $3+0.25(5-3)=3.5$.
+      answer: 3.5
+      tolerance:
+        abs: 1.0e-06

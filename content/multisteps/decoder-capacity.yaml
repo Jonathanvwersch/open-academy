@@ -1,0 +1,47 @@
+id: decoder-capacity
+course: llm-inference
+title: Check a decoder service budget
+context:
+  A service trace records four token arrivals at 100, 120, 150 and 160 milliseconds. One active sequence
+  caches 10 tokens across two layers, with one KV head of width four per layer and two bytes per scalar. The service
+  also stores 800 model weights.
+parts:
+  - concept: inference-metrics
+    exercise:
+      id: decoder-capacity-part-1
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What is the mean inter-token latency in milliseconds?
+      solution: Three gaps span 60 milliseconds, averaging 20 milliseconds.
+      answer: 20
+      tolerance:
+        abs: 1.0e-06
+  - concept: kv-cache
+    exercise:
+      id: decoder-capacity-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: How many bytes does this sequence’s KV cache occupy?
+      solution: "Multiply keys and values, layers, heads, width, tokens and bytes: $2(2)(1)(4)(10)(2)=320$."
+      answer: 320
+      tolerance:
+        abs: 1.0e-06
+  - concept: quantization
+    exercise:
+      id: decoder-capacity-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: How many bytes does switching the 800 weights from FP32 to INT8 save if scale metadata is ignored?
+      solution: Each weight saves three bytes, giving $800(3)=2400$.
+      answer: 2400
+      tolerance:
+        abs: 1.0e-06

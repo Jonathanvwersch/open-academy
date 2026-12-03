@@ -1,0 +1,51 @@
+id: image-representations
+course: deep-learning
+title: Compare image representations
+context:
+  A lab compares image models. Two contrastive embeddings are unit vectors (0.6, 0.8) and (0.8, 0.6). A variational
+  encoder gives one image latent mean 2 and standard deviation 0.5. A GAN discriminator scores another generated
+  image with real probability 0.25.
+parts:
+  - concept: contrastive-learning
+    exercise:
+      id: image-representations-part-1
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What cosine similarity do the two embeddings have?
+      solution: The two dot-product terms are each 0.48. Their sum is 0.96.
+      answer: 0.96
+      tolerance:
+        abs: 1.0e-06
+  - concept: vaes
+    exercise:
+      id: image-representations-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: With sampled standard noise −2, what latent value goes to the variational decoder?
+      solution: Reparameterization gives $2+0.5(-2)=1$.
+      answer: 1
+      tolerance:
+        abs: 1.0e-06
+  - concept: gans
+    exercise:
+      id: image-representations-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt:
+        Under the non-saturating generator loss, what is the derivative of this image’s loss with respect to
+        the discriminator logit?
+      solution:
+        For non-saturating generator loss the derivative with respect to the discriminator logit is D minus
+        one, giving −0.75.
+      answer: -0.75
+      tolerance:
+        abs: 1.0e-06

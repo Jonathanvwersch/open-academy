@@ -1,0 +1,48 @@
+id: sequence-memory
+course: deep-learning
+title: Follow a sequence memory
+context:
+  Two sequence models process messages. The plain ReLU recurrent unit has state weight 0.5, input weight
+  1 and bias zero. For an LSTM step the old cell value is 4, forget gate 0.75, input gate 0.5 and candidate −0.5.
+parts:
+  - concept: rnns
+    exercise:
+      id: sequence-memory-part-1
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: Starting from plain state 4, what state follows input −1?
+      solution: The preactivation is $0.5(4)-1=1$, which ReLU preserves.
+      answer: 1
+      tolerance:
+        abs: 1.0e-06
+  - concept: lstm-gru
+    exercise:
+      id: sequence-memory-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What is the updated LSTM cell value?
+      solution: The retained value is 3 and the new contribution is −0.25. Their sum is 2.75.
+      answer: 2.75
+      tolerance:
+        abs: 1.0e-06
+  - concept: lstm-gru
+    exercise:
+      id: sequence-memory-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt:
+        On a separate two-step segment, each candidate is zero and each forget gate is 0.5. Starting from cell
+        value 2, what remains after both steps?
+      solution: Halve the cell twice to get $2(0.5)^2=0.5$.
+      answer: 0.5
+      tolerance:
+        abs: 1.0e-06

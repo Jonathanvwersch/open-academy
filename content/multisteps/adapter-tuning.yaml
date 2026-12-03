@@ -1,0 +1,47 @@
+id: adapter-tuning
+course: transformers-llms
+title: Evaluate a preference-tuned adapter
+context:
+  An assistant uses a rank-2 LoRA update for a 12-by-8 matrix. For one preference pair its reward model gives
+  both responses the same score. A separate verifier awards one point only when the integer answer equals the reference,
+  7. Four responses contain the integers 7, 5, 8 and 7.
+parts:
+  - concept: lora
+    exercise:
+      id: adapter-tuning-part-1
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: How many trainable scalar entries are there in the two adapter factors?
+      solution: The factors have $12(2)+2(8)=40$ entries.
+      answer: 40
+      tolerance:
+        abs: 1.0e-06
+  - concept: reward-models
+    exercise:
+      id: adapter-tuning-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What probability does the pairwise logistic reward model assign to the first response being preferred?
+      solution: The difference is zero, and the logistic function of zero is 0.5.
+      answer: 0.5
+      tolerance:
+        abs: 1.0e-06
+  - concept: rl-verifiable-rewards
+    exercise:
+      id: adapter-tuning-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What mean verifier reward do the four integer responses earn?
+      solution: Two of the four answers pass the verifier.
+      answer: 0.5
+      tolerance:
+        abs: 1.0e-06

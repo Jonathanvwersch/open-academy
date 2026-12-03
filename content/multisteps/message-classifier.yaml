@@ -1,0 +1,48 @@
+id: message-classifier
+course: ml-foundations
+title: Score a message classifier
+context:
+  A support classifier flags 12 messages in a test mailbox. Nine flags are correct. It misses six more
+  messages that needed a reply. The model outputs a positive-class logit of zero for a new message.
+parts:
+  - concept: logistic-regression
+    exercise:
+      id: message-classifier-part-1
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What probability does the classifier assign to the new message needing a reply?
+      solution: The sigmoid at zero is $1/(1+1)=0.5$.
+      answer: 0.5
+      tolerance:
+        abs: 1.0e-06
+  - concept: information-theory
+    exercise:
+      id: message-classifier-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt:
+        For a message that needs a reply, the model assigns the true label probability 0.25. What is its surprise
+        in bits?
+      solution: The surprise is $-\log_2(0.25)=2$ bits.
+      answer: 2
+      tolerance:
+        abs: 1.0e-06
+  - concept: evaluation-metrics
+    exercise:
+      id: message-classifier-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What is the precision of the flags in the test mailbox?
+      solution: Precision is $9/12=0.75$.
+      answer: 0.75
+      tolerance:
+        abs: 1.0e-06
