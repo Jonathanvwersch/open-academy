@@ -2,6 +2,14 @@ import { collectTimedQuizItemKeys, type TimedQuizRun } from './flow-store.js';
 import type { MemoryStoreContext, MemoryStoreMethods } from './memory-store-state.js';
 import { applyPatch } from './memory-store-state.js';
 
+function compareFinalizedRuns(left: TimedQuizRun, right: TimedQuizRun) {
+  return (
+    (left.finalizedAt?.getTime() ?? Infinity) - (right.finalizedAt?.getTime() ?? Infinity) ||
+    left.startedAt.getTime() - right.startedAt.getTime() ||
+    left.seed - right.seed
+  );
+}
+
 export function memoryTimedQuizStore({
   data,
   ids,
@@ -39,6 +47,27 @@ export function memoryTimedQuizStore({
   }
 
   return {
+    async finalizedQuizSummary(learnerId, through) {
+      assertOpen();
+      let count = 0;
+      let latest: TimedQuizRun | undefined;
+      for (const run of data.learners.get(learnerId)?.timedQuizRuns.values() ?? []) {
+        if (run.retakeOf !== null || run.finalizedAt === null || run.finalizedAt > through)
+          continue;
+        count++;
+        if (!latest || compareFinalizedRuns(latest, run) <= 0) latest = run;
+      }
+      return {
+        count,
+        latest:
+          latest &&
+          structuredClone({
+            score: latest.score,
+            difficulty: latest.difficulty,
+            finalizedAt: latest.finalizedAt,
+          }),
+      };
+    },
     async listTimedQuizRuns(
       learnerId,
       { id, activityId, activityIds, retakeOf, active, original, finalizedThrough },
@@ -57,13 +86,7 @@ export function memoryTimedQuizStore({
             (run.finalizedAt !== null && run.finalizedAt <= finalizedThrough)),
       );
       if (original) {
-        rows.sort(
-          (left, right) =>
-            (left.finalizedAt?.getTime() ?? Infinity) -
-              (right.finalizedAt?.getTime() ?? Infinity) ||
-            left.startedAt.getTime() - right.startedAt.getTime() ||
-            left.seed - right.seed,
-        );
+        rows.sort(compareFinalizedRuns);
       }
       return structuredClone(rows);
     },

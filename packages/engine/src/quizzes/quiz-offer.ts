@@ -57,6 +57,15 @@ export async function confirmedPlacementTopicIds(
   );
 }
 
+async function finalizedQuizSummary(store: FlowStore, learnerId: string, through: Date) {
+  if (store.finalizedQuizSummary) return store.finalizedQuizSummary(learnerId, through);
+  const runs = await store.listTimedQuizRuns(learnerId, {
+    original: true,
+    finalizedThrough: through,
+  });
+  return { count: runs.length, latest: runs.at(-1) };
+}
+
 export async function quizOffer(
   store: FlowStore,
   learnerId: string,
@@ -75,17 +84,16 @@ export async function quizOffer(
     accommodation: number;
   };
 }> {
-  const [originals, [active]] = await Promise.all([
-    store.listTimedQuizRuns(learnerId, { original: true, finalizedThrough: now }),
+  const [{ count, latest: previous }, [active]] = await Promise.all([
+    finalizedQuizSummary(store, learnerId, now),
     store.listTimedQuizRuns(learnerId, { active: true }),
   ]);
-  const previous = originals.at(-1);
   const { throughLastQuiz, sinceLastQuiz } = await store.sumQuizEligibleXp(
     learnerId,
     now,
     previous?.finalizedAt ?? undefined,
   );
-  const xpBalance = quizXpBalance(throughLastQuiz + sinceLastQuiz, originals.length);
+  const xpBalance = quizXpBalance(throughLastQuiz + sinceLastQuiz, count);
   if (active) return { xpBalance, active, plannedMinutes: active.plannedMinutes };
   if (xpBalance < QUIZ_XP_INTERVAL) return { xpBalance };
 
@@ -109,7 +117,7 @@ export async function quizOffer(
       : { difficulty: previous.difficulty, score: previous.score },
   );
   // Learner IDs vary between simulator runs. The history and course determine the seed.
-  const seed = quizSeed(courseId ?? '', originals.length) & 0x7fffffff;
+  const seed = quizSeed(courseId ?? '', count) & 0x7fffffff;
   const questions = selectQuizQuestions({
     content,
     completedTopics,

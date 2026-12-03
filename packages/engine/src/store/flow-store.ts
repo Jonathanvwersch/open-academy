@@ -80,6 +80,13 @@ export interface FlowStore extends PlacementReviewStore {
     through: Date,
     lastQuizAt?: Date,
   ): Promise<{ throughLastQuiz: number; sinceLastQuiz: number }>;
+  finalizedQuizSummary?(
+    learnerId: Id,
+    through: Date,
+  ): Promise<{
+    count: number;
+    latest: Pick<TimedQuizRun, 'score' | 'difficulty' | 'finalizedAt'> | undefined;
+  }>;
   listTimedQuizRuns(learnerId: Id, query: TimedQuizQuery): Promise<TimedQuizRun[]>;
   listTimedQuizItems(learnerId: Id, runIds: readonly Id[]): Promise<TimedQuizItem[]>;
   listTimedQuizItemKeys(

@@ -2,6 +2,7 @@ import { collectTimedQuizItemKeys, type FlowStore } from '@open-academy/engine/s
 import {
   and,
   asc,
+  desc,
   eq,
   getTableColumns,
   inArray,
@@ -19,6 +20,7 @@ const { userId: _timedQuizOwner, ...timedQuizFields } = getTableColumns(quizRuns
 export type DrizzleFlowStore = Pick<
   FlowStore,
   | 'sumQuizEligibleXp'
+  | 'finalizedQuizSummary'
   | 'listTimedQuizRuns'
   | 'listTimedQuizItems'
   | 'listTimedQuizItemKeys'
@@ -67,6 +69,28 @@ export function drizzleFlowStore(db: DrizzleConnection): DrizzleFlowStore {
           ),
         );
       return sums;
+    },
+    async finalizedQuizSummary(learnerId, through) {
+      const [latest] = await db
+        .select({
+          count: sql`count(*) over ()`.mapWith(Number),
+          score: quizRuns.score,
+          difficulty: quizRuns.difficulty,
+          finalizedAt: quizRuns.finalizedAt,
+        })
+        .from(quizRuns)
+        .where(
+          and(
+            timedQuizOwner(learnerId),
+            isNull(quizRuns.retakeOf),
+            lte(quizRuns.finalizedAt, through),
+          ),
+        )
+        .orderBy(desc(quizRuns.finalizedAt), desc(quizRuns.startedAt), desc(quizRuns.seed))
+        .limit(1);
+      if (!latest) return { count: 0, latest: undefined };
+      const { count, ...run } = latest;
+      return { count, latest: run };
     },
     async listTimedQuizRuns(
       learnerId,

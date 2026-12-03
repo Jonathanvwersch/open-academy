@@ -125,6 +125,39 @@ test('the quiz store excludes suspended cards from implicit repetition reads and
   expect((await regularStore.getReviewCard(learnerId, 'vectors', 'math'))?.dueAt).toEqual(dueAt);
 });
 
+test('quiz history summary returns the latest eligible original and count for one learner', async () => {
+  const [{ id }, other] = await db
+    .insert(users)
+    .values([{ displayName: 'Quiz history' }, { displayName: 'Other quiz history' }])
+    .returning();
+  learners.push(id, other.id);
+  const store = drizzleLearnerStore(db);
+  const day = new Date('2026-01-02T12:00Z');
+  const earlier = new Date(day.getTime() - 1000);
+  const run = {
+    activityId: null,
+    retakeOf: null,
+    seed: 1,
+    difficulty: 2,
+    plannedMinutes: 10,
+    startedAt: earlier,
+    deadline: day,
+    finalizedAt: day,
+    score: 0.5,
+    xpAwarded: 4,
+  };
+  const original = await store.insertTimedQuiz(id, run, []);
+  await store.insertTimedQuiz(id, { ...run, seed: 2, score: 0.75 }, []);
+  await store.insertTimedQuiz(id, { ...run, retakeOf: original.id, score: 0 }, []);
+  await store.insertTimedQuiz(id, { ...run, finalizedAt: new Date(day.getTime() + 1) }, []);
+  await store.insertTimedQuiz(other.id, run, []);
+  expect(await store.finalizedQuizSummary?.(id, earlier)).toEqual({ count: 0, latest: undefined });
+  expect(await store.finalizedQuizSummary?.(id, day)).toMatchObject({
+    count: 2,
+    latest: { score: 0.75, difficulty: 2, finalizedAt: day },
+  });
+});
+
 test('XP summaries keep source detail for one learner date and streak credit on a net-negative day', async () => {
   const [{ id: learnerId }, { id: otherLearnerId }] = await db
     .insert(users)
