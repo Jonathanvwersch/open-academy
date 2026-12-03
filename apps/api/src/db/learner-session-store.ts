@@ -81,11 +81,19 @@ export function drizzleSessionStore(
 
   return {
     async listSessions(learnerId, query) {
-      return db
+      const rows = db
         .select(sessionFields)
         .from(studySessions)
-        .where(sessionWhere(learnerId, query))
+        .where(
+          and(
+            sessionWhere(learnerId, query),
+            query.localDay
+              ? sql`(${studySessions.startedAt} at time zone ${query.localDay.timeZone})::date = ${query.localDay.date}::date`
+              : undefined,
+          ),
+        )
         .orderBy(desc(studySessions.startedAt));
+      return query.limit === undefined ? rows : rows.limit(query.limit);
     },
     async lockSession(learnerId, sessionId) {
       const [row] = await db

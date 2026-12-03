@@ -1,4 +1,6 @@
 import { newReviewCard } from '@open-academy/engine/internal/memory/fsrs';
+import { activeSessionForDate } from '@open-academy/engine/internal/planner/session-state';
+import { sessionRow } from '@open-academy/engine/internal/store/learner-store.contract';
 import { describeLearnerStoreContract } from '@open-academy/engine/testing';
 import { eq, inArray } from 'drizzle-orm';
 import { afterAll, afterEach, expect, test } from 'vitest';
@@ -159,4 +161,21 @@ test('XP summaries keep source detail for one learner date and streak credit on 
       { localDate: today, sourceKey: 'activity:two', amount: 2, hasPositiveXp: true },
     ]),
   );
+});
+
+test.each([
+  ['2026-03-08T08:00:00Z', '2026-03-09T07:00:00Z'],
+  ['2026-11-01T07:00:00Z', '2026-11-02T08:00:00Z'],
+])('selects the newest active session within the local day starting at %s', async (start, end) => {
+  const [{ id }] = await db.insert(users).values({ displayName: 'Session date' }).returning();
+  learners.push(id);
+  const store = drizzleLearnerStore(db);
+  const first = new Date(start);
+  const next = new Date(end);
+  await store.insertSession(id, sessionRow(new Date(first.getTime() - 1)));
+  await store.insertSession(id, sessionRow(next));
+  expect(await activeSessionForDate(store, id, first, 'America/Los_Angeles')).toBeUndefined();
+  await store.insertSession(id, sessionRow(first));
+  const latest = await store.insertSession(id, sessionRow(new Date(next.getTime() - 1)));
+  expect(await activeSessionForDate(store, id, first, 'America/Los_Angeles')).toEqual(latest);
 });

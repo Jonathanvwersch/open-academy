@@ -19,7 +19,11 @@ export async function activeSessionForDate(
   timezone: string,
 ) {
   const today = localDateKey(now, timezone);
-  const sessions = await store.listSessions(learnerId, { status: 'active' });
+  const sessions = await store.listSessions(learnerId, {
+    status: 'active',
+    localDay: { date: today, timeZone: timezone },
+    limit: 1,
+  });
   return sessions.find(
     (session) => session.startedAt && localDateKey(session.startedAt, timezone) === today,
   );
