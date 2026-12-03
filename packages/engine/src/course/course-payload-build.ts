@@ -24,126 +24,9 @@ import {
   type PaperStatuses,
   type PlacementCreditSet,
   type ProjectStatuses,
-  type ReviewCardsByConcept,
   type RunRecords,
 } from './course-payload.js';
-
-function buildUnits(
-  index: ContentIndex,
-  course: IndexedCourse,
-  masteryRecords: MasteryRecords,
-  runs: RunRecords,
-  paperStatuses: PaperStatuses,
-  projectStatuses: ProjectStatuses,
-  placedOutConcepts: PlacementCreditSet,
-  remediationFlags: SchedulerState['remediationFlags'],
-  reviewCardsByConcept: ReviewCardsByConcept,
-) {
-  const topicState = courseTopicState(
-    index,
-    masteryRecords,
-    runs,
-    placedOutConcepts,
-    remediationFlags,
-  );
-  const masteryByKey = new Map(
-    masteryRecords.map((record) => [masteryKey(record.conceptId, record.dimension), record]),
-  );
-  const runsByConcept = new Map(runs.map((run) => [run.conceptId, run]));
-  return course.units.map((unit, unitIndex) => {
-    const project = unit.project ? index.projectsById.get(unit.project) : undefined;
-    return {
-      unit: unitIndex + 1,
-      title: unit.title,
-      intro: unit.intro ?? '',
-      project: project
-        ? {
-            id: project.id,
-            title: project.title,
-            authored: project.status === 'authored' && project.tests.length > 0,
-            available: projectReady(project, masteryByKey, runs, index),
-            status: projectStatuses.get(project.id) ?? 'not_started',
-          }
-        : null,
-      papers: (unit.papers ?? []).flatMap((paperId) => {
-        const paper = index.papersById.get(paperId);
-        return paper
-          ? [
-              {
-                id: paper.id,
-                title: paper.title,
-                authors: paper.authors,
-                year: paper.year,
-                estMinutes: paper.est_minutes,
-                status: paperStatuses.get(paper.id) ?? 'not_started',
-              },
-            ]
-          : [];
-      }),
-      topics: unit.concepts.map((conceptId, topicIndex) => {
-        const concept = index.conceptsById.get(conceptId);
-        if (!concept) {
-          return {
-            number: courseTopicPosition(unitIndex, topicIndex),
-            conceptId,
-            title: conceptId,
-            hasLesson: false,
-            status: 'not_started' as const,
-            mastery: 'Not started' as const,
-            placedOut: false,
-            buildsOn: [],
-            leadsTo: [],
-            leadsToMore: 0,
-          };
-        }
-        const { status, dimensionStates, placedOut, movedBack, missingPrereqs, retry } =
-          topicState(concept);
-        const reviewCards = reviewCardsByConcept.get(conceptId) ?? [];
-        const nextReview = nextReviewAt(reviewCards);
-        const needs = missingPrereqs
-          .sort((left, right) => compareOutlinePosition(left.id, right.id, index, course.id))
-          .map((prerequisite) => ({
-            id: prerequisite.id,
-            title: index.conceptsById.get(prerequisite.id)?.title ?? prerequisite.id,
-            ...(runsByConcept.get(prerequisite.id)?.status === 'quiz' ? { quiz: true } : {}),
-          }));
-        const buildsOn = [...concept.prereqs]
-          .sort((left, right) => compareOutlinePosition(left.id, right.id, index, course.id))
-          .map((prerequisite) => ({
-            id: prerequisite.id,
-            title: index.conceptsById.get(prerequisite.id)?.title ?? prerequisite.id,
-          }));
-        const nextConcepts = index.outlineDependentsById.get(concept.id) ?? [];
-        const mastery: CourseTopic['mastery'] =
-          status === 'complete'
-            ? hasFullMastery(reviewCards)
-              ? 'Full mastery'
-              : 'Baseline mastery'
-            : masteryLabel(lowestMasteryState(dimensionStates));
-        return {
-          number: courseTopicPosition(unitIndex, topicIndex),
-          conceptId,
-          title: concept.title,
-          ...(concept.supplemental ? { supplemental: true as const } : {}),
-          hasLesson: index.lessonsByConcept.has(concept.id),
-          status,
-          ...(retry ? { retry } : {}),
-          mastery,
-          ...(nextReview ? { nextReviewAt: nextReview } : {}),
-          placedOut,
-          ...(movedBack ? { movedBack } : {}),
-          buildsOn,
-          leadsTo: nextConcepts.slice(0, 3).map((candidate) => ({
-            id: candidate.id,
-            title: candidate.title,
-          })),
-          leadsToMore: Math.max(0, nextConcepts.length - 3),
-          ...(status === 'locked' ? { needs } : {}),
-        };
-      }),
-    };
-  });
-}
+import { completedTopicIds, countCourseTopics } from './course-topic-counts.js';
 
 export function buildCoursePayload(
   index: ContentIndex,
@@ -165,39 +48,6 @@ export function buildCoursePayload(
   const activeCourse = activeCourseFor(index, activeCourseId);
   const resolvedCourseId = activeCourse?.id;
   const reviewCardsByConcept = groupActiveReviewCards(reviewCards);
-  const unitsForCourse = (course: IndexedCourse) =>
-    buildUnits(
-      index,
-      course,
-      masteryRecords,
-      runs,
-      paperStatuses,
-      projectStatuses,
-      placedOutConcepts,
-      remediationFlags,
-      reviewCardsByConcept,
-    );
-  const activeUnits = activeCourse ? unitsForCourse(activeCourse) : [];
-  const firstTopicById = new Map<string, CourseTopic>();
-  const courses = index.courses.map((course) => {
-    const units = course === activeCourse ? activeUnits : unitsForCourse(course);
-    const topics = units.flatMap((unit) => unit.topics);
-    for (const topic of topics) {
-      if (!firstTopicById.has(topic.conceptId)) firstTopicById.set(topic.conceptId, topic);
-    }
-    const progressTopics = topics.filter(
-      (topic) => index.conceptsById.get(topic.conceptId)?.status !== 'stub',
-    );
-    return {
-      id: course.id,
-      title: course.title,
-      description: course.description,
-      topicsDone: progressTopics.filter((topic) => topic.status === 'complete').length,
-      topicsTotal: progressTopics.length,
-      active: course.id === resolvedCourseId,
-      started: startedCourseIds.has(course.id),
-    };
-  });
   const topicState = courseTopicState(
     index,
     masteryRecords,
@@ -205,13 +55,127 @@ export function buildCoursePayload(
     placedOutConcepts,
     remediationFlags,
   );
+  const masteryByKey = new Map(
+    masteryRecords.map((record) => [masteryKey(record.conceptId, record.dimension), record]),
+  );
+  const runsByConcept = new Map(runs.map((run) => [run.conceptId, run]));
+  const buildTopic = (conceptId: string, course: IndexedCourse, number: string): CourseTopic => {
+    const concept = index.conceptsById.get(conceptId);
+    if (!concept) {
+      return {
+        number,
+        conceptId,
+        title: conceptId,
+        hasLesson: false,
+        status: 'not_started' as const,
+        mastery: 'Not started' as const,
+        placedOut: false,
+        buildsOn: [],
+        leadsTo: [],
+        leadsToMore: 0,
+      };
+    }
+    const { status, dimensionStates, placedOut, movedBack, missingPrereqs, retry } =
+      topicState(concept);
+    const reviewCards = reviewCardsByConcept.get(conceptId) ?? [];
+    const nextReview = nextReviewAt(reviewCards);
+    const needs = missingPrereqs
+      .sort((left, right) => compareOutlinePosition(left.id, right.id, index, course.id))
+      .map((prerequisite) => ({
+        id: prerequisite.id,
+        title: index.conceptsById.get(prerequisite.id)?.title ?? prerequisite.id,
+        ...(runsByConcept.get(prerequisite.id)?.status === 'quiz' ? { quiz: true } : {}),
+      }));
+    const buildsOn = [...concept.prereqs]
+      .sort((left, right) => compareOutlinePosition(left.id, right.id, index, course.id))
+      .map((prerequisite) => ({
+        id: prerequisite.id,
+        title: index.conceptsById.get(prerequisite.id)?.title ?? prerequisite.id,
+      }));
+    const nextConcepts = index.outlineDependentsById.get(concept.id) ?? [];
+    const mastery: CourseTopic['mastery'] =
+      status === 'complete'
+        ? hasFullMastery(reviewCards)
+          ? 'Full mastery'
+          : 'Baseline mastery'
+        : masteryLabel(lowestMasteryState(dimensionStates));
+    return {
+      number,
+      conceptId,
+      title: concept.title,
+      ...(concept.supplemental ? { supplemental: true as const } : {}),
+      hasLesson: index.lessonsByConcept.has(concept.id),
+      status,
+      ...(retry ? { retry } : {}),
+      mastery,
+      ...(nextReview ? { nextReviewAt: nextReview } : {}),
+      placedOut,
+      ...(movedBack ? { movedBack } : {}),
+      buildsOn,
+      leadsTo: nextConcepts.slice(0, 3).map((candidate) => ({
+        id: candidate.id,
+        title: candidate.title,
+      })),
+      leadsToMore: Math.max(0, nextConcepts.length - 3),
+      ...(status === 'locked' ? { needs } : {}),
+    };
+  };
+  const activeUnits =
+    activeCourse?.units.map((unit, unitIndex) => {
+      const project = unit.project ? index.projectsById.get(unit.project) : undefined;
+      return {
+        unit: unitIndex + 1,
+        title: unit.title,
+        intro: unit.intro ?? '',
+        project: project
+          ? {
+              id: project.id,
+              title: project.title,
+              authored: project.status === 'authored' && project.tests.length > 0,
+              available: projectReady(project, masteryByKey, runs, index),
+              status: projectStatuses.get(project.id) ?? 'not_started',
+            }
+          : null,
+        papers: (unit.papers ?? []).flatMap((paperId) => {
+          const paper = index.papersById.get(paperId);
+          return paper
+            ? [
+                {
+                  id: paper.id,
+                  title: paper.title,
+                  authors: paper.authors,
+                  year: paper.year,
+                  estMinutes: paper.est_minutes,
+                  status: paperStatuses.get(paper.id) ?? 'not_started',
+                },
+              ]
+            : [];
+        }),
+        topics: unit.concepts.map((id, topicIndex) =>
+          buildTopic(id, activeCourse, courseTopicPosition(unitIndex, topicIndex)),
+        ),
+      };
+    }) ?? [];
+  const complete = completedTopicIds(index, masteryRecords, runs);
+  const courses = index.courses.map((course) => ({
+    id: course.id,
+    title: course.title,
+    description: course.description,
+    ...countCourseTopics(
+      index,
+      course.units.flatMap((unit) => unit.concepts),
+      complete,
+    ),
+    active: course.id === resolvedCourseId,
+    started: startedCourseIds.has(course.id),
+  }));
   const foundations = activeCourse
     ? courseFoundations(index, resolvedCourseId)
         .filter((concept) => topicState(concept).status !== 'complete')
         .map((concept, indexInFoundations) => {
-          const topic = firstTopicById.get(concept.id);
-          return topic
-            ? { ...topic, number: `F${indexInFoundations + 1}` }
+          const source = foundationSourceCourse(index, concept.id);
+          return source
+            ? buildTopic(concept.id, source, `F${indexInFoundations + 1}`)
             : {
                 number: `F${indexInFoundations + 1}`,
                 conceptId: concept.id,
