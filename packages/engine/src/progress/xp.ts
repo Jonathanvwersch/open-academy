@@ -143,13 +143,21 @@ export function averageDailyXp(events: readonly XpEventDate[], todayLocal: strin
   return total / 14;
 }
 
+const dateFormatters = new Map<string, Intl.DateTimeFormat>();
+
 export function localDateKey(date: Date, timeZone: string): string {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(date);
+  let formatter = dateFormatters.get(timeZone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    });
+    if (dateFormatters.size >= 64) dateFormatters.clear();
+    dateFormatters.set(timeZone, formatter);
+  }
+  const parts = formatter.formatToParts(date);
   const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
   return `${values.year}-${values.month}-${values.day}`;
 }

@@ -43,12 +43,20 @@ export function buildProgress(input: {
     attemptId: event.attemptId ?? undefined,
     createdAt: toIso(event.createdAt),
   }));
+  // Submissions arrive newest first. Omitted checks retain their last reported result.
+  const reportedByProject = new Map<string, Set<string>>();
   const labFailures = input.submissions.flatMap((submission) => {
     const project = content.projectsById.get(submission.projectId);
     if (!project) return [];
+    const reported = reportedByProject.get(project.id) ?? new Set<string>();
+    reportedByProject.set(project.id, reported);
     const failed = new Set(
       ((submission.results as { tests?: Array<{ id: string; passed: boolean }> }).tests ?? [])
-        .filter((test) => !test.passed)
+        .filter((test) => {
+          if (reported.has(test.id)) return false;
+          reported.add(test.id);
+          return !test.passed;
+        })
         .map((test) => test.id),
     );
     const conceptIds = project.tests

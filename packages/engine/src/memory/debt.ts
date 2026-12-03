@@ -35,6 +35,7 @@ export interface LearningDebt {
 export function deriveLearningDebt(input: {
   mastery: MasteryRecord[];
   events: MasteryEvent[];
+  /** Most recent attempts first. */
   attempts: DebtAttempt[];
   remediationFlags: OpenRemediationFlag[];
   labFailures?: LabFailure[];
@@ -94,7 +95,7 @@ export function deriveLearningDebt(input: {
   }
 
   for (const [key, attempts] of attemptsByKey) {
-    const lastThreeCorrect = attempts.filter((attempt) => attempt.correct > 0).slice(-3);
+    const lastThreeCorrect = attempts.filter((attempt) => attempt.correct > 0).slice(0, 3);
     if (
       lastThreeCorrect.length === 3 &&
       lastThreeCorrect.reduce((sum, attempt) => sum + attempt.hintsUsed, 0) / 3 >= 2

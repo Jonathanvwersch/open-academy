@@ -1,3 +1,5 @@
+import { transformMarkdownProse } from './markdown.js';
+
 export const TUTOR_QUESTION_MAX_LENGTH = 8000;
 
 export function tutorQuestionTooLongMessage(): string {
@@ -28,20 +30,13 @@ function repairMathControlCharacters(markdown: string): string {
   );
 }
 
-function repairBacktickedMath(markdown: string): string {
-  return markdown
-    .split('```')
-    .map((segment, index) => {
-      if (index % 2 === 1) return segment;
-      return segment
-        .replace(/(?<!`)`(\$[^$`\n]+\$)`(?!`)/g, '$1')
-        .replace(/(?<!`)`([^`\n]+)`(?!`)/g, (match, content: string) => {
-          const latexCommand = /\\[A-Za-z]{2,}/.test(content);
-          const numericExpression = /^(?=.*\d)[0-9 ,./+^()-]+$/.test(content);
-          return latexCommand || numericExpression ? `$${content}$` : match;
-        });
-    })
-    .join('```');
+function repairBacktickedMath(span: string): string {
+  const content = /^`([^`\n]+)`$/.exec(span)?.[1];
+  if (!content) return span;
+  if (/^\$[^$]+\$$/.test(content)) return content;
+  const latexCommand = /\\[A-Za-z]{2,}/.test(content) && !/["'`]/.test(content);
+  const numericExpression = /^(?=.*\d)[0-9 ,./+^()-]+$/.test(content);
+  return latexCommand || numericExpression ? `$${content}$` : span;
 }
 
 function replaceTextDashes(markdown: string): string {
@@ -72,15 +67,14 @@ function replaceTutorDashesOutsideProtectedSpans(markdown: string): string {
 }
 
 export function replaceTutorDashes(md: string): string {
-  return md
-    .split('```')
-    .map((segment, index) =>
-      index % 2 === 1 ? segment : replaceTutorDashesOutsideProtectedSpans(segment),
-    )
-    .join('```');
+  return transformMarkdownProse(md, replaceTutorDashesOutsideProtectedSpans);
 }
 
 export function repairTutorMarkdown(md: string): string {
+  return transformMarkdownProse(md, repairTutorProse, repairBacktickedMath);
+}
+
+function repairTutorProse(md: string) {
   const repaired = md
     .replace(/([\s\S])([0-9a-fA-F]{2})/g, (match, control: string, hex: string) => {
       const code = control.charCodeAt(0);
@@ -100,5 +94,5 @@ export function repairTutorMarkdown(md: string): string {
         : character;
     })
     .replace(/(?<!\$)\$\$([^$\n]+)\$(?!\$)/g, (_match, math: string) => `$${math}$`);
-  return replaceTutorDashes(repairBacktickedMath(repairedMath));
+  return replaceTutorDashesOutsideProtectedSpans(repairedMath);
 }

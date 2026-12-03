@@ -5,7 +5,6 @@ import {
   bigint,
   boolean,
   check,
-  customType,
   index,
   integer,
   jsonb,
@@ -601,18 +600,30 @@ export const projectProgress = pgTable(
   (table) => [primaryKey({ columns: [table.userId, table.projectId] })],
 );
 
-export const projectSubmissions = pgTable('project_submissions', {
-  id: uuid('id').primaryKey().defaultRandom(),
-  userId: uuid('user_id')
-    .notNull()
-    .references(() => users.id, { onDelete: 'cascade' }),
-  projectId: text('project_id').notNull(),
-  results: jsonb('results').notNull(),
-  passed: integer('passed').notNull(),
-  total: integer('total').notNull(),
-  metrics: jsonb('metrics').$type<Record<string, number>>().notNull().default({}),
-  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
-});
+export const projectSubmissions = pgTable(
+  'project_submissions',
+  {
+    seq: bigint('seq', { mode: 'number' }).generatedAlwaysAsIdentity(),
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    projectId: text('project_id').notNull(),
+    results: jsonb('results').notNull(),
+    passed: integer('passed').notNull(),
+    total: integer('total').notNull(),
+    metrics: jsonb('metrics').$type<Record<string, number>>().notNull().default({}),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  },
+  (table) => [
+    index('project_submissions_latest_idx').on(
+      table.userId,
+      table.projectId,
+      table.createdAt.desc(),
+      table.seq.desc(),
+    ),
+  ],
+);
 
 export const tutorThreads = pgTable(
   'tutor_threads',
@@ -650,6 +661,7 @@ export const tutorMessages = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
   },
   (table) => [
+    index('tutor_messages_thread_seq_idx').on(table.threadId, table.seq),
     uniqueIndex('tutor_messages_thread_client_unique').on(table.threadId, table.clientId),
     index('tutor_messages_problem_assistant_idx')
       .on(table.userId, table.lessonProblemId)
@@ -677,24 +689,7 @@ export const llmCalls = pgTable(
   (table) => [index('llm_calls_user_created_idx').on(table.userId, table.createdAt)],
 );
 
-const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => 'bytea' });
-
-export const paperFiles = pgTable('paper_files', {
-  paperId: text('paper_id').primaryKey(),
-  bytes: bytea('bytes').notNull(),
-  sha256: text('sha256').notNull(),
-  fetchedAt: timestamp('fetched_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
-});
-
-export const paperPages = pgTable(
-  'paper_pages',
-  {
-    paperId: text('paper_id').notNull(),
-    page: integer('page').notNull(),
-    text: text('text').notNull(),
-  },
-  (table) => [primaryKey({ columns: [table.paperId, table.page] })],
-);
+export { paperFiles, paperPages } from './paper-cache-schema.js';
 
 export const paperProgress = pgTable(
   'paper_progress',
@@ -712,10 +707,7 @@ export const paperProgress = pgTable(
     completedAt: timestamp('completed_at', { withTimezone: true, mode: 'date' }),
     updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
   },
-  (table) => [
-    primaryKey({ columns: [table.userId, table.paperId] }),
-    uniqueIndex('paper_progress_user_paper_unique').on(table.userId, table.paperId),
-  ],
+  (table) => [primaryKey({ columns: [table.userId, table.paperId] })],
 );
 
 export const authSessions = pgTable('auth_sessions', {

@@ -20,7 +20,6 @@ export function memoryStore(seed: MemorySeed = {}): MemoryLearnerStore {
       learners: new Map(),
       settings: structuredClone(new Map(seed.settings)),
       hints: structuredClone(new Map(seed.hints)),
-      projectProgress: new Map(),
       projectSubmissions: structuredClone(new Map(seed.projectSubmissions)),
       paperProgress: new Map(),
       revisions: new Map(),
@@ -38,6 +37,11 @@ export function memoryStore(seed: MemorySeed = {}): MemoryLearnerStore {
       sessionCount: 0,
       activityCount: 0,
       projectSubmissionCount: 0,
+      seededSubmissionIds: new Set(
+        Array.from(seed.projectSubmissions?.values() ?? []).flatMap((rows) =>
+          rows.map((row) => row.id),
+        ),
+      ),
       lessonRunCount: 0,
       lessonProblemCount: 0,
       lessonQuizCount: 0,
@@ -171,12 +175,6 @@ function scopedStore(
           if (settings) data.settings.set(learnerId, settings);
           const hints = snapshot.hints.get(learnerId);
           if (hints) data.hints.set(learnerId, hints);
-          if (snapshot.projectProgress.has(learnerId)) {
-            data.projectProgress.set(
-              learnerId,
-              snapshot.projectProgress.get(learnerId) ?? new Map(),
-            );
-          }
           if (snapshot.projectSubmissions.has(learnerId)) {
             data.projectSubmissions.set(
               learnerId,

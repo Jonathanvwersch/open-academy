@@ -83,10 +83,6 @@ export type StoreState = {
   learners: Map<string, LearnerState>;
   settings: Map<string, Settings>;
   hints: Map<string, readonly Hint[]>;
-  projectProgress: Map<
-    string,
-    Map<string, { status: CourseProjectProgress['status']; completedAt: Date | null }>
-  >;
   projectSubmissions: Map<string, readonly SeededProjectSubmission[]>;
   paperProgress: Map<string, Map<string, PaperProgressRecord>>;
   revisions: Map<string, number>;
@@ -105,6 +101,7 @@ export type IdCounters = {
   sessionCount: number;
   activityCount: number;
   projectSubmissionCount: number;
+  seededSubmissionIds: Set<string>;
   lessonRunCount: number;
   lessonProblemCount: number;
   lessonQuizCount: number;

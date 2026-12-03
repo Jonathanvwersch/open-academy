@@ -1,7 +1,6 @@
 import type { ContentIndex } from '@open-academy/engine';
-import { localDateKey } from '@open-academy/engine';
 import { EngineLearnerRepository, type EngineUser } from '@open-academy/engine/store';
-import { asc, eq } from 'drizzle-orm';
+import { and, asc, eq, ne, sql } from 'drizzle-orm';
 import type { Context } from 'hono';
 import { Hono } from 'hono';
 import { env } from '../config.js';
@@ -44,7 +43,12 @@ export function createApiRoutes(deps: {
   const content = () => {
     contentPromise ??= deps.content
       ? Promise.resolve(deps.content)
-      : import('../content/load.js').then(({ loadContent }) => loadContent());
+      : import('../content/load.js')
+          .then(({ loadContent }) => loadContent())
+          .catch((error) => {
+            contentPromise = undefined;
+            throw error;
+          });
     return contentPromise;
   };
   const db = deps.db;
@@ -65,17 +69,21 @@ export function createApiRoutes(deps: {
     const timeZone = isValidTimeZone(requestedTimeZone) ? requestedTimeZone : user.timezone;
     if (timeZone !== user.timezone) {
       await db.transaction(async (tx) => {
-        await tx.update(users).set({ timezone: timeZone }).where(eq(users.id, user.id));
-        const events = await tx
-          .select({ id: xpEvents.id, earnedAt: xpEvents.earnedAt })
-          .from(xpEvents)
-          .where(eq(xpEvents.userId, user.id));
-        for (const event of events) {
-          await tx
-            .update(xpEvents)
-            .set({ localDate: localDateKey(event.earnedAt, timeZone) })
-            .where(eq(xpEvents.id, event.id));
-        }
+        const changed = await tx
+          .update(users)
+          .set({ timezone: timeZone })
+          .where(and(eq(users.id, user.id), ne(users.timezone, timeZone)))
+          .returning({ id: users.id });
+        if (!changed.length) return;
+        const zone = new Intl.DateTimeFormat('en-US', { timeZone }).resolvedOptions().timeZone;
+        const localTime = /^[+-]/.test(zone)
+          ? sql`timezone(${zone}::interval, ${xpEvents.earnedAt})`
+          : sql`timezone(${zone}::text, ${xpEvents.earnedAt})`;
+        const localDate = sql`to_char(${localTime}, 'YYYY-MM-DD')`;
+        await tx
+          .update(xpEvents)
+          .set({ localDate })
+          .where(and(eq(xpEvents.userId, user.id), ne(xpEvents.localDate, localDate)));
       });
     }
     context.set('userId', user.id);

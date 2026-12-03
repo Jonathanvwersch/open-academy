@@ -1,5 +1,5 @@
 {
-  "id": "0962f43f-edbf-4c69-8bc3-412613c92b01",
+  "id": "485b8643-c555-4238-99b6-9ae0d4ae08ef",
   "prevId": "730018bb-a92b-4af0-af35-78ff83572b98",
   "version": "7",
   "dialect": "postgresql",
@@ -644,13 +644,6 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
-        },
-        "application_check": {
-          "name": "application_check",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
         },
         "practice_only": {
           "name": "practice_only",
@@ -1687,29 +1680,7 @@
           "default": "now()"
         }
       },
-      "indexes": {
-        "paper_progress_user_paper_unique": {
-          "name": "paper_progress_user_paper_unique",
-          "columns": [
-            {
-              "expression": "user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "paper_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
+      "indexes": {},
       "foreignKeys": {
         "paper_progress_user_id_users_id_fk": {
           "name": "paper_progress_user_id_users_id_fk",
@@ -2029,6 +2000,23 @@
       "name": "project_submissions",
       "schema": "",
       "columns": {
+        "seq": {
+          "name": "seq",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "project_submissions_seq_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
         "id": {
           "name": "id",
           "type": "uuid",
@@ -2081,7 +2069,41 @@
           "default": "now()"
         }
       },
-      "indexes": {},
+      "indexes": {
+        "project_submissions_latest_idx": {
+          "name": "project_submissions_latest_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "project_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            },
+            {
+              "expression": "seq",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
       "foreignKeys": {
         "project_submissions_user_id_users_id_fk": {
           "name": "project_submissions_user_id_users_id_fk",
@@ -3174,6 +3196,27 @@
         }
       },
       "indexes": {
+        "tutor_messages_thread_seq_idx": {
+          "name": "tutor_messages_thread_seq_idx",
+          "columns": [
+            {
+              "expression": "thread_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "seq",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "tutor_messages_thread_client_unique": {
           "name": "tutor_messages_thread_client_unique",
           "columns": [

@@ -45,6 +45,7 @@ export function generateCandidates(
     state.lessonRuns ?? [],
     content,
   );
+  const runByConcept = new Map(state.lessonRuns?.map((run) => [run.conceptId, run]));
   const recentIds = recentlySeenExerciseIds(state, now);
   for (const concept of courseContexts.length ? content.concepts : []) {
     if (concept.status === 'stub') {
@@ -64,9 +65,9 @@ export function generateCandidates(
       prereqsReady &&
       states.some((record) => record?.state === 'introduced' || record?.state === 'assisted');
     const hasKnowledgePointLesson = hasKnowledgePointLessonContent(concept.id, content);
-    const lessonRun = state.lessonRuns?.find((run) => run.conceptId === concept.id);
+    const lessonRun = runByConcept.get(concept.id);
     const lessonRunStatus = lessonRun?.status;
-    const retryEligible = lessonRetryEligible(state, concept.id, now);
+    const retryEligible = lessonRetryEligible(state, lessonRun, now);
     if (lessonRunStatus === 'needs_retry' && !retryEligible) continue;
     const shouldResumeLesson =
       newConceptIds.has(concept.id) &&

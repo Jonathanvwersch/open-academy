@@ -17,7 +17,7 @@ import {
   xpEvents,
 } from '../../src/db/schema.js';
 import type { PaperFetcher } from '../../src/features/papers/fetcher.js';
-import { extractPaperPages } from '../../src/features/papers/service.js';
+import { readPaperPages } from '../../src/features/papers/service.js';
 import { FakeProvider } from '../../src/features/tutor/provider.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -53,11 +53,11 @@ beforeAll(async () => {
     tutorProvider: new FakeProvider(undefined, undefined, new Error('provider offline')),
     paperFetcher: fetcher,
   });
-  pdfBytes = new Uint8Array(await readFile('tests/fixtures/papers/fixture-paper-one.pdf'));
 });
 
 beforeEach(async () => {
   fetchCount = 0;
+  pdfBytes = new Uint8Array(await readFile('tests/fixtures/papers/fixture-paper-one.pdf'));
   await db.delete(users);
   await db.delete(paperFiles);
   await db.delete(paperPages);
@@ -97,8 +97,37 @@ test('sequential PDF requests fetch once and cache the PDF', async () => {
   expect(first.status).toBe(200);
   expect(second.status).toBe(200);
   expect(first.headers.get('content-type')).toBe('application/pdf');
-  expect(first.headers.get('cache-control')).toBe('private, max-age=86400');
+  expect(first.headers.get('cache-control')).toBe('private, no-cache');
   expect(fetchCount).toBe(1);
+});
+
+test('replacing a source refreshes bytes and drops extracted text while retaining notes', async () => {
+  const paper = content.papersById.get('fixture-paper-one');
+  if (!paper) throw new Error('Missing test paper');
+  const url = `/api/papers/${paper.id}/pdf`;
+  const original = await app.request(url);
+  const tag = original.headers.get('etag');
+  if (!tag) throw new Error('Missing ETag');
+  expect((await app.request(url, { headers: { 'if-none-match': tag } })).status).toBe(304);
+  await readPaperPages(db, paper, 1);
+  await db.insert(paperProgress).values({ userId, paperId: paper.id, notes: { claim: 'Keep' } });
+  const revised = { ...paper, source: { url: 'https://arxiv.org/pdf/updated-version' } };
+  const revisedApp = createApp({
+    db,
+    content: { ...content, papersById: new Map(content.papersById).set(paper.id, revised) },
+    tutorProvider: null,
+    paperFetcher: fetcher,
+  });
+  pdfBytes = new Uint8Array([...pdfBytes, 10]);
+  try {
+    const replacement = await revisedApp.request(url, { headers: { 'if-none-match': tag } });
+    expect(replacement.status).toBe(200);
+    expect(replacement.headers.get('etag')).not.toBe(tag);
+    expect(await db.select().from(paperPages)).toEqual([]);
+    expect((await db.select().from(paperProgress))[0].notes).toEqual({ claim: 'Keep' });
+  } finally {
+    pdfBytes = pdfBytes.slice(0, -1);
+  }
 });
 
 test('concurrent PDF cache misses share one upstream fetch', async () => {
@@ -121,10 +150,15 @@ test('PDF route returns 502 for non-PDF and over-cap fetches', async () => {
 });
 
 test('paper page extraction skips PDF parsing when pages are already stored', async () => {
-  const fixtureBytes = new Uint8Array(
-    await readFile('tests/fixtures/papers/fixture-paper-one.pdf'),
-  );
-  await extractPaperPages(db, 'fixture-paper-one', fixtureBytes);
+  await app.request('/api/papers/fixture-paper-one/pdf');
+  const paper = content.papersById.get('fixture-paper-one');
+  if (!paper) throw new Error('Missing test paper');
+  const [first, last] = await Promise.all([
+    readPaperPages(db, paper, 1),
+    readPaperPages(db, paper, 3),
+  ]);
+  expect(first).toHaveLength(2);
+  expect(last).toHaveLength(1);
   const rows = await db
     .select()
     .from(paperPages)
@@ -133,7 +167,16 @@ test('paper page extraction skips PDF parsing when pages are already stored', as
   const loader = vi.fn(async (_bytes: Uint8Array) => {
     throw new Error('Cached paper pages should skip PDF parsing.');
   });
-  await extractPaperPages(db, 'fixture-paper-one', fixtureBytes, loader);
+  expect(await readPaperPages(db, paper, 4, loader)).toEqual([]);
+  expect(await readPaperPages(db, paper, 1, loader)).toEqual(first);
+  expect(
+    await readPaperPages(
+      db,
+      { ...paper, source: { url: 'https://arxiv.org/pdf/changed' } },
+      1,
+      loader,
+    ),
+  ).toEqual([]);
   expect(loader).not.toHaveBeenCalled();
 });
 

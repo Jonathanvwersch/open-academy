@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent } from '../../components/ui/card.js';
-import { useReportCurrentCourse } from '../../lib/current-course.js';
 import { useReportLearningActivity } from '../../lib/current-learning-activity.js';
 import { invalidateSessionPlanQueries } from '../course/queries.js';
 import { exerciseQueryOptions } from '../exercises/queries.js';
@@ -28,7 +27,6 @@ export function LessonReviewPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const reviewQuery = useSuspenseQuery(lessonReviewQueryOptions(conceptId));
-  useReportCurrentCourse(reviewQuery.data.course?.id ?? null);
   // Observe newer answers already in the cache without fetching the full run for a read-only page.
   const cachedRun = useQuery({ ...lessonRunQueryOptions(conceptId), enabled: false });
   const { lesson, checkAnswers, conceptTitle } = reviewQuery.data;

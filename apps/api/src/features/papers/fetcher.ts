@@ -11,6 +11,10 @@ const ALLOWED_HOSTS = new Set([
   'people.math.harvard.edu',
 ]);
 
+export function paperSourceKey(paper: IndexedPaper) {
+  return 'arxiv' in paper.source ? `arxiv:${paper.source.arxiv}` : paper.source.url;
+}
+
 export interface PaperFetcher {
   fetch(paper: IndexedPaper): Promise<Uint8Array>;
 }

@@ -129,3 +129,25 @@ it('matches catalog counts to course detail without reading detail-only records'
     );
   }
 });
+
+it('dates catalog courses by their most recent direct study', async () => {
+  const { learner, learnerId, store } = await completedCourseLearner();
+  const assessed = new Date('2026-01-16T12:00:00Z');
+  await store.saveMastery(learnerId, {
+    ...initialMastery('linear-models', 'conceptual'),
+    lastAssessedAt: assessed.toISOString(),
+  });
+  await store.saveMastery(learnerId, {
+    ...initialMastery('vectors', 'conceptual'),
+    inferred: true,
+    lastAssessedAt: '2026-01-17T12:00:00Z',
+  });
+  const catalog = (await learner.courseCatalog()).body as CourseCatalogPayload;
+  const courses = catalog.subjects.flatMap((subject) => subject.courses);
+  expect(courses.find(({ id }) => id === 'fixture-course')?.lastStudiedAt).toBe(assessed.getTime());
+  // Linear models belongs to both fixture courses.
+  expect(courses.find(({ id }) => id === 'fixture-switching-course')?.lastStudiedAt).toBe(
+    assessed.getTime(),
+  );
+  expect(courses.find(({ id }) => id === 'fixture-third-course')?.lastStudiedAt).toBeNull();
+});

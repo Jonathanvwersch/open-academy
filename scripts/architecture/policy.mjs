@@ -73,7 +73,7 @@ export const simulatorBuiltins = new Set(['node:fs/promises', 'node:path', 'node
 
 export const sourceLineAllowlist = {
   'apps/api/src/db/schema.ts': {
-    max: 726,
+    max: 718,
     reason: 'Drizzle schemas and relations stay together for migration tooling.',
   },
   'apps/api/tests/content/content.test.ts': {
@@ -133,11 +133,11 @@ export const sourceLineAllowlist = {
     reason: 'Large quiz-command tests remain untouched for PR C.',
   },
   'packages/engine/src/store/learner-store.contract.ts': {
-    max: 1949,
+    max: 1942,
     reason: 'The learner-store contract suite remains untouched for PR C.',
   },
   'tests/e2e/app-sidebar.spec.ts': {
-    max: 1183,
+    max: 740,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/layout.spec.ts': {
@@ -149,7 +149,7 @@ export const sourceLineAllowlist = {
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/lesson-runner.spec.ts': {
-    max: 2721,
+    max: 2720,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/lesson-step-navigation.spec.ts': {
