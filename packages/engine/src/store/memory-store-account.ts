@@ -119,7 +119,8 @@ export function memoryAccountStore({
     async sumQuizEligibleXp(learnerId, through, lastQuizAt) {
       assertOpen();
       const state = data.learners.get(learnerId);
-      const result = { throughLastQuiz: 0, sinceLastQuiz: 0 };
+      let total = 0;
+      let throughLastQuiz = 0;
       const prefix = 'activity:';
       for (const event of state?.xpEvents.values() ?? []) {
         if (event.earnedAt > through) continue;
@@ -135,12 +136,11 @@ export function memoryAccountStore({
             activity?.kind === 'multistep') &&
             state?.sessions.has(activity.sessionId))
         ) {
-          result[
-            lastQuizAt && event.earnedAt <= lastQuizAt ? 'throughLastQuiz' : 'sinceLastQuiz'
-          ] += event.amount;
+          total += event.amount;
+          if (lastQuizAt && event.earnedAt <= lastQuizAt) throughLastQuiz += event.amount;
         }
       }
-      return result;
+      return { throughLastQuiz, sinceLastQuiz: total - throughLastQuiz };
     },
     async insertXpEventOnce(learnerId, event) {
       assertOpen();

@@ -88,12 +88,8 @@ export async function quizOffer(
     finalizedQuizSummary(store, learnerId, now),
     store.listTimedQuizRuns(learnerId, { active: true }),
   ]);
-  const { throughLastQuiz, sinceLastQuiz } = await store.sumQuizEligibleXp(
-    learnerId,
-    now,
-    previous?.finalizedAt ?? undefined,
-  );
-  const xpBalance = quizXpBalance(throughLastQuiz + sinceLastQuiz, count);
+  const eligibleXp = await store.sumQuizEligibleXp(learnerId, now);
+  const xpBalance = quizXpBalance(eligibleXp.sinceLastQuiz, count);
   if (active) return { xpBalance, active, plannedMinutes: active.plannedMinutes };
   if (xpBalance < QUIZ_XP_INTERVAL) return { xpBalance };
 

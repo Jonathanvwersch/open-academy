@@ -126,7 +126,7 @@ test('offers and starts one timed quiz using eligible XP, with its accommodation
     earnedAt: deadline,
   });
   expect(await offer()).toEqual({ xpBalance: 145 });
-  expect(xpTotals).toHaveBeenLastCalledWith(learnerId, startedAt, undefined);
+  expect(xpTotals).toHaveBeenLastCalledWith(learnerId, startedAt);
   expect(xpReads).not.toHaveBeenCalled();
   expect(activityReads).not.toHaveBeenCalled();
   activityReads.mockRestore();
