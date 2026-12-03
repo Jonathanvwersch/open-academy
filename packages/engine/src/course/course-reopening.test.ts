@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import type { CourseCatalogPayload, CourseDetailPayload, CoursePayload } from '../api/course.js';
 import { createEngine } from '../engine/create-engine.js';
 import { initialMastery } from '../memory/types.js';
@@ -110,4 +110,22 @@ it('reopens the course before building the first learn-home plan', async () => {
   expect(await store.listEnrollments(learnerId)).toMatchObject([
     { courseId: course.id, status: 'active', completedAt: null },
   ]);
+});
+
+it('matches catalog counts to course detail without reading detail-only records', async () => {
+  const { course, learner, store } = await completedCourseLearner();
+  const reads = [
+    vi.spyOn(store, 'listReviewCards'),
+    vi.spyOn(store, 'listProjectProgress'),
+    vi.spyOn(store, 'listPaperProgress'),
+    vi.spyOn(store, 'listRemediationFlags'),
+  ];
+  const catalog = (await learner.courseCatalog()).body as CourseCatalogPayload;
+  for (const read of reads) expect(read).not.toHaveBeenCalled();
+  const detail = (await learner.course({ courseId: course.id })).body as CourseDetailPayload;
+  for (const { id, topicsDone, topicsTotal } of detail.courses) {
+    expect(catalog.subjects.flatMap((subject) => subject.courses)).toContainEqual(
+      expect.objectContaining({ id, topicsDone, topicsTotal }),
+    );
+  }
 });
