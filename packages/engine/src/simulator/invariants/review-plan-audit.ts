@@ -8,7 +8,7 @@ import { isReviewActivity } from '../runtime-types.js';
 import { addViolation, markChecked } from './audit-support.js';
 import {
   activityDueCoverage,
-  dueMultistepTopics,
+  dueMultistepTopicsAtSelection,
   dueTopicsCoveredByForAudit,
 } from './review-coverage.js';
 import {
@@ -190,8 +190,9 @@ export function auditReviewPlanInvariants(
   }
   // The planner chooses a multistep as a unit. Its other required parts may be early.
   for (const activity of selectedPlanActivities.filter(({ kind }) => kind === 'multistep')) {
+    const duePartTopics = dueMultistepTopicsAtSelection(activity, state, content, now);
+    if (!duePartTopics) continue;
     markChecked(runtime, 'P19');
-    const duePartTopics = dueMultistepTopics(activity.exerciseIds ?? [], state, content, now);
     if (duePartTopics.size < SCHEDULER_CONFIG.multistep.minimumDueTopics) {
       addViolation(runtime, day, 'P19', activity.multistepId ?? activity.id, [], {
         courseId,

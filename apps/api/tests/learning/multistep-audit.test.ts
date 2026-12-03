@@ -1,7 +1,7 @@
 import { newReviewCard, scheduleReview } from '@open-academy/engine/internal/memory/fsrs';
 import type { SchedulerState } from '@open-academy/engine/internal/planner/types';
 import { compressionPlanEvidence } from '@open-academy/engine/internal/simulator/invariants/compression-plan';
-import { dueMultistepTopics } from '@open-academy/engine/internal/simulator/invariants/review-coverage';
+import { dueMultistepTopicsAtSelection } from '@open-academy/engine/internal/simulator/invariants/review-coverage';
 import { Rating, State } from 'ts-fsrs';
 import { expect, test } from 'vitest';
 import { loadContent } from '../../src/content/load.js';
@@ -64,6 +64,7 @@ test('P19 counts distinct due topics in the dimensions a multistep tests', async
   const now = new Date('2026-01-01T15:00:00.000Z');
   const content = await loadContent();
   const ids = ['mat-product-entry', 'mat-product-entry', 'rspp-rank-fixed'];
+  const activity = { exerciseIds: ids, progress: {} };
   const card = (
     conceptId: string,
     dimension: 'math' | 'conceptual',
@@ -74,7 +75,13 @@ test('P19 counts distinct due topics in the dimensions a multistep tests', async
     card('rank-span', 'conceptual'),
     card('rank-span', 'math', '2026-01-03T15:00:00.000Z'),
   ];
-  expect([...dueMultistepTopics(ids, { cards }, content, now)]).toEqual(['matrices']);
+  expect(dueMultistepTopicsAtSelection(activity, { cards }, content, now)).toEqual(
+    new Set(['matrices']),
+  );
+  const resumed = { ...activity, progress: { completedExerciseIds: ['mat-product-entry'] } };
+  expect(dueMultistepTopicsAtSelection(resumed, { cards }, content, now)).toBeUndefined();
   cards.push(card('rank-span', 'math'));
-  expect([...dueMultistepTopics(ids, { cards }, content, now)]).toEqual(['matrices', 'rank-span']);
+  expect(dueMultistepTopicsAtSelection(activity, { cards }, content, now)).toEqual(
+    new Set(['matrices', 'rank-span']),
+  );
 });

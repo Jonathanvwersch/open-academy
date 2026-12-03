@@ -76,14 +76,16 @@ export function dueTopicsCoveredByForAudit(
   return covered;
 }
 
-export function dueMultistepTopics(
-  exerciseIds: readonly string[],
+export function dueMultistepTopicsAtSelection(
+  activity: Pick<SimActivity, 'exerciseIds' | 'progress'>,
   state: Pick<SchedulerState, 'cards' | 'timezone'>,
   content: ContentIndex,
   now: Date,
-): Set<string> {
+): Set<string> | undefined {
+  // Answering a part can already have rescheduled the cards used to select this activity.
+  if (activity.progress?.completedExerciseIds?.length) return undefined;
   const dimensions = new Set(
-    exerciseIds.flatMap((id) => {
+    activity.exerciseIds.flatMap((id) => {
       const exercise = content.exercisesById.get(id);
       return exercise ? [`${exercise.concept}/${exercise.dimension}`] : [];
     }),
