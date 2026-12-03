@@ -27,12 +27,13 @@ export function registerTutorThreadRoutes(
 ) {
   const { db } = deps;
   const messageInThread = eq(tutorMessages.threadId, tutorThreads.id);
-  const firstQuestion = db
-    .select({ content: tutorMessages.content })
-    .from(tutorMessages)
-    .where(and(messageInThread, eq(tutorMessages.role, 'user')))
-    .orderBy(tutorMessages.seq)
-    .limit(1);
+  const firstQuestion = () =>
+    db
+      .select({ content: tutorMessages.content })
+      .from(tutorMessages)
+      .where(and(messageInThread, eq(tutorMessages.role, 'user')))
+      .orderBy(tutorMessages.seq)
+      .limit(1);
 
   api.get('/tutor/status', (context) =>
     context.json({ tutorEnabled: deps.tutor(context) !== null }),
@@ -56,7 +57,7 @@ export function registerTutorThreadRoutes(
             }
           : {}),
         messageCount: db.$count(tutorMessages, messageInThread),
-        firstUserMessage: sql<string | null>`(${firstQuestion})`,
+        firstUserMessage: sql<string | null>`(${firstQuestion()})`,
       })
       .from(tutorThreads)
       .where(
@@ -109,7 +110,7 @@ export function registerTutorThreadRoutes(
         id: tutorThreads.id,
         userId: tutorThreads.userId,
         conceptId: tutorThreads.conceptId,
-        firstQuestion: sql<string | null>`(${firstQuestion})`,
+        firstQuestion: sql<string | null>`(${firstQuestion()})`,
         createdAt: tutorThreads.createdAt,
         updatedAt: tutorThreads.updatedAt,
       })
