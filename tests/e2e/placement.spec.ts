@@ -200,12 +200,10 @@ test('adding a second course keeps both courses in My courses', async ({ page })
   await expect(page.getByRole('heading', { name: `Start ${otherCourse.title}` })).toBeVisible();
   await page.getByRole('button', { name: "I'm new to this — start from the beginning" }).click();
   await expect(page.getByRole('heading', { name: `Start ${otherCourse.title}` })).toHaveCount(0);
-  await page.reload();
-  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  await expect(
-    navigation.getByRole('link', { name: new RegExp(startedCourse.title) }),
-  ).toBeVisible();
-  await expect(navigation.getByRole('link', { name: new RegExp(otherCourse.title) })).toBeVisible();
+  await page.goto('/courses?view=mine');
+  const library = page.getByRole('main');
+  await expect(library.getByRole('link', { name: new RegExp(startedCourse.title) })).toBeVisible();
+  await expect(library.getByRole('link', { name: new RegExp(otherCourse.title) })).toBeVisible();
 });
 
 test('placement results keep foundations separate and hide an empty foundations card', async ({

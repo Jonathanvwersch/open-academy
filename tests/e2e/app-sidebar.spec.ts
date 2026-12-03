@@ -1,6 +1,6 @@
 import { mkdirSync } from 'node:fs';
 import { newReviewCard } from '@open-academy/engine/internal/memory/fsrs';
-import { expect, type Route, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { and, eq } from 'drizzle-orm';
 import { env } from '../../apps/api/src/config.js';
 import { createDb } from '../../apps/api/src/db/client.js';
@@ -15,49 +15,6 @@ import { enrollInDefaultCourse } from './course-start.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 let userId = '';
-
-async function fulfillCoursesWithLongTitle(route: Route) {
-  const response = await route.fetch({
-    headers: { ...route.request().headers(), 'x-now': '2026-01-01T12:00:00.000Z' },
-  });
-  const catalog = (await response.json()) as {
-    subjects: Array<{ courses: Array<{ id: string; title: string }> }>;
-  };
-  const longTitleCourse = catalog.subjects
-    .flatMap((subject) => subject.courses)
-    .find((course) => course.id === 'fixture-switching-course');
-  if (!longTitleCourse) throw new Error('Missing fixture switching course in catalogue');
-  longTitleCourse.title = 'Mathematics for Machine Learning';
-  await route.fulfill({ response, json: catalog });
-}
-
-async function fulfillCoursesWithTwoSubjects(route: Route) {
-  const response = await route.fetch({
-    headers: { ...route.request().headers(), 'x-now': '2026-01-01T12:00:00.000Z' },
-  });
-  const catalog = (await response.json()) as {
-    subjects: Array<{ id: string; title: string; courses: Array<{ id: string; title: string }> }>;
-  };
-  const courses = new Map(
-    catalog.subjects.flatMap((subject) => subject.courses).map((course) => [course.id, course]),
-  );
-  catalog.subjects = [
-    { id: 'mathematics', title: 'Mathematics', courseIds: ['fixture-course'] },
-    {
-      id: 'ai',
-      title: 'AI',
-      courseIds: ['fixture-switching-course', 'fixture-third-course'],
-    },
-  ].map(({ id, title, courseIds }) => {
-    const subjectCourses = courseIds.map((courseId) => {
-      const course = courses.get(courseId);
-      if (!course) throw new Error(`Missing ${courseId} in catalogue`);
-      return course;
-    });
-    return { id, title, courses: subjectCourses };
-  });
-  await route.fulfill({ response, json: catalog });
-}
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/**', (route) =>
@@ -101,8 +58,7 @@ test('desktop sidebar collapse persists across reload', async ({ page }) => {
   await expect(
     footer.getByRole('button', { name: /Collapse navigation|Expand navigation/ }),
   ).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Open Fixture course' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Open Fixture switching course' })).toBeVisible();
+  await expect(navigation.locator('a[href^="/courses/"]')).toHaveCount(0);
   const navRows = ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress'].map((name) =>
     navigation.getByRole('link', { name, exact: true }),
   );
@@ -116,7 +72,6 @@ test('desktop sidebar collapse persists across reload', async ({ page }) => {
       4,
     );
   }
-  await page.getByRole('link', { name: 'Open Fixture switching course' }).hover();
   await page.screenshot({
     path: 'test-results/sidebar-home-expanded.png',
     animations: 'disabled',
@@ -134,173 +89,6 @@ test('desktop sidebar collapse persists across reload', async ({ page }) => {
   await expect(header.getByRole('button', { name: 'Collapse navigation' })).toBeVisible();
   await page.reload();
   await expect(header.getByRole('button', { name: 'Collapse navigation' })).toBeVisible();
-});
-
-test('sidebar skeleton replays captured course geometry after a loaded visit', async ({
-  page,
-}, testInfo) => {
-  await db.insert(courseEnrollments).values({
-    userId,
-    courseId: 'fixture-third-course',
-    status: 'active',
-    startMethod: 'beginning',
-  });
-  let coursesRequests = 0;
-  let delayCourses = false;
-  const createGate = () => {
-    let release = () => {};
-    const promise = new Promise<void>((resolve) => {
-      release = resolve;
-    });
-    return { promise, release: () => release() };
-  };
-  let coursesGate = createGate();
-  await page.route('**/api/courses', async (route) => {
-    coursesRequests += 1;
-    if (delayCourses) await coursesGate.promise;
-    await fulfillCoursesWithTwoSubjects(route);
-  });
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-
-  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  for (const subject of ['Mathematics', 'AI']) {
-    await expect(navigation.getByText(subject, { exact: true })).toBeVisible();
-  }
-  await expect
-    .poll(() => page.evaluate(() => localStorage.getItem('academy.sidebar-course-groups')))
-    .toBe('[1,2]');
-  const loadedCourseSection = navigation.getByTestId('sidebar-course-section');
-  const loadedSectionHeight = await loadedCourseSection.evaluate(
-    (element) => element.getBoundingClientRect().height,
-  );
-  const loadedCourseRows = await navigation.locator('a[href^="/courses/"]').count();
-  expect(loadedCourseRows).toBeGreaterThan(0);
-  await expect
-    .poll(() =>
-      page.evaluate(() =>
-        Object.keys(localStorage).some((key) => key.startsWith('academy.sidebar-course-layout.')),
-      ),
-    )
-    .toBe(true);
-
-  const previousCoursesRequests = coursesRequests;
-  delayCourses = true;
-  coursesGate = createGate();
-  await page.reload();
-  await expect.poll(() => coursesRequests > previousCoursesRequests).toBe(true);
-  const replayedSkeleton = navigation.getByTestId('sidebar-course-layout-skeleton');
-  await expect(replayedSkeleton).toBeVisible();
-  await expect(navigation.getByTestId('sidebar-course-skeleton-group')).toHaveCount(0);
-  const replayedShapeCount = await replayedSkeleton.locator('[data-layout-shape]').count();
-  expect(replayedShapeCount).toBeGreaterThanOrEqual(loadedCourseRows);
-  const verticalRuleCount = await replayedSkeleton
-    .locator('[data-layout-shape="rule"]')
-    .evaluateAll(
-      (rules) =>
-        rules.filter((rule) => {
-          const bounds = rule.getBoundingClientRect();
-          return bounds.height > bounds.width;
-        }).length,
-    );
-  expect(verticalRuleCount).toBeGreaterThanOrEqual(2);
-  const replayedSectionHeight = await navigation
-    .getByTestId('sidebar-course-section')
-    .evaluate((element) => element.getBoundingClientRect().height);
-  expect(Math.abs(replayedSectionHeight - loadedSectionHeight)).toBeLessThanOrEqual(4);
-  await expect(navigation.getByText('My courses', { exact: true })).toHaveCount(0);
-  mkdirSync(testInfo.outputDir, { recursive: true });
-  await page.screenshot({
-    path: testInfo.outputPath('sidebar-two-subject-groups-loading-1440x900.png'),
-    animations: 'disabled',
-    fullPage: true,
-  });
-
-  coursesGate.release();
-  await expect(replayedSkeleton).toHaveCount(0);
-  for (const subject of ['Mathematics', 'AI']) {
-    await expect(navigation.getByText(subject, { exact: true })).toBeVisible();
-  }
-});
-
-test('mobile sidebar replays captured course geometry after closing and reopening the sheet', async ({
-  page,
-}) => {
-  await db.insert(courseEnrollments).values({
-    userId,
-    courseId: 'fixture-third-course',
-    status: 'active',
-    startMethod: 'beginning',
-  });
-  let coursesRequests = 0;
-  let delayCourses = false;
-  const createGate = () => {
-    let release = () => {};
-    const promise = new Promise<void>((resolve) => {
-      release = resolve;
-    });
-    return { promise, release: () => release() };
-  };
-  let coursesGate = createGate();
-  await page.route('**/api/courses', async (route) => {
-    coursesRequests += 1;
-    if (delayCourses) await coursesGate.promise;
-    await fulfillCoursesWithTwoSubjects(route);
-  });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Next up', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Open navigation' }).click();
-
-  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  for (const subject of ['Mathematics', 'AI']) {
-    await expect(navigation.getByText(subject, { exact: true })).toBeVisible();
-  }
-  const storedMobileLayoutShapeCount = () =>
-    page.evaluate(() => {
-      const section = document.querySelector('[data-testid="sidebar-course-section"]');
-      if (!section) return 0;
-      const width = String(Math.round(section.getBoundingClientRect().width));
-      const key = Object.keys(localStorage).find((item) =>
-        item.startsWith('academy.sidebar-course-layout.'),
-      );
-      if (!key) return 0;
-      const layouts = JSON.parse(localStorage.getItem(key) ?? '{}') as Record<
-        string,
-        { shapes?: unknown[] }
-      >;
-      return layouts[width]?.shapes?.length ?? 0;
-    });
-  await expect.poll(storedMobileLayoutShapeCount).toBeGreaterThan(0);
-  await page.keyboard.press('Escape');
-  await expect(navigation).not.toBeVisible();
-
-  const previousCoursesRequests = coursesRequests;
-  delayCourses = true;
-  coursesGate = createGate();
-  const replayedSkeleton = navigation.getByTestId('sidebar-course-layout-skeleton');
-  try {
-    await page.reload();
-    await expect.poll(() => coursesRequests > previousCoursesRequests).toBe(true);
-    await page.getByRole('button', { name: 'Open navigation' }).click();
-    await expect(replayedSkeleton).toBeVisible();
-    const verticalRuleCount = await replayedSkeleton
-      .locator('[data-layout-shape="rule"]')
-      .evaluateAll(
-        (rules) =>
-          rules.filter((rule) => {
-            const bounds = rule.getBoundingClientRect();
-            return bounds.height > bounds.width;
-          }).length,
-      );
-    expect(verticalRuleCount).toBeGreaterThanOrEqual(2);
-  } finally {
-    coursesGate.release();
-  }
-  await expect(replayedSkeleton).toHaveCount(0);
-  for (const subject of ['Mathematics', 'AI']) {
-    await expect(navigation.getByText(subject, { exact: true })).toBeVisible();
-  }
 });
 
 test('auth-pending shell shows the real sidebar without shifting navigation', async ({
@@ -341,11 +129,8 @@ test('auth-pending shell shows the real sidebar without shifting navigation', as
     await expect(navigation.getByRole('link', { name: 'Settings', exact: true })).toBeVisible();
     await expect(navigation.getByText('Settings', { exact: true })).toBeVisible();
     await expect(navigation.getByRole('button', { name: 'Collapse navigation' })).toBeVisible();
-    await expect(navigation.getByTestId('sidebar-course-skeleton-group')).toHaveCount(2);
-    await expect(navigation.getByTestId('sidebar-course-skeleton')).toHaveCount(4);
     await expect(navigation.getByTestId('reviews-due-skeleton')).toBeVisible();
     const navMenu = navigation.locator('[data-sidebar="menu"]').first();
-    await expect(navMenu.getByTestId('sidebar-course-skeleton')).toHaveCount(0);
     await expect(navMenu.locator('[data-sidebar="menu-skeleton"]')).toHaveCount(0);
     expect(coursesRequests).toBe(0);
     expect(reviewsRequests).toBe(0);
@@ -428,8 +213,6 @@ test('mobile auth-pending shell uses the real header and navigation', async ({
     const navigation = page.getByRole('navigation', { name: 'Main navigation' });
     await expect(navigation).toBeVisible();
     await expect(navigation.getByRole('link', { name: 'Learn', exact: true })).toBeVisible();
-    await expect(navigation.getByTestId('sidebar-course-skeleton-group')).toHaveCount(2);
-    await expect(navigation.getByTestId('sidebar-course-skeleton')).toHaveCount(4);
     await expect(navigation.getByTestId('reviews-due-skeleton')).toBeVisible();
     await page.screenshot({
       path: testInfo.outputPath('root-pending-mobile-navigation-390x844.png'),
@@ -439,221 +222,6 @@ test('mobile auth-pending shell uses the real header and navigation', async ({
     releaseAuth();
   }
   await expect(page.getByRole('heading', { name: 'Next up', exact: true })).toBeVisible();
-});
-
-test('sidebar shows first-load course and review skeletons before real data', async ({
-  page,
-}, testInfo) => {
-  await db.insert(reviewCards).values({
-    userId,
-    conceptId: 'supervised-learning',
-    dimension: 'conceptual',
-    fsrs: newReviewCard(new Date('2026-01-01T12:00:00.000Z')),
-    dueAt: new Date('2026-01-01T00:00:00.000Z'),
-    reps: 0,
-    lapses: 0,
-  });
-  const createGate = () => {
-    let release = () => {};
-    const promise = new Promise<void>((resolve) => {
-      release = resolve;
-    });
-    return { promise, release: () => release() };
-  };
-  let coursesGate = createGate();
-  let reviewsGate = createGate();
-  let coursesRequests = 0;
-  let reviewsRequests = 0;
-  await page.route('**/api/courses', async (route) => {
-    coursesRequests += 1;
-    await coursesGate.promise;
-    await fulfillCoursesWithLongTitle(route);
-  });
-  await page.route('**/api/reviews/due-count', async (route) => {
-    reviewsRequests += 1;
-    await reviewsGate.promise;
-    await route.continue({
-      headers: { ...route.request().headers(), 'x-now': '2026-01-01T12:00:00.000Z' },
-    });
-  });
-
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-  await expect.poll(() => coursesRequests > 0 && reviewsRequests > 0).toBe(true);
-  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  await expect(navigation.getByText('My courses', { exact: true })).toHaveCount(0);
-  await expect(navigation.getByTestId('sidebar-course-skeleton-group')).toHaveCount(2);
-  await expect(navigation.getByTestId('sidebar-course-skeleton')).toHaveCount(4);
-  await expect(navigation.getByTestId('reviews-due-skeleton')).toBeVisible();
-  const skeletonRowHeights = await navigation
-    .getByTestId('sidebar-course-skeleton')
-    .evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().height));
-  expect(skeletonRowHeights[1]).toBe(skeletonRowHeights[0]);
-  expect(skeletonRowHeights[2]).toBe(skeletonRowHeights[0]);
-  expect(skeletonRowHeights[3]).toBe(skeletonRowHeights[0]);
-  await page.screenshot({
-    path: testInfo.outputPath('sidebar-loading-1440x900.png'),
-    animations: 'disabled',
-  });
-
-  await navigation.getByRole('button', { name: 'Collapse navigation' }).click();
-  await expect(navigation.getByText('My courses', { exact: true })).toHaveCount(0);
-  await expect(navigation.getByTestId('sidebar-course-skeleton')).toHaveCount(0);
-  await page.screenshot({
-    path: testInfo.outputPath('sidebar-collapsed-1440x900.png'),
-    animations: 'disabled',
-  });
-  await navigation.getByRole('button', { name: 'Expand navigation' }).click();
-  await expect(navigation.getByTestId('sidebar-course-skeleton-group')).toHaveCount(2);
-  await expect(navigation.getByTestId('sidebar-course-skeleton')).toHaveCount(4);
-
-  coursesGate.release();
-  reviewsGate.release();
-  await expect(navigation.getByTestId('sidebar-course-skeleton')).toHaveCount(0);
-  await expect(navigation.getByRole('link', { name: 'Open Fixture course' })).toBeVisible();
-  const longCourseLink = navigation.getByRole('link', {
-    name: 'Open Mathematics for Machine Learning',
-  });
-  await expect(longCourseLink).toBeVisible();
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-  });
-  const longCourseLayout = await longCourseLink.evaluate((link) => {
-    const [title, count] = Array.from(link.querySelectorAll<HTMLElement>(':scope > span'));
-    if (!title || !count) throw new Error('Expected title and topic count in course row');
-    const rowBounds = link.getBoundingClientRect();
-    const titleBounds = title.getBoundingClientRect();
-    const countBounds = count.getBoundingClientRect();
-    return {
-      titleHeight: titleBounds.height,
-      titleTop: titleBounds.top,
-      titleClassName: title.className,
-      titleTextOverflow: getComputedStyle(title).textOverflow,
-      titleWhiteSpace: getComputedStyle(title).whiteSpace,
-      countTop: countBounds.top,
-      countRightInset: rowBounds.right - countBounds.right,
-    };
-  });
-  expect(longCourseLayout.titleHeight).toBeGreaterThan(20);
-  expect(longCourseLayout.titleClassName).not.toMatch(/truncate|line-clamp/);
-  expect(longCourseLayout.titleTextOverflow).not.toBe('ellipsis');
-  expect(longCourseLayout.titleWhiteSpace).toBe('normal');
-  expect(Math.abs(longCourseLayout.titleTop - longCourseLayout.countTop)).toBeLessThanOrEqual(1);
-  expect(longCourseLayout.countRightInset).toBeCloseTo(8, 0);
-  const desktopCourseRows = await navigation.locator('a[href^="/courses/"]').evaluateAll((links) =>
-    links
-      .map((link) => {
-        const bounds = link.getBoundingClientRect();
-        return { top: bounds.top, bottom: bounds.bottom };
-      })
-      .sort((a, b) => a.top - b.top),
-  );
-  for (let index = 1; index < desktopCourseRows.length; index += 1) {
-    expect(desktopCourseRows[index].top).toBeGreaterThanOrEqual(
-      desktopCourseRows[index - 1].bottom,
-    );
-  }
-  await page.screenshot({
-    path: testInfo.outputPath('sidebar-wrapped-course-1440x900.png'),
-    animations: 'disabled',
-  });
-  await navigation.getByRole('button', { name: 'Collapse navigation' }).click();
-  await expect(
-    navigation.getByRole('link', { name: /Mathematics for Machine Learning/ }),
-  ).toHaveCount(0);
-  await navigation.getByRole('button', { name: 'Expand navigation' }).click();
-  await expect(longCourseLink).toBeVisible();
-  await expect(navigation.getByTestId('reviews-due-count')).toHaveText('1');
-  await expect(navigation.getByTestId('reviews-due-skeleton')).toHaveCount(0);
-
-  const previousCoursesRequests = coursesRequests;
-  const previousReviewsRequests = reviewsRequests;
-  coursesGate = createGate();
-  reviewsGate = createGate();
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.reload();
-  await expect
-    .poll(
-      () => coursesRequests > previousCoursesRequests && reviewsRequests > previousReviewsRequests,
-    )
-    .toBe(true);
-  await page.getByRole('button', { name: 'Open navigation' }).click();
-  const mobileNavigation = page.getByRole('navigation', { name: 'Main navigation' });
-  const mobileReplay = mobileNavigation.getByTestId('sidebar-course-layout-skeleton');
-  const mobileFallback = mobileNavigation.getByTestId('sidebar-course-skeleton');
-  if (await mobileReplay.count()) {
-    expect(await mobileReplay.locator('[data-layout-shape]').count()).toBeGreaterThan(0);
-  } else {
-    await expect(mobileNavigation.getByTestId('sidebar-course-skeleton-group')).toHaveCount(1);
-    await expect(mobileFallback).toHaveCount(2);
-  }
-  await expect(mobileNavigation.getByTestId('reviews-due-skeleton')).toBeVisible();
-  if (await mobileFallback.count()) {
-    const mobileSkeletonRowHeights = await mobileFallback.evaluateAll((rows) =>
-      rows.map((row) => row.getBoundingClientRect().height),
-    );
-    expect(mobileSkeletonRowHeights[0]).toBe(mobileSkeletonRowHeights[1]);
-  }
-  const mobileWidths = await mobileNavigation.evaluate((element) => ({
-    clientWidth: element.clientWidth,
-    scrollWidth: element.scrollWidth,
-  }));
-  expect(mobileWidths.scrollWidth).toBeLessThanOrEqual(mobileWidths.clientWidth);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-
-  coursesGate.release();
-  reviewsGate.release();
-  await expect(mobileNavigation.getByTestId('sidebar-course-skeleton')).toHaveCount(0);
-  await expect(mobileNavigation.getByRole('link', { name: 'Open Fixture course' })).toBeVisible();
-  const mobileLongCourseLink = mobileNavigation.getByRole('link', {
-    name: 'Open Mathematics for Machine Learning',
-  });
-  await expect(mobileLongCourseLink).toBeVisible();
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-  });
-  const mobileLongCourseLayout = await mobileLongCourseLink.evaluate((link) => {
-    const [title, count] = Array.from(link.querySelectorAll<HTMLElement>(':scope > span'));
-    if (!title || !count) throw new Error('Expected title and topic count in course row');
-    const rowBounds = link.getBoundingClientRect();
-    const titleBounds = title.getBoundingClientRect();
-    const countBounds = count.getBoundingClientRect();
-    return {
-      titleHeight: titleBounds.height,
-      titleTop: titleBounds.top,
-      titleClassName: title.className,
-      titleTextOverflow: getComputedStyle(title).textOverflow,
-      titleWhiteSpace: getComputedStyle(title).whiteSpace,
-      countTop: countBounds.top,
-      countRightInset: rowBounds.right - countBounds.right,
-    };
-  });
-  expect(mobileLongCourseLayout.titleHeight).toBeGreaterThanOrEqual(20);
-  expect(mobileLongCourseLayout.titleClassName).not.toMatch(/truncate|line-clamp/);
-  expect(mobileLongCourseLayout.titleTextOverflow).not.toBe('ellipsis');
-  expect(mobileLongCourseLayout.titleWhiteSpace).toBe('normal');
-  expect(
-    Math.abs(mobileLongCourseLayout.titleTop - mobileLongCourseLayout.countTop),
-  ).toBeLessThanOrEqual(1);
-  expect(mobileLongCourseLayout.countRightInset).toBeCloseTo(8, 0);
-  const mobileCourseRows = await mobileNavigation
-    .locator('a[href^="/courses/"]')
-    .evaluateAll((links) =>
-      links
-        .map((link) => {
-          const bounds = link.getBoundingClientRect();
-          return { top: bounds.top, bottom: bounds.bottom };
-        })
-        .sort((a, b) => a.top - b.top),
-    );
-  for (let index = 1; index < mobileCourseRows.length; index += 1) {
-    expect(mobileCourseRows[index].top).toBeGreaterThanOrEqual(mobileCourseRows[index - 1].bottom);
-  }
-  await page.screenshot({
-    path: testInfo.outputPath('sidebar-wrapped-course-390x844.png'),
-    animations: 'disabled',
-  });
-  await expect(mobileNavigation.getByTestId('reviews-due-count')).toHaveText('1');
 });
 
 test('mobile sidebar closes after navigating to Reviews', async ({ page }) => {
@@ -817,15 +385,24 @@ test('reduced motion keeps the mobile navigation fade without moving the sheet',
   await expect(navigation).toHaveCSS('transition-duration', '0.09s, 0.09s');
 });
 
-test('My courses links open course details directly', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Open Fixture switching course' }).click();
+test('My courses filters enrollment and restores its URL on reload and Back', async ({ page }) => {
+  await page.goto('/courses');
+  const main = page.getByRole('main');
+  await main.getByRole('link', { name: 'My courses', exact: true }).click();
+  await expect(page).toHaveURL('/courses?view=mine');
+  await page.reload();
+  await expect(main.getByRole('link', { name: 'My courses', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect(main.getByRole('link', { name: /Fixture third course/ })).toHaveCount(0);
+  await main.getByRole('link', { name: /Fixture switching course/ }).click();
   await expect(page).toHaveURL('/courses/fixture-switching-course');
-  await expect(
-    page.getByRole('heading', { name: 'Fixture switching course', exact: true }),
-  ).toBeVisible();
-  await page.screenshot({ path: 'test-results/sidebar-course.png', animations: 'disabled' });
+  await page.goBack();
+  await expect(page).toHaveURL('/courses?view=mine');
+  await main.getByRole('link', { name: 'All', exact: true }).click();
+  await expect(page).toHaveURL('/courses');
+  await expect(main.getByRole('link', { name: /Fixture third course/ })).toBeVisible();
 });
 
 test('course catalogue links every course and legacy course URLs redirect', async ({ page }) => {
@@ -852,10 +429,10 @@ test('modified course-row clicks open the course in a new tab without changing e
     await route.continue();
   });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/courses?view=mine');
   const currentUrl = page.url();
   const newPagePromise = context.waitForEvent('page');
-  await page.getByRole('link', { name: 'Open Fixture switching course' }).click({
+  await page.getByRole('link', { name: /Fixture switching course/ }).click({
     modifiers: ['ControlOrMeta'],
   });
   const newPage = await newPagePromise;
@@ -896,10 +473,10 @@ test('adding a course from the beginning adds it to My courses', async ({ page }
   await expect(page.getByRole('button', { name: 'Add to my courses' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Take the placement check' })).toBeVisible();
   await page.getByRole('button', { name: "I'm new to this — start from the beginning" }).click();
+  await expect(page.getByRole('button', { name: 'Remove' })).toBeVisible();
+  await page.goto('/courses?view=mine');
   await expect(
-    page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', {
-      name: /Fixture switching course/,
-    }),
+    page.getByRole('main').getByRole('link', { name: /Fixture switching course/ }),
   ).toBeVisible();
 });
 
@@ -915,14 +492,16 @@ test('removing a course keeps its due reviews and Undo restores it', async ({ pa
   });
   await page.goto('/courses/fixture-switching-course');
   await page.getByRole('button', { name: 'Remove' }).click();
-  await expect(page.getByRole('link', { name: 'Open Fixture switching course' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Add to my courses' })).toBeVisible();
   await page.getByRole('button', { name: 'Undo' }).click();
-  await expect(
-    page.getByRole('link', { name: /Fixture switching course.*topics done/ }),
-  ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Remove' })).toBeVisible();
   await page.getByRole('button', { name: 'Remove' }).click();
-  await expect(page.getByRole('link', { name: 'Open Fixture switching course' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Add to my courses' })).toBeVisible();
+  await page.goto('/courses?view=mine');
+  await expect(page.getByRole('heading', { name: 'Fixture course', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('main').getByRole('link', { name: /Fixture switching course/ }),
+  ).toHaveCount(0);
   await page.goto('/reviews');
   await expect(page.getByText('Switching topic', { exact: true })).toBeVisible();
 });
@@ -985,18 +564,12 @@ test('captures multi-course desktop and mobile screenshots', async ({ page }) =>
       status: 'active',
       startMethod: 'beginning',
     });
-    await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Next up', exact: true })).toBeVisible();
-    if (viewport.suffix === 'mobile') {
-      await page.getByRole('button', { name: 'Open navigation' }).click();
-    }
+    await page.goto('/courses?view=mine');
     await expect(
-      page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', {
-        name: /Fixture third course/,
-      }),
+      page.getByRole('main').getByRole('link', { name: /Fixture third course/ }),
     ).toBeVisible();
     await page.screenshot({
-      path: `${screenshots}/sidebar-three-courses-${viewport.suffix}.png`,
+      path: `${screenshots}/my-three-courses-${viewport.suffix}.png`,
       animations: 'disabled',
     });
     await db
@@ -1114,7 +687,7 @@ test('tutor opens without moving the app navigation', async ({ page }) => {
   expect(after?.width).toBe(before?.width);
 });
 
-test('active courses and the catalogue are grouped in subject order', async ({ page }) => {
+test('All groups by subject and My courses sorts by latest study', async ({ page }) => {
   await page.route('**/api/courses', (route) =>
     route.fulfill({
       json: {
@@ -1129,6 +702,7 @@ test('active courses and the catalogue are grouped in subject order', async ({ p
                 description: 'Mathematics course',
                 topicsDone: 2,
                 topicsTotal: 12,
+                lastStudiedAt: 100,
                 status: 'active',
                 startNeeded: false,
               },
@@ -1144,6 +718,7 @@ test('active courses and the catalogue are grouped in subject order', async ({ p
                 description: 'AI course',
                 topicsDone: 3,
                 topicsTotal: 18,
+                lastStudiedAt: 200,
                 status: 'active',
                 startNeeded: false,
               },
@@ -1154,30 +729,12 @@ test('active courses and the catalogue are grouped in subject order', async ({ p
     }),
   );
 
-  await page.goto('/');
-  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  const subjectLabels = ['Mathematics', 'AI'].map((subject) =>
-    navigation.locator('[data-sidebar="group-label"]').filter({
-      hasText: new RegExp(`^${subject}$`),
-    }),
-  );
-  for (const label of subjectLabels) await expect(label).toBeVisible();
-  const subjectPositions = await Promise.all(
-    subjectLabels.map(async (label) => {
-      const bounds = await label.boundingBox();
-      if (!bounds) throw new Error('Expected visible subject heading');
-      return bounds.y;
-    }),
-  );
-  expect(subjectPositions[0]).toBeLessThan(subjectPositions[1] ?? Number.POSITIVE_INFINITY);
-  await expect(
-    navigation.getByRole('link', {
-      name: 'Open Mathematics for Machine Learning',
-    }),
-  ).toBeVisible();
-
   await page.goto('/courses');
-  await expect(page.getByRole('heading', { name: 'Mathematics', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'AI', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'ML Foundations', exact: true })).toBeVisible();
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 2 })).toHaveText(['Mathematics', 'AI']);
+  await main.getByRole('link', { name: 'My courses', exact: true }).click();
+  await expect(main.getByRole('heading', { level: 3 })).toHaveText([
+    'ML Foundations',
+    'Mathematics for Machine Learning',
+  ]);
 });
