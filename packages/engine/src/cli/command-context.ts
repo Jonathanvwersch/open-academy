@@ -95,8 +95,11 @@ export async function loadContentUnchecked(
   return loadContentUncheckedFromDirectory(resolve(invocationDirectory(), directory));
 }
 
-export async function loadContentReport(directory = defaultPackDirectory()) {
-  return loadContentReportFromDirectory(resolve(invocationDirectory(), directory));
+export async function loadContentReport(
+  directory = defaultPackDirectory(),
+  onDocument?: (value: unknown, file: string) => void,
+) {
+  return loadContentReportFromDirectory(resolve(invocationDirectory(), directory), onDocument);
 }
 
 export function fail(message: string): never {

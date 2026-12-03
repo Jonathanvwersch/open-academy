@@ -3,7 +3,7 @@
 This folder is an Open Academy course pack: one subject, its topic graph, lessons, questions and courses.
 
 - `curriculum.yaml` names the pack-level subject, domains, ordered subjects, courses and the default course.
-- `concepts/<domain>.yaml` lists topics. Each topic has a stable `id`, a title, `requires` (hard prerequisites) and `status: stub` until its lesson is written.
+- `concepts/<domain>.yaml` lists topics. Each topic has a stable `id`, a title, `prereqs` (for example, `prereqs: [{ id: vectors, strength: hard }]`) and `status: stub` until its lesson is written.
 - `lessons/<topic>.yaml` is the lesson for a topic; `exercises/<topic>.yaml` holds its questions.
 - `courses/<id>.yaml` is an ordered path through the topics, split into units.
 - `sources/` holds the learner's own material (notes, papers, chapters). `sources/index.yaml` lists it; the files themselves are not committed.
