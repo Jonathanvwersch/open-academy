@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { Button } from './button.js';
 
 const Dialog = DialogPrimitive.Root;
+const DialogTrigger = DialogPrimitive.Trigger;
 
 function DialogContent({
   className,
@@ -38,4 +39,4 @@ function DialogTitle(props: React.ComponentProps<typeof DialogPrimitive.Title>) 
   return <DialogPrimitive.Title className="text-lg font-semibold" {...props} />;
 }
 
-export { Dialog, DialogContent, DialogTitle };
+export { Dialog, DialogContent, DialogTitle, DialogTrigger };

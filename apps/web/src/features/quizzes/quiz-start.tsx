@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent } from '../../components/ui/card.js';
+import { invalidateStudyPlanQueries } from '../course/queries.js';
 import { postQuiz, quizQueryOptions } from './queries.js';
 
 export function QuizStart({
@@ -20,6 +21,7 @@ export function QuizStart({
     mutationFn: () => postQuiz<QuizPayload>('start', { sessionId, activityId }),
     onSuccess: (quiz) => {
       queryClient.setQueryData(quizQueryOptions(quiz.id).queryKey, quiz);
+      void invalidateStudyPlanQueries(queryClient);
       return navigate({
         to: '/quizzes/$id',
         params: { id: quiz.id },

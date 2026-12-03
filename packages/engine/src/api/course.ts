@@ -99,6 +99,7 @@ export interface LearnPayload {
     activityId: string;
     label: string;
     title: string;
+    reviewTopics?: Array<{ conceptId: string; title: string }>;
     xp: number;
     completedAt: string;
   }>;

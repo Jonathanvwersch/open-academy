@@ -146,6 +146,16 @@ export async function getLearnHomeActivities({
     ]),
   );
   const { selected } = selectSessionActivity(candidates, (id) => pendingStatuses.get(id));
+  const selectedQuizStarted =
+    selected?.kind === 'mixed_quiz' &&
+    selected.status === 'in_progress' &&
+    (
+      await store.listTimedQuizRuns(userId, {
+        activityId: selected.id,
+        original: true,
+        active: true,
+      })
+    ).length > 0;
   const activeActivities = candidates.filter(
     (activity) => activity.status === 'planned' || activity.status === 'in_progress',
   );
@@ -278,7 +288,10 @@ export async function getLearnHomeActivities({
     const reasonSummary = (activity.reason as { summary?: string }).summary;
     return {
       id: 'id' in activity ? activity.id : `planned-${taskIndex}`,
-      ...('id' in activity && activity.id === selected?.id && activity.status !== 'planned'
+      ...('id' in activity &&
+      activity.id === selected?.id &&
+      activity.status !== 'planned' &&
+      (activity.kind !== 'mixed_quiz' || selectedQuizStarted)
         ? { inProgress: true }
         : {}),
       activityKind: activity.kind,
@@ -320,6 +333,7 @@ export async function getLearnHomeActivities({
     );
   }
   const doneToday = todayDone.map((activity) => {
+    const reviewTopics = activity.kind === 'review' ? reviewTopicsForActivity(activity, index) : [];
     const run =
       activity.kind === 'learn' && activity.conceptId
         ? runsByConcept.get(activity.conceptId)
@@ -337,9 +351,13 @@ export async function getLearnHomeActivities({
       activityId: activity.id,
       label: activityLabel(activity.kind),
       title:
-        (activity.conceptId && index.conceptsById.get(activity.conceptId)?.title) ??
-        (activity.projectId && index.projectsById.get(activity.projectId)?.title) ??
-        titleForKind(activity.kind),
+        reviewTopics.length > 1
+          ? 'Mixed review'
+          : (reviewTopics[0]?.title ??
+            (activity.conceptId && index.conceptsById.get(activity.conceptId)?.title) ??
+            (activity.projectId && index.projectsById.get(activity.projectId)?.title) ??
+            titleForKind(activity.kind)),
+      ...(reviewTopics.length > 1 ? { reviewTopics } : {}),
       xp: activityXp + lessonXp + mixedQuizXp,
       completedAt: activity.completedAt?.toISOString(),
     };

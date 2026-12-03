@@ -188,6 +188,7 @@ Rules that apply to the whole plan:
 
 - Add the target times for the 8 questions. Use 90 seconds for each missing target time. Multiply the total by the learner's extra-time setting. The multiplier defaults to 1. Round planned minutes up. **[Ours]**
 - Save the deadline when the learner starts. Keep it on refresh and when a question changes. Reject answers on the server at or after the deadline. Count late and unanswered live questions as wrong. **[Ours]**
+- Show the timed quiz as in progress on Home once the learner has opened its timed attempt. **[Ours]**
 - Keep saved answers when questions are deleted. Before the deadline, replace an unanswered deleted question with a fresh question from the same topic. If none is available, drop the question. Drop any still-deleted unanswered question at expiry. Do not rate it or require a follow-up. **[Ours]**
 - Send the question ID with the answer. If the question changed, reject the old answer. Show the message and load the current question. An older tab can send a position without an ID only for an unchanged question. **[Ours]**
 - Accept answers in question order. Measure each answer's time from the start or from the preceding answer. Allow the learner to finish when all answers arrive or time expires. **[Ours]**
@@ -303,7 +304,7 @@ The engine reads and writes mastery and review state through `LearnerStore`. `Co
 
 `FlowStore` adds timed quiz runs, items and links to completed follow-up reviews. The engine offers and runs timed quizzes in `quizzes/`. Starting, answering and finishing a quiz, and starting its retake or follow-up reviews, use the same learner lock as session start.
 
-`CourseStore` adds project and paper progress, completed activities and the evidence for course progress. The engine builds Home, the course catalog and course pages from this state. Home replans the remaining session if a planned lesson no longer meets its prerequisites. Done today gets timed quiz XP from the original run's XP event, not from a retake.
+`CourseStore` adds project and paper progress, completed activities and the evidence for course progress. The engine builds Home, the course catalog and course pages from this state. Home replans the remaining session if a planned lesson no longer meets its prerequisites. Done today shows the topics from completed mixed reviews. It gets timed quiz XP from the original run's XP event, not from a retake.
 
 Course reads check whether courses are complete and update enrollments when needed. Stub topics do not count toward course completion. If a completed course gains an incomplete authored topic, the engine reopens it for planning. Starting a specific course from the beginning abandons its active placement test before saving the enrollment. The older active-course start does not abandon placement tests.
 

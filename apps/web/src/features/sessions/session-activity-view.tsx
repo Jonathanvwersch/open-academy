@@ -167,14 +167,14 @@ export function SessionActivityView({
           : 'Submit answer';
   const currentResultOutcome = currentResult?.outcome ?? null;
   const completedExerciseIds = new Set(activity.progress?.completedExerciseIds ?? []);
-  const questionStates: QuestionState[] = activity.exerciseIds.map((candidate) => {
-    if (candidate === exerciseId) {
-      return currentResultOutcome ?? 'current';
+  const questions = activity.exerciseIds.map((id) => {
+    let state: QuestionState = 'upcoming';
+    if (id === exerciseId) {
+      state = currentResultOutcome ?? 'current';
+    } else if (completedExerciseIds.has(id)) {
+      state = activity.progress?.outcomes?.[id] ?? 'done';
     }
-    if (completedExerciseIds.has(candidate)) {
-      return activity.progress?.outcomes?.[candidate] ?? 'done';
-    }
-    return 'upcoming';
+    return { id, state };
   });
   const questionProgressLabel = activity.kind === 'multistep' ? 'Part' : 'Question';
   if (
@@ -332,7 +332,11 @@ export function SessionActivityView({
             style={{ minHeight: questionMinHeight }}
           >
             <CardContent className="flex flex-1 flex-col gap-5">
-              <QuestionProgress states={questionStates} itemLabel={questionProgressLabel} />
+              <QuestionProgress
+                questions={questions}
+                currentExerciseId={exerciseId}
+                itemLabel={questionProgressLabel}
+              />
               <div className="flex flex-1 items-center justify-center py-6">
                 <ThinkingIndicator />
               </div>
@@ -345,7 +349,11 @@ export function SessionActivityView({
             style={{ minHeight: questionMinHeight }}
           >
             <CardContent ref={questionContent} className="space-y-5">
-              <QuestionProgress states={questionStates} itemLabel={questionProgressLabel} />
+              <QuestionProgress
+                questions={questions}
+                currentExerciseId={exerciseId}
+                itemLabel={questionProgressLabel}
+              />
               {isMixedReview ? (
                 <p className="text-sm text-muted-foreground">
                   From:{' '}
