@@ -15,9 +15,11 @@ export async function check(directory: string): Promise<number> {
         for (const [key, item] of Object.entries(value)) scan(item, file, `${path}.${key}`);
       }
     }
-    const { content, warnings } = await loadContentReport(directory, (value, file) =>
-      scan(value, file, ''),
-    );
+    const { content, warnings } = await loadContentReport(directory, (value, file) => {
+      if (file === 'curriculum.yaml' || /^(courses|concepts|lessons|exercises)[/\\]/.test(file)) {
+        scan(value, file, '');
+      }
+    });
     issues.push(...(await checkAuthoredAnswers(content)).failures);
     for (const issue of issues) console.error(issue);
     console.log(
