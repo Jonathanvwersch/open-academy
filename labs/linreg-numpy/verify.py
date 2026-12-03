@@ -53,7 +53,7 @@ def valid_split(x, y, train_x, val_x, train_y, val_y, repeated):
     return np.array_equal(original[order], combined[combined_order])
 
 
-def run(path, output):
+def evaluate(path):
     model = load(path)
     project = yaml.safe_load((ROOT / "../../content/projects/linreg-numpy.yaml").read_text())
     thresholds = {metric["id"]: metric for metric in project["metrics"]}
@@ -97,7 +97,6 @@ def run(path, output):
         "metrics": {"val_mse": float(val_mse), "weight_error": weight_error},
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
-    output.write_text(json.dumps(result, indent=2) + "\n")
     return result
 
 
@@ -106,15 +105,16 @@ if __name__ == "__main__":
     parser.add_argument("--implementation", type=Path, default=ROOT / "work/linreg.py")
     parser.add_argument("--output", type=Path, default=ROOT / "work/results.json")
     args = parser.parse_args()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     try:
-        result = run(args.implementation, args.output)
-        passed = sum(item["passed"] for item in result["tests"])
-        print(f"{passed}/{len(result['tests'])} checks passed; val_mse={result['metrics']['val_mse']:.4f}; weight_error={result['metrics']['weight_error']:.4f}")
-        if passed != len(result["tests"]):
-            raise SystemExit(1)
+        result = evaluate(args.implementation)
     except Exception as error:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
         message = f"{type(error).__name__}: {error}"
         tests = [{"id": test_id, "passed": False, "message": message} for test_id in FAILURE_TEST_IDS]
         args.output.write_text(json.dumps({"project": "linreg-numpy", "version": 1, "tests": tests, "metrics": {}, "generated_at": datetime.now(timezone.utc).isoformat()}, indent=2) + "\n")
         raise
+    args.output.write_text(json.dumps(result, indent=2) + "\n")
+    passed = sum(item["passed"] for item in result["tests"])
+    print(f"{passed}/{len(result['tests'])} checks passed; val_mse={result['metrics']['val_mse']:.4f}; weight_error={result['metrics']['weight_error']:.4f}")
+    if passed != len(result["tests"]):
+        raise SystemExit(1)

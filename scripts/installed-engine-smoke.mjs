@@ -1,5 +1,15 @@
+import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +35,41 @@ try {
   execFileSync('pnpm', ['install', '--no-frozen-lockfile'], options);
   const academy = join(consumer, 'node_modules/.bin/academy');
   execFileSync(academy, ['init', 'course', '--title', 'Chemistry'], options);
+  execFileSync(academy, ['new', 'topic', 'atoms', '--title', 'Atoms', '--pack', 'course'], options);
+  execFileSync(
+    academy,
+    [
+      'new',
+      'topic',
+      'molecules',
+      '--title',
+      'Molecules',
+      '--requires',
+      'atoms',
+      '--pack',
+      'course',
+    ],
+    options,
+  );
   execFileSync(academy, ['check', 'course'], options);
+  assert.match(readFileSync(join(consumer, 'course/AGENTS.md'), 'utf8'), /prereqs: \[\{ id:/);
+  const index = join(consumer, 'course/sources/index.yaml');
+  const original = readFileSync(index);
+  writeFileSync(index, 'version: 1\n');
+  writeFileSync(join(consumer, 'notes.txt'), 'Course notes');
+  assert.throws(() =>
+    execFileSync(academy, ['sources', 'add', 'notes.txt', '--pack', 'course'], {
+      ...options,
+      stdio: 'pipe',
+    }),
+  );
+  assert.equal(existsSync(join(consumer, 'course/sources/notes.txt')), false);
+  writeFileSync(index, original);
+  const sharedIndex = join(consumer, 'source-index.yaml');
+  renameSync(index, sharedIndex);
+  symlinkSync(sharedIndex, index);
+  execFileSync(academy, ['sources', 'add', 'notes.txt', '--pack', 'course'], options);
+  assert.match(readFileSync(sharedIndex, 'utf8'), /notes\.txt/);
   execFileSync(
     process.execPath,
     [

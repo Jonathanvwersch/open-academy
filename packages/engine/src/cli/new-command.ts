@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
-import { isMap, isSeq, parse } from 'yaml';
+import { isMap, isSeq, parse, stringify } from 'yaml';
 import { MIN_REVIEW_POOL } from '../course/review-pool.js';
 import {
   fail,
@@ -11,23 +11,22 @@ import {
   loadPack,
   type parseOptions,
 } from './command-context.js';
-import { editYaml, walkYaml, writeYaml } from './pack-files.js';
+import { editYaml, walkYaml, writePackFiles } from './pack-files.js';
 import { courseStarterTopic, initStarterTopic } from './starter-topics.js';
 
-function addConceptToFile(file: string, domain: string, concept: unknown) {
+function conceptSource(file: string, domain: string, concept: unknown) {
   if (existsSync(file)) {
     const source = editYaml(file, (document) => {
       const concepts = document.get('concepts', true);
       if (!isSeq(concepts)) fail(`Expected concepts sequence in ${file}.`);
       concepts.add(concept);
     });
-    writeFileSync(file, source);
-  } else {
-    writeYaml(file, { domain, concepts: [concept] });
+    return source;
   }
+  return stringify({ domain, concepts: [concept] });
 }
 
-function addTopicToUnit(file: string, unit: string, topicId: string, starterIds: string[] = []) {
+function unitSource(file: string, unit: string, topicId: string, starterIds: string[] = []) {
   const unitIndex = Number(unit) - 1;
   const source = editYaml(file, (document) => {
     const units = document.get('units', true);
@@ -43,7 +42,7 @@ function addTopicToUnit(file: string, unit: string, topicId: string, starterIds:
       }
     }
   });
-  writeFileSync(file, source);
+  return source;
 }
 
 function removeConceptFromFile(file: string, topicId: string) {
@@ -246,8 +245,10 @@ export async function newTopic(
     prerequisites,
   );
   const addTopic = (starterIds: string[] = []) => {
-    addConceptToFile(conceptFile, domain, concept);
-    addTopicToUnit(courseFile, selectedUnit, id, starterIds);
+    writePackFiles([
+      { file: conceptFile, contents: conceptSource(conceptFile, domain, concept) },
+      { file: courseFile, contents: unitSource(courseFile, selectedUnit, id, starterIds) },
+    ]);
   };
   if (startersToRemove.length === 0) {
     addTopic();
@@ -304,7 +305,7 @@ export async function newLesson(topicId: string, directory: string) {
     if (!isMap(item)) fail(`Could not find topic "${topicId}" in ${conceptFile}.`);
     item.set('status', 'authored');
   });
-  writeYaml(join(directory, 'lessons', `${topicId}.yaml`), {
+  const lesson = {
     concept: topicId,
     version: 1,
     objective: 'TODO: Write the lesson objective.',
@@ -322,7 +323,7 @@ export async function newLesson(topicId: string, directory: string) {
     ],
     final: finalId,
     summary: 'TODO: Summarize the lesson.\n\n**Next:** TODO: Name the next topic.',
-  });
+  };
   const questionSkeleton = (id: string, dimension: string, index: number, role: string) => ({
     id,
     dimension,
@@ -405,17 +406,22 @@ export async function newLesson(topicId: string, directory: string) {
       ),
   ];
   const exerciseFile = join(directory, 'exercises', `${topicId}.yaml`);
-  if (existsSync(exerciseFile)) {
-    const exerciseSource = editYaml(exerciseFile, (document) => {
-      const exercises = document.get('exercises', true);
-      if (!isSeq(exercises)) fail(`Expected exercises sequence in ${exerciseFile}.`);
-      for (const exercise of skeletonExercises) exercises.add(exercise);
-    });
-    writeFileSync(exerciseFile, exerciseSource);
-  } else {
-    writeYaml(exerciseFile, { concept: topicId, exercises: skeletonExercises });
-  }
-  writeFileSync(conceptFile, source);
+  const exerciseSource = existsSync(exerciseFile)
+    ? editYaml(exerciseFile, (document) => {
+        const exercises = document.get('exercises', true);
+        if (!isSeq(exercises)) fail(`Expected exercises sequence in ${exerciseFile}.`);
+        for (const exercise of skeletonExercises) exercises.add(exercise);
+      })
+    : stringify({ concept: topicId, exercises: skeletonExercises });
+  writePackFiles([
+    {
+      file: join(directory, 'lessons', `${topicId}.yaml`),
+      contents: stringify(lesson),
+      create: true,
+    },
+    { file: exerciseFile, contents: exerciseSource },
+    { file: conceptFile, contents: source },
+  ]);
   console.log('Write it with .agents/skills/write-lesson/SKILL.md, then run academy check.');
 }
 
@@ -430,23 +436,31 @@ export async function newCourse(id: string, title: string, directory: string) {
   const domain = content.curriculum?.domains[0]?.id;
   if (!domain) fail('The curriculum must define a domain.');
   const placeholderId = `${id}-first-topic`;
+  const starter = [];
   if (!content.conceptsById.has(placeholderId)) {
-    const conceptFile = conceptFileForDomain(directory, domain);
-    addConceptToFile(conceptFile, domain, courseStarterTopic(placeholderId, title));
+    const file = conceptFileForDomain(directory, domain);
+    starter.push({
+      file,
+      contents: conceptSource(file, domain, courseStarterTopic(placeholderId, title)),
+    });
   }
   const subjectId = content.curriculum?.subjects?.[0]?.id;
-  writeYaml(join(directory, 'courses', `${id}.yaml`), {
+  const course = {
     id,
     title,
     description: `A course in ${title}.`,
     ...(subjectId ? { subject: subjectId } : {}),
     units: [{ title: 'Unit 1', concepts: [placeholderId] }],
-  });
+  };
   const curriculumFile = join(directory, 'curriculum.yaml');
   const source = editYaml(curriculumFile, (document) => {
     const courses = document.get('courses', true);
     if (!isSeq(courses)) fail('Expected courses sequence in curriculum.yaml.');
     courses.add(id);
   });
-  writeFileSync(curriculumFile, source);
+  writePackFiles([
+    ...starter,
+    { file: join(directory, 'courses', `${id}.yaml`), contents: stringify(course), create: true },
+    { file: curriculumFile, contents: source },
+  ]);
 }
