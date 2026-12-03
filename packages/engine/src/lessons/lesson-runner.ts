@@ -11,6 +11,7 @@ export interface LessonProblemRow {
   exerciseId: string;
   attemptId?: string | null;
   practiceOnly?: boolean;
+  applicationCheck?: boolean;
   assisted: boolean;
   seed: number | null;
   servedAt: Date;
@@ -106,6 +107,7 @@ export function deriveLessonState<Row extends LessonProblemRow>(
     let misses = 0;
     for (const problem of answered) {
       answeredCount += 1;
+      if (problem.applicationCheck && problem.assisted && problem.correct === 1) continue;
       streak = problem.correct === 1 ? streak + 1 : 0;
       if (streak === 2) {
         passedOn = problem;

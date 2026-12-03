@@ -1,0 +1,1 @@
+ALTER TABLE "lesson_problems" ADD COLUMN "application_check" boolean DEFAULT false NOT NULL;

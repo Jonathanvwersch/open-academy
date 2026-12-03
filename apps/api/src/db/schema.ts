@@ -208,7 +208,6 @@ export const lessonRuns = pgTable(
     index('lesson_runs_user_status_idx').on(table.userId, table.status),
   ],
 );
-
 export const lessonProblems = pgTable(
   'lesson_problems',
   {
@@ -221,6 +220,7 @@ export const lessonProblems = pgTable(
     position: integer('position').notNull(),
     exerciseId: text('exercise_id').notNull(),
     seed: integer('seed'),
+    applicationCheck: boolean('application_check').notNull().default(false),
     practiceOnly: boolean('practice_only').notNull().default(false),
     assisted: boolean('assisted').notNull().default(false),
     servedAt: timestamp('served_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),

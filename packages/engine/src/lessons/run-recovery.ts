@@ -45,10 +45,22 @@ export async function serveNextRunProblem(
   const pointRows = rows.filter(
     (row) => row.knowledgePointId === point.id && row.round === run.attempt && !row.practiceOnly,
   );
+  const needsApplication =
+    state.points.find((step) => step.id === point.id)?.streak === 1 &&
+    index.courses.some(
+      (course) =>
+        course.application_practice &&
+        course.units.some((unit) => unit.concepts.includes(lesson.concept)),
+    );
+  const application = needsApplication
+    ? applicationProblemIds(point.problems, index, pointRows)
+    : [];
   const selection = selectNextProblem(
-    point,
+    application.length ? { problems: application } : point,
     index.exercisesById,
-    pointRows,
+    application.length
+      ? pointRows.filter((row) => application.includes(row.exerciseId))
+      : pointRows,
     Math.floor(random() * 0x80000000),
     new Set(rows.flatMap(({ seed }) => (seed === null ? [] : [seed]))),
   );
@@ -61,11 +73,39 @@ export async function serveNextRunProblem(
     seed: selection.seed,
     servedAt: now,
     practiceOnly: false,
+    applicationCheck: application.length > 0,
     assisted: false,
     answeredAt: null,
     correct: null,
     attemptId: null,
   });
+}
+
+function applicationProblemIds(
+  problems: string[],
+  index: ContentIndex,
+  rows: readonly LessonProblem[],
+): string[] {
+  const candidates = problems.flatMap((id) => {
+    const exercise = index.exercisesById.get(id);
+    return exercise &&
+      exercise.difficulty >= 2 &&
+      !exercise.lesson_only &&
+      exercise.role !== 'basics' &&
+      exercise.role !== 'recall' &&
+      exercise.type !== 'explain'
+      ? [exercise]
+      : [];
+  });
+  const perform = candidates.filter((exercise) => exercise.type !== 'mc');
+  const apply = candidates.filter((exercise) => exercise.dimension !== 'conceptual');
+  const pool = perform.length ? perform : apply.length ? apply : candidates;
+  // Rotate independent applications after help, including steps with a single fixed question.
+  const counts = pool.map(
+    (exercise) => rows.filter((row) => row.exerciseId === exercise.id).length,
+  );
+  const minimum = Math.min(...counts);
+  return pool.filter((_, i) => counts[i] === minimum).map((exercise) => exercise.id);
 }
 
 function staleQuizItems({ quizAttempts, quizItems }: LessonQuiz, index: ContentIndex) {

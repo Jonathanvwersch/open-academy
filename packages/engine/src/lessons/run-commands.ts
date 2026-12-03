@@ -329,6 +329,7 @@ export async function answerLessonProblem<S extends PlacementReviewStore>(
     await tx.patchLessonProblem(userId, joined.run.id, joined.problem.id, {
       answeredAt: now,
       correct: graded.correct,
+      ...(joined.problem.applicationCheck ? { assisted: tutorHelped } : {}),
       attemptId,
     });
     const problems = await tx.listLessonProblems(userId, joined.run.id);

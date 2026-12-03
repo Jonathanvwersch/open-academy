@@ -50,6 +50,7 @@ When a learner starts a course, the engine also adds the prerequisites from othe
 The learner does the steps in order. Each step has a worked example, then questions.
 
 - A step passes after 2 correct answers in a row. **[MA]** (the number 2 is ours)
+- Courses can enable `application_practice`. On the second answer of a streak the learner must solve a standalone difficulty-2 or harder problem when the step has one. The engine prefers doing a calculation or tracing code, then applying the idea to a decision. Tutor help on this problem keeps the first correct answer and offers another application. Previously recorded steps retain the rule in force when their questions were served. **[Ours]**
 - Questions get harder after a correct answer and easier after a wrong answer.
 - Text answers ignore case and extra spaces by default. An exercise that asks for exact text, such as a tool call, checks case and the text within the answer. Numeric answers accept both minus-sign forms, `-` and `−`. **[Ours]**
 - A step earns 10 XP if it passes in 2 questions, 9 in 3, 8 in 4 and 7 in 5 or more. **[Ours]**

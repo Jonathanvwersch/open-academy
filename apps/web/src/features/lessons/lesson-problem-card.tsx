@@ -178,6 +178,12 @@ export function LessonProblemCard({
             <h3 className="text-sm font-medium">{problemLabel(shownProblem)}</h3>
             <StepProgress point={pointStatus} />
           </div>
+          {shownProblem.applicationCheck && !showingAnswer ? (
+            <p className="text-sm text-muted-foreground">
+              Solve this question on your own to finish the step. If you use the tutor, you’ll get
+              another try.
+            </p>
+          ) : null}
           <div
             ref={problemPromptRef}
             data-testid="lesson-problem-prompt"

@@ -111,3 +111,48 @@ test('three misses halt the lesson and retry starts a fresh round on the next lo
     run: { attempt: 2, status: 'in_progress' },
   });
 });
+
+test('a procedural step resumes its application after tutor help and passes on an independent answer', async () => {
+  const { store, command, runtime } = await fixture();
+  const index = await loadContentFromDirectory(
+    fileURLToPath(new URL('../../../../content', import.meta.url)),
+  );
+  const lesson = index.lessonsByConcept.get('gradient-descent');
+  if (!lesson?.knowledge_points?.[0]) throw new Error('Missing procedural lesson');
+  const input = { ...command, conceptId: lesson.concept, resolved: { index, lesson } };
+  const start = await startLessonRun(store, runtime, input);
+  if (start.kind !== 'ready') throw new Error('Expected a started lesson');
+  const snapshot = () => readLessonState(store, input.userId, start.run, lesson, index, runtime);
+  async function answer(helped: boolean) {
+    await startLessonRun(store, runtime, input);
+    const pending = (await snapshot())?.derived.pending;
+    if (!pending) throw new Error('Missing question');
+    const response = await answerLessonProblem(
+      store,
+      runtime,
+      { ...input, problemId: pending.id, answer: 'test' },
+      {
+        applyMastery,
+        grade: async () => ({
+          status: 'graded',
+          correct: 1,
+          credit: 1,
+          feedback: 'Correct.',
+          graded_by: 'deterministic',
+        }),
+        hasTutorReply: async () => helped,
+      },
+    );
+    expect(response.kind).toBe('answered');
+    return pending;
+  }
+  expect((await answer(false)).applicationCheck).toBe(false);
+  const first = await answer(true);
+  expect(first.applicationCheck).toBe(true);
+  expect(index.exercisesById.get(first.exerciseId)?.type).not.toBe('mc');
+  expect((await snapshot())?.derived.points[0]).toMatchObject({ streak: 1, status: 'active' });
+  const next = await answer(false);
+  expect(next.applicationCheck).toBe(true);
+  expect(next.id).not.toBe(first.id);
+  expect((await snapshot())?.derived.points[0]).toMatchObject({ streak: 2, status: 'passed' });
+});
