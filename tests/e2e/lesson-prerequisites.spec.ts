@@ -69,7 +69,9 @@ async function expectGradientDescentRecap(page: Page) {
   }
 }
 
-test('full lesson shows recap facts and opens a prerequisite lesson', async ({ page }) => {
+test('@authored full lesson shows recap facts and opens a prerequisite lesson', async ({
+  page,
+}) => {
   requireRepositoryContent();
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/lessons/gradient-descent');
@@ -84,7 +86,9 @@ test('full lesson shows recap facts and opens a prerequisite lesson', async ({ p
   await expect(page).toHaveURL(/\/lessons\/gradients$/);
 });
 
-test('session lesson shows recap facts and opens a prerequisite lesson', async ({ page }) => {
+test('@authored session lesson shows recap facts and opens a prerequisite lesson', async ({
+  page,
+}) => {
   requireRepositoryContent();
   await page.setViewportSize({ width: 1280, height: 900 });
   await markHardPrerequisiteAncestorsDone(db, userId, ['gradient-descent']);
@@ -111,7 +115,7 @@ test('session lesson shows recap facts and opens a prerequisite lesson', async (
   await expect(page).toHaveURL(/\/lessons\/gradients$/);
 });
 
-test('course shows an unpassed quiz and locks a dependent lesson', async ({ page }) => {
+test('@authored course shows an unpassed quiz and locks a dependent lesson', async ({ page }) => {
   requireRepositoryContent();
   await page.setViewportSize({ width: 1280, height: 900 });
   const completedAt = new Date();
@@ -156,7 +160,7 @@ test('course shows an unpassed quiz and locks a dependent lesson', async ({ page
   await expect(lockedDependent).not.toContainText('Pass the Supervised learning setup quiz first');
 });
 
-test('loss functions shows its authored prerequisite recap', async ({ page }) => {
+test('@authored loss functions shows its authored prerequisite recap', async ({ page }) => {
   requireRepositoryContent();
   await page.goto('/lessons/loss-functions');
 

@@ -7,7 +7,7 @@ import { sessionActivities, studySessions, users } from '../../apps/api/src/db/s
 const conceptId = 'probability-basics';
 const screenshotDir = 'test-results/screenshots/screenshots/probability-lesson';
 
-test.describe('Probability basics real-content rendering', () => {
+test.describe('@authored Probability basics real-content rendering', () => {
   test.skip(
     process.env.PLAYWRIGHT_CONTENT_DIR !== 'content',
     'requires the repository content directory',
