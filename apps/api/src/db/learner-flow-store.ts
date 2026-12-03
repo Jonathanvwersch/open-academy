@@ -21,6 +21,7 @@ export type DrizzleFlowStore = Pick<
   FlowStore,
   | 'sumQuizEligibleXp'
   | 'finalizedQuizSummary'
+  | 'listTimedQuizRunKeys'
   | 'listTimedQuizRuns'
   | 'listTimedQuizItems'
   | 'listTimedQuizItemKeys'
@@ -93,6 +94,12 @@ export function drizzleFlowStore(db: DrizzleConnection): DrizzleFlowStore {
       if (!latest) return { count: 0, latest: undefined };
       const { count, ...run } = latest;
       return { count, latest: run };
+    },
+    async listTimedQuizRunKeys(learnerId) {
+      return db
+        .select({ id: quizRuns.id, retakeOf: quizRuns.retakeOf })
+        .from(quizRuns)
+        .where(timedQuizOwner(learnerId));
     },
     async listTimedQuizRuns(
       learnerId,

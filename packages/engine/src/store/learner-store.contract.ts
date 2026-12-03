@@ -288,25 +288,18 @@ export function describeLearnerStoreContract(
 
     it('adds project submissions and upserts project progress for the learner', async () => {
       const { store, learnerId, otherLearnerId } = await makeStore();
-      const submission = await store.addProjectSubmission(learnerId, {
+      const input = {
         projectId: 'new-project',
         results: { tests: [{ id: 'check', passed: true }] },
         passed: 1,
         total: 1,
         metrics: { score: 2 },
         createdAt: later,
-      });
-      expect(submission).toMatchObject({
-        id: expect.any(String),
-        userId: learnerId,
-        projectId: 'new-project',
-        results: { tests: [{ id: 'check', passed: true }] },
-        passed: 1,
-        total: 1,
-        metrics: { score: 2 },
-        createdAt: later,
-      });
-      expect(await store.listProjectSubmissions(learnerId, { limit: 1 })).toEqual([submission]);
+      };
+      const submission = await store.addProjectSubmission(learnerId, input);
+      expect(submission).toMatchObject({ id: expect.any(String), userId: learnerId, ...input });
+      const tied = await store.addProjectSubmission(learnerId, { ...input, metrics: { score: 3 } });
+      expect(await store.listProjectSubmissions(learnerId, { limit: 1 })).toEqual([tied]);
 
       await store.setProjectProgress(learnerId, {
         projectId: 'new-project',

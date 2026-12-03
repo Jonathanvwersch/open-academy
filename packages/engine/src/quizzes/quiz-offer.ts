@@ -13,7 +13,8 @@ import {
 } from './mixed-quiz.js';
 
 export async function quizQuestionHistory(store: FlowStore, learnerId: string) {
-  const runs = await store.listTimedQuizRuns(learnerId, {});
+  const runs = await (store.listTimedQuizRunKeys?.(learnerId) ??
+    store.listTimedQuizRuns(learnerId, {}));
   const { items, missedRunIds } = await store.listTimedQuizItemKeys(
     learnerId,
     runs.map(({ id }) => id),

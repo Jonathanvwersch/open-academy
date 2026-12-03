@@ -87,6 +87,7 @@ export interface FlowStore extends PlacementReviewStore {
     count: number;
     latest: Pick<TimedQuizRun, 'score' | 'difficulty' | 'finalizedAt'> | undefined;
   }>;
+  listTimedQuizRunKeys?(learnerId: Id): Promise<Array<Pick<TimedQuizRun, 'id' | 'retakeOf'>>>;
   listTimedQuizRuns(learnerId: Id, query: TimedQuizQuery): Promise<TimedQuizRun[]>;
   listTimedQuizItems(learnerId: Id, runIds: readonly Id[]): Promise<TimedQuizItem[]>;
   listTimedQuizItemKeys(

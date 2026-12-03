@@ -33,6 +33,8 @@ export type DrizzleCourseStore = Pick<
   | 'listDueReviewConcepts'
 >;
 
+const { seq: _submissionOrder, ...submissionFields } = getTableColumns(projectSubmissions);
+
 export function drizzleCourseStore(db: DrizzleConnection): DrizzleCourseStore {
   return {
     async listProgressXpDays(learnerId) {
@@ -94,7 +96,7 @@ export function drizzleCourseStore(db: DrizzleConnection): DrizzleCourseStore {
     },
     async listProjectSubmissions(learnerId, query = {}) {
       const rows = db
-        .select()
+        .select(submissionFields)
         .from(projectSubmissions)
         .where(
           and(
@@ -104,14 +106,14 @@ export function drizzleCourseStore(db: DrizzleConnection): DrizzleCourseStore {
               : eq(projectSubmissions.projectId, query.projectId),
           ),
         )
-        .orderBy(desc(projectSubmissions.createdAt));
+        .orderBy(desc(projectSubmissions.createdAt), desc(projectSubmissions.seq));
       return query.limit === undefined ? rows : rows.limit(query.limit);
     },
     async addProjectSubmission(learnerId, submission) {
       const [saved] = await db
         .insert(projectSubmissions)
         .values({ ...submission, userId: learnerId })
-        .returning();
+        .returning(submissionFields);
       if (!saved) throw new Error('Project submission insert returned no row');
       return saved;
     },
