@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -26,4 +27,11 @@ it('reports when wrong-answer feedback intercepts the correct answer in a multis
     vi.restoreAllMocks();
     rmSync(pack, { recursive: true, force: true });
   }
+});
+
+it('checks the shipped curriculum by default when invoked from the repository root', () => {
+  const env = { ...process.env };
+  delete env.CONTENT_DIR;
+  const result = spawnSync('pnpm', ['academy', 'check'], { env, encoding: 'utf8' });
+  expect(result.status, result.stderr).toBe(0);
 });
