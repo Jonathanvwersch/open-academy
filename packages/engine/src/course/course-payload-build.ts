@@ -50,13 +50,6 @@ function buildUnits(
     masteryRecords.map((record) => [masteryKey(record.conceptId, record.dimension), record]),
   );
   const runsByConcept = new Map(runs.map((run) => [run.conceptId, run]));
-  const outlineConcepts = [
-    ...new Set(index.courses.flatMap((entry) => entry.units.flatMap((unit) => unit.concepts))),
-  ].flatMap((id) => {
-    const candidate = index.conceptsById.get(id);
-    return candidate ? [candidate] : [];
-  });
-
   return course.units.map((unit, unitIndex) => {
     const project = unit.project ? index.projectsById.get(unit.project) : undefined;
     return {
@@ -120,9 +113,7 @@ function buildUnits(
             id: prerequisite.id,
             title: index.conceptsById.get(prerequisite.id)?.title ?? prerequisite.id,
           }));
-        const nextConcepts = outlineConcepts.filter((candidate) =>
-          candidate.prereqs.some((prerequisite) => prerequisite.id === concept.id),
-        );
+        const nextConcepts = index.outlineDependentsById.get(concept.id) ?? [];
         const mastery: CourseTopic['mastery'] =
           status === 'complete'
             ? hasFullMastery(reviewCards)
