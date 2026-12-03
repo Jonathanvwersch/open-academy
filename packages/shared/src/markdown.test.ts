@@ -1,4 +1,5 @@
 import { normalizeDisplayMath } from '@academy/shared/markdown';
+import { repairTutorMarkdown } from '@academy/shared/tutor';
 import { describe, expect, it } from 'vitest';
 
 describe('normalizeDisplayMath', () => {
@@ -62,4 +63,15 @@ a &= b \\[2pt]
 $$`;
     expect(normalizeDisplayMath(markdown)).toBe(markdown);
   });
+});
+
+it('preserves literal dollars, dashes and control characters in code', () => {
+  for (const span of [
+    '`print("$$x$$")`',
+    '~~~python\nprint("$$x$$ — y")\n~~~',
+    '````js\n```\n// \u0008eta\n````',
+  ]) {
+    expect(normalizeDisplayMath(span)).toBe(span);
+    expect(repairTutorMarkdown(span)).toBe(span);
+  }
 });

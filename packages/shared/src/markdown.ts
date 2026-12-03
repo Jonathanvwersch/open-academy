@@ -1,32 +1,42 @@
 export function normalizeDisplayMath(md: string): string {
-  return normalizeTexDelimiters(md).replace(
-    /\$\$([\s\S]*?)\$\$/g,
-    (match, formula: string, offset: number, source: string) => {
-      const lineStart = source.lastIndexOf('\n', offset - 1) + 1;
-      const after = offset + match.length;
-      const nextNewline = source.indexOf('\n', after);
-      const lineEnd = nextNewline === -1 ? source.length : nextNewline;
-      const ownLines =
-        source.slice(lineStart, offset).trim() === '' &&
-        source.slice(after, lineEnd).trim() === '' &&
-        formula.startsWith('\n') &&
-        formula.endsWith('\n');
-      if (ownLines) return match;
-      return `\n\n$$\n${formula.trim()}\n$$\n\n`;
-    },
+  return transformMarkdownProse(md, (prose) =>
+    normalizeTexDelimiters(prose).replace(
+      /\$\$([\s\S]*?)\$\$/g,
+      (match, formula: string, offset: number, source: string) => {
+        const lineStart = source.lastIndexOf('\n', offset - 1) + 1;
+        const after = offset + match.length;
+        const nextNewline = source.indexOf('\n', after);
+        const lineEnd = nextNewline === -1 ? source.length : nextNewline;
+        const ownLines =
+          source.slice(lineStart, offset).trim() === '' &&
+          source.slice(after, lineEnd).trim() === '' &&
+          formula.startsWith('\n') &&
+          formula.endsWith('\n');
+        if (ownLines) return match;
+        return `\n\n$$\n${formula.trim()}\n$$\n\n`;
+      },
+    ),
   );
 }
 
-function normalizeTexDelimiters(markdown: string): string {
+export function transformMarkdownProse(
+  markdown: string,
+  transform: (prose: string) => string,
+  inlineCode: (span: string) => string = (span) => span,
+): string {
+  let prefix = '\uE000';
+  while (markdown.includes(prefix)) prefix += '\uE000';
+  const spans: string[] = [];
+  const token = (span: string) => `${prefix}${spans.push(span) - 1}\uE001`;
   let output = '';
   let index = 0;
-
   while (index < markdown.length) {
     if (index === 0 || markdown[index - 1] === '\n') {
       const fence = markdownFenceAt(markdown, index);
       if (fence) {
         const end = findFencedBlockEnd(markdown, index, fence);
-        output += markdown.slice(index, end);
+        const block = markdown.slice(index, end);
+        output += block.endsWith('\n') ? `${token(block.slice(0, -1))}\n` : token(block);
         index = end;
         continue;
       }
@@ -38,7 +48,7 @@ function normalizeTexDelimiters(markdown: string): string {
       const runLength = runEnd - index;
       const codeEnd = findInlineCodeEnd(markdown, runEnd, runLength);
       if (codeEnd !== undefined) {
-        output += markdown.slice(index, codeEnd);
+        output += token(inlineCode(markdown.slice(index, codeEnd)));
         index = codeEnd;
       } else {
         output += markdown.slice(index, runEnd);
@@ -47,6 +57,21 @@ function normalizeTexDelimiters(markdown: string): string {
       continue;
     }
 
+    output += character;
+    index += 1;
+  }
+  return transform(output).replace(
+    new RegExp(`${prefix}(\\d+)\uE001`, 'g'),
+    (_token, number: string) => spans[Number(number)],
+  );
+}
+
+function normalizeTexDelimiters(markdown: string): string {
+  let output = '';
+  let index = 0;
+
+  while (index < markdown.length) {
+    const character = markdown[index];
     if (character === '\\') {
       const runEnd = endOfRun(markdown, index, '\\');
       const runLength = runEnd - index;
