@@ -35,6 +35,7 @@ export interface CourseCatalogPayload {
       topicsDone: number;
       topicsTotal: number;
       status: 'not_started' | CourseEnrollmentStatus;
+      lastStudiedAt: number | null;
       startNeeded: boolean;
     }>;
   }>;
