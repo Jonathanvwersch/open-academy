@@ -22,8 +22,8 @@ export function CoursesPage() {
 
   return (
     <section className="space-y-8">
-      <header className="space-y-3">
-        <h1 className="text-3xl font-medium tracking-tight">Courses</h1>
+      <header>
+        <h1 className="sr-only">Courses</h1>
         <nav aria-label="Course views" className="flex gap-6 border-b">
           {(['all', 'mine'] as const).map((tab) => {
             const selected = (view ?? 'all') === tab;
@@ -115,11 +115,7 @@ function MyCourses({ subjects }: Pick<CourseCatalogPayload, 'subjects'>) {
     );
   return (
     <section className="space-y-4">
-      {enrolled.some(({ course }) => course.lastStudiedAt != null) ? (
-        <h2 className="text-lg font-semibold tracking-tight">Recently studied</h2>
-      ) : (
-        <h2 className="sr-only">My courses</h2>
-      )}
+      <h2 className="sr-only">My courses</h2>
       <ul className="divide-y rounded-xl border bg-card">
         {enrolled.map(({ course, subject }) => (
           <li key={course.id}>
