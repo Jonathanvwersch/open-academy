@@ -200,6 +200,7 @@ export function TutorContextProvider({
                   selectedThread={chat.selectedThread}
                   threads={chat.threads}
                   detail={chat.detail}
+                  older={chat.canLoadOlder ? chat.older : undefined}
                   messages={chat.messages}
                   visibleLocalMessages={chat.visibleLocalMessages}
                   showGreeting={chat.showGreeting}

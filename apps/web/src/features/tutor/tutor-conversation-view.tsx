@@ -61,6 +61,7 @@ export function TutorConversationView({
   threads,
   detail,
   messages,
+  older,
   visibleLocalMessages,
   showGreeting,
   greeting,
@@ -94,6 +95,7 @@ export function TutorConversationView({
     refetch: () => Promise<unknown>;
   };
   messages: TutorMessage[];
+  older?: { fetchNextPage: () => Promise<unknown>; isFetching: boolean; isError: boolean };
   visibleLocalMessages: LocalTutorMessage[];
   showGreeting: boolean;
   greeting: { text: string; threadId: string | null } | null;
@@ -225,6 +227,16 @@ export function TutorConversationView({
                   </TutorMarkdown>
                 </MessageContent>
               </Message>
+            ) : null}
+            {older ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                loading={older.isFetching}
+                onClick={() => void older.fetchNextPage()}
+              >
+                {older.isError ? 'Retry loading older messages' : 'Load older messages'}
+              </Button>
             ) : null}
             {messages.map((message) => (
               <Message
