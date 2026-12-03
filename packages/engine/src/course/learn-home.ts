@@ -303,20 +303,23 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
     index,
   );
   const averageXp = averageDailyXp(xpRows, todayLocal);
-  const dailyXpAtPace = averageXp > 0 ? averageXp : defaultAverageDailyXp(prefs);
   const dailyXpAtGoal = defaultAverageDailyXp(prefs);
+  const dailyXpAtPace = averageXp > 0 ? averageXp : dailyXpAtGoal;
   const finishesAtPace = projectCourseFinishes({
     courses: finishProjectionCourses,
     dailyXp: dailyXpAtPace,
     today: todayLocal,
     spentBySubject: recentLearnMinutesBySubject,
   });
-  const finishesAtGoal = projectCourseFinishes({
-    courses: finishProjectionCourses,
-    dailyXp: dailyXpAtGoal,
-    today: todayLocal,
-    spentBySubject: recentLearnMinutesBySubject,
-  });
+  const finishesAtGoal =
+    dailyXpAtGoal === dailyXpAtPace
+      ? finishesAtPace
+      : projectCourseFinishes({
+          courses: finishProjectionCourses,
+          dailyXp: dailyXpAtGoal,
+          today: todayLocal,
+          spentBySubject: recentLearnMinutesBySubject,
+        });
   const todayTopics = activeLearnTopics(activities, projectionCourses, index, todayLocal);
   const projectUpcoming = (
     courses: ProjectionCourse[],
