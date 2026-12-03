@@ -13,6 +13,7 @@ export type EngineResult = {
 export type EngineOperation =
   | { kind: 'today' }
   | { kind: 'progress' }
+  | { kind: 'progressSummary' }
   | { kind: 'dueReviewCount' }
   | { kind: 'reviews' }
   | { kind: 'studyMap' }

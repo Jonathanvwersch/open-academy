@@ -88,8 +88,8 @@ export function memoryProgressStore({ data, ids, assertOpen, markWrite }: Memory
     getPaperProgress,
     async savePaperProgress(learnerId, patch: PaperProgressPatch) {
       assertOpen();
-      const rows = data.paperProgress.get(learnerId) ?? new Map();
       const existing = await getPaperProgress(learnerId, patch.paperId);
+      const rows = new Map(data.paperProgress.get(learnerId));
       const saved: PaperProgressRecord = structuredClone({
         userId: learnerId,
         paperId: patch.paperId,

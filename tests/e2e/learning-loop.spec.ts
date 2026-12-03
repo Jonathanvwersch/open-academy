@@ -61,7 +61,7 @@ test('progress displays mastery and stats without debt or recent answers', async
 });
 
 test('progress loader failure restores the unavailable message', async ({ page }) => {
-  await page.route('**/api/progress', (route) => route.abort());
+  await page.route('**/api/progress/summary', (route) => route.abort());
   await page.goto('/progress');
   await expect(page.getByRole('alert')).toHaveText('Progress is unavailable.');
   await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();

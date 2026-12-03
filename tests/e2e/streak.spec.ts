@@ -68,7 +68,7 @@ test('The tortoise and the streak reflect persisted XP on Learn and Progress at 
   await page.goto('/progress');
   await expect(page.getByRole('heading', { name: '2-day streak' })).toBeVisible();
   await page.screenshot({ path: `${screenshots}/progress-mobile.png`, fullPage: true });
-  await page.route('**/api/progress', async (route) => {
+  await page.route('**/api/progress/summary', async (route) => {
     const response = await route.fetch();
     const payload = await response.json();
     await route.fulfill({

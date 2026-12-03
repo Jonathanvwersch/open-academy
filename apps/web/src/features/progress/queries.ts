@@ -5,5 +5,5 @@ export const progressQueryOptions = () =>
   queryOptions({
     queryKey: ['progress'] as const,
     queryFn: ({ signal }) =>
-      getJson<ProgressPayload>('/api/progress', 'Progress unavailable', signal),
+      getJson<ProgressPayload>('/api/progress/summary', 'Progress unavailable', signal),
   });

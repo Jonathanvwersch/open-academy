@@ -149,7 +149,7 @@ export function memorySessionStore({
       const state = stateFor(learnerId);
       for (const id of deleted) state.activities.delete(id);
       markWrite(learnerId);
-      for (const [owner, learner] of data.learners) {
+      for (const [owner, learner] of data.learners.mutableEntries()) {
         for (const run of learner.timedQuizRuns.values()) {
           if (run.activityId === null || !deleted.has(run.activityId)) continue;
           run.activityId = null;

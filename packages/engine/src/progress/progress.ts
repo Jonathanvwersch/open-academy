@@ -37,7 +37,7 @@ export function buildProgress(input: {
   now: Date;
   timeZone: string;
 }) {
-  const { content, records, attempts, now, timeZone } = input;
+  const { content, records, attempts } = input;
   const eventRecords = input.events.map((event) => ({
     ...event,
     attemptId: event.attemptId ?? undefined,
@@ -79,14 +79,6 @@ export function buildProgress(input: {
     })),
     labFailures,
   });
-  const dateKey = (date: Date) => localDateKey(date, timeZone);
-  const today = dateKey(now);
-  const studyTimeHours =
-    input.xpEvents.reduce(
-      (total, event) => total + (event.reason === 'rushed_answers' ? 0 : event.amount),
-      0,
-    ) / 60;
-  const streak = buildStreak(input.xpEvents, today);
   const orderedCourseIds = orderCourseIdsBySubject(content);
   const courseUrl = (conceptId: string) => {
     const courseId = orderedCourseIds.find((id) =>
@@ -94,12 +86,8 @@ export function buildProgress(input: {
     );
     return courseId ? `/courses/${courseId}` : '/courses';
   };
-  const courses = input.subjects.flatMap((subject) => subject.courses);
   return {
-    topicsDone: courses.reduce((total, course) => total + course.topicsDone, 0),
-    topicsTotal: courses.reduce((total, course) => total + course.topicsTotal, 0),
-    studyTimeHours,
-    subjects: input.subjects,
+    ...buildProgressSummary(input),
     debt: debt.map((item) => ({
       ...item,
       title: content.conceptsById.get(item.conceptId)?.title ?? item.conceptId,
@@ -114,6 +102,26 @@ export function buildProgress(input: {
       createdAt: attempt.createdAt,
       event: input.events.find((event) => event.attemptId === attempt.id)?.rule ?? null,
     })),
+  };
+}
+
+function buildProgressSummary(input: {
+  subjects: ProgressSubjectPayload[];
+  xpEvents: readonly XpEventDate[];
+  now: Date;
+  timeZone: string;
+}) {
+  const streak = buildStreak(input.xpEvents, localDateKey(input.now, input.timeZone));
+  const courses = input.subjects.flatMap((subject) => subject.courses);
+  return {
+    topicsDone: courses.reduce((total, course) => total + course.topicsDone, 0),
+    topicsTotal: courses.reduce((total, course) => total + course.topicsTotal, 0),
+    studyTimeHours:
+      input.xpEvents.reduce(
+        (total, event) => total + (event.reason === 'rushed_answers' ? 0 : event.amount),
+        0,
+      ) / 60,
+    subjects: input.subjects,
     streakDays: streak.current,
     streak,
   };
@@ -190,41 +198,55 @@ export function buildProgressSubjects(
   return [...subjects.values()];
 }
 
-export async function readProgress(
-  store: CourseStore,
-  input: {
-    userId: string;
-    content: ContentIndex;
-    timeZone: string;
-    now: () => Date;
-    studyCourseIds: () => Promise<readonly string[]>;
-  },
-) {
+type ProgressRead = {
+  userId: string;
+  content: ContentIndex;
+  timeZone: string;
+  now: () => Date;
+  studyCourseIds: () => Promise<readonly string[]>;
+};
+
+async function progressInputs(store: CourseStore, input: ProgressRead) {
   const { userId, content, timeZone } = input;
-  const [records, recent, events, flags, submissions, xpEvents, runs, studyCourseIds] =
-    await Promise.all([
-      store.listMastery(userId),
-      store.listAttempts(userId, { order: 'recent', limit: 100 }),
-      store.listMasteryEvents(userId, { limit: 100 }),
-      store.listRemediationFlags(userId, { status: 'open' }),
-      store.listProjectSubmissions(userId, { limit: 50 }),
-      store.listProgressXpDays?.(userId) ?? store.listXpEvents(userId, {}),
-      store.listLessonRuns(userId),
-      input.studyCourseIds(),
-    ]);
+  const [allRecords, runs, courseIds, xpEvents] = await Promise.all([
+    store.listMastery(userId),
+    store.listLessonRuns(userId),
+    input.studyCourseIds(),
+    store.listProgressXpDays?.(userId) ?? store.listXpEvents(userId, {}),
+  ]);
+  const records = filterMasteryRecordsForContent(content, allRecords);
+  const subjects = buildProgressSubjects(
+    content,
+    courseIds,
+    records,
+    runs.filter((run) => content.conceptsById.has(run.conceptId)),
+  );
+  return { subjects, records, xpEvents, timeZone, now: input.now() };
+}
+
+export async function readProgressSummary(store: CourseStore, input: ProgressRead) {
+  return buildProgressSummary(await progressInputs(store, input));
+}
+
+export async function readProgress(store: CourseStore, input: ProgressRead) {
+  const { userId, content } = input;
+  const [summary, recent, events, flags, submissions] = await Promise.all([
+    progressInputs(store, input),
+    store.listAttempts(userId, { order: 'recent', limit: 100 }),
+    store.listMasteryEvents(userId, { limit: 100 }),
+    store.listRemediationFlags(userId, { status: 'open' }),
+    store.listProjectSubmissions(userId, { limit: 50 }),
+  ]);
   recent.sort((left, right) => right.createdAt.getTime() - left.createdAt.getTime());
-  const masteryRecords = filterMasteryRecordsForContent(content, records);
-  const contentRuns = runs.filter((run) => content.conceptsById.has(run.conceptId));
   const contentAttempts = recent.filter((attempt) => {
     const exercise = content.exercisesById.get(attempt.exerciseId);
     return content.conceptsById.has(attempt.conceptId) && exercise?.concept === attempt.conceptId;
   });
-  const now = input.now();
   events.sort((left, right) => right.createdAt.getTime() - left.createdAt.getTime());
   submissions.sort((left, right) => right.createdAt.getTime() - left.createdAt.getTime());
   return buildProgress({
     content,
-    records: masteryRecords,
+    ...summary,
     events: events
       .filter((event) => content.conceptsById.has(event.conceptId))
       .map((event) => ({
@@ -242,9 +264,5 @@ export async function readProgress(
         (!flag.targetPrereqId || content.conceptsById.has(flag.targetPrereqId)),
     ),
     submissions: submissions.filter((submission) => content.projectsById.has(submission.projectId)),
-    subjects: buildProgressSubjects(content, studyCourseIds, masteryRecords, contentRuns),
-    xpEvents,
-    now,
-    timeZone,
   });
 }

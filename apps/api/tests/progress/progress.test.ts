@@ -1,11 +1,14 @@
+import { memoryStore } from '@open-academy/engine';
 import { subjectForCourse } from '@open-academy/engine/internal/course/index';
 import type { ContentIndex } from '@open-academy/engine/internal/course/types';
 import { initialMastery } from '@open-academy/engine/internal/memory/types';
 import {
   buildProgress,
   buildProgressSubjects,
+  readProgress,
+  readProgressSummary,
 } from '@open-academy/engine/internal/progress/progress';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { loadContent } from '../../src/content/load.js';
 
 let content: ContentIndex;
@@ -173,6 +176,26 @@ describe('buildProgress', () => {
     expect(result.debt[0]?.studyUrl).toMatch(/^\/courses\/[^/]+$/);
     expect(result.debt[0]?.studyUrl).not.toContain('/map');
   });
+});
+
+it('reads the same progress summary without any evidence-history queries', async () => {
+  const store = memoryStore();
+  const input = {
+    userId: 'learner',
+    content,
+    timeZone: 'UTC',
+    now: () => progressInput().now,
+    studyCourseIds: async () => content.courses.map((course) => course.id),
+  };
+  const { debt: _debt, evidence: _evidence, ...expected } = await readProgress(store, input);
+  const detailReads = [
+    vi.spyOn(store, 'listAttempts'),
+    vi.spyOn(store, 'listMasteryEvents'),
+    vi.spyOn(store, 'listRemediationFlags'),
+    vi.spyOn(store, 'listProjectSubmissions'),
+  ];
+  expect(await readProgressSummary(store, input)).toEqual(expected);
+  for (const read of detailReads) expect(read).not.toHaveBeenCalled();
 });
 
 describe('buildProgressSubjects', () => {
