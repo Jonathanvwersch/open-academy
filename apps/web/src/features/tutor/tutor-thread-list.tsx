@@ -55,6 +55,9 @@ export function TutorThreadList({
 }: {
   threads: {
     data?: TutorThreadSummary[];
+    hasNextPage: boolean;
+    isFetchingNextPage: boolean;
+    fetchNextPage: () => Promise<unknown>;
     isPending: boolean;
     isError: boolean;
     error: unknown;
@@ -172,6 +175,15 @@ export function TutorThreadList({
             </section>
           ))}
         </div>
+        {threads.hasNextPage ? (
+          <Button
+            variant="ghost"
+            loading={threads.isFetchingNextPage}
+            onClick={() => void threads.fetchNextPage()}
+          >
+            Load older chats
+          </Button>
+        ) : null}
       </SidebarContent>
     </>
   );

@@ -79,6 +79,7 @@ export interface TutorThreadSummary {
 }
 
 export interface TutorThreadDetail {
+  olderCursor?: string | null;
   thread: TutorThreadSummary;
   messages: Array<{
     id: string;

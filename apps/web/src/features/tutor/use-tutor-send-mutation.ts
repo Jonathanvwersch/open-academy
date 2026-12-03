@@ -1,8 +1,7 @@
 import type { TutorThreadDetail, TutorThreadSummary } from '@open-academy/engine/api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { getJson } from '../../api/query-client.js';
 import { refreshQueries } from '../../api/refresh-queries.js';
-import { tutorThreadQueryOptions } from './queries.js';
+import { fetchTutorThread, tutorThreadQueryOptions } from './queries.js';
 import {
   type LocalTutorMessage,
   mergeConfirmedTutorMessages,
@@ -105,6 +104,7 @@ export function useTutorSendMutation({
               previousSummary?.lastMessagePreview ?? variables.question.slice(0, 140),
           },
           messages: mergedMessages,
+          olderCursor: previousDetail?.olderCursor,
         });
         const confirmedClientIds = new Set(
           mergedMessages.flatMap((message) => (message.clientId ? [message.clientId] : [])),
@@ -145,11 +145,7 @@ export function useTutorSendMutation({
         const refreshed = await queryClient.fetchQuery({
           ...options,
           queryFn: async ({ signal }) => {
-            const fresh = await getJson<TutorThreadDetail>(
-              `/api/tutor/threads/${encodeURIComponent(variables.threadId)}`,
-              'Tutor conversation unavailable',
-              signal,
-            );
+            const fresh = await fetchTutorThread(variables.threadId, signal);
             const confirmedMessages = confirmedMessagesByThread.current.get(variables.threadId);
             return confirmedMessages?.size
               ? mergeConfirmedTutorMessages(fresh, confirmedMessages.values())

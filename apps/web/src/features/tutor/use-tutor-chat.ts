@@ -1,10 +1,15 @@
 import { TUTOR_QUESTION_MAX_LENGTH, tutorQuestionTooLongMessage } from '@academy/shared/tutor';
 import type { TutorThreadDetail } from '@open-academy/engine/api';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { StickToBottomContext } from 'use-stick-to-bottom';
 import { readBrowserStorage, writeBrowserStorage } from '../../lib/browser-storage.js';
-import { tutorThreadQueryOptions, tutorThreadsQueryOptions } from './queries.js';
+import {
+  fetchTutorThread,
+  TutorHistoryError,
+  tutorThreadQueryOptions,
+  tutorThreadsQueryOptions,
+} from './queries.js';
 import {
   type LocalTutorMessage,
   mergeConfirmedTutorMessages,
@@ -56,7 +61,7 @@ export function useTutorChat({
   const conversationContextRef = useRef<StickToBottomContext | null>(null);
   const confirmedMessagesByThread = useRef(new Map<string, Map<string, TutorMessage>>());
 
-  const threads = useQuery({
+  const threads = useInfiniteQuery({
     ...tutorThreadsQueryOptions(),
     enabled: open && enabled && context.allowed && routeAllowed,
   });
@@ -102,8 +107,11 @@ export function useTutorChat({
     ) {
       return;
     }
+    const missing = selectedId && !threads.data.some((thread) => thread.id === selectedId);
+    const absent = detail.error instanceof TutorHistoryError && detail.error.status === 404;
+    if (missing && threads.hasNextPage && !absent && !detail.isSuccess) return;
     setSelectionChecked(true);
-    if (selectedId && !threads.data.some((thread) => thread.id === selectedId)) {
+    if (missing && (!threads.hasNextPage || absent)) {
       setSelectedId('');
       setNewChatSelected(false);
       setView('list');
@@ -117,6 +125,9 @@ export function useTutorChat({
     selectionChecked,
     threads.data,
     threads.isSuccess,
+    threads.hasNextPage,
+    detail.error,
+    detail.isSuccess,
   ]);
 
   useEffect(() => {
@@ -183,7 +194,27 @@ export function useTutorChat({
     [contextRef, routeAllowed, setContext, setOpen],
   );
 
-  const messages = detail.data?.messages ?? [];
+  const cursor = detail.data?.olderCursor ?? undefined;
+  const older = useInfiniteQuery({
+    queryKey: ['tutor', 'olderMessages', selectedId, cursor] as const,
+    initialPageParam: cursor,
+    queryFn: ({ signal, pageParam }) => fetchTutorThread(selectedId, signal, pageParam),
+    getNextPageParam: (page) => page.olderCursor ?? undefined,
+    enabled: false,
+  });
+  const messages = useMemo(() => {
+    const history =
+      older.data?.pages
+        .slice()
+        .reverse()
+        .flatMap((page) => page.messages) ?? [];
+    return [
+      ...new Map(
+        [...history, ...(detail.data?.messages ?? [])].map((message) => [message.id, message]),
+      ).values(),
+    ];
+  }, [detail.data, older.data]);
+  const canLoadOlder = Boolean(cursor && (!older.data || older.hasNextPage));
   useEffect(() => {
     const confirmedClientIds = new Set(
       messages.flatMap((message) => (message.clientId ? [message.clientId] : [])),
@@ -357,6 +388,8 @@ export function useTutorChat({
     detail,
     messages,
     selectedThread,
+    older,
+    canLoadOlder,
     showGreeting,
     visibleLocalMessages,
     isSending,
