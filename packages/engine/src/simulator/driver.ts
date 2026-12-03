@@ -22,6 +22,8 @@ export function httpRequestFor(operation: SimulatorOperation): SimulatorHttpRequ
       return { method: 'GET', path: '/today' };
     case 'progress':
       return { method: 'GET', path: '/progress' };
+    case 'dueReviewCount':
+      return { method: 'GET', path: '/reviews/due-count' };
     case 'reviews':
       return { method: 'GET', path: '/reviews' };
     case 'studyMap':

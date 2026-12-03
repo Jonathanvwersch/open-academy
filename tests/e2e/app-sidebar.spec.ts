@@ -318,7 +318,7 @@ test('auth-pending shell shows the real sidebar without shifting navigation', as
   page.on('request', (request) => {
     const pathname = new URL(request.url()).pathname;
     if (pathname === '/api/courses') coursesRequests += 1;
-    if (pathname === '/api/reviews') reviewsRequests += 1;
+    if (pathname === '/api/reviews/due-count') reviewsRequests += 1;
   });
   await page.route('**/api/auth/me', async (route) => {
     authRequestStarted = true;
@@ -469,7 +469,7 @@ test('sidebar shows first-load course and review skeletons before real data', as
     await coursesGate.promise;
     await fulfillCoursesWithLongTitle(route);
   });
-  await page.route('**/api/reviews', async (route) => {
+  await page.route('**/api/reviews/due-count', async (route) => {
     reviewsRequests += 1;
     await reviewsGate.promise;
     await route.continue({

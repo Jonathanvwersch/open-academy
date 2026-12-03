@@ -4,7 +4,22 @@ import type { ContentIndex } from '../course/types.js';
 import { courseConceptIds, courseFoundationIds } from '../graph/prerequisites.js';
 import { localDateDifference, localDateKey, shiftLocalDate } from '../progress/xp.js';
 import type { CourseStore } from '../store/course-store.js';
-import { isDueToday } from './fsrs.js';
+import { isDueToday, startOfNextCalendarDay } from './fsrs.js';
+
+export async function readDueReviewCount(
+  store: CourseStore,
+  userId: string,
+  content: ContentIndex,
+  now: Date,
+  timeZone: string,
+): Promise<Pick<ReviewsPayload, 'dueNow'>> {
+  const ids = await store.listDueReviewConcepts(userId, startOfNextCalendarDay(now, timeZone));
+  const dueNow = [...new Set(ids)].filter((id) => {
+    const concept = content.conceptsById.get(id);
+    return concept && concept.status !== 'stub';
+  }).length;
+  return { dueNow };
+}
 
 export async function readReviews(
   store: CourseStore,

@@ -25,7 +25,7 @@ import {
 } from '../components/ui/sidebar.js';
 import { Skeleton } from '../components/ui/skeleton.js';
 import { coursesQueryOptions } from '../features/course/queries.js';
-import { reviewsQueryOptions } from '../features/reviews/queries.js';
+import { dueReviewCountQueryOptions } from '../features/reviews/queries.js';
 import { useCurrentCourseId } from '../lib/current-course.js';
 import type { LearningActivity } from '../lib/current-learning-activity.js';
 
@@ -477,7 +477,7 @@ export function AppSidebarView({
 
 export function AppSidebar({ learningActivity }: { learningActivity: LearningActivity | null }) {
   const coursesQuery = useQuery(coursesQueryOptions());
-  const reviewsQuery = useQuery(reviewsQueryOptions());
+  const reviewsQuery = useQuery(dueReviewCountQueryOptions());
   return (
     <AppSidebarView
       learningActivity={learningActivity}
