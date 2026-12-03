@@ -37,6 +37,20 @@ jobs:
         run: pnpm build
       - name: Test the installed engine package
         run: pnpm test:installed-engine
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install locked dependencies
+        run: pnpm bootstrap
       - name: Install browser
         run: pnpm exec playwright install --with-deps chromium
       - name: Run browser tests
@@ -44,17 +58,7 @@ jobs:
       - name: Test authored curriculum journeys
         env:
           PLAYWRIGHT_CONTENT_DIR: content
-        run: >-
-          pnpm exec playwright test
-          tests/e2e/final-question-repeat.spec.ts
-          tests/e2e/probability-basics.spec.ts
-          tests/e2e/lesson-prerequisites.spec.ts
-          tests/e2e/session-cleanup.spec.ts
-          tests/e2e/lesson-runner.spec.ts
-          tests/e2e/learn-course.spec.ts
-          tests/e2e/placement.spec.ts
-          tests/e2e/timed-mixed-quiz.spec.ts
-          --grep 'continuing a final question|Probability basics real-content|full lesson shows recap facts|session lesson shows recap facts|course shows an unpassed|loss functions shows its authored|legacy lesson review presents|lesson prose fills|authored course-structure|real-content results keep|starts a quiz, preserves progress on refresh'
+        run: pnpm exec playwright test --grep @authored
       - name: Test a generated course pack
         run: pnpm test:e2e:generated-pack
       - name: Upload browser failure details
