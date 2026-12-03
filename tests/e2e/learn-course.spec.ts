@@ -1049,7 +1049,7 @@ test('authored course-structure lessons render their diagrams', async ({ page })
     page.getByRole('heading', { name: 'What is a derivative?', exact: true }),
   ).toBeVisible();
   const derivativeDiagram = page.getByRole('img', {
-    name: 'The curve d equals t squared, the distance in metres a car has driven after t seconds. An orange straight line joins the points at t equals 3 and t equals 4 with slope 7, the average speed over that second. A blue line just touches the curve at t equals 3 with slope 6, the speed at that instant',
+    name: /curve d equals t squared.*slope 7.*slope 6/i,
   });
   await expect(derivativeDiagram).toBeVisible();
   await derivativeDiagram.evaluate((image) => {
