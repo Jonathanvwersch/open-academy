@@ -436,7 +436,14 @@ export async function newCourse(id: string, title: string, directory: string) {
   const domain = content.curriculum?.domains[0]?.id;
   if (!domain) fail('The curriculum must define a domain.');
   const placeholderId = `${id}-first-topic`;
-  const conceptFile = conceptFileForDomain(directory, domain);
+  const starter = [];
+  if (!content.conceptsById.has(placeholderId)) {
+    const file = conceptFileForDomain(directory, domain);
+    starter.push({
+      file,
+      contents: conceptSource(file, domain, courseStarterTopic(placeholderId, title)),
+    });
+  }
   const subjectId = content.curriculum?.subjects?.[0]?.id;
   const course = {
     id,
@@ -452,14 +459,7 @@ export async function newCourse(id: string, title: string, directory: string) {
     courses.add(id);
   });
   writePackFiles([
-    ...(!content.conceptsById.has(placeholderId)
-      ? [
-          {
-            file: conceptFile,
-            contents: conceptSource(conceptFile, domain, courseStarterTopic(placeholderId, title)),
-          },
-        ]
-      : []),
+    ...starter,
     { file: join(directory, 'courses', `${id}.yaml`), contents: stringify(course), create: true },
     { file: curriculumFile, contents: source },
   ]);

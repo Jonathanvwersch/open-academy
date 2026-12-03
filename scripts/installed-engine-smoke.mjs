@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,7 +65,11 @@ try {
   );
   assert.equal(existsSync(join(consumer, 'course/sources/notes.txt')), false);
   writeFileSync(index, original);
+  const sharedIndex = join(consumer, 'source-index.yaml');
+  renameSync(index, sharedIndex);
+  symlinkSync(sharedIndex, index);
   execFileSync(academy, ['sources', 'add', 'notes.txt', '--pack', 'course'], options);
+  assert.match(readFileSync(sharedIndex, 'utf8'), /notes\.txt/);
   execFileSync(
     process.execPath,
     [

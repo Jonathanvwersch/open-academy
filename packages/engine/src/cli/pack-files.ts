@@ -6,6 +6,7 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   renameSync,
   rmSync,
   unlinkSync,
@@ -44,7 +45,9 @@ export function writePackFiles(edits: PackEdit[]) {
   const staging: string[] = [];
   const applied: Array<{ file: string; backup?: string }> = [];
   try {
-    const prepared = edits.map(({ file, contents, create }) => {
+    const prepared = edits.map(({ file: requestedFile, contents, create }) => {
+      const file =
+        !create && existsSync(requestedFile) ? realpathSync(requestedFile) : requestedFile;
       const parent = dirname(file);
       mkdirSync(parent, { recursive: true });
       const temp = mkdtempSync(join(parent, '.academy-edit-'));
