@@ -46,3 +46,29 @@ export function hasAuthoredTopicBlockedByStub(content: ContentIndex, courseId: s
       ),
     );
 }
+
+export function foundationGroupFixture(fixture: ContentIndex): ContentIndex {
+  if (!fixture.curriculum) throw new Error('Missing fixture curriculum');
+  const math = { id: 'math', title: 'Math' };
+  const ml = { id: 'ml', title: 'ML' };
+  const outlines: Record<string, string[]> = {
+    'fixture-course': ['vectors', 'derivatives'],
+    'fixture-switching-course': ['linear-models'],
+    'fixture-third-course': ['loss-functions', 'gradients'],
+  };
+  const courses = fixture.courses.map((course) => ({
+    ...course,
+    units: [{ title: 'Topics', concepts: outlines[course.id] ?? [] }],
+  }));
+  return {
+    ...fixture,
+    courses,
+    coursesById: new Map(courses.map((course) => [course.id, course])),
+    curriculum: { ...fixture.curriculum, subjects: [ml, math] },
+    subjectsByCourseId: new Map([
+      ['fixture-course', math],
+      ['fixture-switching-course', ml],
+      ['fixture-third-course', ml],
+    ]),
+  };
+}

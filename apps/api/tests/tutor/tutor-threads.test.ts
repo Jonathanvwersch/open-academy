@@ -4,6 +4,7 @@ import { serializedOptionOrder } from '@open-academy/engine/internal/course/seri
 import { instantiateExercise, isTemplate } from '@open-academy/engine/internal/course/templates';
 import type { ContentIndex } from '@open-academy/engine/internal/course/types';
 import { answerDisplay } from '@open-academy/engine/internal/lessons/answer-display';
+import { answerFor, exerciseFor } from '@open-academy/engine/internal/simulator/support';
 import { sanitizePageContent } from '@open-academy/engine/internal/tutor/page-context';
 import { and, asc, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
@@ -30,6 +31,7 @@ import type {
   TutorContext,
   TutorReply,
 } from '../../src/features/tutor/schemas.js';
+import { lessonPageFixture } from './lesson-page-fixture.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const userId = '00000000-0000-4000-8000-000000000093';
@@ -193,14 +195,7 @@ function concreteExercise(exerciseId: string, seed: number | null) {
 }
 
 function correctAnswer(exerciseId: string, seed: number | null): unknown {
-  const exercise = concreteExercise(exerciseId, seed);
-  if (exercise.type === 'mc') {
-    const correct = exercise.options.filter((option) => option.correct).map((option) => option.id);
-    return exercise.multi ? correct : correct[0];
-  }
-  if (exercise.type === 'numeric') return exercise.answer;
-  if ('answer' in exercise) return exercise.answer;
-  throw new Error(`No test answer for ${exercise.id}`);
+  return answerFor(content, exerciseId, seed ?? 0);
 }
 
 async function startLessonRun(conceptId: string) {
@@ -208,14 +203,6 @@ async function startLessonRun(conceptId: string) {
     method: 'POST',
     headers,
     body: JSON.stringify({}),
-  });
-}
-
-async function answerLessonProblem(conceptId: string, problemId: string, answer: unknown) {
-  return app.request(`/api/lessons/${conceptId}/run/answer`, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({ problemId, answer }),
   });
 }
 
@@ -1033,6 +1020,7 @@ test('null-concept practice activity uses its exercise concept in new and existi
 });
 
 test('session page context uses the answered lesson problem KP and sanitized authored text', async () => {
+  const { content, post } = await lessonPageFixture(db, provider, headers);
   const lesson = content.lessonsByConcept.get('derivatives');
   const points = lesson?.knowledge_points ?? [];
   const firstPoint = points[0];
@@ -1041,14 +1029,15 @@ test('session page context uses the answered lesson problem KP and sanitized aut
     throw new Error('Expected the Derivatives knowledge-point lesson');
   }
 
-  const started = await startLessonRun('derivatives');
+  const started = await post('/lessons/derivatives/run', {});
   expect(started.status).toBe(200);
   const runPayload = await started.json();
   const problem = runPayload.run.pending;
   if (!problem) throw new Error('Expected a pending Derivatives lesson problem');
-  const exercise = concreteExercise(problem.exerciseId, problem.seed);
+  const exercise = exerciseFor(content, problem.exerciseId, problem.seed ?? 0);
 
-  const beforeAnswer = await send('Explain this step', undefined, {
+  const beforeAnswer = await post('/tutor/threads', {
+    question: 'Explain this step',
     lessonProblemId: problem.id,
     page: 'session',
     knowledgePointId: otherPoint.id,
@@ -1062,9 +1051,7 @@ test('session page context uses the answered lesson problem KP and sanitized aut
   expect(pageContent).toContain(sanitizePageContent(firstPoint.explain));
   expect(pageContent).toContain(firstPoint.worked);
   expect(pageContent).not.toContain(otherPoint.explain);
-  expect(pageContent).toContain(
-    '[diagram: The curve d equals t squared, the distance in metres a car has driven after t seconds. An orange straight line joins the points at t equals 3 and t equals 4 with slope 7, the average speed over that second. A blue line just touches the curve at t equals 3 with slope 6, the speed at that instant]',
-  );
+  expect(pageContent).toContain('[diagram: A tangent to a curve]');
   expect(pageContent).not.toContain('```svg');
   if ('solution' in exercise && exercise.solution) {
     expect(pageContent).not.toContain(exercise.solution);
@@ -1072,9 +1059,12 @@ test('session page context uses the answered lesson problem KP and sanitized aut
   expect(initialContext?.learnerAnswer).toBe('');
   expect(initialContext?.graderVerdict).toBe('');
 
-  const answer = correctAnswer(problem.exerciseId, problem.seed);
-  expect((await answerLessonProblem('derivatives', problem.id, answer)).status).toBe(200);
-  const afterAnswer = await send('Why was my answer right?', undefined, {
+  const answer = answerFor(content, problem.exerciseId, problem.seed ?? 0);
+  expect(
+    (await post('/lessons/derivatives/run/answer', { problemId: problem.id, answer })).status,
+  ).toBe(200);
+  const afterAnswer = await post('/tutor/threads', {
+    question: 'Why was my answer right?',
     lessonProblemId: problem.id,
     page: 'session',
   });
@@ -1087,11 +1077,13 @@ test('session page context uses the answered lesson problem KP and sanitized aut
 });
 
 test('full lesson page includes every knowledge point and the summary', async () => {
+  const { content, post } = await lessonPageFixture(db, provider, headers);
   const lesson = content.lessonsByConcept.get('derivatives');
   if (!lesson?.knowledge_points?.length) throw new Error('Missing Derivatives lesson');
   expect(
     (
-      await send('Explain this lesson', undefined, {
+      await post('/tutor/threads', {
+        question: 'Explain this lesson',
         conceptId: 'derivatives',
         page: 'lesson',
       })

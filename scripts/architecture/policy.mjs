@@ -81,7 +81,7 @@ export const sourceLineAllowlist = {
     reason: 'Large content integration tests remain untouched for PR C.',
   },
   'apps/api/tests/course/learn-course-api.test.ts': {
-    max: 3214,
+    max: 3205,
     reason: 'Large course API integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/learning-flow.test.ts': {
@@ -89,7 +89,7 @@ export const sourceLineAllowlist = {
     reason: 'Large learning-flow integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/learning.test.ts': {
-    max: 4793,
+    max: 4709,
     reason: 'Large learning integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/review-invariants.test.ts': {
@@ -113,7 +113,7 @@ export const sourceLineAllowlist = {
     reason: 'Large placement integration tests remain untouched for PR C.',
   },
   'apps/api/tests/tutor/tutor-threads.test.ts': {
-    max: 1531,
+    max: 1523,
     reason: 'Large tutor integration tests remain untouched for PR C.',
   },
   'apps/web/src/components/ui/sidebar.tsx': {

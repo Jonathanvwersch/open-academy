@@ -10,6 +10,13 @@ knowledge_points:
     explain: |
       A derivative describes the local rate of change of a function.
 
+      ```svg
+      <svg viewBox="0 0 80 60" aria-label="A tangent to a curve">
+        <path d="M 10 50 Q 30 50 65 10" fill="#0000" stroke="#222"/>
+        <path d="M 25 55 L 65 15" stroke="#26c"/>
+      </svg>
+      ```
+
       **Why this is useful.** It tells us how a small weight change affects the loss.
     worked: This example shows a simple derivative calculation.
     problems:
