@@ -68,6 +68,18 @@ export function memoryAccountStore({
       markWrite(learnerId);
       return { id: inserted.id };
     },
+    async listProgressXpDays(learnerId) {
+      assertOpen();
+      const days = new Map<string, Pick<XpSummaryRow, 'localDate' | 'amount' | 'hasPositiveXp'>>();
+      for (const { localDate, amount, reason } of data.learners.get(learnerId)?.xpEvents.values() ??
+        []) {
+        const day = days.get(localDate) ?? { localDate, amount: 0, hasPositiveXp: false };
+        if (reason !== 'rushed_answers') day.amount += amount;
+        day.hasPositiveXp ||= amount > 0;
+        days.set(localDate, day);
+      }
+      return [...days.values()];
+    },
     async listXpSummary(learnerId, detailDate) {
       assertOpen();
       const daily = new Map<string, XpSummaryRow>();

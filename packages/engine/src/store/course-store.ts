@@ -46,6 +46,9 @@ export type XpSummaryRow = {
 };
 
 export interface CourseStore extends FlowStore {
+  listProgressXpDays?(
+    learnerId: Id,
+  ): Promise<Array<Pick<XpSummaryRow, 'localDate' | 'amount' | 'hasPositiveXp'>>>;
   // Keep individual sources on the requested date and summarize every other date.
   listXpSummary(learnerId: Id, detailDate: string): Promise<XpSummaryRow[]>;
   listProjectProgress(learnerId: Id): Promise<CourseProjectProgress[]>;
