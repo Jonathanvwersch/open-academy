@@ -5,6 +5,7 @@ import { getJson } from '../../api/query-client.js';
 export const tutorStatusQueryOptions = () =>
   queryOptions({
     queryKey: ['tutor', 'status'] as const,
+    // Keep the application-wide availability read in flight across shell remounts.
     queryFn: () => getJson<TutorStatus>('/api/tutor/status', 'Tutor availability unavailable'),
     staleTime: Infinity,
   });

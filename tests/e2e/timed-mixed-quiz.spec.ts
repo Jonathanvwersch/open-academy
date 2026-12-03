@@ -101,7 +101,7 @@ test.afterAll(async () => {
   await db.$client.end();
 });
 
-test('starts a quiz, preserves progress on refresh, and unlocks a fresh retake only after reviews', async ({
+test('@authored starts a quiz, preserves progress on refresh, and unlocks a fresh retake only after reviews', async ({
   page,
 }, testInfo) => {
   test.setTimeout(90_000);
@@ -419,7 +419,7 @@ test('starts a quiz, preserves progress on refresh, and unlocks a fresh retake o
   });
 });
 
-test('a stale answer shows the changed question and keeps the quiz usable', async ({
+test('@authored a stale answer shows the changed question and keeps the quiz usable', async ({
   page,
 }, testInfo) => {
   const content = await loadContent('content');
