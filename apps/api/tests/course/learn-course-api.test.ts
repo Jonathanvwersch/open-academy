@@ -39,6 +39,7 @@ import {
 } from '../../src/db/schema.js';
 import { fsrsFuzzEnabled } from '../../src/http/engine.js';
 import {
+  foundationGroupFixture,
   hardPrerequisiteAncestors,
   hasAuthoredTopicBlockedByStub,
   withStubConcept,
@@ -1598,28 +1599,18 @@ test('lesson choices exclude locked, completed and stub concepts and retain the 
 });
 
 test('course details group builds-on topics by source course in subject order', async () => {
-  const payload = await (await get('/courses/transformers-llms')).json();
+  const index = foundationGroupFixture(await loadContent('tests/fixtures/content'));
+  const fixtureApp = createApp({ db, content: index, tutorProvider: null });
+  const payload = await (await fixtureApp.request('/api/courses/fixture-third-course')).json();
 
   expect(payload.buildsOn).toEqual([
     {
-      courseId: 'maths-for-ml',
-      title: 'Mathematics for Machine Learning',
-      topicCount: 4,
-      remaining: 4,
+      courseId: 'fixture-switching-course',
+      title: 'Fixture switching course',
+      topicCount: 1,
+      remaining: 1,
     },
-    {
-      courseId: 'ml-foundations',
-      title: 'Machine Learning Foundations',
-      topicCount: 20,
-      remaining: 20,
-    },
-    { courseId: 'deep-learning', title: 'Deep Learning', topicCount: 8, remaining: 8 },
-    {
-      courseId: 'reinforcement-learning',
-      title: 'Reinforcement Learning',
-      topicCount: 6,
-      remaining: 6,
-    },
+    { courseId: 'fixture-course', title: 'Fixture course', topicCount: 2, remaining: 2 },
   ]);
 });
 
