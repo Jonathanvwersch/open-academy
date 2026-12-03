@@ -135,6 +135,7 @@ export function createEngine(options: CreateEngineOptions) {
         submitLessonQuiz: (input) => call({ kind: 'submitLessonQuiz', ...input }),
         exerciseAttempt: (input) => call({ kind: 'exerciseAttempt', ...input }),
         progress: () => call({ kind: 'progress' }),
+        dueReviewCount: () => call({ kind: 'dueReviewCount' }),
         reviews: () => call({ kind: 'reviews' }),
         studyMap: () => call({ kind: 'studyMap' }),
         concept: (input) => call({ kind: 'concept', ...input }),

@@ -2086,22 +2086,20 @@ test('/api/reviews returns the local upcoming schedule and skips stub topics', a
       concept.id !== 'vectors' && concept.id !== otherConcept.id && concept.status !== 'stub',
   );
   if (!laterTodayConcept) throw new Error('Expected a third authored concept for review topics');
-  const secondVectorsCard = newReviewCard(new Date(now));
   await db.insert(reviewCards).values({
     userId,
     conceptId: 'vectors',
     dimension: 'conceptual',
-    fsrs: secondVectorsCard,
+    fsrs: dueCard,
     dueAt: new Date('2026-01-01T00:00:00.000Z'),
-    reps: secondVectorsCard.reps,
-    lapses: secondVectorsCard.lapses,
+    reps: dueCard.reps,
+    lapses: dueCard.lapses,
   });
-  const futureCard = newReviewCard(new Date(now));
   await db.insert(reviewCards).values({
     userId,
     conceptId: otherConcept.id,
     dimension: 'conceptual',
-    fsrs: futureCard,
+    fsrs: dueCard,
     dueAt: new Date('2026-01-03T12:00:00.000Z'),
     reps: 2,
     lapses: 1,
@@ -2134,6 +2132,8 @@ test('/api/reviews returns the local upcoming schedule and skips stub topics', a
   expect(response.status).toBe(200);
   const body = await response.json();
   expect(body.dueNow).toBe(2);
+  const count = await app.request('/api/reviews/due-count', { headers: headersAt(now) });
+  expect(await count.json()).toEqual({ dueNow: body.dueNow });
   expect(body.upcoming).toHaveLength(7);
   expect(body.upcoming.map((day: { date: string }) => day.date)).toEqual([
     '2026-01-02',

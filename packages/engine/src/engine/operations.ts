@@ -20,7 +20,7 @@ import {
   readLessonRun,
 } from '../lessons/reads.js';
 import { hintOperation } from '../memory/hint-operations.js';
-import { readReviews } from '../memory/review-reads.js';
+import { readDueReviewCount, readReviews } from '../memory/review-reads.js';
 import { paper, papers, savePaperProgress, submitPaperSummary } from '../papers/operations.js';
 import {
   getPlacementRun,
@@ -86,6 +86,10 @@ export async function runEngineOperation(
           now: request.now,
           studyCourseIds: () => repo.studyCourseIds(content),
         }),
+      );
+    case 'dueReviewCount':
+      return respond(
+        await readDueReviewCount(store, userId, content, request.now(), request.timeZone),
       );
     case 'reviews': {
       const now = request.now();

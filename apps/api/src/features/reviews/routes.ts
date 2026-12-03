@@ -6,6 +6,9 @@ const send = (context: Context<ApiEnv>, result: EngineResult) =>
   context.json(result.body, result.status);
 
 export function registerReviewsRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
+  api.get('/reviews/due-count', async (context) =>
+    send(context, await deps.learner(context).dueReviewCount()),
+  );
   api.get('/reviews', async (context) => {
     return send(context, await deps.learner(context).reviews());
   });

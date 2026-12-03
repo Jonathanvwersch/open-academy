@@ -6,3 +6,14 @@ export const reviewsQueryOptions = () =>
     queryKey: ['reviews'] as const,
     queryFn: ({ signal }) => getJson<ReviewsPayload>('/api/reviews', 'Reviews unavailable', signal),
   });
+
+export const dueReviewCountQueryOptions = () =>
+  queryOptions({
+    queryKey: ['reviews', 'due-count'] as const,
+    queryFn: ({ signal }) =>
+      getJson<Pick<ReviewsPayload, 'dueNow'>>(
+        '/api/reviews/due-count',
+        'Reviews unavailable',
+        signal,
+      ),
+  });
