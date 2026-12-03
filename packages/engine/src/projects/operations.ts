@@ -147,44 +147,49 @@ export async function submitProjectResults(
   }
   const verification = projectEvidenceSummary(project, body.data);
   const passed = body.data.tests.filter((test) => test.passed).length;
-  const submission = await request.store.addProjectSubmission(request.userId, {
-    projectId: project.id,
-    results: body.data,
-    passed,
-    total: body.data.tests.length,
-    metrics: body.data.metrics,
-    createdAt: request.now(),
-  });
-  await request.store.setProjectProgress(request.userId, {
-    projectId: project.id,
-    status: verification.complete ? 'completed' : 'in_progress',
-    completedAt: verification.complete ? request.now() : null,
-  });
-  for (const check of body.data.tests.filter((test) => test.passed)) {
-    const spec = allowedTests.get(check.id);
-    if (!spec) continue;
-    for (const conceptId of spec.concepts) {
-      const existing = await request.store.getMastery(request.userId, conceptId, spec.dimension);
-      const next = existing ?? initialMastery(conceptId, spec.dimension);
-      if (masteryRank(next.state) < masteryRank('assisted')) {
-        await request.store.saveMastery(request.userId, {
-          ...next,
-          state: 'assisted',
-          inferred: false,
-          lastAssessedAt: request.now().toISOString(),
-        });
-        await request.store.addMasteryEvent(request.userId, {
-          conceptId,
-          dimension: spec.dimension,
-          fromState: next.state,
-          toState: 'assisted',
-          rule: 'lab_project_check_passed',
-          attemptId: null,
-          createdAt: request.now(),
-        });
+  const submission = await request.store.transaction(async (tx) => {
+    await tx.lockLearner(request.userId, 'no_key_update');
+    const now = request.now();
+    const submission = await tx.addProjectSubmission(request.userId, {
+      projectId: project.id,
+      results: body.data,
+      passed,
+      total: body.data.tests.length,
+      metrics: body.data.metrics,
+      createdAt: now,
+    });
+    await tx.setProjectProgress(request.userId, {
+      projectId: project.id,
+      status: verification.complete ? 'completed' : 'in_progress',
+      completedAt: verification.complete ? now : null,
+    });
+    for (const check of body.data.tests.filter((test) => test.passed)) {
+      const spec = allowedTests.get(check.id);
+      if (!spec) continue;
+      for (const conceptId of spec.concepts) {
+        const existing = await tx.getMastery(request.userId, conceptId, spec.dimension);
+        const next = existing ?? initialMastery(conceptId, spec.dimension);
+        if (masteryRank(next.state) < masteryRank('assisted')) {
+          await tx.saveMastery(request.userId, {
+            ...next,
+            state: 'assisted',
+            inferred: false,
+            lastAssessedAt: now.toISOString(),
+          });
+          await tx.addMasteryEvent(request.userId, {
+            conceptId,
+            dimension: spec.dimension,
+            fromState: next.state,
+            toState: 'assisted',
+            rule: 'lab_project_check_passed',
+            attemptId: null,
+            createdAt: now,
+          });
+        }
       }
     }
-  }
+    return submission;
+  });
   return respond(
     {
       submission,
