@@ -32,7 +32,7 @@ export function ProgressPage() {
             </span>
           </p>
           <p className="text-sm">
-            Study time:{' '}
+            Estimated study time:{' '}
             <span className="font-semibold tabular-nums">{data.studyTimeHours.toFixed(1)} h</span>
           </p>
         </CardContent>
