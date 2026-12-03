@@ -4,6 +4,8 @@ const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () =>
 
 export const paperFiles = pgTable('paper_files', {
   paperId: text('paper_id').primaryKey(),
+  source: text('source'),
+  pageCount: integer('page_count'),
   bytes: bytea('bytes').notNull(),
   sha256: text('sha256').notNull(),
   fetchedAt: timestamp('fetched_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
