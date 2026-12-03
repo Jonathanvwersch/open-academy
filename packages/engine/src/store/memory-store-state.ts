@@ -79,8 +79,48 @@ export type MemorySeed = {
   schedulerProjections?: ReadonlyMap<string, SeededProjections>;
 };
 
+/** A transaction and its parent share each learner until either needs a mutable reference. */
+export class LearnerSnapshots {
+  private readonly owned = new Set<string>();
+  constructor(private readonly states = new Map<string, LearnerState>()) {}
+
+  fork() {
+    this.owned.clear();
+    return new LearnerSnapshots(new Map(this.states));
+  }
+
+  get(id: string) {
+    let state = this.states.get(id);
+    if (state && !this.owned.has(id)) {
+      state = structuredClone(state);
+      this.set(id, state);
+    }
+    return state;
+  }
+
+  set(id: string, state: LearnerState) {
+    this.states.set(id, state);
+    this.owned.add(id);
+  }
+
+  // Cross-learner uniqueness and ownership checks only inspect these values.
+  values() {
+    return this.states.values();
+  }
+  entries() {
+    return this.states.entries();
+  }
+
+  *mutableEntries() {
+    for (const id of this.states.keys()) {
+      const state = this.get(id);
+      if (state) yield [id, state] as const;
+    }
+  }
+}
+
 export type StoreState = {
-  learners: Map<string, LearnerState>;
+  learners: LearnerSnapshots;
   settings: Map<string, Settings>;
   hints: Map<string, readonly Hint[]>;
   projectSubmissions: Map<string, readonly SeededProjectSubmission[]>;

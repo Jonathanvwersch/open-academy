@@ -30,7 +30,7 @@ import {
 } from '../placement/diagnostic-commands.js';
 import { loadHomePlan } from '../planner/home-plan.js';
 import { endSession } from '../planner/session-commands.js';
-import { readProgress } from '../progress/progress.js';
+import { readProgress, readProgressSummary } from '../progress/progress.js';
 import {
   projectOperation,
   projectsOperation,
@@ -78,8 +78,10 @@ export async function runEngineOperation(
         ),
       );
     case 'progress':
+    case 'progressSummary': {
+      const read = operation.kind === 'progress' ? readProgress : readProgressSummary;
       return respond(
-        await readProgress(store, {
+        await read(store, {
           userId,
           content,
           timeZone: request.timeZone,
@@ -87,6 +89,7 @@ export async function runEngineOperation(
           studyCourseIds: () => repo.studyCourseIds(content),
         }),
       );
+    }
     case 'dueReviewCount':
       return respond(
         await readDueReviewCount(store, userId, content, request.now(), request.timeZone),

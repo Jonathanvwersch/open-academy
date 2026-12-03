@@ -12,12 +12,13 @@ import type {
   MemorySeed,
   StoreState,
 } from './memory-store-state.js';
+import { LearnerSnapshots } from './memory-store-state.js';
 import { memoryTimedQuizStore } from './memory-store-timed-quiz.js';
 
 export function memoryStore(seed: MemorySeed = {}): MemoryLearnerStore {
   return scopedStore(
     {
-      learners: new Map(),
+      learners: new LearnerSnapshots(),
       settings: structuredClone(new Map(seed.settings)),
       hints: structuredClone(new Map(seed.hints)),
       projectSubmissions: structuredClone(new Map(seed.projectSubmissions)),
@@ -134,7 +135,15 @@ function scopedStore(
       const run = async () => {
         assertOpen();
         const original = new Map(data.revisions);
-        const snapshot = structuredClone(data);
+        const snapshot: StoreState = {
+          learners: data.learners.fork(),
+          settings: new Map(data.settings),
+          hints: new Map(data.hints),
+          projectSubmissions: new Map(data.projectSubmissions),
+          paperProgress: new Map(data.paperProgress),
+          revisions: new Map(original),
+          schedulerProjections: new Map(data.schedulerProjections),
+        };
         let open = true;
         const tx = scopedStore(snapshot, ids, () => {
           if (!open) throw new Error('This memory store transaction is closed.');
@@ -158,7 +167,7 @@ function scopedStore(
         }
         if (changed.size) {
           const attemptIds = new Set<string>();
-          for (const [learnerId, state] of data.learners) {
+          for (const [learnerId, state] of data.learners.entries()) {
             if (changed.has(learnerId)) continue;
             for (const attempt of state.attempts) attemptIds.add(attempt.id);
           }

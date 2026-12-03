@@ -234,6 +234,21 @@ it('preserves writes for other learners made while a transaction is open', async
   expect(inside.id).not.toBe(outside.id);
 });
 
+it('preserves the starting snapshot when the parent writes before the first transaction read', async () => {
+  const store = memoryStore();
+  const before = initialMastery('before', 'math');
+  await store.saveMastery(learnerId, before);
+  await store.transaction(async (tx) => {
+    await store.saveMastery(learnerId, initialMastery('after', 'math'));
+    expect(await tx.listMastery(learnerId)).toEqual([before]);
+    await tx.transaction(async (nested) => {
+      await tx.saveMastery('other', before);
+      expect(await nested.listMastery('other')).toEqual([]);
+    });
+  });
+  expect(await store.listMastery(learnerId)).toHaveLength(2);
+});
+
 it('does not overwrite a parent write for the same learner on conflict', async () => {
   const store = memoryStore();
   const outside = initialMastery('vectors', 'math');

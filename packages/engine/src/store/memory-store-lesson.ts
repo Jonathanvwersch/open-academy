@@ -10,6 +10,28 @@ export function memoryLessonStore({
   stateFor,
   assertAttemptExists,
 }: MemoryStoreContext) {
+  function deleteQuizRows(
+    learnerId: string,
+    runId: string,
+    { itemIds, attemptIds }: { itemIds?: readonly string[]; attemptIds?: readonly string[] },
+  ) {
+    assertOpen();
+    const state = data.learners.get(learnerId);
+    if (!state) return;
+    for (const [id, item] of state.lessonQuizItems) {
+      if (state.lessonQuizAttempts.get(item.quizAttemptId)?.runId !== runId) continue;
+      if (itemIds?.includes(id) || attemptIds?.includes(item.quizAttemptId)) {
+        state.lessonQuizItems.delete(id);
+        markWrite(learnerId);
+      }
+    }
+    for (const id of attemptIds ?? []) {
+      if (state.lessonQuizAttempts.get(id)?.runId !== runId) continue;
+      state.lessonQuizAttempts.delete(id);
+      markWrite(learnerId);
+    }
+  }
+
   function assertUniqueProblem(state: LearnerState, row: LessonProblem) {
     if (
       [...state.lessonProblems.values()].some(
@@ -215,22 +237,8 @@ export function memoryLessonStore({
       markWrite(learnerId);
       return structuredClone(next);
     },
-    async deleteLessonQuizRows(learnerId, runId, { itemIds, attemptIds }) {
-      assertOpen();
-      const state = data.learners.get(learnerId);
-      if (!state) return;
-      for (const [id, item] of state.lessonQuizItems) {
-        if (state.lessonQuizAttempts.get(item.quizAttemptId)?.runId !== runId) continue;
-        if (itemIds?.includes(id) || attemptIds?.includes(item.quizAttemptId)) {
-          state.lessonQuizItems.delete(id);
-          markWrite(learnerId);
-        }
-      }
-      for (const id of attemptIds ?? []) {
-        if (state.lessonQuizAttempts.get(id)?.runId !== runId) continue;
-        state.lessonQuizAttempts.delete(id);
-        markWrite(learnerId);
-      }
+    async deleteLessonQuizRows(learnerId, runId, query) {
+      deleteQuizRows(learnerId, runId, query);
     },
     async clearTopicProgress(learnerId, conceptId) {
       assertOpen();
@@ -255,7 +263,7 @@ export function memoryLessonStore({
         const attemptIds = [...state.lessonQuizAttempts.values()]
           .filter(({ runId }) => runId === id)
           .map(({ id }) => id);
-        await this.deleteLessonQuizRows(learnerId, id, { attemptIds });
+        deleteQuizRows(learnerId, id, { attemptIds });
         state.lessonRuns.delete(id);
       }
       for (const [id, flag] of state.flags) {

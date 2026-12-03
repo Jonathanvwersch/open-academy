@@ -110,7 +110,7 @@ test('the loading state retains navigation and announces that the page is busy',
   const gate = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route('**/api/progress', async (route) => {
+  await page.route('**/api/progress/summary', async (route) => {
     await gate;
     await route.continue();
   });
@@ -128,7 +128,7 @@ test('the loading state retains navigation and announces that the page is busy',
 
 test('a failed request provides a retry that restores the original screen', async ({ page }) => {
   let fail = true;
-  await page.route('**/api/progress', (route) =>
+  await page.route('**/api/progress/summary', (route) =>
     fail ? route.fulfill({ status: 503, json: { error: 'Unavailable' } }) : route.continue(),
   );
   await page.goto('/progress');
