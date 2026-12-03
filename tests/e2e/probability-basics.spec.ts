@@ -123,6 +123,25 @@ test.describe('Probability basics real-content rendering', () => {
     await page.getByRole('button', { name: 'Next problem' }).click();
     await expect
       .poll(async () => (await currentRun(page))?.pendingProblem?.exercise.id)
+      .toBe('pb-complement-counts');
+    await expect(page.getByText('Solve this question on your own', { exact: false })).toBeVisible();
+    await page.getByLabel('Your answer').fill('0.75');
+    const calculationResponse = page.waitForResponse(
+      (response) =>
+        response.url().endsWith(`/api/lessons/${conceptId}/run/answer`) &&
+        response.request().method() === 'POST',
+    );
+    await page.getByRole('button', { name: 'Submit answer' }).click();
+    expect((await calculationResponse).status()).toBe(200);
+    await page.reload();
+    await expect(page.getByRole('status')).toContainText('That is the above-asking estimate');
+    await page.screenshot({
+      path: `${screenshotDir}/calculation-wrong-feedback.png`,
+      fullPage: true,
+    });
+    await page.getByRole('button', { name: 'Next problem' }).click();
+    await expect
+      .poll(async () => (await currentRun(page))?.pendingProblem?.exercise.id)
       .toBe('pb-complement-why');
 
     const selfExplanation = (await currentRun(page)).pendingProblem;
@@ -143,32 +162,6 @@ test.describe('Probability basics real-content rendering', () => {
     await expect(page.getByRole('status')).toContainText(
       'Here 11 of 20 sales were not above asking, so the complement is more likely.',
     );
-    await page.getByRole('button', { name: 'Next problem' }).click();
-    await expect
-      .poll(async () => (await currentRun(page))?.pendingProblem?.exercise.id)
-      .toBe('pb-frequency-fixed');
-
-    await expect(page.getByTestId('lesson-problem-prompt')).toContainText(
-      'In 10 past house sales, 4 were above asking.',
-    );
-    await page.getByLabel('Your answer').fill('0.6');
-    const calculationResponse = page.waitForResponse(
-      (response) =>
-        response.url().endsWith(`/api/lessons/${conceptId}/run/answer`) &&
-        response.request().method() === 'POST',
-    );
-    await page.getByRole('button', { name: 'Submit answer' }).click();
-    expect((await calculationResponse).status()).toBe(200);
-    await page.reload();
-    const feedback = page.getByRole('status');
-    await expect(feedback).toContainText('Not quite');
-    await expect(feedback).toContainText(
-      'That is the estimated probability of the complement, not of an above-asking sale.',
-    );
-    await page.screenshot({
-      path: `${screenshotDir}/calculation-wrong-feedback.png`,
-      fullPage: true,
-    });
     await expect(page.locator('.katex-error')).toHaveCount(0);
     await expect.poll(async () => hasHorizontalOverflow(page)).toBe(false);
   });
