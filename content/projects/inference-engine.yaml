@@ -1,7 +1,53 @@
 id: inference-engine
 title: "Fast inference for your transformer"
-status: stub
+status: authored
 est_hours: 6
-objective: "Add a KV cache to your character-level transformer from Transformers and LLMs, measure time to first token and tokens per second with and without it, then quantise its weights to INT8 and compare speed and quality. Finally, write a tiny graph compiler in Python: record elementwise operations lazily, fuse each chain into one kernel and measure the speedup."
-background: ""
+objective: "Cache a character decoder's keys and values, compare latency and quality on fixed inputs, store weights in INT8 and compile a lazy chain into a single pass."
+background: |
+  Start from the supplied CPU decoder. NumPy handles arrays and the lab fits a small character-prediction head locally. The full-prefix decoder gives you a reference at every position.
+  From the repository root:
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  python -m pip install -r labs/inference-engine/requirements.txt
+  python labs/inference-engine/setup.py
+  python labs/verify.py inference-engine
+  ```
+  Edit `labs/inference-engine/work/engine.py`. The lab README gives shapes and rounding rules. Upload `labs/inference-engine/work/results.json` after all four checks pass.
 prereqs: [kv-cache, quantization, inference-metrics, ml-compilers]
+tasks:
+  - id: cache
+    title: Decode one token with a KV cache
+    md: "Implement decode_one. Append just the new projected keys and values at the correct position. Check every output logit against full-prefix attention and both cache arrays against the projected prefix."
+  - id: timing
+    title: Benchmark the same request twice
+    md: "Run the verifier and record both time-to-first-token values and both decode rates. Compare identical prompt and continuation lengths. Explain what work each implementation repeats."
+  - id: pack
+    title: Measure compressed storage and quality
+    md: "Implement per-column INT8 quantization. Compare packed bytes including scales, forward latency after dequantization, and the absolute change in held-out mean negative log-likelihood."
+  - id: fuse
+    title: Compile and time a lazy graph
+    md: "Implement compile_chain. Compose the recorded affine operations in order before reading the input. Compare the fused and eager results and their median times."
+acceptance:
+  - All four verifier checks pass and the cache grows one row per token.
+  - Absolute held-out mean negative log-likelihood change is below 0.02 nats per token.
+  - Explain the measured latency and storage trade-offs on your machine.
+tests:
+  - { id: check_cache, concepts: [kv-cache], dimension: math }
+  - { id: benchmark, concepts: [inference-metrics], dimension: math }
+  - { id: check_quant, concepts: [quantization], dimension: math }
+  - { id: check_fusion, concepts: [ml-compilers], dimension: conceptual }
+metrics:
+  - { id: abs_nll_change, label: Absolute held-out NLL change, threshold: 0.02, direction: below }
+  - { id: full_ttft_ms, label: "full ttft ms", threshold: 0, direction: above }
+  - { id: cached_ttft_ms, label: "cached ttft ms", threshold: 0, direction: above }
+  - { id: full_decode_tokens_s, label: "full decode tokens s", threshold: 0, direction: above }
+  - { id: cached_decode_tokens_s, label: "cached decode tokens s", threshold: 0, direction: above }
+  - { id: packed_bytes, label: "packed bytes", threshold: 0, direction: above }
+  - { id: float_bytes, label: "float bytes", threshold: 0, direction: above }
+  - { id: float_forward_ms, label: "float forward ms", threshold: 0, direction: above }
+  - { id: dequantized_forward_ms, label: "dequantized forward ms", threshold: 0, direction: above }
+  - { id: eager_ms, label: "eager ms", threshold: 0, direction: above }
+  - { id: fused_ms, label: "fused ms", threshold: 0, direction: above }
+follow_up:
+  - Repeat the comparison for a shorter prompt and explain which costs change.
