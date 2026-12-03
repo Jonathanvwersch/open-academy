@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activityXpAward } from './xp.js';
+import { activityXpAward, localDateDifference } from './xp.js';
 
 const answers = (correct: number, total: number) =>
   Array.from({ length: total }, (_, index) => ({
@@ -58,4 +58,15 @@ describe('activity XP scale', () => {
     ];
     expect(activityXpAward(20, submitted, submitted, false)).toEqual({ amount: 0 });
   });
+});
+
+it.each([
+  ['2024-02-28', '2024-03-01', 2],
+  ['2025-03-08', '2025-03-10', 2],
+  ['2025-11-03', '2025-11-01', -2],
+  ['2025-01-01', '2025-01-01', 0],
+  ['1800-01-01', '2100-01-01', 36_600],
+  ['2100-01-01', '1800-01-01', -36_600],
+] as const)('counts calendar days from %s to %s', (from, to, expected) => {
+  expect(localDateDifference(from, to)).toBe(expected);
 });

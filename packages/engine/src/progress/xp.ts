@@ -161,13 +161,6 @@ export function shiftLocalDate(localDate: string, days: number): string {
 }
 
 export function localDateDifference(from: string, to: string): number {
-  if (from === to) return 0;
-  const direction = from < to ? 1 : -1;
-  let days = 0;
-  let current = from;
-  while (current !== to && Math.abs(days) < 36_600) {
-    current = shiftLocalDate(current, direction);
-    days += direction;
-  }
-  return days;
+  const days = (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000;
+  return Math.max(-36_600, Math.min(36_600, days));
 }
