@@ -451,7 +451,7 @@ test('knowledge-point lesson review shows explanations, final check and summary 
   await page.screenshot({ path: `${screenshotDir}/knowledge-point-lesson.png`, fullPage: true });
 });
 
-test('legacy lesson review presents labelled blocks as cards with checks inside', async ({
+test('@authored legacy lesson review presents labelled blocks as cards with checks inside', async ({
   page,
 }) => {
   test.skip(
