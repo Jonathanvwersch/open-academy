@@ -47,15 +47,14 @@ export function drizzleFlowStore(db: DrizzleConnection): DrizzleFlowStore {
             inArray(sessionActivities.kind, ['learn', 'review', 'multistep']),
           ),
         );
-      const before = lastQuizAt ? lte(xpEvents.earnedAt, lastQuizAt) : sql`false`;
       const [sums] = await db
         .select({
-          throughLastQuiz:
-            sql`coalesce(sum(${xpEvents.amount}) filter (where ${before}), 0)`.mapWith(Number),
-          sinceLastQuiz:
-            sql`coalesce(sum(${xpEvents.amount}) filter (where not (${before})), 0)`.mapWith(
-              Number,
-            ),
+          total: sql`coalesce(sum(${xpEvents.amount}), 0)`.mapWith(Number),
+          throughLastQuiz: lastQuizAt
+            ? sql`coalesce(sum(${xpEvents.amount}) filter (where ${lte(xpEvents.earnedAt, lastQuizAt)}),0)`.mapWith(
+                Number,
+              )
+            : sql<number>`0`,
         })
         .from(xpEvents)
         .where(
@@ -68,7 +67,10 @@ export function drizzleFlowStore(db: DrizzleConnection): DrizzleFlowStore {
             ),
           ),
         );
-      return sums;
+      return {
+        throughLastQuiz: sums.throughLastQuiz,
+        sinceLastQuiz: sums.total - sums.throughLastQuiz,
+      };
     },
     async finalizedQuizSummary(learnerId, through) {
       const [latest] = await db
