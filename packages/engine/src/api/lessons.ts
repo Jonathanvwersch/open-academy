@@ -70,6 +70,7 @@ export interface LessonRunPayload {
       seed: number | null;
     };
     pendingProblem?: {
+      applicationCheck?: boolean;
       id: string;
       knowledgePointId: string;
       round: number;
@@ -96,6 +97,7 @@ export interface LessonRunPayload {
       position: number;
     };
     lastAnsweredProblem?: {
+      applicationCheck?: boolean;
       id: string;
       knowledgePointId: string;
       exerciseId: string;

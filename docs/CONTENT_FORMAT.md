@@ -34,6 +34,8 @@ units:
     sunday: "Review the week's ideas."
 ```
 
+Set the optional course field `application_practice: true` to require a standalone application on the second correct answer of a step when one is available. It applies to lessons listed in the course, including shared topics.
+
 Each unit has a non-empty `title` and at least one concept. `intro`, `project`, `papers`, `saturday`, and `sunday` are optional.
 
 ## content/concepts/<domain>.yaml

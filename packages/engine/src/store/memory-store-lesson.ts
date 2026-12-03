@@ -103,6 +103,7 @@ export function memoryLessonStore({
       if (!state.lessonRuns.has(runId)) throw new Error('Lesson run not found');
       assertAttemptExists(problem.attemptId);
       const row = structuredClone({
+        applicationCheck: false,
         ...problem,
         runId,
         id: `lesson-problem-${++ids.lessonProblemCount}`,

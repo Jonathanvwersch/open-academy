@@ -30,6 +30,7 @@ export type LessonProblem = {
   exerciseId: Id;
   seed: number | null;
   practiceOnly: boolean;
+  applicationCheck?: boolean;
   assisted: boolean;
   servedAt: Date;
   answeredAt: Date | null;
