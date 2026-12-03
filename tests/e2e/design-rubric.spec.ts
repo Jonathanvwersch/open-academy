@@ -1,3 +1,4 @@
+import type { CourseCatalogPayload } from '@open-academy/engine/api';
 import { expect, test } from '@playwright/test';
 import { env } from '../../apps/api/src/config.js';
 import { createDb } from '../../apps/api/src/db/client.js';
@@ -49,8 +50,49 @@ test('a catalogue with one subject keeps course headings directly below the page
 }) => {
   await page.goto('/courses');
   const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { name: 'Courses', level: 1 })).toBeAttached();
+  await expect(main.getByRole('heading', { name: 'Courses', level: 1 })).toHaveCSS(
+    'position',
+    'absolute',
+  );
   await expect(main.getByRole('heading', { name: 'Fixture course', level: 2 })).toBeVisible();
+});
+
+test('My courses opens the selected course as a nested sidebar entry', async ({ page }) => {
+  await page.route('**/api/courses', async (route) => {
+    const response = await route.fetch();
+    const catalog: CourseCatalogPayload = await response.json();
+    const course = catalog.subjects
+      .flatMap((subject) => subject.courses)
+      .find((course) => course.id === 'fixture-course');
+    if (!course) throw new Error('Missing fixture course');
+    course.lastStudiedAt = Date.UTC(2026, 0, 1);
+    await route.fulfill({ response, json: catalog });
+  });
+  await page.goto('/courses?view=mine');
+  const main = page.getByRole('main');
+  await expect(main.getByText('Recently studied', { exact: true })).toHaveCount(0);
+  await main.getByRole('link', { name: /Fixture course/ }).click();
+  await expect(page).toHaveURL('/courses/fixture-course');
+
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  const coursesLink = page.getByRole('link', { name: 'Courses', exact: true });
+  const courseEntry = navigation
+    .getByRole('listitem')
+    .filter({ has: coursesLink })
+    .getByRole('list')
+    .locator('[aria-current="page"]');
+  await expect(courseEntry).toHaveText('Fixture course');
+  await expect(courseEntry).toBeVisible();
+  await page.reload();
+  await expect(courseEntry).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL('/courses?view=mine');
+  await expect(courseEntry).toHaveCount(0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await main.getByRole('link', { name: /Fixture course/ }).click();
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await expect(courseEntry).toBeVisible();
 });
 
 test('the course card visibly responds to both pointer hover and keyboard focus', async ({

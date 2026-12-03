@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Link, useRouterState } from '@tanstack/react-router';
+import { Link, useMatch, useRouterState } from '@tanstack/react-router';
 import { Activity, BookOpen, House, ListOrdered, RotateCcw, Settings, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { BrandLockup } from '../components/brand-lockup.js';
@@ -46,6 +46,11 @@ export function AppSidebarView({
   loadingReviews,
 }: AppSidebarViewProps) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const courseTitle = useMatch({
+    from: '/courses/$courseId',
+    shouldThrow: false,
+    select: (match) => match.loaderData?.course.title,
+  });
   const { isMobile, state, setOpenMobile } = useSidebar();
   const isQuiz = pathname.startsWith('/quizzes/');
   useEffect(() => {
@@ -111,59 +116,68 @@ export function AppSidebarView({
         <SidebarGroup className="px-2 py-1">
           <SidebarGroupContent>
             <SidebarMenu className="gap-1">
-              {navigation.map(({ label, to, icon: Icon }) => (
-                <SidebarMenuItem key={to}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={
-                      !isMobile &&
-                      (isActive(pathname, to) ||
-                        (to === '/' && !showExpandedGroups && Boolean(learningActivity)))
-                    }
-                    tooltip={label}
-                    className="text-sm"
-                  >
-                    <Link
-                      to={to}
-                      aria-label={label}
-                      activeOptions={{ exact: to === '/' }}
-                      onClick={closeMobile}
+              {navigation.map(({ label, to, icon: Icon }) => {
+                const subEntry: LearningActivity | null | undefined =
+                  to === '/' && pathname !== '/'
+                    ? learningActivity
+                    : to === '/courses' && courseTitle
+                      ? { title: courseTitle }
+                      : null;
+                const showSubEntry = showExpandedGroups && subEntry;
+                return (
+                  <SidebarMenuItem key={to}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={
+                        !isMobile &&
+                        ((isActive(pathname, to) && !showSubEntry) ||
+                          (to === '/' && !showExpandedGroups && Boolean(learningActivity)))
+                      }
+                      tooltip={label}
+                      className="text-sm"
                     >
-                      <Icon aria-hidden="true" />
-                      <span>{label}</span>
-                      {label === 'Reviews' && loadingReviews ? (
-                        <SidebarMenuBadge data-testid="reviews-due-skeleton" aria-hidden="true">
-                          <Skeleton className="size-3 rounded-sm" />
-                        </SidebarMenuBadge>
-                      ) : label === 'Reviews' && reviewsDue !== undefined && reviewsDue > 0 ? (
-                        <SidebarMenuBadge data-testid="reviews-due-count">
-                          {reviewsDue}
-                        </SidebarMenuBadge>
-                      ) : null}
-                    </Link>
-                  </SidebarMenuButton>
-                  {to === '/' && pathname !== '/' && showExpandedGroups && learningActivity ? (
-                    <SidebarMenu className="mt-0.5 ml-2 w-auto border-l border-sidebar-border pl-2">
-                      <SidebarMenuItem>
-                        <div
-                          aria-current="page"
-                          title={[learningActivity.title, learningActivity.subtitle]
-                            .filter(Boolean)
-                            .join(' · ')}
-                          className="min-w-0 rounded-md bg-sidebar-accent px-2 py-1.5 text-sm font-medium text-sidebar-accent-foreground"
-                        >
-                          <span className="block truncate">{learningActivity.title}</span>
-                          {learningActivity.subtitle ? (
-                            <span className="block truncate text-xs font-normal text-muted-foreground">
-                              {learningActivity.subtitle}
-                            </span>
-                          ) : null}
-                        </div>
-                      </SidebarMenuItem>
-                    </SidebarMenu>
-                  ) : null}
-                </SidebarMenuItem>
-              ))}
+                      <Link
+                        to={to}
+                        aria-label={label}
+                        activeOptions={{ exact: to === '/' || to === '/courses' }}
+                        onClick={closeMobile}
+                      >
+                        <Icon aria-hidden="true" />
+                        <span>{label}</span>
+                        {label === 'Reviews' && loadingReviews ? (
+                          <SidebarMenuBadge data-testid="reviews-due-skeleton" aria-hidden="true">
+                            <Skeleton className="size-3 rounded-sm" />
+                          </SidebarMenuBadge>
+                        ) : label === 'Reviews' && reviewsDue !== undefined && reviewsDue > 0 ? (
+                          <SidebarMenuBadge data-testid="reviews-due-count">
+                            {reviewsDue}
+                          </SidebarMenuBadge>
+                        ) : null}
+                      </Link>
+                    </SidebarMenuButton>
+                    {showSubEntry ? (
+                      <SidebarMenu className="mt-0.5 ml-2 w-auto border-l border-sidebar-border pl-2">
+                        <SidebarMenuItem>
+                          <div
+                            aria-current="page"
+                            title={[showSubEntry.title, showSubEntry.subtitle]
+                              .filter(Boolean)
+                              .join(' · ')}
+                            className="min-w-0 rounded-md bg-sidebar-accent px-2 py-1.5 text-sm font-medium text-sidebar-accent-foreground"
+                          >
+                            <span className="block truncate">{showSubEntry.title}</span>
+                            {showSubEntry.subtitle ? (
+                              <span className="block truncate text-xs font-normal text-muted-foreground">
+                                {showSubEntry.subtitle}
+                              </span>
+                            ) : null}
+                          </div>
+                        </SidebarMenuItem>
+                      </SidebarMenu>
+                    ) : null}
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
