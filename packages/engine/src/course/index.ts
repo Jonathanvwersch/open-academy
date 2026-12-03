@@ -63,6 +63,19 @@ export function buildContentIndex(data: ContentSourceData): ContentIndex {
     contentVersion: contentVersion({ ...value, domain }),
   }));
   const conceptsById = new Map(concepts.map((concept) => [concept.id, concept]));
+  const outlineIds = new Set(
+    orderedCourses.flatMap((course) => course.units.flatMap((unit) => unit.concepts)),
+  );
+  const outlineDependentsById = new Map<string, typeof concepts>();
+  for (const id of outlineIds) {
+    const concept = conceptsById.get(id);
+    if (!concept) continue;
+    for (const prerequisiteId of new Set(concept.prereqs.map((item) => item.id))) {
+      const dependents = outlineDependentsById.get(prerequisiteId);
+      if (dependents) dependents.push(concept);
+      else outlineDependentsById.set(prerequisiteId, [concept]);
+    }
+  }
   const confusablesById = new Map(
     concepts.map((concept) => [concept.id, new Set<string>()] as const),
   );
@@ -120,6 +133,7 @@ export function buildContentIndex(data: ContentSourceData): ContentIndex {
     coursesById,
     concepts,
     conceptsById,
+    outlineDependentsById,
     confusablesById,
     edges,
     exercises,
