@@ -55,6 +55,15 @@ export function needsCourseChoice(input: {
   );
 }
 
+export function placementRunIdsByCourse(runs: readonly { id: string; state: unknown }[]) {
+  return new Map(
+    runs.flatMap((run) => {
+      const courseId = (run.state as { courseId?: unknown }).courseId;
+      return typeof courseId === 'string' ? [[courseId, run.id] as const] : [];
+    }),
+  );
+}
+
 export function buildCourseStartState(input: {
   content: ContentIndex;
   activeCourseId: string | null | undefined;
@@ -64,12 +73,7 @@ export function buildCourseStartState(input: {
   placementRuns: readonly { id: string; state: unknown }[];
 }) {
   const enrolledCourseIds = new Set(input.enrollments.map((enrollment) => enrollment.courseId));
-  const activePlacementByCourse = new Map(
-    input.placementRuns.flatMap((run) => {
-      const courseId = (run.state as { courseId?: unknown }).courseId;
-      return typeof courseId === 'string' ? [[courseId, run.id] as const] : [];
-    }),
-  );
+  const activePlacementByCourse = placementRunIdsByCourse(input.placementRuns);
   const statuses = new Map(
     input.content.courses.map((course) => [
       course.id,

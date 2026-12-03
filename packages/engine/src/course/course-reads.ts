@@ -1,7 +1,12 @@
 import type { CourseCatalogPayload, CourseDetailPayload, CoursePayload } from '../api/course.js';
 import { filterMasteryRecordsForContent } from '../graph/content-filters.js';
-import { buildCourseStartState } from '../graph/course-start.js';
-import { activeCourseFor } from '../graph/prerequisites.js';
+import {
+  buildCourseStartState,
+  courseStartStatus,
+  placementRunIdsByCourse,
+} from '../graph/course-start.js';
+import { topicIsComplete } from '../graph/course-status.js';
+import { activeCourseFor, masteryKey } from '../graph/prerequisites.js';
 import { activePlacementRuns } from '../placement/diagnostic-commands.js';
 import { effectiveFocusSubjectId } from '../planner/course-context.js';
 import type { CourseStore } from '../store/course-store.js';
@@ -23,56 +28,70 @@ export async function getCourseCatalog(
   const { content: index } = input;
   const reader = new CourseReader(store, input);
   const now = input.now();
-  const snapshot = await loadCourseSnapshot(reader, true);
-  const activeCourseId = snapshot.studyCourseIds[0] ?? snapshot.activeCourseId;
-  const { payload } = snapshot.buildPayload(activeCourseId);
-  await reader.completePayloadCourses(payload, now);
-  const enrollmentByCourse = new Map(snapshot.enrollments.map((row) => [row.courseId, row]));
-  const completedIds = new Set(
-    payload.courses
-      .filter((course) => course.topicsTotal > 0 && course.topicsDone === course.topicsTotal)
-      .map((course) => course.id),
+  const { userId } = input;
+  await reader.studyCourseIds();
+  const [masteryRows, runsRaw, enrollments, placementRuns] = await Promise.all([
+    store.listMastery(userId),
+    store.listLessonRuns(userId),
+    reader.enrollments(),
+    activePlacementRuns(store, userId),
+  ]);
+  const mastery = filterMasteryRecordsForContent(index, masteryRows);
+  const runs = runsRaw.filter((run) => index.conceptsById.has(run.conceptId));
+  const activePlacementByCourse = placementRunIdsByCourse(placementRuns);
+  const masteryStates = new Map(
+    mastery.map((row) => [masteryKey(row.conceptId, row.dimension), row.state]),
   );
+  const runStatuses = new Map(runs.map((run) => [run.conceptId, run.status]));
+  const complete = new Set(
+    index.concepts
+      .filter((concept) =>
+        topicIsComplete(
+          runStatuses.get(concept.id),
+          concept.dimensions.map(
+            (dimension) => masteryStates.get(masteryKey(concept.id, dimension)) ?? 'not_assessed',
+          ),
+        ),
+      )
+      .map((concept) => concept.id),
+  );
+  const enrollmentByCourse = new Map(enrollments.map((row) => [row.courseId, row]));
   const courseOrder = orderCourseIdsBySubject(index);
-  const subjects = new Map<
-    string,
-    Array<{
-      id: string;
-      title: string;
-      description: string;
-      topicsDone: number;
-      topicsTotal: number;
-      status: 'not_started' | 'active' | 'paused' | 'completed';
-      startNeeded: boolean;
-    }>
-  >();
+  const subjects = new Map<string, CourseCatalogPayload['subjects'][number]['courses']>();
   for (const courseId of courseOrder) {
     const course = index.coursesById.get(courseId);
-    const progress = payload.courses.find((item) => item.id === courseId);
-    if (!course || !progress) continue;
-    const enrollment = enrollmentByCourse.get(courseId);
-    const status = completedIds.has(courseId) ? 'completed' : (enrollment?.status ?? 'not_started');
-    const startState = buildCourseStartState({
-      content: index,
-      activeCourseId: courseId,
-      mastery: snapshot.mastery,
-      lessonRuns: snapshot.runs,
-      enrollments: snapshot.enrollments,
-      placementRuns: snapshot.placementRuns,
-    });
+    if (!course) continue;
+    const courseConceptIds = course.units.flatMap((unit) => unit.concepts);
+    const topics = courseConceptIds.filter((id) => index.conceptsById.get(id)?.status !== 'stub');
+    const topicsTotal = topics.length;
+    const topicsDone = topics.filter((id) => complete.has(id)).length;
+    const status =
+      topicsTotal > 0 && topicsDone === topicsTotal
+        ? 'completed'
+        : (enrollmentByCourse.get(courseId)?.status ?? 'not_started');
     const subject = subjectForCourse(index, courseId);
     const rows = subjects.get(subject.id) ?? [];
     rows.push({
       id: course.id,
       title: course.title,
       description: course.description,
-      topicsDone: progress.topicsDone,
-      topicsTotal: progress.topicsTotal,
+      topicsDone,
+      topicsTotal,
       status,
-      startNeeded: status === 'not_started' && startState.courseStart.needed,
+      startNeeded:
+        status === 'not_started' &&
+        courseStartStatus({
+          courseId,
+          enrolled: false,
+          courseConceptIds,
+          activePlacementRunId: activePlacementByCourse.get(courseId) ?? null,
+          mastery,
+          lessonRuns: runs,
+        }).needed,
     });
     subjects.set(subject.id, rows);
   }
+  await reader.completePayloadCourses({ courses: [...subjects.values()].flat() }, now);
   const catalogSubjects = index.curriculum?.subjects
     ? index.curriculum.subjects.flatMap((subject) => {
         const courses = subjects.get(subject.id);
