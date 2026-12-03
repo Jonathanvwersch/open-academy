@@ -235,10 +235,10 @@ export function courseUnitPositions(
 export function courseFoundationIds(
   content: ContentIndex,
   activeCourseId?: string | null,
+  positions = courseUnitPositions(content, activeCourseId),
 ): Set<string> {
   const course = activeCourseFor(content, activeCourseId);
   const courseConcepts = courseConceptIds(course);
-  const positions = courseUnitPositions(content, activeCourseId);
   return new Set([...positions.keys()].filter((conceptId) => !courseConcepts.has(conceptId)));
 }
 
@@ -247,7 +247,7 @@ export function courseFoundations(
   activeCourseId?: string | null,
 ): IndexedConcept[] {
   const positions = courseUnitPositions(content, activeCourseId);
-  return [...courseFoundationIds(content, activeCourseId)]
+  return [...courseFoundationIds(content, activeCourseId, positions)]
     .map((id) => content.conceptsById.get(id))
     .filter((concept): concept is IndexedConcept => concept !== undefined)
     .sort((left, right) => {

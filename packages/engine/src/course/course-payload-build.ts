@@ -6,7 +6,6 @@ import { courseTopicPosition } from '../graph/lesson-course-context.js';
 import {
   activeCourseFor,
   compareOutlinePosition,
-  courseFoundationIds,
   courseFoundations,
   masteryKey,
   projectReady,
@@ -169,46 +168,43 @@ export function buildCoursePayload(
     active: course.id === resolvedCourseId,
     started: startedCourseIds.has(course.id),
   }));
-  const foundations = activeCourse
-    ? courseFoundations(index, resolvedCourseId)
-        .filter((concept) => topicState(concept).status !== 'complete')
-        .map((concept, indexInFoundations) => {
-          const source = foundationSourceCourse(index, concept.id);
-          return source
-            ? buildTopic(concept.id, source, `F${indexInFoundations + 1}`)
-            : {
-                number: `F${indexInFoundations + 1}`,
-                conceptId: concept.id,
-                title: concept.title,
-                hasLesson: index.lessonsByConcept.has(concept.id),
-                status: 'not_started' as const,
-                mastery: 'Not started' as const,
-                placedOut: false,
-                buildsOn: [],
-                leadsTo: [],
-                leadsToMore: 0,
-              };
-        })
-    : [];
+  const allFoundations = activeCourse ? courseFoundations(index, resolvedCourseId) : [];
+  const foundations = allFoundations
+    .filter((concept) => topicState(concept).status !== 'complete')
+    .map((concept, indexInFoundations) => {
+      const source = foundationSourceCourse(index, concept.id);
+      return source
+        ? buildTopic(concept.id, source, `F${indexInFoundations + 1}`)
+        : {
+            number: `F${indexInFoundations + 1}`,
+            conceptId: concept.id,
+            title: concept.title,
+            hasLesson: index.lessonsByConcept.has(concept.id),
+            status: 'not_started' as const,
+            mastery: 'Not started' as const,
+            placedOut: false,
+            buildsOn: [],
+            leadsTo: [],
+            leadsToMore: 0,
+          };
+    });
   const buildsOnByCourse = new Map<
     string,
     { courseId: string; title: string; topicCount: number; remaining: number }
   >();
-  if (activeCourse) {
-    for (const conceptId of courseFoundationIds(index, resolvedCourseId)) {
-      const source = foundationSourceCourse(index, conceptId);
-      if (!source) continue;
-      const group = buildsOnByCourse.get(source.id) ?? {
-        courseId: source.id,
-        title: source.title,
-        topicCount: 0,
-        remaining: 0,
-      };
-      group.topicCount += 1;
-      const concept = index.conceptsById.get(conceptId);
-      if (concept && topicState(concept).status !== 'complete') group.remaining += 1;
-      buildsOnByCourse.set(source.id, group);
-    }
+  for (const concept of allFoundations) {
+    const conceptId = concept.id;
+    const source = foundationSourceCourse(index, conceptId);
+    if (!source) continue;
+    const group = buildsOnByCourse.get(source.id) ?? {
+      courseId: source.id,
+      title: source.title,
+      topicCount: 0,
+      remaining: 0,
+    };
+    group.topicCount += 1;
+    if (topicState(concept).status !== 'complete') group.remaining += 1;
+    buildsOnByCourse.set(source.id, group);
   }
   const courseOrder = new Map(
     orderCourseIdsBySubject(index).map((courseId, position) => [courseId, position]),
