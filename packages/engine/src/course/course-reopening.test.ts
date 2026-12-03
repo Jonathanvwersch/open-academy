@@ -145,5 +145,9 @@ it('dates catalog courses by their most recent direct study', async () => {
   const catalog = (await learner.courseCatalog()).body as CourseCatalogPayload;
   const courses = catalog.subjects.flatMap((subject) => subject.courses);
   expect(courses.find(({ id }) => id === 'fixture-course')?.lastStudiedAt).toBe(assessed.getTime());
-  expect(courses.find(({ id }) => id === 'fixture-switching-course')?.lastStudiedAt).toBeNull();
+  // Linear models belongs to both fixture courses.
+  expect(courses.find(({ id }) => id === 'fixture-switching-course')?.lastStudiedAt).toBe(
+    assessed.getTime(),
+  );
+  expect(courses.find(({ id }) => id === 'fixture-third-course')?.lastStudiedAt).toBeNull();
 });
