@@ -7,6 +7,8 @@ import { coursesQueryOptions } from '../features/course/queries.js';
 import { hostRole } from '../lib/site-origins.js';
 
 export const Route = createFileRoute('/courses/')({
+  validateSearch: (search: Record<string, unknown>): { view?: 'mine' } =>
+    search.view === 'mine' ? { view: 'mine' } : {},
   pendingComponent: PageSkeleton,
   loader: ({ context }) => {
     if (hostRole() === 'site') return;

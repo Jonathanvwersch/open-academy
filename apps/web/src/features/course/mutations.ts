@@ -5,6 +5,7 @@ import { apiFetch } from '../../api/authenticated-fetch.js';
 import {
   courseDetailQueryOptions,
   coursesQueryKeyRoot,
+  coursesQueryOptions,
   invalidateCourseStudyQueries,
 } from './queries.js';
 
@@ -69,9 +70,6 @@ function useOptimisticCourseStatus(
       return {
         previousStatus,
         previousDetail,
-        activeCountAfter:
-          activeCourseCount(previousCatalog) +
-          (status === 'active' && previousStatus && previousStatus !== 'active' ? 1 : 0),
       };
     },
     onError: (_error, _status, context) => {
@@ -89,7 +87,7 @@ function useOptimisticCourseStatus(
       }
       toast.error(`Couldn't update ${courseTitle}`);
     },
-    onSuccess: (_data, status, context) => {
+    onSuccess: async (_data, status) => {
       if (status === 'paused') {
         toast('Removed from My courses', {
           action: {
@@ -97,8 +95,14 @@ function useOptimisticCourseStatus(
             onClick: () => mutation.mutate('active'),
           },
         });
-      } else if (context && context.activeCountAfter >= 4) {
-        toast('Added. Each course will move more slowly with 4 or more.');
+      } else {
+        // A learner can enroll from a direct course link before visiting the catalog.
+        const catalog = await queryClient
+          .ensureQueryData(coursesQueryOptions())
+          .catch(() => undefined);
+        if (activeCourseCount(catalog) >= 4) {
+          toast('Added. Each course will move more slowly with 4 or more.');
+        }
       }
     },
     onSettled: () => {

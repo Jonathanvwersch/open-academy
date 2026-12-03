@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { ThinkingIndicator } from '../../components/thinking-indicator.js';
 import { Alert, AlertDescription } from '../../components/ui/alert.js';
 import { Button } from '../../components/ui/button.js';
-import { useReportCurrentCourse } from '../../lib/current-course.js';
 import { type LessonLink, SessionActivityHeader } from '../sessions/session-activity-header.js';
 import { LessonBlock } from './lesson-block.js';
 import { LessonCourseLine } from './lesson-course-line.js';
@@ -47,7 +46,6 @@ export function LessonRunner({
 }) {
   const queryOptions = lessonRunQueryOptions(conceptId, activityId);
   const query = useSuspenseQuery(queryOptions);
-  useReportCurrentCourse(query.data.course?.id ?? null);
   const lesson = useSuspenseQuery(lessonQueryOptions(conceptId)).data;
   const state = query.data.run;
   const reviewRequired = state?.quiz.reviewRequired ?? [];
