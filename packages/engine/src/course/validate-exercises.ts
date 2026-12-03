@@ -1,6 +1,7 @@
 import { parse as parseExpression } from 'mathjs';
 import { gradeExpression } from '../lessons/grading/expression.js';
 import { gradeNumeric } from '../lessons/grading/numeric.js';
+import { seededRandom } from '../seeded-random.js';
 import { formatTemplateNumber, instantiateExercise, isTemplate } from './templates.js';
 import type { ContentIssue, ContentSourceData } from './types.js';
 import {
@@ -35,17 +36,6 @@ const MATH_PROSE_KEYS = new Set([
   'solution',
 ]);
 const PLAIN_TEXT_MATH = /[A-Za-z]_[A-Za-z0-9({]|[A-Za-z][\u2080-\u2089]|[∇θ‖]/u;
-
-function mulberry32(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    let value = state + 0x6d2b79f5;
-    state = value;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 function containsPlainTextMath(value: unknown, key?: string): boolean {
   if (typeof value === 'string') {
@@ -183,7 +173,9 @@ export function validateExerciseRules(
   }
   if (exercise.type === 'expression') {
     if (!isTemplate(exercise)) {
-      const grade = gradeExpression(exercise, exercise.answer, { random: mulberry32(0x5eed1234) });
+      const grade = gradeExpression(exercise, exercise.answer, {
+        random: seededRandom(0x5eed1234),
+      });
       if (grade.status !== 'graded' || grade.correct !== 1) {
         addIssue(
           issues,

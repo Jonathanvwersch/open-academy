@@ -4,7 +4,7 @@ import { topicIsComplete } from '../graph/course-status.js';
 import { activeCourseFor, courseFoundations, masteryKey } from '../graph/prerequisites.js';
 import type { GradeResult } from '../lessons/grading/types.js';
 import { applyMastery, ensureReviewCard } from '../memory/mastery-service.js';
-import { initialMastery, masteryRank } from '../memory/types.js';
+import { initialMastery, type MasteryRecord, masteryRank } from '../memory/types.js';
 import { loadSchedulerState } from '../planner/load-scheduler-state.js';
 import { planSession } from '../planner/scheduler.js';
 import type { SessionPreferences } from '../planner/session-budget.js';
@@ -71,10 +71,10 @@ async function completeRun(
   runId: string,
   state: PlacementState,
   content: ContentIndex,
+  mastery: MasteryRecord[],
 ) {
   const { userId, timeZone, enableFsrsFuzz } = command;
   const now = command.now();
-  const { mastery } = await placementProgress(store, userId);
   const assessedAt = command.now();
   const grants = await recordPlacementGrants({
     store,
@@ -163,7 +163,7 @@ export async function startPlacement(
     const progress = await placementProgress(tx, userId);
     const complete = placementComplete(state, content, progress.mastery, progress.lessonRuns);
     if (activeRun) {
-      if (complete) await completeRun(tx, command, activeRun.id, state, content);
+      if (complete) await completeRun(tx, command, activeRun.id, state, content, progress.mastery);
       return { kind: 'existing' as const, id: activeRun.id };
     }
     const run = await tx.insertDiagnosticRun(userId, {
@@ -284,7 +284,7 @@ export async function answerPlacement(
   );
   const updated = await placementProgress(store, userId);
   const complete = placementComplete(nextState, content, updated.mastery, updated.lessonRuns);
-  if (complete) await completeRun(store, command, runId, nextState, content);
+  if (complete) await completeRun(store, command, runId, nextState, content, updated.mastery);
   else await store.patchDiagnosticRun(userId, runId, { state: nextState });
   return { complete };
 }

@@ -59,22 +59,25 @@ export function hasCoreExercise(
   );
 }
 
-export function lessonRetryEligible(state: SchedulerState, conceptId: string, now: Date): boolean {
-  const run = state.lessonRuns?.find((candidate) => candidate.conceptId === conceptId);
+export function lessonRetryEligible(
+  state: SchedulerState,
+  run: NonNullable<SchedulerState['lessonRuns']>[number] | undefined,
+  now: Date,
+): boolean {
   if (run?.status !== 'needs_retry' || !run.retryAfter) return false;
   const retryAfter = typeof run.retryAfter === 'string' ? new Date(run.retryAfter) : run.retryAfter;
   return (
     retryAfter <= now &&
     !(state.remediationFlags ?? []).some(
       (flag) =>
-        flag.conceptId === conceptId && (flag.status === undefined || flag.status === 'open'),
+        flag.conceptId === run.conceptId && (flag.status === undefined || flag.status === 'open'),
     )
   );
 }
 
 export function lessonRetryOverdue(state: SchedulerState, conceptId: string, now: Date): boolean {
   const run = state.lessonRuns?.find((candidate) => candidate.conceptId === conceptId);
-  if (!run?.retryAfter || !lessonRetryEligible(state, conceptId, now)) return false;
+  if (!run?.retryAfter || !lessonRetryEligible(state, run, now)) return false;
   const retryAfter = typeof run.retryAfter === 'string' ? new Date(run.retryAfter) : run.retryAfter;
   return now.getTime() - retryAfter.getTime() >= RETRY_OVERDUE_DAYS * 24 * 60 * 60 * 1_000;
 }
