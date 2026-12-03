@@ -25,9 +25,17 @@ def timed(call):
 
 
 def check_cache(candidate, model, data):
+    class IncrementalModel:
+        head = model.head
+
+        def project(self, ids, start=0):
+            assert len(ids) == 1 and start == i, "Project only the new token at its position"
+            return model.project(ids, start)
+
+    incremental = IncrementalModel()
     cache = None
     for i, token in enumerate(data[:32]):
-        logits, cache = candidate.decode_one(model, token, cache)
+        logits, cache = candidate.decode_one(incremental, token, cache)
         x, q, k, v = model.project(data[:i+1])
         np.testing.assert_allclose(cache[0], k, atol=1e-8)
         np.testing.assert_allclose(cache[1], v, atol=1e-8)
@@ -97,6 +105,27 @@ def check_fusion(candidate, model, data):
         return out
     fused = candidate.compile_chain(ops)
     np.testing.assert_allclose(fused(values), eager())
+    # An eager implementation returns the right values but performs every recorded operation.
+    # Count arithmetic on an input object as it flows through the compiled kernel.
+    class Scalar(float):
+        operations = 0
+
+        def __mul__(self, other):
+            Scalar.operations += 1
+            return Scalar(float(self) * other)
+
+        __rmul__ = __mul__
+
+        def __add__(self, other):
+            Scalar.operations += 1
+            return Scalar(float(self) + other)
+
+        __radd__ = __add__
+
+    probe = [Scalar(1), Scalar(2)]
+    np.testing.assert_allclose(fused(probe), fused([1, 2]))
+    assert Scalar.operations <= len(probe) * 2, "Fold the affine chain before applying it"
+
     np.testing.assert_allclose(candidate.compile_chain([])(values), values)
     return {"eager_ms": 1000 * timed(eager), "fused_ms": 1000 * timed(lambda: fused(values))}
 
