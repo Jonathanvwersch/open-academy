@@ -1,7 +1,9 @@
 import { fileURLToPath } from 'node:url';
-import { eq } from 'drizzle-orm';
+import type { IndexedPaper } from '@open-academy/engine';
+import { and, asc, between, eq, isNull } from 'drizzle-orm';
 import type { Database } from '../../db/client.js';
-import { paperPages } from '../../db/schema.js';
+import { paperFiles, paperPages } from '../../db/schema.js';
+import { paperSourceKey } from './fetcher.js';
 
 type PaperPdfDocument = {
   numPages: number;
@@ -12,8 +14,6 @@ type PaperPdfDocument = {
 
 type PaperPdfLoader = (bytes: Uint8Array) => Promise<PaperPdfDocument>;
 
-const pageLoads = new Map<string, Promise<void>>();
-
 async function loadPaperPdfDocument(bytes: Uint8Array): Promise<PaperPdfDocument> {
   const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
   const standardFontDataUrl = fileURLToPath(
@@ -22,21 +22,32 @@ async function loadPaperPdfDocument(bytes: Uint8Array): Promise<PaperPdfDocument
   return pdfjs.getDocument({ data: Uint8Array.from(bytes), standardFontDataUrl }).promise;
 }
 
-export async function extractPaperPages(
+export async function readPaperPages(
   db: Database,
-  paperId: string,
-  bytes: Uint8Array,
+  paper: IndexedPaper,
+  firstPage: number,
   loadDocument: PaperPdfLoader = loadPaperPdfDocument,
-): Promise<void> {
-  const pending = pageLoads.get(paperId);
-  if (pending) return pending;
-  const promise = (async () => {
-    const existing = await db
-      .select({ page: paperPages.page })
+) {
+  const paperId = paper.id;
+  const source = paperSourceKey(paper);
+  const version = and(eq(paperFiles.paperId, paperId), eq(paperFiles.source, source));
+  const window = () =>
+    db
+      .select({ page: paperPages.page, text: paperPages.text })
       .from(paperPages)
-      .where(eq(paperPages.paperId, paperId));
-    if (existing.length > 0) return;
-    const document = await loadDocument(bytes);
+      .innerJoin(paperFiles, eq(paperFiles.paperId, paperPages.paperId))
+      .where(and(version, between(paperPages.page, firstPage, firstPage + 1)))
+      .orderBy(asc(paperPages.page));
+  const pages = await window();
+  if (pages.length) return pages;
+  await db.transaction(async (tx) => {
+    const [file] = await tx
+      .select({ bytes: paperFiles.bytes })
+      .from(paperFiles)
+      .where(and(version, isNull(paperFiles.pageCount)))
+      .for('update');
+    if (!file) return;
+    const document = await loadDocument(file.bytes);
     const rows = [];
     for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber += 1) {
       const page = await document.getPage(pageNumber);
@@ -56,14 +67,8 @@ export async function extractPaperPages(
           .join(' '),
       });
     }
-    if (rows.length) {
-      await db.insert(paperPages).values(rows);
-    }
-  })();
-  pageLoads.set(paperId, promise);
-  try {
-    await promise;
-  } finally {
-    pageLoads.delete(paperId);
-  }
+    if (rows.length) await tx.insert(paperPages).values(rows);
+    await tx.update(paperFiles).set({ pageCount: document.numPages }).where(version);
+  });
+  return window();
 }
