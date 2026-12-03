@@ -1,4 +1,4 @@
-import { Rating } from 'ts-fsrs';
+import { Rating, State } from 'ts-fsrs';
 import type { ContentIndex } from '../../course/types.js';
 import { buildEncompassingIndex, type EncompassingIndex } from '../../graph/encompassing.js';
 import { isDueToday, startOfNextCalendarDay } from '../../memory/fsrs.js';
@@ -74,6 +74,31 @@ export function dueTopicsCoveredByForAudit(
     }
   }
   return covered;
+}
+
+export function dueMultistepTopics(
+  exerciseIds: readonly string[],
+  state: Pick<SchedulerState, 'cards' | 'timezone'>,
+  content: ContentIndex,
+  now: Date,
+): Set<string> {
+  const dimensions = new Set(
+    exerciseIds.flatMap((id) => {
+      const exercise = content.exercisesById.get(id);
+      return exercise ? [`${exercise.concept}/${exercise.dimension}`] : [];
+    }),
+  );
+  return new Set(
+    state.cards
+      .filter(
+        (card) =>
+          card.fsrs &&
+          card.fsrs.state !== State.New &&
+          isDueToday(card.dueAt, now, state.timezone ?? 'UTC') &&
+          dimensions.has(`${card.conceptId}/${card.dimension}`),
+      )
+      .map(({ conceptId }) => conceptId),
+  );
 }
 
 export function activityDueCoverage(

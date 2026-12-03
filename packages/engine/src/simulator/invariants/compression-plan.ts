@@ -70,10 +70,13 @@ export function compressionPlanEvidence(
   const executionReviewConceptIds = new Set(
     executionActivities.filter(isReviewActivity).flatMap(conceptIdsForActivity),
   );
-  const reviewConceptIds =
-    phase === 'replan'
-      ? new Set(activities.filter(isReviewActivity).flatMap(conceptIdsForActivity))
-      : executionReviewConceptIds;
+  // A fixed multistep part cannot be dropped as a redundant standalone review.
+  const standaloneReviewIds = new Set(
+    activities.filter(({ kind }) => kind === 'review').flatMap(conceptIdsForActivity),
+  );
+  const reviewConceptIds = new Set(
+    activities.filter(isReviewActivity).flatMap(conceptIdsForActivity),
+  );
   const taskConceptIds = activities.flatMap((activity) =>
     activity.kind === 'learn' || isReviewActivity(activity) ? conceptIdsForActivity(activity) : [],
   );
@@ -92,7 +95,7 @@ export function compressionPlanEvidence(
     const coveringConceptIds = [...coverageByTask]
       .filter(([conceptId, covered]) => conceptId !== dueConceptId && covered.has(dueConceptId))
       .map(([conceptId]) => conceptId);
-    if (reviewConceptIds.has(dueConceptId)) {
+    if (standaloneReviewIds.has(dueConceptId)) {
       const dueReviewTopics = [
         dueConceptId,
         ...dueTopicsCoveredByForAudit(dueConceptId, state, content, now),
