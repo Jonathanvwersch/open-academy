@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { activityRow, sessionRow } from '../store/learner-store.contract.js';
 import { memoryStore } from '../store/memory-store.js';
 import { getLearnHome } from './learn-home.js';
@@ -92,4 +92,43 @@ it('projects Done today from original timed quiz XP in memory, without counting 
   expect(home.xp).toMatchObject({ today: 13, total: 10 });
   expect(home.xp.week.find((day) => day.date === '2026-01-16')?.xp).toBe(-3);
   expect(home.streak.current).toBe(2);
+});
+
+it('reads lesson problems only for the lesson shown in an active session', async () => {
+  const content = await loadContentFromDirectory(
+    fileURLToPath(new URL('../../../../tests/fixtures/content', import.meta.url)),
+  );
+  const now = new Date('2026-01-17T12:00:00Z');
+  const store = memoryStore();
+  const userId = 'learner';
+  const addRun = (conceptId: string) =>
+    store.insertLessonRunIfAbsent(userId, {
+      conceptId,
+      status: 'in_progress',
+      attempt: 1,
+      startedAt: now,
+      updatedAt: now,
+      completedAt: null,
+      quizPassedAt: null,
+      haltedAt: null,
+      retryAfter: null,
+      haltedPointIndex: null,
+      haltCount: 0,
+    });
+  const visible = await addRun('vectors');
+  await addRun('derivatives');
+  const session = await store.insertSession(userId, sessionRow(now));
+  await store.insertActivities(userId, session.id, [
+    activityRow(0, { conceptId: 'vectors', exerciseIds: [] }),
+  ]);
+  const read = vi.spyOn(store, 'listCourseLessonProblems');
+  const home = await getLearnHome(store, {
+    userId,
+    content,
+    timeZone: 'UTC',
+    now: () => now,
+    reopenCompletedCourses: async () => {},
+  });
+  expect(home.tasks).toMatchObject([{ conceptId: 'vectors' }]);
+  expect(read.mock.calls).toEqual([[userId, [visible?.id]]]);
 });

@@ -28,7 +28,6 @@ import {
   xpGoalFor,
 } from '../progress/xp.js';
 import type { CourseStore } from '../store/course-store.js';
-import type { LessonProblem } from '../store/lesson-store.js';
 import { orderCourseIdsBySubject } from './course-order.js';
 import { courseTopicState, placedOutConceptsFromGrants } from './course-payload.js';
 import { buildCoursePayload } from './course-payload-build.js';
@@ -146,11 +145,6 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
   }
   const projectStatuses = new Map(projectRows.map((row) => [row.projectId, row.status]));
   const runsByConcept = new Map(runRows.map((run) => [run.conceptId, run]));
-  const problemsByRun = await getProblemsByRun(
-    store,
-    userId,
-    runRows.map((run) => run.id),
-  );
   const masteryByConcept = new Map<string, typeof mastery>();
   for (const record of mastery) {
     const conceptRecords = masteryByConcept.get(record.conceptId) ?? [];
@@ -194,7 +188,6 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
     prefs,
     studyCourseIds,
     runsByConcept,
-    problemsByRun,
     completedConcept,
   });
 
@@ -466,15 +459,4 @@ function projectedDayLabel(date: string, today: string): string {
     day: 'numeric',
     timeZone: 'UTC',
   }).format(value);
-}
-
-async function getProblemsByRun(store: CourseStore, userId: string, runIds: string[]) {
-  const rows = await store.listCourseLessonProblems(userId, runIds);
-  const byRun = new Map<string, LessonProblem[]>();
-  for (const row of rows) {
-    const runRows = byRun.get(row.runId) ?? [];
-    runRows.push(row);
-    byRun.set(row.runId, runRows);
-  }
-  return byRun;
 }
