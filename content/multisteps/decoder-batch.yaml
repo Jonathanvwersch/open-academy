@@ -1,0 +1,47 @@
+id: decoder-batch
+course: transformers-llms
+title: Size a decoder training run
+context:
+  A character decoder has a vocabulary of 80 and an embedding width of four. During an evaluation query it
+  assigns attention weights of 0.25 and 0.75 to scalar values 8 and 4 respectively. Its held-out mean next-token
+  loss is 3 bits per token.
+parts:
+  - concept: embeddings
+    exercise:
+      id: decoder-batch-part-1
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: How many trainable token-embedding parameters does the decoder have?
+      solution: The table contains $80(4)=320$ scalars.
+      answer: 320
+      tolerance:
+        abs: 1.0e-06
+  - concept: attention
+    exercise:
+      id: decoder-batch-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What scalar does the attention head return for the evaluation query?
+      solution: The weighted sum is $0.25(8)+0.75(4)=5$.
+      answer: 5
+      tolerance:
+        abs: 1.0e-06
+  - concept: perplexity
+    exercise:
+      id: decoder-batch-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What is the held-out perplexity?
+      solution: With loss measured in bits perplexity is $2^3=8$.
+      answer: 8
+      tolerance:
+        abs: 1.0e-06

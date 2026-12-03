@@ -1,0 +1,69 @@
+id: grounded-help
+course: transformers-llms
+title: Evaluate a documentation assistant
+context:
+  A support assistant retrieves documentation. For a version question, none of its retrieved passages gives
+  the installed version. A read-only lookup tool can return that version. In a separate test, five attempts give
+  final version numbers 4, 3, 4, 4 and 3.
+parts:
+  - concept: retrieval-augmented-generation
+    exercise:
+      id: grounded-help-part-1
+      dimension: conceptual
+      type: mc
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: Which change most directly tests whether retrieval caused the wrong answer?
+      solution: Provide the relevant passage and score the answer again.
+      options:
+        - id: a
+          text: Increase the answer length limit
+          correct: false
+          feedback: This changes generation without restoring the missing evidence.
+        - id: b
+          text: Supply the relevant passage in the context
+          correct: true
+          feedback: This tests whether the model can use the missing evidence.
+        - id: c
+          text: Keep the same context and vary the sampling seed
+          correct: false
+          feedback: A new sample still lacks the relevant passage.
+  - concept: tool-use-agents
+    exercise:
+      id: grounded-help-part-2
+      dimension: conceptual
+      type: mc
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt:
+        A lookup tool returns the requested current version number. What should happen before the assistant
+        sends its answer?
+      solution: The assistant needs the actual tool result in its context.
+      options:
+        - id: a
+          text: Append the tool result and generate the answer
+          correct: true
+          feedback: The result supplies the observed version number.
+        - id: b
+          text: Generate directly from the proposed tool arguments
+          correct: false
+          feedback: A request names what to look up but does not supply its result.
+        - id: c
+          text: Treat the tool name as the returned version
+          correct: false
+          feedback: The tool name identifies the operation.
+  - concept: test-time-reasoning
+    exercise:
+      id: grounded-help-part-3
+      dimension: conceptual
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: Which version number does majority voting select in the five-attempt test?
+      solution: Version 4 receives three votes.
+      answer: 4
+      tolerance:
+        abs: 1.0e-06

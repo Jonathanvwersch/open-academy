@@ -1,0 +1,57 @@
+id: ticket-baselines
+course: ml-foundations
+title: Compare ticket classifiers
+context:
+  A team compares classifiers for urgent support tickets. The four closest labeled tickets have distances
+  0.3 (routine), 0.4 (urgent), 0.6 (urgent) and 1.1 (routine). A separate ticket has signed label −1 and SVM score
+  −0.4.
+parts:
+  - concept: knn
+    exercise:
+      id: ticket-baselines-part-1
+      dimension: conceptual
+      type: mc
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What label does uniform 3-nearest-neighbors predict?
+      solution: Urgent receives two votes.
+      options:
+        - id: a
+          text: Urgent
+          correct: true
+          feedback: Two of the three neighbors are urgent.
+        - id: b
+          text: Routine
+          correct: false
+          feedback: Only one neighbor is routine.
+        - id: c
+          text: Tie
+          correct: false
+          feedback: Three votes split two to one.
+  - concept: kernels
+    exercise:
+      id: ticket-baselines-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: A linear kernel compares feature vectors (2, 1) and (3, −1). What similarity does it return?
+      solution: Their dot product is $2(3)+1(-1)=5$.
+      answer: 5
+      tolerance:
+        abs: 1.0e-06
+  - concept: svm
+    exercise:
+      id: ticket-baselines-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What hinge loss does the signed ticket contribute?
+      solution: The margin is 0.4 and hinge loss is $\max(0,1-0.4)=0.6$.
+      answer: 0.6
+      tolerance:
+        abs: 1.0e-06

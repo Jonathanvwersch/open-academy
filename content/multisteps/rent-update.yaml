@@ -1,0 +1,47 @@
+id: rent-update
+course: ml-foundations
+title: Update a rent estimate
+context:
+  A rental model uses floor area in hundreds of square feet to predict monthly rent in hundreds of dollars.
+  Its slope is 2 and its intercept is 3. A unit of area 6 rents for 18. Training uses squared error and a learning
+  rate of 0.01.
+parts:
+  - concept: linear-regression
+    exercise:
+      id: rent-update-part-1
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What rent does the model predict for this unit, in hundreds of dollars?
+      solution: The line gives $2(6)+3=15$.
+      answer: 15
+      tolerance:
+        abs: 1.0e-06
+  - concept: loss-functions
+    exercise:
+      id: rent-update-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: The model predicts 15 for this unit. What is the squared error?
+      solution: Square the residual to get $(15-18)^2=9$.
+      answer: 9
+      tolerance:
+        abs: 1.0e-06
+  - concept: gradient-descent
+    exercise:
+      id: rent-update-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: The loss derivative with respect to the slope is −36. What slope does one training step produce?
+      solution: Subtract the scaled derivative to get $2-0.01(-36)=2.36$.
+      answer: 2.36
+      tolerance:
+        abs: 1.0e-06

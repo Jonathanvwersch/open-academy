@@ -1,0 +1,49 @@
+id: sensor-clusters
+course: ml-foundations
+title: Group sensor recordings
+context:
+  A monitoring team collects paired sensors and also studies the first sensor alone. Its one-dimensional
+  k-means cluster contains readings of 1, 2 and 6 volts. The two-feature covariance matrix has eigenvalues 6 and
+  2.
+parts:
+  - concept: k-means
+    exercise:
+      id: sensor-clusters-part-1
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: Where does the one-dimensional cluster center move in the update, in volts?
+      solution: Their mean is $(1+2+6)/3=3$.
+      answer: 3
+      tolerance:
+        abs: 1.0e-06
+  - concept: pca
+    exercise:
+      id: sensor-clusters-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What fraction of total variance survives projection of the two features onto their top component?
+      solution: Divide the largest eigenvalue by the sum to get $6/8=0.75$.
+      answer: 0.75
+      tolerance:
+        abs: 1.0e-06
+  - concept: gaussian-mixtures
+    exercise:
+      id: sensor-clusters-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt:
+        For a recording the two components have prior-weighted likelihoods 0.06 and 0.02. What responsibility
+        does the first receive?
+      solution: Normalize the weights to get $0.06/(0.06+0.02)=0.75$.
+      answer: 0.75
+      tolerance:
+        abs: 1.0e-06

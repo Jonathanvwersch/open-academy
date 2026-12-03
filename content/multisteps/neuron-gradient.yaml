@@ -1,0 +1,50 @@
+id: neuron-gradient
+course: deep-learning
+title: Trace a sensor network
+context:
+  A network uses input 2, hidden weight 3 and hidden bias −2. The hidden unit applies ReLU. A linear output
+  multiplies the hidden activation by 2 and adds 1.
+parts:
+  - concept: mlp-forward-pass
+    exercise:
+      id: neuron-gradient-part-1
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: What is the network output?
+      solution: The hidden unit gives 4, and the output is $2(4)+1=9$.
+      answer: 9
+      tolerance:
+        abs: 1.0e-06
+  - concept: activation-functions
+    exercise:
+      id: neuron-gradient-part-2
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt:
+        A different sensor reading gives the hidden ReLU a preactivation of −3. What local derivative does the
+        ReLU return?
+      solution: Below zero, ReLU is constant and its derivative is zero.
+      answer: 0
+      tolerance:
+        abs: 1.0e-06
+  - concept: backpropagation
+    exercise:
+      id: neuron-gradient-part-3
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt:
+        For an active hidden unit, the upstream loss derivative at the output is 3. What derivative reaches
+        the hidden activation?
+      solution: Multiply the upstream derivative by the local slope to get $3(2)=6$.
+      answer: 6
+      tolerance:
+        abs: 1.0e-06
