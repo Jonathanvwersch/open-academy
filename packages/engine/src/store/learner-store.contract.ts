@@ -257,7 +257,8 @@ export function describeLearnerStoreContract(
 
     it('reads recent project submissions in descending time with limits and ownership', async () => {
       const { store, learnerId, otherLearnerId } = await makeStore({ seedCourseProgress: true });
-      expect(await store.listProjectSubmissions(learnerId)).toMatchObject([
+      const submissions = await store.listProjectSubmissions(learnerId);
+      expect(submissions).toMatchObject([
         {
           projectId: 'a',
           results: { tests: [{ id: 'newer', passed: true }] },
@@ -270,13 +271,7 @@ export function describeLearnerStoreContract(
         },
       ]);
       const latest = await store.listProjectSubmissions(learnerId, { limit: 1 });
-      expect(latest).toMatchObject([
-        {
-          projectId: 'a',
-          results: { tests: [{ id: 'newer', passed: true }] },
-          createdAt: later,
-        },
-      ]);
+      expect(latest).toEqual(submissions.slice(0, 1));
       expect(latest[0]).toMatchObject({
         id: expect.any(String),
         userId: learnerId,
@@ -284,6 +279,10 @@ export function describeLearnerStoreContract(
         total: 1,
         metrics: {},
       });
+      expect(
+        await store.listProjectSubmissions(learnerId, { projectId: 'z', limit: 1 }),
+      ).toMatchObject([{ projectId: 'z', createdAt: date }]);
+      expect(await store.listProjectSubmissions(otherLearnerId, { projectId: 'z' })).toEqual([]);
       expect(await store.listProjectSubmissions(otherLearnerId)).toEqual([]);
     });
 

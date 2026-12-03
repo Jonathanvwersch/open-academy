@@ -78,10 +78,10 @@ export function projectsOperation(request: EngineRequest): EngineResult {
 export async function projectOperation(request: EngineRequest, id: string): Promise<EngineResult> {
   const project = request.content.projectsById.get(id);
   if (!project) return respond({ error: 'Project not found' }, 404);
-  const latestSubmission =
-    (await request.store.listProjectSubmissions(request.userId)).find(
-      (submission) => submission.projectId === project.id,
-    ) ?? null;
+  const [latestSubmission = null] = await request.store.listProjectSubmissions(request.userId, {
+    projectId: project.id,
+    limit: 1,
+  });
   const progress = (await request.store.listProjectProgress(request.userId)).find(
     (row) => row.projectId === project.id,
   );

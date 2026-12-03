@@ -59,7 +59,7 @@ export interface CourseStore extends FlowStore {
   ): Promise<void>;
   listProjectSubmissions(
     learnerId: Id,
-    query?: { limit?: number },
+    query?: { projectId?: Id; limit?: number },
   ): Promise<CourseProjectSubmission[]>;
   addProjectSubmission(
     learnerId: Id,
