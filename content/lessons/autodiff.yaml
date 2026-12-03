@@ -63,14 +63,7 @@ knowledge_points:
 
       The record now holds three operations joining $w$ to the loss $L=4$, plus the two saved numbers $x=3$ and $e=2$. That's everything the backward pass will need.
     problems:
-      [
-        ad-recording-basics,
-        ad-record-why-save,
-        ad-record-value,
-        ad-record-constants,
-        ad-record-branch,
-        ad-record-robot,
-      ]
+      [ad-recording-basics, ad-record-why-save, ad-record-value, ad-record-branch, ad-record-robot]
   - id: ad-reverse
     key_prereqs: [backpropagation, computational-graphs]
     title: "Work out slopes from the end backwards"
@@ -235,7 +228,6 @@ knowledge_points:
         ad-modes-basics,
         ad-modes-why-two,
         ad-modes-forward-count,
-        ad-modes-same-slopes,
         ad-modes-reverse-count,
         ad-modes-robot,
       ]

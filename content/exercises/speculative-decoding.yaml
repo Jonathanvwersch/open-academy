@@ -62,7 +62,7 @@ exercises:
   - id: sdp-first-mismatch
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: A greedy draft proposes A, B, C, D. Target top choices at those draft prefixes are A, X, C, D. How many output tokens does this round produce?
@@ -362,7 +362,7 @@ exercises:
   - id: sdp-longer-draft
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: With acceptance below one, why can increasing speculative draft length eventually reduce speed-up?
@@ -514,7 +514,7 @@ exercises:
   - id: sdp-cap-probability
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: A draft proposes a token with draft probability 0.2 and target probability 0.6. What is its exact acceptance probability?
@@ -696,7 +696,7 @@ exercises:
   - id: sdp-medusa
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: Which design describes Medusa's source of speculative guesses?

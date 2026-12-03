@@ -124,7 +124,6 @@ knowledge_points:
       [
         sm-softmax-basics,
         sm-softmax-reason,
-        sm-softmax-faded,
         sm-softmax-template,
         sm-softmax-confusion,
         sm-softmax-shift,
@@ -200,16 +199,7 @@ knowledge_points:
          \end{aligned}$$
 
       When comparing possible labels for the same score vector, every class shares the same $\ln T$. A score 1 lower gives a loss 1 higher. The dog's loss of $1.41$ is much bigger than a cat's $0.41$, because the model gave the dog only about a quarter of its probability.
-    problems:
-      [
-        sm-ce-basics,
-        sm-ce-reason,
-        sm-ce-faded,
-        sm-ce-template,
-        sm-ce-confusion,
-        sm-ce-bits,
-        sm-ce-transfer,
-      ]
+    problems: [sm-ce-basics, sm-ce-reason, sm-ce-faded, sm-ce-template, sm-ce-bits, sm-ce-transfer]
   - id: sm-gradient
     key_prereqs: [logistic-regression, gradient-descent, probability-basics]
     title: Adjust the scores to lower the loss
@@ -282,7 +272,6 @@ knowledge_points:
       [
         sm-grad-basics,
         sm-grad-reason,
-        sm-grad-faded,
         sm-grad-template,
         sm-grad-confusion,
         sm-grad-sum,

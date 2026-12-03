@@ -88,7 +88,6 @@ knowledge_points:
       - mad-memory-basics
       - mad-memory-why
       - mad-memory-template
-      - mad-memory-zero
       - mad-memory-update-template
       - mad-memory-robot
   - id: mad-scale-moves
@@ -170,7 +169,6 @@ knowledge_points:
       - mad-scale-basics
       - mad-scale-why
       - mad-squares-template
-      - mad-squares-sign
       - mad-denominator-template
       - mad-scale-new-model
   - id: mad-correct-start
@@ -266,7 +264,6 @@ knowledge_points:
       - mad-correction-basics
       - mad-correction-why
       - mad-correction-template
-      - mad-correction-clock
       - mad-correction-two-memories
       - mad-correction-changing
   - id: mad-combine-update
@@ -362,7 +359,6 @@ knowledge_points:
       - mad-adam-template
       - mad-epsilon-position
       - mad-adam-store
-      - mad-adam-rate
 final: mad-explain-adam
 summary: |
   - Momentum remembers recent signed gradients with $m_t=\beta_1m_{t-1}+(1-\beta_1)g_t$, softening sudden batch reversals but sometimes delaying a useful turn.

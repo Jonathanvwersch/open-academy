@@ -118,7 +118,7 @@ exercises:
   - id: dqnq-loss
     dimension: implementation
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 3
     prompt: >-
@@ -282,7 +282,7 @@ exercises:
   - id: dqnr-why-random
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: Why does DQN sample random transitions from a buffer rather than train on the latest moves in order?
@@ -551,7 +551,7 @@ exercises:
   - id: dqnt-moving-target
     dimension: implementation
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: >-
@@ -716,7 +716,7 @@ exercises:
   - id: dqnl-loop-order
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: Right after a DQN agent acts and observes the reward, next state and termination flag, what does it do before sampling a training minibatch?

@@ -528,7 +528,7 @@ exercises:
   - id: sim-why-vector
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "A game simulator takes 16 ms per copy per step on one core. The computer has 16 idle cores, and reset costs are negligible. A parallel call on separate cores adds 2 ms of coordination per batch. Which plan collects the most transitions per second?"
@@ -696,7 +696,7 @@ exercises:
   - id: sim-randomise-meaning
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: What is domain randomisation?

@@ -76,7 +76,6 @@ knowledge_points:
       - pr-policy-complement
       - pr-policy-interpret
       - pr-policy-mistake
-      - pr-policy-deterministic
       - pr-policy-new
   - id: pr-add-rewards
     key_prereqs: [mdp]
@@ -153,7 +152,6 @@ knowledge_points:
     problems:
       - pr-return-basics
       - pr-return-self
-      - pr-return-tool
       - pr-return-template
       - pr-return-later
       - pr-return-mistake
@@ -249,10 +247,8 @@ knowledge_points:
     problems:
       - pr-discount-basics
       - pr-discount-self
-      - pr-discount-tool
       - pr-discount-template
       - pr-discount-endpoints
-      - pr-discount-mistake
       - pr-discount-runs
       - pr-discount-continuing
       - pr-discount-patrol

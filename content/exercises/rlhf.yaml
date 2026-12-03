@@ -60,7 +60,7 @@ exercises:
   - id: rlhf1-state
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: 'A model is answering the prompt "Translate to French: cat" and has written the token `chat` so far. In RLHF terms, what is the state when it picks its next token?'
@@ -311,7 +311,7 @@ exercises:
   - id: rlhf2-same-probability
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: The policy and the reference model both give a sampled reply the same positive probability. What is the reply's KL-penalised reward?
@@ -692,7 +692,7 @@ exercises:
   - id: rlhf3-compare-policies
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 3
     est_minutes: 3
     prompt:
@@ -909,7 +909,7 @@ exercises:
   - id: rlhf4-clipped-token
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: In stage 3 of RLHF, PPO uses clip range $c=0.2$. The policy that wrote a batch gave one token probability $0.4$. After a few updates, the policy gives it $0.6$. The token's advantage is $2$. What is this token's term in the clipped objective?

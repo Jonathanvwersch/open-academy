@@ -149,7 +149,6 @@ knowledge_points:
     problems:
       - mle-log-basics
       - mle-log-why
-      - mle-log-rule
       - mle-loglik-template
       - mle-log-negative
       - mle-underflow
@@ -213,7 +212,6 @@ knowledge_points:
       - mle-sumsq-template
       - mle-width-cancels
       - mle-centre-sigma
-      - mle-centre-gap
   - id: mle-mse
     key_prereqs: [gaussian-distribution]
     title: Score predictions by squared misses
@@ -268,7 +266,6 @@ knowledge_points:
       - mle-mse-why
       - mle-mse-template
       - mle-sse-loglik-template
-      - mle-outlier
       - mle-which-model
       - mle-arm-models
 final: mle-explain

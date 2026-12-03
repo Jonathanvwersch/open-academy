@@ -113,7 +113,6 @@ knowledge_points:
       - rmp-pairs-template
       - rmp-raters-agree
       - rmp-how-much-better
-      - rmp-robot-pour
   - id: rm-bradley-terry
     key_prereqs: [logistic-regression, probability-basics]
     title: "Predict which response a person picks"
@@ -197,7 +196,6 @@ knowledge_points:
     problems:
       - rm-bradley-terry-basics
       - rmp-difference-self-explain
-      - rmp-equal-rewards
       - rmp-other-choice
       - rmp-bt-template
       - rmp-shift
@@ -292,7 +290,6 @@ knowledge_points:
       - rmp-loss-equal
       - rmp-loss-template
       - rmp-slope-template
-      - rmp-right-order
       - rmp-length
       - rmp-robot-loss
 final: rm-explain-reward-model

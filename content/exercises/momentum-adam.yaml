@@ -75,7 +75,7 @@ exercises:
   - id: mad-memory-zero
     dimension: math
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: Momentum's previous gradient average is $4$ and the latest gradient is $0$. Use memory
@@ -234,7 +234,7 @@ exercises:
   - id: mad-squares-sign
     dimension: math
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt:
@@ -413,7 +413,7 @@ exercises:
   - id: mad-correction-clock
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "An epoch is one pass through the training data. A run has made $20$ batch updates during $2$ epochs, updating this parameter’s averages every time. Which $t$ belongs in Adam's next bias correction?"
@@ -657,7 +657,7 @@ exercises:
   - id: mad-adam-rate
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 3
     est_minutes: 3
     prompt: Two Adam runs have the same current parameter, corrected gradient average $\hat m_t=2$,

@@ -270,7 +270,7 @@ exercises:
   - id: ml-step-next
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: A model predicts a house price by multiplying each measurement by a weight and adding the results. The measurements are all positive. It predicts £310k for a house that sold for £330k. What small update would improve its prediction on this sale?
@@ -460,7 +460,7 @@ exercises:
   - id: ml-which-week
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: "A program tries different moves in a video game. The game adds or removes points after moves, and the program learns to finish with a higher score. Which approach is it using?"

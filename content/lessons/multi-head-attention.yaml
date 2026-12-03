@@ -115,7 +115,6 @@ knowledge_points:
       - mhap-head-width-template
       - mhap-query-entry
       - mhap-head-score-template
-      - mhap-whole-embedding
       - mhap-two-key-output
       - mhap-robot-heads
   - id: mha-combine
@@ -211,7 +210,6 @@ knowledge_points:
       - mhap-combine-self-explain
       - mhap-concat-width-template
       - mhap-output-entry-template
-      - mhap-average-heads
       - mhap-output-matrix-size
       - mhap-joint-readings
   - id: mha-shapes
@@ -332,7 +330,6 @@ knowledge_points:
       - mhap-shapes-self-explain
       - mhap-weight-count-template
       - mhap-param-count-template
-      - mhap-head-columns
       - mhap-more-heads
       - mhap-long-sentence-shapes
 final: mha-explain-layer

@@ -144,7 +144,7 @@ exercises:
   - id: mhap-whole-embedding
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A multi-head attention layer has embedding width $d=8$ and $h=2$ heads, so each head has width $d_k=4$. A student says head 2 only ever looks at entries 5 to 8 of each token's embedding. What is actually true?
@@ -320,7 +320,7 @@ exercises:
   - id: mhap-average-heads
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: Two heads each give a width-4 output for one token. The existing $W_O$ expects 8 input entries. A student suggests averaging the two outputs instead of concatenating them. What goes wrong?
@@ -492,7 +492,7 @@ exercises:
   - id: mhap-head-columns
     dimension: implementation
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt:

@@ -240,7 +240,7 @@ exercises:
   - id: mdpp-transition-tool
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "In a game, an action gives $6$ points with probability $0.75$ and costs $2$ points with probability $0.25$. Work out the predicted mean reward per attempt from the same state. Which result do you get?"
@@ -398,7 +398,7 @@ exercises:
   - id: mdpp-weight-rule
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A task uses discount factor $\gamma$. A reward $r$ arrives after the third move from now. Which expression weights that one reward from before the first move?

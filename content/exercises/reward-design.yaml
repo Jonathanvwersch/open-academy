@@ -107,7 +107,7 @@ exercises:
   - id: rdp-step-cost-guidance
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: A game agent on a level gets $+10$ for reaching the goal tile and $0$ for every other move. A designer changes the other moves to $-1$ each. Before the agent finds the goal, does the immediate reward tell it which direction gets closer?
@@ -342,7 +342,7 @@ exercises:
   - id: rdp-shaping-safe-bonus
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: >-
@@ -570,7 +570,7 @@ exercises:
   - id: rdp-hacking-fix
     dimension: transfer
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: >-
@@ -594,7 +594,7 @@ exercises:
   - id: rdp-rising-reward-check
     dimension: transfer
     type: mc
-    role: practice
+    role: review
     difficulty: 3
     est_minutes: 2
     prompt: A designer trains an agent with a new reward and plots its reward per episode, which rises steadily. They conclude that the agent has learned the task. What is the problem with this check?

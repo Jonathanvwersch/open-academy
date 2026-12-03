@@ -261,7 +261,7 @@ exercises:
   - id: pd-temp-zero
     dimension: implementation
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: An interface uses temperature zero to request greedy decoding. How should its implementation handle this setting?
@@ -397,7 +397,7 @@ exercises:
   - id: pd-topk-mistake
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 1
     prompt: 'A model gives A, B, C probabilities 0.6, 0.3, 0.1. A learner applies top-k with k=2, then says: "A always wins because it is the largest survivor." What is the error?'
@@ -541,7 +541,7 @@ exercises:
   - id: pd-topp-boundary
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A, B, C have probabilities 0.5, 0.25, 0.25. With top-p threshold p=0.75 and ties ordered A, B, C, which set survives?

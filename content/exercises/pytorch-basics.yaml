@@ -448,7 +448,7 @@ exercises:
   - id: ptb-loss-backward
     dimension: implementation
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "A parameter `w` starts at $2$ and the backward step computes `grad_w = -4`. Before the update step runs, what is the value of `w`?"
@@ -640,7 +640,7 @@ exercises:
   - id: ptb-loop-stale
     dimension: implementation
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "Pass 1 leaves `grad_w = -4`. Pass 2 computes a fresh gradient of `-2` and adds it with `grad_w += -2`, but you forgot to reset `grad_w = 0.0` first. What value does `grad_w` hold now?"

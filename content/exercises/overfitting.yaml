@@ -97,7 +97,7 @@ exercises:
   - id: ovf-line-diagnosis
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt:
@@ -361,7 +361,7 @@ exercises:
   - id: ovf-variance
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt:
@@ -581,7 +581,7 @@ exercises:
   - id: ovf-flat-high
     dimension: transfer
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "The straight line's training and validation errors have flattened near 50 and 62 thousand dollars. Errors below 30 would be useful. Extra epochs no longer help. What should we compare next?"

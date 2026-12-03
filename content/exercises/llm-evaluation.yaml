@@ -66,7 +66,7 @@ exercises:
   - id: lev-contamination-route
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: An assistant's fine-tuning data contains close copies of a benchmark's questions and accepted answers. What is the concern?
@@ -225,7 +225,7 @@ exercises:
   - id: lev-drop-ties
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt:
@@ -397,7 +397,7 @@ exercises:
   - id: lev-length-bias
     dimension: transfer
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A task requests a brief factual answer. A judge favours a long, repetitive answer over an equally correct concise answer in both display orders. What concern remains?

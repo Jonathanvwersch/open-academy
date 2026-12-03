@@ -69,7 +69,7 @@ exercises:
   - id: attn-score-faded
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 2
     prompt: A query and a key each have four components, and their dot product is 6. What is their scaled attention score?
@@ -252,7 +252,7 @@ exercises:
   - id: attn-weight-confusion
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "Two sources have scaled scores $(-2,-2)$ for a query. What are their softmax weights?"
@@ -401,7 +401,7 @@ exercises:
   - id: attn-mix-keys
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: Attention gives two sources weights $(0.6,0.4)$. Their values change but their query and keys stay fixed. What happens?

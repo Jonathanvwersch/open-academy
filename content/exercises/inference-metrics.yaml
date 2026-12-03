@@ -104,7 +104,7 @@ exercises:
   - id: infm-avg-itl
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A request is sent at 0 ms, and its five output tokens arrive at 300, 320, 345, 360 and 380 ms. What is its average inter-token latency, in ms?
@@ -268,7 +268,7 @@ exercises:
   - id: infm-p90-itl
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: "Ten requests had these average inter-token latencies, in ms, in the order they were logged: 22, 18, 25, 20, 60, 19, 21, 20, 23, 30. Using the nearest-rank rule, what is p90, in ms?"
@@ -496,7 +496,7 @@ exercises:
   - id: infm-batch-tradeoff
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A server emits one token per active sequence per decode step. Its step time rises from 12.5 ms to 20 ms as its active batch grows from 8 to 32. Which way do total throughput and the rate for one user change?
@@ -524,7 +524,7 @@ exercises:
   - id: infm-bigger-batch-claim
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: 'An engineer says: "A bigger batch always means more throughput, so use the biggest batch that fits." On their server, a run takes 20 ms with a batch of 32 and 40 ms with a batch of 64. What''s wrong with the claim here?'

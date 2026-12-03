@@ -382,7 +382,7 @@ exercises:
   - id: kvc-memory-mistake
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A GQA decoder has 32 query heads and 8 key-value heads. A cache estimate uses 32 in the head-count factor. What is the error?
@@ -487,7 +487,7 @@ exercises:
   - id: kvc-middle-mistake
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: Two prompts have different first tokens but identical token IDs from position two onward. An engineer reuses all cached entries after position one. Why can this change the result?

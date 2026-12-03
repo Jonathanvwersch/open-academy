@@ -88,7 +88,6 @@ knowledge_points:
     problems:
       - attn-score-basics
       - attn-score-reason
-      - attn-score-faded
       - attn-score-template
       - attn-score-cosine
       - attn-score-transfer
@@ -157,7 +156,6 @@ knowledge_points:
       - attn-weight-reason
       - attn-weight-faded
       - attn-weight-template
-      - attn-weight-confusion
       - attn-weight-transfer
   - id: attn-mix-values
     key_prereqs: [vectors, classification-softmax, dot-product]
@@ -232,7 +230,6 @@ knowledge_points:
       - attn-mix-reason
       - attn-mix-faded
       - attn-mix-template
-      - attn-mix-keys
       - attn-mix-full
       - attn-mix-transfer
 final: attn-explain

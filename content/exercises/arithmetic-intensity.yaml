@@ -64,7 +64,7 @@ exercises:
   - id: aip-traffic
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: 'A $2\times3$ input multiplies a $3\times4$ weight matrix to produce a fresh output. Every number occupies 2 bytes. Each input is read once from GPU memory, and the output is written once. How many bytes move in total?'
@@ -225,7 +225,7 @@ exercises:
   - id: aip-compute-rate
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A toy GPU peaks at 180 FLOP/s and has a memory bandwidth of 30 bytes/s. An operation does 540 FLOPs at an arithmetic intensity of 9 FLOPs per byte. What is the shortest time in seconds that the roofline model allows for this operation?
@@ -371,7 +371,7 @@ exercises:
   - id: aip-prefill-limit
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A 512-row prefill product does 409.6 billion FLOPs and moves $10^9$ bytes. The GPU peaks at 900 TFLOP/s and 3 TB/s, with 1 TFLOP = $10^{12}$ FLOPs and 1 TB = $10^{12}$ bytes. Which ceiling limits this product in the roofline model?
@@ -392,7 +392,7 @@ exercises:
   - id: aip-decode-batch
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A server changes from decoding one sequence to decoding 64 sequences together. Each sequence contributes one token row per iteration. The product reads its inputs once and writes its output once. Number format and matrix width stay fixed. What happens to this product's arithmetic intensity?

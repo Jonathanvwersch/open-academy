@@ -172,7 +172,7 @@ concepts:
     goal_weight: 3
     dimensions: [conceptual, transfer]
     prereqs: [{ id: train-test-split }, { id: overfitting, strength: soft }]
-    encompassings: [{ id: loss-functions, weight: 0.06 }, { id: train-test-split, weight: 0.18 }]
+    encompassings: [{ id: loss-functions, weight: 0.05 }, { id: train-test-split, weight: 0.19 }]
     objectives:
       - { text: "Explain i.i.d. assumptions and when they break", dimension: conceptual }
     status: authored

@@ -63,7 +63,7 @@ exercises:
   - id: dpo1-large-beta
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt:
@@ -329,7 +329,7 @@ exercises:
   - id: dpo2-start-loss
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: DPO training starts with the policy equal to the reference model. What is the DPO loss for any preference pair at that point? Give three decimals.
@@ -686,7 +686,7 @@ exercises:
   - id: dpo3-which-pair
     dimension: math
     type: mc
-    role: practice
+    role: review
     difficulty: 3
     est_minutes: 3
     prompt: During DPO training, pair P has gap $z=-1$ and pair Q has gap $z=3$. Here $z$ is the
@@ -858,7 +858,7 @@ exercises:
   - id: dpo4-models-in-training
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: Which models supply the log-probabilities in the DPO loss?

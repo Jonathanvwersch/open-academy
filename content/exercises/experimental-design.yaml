@@ -65,7 +65,7 @@ exercises:
   - id: edp-which-baseline
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     target_seconds: 30
@@ -557,7 +557,7 @@ exercises:
   - id: edp-robot-control
     dimension: transfer
     type: mc
-    role: practice
+    role: review
     difficulty: 3
     est_minutes: 2
     prompt:
@@ -800,7 +800,7 @@ exercises:
   - id: edp-design-ablation
     dimension: transfer
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: A model adds three parts P, Q and R to a baseline. Which set of runs measures each part
@@ -1127,7 +1127,7 @@ exercises:
   - id: edp-believe-gap
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: On seeds 1, 2 and 3, A has validation errors 300, 320 and 340. On those same seeds, B has errors 310, 290 and 330. How consistent is B's improvement?

@@ -197,7 +197,7 @@ exercises:
   - id: mle-log-rule
     dimension: math
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
@@ -445,7 +445,7 @@ exercises:
   - id: mle-centre-gap
     dimension: math
     type: numeric
-    role: practice
+    role: review
     difficulty: 3
     est_minutes: 4
     prompt: >-
@@ -554,7 +554,7 @@ exercises:
   - id: mle-outlier
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 2
     est_minutes: 2
     prompt: One request takes 50 ms instead of the predicted 7 ms. How does this request's contribution to mean squared error compare with that of a request whose prediction is off by 1 ms?

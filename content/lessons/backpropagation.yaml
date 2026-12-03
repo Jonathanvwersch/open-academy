@@ -266,15 +266,7 @@ knowledge_points:
 
       4. **Pass slopes through ReLU.** In a separate two-entry example, the scores before ReLU are $(2,-2)$ and each output has an incoming slope of $6$. ReLU has slope $1$ at $2$ and slope $0$ at $-2$. Multiply each incoming slope by its matching ReLU slope.
          $\begin{pmatrix}6\\6\end{pmatrix}\odot\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}6\\0\end{pmatrix}.$
-    problems:
-      [
-        bp-arrays-basics,
-        bp-array-reason,
-        bp-array-bias,
-        bp-array-template,
-        bp-array-shape,
-        bp-array-robot,
-      ]
+    problems: [bp-arrays-basics, bp-array-reason, bp-array-template, bp-array-shape, bp-array-robot]
   - id: bp-checking
     key_prereqs: [derivatives, partial-derivatives]
     title: "Check a slope by nudging a weight"
@@ -347,14 +339,7 @@ knowledge_points:
 
       The estimate matches backpropagation's $12$ at $w=1$. We would test other weights and settings separately.
     problems:
-      [
-        bp-checking-basics,
-        bp-check-reason,
-        bp-check-gap,
-        bp-check-template,
-        bp-check-scaling,
-        bp-check-robot,
-      ]
+      [bp-checking-basics, bp-check-reason, bp-check-template, bp-check-scaling, bp-check-robot]
 final: bp-explain
 summary: |
   - Backpropagation begins at the loss and works backward. It finds the slope for each weight and bias, using the slope of a shared calculation wherever it is needed.

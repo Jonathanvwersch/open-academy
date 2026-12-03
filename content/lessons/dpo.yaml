@@ -103,7 +103,6 @@ knowledge_points:
     problems:
       - dpo-best-policy-basics
       - dpo1-worked-self-explain
-      - dpo1-large-beta
       - dpo1-best-template
       - dpo1-equal-rewards
       - dpo1-goal-value
@@ -171,7 +170,6 @@ knowledge_points:
     problems:
       - dpo-loss-basics
       - dpo2-worked-self-explain
-      - dpo2-start-loss
       - dpo2-loss-template
       - dpo2-dropped-reference
       - dpo2-implicit-preference
@@ -234,7 +232,6 @@ knowledge_points:
       - dpo3-reference-slope
       - dpo3-push-template
       - dpo3-both-fall
-      - dpo3-which-pair
       - dpo3-robot-slope
   - id: dpo-vs-rlhf
     key_prereqs: [rlhf, reward-models]
@@ -329,7 +326,6 @@ knowledge_points:
     problems:
       - dpo-vs-rlhf-basics
       - dpo4-worked-self-explain
-      - dpo4-models-in-training
       - dpo4-reference-once
       - dpo4-rlhf-failure
       - dpo4-choose-method

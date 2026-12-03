@@ -435,7 +435,7 @@ exercises:
   - id: mlpp-forward-order
     dimension: conceptual
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: "A two-layer network uses an activation in the hidden layer and leaves the output score unchanged. In what order does its forward pass compute the values?"
@@ -654,7 +654,7 @@ exercises:
   - id: mlpp-batch-shape
     dimension: implementation
     type: mc
-    role: practice
+    role: review
     difficulty: 1
     est_minutes: 1
     prompt: "A batch $X$ has shape $32 \\times 10$: 32 houses with 10 inputs each. It goes through a layer of 16 neurons. What shape is the output?"
