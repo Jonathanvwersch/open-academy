@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/gans.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/gans.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. With equal real and generated distributions and balanced priors the optimal discriminator predicts 1/2. A real/fake objective does not require data labels for semantic classes.
 
 - Opening L15 (“A generative adversarial network (GAN) trains…”) → gan-minimax-game, L158 (“2. Evaluate the equilibrium value. If the generator can match…”).
 - Opening L17 (“Classifiers predict a label for an existing…”) → gan-minimax-game, L99 (“The GAN minimax game is a two-player zero-sum game , where one…”).

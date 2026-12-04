@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/model-based-rl.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/model-based-rl.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A model can supply a successor state and reward for planning without making that real move. Errors in the model can therefore alter simulated returns.
 
 - Opening L13 (“Model-based reinforcement learning uses an…”) → dyna-real-and-simulated, L93 (“Next, it does n planning updates, where n is a number we set. To…”).
 - Recap L7, dynamic-programming. For a fixed action with two equiprobable outcomes, average their r+γV values. A control backup chooses the best action after that averaging. [Prerequisite lesson](../../../content/lessons/dynamic-programming.yaml).

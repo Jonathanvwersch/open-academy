@@ -18,7 +18,9 @@
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/prompting.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/prompting.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Changing instructions, examples or context changes the conditioned next-token distribution with the deployed weights fixed.
 
 - Opening L12 (“Prompting is giving a trained language model a…”) → pr-task-in-prompt, L53 (“A prompt is the text given to a language model as the start of…”).
 - Opening L14. Supervised fine-tuning updates model weights on labeled examples. Brown et al. §2 Fig. 2.1 distinguishes that update from inference with in-context demonstrations. Table 2.1 gives 175B parameters for the largest model. §§3.2–3.3 (Tables 3.3–3.4) report QA and translation under prompts. [Paper passages](../papers/models-and-systems.md)

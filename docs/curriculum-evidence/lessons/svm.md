@@ -20,7 +20,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/svm.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/svm.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. With score w·x+b, the boundary is score zero and y times score is the signed functional margin for labels ±1.
 
 - Opening L15 (“A support vector machine (SVM) is a classifier…”) → svm-score-distance, L33 (“Here \mathbf x is the input vector, \mathbf w holds the weights,…”).
 - Opening L17 (“Both logistic regression and a linear SVM can…”) → svm-score-distance, L29 (“Like logistic regression, a linear SVM begins with a weighted…”).

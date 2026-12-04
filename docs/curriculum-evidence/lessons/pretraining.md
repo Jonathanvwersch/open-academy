@@ -20,7 +20,9 @@ Rendered the pipeline/packing, scaling and assistant-stage figures. Checked thei
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/pretraining.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/pretraining.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. The dense decoder estimate 6ND counts approximate forward and backward training FLOPs for N active parameters across D tokens. It omits other costs and changes under sparse activation.
 
 - Opening L15 (“Pretraining is the initial training stage that…”) → pt-training-compute, L131 (“where P is the number of parameters and D is the number of…”).
 - Opening L17 (“The targets come from the text itself. Each…”) → pt-training-pipeline, L294 (“The result is a base model , a model that has learned to…”).

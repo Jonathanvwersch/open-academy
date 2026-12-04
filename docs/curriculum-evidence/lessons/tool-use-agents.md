@@ -17,7 +17,9 @@
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/tool-use-agents.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/tool-use-agents.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A tool call supplies an action and arguments. The external result then enters the next context; emitting text that resembles a call alone does not execute it.
 
 - Opening L12 (“A language-model agent is a system that uses a…”) → tool-use-choose-call, L57 (“The model has selected the search tool and the phrase to search…”).
 - Opening L14 (“Suppose someone asks which release added a…”) → tool-use-choose-call, L28 (“Suppose our application answers questions about a library's…”).

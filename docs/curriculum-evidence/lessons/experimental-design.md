@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/experimental-design.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/experimental-design.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Training paired settings with the same split and matched random seeds isolates the specified change better than changing both data and model. Run-to-run variation still matters.
 
 - Opening L11 (“Experimental design is how we plan the training…”) → ed-ablation, L198 (“Let's design the ablation of model N and read its results.”).
 - Opening L13 (“It's useful because a single score can mislead.…”) → ed-one-change, L121 (“As in the training and evaluation splits lesson, validation…”).

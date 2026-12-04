@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/autodiff.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/autodiff.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For y=(wx)² a reverse pass sends 2wx to the product node and 2wx² to w, reproducing direct differentiation.
 
 - Opening L11 (“Automatic differentiation computes derivatives…”) → ad-recording, L45 (“This record is called a computation graph (or tape): the values…”).
 - Opening L13 (“Why do we need it? In the backpropagation…”) → ad-recording, L25 (“In the backpropagation lesson, we worked out slopes from a…”).

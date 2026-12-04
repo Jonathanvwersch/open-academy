@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/bandits.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/bandits.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. With equal reward estimates, a bonus proportional to √(log t/n) favors the arm with smaller positive visit count.
 
 - Opening L11 (“A multi-armed bandit is a task in which you…”) → bandits-arm-values, L25 (“To compare arms in a multi-armed bandit , start with what each…”).
 - Opening L13 (“Suppose a help app has two AI models that can…”) → bandits-add-bonus, L72 (“The upper confidence bound rule, or UCB , adds an exploration…”).

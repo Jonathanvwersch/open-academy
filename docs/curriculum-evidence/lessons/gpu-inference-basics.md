@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/gpu-inference-basics.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/gpu-inference-basics.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Eight billion parameters ×2 bytes gives 16 billion bytes before caches, activations and runtime buffers. Peak device throughput bounds differ from observed rates.
 
 - Opening L13 (“A GPU (graphics processing unit) is a chip with…”) → gib-memory-hierarchy, L144 (“HBM (high-bandwidth memory) is the GPU's main memory. The…”).
 - Opening L15 (“We'll check whether the weights fit and how…”) → gib-model-memory, L49 (“Our H100 SXM has 80 GB of memory. We use 8 billion parameters as…”).

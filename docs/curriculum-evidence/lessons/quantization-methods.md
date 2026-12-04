@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/quantization-methods.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/quantization-methods.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Rounding x/s to one of a fixed set of integer levels reconstructs sw. Extreme outliers can enlarge a per-tensor scale and worsen resolution near zero.
 
 - Opening L11 (“A model quantisation method specifies how to…”) → qzm-training, L62 (“We chose an order and cancelled the change on one input to…”).
 - Recap L7, quantization. With scale .5 and zero point 0, level 3 reconstructs 1.5. Rounding and clipping cause representation error; storage comparisons must account for metadata. [Prerequisite lesson](../../../content/lessons/quantization.yaml).

@@ -33,3 +33,15 @@ Subsequent independent review covered each of the 47 exercise selectors in the h
 ## Follow-through on the summary gaps
 
 The 107 named lessons now have 418 individually located closing bullets. Each row identifies the source YAML line and matching teaching passage, and records a derivation, worked example, counterexample or scope condition. Two additional unbulleted synthesis paragraphs in mdp and kv-cache-compression were checked separately. The other 14 lesson reports already identify closing claims with occurrence-specific evidence.
+
+## Final lesson-field reconciliation
+
+The 121 assigned lessons contain 250 prose paragraphs in their openings, 260 individual recap texts and 1,297 TLDR bullets across 413 knowledge points. The opening, recap and knowledge-point locator section in each corresponding lesson record identifies every occurrence. Each opening has a topic-specific check, the recap rows name the prerequisite and a derivation or counterexample, and the TLDR rows give each bullet's source line and a passage within the same knowledge point. These line pairs are navigation to the source-backed knowledge-point checks. A shared derivation often supports several bullets. They are not separate blind responses to each sentence.
+
+Every one of the 361 assigned inline SVGs is indexed at its own opening tag and accessible description, with sample visible labels and the earlier knowledge-point diagram check. The displayed caption for the eigen-directions interactive has a separate calculation in the eigen-SVD record. The prior summary gap lists describe an earlier snapshot. All 107 listed lessons now have individual closing-claim evidence. Together with the 14 already mapped, this covers the summary field in all 121 lessons.
+
+The six additional hard prerequisites have separate records for 22 knowledge points, 69 TLDR bullets, 7 recaps, 20 rendered diagrams with accessible descriptions and 23 closing bullets. The concept descriptions and objectives have a six-row supplement. [Mathematics catalog](math-concepts.md)
+
+An independent Markdown parse of the evidence tree plus the factual-verification overview resolved 888 internal link occurrences in 424 Markdown files on 2026-12-04. All paths existed. There were no local fragment links in that snapshot. A second check of code-formatted literal paths to repository source files found no missing targets. External-source availability, illustrative CLI path placeholders and later additions to the evidence tree fall outside this link count.
+
+The five-course lesson-field locator comparison found no unindexed opening, recap, TLDR or authored inline SVG in the 121 directly assigned lessons. Individual assessment phase and hint coverage uses its own current inventory.

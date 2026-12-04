@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/lstm-gru.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/lstm-gru.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. An LSTM cell path retaining a constant forget factor f=.9 contributes .9ⁿ over n steps locally. Choosing f near 1 permits longer retention without guaranteeing it.
 
 - Opening L11 (“A vanishing gradient occurs when loss slopes…”) → lstm-gru-gradient-path, L65 (“1. Find the local slopes. Each update scales the previous state…”).
 - Opening L13 (“Think of a classifier that reads a support…”) → lstm-gru-lstm-cell, L173 (“A long short-term memory (LSTM) cell keeps a separate memory c_t…”).

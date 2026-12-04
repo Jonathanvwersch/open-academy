@@ -16,7 +16,9 @@
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/retrieval-augmented-generation.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/retrieval-augmented-generation.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Retrieved passages enter the conditioning context. A wrong passage can steer the answer and a correct passage can still be ignored.
 
 - Opening L15 (“Retrieval-augmented generation (RAG) is a…”) → rag-find-passages, L29 (“A retriever searches a collection for passages , or short pieces…”).
 - Opening L17 (“Suppose an app moves a button after the model…”) → rag-use-passages, L122 (“In this system, the search score chooses the passage. The model…”).

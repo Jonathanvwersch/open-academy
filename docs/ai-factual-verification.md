@@ -1,5 +1,7 @@
 # AI curriculum factual verification
 
+The [current evidence ledger](curriculum-evidence/README.md) covers 4,796 exercises in the five AI course outlines and 243 exercises in six additional mathematics prerequisites. It links the saved learner answers, revealed-field reviews, lesson passages, paper comparisons and lab checks. The sections below preserve the earlier snapshots and their original counts.
+
 The factual review used the curriculum at `beec002e` with the corrections in this change. The counts in the table describe that snapshot. The review covers the five courses whose curriculum subject is AI, including their shared mathematics, project reflections and assigned paper guides. The course outlines contain 121 distinct topics, 413 distinct lesson steps and 4,786 exercise records. One topic appears in two courses, so the course rows count it twice.
 
 | Course | Topics | Steps | Exercises | Assigned papers | Runnable projects |

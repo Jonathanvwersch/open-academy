@@ -18,7 +18,9 @@
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/rlhf.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/rlhf.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A sampled KL penalty uses a policy/reference log probability difference for the generated tokens. Its expectation under the current policy gives a KL, while individual terms can be negative.
 
 - Opening L17 (“RLHF stands for reinforcement learning from…”) → rlhf-pipeline, L251 (“3. Reinforcement learning. The policy starts as a second copy of…”).
 - Opening L19 (“Supervised fine-tuning needs people to write…”) → rlhf-kl-reward, L103 (“We could run PPO with the reward model's score as the reward.…”).

@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/gaussian-distribution.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/gaussian-distribution.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A Gaussian density integrates to one. Its height need not be ≤1, and mass in an interval is an integral. Center μ and positive scale σ determine its symmetric shape.
 
 - Opening L15 (“A Gaussian, or normal, distribution is a…”) → gauss-centre-spread, L30 (“Every Gaussian distribution has the same basic bell shape. Its…”).
 - Opening L17 (“We can list the chances of the six faces of a…”) → gauss-small-effects, L246 (“2. Find one die's mean. We average its six equally likely faces.”).

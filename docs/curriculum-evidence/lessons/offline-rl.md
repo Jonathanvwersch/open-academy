@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/offline-rl.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/offline-rl.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A fixed behavior dataset can omit entire state–action pairs. Their values are unconstrained by direct observed returns, so choosing high estimated values off support can lead to errors.
 
 - Opening L13 (“Offline reinforcement learning learns a policy…”) → orl-fixed-log, L27 (“In offline RL, the learner trains on a fixed log. Each row shows…”).
 - Opening L15 (“Suppose you want to improve a support chatbot…”) → orl-fixed-log, L29 (“Imagine a support chatbot. In a new conversation it can ask for…”).

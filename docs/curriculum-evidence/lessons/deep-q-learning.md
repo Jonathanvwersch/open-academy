@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/deep-q-learning.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/deep-q-learning.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. In place of a separate state/action table, a neural network shares weights across states. A TD update on one screen can therefore alter predictions on another. Mnih et al. (2013), abstract and §3, train from visual input with replay.
 
 - Opening L17 (“Deep Q-learning, often called DQN for Deep…”) → dqn-q-network, L35 (“A Q-network is a neural network that takes a state as input and…”).
 - Opening L19 (“A table needs a row for every state. A video…”) → dqn-target-network, L272 (“At regular intervals we copy the trained weights into the target…”).

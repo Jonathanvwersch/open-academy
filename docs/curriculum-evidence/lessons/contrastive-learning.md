@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/contrastive-learning.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/contrastive-learning.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. When two augmented views form a positive pair, increasing their logit relative to the competing logits lowers its softmax cross-entropy. Pair definitions matter for the learned representation.
 
 - Opening L15 (“Self-supervised learning trains a network on a…”) → cl-pairs, L59 (“SimCLR can learn from unlabelled photos, just as an image…”).
 - Opening L17 (“Contrastive learning trains an encoder so that…”) → cl-clip, L227 (“CLIP, which stands for Contrastive Language–Image Pre-training,…”).

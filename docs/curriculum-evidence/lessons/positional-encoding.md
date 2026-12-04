@@ -10,7 +10,9 @@ All four embedded SVGs were rendered and inspected with their accessibility desc
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/positional-encoding.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/positional-encoding.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. An additive position vector makes equal token embeddings differ by position before attention. Other positional methods can apply position effects elsewhere.
 
 - Opening L13 (“Positional encoding gives attention information…”) → pe-reordering, L27 (“Can attention tell which word comes before “cat”? We'll use “the…”).
 - Opening L15 (“We'll follow a rearranged token's output, then…”) → pe-add-position, L94 (“An additive positional encoding adds a position vector p_t to…”).

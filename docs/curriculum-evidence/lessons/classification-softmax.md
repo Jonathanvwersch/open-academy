@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/classification-softmax.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/classification-softmax.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Scores (0,0) give (.5,.5). Adding the same shift cancels in normalization. The correct-class cross-entropy is −log p_y.
 
 - Opening L13 (“Softmax maps a vector of finite class scores to…”) → sm-gradient, L214 (“Write the probabilities as a vector p and the true label as a…”).
 - Opening L15 (“Why? Logistic regression answers yes-or-no…”) → sm-cross-entropy, L184 (“Let's work out the loss if the image shows a dog, using the…”).

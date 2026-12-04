@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/imitation-learning.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/imitation-learning.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Behavior cloning's per-example target is the demonstrator's recorded action. An inaccurate demonstration can therefore be reinforced even if its environmental return is poor.
 
 - Opening L13 (“Imitation learning trains a policy from…”) → il-train-from-expert, L27 (“Behaviour cloning is a form of imitation learning that trains a…”).
 - Opening L15 (“A task can be easy to show and hard to describe…”) → il-trace-mistakes, L81 (“A state distribution describes the share of decisions made in…”).

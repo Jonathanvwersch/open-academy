@@ -20,7 +20,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/gradients.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/gradients.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For f(x,y)=x²+2y² the gradient (2x,4y) collects slopes with the other input fixed. Unit u has directional slope u·∇f.
 
 - Opening L15 (“A gradient is a vector of partial derivatives,…”) → grad-vector-of-partials, L29 (“The gradient is the vector of partial derivatives, one per input…”).
 - Opening L17 (“A house-price model might add a base price to a…”) → grad-vector-of-partials, L37 (“Imagine f(x,y)=x^2+2y^2 as the height above each point (x,y) .…”).

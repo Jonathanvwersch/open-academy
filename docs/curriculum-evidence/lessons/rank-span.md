@@ -15,3 +15,9 @@ This topic enters the five AI courses through a hard prerequisite. [Lesson YAML]
 | Summary bullet 4, L432 | Each column of UV is U times a coefficient vector, bounding rank by the inner dimension. 1000×10 plus 10×1000 stores 20,000 versus 1,000,000 entries. A nonzero outer product has rank exactly one. The small 3×2 case costs 12 versus 9. |
 
 Every SVG was rendered. The figure rows above identify the depicted quantities, plotted coordinates or transformations checked against the accessible descriptions.
+
+## Opening and recap checks
+
+- Opening L11. The set of all coefficient combinations is closed under addition and scalar multiplication. The maximum number of independent columns is the dimension of their span.
+- Opening L13. Over the reals, when b is reachable the solution family is x₀+ker(A). Kernel dimension n−rank(A) decides uniqueness. A factorization with k(m+n) entries beats mn entries only when that inequality is strict.
+- Recap L7. Left multiplication by A⁻¹ maps any proposed Ax=b solution to x=A⁻¹b. Multiplication back by A checks it.

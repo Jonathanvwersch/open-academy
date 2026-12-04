@@ -23,7 +23,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/regularization.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/regularization.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Training dropout masks units stochastically. Standard inverted dropout divides surviving activations by the keep probability and evaluation uses the unmasked activations.
 
 - Opening L14 (“Regularization changes training to reduce…”) → rg-l1, L411 (“The L1 penalty can make the loss lowest at exactly 0 for a…”).
 - Opening L16 (“In the overfitting lesson we switched to a…”) → rg-strength, L272 (“The penalty strength \lambda is a hyperparameter , a setting we…”).

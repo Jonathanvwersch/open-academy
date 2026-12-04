@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/evaluation-metrics.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/evaluation-metrics.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Among 100 rows with one positive, an all-negative classifier has 99% accuracy and zero recall. The metric choice changes what the reported score means.
 
 - Opening L12 (“An evaluation metric scores a model's…”) → evm-catch, L124 (“When missing fraud is costly, look for high recall. Also check…”).
 - Opening L14 (“A fraud detector is a classifier , a model that…”) → evm-count, L29 (“In binary classification , there are two labels. Call the one we…”).

@@ -13,7 +13,9 @@ Reviewed each substantive field, worked calculation, all four rendered SVGs and 
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/transformer-block.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/transformer-block.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Self-attention mixes allowed positions. The MLP applies the same operation independently at each position; residual additions require compatible widths.
 
 - Opening L17 (“A transformer block updates each token's…”) → tb-two-sublayers, L119 (“The Transformer block used here has two sublayers, each with its…”).
 - Recap L7, multi-head-attention. With width d=8 and h=2 uniform heads, each head uses d_k=4. Two distinct row normalizations precede concatenating outputs and mixing them with W_O. [Prerequisite lesson](../../../content/lessons/multi-head-attention.yaml).

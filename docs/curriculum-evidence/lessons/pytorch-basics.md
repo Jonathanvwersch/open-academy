@@ -23,7 +23,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/pytorch-basics.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/pytorch-basics.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A linear forward pass applies one shared affine map per sample. Autodiff fills parameter gradients, and an optimizer update reads them.
 
 - Opening L13 (“A training loop repeats the steps that adjust a…”) → ptb-training-loop, L314 (“Be careful, too, with the loss printed inside the loop: it was…”).
 - Opening L15 (“Why write it from scratch in plain Python?…”) → ptb-training-loop, L318 (“Let's run pass 2 by hand from w=1.8 , b=0.5 and \eta=0.1 , then…”).

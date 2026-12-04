@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/maximum-likelihood.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/maximum-likelihood.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Independent observation likelihoods multiply, hence positive likelihoods have additive logs. For known common Gaussian variance the negative log likelihood is an additive constant plus scaled squared error.
 
 - Opening L21 (“Maximum likelihood is a way to choose a model's…”) → mle-score-guess, L35 (“The likelihood of a guess is its score for the data we saw. For…”).
 - Opening L23 (“We can use the score to estimate a coin's…”) → mle-score-guess, L37 (“A bent coin lands heads with an unknown probability p . We flip…”).

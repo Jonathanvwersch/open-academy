@@ -52,3 +52,5 @@
 - `pr-recall-limits-say` — Required weakness, check. Optional none. Submitted all required rows, each single omission, and no rows. Field review: This separates prompt selection from final measurement.
 - `pr-recall-limits-contrast` — Submitted a, b, c. Only a earned credit. Field review: The same examples in a different order isolate order sensitivity.
 - `pr-recall-limits-contrast2` — Submitted a, b, c. Only a earned credit. Field review: Uncached inference must process the entire common instruction and demonstrations for every item.
+
+Independent correction recheck of `pr-limits-cost-template.tolerance`. Across all 315 legal (n,p,m) triples the production grader accepted n·p+n·m, counting the repeated prompt and each message, and rejected both ±0.25-token offsets. With n=100,p=200,m=20 this yields exactly 22,000.

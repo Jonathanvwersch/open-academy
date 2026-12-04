@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/pca.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/pca.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. On centered data projected onto a unit vector u, variance is uᵀΣu. Its maximum is the leading covariance eigenvalue. Orthogonal subsequent axes capture remaining variance.
 
 - Opening L13 (“Principal component analysis, or PCA, finds new…”) → pca-centre-covariance, L28 (“PCA works on a data table with n rows and p columns. Each row is…”).
 - Opening L15 (“Data tables are often wide. In a table of…”) → pca-centre-covariance, L28 (“PCA works on a data table with n rows and p columns. Each row is…”).

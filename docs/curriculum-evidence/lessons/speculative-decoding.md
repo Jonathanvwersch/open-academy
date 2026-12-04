@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/speculative-decoding.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/speculative-decoding.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. With matched draft and target probabilities an exact acceptance test accepts all candidates. Poor draft overlap can erase speed gains. Correct sampling needs a correction distribution on rejection.
 
 - Opening L17 (“Speculative decoding lets a small, fast draft…”) → sd-draft-check, L32 (“Decode waits for each token before producing the next. A draft…”).
 - Opening L19 (“Ordinary decoding waits for each new token…”) → sd-draft-check, L32 (“Decode waits for each token before producing the next. A draft…”).

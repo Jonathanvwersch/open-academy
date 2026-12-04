@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/backpropagation.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/backpropagation.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For h=wx and L=h², a reverse pass multiplies the arriving slope 2h by local slopes x or w. If w occurs twice its separate contributions add.
 
 - Opening L17 (“Backpropagation is a way of finding how the…”) → bp-checking, L280 (“Backward code with a mistake still gives a number, so we also…”).
 - Opening L19 (“To lower the loss, we can subtract a small…”) → bp-why-backprop, L68 (“Backpropagation is the algorithm that computes the partial…”).

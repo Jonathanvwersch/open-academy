@@ -20,7 +20,9 @@ Reviewed four steps and rendered the three embedded SVGs with their accessibilit
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/lora.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/lora.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. With A of shape r×n and B of shape m×r, BA has rank at most r and mr+rn trainable entries. A frozen base plus BA can have higher rank than the update.
 
 - Opening L17 (“LoRA, short for low-rank adaptation, adapts a…”) → lora-two-thin-matrices, L134 (“LoRA freezes a weight matrix W with d rows and k columns, and…”).
 - Opening L19 (“Full fine-tuning updates the base weights. If…”) → lora-count-savings, L183 (“Fine-tuning a d\times k matrix directly trains all dk of its…”).

@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/train-test-split.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/train-test-split.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Fitting or selecting a model using test outcomes makes its final test estimate dependent on those outcomes. Keep all learned preprocessing within the training split.
 
 - Opening L15 (“Start with a pool of examples, such as past…”) → tts-three-splits, L131 (“The training set supplies the examples that fit each model's…”).
 - Opening L17 (“Imagine a rule that remembers the exact price…”) → tts-why-hold-out, L32 (“We set aside two sales for validation and train on the other…”).

@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/mlp-forward-pass.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/mlp-forward-pass.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. With x=(1,2), w=(2,−1), b=3, the affine score is 3 and ReLU leaves it 3. A batch repeats the layer for each row.
 
 - Opening L13 (“A forward pass is the calculation that turns a…”) → mlp-two-layers, L120 (“A forward pass runs these layers in order. Write \hat y for the…”).
 - Opening L15 (“We'll use two measurements of a house to…”) → mlp-layer-of-neurons, L73 (“The layer gives two outputs from the same inputs. With the same…”).

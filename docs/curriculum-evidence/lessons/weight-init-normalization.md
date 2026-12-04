@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/weight-init-normalization.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/weight-init-normalization.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Ten repeated factors of .5 give 1/1024. Products of local derivatives can similarly shrink gradients, while larger factors can amplify them.
 
 - Opening L15 (“Initialization is how we choose a network's…”) → wi-layer-norm, L280 (“Layer normalization , or LayerNorm, rescales one example's layer…”).
 - Opening L17 (“Why does that matter? Imagine a chain of layers…”) → wi-depth-chain, L91 (“In the backpropagation lesson, we passed the loss's slope…”).

@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/derivatives.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/derivatives.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For f(x)=x² the difference quotient is 2x+h and tends to 2x. The local change is 2xh plus the second-order remainder h².
 
 - Opening L8 (“A derivative is a function's slope at one…”) → der-product-quotient, L331 (“We can add derivatives when two functions are added. But how do…”).
 - Opening L10 (“Comparing two outputs gives an average rate of…”) → der-speed-at-instant, L31 (“On the graph, that's the slope of the orange line joining the…”).

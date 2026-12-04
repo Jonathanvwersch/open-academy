@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/knn.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/knn.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For three equally weighted neighbors labeled A,A,B the vote is A. Distances, K, scaling and tie rules can change the chosen neighbors or prediction.
 
 - Opening L15 (“A k-nearest neighbours (k-NN) predictor is a…”) → knn-classify, L29 (“Each training example (x_i,y_i) pairs a feature vector x_i with…”).
 - Opening L17 (“Linear regression fits one straight-line…”) → knn-regression, L201 (“When the true relationship is curved, a straight line misses it,…”).

@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/actor-critic.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/actor-critic.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A TD error r+γV(s′)−V(s) is positive when the observed bootstrapped target exceeds the critic's baseline.
 
 - Opening L13 (“An actor–critic method learns a policy, called…”) → ac-one-step, L26 (“In one-step actor–critic, a transition records one choice:…”).
 - Opening L15 (“REINFORCE waits for the rewards through the end…”) → ac-one-step, L26 (“In one-step actor–critic, a transition records one choice:…”).

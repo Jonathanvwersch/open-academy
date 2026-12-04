@@ -20,7 +20,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/chain-rule.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/chain-rule.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. If z=wx and L=z² then dL/dw=(2z)x. On two paths contributing to the same output the two partial derivatives add.
 
 - Opening L13 (“The chain rule tells us how to find a…”) → cr-rates-multiply, L27 (“The chain rule multiplies the rates of the steps in a…”).
 - Opening L15 (“A prediction of house price might multiply the…”) → cr-rates-multiply, L94 (“Suppose a house sold for 190 thousand pounds and has 100 square…”).

@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/exploration.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/exploration.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For two actions and uniformly random exploration at ε=.2, a unique greedy action is selected with probability .8+.1=.9. Pure greed can miss an untried better action.
 
 - Opening L11 (“An agent can exploit by picking the action with…”) → xpl-epsilon-greedy, L142 (“Whenever B looks best, the expected reward is 1.95 per pull.…”).
 - Opening L13 (“An agent observes the reward for the action it…”) → xpl-epsilon-greedy, L131 (“Using \varepsilon=0.1 , compare what the agent expects to earn…”).

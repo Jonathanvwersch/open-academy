@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/monte-carlo-td.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/monte-carlo-td.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. MC uses the sampled remaining return. One-step TD replaces that tail with the next-state estimate, dropping the bootstrap after genuine termination.
 
 - Opening L11 (“Monte Carlo prediction and TD(0) prediction are…”) → mc-td-mc-prediction, L26 (“Monte Carlo (MC) prediction is a model-free method that…”).
 - Opening L13 (“An exact Bellman backup needs the next-state…”) → mc-td-td0-update, L281 (“Compare this with constant- \alpha Monte Carlo. Monte Carlo…”).

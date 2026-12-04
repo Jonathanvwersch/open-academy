@@ -17,7 +17,9 @@
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/llm-evaluation.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/llm-evaluation.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. One judge favoring the left position picks different models when order is reversed. Swapping eliminates neither verbosity bias nor benchmark contamination.
 
 - Opening L14 (“LLM evaluation means checking how well a large…”) → lev-judge-bias, L145 (“An LLM judge is a language model asked to compare answers…”).
 - Opening L16 (“We need fresh requests to check whether…”) → lev-clean-benchmarks, L28 (“Fine-tuning can change an assistant's answers, so we need a…”).

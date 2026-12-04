@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/ml-compilers.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/ml-compilers.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Fusing an elementwise producer with its consumer can eliminate a materialized intermediate; numerical equivalence needs the operation semantics and finite-precision assumptions actually used.
 
 - Opening L15 (“An ML compiler is a program that takes a model…”) → mlc-record-graph, L73 (“A compiler can generate kernels for supported primitives. That…”).
 - Opening L17 (“Why do we need one? Separate GPU programs on…”) → mlc-autotune, L365 (“A tuning result comes from tests on one GPU and one shape. A…”).

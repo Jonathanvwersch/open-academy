@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/debugging-training.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/debugging-training.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A tiny-batch fitting check can isolate implementation or capacity problems. A single noisy minibatch step increasing total loss does not on its own establish a bug.
 
 - Opening L22 (“Debugging a training run means finding out why…”) → dbt-symptoms, L365 (“The original identical losses did not identify the cause, but…”).
 - Opening L24 (“Bad settings, such as a learning rate that is…”) → dbt-grad-check, L246 (“Large disagreements call for inspection. Close to zero, compare…”).

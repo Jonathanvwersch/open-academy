@@ -12,7 +12,9 @@ Reviewed the objective, recaps, introduction, every knowledge point, its three i
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/attention.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/attention.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. With one query and two allowed keys, equal scores give weights 1/2 each. Unequal scores weight values by exp(score) over the row sum. Q,K,V have distinct learned roles.
 
 - Opening L15 (“Attention builds a vector for a token by mixing…”) → attn-score-matches, L30 (“We first score how well each source, meaning each token that…”).
 - Opening L17 (“Looking up "cat" on its own gives the model…”) → attn-score-matches, L30 (“We first score how well each source, meaning each token that…”).

@@ -23,7 +23,7 @@
 - `pt-scaling-laws-basics` — Submitted a, b, c, d. Only a earned credit. Field review: A fitted law predicts aggregate held-out loss trends over scale, whereas operations and hardware time use other models.
 - `ptp-scaling-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: Substituting 20P for D gives C=120P squared.
 - `ptp-smaller-drops` — Submitted a, b, c, d. Only b earned credit. Field review: A fixed percentage decrease of a smaller base has a smaller absolute size.
-- `ptp-scaling-template` — Blind 3.65. Checked 15 legal parameter combinations with adjacent submissions ±0.01 and 30 authored wrong-answer feedback submissions. Unrounded calculation received credit on 15/15 cases. Field review: 4.5*.9^2=3.645, which rounds to 3.65 with conventional decimal half-up rounding.
+- `ptp-scaling-template` — Blind 3.65. Checked 15 legal parameter combinations with adjacent submissions ±0.01 and 30 authored wrong-answer feedback submissions. Field review: 4.5*.9^2=3.645, which rounds to 3.65 with conventional decimal half-up rounding.
 - `ptp-tokens-per-param-template` — Blind 200. Checked 15 legal parameter combinations with adjacent submissions ±0.01 and 15 authored wrong-answer feedback submissions. Field review: Twenty tokens per parameter gives 200 billion for ten billion weights.
 - `ptp-straight-line` — Submitted a, b, c, d. Only a earned credit. Field review: Log-log linearity means equal proportional compute steps give a constant multiplicative loss change in the fitted range.
 - `ptp-budget-split-template` — Blind 6. Checked 9 legal parameter combinations with adjacent submissions ±0.01 and 9 authored wrong-answer feedback submissions. Field review: sqrt(43.2e16/120)=6e7.

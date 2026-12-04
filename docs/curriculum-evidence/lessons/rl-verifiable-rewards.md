@@ -18,7 +18,9 @@
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/rl-verifiable-rewards.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/rl-verifiable-rewards.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. An exact-answer checker maps the parsed output to a score. It can check an answer while remaining insensitive to the quality of an ungraded derivation.
 
 - Opening L15 (“Reinforcement learning with verifiable rewards…”) → rlvr-checker, L31 (“A verifiable reward is a reward computed by a program that…”).
 - Opening L17 (“A learned reward model can overrate unfamiliar…”) → rlvr-group-advantage, L177 (“GRPO , group relative policy optimisation, uses the group's mean…”).

@@ -10,7 +10,9 @@ Reviewed all three rendered inline SVGs and their accessibility labels. The lear
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/encoder-decoder.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/encoder-decoder.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A decoder self-attention row may only use its output prefix, while cross-attention keys and values can come from all available encoded input positions.
 
 - Opening L13 (“An encoder-decoder is a model with two parts.…”) → ed-read-separate-input, L127 (“Cross-attention uses a query from one sequence to read keys and…”).
 - Opening L15 (“BERT, GPT and T5 show how the design changes…”) → ed-read-separate-input, L127 (“Cross-attention uses a query from one sequence to read keys and…”).

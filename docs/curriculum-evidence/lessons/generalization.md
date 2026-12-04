@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/generalization.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/generalization.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A model can match every training price through a lookup table while its fallback gives arbitrary prices for new houses. Thus training accuracy alone leaves new-example performance unresolved.
 
 - Opening L12 (“Generalization is a model's ability to make…”) → gen-unseen-houses, L27 (“A validation score tells us how well a model predicted on…”).
 - Opening L14 (“Low validation error can mislead us if the…”) → gen-related-records, L170 (“Grouping houses removes the duplicate-house shortcut, but other…”).

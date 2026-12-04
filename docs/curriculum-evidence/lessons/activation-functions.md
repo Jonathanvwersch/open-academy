@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/activation-functions.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/activation-functions.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For z=−2,0,3 the ReLU output is 0,0,3. Away from zero its slope is 0 or 1 respectively.
 
 - Opening L13 (“An activation function is the function a neuron…”) → act-relu-sigmoid-tanh, L152 (“The picture plots three such functions against a neuron's score…”).
 - Opening L15 (“Why do we need anything new? Real networks feed…”) → act-relu-sigmoid-tanh, L148 (“Training adjusts weights to reduce the loss, a number that…”).

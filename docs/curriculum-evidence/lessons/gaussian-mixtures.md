@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/gaussian-mixtures.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/gaussian-mixtures.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Positive mixture weights summing to one preserve normalization under addition of component densities. Posterior responsibility divides a weighted density by their sum.
 
 - Opening L16 (“A Gaussian mixture is a probability density…”) → gmm-density, L30 (“A Gaussian mixture model adds Gaussian densities with…”).
 - Opening L18 (“Suppose a text model gives each pair of…”) → gmm-density, L36 (“The bell for unrelated articles has mean 0 and weight 1/4 . The…”).

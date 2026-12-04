@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/reward-design.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/reward-design.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A proxy may reward an action that damages the intended outcome, because maximizing the proxy orders actions according to its own numerical scores.
 
 - Opening L11 (“Reward design is choosing what pays in a task.…”) → rd-hacking, L195 (“Reward hacking happens when an agent earns reward through a…”).
 - Opening L13 (“A progress bonus called potential-based shaping…”) → rd-hacking, L243 (“Potential-based shaping avoids this new loophole: at \gamma=1…”).

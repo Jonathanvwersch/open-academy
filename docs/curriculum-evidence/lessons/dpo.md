@@ -9,7 +9,9 @@
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/dpo.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/dpo.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. The preference loss compares chosen/rejected log odds under the policy relative to their odds under a reference. Equal odds changes leave the pair score unchanged.
 
 - Opening L11 (“Direct preference optimisation (DPO) is a way…”) → dpo-vs-rlhf, L246 (“DPO and the PPO-based RLHF pipeline we studied start from the…”).
 - Opening L13 (“In the PPO-based RLHF pipeline, preference…”) → dpo-vs-rlhf, L246 (“DPO and the PPO-based RLHF pipeline we studied start from the…”).

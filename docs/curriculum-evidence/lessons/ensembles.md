@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/ensembles.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/ensembles.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Two equally noisy predictors with uncorrelated errors have half the individual error variance when averaged. Perfectly correlated errors gain no variance reduction.
 
 - Opening L13 (“A tree ensemble makes a prediction by combining…”) → ens-bagging, L64 (“Let's predict the time for a new software build. We trained…”).
 - Opening L15 (“Changing one training row can change a tree's…”) → ens-bagging, L36 (“Bagging , short for bootstrap aggregation, fits one model per…”).

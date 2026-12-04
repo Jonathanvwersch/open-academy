@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/fast-attention.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/fast-attention.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Blocking changes transfers of score and partial-output data. Under dense exact attention each permitted query–key pair still contributes, and normalization must remain global within the query row.
 
 - Opening L17 (“FlashAttention uses one GPU program that…”) → fa-running-max, L365 (“Let's run the four keys again, with scores 0 , 0 , 1 and 1 and…”).
 - Opening L19 (“A GPU can reach the data in its small on-chip…”) → fa-standard-traffic, L34 (“A kernel is a program the GPU runs across many compute units.…”).

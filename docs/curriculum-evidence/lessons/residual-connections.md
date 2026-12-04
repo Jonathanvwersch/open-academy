@@ -19,7 +19,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/residual-connections.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/residual-connections.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For y=x+F(x), differentiating gives I+J_F. If F=0 the exact identity survives, and if J_F=−I the paths can still cancel.
 
 - Opening L15 (“A residual connection adds the results of two…”) → residual-trace-slope, L117 (“If either term increases by one while the other stays fixed, the…”).
 - Opening L17 (“More layers can help an image classifier…”) → residual-add-correction, L63 (“A projection shortcut multiplies the input column vector x by a…”).

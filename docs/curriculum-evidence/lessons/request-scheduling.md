@@ -20,7 +20,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/request-scheduling.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/request-scheduling.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Prefilling a long request in one uninterrupted chunk can delay the next token of an active request. Smaller chunks can reduce that stall at an overhead cost.
 
 - Opening L13 (“Request scheduling is the rule a model server…”) → rs-admission, L27 (“Admission is the decision to add a waiting request to the group…”).
 - Opening L15 (“Waiting for cache space can delay a reply's…”) → rs-latency, L179 (“Take B's chat with a nine-token prompt. The five-token reply…”).

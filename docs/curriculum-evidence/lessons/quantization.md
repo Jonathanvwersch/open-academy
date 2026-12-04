@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/quantization.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/quantization.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. With scale .5 and zero point 0, level 3 reconstructs 1.5. Rounding and clipping cause representation error; storage comparisons must account for metadata.
 
 - Opening L13 (“Quantisation maps a model's numbers to a…”) → qz-formats, L315 (“Weight-only quantisation quantises the weights and leaves…”).
 - Opening L15 (“Fewer bytes per weight can save memory and…”) → qz-quality, L381 (“Check the differences against the quality the product needs,…”).

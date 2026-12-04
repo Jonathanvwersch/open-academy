@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/images-as-tensors.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/images-as-tensors.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A 2×3 grayscale array has six spatial entries. Adding three color channels makes 18 scalar entries, regardless of whether the channel axis is first or last.
 
 - Opening L11 (“To a computer, an image is a grid of numbers,…”) → iat-channels-layout, L125 (“Our grayscale image had one brightness for each pixel. An RGB…”).
 - Opening L13 (“The vision models here take photos as grids of…”) → iat-channels-layout, L199 (“After transposing, the top-left pixel still has the values…”).

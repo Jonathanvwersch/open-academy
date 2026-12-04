@@ -16,7 +16,9 @@
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/interpretability.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/interpretability.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Ablating a component and measuring a changed logit tests an intervention on that input. Correlated activation or a large attention weight alone does not establish necessity.
 
 - Opening L12 (“Mechanistic interpretability is the study of…”) → interp-head-write, L28 (“Mechanistic interpretability traces both parts of the…”).
 - Opening L14 (“To see how we can investigate that question,…”) → interp-read-score, L89 (“The residual stream carries each token's vector through the…”).

@@ -13,3 +13,10 @@ This topic enters the five AI courses through a hard prerequisite. [Lesson YAML]
 | Summary bullet 3, L349 | In the diagram transposing rows (1,2,3),(4,5,6) gives columns with those triples. (AB)ᵀ has entries Σ A_jk B_ki, also (BᵀAᵀ)_ij. AᵀA collects symmetric column dot products (1,2;2,5) in the worked example. |
 
 Every SVG was rendered. The figure rows above identify the depicted quantities, plotted coordinates or transformations checked against the accessible descriptions.
+
+## Opening and recap checks
+
+- Opening L11. If BA=AB=I, B(Ax)=x and A(By)=y.
+- Opening L13. Subtracting coffee-plus-tea=5 from twice-coffee-plus-tea=8 gives coffee=3, tea=2. Both totals are recovered.
+- Opening L15. Swapping matrix indices turns residual orthogonality to each design column into the equation Aᵀr=0 used in least squares.
+- Recap L7. After one row swap the determinant changes sign, adding a row multiple preserves it, and the pivots of the resulting triangular matrix multiply to its determinant. A nonzero product implies invertibility.

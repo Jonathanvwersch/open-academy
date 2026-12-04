@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/cross-validation.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/cross-validation.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. In five-fold CV each row is held out in exactly one fold. Preprocessing must fit separately on each fold's training partition. Repeated tuning on the CV results justifies an untouched final test split.
 
 - Opening L13 (“Cross-validation estimates prediction error by…”) → cv-choose-and-test, L170 (“Why use cross-validation error to choose? A model can get a low…”).
 - Opening L15 (“A single validation set might happen to contain…”) → cv-choose-and-test, L174 (“Keep the chosen candidate's inputs and train a new model on all…”).

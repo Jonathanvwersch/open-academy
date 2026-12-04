@@ -15,3 +15,9 @@ This topic enters the five AI courses through a hard prerequisite. [Lesson YAML]
 | Summary bullet 4, L403 | The shear (x,y)↦(x+y,y) preserves base 2 and height 3. Adding a multiple of a row preserves the alternating multilinear determinant. One swap reverses sign. For the worked matrix subtracting twice the first row yields pivots 2,3, product 6. |
 
 Every SVG was rendered. The figure rows above identify the depicted quantities, plotted coordinates or transformations checked against the accessible descriptions.
+
+## Opening and recap checks
+
+- Opening L11. A diagonal 2D map with entries −2 and 4 has signed area scale −8. For a 3D map the analogous determinant factor acts on volume.
+- Opening L13. Replacing a nonzero second column by a duplicate creates a nonzero null vector (1,−1); any inputs differing by it become indistinguishable.
+- Recap L7. For A with rows (3,1),(1,2), applying the two row dot products to (1,1) gives (4,3).

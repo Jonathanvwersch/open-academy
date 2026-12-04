@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/inference-metrics.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/inference-metrics.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. With arrivals at 0 and emitted tokens at 2,2.5,3 seconds, TTFT is 2 seconds and the two inter-token gaps average .5 seconds. Aggregate token throughput uses total elapsed time.
 
 - Opening L11 (“Inference means running a trained model to…”) → infm-batching, L188 (“A server's throughput is the total number of output tokens it…”).
 - Opening L13 (“A reply can feel slow because it takes a while…”) → infm-one-request, L71 (“Five tokens have four gaps between them. TTFT measures the wait…”).

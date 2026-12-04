@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/overfitting.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/overfitting.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A rule that memorizes sample-specific noise can reduce empirical training loss without lowering the expected loss of a new independent observation.
 
 - Opening L10 (“Overfitting means copying the training…”) → ovf-flexibility, L66 (“Underfitting means missing useful patterns even in training…”).
 - Opening L12 (“We'll use a model that predicts a house's price…”) → ovf-learning-curves, L223 (“The finished fits showed that following training prices too…”).

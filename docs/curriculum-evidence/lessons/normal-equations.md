@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/normal-equations.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/normal-equations.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Differentiating ‖Xw−y‖² gives 2Xᵀ(Xw−y). Each stationary point is a global minimum. Full column rank guarantees a unique coefficient vector.
 
 - Opening L17 (“The normal equations are a system of linear…”) → ne-solve-and-check, L172 (“At a solution, the change in loss is half the sum of squared…”).
 - Opening L19 (“Change one weight and many predictions move at…”) → ne-zero-loss-slopes, L128 (“Let \theta_ (theta star) be a solution of the normal equations.…”).

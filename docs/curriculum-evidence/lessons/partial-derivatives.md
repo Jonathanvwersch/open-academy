@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/partial-derivatives.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/partial-derivatives.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For f(u,v)=uv the partial derivatives are v and u. Each derivative holds the other argument fixed.
 
 - Opening L11 (“A partial derivative is the slope of a function…”) → pd-hold-fixed, L80 (“The partial derivative of a function with respect to one of its…”).
 - Opening L13 (“Why do we need them? The derivative handles a…”) → pd-many-inputs, L220 (“A model is a formula that makes predictions. Training adjusts…”).

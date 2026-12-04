@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/autoencoders.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/autoencoders.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For encoder E and decoder D, reconstruction loss compares x with D(E(x)). Coordinates of E(x) alone do not guarantee meaningful features.
 
 - Opening L15 (“An autoencoder is a neural network that learns…”) → ae-encode-decode, L71 (“An autoencoder is a network made of an encoder, which maps an…”).
 - Opening L17 (“Many pixels in an image follow the same…”) → ae-reconstruction, L181 (“- 4 numbers: The network has room to store every pixel. It can…”).

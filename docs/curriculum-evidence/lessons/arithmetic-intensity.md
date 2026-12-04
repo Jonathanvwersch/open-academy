@@ -20,7 +20,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/arithmetic-intensity.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/arithmetic-intensity.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. F FLOPs and B bytes take at least max(F/P,B/W) seconds under peak compute P and bandwidth W. Comparing F/B with P/W identifies the idealized bottleneck.
 
 - Opening L12 (“Arithmetic intensity measures the calculation…”) → ai-count-work-bytes, L60 (“D counts bytes moved between GPU memory and its computing units.…”).
 - Opening L14 (“We'll follow a chat assistant running Llama 3…”) → ai-count-work-bytes, L29 (“The assistant describes each token using a row of numbers, and…”).

@@ -16,7 +16,9 @@
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/sft.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/sft.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. With response-only loss, prompt tokens enter the conditioning context but only labeled response predictions contribute directly to the objective.
 
 - Opening L10 (“Supervised fine-tuning (SFT) continues training…”) → sft-example-responses, L46 (“Supervised fine-tuning (SFT) is further training on…”).
 - Opening L12 (“SFT pairs requests with example answers called…”) → sft-example-responses, L24 (“A pretrained language model predicts the next token, a piece of…”).

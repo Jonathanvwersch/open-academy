@@ -17,7 +17,9 @@
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/test-time-reasoning.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/test-time-reasoning.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Independent draws with per-draw success p=.5 give probability 1−.5³=.875 of at least one success in three draws. A selection procedure must identify the good candidate for the user to benefit.
 
 - Opening L13 (“Test-time reasoning uses computation to work…”) → ttr-write-the-steps, L27 (“A chain of thought is a sequence of intermediate reasoning steps…”).
 - Opening L15 (“Generating one direct answer uses some…”) → ttr-spend-a-budget, L156 (“A generation budget is a limit on the total number of new tokens…”).

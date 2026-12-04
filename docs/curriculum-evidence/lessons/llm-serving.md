@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/llm-serving.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/llm-serving.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A request completing generation frees a batch slot. Continuous batching can insert a waiting request before the other active sequences finish.
 
 - Opening L15 (“Serving an LLM means running it to answer…”) → lsv-paging, L282 (“In this example paging lets about four times as many requests…”).
 - Opening L17 (“Several replies can share one read of the…”) → lsv-parallel, L370 (“Let's compare one GPU, two replicas and tensor parallelism over…”).

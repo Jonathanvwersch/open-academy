@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/value-functions.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/value-functions.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Vπ(s) averages r+γVπ(s′) under the policy and environment law. Qπ(s,a) instead conditions the first action and follows π thereafter.
 
 - Opening L11 (“A state-value function gives the expected…”) → vf-action-value, L127 (“The action value Q^\pi(s,a) is the expected return when the…”).
 - Opening L13 (“A valuable game move might cost a point now and…”) → vf-bellman-expectation, L221 (“When outcomes aren't certain, average r+\gamma V^\pi(s') over…”).

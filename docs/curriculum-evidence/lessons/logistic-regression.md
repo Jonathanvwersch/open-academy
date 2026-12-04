@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/logistic-regression.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/logistic-regression.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Sigmoid(0)=.5 and sigmoid(ln 3)=.75. Its probability rises with the scalar score, with finite real input yielding strictly between 0 and 1.
 
 - Opening L17 (“Logistic regression is a model that estimates…”) → lr-sigmoid, L122 (“Logistic regression estimates P(y=1\mid x) , the probability of…”).
 - Opening L19 (“This lets us estimate how likely an email is to…”) → lr-sigmoid, L178 (“The model predicts that this house will sell within a month.”).

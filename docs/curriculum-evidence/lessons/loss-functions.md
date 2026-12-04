@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/loss-functions.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/loss-functions.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Residuals +2 and −2 average to zero, while MAE and MSE are 2 and 4. The chosen training loss controls how examples contribute.
 
 - Opening L13 (“A loss function takes a model's predictions and…”) → loss-measure-misses, L31 (“A loss function takes predictions and targets and returns one…”).
 - Opening L15 (“Two losses measure the size of each miss in…”) → loss-measure-misses, L81 (“Each term in these two losses is nonnegative and is zero only…”).

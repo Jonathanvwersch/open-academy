@@ -24,7 +24,9 @@ The closing synthesis at L276 combines the three independent storage factors: re
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/kv-cache-compression.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/kv-cache-compression.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Halving the stored bytes per KV scalar halves its ideal payload at fixed token and head counts. Grouped heads, context selection and quantized storage save memory by distinct mechanisms.
 
 - Opening L13 (“KV-cache compression reduces the memory needed…”) → kvcc-budget, L51 (“Our text assistant has 2 layers, 4 key-value heads in each layer…”).
 - Opening L15 (“A long context is a long sequence of tokens…”) → kvcc-window, L237 (“The assistant can keep processing new tokens with a fixed cache…”).

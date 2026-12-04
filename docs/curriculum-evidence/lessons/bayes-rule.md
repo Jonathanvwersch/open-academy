@@ -15,3 +15,8 @@ This topic enters the five AI courses through a hard prerequisite. [Lesson YAML]
 | Summary bullet 4, L240 | The two arrows into the flagged box supply .20×.90=.18 and .80×.15=.12. Thus .18/.30=.60 while the reverse conditional is .90. |
 
 Every SVG was rendered. The figure rows above identify the depicted quantities, plotted coordinates or transformations checked against the accessible descriptions.
+
+## Opening and recap checks
+
+- Opening L11. In a 100-message finite population, evidence “flagged” retains 30 messages. Of these, 18 are spam, whereas 18 of the 20 spam messages get flagged. This distinguishes posterior from sensitivity.
+- Recap L7. Conditioning on a positive-probability event divides its joint intersection by its own mass. For the flag this is .18/.30.

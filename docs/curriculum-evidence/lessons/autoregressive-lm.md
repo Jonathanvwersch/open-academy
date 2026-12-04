@@ -19,7 +19,9 @@ Rendered all three SVGs, inspected their descriptions and executed both Python b
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/autoregressive-lm.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/autoregressive-lm.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For tokens a,b,c the sequence mass factors as P(a)P(b|a)P(c|a,b). The prediction giving the factor for c can only see a,b.
 
 - Opening L15 (“An autoregressive language model writes text…”) → alm-next-token, L70 (“and read it as "the probability that the next token x_{t+1} is a…”).
 - Opening L17 (“Why is it useful? Ordinary text already…”) → alm-teacher-forcing, L114 (“Now that the model gives a next-token distribution, how do we…”).

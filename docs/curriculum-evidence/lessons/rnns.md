@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/rnns.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/rnns.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A recurrence h_t=f(h_(t−1),x_t) reuses parameters at successive positions. Backpropagation through time sums gradient contributions across uses.
 
 - Opening L13 (“A recurrent neural network , or RNN, is a…”) → rnns-state, L27 (“Let's follow the recurrent hidden state , the vector that passes…”).
 - Opening L15 (“Suppose you want to predict the next word in a…”) → rnns-state, L27 (“Let's follow the recurrent hidden state , the vector that passes…”).

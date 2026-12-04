@@ -9,7 +9,9 @@ Both embedded graphics were rendered and their accessibility descriptions compar
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/perplexity.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/perplexity.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. If the model assigns .25 to every observed token, mean negative log probability is ln 4 and perplexity is exactly 4. Comparability requires a common tokenization and evaluated span.
 
 - Opening L13 (“Perplexity measures how much probability a…”) → ppl-score-tokens, L51 (“If one probability q per token gives the same product, then…”).
 - Opening L15 (“If two observed tokens have a combined…”) → ppl-score-tokens, L55 (“A higher geometric mean probability for the observed tokens…”).

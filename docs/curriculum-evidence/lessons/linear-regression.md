@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/linear-regression.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/linear-regression.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For w=(2,−1), x=(3,4), b=1, prediction is 3. Writing many x as rows applies this same coefficient vector to every row.
 
 - Opening L15 (“A linear regression model predicts a numerical…”) → lr-add-contributions, L65 (“A linear regression model predicts a numerical quantity as a dot…”).
 - Opening L17 (“It's often the first model people try, because…”) → lr-interpret-weights, L174 (“A weight multiplies its feature. Raising that feature by one…”).

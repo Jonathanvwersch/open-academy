@@ -20,7 +20,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/decision-trees.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/decision-trees.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A fixed split partitions rows by its feature test. A leaf predicting the mean minimizes within-leaf squared error.
 
 - Opening L14 (“A decision tree is a prediction model made of…”) → dt-follow-tests, L28 (“In a binary decision tree , each test sends an input down…”).
 - Opening L16 (“A bug report describes a software problem. A…”) → dt-follow-tests, L32 (“Suppose developers attach automated checks to bug reports, such…”).

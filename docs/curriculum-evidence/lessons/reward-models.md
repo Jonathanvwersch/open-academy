@@ -10,7 +10,9 @@ All three figures were rendered and inspected with their alt text.
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/reward-models.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/reward-models.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A pairwise preference favors a higher score difference r(chosen)−r(rejected). An equal additive shift to both scores cancels.
 
 - Opening L13 (“A reward model reads a prompt and a response…”) → rm-bradley-terry, L126 (“A reward model gives each response its own reward. We'll write…”).
 - Opening L15 (“Why is it useful? A language model's own…”) → rm-preference-loss, L270 (“A reward model can pick up patterns the chosen responses have in…”).

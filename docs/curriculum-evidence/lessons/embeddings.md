@@ -10,7 +10,9 @@ Rendered all three SVGs and examined their accessibility text, rows, arrows and 
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/embeddings.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/embeddings.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. One-hot (0,1,0) times a three-row embedding table selects exactly row 2. Reusing a token ID selects the same input row until context enters.
 
 - Opening L13 (“A tokenizer splits text into small pieces…”) → emb-onehot-product, L104 (“A language model does most of its work by multiplying matrices,…”).
 - Opening L15 (“Why do we need it? A token's ID tells the model…”) → emb-learned-similar, L200 (“Cosine similarity measures how closely two nonzero vectors point…”).

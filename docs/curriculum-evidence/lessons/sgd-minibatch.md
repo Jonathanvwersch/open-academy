@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/sgd-minibatch.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/sgd-minibatch.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A batch of two gradients +4 and −2 averages to +1. Updating with its negative direction differs from following either single-example gradient.
 
 - Opening L11 (“Stochastic and minibatch gradient descent train…”) → sgm-average-slopes, L80 (“- Minibatch gradient descent uses more than one example but…”).
 - Opening L13 (““Stochastic” means random, referring to how we…”) → sgm-average-slopes, L79 (“- Stochastic gradient descent (SGD) uses one random example. If…”).

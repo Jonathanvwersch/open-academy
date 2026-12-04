@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/sarsa.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/sarsa.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For a sampled next action whose Q is 1 and an unselected action whose Q is 4, a nonterminal SARSA update uses r+γ, whereas greedy backup uses r+4γ.
 
 - Opening L13 (“SARSA is a reinforcement learning algorithm…”) → sarsa-next-action, L27 (“In Q-learning, we used a target , a number to move an estimate…”).
 - Opening L15 (“Say an agent routes requests between language…”) → sarsa-policy-targets, L76 (“With epsilon-greedy, the agent picks uniformly from the…”).

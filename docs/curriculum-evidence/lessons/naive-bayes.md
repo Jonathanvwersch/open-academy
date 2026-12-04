@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/naive-bayes.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/naive-bayes.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Under conditional independence within each class, unnormalized class score is prior times the product of class-conditional clue probabilities. Likelihoods of repeated correlated clues can multiply the same evidence twice.
 
 - Opening L12 (“Naive Bayes is a method for predicting which…”) → nb-within-class, L32 (“Whether a word appears is a binary feature because it has two…”).
 - Opening L14 (“Naive Bayes treats clues as independent within…”) → nb-within-class, L26 (“The conditional independence assumption says that within a…”).

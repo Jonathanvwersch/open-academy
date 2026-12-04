@@ -11,7 +11,9 @@ All three diagrams were rendered and checked against their accessibility descrip
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/tokenization.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/tokenization.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A fixed token ID indexes a vocabulary entry. A text of two words can yield more than two subword tokens, depending on the vocabulary and algorithm.
 
 - Opening L8 (“Tokenization turns text into a list of numbers…”) → tok-bpe-encode, L315 (“Cutting text into multi-letter tokens causes three known…”).
 - Opening L10 (“The way we split the text changes how many…”) → tok-text-to-ids, L83 (“A longer list gives the same model more token positions to…”).

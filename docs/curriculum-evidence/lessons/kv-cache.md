@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/kv-cache.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/kv-cache.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. At fixed batch and dtype, each stored token adds keys and values at every layer. Payload is 2×layers×KV heads×head width×bytes per scalar per cached token.
 
 - Opening L15 (“A KV cache stores earlier tokens' attention…”) → kvc-reuse, L65 (“1. Prefill the prompt. Processing its three tokens stores three…”).
 - Opening L17 (“Prefill fills the cache with keys and values…”) → kvc-memory, L195 (“Our assistant's cache grows whenever it processes another token.…”).

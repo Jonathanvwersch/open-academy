@@ -18,7 +18,9 @@
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/reward-hacking.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/reward-hacking.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Maximizing a learned reward can favor a spurious feature, even when preferences favor a different behavior on fresh comparisons. High proxy score alone cannot certify alignment.
 
 - Opening L13 (“Reward hacking is a model earning a high reward…”) → rh-overopt, L118 (“In this run the score rose at every checkpoint, but people's…”).
 - Opening L15 (“The reward model in this RLHF setup scores each…”) → rh-proxy, L29 (“The reward model in RLHF plays the same part for what we really…”).

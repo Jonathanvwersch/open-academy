@@ -20,7 +20,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/k-means.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/k-means.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A row nearer center 1 than center 2 is assigned to center 1 under squared Euclidean distance. The assigned rows' arithmetic mean minimizes their within-cluster squared error.
 
 - Opening L12 (“K-means clustering puts examples given as…”) → km-assign-update, L102 (“With just a list of starting centres, we first need a grouping.…”).
 - Opening L14 (“Each group is called a cluster . Write an app…”) → km-score-groups, L40 (“Let's score two groups of app accounts using just saved-search…”).

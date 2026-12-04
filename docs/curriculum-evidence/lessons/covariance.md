@@ -15,3 +15,10 @@ This topic enters the five AI courses through a hard prerequisite. [Lesson YAML]
 | Summary bullet 4, L295 | The centered dot-product matrix divided by 2 is [[4,2],[2,4]]. Summing entries gives 12, also (16+4+4)/2 from the centered sums. Cov(X,Y)=Cov(Y,X) by commutativity. |
 
 Every SVG was rendered. The figure rows above identify the depicted quantities, plotted coordinates or transformations checked against the accessible descriptions.
+
+## Opening and recap checks
+
+- Opening L13. The mass on positive centered products is .8 versus .2 on negative products of equal magnitude, so the expectation is .6.
+- Opening L15. For a centered data matrix Z, ZᵀZ/(n−1) stores its pairwise sample covariances. Dividing each entry by its two positive standard deviations yields the correlation matrix.
+- Recap L7. For 2,4,6 sample mean is 4, squared centered sum 8 and sample variance 4. Its SD is 2.
+- Recap L9. For centered Z the ij entry of ZᵀZ is the dot product of original columns i and j, making the result symmetric.

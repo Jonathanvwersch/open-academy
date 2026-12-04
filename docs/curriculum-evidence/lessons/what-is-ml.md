@@ -41,7 +41,9 @@ The “real sales rarely sit exactly on one line” sentence is a qualitative mo
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/what-is-ml.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/what-is-ml.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Learning a house-price line from labeled sales changes its prediction rule using examples. A hand-coded price formula with no fitted quantities does not perform this fitting.
 
 - Opening L8 (“Machine learning is the process of using data…”) → ml-what-it-is, L71 (“The fitted rule can give a price for an area it never saw. For a…”).
 - Opening L10 (“Why is that useful? Some tasks have a rule we…”) → ml-what-it-is, L69 (“Supervised learning fits a model to examples that pair inputs…”).

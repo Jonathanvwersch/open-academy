@@ -10,7 +10,9 @@ The two embedded SVGs were rendered, inspected and compared with the accessibili
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/causal-masking.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/causal-masking.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. In a three-position score table, position 2 may attend to keys 1,2. Removing position 3 before row normalization makes its weight zero.
 
 - Opening L11 (“Causal masking is a rule added to attention…”) → cm-hide-future, L93 (“A causal mask is a grid that lets position t attend to position…”).
 - Opening L13 (“We need it to train a language model, which…”) → cm-hide-future, L32 (“Plain attention lets every position attend to every position. So…”).

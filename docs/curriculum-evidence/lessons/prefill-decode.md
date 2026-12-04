@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/prefill-decode.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/prefill-decode.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. All prompt positions are known during prefill. In ordinary autoregressive decoding the next sampled token must be available before the following position can use it.
 
 - Opening L13 (“Prefill processes the prompt and supplies the…”) → pd-request-phases, L66 (“Be careful when counting passes. Prefill already supplies the…”).
 - Opening L15 (“We'll follow a chat assistant as it answers a…”) → pd-request-phases, L68 (“Let's time the assistant's three-token answer. In this invented…”).

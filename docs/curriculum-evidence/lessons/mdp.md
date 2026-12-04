@@ -24,7 +24,9 @@ The closing synthesis at L238 follows from multiplying the action-conditioned tr
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/mdp.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/mdp.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Specifying P(s′,r|s,a) fixes the next outcome law given s,a. Earlier history can matter in a partially observed representation.
 
 - Opening L11 (“A Markov decision process , or MDP , describes…”) → mdp-task, L60 (“A state has the Markov property if the current state and action…”).
 - Opening L13 (“The Markov property means that once you know…”) → mdp-task, L60 (“A state has the Markov property if the current state and action…”).

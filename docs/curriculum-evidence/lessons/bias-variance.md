@@ -19,7 +19,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/bias-variance.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/bias-variance.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Across retrained predictors f, E[(f−y*)²]=(E[f]−y*)²+Var(f) for fixed y*. Target noise contributes separately under the stated independence assumptions.
 
 - Opening L13 (“The bias–variance trade-off is the tension…”) → bv-flexibility-choice, L137 (“This is the bias–variance trade-off . Extra flexibility can…”).
 - Opening L15 (“We'll use these effects to explain why one…”) → bv-flexibility-choice, L141 (“At the same page size, the straight and flexible models predict…”).

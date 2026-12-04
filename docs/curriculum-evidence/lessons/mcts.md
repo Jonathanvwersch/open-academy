@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/mcts.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/mcts.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Updating visits and rollout returns changes a subtree's estimated value. An exploration bonus favors less visited branches, so the search need not always choose the current best mean.
 
 - Opening L13 (“Monte Carlo tree search (MCTS) plans a move by…”) → mcts-score-edges, L109 (“- The prior probability P(s,a) is the probability the network…”).
 - Opening L15 (“AlphaZero learns by playing against itself. At…”) → mcts-grow-tree, L43 (“At the leaf, expansion adds legal edges if play can continue.…”).

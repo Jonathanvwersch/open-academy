@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/vectors.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/vectors.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Length of (3,4) is 5. Coordinatewise addition combines corresponding entries, so (3,4)+(1,−1)=(4,3).
 
 - Opening L8 (“A vector in this lesson is an ordered list of…”) → vec-change-move, L149 (“Multiplying a vector by a number is called scaling , and the…”).
 - Opening L10 (“To draw a cursor move, count two pixels right…”) → vec-points-moves, L80 (“A feature vector is a list of measurements of one thing. For a…”).

@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/gradient-descent.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/gradient-descent.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For MSE (wx+b−y)² the w slope is 2(wx+b−y)x. Subtracting a small positive multiple of the slope decreases a smooth loss locally when its gradient is nonzero.
 
 - Opening L15 (“Gradient descent tries to find a low point of a…”) → gd-downhill-update, L35 (“Here \mathbf p is the current point and \nabla f(\mathbf p) is…”).
 - Opening L17 (“Why do we need it? For a simple curve, or a…”) → gd-training-loop, L439 (“For a linear model trained with squared error, moving in any…”).

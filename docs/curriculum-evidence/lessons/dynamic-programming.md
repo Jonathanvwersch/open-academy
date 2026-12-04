@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/dynamic-programming.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/dynamic-programming.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For a fixed action with two equiprobable outcomes, average their r+γV values. A control backup chooses the best action after that averaging.
 
 - Opening L11 (“In reinforcement learning, dynamic programming…”) → dp-evaluate, L35 (“Here V_k(s) is the estimate for state s after k sweeps, r is the…”).
 - Opening L13 (“A classifier might label “I can't sign in” as…”) → dp-evaluate, L25 (“Policy evaluation computes the state value function for a fixed…”).

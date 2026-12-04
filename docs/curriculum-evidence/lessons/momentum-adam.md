@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/momentum-adam.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/momentum-adam.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Adam accumulates first and second raw gradient moments. For a constant nonzero gradient g, the bias-corrected moments are g and g².
 
 - Opening L13 (“Momentum is a way of choosing a training update…”) → mad-combine-update, L279 (“We now have a remembered direction and a separate size for each…”).
 - Opening L15 (“In minibatch training, one batch may ask us to…”) → mad-scale-moves, L167 (“Parameter A has twice the gradient of B . Its square-root size…”).

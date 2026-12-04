@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/kernels.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/kernels.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For feature map φ, K(x,z)=φ(x)·φ(z) gives a Gram matrix with nonnegative quadratic forms because aᵀKa=‖Σaᵢφ(xᵢ)‖².
 
 - Opening L13 (“A kernel is a function that returns the inner…”) → kernels-dot-products, L31 (“The brackets mean an inner product . For finite vectors of real…”).
 - Opening L15 (“Suppose a spam classifier picks up on messages…”) → kernels-nearby-scores, L142 (“Let's score messages using one feature, how often the word…”).

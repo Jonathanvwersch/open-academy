@@ -20,7 +20,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/computational-graphs.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/computational-graphs.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Evaluating a product gives a node with local derivative equal to its other operand. Branch contributions add in the reverse pass.
 
 - Opening L11 (“A computational graph is a diagram of the small…”) → cg-drawing-graphs, L52 (“A computational graph has a node for each input and each simple…”).
 - Opening L13 (“The chain rule tells us how to combine rates of…”) → cg-chaining-paths, L251 (“Be careful not to stop after one path from a reused input. That…”).

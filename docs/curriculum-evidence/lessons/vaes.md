@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/vaes.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/vaes.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. The reparameterization z=μ+σ⊙ε, ε∼N(0,I), has the stated diagonal Gaussian and exposes a differentiable path from reconstruction to μ and σ.
 
 - Opening L17 (“A variational autoencoder , or VAE , is a…”) → vae-probabilistic-model, L31 (“The encoder describes how likely different codes are for an…”).
 - Opening L19 (“An ordinary autoencoder learns to copy an input…”) → vae-probabilistic-model, L35 (“- The prior p(z) is the model's distribution of codes before…”).

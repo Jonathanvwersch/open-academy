@@ -34,3 +34,5 @@
 - `lev-recall-judge-say` — Required definition, meaning. Optional none. Submitted all required rows, each single omission, and no rows. Field review: An order disagreement calls for adjudication under the protocol.
 - `lev-recall-judge-contrast` — Submitted a, b, c. Only b earned credit. Field review: An independent human can identify shared length bias even among consistently ordered verdicts.
 - `lev-recall-judge-contrast2` — Submitted a, b, c. Only a earned credit. Field review: Withhold model names; identical rubrics or swapping order by themselves do not mask identity labels.
+
+Independent correction recheck of `lev-accuracy-template.tolerance` and `lev-win-template.tolerance`. Compared production instantiation and grading to independent counts for all 12 and 25 draws respectively. Accuracy was 10 times the fresh correct count; one win contributed 10 percentage points and one tie 5. Each exact percentage passed and both offsets ±0.005 failed on every draw. Seen questions contribute to neither accuracy count, while losses remain in the win-rate denominator.

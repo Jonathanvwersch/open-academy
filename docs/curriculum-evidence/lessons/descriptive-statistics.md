@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/descriptive-statistics.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/descriptive-statistics.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For 1,2,3 the sample mean is 2, centered squared sum is 2 and sample SD is 1. Under independent equal-variance sampling, mean standard error scales as 1/√n.
 
 - Opening L11 (“The mean gives the average, and variance…”) → ds-average-wobble, L130 (“For independent trials under the same conditions and with…”).
 - Opening L13 (“A confidence interval uses the results to…”) → ds-average-wobble, L150 (“Each line below is one experiment's interval. It captures the…”).

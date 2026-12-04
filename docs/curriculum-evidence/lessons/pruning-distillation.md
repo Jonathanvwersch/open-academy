@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/pruning-distillation.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/pruning-distillation.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Pruning can zero coefficients without changing the bytes read by a dense kernel. Distillation trains a separate student using supervision from a teacher.
 
 - Opening L17 (“Pruning and distillation can give you a smaller…”) → prn-temperature, L237 (“Knowledge distillation trains a model, the student , to match…”).
 - Opening L19 (“If a service runs a model for many requests, a…”) → prn-temperature, L237 (“Knowledge distillation trains a model, the student , to match…”).

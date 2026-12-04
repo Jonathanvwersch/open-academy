@@ -20,7 +20,9 @@ Reviewed all four rendered SVGs, their accessibility labels and the independentl
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/distributed-training.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/distributed-training.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Averaging equal-sized workers' mean gradients gives the global minibatch mean. Splitting parameters instead changes the communication pattern and local residency.
 
 - Opening L15 (“Distributed training divides the work of…”) → dt-shard, L164 (“Sharding divides stored values into pieces called shards , each…”).
 - Opening L17 (“Training can exceed one GPU's memory for…”) → dt-model, L247 (“Model parallelism assigns different pieces of a model's…”).

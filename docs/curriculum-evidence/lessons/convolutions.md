@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/convolutions.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/convolutions.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A two-tap kernel (1,−1) on (3,1,0) yields (2,1) by sliding the same weights across adjacent pairs, under cross-correlation convention.
 
 - Opening L12 (“A convolution slides a small grid of weights…”) → conv-slide, L30 (“Let's use a five-by-five image where every row is (0,0,1,1,1) .…”).
 - Opening L14 (“A 224 by 224 RGB photo has 150,528 input…”) → conv-slide, L28 (“A fully connected neuron reads every input. Instead, we'll read…”).

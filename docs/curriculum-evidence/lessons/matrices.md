@@ -20,7 +20,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/matrices.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/matrices.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. An m×n matrix acts on n components to produce m row dot products. Multiplying a batch by a weight matrix reuses its columns for all examples.
 
 - Opening L11 (“A matrix is a rectangular grid of numbers,…”) → mat-rows-shapes, L62 (“A matrix is a rectangular grid of numbers. Each number in it is…”).
 - Opening L13 (“We'll use two houses with known measurements. A…”) → mat-matrix-products, L175 (“Each house row pairs with both columns of W . The first dot…”).

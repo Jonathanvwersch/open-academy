@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/continuous-actions.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/continuous-actions.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For a Gaussian policy with positive σ, an individual real action has zero point mass and a well-defined density. The sampled action may need separate handling under action bounds.
 
 - Opening L13 (“A Gaussian policy is a stochastic policy…”) → ca-gaussian-policy, L29 (“A Gaussian policy maps each state s and parameter vector…”).
 - Opening L15 (“In the policy-gradients lesson, the agent chose…”) → ca-mean-gradient, L181 (“For continuous actions, the log-derivative trick from our…”).

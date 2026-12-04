@@ -20,7 +20,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/dot-product.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/dot-product.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. (1,2)·(3,4)=11. Doubling one vector doubles the dot product. Dividing by both nonzero lengths removes this scale dependence.
 
 - Opening L11 (“The dot product gives a single number from two…”) → dot-direction-only, L345 (“1. Multiply matching components and add. The dot product goes on…”).
 - Opening L13 (“A program can estimate a house's price by…”) → dot-direction-only, L337 (“Suppose a search program counts the words “red” and “apple”, in…”).

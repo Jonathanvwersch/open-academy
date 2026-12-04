@@ -10,7 +10,9 @@ All three inline figures were rendered and inspected against their accessibility
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/multi-head-attention.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/multi-head-attention.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. With width d=8 and h=2 uniform heads, each head uses d_k=4. Two distinct row normalizations precede concatenating outputs and mixing them with W_O.
 
 - Opening L13 (“Multi-head attention runs several attention…”) → mha-combine, L183 (“Putting the steps together, multi-head attention gives token t…”).
 - Opening L15 (“In "the cat sat", the model can use both who…”) → mha-heads, L111 (“So "sat" now has two outputs of width 2. Head 1's (0.33,1.35) is…”).

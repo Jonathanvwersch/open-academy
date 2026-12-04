@@ -13,7 +13,9 @@ The custom eigen-directions figcaption describes one transition from the selecte
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/eigen-svd.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/eigen-svd.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A(1,1)=3(1,1) for A=(2,1;1,2). In A=UΣVᵀ the orthogonal factors preserve length and the nonnegative singular values scale the singular directions.
 
 - Opening L13 (“An eigenvector of a square matrix is a nonzero…”) → eig-stretch-directions, L28 (“A square matrix has as many rows as columns, so its input and…”).
 - Opening L15 (“The singular value decomposition, or SVD,…”) → eig-svd-three-moves, L210 (“The singular value decomposition (SVD) writes a real matrix as…”).

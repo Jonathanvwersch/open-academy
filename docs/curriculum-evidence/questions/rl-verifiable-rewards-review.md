@@ -47,3 +47,5 @@
 - `rlvr4-recall-contrast-start` — Submitted a, b, c, d. Only a earned credit. Field review: A model that already follows the format and sometimes solves tasks can generate informative mixtures of successes and failures.
 - `rlvr-explain-training` — Required r1, r2, r3. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The learned critic is unnecessary for the within-group comparison.
 - `rlvr2-test-text-match` — Submitted a, b, c. Only c earned credit. Field review: 9 and 09 are different exact strings but both parse to base-ten integer 9. The normalizer already removes a trailing period.
+
+Independent correction recheck of `rlvr3-binary-template.prompt`. The instantiated sentence reads “The number receiving reward 1 is $1$” for k=1. Across all 20 legal group counts the production grader accepted sqrt((G−k)/k) rounded to two decimal places and rejected offsets of ±0.001. That formula follows by dividing 1−k/G by sqrt((k/G)(1−k/G)) for the population of binary rewards.

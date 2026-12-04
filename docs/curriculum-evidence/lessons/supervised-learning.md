@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/supervised-learning.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/supervised-learning.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A labeled pair (x,y) supplies the target against which the model prediction is scored. New examples need no target for inference.
 
 - Opening L11 (“Supervised learning fits a model to examples…”) → sl-inputs-targets, L71 (“Supervised learning fits a model to a dataset of input-target…”).
 - Opening L13 (“Why do we need to spell this out? To turn "make…”) → sl-inputs-targets, L37 (“In the diagram, size x goes in on the left and the prediction…”).

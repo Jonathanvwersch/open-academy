@@ -12,7 +12,9 @@ Independent correction check of the lesson objective, catalog description and se
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/mixture-of-experts.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/mixture-of-experts.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. Selecting two of eight expert MLPs per token invokes two expert computations while all eight sets of parameters still occupy storage.
 
 - Opening L13 (“A mixture of experts is a layer with several…”) → moe-balance, L169 (“Big models can spread experts over several GPUs, processors that…”).
 - Opening L15 (“Language models predict the next token: the…”) → moe-count, L96 (“We ran two of four experts for “cat.” Why count what we store…”).

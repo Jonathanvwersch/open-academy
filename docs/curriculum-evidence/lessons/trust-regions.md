@@ -21,7 +21,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/trust-regions.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/trust-regions.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. An expectation of statewise KL divergences bounded by δ permits some individual states to exceed δ. The local quadratic KL approximation is not a hard per-action ratio bound.
 
 - Opening L12 (“A trust region is the set of possible new…”) → trpo-kl, L38 (“A batch is the experience collected while running the old…”).
 - Opening L14 (“A policy gradient points uphill from the…”) → trpo-search, L161 (“Passing both checks says the candidate improved the score on the…”).

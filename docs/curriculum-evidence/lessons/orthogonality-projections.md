@@ -14,3 +14,10 @@ This topic enters the five AI courses through a hard prerequisite. [Lesson YAML]
 | Summary bullet 4, L408 | At times −1,0,1 the line 2+.5t leaves residuals −.5,1,−.5 shown in red. Their sum and their time-weighted sum vanish, giving normal equations and SSE 1.5. Equal times collapse the two model columns onto one direction, making the prediction unique but coefficients nonunique. |
 
 Every SVG was rendered. The figure rows above identify the depicted quantities, plotted coordinates or transformations checked against the accessible descriptions.
+
+## Opening and recap checks
+
+- Opening L11. If p lies in a linear subspace and residual x−p is perpendicular to it, then for any q in it, ‖x−q‖²=‖x−p‖²+‖p−q‖².
+- Opening L13. The best prediction vector is the unique orthogonal projection; coefficients can vary by a design matrix null vector. Repeated measurement times leave the fitted slope underdetermined.
+- Opening L15. For square Q with unit, mutually orthogonal columns, QᵀQ=I gives both inverse and norm preservation.
+- Recap L7. By column expansion Ax=Σxⱼaⱼ. Thus b outside the column space has no exact coefficient vector.

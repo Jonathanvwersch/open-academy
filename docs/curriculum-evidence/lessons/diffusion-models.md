@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/diffusion-models.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/diffusion-models.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. A noisy input √ᾱx+√(1−ᾱ)ε with standard normal ε interpolates in distribution toward noise as ᾱ decreases. Denoising uses a learned reverse model.
 
 - Opening L17 (“A diffusion model learns to turn noise into new…”) → diff-reverse-sampling, L300 (“Once the noise predictor \epsilon_\theta(x_t, t) is trained, we…”).
 - Opening L19 (“Diffusion models split generation into many…”) → diff-reverse-sampling, L344 (“Generation can be slow. With image data, small forward steps…”).

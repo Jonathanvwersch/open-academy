@@ -22,7 +22,9 @@ The objective, prerequisite recaps, introduction and closing summary were read a
 
 ## Opening, recap and knowledge-point locators
 
-Line numbers refer to the [lesson YAML](../../../content/lessons/information-theory.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+Line numbers refer to the [lesson YAML](../../../content/lessons/information-theory.yaml). The TLDR pairs give a line for each bullet and a nearby explanation or worked passage in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+The opening’s main claim can be checked directly. For a known class with predicted probability 1/4, its log loss is ln 4 nats or 2 bits. Cross-entropy averages these surprises according to the target distribution.
 
 - Opening L13 (“Information theory measures surprise, meaning…”) → it-entropy, L104 (“The entries p_1,p_2 are the probabilities of the first and…”).
 - Opening L15 (“A weather app predicts each day's main weather…”) → it-entropy, L98 (“Now that we know how to score a single day's weather, how do we…”).
