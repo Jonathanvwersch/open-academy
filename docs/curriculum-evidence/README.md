@@ -17,7 +17,9 @@ The baseline is `c447170daf401fdfaf3adcffb4eee52dbccdc8f8`. The original [course
 
 The [blind exporter](blind-question.mjs) prepares learner-visible prompts and options for a chosen seed. Template records include a concrete response and the review of the underlying rule. A separate fresh reviewer handled questions whose keys another reviewer had seen, including [four contrastive exercises](questions/contrastive-four-review.md). An exercise ID appearing in the coverage count establishes that both records exist. Its own review identifies the fields checked, the form of verification and any finding or later repair. Self-check exercise reviews compare the rubric and exemplar against the answer requested by the prompt.
 
-The [diagnosis](diagnosis.md) traces documented defects to examples and source history. The [authoring workflow](workflow.md) records changed instructions and tests of the generated curriculum-authoring pack. The [learner simulation](simulation.md) completed all five courses for the diligent, average and placement profiles in 135, 244 and 222 simulated days, respectively. It loaded the course pack at the inventory checkpoint. Checks of later content changes are recorded with those changes.
+The [diagnosis](diagnosis.md) traces documented defects to examples and source history. The [authoring workflow](workflow.md) records changed instructions and tests of the generated curriculum-authoring pack. The [original learner simulation](simulation.md) ran at the inventory checkpoint. In the [final simulation](final-simulation.md), diligent, average and placement learners finished all five corrected courses in 135, 259 and 222 simulated days. No progression invariant violations were observed.
+
+Repository checks passed with zero curriculum warnings and all 646 unit tests passed. Across the API suite and its focused rerun, 833 distinct tests passed. Two suites reached the default ten-second setup timeout in the full run. Both passed with a longer setup allowance on a fresh local database. The live tutor integration test was skipped because it requires an API key.
 
 ## Inference project evidence recorded this pass
 
