@@ -1,5 +1,5 @@
 import { mkdirSync } from 'node:fs';
-import { expect } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { eq } from 'drizzle-orm';
 import {
   lessonProblems,
@@ -12,6 +12,17 @@ import { installTestGoogle, test } from './auth-config.js';
 const screens = 'test-results/screenshots/screenshots/brand';
 mkdirSync(screens, { recursive: true });
 
+async function signInLayout(page: Page) {
+  const portrait = page.locator('main img');
+  await portrait.evaluate((image: HTMLImageElement) => image.decode());
+  const artwork = await portrait.boundingBox();
+  const controls = await page
+    .getByRole('region', { name: 'Sign in to Open Academy' })
+    .boundingBox();
+  if (!artwork || !controls) throw new Error('Expected the portrait and sign-in controls');
+  return { artwork, controls };
+}
+
 test('Google sign-in remembers the learner, returns to the requested page, and signs out', async ({
   page,
   accounts,
@@ -21,6 +32,9 @@ test('Google sign-in remembers the learner, returns to the requested page, and s
   await expect(page).toHaveURL(/\/login\?redirect=%2Fprogress$/);
   await expect(page.getByRole('heading', { name: 'Sign in to Open Academy' })).toBeVisible();
   await expect(page.getByLabel('Password')).toHaveCount(0);
+  const { artwork, controls } = await signInLayout(page);
+  expect(artwork.x).toBeGreaterThanOrEqual(controls.x + controls.width);
+  expect(artwork.y).toBe(0);
   await page.screenshot({ path: `${screens}/login-desktop.png` });
   await page.getByRole('button', { name: 'Continue with Google' }).click();
   await expect(page).toHaveURL(/\/progress$/);
@@ -51,9 +65,12 @@ test('an unavailable Google connection can be retried and the sign-in fits a nar
   });
   await page.goto('/login/');
   await expect(page.getByRole('alert')).toContainText('Google sign-in could not load');
+  await page.screenshot({ path: `${screens}/login-error-mobile.png` });
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByRole('button', { name: 'Continue with Google' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const { artwork, controls } = await signInLayout(page);
+  expect(artwork.y).toBeGreaterThanOrEqual(controls.y + controls.height);
   await page.screenshot({ path: `${screens}/login-mobile.png` });
 });
 
@@ -181,6 +198,7 @@ test.describe('saving a guest lesson', () => {
     accounts,
     googleSubject,
   }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     const [existing] = await accounts.db
       .insert(users)
       .values({ displayName: 'Returning learner', googleSubject })
@@ -201,6 +219,8 @@ test.describe('saving a guest lesson', () => {
     await expect(
       page.getByText('This Google account already has a learner profile.', { exact: false }),
     ).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open my saved account' })).toBeInViewport();
+    await page.screenshot({ path: `${screens}/login-existing-mobile.png` });
     await page.getByRole('button', { name: 'Open my saved account' }).click();
     await expect(page.getByRole('heading', { name: 'Learn', level: 1 })).toBeVisible();
     expect((await (await page.request.get('/api/auth/me')).json()).authenticated).toBe(true);
