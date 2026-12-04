@@ -39,17 +39,6 @@ export interface DerivedLessonState<Row extends LessonProblemRow = LessonProblem
 
 export const LESSON_HALT_MISSES = 3;
 
-export const XP_BY_PROBLEMS_USED = {
-  2: 10,
-  3: 9,
-  4: 8,
-} as const;
-
-export function xpForPassedPoint(problemsUsed: number): number {
-  if (problemsUsed >= 5) return 7;
-  return XP_BY_PROBLEMS_USED[problemsUsed as keyof typeof XP_BY_PROBLEMS_USED] ?? 0;
-}
-
 function nextDifficulty(
   difficulties: readonly number[],
   last: { difficulty: number; correct: number } | undefined,

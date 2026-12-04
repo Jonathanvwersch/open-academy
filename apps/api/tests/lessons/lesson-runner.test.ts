@@ -6,7 +6,6 @@ import {
   deriveLessonState,
   type LessonProblemRow,
   selectNextProblem,
-  xpForPassedPoint,
 } from '@open-academy/engine/internal/lessons/lesson-runner';
 import { expect, test } from 'vitest';
 
@@ -629,11 +628,6 @@ test('stale knowledge-point rows are ignored and a lesson without points is safe
     status: 'quiz',
     points: [],
   });
-});
-
-test('passed-point XP follows the specified problems-used table', () => {
-  expect([2, 3, 4, 5, 8].map(xpForPassedPoint)).toEqual([10, 9, 8, 7, 7]);
-  expect(xpForPassedPoint(1)).toBe(0);
 });
 
 test('practice-only answers do not affect step progress or run status', () => {

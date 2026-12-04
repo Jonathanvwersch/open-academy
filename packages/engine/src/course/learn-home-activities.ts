@@ -1,3 +1,4 @@
+import type { LearnPayload } from '../api/course.js';
 import {
   filterSchedulerStateForContent,
   sessionActivityIsInContent,
@@ -10,6 +11,7 @@ import {
   masteryKey,
 } from '../graph/prerequisites.js';
 import { groupBy } from '../group-by.js';
+import { quizQuestionsPerStep } from '../lessons/lesson-quiz.js';
 import { isLessonRetryReady } from '../lessons/lesson-retry.js';
 import { deriveLessonState } from '../lessons/lesson-runner.js';
 import type { MasteryRecord } from '../memory/types.js';
@@ -25,7 +27,7 @@ import {
   sessionBudget,
 } from '../planner/session-budget.js';
 import type { PlannedActivity, SchedulerState } from '../planner/types.js';
-import { estimateTaskXp, localDateKey } from '../progress/xp.js';
+import { estimateTaskXp, LESSON_EXPLANATION_XP, localDateKey } from '../progress/xp.js';
 import { quizOffer } from '../quizzes/quiz-offer.js';
 import type { CourseProjectProgress, CourseStore } from '../store/course-store.js';
 import type { LessonRun } from '../store/lesson-store.js';
@@ -278,6 +280,41 @@ export async function getLearnHomeActivities({
         : [];
     const lessonState =
       activity.kind === 'learn' && conceptId ? lessonStateFor(conceptId) : undefined;
+    const lesson = conceptId ? index.lessonsByConcept.get(conceptId) : undefined;
+    const run = conceptId ? runsByConcept.get(conceptId) : undefined;
+    let lessonProgress: LearnPayload['tasks'][number]['lessonProgress'];
+    let remainingStageXp = 0;
+    if (lessonState && lesson && 'id' in activity && activity.status === 'in_progress') {
+      const stepCount = lessonState.points.length;
+      const quizPassed = Boolean(run?.quizPassedAt || run?.status === 'completed');
+      const passedSteps = quizPassed
+        ? stepCount
+        : lessonState.points.filter((point) => point.status === 'passed').length;
+      const finalExerciseId = lesson.final;
+      const progress = activity.progress as { completedExerciseIds?: string[] } | null;
+      const explanationRemaining = Boolean(
+        finalExerciseId &&
+          !quizPassed &&
+          !progress?.completedExerciseIds?.includes(finalExerciseId),
+      );
+      const totalStages = stepCount + Number(Boolean(finalExerciseId)) + 1;
+      const remainingStages =
+        stepCount - passedSteps + Number(explanationRemaining) + Number(!quizPassed);
+      lessonProgress = {
+        percent: Math.round(((totalStages - remainingStages) / totalStages) * 100),
+        ...(remainingStages > 0
+          ? {
+              next:
+                passedSteps < stepCount
+                  ? { kind: 'step', number: passedSteps + 1 }
+                  : { kind: explanationRemaining ? 'explain' : 'quiz' },
+            }
+          : {}),
+      };
+      remainingStageXp =
+        (explanationRemaining ? LESSON_EXPLANATION_XP : 0) +
+        (quizPassed ? 0 : stepCount * quizQuestionsPerStep(stepCount));
+    }
     const prerequisites = (concept?.prereqs ?? []).map((prerequisite) => ({
       id: prerequisite.id,
       title: index.conceptsById.get(prerequisite.id)?.title ?? prerequisite.id,
@@ -308,7 +345,8 @@ export async function getLearnHomeActivities({
             project?.title ??
             titleForKind(activity.kind)),
       ...(reviewTopics.length ? { reviewTopics } : {}),
-      xp: estimateTaskXp(activity, lessonState),
+      xp: estimateTaskXp(activity, lessonState) + remainingStageXp,
+      ...(lessonProgress ? { lessonProgress } : {}),
       prerequisites,
     };
   });
@@ -343,7 +381,9 @@ export async function getLearnHomeActivities({
       run?.completedAt &&
       activity.completedAt &&
       run.completedAt.getTime() === activity.completedAt.getTime()
-        ? (xpBySource.get(`kp:${run.id}`) ?? 0) + (xpBySource.get(`quiz:${run.id}`) ?? 0)
+        ? (xpBySource.get(`kp:${run.id}`) ?? 0) +
+          (xpBySource.get(`explain:${run.id}`) ?? 0) +
+          (xpBySource.get(`quiz:${run.id}`) ?? 0)
         : 0;
     const mixedQuizXp =
       activity.kind === 'mixed_quiz' ? (mixedQuizXpByActivity.get(activity.id) ?? 0) : 0;

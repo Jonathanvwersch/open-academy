@@ -191,6 +191,7 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
             : {}),
           attemptNo: attempt.attemptNo,
           retryAllowed,
+          ...(typeof feedback.xpAwarded === 'number' ? { xpAwarded: feedback.xpAwarded } : {}),
           ...(followUp ? { followUp: true } : {}),
           ...(answerOptions ? { answerOptions } : {}),
           feedback: (feedback.message ?? '') as string,

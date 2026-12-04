@@ -87,6 +87,10 @@ export interface LearnPayload {
     reason?: string;
     title: string;
     xp: number;
+    lessonProgress?: {
+      percent: number;
+      next?: { kind: 'step'; number: number } | { kind: 'explain' | 'quiz' };
+    };
     prerequisites: Array<{ id: string; title: string; done: boolean }>;
   }>;
   choices: Array<{

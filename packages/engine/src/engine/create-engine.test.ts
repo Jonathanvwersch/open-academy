@@ -162,26 +162,25 @@ test('graded attempt outcomes include retries and persist with completed attempt
   ]);
 });
 
-test('self-check-required attempts do not include an outcome', async () => {
-  const index = await content;
-  const exercise = index.exercises.find(({ type }) => type === 'explain');
-  if (exercise?.type !== 'explain') throw new Error('Missing explanation exercise fixture');
-  const learner = createEngine({ content: async () => index, store: memoryStore() }).learner({
-    id: 'self-check-outcome-learner',
-    timeZone: 'UTC',
-    now: () => new Date('2026-01-17T12:00:00Z'),
-    random: () => 0.5,
+test('a finalized lesson explanation earns XP once even when its grade is zero', async () => {
+  const { activity, finalId, learner, learnerId, store } = await continueFixture({
+    runStatus: 'quiz',
   });
+  const submit = (answer: unknown) =>
+    learner.exerciseAttempt({ body: { exerciseId: finalId, activityId: activity.id, answer } });
+  const draft = await submit({ text: 'My explanation' });
+  expect(draft).toMatchObject({ body: { status: 'self_check_required' } });
+  expect(draft.body).not.toHaveProperty('outcome');
+  const answer = { text: 'My explanation', metCriteria: [] };
+  const firstGrade = await submit(answer);
+  expect(firstGrade).toMatchObject({ body: { correct: 0, retryAllowed: true } });
+  expect(await store.listXpEvents(learnerId, {})).toEqual([]);
 
-  const result = await learner.exerciseAttempt({
-    body: {
-      exerciseId: exercise.id,
-      answer: { text: 'A model maps inputs to targets.' },
-    },
+  expect(await submit(answer)).toMatchObject({
+    body: { correct: 0, retryAllowed: false, activityCompleted: false, xpAwarded: 5 },
   });
-
-  expect(result).toMatchObject({ status: 200, body: { status: 'self_check_required' } });
-  expect(result.body).not.toHaveProperty('outcome');
+  expect(await submit(answer)).toMatchObject({ status: 409 });
+  expect(await store.listXpEvents(learnerId, {})).toMatchObject([{ amount: 5 }]);
 });
 
 test('activity progress patches preserve stored fields', async () => {

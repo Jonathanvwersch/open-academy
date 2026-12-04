@@ -5,6 +5,7 @@ import { apiFetch } from '../../api/authenticated-fetch.js';
 import { Badge } from '../../components/ui/badge.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
+import { Progress } from '../../components/ui/progress.js';
 import { StreakCard } from '../progress/streak-card.js';
 import { useStartSession } from '../sessions/start-session.js';
 import { CourseStartCard } from './course-start-card.js';
@@ -238,6 +239,24 @@ export function LearnPage() {
                           </span>
                         ) : null}
                       </div>
+                      {task.lessonProgress ? (
+                        <div className="space-y-1.5 text-sm text-muted-foreground">
+                          <Progress
+                            value={task.lessonProgress.percent}
+                            aria-label="Lesson progress"
+                          />
+                          <p>
+                            {task.lessonProgress.percent}% complete
+                            {task.lessonProgress.next?.kind === 'quiz'
+                              ? ' · Quiz remaining'
+                              : task.lessonProgress.next?.kind === 'explain'
+                                ? ' · Explain it next'
+                                : task.lessonProgress.next?.kind === 'step'
+                                  ? ` · Step ${task.lessonProgress.next.number} next`
+                                  : ''}
+                          </p>
+                        </div>
+                      ) : null}
                       {task.prerequisites.some((prerequisite) => !prerequisite.done) ? (
                         <p className="text-sm text-muted-foreground">
                           Needs{' '}

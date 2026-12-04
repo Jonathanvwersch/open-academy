@@ -1594,7 +1594,7 @@ test('lesson choices exclude locked, completed and stub concepts and retain the 
     'dot-product',
   );
   expect(learn.choices[0]?.xp).toBe(
-    (content.lessonsByConcept.get(targets[0]?.id ?? '')?.knowledge_points?.length ?? 0) * 10,
+    (content.lessonsByConcept.get(targets[0]?.id ?? '')?.knowledge_points?.length ?? 0) * 15,
   );
 });
 

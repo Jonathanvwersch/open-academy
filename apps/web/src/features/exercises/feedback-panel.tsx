@@ -49,8 +49,9 @@ export function FeedbackPanel({
           : Number(result.correct) > 0
             ? 'Partly correct'
             : 'Not quite';
-  const title =
-    xp !== undefined && Number(result.correct) >= 1 ? `${baseTitle} · +${xp} XP` : baseTitle;
+  const earnedXp =
+    typeof result.xpAwarded === 'number' ? result.xpAwarded : Number(result.correct) >= 1 ? xp : 0;
+  const title = earnedXp ? `${baseTitle} · +${earnedXp} XP` : baseTitle;
   const rawFeedback = typeof result.feedback === 'string' ? result.feedback.trim() : '';
   const titlePrefix = baseTitle
     ? new RegExp(`^${baseTitle}\\s*(?:[.!,:;–—-]+(?=\\s|$)|$)`, 'i')

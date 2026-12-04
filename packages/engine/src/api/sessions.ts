@@ -68,6 +68,7 @@ export interface SessionActivity {
     attemptNo?: number;
     followUp?: boolean;
     retryAllowed?: boolean;
+    xpAwarded?: number;
     feedback?: string;
     rubric?: RubricFeedbackItem[];
     exemplar?: string;

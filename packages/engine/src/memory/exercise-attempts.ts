@@ -6,6 +6,7 @@ import {
 } from '../placement/grant-commands.js';
 import { updateActivityAndAdvance } from '../planner/activity-advance.js';
 import { reviewActivityReason } from '../planner/review-topics.js';
+import { LESSON_EXPLANATION_XP, localDateKey } from '../progress/xp.js';
 import type { Attempt } from '../store/core-store.js';
 import type { FlowStore } from '../store/flow-store.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
@@ -144,16 +145,50 @@ type GradedAnswer = {
   rubric?: unknown;
 };
 
+type ExerciseAttemptRuntime = ReviewScheduler & {
+  now: () => Date;
+  newId: () => string;
+  session: LoadSession;
+};
+
 export async function recordExerciseAttempt(
   store: FlowStore,
-  runtime: ReviewScheduler & {
-    now: () => Date;
-    newId: () => string;
-    session: LoadSession;
-  },
+  runtime: ExerciseAttemptRuntime,
   prepared: PreparedExercise,
   grade: GradedAnswer,
   timeZone: string,
+) {
+  const { activity, exercise, index, userId } = prepared;
+  const conceptId = activity?.conceptId;
+  if (
+    activity?.kind === 'learn' &&
+    activity.status === 'in_progress' &&
+    conceptId &&
+    exercise.type === 'explain' &&
+    isExplainItBeforeQuiz(index.lessonsByConcept.get(conceptId), exercise.id)
+  ) {
+    return store.transaction(async (tx) => {
+      const run = await tx.getLessonRun(userId, { conceptId }, { forUpdate: true });
+      return recordGradedExerciseAttempt(
+        tx,
+        runtime,
+        prepared,
+        grade,
+        timeZone,
+        run?.status === 'quiz' ? run.id : undefined,
+      );
+    });
+  }
+  return recordGradedExerciseAttempt(store, runtime, prepared, grade, timeZone);
+}
+
+async function recordGradedExerciseAttempt(
+  store: FlowStore,
+  runtime: ExerciseAttemptRuntime,
+  prepared: PreparedExercise,
+  grade: GradedAnswer,
+  timeZone: string,
+  explanationRunId?: string,
 ) {
   const { userId, index, exercise, input, attemptNo, sessionId, session } = prepared;
   let { activity } = prepared;
@@ -179,6 +214,19 @@ export async function recordExerciseAttempt(
     gradedBy,
     followUp,
   });
+  const explanationAward =
+    explanationRunId &&
+    !retryAllowed &&
+    (await store.insertXpEventOnce(userId, {
+      kind: 'knowledge_point',
+      sourceKey: `explain:${explanationRunId}`,
+      conceptId: exercise.concept,
+      amount: LESSON_EXPLANATION_XP,
+      earnedAt: now,
+      localDate: localDateKey(now, timeZone),
+    }))
+      ? { xpAwarded: LESSON_EXPLANATION_XP }
+      : {};
   await store.insertAttempt(userId, {
     id: attemptId,
     sessionId: sessionId ?? null,
@@ -197,6 +245,7 @@ export async function recordExerciseAttempt(
     feedback: {
       message: grade.feedback,
       status: 'graded',
+      ...explanationAward,
       ...(grade.yourAnswer !== undefined ? { yourAnswer: grade.yourAnswer } : {}),
       ...(grade.rubric !== undefined ? { rubric: grade.rubric } : {}),
       ...(exercise.type === 'explain' && !answerWithheld
@@ -373,6 +422,7 @@ export async function recordExerciseAttempt(
       : undefined;
   return {
     attemptId,
+    ...explanationAward,
     attemptNo,
     hintsUsed,
     credit,

@@ -747,8 +747,8 @@ test('lesson runner shows pulsing Thinking while preparing a question', async ({
 test('a passed knowledge point opens the next step and shows an XP toast', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const { sessionId, run, nextTitle } = await passFirstKnowledgePoint(page);
-  expect(run.points[0].xpEarned).toBe(10);
-  await expect(page.getByText('Correct · +10 XP')).toBeVisible();
+  expect(run.points[0].xpEarned).toBe(15);
+  await expect(page.getByText('Correct · +15 XP')).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'Continue to next step', exact: true }),
   ).toBeVisible();
@@ -760,8 +760,8 @@ test('a passed knowledge point opens the next step and shows an XP toast', async
     const response = await fetch(`/api/sessions/${id}`);
     return response.json();
   }, sessionId);
-  expect(session.xp.session).toBe(10);
-  expect(session.xp.today).toBe(10);
+  expect(session.xp.session).toBe(15);
+  expect(session.xp.today).toBe(15);
   await expect(page.getByTestId('kp-checkpoint')).toHaveCount(0);
   const toastTitle = 'Step 1 done';
   const toastDescription = `+${run.points[0].xpEarned} XP · Today: ${session.xp.today} / ${session.xp.goal} XP`;
@@ -952,7 +952,7 @@ test('passes every knowledge point and restores the exact problem and result aft
         });
       }
       if (pointIndex === 0 && run.points[0].status === 'passed') {
-        await expect(page.getByText('Correct · +10 XP')).toBeVisible();
+        await expect(page.getByText('Correct · +15 XP')).toBeVisible();
         await expect(page.getByText('Question 2', { exact: true })).toBeVisible();
         await expect(page.getByText('Your answer:')).toHaveCount(0);
         await expect(page.getByText('Correct answer:')).toHaveCount(0);
@@ -1018,7 +1018,7 @@ test('passes every knowledge point and restores the exact problem and result aft
   }
 
   expect(run.status).toBe('quiz');
-  expect(run.xpEarned).toBe(40);
+  expect(run.xpEarned).toBe(60);
   await expect(page.getByTestId('lesson-steps-complete')).toBeVisible();
   await page.screenshot({ path: `${screenshotDir}/lesson-steps-complete.png`, fullPage: true });
   const firstStepButtonName = `Step 1 of ${run.points.length}, passed`;
@@ -1547,7 +1547,7 @@ test('reloading restores progress earned before tutor-assisted answers counted',
   expect(recovered.needsProgressSync).toBeUndefined();
   expect(recovered.points[0]).toMatchObject({ status: 'passed', streak: 2 });
   expect(recovered.pending.knowledgePointId).not.toBe(first.knowledgePointId);
-  expect(recovered.xpEarned).toBe(10);
+  expect(recovered.xpEarned).toBe(15);
   const pendingPointIndex = recovered.points.findIndex(
     (point: { id: string }) => point.id === recovered.pending.knowledgePointId,
   );
@@ -1562,7 +1562,7 @@ test('reloading restores progress earned before tutor-assisted answers counted',
     recovered.pending.id,
   );
   await page.reload();
-  expect((await currentRun(page)).xpEarned).toBe(10);
+  expect((await currentRun(page)).xpEarned).toBe(15);
 });
 
 test('explains when a final explain question is locked after the last try', async ({ page }) => {
@@ -1707,7 +1707,7 @@ test('a legacy v1 learn activity resumes through the KP runner and final questio
       kind: 'weekday',
       plannedMinutes: 60,
       status: 'active',
-      startedAt: new Date(),
+      startedAt: new Date('2026-01-01T12:00:00.000Z'),
     })
     .returning();
   if (!session) throw new Error('Could not create legacy session');
@@ -1816,7 +1816,7 @@ test('a legacy v1 learn activity resumes through the KP runner and final questio
   }
   await expect(page.getByText('Model answer', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'View full lesson' })).toBeVisible();
-  await expect(page.getByText('Partly correct', { exact: true })).toBeVisible();
+  await expect(page.getByText('Partly correct · +5 XP', { exact: true })).toBeVisible();
   await expect(page.getByText('Your answer:', { exact: true })).toHaveCount(0);
   await expect(page.getByLabel('Your answer')).toHaveAttribute('readonly', '');
   await page.screenshot({
@@ -1863,7 +1863,25 @@ test('a legacy v1 learn activity resumes through the KP runner and final questio
   );
   expect(continued.status).toBe('in_progress');
   expect(continued.progress.finalQuestionContinued).toBe(true);
-  expect(continued.lastAttempt.exerciseId).toBe('vectors-fixture-final');
+  expect(continued.lastAttempt).toMatchObject({
+    exerciseId: 'vectors-fixture-final',
+    xpAwarded: 5,
+  });
+
+  await page.goto('/');
+  const progressPercent = Math.round(((run.points.length + 1) / (run.points.length + 2)) * 100);
+  await expect(page.getByText(`${progressPercent}% complete · Quiz remaining`)).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: 'Lesson progress' })).toHaveAttribute(
+    'aria-valuenow',
+    String(progressPercent),
+  );
+  await page.screenshot({ path: `${explainItScreenshotDir}/home-progress-1280.png` });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByText(`${progressPercent}% complete · Quiz remaining`)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.screenshot({ path: `${explainItScreenshotDir}/home-progress-390.png` });
+  await page.getByRole('link', { name: 'Resume session' }).click();
+  await expect(page.getByTestId('lesson-quiz-intro')).toBeVisible();
 });
 
 test('three misses pause a lesson until the next local day, then eligible retry starts at step one', async ({
