@@ -11,3 +11,9 @@ Project and README anchors refer to rl-sim. The local reference verifier passed 
 | t-verify and acceptance | The evaluation score is the mean of undiscounted episode reward sums for 100 seeds starting at 1,000,000 on the same grid; training uses discount .97. The reference scored −.2070 for random, .8990 for REINFORCE and .9178 for PPO. Subtracting the random mean gives 1.1060 and 1.1248. These are paired comparisons on this environment. The separate PPO ratio probe yielded 1.2540113. |
 
 Run `python labs/rl-sim/verify.py --implementation labs/rl-sim/_solution/policy.py --output /tmp/oa-audit-rl-sim.json`.
+
+## Independent project and README coverage recheck, 2026-12-04
+
+Reviewed the objective and background, task titles and instructions (t-probabilities, t-log-probability, t-episode, t-returns, t-gradient, t-reinforce, t-ppo, t-verify), 4 acceptance statements, tests, metrics and extensions alongside the method and fixture evidence above. In a temporary lab copy, ran setup twice around a learner edit and confirmed its preservation. The root verifier ran the reference implementation and returned exactly the 10 declared passing test IDs. Measured metrics: random-return=-0.207, reinforce-return=0.899, ppo-return=0.9178, reinforce-gain=1.106, ppo-gain=1.1248, ppo-probe-ratio=1.25401. All configured thresholds were met on this run.
+
+The follow-ups vary training seeds, PPO epochs or stochastic action replacement. All change an experimental condition; success on the original deterministic transition rules does not determine the new result. The 5 reflection IDs resolve to the project reflection exercises.

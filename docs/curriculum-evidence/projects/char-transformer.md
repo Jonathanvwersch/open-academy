@@ -9,3 +9,9 @@ Evidence locators refer to the project char-transformer and the same-named lab's
 - **t-sample, README Generation and acceptance.** Dividing positive-temperature logits by temperature rescales their differences. The cumulative sum of the resulting probabilities partitions [0,1), with the last threshold fixed at one. generate appends a single sampled ID per step using the final row of the last 32 input IDs. The verifier reproduces both .5 and 2 temperatures with a separately seeded categorical oracle, rejects zero and negative temperatures, and checks the full 43-token output from two three-token prompts. All nine public checks passed on the supplied reference.
 
 Reproduce with `python labs/char-transformer/verify.py --implementation labs/char-transformer/_solution/model.py --output /tmp/oa-evidence-char-report.json` in the lab's Python environment.
+
+## Independent project and README coverage recheck, 2026-12-04
+
+Reviewed the objective and background, task titles and instructions (t-tokenize, t-embed, t-attention, t-mask, t-heads, t-block, t-train, t-sample), 7 acceptance statements, tests, metrics and extensions alongside the method and fixture evidence above. In a temporary lab copy, ran setup twice around a learner edit and confirmed its preservation. The root verifier ran the reference implementation and returned exactly the 9 declared passing test IDs. Measured metrics: final_loss=0.941996, loss_ratio=0.281509, val_loss=1.25122. All configured thresholds were met on this run.
+
+README text provenance describes a short story. The bundled text repeats at the documented offsets. Authorship is a repository attribution. The follow-ups propose changing positions or heads and using an independent paragraph; none asserts a performance gain. The 3 reflection IDs resolve to the project reflection exercises.

@@ -27,3 +27,9 @@ After the author revised the first six guides, the original independent reviewer
 | GPT-3 | GPT3-01 verifies that the revised exemplar explicitly distinguishes zero, one and several in-context demonstrations and holds evaluation weights fixed, matching the revised summary and required r2. |
 
 Verification used Node 24.21.0 and pnpm 12.16.1. The repository check passed, including curriculum validation with zero warnings. The content and papers API suites passed in a fresh disposable local PostgreSQL database: six files, 128 tests. The disposable database was removed after the run.
+
+Independent follow-up on three guide changes. In Baydin et al. Table 3, differentiating log(x₁)+x₁x₂−sin(x₂) at (2,5) gives 1/2+5=5.5 and 2−cos(5)=1.71634. A forward seed gives Jv, while one scalar-output reverse sweep yields both derivatives. Checkpointing can recompute omitted primals. The revised criterion and exemplar accurately reflect the tradeoff. [Baydin et al., §§3.1–3.2, Table 3](https://arxiv.org/pdf/1502.05767)
+
+The DQN guide's revised summary credits reducing temporal correlation. Random replay breaks fixed succession, but correlated samples can remain: a buffer drawn from just one trajectory may contain many similar frames. Replay does not guarantee independent observations. The 2015 paper describes sampling stored experiences instead of training only on their arrival sequence. [Mnih et al., Methods, Training algorithm](https://storage.googleapis.com/deepmind-media/dqn/DQNNaturePaper.pdf)
+
+The ResNet guide now distinguishes an optimization hypothesis from the results reported on particular models. Section 3.1 argues a residual formulation may be easier if an identity mapping is useful, while §4.1 compares the 18- and 34-layer plain and residual models. Those results alone do not prove the proposed mechanism or guarantee that every deeper model improves. [He et al., §§3.1, 4.1, Fig. 4](https://arxiv.org/pdf/1512.03385)

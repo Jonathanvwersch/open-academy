@@ -12,7 +12,7 @@ exercises:
       - id: a
         text: It scales $x_{t-1}$ by $\sqrt{1-\beta_t}$ and adds standard Gaussian noise scaled by $\sqrt{\beta_t}$.
         correct: true
-        feedback: Each step shrinks the previous vector and adds fresh Gaussian noise in a variance-preserving mix.
+        feedback: Each step scales the previous vector and adds fresh independent Gaussian noise. A coordinate with variance one keeps variance one.
       - id: b
         text: It trains a neural network to compress $x_{t-1}$ into a shorter latent vector.
         correct: false
@@ -170,7 +170,7 @@ exercises:
       - id: a
         text: Because step 2 multiplies the earlier noise variance by $\alpha_2 = 0.8$, then adds new variance. The result is $0.8(0.2) + 0.2 = 0.36$.
         correct: true
-        feedback: Each step scales down everything from earlier steps, including earlier noise, so the remaining signal is $\alpha_1\alpha_2 = 0.64$ and noise variance is $1 - 0.64 = 0.36$.
+        feedback: Each step scales down everything from earlier steps, including earlier noise, so the retained fraction of the original signal variance is $\alpha_1\alpha_2 = 0.64$ and noise variance is $1 - 0.64 = 0.36$.
       - id: b
         text: Because the noise draws at step 1 and step 2 cancel each other out partly.
         correct: false
@@ -329,7 +329,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: For a 2-entry training example at step $t$, the true standard Gaussian noise vector is $\epsilon = ({{= e1}}, {{= e2}})$ and the network predicts $\hat\epsilon = ({{= p1}}, {{= p2}})$. What is the simplified diffusion loss $L_{\text{simple}}$?
+    prompt: For a 2-entry training example at step $t$, the true standard Gaussian noise vector is $\epsilon = ({{= e1}}, {{= e2}})$ and the network predicts $\hat\epsilon = ({{= p1}}, {{= p2}})$. What is the squared Euclidean distance between the true noise and the prediction?
     params:
       e1: { min: -1, max: 1, step: 0.5 }
       e2: { min: -1, max: 1, step: 0.5 }
@@ -352,7 +352,7 @@ exercises:
         feedback: Square each coordinate difference and add those squares without dividing by the number of entries.
       - answer_expr: "((e1 - p1)^2 + (e2 - p2)^2) / 2"
         category: misapplied_technique
-        feedback: The squared Euclidean norm $\|\epsilon - \hat\epsilon\|^2$ sums the squared entry errors without dividing by $2$.
+        feedback: Square each coordinate difference and add those squares without dividing by the number of entries.
     solution: "Compute each entry error, square both, and add them: $({{= e1}} - ({{= p1}}))^2 + ({{= e2}} - ({{= p2}}))^2 = {{= (e1 - p1)^2 + (e2 - p2)^2}}$."
 
   - id: diff-x0-hat-template

@@ -17,13 +17,13 @@ questions:
     prompt: What problem do the authors show happens when plain networks get deeper, and why is it not overfitting?
   - id: method
     kind: method
-    prompt: What is a residual block? Explain why learning F(x) and outputting F(x) + x should be easier than learning the whole mapping directly.
+    prompt: What is a residual block? When the desired mapping is close to the identity, why do the authors expect learning F(x) in F(x) + x to help?
   - id: evidence
     kind: evidence
-    prompt: What experiments show that residual connections solve the problem? Compare the plain and residual training curves.
+    prompt: How did depth affect the plain and residual networks in the reported experiments? Compare their training curves.
   - id: limitations
     kind: limitations
-    prompt: Does the paper explain why plain deep networks fail to optimise, or only show that residual ones don't? What remains unexplained?
+    prompt: What do the training curves establish about the deeper plain network in these experiments, and what remains unexplained about its optimisation?
 summary:
   prompt: In about five sentences, explain to a classmate what problem this paper tackles, its key idea, the main evidence that it works, and one limitation.
   rubric:
@@ -43,4 +43,4 @@ summary:
       criterion: Names a real limitation, e.g. it does not fully explain why plain networks fail, or the 1202-layer CIFAR-10 model had higher test error than the 110-layer model despite lower training error
       weight: 1
       required: false
-  exemplar: "He and colleagues show that making a plain convolutional network deeper can raise its error on the training data itself, so the problem is optimisation, not overfitting. Their fix is the residual block: a few layers compute a change F(x) and a skip connection adds the input back, so the block outputs F(x) + x. If extra layers are not useful, they can learn F(x) near zero, which is easier than learning to copy the input exactly. With residual connections, a 34-layer network beats an 18-layer one, the reverse of what happens with plain networks, and a ResNet ensemble won the ILSVRC 2015 classification competition. A limitation is that the paper shows the fix works without fully explaining why plain deep networks are hard to optimise."
+  exemplar: "He and colleagues show that making a plain convolutional network deeper can raise its error on the training data itself, so the problem is optimisation, not overfitting. Their fix is the residual block: a few layers compute a change F(x) and a skip connection adds the input back, so the block outputs F(x) + x. When the desired mapping is near the identity, the authors suggest that learning a residual near zero may be easier than fitting the full mapping. With residual connections, a 34-layer network beats an 18-layer one, the reverse of what happens with plain networks, and a ResNet ensemble won the ILSVRC 2015 classification competition. A limitation is that the paper shows the fix works without fully explaining why plain deep networks are hard to optimise."

@@ -20,3 +20,9 @@ Six temporary mutated implementations independently changed one analytic derivat
 Tripling every row left the loss at 4.0227043825 and the weight derivatives at −1.22040681 and 2.63279514; the bias derivatives before and after repetition differed by less than 2×10⁻¹⁶. For the generating rule, the residual is zero-mean noise with standard deviation 0.5, so its expected squared value is 0.25. Its realized MSE on the fixed validation split was 0.2341912416, illustrating why the expectation is not a pointwise floor.
 
 For t-split the former verifier repeated the same call with the same seed. A split implementation ignoring the seed or hard-coding 20% could pass. After adding split membership comparison at seeds 91 and 92 and validation size checks at .20 and .25 on 1,200 unique examples, the reference passes and both defective implementations fail. The original checks for exact reproduction, preserved label pairing and disjointness remain active.
+
+## Independent project and README coverage recheck, 2026-12-04
+
+Reviewed the objective and background, task titles and instructions (t-predict, t-mse, t-grad, t-fit, t-split, t-plot, t-lr), 4 acceptance statements, tests, metrics and extensions alongside the method and fixture evidence above. In a temporary lab copy, ran setup twice around a learner edit and confirmed its preservation. The root verifier ran the reference implementation and returned exactly the 8 declared passing test IDs. Measured metrics: val_mse=0.232866, weight_error=0.0329027. All configured thresholds were met on this run.
+
+The plot and learning-rate trial ask the learner to inspect histories. The extensions compare stochastic optimization, shrinkage and a direct least-squares solution; they are prompts for additional experiments. The 3 reflection IDs resolve to the project reflection exercises.

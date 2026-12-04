@@ -222,7 +222,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A target model's KV cache holds the prompt and the first {{=n}} reply tokens. The previous pass chose reply token {{= n + 1 }}. A draft proposes four guesses. The target accepts the first {{=a}} and replaces the next guess with its own token. At the end of the round, how many reply tokens have keys and values in the cache? Exclude prompt tokens."
+    prompt: "A target model's KV cache holds the prompt and the first {{=n}} reply tokens. The previous pass chose reply token {{= n + 1 }}. A draft proposes four guesses. The number of consecutive guesses it accepts is {{=a}}. It replaces the next guess with its own token. At the end of the round, how many reply tokens have keys and values in the cache? Exclude prompt tokens."
     params:
       n: { min: 30, max: 60, step: 5 }
       a: { min: 1, max: 3, step: 1 }
@@ -237,7 +237,7 @@ exercises:
       - {
           answer_expr: n + 5,
           category: incorrect_reasoning,
-          feedback: "Rejected guesses aren't part of the reply, so their entries are dropped.",
+          feedback: "Keep the previous pass's chosen token and only the accepted guesses. Drop rejected guesses and add the correction to the cache when it becomes input next round.",
         }
       - {
           answer_expr: n + a,
@@ -1099,5 +1099,5 @@ exercises:
       - "the target's probability of x"
       - "probability of x under the target"
       - "the probability of token x under the target"
-    regex: '^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)\s*\$?\s*(?:p(?:\s*\(\s*x\s*\))?|\\?min\s*\(\s*(?:1\s*,\s*p(?:\s*\(\s*x\s*\))?|p(?:\s*\(\s*x\s*\))?\s*,\s*1)\s*\)|(?:the\s+)?(?:target(?:[''’]s)?\s+probability(?:\s+(?:of|for)\s+(?:token\s+)?x)?|probability\s+(?:of|for)\s+(?:token\s+)?x\s+(?:under|from)\s+(?:the\s+)?target(?:\s+model)?))\s*\$?\s*\.?\s*$'
+    regex: '^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)\s*\$?\s*(?:p(?:\s*\(\s*x\s*\))?|\\?min\s*\(\s*(?:1\s*,\s*p(?:\s*\(\s*x\s*\))?|p(?:\s*\(\s*x\s*\))?\s*,\s*1)\s*\)|(?:the\s+)?(?:target(?:[''’]s)?\s+probability(?:\s+(?:of|for)\s+(?:(?:token\s+)?x|(?:the\s+)?copied\s+token))?|probability\s+(?:of|for)\s+(?:token\s+)?x\s+(?:under|from)\s+(?:the\s+)?target(?:\s+model)?))\s*\$?\s*\.?\s*$'
     solution: "The draft's probability for the copied token is one. The acceptance rule then gives the target's probability $p(x)$."

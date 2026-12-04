@@ -32,7 +32,7 @@ summary:
       weight: 2
       required: true
     - id: r2
-      criterion: "Explains experience replay: store transitions and train on random mini-batches, breaking correlations between consecutive samples and reusing data; epsilon-greedy exploration"
+      criterion: "Explains experience replay: store transitions and train on random mini-batches, reducing the temporal correlation of training samples and reusing data; epsilon-greedy exploration"
       weight: 2
       required: true
     - id: r3
@@ -43,4 +43,4 @@ summary:
       criterion: Names a real limitation, e.g. no target network, only seven games, or poor results on games needing long-term planning
       weight: 1
       required: false
-  exemplar: "Mnih and colleagues trained a separate convolutional network for each Atari game, using the same design to learn directly from screen pixels with Q-learning, which had been considered unstable with neural networks. The network estimates the value of each joystick action from the last few frames, and actions are chosen epsilon-greedily: usually the best one, sometimes a random one. Experience replay stores past transitions and trains on random mini-batches of them, which breaks the correlation between consecutive frames and allows past experience to be sampled more than once. DQN had higher average scores than Sarsa on all seven games and higher average scores than the human comparison on three. Its best-episode scores exceeded HNeat Best on six games. A limitation is that each update can also change the network's estimate used to form a later training target."
+  exemplar: "Mnih and colleagues trained a separate convolutional network for each Atari game, using the same design to learn directly from screen pixels with Q-learning, which had been considered unstable with neural networks. The network estimates the value of each joystick action from the last few frames, and actions are chosen epsilon-greedily: usually the best one, sometimes a random one. Experience replay stores past transitions and trains on random mini-batches of them, which reduces the temporal correlation of training samples and allows past experience to be sampled more than once. DQN had higher average scores than Sarsa on all seven games and higher average scores than the human comparison on three. Its best-episode scores exceeded HNeat Best on six games. A limitation is that each update can also change the network's estimate used to form a later training target."

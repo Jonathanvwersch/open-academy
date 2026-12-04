@@ -1,0 +1,36 @@
+- `gib-model-memory-basics` — a — Multiply the number of parameters by the bytes per number.
+- `gibp-memory-self-explain` — a — INT8 stores each of the 8 billion parameters in 1 byte instead of 2.
+- `gibp-int4-bytes` — 0.5
+- `gibp-fp16-template` — 20
+- `gibp-int4-template` — 13
+- `gibp-fit-precision` — c — INT8
+- `gibp-bits-mistake` — a — They multiplied by 16 bits instead of 2 bytes, so the right answer is 14 GB.
+- `gibp-leftover-template` — 20
+- `gibp-robot-memory` — 2.5
+- `gib-memory-hierarchy-basics` — a — The number of bytes per second that can move between its main memory and its chip.
+- `gibp-hierarchy-self-explain` — a — The 16 GB of weights is over a hundred times the chip's 0.12 GB of SRAM.
+- `gibp-where-weights` — a — In HBM, the GPU's 80 GB main memory beside the chip.
+- `gibp-read-time-template` — 1
+- `gibp-units-mistake` — a — A GB is a thousandth of a TB, so the time is 4.8 milliseconds.
+- `gibp-capacity-vs-bandwidth` — a — GPU B, in 4 ms.
+- `gibp-reuse-interpret` — a — Fewer bytes cross the slow link from HBM, and the repeated reads come from fast SRAM.
+- `gibp-laptop-read` — 40
+- `gib-decode-bound-basics` — a — Each token does little arithmetic for the amount of weight data it reads.
+- `gibp-floor-self-explain` — a — Even with perfect overlap, the step cannot finish before reading the weights.
+- `gibp-faster-maths` — a — It stays about the same, because reading the weights still takes as long.
+- `gibp-ceiling-template` — 1500
+- `gibp-int8-ceiling` — 419
+- `gibp-batch-template` — 4606
+- `gibp-flops-mistake` — a — They left out reading the 16 GB of weights, which takes about 4.78 ms, so the top speed is about 209.
+- `gibp-int8-crossover` — 220
+- `gibp-robot-decode` — 100
+- `gib-explain-gpu` — Multiply parameter count by packed bytes per weight, compare with available device memory and allow room for cache and temporary results. A dense decode step reads the full weights for one token; dividing bandwidth by the bytes read per step caps the token rate even when compute is fast.
+- `gibp-recall-model-memory-say` — Multiply parameter count by precision in bytes. Lower precision uses fewer bytes per weight. Earlier token keys/values, intermediate activations and other workspace still need room.
+- `gibp-recall-model-memory-contrast` — c — The data stored about earlier tokens
+- `gibp-recall-model-memory-formula` — N*k/8
+- `gibp-recall-memory-hierarchy-say` — HBM holds the full model and supplies blocks of weights. Smaller fast on-chip SRAM can reuse each block many times without another read from HBM.
+- `gibp-recall-memory-hierarchy-contrast` — b — The L2 cache
+- `gibp-recall-memory-hierarchy-formula` — D/W
+- `gibp-recall-decode-bound-say` — A batch produces B tokens per shared weight read, so bandwidth-limited aggregate throughput scales with B. Once arithmetic is limiting, the fixed FLOP rate divided by work per token caps throughput.
+- `gibp-recall-decode-bound-contrast` — b — More HBM bandwidth at the same capacity
+- `gibp-recall-decode-bound-formula` — W/D

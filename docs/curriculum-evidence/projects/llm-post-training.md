@@ -13,3 +13,13 @@ Author check of content/projects/llm-post-training.yaml and the corresponding la
 Run `python labs/llm-post-training/verify.py --implementation labs/llm-post-training/_solution/post_training.py --output /tmp/oa-audit-llm-post-training.json`.
 
 Full reference report verified 10/10 pass flags and five metrics; the `PASS` rows correspond to the ten stable test IDs declared in the project.
+
+### Independent recheck of t-base and README, 2026-12-04
+
+Running the supplied prefix encoder on “red echo blue” and “echo red blue” produced identical final feature rows. “blue echo red” retained exactly the same three count coordinates but moved the one-hot last-token coordinate from 23 to 22. Each trace had three rows of 30 features. The pretrained arrays contained 1,104 parameters and greedy generation for the documented red request returned “red <eos>”. Reading tiny_lm.py confirmed that inputs are cumulative prefix counts plus the current final token, transformed by a learned tanh layer before the next-token head. For a repeated red in the prompt and one RED in the reply, the corresponding reward interaction feature was 2. All 240 entries are response counts or count products; labels come separately from the pair generator's uppercase/matching-word rule, which produced 32 pairs. This supports both revised descriptions and limits their scope to generated preferences.
+
+## Independent project and README coverage recheck, 2026-12-04
+
+Reviewed the objective and background, task titles and instructions (t-base, t-mask, t-adapter, t-loss, t-sft, t-preferences, t-evaluate, t-verify), 5 acceptance statements, tests, metrics and extensions alongside the method and fixture evidence above. In a temporary lab copy, ran setup twice around a learner edit and confirmed its preservation. The root verifier ran the reference implementation and returned exactly the 10 declared passing test IDs. Measured metrics: base_exact_match=0, adapted_exact_match=1, exact_match_gain=1, sft_response_loss=0.00477051, reward_pair_accuracy=1. All configured thresholds were met on this run.
+
+The adapter-rank, DPO comparison and arithmetic-checker follow-ups are extensions beyond the trained SFT adapter and separate preference scorer. Evaluation prompts are excluded by the disjoint prompt lists. The rank of BA cannot exceed the adapter rank. The 4 reflection IDs resolve to the project reflection exercises.

@@ -19,3 +19,9 @@ The project reflection questions remain tracked with their owning topic banks. T
 Independently evaluated three three-class rows: (3000,3000,−3000) with class 3, (−700,800,−700) with class 2, and (2,2,2) with class 1. Their losses are approximately 6000+ln(2), zero and ln(3). The combined mean 2000.5972531564094 matched the reference implementation; its full public suite passed all nine checks.
 
 Two distinct temporary mutants retained correct probabilities and gradients but took −ln of the computed true-class probability, one directly and one after a floor of 10⁻¹⁵. On the independent rows they returned infinity and 11.879129561192931. The revised public stable-softmax/log-sum-exp check rejected both. This distinguishes finite cross-entropy computed from logits from both unguarded and clipped probability-based losses.
+
+## Independent project and README coverage recheck, 2026-12-04
+
+Reviewed the objective and background, task titles and instructions (t-sigmoid, t-softmax, t-binary, t-multiclass, t-train, t-confusion, t-metrics), 5 acceptance statements, tests, metrics and extensions alongside the method and fixture evidence above. In a temporary lab copy, ran setup twice around a learner edit and confirmed its preservation. The root verifier ran the reference implementation and returned exactly the 9 declared passing test IDs. Measured metrics: binary_accuracy=0.9, multiclass_accuracy=0.883333. All configured thresholds were met on this run.
+
+README Evaluate and submit asks for confusion matrices and class-specific metrics; these are report outputs in addition to the scalar graded accuracies. The follow-ups vary thresholds or generated class spread; resulting rates depend on predictions. The 3 reflection IDs resolve to the project reflection exercises.

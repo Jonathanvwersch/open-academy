@@ -1,0 +1,39 @@
+- `rs-admit-basics` — b — The scheduler first includes the request in a model step.
+- `rs-admit-self` — c — C's last prompt token needs space beyond that block.
+- `rs-admit-free` — 5
+- `rs-admit-rounding` — a — The prompt grows by one token.
+- `rs-admit-fit` — True
+- `rs-admit-reuse` — b — It can join before the following model step.
+- `rs-admit-boundary` — c — The running replies may compete for more blocks after the prompt fits.
+- `rs-pause-basics` — a — Pause a running reply and release its cache blocks.
+- `rs-pause-self` — c — B arrived later than the reply that continues.
+- `rs-pause-free` — 6
+- `rs-pause-order` — b — Pause C first because it arrived last.
+- `rs-pause-resume` — a — After the next release, when the whole saved cache fits.
+- `rs-pause-rebuild` — c — Process the prompt followed by the output so far.
+- `rs-pause-stream` — b — The time from token four to token five.
+- `rs-target-basics` — a — Requests that meet each of the two limits.
+- `rs-target-self` — b — J's reply streams with too large an average gap.
+- `rs-target-rate` — 54
+- `rs-target-trace` — 1
+- `rs-target-overlap` — b — It falls short because four distinct replies miss a limit.
+- `rs-target-chunk` — c — Process the prompt in smaller parts across model steps.
+- `rs-target-select` — a — Only B; three of its replies pass both limits.
+- `rs-final` — Determine how many whole blocks fit the prompt using ceiling division and compare with available blocks. Preemption releases active blocks, then the server restores saved blocks or recomputes from saved tokens before resuming. For each request check both TTFT and its average gap against their limits; divide the count passing both by all measured requests.
+- `rs-admit-say` — It first joins a running batch for model work. The whole prompt cache must fit within currently free blocks, rounded up to whole blocks.
+- `rs-admit-contrast` — c — Admit a request to the next batch.
+- `rs-admit-formula` — t-o
+- `rs-pause-say` — Preemption temporarily stops a running reply so its active KV blocks can be used by other requests. The reply can later restore or rebuild its cache to continue.
+- `rs-pause-contrast` — b — Recomputing the cache from the saved tokens.
+- `rs-pause-swap` — c — Swap the cache blocks back from main memory.
+- `rs-target-say` — A request passes only if it meets both its initial wait and its average inter-token gap limits. Attainment is joint passes divided by all measured requests.
+- `rs-target-contrast` — a — The fraction of requests that pass both limits.
+- `rs-target-formula` — m/n
+- `rs-review-queue` — b — The first-token wait rises and the average gap stays steady.
+- `rs-review-all-blocks` — a — None of the paused reply's blocks are needed while it's out of the running batch.
+- `rs-review-prompt` — 2
+- `rs-review-swap` — 2
+- `rs-review-longer` — a — Longer prompt work can change when a new reply starts and how long ongoing streams wait.
+- `rs-review-boundaries` — c — Measure the percentage of requests that pass both limits individually.
+- `rs-review-pause-trace` — b — Pause C, then B, allocate A's blocks and leave four free.
+- `rs-review-latency-counters` — c — Increase the total by one. Leave the pass count unchanged.

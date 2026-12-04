@@ -1,0 +1,45 @@
+# request-scheduling grader review
+
+[Recorded blind answers](request-scheduling-blind.md). All deterministic submissions below use the course grader. Explanation scores use its criterion-based self-check.
+
+- `rs-admit-basics` — Submitted a, b, c. Only b earned credit. Field review: Admission means entering a model step, after waiting. Enqueueing and final block release are different lifecycle events.
+- `rs-admit-self` — Submitted a, b, c. Only c earned credit. Field review: The worked prompt spans more than one block. Prompt fit uses ceiling of prompt length over block size; there is no need to reserve maximum reply length.
+- `rs-admit-free` — Blind 5. Checked 6 legal parameter combinations with adjacent submissions ±0.01 and 12 authored wrong-answer feedback submissions. Field review: Seven free blocks before admission; ceil(7/4)=2 are allocated, leaving five.
+- `rs-admit-rounding` — Submitted a, b, c. Only a earned credit. Field review: A 17-token prompt needs three blocks. Growth within an existing partially occupied block costs no free block; maximum reply length does not change prompt-fit policy.
+- `rs-admit-fit` — Accepted True and True. Rejected False. Field review: 15//8=1 and remainder 7 adds one, giving two blocks ≤2.
+- `rs-admit-reuse` — Submitted a, b, c. Only b earned credit. Field review: A ten-token prompt needs two eight-slot blocks. The current step starts with only one; its completion frees enough for the following step.
+- `rs-admit-boundary` — Submitted a, b, c. Only c earned credit. Field review: Admission checks initial prompt fit only. Subsequent generation by several requests can exhaust remaining blocks; allocations are not implicitly shared.
+- `rs-pause-basics` — Submitted a, b, c. Only a earned credit. Field review: Preemption pauses a running request and releases its active blocks. Keeping a new prompt waiting or retiring a completed one is not preemption.
+- `rs-pause-self` — Submitted a, b, c. Only c earned credit. Field review: Worked scheduler prioritizes earlier arrivals, so the later B is paused. Neither initial-prompt admission nor largest block count defines that ordering.
+- `rs-pause-free` — Blind 6. Checked 18 legal parameter combinations with adjacent submissions ±0.01 and 36 authored wrong-answer feedback submissions. Field review: Newest holds nine; releasing nine then allocating three gives six free. Pausing the earlier 16-block request breaks policy order.
+- `rs-pause-order` — Submitted a, b, c. Only b earned credit. Field review: C arrived last, so it is the first victim despite B's larger cache. Asking for a new block does not lower A's arrival priority.
+- `rs-pause-resume` — Submitted a, b, c. Only a earned credit. Field review: ceil(21/8)=3 blocks, currently only two free. With the next two released there are four and priority permits immediate resumption.
+- `rs-pause-rebuild` — Submitted a, b, c. Only c earned credit. Field review: After discarding cached state, recomputation needs the original prompt followed by the generated prefix. Using either one alone gives a different context.
+- `rs-pause-stream` — Submitted a, b, c. Only b earned credit. Field review: Only the fifth token is delayed. Earlier timestamp differences and TTFT do not change; the fourth-to-fifth gap grows.
+- `rs-target-basics` — Submitted a, b, c. Only a earned credit. Field review: Passing is the intersection of two per-request conditions; passing either alone or comparing sums can hide a failed limit.
+- `rs-target-self` — Submitted a, b, c. Only b earned credit. Field review: In the worked whole-prompt table J starts at 100 ms (passes) but its 50 ms gap exceeds the 40 ms cap. Equality at a limit is allowed.
+- `rs-target-rate` — Blind 54. Checked 24 legal parameter combinations with adjacent submissions ±1 and 48 authored wrong-answer feedback submissions. Unrounded calculation received credit on 2/24 cases. Field review: 5+2=7 joint successes among 13 total (including two equality cases). 7/13×100≈53.846%, rounded 54.
+- `rs-target-trace` — Blind 1. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: A starts on time but has mean 50 ms; B starts 160 ms late despite small gaps; C starts 120 and averages exactly 40, so C alone passes.
+- `rs-target-overlap` — Submitted a, b, c. Only b earned credit. Field review: There are four distinct failures, leaving six joint passes, short of seven. Eight passing each separate limit does not imply eight joint passes.
+- `rs-target-chunk` — Submitted a, b, c. Only c earned credit. Field review: Chunking starts the new prompt while spreading its work. Processing it whole causes the 80-ms gap; postponing all prefill fails to start it now.
+- `rs-target-select` — Submitted a, b, c. Only a earned credit. Field review: A passes only second and third tuples. B passes first three, including both arrivals at 150, and misses the last. Only B reaches three.
+- `rs-final` — Required prompt-fit, pause-recover, joint-pass. Optional none. Submitted all required rows, each single omission, and no rows. Field review: Stages distinguish admission, temporary eviction/restoration and user-level joint attainment. Separate averages cannot replace the last calculation.
+- `rs-admit-say` — Required batch, fit. Optional none. Submitted all required rows, each single omission, and no rows. Field review: A queued request can exist before any model work. Later token growth is not guaranteed space by this check.
+- `rs-admit-contrast` — Submitted a, b, c. Only c earned credit. Field review: Admission is the first transition from waiting to active. Preemption and recomputation operate on requests that have already started.
+- `rs-admit-formula` — Accepted t-o and (t-o)+0. Rejected t+o. Field review: Occupied blocks are a subset of t; subtracting o leaves free blocks, with zero when all are occupied.
+- `rs-pause-say` — Required stop, free. Optional none. Submitted all required rows, each single omission, and no rows. Field review: A paused request is unfinished, unlike a completed request's ordinary block release.
+- `rs-pause-contrast` — Submitted a, b, c. Only b earned credit. Field review: Discarded data cannot be swapped back. Saved token history is sufficient to recompute the K/V state under the same model.
+- `rs-pause-swap` — Submitted a, b, c. Only c earned credit. Field review: If the original cache survived in host memory, swap it back. Recompute rebuilds it from tokens and merely freeing other blocks does not restore contents.
+- `rs-target-say` — Required both, fraction. Optional none. Submitted all required rows, each single omission, and no rows. Field review: Measures joint user outcomes, not the average of marginal proportions.
+- `rs-target-contrast` — Submitted a, b, c. Only a earned credit. Field review: Per-request conjunction is necessary. Either grand mean may hide disjoint sets of failing requests.
+- `rs-target-formula` — Accepted m/n and (m/n)+0. Rejected n/m. Field review: m counts joint successes among the n measured requests, yielding a share between zero and one.
+- `rs-review-queue` — Submitted a, b, c. Only b earned credit. Field review: Queue time is part of TTFT. Later timestamps shift by the same delay so inter-token differences remain unchanged.
+- `rs-review-all-blocks` — Submitted a, b, c. Only a earned credit. Field review: Paused reply is inactive and no other request shares its blocks. They can be reused until restoration is needed; other requests do not already hold its state.
+- `rs-review-prompt` — Blind 2. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Eight blocks remain before admission. ceil(22/4)=6 leaves two.
+- `rs-review-swap` — Blind 2. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: ceil(29/8)=4 total required and two are available; two more are needed.
+- `rs-review-longer` — Submitted a, b, c. Only a earned credit. Field review: Longer prefill can both delay a new first token and delay other active requests within the shared step. Fixed reply length does not fix timing.
+- `rs-review-boundaries` — Submitted a, b, c. Only c earned credit. Field review: Only counting individual requests meeting both thresholds gives the observed joint fraction to compare with .9. Marginal averages do not determine overlap.
+- `rs-review-pause-trace` — Submitted a, b, c. Only b earned credit. Field review: Pause newest C to free two, still less than three. Then pause B to free five more, allocate three and leave four.
+- `rs-review-latency-counters` — Submitted a, b, c. Only c earned credit. Field review: TTFT 235−100=135 ms passes, but the 65 ms inter-token gap fails. Count the completion in total only.
+
+Independent correction test. At b=d both marginal tests can count the same number of requests. For rs-target-rate, 800 wrong-answer submissions across 200 seeds included 236 whose answer matched both authored wrong routes. Production grading displayed feedback that requires *both* the TTFT and gap cutoff.

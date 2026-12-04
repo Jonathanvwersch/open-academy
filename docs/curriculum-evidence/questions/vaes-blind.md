@@ -1,0 +1,48 @@
+# VAE assessment blind responses
+
+Seed 1 learner packets, keys withheld.
+
+- `vaes-distributions` — b | Encoder models codes conditional on image.
+- `vaes-icon-likelihood` — 0.375 | 0.25×0.75+0.75×0.25.
+- `vaes-worked-routes` — c | Marginal prediction weights each conditional probability by its prior mixing probability.
+- `vaes-icon-template` — 0.45 | (0.3+0.6)/2.
+- `vaes-generate-icons` — a | Fresh generation draws from the prior and then the decoder.
+- `vaes-rebuild-glyph` — 2 | Reconstruction uses the encoded input; errors 0,−1,1 give total 2.
+- `vaes-new-audio` — c | Encoder approximates the posterior given that clip.
+- `vaes-bound-meaning` — c | Higher expected log-likelihood and lower encoder-to-prior KL both raise the bound.
+- `vaes-elbo-template` — -5 | −4−1.
+- `vaes-worked-setting` — a | A scores −5 and B −4. Saving 2 KL units pays for losing 1 in reconstruction score.
+- `vaes-bound-gap` — 3 | log likelihood minus bound = −5−(−8).
+- `vaes-bound-kl-order` — b | KL(q||p) averages with q, the approximate posterior.
+- `vaes-rank-scores` — a | Log-likelihood equals bound plus posterior divergence; −2 > −4.
+- `vaes-noise-source` — b | The base-noise distribution is fixed, whereas fresh noise realizations can vary.
+- `vaes-sample-template` — -4 | 2+3×(−2).
+- `vaes-worked-scale` — c | Scaling unit noise gives the encoder's specified spread.
+- `vaes-sample-code` — -4.5 | Mean cancels; (5−2)×(−1.5).
+- `vaes-sample-complete` — mean + std * noise | Reparameterized normal draw.
+- `vaes-sample-paired` — 2 | Second code −3 minus first code −5.
+- `vaes-kl-match` — c | The two Gaussian laws coincide at mean zero and std one.
+- `vaes-kl-template` — 12.5 | 5²/2 as variance correction vanishes at 1.
+- `vaes-worked-loss` — a | In the worked example the mean is −2 but the variance equals the prior's one.
+- `vaes-kl-code` — 0.81 | (4−1−1.386)/2=0.807.
+- `vaes-loss-code` — kl-log_score | Negative lower bound.
+- `vaes-kl-unused` — b | Same conditional distribution for every image implies this coordinate alone and image identity are independent.
+- `vaes-review-order` — a | Negative ELBO is penalty minus log score.
+- `vaes-review-average` — c | Reconstruct the fixed input for draws from q(z|x).
+- `vaes-review-shift` — 2 | (4−(−2))/3.
+- `vaes-review-variance` — 3.31 | 2+(1+4−1−1.386)/2 =3.307.
+- `vaes-review-bug` — 2:b | Standard deviation is the square root of variance.
+- `vaes-review-kl-log` — var - 1 - log_var | Match the analytic Gaussian divergence.
+- `vaes-final` — For reconstruction the encoder supplies a code distribution conditional on the observed example; draw from it and decode. To generate afresh draw from the prior and then the decoder. Maximize the decoder's expected log score of the observed example, minus a penalty for divergence between encoder and prior. | Two distinct sources of latent draws.
+- `vaes-recall-model-say` — An encoder takes a data example and specifies an approximate posterior over its latent code. A decoder takes a code and specifies a conditional distribution over observed data. | Conditioning directions.
+- `vaes-recall-model-contrast` — a | Marginalize conditional image probability over the prior.
+- `vaes-recall-model-formula` — a*b+(1-a)*c | Weighted two-component mixture.
+- `vaes-recall-bound-say` — For one input average its decoder log likelihood over encoder draws, and subtract the encoder-to-prior KL divergence. | ELBO decomposition.
+- `vaes-recall-bound-contrast` — c | Gap to the true log likelihood is KL(q(z|x)||p(z|x)).
+- `vaes-recall-bound-formula` — r-k | Lower bound.
+- `vaes-recall-sampling-say` — Draw independent standard normal noise and multiply by the encoder's standard deviation, then add its mean. | Gives the requested Gaussian.
+- `vaes-recall-sampling-contrast` — b | With shared noise and scale, subtracting draws cancels everything except the mean difference.
+- `vaes-recall-sampling-formula` — m+s*n | Location plus scale times noise.
+- `vaes-recall-kl-say` — A nonzero mean contributes its square divided by two. A variance different from one contributes (v−1−ln v)/2, positive for v>0 except v=1. | Location and spread.
+- `vaes-recall-kl-contrast` — c | The product densities give a sum of log ratios whose expectation sums.
+- `vaes-recall-kl-formula` — (m^2+v-1-log(v))/2 | Gaussian KL, v>0.

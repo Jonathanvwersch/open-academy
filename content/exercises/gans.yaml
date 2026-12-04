@@ -6,7 +6,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 2
-    prompt: "In a generative adversarial network (GAN), what are the jobs of the generator $G$ and the discriminator $D$?"
+    prompt: "In the original generative adversarial network (GAN), what are the jobs of the generator $G$ and the discriminator $D$?"
     options:
       - id: a
         text: "$G$ maps a random noise vector to a synthetic sample, and $D$ outputs the probability that a sample is real."
@@ -21,7 +21,7 @@ exercises:
         text: "$G$ reads real training samples and adds random noise to them, and $D$ removes the noise to recover the original input."
         correct: false
         category: misunderstood_definition
-        feedback: "$G$ never takes real training samples as input; it maps a random noise draw to a synthetic sample."
+        feedback: "In the original GAN, $G$ maps a random noise draw to a synthetic sample."
       - id: d
         text: "$G$ outputs the exact probability density of a real sample, and $D$ generates synthetic samples from that density."
         correct: false
@@ -804,7 +804,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what is the optimal discriminator $D^*_G(x)$ for a fixed generator $G$, and what value does it take when $p_g = p_{\\text{data}}$?"
+    prompt: "In one or two sentences, what is the optimal discriminator $D^*_G(x)$ for a fixed generator $G$ at a point where at least one density is positive, and what value does it take when $p_g = p_{\\text{data}}$?"
     rubric:
       - id: opt-d-ratio
         criterion: "State that $D^*_G(x)=p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$."

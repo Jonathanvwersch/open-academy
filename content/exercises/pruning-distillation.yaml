@@ -269,7 +269,7 @@ exercises:
     prompt: A chat model's 16-bit weights take 16 GB, and its GPU reads memory at 2,000 GB per second. With one request at a time, assume producing each new output token is limited by reading all the weights once. Structured pruning removes 25% of the weights and leaves smaller dense matrices. What is the new estimated inter-token latency (ITL) in milliseconds?
     answer: 6
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer: 8
         category: misunderstood_definition
@@ -574,7 +574,7 @@ exercises:
     prompt: A teacher language model with 8 billion 16-bit weights is distilled into a student with 2 billion 16-bit weights, and only the student is served. With one request at a time, producing each new output token is limited by reading all the served model's weights once, at 2,000 GB per second, where 1 GB is $10^9$ bytes. What is the estimated inter-token latency (ITL) in milliseconds?
     answer: 2
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer: 8
         category: misunderstood_definition
@@ -658,7 +658,7 @@ exercises:
     prompt: A layer of a speech-recognition model has the 8 weights $(0.3,-0.05,0.02,-0.4,0.09,0.6,-0.08,0.01)$. The team uses magnitude pruning with threshold $0.1$. What is the layer's sparsity as a percentage? Omit the percent sign.
     answer: 62.5
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer: 37.5
         category: misunderstood_definition

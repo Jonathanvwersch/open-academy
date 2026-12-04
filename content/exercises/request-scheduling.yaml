@@ -390,7 +390,7 @@ exercises:
         feedback: "Count a request only if it starts within 200 ms and its average gap is at most 40 ms. Meeting one of those limits is insufficient."
       - answer_expr: "round(100 * (a + c + d) / (a + b + c + d))"
         category: math_error
-        feedback: "The fourth group streams fast enough but starts after 200 ms."
+        feedback: "Count a request only if it starts within 200 ms and its average gap is at most 40 ms. Meeting one of those limits is insufficient."
     solution: "The first and third groups meet both limits. Divide their combined count by the total log count, multiply by 100 and round to {{= round(100 * (a + c) / (a + b + c + d)) }}%."
   - id: rs-target-trace
     dimension: implementation

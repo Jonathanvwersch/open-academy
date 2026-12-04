@@ -1,0 +1,47 @@
+- `sd-mechanism-basics` — a — A draft proposes several tokens for one target check.
+- `sdp-mechanism-self-explain` — a — It was predicted after It instead of the corrected The.
+- `sdp-first-mismatch` — 2
+- `sdp-all-accepted` — 6
+- `sdp-weight-read` — a — Several positions share a weight read while computation remains small.
+- `sdp-round-time` — 1.87
+- `sdp-intensity-limit` — 299
+- `sdp-tokenizer` — a — The target needs to score exactly the tokens the draft proposes.
+- `sdp-check-positions` — 3
+- `sdp-cache-after-round` — 52
+- `sd-speed-basics` — a — The chance the next guess passes given that all previous guesses passed.
+- `sdp-speed-self-explain` — a — The 3.3616 tokens would take 3.3616 target-pass times ordinarily and take 1.4 with drafting.
+- `sdp-expectation` — 1.88
+- `sdp-speed-template` — 1.36
+- `sdp-zero-acceptance` — 0.5
+- `sdp-longer-draft` — a — Late guesses rarely survive but still cost draft passes.
+- `sdp-large-batch` — a — It weakens because checking can become computation-bound.
+- `sdp-speech-budget` — 4.11
+- `sd-sampling-basics` — a — It preserves the target's probabilities for possible outputs.
+- `sdp-sampling-self-explain` — a — Only A still has target probability remaining after accounting for the accepted drafts.
+- `sdp-accept-ratio` — 0.50
+- `sdp-cap-probability` — 1
+- `sdp-overlap` — 0.3
+- `sdp-residual` — 1
+- `sdp-wrong-resample` — a — Some tokens get extra probability after acceptance already filled their share.
+- `sdp-worse-draft` — a — Acceptance falls and speed can fall while output probabilities stay the same.
+- `sd-sources-basics` — a — It copies tokens following an earlier matching phrase.
+- `sdp-sources-self-explain` — a — The first guess matches and the second needs a target correction.
+- `sdp-medusa` — a — Extra heads predict further tokens from the target's final vector.
+- `sdp-eagle` — a — It predicts the next internal vector that feeds into the target's output head.
+- `sdp-lookup-count` — 3
+- `sdp-exact-lookup` — a — The verifier uses its proposal probability in the exact correction rules.
+- `sdp-quote-task` — a — The model quotes long passages already present in the prompt.
+- `sdp-no-match` — a — The assistant skips lookup and lets the target continue normally.
+- `sd-explain-final` — A cheap draft predicts k tokens, and a target can verify several positions per shared weight read. Expected output per check is 1+alpha+...+alpha^k and time is 1+k*c in target steps. Their quotient gives ideal speedup. Accept a proposed token with min(1,p/q); on rejection sample from the normalized positive part of p−q. This fills precisely the target probability left after accepted guesses.
+- `sdp-recall-draft-check-say` — Keep the initial consecutive matches, then replace the first mismatch with the target's choice and stop. When all drafts match and generation continues, use the next target prediction as a bonus token.
+- `sdp-recall-draft-check-contrast` — a — The first guess and the target's second token.
+- `sdp-recall-draft-check-formula` — k+1
+- `sdp-recall-speed-say` — An extra guess contributes an output only if every guess up to that position passes, with probability alpha raised to that number of guesses. Additional draft time keeps accumulating, so declining marginal benefit can lower expected speedup.
+- `sdp-recall-speed-contrast` — c — One token, in more time than an ordinary step
+- `sdp-recall-speed-formula` — (1-alpha^(k+1))/(1-alpha)
+- `sdp-recall-exact-sampling-say` — Accept with min(1,p(x)/q(x)). After rejection draw from the normalized positive part of target minus draft probabilities at this prefix.
+- `sdp-recall-exact-sampling-contrast` — c — Keep only a fraction of the proposals of $x$.
+- `sdp-recall-exact-sampling-formula` — min(1,p/q)
+- `sdp-recall-guess-sources-say` — Each extra head reads the target model's final hidden vector and predicts a candidate token at a particular later offset.
+- `sdp-recall-guess-sources-contrast` — b — N-gram lookup
+- `sdp-recall-guess-sources-formula` — p(x)
