@@ -41,8 +41,8 @@ parts:
       difficulty: 2
       est_minutes: 2
       prompt:
-        For a recording the two components have prior-weighted likelihoods 0.06 and 0.02. What responsibility
-        does the first receive?
+        A two-component Gaussian mixture assigns a recording prior-weighted likelihoods of 0.06 and 0.02.
+        What responsibility does the first component receive?
       solution: Normalize the weights to get $0.06/(0.06+0.02)=0.75$.
       answer: 0.75
       tolerance:

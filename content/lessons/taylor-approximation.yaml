@@ -175,7 +175,7 @@ knowledge_points:
     title: "Approximate a surface with a plane"
     key_prereqs: [gradients, dot-product, partial-derivatives]
     tldr: |
-      - For a function with several inputs, zooming in on a point makes its surface look like a flat plane.
+      - At a point where a two-input function is differentiable, its surface is locally approximated by its tangent plane.
       - Multiply each input's partial derivative by how far that input moved, add them up via the dot product, and add the starting height.
       - That gives the tangent plane matching the surface's height and slopes in every direction.
     explain: |

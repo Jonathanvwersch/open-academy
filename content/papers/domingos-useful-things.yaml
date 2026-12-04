@@ -40,7 +40,7 @@ summary:
       weight: 1
       required: false
     - id: r4
-      criterion: Names a real limitation, e.g. it is an expert's opinion rather than a set of experiments, or some advice predates deep learning
+      criterion: Names a real limitation, e.g. it is an expert's opinion rather than a set of experiments, or the relative value of hand-engineered features needs testing on models that learn their own representations
       weight: 1
       required: false
   exemplar: Domingos argues that people new to machine learning miss practical lessons that experts pick up over years. His central lesson is that what matters is how well a model does on data it has never seen, so you must hold out test data and never tune on it. He also says every learner combines a representation (the family of rules it can express), an evaluation (how it scores a rule) and an optimisation (how it searches for the best rule). He supports each lesson with short examples, such as overfitting a model that memorises its training set. A limitation is that it is one expert's advice rather than experiments, and some points, like the value of hand-made features, matter less for modern deep networks.
