@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { localDateKey } from '@open-academy/engine';
-import { and, eq, isNull, lt, sql } from 'drizzle-orm';
+import { and, eq, gte, isNull, lt, not, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
+import { hasStudyAccess } from '../../db/guest-retention.js';
 import { users } from '../../db/schema.js';
 
 export function createDemoLearnerResolver(db: Database, ttlHours: number) {
@@ -20,10 +21,11 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
           and(
             isNull(users.googleSubject),
             eq(users.id, parsedCookie.data),
+            or(gte(users.createdAt, cutoff), hasStudyAccess(input.now)),
             sql`${users.prefs}->>'demo' = 'true'`,
           ),
         );
-      if (user && user.createdAt >= cutoff) return { user, created: false };
+      if (user) return { user, created: false };
     }
     for (const [ip, attempts] of creations) {
       const recent = attempts.filter((time) => time > timestamp - 3_600_000);
@@ -42,6 +44,7 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
           and(
             isNull(users.googleSubject),
             lt(users.createdAt, cutoff),
+            not(hasStudyAccess(input.now)),
             sql`${users.prefs}->>'demo' = 'true'`,
           ),
         );

@@ -22,6 +22,7 @@
   "dependencies": {
     "@academy/shared": "workspace:*",
     "@hono/node-server": "2.1.8",
+    "@modelcontextprotocol/server": "2.4.0",
     "@open-academy/engine": "workspace:*",
     "dotenv": "18.0.10",
     "drizzle-orm": "0.45.4",
@@ -36,6 +37,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
     "@types/node": "26.6.6",
     "drizzle-kit": "0.31.11",
     "esbuild": "0.28.2",

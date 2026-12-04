@@ -1,5 +1,6 @@
 export const PUBLIC_PATHS = {
   home: '/',
+  build: '/build',
   ai: '/ai',
   aiCourses: '/ai/courses',
   aiDemo: '/ai/demo',
@@ -16,6 +17,7 @@ export function isPublicOnlyPath(pathname: string) {
   const path = normalizePath(pathname);
   return (
     path === PUBLIC_PATHS.ai ||
+    path === PUBLIC_PATHS.build ||
     path === PUBLIC_PATHS.aiCourses ||
     path === PUBLIC_PATHS.aiDemo ||
     path === PUBLIC_PATHS.catalog ||

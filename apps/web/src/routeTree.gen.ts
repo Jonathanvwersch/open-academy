@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiRouteImport } from './routes/ai'
+import { Route as BuildRouteImport } from './routes/build'
 import { Route as CatalogRouteImport } from './routes/catalog'
 import { Route as CourseRouteImport } from './routes/course'
 import { Route as CoursesRouteImport } from './routes/courses'
@@ -43,6 +44,11 @@ const IndexRoute = IndexRouteImport.update({
 const AiRoute = AiRouteImport.update({
   id: '/ai',
   path: '/ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuildRoute = BuildRouteImport.update({
+  id: '/build',
+  path: '/build',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CatalogRoute = CatalogRouteImport.update({
@@ -164,6 +170,7 @@ const SessionIdRoute = SessionIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai': typeof AiRouteWithChildren
+  '/build': typeof BuildRoute
   '/catalog': typeof CatalogRoute
   '/course': typeof CourseRoute
   '/courses': typeof CoursesRouteWithChildren
@@ -190,6 +197,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/build': typeof BuildRoute
   '/catalog': typeof CatalogRoute
   '/course': typeof CourseRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -216,6 +224,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ai': typeof AiRouteWithChildren
+  '/build': typeof BuildRoute
   '/catalog': typeof CatalogRoute
   '/course': typeof CourseRoute
   '/courses': typeof CoursesRouteWithChildren
@@ -245,6 +254,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ai'
+    | '/build'
     | '/catalog'
     | '/course'
     | '/courses'
@@ -271,6 +281,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/build'
     | '/catalog'
     | '/course'
     | '/how-it-works'
@@ -296,6 +307,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/ai'
+    | '/build'
     | '/catalog'
     | '/course'
     | '/courses'
@@ -324,6 +336,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AiRoute: typeof AiRouteWithChildren
+  BuildRoute: typeof BuildRoute
   CatalogRoute: typeof CatalogRoute
   CourseRoute: typeof CourseRoute
   CoursesRoute: typeof CoursesRouteWithChildren
@@ -356,6 +369,13 @@ declare module '@tanstack/react-router' {
       path: '/ai'
       fullPath: '/ai'
       preLoaderRoute: typeof AiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/build': {
+      id: '/build'
+      path: '/build'
+      fullPath: '/build'
+      preLoaderRoute: typeof BuildRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/catalog': {
@@ -566,6 +586,7 @@ const PlacementRouteWithChildren = PlacementRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AiRoute: AiRouteWithChildren,
+  BuildRoute: BuildRoute,
   CatalogRoute: CatalogRoute,
   CourseRoute: CourseRoute,
   CoursesRoute: CoursesRouteWithChildren,

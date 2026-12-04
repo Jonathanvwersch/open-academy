@@ -1,8 +1,9 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { localDateKey } from '@open-academy/engine';
-import { and, eq, gt, gte, isNull, lt, sql } from 'drizzle-orm';
+import { and, eq, gt, gte, isNull, lt, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
+import { hasStudyAccess } from '../../db/guest-retention.js';
 import {
   authSessions,
   googleLoginChallenges,
@@ -103,7 +104,10 @@ export async function signInAccount(
                 eq(users.id, guestId.data),
                 isNull(users.googleSubject),
                 sql`${users.prefs}->>'demo' = 'true'`,
-                gte(users.createdAt, new Date(+input.now - input.guestTtlHours * 3_600_000)),
+                or(
+                  gte(users.createdAt, new Date(+input.now - input.guestTtlHours * 3_600_000)),
+                  hasStudyAccess(input.now),
+                ),
               ),
             )
             .for('update')

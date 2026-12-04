@@ -107,7 +107,7 @@ You can supply notes, slides, readings or links. Tell the agent if you want it t
 pnpm academy sources add ~/Downloads/week-3-notes.pdf --pack ~/courses/organic-chemistry
 ```
 
-Your source files stay on your machine and aren't committed. [Writing your first course](docs/first-course.md) walks through it step by step.
+Your source files stay on your machine and aren't committed. The site’s **Build your own course** page includes a starter prompt. [Course authoring guide](docs/first-course.md) · [Plain Markdown for your AI](https://raw.githubusercontent.com/Jonathanvwersch/open-academy/main/docs/first-course.md)
 
 ## Host it
 
@@ -115,6 +115,8 @@ Your source files stay on your machine and aren't committed. [Writing your first
 - **Your own server:** `docker compose -f deploy/docker-compose.yml up -d`
 
 [Self-hosting](docs/self-hosting.md) covers both. Each learner signs in with Google and has their own study history. [Public demo mode](docs/self-hosting.md#public-demo) lets visitors start as guests and save their first lesson to an account.
+
+On a public demo, **Use your own AI** lets learners study in their own AI client over MCP. They can browse public lessons or connect their profile to answer questions, take quizzes and save reviews. Their AI provider handles the conversation. [Connector setup](docs/self-hosting.md#connect-your-own-ai)
 
 [Architecture](docs/architecture.md) and [Content format](docs/CONTENT_FORMAT.md) go into more detail.
 

@@ -25,13 +25,16 @@ import { type EngineRequest, type EngineResult, respond } from './types.js';
 export function createSessionOperation(
   request: EngineRequest,
   input: unknown,
+  resume = false,
 ): Promise<EngineResult> {
   return request.store.transaction(async (tx) => {
     await tx.lockLearner(request.userId, 'no_key_update');
-    return createSessionRequest(
-      { ...request, store: tx, repo: request.freshRepo(tx, false) },
-      input,
-    );
+    const repo = request.freshRepo(tx, resume);
+    if (resume) {
+      const active = await activeSession({ ...request, store: tx, repo });
+      if (active.body) return active;
+    }
+    return createSessionRequest({ ...request, store: tx, repo }, input);
   });
 }
 

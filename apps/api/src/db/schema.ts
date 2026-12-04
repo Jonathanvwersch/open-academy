@@ -18,7 +18,6 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 import { users } from './account-schema.js';
-
 export const sessionKindEnum = pgEnum('session_kind', ['weekday', 'saturday', 'sunday', 'custom']);
 export const sessionStatusEnum = pgEnum('session_status', [
   'planned',
@@ -95,6 +94,7 @@ export const xpEventKindEnum = pgEnum('xp_event_kind', [
 ]);
 
 export { authSessions, googleLoginChallenges, users } from './account-schema.js';
+export { mcpClients, mcpCodes, mcpGrants } from './mcp-schema.js';
 
 export const studySessions = pgTable(
   'study_sessions',

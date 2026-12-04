@@ -1,0 +1,198 @@
+import type { EngineLearner, EngineResult } from '@open-academy/engine';
+import type { LessonRunPayload, QuizPayload, SessionPayload } from '@open-academy/engine/api';
+
+export type StudyAccess = {
+  learner: () => EngineLearner;
+  activeQuiz: () => Promise<string | undefined>;
+};
+const ok = (body: unknown): EngineResult => ({ status: 200, body });
+
+export async function presentQuiz(operation: Promise<EngineResult>): Promise<EngineResult> {
+  const result = await operation;
+  if (result.status >= 400) return result;
+  const quiz = result.body as QuizPayload;
+  return ok({
+    ...quiz,
+    remainingSeconds: Math.max(
+      0,
+      Math.ceil((Date.parse(quiz.deadline) - Date.parse(quiz.serverNow)) / 1000),
+    ),
+    ...(quiz.question && !quiz.expired
+      ? {
+          target: {
+            kind: 'timed_quiz',
+            quizId: quiz.id,
+            position: quiz.question.position,
+            questionId: quiz.question.exercise.id,
+          },
+          next: 'submit_answer',
+        }
+      : quiz.result
+        ? {}
+        : { next: 'finish_timed_quiz' }),
+  });
+}
+
+export async function nextActivity(access: StudyAccess): Promise<EngineResult> {
+  const learner = access.learner();
+  const quizId = await access.activeQuiz();
+  if (quizId) {
+    const quiz = await presentQuiz(learner.timedQuiz({ quizId }));
+    return quiz.status >= 400 ? quiz : ok({ stage: 'timed_quiz', quizId, quiz: quiz.body });
+  }
+  const started = await learner.createSession({ body: {}, resume: true });
+  if (started.status >= 400) return started;
+  const sessionId = (started.body as { id: string }).id;
+  const state = await learner.session({ sessionId });
+  if (state.status >= 400) return state;
+  const session = state.body as SessionPayload;
+  const activity = session.activities.find((row) => row.id === session.current.activityId);
+  if (!activity)
+    return ok({ stage: 'session_complete', sessionId, xp: session.xp, next: 'end_session' });
+  const activityId = activity.id;
+  const conceptId = activity.conceptId;
+  const ref = {
+    sessionId,
+    activityId,
+    conceptId,
+    title: activity.conceptTitle,
+    kind: activity.kind,
+  };
+  if (activity.kind === 'mixed_quiz') {
+    return ok({
+      ...ref,
+      stage: 'timed_quiz_offer',
+      plannedMinutes: activity.plannedMinutes,
+      next: 'start_timed_quiz',
+      instructions:
+        'Tell the learner the time allowance and wait for them to say they are ready. The timer has not started.',
+    });
+  }
+  if (conceptId && activity.lessonRunner) {
+    const lesson = await learner.startLessonRun({
+      conceptId,
+      body: { activityId, reconcileProgress: true },
+    });
+    if (lesson.status >= 400) return lesson;
+    const { run } = lesson.body as LessonRunPayload;
+    if (!run) return { status: 409, body: { error: 'Lesson could not be started.' } };
+    const question = run.pendingPracticeProblem ?? run.pendingProblem;
+    if (question)
+      return ok({
+        ...ref,
+        stage: 'lesson_question',
+        teaching: run.currentPoint,
+        question: question.exercise,
+        target: { kind: 'lesson', activityId, conceptId, problemId: question.id },
+        next: 'submit_answer',
+      });
+    const current = run.quiz.current;
+    if (current) {
+      const item = current.items.find((row) => !row.answered && !row.locked && row.exercise);
+      return item
+        ? ok({
+            ...ref,
+            stage: 'lesson_quiz',
+            question: item.exercise,
+            target: { kind: 'lesson_quiz', activityId, conceptId, itemId: item.id },
+            next: 'submit_answer',
+          })
+        : ok({ ...ref, stage: 'lesson_quiz_finished', next: 'finish_lesson_quiz' });
+    }
+    if (run.status === 'needs_retry' || run.quiz.reviewRequired.length)
+      return ok({
+        ...ref,
+        stage: 'lesson_review',
+        retry: run.retry,
+        steps: run.quiz.reviewRequired,
+        points: run.points,
+        next: run.quiz.reviewRequired.length ? 'practice_lesson_step' : 'advance_activity',
+      });
+    if (
+      run.status === 'quiz' &&
+      (activity.progress.finalQuestionContinued || !activity.exerciseIds.length)
+    )
+      return ok({
+        ...ref,
+        stage: 'lesson_quiz_ready',
+        questions: run.quiz.questionCount,
+        next: 'start_lesson_quiz',
+      });
+    return ok({
+      ...ref,
+      stage: 'lesson_step_finished',
+      result: run.quiz.last,
+      next: 'advance_activity',
+      action: 'continue',
+    });
+  }
+  if (session.current.completedFinalId === activityId)
+    return ok({
+      ...ref,
+      stage: 'final_answer_saved',
+      feedback: activity.lastAttempt,
+      next: 'advance_activity',
+      action: 'after_final',
+    });
+  if (
+    activity.kind === 'learn' &&
+    conceptId &&
+    !activity.progress.lessonViewed &&
+    !activity.progress.lessonRunnerContinued
+  ) {
+    const lesson = await learner.lesson({ conceptId });
+    return lesson.status >= 400
+      ? lesson
+      : ok({
+          ...ref,
+          stage: 'read',
+          lesson: lesson.body,
+          next: 'advance_activity',
+          action: 'read',
+        });
+  }
+  if (activity.exerciseId) {
+    const exercise = await learner.exercise({ id: activity.exerciseId });
+    const mode =
+      activity.kind === 'quick_check'
+        ? 'assessment'
+        : ['review', 'multistep'].includes(activity.kind)
+          ? 'review'
+          : 'practice';
+    return exercise.status >= 400
+      ? exercise
+      : ok({
+          ...ref,
+          stage: 'question',
+          context: activity.multistep,
+          question: exercise.body,
+          target: {
+            kind: 'exercise',
+            activityId,
+            exerciseId: activity.exerciseId,
+            mode,
+            expectedAttempt:
+              activity.lastAttempt?.exerciseId === activity.exerciseId
+                ? (activity.lastAttempt.attemptNo ?? 0) + 1
+                : 1,
+          },
+          next: 'submit_answer',
+        });
+  }
+  if (activity.kind === 'paper')
+    return ok({
+      ...ref,
+      stage: 'paper',
+      papers: (await learner.papers()).body,
+      next: 'read_paper',
+    });
+  if (activity.kind === 'lab' && activity.projectId)
+    return ok({
+      ...ref,
+      stage: 'lab',
+      projectId: activity.projectId,
+      project: (await learner.project({ id: activity.projectId })).body,
+      next: 'submit_project',
+    });
+  return ok({ ...ref, stage: 'activity', next: 'advance_activity', action: 'complete' });
+}

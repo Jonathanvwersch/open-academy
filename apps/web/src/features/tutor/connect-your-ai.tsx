@@ -1,0 +1,117 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
+import { apiFetch } from '../../api/authenticated-fetch.js';
+import { getJson } from '../../api/query-client.js';
+import { CopyTextButton } from '../../components/copy-text-button.js';
+import { Button } from '../../components/ui/button.js';
+
+const connectionsKey = ['mcp-connections'] as const;
+
+export function ConnectYourAi({ path, topic }: { path: string; topic?: string }) {
+  const [mode, setMode] = useState<'study' | 'library'>('study');
+  const study = mode === 'study';
+  const url = new URL(study ? `${path}/study` : path, window.location.origin);
+  const client = useQueryClient();
+  const connections = useQuery({
+    queryKey: connectionsKey,
+    queryFn: ({ signal }) =>
+      getJson<Array<{ id: string; name: string }>>(
+        '/api/mcp/connections',
+        'Could not load connected apps.',
+        signal,
+      ),
+  });
+  const disconnect = useMutation({
+    mutationFn: async (id: string) => {
+      const response = await apiFetch(`/api/mcp/connections/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      });
+      if (!response.ok) throw new Error('Could not disconnect the app. Try again.');
+    },
+    onSuccess: () => client.invalidateQueries({ queryKey: connectionsKey }),
+  });
+  return (
+    <div className="space-y-5 text-foreground">
+      <fieldset className="space-y-2">
+        <legend className="mb-2 font-medium">What would you like to do?</legend>
+        <label className="flex items-center gap-2">
+          <input
+            type="radio"
+            name="connector-mode"
+            checked={study}
+            onChange={() => setMode('study')}
+          />{' '}
+          Study and save my progress
+        </label>
+        <label className="flex items-center gap-2">
+          <input
+            type="radio"
+            name="connector-mode"
+            checked={!study}
+            onChange={() => setMode('library')}
+          />{' '}
+          Read public lessons
+        </label>
+      </fieldset>
+      <p>
+        {study
+          ? 'Add this URL as a remote MCP server in your AI app. Choose OAuth and approve the connection in the browser where you study.'
+          : 'Add this URL as a remote MCP server in your AI app and choose no authentication.'}
+      </p>
+      <div className="space-y-2">
+        <label className="block font-medium" htmlFor="academy-mcp-url">
+          Server URL
+        </label>
+        <input
+          id="academy-mcp-url"
+          className="w-full rounded-md border bg-background px-3 py-2 font-mono text-xs"
+          readOnly
+          value={url.href}
+          onFocus={(event) => event.currentTarget.select()}
+        />
+        <CopyTextButton label="Copy server URL" getText={() => url.href} />
+      </div>
+      {['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) ? (
+        <p>A local AI client can use this address. A cloud client needs a public HTTPS address.</p>
+      ) : null}
+      <blockquote className="border-l-2 border-primary/40 pl-3">
+        {study
+          ? '“Start my next Open Academy activity. Ask me one question at a time.”'
+          : topic
+            ? `“Walk me through the Open Academy lesson on ${topic}.”`
+            : '“Find an Open Academy lesson on vectors.”'}
+      </blockquote>
+      <p className="text-muted-foreground">
+        Your AI provider handles the conversation.{' '}
+        {study
+          ? 'Open Academy saves your answers and review dates.'
+          : 'Public reading shares no learner records.'}{' '}
+        <a className="underline" href="/connector/privacy.html">
+          Connector privacy
+        </a>
+      </p>
+      {connections.data?.length ? (
+        <section className="space-y-2">
+          <h3 className="font-medium">Connected apps</h3>
+          {connections.data.map(({ id, name }) => (
+            <div key={id} className="flex flex-wrap items-center justify-between gap-2">
+              <span>{name}</span>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={disconnect.isPending}
+                onClick={() => disconnect.mutate(id)}
+                aria-label={`Disconnect ${name}`}
+              >
+                Disconnect
+              </Button>
+            </div>
+          ))}
+        </section>
+      ) : null}
+      {connections.error || disconnect.error ? (
+        <p role="alert">{connections.error?.message ?? disconnect.error?.message}</p>
+      ) : null}
+    </div>
+  );
+}

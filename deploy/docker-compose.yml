@@ -23,6 +23,7 @@ services:
     environment:
       DATABASE_URL: postgres://academy:academy@db:5432/academy
       PORT: "3001"
+      ACADEMY_MCP_ORIGIN:
       GOOGLE_CLIENT_ID:
       OPENAI_API_KEY:
       OPENAI_MODEL: "${OPENAI_MODEL:-gpt-6.1-sol}"

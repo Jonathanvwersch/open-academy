@@ -174,7 +174,8 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
           >
             {!isQuiz && me?.demo ? (
               <div className="border-b border-border px-4 py-2 text-xs text-muted-foreground sm:px-6">
-                Guest progress is available in this browser for {me.demo.ttlHours} hours.{' '}
+                Guest progress expires after {me.demo.ttlHours} hours unless you connect your AI
+                {me.googleSignIn ? ' or sign in' : ''}.{' '}
                 <a
                   className="underline underline-offset-2"
                   href="https://github.com/Jonathanvwersch/open-academy/blob/main/docs/self-hosting.md"

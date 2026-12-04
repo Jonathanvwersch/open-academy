@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { AcademyMascot } from '@/components/academy-mascot.js';
 import { Button } from '@/components/ui/button.js';
-import { LandingHeader, repositoryUrl, SkipLink, useDocumentTitle } from './landing-chrome.js';
+import { LandingHeader, SkipLink, useDocumentTitle } from './landing-chrome.js';
 import { PUBLIC_PATHS } from './public-paths.js';
 import './landing.css';
 
@@ -37,7 +37,7 @@ export function OpenAcademyPage() {
               variant="outline"
               className="h-11 rounded-full border-(--landing-subline)/50 bg-transparent px-3 text-[15px] font-semibold text-(--landing-bone) hover:bg-(--landing-bone)/10 hover:text-(--landing-bone) focus-visible:ring-(--landing-bone) sm:px-5 sm:text-base"
             >
-              <a href={`${repositoryUrl}/blob/main/docs/first-course.md`}>Build your own course</a>
+              <Link to={PUBLIC_PATHS.build}>Build your own course</Link>
             </Button>
           </div>
         </div>

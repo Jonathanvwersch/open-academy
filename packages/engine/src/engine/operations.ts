@@ -241,7 +241,7 @@ export async function runEngineOperation(
       return respond(await startCourseFromBeginning(store, input, operation.courseId));
     }
     case 'createSession':
-      return createSessionOperation(request, operation.body);
+      return createSessionOperation(request, operation.body, operation.resume);
     case 'session':
       return sessionById(request, operation.sessionId);
     case 'activityProgress':

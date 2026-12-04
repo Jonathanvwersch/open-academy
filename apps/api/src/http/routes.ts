@@ -33,30 +33,22 @@ import { createApiEngine, fsrsFuzzEnabled } from './engine.js';
 import { isValidTimeZone, requestNow } from './request-context.js';
 export function createApiRoutes(deps: {
   db: Database;
-  content?: ContentIndex;
+  content: () => Promise<ContentIndex>;
+  publicLessonsMcp?: string;
   tutorProvider?: TutorProvider | null;
   paperFetcher?: PaperFetcher;
   demo?: { ttlHours: number } | null;
 }) {
   const api = new Hono<ApiEnv>();
-  let contentPromise: Promise<ContentIndex> | undefined;
-  const content = () => {
-    contentPromise ??= deps.content
-      ? Promise.resolve(deps.content)
-      : import('../content/load.js')
-          .then(({ loadContent }) => loadContent())
-          .catch((error) => {
-            contentPromise = undefined;
-            throw error;
-          });
-    return contentPromise;
-  };
+  const { content } = deps;
   const db = deps.db;
   const tutorProvider =
     deps.tutorProvider === undefined
       ? process.env.ACADEMY_E2E === '1'
         ? new E2ETutorProvider()
-        : createTutorProvider({ apiKey: env.OPENAI_API_KEY, model: env.OPENAI_MODEL })
+        : deps.demo
+          ? null
+          : createTutorProvider({ apiKey: env.OPENAI_API_KEY, model: env.OPENAI_MODEL })
       : deps.tutorProvider;
   api.use('*', async (context, next) => {
     const [user] =
@@ -147,7 +139,7 @@ export function createApiRoutes(deps: {
     ...services,
   });
   registerLearnCourseRoutes(api, services);
-  registerTutorThreadRoutes(api, services);
+  registerTutorThreadRoutes(api, { ...services, publicLessonsMcp: deps.publicLessonsMcp });
   registerPaperRoutes(api, {
     ...services,
     paperFetcher: deps.paperFetcher,

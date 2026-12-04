@@ -1,4 +1,5 @@
 import { mkdirSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { expect } from '@playwright/test';
 import { test } from './auth-config.js';
 
@@ -17,6 +18,28 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test('the homepage opens the printable course guide and copies a prompt for an AI', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Build your own course' }).click();
+  await expect(page).toHaveURL('/build');
+  await expect(
+    page.getByRole('heading', { name: 'Build your own course', level: 1 }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Copy prompt and guide link' }).click();
+  await expect(page.getByText('Copied', { exact: true })).toBeVisible();
+  const prompt = await page.evaluate(() => navigator.clipboard.readText());
+  expect(prompt).toContain('shutter speed');
+  expect(prompt).toContain(
+    'raw.githubusercontent.com/Jonathanvwersch/open-academy/main/docs/first-course.md',
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
 test('signed-out visitors can find AI Academy from the Open Academy homepage', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/');
@@ -31,7 +54,7 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
   ).toHaveAttribute('href', 'https://github.com/Jonathanvwersch/open-academy');
   await expect(page.getByRole('link', { name: 'Build your own course' })).toHaveAttribute(
     'href',
-    'https://github.com/Jonathanvwersch/open-academy/blob/main/docs/first-course.md',
+    '/build',
   );
   await page.screenshot({ path: `${screenshotDir}/open-academy-desktop.png`, fullPage: true });
   await page.getByRole('link', { name: 'Explore AI Academy' }).click();
@@ -151,6 +174,81 @@ test('passwordless visitors can start learning from AI Academy', async ({ page }
 
 test.describe('guest demo', () => {
   test.use({ demoAccounts: true });
+
+  test('consent returns the learner to the registered MCP client on approval or cancellation', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const issuer = new URL(page.url()).origin;
+    const callbackServer = createServer((_request, response) =>
+      response.end('Returned to the client.'),
+    );
+    await new Promise<void>((resolve) => callbackServer.listen(0, '127.0.0.1', resolve));
+    try {
+      const address = callbackServer.address();
+      if (!address || typeof address === 'string')
+        throw new Error('Missing local callback address');
+      const redirectUri = `http://127.0.0.1:${address.port}/academy-review-callback`;
+      const registration = await page.request.post('/api/mcp/oauth/register', {
+        data: {
+          client_name: 'Test study client',
+          redirect_uris: [redirectUri],
+          token_endpoint_auth_method: 'none',
+        },
+      });
+      expect(registration.status()).toBe(201);
+      const { client_id } = await registration.json();
+      for (const decision of ['Connect', 'Cancel'] as const) {
+        const query = new URLSearchParams({
+          client_id,
+          redirect_uri: redirectUri,
+          response_type: 'code',
+          resource: issuer + '/api/mcp/study',
+          scope: 'study',
+          state: 'browser-review',
+          code_challenge_method: 'S256',
+          code_challenge: 'a'.repeat(43),
+        });
+        await page.goto('/api/mcp/oauth/authorize?' + query);
+        await page.getByRole('button', { name: decision, exact: true }).click();
+        await page.waitForURL((url) => url.origin + url.pathname === redirectUri);
+        const result = new URL(page.url()).searchParams;
+        expect(result.get('state')).toBe('browser-review');
+        expect(result.get('iss')).toBe(issuer);
+        expect(result.has('code')).toBe(decision === 'Connect');
+        expect(result.get('error')).toBe(decision === 'Cancel' ? 'access_denied' : null);
+      }
+    } finally {
+      await new Promise<void>((resolve) => callbackServer.close(() => resolve()));
+    }
+  });
+
+  test('learners can copy a working MCP address without opening a paid chat', async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Use your own AI' }).click();
+    await expect(page.getByRole('heading', { name: 'Use your own AI' })).toBeVisible();
+    await expect(page.getByLabel('Server URL')).toHaveValue(
+      new URL('/api/mcp/study', page.url()).href,
+    );
+    const protectedResponse = await page.request.post(new URL('/api/mcp/study', page.url()).href);
+    expect(protectedResponse.status()).toBe(401);
+    expect(protectedResponse.headers()['www-authenticate']).toContain('oauth-protected-resource');
+    await page.getByLabel('Read public lessons').check();
+    await page.getByRole('button', { name: 'Copy server URL' }).click();
+    const url = await page.evaluate(() => navigator.clipboard.readText());
+    expect(url).toBe(new URL('/api/mcp', page.url()).href);
+    const result = await page.request.post(url, {
+      headers: { Accept: 'application/json, text/event-stream' },
+      data: { jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} },
+    });
+    expect(result.ok()).toBe(true);
+    expect(await result.text()).toContain('read_lesson');
+    await expect(page.getByRole('textbox', { name: 'Ask the tutor' })).toHaveCount(0);
+  });
   test('the public demo link opens Learn without starting a session', async ({ page }) => {
     let sessionsCreated = 0;
     page.on('request', (request) => {

@@ -1,0 +1,29 @@
+html {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: #f6f4ef;
+  color: #263629;
+  font: 1rem / 1.6 system-ui;
+}
+main {
+  max-width: 40rem;
+  margin: 4rem auto;
+  padding: 0 1.4rem 3rem;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+  line-height: 1.15;
+  font-weight: 500;
+}
+h1 {
+  font-size: clamp(2.4rem, 7vw, 3.7rem);
+}
+h2 {
+  margin-top: 2rem;
+}
+a {
+  color: inherit;
+}

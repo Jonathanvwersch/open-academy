@@ -13,6 +13,17 @@ const envSchema = z.object({
     .url()
     .default('postgres://academy:academy@localhost:5433/academy_test'),
   PORT: z.coerce.number().int().positive().default(3001),
+  ACADEMY_MCP_ORIGIN: z
+    .url()
+    .refine((value) => {
+      const url = new URL(value);
+      return (
+        value === url.origin &&
+        (url.protocol === 'https:' ||
+          (url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)))
+      );
+    }, 'Use a canonical HTTPS origin or a loopback origin for local development.')
+    .optional(),
   GOOGLE_CLIENT_ID: z.preprocess(
     (value) => (value === '' ? undefined : value),
     z

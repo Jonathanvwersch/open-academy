@@ -47,6 +47,25 @@ Set `ACADEMY_DEMO=1` for guest access. Each browser gets its own learner through
 
 The tutor is disabled in demo mode. Set rate limits at the hosting proxy for public deployments and configure it to replace untrusted forwarded IP headers.
 
+### Connect your own AI
+
+Set `ACADEMY_DEMO=1` on the learner host. For a public deployment, set `ACADEMY_MCP_ORIGIN` to its exact HTTPS origin, with no trailing slash. Serve `/.well-known/oauth-authorization-server`, `/.well-known/oauth-protected-resource/api/mcp/study` and `/api/mcp` (including subpaths) from that origin. Run the database migrations. Localhost and 127.0.0.1 can use HTTP. Use the same hostname throughout so the browser links the right learner.
+
+Open **Use your own AI**, choose an access mode and copy the server URL into a remote MCP client using Streamable HTTP.
+
+| In your AI app | Server path | Access |
+| --- | --- | --- |
+| Study and save progress | `/api/mcp/study` | OAuth. Allow dynamic client registration and approve the connection in your Academy browser. A new browser starts its own guest learner. |
+| Read public lessons | `/api/mcp` | No authentication. Search the catalog and read published lessons. |
+
+For study, ask “Start my next Open Academy activity. Show one question at a time and wait for my answer.” Academy saves work to the same profile as the browser. After an exercise, the AI can show feedback and fetch the next activity. Quizzes with a clock start on the learner’s confirmation. Each answer is timed when Academy receives it. Reconnecting or changing a time allowance preserves a running quiz’s deadline. Local project verifiers run on the learner’s computer.
+
+Tokens stay in the MCP client. A connected guest can return for reviews while its grant remains valid. Disconnect a client in **Use your own AI**. A desktop client can reach localhost. Cloud-hosted clients need a publicly reachable HTTPS endpoint. Academy makes no paid model calls on these paths.
+
+The public endpoint and each authorized study connection allow 180 requests per minute per running instance. Client registration allows 30 requests per IP per hour. Configure shared edge quotas for a replicated deployment and have the proxy replace untrusted forwarded IP headers.
+
+The [reviewer guide](mcp-review.md) describes the wire contract and submission checks. [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)
+
 ## Docker Compose
 
 This works on any machine with Docker: a VPS, a home server, or your laptop.

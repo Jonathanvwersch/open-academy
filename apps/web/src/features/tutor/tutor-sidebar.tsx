@@ -22,6 +22,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip.js';
 import { useIsMobile } from '../../hooks/use-mobile.js';
 import { readBrowserStorage, writeBrowserStorage } from '../../lib/browser-storage.js';
+import { ConnectYourAi } from './connect-your-ai.js';
 import { tutorStatusQueryOptions } from './queries.js';
 import type { TutorRequestContext } from './tutor-chat-helpers.js';
 import { TutorConversationView } from './tutor-conversation-view.js';
@@ -86,6 +87,7 @@ export function TutorContextProvider({
   const [open, setOpen] = useState(() => readBrowserStorage('localStorage', OPEN_KEY) === 'true');
   const tutorFlag = useQuery(tutorStatusQueryOptions());
   const enabled = context.enabled || tutorFlag.data?.tutorEnabled === true;
+  const connector = tutorFlag.data?.publicLessonsMcp;
   const visibleOpen = open && routeAllowed && context.allowed;
   const loadingTutor = !context.enabled && tutorFlag.isPending && context.allowed;
 
@@ -229,7 +231,11 @@ export function TutorContextProvider({
                 <SidebarHeader className="border-b p-4">
                   <div className="flex items-center justify-between">
                     <h2 className="text-base font-medium">
-                      {chat.view === 'list' ? 'Chats' : 'Conversation'}
+                      {connector
+                        ? 'Use your own AI'
+                        : chat.view === 'list'
+                          ? 'Chats'
+                          : 'Conversation'}
                     </h2>
                     <Button
                       type="button"
@@ -252,6 +258,8 @@ export function TutorContextProvider({
                       <Loader size={16} aria-hidden="true" />
                       Loading tutor…
                     </div>
+                  ) : connector ? (
+                    <ConnectYourAi path={connector} topic={context.conceptTitle} />
                   ) : (
                     'Tutor is unavailable.'
                   )}
@@ -260,7 +268,7 @@ export function TutorContextProvider({
             )}
           </Sidebar>
         ) : null}
-        {enabled && context.allowed && routeAllowed && !open ? (
+        {(enabled || connector) && context.allowed && routeAllowed && !open ? (
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -269,12 +277,12 @@ export function TutorContextProvider({
                 variant="outline"
                 className="fixed bottom-5 right-5 z-40 size-11 rounded-full bg-card shadow-md"
                 size="icon-lg"
-                aria-label="Open tutor"
+                aria-label={enabled ? 'Open tutor' : 'Use your own AI'}
               >
                 <TortoiseMark className="size-7" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Tutor</TooltipContent>
+            <TooltipContent>{enabled ? 'Tutor' : 'Use your own AI'}</TooltipContent>
           </Tooltip>
         ) : null}
       </TutorContext.Provider>
