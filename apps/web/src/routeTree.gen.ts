@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiRouteImport } from './routes/ai'
+import { Route as CatalogRouteImport } from './routes/catalog'
 import { Route as CourseRouteImport } from './routes/course'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
@@ -20,6 +22,9 @@ import { Route as PlacementRouteImport } from './routes/placement'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as AiIndexRouteImport } from './routes/ai.index'
+import { Route as AiCoursesRouteImport } from './routes/ai.courses'
+import { Route as AiDemoRouteImport } from './routes/ai.demo'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
 import { Route as LessonsConceptIdRouteImport } from './routes/lessons.$conceptId'
@@ -33,6 +38,16 @@ import { Route as SessionIdRouteImport } from './routes/session.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiRoute = AiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogRoute = CatalogRouteImport.update({
+  id: '/catalog',
+  path: '/catalog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CourseRoute = CourseRouteImport.update({
@@ -85,6 +100,21 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiIndexRoute = AiIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AiRoute,
+} as any)
+const AiCoursesRoute = AiCoursesRouteImport.update({
+  id: '/courses',
+  path: '/courses',
+  getParentRoute: () => AiRoute,
+} as any)
+const AiDemoRoute = AiDemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => AiRoute,
+} as any)
 const CoursesIndexRoute = CoursesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -133,6 +163,8 @@ const SessionIdRoute = SessionIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai': typeof AiRouteWithChildren
+  '/catalog': typeof CatalogRoute
   '/course': typeof CourseRoute
   '/courses': typeof CoursesRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
@@ -143,6 +175,8 @@ export interface FileRoutesByFullPath {
   '/progress': typeof ProgressRoute
   '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
+  '/ai/courses': typeof AiCoursesRoute
+  '/ai/demo': typeof AiDemoRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/lessons/$conceptId': typeof LessonsConceptIdRoute
   '/papers/$paperId': typeof PapersPaperIdRoute
@@ -150,11 +184,13 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/quizzes/$id': typeof QuizzesIdRoute
   '/session/$id': typeof SessionIdRoute
+  '/ai/': typeof AiIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/placement/': typeof PlacementIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/catalog': typeof CatalogRoute
   '/course': typeof CourseRoute
   '/how-it-works': typeof HowItWorksRoute
   '/lab': typeof LabRoute
@@ -163,6 +199,8 @@ export interface FileRoutesByTo {
   '/progress': typeof ProgressRoute
   '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
+  '/ai/courses': typeof AiCoursesRoute
+  '/ai/demo': typeof AiDemoRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/lessons/$conceptId': typeof LessonsConceptIdRoute
   '/papers/$paperId': typeof PapersPaperIdRoute
@@ -170,12 +208,15 @@ export interface FileRoutesByTo {
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/quizzes/$id': typeof QuizzesIdRoute
   '/session/$id': typeof SessionIdRoute
+  '/ai': typeof AiIndexRoute
   '/courses': typeof CoursesIndexRoute
   '/placement': typeof PlacementIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai': typeof AiRouteWithChildren
+  '/catalog': typeof CatalogRoute
   '/course': typeof CourseRoute
   '/courses': typeof CoursesRouteWithChildren
   '/how-it-works': typeof HowItWorksRoute
@@ -186,6 +227,8 @@ export interface FileRoutesById {
   '/progress': typeof ProgressRoute
   '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
+  '/ai/courses': typeof AiCoursesRoute
+  '/ai/demo': typeof AiDemoRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/lessons/$conceptId': typeof LessonsConceptIdRoute
   '/papers/$paperId': typeof PapersPaperIdRoute
@@ -193,6 +236,7 @@ export interface FileRoutesById {
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/quizzes/$id': typeof QuizzesIdRoute
   '/session/$id': typeof SessionIdRoute
+  '/ai/': typeof AiIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/placement/': typeof PlacementIndexRoute
 }
@@ -200,6 +244,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ai'
+    | '/catalog'
     | '/course'
     | '/courses'
     | '/how-it-works'
@@ -210,6 +256,8 @@ export interface FileRouteTypes {
     | '/progress'
     | '/reviews'
     | '/settings'
+    | '/ai/courses'
+    | '/ai/demo'
     | '/courses/$courseId'
     | '/lessons/$conceptId'
     | '/papers/$paperId'
@@ -217,11 +265,13 @@ export interface FileRouteTypes {
     | '/projects/$projectId'
     | '/quizzes/$id'
     | '/session/$id'
+    | '/ai/'
     | '/courses/'
     | '/placement/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/catalog'
     | '/course'
     | '/how-it-works'
     | '/lab'
@@ -230,6 +280,8 @@ export interface FileRouteTypes {
     | '/progress'
     | '/reviews'
     | '/settings'
+    | '/ai/courses'
+    | '/ai/demo'
     | '/courses/$courseId'
     | '/lessons/$conceptId'
     | '/papers/$paperId'
@@ -237,11 +289,14 @@ export interface FileRouteTypes {
     | '/projects/$projectId'
     | '/quizzes/$id'
     | '/session/$id'
+    | '/ai'
     | '/courses'
     | '/placement'
   id:
     | '__root__'
     | '/'
+    | '/ai'
+    | '/catalog'
     | '/course'
     | '/courses'
     | '/how-it-works'
@@ -252,6 +307,8 @@ export interface FileRouteTypes {
     | '/progress'
     | '/reviews'
     | '/settings'
+    | '/ai/courses'
+    | '/ai/demo'
     | '/courses/$courseId'
     | '/lessons/$conceptId'
     | '/papers/$paperId'
@@ -259,12 +316,15 @@ export interface FileRouteTypes {
     | '/projects/$projectId'
     | '/quizzes/$id'
     | '/session/$id'
+    | '/ai/'
     | '/courses/'
     | '/placement/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiRoute: typeof AiRouteWithChildren
+  CatalogRoute: typeof CatalogRoute
   CourseRoute: typeof CourseRoute
   CoursesRoute: typeof CoursesRouteWithChildren
   HowItWorksRoute: typeof HowItWorksRoute
@@ -289,6 +349,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai': {
+      id: '/ai'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof AiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalog': {
+      id: '/catalog'
+      path: '/catalog'
+      fullPath: '/catalog'
+      preLoaderRoute: typeof CatalogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/course': {
@@ -361,6 +435,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai/': {
+      id: '/ai/'
+      path: '/'
+      fullPath: '/ai/'
+      preLoaderRoute: typeof AiIndexRouteImport
+      parentRoute: typeof AiRoute
+    }
+    '/ai/courses': {
+      id: '/ai/courses'
+      path: '/courses'
+      fullPath: '/ai/courses'
+      preLoaderRoute: typeof AiCoursesRouteImport
+      parentRoute: typeof AiRoute
+    }
+    '/ai/demo': {
+      id: '/ai/demo'
+      path: '/demo'
+      fullPath: '/ai/demo'
+      preLoaderRoute: typeof AiDemoRouteImport
+      parentRoute: typeof AiRoute
+    }
     '/courses/': {
       id: '/courses/'
       path: '/'
@@ -427,6 +522,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AiRouteChildren {
+  AiCoursesRoute: typeof AiCoursesRoute
+  AiDemoRoute: typeof AiDemoRoute
+  AiIndexRoute: typeof AiIndexRoute
+}
+
+const AiRouteChildren: AiRouteChildren = {
+  AiCoursesRoute: AiCoursesRoute,
+  AiDemoRoute: AiDemoRoute,
+  AiIndexRoute: AiIndexRoute,
+}
+
+const AiRouteWithChildren = AiRoute._addFileChildren(AiRouteChildren)
+
 interface CoursesRouteChildren {
   CoursesCourseIdRoute: typeof CoursesCourseIdRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
@@ -456,6 +565,8 @@ const PlacementRouteWithChildren = PlacementRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiRoute: AiRouteWithChildren,
+  CatalogRoute: CatalogRoute,
   CourseRoute: CourseRoute,
   CoursesRoute: CoursesRouteWithChildren,
   HowItWorksRoute: HowItWorksRoute,

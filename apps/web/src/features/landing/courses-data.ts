@@ -7,31 +7,9 @@ type PublicCourse = {
 
 export const publicCourses: PublicCourse[] = [
   {
-    id: 'maths-for-ml',
-    title: 'Mathematics for Machine Learning',
-    description:
-      'The linear algebra, calculus and probability that machine learning uses, as a course of its own.',
-    units: [
-      {
-        title: 'Linear algebra',
-        topics:
-          'Vectors, dot products and cosine similarity, matrices, determinants, inverses and linear systems, rank and span, orthogonality and projections, eigenvalues and the SVD.',
-      },
-      {
-        title: 'Calculus',
-        topics: 'Derivatives, partial derivatives, the chain rule and gradient vectors.',
-      },
-      {
-        title: 'Probability and statistics',
-        topics:
-          'Probability, mean and variance, the Gaussian distribution, maximum likelihood, and entropy, cross-entropy and KL divergence.',
-      },
-    ],
-  },
-  {
     id: 'ml-foundations',
     title: 'Machine Learning Foundations',
-    description: 'How a model learns from data, with the maths taught as each model needs it.',
+    description: 'Fit models to data and test how well they predict on new examples.',
     units: [
       {
         title: 'ML fundamentals',
@@ -48,13 +26,12 @@ export const publicCourses: PublicCourse[] = [
   {
     id: 'deep-learning',
     title: 'Deep Learning',
-    description:
-      'Neural networks from single neurons to convolutional networks and autoencoders, and how to train them well.',
+    description: 'Write a training loop in Python and learn how to spot and fix overfitting.',
     units: [
       {
         title: 'Neural networks',
         topics:
-          'Neurons, activation functions, layers and the forward pass, computational graphs, backpropagation, automatic differentiation and PyTorch.',
+          'Neurons, activation functions, layers and the forward pass, computational graphs, backpropagation, automatic differentiation and training loops.',
       },
       {
         title: 'Deep learning practice',
@@ -67,7 +44,7 @@ export const publicCourses: PublicCourse[] = [
     id: 'transformers-llms',
     title: 'Transformers and LLMs',
     description:
-      'How language models work and are trained, from tokens and attention to fine-tuning and reinforcement learning.',
+      'Follow how a transformer processes text, then learn how language models are trained and fine-tuned.',
     units: [
       {
         title: 'Transformers and LLMs',
@@ -85,7 +62,7 @@ export const publicCourses: PublicCourse[] = [
     id: 'llm-inference',
     title: 'LLM Inference',
     description:
-      'What makes inference slow, from memory bandwidth to the KV cache, and how serving systems speed it up.',
+      'Learn why generating tokens gets slow and how techniques like KV caching speed it up.',
     units: [
       {
         title: 'Inference',
@@ -97,13 +74,33 @@ export const publicCourses: PublicCourse[] = [
   {
     id: 'reinforcement-learning',
     title: 'Reinforcement Learning',
-    description:
-      'Learning from reward, from decision problems to PPO and training agents in simulation.',
+    description: 'Train agents in simulation and see how different rewards change what they learn.',
     units: [
       {
         title: 'Reinforcement learning',
         topics:
           'Markov decision processes, policies and returns, value functions and Bellman equations, Q-learning, exploration, deep Q-learning, policy gradients, PPO, reward design and simulation environments.',
+      },
+    ],
+  },
+  {
+    id: 'maths-for-ml',
+    title: 'Mathematics for Machine Learning',
+    description: 'Study the linear algebra, calculus and probability behind machine learning.',
+    units: [
+      {
+        title: 'Linear algebra',
+        topics:
+          'Vectors, dot products and cosine similarity, matrices, determinants, inverses and linear systems, rank and span, orthogonality and projections, eigenvalues and the SVD.',
+      },
+      {
+        title: 'Calculus',
+        topics: 'Derivatives, partial derivatives, the chain rule and gradient vectors.',
+      },
+      {
+        title: 'Probability and statistics',
+        topics:
+          'Probability, mean and variance, the Gaussian distribution, maximum likelihood, and entropy, cross-entropy and KL divergence.',
       },
     ],
   },

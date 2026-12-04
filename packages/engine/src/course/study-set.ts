@@ -1,4 +1,5 @@
 import { courseHasEvidence } from '../graph/course-start.js';
+import { activeCourseFor } from '../graph/prerequisites.js';
 import type { MasteryRecord } from '../memory/types.js';
 import type { Enrollment, Settings } from '../store/core-store.js';
 import type { LessonStore } from '../store/lesson-store.js';
@@ -20,6 +21,7 @@ export function studySetBackfill(
   enrollments: readonly Enrollment[],
   mastery: readonly Pick<MasteryRecord, 'conceptId' | 'state'>[],
   runs: readonly { conceptId: string }[],
+  demo: boolean,
 ) {
   const started = new Set(enrollments.map(({ courseId }) => courseId));
   for (const course of content.courses) {
@@ -33,6 +35,10 @@ export function studySetBackfill(
       started.add(course.id);
     }
   }
+  if (demo && started.size === 0) {
+    const firstCourse = activeCourseFor(content);
+    if (firstCourse) started.add(firstCourse.id);
+  }
   return courseOrder(content).filter((id) => started.has(id));
 }
 
@@ -45,16 +51,14 @@ export async function studyCourseIds(
   loadEnrollments = (_refresh: boolean) => store.listEnrollments(learnerId),
 ) {
   if (!settings) return [];
-  let enrollments: Enrollment[] | undefined;
-  let refresh = false;
-  if (!settings.studySetInitializedAt) {
-    const [existing, mastery, runs] = await Promise.all([
-      loadEnrollments(false),
+  let enrollments = await loadEnrollments(false);
+  const demo = settings.prefs.demo === true;
+  if (!settings.studySetInitializedAt || (demo && enrollments.length === 0)) {
+    const [mastery, runs] = await Promise.all([
       store.listMastery(learnerId),
       store.listLessonRuns(learnerId),
     ]);
-    enrollments = existing;
-    const backfill = studySetBackfill(content, existing, mastery, runs);
+    const backfill = studySetBackfill(content, enrollments, mastery, runs, demo);
     if (backfill.length > 0) {
       const startedAt = now();
       await store.writeEnrollments(learnerId, {
@@ -67,11 +71,9 @@ export async function studyCourseIds(
           completedAt: null,
         })),
       });
-      enrollments = undefined;
-      refresh = true;
+      enrollments = await loadEnrollments(true);
     }
     await store.patchSettings(learnerId, { studySetInitializedAt: now() });
   }
-  enrollments ??= await loadEnrollments(refresh);
   return activeStudyCourseIds(content, enrollments);
 }

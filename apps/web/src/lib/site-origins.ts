@@ -1,17 +1,26 @@
 type HostRole = 'site' | 'app' | 'combined';
 
+const openAcademyOrigin = 'https://openacademy.dev';
+const openAcademyDemoOrigin = 'https://open-academy-demo.vercel.app';
+
 function asOrigin(value: string | undefined) {
   if (!value) return undefined;
   try {
-    return new URL(value).origin;
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.origin : undefined;
   } catch {
     return undefined;
   }
 }
 
-export function createSiteOrigins(siteOriginValue?: string, appOriginValue?: string) {
+export function createSiteOrigins(
+  siteOriginValue?: string,
+  appOriginValue?: string,
+  demoOriginValue?: string,
+) {
   const siteOrigin = asOrigin(siteOriginValue);
   const appOrigin = asOrigin(appOriginValue);
+  const demoOrigin = asOrigin(demoOriginValue);
   const splitActive =
     siteOrigin !== undefined && appOrigin !== undefined && siteOrigin !== appOrigin;
 
@@ -29,14 +38,21 @@ export function createSiteOrigins(siteOriginValue?: string, appOriginValue?: str
     siteUrl(path: string) {
       return splitActive && siteOrigin ? new URL(path, siteOrigin).href : path;
     },
+    demoUrl(origin = typeof window === 'undefined' ? '' : window.location.origin) {
+      const destination =
+        demoOrigin ?? (origin === openAcademyOrigin ? openAcademyDemoOrigin : undefined);
+      return destination && destination !== origin ? new URL('/', destination).href : undefined;
+    },
   };
 }
 
 const siteOrigins = createSiteOrigins(
   import.meta.env.VITE_SITE_ORIGIN,
   import.meta.env.VITE_APP_ORIGIN,
+  import.meta.env.VITE_DEMO_ORIGIN,
 );
 
 export const hostRole = siteOrigins.hostRole;
 export const appUrl = siteOrigins.appUrl;
 export const siteUrl = siteOrigins.siteUrl;
+export const demoUrl = siteOrigins.demoUrl;

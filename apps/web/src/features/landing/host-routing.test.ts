@@ -15,7 +15,7 @@ const resolve = (
   });
 
 describe('resolveHostRoute', () => {
-  it.each(['/', '/courses', '/how-it-works/'])(
+  it.each(['/', '/courses', '/ai', '/ai/courses/', '/ai/demo', '/catalog', '/how-it-works/'])(
     'renders public site path %s without auth',
     (pathname) => {
       expect(resolve({ role: 'site', pathname })).toEqual({ type: 'render', auth: undefined });
@@ -76,6 +76,24 @@ describe('resolveHostRoute', () => {
       reloadDocument: true,
     });
   });
+
+  it.each(['/ai', '/ai/courses', '/ai/demo', '/catalog'])(
+    'sends app visitors on %s to the public site',
+    (pathname) => {
+      expect(resolve({ role: 'app', pathname, search: '?ref=launch' })).toEqual({
+        type: 'redirect',
+        href: siteUrl(`${pathname}?ref=launch`),
+        reloadDocument: true,
+      });
+    },
+  );
+
+  it.each(['/ai/', '/ai/courses', '/ai/demo/', '/catalog'])(
+    'renders combined-host public page %s before auth',
+    (pathname) => {
+      expect(resolve({ role: 'combined', pathname })).toEqual({ type: 'render', auth: undefined });
+    },
+  );
 
   it('renders signed-in app routes', () => {
     const auth = { authRequired: true, authenticated: true };

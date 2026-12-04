@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { publicCourses } from './courses-data.js';
 import {
   LandingFinalCta,
@@ -6,10 +7,11 @@ import {
   SkipLink,
   useDocumentTitle,
 } from './landing-chrome.js';
+import { PUBLIC_PATHS } from './public-paths.js';
 import './landing.css';
 
 export function PublicCoursesPage() {
-  useDocumentTitle('Courses · Open Academy');
+  useDocumentTitle('Syllabus · AI Academy · Open Academy');
 
   return (
     <div className="landing min-h-screen bg-(--landing-bone) text-(--landing-ink) antialiased">
@@ -21,15 +23,21 @@ export function PublicCoursesPage() {
           className="bg-(--landing-deep) text-(--landing-bone)"
         >
           <div className="mx-auto max-w-[1440px] px-6 pb-16 pt-10 lg:px-20 lg:pb-20 lg:pt-16">
+            <Link
+              className="mb-4 inline-flex rounded-sm text-base font-semibold text-(--landing-subline) underline underline-offset-4 hover:text-(--landing-bone) focus-visible:outline-2 focus-visible:outline-offset-4"
+              to={PUBLIC_PATHS.ai}
+            >
+              AI Academy overview
+            </Link>
             <h1
               className="max-w-[900px] text-[48px] leading-[1.05] font-medium tracking-[-0.03em] text-balance lg:text-[72px]"
               id="public-courses-title"
             >
-              Six courses, from vectors to LLMs
+              AI Academy syllabus
             </h1>
             <p className="mt-5 max-w-[680px] text-[18px] leading-[1.5] text-(--landing-subline) text-pretty lg:text-[20px]">
-              Start with the maths, or start at Machine Learning Foundations and learn the maths as
-              each model needs it. Each topic opens once you have passed the topics it builds on.
+              Start with Machine Learning Foundations. It introduces the maths as you go. You can
+              also take Mathematics for Machine Learning on its own.
             </p>
           </div>
         </section>

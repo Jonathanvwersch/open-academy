@@ -1,49 +1,41 @@
+import { Link } from '@tanstack/react-router';
+import { Button } from '@/components/ui/button.js';
 import homeScreenshot from './assets/landing-home.webp';
 import lessonScreenshot from './assets/landing-lesson.webp';
 import placementScreenshot from './assets/landing-placement.webp';
-import tutorScreenshot from './assets/landing-tutor.webp';
-import {
-  LandingFinalCta,
-  LandingFooter,
-  LandingHeader,
-  SkipLink,
-  useDocumentTitle,
-} from './landing-chrome.js';
+import { LandingFooter, LandingHeader, SkipLink, useDocumentTitle } from './landing-chrome.js';
+import { PUBLIC_PATHS } from './public-paths.js';
 import './landing.css';
 
 const steps = [
   {
-    title: 'Start where you are',
+    title: 'Mastery learning',
+    summary: 'Build on topics you’ve mastered.',
     description:
-      'Each course offers a short placement check. Topics you already know are marked done, so you start at the first one you need. New to the subject? Start from the beginning instead.',
+      'A new topic opens once you’ve passed its prerequisites. The placement check gives you credit for material you already know.',
     image: placementScreenshot,
     alt: 'Course page with the placement check',
   },
   {
-    title: 'Learn one topic at a time',
+    title: 'Worked examples and practice',
+    summary: 'Study a worked example, then solve a problem yourself.',
     description:
-      'A lesson has up to four short steps. Each step explains one idea, works an example line by line, then asks questions that are marked straight away.',
+      'Each step starts with a worked example. Then you solve similar problems and get feedback on your answers. A quiz at the end checks whether you can use what you’ve learned on your own.',
     image: lessonScreenshot,
     alt: 'Lesson: Dot product and cosine similarity',
   },
   {
-    title: 'Ask the tutor',
+    title: 'Spaced repetition',
+    summary: 'Review earlier topics with spaced repetition.',
     description:
-      'The tutor sits beside every lesson and knows which lesson you are on. Ask it to explain a line again, give you a hint, or check your working.',
-    image: tutorScreenshot,
-    alt: 'Lesson with the tutor panel open',
-  },
-  {
-    title: 'Reviews come back before you forget',
-    description:
-      'When you pass a topic, it returns for review a few days later, then at longer gaps. Reviews mix several topics, and passing a harder topic counts as practice for the topics under it. Learn lists them each day, before your next new topic.',
+      'How well you do on a review determines when the topic comes back. Reviews mix questions from different topics so you practise choosing which method to use.',
     image: homeScreenshot,
-    alt: "Learn: today's plan with streak and next up",
+    alt: 'The Learn page with a study plan and upcoming reviews',
   },
 ];
 
 export function HowItWorksPage() {
-  useDocumentTitle('How it works · Open Academy');
+  useDocumentTitle('How learning works · Open Academy');
 
   return (
     <div className="landing min-h-screen bg-(--landing-bone) text-(--landing-ink) antialiased">
@@ -59,12 +51,23 @@ export function HowItWorksPage() {
               className="max-w-[900px] text-[48px] leading-[1.05] font-medium tracking-[-0.03em] text-balance lg:text-[72px]"
               id="how-it-works-title"
             >
-              How Open Academy works
+              How learning works
             </h1>
             <p className="mt-5 max-w-[640px] text-[18px] leading-[1.5] text-(--landing-subline) text-pretty lg:text-[20px]">
-              Each day you open it, Open Academy tells you what to do next: the reviews that are
-              due, then one new topic. Here is what each part does.
+              Open Academy draws on three methods from learning science.
             </p>
+            <ul className="mt-3 list-disc space-y-1 ps-6 text-lg leading-relaxed text-(--landing-subline) marker:text-(--landing-tagline)">
+              {steps.map((step, index) => (
+                <li key={step.title}>
+                  <a
+                    className="rounded-sm underline decoration-(--landing-tagline)/60 underline-offset-4 hover:text-(--landing-bone) focus-visible:outline-2 focus-visible:outline-offset-4"
+                    href={`#how-step-${index + 1}`}
+                  >
+                    {step.summary}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -98,9 +101,13 @@ export function HowItWorksPage() {
               </div>
             </section>
           ))}
+          <Button
+            asChild
+            className="mb-16 h-12 rounded-full bg-(--landing-deep) px-6 text-base font-semibold text-(--landing-bone) hover:bg-(--landing-ink) focus-visible:ring-(--landing-deep)"
+          >
+            <Link to={PUBLIC_PATHS.catalog}>Browse courses</Link>
+          </Button>
         </div>
-
-        <LandingFinalCta />
       </main>
       <LandingFooter />
     </div>

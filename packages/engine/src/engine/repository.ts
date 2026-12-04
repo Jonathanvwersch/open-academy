@@ -82,7 +82,8 @@ export class EngineLearnerRepository {
     const settings = await this.settings();
     if (!settings) return [];
     if (settings.studySetInitializedAt) this.studySetInitialized = true;
-    if (!this.studySetInitialized) {
+    const demo = settings.prefs.demo === true;
+    if (!this.studySetInitialized || (demo && (await this.courseEnrollments()).length === 0)) {
       const [enrollments, masteryRows, lessonRunRows] = await Promise.all([
         this.courseEnrollments(),
         this.store.listMastery(this.userId),
@@ -93,6 +94,7 @@ export class EngineLearnerRepository {
         enrollments,
         masteryRows.map(({ conceptId, state }) => ({ conceptId, state })),
         lessonRunRows.map(({ conceptId }) => ({ conceptId })),
+        demo,
       );
       if (backfill.length > 0) {
         const startedAt = now();

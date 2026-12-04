@@ -24,6 +24,32 @@ describe('createSiteOrigins', () => {
     expect(origins.hostRole()).toBe('app');
   });
 
+  it('uses the hosted guest demo on the official public site', () => {
+    const origins = createSiteOrigins();
+
+    expect(origins.demoUrl('https://openacademy.dev')).toBe(
+      'https://open-academy-demo.vercel.app/',
+    );
+    expect(origins.demoUrl('https://academy.example.org')).toBeUndefined();
+  });
+
+  it('uses a configured demo and avoids linking to the current origin', () => {
+    const origins = createSiteOrigins(
+      'https://learn.example.org',
+      'https://app.example.org',
+      'https://try.example.org/',
+    );
+
+    expect(origins.demoUrl('https://learn.example.org')).toBe('https://try.example.org/');
+    expect(origins.demoUrl('https://try.example.org')).toBeUndefined();
+  });
+
+  it('ignores a demo URL that cannot serve a web app', () => {
+    expect(
+      createSiteOrigins(undefined, undefined, 'file:///demo').demoUrl('https://example.org'),
+    ).toBeUndefined();
+  });
+
   it.each([
     [undefined, 'https://app.openacademy.dev'],
     ['https://openacademy.dev', undefined],

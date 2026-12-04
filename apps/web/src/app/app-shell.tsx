@@ -9,7 +9,7 @@ import { PageSkeleton } from '../components/skeletons.js';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '../components/ui/sidebar.js';
 import { TooltipProvider } from '../components/ui/tooltip.js';
 import { authQueryOptions } from '../features/auth/queries.js';
-import { isPublicPath, normalizePath, PUBLIC_PATHS } from '../features/landing/public-paths.js';
+import { isPublicOnlyPath, isPublicPath, normalizePath } from '../features/landing/public-paths.js';
 import { TutorContextProvider } from '../features/tutor/tutor-sidebar.js';
 import { hasAppShellHint } from '../lib/app-shell-hint.js';
 import { readBrowserStorage, writeBrowserStorage } from '../lib/browser-storage.js';
@@ -135,7 +135,7 @@ export function RootLayout() {
   if (
     role === 'site' ||
     normalizedPath === '/login' ||
-    normalizedPath === PUBLIC_PATHS.howItWorks ||
+    isPublicOnlyPath(pathname) ||
     isSignedOutPublicPath
   ) {
     return (

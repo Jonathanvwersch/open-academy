@@ -34,6 +34,8 @@ The check stops a course that has a missing topic, a prerequisite cycle, or a qu
 
 Topic IDs are global. A topic in one course can use a topic from a different course as a prerequisite.
 
+A new demo learner starts with the pack’s default course, or its first course if no default is set. Opening Learn shows the plan. Selecting Start learning creates the first study session. Returning guests keep their course choices.
+
 ## 3. Unlocking (`graph/`)
 
 A topic unlocks only when its full chain of hard prerequisites is complete. **[MA]** The engine checks every level of the chain, not only the direct prerequisites.

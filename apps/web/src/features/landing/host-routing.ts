@@ -1,4 +1,4 @@
-import { isPublicPath, normalizePath, PUBLIC_PATHS } from './public-paths.js';
+import { isPublicOnlyPath, isPublicPath, normalizePath } from './public-paths.js';
 
 type HostAuth = {
   authRequired: boolean;
@@ -44,15 +44,15 @@ export function resolveHostRoute({
     };
   }
 
-  if (role === 'app' && normalizedPath === PUBLIC_PATHS.howItWorks) {
+  if (role === 'app' && isPublicOnlyPath(pathname)) {
     return {
       type: 'redirect',
-      href: siteUrl(PUBLIC_PATHS.howItWorks),
+      href: siteUrl(`${normalizedPath}${search}`),
       reloadDocument: true,
     };
   }
 
-  if (role === 'combined' && (normalizedPath === '/login' || normalizedPath === '/how-it-works')) {
+  if (role === 'combined' && (normalizedPath === '/login' || isPublicOnlyPath(pathname))) {
     return { type: 'render', auth: undefined };
   }
 
