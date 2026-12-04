@@ -1,0 +1,46 @@
+# Independent answers for dot-product
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `dot-weighted-total-basics` — c. Sum corresponding products to reduce to a scalar.
+- `dot-arrow-alignment-basics` — c. The sign is the sign of cosθ when both lengths are positive.
+- `dot-direction-only-basics` — d. Normalize both vectors then compare their directions by the dot product.
+- `dotp-total` — a. 4−10+18=12.
+- `dotp-total-template` — 0. 15−15=0.
+- `dotp-model` — a. Holding area fixed isolates the marginal bedroom coefficient of 2.
+- `dotp-quiz-backwards` — 2. 15−w=13.
+- `dotp-order` — a. Area contributes 4×0.5=2, bedroom contributes 1×2=2.
+- `dotp-negative-weight` — a. The coefficient on age is −1.
+- `dotp-why-total` — a. Each contribution is a number of points.
+- `dotp-why-shadow` — a. (7,1)−(3,4)=(4,−3) is perpendicular to (6,8), and (3,4) points along b with norm 5.
+- `dotp-sign` — a. The dot product equals the negative horizontal component value of the leftward arrow, i.e. its x coordinate is below zero.
+- `dotp-alignment-template` — 3. 1×3+1×0.
+- `dotp-right-angle` — a. With both lengths positive, cosθ=0 gives a right angle.
+- `dotp-projection` — 6. 3×2.
+- `dotp-reverse` — a. a·(−b)=−6.
+- `dotp-corridor` — 10. (6+44)/5=10.
+- `dotp-why-not-lengths` — a. The arrows are antiparallel and their product is −4.
+- `dotp-cosine` — 0.96. 24/25.
+- `dotp-cosine-template` — 0.960. 24/25.
+- `dotp-dot-from-cos` — 3. 2×3×0.5.
+- `dotp-scaling` — a. Positive doubling multiplies numerator and denominator by two.
+- `dotp-zero` — a. The zero vector has zero norm and no direction.
+- `dotp-attention` — a. Scaling one factor multiplies each summand by three, giving 6.
+- `dotp-position` — a. Scaling counts by ten preserves the two word proportions.
+- `dot-check-1` — 12. 4−10+18=12.
+- `dot-faded-cos` — 0.96. Dot 24 divided by length product 25.
+- `dot-cos-core` — 0.5. The numerator is 1 and length product is 2.
+- `dot-review-zero` — a. Nonzero vectors at a right angle have zero dot product and conversely.
+- `dot-review-weighted` — 3. 6−4+1.
+- `dot-transfer-attention` — a. Increasing magnitude multiplies the dot without changing angle.
+- `dot-explain` — The sign distinguishes acute, right and obtuse angles; parallel alignment is positive and opposed alignment negative. The dot equals both lengths times the angle's cosine, so increasing the length at fixed acute angle increases the score. Dividing by both norms gives cosine similarity and removes this scale effect.
+- `dot-recall-weighted-total-say` — Multiply matching coordinates, then sum. Features must align with the coordinates or coefficients they are meant to match.
+- `dot-recall-weighted-total-contrast` — b. For a positive increase in age, the negative weight subtracts from the total.
+- `dot-recall-weighted-total-formula` — a_1*b_1+a_2*b_2.
+- `dot-recall-alignment-say` — Multiply the signed scalar projection of a along b by the length of b. A negative projection, corresponding to an angle greater than 90°, gives a negative dot product.
+- `dot-recall-alignment-contrast` — c. The direction of b and thus the scalar projection onto its unit direction stay fixed.
+- `dot-recall-alignment-formula` — s*L.
+- `dot-recall-direction-only-say` — It compares the directions of nonzero vectors. Divide the dot product by the product of their lengths, cancelling magnitude and leaving the cosine of the angle.
+- `dot-recall-direction-only-contrast` — b. Same direction, possibly different lengths.
+- `dot-recall-direction-only-formula` — d/(u*v).
+- `dot-review-wind-bearing` — b. Compare angle via cosines normalized for the differing wind speeds.

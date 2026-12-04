@@ -53,7 +53,7 @@ exercises:
           id: b,
           text: "Positive means their tips are far apart, and negative means they are close.",
           correct: false,
-          feedback: "Distance between tips is never negative, but a dot product can be.",
+          feedback: "Two identical unit vectors have coincident tips and a positive dot product of 1.",
         }
       - {
           id: c,
@@ -398,9 +398,9 @@ exercises:
     options:
       - {
           id: a,
-          text: "It is minus 6 because every product changes sign.",
+          text: "It is minus 6 because reversing one vector multiplies the dot product by minus one.",
           correct: true,
-          feedback: "Reversing one vector changes every product sign.",
+          feedback: "Each component product is multiplied by −1, so their sum is multiplied by −1 too.",
         }
       - {
           id: b,
@@ -832,7 +832,7 @@ exercises:
     knowledge_point: dot-arrow-alignment
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, how does a projection give the dot product, and when is the dot product negative?
+    prompt: For two nonzero vectors, how does a signed scalar projection give their dot product, and when is the result negative?
     rubric:
       - id: meaning
         criterion: Explain that the dot product is the signed scalar component of the first vector along the second times the second vector’s length.

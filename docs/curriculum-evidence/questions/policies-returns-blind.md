@@ -1,0 +1,42 @@
+# policies-returns blind solutions
+
+Seed 1. Recorded from learner-visible packets before opening the keys.
+
+- `dx-rl-2` — 2.62 = 1+.9²×2.
+- `pr-policy-basics` — a — The probabilities of choosing the available actions.
+- `pr-policy-self` — b — Left takes the probability remaining after right's $0.8$.
+- `pr-policy-tool` — c — $\pi(2)=\text{right}$.
+- `pr-policy-complement` — 0.2
+- `pr-policy-interpret` — b — Each choice selects right with probability $0.7$.
+- `pr-policy-mistake` — a — The two probabilities total more than one.
+- `pr-policy-deterministic` — 0
+- `pr-policy-new` — c — Deterministic, because its chosen action is fixed.
+- `pr-return-basics` — b — The weighted sum of rewards still to come after time $t$.
+- `pr-return-self` — a — Two rewards precede it, so its weight has two factors of $0.9$.
+- `pr-return-tool` — c — $r_2+\gamma r_3$
+- `pr-return-template` — 6.38 = −1+0.9+6.48.
+- `pr-return-later` — 6.2
+- `pr-return-mistake` — b — Each reward got one extra factor of $\gamma$.
+- `pr-return-interpret` — c — No rewards remain after the episode ends.
+- `pr-return-new` — 1 = −1+2.
+- `pr-discount-basics` — a — It gives that reward a larger weight in the return.
+- `pr-discount-self` — c — The weighted exit reward rises by more than the second penalty increases in magnitude.
+- `pr-discount-tool` — b — $\gamma=1$
+- `pr-discount-template` — 4.86
+- `pr-discount-endpoints` — −3
+- `pr-discount-mistake` — a — The return falls because the later penalty gets more weight.
+- `pr-discount-runs` — b — Either policy could have the higher long-run average return.
+- `pr-discount-continuing` — a — The total keeps growing without a finite limit.
+- `pr-discount-patrol` — b — Set $\gamma=0.9$ and keep the rewards at $+1$.
+- `pr-discount-patrol-total` — 10 = 2/(1−.8).
+- `pr-discount-new` — 3.5 = 4−(−2−.5+3).
+- `pr-explain-trip` — Choose right in every nonterminal state. Alternatively flip a fair coin for left/right at each visit; RRR has positive probability. Its return is −1−.9+.81×10=6.2.
+- `pr-recall-choose-actions-say` — Rule mapping the state to action choices. A stochastic policy assigns a probability to each available action given the state.
+- `pr-recall-choose-actions-contrast` — a — The probability of choosing right on tile 2
+- `pr-recall-choose-actions-formula` — pi(a|s)
+- `pr-recall-add-rewards-say` — Discounted sum of future rewards starting at r_(t+1) with weight one, followed by successive powers of gamma up to termination or convergence.
+- `pr-recall-add-rewards-contrast` — a — $r_{t+1}$, with weight $1$
+- `pr-recall-add-rewards-formula` — x+gamma*y+gamma^2*z
+- `pr-recall-weight-delay-say` — It increases the weights of distant rewards. Larger contributions from negative rewards can pull the sum down.
+- `pr-recall-weight-delay-contrast` — a — The ordinary sum of the remaining rewards
+- `pr-recall-weight-delay-formula` — gamma^2*r

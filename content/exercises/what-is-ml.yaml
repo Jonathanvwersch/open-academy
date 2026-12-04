@@ -108,7 +108,7 @@ exercises:
         text: "Its own predictions, with no answers to check"
         correct: false
         category: misunderstood_definition
-        feedback: "Without known answers it could not tell whether a prediction was too high or too low."
+        feedback: "A prediction alone gives no target against which to measure its error."
     solution: "Supervised learning fits a rule to examples whose correct answers, the targets, are known."
   - id: ml-why-not-hand
     dimension: conceptual
@@ -283,7 +283,7 @@ exercises:
         text: Lower the weights a little, because the error of £310k minus £330k is negative
         correct: false
         category: incorrect_reasoning
-        feedback: A negative error means the prediction is too low, so the weights must go up to raise it.
+        feedback: With positive measurements, lowering all the weights would make this underprediction even larger.
       - id: c
         text: Change the recorded sale price to £310k, so the data matches the model
         correct: false
@@ -330,7 +330,7 @@ exercises:
       - id: a
         text: "They tell us how a small change to a weight affects the loss."
         correct: true
-        feedback: "Derivatives say whether nudging a weight up makes the loss rise or fall."
+        feedback: "A derivative gives the local slope with respect to a weight. Its sign gives a first-order direction when the slope is nonzero."
       - id: b
         text: "They keep track of the measurements used to make each prediction."
         correct: false
@@ -373,7 +373,7 @@ exercises:
         text: "Each training house can be used only once, so there are none left over for checking"
         correct: false
         category: misunderstood_definition
-        feedback: "Training houses are reused many times during training."
+        feedback: "A training house can be used more than once. Testing on held-out houses checks how the fitted rule handles new examples."
     solution: "A model can fit the training houses closely by using details unique to those examples, so its training error can look low while its predictions for new houses remain poor. Testing houses it never saw checks whether it learned a pattern that carries over."
   - id: ml-to-robots-basics
     dimension: conceptual
