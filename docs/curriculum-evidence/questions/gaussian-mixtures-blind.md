@@ -1,0 +1,48 @@
+# Independent answers for gaussian-mixtures
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `gmm-density-basics` — b. Prior probability of component identity.
+- `gmm-density-why` — c. If heights both equal h, weights w and 1−w sum contributions to h.
+- `gmm-density-template` — 0.122=.3×.22+.7×.08.
+- `gmm-density-peak` — 0.140. (0.25+0.75 exp(−2))/sqrt(2π)≈.14023.
+- `gmm-density-area` — a. Gaussian density integrates to 1, so weighted area equals its weight.
+- `gmm-density-code` — weight * height.
+- `gmm-resp-basics` — c. Conditional model probability of component given observed score.
+- `gmm-resp-why` — a. Compare prior-weighted heights; greater numerator has greater posterior for shared denominator.
+- `gmm-resp-template` — 0.444. .06/(.06+.075)=4/9.
+- `gmm-resp-rare` — 0.75=.027/(.027+.009).
+- `gmm-resp-hard` — b. 3 is closer to 4; mixture retains .55,.45.
+- `gmm-resp-code` — 0.5=.25/(.05+.25+.20).
+- `gmm-fit-basics` — b. Responsibilities stay fixed as the parameters are re-estimated.
+- `gmm-fit-why` — c. Effective count equals sum of the component's responsibility shares, here one.
+- `gmm-fit-template` — 2.667=(.375×8)/1.125.
+- `gmm-fit-var` — 3=.25×9+.75×1.
+- `gmm-fit-count` — 0.3=(.25+.5+.15)/3.
+- `gmm-fit-equal` — 4. Equal responsibility cancels and common mean (1+3+8)/3.
+- `gmm-fit-code` — total / count.
+- `gmm-cycle-basics` — a. Use the updated parameters to recompute posterior weights.
+- `gmm-cycle-why` — b. Independent observations contribute a log-density each even when identical.
+- `gmm-cycle-template` — 9. New −4 minus old −13.
+- `gmm-cycle-log` — −6=−2−4.
+- `gmm-cycle-collapse` — a. Density at its mean grows as 1/σ, while other points still receive positive density.
+- `gmm-cycle-code` — 2. −7−(−9).
+- `gmm-review-duplicates` — b. Identical densities share total weight; individual responsibilities and weighted heights can change.
+- `gmm-review-restart` — c. Higher observed training likelihood wins that criterion, without global optimum guarantee.
+- `gmm-review-split` — 0.667=(.12+.04)/.24.
+- `gmm-review-centre` — 3. New mean .5+4+2.5=7, up from 4.
+- `gmm-review-weight-code` — 0.625=2.5/4.
+- `gmm-review-normalize-code` — sum(parts).
+- `gmm-density-say` — A convex combination of Gaussian densities: multiply each density by a nonnegative mixture weight and sum; weights must sum to one.
+- `gmm-density-contrast` — b. Density is summed weighted component heights.
+- `gmm-density-formula` — w*a+(1-w)*b.
+- `gmm-resp-say` — Posterior probability that the component generated the observed score. Divide that component's prior-weighted density at the score by the sum of all weighted component densities there.
+- `gmm-resp-contrast` — c. Responsibility is the normalized weighted height.
+- `gmm-resp-formula` — b/(a+b).
+- `gmm-fit-say` — Hold the responsibility matrix fixed and maximize expected complete-data log likelihood with respect to weights, component means and variances, using weighted sufficient statistics.
+- `gmm-fit-contrast` — b. Sum is effective count.
+- `gmm-fit-formula` — (a*x+b*y)/(a+b).
+- `gmm-cycle-say` — Use current parameters to compute posterior component probabilities per observation (E); use those fixed probabilities to reestimate component weights, means and variances (M), and use the updated parameters in the next E-step.
+- `gmm-cycle-contrast` — c. Sum log mixture densities over all independent observations.
+- `gmm-cycle-formula` — log(p)+log(q).
+- `gmm-final` — At each score sum the two component densities multiplied by their nonnegative weights, whose sum is one. For each observation normalize those weighted heights into posterior responsibilities. With responsibilities fixed, update weights by effective count divided by sample size, means by weighted score averages, and variances by weighted squared deviations from the updated means. Iterate using the new parameters.

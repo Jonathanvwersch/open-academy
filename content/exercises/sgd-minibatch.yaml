@@ -320,7 +320,7 @@ exercises:
           correct: false,
           feedback: "Keep the learned parameters between epochs; shuffle only the example order.",
         }
-    solution: "Shuffling changes the groups and their update order without changing any example's target. This avoids repeating the same sorted sequence, but does not guarantee a better gradient."
+    solution: "Shuffling changes the groups and their update order without changing any example's target. This randomizes the sorted sequence, although a shuffle can reproduce a previous order."
   - id: sgm-noise-basics
     dimension: conceptual
     type: mc
@@ -522,12 +522,6 @@ exercises:
           the full-data loss.
         weight: 1
         required: true
-      - id: larger-batches
-        criterion:
-          Mention that larger batches usually give steadier gradient estimates but need more examples and memory
-          per update.
-        weight: 0.5
-        required: false
     exemplar: "Full-batch descent checks every training example before moving. Minibatch descent averages only a chosen group's gradients, all at the current parameters, then subtracts the learning rate times that average. Each batch produces one update; using all the examples once completes an epoch, after which we shuffle and continue from the learned parameters. Small batches need fewer examples before moving but can point against the full gradient, so even correct arithmetic can raise full-data loss. Bigger batches generally give steadier directions but need more examples and usually more memory per update."
     solution: "The update rule stays the same. Changing which examples supply the gradient can change the actual step. One epoch can contain many batch updates, and sampling noise trades cheaper updates against less reliable directions."
   - id: sgm-recall-batch-say
@@ -606,7 +600,7 @@ exercises:
     knowledge_point: sgm-count-passes
     difficulty: 1
     est_minutes: 0.5
-    prompt: "You just finished the first epoch of minibatch training on data sorted by target. How can you keep learning while avoiding the same groups and update order in the next epoch?"
+    prompt: "You just finished the first epoch of minibatch training on data sorted by target. How can you continue from what the model has learned and randomise the order in which examples enter the next epoch?"
     options:
       - id: a
         text: "Start from the initial parameters and shuffle the examples."
@@ -615,7 +609,7 @@ exercises:
       - id: b
         text: "Keep the current parameters and reuse the same order."
         correct: false
-        feedback: "Keeping the parameters continues learning, but shuffling avoids repeating the same batches and update order."
+        feedback: "Keeping the parameters continues learning, but shuffling randomizes batch membership and update order."
       - id: c
         text: "Keep the current parameters and shuffle the examples."
         correct: true

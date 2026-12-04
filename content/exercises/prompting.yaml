@@ -536,7 +536,7 @@ exercises:
       p: { min: 200, max: 800, step: 100 }
       m: { min: 20, max: 60, step: 10 }
     answer_expr: n * (p + m)
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: p + n * m
         category: misunderstood_definition

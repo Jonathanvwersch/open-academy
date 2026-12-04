@@ -1,0 +1,49 @@
+# Experimental-design blind responses
+
+Seed 1 learner packets, keys withheld.
+
+- `ed-baseline-basics` — a | Comparator evaluated by a common metric.
+- `edp-baseline-self-explain` — d | Prior best is the stronger comparator; a gain over the mean alone can coexist with a loss to prior best.
+- `edp-which-baseline` — c | Same test cases needed to compare against the existing method.
+- `edp-mean-baseline-template` — 250 | Training mean 450; validation errors 10 and −20; (100+400)/2.
+- `edp-improvement-template` — 50 | 450−400.
+- `edp-percent` — 20 | (250−200)/250×100.
+- `edp-weak-baseline` — b | 450 exceeds 420 even though 450/2250=0.2.
+- `edp-robot-baseline` — a | Simple and strongest currently available baselines, same held-out requests.
+- `edp-recall-baseline-say` — Use a reference model for a common-data comparison; use a simple predictor and the strongest relevant existing model. | Benchmarks measure different kinds of gain.
+- `edp-recall-baseline-contrast` — d | Baseline.
+- `edp-recall-baseline-formula` — (b-n)/b | Relative error reduction.
+- `ed-one-change-basics` — c | Vary the factor studied with comparable data and training conditions.
+- `edp-one-change-self-explain` — b | Match training budget and tuning to isolate the contribution of inputs.
+- `edp-fair-run` — a | Adding age is the sole planned intervention.
+- `edp-fair-gain-template` — 40 | 450−410.
+- `edp-two-changes` — 40 | 600−560 while training duration is unchanged.
+- `edp-tune-which-set` — d | Select on validation then use the held-out test for the chosen model.
+- `edp-extra-tuning` — c | Give both comparable search budgets.
+- `edp-robot-control` — b | Control the day and the evaluation set while varying query length.
+- `edp-recall-control-say` — Keep the train and evaluation data, optimization budget, metric and other settings comparable while varying the factor under study so the score change can be attributed to it under these conditions. | Controlled comparison.
+- `edp-recall-control-contrast` — a | Confounded comparison cannot isolate the individual effects.
+- `edp-recall-control-contrast-tune` — d | Validation data.
+- `ed-ablation-basics` — c | Remove a part and compare with the complete method.
+- `edp-ablation-self-explain` — b | Compare same pipeline with just the named input removed.
+- `edp-rise-template` — 10 | 370−360.
+- `edp-most-important` — a | Removal raises error by 60 vs 5 or 30.
+- `edp-design-ablation` — d | Three leave-one-part-out runs from the full configuration.
+- `edp-ablation-from-errors` — 50 | (400+400+900+100)/4−400.
+- `edp-rise-near-zero` — c | A small increase suggests limited marginal benefit given the remaining inputs and this sample.
+- `edp-switch-off-step` — b | Compare same first stage and validation with vs without second stage.
+- `edp-recall-ablation-say` — Remove one component under otherwise matched conditions and measure the change from the full model. This estimates its contribution in that particular setup. | Conditional contribution.
+- `edp-recall-ablation-contrast` — a | Specifically a feature ablation; the ablated version can also serve as a baseline, so “baseline comparison” is broadly defensible.
+- `edp-recall-ablation-formula` — a-f | Ablated minus full error.
+- `ed-seeds-basics` — d | Seed initializes the pseudorandom stream; same generator and sequence of calls can repeat it.
+- `edp-seeds-self-explain` — c | Consistent sign on all three paired differences rather than two.
+- `edp-spread-template` — 90 | 420−330.
+- `edp-gap-template` — 30 | Differences 45,15,30 average 30.
+- `edp-believe-gap` — b | B minus A 10,−30,−10 averages −10.
+- `edp-best-seed` — a | Use matched seeds and show variation; picking only best run is biased.
+- `edp-final-test` — d | Fix all choices before evaluating held-out test.
+- `edp-robot-seeds` — c | 8,8,8,12 average 9 all positive.
+- `edp-recall-seeds-say` — A seed can reproduce a sequence of pseudorandom choices with the same implementation. Compare scores at matched seeds, report mean paired difference and examine spread and direction across seeds. | Variability and matched runs.
+- `edp-recall-seeds-contrast` — b | Dispersion across seeds.
+- `edp-recall-seeds-formula` — (r+s-p-q)/2 | Means over paired seeds.
+- `ed-explain` — Compare with the prior best using the same split, metric, training and tuning budgets; select settings on validation and evaluate the chosen model on untouched test data. Remove each part separately while keeping the other in place, and repeat the comparisons across matched seeds to inspect the differences and their spread. | Factor isolation and independent test.

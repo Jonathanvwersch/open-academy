@@ -47,3 +47,5 @@ Seed-1 blind answers were saved before reveal. Checked the minimax objective, al
 - `gan-recall-failures-formula` · solution, variables, answer — Penalize a small discriminator probability of real. Submitted blind response to the grader: 1.
 
 Independent post-correction recheck. In gan-two-networks-basics, the original GAN uses z drawn from the prior, a sample G(z), and a probabilistic real/fake classifier D. This scope supports choice a; label prediction/compression, input noising/denoising and explicit density estimation are distinct from the original game. In gan-recall-minimax-say, write p and q for the two densities at a point. Maximizing p log D + q log(1−D) gives D=p/(p+q) for p,q>0 and the corresponding boundary optimum when exactly one is zero. If p=q>0 this is 1/2. If p=q=0 the objective gives no preference there. The revised prompt and exemplar state the necessary domain.
+
+Executed displayed Python and each accepted completion with fixed independent expected outputs. gan-two-networks-code-read (stdout 0.5), gan-alternating-code-complete (11 forms), gan-failures-code-read (stdout 1.8), gan-review-impl-1 (stdout 0.2).

@@ -1,0 +1,46 @@
+# Independent answers for pytorch-basics
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `ptb-tensors-basics` — a. Shape lists dimension lengths.
+- `ptb-tensors-why` — a. (2,1) becomes (2,), dropping the explicit singleton feature axis.
+- `ptb-tensor-complete` — float.
+- `ptb-tensor-template` — 8=5×2−2.
+- `ptb-tensor-nesting` — c. Two singleton feature rows.
+- `ptb-tensor-read` — 14=2×4+3×2.
+- `ptb-tensor-transfer` — 2=3×2−4.
+- `ptb-linear-basics` — a. Compute predictions using current parameters.
+- `ptb-linear-why` — a. Specify known initial values independently of gradient calculation.
+- `ptb-linear-complete` — w * row[0] + b
+- `ptb-linear-template` — 8=2×3+2.
+- `ptb-linear-sizes` — a. Two input features feed one prediction per row.
+- `ptb-linear-read` — 5=3×2−1.
+- `ptb-linear-transfer` — 6. Features contribute 6−4=2, so bias 8−2.
+- `ptb-loss-basics` — b. Optimizer changes parameters based on gradients.
+- `ptb-loss-why` — a. The actual derivatives with respect to each parameter.
+- `ptb-loss-complete` — len(preds).
+- `ptb-loss-template` — 4=3−.25×(−4).
+- `ptb-loss-backward` — a. Backward computes gradient but does not apply it.
+- `ptb-loss-read` — 10=(4+16)/2.
+- `ptb-loss-transfer` — 4. Gradient 2×(5−1)=8, update 5−.125×8.
+- `ptb-loop-basics` — a. Clear, forward, loss, backward, update.
+- `ptb-loop-why` — a. Earlier predictions used earlier parameters; recalculate fresh predictions.
+- `ptb-loop-complete` — grad_w = grad_b = 0.0
+- `ptb-loop-template` — 2. Updated w=1.5,b=.5.
+- `ptb-loop-stale` — a. −4+(−2)=−6.
+- `ptb-loop-read` — 4.0. loss computed when prediction was 1 and target 3.
+- `ptb-loop-transfer` — 1. Gradients w=−16,b=−8 train to w=2,b=1, prediction 5 vs target 4.
+- `ptb-explain-loop` — Reset accumulator, predict with current parameters, evaluate loss against targets, compute gradients, then apply learning-rate-scaled updates. Backward alone only accumulates slopes, while update changes parameters. Clearing prevents earlier batches influencing this update.
+- `ptb-loop-dropout-mode` — b. Disabling tracking leaves training-mode behavior in effect.
+- `ptb-recall-tensor-say` — Examples occupy rows, features columns; shape reports row count and feature count.
+- `ptb-recall-tensor-contrast` — b. (3,2) and (6,1).
+- `ptb-recall-tensor-contrast2` — a. Floating-point parameters can represent fractional updates.
+- `ptb-recall-linear-say` — Compute weighted sum of features in a row plus bias. Training adjusts the weights and biases.
+- `ptb-recall-linear-contrast` — c. Seven input rows give seven output rows.
+- `ptb-recall-linear-formula` — w*x+b.
+- `ptb-recall-update-say` — Backward computes derivatives of loss with respect to parameters and stores or accumulates gradients; gradient descent subtracts learning rate times each gradient from its parameter.
+- `ptb-recall-update-contrast` — b. Only predictions and objective evaluated so far.
+- `ptb-recall-update-formula` — (e1^2+e2^2)/2.
+- `ptb-recall-loop-say` — The new weights need a fresh forward evaluation so loss and slopes reflect the current model. Reset accumulated gradients before each backward when the intended update uses only that iteration.
+- `ptb-recall-loop-contrast` — a. Stored loss came from predictions before update.
+- `ptb-recall-loop-contrast2` — c. Eval behavior and gradient tracking are independent modes.

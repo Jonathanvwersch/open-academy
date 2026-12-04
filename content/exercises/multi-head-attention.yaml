@@ -306,7 +306,7 @@ exercises:
       b: { min: 0, max: 5 }
       m: { min: 0, max: 5 }
       n: { min: 0, max: 5 }
-    constraints: ["b != m", "a + 2 * m - n != a + 2 * m + n"]
+    constraints: ["b != m", "n != 0", "b - m != n"]
     answer_expr: a + 2 * m - n
     tolerance: { abs: 0 }
     common_wrong:

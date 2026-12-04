@@ -21,7 +21,7 @@ exercises:
       - id: b
         text: It shrinks because each extra layer multiplies the current value by 0.5.
         correct: true
-        feedback: Repeated factors below 1 make activations vanish with depth.
+        feedback: Repeated factors with magnitude below 1 make activations vanish with depth.
       - id: c
         text: It stays fixed because all layers use the same weight.
         correct: false
@@ -102,7 +102,7 @@ exercises:
     common_wrong:
       - answer_expr: w*L
         category: math_error
-        feedback: "Multiply the slope factors for all layers, including the first."
+        feedback: "Multiply by the weight once per layer to get the final output."
       - answer_expr: w^(L-1)
         category: math_error
         feedback: Count every layer, including the first.
@@ -114,7 +114,7 @@ exercises:
         min: 1.5
         max: 3
         step: 0.5
-    constraints: ["w^L != w*L"]
+    constraints: ["w^L != w*L", "w*L != w^(L-1)"]
     answer_expr: w^L
   - id: wip-chain-slope
     dimension: math
@@ -200,17 +200,17 @@ exercises:
       A 20-layer network classifies documents. Training barely changes the first layers' weights,
       whose slopes are about a millionth of the last layer's slopes. Which explanation fits?
     solution:
-      Repeated factors below 1 shrink the slopes on the way back, so the early weights barely
+      Repeated factors with magnitude below 1 shrink the slopes on the way back, so the early weights barely
       change. This is vanishing gradients.
     options:
       - id: a
-        text: "Vanishing gradients: each layer multiplies the slope by a factor below 1 on the way back."
+        text: "Vanishing gradients: each layer multiplies the slope by a factor with magnitude below 1 on the way back."
         correct: true
         feedback:
-          Repeated factors below 1 shrink the slopes on the way back, so the early weights barely
+          Repeated factors with magnitude below 1 shrink the slopes on the way back, so the early weights barely
           change. This is vanishing gradients.
       - id: b
-        text: "Exploding gradients: each layer multiplies the slope by a factor above 1 on the way back."
+        text: "Exploding gradients: each layer multiplies the slope by a factor with magnitude above 1 on the way back."
         correct: false
         feedback: That would make early slopes larger, not smaller.
         category: incorrect_reasoning
@@ -259,7 +259,8 @@ exercises:
     prompt:
       What does LeCun initialization with a weight scale $a=1/\sqrt n$ for a neuron with $n$ inputs
       aim to do?
-    solution: For random weights of typical size $a$, scores have average square $na^2$ times the
+    solution:
+      For independent zero-mean weights of typical size $a$, scores have average square $na^2$ times the
       inputs'. Setting $a=1/\sqrt n$ makes that factor 1.
     options:
       - id: a
@@ -271,7 +272,7 @@ exercises:
         text: Keep the typical size of a layer's scores the same as its inputs.
         correct: true
         feedback:
-          For random weights of typical size $a$, scores have average square $na^2$ times the
+          For independent zero-mean weights of typical size $a$, scores have average square $na^2$ times the
           inputs'. Setting $a=1/\sqrt n$ makes that factor 1.
       - id: c
         text: Make every weight identical so the neurons produce matching outputs.
@@ -1054,7 +1055,7 @@ exercises:
       - id: c
         text: "Keep the typical size steady as weights change during training."
         correct: false
-        feedback: "Normalization rescales a layer’s outputs on each forward pass during training."
+        feedback: "Initialization sets the starting weight scale. Later updates can change it."
     solution: "He initialization uses larger starting weights to make up for the drop in typical size from ReLU."
   - id: wi-recall-init-formula
     dimension: math

@@ -1,0 +1,44 @@
+# Independent answers for lstm-gru
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `lg-grad-basics` — a. Local sensitivity to early state becomes tiny.
+- `lg-grad-worked` — b. Each of two links contributes its derivative .5.
+- `lg-grad-template` — 5/8 from three halves.
+- `lg-grad-local-slopes` — −1/4=4×.5×(−.5)×.25.
+- `lg-grad-clip` — 3=6×5/10.
+- `lg-grad-compare` — 64=2³/(.5³).
+- `lg-leak-basics` — a. Larger retention a leaves more a^t of the initial score.
+- `lg-leak-worked` — b. Prior average is input state at next step.
+- `lg-leak-template` — 5.25=.25×3+.75×6.
+- `lg-leak-slope` — 1/16=.25².
+- `lg-leak-code` — 5. States 4,6,5.
+- `lg-lstm-basics` — c. Output gate.
+- `lg-lstm-worked` — a. Small output gate scales activated memory.
+- `lg-lstm-template` — 1.5625=.5×3+.25×.25.
+- `lg-lstm-slope` — 3/8=.5×.75.
+- `lg-lstm-code` — forget*cell + write*candidate.
+- `lg-gru-basics` — b. Smaller reset attenuates old state in candidate, larger update keeps more directly.
+- `lg-gru-worked` — c. Direct carry through update gate.
+- `lg-gru-template` — .59375=.75×.75+.25×.125.
+- `lg-gru-cancel` — .25 since .5−4×r×.5=0.
+- `lg-gru-code` — .25=.5−2×(.25×.5).
+- `lg-grad-recall-words` — Early state has very small influence on final loss when products of local derivative magnitudes shrink across many time links.
+- `lg-grad-recall-contrast` — b. Chain-rule product of per-link slopes.
+- `lg-grad-recall-formula` — g*w^t.
+- `lg-leak-recall-words` — m_new=a*m+(1−a)*v, so higher a retains old state longer and slows adaptation to input.
+- `lg-leak-recall-contrast` — b. Fixed coefficient leaky average.
+- `lg-leak-recall-formula` — a*m+(1-a)*v.
+- `lg-lstm-recall-words` — Cell = forget×old cell + input gate×candidate. Hidden = output gate×tanh(cell).
+- `lg-lstm-recall-contrast` — b. Forget gate.
+- `lg-lstm-recall-formula` — f*c+b*a.
+- `lg-gru-recall-words` — Reset gate controls the old hidden contribution to candidate formation; update gate blends the resulting candidate with the old hidden state.
+- `lg-gru-recall-contrast` — b. Reset.
+- `lg-gru-recall-formula` — z*h+(1-z)*a.
+- `lg-review-clip` — a. .01 below threshold unchanged; norm 4 shrinks to 1 in same direction.
+- `lg-review-hide` — b. Retain, avoid writing and hide = forget high, input low, output low.
+- `lg-review-lstm-output` — −1/8=.25×(−.5).
+- `lg-review-gru-repeat` — 1/16: h1=.25, h2=.1875−.125=.0625.
+- `lg-review-gru-code` — −.125: intermediate .25 then .125−.25.
+- `lg-review-lstm-code` — .125, first stored .25 then half; printed cell not hidden.
+- `lg-final` — BPTT multiplies local derivatives, so many subunit factors attenuate the signal. The additive cell recurrence has a direct path whose fixed-gate derivatives are forget gates, and near-one gates preserve gradients on that path. In the old-state-share convention GRU's update gate z blends z*h_old+(1−z)*candidate, with reset controlling old state entering candidate.

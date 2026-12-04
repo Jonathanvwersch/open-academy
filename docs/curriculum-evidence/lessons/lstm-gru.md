@@ -10,3 +10,27 @@
 | lstm-gru-gru-state — tldr L247, explain L251, One state and two gates L252, The share given to the old state L264, figure/accessible description L273, How the two routes differ L284, worked L289, Python L302 | Under the update-gate convention used here, the GRU retains z of the old state, and the complement weights its candidate. Candidate tanh(0)=0 and state .75×.5=.375, verified in code. |
 
 The objective, prerequisite recaps, introduction and closing summary were read against the passages above. Figures were rendered from the lesson SVGs and inspected with their accessible descriptions.
+
+## Closing summary claims
+
+| Summary occurrence | Worked or source passage above | Independent check |
+|---|---|---|
+| Bullet 1, L318 | lstm-gru-gradient-path | A repeated derivative .5 gives .5^T along a path. Gradient norm clipping can cap a large gradient but cannot recover a vanished one. |
+| Bullet 2, L319 | lstm-gru-leaky-state | An earlier input’s contribution decays in powers of α. At α near one, old information persists longer. |
+| Bullet 3, L320 | lstm-gru-lstm-cell | Direct LSTM cell retention multiplies the old cell by f; the output gate separately scales tanh(c). |
+| Bullet 4, L321 | lstm-gru-gru-state | With this update-gate convention z near one retains the old hidden state. The reset gate acts inside the candidate calculation. |
+
+## Opening, recap and knowledge-point locators
+
+Line numbers refer to the [lesson YAML](../../../content/lessons/lstm-gru.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+- Opening L11 (“A vanishing gradient occurs when loss slopes…”) → lstm-gru-gradient-path, L65 (“1. Find the local slopes. Each update scales the previous state…”).
+- Opening L13 (“Think of a classifier that reads a support…”) → lstm-gru-lstm-cell, L173 (“A long short-term memory (LSTM) cell keeps a separate memory c_t…”).
+- Recap L7, rnns. A recurrence h_t=f(h_(t−1),x_t) reuses parameters at successive positions. Backpropagation through time sums gradient contributions across uses. [Prerequisite lesson](../../../content/lessons/rnns.yaml).
+
+| Knowledge point | TLDR bullet line → supporting passage line | Figure and accessible-description occurrences |
+|---|---|---|
+| lstm-gru-gradient-path | L19 → L69, L20 → L69, L21 → L55 | L30, Starting state h0 and input refund feed into h1. State h1 and input… (visible labels include “refund”, h₂, loss slope) |
+| lstm-gru-leaky-state | L103 → L140, L104 → L140, L105 → L152 | L118, Multiply the old average by alpha and the new value by one minus… (visible labels include old average, × (1 − α), new average) |
+| lstm-gru-lstm-cell | L167 → L175, L168 → L173, L169 → L191 | L196, Multiply the old cell value by forget gate f and the candidate by… (visible labels include old cell, +, hidden state) |
+| lstm-gru-gru-state | L248 → L260, L249 → L286, L250 → L256 | L273, The old hidden state splits in two. On the upper route multiply it by… (visible labels include old state, × (1 − z), current input) |

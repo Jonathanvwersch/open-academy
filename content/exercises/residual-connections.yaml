@@ -169,6 +169,7 @@ exercises:
     prompt: "A residual block takes a single number as input. It has an identity shortcut and no operation after the sum. The loss slope arriving at the sum is ${{= g}}$. At the current input, the residual function has local derivative ${{= s}}$. What is the loss slope at the block input?"
     solution: "The shortcut contributes ${{= g}}$ and the layers contribute ${{= g}}\\cdot{{= s}}={{= g*s}}$. Adding them gives ${{= g*(1+s)}}$."
     params: { "g": { "min": 2, "max": 5 }, "s": { "min": 2, "max": 4 } }
+    constraints: ["g * s != g + s"]
     answer_expr: "g * (1 + s)"
     common_wrong:
       - answer_expr: "g * s"

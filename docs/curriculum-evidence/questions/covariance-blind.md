@@ -1,0 +1,44 @@
+- `cov-together-basics` — a — The average product of the deviations of $X$ and $Y$ from their means is positive.
+- `cov-together-why` — a — Every value is exactly one second from its expected value, so each deviation is $+1$ or $-1$.
+- `cov-together-sign` — a — It pulls the covariance down, because its product of deviations is negative.
+- `cov-together-template` — 1.5
+- `cov-together-shortcut-template` — -2
+- `cov-together-negative` — a — They forgot to subtract $E[X]\,E[Y]=6$, so the covariance is $0.6$.
+- `cov-together-self` — 4
+- `cov-together-cache` — 7.2
+- `cov-sample-basics` — a — The two deviations from the same observation.
+- `cov-sample-why` — a — Each has one time equal to its sample mean, so one of its deviations is zero.
+- `cov-sample-template` — 3
+- `cov-sample-divisor` — 4
+- `cov-sample-sorted` — a — Some products now combine values from two different users.
+- `cov-sample-negative` — -2
+- `cov-sample-tokens` — 12
+- `cov-correlation-basics` — a — The pairs lie on a falling straight line with probability one.
+- `cov-correlation-why` — a — The standard deviation of the writing time also grows by $1000$, so the factor cancels.
+- `cov-correlation-template` — -0.4
+- `cov-correlation-units` — a — The covariance is multiplied by $1000$ and the correlation stays the same.
+- `cov-correlation-curve` — a — $\operatorname{Cov}[X,Y]=0$, but $X$ and $Y$ are not independent.
+- `cov-correlation-line` — -1
+- `cov-correlation-features` — -0.4
+- `cov-matrix-basics` — a — The variance of each variable.
+- `cov-matrix-why` — a — It is the dot product of the first column of $C$ with the second column.
+- `cov-matrix-entry-template` — -4.5
+- `cov-matrix-read` — -0.2
+- `cov-matrix-symmetric` — a — $\begin{bmatrix}4&2\\2&9\end{bmatrix}$
+- `cov-matrix-total-template` — 20
+- `cov-matrix-total-sd` — 5
+- `cov-review-uncorrelated` — a — The sample shows little linear association. It could still show a curved relationship.
+- `cov-review-sample` — 5
+- `cov-explain` — Covariance averages the product of deviations from the two means, measuring their tendency to vary together. Correlation divides by both standard deviations, producing a unitless number between -1 and 1. Zero correlation rules out linear association, but a symmetric X and Y=X squared can be dependent with zero correlation.
+- `cov-recall-together-say` — Covariance is E[(X-E[X])(Y-E[Y])]. A positive sign means same-sign deviation products dominate on average, and a negative sign means opposite-sign products dominate.
+- `cov-recall-together-contrast` — a — $\operatorname{Cov}[X,X]$
+- `cov-recall-together-formula` — m-a*b
+- `cov-recall-sample-say` — Center each observation in its own column, multiply the paired deviations row by row, sum them and divide by n-1.
+- `cov-recall-sample-contrast` — a — Sorting the $y$ column on its own.
+- `cov-recall-sample-formula` — P/(n-1)
+- `cov-recall-correlation-say` — Correlation is covariance divided by the product of the two standard deviations. With finite positive variances it lies between -1 and 1 inclusive.
+- `cov-recall-correlation-contrast` — a — If $X$ and $Y$ are independent, their covariance is $0$.
+- `cov-recall-correlation-formula` — c/sqrt(u*v)
+- `cov-recall-matrix-say` — Entry (i,j) is Cov(X_i,X_j), with variances on the diagonal. Symmetry follows because each product of centered scalars is unchanged when its factors swap.
+- `cov-recall-matrix-contrast` — a — Row $3$, column $2$.
+- `cov-recall-matrix-formula` — a+b+2*c

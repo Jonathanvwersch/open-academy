@@ -9,3 +9,27 @@
 | act-slopes —  | Logistic slope s(1−s) peaks at 1/4 and is .045177 at 3. Nudging from 0 to .1 changes output by .024979. Tanh slope 1−tanh² and sigmoid both approach zero at large absolute scores. A negative ReLU preactivation stops the local gradient. |
 
 The objective, prerequisite recaps, introduction and closing summary were read against the passages above. Figures were rendered from the lesson SVGs and inspected with their accessible descriptions.
+
+## Closing summary claims
+
+| Summary occurrence | Worked or source passage above | Independent check |
+|---|---|---|
+| Bullet 1, L316 | act-stacking-stays-straight | Composing Wx+b with Vy+c gives VWx+(Vb+c). ReLU applied between them can produce a bend. |
+| Bullet 2, L317 | act-relu-sigmoid-tanh | The max formula yields zero at −1, whereas sigmoid and tanh approach their limits without reaching them for finite real inputs. |
+| Bullet 3, L318 | act-slopes | At zero sigmoid slope is .25 and tanh slope is 1. ReLU has distinct one-sided derivatives there. |
+| Bullet 4, L319 | act-slopes | The sigmoid and tanh derivatives tend to zero as the input magnitude grows. Inactive ReLU paths have zero local derivative under the stated convention. |
+
+## Opening, recap and knowledge-point locators
+
+Line numbers refer to the [lesson YAML](../../../content/lessons/activation-functions.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+- Opening L13 (“An activation function is the function a neuron…”) → act-relu-sigmoid-tanh, L152 (“The picture plots three such functions against a neuron's score…”).
+- Opening L15 (“Why do we need anything new? Real networks feed…”) → act-relu-sigmoid-tanh, L148 (“Training adjusts weights to reduce the loss, a number that…”).
+- Recap L7, perceptron. With score w·x+b, a threshold at zero partitions space by a hyperplane; the predicted label depends on the learner's stated tie convention. [Prerequisite lesson](../../../content/lessons/perceptron.yaml).
+- Recap L9, derivatives. For f(x)=x² the difference quotient is 2x+h and tends to 2x. The local change is 2xh plus the second-order remainder h². [Prerequisite lesson](../../../content/lessons/derivatives.yaml).
+
+| Knowledge point | TLDR bullet line → supporting passage line | Figure and accessible-description occurrences |
+|---|---|---|
+| act-stacking-stays-straight | L22 → L73, L23 → L91, L24 → L95 | L45, Output y against input x for two stacked rules. Without anything… (visible labels include −7, max(0, u) between: bends, 1) |
+| act-relu-sigmoid-tanh | L141 → L148, L142 → L148, L143 → L214, L144 → L214 | L155, ReLU, sigmoid and tanh plotted against the score z from −3 to 3. ReLU… (visible labels include ReLU, −1, 2) |
+| act-slopes | L227 → L233, L228 → L278, L229 → L278 | L240, The sigmoid curve with two tangent lines. At z = 0 the curve is… (visible labels include z = 0: slope 0.25, z, 4) |

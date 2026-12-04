@@ -38,3 +38,16 @@ The independent reviewer opened the three knowledge points, their worked example
 The “real sales rarely sit exactly on one line” sentence is a qualitative motivation. The illustrated fourth sale disproves universal exact linear fit but does not establish a frequency for real housing datasets. A version that says “real sales need not sit exactly on one line” would require only the demonstrated claim.
 
 **Recheck after revision.** The “When no line fits exactly” paragraph now introduces the fourth sale as an example. The unsupported assertion about frequency in real sales is gone. The fourth residuals and all three candidate lines are unchanged, so the independent numerical and SVG checks apply to this revision.
+
+## Opening, recap and knowledge-point locators
+
+Line numbers refer to the [lesson YAML](../../../content/lessons/what-is-ml.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+- Opening L8 (“Machine learning is the process of using data…”) → ml-what-it-is, L71 (“The fitted rule can give a price for an area it never saw. For a…”).
+- Opening L10 (“Why is that useful? Some tasks have a rule we…”) → ml-what-it-is, L69 (“Supervised learning fits a model to examples that pair inputs…”).
+
+| Knowledge point | TLDR bullet line → supporting passage line | Figure and accessible-description occurrences |
+|---|---|---|
+| ml-what-it-is | L17 → L69, L18 → L23, L19 → L71 | L34, Three past house sales plotted as area against price, with three… (visible labels include 50, price (£ thousands), sold for 300) |
+| ml-house-model | L113 → L213, L114 → L141, L115 → L143 | L150, The seven steps of the house-price model in Machine Learning… (visible labels include 1. Numbers, which way to move each…, checking) |
+| ml-to-robots | L233 → L239, L234 → L275, L235 → L283 | L242, House-price prediction and image classification side by side. House… (visible labels include House prices, Output, how poorly predictions…) |

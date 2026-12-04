@@ -1,0 +1,35 @@
+- `aip-intensity-basics` — b — The FLOPs performed per byte of memory traffic.
+- `aip-count-self-explain` — a — Each of the two inputs is read, and the output is written.
+- `aip-flops-template` — 36
+- `aip-traffic` — 52
+- `aip-intensity-template` — 1.43
+- `aip-missing-write` — b — The denominator should include an 8-byte output write.
+- `aip-reread` — c — It is half as large.
+- `aip-image-product` — 1.60
+- `aip-roofline-basics` — c — Its memory-supported rate lies below its compute ceiling.
+- `aip-roof-self-explain` — a — The computing units already set the lower rate limit.
+- `aip-ratio-template` — 30
+- `aip-memory-rate-template` — 300
+- `aip-compute-rate` — 3
+- `aip-equality` — b — Both ceilings have the same value.
+- `aip-add-ceilings` — c — The smaller ceiling should be used because both limits must be met.
+- `aip-measured-rate` — a — The implementation leaves some computing units idle.
+- `aip-robot-roof` — 240
+- `aip-reuse-basics` — b — Each weight read can contribute to calculations for more rows.
+- `aip-reuse-self-explain` — a — Its traffic assumption lets all the rows share a weight read.
+- `aip-square-template` — 6.40
+- `aip-prefill-limit` — c — Peak compute sets the lower ceiling.
+- `aip-decode-batch` — a — It rises because more rows share the weight traffic.
+- `aip-weight-only-error` — b — The input-row reads and output-row writes that grow with row count.
+- `aip-short-prompt` — c — Memory-bound, because its intensity is below the hardware's ratio.
+- `aip-vision-rows` — 106.67
+- `aip-explain-serving` — Arithmetic intensity divides FLOPs by bytes transferred. Compare it with peak FLOP/s divided by bandwidth. Below that point memory limits the attainable rate, above it compute limits the rate, and at equality both limits coincide. Applying each fetched weight to many rows spreads weight traffic over more FLOPs and may change the bottleneck.
+- `aip-recall-count-say` — There are m*n outputs and k multiply-adds per output, totaling 2*m*n*k FLOPs. Count all traffic including both input reads, output writes and any rereads.
+- `aip-recall-count-contrast` — b — The FLOP count, $F$
+- `aip-recall-count-formula` — b*(m*k+k*n+m*n)
+- `aip-recall-roofline-say` — Compare peak FLOP/s with intensity times memory bandwidth. Both limits apply, so take the smaller rate.
+- `aip-recall-roofline-contrast` — a — The ops:byte ratio
+- `aip-recall-roofline-formula` — min(P,W*I)
+- `aip-recall-reuse-say` — A single row uses each weight for one multiply-add, approximately two FLOPs for two bytes when weight traffic dominates input and output traffic. Intensity near one is below 300, making bandwidth the lower ceiling.
+- `aip-recall-reuse-contrast` — b — The prompt product
+- `aip-recall-reuse-formula` — m*d/(2*m+d)

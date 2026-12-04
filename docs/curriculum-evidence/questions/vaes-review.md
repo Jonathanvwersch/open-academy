@@ -46,3 +46,5 @@ Independently derived the ELBO by adding and subtracting the encoder log density
 - `vaes-recall-kl-say` · rubric, exemplar — Location and spread. Compared the prompt, each criterion and exemplar with the blind explanation.
 - `vaes-recall-kl-contrast` · options, solution — The product densities give a sum of log ratios whose expectation sums. Submitted blind response to the grader: 1.
 - `vaes-recall-kl-formula` · solution, variables, answer — Gaussian KL, v>0. Submitted blind response to the grader: 1.
+
+Executed displayed Python and each accepted completion with fixed independent expected outputs. vaes-sample-code (stdout -4.5), vaes-sample-complete (18 forms), vaes-kl-code (stdout 0.81), vaes-loss-code (11 forms), vaes-review-kl-log (21 forms).

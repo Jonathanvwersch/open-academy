@@ -2740,10 +2740,18 @@ test('review mode partial explain answers get one retry before card rating and c
 test('a missing optional explain point keeps a review answer correct and rates the card', async () => {
   await resetLearner();
   const authoredContent = await loadContent('content');
-  const exercise = authoredContent.exercisesById.get('sgm-explain-training');
-  if (exercise?.type !== 'explain') throw new Error('Missing minibatch explain exercise');
+  const exercise = Array.from(authoredContent.exercisesById.values()).find(
+    (candidate) =>
+      candidate.type === 'explain' &&
+      !candidate.lesson_only &&
+      candidate.rubric.some((item) => item.required) &&
+      candidate.rubric.some((item) => !item.required),
+  );
+  if (exercise?.type !== 'explain')
+    throw new Error('Missing reviewable exercise with required and optional criteria');
   expect(exercise.rubric.some(({ required }) => required === true)).toBe(true);
   expect(exercise.rubric.some(({ required }) => required === false)).toBe(true);
+  const expectedCriteria = exercise.rubric.map(({ id, required }) => ({ id, required }));
   const [session] = await db
     .insert(studySessions)
     .values({ userId, plannedMinutes: 15, status: 'active', kind: 'weekday' })
@@ -2782,7 +2790,7 @@ test('a missing optional explain point keeps a review answer correct and rates t
     body: JSON.stringify({
       exerciseId: exercise.id,
       activityId: activity.id,
-      answer: { text: 'The learning rate controls gradient step size.' },
+      answer: { text: exercise.exemplar },
       mode: 'review',
     }),
   });
@@ -2793,24 +2801,14 @@ test('a missing optional explain point keeps a review answer correct and rates t
     feedback: 'Correct.',
     retryAllowed: false,
     activityCompleted: true,
-    rubric: [
-      { id: 'average', required: true },
-      { id: 'epoch', required: true },
-      { id: 'tradeoff', required: true },
-      { id: 'larger-batches', required: false },
-    ],
+    rubric: expectedCriteria,
   });
   const replay = await optionalMissingApp.request(`/api/sessions/${session.id}`, {
     headers: headersAt(now),
   });
   expect(replay.status).toBe(200);
   expect((await replay.json()).activities[0].lastAttempt).toMatchObject({
-    rubric: [
-      { id: 'average', required: true },
-      { id: 'epoch', required: true },
-      { id: 'tradeoff', required: true },
-      { id: 'larger-batches', required: false },
-    ],
+    rubric: expectedCriteria,
   });
   const logs = await db.select().from(reviewLogs).where(eq(reviewLogs.cardId, card.id));
   expect(logs).toHaveLength(1);

@@ -1,0 +1,45 @@
+# dpo grader review
+
+[Recorded blind answers](dpo-blind.md). All deterministic submissions below use the course grader. Explanation scores use its criterion-based self-check.
+
+- `dpo-best-policy-basics` — Submitted a, b, c, d. Only a earned credit. Field review: The optimum exponentiates scaled reward as a tilt on the reference distribution and then normalizes.
+- `dpo1-worked-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: 5.054 is the sum of the unnormalized weights. Dividing makes total probability one.
+- `dpo1-large-beta` — Submitted a, b, c, d. Only a earned credit. Field review: For fixed rewards exp(r/beta) tends to one as beta grows, restoring the reference.
+- `dpo1-best-template` — Blind 0.83. Checked 101 legal parameter combinations with adjacent submissions ±0.01 and 101 authored wrong-answer feedback submissions. Unrounded calculation received credit on 0/101 cases. Field review: .4*exp(2)/(.4*exp(2)+.6)=.8313 after canceling the common exp(1).
+- `dpo1-equal-rewards` — Submitted a, b, c, d. Only a earned credit. Field review: Constant rewards cancel from the normalized weights and the reference minimizes KL.
+- `dpo1-goal-value` — Blind 1.607. Checked 1 fixed case with adjacent submissions ±0.001 and 2 authored wrong-answer feedback submissions. Field review: The mean reward is 1.8; subtract .8*ln(1.6)+.2*ln(.4)=.192745.
+- `dpo1-robot-grasp` — Blind 0.83. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: Reply 2 gets .4*exp(2)/(.6+.4*exp(2)).
+- `dpo1-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: This optimum keeps the support of the reference and trades reward against KL.
+- `dpo1-recall-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: Z is the sum of the tilted reference weights and normalizes them.
+- `dpo1-recall-formula` — Accepted a*exp(u/k)/(a*exp(u/k)+(1-a)*exp(v/k)) and (a*exp(u/k)/(a*exp(u/k)+(1-a)*exp(v/k)))+0. Rejected exp(u/k)/(exp(u/k)+exp(v/k)). Field review: Both reply masses use their own references and rewards before normalization.
+- `dpo-loss-basics` — Submitted a, b, c, d. Only a earned credit. Field review: The implicit reward uses beta times the current-to-reference log probability ratio.
+- `dpo2-worked-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: Both answers share the same prompt partition function, so the log normalizer disappears in their score difference.
+- `dpo2-start-loss` — Blind 0.693. Checked 1 fixed case with adjacent submissions ±0.001 and 2 authored wrong-answer feedback submissions. Field review: Implicit reward gap is zero and -ln(.5)=.693147.
+- `dpo2-loss-template` — Blind 0.079. Checked 1422 legal parameter combinations with adjacent submissions ±0.001 and 2844 authored wrong-answer feedback submissions. Unrounded calculation received credit on 0/1422 cases. Field review: Winner ratio log is 3, loser is -2. Gap 2.5 gives ln(1+exp(-2.5))=.07889.
+- `dpo2-dropped-reference` — Submitted a, b, c, d. Only a earned credit. Field review: Relative gains are 3 and -1, so the positive .4 margin gives loss below ln(2), despite absolute scores favoring the loser.
+- `dpo2-implicit-preference` — Blind 0.88. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: A has log ratio 4 and B has -4; sigmoid(.25*8)=.8808.
+- `dpo2-robot-grasp` — Blind 0.474. Checked 1 fixed case with adjacent submissions ±0.001 and 2 authored wrong-answer feedback submissions. Field review: The gap is .1*(3+2)=.5 and negative log-sigmoid(.5)=.474077.
+- `dpo2-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: All four policy/reference log probabilities are needed for the two implicit scores.
+- `dpo2-recall-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: Use both models and both replies to obtain the relative margin; a single sampled reward or an unnormalized policy-only gap gives a different objective.
+- `dpo2-recall-formula` — Accepted log(1+exp(-k*((a-b)-(c-d)))) and (log(1+exp(-k*((a-b)-(c-d)))))+0. Rejected log(1+exp(-k*(a-c))). Field review: The winner and loser log ratios are a-b and c-d, respectively.
+- `dpo-gradient-basics` — Submitted a, b, c, d. Only a earned credit. Field review: At positive beta the derivative is beta*(p-1) for the winner and beta*(1-p) for the loser.
+- `dpo3-worked-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: The optimizer's slope magnitude is beta*(1-p). Higher reference-relative odds reduce the residual.
+- `dpo3-reference-slope` — Submitted a, b, c, d. Only a earned credit. Field review: Reference scores still enter the loss, but frozen weights receive no gradient update.
+- `dpo3-push-template` — Blind -0.093. Checked 44 legal parameter combinations with adjacent submissions ±0.001 and 88 authored wrong-answer feedback submissions. Unrounded calculation received credit on 0/44 cases. Field review: -.4/(1+exp(1.2))=-.092590.
+- `dpo3-both-fall` — Submitted a, b, c, d. Only a earned credit. Field review: Both ratios fall but the winner-minus-loser gap grows from 0 to 2, lowering loss despite a less likely winner.
+- `dpo3-which-pair` — Submitted a, b, c, d. Only a earned credit. Field review: The derivative magnitude ratio is sigmoid(1)/sigmoid(-3)≈15.4 at fixed beta.
+- `dpo3-robot-slope` — Blind 0.054. Checked 1 fixed case with adjacent submissions ±0.001 and 2 authored wrong-answer feedback submissions. Field review: Rejected gradient is +.2/(1+exp(1))=.053788.
+- `dpo3-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: These are slopes with respect to separate log-probability inputs, not guarantees about each normalized output after a parameter update.
+- `dpo3-recall-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: The negative log-sigmoid is strictly decreasing in its margin, so lower loss implies greater winner-minus-loser log ratio.
+- `dpo3-recall-formula` — Accepted k*(p-1) and (k*(p-1))+0. Rejected k*(1-p). Field review: The chain rule multiplies p-1 by the positive margin coefficient.
+- `dpo-vs-rlhf-basics` — Submitted a, b, c, d. Only a earned credit. Field review: PPO-based RLHF scores fresh sampled responses with a separate reward model. DPO trains on fixed preferences using a reference.
+- `dpo4-worked-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: An unpaired third answer can gain mass while the paired odds improve, since its probability does not directly appear in the pair objective.
+- `dpo4-models-in-training` — Submitted a, b, c, d. Only a earned credit. Field review: DPO uses the trainable policy and frozen reference for its paired log probabilities.
+- `dpo4-reference-once` — Submitted a, b, c, d. Only a earned credit. Field review: Both the reference weights and the examples are fixed, so their probabilities can be cached.
+- `dpo4-rlhf-failure` — Submitted a, b, c, d. Only a earned credit. Field review: Higher reward with deteriorating human judgments suggests exploitation of a weakness in the learned reward.
+- `dpo4-kl-template` — Blind 0.583. Checked 14 legal parameter combinations with adjacent submissions ±0.001 and 14 authored wrong-answer feedback submissions. Unrounded calculation received credit on 0/14 cases. Field review: .7*ln(.7/.2)+.3*ln(.3/.8)=.582685.
+- `dpo4-choose-method` — Submitted a, b, c, d. Only a earned credit. Field review: Offline DPO fits the fixed examples; generating fresh held-out replies for evaluation tests behavior those pairs cannot constrain.
+- `dpo4-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The paired training labels still require preferences.
+- `dpo4-recall-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: The normalized policy can move probability onto unseen alternatives while improving the observed pairwise margin.
+- `dpo4-recall-contrast-rlhf` — Submitted a, b, c, d. Only a earned credit. Field review: An imperfect learned reward can encourage a policy to produce outputs it systematically overrates.
+- `dpo-explain-training` — Required r1, r2, r3. Optional r4. Submitted all required rows, each single omission, and no rows. Field review: Reference probabilities and paired preference data remain necessary in the standard formulation.

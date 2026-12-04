@@ -1,0 +1,41 @@
+# Independent answers for momentum-adam
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `mad-memory-basics` — a. Keep exponential average of signed per-parameter gradients.
+- `mad-memory-why` — b. .75×1+.25×(−4)=−.25.
+- `mad-memory-template` — −1.25=.75×1+.25×(−8).
+- `mad-memory-zero` — c. New m=3, change −.6.
+- `mad-memory-update-template` — 4.6. New m=−3 and descent subtracts −.6.
+- `mad-memory-robot` — d. Lower β puts more weight on newest gradients.
+- `mad-scale-basics` — b. Exponential average of squared gradients, maintained per parameter.
+- `mad-scale-why` — c. m1=.25g and sqrt(v1)=.5|g|, giving .5 for either positive g.
+- `mad-squares-template` — 18=.75×12+.25×36.
+- `mad-squares-sign` — d. .25×16=4.
+- `mad-denominator-template` — 1. m/sqrt(v)=1.
+- `mad-scale-new-model` — a. 2/1=2 and 2/4=.5.
+- `mad-correction-basics` — c. Normalize actual history weights which sum to 1−β^t.
+- `mad-correction-why` — b. .25(1+.75)=7/16.
+- `mad-correction-template` — 0.857=.375/(7/16)=6/7.
+- `mad-correction-clock` — d. Next step is 21.
+- `mad-correction-two-memories` — a. Divide 2 by .5 and 4 by .25 -> 4,16.
+- `mad-correction-changing` — c. −.25/(7/16)=−4/7.
+- `mad-adam-basics` — b. Subtract η times corrected mean over sqrt(corrected mean square)+ε.
+- `mad-adam-why` — d. sqrt(16)+1=5.
+- `mad-adam-template` — 4.1=4−.2×(−4)/(7+1).
+- `mad-epsilon-position` — a. 0/(0+ε)=0.
+- `mad-adam-store` — c. .75×(1,4)=(.75,3).
+- `mad-adam-rate` — b. Normalized direction .5; changes −.2 and −.1.
+- `mad-explain-adam` — m is the exponential average of recent signed gradients and v of squared gradients on that coordinate. With corrected mhat,vhat, update w_new=w_old−η mhat/(sqrt(vhat)+ε).
+- `mad-recall-momentum-say` — Move opposite an exponentially weighted average of past and current signed gradients. Larger memory coefficient retains more of previous average and reacts more slowly to new gradients.
+- `mad-recall-momentum-contrast` — b. mnew=βmold>0; subtracting it lowers the parameter.
+- `mad-recall-momentum-formula` — beta1*mprev+(1-beta1)*g
+- `mad-recall-scale-say` — It tracks an exponential average of squared gradient magnitudes on a parameter. Its square root is a gradient-scale RMS, permitting normalization of the signed average by a typical magnitude in matching units.
+- `mad-recall-scale-contrast` — a. Bigger denominator at fixed positive numerator lowers ratio.
+- `mad-recall-scale-formula` — beta2*vprev+(1-beta2)*g^2.
+- `mad-recall-correction-say` — Zero initialization leaves total historical weight 1−β^t below one, pulling raw estimates toward zero. Divide m by 1−β1^t and v by 1−β2^t at update t.
+- `mad-recall-correction-contrast` — c. Normalize exponentially weighted history.
+- `mad-recall-correction-formula` — m/(1-beta1^t).
+- `mad-recall-adam-say` — Use bias-corrected signed and squared-gradient estimates to scale the current update; carry raw exponential averages into the following recursion.
+- `mad-recall-adam-contrast` — b. Positive epsilon added after sqrt.
+- `mad-recall-adam-formula` — w-eta*m/(sqrt(v)+eps).

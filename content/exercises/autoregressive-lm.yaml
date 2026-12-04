@@ -134,9 +134,11 @@ exercises:
     tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: z/(z+4)
+        tolerance: { abs: 0.005000000001 }
         category: math_error
         feedback: Softmax raises $e$ to each score before dividing, so use $e^{z}$ and $e^0=1$.
       - answer_expr: exp(z)/(exp(z)+1)
+        tolerance: { abs: 0.005000000001 }
         category: math_error
         feedback: All four other words share the total, each with $e^0=1$, so the denominator has $+4$.
     solution: "Sat gets $e^{{{=z}}}$ and each other word $e^0=1$, so $p=e^{{{=z}}}/(e^{{{=z}}}+4)\\approx{{=round(exp(z)/(exp(z)+4),2)}}$."
@@ -313,9 +315,11 @@ exercises:
     tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: -(log(k1/10)+log(k2/10)+log(k3/10))
+        tolerance: { abs: 0.005000000001 }
         category: math_error
         feedback: That is the total; divide by the 3 positions for the average.
       - answer_expr: (log(k1/10)+log(k2/10)+log(k3/10))/3
+        tolerance: { abs: 0.005000000001 }
         category: math_error
         feedback: Cross-entropy is minus the log, so the loss is positive.
     solution: "Average $-\\ln$ of each true token's probability: $-(\\ln{{=k1/10}}+\\ln{{=k2/10}}+\\ln{{=k3/10}})/3\\approx{{=round(-(log(k1/10)+log(k2/10)+log(k3/10))/3,2)}}$."

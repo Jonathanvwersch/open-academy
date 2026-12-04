@@ -1,0 +1,47 @@
+# distributed-training grader review
+
+[Recorded blind answers](distributed-training-blind.md). All deterministic submissions below use the course grader. Explanation scores use its criterion-based self-check.
+
+- `dt-memory-basics` — Submitted a, b, c. Only a earned credit. Field review: Model state includes parameters, gradients and persistent optimizer state. Saved activations are counted separately.
+- `dt-memory-example` — Submitted a, b, c. Only b earned credit. Field review: The master weight holds higher-precision updates, while the working copy is rounded to FP16.
+- `dt-memory-template` — Blind 112. Checked 8 legal parameter combinations with adjacent submissions ±0.01 and 8 authored wrong-answer feedback submissions. Field review: Each parameter costs 2+2+4+4+4=16 bytes, times 7 million.
+- `dt-memory-code` — Blind 120. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: One omitted 4-byte Adam average per parameter requires 30*4 extra bytes. Python printed 360 in the supplied program and 480 after the described arithmetic correction.
+- `dt-memory-missing` — Submitted a, b, c. Only c earned credit. Field review: Memory peak includes saved forward intermediates and temporaries resident during backprop.
+- `dt-memory-budget` — Blind 36. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: 48e6/16=3 million parameters; 6*3e6*2000=36 billion FLOPs.
+- `dt-data-basics` — Submitted a, b, c. Only c earned credit. Field review: Replicated workers hold identical model copies and process different examples.
+- `dt-data-example` — Submitted a, b, c. Only a earned credit. Field review: Equal counts of scored terms make equal averaging of local mean gradients a full-batch mean.
+- `dt-data-template` — Blind 7. Checked 9 legal parameter combinations with adjacent submissions ±0.01 and 9 authored wrong-answer feedback submissions. Field review: (4+10)/2=7.
+- `dt-data-code` — Blind 4. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: The second entries are 2 and 6; their equal-weight mean is 4. Python printed 8 in the supplied program and 4.0 after the described arithmetic correction.
+- `dt-data-reduce` — Submitted a, b, c. Only b earned credit. Field review: Reduce sums matching entries and scatter leaves each worker only its designated slice.
+- `dt-data-work` — Blind 9. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Each worker handles 500 tokens at 6*3e6 FLOPs per token.
+- `dt-shard-basics` — Submitted a, b, c. Only c earned credit. Field review: Stage 1 partitions optimizer state, including Adam averages and any master copy in this accounting.
+- `dt-shard-example` — Submitted a, b, c. Only a earned credit. Field review: Stage 2 partitions optimizer and gradients yet still replicates the working weights.
+- `dt-shard-template` — Blind 48. Checked 9 legal parameter combinations with adjacent submissions ±0.01 and 9 authored wrong-answer feedback submissions. Field review: 96/2=48 million bytes per worker between gathered layers.
+- `dt-shard-code` — Blind 45. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Stage 2 storage is 20+(20+80)/4=45. Python printed 30 in the supplied program and 45 after the described arithmetic correction.
+- `dt-shard-peak` — Submitted a, b, c. Only b earned credit. Field review: Stage 3 must temporarily gather complete working parameters for the layer being computed.
+- `dt-shard-adam` — Blind 4. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Two 4-byte Adam averages for two million parameters add 16 million global bytes, or 4 million per worker after sharding.
+- `dt-model-basics` — Submitted a, b, c. Only b earned credit. Field review: Tensor parallelism splits computations inside a layer. Pipeline parallelism partitions layers across stages.
+- `dt-model-example` — Submitted a, b, c. Only a earned credit. Field review: Stage 2 consumes A's activations while stage 1 starts microbatch B.
+- `dt-model-template` — Blind 28.57. Checked 12 legal parameter combinations with adjacent submissions ±0.01 and 12 authored wrong-answer feedback submissions. Unrounded calculation received credit on 5/12 cases. Field review: Five busy slots out of seven leaves two idle, or 28.571 percent.
+- `dt-model-code` — Blind 28.57. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: The total is 5+3-1=7 and the idle fraction is 2/7. Python printed 40.0 in the supplied program and 28.57 after the described arithmetic correction.
+- `dt-model-width` — Submitted a, b, c. Only c earned credit. Field review: Distinct column groups concatenate by all-gather, whereas sum reductions would combine unrelated outputs.
+- `dt-model-work` — Blind 33.33. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Whole batch work is 48 billion FLOPs, or four microbatches. Three stages give six slots per pass, with two idle; backward has the same fractional idle time.
+- `dt-review-memory-fit` — Submitted a, b, c. Only b earned credit. Field review: Mixed precision uses 2+2+4+8=16; all-FP32 without a master uses 4+4+8=16.
+- `dt-review-placement` — Submitted a, b, c. Only a earned credit. Field review: Tensor parallelism can split computation within the bottleneck layer while preserving its enclosing pipeline stage.
+- `dt-review-stage-one` — Blind 56. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: 8 million*(2+2+12/4)=56 million bytes per worker.
+- `dt-review-pipeline-parts` — Blind 3. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Six active slots occupy three quarters of schedule, hence total eight slots and stages=8-6+1=3.
+- `dt-review-adam-storage` — Blind 48. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: The expression omits one 4-byte average or master copy, costing 12*4=48 bytes. Python printed 144 in the supplied program and 192 after the described arithmetic correction.
+- `dt-review-pipeline-code` — Blind 6. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: With three microbatches and four stages, the first result appears at slot 4 and the other two at slots 5 and 6. Python printed 7 in the supplied program and 6 after the described arithmetic correction.
+- `dt-explain-choice` — Required part-1, part-2, part-3. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The first change splits example compute; the second reduces persistent memory and still needs temporary space for live layer inputs and outputs.
+- `dt-memory-say` — Required part-1, part-2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: Persistent optimizer moments differ from saved forward activations.
+- `dt-memory-contrast` — Submitted a, b, c. Only c earned credit. Field review: A forward intermediate is activation memory. A gradient and Adam second moment are model state.
+- `dt-memory-formula` — Accepted N*b and (N*b)+0. Rejected N/b. Field review: Count times bytes per item gives total bytes.
+- `dt-data-say` — Required part-1, part-2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: Shared parameter ordering makes the gradient reduction well-defined.
+- `dt-data-contrast` — Submitted a, b, c. Only b earned credit. Field review: These shards are already reduced; all-gather concatenates them on every worker.
+- `dt-data-formula` — Accepted (a+b)/2 and ((a+b)/2)+0. Rejected a+b. Field review: Each mean receives half of the global scored terms.
+- `dt-shard-say` — Required part-1, part-2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: Gathering only the active layer limits persistent replica size but adds peak live storage.
+- `dt-shard-contrast` — Submitted a, b, c. Only a earned credit. Field review: Reduce-scatter sums corresponding gradient entries and distributes the per-owner pieces.
+- `dt-shard-formula` — Accepted S/k and (S/k)+0. Rejected S*k. Field review: Equal persistent shards divide total state by k.
+- `dt-model-say` — Required part-1, part-2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The overlap needs distinct microbatches because one microbatch has sequential dependencies between stages.
+- `dt-model-contrast` — Submitted a, b, c. Only c earned credit. Field review: Computing disjoint output columns within one layer is tensor parallelism.
+- `dt-model-formula` — Accepted (p-1)/(m+p-1) and ((p-1)/(m+p-1))+0. Rejected p/(m+p). Field review: There are m busy slots and p-1 fill/drain slots per stage.

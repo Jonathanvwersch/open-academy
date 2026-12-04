@@ -1,0 +1,48 @@
+# rlhf grader review
+
+[Recorded blind answers](rlhf-blind.md). All deterministic submissions below use the course grader. Explanation scores use its criterion-based self-check.
+
+- `rlhf-rl-terms-basics` — Submitted a, b, c, d. Only a earned credit. Field review: The policy takes a token action conditioned on prompt and prefix.
+- `rlhf1-worked-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: Chain-rule conditional probabilities multiply; the log product rule needs no independence assumption.
+- `rlhf1-state` — Submitted a, b, c, d. Only a earned credit. Field review: Current state includes both request and generated chat token.
+- `rlhf1-token-rewards` — Submitted a, b, c, d. Only a earned credit. Field review: The terminal-score convention assigns zero to the first four and 1.8 to the fifth.
+- `rlhf1-logprob-template` — Blind -1.27. Checked 40 legal parameter combinations with adjacent submissions ±0.01 and 80 authored wrong-answer feedback submissions. Unrounded calculation received credit on 0/40 cases. Field review: ln(.7*.5*.8)=ln(.28)=-1.27297.
+- `rlhf1-which-trained` — Submitted a, b, c, d. Only a earned credit. Field review: The reward model stays fixed while PPO changes the policy in this phase.
+- `rlhf1-discounted-return` — Blind 1.62. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: The final reward 2 is discounted twice.
+- `rlhf1-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: Zero earlier immediate reward can still lead to positive return.
+- `rlhf1-recall-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: The trainable policy generates replies; reference, critic and reward models serve other roles.
+- `rlhf1-recall-formula` — Accepted log(a*b*c) and (log(a*b*c))+0. Rejected log(a+b+c). Field review: Each conditional factor accounts for its preceding tokens.
+- `rlhf-kl-reward-basics` — Submitted a, b, c, d. Only a earned credit. Field review: The fixed SFT starting policy supplies a stable reference; the old PPO policy changes with each batch.
+- `rlhf2-worked-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: Subtracting a negative sampled log ratio adds to this reply's score.
+- `rlhf2-same-probability` — Submitted a, b, c, d. Only a earned credit. Field review: Equal probabilities give log ratio zero.
+- `rlhf2-penalty-template` — Blind 1.9. Checked 219 legal parameter combinations with adjacent submissions ±0.01 and 438 authored wrong-answer feedback submissions. Field review: 2.5-.3*(-3+5)=1.9.
+- `rlhf2-large-beta` — Submitted a, b, c, d. Only a earned credit. Field review: Increasing beta increases the cost of each unit of policy drift.
+- `rlhf2-why-penalty` — Submitted a, b, c, d. Only a earned credit. Field review: The policy can exploit errors in a learned reward on unfamiliar texts.
+- `rlhf2-compare-replies` — Blind -0.2. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: A receives 2.2 and B receives 2.4 after penalties .8 and .1.
+- `rlhf2-robot` — Blind 0.2. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: .5-.3*(-.2+1.2)=.2.
+- `rlhf2-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: Individual adjustments can have either sign; the expected penalty uses nonnegative KL.
+- `rlhf2-recall-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: The fixed reference supplies the baseline probabilities throughout PPO.
+- `rlhf2-recall-formula` — Accepted r-beta*log(u/v) and (r-beta*log(u/v))+0. Rejected r+beta*log(u/v). Field review: u is policy probability and v is the fixed reference probability.
+- `rlhf-kl-average-basics` — Submitted a, b, c, d. Only a earned credit. Field review: The policy supplies the average and numerator, giving forward KL.
+- `rlhf3-worked-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: The sampling policy determines how often each reply contributes to the average.
+- `rlhf3-negative-sample` — Submitted a, b, c, d. Only a earned credit. Field review: One unequal positive probability establishes unequal distributions, while an individual sampled ratio may be negative.
+- `rlhf3-kl-template` — Blind 0.650. Checked 30 legal parameter combinations with adjacent submissions ±0.001 and 60 authored wrong-answer feedback submissions. Unrounded calculation received credit on 0/30 cases. Field review: .56*ln(.56/.1)+.44*ln(.44/.9)=.649876.
+- `rlhf3-zero-penalty` — Submitted a, b, c, d. Only a earned credit. Field review: With positive beta the expected penalty is zero exactly when distributions agree.
+- `rlhf3-compare-policies` — Blind 0.1. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: A has objective 1.8 and B has 1.9.
+- `rlhf3-robot-grasp` — Blind 0.144. Checked 1 fixed case with adjacent submissions ±0.001 and 2 authored wrong-answer feedback submissions. Field review: .5*ln(2)+.5*ln(2/3)=.143841.
+- `rlhf3-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The reference does not supply the expectation weights.
+- `rlhf3-recall-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: Expected extra surprise for policy samples under reference probabilities equals forward KL.
+- `rlhf3-recall-formula` — Accepted p*log(p/q)+(1-p)*log((1-p)/(1-q)) and (p*log(p/q)+(1-p)*log((1-p)/(1-q)))+0. Rejected q*log(q/p)+(1-q)*log((1-q)/(1-p)). Field review: Each of the two possible replies contributes its own policy-weighted log ratio.
+- `rlhf-pipeline-basics` — Submitted a, b, c, d. Only a earned credit. Field review: Fit SFT, learn a reward model from comparisons, then run PPO.
+- `rlhf4-worked-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: Token log ratios sum to the reply log ratio and the reward-model score is added once.
+- `rlhf4-stage-people` — Submitted a, b, c, d. Only a earned credit. Field review: Human rankings supervise the reward model, demonstrations supervise SFT.
+- `rlhf4-token-template` — Blind 1.93. Checked 36 legal parameter combinations with adjacent submissions ±0.01 and 72 authored wrong-answer feedback submissions. Field review: Final reward 2 minus .1 times the second token's log ratio .7.
+- `rlhf4-clipped-token` — Blind 2.4. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: For positive advantage the minimum uses clipped 1.2 instead of 1.5, times 2.
+- `rlhf4-ref-vs-old` — Submitted a, b, c, d. Only a earned credit. Field review: The old policy tracks the current batch and the SFT reference is fixed throughout.
+- `rlhf4-reward-model-loss` — Blind 2.13. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: Negative gap -2 gives loss ln(1+exp(2))=2.12693.
+- `rlhf4-robot-towels` — Submitted a, b, c, d. Only a earned credit. Field review: Demonstrations, comparisons and PPO with a reference penalty supply the three stages.
+- `rlhf4-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The final policy learns on new generated responses subject to a reference penalty.
+- `rlhf4-recall-contrast` — Submitted a, b, c. Only a earned credit. Field review: SFT learns by predicting human demonstration replies.
+- `rlhf4-recall-contrast-old` — Submitted a, b, c, d. Only a earned credit. Field review: The old policy generated the current batch and supplies the denominator in the PPO ratio.
+- `rlhf4-recall-formula` — Accepted r-beta*(u-v) and (r-beta*(u-v))+0. Rejected r-beta*log(u/v). Field review: u and v are log probabilities already, so their difference is the log ratio.
+- `rlhf-explain-training` — Required r1, r2, r3. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The fixed SFT reference differs from the rolling old policy used for clipping.

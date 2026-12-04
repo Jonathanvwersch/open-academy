@@ -51,7 +51,7 @@ concepts:
     confused_with: [rank-span]
     related: [eigen-svd]
     objectives:
-      - { text: "Interpret a determinant as signed area scaling", dimension: conceptual }
+      - { text: "Interpret a 2×2 determinant as signed area scaling", dimension: conceptual }
       - { text: "Calculate the determinant of a 2×2 matrix", dimension: math }
       - { text: "Decide whether a square coordinate map loses information", dimension: transfer }
     sources:
@@ -92,7 +92,7 @@ concepts:
     status: authored
   - id: rank-span
     title: Linear independence, span and rank
-    description: "Linear combinations and span, testing whether vectors are independent, rank as the number of independent columns, and when Ax = b has one, no or infinitely many solutions."
+    description: "Linear combinations and span, testing whether vectors are independent, rank as the largest number of linearly independent columns, and when Ax = b has one, no or infinitely many solutions."
     difficulty: 3
     est_minutes: 30
     goal_weight: 2
@@ -124,7 +124,7 @@ concepts:
     status: authored
   - id: orthogonality-projections
     title: Orthogonality and projections
-    description: "Projecting a vector onto a line, orthonormal vectors and orthogonal matrices (QᵀQ = I), and least squares as projecting onto a matrix's columns."
+    description: "Projecting a vector onto a line, orthonormal vectors and orthogonal matrices (QᵀQ = I), and least squares as projecting onto the span of a matrix's columns."
     difficulty: 3
     est_minutes: 35
     goal_weight: 2
@@ -293,7 +293,7 @@ concepts:
     status: authored
   - id: eigen-svd
     title: Eigenvalues, eigenvectors and SVD
-    description: "Directions a matrix only stretches, SVD as rotate–stretch–rotate, and low-rank approximation, the idea behind LoRA."
+    description: "Eigenvectors, the turns or reflections and axis scalings in a singular value decomposition, and approximations that keep only the largest singular values."
     difficulty: 3
     est_minutes: 35
     goal_weight: 2
@@ -310,7 +310,10 @@ concepts:
       ]
     objectives:
       - { text: "Find the eigenvalues of a 2×2 matrix", dimension: math }
-      - { text: "Explain SVD as rotate, stretch, rotate", dimension: conceptual }
+      - {
+          text: "Explain how SVD changes orthonormal coordinates, scales along the axes and maps to the output directions",
+          dimension: conceptual,
+        }
     status: authored
   - id: change-of-basis
     title: Basis and change of basis

@@ -343,7 +343,7 @@ exercises:
       - id: b
         text: How many parameters the network has
         correct: false
-        feedback: Parameters are counted separately, as $kn+k$ and $nk+n$.
+        feedback: Parameter count depends on the architecture. A single dense encoder layer with a bias per output has $kn+k$ parameters.
       - id: c
         text: How close the reconstruction is to the input
         correct: false
@@ -368,7 +368,7 @@ exercises:
       - id: c
         text: It has to remember every training image
         correct: false
-        feedback: The parameters are shared by all images; none of them stores a particular image.
+        feedback: All images use the same network. The decoder has one bias per output pixel, independent of how many training images there are.
     solution: Both halves have $nk=25{,}088$ weights. The decoder adds $784$ biases and the encoder $32$, a difference of $752$.
   - id: aep-flat-length-template
     dimension: math
@@ -498,7 +498,7 @@ exercises:
         feedback: That forgets the three colour channels; each pixel has $3$ numbers.
       - answer: 4.5
         category: math_error
-        feedback: That divides one side, $288/64$; flatten the whole image first.
+        feedback: That counts one row of $96 \times 3=288$ values. Include all $96$ rows before dividing by $64$.
     solution: The image has $96\times96\times3=27{,}648$ numbers, and $27{,}648/64=432$.
   - id: ae-latent-space-basics
     dimension: conceptual
@@ -636,7 +636,7 @@ exercises:
       - id: b
         text: Training failed, because $z_1$ should be the top row's brightness
         correct: false
-        feedback: Nothing forces that meaning; any code the decoder can rebuild from is equally good.
+        feedback: The first coordinate can mix row brightnesses. A decoder that inverts this transformation recovers both rows exactly.
       - id: c
         text: The latent vector has lost the bottom row's brightness
         correct: false

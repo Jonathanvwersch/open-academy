@@ -446,7 +446,7 @@ exercises:
         weight: 1
         required: true
       - id: "second"
-        criterion: "Explain that the nearest training points set the edges of the gap and are the support vectors in the hard-margin example."
+        criterion: "Explain that the nearest training points set the edges of the gap, limiting how wide the margin can be."
         weight: 1
         required: true
       - id: "third"
@@ -568,7 +568,7 @@ exercises:
     knowledge_point: "svm-soft-margin"
     rubric:
       - id: "first"
-        criterion: "Say that one term charges half the squared length of the weight vector."
+        criterion: "Say that the weight penalty grows with the squared length of the weight vector."
         weight: 1
         required: true
       - id: "second"

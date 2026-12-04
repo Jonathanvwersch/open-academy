@@ -9,3 +9,27 @@
 | xpl-entropy-bonus — tldr L154, explain L158, Learning the chances of actions L159, How spread out the action probabilities are L163, figure/accessible description L168, The entropy bonus L177, worked L184 | Binary entropy at .5,.9,.99 is .6931,.3251,.0560 nats. At coefficient .5, the lower immediate return .9 can yield the larger regularized objective (.9+.1625 vs .99+.028). High entropy by itself cannot assure good returns. |
 
 The objective, prerequisite recaps, introduction and closing summary were read against the passages above. Figures were rendered from the lesson SVGs and inspected with their accessible descriptions.
+
+## Closing summary claims
+
+| Summary occurrence | Worked or source passage above | Independent check |
+|---|---|---|
+| Bullet 1, L218 | xpl-greedy-trap | One unlucky draw can leave the truly better arm with a worse estimate, making further information valuable. |
+| Bullet 2, L219 | xpl-epsilon-greedy | Given one greedy winner and uniform exploration, it receives both 1−ε and ε/k mass. Other actions each receive ε/k. |
+| Bullet 3, L220 | xpl-epsilon-greedy | An ε schedule reduces random trials over time. Immediate reward can fall, although a particular exploratory choice may still win. |
+| Bullet 4, L221 | xpl-entropy-bonus | The entropy term averages −Σπ log π over sampled visits, so repeated states count repeatedly. A positive β rewards more spread. |
+
+## Opening, recap and knowledge-point locators
+
+Line numbers refer to the [lesson YAML](../../../content/lessons/exploration.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+- Opening L11 (“An agent can exploit by picking the action with…”) → xpl-epsilon-greedy, L142 (“Whenever B looks best, the expected reward is 1.95 per pull.…”).
+- Opening L13 (“An agent observes the reward for the action it…”) → xpl-epsilon-greedy, L131 (“Using \varepsilon=0.1 , compare what the agent expects to earn…”).
+- Opening L15 (“We can also encourage exploration by giving the…”) → xpl-entropy-bonus, L165 (“Policy entropy measures how hard the action is to predict in one…”).
+- Recap L7, policies-returns. With γ=.5 and next rewards 1,2,4, return is 1+1+1=3. A policy assigns probabilities to available actions in a state. [Prerequisite lesson](../../../content/lessons/policies-returns.yaml).
+
+| Knowledge point | TLDR bullet line → supporting passage line | Figure and accessible-description occurrences |
+|---|---|---|
+| xpl-greedy-trap | L22 → L57, L23 → L61, L24 → L57 | L39, Bar chart for the two-armed slot-machine game. Arm A: true average… (visible labels include true average reward, 2, estimate stuck at 0) |
+| xpl-epsilon-greedy | L78 → L117, L79 → L117, L80 → L85, L81 → L129 | L92, Probability tree for epsilon-greedy on the slot machine with epsilon… (visible labels include before each pull, arm A: 0.05, in total: arm A 0.9 +…) |
+| xpl-entropy-bonus | L155 → L161, L156 → L165, L157 → L179 | L168, Three policies over two actions A and B, drawn as blue probability… (visible labels include probability of each…, 0.1, entropy ≈ 0.06) |

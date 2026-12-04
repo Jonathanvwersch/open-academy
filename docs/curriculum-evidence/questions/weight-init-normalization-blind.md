@@ -1,0 +1,49 @@
+# Independent answers for weight-init-normalization
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `wi-depth-chain-basics` — b. Successive halves give x/2^d.
+- `wip-chain-self-explain` — c. Local derivative .5 multiplies incoming gradient by chain rule.
+- `wip-chain-output` — 81=3^4.
+- `wip-chain-template` — 5.0625=1.5^4.
+- `wip-chain-slope` — 1/32 from five downstream weights.
+- `wip-chain-near-one` — c. 1.1^50≈117.39.
+- `wip-chain-negative` — −32=(−2)^5.
+- `wip-chain-robot` — a. A product of many small derivative magnitudes can suppress early gradients.
+- `wip-chain-weight-update` — .9=1−.2×4×.5³×1.
+- `wi-init-scale-basics` — b. Fan-in scaling keeps the score RMS comparable to input RMS.
+- `wip-init-self-explain` — c. Symmetry implies E ReLU(z)²=E z²/2.
+- `wip-init-three-inputs` — 3; three independent zero-mean signs each contribute variance 1.
+- `wip-init-lecun-template` — .071≈1/14.
+- `wip-init-score-size` — 2=sqrt(400×.1²).
+- `wip-init-same-weights` — c. Symmetric parameters and updates preserve identical functions.
+- `wip-init-five-layers` — 32=(sqrt(100)×.2)^5.
+- `wip-init-robot` — a. sqrt(2/256)≈.0884.
+- `wi-layer-norm-basics` — b. Per-example center/scale then affine.
+- `wip-ln-self-explain` — c. Centered squared values sum to 100, population variance 25.
+- `wip-ln-mean` — 1.4=(15−8)/5.
+- `wip-ln-std-template` — 5 from centered −7,−1,1,7.
+- `wip-ln-value` — 1.5=(16−10)/4.
+- `wip-ln-drift` — c. Positive factor cancels in numerator and denominator when epsilon ignored.
+- `wip-ln-gain-shift` — −2.5=2(4−10)/4+.5.
+- `wip-ln-robot` — a. Centering cancels constant shifts, variance unchanged.
+- `wi-batch-norm-basics` — b. Batch per column, Layer per row.
+- `wip-bn-self-explain` — c. Per-neuron training-batch values.
+- `wip-bn-direction` — d. Down each column.
+- `wip-bn-column-value` — 1.4=(150−80)/50.
+- `wip-bn-saved-template` — −1=(6−10)/4.
+- `wip-bn-two-examples` — c. Each pair has centered entries ±half gap and SD half gap.
+- `wip-bn-robot` — d. LayerNorm computes statistics within the current example.
+- `wi-explain` — Linear layers multiply scale factors and backprop multiplies local derivatives. Fan-in-adjusted independent zero-mean weights preserve typical forward scale; He compensates for ReLU's loss of half the squared signal under symmetric scores. LayerNorm uses the current example's feature mean and variance to standardize then applies learned gains and shifts.
+- `wi-recall-depth-say` — Each forward step halves the value. Each backward step multiplies the gradient by the local derivative .5; both products decay exponentially.
+- `wi-recall-depth-contrast` — a. Magnitudes attenuated by .5 per intervening step.
+- `wi-recall-depth-formula` — x*w^d.
+- `wi-recall-init-say` — With independent zero-mean weights more fan-in adds more second-moment contributions. Symmetric scores lose half their second moment after ReLU, requiring twice the weight variance (sqrt 2 times the RMS).
+- `wi-recall-init-contrast` — b. Maintain scale through affine layer and ReLU.
+- `wi-recall-init-formula` — sqrt(2/n).
+- `wi-recall-layer-say` — For each example subtract the mean of its layer features then divide by sqrt(feature variance+epsilon); learned gains/shifts follow.
+- `wi-recall-layer-contrast` — c. Features across layer for same example.
+- `wi-recall-layer-formula` — (h_i-mu)/s.
+- `wi-recall-batch-say` — Training uses each neuron's outputs across examples. Evaluation with running statistics uses stored per-neuron mean and variance, plus affine gain and shift as usual.
+- `wi-recall-batch-contrast` — c. Per-neuron running stats.
+- `wi-recall-batch-formula` — gamma*(h-mu)/s+beta.

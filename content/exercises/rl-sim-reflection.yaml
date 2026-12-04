@@ -101,11 +101,11 @@ exercises:
       - id: b
         text: The comparison supports higher mean return on start cells held out from training under the original gridworld dynamics.
         correct: false
-        feedback: Holding out seeds separates episodes. Both seed sets draw start cells from the same pool, so this comparison leaves performance on held-out start cells unmeasured.
+        feedback: Evaluation uses fresh seeds. Both seed sets draw start cells from the same pool, so this comparison leaves performance on held-out start cells unmeasured.
       - id: c
         text: The comparison supports higher mean return on the evaluated start cells under gridworld dynamics with random action slips.
         correct: false
         feedback: Action sampling varies the chosen actions. Action slips change how chosen actions affect the environment and require a separate evaluation.
     solution: |
       The comparison supports improved mean return on the stated evaluation episodes.
-      Different seeds keep evaluation episodes separate from training while retaining the same environment dynamics.
+      Fresh evaluation seeds use the same start-cell pool and environment dynamics as training.

@@ -16,5 +16,19 @@ Reviewed catalog titles, descriptions and the ordered learning objectives for th
 | maximum-likelihood | Coin flips use sequence mass, exact continuous measurements use density, and rounded measurements can use interval probability. Revised the description to cover both mass and density. Gaussian MSE requires fixed common variance. [Lesson passages](lessons/maximum-likelihood.md) |
 | information-theory | The learner weights the negative log of forecast probabilities by the observed distribution. Cross-entropy can score a classifier; alternatives such as hinge loss exist. The revised fields also name the precise entropy difference for KL. [Lesson passages](lessons/information-theory.md) |
 | descriptive-statistics | Learners compute independent-group standard errors and flag the ten-trial normal approximation as unreliable. Updated the objective to describe uncertainty rather than a definitive decision from a small sample. [Lesson passages](lessons/descriptive-statistics.md) |
+| eigen-svd | In the transformer course, the listed 2×2 example gives eigenvalues 3 and 1. SVD uses orthogonal maps that may include reflections. For example, diag(1,−1) cannot be a product of two proper rotations and a nonnegative diagonal scaling. The revised catalog and lesson objective allow both possibilities. [Lesson passages](lessons/eigen-svd.md) |
 
-The separate mathematics course owns the following records outside the five AI outlines: determinants, inverses-linear-systems, rank-span, orthogonality-projections, eigen-svd, change-of-basis, positive-definite, jacobians, taylor-approximation, convex-optimization, bayes-rule, common-distributions, covariance.
+The separate mathematics course owns the following records outside the five AI outlines: determinants, inverses-linear-systems, rank-span, orthogonality-projections, change-of-basis, positive-definite, jacobians, taylor-approximation, convex-optimization, bayes-rule, common-distributions, covariance.
+
+## Six prerequisites used in the five-course journeys
+
+The description and ordered objectives were checked against the following computations. These are six additional topics beyond the original 121.
+
+| Catalog ID | Evidence for description and objectives |
+|---|---|
+| bayes-rule | The flag table distinguishes joint .18, marginal .30 and posterior .60. The two conditional directions use different denominators. [Table and update](lessons/bayes-rule.md) |
+| covariance | Four population cells give .6, the three sample pairs give covariance 2 and correlation .5, a symmetric curved example gives zero covariance without independence, and the matrix entries give total variance 12. [Four computations](lessons/covariance.md) |
+| determinants | Signed area applies to the 2×2 map. The determinant is 5 by coordinate products and area subtraction. A collapsed square loses information. [Area and invertibility](lessons/determinants.md) |
+| inverses-linear-systems | Multiplication in both directions checks the 2×2 inverse. The original three equations recover the augmented totals, and swapping product order gives the correct transpose. [Inverse, system and transpose](lessons/inverses-linear-systems.md) |
+| rank-span | The plane has an explicit membership test, elimination yields two pivots, column dependence accounts for multiple solutions, and a product with inner width 10 has rank at most 10. Rank counts a largest linearly independent subset. [Span, rank and factorization](lessons/rank-span.md) |
+| orthogonality-projections | The perpendicular residual checks the projection, a pair of unit orthogonal columns checks the inverse, and both normal equations hold for the fitted line. The projection target is the column space of the design matrix. [Projection and least squares](lessons/orthogonality-projections.md) |

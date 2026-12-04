@@ -95,7 +95,7 @@ exercises:
       fresh: { min: 2, max: 8, step: 2 }
     prompt: "A benchmark has {{=seen}} questions seen in training and 10 fresh questions. A model answers every seen question and {{=fresh}} fresh questions correctly. Using only evidence about performance on unseen material, what accuracy percentage should be reported? Enter a number from 0 to 100."
     answer_expr: "100 * fresh / 10"
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     hints:
       - Use only the fresh questions in both the numerator and denominator.
       - Divide the correct fresh answers by 10, then multiply by 100.
@@ -217,7 +217,7 @@ exercises:
       ties: { min: 0, max: 4, step: 1 }
     prompt: "Across 10 prompts, A has a win count of {{=wins}}, a tie count of {{=ties}} and a loss count of {{= 10 - wins - ties }}. Each prompt has one final decision. Giving ties half credit, what is A's tie-adjusted win rate as a percentage? Enter a number from 0 to 100."
     answer_expr: "100 * (wins + 0.5 * ties) / 10"
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     hints:
       - Add the wins and half the ties, then divide by every evaluated prompt.
       - There are 10 prompts in the denominator, even when some are losses.

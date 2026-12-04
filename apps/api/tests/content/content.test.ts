@@ -531,7 +531,6 @@ test('authored neural-network project loads with its reflection exercises', asyn
   expect(zeroInitialization.rubric.map((criterion) => criterion.id)).toEqual([
     'inactive-relu',
     'symmetry',
-    'output-bias',
   ]);
   expect(zeroInitialization.exemplar).toContain('ReLU output is $0$');
   expect(zeroInitialization.exemplar).toContain(

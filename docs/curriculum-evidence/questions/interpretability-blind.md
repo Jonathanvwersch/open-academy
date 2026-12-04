@@ -1,0 +1,43 @@
+# Interpretability blind responses
+
+Seed 1 learner packets, keys withheld.
+
+- `interp-write-basics` — b | Scalar multiplies the write; the vector also matters.
+- `interp-write-self` — a | Every other source has zero second component.
+- `interp-write-code` — -1 | 2−3.
+- `interp-write-template` — 18 | 3+15.
+- `interp-write-reverse` — a | wv+(1−w)(−v) vanishes at w=1/2.
+- `interp-write-transfer` — 5 | 2+0+3.
+- `interp-write-recover-weight` — 0.25 | Second coordinate forces w₂=w₃; first gives w₁−w₂=1/4; sum one gives w₂=1/4.
+- `interp-score-basics` — c | A linear score reads the head write via its inner product with the score vector.
+- `interp-score-self` — a | Linearity uses the same candidate row on both summands.
+- `interp-score-code` — -5 | [1,4]·[3,−2].
+- `interp-score-template` — 12 | [6,0]·[2,1].
+- `interp-score-zero` — b | Orthogonality to yes imposes no constraint on other rows or residual inputs.
+- `interp-score-transfer` — 1 | Final (3,−2); comma −3, bracket −4.
+- `interp-score-compare-direct` — -9 | News contribution −1, sports 8.
+- `interp-test-basics` — c | Same input and parameters; intervene on that head only.
+- `interp-test-self` — a | Residual bypass carries input independent of the head write.
+- `interp-test-code` — 5 | Gap score vector (1,2) dotted with (3,1).
+- `interp-test-template` — 10 | (3−1,1−1)·(5,−1).
+- `interp-test-rise` — b | Gap increases by one yet remains negative.
+- `interp-test-transfer` — 5 | (2,−1)·(3,1).
+- `interp-test-recover-rival` — 8 | Initial gap 3, new gap −2, rival=6−(−2).
+- `interp-review-weights` — a | Equal scalar multipliers on equal vectors give equal contributions.
+- `interp-review-keep-input` — b | A positive ablated gap is the operational test on this input.
+- `interp-review-split-code` — 12 | 6+6.
+- `interp-review-weight-code` — -2 | −3+1.
+- `interp-review-head-only` — -4 | (2,−1)·(−1,2).
+- `interp-review-gap-drop` — 4 | 3−(−1).
+- `interp-review-missing-component` — 6 | Solve −1.5+0.75v=3.
+- `interp-review-original-logit` — -1 | 3+(−2×3+1×2).
+- `interp-recall-write-say` — The query–key scores determine normalized attention weights; multiply each source write by its weight and sum across the sources. | Routing and combined write.
+- `interp-recall-write-contrast` — b | Composition of value and output maps.
+- `interp-recall-write-formula` — a*v+(1-a)*w | Weights sum to one.
+- `interp-recall-score-say` — Dot the head output vector with the candidate's readout vector to obtain that head's direct contribution. | Linear decomposition holds without a subsequent nonlinearity.
+- `interp-recall-score-contrast` — a | Residual input only, dotted with candidate score vector.
+- `interp-recall-score-formula` — a*c+b*d | Inner product.
+- `interp-recall-test-say` — Run the same model on the same input twice, replacing only the chosen head's output by a zero vector in the second run. Compare the chosen quantity, holding other mechanisms and any sampling conditions fixed. | Downstream values may respond to the intervention.
+- `interp-recall-test-contrast` — b | Zero the output vector in flight.
+- `interp-recall-test-formula` — t-r | Difference of the two logits.
+- `interp-final` — Dot the head's output with the candidate's readout vector, then repeat the computation with that head's output zero on the same input. A smaller positive gap means the head helped separate target from rival but the target still beats this rival without it on this input. | Direct contribution versus necessity.

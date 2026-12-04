@@ -8,7 +8,7 @@ exercises:
     est_minutes: 2
     prompt: A language model has a frozen output matrix with 15 rows and 24 columns. A rank-4 LoRA adapter changes this matrix. How many scalar parameters does the adapter train? Count both thin matrices and assume no biases.
     answer: 156
-    tolerance: { abs: 0.1 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 360
         category: math_error
@@ -305,6 +305,7 @@ exercises:
       - b3 != 0
       - b3 != a2
       - b2 != b3
+      - b3 + a2 != b2 * a2
     answer_expr: b3 * a2
     tolerance:
       abs: 0.001
@@ -476,7 +477,7 @@ exercises:
       - d != k
     answer_expr: r * (d + k)
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
       - answer_expr: d * k
         category: misunderstood_definition
@@ -706,6 +707,7 @@ exercises:
         step: 1
     constraints:
       - b2 != 3
+      - w + 3 * a1 != b2 * a1
     answer_expr: w + b2 * a1
     tolerance:
       abs: 0.001

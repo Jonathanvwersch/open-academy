@@ -1,0 +1,36 @@
+- `attn-score-basics` — a — How well a query matches a source token's key.
+- `attn-score-reason` — c — Because each key has four components and the divisor is the square root of four.
+- `attn-score-faded` — 3
+- `attn-score-template` — 2
+- `attn-score-cosine` — b — It doubles because the dot product doubles and the divisor stays fixed.
+- `attn-score-transfer` — 2
+- `attn-weight-basics` — c — It applies softmax across the source scores for that query.
+- `attn-weight-reason` — a — Softmax raises $e$ to the score, and $e^0=1$ is positive.
+- `attn-weight-faded` — 0.58
+- `attn-weight-template` — 0.68
+- `attn-weight-confusion` — d — $(0.5,0.5)$, because equal scores get equal shares.
+- `attn-weight-transfer` — b — About $(0.73,0.12)$.
+- `attn-mix-basics` — d — It adds values after multiplying each by its attention weight.
+- `attn-mix-reason` — b — Cat's value has second component 2 and still receives a positive share.
+- `attn-mix-faded` — 6
+- `attn-mix-template` — 0.5
+- `attn-mix-keys` — a — The weights stay fixed, but the output may change.
+- `attn-mix-full` — 3.52
+- `attn-mix-transfer` — 5
+- `attn-explain` — Dot the query with each key and divide by the square root of the key width. Apply softmax across those scores, multiply each value by its weight and add the vectors. Both finite scores have positive exponential mass, even when one score is larger.
+- `dx-tf-3` — 8.04
+- `attn-recall-score-say` — The score measures query alignment with a source key using their dot product divided by the square root of key width.
+- `attn-recall-score-contrast` — a — The scaled dot-product score
+- `attn-recall-score-formula` — (a*c+b*d)/sqrt(2)
+- `attn-recall-weights-say` — An attention weight is the share a query gives a source value. Exponentiate each score and normalize by the sum of all source exponentials for that query.
+- `attn-recall-weights-contrast` — b — An attention weight
+- `attn-recall-weights-formula` — exp(x)/(exp(x)+exp(y))
+- `attn-recall-mix-say` — Multiply each value by its source weight and add the resulting vectors component by component. Equal value widths ensure each position in the sum is defined.
+- `attn-recall-mix-contrast` — a — A query and a key
+- `attn-recall-mix-formula` — w*x+(1-w)*y
+- `attn-recover-weight` — 0.75
+- `attn-code-scale-width` — b — `score = dot / sqrt(9)`
+- `attn-code-query-pair` — b — `scores[t][j] = dot(queries[t], keys[j]) / scale`
+- `attn-code-softmax-axis` — c — $2$, $-2$, and $1$
+- `attn-code-value-array` — b — $a_{21}v_{11}+a_{22}v_{21}$
+- `attn-code-output-width` — c — The number of components in one value vector.

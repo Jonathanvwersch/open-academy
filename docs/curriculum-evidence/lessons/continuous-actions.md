@@ -10,3 +10,28 @@
 | ca-spread-gradient — tldr L263, explain L267, Differentiating with respect to the log standard deviation L268, figure/accessible description L282, Limitations of Gaussian policies L309, worked L316, Python L333 | Log-std derivative is normalized squared deviation minus one. At a=6,4.5 with μ=4,σ=1 the derivatives are 3,−.75; updated log spreads .6 and −.15 agree with code. For positive advantage, far samples widen and close samples narrow the policy. |
 
 The objective, prerequisite recaps, introduction and closing summary were read against the passages above. Figures were rendered from the lesson SVGs and inspected with their accessible descriptions.
+
+## Closing summary claims
+
+| Summary occurrence | Worked or source passage above | Independent check |
+|---|---|---|
+| Bullet 1, L360 | ca-gaussian-policy | Exponentiating log spread makes σ positive and produces a correctly normalized real-valued density. |
+| Bullet 2, L361 | ca-log-density | Taking the logarithm of a product of independent coordinate densities turns it into the sum of log densities. |
+| Bullet 3, L362 | ca-mean-gradient | Differentiating the quadratic and −log σ terms gives (a−μ)/σ² and (a−μ)²/σ²−1, respectively. |
+| Bullet 4, L363 | ca-spread-gradient | Clipping maps a whole tail to one boundary point. Its probability mass differs from the uncensored Gaussian density at that point. |
+
+## Opening, recap and knowledge-point locators
+
+Line numbers refer to the [lesson YAML](../../../content/lessons/continuous-actions.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+- Opening L13 (“A Gaussian policy is a stochastic policy…”) → ca-gaussian-policy, L29 (“A Gaussian policy maps each state s and parameter vector…”).
+- Opening L15 (“In the policy-gradients lesson, the agent chose…”) → ca-mean-gradient, L181 (“For continuous actions, the log-derivative trick from our…”).
+- Recap L7, policy-gradients. A sampled score-function term is (G−b)∇log π(a|s). Positive advantage favors that action locally. An action-independent baseline has zero expected score contribution conditional on state. [Prerequisite lesson](../../../content/lessons/policy-gradients.yaml).
+- Recap L9, gaussian-distribution. A Gaussian density integrates to one. Its height need not be ≤1, and mass in an interval is an integral. Center μ and positive scale σ determine its symmetric shape. [Prerequisite lesson](../../../content/lessons/gaussian-distribution.yaml).
+
+| Knowledge point | TLDR bullet line → supporting passage line | Figure and accessible-description occurrences |
+|---|---|---|
+| ca-gaussian-policy | L21 → L29, L22 → L37, L23 → L45 | L52, Two Gaussian policy density curves centred at mean 4. The blue curve… (visible labels include density π(a s), −2, action a) |
+| ca-log-density | L107 → L113, L108 → L128, L109 → L130 | No embedded SVG |
+| ca-mean-gradient | L175 → L243, L176 → L238, L177 → L191 | L208, A Gaussian policy bell centred at mean 4 with standard deviation 2… (visible labels include μ = 4, 2, action a) |
+| ca-spread-gradient | L264 → L270, L265 → L350, L266 → L315 | L282, Plot of z squared minus 1 against distance in standard deviations z… (visible labels include ∂ ln π / ∂ θ_σ = z² − 1, −1, z) |

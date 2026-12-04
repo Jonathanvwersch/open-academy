@@ -9,3 +9,26 @@
 | iat-normalization — tldr L214, explain L218, From whole numbers to small numbers L219, Centre each channel L225, Line the means up with the channels L241, worked L244 | Dividing (153,102,51) by 255 yields (.6,.4,.2). Subtracting the specified training-channel means and dividing by their nonzero standard deviations gives (.4,.5,0). |
 
 The objective, prerequisite recaps, introduction and closing summary were read against the passages above. Figures were rendered from the lesson SVGs and inspected with their accessible descriptions.
+
+## Closing summary claims
+
+| Summary occurrence | Worked or source passage above | Independent check |
+|---|---|---|
+| Bullet 1, L270 | iat-pixels-grid | An unsigned byte has 256 values. Row and column locate one element of an H×W grayscale array. |
+| Bullet 2, L271 | iat-channels-layout | RGB adds a channel index of length three; adding examples prepends a batch dimension under the described layouts. |
+| Bullet 3, L272 | iat-channels-layout | Reordering axes preserves the identity of (row,column,channel). Merely reshaping a flattened interleaved buffer need not do so. |
+| Bullet 4, L273 | iat-normalization | Dividing by 255 maps the byte endpoints to 0 and 1. Subsequent per-channel normalization requires the matching channel means and positive scales. |
+
+## Opening, recap and knowledge-point locators
+
+Line numbers refer to the [lesson YAML](../../../content/lessons/images-as-tensors.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+- Opening L11 (“To a computer, an image is a grid of numbers,…”) → iat-channels-layout, L125 (“Our grayscale image had one brightness for each pixel. An RGB…”).
+- Opening L13 (“The vision models here take photos as grids of…”) → iat-channels-layout, L199 (“After transposing, the top-left pixel still has the values…”).
+- Recap L7, matrices. An m×n matrix acts on n components to produce m row dot products. Multiplying a batch by a weight matrix reuses its columns for all examples. [Prerequisite lesson](../../../content/lessons/matrices.yaml).
+
+| Knowledge point | TLDR bullet line → supporting passage line | Figure and accessible-description occurrences |
+|---|---|---|
+| iat-pixels-grid | L19 → L25, L20 → L97, L21 → L87 | L28, Four rows and five columns of grayscale pixels, indexed from zero.… (visible labels include Grayscale: 4 rows × 5…, 204, 153) |
+| iat-channels-layout | L118 → L125, L119 → L176, L120 → L127, L121 → L178 | L130, The same 2 by 2 RGB image in HWC and CHW: RGB triples 10,20,30;… (visible labels include HWC (2, 2, 3), G, Each RGB triple supplies…) |
+| iat-normalization | L215 → L221, L216 → L239, L217 → L251 | No embedded SVG |

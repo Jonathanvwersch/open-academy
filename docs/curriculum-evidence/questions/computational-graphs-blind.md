@@ -1,0 +1,41 @@
+# Independent answers for computational-graphs
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `cg-drawing-graphs-basics` — a. Graph captures operations and input dependencies.
+- `cgp-why-order` — b. e=p−t needs p first.
+- `cgp-arrow-meaning` — b. Directed edge supplies value q to the multiply operation.
+- `cgp-node-count` — b. One add, one square.
+- `cgp-forward-template` — 16=(3+1)×4.
+- `cgp-shared-input` — a. One s node fans out into two adds.
+- `cgp-robot-forward` — 16=(3×2−2)².
+- `cg-local-derivatives-basics` — b. Derivative of one operation's output with respect to one input (others fixed).
+- `cgp-why-store-values` — c. Local square derivative 2e depends on the stored forward value.
+- `cgp-add-local` — b. Derivative of x+y in y is 1.
+- `cgp-multiply-template` — 5. dp/dw=x=15/3.
+- `cgp-local-not-total` — a. Local change of q per unit change in x.
+- `cgp-square-template` — −4=2u.
+- `cgp-robot-subtract` — b. e=p−t gives −1 in t.
+- `cg-chaining-paths-basics` — b. Multiply derivatives within each path and sum distinct path contributions.
+- `cgp-why-multiply-path` — a. Transmitted rates multiply along the sequence of nodes.
+- `cgp-path-product` — a. 2×4×3=24.
+- `cgp-chain-template` — 16=2(6−2)×2.
+- `cgp-one-path-only` — a. Add a=3 from the second route to b=6 from the first.
+- `cgp-shared-template` — 9. a=3,b=6, derivative a+b.
+- `cgp-robot-error` — 24=2(3×2−2)×3.
+- `cg-check-1` — 3. df/dz=x+y=−2+5.
+- `cg-mul-add` — 6=a+c.
+- `cg-relu-node` — 0. Residual −3−(−3)=0 eliminates the loss derivative.
+- `cg-explain` — Use directed edges from inputs/intermediate values into primitive operations, evaluating after dependencies are ready. A local derivative gives one operation's sensitivity to one argument at forward values, others fixed. Multiply local derivatives along each directed path from the input to the output, adding contributions of all such paths.
+- `cg-recall-graph-say` — Nodes are inputs, operations and their produced intermediate values in a directed calculation. Follow the dependencies, computing each operation after its inputs are available.
+- `cg-recall-graph-contrast` — c. Rewiring x to a in b changes the expression; independent node order and physical layout do not.
+- `cg-recall-graph-formula` — (w*x-t)^2.
+- `cg-recall-local-say` — Local derivative measures infinitesimal output response of one operation to one input with other inputs held fixed. It may depend on evaluated operands, e.g. square derivative 2e needs e.
+- `cg-recall-local-contrast` — b. ∂p/∂w is local, not ∂L/∂w or ∂p/∂x.
+- `cg-recall-local-formula` — 2*e.
+- `cg-recall-paths-say` — Multiply local derivatives along one path. If a change travels along multiple paths, all their first-order changes reach the output, so their signed contributions add.
+- `cg-recall-paths-contrast` — b. y only through a, z only through b; x fans out twice.
+- `cg-recall-paths-formula` — x+2*y+z.
+- `cg-local-target-slope` — −1 regardless of later square or current residual.
+- `cg-intermediate-slope` — −4. p=6,e=−2, dL/dp=2e.
+- `cg-two-squared-paths` — 6. a=−1 gives −2; b=2 with local derivative 2 gives 8; sum 6.

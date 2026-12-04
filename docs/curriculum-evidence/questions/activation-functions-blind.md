@@ -1,0 +1,46 @@
+# Independent answers for activation-functions
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `act-stacking-stays-straight-basics` — d. Composition of affine functions is affine.
+- `act-relu-sigmoid-tanh-basics` — c. Activation maps preactivation to neuron output.
+- `act-slopes-basics` — c. Local derivative da/dz.
+- `act-check-relu` — (0, 0, 2).
+- `dx-dl-2` — a. Compose weight matrices and collect transformed biases.
+- `act-sigmoid-deriv` — 0.25 since s(1−s) is maximized at s=.5.
+- `act-vanishing` — 9.54e-7. (1/4)^10=1/1048576≈9.53674×10^−7.
+- `act-review-deriv` — a. Positive ReLU derivative one, negative zero.
+- `act-explain` — Affine layers compose to an affine map, so nonlinear activations are needed to represent nonlinear input-output relationships. A small score perturbation Δz changes output by about φ′(z)Δz; flat regions suppress the effect of weight updates and steep regions transmit more.
+- `act-explain-layers` — Without intervening nonlinearities the composition remains affine. ReLU passes positive input changes with unit slope and locally blocks changes below zero. Sigmoid has largest slope 1/4 near zero and saturates in the tails, attenuating small score changes.
+- `actp-stack-collapse` — a. 3(4x+2)−1=12x+5.
+- `actp-collapse-template` — 9=3×1+6.
+- `actp-why-not-more-layers` — a. Each composition merely changes effective weight matrix and bias.
+- `actp-what-bends` — a. Nonlinear score activation between layers.
+- `actp-linear-candidate` — a. φ(z)=3z+2 affine preserves the stack's affine form; quadratic and step can bend it.
+- `actp-robot-linear` — a. Three affine layers still have constant slope with respect to one input.
+- `actp-relu-values` — a. Negative becomes zero and positive 1.5 is unchanged.
+- `actp-relu-sum-template` — 2.5=0+.5+2.
+- `actp-sigmoid-template` — 0.731=1/(1+e^−1) rounded.
+- `actp-relu-bend` — 1. x−2 negative, ReLU zero, bias 1.
+- `actp-why-sigmoid-output` — a. Sigmoid's nonzero local derivative can transmit the loss derivative, whereas the step is constant near a positive score.
+- `actp-tanh-range` — a. Range (−1,1), origin zero.
+- `actp-relu-slope` — a. Negative branch is constant.
+- `actp-sigmoid-slope-template` — 0.24=.6×.4.
+- `actp-nudge-estimate` — 0.5500=.5+.25×.2 by linearization.
+- `actp-why-saturation` — a. .999×.001=.000999.
+- `actp-tanh-slope` — 0.75=1−.5².
+- `actp-dead-unit` — a. ReLU zero and zero preactivation gradient for every observed example.
+- `actp-stack-self-explain` — a. Chain rule gives slope product 2×3=6.
+- `actp-equal-steps` — a. Constant unit increments in x would give constant changes in y, not 3,3,6.
+- `actp-squash-self-explain` — a. Positive e^−2 ensures denominator exceeds one.
+- `actp-nudge-self-explain` — a. Differentiability makes the tangent approximation accurate for small nudges.
+- `act-recall-stack-say` — A stack of affine layers without intervening nonlinear activations is one affine map. A nonlinear activation permits different slopes in different input regions.
+- `act-recall-stack-contrast` — b. Put a nonlinear activation between affine maps.
+- `act-recall-stack-formula` — a*d+e.
+- `act-recall-curves-say` — ReLU returns its input for z>0 and zero for z≤0.
+- `act-recall-curves-contrast` — c. Tanh smooth, odd and signed.
+- `act-recall-curves-formula` — 1/(1+exp(-z)).
+- `act-recall-slope-say` — The slope describes local output change per unit input change. For large positive or negative scores sigmoid saturates and its derivative approaches zero.
+- `act-recall-slope-contrast` — c. ReLU positive branch has unit slope.
+- `act-recall-slope-formula` — sigma*(1-sigma).
+- `actp-centered-command` — c. Tanh preserves sign, vanishes at zero and is bounded.

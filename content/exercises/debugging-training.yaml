@@ -280,7 +280,7 @@ exercises:
     common_wrong:
       - answer_expr: (b-a)^2
         category: math_error
-        feedback: Check the sign and every factor in the stated formula before applying it.
+        feedback: Each observation lies half the gap from their mean. Square that half-gap.
   - id: dbt-tiny-basics
     dimension: conceptual
     type: mc
@@ -357,12 +357,13 @@ exercises:
     tolerance:
       abs: 0.001
     solution:
-      Use the stated formula with the sampled values. This gives ${{= .1*(y1+2*y2) }}$, because
-      the calculation keeps the same examples and settings throughout.
+      At zero weights both predictions are zero. The MSE weight slope averages twice each error times
+      its input, giving $-{{= y1 }}-2({{= y2 }})={{= -y1-2*y2 }}$. Subtracting 0.1 times
+      that slope gives $w={{= .1*(y1+2*y2) }}$.
     common_wrong:
       - answer_expr: .1*(y1+y2)
         category: math_error
-        feedback: Check the sign and every factor in the stated formula before applying it.
+        feedback: The second trip has input 2, so its error contributes twice as much to the weight slope.
   - id: dbt-tiny-loss
     dimension: math
     type: numeric
@@ -390,7 +391,7 @@ exercises:
     common_wrong:
       - answer_expr: (w+b-3)^2+(2*w+b-5)^2
         category: math_error
-        feedback: Check the sign and every factor in the stated formula before applying it.
+        feedback: Divide the sum of the two squared errors by two to get their mean.
     constraints:
       - w != 2 or b != 1
   - id: dbt-tiny-flat
@@ -611,7 +612,8 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: For positive inputs, code omits the input factor from a squared-error weight slope, yet
+    prompt:
+      For a positive input different from 1 and a nonzero prediction error, code omits the input factor from a squared-error weight slope, yet
       loss still falls. How can a gradient check expose this?
     options:
       - id: a
@@ -734,7 +736,7 @@ exercises:
       - id: b
         text: A parameter that has never changed since training began.
         correct: false
-        feedback: Falling training loss shows that predictions are changing.
+        feedback: This trend alone cannot identify a frozen parameter. Inspect the parameter before and after updates to test that possibility.
         category: incorrect_reasoning
       - id: c
         text: Proof that every computed slope has the wrong sign.
@@ -795,7 +797,7 @@ exercises:
     common_wrong:
       - answer_expr: w-2*eta*(w-4)
         category: math_error
-        feedback: Check the sign and every factor in the stated formula before applying it.
+        feedback: Trace the buggy addition shown in the prompt, which adds the signed slope times the rate.
   - id: dbt-nan
     dimension: conceptual
     type: mc

@@ -10,3 +10,29 @@
 | wi-batch-norm — tldr L333, explain L337, Rows and columns of a batch L338, figure/accessible description L343, Batch normalization L377, Limitations of batch normalization L383, worked L400 | Across four examples, first channel 1,5,1,5 gives mean 3, std 2 and standardized first value −1. The grid highlights this column and contrasts one example’s row. Training minibatch statistics and evaluation population estimates serve different roles. |
 
 The objective, prerequisite recaps, introduction and closing summary were read against the passages above. Figures were rendered from the lesson SVGs and inspected with their accessible descriptions.
+
+## Closing summary claims
+
+| Summary occurrence | Worked or source passage above | Independent check |
+|---|---|---|
+| Bullet 1, L420 | wi-depth-chain | Repeated scalar multiplication yields wᵈ in both forward output per unit input and input derivative. Magnitude shrinks for abs(w)<1 and grows for abs(w)>1. |
+| Bullet 2, L421 | wi-init-scale | Independent zero-mean weight cross terms average to zero. For unit-RMS inputs and weight RMS a the surviving diagonal terms give n a², motivating fan-in scaling and the ReLU factor of two. |
+| Bullet 3, L422 | wi-layer-norm | Subtracting a per-example mean and dividing by the within-example RMS scale precedes any learned per-feature gain and bias. Positive ε prevents division by zero. |
+| Bullet 4, L423 | wi-batch-norm | Batch normalization’s training statistics mix examples for each feature and usual inference uses saved estimates. LayerNorm still uses that example’s feature coordinates at inference. |
+
+## Opening, recap and knowledge-point locators
+
+Line numbers refer to the [lesson YAML](../../../content/lessons/weight-init-normalization.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+- Opening L15 (“Initialization is how we choose a network's…”) → wi-layer-norm, L280 (“Layer normalization , or LayerNorm, rescales one example's layer…”).
+- Opening L17 (“Why does that matter? Imagine a chain of layers…”) → wi-depth-chain, L91 (“In the backpropagation lesson, we passed the loss's slope…”).
+- Recap L7, backpropagation. For h=wx and L=h², a reverse pass multiplies the arriving slope 2h by local slopes x or w. If w occurs twice its separate contributions add. [Prerequisite lesson](../../../content/lessons/backpropagation.yaml).
+- Recap L9, gradient-descent. For MSE (wx+b−y)² the w slope is 2(wx+b−y)x. Subtracting a small positive multiple of the slope decreases a smooth loss locally when its gradient is nonzero. [Prerequisite lesson](../../../content/lessons/gradient-descent.yaml).
+- Recap L11, descriptive-statistics. Centering 1,2,3 at 2 gives −1,0,1. Variance averages their squares under the declared denominator, and the standard deviation is its nonnegative square root. [Prerequisite lesson](../../../content/lessons/descriptive-statistics.yaml).
+
+| Knowledge point | TLDR bullet line → supporting passage line | Figure and accessible-description occurrences |
+|---|---|---|
+| wi-depth-chain | L23 → L115, L24 → L87, L25 → L91 | L34, Three chains of one-neuron layers, each multiplying its input by the… (visible labels include input, weight 1: stays the…, 0.0625) |
+| wi-init-scale | L141 → L148, L142 → L148, L143 → L211, L144 → L208 | No embedded SVG |
+| wi-layer-norm | L225 → L232, L226 → L280, L227 → L286, L228 → L286 | L248, Top number line from 0 to 16 with the four layer outputs of one… (visible labels include layer outputs h, subtract the mean 8,…, 1.4) |
+| wi-batch-norm | L334 → L340, L335 → L385, L336 → L397 | L343, A grid of the outputs of a layer for a batch, with one row per… (visible labels include neuron 1, 1, batch norm: down one…) |

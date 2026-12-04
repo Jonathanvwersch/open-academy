@@ -1,0 +1,41 @@
+# bayes-rule grader review
+
+[Recorded blind answers](bayes-rule-blind.md). All deterministic submissions below use the course grader. Explanation scores use its criterion-based self-check.
+
+- `bayes-joint-basics` — Submitted a, b, c. Only a earned credit. Field review: The comma intersects the two events; it implies neither marginalization nor conditioning.
+- `bayes-joint-why` — Submitted a, b, c. Only b earned credit. Field review: Uniform selection from all 100 messages defines the joint event denominator, including messages outside the intersection.
+- `bayes-joint-cells` — Blind 3/53. Checked 300 legal parameter combinations with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: The phone/no-result cell is 3 and the complete table contains 24+3+18+8=53.
+- `bayes-joint-denominator` — Submitted a, b, c. Only c earned credit. Field review: Dividing by the 40 images conditions on image; the full population would be 100.
+- `bayes-joint-missing` — Blind 0.2. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Video total is 1-.3=.7. Subtract the .5 passed video mass.
+- `bayes-marginal-basics` — Submitted a, b, c. Only b earned credit. Field review: Marginalizing flag sums its probability across both rule statuses.
+- `bayes-marginal-why` — Submitted a, b, c. Only a earned credit. Field review: The flagged cells are mutually exclusive and exhaustive within the flag event.
+- `bayes-marginal-sum` — Blind 0.16. Checked 36 legal parameter combinations with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Add .04 and .12 across the two timeout cells.
+- `bayes-marginal-cells` — Submitted a, b, c. Only c earned credit. Field review: Hold accepted fixed while summing across both task types.
+- `bayes-marginal-complement` — Blind 0.15. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Correct routing totals .4+.45=.85, so the complementary event has mass .15.
+- `bayes-conditional-basics` — Submitted a, b, c. Only a earned credit. Field review: Restrict rows to truly negative sentiment, then normalize predicted-label counts within that subset.
+- `bayes-conditional-why` — Submitted a, b, c. Only b earned credit. Field review: The flag conditions the sample space; dividing by the whole flag probability renormalizes the remaining masses.
+- `bayes-conditional-share` — Blind 3/11. Checked 192 legal parameter combinations with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Among 16+6=22 image cases, six were wrong.
+- `bayes-conditional-empty` — Submitted a, b, c. Only c earned credit. Field review: When the conditioning event has probability zero the finite conditional distribution is undefined.
+- `bayes-conditional-unflagged` — Blind 0.225. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Duplicate and flagged mass=.2*.6=.12; remaining duplicate mass .18 divided by unflagged share .8 gives .225.
+- `bayes-update-basics` — Submitted a, b, c. Only c earned credit. Field review: Posterior is the reversed conditional P(unsafe given flag), whereas flag given unsafe is the likelihood.
+- `bayes-update-why` — Submitted a, b, c. Only b earned credit. Field review: Prior times conditional flag rate equals the joint chance of spam and flag.
+- `bayes-update-posterior` — Blind 6/23. Checked 27 legal parameter combinations with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: The rule-breaking flag mass is .15*.6=.09 and other flag mass .85*.3=.255. Posterior .09/.345=6/23.
+- `bayes-update-evidence` — Submitted a, b, c. Only a earned credit. Field review: Weight each class-specific likelihood by its own prior before summing the disjoint masses.
+- `bayes-update-no-flag` — Blind 1/13. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Needs-person and automatic-mark mass is .2*.25=.05 versus .8*.75=.60, giving .05/.65.
+- `bayes-explain` — Required point1, point2, point3. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The denominator accounts for both true and false flags and conditions the result on what was observed.
+- `bayes-review-same-marginals` — Submitted a, b, c. Only a earned credit. Field review: A fixed marginal is a weighted average over lengths; different subgroup rates can offset each other.
+- `bayes-review-prior-shift` — Submitted a, b, c. Only c earned credit. Field review: Posterior odds equal prior odds times the same positive likelihood ratio; a higher prior therefore gives a higher posterior.
+- `bayes-review-joint` — Blind 0.15. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Long-unhelpful is the complement of short or helpful: 1-.6-.7+.45=.15.
+- `bayes-review-bayes` — Blind 0.25. Checked 1 fixed case with adjacent submissions ±0.01 and 0 authored wrong-answer feedback submissions. Field review: Faulty alerts have mass .1*.6=.06 and sound alerts .9*.2=.18, producing .06/.24=.25.
+- `bayes-joint-say` — Required point1, point2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: A cell can have zero mass while the complete table still normalizes.
+- `bayes-joint-contrast` — Submitted a, b, c. Only c earned credit. Field review: A joint cell represents the intersection directly.
+- `bayes-joint-formula` — Accepted k/n and (k/n)+0. Rejected n/k. Field review: Uniform selection over all n requests gives k favorable outcomes.
+- `bayes-marginal-say` — Required point1, point2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: These cell events partition that marginal event.
+- `bayes-marginal-contrast` — Submitted a, b, c. Only b earned credit. Field review: The reported event specifies the model output and sums over all true labels.
+- `bayes-marginal-formula` — Accepted a+b and (a+b)+0. Rejected a*b. Field review: Desktop and phone partitions are mutually exclusive and cover every request.
+- `bayes-conditional-say` — Required point1, point2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The denominator measures the full conditioning subset.
+- `bayes-conditional-contrast` — Submitted a, b, c. Only c earned credit. Field review: Restrict to flagged tickets and take the proportion requiring urgent attention.
+- `bayes-conditional-formula` — Accepted j/f and (j/f)+0. Rejected j*f. Field review: Conditional probability is the joint event mass over positive conditioning mass.
+- `bayes-update-say` — Required point1, point2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The normalization includes flags from both types.
+- `bayes-update-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: r measures how likely the observed evidence is under the abusive hypothesis.
+- `bayes-update-formula` — Accepted p*r/f and (p*r/f)+0. Rejected p*r. Field review: The prior-likelihood product is the joint chance of spam and flag.

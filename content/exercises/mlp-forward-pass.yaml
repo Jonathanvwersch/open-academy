@@ -178,7 +178,7 @@ exercises:
     prompt: For a two-layer multilayer perceptron with two inputs, two hidden neurons and one output neuron, explain in 2–4 sentences what it computes from an input $x$ and how the array shapes change for a batch of $B$ examples. Use ReLU in the hidden layer and leave the output score as it is.
     rubric:
       - id: r1
-        criterion: Compute hidden values $h=\phi(W_1x+b_1)$ by applying the activation to each first-layer score.
+        criterion: Compute hidden values by applying ReLU to each first-layer score in $W_1x+b_1$.
         weight: 1
         required: true
       - id: output
@@ -191,15 +191,7 @@ exercises:
           keeping one row per example.
         weight: 2
         required: true
-      - id: r3
-        criterion: Mention that each row of a weight matrix stores one neuron's weights.
-        weight: 0.5
-        required: false
-      - id: parameters
-        criterion: Mention that a layer has $d_\text{in}d_\text{out}+d_\text{out}$ parameters, independent of batch size.
-        weight: 0.5
-        required: false
-    exemplar: "The first layer computes $h=\\phi(W_1x+b_1)$, applying an activation such as ReLU to each score, then the output layer computes $\\hat y=W_2h+b_2$. In this $2\\to2\\to1$ network, a batch starts as $X:B\\times2$, gives hidden values $H:B\\times2$ and ends as $\\hat Y:B\\times1$, keeping one row per example. Each row of a weight matrix stores one neuron's weights, and a layer has $d_\\text{in}d_\\text{out}+d_\\text{out}$ parameters whatever the batch size."
+    exemplar: "The first layer computes $h=\\phi(W_1x+b_1)$, applying ReLU to each score, then the output layer computes $\\hat y=W_2h+b_2$. In this $2\\to2\\to1$ network, a batch starts as $X:B\\times2$, gives hidden values $H:B\\times2$ and ends as $\\hat Y:B\\times1$, keeping one row per example. Each row of a weight matrix stores one neuron's weights, and a layer has $d_\\text{in}d_\\text{out}+d_\\text{out}$ parameters whatever the batch size."
   - id: mlpp-layer-values
     dimension: math
     type: mc
@@ -500,12 +492,12 @@ exercises:
       - {
           answer_expr: "u * (a * x1 + b * x2 + p) + v * (c * x1 + d * x2 + q) + r",
           category: incomplete_explanation,
-          feedback: "You skipped ReLU. One hidden score is negative, so ReLU sets it to 0 before the output layer.",
+          feedback: "Set the negative hidden score to zero, then use the output weights and add the output bias.",
         }
       - {
           answer_expr: "u * max(0, a * x1 + b * x2 + p) + v * max(0, c * x1 + d * x2 + q)",
           category: incomplete_explanation,
-          feedback: "Add the output bias $b_2$ at the end.",
+          feedback: "Set the negative hidden score to zero, then use the output weights and add the output bias.",
         }
   - id: mlpp-forward-fixed
     dimension: math
@@ -771,7 +763,7 @@ exercises:
           feedback: "That's the input array, $8 \\times 784$. The hidden array has one column per hidden neuron.",
         }
     hints: ["$H$ has one row per image and one column per hidden neuron."]
-    solution: "$H$ is $8 \\times 128$, which holds $8 \\cdot 128 = 1024$ numbers. The 784 inputs disappear once each neuron has combined them into one score."
+    solution: "$H$ is $8 \\times 128$, which holds $8 \\cdot 128 = 1024$ numbers. Each row of the hidden array stores the 128 computed activations."
   - id: mlpp-why-transpose
     dimension: implementation
     type: mc

@@ -1,0 +1,46 @@
+# Independent answers for convolutions
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `conv-slide-basics` — a. Same local weight grid slides.
+- `conv-slide-why-zero` — a. Equal left/right terms cancel with weights −1 and +1.
+- `conv-score` — 2=max(0,3×1−1).
+- `conv-slide-template` — 3=max(0,3×2−3).
+- `conv-bias-trap` — a. Add bias once per score.
+- `conv-edge-robot` — a. Translated local light transition can produce the same high response.
+- `conv-size-basics` — a. Spacing of adjacent patch starts.
+- `conv-size-why-floor` — a. 32..36 exceeds last index 35.
+- `conv-size-template` — 4=floor((11+2−3)/3)+1.
+- `conv-size-fixed` — 4 starts 0,2,4,6.
+- `conv-padding-trap` — a. H+2+2.
+- `conv-stride-robot` — a. Larger stride skips starts.
+- `conv-width-template` — 7=floor((13+2−3)/2)+1.
+- `conv-channels-basics` — a. Sum over RGB inside each filter score.
+- `conv-channels-why-small` — a. Same C×k×k weights+bias reused over every patch.
+- `conv-params-template` — 56=2(3×9+1).
+- `conv-shape-template` — 98=2×7×7.
+- `conv-channels-trap` — a. Spatial size absent in parameter formula.
+- `conv-channels-robot` — a. (4,6,9).
+- `conv-shape-fixed` — a. (6,8,12).
+- `conv-pool-basics` — a. Local window within each channel.
+- `conv-pool-why-four` — a. Maximum depends on patch values, not order.
+- `conv-pool-value` — 6=max(6,1,0,3).
+- `conv-pool-template` — 12=3×2×2.
+- `conv-field-template` — 7=1+3(3−1).
+- `conv-field-trap` — a. 5=1+2×2.
+- `conv-pool-robot` — a. Equal peak in opposite corners.
+- `conv-explain` — The local patch restricts to k²Cin weights per filter; reuse gives the same weights+bias for all output positions. Each distinct filter generates one output map, so Cout filters produce Cout channels.
+- `conv-recall-slide-say` — A learned small kernel repeatedly applies weighted patch sums plus its bias over image locations, forming one feature map.
+- `conv-recall-slide-contrast` — b. Local dot product plus bias.
+- `conv-recall-slide-formula` — b or bias.
+- `conv-recall-size-say` — Zero padding extends borders with zeros, and stride is how many pixels each patch start advances.
+- `conv-recall-size-contrast` — a. Padding permits starts extending beyond original border.
+- `conv-recall-size-formula` — floor / round down.
+- `conv-recall-channels-say` — For each patch one filter sums channel-wise weighted contributions and adds one bias, producing one output map.
+- `conv-recall-channels-contrast` — a. Output channels.
+- `conv-recall-channels-formula` — C_out*(C_in*k^2+1).
+- `conv-recall-pool-say` — Keep the largest value of each spatial patch per channel, lose its exact within-patch location.
+- `conv-recall-pool-contrast` — c. Maximum invariant to permutations.
+- `conv-recall-pool-formula` — 1+L*(k-1).
+- `conv-parameter-increase` — 9=2×2×2+1.
+- `conv-field-unequal-sides` — 11=1+(3−1)+(5−1)+(5−1).

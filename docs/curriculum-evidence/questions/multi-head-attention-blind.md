@@ -1,0 +1,33 @@
+- `lab-char-transformer-head-order` — Head zero must get [0,1] from token zero and [4,5] from token one. A direct reshape preserves flat order and hands it [0,1] and [2,3] instead. Split the feature axis into head and feature at each token first, then transpose the time and head axes. Their equal lengths conceal the axis-order error in a shape check.
+- `mha-heads-basics` — a — It runs several attention heads side by side, each with its own query, key and value matrices.
+- `mhap-heads-self-explain` — a — Each head has its own query and key matrices, so its query for "sat" scores highest against a different key.
+- `mhap-head-width-template` — 16
+- `mhap-query-entry` — -2
+- `mhap-head-score-template` — 4.5
+- `mhap-whole-embedding` — a — Head 2's matrices are $8\times4$, so they multiply all 8 entries; only head 2's results have 4 entries.
+- `mhap-two-key-output` — 8.81
+- `mhap-robot-heads` — a — One head can put most weight on the preceding token and another can put most weight on the related token.
+- `mha-combine-basics` — a — It writes them side by side in one vector and multiplies that vector by an output matrix $W_O$.
+- `mhap-combine-self-explain` — a — Column 1 of $W_O$ is $(1,0,1,0)$, so it adds entry 1, from head 1, to entry 3, from head 2.
+- `mhap-concat-width-template` — 128
+- `mhap-output-entry-template` — 4
+- `mhap-average-heads` — a — The average has width 4 instead of 8, and it blends the heads so later layers can't tell them apart.
+- `mhap-output-matrix-size` — 262144
+- `mhap-joint-readings` — a — One vector of width 32, made by concatenating four head outputs of width 8 and multiplying by $W_O$.
+- `mha-shapes-basics` — a — $T\times T$, with one row for each token and one column for each token it attends to.
+- `mhap-shapes-self-explain` — a — Columns 1–2 are head 1's queries and columns 3–4 are head 2's, so this gives each head its own $3\times2$ block.
+- `mhap-weight-count-template` — 54
+- `mhap-param-count-template` — 409600
+- `mhap-head-columns` — a — Columns 5 to 8, since each head has $d_k=4$ columns and head 1 has columns 1 to 4.
+- `mhap-more-heads` — a — The width drops from $64$ to $32$, and there are twice as many attention-weight tables.
+- `mhap-long-sentence-shapes` — a — `(12, 10, 10)`, one $10\times10$ weight matrix for each of the 12 heads.
+- `mha-explain-layer` — Each head projects the same token embeddings through its own Q, K and V matrices. Its query-key scores and row softmax mix its own values differently. Concatenate the h per-token outputs of width d/h in head order into a d-vector and multiply by W_O to learn mixtures across heads.
+- `mha-recall-heads-say` — A head projects token embeddings into its own queries, keys and values and weights source values by query-key matches. Several heads can emphasize different sources and features for one token.
+- `mha-recall-heads-contrast` — a — All $d$ embedding entries
+- `mha-recall-heads-formula` — d/h
+- `mha-recall-combine-say` — Concatenate the per-token head outputs in head order. W_O projects that joined vector, learning linear combinations of features across heads.
+- `mha-recall-combine-contrast` — b — Concatenate the outputs
+- `mha-recall-combine-formula` — W_O
+- `mha-recall-shapes-say` — A row gives one query token's weights over all T source tokens. There are T possible query rows and T source columns, so its shape is T by T.
+- `mha-recall-shapes-contrast` — c — The number of attention weights
+- `mha-recall-shapes-formula` — 4*d^2

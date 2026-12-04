@@ -10,3 +10,27 @@
 | ql-full-run — tldr L285, explain L289, The whole algorithm L290, When will the guesses approach the right values? L302, A table gets unwieldy with too many states L313, worked L318, Python L329 | Ran the full example; it prints left/right values 4.58/6.2, 4.58/8, 6.2/10. Exact optimality in this deterministic toy is distinct from general approximation guarantees. |
 
 The objective, prerequisite recaps, introduction and closing summary were read against the passages above. Figures were rendered from the lesson SVGs and inspected with their accessible descriptions.
+
+## Closing summary claims
+
+| Summary occurrence | Worked or source passage above | Independent check |
+|---|---|---|
+| Bullet 1, L369 | ql-q-table | The order of actions in a row determines which action index receives its value; greedy selects a maximum of the current estimates. |
+| Bullet 2, L370 | ql-update-rule | With target y the update is a step η toward y. At a terminal transition y=r regardless of next-state table entries. |
+| Bullet 3, L371 | ql-explore | Uniform random exploration gives at least ε/k probability to each allowed action at a visited state. The target still uses a maximum. |
+| Bullet 4, L372 | ql-full-run | For each repeatedly visited pair the schedule 1/n has divergent sum and convergent squared sum. A finite trajectory cannot certify infinite visitation. |
+
+## Opening, recap and knowledge-point locators
+
+Line numbers refer to the [lesson YAML](../../../content/lessons/q-learning.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+- Opening L11 (“Q-learning uses each move's outcome to revise…”) → ql-update-rule, L117 (“A temporal difference compares the old estimate with a target…”).
+- Opening L13 (“A game agent doesn't need to know the odds or…”) → ql-explore, L247 (“A positive \varepsilon gives every available action a chance…”).
+- Recap L7, value-functions. With a greedy optimal continuation, the target uses the maximum action value at the successor, inside the environment expectation. Nonterminal action choice precedes later outcomes. [Prerequisite lesson](../../../content/lessons/value-functions.yaml).
+
+| Knowledge point | TLDR bullet line → supporting passage line | Figure and accessible-description occurrences |
+|---|---|---|
+| ql-q-table | L20 → L26, L21 → L26, L22 → L26 | L37, A game level of four tiles in a row. Tiles 1, 2 and 3 each show two… (visible labels include Best values Q (s, a):…, ← 4.58, orange: the bigger value…) |
+| ql-update-rule | L106 → L113, L107 → L117, L108 → L129, L109 → L163 | L136, A number line from 0 to 10. The old value Q(3, right) is 0, shown as… (visible labels include 0, 10, the update closes half…) |
+| ql-explore | L201 → L243, L202 → L243, L203 → L251 | L213, The game level with a side exit to the left of tile 1. From tile 1,… (visible labels include side exit, +10, goal unvisited) |
+| ql-full-run | L286 → L300, L287 → L311, L288 → L304 | No embedded SVG |

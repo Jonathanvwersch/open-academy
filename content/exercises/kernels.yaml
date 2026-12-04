@@ -456,7 +456,7 @@ exercises:
     knowledge_point: "kernels-validity"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A symmetric comparison table contains a negative entry. Which result on that table would settle that the proposed rule is invalid?"
+    prompt: "A symmetric comparison table contains a negative off-diagonal entry. Which result on that table would settle that the proposed rule is invalid?"
     options:
       - id: a
         text: "One weight vector gives a negative weighted test."
@@ -469,7 +469,7 @@ exercises:
         text: "One weight vector gives a positive weighted test."
         correct: false
         feedback: "A positive test passes for that vector and leaves validity unsettled."
-    solution: "Any negative weighted test rules out the candidate kernel. The sign of a single table entry alone leaves that test result unknown."
+    solution: "Any negative weighted test rules out the candidate kernel. A negative off-diagonal comparison is compatible with a valid kernel. A negative diagonal comparison would already give a negative test using the corresponding unit vector."
   - id: kernels-recall-valid-formula
     dimension: "math"
     type: "text"

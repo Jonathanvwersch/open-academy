@@ -1,0 +1,34 @@
+- `ttr-steps-basics` — b — “Drop 10 rows from 90, leaving 80. Keep half of 80. Answer: 40 rows.”
+- `ttr-steps-worked` — c — It needs the count of remaining rows as the input to the split.
+- `ttr-steps-template` — 27
+- `ttr-steps-check-reply` — c — “Removing 24 leaves 63. Dividing by 7 gives 9. Answer: 8”
+- `ttr-steps-new-prompt` — a — “66 minus 18 leaves 48 distinct alerts. Dividing 48 by 6 gives 8 per queue.”
+- `ttr-vote-basics` — b — Select the final answer that occurs in the most replies.
+- `ttr-vote-worked` — c — It puts the two versions of the answer 12 under one dictionary key.
+- `ttr-vote-code` — 3
+- `ttr-vote-template` — 7
+- `ttr-vote-normalize` — 3
+- `ttr-vote-tie` — c — The vote is tied because the three labels each get two votes.
+- `ttr-budget-basics` — a — Run tests on the solutions and keep a solution that passes.
+- `ttr-budget-worked` — b — The checker compares the extracted values with the known answer of 12.
+- `ttr-budget-template` — 190
+- `ttr-budget-checker` — 3
+- `ttr-budget-tests` — c — Add a test with repeated names and check the expected unique count.
+- `ttr-review-steps-wrong` — b — The removal step should leave 56 records.
+- `ttr-review-vote-plurality` — 41
+- `ttr-review-vote-complete` — counts.get(label, 0)
+- `ttr-review-vote-reset` — b — It makes the two counts equal when their true vote totals differ.
+- `ttr-review-budget-attempts` — 4
+- `ttr-review-budget-allocation` — 75
+- `ttr-review-checker-empty` — a — No program passes both tests.
+- `ttr-review-repeat` — b — Give it a sheet with two data rows and a header. Expect 2.
+- `ttr-steps-recall-explain` — It contains intermediate steps or calculations linking the problem data to a proposed result, followed by the final answer.
+- `ttr-steps-recall-prompt` — b — A solved example that includes the working prior to its final answer.
+- `ttr-steps-recall-check` — c — The steps show how the reply reaches its answer, which can still be wrong.
+- `ttr-vote-recall-explain` — Sample several replies independently to the same question, extract and normalize their final answers, then choose the uniquely most frequent result when it exists.
+- `ttr-vote-recall-clean` — a — Give each reply a vote for the same number.
+- `ttr-vote-recall-routes` — c — The shared answer's tally increases by two votes.
+- `ttr-budget-recall-explain` — A generation budget caps the total number of generated tokens. More attempts with a fixed total budget leave fewer tokens per attempt, trading breadth against the length of each solution.
+- `ttr-budget-recall-check` — a — Selection uses the checker to decide which reply to return.
+- `ttr-budget-recall-formula` — a — The maximum total number of generated tokens increases.
+- `ttr-final` — A worked reply presents intermediate calculations before its final answer. Self-consistency samples multiple replies and votes on normalized final answers, while a checker evaluates the candidates against an answer key or tests and can select a passing minority answer.

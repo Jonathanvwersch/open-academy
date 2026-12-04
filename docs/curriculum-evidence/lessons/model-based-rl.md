@@ -9,3 +9,26 @@
 | dyna-wrong-model — tldr L157, explain L161, Why a prediction can go stale L162, Compare a prediction with a real outcome L168, figure/accessible description L173, What a real trial changes L189, worked L192 | With target 8, two half steps from 3 yield 5.5,6.75. A stale model can supply many misleading planning targets even if real experience moves the estimate in the right direction. |
 
 The objective, prerequisite recaps, introduction and closing summary were read against the passages above. Figures were rendered from the lesson SVGs and inspected with their accessible descriptions.
+
+## Closing summary claims
+
+| Summary occurrence | Worked or source passage above | Independent check |
+|---|---|---|
+| Bullet 1, L213 | dyna-environment-model | A deterministic environment model can store an observed next-state/reward pair; a distribution model can assign probabilities to several. |
+| Bullet 2, L214 | dyna-environment-model | Applying probability weights p and 1−p to outcomes x and y yields their expected target. |
+| Bullet 3, L215 | dyna-real-and-simulated | The real sample updates the table once and the n simulated samples update that same table, for 1+n total. |
+| Bullet 4, L216 | dyna-wrong-model | Planning from stale transitions can repeatedly reinforce a mistaken target; more simulated updates do not supply new external evidence. |
+
+## Opening, recap and knowledge-point locators
+
+Line numbers refer to the [lesson YAML](../../../content/lessons/model-based-rl.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+- Opening L13 (“Model-based reinforcement learning uses an…”) → dyna-real-and-simulated, L93 (“Next, it does n planning updates, where n is a number we set. To…”).
+- Recap L7, dynamic-programming. For a fixed action with two equiprobable outcomes, average their r+γV values. A control backup chooses the best action after that averaging. [Prerequisite lesson](../../../content/lessons/dynamic-programming.yaml).
+- Recap L9, q-learning. For a nonterminal transition the target is r+γ max_a Q(s′,a); for a terminal transition it is r. A step of size α moves the sampled entry α times its target error. [Prerequisite lesson](../../../content/lessons/q-learning.yaml).
+
+| Knowledge point | TLDR bullet line → supporting passage line | Figure and accessible-description occurrences |
+|---|---|---|
+| dyna-environment-model | L19 → L25, L20 → L49, L21 → L25 | L30, The input pair cold, build feeds into the environment model, which… (visible labels include Cold, build, Warm, reward 0, Next state, reward) |
+| dyna-real-and-simulated | L79 → L91, L80 → L85, L81 → L112 | L96, The real state, action and outcome supply both a direct update to the… (visible labels include Real transition, State, action, outcome, Planning update) |
+| dyna-wrong-model | L158 → L164, L159 → L170, L160 → L195 | L173, A number line from 2 to 8 compares two updates starting at 4. The… (visible labels include Planning, 4, New reward) |

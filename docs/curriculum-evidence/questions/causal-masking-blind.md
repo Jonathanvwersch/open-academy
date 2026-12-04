@@ -1,0 +1,28 @@
+- `lab-char-transformer-mask-leak` — Every row except the last has a future key whose positive finite-score mass was in the original denominator, so zeroing future entries leaves less than one and lets future scores affect the remaining values. Set scores to minus infinity for keys j>t before a row-wise softmax, leaving all keys through t visible. Equivalently normalize only the allowed prefix and append zeros.
+- `dx-tf-4` — a — Positions 1, 2 and 3
+- `cm-hide-basics` — a — Position $t$ itself and every position before it.
+- `cm-hide-self-explain` — a — "cat" must guess "sat", so "sat" must stay hidden, while "cat" itself is already known.
+- `cm-hide-which` — a — Positions 1, 2, 3 and 4
+- `cm-hide-diagonal` — a — Position 1 has no position it is allowed to attend to, so its weights can't be formed.
+- `cm-hide-count-template` — 45
+- `cm-hide-blocked-template` — 36
+- `cm-hide-copy` — a — Each position could attend to the next word and copy it, and that word isn't there when writing.
+- `cm-hide-which-task` — a — Tokens 1, 2, 3 and 4
+- `cm-zero-basics` — a — Because $e^{-\infty}=0$, so the blocked position gets a weight of exactly $0$.
+- `cm-zero-self-explain` — a — Their masked scores are $-\infty$, and $e^{-\infty}=0$, so they add nothing.
+- `cm-zero-score-zero` — 0.33
+- `cm-zero-first` — 1
+- `cm-zero-template` — 0.27
+- `cm-zero-last-row` — a — It doesn't change them, because no position comes after $T$.
+- `cm-zero-output` — 3
+- `cm-zero-after-softmax` — a — They add up to about $0.31$ and still depend on the blocked scores.
+- `cm-explain` — During next-token training, all targets are present in the sequence, so attention at t must exclude j>t to avoid reading its answer. Leave scores for j<=t alone and set future scores to minus infinity before row softmax. Their exponential masses are zero and the prefix weights sum to one. If each initial vector contains only its own token, then combining earlier causal representations introduces no future information at any layer.
+- `cm-recall-hide-say` — At position t only the current and earlier tokens are visible. Hiding the next token and later tokens keeps parallel training from leaking labels unavailable at generation.
+- `cm-recall-hide-contrast` — b — The token at position $t$
+- `cm-recall-hide-formula` — T*(T+1)/2
+- `cm-recall-scores-say` — Set future scores to minus infinity, leaving past and current scores unchanged before row softmax. Future weights become zero and the remaining weights are normalized over the allowed sources.
+- `cm-recall-scores-contrast` — c — Add minus infinity to blocked scores before softmax.
+- `cm-recall-scores-formula` — -infinity
+- `cm-code-block-predicate` — b — `j > t`
+- `cm-code-score-overwrite` — a — Take softmax over scores $1$ through $t$, then fill the later slots with zeros.
+- `cm-code-output-invariance` — a — Compare outputs at positions 1 and 2 between the runs.

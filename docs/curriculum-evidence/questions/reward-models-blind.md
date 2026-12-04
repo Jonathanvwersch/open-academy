@@ -1,0 +1,35 @@
+- `lab-post-training-reward-offset` — a — It stays the same because the score difference is unchanged.
+- `rm-comparisons-basics` — a — One number, the reward, which training aims to make higher for responses people prefer.
+- `rmp-count-self-explain` — a — The pair of Q and P was already counted in step 1, as P beating Q.
+- `rmp-why-compare` — a — Raters use a score scale differently, but they can still agree on which response is better.
+- `rmp-pair-record` — a — (B, A)
+- `rmp-pairs-template` — 21
+- `rmp-raters-agree` — a — Two records with A chosen and B rejected.
+- `rmp-how-much-better` — a — It records a preference without measuring its size.
+- `rmp-robot-pour` — 16
+- `rm-bradley-terry-basics` — a — The probability that a person prefers A over B, from the sigmoid of $r_A-r_B$.
+- `rmp-difference-self-explain` — a — The person picks exactly one of the two, so the two chances add up to 1.
+- `rmp-equal-rewards` — 0.5
+- `rmp-other-choice` — 0.27
+- `rmp-bt-template` — 0.95
+- `rmp-shift` — a — It stays the same, because the difference is still 2.
+- `rmp-match-raters` — a — $1$
+- `rmp-robot-grasp` — 0.95
+- `rm-preference-loss-basics` — a — When the chosen response's reward is well above the rejected one's.
+- `rmp-slopes-self-explain` — a — The loss depends only on the difference $r_w-r_l$, and raising $r_l$ lowers that difference as much as raising $r_w$ raises it.
+- `rmp-loss-equal` — 0.69
+- `rmp-loss-template` — 0.13
+- `rmp-slope-template` — 0.12
+- `rmp-right-order` — a — It raises the chosen reward and lowers the rejected reward because the two slopes still have opposite signs.
+- `rmp-length` — a — To give longer responses higher rewards, whether or not they are better.
+- `rmp-robot-loss` — 0.73
+- `rm-explain-reward-model` — Ask for a preferred answer among responses to one prompt because raters may agree on order despite different absolute scales. A reward model scores each response, and the sigmoid of chosen minus rejected score gives the modeled preference probability. Minimize its negative log to favor the chosen response over the rejected one.
+- `rmp-recall-pairs-say` — A preference pair holds one prompt, the chosen response and the rejected alternative. Relative comparisons use ordering, so two raters can supply the same preference despite using different absolute scales.
+- `rmp-recall-pairs-contrast` — a — A prompt with a chosen and a rejected response.
+- `rmp-recall-pairs-formula` — k*(k-1)/2
+- `rmp-recall-probability-say` — Apply the sigmoid to the first response's reward minus the second's to estimate the chance of preferring the first. Equal rewards give probability one half.
+- `rmp-recall-probability-contrast` — c — Add the same positive number to both rewards.
+- `rmp-recall-probability-formula` — 1/(1+exp(rB-rA))
+- `rmp-recall-loss-say` — The loss encourages a high probability that the observed chosen response wins, which means increasing its reward relative to the rejected one's.
+- `rmp-recall-loss-contrast` — b — Minus the log probability of the chosen response winning.
+- `rmp-recall-loss-formula` — log(1+exp(rl-rw))

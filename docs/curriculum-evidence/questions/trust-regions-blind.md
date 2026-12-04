@@ -1,0 +1,32 @@
+- `trpo-kl-basics` — b — The mean KL divergence between action distributions at the visited states
+- `trpo-kl-why-full` — a — The divergence compares both policies' full distributions.
+- `trpo-kl-mean` — 0.03
+- `trpo-kl-direction` — 0.223
+- `trpo-kl-repeated` — 0.231
+- `trpo-score-basics` — c — The candidate probability divided by the old probability of the observed action
+- `trpo-score-why` — b — Attack has a positive estimate and a larger weight.
+- `trpo-score-one` — 11.2
+- `trpo-score-baseline` — -2
+- `trpo-score-discount` — 3
+- `trpo-search-basics` — a — It tests a shorter step in the same direction.
+- `trpo-search-why` — a — The full step exceeded the divergence limit.
+- `trpo-search-check` — a — `divergence <= limit and score > old_score`
+- `trpo-search-first` — 0.5
+- `trpo-search-compute` — 0.5
+- `trpo-final` — Average each old-batch advantage weighted by candidate to old probability for its sampled action. Limit mean old-to-candidate KL over visits. Try shrinking steps from the old policy in the same direction until the score improves within the bound, keeping the old policy if all trials fail.
+- `trpo-kl-recall-say` — The practical region caps the mean old-to-candidate KL across visited states in the old-policy batch, weighting repeated visits separately.
+- `trpo-kl-recall-contrast` — a — A bound on the maximum state divergence
+- `trpo-kl-recall-formula` — p*log(p/q)
+- `trpo-score-recall-say` — Old visits and advantages remain fixed. Multiply each sampled advantage by its candidate probability divided by old probability and average the results.
+- `trpo-score-recall-contrast` — b — The change in how often the candidate visits different rooms
+- `trpo-score-recall-formula` — q*a/p
+- `trpo-search-recall-say` — Start from the old policy each time and shorten the proposed step in the same direction. Accept the first trial with improved score and mean KL within the limit, otherwise retain the old policy.
+- `trpo-search-recall-contrast` — a — The first step uses local models of how the score and KL change.
+- `trpo-search-recall-reject` — c — The old policy it started from
+- `trpo-review-mean-limit` — a — It passes because the bound applies to the mean across visits.
+- `trpo-review-score-sign` — c — It becomes more negative because its weight increases.
+- `trpo-review-kl` — 0.070
+- `trpo-review-surrogate` — -1
+- `trpo-review-no-step` — 0
+- `trpo-review-reset` — b — `candidate = old + fraction * step`
+- `trpo-review-return` — a — Return `chosen` immediately after recording a passing trial.

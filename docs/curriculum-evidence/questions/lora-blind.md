@@ -1,0 +1,43 @@
+- `lab-post-training-adapter-count` — 156
+- `lora-frozen-change-basics` — a — A separate change $\Delta W$ that is added to the frozen matrix $W$.
+- `lorp-frozen-self-explain` — a — Each row's dot product with $x$ splits into the part from $W$ plus the part from $\Delta W$.
+- `lorp-what-trains` — a — The entries of the two smaller matrices that determine $\Delta W$.
+- `lorp-output-template` — 7
+- `lorp-start-zero` — a — They are exactly the same, because $\Delta Wx$ is all zeros.
+- `lorp-full-change-count` — 60000
+- `lorp-robot-freeze` — a — The original weights stay untouched, so removing the change gives back the original model exactly.
+- `lora-two-thin-matrices-basics` — a — As the product $BA$ of a $d\times r$ matrix $B$ and an $r\times k$ matrix $A$, with $r$ small.
+- `lorp-table-self-explain` — a — Row $i$ of $BA$ is $b_i$ times $A$, so its dot product with $x$ is $b_i$ times the single number $Ax$.
+- `lorp-shapes` — a — $B$ is $6\times2$ and $A$ is $2\times10$.
+- `lorp-entry-template` — 10
+- `lorp-apply-template` — -7
+- `lorp-rows-multiple` — a — Every row of $\Delta W$ is a multiple of the row $A$.
+- `lorp-rank-shape-robot` — a — $Ax$ has 4 entries and $B(Ax)$ has 512 entries.
+- `lora-count-savings-basics` — a — $r(d+k)$, the $dr$ entries of $B$ plus the $rk$ entries of $A$.
+- `lorp-model-count-self-explain` — a — LoRA is put on two matrices in each of 32 layers, and each one gets its own $B$ and $A$.
+- `lorp-count-template` — 4200
+- `lorp-frozen-memory` — a — The frozen weight itself, because the model needs it to make predictions.
+- `lorp-percent-template` — 2.34
+- `lorp-small-matrix` — a — LoRA trains 12 numbers and the whole matrix has 9, so LoRA costs more here.
+- `lorp-why-low-rank` — a — A task can need a change that a few column-times-row tables can approximate.
+- `lorp-raise-rank` — a — Try a higher rank, then compare its loss with rank 2 under matched training conditions.
+- `lora-merge-basics` — a — It adds the change into the frozen matrix once, $W'=W+BA$, giving one matrix of the same shape.
+- `lorp-merge-self-explain` — a — It checks that the merged matrix gives the same output, $(4,2)$, as the separate pieces did during training.
+- `lorp-why-b-zero` — a — The change $BA$ starts at zero, so the model begins exactly as the pretrained one.
+- `lorp-merged-entry-template` — 7
+- `lorp-both-zero` — a — Both factors stay at zero because their gradients are zero.
+- `lorp-tasks-storage` — 7.02
+- `lorp-unmerge` — a — Subtract the change from the merged matrix, $W=W'-BA$.
+- `lora-explain` — Freeze W while learning B of shape d by r and A of shape r by k. Their product BA supplies a rank-at-most-r update, yielding (W+BA)x. Training updates dr+rk=r(d+k) scalars, much fewer than dk when r is small enough.
+- `lorp-recall-frozen-say` — Freezing W excludes its entries from gradient-descent updates. Learn the adapter factors A and B whose product defines the additional weight change.
+- `lorp-recall-frozen-contrast` — a — Apply both matrices to the input and add their outputs.
+- `lorp-recall-frozen-formula` — W+deltaW
+- `lorp-recall-factors-say` — Multiply B of shape d by r by A of shape r by k. Their product has rank at most r, limiting the number of independent update directions.
+- `lorp-recall-factors-contrast` — c — $B(Ax)$
+- `lorp-recall-factors-formula` — BA
+- `lorp-recall-savings-say` — Only trainable factors need optimizer gradients and Adam moment arrays. Frozen W must still be stored for the forward path, so total memory does not shrink in direct proportion to trainable count.
+- `lorp-recall-savings-contrast` — b — Gradients and Adam's running averages.
+- `lorp-recall-savings-formula` — r*(d+k)
+- `lorp-recall-merge-say` — Precompute W'=W+BA once. At prediction use one ordinary multiplication W'x instead of a separate adapter branch, preserving the mathematical outputs.
+- `lorp-recall-merge-contrast` — a — Keep one copy of $W$ and swap adapters between tasks.
+- `lorp-recall-merge-formula` — A*x

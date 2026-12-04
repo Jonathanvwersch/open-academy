@@ -13,7 +13,7 @@ exercises:
       - id: a
         text: The sum of the products of their centred values over all examples, divided by one less than the number of examples.
         correct: true
-        feedback: Products of centred values are positive when both features sit on the same side of their means, so their average shows whether the features move together.
+        feedback: Products of centred values are positive when both features sit on the same side of their means, so their sum divided by $n-1$ measures how the features vary together.
       - id: b
         text: The difference between the two features' sample variances.
         correct: false
@@ -28,7 +28,7 @@ exercises:
         text: The number of examples in which both features are above their means.
         correct: false
         category: misunderstood_definition
-        feedback: A count ignores how far each value is from its mean. Covariance averages the products of the centred values.
+        feedback: A count ignores how far each value is from its mean. Sample covariance adds the products of the centred values and divides by $n-1$.
     solution: The covariance is $S_{jk}=\frac{1}{n-1}\sum_i c_{ij}c_{ik}$, the sum of the products of the centred values divided by $n-1$.
   - id: pcap-centre-self-explain
     dimension: conceptual
@@ -71,7 +71,7 @@ exercises:
         feedback: Centring subtracts the feature mean, $(4+7+10+3)/4=6$, from each value.
       - answer: 3
         category: math_error
-        feedback: That subtracts the middle value $7$. Centring subtracts the mean, which is $24/4=6$.
+        feedback: That subtracts the observed value $7$. Centring subtracts the mean, which is $24/4=6$.
     solution: The mean is $24/4=6$, so the centred value is $10-6=4$.
   - id: pcap-cov-sign
     dimension: math
@@ -517,7 +517,7 @@ exercises:
     common_wrong:
       - answer_expr: a+b
         category: misunderstood_definition
-        feedback: That is the variance the two kept components keep. The error comes from the dropped components.
+        feedback: That is the variance captured by the two retained components. The error comes from the dropped components.
       - answer_expr: d
         category: math_error
         feedback: Two components are dropped, so both of their eigenvalues count.
@@ -766,7 +766,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: Each share is an eigenvalue over the total. Here almost all of the total sits along response time.
-    solution: Response time's variance dominates, so the first component follows it. Standardise both features first when their units differ.
+    solution: Response time's variance dominates, so the first component follows it. Standardising would give each feature unit variance if the team wants to remove the influence of their measurement scales.
   - id: pcap-embedding-pve
     dimension: math
     type: numeric
@@ -838,17 +838,9 @@ exercises:
         weight: 1
         required: true
       - id: r3
-        criterion: Explain that $k$ is chosen from the proportion of variance explained, each eigenvalue over the sum of all eigenvalues, for example by the elbow of a scree plot.
+        criterion: Describe a criterion for choosing $k$, such as retaining a chosen share of total variance, inspecting the scree plot, meeting a reconstruction-error target or validating performance for the intended use.
         weight: 1
         required: true
-      - id: r4
-        criterion: Mention that the sum of squared rebuild errors divided by $n-1$ equals the sum of the dropped eigenvalues.
-        weight: 1
-        required: false
-      - id: r5
-        criterion: Mention that features in different units are usually standardised first.
-        weight: 1
-        required: false
 
   # Recall
   - id: pca-recall-centre-covariance-say
@@ -886,7 +878,7 @@ exercises:
       - id: b
         text: The sample variance of one feature
         correct: false
-        feedback: Variance averages the squared centred values of a single feature. It is the special case where both features are the same.
+        feedback: Sample variance sums the squared centred values of one feature and divides by $n-1$. It is the special case where both features are the same.
       - id: c
         text: The score of an example along a direction
         correct: false
@@ -1090,7 +1082,7 @@ exercises:
       - id: c
         text: The average squared rebuild error
         correct: false
-        feedback: The error is the sum of the dropped eigenvalues, a variance in squared units.
+        feedback: The sum of discarded eigenvalues gives the squared rebuild errors divided by $n-1$. The ratio in the question is dimensionless.
       - id: d
         text: The covariance of two features
         correct: false
@@ -1129,9 +1121,9 @@ exercises:
     prompt: A music app stores 300 audio feature values for each song and no other columns. Which task can PCA do with this table alone?
     options:
       - id: a
-        text: Describe each song with 10 scores that keep as much of the table's variance as any 10 directions can.
+        text: Describe each song with 10 scores that retain as much of the table's variance as any 10-dimensional linear subspace can.
         correct: true
-        feedback: PCA uses only the feature values, and its first $10$ components keep the most variance any $10$ directions can.
+        feedback: PCA uses only the feature values, and the subspace spanned by its first $10$ components maximises retained variance among 10-dimensional linear subspaces.
       - id: b
         text: Predict how many times each song will be played.
         correct: false

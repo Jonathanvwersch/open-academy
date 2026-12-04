@@ -370,7 +370,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A model has $P={{= a }}\\times10^8$ parameters and is trained on $D={{= b }}\\times10^{10}$ tokens. What is its training compute in units of $10^{18}$ FLOPs? (For example, $3\\times10^{18}$ FLOPs is entered as $3$.)"
+    prompt: "A model has $P={{= a }}\\times10^8$ parameters and is trained on $D={{= b }}\\times10^{10}$ tokens. Using the dense-model estimate of 6 FLOPs per parameter per training token, what is its estimated compute in units of $10^{18}$ FLOPs? (For example, $3\\times10^{18}$ FLOPs is entered as $3$.)"
     hints:
       - "Multiply the numbers in front, then add the powers of ten: $10^8\\times10^{10}=10^{18}$."
     params:
@@ -431,9 +431,11 @@ exercises:
       abs: 0
     common_wrong:
       - answer_expr: c * 1e7 / 86400
+        tolerance: { abs: 0.050000000001 }
         category: math_error
         feedback: "That is the time on one GPU. With $100$ GPUs sharing the work, it takes a hundredth as long."
       - answer_expr: c * 1e5 / 3600
+        tolerance: { abs: 0.050000000001 }
         category: math_error
         feedback: "That is the number of hours. Divide the seconds by $86{,}400$ to get days."
     solution: "Together the GPUs do $100\\times10^{14}=10^{16}$ FLOPs per second, so the run takes ${{= c }}\\times10^{21}/10^{16}={{= c }}\\times10^5$ seconds. Dividing by $86{,}400$ gives about ${{= round(c*1e5/86400, 1) }}$ days."
@@ -592,9 +594,11 @@ exercises:
       abs: 0
     common_wrong:
       - answer_expr: L0 * 0.9
+        tolerance: { abs: 0.005000000001 }
         category: misapplied_technique
         feedback: "Multiply by $0.9$ once for every tenfold step. $10^k$ times the compute is $k$ steps."
       - answer_expr: L0 - 0.4 * k
+        tolerance: { abs: 0.005000000001 }
         category: misunderstood_definition
         feedback: "The law multiplies the loss by the same factor each step; it doesn't subtract the same amount."
     solution: "That is ${{= k }}$ tenfold steps, so $L={{= L0 }}\\times0.9^{ {{= k }} }\\approx{{= round(L0*0.9^k, 2) }}$."
@@ -652,7 +656,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A team has a compute budget of $C={{= 12*a^2/10 }}\\times10^{16}$ FLOPs. It will train on $D=20P$ tokens, where $P$ is the number of parameters. How many parameters should the model have, in units of $10^7$?"
+    prompt: "A team has a compute budget of $C={{= 12*a^2/10 }}\\times10^{16}$ FLOPs. It will train on $D=20P$ tokens, where $P$ is the number of parameters. Using the dense-model estimate of 6 FLOPs per parameter per training token, how many parameters fit the budget, in units of $10^7$?"
     hints:
       - "Put $D=20P$ into $C\\approx6PD$ to get a formula in $P$ alone."
       - "$C=120P^2$, so divide by $120$ and take the square root."
@@ -666,6 +670,7 @@ exercises:
       abs: 0
     common_wrong:
       - answer_expr: a * sqrt(20)
+        tolerance: { abs: 0.005000000001 }
         category: math_error
         feedback: "The $20$ belongs inside the formula as well: $C=6P\\times20P=120P^2$. Divide by $120$, not $6$, before taking the square root."
     solution: "With $D=20P$, $C=6P\\times20P=120P^2$. So $P^2={{= 12*a^2/10 }}\\times10^{16}/120={{= a^2 }}\\times10^{14}$ and $P={{= a }}\\times10^7$."

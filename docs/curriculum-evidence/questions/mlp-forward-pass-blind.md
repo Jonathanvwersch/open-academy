@@ -1,0 +1,45 @@
+# Independent answers for mlp-forward-pass
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `mlp-layer-of-neurons-basics` — b. Each neuron forms its own affine combination then optionally activates it.
+- `mlp-two-layers-basics` — a. Compose layer calculations in order using current weights.
+- `mlp-shapes-basics` — a. Row i holds one activation per output neuron for example i.
+- `mlp-check-forward` — 6. Hidden scores 1,−1+4−2=1. 2+3+1=6.
+- `dx-dl-3` — 3562=100×32+32+32×10+10.
+- `mlp-shapes` — a. 32×32×3=3072.
+- `mlp-params` — 1050624=2048×513.
+- `mlp-explain` — First compute two affine scores from the two inputs and apply ReLU to each, giving h. The output computes W2h+b2. With examples as rows the activations have shapes B×2→B×2→B×1, using the same parameters for all rows.
+- `mlpp-layer-values` — a. W x=(5,−3), add biases (4,−2), clip to (4,0).
+- `mlpp-unit-score-template` — 3. Row 2 yields −1+6−2.
+- `mlpp-layer-why-zero` — a. Negative preactivation is clipped by ReLU.
+- `mlpp-why-matrix` — a. Matrix rows encode individual weighted sums and corresponding bias entries are added.
+- `mlpp-weight-entry` — a. Entry (2,1) multiplies x1 in neuron 2.
+- `mlpp-why-activation` — a. Nonlinear activation allows more than one effective affine map.
+- `mlpp-robot-layer` — a. Eight rows of five weights and eight biases.
+- `mlpp-forward-order` — a. First affine map, hidden activation, second affine map.
+- `mlpp-forward-template` — 20. Hidden scores =−3,6, clip to 0,6; 3×6+2=20.
+- `mlpp-forward-fixed` — 13. Hidden scores 4,−3 so 3×4+1=13.
+- `mlpp-why-no-sigmoid-output` — a. Sigmoid cannot generate a number like 250 directly.
+- `mlpp-hidden-meaning` — a. They are computed intermediate representations.
+- `mlpp-robot-forward` — 1.5. h=(0,.75), output 2×.75.
+- `mlpp-forward-why-h` — a. Activation intervenes so next layer reads h, not raw preactivations.
+- `mlpp-batch-shape` — a. 32×16.
+- `mlpp-params-template` — 40=13×2+2+2×4+4.
+- `mlpp-why-shared-weights` — a. Parameters shared across all batch rows.
+- `mlpp-hidden-array-size` — 1024=8×128.
+- `mlpp-why-transpose` — a. Columns of Wᵀ are the neuron weight rows expressed as columns.
+- `mlpp-robot-shapes` — a. Batch by output dimension, 20×4.
+- `mlpp-shapes-why-column` — a. Three examples with one predicted scalar each.
+- `lab-nn-linear-baseline` — a. ReLU units can create a piecewise linear decision boundary.
+- `mlp-recall-layer-say` — Take each neuron's own weight row dot the input and add its bias. Apply its activation to that score if specified.
+- `mlp-recall-layer-contrast` — b. Exactly the preactivation matching the changed bias entry.
+- `mlp-recall-layer-formula` — Wx+b.
+- `mlp-recall-forward-say` — Hidden values are intermediate layer outputs computed from earlier scores and their activation. The next layer uses these as inputs to its own weighted sums plus biases.
+- `mlp-recall-forward-contrast` — c. Use unbounded signed raw affine score.
+- `mlp-recall-forward-formula` — h (hidden activations).
+- `mlp-recall-batch-say` — Put one example per row with features in columns. Reuse the same model across rows, so adding an example changes batch shape but adds no learned parameters.
+- `mlp-recall-batch-contrast` — b. A row of X and a row of W align input coordinates.
+- `mlp-recall-batch-formula` — W^T.
+- `mlpp-batch-hidden-count` — 28=7×4.
+- `mlpp-output-weight-from-batch` — 5. First h=(3,0), y=7. Second h=(0,4), y=2. Difference 5.

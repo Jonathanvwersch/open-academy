@@ -1,0 +1,51 @@
+- `tb-residual-basics` — a — The sum $x+f(x)$.
+- `tbp-residual-self-explain` — a — The shortcut and sublayer each contribute a slope to the sum.
+- `tbp-residual-add-template` — 4
+- `tbp-residual-width` — a — Every input entry needs a matching output entry for addition.
+- `tbp-residual-slope-template` — 1.69
+- `tbp-residual-zero-sublayer` — a — The input passes unchanged and the slope factor is one.
+- `tbp-residual-skip-myth` — a — Both paths run, and their outputs are added together.
+- `tbp-residual-robot` — 2
+- `tb-two-sublayers-basics` — a — Attention mixes tokens, then an MLP processes each token.
+- `tbp-sublayers-self-explain` — a — The hidden activation keeps positive scores and sets negative scores to zero.
+- `tbp-sublayers-mix-template` — -1
+- `tbp-sublayers-order` — a — $u=x+\text{Attn}(x)$, then $y=u+\text{MLP}(u)$.
+- `tbp-sublayers-mlp-value` — 9
+- `tbp-sublayers-which-mixes` — a — Attention, through its weighted sums of token values.
+- `tbp-sublayers-hidden-width` — 768
+- `tbp-sublayers-robot` — 8
+- `tb-pre-norm-basics` — a — To the input copy read by each sublayer before its computation.
+- `tbp-prenorm-self-explain` — a — The shortcut carries the original input around the normalized sublayer.
+- `tbp-prenorm-mean-template` — 2
+- `tbp-prenorm-std` — -0.2
+- `tbp-prenorm-add-original` — -2
+- `tbp-prenorm-placement` — a — Pre-norm normalizes before the sublayer; post-norm normalizes after the sum.
+- `tbp-prenorm-final-ln` — a — It normalizes the vector carried along the shortcuts through the blocks.
+- `tbp-prenorm-post-vs-pre` — a — The shortcut path passes slopes back through additions alone. Post-norm places LayerNorm on that path.
+- `tbp-prenorm-gain-shift-residual` — 1
+- `tb-stack-basics` — a — Each block returns the same $T\times d$ shape it receives.
+- `tbp-stack-self-explain` — a — Each LayerNorm learns one gain and one shift per vector entry.
+- `tbp-stack-count-template` — 4122
+- `tbp-stack-shape` — a — $7\times12$, keeping token count and width.
+- `tbp-stack-mlp-share` — 0.67
+- `tbp-stack-heads-count` — a — $576$, from six matrices of shape $24\times4$.
+- `tbp-stack-robot` — 2616
+- `tbp-stack-shifted-softmax` — a — $(0,-1,-2)$
+- `tbp-stack-tied-embedding-choice` — 1
+- `tb-explain-block` — Attention takes weighted sums across eligible token positions. The two-layer nonlinear MLP transforms each position's resulting features independently. Each residual connection adds the incoming token vector to the corresponding sublayer update, giving a direct path through the block.
+- `tb-recall-residual-say` — A residual layer adds the original input to its learned update. The derivative includes an identity term that can transmit slopes directly across layers even when the learned branch has a small derivative.
+- `tb-recall-residual-contrast` — a — Adding the original input
+- `tb-recall-residual-formula` — 1+a
+- `tb-recall-sublayers-say` — Attention gathers context from source tokens using query-specific weights. The MLP applies the same nonlinear feature transformation separately to each updated token.
+- `tb-recall-sublayers-contrast` — b — The two-layer MLP
+- `tb-recall-sublayers-formula` — u_t
+- `tb-recall-prenorm-say` — LayerNorm transforms a copy of each sublayer's input before attention or the MLP. The shortcut bypasses the normalization and sublayer and carries the original input to the addition.
+- `tb-recall-prenorm-contrast` — b — Post-norm
+- `tb-recall-prenorm-formula` — LayerNorm
+- `tb-recall-stack-say` — The first block returns T rows of width d, one vector per token. Matching interfaces let the second block read it, and each block can have its own learned weights.
+- `tb-recall-stack-contrast` — a — The two MLP matrices
+- `tb-recall-stack-formula` — 12*d^2+13*d
+- `tbp-code-mlp-input` — b — The MLP reads the wrong vectors. The last line uses the intended base vectors.
+- `tbp-code-prenorm-shortcut` — b — `u = add(x, attn(z))`
+- `tbp-code-stack-flow` — b — `score(norm(second(first(x))))`
+- `tbp-code-postnorm-placement` — b — `y = norm(add(u, mlp(u)))`

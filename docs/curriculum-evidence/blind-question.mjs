@@ -22,8 +22,13 @@ for (const file of readdirSync('content/exercises').sort()) {
     }
     if (exercise.lesson_only) {
       const step = lesson.knowledge_points.find(step => step.problems.includes(exercise.id));
-      if (!step) throw Error('Missing lesson step for ' + exercise.id);
-      packet.lesson = {title: step.title, explain: step.explain, worked: step.worked};
+      if (step) {
+        packet.lesson = {title: step.title, explain: step.explain, worked: step.worked};
+      } else if (lesson.final === exercise.id) {
+        packet.lesson = lesson.knowledge_points.map(({title, explain, worked}) => ({title, explain, worked}));
+      } else {
+        throw Error('Missing lesson step for ' + exercise.id);
+      }
     }
     process.stdout.write(JSON.stringify(packet) + '\n');
   }

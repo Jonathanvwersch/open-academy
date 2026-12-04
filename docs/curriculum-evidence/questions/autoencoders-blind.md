@@ -1,0 +1,48 @@
+# Independent answers for autoencoders
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `ae-encode-decode-basics` — a. Compress to fewer latent coordinates.
+- `aep-encode-self-explain` — a. .5(.8+.8)=.8.
+- `aep-flatten-order` — a. .1,.2,.3,.4.
+- `aep-encode-template` — .35=(.61+.09)/2.
+- `aep-decode-value` — .9=.5×.2+.8.
+- `aep-decoder-shape` — a. Six outputs, three inputs → 6×3.
+- `aep-column-stripes` — a. Average first and third coordinates.
+- `ae-reconstruction-basics` — a. Reconstruct the input itself.
+- `aep-recon-self-explain` — a. Squaring prevents signed residuals cancelling.
+- `aep-no-labels` — a. Original image is its own training target.
+- `aep-error-template` — .245=2×.35².
+- `aep-flat-grey-error` — .64=4×.4².
+- `aep-wide-latent` — a. Same-dimensional representation is not a dimensional compression.
+- `aep-vertical-stripes` — .36=4×.3².
+- `aep-robot-unusual` — a. Poor reconstruction may flag an unusual input.
+- `ae-sizes-basics` — a. Input length divided by latent length, counting scalars.
+- `aep-sizes-self-explain` — a. Same number of weights, 784 vs 32 biases.
+- `aep-flat-length-template` — 224=28×8.
+- `aep-ratio-template` — 108=24×24×3/16.
+- `aep-encoder-params-template` — 604=4(150+1).
+- `aep-batch-latent-shape` — a. 16×32.
+- `aep-params-vs-pixels` — 82992=50992+32000.
+- `aep-robot-camera-ratio` — 432=96×96×3/64.
+- `ae-latent-space-basics` — a. Encoder outputs for an image give its coordinates.
+- `aep-space-self-explain` — a. Euclidean norm of (.3,−.4).
+- `aep-distance-template` — .5=sqrt(.3²+.4²).
+- `aep-closest-image` — a. Squared distances .05, .09 and .13 respectively.
+- `aep-world-model-why` — a. Predict 256 vs 12288 outputs, decode when an image is needed.
+- `aep-latent-meaning` — a. Invertible transform a=(z1+z2)/2,b=(z1−z2)/2.
+- `aep-small-detail` — a. Sum over pixels can prioritize a large area's reconstruction over small object detail with limited capacity.
+- `aep-sum-difference` — .8=(1+.6)/2.
+- `ae-explain-latent` — Train encoder and decoder jointly to reconstruct each original input, minimizing differences between rebuilt and original pixels. 64×64×3=12288 inputs, ratio 12288/256=48. A bottleneck encourages encoding predictive shared image structure within fewer coordinates.
+- `ae-recall-encode-say` — Encoder maps input to a shorter latent code; decoder maps that code back to the input shape as an approximation.
+- `ae-recall-encode-contrast` — c. Encoded representation.
+- `ae-recall-encode-formula` — z (latent vector).
+- `ae-recall-error-say` — Sum the squared differences between corresponding reconstructed and original pixels; the original training image supplies its target.
+- `ae-recall-error-contrast` — a. Undercomplete bottleneck.
+- `ae-recall-error-formula` — (xhat_1-x_1)^2+(xhat_2-x_2)^2.
+- `ae-recall-sizes-say` — Input count divided by code length, measuring number-count compression. Store shared encoder/decoder parameters once across all images.
+- `ae-recall-sizes-contrast` — c. One latent code per image.
+- `ae-recall-sizes-formula` — n/k.
+- `ae-recall-latent-say` — Each point encodes one image's row brightnesses. Small Euclidean distance here indicates similar row brightnesses in the corresponding images.
+- `ae-recall-latent-contrast` — b. An invertible mixing can yield equally faithful reconstructions.
+- `ae-recall-latent-formula` — sqrt((a-c)^2+(b-d)^2).

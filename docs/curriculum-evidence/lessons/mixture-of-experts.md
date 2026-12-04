@@ -9,3 +9,18 @@ Rendered and inspected the three figures, including their labels and description
 | MOE-L03, Switch §2.2 Eqs. 4–6, p. 7 | moe-balance.tldr, explain “When most tokens pick one expert”, “A penalty for uneven routing”, “Limitations”, worked 1–5, SVG 3 and summary 4/Next. For top-one the count fractions f and pre-selection mean probabilities P each sum to one. Balanced assignments give nΣ(1/n)P=1 regardless of P. The balanced example gives (2,2) tokens, collapse gives (4,0); bar lengths reflect these counts. Collapsed f=(1,0), P=(.9,.1) yields 1.8. With main loss 2 and α=.05 the totals are 2.05 and 2.09. A near-even probability vector can still produce all picks for expert one. Holding f fixed, transfer from higher to lower f reduces the weighted sum. Pretraining follows this lesson. [Paper](https://arxiv.org/pdf/2101.03961#page=7) |
 
 Independent correction check of the lesson objective, catalog description and second objective, and moe-balance-basics option b feedback. In DeepSeek-V3 §4.5.2 the authors explicitly removed all auxiliary losses for the comparison at both scales; the main production model's complementary sequence loss in §2.1.2 is a different experiment. The ablations are a counterexample to requiring an auxiliary loss. With E experts of hidden input width d, scoring all experts by a dense router costs O(Ed) even at fixed top-k, so more stored experts need not leave compute per token unchanged. The revised teaching claim describes the loss as one way to encourage balance. [DeepSeek-V3 report, §§2.1.2 and 4.5.2, Table 5](https://arxiv.org/html/2412.19437v2#S4.SS5.SSS2)
+
+## Opening, recap and knowledge-point locators
+
+Line numbers refer to the [lesson YAML](../../../content/lessons/mixture-of-experts.yaml). Each TLDR entry pairs its bullet line with an explanation or worked line in the same knowledge point. The checks above give the source, derivation and conditions for the passage.
+
+- Opening L13 (“A mixture of experts is a layer with several…”) → moe-balance, L169 (“Big models can spread experts over several GPUs, processors that…”).
+- Opening L15 (“Language models predict the next token: the…”) → moe-count, L96 (“We ran two of four experts for “cat.” Why count what we store…”).
+- Recap L7, transformer-block. Self-attention mixes allowed positions. The MLP applies the same operation independently at each position; residual additions require compatible widths. [Prerequisite lesson](../../../content/lessons/transformer-block.yaml).
+- Recap L9, classification-softmax. Scores (0,0) give (.5,.5). Adding the same shift cancels in normalization. The correct-class cross-entropy is −log p_y. [Prerequisite lesson](../../../content/lessons/classification-softmax.yaml).
+
+| Knowledge point | TLDR bullet line → supporting passage line | Figure and accessible-description occurrences |
+|---|---|---|
+| moe-choose | L21 → L27, L22 → L27, L23 → L27 | L32, The cat token vector (1,0) enters a router. Scores for experts 1… (visible labels include cat: x = (1,0), (0,4), combined output: (1,2)) |
+| moe-count | L90 → L147, L91 → L98, L92 → L130 | L103, Four equal expert boxes contain 17 parameters each. Experts 1 and 2… (visible labels include router: 8, always used, expert 3, used: 2 × 17 + 8 = 42) |
+| moe-balance | L161 → L167, L162 → L185, L163 → L209 | L172, Top-1 routing of four tokens to two experts. Balanced assignment… (visible labels include Balanced, Collapsed, 0 tokens) |

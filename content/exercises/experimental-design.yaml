@@ -956,7 +956,7 @@ exercises:
     est_minutes: 0.5
     target_seconds: 30
     prompt: You remove the age input, retrain with everything else the same and compare validation
-      errors. What is this experiment called?
+      errors. Which term names the deliberate removal of one input?
     knowledge_point: ed-ablation
     options:
       - id: a
@@ -964,12 +964,10 @@ exercises:
         correct: true
         feedback: Removing one part while holding other choices fixed is an ablation.
       - id: b
-        text: A baseline comparison.
+        text: A change of baseline metric.
         correct: false
         category: incorrect_reasoning
-        feedback:
-          A baseline comparison judges a model against a reference; this experiment specifically
-          removes a part.
+        feedback: Both runs use the same validation error metric. The change is the removal of an input.
       - id: c
         text: Hyperparameter tuning.
         correct: false

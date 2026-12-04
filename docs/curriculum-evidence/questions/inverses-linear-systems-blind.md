@@ -1,0 +1,36 @@
+- `inv-identity-inverse-basics` — a — I leaves vectors unchanged; the inverse undoes A.
+- `inv-ii-self-explain` — c — Getting I would show that doing both matrices gives back every input.
+- `inv-ii-identity-product` — 3
+- `inv-ii-pick-inverse` — c — $(0.5,-0.5)$ and $(-0.5,1.5)$
+- `inv-ii-entry-template` — -5
+- `inv-ii-missing-entry` — 2
+- `inv-ii-product-order` — a — $B^{-1}A^{-1}$
+- `inv-ii-colour-filter` — 7
+- `inv-elimination-basics` — c — Subtracts multiples of equations to remove unknowns.
+- `inv-el-self-explain` — b — It removes $x_2$ and leaves an equation for $x_3$.
+- `inv-el-write-matrix` — a — A has rows (3,2), (1,4); b=(12,14).
+- `inv-el-two-template` — 5
+- `inv-el-inverse-route` — -3
+- `inv-el-no-solution` — c — No pair satisfies both equations.
+- `inv-el-three-unknowns` — 5
+- `inv-el-augmented-three` — 3
+- `inv-el-swap-needed` — swap-whole-rows — Swap the whole second and third rows, including their totals.
+- `inv-el-fertiliser` — 6
+- `inv-transpose-basics` — b — Turns each row into the corresponding column.
+- `inv-tr-self-explain` — a — Transposing a product reverses the order of the matrices.
+- `inv-tr-entry-template` — 6
+- `inv-tr-dot-template` — 17
+- `inv-tr-product-shapes` — c — $4\times2$
+- `inv-tr-pick-symmetric` — b — Rows $(2,-3)$ and $(-3,5)$.
+- `inv-tr-gram-template` — 16
+- `inv-tr-ratings` — a — Swapping the two films gives the same dot product.
+- `inv-explain-solve` — Left-multiplying Ax=b by the inverse gives x=A inverse b. Alternatively form the augmented matrix, use entire-row operations to eliminate below pivots, and back-substitute for the unknowns. Check the candidate by multiplying the original A by x and verifying it gives the original b.
+- `inv-recall-identity-inverse-say` — The inverse recovers x from the output Ax. Multiplying the proposed square inverse with A gives the identity, which leaves all inputs unchanged.
+- `inv-recall-identity-inverse-contrast` — a — $B^{-1}A^{-1}$
+- `inv-recall-identity-inverse-formula` — a*d-b*c
+- `inv-recall-elimination-say` — The augmented matrix places equation coefficients on the left and matching right-hand-side totals on the right. A row addition must combine both sides of the same equations by the same multiples to preserve the solution set.
+- `inv-recall-elimination-contrast` — b — There is no shared solution.
+- `inv-recall-elimination-contrast2` — a — Subtract the second equation from the first, both sides.
+- `inv-recall-transpose-say` — Transposition exchanges row and column indices. A symmetric square matrix equals its transpose, so entries reflected across its main diagonal agree.
+- `inv-recall-transpose-contrast` — c — Its entries match across the main diagonal.
+- `inv-recall-transpose-formula` — B^T A^T

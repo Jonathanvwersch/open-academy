@@ -519,7 +519,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 1
-    prompt: "A GRPO group contains ${{=G}}$ answers. Exactly ${{=k}}$ get reward 1 and the rest get 0. Find the advantage of a correct answer to 2 decimal places. Use population standard deviation and round only at the end."
+    prompt: "A GRPO group contains ${{=G}}$ answers. The number receiving reward 1 is ${{=k}}$. All others receive 0. Find the advantage of a correct answer to 2 decimal places. Use population standard deviation and round only at the end."
     answer_expr: "round((1-k/G)/sqrt((k/G)*(1-k/G)), 2)"
     tolerance: { "abs": 0 }
     common_wrong:

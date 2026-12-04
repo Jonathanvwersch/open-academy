@@ -77,7 +77,7 @@ export const sourceLineAllowlist = {
     reason: 'Drizzle schemas and relations stay together for migration tooling.',
   },
   'apps/api/tests/content/content.test.ts': {
-    max: 2682,
+    max: 2681,
     reason: 'Large content integration tests remain untouched for PR C.',
   },
   'apps/api/tests/course/learn-course-api.test.ts': {
@@ -85,7 +85,7 @@ export const sourceLineAllowlist = {
     reason: 'Large course API integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/learning-flow.test.ts': {
-    max: 3518,
+    max: 3516,
     reason: 'Large learning-flow integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/learning.test.ts': {

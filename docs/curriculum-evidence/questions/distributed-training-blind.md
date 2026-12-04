@@ -1,0 +1,43 @@
+- `dt-memory-basics` — a — Parameters, gradients and the values Adam saves for updates.
+- `dt-memory-example` — b — Adam updates the FP32 copy and rounds it to get the FP16 parameter.
+- `dt-memory-template` — 112
+- `dt-memory-code` — 120
+- `dt-memory-missing` — c — Saved layer outputs and temporary values held at the same time.
+- `dt-memory-budget` — 36
+- `dt-data-basics` — c — Examples from the training batch.
+- `dt-data-example` — a — Each worker scores the same number of tokens.
+- `dt-data-template` — 7
+- `dt-data-code` — 4
+- `dt-data-reduce` — b — Reduce-scatter.
+- `dt-data-work` — 9
+- `dt-shard-basics` — c — Optimizer state.
+- `dt-shard-example` — a — Stage 2 keeps every working weight on each worker.
+- `dt-shard-template` — 48
+- `dt-shard-code` — 45
+- `dt-shard-peak` — b — A temporary copy of that layer's complete working weights.
+- `dt-shard-adam` — 4
+- `dt-model-basics` — b — Tensor parallelism divides work within layers; pipeline parallelism divides groups of layers.
+- `dt-model-example` — a — Stage 2 has the output it needs for A, leaving stage 1 free to start B.
+- `dt-model-template` — 28.57
+- `dt-model-code` — 28.57
+- `dt-model-width` — c — All-gather, which joins the two distinct score slices.
+- `dt-model-work` — 33.33
+- `dt-review-memory-fit` — b — It stays the same because four added bytes balance four removed bytes.
+- `dt-review-placement` — a — Add tensor parallelism within the slow stage.
+- `dt-review-stage-one` — 56
+- `dt-review-pipeline-parts` — 3
+- `dt-review-adam-storage` — 48
+- `dt-review-pipeline-code` — 6
+- `dt-explain-choice` — Data-parallel workers run full replicas on disjoint batch shards and reduce gradients to the global mean, weighted by the scored-term counts. Replication still requires each worker to store all model state. Full sharding divides parameters, gradients and optimizer state among workers and temporarily gathers the working parameters of the current layer.
+- `dt-memory-say` — Model state consists of working parameters, gradients and optimizer state, including a master copy if used. Adam saves moving averages of gradients and squared gradients for each parameter.
+- `dt-memory-contrast` — c — An intermediate layer output from the forward pass.
+- `dt-memory-formula` — N*b
+- `dt-data-say` — Each worker trains a full replica on its own examples. With equal numbers of loss terms, average the workers' local gradient vectors entrywise before applying the same update.
+- `dt-data-contrast` — b — All-gather.
+- `dt-data-formula` — (a+b)/2
+- `dt-shard-say` — Parameters, gradients and optimizer state stay partitioned between computations. Before a worker computes a layer it gathers that layer's full working weights and can release them after use.
+- `dt-shard-contrast` — a — A sum reduce-scatter of gradients.
+- `dt-shard-formula` — S/k
+- `dt-model-say` — Pipeline parallelism assigns consecutive layers to stages. Once the first stage sends one microbatch's activations onward it can start another while the next stage processes the first.
+- `dt-model-contrast` — c — Tensor parallelism.
+- `dt-model-formula` — (p-1)/(m+p-1)

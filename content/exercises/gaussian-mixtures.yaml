@@ -614,7 +614,7 @@ exercises:
     knowledge_point: "gmm-responsibility"
     answer: "b/(a+b)"
     variables:
-      a: [0, 0.8]
+      a: [0.001, 0.8]
       b: [0, 0.8]
   - id: "gmm-fit-say"
     dimension: "conceptual"
@@ -631,7 +631,7 @@ exercises:
         weight: 1
         required: true
       - id: "point-2"
-        criterion: "Identify weights, means and variances as the parameters chosen to maximise the expected complete-data log-likelihood."
+        criterion: "Identify the mixture weights, component means and component variances as the parameters refitted using those responsibilities."
         weight: 1
         required: true
     exemplar: "The M-step holds the responsibilities fixed. It chooses weights, means and variances that maximise the expected complete-data log-likelihood, averaging over component choices using those responsibilities."
@@ -669,7 +669,7 @@ exercises:
     variables:
       x: [-5, 5]
       y: [-5, 5]
-      a: [0, 1]
+      a: [0.001, 1]
       b: [0, 1]
   - id: "gmm-cycle-say"
     dimension: "conceptual"

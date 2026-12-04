@@ -1,0 +1,30 @@
+- `pe-order-basics` — a — Reordering the inputs reorders the corresponding outputs the same way.
+- `pe-order-worked` — b — Each key moved with its value, preserving the cat query's mixture.
+- `pe-order-mixture` — 6
+- `pe-order-not-invariant` — c — It gives $(v,u)$, because each output follows its input token.
+- `pe-order-three` — a — $(w,u,v)$, following the new order of the text tokens.
+- `pe-order-position-rule` — b — Every slot shares transformations and can read every token without position information.
+- `pe-add-basics` — c — It adds the slot's position vector to the token's embedding.
+- `pe-add-worked` — a — Its embedding $(0,2)$ was added to the new slot's position vector.
+- `pe-add-entry` — 5
+- `pe-add-width` — 36
+- `pe-add-table-limit` — b — Slot 5 has no row in the table, so there is no learned vector to add there.
+- `pe-add-waves` — a — The formula can produce the vectors, but good predictions are not guaranteed.
+- `pe-add-collision` — c — Their sums are equal, so addition does not guarantee unique labels for pairs.
+- `pe-rotary-basics` — b — Pairs of query and key entries, before their dot products are computed.
+- `pe-rotary-worked` — c — The unrotated query/key vectors were fixed, and both pairs had the same one-slot gap.
+- `pe-rotary-quarter` — -3
+- `pe-rotary-dot` — -2
+- `pe-rotary-shift` — a — Move the query from slot 2 to 4 and the key from slot 5 to 7.
+- `pe-rotary-content` — b — No, because their unrotated query/key vectors can be different.
+- `pe-rotary-repeat` — a — Slot 5 applies the same rotation as slot 1, because four quarter turns make a full turn.
+- `pe-connect-order` — Learned positions add a trained vector from a slot-indexed table to each token embedding. Sinusoidal positions add a fixed vector built from waves of different frequencies. Rotary positions rotate pairs of query and key components by position-dependent angles before scoring, so their dot product depends on relative offset and content.
+- `pe-recall-order-say` — Reordering the tokens reorders the outputs in the same way. Each query has the same matches with the relocated keys and their corresponding values move with them, leaving its own mixture intact.
+- `pe-recall-order-contrast` — a — The corresponding outputs swap slots.
+- `pe-recall-order-contrast2` — b — Add a vector chosen from the slot number.
+- `pe-recall-add-say` — Add a position vector of matching width componentwise to each token embedding before Q,K,V projections. The position vector may be looked up in a learned table or computed from fixed sine and cosine waves.
+- `pe-recall-add-contrast` — c — Fixed waves generate a vector for each slot.
+- `pe-recall-add-formula` — +
+- `pe-recall-rotary-say` — Rotate query and key component pairs by angles depending on each token's slot before taking their dot. Their relative rotation is determined by the gap between the slots, so shifting both equally preserves the comparison for fixed underlying vectors.
+- `pe-recall-rotary-contrast` — b — To query and key pairs before scoring
+- `pe-recall-rotary-formula` — sqrt(d_k)

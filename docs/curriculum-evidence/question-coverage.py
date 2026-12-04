@@ -6,9 +6,11 @@ import re
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--missing", action="store_true")
+parser.add_argument("--prerequisites", action="store_true", help="Count records for additional required math topics only")
 args = parser.parse_args()
 root = Path(__file__).resolve().parent
-with (root / "inventory.tsv").open() as ledger:
+filename = "prerequisite-inventory.tsv" if args.prerequisites else "inventory.tsv"
+with (root / filename).open() as ledger:
     items = {
         row["selector"]: row["path"]
         for row in csv.DictReader(ledger, delimiter="\t")

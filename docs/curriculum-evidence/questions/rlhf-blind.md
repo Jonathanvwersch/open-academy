@@ -1,0 +1,44 @@
+- `rlhf-rl-terms-basics` — a — The next token the model writes.
+- `rlhf1-worked-self-explain` — a — The log of a product equals the sum of the logs.
+- `rlhf1-state` — a — The prompt plus the token `chat`.
+- `rlhf1-token-rewards` — a — $0,0,0,0,1.8$
+- `rlhf1-logprob-template` — -1.27
+- `rlhf1-which-trained` — a — Only the policy's weights $\theta$.
+- `rlhf1-discounted-return` — 1.62
+- `rlhf1-recall-say` — The state is the prompt and previously generated tokens; the action is the next token. Add the reward model score at the final token before any KL adjustment.
+- `rlhf1-recall-contrast` — a — The current policy.
+- `rlhf1-recall-formula` — log(a*b*c)
+- `rlhf-kl-reward-basics` — a — A frozen copy of the SFT model that the policy started from.
+- `rlhf2-worked-self-explain` — a — Its log ratio is negative, so subtracting $\beta$ times it adds reward.
+- `rlhf2-same-probability` — a — Exactly the reward model's score $r_\phi(x,y)$.
+- `rlhf2-penalty-template` — 1.9
+- `rlhf2-large-beta` — a — The objective penalizes a given amount of drift from the reference more heavily.
+- `rlhf2-why-penalty` — a — The policy could drift to text the reward model overrates and lose what SFT taught.
+- `rlhf2-compare-replies` — -0.2
+- `rlhf2-robot` — 0.2
+- `rlhf2-recall-say` — Subtract beta times a sampled reply's policy-to-reference log probability ratio from its learned reward. The expected penalty discourages drift and exploitation of the reward model.
+- `rlhf2-recall-contrast` — a — The reference model.
+- `rlhf2-recall-formula` — r-beta*log(u/v)
+- `rlhf-kl-average-basics` — a — $\mathrm{KL}(\pi_\theta\Vert\pi_{\text{ref}})$
+- `rlhf3-worked-self-explain` — a — The replies are written by the policy, so the policy's probabilities say how often each one appears.
+- `rlhf3-negative-sample` — a — The true KL is positive, but this sample does not determine its value.
+- `rlhf3-kl-template` — 0.650
+- `rlhf3-zero-penalty` — a — When the policy gives every reply the same probability as the reference model.
+- `rlhf3-compare-policies` — 0.1
+- `rlhf3-robot-grasp` — 0.144
+- `rlhf3-recall-say` — The policy expectation of the sampled log ratio is KL from policy to reference. Therefore samples estimate a drift penalty without summing over every response.
+- `rlhf3-recall-contrast` — a — $\mathrm{KL}(\pi_\theta\Vert\pi_{\text{ref}})$
+- `rlhf3-recall-formula` — p*log(p/q)+(1-p)*log((1-p)/(1-q))
+- `rlhf-pipeline-basics` — a — Supervised fine-tuning, then the reward model, then reinforcement learning.
+- `rlhf4-worked-self-explain` — a — The token log ratios add up to the reply's log ratio, and the score is added once.
+- `rlhf4-stage-people` — a — Training the reward model.
+- `rlhf4-token-template` — 1.93
+- `rlhf4-clipped-token` — 2.4
+- `rlhf4-ref-vs-old` — a — The old policy is replaced after every batch, and the reference model stays fixed.
+- `rlhf4-reward-model-loss` — 2.13
+- `rlhf4-robot-towels` — a — Train a policy on the demonstrations, train a reward model on the comparisons, then run PPO on its score minus a KL penalty to the first policy.
+- `rlhf4-recall-say` — First train the policy on demonstrations, then fit a reward model on human comparisons. Finally use PPO on policy samples to maximize expected learned reward minus KL drift from the fixed SFT reference.
+- `rlhf4-recall-contrast` — a — Supervised fine-tuning.
+- `rlhf4-recall-contrast-old` — a — The policy that wrote the current batch of replies.
+- `rlhf4-recall-formula` — r-beta*(u-v)
+- `rlhf-explain-training` — A reward model trained on human comparisons scores each finished reply. PPO changes the policy to improve this score while subtracting beta times the policy-to-reference log ratio, which penalizes reference KL on average. A larger beta penalizes a given drift more strongly, balancing reward with preserving SFT behavior.

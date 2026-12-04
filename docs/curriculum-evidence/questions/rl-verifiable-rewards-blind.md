@@ -1,0 +1,45 @@
+- `rlvr-checker-basics` — a — A reward from a program checking a reply against an answer or tests.
+- `rlvr1-worked-self-explain` — a — It has no Answer: line for the checker to read.
+- `rlvr1-which-checkable` — a — Find 7 * 8 and end with an Answer: line.
+- `rlvr1-code-tests` — 0
+- `rlvr1-format-zero` — a — The check can fail when the final answer cannot be found.
+- `rlvr1-kl-checker` — 0.55
+- `rlvr1-robot` — a — Split the reply into lines. Check that there are three and that each begins with a dash and a space.
+- `rlvr-reward-code-basics` — a — Finds the final answer, compares it with the reference, and returns 1.0 or 0.0.
+- `rlvr2-worked-self-explain` — a — The call to .rstrip(". ") removes the final full stop.
+- `rlvr2-code-read` — 0.0
+- `rlvr2-code-complete` — startswith
+- `rlvr2-anywhere` — a — The policy can list several numbers and earn reward without solving.
+- `rlvr2-last-line` — 1.0
+- `rlvr2-reward-to-r` — 0.8
+- `rlvr2-tests-code` — 0.0
+- `rlvr-group-advantage-basics` — a — The group's mean reward.
+- `rlvr3-worked-self-explain` — a — The population standard deviation divides by the group size m=4.
+- `rlvr3-mean-baseline` — 0.77
+- `rlvr3-binary-template` — 2.65
+- `rlvr3-all-same` — a — All advantages are $0$, so the rewards give no push.
+- `rlvr3-wrong-std` — a — Take the mean of the squared distances before taking the square root.
+- `rlvr3-reinforce-step` — 0.1
+- `rlvr3-code-fractions` — 1.41
+- `rlvr-grpo-update-basics` — a — The advantage $A_i$ of the whole answer.
+- `rlvr4-worked-self-explain` — a — The ratio clips to $0.8$ and min keeps $-0.8$ over $-0.7$.
+- `rlvr4-token-advantage` — -0.5
+- `rlvr4-clip-template` — -1.1
+- `rlvr4-no-critic` — a — The critic and the learned reward model.
+- `rlvr4-never-correct` — a — All rewards and advantages are $0$; SFT can supply some passing answers.
+- `rlvr4-kl-reason` — a — It limits how far the policy drifts from the reference model.
+- `rlvr4-robot-task` — -1.73
+- `rlvr1-recall-explain` — A verifiable reward is produced by running an explicit check, such as matching a reference answer or passing tests. The rule determines the score directly, so no learned reward predictor is required.
+- `rlvr1-recall-contrast` — a — A verifiable reward.
+- `rlvr1-recall-contrast-tests` — a — When every test passes.
+- `rlvr2-recall-explain` — Extract the intended final answer from the reply, then compare it against the reference under a defined normalization rule and return its score.
+- `rlvr2-recall-contrast` — a — The checker can be too strict about harmless formatting.
+- `rlvr2-recall-contrast-order` — a — The last Answer: line.
+- `rlvr3-recall-explain` — For answers sampled to the same prompt, subtract the group mean reward from an answer's reward and divide by the group standard deviation when it is nonzero. The result measures relative performance within the group.
+- `rlvr3-recall-contrast` — a — The group-relative advantage.
+- `rlvr3-recall-formula` — (r-m)/s
+- `rlvr4-recall-explain` — For each prompt sample multiple replies, compute one standardized advantage per reply from their checker scores, and assign it to its tokens. A clipped old-to-current policy ratio update favors relatively successful tokens and discourages relatively unsuccessful ones, subject to reference regularization.
+- `rlvr4-recall-contrast` — a — The group's mean reward.
+- `rlvr4-recall-contrast-start` — a — It already follows the format and gives some passing answers.
+- `rlvr-explain-training` — Use a program to verify final answers or test outcomes, supplying rewards directly without fitting a reward predictor. Sample multiple replies to each prompt, center their rewards by the group mean and scale by the group standard deviation, handling all-equal groups as zero relative signal. Use each reply's advantage on its tokens to update the policy using clipped ratios and a reference penalty.
+- `rlvr2-test-text-match` — c — `Answer: 9` and `Answer: 09`
