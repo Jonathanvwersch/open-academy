@@ -1,0 +1,40 @@
+- `pd-phases-basics` — a — Known prompt positions are processed together to predict the first output.
+- `pd-phases-example` — b — Prefill supplies the probabilities for the first output token.
+- `pd-phases-passes` — 5
+- `pd-phases-wait` — c — Speed up the prefill work.
+- `pd-phases-rate` — 25
+- `pd-phases-mistake` — a — Later output inputs depend on tokens that have yet to be chosen.
+- `pd-phases-new-setting` — b — Decode for the first request and prefill for the second.
+- `pd-temp-basics` — b — The concentration of the next-token probabilities.
+- `pd-temp-example` — c — No still has positive probability after the adjustment.
+- `pd-temp-probability` — 0.75
+- `pd-temp-order` — a — It remains most probable while the distribution becomes more even.
+- `pd-temp-zero` — b — Select a token whose logit is largest directly.
+- `pd-temp-code` — (z-largest)/tau
+- `pd-temp-new-setting` — c — The distribution becomes more even, and some continuations may fit poorly.
+- `pd-topk-basics` — a — It retains the k most probable tokens, breaking any tie at the cutoff.
+- `pd-topk-example` — b — That is the total probability of the surviving set.
+- `pd-topk-probability` — 0.67
+- `pd-topk-mistake` — c — Top-k samples from both survivors so B can still be chosen.
+- `pd-topk-code` — order[:k]
+- `pd-topk-new-setting` — a — A, B and C
+- `pd-topp-basics` — b — Keep most likely tokens until their total first reaches or exceeds p.
+- `pd-topp-example` — a — Yes and Maybe together fall short of the threshold.
+- `pd-topp-probability` — 0.44
+- `pd-topp-boundary` — c — A and B.
+- `pd-topp-code` — b — Add each token first, then stop when the running total is at least p.
+- `pd-topp-new-setting` — a — Two first and three next.
+- `pd-final` — Prefill processes known prompt tokens together and supports the first-token prediction. Each later token depends on the preceding draw, so decode step time sets streaming pace. Divide logits by a positive temperature before softmax; high temperatures flatten and low temperatures sharpen. Top-k keeps a fixed number of highest-probability tokens, while top-p keeps the smallest sorted prefix reaching the threshold. Renormalize the survivors before sampling.
+- `pd-recall-phases-say` — Prompt token inputs are already known, so positions can be processed in parallel subject to causal masking. Each later generated token depends on earlier tokens that must first be chosen.
+- `pd-recall-phases-contrast` — b — More time spent in prefill
+- `pd-recall-phases-formula` — 1/g
+- `pd-recall-temperature-say` — Divide logits by positive temperature, then apply softmax and draw from the resulting probabilities. A larger temperature reduces the highest token’s probability and spreads mass more evenly without changing rank.
+- `pd-recall-temperature-contrast` — c — Choose with greedy decoding.
+- `pd-recall-temperature-formula` — 1/(1+exp((z2-z1)/tau))
+- `pd-recall-topk-say` — A fixed k can admit tiny-probability tokens for a concentrated prediction or omit plausible tokens in a broad prediction. Divide each survivor's probability by the sum of the kept probabilities.
+- `pd-recall-topk-contrast` — b — A fixed top-k setting
+- `pd-recall-topk-formula` — p1/(p1+p2)
+- `pd-recall-topp-say` — The distribution can be more or less concentrated, so reaching a fixed mass takes different counts. Include the first token that reaches or crosses the threshold, then stop.
+- `pd-recall-topp-contrast` — c — The three most probable tokens
+- `pd-recall-topp-formula` — p3/(p1+p2+p3)
+- `pd-sample-loop` — b — `total > u`

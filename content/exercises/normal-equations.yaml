@@ -280,8 +280,8 @@ exercises:
         correct: true
         feedback: The coefficient matrix is invertible exactly when every nonzero change alters a prediction.
     solution: >-
-      A parameter change $d$ with $Xd=0$ also gives $X^\top Xd=0$. The inverse exists exactly when only the
-      zero change does this.
+      Since $d^\top X^\top Xd=\lVert Xd\rVert^2$, the matrices $X$ and $X^\top X$ have the same nullspace.
+      The latter has an inverse exactly when only the zero parameter change leaves every prediction unchanged.
   - id: ne-solve-zero-entry
     dimension: conceptual
     type: mc
@@ -457,7 +457,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      A least-squares model has minimum half-sum squared loss $4$ on two training examples. Changing its
+      A linear model is at an unconstrained least-squares minimum with half-sum squared loss $4$ on two training examples. Changing its
       parameters raises the first prediction by $2$ and lowers the second by $4$. What is the new half-sum
       squared loss?
     answer: 14
@@ -654,7 +654,7 @@ exercises:
       - "X.T @ y"
       - 'X^\top y'
       - 'X^{\top}y'
-    regex: '^\s*(\$)?\s*(?:(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|\s+transpose)|transpose\s*\(\s*x\s*\))|\(\s*(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|\s+transpose)|transpose\s*\(\s*x\s*\))\s*\))\s*(?:\*|@|·|×|\\cdot|times\b|multiplied\s+by\b)?\s*y\s*\1\s*$'
+    regex: '^\s*(\$)?\s*(?=(?:\(\s*)?((?:(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|transpose|t)|transpose\s*\(\s*x\s*\))|\(\s*(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|transpose|t)|transpose\s*\(\s*x\s*\))\s*\))\s*(?:\*|@|·|×|\\cdot|times\b|multiplied\s+by\b)?\s*y))(?:\2|\(\s*\2\s*\))\s*\1\s*$'
     solution: 'Setting $X^\top(X\theta-y)$ to zero gives $X^\top X\theta=X^\top y$.'
   - id: ne-recall-solve-say
     dimension: conceptual
@@ -739,7 +739,7 @@ exercises:
       - "X.T @ X"
       - 'X^\top X'
       - 'X^{\top}X'
-    regex: '^\s*(\$)?\s*(?:(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|\s+transpose)|transpose\s*\(\s*x\s*\))|\(\s*(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|\s+transpose)|transpose\s*\(\s*x\s*\))\s*\))\s*(?:\*|@|·|×|\\cdot|times\b|multiplied\s+by\b)?\s*x\s*\1\s*$'
+    regex: '^\s*(\$)?\s*(?=(?:\(\s*)?((?:(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|transpose|t)|transpose\s*\(\s*x\s*\))|\(\s*(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|transpose|t)|transpose\s*\(\s*x\s*\))\s*\))\s*(?:\*|@|·|×|\\cdot|times\b|multiplied\s+by\b)?\s*x))(?:\2|\(\s*\2\s*\))\s*\1\s*$'
     solution: >-
       The coefficient matrix of the normal equations is $X^\top X$, so its inverse isolates the parameter
       vector.

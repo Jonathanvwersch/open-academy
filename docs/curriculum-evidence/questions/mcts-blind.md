@@ -1,0 +1,46 @@
+# mcts blind solutions
+
+Seed 1. Recorded from learner-visible packets before opening the keys.
+
+- `mcts-tree-basics` — b — A legal move between positions.
+- `mcts-tree-worked` — a — The real game has not made a move yet.
+- `mcts-tree-leaf` — c — It is a leaf that the search can expand.
+- `mcts-tree-trace` — Exit
+- `mcts-tree-terminal` — b — Leave the position with no outgoing edges.
+- `mcts-score-basics` — c — The move's mean action value.
+- `mcts-score-worked` — a — It has the smaller visit count.
+- `mcts-score-bonus` — 0.200
+- `mcts-score-code` — 0.75
+- `mcts-score-choice` — 1
+- `mcts-score-no-visits` — b — The moves tie at a score of zero.
+- `mcts-backup-basics` — a — The value output of the network at the leaf.
+- `mcts-backup-worked` — b — Ben made Block and the value favors Ada.
+- `mcts-backup-mean` — 0.100
+- `mcts-backup-code` — 0.25
+- `mcts-backup-sign` — 0.125
+- `mcts-backup-terminal` — c — The score for a win.
+- `mcts-play-basics` — a — The largest visit count among the root moves.
+- `mcts-play-worked` — b — The larger count gains weight relative to the smaller count.
+- `mcts-play-share` — 0.143
+- `mcts-play-code` — 0.9
+- `mcts-play-temperature` — 0.2
+- `mcts-play-greedy` — c — The pawn move, with the most visits.
+- `mcts-explain-search` — Select a legal edge maximizing mean plus prior-weighted exploration bonus. At its leaf evaluate by network or terminal result. Along the path increment visits and add the score in each mover’s viewpoint to update mean. In test matches play a most-visited root move.
+- `mcts-review-unvisited-leaf` — a — The reached position gains outgoing edges for legal replies.
+- `mcts-review-score-or-count` — b — Compare their sums of mean value and bonus.
+- `mcts-review-bonus` — 0.8
+- `mcts-review-share` — 0.2
+- `mcts-review-terminal-code` — terminal
+- `mcts-review-prior-code` — Left
+- `mcts-recall-tree-say` — Start at the root and follow already expanded edges selected by the tree policy until reaching a leaf or a terminal position.
+- `mcts-recall-tree-expand` — c — Expansion.
+- `mcts-recall-tree-model` — a — The game model.
+- `mcts-recall-score-say` — Add the edge’s mean action value and exploration bonus, which depends on its prior and the parent and edge visit counts.
+- `mcts-recall-score-prior` — b — Prior probability.
+- `mcts-recall-score-formula` — q+c*p*sqrt(t)/(1+n)
+- `mcts-recall-backup-say` — Return the leaf score along the visited path, express it in each edge mover’s perspective, increment the counts, add to total and recompute mean.
+- `mcts-recall-backup-evaluate` — b — It lowers the move's mean value and leaves its prior unchanged.
+- `mcts-recall-backup-formula` — (w+x)/(n+1)
+- `mcts-recall-play-say` — Training can sample a root move according to normalized counts. In the main tests play the move with the largest root visit count.
+- `mcts-recall-play-temperature` — a — It gives the most visited move a greater share.
+- `mcts-recall-play-formula` — n^(1/t)/(n^(1/t)+m^(1/t))

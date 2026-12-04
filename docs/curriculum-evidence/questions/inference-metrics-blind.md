@@ -1,0 +1,35 @@
+- `infm-trace-basics` — a — The wait from sending the request until the first output token arrives.
+- `infm-trace-self-explain` — a — The 101 tokens have only 100 gaps between them, and those gaps fill the time from the first token to the last.
+- `infm-which-metric` — a — The time to first token, from the request to the first output token.
+- `infm-e2e-template` — 1400
+- `infm-avg-itl` — 20
+- `infm-off-by-one` — a — It counts 41 gaps, but 41 tokens have only 40, so the answer is $200+40\times25=1200$ ms.
+- `infm-speed-template` — 50
+- `infm-two-assistants` — a — B finishes first, at 2.0 s, while A finishes at 5.2 s.
+- `infm-autocomplete` — 240
+- `infm-pct-basics` — a — At least 90% of requests got their first token within 400 ms.
+- `infm-pct-self-explain` — a — The one 1200 ms request pulls the mean up, while p50 is just the 5th value and ignores how slow the slowest is.
+- `infm-p90-itl` — 30
+- `infm-p50-e2e` — 2.1
+- `infm-rank-template` — 247
+- `infm-which-percentile` — a — The p99 time to first token.
+- `infm-mean-vs-tail` — a — B has the lower mean, but its higher p99 shows that the lower mean alone cannot establish better tail latency.
+- `infm-robot-p99` — a — No. At least 11 recorded calls took 120 ms or longer, exceeding the 100 ms deadline.
+- `infm-batch-basics` — a — The total number of output tokens it writes per second, across all requests.
+- `infm-batch-self-explain` — a — $B=64$ gives each user only $25$ tokens/s, below the $40$ tokens/s target, and its throughput is no higher anyway.
+- `infm-throughput-template` — 3200
+- `infm-batch-itl` — 20
+- `infm-batch-tradeoff` — a — Total throughput rises; the per-user rate falls.
+- `infm-bigger-batch-claim` — a — Both batch sizes give 1,600 tokens/s, so going to 64 only halves each user's speed.
+- `infm-choose-batch` — 1000
+- `infm-overnight-job` — a — Pick the batch size that finishes the most documents per hour.
+- `infm-explain-final` — TTFT runs from request submission to first output arrival. ITL is the gap between successive output tokens. A decode batch emits one token per active request per step, sharing weight reads and raising throughput when the step slows less than the batch grows. Longer steps increase individual ITL and throughput plateaus when time grows proportionally with batch size.
+- `infm-recall-trace-say` — ITL is elapsed time between successive output arrivals. Divide time from first to last arrival by the number of tokens minus one.
+- `infm-recall-trace-contrast` — c — Average inter-token latency
+- `infm-recall-trace-formula` — t+(N-1)*g
+- `infm-recall-percentiles-say` — A percentile is a threshold at or below which the specified share of observations falls. Sort n observed waits and select the 1-based position ceil(n*p/100).
+- `infm-recall-percentiles-contrast` — c — p50 wait
+- `infm-recall-percentiles-formula` — n*p/100
+- `infm-recall-batching-say` — Run one model step on several active requests together to produce one token for each. Weights read into the processor can be reused across those requests.
+- `infm-recall-batching-contrast` — c — The server's total throughput
+- `infm-recall-batching-formula` — B/t

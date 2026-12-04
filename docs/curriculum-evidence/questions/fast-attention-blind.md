@@ -1,0 +1,45 @@
+- `fa-std-basics` — a — Each kernel writes its result to HBM so that the next kernel can read it.
+- `fa-std-self-explain` — a — Each is written to HBM by one kernel and read back by the next one.
+- `fa-std-table-size` — 18
+- `fa-std-total` — 73.54
+- `fa-std-intensity` — 60
+- `fa-std-limit` — a — It levels off near 64 FLOPs per byte, so attention stays memory-bound.
+- `fa-std-transfer` — 128
+- `fa-fused-basics` — a — It joins several kernels into one, so intermediate results can stay on chip.
+- `fa-fused-self-explain` — a — The FLOPs stay the same while the bytes moved fall about 8.8 times.
+- `fa-fused-min` — 1.536
+- `fa-fused-ratio` — 49
+- `fa-fused-intensity` — 700
+- `fa-fused-why-blocks` — a — The keys take 1,024,000 bytes, but a kernel can keep only about 232,000 bytes in an SM's shared memory.
+- `fa-fused-short` — a — Memory-bound, because its intensity is 200 FLOPs per byte, below 300.
+- `fa-fused-transfer` — 4
+- `fa-online-basics` — a — Every weight for one query divides by the same total, so one division at the end does it.
+- `fa-online-self-explain` — a — The second block's keys still have to be added to both totals.
+- `fa-online-update` — 2.25
+- `fa-online-mistake` — a — Each block divides by its own total, so a block with bigger exponentials gets too little say.
+- `fa-online-exact` — a — It is the same for any partition of the keys.
+- `fa-online-direct` — 8.72
+- `fa-online-transfer` — a — A running sum of the logits and a running count of them.
+- `fa-max-basics` — a — It keeps every exponential at most 1 and preserves the exact softmax weights.
+- `fa-max-self-explain` — a — The largest score rises from 0 to 1, so the old terms must have 1 subtracted from their scores instead of 0.
+- `fa-max-overflow` — a — $e^{12}$
+- `fa-max-factor` — 0.607
+- `fa-max-rescale` — 3.84
+- `fa-max-forgot-u` — a — The earlier keys' values count for too much in the output.
+- `fa-max-limit` — a — It reads all of K and V once per query block.
+- `fa-max-transfer` — 1.77
+- `fa-explain` — Fusion keeps score and weight tiles on chip, avoiding full quadratic HBM writes and reads. Keep per-query exponential total and exponentially weighted value total across key blocks. Divide totals after all blocks, rescaling both consistently if the running maximum rises. These sums equal the full-row softmax-weighted output in exact arithmetic.
+- `fa-recall-standard-traffic-say` — The score and softmax-weight tables are each T by T. Each table is written once and read once between kernels, so their quadratic traffic dominates the linear-width input/output traffic at fixed head width.
+- `fa-recall-standard-traffic-contrast` — b — The score and weight tables
+- `fa-recall-standard-traffic-formula` — 4*b*T*(dh+T)
+- `fa-recall-fused-kernel-say` — Blocks fit the limited on-chip memory. Keep a query block’s running weighted output and normalization while processing each key/value block, incorporating its contribution before discarding the tile.
+- `fa-recall-fused-kernel-contrast` — c — The scores for these query and key rows
+- `fa-recall-fused-kernel-formula` — 4*T*dh
+- `fa-recall-online-softmax-say` — Keep the sum of exp(score) and the sum of exp(score) times each value vector, over all keys processed for this query.
+- `fa-recall-online-softmax-contrast` — b — Divide the summed weighted values by the summed exponentials
+- `fa-recall-online-softmax-formula` — u/ell
+- `fa-recall-running-max-say` — Subtract the largest score to keep each exponential at most one without changing the normalized weights. If the maximum rises multiply both old totals by exp(old maximum minus new maximum) before adding the new contributions.
+- `fa-recall-running-max-contrast` — b — Both old totals, $\ell$ and $u$
+- `fa-recall-running-max-formula` — exp(m-mnew)
+- `fa-score-traffic-share` — 37.5
+- `fa-unchanged-max-total` — 1.87

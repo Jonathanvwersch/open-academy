@@ -1,0 +1,49 @@
+# Independent answers for ensembles
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `ens-bagging-basics` — b. Draw a same-size sample with replacement for each tree.
+- `ens-bagging-why-mean` — c. Ordinary regression bagging averages tree outputs.
+- `ens-bagging-build-time` — 10=(4+7+19)/3.
+- `ens-bagging-sample` — d. B appears twice, requiring replacement.
+- `ens-bagging-distinct-inputs` — 12. Shared training rows do not change the weights.
+- `ens-bagging-vote` — a. Billing wins the plurality 5>4>3.
+- `ens-oob-basics` — c. An OOB tree never used that row.
+- `ens-oob-why-exclude` — a. Tree 1 had trained on A.
+- `ens-oob-average` — 13. Trees 2 and 3 exclude C, so (10+16)/2.
+- `ens-oob-probability` — 1/4. Both draws must select the second log.
+- `ens-oob-no-tree` — b. New samples have a positive probability of omitting E.
+- `ens-oob-importance` — 6. (4+8+0)/2.
+- `ens-oob-score` — 17/3. A predicted 7 instead of 5; B predicted 5 instead of 7; C predicted 6 instead of 9. Mean (4+4+9)/3.
+- `ens-forest-basics` — d. Random feature subset per split.
+- `ens-forest-why-redraw` — b. Eligible coordinates are redrawn each split.
+- `ens-forest-missing` — 3/4. Six of eight are excluded each draw.
+- `ens-forest-correlated` — c. Lower mean pair covariance yields lower ensemble variance at fixed tree variance and count.
+- `ens-forest-two-splits` — 1/4. The feature is omitted with probability 1/2 independently twice.
+- `ens-forest-tune` — b. 9% is the minimum OOB error.
+- `ens-boosting-basics` — a. Fit the remaining y−F residual.
+- `ens-boosting-why-refresh` — c. Residual after updating the ensemble is five minutes.
+- `ens-boosting-residual` — −3=11−14.
+- `ens-boosting-two-rounds` — 2=.25(12−4).
+- `ens-boosting-splits` — c. An extra split allows a third terminal region in one tree.
+- `ens-boosting-stop` — b. Validation error is smallest at 20 trees.
+- `ens-explain` — Bagging fits separate trees on bootstrap samples of rows and averages their numerical predictions. Random forests restrict each split to a fresh random subset of candidate features. The next squared-error boosting tree fits current residual targets, y−F(x), and its scaled predictions update F.
+- `ens-bagging-recall-say` — Fit each tree on a separate sample drawn with replacement from training rows and average their predictions at the query.
+- `ens-bagging-recall-contrast` — b. Ordinary bootstrap aggregation.
+- `ens-bagging-recall-formula` — (a+b)/2.
+- `ens-oob-recall-say` — Keep trees whose bootstrap samples excluded the row entirely. Average just those trees' numerical predictions when at least one is eligible.
+- `ens-oob-recall-contrast` — c. Out-of-bag evaluation.
+- `ens-oob-recall-formula` — (1-1/n)^n.
+- `ens-forest-recall-say` — Draw a fresh random feature subset at each node and search within it. This can reduce correlations in their prediction errors so averaging cancels more variation across trees.
+- `ens-forest-recall-contrast` — d. Independent per-node feature subsampling permits membership to change.
+- `ens-forest-recall-formula` — 1-m/p.
+- `ens-boosting-recall-say` — Fit y−F(x) and add the learning-rate-scaled new tree output to the current prediction.
+- `ens-boosting-recall-contrast` — a. Later residuals depend on predictions from all previously fitted trees.
+- `ens-boosting-recall-formula` — f+s*t.
+- `ens-review-variance` — a. Spread in repeated predictions is variance.
+- `ens-review-oob-label` — c. Per-ticket OOB votes, summarized as fraction incorrect among tickets with eligible voters.
+- `ens-review-importance` — a. Summed reduction per feature, averaged across the same trees, orders features by total reduction.
+- `ens-review-bagging-average` — 8=(2+6+10+14)/4.
+- `ens-review-boosting-rate` — 1/4=(22−20)/8.
+- `ens-review-forest-diversity` — b. Feature subsampling can exclude elapsed time while including another feature.
+- `ens-review-negative-correction` — −4. New prediction 16−2=14, residual 10−14.

@@ -489,7 +489,7 @@ exercises:
         correct: false
         feedback: "Copying every record keeps the mix the same. The copies are related and can leak across a split."
       - id: c
-        text: "Familiar house sizes sell for higher prices in a new city."
+        text: "At each familiar house size, the distribution of sale prices is higher in the new city."
         correct: true
         feedback: "The relationship between house size and price has changed, which is distribution shift."
     solution: "Familiar house sizes can have different prices in a new market. That change is distribution shift."
@@ -571,12 +571,12 @@ exercises:
       - id: b
         text: "Randomly assign sales from both years to training and validation."
         correct: false
-        feedback: "A random split can let 2024 prices influence predictions of 2023 sales."
+        feedback: "A random split can train the model on 2024 sales that were unavailable at its end-of-2023 training cutoff."
       - id: c
         text: "Assign neighbourhoods to training or validation, using both years."
         correct: false
         feedback: "Grouping by neighbourhood separates places. The training groups could still contain later sales."
-    solution: "Train on the earlier year and check the later year, as the model will do when it makes predictions."
+    solution: "Training on the earlier year and scoring the later year evaluates the model with the same information cutoff it will have in use."
 
   - id: gen-reused-test
     dimension: transfer
@@ -609,7 +609,7 @@ exercises:
       warehouses. Which evaluation most directly tests whether that score carries over?
     options:
       - id: a
-        text: Score labeled images from the target warehouses
+        text: Score representative, held-out labelled images from the target warehouses
         correct: true
         feedback: These images measure performance under the new lighting.
       - id: b

@@ -57,7 +57,7 @@ exercises:
       - id: c
         text: "Use the gradient's length for every possible direction."
         correct: false
-        feedback: "The gradient length is the slope only in the steepest-uphill direction."
+        feedback: "The gradient length gives the maximum slope. For a nonzero gradient, moving in the opposite direction gives the negative of that slope."
       - id: d
         text: "Read the function value at the starting point as the slope."
         correct: false
@@ -230,7 +230,7 @@ exercises:
         }
       - {
           id: descent,
-          criterion: "Explain that $\\nabla f\\cdot u = \\|\\nabla f\\|\\cos\\theta$ is most negative at $\\theta=180^\\circ$, so $-\\nabla f$ gives the steepest local decrease.",
+          criterion: "Explain why the dot product with a unit direction reaches its minimum when the direction is opposite the gradient, giving the steepest first-order decrease.",
           weight: 1,
           required: true,
         }
@@ -358,7 +358,7 @@ exercises:
         correct: true
         feedback: "The partials are $2x=2$ and $6y=12$ at $(1,2)$."
       - id: b
-        text: "$(2,6)$, using the coefficients of the squared terms."
+        text: "$(2,6)$, using the coefficient $6$ of the y-partial without multiplying by $y$."
         correct: false
         category: math_error
         feedback: "The y-partial is $6y$, so substitute $y=2$ to get 12."

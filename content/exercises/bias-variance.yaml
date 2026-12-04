@@ -81,7 +81,7 @@ exercises:
     prompt: "At one input, method A's fitted predictions are equally likely to be 12 or 18 milliseconds. Method B always predicts 15 milliseconds. Both predict the same target with fresh zero-mean noise independent of training. How many squared milliseconds higher is A's expected test MSE than B's?"
     answer: 9
     tolerance: { abs: 0 }
-    solution: "Both means are 15 milliseconds, so both squared bias and noise variance are the same. Method A has prediction variance 9 because both distances from 15 are 3 milliseconds, and B has zero prediction variance."
+    solution: "Both prediction means are 15 milliseconds, so the squared biases are equal. Both methods predict the same fresh target, so they also face the same noise variance. Method A has prediction variance 9 because both distances from 15 are 3 milliseconds, and B has zero prediction variance."
   - id: bv-noise-floor
     type: mc
     dimension: conceptual

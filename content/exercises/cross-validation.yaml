@@ -254,7 +254,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: "Two support-ticket models use the same three folds. A's validation errors are $1$, $8$ and $9$ minutes. B's validation errors are $7$, $2$ and $3$ minutes. Each error is a mean absolute error. Which candidate should the team refit, and why?"
-    solution: "B has average validation error $(7+2+3)/3=4$ minutes. A averages $(1+8+9)/3=6$ minutes, so B wins across all three folds."
+    solution: "B has average validation error $(7+2+3)/3=4$ minutes. A averages $(1+8+9)/3=6$ minutes, so B has the lower overall average despite losing on the first fold."
     options:
       - id: a
         text: "Refit A because its first-fold error is smaller."
@@ -304,7 +304,7 @@ exercises:
         text: "It can be overfitting details of the examples it trained on."
         correct: true
       - id: c
-        text: "It can be underfitting because its training predictions are too inaccurate."
+        text: "Its higher held-out error proves it fits the training examples less closely than the simpler model."
         correct: false
         feedback: "Its training error is smaller. The problem is that it loses that advantage on held-out examples."
   - id: cv-select-test-reuse
@@ -547,7 +547,7 @@ exercises:
         text: "Both candidates can be compared on the same assignments of training and validation examples."
         correct: true
       - id: c
-        text: "Both candidates can be scored without a separate final test."
+        text: "Reusing folds makes their validation scores independent final test scores."
         correct: false
         feedback: "The final test has a different job. It evaluates the selected candidate after the comparison."
   - id: cv-review-missing-folds
@@ -576,7 +576,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: "Query IDs are assigned to three folds. The loop visits each fold in turn. Complete the assignment so `validation` contains that round's validation examples."
+    prompt: "Query IDs are assigned to three folds. The loop visits each fold in turn. Index `folds` directly with the current loop variable so `validation` contains that round's validation examples."
     solution: "`folds[held_out]` selects the group at the index held out in this round."
     code: |
       folds = [[0, 1], [2, 3], [4, 5]]

@@ -1,0 +1,45 @@
+- `ca-policy-basics` — a — A mean $\mu_\theta(s)$ and positive standard deviation $\sigma_\theta(s)$ defining a normal density over real-valued actions.
+- `ca-policy-self-explain` — a — Because $\theta_\sigma$ is the log standard deviation, and exponentiating guarantees $\sigma>0$ for every real value of $\theta_\sigma$.
+- `ca-sample-template` — 9
+- `ca-log-std-why` — a — Unconstrained gradient steps can push a parameter to zero or below, whereas $e^{\theta_\sigma}$ is strictly positive for every real $\theta_\sigma$.
+- `ca-density-gt-one` — 1.99
+- `ca-sample-code-read` — 4.5
+- `ca-log-density-basics` — a — $-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$
+- `ca-log-density-self-explain` — a — A diagonal Gaussian draws the components independently, so their densities multiply and their logarithms add.
+- `ca-log-density-template` — -2.07
+- `ca-diagonal-sum-template` — -3.84
+- `ca-positive-log-density` — a — For a continuous action, $\pi_\theta(a\mid s)$ is a probability density that can exceed $1$ when $\sigma$ is small, making $\ln\pi_\theta(a\mid s)$ positive.
+- `ca-log-density-code-complete` — log_std
+- `ca-mean-grad-basics` — a — $\frac{a-\mu}{\sigma^2}$
+- `ca-mean-grad-self-explain` — a — By the chain rule, $\nabla_{\theta_\mu}\ln\pi_\theta$ multiplies $\frac{\partial\ln\pi_\theta}{\partial\mu}$ by $\frac{\partial\mu}{\partial\theta_\mu}=x$.
+- `ca-mean-grad-template` — -0.25
+- `ca-mean-update-template` — 1.3
+- `ca-mean-zero-grad` — a — It does not change $\theta_\mu$ at all, because $a-\mu_\theta(s)=0$ makes $\nabla_{\theta_\mu}\ln\pi_\theta(a\mid s)=0$.
+- `ca-mean-grad-debug` — 3 a
+- `ca-spread-grad-basics` — a — $\frac{(a-\mu)^2}{\sigma^2}-1$
+- `ca-spread-grad-self-explain` — a — Because $|6-4|=2>\sigma$ made $z^2-1$ positive, whereas $|4.5-4|=0.5<\sigma$ made $z^2-1$ negative.
+- `ca-spread-grad-template` — 15
+- `ca-spread-direction` — a — It raises $\theta_\sigma$, widening the policy, because both $z^2-1$ and $G-b$ are negative.
+- `ca-limits-collapse` — a — With very small $\sigma$, actions cluster near the mean, and the $1/\sigma^2$ factor can make mean updates unstable.
+- `ca-step-code-read` — -0.3
+- `ca-explain-gaussian-policy` — A Gaussian gives a density with state-dependent mean and positive standard deviation exp(log_std). Sample mean plus standard deviation times standard normal noise. Positive advantage shifts the mean toward the sample and negative advantage shifts it away. The spread update is proportional to advantage times (squared standardized deviation minus one), widening for positive products and narrowing for negative products.
+- `ca-rev-unimodal` — a — Giving both good actions high density also gives high density to the actions between them.
+- `ca-rev-clipping` — a — Each endpoint gets the probability from a whole tail of the original distribution.
+- `ca-rev-sample-num` — 9.5
+- `ca-rev-log-density-num` — -3.61
+- `ca-rev-mean-update-num` — 3.8
+- `ca-rev-spread-update-num` — -0.4
+- `ca-rev-diag-code-read` — -2.5
+- `ca-rev-clamp-debug` — 5 a
+- `ca-recall-policy-explain` — A normal density over actions given state is specified by its mean and positive standard deviation. Exponentiating an unconstrained log standard deviation ensures positivity.
+- `ca-recall-policy-contrast` — a — A Gaussian policy outputting a mean $\mu_\theta(s)$ and positive spread $\sigma_\theta(s)$ that define a normal density.
+- `ca-recall-policy-formula` — mu+exp(l)*eps
+- `ca-recall-log-density-explain` — Conditional on state, each coordinate is an independent Gaussian. Joint density multiplies coordinate densities and joint log-density sums their logarithms.
+- `ca-recall-log-density-contrast` — a — The action log-density $\ln\pi_\theta(a\mid s)$.
+- `ca-recall-log-density-formula` — -(a-mu)^2/(2*s^2)-log(s)-log(2*pi)/2
+- `ca-recall-mean-grad-explain` — A small update increases density toward the sampled action for a positive advantage and moves the mean away for a negative one, with magnitude proportional to the offset divided by variance.
+- `ca-recall-mean-grad-contrast` — a — $\frac{a-\mu}{\sigma^2}$
+- `ca-recall-mean-grad-formula` — (a-mu)/s^2
+- `ca-recall-spread-grad-explain` — The spread score is squared standardized displacement minus one. With positive advantage the spread grows for samples beyond one standard deviation, shrinks inside, and stays constant at the boundary.
+- `ca-recall-spread-grad-contrast` — a — Samples cluster near the mean and the mean updates can grow unstable.
+- `ca-recall-spread-grad-formula` — ((a-mu)/s)^2-1

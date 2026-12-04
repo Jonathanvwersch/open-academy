@@ -146,7 +146,7 @@ exercises:
           text: "Test",
           correct: false,
           category: misunderstood_definition,
-          feedback: "Choosing based on test data makes the test estimate optimistic. Keep test untouched until the end.",
+          feedback: "Choosing based on test data can make the test estimate optimistic. Keep test untouched until the end.",
         }
       - {
           id: c,
@@ -529,15 +529,15 @@ exercises:
       - id: a
         text: The reported error comes out too high, since the test set is small
         correct: false
-        feedback: A small test set adds uncertainty. Selecting the lowest test error makes the reported score optimistic.
+        feedback: A small test set adds uncertainty. Selecting the lowest test error can make the reported score optimistic.
       - id: b
         text: The training error rises, since test sales leak into training
         correct: false
         feedback: Selection uses test results without necessarily changing the fitted parameters.
       - id: c
-        text: The reported error looks too low, since selection favours lucky test results
+        text: The reported error can look too low, since selection favours lucky test results
         correct: true
-        feedback: Choosing the best test result makes that result optimistic.
+        feedback: Choosing the lowest test error can favour a model that happened to suit these test sales.
       - id: d
         text: Nothing changes, since the test sales never adjusted any weights
         correct: false
@@ -552,7 +552,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "You have {{=N}} house sales and use a {{=100-2*validationPct}}/{{=validationPct}}/{{=validationPct}} train/validation/test split. How many sales go in the validation set?"
+    prompt: "You have {{=N}} house sales and use the {{=100-2*validationPct}}/{{=validationPct}}/{{=validationPct}} train/validation/test split. How many sales go in the validation set?"
     hints: ["Multiply the total number of sales by the validation percentage, then divide by 100."]
     solution: "The validation set gets {{=validationPct}}% of {{=N}} sales, so {{=N}} × {{=validationPct}} ÷ 100 = {{=N*validationPct/100}} sales. Those sales are for comparing versions, not fitting them."
     answer_expr: "N * validationPct / 100"
@@ -570,7 +570,7 @@ exercises:
     options:
       - {
           id: a,
-          text: "The test set was used to choose, so its score is now optimistic",
+          text: "The test set was used to choose, so its score can be optimistic",
           correct: true,
         }
       - {
@@ -592,7 +592,7 @@ exercises:
           text: "Nothing went wrong if the lowest test score is reported",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "Choosing the lowest test score uses the test set as another validation set and makes the reported result optimistic.",
+          feedback: "Choosing the lowest test score uses the test set as another validation set and can make the reported result optimistic.",
         }
     solution: "Once you compare versions on test data, the test set has helped make a choice. It is now acting like validation data, so its lowest score is no longer an untouched final estimate."
   - id: ttsp-pick-version
@@ -1157,7 +1157,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: "A low training error is expected when more inputs let the weights fit those particular houses closely."
-    solution: "The 14 inputs let the weights fit the training houses closely, which lowers training error without helping on new houses. Validation sales were not used for fitting, so their errors, 620, 460 and 510, pick size and bedrooms."
+    solution: "The 14-input model achieved the lowest training error, but its validation error was higher than that of the size-and-bedrooms model. Validation sales were not used for fitting, so their errors, 620, 460 and 510, pick size and bedrooms."
   - id: ttsp-leakage-self-explain
     lesson_only: true
     dimension: conceptual
@@ -1420,7 +1420,7 @@ exercises:
     knowledge_point: "tts-leakage"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Two records describe sales of the same house at different times. How should they be split for evaluation?"
+    prompt: "Two records describe sales of the same house at different times. To evaluate predictions for houses the model has never seen, how should these records be split?"
     options:
       - id: "a"
         text: "Put one in training and one in test."
@@ -1433,8 +1433,8 @@ exercises:
       - id: "c"
         text: "Keep both records together in one set."
         correct: true
-        feedback: "Related records share details and usually have similar prices, so they stay together."
-    solution: "Keep related records in one set to protect the held-out estimate."
+        feedback: "Keeping both sales together ensures that a held-out house has no sale in training."
+    solution: "Group sales by house so that every house in the evaluation set is new to the model."
   - id: tts-review-audio-final-score
     dimension: transfer
     type: mc

@@ -102,7 +102,7 @@ exercises:
       - id: b
         text: Nothing. The likelihood of a guess is the probability that the guess is true.
         correct: false
-        feedback: The likelihoods of all the guesses don't even add up to 1, so they can't be the guesses' probabilities.
+        feedback: Likelihood evaluates the observed sequence under each proposed value of $p$. Turning these scores into probabilities about $p$ requires a prior distribution.
       - id: c
         text: It should be $85.2\%$, because the likelihood and its complement add up to $1$.
         correct: false
@@ -142,7 +142,7 @@ exercises:
       - id: c
         text: $q=3/4$.
         correct: false
-        feedback: That's a sensible adjustment, but maximum likelihood itself picks the top of $q^3$, which is at $q=1$.
+        feedback: At $q=3/4$, the likelihood is $(3/4)^3=27/64$. At $q=1$, it reaches 1.
     solution:
       $q^3$ grows all the way to $q=1$, so the estimate is $q=1$, the fraction of successes. With
       so little data, maximum likelihood can be overconfident.
@@ -254,11 +254,11 @@ exercises:
       - id: b
         text: B, because $69.3$ is the bigger number when we ignore the signs.
         correct: false
-        feedback: The signs matter. $-69.3$ is smaller than $-67.3$, so B is less likely.
+        feedback: The signs matter. $-69.3$ is smaller than $-67.3$, so B assigns the recorded flips a lower probability.
       - id: c
         text: Neither, because a negative log-likelihood means the data are impossible.
         correct: false
-        feedback: Any probability below 1 has a negative log. Impossible data would have likelihood 0.
+        feedback: Every positive probability below 1 has a negative log. Impossible data would have likelihood 0.
     solution:
       Both guesses give probabilities below 1 and therefore negative log-likelihoods. A gives
       the observed flips a higher probability because $-67.3>-69.3$.
@@ -394,7 +394,8 @@ exercises:
     answer_expr: (d+g)^2+g^2+(d-g)^2
     tolerance:
       abs: 0.000000001
-    solution: The distances are ${{= -(d+g)}}$, ${{= -g}}$ and ${{= d-g}}$ ms, so the sum is ${{=
+    solution:
+      The signed deviations are ${{= -(d+g)}}$, ${{= -g}}$ and ${{= d-g}}$ ms, so the sum is ${{=
       (d+g)^2}}+{{= g^2}}+{{= (d-g)^2}}={{= (d+g)^2+g^2+(d-g)^2}}$.
   - id: mle-width-cancels
     dimension: conceptual
@@ -412,7 +413,7 @@ exercises:
       - id: b
         text: $w$ is so small that it is effectively $0$, so it can be left out.
         correct: false
-        feedback: If $w$ were 0, every chance would be 0 and no guess would win.
+        feedback: If $w$ were 0, every bin would have zero probability for every guess, leaving them tied.
       - id: c
         text: $w$ is the standard deviation, so it is already inside the density $f$.
         correct: false
@@ -434,7 +435,7 @@ exercises:
       - id: b
         text: Higher than 101 ms, because wider noise lets the centre sit further away.
         correct: false
-        feedback: $\sigma$ divides every guess's sum by the same number, so it can't favour any direction.
+        feedback: Every guess's squared-distance sum is divided by the same positive $2\sigma^2$, so changing this factor preserves the minimizing centre.
       - id: c
         text: There is none, because with wider noise every centre is equally likely.
         correct: false
@@ -658,7 +659,7 @@ exercises:
         category: misapplied_technique
         feedback:
           That term can be dropped while $\sigma$ stays fixed. It changes with $\sigma$, so dropping it
-          changes which $\sigma$ wins.
+          can change which $\sigma$ wins.
       - id: c
         text: 0.5 ms, the narrowest bell tried, since narrow bells are taller at the readings near the centre
         correct: false
@@ -755,14 +756,14 @@ exercises:
     prompt: "In one or two sentences, why take logs when scoring many independent observations, and what happens to the best guess?"
     rubric:
       - id: point1
-        criterion: "Explain that logs turn a product of small probabilities into a manageable sum."
+        criterion: "Explain that logs turn a product of probabilities or density values into a sum of their logs, avoiding an extremely small or large product."
         weight: 1
         required: true
       - id: point2
         criterion: "Explain that logs preserve the ranking of positive likelihoods, so the best guess stays the same."
         weight: 1
         required: true
-    exemplar: "Logs turn the product of many small probabilities into a manageable sum. They preserve the ordering of positive likelihoods, so the best guess stays the same."
+    exemplar: "Adding the log probabilities or log densities avoids forming an extremely small or large product. They preserve the ordering of positive likelihoods, so the best guess stays the same."
   - id: mle-recall-logs-contrast
     dimension: conceptual
     type: mc
@@ -776,7 +777,7 @@ exercises:
       - id: a
         text: "Maximise negative log-likelihood"
         correct: false
-        feedback: "Maximising the negative log-likelihood is the same as minimising the log-likelihood, which picks the least likely guess."
+        feedback: "Maximising the negative log-likelihood is the same as minimising the log-likelihood, which picks a guess assigning the observations the lowest likelihood."
       - id: b
         text: "Minimise negative log-likelihood"
         correct: true
@@ -797,7 +798,7 @@ exercises:
     answer: "h*log(p)+t*log(1-p)"
     variables:
       { "h": { "values": [0, 2, 5, 10] }, "t": { "values": [0, 2, 5, 10] }, "p": [0.05, 0.95] }
-    solution: "Each heads contributes $\\ln p$ and each tails contributes $\\ln(1-p)$, giving $h\\ln p+t\\ln(1-p)$."
+    solution: "Each head contributes $\\ln p$ and each tail contributes $\\ln(1-p)$, giving $h\\ln p+t\\ln(1-p)$."
   - id: mle-recall-centre-say
     dimension: conceptual
     type: explain

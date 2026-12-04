@@ -20,7 +20,7 @@ exercises:
         text: They reverse the order of the three classes.
         correct: false
         feedback: Subtracting a common value preserves the score order.
-    solution: Each exponential gains the same factor, which cancels in the ratio. Subtracting the largest score keeps the exponentials within the computer's usable number range, avoiding overflow while preserving the probabilities.
+    solution: Each exponential gains the same factor, which cancels in the ratio. Subtracting the largest score gives the logits $(-2,-1,0)$ here. Their exponentials are at most one, avoiding overflow.
   - id: sm-softmax-basics
     dimension: conceptual
     type: mc
@@ -105,7 +105,7 @@ exercises:
       z2: { min: 0, max: 2 }
     answer_expr: exp(z1)/(exp(z1)+exp(z2)+1)
     tolerance: { abs: 0.005 }
-    solution: "Raise e to each score and divide by the total: $p_{\\text{cat}}=e^{{=z1}}/(e^{{=z1}}+e^{{=z2}}+1)={{=exp(z1)/(exp(z1)+exp(z2)+1)}}$."
+    solution: "Raise e to each score and divide by the total: $p_{\\text{cat}}=e^{{=z1}}/(e^{{=z1}}+e^{{=z2}}+1)\\approx{{=round(exp(z1)/(exp(z1)+exp(z2)+1),2)}}$."
   - id: sm-softmax-confusion
     dimension: conceptual
     type: mc
@@ -267,7 +267,7 @@ exercises:
           category: math_error,
           feedback: "Negate the natural log so that a probability below one gives positive loss.",
         }
-    solution: "Use the true class's probability: $L=-\\ln({{=k}}/10)={{=-log(k/10)}}$, because loss measures how surprising that label was."
+    solution: "Use the true class's probability: $L=-\\ln({{=k}}/10)\\approx{{=round(-log(k/10),2)}}$, because loss measures how surprising that label was."
   - id: sm-ce-confusion
     dimension: conceptual
     type: mc
@@ -531,7 +531,7 @@ exercises:
         criterion: Explain that it divides each result by their total, so the probabilities add up to 1.
         weight: 1
         required: true
-    exemplar: Softmax raises e to each score and divides each result by the total of those exponentials. The resulting probabilities add up to 1.
+    exemplar: Softmax raises e to each score and divides each result by the total of those exponentials. All the exponentials are positive and the resulting probabilities add up to 1.
   - id: sm-recall-softmax-contrast
     dimension: conceptual
     type: mc
@@ -552,7 +552,7 @@ exercises:
       - id: c
         text: They become more concentrated.
         correct: false
-        feedback: Increasing the differences between scores makes the probabilities more concentrated.
+        feedback: Adding a common value preserves every pairwise score difference and leaves the probability ratios unchanged.
     solution: Adding the same number to all scores leaves every softmax probability unchanged.
   - id: sm-recall-softmax-formula
     dimension: math

@@ -416,9 +416,9 @@ exercises:
     prompt: "In k-nearest neighbours, what role does $k$ play?"
     options:
       - id: a
-        text: "It is a hyperparameter chosen before evaluation that controls how many neighbours vote or average, balancing local detail against smoothness."
+        text: "It is a hyperparameter chosen using validation error before final testing that controls how many neighbours vote or average, balancing local detail against smoothness."
         correct: true
-        feedback: "Small $k$ gives a jagged, locally sensitive predictor; larger $k$ smooths predictions over wider neighbourhoods."
+        feedback: "Small $k$ can give a locally sensitive predictor. Larger $k$ averages or votes over wider neighbourhoods."
       - id: b
         text: "It is a learned weight adjusted by gradient descent on the training set."
         correct: false
@@ -828,11 +828,7 @@ exercises:
         criterion: "Explain that fitting scaling bounds on training examples keeps validation and test values from affecting the bounds."
         weight: 1
         required: true
-      - id: limits-extra
-        criterion: "Mention that k-NN's prediction cost grows with training set size or that many irrelevant features can hide meaningful distances."
-        weight: 0.5
-        required: false
-    exemplar: "Given a new input, k-NN finds the $k$ closest training inputs under a distance such as Euclidean distance. It predicts the most frequent class or the mean of the numerical targets. At $k=1$, each distinct training point is its own nearest neighbour, so training error can be zero while test predictions are poor. We choose $k$ by validation error. We fit the scaling bounds on the training set and apply those same bounds to the validation and test sets."
+    exemplar: "Given a new input, k-NN finds the $k$ closest training inputs under a distance such as Euclidean distance. It predicts the most frequent class or the mean of the numerical targets. At $k=1$, each distinct training point is its own nearest neighbour, so training error can be zero while test predictions are poor. We choose the $k$ with the lowest validation error. We fit the scaling bounds on training examples alone so validation and test features cannot influence the distances used during model selection. We apply those same bounds to new inputs."
 
   # --- Recall questions (3 per step = 12) ---
   - id: knnp-recall-classify-say
@@ -971,14 +967,14 @@ exercises:
     prompt: "In one or two sentences, how does changing $k$ affect a k-NN model, and how do we choose $k$?"
     rubric:
       - id: smoothness
-        criterion: "Explain that small $k$ gives a jagged, locally sensitive boundary while very large $k$ over-smooths and loses local patterns."
+        criterion: "Explain that small $k$ makes predictions sensitive to nearby examples and that very large $k$ can smooth away local patterns."
         weight: 1
         required: true
       - id: validation-choice
         criterion: "Explain that we try candidate values of $k$ and pick the one with the lowest validation error."
         weight: 1
         required: true
-    exemplar: "Small $k$ produces a jagged boundary sensitive to individual training points, while very large $k$ washes out local structure. We treat $k$ as a hyperparameter and pick the value with the lowest validation error."
+    exemplar: "Small $k$ makes predictions sensitive to individual nearby points, while very large $k$ can wash out local structure. We treat $k$ as a hyperparameter and pick the value with the lowest validation error."
 
   - id: knnp-recall-choose-k-contrast
     dimension: conceptual

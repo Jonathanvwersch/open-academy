@@ -1,0 +1,63 @@
+# Independent answers for gradient-descent
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening this exercise bank. The previously exposed lab-linreg-explain-divergence item is explicitly excluded from blind coverage.
+
+- `gd-downhill-update-basics` — d. Repeatedly subtract a positive multiple of the loss gradient.
+- `gd-step-size-basics` — b. It controls the scale of each step relative to the current gradient.
+- `gd-price-gradients-basics` — d. For one scalar parameter its gradient is the loss's partial with respect to it.
+- `gd-training-loop-basics` — d. Compute predictions, loss and gradient at current parameters, then update and repeat.
+- `gdp-downhill-self-explain` — a. The gradient points uphill, so subtracting it gives local descent; the provided finite step also lowers the height.
+- `gdp-positive-slope` — a. Positive slope and positive rate yield a negative parameter change.
+- `gdp-one-weight-step` — 1. 4−0.5×6.
+- `gdp-bowl-step-template` — 2. 2.5−0.1×5.
+- `gdp-height-after-step` — 1.36. (0.8,0.6) gives 0.64+0.72.
+- `gdp-zero` — a. All plain gradient-descent updates are zero at a stationary point.
+- `gdp-robot-step` — a. The change is (−0.2,+0.1).
+- `gdp-step-size-self-explain` — a. Multiplication by −0.5 alternates sign but halves magnitude.
+- `gdp-multiplier-template` — 2. 5(1−0.6)=2.
+- `gdp-slow` — a. A modest rate increase is worth testing against loss and overshoot.
+- `gdp-two-steps-template` — 1.25. Two factors −0.5 give 5×0.25.
+- `gdp-loss-curve` — a. Test a smaller step against the sustained growth.
+- `gdp-threshold` — 0.25. |1−8η|<1 iff 0<η<1/4.
+- `gdp-drone-rate` — a. A monitored trial near the working rate tests a faster stable update.
+- `gdp-gradient-self-explain` — a. Input 2 means de/dw=2 while de/db=1, so weight slope is twice bias slope.
+- `gdp-error-sign` — a. ∂L/∂w=2×4×3=24, so w decreases.
+- `gdp-slope-template` — −36. e=4−10=−6, hence 2×(−6)×3.
+- `gdp-full-step` — 1.1. Prediction 6, e=3, slope 18, update 2−0.9.
+- `gdp-average-two` — −2. Individual weight slopes −4 and 0 mean −2.
+- `gdp-feature-factor` — a. The common factor 2e leaves the input ratio 100/2=50.
+- `gdp-backwards-error` — a. With reversed sign the signed residual magnitude multiplies by 1.5 per step.
+- `gdp-loop-self-explain` — a. Recompute prediction after both weights and bias have changed.
+- `gdp-loop-order` — a. Predict, score, differentiate, update.
+- `gdp-code-update` — w - lr * dw
+- `gdp-next-pass` — 2.5. e=2.4×2+1.7−7=−0.5; dw=−2; w grows by 0.1.
+- `gdp-code-slope` — 2 * e * x
+- `gdp-why-fresh-errors` — a. The gradient is parameter-dependent and must correspond to current weights.
+- `gdp-stuck-dip` — a. Zero gradient gives zero displacement regardless of rate.
+- `gdp-robot-loop` — a. Last relative drop is 0.001/10.89≈0.00918%, below 0.1%.
+- `gd-check-step` — 3.25. 3.5−0.25×1.
+- `gd-faded-step` — 1.5. Residuals −1,−2, slopes −2,−8, mean −5.
+- `dx-ml-4` — 0.6. Slope −6 at 0 gives update +0.6.
+- `gd-lr-regimes` — 0.25. Offset from 1 multiplies by 1−8η.
+- `gd-curve-diagnosis` — a. Investigate step size first by reducing it and watching for renewed growth.
+- `gd-curve-slow` — a. Movements are about 0.02 vs 0.1.
+- `gd-explain-lr` — The learning rate multiplies the gradient to set the step scale. A tiny rate yields little movement and progress; a large rate can overshoot repeatedly and raise the loss or diverge.
+- `lab-linreg-lr-predict` — a. Contraction factors at 0.01,0.1,1 are 0.92,0.2,−7.
+Excluded from blind answers: `lab-linreg-explain-divergence`. The reviewer had already seen the worked audit example.
+- `lab-linreg-val-vs-train` — a. The MSE dropped from 0.27 to 0.24 but remains positive, implying some nonzero error.
+- `gd-explain-training` — Average 2ex across examples to obtain the weight slope, and average 2e to obtain the bias slope. At current w,b compute both then subtract the positive learning rate times each from its respective parameter.
+- `gdp-recall-downhill-say` — Move opposite the gradient; the step length equals the learning rate times the gradient norm.
+- `gdp-recall-downhill-contrast` — c. Subtracting a negative slope raises its parameter.
+- `gdp-recall-downhill-formula` — p-eta*g.
+- `gdp-recall-rate-say` — A small rate can make updates and progress tiny. An overly large rate can overshoot, oscillate with growing magnitude and diverge.
+- `gdp-recall-rate-contrast` — b. It crosses the minimum but gets closer in magnitude.
+- `gdp-recall-rate-formula` — w-2*eta*w.
+- `gdp-recall-gradients-say` — Weight slope is 2ex and bias slope is 2e for that observation.
+- `gdp-recall-gradients-contrast` — a. Their gradients differ by the feature multiplying each coefficient.
+- `gdp-recall-gradients-formula` — 2*e*x.
+- `gdp-recall-loop-say` — Compute predictions, loss, gradient and update parameters. Slopes depend on the current parameters so subsequent passes recalculate them.
+- `gdp-recall-loop-contrast` — c. A stationary local minimum is possible, and other stationary points are possible.
+- `gdp-recall-loop-contrast2` — a. Small slopes or a small learning rate make small updates.
+- `gd-review-square-loss-code` — b. Square the stored error directly.
+- `gd-review-stale-error-code` — a. Refresh e inside the loop before computing dw.
+- `gd-review-average-slopes-code` — c. Subtract lr times the arithmetic mean of the two slopes.

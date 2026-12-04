@@ -1,0 +1,50 @@
+# Independent answers for regularization
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `lab-image-classifier-decay` — Keep B based on lower validation loss .48 vs .54 if comparable predictive losses. L2 penalizes squared weight magnitudes; dropout randomly zeroes unit outputs in training so the predictor cannot rely on a particular subset. Both changed together so cannot isolate either change's contribution.
+- `rg-penalty-basics` — b. Add λ∑w².
+- `rgp-penalty-self-explain` — c. Data derivative at 2 is −2, penalty derivative +2.
+- `rgp-penalty-value-template` — 3.4. .2×(16+1).
+- `rgp-total-loss` — 5.5. 4+.3×(4+1).
+- `rgp-best-w-template` — 4. Differentiate (w−6)²+.5w²: 3w−12=0.
+- `rgp-which-lower` — b. A has 7 loss; B has 3.4.
+- `rgp-lambda-back` — 1. 2(w−3)+2λw=0 at 1.5 gives λ=1.
+- `rgp-robot-huge` — a. Objective at optimum cannot exceed value with zero weights, hence ∑w² at most a few/1000.
+- `rg-weight-decay-basics` — c. New weight=(1−2ηλ)w−ηg_data.
+- `rgp-decay-self-explain` — b. Zero data gradient leaves 0.9×3=2.7.
+- `rgp-factor-template` — 0.97. 1−2×.15×.1.
+- `rgp-one-step-template` — 3.55. Combined slope −4+3.5=−0.5, new 3.5+0.05.
+- `rgp-pure-decay` — 3.645. 5×0.9³.
+- `rgp-decay-vs-lr` — d. With zero unregularized data slope no learning rate moves w; weight decay still shrinks nonzero w.
+- `rgp-settle` — 3. Stationarity of (w−6)²+w² gives 4w−12=0.
+- `rgp-decay-setting` — c. Match d=2λ giving .005.
+- `rg-strength-basics` — c. Fit with each candidate, choose minimum validation error.
+- `rgp-strength-self-explain` — b. The best validation loss is zero for λ=.5.
+- `rgp-diagnose-large` — b. Excessive shrinkage can prevent adequate fitting on either set.
+- `rgp-val-loss-template` — 6.25. Fit w=3/(1+3)=.75, validate (2×.75−4)².
+- `rgp-bias` — c. Bias gives a uniform shift while penalizing feature weights controls dependence on changing inputs.
+- `rgp-early-stop` — d. The validation-selected earlier checkpoint can avoid fitting training-specific detail later.
+- `rgp-dropout` — b. Randomly masking units encourages performance across different active subsets.
+- `rgp-still-falling` — b. Check values above the best tried held fixed validation conditions; optimality beyond 10 is still unknown.
+- `rgp-robot-strength` — a. Compare positive strengths on validation; training 1% vs validation 30% suggests potential overfit.
+- `rg-l1-basics` — d. Add λ∑|w|.
+- `rgp-l1-self-explain` — c. Left and right slopes at zero bracket zero, so the convex objective is minimized there.
+- `rgp-l1-steps-template` — 2.8. Positive weight loses ηλ=.2 per step before reaching zero.
+- `rgp-which-penalty` — a. L1 promotes sparsity through its kink at zero.
+- `rgp-l1-best-template` — 4.5. For positive w, 2(w−5)+1=0.
+- `rgp-l1-zero` — 0. |2×0.4|<1 makes zero satisfy the subgradient condition.
+- `rgp-l1-sensor` — c. Zero fitted weights make the corresponding terms vanish in this linear predictor.
+- `rg-explain-decay` — L2 contributes derivative 2λw, yielding (1−2ηλ)w−ηg_data. Penalizing large coefficients can reduce a model's sensitivity to training-specific quirks. Fit candidates on training and choose λ by validation error.
+- `rg-recall-penalty-say` — It adds λ times sum of squared weights, discouraging large coefficients that can make predictions excessively sensitive to features and sample-specific variation.
+- `rg-recall-penalty-contrast` — a. The unique minimum is target/(1+λ), positive but below original value.
+- `rg-recall-penalty-formula` — L_data+lambda*w^2.
+- `rg-recall-decay-say` — Shrink the weight by factor 1−2ηλ then add the data-driven step −ηg. At balance the updates cancel and the weight is stationary.
+- `rg-recall-decay-contrast` — a. L2 shrinkage removes a common fraction, with magnitude proportional to |w|.
+- `rg-recall-decay-formula` — (1-2*eta*lambda)*w-eta*g.
+- `rg-recall-strength-say` — Fit candidates and pick the best validation error. Too much shrinkage can suppress useful features and cause underfitting.
+- `rg-recall-strength-contrast` — b. High error on both is consistent with excessive shrinkage.
+- `rg-recall-strength-formula` — x/p under inverted dropout, preserving expected output.
+- `rg-recall-l1-say` — The penalty adds λ times sum of absolute weights. It can select an exact zero coefficient, removing that input's contribution.
+- `rg-recall-l1-contrast` — c. The L1 kink permits zero optima for weak effects.
+- `rg-recall-l1-formula` — L_data+lambda*abs(w).

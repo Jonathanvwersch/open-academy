@@ -1,0 +1,51 @@
+# policy-gradients blind solutions
+
+Seed 1. Recorded from learner-visible packets before opening the keys.
+
+- `dx-rl-4` — a — It can reduce noise in the slope estimate while keeping its average right
+- `pg-score-basics` — a — The expected return from the start when acting with $\pi_\theta$.
+- `pgp-score-self-explain` — d — Each choice has chance 0.5 and moves succeed, so multiply the three chances.
+- `pgp-ascent-sign` — c — $\theta_{new}=\theta+\eta\nabla_\theta J$
+- `pgp-ascent-template` — 0.7
+- `pgp-episode-prob` — 0.0625
+- `pgp-expected-return-template` — 3.2
+- `pgp-why-no-formula` — c — Its episode chances depend on world transitions whose probabilities it does not know.
+- `pgp-grasp-score` — b — Policy B, because its average return is 6 compared with 4.
+- `pg-log-trick-basics` — a — $\nabla_\theta\pi_\theta=\pi_\theta\nabla_\theta\ln\pi_\theta$
+- `pgp-trick-self-explain` — d — Raising $\theta$ makes A less likely, so its log-probability slope is negative.
+- `pgp-one-pull-template` — 1.4
+- `pgp-arm-a-template` — −0.6
+- `pgp-true-slope` — 1
+- `pgp-wrong-sign-pull` — d — Single estimates can point the wrong way; their average gives the slope.
+- `pgp-why-trick` — c — It weights each term by its action's chance, so pulls estimate the average without knowing all payouts.
+- `pgp-reply-estimate` — b — $R$ times the gradient of the sampled reply log probability.
+- `pg-reinforce-basics` — a — $\eta G_0$ times the sum of log-probability gradients of actions taken.
+- `pgp-reinforce-self-explain` — d — Three right moves each contribute $1-p=0.5$ to the sum.
+- `pgp-world-drops-out` — c — Their log terms have zero slope with respect to $\theta$.
+- `pgp-sum-template` — 0.2
+- `pgp-update-template` — 0.651
+- `pgp-goal-pushed-down` — −0.92
+- `pgp-slippery` — c — Keep $G_0$ times the sum of chosen actions log-probability gradients, using observed returns.
+- `pgp-clumsy-action` — b — It increases too, since the same positive return weights every chosen action.
+- `pg-baseline-basics` — a — An action-independent number subtracted from the return before weighting the gradient.
+- `pgp-baseline-self-explain` — d — It is far above both payouts, giving large centred returns and estimates 18 apart instead of 12.
+- `pgp-baseline-simple-template` — 2.5
+- `pgp-baseline-arm-template` — −0.4
+- `pgp-why-same-average` — a — The log-probability gradient averages to zero over the policy choices.
+- `pgp-all-positive` — d — Every sampled action's log-probability gradient gets a positive weight, even in the worse episodes.
+- `pgp-reuse-episodes` — c — The old episodes follow the earlier policy's distribution rather than the one being differentiated.
+- `pgp-equal-baseline` — 7
+- `pgp-reply-baseline` — a — It decreases because the reward is below the baseline.
+- `pg-explain-reinforce` — Maximize expected discounted return from the start. One episode contributes G0 times the sum of sampled action log-probability gradients. Subtract a fixed baseline from G0, or an action-independent state baseline from the return weighting each score term, leaving the expectation unchanged.
+- `pg-recall-score-say` — Expected starting return under this policy. Gradient ascent adds a positive learning rate times an estimated gradient, aiming to increase that return.
+- `pg-recall-score-contrast` — a — The rewards and chances of the outcomes its actions can cause
+- `pg-recall-score-formula` — theta+eta*g
+- `pg-recall-log-trick-say` — For positive differentiable probabilities, the probability derivative equals probability times its log derivative. This converts the derivative sum into an expectation weighted by action sampling; multiply each sampled score gradient by its payout.
+- `pg-recall-log-trick-contrast` — a — A single sample leaves the true slope unknown
+- `pg-recall-log-trick-formula` — p*g
+- `pg-recall-reinforce-say` — Update by η times the episode's starting return times the sum of action log-probability gradients. Dynamics and starting-state probabilities independent of the policy parameters have zero log-derivative.
+- `pg-recall-reinforce-contrast` — a — The world's probabilities stay fixed when $\theta$ changes
+- `pg-recall-reinforce-formula` — G_0
+- `pg-recall-baseline-say` — An action-independent reference value subtracted from the observed return. At a given state the action-score gradients have mean zero, so subtracting that reference does not bias the expectation.
+- `pg-recall-baseline-contrast` — a — $b=12$
+- `pg-recall-baseline-formula` — theta+eta*(G-b)*d

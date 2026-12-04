@@ -58,7 +58,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: |-
-      An app routes six queries to model A and eight to model B. Model A gets ${{=a}}$ passes and B gets ${{=b}}$ passes. A pass pays $1$ and a failure pays $0$. What is B's estimated reward per choice?
+      An app routes six queries to model A and eight to model B. Model A gets ${{=a}}$ passes and B gets ${{=b}}$ passes. A pass pays $1$ and a failure pays $0$. What is B’s sample-average reward per choice?
     params:
       a: { min: 2, max: 5 }
       b: { min: 2, max: 7 }
@@ -67,9 +67,11 @@ exercises:
     tolerance: { "abs": 0 }
     common_wrong:
       - answer_expr: "b / 14"
+        tolerance: { abs: 0.00005 }
         category: math_error
         feedback: "The six queries handled by A belong to A's record. B's average uses its own eight choices."
       - answer_expr: "(a + b) / 14"
+        tolerance: { abs: 0.00005 }
         category: math_error
         feedback: "That pools both models. B's estimate is based on B's results."
     solution: |-
@@ -81,7 +83,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |-
-      An app records (model, reward) pairs after sending replies from two models. The record is $(A,2)$, $(B,4)$, $(B,0)$, $(A,4)$, $(B,5)$ and $(A,0)$. What is model B's estimated reward per choice?
+      An app records (model, reward) pairs after sending replies from two models. The record is $(A,2)$, $(B,4)$, $(B,0)$, $(A,4)$, $(B,5)$ and $(A,0)$. What is model B’s sample-average reward per choice?
     answer: 3
     tolerance: { abs: 0 }
     solution: |-
@@ -93,7 +95,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |-
-      A code assistant chooses which model to test. Model A has observed rewards $1$, $1$ and $0$. Model B has earned $1$ on its only try. The assistant chooses greedily on the next run. Which estimate can it update with the new result?
+      A code assistant chooses which model to test. Model A has observed rewards $1$, $1$ and $0$. Model B has earned $1$ on its only try. The assistant chooses greedily on the next run. Which sample-average estimate can it update with the new result?
     options:
       - id: "a"
         text: "It can revise B's estimate using B's new reward."
@@ -319,7 +321,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: |-
-      The list `counts` holds a nonnegative integer choice count for each model. Complete the condition so the Python function returns the first untried model's index.
+      The list `counts` holds a nonnegative integer choice count for each model. Compare `counts[arm]` with an integer literal so the function returns the first untried model’s index.
     code: |
       def first_untried(counts):
           for arm in range(len(counts)):
@@ -334,6 +336,7 @@ exercises:
         "counts[arm] <= 0",
         "0 >= counts[arm]",
         "counts[arm] < 1",
+        "counts[arm] < 1.0",
         "1 > counts[arm]",
         "counts[arm] == 0.0",
         "(counts[arm] == 0)",
@@ -375,7 +378,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |-
-      Complete this Python function's call to `natural_log`, a function supplied by the caller. `counts` holds the number of times each arm has already been chosen. Return the log value that a UCB scorer should use for the next choice.
+      Complete this Python function's call to `natural_log`, a function supplied by the caller. `counts` holds the number of times each arm has already been chosen. Use the built-in `sum` and the integer literal 1 to supply the round number for the next choice.
     code: |
       def log_for_choice(counts, natural_log):
           return natural_log(____)
@@ -421,7 +424,7 @@ exercises:
     difficulty: 3
     est_minutes: 1
     prompt: |-
-      A model evaluator wants to compare a UCB choice with a greedy choice for two models. The Python lists `means` and `bonuses` hold their estimated rewards and exploration bonuses. Complete the greedy choice with one call to `winner`, which returns the index of the highest score.
+      A model evaluator wants to compare a UCB choice with a greedy choice for two models. The Python lists `means` and `bonuses` hold their estimated rewards and exploration bonuses. Complete the greedy choice by passing one of these lists directly to `winner`, which returns the index of the highest score.
     code: |
       def winner(scores):
           if scores[1] > scores[0]:
@@ -438,6 +441,7 @@ exercises:
         "winner([means[0], means[1]])",
         "winner((means[0], means[1]))",
         "winner(means[:])",
+        "winner(means[0:2])",
         "winner(list(means))",
         "winner(tuple(means))",
         "winner(means.copy())",
@@ -476,7 +480,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |-
-      An app keeps sending traffic to model A. Model B has been tried before, and while it waits for another request its observed rewards stay unchanged. What happens to B's UCB bonus?
+      An app uses UCB with a fixed positive bonus constant and keeps sending traffic to model A. Model B has been tried before, and while it waits for another request its observed rewards stay unchanged. What happens to B's UCB bonus?
     options:
       - id: "a"
         text: "It grows as the upcoming round number rises."
@@ -554,7 +558,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |-
-      An app breaks UCB score ties by keeping the earliest model in its list. Use a single comparison of `score` and `best_score` to update the chosen arm only when its score improves.
+      An app breaks UCB score ties by keeping the earliest model in its list. Use a single comparison of the bare names `score` and `best_score` to update the chosen arm only when its score improves.
     code: |
       def winner(scores):
           best_arm = 0
@@ -566,7 +570,13 @@ exercises:
                   best_score = score
           return best_arm
     accept:
-      ["score > best_score", "best_score < score", "(score > best_score)", "(best_score < score)"]
+      [
+        "score > best_score",
+        "best_score < score",
+        "(score > best_score)",
+        "(best_score < score)",
+        "(best_score) < score",
+      ]
     solution: |-
       Use a strict greater-than comparison. A tie then leaves the earlier chosen index in place.
   - id: bandits-explain
@@ -762,7 +772,7 @@ exercises:
         text: "Both C's count and C's reward total stay at zero."
         correct: false
         category: incorrect_reasoning
-        feedback: "The zero reward affects the total, and the choice still counts."
+        feedback: "Adding zero leaves the reward total unchanged, and the choice increases the count by one."
       - id: "c"
         text: "C's count and reward total both increase by one."
         correct: false

@@ -539,7 +539,7 @@ exercises:
       - {
           answer_expr: "round((u+a*p+c*q)/(a+c), 2)",
           category: incorrect_reasoning,
-          feedback: "The total must include the earlier blocks' exponentials too.",
+          feedback: "Add the blocks' weighted value sums together and add their exponential sums together. Divide the combined value sum by the combined exponential sum.",
         }
     solution: "Add the new terms to both totals: $\\ell={{=l}}+{{=a}}+{{=c}}={{=l+a+c}}$ and $u={{=u}}+{{=a}}\\times{{=p}}+{{=c}}\\times{{=q}}={{=u+a*p+c*q}}$. The output is $u/\\ell\\approx{{=round((u+a*p+c*q)/(l+a+c)*100)/100}}$."
   - id: fa-online-mistake

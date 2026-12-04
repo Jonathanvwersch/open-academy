@@ -323,7 +323,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      Complete the missing term in this plain Python function that returns the natural log-density $\ln\pi_\theta(a\mid s)$ of a one-dimensional Gaussian policy given action `a`, mean `mu`, and log standard deviation `log_std`.
+      Complete the missing term in this plain Python function that returns the natural log-density $\ln\pi_\theta(a\mid s)$ of a one-dimensional Gaussian policy given action `a`, mean `mu`, and log standard deviation `log_std`. Enter the name of a variable already in scope.
     code: |
       import math
 
@@ -629,7 +629,7 @@ exercises:
       - id: a
         text: It raises $\theta_\sigma$, widening the policy, because both $z^2-1$ and $G-b$ are negative.
         correct: true
-        feedback: Here $z=(11-10)/2=0.5$, so $z^2-1=-0.75<0$. Multiplying by $G-b=-4<0$ gives a positive step $+3$, widening $\sigma$ to search farther from the poor nearby action.
+        feedback: Here $z=(11-10)/2=0.5$, so $z^2-1=-0.75<0$. Multiplying by $G-b=-4<0$ gives $+3$ before multiplying by the learning rate. A positive learning rate increases the log standard deviation and widens $\sigma$.
       - id: b
         text: It lowers $\theta_\sigma$, narrowing the policy, because $G-b$ is negative.
         correct: false
@@ -986,7 +986,7 @@ exercises:
         text: A baseline $b$ subtracted from each episode's return $G_0$.
         correct: false
         category: misunderstood_definition
-        feedback: A baseline reduces gradient noise in REINFORCE; it does not define an action distribution.
+        feedback: A well-chosen baseline can reduce gradient noise in REINFORCE. The policy specifies the action distribution.
       - id: d
         text: A discounted return $G_t$ summing future rewards along an episode.
         correct: false

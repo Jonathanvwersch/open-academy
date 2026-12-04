@@ -1,0 +1,56 @@
+# Independent answers for train-test-split
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `tts-why-hold-out-basics` — a. Unseen representative examples estimate performance on similar future houses.
+- `tts-three-splits-basics` — a. Fit on training, choose settings using validation, estimate final performance on held-out test.
+- `tts-hyperparameters-basics` — b. A hyperparameter is a setting chosen outside ordinary parameter fitting.
+- `tts-leakage-basics` — a. Using final test results to choose the model compromises its independence.
+- `tts-check-purpose` — a. Validation compares the 20 candidate settings.
+- `dx-ml-3` — a. Test inputs influenced the imputation statistic; estimate it from available training sizes.
+- `tts-episodes` — a. Hold out 12 whole patients with all their slices.
+- `tts-review-test-use` — a. Selecting versions using test error favors test-specific luck.
+- `tts-explain` — Use validation errors to choose among the three candidates. Selection favors candidates that happen to perform well on the validation set, so evaluate the chosen model on untouched, representative test sales to estimate new-house error.
+- `ttsp-honest-estimate` — a. The 200 untouched comparable houses provide the relevant independent MSE.
+- `ttsp-memoriser` — a. A perfect training fit alone supplies no held-out performance guarantee.
+- `ttsp-pick-model` — b. B has validation MSE 48 versus A's 110.
+- `ttsp-heldout-error` — 1100. Errors −20,−50,20 give (400+2500+400)/3.
+- `ttsp-why-hold-out` — a. Prediction uses prices kept out of fitting.
+- `ttsp-robot-heldout` — a. New speakers require speaker-level holdout of all recordings.
+- `ttsp-which-set-fit` — a. Training prices provide fitted parameter updates.
+- `ttsp-which-set-choose` — b. Validation is designated for choosing a fitted version.
+- `ttsp-why-separate-test` — c. The lowest of noisy test scores can underestimate future error after this selection.
+- `ttsp-split-counts` — 140. Ten percent of 1400.
+- `ttsp-swap-after-test` — a. Comparing additional models on test makes it a selection set.
+- `ttsp-pick-version` — b. 460 is the lowest validation error.
+- `ttsp-param-or-hyper-w` — a. The training algorithm estimates the coefficient on size.
+- `ttsp-param-or-hyper-inputs` — a. The input choice is a hyperparameter in this comparison.
+- `ttsp-why-not-train-choose` — a. Strong training fit can come from memorization, and special choices may not generalize.
+- `ttsp-why-best-of-many` — a. The selected setting can exploit the validation sample's random variation.
+- `ttsp-gap-calc` — 75. 425−350.
+- `ttsp-duplicate-leak` — a. Shared records can artificially reduce test error.
+- `ttsp-fill-average` — a. Fit the imputation statistic on training only and apply it everywhere.
+- `ttsp-same-house` — a. Group by house to estimate predictions for never-seen properties.
+- `ttsp-robot-frames` — a. Group by clip to prevent near-duplicate frames spanning the split.
+- `ttsp-why-training-average` — a. Test information is kept out of the training preprocessing rule.
+- `ttsp-dup-error` — 346.667. (20×0+130×400)/150.
+- `ttsp-fixed-error-gap` — 2. 20−18.
+- `ttsp-heldout-procedure` — a. Score on distinct held-out sales with fitted parameters fixed.
+- `ttsp-select-input-setting` — a. Choose 60 over 80 and deem the externally chosen feature subset a hyperparameter.
+- `ttsp-hold-out-self-explain` — a. Memorized labels win on seen houses; validation separates unseen performance.
+- `ttsp-splits-self-explain` — a. 460 helped determine the choice whereas 480 evaluated the fixed winner.
+- `ttsp-hyper-self-explain` — a. The two-feature model performed best on validation; training MSE 280 is not the selection criterion.
+- `ttsp-leakage-self-explain` — a. 100 comes from training only and 115 uses the test input 160.
+- `ttsp-recall-held-out-say` — Test error is loss on representative observations excluded from fitting and model choices. It estimates expected loss on new similar observations.
+- `ttsp-recall-held-out-contrast` — b. Score distinct held-out sales to assess behavior beyond training.
+- `ttsp-recall-held-out-contrast2` — c. Similar future sales are represented; other towns or data shifts need new evidence.
+- `ttsp-recall-splits-say` — Validation selects models and settings; test evaluates the chosen model on data kept out of that selection and fitting.
+- `ttsp-recall-splits-contrast` — b. After choices are complete.
+- `ttsp-recall-splits-contrast2` — a. Optimizing a noisy validation estimate can favor unusually low measured error.
+- `ttsp-recall-hyperparameters-say` — A hyperparameter is specified outside the weight-fitting procedure; compare candidate values by training models and using validation error to choose.
+- `ttsp-recall-hyperparameters-contrast` — c. A learned feature coefficient is a fitted parameter.
+- `ttsp-recall-hyperparameters-contrast2` — a. Train each feature choice and compare validation error.
+- `ttsp-recall-leakage-say` — Information unavailable at prediction time or from an evaluation set enters fitting or selection. This commonly makes held-out performance look better than it will be on genuinely new examples.
+- `ttsp-recall-leakage-contrast` — b. Use known sizes from the training portion only.
+- `ttsp-recall-leakage-contrast2` — c if evaluating previously unseen houses. The evaluation target is unspecified and can instead call for temporal splitting on repeat sales.
+- `tts-review-audio-final-score` — c. Maple was used to choose a revised setting, so it acted as validation.

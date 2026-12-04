@@ -427,7 +427,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A top-k filter has already sorted token indices by decreasing probability in `order`. Complete `keep` so it contains the indices still eligible when the filter keeps `k` tokens, where $1\le k\le$ the vocabulary size.
+    prompt: A top-k filter has already sorted token indices by decreasing probability in `order`. Complete `keep` so it contains the indices still eligible when the filter keeps `k` tokens, where $1\le k\le$ the vocabulary size. Use one slice of `order` with `k` as its stop.
     code: |
       keep = ____
     accept:

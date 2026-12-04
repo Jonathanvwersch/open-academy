@@ -221,7 +221,7 @@ exercises:
       - id: c
         text: One, because 100 ms is the peak of the curve.
         correct: false
-        feedback: The peak is a location of high density, not certainty.
+        feedback: The density at 100 ms does not tell us whether it is the peak. Even at the peak, a single exact value has probability zero.
     solution:
       A single exact value has zero width and thus zero area in a model for measurements that can take any value on a number line. A rounded
       reading represents an interval instead.
@@ -268,7 +268,7 @@ exercises:
       - id: b
         text: 95%
         correct: false
-        feedback: 95% requires the full range 480–520 g.
+        feedback: About 95% falls in the central range 480–520 g. The requested interval omits the part from 480 to 490 g.
       - id: c
         text: 68%
         correct: false
@@ -497,7 +497,7 @@ exercises:
       - id: a
         text: "The contributions are independent, with the same distribution and a limited range of sizes."
         correct: true
-        feedback: "These are the conditions of the simple version: many independent effects with the same distribution and bounded sizes."
+        feedback: "Independent effects with the same bounded, nonconstant distribution have finite, positive variance, as required by the classical theorem."
       - id: b
         text: "The contributions share a random offset, with the same distribution and a limited range of sizes."
         correct: false
@@ -559,7 +559,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: "Explain what the mean controls in a Gaussian response-time model, what the variance controls, and how to obtain an interval probability from the curve."
+    prompt: "Explain what the mean controls in a Gaussian response-time model, how the variance and standard deviation determine its width, and how to obtain an interval probability from the curve."
     rubric:
       - id: shape
         criterion: Explain that the mean sets the Gaussian's centre.
@@ -686,7 +686,7 @@ exercises:
     knowledge_point: gauss-density-formula
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, how do we standardise a reading, and what does the resulting $z$ measure?"
+    prompt: "In one or two sentences, how do we standardise a reading, what does the resulting $z$ measure, and does it retain the original units?"
     rubric:
       - id: point1
         criterion: "State that we subtract the mean and divide by standard deviation."
@@ -738,17 +738,17 @@ exercises:
     knowledge_point: gauss-small-effects
     difficulty: 1
     est_minutes: 1
-    prompt: "The classical central limit theorem applies to sums of many effects with the same distribution and finite variance. What do the possible pairs of two fair dice tell you about middle and extreme totals? What independence assumption does the theorem make about the contributions?"
+    prompt: "The classical central limit theorem applies to sums of many effects with the same distribution and finite variance. What do the possible pairs of two independent fair dice tell you about middle and extreme totals? What independence assumption does the theorem make about the contributions?"
     rubric:
       - id: point1
-        criterion: "Explain that middle totals of two fair dice are more common because they have more equally likely pairs than extreme totals."
+        criterion: "Explain that middle totals of two independent fair dice are more common because they have more equally likely pairs than extreme totals."
         weight: 1
         required: true
       - id: point2
         criterion: "Explain that the small effects contributing within a reading need to be independent."
         weight: 1
         required: true
-    exemplar: "Two fair dice have six equally likely pairs that total 7 and just one that totals 2. The theorem assumes that the contributions within a reading are independent."
+    exemplar: "Two independent fair dice have six equally likely pairs that total 7 and just one that totals 2. The theorem assumes that the contributions within a reading are independent."
   - id: gauss-recall-effects-contrast
     dimension: conceptual
     type: mc
@@ -770,8 +770,8 @@ exercises:
       - id: c
         text: "Frequent readings many standard deviations from the mean"
         correct: true
-        feedback: "A Gaussian with small standard deviation assigns extremely little chance to readings far from its centre."
-    solution: "A Gaussian with small standard deviation assigns extremely little chance to readings far from its centre."
+        feedback: "Under a Gaussian, only about 0.3% of readings are more than three standard deviations from the mean."
+    solution: "Under a Gaussian, only about 0.3% of readings are more than three standard deviations from the mean."
   - id: gauss-recall-effects-formula
     dimension: math
     type: expression

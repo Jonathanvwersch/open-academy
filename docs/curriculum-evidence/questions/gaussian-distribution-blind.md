@@ -1,0 +1,45 @@
+# Independent answers for gaussian-distribution
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `gauss-spread-basics` — a. SD gives spread in original units.
+- `gauss-spread-why` — a. The sum of signed deviations from the mean is zero.
+- `gauss-variance-template` — 6. Equally weighted squared deviations 9,0,9 average to 6.
+- `gauss-sd-template` — 6. Nonnegative square root of 36.
+- `gauss-shift` — a. Adding a constant shifts the mean but preserves the centered deviations.
+- `gauss-scale` — a. Multiplying by two doubles SD and quadruples variance: 4 ms and 16 ms².
+- `gauss-area-basics` — a. Integrate density over that interval.
+- `gauss-area-why` — a. The interval and its complement partition the readings.
+- `gauss-interval-template` — 74. 70+2×2.
+- `gauss-exact` — a. A single point has zero probability under a continuous density.
+- `gauss-tail` — a. Half of 1−0.95 is 0.025.
+- `gauss-range-transfer` — a. 68% between −1,+1 SD and (95−68)/2=13.5% between +1,+2.
+- `gauss-formula-basics` — a. Scaling distances by two requires halving density heights to preserve unit area.
+- `gauss-formula-why` — a. The centered displacement in ms divided by SD in ms gives dimensionless signed distance.
+- `gauss-z-template` — 0. (60−60)/1.
+- `gauss-density-template` — 0.40. 1/√(2π)≈0.39894 per ms.
+- `gauss-tall` — a. Area equals one, so peak density can exceed one on a narrow range.
+- `gauss-width-transfer` — a. Standard deviations are 1 and 2, and peak height is inversely proportional to SD.
+- `gauss-sums-basics` — a. Many iid bounded effects with positive variance meet the elementary CLT assumptions.
+- `gauss-sums-why` — a. Ordered outcomes giving 7 number six; only (1,1) gives 2.
+- `gauss-dice-template` — 4. (1,4),(2,3),(3,2),(4,1).
+- `gauss-independence` — a. Many independent, identically distributed contributions with bounded range support the simple CLT; approximation quality depends on their distribution.
+- `gauss-count-limit` — a. A continuous Gaussian gives positive probability to negative intervals and probability zero to each exact nonnegative integer.
+- `gauss-outliers` — a. Far more empirical tail events challenge its predicted tail mass.
+- `gauss-explain` — The mean sets the center; variance sets squared spread with larger variance broadening the curve. Integrate density between the endpoints for interval probability.
+- `gauss-recall-spread-say` — The mean sets location, the standard deviation sets the distance scale, and SD is the nonnegative square root of variance.
+- `gauss-recall-spread-contrast` — c. Translate mean while keeping SD fixed.
+- `gauss-recall-spread-formula` — sqrt(v).
+- `gauss-recall-area-say` — Integrate the density between the endpoints. Over the entire real line the area is one.
+- `gauss-recall-area-contrast` — b. The density integral is the interval probability.
+- `gauss-recall-area-formula` — w*h.
+- `gauss-recall-density-say` — Subtract the mean and divide by the positive standard deviation. z is the signed displacement measured in standard deviations.
+- `gauss-recall-density-contrast` — a. Twice the spread and half the peak height.
+- `gauss-recall-density-formula` — exp(-((x-mu)/sigma)^2/2)/(sigma*sqrt(2*pi)).
+- `gauss-recall-effects-say` — Middle sums can be obtained by more ordered pairs than extreme sums, so with independent fair dice they are more probable. The simple theorem assumes contributions are mutually independent.
+- `gauss-recall-effects-contrast` — c. Frequent distant readings challenge the predicted thin tails.
+- `gauss-recall-effects-formula` — a+b.
+- `gauss-review-mirrored-density` — 23. Both 23 and 37 are seven units from 30.
+- `gauss-review-one-tail` — 84. About 50% below the mean plus roughly 34% between mean and +1 SD.
+- `gauss-review-add-noise` — 5. √(3²+4²).
+- `gauss-review-density-ratio` — 4.48. z values −1 and +2 give density ratio exp(−1/2+2)=exp(1.5)≈4.48169.

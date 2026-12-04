@@ -1,0 +1,47 @@
+# Independent answers for descriptive-statistics
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `ds-spread-basics` — a. SD measures spread of observations about their own sample mean in original units.
+- `ds-squares-why` — b. Squaring treats positive and negative displacements as nonnegative contributions.
+- `ds-mean-template` — 8. (6+7+11)/3.
+- `ds-variance-template` — 1. Sum of squared deviations 2 divided by n−1=2.
+- `ds-shift-spread` — c. Translating all observations translates the mean but preserves all pairwise deviations.
+- `ds-latency-spread` — 2. Mean 10, sum squared deviations 8, sample variance 4.
+- `ds-se-basics` — b. It describes the sampling variation of the estimated mean.
+- `ds-se-why` — a. SD/√100=0.2, uncertainty about the mean.
+- `ds-mean-se-template` — 0.1. 1/√100.
+- `ds-rate-se-template` — 0.04. √(0.8×0.2/100).
+- `ds-fourfold` — c. SE scales as inverse square root so quadrupling n halves it.
+- `ds-camera-independence` — a. Repeating the same prompt leaves only one distinct sampled prompt.
+- `ds-interval-basics` — a. The interval estimates an unknown parameter by a range of plausible values.
+- `ds-interval-why` — b. Two SEs each 0.04 give margin 0.08.
+- `ds-interval-template` — 6.2. 6+2×0.1.
+- `ds-coverage` — c. Roughly 95% of repeated intervals include the fixed mean.
+- `ds-small-comparison` — a. Observed 0.9−0.7=0.2; two tiny samples do not establish the population ordering.
+- `ds-new-setting` — c. The boundary plug-in Wald interval is degenerate and unreliable here.
+- `ds-explain` — SE measures sampling variability of the estimated increase rather than the spread of individual binary outcomes. 0.10±2×0.035=[0.03,0.17] supports positive improvement under these test conditions.
+- `ds-rate-basics` — a. Binary 1/0 values sum to the number of successes, and division by n yields the fraction.
+- `ds-rate-why` — b. p(1−p)²+(1−p)p²=p(1−p).
+- `ds-difference-basics` — a. The interval estimates the difference and is entirely above zero.
+- `ds-difference-why` — b. Both independent samples have variability, and variances add for their difference.
+- `ds-difference-se-template` — 0.1. √(0.06²+0.08²).
+- `ds-difference-upper-template` — 0.4. 0.2+2×0.1.
+- `ds-overlap` — b. The directly estimated difference interval is positive throughout.
+- `ds-warehouse-comparison` — a. 0.04±0.06=[−0.02,0.10] includes no change.
+- `ds-recall-spread-say` — Sample variance sums squared deviations from the mean and divides by n−1. Taking its square root gives standard deviation in the units of the original observations.
+- `ds-recall-spread-contrast` — c. The standard deviation is measured in seconds and describes individual differences.
+- `ds-recall-spread-formula` — Q/(n-1), assuming at least two observations.
+- `ds-recall-mean-se-say` — It measures the sampling spread of the mean. With comparable independent draws it shrinks in inverse proportion to the square root of sample size.
+- `ds-recall-mean-se-contrast` — b. Roughly 95% of such intervals cover the fixed population mean over repetitions.
+- `ds-recall-mean-se-formula` — s/sqrt(n).
+- `ds-recall-rate-se-say` — Coding successes 1 and failures 0 makes the observed rate the average. Its SE measures variability of that estimated proportion across repeated independent samples.
+- `ds-recall-rate-se-contrast` — a. Independent representative trials with enough observations of each outcome make this approximation plausible.
+- `ds-recall-rate-se-formula` — sqrt(p*(1-p)/n).
+- `ds-recall-difference-say` — Subtract the original estimated rate from the updated estimate. A valid interval entirely positive supports improvement; entirely negative supports deterioration, so the sign matters.
+- `ds-recall-difference-contrast` — c. An interval spanning zero is compatible with both equality and some differences.
+- `ds-recall-difference-formula` — sqrt(a^2+b^2).
+- `ds-review-missing-mean-value` — 11. Total 32 minus 21.
+- `ds-review-fourfold-count` — 225. To cut SE by three, multiply n by nine: 25×9.
+- `ds-review-rate-se` — 1.25. 0.05/0.04.
+- `ds-review-rate-difference-endpoint` — b. Combined SE 5 percentage points; 16±10 gives [6,26], positive but compatible with gains smaller than 10.
