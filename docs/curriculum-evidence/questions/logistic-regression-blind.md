@@ -1,0 +1,48 @@
+# Independent answers for logistic-regression
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `lr-classification-basics` — a. Binary refers to two mutually exclusive target classes.
+- `lr-classification-reason` — a. Two lies outside the probability range.
+- `lr-classification-faded` — 4. 2×3−2.
+- `lr-classification-template` — 2. 1×3−1.
+- `lr-classification-confusion` — a. Both are raw scores; applying sigmoid would give 0.5 and about 0.047.
+- `lr-classification-transfer` — −7. −1=3×2+b.
+- `lr-sigmoid-basics` — a. Sigmoid maps a real score into (0,1).
+- `lr-sigmoid-reason` — a. The class decision compares 0.88 with 0.5.
+- `lr-sigmoid-faded` — 0.5. exp(0)=1.
+- `lr-sigmoid-template` — 4/5=0.8. e^(−ln4)=1/4.
+- `lr-sigmoid-confusion` — a. The threshold decision selects 1 while probability 1/4 remains on 0.
+- `lr-sigmoid-transfer` — 0. The sigmoid gives 1/(1+3)=1/4 below half.
+- `lr-bce-basics` — a. A tiny probability for the observed label gives large negative log probability.
+- `lr-bce-reason` — a. The assigned probability for the realized sale is 0.119.
+- `lr-bce-faded` — 0.6931. −ln(1/2).
+- `lr-bce-template` — 1.3863. −ln(1/4).
+- `lr-bce-confusion` — a. −ln(3/4)<−ln(1/2), even when their threshold decisions match.
+- `lr-bce-transfer` — 1.3863. Label 0 was assigned 1/4.
+- `lr-bce-squared-error` — a. −ln p grows without bound as p→0, while (1−p)² approaches 1.
+- `lr-gradient-basics` — a. p−y is dL/dz.
+- `lr-gradient-reason` — a. dz/dw=x=2, dz/db=1.
+- `lr-gradient-faded` — −2. Multiply −1/2 by four viewings.
+- `lr-gradient-template` — 0.5. (2/4−0)×1.
+- `lr-gradient-confusion` — a. (p−y)×0=0, bias derivative p−y≠0.
+- `lr-gradient-transfer` — 1.25. p=.5 so dw=1, db=−.5. w′=−.5,b′=.25 so z′=1.25.
+- `lr-explain-logistic-regression` — Compute z=wx+b then p=1/(1+exp(−z)). For a sale loss is −ln p, for a nonsale −ln(1−p); training minimizes average loss.
+- `lr-recall-score-say` — Labels 0 and 1 encode the two target categories. A score is the weighted sum of features plus a bias.
+- `lr-recall-score-contrast` — c. Raw score is unconstrained; labels 0 or 1 and probabilities bounded.
+- `lr-recall-score-formula` — w*x+b.
+- `lr-recall-sigmoid-say` — The sigmoid maps a real score to (0,1), interpreted as estimated probability of label 1 conditional on the features.
+- `lr-recall-sigmoid-contrast` — b. The score yielded probability at or above the chosen cutoff.
+- `lr-recall-sigmoid-formula` — exp(-z).
+- `lr-recall-bce-say` — Take the negative natural logarithm of the observed class's predicted probability. It grows particularly large for confidently wrong predictions.
+- `lr-recall-bce-contrast` — b. The chance assigned to observed zero is 1−p.
+- `lr-recall-bce-formula` — -y*ln(p)-(1-y)*ln(1-p).
+- `lr-recall-gradient-say` — The weight derivative is (p−y)x and bias derivative p−y.
+- `lr-recall-gradient-contrast` — c. With positive learning rate and binary y, p−y≠0, so only the bias changes.
+- `lr-recall-gradient-formula` — w-eta*(p-y)*x.
+- `logreg-review-loss-gap` — 1.39. −ln 0.2+ln 0.8=ln4≈1.3863.
+- `logreg-review-score-code` — a. Use z=w*x+b.
+- `logreg-review-threshold-code` — z >= 0, since sigmoid(0)=0.5 and sigmoid is increasing.
+- `logreg-review-sigmoid-code` — a. Their formula decreases as exp(z) grows; standard sigmoid increases.
+- `logreg-review-observed-label-code` — 0. Need −ln(1−0.8), not −ln0.8.
+- `logreg-review-bias-update-code` — b. Bias derivative is p−y, without the feature or weight factor.

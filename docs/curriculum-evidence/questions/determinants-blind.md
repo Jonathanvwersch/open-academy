@@ -1,0 +1,44 @@
+- `det-pivots-basics` — product-sign — Multiply the diagonal entries and reverse the sign for each swap.
+- `det-pivots-self-explain` — one-swap — The vertical sides keep their length and spacing, and orientation stays the same, so the determinant stays 6.
+- `det-pivots-triangular-template` — -18
+- `det-pivots-row-addition-error` — addition-preserves — Adding a multiple of another row keeps the determinant unchanged.
+- `det-pivots-two-swaps` — -24
+- `det-pivots-zero-column` — zero-diagonal — It is zero because the triangular diagonal product contains zero.
+- `det-pivots-three-by-three` — -4
+- `det-pivots-coordinate-map` — -6
+- `det-recall-pivots-say` — A pivot is a nonzero entry used to eliminate entries below it in its column. If each column has a pivot, multiply the final diagonal pivots and negate once for each row swap.
+- `det-recall-pivots-contrast` — row-addition — Add three times row 1 to row 2, keeping row 1.
+- `det-recall-pivots-formula` — (-1)^s*p*q*r
+- `det-area-basics` — signed-area — How it scales area, with a sign recording orientation.
+- `det-area-self-explain` — rectangle — The unit square becomes a rectangle of width 2 and height 4.
+- `det-area-scaled-region` — 18
+- `det-area-negative-template` — -8
+- `det-area-negative-meaning` — area-and-flip — Its area triples and its orientation reverses.
+- `det-area-one-meaning` — area-preserved — Areas and orientation are preserved, though the shape may change.
+- `det-area-half-turn` — preserved — It is preserved, because turning from the first edge to the second is still counterclockwise.
+- `det-area-camera-region` — -3
+- `det-calculate-basics` — diagonal-difference — Multiply $a$ by $d$, then subtract $b$ times $c$.
+- `det-calculate-self-explain` — outside-output — They lie inside the enclosing rectangle and outside the transformed square.
+- `det-calculate-fixed` — 7
+- `det-calculate-template` — 9
+- `det-calculate-wrong-addition` — addition — They added the second diagonal product when they needed to subtract it.
+- `det-calculate-rectangular` — undefined — It has no determinant because the matrix is not square.
+- `det-calculate-robot-region` — 10
+- `det-zero-basics` — collapse — It collapses areas to zero and cannot uniquely recover inputs.
+- `det-zero-self-explain` — ambiguity — One output cannot identify which of those different inputs it came from.
+- `det-zero-nonzero-entries` — 0
+- `det-zero-missing-entry-template` — 6
+- `det-zero-entry-mistake` — invertible — It has an inverse because its determinant is 6.
+- `det-zero-negative-inverse` — can-undo — An inverse exists because the determinant is nonzero.
+- `det-zero-robot-inputs` — merged-positions — Positions $(2,1)$ and $(0,2)$.
+- `det-explain-map` — The determinant is (-2)*3-1*0=-6. Areas multiply by six and orientation reverses. A zero determinant would collapse the plane into a line or point, giving different inputs the same output and preventing unique inversion.
+- `det-recall-area-say` — Magnitude is the factor multiplying ordinary area. Positive sign preserves orientation, negative reverses it, and zero collapses area.
+- `det-recall-area-contrast` — c — Its area stays the same and its orientation is reversed.
+- `det-recall-area-formula` — abs(d)*S
+- `det-recall-two-by-two-say` — For rows (a,b),(c,d), subtract b*c from a*d. This diagonal shortcut is for square two-by-two matrices.
+- `det-recall-two-by-two-contrast` — a — It keeps its magnitude and reverses its sign.
+- `det-recall-two-by-two-formula` — a*d-b*c
+- `det-recall-zero-collapse-say` — The map collapses area to zero by mapping the plane into a line or point. A nonzero null direction means distinct inputs have the same output, so no inverse can recover them uniquely.
+- `det-recall-zero-collapse-contrast` — b — It sends two different inputs to the very same output.
+- `det-recall-zero-collapse-contrast2` — b — Its determinant is not zero.
+- `det-stencil-mirror-map` — reverse-same-area — $\begin{bmatrix}1&2\\1&1\end{bmatrix}$

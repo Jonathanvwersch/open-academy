@@ -14,7 +14,7 @@ concepts:
     status: authored
   - id: dot-product
     title: Dot product and cosine similarity
-    description: Dot product as weighted sum and as projection; cosine similarity.
+    description: Dot products as weighted sums, their relation to projected length, and cosine similarity.
     difficulty: 1
     est_minutes: 20
     goal_weight: 3
@@ -51,7 +51,7 @@ concepts:
     confused_with: [rank-span]
     related: [eigen-svd]
     objectives:
-      - { text: "Interpret a determinant as signed area scaling", dimension: conceptual }
+      - { text: "Interpret a 2×2 determinant as signed area scaling", dimension: conceptual }
       - { text: "Calculate the determinant of a 2×2 matrix", dimension: math }
       - { text: "Decide whether a square coordinate map loses information", dimension: transfer }
     sources:
@@ -92,7 +92,7 @@ concepts:
     status: authored
   - id: rank-span
     title: Linear independence, span and rank
-    description: "Linear combinations and span, testing whether vectors are independent, rank as the number of independent columns, and when Ax = b has one, no or infinitely many solutions."
+    description: "Linear combinations and span, testing whether vectors are independent, rank as the largest number of linearly independent columns, and when Ax = b has one, no or infinitely many solutions."
     difficulty: 3
     est_minutes: 30
     goal_weight: 2
@@ -124,7 +124,7 @@ concepts:
     status: authored
   - id: orthogonality-projections
     title: Orthogonality and projections
-    description: "Projecting a vector onto a line, orthonormal vectors and orthogonal matrices (QᵀQ = I), and least squares as projecting onto a matrix's columns."
+    description: "Projecting a vector onto a line, orthonormal vectors and orthogonal matrices (QᵀQ = I), and least squares as projecting onto the span of a matrix's columns."
     difficulty: 3
     est_minutes: 35
     goal_weight: 2
@@ -226,7 +226,7 @@ concepts:
     status: authored
   - id: gaussian-distribution
     title: Gaussian distribution
-    description: Mean, variance, the normal density and why it is everywhere.
+    description: Mean and variance of a Gaussian distribution, its density, and when a sum can be approximately Gaussian.
     difficulty: 2
     est_minutes: 20
     goal_weight: 1
@@ -240,7 +240,7 @@ concepts:
     status: authored
   - id: maximum-likelihood
     title: Maximum likelihood
-    description: Choosing parameters that make observed data most probable; link to MSE and cross-entropy.
+    description: Fitting parameters by the probability or density they assign to the observations, and the connection to squared error and cross-entropy.
     difficulty: 3
     est_minutes: 30
     goal_weight: 2
@@ -259,7 +259,7 @@ concepts:
     status: authored
   - id: information-theory
     title: Entropy, cross-entropy and KL divergence
-    description: Surprise and entropy, cross-entropy as the classification loss, KL divergence as the gap between two distributions.
+    description: Surprise, entropy, cross-entropy for scoring predicted probabilities, and KL divergence as the excess cross-entropy over entropy.
     difficulty: 2
     est_minutes: 30
     goal_weight: 2
@@ -268,7 +268,10 @@ concepts:
     encompassings: [{ id: probability-basics, weight: 0.11 }, { id: derivatives, weight: 0.16 }]
     objectives:
       - { text: "Compute entropy and cross-entropy for a small distribution", dimension: math }
-      - { text: "Explain why cross-entropy is the loss for classification", dimension: conceptual }
+      - {
+          text: "Explain how cross-entropy scores the probabilities a classifier assigns to observed labels",
+          dimension: conceptual,
+        }
     projects: [gaussian-mle]
     status: authored
   - id: descriptive-statistics
@@ -283,14 +286,14 @@ concepts:
     objectives:
       - { text: "Compute the standard error of a mean or a success rate", dimension: math }
       - {
-          text: "Judge whether two small-sample success rates really differ",
+          text: "Estimate uncertainty in a difference between independent success rates and recognise when a small sample makes the estimate unreliable",
           dimension: conceptual,
         }
     projects: [gaussian-mle]
     status: authored
   - id: eigen-svd
     title: Eigenvalues, eigenvectors and SVD
-    description: "Directions a matrix only stretches, SVD as rotate–stretch–rotate, and low-rank approximation, the idea behind LoRA."
+    description: "Eigenvectors, the turns or reflections and axis scalings in a singular value decomposition, and approximations that keep only the largest singular values."
     difficulty: 3
     est_minutes: 35
     goal_weight: 2
@@ -307,7 +310,10 @@ concepts:
       ]
     objectives:
       - { text: "Find the eigenvalues of a 2×2 matrix", dimension: math }
-      - { text: "Explain SVD as rotate, stretch, rotate", dimension: conceptual }
+      - {
+          text: "Explain how SVD changes orthonormal coordinates, scales along the axes and maps to the output directions",
+          dimension: conceptual,
+        }
     status: authored
   - id: change-of-basis
     title: Basis and change of basis

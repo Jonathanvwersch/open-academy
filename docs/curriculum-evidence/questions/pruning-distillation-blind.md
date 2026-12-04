@@ -1,0 +1,48 @@
+- `prn-mag-basics` — a — Each weight whose absolute value is below $\tau$
+- `prnp-mag-self-explain` — a — Their absolute values are below $0.2$, and $|-0.4|=0.4$ is not
+- `prnp-mag-sparsity-template` — 93.3
+- `prnp-mag-threshold-read` — 3
+- `prnp-mag-output-change` — -0.1
+- `prnp-mag-retrain` — a — Train the remaining weights again while the pruned weights stay at zero
+- `prnp-mag-language-model` — b — $\tau=0.3$
+- `prn-struct-basics` — a — It stays the same, because every entry is still read and multiplied
+- `prnp-struct-self-explain` — a — Absolute values stop positive and negative weights cancelling, so a row of large weights cannot look small
+- `prnp-struct-dense-zeros` — 16
+- `prnp-struct-row-sizes` — 2
+- `prnp-struct-24-valid` — a — $(0.3,0,0,-0.2,0,0.5,0.1,0)$
+- `prnp-struct-24-bits-template` — 144000
+- `prnp-struct-latency` — 6
+- `prnp-struct-transfer` — a — Pruning to 2:4 sparsity, with 2 of every 4 consecutive weights zero
+- `prn-temp-basics` — a — The probabilities a large trained teacher model gives, used as targets for training a smaller student
+- `prnp-temp-self-explain` — a — It halves every gap between the logits, so the probabilities move closer to equal
+- `prnp-temp-two-class-template` — 0.88
+- `prnp-temp-raise` — a — They move closer to equal and keep the same order
+- `prnp-temp-mistake` — a — The logits should be divided by $T$, and multiplying sharpens the probabilities instead
+- `prnp-temp-code-read` — [0.88, 0.73]
+- `prnp-temp-next-token` — a — The three tokens get almost equal probability, so the targets barely show that 'sofa' fits better than 'moon'
+- `prn-student-basics` — a — The student using its ordinary class probabilities
+- `prnp-student-self-explain` — a — Multiplying by $T^2$ compensates for soft-target gradients shrinking at high temperature
+- `prnp-student-soft-loss` — 0.59
+- `prnp-student-gradient-template` — -0.050
+- `prnp-student-t-squared` — a — The soft gradients shrink roughly like $1/T^2$ in this regime, and the soft term lacks the compensating factor
+- `prnp-student-deploy` — 2
+- `prnp-student-choose` — a — Train the fewer-layer model to match the large model's soft targets on those reviews
+- `prnr-prune-vs-distill` — a — Pruning sets some of the trained model's weights to zero, and distillation trains a separate smaller model to match its probabilities
+- `prnr-retrain-zero` — a — They stay at zero while the other weights are trained
+- `prnr-prune-count` — 62.5
+- `prnr-soft-target` — 0.58
+- `prnr-transfer-no-sparse` — a — Removing whole neurons, so each layer becomes a smaller dense matrix
+- `prnr-transfer-low-t` — a — The soft targets barely show how likely the alternatives are, so raise $T$ above 1
+- `prnp-recall-magnitude-say` — Zero weights whose absolute magnitudes are below the chosen threshold; retain the others. Sparsity is the fraction of all weight positions whose values are zero after pruning.
+- `prnp-recall-magnitude-contrast` — a — Magnitude pruning
+- `prnp-recall-magnitude-formula` — abs(w)>=tau
+- `prnp-recall-structure-say` — Structured pruning removes whole units or enforces a pattern a kernel can skip. Whole units shrink dense matrices; patterned zeros help on hardware supporting that pattern. Unstructured pruning can scatter zeros without reducing dense work.
+- `prnp-recall-structure-contrast` — a — 2:4 sparsity
+- `prnp-recall-structure-storage` — a — Removing whole rows of zeros to leave a smaller dense matrix
+- `prnp-recall-temperature-say` — Distillation trains a smaller student to match a larger teacher. Its soft targets are probability distributions, often produced by dividing teacher logits by temperature before softmax, preserving relative information about alternatives.
+- `prnp-recall-temperature-contrast` — a — The one-hot true labels of the training examples
+- `prnp-recall-temperature-formula` — 1/(1+exp((b-a)/T))
+- `prnp-recall-student-say` — Combine hard-label cross entropy at ordinary temperature with soft cross entropy against teacher probabilities at training temperature. Multiply the soft term by T squared to compensate for its roughly inverse-square gradient scaling at high T.
+- `prnp-recall-student-contrast` — a — The cross-entropy $H(p,q)$ at the training temperature $T$
+- `prnp-recall-student-formula` — a*T^2*S+(1-a)*D
+- `prn-explain` — Prune low absolute weights, freeze those zeros and retrain the survivors. Fifty percent scattered zeros can leave dense storage, reads and matmul dimensions unchanged unless suitable sparse storage and kernels exploit them. Distil a smaller student using teacher probabilities softened by dividing logits by temperature and train it to match them; serve the student at ordinary temperature.

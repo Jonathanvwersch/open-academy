@@ -1,7 +1,7 @@
 concept: eigen-svd
 version: 2
 objective: |
-  **Goal:** find the eigenvalues and eigenvectors of a $2\times2$ matrix, explain the SVD as rotate, stretch, rotate, and use its biggest stretches to approximate a matrix with fewer numbers.
+  **Goal:** find the eigenvalues and eigenvectors of a $2\times2$ matrix, explain how the SVD changes directions by rotations or reflections and scales along the axes, and use its biggest stretches to approximate a matrix with fewer numbers.
 recap:
   - concept: matrices
     text: "To multiply a matrix by a vector, take the dot product of each row with the vector. Each dot product gives one entry of the output."

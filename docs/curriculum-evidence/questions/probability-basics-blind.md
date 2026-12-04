@@ -1,0 +1,44 @@
+# Independent answers for probability-basics
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `pb-independent-joint` — 0.48. Independence gives 0.8×0.6.
+- `pb-events-basics` — c. An event is a subset of possible outcomes described by a condition.
+- `pb-complement-why` — a. Complementary events partition all outcomes and their probabilities sum to one.
+- `pb-frequency-fixed` — 0.4. Estimate 4/10.
+- `pb-complement-counts` — 0.25. 3/12 were not above asking.
+- `pb-complement-template` — 1/7≈0.143. One of seven was not above asking.
+- `pb-robot-grasp-failures` — 30. Remaining 15% times 200.
+- `pb-distribution-basics` — b. List every possible value and its assigned probability.
+- `pb-distribution-why` — a. Zero appears on two of four equal sectors.
+- `pb-distribution-fixed` — 0.3. Six of 20 spins.
+- `pb-at-least-two-fixed` — 0.55. 0.4+0.15.
+- `pb-distribution-template` — 0.2. 1−0.4−0.4.
+- `pb-valid-distribution` — c. Only this vector sums to one with nonnegative masses.
+- `pb-expectation-basics` — c. Sum value times probability.
+- `pb-expectation-why` — a. Zero occurs on half the area so values are not equally weighted.
+- `pb-expectation-fixed` — 1.7. 1×0.5+2×0.3+3×0.2.
+- `pb-expected-total` — 40. Expected 0.8 per house times 50.
+- `pb-expectation-template` — 1.7. 0.3+7×0.2.
+- `pb-robot-expected-reward` — 7. 0.8×10+0.2×(−5).
+- `pb-conditional-basics` — c. Conditional chance of A among outcomes where B holds.
+- `pb-conditional-why` — a. Condition B restricts the reference group to ten.
+- `pb-conditional-fixed` — 2/3. Two favorable outcomes 1,3 out of odd outcomes 1,3,5.
+- `pb-reverse-conditional` — 7/9≈0.778. Nine above-asking sales form the denominator.
+- `pb-conditional-template` — 0.8. Four of the five sales in the at-least-two-offers row.
+- `pb-independence-check` — b. Both empirical probabilities are 1/2; also 12/24 outside the garage subset.
+- `probability-basics-explain` — For each possible count list its probability. Sum count times its probability. Restrict to sales with two or more offers and divide the above-asking count there by the size of this subset.
+- `pb-recall-events-say` — An event is a set of outcomes; its probability indicates the chance that the realized outcome belongs to it.
+- `pb-recall-events-contrast` — a. Divide the matching record count by the total record count.
+- `pb-recall-events-formula` — 1-p.
+- `pb-recall-distribution-say` — A random variable assigns a numerical value to each outcome. Its distribution gives the probabilities of possible values or ranges.
+- `pb-recall-distribution-contrast` — b. The distribution gives all the possible counts and their chances.
+- `pb-recall-distribution-formula` — 1-a-b.
+- `pb-recall-expectation-say` — It is the probability-weighted mean, interpreted as the long-run average in repeated independent draws of the same distribution; multiply each value by its mass and sum.
+- `pb-recall-expectation-contrast` — a. The average points per spin across many independent repetitions.
+- `pb-recall-expectation-formula` — a*p+b*(1-p).
+- `pb-recall-conditional-say` — It is the chance of A conditional on B occurring, equal to P(A∩B)/P(B).
+- `pb-recall-conditional-contrast` — c. Conditioning on B leaves the chance of A at its marginal value.
+- `pb-recall-conditional-formula` — a/b.
+- `probability-basics-review-condition` — a. The conditioning event includes every surveyed bus rider.
+- `probability-basics-review-missing-mass` — a. Remaining mass belongs to the union of counts 3,4,… .

@@ -1,0 +1,56 @@
+# Independent answers for backpropagation
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `bp-why-backprop-basics` — a. Reverse differentiation computes parameter sensitivities of the loss.
+- `bp-reuse-reason` — a. Both branches share the downstream adjoint of the prediction.
+- `bp-reuse-local` — 12=6×2.
+- `bp-reuse-template` — 12=2×3×2.
+- `bp-reuse-branch` — a. Reuse the downstream slope then multiply by each incoming edge's own derivative.
+- `bp-reuse-robot` — 10. z=5 and dz/dv=1.
+- `bp-by-hand-basics` — a. Chain rule multiplies arriving adjoint and local derivative.
+- `bp-hand-reason` — a. Positive preactivation gives unit derivative independently of magnitude.
+- `bp-hand-partial` — 0. ReLU derivative vanishes at −2.
+- `bp-hand-template` — 60. z=2, h=2, prediction 6, residual 5, derivative 2×5×3×1×2.
+- `bp-hand-split` — 4=6−2.
+- `bp-hand-robot` — 8. Prediction 4, residual 1, derivative 2×1×2×2.
+- `bp-arrays-basics` — a. Sum contributions after including loss normalization exactly once.
+- `bp-array-reason` — a. (XᵀG)_ij sums x_bi g_bj over examples.
+- `bp-array-bias` — 6. ∂prediction/∂b=1, so 2+4.
+- `bp-array-template` — 3. 1×1+2×1.
+- `bp-array-shape` — a. (3×4)(4×2)=3×2.
+- `bp-array-robot` — 4=2×(−1)+3×2.
+- `bp-checking-basics` — a. Compare analytic derivative to nearby loss finite difference.
+- `bp-check-reason` — a. Denominator is w_hi−w_lo=1.1−.9=.2.
+- `bp-check-gap` — 12=(10.24−7.84)/.2.
+- `bp-check-template` — 20. Quadratic's symmetric secant equals derivative 4(2w+1) at 2.
+- `bp-check-scaling` — a. Extra averaging divides expected 8 by four to give 2.
+- `bp-check-robot` — 12=(5.29−2.89)/.2.
+- `bp-check-1` — 64. h=4, prediction 12, loss slope 16 times h=4.
+- `bp-faded-1` — −24. −8×3×1×1.
+- `dx-dl-4` — 16. h=3, y=−3, slope at y=−8; multiply −1×1×2.
+- `bp-review-why-cache` — a. Many local backward derivatives require intermediate forward values.
+- `bp-explain` — Start from loss slope 1, traverse saved operations in reverse order and multiply each arriving adjoint by the operation's local partials. Sum contributions to any shared value or weight across paths and examples, including the mean-loss scaling once. Holding data and other parameters fixed, compare its slope to (L(w+eps)−L(w−eps))/(2eps) for small eps on a smooth region.
+- `lab-nn-gradient-check-eps` — a. Large h incurs truncation error and tiny h cancellation.
+- `lab-nn-zero-initialization` — Every hidden preactivation is zero initially and ReLU(0)=0. With the specified derivative value 0, every arriving adjoint is multiplied by zero and no data loss gradient reaches those hidden parameters through their ReLUs.
+- `bp-recall-reuse-say` — Backpropagation computes partial derivatives of a scalar loss with respect to parameters. Parameters feeding one prediction reuse the same loss derivative with respect to that prediction.
+- `bp-recall-reuse-contrast` — b. Shared ∂L/∂prediction.
+- `bp-recall-reuse-formula` — 2*(w*x+b-y).
+- `bp-recall-relu-say` — At positive saved score pass the arriving slope unchanged, and at nonpositive saved score pass zero under the given convention.
+- `bp-recall-relu-contrast` — b. Add independent route contributions.
+- `bp-recall-relu-formula` — 2*(w2*h-y)*h.
+- `bp-recall-batch-say` — Multiply that example's loss slope at the score by its input feature and sum over examples sharing the weight. Include the batch loss normalization once.
+- `bp-recall-batch-contrast` — a. G already differentiates the mean loss.
+- `bp-recall-batch-formula` — Column sums, equivalently sum over example rows for each neuron.
+- `bp-recall-check-say` — Hold all other parameters fixed, evaluate losses at w±ε, compute (Lplus−Lminus)/(2ε), compare with the backprop derivative at w.
+- `bp-recall-check-contrast` — c. Only local evidence for that specific weight and setting.
+- `bp-recall-check-formula` — (Lp-Lm)/(2*eps).
+- `bp-backward-add-slopes` — 5. Add −3 to 8.
+- `bp-relu-backward-mask` — c. Mask by saved input signs, returning zero,−2.
+- `bp-weight-slope-product` — b. XᵀG gives input-features × output-neurons with per-example outer products summed.
+- `bp-check-isolate-bias` — c. Hold w fixed to isolate b's partial.
+- `bp-steering-prediction-unchanged` — b. Backward pass computes derivatives with no weight update.
+- `bp-valve-relu-path` — 0. Sole path from the weight has zero ReLU derivative.
+- `bp-thermostat-shared-bias` — −2/3≈−.6667. MSE bias derivative 2/3×(−2+3−2).
+- `bp-pump-check-reuse` — b. Check the suspect weight at the current settings.
+- `bp-camera-check-corner` — a. Start is strictly positive; smaller nudge should sample the same smooth local branch on both sides.

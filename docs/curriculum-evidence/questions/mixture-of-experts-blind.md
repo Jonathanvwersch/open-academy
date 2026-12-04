@@ -1,0 +1,32 @@
+- `moe-route-basics` — a — It scores every expert and runs only the k selected experts.
+- `moe-route-why-half` — a — Their equal probabilities are divided by their combined probability.
+- `moe-route-weight` — 0.57
+- `moe-route-all` — a — Every expert now processes each token, removing expert skipping.
+- `moe-route-output` — 7
+- `moe-count-basics` — a — Total counts the router and all experts. Active counts the router and selected experts.
+- `moe-count-why-router` — a — The router scores all four experts before choosing the two to run.
+- `moe-count-total` — 70
+- `moe-count-active` — 69
+- `moe-count-fixed` — 86
+- `moe-count-memory` — a — No; fewer experts run per token, but all their parameters still exist.
+- `moe-balance-basics` — a — To discourage routing most work to only a few experts.
+- `moe-balance-why-raw` — a — P averages router probabilities before top-k keeps only some experts.
+- `moe-balance-penalty` — 1.6
+- `moe-balance-near-uniform` — a — All tokens choose expert 1 despite nearly uniform mean probabilities.
+- `moe-balance-tradeoff` — a — B spreads expert compute better, and the extra communication can offset that gain.
+- `moe-explain` — The router reads each token vector, scores all experts and activates only the top k, combining their outputs by routing weight. All experts must be stored for possible later selections. If assignments collapse on a few experts, those experts and devices become congested while others receive little work or training signal; a balancing loss encourages a more even allocation.
+- `moe-recall-route-say` — The router scores experts from the current token representation. Run the k selected experts and combine their outputs using the selected routing weights normalized to sum to one.
+- `moe-recall-route-contrast` — a — Divide each selected probability by the sum for the selected experts.
+- `moe-recall-route-formula` — p1/(p1+p2)
+- `moe-recall-count-say` — Total parameters include the router and every stored expert. Active parameters for one token include the full router and only the experts selected for that token.
+- `moe-recall-count-contrast` — c — Add same-sized experts and keep the selected count fixed.
+- `moe-recall-count-formula` — n*d+k*C
+- `moe-recall-balance-say` — Routing collapse sends most tokens to a few experts, leaving others underused. A load-balancing term discourages this concentration and encourages capacity use across the batch.
+- `moe-recall-balance-contrast` — b — Its fraction of assigned tokens and average router probability.
+- `moe-recall-balance-formula` — 2*(f1*P1+(1-f1)*(1-P1))
+- `moe-route-excluded-weight` — 0
+- `moe-route-rescaled-output` — 5.5
+- `moe-count-infer-top-k` — 3
+- `moe-balance-mixed-batch` — 1.125
+- `mixture-of-experts-review-inactive` — a — All eight experts
+- `mixture-of-experts-review-capacity` — a — Encourage a more balanced distribution of assignments

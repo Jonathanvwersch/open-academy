@@ -51,7 +51,7 @@ concepts:
   - {
       id: quantization-methods,
       title: "Quantisation methods (PTQ vs QAT, group scales, outliers)",
-      description: "Comparing post-training and training-aware quantisation methods for model weights.",
+      description: "Comparing post-training quantisation with quantisation-aware training for model weights.",
       difficulty: 3,
       est_minutes: 30,
       goal_weight: 2,
@@ -139,7 +139,7 @@ concepts:
             dimension: implementation,
           },
           {
-            text: "Explain why structured and 2:4 pruning run faster while scattered zeros do not",
+            text: "Explain when removing whole channels or using a kernel that exploits 2:4 sparsity can speed up inference, and why setting scattered weights to zero can leave runtime unchanged",
             dimension: conceptual,
           },
           {
@@ -172,7 +172,7 @@ concepts:
       objectives:
         [
           {
-            text: "Explain why prefill sets time to first token and decode sets tokens per second",
+            text: "Explain how prefill contributes to time to first token and how the time between later tokens affects generation speed",
             dimension: conceptual,
           },
           { text: "Implement temperature, top-k and top-p sampling", dimension: implementation },
@@ -347,7 +347,7 @@ concepts:
             dimension: math,
           },
           {
-            text: "Explain why verification keeps the target model's output distribution",
+            text: "Explain how the acceptance and replacement rules preserve the target distribution in exact speculative sampling",
             dimension: conceptual,
           },
         ],
@@ -406,11 +406,11 @@ concepts:
             dimension: conceptual,
           },
           {
-            text: "Fuse a chain of elementwise operations in a small graph and measure the memory traffic and time saved",
+            text: "Fuse a chain of elementwise operations in a small graph, count the memory transfers and estimate the time saved",
             dimension: implementation,
           },
           {
-            text: "Explain how an e-graph keeps many equivalent versions of a graph so a search can pick the fastest",
+            text: "Explain how an e-graph represents equivalent expressions and how a compiler uses a cost model to choose among them",
             dimension: conceptual,
           },
         ],

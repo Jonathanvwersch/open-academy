@@ -1,0 +1,47 @@
+# Independent answers for vectors
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `vec-points-moves-basics` — a. Each coordinate has an assigned position and role.
+- `vecp-add-self-explain` — a. Add the two horizontal displacements to obtain the total horizontal displacement.
+- `vecp-add-template` — 0. −5+5=0.
+- `vecp-feature` — a. Three ordered features of a single observation.
+- `vecp-entry` — 3. Bedroom count occupies slot 2.
+- `vecp-add` — a. (1+3,2−1)=(4,1).
+- `vecp-new-moves` — a. (2−1,−3+5)=(1,2).
+- `vecp-order` — a. Reversing distinct coordinates changes position relative to fixed axes.
+- `vecp-missing-move` — 3. 2−(−1)=3.
+- `vec-change-move-basics` — a. The same scalar multiplies every coordinate.
+- `vecp-scale-self-explain` — a. Adding the displacement to the start b must reach a.
+- `vecp-scale-template` — 0. 0×1=0.
+- `vecp-half` — a. Half the displacement is (3,1).
+- `vecp-zero` — a. Scaling all components by zero gives the zero vector.
+- `vecp-why-scale-all` — a. Twice (1,2) is (2,4).
+- `vecp-negative` — a. Negate both coordinates.
+- `vecp-subtract` — 7. 3×2−(−1)=7.
+- `vecp-find-scalar` — −3. Both coordinates have ratio −3 to the originals.
+- `vec-length-distance-basics` — a. The norm is √(Σxᵢ²).
+- `vecp-distance-self-explain` — a. The displacement from p to q is q−p.
+- `vecp-norm-meaning` — a. It measures the arrow's Euclidean length.
+- `vecp-norm` — a. √(9+16)=5 pixels.
+- `vecp-norm-template` — 20. √(144+256)=20.
+- `vecp-why-root` — a. The sum of squares measures squared pixels. Its square root is the length in pixels.
+- `vecp-distance` — 5. Displacement (3,4) has length 5.
+- `vecp-units` — a. The distance feature's numerical squared gap grows from 16 to 16 million.
+- `vecp-zero-length` — 3. Difference (2,−1,−2) has squared norm 9.
+- `vec-check-combo` — (0,7). (3,6)−(3,−1).
+- `dx-math-1` — 13. 9+16+144=169.
+- `vec-norm-1` — 3. 1+4+4=9.
+- `vec-distance` — 5. (3,−4) has length 5.
+- `vec-scale-dominance` — a. The squared contributions are 2500 and 4.
+- `vec-review-l1-l2` — a. Sum all squared differences then take the square root.
+- `vec-explain` — One house has area 120 m², three bedrooms and age 15 years. Squared differences from a second house add in the distance, so a feature with larger numerical differences can dominate the comparison merely because of its units or scale.
+- `vec-recall-points-moves-say` — Each component is a coordinate or feature with a fixed role. Add corresponding coordinates to combine displacements.
+- `vec-recall-points-moves-contrast` — b. Sum the two vertical displacements.
+- `vec-recall-points-moves-formula` — (a_1+b_1,a_2+b_2).
+- `vec-recall-change-move-say` — Multiply every component by the scalar. A negative scalar reverses the vector's direction.
+- `vec-recall-change-move-contrast` — c. b+(a−b)=a.
+- `vec-recall-change-move-formula` — (c*x_1,c*x_2).
+- `vec-recall-length-distance-say` — Square all components, sum and take the square root. Apply this to the difference between the points to find their distance.
+- `vec-recall-length-distance-contrast` — b. Norm of q−p.
+- `vec-recall-length-distance-formula` — sqrt(x_1^2+x_2^2).

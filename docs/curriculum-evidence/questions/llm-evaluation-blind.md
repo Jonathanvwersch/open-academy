@@ -1,0 +1,32 @@
+- `lab-post-training-held-out-claim` — a — The fine-tuned version repeated uppercase text correctly more often on these same 8 test prompts.
+- `lev-benchmark-basics` — a — The tasks are fixed and have stated rules for scoring answers.
+- `lev-benchmark-why` — b — The fresh score separates six new questions from four already seen in training.
+- `lev-contamination-route` — c — Training exposure may raise the score without showing ability on new questions.
+- `lev-accuracy-template` — 20
+- `lev-clean-claim` — a — The known copies are gone, but undiscovered or close copies may remain.
+- `lev-clean-design` — b — Prepare representative fresh questions, keep them out of development, and report their score after choosing the model.
+- `lev-domain-limit` — c — Evaluate representative SQL tasks with checks on the query results.
+- `lev-pairwise-basics` — b — Two answers to the same prompt under a stated judging rule.
+- `lev-pairwise-why` — a — The denominator counts all final decisions, including the tie and the loss.
+- `lev-win-template` — 50
+- `lev-drop-ties` — c — The rules differ, even though half credit also gives (1 + 1)/4 = 1/2 here.
+- `lev-both-wrong` — b — The judge preferred A on that pair; the win alone did not establish correctness.
+- `lev-opponent` — a — No; the opponent and the task mix both changed, so a new comparison is needed.
+- `lev-report-counts` — c — Equal credit can come from pairs judged to be ties or from a mixture of wins and losses.
+- `lev-judge-basics` — b — Letting an answer's displayed position influence its quality rating.
+- `lev-judge-why` — a — Left refers to different models after the swap, so the model-level preferences disagree.
+- `lev-swap-map` — c — One win for A, because both displayed choices select A's answer.
+- `lev-unresolved` — b — As unresolved, with both judgments retained until human review gives a final decision.
+- `lev-length-bias` — a — The judge may reward length rather than the stated requirement for a brief answer.
+- `lev-order-design` — c — Hide names, fix the rubric, randomise then swap each pair, map votes to models, and resolve disagreements.
+- `lev-agreement-limit` — b — These decisions survived this order check, but other errors still need human sample checks.
+- `lev-explain-evaluation` — A public benchmark may overlap training or have guided model selection. Reserve representative fresh reading prompts, independent of training and development, for final comparison with fixed scoring and blinded order-controlled judgments. Across final decisions, count one for a win, half for a tie and zero for a loss, then divide by all prompts.
+- `lev-recall-clean-say` — Contamination occurs when evaluation questions, their answers or close copies influence training. A high score may then reflect recall of familiar material instead of generalization to fresh examples.
+- `lev-recall-clean-contrast` — a — Choose changes on one group and report on a reserved group.
+- `lev-recall-clean-formula` — C/Q
+- `lev-recall-pairwise-say` — Compare two answers to the same prompt under a stated rubric. In the tie-adjusted rate a tie earns each model half a win.
+- `lev-recall-pairwise-contrast` — c — How often a model beats an opponent, with half credit for ties.
+- `lev-recall-pairwise-formula` — (WA+D/2)/P
+- `lev-recall-judge-say` — Position bias makes a judge favor one displayed slot independently of answer quality. Present each pair in both orders and map the verdicts back to the models to detect disagreements.
+- `lev-recall-judge-contrast` — b — Have a human review a sample of agreed pairs.
+- `lev-recall-judge-contrast2` — a — Show the answers without the models’ names.

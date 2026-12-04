@@ -1,0 +1,43 @@
+- `kvc-reuse-basics` — b — Earlier tokens' keys and values at every layer.
+- `kvc-reuse-self` — c — The first call processes the prompt; the second processes its prediction.
+- `kvc-processed-template` — 7
+- `kvc-query-mistake` — a — The new query lacks the earlier keys and values it needs to read.
+- `kvc-loop-complete` — [token], cache
+- `kvc-edit-history` — b — Recompute the entries because their earlier context has changed.
+- `kvc-heads-basics` — c — Each group keeps separate queries and shares a key-value head.
+- `kvc-heads-self` — a — It stores two key-value heads while keeping four query heads.
+- `kvc-sharing-template` — 24
+- `kvc-mqa-count` — 12
+- `kvc-sharing-mistake` — b — Outputs can change because seven query heads now read a different set of keys and values.
+- `kvc-heads-new-model` — c — GQA with four key-value heads.
+- `kvc-memory-basics` — a — A stored key vector and a stored value vector.
+- `kvc-memory-self` — b — The four conversations contain 4,000 processed tokens in total.
+- `kvc-bytes-template` — 256
+- `kvc-batch-template` — 10240
+- `kvc-unequal-lengths` — 14000
+- `kvc-memory-mistake` — a — It counts each stored head four times, making the estimate four times too large.
+- `kvc-budget-new-model` — 100
+- `kvc-prefix-basics` — c — The same token IDs from the beginning of both prompts.
+- `kvc-prefix-self` — a — Its initial 600 tokens have retained entries with matching context.
+- `kvc-prefix-template` — 300
+- `kvc-middle-mistake` — b — The later tokens can have different representations because their earlier context differs.
+- `kvc-full-hit` — c — Recompute the last prompt token using the preceding cached entries.
+- `kvc-prefix-new-setting` — a — The policy's prefill work; new case tokens and reply decoding still run.
+- `kvc-explain-cache` — Each layer appends the keys and values of input tokens already processed. The new query attends to those cached vectors without recalculating old ones. Store 2*batch*length*layers*KVheads*headwidth*bytes per number. Another request can share a retained matching initial token sequence under identical weights, positions and context.
+- `kvc-recall-reuse-say` — Causal masking prevents newly appended tokens from changing older representations. Reuse their stored keys and values instead of computing them again; the new token still computes attention against the history.
+- `kvc-recall-reuse-contrast` — c — The next position in the full sequence
+- `kvc-recall-reuse-contrast2` — a — Score the stored keys with its own query.
+- `kvc-recall-heads-say` — Query heads in the same group share one stored key and value head, reducing the number of cached vectors. Each query head forms its own query and attention weights and computes its own weighted value sum.
+- `kvc-recall-heads-contrast` — b — Multi-query attention
+- `kvc-recall-heads-formula` — nh/nkv
+- `kvc-recall-memory-say` — For every processed token store both keys and values for each KV head at every layer, at the chosen head width and bytes per value. With fixed batch and architecture doubling length doubles the cache.
+- `kvc-recall-memory-contrast` — c — The total KV-cache size
+- `kvc-recall-memory-formula` — 2*B*T*L*nkv*dh*b
+- `kvc-recall-prefix-say` — Reuse the retained keys and values of an identical prompt prefix to skip its prefill work. Process the uncached suffix and generate the reply, recovering first-token scores separately if only KV entries were saved.
+- `kvc-recall-prefix-contrast` — b — Reuse the earlier entries and process the last prompt token again.
+- `kvc-recall-prefix-formula` — T-R
+- `kvc-gqa-head-overcount` — 20
+- `kvc-bytes-added-this-pass` — 192
+- `kvc-trace-new-entry` — c — The input token A.
+- `kvc-prefix-scan-stop` — a — Stop scanning and keep the entries already matched.
+- `kvc-model-change-hit` — b — Reuse only the entry at position one from model B.

@@ -339,7 +339,7 @@ exercises:
         text: "The output rises by $3$ in total between $x = 0$ and $x = 4$"
         correct: false
         category: misunderstood_definition
-        feedback: "That describes an average over a long stretch. The derivative is the rate at the single point $x = 4$."
+        feedback: "That describes the total change $f(4)-f(0)$. The derivative is the rate at the single point $x = 4$."
       - id: d
         text: "The output at $x = 4$ is three times the input"
         correct: false
@@ -625,7 +625,7 @@ exercises:
       - {
           answer: "4*exp(x) + 5*log(x) - 2*x",
           category: recall_failure,
-          feedback: "The derivative of $\\ln x$ is $\\frac1x$, not $\\ln x$. Only $e^x$ is its own derivative.",
+          feedback: "The derivative of $\\ln x$ is $\\frac1x$, not $\\ln x$.",
         }
     hints: ["$e^x \\to e^x$ and $\\ln x \\to \\frac1x$; keep the constants in front."]
     solution: "$4e^x \\to 4e^x$, $5\\ln x \\to \\frac5x$ and $-x^2 \\to -2x$, so $f'(x) = 4e^x + \\frac5x - 2x$."

@@ -1,0 +1,41 @@
+# Answer-field review for computational-graphs
+
+The field paths below are relative to each exercise ID in `content/exercises/computational-graphs.yaml`. For an option ID, the review covers its text, correct flag, and feedback. Numeric wrong answers include their associated feedback. Read with the [prior independent responses](computational-graphs-blind.md).
+
+- `cg-drawing-graphs-basics` · `options[a,b,c,d], solution` — Graph encodes operand dependencies among operations. Response plot, one arrow and literal source order do not specify the same representation.
+- `cgp-why-order` · `options[a,b,c,d], solution` — p must be ready for e=p−t regardless of operation types. t remains a required independent input.
+- `cgp-arrow-meaning` · `options[a,b,c,d], solution` — Arrow q→multiply means q is available as an operand, without asserting equality or reversing dependency.
+- `cgp-node-count` · `options[a,b,c,d], solution` — Primitive add then square gives exactly two operations and needs no input-copy nodes.
+- `cgp-forward-template` · `params, answer_expr, tolerance, solution` — For any allowed x,y,z, first form x+y then multiply by z. Seeded (3+1)4=16.
+- `cgp-shared-input` · `options[a,b,c,d], solution` — Fan-out of one shared s into both sums preserves both dependencies. Unrelated inputs, a cycle or a direct final-only edge would change them.
+- `cgp-robot-forward` · `params, answer_expr, tolerance, solution` — Across parameter ranges p=wx, e=wx−t, loss=e². Seed (6−2)²=16.
+- `cg-local-derivatives-basics` · `options[a,b,c,d], solution` — Local partial derivative is the one operation's response for one input holding other inputs fixed; graph-wide gradient, operation value and reuse count differ.
+- `cgp-why-store-values` · `options[a,b,c,d], solution` — Square rule 2e needs forward e; at e=1 it happens to equal 2, but it varies with e.
+- `cgp-add-local` · `options[a,b,c,d], solution` — At fixed x, Δq=Δy, so slope 1. Zero, x and q are not the derivative as functions of x,y.
+- `cgp-multiply-template` · `params, answer_expr, tolerance, common_wrong, solution` — dp/dw=x=p/w; nonzero, disjoint w and x ranges keep forward output and w separate from the key on the grid.
+- `cgp-local-not-total` · `options[a,b,c,d], solution` — ∂q/∂x refers to local sum; ∂f/∂x=z, ∂f/∂z=q, and q is independent of z.
+- `cgp-square-template` · `params, answer_expr, tolerance, solution` — u² has derivative 2u on all four negative inputs. Later +5 does not enter the local calculation.
+- `cgp-robot-subtract` · `options[a,b,c,d], solution` — ∂(p−t)/∂t=−1 with p fixed, independent of both input and output values.
+- `cg-chaining-paths-basics` · `options[a,b,c,d], solution` — Scalar directed-path chain rule multiplies local factors within each route then sums all routes. Using forward values or one route omits contributions.
+- `cgp-why-multiply-path` · `options[a,b,c,d], solution` — 2,1,3 are three consecutive local derivatives, giving 6; they are neither separate paths nor the forward loss.
+- `cgp-path-product` · `options[a,b,c,d], solution` — 2×4×3=24; dropping end factors or summing gives different operations.
+- `cgp-chain-template` · `params, answer_expr, tolerance, solution` — 2(wx−t)x for every allowed tuple, since derivative of wx in w is x. Seeded residual four gives 16.
+- `cgp-one-path-only` · `options[a,b,c,d], solution` — The two positive route contributions are 6 and 3. Sum 9; replacing, subtracting or multiplying the second is incorrect.
+- `cgp-shared-template` · `params, answer_expr, tolerance, solution` — ∂h/∂s=(r+s)+(s+t) for every tuple. Each addition on that path has unit local slope.
+- `cgp-robot-error` · `params, answer_expr, tolerance, solution` — ∂C/∂u=2(ku−t)k, not the weight derivative that would use u. Seeded value 24.
+- `cg-check-1` · `answer, tolerance, common_wrong, solution` — df/dz=q=3; using z itself gives −4 and corresponds to the wrong operand.
+- `cg-mul-add` · `answer, tolerance, common_wrong, hints, solution` — b feeds both product nodes; coefficients 2 and 4 sum to 6. Wrong 2 includes only first route.
+- `cg-relu-node` · `answer, tolerance, common_wrong, solution` — At exact prediction residual zero the square contributes 0, so even though ∂p/∂w=3, total loss derivative is zero.
+- `cg-explain` · `rubric[graph,local,paths], exemplar, solution` — Exemplar and solution cover directed graph dependencies, holding other arguments fixed locally, and multiplying/summing path contributions.
+- `cg-recall-graph-say` · `rubric[nodes,order], exemplar` — Both nodes for primitive operations/inputs and dependency-respecting execution order are explicit in exemplar.
+- `cg-recall-graph-contrast` · `options[a,b,c], solution` — Moving nodes visually or swapping independent evaluation order preserves dependencies. Feeding a into subtraction changes b from x−1 to x.
+- `cg-recall-graph-formula` · `answer, variables, solution` — Independent composition square(wx−t) matches expression throughout the domain.
+- `cg-recall-local-say` · `rubric[meaning,saved], exemplar` — Exemplar states local partial and saved-forward-value dependence, e.g. derivative 2e.
+- `cg-recall-local-contrast` · `options[a,b,c], solution` — Rate ∂p/∂w is local in the specified operand. ∂L/∂w is downstream; ∂p/∂x varies the other operand.
+- `cg-recall-local-formula` · `answer, variables, solution` — Derivative of e² equals 2e including when e=0.
+- `cg-recall-paths-say` · `rubric[within,across], exemplar` — Both path multiplication and addition of effects from the shared input are present in exemplar.
+- `cg-recall-paths-contrast` · `options[a,b,c], solution` — y feeds a alone and z feeds b alone. x feeds both children.
+- `cg-recall-paths-formula` · `answer, variables, solution` — Two paths give x+y and y+z, total x+2y+z on the full domain.
+- `cg-local-target-slope` · `answer, tolerance, solution` — Local target slope −1 remains independent of error −3 and square loss 9.
+- `cg-intermediate-slope` · `answer, tolerance, solution` — Intermediate p=6 leads to e=−2, so 2e×1=−4.
+- `cg-two-squared-paths` · `answer, tolerance, solution` — Derivative 2(x−2)+8x=6 at x=1. Contributions −2 and 8 both count.

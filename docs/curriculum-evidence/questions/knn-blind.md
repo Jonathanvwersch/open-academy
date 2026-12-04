@@ -1,0 +1,53 @@
+# Independent answers for knn
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `knn-classify-basics` — a. Rank by distance and vote across nearest k.
+- `knnp-classify-self-explain` — a. d↦d² is strictly increasing for nonnegative d.
+- `knnp-classify-dist-template` — 15=√(81+144).
+- `knnp-classify-vote` — 0.75. Distances squared 1,5,17,17,98, first four contain three spam.
+- `knnp-classify-k-flip` — b. Closest alert, top three vote normal by 2–1.
+- `knnp-classify-code-read` — high. The tied nearest labels are low/high and third high.
+- `knnp-classify-new-setting` — a. Two integer class counts summing to an odd total cannot be equal.
+- `knn-regression-basics` — a. Average numerical responses of closest k.
+- `knnp-regress-self-explain` — a. Numerical regression uses target magnitudes, where counting classes would discard them.
+- `knnp-regress-mean-template` — 34. At 6 the closest x are 5,7,2 with responses 32,40,30.
+- `knnp-regress-parametric` — a. k-NN retains examples and a fixed-dimensional linear model fits coefficients.
+- `knnp-regress-extrapolate` — 45. At 100 nearest inputs 40,30 yield (50+40)/2.
+- `knnp-regress-code-complete` — sum(item[1] for item in nearest) / k
+- `knnp-regress-new-setting` — a. Local target means can vary along repeated waves that a linear trend misses.
+- `knn-choose-k-basics` — a. k sets neighborhood size and smoothness.
+- `knnp-choose-k-self-explain` — a. Lowest validation error at five while one self-matches in training.
+- `knnp-choose-k-error-rate-template` — 0.03=6/200.
+- `knnp-choose-k-table` — a. Seven gives 11% minimum validation error; evaluate once on the untouched test.
+- `knnp-choose-k-all-n` — 20=100/5 independent of query.
+- `knnp-choose-k-spot-mistake` — a. Matching each point to itself copies even bad labels.
+- `knnp-choose-k-new-setting` — a. Moderate neighbourhood size balances noisy local votes and smoothing over unlike regions.
+- `knn-scaling-limits-basics` — a. Large differences on one coordinate dominate unweighted squared distances.
+- `knnp-scaling-self-explain` — a. Learn preprocessing on training data then reuse it to preserve held-out independence.
+- `knnp-scaling-minmax-template` — 0.5=(400−300)/(500−300).
+- `knnp-scaling-leakage` — a. Validation/test extrema are allowed to influence training geometry.
+- `knnp-scaling-cost-dim` — a. Scaled noise can swamp the few signal dimensions.
+- `knnp-scaling-debug` — Line 3/a. Use train_x as the source of statistics, then apply the result to both splits.
+- `knnp-scaling-new-setting` — 0.5=√(.3²+.4²).
+- `knn-explain` — Find k closest examples, take plurality for categories and average for numbers. At k=1 each distinct training example copies itself including label noise. Use held-out validation error to choose k for new inputs. Fit scale bounds on training only and reuse everywhere to avoid leakage.
+- `knnp-recall-classify-say` — Compute distances from x0, select k nearest and choose the most frequent class among them.
+- `knnp-recall-classify-contrast` — a. A local class vote on stored examples identifies k-NN classification.
+- `knnp-recall-classify-contrast2` — a. Sum of squared coordinate differences preserves Euclidean distance order.
+- `knnp-recall-regression-say` — Average nearest targets. The model uses stored examples instead of estimating a fixed-dimensional coefficient vector.
+- `knnp-recall-regression-contrast` — a. An arithmetic mean is between the extreme neighbor targets and hence global extremes.
+- `knnp-recall-regression-formula` — (a+b+c)/3.
+- `knnp-recall-choose-k-say` — Small k follows very local variation with more sensitivity to noise. Larger neighborhoods smooth predictions. Compare candidate k values by held-out validation error.
+- `knnp-recall-choose-k-contrast` — a. Only using all 200 guarantees the sample mean for any targets.
+- `knnp-recall-choose-k-contrast2` — a. Choose by validation error then hold test for final assessment.
+- `knnp-recall-scaling-say` — Scale to prevent large numerical ranges from dominating neighbour selection. Fit bounds only on training features, reusing them at evaluation.
+- `knnp-recall-scaling-contrast` — a. n distances use d coordinate operations each, Θ(nd).
+- `knnp-recall-scaling-formula` — (x-a)/(b-a).
+- `knn-review-classify-2d-math` — 45. Closest servers at distances 0,3,4 give (30+48+57)/3.
+- `knn-review-minmax-out-of-range` — 1.25=(60−10)/40; training-based scaling permits out-of-range values.
+- `knn-review-scaled-dist` — 0.52=.6²+.4².
+- `knn-review-impl-code-read` — 15.0. First two targets are 10 and 20.
+- `knn-review-impl-code-complete` — sum((ai - bi) ** 2 for ai, bi in zip(a, b))
+- `knn-review-impl-debug` — Line 4/a. Ascending ordering makes [:k] take nearest rather than farthest.
+- `knn-review-conceptual-lazy` — a. Brute force stores examples and incurs coordinate-wise distance work per query.
+- `knn-review-conceptual-units` — a. Dollar-axis squared differences increase by 10,000, which can reorder neighbors for any k.

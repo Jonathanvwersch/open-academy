@@ -1,0 +1,47 @@
+# GAN assessment blind responses
+
+Seed 1 learner packets, before opening the keys.
+
+- `gan-two-networks-basics` — a | Generator maps noise to synthetic data; discriminator estimates a source probability.
+- `gan-two-networks-self-explain` — a | 3+2=5 and the discriminator logit is zero.
+- `gan-two-networks-forward-fixed` — 0.5 | Generator yields 2; logit 4−4=0.
+- `gan-two-networks-forward-template` — 18 | Generator 7 then score 21−3.
+- `gan-two-networks-mistake` — a | D sees real examples and G maps a prior draw to a new record.
+- `gan-two-networks-code-read` — 0.5 | Fake 4, score 0.
+- `gan-minimax-basics` — a | Holding G fixed D increases real log score and fake log rejection. G minimizes the fake term.
+- `gan-minimax-self-explain` — a | 0.6/(0.6+0.2)=3/4 under balanced source weights.
+- `gan-minimax-optimal-d-fixed` — 0.3 | 0.15/0.50.
+- `gan-minimax-optimal-d-template` — 0.75 | 0.3/0.4.
+- `gan-minimax-value-fixed` — -1.39 | 2 ln(0.5)=−1.38629.
+- `gan-minimax-mistake` — a | Equal densities imply 1/2 wherever their sum is positive; off support the optimum is unconstrained.
+- `gan-alternating-basics` — a | Alternate maximizing D's objective and minimizing G's, with the other parameter set fixed.
+- `gan-alternating-self-explain` — a | Frozen parameters still define the input derivative.
+- `gan-alternating-g-grad-fixed` — -1 | Minimax score slope −0.5 times discriminator weight 2.
+- `gan-alternating-g-grad-template` — 2 | 1−0.5×(−0.5×4)=2.
+- `gan-alternating-debug` — 5:a | Ascend in w_d, but descend in b_g using the updated D.
+- `gan-alternating-code-complete` — -d_fake * w_d | d(log(1−σ(s)))/ds=−σ(s).
+- `gan-failures-basics` — a | Non-saturating score derivative d−1 approaches −1 when d is near zero.
+- `gan-failures-self-explain` — a | At d=1/2, −d=d−1=−1/2.
+- `gan-failures-slope-fixed` — -0.9 | d−1.
+- `gan-failures-slope-template` — -1.4 | (0.3−1)×2.
+- `gan-failures-mode-collapse` — a | Plausible outputs across only one of the five modes.
+- `gan-failures-code-read` — 1.8 | 1−0.5×(0.2−1)×2.
+- `gans-explain` — G transforms prior noise into synthetic examples and D estimates which examples come from the data source. With balanced sources and identical distributions its optimum is one half on their support. When D rejects fakes confidently, log(1−D) has near-zero derivative with respect to its logit; −log D has derivative near −1 and supplies a stronger learning signal. | Game, equilibrium and score gradients.
+- `gan-review-conceptual-1` — a | An implicit generator samples; the standard interface has no exact density evaluator.
+- `gan-review-conceptual-2` — a | A fixed critic can reward a small high-scoring region for many latent inputs.
+- `gan-review-math-1` — 0.25 | 0.2/(0.2+0.6).
+- `gan-review-math-2` — 1 | 3×(1−0.5)−1×0.5.
+- `gan-review-impl-1` — 0.2 | 0.1/(0.1+0.4).
+- `gan-review-impl-2` — 4:a | Use d_fake−1 as the loss slope; −d_fake belongs to the minimax alternative.
+- `gan-recall-two-networks-say` — G generates samples from random latent inputs. D estimates the probability that its input came from the real rather than generated source. | Two roles.
+- `gan-recall-two-networks-contrast` — a | Noise is the generator input.
+- `gan-recall-two-networks-contrast-2` — a | Only D directly reads real examples in the original GAN.
+- `gan-recall-minimax-say` — For balanced sources and positive total density, D*=p_data/(p_data+p_g), so it equals a half where the distributions match and give positive density. | Both zero makes the formula undefined.
+- `gan-recall-minimax-contrast` — a | D maximizes and G minimizes.
+- `gan-recall-minimax-formula` — a/(a+b) | Stationarity: a/d=b/(1−d).
+- `gan-recall-alternating-say` — Fit the discriminator to separate real and generated samples with generator weights held fixed. Then update the generator through the fixed discriminator so generated samples score as real. | Two alternating updates.
+- `gan-recall-alternating-contrast` — a | Keep D parameters fixed but propagate input gradients.
+- `gan-recall-alternating-formula` — -d*w | Score derivative −d times score derivative w.
+- `gan-recall-failures-say` — Mode collapse means many latent inputs produce outputs from just a few modes even though the true distribution has greater diversity. | Coverage of data modes.
+- `gan-recall-failures-contrast` — a | d−1 remains near −1.
+- `gan-recall-failures-formula` — -log(d) | Penalize a small discriminator probability of real.

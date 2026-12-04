@@ -657,7 +657,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: 'An ${{= m }}\times{{= n }}$ matrix is stored as an ${{= m }}\times{{= k }}$ factor times a ${{= k }}\times{{= n }}$ factor. How many numbers do the two factors hold in total?'
+    prompt: 'A matrix with ${{= m }}$ rows and ${{= n }}$ columns is stored as the product of two factors with shapes ${{= m }}\times{{= k }}$ and ${{= k }}\times{{= n }}$. How many numbers do the two factors hold in total?'
     params:
       m: { min: 200, max: 400, step: 100 }
       n: { min: 300, max: 500, step: 100 }

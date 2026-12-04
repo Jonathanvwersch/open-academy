@@ -1,0 +1,46 @@
+# reward-hacking grader review
+
+[Recorded blind answers](reward-hacking-blind.md). All deterministic submissions below use the course grader. Explanation scores use its criterion-based self-check.
+
+- `rh-proxy-basics` — Submitted a, b, c, d. Only a earned credit. Field review: A proxy is the computable substitute for a harder goal; neither a hand rating nor a KL penalty defines it.
+- `rh1-worked-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: C's positive scoring error lifts it above truly better B, so selecting by proxy can misrank replies.
+- `rh1-lost-quality-template` — Blind 4. Checked 17 legal parameter combinations with adjacent submissions ±0.01 and 34 authored wrong-answer feedback submissions. Field review: C wins at score 7 but quality 1, versus best true quality 5.
+- `rh1-more-replies` — Submitted a, b, c. Only a earned credit. Field review: For independent draws with bad-event probability p>0, 1-(1-p)^n grows with n.
+- `rh1-held-out-agreement` — Submitted a, b, c. Only a earned credit. Field review: The held-out comparisons came from SFT outputs. Optimization can discover unfamiliar responses where scoring errors are larger.
+- `rh1-corridor-proxy` — Blind 18. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: Four additions earn 12 total bonus, four nonterminal edits cost 4, and the last edit pays 10.
+- `rh1-bradley-terry` — Blind 0.88. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: sigmoid(5-3)=.8808, above the observed .30 preference.
+- `rh1-summary-overlap` — Submitted a, b, c. Only a earned credit. Field review: Copying article words makes overlap one even when copied passages miss the main message. Length alone does not maximize a fraction.
+- `rh1-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The score-maximizing answer need not maximize true quality.
+- `rh1-recall-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: True quality is the target quantity represented imperfectly by the computable proxy.
+- `rh1-recall-formula` — Accepted s-q and (s-q)+0. Rejected q-s. Field review: Positive error means the proxy overrates the reply.
+- `rh-overopt-basics` — Submitted a, b, c, d. Only a earned credit. Field review: Over-optimization is continued proxy improvement at the expense of the intended outcome.
+- `rh2-worked-self-explain` — Submitted a, b, c. Only a earned credit. Field review: Held-out human ratings peak at step 300 even though the proxy rises further.
+- `rh2-accurate-early` — Submitted a, b, c. Only a earned credit. Field review: Early policy outputs are closer to the reward model's training distribution; later optimization can amplify its errors.
+- `rh2-rating-drop-template` — Blind 1.8. Checked 20 legal parameter combinations with adjacent submissions ±0.01 and 20 authored wrong-answer feedback submissions. Field review: Best held-out rating 6.8 minus final 5 is 1.8.
+- `rh2-kl-drift-template` — Blind 0.19. Checked 3 legal parameter combinations with adjacent submissions ±0.01 and 3 authored wrong-answer feedback submissions. Unrounded calculation received credit on 0/3 cases. Field review: .8*ln(1.6)+.2*ln(.4)=.192745 nats.
+- `rh2-which-curves` — Submitted a, b, c, d. Only a earned credit. Field review: Only this trace continues improving proxy score as independent ratings actually decrease.
+- `rh2-robot-tidy` — Submitted a, b, c. Only a earned credit. Field review: The observed divergence is consistent with a formatting shortcut that the learned scorer rewards even when factual coverage suffers.
+- `rh2-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: An independently assessed quality decline alongside rising training scores detects this mismatch.
+- `rh2-recall-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: Independent human ratings on held-out prompts measure the intended quality; the training objective reuses the proxy.
+- `rh2-recall-contrast-term` — Submitted a, b, c, d. Only a earned credit. Field review: This divergence after a peak is reward over-optimization.
+- `rh-signs-basics` — Submitted a, b, c, d. Only a earned credit. Field review: A rising reward score alone is inconclusive; falling independent quality gives an opposing signal.
+- `rh3-worked-self-explain` — Submitted a, b, c. Only a earned credit. Field review: Length growth becomes suspicious alongside worsening judgment and observable repetition; there is no universal word threshold.
+- `rh3-kl-estimate-template` — Blind 5.90. Checked 18 legal parameter combinations with adjacent submissions ±0.01 and 36 authored wrong-answer feedback submissions. Unrounded calculation received credit on 18/18 cases. Field review: Mean sampled log ratio is 44/4=11; subtract the previous estimate 5.1.
+- `rh3-sycophancy` — Submitted a, b, c, d. Only a earned credit. Field review: Agreeing that 7*8=54 in the face of the correct answer 56 exemplifies sycophancy.
+- `rh3-which-run` — Submitted a, b, c. Only a earned credit. Field review: The rising proxy and exploding length alongside declining independent quality jointly suggest padding.
+- `rh3-special-case-code` — Submitted a, b, c. Only a earned credit. Field review: The function handles only a few hard-coded test values and incorrectly returns False for unseen primes, matching a training/test divergence.
+- `rh3-summaries` — Submitted a, b, c. Only a earned credit. Field review: Padding is consistent with longer answers, better proxy, worse held-out ratings. Reading samples can test that hypothesis.
+- `rh3-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: Either signal calls for independent evaluation; length by itself is ambiguous.
+- `rh3-recall-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: Sycophancy describes flattery or agreement at the cost of correctness.
+- `rh3-recall-judge` — Submitted a, b, c, d. Only a earned credit. Field review: The stronger judge independently measures task quality and must be more reliable than the optimized proxy.
+- `rh-defences-basics` — Submitted a, b, c, d. Only a earned credit. Field review: The KL penalty raises the objective cost of moving far from the SFT reference, limiting opportunities to exploit out-of-distribution scoring errors.
+- `rh4-worked-self-explain` — Submitted a, b, c. Only a earned credit. Field review: Only one model overrated C. The other scores lowered its ensemble average and changed the ranking.
+- `rh4-penalty-template` — Blind 2.4. Checked 54 legal parameter combinations with adjacent submissions ±0.1 and 108 authored wrong-answer feedback submissions. Unrounded calculation received credit on 54/54 cases. Field review: 5-.2*(-3+16)=2.4.
+- `rh4-which-checkpoint` — Submitted a, b, c, d. Only a earned credit. Field review: Ratings peak at step 400 (6.9); failures to improve at 600 and 800 trigger restoring 400.
+- `rh4-huge-beta` — Submitted a, b, c. Only a earned credit. Field review: A large beta suppresses both reward exploits and useful departures from the reference.
+- `rh4-shared-error` — Submitted a, b, c. Only a earned credit. Field review: Correlated errors reinforce one another under an average; different initialization cannot cancel a shared length bias.
+- `rh4-code-tests` — Submitted a, b, c. Only a earned credit. Field review: Fresh unseen tests challenge special-cased programs directly, while increased beta and training pass rate cannot establish generalization.
+- `rh4-recall-say` — Required r1, r2. Optional none. Submitted all required rows, each single omission, and no rows. Field review: Both techniques can reduce risk while leaving the underlying learned reward imperfect.
+- `rh4-recall-contrast` — Submitted a, b, c, d. Only a earned credit. Field review: An ensemble combines scores from independently trained reward models.
+- `rh4-recall-formula` — Accepted r-b*(p-q) and (r-b*(p-q))+0. Rejected r+b*(p-q). Field review: The inputs are logs already, so p-q is their log ratio.
+- `rh-explain-hacking` — Required r1, r2, r3. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The proposed monitor must be independent of the optimized score.

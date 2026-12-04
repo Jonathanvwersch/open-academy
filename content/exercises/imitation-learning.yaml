@@ -80,7 +80,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |
-      A policy agrees with the expert on {{= easy}} short messages and {{= long}} long messages. It disagrees on {{= missed}} other messages. What is its action error rate on these examples? Give a fraction or round to four decimal places.
+      A policy agrees with the expert on {{= easy}} short messages and {{= long}} long messages. The number of other messages on which it disagrees is {{= missed}}. What is its action error rate on these examples? Give a fraction or round to four decimal places.
     params:
       easy: { min: 5, max: 7 }
       long: { min: 2, max: 4 }
@@ -98,7 +98,7 @@ exercises:
           category: math_error,
           feedback: "The denominator is every labelled example, including the disagreements.",
         }
-    solution: Divide the {{= missed}} disagreements by the {{= easy + long + missed}} labelled messages.
+    solution: Divide the number of disagreements ({{= missed}}) by the number of labelled messages ({{= easy + long + missed}}).
 
   - id: il-clone-choose-fit
     dimension: conceptual
@@ -373,7 +373,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |
-      A data-cleaning policy chose **drop** on an **ambiguous** row. The action dictionaries give both policies’ decisions at each state. Fill the blank with a dictionary lookup for the next DAgger fit.
+      A data-cleaning policy chose **drop** on an **ambiguous** row. The action dictionaries give both policies’ decisions at each state. Fill the blank with a lookup for the next DAgger fit. Use a dictionary name followed by the variable `state` in square brackets.
     code: |
       state = "ambiguous"
       learner = {"ambiguous": "drop", "clean": "keep"}
@@ -390,7 +390,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |
-      A DAgger dataset has {{= old}} labelled rows. In the latest run the policy made {{= right}} choices that match the expert and {{= wrong}} that differ. The expert labelled each decision, and the system can store each visit separately. How many rows are used for the next fit?
+      A DAgger dataset has {{= old}} labelled rows. In the latest run the policy made {{= right}} choices that match the expert. The number of mismatches was {{= wrong}}. The expert labelled each decision, and the system can store each visit separately. How many rows are used for the next fit?
     params:
       old: { min: 5, max: 8 }
       right: { min: 2, max: 4 }

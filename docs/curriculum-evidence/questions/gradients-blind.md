@@ -1,0 +1,46 @@
+# Independent answers for gradients
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `lab-gc-downhill-coordinate` — 1. 3−0.1×20.
+- `grad-vector-of-partials-basics` — b. One coordinate partial per input, in corresponding order.
+- `grad-points-uphill-basics` — a. Gradient dotted with the chosen unit vector gives its directional derivative.
+- `grad-steepest-descent-basics` — a. Steepest descent lowers the value fastest to first order per unit distance.
+- `grad-check-1` — (4,-6). ∇f=(2x,6y).
+- `dx-math-4` — (8,3). ∇f=(2w1+3w2,3w1).
+- `grad-core-1` — (-1,6). ∇f=(y²−2,2xy).
+- `grad-descent-direction` — a. Normalize −(3,−4) by 5.
+- `grad-review-flat` — a. At an unconstrained differentiable minimum every coordinate derivative is zero.
+- `grad-transfer-scale` — a. Multipliers are 1−2s and 1−200s, so shrinking w2 requires 0<s<0.01, making w1 shrink slowly.
+- `grad-explain` — The gradient (3,4) lists the coordinate slopes. In a unit direction u the slope is (3,4)·u. By Cauchy–Schwarz the most negative value is −5 at u=−(3,4)/5, so the same small distance in this direction gives the greatest predicted drop.
+- `gradp-why-vector` — a. Keep the association between each partial and the corresponding input coordinate.
+- `gradp-order` — a. x-partial 3 precedes y-partial 4.
+- `gradp-compute` — (3,4). 2×1.5 and 4×1.
+- `gradp-component` — 6. 4x+y=6.
+- `gradp-three-inputs` — (2,3,2). ∇q=(2x,z,y).
+- `gradp-flat-point` — (1,-2). 2x−2=2y+4=0.
+- `gradp-robot-gradient` — a. ∇h=(2x,6y)=(2,12).
+- `gradp-approx` — a. The sum of first-order coordinate contributions is a rate per unit distance when the direction is normalized.
+- `gradp-direction-rate` — 3. 3×1+4×0.
+- `gradp-contour` — a. 3×0.8−4×0.6=0.
+- `gradp-predict-height` — 4.36. 4.25+0.03+0.08.
+- `gradp-small-step` — a. Normalize displacement by dividing by 2 to obtain slope 3.
+- `gradp-target-drop` — +0.05. −2h=−0.1.
+- `gradp-robot-direction` — 6. (2,6)·(0.6,0.8)=1.2+4.8.
+- `gradp-steepest-self-explain` — a. Norm-gradient times cosθ gives 5,−5,0.
+- `gradp-why-180` — a. The minimum cosine is −1 at 180°.
+- `gradp-length` — a. Gradient norms are √(3²+4²)=5 and 4.
+- `gradp-descent-unit` — a. Negative gradient divided by 5.
+- `gradp-steepest-rate` — −5. Negative Euclidean norm.
+- `gradp-descent-step` — 3.75. 4.25−0.02×25.
+- `gradp-not-at-minimum` — a. −(3,4) gives a descent ray.
+- `gradp-robot-descent` — a. ∇h=(6,8), norm 10, downhill unit vector (−0.6,−0.8), slope −10.
+- `grad-recall-gradient-say` — It lists every coordinate partial derivative, in the order of the input coordinates.
+- `grad-recall-gradient-contrast` — c. The gradient.
+- `grad-recall-gradient-formula` — ∂f/∂y.
+- `grad-recall-direction-say` — It measures the local rate of change in function value when moving in that direction. A unit vector makes the measured rate correspond to one unit of distance.
+- `grad-recall-direction-contrast` — b. Gradient dot u.
+- `grad-recall-direction-formula` — 0.6*a+0.8*b.
+- `grad-recall-descent-say` — The fastest local decrease points opposite the gradient. Divide its negative by the gradient's norm to get the downhill unit direction.
+- `grad-recall-descent-contrast` — a. Perpendicular vectors have zero dot product.
+- `grad-recall-descent-formula` — -a/sqrt(a^2+b^2).

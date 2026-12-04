@@ -21,7 +21,10 @@ concepts:
             text: "Explain what supervised fine-tuning changes about a pretrained model's behaviour",
             dimension: conceptual,
           },
-          { text: "Mask the loss so only response tokens are trained", dimension: implementation },
+          {
+            text: "Mask the loss so only predictions of response tokens contribute to the objective",
+            dimension: implementation,
+          },
         ],
       projects: [llm-post-training],
       status: authored,
@@ -82,7 +85,7 @@ concepts:
             dimension: math,
           },
           {
-            text: "Explain why preferences are collected as comparisons rather than scores",
+            text: "Explain why a pairwise preference can be easier to elicit than an absolute score",
             dimension: conceptual,
           },
         ],
@@ -91,7 +94,7 @@ concepts:
   - {
       id: rlhf,
       title: RLHF,
-      description: "Optimising a language model against a reward model with PPO, with a KL penalty that keeps it close to the starting model.",
+      description: "Optimising a language model against a reward model with PPO, with a KL penalty that discourages departures from the reference policy.",
       difficulty: 4,
       est_minutes: 35,
       goal_weight: 3,
@@ -227,7 +230,7 @@ concepts:
         [{ id: evaluation-metrics, weight: 0.03 }, { id: train-test-split, weight: 0.11 }],
       objectives:
         [
-          { text: "Explain how benchmark contamination inflates scores", dimension: conceptual },
+          { text: "Explain how benchmark contamination can inflate scores", dimension: conceptual },
           {
             text: "Design a pairwise evaluation that controls for position bias in an LLM judge",
             dimension: transfer,

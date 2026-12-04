@@ -371,7 +371,7 @@ exercises:
       - id: a
         text: The average surprise that remains even when q equals p.
         correct: false
-        feedback: That is entropy, which can stay positive with perfect predictions.
+        feedback: That is entropy, which stays positive if more than one outcome has positive probability, even when the forecast matches the distribution.
       - id: b
         text: The fraction of examples on which the selected class is wrong.
         correct: false
@@ -550,7 +550,7 @@ exercises:
       - id: a
         text: Entropy is zero, and KL equals cross-entropy.
         correct: false
-        feedback: Entropy is zero only for a certain distribution.
+        feedback: Entropy is zero only when a single outcome has probability one.
       - id: b
         text: Cross-entropy equals entropy, and KL is zero.
         correct: true
@@ -591,7 +591,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 4
-    prompt: "For forecasts scored against the same target distribution, explain how an observed class's forecast probability gives its surprise, how averaging surprise over actual outcomes gives cross-entropy, and why lowering cross-entropy lowers KL."
+    prompt: "For forecasts scored against the same target distribution, explain how an observed class's forecast probability gives its surprise in bits, how averaging surprise over actual outcomes gives cross-entropy, and why lowering cross-entropy lowers KL."
     rubric:
       - id: surprise
         criterion:
@@ -632,7 +632,7 @@ exercises:
     knowledge_point: it-surprise
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, what does the surprise of an outcome measure, and how is it calculated in bits?
+    prompt: In one or two sentences, what does surprise measure, how is it calculated in bits, and how does it change if the probability halves?
     rubric:
       - id: meaning
         criterion: Explain that surprise measures how unexpected an outcome is, so rarer outcomes give more surprise.
@@ -645,7 +645,7 @@ exercises:
       - id: halving
         criterion: Mention that each halving of the outcome's probability adds one bit.
         weight: 1
-    exemplar: "Surprise measures how unexpected an outcome is, so rarer outcomes surprise us more. In bits it is $\\log_2(1/r)$, where $r$ is the outcome's probability."
+    exemplar: "Surprise measures how unexpected an outcome is, so rarer outcomes surprise us more. In bits it is $\\log_2(1/r)$, where $r$ is the outcome's probability, so halving $r$ adds one bit."
   - id: it-recall-surprise-contrast
     dimension: conceptual
     type: mc
@@ -691,7 +691,7 @@ exercises:
     knowledge_point: it-entropy
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, what is the entropy $H(p)$ of a distribution, and which probabilities does it use?
+    prompt: In one or two sentences, what does the entropy $H(p)$ average and which probabilities does it use? For a fixed finite set of outcomes, when is entropy greatest?
     rubric:
       - id: average
         criterion: Explain that entropy is the average surprise of the distribution's outcomes.
@@ -704,7 +704,7 @@ exercises:
       - id: equal
         criterion: Mention that for a fixed number of outcomes, entropy is greatest when they are equally likely.
         weight: 1
-    exemplar: "Entropy is the average surprise of a distribution. Each outcome's surprise comes from its actual probability, and the average weights it by that same actual probability."
+    exemplar: "Entropy is the average surprise of a distribution. It uses each actual probability both to calculate surprise and to weight it, and is highest for a fixed finite set when all outcomes are equally likely."
   - id: it-recall-entropy-contrast
     dimension: conceptual
     type: mc
@@ -750,7 +750,7 @@ exercises:
     knowledge_point: it-cross-entropy
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what is the cross-entropy $H(p,q)$? Say where the actual probabilities $p$ and the forecast probabilities $q$ are used."
+    prompt: "In one or two sentences, what classification loss does cross-entropy average, and where do the actual probabilities $p$ and the forecast probabilities $q$ enter that average?"
     rubric:
       - id: forecast
         criterion: Explain that each outcome's surprise is calculated from its forecast probability $q$.
@@ -763,7 +763,7 @@ exercises:
       - id: loss
         criterion: Mention that cross-entropy is the average classification loss.
         weight: 1
-    exemplar: "Cross-entropy is the average surprise of a forecast. Each outcome's surprise comes from its forecast probability $q$, and the average weights it by how often the outcome actually happens, $p$."
+    exemplar: "Cross-entropy is average classification log loss. Each outcome's surprise comes from its forecast probability $q$, and the average weights it by how often the outcome actually happens, $p$."
   - id: it-recall-cross-contrast
     dimension: conceptual
     type: mc
@@ -809,7 +809,7 @@ exercises:
     knowledge_point: it-kl
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what does the KL divergence $\\mathrm{KL}(p\\Vert q)$ measure, and how is it calculated from entropy and cross-entropy?"
+    prompt: "In one or two sentences, what does the KL divergence $\\mathrm{KL}(p\\Vert q)$ measure, and how is it calculated from entropy and cross-entropy? State its value when the forecast matches the actual probabilities."
     rubric:
       - id: meaning
         criterion: Explain that KL divergence is the extra average surprise from forecasting $q$ when outcomes follow $p$.
@@ -822,7 +822,7 @@ exercises:
       - id: zero
         criterion: Mention that KL divergence is zero when the forecast matches the actual probabilities.
         weight: 1
-    exemplar: "KL divergence is the extra average surprise from forecasting $q$ when outcomes follow $p$. It is cross-entropy minus entropy, $H(p,q)-H(p)$."
+    exemplar: "KL divergence is the extra average surprise from forecasting $q$ when outcomes follow $p$. It equals $H(p,q)-H(p)$, which is zero when $q=p$."
   - id: it-recall-kl-contrast
     dimension: conceptual
     type: mc
@@ -839,7 +839,7 @@ exercises:
       - id: b
         text: The cross-entropy $H(p,q)$
         correct: false
-        feedback: With $q=p$, cross-entropy equals the entropy, which is usually above zero.
+        feedback: With $q=p$, cross-entropy equals the entropy, which is positive whenever at least two outcomes have positive probability.
       - id: c
         text: The KL divergence $\mathrm{KL}(p\Vert q)$
         correct: true

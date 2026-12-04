@@ -1,0 +1,33 @@
+- `ed-enc-basics` — a — A contextual vector at every input position
+- `ed-enc-reason` — a — Position 2 can attend to tokens on its right.
+- `ed-enc-unchanged-length` — 12
+- `ed-enc-mask-transfer` — a — It loses access to “failed”.
+- `ed-enc-pick-layer` — a — The encoder vector at “[MASK]”
+- `ed-enc-tag` — a — Use bidirectional self-attention in the encoder blocks.
+- `ed-dec-basics` — a — From the prompt and generated tokens in one sequence
+- `ed-dec-reason` — a — The mask limits what GPT reads, while the loss checks its prediction.
+- `ed-dec-input` — a — “Run tests before” in one sequence
+- `ed-dec-code-row` — 0
+- `ed-dec-leak` — a — The vector can pick up information from “source”, the answer.
+- `ed-dec-template` — 15
+- `ed-cross-basics` — a — Decoder query, encoder keys and values
+- `ed-cross-reason` — a — All three weights stay the same.
+- `ed-cross-code-scores` — 15
+- `ed-cross-template` — 5
+- `ed-cross-order` — a — Between masked self-attention and the per-position network
+- `ed-cross-code-width` — source_count
+- `ed-cross-source-mask` — a — Document positions 3 through 5
+- `ed-architecture-explain` — BERT uses bidirectional encoder self-attention and every position can read the full input. GPT appends its selected token to a single sequence containing the prompt and previous outputs, and each position can read only that prefix through itself. T5 encodes its source bidirectionally, then combines causal target self-attention with cross-attention from decoder queries to encoder keys and values across the source.
+- `ed-recall-enc-say` — A bidirectional encoder produces one contextual vector at each input position. A vector can depend on inputs to either side and on its own token.
+- `ed-recall-enc-contrast` — a — Bidirectional self-attention
+- `ed-recall-enc-training` — a — Recover an original token at a changed input position.
+- `ed-recall-dec-say` — GPT maintains one sequence of prompt and generated tokens and appends each next token in turn. Its causal self-attention permits a position to access the current and earlier tokens only.
+- `ed-recall-dec-contrast` — a — A GPT-style decoder-only model
+- `ed-recall-dec-target` — a — The position of “the”
+- `ed-recall-cross-say` — Decoder states supply queries, and encoded source positions supply keys and values. Each target query can weight and combine the source values.
+- `ed-recall-cross-contrast` — a — Cross-attention from the decoder to the encoder output
+- `ed-recall-cross-formula` — Q K^T
+- `ed-review-task-fit` — a — A BERT encoder with a prediction layer at the marked position
+- `ed-review-early-source` — a — A decoder query reading the fifth encoder key and value
+- `ed-review-key-count` — 10
+- `ed-review-block-scores` — j <= t

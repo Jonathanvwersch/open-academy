@@ -160,7 +160,7 @@ exercises:
     est_minutes: 4
     prompt: "A web service uses a cache. For a request, let $X=1$ if the cache misses and $X=0$ if it hits, and let $Y$ be the response time in milliseconds. The pair $(X,Y)$ is $(0,10)$ with chance $0.6$, $(1,50)$ with chance $0.3$ and $(1,10)$ with chance $0.1$. What is $\\operatorname{Cov}[X,Y]$?"
     answer: 7.2
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.000000001 }
     common_wrong:
       - answer: 16
         category: misunderstood_definition

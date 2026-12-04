@@ -17,7 +17,7 @@ parts:
       solution: Multiply the four axis lengths to get $4(1)(6)(6)=144$.
       answer: 144
       tolerance:
-        abs: 1.0e-06
+        abs: 0
   - concept: convolutions
     exercise:
       id: image-batch-part-2
@@ -30,7 +30,7 @@ parts:
       solution: A width-three window can start in four columns.
       answer: 4
       tolerance:
-        abs: 1.0e-06
+        abs: 0
   - concept: sgd-minibatch
     exercise:
       id: image-batch-part-3

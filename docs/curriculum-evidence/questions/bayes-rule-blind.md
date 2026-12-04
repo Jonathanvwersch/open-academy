@@ -1,0 +1,37 @@
+- `bayes-joint-basics` — a — The chance that the comment is both abusive and queued.
+- `bayes-joint-why` — b — Every message in the test set is eligible for the choice.
+- `bayes-joint-cells` — 3/53
+- `bayes-joint-denominator` — c — The chance of corruption among image files.
+- `bayes-joint-missing` — 0.2
+- `bayes-marginal-basics` — b — The chance of a flag across all comments.
+- `bayes-marginal-why` — a — Each flagged message belongs to exactly one of those cells.
+- `bayes-marginal-sum` — 0.16
+- `bayes-marginal-cells` — c — Add accepted coding and accepted writing responses.
+- `bayes-marginal-complement` — 0.15
+- `bayes-conditional-basics` — a — Find the shares of both model labels among truly negative reviews.
+- `bayes-conditional-why` — b — A flag limits the possible messages to the flagged group.
+- `bayes-conditional-share` — 3/11
+- `bayes-conditional-empty` — c — The division gives no conditional distribution.
+- `bayes-conditional-unflagged` — 0.225
+- `bayes-update-basics` — c — The chance text is unsafe given that the model flagged it.
+- `bayes-update-why` — b — The product gives the probability of both spam and a flag.
+- `bayes-update-posterior` — 6/23
+- `bayes-update-evidence` — a — Multiply each flag rate by its type's chance before seeing a flag.
+- `bayes-update-no-flag` — 1/13
+- `bayes-explain` — Multiply spam prior by its flag rate and legitimate prior by its own flag rate to get the two joints. Add them for total flag probability. Divide the spam-and-flag joint by that positive total to obtain spam given flag.
+- `bayes-review-same-marginals` — a — Yes, the same total can be split differently between query lengths.
+- `bayes-review-prior-shift` — c — It is higher in inbox A because spam accounts for a larger share of flags.
+- `bayes-review-joint` — 0.15
+- `bayes-review-bayes` — 0.25
+- `bayes-joint-say` — It assigns one probability to each pair of variable values. All pairs are mutually exclusive and collectively exhaustive, so the entries sum to one.
+- `bayes-joint-contrast` — c — The joint probability of image and corrupt.
+- `bayes-joint-formula` — k/n
+- `bayes-marginal-say` — Fix the first variable's value and sum the joint probabilities over all values of the other variable. Repeat for each value of the retained variable.
+- `bayes-marginal-contrast` — b — A marginal probability of the model label.
+- `bayes-marginal-formula` — a+b
+- `bayes-conditional-say` — Divide the joint probability of an image and a slow request by the probability of an image, which must be positive.
+- `bayes-conditional-contrast` — c — The conditional probability of needing urgent attention given a flag.
+- `bayes-conditional-formula` — j/f
+- `bayes-update-say` — Multiply the spam prior by the likelihood of a flag given spam. Divide by total flag probability, summing prior-weighted likelihoods over both spam and legitimate mail.
+- `bayes-update-contrast` — a — Likelihood
+- `bayes-update-formula` — p*r/f

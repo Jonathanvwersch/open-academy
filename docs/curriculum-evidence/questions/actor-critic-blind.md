@@ -1,0 +1,34 @@
+- `ac-one-step-basics` — a — The expected return under the current policy from that state.
+- `ac-one-step-self` — b — The episode is over and contributes zero future value.
+- `ac-one-step-terminal` — -3
+- `ac-one-step-template` — -5
+- `ac-one-step-bias` — c — They are higher because the predicted continuation is added.
+- `ac-one-step-transfer` — 1
+- `ac-policy-basics` — b — Against the gradient of the sampled action's log probability.
+- `ac-policy-self` — c — The test comes one choice after the start of the episode.
+- `ac-policy-zero` — 2
+- `ac-policy-template` — 2.25
+- `ac-policy-negative-slope` — a — The parameter falls and the probability rises.
+- `ac-policy-transfer` — 0.75
+- `ac-value-basics` — c — It raises the starting state's entry and leaves other entries alone.
+- `ac-value-self` — a — The two updates use the same comparison made from the old values.
+- `ac-value-place` — 5.5
+- `ac-value-shared-gap` — 4 b
+- `ac-value-log-slope` — -0.5
+- `ac-value-transfer` — 2.125
+- `ac-final` — Reward plus discounted next prediction (zero at termination) minus starting prediction gives the TD error. Add critic rate times that gap to the starting entry. Add actor rate times episode discount weight times the same gap times the log probability gradient of the sampled action to its parameters.
+- `ac-review-limit` — a — Rely on the prediction after several observed rewards.
+- `ac-review-ending` — b — Raise the sampled action's probability and raise the starting state's value.
+- `ac-review-sign` — 0.5
+- `ac-review-target` — -4
+- `ac-review-terminal-code` — 5
+- `ac-review-weight-code` — 1
+- `ac-recall-gap-words` — Reward plus discounted next prediction, with zero continuation at termination. Subtract the old starting state prediction.
+- `ac-recall-gap-contrast` — b — The one-step return with a state baseline subtracted.
+- `ac-recall-gap-formula` — r+g*n-v
+- `ac-recall-actor-words` — The gradient of log probability of the selected action with respect to policy parameters. A positive error moves along that gradient, a negative one moves opposite and zero leaves the parameters fixed.
+- `ac-recall-actor-contrast` — c — The episode discount weight.
+- `ac-recall-actor-formula` — p+a*i*d*l
+- `ac-recall-critic-words` — Update the starting entry, adding critic rate times the error computed from pre-update predictions.
+- `ac-recall-critic-contrast` — a — The starting state's prediction from before the update.
+- `ac-recall-critic-formula` — v+b*d

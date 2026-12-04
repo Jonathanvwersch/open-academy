@@ -1,0 +1,23 @@
+- `lab-post-training-mask-dilution` — a — It falls because the denominator grows.
+- `sft-pairs-basics` — a — It changes weights using prompts paired with desired responses.
+- `sft-pair-self-explain` — a — The model must generate the answer after seeing the request.
+- `sft-role-boundary` — b — The text `mat` after the assistant marker.
+- `sft-format-versus-training` — a — The dataset is formatted, but the model's weights have not learned from it.
+- `sft-behaviour-change` — a — They train the model to make direct answers more likely after requests.
+- `sft-bad-demonstration` — a — The model may be learning the wrong answer; fix the demonstrations and test unseen prompts.
+- `sft-new-task` — a — Maintenance requests paired with reviewed, task-specific numbered procedures.
+- `sft-mask-basics` — a — It scores response targets while keeping the prompt available as context.
+- `sft-mask-self-explain` — a — Only the two response targets are selected for this mean loss.
+- `sft-first-response` — a — The mask is `(0, 0, 1, 1)`.
+- `sft-mask-mean-template` — 0.3
+- `sft-mask-code` — len
+- `sft-shifted-targets` — a — Positions 2 and 3, whose targets are the response tokens.
+- `sft-empty-mask` — a — Reject the example because there are no selected targets to average.
+- `sft-context-still-learns` — a — No; response predictions use the prompt, so their losses can change those weights.
+- `sft-explain-training` — Count the losses for every response token, including the first response token predicted from the last prompt position and the ending marker. Sum their negative log probabilities and divide by the number of selected response targets. Keep the prompt in the input so response predictions depend on it even though prompt targets do not contribute to the sum.
+- `sft-recall-examples-say` — SFT starts with pretrained weights and updates them to assign higher probability to demonstrated response tokens given their prompts and previous correct response tokens.
+- `sft-recall-examples-contrast` — a — Update the weights using the example answers.
+- `sft-recall-examples-contrast2` — c — Show who is speaking in the token sequence.
+- `sft-recall-mask-say` — Sum token losses for selected response targets and divide by their count; exclude prompt targets from this mean. Keep prompt tokens visible as conditioning input.
+- `sft-recall-mask-contrast` — b — It counts the loss because the target is an answer token.
+- `sft-recall-mask-formula` — number of response targets

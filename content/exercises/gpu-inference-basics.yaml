@@ -530,9 +530,11 @@ exercises:
       abs: 0
     common_wrong:
       - answer_expr: "g / bw"
+        tolerance: { abs: 0.005000000001 }
         category: math_error
         feedback: That's the time per token in milliseconds. Tokens per second is bandwidth divided by weight bytes.
       - answer_expr: "bw / g"
+        tolerance: { abs: 0.005000000001 }
         category: math_error
         feedback: Convert units first. A TB is 1000 GB, so divide $1000\times$ the bandwidth in TB/s by the GB.
     solution: "Each token reads all the weights, so tokens/s is at most $\\frac{ {{= bw }}\\times10^{12}}{ {{= g }}\\times10^9}={{= 1000 * bw / g }}$."
@@ -568,9 +570,11 @@ exercises:
       abs: 0
     common_wrong:
       - answer_expr: "3350 / 16"
+        tolerance: { abs: 0.5 }
         category: incorrect_reasoning
         feedback: That's the speed for one conversation. One read of the weights serves every conversation in the batch.
       - answer_expr: "3350 / 16 / b"
+        tolerance: { abs: 0.5 }
         category: incorrect_reasoning
         feedback: The batch shares each read of the weights, so it multiplies the total tokens per second.
     solution: "Each step reads 16 GB in about 4.78 ms and makes {{= b }} tokens, so the total is ${{= b }}\\times3.35\\times10^{12}/(16\\times10^9)\\approx{{= round(b * 3350 / 16) }}$ tokens/s. The batch's intensity, {{= b }} FLOPs per byte, is still below 300."

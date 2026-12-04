@@ -1,0 +1,1 @@
+- `lab-linreg-explain-divergence` — The loss grows from 4 to 9 to 20.25. The derivative is 2w, so each update gives w − 1.25(2w) = −1.5w. The step toward zero is 2.5 times the distance to zero, so it crosses zero, reverses the sign, and leaves the weight 1.5 times farther away. Squaring multiplies the loss by 2.25 each time.

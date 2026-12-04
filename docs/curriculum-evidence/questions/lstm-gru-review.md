@@ -1,0 +1,44 @@
+# Answer-field review for lstm-gru
+
+The field paths below are relative to each exercise ID in `content/exercises/lstm-gru.yaml`. For an option ID, the review covers its text, correct flag, and feedback. Numeric wrong answers include their associated feedback. Read with the [prior independent responses](lstm-gru-blind.md).
+
+- `lg-grad-basics` · `options[a,b,c], solution` — Small derivative means small local sensitivity of final loss to an early state; neither the loss nor the state value must be near zero.
+- `lg-grad-worked` · `options[a,b,c], solution` — Two update derivatives enter the chain product. There is only one terminal loss, and the hidden values themselves do not enter as multipliers.
+- `lg-grad-template` · `params, answer_expr, tolerance, solution` — At seed g=5,t=3 yield 5/8; all sampled values are exactly representable dyadic rationals.
+- `lg-grad-local-slopes` · `answer, tolerance, solution` — 4×.25×(−.5)×.5=−.25. Production grading accepts both −1/4 and −0.25 as ASCII-signed inputs.
+- `lg-grad-clip` · `answer, tolerance, solution` — Squared length 36+64=100, so norm 10 gets scale .5; first component becomes 3.
+- `lg-grad-compare` · `answer, tolerance, solution` — Start slopes 8 and 1/8 yield B:A ratio 64.
+- `lg-leak-basics` · `options[a,b,c], solution` — With zero new scores, initial m becomes a^t m. A larger retention factor preserves more each step.
+- `lg-leak-worked` · `options[a,b,c], solution` — Each computed m becomes the next old state, separate from fixed share a and fresh token score.
+- `lg-leak-template` · `params, answer_expr, tolerance, solution` — .25×old+.75×score gives 5.25; generated (old+3score)/4 is equivalent.
+- `lg-leak-slope` · `answer, tolerance, solution` — With inputs held fixed two updates contribute .25²=1/16 to derivative.
+- `lg-leak-code` · `answer, tolerance, solution` — Trace states 4 then 6 then 5; print uses latest state.
+- `lg-lstm-basics` · `options[a,b,c], solution` — Hidden h=o*tanh(c), so o gates activated cell; forget and input gates affect stored c.
+- `lg-lstm-worked` · `options[a,b,c], solution` — Worked candidate zero, forget gate .5 retains memory; output gate around .12 exposes only a small part of tanh(cell).
+- `lg-lstm-template` · `params, answer_expr, tolerance, solution` — f*c+i*a=.5×3+.25×.25=1.5625 at seed; dyadic inputs make zero tolerance exact.
+- `lg-lstm-slope` · `answer, tolerance, solution` — Cell-only direct path product .5×.75=.375. Gates held fixed remove indirect gate dependencies; output gates lie off path.
+- `lg-lstm-code` · `accept, solution` — All accepted operand/term permutations and parentheses express forget*cell+write*candidate. reveal belongs only to hidden-state output.
+- `lg-gru-basics` · `options[a,b,c], solution` — A smaller reset gate reduces recurrent contribution before candidate weights; under stated old-share convention a larger update gate increases direct carry.
+- `lg-gru-worked` · `options[a,b,c], solution` — Zero candidate leaves z*h_old. Reset affects candidate construction, not the separate blend.
+- `lg-gru-template` · `params, answer_expr, tolerance, solution` — (3h+a)/4 gives .59375 for seed and correctly weights the candidate by the remaining quarter.
+- `lg-gru-cancel` · `answer, tolerance, solution` — Score .5−2r vanishes at r=.25. Tanh itself need not be evaluated.
+- `lg-gru-code` · `answer, tolerance, solution` — Reset-scaled state .125, weighted by −2 then added to .5 gives .25. keep is unused for the candidate score.
+- `lg-grad-recall-words` · `rubric[criterion-1,criterion-2], exemplar, solution` — Rubric requires both a shrinking backward contribution and the multiplication producing it.
+- `lg-grad-recall-contrast` · `options[a,b,c], solution` — Intervening derivative product can amplify or attenuate for the same terminal g, whereas clipping acts on a computed gradient.
+- `lg-grad-recall-formula` · `answer, variables, solution` — Each of t equal links contributes w, giving gw^t for signed w and positive integer t.
+- `lg-leak-recall-words` · `rubric[criterion-1,criterion-2], exemplar, solution` — Complementary fresh share and larger old share together describe the update and slower memory decay.
+- `lg-leak-recall-contrast` · `options[a,b,c], solution` — A leaky average fixes the coefficient by construction; the two gated models compute input/state-conditioned coefficients.
+- `lg-leak-recall-formula` · `answer, variables, solution` — a*m+(1−a)*v interpolates between fresh v and retained m including endpoints.
+- `lg-lstm-recall-words` · `rubric[criterion-1,criterion-2], exemplar, solution` — Rubric and exemplar distinguish stored c and exposed h. Replaced the generic solution with their two explicit gate operations.
+- `lg-lstm-recall-contrast` · `options[a,b,c], solution` — With fixed gates/candidate, dc_new/dc_old=f since only f*c_old depends on old cell.
+- `lg-lstm-recall-formula` · `answer, variables, solution` — f*c+b*a combines the stored and candidate terms. b is expressly the input gate in this prompt.
+- `lg-gru-recall-words` · `rubric[criterion-1,criterion-2], exemplar, solution` — Reset changes what reaches candidate; update controls the blend with a distinct direct old-state route.
+- `lg-gru-recall-contrast` · `options[a,b,c], solution` — Reset scales old GRU state during candidate computation. The LSTM forget gate belongs to a different recurrence.
+- `lg-gru-recall-formula` · `answer, variables, solution` — Using z as old-state share gives zh+(1−z)a on the specified domains.
+- `lg-review-clip` · `options[a,b,c], solution` — Clip length 4 down to 1 with a positive scalar preserving direction; norm .01 remains unchanged.
+- `lg-review-hide` · `options[a,b,c], solution` — Retain old clue with f near 1, suppress writing with i near 0, suppress exposure with o near 0.
+- `lg-review-lstm-output` · `answer, tolerance, solution` — h=.25×(−.5)=−.125; the input gate was used up in producing c.
+- `lg-review-gru-repeat` · `answer, tolerance, solution` — First .75(.5)+.25(−.5)=.25, second .75(.25)+.25(−.5)=.0625.
+- `lg-review-gru-code` · `answer, tolerance, solution` — Code produces .25 then −.125 because each keep equals .5.
+- `lg-review-lstm-code` · `answer, tolerance, solution` — Stored cell sequence .25,.125; print(cell) selects that value regardless of the supplied activated-cell approximations.
+- `lg-final` · `rubric[criterion-1,criterion-2,criterion-3], exemplar, solution` — Final rubric distinguishes product of temporal slopes, LSTM direct product of forget gates, and GRU update-controlled carry. All are recovered by the stated recurrences.

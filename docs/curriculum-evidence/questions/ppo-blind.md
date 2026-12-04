@@ -1,0 +1,52 @@
+- `ppo-advantage-basics` — b — How much more return we expect from taking $a$ in $s$ than from following the policy as usual.
+- `ppoa-worked-self-explain` — a — Moving right lands on tile 3, worth $9$, and $-1+0.9\times9=7.1$ beats $V(2)=7$. Moving left lands on tile 1, worth $5$, and $-1+0.9\times5=3.5$ falls short.
+- `ppoa-sign-meaning` — a — It makes the action less likely in that state.
+- `ppoa-td-error` — -3.6
+- `ppoa-td-template` — -2.4
+- `ppoa-reward-not-advantage` — b — The advantage compares the move with the usual return from that state, so a $-1$ move that leads somewhere better can have a positive advantage.
+- `ppoa-wall-bump` — -1.5
+- `ppoa-why-baseline` — a — It can reduce variance while leaving the expected gradient unchanged.
+- `ppoa-robot-arm` — a — It is $0.3$, so the action becomes more likely even though it earned nothing yet.
+- `ppo-gae-basics` — a — An advantage estimate that adds up the one-step errors from a step onwards, each later one shrunk by a further factor $\gamma\lambda$.
+- `ppog-worked-self-explain` — a — Step 2 is the last step, so no later errors are added to it. Each earlier estimate needs the one after it, so we work backwards.
+- `ppog-lambda-zero` — a — The one-step error $\delta_t=r_{t+1}+\gamma V(s_{t+1})-V(s_t)$.
+- `ppog-two-step` — 1.55
+- `ppog-template` — -0.94
+- `ppog-bigger-lambda` — b — It removes later-state bias but increases variance in this task.
+- `ppog-noisy-critic` — a — $\lambda$ close to $1$, at the cost of noisier estimates.
+- `ppog-drone` — 1.05
+- `ppo-ratio-basics` — c — The probability the current policy gives the action that was taken, and the probability the policy that collected the data gave it.
+- `ppor-worked-self-explain` — a — The advantage is negative, so a smaller ratio makes the product $\rho\hat A$ closer to $0$, which is larger.
+- `ppor-ratio-one` — a — The current policy gives the action the same probability as the policy that collected the data.
+- `ppor-ratio-template` — 0.25
+- `ppor-surrogate-term` — -2.5
+- `ppor-why-ratio` — a — The batch came from the old policy. The ratio accounts for how much the current policy has changed each action's probability, so later steps on the same batch still make sense.
+- `ppor-reuse-risk` — a — The ratios can move far from $1$ on the strength of noisy advantages.
+- `ppor-llm-token` — 1.25
+- `ppo-clip-basics` — d — It removes any gain a sample gets from moving its action's probability past that range in the direction its advantage favours.
+- `ppoc-worked-self-explain` — a — PPO takes the smaller of the two, and $0.6<0.8$. Keeping the plain term keeps its slope, so the update can pull the probability back up.
+- `ppoc-inside-range` — 3.3
+- `ppoc-clip-template` — -1.8
+- `ppoc-negative-far` — -1.6
+- `ppoc-what-prevents` — a — It rises until it is about $1.2$ times its old value, $0.36$. Then that sample's term goes flat and stops pushing.
+- `ppoc-soft-limit` — b — A finite step can cross the boundary before the sample’s contribution goes flat. Other samples can also move the ratio.
+- `ppoc-min-misread` — b — For a positive advantage and a ratio above $1+c$, $\max$ keeps $\rho_t\hat A_t$, so the sample still rewards further increases.
+- `ppoc-rlhf` — 1.2
+- `ppo-explain-clipping` — With positive advantage the contribution rises with ratio until 1+c then plateaus. With negative advantage the contribution improves as ratio falls, until 1-c then plateaus. Taking the smaller product removes excess gains in the favorable direction and keeps penalties for unfavorable changes.
+- `ppo-recall-advantage-say` — Advantage compares the action’s expected return with the policy’s expected return from the same state. A one-step estimate is reward plus discounted next-state value minus starting value, with zero continuation at termination.
+- `ppo-recall-advantage-contrast` — a — The move's estimated return with the critic's value before the move
+- `ppo-recall-advantage-formula` — r+gamma*w-u
+- `ppo-recall-gae-say` — Sum TD errors with successive powers of gamma times lambda. Zero lambda leaves the first TD error, while unit lambda telescopes to discounted return minus starting value in a full episode.
+- `ppo-recall-gae-contrast` — a — $\lambda=1$
+- `ppo-recall-gae-formula` — d+gamma*lam*n
+- `ppo-recall-ratio-say` — Current probability of the recorded action divided by its collection probability in that state. Repeatedly rewarding large favorable ratio changes on noisy fixed advantages can take the policy far from its data source.
+- `ppo-recall-ratio-contrast` — a — The action is now 0.8 times as likely as before
+- `ppo-recall-ratio-formula` — n/o
+- `ppo-recall-clip-say` — Take the smaller of ratio times advantage and clipped ratio times advantage. Further favorable changes beyond the clip boundary earn no further improvement for that sample, limiting the incentive to overfit its estimated advantage over repeated updates.
+- `ppo-recall-clip-contrast` — a — $1.4\hat A$: the sample still pushes the probability down
+- `ppo-recall-clip-formula` — min
+- `rlsim-discounted-return` — 3
+- `rlsim-baseline-advantage` — -0.4
+- `rlsim-negative-clip` — -1.6
+- `rlsim-ratio-overshoot` — a — Clipping changes the objective's slope; a finite parameter step can cross a clip boundary.
+- `rlsim-evaluation-claim` — a — The comparison supports higher mean return on the evaluated episodes under the original gridworld dynamics.

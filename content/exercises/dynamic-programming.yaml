@@ -258,7 +258,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: An AI service can search a small index for ${{=b}}$ points and reach Local Ready, estimated at $12$ points, or search a large index for ${{=r}}$ points and reach Full Context, estimated at ${{=v}}$ points. Both estimates come from the last sweep. The discount factor is $0.5$. What is the updated estimate in points for the choice state after one value-iteration backup?
+    prompt: Rewards and values are measured in points. Searching a small index gives a reward of ${{=b}}$ and leads to Local Ready, valued at $12$. Searching a large index gives a reward of ${{=r}}$ and leads to Full Context, valued at ${{=v}}$. Both estimates come from the last sweep. The discount factor is $0.5$. What is the updated estimate in points for the choice state after one value-iteration backup?
     params:
       b: { min: 2, max: 3, step: 1 }
       r: { min: 1, max: 2, step: 1 }
@@ -502,7 +502,7 @@ exercises:
         criterion: Explain that the new policy picks a highest-scoring action in each state.
         weight: 1
         required: true
-    exemplar: Score each action by taking it once and following the old policy from then on. Pick a highest-scoring action in each state.
+    exemplar: Score each possible first action by its expected return when the old policy controls all subsequent choices. Pick a highest-scoring action in each state.
   - id: dp-improve-recall-contrast
     dimension: conceptual
     type: mc

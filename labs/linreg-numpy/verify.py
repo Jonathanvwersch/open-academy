@@ -71,15 +71,33 @@ def evaluate(path):
             (model.mse(model.predict(train_x[:16], step, 0), train_y[:16])
              - model.mse(model.predict(train_x[:16], -step, 0), train_y[:16])) / (2 * eps)
         )
+    zero_w = np.zeros(train_x.shape[1])
+    numeric_bias = (
+        model.mse(model.predict(train_x[:16], zero_w, eps), train_y[:16])
+        - model.mse(model.predict(train_x[:16], zero_w, -eps), train_y[:16])
+    ) / (2 * eps)
     checks = []
     def check(check_id, condition, message):
         checks.append({"id": check_id, "passed": bool(condition), "message": message})
 
     check("test_predict_shape_and_values", np.allclose(model.predict(x[:3], TRUE_W, TRUE_B), x[:3] @ TRUE_W + TRUE_B), "Vectorised predictions")
     check("test_mse_is_mean", abs(model.mse(np.array([0., 2.]), np.array([0., 0.])) - 2) < 1e-9, "MSE is averaged")
-    check("test_gradients_match_finite_differences", np.allclose(dw, numeric, rtol=1e-5, atol=1e-7) and abs(db - np.mean((model.predict(train_x[:16], np.zeros(2), 0) - train_y[:16])) * 2) < 1e-5, "Analytic gradients match finite differences")
+    check("test_gradients_match_finite_differences", np.allclose(dw, numeric, rtol=1e-5, atol=1e-7) and np.isclose(db, numeric_bias, rtol=1e-5, atol=1e-7), "Analytic gradients match finite differences")
     check("test_fit_decreases_loss", len(history) > 1 and history[-1][0] < history[0][0], "Gradient descent decreases loss")
-    check("test_split_is_disjoint_and_seeded", valid_split(x, y, train_x, val_x, train_y, val_y, model.train_val_split(x, y, .2, 91)), "Split is seeded and disjoint, preserving every example and target")
+    repeated = model.train_val_split(x, y, .2, 91)
+    other_train_x, _, _, _ = model.train_val_split(x, y, .2, 92)
+    _, quarter_val_x, _, _ = model.train_val_split(x, y, .25, 91)
+    # The synthetic input rows are unique. A seed should affect membership;
+    # shuffling only within a fixed training set would leave these sets equal.
+    membership_changed = set(map(tuple, train_x)) != set(map(tuple, other_train_x))
+    check(
+        "test_split_is_disjoint_and_seeded",
+        valid_split(x, y, train_x, val_x, train_y, val_y, repeated)
+        and len(val_x) == len(x) // 5
+        and len(quarter_val_x) == len(x) // 4
+        and membership_changed,
+        "Split respects the requested fraction and seed, preserving every example and target",
+    )
     val_mse = model.mse(model.predict(val_x, w, b), val_y)
     weight_error = float(np.max(np.abs(w - TRUE_W)))
     check(

@@ -1,0 +1,48 @@
+- `pt-training-data-basics` — b — A huge stream of cleaned, deduplicated text tokens cut into windows of a fixed length.
+- `ptp-data-self-explain` — a — They fill $2$ windows of $4$, and each window predicts the $3$ tokens after its first one.
+- `ptp-token-count-unit` — a — In tokens, such as the $300$ billion that GPT-3 was trained on.
+- `ptp-dedupe-why` — b — A model that sees one passage many times tends to memorise it, and the repeats add no new text.
+- `ptp-window-predictions-template` — 1785
+- `ptp-stream-windows-template` — 6
+- `ptp-end-token` — a — It tells the model where one document stops and an unrelated one begins.
+- `ptp-filter-spam` — a — Training on spam teaches the model to predict spam, so the quality of the text matters.
+- `ptp-robot-logs` — a — The model is more likely to memorise that chat.
+- `pt-training-compute-basics` — a — The dominant floating-point work in the model's forward and backward passes.
+- `ptp-compute-self-explain` — a — The forward pass does one multiplication and one addition per weight, and finding the slopes costs about twice that.
+- `ptp-backward-cost` — a — Passing loss slopes to preceding layers, so their weights can get their own slopes.
+- `ptp-double-tokens` — b — It doubles, because compute grows in proportion to the number of tokens.
+- `ptp-compute-template` — 36
+- `ptp-forward-only` — 14
+- `ptp-gpu-days-template` — 6.9
+- `ptp-compare-runs` — c — Neither: both need about $6\times10^{20}$ FLOPs.
+- `ptp-robot-compute` — 120
+- `pt-scaling-laws-basics` — a — An estimate of the model’s loss on new text given its training compute, parameter count or token count.
+- `ptp-scaling-self-explain` — a — The budget becomes $120P^2$, a formula with one unknown that we can solve for $P$.
+- `ptp-smaller-drops` — b — The same factor takes $10\%$ off a loss that is already smaller.
+- `ptp-scaling-template` — 3.65
+- `ptp-tokens-per-param-template` — 200
+- `ptp-straight-line` — a — Each tenfold increase in compute multiplies the loss by the same factor.
+- `ptp-budget-split-template` — 6
+- `ptp-why-overtrain` — a — A smaller model is cheaper to run every time it answers, so extra training is worth it.
+- `ptp-scaling-limits` — b — Roughly how much lower its loss will be than the lab's current models.
+- `pt-training-pipeline-basics` — a — Text data, tokenizer, pretraining, post-training, with evaluation alongside.
+- `ptp-pipeline-self-explain` — a — Both stages train the same model, so the $6P$ FLOPs per token cancels.
+- `ptp-base-model` — b — Predict what would follow similar text in its training data, such as an answer or another question.
+- `ptp-checkpoints` — a — To resume training from the most recent save if hardware fails.
+- `ptp-fine-tune-ratio-template` — 50000
+- `ptp-which-stage` — c — Post-training, which teaches the model to respond to a question with an answer.
+- `ptp-test-leak` — a — The model may have memorised those answers, so the test no longer measures new questions.
+- `ptp-robot-pipeline` — a — Pretrain on the web text, then post-train on the $2{,}000$ examples.
+- `pt-explain-pipeline` — Tokenize the cleaned documents, mark document boundaries, and pack IDs into fixed-length windows. Train a base model to predict actual next tokens from true prefixes using cross-entropy. Post-train on instruction/response demonstrations and potentially preference signals to produce more useful replies.
+- `pt-recall-data-say` — Pretraining data is a large collection of cleaned text tokenized into IDs, usually with document boundaries. Equal-length windows provide bounded context and can be batched efficiently for next-token prediction.
+- `pt-recall-data-contrast` — a — The model can learn to repeat the passage word for word.
+- `pt-recall-data-formula` — T-1
+- `pt-recall-compute-say` — Training compute counts floating-point operations in forward and backward passes. For dense weight operations it is approximately six times parameter count P times total training tokens D.
+- `pt-recall-compute-contrast` — c — Use half as many training tokens.
+- `pt-recall-compute-formula` — 6*P*D
+- `pt-recall-scaling-say` — A scaling law fits held-out loss as a function of training resources such as parameters, tokens or compute. Fit several small controlled runs and extrapolate the trend to estimate a larger run's loss and plan its budget.
+- `pt-recall-scaling-contrast` — b — How to split a fixed compute budget between model size and data.
+- `pt-recall-scaling-formula` — L0*0.9^k
+- `pt-recall-pipeline-say` — Pretraining produces a base next-token predictor. Post-training changes how that model responds to instructions and preferences using targeted examples and feedback.
+- `pt-recall-pipeline-contrast` — a — Evaluation on development examples
+- `pt-recall-pipeline-formula` — Dpre/Dfine

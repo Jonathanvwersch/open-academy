@@ -124,7 +124,7 @@ exercises:
       - id: c
         text: Yes. The agent now gets a reward on every move, so the reward is no longer sparse.
         correct: false
-        feedback: A reward on every move only helps if it differs between good and bad moves. These are all $-1$.
+        feedback: A fixed cost can favour shorter paths. Before the agent reaches the goal, both directions give the same immediate reward of $-1$.
         category: incorrect_reasoning
     solution: Every move before reaching the goal earns $-1$, so those rewards give the agent no clue which direction helps.
   - id: rdp-sparse-interpret
@@ -675,7 +675,7 @@ exercises:
       - id: b
         text: The language model stops replying, because the reward is too sparse.
         correct: false
-        feedback: Every reply gets a score, so the reward isn't sparse, and a high score pushes the model to keep replying.
+        feedback: The model already gets a training signal from scored replies. A length bonus can reward extra words even when they add little for the reader.
         category: misunderstood_definition
       - id: c
         text: There is no risk, because the reward model was trained on what people prefer.

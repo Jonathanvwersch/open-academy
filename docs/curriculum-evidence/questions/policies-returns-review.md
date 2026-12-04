@@ -1,0 +1,42 @@
+# policies-returns answer-field review
+
+The [blind responses](policies-returns-blind.md) were recorded before opening the authored bank. Each row covers the solution and any authored feedback, options, rubrics or exemplars. The numeric grid check used the learner grader, independent arithmetic and neighboring submissions of ±0.01. No code items occur in this bank.
+
+- `dx-rl-2` — Blind answer 2.62 accepted.  The sequence yields 1+0.81×2. Summing without discount gives 3 and moving the final reward forward gives 2.8.
+- `pr-policy-basics` — Confirmed a versus b, c by individual submission. The policy supplies action probabilities. Movement success and reward are environment properties.
+- `pr-policy-self` — Confirmed b versus a, c by individual submission. The two action probabilities sum to one. The environment in the worked example makes right certain to move right.
+- `pr-policy-tool` — Confirmed c versus a, b by individual submission. π(2)=right always chooses right. A half chance sometimes goes left and π(2)=left always chooses the opposite move.
+- `pr-policy-complement` — Blind answer 0.2 accepted. 4 legal parameter combinations independently evaluated. 0 correct/adjacent-cent failures and 0 wrong-feedback failures. For all four right probabilities, complementing to one differs from repeating the given probability.
+- `pr-policy-interpret` — Confirmed b versus a, c by individual submission. Seven in ten is the mean count per ten visits. Finite groups vary and success conditional on choosing right may have any probability.
+- `pr-policy-mistake` — Confirmed a versus b, c by individual submission. Neither individual entry exceeds one. Their sum is 1.2; equal probabilities are unnecessary.
+- `pr-policy-deterministic` — Blind answer 0 accepted.  Deterministic left makes the complementary right probability zero.
+- `pr-policy-new` — Confirmed c versus a, b by individual submission. A fixed jump choice can coexist with two possible next states.
+- `pr-return-basics` — Confirmed b versus a, c by individual submission. After t actions, past rewards are excluded. The return is a discounted sum, which can have units of points.
+- `pr-return-self` — Confirmed a versus b, c by individual submission. Two preceding rewards give the terminal reward weight .81 in this run. Neither arrival chance nor the number of actions gives a common weight for all rewards.
+- `pr-return-tool` — Confirmed c versus a, b by individual submission. At time 1 the first remaining reward is r₂. Weighting that by γ or including r₁ uses the wrong time origin.
+- `pr-return-template` — Blind answer 6.38 accepted. 12 legal parameter combinations independently evaluated. 0 correct/adjacent-cent failures and 0 wrong-feedback failures. Independent arithmetic (100x+90y+81z)/100. The undiscounted sum and one-step-shifted sum differ from the correct key on every draw.
+- `pr-return-later` — Blind answer 6.2 accepted.  G₁=−1+.9×8 whereas G₀=−2+.9×6.2=3.58. Discounting all of G₁ gives 5.58.
+- `pr-return-mistake` — Confirmed b versus a, c by individual submission. The incorrect sequence of powers starts at one. Correct powers start at zero and include the terminal reward.
+- `pr-return-interpret` — Confirmed c versus a, b by individual submission. Even a nonzero terminal reward already received is outside G₃. Earlier payouts are unrestricted.
+- `pr-return-new` — Blind answer 1 accepted.  0−1+2=1 after applying weights 1,.5,.25.
+- `pr-discount-basics` — Confirmed a versus b, c by individual submission. Weights increase from .25 to .81. The event still arrives on step 3.
+- `pr-discount-self` — Confirmed c versus a, b by individual submission. Later penalty magnitude increases by .4 and gain increases by 5.6, explaining the net increase without promising one for every sequence.
+- `pr-discount-tool` — Confirmed b versus a, c by individual submission. In a finite sum γ=1 preserves every reward. γ=0 drops later rewards; .5 halves successive weights.
+- `pr-discount-template` — Blind answer 4.86 accepted. 6 legal parameter combinations independently evaluated. 0 correct/adjacent-cent failures and 0 wrong-feedback failures. Using integer tenths for g, the calculation is g_tenths²×h/100. Wrong exponents 1 and 3 straddle exponent 2.
+- `pr-discount-endpoints` — Blind answer -3 accepted.  Only the first reward −3 survives.
+- `pr-discount-mistake` — Confirmed a versus b, c by individual submission. −4.8 becomes −6.4. A zero first reward does not remove a nonzero later one.
+- `pr-discount-runs` — Confirmed b versus a, c by individual submission. Single trajectories do not constrain which mean is greatest. B can, for instance, usually receive 100 despite receiving 2 this time.
+- `pr-discount-continuing` — Confirmed a versus b, c by individual submission. A partial sum after n checks is n. The first reward counts and each added reward has weight 1.
+- `pr-discount-patrol` — Confirmed b versus a, c by individual submission. With .9 the sum is 10. At gamma one, delayed start or positive reward .5 still gives a divergent sum.
+- `pr-discount-patrol-total` — Blind answer 10 accepted.  Reward 2 times the geometric sum 5 gives 10; dividing by .8 instead gives 2.5.
+- `pr-discount-new` — Blind answer 3.5 accepted.  Route return is .5 and the advantage of an immediate finish is 4−.5=3.5.
+- `pr-explain-trip` — Rubric policy (required), stochastic (required), return (required). The action-choice and return lesson steps teach all three criteria. The exemplar gives right probability .8 on every required tile and scores that specific run, not the average of all randomized runs.
+- `pr-recall-choose-actions-say` — Rubric rule (required), stochastic (required), deterministic (optional). The lesson defines deterministic choice and normalization in a state. The exemplar supplies the two required claims.
+- `pr-recall-choose-actions-contrast` — Confirmed a versus b, c, d by individual submission. Right-choice probability differs from eventual success, next-state probability and reward. Improvement to d.feedback: “policy entry” avoids calling this probability a “policy value”, a term for expected return.
+- `pr-recall-choose-actions-formula` — Grader replay “pi(a|s)” accepted, “pi(s|a)” rejected. Conditioning requires the state to follow the vertical bar.
+- `pr-recall-add-rewards-say` — Rubric weighted (required), start (required), end (optional). The return lesson gives successive powers, the first reward index, and G_T=0. Both required claims are present in the exemplar.
+- `pr-recall-add-rewards-contrast` — Confirmed a versus b, c, d by individual submission. At an arbitrary current time the next reward is indexed t+1 and has weight one. Starting at index one in general incorrectly includes past rewards.
+- `pr-recall-add-rewards-formula` — Independent expression x+gamma*y+gamma^2*z accepted. Wrong rule gamma*x+gamma*y+gamma^2*z rejected. At gamma zero only x remains. With x=2,y=4,z=8,gamma=.5 the sum is 6.
+- `pr-recall-weight-delay-say` — Rubric weight (required), penalty (required), ends (optional). Raising a delayed loss's weight can decrease the sum. The delay step supplies both endpoints and a worked penalty.
+- `pr-recall-weight-delay-contrast` — Confirmed a versus b, c, d by individual submission. Unit weights sum the remaining rewards, whatever the episode length. Averaging would divide by a varying count.
+- `pr-recall-weight-delay-formula` — Independent expression gamma^2*r accepted. Wrong rule gamma*r rejected. The index offset is two. For r=8 and gamma=.5 the contribution is 2.

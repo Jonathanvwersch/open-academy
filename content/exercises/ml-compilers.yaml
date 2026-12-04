@@ -409,7 +409,7 @@ exercises:
     prompt: A model normalises each batch of text embeddings in three elementwise passes, each run as a separate GPU kernel. The batch tensor holds 24 million numbers in FP32, at 4 bytes each, and each step reads and writes the whole tensor. How many MB per batch would fusing the three steps into one kernel save? Use 1 MB = $10^6$ bytes.
     answer: 384
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
       - answer: 576
         category: incorrect_reasoning
@@ -621,7 +621,7 @@ exercises:
         step: 256
     answer_expr: t * 128
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
       - answer_expr: t * t
         category: incorrect_reasoning
@@ -696,7 +696,7 @@ exercises:
     prompt: "An autotuner times one kernel at four tile sizes on a GPU: 128 numbers per tile takes 210 µs, 512 takes 95 µs, 2,048 takes 88 µs and 8,192 takes 120 µs. Which tile size does it keep? Give the number of numbers per tile."
     answer: 2048
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
       - answer: 8192
         category: incorrect_reasoning

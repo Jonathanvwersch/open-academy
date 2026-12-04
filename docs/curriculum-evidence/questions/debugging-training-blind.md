@@ -1,0 +1,51 @@
+# Independent answers for debugging-training
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `lab-image-classifier-dropout` — Training-mode dropout picks a new mask per call; disabling gradient recording does not disable this. Switch to eval for validation, keep no-grad, repeat the identical inputs/batch with fixed weights and compare predictions and loss; restore train for updates.
+- `dx-dl-5` — Line 5 updates with reset gradients; a swaps 5/6 so nonzero computed gradients precede the update.
+- `dbt-curve-basics` — a. Directly measure parameter change.
+- `dbt-floor-why` — a. Best constant 4 leaves irreducible mean squared deviations (9+1+1+9)/4=5.
+- `dbt-update-template` — 5.6=6−.1×2(6−4).
+- `dbt-rising` — a. Halving step size may stop overshoot but cannot correct gradient ascent sign.
+- `dbt-slow` — a. Raise rate cautiously and compare matched start.
+- `dbt-noise` — a. Comparable whole-data loss tracks progress; minibatch composition fluctuates.
+- `dbt-floor-template` — 2.25=((5−2)/2)^2.
+- `dbt-tiny-basics` — a. Tests ability of actual pipeline to fit these examples.
+- `dbt-tiny-why` — a. Residuals −.4 and .2 cancel with x weights yet bias slope −.2 is unused.
+- `dbt-tiny-update` — 1.3=0−.1[−3−10].
+- `dbt-tiny-loss` — 1; both errors −1.
+- `dbt-tiny-flat` — a. Inspect missing bias update with nonzero bias derivative.
+- `dbt-tiny-drone` — a. Fixed known-fit eight remove sample and capacity ambiguity.
+- `dbt-tiny-generalise` — a. Establishes fit only on this batch.
+- `dbt-check-basics` — a. Analytic/code vs finite-difference derivative for one parameter.
+- `dbt-check-why` — a. Perturbations separated by 2h.
+- `dbt-slope-template` — −12=2(3−5)3.
+- `dbt-numerical` — −12=(8.8804−9.1204)/.02.
+- `dbt-relative-template` — .667≈8/12.
+- `dbt-falling-trap` — a. Positive factor preserves sign but changes magnitude unless x=1 or residual=0.
+- `dbt-check-cost` — a. Two evaluations per coordinate.
+- `dbt-bias-debug` — Line 4 a, db=2e since d(wx+b)/db=1.
+- `dbt-check-dropout` — b. Eval disables dropout, no-grad is fine for measuring finite differences.
+- `dbt-symptom-basics` — a. Train/validation divergence suggests overfitting.
+- `dbt-halve-why` — a. Reduced descending rate can stop overshoot while ascent remains ascent.
+- `dbt-flipped-template` — .4=1+.1×2(1−4).
+- `dbt-nan` — a. Try smaller update from same start.
+- `dbt-check-order` — a. Tiny-batch sanity check, numerical derivative, then tune.
+- `dbt-arm` — a. Select best validation and test remedy for overfit.
+- `dbt-assign-debug` — Line 4 a. Reassign w; w_new unused next iteration.
+- `dbt-explain-diagnosis` — Compare matched train/validation trajectories and check whether train plateaus at an achievable objective value. Try fitting a tiny fixed known-fit batch; inspect actual parameter updates. Check code derivatives against deterministic central differences. If mechanics check out, vary learning rate on same start, capacity when underfit, and regularization/early stopping if validation worsens as train loss falls.
+- `dbt-recall-curves-say` — Loss vs update/epoch under consistent evaluation; may flatten at attainable minimum (even if positive).
+- `dbt-recall-curves-contrast` — b. Overshoot grows with excessive step.
+- `dbt-recall-curves-formula` — (1-2*eta)*(w-4).
+- `dbt-recall-tiny-say` — Repeatedly update on the same small known-fit batch; loss should approach zero given suitable optimization.
+- `dbt-recall-tiny-contrast` — a. Inspect actual changes of all trainable parameters.
+- `dbt-recall-tiny-formula` — (e_1^2+e_2^2)/2.
+- `dbt-recall-grad-say` — Hold data, other weights and randomness fixed; centered finite-difference quotient compared against derivative returned by code.
+- `dbt-recall-grad-contrast` — c. Inspect derivative computation including omitted factors.
+- `dbt-recall-grad-formula` — abs(a-n)/max(abs(a),abs(n)).
+- `dbt-recall-symptoms-say` — Restart at smaller rate with same inputs and init; if still rising inspect sign and slope calculation, e.g. numerical gradient.
+- `dbt-recall-symptoms-contrast` — a. Tiny progress may indicate overly small steps.
+- `dbt-recall-symptoms-formula` — (1+2*eta)*(w-4).
+- `dbt-epoch-loss-logging` — a. Evaluate full set at one common end-of-epoch parameter snapshot.
+- `dbt-relative-check-code` — abs(a-n)/max(abs(a),abs(n)).

@@ -1,0 +1,46 @@
+- `mlc-record-graph-basics` — a — It sends each operation to run as Python reaches it.
+- `mlcp-lower-self-explain` — a — Each output is an exponential divided by the total of all three, so the divide needs the finished sum.
+- `mlcp-why-no-fuse-eager` — a — When it runs `x * 2`, it hasn't yet seen the `+ 1` that uses the result.
+- `mlcp-primitive-kind` — b — Reduce, because it combines each row into a single number.
+- `mlcp-eager-writes-template` — 19
+- `mlcp-graph-break` — a — It splits the model into separate graphs there, since the branch depends on a value it can't know ahead of time.
+- `mlcp-what-graph-shows` — a — They can stay on chip inside one fused kernel and never be written to HBM.
+- `mlcp-new-op` — a — It's built from elementwise primitives the compiler already handles, so it can fuse them into one kernel.
+- `mlc-fuse-elementwise-basics` — b — Merging several operations into one kernel that can share intermediate results on chip.
+- `mlcp-fuse-self-explain` — a — It reads $x$ once and writes $y$ once, and the two in-between results stay on chip.
+- `mlcp-fusion-flops` — b — The fused kernel does the same FLOPs and is faster because it moves fewer bytes.
+- `mlcp-bytes-saved-template` — 300
+- `mlcp-time-saved-template` — 24
+- `mlcp-intensity-template` — 1.25
+- `mlcp-kernel-count` — 4
+- `mlcp-robot-camera` — 384
+- `mlc-egraph-basics` — b — Many equal versions of a calculation at once, sorted into groups of equal value.
+- `mlcp-egraph-self-explain` — a — Turning $a\times2$ into $a+a$ removed the multiplication the next rule needed, and only the e-graph kept $a\times2$.
+- `mlcp-valid-rule` — a — $(x+y)\times z$ can become $x\times z+y\times z$.
+- `mlcp-versions-template` — 8
+- `mlcp-extract` — 5
+- `mlcp-greedy-order` — a — A rewrite can remove the pattern a later, better rule needs, and the old version is gone.
+- `mlcp-saturation-stop` — c — When applying the chosen rules again adds no nodes or equalities.
+- `mlcp-attention-scale-template` — 360448
+- `mlc-autotune-basics` — d — Timing candidate versions of a kernel on the real GPU and shape, and keeping the fastest.
+- `mlcp-tune-self-explain` — a — 60 µs is the fastest any kernel moving 200 MB could run at 3.35 TB/s, so it shows how much is left to gain.
+- `mlcp-pick-tile` — 2048
+- `mlcp-floor-template` — 209.0
+- `mlcp-fraction-template` — 85
+- `mlcp-shape-change` — c — The tuned choice may be slow at the new shape, so it should be tuned for that shape too.
+- `mlcp-why-measure` — b — The best choice depends on many details of the GPU and shape that interact in ways that are hard to predict.
+- `mlcp-robot-gpu` — d — Autotune again on the smaller GPU, since the best choices depend on the GPU.
+- `mlc-explain` — A graph exposes producers, consumers and their dependencies across operation boundaries. A compiler can fuse an elementwise chain, keeping intermediates on chip and reducing HBM traffic and launches while performing the same arithmetic. An e-graph retains equivalent versions from valid rewrites and extraction picks the least-cost represented version under its cost model.
+- `mlcp-recall-record-graph-say` — It records operations and data dependencies, showing which results feed other operations. Lowering expresses operations using a smaller vocabulary of supported primitives.
+- `mlcp-recall-record-graph-contrast` — b — Check the condition in Python and run a graph for the branch taken.
+- `mlcp-recall-record-graph-contrast2` — c — A reduce operation
+- `mlcp-recall-fuse-elementwise-say` — Intermediate values can stay on chip, saving their HBM writes and rereads for a memory-bound chain and reducing launches. The mathematical operations and number format stay the same.
+- `mlcp-recall-fuse-elementwise-contrast` — b — Fewer kernel launches
+- `mlcp-recall-fuse-elementwise-formula` — 2*k*S
+- `mlcp-recall-egraph-say` — A greedy rewrite can discard a pattern that a cheaper later rewrite needs. E-graphs retain equivalent alternatives together so later rewrites and cost-based extraction can still use those patterns.
+- `mlcp-recall-egraph-contrast` — c — Extraction
+- `mlcp-recall-egraph-formula` — p*q
+- `mlcp-recall-autotune-say` — Actual costs depend on tile shape, memory and compute behavior on the target GPU. Timing candidates identifies a fast choice there; a new shape or device can change their ranking.
+- `mlcp-recall-autotune-contrast` — a — Predict the time of untried versions from their code.
+- `mlcp-recall-autotune-formula` — D/(W*t)
+- `mlcp-lower-row-sum-subtract` — c — Elementwise squaring, then reduction to a sum per row.

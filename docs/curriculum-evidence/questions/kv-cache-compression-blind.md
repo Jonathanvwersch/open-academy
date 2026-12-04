@@ -1,0 +1,44 @@
+- `kvcc-budget-basics` — b — It falls by half.
+- `kvcc-budget-self` — c — Each of the two conversations adds 128 bytes.
+- `kvcc-budget-code` — 7
+- `kvcc-budget-template` — 8
+- `kvcc-budget-mistake` — b — 12 tokens, because the entire thirteenth position must fit.
+- `kvcc-budget-uneven` — 7
+- `kvcc-heads-basics` — b — Share each group's key and value projections and keep its query projections.
+- `kvcc-heads-self` — a — Each group stores one set, and each head still makes a query.
+- `kvcc-heads-pool` — 2
+- `kvcc-heads-template` — 100
+- `kvcc-heads-mistake` — a — Continue pre-training the converted model.
+- `kvcc-heads-build` — 768
+- `kvcc-bits-basics` — b — The bytes for the entries themselves.
+- `kvcc-bits-self` — c — The cache stores the scales needed to recover approximate entries.
+- `kvcc-bits-round` — 8
+- `kvcc-bits-template` — 92
+- `kvcc-bits-compare` — b — The two formats score similarly on the same held-out code tasks.
+- `kvcc-bits-budget` — 15
+- `kvcc-window-basics` — b — Keep a fixed number of first tokens and a window of the latest tokens.
+- `kvcc-window-self` — a — Token 6 is the oldest token in the recent window.
+- `kvcc-window-code` — 6
+- `kvcc-window-template` — 224
+- `kvcc-window-mistake` — c — It cannot read token 40's keys and values from the cache.
+- `kvcc-window-build` — 544
+- `kvcc-review-heads` — a — Queries use the same stored keys and values while making separate weights.
+- `kvcc-review-bits` — c — The attention weights stay the same and the mixed output can differ.
+- `kvcc-review-budget` — 5
+- `kvcc-review-bits-bytes` — 198
+- `kvcc-review-empty` — 3
+- `kvcc-review-packed` — 384
+- `kvcc-review-groups` — 128
+- `kvcc-final` — Groups of query heads share K/V projections and cached heads, while their queries and attention weights stay distinct. Reduced-bit codes and stored scales approximate original keys and values while saving space. Keep a fixed initial prefix and recent window. Evicted middle positions cannot be attended to directly.
+- `kvcc-budget-recall-say` — It measures the memory available for stored keys and values. Divide bytes available by bytes per token times the independent batch size and round down to whole positions.
+- `kvcc-budget-recall-contrast` — a — The keys and values for the whole batch must fit.
+- `kvcc-budget-recall-formula` — m/(b*c)
+- `kvcc-heads-recall-say` — Each group shares one key projection and one value projection, so it stores one KV head. Each query head retains its query projection and computes its own attention weights.
+- `kvcc-heads-recall-contrast` — a — Average the keys’ projection matrices and the values’ projection matrices separately within each group.
+- `kvcc-heads-recall-formula` — g/h
+- `kvcc-bits-recall-say` — Store lower-precision codes plus scales rather than full-precision entries. Applying the appropriate scale to the codes recovers approximate keys or values when needed.
+- `kvcc-bits-recall-contrast` — a — Multiply its integer code by its stored scale.
+- `kvcc-bits-recall-formula` — n*p/8
+- `kvcc-window-recall-say` — An attention sink receives disproportionate attention, even without much semantic relevance to the current prediction. The authors observed such sinks frequently among the first tokens of a sequence.
+- `kvcc-window-recall-contrast` — c — It reserves cache space for the first tokens as the conversation grows.
+- `kvcc-window-recall-formula` — s+w

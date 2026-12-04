@@ -1,0 +1,37 @@
+- `dx-tf-1` — a — Unfamiliar words can be built from smaller pieces in the fixed vocabulary.
+- `tok-ids-basics` — b — The position of a token in the tokenizer's fixed vocabulary list.
+- `tok-ids-self-explain` — a — An id is the token's place in the vocabulary, and "the" is entry $0$ there.
+- `tok-ids-encode` — a — $(3,1,2)$
+- `tok-ids-decode` — b — "a dog ran"
+- `tok-ids-char-template` — 27
+- `tok-ids-locker` — c — Only which entries of the vocabulary list the two words are.
+- `tok-ids-unknown` — c — It gives $(0,5,2)$, so "cats" becomes the unknown-word id and the word itself is lost.
+- `tok-ids-robot` — b — Twelve character tokens, including the two spaces.
+- `tok-bpe-basics` — c — The most frequent pair of neighbouring tokens, joined into one token.
+- `tok-bpe-self-explain` — a — The h in each "the" is now inside the token th, so it doesn't stand next to e.
+- `tok-bpe-first-merge` — a — s + e
+- `tok-bpe-vocab-template` — 158
+- `tok-bpe-shorten-template` — 380
+- `tok-bpe-letters` — a — BPE counts pairs of neighbours, and a followed by t is the most frequent pair.
+- `tok-bpe-gpt2` — 50257
+- `tok-bpe-two-merges` — 4
+- `tok-bpe-overlapping-pair-count` — 3
+- `tok-enc-basics` — b — It splits the word into starting units and applies its learned merges in order.
+- `tok-enc-self-explain` — a — No learned merge joins c with at, so c and at stay separate tokens.
+- `tok-enc-apply` — c — see, d
+- `tok-enc-context-template` — 18000
+- `tok-enc-bigger-vocab` — a — The text takes fewer tokens, and the model has a larger vocabulary to learn about.
+- `tok-enc-order` — a — t, he
+- `tok-enc-spelling` — a — The model receives two token IDs, so it has to recover letter information from each token.
+- `tok-enc-robot` — 4
+- `tok-enc-overlapping-pairs` — a — `aa a b`
+- `tok-explain-bpe` — Start with bytes or smaller units and repeatedly merge the most frequent adjacent pair, retaining the ordered merge rules and new vocab entries. Encode new text by starting from base units and applying that fixed merge order. Every word’s encoded bytes can already be represented using the complete base byte vocabulary.
+- `tok-recall-ids-say` — Tokenization splits text into a sequence of vocabulary pieces and maps each to its fixed integer index. The same piece uses the same ID whenever it appears in that tokenizer.
+- `tok-recall-ids-contrast` — b — Decoding
+- `tok-recall-ids-contrast2` — c — All entries in the fixed token list
+- `tok-recall-merges-say` — BPE repeatedly chooses the most frequent neighboring pair in the current training sequences, adds its joined piece and replaces occurrences. It stops when it reaches its selected merge/vocabulary budget or no pair remains.
+- `tok-recall-merges-contrast` — a — The frequency of each neighbouring token pair
+- `tok-recall-merges-formula` — c+m
+- `tok-recall-encode-say` — Start from the trained tokenizer’s base units and apply its saved merge rules in order to obtain token IDs. The vocabulary and rules remain fixed during encoding.
+- `tok-recall-encode-contrast` — a — Into the same tokens as the first time
+- `tok-recall-encode-contrast2` — c — A larger vocabulary and shorter token lists

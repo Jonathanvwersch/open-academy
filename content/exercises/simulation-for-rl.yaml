@@ -249,7 +249,7 @@ exercises:
       - id: a
         text: The character never reaches tile 4, the terminal state, so only the 5-step time limit stops the episode.
         correct: true
-        feedback: The task never ends by itself, so the time limit cuts it short.
+        feedback: Always moving left keeps the character at the starting wall. It misses the exit, so the time limit stops this run.
       - id: b
         text: Its total reward is negative, and episodes with a negative total count as truncated.
         correct: false
@@ -295,7 +295,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: Complete the condition that ends the interaction loop. `terminated` and `truncated` are the two true-or-false values that `env.step` returns.
+    prompt: Complete the condition that ends the interaction loop. Join the two flag names with a Python Boolean operator. `terminated` and `truncated` are the two true-or-false values that `env.step` returns.
     code: |
       state = env.reset()
       while True:
@@ -323,7 +323,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A game character moves in a level of 4 tiles, numbered 1 to 4 from left to right, and starts on tile 1. Moving into a wall leaves it where it is. Reaching tile 4 earns $+{{=goal}}$ and ends the episode, even on the last allowed step. Every other step earns $-1$, and the episode stops after {{=n}} steps if the character has not reached tile 4. The character moves left {{=k}} times, then moves right until the episode ends. What is the episode's total reward?
+    prompt: A game character moves in a level of 4 tiles, numbered 1 to 4 from left to right, and starts on tile 1. Moving into a wall leaves it where it is. Reaching tile 4 earns $+{{=goal}}$ and ends the episode, even on the last allowed step. Every other step earns $-1$, and the episode stops after {{=n}} steps if the character has not reached tile 4. The number of left moves at the start is {{=k}}. After that, the character moves right until the episode ends. What is the episode's total reward?
     params:
       goal:
         min: 14
@@ -347,7 +347,7 @@ exercises:
       - answer_expr: "k + 3 <= n ? goal - k - 3 : goal - (n - 1)"
         category: misunderstood_definition
         feedback: Check the last step. Reaching tile 4 gives $+{{=goal}}$ and no $-1$. A time-limit cutoff gives no goal reward, just the usual $-1$.
-    solution: "The character needs {{=k}} steps bumping the left wall plus 3 steps right, so {{=k+3}} steps, to reach tile 4. The time limit is {{=n}} steps. If the character needs no more steps than the limit, it reaches tile 4 and the episode terminates: {{=k+2}} steps at $-1$ and one at $+{{=goal}}$ give ${{=goal}}-{{=k+2}}={{=goal-k-2}}$. Otherwise the time limit truncates the episode after {{=n}} steps, all at $-1$, giving ${{=-n}}$. Here the character needs {{=k+3}} steps and the limit is {{=n}}, so the total is ${{=k + 3 <= n ? goal - k - 2 : -n}}$."
+    solution: "It takes 3 steps right to reach tile 4. Counting the left moves at the start gives {{=k+3}} steps in total. The time limit is {{=n}} steps. If the character needs no more steps than the limit, it reaches tile 4 and the episode terminates: {{=k+2}} steps at $-1$ and one at $+{{=goal}}$ give ${{=goal}}-{{=k+2}}={{=goal-k-2}}$. Otherwise the time limit truncates the episode after {{=n}} steps, all at $-1$, giving ${{=-n}}$. Here the character needs {{=k+3}} steps and the limit is {{=n}}, so the total is ${{=k + 3 <= n ? goal - k - 2 : -n}}$."
   - id: sim-loop-reset-bug
     dimension: implementation
     type: mc
@@ -465,7 +465,7 @@ exercises:
         text: It runs $N$ whole episodes and returns their total rewards.
         correct: false
         category: incorrect_reasoning
-        feedback: One call is one step in each copy. Episodes take many calls.
+        feedback: When every copy is ready to act, one call advances each copy by one step. An episode can take several steps.
     solution: The batch supplies one action per active copy and records one transition per action. Each transition keeps the observation reached, reward and ending flags.
   - id: sim-vector-self-explain
     lesson_only: true
@@ -571,6 +571,7 @@ exercises:
       abs: 0
     common_wrong:
       - answer_expr: n * (3 * m + 1) / 3
+        tolerance: { abs: 0.00005 }
         category: math_error
         feedback: Only whole episodes finish. The last call starts a new episode that isn't over yet.
       - answer_expr: m
@@ -893,7 +894,7 @@ exercises:
       - id: a
         text: "Call reset to start a new episode"
         correct: true
-        feedback: "Reset returns the initial state of the next episode."
+        feedback: "Reset returns the first observation of the next episode."
       - id: b
         text: "Call step again with the action that ended the episode"
         correct: false
@@ -938,7 +939,7 @@ exercises:
       - id: either
         criterion: "Mention that the loop stops when either flag is true."
         weight: 1
-    exemplar: "The loop calls reset once, then repeatedly lets the policy pick an action, calls step and adds the reward, until the episode ends. Terminated means a terminal state was reached, and truncated means the time limit stopped an episode that could have earned more."
+    exemplar: "The loop calls reset once. It picks an action from the current observation, calls step, adds the reward and uses the returned observation for the next choice until either ending flag is true. Terminated means a terminal state was reached, and truncated means the time limit stopped an episode that could have earned more."
   - id: sim-recall-interaction-loop-contrast
     dimension: conceptual
     type: mc

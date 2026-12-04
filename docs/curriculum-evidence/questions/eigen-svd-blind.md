@@ -1,0 +1,45 @@
+- `lab-pca-numpy-sign` — same — It stays the same.
+- `lab-pca-numpy-retained` — 2
+- `eig-stretch-directions-basics` — b — A vector other than zero that $A$ only stretches, so $Av=\lambda v$ for some number $\lambda$.
+- `eigp-stretch-self-explain` — a — Any multiple $\lambda(1,0)$ has second entry $0$, but $(2,1)$ has second entry $1$.
+- `eigp-read-eigenvalue` — 5
+- `eigp-symmetric-template` — 6
+- `eigp-multiple-output` — b — $(12,12)$
+- `eigp-not-eigenvector` — d — $(1,0)$
+- `eigp-check-pair` — 4
+- `eig-find-eigenvalues-basics` — a — $\lambda^2-(a+d)\lambda+(ad-bc)=0$
+- `eigp-solve-self-explain` — a — It is the first row of $Av=3v$, with $3x$ moved to the left.
+- `eigp-sum-product` — 6
+- `eigp-eigenvalue-template` — 7
+- `eigp-diagonal-trap` — b — $3$ and $-1$
+- `eigp-eigenvector-entry` — -2
+- `eigp-no-eigenvalues` — c — $\begin{bmatrix}1&-2\\1&1\end{bmatrix}$
+- `eigp-population-growth` — 1800
+- `eig-svd-three-moves-basics` — a — $V^\top$ turns it, $S$ stretches along the axes, then $U$ turns it again.
+- `eigp-svd-self-explain` — a — The rows of $V^\top$ are $v_1$ and $v_2$; $v_1\cdot v_1=1$ because its length is $1$, and $v_2\cdot v_1=0$ because they're perpendicular.
+- `eigp-singular-sign` — b — No. Each singular value is the length of an output for a length-$1$ input, and lengths aren't negative.
+- `eigp-longest-output-template` — 15
+- `eigp-second-direction` — -5
+- `eigp-svd-no-eigen` — b — It still has an SVD, because every matrix does.
+- `eigp-robot-arm` — a — Across all length-$1$ input vectors, the output length ranges from $0.01$ to $2$.
+- `eig-low-rank-basics` — a — Keep only the piece $s_1u_1v_1^\top$ with the largest singular value.
+- `eigp-low-rank-self-explain` — a — $B_1=10u_1v_1^\top$ dots the input with $v_1$ first, and $v_1\cdot v_2=0$ because they're perpendicular.
+- `eigp-count-rank` — 2
+- `eigp-storage-template` — 3000
+- `eigp-drop-error` — 0.5
+- `eigp-which-to-keep` — a — $Q$, because the dropped singular value $0.1$ is tiny, so outputs are off by at most $0.1$.
+- `eigp-piece-entry` — 3.2
+- `eigp-image-compress` — 5.83
+- `eig-explain-svd` — V transpose resolves an input into orthonormal input directions, S stretches each axis by its nonnegative singular value, and U maps to the output directions. The singular values measure output lengths along unit right-singular directions. Keep the largest k outer-product pieces for a closest rank-k copy whose maximum unit-input error is the next singular value.
+- `eig-recall-stretch-directions-say` — An eigenvector is a nonzero v with Av=lambda*v. Its eigenvalue is the signed scale factor, with a negative sign indicating reversal and zero indicating collapse.
+- `eig-recall-stretch-directions-contrast` — c — It reverses direction and doubles in length.
+- `eig-recall-stretch-directions-formula` — lambda v
+- `eig-recall-find-eigenvalues-say` — For a two-by-two matrix the eigenvalues are roots of lambda squared minus trace times lambda plus determinant. For each root solve (A-lambda I)v=0 for a nonzero vector.
+- `eig-recall-find-eigenvalues-contrast` — a — Use the other row to constrain the direction.
+- `eig-recall-find-eigenvalues-formula` — l^2-(a+d)*l+a*d-b*c
+- `eig-recall-svd-three-moves-say` — V transpose changes to input singular coordinates, S scales the axes, then U maps to output singular directions. Each singular value gives the nonnegative length scaling of a corresponding unit input direction.
+- `eig-recall-svd-three-moves-contrast` — b — It still has an SVD with nonnegative stretches.
+- `eig-recall-svd-three-moves-formula` — V^T
+- `eig-recall-low-rank-say` — Keep the k pieces with largest singular values. The maximum error in the output over unit input vectors equals singular value k+1, the largest omitted stretch.
+- `eig-recall-low-rank-contrast` — c — The singular value of the dropped piece.
+- `eig-recall-low-rank-formula` — k*(m+n)

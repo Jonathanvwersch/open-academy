@@ -217,7 +217,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "Each value in `counts` gives a user's number of open tabs. Complete the Python expression that updates the first k-means centre using its assigned counts in `group`. Your expression should work for any nonempty `group`."
+    prompt: "Each value in `counts` gives a user's number of open tabs. Complete the Python expression that updates the first k-means centre using its assigned counts in `group`. Use `sum(group)` and `len(group)` to write a quotient that works for any nonempty `group`."
     code: |
       counts = [3, 5, 8, 11]
       centre, other = min(counts), max(counts)
@@ -562,7 +562,7 @@ exercises:
     rubric:
       - {
           id: "assignment",
-          criterion: "State that each point goes to the nearest current centre, measured by squared straight-line distance.",
+          criterion: "State that each point goes to a nearest current centre under Euclidean distance or its square.",
           weight: 1,
           required: true,
         }

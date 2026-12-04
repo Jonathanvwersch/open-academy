@@ -221,7 +221,7 @@ knowledge_points:
       | --- | --- | --- | --- |
       | Target for the prediction | cat | sat | on |
 
-      Here "on" is only a target, so it has no column in the mask. This example has no end-of-text target, so "sat" has no next token to predict. With $T$ inputs that means $T$ guesses to check when one more token follows, or $T-1$ at the end of the text.
+      Here "on" is only a target, so it has no column in the mask. All three inputs have targets, including "sat", which predicts "on". If the text ended at "sat" and there were no end-of-text target, only the first two predictions could be checked. In general, $T$ inputs give $T$ targets when one more token follows, or $T-1$ at the end of text without an end-of-text target.
     problems:
       - cm-zero-basics
       - cm-zero-self-explain

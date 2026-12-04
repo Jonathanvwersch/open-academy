@@ -365,7 +365,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "Complete this Python function with one expression. It allocates the cross-attention score grid before any masks are applied. `source_count` is the number of encoder input positions, and `target_count` is the number of decoder positions."
+    prompt: "Fill the blank with one of the two parameter names. This Python function allocates the cross-attention score grid before any masks are applied. `source_count` is the number of encoder input positions, and `target_count` is the number of decoder positions."
     solution: "Each decoder query needs one row, and each encoder key needs one column. The list inside the comprehension therefore needs `source_count` entries."
     code: |
       def make_scores(source_count, target_count):

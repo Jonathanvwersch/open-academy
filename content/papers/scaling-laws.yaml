@@ -22,7 +22,7 @@ questions:
     prompt: What does a straight line on a log-log plot mean here, and which figures give the strongest evidence?
   - id: limitations
     kind: limitations
-    prompt: Later work (the Chinchilla paper, 2022) concluded that models should be trained on far more data than this paper suggests. What in this paper's setup could explain the disagreement?
+    prompt: Figure 1 fits trends over a measured range. What would you need to check before using those trends to allocate a much larger training budget?
 summary:
   prompt: In about five sentences, explain to a classmate what problem this paper tackles, its key idea, the main evidence that it works, and one limitation.
   rubric:
@@ -39,7 +39,7 @@ summary:
       weight: 1
       required: false
     - id: r4
-      criterion: Names a real limitation, e.g. the compute-optimal recommendation was later revised toward more data, or results are for one model family and loss
+      criterion: Names a real limitation, e.g. the fitted allocation extrapolates beyond measured budgets, or the results concern the tested model family and loss
       weight: 1
       required: false
-  exemplar: Kaplan and colleagues ask how a language model's loss changes as you scale up parameters, data and compute. Training many transformers across a huge range of sizes, they find the test loss falls as a power law in each, showing up as straight lines on log-log plots across several orders of magnitude. Details like the ratio of depth to width matter much less than total size, and larger models learn more from each example. They conclude that, for a fixed compute budget, it is best to train a very large model and stop before it has fully converged. A limitation is that the later Chinchilla study found models should be trained on much more data than this paper recommends.
+  exemplar: Kaplan and colleagues ask how a language model's loss changes as you scale up parameters, data and compute. Training many transformers across a huge range of sizes, they find the test loss falls as a power law in each, showing up as straight lines on log-log plots across several orders of magnitude. Details like the ratio of depth to width matter much less than total size, and larger models learn more from each example. They conclude that, for a fixed compute budget, it is best to train a very large model and stop before it has fully converged. Applying that allocation to a much larger budget assumes the measured relationships continue there.

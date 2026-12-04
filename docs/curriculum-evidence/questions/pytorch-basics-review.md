@@ -1,0 +1,46 @@
+# Answer-field review for pytorch-basics
+
+The field paths below are relative to each exercise ID in `content/exercises/pytorch-basics.yaml`. For an option ID, the review covers its text, correct flag, and feedback. Numeric wrong answers include their associated feedback. Read with the [prior independent responses](pytorch-basics-blind.md).
+
+- `ptb-tensors-basics` · `options[a,b,c,d], solution` — Shape records dimension sizes, independently of values, type and derivatives. (2,1) encodes two rows and one column.
+- `ptb-tensors-why` · `options[a,b,c,d], solution` — Removing nested singleton rows makes rank one: (2,) not (1,2). Values and element counts are preserved but shape differs.
+- `ptb-tensor-complete` · `accept, solution` — float is the built-in real floating-point constructor, giving the exact displayed nested output.
+- `ptb-tensor-template` · `params, answer_expr, tolerance, solution` — Inner product across all 3×2 cases is xw−2. Second coordinate pairs with negative weight.
+- `ptb-tensor-nesting` · `options[a,b,c,d], solution` — Only two inner singleton lists give 2×1. Others are a 1×2 table, 1-D vector or 1×1 table.
+- `ptb-tensor-read` · `answer, tolerance, solution` — 2×4+3×2=14.0.
+- `ptb-tensor-transfer` · `answer, tolerance, solution` — Second row alone gives 3×2+4×(−1)=2.
+- `ptb-linear-basics` · `options[a,b,c,d], solution` — Forward returns affine predictions, not examples, a loss rule, or an update procedure.
+- `ptb-linear-why` · `options[a,b,c,d], solution` — Explicit assignment sets known starting values w=2,b=1. It neither freezes them nor varies them across examples.
+- `ptb-linear-complete` · `accept, solution` — All accepted operand orders and parentheses compute w×row[0]+b; with inputs 1 and 2 the output is [3,5].
+- `ptb-linear-template` · `params, answer_expr, tolerance, solution` — For x=1…4,w=2…4,b=1…3, score wx+b. Seeded 2×3+2=8.
+- `ptb-linear-sizes` · `options[a,b,c,d], solution` — Layer sizes count input features and outputs per example. They determine neither batch size nor actual learned values.
+- `ptb-linear-read` · `answer, tolerance, solution` — Indexing the singleton output reveals 3×2−1=5.
+- `ptb-linear-transfer` · `answer, tolerance, solution` — Weighted sum is 3×2−4=2. The bias is the residual 8−2=6.
+- `ptb-loss-basics` · `options[a,b,c,d], solution` — Gradient descent update alone alters parameters. Forward, loss, and backward compute predictions, loss and derivatives respectively.
+- `ptb-loss-why` · `options[a,b,c,d], solution` — Parameter slopes grad_w,grad_b, not scalar loss or initialized zeros, supply the update.
+- `ptb-loss-complete` · `accept, solution` — Either aligned list length equals sample count. Two given cases yield 4/2=2 and 4/1=4, so constant divisor two fails.
+- `ptb-loss-template` · `params, answer_expr, tolerance, solution` — Update w−.25×2(w−t)=(w+t)/2 for every generated pair. Seeded negative gradient therefore moves w upward.
+- `ptb-loss-backward` · `options[a,b,c,d], solution` — w=2 stays fixed while its separate gradient slot is −4; no update has run.
+- `ptb-loss-read` · `answer, tolerance, solution` — Residuals −2 and 4 have squares 4 and 16, whose mean is 10.
+- `ptb-loss-transfer` · `answer, tolerance, solution` — Current gradient 2(5−1)=8, scaled step 1, new value 4.
+- `ptb-loop-basics` · `options[a,b,c,d], solution` — Of the offered sequences only a clears before accumulation and updates after it. Reset need not precede forward mathematically, as solution explains.
+- `ptb-loop-why` · `options[a,b,c,d], solution` — Mutating parameters does not mutate a list of already evaluated predictions. New forward values are needed for new loss.
+- `ptb-loop-complete` · `accept, solution` — All enumerated Python tuple/chained assignments zero both variables before accumulation. Fresh gradients −4 and −4 increase both parameters by .5 and predict 2.
+- `ptb-loop-template` · `params, answer_expr, tolerance, solution` — With feature one, both parameters move −.125×2(w−t) and their changes add, producing w−.5(w−t) across the grid.
+- `ptb-loop-stale` · `options[a,b,c,d], solution` — Explicit += makes the stored gradient −6, rather than replacing, leaving unchanged or clearing it.
+- `ptb-loop-read` · `answer, tolerance, solution` — Printed scalar was computed before update: (1−3)²=4. The optimizer does not reevaluate it.
+- `ptb-loop-transfer` · `answer, tolerance, hints, solution` — Initial residual −4 gives grads −16 and −8. New w=2,b=1 predicts 5 and fresh SSE=1; original loss was 16.
+- `ptb-explain-loop` · `rubric[order,roles,clearing], exemplar` — Three criteria correctly permit clearing at any point before current accumulation and specify forward/loss/backward/update dependencies, derivative vs update roles, and stale-gradient effect.
+- `ptb-loop-dropout-mode` · `options[a,b,c,d], solution` — Training mode persists when the separate tracking switch alone changes. Given the explicitly defined prediction API, mode behavior stays training with no tracking.
+- `ptb-recall-tensor-say` · `rubric[meaning,shape], exemplar` — Exemplar and rubric distinguish examples/feature axes and express shape as both dimension lengths.
+- `ptb-recall-tensor-contrast` · `options[a,b,c], solution` — Equal element count does not imply equal shape: tables are (3,2) and (6,1), where (6,) would lack the required feature axis.
+- `ptb-recall-tensor-contrast2` · `options[a,b,c], solution` — Integer addition/multiplication and nesting work in Python, but fractional parameters require a suitable numeric type such as float.
+- `ptb-recall-linear-say` · `rubric[row,params], exemplar` — Rubric and exemplar specify rowwise affine prediction and adjustable weights and biases.
+- `ptb-recall-linear-contrast` · `options[a,b,c], solution` — Batch row count stays seven while each row changes width from four to two. Input/output sizes are feature axes.
+- `ptb-recall-linear-formula` · `answer, variables, solution` — wx+b for positive or negative x,w,b, including zero.
+- `ptb-recall-update-say` · `rubric[backward,update], exemplar` — Gradient step computes parameter slopes and gradient descent subtracts ηg from each parameter. Both criteria appear in exemplar.
+- `ptb-recall-update-contrast` · `options[a,b,c], solution` — Only predictions and scalar loss are available. Slopes need backward, and updates also need the optimizer.
+- `ptb-recall-update-formula` · `answer, variables, solution` — (e1²+e2²)/2 returns a nonnegative loss and equals e² for matching errors.
+- `ptb-recall-loop-say` · `rubric[fresh,clear], exemplar` — Both criteria describe fresh parameter-dependent computations and prior gradient exclusion, and both appear in exemplar.
+- `ptb-recall-loop-contrast` · `options[a,b,c], solution` — The stored scalar still describes predictions before update. To describe the new model it must be recalculated.
+- `ptb-recall-loop-contrast2` · `options[a,b,c], solution` — Conversely to the earlier independent switches, changing only evaluation mode leaves recording enabled. Each wrong option switches tracking without the caller asking for it.

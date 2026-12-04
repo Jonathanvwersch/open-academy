@@ -1,0 +1,51 @@
+# Additional question-hint checks
+
+Each ID refers to the hints in the corresponding authored exercise. Consecutive hints are listed in display order with one-based indices. Checked alongside the actual prompt; the calculation or counterexample records why the advice applies.
+
+- `dx-tf-3` · hint 1, hint 2 — q·k gives 2 and 0, scaled by √2 gives √2 and 0; weighting (10,0) and (0,0) gives 10/(1+exp(−√2)).
+- `ad-record-value` · hint 1, hint 2 — Composing z=wx with e=z−y and squaring gives L=(wx−y)² for every draw.
+- `ad-reverse-gradient` · hint 1, hint 2 — By the chain rule dL/dw = 2(wx−y) times x with x fixed.
+- `ad-reverse-accumulate` · hint 1 — Given the stated additive accumulator and no reset, the new stored value is old+new.
+- `ad-reverse-robot` · hint 1, hint 2 — a=2q and b=a+q imply b=3q and dL/dq=6b=18q. The two paths contribute 2 and 1 before multiplying by 2b.
+- `ad-modes-forward-count` · hint 1 — Four independent basis seeds give the four Jacobian columns, each including both outputs.
+- `ad-modes-reverse-count` · hint 1 — The stipulated retained recording costs one forward pass and each output seed costs one backward pass.
+- `bp-check-1` · hint 1, hint 2 — 2×2=4, ReLU(4)=4 and 3×4=12. dL/dŷ=16 and dŷ/dw₂=4 give 64.
+- `bp-faded-1` · hint 1, hint 2 — dL/dh=−8×3=−24; positive preactivation and x=1 make both remaining factors one.
+- `dx-tf-2` · hint 1 — 50,000×512=25,600,000 scalar weights with one width-512 row per vocabulary ID.
+- `emb-lookup-table-basics` · hint 1 — N distinct IDs each index one row of width d, hence shape N×d.
+- `embp-lookup-self-explain` · hint 1 — A word's position in this sentence does not determine its vocabulary ID; the given ID 4 selects row 4.
+- `embp-table-size-template` · hint 1 — Counting N rows of d scalars gives N×d for every allowed draw.
+- `embp-grid-shape` · hint 1 — Six occurrences including “the” twice give six rows of width four, i.e. 24 entries.
+- `embp-why-not-ids` · hint 1 — Permuting IDs together with the table rows leaves every retrieved vector unchanged. Numerical distances between the IDs have no intrinsic meaning.
+- `embp-same-token` · hint 1 — Identical ID selects precisely the same row both times, before any position or surrounding-context operations.
+- `embp-lookup-template` · hint 1 — For IDs 1 through 4 respectively the specified second entries are 1,3,2,1.
+- `embp-vocab-growth` · hint 1 — Three newly allocated width-4 rows add 12 scalars regardless of the previous vocabulary size.
+- `emb-onehot-product-basics` · hint 1 — Multiplication forms a row-weighted sum with coefficient 1 at i and 0 elsewhere, giving E[i].
+- `embp-onehot-self-explain` · hint 1 — The one nonzero coefficient in u₃ selects row 3; no other row contributes.
+- `embp-onehot-write` · hint 1 — With four one-based positions the second token is (0,1,0,0).
+- `embp-onehot-entry-template` · hint 1 — For a one-hot row every output component is the corresponding entry of the selected table row.
+- `embp-product-shape` · hint 1 — The inner N dimensions contract; the product has T rows and d columns.
+- `embp-two-ones` · hint 1 — Weights (1,1,0,0) select the sum (2,1)+(1,3)=(3,4).
+- `embp-why-index` · hint 1 — Direct indexing reads one row of d scalars. Dense multiplication also processes the zero coefficients.
+- `embp-onehot-matrix` · hint 1 — In the stated ID order the selected rows are 4,1,4, giving (3,1),(2,1),(3,1).
+- `emb-learned-similar-basics` · hint 1 — A trainable input-embedding table can receive gradients through rows used in the forward pass. Its initialization alone does not establish similarity.
+- `embp-similar-self-explain` · hint 1 — Multiplying one vector by a positive constant scales the dot product and its norm equally, leaving cosine unchanged.
+- `embp-dot-template` · hint 1 — For b=(2,1), the dot product is 2p+q.
+- `embp-most-similar` · hint 1 — All norm products are 25. The three dot products are 24,0,7, so cat and dog rank first.
+- `embp-cosine-compute` · hint 1 — Both norms are 5 and the dot product is 20, giving cosine 0.8.
+- `embp-unused-row` · hint 1 — Every row of U assigns zero coefficient to the absent token, so its contribution to UE is zero.
+- `embp-same-vector-context` · hint 1 — Before context and positional information, both occurrences select the same row for “bank.”
+- `embp-bigger-dot` · hint 1 — Doubling a gives dot product 8 and doubles its norm. The normalized cosine remains 4/5.
+- `embp-robot-commands` · hint 1 — Cut, copy selects rows (2,1),(0,1); a fourth command adds two entries.
+- `emb-explain-lookup` · hint 1 — For each output coordinate, sum_j u_j E_jk equals E_ik because the sole nonzero coefficient is 1 at i.
+- `lev-accuracy-template` · hint 1, hint 2 — Using only the fresh subset, its correct count divided by 10, times 100, is its accuracy percentage.
+- `lev-win-template` · hint 1, hint 2 — The denominator is all 10 decisions. Assign score 1 to a win, 1/2 to a tie and 0 to a loss; multiply the mean by 100.
+- `ptp-window-predictions-template` · hint 1 — With no preceding token for the first target, each length-T window gives T−1 scored predictions, or n(T−1) total.
+- `ptp-stream-windows-template` · hint 1, hint 2 — Three markers add 3 to a+b+c. Taking the floor after dividing by 4 excludes the incomplete tail.
+- `ptp-compute-template` · hint 1 — The coefficient must include the dense training estimate 6. The original prompt gave only P,D; their units alone do not determine FLOPs. Revised stem supplies the approximation and 6ab is the result in units of 10¹⁸.
+- `ptp-gpu-days-template` · hint 1, hint 2 — 100 GPUs at 10¹⁴ FLOPs/s each supply 10¹⁶ FLOPs/s under the stated sustained rate. Divide C by that and by 86,400 to obtain days.
+- `ptp-scaling-template` · hint 1, hint 2 — After k factors of ten, modeled loss is L₀×0.9ᵏ. Rounding after all multiplications respects the requested precision.
+- `ptp-budget-split-template` · hint 1, hint 2 — Using the stated dense approximation, 6P×20P≈120P². Count parameters by taking the positive square root. Revised the stem to supply the missing compute assumption used in the hints.
+- `ptp-fine-tune-ratio-template` · hint 1, hint 2 — Same FLOPs per token in both stages lets that factor cancel; one fine-tuning pass processes conversations × 500 tokens.
+- `ptb-loop-transfer` · hint 1, hint 2 — At w=b=0 the residual is −4. The two slopes are −16 and −8. Simultaneously updating gives w=2,b=1; new prediction 5, squared error 1.
+- `cg-mul-add` · branch hints — The two terms sharing b contribute slopes a=2 and c=4. Writing f=(a+c)b gives slope 6 independently of the current b=−3.

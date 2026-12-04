@@ -1,7 +1,7 @@
 concept: mixture-of-experts
 version: 1
 objective: |
-  **Goal:** explain how a router chooses expert MLPs, count total and active parameters per token, and explain why training needs a load-balancing loss.
+  **Goal:** explain how a router chooses expert MLPs, count total and active parameters per token, and explain how a load-balancing loss encourages the router to share work across experts.
 recap:
   - concept: transformer-block
     text: "A transformer block combines attention with an MLP applied separately to each token's vector, using residual shortcuts and normalization around these parts."

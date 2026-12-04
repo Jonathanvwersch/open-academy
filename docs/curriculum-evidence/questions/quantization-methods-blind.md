@@ -1,0 +1,34 @@
+- `qzm-training-basics` — a — Quantisation-aware training
+- `qzm-training-self` — a — We want the candidates to preserve what the layer computes on the sample input.
+- `qzm-training-quality` — 6
+- `qzm-training-score` — 1
+- `qzm-training-code` — 1
+- `qzm-training-budget` — a — Choose integer weights by comparing the original and converted layer outputs on the samples.
+- `qzm-groups-basics` — a — A group's largest magnitude can be smaller than the largest magnitude in the whole row.
+- `qzm-groups-self` — a — Its group's scale equalled that weight, placing it one grid step from zero.
+- `qzm-groups-template` — 1
+- `qzm-groups-code` — 3
+- `qzm-groups-complete` — 4
+- `qzm-groups-storage` — 2
+- `qzm-split-basics` — a — It uses FP16 for the feature's activation column and the matching weights.
+- `qzm-split-self` — a — It set the scale for the remaining activations after the large activation moved to the other path.
+- `qzm-split-template` — 7
+- `qzm-split-code` — 2
+- `qzm-split-complete` — a — `any(abs(row[j]) > cutoff for row in rows)`
+- `qzm-split-shared` — -8
+- `qzm-recall-training-say` — PTQ converts a trained model, sometimes using calibration examples to choose codes or scales. QAT simulates quantization when computing predictions during training so floating-point weights can adapt to its effects.
+- `qzm-recall-training-contrast` — a — GPTQ
+- `qzm-recall-training-formula` — (y-q)^2
+- `qzm-recall-groups-say` — Divide weights into groups, usually adjacent portions of a row, and select a separate quantization scale for each group. Weights within one group share its grid spacing and integer code limits.
+- `qzm-recall-groups-contrast` — a — Use a separate scale per block with one shared code range.
+- `qzm-recall-groups-formula` — M/7
+- `qzm-recall-split-say` — If any input in a feature column exceeds the magnitude threshold, send that feature’s entire activation column and corresponding weights to FP16. Quantize the remaining features for INT8 products, rescale their contribution and add it to the FP16 contribution.
+- `qzm-recall-split-contrast` — a — Route large-magnitude activation features and matching weights to FP16.
+- `qzm-recall-split-formula` — p*s*t
+- `qzm-review-calibration` — a — A different set of prompts given to both the original and converted models.
+- `qzm-review-threshold` — a — Cutoff $20$ could leave large values on the INT8 grid and make its spacing wider.
+- `qzm-review-group-loss` — 0.25
+- `qzm-review-output` — 3
+- `qzm-review-zero` — 1
+- `qzm-review-feature` — 6
+- `qzm-final` — PTQ converts trained weights, while QAT exposes training predictions to quantization so they can adapt. Smaller-magnitude groups get finer grids when they use their own scale. LLM.int8() uses FP16 for an outlier feature’s activations and matching weights, uses INT8 for the rest and adds the recovered INT8 contribution to the FP16 one.

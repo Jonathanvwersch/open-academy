@@ -1,0 +1,25 @@
+- `ppl-score-basics` — a — How much probability the model gave the observed text per scored token.
+- `ppl-score-self` — b — We want a per-token score from a probability that combines two scored tokens.
+- `ppl-score-loss` — 5.29
+- `ppl-score-prefix` — 4
+- `ppl-score-product` — 5
+- `ppl-score-zero` — c — It makes perplexity infinite because the whole sequence probability is zero.
+- `ppl-score-bits` — 2
+- `ppl-eval-basics` — a — Score the finished model after training and model choices are complete.
+- `ppl-eval-self` — c — The new logs let us report a score on data that didn't influence the choice.
+- `ppl-eval-tokenizer` — a — They average surprise over different units of text.
+- `ppl-eval-leak` — c — A fresh set of tickets kept out of training and model choices.
+- `ppl-eval-compare` — 2.83
+- `ppl-eval-task` — b — Give both models the same questions and compare how well they answer.
+- `ppl-review-repeated` — 3
+- `ppl-review-nats` — 6
+- `ppl-review-length` — 3
+- `ppl-review-overlap` — a — Score a new test set with no training or development documents.
+- `ppl-review-targets` — b — The probability of `today` after `build passed`.
+- `ppl-recall-score-say` — Multiply the probabilities assigned to each actual next token given the true prefix. Raise the resulting sequence probability to minus one over the number of scored tokens to obtain perplexity.
+- `ppl-recall-score-contrast` — c — The perplexity.
+- `ppl-recall-score-formula` — exp(l)
+- `ppl-recall-eval-say` — Compare candidate models and choose settings with the development set, then score the chosen model on a separate, untouched test set to report final performance.
+- `ppl-recall-eval-contrast` — b — The text it reserved for development comparisons.
+- `ppl-recall-eval-units` — a — Give both models the same set of positions to score.
+- `ppl-final` — Use p(finished given tests), then p(overnight given tests finished), even if failed ranks first. Lower perplexity means greater geometric-mean probability assigned to the observed continuations. Compare on the same held-out logs, tokenizer, starting contexts, scored positions and aggregation.

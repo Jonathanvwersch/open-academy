@@ -1,0 +1,37 @@
+- `orth-line-projection-basics` — b — The vector on the line through $u$ that is closest to $x$.
+- `orthp-project-self-explain` — a — Dividing by $u^\top u$ makes the leftover orthogonal to $u$, giving $p=0.5u=(3,4)$.
+- `orthp-orthogonal-test` — -8
+- `orthp-negative-copies` — a — $u^\top x$ is negative, so $x$ points partly against $u$.
+- `orthp-project-template` — 6
+- `orthp-length-not-squared` — a — They should divide by $u^\top u=9$, which gives the projection $(5,0)$.
+- `orthp-leftover-template` — 15
+- `orthp-wall-distance` — 6
+- `orth-orthogonal-matrices-basics` — c — A square matrix whose columns have length 1 and are orthogonal.
+- `orthp-transpose-self-explain` — b — The first two checks show orthonormal columns, so $Q^\top Q=I$ and $Q^\top$ undoes $Q$.
+- `orthp-orthonormal-check` — c — $(0.8,0.6)$ and $(-0.6,0.8)$
+- `orthp-qtq-entry` — 7
+- `orthp-solve-template` — -10
+- `orthp-scaled-columns` — 0.16
+- `orthp-length-kept` — 7
+- `orthp-robot-frame` — 10
+- `orth-least-squares-basics` — d — The unknowns that make the sum of squared errors smallest.
+- `orthp-normal-self-explain` — a — $Ax=b$ has no solution here, and the normal equations give the $\hat x$ whose error is orthogonal to both columns.
+- `orthp-error-orthogonal` — a — $e$ is orthogonal to every column of $A$, so $A^\top e=0$.
+- `orthp-ata-entry` — 30
+- `orthp-intercept-template` — 3
+- `orthp-vertical-errors` — a — Least squares measures each error vertically, in $y$ at each $t$, and minimises their squares.
+- `orthp-shifted-fit` — 4
+- `orthp-sensor-fit` — 4.2
+- `orthp-unique-by-rank` — one — One line
+- `orthp-repeated-time-lines` — same-height — $y=4$ and $y=2t$
+- `orth-explain` — The closest achievable vector A*xhat is the orthogonal projection of b onto the columns' span. If the residual had a component within that span, moving toward it would reduce squared distance. Thus A transpose (b-A*xhat)=0, giving A transpose A*xhat=A transpose b. This minimizes the sum of squared residual entries.
+- `orth-recall-line-projection-say` — The projection is the closest point on the line through u to x, and the residual x-p is perpendicular to u.
+- `orth-recall-line-projection-contrast` — a — The number of copies of $u$ that make $p$.
+- `orth-recall-line-projection-formula` — u^T u
+- `orth-recall-orthogonal-matrices-say` — A real square matrix is orthogonal when its columns are mutually orthogonal unit vectors. Its transpose equals its inverse because Q transpose Q=I.
+- `orth-recall-orthogonal-matrices-contrast` — b — Its transpose times itself equals $25I$.
+- `orth-recall-orthogonal-matrices-formula` — Q^T
+- `orth-recall-least-squares-say` — Least squares minimizes the squared Euclidean norm of b-Ax. The fitted vector is the closest point to b in the column space of A, with residual orthogonal to it.
+- `orth-recall-least-squares-contrast` — c — The vertical gaps at the recorded times.
+- `orth-recall-least-squares-formula` — A^T b
+- `orthp-missing-input-coordinate` — 1

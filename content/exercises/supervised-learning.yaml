@@ -115,7 +115,7 @@ exercises:
         }
       - {
           id: b,
-          text: "Regression predicts a number, while classification labels a number as a category.",
+          text: "Regression predicts a number, while classification predicts a rounded measurement.",
           correct: false,
           feedback: "Classification predicts a category, not a rounded numeric value.",
         }
@@ -585,7 +585,7 @@ exercises:
         text: Setting B, because its misses add up to 30 against A's 40
         correct: false
         category: misapplied_technique
-        feedback: That compares absolute errors. Squaring makes B's single miss of 30 count as 900, more than A's four misses of 100 each.
+        feedback: That compares absolute errors. Squaring makes B's single miss of 30 count as 900, more than the combined squared error of 400 from A’s four misses of size 10.
       - id: d
         text: They fit equally well, because each setting's largest miss is a multiple of 10
         correct: false
@@ -1102,6 +1102,8 @@ exercises:
       - argmin_theta
       - arg min_theta
       - argmin_θ
+      - argmin over θ
+      - argmin over theta
       - arg min_θ
       - \arg\min
       - \arg\min_\theta

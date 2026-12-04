@@ -1,0 +1,45 @@
+- `rsp-span-basics` — b — The set of all their linear combinations.
+- `rspp-span-self-explain` — c — The first two components fix both amounts, and those amounts give a different third component.
+- `rspp-combination-template` — 10
+- `rspp-amounts-template` — 2
+- `rspp-in-span` — c — No, the required amounts give third component 7.
+- `rspp-span-line` — b — A line through the origin.
+- `rspp-led-mix` — 3
+- `rsp-independence-basics` — d — None is a linear combination of the others in the set.
+- `rspp-rank-self-explain` — a — Two pivots remain; column 3 equals column 1 plus column 2.
+- `rspp-dependent-pair` — c — $(2,-1)$ and $(-6,3)$.
+- `rspp-rank-fixed` — 2
+- `rspp-dependent-template` — 7
+- `rspp-pairs-trap` — b — The learner is wrong; the third vector is the sum of the first two.
+- `rspp-too-many` — d — No, their matrix has three rows and rank at most 3.
+- `rspp-duplicate-feature` — 2
+- `rsp-solutions-basics` — a — The span of its columns, containing every vector $Ax$.
+- `rspp-solutions-self-explain` — c — The system has a solution and rank 2 is less than the three unknowns.
+- `rspp-zero-row-count` — b — No solutions.
+- `rspp-reachable-template` — 9
+- `rspp-tall-unique` — d — Exactly one, because all three unknowns have pivots.
+- `rspp-free-template` — 7
+- `rspp-not-invertible` — b — Its rank is at most 2, so it is not invertible.
+- `rspp-robot-arm` — c — No, every possible output is a multiple of $(1,2)$.
+- `rsp-low-rank-basics` — a — Every column is a multiple of $u$, with at least one nonzero column.
+- `rspp-low-rank-self-explain` — d — Every column of $FG$ is a combination of the two columns of $F$.
+- `rspp-outer-entry-template` — 20
+- `rspp-storage-template` — 1800
+- `rspp-product-rank-bound` — 2
+- `rspp-dependent-factor` — b — The rank is at most 1 because all product columns are multiples of $(1,2,3)$.
+- `rspp-ratings-rank` — 20
+- `rsp-explain-rank` — Row-reduce A; the pivot count is its rank. Since b is in its column space a solution exists. With n unknowns, rank n leaves no free variable and gives a unique solution. If rank is less than n there is a nonzero null direction and infinitely many solutions over the reals.
+- `rsp-recall-span-say` — A linear combination scales each vector by its own scalar and adds the results. The span contains every vector produced as the coefficients vary.
+- `rsp-recall-span-contrast` — b — A plane through the origin.
+- `rsp-recall-span-formula` — c1*u+c2*v
+- `rsp-recall-independence-rank-say` — Vectors are independent when no nonzero set of coefficients can sum them to zero. Rank is the number of independent column directions, equal to the pivot count after row elimination.
+- `rsp-recall-independence-rank-contrast` — c — They are dependent because one is built from the others.
+- `rsp-recall-independence-rank-contrast2` — a — The largest number of independent columns of the matrix.
+- `rsp-recall-solutions-say` — A solution exists exactly when b belongs to the column space of A. With n columns it is unique if rank is n, since then its nullspace contains only zero.
+- `rsp-recall-solutions-contrast` — c — There are infinitely many solutions.
+- `rsp-recall-solutions-formula` — x1*a1+x2*a2
+- `rsp-recall-low-rank-say` — Each column of the product belongs to the span of the first factor's k columns, so rank is at most k. If k is small, storing k(m+n) entries in the two factors saves space compared with mn entries.
+- `rsp-recall-low-rank-contrast` — b — It is at most $k$, and may be smaller.
+- `rsp-recall-low-rank-formula` — k*(m+n)
+- `rspp-outer-product-rank` — 1
+- `rspp-speaker-settings` — infinitely-many-settings — Infinitely many sets of settings give those readings.

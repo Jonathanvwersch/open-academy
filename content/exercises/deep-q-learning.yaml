@@ -105,7 +105,7 @@ exercises:
     tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: "-1+0.9*min(q1,q2)",
+          answer_expr: "(9*min(q1,q2)-10)/10",
           category: misapplied_technique,
           feedback: "This chooses the smaller next-action value. Q-learning uses the maximum.",
         }
@@ -347,7 +347,7 @@ exercises:
         "abs(((pA-(-1+0.9*max(a1,a2)))^2+(pB-10)^2)/2-pB) > 0.000001",
         "abs(((pA-(-1+0.9*max(a1,a2)))^2+(pB-10)^2)/2-4.625) > 0.000001",
       ]
-    prompt: "A DQN minibatch has 2 moves and $\\gamma=0.9$. Move A has reward $(-1)$ and continues the episode. Its frozen next-state Q-values are ${{= a1 }}$ and ${{= a2 }}$, and its selected-action prediction is ${{= pA }}$. Move B ends its episode with reward 10 and selected-action prediction is ${{= pB }}$. What is the mean squared-error loss, rounded to two decimal places?"
+    prompt: "A DQN minibatch has 2 moves and $\\gamma=0.9$. Move A has reward $(-1)$ and continues the episode. Its frozen next-state Q-values are ${{= a1 }}$ and ${{= a2 }}$, and its selected-action prediction is ${{= pA }}$. Move B ends its episode with reward 10 and selected-action prediction is ${{= pB }}$. What is the mean squared-error loss? Round to the nearest hundredth, rounding a halfway value up."
     answer_expr: "floor((((10*pA+10-9*max(a1,a2))^2+(10*pB-100)^2)+1)/2)/100"
     tolerance: { abs: 0 }
     common_wrong:
@@ -424,7 +424,7 @@ exercises:
           id: a,
           text: "Nearby frames look alike; store transitions and sample random minibatches.",
           correct: true,
-          feedback: "Random replay mixes experiences from many times, so a minibatch is rarely a run of similar frames.",
+          feedback: "Random sampling can mix experiences from different times, reducing the dependence on consecutive frames.",
         }
       - {
           id: b,
@@ -538,12 +538,12 @@ exercises:
     tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: "-1+0.9*max(o1,o2)",
+          answer_expr: "(9*max(o1,o2)-10)/10",
           category: implementation_error,
           feedback: "This uses the trained Q-network for the target. Use the frozen target network.",
         }
       - {
-          answer_expr: "-1+0.9*min(t1,t2)",
+          answer_expr: "(9*min(t1,t2)-10)/10",
           category: misapplied_technique,
           feedback: "This takes the smaller target-network output. Q-learning uses the maximum.",
         }
@@ -631,7 +631,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      A game agent receives at most 1 reward per step and uses discount factor $\gamma=0.9$, so even an endless stream of best rewards has return at most 10. Its Q-values climb into the thousands. Which diagnosis fits, and what should you check first?
+      A game agent earns at most 1 point per step and uses discount factor $\gamma=0.9$, so even an endless stream of best rewards has return at most 10. Its Q-values climb into the thousands. Which diagnosis fits, and what should you check first?
     options:
       - {
           id: a,
@@ -746,7 +746,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Fill the blank with the mask for the future-value term. Each row lists the reward, the frozen network's largest next-state value, and a termination flag (1 if the task ends, 0 otherwise). The second row is an external timeout; the third reaches a true terminal."
+    prompt: "Fill the blank with a parenthesized subtraction using `1` and `terminated` to mask the future-value term. Each row lists the reward, the frozen network's largest next-state value, and a termination flag (1 if the task ends, 0 otherwise). The second row is an external timeout; the third reaches a true terminal."
     code: |
       batch = [(-1, 6.0, 0), (-1, 2.5, 0), (10, 8.0, 1)]
       gamma = 0.9
@@ -761,6 +761,7 @@ exercises:
         "(1.0 - terminated)",
         "(not terminated)",
         "(terminated == 0)",
+        "(0 == terminated)",
       ]
     solution: "Use `(1 - terminated)`. The timeout still bootstraps, giving targets 4.4, 1.25 and 10."
   - id: dqnl-targets-read

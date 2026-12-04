@@ -59,7 +59,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: An agent has pulled arm B of a slot machine four times, and it paid ${{=a}}$, $0$, $0$ and ${{=b}}$. The agent's estimate for an arm is built from the rewards that arm has paid so far. What is its estimate for arm B?
+    prompt: An agent has pulled arm B of a slot machine four times, and it paid ${{=a}}$, $0$, $0$ and ${{=b}}$. The agent uses all of an arm’s past pulls with equal weight to estimate its expected payout. What is its estimate for arm B?
     params:
       a: { min: 1, max: 9 }
       b: { min: 1, max: 9 }
@@ -101,7 +101,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: One pull says little about B's average. B's true average could easily be above $3.0$.
-    solution: Greedy means taking the higher estimate, so it pulls A. B's estimate comes from one random reward, and because the agent won't pull B again, it never finds out if B is better.
+    solution: Greedy means taking the higher estimate, so it pulls A. If A’s estimate stays higher, the agent will keep choosing A and B’s estimate will still rest on one pull.
   - id: xpl-trap-tried-once
     dimension: conceptual
     type: mc
@@ -190,7 +190,7 @@ exercises:
       - id: a
         text: With probability $\varepsilon$ it picks an action at random, and otherwise it takes the best-looking action.
         correct: true
-        feedback: That's the rule, so the agent mostly exploits but keeps trying every action now and then.
+        feedback: The random branch samples from all available actions. The other branch uses their current estimates.
       - id: b
         text: With probability $\varepsilon$ it takes the best-looking action, and otherwise it picks at random.
         correct: false
@@ -474,7 +474,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "An agent chooses one of two actions in a one-step game. Its expected return is between $0$ and $10$ under any policy. It optimizes expected return plus $100$ times the entropy of its action probabilities. How can that large bonus affect the choice probabilities?"
+    prompt: "An agent chooses one of two actions in a one-step game. Its expected return is between $0$ and $10$ under any policy. It optimizes expected return plus $100$ times the entropy of its action probabilities, measured in nats. How can that large bonus affect the choice probabilities?"
     options:
       - id: a
         text: It can favor picking the two actions with similar probabilities even when one earns more on average.
@@ -561,7 +561,7 @@ exercises:
           helping exploration continue.
         weight: 1
         required: true
-    exemplar: "A greedy agent can get stuck if an unlucky result makes a good action look bad. With probability $\\varepsilon$, an epsilon-greedy agent chooses randomly, so alternatives can still be tried in states it visits. An entropy bonus rewards spread-out action probabilities by adding $\\beta$ times the average entropy across the visited time steps."
+    exemplar: "A greedy agent can get stuck if an unlucky result makes a good action look bad. With probability $\\varepsilon$, an epsilon-greedy agent chooses randomly among the available actions. Otherwise it chooses the action with the highest estimate. An entropy bonus rewards spread-out action probabilities by adding $\\beta$ times the average entropy across the visited time steps."
   - id: xpl-recall-greedy-trap-say
     dimension: conceptual
     type: explain
@@ -580,7 +580,7 @@ exercises:
         weight: 1
         required: true
       - id: explore
-        criterion: Mention that exploring usually pays less now but improves an estimate, so later choices can be better.
+        criterion: Mention that exploring can mean choosing an action with a lower estimated payout to learn more about it for later choices.
         weight: 1
     exemplar: "A greedy agent always takes an action with the best estimate. If a good action pays badly the first time and the other estimates stay higher, the agent never tries it again and its estimate stays low."
   - id: xpl-recall-greedy-trap-contrast
@@ -616,7 +616,7 @@ exercises:
     knowledge_point: xpl-greedy-trap
     difficulty: 1
     est_minutes: 0.5
-    prompt: "An agent estimates each slot-machine arm's payout from its own pulls. Which number does it keep for each arm?"
+    prompt: "An agent estimates the expected payout of each slot-machine arm, giving equal weight to every recorded pull of that arm. Which statistic should it keep?"
     options:
       - id: a
         text: The average of the rewards that arm has paid so far

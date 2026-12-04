@@ -179,7 +179,7 @@ exercises:
         text: The expected return from taking action $a$ in every state from $s$ onwards.
         correct: false
         category: misunderstood_definition
-        feedback: Action $a$ is taken only once, in $s$. After that the agent follows $\pi$.
+        feedback: The first action is fixed at $a$. After that the agent follows $\pi$, which may choose $a$ again.
       - id: b
         text: The expected return from taking $a$ in state $s$ and then following $\pi$.
         correct: true
@@ -364,7 +364,7 @@ exercises:
         text: It is the reward of the best action plus the value of the next state.
         correct: false
         category: misunderstood_definition
-        feedback: Taking the best action is the optimality equation. The expectation equation averages over the policy's actions.
+        feedback: The expectation equation averages over the policy’s actions. The optimality equation chooses the action with the largest expected reward plus discounted continuation value.
       - id: d
         text: It is the one-step reward for the action the policy takes most often.
         correct: false
@@ -814,7 +814,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Fill in the quantity being averaged in the definition of the state value: $V^\\pi(s)=E\\big[\\underline{\\quad\\quad}\\mid s_t=s\\big]$. Use symbols or words."
     accept: [G_t, "G_{t}", Gt, Gₜ, G, return, discounted return, return from time t, G(t)]
-    regex: '^\s*(?:g(?:\s*_?\s*(?:\{\s*t\s*\}|t|ₜ)|\s*\(\s*t\s*\))?|(?:the\s+)?(?:discounted\s+)?return(?:\s+(?:(?:from|at|starting\s+at)\s+(?:(?:time|step)\s+)?t|g\s*_?\s*(?:\{\s*t\s*\}|t|ₜ)))?|(?:the\s+)?(?:sum\s+of\s+(?:the\s+)?)?discounted\s+future\s+rewards)\s*$'
+    regex: '^\s*(?:g(?:\s*_?\s*(?:\{\s*t\s*\}|t|ₜ)|\s*\(\s*t\s*\))?|(?:the\s+)?(?:discounted\s+)?return(?:\s+(?:(?:from|at|starting\s+at)\s+(?:(?:time|step)\s+)?t|g\s*_?\s*(?:\{\s*t\s*\}|t|ₜ)))?|(?:the\s+)?(?:sum\s+of\s+(?:the\s+)?)?(?:discounted\s+future|future\s+discounted)\s+rewards)\s*$'
     solution: "$V^\\pi(s)=E\\big[G_t\\mid s_t=s\\big]$: the expected return, given that the agent is in state $s$."
   - id: vf-recall-action-value-say
     dimension: conceptual

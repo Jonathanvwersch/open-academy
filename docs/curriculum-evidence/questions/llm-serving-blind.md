@@ -1,0 +1,44 @@
+- `lsv-batching-basics` — d — Between steps, it removes finished sequences and can fill their slots with waiting requests.
+- `lsv-batching-self-explain` — c — Static leaves slot 2 idle for 4 steps; continuous fills it with requests 3 and 4.
+- `lsv-batching-why-free` — b — Both batches read all 16 GB of weights once; the extra token maths adds little time.
+- `lsv-batching-throughput-template` — 12800
+- `lsv-batching-continuous-steps` — 5
+- `lsv-batching-faster-steps` — c — The step time can stay the same while refilling idle slots increases useful tokens per second.
+- `lsv-batching-busy-share` — 62.5
+- `lsv-batching-speech` — a — Replace each finished clip with a waiting clip at the next step.
+- `lsv-paging-basics` — d — A block table listing the sequence's physical cache blocks in token order.
+- `lsv-paging-self-explain` — c — Each paged request holds 512 slots for 500 tokens; each fixed reservation holds 2,048 slots.
+- `lsv-paging-blocks-template` — 9
+- `lsv-paging-waste` — a — 15 slots, when its last block contains only one token.
+- `lsv-paging-capacity-template` — 357
+- `lsv-paging-smaller-cache` — c — Each token keeps the same size; blocks avoid reserving memory for tokens that do not yet exist.
+- `lsv-paging-other-model` — 5079040
+- `lsv-parallel-basics` — a — Split individual matrix calculations across multiple GPUs.
+- `lsv-parallel-self-explain` — d — Each tensor-parallel GPU reads 8 GB of weights; each replica still reads all 16 GB.
+- `lsv-parallel-row-split` — 6
+- `lsv-parallel-step-time-template` — 2
+- `lsv-parallel-replicas` — a — Run additional model replicas on the available GPUs, each serving its own batches.
+- `lsv-parallel-expert-gpus` — d — GPUs 2 and 4.
+- `lsv-parallel-big-model` — c — Split its weight matrices with tensor parallelism over two or more GPUs.
+- `lsv-prefill-basics` — b — Splits a long prompt into pieces processed one per step alongside decoding sequences.
+- `lsv-prefill-self-explain` — a — Each token costs $1.6\times10^{10}$ FLOPs in this estimate, and $10$ ms allows $10^{13}$ FLOPs.
+- `lsv-prefill-time-template` — 24
+- `lsv-prefill-spikes` — c — Split long prompts into pieces processed over several steps.
+- `lsv-prefill-kv-copy` — 0.131072
+- `lsv-prefill-chunk-template` — 1000
+- `lsv-prefill-overnight` — d — Four replicas, each serving large continuously refilled batches.
+- `lsv-prefill-code-assistant` — c — Use separate prefill and decode GPUs, copying each prompt's KV cache between them.
+- `lsv-explain` — Refill free slots between steps so active sequences yield more useful tokens per shared pass. Allocate cache in blocks as the sequence grows to reduce unused reservations, allowing more active requests. Chunk long prompts to bound work per joint step, or isolate prefill on separate workers and transfer the prompt cache.
+- `lsv-recall-batching-say` — A completed request leaves between decode steps. A waiting request can use its slot immediately, increasing actual tokens produced per step even if step duration is unchanged.
+- `lsv-recall-batching-contrast` — a — The waiting request can join the reply still decoding.
+- `lsv-recall-batching-formula` — N/(D*t)
+- `lsv-recall-paging-say` — Allocate full blocks only as needed rather than reserving every sequence's allowed maximum. Only the final block may be partly empty; a filled token uses the same amount of K/V data.
+- `lsv-recall-paging-contrast` — c — Allocating space as each sequence grows
+- `lsv-recall-paging-formula` — T/S
+- `lsv-recall-parallel-say` — Tensor-parallel devices concurrently read smaller shards of the weights, shortening the ideal per-request read time compared with full replicas. Partial results must be exchanged and combined across devices.
+- `lsv-recall-parallel-contrast` — b — Split each weight matrix across the GPUs.
+- `lsv-recall-parallel-formula` — D/(N*W)
+- `lsv-recall-prefill-say` — Run prompt processing on prefill devices and token-by-token generation on decode devices. Transfer the prompt's KV cache to the decode device before it handles that request.
+- `lsv-recall-prefill-contrast` — b — Use chunked prefill.
+- `lsv-recall-prefill-formula` — max(r,c)
+- `lsv-paging-separated-holes` — b — Read four slots from block 5, then two from block 2.

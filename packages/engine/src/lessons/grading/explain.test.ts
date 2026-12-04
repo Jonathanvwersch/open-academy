@@ -1,20 +1,25 @@
-import { resolve } from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
-import { loadContentFromDirectory } from '../../course/load.js';
+import { describe, expect, it } from 'vitest';
 import { SelfCheckExplanationGrader } from './explain.js';
 import type { ExplainExercise } from './types.js';
 
 describe('SelfCheckExplanationGrader', () => {
-  let exercise: ExplainExercise;
-
-  beforeAll(async () => {
-    const content = await loadContentFromDirectory(resolve('content'));
-    const candidate = content.exercisesById.get('sgm-explain-training');
-    if (candidate?.type !== 'explain') throw new Error('Missing explain exercise');
-    expect(candidate.rubric.some(({ required }) => required === true)).toBe(true);
-    expect(candidate.rubric.some(({ required }) => required === false)).toBe(true);
-    exercise = candidate;
-  });
+  const exercise: ExplainExercise = {
+    id: 'explain-average',
+    type: 'explain',
+    role: 'core',
+    dimension: 'conceptual',
+    difficulty: 1,
+    est_minutes: 1,
+    lesson_only: false,
+    prompt: 'How do you compute an average?',
+    hints: [],
+    exemplar: 'Sum the values and divide by their count.',
+    rubric: [
+      { id: 'sum', criterion: 'Sum the values.', required: true, weight: 1 },
+      { id: 'divide', criterion: 'Divide by their count.', required: true, weight: 1 },
+      { id: 'example', criterion: 'Give a numerical example.', required: false, weight: 1 },
+    ],
+  };
 
   it('gives partial credit when some required criteria are selected', async () => {
     const requiredIds = exercise.rubric.filter(({ required }) => required).map(({ id }) => id);

@@ -602,7 +602,7 @@ exercises:
     exemplar: |
       The LSTM adds the old cell scaled by the forget gate and the candidate scaled by the input gate. Its hidden state is the output gate times the hyperbolic tangent of the updated cell.
     solution: |
-      The stored and exposed values follow separate calculations.
+      Add the forget-gated old cell to the input-gated candidate. Multiply the hyperbolic tangent of this updated cell by the output gate to form the hidden state.
 
   - id: lg-lstm-recall-contrast
     dimension: conceptual

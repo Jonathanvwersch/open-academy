@@ -1,0 +1,57 @@
+# Independent answers for pca
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `pca-centre-covariance-basics` — a. Sum matched centred products and divide by n−1.
+- `pcap-centre-self-explain` — a. In the worked rows same-sign deviations yield positive products, and at least one is nonzero.
+- `pcap-centre-row` — 4. Mean=24/4=6; 10−6=4.
+- `pcap-cov-sign` — a. (−6+0−6)/2=−6.
+- `pcap-cov-entry-template` — 8. (8+0+8)/2.
+- `pcap-cov-code-complete` — (n - 1) including parentheses, to keep entire sample denominator under division.
+- `pcap-cov-from-columns` — 8/3. Means 10 and 5; centred products 2,1,2,4? Recompute (1,2),(-1,-1),(2,1),(-2,-2) give 2+1+2+4=9, hence 3.
+- `pcap-cov-latency` — a. Off-diagonal 6 is proportional to sum of products and positive.
+- `pca-first-component-basics` — a. Unit direction maximizing variance of projected scores.
+- `pcap-first-self-explain` — a. Orthogonal eigendirections give variances 100 and 25; largest is 100.
+- `pcap-score-compute` — −2=4−6.
+- `pcap-variance-along-axis` — 11.28=.36×10+2×.6×.8×4+.64×6.
+- `pcap-check-eigen` — a. S(2,1)=(12,6), eigenvalue 6 vs 1 on perpendicular.
+- `pcap-second-component` — a. Dot with (−.8,.6) is zero and length one.
+- `pcap-sign-flip` — a. Direction sign can flip, changing all scores' signs but preserving variance.
+- `pcap-embedding-direction` — 7. Lower block eigenvalues 7 and 3, remaining 4.
+- `pca-project-reconstruct-basics` — a. Dot centred values with retained unit eigendirections.
+- `pcap-project-self-explain` — a. Projection reconstructs an offset from the mean; add the mean for original coordinates.
+- `pcap-score-new-user` — 10=.6×6+.8×8.
+- `pcap-rebuild-row` — a. (50,20)+5(.8,.6)=(54,23).
+- `pcap-recon-error-template` — 7=5+2, sum of dropped eigenvalues.
+- `pcap-project-code-read` — [4.0, 6.0]. Centred rows (5,0) and (0,10).
+- `pcap-new-example-bug` — Line 4/a. Centre each feature with its learned mean, yielding (6,8).
+- `pcap-embedding-storage` — 89984. 1000×50+50×784+784=89984.
+- `pca-choose-k-basics` — a. λm divided by the sum of eigenvalues.
+- `pcap-choose-self-explain` — a. Orthogonality preserves total squared length, equivalently covariance trace is invariant under an orthogonal basis change.
+- `pcap-pve-compute` — 0.6=6/10.
+- `pcap-cumulative-template` — 0.84=21/25.
+- `pcap-scree-elbow` — 2. The dominant first two explain 80% and the remaining terms form a flat tail.
+- `pcap-total-from-diagonal` — 0.86. Eigenvalues solve λ²−7λ+6=0, so largest 6 of total 7.
+- `pcap-standardise-units` — a. Covariance is bounded by sqrt(250000×.04)=100, tiny relative to the difference in variances; the leading axis aligns with latency.
+- `pcap-embedding-pve` — 20=80−60.
+- `pcap-pve-code-read` — 2 0.85. Cumulative proportions .6 then .85.
+- `pcap-standardise-code` — (x - m) / s
+- `pca-explain-pipeline` — Centre columns, compute sample covariance, take top k orthonormal eigenvectors, and store each centred row's dot products with them. Unit direction u gives variance uᵀSu, maximized successively by covariance eigenvectors in descending eigenvalue order under orthogonality. Pick the smallest k meeting a desired cumulative explained-variance or reconstruction-error threshold.
+- `pca-recall-centre-covariance-say` — The sample covariance matrix CᵀC/(n−1) uses column-centered rows. Diagonal entries measure individual feature sample variances and off-diagonals measure how features vary together.
+- `pca-recall-centre-covariance-contrast` — a. Matched products of two distinct centred features characterize covariance.
+- `pca-recall-centre-covariance-formula` — P/(n-1).
+- `pca-recall-first-component-say` — It is a unit direction maximizing projected sample variance, found as a unit eigenvector associated with the largest covariance eigenvalue.
+- `pca-recall-first-component-contrast` — a. Largest eigenvalue maximizes the Rayleigh quotient.
+- `pca-recall-first-component-formula` — a^2*p+2*a*b*q+b^2*r.
+- `pca-recall-project-reconstruct-say` — Centre and project onto the retained orthonormal axes to get k scores, then reconstruct with the fitted mean plus sum of scores times directions. SSE/(n−1) equals the sum of discarded eigenvalues.
+- `pca-recall-project-reconstruct-contrast` — a. Projection onto the discarded subspace preserves exactly its sum of variances after the n−1 normalization.
+- `pca-recall-project-reconstruct-formula` — m1+a*z.
+- `pca-recall-choose-k-say` — PVE is a component's eigenvalue divided by total eigenvalue sum. Retain the smallest leading set whose cumulative PVE meets the desired threshold.
+- `pca-recall-choose-k-contrast` — a. Eigenvalue divided by trace is the component's variance share.
+- `pca-recall-choose-k-formula` — a/(a+b+c).
+- `pcap-review-no-labels` — a. PCA finds the top 10-dimensional linear subspace by captured variance without labels.
+- `pcap-review-pve-meaning` — a. Sixty percent of total feature variance is projected on that direction.
+- `pcap-review-recon-error` — 2. Only the last eigenvalue is dropped.
+- `pcap-review-score` — 7=(10−5)×.8+(7−2)×.6.
+- `pcap-review-score-code` — 7.0. The two terms 4 and 3 sum to 7.
+- `pcap-review-pve-code` — sum(eigenvalues).

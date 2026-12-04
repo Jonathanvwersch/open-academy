@@ -199,7 +199,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "For ${{=k^2}}$ independent response times under unchanged conditions, the sample standard deviation is ${{=s}}$ seconds. Estimate the standard error of the mean in seconds."
+    prompt: "For ${{=k^2}}$ independent response times under unchanged conditions, the sample standard deviation in seconds is ${{=s}}$. Estimate the standard error of the mean in seconds."
     params:
       k: { min: 5, max: 10, step: 5 }
       s: { min: 1, max: 4, step: 1 }
@@ -235,7 +235,7 @@ exercises:
           id: a,
           text: It becomes one quarter as large.,
           correct: false,
-          feedback: "Standard error scales with the square root of the count, not directly with the count.",
+          feedback: "With the individual spread fixed, standard error is inversely proportional to the square root of the count.",
           category: math_error,
         }
       - {
@@ -265,12 +265,12 @@ exercises:
         correct: true
         feedback: "Repeating the same prompt supplies no additional independently sampled prompt."
       - id: b
-        text: "The copies provide 100 independent observations from 100 model runs."
+        text: "The runs provide evidence from 100 independently sampled prompts."
         correct: false
         category: misapplied_technique
-        feedback: "Separate model runs on copies of the same observation do not create independent samples of prompt."
+        feedback: "All 100 runs use the same sampled prompt."
       - id: c
-        text: "The copies provide 10 independent observations after taking a square root."
+        text: "The runs provide evidence from 10 independently sampled prompts after taking a square root."
         correct: false
         category: misunderstood_definition
         feedback: "The square root controls how standard error scales with an independent sample count; it cannot create independence."
@@ -393,11 +393,11 @@ exercises:
       - id: a
         text: "The observed improvement is 0.2; these small samples leave the long-run difference uncertain."
         correct: true
-        category: incorrect_reasoning
         feedback: "The rate difference is 0.9 minus 0.7, but the samples are too small for the interval approximation."
       - id: b
         text: "The observed improvement is 0.2; comparing these rates establishes a positive long-run difference."
         correct: false
+        category: incorrect_reasoning
         feedback: "A higher observed rate in a small sample can arise through sampling variation."
       - id: c
         text: "The observed improvement is 2/9; comparing the success counts establishes a positive long-run difference."
@@ -709,7 +709,7 @@ exercises:
     knowledge_point: ds-centre-spread
     difficulty: 1
     est_minutes: 0.5
-    prompt: "For $n$ observations, let $Q$ be the sum of their squared distances from the sample mean. Write the sample variance."
+    prompt: "For $n>1$ observations, let $Q$ be the sum of their squared distances from the sample mean. Write the sample variance."
     answer: "Q/(n-1)"
     variables: { "Q": [0, 30], "n": { "values": [2, 3, 8, 20] } }
     solution: "Sample variance divides the squared-distance sum by one less than the count: $Q/(n-1)$."
@@ -824,7 +824,7 @@ exercises:
     knowledge_point: ds-compare-rates
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, how do we estimate an update's improvement in success rate, and what does a suitable difference interval excluding zero support?"
+    prompt: "In one or two sentences, how do we estimate an update's improvement in success rate? State when the two-standard-error interval applies and what excluding zero supports."
     rubric:
       - id: point1
         criterion: "State that improvement is the updated rate minus the original rate."

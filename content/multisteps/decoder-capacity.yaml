@@ -31,7 +31,7 @@ parts:
       solution: "Multiply keys and values, layers, heads, width, tokens and bytes: $2(2)(1)(4)(10)(2)=320$."
       answer: 320
       tolerance:
-        abs: 1.0e-06
+        abs: 0
   - concept: quantization
     exercise:
       id: decoder-capacity-part-3
@@ -44,4 +44,4 @@ parts:
       solution: Each weight saves three bytes, giving $800(3)=2400$.
       answer: 2400
       tolerance:
-        abs: 1.0e-06
+        abs: 0

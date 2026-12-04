@@ -239,7 +239,7 @@ concepts:
   - {
       id: autoencoders,
       title: "Autoencoders and latent representations",
-      description: "Compressing an input into a short latent vector and reconstructing it; the latent space that world models and policies predict in.",
+      description: "Encoding an input as a shorter vector and reconstructing it. A world model can predict the next vector, and a policy can use the vector to choose an action.",
       difficulty: 3,
       est_minutes: 30,
       goal_weight: 2,

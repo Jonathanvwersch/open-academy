@@ -1,0 +1,47 @@
+# value-functions blind solutions
+
+Seed 1. Recorded from learner-visible packets before opening the keys.
+
+- `vf-state-value-basics` — b — The expected discounted return from state $s$ when the agent follows policy $\pi$.
+- `vfp-start-self-explain` — a — It arrives two steps after the first reward, so it is shrunk by $\gamma$ twice.
+- `vfp-goal-cell-value` — 0
+- `vfp-start-value-template` — 2.25 = −1−.5+.25×15.
+- `vfp-policy-changes-value` — a — A state's value depends on the policy that is followed from that state.
+- `vfp-discount-first-reward` — a — The first reward should not be discounted, so the value is $-1+0.9\times10=8$.
+- `vfp-game-two-outcomes` — 6 (equal chances of 9 and 3).
+- `vf-action-value-basics` — b — The expected return from taking $a$ in state $s$ and then following $\pi$.
+- `vfp-wall-self-explain` — a — Moving into the wall leaves the character on tile 1, and it follows the policy from there.
+- `vfp-q-one-step-template` — 2.8
+- `vfp-v-from-q-template` — 3.2
+- `vfp-q-reveals-better` — a — Moving right on tile 3 would collect more return than the policy does, so the policy can be improved.
+- `vfp-q-left-forever` — a — After the first move left, the agent follows "always move right" again, so the value is $-1+0.9\times6.2=4.58$.
+- `vfp-arm-three-actions` — 3.4 from 3+.6−.2.
+- `vf-bellman-expectation-basics` — b — It is the average of the one-step reward plus the discounted next-state value.
+- `vfp-backup-self-explain` — a — Those are the chances that the policy moves right and left on tile 2.
+- `vfp-next-cell-value-template` — 4
+- `vfp-backup-policy-template` — 4.76 from −1+.9(.8×8).
+- `vfp-first-backup-meaning` — a — The backup used tile 3's estimate of $0$, which hasn't learned about the $+10$ yet.
+- `vfp-slippery-backup` — 8.7 = 8+.2(−1+.9×5).
+- `vfp-goal-value-mistake` — a — The value of tile 4 is $0$, because the episode ends there, so the backup gives $10$.
+- `vfp-arm-retry-backup` — 3.8 = .6×5+.4×2.
+- `vf-bellman-optimality-basics` — b — The largest expected return that any policy can collect from state $s$.
+- `vfp-sweep-self-explain` — a — The optimality equation keeps the value of the best action, and moving right is worth more.
+- `vfp-average-or-max` — a — Use the larger look-ahead value, $7.1$.
+- `vfp-optimal-backup-template` — 4.4
+- `vfp-slow-spread` — a — Each backup looks one step ahead, so the $+10$ moves back only one tile per sweep.
+- `vfp-wall-q-star` — 11.87 = −1+.9×14.3.
+- `vfp-greedy-reward-mistake` — a — The learner ignored where each move leads; $Q^*(2,\text{right})=8$ and $Q^*(2,\text{left})=4.58$.
+- `vfp-drone-land-or-fly` — 4.5
+- `vf-explain-values` — V is expected discounted return starting in s under π. Q fixes the first action, then uses π. For a backup average r+γV(next) over actions drawn from π and outcomes drawn from the dynamics.
+- `vf-recall-state-value-say` — Expected discounted return from s following π. The policy controls which actions are chosen and therefore the distribution of future rewards.
+- `vf-recall-state-value-contrast` — a — Yes, because the later actions can lead to different rewards
+- `vf-recall-state-value-formula` — G_t (discounted return under π).
+- `vf-recall-action-value-say` — Expected discounted return starting with action a in s and following π thereafter.
+- `vf-recall-action-value-contrast` — a — Move right once, then always move left
+- `vf-recall-action-value-formula` — r+gamma*v
+- `vf-recall-bellman-expectation-say` — V equals expected immediate reward plus discounted next-state value under the policy and environment. One backup replaces the estimate with this average computed from current estimates.
+- `vf-recall-bellman-expectation-contrast` — a — Between the two action values, closer to right
+- `vf-recall-bellman-expectation-formula` — -1+gamma*(p*x+(1-p)*y)
+- `vf-recall-bellman-optimality-say` — Maximum expected return achievable from s. Average r+γV*(next) over outcomes for each action, then take the largest action expectation.
+- `vf-recall-bellman-optimality-contrast` — a — Pick the move with the largest $r+\gamma V^*(s')$
+- `vf-recall-bellman-optimality-formula` — max over a

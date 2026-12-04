@@ -22,7 +22,7 @@ questions:
     prompt: What evidence do the authors give that this design is fast enough and that people want it?
   - id: limitations
     kind: limitations
-    prompt: Running code line by line in Python has costs. Which ones do the authors admit, and which ones do they leave out?
+    prompt: Consider the CPU and GPU trace in Figure 1. If each GPU operation finished before Python dispatched the next one, what would happen to throughput?
 summary:
   prompt: In about five sentences, explain to a classmate what problem this paper tackles, its key idea, the main evidence that it works, and one limitation.
   rubric:
@@ -42,4 +42,4 @@ summary:
       criterion: Names a real limitation, e.g. Python overhead, harder whole-program optimisation, or that the authors evaluate their own tool
       weight: 1
       required: false
-  exemplar: PyTorch's authors wanted a library where a model is just ordinary Python code that runs line by line, because earlier libraries made you build a fixed graph first, which was hard to write and debug. As the code runs, PyTorch's autograd records the tensor operations needed for differentiation along the path Python takes. During the backward pass it uses that record to compute gradients, including through the iterations and branches that actually ran. Speed comes from running each operation in optimised C++ and GPU code, sending GPU work without waiting, and reusing GPU memory with a caching allocator. They show its training speed is close to the fastest libraries of the time and that researchers adopted it quickly. A limitation is that they benchmark their own tool, and running Python line by line makes some whole-program optimisations harder.
+  exemplar: PyTorch's authors wanted a library where a model is just ordinary Python code that runs line by line, because static-graph libraries made you build a fixed graph first, which was hard to write and debug. As the code runs, PyTorch's autograd records the tensor operations needed for differentiation along the path Python takes. During the backward pass it uses that record to compute gradients, including through the iterations and branches that actually ran. Speed comes from dispatching tensor operations to optimized native kernels, sending GPU work without waiting, and reusing GPU memory with a caching allocator. They show its training speed is close to the fastest libraries of the time and that researchers adopted it quickly. A limitation is that they benchmark their own tool, and running Python line by line makes some whole-program optimisations harder.

@@ -1,0 +1,47 @@
+# Independent answers for partial-derivatives
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `lab-gc-fixed-coordinate` — 3. Holding y=3 gives 3x+9, slope 3.
+- `pd-hold-fixed-basics` — a. Move one input and freeze the rest.
+- `pd-compute-basics` — b. It is the slope along x with y fixed at the selected point.
+- `pd-many-inputs-basics` — a. Bias changes prediction by one per unit, so slope is 2e.
+- `pd-check-1` — 2*x*y+4*y^3.
+- `pd-y` — x^2+12*x*y^2.
+- `pd-residual` — 18. e=3, ∂e/∂w=3, 2×3×3.
+- `pd-review-exp` — 2*b*exp(a)+a.
+- `pd-concept` — a. Hold all remaining parameters and observations fixed.
+- `pd-explain` — At this house, an increase in size has a local rate of +28 thousand pounds per ten m² holding age fixed. Increasing age has local rate −3 thousand pounds per year holding size fixed. Moving both would mix their effects.
+- `pdp-meaning` — a. The conditional rate of price change with size at constant age.
+- `pdp-house-rate` — 30. 33−0.1×30.
+- `pdp-why-freeze` — a. Freeze the other axes to isolate the y effect.
+- `pdp-sign` — a. Approximate change (−3)×1 thousand.
+- `pdp-nudge-check` — 12.02. (18.1202−18)/0.01.
+- `pdp-how-many` — a. Three inputs give three coordinate slopes.
+- `pdp-compute-x` — 6*x*y-5*y.
+- `pdp-value-template` — 96. 8×3×4.
+- `pdp-why-zero` — a. With y constant exp(y) does not vary along x.
+- `pdp-exp-log` — exp(x)+x/y.
+- `pdp-product` — y*exp(x)*(2*x+x^2).
+- `pdp-compute-y` — 8*x^3*y-7.
+- `pdp-gap-w` — 2*x*(w*x+b-y).
+- `pdp-gap-template` — 88. e=11, 2×11×4.
+- `pdp-gap-b` — −4. e=6+1−9=−2; 2e.
+- `pdp-why-data-fixed` — a. Keep the observed example fixed and vary fitted parameters.
+- `pdp-turn-dial` — a. For a small fixed magnitude h, decrements give −18h versus −6h, and increments raise the loss.
+- `pdp-three-inputs` — x*y-1.
+- `pdp-flat-weight` — 6. 2a−4×3=0.
+- `pdp-sensor-gain` — −8. e=−1; 2e×4=−8.
+- `pdp-freeze-self-explain` — c. x=1.5 means x² is constant as y varies.
+- `pdp-constant-factor-self-explain` — b. y is a fixed multiplicative factor.
+- `pdp-error-rate-self-explain` — d. On this house each extra weight unit adds one input value 2 to the error.
+- `pdp-bias-zero` — 20. Predictor before bias is 300+30−20=310 and zero residual requires b=20.
+- `pd-recall-fixed-say` — It is the local change in output per unit of x. All other inputs retain their current values.
+- `pd-recall-fixed-contrast` — c. Vary x with y fixed.
+- `pd-recall-fixed-formula` — f(x+h,y).
+- `pd-recall-compute-say` — Keep a fixed multiplier when differentiating the varying factor. A term containing only fixed inputs has zero derivative.
+- `pd-recall-compute-contrast` — b. y multiplies x² and 5y is constant in x.
+- `pd-recall-compute-formula` — 3*x^2*y.
+- `pd-recall-model-say` — Training adjusts w and b. It holds the measured feature x and recorded target y fixed to evaluate the loss on the same example.
+- `pd-recall-model-contrast` — a. The weight derivative ∂L/∂w gives its local response.
+- `pd-recall-model-formula` — 2*x*(w*x+b-y).

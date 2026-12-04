@@ -203,10 +203,10 @@ exercises:
     common_wrong:
       - answer_expr: (g1+g2)/2
         category: math_error
-        feedback: That gives both returns equal weight.
+        feedback: Multiply each return by its own probability and include both weighted terms.
       - answer_expr: q*g1
         category: math_error
-        feedback: That leaves out the other possible return.
+        feedback: Multiply each return by its own probability and include both weighted terms.
   - id: pgp-why-no-formula
     dimension: conceptual
     type: mc
@@ -420,9 +420,7 @@ exercises:
     prompt:
       A slot-machine policy has true expected-payout slope $+0.5$. One pull gives a slope estimate
       of $-0.5$. A learner says the method is broken. What explains this?
-    solution:
-      A single estimate can point the wrong way. Averaging estimates drawn from the current policy
-      gives the true slope.
+    solution: A single estimate can point the wrong way. The expectation under the current policy equals the true slope; a finite sample average can differ.
     options:
       - id: a
         text: The learning rate is too large; reducing it fixes the sign of the estimate.
@@ -483,8 +481,8 @@ exercises:
     prompt: >-
       A language model samples a reply from policy $\pi_\theta$ with parameters $\theta$. A person gives that reply reward $R$. Which is a one-sample estimate of the gradient of expected reward with respect to $\theta$?
     solution:
-      The estimate is reward times the gradient of the sampled reply log probability. Averaging
-      over current-policy replies gives the expected-reward gradient.
+      The estimate is reward times the gradient of the sampled reply log probability. Its expectation
+      over current-policy replies equals the expected-reward gradient.
     options:
       - id: a
         text: $R$ times the sampled reply log probability, without a gradient.
@@ -640,21 +638,21 @@ exercises:
       Give the exact value.
     solution: Each right has log-probability slope $0.5$, so their sum is $1.5$. The new parameter is $0+{{=eta}}\times6.2\times1.5={{=9.3*eta}}$.
     tolerance:
-      abs: 0.001
-    answer_expr: 9.3*eta
+      abs: 0
+    answer_expr: round(9.3*eta, 3)
     params:
       eta:
         min: 0.01
         max: 0.1
         step: 0.01
     common_wrong:
-      - answer_expr: -9.3*eta
+      - answer_expr: round(-9.3*eta, 3)
         category: math_error
         feedback: That takes a descent step.
-      - answer_expr: 6.2*eta
+      - answer_expr: round(6.2*eta, 3)
         category: math_error
         feedback: That leaves out the slope sum.
-      - answer_expr: 1.5*eta
+      - answer_expr: round(1.5*eta, 3)
         category: math_error
         feedback: That leaves out the return.
   - id: pgp-goal-pushed-down
@@ -860,10 +858,10 @@ exercises:
     common_wrong:
       - answer_expr: g*(1-p)
         category: math_error
-        feedback: That leaves out the baseline.
+        feedback: Subtract the baseline from the payout and multiply by B’s log-probability slope, one minus p.
       - answer_expr: (g-b)*p
         category: math_error
-        feedback: That uses p in place of B's log-probability slope.
+        feedback: Subtract the baseline from the payout and multiply by B’s log-probability slope, one minus p.
   - id: pgp-why-same-average
     dimension: conceptual
     type: mc
@@ -1051,7 +1049,7 @@ exercises:
       - id: unknown
         criterion: Mention that the agent isn't told the world's rules, so it can't write $J$ as a formula and has to estimate the slope from played episodes.
         weight: 1
-    exemplar: "$J(\\theta)=E[G_0]$ is the policy's expected return from the start, its average return over many episodes. Gradient ascent raises it by stepping $\\theta$ along the slope, $\\theta_{\\text{new}}=\\theta+\\eta\\,\\nabla_\\theta J$."
+    exemplar: "$J(\\theta)=E[G_0]$ is the policy's expected return from the start, its average return over many episodes. Gradient ascent aims to raise it by stepping $\\theta$ along the slope, $\\theta_{\\text{new}}=\\theta+\\eta\\,\\nabla_\\theta J$."
   - id: pg-recall-score-contrast
     dimension: conceptual
     type: mc
@@ -1087,7 +1085,7 @@ exercises:
     common_wrong:
       - answer: "theta - eta*g"
         category: misapplied_technique
-        feedback: Subtracting is gradient descent, which lowers the score. Gradient ascent adds the step.
+        feedback: Subtracting steps in the descent direction. Gradient ascent adds the step.
     solution: "Gradient ascent steps along the slope: $\\theta_{\\text{new}}=\\theta+\\eta g$."
   - id: pg-recall-log-trick-say
     dimension: conceptual
@@ -1107,7 +1105,7 @@ exercises:
         weight: 1
         required: true
       - id: single
-        criterion: Mention that one estimate can point the wrong way, and only the average of many is the true slope.
+        criterion: Mention that one estimate can point the wrong way even though its expectation equals the true slope.
         weight: 1
     exemplar: "The trick says $\\nabla_\\theta\\pi_\\theta(a)=\\pi_\\theta(a)\\,\\nabla_\\theta\\ln\\pi_\\theta(a)$. Then every term of the slope is weighted by its action's probability, so the slope is the average of $G\\,\\nabla_\\theta\\ln\\pi_\\theta(a)$ over the actions the policy picks."
   - id: pg-recall-log-trick-contrast

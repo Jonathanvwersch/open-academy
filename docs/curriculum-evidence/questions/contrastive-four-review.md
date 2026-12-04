@@ -1,0 +1,8 @@
+# contrastive-four grader review
+
+[Recorded blind answers](contrastive-four-blind.md). All deterministic submissions below use the course grader. Explanation scores use its criterion-based self-check.
+
+- `clo-equal-negatives` — Blind 0.24. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: Positive scaled logit 2 competes with two zeros, giving ln(1+2*exp(-2))=.23954. Skipping scaling gives ln(1+2 exp(-.6)) ≈ .74. Adding the anchor self-logit 1/.3 to the denominator gives 1.62.
+- `clo-sentence-pairs` — Blind 1.17. Checked 1 fixed case with adjacent submissions ±0.01 and 3 authored wrong-answer feedback submissions. Field review: Eight views include one excluded anchor, one positive with logit 1 and six negatives at zero. The loss is ln(1+6/e)=1.16542. Seven negatives give ln(1+7/e) ≈ 1.27. Including the self logit 2 gives 1.78. Omitting temperature gives ln(1+6 exp(-.5)) ≈ 1.53.
+- `clc-zero-shot-prob` — Blind 0.67. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: Scaled scores 5,4,3 give dog probability 1/(1+exp(-1)+exp(-2))=.66524. Unscaled softmax gives .35. Plain division .25/(.25+.20+.15) gives .42. Neither matches the scaled softmax.
+- `clc-row-loss` — Blind 0.31. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: For T1 compare its matching I1 (.9) and competing I2 (.4), not I1's alternative caption. The scaled logit gap is 1 and loss ln(1+exp(-1))=.31326. Using both captions for I1 gives a logit gap 1.4 and rounded loss .22. Omitting the temperature leaves a gap .5 and loss .47.

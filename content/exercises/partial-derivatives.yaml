@@ -78,7 +78,7 @@ exercises:
           correct: false,
           feedback: "$y$ is held fixed. The formula says how fast $f$ changes as $x$ moves.",
         }
-    solution: "A partial-derivative formula is itself a function of the inputs. Put in any point $(x, y)$ to get the slope of $f$ along $x$ there."
+    solution: "A partial-derivative formula is itself a function of the inputs. At each point $(x,y)$ where the partial exists, the formula gives the slope of $f$ along $x$."
   - id: pd-many-inputs-basics
     dimension: conceptual
     type: mc
@@ -467,7 +467,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "For $g(x, y) = y\\,e^x + x\\ln y$, give $\\frac{\\partial g}{\\partial y}$ Use `exp(x)` for $e^x$."
+    prompt: "For $g(x, y) = y\\,e^x + x\\ln y$, give $\\frac{\\partial g}{\\partial y}$. Use `exp(x)` for $e^x$."
     answer: "exp(x) + x/y"
     variables: { x: [-1, 1], y: [0.5, 3] }
     common_wrong:
@@ -711,7 +711,7 @@ exercises:
           feedback: "That is the calibration error $gr + c - t$. Multiply by 2 and by $r$ to get the partial in $g$.",
         }
     hints:
-      - "The reading $r$ and the distance $t$ are recorded facts; $g$ and $c$ are the adjustable numbers."
+      - "The input $r$ and target $t$ are recorded values. The adjustable parameters are $g$ and $c$."
       - "Hold $c$ fixed: $\\frac{\\partial f}{\\partial g} = 2(gr + c - t)\\,r$."
     solution: |
       Treat $r$, $t$ and $c$ as fixed and differentiate with respect to $g$:
@@ -769,7 +769,7 @@ exercises:
         text: "Both inputs are differentiated at once, and the two separate results are then multiplied together."
         correct: false
         category: misunderstood_definition
-        feedback: "Only $x$ moves in $\\partial f/\\partial x$. Differentiating $y$ too would give $2x\\cdot1$, not $2xy$."
+        feedback: "Only $x$ changes. If $y=5$, for example, the slope of $5x^2$ is $10x$, so the fixed factor matters."
       - id: b
         text: "$y$ is held fixed, so it is a constant factor that stays in place, like the $5$ in $5x^2$."
         correct: true
@@ -961,7 +961,7 @@ exercises:
     knowledge_point: pd-many-inputs
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, for the loss $L=(wx+b-y)^2$ of a house-price model, which quantities can training change, and why are $x$ and $y$ held fixed?"
+    prompt: "In one or two sentences, for a house-price model with area $x$, recorded price $y$ and loss $L=(wx+b-y)^2$, which quantities can training change, and why are $x$ and $y$ held fixed?"
     rubric:
       - id: point1
         criterion: "State that training adjusts the weight $w$ and bias $b$."

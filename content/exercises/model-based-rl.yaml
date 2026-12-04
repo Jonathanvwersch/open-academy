@@ -60,7 +60,7 @@ exercises:
     dimension: implementation
     difficulty: 2
     est_minutes: 2
-    prompt: "Complete the lookup so this job scheduler's deterministic model returns the outcome for the supplied state and action. Type the full lookup expression."
+    prompt: "Complete the lookup so this job scheduler's deterministic model returns the outcome for the supplied state and action. Use square brackets to index the dictionary with a tuple of the two arguments."
     code: |
       model = {("queued", "run"): ("done", 5),
                ("queued", "wait"): ("queued", 0)}

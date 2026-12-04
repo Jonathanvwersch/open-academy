@@ -26,10 +26,10 @@ questions:
     kind: limitations
     prompt: What does the paper leave open? Think about cost as sequences get long, and about the positional encoding choice.
 summary:
-  prompt: In about five sentences, explain to a classmate what problem this paper tackles, its key idea, the main evidence that it works, and one limitation.
+  prompt: In about five sentences, explain to a classmate how the Transformer trains on multiple positions in parallel, how its attention heads choose which values to combine in the encoder and decoder, one translation result, and one limitation.
   rubric:
     - id: r1
-      criterion: States that the paper replaces recurrence with attention alone, so sequences can be processed in parallel
+      criterion: States that the paper replaces recurrence with attention alone, so positions can be processed in parallel during training
       weight: 2
       required: true
     - id: r2
@@ -37,7 +37,7 @@ summary:
       weight: 2
       required: true
     - id: r3
-      criterion: "Describes the evidence: the Transformer surpassed earlier ensembles on WMT 2014 English-German and set a single-model BLEU record on English-French at lower training cost"
+      criterion: "Describes the evidence: gives a reported translation result, such as surpassing earlier ensembles on WMT 2014 English-German or setting a single-model BLEU record on English-French"
       weight: 1
       required: false
     - id: r4

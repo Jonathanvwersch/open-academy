@@ -117,7 +117,7 @@ exercises:
       - id: a
         text: Crops of one photo usually share its colours, so the encoder can match views by colour alone
         correct: true
-        feedback: The SimCLR authors found this shortcut and fixed it by adding random colour changes to the crops.
+        feedback: The SimCLR authors found that colour distributions could identify matching crops. Adding random colour changes improved the learned representations in their experiments.
       - id: b
         text: Cropping removes the labels the loss needs
         correct: false
@@ -126,7 +126,7 @@ exercises:
         text: The batch has too many negatives, so the loss cannot fall
         correct: false
         feedback: The loss did fall quickly. The problem is what the encoder used to make it fall.
-    solution: If both views keep the photo's colours, the encoder can pair them by comparing colours, which says little about the objects in the photo. Adding random colour changes removes that clue, so the encoder has to use shapes and content instead.
+    solution: If both views keep the photo's colours, the encoder can pair them by comparing colours, which says little about the objects in the photo. Adding independent random colour changes makes this cue less reliable and encourages the encoder to use other features.
   - id: clp-autoencoder-target
     dimension: conceptual
     type: mc
@@ -146,7 +146,7 @@ exercises:
       - id: c
         text: Both rebuild the photo pixel by pixel; the contrastive encoder also compares views
         correct: false
-        feedback: A contrastive encoder has no decoder and never rebuilds pixels. It only scores how alike views are.
+        feedback: The SimCLR objective in this comparison scores pairs of views without a pixel-reconstruction target.
     solution: An autoencoder is trained to make its reconstruction match its input, so every pixel counts. A contrastive encoder only has to give the two views of one photo more similar vectors than views of other photos. Both targets come from the unlabelled photos.
   - id: clp-partner-code
     dimension: implementation
@@ -1009,7 +1009,7 @@ exercises:
     prompt: A team has a million unlabelled product photos and wants an image encoder that gives similar products similar vectors. Explain how a SimCLR-style contrastive method could train it without labels. Say how a batch of $N$ photos supplies positive and negative pairs without labels, what the loss rewards, and why adding colour changes to crops can help.
     rubric:
       - id: pairs
-        criterion: Explain that two random augmentations of each photo form a positive pair and that views of the other photos are negatives, and that each view's negatives are the views of the other photos in the batch.
+        criterion: Explain that two random augmentations of each photo form a positive pair and that each view's negatives are the views of all other photos in the batch.
         weight: 1
         required: true
       - id: loss

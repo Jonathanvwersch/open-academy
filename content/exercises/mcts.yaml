@@ -300,7 +300,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: "In a two-player zero-sum maze game, a simulated move wins immediately for the player who made it. A network evaluated the preceding position as slightly unfavorable for that player. What score should the backup add to the total on the winning edge if each edge stores values from its mover's viewpoint?"
-    solution: "The winner gets the actual terminal score of $1$."
+    solution: "The winning edge stores the game’s win score from the viewpoint of the player who made the move."
     options:
       - id: "a"
         text: "The network's score at the preceding position."
@@ -363,7 +363,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "A self-play search samples its next move in proportion to root visit counts. The root has two legal moves. Hold has ${{= h }}$ visits and Sprint has ${{= s }}$ visits. What is the probability it plays Sprint? Give a decimal to three places and round only at the end."
+    prompt: "A self-play search samples its next move in proportion to root visit counts. The root has two legal moves. The visit counts are ${{= h }}$ for Hold and ${{= s }}$ for Sprint. What is the probability it plays Sprint? Give a decimal to three places and round only at the end."
     solution: "Divide Sprint's count by the total root count. Its probability is ${{= round(s / (h + s), 3) }}$ after rounding."
     answer_expr: "round(s / (h + s), 3)"
     params: { "h": { "min": 4, "max": 7 }, "s": { "min": 1, "max": 3 } }
@@ -646,7 +646,7 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In PUCT, let $q$ be the mean action value, $p$ the prior probability, $n$ the edge's visit count, $t$ the total visits to all outgoing edges, and $c$ the exploration constant. Type the selection score in terms of $q$, $p$, $n$, $t$ and $c$. Use `*` for multiplication and `sqrt(...)` for square root."
+    prompt: "At a position with at least one previous search visit through an outgoing edge, let $q$ be the mean action value, $p$ the prior probability, $n$ the edge's visit count, $t$ the total visits to all outgoing edges, and $c$ the exploration constant. Type the PUCT selection score in terms of $q$, $p$, $n$, $t$ and $c$. Use `*` for multiplication and `sqrt(...)` for square root."
     solution: "The score is `q + c*p*sqrt(t)/(1+n)`."
     knowledge_point: "mcts-score-edges"
     answer: "q + c*p*sqrt(t)/(1+n)"
@@ -654,7 +654,7 @@ exercises:
       {
         "q": [-1, 1],
         "p": [0, 1],
-        "n": { "values": [1, 2, 3, 5, 6, 9] },
+        "n": { "values": [0, 1, 2, 3, 5, 6, 9] },
         "t": { "values": [10, 12, 16, 19, 32] },
         "c": [0.01, 4],
       }
@@ -705,7 +705,7 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "An edge has old visit count $n$ and old total action value $w$. A new iteration takes it and returns a score $x$ already from the mover's viewpoint. Type the new mean action value using $n$, $w$ and $x$. Use `*` for any multiplication."
+    prompt: "An edge has already been visited at least twice. Its old visit count is $n$ and its old total action value is $w$. A new iteration takes it and returns a score $x$ already from the mover's viewpoint. Type the new mean action value using $n$, $w$ and $x$. Use `*` for any multiplication."
     solution: "The new mean is `(w + x)/(n + 1)`."
     knowledge_point: "mcts-back-up"
     answer: "(w + x)/(n + 1)"

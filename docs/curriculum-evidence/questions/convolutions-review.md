@@ -1,0 +1,46 @@
+# Answer-field review for convolutions
+
+The field paths below are relative to each exercise ID in `content/exercises/convolutions.yaml`. For an option ID, the review covers its text, correct flag, and feedback. Numeric wrong answers include their associated feedback. Read with the [prior independent responses](convolutions-blind.md).
+
+- `conv-slide-basics` · `options[a,b,c], solution` — One local kernel repeats weighted sums; per-position weights would forfeit sharing and taking a maximum would implement pooling.
+- `conv-slide-why-zero` · `options[a,b,c], solution` — Worked all-one row gives −1+0+1=0; zero bias adds to the sum, and no max operation occurs.
+- `conv-score` · `tolerance, answer, solution` — Dot each row with (−1,0,1) to get 1; three rows and bias −1 give positive 2.
+- `conv-slide-template` · `tolerance, params, answer_expr, solution` — The three identical rows each score a, so the postbias ReLU is max(0,3a+b), seed 3.
+- `conv-bias-trap` · `options[a,b,c], solution` — One shared bias adds exactly once per output. Neither nine additions per location nor a single addition for an entire map fits.
+- `conv-edge-robot` · `options[a,b,c], solution` — Horizontal brightness difference within each row responds to vertical edges across every valid translated patch; uniform rows cancel.
+- `conv-size-basics` · `options[a,b,c], solution` — Stride measures start spacing. Clarified c feedback that the number of weights also depends on input channel count.
+- `conv-size-why-floor` · `options[a,b,c], solution` — Last legal start is 31 but stride 2 reaches only 30. Starting at 32 would access index 36 outside padded width 36.
+- `conv-size-template` · `tolerance, params, answer_expr, solution` — Legal starts are 0 through h+2p−k in increments s, giving the keyed floor plus one; seed count 4. Revised template wording for singular padding/stride draws.
+- `conv-size-fixed` · `tolerance, answer, solution` — Stride-two starts no later than 9−3=6 yield 0,2,4,6.
+- `conv-padding-trap` · `options[a,b,c], solution` — Top and bottom add two rows each, so padding yields H+4. Doubling would depend on H.
+- `conv-stride-robot` · `options[a,b,c], solution` — At least three starts ensure increasing stride to two skips some. Bias changes only values; extra padding cannot reduce count.
+- `conv-width-template` · `tolerance, params, answer_expr, solution` — With k=3,p=1,s=2, width count floor((w−1)/2)+1 yields 7 using width 13 rather than height 11.
+- `conv-channels-basics` · `options[a,b,c], solution` — For the stated full-channel filter each patch yields one scalar from all three channel contributions plus bias.
+- `conv-channels-why-small` · `options[a,b,c], solution` — 16 filters times (3×3×3+1)=448 independent of position count. Unsharing weights at positions would defeat this.
+- `conv-params-template` · `tolerance, params, answer_expr, solution` — Each filter has ck² weights and one bias, giving f(ck²+1)=56 at seed.
+- `conv-shape-template` · `tolerance, params, answer_expr, solution` — One map side floor((14−1)/2)+1=7; multiplying by two maps gives 98 entries.
+- `conv-channels-trap` · `options[a,b,c], solution` — Doubling spatial side lengths increases filter uses, not independent parameters. Parameter count contains no H or W.
+- `conv-channels-robot` · `options[a,b,c], solution` — Output spatial counts floor(11/2)+1=6 and floor(17/2)+1=9; filter count 4 fixes leading axis.
+- `conv-shape-fixed` · `options[a,b,c], solution` — With valid stride one, subtracting two gives height 8 width 12, with six output maps.
+- `conv-pool-basics` · `options[a,b,c], solution` — Each channel's local 2×2 window contributes a separate maximum; channel reduction or global pooling is a different grouping.
+- `conv-pool-why-four` · `options[a,b,c], solution` — Swapping positions preserves the set and its maximum; maximum is neither top-left selection nor a weighted sum.
+- `conv-pool-value` · `tolerance, answer, solution` — Bottom-left stride-two window is [6,1;0,3]; maximum 6.
+- `conv-pool-template` · `tolerance, params, answer_expr, solution` — With no padding nonoverlapping width-two windows give floor(h/2) each side, yielding 12 at seed.
+- `conv-field-template` · `tolerance, params, answer_expr, solution` — Repeated stride-one kernels expand field by k−1 each layer, giving width 7 at seed.
+- `conv-field-trap` · `options[a,b,c], solution` — The first layer covers three positions, then the next adds two more, yielding five distinct positions.
+- `conv-pool-robot` · `options[a,b,c], solution` — Opposite corners with identical peak 5 map to 5. Unequal peaks let pooling distinguish the alternatives.
+- `conv-explain` · `rubric[local-shared,sharing,channels], exemplar, solution` — Three rubric parts distinguish local connectivity, position-wise sharing and one output channel per filter; model responses include all three.
+- `conv-recall-slide-say` · `rubric[point0,point1], exemplar` — Reuse, matching-pixel products, bias and one score per position generate the feature map.
+- `conv-recall-slide-contrast` · `options[a,b,c], solution` — Before ReLU it is a biased weighted sum within the corresponding patch; max and whole-image alternatives have different receptive operations.
+- `conv-recall-slide-formula` · `accept, regex, solution` — Accepted symbol b and terms for the shared bias. Extended production grader to accept the stem's own term learned offset, independently tested alongside correct bias and malformed alternatives.
+- `conv-recall-size-say` · `rubric[point0,point1], exemplar` — Zero padding extends original boundaries; stride advances consecutive starts. Rubric and exemplar specify both.
+- `conv-recall-size-contrast` · `options[a,b,c], solution` — Padding allows more patches overlapping edge pixels. Filter count changes channels, and larger stride skips candidate starts.
+- `conv-recall-size-formula` · `accept, regex, solution` — At least one fit makes quotient nonnegative, so floor, dropping the fraction or truncation agree. Adding one counts the zero start.
+- `conv-recall-channels-say` · `rubric[point0,point1], exemplar` — Full-depth filter combines channel-weighted contributions into a single score with one bias, yielding one feature map.
+- `conv-recall-channels-contrast` · `options[a,b,c], solution` — Cout filters fix output depth while height and width depend on the available starts.
+- `conv-recall-channels-formula` · `answer, variables, solution` — Each of Cout filters has Cin*k²+1 adjustable scalars, giving the required formula on all sampled dimensions.
+- `conv-recall-pool-say` · `rubric[point0,point1], exemplar` — Within each channel a pooled scalar retains the local maximum but no coordinate within the window.
+- `conv-recall-pool-contrast` · `options[a,b,c], solution` — The set of values and maximum are invariant under any within-window swap including one that moves the maximum.
+- `conv-recall-pool-formula` · `answer, variables, solution` — Starting extent 1 grows by k−1 at each of L stride-one convolution layers, giving 1+L(k−1).
+- `conv-parameter-increase` · `answer, tolerance, solution` — One added filter contains 2×2×2=8 weights and one bias, totaling 9.
+- `conv-field-unequal-sides` · `answer, tolerance, solution` — Stride-one receptive extent after unequal kernels is 1+2+4+4=11; the reverse tracing order gives the same total.

@@ -1,0 +1,41 @@
+- `dpo-best-policy-basics` — a — Multiplies it by $e^{r/\beta}$, then rescales so the probabilities add up to 1.
+- `dpo1-worked-self-explain` — a — So the two probabilities add up to 1.
+- `dpo1-large-beta` — a — It gets close to the reference model.
+- `dpo1-best-template` — 0.83
+- `dpo1-equal-rewards` — a — The best policy equals the reference, because every reply gets the same boost.
+- `dpo1-goal-value` — 1.607
+- `dpo1-robot-grasp` — 0.83
+- `dpo1-recall-say` — Weight each reply's reference probability by exp(reward/beta) and normalize the resulting weights across all replies to the prompt.
+- `dpo1-recall-contrast` — a — Makes the probabilities over all replies add up to 1.
+- `dpo1-recall-formula` — a*exp(u/k)/(a*exp(u/k)+(1-a)*exp(v/k))
+- `dpo-loss-basics` — a — $\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$, from the policy and the reference.
+- `dpo2-worked-self-explain` — a — Both poems answer the same prompt, so $\beta\ln Z(x)$ cancels in the gap.
+- `dpo2-start-loss` — 0.693
+- `dpo2-loss-template` — 0.079
+- `dpo2-dropped-reference` — a — The loss is below $\ln2$, because the gap is $z=0.1\times(3-(-1))=0.4$.
+- `dpo2-implicit-preference` — 0.88
+- `dpo2-robot-grasp` — 0.474
+- `dpo2-recall-say` — Substitute each reply's beta-scaled policy-to-reference log ratio for its reward in the Bradley–Terry chosen-versus-rejected loss. The common prompt-dependent constant cancels, leaving the negative log sigmoid of their difference.
+- `dpo2-recall-contrast` — a — $-\ln\sigma\big(\beta[(\ln\pi_\theta(y_w)-\ln\pi_{\text{ref}}(y_w))-(\ln\pi_\theta(y_l)-\ln\pi_{\text{ref}}(y_l))]\big)$
+- `dpo2-recall-formula` — log(1+exp(-k*((a-b)-(c-d))))
+- `dpo-gradient-basics` — a — Chosen negative, rejected positive.
+- `dpo3-worked-self-explain` — a — The chosen-to-rejected odds improved relative to the reference, so $1-p$ is smaller.
+- `dpo3-reference-slope` — a — The reference model is frozen, so its weights are never trained.
+- `dpo3-push-template` — -0.093
+- `dpo3-both-fall` — a — The loss fell, and the chosen reply is now less likely than under the reference.
+- `dpo3-which-pair` — a — P, by about 15 times, because its gap is smaller.
+- `dpo3-robot-slope` — 0.054
+- `dpo3-recall-say` — At fixed positive beta, the chosen log probability has negative partial derivative and the rejected log probability positive, with equal magnitudes beta*(1-sigmoid(z)). As the relative margin z grows their magnitudes shrink.
+- `dpo3-recall-contrast` — a — The gap between the chosen and rejected log ratios grew.
+- `dpo3-recall-formula` — k*(p-1)
+- `dpo-vs-rlhf-basics` — a — A reward model that scores new replies the policy writes.
+- `dpo4-worked-self-explain` — a — The loss looks only at the gap between $y_w$ and $y_l$, and $y_3$ is in no pair.
+- `dpo4-models-in-training` — a — The policy being trained and a frozen reference model.
+- `dpo4-reference-once` — a — The reference is frozen and the preference pairs are fixed.
+- `dpo4-rlhf-failure` — a — The policy has found replies that the reward model overrates.
+- `dpo4-kl-template` — 0.583
+- `dpo4-choose-method` — a — Train with DPO and inspect fresh replies from the tuned model.
+- `dpo4-recall-say` — DPO uses a fixed preference dataset and directly optimizes the policy against frozen reference probabilities. It needs neither a separately fitted reward model nor a loop collecting and scoring new rollouts with PPO and a critic.
+- `dpo4-recall-contrast` — a — Probability moves to replies that no preference pair covers.
+- `dpo4-recall-contrast-rlhf` — a — The policy drifts towards text the reward model overrates.
+- `dpo-explain-training` — DPO takes the chosen-minus-rejected difference between beta-scaled policy-to-reference log ratios and minimizes its negative log sigmoid. A lower loss says those relative odds improved, even if both responses lost probability. It skips fitting a standalone reward model and running online PPO rollouts with that model and a critic.

@@ -442,7 +442,7 @@ exercises:
           id: c,
           text: "The bias never affects the score, so its derivative is ignored.",
           correct: false,
-          feedback: "The bias affects the score directly and has slope p-y.",
+          feedback: "The score rises one-for-one with the bias, so the loss derivative with respect to the bias is $p-y$.",
         }
     solution: In $z=wx+b$, raising $w$ by a small amount changes the score by $x$ times that amount, while raising $b$ raises it by the same amount.
   - id: lr-gradient-faded
@@ -653,7 +653,7 @@ exercises:
         "e^{−z}",
         "e^−z",
       ]
-    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*(?:e\\s*\\^\\s*(?:\\{\\s*[-−]\\s*z\\s*\\}|\\(\\s*[-−]\\s*z\\s*\\)|[-−]\\s*z)|\\\\?exp\\s*\\(\\s*[-−]\\s*z\\s*\\)|e\\s*to\\s*the\\s*(?:power\\s*(?:of\\s*)?)?(?:minus|negative|[-−])\\s*z|1\\s*/\\s*e\\s*\\^\\s*(?:\\{\\s*z\\s*\\}|\\(\\s*z\\s*\\)|z))\\s*\\$?\\s*$"
+    regex: '^\s*(\$)?\s*(?:e\s*\^\s*(?:\{\s*[-−]\s*z\s*\}|\(\s*[-−]\s*z\s*\)|[-−]\s*z)|\\?exp\s*\(\s*[-−]\s*z\s*\)|e\s*to\s*the\s*(?:power\s*(?:of\s*)?)?(?:minus|negative|[-−])\s*z|1\s*/\s*e\s*\^\s*(?:\{\s*z\s*\}|\(\s*z\s*\)|z)|1\s*/\s*\\?exp\s*\(\s*z\s*\))\s*\1\s*$'
     solution: "The sigmoid is $\\sigma(z)=1/(1+e^{-z})$. The minus sign makes a large score give a tiny $e^{-z}$, so $\\sigma(z)$ is close to 1."
   - id: "lr-recall-bce-say"
     dimension: "conceptual"
@@ -731,7 +731,7 @@ exercises:
     knowledge_point: "lr-gradient"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "For one logistic-regression example with binary cross-entropy, $x=0$ and $0<p<1$. What happens in a gradient descent update?"
+    prompt: "For one logistic-regression example with binary cross-entropy, $x=0$ and $0<p<1$. What happens in a gradient descent update with a positive learning rate?"
     options:
       - id: "a"
         text: "Both weight and bias stay fixed."
@@ -745,7 +745,7 @@ exercises:
         text: "The weight stays fixed and the bias moves."
         correct: true
         feedback: "The input factor makes the weight slope zero. The bias slope remains $p-y$."
-    solution: "A zero input makes the weight slope zero. The bias can still change."
+    solution: "A zero input makes the weight slope zero. With a positive learning rate, the nonzero bias slope changes the bias."
   - id: "lr-recall-gradient-formula"
     dimension: "math"
     type: "expression"

@@ -1,0 +1,50 @@
+- `pr-task-basics` — a — Write the task into its input text so that its continuation is the answer.
+- `pr-task-self-explain` — a — So the next tokens the model predicts sit where the label belongs.
+- `pr-task-zero-shot-identify` — a — A zero-shot prompt, with an instruction and a new input but no solved examples.
+- `pr-task-where-to-end` — a — `Country: Japan` and then `Capital:`
+- `pr-task-weights-change` — a — They stay the same, because each prompt only changes the input the model reads.
+- `pr-task-greedy` — positive
+- `pr-task-ambiguous` — a — The instruction never shows or states the table format the team wanted.
+- `pr-few-basics` — a — A prompt with several solved examples of a task, followed by a new input to complete.
+- `pr-few-self-explain` — a — The tokens the model writes must also fit inside the context window.
+- `pr-few-count-k` — 3
+- `pr-few-budget-template` — 7
+- `pr-few-icl-vs-training` — a — Only Plan B changes the weights; Plan A changes only the input the model reads.
+- `pr-few-format` — a — Make every demonstration's completion a single number with nothing after it.
+- `pr-few-persist` — a — No. The weights stayed fixed and the demonstrations are outside the new context.
+- `pr-few-sql` — a — The table's columns, three questions each followed by its SQL, then the new question and `SQL:`.
+- `pr-score-basics` — a — It scores each candidate from its next-token probabilities and picks the highest-scoring one.
+- `pr-score-self-explain` — a — The product can only decrease or stay the same with each extra factor, which can favour the shorter answer.
+- `pr-score-label-words` — a — `True` and `False`, because their meanings fit the task.
+- `pr-score-product-template` — 0.14
+- `pr-score-rules-disagree` — a — A has the higher product, and B has the higher average.
+- `pr-score-average-template` — -0.98
+- `pr-score-no-fit` — a — Whichever of `billing` or `shipping` scores higher, even though neither label fits.
+- `pr-score-code-names` — a — The three-token name multiplies three numbers at most one, so its length pulls it down.
+- `pr-limits-basics` — a — Accuracy can change when the same demonstrations are put in a different order.
+- `pr-limits-self-explain` — a — The model reads the whole prompt again for every prediction.
+- `pr-limits-cost-template` — 144000
+- `pr-limits-same-examples` — a — The model sees their labels in the prompt, so it says little about new reviews.
+- `pr-limits-contamination` — a — The model may have seen the answers, so the score can overstate its ability.
+- `pr-limits-random-labels` — a — It is unclear what the model takes from demonstrations; the input-label pairs alone don't explain it.
+- `pr-limits-order-fix` — a — Compare orders on development examples and check the chosen order on fresh examples.
+- `pr-limits-choose` — a — Fine-tune on the labelled lines, then classify each new line without demonstrations.
+- `pr-explain-prompt` — Write a billing/technical classification instruction, give labeled examples for both classes in consistent format, then append the new ticket ending at the label slot. Score each label's tokens conditioned on the prompt and previously supplied label tokens, using average log probability if token lengths differ, and choose the higher score. Shuffle demonstration orders on development tickets and check the chosen prompt on a fresh held-out set.
+- `pr-review-icl-when` — a — During the forward pass, while it reads the prompt to predict the next tokens.
+- `pr-review-gpt3-scale` — a — Adding demonstrations to the prompt raised accuracy without any weight updates.
+- `pr-review-prompt-code` — 6
+- `pr-review-score-code` — of course
+- `pr-review-date-format` — a — Add a few demonstrations, each a date followed by its rewrite in the exact target form.
+- `pr-review-classify-email` — a — It compares raw products, which penalise the two-token answer for its length.
+- `pr-recall-task-say` — A zero-shot prompt states the task and new input without solved demonstrations. The model reads it during inference with fixed weights.
+- `pr-recall-task-contrast` — a — An instruction and a new input, with no solved examples.
+- `pr-recall-task-contrast2` — a — Right where the answer should begin.
+- `pr-recall-few-say` — In-context learning uses examples in the current input to guide the next prediction without changing parameters. Fine-tuning updates weights using training losses.
+- `pr-recall-few-contrast` — a — Few-shot prompting
+- `pr-recall-few-formula` — the context window length
+- `pr-recall-score-say` — For each candidate, accumulate its token log probabilities conditioned successively on the prompt and earlier candidate tokens. Choose the largest score, optionally averaging over token count for a length-normalized comparison.
+- `pr-recall-score-contrast` — a — The average natural log probability per token
+- `pr-recall-score-formula` — (ln(p)+ln(q))/2
+- `pr-recall-limits-say` — Results can vary with demonstration choice or ordering. Use development examples to choose a prompt, then estimate its final accuracy on untouched representative examples.
+- `pr-recall-limits-contrast` — a — Sensitivity to example order
+- `pr-recall-limits-contrast2` — a — The whole prompt is read again for every prediction.

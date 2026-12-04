@@ -1,0 +1,49 @@
+# Diffusion assessment blind responses
+
+Seed 1. Answers recorded from learner packets before opening keys or rubrics.
+
+- `diff-forward-basics` — a | Conditional signal coefficient is √(1−β), independent unit noise coefficient √β.
+- `diff-forward-why` — a | The squared coefficients allocate variance; their ordinary sum need not be one.
+- `diff-forward-step-template` — -0.8 | 0.8×0.5−0.6×2.
+- `diff-forward-variance` — 3.25 | 0.75×4+0.25×1.
+- `diff-forward-code-read` — 0.2 | Second component −0.4+0.6.
+- `diff-forward-mistake` — a | (1−β)²+β²=1−2β(1−β)<1.
+- `diff-jump-basics` — a | It samples a marginal at a selected time without simulating the intermediate steps.
+- `diff-jump-why` — a | Independent noise variances accumulate after scaling the earlier one by 0.8.
+- `diff-jump-alpha-bar-template` — 0.63 | (1−0.3)(1−0.1).
+- `diff-jump-xt-template` — -0.8 | 0.8×0.5−0.6×2.
+- `diff-jump-code-complete` — running * (1 - beta_t) | Multiply the previous product by the new retention.
+- `diff-jump-large-t` — 0.8 | √(1−0.36), conditional on fixed x₀.
+- `diff-loss-basics` — a | The target is the standard noise before scaling.
+- `diff-loss-why` — a | Solve 0.8x₀=x₂−0.6ε̂.
+- `diff-loss-template` — 4.25 | Squared norm 0.5²+(−2)². “Simplified loss” alone leaves sum versus mean open in an isolated card.
+- `diff-x0-hat-template` — 1.25 | (0.4+0.6)/0.8.
+- `diff-loss-why-t` — a | The appropriate estimate depends on noise level, with shared parameters across times.
+- `diff-loss-debug` — 3:a | Pair true eps and predictions instead of noisy inputs and predictions.
+- `diff-reverse-basics` — a | In DDPM begin from the noise prior and repeatedly apply learned reverse transitions.
+- `diff-reverse-why` — a | At the intermediate step add scaled unit noise to sample around the reverse mean.
+- `diff-reverse-mean-template` — 1.4 | (0.4−0.36×(−1.6)/0.8)/0.8.
+- `diff-reverse-final-step` — a | Ho’s algorithm explicitly sets the last innovation to zero.
+- `diff-reverse-code-read` — 1.0 | (1.28−0.6×0.8)/0.8; final step uses no noise.
+- `diff-reverse-limitation` — a | Every evaluation depends on the previous generated state.
+- `diff-final-explain` — Scale the previous data by √(1−β) and add independent Gaussian noise scaled by √β. The product of retentions lets us draw a noisy example at a selected time directly; train a network of noisy input and time to predict the sampled noise by squared error. Starting at Gaussian noise, repeatedly apply learned reverse steps, omitting the final random draw. The original chain needs a sequence of network evaluations. | Forward transition, marginal, target and sampling cost.
+- `diff-rev-math-1` — 1.0 | 0.8×2−0.6.
+- `diff-rev-math-2` — 0.512 | 0.8 cubed.
+- `diff-rev-math-3` — 1.25 | 0.5²+0²+(−1)².
+- `diff-rev-math-4` — 0.5 | (1−0.36×0.8/0.8)/0.8−0.3.
+- `diff-rev-impl-1` — 0.4 | 0.6×2−0.8.
+- `diff-rev-impl-2` — (x - noi * eh) / sig | Algebraic inverse of the marginal with predicted noise.
+- `diff-rev-conceptual-1` — a | With the product near zero, the residual clean component is small and the noise scale near one.
+- `diff-rev-conceptual-2` — a | Elementwise scaled addition preserves dimension.
+- `diff-recall-forward-explain` — Each step shrinks the previous vector and adds independent Gaussian noise; the standard-deviation coefficients are square roots because variance scales quadratically. | Forward process explanation.
+- `diff-recall-forward-contrast` — a | Fixed schedule and sampled noise define corruption.
+- `diff-recall-forward-formula` — sqrt(1-b)*x+sqrt(b)*e | Signal and noise coefficients.
+- `diff-recall-jump-explain` — The product of (1−βᵢ) through t determines the remaining signal and accumulated noise scales, so a noisy sample at t can be drawn from a clean example in one step. | Product gives the one-time marginal.
+- `diff-recall-jump-contrast` — a | The original-signal contribution has variance scaled by the product.
+- `diff-recall-jump-formula` — sqrt(a)*x+sqrt(1-a)*e | Closed-form marginal.
+- `diff-recall-loss-explain` — The network takes a noisy vector and time step and estimates the original standard noise draw. The loss scores squared discrepancies between predicted and actual noise components. | Noise regression.
+- `diff-recall-loss-contrast` — a | Squared noise-prediction residual.
+- `diff-recall-loss-formula` — (e1-p1)^2+(e2-p2)^2 | Sum of squared coordinate differences.
+- `diff-recall-reverse-explain` — Start at a standard Gaussian vector and apply the network’s reverse updates in descending time order. At t=1 return the estimated mean without adding fresh noise. | Original DDPM loop.
+- `diff-recall-reverse-contrast` — a | Sequential reverse sampling.
+- `diff-recall-reverse-formula` — (x-b*p/sqrt(1-a))/sqrt(1-b) | Reverse mean parameterized by the predicted noise.

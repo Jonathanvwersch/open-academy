@@ -163,7 +163,7 @@ exercises:
           "id": "c",
           "text": "The number of weights inside each filter.",
           "correct": false,
-          "feedback": "Filter size determines the number of weights.",
+          "feedback": "The filter dimensions and input channel count determine its number of weights.",
         },
       ]
     solution: "Stride controls how far the patch moves before computing the next output."
@@ -200,7 +200,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "An image is {{= h }} pixels high. A convolution uses a square filter {{= k }} pixels wide, {{= p }} rows of padding on each of the top and bottom edges, and a stride of {{= s }} pixels. How many output rows fit?"
+    prompt: "An image is {{= h }} pixels high. A convolution uses a square filter {{= k }} pixels wide, top and bottom padding each of size {{= p }}, and stride {{= s }}. How many output rows fit?"
     params:
       {
         "h": { "min": 6, "max": 14 },
@@ -691,8 +691,9 @@ exercises:
         "filter bias",
         "learned bias",
         "the shared bias",
+        "learned offset",
       ]
-    regex: "^\\s*(?:(?=\\$[\\s\\S]*\\$\\s*$)|(?=\\x60[\\s\\S]*\\x60\\s*$)|(?=\\\\\\([\\s\\S]*\\\\\\)\\s*$)|(?!\\$|\\x60|\\\\\\()(?![\\s\\S]*(?:\\$|\\x60|\\\\\\))\\s*$))(?:\\$|\\x60|\\\\\\()?\\s*(?:b|\\(\\s*b\\s*\\)|(?:(?:the|a)\\s+)?(?:(?:shared|learned|learnt|filter|convolution(?:al)?)\\s+)*bias(?:\\s+(?:term|parameter|b))?)\\s*(?:\\$|\\x60|\\\\\\))?\\s*$"
+    regex: "^\\s*(?:(?=\\$[\\s\\S]*\\$\\s*$)|(?=\\x60[\\s\\S]*\\x60\\s*$)|(?=\\\\\\([\\s\\S]*\\\\\\)\\s*$)|(?!\\$|\\x60|\\\\\\()(?![\\s\\S]*(?:\\$|\\x60|\\\\\\))\\s*$))(?:\\$|\\x60|\\\\\\()?\\s*(?:b|\\(\\s*b\\s*\\)|(?:(?:the|a)\\s+)?(?:(?:shared|learned|learnt|filter|convolution(?:al)?)\\s+)*(?:bias|offset)(?:\\s+(?:term|parameter|b))?)\\s*(?:\\$|\\x60|\\\\\\))?\\s*$"
     solution: "Each output score adds the shared bias $b$ once after summing the weighted pixels."
   - id: conv-recall-size-say
     dimension: conceptual

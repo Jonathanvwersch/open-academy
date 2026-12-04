@@ -1,0 +1,48 @@
+# q-learning blind solutions
+
+Seed 1. Recorded from learner-visible packets before opening the keys.
+
+- `dx-rl-3` — 3.75
+- `ql-q-table-basics` — b — The estimated return from that move and the best choices afterward.
+- `qlp-wall-self-explain` — a — Moving left from tile 1 hits the wall, so the agent stays on tile 1.
+- `qlp-greedy-pick` — a — Stay, because its value is the biggest.
+- `qlp-bellman-template` — 6.4
+- `qlp-two-moves` — 3.5
+- `qlp-reward-vs-value` — a — The value also counts the discounted rewards after the move.
+- `qlp-aisle-choice` — a — Passage B, because its value is bigger and already includes the $-3$.
+- `ql-update-rule-basics` — a — $r+\gamma\max_{a'}Q(s',a')$
+- `qlp-second-target-self-explain` — a — The target takes the larger of tile 3's values, $0$ and $5$.
+- `qlp-update-template` — 2.80
+- `qlp-final-move-update` — 2.5
+- `qlp-wrong-state` — a — They used tile 2's best value; the target uses tile 3's, giving $4.4$.
+- `qlp-rate-one` — a — It replaces $Q(s,a)$ with the TD target.
+- `qlp-delivery-path` — 0.85 from .5(−1+.9×3).
+- `ql-explore-basics` — a — With probability $\varepsilon$ it picks at random; otherwise it picks the biggest value.
+- `qlp-greedy-chance-self-explain` — a — The random pick, made with probability $0.1$, also lands on left half the time.
+- `qlp-greedy-stuck` — a — It keeps choosing A, so it never learns how good B is.
+- `qlp-greedy-chance-template` — 0.87 = .8+.2/3 rounded.
+- `qlp-explore-target` — 6.15
+- `qlp-off-policy-meaning` — a — It learns the values of acting greedily while it follows an exploring policy.
+- `qlp-vacuum-deploy` — a — Greedily, because the table holds the values of acting greedily.
+- `ql-full-run-basics` — a — Only $Q(s,a)$, the entry for the move just made.
+- `qlp-old-guess-self-explain` — a — Its target uses tile 3's guess of $7.5$, which is still too low, and the update moves only halfway.
+- `qlp-move-order` — a — Choose epsilon-greedily, make the move, update $Q(s,a)$, set $s$ to $s'$.
+- `qlp-code-read-update` — 4.2
+- `qlp-code-terminal` — 0.0
+- `qlp-grid-table-size` — 9
+- `qlp-arm-states` — a — Even similar positions and velocities get separate entries, so most entries get little practice.
+- `ql-explain-learning` — Target the reward plus discounted maximum Q in the reached state. Add the learning rate times target minus old Q to the visited entry. Random exploration samples actions a greedy policy may miss.
+- `ql-recall-q-table-say` — Estimated discounted return for each action from each state, assuming optimal actions afterward. Choose any largest entry for the current state.
+- `ql-recall-q-table-contrast` — a — The return from going right once, then choosing the best later moves
+- `ql-recall-q-table-formula` — max_{a'} Q^*(s',a')
+- `ql-recall-update-rule-say` — Use r+γ max_a Q(next,a). Move the old entry by the learning rate times target minus old estimate.
+- `ql-recall-update-rule-contrast` — a — The TD error $\delta$
+- `ql-recall-update-rule-formula` — q+eta*(r+gamma*m-q)
+- `ql-recall-explore-say` — With chance epsilon choose uniformly among the available actions, otherwise choose greedily. Q-learning targets the greedy continuation while its behavior may explore.
+- `ql-recall-explore-contrast` — a — The value of left on tile 2
+- `ql-recall-explore-formula` — 1-eps+eps/k
+- `ql-recall-full-run-say` — Choose an action, observe reward and next state, update just that entry using the best next estimate, continue. Similar states have separate entries and may receive too few observations.
+- `ql-recall-full-run-contrast` — a — An update for one screen changes only that screen's entry
+- `ql-recall-full-run-contrast2` — a — Visit each relevant state-action pair infinitely often and use a step-size schedule for each pair whose rates add up without bound but whose squared rates have a finite sum
+- `qlp-epsilon-branch-choice` — right
+- `qlp-exploring-target-fix` — b — `best_next = max(Q[(s2, "wait")], Q[(s2, "advance")])`

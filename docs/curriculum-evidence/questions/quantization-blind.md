@@ -1,0 +1,49 @@
+- `qz-memory-speed-basics` — a — The model keeps all its weights, and each one is stored in 1 byte in place of 2.
+- `qzp-memory-self-explain` — a — The INT4 weights take 4 GB, a quarter of 16 GB, and each token needs one full read of them.
+- `qzp-memory-template` — 5
+- `qzp-decode-time-template` — 4.2
+- `qzp-prefill-speed` — a — Prefill time is set by the maths speed, which is still 16-bit, while decode time is set by reading the weights, which halved.
+- `qzp-fit-gpu` — 45
+- `qzp-upper-bound` — a — About 840 tokens per second is the ceiling for one full weight read per token at peak bandwidth. It excludes other work and traffic.
+- `qz-int8-scale-basics` — a — The largest absolute weight divided by 127.
+- `qzp-int8-self-explain` — a — Dividing by $0.01$ gives $0.6$, which rounds to $1$ and recovers as $0.01$.
+- `qzp-scale-template` — 0.05512
+- `qzp-quantise-value-template` — 80
+- `qzp-dequant-error` — 0.003
+- `qzp-outlier-effect` — a — It has a larger reconstruction error in row B, where the grid is coarser.
+- `qzp-code-bug` — a — It multiplies by the scale where it should divide, so every value becomes tiny and rounds to 0.
+- `qz-formats-basics` — a — The weights are quantised and the activations keep their original format.
+- `qzp-formats-self-explain` — a — With INT4 weight-only, the maths still runs at the 16-bit rate, and FP8 maths runs at twice that rate.
+- `qzp-bf16-range` — a — BF16, because its wider exponent range includes magnitudes around 100,000.
+- `qzp-prefill-template` — 20
+- `qzp-mode-choice` — a — FP8 weight-and-activation quantisation, because the GPU can multiply FP8 inputs faster.
+- `qzp-calibration` — a — It is a small sample of text passed through the model to record typical activation sizes and choose their scales in advance.
+- `qzp-weight-only-mistake` — a — The same 16-bit multiplies still set the pace, so fewer weight reads can save little.
+- `qz-quality-basics` — a — We run the quantised model and the 16-bit model on the same held-out text and tasks, and compare their loss and scores.
+- `qzp-quality-self-explain` — a — Its maths accuracy fell by eight points, a drop the ordinary-text loss did not show.
+- `qzp-perplexity-template` — 12.2
+- `qzp-held-out` — a — The text was used to choose the scales, so the test can hide quality loss on fresh inputs.
+- `qzp-choose-eval` — a — Run both models on held-out German contract questions with long prompts and the same settings, and compare their scores.
+- `qzp-loss-hides` — a — The coding pass rate fell from $75\%$ to $60\%$. A small change in general-text loss can coexist with a large drop on a specific test.
+- `qzp-perplexity-ratio-template` — 1.150
+- `qzp-quality-luck-template` — 1.3
+- `qz-explain` — Set scale to max(abs(weight))/127, using a positive fallback such as 1 and zero codes for an all-zero matrix. Round weight/scale to nearest, clamp to ±127 and reconstruct by multiplying the code by scale. One byte per INT8 weight halves traffic relative to FP16, improving bandwidth-limited decode. Compare quality with the original on identical held-out text and representative application tasks.
+- `qzp-recall-memory-speed-say` — Fewer bytes per weight reduce full-weight-read time per generated token while bandwidth is limiting. They also leave more GPU memory for per-request cache or allow a larger model to fit.
+- `qzp-recall-memory-speed-contrast` — b — Decode for the reply
+- `qzp-recall-memory-speed-formula` — D/W
+- `qzp-recall-int8-scale-say` — Choose the group scale from its largest magnitude divided by 127, using a positive fallback if all weights are zero. Round x/s and clamp to the signed range; multiply the stored code by s to approximate x.
+- `qzp-recall-int8-scale-contrast` — b — The scale $s$
+- `qzp-recall-int8-scale-formula` — s/2
+- `qzp-recall-formats-say` — Both weights and activations are low-precision multiply inputs. The accumulator can use a wider precision even though the operands are eight bits.
+- `qzp-recall-formats-contrast` — b — Use FP8 weights and activations for FP8 maths.
+- `qzp-recall-formats-contrast2` — a — Add more exponent bits.
+- `qzp-recall-quality-say` — Use text excluded from calibration/training to estimate general language-model loss on unseen input. Test relevant tasks because similar average loss can mask a large drop in a specific skill.
+- `qzp-recall-quality-contrast` — c — Compare their accuracy on a set of programming problems.
+- `qzp-recall-quality-formula` — exp(L)
+- `qzp-scale-storage-change` — 96
+- `qzp-clipped-activation` — -2.54
+- `qzp-decode-required-bandwidth` — 2.4
+- `qzp-signed-scale-input` — c — `[abs(w) for w in weights]`
+- `qzp-row-scale-lookup` — b — `x[i][j] = q[i][j] * scales[i]`
+- `qzp-weight-only-trace` — a — Read INT8 weights from main memory, apply their scales in on-chip memory to get FP16 weights, then multiply by the FP16 activations.
+- `qzp-eval-prompt-wiring` — c — Pass `set_b` to both calls.

@@ -1,0 +1,41 @@
+# tool-use-agents grader review
+
+[Recorded blind answers](tool-use-agents-blind.md). All deterministic submissions below use the course grader. Explanation scores use its criterion-based self-check.
+
+- `tua-call-basics` — Submitted a, b, c. Only b earned credit. Field review: A call specifies the function and arguments, while the application supplies the executed observation later.
+- `tua-call-self-explain` — Submitted a, b, c. Only a earned credit. Field review: The topic locates a page; the exact guide name and release are still unknown.
+- `tua-call-argument` — Submitted a, b, c. Only c earned credit. Field review: The record lookup accepts the already known Pine model name. The translation task would be an argument to a different list operation.
+- `tua-call-sft-example` — Submitted a, b, c. Only a earned credit. Field review: A desired model action is a tool call using the supplied topic; the future outcome and repeated user request are inappropriate action labels.
+- `tua-call-prompt-example` — Submitted a, b, c. Only c earned credit. Field review: Demonstrate a search on the known phrase before attempting to read an exact page name.
+- `tua-call-wrong-tool` — Submitted a, b, c. Only b earned credit. Field review: The exact page name is already known, so read_page on Cache guide obtains the text directly.
+- `tua-call-transfer` — Accepted read_fields("training_runs") and read_fields('training_runs'). Rejected find_table("training_runs"). Field review: The known table name is the argument for its column-list operation.
+- `tua-result-basics` — Submitted a, b, c. Only c earned credit. Field review: An observation is the returned page name, distinguishable from the request to search.
+- `tua-result-self-explain` — Submitted a, b, c. Only a earned credit. Field review: Recording the result with its tool role makes the observed name available to the next model turn.
+- `tua-result-log` — Submitted a, b, c. Only b earned credit. Field review: Log the actual return value Precision guide as an observation, separate from the preceding call.
+- `tua-result-python` — Submitted a, b, c. Only a earned credit. Field review: Dictionary lookup of limits returns Usage guide.
+- `tua-result-no-match` — Submitted a, b, c. Only c earned credit. Field review: An exact-phrase miss supports only that this search found no match, not a feature-level availability claim.
+- `tua-result-prompt` — Submitted a, b, c. Only a earned credit. Field review: The observed page name conditions the next action and therefore belongs in the input history.
+- `tua-result-transfer` — Submitted a, b, c. Only b earned credit. Field review: Return actual field names as a new observation tied to this call.
+- `tua-plan-basics` — Submitted a, b, c. Only a earned credit. Field review: Reasoning links actions with observations to adjust the next step, rather than fixing every subsequent call in advance.
+- `tua-plan-self-explain` — Submitted a, b, c. Only c earned credit. Field review: The observed page title identifies which source to read for release information.
+- `tua-plan-next-call` — Accepted read_page("Distribution notes") and read_page('Distribution notes'). Rejected find_page("Distribution notes"). Field review: The search returned a title and did not establish the release.
+- `tua-plan-no-evidence` — Submitted a, b, c. Only b earned credit. Field review: The provided documentation covers only text; silence leaves audio support unverified.
+- `tua-plan-grounding` — Submitted a, b, c. Only a earned credit. Field review: The cited observation explicitly assigns tag introduction to release 4 and search-by-tag to release 5.
+- `tua-plan-retry` — Submitted a, b, c. Only c earned credit. Field review: Passkeys is a newly available search phrase, not an established exact page name.
+- `tua-plan-transfer` — Submitted a, b, c. Only b earned credit. Field review: Query both datasets for their own duplicate counts before deciding which contain duplicates.
+- `tua-review-call-versus-answer` — Submitted a, b, c. Only a earned credit. Field review: The function invocation alone gives no actual version list; obtain the return value.
+- `tua-review-reasoning-line` — Submitted a, b, c. Only c earned credit. Field review: The line interprets prior evidence and plans a next action, rather than carrying out a tool call or giving its observation.
+- `tua-review-read-doc` — Accepted read_page("Training settings") and read_page('Training settings'). Rejected read_page("default batch size"). Field review: The exact name permits reading the page to find the actual default.
+- `tua-review-log-miss` — Submitted a, b, c. Only b earned credit. Field review: Record the executed call's None return as an observation.
+- `tua-review-registry-evidence` — Submitted a, b, c. Only c earned credit. Field review: The relevant comparison is measured runtime on matched data and hardware for both models; parameter counts are only a proxy.
+- `tua-review-confused-claim` — Submitted a, b, c. Only a earned credit. Field review: The report confirms English now and promises Spanish in a future update.
+- `tua-explain-loop` — Required call, return, next. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The application executes, and the next decision must be grounded in the returned value.
+- `tua-recall-call-say` — Required request, execution. Optional none. Submitted all required rows, each single omission, and no rows. Field review: A requested function and arguments precede an observation.
+- `tua-recall-call-versus-result` — Submitted a, b, c. Only b earned credit. Field review: No function has run yet, so the item cannot contain findings.
+- `tua-recall-call-versus-training` — Submitted a, b, c. Only a earned credit. Field review: An in-context demonstration changes the current input and neither executes a function nor trains weights.
+- `tua-recall-result-say` — Required result, input. Optional none. Submitted all required rows, each single omission, and no rows. Field review: A result is available to the model only if the application feeds it back.
+- `tua-recall-result-versus-plan` — Submitted a, b, c. Only c earned credit. Field review: The title is the observed output; a thought and call do not establish it.
+- `tua-recall-result-versus-knowledge` — Submitted a, b, c. Only b earned credit. Field review: Absence of an exact match neither rules out the feature nor proves an alternate name.
+- `tua-recall-plan-say` — Required mix, guidance. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The next action can depend on a newly observed result; a fixed script lacks this dependency.
+- `tua-recall-plan-versus-script` — Submitted a, b, c. Only a earned credit. Field review: The returned page title guides the next action.
+- `tua-recall-plan-versus-observation` — Submitted a, b, c. Only b earned credit. Field review: A statement of intent alone supplies neither a structured call nor an observed result.

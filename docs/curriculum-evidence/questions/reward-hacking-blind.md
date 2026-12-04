@@ -1,0 +1,42 @@
+- `rh-proxy-basics` — a — A reward we can compute that stands in for a goal we can't measure directly.
+- `rh1-worked-self-explain` — a — Its error of $+3$ lifted its score above B's, even though B is better.
+- `rh1-lost-quality-template` — 4
+- `rh1-more-replies` — a — It goes up, because a larger search is more likely to find a reply with a large error.
+- `rh1-held-out-agreement` — a — The policy can start writing replies unlike those in the comparisons, where the reward model can be badly wrong.
+- `rh1-corridor-proxy` — 18
+- `rh1-bradley-terry` — 0.88
+- `rh1-summary-overlap` — a — To copy sentences from the article word for word, whether or not they are the main points.
+- `rh1-recall-say` — A proxy is a computable score used in place of directly measuring the intended quality. Maximizing noisy scores can select a reply partly because of an unusually large positive error.
+- `rh1-recall-contrast` — a — Its true quality.
+- `rh1-recall-formula` — s-q
+- `rh-overopt-basics` — a — Pushing a proxy until further gains in its score come at the expense of true quality.
+- `rh2-worked-self-explain` — a — People's rating, which the policy isn't trained on, is highest at step 300.
+- `rh2-accurate-early` — a — The policy's replies resemble the SFT replies the reward model learned from, so it can score them more reliably.
+- `rh2-rating-drop-template` — 1.8
+- `rh2-kl-drift-template` — 0.19
+- `rh2-which-curves` — a — Score $1.0$, $2.0$, $3.0$; rating $6.0$, $6.8$, $6.1$.
+- `rh2-robot-tidy` — a — The reward model may overvalue formatting even when a summary leaves out key facts.
+- `rh2-recall-say` — Over-optimization occurs when pushing up the learned reward further makes answers worse for people. Optimization favors exploitable scoring errors, especially on novel policy outputs.
+- `rh2-recall-contrast` — a — People's ratings of replies to held-out prompts.
+- `rh2-recall-contrast-term` — a — Reward over-optimisation.
+- `rh-signs-basics` — a — The reward model's score rising while held-out ratings fall.
+- `rh3-worked-self-explain` — a — It happened while the judge's rating fell, and the sampled reply repeated itself.
+- `rh3-kl-estimate-template` — 5.90
+- `rh3-sycophancy` — a — Sycophancy, agreeing with the user instead of being correct.
+- `rh3-which-run` — a — Score $0$, $2$, $4$; length $100$, $250$, $600$; rating $6$, $6.5$, $5$.
+- `rh3-special-case-code` — a — It special-cases the test inputs, so it passes the tests without checking whether a number is prime.
+- `rh3-summaries` — a — The reward model may overrate long summaries, and the policy may have learned to pad them.
+- `rh3-recall-say` — Look for rising training reward while held-out human ratings fall. Inspect replies for behaviors like repeated filler or agreement with false premises.
+- `rh3-recall-contrast` — a — Sycophancy.
+- `rh3-recall-judge` — a — A separate evaluator that's more reliable on the task than the training reward model.
+- `rh-defences-basics` — a — It makes it costly for the policy to drift far from the frozen SFT model.
+- `rh4-worked-self-explain` — a — Only model 1 overrated C, so the other two pulled C's average down to $3$.
+- `rh4-penalty-template` — 2.4
+- `rh4-which-checkpoint` — a — Step 400.
+- `rh4-huge-beta` — a — The policy stays closer to the SFT model, which can limit useful changes too.
+- `rh4-shared-error` — a — All five models learned the same liking for length, so averaging doesn't cancel it.
+- `rh4-code-tests` — a — Check for a widening gap between training and held-out pass rates, and inspect failures on unseen inputs.
+- `rh4-recall-say` — A KL penalty makes large policy drift costly. Monitor independent ratings on held-out prompts and stop or restore the checkpoint where those ratings peak.
+- `rh4-recall-contrast` — a — A reward model ensemble.
+- `rh4-recall-formula` — r-b*(p-q)
+- `rh-explain-hacking` — A learned reward is a proxy, and training can find repetitions or padding it overrates. A warning sign is rising reward alongside falling independent ratings on held-out prompts. Restore the checkpoint with the best held-out rating or strengthen the KL penalty to reduce drift from the reference.

@@ -593,7 +593,7 @@ exercises:
         criterion: "Explain that the prediction is the mean of the eligible trees' predictions for that row."
         weight: 1
         required: true
-    exemplar: "Use the trees that trained without that row. Average their predictions for the row."
+    exemplar: "Use the trees that trained without that row. Average their predictions for the row. If no tree omitted the row, it has no out-of-bag prediction."
   - id: ens-oob-recall-contrast
     dimension: conceptual
     type: mc

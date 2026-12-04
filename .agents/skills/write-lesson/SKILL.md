@@ -210,6 +210,18 @@ and reduced-motion verification. Include the visual in the normal cold-reader re
    - the real limitations, if any, and the traps a beginner will fall into, each written as the wrong thought they'd have ("Isn't a zigzag a sign it's failing?"). In the lesson, each trap becomes a "Be careful…" sentence (§1).
 3. Pick the **simplest case you can picture** for each step, e.g. 2 inputs rather than 4, and numbers that come out clean ((3, 4) → 5, not 40√554).
 
+## Author-only evidence
+
+Cite every substantive factual claim as you write it. Save the record outside curriculum YAML, for example in `audit-evidence/<course-id>/claims.jsonl`. Keep the record available to authors and reviewers across sessions and outside learner UI payloads. Use one record per claim occurrence or list every occurrence supported by the same evidence. Recheck scope separately in each occurrence, including short summaries, worked examples, labels, captions, alt text and code comments.
+
+Each record needs the course revision, stable item or step ID, field path, exact quoted passage, claim, evidence, and review status. Use a separate claim entry when two assertions in the same sentence need different support. For diagrams identify the element, its label or coordinates, and the represented quantity. In the evidence field record one or more of:
+
+- **Source.** Identify the author or publisher, title, edition or URL, and exact section, table, figure or page you opened. Explain which result supports the wording and under which conditions. For notes-only courses, distinguish fidelity to the supplied passage from independent corroboration.
+- **Derivation.** Show the assumptions, intermediate calculation and result. For an unrestricted statement, test a boundary or counterexample. For executable examples, record the inputs and observed output.
+- **Implementation.** Cite the implementation revision, path and symbol. Run a probe that would give a different result under a plausible wrong explanation. Save its inputs, expected and observed results.
+
+Start an unchecked occurrence as pending. Record who checked it, how they checked it and what they found before marking it verified. If evidence is unavailable, keep the reason and status unresolved. When correcting an error, retain the original passage, the defect and its demonstrated cause or an explicitly labeled hypothesis, the corrected wording, related occurrences checked and the independent recheck. A changed passage or changed supporting behavior reopens its entry. Keep questions and figures anchored to their own fields even when they repeat the lesson text.
+
 ## 7. Review before it ships
 
 1. Run `pnpm content:check` and the content tests (`pnpm exec vitest run apps/api/tests/content/*.test.ts` or the full `pnpm test`). Fix every error, and read every warning about this lesson's topic or its course.

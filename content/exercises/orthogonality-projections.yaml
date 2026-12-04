@@ -207,7 +207,7 @@ exercises:
     prompt: A graphics editor draws the infinite line through the origin in direction $u=(4,3)$. A pixel's coordinates are $x=(2,9)$. What is its distance to the closest point on the line, in pixels?
     answer: 6
     tolerance:
-      abs: 0.01
+      abs: 0.000000001
     common_wrong:
       - answer: 7
         category: misunderstood_definition

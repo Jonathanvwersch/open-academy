@@ -6,7 +6,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 3
-    prompt: "Two models that assign images to categories use the same data split and starting weights. Run A uses no L2 penalty and dropout rate $0$, with best validation loss $0.54$. Run B uses an L2 penalty on its weights and dropout rate $0.25$, which gives each unit a 25% chance of being switched off during training, with best validation loss $0.48$. Which run would you keep? Explain how the L2 penalty and dropout affect training."
+    prompt: "Two models that assign images to categories use the same data split and starting weights. Run A uses no L2 penalty and dropout rate $0$, with best validation loss $0.54$. Run B uses an L2 penalty on its weights and dropout rate $0.25$, which gives each unit a 25% chance of being switched off during training, with best validation loss $0.48$. Both validation losses measure the same prediction loss without the L2 penalty and with dropout switched off. Which run would you keep? Explain how the L2 penalty and dropout affect training."
     rubric:
       - id: choice
         criterion: Keep run B because its best validation loss, $0.48$, is lower than $0.54$.
@@ -218,7 +218,7 @@ exercises:
       - id: b
         text: The same weights as with $\lambda=0$, because the penalty is added after training.
         correct: false
-        feedback: The penalty is part of the loss that training minimises, so it changes the weights.
+        feedback: The penalty is part of the loss that training minimises, so it can change the fitted weights.
       - id: c
         text: Very large weights, because a large $\lambda$ multiplies the weights.
         correct: false
@@ -241,11 +241,11 @@ exercises:
         correct: false
         feedback: The learning rate stays the same; weight decay acts on the weights themselves.
       - id: b
-        text: It multiplies the data slope by a number a little below $1$.
+        text: It multiplies the data slope by a factor between $0$ and $1$.
         correct: false
         feedback: The data step is unchanged; it is the weight that gets multiplied by $1-2\eta\lambda$.
       - id: c
-        text: It multiplies each weight by a number a little below $1$, then adds the data step.
+        text: It multiplies each weight by a factor between $0$ and $1$, then adds the data step.
         correct: true
         feedback: The update is $(1-2\eta\lambda)\,w-\eta\,\partial L_{\text{data}}/\partial w$.
       - id: d
@@ -497,8 +497,8 @@ exercises:
       - id: d
         text: The validation examples have wrong targets.
         correct: false
-        feedback: The training error is high too, so the problem is the model, not the validation examples.
-    solution: High training error means the model misses the pattern even on its own examples. With a very large $\lambda$, that is underfitting caused by the penalty.
+        feedback: The training error is high too, so errors in the validation targets alone would not explain this pattern.
+    solution: High training error means the model misses the pattern even on its own examples. A very large $\lambda$ makes excessive shrinkage a plausible cause of underfitting.
   - id: rgp-val-loss-template
     dimension: math
     type: numeric
@@ -552,7 +552,7 @@ exercises:
         feedback: A penalty on the input weights does not include a separate bias term.
     solution:
       The bias moves every prediction by the same amount, so it can't make predictions swing between examples.
-      Penalising it pulls every prediction toward zero by shifting the intercept. This can introduce a systematic offset.
+      Penalising the bias pulls the intercept toward zero, shifting the overall baseline. This can introduce a systematic offset.
   - id: rgp-early-stop
     dimension: conceptual
     type: mc
@@ -577,7 +577,7 @@ exercises:
         text: It can keep the model settings from before the model starts fitting quirks of the training set.
         correct: true
         feedback: Like a penalty, it keeps the model from fitting its training examples too closely.
-    solution: Early stopping keeps the weights from the epoch before they had moved far enough to copy the training examples' quirks, which is the same aim as a penalty.
+    solution: Early stopping selects a saved checkpoint using validation error. It can protect against fitting training-specific details in later epochs.
   - id: rgp-dropout
     dimension: conceptual
     type: mc
@@ -752,7 +752,7 @@ exercises:
       - id: d
         text: Neither, because a penalty can't tell useful inputs from useless ones.
         correct: false
-        feedback: A useful input's weight lowers the data loss enough to pay its penalty, so it survives.
+        feedback: L1 can select a sparse set of weights when the reduction in data loss justifies their cost. That set need not contain every informative input.
     solution: An L1 penalty can make the training loss lowest at exactly $0$ for some weights. A linear model ignores inputs whose weights are zero.
   - id: rgp-l1-best-template
     dimension: math
@@ -818,7 +818,7 @@ exercises:
       - id: d
         text: Those $8$ features matter most, because L1 pulls hardest on important weights.
         correct: false
-        feedback: L1 pulls every weight equally hard; useful ones resist because the data pulls back.
+        feedback: Away from zero, the L1 penalty slope has the same magnitude for each weight. A zero coefficient shows that the fitted model ignores the feature.
     solution: L1 can yield zero fitted weights. This model's score does not depend on those eight features, although they could still be useful in a different model or alongside a different set of inputs.
   - id: rg-explain-decay
     dimension: math
@@ -996,7 +996,7 @@ exercises:
     knowledge_point: rg-strength
     difficulty: 1
     est_minutes: 0.5
-    prompt: "During dropout, a unit would output $x$ and stays on with chance $p$. Write the scaled output when it is kept. Use $0<p<1$."
+    prompt: "During dropout, a unit would output $x$ and stays on with chance $p$. Write the scaled output when it is kept so that its expected output during training is still $x$. Use $0<p<1$."
     answer: "x/p"
     variables: { "x": [0.5, 10], "p": [0.1, 0.9] }
     solution: "Divide a kept output by its chance of being kept so its average is preserved."

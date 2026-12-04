@@ -21,7 +21,7 @@ tasks:
     md: "Implement decode_one. Append just the new projected keys and values at the correct position. Check every output logit against full-prefix attention and both cache arrays against the projected prefix."
   - id: timing
     title: Benchmark the same request twice
-    md: "Run the verifier and record both time-to-first-token values and both decode rates. Compare identical prompt and continuation lengths. Explain what work each implementation repeats."
+    md: "Run the verifier and record the time each implementation takes to compute the first next-token logits and its decode rate. Compare identical prompt and continuation lengths. Explain what work each implementation repeats."
   - id: pack
     title: Measure compressed storage and quality
     md: "Implement per-column INT8 quantization. Compare packed bytes including scales, forward latency after dequantization, and the absolute change in held-out mean negative log-likelihood."
@@ -39,8 +39,18 @@ tests:
   - { id: check_fusion, concepts: [ml-compilers], dimension: conceptual }
 metrics:
   - { id: abs_nll_change, label: Absolute held-out NLL change, threshold: 0.02, direction: below }
-  - { id: full_ttft_ms, label: "full ttft ms", threshold: 0, direction: above }
-  - { id: cached_ttft_ms, label: "cached ttft ms", threshold: 0, direction: above }
+  - {
+      id: full_ttft_ms,
+      label: "Full-prefix time to first logits (ms)",
+      threshold: 0,
+      direction: above,
+    }
+  - {
+      id: cached_ttft_ms,
+      label: "Cached time to first logits (ms)",
+      threshold: 0,
+      direction: above,
+    }
   - { id: full_decode_tokens_s, label: "full decode tokens s", threshold: 0, direction: above }
   - { id: cached_decode_tokens_s, label: "cached decode tokens s", threshold: 0, direction: above }
   - { id: packed_bytes, label: "packed bytes", threshold: 0, direction: above }

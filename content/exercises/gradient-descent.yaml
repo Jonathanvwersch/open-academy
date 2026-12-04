@@ -381,7 +381,7 @@ exercises:
         text: Increase the learning rate because the first step improved.
         correct: false
         category: incorrect_reasoning
-        feedback: One improving step does not make a rate stable; the later growth shows overshoot.
+        feedback: The first step improved, but the later growth is consistent with overshooting. Increasing the rate could amplify it.
       - id: c
         text: Keep the rate unchanged because crossing the bottom is harmless.
         correct: false
@@ -434,7 +434,7 @@ exercises:
         text: $0.01$, because any rate that has ever diverged is unsafe.
         correct: false
         category: incorrect_reasoning
-        feedback: $0.1$ already works; going ten times smaller only makes training slower.
+        feedback: The loss already falls at $0.1$. At the same gradient, $0.01$ gives a step one tenth as large, while the goal is to test a faster rate.
     solution: The loss falls with $\eta=0.1$ and grows with $\eta=0.6$. Try a rate in between, nearer the stable one, and check that the loss still falls.
   - id: gdp-gradient-self-explain
     lesson_only: true
@@ -603,7 +603,7 @@ exercises:
         text: It falls more slowly, because the steps get smaller.
         correct: false
         category: incorrect_reasoning
-        feedback: The step sizes are unchanged; only their direction flips.
+        feedback: At the same parameter setting, reversing the error flips the update without changing its magnitude. The next slope is then evaluated farther from the target.
     solution: The loss slope is $2(\hat y-y)x$. Using $y-\hat y$ negates it, so the update adds the true gradient and the loss rises every step.
   - id: gdp-loop-self-explain
     lesson_only: true
@@ -658,7 +658,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: Complete the weight update. `dw` is the loss slope at the current weight and `lr` is the learning rate.
+    prompt: Complete the weight update using each variable once. Start with the current weight, use binary operators only and omit parentheses. `dw` is the loss slope at the current weight and `lr` is the learning rate.
     code: |
       w = ____
     accept:
@@ -703,7 +703,7 @@ exercises:
     est_minutes: 2
     prompt:
       Complete the weight's loss slope for one example with squared-error loss. The variable `e` is
-      the signed error (prediction minus target), and `x` is the input.
+      the signed error (prediction minus target), and `x` is the input. Write a product without parentheses using integer literals for any constants.
     code: |
       dw = ____
     accept:
@@ -739,7 +739,7 @@ exercises:
       - id: a
         text: The gradient gives the slopes at the current parameters, so moving them can change those slopes.
         correct: true
-        feedback: In the lesson's example the slopes halve each pass, from $(-16,-8)$ to $(-8,-4)$.
+        feedback: For squared error, halving the prediction error halves its gradient when the input stays fixed.
       - id: b
         text: The training example's input and true output change each pass, so the old gradient is lost.
         correct: false
@@ -749,8 +749,8 @@ exercises:
         text: It does not need to; the first gradient points straight at the best parameters.
         correct: false
         category: incorrect_reasoning
-        feedback: Reusing the first gradient gives predictions $3,5,7,9,11$, running past the target.
-    solution: Each step uses the slopes at the current parameters. In the worked example, the first update halves the prediction error, which halves both slopes for the next step.
+        feedback: Reusing a nonzero gradient keeps taking the same step and can carry the model past the minimum.
+    solution: Each step uses the slopes at the current parameters. For squared error, the weight slope depends on the current prediction error, which can change after every update.
   - id: gdp-stuck-dip
     dimension: conceptual
     type: mc
@@ -805,8 +805,8 @@ exercises:
         text: Run the loop until the loss reaches exactly $0$.
         correct: false
         category: incorrect_reasoning
-        feedback: The lowest reachable loss is often above $0$, because no setting fits real data perfectly.
-    solution: The loss fell fast and then levelled off at about $10.89$. The last pass changed it by $0.001$, under $0.1\%$ of its value, so the loop has settled and should stop.
+        feedback: The stopping rule uses relative improvement. It applies even when the loss is positive.
+    solution: The loss fell fast and then levelled off at about $10.89$. The last pass changed it by $0.001$, under $0.1\%$ of its value, so the stated rule stops the loop.
   - id: gd-check-step
     dimension: math
     type: numeric
@@ -890,7 +890,7 @@ exercises:
         tolerance:
           abs: 0
         category: misunderstood_definition
-        feedback: $1/(2a) = 0.125$ is where the iterates start to *oscillate*; they still converge until $1/a$.
+        feedback: At $0.125$ the update lands exactly at $w=1$. Rates strictly between $0.125$ and $0.25$ cross the minimum on each step and still converge.
     hints:
       - Write the step as $w_{t+1} - 1 = (1 - 2a\eta)(w_t - 1)$ with $a = 4$.
       - Convergence needs $|1 - 8\eta| < 1$.
@@ -911,12 +911,12 @@ exercises:
         text: The learning rate is too low, so training has stalled; raise it, for example tenfold
         correct: false
         category: incorrect_reasoning
-        feedback: A rate that is too low makes the error fall slowly; here it grows, which a higher rate would make worse.
+        feedback: The loss grows rapidly after the first step. If the steps are already too large, raising the rate can worsen that growth.
       - id: c
         text: The model is too small to fit the data; add more layers and train it again
         correct: false
         category: incorrect_reasoning
-        feedback: A model that is too small stops improving; it doesn't make the error blow up.
+        feedback: Limited model capacity can leave a high training loss. The rapid growth also calls for checking the size of the updates.
       - id: d
         text: One example has a huge error that grows each step; remove it and train again
         correct: false
@@ -1356,7 +1356,7 @@ exercises:
         correct: false
         feedback: Computing the slope once makes every pass reuse the starting slope.
       - id: c
-        text: Move the assignment to `w` outside the loop just after the assignment to `dw`.
+        text: Move the assignment to `w` below the loop so it runs once.
         correct: false
         feedback: The model would only update once, after repeatedly computing the same slope.
     solution: Recompute the prediction error inside the loop before finding the slope. Each update changes the weight used on the next pass.

@@ -1,0 +1,43 @@
+# mdp blind solutions
+
+Seed 1. Recorded from learner-visible packets before opening the keys.
+
+- `dx-rl-1` — a — Change how the agent chooses an available move.
+- `dx-rl-1b` — a — The transition probabilities $p(s' \mid s, a)$
+- `mdpp-state-basics` — a — Enough information to predict the probability of each next-state and reward pair given an action.
+- `mdpp-task-why` — b — The move still uses one time step, and it does not reach the exit.
+- `mdpp-state-choice` — c — Its current tile and its current energy level.
+- `mdpp-wall-state` — 2 (1,1,2).
+- `mdpp-reward-meaning` — b — The game gives the reward after the agent chooses its action at time 2.
+- `mdpp-terminal-mistake` — c — Arrival is the last transition, so the episode has no further moves.
+- `mdpp-coasting-state` — a — The cursor's current position, speed and direction.
+- `mdpp-transition-basics` — c — The chance of next state $s'$ given current state $s$ and action $a$.
+- `mdpp-transition-why` — a — It weights each reward by how often that outcome occurs over repeated attempts.
+- `mdpp-transition-tool` — b — $4$ points
+- `mdpp-reward-template` — 9.0 from 0.8×12 − 0.2×3.
+- `mdpp-average-meaning` — c — The reward per attempt averages toward $7.8$ over many repetitions.
+- `mdpp-wall-mistake` — a — They counted only the failed move; the wall also stops the move when the character does not slip.
+- `mdpp-row-mistake` — b — The probabilities of the listed destinations add up to less than 1.
+- `mdpp-delivery-template` — 8.6 from 0.9×10 − 0.1×4.
+- `mdpp-discount-basics` — b — The weight given to a reward for each extra step of delay.
+- `mdpp-discount-why` — a — It arrives two extra steps after the first reward, so its weight has two discount factors.
+- `mdpp-weight-rule` — c — $\gamma^2r$
+- `mdpp-weight-template` — 9.72 from 12×0.9².
+- `mdpp-zero-meaning` — a — The next reward keeps weight 1, and every later reward gets weight 0.
+- `mdpp-weight-mistake` — b — They counted only one extra step of delay instead of two.
+- `mdpp-delay-neutral` — c — Every reward keeps its full size when weighted for delay.
+- `mdpp-complete-task` — c — A rule assigning the reward received after each possible transition.
+- `mdpp-charger-weight` — 2 from 8×0.5².
+- `mdpp-explain` — Current state and action suffice for the joint distribution of next state and reward. List all destinations, probabilities summing to one, and reward for each transition.
+- `mdpp-recall-task-say` — The current situation contains all information needed, given the action, for the next-state and reward distribution. Conditioning additionally on history changes nothing.
+- `mdpp-recall-task-contrast` — a — A transition
+- `mdpp-recall-task-formula` — r_{t+1}
+- `mdpp-recall-transitions-say` — Probability of destination conditional on current state and action. Nonnegative probabilities sum to one over destinations.
+- `mdpp-recall-transitions-contrast` — a — Weight each reward by the probability of its outcome and add the results
+- `mdpp-recall-transitions-formula` — q*g+(1-q)*c
+- `mdpp-recall-discount-say` — Each extra step contributes one factor gamma. Its range is [0,1].
+- `mdpp-recall-discount-contrast` — a — Raise the discount factor $\gamma$
+- `mdpp-recall-discount-formula` — r*gamma^k
+- `mdpp-missing-transition-probability` — 0.5 = 1−0.2−0.3.
+- `mdpp-motor-success-from-reward` — 0.6 since 8p−2(1−p)=4.
+- `mdpp-equal-penalty-weights` — 0.4 since 25γ²=4 and γ≥0.

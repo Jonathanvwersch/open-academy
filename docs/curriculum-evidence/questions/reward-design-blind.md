@@ -1,0 +1,37 @@
+- `rd-sparse-basics` — a — It is $0$ for almost every move and only nonzero at rare events like the goal.
+- `rdp-sparse-self-explain` — a — It reaches tile 4 two moves sooner, so its $10$ is multiplied by $0.9$ two fewer times.
+- `rdp-sparse-return` — 18.00
+- `rdp-random-chance` — 32
+- `rdp-step-cost-guidance` — a — No. Left and right get the same immediate reward on every move the agent has tried.
+- `rdp-sparse-interpret` — a — Agent A reached the goal one move sooner than agent B.
+- `rdp-sparse-ranking-mistake` — a — With $\gamma<1$, a later $10$ is discounted more, so shorter paths get higher returns.
+- `rdp-sparse-chess` — a — Rewards come only at the end of a game, and a weak player almost never sees a win.
+- `rd-shaping-basics` — a — Adding extra rewards so the agent gets feedback before it reaches the goal.
+- `rdp-shaping-self-explain` — a — Along any path, the bonuses cancel down to $\Psi(4)-\Psi(1)=3$.
+- `rdp-potential-bonus` — -3
+- `rdp-potential-bonus-discounted` — -5.1
+- `rdp-shaped-path-total` — 9
+- `rdp-shaping-safe-bonus` — a — $+1$ for each move right and $-1$ for each move left ($0$ into the wall).
+- `rdp-shaping-interpret` — a — Path A still beats path B by $2$.
+- `rdp-shaping-mistake` — a — The move left earns $-1$, so the bonuses add up to $3$, like the direct path.
+- `rdp-shaping-arm` — 10
+- `rd-hacking-basics` — a — An agent earning high reward through a loophole the designer didn't intend.
+- `rdp-hacking-self-explain` — a — Each round trip adds $1$ and ends where it began, so finishing still earns $17$.
+- `rdp-which-hackable` — a — $+3$ for each move right, and nothing for a move left.
+- `rdp-loop-gain` — 2
+- `rdp-loop-pays` — a — There is no highest return among finishing runs. One more loop always raises the score.
+- `rdp-hacking-fix` — a — Pay $+1$ for each move right and $-1$ for each move left ($0$ into the wall) instead.
+- `rdp-rising-reward-check` — a — A loophole also makes reward rise, so they need to watch what the agent does.
+- `rdp-hacking-cleaner` — a — Misfiling a document and putting it back in the right folder, again and again.
+- `rdp-hacking-tests` — a — Edit the tests so that they always pass, whatever the code does.
+- `rdp-hacking-long-replies` — a — It learns to write long, padded replies that score well but people don't prefer.
+- `rd-explain-reward-design` — Only rare complete fixes get positive feedback, so early edits get little guidance. Add discounted next potential minus current potential with a fixed initial potential and zero terminal potential so the discounted bonuses telescope to a path-independent offset. Paying only for increases lets the agent break and repair the same test repeatedly.
+- `rd-recall-sparse-say` — Most moves receive zero and only rare events give nonzero feedback. Few early trials reach the goal, so progress is difficult to distinguish.
+- `rd-recall-sparse-contrast` — a — Its scores go down, and the scores still give no clue which way helps
+- `rd-recall-sparse-formula` — 0.5^(n-1)
+- `rd-recall-shaping-say` — Add the next potential minus the current potential. Summing cancels intermediate potentials so all routes between the same endpoints gain the same amount.
+- `rd-recall-shaping-contrast` — a — Both routes earn the same total bonus
+- `rd-recall-shaping-formula` — gamma*w-u
+- `rd-recall-hacking-say` — The agent earns the specified reward while bypassing the intended task. Check whether repeated cycles, undoing progress or faking the success indicator can raise its score.
+- `rd-recall-hacking-contrast` — a — It paid for a sign of success the agent could fake
+- `rd-recall-hacking-contrast2` — a — Returning to the starting tile cancels the bonus over the loop

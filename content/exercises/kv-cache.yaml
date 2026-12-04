@@ -107,7 +107,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A decoder returns `(next_token_scores, updated_cache)` after processing its input tokens. Complete the next call after prefill so it reuses the cache and processes only the selected token."
+    prompt: "A decoder returns `(next_token_scores, updated_cache)` after processing its input tokens. Complete the next call after prefill so it reuses the cache and processes only the selected token. Pass two positional arguments. Write the input tokens as a list literal and use the existing variable for the cache."
     code: |
       scores, cache = decoder(prompt, ([], []))
       token = 0 if scores[0] >= scores[1] else 1

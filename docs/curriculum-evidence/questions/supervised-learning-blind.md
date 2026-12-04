@@ -1,0 +1,50 @@
+# Independent answers for supervised-learning
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `sl-inputs-targets-basics` — a. The data pairs inputs with reference outputs.
+- `sl-measuring-error-basics` — b. For one observation this is (prediction−target)².
+- `sl-training-loss-basics` — a. Square each error, then take the arithmetic mean.
+- `sl-new-data-targets-basics` — c. A regression response measures a quantity; a class identifies a category.
+- `sl-check-target` — a. Tomorrow's observed demand supplies the value to predict.
+- `dx-ml-1` — a. Recorded departments are the reference category for each message.
+- `sl-classify-vs-regress` — a,c. Spam status and object identity are categorical. Both time quantities are measured.
+- `sl-review-ingredients` — a. Keep data and loss fixed and select settings minimizing empirical loss.
+- `sl-explain-setup` — Distance and departure time are available before arrival. The observed elapsed time for each journey is the target. Square the difference between predicted and observed minutes to score an example.
+- `slp-predict` — 675. 4×150+5×5+50.
+- `slp-why-targets` — a. Prices are known responses for evaluating the fit during training.
+- `slp-input-target` — a. Tomorrow's observed order count supplies the target.
+- `slp-parameters` — a. θ collects both coefficients and the intercept.
+- `slp-squared-error` — 6400. (80−0)².
+- `slp-error-sum` — 350. 225+100+25.
+- `slp-why-square` — a. Opposite signs can cancel regardless of size.
+- `slp-why-square-not-absolute` — a. 20²/10²=4 while 20/10=2.
+- `slp-why-average` — a. Duplicating all observations doubles the sum and the count, preserving their ratio.
+- `slp-average-mse` — 1100. (1600+100+1600)/3.
+- `slp-fixed-squared-error` — 4. (7−5)².
+- `slp-argmin` — a. Argmin returns a minimizing parameter setting.
+- `slp-best-setting` — a. A gives 400/4=100 and B gives 900/4=225.
+- `slp-new-houses` — a. Held-out sales provide evidence on generalization.
+- `slp-regression-classification` — a. The response is a monetary amount.
+- `slp-target-type-travel` — a. Rounded time is a measured quantity whose numerical distances matter.
+- `slp-target-type-parcel` — a. The two categories are on time and late.
+- `slp-low-training-loss` — a. Success on the fitted observations alone does not ensure transfer.
+- `slp-recover-prediction` — 120. The positive error is √400=20.
+- `slp-recover-loss` — 16. Total squared error is 20 and 20−4=16.
+- `slp-target-and-evaluation` — a. Binary outcome with an evaluation set excluded from fitting.
+- `slp-why-price-not-input` — a. Sale price is unknown at the moment of prediction.
+- `slp-why-add-signed` — a. 10−20+10=0 despite each separate miss.
+- `slp-why-every-house` — a. Training evaluates loss over the entire training sample.
+- `slp-why-held-back` — a. 250 is the held-out loss on independently selected similar examples.
+- `slp-recall-parts-say` — The input is the information available to predict from. The target is the reference output paired with that input during training.
+- `slp-recall-parts-contrast` — c. The output estimate is y-hat.
+- `slp-recall-parts-formula` — w*x+b.
+- `slp-recall-error-say` — Square the difference between prediction and target. Each square is nonnegative, so opposite errors cannot offset one another in the total.
+- `slp-recall-error-contrast` — a. (2e)²=4e².
+- `slp-recall-error-formula` — (yhat-y)^2.
+- `slp-recall-training-say` — Compute each example's loss under the same parameters and average over training examples. Seek parameters minimizing that average.
+- `slp-recall-training-contrast` — b. The weight and intercept can change.
+- `slp-recall-training-formula` — argmin over θ.
+- `slp-recall-new-data-say` — Score predictions on the held-back cases after fitting. Their losses estimate performance on similar new examples because their outcomes did not influence the fitted model.
+- `slp-recall-new-data-contrast` — a. Held-out sale loss evaluates generalization.
+- `slp-recall-new-data-contrast2` — b. The target is a yes/no class.

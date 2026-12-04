@@ -592,7 +592,7 @@ exercises:
       - id: b
         text: An episode
         correct: false
-        feedback: An episode is a whole run, made of many time steps, that stops at a terminal state.
+        feedback: An episode is a whole run. Even when a run ends after one action, the record of that individual step is called a transition.
       - id: c
         text: A state
         correct: false

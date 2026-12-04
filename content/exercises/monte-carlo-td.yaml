@@ -341,7 +341,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "Complete the constant-$\\alpha$ Monte Carlo update expression using `old`, `alpha`, and `g`."
+    prompt: "Complete the constant-$\\alpha$ Monte Carlo update. Write the old estimate plus the step size times the prediction error, using `old`, `alpha`, and `g`."
     code: |
       def update_value(values, state, g, alpha):
           old = values.get(state, 0.0)
@@ -354,6 +354,7 @@ exercises:
       - "(1 - alpha) * old + alpha * g"
       - "alpha * g + (1 - alpha) * old"
       - "alpha * (g - old) + old"
+      - "old * (1 - alpha) + g * alpha"
     solution: "Constant-$\\alpha$ Monte Carlo moves `old` by `alpha` times the error `g - old`, written `old + alpha * (g - old)`."
 
   # ── Step 3: mc-td-td0-update ─────────────────────────────────────────────
@@ -661,7 +662,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A fixed batch of $5$ episodes with discount factor $\\gamma = 1$ contains $1$ episode $A \\xrightarrow{{{=rA}}} B \\xrightarrow{0} T$, ${{=k}}$ episodes $B \\xrightarrow{+10} T$, and ${{=4-k}}$ episodes $B \\xrightarrow{0} T$ (where $T$ is terminal). What value $V(A)$ does batch TD(0) converge to?"
+    prompt: "A fixed batch of $5$ episodes with discount factor $\\gamma = 1$ contains $1$ episode $A \\xrightarrow{{{=rA}}} B \\xrightarrow{0} T$, and four more episodes starting in $B$ and moving directly to terminal state $T$. Among those four, the number with reward $+10$ is ${{=k}}$ and the number with reward $0$ is ${{=4-k}}$. What value $V(A)$ does batch TD(0) converge to?"
     params:
       rA: { min: 1, max: 3, step: 1 }
       k: { min: 1, max: 3, step: 1 }
@@ -920,7 +921,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: "Complete the TD error line in this plain-Python TD(0) update using `reward`, `gamma`, `next_v`, and `old`."
+    prompt: "Complete the TD error line as the one-step target minus the old estimate. Use `reward`, `gamma`, `next_v`, and `old`."
     code: |
       def td0_step(values, state, reward, next_state, done, gamma, alpha):
           old = values.get(state, 0.0)
@@ -935,6 +936,7 @@ exercises:
       - "reward - old + next_v * gamma"
       - "gamma * next_v + reward - old"
       - "next_v * gamma + reward - old"
+      - "gamma * next_v + (reward - old)"
     solution: "The TD error is the TD target minus the current estimate: `reward + gamma * next_v - old`."
 
   - id: mctdr-impl-td0-trace

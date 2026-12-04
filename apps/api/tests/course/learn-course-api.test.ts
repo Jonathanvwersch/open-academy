@@ -1358,9 +1358,9 @@ test('planned Learn tasks and Course numbering are read-only', async () => {
     status: expect.stringMatching(/^(locked|not_started|in_progress|complete)$/),
     mastery: 'Not started',
   });
+  const authoredIntro = content.courses.find(({ id }) => id === courseId)?.units[0]?.intro;
   expect(course.units[0]).toMatchObject({
-    intro:
-      "You'll build the simplest model that learns: predicting a house's price from its measurements, trained on past sales. The maths topics are the tools this model needs, taught in the order it needs them.",
+    intro: authoredIntro,
     project: {
       id: 'linreg-numpy',
       title: expect.any(String),

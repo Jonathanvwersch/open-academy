@@ -1,5 +1,7 @@
 # AI curriculum factual verification
 
+The [current evidence ledger](curriculum-evidence/README.md) covers 4,796 exercises in the five AI course outlines and 243 exercises in six additional mathematics prerequisites. It links the saved learner answers, revealed-field reviews, lesson passages, paper comparisons and lab checks. The sections below preserve the earlier snapshots and their original counts.
+
 The factual review used the curriculum at `beec002e` with the corrections in this change. The counts in the table describe that snapshot. The review covers the five courses whose curriculum subject is AI, including their shared mathematics, project reflections and assigned paper guides. The course outlines contain 121 distinct topics, 413 distinct lesson steps and 4,786 exercise records. One topic appears in two courses, so the course rows count it twice.
 
 | Course | Topics | Steps | Exercises | Assigned papers | Runnable projects |
@@ -38,3 +40,13 @@ The result combines fresh checks with earlier independent review of identical ma
 ## Verification on the merge base
 
 After integrating the corrections with main at `7edfa595`, the same five course outlines contained 121 distinct topics, 413 steps and 4,796 exercises. The additional ten exercises are outside the 4,786-record comparison above. All eight assigned project reference implementations passed all 65 verifier checks, including the four checks for the newly available [inference lab](../content/projects/inference-engine.yaml).
+
+## Follow-up on the merged course
+
+A fresh pass against `c447170d` covered the ten additional single-topic exercises and all 42 parts of the 14 multistep problems. All ten keys were defensible. Independent solutions to the 42 parts passed the production grader, and it rejected all 84 incorrect probes. Two prompts needed clearer assumptions. The message classifier now specifies a single logit for binary logistic regression, and the sensor question identifies the Gaussian mixture that supplies its responsibilities.
+
+The inference lab fits its output head and keeps its randomly initialized positional embeddings fixed. Its CPU timer stops when next-token logits are available. Its quantizer rounds to the nearest integer with ties to even. The lab instructions and metric labels now describe those behaviors. Independent probes compared cached attention at 64 prefix lengths and checked the fused affine expression on 33 inputs.
+
+A second reader found a missing differentiability condition in the tangent-plane summary and a misleading historical claim in the Domingos rubric. Section 12 of the 2012 article discusses learning deep representations and cites a 2009 survey. [Original article](https://homes.cs.washington.edu/~pedrod/papers/cacm12o.pdf)
+
+The template consistency sweep again covered 2,864,988 legal draws across 493 templates. All eight reference implementations passed all 65 lab checks. This pass sampled the previously reviewed prose and question keys, with additional source checks and independent mathematical replays.

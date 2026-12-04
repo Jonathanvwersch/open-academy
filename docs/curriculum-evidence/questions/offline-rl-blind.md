@@ -1,0 +1,37 @@
+- `orl-log-basics` — a — Improve return from last week's recorded choices and outcomes.
+- `orl-log-worked` — a — Its estimate was the largest next action value.
+- `orl-shift-source` — a — The value of detailed replies on hard requests.
+- `orl-target-fixed` — 5
+- `orl-target-template` — 8
+- `orl-target-code` — 7
+- `orl-shift-states` — a — The follow-up state can occur more often than in the log.
+- `orl-limit-basics` — a — Whether the log shows a handoff at the current state.
+- `orl-limit-worked` — a — The help link appears in the log at the next state.
+- `orl-limit-target` — 5
+- `orl-limit-template` — 10
+- `orl-limit-code` — 4
+- `orl-rare-choice` — a — Pick the highest-scored action among logged actions.
+- `orl-cql-strategy` — a — Fit scores with a penalty that lowers the values of proposed actions relative to logged actions.
+- `orl-eval-basics` — a — Off-policy evaluation of policy A.
+- `orl-eval-worked` — a — The candidate sends links more often than the logging policy.
+- `orl-eval-missing` — a — No. There are no screenshot-request rewards to reweight.
+- `orl-eval-estimate` — 7
+- `orl-eval-template` — 13
+- `orl-eval-code` — 5
+- `orl-eval-greedy` — 5
+- `orl-review-new-logs` — a — When it deploys the candidate to collect training experience.
+- `orl-review-rare-reward` — a — The single clarification reward could have unusually large influence.
+- `orl-review-target-gap` — 2
+- `orl-review-eval-average` — 3
+- `orl-review-max-code` — 6
+- `orl-review-weights-code` — 8
+- `orl-log-recall-definition` — Learn a policy to maximize expected return using a fixed dataset of previously recorded transitions, without collecting fresh interactions during training.
+- `orl-log-recall-policy` — a — The rule that selected the logged actions.
+- `orl-log-recall-target` — r+g*m
+- `orl-limit-recall-definition` — Restrict the actions the new policy can consider according to support in logged data. For example, keep only actions observed at that particular state in a tabular log.
+- `orl-limit-recall-bcq` — a — Limit candidates to actions similar to logged actions.
+- `orl-limit-recall-target` — r+g*m
+- `orl-eval-recall-definition` — Estimate a target policy’s expected return using experience collected under a different behavior policy.
+- `orl-eval-recall-coverage` — a — The logging policy can take every action the candidate can take.
+- `orl-eval-recall-formula` — r*p/b
+- `orl-explain-offline` — An untried reply with an overly high estimated value can win the next-state maximum, raising the bootstrapped target. Restrict the maximum to replies logged at the next state. Ordinary importance sampling needs positive logging probability wherever the candidate takes an action with positive probability. Without that support no reweighting recovers the missing outcome.

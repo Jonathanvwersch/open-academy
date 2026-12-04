@@ -1,0 +1,47 @@
+# Independent answers for maximum-likelihood
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `mle-likelihood-basics` — a. Treat observed flips as fixed and evaluate their probability under each proposed p.
+- `mle-likelihood-why` — a. Smooth interior maxima are stationary; verify endpoint and curvature behavior.
+- `mle-sequence-template` — 0.144. 0.6×0.4×0.6.
+- `mle-fraction-template` — 0.83. 5/6≈0.8333.
+- `mle-not-probability` — a. This is the probability of the observed flips under p=2/3. A probability about p conditional on data would need other assumptions.
+- `mle-htt-peak` — 0.33. L′=(1−p)(1−3p), giving interior maximum 1/3 with zero likelihood at both ends.
+- `mle-gripper` — a. L=q³ increases to 1 on [0,1].
+- `mle-log-basics` — a. ln is strictly increasing for positive arguments.
+- `mle-log-why` — a. Sum log probabilities gives manageable values and preserves the best candidate.
+- `mle-log-rule` — a. ln(ab)=ln a+ln b.
+- `mle-loglik-template` — −10.55. 6 ln 0.2 + 4 ln 0.8≈−10.5492.
+- `mle-log-negative` — a. −67.3 exceeds −69.3, so its likelihood is larger.
+- `mle-underflow` — a. Positive factors produce a positive exact product, but underflow rounds the represented product to zero.
+- `mle-log-ratio` — 10.0. exp(−40.2+42.5)=exp(2.3)≈9.974.
+- `mle-centre-basics` — a. Fixed positive variance makes log likelihood constant minus squared deviations times a positive factor. Their sum is minimized at the mean.
+- `mle-centre-why` — a. Expansion exposes powers of μ; direct application of the chain rule would work too.
+- `mle-mean-template` — 61. (58+60+65)/3.
+- `mle-sumsq-template` — 14. 9+4+1.
+- `mle-width-cancels` — a. Common positive bin widths multiply all three observation densities by the same parameter-independent w³.
+- `mle-centre-sigma` — a. 101 ms. Fixed σ changes curvature but not the sample mean.
+- `mle-centre-gap` — 1.5. SSE is 18 at 101 and 30 at 99; advantage (30−18)/(2×4).
+- `mle-mse-basics` — a. Independent zero-mean Gaussian residuals with known common fixed variance give log likelihood equal to a constant minus scaled MSE.
+- `mle-mse-why` — a. The same four observations and variance give identical normalizing terms.
+- `mle-mse-template` — 4.75. (9+1+9+0)/4.
+- `mle-sse-loglik-template` — 4. n×MSE/(2σ²)=8/2.
+- `mle-outlier` — a. (50−7)²=1849 times a unit squared residual.
+- `mle-which-model` — a. Same n and σ; Q minimizes the subtracted error sum.
+- `mle-arm-models` — 3. SSE A=1.5 and B=3. Gap (3−1.5)/(2×0.25).
+- `mle-explain` — Evaluate the joint density at the observations as a function of the parameters; conditional independence gives a product. Choose parameters maximizing it. Under independent centered Gaussian errors with shared fixed variance the log likelihood is constant minus n×MSE/(2σ²), so the two optimization criteria agree.
+- `lab-gauss-front-factor` — a. With SSE>0, −SSE/(2σ²) grows strictly with σ, selecting 6 ms if the normalization term was dropped.
+- `lab-gauss-held-out-gap` — a. By definition an MLE maximizes the observed training objective over the model's allowed parameters.
+- `mle-recall-likelihood-say` — Fix the observed sequence and evaluate its probability under each p. Choose a p giving the largest of those probabilities.
+- `mle-recall-likelihood-contrast` — c. Hold data fixed and vary guesses.
+- `mle-recall-likelihood-formula` — p^2*(1-p).
+- `mle-recall-logs-say` — Logs convert products of independent observation probabilities or densities into sums, avoiding numerical underflow from forming tiny products. Strict monotonicity keeps the maximizer.
+- `mle-recall-logs-contrast` — b. Minimize the negative log likelihood.
+- `mle-recall-logs-formula` — h*ln(p)+t*ln(1-p).
+- `mle-recall-centre-say` — Choose the center minimizing the sum of squared deviations, the arithmetic mean of the readings.
+- `mle-recall-centre-contrast` — a. Shared fixed σ only rescales the squared error penalty, leaving the sample mean optimal.
+- `mle-recall-centre-formula` — (a+b+c)/3.
+- `mle-recall-mse-say` — MSE averages squared differences between predictions and observations. Minimization gives MLE with independent Gaussian residuals of mean zero and one common fixed variance.
+- `mle-recall-mse-contrast` — c. Squaring emphasizes a large-magnitude residual relative to small ones.
+- `mle-recall-mse-formula` — ((a-u)^2+(b-v)^2)/2.

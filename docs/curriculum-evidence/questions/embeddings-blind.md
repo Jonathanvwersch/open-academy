@@ -1,0 +1,36 @@
+- `dx-tf-2` — 25600000
+- `emb-lookup-table-basics` — a — An $N\times d$ matrix whose row $i$ is token $i$'s vector.
+- `embp-lookup-self-explain` — b — The vocabulary assigns "the" ID 4.
+- `embp-table-size-template` — 80
+- `embp-grid-shape` — 24
+- `embp-why-not-ids` — c — An ID is only a label, and a vector gives the token numbers training can adjust.
+- `embp-same-token` — a — Identical vectors from the same table row.
+- `embp-lookup-template` — 2
+- `embp-vocab-growth` — 12
+- `emb-onehot-product-basics` — b — Row $i$ of $E$, the token's embedding.
+- `embp-onehot-self-explain` — c — $u_3=(0,0,1,0)$ multiplies other entries by zero.
+- `embp-onehot-write` — a — $(0,1,0,0)$
+- `embp-onehot-entry-template` — 0
+- `embp-product-shape` — b — $T\times d$
+- `embp-two-ones` — c — $(3,4)$, the sum of rows 1 and 2.
+- `embp-why-index` — a — Lookup gives the same vector while avoiding products by zero.
+- `embp-onehot-matrix` — b — Three rows $(3,1),(2,1),(3,1)$.
+- `emb-learned-similar-basics` — c — They start randomly and are adjusted during training.
+- `embp-similar-self-explain` — a — To compare directions independently of vector lengths.
+- `embp-dot-template` — 3
+- `embp-most-similar` — b — Cat and dog.
+- `embp-cosine-compute` — 0.8
+- `embp-unused-row` — c — It is multiplied by zero, giving no effect on $UE$.
+- `embp-same-vector-context` — a — The same row vector for both occurrences.
+- `embp-bigger-dot` — b — The dot product doubles to 8; cosine stays unchanged.
+- `embp-robot-commands` — c — Rows $(2,1),(0,1)$; two additional entries.
+- `emb-explain-lookup` — Read row i to obtain the d learned values. The one-hot row has N entries, one at i and zero elsewhere. Multiplication forms a linear combination of E’s rows in which every coefficient except row i’s is zero.
+- `emb-recall-lookup-say` — It is the learned vector representing a token. Its ID selects that row in E, returning all d entries in the row.
+- `emb-recall-lookup-contrast` — b — $T\times d$
+- `emb-recall-lookup-formula` — x_t
+- `emb-recall-onehot-say` — The length-N row is zero except for 1 at token i. Multiplying by E sums weighted rows, so only i’s row survives with coefficient one.
+- `emb-recall-onehot-contrast` — c — Its entries are zero except for a 1 at the token's id.
+- `emb-recall-onehot-formula` — u_i E
+- `emb-recall-similar-say` — Training adjusts embedding rows to improve the model’s objective. Tokens used in similar contexts can acquire similar vector directions, without a guarantee of identical vectors.
+- `emb-recall-similar-contrast` — b — Their cosine similarity
+- `emb-recall-similar-formula` — (a*c+b*d)/(sqrt(a^2+b^2)*sqrt(c^2+d^2))

@@ -18,13 +18,13 @@ exercises:
           id: b,
           text: "It draws a straight line through the two closest training examples.",
           correct: false,
-          feedback: "Connecting nearby examples is a nearest-neighbour idea, not how linear regression fits weights.",
+          feedback: "The fitted line can miss every training point. Its slope and intercept are chosen using the training data.",
         }
       - {
           id: c,
           text: "It finds weights by testing every possible parameter setting and keeping the one whose predictions are closest to the targets.",
           correct: false,
-          feedback: "That describes one way of choosing weights, not what the model does. The model is the prediction rule: weighted features added up, plus a bias.",
+          feedback: "There are infinitely many real-valued weight settings. A fitted model makes a prediction by adding its weighted features and bias.",
         }
       - {
           id: d,
@@ -198,7 +198,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A house-price model, in thousands of pounds, has weights 3 per m² of area and 10 per bedroom, and a bias of 50. A house has area {{=a}} m² and {{=k}} bedrooms. What is its predicted price?
+    prompt: A house-price model, in thousands of pounds, has weights 3 per m² of area and 10 per bedroom, and a bias of 50. A house has area {{=a}} m² and a bedroom count of {{=k}}. What is its predicted price?
     params:
       a:
         min: 60
@@ -222,7 +222,8 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A house has area {{=a}} m² and {{=k}} bedrooms, with weights 3 and 10. Before adding any
+    prompt:
+      A house has area {{=a}} m² and a bedroom count of {{=k}}, with weights 3 and 10. Before adding any
       bias, what is its weighted feature sum in thousands of pounds?
     params:
       a:
@@ -479,7 +480,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: A model predicts house prices in thousands of pounds. It uses weights of 3 per m² and
-      10 per bedroom. A house with area {{=a}} m² and {{=k}} bedrooms gets a prediction of
+      10 per bedroom. A house with area {{=a}} m² and a bedroom count of {{=k}} gets a prediction of
       {{=3*a+10*k+b}}. The model includes its bias by giving each house one extra feature with
       value 1. What is the weight of that feature?
     params:

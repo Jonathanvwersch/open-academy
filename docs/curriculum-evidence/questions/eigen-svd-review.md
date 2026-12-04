@@ -1,0 +1,49 @@
+# eigen-svd grader review
+
+[Recorded blind answers](eigen-svd-blind.md). All deterministic submissions below use the course grader. Explanation scores use its criterion-based self-check.
+
+- `lab-pca-numpy-sign` — Submitted same, negative, zero. Only same earned credit. Field review: Two minus signs cancel in the outer product, leaving s unchanged.
+- `lab-pca-numpy-retained` — Blind 2. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: The spectral norm of the residual after retaining 12 and 6 is the first omitted singular value 2.
+- `eig-stretch-directions-basics` — Submitted a, b, c, d. Only b earned credit. Field review: A nonzero vector must map to a scalar multiple of itself. Zero satisfies the equation vacuously and is excluded.
+- `eigp-stretch-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: An output with nonzero second coordinate cannot lie on the horizontal line spanned by (1,0).
+- `eigp-read-eigenvalue` — Blind 5. Checked 1 fixed case with adjacent submissions ±0.01 and 1 authored wrong-answer feedback submissions. Field review: The product is (5,10)=5*(1,2).
+- `eigp-symmetric-template` — Blind 6. Checked 14 legal parameter combinations with adjacent submissions ±0.01 and 14 authored wrong-answer feedback submissions. Field review: (7-1,1-7)=(6,-6).
+- `eigp-multiple-output` — Submitted a, b, c, d. Only b earned credit. Field review: By linearity scaling (1,1) by four scales (3,3) to (12,12).
+- `eigp-not-eigenvector` — Submitted a, b, c, d. Only d earned credit. Field review: (1,0) maps to (4,1), which leaves its line. The other candidates lie on the eigendirections (1,1) or (2,1).
+- `eigp-check-pair` — Blind 4. Checked 1 fixed case with adjacent submissions ±0.01 and 1 authored wrong-answer feedback submissions. Field review: (1,1) maps to itself; (2,1) maps to (6,3), yielding 1+3.
+- `eig-find-eigenvalues-basics` — Submitted a, b, c, d. Only a earned credit. Field review: Expanding det(lambda*I-A) gives lambda squared minus trace times lambda plus determinant.
+- `eigp-solve-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: The top row gives 2x+y=3x; bringing the RHS across gives the stated equation.
+- `eigp-sum-product` — Blind 6. Checked 1 fixed case with adjacent submissions ±0.01 and 1 authored wrong-answer feedback submissions. Field review: Trace 9 and determinant 18 imply roots 6 and 3.
+- `eigp-eigenvalue-template` — Blind 7. Checked 12 legal parameter combinations with adjacent submissions ±0.01 and 12 authored wrong-answer feedback submissions. Field review: Trace 8 and determinant 7 give roots 7 and 1.
+- `eigp-diagonal-trap` — Submitted a, b, c, d. Only b earned credit. Field review: Trace 2 and determinant -3 give 3 and -1. Off-diagonals matter.
+- `eigp-eigenvector-entry` — Blind -2. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: 4+y=2, hence y=-2; the second equation agrees.
+- `eigp-no-eigenvalues` — Submitted a, b, c, d. Only c earned credit. Field review: Its discriminant is 2 squared minus 4*3=-8, whereas the other matrices have real roots.
+- `eigp-population-growth` — Blind 1800. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: Year 1 gives (600,300); year 2 young count is 600+4*300.
+- `eig-svd-three-moves-basics` — Submitted a, b, c, d. Only a earned credit. Field review: Matrix composition acts right-to-left: input orthogonal coordinates, diagonal scales, then output orthogonal coordinates.
+- `eigp-svd-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: The rows of V transpose take projections onto an orthonormal basis, giving self-dot 1 and cross-dot 0.
+- `eigp-singular-sign` — Submitted a, b, c, d. Only b earned credit. Field review: A singular value is a nonnegative stretch length; reversals are represented by direction factors.
+- `eigp-longest-output-template` — Blind 15. Checked 4 legal parameter combinations with adjacent submissions ±0.01 and 4 authored wrong-answer feedback submissions. Field review: The columns are orthogonal with length 15, hence any unit input including (.6,.8) is stretched to length 15.
+- `eigp-second-direction` — Blind -5. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: 4*(-.8)-3*.6=-5.
+- `eigp-svd-no-eigen` — Submitted a, b, c, d. Only b earned credit. Field review: An SVD exists for any real matrix, including a rotation without real eigendirections.
+- `eigp-robot-arm` — Submitted a, b, c, d. Only a earned credit. Field review: The maximum and minimum unit-vector output lengths are 2 and .01 along the corresponding right singular directions.
+- `eig-low-rank-basics` — Submitted a, b, c, d. Only a earned credit. Field review: Retaining a largest singular-value piece minimizes spectral-norm rank-one approximation error.
+- `eigp-low-rank-self-explain` — Submitted a, b, c, d. Only a earned credit. Field review: v1 transpose v2 is zero, so the retained outer product vanishes on the second input direction.
+- `eigp-count-rank` — Blind 2. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: Count strictly positive singular values.
+- `eigp-storage-template` — Blind 3000. Checked 175 legal parameter combinations with adjacent submissions ±0.01 and 350 authored wrong-answer feedback submissions. Field review: 5*(400+200)=3000.
+- `eigp-drop-error` — Blind 0.5. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: The residual's largest singular value is the first omitted one.
+- `eigp-which-to-keep` — Submitted a, b, c, d. Only a earned credit. Field review: The two copies' worst errors are 9 and .1, so Q's is smaller.
+- `eigp-piece-entry` — Blind 3.2. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: Bottom-right entry is 4*.8*1.
+- `eigp-image-compress` — Blind 5.83. Checked 1 fixed case with adjacent submissions ±0.01 and 2 authored wrong-answer feedback submissions. Field review: 20*(600+800)/(600*800)*100=5.8333 percent.
+- `eig-explain-svd` — Required r1, r2, r3. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The distinction between orientation and stretch explains how a rectangular or nonsymmetric matrix can have an SVD.
+- `eig-recall-stretch-directions-say` — Required meaning, rule. Optional none. Submitted all required rows, each single omission, and no rows. Field review: Only a nonzero input defines a direction.
+- `eig-recall-stretch-directions-contrast` — Submitted a, b, c. Only c earned credit. Field review: Multiplication by -2 reverses direction and multiplies norm by two.
+- `eig-recall-stretch-directions-formula` — Accepted lambda v and λv. Rejected lambda+v. Field review: The matrix action scales the same nonzero eigenvector.
+- `eig-recall-find-eigenvalues-say` — Required meaning, rule. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The eigenvector equations remain linear after substituting a root.
+- `eig-recall-find-eigenvalues-contrast` — Submitted a, b, c. Only a earned credit. Field review: Zero equals zero imposes no constraint; the other row still restricts the nullspace.
+- `eig-recall-find-eigenvalues-formula` — Accepted l^2-(a+d)*l+a*d-b*c and (l^2-(a+d)*l+a*d-b*c)+0. Rejected l^2+(a+d)*l+a*d-b*c. Field review: Expanding (l-a)(l-d)-bc produces the monic characteristic polynomial.
+- `eig-recall-svd-three-moves-say` — Required meaning, rule. Optional none. Submitted all required rows, each single omission, and no rows. Field review: The transformations may include reflections as well as rotations.
+- `eig-recall-svd-three-moves-contrast` — Submitted a, b, c. Only b earned credit. Field review: Existence of a real SVD is independent of whether A has real eigenvalues; singular values are nonnegative.
+- `eig-recall-svd-three-moves-formula` — Accepted V^T and transpose(V). Rejected V. Field review: An orthogonal V maps singular coordinates to input coordinates, hence its transpose maps input coordinates into them.
+- `eig-recall-low-rank-say` — Required meaning, rule. Optional none. Submitted all required rows, each single omission, and no rows. Field review: An omitted right singular vector attains that maximum.
+- `eig-recall-low-rank-contrast` — Submitted a, b, c. Only c earned credit. Field review: One rank-two direction remains in the residual, with norm equal to its discarded singular value.
+- `eig-recall-low-rank-formula` — Accepted k*(m+n) and (k*(m+n))+0. Rejected k*m*n. Field review: Each retained pair contributes m column entries and n row entries.

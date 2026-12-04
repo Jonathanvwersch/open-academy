@@ -1,0 +1,41 @@
+- `lab-char-transformer-loss-and-samples` — Lower mean negative log likelihood on the fixed windows means the model gives the actual next characters higher geometric-mean probability after their true training prefixes. It need not predict each one correctly. Sampling can choose an unlikely or mistaken character, which becomes part of the next prefix and can lead to further mistakes on histories unlike the training windows.
+- `alm-next-basics` — a — A probability for every token in the vocabulary of coming next after the tokens so far.
+- `alm-next-self-explain` — a — So that the five probabilities add up to 1 and can be read as chances.
+- `alm-next-count` — 0.2
+- `alm-next-meaning` — a — When the text so far is "the cat", the model gives sat a 40% chance of being the next word.
+- `alm-next-softmax-template` — 0.83
+- `alm-next-chain-template` — 0.14
+- `alm-next-longer` — 0.1
+- `alm-next-robot` — 4000
+- `alm-tf-basics` — a — Feeding the true earlier tokens as input at every position, even where the model's guess was wrong.
+- `alm-tf-self-explain` — a — The log of a product is the sum of the logs, and the product is the chance of "cat sat on" after "the".
+- `alm-tf-count-template` — 26
+- `alm-tf-target` — a — on
+- `alm-tf-loss-template` — 1.17
+- `alm-tf-mask` — a — Each position could look at the very token it must predict and learn to copy it.
+- `alm-tf-code` — sat on
+- `alm-tf-total-loss` — 0.54
+- `alm-tf-batch` — 800
+- `alm-gen-basics` — a — Repeatedly choosing a next token from the model's distribution and adding it to the input.
+- `alm-gen-self-explain` — a — Laid end to end, on's stretch runs from $0.4$ to $0.9$, and $0.72$ lands in it.
+- `alm-gen-greedy` — a — mat
+- `alm-gen-draw` — a — sat
+- `alm-gen-two-draws-template` — 0.06
+- `alm-gen-greedy-repeat` — a — Both start with ID 3 and get the same text.
+- `alm-gen-code` — cat
+- `alm-gen-drift` — a — The drawn word stays in the text, and every later prediction is made from a prefix containing it.
+- `alm-gen-robot` — 7
+- `alm-gen-uniform-intervals` — 0.5
+- `alm-explain-final` — The current prefix produces a hidden vector and vocabulary logits; softmax gives next-token probabilities. Train on true prefixes with the target shifted one token ahead, averaging negative logs of the probabilities of the actual next tokens. At generation choose a token, append it, and recompute the next distribution from the extended prefix until stopping.
+- `alm-recall-next-say` — It assigns probabilities to all possible immediate next tokens conditional on the prefix. A vocabulary projection maps the current hidden vector to logits, and softmax normalizes them.
+- `alm-recall-next-contrast` — a — The probability that sat comes directly after the cat
+- `alm-recall-next-formula` — a*b
+- `alm-recall-teacher-say` — Teacher forcing feeds the true prefix through position t, regardless of earlier guesses. Position t's target is the actual next token x_(t+1).
+- `alm-recall-teacher-contrast` — b — $x_{t+1}$
+- `alm-recall-teacher-formula` — -(ln(p)+ln(q))/2
+- `alm-recall-sampling-say` — Choose one next token from the prefix-dependent distribution and append it to the prompt, then repeat. Every later distribution conditions on the tokens actually chosen.
+- `alm-recall-sampling-contrast` — c — Sampling
+- `alm-recall-sampling-contrast2` — a — Its next input includes the token just chosen.
+- `alm-code-target-offset` — b — `targets = tokens[2:]`
+- `alm-code-sample-boundary` — ash
+- `alm-code-refresh-prefix` — a — Move `probs = predict(prefix)` inside the loop, before sampling.

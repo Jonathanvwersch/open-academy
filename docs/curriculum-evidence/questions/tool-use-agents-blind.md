@@ -1,0 +1,37 @@
+- `tua-call-basics` — b — Which function to run and what inputs to pass.
+- `tua-call-self-explain` — a — The feature phrase can locate a page to read.
+- `tua-call-argument` — c — `lookup_model("Pine")`
+- `tua-call-sft-example` — a — The text `find_page("batching")`.
+- `tua-call-prompt-example` — c — For “Find a page about backups,” show `find_page("backups")`.
+- `tua-call-wrong-tool` — b — Call `read_page("Cache guide")`.
+- `tua-call-transfer` — read_fields("training_runs")
+- `tua-result-basics` — c — The page name `Backup guide` returned by the function.
+- `tua-result-self-explain` — a — The model can see the page name as information from the tool.
+- `tua-result-log` — b — `("observation", "Precision guide")`
+- `tua-result-python` — a — `("observation", "Usage guide")`
+- `tua-result-no-match` — c — This call found no page for the supplied phrase.
+- `tua-result-prompt` — a — In the prompt history before the demonstrated response.
+- `tua-result-transfer` — b — Add `text, label` as the latest observation in the history.
+- `tua-plan-basics` — a — Written reasoning to plan and adjust the next action.
+- `tua-plan-self-explain` — c — The search returned a page name whose text may contain the release.
+- `tua-plan-next-call` — read_page("Distribution notes")
+- `tua-plan-no-evidence` — b — Audio support could not be verified from the available documentation.
+- `tua-plan-grounding` — a — Tags were added in release 4.
+- `tua-plan-retry` — c — `find_page("passkeys")`
+- `tua-plan-transfer` — b — Get the duplicate counts for both datasets and use those results.
+- `tua-review-call-versus-answer` — a — The versions returned by running the function.
+- `tua-review-reasoning-line` — c — A thought that can guide the model's next call.
+- `tua-review-read-doc` — read_page("Training settings")
+- `tua-review-log-miss` — b — `("observation", None)`.
+- `tua-review-registry-evidence` — c — Measure running time for both models on the dataset.
+- `tua-review-confused-claim` — a — English.
+- `tua-explain-loop` — The model requests a named tool with arguments. The app validates the request, executes the function, appends the returned observation to the conversation and presents it to the model. In ReAct the model reasons from that observation to choose a further call or a supported final response.
+- `tua-recall-call-say` — A tool call specifies the function and its arguments. The application checks the request, runs the tool and returns its result to the model.
+- `tua-recall-call-versus-result` — b — A tool call for the trial.
+- `tua-recall-call-versus-training` — a — It supplies an example format without updating model weights.
+- `tua-recall-result-say` — An observation is the actual output from an executed tool. The application appends it to the history with its tool role and passes that history to the model.
+- `tua-recall-result-versus-plan` — c — “Batching guide,” returned by the lookup.
+- `tua-recall-result-versus-knowledge` — b — The lookup found no page for that phrase.
+- `tua-recall-plan-say` — ReAct interleaves reasoning and action requests. The model uses each returned observation to revise its plan, make another call or answer from the evidence.
+- `tua-recall-plan-versus-script` — a — It reasons from a returned page name to decide which page to read.
+- `tua-recall-plan-versus-observation` — b — It has added a thought that can guide the next call.

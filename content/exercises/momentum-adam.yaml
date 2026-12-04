@@ -691,7 +691,7 @@ exercises:
     est_minutes: 5
     prompt: At update $t$, before moving the parameter, Adam computes averages $m_t$ and $v_t$. Bias
       correction gives $\hat m_t$ and $\hat v_t$, respectively. Explain what each average tracks and give
-      the parameter update using the corrected averages.
+      the parameter update using the corrected averages. Explain what positive $\epsilon$ does in the denominator.
     rubric:
       - id: memories
         criterion: Describe $m_t$ as a running average of recent signed gradients.

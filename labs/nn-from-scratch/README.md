@@ -63,7 +63,7 @@ dW1 = dZ1.T @ X
 db1 = sum(dZ1, axis=0)
 ```
 
-Here `m` is the number of examples in the batch. The indicator `(Z1 > 0)` is the ReLU derivative. Return a gradient dictionary with the same keys and shapes as the parameter dictionary.
+Here `m` is the number of examples in the batch. ReLU has slope one for positive inputs and zero for negative inputs. At exactly zero its derivative is undefined; this implementation uses zero in the backward pass. Return a gradient dictionary with the same keys and shapes as the parameter dictionary.
 
 ### 5. Check the gradients
 
@@ -73,7 +73,7 @@ Implement `numerical_grad(f, params, eps)` using the central difference for each
 (f(params + eps) - f(params - eps)) / (2 * eps)
 ```
 
-Only the selected parameter changes in each pair of evaluations. A moderate `eps` gives a useful check: if it is too large, curvature affects the estimate; if it is too small, floating-point rounding can overwhelm the change.
+Only the selected parameter changes in each pair of evaluations. Choose check points where both perturbations stay on the same side of each ReLU kink and where probability clipping is inactive. Once a probability is clipped, the reported loss is locally flat even when the underlying sigmoid cross-entropy still has a nonzero slope. A moderate `eps` gives a useful check: if it is too large, curvature affects the estimate; if it is too small, floating-point rounding can overwhelm the change.
 
 ### 6. Train and evaluate
 

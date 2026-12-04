@@ -1,0 +1,34 @@
+- `il-clone-basics` — a — The current state and the expert’s action there
+- `il-clone-self` — b — Both scores should measure agreement with the same expert decisions.
+- `il-clone-input-label` — 1
+- `il-clone-error-template` — 0.2
+- `il-clone-choose-fit` — b — Policy B
+- `il-clone-moderation` — c — Input the text and initial flag, and predict the moderator’s choice.
+- `il-shift-basics` — c — Some states account for a larger share of decisions than in expert runs.
+- `il-shift-self` — a — Rule B has to choose its second action from the state it reached.
+- `il-shift-trace` — b — Publish then keep, with zero matches
+- `il-shift-holdout` — b — Compare actions on states from full learner runs.
+- `il-shift-read-trace` — 1
+- `il-shift-query-agent` — c — Compare the agent’s and expert’s next actions on the same noisy results.
+- `il-dagger-basics` — b — Run the learner and ask what the expert would do in each visited state.
+- `il-dagger-self` — c — It copies the action the expert would choose on an unchecked request.
+- `il-dagger-complete-row` — expert[state]
+- `il-dagger-count-template` — 11
+- `il-dagger-read-data` — 2
+- `il-dagger-parser` — b — Keep earlier rows and add expert labels from learner runs.
+- `il-explain-bc-and-dagger` — Behavior cloning fits a supervised policy from expert decision-time states to expert actions. A mistake can send the learner to states rare in expert data, causing further errors. DAgger asks the expert to label visited learner states and adds those pairs to earlier rows before refitting.
+- `il-review-sort-log` — (state, action)
+- `il-review-update-round` — 0
+- `il-review-archived-expert` — c — A way to get the expert’s action labels for the new states
+- `il-review-correction-use` — a — Ask the user when a setting is missing.
+- `il-review-shift-with-support` — b — There is state distribution shift because the share of visits to unfinished changed.
+- `il-review-static-step` — a — After a poor route, the same ticket comes back with an incomplete record.
+- `il-recall-clone-say` — It fits a mapping from observed state to action. Each pre-action state in the demonstration is paired with the action the expert chose there as a supervised target.
+- `il-recall-clone-contrast` — a — Fit a policy to expert actions in a fixed demonstration log.
+- `il-recall-clone-formula` — m/n
+- `il-recall-shift-say` — The frequency of states seen under the learner differs from expert demonstrations. Actions influence later states, so a different decision can shift future input frequencies.
+- `il-recall-shift-contrast` — b — A mistake takes the learner to a state where it errs again.
+- `il-recall-shift-coverage` — a — It usually matches the expert on the states measured in those runs.
+- `il-recall-dagger-say` — Roll out the current policy, get expert actions at visited states, append these labelled pairs to all earlier data, and fit again.
+- `il-recall-dagger-contrast` — b — The expert asked what it would do in that state
+- `il-recall-dagger-repeat` — a — Its new choices may reach different states that need expert labels.

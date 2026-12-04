@@ -24,7 +24,7 @@ questions:
     kind: limitations
     prompt: What does Section 6.4 reveal about using GPT-4 to judge summaries? How should this affect your interpretation of the reported win rates?
 summary:
-  prompt: In about five sentences, explain DPO's training idea, the role of the reference model, one experimental result, and one evaluation limit.
+  prompt: In about five sentences, explain DPO's training idea, the role of the reference model, the CNN/DailyMail transfer result, and one limitation of the GPT-4 evaluation.
   rubric:
     - id: contribution
       criterion: Explains that DPO trains directly on preference pairs without a separately trained reward model or an RL training loop

@@ -122,7 +122,7 @@ exercises:
           Subtract the training mean and divide by the new messages' standard deviation.
         correct: false
         feedback: |-
-          The new spread changes the size of a step on the input scale.
+          If the new spread differs, the same distance from the training mean will map to a different standardized value.
   - id: fe-scale-weight-update
     dimension: math
     role: practice
@@ -653,7 +653,7 @@ exercises:
           Give the groups consecutive numbers and add a square of that column.
         correct: false
         feedback: |-
-          The group contributions would still depend on their assigned numbers.
+          A square gives the model more flexibility, but this encoding still assigns a numerical order to the file types.
   - id: fe-label-recall-encoding
     dimension: conceptual
     role: recall

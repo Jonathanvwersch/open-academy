@@ -11,7 +11,7 @@ where_this_fits: |
 
   Prompting is giving a trained language model a task by writing that task into the text it reads. The model's weights stay exactly as they were. The text tells the model what to do, and the way it continues that text is its answer.
 
-  Why is this useful? Training a model for each new task needs a labelled dataset and another training run. Brown and colleagues' 2020 paper on GPT-3, a 175-billion-parameter OpenAI language model, showed it could translate, answer questions and do many other tasks from a prompt that held only an instruction and a few solved examples. One model can switch tasks just by reading different text, and here we'll learn how to write that text and where it lets us down.
+  Why is this useful? Supervised fine-tuning for a new task uses labelled examples and another training run. Brown and colleagues' 2020 paper on GPT-3, a 175-billion-parameter OpenAI language model, showed it could translate, answer questions and do many other tasks from a prompt that held only an instruction and a few solved examples. One model can switch tasks just by reading different text, and here we'll learn how to write that text and where it lets us down.
 knowledge_points:
   - id: pr-task-in-prompt
     key_prereqs: [autoregressive-lm, pretraining]

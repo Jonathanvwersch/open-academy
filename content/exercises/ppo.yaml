@@ -674,7 +674,7 @@ exercises:
       - id: d
         text: "It removes any gain a sample gets from moving its action's probability past that range in the direction its advantage favours."
         correct: true
-        feedback: "Yes. Past the range the objective goes flat, so that sample stops pushing."
+        feedback: "This sample stops gaining when its ratio passes the boundary in the direction its advantage favours. Moving beyond the opposite boundary still lowers its contribution."
     solution: "Clipping makes each sample's term flat once its ratio passes $1+c$ (positive advantage) or falls below $1-c$ (negative advantage), so moving further gains nothing."
   - id: ppoc-worked-self-explain
     lesson_only: true

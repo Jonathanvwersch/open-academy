@@ -123,7 +123,7 @@ exercises:
           text: "Any input-output rule with no jumps, given enough neurons",
           correct: false,
           category: misunderstood_definition,
-          feedback: "A curve with bends needs an activation between weighted-sum layers.",
+          feedback: "A curve with bends needs a nonlinear activation between weighted-sum layers.",
         }
       - {
           id: c,
@@ -212,11 +212,6 @@ exercises:
           weight: 2,
           required: true,
         }
-      - {
-          id: r3,
-          criterion: "Mention that a ReLU neuron with a negative score for every input has slope $0$ and sends no loss slope back through its activation.",
-          weight: 1,
-        }
     exemplar: "A stack of weighted sums plus biases is still one weighted sum plus bias, so a nonlinear activation lets the network add a bend. When training nudges the weights, the output changes by about the activation's slope times the change in score. Far from $z=0$, sigmoid and tanh are nearly flat, so little loss slope passes back through them. A ReLU neuron whose score is always negative has slope $0$, so its activation sends no loss slope back to its weights."
   - id: act-explain-layers
     dimension: conceptual
@@ -243,11 +238,6 @@ exercises:
           criterion: "Explain that sigmoid's slope peaks at $0.25$ when $z=0$ and approaches $0$ far from there, so a small change in score has less effect where the curve is flatter.",
           weight: 1,
           required: true,
-        }
-      - {
-          id: r3,
-          criterion: "Mention that a ReLU neuron with a negative score for every input always outputs $0$ and sends no loss slope back through its activation.",
-          weight: 1,
         }
     exemplar: "Stacked weighted sums and biases combine into one weighted sum plus a bias, so a nonlinear activation lets the network learn a curve with changing slope. ReLU passes a small change to a positive score through in full and keeps a negative score at output zero as long as the score stays negative. A unit that always gets negative scores sends no loss slope back through its ReLU. The sigmoid is steepest at $z=0$, with slope $0.25$, and barely responds to a small change when the score is far from zero."
   - id: actp-stack-collapse
@@ -306,7 +296,7 @@ exercises:
       - {
           answer_expr: "d * c",
           category: incomplete_explanation,
-          feedback: "You've multiplied out the bracket but left out the second rule's own intercept. Add $e$.",
+          feedback: "Compute the intercept as the scaled inner bias plus the outer bias: $dc+e$.",
         }
   - id: actp-why-not-more-layers
     dimension: conceptual
@@ -392,14 +382,14 @@ exercises:
           text: "$\\phi(z) = 1$ if $z > 0$, else $0$ (the step rule)",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "The step rule jumps at 0, so its graph isn't a straight line. It does bend the stack.",
+          feedback: "The step rule jumps at 0, so its graph isn't a straight line. With identity weights and zero biases the output has that jump.",
         }
       - {
           id: c,
           text: "$\\phi(z) = z^2$",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "$z^2$ is a curve, so it would stop the layers collapsing.",
+          feedback: "$z^2$ is a curve, so identity weights and zero biases give a quadratic output.",
         }
     solution: "$3z + 2$ is itself a weighted sum plus bias, so feeding it into the next layer still multiplies out into one straight-line rule."
   - id: actp-robot-linear

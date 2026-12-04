@@ -3,7 +3,7 @@ course: ml-foundations
 title: Score a message classifier
 context:
   A support classifier flags 12 messages in a test mailbox. Nine flags are correct. It misses six more
-  messages that needed a reply. The model outputs a positive-class logit of zero for a new message.
+  messages that needed a reply. It uses binary logistic regression. Its single logit for a new message is zero.
 parts:
   - concept: logistic-regression
     exercise:

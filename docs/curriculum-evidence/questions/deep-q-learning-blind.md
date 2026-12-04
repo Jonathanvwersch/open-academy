@@ -1,0 +1,49 @@
+# deep-q-learning blind solutions
+
+Seed 1. Recorded from learner-visible packets before opening the keys.
+
+- `dqn-q-network-basics` — a — A state in, one Q-value per action out.
+- `dqnq-target-self-explain` — b — The target assumes the best possible action after this move.
+- `dqnq-greedy-template` — 0.73
+- `dqnq-target-template` — 5.3
+- `dqnq-loss` — 0.36
+- `dqnq-wrong-state` — a — They used the departure state to value future actions.
+- `dqnq-unseen-state` — a — Its weights connect similar states, so training can change their outputs together.
+- `dqnq-all-actions` — a — One run supplies all 4 values for a maximum and a greedy choice.
+- `dqn-replay-basics` — a — Store transitions and train on random minibatches from them.
+- `dqnr-done-self-explain` — a — The episode ended, so there are no future actions to value.
+- `dqnr-why-random` — a — Nearby moves are often alike, so random batches mix the training data.
+- `dqnr-error` — 0.5
+- `dqnr-loss-template` — 2.13 from (.25+4)/2 = 2.125, rounded half-up.
+- `dqnr-done-mistake` — a — They added future return after the episode had already ended.
+- `dqnr-old-moves` — a — Its target values the best next action regardless of the older agent's next choice.
+- `dqnr-robot-camera` — a — Nearby frames look alike; store transitions and sample random minibatches.
+- `dqn-target-network-basics` — a — A frozen Q-network copy used for targets and refreshed every $C$ steps.
+- `dqnt-slide-self-explain` — a — The update lowered the shared right-output weight and bias used on tile 3.
+- `dqnt-frozen-weights` — a — They receive the trained Q-network's weights at each scheduled copy.
+- `dqnt-target-template` — 7.1
+- `dqnt-moving-target` — 4.85
+- `dqnt-copy-every-step` — a — Targets can change after every update, losing the steady interval between copies.
+- `dqnt-copy-rarely` — a — Targets stay steady longer, but learned improvements reach them slowly.
+- `dqnt-drone-values` — a — Estimates may be diverging through moving targets; check the target network.
+- `dqn-training-loop-basics` — a — The frozen target network evaluates the next states.
+- `dqnl-done-self-explain` — a — Its termination flag is true, making the switch zero and removing the future-value term.
+- `dqnl-loop-order` — a — Store the complete transition in the replay buffer.
+- `dqnl-targets-complete` — (1 - terminated)
+- `dqnl-targets-read` — 15.65
+- `dqnl-wrong-network-debug` — Line 10, a. Use max of values with frozen_biases.
+- `dqnl-act-network` — a — The Q-network whose weights receive the training updates.
+- `dqnl-robot-arm` — a — It needs an output for each action and a maximum over endlessly many choices.
+- `dqn-explain-stability` — Shared online weights can move both the prediction and the bootstrap target, inducing feedback. Replay mixes correlated trajectories and reuses experience. The frozen copy holds bootstrap values fixed between synchronizations.
+- `dqn-recall-q-network-say` — A state-input network predicts one action value per available discrete action. Adjust the selected output toward the observed transition’s TD target by minimizing prediction error.
+- `dqn-recall-q-network-contrast` — a — They can change because both tiles use the same weights
+- `dqn-recall-q-network-formula` — (q-y)^2
+- `dqn-recall-replay-say` — Keep past transitions, sample randomized minibatches to mix neighboring moves and reuse examples across updates.
+- `dqn-recall-replay-contrast` — a — $(s,a,r,s',\text{terminated})$
+- `dqn-recall-replay-formula` — y = r_{t+1}
+- `dqn-recall-target-network-say` — A target network is periodically copied from the online net and otherwise held fixed. Labels for a given transition stay stable between copies.
+- `dqn-recall-target-network-contrast` — a — The trained Q-network's weights replace the target network's weights
+- `dqn-recall-target-network-formula` — frozen target-network weights
+- `dqn-recall-training-loop-say` — Evaluate the reached state with the target network and take its largest action value. Remove the continuation only for true termination.
+- `dqn-recall-training-loop-contrast` — a — Finding the largest Q-network output over all candidate actions
+- `dqn-recall-training-loop-formula` — 1-done

@@ -80,7 +80,7 @@ exercises:
       - {
           answer_expr: a,
           category: misunderstood_definition,
-          feedback: "The shortcut doesn't skip the sublayer. Its output is added to the input.",
+          feedback: "Add the unchanged input from the shortcut to the sublayer's output.",
         }
     solution: "The residual connection adds the input to the sublayer's output, $x+f(x)$, so the first entry is ${{= a}}+{{= b}}={{= a+b}}$."
   - id: tbp-residual-width

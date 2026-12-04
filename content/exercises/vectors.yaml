@@ -7,7 +7,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "What is a vector?"
+    prompt: "What is a real coordinate vector?"
     options:
       - id: a
         text: "An ordered list of numbers, where each position has its own meaning."
@@ -20,12 +20,12 @@ exercises:
       - id: c
         text: "A single number that measures how far something has moved in total."
         correct: false
-        feedback: "That single number is a length, which comes later in this lesson. A vector keeps several numbers."
+        feedback: "A distance gives only a magnitude. Even on a line, displacements of +2 and −2 have the same length but opposite directions."
       - id: d
         text: "A list of numbers that must all be measured in exactly the same units."
         correct: false
         feedback: "A feature vector can mix units, such as square metres, bedrooms and years."
-    solution: "A real coordinate vector is an ordered list of numbers. Each position has a fixed meaning, so swapping entries changes the vector."
+    solution: "A real coordinate vector is an ordered list of numbers. Each position has a fixed meaning, so swapping two unequal entries changes the vector."
   - id: vecp-add-self-explain
     lesson_only: true
     dimension: conceptual
@@ -48,7 +48,7 @@ exercises:
         text: "Adding $1+3$ would give the same end point, since numbers add in any order."
         correct: false
         category: incorrect_reasoning
-        feedback: "$1+3$ mixes an horizontal offset with a up one, giving a wrong horizontal total of 4."
+        feedback: "$1+3$ mixes a horizontal offset with a vertical one, giving a wrong horizontal total of 4."
       - id: d
         text: "Vertical components can't be added, so only the horizontal components are combined."
         correct: false
@@ -780,7 +780,7 @@ exercises:
         "(a₁+b₁, a₂+b₂)",
         "(a₁+b₁,a₂+b₂)",
       ]
-    regex: "^\\s*\\(?\\s*(?:a(?:_?(?:\\{1\\}|1)|₁)\\s*\\+\\s*b(?:_?(?:\\{1\\}|1)|₁)|b(?:_?(?:\\{1\\}|1)|₁)\\s*\\+\\s*a(?:_?(?:\\{1\\}|1)|₁))\\s*,\\s*(?:a(?:_?(?:\\{2\\}|2)|₂)\\s*\\+\\s*b(?:_?(?:\\{2\\}|2)|₂)|b(?:_?(?:\\{2\\}|2)|₂)\\s*\\+\\s*a(?:_?(?:\\{2\\}|2)|₂))\\s*\\)?\\s*$"
+    regex: "^\\s*(?=[^()]*$|\\(.*\\)\\s*$)\\(?\\s*(?:a(?:_?(?:\\{1\\}|1)|₁)\\s*\\+\\s*b(?:_?(?:\\{1\\}|1)|₁)|b(?:_?(?:\\{1\\}|1)|₁)\\s*\\+\\s*a(?:_?(?:\\{1\\}|1)|₁))\\s*,\\s*(?:a(?:_?(?:\\{2\\}|2)|₂)\\s*\\+\\s*b(?:_?(?:\\{2\\}|2)|₂)|b(?:_?(?:\\{2\\}|2)|₂)\\s*\\+\\s*a(?:_?(?:\\{2\\}|2)|₂))\\s*\\)?\\s*$"
     solution: 'Add matching components: $a+b=(a_1+b_1,\;a_2+b_2)$.'
   - id: vec-recall-change-move-say
     dimension: conceptual
@@ -842,7 +842,7 @@ exercises:
         "(cx₁, cx₂)",
         "(cx₁,cx₂)",
       ]
-    regex: "^\\s*\\(?\\s*(?:c\\s*(?:\\*|×|·|\\\\cdot|\\\\times)?\\s*x(?:_?(?:\\{1\\}|1)|₁)|x(?:_?(?:\\{1\\}|1)|₁)\\s*(?:\\*|×|·|\\\\cdot|\\\\times)?\\s*c)\\s*,\\s*(?:c\\s*(?:\\*|×|·|\\\\cdot|\\\\times)?\\s*x(?:_?(?:\\{2\\}|2)|₂)|x(?:_?(?:\\{2\\}|2)|₂)\\s*(?:\\*|×|·|\\\\cdot|\\\\times)?\\s*c)\\s*\\)?\\s*$"
+    regex: "^\\s*(?=[^()]*$|\\(.*\\)\\s*$)\\(?\\s*(?:c\\s*(?:\\*|×|·|\\\\cdot|\\\\times)?\\s*x(?:_?(?:\\{1\\}|1)|₁)|x(?:_?(?:\\{1\\}|1)|₁)\\s*(?:\\*|×|·|\\\\cdot|\\\\times)?\\s*c)\\s*,\\s*(?:c\\s*(?:\\*|×|·|\\\\cdot|\\\\times)?\\s*x(?:_?(?:\\{2\\}|2)|₂)|x(?:_?(?:\\{2\\}|2)|₂)\\s*(?:\\*|×|·|\\\\cdot|\\\\times)?\\s*c)\\s*\\)?\\s*$"
     solution: 'Scaling multiplies every component by $c$, so $cx=(cx_1,\;cx_2)$.'
   - id: vec-recall-length-distance-say
     dimension: conceptual

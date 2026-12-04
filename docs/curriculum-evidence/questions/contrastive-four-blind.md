@@ -1,0 +1,4 @@
+- `clo-equal-negatives` — 0.24
+- `clo-sentence-pairs` — 1.17
+- `clc-zero-shot-prob` — 0.67
+- `clc-row-loss` — 0.31

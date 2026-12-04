@@ -1,0 +1,46 @@
+- `sim-reset-step-basics` — a — It starts a new episode by setting the starting state and returning the first observation.
+- `sim-reset-self-explain` — a — It is against the left wall, so the move leaves it in place, and every step that doesn't reach tile 4 gives $-1$.
+- `sim-terminal-state` — a — A state where the task's rules end the episode.
+- `sim-episode-total-template` — 13
+- `sim-step-after-end` — a — The episode is over, so the next call must be reset to start a new episode.
+- `sim-seed` — a — The same initialization, seed and action sequence.
+- `sim-slip-template` — 0.307
+- `sim-game-step` — a — `reset` returns a question. `step` reports the grade and the ending, and returns a final observation such as “answer submitted”.
+- `sim-loop-basics` — a — It calls reset once, then repeats: the policy picks an action, step applies it, and the reward is added, until the episode ends.
+- `sim-loop-self-explain` — a — The character never reaches tile 4, the terminal state, so only the 5-step time limit stops the episode.
+- `sim-truncated-meaning` — a — The time limit cut the episode short before the task ended.
+- `sim-loop-stop-code` — terminated or truncated
+- `sim-limit-template` — -3
+- `sim-loop-reset-bug` — a — reset is inside the loop, so the character goes back to tile 1 before every step and never gets past tile 2.
+- `sim-why-two-flags` — a — After termination no more reward can come, so it counts 0. After truncation the agent could have carried on, so more reward could still come.
+- `sim-drone-hover` — a — terminated = false and truncated = true, because the cap stopped the episode while the task could have gone on.
+- `sim-vector-basics` — a — It takes $N$ actions, one for each copy, and records each action's outcome separately.
+- `sim-vector-self-explain` — a — A reached tile 4 and its episode ended, so it was reset straight away, and the 1 is the start of its next episode.
+- `sim-transitions-template` — 1199
+- `sim-why-vector` — a — Step 16 copies in parallel on 16 cores.
+- `sim-episodes-template` — 6
+- `sim-final-state-mistake` — a — That observation is the start of the copy's next episode. The action really led to the terminal state, and the terminated flag marks this.
+- `sim-walker-fall` — a — Copy 2 is reset and starts a new episode, while copies 1, 3 and 4 carry on with theirs.
+- `sim-gap-basics` — a — The test environment uses different task conditions from the training environment.
+- `sim-gap-self-explain` — a — Jumping averages $4.25$; walking returns $8$.
+- `sim-randomise-meaning` — a — Draw a setting, such as jump success probability, at each training reset.
+- `sim-jump-template` — 3.3
+- `sim-measure-gripper` — a — Match the training jump setting to the test game.
+- `sim-top-score-mistake` — a — A top score can come from a strategy that only works under the training rules.
+- `sim-range-outside` — a — It may perform poorly because 0.3 is outside training.
+- `sim-drone-camera` — a — Vary the amount of blur and noise on training screens.
+- `sim-explain-loop` — Reset initializes an episode and returns its starting observation. Step applies an action and returns the resulting observation, reward and termination/truncation flags. Repeatedly choose actions from current observations, accumulate rewards, and stop when either flag is set.
+- `sim-recall-reset-step-say` — Reset starts an episode and returns its first observation. Step applies the chosen action and reports the next observation, reward and ending flags.
+- `sim-recall-reset-step-contrast` — a — Call reset to start a new episode
+- `sim-recall-reset-step-formula` — 2*p*(1-p)
+- `sim-recall-interaction-loop-say` — Choose an action from the current observation, apply it, accumulate reward and continue from the returned observation. Termination ends the task under its rules, whereas truncation stops collection at an external limit.
+- `sim-recall-interaction-loop-contrast` — a — Truncated
+- `sim-recall-interaction-loop-contrast2` — a — More rewards could follow the time-limit stop if the task continued
+- `sim-recall-vector-envs-say` — A vectorized environment steps independent copies in a batch. Each finished copy resets for a new episode while others continue in their own states.
+- `sim-recall-vector-envs-contrast` — a — They keep running their own episodes
+- `sim-recall-vector-envs-formula` — N*k
+- `sim-recall-to-real-say` — The test environment differs from conditions used for training. Domain randomization samples varied training settings across episodes so the policy encounters a range of conditions.
+- `sim-recall-to-real-contrast` — a — Draw a jump success probability for each training episode.
+- `sim-recall-to-real-formula` — 19*(a+b)/2-10
+- `sim-loop-stale-state` — c — `state = next_state`
+- `sim-vector-log-after-finish` — b — `terminated_before`

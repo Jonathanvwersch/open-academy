@@ -24,7 +24,7 @@ exercises:
           id: c,
           text: "A ranking of models made by people judging their predictions by eye.",
           correct: false,
-          feedback: "A loss is computed from the errors themselves, not from human judgement.",
+          feedback: "Here, a formula scores each prediction against its recorded target. Those scores can then be used to rank models.",
         }
       - {
           id: d,
@@ -84,7 +84,7 @@ exercises:
           id: b,
           text: "A model that always predicts the training example's exact target.",
           correct: false,
-          feedback: "That describes memorising training data.",
+          feedback: "A simple reference can have prediction errors. For example, a constant prediction will miss some targets if their values differ.",
         }
       - {
           id: c,
@@ -705,7 +705,7 @@ exercises:
         text: "Squaring always adds a little extra, so MSE beats MAE squared by a fixed amount for any errors."
         correct: false
         category: incorrect_reasoning
-        feedback: "For errors $4$, $4$, $4$, MSE is $16$, exactly MAE squared. The gap comes from the errors being unequal."
+        feedback: "For errors $4$, $4$, $4$, MSE is $16$, exactly MAE squared. The gap comes from the error sizes being unequal."
     solution: "MSE squares each error first: $(9+9+36)/3=18$. Squaring the average size instead gives $4^2=16$ and loses the extra weight on the large $-6$ miss."
   - id: lossp-mae-backwards
     dimension: math
@@ -798,7 +798,7 @@ exercises:
         text: "MAE, because one miss of $2$ costs $2$, the same as two misses of $1$."
         correct: false
         category: incorrect_reasoning
-        feedback: "That is exactly the problem: MAE charges them the same, but here the single big miss is much worse."
+        feedback: "The two models tie under MAE. Both have total absolute error 2 across two runs, so their MAE is 1."
       - id: c
         text: "MAE, because its slope has the same size for every miss, so big misses push harder."
         correct: false

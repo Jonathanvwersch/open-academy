@@ -9,7 +9,7 @@ concepts:
   - momentum-adam
   - sgd-minibatch
 why_this_week: This week you study momentum and Adam, an optimiser that adjusts each parameter’s step using its gradient history. This short paper introduces Adam. It is a good first real paper because the algorithm fits in a box, and you can check every line against what you have just learned.
-how_to_read: Read the introduction and the algorithm box closely, and make sure you can say what each line does. Read the section on bias correction. Skip the convergence proof; it was later found to have an error. Read the experiments section for the main plots only.
+how_to_read: Read the introduction and the algorithm box closely, and make sure you can say what each line does. Read the section on bias correction. Read the statement of Theorem 4.1 to see which problem and assumptions the regret analysis addresses. Read the experiments section for the main plots only.
 questions:
   - id: claim
     kind: claim
@@ -22,7 +22,7 @@ questions:
     prompt: Which experiments do the authors use to show Adam works, and what do the plots compare it against?
   - id: limitations
     kind: limitations
-    prompt: The convergence proof was later shown to be flawed, and later work found cases where Adam generalises worse than SGD with momentum. What does this tell you about reading the theory section?
+    prompt: Compare the quantity studied in Section 4 with the vertical axis of Figure 3. What do those results establish about performance on unseen examples?
 summary:
   prompt: In about five sentences, explain to a classmate what problem this paper tackles, its key idea, the main evidence that it works, and one limitation.
   rubric:
@@ -39,7 +39,7 @@ summary:
       weight: 1
       required: false
     - id: r4
-      criterion: Names a real limitation, e.g. the flawed convergence proof, or cases where Adam generalises worse than SGD
+      criterion: Identifies a limit of the evidence, such as the difference between training cost on the tested networks and performance on unseen examples
       weight: 1
       required: false
-  exemplar: Adam tackles the difficulty of picking one learning rate that suits every weight in a large, noisy optimisation problem. It keeps a running average of each weight's gradient, like momentum, and a running average of its squared gradient, which measures how large that gradient usually is. Adam corrects both averages for their zero initialization. It divides the corrected signed average by the square root of the corrected squared average plus a small constant. Gradients that change sign can cancel in the numerator. Multiplying a whole gradient history by ten scales the numerator and square-root term together, so the step barely changes when the small constant is negligible. Experiments on logistic regression, multilayer networks and CNNs show it trains as fast as or faster than the alternatives, but its convergence proof was later found to be wrong.
+  exemplar: Adam tackles the difficulty of picking one learning rate that suits every weight in a large, noisy optimisation problem. It keeps a running average of each weight's gradient, like momentum, and a running average of its squared gradient, which measures how large that gradient usually is. Adam corrects both averages for their zero initialization. It divides the corrected signed average by the square root of the corrected squared average plus a small constant. Gradients that change sign can cancel in the numerator. Multiplying a whole gradient history by ten scales the numerator and square-root term together, so the step barely changes when the small constant is negligible. In the CNN experiment, Figure 3 shows Adam and Nesterov SGD reducing training cost faster than AdaGrad later in the run. That comparison tells us how well the networks fit their training examples; judging accuracy on new examples requires a held-out evaluation.

@@ -1,0 +1,25 @@
+- `rag-find-basics` — a — The query vector and the candidate passage vector.
+- `rag-find-self-explain` — a — Both scores had to measure how well a passage matched one question.
+- `rag-find-score` — 36
+- `rag-find-rank` — storage
+- `rag-find-score-mistake` — b — Passage A is ranked first for this particular question.
+- `rag-find-update` — b — Encode the updated passage and replace the old vector with the new one.
+- `rag-use-basics` — a — The question and the passage text selected by the retriever.
+- `rag-use-self-explain` — a — It would help the reader check which text supports the answer.
+- `rag-use-build` — a — Ask where to find the audit report and include the retrieved sentence about its location.
+- `rag-use-missing` — c — “The passage doesn't say which file format the app uses.”
+- `rag-use-score-to-prompt` — c — Only passage A's text.
+- `rag-use-debug` — b — At generation, because the reply contradicts the passage it cites.
+- `rag-connect` — Encode the question and rank passage embeddings by their dot products with its embedding. Send the question and selected passage text to the generator. If evidence is missing, inspect retrieval and prompt assembly; if it is present but the model contradicts it, check generation and require support or abstention.
+- `rag-find-recall-say` — The retriever scores passages for the current question and returns text associated with the highest dot-product score or scores.
+- `rag-find-recall-contrast` — a — The new question only.
+- `rag-find-recall-formula` — sum
+- `rag-use-recall-say` — Retrieve passages relevant to the question. Put their actual text in a prompt with the question and generate an answer grounded in that evidence.
+- `rag-use-recall-contrast` — a — Add the guide to the collection the assistant can search and retrieve from.
+- `rag-use-recall-support` — c — Whether the cited passage actually says what the answer claims.
+- `rag-review-top-k` — a — The first passage is kept and the second-ranked passage is added.
+- `rag-review-query` — a — The second question can have a different vector, changing how the passages score.
+- `rag-review-code` — billing
+- `rag-review-instruction` — b — “Use the supplied passages. If they don't answer the question, give your best guess.”
+- `rag-review-retrieve-more` — a — Return the first- and second-ranked passages.
+- `rag-review-assembly` — b — Add the returned command passage to the prompt sent to the model.

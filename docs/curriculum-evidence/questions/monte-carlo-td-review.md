@@ -1,0 +1,59 @@
+# monte-carlo-td answer-field review
+
+The [blind responses](monte-carlo-td-blind.md) were recorded before opening the authored bank. Each row covers the solution and any authored feedback, options, rubrics or exemplars. The numeric grid check used the learner grader, independent arithmetic and neighboring submissions of ±0.01. The code checks are recorded on their exercise rows.
+
+- `mctd-mc-basics` — Confirmed a versus b, c, d by individual submission. Immediate rewards miss continuation. Model-weighted backups need transition probabilities and TD bootstraps from an estimate.
+- `mctdp-mc-self-explain` — Confirmed a versus b, c by individual submission. The same closing reward 12 has weights .25 and .5 on the two visits. No visit-count rule changes either visit's return.
+- `mctdp-first-vs-every-return` — Blind answer 3 accepted.  First visits give 2 and 4. Counting the second visit gives 10/3. Omitting all discount gives 8.
+- `mctdp-mc-return-template` — Blind answer 6.4 accepted. 9 legal parameter combinations independently evaluated. 0 correct/adjacent-cent failures and 0 wrong-feedback failures. Two returns equal gR and the remaining return equals g²R. Averaging these three yields the key; dropping the second occurrence gives the first-visit distractor.
+- `mctdp-mc-episodic-requirement` — Confirmed a versus b, c by individual submission. Ordinary episodic MC waits for termination. It can handle revisits and does not require a transition model.
+- `mctdp-mc-reward-mistake` — Confirmed a versus b, c by individual submission. Returns are 5 and 3 and the sample mean is 4. Each episode visits S once, so the two visit conventions agree.
+- `mctdp-mc-workflow-transfer` — Blind answer 7.67 accepted.  Three returns are 10,3,10 and first-visit alone gives 6.5. The displayed two-decimal answer rounds 23/3 to 7.67.
+- `mctd-inc-basics` — Confirmed a versus b, c, d by individual submission. A fixed step size gives older observations exponentially declining weight. It changes neither the need for a full return nor the time at which it becomes available.
+- `mctdp-inc-self-explain` — Confirmed a versus b, c by individual submission. Walking backward computes all returns by recurrence; visiting chronological order afterward preserves the order of successive updates.
+- `mctdp-inc-mean-template` — Blind answer 6 accepted. 22 legal parameter combinations independently evaluated. 0 correct/adjacent-cent failures and 0 wrong-feedback failures. Independent weighted-average formula ((n−1)v+g)/n. At n=3 both wrong procedures give the same number, and identical remedial advice fits either.
+- `mctdp-const-alpha-template` — Blind answer 4.8 accepted. 33 legal parameter combinations independently evaluated. 0 correct/adjacent-cent failures and 0 wrong-feedback failures. Independent interpolation (1−a)v+aR/2. Wrong responses omit γ or reverse the error.
+- `mctdp-inc-code-read` — Blind answer 2.75 accepted.  Executed Python: S2 becomes 7; S1's target is 5 and its updated value is 2.75.
+- `mctdp-inc-negative-error` — Blind answer 6.5 accepted.  8+.25(2−8)=6.5. Reversing the error gives 9.5, and replacing by target gives 2.
+- `mctdp-inc-code-complete` — Blind code accepted. Equivalent old*(1-alpha)+g*alpha rejected. Executed all seven accepted snippets and the rejected alternative with old=4,g=10,alpha=.25. All produced 5.5. Limit the requested form or support equivalent forms.
+- `mctd-td0-basics` — Confirmed a versus b, c, d by individual submission. One-step reward plus discounted successor is the target. Subtracting the old estimate produces an error; a realized final return would be the MC target.
+- `mctdp-td0-self-explain` — Confirmed a versus b, c by individual submission. Terminal zero removes continuation. The transition still updates the preceding state, and gamma is constant.
+- `mctdp-td-error-template` — Blind answer 2 accepted. 87 legal parameter combinations independently evaluated. 0 correct/adjacent-cent failures and 0 wrong-feedback failures. Grid calculation (2r+vnext−2vs)/2. The wrong answers omit either the old value or the discount.
+- `mctdp-td0-update-template` — Blind answer 5.4 accepted. 120 legal parameter combinations independently evaluated. 0 correct/adjacent-cent failures and 0 wrong-feedback failures. Grid calculation (1−a)vs+a(r+vnext/2). Both wrong answers explain recomputing target and interpolating, including when they coincide.
+- `mctdp-td0-terminal-value` — Blind answer 8 accepted.  The terminal target is 10, and the half step from 6 yields 8. Substituting 6 as terminal continuation would give 10.7.
+- `mctdp-td0-debug-bug` — Replayed all fix options on the independently identified line 3 and the adjacent line; only the identified line and a receive full credit. For state=4,next=6,r=1,gamma=.5,alpha=.25 the three patches produce 4,4.625,3.625. Only a discounts the successor correctly.
+- `mctdp-td0-code-read` — Blind answer 3.375 accepted.  Ran the displayed script. Cold becomes 1.5 before warm reads it. The warm update is 4+.5(2+.75−4)=3.375.
+- `mctd-cmp-basics` — Confirmed a versus b, c, d by individual submission. An inaccurate successor can bias a TD target. A fixed policy's observed MC return does not depend on the value table.
+- `mctdp-cmp-self-explain` — Confirmed a versus b, c by individual submission. Six of eight B visits pay 1, so TD uses .75 after the observed A→B. MC sees only the zero trajectory originating at A.
+- `mctdp-cmp-continuing-task` — Confirmed a versus b, c by individual submission. TD uses the latest transition immediately. Both MC variants await a return even when a state repeats.
+- `mctdp-cmp-bias-noise` — Confirmed a versus b, c by individual submission. Adding .5×100 changes the TD target by 50 compared with zero initialization. No analogous term appears in a sampled return.
+- `mctdp-cmp-batch-template` — Blind answer 4 accepted. 9 legal parameter combinations independently evaluated. 0 correct/adjacent-cent failures and 0 wrong-feedback failures. V(B)=10k/5 and V(A)=rA+V(B). Two wrong responses omit one of the contributions; shared feedback correctly covers collisions. Change the plural in the stem when k=1.
+- `mctdp-cmp-non-markov` — Confirmed a versus b, c by individual submission. Observed returns can be averaged for a label even though different histories have different conditional values. No hidden model is inferred.
+- `mctdp-cmp-code-compare` — Blind answer 1 accepted.  Ran the Python. MC stays at zero and TD moves halfway toward 2, giving a difference of 1.
+- `mctd-final-explain` — Rubric targets-timing (required), bootstrapping (required), tradeoff (required), markov-extra (optional). The comparison step illustrates both target constructions, the possible noise/bias tradeoff, timing and the optional fixed-batch distinction. The exemplar covers all required criteria.
+- `mctdr-conceptual-first-vs-every` — Confirmed a versus b, c by individual submission. Only the first A counts in first-visit; both A returns count in every-visit. Neither merges returns from different states.
+- `mctdr-conceptual-batch-ce` — Confirmed a versus b, c by individual submission. Provided the stated tabular batch method converges, its zero aggregate TD errors are exactly the Bellman equations for the empirical transition/reward means on visited states.
+- `mctdr-math-td0-fixed` — Blind answer 3.8 accepted.  Target 5, difference 2, step .4, yielding 3.8. Omitting the discount gives 5.4.
+- `mctdr-math-const-alpha-fixed` — Blind answer 6 accepted.  With complete return 10 the new value is 6. Undiscounted return 18 gives 7.6; setting estimate to target gives 10.
+- `mctdr-math-batch-mc-vs-td` — Blind answer 5.2 accepted.  Observed V(B)=(4×5+0)/5=4; V(A)=2+.8×4=5.2. MC uses only 2.
+- `mctdr-impl-mc-debug` — Replayed all fix options on the independently identified line 8 and the adjacent line; only the identified line and a receive full credit. Executed the alternatives. With repeated s and rewards [0,10], a returns 5, b returns 0 and c happens to return 5. With rewards [10,0], c sorts return 0 ahead of chronological first return 10, exposing the bug.
+- `mctdr-impl-td0-complete` — Blind code accepted. Equivalent gamma*next_v+(reward-old) rejected. Executed all accepted snippets and the rejected parenthesized alternative. All produce the same target less old value. The stem permits their syntax.
+- `mctdr-impl-td0-trace` — Blind answer 7 accepted.  Ran displayed script. Terminal next value 99 is ignored. Using it gives 51.55, while copying target gives 10.
+- `mctd-rec-mc-say` — Rubric mc-def (required), first-vs-every (required), episodic-extra (optional). The MC step explicitly states no model, completed returns, and the two visit-count conventions. Exemplar covers both required criteria.
+- `mctd-rec-mc-contrast` — Confirmed a versus b, c, d by individual submission. First return is 4 and last return is 8. Every-visit would include both.
+- `mctd-rec-mc-cloze` — Grader replay “returns” accepted, “rewards” rejected. The requested plural term is returns. A single reward is only one term in the return.
+- `mctd-rec-inc-say` — Rubric inc-def (required), const-alpha (required). The incremental step demonstrates maintaining the running value while varying the effective observation weights. Its exemplar also identifies changing environments.
+- `mctd-rec-inc-contrast` — Confirmed a versus b, c, d by individual submission. Induction on the count gives the sample mean. A fixed .2 gives geometric weights and the Bellman backup uses model probabilities.
+- `mctd-rec-inc-formula` — Independent expression v+a*(g-v) accepted. Wrong rule v+a*(v-g) rejected. At a=1 the new value is g, at v=g it stays v. Wrong sign moves away; omitting subtraction can move even at equality.
+- `mctd-rec-td0-say` — Rubric td0-def (required), td-error-def (required). The TD step constructs the one-step bootstrapped target and subtracts current V. Both required criteria appear in its exemplar.
+- `mctd-rec-td0-contrast` — Confirmed a versus b, c, d by individual submission. The defining operation is estimating from an estimate. Discounting also occurs in MC; first-visit averaging and certainty equivalence are different concepts.
+- `mctd-rec-td0-formula` — Independent expression v1+a*(r+g*v2-v1) accepted. Wrong rule v1+a*(r+v2-v1) rejected. At a=1 the update equals the target. At g=0 the next-state estimate disappears. The distractors respectively lose the discount and return only the error.
+- `mctd-rec-cmp-say` — Rubric diff-1 (required), diff-2 (required). The two required criteria allow any two distinct taught differences. The exemplar uses timing and target source.
+- `mctd-rec-cmp-contrast` — Confirmed a versus b, c by individual submission. Under the fixed policy an observed complete return is independent of initial value estimates. Batch TD still uses successor estimates.
+- `mctd-rec-cmp-contrast2` — Confirmed a versus b, c, d by individual submission. Only TD can use the observed transition before the remainder of the trajectory. Constant step size leaves the MC target unchanged.
+
+## Independent repair recheck
+
+The revised MC prompt specifies the old value plus a scaled prediction error. The revised TD prompt specifies the target minus the old value. Replayed the conventional answers and both originally rejected equivalent snippets; all received credit. The MC grader rejected `old+alpha*g` and the TD grader rejected `reward+next_v-old`. All nine legal batch-template draws retain the correct numerical answer, and the adjacent answers are rejected. A first revision rendered “1 pay” on seed 1, requiring a further wording change.
+
+The final rendered seed-1 batch now states the counts using “the number ... is” for both rewards. Singular and plural counts work in this construction. The two counts are 1 and 3, representing the four starts in B, while the initial A episode adds a fifth visit to B.

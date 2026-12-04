@@ -86,7 +86,7 @@ exercises:
     answer_expr: "2 * (a * w + 1) * a"
     tolerance: { "abs": 0.001 }
     params: { "a": { "min": 1, "max": 3, "step": 1 }, "w": { "min": 1, "max": 3, "step": 1 } }
-    solution: "The prediction is {{= a * w + 1 }}, so its slope is twice that, {{= 2 * (a * w + 1) }}. The weight’s local derivative is {{= a }}, and the product is {{= 2 * (a * w + 1) * a }}."
+    solution: "The prediction is {{= a * w + 1 }}, so the loss slope with respect to the prediction is twice that, {{= 2 * (a * w + 1) }}. The weight’s local derivative is {{= a }}, and the product is {{= 2 * (a * w + 1) * a }}."
   - id: "bp-reuse-branch"
     dimension: "conceptual"
     type: "mc"
@@ -673,12 +673,6 @@ exercises:
           weight: 0.4,
           required: true,
         }
-      - {
-          id: output-bias,
-          criterion: "Mention that if the output neuron has a bias, it still contributes to the prediction when all hidden outputs are $0$.",
-          weight: 0.2,
-          required: false,
-        }
     exemplar: "Zero hidden weights and biases give every hidden neuron a score of $0$, so its ReLU output is $0$. At exactly zero, the chosen backward value is zero. The backward step multiplies the arriving loss slope by that value, so the slope passed back through each hidden ReLU is $0$. If the output neuron has a bias, it still contributes to the prediction."
   - id: bp-recall-reuse-say
     dimension: conceptual
@@ -789,7 +783,7 @@ exercises:
     knowledge_point: bp-arrays
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, how does one example contribute to a shared weight's loss slope, and how do you combine the contributions across a batch?"
+    prompt: "A model predicts $wx+b$ for each example using the same weight $w$. In one or two sentences, how does one example contribute to that weight's loss slope, and how do you combine the contributions across a batch?"
     rubric:
       - id: one
         criterion: "Explain that one example contributes its prediction's loss slope times that example's input for the weight."
