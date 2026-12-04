@@ -1,0 +1,45 @@
+# Independent answers for linear-regression
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `lr-add-contributions-basics` — d. A weighted feature sum plus intercept gives a number.
+- `lr-interpret-weights-basics` — d. A unit increase changes the fitted response by the coefficient at fixed other features.
+- `lr-batch-predictions-basics` — b. Compute predictions jointly for multiple inputs.
+- `lr-check-predict` — 440. 3×120+10×3+50.
+- `lr-weight-meaning` — a. At fixed distance, another tonne adds 1.5 litres to the prediction.
+- `lr-bias-trick` — a. The appended constant one must carry weight b.
+- `lrp-why-bias` — a. The constant intercept adds 50 to every prediction.
+- `lrp-price-template` — 420. 360+10+50.
+- `lrp-dot-template` — 370. 360+10.
+- `lrp-order` — 1256. The program multiplies in stored order, giving 2×3+120×10+50.
+- `lrp-bias-once` — a. 300+20+50=370.
+- `lrp-new-task` — 1. Increasing size by 1 increases time by 2 at zero reports, so 5−2×2=1.
+- `lrp-why-hold-fixed` — a. Equal area and bias cancel, isolating the modeled marginal bedroom effect.
+- `lrp-change-template` — 42. 14×3.
+- `lrp-both-template` — 55. 15×3+1×10.
+- `lrp-units` — a. The coefficient becomes 300 per hundred square metres.
+- `lrp-negative` — a. −2×(5−3)=−4 thousand pounds.
+- `lrp-zero-input` — a. At zero values the intercept alone gives 50.
+- `lrp-batch-template` — 870. (330+20+50)+(390+30+50).
+- `lrp-augmented-template` — 45. 415−360−10=45.
+- `lrp-bias-trick` — a. Append coefficient 50 to the feature weights.
+- `lrp-robot-change` — 1. −2+0.5×6=1 second.
+- `lrp-robot-batch` — 24. The three predictions are 9, 3 and 12.
+- `lr-explain-model` — With w=(3,10), x=(area,bedrooms), the price is w·x+50. For fixed other features the model adds 3 thousand pounds per m² or 10 thousand per bedroom. Place each house's features in one row of X, multiply Xw and add 50 to each row's result.
+- `lrp-add-self-explain` — a. Pair the area with its coefficient.
+- `lrp-weights-self-explain` — a. Identical area contribution and intercept cancel in the difference.
+- `lrp-straight-line` — a. The model's coefficient 3 gives a constant slope at fixed bedroom count.
+- `lrp-batch-self-explain` — a. Each house gets one intercept.
+- `lrp-recall-contributions-say` — Multiply each feature by its weight and sum the contributions. Add the bias once to obtain the prediction.
+- `lrp-recall-contributions-contrast` — b. The intercept is a constant offset.
+- `lrp-recall-contributions-formula` — w1*x1+w2*x2+b.
+- `lrp-recall-weights-say` — A coefficient gives the prediction change for a unit increase in that feature holding others fixed. The intercept is the predicted value when all features are zero.
+- `lrp-recall-weights-contrast` — c. Rescaling the feature requires reciprocal rescaling of its coefficient.
+- `lrp-recall-weights-formula` — k*w.
+- `lrp-recall-batch-say` — Put one feature vector on each row with features in fixed columns. Matrix multiplication and adding the bias produces one prediction for each row in order.
+- `lrp-recall-batch-contrast` — a. The constant-one column already contributes the bias.
+- `lrp-recall-batch-formula` — An n-entry column vector of ones.
+- `linreg-review-bias-from-reading` — 5. 17−3×4.
+- `linreg-review-two-input-change` — c. The second contribution is −15; add it to 8 to obtain −7.
+- `linreg-review-batch-row` — 10. 4×3+3×(−2)+4.
+- `linreg-review-offset-weight` — 4. −12+3w=0.

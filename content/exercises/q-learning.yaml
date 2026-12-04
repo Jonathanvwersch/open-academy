@@ -432,7 +432,7 @@ exercises:
         text: With probability $\varepsilon$ it picks the biggest value; otherwise it picks at random.
         correct: false
         category: misunderstood_definition
-        feedback: This swaps the two. $\varepsilon$ is the small chance of a random move.
+        feedback: This swaps the two. $\varepsilon$ is the probability of choosing the random-action branch.
       - id: c
         text: With probability $\varepsilon$ it picks the action with the smallest value.
         correct: false
@@ -695,7 +695,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "In a 4-tile game level, reaching tile 4 ends the episode. Fill in the blank so the update uses the right best next value."
+    prompt: "In a 4-tile game level, reaching tile 4 ends the episode. Enter an integer literal for the best next value at the terminal tile."
     code: |
       best_next = ____ if s2 == 4 else max(Q[(s2, "left")], Q[(s2, "right")])
       Q[(s, a)] += eta * (r + gamma * best_next - Q[(s, a)])
@@ -703,6 +703,7 @@ exercises:
       - "0"
       - "0.0"
       - "0.00"
+      - "0e0"
     solution: After the episode ends nothing more can be earned, so the best next value is `0` and the target is just the reward `r`.
   - id: qlp-grid-table-size
     dimension: math
@@ -732,12 +733,12 @@ exercises:
       - id: a
         text: Even similar positions and velocities get separate entries, so most entries get little practice.
         correct: true
-        feedback: A table learns each entry only from its own moves, so with so many states, almost no entry gets updated.
+        feedback: A tabular update changes the entry for the state and action visited. With a large table and limited experience, many entries may receive few updates.
       - id: b
         text: Q-learning needs to know in advance where each cursor move leads.
         correct: false
         category: misunderstood_definition
-        feedback: Q-learning learns from experience and never needs to know where moves lead.
+        feedback: Q-learning updates from the observed next state and reward. It can learn without a model that predicts the next state in advance.
       - id: c
         text: A Q-table can't store negative values, which the game's rewards need.
         correct: false
@@ -788,7 +789,7 @@ exercises:
         weight: 1
         required: true
       - id: reward
-        criterion: "Mention that the best action value includes the move's reward and the discounted best value of the state it reaches."
+        criterion: "Mention that the optimal value of a state-action pair averages the immediate reward plus the discounted best next-action value over possible outcomes."
         weight: 1
     exemplar: "A Q-table stores one estimate for each available action in each state. A greedy agent picks the action with the largest estimate in its current state."
   - id: ql-recall-q-table-contrast
@@ -905,7 +906,7 @@ exercises:
     prompt: In one or two sentences, how does an epsilon-greedy agent choose its moves, and why is Q-learning called off-policy?
     rubric:
       - id: epsilon
-        criterion: Explain that with a small probability $\varepsilon$ the agent picks an action at random, and otherwise it takes the greedy move.
+        criterion: Explain that with probability $\varepsilon$ the agent picks an action at random, and otherwise it takes the greedy move.
         weight: 1
         required: true
       - id: off-policy

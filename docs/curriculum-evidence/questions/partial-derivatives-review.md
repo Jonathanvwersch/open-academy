@@ -1,0 +1,53 @@
+# Answer-field review for partial-derivatives
+
+The field paths below are relative to each exercise ID in `content/exercises/partial-derivatives.yaml`. For an option ID, the review covers its text, correct flag, and feedback. Numeric wrong answers include their associated feedback. Read with the [prior independent responses](partial-derivatives-blind.md).
+
+- `lab-gc-fixed-coordinate` · `answer, tolerance, hints, solution` — At fixed y=3 the function becomes 3x+9; slope 3 for every x, including 2. The hint and solution select the same coordinate.
+- `pd-hold-fixed-basics` · `options[a,b,c,d], solution` — a isolates one changing coordinate. b moves along a diagonal, c gives f at the origin, d averages input values. None of those yields a coordinate slope in general.
+- `pd-compute-basics` · `options[a,b,c,d], solution` — b includes existence at the chosen point. a asks for a root, c evaluates f and d measures the other input. Repaired solution's “any point” to respect nonexistence, e.g. the x-partial of |x|+y at (0,1).
+- `pd-many-inputs-basics` · `options[a,b,c,d], solution` — a: de/db=1, so d(e²)/db=2e. b confuses bias with a feature coefficient, c omits 2, d substitutes the parameter value itself. The bias can equivalently multiply the constant feature 1.
+- `pd-check-1` · `answer, variables, common_wrong, hints, solution` — With y fixed the two terms give 2xy and 4y³. common_wrong[0] takes the other coordinate derivative x²+12xy². The hint makes the frozen variable explicit.
+- `pd-y` · `answer, variables, solution` — With x fixed, derivative of x²y is x² and of 4xy³ is 12xy². This contrasts with the previous x-partial.
+- `pd-residual` · `answer, tolerance, common_wrong, hints, solution` — 3×1+1−1=3, de/dw=3. Hints lead to 2×3×3=18. common_wrong[0] omits input factor, [1] can reflect omission of factor 2 but is also squared loss 9. Its feedback reminds of the necessary factor.
+- `pd-review-exp` · `answer, variables, solution` — exp(a) stays constant. Differentiating b² and ab gives 2b exp(a)+a.
+- `pd-concept` · `options[a,b,c], solution` — a fixes data and w1,w2. b allows other coefficients to move, c allows observations to move, contrary to the specified coordinate partial.
+- `pd-explain` · `rubric[r1,r2,r3], exemplar` — r1 and r2 use thousand pounds per ten m² and per year, respectively; r3 isolates influences by holding the other coordinate fixed. These are local model rates as in the first lesson step. The exemplar says “near” and “about”, avoiding guarantees for arbitrary finite steps.
+- `pdp-meaning` · `options[a,b,c,d], solution` — a describes the size slope along an age-fixed slice. b moves two inputs; c reports absolute price; d treats price as independent variable.
+- `pdp-house-rate` · `hints, solution, answer_expr, params, tolerance, common_wrong` — The derivative is c−0.1a0, seed 33−3=30 in thousands per ten m². common_wrong[0] hides the interaction, [1] inserts −d in place of c. Both hints correctly hold a fixed.
+- `pdp-why-freeze` · `options[a,b,c,d], solution` — a isolates changes in y. b sets fixed inputs to zero, c adds all partials, d lets z vary. Holding x and z at their current values avoids both errors.
+- `pdp-sign` · `options[a,b,c,d], solution` — The local estimate is (−3)(1)=−3 thousand pounds. b reverses sign, c turns a change into an absolute price, d requires an irrelevant size slope even though Δs=0.
+- `pdp-nudge-check` · `answer, tolerance, common_wrong, hints, solution` — 0.1202/0.01=12.02, close to 2xy=12. common_wrong[0] returns just the numerator. Both hints identify a fixed-y difference quotient.
+- `pdp-how-many` · `options[a,b,c,d], solution` — Three coordinate inputs mean three first-order partial derivatives under differentiability. b counts outputs, c counts pairs, d denies multivariable differentiation.
+- `pdp-compute-x` · `answer, variables, common_wrong, hints, solution` — With y held fixed the three terms give 6xy,−5y,0. common_wrong[0] incorrectly differentiates y² in y and [1] takes the full y-partial instead.
+- `pdp-value-template` · `hints, solution, answer_expr, params, tolerance, common_wrong` — The answer 2a x0 y0 gives 2×4×3×4=96; by is constant. common_wrong[0] gives y-partial a x0²+b (38), [1] adds spurious b (98). Hints and solution choose x.
+- `pdp-why-zero` · `options[a,b,c,d], solution` — a holds exp(y) constant under x motion. b falsely extends this to all exponentials, c assumes fixed means zero and d ignores added terms that involve x. In y the same exp(y) does contribute.
+- `pdp-exp-log` · `answer, variables, common_wrong, hints, solution` — The y-domain is positive. Keep exp(x) and x fixed, giving exp(x)+x/y, with common_wrong[0] instead computing y exp(x)+ln y by differentiating in x. Stem has a missing period before “Use”.
+- `pdp-product` · `answer, variables, common_wrong, hints, solution` — Hold y fixed while differentiating x² exp(x), giving y exp(x)(2x+x²). common_wrong[0] drops derivative of the exponential factor. Hints preserve y.
+- `pdp-compute-y` · `answer, variables, common_wrong, solution` — At fixed x, derivative of 4x³y² is 8x³y, of 2x is 0 and of −7y is −7. common_wrong[0] wrongly keeps a 2 for the middle term.
+- `pdp-gap-w` · `answer, variables, common_wrong, hints, solution` — e=wx+b−y has slope x in w. Multiplying by 2e gives 2ex as in the hints. common_wrong[0] instead differentiates in b. The two expressions may coincide at x=1 but differ generally.
+- `pdp-gap-template` · `hints, solution, answer_expr, params, tolerance, common_wrong` — The two hints give e=11, de/dw=4 and slope 88. common_wrong[0] is 22 and [1] 44; constraints exclude e=0 and x=2, which could make error patterns overlap.
+- `pdp-gap-b` · `answer, tolerance, common_wrong, hints, solution` — e=−2 gives 2e=−4. common_wrong[0] flips sign; [1] instead includes x=2. The hints' substitution and derivative agree.
+- `pdp-why-data-fixed` · `options[a,b,c,d], solution` — a fixes observed x,y while fitting w,b. b sets data to zero, c freezes the model too, d changes the observed feature to chase a target. The solution addresses model fitting.
+- `pdp-turn-dial` · `options[a,b,c,d], solution` — For small equal δ>0, decreasing w gives change approximately −18δ versus −6δ for decreasing b. b,d increase positive-slope coordinates and c gives the smaller reduction. The comparison's magnitude premise is essential.
+- `pdp-three-inputs` · `answer, variables, common_wrong, solution` — Differentiate in z to get xy+0−1. common_wrong[0] inserts a 4y slope from the frozen y term.
+- `pdp-flat-weight` · `answer, tolerance, common_wrong, hints, solution` — 2a−4b=0 at b=3 gives a=6. common_wrong[0] omits the factor 2, [1] sets −4a+10b=0. The hints compute the correct partial and substitute b.
+- `pdp-sensor-gain` · `answer, tolerance, common_wrong, hints, solution` — Residual 2×4+1−10=−1, giving 2×(−1)×4=−8. common_wrong[0] gives the offset slope −2; [1] the residual itself. Repaired hint[0] to call t the target, matching the actual stem.
+- `pdp-freeze-self-explain` · `options[a,b,c,d], solution` — c holds 2.25 constant when y changes. a makes x zero, b asserts zero slope for any square and d says 2y² exceeds 2.25 despite y=1. The x-partial of x² at x=1.5 is 3.
+- `pdp-constant-factor-self-explain` · `options[a,b,c,d], solution` — b preserves the multiplier y. a multiplies two derivatives, c arbitrarily sets y to 1 and d insists every term must retain both inputs. Repaired a.feedback to avoid endorsing the product of derivatives when both factors change. With y=5 it now gives the required 10x.
+- `pdp-error-rate-self-explain` · `options[a,b,c,d], solution` — d follows from ∂e/∂w=x=2. a attributes rate to residual size, b inserts current w (would incorrectly vary with w), c claims a universal factor despite x being variable across houses.
+- `pdp-bias-zero` · `answer, tolerance, common_wrong, hints, solution` — Given weights predict 310 before bias. From 2e=0 get b=20. common_wrong[0] uses wrong residual sign, [1] confuses coordinate zero with zero slope. At b=0 derivative is −40.
+- `pd-recall-fixed-say` · `rubric[point1,point2], exemplar` — point1 gives x slope and point2 holds all other inputs fixed. Both appear in the lesson's fixed-coordinate surface example and in the exemplar.
+- `pd-recall-fixed-contrast` · `options[a,b,c], solution` — c varies x alone. a describes the y-partial and b a combined direction.
+- `pd-recall-fixed-formula` · `accept, regex, solution` — f(x+h,y) perturbs x with y constant. The regex accepts commuting addition h+x and paired TeX delimiters; perturbing both arguments would fail.
+- `pd-recall-compute-say` · `rubric[point1,point2], exemplar` — point1 keeps a frozen factor, point2 differentiates a frozen standalone term to zero. The second lesson step and exemplar distinguish these two roles.
+- `pd-recall-compute-contrast` · `options[a,b,c], solution` — b correctly gives 2xy+0. a differentiates the second term with respect to y; c removes y from the first despite it scaling the entire x².
+- `pd-recall-compute-formula` · `answer, variables, solution` — At fixed y, x³y contributes 3x²y; 4y² contributes zero. The expression and solution agree.
+- `pd-recall-model-say` · `rubric[point1,point2], exemplar` — point1 gives fitted parameters w and b and point2 requires recognizing fixed observations x,y. The exemplar labels x “area”; this recall prompt gives a house model but leaves x's identity unnamed, so any recorded feature should earn the conceptual credit.
+- `pd-recall-model-contrast` · `options[a,b,c], solution` — a is the requested weight slope, b changes bias, c changes measured input instead. The solution fixes b, consistent with a coordinate partial.
+- `pd-recall-model-formula` · `answer, variables, solution` — Another expansion gives x²w²+2wx(b−y)+(b−y)². Its w derivative factors to 2x(wx+b−y), confirming the key independently of the chain rule.
+
+`pdp-exp-log.prompt` now includes the missing period, and `pd-recall-model-say.prompt` names the area and recorded price required by its rubric. The original mathematical and conceptual responses still apply.
+
+Independent recheck. For pd-compute-basics, |x| has no x partial at x=0, consistent with the added existence condition. For pdp-sensor-gain the target is a recorded t; the hint now assigns no unsupported physical unit. For pdp-constant-factor-self-explain, fixing y=5 gives the x difference quotient 5((x+h)²−x²)/h = 10x+5h, hence slope 10x. The revised feedback preserves the constant multiplier.
+
+Also checked the repaired pdp-exp-log punctuation and pd-recall-model-say input description against their fields. Naming the input x as area makes the physical interpretation requested by the latter rubric available on the card.

@@ -24,7 +24,7 @@ tasks:
     md: "Implement `predict(X, w, b)` returning `X @ w + b` for `X` of shape `(n, d)`. No Python loops."
   - id: t-mse
     title: Mean squared error
-    md: "Implement `mse(y_hat, y)`. Make sure it is a *mean*, not a sum, so the learning rate does not depend on dataset size."
+    md: "Implement `mse(y_hat, y)`. Average the squared errors. Duplicating every training example then leaves the loss and its gradient unchanged."
   - id: t-grad
     title: Analytic gradients
     md: "Implement `gradients(X, y, w, b)` returning `(dw, db)` for the MSE loss. Derive them on paper first: $\\partial L/\\partial w = \\frac{2}{n} X^\\top(\\hat y - y)$ and $\\partial L/\\partial b = \\frac{2}{n}\\sum_i(\\hat y_i - y_i)$. The verifier checks them against finite differences."
@@ -42,8 +42,8 @@ tasks:
     md: "Train with learning rates $\\eta = 0.01$, $0.1$ and $1.0$ on the provided data. Note which converge, which are slow, and which diverge. You will be asked to predict and explain this."
 acceptance:
   - "All public tests pass."
-  - "Analytic gradients match finite differences to 1e-5 relative error."
-  - "Validation MSE below 0.30 on the provided synthetic dataset (noise variance is 0.25, so ~0.25 is the floor)."
+  - "Each analytic weight and bias gradient matches its central finite difference with relative tolerance 1e-5 and absolute tolerance 1e-7."
+  - "Validation MSE below 0.30 on the provided synthetic dataset (the true generating rule has expected MSE 0.25 on new examples; a finite validation sample can score above or below that)."
   - "Recovered weights within 0.1 of the true generating weights."
 tests:
   - { id: test_predict_shape_and_values, concepts: [linear-regression], dimension: implementation }

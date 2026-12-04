@@ -75,7 +75,7 @@ exercises:
       - id: a
         text: "Use only the route through $u$, because $u$ comes first."
         correct: false
-        feedback: "Nudging $x$ moves $v$ as well, so the route through $v$ also changes $f$."
+        feedback: "The route through $v$ can also contribute to the slope. Include its product when you add the two routes."
       - id: b
         text: "Multiply the rates along each route, then add the routes."
         correct: true
@@ -481,7 +481,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: 'A search system sets an index size $P=2q$ and a cache size $s=20q$ using a tuning parameter $q$. Its runtime model is $T=3P-0.4s$. Find $\frac{dT}{dq}$.'
+    prompt: 'A search system sets an index size $P=2q$ and a cache size $s=20q$ using a tuning parameter $q$. For $0<q<10$, its predicted runtime in milliseconds is $T=30+3P-0.4s$. Find $\frac{dT}{dq}$.'
     answer: -2
     tolerance: { abs: 0 }
     common_wrong:
@@ -668,7 +668,7 @@ exercises:
         correct: false
         feedback: A zero factor removes its own route's contribution. The other route still contributes.
       - id: b
-        text: It includes both routes because both partial derivatives are nonzero.
+        text: Both routes make nonzero contributions because both partial derivatives are nonzero.
         correct: false
         feedback: The partial derivative for $u$ is multiplied by the zero slope of $u$ with respect to $x$.
       - id: c

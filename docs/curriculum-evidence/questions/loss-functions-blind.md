@@ -1,0 +1,49 @@
+# Independent answers for loss-functions
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `loss-measure-misses-basics` — d. Quantify discrepancy between predictions and target outcomes.
+- `loss-large-errors-basics` — b. (2e)²=4e², |2e|=2|e|.
+- `loss-constant-choice-basics` — a. A baseline is a simple reference predictor.
+- `loss-check-mse` — 1.67. (1+0+4)/3=5/3.
+- `dx-ml-2` — 1.67. (1+0+4)/3=5/3.
+- `loss-mae` — 2.25. (1+0+2+6)/4=9/4.
+- `loss-outlier` — a. Large residuals dominate under a square. Correct labels or use a more robust loss.
+- `loss-review-grad` — 2*(yhat-y).
+- `loss-transfer-median` — a. Median 10 is insensitive to the upper tail. Mean exceeds 10 with some longer runs.
+- `lossp-why-not-count` — a. A binary error count stays flat under most small changes, even if prices improve.
+- `lossp-mse-template` — 10. (16+4)/2.
+- `lossp-mae-template` — 4. (6+2)/2.
+- `lossp-cancellation` — a. Opposing errors yield zero net signed error.
+- `lossp-repeat` — a. Numerator and denominator both double.
+- `lossp-units` — a. Absolute costs preserve units; squared costs square them.
+- `lossp-outlier` — a. 9²/1²=81 and 9/1=9.
+- `lossp-slope-template` — −16. 2×(312−320).
+- `lossp-why-square` — a. Signed squared-error slope is 2e, unlike absolute slope ±1 at nonzero e.
+- `lossp-mae-slope` — a. The sign of the error is negative so increasing prediction reduces absolute error.
+- `lossp-corner` — a. Left/right slopes −1 and 1 disagree.
+- `lossp-sensor` — a. Absolute loss grows linearly; the logging issue remains.
+- `lossp-why-median` — a. Moving away from the middle value increases total absolute distance.
+- `lossp-mean-template` — 37. (30+33+48)/3=37.
+- `lossp-median-template` — 33. The middle ordered value.
+- `lossp-extreme-sale` — a. Mean increases by 340/3 but median is still 300.
+- `lossp-even` — a. Every constant in the closed middle interval balances two errors on each side.
+- `lossp-route` — a. MAE-minimizing median stays 10.
+- `lossp-measure-self-explain` — a. Mean squares=(9+9+36)/3=18, while mean magnitude 4 squared is 16.
+- `lossp-mae-backwards` — 8. (2+e)/2=5.
+- `lossp-large-self-explain` — a. First-order drops are 1.2 vs 0.1; exact squared drop 36−5.9²=1.19.
+- `lossp-constant-self-explain` — a. For 2<c<6 the signed slopes sum to +1.
+- `lossp-choose-loss` — a. Both MAEs equal 1, but the MSEs are 2 and 1.
+- `loss-explain-choice` — MSE averages squared residuals, and MAE averages absolute residuals. Use MSE, since concentrating a fixed total magnitude in one mistake yields a greater sum of squares than splitting it across smaller mistakes among equally many evaluated predictions.
+- `lossp-recall-measure-say` — Average the absolute errors for MAE. Average the squares of the errors for MSE.
+- `lossp-recall-measure-contrast` — b. MAE is nonnegative and in price units.
+- `lossp-recall-measure-formula` — |ŷ_i−y_i|.
+- `lossp-recall-large-say` — Squaring a doubled miss multiplies its cost by four, whereas its absolute cost doubles.
+- `lossp-recall-large-contrast` — c. |d|e|/de|=1 away from zero.
+- `lossp-recall-large-formula` — 2*e.
+- `lossp-recall-constant-say` — The arithmetic mean of the targets minimizes MSE, and any median minimizes MAE.
+- `lossp-recall-constant-contrast` — a. All of the closed interval between the inner order statistics.
+- `lossp-recall-constant-formula` — (y1+y2+y3)/3.
+- `loss-review-balanced-misses` — a. Mean of 9,0,9 is 6.
+- `loss-review-mean-improvement` — 4. MSE at 3 is (1+4+25)/3=10, at optimal 5 it is 6.
+- `loss-review-wait-time` — a. Absolute totals 4 and 5 favor A.

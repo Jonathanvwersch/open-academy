@@ -1,0 +1,69 @@
+# Answer-field review for derivatives
+
+The field paths below are relative to each exercise ID in `content/exercises/derivatives.yaml`. For an option ID, the review covers its text, correct flag, and feedback. Numeric wrong answers include their associated feedback. Read with the [prior independent responses](derivatives-blind.md).
+
+- `derp-top-bottom-signs` · `options[a,b,c], solution` — a is a strict local minimum by derivative sign change from − to +. b requires the reverse; c contradicts positive derivative on the right.
+- `derp-log-combine` · `answer, tolerance, hints, solution` — The hint's product and quotient rules give 5, −2 and 3. Their signed total is exactly zero.
+- `derp-log-base` · `answer, variables, hints, solution` — Positive x permits ln and inversion. Substituting x=2^y gives 2^y+y ln 2, valid also for negative y. This matches the hint and key.
+- `lab-gc-central-slope` · `answer, tolerance, hints, solution` — The central numerator is 3.375−0.125 and the input span is 1, yielding 3.25. Exact derivative 3 is a different quantity.
+- `der-speed-at-instant-basics` · `options[a,b,c,d], solution` — c is the local rate. a is a total interval change, b averages levels and d gives a location. The solution's unit-rate wording agrees.
+- `der-power-rule-basics` · `options[a,b,c,d], solution` — d is n x^(n−1). a is the usual antiderivative expression for n≠−1, b keeps the power, c loses the coefficient. Positive x admits any real fixed n.
+- `der-exp-log-basics` · `options[a,b,c,d], solution` — c inverts exp on positive inputs. a computes a square root, b swaps exponent bases and d measures a derivative. The feedback identifies the relevant distinction for each.
+- `der-product-quotient-basics` · `options[a,b,c,d], solution` — c handles multiplication and division. a asks about sums, b introduces unnecessary constant restrictions and d describes composition.
+- `der-check-power` · `answer, variables, hints, solution` — Apply the hinted power rule: derivative terms 15x², −8x and 0. The keyed expression agrees for all real x.
+- `der-faded-product` · `answer, variables, common_wrong, hints, solution` — The two hints yield v′=1/x, uv′=x². The other product-rule term is 3x² ln x. common_wrong[0] multiplies the derivatives, giving 3x, different on the positive domain.
+- `dx-math-3` · `answer, variables, common_wrong, solution` — The two product-rule terms are 3x²exp(x) and x³exp(x). common_wrong[0] drops the second term, which is nonzero e.g. at x=1.
+- `der-quotient` · `answer, variables, common_wrong, hints, solution` — Denominator 1+x² is always positive. The hinted quotient rule gives (0−2x)/(1+x²)². common_wrong[0] differentiates just the denominator; [1] reverses sign.
+- `der-value` · `answer, tolerance, hints, solution` — At positive x, derivative 12x³−2+1/x evaluated at one is 11. The hint gives the whole derivative, leaving the substitution.
+- `der-review-exp-log` · `answer, variables, solution` — At positive x differentiate each term to obtain 2exp(x)−3/x. The supplied domain stays positive throughout.
+- `der-sensitivity` · `answer, tolerance, common_wrong, hints, solution` — The tangent gives 2−0.4×0.1=1.96. common_wrong[0] 2.04 reverses sign. Feedback's decrease is local; a negative derivative alone gives no monotonicity throughout an arbitrary interval.
+- `der-explain` · `rubric[derivative,r2,r3], exemplar` — derivative=8w−24, r2 gives −8 and r3 predicts a local decrease ≈8h for h>0. Exact change −8h+4h² verifies the exemplar and explains the first-order approximation.
+- `derp-meaning` · `options[a,b,c,d], solution` — a means f(4+h)≈f(4)+3h. b reports height, c reports total interval change (its feedback calls this an average; a total of 3 over width 4 would average 3/4), d reports a quotient of levels.
+- `derp-average-speed` · `hints, solution, answer_expr, params, tolerance, common_wrong` — For a≥1, [(a+0.1)²−a²]/0.1=2a+0.1, giving 12.1. common_wrong[0] gives distance 1.21, [1] gives instantaneous 12. Both hints use the correct time window.
+- `derp-tangent` · `options[a,b,c,d], solution` — a uses the tangent; b is f(2), c and d are finite-interval secants over widths 2 and 1. Shrinking the interval yields the derivative where it exists.
+- `derp-estimate` · `hints, solution, answer_expr, params, tolerance, common_wrong` — Estimate y+0.1s gives 29.7. common_wrong[0] uses unit step (27 here), [1] reverses direction (30.3). s≠0 distinguishes them from the intended result.
+- `derp-why-not-zero` · `options[a,b,c,d], solution` — a gives an undefined 0/0 quotient at zero. b and c assign unsupported values and d restricts continuity of the limit to integers, which have no sequence of nonzero values tending to 0.
+- `derp-robot-battery` · `options[a,b,c,d], solution` — a gives a fall of 0.5 percentage points/minute at 10 minutes. b confuses rate with percentage level, c treats it as cumulative change, d reverses sign.
+- `derp-power-poly` · `answer, variables, common_wrong, hints, solution` — Differentiate term by term to get 12x²−10x+2. common_wrong[0] drops derivative 2, [1] retains constant −7. The hint names the applicable rule.
+- `derp-power-value` · `hints, solution, answer_expr, params, tolerance, common_wrong` — The general derivative is anx^(n−1)+b, giving 29 at the selected values. common_wrong[0] keeps exponent n and [1] omits linear slope b>0. Hints differentiate before substitution.
+- `derp-power-cube` · `options[a,b,c,d], solution` — a=3x². b retains exponent 3, c lacks factor 3, d increases exponent. The solution correctly does both power-rule operations.
+- `derp-constant-term` · `answer, variables, common_wrong, solution` — Slope 2x+0 gives 2x. common_wrong[0,1,2] retain 10, add 1, or multiply by 10 instead of dropping a constant. All three differ symbolically from the derivative.
+- `derp-drone-climb` · `answer, variables, hints, solution` — Termwise first derivative is 6t²−6t+6 MB/s. The hint and solution retain the parameter t and time units.
+- `derp-power-fraction` · `answer, variables, common_wrong, hints, solution` — Factor 1/2 multiplies 4x³ to produce 2x³; second term gives −12x. common_wrong[0] doubles the cubic term by losing the divisor.
+- `derp-exp-log-mix` · `answer, variables, common_wrong, hints, solution` — Linearity gives 4exp(x)+5/x−2x. common_wrong[0] differentiates ln as itself. Its feedback says “Only e^x is its own derivative”; every C exp(x) (including zero) is another counterexample to that general sentence.
+- `derp-ln-slope` · `hints, solution, answer_expr, params, tolerance, common_wrong` — Derivative a/x at x0=2 with a=7 is 3.5. The key rounds to hundredths; common_wrong[0] evaluates the level a ln x0. Domain x0≥2 is positive.
+- `derp-exp-slope` · `options[a,b,c,d], solution` — a follows by factoring exp(x) out of the difference quotient; the leftover limit is 1. b misuses the fixed exponent rule; c confuses base with slope and d confuses constant base with constant function.
+- `derp-ln-meaning` · `options[a,b,c,d], solution` — a gives exp(3)≈20.0855. b and c exchange exponent/base roles; d substitutes multiplication for exponentiation. Feedback matches the roles.
+- `derp-tank-level` · `answer, variables, common_wrong, solution` — At t>1 the derivative is −2/t. It is negative and its magnitude shrinks as t grows. common_wrong[0] carries the constant level 10 into the derivative.
+- `derp-product-expr` · `answer, variables, common_wrong, hints, solution` — The hint differentiates both component functions; 2x ln x+(x²+1)/x follows. common_wrong[0] multiplies 2x by 1/x and gets 2.
+- `derp-product-value` · `hints, solution, answer_expr, params, tolerance, common_wrong` — u′v+uv′ gives 1×4+4×6=28. common_wrong[0] multiplies rates, [1] multiplies levels. When both wrong methods yield the same number, the generic first feedback fits either since it asks for all levels and slopes.
+- `derp-why-not-multiply` · `options[a,b,c,d], solution` — a gives both terms. b fails on x·x whose derivative is 2x, c applies the sum rule, d treats the variable exponent as a fixed power. In this special example v=v′ so multiplying derivatives coincides with just the first term.
+- `derp-quotient-expr` · `answer, variables, common_wrong, hints, solution` — On x≠−1, numerator 2x(x+1)−x² simplifies to x²+2x. common_wrong[0] divides the two derivatives, [1] reverses subtraction. The sample list spans both sides of −1 and avoids the pole.
+- `derp-which-rule` · `options[a,b,c,d], solution` — a alone has two nonconstant factors. b and d use constant multiples and c is a sum. Their stated derivatives 15x², 3exp(x) and 3x²+exp(x) agree respectively.
+- `derp-rectangle-rate` · `answer, tolerance, common_wrong, hints, solution` — The two terms are 0.5×3=1.5 and 4×0.2=0.8, giving 2.3 m²/s. common_wrong[0] multiplies the two rates, [1] gives one strip. The product rule hint is correct.
+- `derp-nudge-backwards` · `answer, tolerance, common_wrong, hints, solution` — −0.2≈−4h gives h≈+0.05. common_wrong[0] flips sign and [1] multiplies instead of dividing, yielding 0.8. The solution clearly labels the estimated new loss.
+- `derp-flat-slope` · `answer, tolerance, common_wrong, hints, solution` — 3w²−12=0 yields w=2 on the stated positive domain. common_wrong[0] reports w² and [1] the constant 12. L(2)=4 and exact change 6h²+h³ is second order.
+- `derp-log-flat` · `answer, tolerance, common_wrong, hints, solution` — 1−4/w crosses from negative to positive at 4, establishing a global minimum over positive w. common_wrong[0] inverts the root and [1] solves ln w=0 instead.
+- `derp-why-shrink` · `options[a,b,c,d], solution` — a: interval slopes equal 6+h. b denies a correct full-second average, c equates shrinking distance with vanishing speed and d averages estimates at different scales. 7,6.1,6.01 have limit 6.
+- `derp-why-keep-constant` · `options[a,b,c,d], solution` — a follows because scaling a function scales differences and slopes. b treats the coefficient as exponent, c adds it to the exponent and d confuses a constant factor with an additive constant.
+- `derp-why-six-over-x` · `options[a,b,c,d], solution` — a: 6/x=3 at x=2. b invokes a power rule on a log, c evaluates level 6 ln2≈4.16 and d uses x in place of reciprocal x. Each incorrect explanation fails under direct differentiation.
+- `derp-exp-value` · `answer, tolerance, common_wrong, hints, solution` — 3exp(0)−2=1. common_wrong[0] reports only exponential slope 3 and [1] only linear slope −2. The exponential hint supplies exp(0)=1.
+- `derp-why-two-parts` · `options[a,b,c,d], solution` — a computes 2×1+2×3=8. b adds slopes 2+3, c adds levels 2+1, d invokes a sum despite the product. The values come from u=x²+1 and v=3x−2 at 1.
+- `derp-big-nudge` · `options[a,b,c,d], solution` — a: the true increment is 6h+h², so at h=2 the tangent underestimates by 4. b gives the secant slope 8 instead, c reverses the step and d uses endpoint slope 10 producing 29.
+- `der-recall-instant-say` · `rubric[point1,point2], exemplar` — point1 identifies a local slope, point2 its limiting secant slopes; the car's 6+h average supplies the lesson example. Exemplar covers both parts.
+- `der-recall-instant-contrast` · `options[a,b,c], solution` — c follows by differentiating cumulative distance traveled with time. a gives an interval quantity and b a distance. An arbitrary signed position's derivative would instead be velocity; stem supplies distance.
+- `der-recall-instant-formula` · `accept, regex, solution` — The missing term is the new value f(a+h). Accept/regex include reversed order h+a and flexible TeX formatting; f(a)+h would be wrong.
+- `der-recall-power-say` · `rubric[point1,point2], exemplar` — point1 reduces the fixed exponent after bringing it down, point2 preserves a constant multiplier. The 3x² worked comparison illustrates both; exemplar states the general rule.
+- `der-recall-power-contrast` · `options[a,b,c], solution` — b applies linearity, a sums values, c multiplies slopes. These are distinct operations even if they coincide at special inputs.
+- `der-recall-power-formula` · `answer, variables, solution` — n*x^(n−1) holds on x>0; positive x prevents fractional- or negative-exponent domain problems. n=0 gives zero.
+- `der-recall-exp-log-say` · `rubric[point1,point2], exemplar` — point1 sets exp slope equal to its level; point2 requires 1/x for x>0. The exponential and logarithm worked step gives both formulas and domain.
+- `der-recall-exp-log-contrast` · `options[a,b,c], solution` — a is its own derivative everywhere; b has derivative 1/x on x>0 and c derivative 2x. Equality at isolated inputs would not meet the stem's “every input”.
+- `der-recall-exp-log-formula` · `answer, variables, solution` — The sum rule adds exp(x) to 1/x on the positive domain. Both answer expression and solution agree with the blind result.
+- `der-recall-product-say` · `rubric[point1,point2], exemplar` — point1 supplies u′v+uv′, point2 explains the roles of both changing factors. Expanding (u+Δu)(v+Δv) gives the two first-order contributions in the exemplar.
+- `der-recall-product-contrast` · `options[a,b,c], solution` — c is the quotient rule with nonzero denominator. a differentiates the product and b drops the level factors and might divide by zero even with v≠0.
+- `der-recall-product-formula` · `answer, variables, solution` — The quotient numerator is cb−ad and the denominator b². The declared b values include both signs away from zero; at a=1,b=−1,c=2,d=0 it correctly gives −2.
+
+## Independent recheck after edits
+
+- `derp-exp-log-mix.common_wrong[0].feedback` now states the positive-domain logarithm derivative without asserting uniqueness for the exponential differential equation. The corrected term is 5/x.
+- `derp-meaning.options[c].feedback` identifies the total change as f(4)−f(0), leaving the fixed-interval average and local derivative distinct.

@@ -1,0 +1,53 @@
+# monte-carlo-td blind solutions
+
+Seed 1. Recorded from learner-visible packets before opening the keys.
+
+- `mctd-mc-basics` — a — By averaging the complete discounted returns observed after visits to state $s$ under policy $\pi$.
+- `mctdp-mc-self-explain` — a — The first visit to $B$ is one extra step earlier than the second visit, so the final $+12$ reward is discounted one more time.
+- `mctdp-first-vs-every-return` — 3 (first returns 2 and 4).
+- `mctdp-mc-return-template` — 6.40 from (8+3.2+8)/3.
+- `mctdp-mc-episodic-requirement` — a — Monte Carlo prediction needs the complete return $G_t$, which is only known once an episode terminates.
+- `mctdp-mc-reward-mistake` — a — They averaged the immediate rewards $r_{t+1}$ leaving $S$ instead of the complete discounted returns $G_t$.
+- `mctdp-mc-workflow-transfer` — 7.67 from (10+3+10)/3.
+- `mctd-inc-basics` — a — To weight recent episodes more heavily so the estimate can track an environment whose rules change over time.
+- `mctdp-inc-self-explain` — a — Walking backward from the end of the episode lets us compute each step's return $G_t = r_{t+1} + \gamma G_{t+1}$ in one pass.
+- `mctdp-inc-mean-template` — 6 = (2×2+14)/3.
+- `mctdp-const-alpha-template` — 4.8 = 4+.4(6−4).
+- `mctdp-inc-code-read` — 2.75
+- `mctdp-inc-negative-error` — 6.5
+- `mctdp-inc-code-complete` — old + alpha * (g - old)
+- `mctd-td0-basics` — a — $r_{t+1} + \gamma V(s_{t+1})$, the observed reward plus the discounted current estimate of the next state.
+- `mctdp-td0-self-explain` — a — Because a terminal state has no future rewards left, so its value $V(s_{t+1})$ is always $0$.
+- `mctdp-td-error-template` — 2
+- `mctdp-td0-update-template` — 5.4
+- `mctdp-td0-terminal-value` — 8
+- `mctdp-td0-debug-bug` — Line 3, a. target = reward + gamma * next_v.
+- `mctdp-td0-code-read` — 3.375 (updated cold=1.5).
+- `mctd-cmp-basics` — a — TD(0), because it uses the next state's value estimate.
+- `mctdp-cmp-self-explain` — a — Batch TD(0) uses the Markov structure to link $A \to B$ with $B$'s value $0.75$, while batch Monte Carlo averages only the single return $0$ observed from $A$.
+- `mctdp-cmp-continuing-task` — a — TD(0) prediction, because it updates after every single transition and works on continuing tasks.
+- `mctdp-cmp-bias-noise` — a — TD(0), because its target $r_{t+1} + \gamma V(s_{t+1})$ directly includes the inaccurate initial estimate $V(s_{t+1}) = 100$.
+- `mctdp-cmp-batch-template` — 4 = 2+10/5.
+- `mctdp-cmp-non-markov` — a — It averages the returns observed after those visits, without using an estimate for the next state.
+- `mctdp-cmp-code-compare` — 1
+- `mctd-final-explain` — MC waits for completed returns from visits. TD updates after one transition toward reward plus discounted estimated next state value; using that estimate is bootstrapping. MC avoids bootstrap bias but can have higher variance.
+- `mctdr-conceptual-first-vs-every` — a — First-visit MC records only the return after the first appearance of $A$; every-visit MC records the returns after both appearances of $A$.
+- `mctdr-conceptual-batch-ce` — a — The certainty-equivalence estimate, the exact value function of the transition and reward frequencies observed in the batch.
+- `mctdr-math-td0-fixed` — 3.8
+- `mctdr-math-const-alpha-fixed` — 6
+- `mctdr-math-batch-mc-vs-td` — 5.2 = 2+.8×4.
+- `mctdr-impl-mc-debug` — Line 8, a. Reverse the stored reverse-order returns to recover earliest visits.
+- `mctdr-impl-td0-complete` — reward + gamma * next_v - old
+- `mctdr-impl-td0-trace` — 7
+- `mctd-rec-mc-say` — Average observed complete returns from visits under the policy. Count the earliest visit per episode or every visit, respectively.
+- `mctd-rec-mc-contrast` — a — First-visit Monte Carlo
+- `mctd-rec-mc-cloze` — returns
+- `mctd-rec-inc-say` — Move the estimate toward the newly observed return after completion. A reciprocal count yields a sample mean, a fixed positive alpha favors recent data when the process changes.
+- `mctd-rec-inc-contrast` — a — Incremental Monte Carlo with step size $1/N(s_t)$
+- `mctd-rec-inc-formula` — v+a*(g-v)
+- `mctd-rec-td0-say` — After each transition move the estimate toward r+γV(next); TD error is that target less current V.
+- `mctd-rec-td0-contrast` — a — Bootstrapping
+- `mctd-rec-td0-formula` — v1+a*(r+g*v2-v1)
+- `mctd-rec-cmp-say` — MC uses completed returns and waits for episode end; TD uses a bootstrapped one-step target and can learn online.
+- `mctd-rec-cmp-contrast` — a — Monte Carlo prediction
+- `mctd-rec-cmp-contrast2` — a — TD(0) prediction

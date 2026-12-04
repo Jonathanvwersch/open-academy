@@ -1,0 +1,64 @@
+# Independent answers for derivatives
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `derp-top-bottom-signs` — a. Falling on the left and rising on the right gives a strict local minimum.
+- `derp-log-combine` — 0. (3+2)−2−(4−1)=0.
+- `derp-log-base` — 2^y+y*log(2). Since x=2^y and ln x=y ln 2.
+- `lab-gc-central-slope` — 3.25. (1.5³−0.5³)/1=3.25.
+- `der-speed-at-instant-basics` — c. Instantaneous output change per unit input.
+- `der-power-rule-basics` — d. n*x^(n−1).
+- `der-exp-log-basics` — c. ln x is the exponent to which e must be raised to obtain x.
+- `der-product-quotient-basics` — c. Differentiate products and quotients accounting for both factors.
+- `der-check-power` — 15*x^2-8*x.
+- `der-faded-product` — 3*x^2*log(x)+x^2.
+- `dx-math-3` — exp(x)*(3*x^2+x^3).
+- `der-quotient` — -2*x/(1+x^2)^2.
+- `der-value` — 11. 12−2+1.
+- `der-review-exp-log` — 2*exp(x)-3/x.
+- `der-sensitivity` — 1.96. 2−0.4×0.1.
+- `der-explain` — L′=8w−24, giving −8 at 2. A sufficiently small positive h lowers the loss by approximately 8h, since L(2+h)−L(2)=−8h+4h².
+- `derp-meaning` — a. Local linear change from 4 is approximately 3h.
+- `derp-average-speed` — 12.1. (6.1²−6²)/0.1.
+- `derp-tangent` — a. Tangent slope at 2.
+- `derp-estimate` — 29.7. 30−3×0.1.
+- `derp-why-not-zero` — a. The ratio at zero is undefined; its limit can exist.
+- `derp-robot-battery` — a. Instantaneous decrease of 0.5 percentage points per minute at t=10.
+- `derp-power-poly` — 12*x^2-10*x+2.
+- `derp-power-value` — 29. 8×3+5.
+- `derp-power-cube` — a. 3x².
+- `derp-constant-term` — 2*x.
+- `derp-drone-climb` — 6*t^2-6*t+6.
+- `derp-power-fraction` — 2*x^3-12*x.
+- `derp-exp-log-mix` — 4*exp(x)+5/x-2*x.
+- `derp-ln-slope` — 3.5. 7/2.
+- `derp-exp-slope` — a. The exponential addition rule factors e^x out of the difference quotient, leaving unit slope at 0.
+- `derp-ln-meaning` — a. e³≈20.
+- `derp-tank-level` — -2/t.
+- `derp-product-expr` — 2*x*log(x)+(x^2+1)/x.
+- `derp-product-value` — 28. 1×4+4×6.
+- `derp-why-not-multiply` — a. The derivative has both 2x exp(x) and x² exp(x).
+- `derp-quotient-expr` — (x^2+2*x)/(x+1)^2.
+- `derp-which-rule` — a. Both x³ and exp(x) vary.
+- `derp-rectangle-rate` — 2.3. 3×0.5+4×0.2.
+- `derp-nudge-backwards` — +0.05. −0.2/(−4).
+- `derp-flat-slope` — 2. 3w²−12=0 selects the positive root.
+- `derp-log-flat` — 4. 1−4/w=0.
+- `derp-why-shrink` — a. For t² the forward average at 3 is 6+h, approaching 6.
+- `derp-why-keep-constant` — a. Multiplying the function by 3 multiplies every difference quotient by 3.
+- `derp-why-six-over-x` — a. 6 times reciprocal of 2 gives 3.
+- `derp-exp-value` — 1. 3 exp(0)−2=1.
+- `derp-why-two-parts` — a. First-order variation is u′v+uv′, giving 2+6.
+- `derp-big-nudge` — a. Tangent slope 6 undercounts the extra curvature term h²=4.
+- `der-recall-instant-say` — It is the instantaneous rate of output change per unit input. Take the limit of difference quotients as nonzero input steps approach zero.
+- `der-recall-instant-contrast` — c. Instantaneous speed is derivative of distance traveled.
+- `der-recall-instant-formula` — f(a+h).
+- `der-recall-power-say` — Bring down the fixed exponent and reduce the power by one. A constant multiplier remains as a multiplier of the derivative.
+- `der-recall-power-contrast` — b. Add the derivatives term by term.
+- `der-recall-power-formula` — n*x^(n-1).
+- `der-recall-exp-log-say` — The slope of e^x equals e^x everywhere, and the slope of ln x is 1/x for x>0.
+- `der-recall-exp-log-contrast` — a. The exponential equals its derivative throughout its domain.
+- `der-recall-exp-log-formula` — exp(x)+1/x.
+- `der-recall-product-say` — The derivative of uv is u′v+uv′. Each changing factor contributes a rate weighted by the other factor's current value.
+- `der-recall-product-contrast` — c. (u′v−uv′)/v².
+- `der-recall-product-formula` — (c*b-a*d)/b^2.
