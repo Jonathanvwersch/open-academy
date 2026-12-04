@@ -1296,10 +1296,10 @@ test('basics counts toward the two-correct streak and the XP award', async () =>
     if (count < 2) run = (await (await startRun()).json()).run;
   }
   expect(run.points[0]).toMatchObject({ id: 'sl-inputs-targets', status: 'passed', answered: 2 });
-  expect(run.xpEarned).toBe(10);
+  expect(run.xpEarned).toBe(15);
   const events = await db.select().from(xpEvents).where(eq(xpEvents.userId, userId));
   expect(events).toHaveLength(1);
-  expect(events[0]).toMatchObject({ kind: 'knowledge_point', amount: 10 });
+  expect(events[0]).toMatchObject({ kind: 'knowledge_point', amount: 15 });
 });
 
 test('tutor help preserves answer credit and offers a second independent application', async () => {
@@ -1416,11 +1416,11 @@ test('historical correct answers recover a blocked step without duplicate XP or 
   const recovered = (await recoveredResponse.json()).run;
   expect(recovered.needsProgressSync).toBeUndefined();
   expect(recovered.currentPointId).not.toBe(first.knowledgePointId);
-  expect(recovered.points[0].xpEarned).toBe(10);
+  expect(recovered.points[0].xpEarned).toBe(15);
   await reconcile();
   const awards = await db.select().from(xpEvents).where(eq(xpEvents.userId, userId));
   expect(awards).toHaveLength(1);
-  expect(awards[0].amount).toBe(10);
+  expect(awards[0].amount).toBe(15);
   expect(await db.select().from(attempts).where(eq(attempts.userId, userId))).toHaveLength(0);
   await db.update(xpEvents).set({ amount: 7 }).where(eq(xpEvents.id, awards[0].id));
   const preserved = (await (await reconcile()).json()).run;
@@ -1566,13 +1566,7 @@ test('finishing all points awards the XP sum and GET matches each POST state', a
   }
   expect(run.status).toBe('quiz');
   expect(run.points.every((point: { status: string }) => point.status === 'passed')).toBe(true);
-  expect(run.xpEarned).toBe(
-    run.points.reduce((sum: number, point: { answered: number }) => {
-      const xp = { 2: 10, 3: 9, 4: 8, 5: 7 }[point.answered as 2 | 3 | 4 | 5] ?? 0;
-      return sum + xp;
-    }, 0),
-  );
-  expect(run.xpEarned).toBeGreaterThan(0);
+  expect(run.xpEarned).toBe(run.points.length * 15);
 });
 
 test('practice-only questions resume, record practice, and do not change XP or run status', async () => {

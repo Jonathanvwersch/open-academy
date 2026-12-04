@@ -53,14 +53,15 @@ The learner does the steps in order. Each step has a worked example, then questi
 - Courses can enable `application_practice`. On the second answer of a streak the learner must solve a standalone difficulty-2 or harder problem when the step has one. The engine prefers doing a calculation or tracing code, then applying the idea to a decision. Tutor help on this problem keeps the first correct answer and offers another application. Previously recorded steps retain the rule in force when their questions were served. **[Ours]**
 - Questions get harder after a correct answer and easier after a wrong answer.
 - Text answers ignore case and extra spaces by default. An exercise that asks for exact text, such as a tool call, checks case and the text within the answer. Numeric answers accept both minus-sign forms, `-` and `−`. **[Ours]**
-- A step earns 10 XP if it passes in 2 questions, 9 in 3, 8 in 4 and 7 in 5 or more. **[Ours]**
+- Each passed step earns 15 XP. **[Ours]**
 - After 3 wrong answers on one step, the lesson stops. **[MA]** (the number 3 is ours) The learner can try the lesson again the next day.
 - If the lesson stops again at the same step or an earlier step, the engine opens a review for each key prerequisite of that step. **[MA]** The lesson stays locked until those reviews are done.
-- After the last step, the learner answers an "Explain it" written question. **[Ours]**
+- After the last step, the learner answers an "Explain it" written question. The final graded submission earns 5 XP once per lesson run. **[Ours]**
 - Then the learner takes the lesson quiz. A 1-step lesson gives 6 questions. A 2-step lesson gives 3 for each step. A 3- or 4-step lesson gives 2 for each step. **[Ours]**
 - The pass mark is 80%. **[Ours]** If the learner fails, they practise each step that had a wrong answer, then take a new quiz.
 - Math Academy completes a topic once each knowledge point is passed (The Math Academy Way p.75); we add the quiz as an extra check.
-- When the learner passes the quiz for the first time, the topic is complete and gets its first review card. **[Ours]**
+- When the learner passes the quiz for the first time, they earn 1 XP per question on that quiz. The topic is complete and gets its first review card. **[Ours]**
+- On Home, each passed step, the final explanation if present, and the passed quiz count as one stage of an in-progress lesson. Home shows the share of stages completed and the next stage. **[Ours]**
 - If a saved question was removed from the course, keep the learner's past grades. Replace a pending step question through normal selection. In an open quiz, replace an unanswered question with an unused question from the topic if one exists. Otherwise drop that item. Keep the grade and record the assessment once on Submit, even if the question is gone. If no questions remain, discard the open quiz without recording a grade. The learner can start a new quiz using the current questions. **[Ours]**
 - Save the topics planned for a review. Keep the questions that still exist. Fill gaps in mixed review coverage from the planned topics first. Use other due topics only for slots that remain. For an older review without saved topics, look at the remaining questions and saved attempts. If no eligible questions remain, let the learner continue. Earned review XP still counts once. **[Ours]**
 - When a recovered review ends, rate cards from saved answers, including answers to deleted questions. A card without an answer keeps its due date. If the target time is gone, do not count the answer as slow. **[Ours]**
@@ -167,7 +168,7 @@ Rules that apply to the whole plan:
 ### When the quiz appears
 
 - Offer a quiz about every 150 eligible XP. **[MA]**
-- Count XP from knowledge points, review answers, and completed lesson or review activities. Count mixed review activities as reviews. Exclude all other XP. **[Ours]**
+- Count XP from lesson steps, "Explain it" submissions, review answers, and completed lesson or review activities. Count mixed review activities as reviews. Exclude all other XP. **[Ours]**
 - Subtract 150 XP from the eligible balance when the learner finishes an original timed quiz. Carry the excess into the next cycle. **[Ours]**
 - The quiz offer reads XP totals through the last original quiz and since that quiz, so it keeps the carry without loading XP events. It reads question keys and topics from past quizzes, not the question text.
 - Aim to offer the quiz when the eligible balance reaches 150 to 180 XP. The simulator checks this 30 XP window when enough topics qualify and the quiz fits. Eligibility continues past the window. **[Ours]**

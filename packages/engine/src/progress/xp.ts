@@ -2,6 +2,8 @@ import type { SessionKind, SessionPreferences } from '../planner/session-budget.
 import { dailyStudyMinutes, sessionBudget } from '../planner/session-budget.js';
 
 export const XP_PER_REMAINING_TOPIC = 40;
+export const LESSON_STEP_XP = 15;
+export const LESSON_EXPLANATION_XP = 5;
 export const ACTIVITY_XP_SCALE = {
   perfectScore: 1,
   perfectMultiplier: 1.25,
@@ -99,7 +101,7 @@ export function estimateTaskXp(
   lessonState?: LessonXpState,
 ): number {
   if (activity.kind === 'learn' && lessonState) {
-    return lessonState.points.filter((point) => point.status !== 'passed').length * 10;
+    return lessonState.points.filter((point) => point.status !== 'passed').length * LESSON_STEP_XP;
   }
   if (activity.kind === 'lab' || activity.kind === 'paper') return 0;
   return activity.plannedMinutes;

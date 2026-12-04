@@ -4,13 +4,13 @@ import { calculateCredit } from '../memory/mastery.js';
 import { openTargetedReviews } from '../memory/remediation-flags.js';
 import { placementGrantStates } from '../placement/grant-commands.js';
 import { conditionalPrerequisites } from '../placement/grants.js';
-import { localDateKey } from '../progress/xp.js';
+import { LESSON_STEP_XP, localDateKey } from '../progress/xp.js';
 import type { LessonStore } from '../store/lesson-store.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
 import { resolveLessonExercise } from './lesson-exercises.js';
 import { listProblemsByPoint } from './lesson-queries.js';
 import { isLessonRetryReady } from './lesson-retry.js';
-import { deriveLessonState, selectNextProblem, xpForPassedPoint } from './lesson-runner.js';
+import { deriveLessonState, selectNextProblem } from './lesson-runner.js';
 import { type LessonRuntime, loadRunProblems, serveNextRunProblem } from './run-recovery.js';
 import type { LessonCommand, ProblemAnswer, ProblemAnswerHost } from './run-types.js';
 
@@ -102,7 +102,7 @@ export async function startLessonRun(
           kind: 'knowledge_point',
           sourceKey: `kp:${existing.id}:${point.id}`,
           conceptId,
-          amount: xpForPassedPoint(point.answered),
+          amount: LESSON_STEP_XP,
           earnedAt: now,
           localDate: localDateKey(now, timeZone),
         });
@@ -354,15 +354,15 @@ export async function answerLessonProblem<S extends PlacementReviewStore>(
       point?.status === 'passed' &&
       previous.points.find((item) => item.id === point.id)?.status !== 'passed'
     ) {
-      xpAwarded = xpForPassedPoint(point.answered);
-      await tx.insertXpEventOnce(userId, {
+      const inserted = await tx.insertXpEventOnce(userId, {
         kind: 'knowledge_point',
         sourceKey: `kp:${joined.run.id}:${point.id}`,
         conceptId,
-        amount: xpAwarded,
+        amount: LESSON_STEP_XP,
         earnedAt: now,
         localDate: localDateKey(now, timeZone),
       });
+      if (inserted) xpAwarded = LESSON_STEP_XP;
     }
     if (!joined.problem.practiceOnly) {
       const halted = state.halted;

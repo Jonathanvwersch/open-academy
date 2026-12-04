@@ -101,11 +101,11 @@ export const sourceLineAllowlist = {
     reason: 'Large simulator integration tests remain untouched for PR C.',
   },
   'apps/api/tests/lessons/lesson-runs.test.ts': {
-    max: 2433,
+    max: 2427,
     reason: 'Large lesson-run integration tests remain untouched for PR C.',
   },
   'apps/api/tests/lessons/lesson-runner.test.ts': {
-    max: 652,
+    max: 646,
     reason: 'Large lesson-runner integration tests remain untouched for PR C.',
   },
   'apps/api/tests/placement/placement-api.test.ts': {
@@ -125,7 +125,7 @@ export const sourceLineAllowlist = {
     reason: 'Large CLI integration tests remain untouched for PR C.',
   },
   'packages/engine/src/engine/create-engine.test.ts': {
-    max: 750,
+    max: 749,
     reason: 'Large engine integration tests remain untouched for PR C.',
   },
   'packages/engine/src/quizzes/quiz-commands.test.ts': {
@@ -149,8 +149,8 @@ export const sourceLineAllowlist = {
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/lesson-runner.spec.ts': {
-    max: 2720,
-    reason: 'Large end-to-end specifications remain untouched for PR C.',
+    max: 2738,
+    reason: 'Lesson flow covers XP, quiz access, and Home resume in one browser session.',
   },
   'tests/e2e/lesson-step-navigation.spec.ts': {
     max: 857,

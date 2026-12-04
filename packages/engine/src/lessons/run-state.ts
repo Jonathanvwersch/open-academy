@@ -1,8 +1,9 @@
 import type { ContentIndex, IndexedLesson } from '../course/types.js';
+import { LESSON_STEP_XP } from '../progress/xp.js';
 import type { LessonRun, LessonStore } from '../store/lesson-store.js';
 import { QUIZ_PASS_MARK, selectQuizItems } from './lesson-quiz.js';
 import { isLessonRetryReady } from './lesson-retry.js';
-import { deriveLessonState, xpForPassedPoint } from './lesson-runner.js';
+import { deriveLessonState } from './lesson-runner.js';
 import { type LessonRuntime, loadRunSnapshot } from './run-recovery.js';
 
 export async function readLessonState(
@@ -21,9 +22,10 @@ export async function readLessonState(
   const [lastAttempt] = derived.lastAnswered?.attemptId
     ? await store.listAttempts(userId, { ids: [derived.lastAnswered.attemptId] })
     : [];
-  const earnedEvents = await store.listXpEvents(userId, {
-    sourcePrefix: `kp:${run.id}:`,
-  });
+  const [earnedEvents, [explanationAward]] = await Promise.all([
+    store.listXpEvents(userId, { sourcePrefix: `kp:${run.id}:` }),
+    lesson.final ? store.listXpEvents(userId, { sourceKey: `explain:${run.id}` }) : [],
+  ]);
   const earnedByPoint = new Map(earnedEvents.map((event) => [event.sourceKey, event.amount]));
   const needsProgressSync = derived.points.some(
     (point) =>
@@ -163,10 +165,13 @@ export async function readLessonState(
       ...point,
       xpEarned:
         point.status === 'passed'
-          ? (earnedByPoint.get(`kp:${run.id}:${point.id}`) ?? xpForPassedPoint(point.answered))
+          ? (earnedByPoint.get(`kp:${run.id}:${point.id}`) ?? LESSON_STEP_XP)
           : 0,
     })),
-    xpEarned: earnedEvents.reduce((sum, event) => sum + event.amount, 0),
+    xpEarned: earnedEvents.reduce(
+      (sum, event) => sum + event.amount,
+      explanationAward?.amount ?? 0,
+    ),
     quiz,
     currentQuiz: currentAttempt && { attemptId: currentAttempt.id, items: currentItems },
   };
