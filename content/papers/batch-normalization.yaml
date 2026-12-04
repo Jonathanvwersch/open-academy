@@ -9,7 +9,7 @@ concepts:
   - weight-init-normalization
   - sgd-minibatch
   - debugging-training
-why_this_week: This week covers how weight initialisation and normalisation affect training. Batch normalisation was the breakthrough that let networks train much faster with higher learning rates. It is also a good lesson in reading papers critically, because the paper's explanation of why it works is now widely doubted.
+why_this_week: This week covers how weight initialisation and normalisation affect training. The authors compare how quickly ImageNet classifiers reach the same validation accuracy at different learning rates. Figure 1 lets you examine the evidence for their proposed explanation.
 how_to_read: Read the introduction and the section that defines internal covariate shift. Read the algorithm box and make sure you understand what happens at training time versus test time. Read the ImageNet results for the headline speed-up. Compare the input percentiles plotted with and without normalisation in Figure 1.
 questions:
   - id: claim
@@ -23,7 +23,7 @@ questions:
     prompt: What evidence shows batch normalisation speeds up training? Look at the ImageNet comparison.
   - id: limitations
     kind: limitations
-    prompt: Later work argued that batch normalisation helps by smoothing the loss surface rather than by reducing internal covariate shift. What does Figure 1 measure, and what would you still need to establish that the change in those measurements caused faster training?
+    prompt: Which measurements does Figure 1 compare on MNIST? What experiment would help establish whether stabilizing the measured distributions caused faster training?
 summary:
   prompt: In about five sentences, explain to a classmate what problem this paper tackles, its key idea, the main evidence that it works, and one limitation.
   rubric:
@@ -32,7 +32,7 @@ summary:
       weight: 2
       required: true
     - id: r2
-      criterion: "Explains the mechanism: normalise each feature using the mini-batch mean and variance, then scale and shift with learned parameters; use running averages at test time"
+      criterion: "Explains the mechanism: normalise each feature using the mini-batch mean and variance, then scale and shift with learned parameters; use fixed estimates of population statistics at test time"
       weight: 2
       required: true
     - id: r3
@@ -43,4 +43,4 @@ summary:
       criterion: Names a real limitation, e.g. Figure 1 tracks changing input distributions but does not isolate their effect on training speed, or dependence on batch size
       weight: 1
       required: false
-  exemplar: Ioffe and Szegedy argue that deep networks train slowly because each layer's input distribution keeps changing as earlier layers learn, which they call internal covariate shift. Batch normalisation normalises each feature in a layer using the mean and variance of the current mini-batch, then applies a learned scale and shift so the network can learn the scale and centre of the normalised feature. At test time it uses running averages collected during training instead of batch statistics. On ImageNet, their network with batch normalisation matched the original accuracy in far fewer training steps and allowed much higher learning rates. On MNIST, Figure 1 shows that the inputs to a typical sigmoid had more stable percentiles with batch normalisation. Because normalisation also changes how the network is optimised, this comparison alone cannot establish which change caused the speed-up.
+  exemplar: Ioffe and Szegedy argue that deep networks train slowly because each layer's input distribution keeps changing as earlier layers learn, which they call internal covariate shift. Batch normalisation normalises each feature in a layer using the mean and variance of the current mini-batch, then applies a learned scale and shift so the network can learn the scale and centre of the normalised feature. At test time it uses fixed estimates of population statistics, which can be obtained from training batches. On ImageNet, their network with batch normalisation matched the original accuracy in far fewer training steps and allowed much higher learning rates. On MNIST, Figure 1 shows that the inputs to a typical sigmoid had more stable percentiles with batch normalisation. Because normalisation also changes how the network is optimised, this comparison alone cannot establish which change caused the speed-up.

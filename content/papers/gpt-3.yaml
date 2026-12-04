@@ -24,7 +24,7 @@ questions:
     kind: limitations
     prompt: What tasks does GPT-3 still do poorly on, and what does the paper say about test data that may have appeared in its training data?
 summary:
-  prompt: In about five sentences, explain to a classmate what problem this paper tackles, its key idea, the main evidence that it works, and one limitation.
+  prompt: In about five sentences, explain to a classmate what changes between zero-, one- and few-shot prompting, what stays fixed, how model size affects the results, and one limitation.
   rubric:
     - id: r1
       criterion: States the claim that a large enough language model can perform new tasks from a few examples in its prompt, with no weight updates
@@ -42,4 +42,4 @@ summary:
       criterion: Names a real limitation, e.g. weak results on some reasoning or comparison tasks, cost, or possible test-set contamination
       weight: 1
       required: false
-  exemplar: Brown and colleagues ask whether a large enough language model can do new tasks without fine-tuning. GPT-3 is a 175-billion-parameter transformer trained only to predict the next token, and at test time it is given a task description and a few examples in the prompt, with no weight updates. They call this few-shot, or in-context, learning. Across dozens of benchmarks, few-shot performance improves steadily with model size, and on some tasks it approaches fine-tuned models. Limitations include weak results on some tasks that compare two sentences, very high training cost, and the risk that benchmark test data appeared in the training data.
+  exemplar: Brown and colleagues ask whether a large enough language model can do new tasks without fine-tuning. GPT-3 is a 175-billion-parameter transformer trained only to predict the next token, and its weights stay fixed during evaluation. The prompt gives a task description with no demonstrations in zero-shot evaluation, one demonstration in one-shot evaluation, and several in few-shot evaluation. Across the benchmarks, average few-shot performance improves with model size, and on some tasks it approaches fine-tuned models. Limitations include weak results on some tasks that compare two sentences, very high training cost, and the risk that benchmark test data appeared in the training data.

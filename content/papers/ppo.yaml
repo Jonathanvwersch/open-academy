@@ -22,7 +22,7 @@ questions:
     prompt: What experiments show PPO works, and what is it compared against?
   - id: limitations
     kind: limitations
-    prompt: PPO's results depend on many implementation details and hyperparameters. What does the paper say about how sensitive it is, and what does it leave out?
+    prompt: Which settings did the authors vary in the control-task comparison in Table 1, and what would you need to check before choosing a clip setting for a new task?
 summary:
   prompt: In about five sentences, explain to a classmate what problem this paper tackles, its key idea, the main evidence that it works, and one limitation.
   rubric:
@@ -42,4 +42,4 @@ summary:
       criterion: Names a real limitation, e.g. sensitivity to implementation details and hyperparameters, or limited theory
       weight: 1
       required: false
-  exemplar: Schulman and colleagues want policy gradient training that is stable but simple. Plain policy gradients can wreck a policy with one overly large update, and the earlier fix, TRPO, uses a complicated constrained optimisation. PPO can reuse a batch for several updates. For a sampled action with positive advantage, its contribution stops increasing once its new probability exceeds the old one by the chosen fraction. For negative advantage, the contribution stops increasing once the probability falls by that fraction. The policy can still move farther. The authors compared PPO with TRPO on simulated control tasks. On Atari, PPO learned more efficiently from experience than A2C and performed about as well as ACER.
+  exemplar: Schulman and colleagues want policy gradient training that is stable but simple. Plain policy gradients can wreck a policy with one overly large update, and the earlier fix, TRPO, uses a complicated constrained optimisation. PPO can reuse a batch for several updates. For a sampled action with positive advantage, its contribution stops increasing once its new probability exceeds the old one by the chosen fraction. For negative advantage, the contribution stops increasing once the probability falls by that fraction. The policy can still move farther. The authors compared PPO with TRPO on simulated control tasks. On Atari, PPO learned more efficiently from experience than A2C and performed about as well as ACER. The clipping comparison in Table 1 covers seven control tasks and three seeds, which limits how confidently we can choose a clip setting for a new task.

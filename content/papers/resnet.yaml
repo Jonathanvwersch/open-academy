@@ -40,7 +40,7 @@ summary:
       weight: 1
       required: false
     - id: r4
-      criterion: Names a real limitation, e.g. it does not fully explain why plain networks fail, or very deep (1000+ layer) versions do not help further
+      criterion: Names a real limitation, e.g. it does not fully explain why plain networks fail, or the 1202-layer CIFAR-10 model had higher test error than the 110-layer model despite lower training error
       weight: 1
       required: false
-  exemplar: "He and colleagues show that making a plain convolutional network deeper can raise its error on the training data itself, so the problem is optimisation, not overfitting. Their fix is the residual block: a few layers compute a change F(x) and a skip connection adds the input back, so the block outputs F(x) + x. If extra layers are not useful, they can learn F(x) near zero, which is easier than learning to copy the input exactly. With residual connections, a 34-layer network beats an 18-layer one, the reverse of what happens with plain networks, and very deep ResNets won ImageNet 2015. A limitation is that the paper shows the fix works without fully explaining why plain deep networks are hard to optimise."
+  exemplar: "He and colleagues show that making a plain convolutional network deeper can raise its error on the training data itself, so the problem is optimisation, not overfitting. Their fix is the residual block: a few layers compute a change F(x) and a skip connection adds the input back, so the block outputs F(x) + x. If extra layers are not useful, they can learn F(x) near zero, which is easier than learning to copy the input exactly. With residual connections, a 34-layer network beats an 18-layer one, the reverse of what happens with plain networks, and a ResNet ensemble won the ILSVRC 2015 classification competition. A limitation is that the paper shows the fix works without fully explaining why plain deep networks are hard to optimise."

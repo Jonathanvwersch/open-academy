@@ -7,7 +7,7 @@ source:
   arxiv: 2004.03082v3
 concepts:
   - ml-compilers
-why_this_week: "Luminal builds its compiler on egglog, a successor to egg, so this paper explains the core idea behind Luminal. An e-graph holds many equivalent ways to express a computation while rewrites explore them, then extraction picks a version under a cost function."
+why_this_week: "This paper shows how a compiler can explore equivalent expressions before choosing which one to run. An e-graph holds many equivalent ways to express a computation while rewrites explore them, then extraction picks a version under a cost function."
 how_to_read: "Read Section 1, Introduction and Section 2, Background, especially Section 2.2, Equality Saturation, for why keeping equivalent rewrites helps with the phase-ordering problem. Read Section 3, Rebuilding: A New Take on E-Graph Invariant Maintenance, and Section 4, Extending E-Graphs with E-Class Analyses, for the paper's two main techniques. Then read Section 5.3, Efficiency, and skim Section 5.1, Ease of Use, and Section 5.2, Extensibility. For examples, focus on Section 6, Case Studies, especially Section 6.2, Spores: Optimizing Linear Algebra."
 questions:
   - id: claim

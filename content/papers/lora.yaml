@@ -34,7 +34,7 @@ summary:
       weight: 2
       required: true
     - id: evidence
-      criterion: Uses the GPT-3 task comparisons or rank sweep to explain that small updates can achieve competitive scores and larger rank gives no consistent gain on the tested tasks
+      criterion: Explains one table-specific result, such as competitive task scores with fewer trainable parameters in Table 4 or the lack of a consistent gain from raising rank for query-and-value updates in Table 6
       weight: 1
       required: false
     - id: limitation

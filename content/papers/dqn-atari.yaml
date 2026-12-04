@@ -9,7 +9,7 @@ concepts:
   - q-learning
   - value-functions
   - exploration
-why_this_week: This week you learn value functions and Q-learning. This short paper was the first to make Q-learning work with a deep network learning straight from screen pixels, and it started the modern deep reinforcement learning era. You can follow almost every equation with what you learn this week.
+why_this_week: This week you learn value functions and Q-learning. This paper shows a deep network learning action values from stacked game frames across seven Atari games. You can follow almost every equation with what you learn this week.
 how_to_read: "Focus on the Q-learning background, experience replay and the algorithm box. Look at how the network uses stacked, downsampled game frames. In Figure 2, compare the noisy average episode rewards with the smoother average maximum Q-values on held-out states. Use Table 1 to compare the evaluated policies’ game scores."
 questions:
   - id: claim
@@ -23,7 +23,7 @@ questions:
     prompt: What results support the method? Compare it with earlier methods and with a human player.
   - id: limitations
     kind: limitations
-    prompt: This version has no separate target network, which the 2015 follow-up added. What instability might that cause, and what else limits the results?
+    prompt: In Algorithm 1, which network supplies the bootstrap value? How could a weight update change a later training target, and what limits the scope of the seven-game comparison?
 summary:
   prompt: In about five sentences, explain to a classmate what problem this paper tackles, its key idea, the main evidence that it works, and one limitation.
   rubric:
@@ -36,11 +36,11 @@ summary:
       weight: 2
       required: true
     - id: r3
-      criterion: "Reports the evaluation results: DQN beat earlier methods on six of seven games and a human expert on three."
+      criterion: "Reports a correctly scoped result from Table 1, such as higher average reward than Sarsa on all seven games, higher best-episode scores than HNeat Best on six, or higher average scores than the human comparison on three."
       weight: 1
       required: false
     - id: r4
       criterion: Names a real limitation, e.g. no target network, only seven games, or poor results on games needing long-term planning
       weight: 1
       required: false
-  exemplar: "Mnih and colleagues trained a separate convolutional network for each Atari game, using the same design to learn directly from screen pixels with Q-learning, which had been considered unstable with neural networks. The network estimates the value of each joystick action from the last few frames, and actions are chosen epsilon-greedily: usually the best one, sometimes a random one. Experience replay stores past transitions and trains on random mini-batches of them, which breaks the correlation between consecutive frames and reuses each experience many times. The agents beat the earlier methods in the comparison on six of seven games and a human expert on three. A limitation is that it struggled on games that need long-term planning, and the follow-up added a target network for more stable learning."
+  exemplar: "Mnih and colleagues trained a separate convolutional network for each Atari game, using the same design to learn directly from screen pixels with Q-learning, which had been considered unstable with neural networks. The network estimates the value of each joystick action from the last few frames, and actions are chosen epsilon-greedily: usually the best one, sometimes a random one. Experience replay stores past transitions and trains on random mini-batches of them, which breaks the correlation between consecutive frames and allows past experience to be sampled more than once. DQN had higher average scores than Sarsa on all seven games and higher average scores than the human comparison on three. Its best-episode scores exceeded HNeat Best on six games. A limitation is that each update can also change the network's estimate used to form a later training target."
