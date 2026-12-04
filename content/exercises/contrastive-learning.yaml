@@ -430,13 +430,13 @@ exercises:
     difficulty: 2
     est_minutes: 3
     prompt: An anchor view has cosine similarity $0.6$ with its positive and $0$ with each of its two negatives. Its contrastive loss is $-\ln$ of the positive's softmax probability over the three similarities, each divided by the temperature $\tau=0.3$. Use a calculator to find the loss, to 2 decimal places.
-    answer: 0.2395
-    tolerance: { abs: 0.006 }
+    answer: 0.24
+    tolerance: { abs: 0.004999999999 }
     common_wrong:
-      - answer: 0.7408
+      - answer: 0.74
         category: misapplied_technique
         feedback: That skips the temperature. Divide each similarity by $\tau=0.3$ first.
-      - answer: 1.6222
+      - answer: 1.62
         category: misapplied_technique
         feedback: That also puts the anchor's similarity with itself, $1/0.3$, in the denominator. Only the positive and the negatives belong there.
     solution: The scaled scores are $0.6/0.3=2$, $0$ and $0$. The positive's probability is $e^2/(e^2+1+1)\approx7.389/9.389\approx0.787$, so the loss is $-\ln0.787\approx0.24$.
@@ -532,19 +532,19 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: A team trains a sentence encoder with an NT-Xent loss. It makes two rewrites of each of $4$ sentences. Rewrites of the same sentence are positives, and those of different sentences are negatives. One anchor has cosine similarity $0.5$ with its positive and $0$ with each negative. The temperature is $\tau=0.5$. Find the anchor's loss to two decimal places.
-    answer: 1.1654
-    tolerance: { abs: 0.005000000001 }
+    answer: 1.17
+    tolerance: { abs: 0.004999999999 }
     common_wrong:
-      - answer: 1.2740
+      - answer: 1.27
         category: misapplied_technique
         feedback: That uses seven negatives. The anchor has one positive and $2(4-1)=6$ negatives.
-      - answer: 1.7793
+      - answer: 1.78
         category: misapplied_technique
         feedback: That puts the anchor's similarity with itself in the denominator. Leave the anchor out.
-      - answer: 1.5345
+      - answer: 1.53
         category: misapplied_technique
         feedback: That skips the temperature. Divide each similarity by $\tau=0.5$ first.
-    solution: The anchor has $8-2=6$ negatives. The scaled scores are $1$ for the positive and $0$ for each negative, so the positive's probability is $e/(e+6)\approx2.718/8.718\approx0.312$ and the loss is $-\ln0.312\approx1.17$.
+    solution: The anchor has $8-2=6$ negatives. The scaled scores are $1$ for the positive and $0$ for each negative, so the positive's probability is $e/(e+6)$. Using that fraction in the loss gives $-\ln(e/(e+6))\approx1.16542$, which rounds to $1.17$.
   # cl-clip
   - id: cl-clip-basics
     dimension: conceptual
@@ -638,13 +638,13 @@ exercises:
     difficulty: 2
     est_minutes: 3
     prompt: A CLIP-style model compares one image with three prompts and gets cosine similarities $0.25$ for "A photo of a dog.", $0.20$ for "A photo of a cat." and $0.15$ for "A photo of a car.". It divides the similarities by a temperature $\tau=0.05$ and applies softmax. Use a calculator to find the dog prompt's probability, to 2 decimal places.
-    answer: 0.6652
-    tolerance: { abs: 0.005000000001 }
+    answer: 0.67
+    tolerance: { abs: 0.004999999999 }
     common_wrong:
-      - answer: 0.3501
+      - answer: 0.35
         category: misapplied_technique
         feedback: That applies softmax to the raw similarities. Divide them by $\tau=0.05$ first.
-      - answer: 0.4167
+      - answer: 0.42
         category: misapplied_technique
         feedback: That divides $0.25$ by the sum of the similarities. Softmax uses exponentials of the scaled scores.
     solution: The scaled scores are $5$, $4$ and $3$. The dog's probability is $e^5/(e^5+e^4+e^3)\approx148.4/(148.4+54.6+20.1)\approx0.67$.
@@ -676,13 +676,13 @@ exercises:
     difficulty: 3
     est_minutes: 4
     prompt: A CLIP-style batch has two images, $I_1$ and $I_2$, and their captions, $T_1$ and $T_2$. The cosine similarities are $I_1$–$T_1$ $0.9$, $I_1$–$T_2$ $0.2$, $I_2$–$T_1$ $0.4$ and $I_2$–$T_2$ $0.8$. The temperature is $\tau=0.5$. Find the text-to-image loss for caption $T_1$, which is $-\ln$ of the softmax probability that $T_1$ gives its own image among the two images. Give it to 2 decimal places.
-    answer: 0.3133
-    tolerance: { abs: 0.006 }
+    answer: 0.31
+    tolerance: { abs: 0.004999999999 }
     common_wrong:
-      - answer: 0.2204
+      - answer: 0.22
         category: misapplied_technique
         feedback: That is the image-to-text loss for $I_1$, which compares $I_1$ with both captions. For $T_1$, compare it with both images.
-      - answer: 0.4741
+      - answer: 0.47
         category: misapplied_technique
         feedback: That skips the temperature. Divide each similarity by $\tau=0.5$ first.
     solution: $T_1$'s scaled scores are $0.9/0.5=1.8$ with $I_1$ and $0.4/0.5=0.8$ with $I_2$. Its probability for $I_1$ is $e^{1.8}/(e^{1.8}+e^{0.8})=1/(1+e^{-1})\approx0.731$, so the loss is $-\ln0.731\approx0.31$.

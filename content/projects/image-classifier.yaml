@@ -6,7 +6,7 @@ objective: "Implement and train a small CNN with NumPy, diagnose overfitting, an
 background: |
   A small convolutional network can learn to tell horizontal bars from vertical bars. You will train one using just 96 generated grayscale images, with 400 validation images and 400 test images held aside. Each image has one channel and measures 12 by 12 pixels. The bars move between images, and strong background noise makes their direction harder to see. About one label in eight is deliberately reversed to model annotation mistakes.
 
-  You already know how convolutions share weights, how mini-batches estimate gradients, and how validation curves guide training choices. Here you will connect those ideas by writing the CNN's forward and backward passes, binary cross-entropy and Adam. Use NumPy for arrays and arithmetic and implement the learning algorithms yourself. You will compare the baseline with weight decay plus dropout and fix a planted evaluation bug.
+  You already know how convolutions share weights, how mini-batches estimate gradients, and how validation curves guide training choices. Here you will connect those ideas by writing the CNN's forward and backward passes, binary cross-entropy and Adam. Use NumPy for arrays and arithmetic and implement the learning algorithms yourself. You will compare the baseline with an L2 penalty plus dropout and fix a planted evaluation bug.
 
   The starter provides data, seeded shuffling, optimizer state allocation, checkpoint storage and final test scoring. Everything runs locally on a laptop CPU. The verifier needs no network access after installation. The app records your results without running your code.
 
@@ -47,7 +47,7 @@ tasks:
   - id: t-minibatch
     title: Train one epoch
     md: |
-      Implement `binary_loss(logits, y)` with `np.logaddexp` for numerical stability. Return the mean loss and the mean-loss gradient `(sigmoid(logits) - y) / batch_size`. Implement `Adam.step` using the starter's optimizer state. Add weight decay to each gradient, update both moments, correct their initial bias and update parameters in place.
+      Implement `binary_loss(logits, y)` with `np.logaddexp` for numerical stability. Return the mean loss and the mean-loss gradient `(sigmoid(logits) - y) / batch_size`. Implement `Adam.step` using the starter's optimizer state. The starter’s `weight_decay` parameter controls a coupled L2 penalty. Add `weight_decay * param` to each gradient before updating both Adam moments, then correct their initial bias and update the parameters in place.
 
       Finish `train_epoch` using the supplied shuffled order. Call the forward pass with dropout and caching enabled. Pass the one-dimensional logits to the loss, reshape its gradient back to `(batch, 1)`, run the backward pass and give the resulting gradients to the optimizer. Keep the last partial batch. `test_minibatch_updates` checks that 65 images at batch size 32 cause three correct updates and checks two Adam steps against a calculation.
   - id: t-debug
@@ -61,7 +61,7 @@ tasks:
     md: |
       Implement `choose_checkpoint(records)`. Return the index of the smallest `validation_loss`, keeping the first record on ties. Each record also contains `train_loss`, so check which field your code uses. An empty list should raise `ValueError`.
 
-      Read `experiment.py`. It trains for 100 epochs with Adam at learning rate 0.01 and batch size 32. The baseline uses weight decay 0 and dropout 0. The regularised run uses weight decay 0.1 and dropout 0.25. Both start with the same weights and use the same batch-order seeds. This comparison tests the combined effect of two regularisation methods. It saves each checkpoint, asks your function to select one across both runs, restores that checkpoint, and scores test images once. You are done when `test_validation_selection` passes.
+      Read `experiment.py`. It trains for 100 epochs with Adam at learning rate 0.01 and batch size 32. The baseline sets both `weight_decay` and dropout to 0. The regularised run sets `weight_decay` to 0.1 and dropout to 0.25. Both start with the same weights and use the same batch-order seeds. This comparison tests the combined effect of two regularisation methods. It saves each checkpoint, asks your function to select one across both runs, restores that checkpoint, and scores test images once. You are done when `test_validation_selection` passes.
   - id: t-compare
     title: Compare the training curves
     md: |
@@ -106,4 +106,4 @@ reflection:
   [lab-image-classifier-dropout, lab-image-classifier-selection, lab-image-classifier-decay]
 follow_up:
   - "Generate noisier images and compare the validation curves with the same training budget. Keep a fresh test split for the final experiment."
-  - "Compare dropout alone, weight decay alone and their combination with the same seeds. Use validation loss to separate their effects."
+  - "Compare dropout alone, the L2 penalty alone and their combination with the same seeds. Use validation loss to separate their effects."

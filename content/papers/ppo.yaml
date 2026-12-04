@@ -8,7 +8,7 @@ source:
 concepts:
   - ppo
   - policy-gradients
-why_this_week: This week you learn policy gradients and PPO, the most widely used reinforcement learning algorithm, from robot locomotion to fine-tuning language models. This is the original PPO paper. It is short, and its key equation, the clipped objective, is exactly what you implement this week.
+why_this_week: The original PPO paper tests policy updates on simulated control tasks and Atari games. In the gridworld lab, you implement its clipped objective and measure what happens to a sampled action’s probability over repeated updates.
 how_to_read: Read the introduction and the background on policy gradients and trust regions. Read the section on the clipped surrogate objective closely, with the figure that plots it. Read the algorithm box. Read the continuous control results and skim the Atari results.
 questions:
   - id: claim
@@ -16,7 +16,7 @@ questions:
     prompt: What problem with earlier policy gradient methods does PPO address?
   - id: method
     kind: method
-    prompt: "Explain the clipped objective: what is the probability ratio, and what does clipping it to between 1 − ε and 1 + ε prevent?"
+    prompt: "What probabilities does the PPO ratio compare? When does moving it farther stop improving a sample’s contribution to the objective?"
   - id: evidence
     kind: evidence
     prompt: What experiments show PPO works, and what is it compared against?
@@ -31,15 +31,15 @@ summary:
       weight: 2
       required: true
     - id: r2
-      criterion: "Explains the clipped objective: the ratio of new to old action probabilities is clipped so one update cannot change the policy too much, allowing several epochs per batch"
+      criterion: "Explains that the ratio compares the new and old probabilities of the sampled action. Once the ratio crosses the clip boundary in the direction favoured by the advantage, moving it farther earns no extra credit for that sample. The policy can still move beyond the boundary."
       weight: 2
       required: true
     - id: r3
-      criterion: "Describes the evidence: MuJoCo continuous control and Atari comparisons against TRPO, A2C and others"
+      criterion: "Describes the evidence: a comparison with TRPO on continuous control and with A2C and ACER on Atari"
       weight: 1
       required: false
     - id: r4
       criterion: Names a real limitation, e.g. sensitivity to implementation details and hyperparameters, or limited theory
       weight: 1
       required: false
-  exemplar: Schulman and colleagues want policy gradient training that is stable but simple. Plain policy gradients can wreck a policy with one overly large update, and the earlier fix, TRPO, uses a complicated constrained optimisation. PPO instead clips the ratio between the new and old probability of each action to a small range around 1, so the objective gives no extra reward for moving the policy too far in one update. This lets it safely do several epochs of mini-batch updates on each batch of experience. On simulated robot control and Atari games it matched or beat TRPO and other methods with much simpler code, though later work showed its results depend heavily on implementation details.
+  exemplar: Schulman and colleagues want policy gradient training that is stable but simple. Plain policy gradients can wreck a policy with one overly large update, and the earlier fix, TRPO, uses a complicated constrained optimisation. PPO can reuse a batch for several updates. For a sampled action with positive advantage, its contribution stops increasing once its new probability exceeds the old one by the chosen fraction. For negative advantage, the contribution stops increasing once the probability falls by that fraction. The policy can still move farther. The authors compared PPO with TRPO on simulated control tasks. On Atari, PPO learned more efficiently from experience than A2C and performed about as well as ACER.

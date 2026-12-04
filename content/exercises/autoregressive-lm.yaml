@@ -151,7 +151,7 @@ exercises:
       a: { min: 2, max: 9 }
       b: { min: 2, max: 9 }
     answer_expr: a*b/100
-    tolerance: { abs: 0 }
+    tolerance: { abs: 0.000000000001 }
     common_wrong:
       - answer_expr: (a+b)/10
         category: math_error
@@ -527,7 +527,7 @@ exercises:
       a: { min: 1, max: 9 }
       b: { min: 1, max: 9 }
     answer_expr: a*b/100
-    tolerance: { abs: 0 }
+    tolerance: { abs: 0.000000000001 }
     common_wrong:
       - answer_expr: (a+b)/10
         category: math_error

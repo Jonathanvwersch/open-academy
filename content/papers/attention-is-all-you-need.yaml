@@ -10,7 +10,7 @@ concepts:
   - multi-head-attention
   - positional-encoding
   - transformer-block
-why_this_week: "This week you build the transformer piece by piece: attention, multi-head attention, positional encoding and the transformer block. This is the paper that introduced it. After this week you will be able to read nearly every line, and almost every later paper in this course, from GPT-3 to π0, builds on it."
+why_this_week: "This week you build the transformer piece by piece: attention, multi-head attention, positional encoding and the transformer block. This is the paper that introduced it. The encoder, decoder and attention mechanisms here give you a reference point for the decoder-only architecture in the GPT-3 paper."
 how_to_read: "Read the introduction and background briefly. Read the model architecture section closely with the architecture figure next to it: scaled dot-product attention, multi-head attention, the feed-forward layers and positional encoding. Read the section on why self-attention. Skim the training details and read the translation results table."
 questions:
   - id: claim
@@ -33,15 +33,15 @@ summary:
       weight: 2
       required: true
     - id: r2
-      criterion: "Explains attention correctly: each position scores every other position by query-key dot products, softmaxes them and takes a weighted sum of values; multiple heads do this in parallel"
+      criterion: "Explains attention correctly: multiple heads run in parallel. Each head scales query-key dot products and uses softmax over the allowed positions to weight their values. Encoder self-attention includes all input positions. Decoder self-attention includes only the current and earlier output positions."
       weight: 2
       required: true
     - id: r3
-      criterion: "Describes the evidence: better BLEU on WMT 2014 English-German and English-French translation at a fraction of the training cost"
+      criterion: "Describes the evidence: the Transformer surpassed earlier ensembles on WMT 2014 English-German and set a single-model BLEU record on English-French at lower training cost"
       weight: 1
       required: false
     - id: r4
       criterion: Names a real limitation, e.g. attention cost grows with the square of sequence length, or results are only on translation and parsing
       weight: 1
       required: false
-  exemplar: "Vaswani and colleagues argue that recurrent networks are slow to train because they process a sequence one step at a time. The transformer replaces recurrence with attention: each position builds a query, compares it with every position's key using a scaled dot product, and takes a softmax-weighted average of their values. Multi-head attention runs several of these in parallel, and positional encodings add word-order information that attention alone lacks. On English-German and English-French translation it beat the best previous models while costing much less to train. A limitation is that attention compares every pair of positions, so its cost grows with the square of the sequence length."
+  exemplar: "Vaswani and colleagues argue that recurrent networks are slow to train because they process a sequence one step at a time. The transformer replaces recurrence with attention: each query scores keys using scaled dot products and uses softmax to weight their values. An encoder position can attend to the whole input. A decoder position can attend to the whole encoder output, while its self-attention sees only its own and earlier positions. Multi-head attention runs several of these in parallel, and positional encodings add word-order information that attention alone lacks. It surpassed earlier ensembles on English-German translation and set a single-model record on English-French at a fraction of the previous best single model’s training cost. Doubling the input length creates four times as many query-key pairs in encoder self-attention, which makes long inputs expensive."

@@ -85,7 +85,7 @@ knowledge_points:
       2. **Add them up.** The total is what the five words will share.
          $$e+4\times1=e+4\approx6.718$$
 
-      3. **Divide each by the total.** This makes the five probabilities add up to 1. Each of the other four words gets $1/(e+4)\approx0.1489$, and sat gets
+      3. **Divide each by the total.** This makes the five probabilities add up to 1. Each of the other four words gets $1/(e+4)\approx0.1488$, and sat gets
          $$p(\text{sat}\mid\text{the cat})=\frac{e}{e+4}\approx0.4046$$
 
       4. **Multiply along the sentence.** Suppose the model also gives $p(\text{cat}\mid\text{the})=0.5$. The chance of cat and then sat is the first probability times the second.

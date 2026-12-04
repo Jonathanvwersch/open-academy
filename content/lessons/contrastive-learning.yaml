@@ -68,7 +68,7 @@ knowledge_points:
 
       4. **Find its negatives.** The other views, B1, B2, C1 and C2, come from other photos. That is $2(N-1)=2\times2=4$ negatives.
 
-      The same counting works for every batch size. Larger batches give each anchor more negatives. In the SimCLR experiments, this helped most in shorter training runs. The paper tested batches from 256 to 8192 photos.
+      The same counting works for every batch size. Larger batches give each anchor more negatives. In one ImageNet experiment, SimCLR compared batches of 256 to 8192 photos. Larger batches helped most in shorter training runs.
 
       | Photos $N$ | Views $2N$ | Positives per view | Negatives per view $2(N-1)$ |
       | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ knowledge_points:
 
       SimCLR passes each view through an **encoder** $f$, a neural network that turns the view into a **representation** vector $h$, playing the same role as an autoencoder's latent vector. A small extra network $g$, called the **projection head**, turns $h$ into a projection vector $z=g(h)$, so each view goes view $\to h\to z$. The loss compares $z$ vectors.
 
-      SimCLR judged these vectors by training a linear classifier on them. Using a nonlinear projection head during training improved the accuracy of a classifier using $h$ by more than 10 percentage points. The researchers kept $h$ for later tasks, since it also beat $z$ by more than 10 points. They suggest that the contrastive loss makes $z$ discard details such as colour that $h$ can keep.
+      SimCLR judged these vectors by training a linear classifier on them. Adding a nonlinear projection head improved the accuracy of a classifier using $h$ by more than 10 percentage points compared with using no head. The researchers kept $h$ for later tasks, since it also beat $z$ by more than 10 points. They suggest that the contrastive loss makes $z$ discard details such as colour that $h$ can keep.
 
       ### The similarity score
 
@@ -178,7 +178,7 @@ knowledge_points:
       | 0.5 | 0.79 | 0.23 |
       | 0.1 | 0.9997 | 0.0003 |
 
-      When the scores differ, a smaller $\tau$ shifts more probability toward the highest scores. The **hard negatives** have the highest similarities among the negatives, so each gets a larger loss slope than a less similar negative. Of the temperatures SimCLR tested, $\tau=0.1$ gave the highest accuracy for its linear classifier. At that temperature in our example, the positive is far enough ahead that its probability is near 1 and the loss is near 0.
+      When the scores differ, a smaller $\tau$ shifts more probability toward the highest scores. The **hard negatives** have the highest similarities among the negatives, so each gets a larger loss slope than a less similar negative. In SimCLR’s ImageNet temperature comparison, the linear classifier was most accurate at $\tau=0.1$. At that temperature in our example, the positive is far enough ahead that its probability is near 1 and the loss is near 0.
 
       The full loss averages $\ell_{i,j}$ over all $2N$ anchors. Every view takes a turn as the anchor, so both $\ell_{i,j}$ and $\ell_{j,i}$ count.
     worked: |

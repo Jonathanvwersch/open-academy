@@ -33,7 +33,7 @@ For this project, `W1` has shape `(n_hidden, n_in)`, `b1` has shape `(n_hidden,)
 
 ### 1. Initialize the parameters
 
-Implement `init_params(n_in, n_hidden, n_out, seed)`. Return a dictionary with `W1`, `b1`, `W2`, and `b2`. Different hidden neurons need different initial weights so they can learn different features. Start with `rng = np.random.default_rng(seed)`. Draw `W1` first with shape `(n_hidden, n_in)` from a normal distribution with variance `2/n_in`, using `rng.normal(0, np.sqrt(2/n_in), size=(n_hidden, n_in))`. Then draw `W2` with shape `(n_out, n_hidden)` from variance `1/n_hidden`, using `rng.normal(0, np.sqrt(1/n_hidden), size=(n_out, n_hidden))`. Set both biases to zero.
+Implement `init_params(n_in, n_hidden, n_out, seed)`. Return a dictionary with `W1`, `b1`, `W2`, and `b2`. Random initial weights break symmetry between hidden neurons so they can learn different features. Start with `rng = np.random.default_rng(seed)`. Draw `W1` first with shape `(n_hidden, n_in)` from a normal distribution with variance `2/n_in`, using `rng.normal(0, np.sqrt(2/n_in), size=(n_hidden, n_in))`. Then draw `W2` with shape `(n_out, n_hidden)` from variance `1/n_hidden`, using `rng.normal(0, np.sqrt(1/n_hidden), size=(n_out, n_hidden))`. Set both biases to zero.
 
 ### 2. Make a prediction
 
@@ -97,4 +97,4 @@ The verifier writes `labs/nn-from-scratch/work/results.json`. It checks the arra
 - **Forgetting to average over the batch:** divide the output derivative by `m` once. The weight-matrix products already add contributions across examples.
 - **Using the wrong update sign:** gradient descent subtracts the gradient. Adding it usually moves the parameters uphill and increases the loss.
 - **Comparing incompatible shapes:** keep targets and predictions as `(m, 1)` arrays, and return each bias gradient with the same one-dimensional shape as its bias.
-- **Initializing every hidden neuron identically:** identical hidden units receive identical updates and cannot specialize. Use a seeded random initialization instead.
+- **Initializing every hidden neuron identically:** if two units have the same incoming weights and biases and the same outgoing weights, backpropagation gives them identical updates. Different outgoing weights can send different gradients to units even when their incoming weights match. Use a seeded random initialization instead.

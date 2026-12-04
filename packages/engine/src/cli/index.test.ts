@@ -566,7 +566,7 @@ describe('academy CLI', () => {
       expect(runWithInitCwd(['check'], parent, { CONTENT_DIR: 'my-pack' }).status).toBe(0);
       expect(run(['check'], root, { ...process.env, CONTENT_DIR: pack }).status).toBe(0);
       const templateFiles = [
-        '.agents/skills/plan-course/SKILL.md',
+        '.agents/skills/create-course/SKILL.md',
         '.agents/skills/write-from-sources/SKILL.md',
         '.agents/skills/write-lesson/SKILL.md',
         '.agents/skills/write-lesson/reference/lesson.yaml',
@@ -580,7 +580,7 @@ describe('academy CLI', () => {
       expect(agents).toContain('npm i -D @open-academy/engine');
       expect(agents).toContain('npx academy check');
       expect(agents).not.toContain('{{ACADEMY}}');
-      expect(agents).toContain('.agents/skills/set-weights/SKILL.md');
+      expect(agents).toContain(templateFiles[0]);
       const readme = readFileSync(join(pack, 'README.md'), 'utf8');
       expect(readme).toContain('npm i -D @open-academy/engine');
       expect(readme).toContain('npx academy check');

@@ -1,16 +1,17 @@
 ---
 name: write-from-sources
-description: Write or rewrite an Open Academy lesson from the learner's own sources (lecture notes, papers, textbook chapters in sources/). Use together with write-lesson whenever the pack has sources or the learner asks for lessons based on their material.
+description: Ground lessons in supplied materials, researched sources or both, within the author’s chosen scope. Use with create-course and write-lesson when gathering evidence and citing lessons.
 ---
 
 # Write from sources
 
-The learner's material is the authority. The lesson teaches what the source teaches, in the order and notation the source uses, so it lines up with their course.
+Use the source scope agreed with the author. With notes alone, teach what the notes support and clearly identify any gap or suspected error. With a research brief, select and inspect suitable sources. In a mixed course, keep track of which material came from the learner and which came from research.
 
 ## Before writing
+- Register local material with `academy sources add <file> --pack <dir>`. Pasted notes can be saved as a local text file first. For a web page, read the original and register a local reference note with its URL, title, publisher, access date, precise section and a short summary of the evidence. Give sources distinct filenames. Cite the resulting source ID and section in the lesson.
 - Read `sources/index.yaml` and find the sections that cover the topic. Read them in full.
 - Note the source's notation and definitions. Use them, even where another convention is more common.
-- If the sources don't cover the topic, say so to the learner instead of filling the gap from memory.
+- If coverage is missing, research it within the agreed scope or flag the gap for the learner.
 
 ## While writing
 - Follow `.agents/skills/write-lesson/SKILL.md` for structure and voice.
@@ -26,12 +27,12 @@ sources:
   - source: <source-id>
     section: "Chapter 3.2, pp. 41-45"
 ```
-List every source section the lesson uses. In a pack with `grounded: true`, `academy check` fails for a lesson with no citations.
+List every source section the lesson uses. For a mixed course, record each researched addition in the review notes with its topic or lesson section and source locator. Mark the source as supplied or researched, and carry that distinction into the handoff. In a pack with `grounded: true`, `academy check` fails for a lesson with no citations.
 
 ## After writing
-Run a Prerequisite check in a new subagent or separate agent session that has seen neither the plan nor any earlier round. Never use the app's own API keys, such as `OPENAI_API_KEY` or the learner's tutor key, to run a reviewer. If you have no way to start a separate agent, stop and tell whoever gave you the task instead of reviewing the lesson yourself. Give the reviewer the output of `academy prereqs <concept-id>`, the full lesson text and every exercise in the lesson's exercise file, including all roles and recall questions. Use this prompt verbatim:
+Run a Prerequisite check in a new subagent or separate agent session that has seen neither the plan nor any earlier round. Never use the app's own API keys, such as `OPENAI_API_KEY` or the learner's tutor key, to run a reviewer. If you have no way to start a separate agent, stop and tell whoever gave you the task instead of reviewing the lesson yourself. Give the reviewer the output of `academy prereqs <concept-id>`, the full lesson text and every exercise in the lesson's exercise file, including all roles and recall questions. Supply the agreed learner baseline in the following prompt:
 
-> Below is everything a learner has been taught before this topic, then the lesson and all of its questions. Go through each step, then each question. List every word, symbol, rule, formula, code call or fact the learner needs that is neither in the "taught" list nor explained earlier in this lesson. School maths (arithmetic, basic algebra, functions and graphs, powers, fractions) and basic Python count as known. Anything taught only under "Soft links" counts as not taught. For each item, quote where it is used, say whether it blocks the learner or only slows them, and say where it is taught if you know (another topic, a soft link only, or nowhere). Don't list anything the lesson teaches before using it. Don't suggest rewrites and don't praise.
+> Below is everything a learner has been taught before this topic, then the lesson and all of its questions. Go through each step, then each question. List every word, symbol, rule, formula, code call or fact the learner needs that is neither in the "taught" list nor explained earlier in this lesson. Also count the following starting knowledge agreed with the learner as known: <learner baseline>. Anything taught only under "Soft links" counts as not taught. For each item, quote where it is used, say whether it blocks the learner or only slows them, and say where it is taught if you know (another topic, a soft link only, or nowhere). Don't list anything the lesson teaches before using it. Don't suggest rewrites and don't praise.
 
 Fix each item by teaching it in the lesson, adding a hard prerequisite with its recap line, or rewording the question. Add reusable ideas, such as rules, formulas, named methods and code calls, to `notation.yaml` with this topic in `introduced_by` so `academy check` catches later lessons that use them too early.
-Run `academy check`. Tell the learner which sections each lesson came from, and anything in the sources you thought was wrong or unclear.
+Run `academy check`. Tell the learner which sections each lesson came from and anything in the sources you found wrong or unclear. Reviewers checking a researched claim should open the cited original and verify the section against the lesson.

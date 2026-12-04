@@ -99,9 +99,9 @@ pnpm academy init ~/courses/organic-chemistry --title "Organic chemistry"
 pnpm academy dev ~/courses/organic-chemistry
 ```
 
-To write it with an agent, open the pack folder in Claude Code, Codex or a similar tool and say what you want, for example: "Plan a first-year organic chemistry course and write the first unit." Each pack comes with an `AGENTS.md` and skills for planning a course, writing lessons and working from your sources. The agent runs `academy check` until everything passes.
+Open the pack in Codex, Claude Code or another authoring agent and tell it what you want to learn. Try “Turn my semester’s lecture notes into a course for my exam,” “Teach me macroeconomics so I can follow the news,” or “Use my syllabus and research the topics my notes skip.” The pack’s `create-course` skill guides the conversation, shows you the outline and coordinates independent reviews of the lessons and questions.
 
-Agents write better courses when they have good material to work from. If there's a course you like online, or you have lecture notes or a textbook, save them as files, such as PDFs, and add them to the pack first. The lessons are then written from that material, with citations.
+You can supply notes, slides, readings or links. Tell the agent if you want it to use only those materials. To add a local file:
 
 ```sh
 pnpm academy sources add ~/Downloads/week-3-notes.pdf --pack ~/courses/organic-chemistry

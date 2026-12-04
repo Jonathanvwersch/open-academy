@@ -125,9 +125,9 @@ exercises:
       - answer_expr: 0.9 * b - a
         category: math_error
         feedback: "Form the one-step target by adding the reward of $-1$ to the discounted next value. Then subtract the value of the tile the character left."
-      - answer_expr: a - (-1 + 0.9 * b)
+      - answer_expr: -1 + 0.9 * b
         category: misapplied_technique
-        feedback: "That has the sign flipped. Start from the one-step target and subtract the value of the tile it left."
+        feedback: "This is the one-step target. Subtract the critic's value for the tile the character left to get the advantage estimate."
     solution: '$\delta=-1+0.9\times{{=b}}-{{=a}}={{=round(-1+0.9*b-a,2)}}$.'
   - id: ppoa-reward-not-advantage
     dimension: conceptual
@@ -805,7 +805,7 @@ exercises:
         category: incorrect_reasoning
         feedback: "Clipping only makes one sample's own term flat. Other samples can still move a ratio past the range."
       - id: b
-        text: "Clipping removes each sample's own push past the range, but the parameters are shared, so gradients from other samples can still move a ratio outside it."
+        text: "A finite step can cross the boundary before the sample’s contribution goes flat. Other samples can also move the ratio."
         correct: true
         feedback: "Yes. Clipping is a soft limit on the objective."
       - id: c
@@ -818,7 +818,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "PPO leaves the advantages alone. It clips the ratio inside the objective."
-    solution: 'The clipped term only removes a sample''s own reason to move further. Because all samples share the parameters, other gradients can still push a ratio past $1\pm c$, so clipping is a soft limit.'
+    solution: "A step taken inside the range can land outside it. Beyond the boundary favored by the advantage, this sample contributes zero gradient. Updates from other samples can still move its ratio through shared parameters."
   - id: ppoc-min-misread
     dimension: conceptual
     type: mc

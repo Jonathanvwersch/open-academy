@@ -12,7 +12,7 @@ Rules:
 
 - Never change an existing `id`. Learner progress is keyed on it.
 - With `curriculum.subjects`, every course must set `subject` to a listed subject ID.
-- Plan the graph before writing lessons: `.agents/skills/plan-course/SKILL.md`.
+- For a request to create a course, follow `.agents/skills/create-course/SKILL.md` from the learner interview through independent reviews and final simulation.
 - Write every lesson with `.agents/skills/write-lesson/SKILL.md`.
 - Write and check every question with `.agents/skills/write-questions/SKILL.md`.
 - After a topic's questions are done, use `.agents/skills/set-weights/SKILL.md` to set its encompassing weights and have a separate agent check them before the course ships.
