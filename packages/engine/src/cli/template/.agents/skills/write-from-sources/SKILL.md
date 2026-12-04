@@ -21,6 +21,8 @@ Use the source scope agreed with the author. With notes alone, teach what the no
 - When a lesson teaches a reusable idea that later lessons can use, such as a rule, formula, named method or code call, add it to `notation.yaml` with this topic in `introduced_by`.
 
 ## Cite
+
+Use the [author-only evidence record](../write-lesson/SKILL.md#author-only-evidence) for every claim. Give the reviewer the precise original passage to open and ask them to check population, dataset, metric, comparison and conditions against the authored wording. Label supplied notes as supplied and record what they establish. A broad citation can cover several statements only when the reviewer confirms each one. Keep any unverified assertion unresolved or revise it to what the passage supports. The lesson-level source list below records reading provenance separately from this private claim record.
 Add the sources to the lesson:
 ```yaml
 sources:

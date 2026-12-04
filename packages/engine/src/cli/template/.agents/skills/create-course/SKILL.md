@@ -45,6 +45,10 @@ For each topic, inspect `academy prereqs <topic-id>`. Create missing lesson and 
 
 Coordinate these checks with the cold-reader, prerequisite and grading reviews in the specialist skills. In all reviewer prompts, substitute the course’s agreed starting knowledge for generic assumptions about school mathematics or Python. Reuse independent work that covers the same items. Follow [set-weights](../set-weights/SKILL.md) once questions are stable. Repair confirmed errors, including affected lessons elsewhere in the course. Return changed claims, keys and dependencies to an independent reviewer for recheck.
 
+## Reconcile the author-only evidence
+
+Save the [author-only evidence record](../write-lesson/SKILL.md#author-only-evidence) while drafting. Inventory every learner-facing item and field, including course and concept descriptions, diagrams, multistep contexts, project reflections, paper guides, lab instructions and grader feedback. Map each substantive claim to its exact occurrence and evidence. Mark purely navigational fields as such with a reason. Before delivery have a fresh reviewer compare the inventory against the actual pack, inspect changed passages and verify that each correction received an independent recheck. Count missing items, pending reviews, verified claims and unresolved claims separately. Keep the course audit open while any inventory item is unexamined. State unresolved evidence and its effect on the learner-facing content.
+
 ## Verify the whole course
 
 Run `academy check` and the weights verification described in the weights skill. Reconcile the agreed outline with the actual topic, lesson and assessment files, including any project promised to the learner. Check for stubs and unfinished prompts even when the pack validates.
