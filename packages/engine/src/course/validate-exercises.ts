@@ -15,7 +15,10 @@ import {
 } from './validate-utils.js';
 
 const LESSON_CONTEXT_PROMPT =
-  /worked example|\bthe worked\b|\bin steps? \d|\bsteps? \d\b|\bthis step\b|\bin the picture\b|\bin the table\b|\bthe lesson'?s?\b|\bin the lesson\b|taught in the lesson|the car example|\bthe [\w-]+ (?:example|picture|argument|calculation)\b|\bthe example's\b/i;
+  /worked example|\bin our example\b|\bthe worked\b|\bin steps? \d|\bsteps? \d\b|\bthis step\b|\bin the picture\b|\bin the table\b|\bthe lesson'?s?\b|\bin the lesson\b|taught in the lesson|the car example|\bthe [\w-]+ (?:example|picture|argument|calculation)\b|\bthe example's\b/i;
+// Project reflections also enter standalone review pools. A learner's previous lab output is absent there.
+const PERSONAL_PLOT_REFERENCE =
+  /\b(?:using|looking at|refer to|based on) your (?:[\w-]+ ){0,4}(?:plots?|graphs?|charts?)\b/i;
 const SHARED_CONTEXT_REFERENCE =
   /\b(?:in|from|according to|using) the (table|example|argument|calculation)\b/gi;
 
@@ -207,7 +210,7 @@ export function validateExerciseRules(
   if (
     exercise.role !== 'diagnostic' &&
     !exercise.lesson_only &&
-    LESSON_CONTEXT_PROMPT.test(prompt)
+    (LESSON_CONTEXT_PROMPT.test(prompt) || PERSONAL_PLOT_REFERENCE.test(prompt))
   ) {
     addIssue(
       issues,

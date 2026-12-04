@@ -67,6 +67,27 @@ it('indexes multistep parts without adding them to regular exercise pools', asyn
   ).toBe(false);
 });
 
+it.each([
+  'Using your loss and parameter-trajectory plots, explain what the largest learning rate did.',
+  'Do the blocks in our example share weights?',
+])('rejects missing context in a standalone exercise: %s', async (prompt) => {
+  const files = await readPackFiles(resolve('tests/fixtures/content'));
+  const file = 'exercises/gradients.yaml';
+  const document = parse(files[file] ?? '');
+  const exercise = document.exercises[0];
+  exercise.prompt = prompt;
+  files[file] = stringify(document);
+
+  const invalid = await captureValidationError(() => parseCourses(files));
+  expect(invalid.issues).toContainEqual(
+    expect.objectContaining({
+      file,
+      id: exercise.id,
+      message: expect.stringContaining('stand alone'),
+    }),
+  );
+});
+
 it('allows a part prompt to refer to a table in multistep context', async () => {
   const files = await readPackFiles(resolve('tests/fixtures/content'));
   const path = 'multisteps/fixture-gradient-path.yaml';
