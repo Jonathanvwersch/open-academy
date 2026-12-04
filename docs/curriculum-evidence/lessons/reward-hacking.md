@@ -1,0 +1,8 @@
+# Reward hacking
+
+| Passage | Occurrence | Evidence and boundary |
+|---|---|---|
+| RH-1 | objective, recap, where_this_fits, rh-proxy.tldr/explain/worked, summary | Gao et al. §2 and Fig. 2 distinguish proxy and evaluator, and compare best-of-n sampling and RL. In the lesson's invented slate, argmax score picks C (5), while argmax quality picks B (4); the attained quality is 2. [Gao et al.](https://arxiv.org/pdf/2210.10760) |
+| RH-2 | rh-overopt.tldr/explain/worked, chart/description, checkpoint table, summary | The rendered graphic has separate axes. At step 300 rating peaks at 6.8; by 500 score has risen 0.9, rating has fallen 1.2 and KL has risen 4 nats. Fig. 1 of Gao et al. reports a similar rise/fall against a larger synthetic gold reward model; the lesson's scores, raters and checkpoint data are illustrative. |
+| RH-3 | rh-signs.tldr/explain/worked, diagnostic table and code, summary | Ran the toy function: returns 5 and 6 on the two covered examples and 0 on (1,1), whose sum is 2. The second toy trajectory triples mean length from 150 to 450 between steps 200 and 600 while judge score loses 1.5. The repeated calculation in the displayed reply gives 6. Greater length alone cannot establish degradation. |
+| RH-4 | rh-defences.tldr/explain/worked, ensemble table, summary | InstructGPT §3.5 Eq. 2 gives sampled penalty. Using model 1 alone after penalty gives 4.3 and 3.8; averaging three scores yields 4 and 3 before the penalty. Shared ensemble errors persist. A patience of two checks selects step 300 after 400 and 500 decline. Reusing the selection data to estimate generalization would condition on the selection. [InstructGPT](https://arxiv.org/pdf/2203.02155) |

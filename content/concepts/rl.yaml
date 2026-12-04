@@ -67,7 +67,7 @@ concepts:
   - {
       id: exploration,
       title: Exploration vs exploitation,
-      description: "Why agents must explore; epsilon-greedy, entropy bonuses.",
+      description: "How exploration helps agents discover rewards, and how epsilon-greedy choices and entropy bonuses encourage it.",
       difficulty: 2,
       est_minutes: 20,
       goal_weight: 2,
@@ -157,7 +157,13 @@ concepts:
           { id: actor-critic, weight: 0.07 },
           { id: monte-carlo-td, weight: 0.02 },
         ],
-      objectives: [{ text: "Explain what PPO's clipping prevents", dimension: conceptual }],
+      objectives:
+        [
+          {
+            text: "Explain when changing an action probability stops improving its contribution to the clipped objective",
+            dimension: conceptual,
+          },
+        ],
       projects: [rl-sim],
       status: authored,
     }
@@ -371,7 +377,7 @@ concepts:
   - {
       id: trust-regions,
       title: "Trust regions and KL limits (TRPO)",
-      description: "Limiting policy updates so a new policy stays close to the previous one.",
+      description: "Checking how much a proposed policy update changes action probabilities on average across sampled states.",
       difficulty: 4,
       est_minutes: 35,
       goal_weight: 2,
@@ -473,7 +479,7 @@ concepts:
       id: imitation-learning,
       supplemental: true,
       title: "Imitation learning (behaviour cloning, DAgger)",
-      description: "Learning a policy from demonstrations and reducing distribution shift with expert relabelling.",
+      description: "Learning a policy from demonstrations and collecting expert labels for states the learner visits.",
       difficulty: 3,
       est_minutes: 30,
       goal_weight: 2,

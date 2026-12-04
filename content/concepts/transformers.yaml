@@ -87,7 +87,12 @@ concepts:
           { id: vectors, weight: 0.05 },
         ],
       objectives:
-        [{ text: "Explain why attention is permutation-equivariant", dimension: conceptual }],
+        [
+          {
+            text: "Explain why reordering inputs reorders self-attention outputs when there are no position-dependent rules",
+            dimension: conceptual,
+          },
+        ],
       status: authored,
     }
   - {
@@ -162,7 +167,7 @@ concepts:
   - {
       id: mixture-of-experts,
       title: Mixture of experts,
-      description: "Replacing a transformer block's MLP with many expert MLPs and a router that sends each token to a few of them: more parameters for the same compute per token, and keeping the load balanced.",
+      description: "Routing each token to a few expert MLPs, counting stored and active parameters, and sharing work across experts.",
       difficulty: 3,
       est_minutes: 25,
       goal_weight: 2,
@@ -182,7 +187,10 @@ concepts:
             text: "Count the total and active parameters per token of a top-k mixture-of-experts layer",
             dimension: math,
           },
-          { text: "Explain why a router needs a load-balancing loss", dimension: conceptual },
+          {
+            text: "Explain how a load-balancing loss encourages the router to share work across experts",
+            dimension: conceptual,
+          },
         ],
       status: authored,
     }

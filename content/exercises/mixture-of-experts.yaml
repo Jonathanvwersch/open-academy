@@ -241,7 +241,7 @@ exercises:
           id: b,
           text: "To make the prediction loss unnecessary during training.",
           correct: false,
-          feedback: "Sharing work does not teach the main prediction task; both objectives are needed.",
+          feedback: "The prediction loss still trains the model on its main task. The extra loss encourages the router to share work.",
         }
       - {
           id: c,

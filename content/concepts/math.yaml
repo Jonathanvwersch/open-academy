@@ -14,7 +14,7 @@ concepts:
     status: authored
   - id: dot-product
     title: Dot product and cosine similarity
-    description: Dot product as weighted sum and as projection; cosine similarity.
+    description: Dot products as weighted sums, their relation to projected length, and cosine similarity.
     difficulty: 1
     est_minutes: 20
     goal_weight: 3
@@ -226,7 +226,7 @@ concepts:
     status: authored
   - id: gaussian-distribution
     title: Gaussian distribution
-    description: Mean, variance, the normal density and why it is everywhere.
+    description: Mean and variance of a Gaussian distribution, its density, and when a sum can be approximately Gaussian.
     difficulty: 2
     est_minutes: 20
     goal_weight: 1
@@ -240,7 +240,7 @@ concepts:
     status: authored
   - id: maximum-likelihood
     title: Maximum likelihood
-    description: Choosing parameters that make observed data most probable; link to MSE and cross-entropy.
+    description: Fitting parameters by the probability or density they assign to the observations, and the connection to squared error and cross-entropy.
     difficulty: 3
     est_minutes: 30
     goal_weight: 2
@@ -259,7 +259,7 @@ concepts:
     status: authored
   - id: information-theory
     title: Entropy, cross-entropy and KL divergence
-    description: Surprise and entropy, cross-entropy as the classification loss, KL divergence as the gap between two distributions.
+    description: Surprise, entropy, cross-entropy for scoring predicted probabilities, and KL divergence as the excess cross-entropy over entropy.
     difficulty: 2
     est_minutes: 30
     goal_weight: 2
@@ -268,7 +268,10 @@ concepts:
     encompassings: [{ id: probability-basics, weight: 0.11 }, { id: derivatives, weight: 0.16 }]
     objectives:
       - { text: "Compute entropy and cross-entropy for a small distribution", dimension: math }
-      - { text: "Explain why cross-entropy is the loss for classification", dimension: conceptual }
+      - {
+          text: "Explain how cross-entropy scores the probabilities a classifier assigns to observed labels",
+          dimension: conceptual,
+        }
     projects: [gaussian-mle]
     status: authored
   - id: descriptive-statistics
@@ -283,7 +286,7 @@ concepts:
     objectives:
       - { text: "Compute the standard error of a mean or a success rate", dimension: math }
       - {
-          text: "Judge whether two small-sample success rates really differ",
+          text: "Estimate uncertainty in a difference between independent success rates and recognise when a small sample makes the estimate unreliable",
           dimension: conceptual,
         }
     projects: [gaussian-mle]

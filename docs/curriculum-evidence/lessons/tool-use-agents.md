@@ -1,0 +1,7 @@
+# Tool-using agents
+
+| Passage | Occurrence | Evidence and boundary |
+|---|---|---|
+| TOOL-L1 | objective, recap, where_this_fits, tool-use-choose-call.tldr/explain/worked, summary | ReAct §2 and §3.1 specify an action space and actions with arguments. The example search accepts a phrase, while reading requires an exact page name. The first rendered diagram/description put model proposal before application execution. Prompt demonstration and supervised weight updates are distinguished by GPT-3 §1. [Yao et al.](https://arxiv.org/pdf/2210.03629) · [Brown et al.](https://arxiv.org/pdf/2005.14165) |
+| TOOL-L2 | tool-use-return-result.tldr/explain/worked, dispatcher code, summary | §2 describes an observation returned by the environment and appended to interaction history. Running the example yielded ('observation', 'Cache guide'). The second rendered diagram/description label the outgoing call and incoming observation separately. A page title can identify a source without establishing the requested release. |
+| TOOL-L3 | tool-use-plan-next.tldr/explain/worked, summary | Fig. 1 and §3.1 show reasoning interleaved with search, lookup and finish. The authors' appendix example p. 20 changes a query following a failed lookup. The lesson's third rendered diagram and description allow another action or final answer. In its invented evidence release 2 introduces caching and release 3 improves speed: only the former answers the question. A miss can warrant a new query or an explicit lack-of-evidence report. [ReAct](https://arxiv.org/pdf/2210.03629) |

@@ -1,0 +1,6 @@
+# Retrieval-augmented generation
+
+| Passage | Occurrence | Evidence and boundary |
+|---|---|---|
+| RAG-L1 | objective, recap, where_this_fits, rag-find-passages.tldr/explain/worked, code, summary | DPR §§3.1–3.2 Eq. 1 defines separately encoded question and preindexed passages scored by dot product. Scaling a passage can affect an unnormalized score. With query (2,1), scores for (3,0) and (1,2) are 6 and 4. The executed code returned the first passage's Runs-page text. The rendered diagram/description show lookup after scoring. The named toy dimensions are hand chosen. [Karpukhin et al., p. 3](https://aclanthology.org/2020.emnlp-main.550.pdf) |
+| RAG-L2 | rag-use-passages.tldr/explain/worked, summary | Lewis et al. §2.3 concatenates input and retrieved document for generation. The lesson uses a top-one prompted generator; the original models marginalize over retrieved candidates (§2.1). The second rendered diagram and description feed in actual question and passage text. The worked reply is supported by passage A for the Runs-page instruction; a source identifier alone would not establish support. Retrieval failure or unsupported generation can still yield an incorrect reply. [Lewis et al., pp. 2–3](https://arxiv.org/pdf/2005.11401) |
