@@ -118,14 +118,9 @@ describe('resolveHostRoute', () => {
     });
   });
 
-  it('redirects passwordless app visitors away from login', () => {
-    expect(
-      resolve({
-        role: 'app',
-        pathname: '/login',
-        auth: { authRequired: false, authenticated: false },
-      }),
-    ).toEqual({ type: 'redirect', to: '/' });
+  it('keeps login available before the app has a Google client ID', () => {
+    const auth = { authRequired: false, authenticated: false };
+    expect(resolve({ role: 'app', pathname: '/login', auth })).toEqual({ type: 'render', auth });
   });
 
   it('redirects signed-in app users away from login', () => {

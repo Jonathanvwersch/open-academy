@@ -6,7 +6,14 @@ interface GoogleIdentity {
   }): void;
   renderButton(
     parent: HTMLElement,
-    options: { theme: 'outline'; size: 'large'; text: 'continue_with'; shape: 'pill' },
+    options: {
+      theme: 'outline';
+      size: 'large';
+      text: 'signin_with';
+      shape: 'pill';
+      width: number;
+      click_listener: () => void;
+    },
   ): void;
 }
 

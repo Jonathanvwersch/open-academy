@@ -13,15 +13,151 @@ const screens = 'test-results/screenshots/screenshots/brand';
 mkdirSync(screens, { recursive: true });
 
 async function signInLayout(page: Page) {
-  const portrait = page.locator('main img');
-  await portrait.evaluate((image: HTMLImageElement) => image.decode());
-  const artwork = await portrait.boundingBox();
+  const artwork = await page
+    .getByRole('img', { name: 'The Open Academy turtle at the academy door' })
+    .boundingBox();
   const controls = await page
     .getByRole('region', { name: 'Sign in to Open Academy' })
     .boundingBox();
-  if (!artwork || !controls) throw new Error('Expected the portrait and sign-in controls');
+  if (!artwork || !controls)
+    throw new Error('Expected the turtle illustration and sign-in controls');
   return { artwork, controls };
 }
+
+async function expectDoorOpen(page: Page, open: boolean) {
+  const widthScale = expect.poll(() =>
+    page
+      .locator('.sign-in-door')
+      .evaluate((door) => new DOMMatrix(getComputedStyle(door).transform).a),
+  );
+  if (open) await widthScale.toBeLessThan(0.55);
+  else await widthScale.toBeCloseTo(1, 2);
+}
+
+test('the Google button is visible before setup and connects once a client is registered', async ({
+  page,
+}) => {
+  let configured = false;
+  let googleRequests = 0;
+  await page.route('**/api/auth/me', (route) =>
+    configured
+      ? route.continue()
+      : route.fulfill({
+          json: { authenticated: false, authRequired: false, demo: { ttlHours: 24 } },
+        }),
+  );
+  page.on('request', (request) => {
+    if (
+      request.url().includes('/api/auth/google') ||
+      request.url().startsWith('https://accounts.google.com/')
+    )
+      googleRequests++;
+  });
+  await page.goto('/login');
+  const controls = page.getByRole('region', { name: 'Sign in to Open Academy' });
+  const google = controls.getByRole('button', { name: 'Sign in with Google' });
+  await expect(google).toBeEnabled();
+  await expect(controls.getByRole('button')).toHaveCount(1);
+  await expect(controls.getByRole('link')).toHaveCount(0);
+  const notice = controls.getByText('Google sign-in isn’t connected yet.');
+  await expect(notice).toHaveCount(0);
+  await expectDoorOpen(page, false);
+  await google.hover();
+  await expectDoorOpen(page, true);
+  await controls.getByRole('heading').hover();
+  await expectDoorOpen(page, false);
+  await page.getByRole('link', { name: 'Open Academy home' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(google).toBeFocused();
+  await expectDoorOpen(page, true);
+  await page.keyboard.press('Shift+Tab');
+  await expectDoorOpen(page, false);
+  await expect(notice).toHaveCount(0);
+  await google.click();
+  await expect(notice).toBeVisible();
+  expect(googleRequests).toBe(0);
+  configured = true;
+  await google.click();
+  await expect(notice).toHaveCount(0);
+  await google.click();
+  await expect(page.getByRole('heading', { name: 'Learn', exact: true, level: 1 })).toBeVisible();
+});
+
+test('the door follows the pointer and keyboard into the Google-hosted frame with reduced motion', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('https://accounts.google.com/gsi/client', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `window.google = { accounts: { id: {
+      initialize() {},
+      renderButton(target) {
+        const frame = document.createElement('iframe');
+        frame.title = 'Google sign-in';
+        frame.src = 'https://accounts.google.com/gsi/button';
+        frame.width = '216';
+        frame.height = '48';
+        target.append(frame);
+      }
+    } } };`,
+    }),
+  );
+  await page.route('https://accounts.google.com/gsi/button', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<button>Sign in with Google</button>',
+    }),
+  );
+  await page.goto('/login');
+  const button = page.frameLocator('iframe[title="Google sign-in"]').getByRole('button');
+  const home = page.getByRole('link', { name: 'Open Academy home' });
+  await expect(button).toBeVisible();
+  const duration = await page
+    .locator('.sign-in-door')
+    .evaluate((door) => Number.parseFloat(getComputedStyle(door).transitionDuration));
+  expect(duration).toBeLessThan(0.001);
+  await expectDoorOpen(page, false);
+  await button.hover();
+  await expectDoorOpen(page, true);
+  await home.hover();
+  await expectDoorOpen(page, false);
+  await home.focus();
+  await page.keyboard.press('Tab');
+  await expect(button).toBeFocused();
+  await expectDoorOpen(page, true);
+  await page.keyboard.press('Shift+Tab');
+  await expect(home).toBeFocused();
+  await expectDoorOpen(page, false);
+});
+
+test.describe('touch sign-in', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test('one tap opens the door and signs in', async ({ page }) => {
+    await page.goto('/login');
+    const google = page.getByRole('button', { name: 'Sign in with Google' });
+    await expect(google).toBeEnabled();
+    await expectDoorOpen(page, false);
+    const credential = page.waitForRequest('**/api/auth/google');
+    let finishSignIn!: () => void;
+    const paused = new Promise<void>((resolve) => {
+      finishSignIn = resolve;
+    });
+    await page.route('**/api/auth/google', async (route) => {
+      await paused;
+      await route.continue();
+    });
+    await google.tap();
+    try {
+      await credential;
+      await expectDoorOpen(page, true);
+    } finally {
+      finishSignIn();
+    }
+    await expect(page.getByRole('heading', { name: 'Learn', level: 1 })).toBeVisible();
+  });
+});
 
 test('Google sign-in remembers the learner, returns to the requested page, and signs out', async ({
   page,
@@ -36,7 +172,7 @@ test('Google sign-in remembers the learner, returns to the requested page, and s
   expect(artwork.x).toBeGreaterThanOrEqual(controls.x + controls.width);
   expect(artwork.y).toBe(0);
   await page.screenshot({ path: `${screens}/login-desktop.png` });
-  await page.getByRole('button', { name: 'Continue with Google' }).click();
+  await page.getByRole('button', { name: 'Sign in with Google' }).click();
   await expect(page).toHaveURL(/\/progress$/);
   await page.reload();
   await expect(
@@ -66,8 +202,9 @@ test('an unavailable Google connection can be retried and the sign-in fits a nar
   await page.goto('/login/');
   await expect(page.getByRole('alert')).toContainText('Google sign-in could not load');
   await page.screenshot({ path: `${screens}/login-error-mobile.png` });
-  await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByRole('button', { name: 'Continue with Google' })).toBeVisible();
+  await page.getByRole('button', { name: 'Sign in with Google' }).click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeEnabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   const { artwork, controls } = await signInLayout(page);
   expect(artwork.y).toBeGreaterThanOrEqual(controls.y + controls.height);
@@ -76,6 +213,19 @@ test('an unavailable Google connection can be retried and the sign-in fits a nar
 
 test.describe('saving a guest lesson', () => {
   test.use({ demoAccounts: true });
+
+  test('an expired guest lesson still allows a regular Google sign-in', async ({ page }) => {
+    await page.goto(
+      '/login?intent=save&lesson=2f58ab1f-6163-4d26-82d4-d1217392a7ee&redirect=%2Fsession%2Fexpired',
+    );
+    const google = page.getByRole('button', { name: 'Sign in with Google' });
+    await google.click();
+    await expect(page.getByText('This guest lesson is no longer available to save.')).toBeVisible();
+    await google.click();
+    await expect(page).toHaveURL('/');
+    await expect(page.getByRole('heading', { name: 'Learn', exact: true, level: 1 })).toBeVisible();
+    expect((await (await page.request.get('/api/auth/me')).json()).authenticated).toBe(true);
+  });
   test('first completion offers an optional save and the same learner returns on a second device', async ({
     page,
     browser,
@@ -147,7 +297,7 @@ test.describe('saving a guest lesson', () => {
     await expect(save).toBeVisible();
     await save.click();
     await expect(page.getByRole('heading', { name: 'Save your progress' })).toBeVisible();
-    await page.getByRole('button', { name: 'Continue with Google' }).click();
+    await page.getByRole('button', { name: 'Sign in with Google' }).click();
     await expect(page).toHaveURL(new RegExp(`/session/${session.id}`));
     await expect(save).toHaveCount(0);
     const [account] = await accounts.db
@@ -160,7 +310,7 @@ test.describe('saving a guest lesson', () => {
       const second = await other.newPage();
       await installTestGoogle(second, accounts, googleSubject);
       await second.goto('/login');
-      await second.getByRole('button', { name: 'Continue with Google' }).click();
+      await second.getByRole('button', { name: 'Sign in with Google' }).click();
       await expect(second.getByRole('heading', { name: 'Learn', level: 1 })).toBeVisible();
       const history = await (await second.request.get('/api/lessons/vectors/run')).json();
       expect(history.run).toMatchObject({ status: 'completed' });
@@ -215,7 +365,7 @@ test.describe('saving a guest lesson', () => {
     });
     await page.reload();
     await page.getByRole('link', { name: 'Save my progress' }).click();
-    await page.getByRole('button', { name: 'Continue with Google' }).click();
+    await page.getByRole('button', { name: 'Sign in with Google' }).click();
     await expect(
       page.getByText('This Google account already has a learner profile.', { exact: false }),
     ).toBeVisible();

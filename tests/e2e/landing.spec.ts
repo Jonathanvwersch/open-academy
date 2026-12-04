@@ -182,7 +182,7 @@ test('a direct demo link on a private install returns to the course overview', a
 
 test('signed-in visitors can open AI Academy and keep the app catalogue', async ({ page }) => {
   await page.goto('/login');
-  await page.getByRole('button', { name: 'Continue with Google' }).click();
+  await page.getByRole('button', { name: 'Sign in with Google' }).click();
   await expect(page).toHaveURL('/');
 
   await page.goto('/courses');
@@ -320,7 +320,7 @@ test('signing in from the landing page opens Learn', async ({ page }) => {
   await page.getByRole('main').getByRole('link', { name: 'Sign in', exact: true }).first().click();
 
   await expect(page).toHaveURL(/\/login$/);
-  await page.getByRole('button', { name: 'Continue with Google' }).click();
+  await page.getByRole('button', { name: 'Sign in with Google' }).click();
 
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();

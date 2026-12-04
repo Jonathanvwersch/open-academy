@@ -1,0 +1,36 @@
+.sign-in-page:has(.google-sign-in-control:focus-within),
+.sign-in-page[data-door-open] {
+  /* Foreshorten the door and bring its free edge toward the viewer. */
+  --sign-in-door-swing: matrix(0.36, -0.2, 0, 1, 0, 0);
+  --sign-in-door-light: 1;
+  --sign-in-turtle-step: 0px;
+}
+
+.sign-in-door {
+  transform-box: fill-box;
+  transform-origin: right center;
+  transform: var(--sign-in-door-swing, matrix(1, 0, 0, 1, 0, 0));
+}
+
+.sign-in-door-light {
+  opacity: var(--sign-in-door-light, 0);
+}
+
+.sign-in-turtle {
+  --mascot-shadow: #25322145;
+  transform: translateX(var(--sign-in-turtle-step, -36px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sign-in-door {
+    transition: transform 520ms cubic-bezier(0.22, 0.7, 0.24, 1);
+  }
+
+  .sign-in-door-light {
+    transition: opacity 350ms ease;
+  }
+
+  .sign-in-turtle {
+    transition: transform 520ms ease-in-out;
+  }
+}

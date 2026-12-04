@@ -13,10 +13,13 @@ export async function installTestGoogle(page: Page, server: Server, subject: str
       body: `let settings;
       window.google = {accounts:{id:{
         initialize(options) { settings = options; },
-        renderButton(parent) {
+        renderButton(parent, options) {
           const button = document.createElement('button');
-          button.textContent = 'Continue with Google';
-          button.onclick = async () => settings.callback({credential: await window.academyGoogleTestToken(settings.nonce)});
+          button.textContent = options.text === 'signin_with' ? 'Sign in with Google' : 'Continue with Google';
+          button.onclick = async () => {
+            options.click_listener?.();
+            settings.callback({credential: await window.academyGoogleTestToken(settings.nonce)});
+          };
           parent.append(button);
         }
       }}};`,

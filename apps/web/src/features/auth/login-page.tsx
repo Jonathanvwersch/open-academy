@@ -1,17 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
-import { getRouteApi, Link } from '@tanstack/react-router';
-import { ArrowRight } from 'lucide-react';
+import { getRouteApi } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
 import { BrandLockup } from '../../components/brand-lockup.js';
 import { Button } from '../../components/ui/button.js';
 import { siteUrl } from '../../lib/site-origins.js';
-import portrait from './assets/tortoise-portrait.webp';
-import smallPortrait from './assets/tortoise-portrait-640.webp';
+import googleButtonArtwork from './assets/google-sign-in.png';
 import { loadGoogleIdentity } from './google-identity.js';
 import { authQueryOptions } from './queries.js';
+import { SignInIllustration } from './sign-in-illustration.js';
 
 const Route = getRouteApi('/login');
+const googleButtonWidth = 216;
 function safeRedirectPath(path: string | undefined): string {
   if (!path?.startsWith('/') || path.startsWith('//')) return '/';
   try {
@@ -27,16 +27,37 @@ function safeRedirectPath(path: string | undefined): string {
 export function LoginPage() {
   const { redirect, intent, lesson } = Route.useSearch();
   const { data: auth, isError, refetch } = useQuery(authQueryOptions());
-  const destination = safeRedirectPath(redirect);
-  const save = intent === 'save';
   const retrySignIn = useRef<() => void>(undefined);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
   const [existing, setExisting] = useState(false);
   const [lessonExpired, setLessonExpired] = useState(false);
+  const [requestedSignIn, setRequestedSignIn] = useState(false);
+  const [overGoogle, setOverGoogle] = useState(false);
+  const [googleFrameFocused, setGoogleFrameFocused] = useState(false);
+  const destination = lessonExpired ? '/' : safeRedirectPath(redirect);
+  const save = intent === 'save' && !lessonExpired;
   const button = useRef<HTMLDivElement>(null);
   const openExisting = useRef<() => void>(undefined);
+
+  useEffect(() => {
+    // Focus inside Google's iframe belongs to another document.
+    let frame = 0;
+    function syncFrameFocus() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        setGoogleFrameFocused(button.current?.contains(document.activeElement) === true);
+      });
+    }
+    window.addEventListener('blur', syncFrameFocus);
+    window.addEventListener('focus', syncFrameFocus);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('blur', syncFrameFocus);
+      window.removeEventListener('focus', syncFrameFocus);
+    };
+  }, []);
 
   useEffect(() => {
     if (auth?.authenticated) {
@@ -109,8 +130,10 @@ export function LoginPage() {
       google.renderButton(target, {
         theme: 'outline',
         size: 'large',
-        text: 'continue_with',
+        text: 'signin_with',
         shape: 'pill',
+        width: googleButtonWidth,
+        click_listener: () => setRequestedSignIn(true),
       });
       setReady(true);
     }
@@ -133,9 +156,29 @@ export function LoginPage() {
     };
   }, [auth?.authenticated, auth?.googleSignIn, destination, save, lesson]);
 
-  const guestIsPrimary = !auth?.googleSignIn || lessonExpired || Boolean(error);
+  const googleReady = auth?.googleSignIn && ready && !error && !isError;
+  const loading = !isError && !error && (!auth || (auth.googleSignIn && !ready));
+  const pressedOnTouch = requestedSignIn && window.matchMedia('(hover: none)').matches;
+  function requestGoogleSignIn() {
+    setRequestedSignIn(true);
+    if (auth?.googleSignIn && !isError) {
+      retrySignIn.current?.();
+    } else {
+      void refetch();
+    }
+  }
   return (
-    <main className="grid min-h-svh grid-rows-[auto_minmax(14rem,1fr)] bg-background md:grid-cols-[46%_1fr] md:grid-rows-[auto]">
+    <main
+      data-door-open={
+        overGoogle ||
+        (googleReady && googleFrameFocused) ||
+        pressedOnTouch ||
+        busy ||
+        existing ||
+        undefined
+      }
+      className="sign-in-page grid min-h-svh grid-rows-[auto_minmax(14rem,1fr)] bg-background md:grid-cols-[46%_1fr] md:grid-rows-[auto]"
+    >
       <div className="flex min-w-0 flex-col px-6 pt-5 sm:px-10 sm:pt-7 md:px-[clamp(2rem,4.5vw,6rem)] md:py-[clamp(2rem,5vh,4.5rem)]">
         <a
           href={siteUrl('/')}
@@ -182,81 +225,58 @@ export function LoginPage() {
                 This guest lesson is no longer available to save.
               </p>
             ) : null}
-            {save && !existing && !lessonExpired && auth?.googleSignIn ? (
+            {save && !existing && auth?.googleSignIn ? (
               <p className="text-muted-foreground">
                 Keep your completed lessons and reviews on any device.
               </p>
             ) : null}
-            {auth && !auth.googleSignIn ? (
+            <div
+              hidden={existing}
+              inert={busy}
+              onPointerEnter={() => setOverGoogle(true)}
+              onPointerLeave={() => setOverGoogle(false)}
+              className="google-sign-in-control grid min-h-12 w-fit items-center"
+            >
+              <div
+                ref={button}
+                hidden={!auth?.googleSignIn || isError || Boolean(error)}
+                className="col-start-1 row-start-1"
+              />
+              {!googleReady ? (
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={requestGoogleSignIn}
+                  className="col-start-1 row-start-1 rounded-full hover:brightness-95 disabled:cursor-wait"
+                >
+                  <img
+                    src={googleButtonArtwork}
+                    width={googleButtonWidth}
+                    height={48}
+                    alt="Sign in with Google"
+                  />
+                </button>
+              ) : null}
+            </div>
+            {requestedSignIn && auth && !auth.googleSignIn && !isError ? (
               <p role="status" className="text-muted-foreground">
-                Google sign-in isn’t available here yet.
+                Google sign-in isn’t connected yet.
               </p>
             ) : null}
             {isError || error ? (
-              <div className="space-y-3">
-                <p role="alert" className="text-destructive">
-                  {error || 'Could not check sign-in availability.'}
-                </p>
-                <Button
-                  variant="outline"
-                  className="h-11 rounded-full px-5 text-base"
-                  onClick={() => {
-                    if (isError) void refetch();
-                    else retrySignIn.current?.();
-                  }}
-                >
-                  Try again
-                </Button>
-              </div>
-            ) : null}
-            <div
-              hidden={existing || lessonExpired || Boolean(error) || !auth?.googleSignIn}
-              ref={button}
-            />
-            {(!auth && !isError) || (auth?.googleSignIn && !ready && !error) || busy ? (
-              <p role="status" className="text-muted-foreground">
-                {busy ? 'Signing in…' : 'Loading sign-in…'}
+              <p role="alert" className="text-destructive">
+                {error || 'Could not check sign-in availability. Please try again.'}
               </p>
             ) : null}
-            {auth?.demo ? (
-              <Button
-                asChild
-                variant={guestIsPrimary ? 'default' : 'link'}
-                className={
-                  guestIsPrimary
-                    ? 'h-12 gap-3 rounded-full px-6 text-base'
-                    : 'h-11 gap-2 px-0 text-base'
-                }
-              >
-                <a href={lessonExpired ? '/' : destination}>
-                  Keep learning as a guest
-                  <ArrowRight aria-hidden="true" className="size-4" />
-                </a>
-              </Button>
-            ) : auth || isError ? (
-              <Link
-                className="inline-flex min-h-11 items-center gap-2 rounded-sm text-base font-medium text-primary underline-offset-4 hover:underline"
-                to="/ai"
-              >
-                Back to AI Academy
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
+            {loading || busy ? (
+              <p role="status" className={busy ? 'text-muted-foreground' : 'sr-only'}>
+                {busy ? 'Signing in…' : 'Loading sign-in…'}
+              </p>
             ) : null}
           </div>
         </section>
       </div>
-      <div aria-hidden="true" className="relative min-w-0 overflow-hidden bg-[#384326]">
-        <img
-          alt=""
-          src={portrait}
-          srcSet={`${smallPortrait} 640w, ${portrait} 1254w`}
-          sizes="(min-width: 48rem) max(54vw, 100svh), 100vw"
-          width={1254}
-          height={1254}
-          decoding="async"
-          className="absolute inset-0 size-full object-cover object-[6%_32%]"
-        />
-      </div>
+      <SignInIllustration />
     </main>
   );
 }

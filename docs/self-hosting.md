@@ -59,7 +59,7 @@ docker compose -f deploy/docker-compose.yml up -d --build
 
 Set `GOOGLE_CLIENT_ID` in the environment that starts Compose. Inject `OPENAI_API_KEY` through your secret manager if you want the tutor.
 
-Open http://localhost:3000 and choose **Continue with Google**. The database is kept in the `academy-postgres-data` volume, so it survives restarts and rebuilds.
+Open http://localhost:3000 and choose **Sign in with Google**. The database is kept in the `academy-postgres-data` volume, so it survives restarts and rebuilds.
 
 To use your own course pack, uncomment the `volumes` and `CONTENT_DIR` lines in `deploy/docker-compose.yml` and point the volume at your pack folder:
 
