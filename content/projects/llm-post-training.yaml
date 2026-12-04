@@ -23,7 +23,7 @@ tasks:
   - id: t-base
     title: Inspect the pretrained model
     md: |
-      Run `pretrain.py` and read `tiny_lm.py`. The script saves `work/base.npz`. A prompt such as `<bos> <user> echo red <assistant>` should produce `red <eos>`. `<eos>` marks the end of the response. The next token always depends on the earlier tokens. Done means you can find the frozen encoder and output matrix in the saved checkpoint.
+      Run `pretrain.py` and read `tiny_lm.py`. The script saves `work/base.npz`. A prompt such as `<bos> <user> echo red <assistant>` should produce `red <eos>`. `<eos>` marks the end of the response. At each step the model predicts from two features of the prefix: how often each token has appeared and which token came last. Done means you can find the frozen encoder and output matrix in the saved checkpoint.
   - id: t-mask
     title: Select response targets
     md: |

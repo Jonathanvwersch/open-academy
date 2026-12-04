@@ -143,19 +143,25 @@ def run_checks(model):
     history = model.train(trained_params, X_train, y_train, lr=0.2, steps=4000)
     final_train_loss = float(history[-1])
     validation_prediction, _ = model.forward(trained_params, X_val)
-    validation_accuracy = float(model.accuracy(validation_prediction, y_val))
+    validation_accuracy = float(np.mean((validation_prediction >= 0.5) == y_val))
+    mixed_probabilities = np.array([[0.2], [0.6], [0.5], [0.8]])
+    mixed_targets = np.array([[0.], [0.], [1.], [0.]])
+    accuracy_matches = (
+        np.isclose(model.accuracy(validation_prediction, y_val), validation_accuracy)
+        and np.isclose(model.accuracy(mixed_probabilities, mixed_targets), 0.5)
+    )
     _check(
         checks,
         "test_training_reaches_validation_accuracy",
-        validation_accuracy >= 0.9 and final_train_loss < 0.1,
+        accuracy_matches and validation_accuracy >= 0.9 and final_train_loss < 0.1,
         (
             f"Validation accuracy is {validation_accuracy:.3f} and final train loss is "
-            f"{final_train_loss:.4f}; require accuracy >= 0.9 and loss < 0.1."
+            f"{final_train_loss:.4f}; require accuracy() to match the measured accuracy, accuracy >= 0.9 and loss < 0.1."
         ),
     )
 
     baseline_prediction = _linear_baseline(X_train, y_train, X_val)
-    baseline_accuracy = float(model.accuracy(baseline_prediction, y_val))
+    baseline_accuracy = float(np.mean((baseline_prediction >= 0.5) == y_val))
     baseline_gap = validation_accuracy - baseline_accuracy
     _check(
         checks,

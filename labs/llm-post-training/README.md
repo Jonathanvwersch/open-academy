@@ -126,8 +126,7 @@ annotator choices under the echo instruction.
 
 `reward_features` concatenates response-token counts and every product of a
 prompt-token count with a response-token count. There is no feature containing a
-correctness label. The linear scorer learns which token combinations people
-prefer in this synthetic dataset. Its 240 weights start at zero.
+correctness label. The linear scorer learns which prompt and response token combinations the generator labels as preferred. Its 240 weights start at zero.
 
 Implement `preference_loss(chosen_scores, rejected_scores)`. Use
 `difference = chosen_scores - rejected_scores`. The mean Bradley-Terry loss is

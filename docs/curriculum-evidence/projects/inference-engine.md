@@ -1,0 +1,7 @@
+# Inference engine project
+
+The [author's independent numerical probe](../inference-probe.py) and [claim descriptions](../README.md) cover the decoder weights, incremental attention, packaging and scalar graph. This report adds the normal reference verifier run for cache, timing, pack and fuse and their acceptance metrics.
+
+The verifier compares the incremental final-row logits and every stored key/value prefix to full recomputation after each appended token. benchmark supplies identical teacher-forced tokens to both implementations, separating first-logit latency from steady decode throughput. The local reference produced full vs cached first logits in .0331 vs .2016 ms and decode rates of 27,718 vs 80,706 tokens/s. The sequential cached prefill can be slower even though subsequent steps reuse projections. Timings are observations for this machine.
+
+check_quant dequantizes once, then measures floating-point forward time and held-out mean negative log-likelihood. The reference stored 1,824 packed bytes including scale data versus 9,728 floating-point bytes for the compared weights. Absolute NLL change was .00001116 against the .02 threshold. No integer matrix multiplication speedup follows from the storage result. check_fusion compares eager and folded affine transforms, including the number of input visits; median measurements this run were .2993 and .0462 ms. All four checks passed. Run `python labs/inference-engine/verify.py --implementation labs/inference-engine/_solution/engine.py --output /tmp/oa-audit-inf.json`.

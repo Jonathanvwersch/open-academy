@@ -5,7 +5,7 @@ subject: ai
 application_practice: true
 units:
   - title: Neural networks
-    intro: A straight-line model can't capture every pattern. You'll build a neural network from neurons and layers, and learn backpropagation, the algorithm that computes gradients across every modern network.
+    intro: A straight-line model can't capture every pattern. You'll build a neural network from neurons and layers, and learn backpropagation, which applies the chain rule to compute gradients through the network.
     project: nn-from-scratch
     papers:
       - baydin-autodiff-survey

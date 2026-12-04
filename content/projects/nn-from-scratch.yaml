@@ -34,11 +34,11 @@ tasks:
   - id: t-backward
     title: Derive the backward pass
     md: |
-      With `m` examples, start with `dZ2 = (y_hat - y) / m`. Then calculate `dW2 = dZ2.T @ H`, `db2 = sum(dZ2, axis=0)`, `dH = dZ2 @ W2`, `dZ1 = dH * (Z1 > 0)`, `dW1 = dZ1.T @ X`, and `db1 = sum(dZ1, axis=0)`. Return gradients with the same keys and shapes as the parameters.
+      For the underlying sigmoid cross-entropy with one output and `m` examples, start with `dZ2 = (y_hat - y) / m`. Then calculate `dW2 = dZ2.T @ H`, `db2 = sum(dZ2, axis=0)`, `dH = dZ2 @ W2`, `dZ1 = dH * (Z1 > 0)`, `dW1 = dZ1.T @ X`, and `db1 = sum(dZ1, axis=0)`. Return gradients with the same keys and shapes as the parameters.
   - id: t-gradient-check
     title: Check the gradients numerically
     md: |
-      Implement `numerical_grad(f, params, eps)` with central differences, changing one parameter at a time: `(f(params + eps) - f(params - eps)) / (2 * eps)`. Compare every analytic parameter gradient with its numerical estimate.
+      Implement `numerical_grad(f, params, eps)` with central differences, changing one parameter at a time: `(f(params + eps) - f(params - eps)) / (2 * eps)`. Compare every analytic parameter gradient with its numerical estimate. Choose a check point where the probabilities stay inside the clipping interval and no hidden activation crosses the ReLU kink during the perturbation.
   - id: t-train
     title: Train and evaluate
     md: |

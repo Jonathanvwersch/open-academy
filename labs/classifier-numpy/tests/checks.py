@@ -29,11 +29,15 @@ def run_checks(model):
             shifted = model.softmax(z + 9000)
             X = np.eye(2)
             loss, _, _ = model.multiclass_loss_grad(X, np.array([0, 2]), z, np.zeros(3))
+            # Both correct classes have tiny probabilities that round to zero.
+            wide_logits = np.array([[1000., -1000.], [-1000., 1000.]])
+            wide_loss, _, _ = model.multiclass_loss_grad(X, np.array([1, 0]), wide_logits, np.zeros(2))
         expected = np.array([[0.09003057317, 0.24472847105, 0.66524095577], [1/3, 1/3, 1/3]])
         np.testing.assert_allclose(p, expected)
         np.testing.assert_allclose(p, shifted)
         np.testing.assert_allclose(p.sum(axis=1), 1)
         np.testing.assert_allclose(loss, (2.40760596444 + np.log(3)) / 2)
+        np.testing.assert_allclose(wide_loss, 2000.)
 
     check("test_stable_softmax_logsumexp",
           "Subtract each row maximum before exponentiation; loss must use stable log-sum-exp.", softmax)

@@ -25,3 +25,5 @@
 | README task 4, composing scalar additions and multiplications; project `tasks.fuse.md` | For an accumulated affine map ax+b, adding c replaces b with b+c and multiplying by c replaces both coefficients with ca and cb. Initial coefficients (1,0) give the identity. A fixed two-operation chain matched 1.5−x/8 at 33 inputs. |
 
 These rows verify only the named occurrences. Lab timing thresholds, other labs, the remainder of the lesson and assessment banks, and all other unlisted claims still require reconciliation.
+
+[Simulation report](simulation.md) records the five-course run started at the inventory checkpoint, with the diligent, average and placement profiles. All three finished all five courses without reported invariant violations. The simulator loaded the course pack at run start. Subsequent content and verifier corrections are covered separately. [Question coverage](question-coverage.py) counts stable assessment IDs appearing in the saved blind-answer and revealed-review records. Run it with `--missing` to list pending IDs; a row establishes review activity and may still document unresolved findings.

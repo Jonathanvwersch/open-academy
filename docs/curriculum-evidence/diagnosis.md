@@ -12,3 +12,7 @@ The evidence identifies defects in the content and limits of specific checks. It
 | cm-mask-scores.worked | The displayed targets and adjacent prose each described a possible training sequence, but they used different sequence lengths. | Derive input/target pairs from the exact displayed text and compare with every row and the prose. In the four-token example sat predicts on. |
 
 A green progression simulation tests learner delivery and scheduling. It cannot decide whether a prose claim is supported. Historical evidence for which of these steps an earlier reviewer actually performed is incomplete.
+
+## What the repository history establishes
+
+Searching the pinned main ancestry and reading the corresponding added lines identifies when several exact passages entered the tracked files. Commit f306fc99 added both the uniqueness claim in derp-exp-log-mix feedback and a project reflection asking the learner to use personal loss/parameter plots. The latter stem changed by c447170d. Commit 3e28dd21 introduced “the simplest model that learns” into the ML Foundations course file when the curriculum was split into courses. Commit afeb3ff9 added “computes gradients across every modern network” to the Deep Learning unit introduction. Commit a1fac803 added the tiny-model description “The next token always depends on the earlier tokens” to its project instructions. These commits establish wording and file history; they do not establish which checks a writer attempted.
