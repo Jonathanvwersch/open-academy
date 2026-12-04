@@ -185,25 +185,3 @@ test('an empty review queue explains when it will contain work', async ({ page }
   await expect(page.getByText('Nothing due right now.')).toBeVisible();
   await expect(page.getByText('No reviews yet. Topics you finish come back here.')).toBeVisible();
 });
-
-test('at the smallest mobile width, sign-in exposes a full-width labelled form', async ({
-  browser,
-  baseURL,
-}) => {
-  const page = await browser.newPage({ baseURL, viewport: { width: 320, height: 800 } });
-  try {
-    await page.goto('/login');
-    const password = page.getByLabel('Password');
-    const login = page.getByRole('button', { name: 'Log in' });
-    await expect(password).toBeVisible();
-    await expect(login).toBeVisible();
-    const field = await password.boundingBox();
-    const button = await login.boundingBox();
-    expect(field?.x).toBe(button?.x);
-    expect(field?.width).toBe(button?.width);
-    expect(field?.height).toBeGreaterThanOrEqual(40);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-  } finally {
-    await page.close();
-  }
-});

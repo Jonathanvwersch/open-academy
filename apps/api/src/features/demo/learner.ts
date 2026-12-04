@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { localDateKey } from '@open-academy/engine';
-import { and, eq, lt, sql } from 'drizzle-orm';
+import { and, eq, isNull, lt, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { users } from '../../db/schema.js';
@@ -16,7 +16,13 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
       const [user] = await db
         .select()
         .from(users)
-        .where(and(eq(users.id, parsedCookie.data), sql`${users.prefs}->>'demo' = 'true'`));
+        .where(
+          and(
+            isNull(users.googleSubject),
+            eq(users.id, parsedCookie.data),
+            sql`${users.prefs}->>'demo' = 'true'`,
+          ),
+        );
       if (user && user.createdAt >= cutoff) return { user, created: false };
     }
     for (const [ip, attempts] of creations) {
@@ -32,7 +38,13 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
       lastCleanup = timestamp;
       await db
         .delete(users)
-        .where(and(lt(users.createdAt, cutoff), sql`${users.prefs}->>'demo' = 'true'`));
+        .where(
+          and(
+            isNull(users.googleSubject),
+            lt(users.createdAt, cutoff),
+            sql`${users.prefs}->>'demo' = 'true'`,
+          ),
+        );
     }
     const [user] = await db
       .insert(users)

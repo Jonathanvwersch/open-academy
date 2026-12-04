@@ -73,7 +73,7 @@ export const simulatorBuiltins = new Set(['node:fs/promises', 'node:path', 'node
 
 export const sourceLineAllowlist = {
   'apps/api/src/db/schema.ts': {
-    max: 718,
+    max: 700,
     reason: 'Drizzle schemas and relations stay together for migration tooling.',
   },
   'apps/api/tests/content/content.test.ts': {

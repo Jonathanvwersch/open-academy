@@ -14,7 +14,12 @@ import type { users } from '../db/schema.js';
 import type { TutorProvider } from '../features/tutor/provider.js';
 import type { TutorService } from '../features/tutor/service.js';
 export type ApiEnv = {
-  Variables: { userId: string; timeZone: string; user: typeof users.$inferSelect };
+  Variables: {
+    signedIn?: boolean;
+    userId: string;
+    timeZone: string;
+    user: typeof users.$inferSelect;
+  };
 };
 export type LearnerOptions = {
   grade?: EngineGrade;

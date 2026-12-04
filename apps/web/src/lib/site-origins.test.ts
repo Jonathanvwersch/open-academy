@@ -31,6 +31,9 @@ describe('createSiteOrigins', () => {
       'https://open-academy-demo.vercel.app/',
     );
     expect(origins.demoUrl('https://academy.example.org')).toBeUndefined();
+    expect(origins.signInUrl('/login', 'https://openacademy.dev')).toBe(
+      'https://open-academy-demo.vercel.app/login',
+    );
   });
 
   it('uses a configured demo and avoids linking to the current origin', () => {
@@ -42,6 +45,10 @@ describe('createSiteOrigins', () => {
 
     expect(origins.demoUrl('https://learn.example.org')).toBe('https://try.example.org/');
     expect(origins.demoUrl('https://try.example.org')).toBeUndefined();
+    expect(origins.signInUrl('/login?redirect=%2Fprogress', 'https://learn.example.org')).toBe(
+      'https://try.example.org/login?redirect=%2Fprogress',
+    );
+    expect(origins.signInUrl('/login', 'https://try.example.org')).toBe('/login');
   });
 
   it('ignores a demo URL that cannot serve a web app', () => {

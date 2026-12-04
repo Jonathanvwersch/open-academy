@@ -1,7 +1,4 @@
-import { mkdir } from 'node:fs/promises';
-import { dirname } from 'node:path';
 import { request } from '@playwright/test';
-import { e2ePassword, storageStatePath } from './auth-config.js';
 
 export default async function globalSetup() {
   const webPort = process.env.PLAYWRIGHT_WEB_PORT ?? '5174';
@@ -34,14 +31,5 @@ export default async function globalSetup() {
       }`,
     );
   }
-  const response = await context.post('/api/auth/login', {
-    data: { password: e2ePassword },
-  });
-  if (!response.ok()) {
-    await context.dispose();
-    throw new Error(`E2E login failed with status ${response.status()}.`);
-  }
-  await mkdir(dirname(storageStatePath), { recursive: true });
-  await context.storageState({ path: storageStatePath });
   await context.dispose();
 }

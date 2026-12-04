@@ -1,6 +1,6 @@
 import { mkdirSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
-import { e2ePassword } from './auth-config.js';
+import { expect } from '@playwright/test';
+import { test } from './auth-config.js';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
@@ -51,8 +51,8 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
   ).toHaveAttribute('href', '/how-it-works');
 
   const signInLinks = page.getByRole('link', { name: 'Sign in', exact: true });
-  await expect(signInLinks).toHaveCount(2);
-  for (let index = 0; index < 2; index += 1) {
+  await expect(signInLinks).toHaveCount(3);
+  for (let index = 0; index < 3; index += 1) {
     await expect(signInLinks.nth(index)).toHaveAttribute('href', '/login');
   }
   await page.screenshot({
@@ -149,31 +149,29 @@ test('passwordless visitors can start learning from AI Academy', async ({ page }
   }
 });
 
-test('the public demo link opens Learn without starting a session', async ({ page }) => {
-  const login = await page.request.post('/api/auth/login', { data: { password: e2ePassword } });
-  expect(login.ok()).toBe(true);
-  await page.route('**/api/auth/me', (route) =>
-    route.fulfill({ json: { authenticated: false, authRequired: false, demo: { ttlHours: 24 } } }),
-  );
-  let sessionsCreated = 0;
-  page.on('request', (request) => {
-    if (new URL(request.url()).pathname === '/api/sessions' && request.method() === 'POST')
-      sessionsCreated++;
+test.describe('guest demo', () => {
+  test.use({ demoAccounts: true });
+  test('the public demo link opens Learn without starting a session', async ({ page }) => {
+    let sessionsCreated = 0;
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === '/api/sessions' && request.method() === 'POST')
+        sessionsCreated++;
+    });
+    await page.goto('/ai');
+    const hero = page.getByRole('region', { name: aiHeading });
+    const start = hero.getByRole('link', { name: 'Open demo' });
+    await expect(start).toHaveAttribute('href', '/ai/demo');
+    await expect(hero.getByText('No account needed.')).toHaveCount(0);
+    await expect(hero.getByRole('link', { name: 'Sign in' })).toHaveCount(0);
+    await start.click();
+    await expect(page).toHaveURL('/');
+    await expect(page.getByRole('heading', { name: 'Learn', level: 1 })).toBeVisible();
+    const sidebar = page.getByRole('navigation', { name: 'Main navigation' });
+    await expect(sidebar.getByRole('link', { name: 'Learn', exact: true })).toBeVisible();
+    await expect(sidebar.getByText('My courses', { exact: true })).toHaveCount(0);
+    await expect(sidebar.getByText('How it works', { exact: true })).toHaveCount(0);
+    expect(sessionsCreated).toBe(0);
   });
-  await page.goto('/ai');
-  const hero = page.getByRole('region', { name: aiHeading });
-  const start = hero.getByRole('link', { name: 'Open demo' });
-  await expect(start).toHaveAttribute('href', '/ai/demo');
-  await expect(hero.getByText('No account needed.')).toHaveCount(0);
-  await expect(hero.getByRole('link', { name: 'Sign in' })).toHaveCount(0);
-  await start.click();
-  await expect(page).toHaveURL('/');
-  await expect(page.getByRole('heading', { name: 'Learn', level: 1 })).toBeVisible();
-  const sidebar = page.getByRole('navigation', { name: 'Main navigation' });
-  await expect(sidebar.getByRole('link', { name: 'Learn', exact: true })).toBeVisible();
-  await expect(sidebar.getByText('My courses', { exact: true })).toHaveCount(0);
-  await expect(sidebar.getByText('How it works', { exact: true })).toHaveCount(0);
-  expect(sessionsCreated).toBe(0);
 });
 
 test('a direct demo link on a private install returns to the course overview', async ({ page }) => {
@@ -184,8 +182,7 @@ test('a direct demo link on a private install returns to the course overview', a
 
 test('signed-in visitors can open AI Academy and keep the app catalogue', async ({ page }) => {
   await page.goto('/login');
-  await page.getByLabel('Password').fill(e2ePassword);
-  await page.getByRole('button', { name: 'Log in' }).click();
+  await page.getByRole('button', { name: 'Continue with Google' }).click();
   await expect(page).toHaveURL('/');
 
   await page.goto('/courses');
@@ -282,7 +279,10 @@ test('public pages fit mobile viewports and expose their links through the menu'
       await expect(
         mainNav.getByRole('link', { name: 'Star on GitHub, 1,234 stars' }),
       ).toBeVisible();
-      await expect(mainNav.getByRole('link', { name: 'Sign in' })).toHaveCount(0);
+      await expect(mainNav.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
+        'href',
+        '/login',
+      );
       if (path === '/ai' && width === 390) {
         await page.screenshot({ path: `${screenshotDir}/full-screen-menu.png` });
         await closeButton.click();
@@ -320,8 +320,7 @@ test('signing in from the landing page opens Learn', async ({ page }) => {
   await page.getByRole('main').getByRole('link', { name: 'Sign in', exact: true }).first().click();
 
   await expect(page).toHaveURL(/\/login$/);
-  await page.getByLabel('Password').fill(e2ePassword);
-  await page.getByRole('button', { name: 'Log in' }).click();
+  await page.getByRole('button', { name: 'Continue with Google' }).click();
 
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();

@@ -3,11 +3,14 @@ const channel =
     ? null
     : new BroadcastChannel('open-academy-learner-changes');
 
-export function notifyLearnerChanged() {
-  channel?.postMessage('changed');
+export type LearnerChange = 'changed' | 'account';
+
+export function notifyLearnerChanged(change: LearnerChange) {
+  channel?.postMessage(change);
 }
 
-export function onLearnerChanged(listener: () => void) {
-  channel?.addEventListener('message', listener);
-  return () => channel?.removeEventListener('message', listener);
+export function onLearnerChanged(listener: (change: LearnerChange) => void) {
+  const receive = (event: MessageEvent<LearnerChange>) => listener(event.data);
+  channel?.addEventListener('message', receive);
+  return () => channel?.removeEventListener('message', receive);
 }

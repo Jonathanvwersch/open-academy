@@ -1,6 +1,6 @@
 import type { ContentIndex } from '@open-academy/engine';
 import { EngineLearnerRepository, type EngineUser } from '@open-academy/engine/store';
-import { and, asc, eq, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, isNull, ne, sql } from 'drizzle-orm';
 import type { Context } from 'hono';
 import { Hono } from 'hono';
 import { env } from '../config.js';
@@ -59,9 +59,20 @@ export function createApiRoutes(deps: {
         : createTutorProvider({ apiKey: env.OPENAI_API_KEY, model: env.OPENAI_MODEL })
       : deps.tutorProvider;
   api.use('*', async (context, next) => {
-    const [user] = deps.demo
-      ? [context.get('user')]
-      : await db.select().from(users).orderBy(asc(users.createdAt), asc(users.id)).limit(1);
+    const [user] =
+      context.get('user') || deps.demo
+        ? [context.get('user')]
+        : await db
+            .select()
+            .from(users)
+            .where(
+              and(
+                isNull(users.googleSubject),
+                sql`coalesce(${users.prefs}->>'demo', 'false') <> 'true'`,
+              ),
+            )
+            .orderBy(asc(users.createdAt), asc(users.id))
+            .limit(1);
     if (!user) {
       return context.json({ error: 'Seed the default learner before using the API.' }, 503);
     }

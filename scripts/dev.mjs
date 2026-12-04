@@ -2,8 +2,8 @@ import { spawn, spawnSync } from 'node:child_process';
 import 'dotenv/config';
 import { waitForDatabase } from './wait-for-db.mjs';
 
-if (!process.env.ACADEMY_PASSWORD) {
-  console.warn('Warning: ACADEMY_PASSWORD is unset; authentication is off.');
+if (!process.env.GOOGLE_CLIENT_ID && !process.env.ACADEMY_DEMO) {
+  console.warn('Warning: Google sign-in is unconfigured. Using the local development learner.');
 }
 
 function run(command, args) {

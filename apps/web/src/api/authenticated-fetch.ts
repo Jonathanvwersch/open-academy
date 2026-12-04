@@ -1,8 +1,12 @@
-import { notifyLearnerChanged } from './learner-changes.js';
+import { type LearnerChange, notifyLearnerChanged } from './learner-changes.js';
 
 let redirectingToLogin = false;
 
-export async function apiFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+export async function apiFetch(
+  input: RequestInfo | URL,
+  init?: RequestInit,
+  change: LearnerChange = 'changed',
+): Promise<Response> {
   const headers = new Headers(input instanceof Request ? input.headers : undefined);
   new Headers(init?.headers).forEach((value, name) => {
     headers.set(name, value);
@@ -15,7 +19,7 @@ export async function apiFetch(input: RequestInfo | URL, init?: RequestInit): Pr
     !['GET', 'HEAD', 'OPTIONS'].includes(method.toUpperCase()) &&
     !response.headers.get('Content-Type')?.includes('text/event-stream')
   ) {
-    notifyLearnerChanged();
+    notifyLearnerChanged(change);
   }
   if (
     !init?.signal?.aborted &&

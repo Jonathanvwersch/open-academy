@@ -5,12 +5,8 @@ import { bodyLimit } from 'hono/body-limit';
 import { getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
 import type { Database } from './db/client.js';
-import {
-  type AuthOptions,
-  createAuth,
-  isSecureRequest,
-  requestIp,
-} from './features/auth/routes.js';
+import type { GoogleSignIn } from './features/auth/google.js';
+import { createAuth, isSecureRequest, requestIp } from './features/auth/routes.js';
 import { createDemoLearnerResolver } from './features/demo/learner.js';
 import type { PaperFetcher } from './features/papers/fetcher.js';
 import type { TutorProvider } from './features/tutor/provider.js';
@@ -28,7 +24,7 @@ export function createApp(deps: {
   content?: ContentIndex;
   tutorProvider?: TutorProvider | null;
   paperFetcher?: PaperFetcher;
-  auth?: AuthOptions | null;
+  auth?: GoogleSignIn | null;
   authClock?: () => Date;
   demo?: { ttlHours: number } | null;
 }) {
@@ -73,11 +69,16 @@ export function createApp(deps: {
   });
   const demo = deps.demo ?? null;
   const auth = createAuth({ db: deps.db, auth: deps.auth, now: deps.authClock, demo });
+  app.use('/api/*', auth.middleware);
   if (demo) {
     const resolve = createDemoLearnerResolver(deps.db, demo.ttlHours);
     app.use('/api/*', async (context, next) => {
       const path = context.req.path;
-      if (path === '/api/health' || (path.startsWith('/api/auth/') && path !== '/api/auth/me'))
+      if (
+        context.get('signedIn') ||
+        path === '/api/health' ||
+        (path.startsWith('/api/auth/') && path !== '/api/auth/me')
+      )
         return next();
       const requestedTimeZone = context.req.header('X-Time-Zone');
       const result = await resolve({
@@ -107,7 +108,6 @@ export function createApp(deps: {
     await next();
     context.header('Server-Timing', `api;dur=${(performance.now() - started).toFixed(1)}`);
   });
-  app.use('/api/*', auth.middleware);
 
   app.get('/api/health', async (context) => {
     await deps.db.execute(sql`select 1`);

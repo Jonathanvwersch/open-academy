@@ -9,6 +9,7 @@ import { PageSkeleton } from '../components/skeletons.js';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '../components/ui/sidebar.js';
 import { TooltipProvider } from '../components/ui/tooltip.js';
 import { authQueryOptions } from '../features/auth/queries.js';
+import { SaveProgressPrompt } from '../features/auth/save-progress-prompt.js';
 import { isPublicOnlyPath, isPublicPath, normalizePath } from '../features/landing/public-paths.js';
 import { TutorContextProvider } from '../features/tutor/tutor-sidebar.js';
 import { hasAppShellHint } from '../lib/app-shell-hint.js';
@@ -173,14 +174,18 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
           >
             {!isQuiz && me?.demo ? (
               <div className="border-b border-border px-4 py-2 text-xs text-muted-foreground sm:px-6">
-                Demo: your progress stays in this browser for {me.demo.ttlHours} hours, then it's
-                deleted.{' '}
+                Guest progress is available in this browser for {me.demo.ttlHours} hours.{' '}
                 <a
                   className="underline underline-offset-2"
                   href="https://github.com/Jonathanvwersch/open-academy/blob/main/docs/self-hosting.md"
                 >
                   Run your own
                 </a>
+                {me.googleSignIn ? (
+                  <Link className="ml-3 underline underline-offset-2" to="/login">
+                    Sign in
+                  </Link>
+                ) : null}
               </div>
             ) : null}
             <div
@@ -191,6 +196,12 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
               className={pageFrameClassName(pathname)}
             >
               <LearningActivityContext.Provider value={setLearningActivity}>
+                {me?.demo && me.firstCompletedLessonId ? (
+                  <SaveProgressPrompt
+                    key={me.firstCompletedLessonId}
+                    lessonId={me.firstCompletedLessonId}
+                  />
+                ) : null}
                 <Outlet />
               </LearningActivityContext.Provider>
             </div>

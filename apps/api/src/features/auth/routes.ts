@@ -1,197 +1,181 @@
-import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { eq } from 'drizzle-orm';
 import { type Context, Hono, type MiddlewareHandler } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { authSessions } from '../../db/schema.js';
+import type { ApiEnv } from '../../http/context.js';
+import { isValidTimeZone } from '../../http/request-context.js';
+import {
+  challengeSeconds,
+  digest,
+  firstCompletedLesson,
+  issueChallenge,
+  sessionAccount,
+  sessionSeconds,
+  signInAccount,
+} from './accounts.js';
+import type { GoogleSignIn } from './google.js';
 
-const COOKIE_NAME = 'academy_session';
-const COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
-const YEAR_MS = COOKIE_MAX_AGE * 1000;
-const DAY_MS = 24 * 60 * 60 * 1000;
-const WINDOW_MS = 15 * 60 * 1000;
-const MAX_IP_FAILURES = 5;
-const MAX_GLOBAL_FAILURES = 30;
-
-export interface AuthOptions {
-  password: string;
-}
-
-interface AuthDependencies {
-  db: Database;
-  auth?: AuthOptions | null;
-  now?: () => Date;
-  demo?: { ttlHours: number } | null;
-}
-
-const loginBodySchema = z.object({ password: z.string().max(200) });
-
-function tokenHash(token: string): string {
-  return createHash('sha256').update(token).digest('hex');
-}
-
-function passwordMatches(candidate: string, configured: string): boolean {
-  const candidateDigest = createHash('sha256').update(candidate).digest();
-  const configuredDigest = createHash('sha256').update(configured).digest();
-  return timingSafeEqual(candidateDigest, configuredDigest);
-}
+const sessionCookie = 'academy_session';
+const challengeCookie = (nonce: string) => `academy_google_${nonce}`;
+const loginBody = z.object({
+  credential: z.string().min(1).max(16_384),
+  nonce: z.string().regex(/^[a-f0-9]{64}$/),
+  intent: z.enum(['signin', 'save']).default('signin'),
+  lessonId: z.uuid().optional(),
+});
 
 export function isSecureRequest(context: Context): boolean {
-  const forwardedProto = context.req
-    .header('x-forwarded-proto')
-    ?.split(',')[0]
-    ?.trim()
-    .toLowerCase();
-  return forwardedProto === 'https' || new URL(context.req.url).protocol === 'https:';
-}
-
-function setSessionCookie(context: Context, token: string): void {
-  setCookie(context, COOKIE_NAME, token, {
-    httpOnly: true,
-    sameSite: 'Lax',
-    path: '/',
-    maxAge: COOKIE_MAX_AGE,
-    secure: isSecureRequest(context),
-  });
-}
-
-function clearSessionCookie(context: Context): void {
-  deleteCookie(context, COOKIE_NAME, {
-    httpOnly: true,
-    sameSite: 'Lax',
-    path: '/',
-    secure: isSecureRequest(context),
-  });
+  const forwarded = context.req.header('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase();
+  return forwarded === 'https' || new URL(context.req.url).protocol === 'https:';
 }
 
 export function requestIp(context: Context): string {
-  const forwardedFor = context.req.header('x-forwarded-for');
-  const forwardedIp = forwardedFor?.split(',')[0]?.trim();
-  if (forwardedIp) return forwardedIp;
-  return context.env?.incoming?.socket?.remoteAddress ?? 'unknown';
+  return (
+    context.req.header('x-forwarded-for')?.split(',')[0]?.trim() ||
+    context.env?.incoming?.socket?.remoteAddress ||
+    'unknown'
+  );
+}
+
+function cookieOptions(context: Context) {
+  return { httpOnly: true, sameSite: 'Lax' as const, path: '/', secure: isSecureRequest(context) };
 }
 
 export function createAuth({
   db,
-  auth = null,
+  auth,
   now = () => new Date(),
-  demo = null,
-}: AuthDependencies) {
-  const failuresByIp = new Map<string, number[]>();
-  const globalFailures: number[] = [];
-
-  function pruneAttempts(attempts: number[], cutoff: number): void {
-    while (attempts.length && attempts[0] <= cutoff) attempts.shift();
-  }
-
-  function isRateLimited(ip: string, currentTime: number): boolean {
-    const cutoff = currentTime - WINDOW_MS;
-    pruneAttempts(globalFailures, cutoff);
-    for (const [address, attempts] of failuresByIp) {
-      pruneAttempts(attempts, cutoff);
-      if (!attempts.length) failuresByIp.delete(address);
-    }
-    const attempts = failuresByIp.get(ip) ?? [];
-    return attempts.length >= MAX_IP_FAILURES || globalFailures.length >= MAX_GLOBAL_FAILURES;
-  }
-
-  function recordFailure(ip: string, currentTime: number): void {
-    const attempts = failuresByIp.get(ip) ?? [];
-    attempts.push(currentTime);
-    failuresByIp.set(ip, attempts);
-    globalFailures.push(currentTime);
-  }
-
-  async function authenticated(context: Context): Promise<boolean> {
-    if (!auth) return false;
-    const token = getCookie(context, COOKIE_NAME);
-    if (!token) return false;
-    const hash = tokenHash(token);
-    const [session] = await db
-      .select()
-      .from(authSessions)
-      .where(eq(authSessions.tokenHash, hash))
-      .limit(1);
-    const currentTime = now();
-    if (!session || session.expiresAt.getTime() <= currentTime.getTime()) return false;
-    if (!session.lastSeenAt || currentTime.getTime() - session.lastSeenAt.getTime() > DAY_MS) {
-      await db
-        .update(authSessions)
-        .set({
-          lastSeenAt: currentTime,
-          expiresAt: new Date(currentTime.getTime() + YEAR_MS),
-        })
-        .where(eq(authSessions.tokenHash, hash));
-      setSessionCookie(context, token);
-    }
-    return true;
-  }
-
-  const middleware: MiddlewareHandler = async (context, next) => {
+  demo,
+}: {
+  db: Database;
+  auth?: GoogleSignIn | null;
+  now?: () => Date;
+  demo?: { ttlHours: number } | null;
+}) {
+  const middleware: MiddlewareHandler<ApiEnv> = async (context, next) => {
     const path = context.req.path;
-    const method = context.req.method.toUpperCase();
-    if (
-      !auth ||
-      path === '/api/health' ||
-      (path === '/api/auth/login' && method === 'POST') ||
-      (path === '/api/auth/me' && method === 'GET')
-    ) {
-      await next();
-      return;
+    if (path === '/api/health') return next();
+    const token = getCookie(context, sessionCookie);
+    if (auth && token) {
+      const account = await sessionAccount(db, token, now());
+      if (account) {
+        context.set('signedIn', true);
+        context.set('user', account.user);
+        if (account.renew)
+          setCookie(context, sessionCookie, token, {
+            ...cookieOptions(context),
+            maxAge: sessionSeconds,
+          });
+      }
     }
-    if (!(await authenticated(context))) {
+    if (auth && !demo && !context.get('signedIn') && !path.startsWith('/api/auth/')) {
       return context.json({ error: 'unauthenticated' }, 401);
     }
-    await next();
+    return next();
   };
 
-  const routes = new Hono();
-
-  routes.post('/login', async (context) => {
-    if (!auth) return context.json({ ok: true });
-    const currentTime = now();
-    const ip = requestIp(context);
-    if (isRateLimited(ip, currentTime.getTime())) {
-      return context.json({ error: 'Too many attempts, try again later' }, 429);
-    }
-    const body = loginBodySchema.safeParse(await context.req.json().catch(() => null));
-    if (!body.success) return context.json({ error: 'Invalid request' }, 400);
-    if (!passwordMatches(body.data.password, auth.password)) {
-      recordFailure(ip, currentTime.getTime());
-      return context.json({ error: 'Wrong password' }, 401);
-    }
-
-    failuresByIp.delete(ip);
-    const token = randomBytes(32).toString('base64url');
-    await db.insert(authSessions).values({
-      tokenHash: tokenHash(token),
-      expiresAt: new Date(currentTime.getTime() + YEAR_MS),
-      lastSeenAt: currentTime,
+  const challengesByIp = new Map<string, { until: number; count: number }>();
+  const routes = new Hono<ApiEnv>();
+  routes.get('/me', async (context) => {
+    const authenticated = Boolean(context.get('signedIn'));
+    const guest = !authenticated && demo ? context.get('user') : undefined;
+    return context.json({
+      authenticated,
+      authRequired: Boolean(auth && !demo),
+      demo: authenticated ? null : (demo ?? null),
+      ...(auth ? { googleSignIn: true } : {}),
+      ...(auth && guest
+        ? { firstCompletedLessonId: await firstCompletedLesson(db, guest.id) }
+        : {}),
     });
-    setSessionCookie(context, token);
-    return context.json({ ok: true });
   });
 
-  routes.get('/me', async (context) => {
-    const isAuthenticated = auth ? await authenticated(context) : false;
-    return context.json({ authenticated: isAuthenticated, authRequired: Boolean(auth), demo });
+  routes.post('/google/challenge', async (context) => {
+    if (!auth) return context.json({ error: 'Google sign-in is not configured.' }, 503);
+    const time = now();
+    const ip = requestIp(context);
+    for (const [key, entry] of challengesByIp) if (entry.until <= +time) challengesByIp.delete(key);
+    const attempts = challengesByIp.get(ip) ?? { until: +time + challengeSeconds * 1000, count: 0 };
+    if (attempts.count >= 60)
+      return context.json({ error: 'Too many sign-in attempts. Please try again later.' }, 429);
+    attempts.count++;
+    challengesByIp.set(ip, attempts);
+    const { browserSecret, nonce } = await issueChallenge(db, time);
+    setCookie(context, challengeCookie(nonce), browserSecret, {
+      ...cookieOptions(context),
+      path: '/api/auth/google',
+      maxAge: challengeSeconds,
+    });
+    return context.json({ clientId: auth.clientId, nonce });
+  });
+
+  routes.post('/google', async (context) => {
+    if (!auth) return context.json({ error: 'Google sign-in is not configured.' }, 503);
+    const body = loginBody.safeParse(await context.req.json());
+    if (!body.success) return context.json({ error: 'Invalid sign-in request.' }, 400);
+    const { nonce } = body.data;
+    const browserSecret = getCookie(context, challengeCookie(nonce));
+    const expired = 'Your sign-in expired. Please try again.';
+    if (!browserSecret || digest(browserSecret) !== nonce)
+      return context.json({ error: expired }, 401);
+    let identity: Awaited<ReturnType<GoogleSignIn['verify']>>;
+    try {
+      identity = await auth.verify(body.data.credential, nonce);
+    } catch {
+      return context.json(
+        { error: 'Google sign-in could not be verified. Please try again.' },
+        401,
+      );
+    }
+    const zone = context.req.header('X-Time-Zone');
+    const result = await signInAccount(db, {
+      identity,
+      nonce,
+      intent: body.data.intent,
+      lessonId: body.data.lessonId,
+      now: now(),
+      timeZone: isValidTimeZone(zone) ? zone : 'UTC',
+      guestCookie: getCookie(context, 'academy_demo'),
+      guestTtlHours: demo?.ttlHours,
+    });
+    if (result.status === 'existing')
+      return context.json(
+        {
+          code: 'existing_account',
+          error:
+            'This Google account already has a learner profile. You can open that profile or keep this lesson in the guest demo.',
+        },
+        409,
+      );
+    if (result.status === 'guest_missing')
+      return context.json({ error: 'This guest lesson is no longer available to save.' }, 410);
+    if (result.status === 'expired') return context.json({ error: expired }, 401);
+    deleteCookie(context, challengeCookie(nonce), {
+      ...cookieOptions(context),
+      path: '/api/auth/google',
+    });
+    if (result.claimedGuest) deleteCookie(context, 'academy_demo', cookieOptions(context));
+    setCookie(context, sessionCookie, result.token, {
+      ...cookieOptions(context),
+      maxAge: sessionSeconds,
+    });
+    return context.json({ ok: true, switchedLearner: result.switched });
   });
 
   routes.post('/logout', async (context) => {
-    const token = getCookie(context, COOKIE_NAME);
-    if (token && auth) {
-      await db.delete(authSessions).where(eq(authSessions.tokenHash, tokenHash(token)));
-    }
-    clearSessionCookie(context);
+    const token = getCookie(context, sessionCookie);
+    if (token) await db.delete(authSessions).where(eq(authSessions.tokenHash, digest(token)));
+    deleteCookie(context, sessionCookie, cookieOptions(context));
     return context.json({ ok: true });
   });
-
   routes.post('/logout-all', async (context) => {
-    if (auth) await db.delete(authSessions);
-    clearSessionCookie(context);
+    if (!context.get('signedIn')) return context.json({ error: 'unauthenticated' }, 401);
+    await db.delete(authSessions).where(eq(authSessions.userId, context.get('user').id));
+    deleteCookie(context, sessionCookie, cookieOptions(context));
     return context.json({ ok: true });
   });
-
+  routes.all('*', (context) => context.notFound());
   return { middleware, routes };
 }

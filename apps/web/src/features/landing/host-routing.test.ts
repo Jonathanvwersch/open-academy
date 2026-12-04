@@ -44,6 +44,21 @@ describe('resolveHostRoute', () => {
     });
   });
 
+  it('opens a public sign-in link on the same host that saves the guest lesson', () => {
+    expect(
+      resolve({
+        role: 'combined',
+        pathname: '/login',
+        search: '?redirect=%2Fprogress',
+        signInUrl: (path) => `https://learn.example.org${path}`,
+      }),
+    ).toEqual({
+      type: 'redirect',
+      href: 'https://learn.example.org/login?redirect=%2Fprogress',
+      reloadDocument: true,
+    });
+  });
+
   it('sends signed-out app-home visitors to login without a redirect search parameter', () => {
     expect(
       resolve({

@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs';
 import { deserialize } from 'node:v8';
 import type { ContentIndex } from '@open-academy/engine';
 import { createApp } from './app.js';
-import { env, productionAuth } from './config.js';
+import { configuredAuth, env } from './config.js';
 import { createDb } from './db/client.js';
 
-const auth = productionAuth(env.ACADEMY_DEMO, env.ACADEMY_PASSWORD);
+const auth = configuredAuth(env.ACADEMY_DEMO, env.GOOGLE_CLIENT_ID);
 
 const db = createDb(env.DATABASE_URL);
 const content = deserialize(

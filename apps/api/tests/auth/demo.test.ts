@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
-import { env, productionAuth } from '../../src/config.js';
+import { configuredAuth, env } from '../../src/config.js';
 import { createDb } from '../../src/db/client.js';
 import { courseEnrollments, studySessions, users } from '../../src/db/schema.js';
 
@@ -166,10 +166,12 @@ test('non-demo uses the first learner and reports demo null', async () => {
   expect(await db.select().from(users)).toHaveLength(1);
 });
 
-test('startup rejects ambiguous demo and password configuration', () => {
-  expect(() => productionAuth(true, 'password-12345')).toThrow('cannot both be set');
-  expect(productionAuth(true)).toBeNull();
-  expect(() => productionAuth(false)).toThrow('at least 12 characters');
+test('production accepts guest-only mode and requires Google for accounts', () => {
+  expect(configuredAuth(true)).toBeNull();
+  expect(() => configuredAuth(false)).toThrow('GOOGLE_CLIENT_ID');
+  expect(configuredAuth(true, 'test.apps.googleusercontent.com')?.clientId).toBe(
+    'test.apps.googleusercontent.com',
+  );
 });
 
 test('demo cleanup and cookies cannot delete or adopt a permanent learner', async () => {

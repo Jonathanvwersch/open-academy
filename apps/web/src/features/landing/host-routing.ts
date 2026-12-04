@@ -3,6 +3,7 @@ import { isPublicOnlyPath, isPublicPath, normalizePath } from './public-paths.js
 type HostAuth = {
   authRequired: boolean;
   authenticated: boolean;
+  demo?: { ttlHours: number } | null;
 };
 
 type RouteRedirect =
@@ -24,6 +25,7 @@ export function resolveHostRoute({
   search,
   auth,
   appUrl,
+  signInUrl,
   siteUrl,
 }: {
   role: 'site' | 'app' | 'combined';
@@ -31,15 +33,22 @@ export function resolveHostRoute({
   search: string;
   auth?: HostAuth;
   appUrl: (pathAndSearch: string) => string;
+  signInUrl?: (pathAndSearch: string) => string;
   siteUrl: (path: string) => string;
 }): HostRouteDecision {
   const normalizedPath = normalizePath(pathname);
+
+  if (normalizedPath === '/login' && role !== 'app' && signInUrl) {
+    const path = pathname + search;
+    const href = signInUrl(path);
+    if (href !== path) return { type: 'redirect', href, reloadDocument: true };
+  }
 
   if (role === 'site') {
     if (isPublicPath(pathname)) return { type: 'render', auth: undefined };
     return {
       type: 'redirect',
-      href: appUrl(`${pathname}${search}`),
+      href: appUrl(pathname + search),
       reloadDocument: true,
     };
   }
@@ -59,7 +68,7 @@ export function resolveHostRoute({
   if (!auth) return { type: 'auth' };
 
   if (role === 'app' && normalizedPath === '/login') {
-    return auth.authenticated || !auth.authRequired
+    return auth.authenticated || (!auth.authRequired && !auth.demo)
       ? { type: 'redirect', to: '/' }
       : { type: 'render', auth };
   }

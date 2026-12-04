@@ -3,12 +3,12 @@ import { resolve } from 'node:path';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { createApp } from './app.js';
-import { env, productionAuth } from './config.js';
+import { configuredAuth, env } from './config.js';
 import { createDb } from './db/client.js';
 import { prepareDatabase } from './db/prepare.js';
 import { repositoryPath } from './paths.js';
 
-const auth = productionAuth(env.ACADEMY_DEMO, env.ACADEMY_PASSWORD);
+const auth = configuredAuth(env.ACADEMY_DEMO, env.GOOGLE_CLIENT_ID);
 
 const webRoot = repositoryPath('apps/web/dist');
 const db = createDb(env.DATABASE_URL);

@@ -1,13 +1,13 @@
 # Self-hosting
 
-Open Academy runs as one Node server with a Postgres database. Each instance is for one learner and is protected by a single password.
+Open Academy runs as one Node server with a Postgres database. Google identifies each learner. Open Academy stores their lessons, review schedule and settings in Postgres.
 
 Settings for both options:
 
 | Variable | Required | What it does |
 | --- | --- | --- |
 | `DATABASE_URL` | yes | Postgres connection string. |
-| `ACADEMY_PASSWORD` | personal mode | The sign-in password, at least 12 characters. Leave unset in demo mode. |
+| `GOOGLE_CLIENT_ID` | learner accounts | The public OAuth Web client ID registered for this site. |
 | `ACADEMY_DEMO` | no | Set to `1` to enable public demo mode. |
 | `ACADEMY_DEMO_TTL_HOURS` | no | Demo learner lifetime in hours (positive integer, default 24). |
 | `OPENAI_API_KEY` | no | Turns on the tutor. Without it, everything else works. |
@@ -21,7 +21,7 @@ Migrations run automatically, so there's no separate database step.
 
 1. Click **Deploy with Vercel** in the README. Vercel copies the repository to your GitHub account and creates a project.
 2. When it asks for `DATABASE_URL`, create a database at [neon.tech](https://neon.tech) and paste its connection string. Alternatively, add Neon from the project's **Storage** tab, which sets `DATABASE_URL` for you.
-3. Set `ACADEMY_PASSWORD`, and `OPENAI_API_KEY` if you want the tutor.
+3. Set `GOOGLE_CLIENT_ID`. Set `OPENAI_API_KEY` if you want the tutor.
 4. Deploy. The build runs the migrations, so the database has to be reachable at build time. If Neon gives you a direct (unpooled) connection string as well, set it as `DATABASE_URL_UNPOOLED`, and migrations will use it.
 
 For a split-domain build, set `VITE_SITE_ORIGIN=https://openacademy.dev` and `VITE_APP_ORIGIN=https://app.openacademy.dev`.
@@ -30,17 +30,22 @@ Set `VITE_DEMO_ORIGIN` on the public site's build to point `/ai/demo` at a separ
 
 To use your own course pack, commit the pack folder to your copy of the repository and set `CONTENT_DIR` to its path, for example `packs/organic-chemistry`. The pack is bundled at build time, so push to redeploy after editing it.
 
+## Google sign-in
+
+1. Choose the Open Academy project in Google Cloud and enter the app name and support email. Choose **External** for a public course. [Google Auth Platform](https://console.cloud.google.com/auth/overview)
+2. Open [Clients](https://console.cloud.google.com/auth/clients), create an OAuth client, and choose **Web application**.
+3. Under **Authorized JavaScript origins**, add the exact origin that serves the learner’s sign-in screen. For local development, register `http://localhost` and the origin including its port, typically `http://localhost:5173`. The local course preview uses `http://localhost:5189` and `http://127.0.0.1:5189`. Add the HTTPS learner origin before launch. [Google’s setup guide](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid)
+4. Set the API’s `GOOGLE_CLIENT_ID` to that client’s public ID and restart the API. The Google button uses a popup. It only needs the Web client ID.
+
+Use the same learner host and database for guest study and returning accounts. Point `VITE_DEMO_ORIGIN` at that host on the public site. Signing in for the first time upgrades the guest profile in place, so lessons, XP and review dates survive the guest expiry. If a guest tries to save into a Google account that already has a profile, Open Academy asks which profile to continue using.
+
+Previous single-password installs keep their learner data in the database. Old password sessions cannot open a Google learner account. The app creates separate profiles for Google users and never hands an existing personal profile to the first visitor. A localhost development server without a Google client can still use its local development learner.
+
 ## Public demo
 
-Set `ACADEMY_DEMO=1` to allow visitors in without a password. Each browser gets its own throwaway learner through an HTTP-only cookie. Progress expires after `ACADEMY_DEMO_TTL_HOURS` (default 24). Expired learners are removed when new learners arrive, with cleanup running at most once every ten minutes per process. New learner creation is limited to 30 per IP per hour per process.
+Set `ACADEMY_DEMO=1` for guest access. Each browser gets its own learner through an HTTP-only cookie. Guests can study without signing in. With `GOOGLE_CLIENT_ID` configured, guests see **Save my progress** after completing their first lesson. The default guest lifetime is 24 hours. The API removes expired guest records when new learners arrive. Saved accounts keep their progress across devices.
 
-Use a separate database for the demo. Leave `ACADEMY_PASSWORD` and `OPENAI_API_KEY` unset; the tutor is disabled in demo mode. Deploy a second Vercel project from the same repository so both projects update on every merge.
-
-The app's login and demo-creation rate limits are held in each server process. For a public
-deployment, configure rate limiting at your hosting provider or reverse proxy as well, and
-have the proxy replace untrusted `X-Forwarded-For` headers. App limits are not shared across
-replicas or serverless instances. Demo progress is stored in Postgres; the browser holds only
-the learner cookie. Expired records are deleted during cleanup rather than exactly at expiry.
+The tutor is disabled in demo mode. Set rate limits at the hosting proxy for public deployments and configure it to replace untrusted forwarded IP headers.
 
 ## Docker Compose
 
@@ -52,12 +57,9 @@ cd open-academy
 docker compose -f deploy/docker-compose.yml up -d --build
 ```
 
-Inject `ACADEMY_PASSWORD` into your shell or deployment environment through your secret
-manager before running Compose. It must have at least 12 characters. Inject `OPENAI_API_KEY`
-the same way if you want the tutor. `deploy/.env.example` documents the variable names;
-do not put real credentials in tracked files or plaintext `.env` files.
+Set `GOOGLE_CLIENT_ID` in the environment that starts Compose. Inject `OPENAI_API_KEY` through your secret manager if you want the tutor.
 
-Open http://localhost:3000 and sign in with your password. The database is kept in the `academy-postgres-data` volume, so it survives restarts and rebuilds.
+Open http://localhost:3000 and choose **Continue with Google**. The database is kept in the `academy-postgres-data` volume, so it survives restarts and rebuilds.
 
 To use your own course pack, uncomment the `volumes` and `CONTENT_DIR` lines in `deploy/docker-compose.yml` and point the volume at your pack folder:
 
@@ -70,7 +72,7 @@ To use your own course pack, uncomment the `volumes` and `CONTENT_DIR` lines in 
 
 The pack is read when the server starts, so restart the app after editing it: `docker compose -f deploy/docker-compose.yml restart app`.
 
-Put the app behind a reverse proxy with HTTPS (Caddy, nginx, or a Cloudflare tunnel) before you expose it to the internet. Without HTTPS, your password and sign-in cookie travel unencrypted.
+Put the app behind a reverse proxy with HTTPS (Caddy, nginx, or a Cloudflare tunnel) before you expose it to the internet. Without HTTPS, your sign-in requests and session cookie travel unencrypted.
 
 ## Switching packs
 

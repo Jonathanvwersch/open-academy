@@ -23,8 +23,7 @@ services:
     environment:
       DATABASE_URL: postgres://academy:academy@db:5432/academy
       PORT: "3001"
-      # Pass secrets from the invoking environment; production validates the password.
-      ACADEMY_PASSWORD:
+      GOOGLE_CLIENT_ID:
       OPENAI_API_KEY:
       OPENAI_MODEL: "${OPENAI_MODEL:-gpt-6.1-sol}"
       TUTOR_DAILY_CALL_CAP: "${TUTOR_DAILY_CALL_CAP:-200}"

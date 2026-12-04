@@ -5,7 +5,7 @@ import { Dialog } from 'radix-ui';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button.js';
 import { Logo } from '@/components/ui/logo.js';
-import { appUrl, demoUrl, hostRole } from '@/lib/site-origins.js';
+import { demoUrl, hostRole, signInUrl } from '@/lib/site-origins.js';
 import { authQueryOptions } from '../auth/queries.js';
 import { normalizePath, PUBLIC_PATHS } from './public-paths.js';
 
@@ -51,7 +51,7 @@ export function LearningEntryLink({ tone }: { tone: 'light' | 'dark' }) {
       ) : canStudyHere ? (
         <Link to="/">Start learning</Link>
       ) : role === 'site' ? (
-        <a href={appUrl('/login')}>Sign in</a>
+        <a href={signInUrl()}>Sign in</a>
       ) : (
         <Link to="/login">Sign in</Link>
       )}
@@ -135,6 +135,7 @@ function LandingPageLinks({ onSelect }: { onSelect?: () => void }) {
 
 export function LandingHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const signInHref = signInUrl();
   const closeMenu = () => setMenuOpen(false);
 
   return (
@@ -151,7 +152,10 @@ export function LandingHeader() {
         <nav aria-label="Main" className="hidden items-center gap-6 md:flex lg:gap-9">
           <LandingPageLinks />
         </nav>
-        <div className="hidden justify-self-end md:block">
+        <div className="hidden items-center gap-4 justify-self-end md:flex">
+          <a className={headerFocusClasses} href={signInHref}>
+            Sign in
+          </a>
           <GitHubStarLink />
         </div>
         <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
@@ -191,6 +195,13 @@ export function LandingHeader() {
               </div>
               <nav aria-label="Main" className="flex flex-col items-start gap-2 pt-5">
                 <LandingPageLinks onSelect={closeMenu} />
+                <a
+                  className={`${headerFocusClasses} flex min-h-14 items-center font-heading text-3xl`}
+                  href={signInHref}
+                  onClick={closeMenu}
+                >
+                  Sign in
+                </a>
                 <GitHubStarLink onClick={closeMenu} />
               </nav>
             </Dialog.Content>

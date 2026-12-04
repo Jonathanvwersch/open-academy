@@ -6,6 +6,7 @@ import type {
 import { type QueryClient, queryOptions } from '@tanstack/react-query';
 import { getJson } from '../../api/query-client.js';
 import { refreshQueries } from '../../api/refresh-queries.js';
+import { authQueryOptions } from '../auth/queries.js';
 import { papersQueryOptions } from '../papers/queries.js';
 import { progressQueryOptions } from '../progress/queries.js';
 import { reviewsQueryOptions } from '../reviews/queries.js';
@@ -53,7 +54,12 @@ export function invalidateSessionPlanQueries(queryClient: QueryClient) {
 }
 
 export function invalidateLearningProgressQueries(queryClient: QueryClient) {
+  const auth = authQueryOptions();
+  const me = queryClient.getQueryData(auth.queryKey);
   return Promise.all([
+    me?.googleSignIn && me.demo && !me.firstCompletedLessonId
+      ? refreshQueries(queryClient, { queryKey: auth.queryKey })
+      : undefined,
     invalidateStudyPlanQueries(queryClient),
     refreshQueries(queryClient, { queryKey: courseQueryKeyRoot }),
     refreshQueries(queryClient, { queryKey: coursesQueryKeyRoot }),
