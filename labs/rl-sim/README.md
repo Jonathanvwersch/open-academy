@@ -21,21 +21,21 @@ The verifier trains fresh policies and uses fixed evaluation seeds.
 ## Environment and notation
 
 Read the provided `environment.py`. The grid has five rows and five columns.
-State $s$ is row * 5 + column. Reset draws a start uniformly from states 0 through 23
+The observed cell index is `row * 5 + column`. Reset draws a start uniformly from states 0 through 23
 using `np.random.default_rng(seed).integers(24)`.
 The goal is state 24. Actions $a$ are up, right, down and left, numbered 0 to 3.
-A boundary action leaves the state unchanged.
+A boundary action keeps the agent in the same cell and uses one action.
 The goal transition gives reward $r_{t+1}=1$. Every other transition gives $-0.02$.
 An episode ends at the goal or after 50 actions.
 The start is deterministic given the reset seed. Transitions are deterministic.
 The policy samples actions with the supplied rng.
 
-The feature vector is one-hot with 25 entries. Parameters theta have shape (25, 4).
+The full state includes the cell and the time left. For example, an upward move from the top-left cell ends the episode if it uses the last action. The policy sees only the cell, called `state` in the code. Its feature vector is one-hot with 25 entries. Parameters theta have shape (25, 4).
 Multiplying the feature vector by theta selects a row of action logits.
 The policy $\pi_\theta(a\mid s)$ is the softmax of that row.
 $V^\pi(s)$ is expected discounted return from $s$ under $\pi$.
 $Q^\pi(s,a)$ is expected discounted return after taking $a$ in $s$ and then following $\pi$.
-Their difference is an advantage. We estimate it using sampled returns and a baseline.
+Here $s$ in the value definitions includes time left. The advantage is $Q^\pi(s,a)-V^\pi(s)$. We estimate it using sampled returns and a baseline.
 
 ## Small functions
 
@@ -67,15 +67,21 @@ Their difference is an advantage. We estimate it using sampled returns and a bas
    $\hat A_t<0$ and $\rho_t(\theta)<1-c$. Otherwise multiply
    $\rho_t(\theta)\hat A_t$ by the log-probability gradient.
    At a boundary use this latter gradient.
+   Check whether a sample is clipped or has zero advantage before exponentiating
+   its log ratio. In either case the score and gradient stay finite even when
+   the ratio would overflow.
    Average both outputs over the batch. Preserve inputs.
 
 ## Provided training and evaluation
 
 The harness runs 100 batches of 12 episodes with discount $\gamma=0.97$.
 The one-hot value baseline starts at zero. Before fitting the baseline, it
-computes $\hat A_t=G_t-V(s_t)$. After the policy update, each visited state's
-value moves halfway toward that batch's mean return for the state.
-This is a Monte Carlo estimate of $V^\pi(s)$.
+subtracts the stored value for the visited cell from each return to get the
+advantage estimate. After the policy update, each visited cell's value moves
+halfway toward that batch's mean return for that cell.
+This cell-only baseline pools sampled returns across visits with different amounts of time left.
+
+The lab averages the REINFORCE terms equally over recorded actions. Discounting inside $G_t$ measures rewards from action $t$ onward. The gradient of discounted return from the episode start would also weight that action by $\gamma^t$.
 
 REINFORCE takes one step per batch with learning rate $\eta=8$.
 PPO takes six steps with $\eta=2$ and clip range $c=0.2$.

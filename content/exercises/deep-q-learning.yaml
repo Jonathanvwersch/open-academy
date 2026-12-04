@@ -1031,7 +1031,7 @@ exercises:
         the reward from the final move,
         the transition's reward,
       ]
-    regex: "^\\s*(?:(?:y\\s*=\\s*)?(?:(?:just|only)\\s+)?(?:r|(?:the\\s+)?(?:(?:immediate|final|observed|terminal|step|one[- ]step)\\s+|transition['’]s\\s+)?reward(?:\\s+(?:only|(?:from|for|of)\\s+(?:this|the|that)\\s+(?:(?:last|final|terminal|current)\\s+)?(?:step|move|transition|action)))?))\\s*$"
+    regex: "^\\s*(?:(?:y\\s*=\\s*)?(?:(?:just|only)\\s+)?(?:r(?:\\s*_?\\s*(?:\\{\\s*t\\s*\\+\\s*1\\s*\\}|\\(\\s*t\\s*\\+\\s*1\\s*\\)|t\\s*\\+\\s*1)|ₜ₊₁)?|(?:the\\s+)?(?:(?:immediate|final|observed|terminal|step|one[- ]step)\\s+|transition['’]s\\s+)?reward(?:\\s+(?:only|(?:from|for|of)\\s+(?:this|the|that)\\s+(?:(?:last|final|terminal|current)\\s+)?(?:step|move|transition|action)))?))\\s*$"
     solution: "There is no next state to act in, so $y=r$."
   - id: dqn-recall-target-network-say
     dimension: conceptual

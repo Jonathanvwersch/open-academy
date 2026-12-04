@@ -773,7 +773,7 @@ exercises:
     difficulty: 2
     est_minutes: 5
     prompt: "Explain how an SVD transforms an input vector, what its singular values measure, and how they are used to choose a low-rank copy of the matrix."
-    exemplar: "For $A=USV^\\top$, read right to left: turn the input, stretch along the axes, then turn into the output directions. The singular values are the nonnegative output lengths for perpendicular unit input directions. Keeping the $k$ biggest pieces $s_iu_iv_i^\\top$ gives a rank-$k$ copy with the smallest maximum output error over unit inputs."
+    exemplar: "For $A=USV^\\top$, read right to left: turn the input, stretch along the axes, then turn into the output directions. The singular values are the nonnegative output lengths for perpendicular unit input directions. Keeping the $k$ biggest pieces $s_iu_iv_i^\\top$ minimizes the maximum output error over unit inputs among matrices of rank at most $k$."
     rubric:
       - id: r1
         criterion: Describe applying $V^\top$, then $S$, then $U$ as turn, stretch and turn.
@@ -784,7 +784,7 @@ exercises:
         weight: 1
         required: true
       - id: r3
-        criterion: Explain that keeping the $k$ biggest singular-value pieces gives a rank-$k$ copy with the smallest maximum output error over unit inputs.
+        criterion: Explain that keeping the $k$ biggest singular-value pieces minimizes the maximum output error over unit inputs among matrices of rank at most $k$.
         weight: 1
         required: true
   - id: eig-recall-stretch-directions-say

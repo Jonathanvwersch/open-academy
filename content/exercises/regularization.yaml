@@ -6,22 +6,22 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 3
-    prompt: "Two models that assign images to categories use the same data split and starting weights. Run A uses weight decay $0$ and dropout rate $0$, with best validation loss $0.54$. Run B uses weight decay $0.1$ and dropout rate $0.25$, which gives each unit a 25% chance of being switched off during training, with best validation loss $0.48$. Which run would you keep? Explain how weight decay and dropout affect training."
+    prompt: "Two models that assign images to categories use the same data split and starting weights. Run A uses no L2 penalty and dropout rate $0$, with best validation loss $0.54$. Run B uses an L2 penalty on its weights and dropout rate $0.25$, which gives each unit a 25% chance of being switched off during training, with best validation loss $0.48$. Which run would you keep? Explain how the L2 penalty and dropout affect training."
     rubric:
       - id: choice
         criterion: Keep run B because its best validation loss, $0.48$, is lower than $0.54$.
         weight: 1
         required: true
       - id: mechanism
-        criterion: Explain that weight decay shrinks weights during training.
+        criterion: Explain that the L2 penalty makes larger weights more costly during training.
         weight: 0.5
         required: true
       - id: dropout
         criterion: Explain that randomly switching off units discourages the model from relying too heavily on individual units.
         weight: 0.5
         required: true
-    exemplar: "I would keep run B because $0.48$ is the lower validation loss. Weight decay pulls weights toward zero. Dropout switches off units at random, which discourages the model from relying too heavily on any one unit."
-    solution: "Keep run B because it has lower validation loss. Weight decay pulls weights toward zero, and dropout discourages overreliance on individual units by switching them off at random."
+    exemplar: "I would keep run B because $0.48$ is the lower validation loss. The L2 penalty makes larger weights more costly. Dropout switches off units at random, which discourages the model from relying too heavily on any one unit."
+    solution: "Keep run B because it has lower validation loss. The L2 penalty makes larger weights more costly, and dropout discourages overreliance on individual units by switching them off at random."
   - id: rg-penalty-basics
     dimension: conceptual
     type: mc

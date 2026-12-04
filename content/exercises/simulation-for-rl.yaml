@@ -1059,7 +1059,7 @@ exercises:
         weight: 1
         required: true
       - id: randomise
-        criterion: "Explain that domain randomisation samples settings at reset, training for average performance over the sampled settings."
+        criterion: "Explain that domain randomisation varies simulator settings during training so the policy experiences a range of conditions."
         weight: 1
         required: true
       - id: other

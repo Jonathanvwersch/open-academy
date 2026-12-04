@@ -155,6 +155,13 @@ def run_checks(model):
                 expected_grad = ratio * advantage * (np.eye(4)[0] - 0.25)
                 np.testing.assert_allclose(grad, expected_grad[None, :], err_msg="Unclipped samples use ratio times advantage times the log-probability gradient, even outside [1-c, 1+c].")
 
+        for advantage, expected in [(1., 1.2), (0., 0.)]:
+            value, grad = model.ppo_clipped_objective(
+                t, np.array([0]), np.array([0]), np.array([-720.]), np.array([advantage])
+            )
+            np.testing.assert_allclose(value, expected, err_msg="A favorable clipped sample or zero advantage has a finite score even for a very large log ratio.")
+            np.testing.assert_allclose(grad, 0, err_msg="The flat branch has zero gradient even when exponentiating the log ratio would overflow.")
+
     check("ppo-objective", "Clipping must cap favorable changes for both advantage signs.", objective)
 
     def ppo_gradient():

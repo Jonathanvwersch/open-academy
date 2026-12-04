@@ -235,7 +235,7 @@ exercises:
       n: { min: 2, max: 4, step: 1 }
       a: { min: 2, max: 9, step: 1 }
     answer_expr: (a + 1) / 10
-    tolerance: { abs: 0 }
+    tolerance: { abs: 0.000000000001 }
     common_wrong:
       - answer_expr: (2*a + 2) / 10
         category: math_error

@@ -240,10 +240,10 @@ exercises:
         tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Count the immediate reward in full, then add the next state's value multiplied by $\\gamma=0.9$."
-      - answer_expr: "0.9 * (r + v)"
+      - answer_expr: "r"
         tolerance: { abs: 0.000001 }
         category: math_error
-        feedback: The reward for this step counts in full. Only the next state's value is discounted.
+        feedback: You counted the immediate reward. Add the discounted value of the state reached next.
     solution: '$Q^\pi(s,\text{collect})=r+\gamma V^\pi(s'')=({{=r}})+0.9\times{{=v}}={{=r+0.9*v}}$.'
   - id: vfp-v-from-q-template
     dimension: math
@@ -440,10 +440,10 @@ exercises:
         tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Count both moves with their policy probabilities. In each target, multiply the next tile's estimate by $\\gamma=0.9$."
-      - answer_expr: "-1 + 0.9 * c"
+      - answer_expr: "-1 + 0.9 * (a + c) / 2"
         tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
-        feedback: That only follows the move right. The policy moves left some of the time, so weight both moves.
+        feedback: An equal average gives each move probability one half. Weight the right move by the policy’s probability of going right and the left move by the remaining probability.
       - answer_expr: "(1 - p) * (-1 + 0.9 * c) + p * (-1 + 0.9 * a)"
         tolerance: { abs: 0.000001 }
         category: math_error

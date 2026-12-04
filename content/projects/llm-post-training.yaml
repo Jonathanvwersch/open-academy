@@ -50,7 +50,7 @@ tasks:
   - id: t-preferences
     title: Learn a reward from comparisons
     md: |
-      Implement `preference_loss` for chosen and rejected score arrays. Average `-log(sigmoid(chosen - rejected))`; `np.logaddexp(0, rejected - chosen)` computes each loss stably. If `p` is the preference probability and there are `n` pairs, the chosen gradient is `(p - 1) / n`. The rejected gradient has the opposite sign. Then implement `reward_step`: score each feature row with `features @ weights`, backpropagate both score gradients, and update the weights. Done means loss falls and held-out pair accuracy exceeds 0.9.
+      Implement `preference_loss` for chosen and rejected score arrays. Average `-log(sigmoid(chosen - rejected))`; `np.logaddexp(0, rejected - chosen)` computes each loss stably. If `p` is the preference probability and there are `n` pairs, the chosen gradient is `(p - 1) / n`. The rejected gradient has the opposite sign. Then implement `reward_step`: score each feature row with `features @ weights`, backpropagate both score gradients, and update the weights. Done means loss falls and held-out pair accuracy exceeds 0.9. The validation prompts add only `now`. Its reward-model weights start at zero and stay there because training never sees it. Each validation pair therefore gets exactly the scores of its training counterpart. This score checks the learned rankings again. Testing a new preference would require different pairs.
   - id: t-evaluate
     title: Compare before and after
     md: |

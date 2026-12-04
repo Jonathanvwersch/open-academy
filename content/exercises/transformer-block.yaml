@@ -979,17 +979,17 @@ exercises:
     knowledge_point: tb-stack
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, why can the Transformer blocks in our example be stacked directly, and does this model use a separate set of weights for each block?"
+    prompt: "Two Transformer blocks process a sequence of $T$ tokens with width $d$. What shape must the first block return for the second to take it directly as input? Does that shape requirement force the blocks to share weights?"
     rubric:
       - id: r1
         criterion: "Explain that every block takes and returns a $T\\times d$ grid, preserving token count and width."
         weight: 1
         required: true
       - id: r2
-        criterion: "State that each block has its own learned weights."
+        criterion: "Explain that the blocks can use separate learned weights while preserving the same shape."
         weight: 1
         required: true
-    exemplar: "Every block takes and returns a $T\\times d$ grid, so its output fits the next block's input. Each block has its own learned weights."
+    exemplar: "The first block returns a $T\\times d$ grid, which fits the second block’s input. The two blocks can learn different weights and still produce grids of the same shape."
   - id: tb-recall-stack-contrast
     dimension: conceptual
     type: mc

@@ -57,11 +57,22 @@ def ppo_clipped_objective(theta, states, actions, old_log_probs, advantages, c=0
     """Return mean clipped surrogate and its ascent gradient."""
     shifted = theta[states] - theta[states].max(axis=1, keepdims=True)
     log_probs = shifted - np.log(np.exp(shifted).sum(axis=1, keepdims=True))
-    ratio = np.exp(log_probs[np.arange(len(states)), actions] - old_log_probs)
-    objective = np.minimum(ratio * advantages, np.clip(ratio, 1-c, 1+c) * advantages)
-    active = ~(((advantages > 0) & (ratio > 1+c)) | ((advantages < 0) & (ratio < 1-c)))
+    log_ratio = log_probs[np.arange(len(states)), actions] - old_log_probs
+    upper_clip = (advantages > 0) & (log_ratio > np.log(1 + c))
+    lower_limit = np.log(1 - c) if c < 1 else -np.inf
+    lower_clip = (advantages < 0) & (log_ratio < lower_limit)
+    active = (advantages != 0) & ~upper_clip & ~lower_clip
+
+    # Scale in log space so an extreme ratio never overflows a finite product.
+    weights = np.zeros(len(states))
+    weights[active] = np.sign(advantages[active]) * np.exp(
+        log_ratio[active] + np.log(np.abs(advantages[active]))
+    )
+    objective = weights.copy()
+    objective[upper_clip] = (1 + c) * advantages[upper_clip]
+    objective[lower_clip] = (1 - c) * advantages[lower_clip]
     residual = -np.exp(log_probs)
     residual[np.arange(len(states)), actions] += 1
     grad = np.zeros_like(theta)
-    np.add.at(grad, states, (active * ratio * advantages)[:, None] * residual)
+    np.add.at(grad, states, weights[:, None] * residual)
     return float(objective.mean()), grad / len(states)

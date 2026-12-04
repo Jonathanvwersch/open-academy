@@ -6,9 +6,9 @@ objective: "Implement REINFORCE and PPO in NumPy, then compare their returns and
 background: |
   A policy-gradient agent learns by increasing the probability of actions that lead to better returns. In this project, we will build that update and compare it with PPO in a small simulation.
 
-  The agent plays a gridworld game with five rows and five columns. Each reset draws a seeded start from the 24 non-goal cells. The bottom-right cell is the goal. Reaching it gives reward $r_{t+1}=1$. Every other transition gives $-0.02$. An episode ends at the goal or after 50 actions. We will represent each state $s$ with a one-hot feature vector and sample actions $a$ from the policy $\pi_\theta(a\mid s)$.
+  The agent plays a gridworld game with five rows and five columns. Each reset draws a seeded start from the 24 non-goal cells. The bottom-right cell is the goal. Reaching it gives reward $r_{t+1}=1$. Every other transition gives $-0.02$. An episode ends at the goal or after 50 actions. The full state includes the cell and the number of actions left. The policy sees only the cell, which the code calls `state`. It uses one feature per cell to choose an action.
 
-  We will estimate the advantage $\hat A_t$ by subtracting a fitted state-value baseline from the sampled return $G_t$. The value $V^\pi(s)$ averages returns from a state. The value $Q^\pi(s,a)$ averages returns after choosing an action there. Their difference tells us how much better that action is than the policy's usual choice.
+  The true advantage compares the expected return after choosing an action with the expected return under the policy from the same cell with the same time left. Our baseline keeps just one number per cell, pooling visits with different amounts of time left. Subtracting it from the sampled return $G_t$ gives the training signal $\hat A_t$.
 
   Everything runs offline on a CPU after installing NumPy. The environment, training loops and baseline fitting are provided. We will write seven small functions.
 
@@ -45,7 +45,7 @@ tasks:
   - id: t-reinforce
     title: Take an advantage-weighted step
     md: |
-      The supplied loop computes $\hat A_t=G_t-V(s_t)$ before fitting the baseline to this batch. Implement `reinforce_update(theta, states, actions, advantages, eta)`. Average the advantage-weighted log-probability gradients and add learning rate $\eta$ times that mean to the parameters. Return a new array and preserve the input. Done means the one-step check matches this ascent update and zero advantages leave the parameters unchanged.
+      The supplied loop subtracts the stored baseline for the visited cell from each sampled return before fitting the baseline to this batch. Implement `reinforce_update(theta, states, actions, advantages, eta)`. The lab gives each recorded action equal weight. For the gradient of expected discounted return from the start, the term for action $t$ would also carry the factor $\gamma^t$. Here, average the advantage-weighted log-probability gradients and add learning rate $\eta$ times that mean to the parameters. Return a new array and preserve the input. Done means the one-step check matches this ascent update and zero advantages leave the parameters unchanged.
   - id: t-ppo
     title: Limit the incentive for large policy changes
     md: |

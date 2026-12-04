@@ -143,7 +143,7 @@ language model; its scores are used to check preference learning.
 
 Done: gradient signs raise the chosen score relative to the rejected one, loss
 falls, and held-out pair accuracy exceeds 0.9. Tied scores count as incorrect
-in this pair-ranking metric.
+in this pair-ranking metric. The only new token in the validation prompts is `now`. Its interaction weights start at zero and receive zero gradient during training. The reward model therefore assigns the same scores to each validation pair as to its training counterpart. The language model uses a different encoder, so its held-out exact match is a separate measurement.
 
 ## 6. Evaluate and verify
 

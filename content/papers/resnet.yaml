@@ -9,7 +9,7 @@ concepts:
   - convolutions
   - debugging-training
   - weight-init-normalization
-why_this_week: "This week ends with convolutions and debugging training. ResNet answers a puzzle you can now understand: why does adding more layers sometimes make a network worse, even on its training data? Its fix, the skip connection, is now in almost every deep network, including transformers."
+why_this_week: "This week ends with convolutions and debugging training. ResNet answers a puzzle you can now understand: why does adding more layers sometimes make a network worse, even on its training data? The residual block adds a shortcut around a stack of layers. You will see the same addition around attention and feed-forward layers in transformers."
 how_to_read: Read the introduction and look hard at the figure showing a deeper plain network with higher training error. Read the section on residual learning and the figure of a residual block. Read the ImageNet results and the comparison of plain and residual networks. Skim the CIFAR-10 and object detection results.
 questions:
   - id: claim

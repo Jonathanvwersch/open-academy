@@ -105,7 +105,7 @@ target use `logaddexp(0, -logit)`; for a negative target use
 `exp(-logaddexp(0, -logits))`.
 
 The starter allocates `Adam` state. In `step(grads)`, increment the shared step
-counter once. For each parameter, add `weight_decay * param` to its gradient
+counter once. Here `weight_decay` controls a coupled L2 penalty. For each parameter, add `weight_decay * param` to its gradient
 before updating the moments. Update `m` and `v` with exponential averages of
 that gradient and its square, using `beta1=0.9` and `beta2=0.999`. Divide each
 moment by its bias factor `1 - beta**t`, then subtract
@@ -119,8 +119,8 @@ changing only cache recording still leaves validation scores random. Record the
 symptom, cause and fix in `work/notes.md`.
 
 `experiment.py` supplies checkpoint copies and final test scoring. It calls
-your Adam class for both settings. The baseline uses weight decay 0 and dropout
-0; the regularised run uses weight decay 0.1 and dropout 0.25. Both start with
+your Adam class for both settings. The baseline sets both `weight_decay` and dropout to 0.
+The regularised run sets `weight_decay` to 0.1 and dropout to 0.25. Both start with
 the same weights and batch order. Each trains for 100 epochs at learning rate
 0.01 and batch size 32. The runner restores the checkpoint you choose from both
 runs and scores the test set once.

@@ -31,7 +31,7 @@ pnpm academy new topic alkanes --pack $P --title "Alkanes" --requires functional
 
 ## 3. Add your sources (optional)
 
-If you're following a university course or a textbook, add the material so lessons can be written from it:
+You can start with just a subject or a list of things to cover and ask the agent to research it. You can also supply pasted notes, links, slides or a textbook. Say “use only my notes” for a course bounded by that material, or ask the agent to fill gaps with cited research. To register a local file:
 
 ```sh
 pnpm academy sources add ~/Downloads/lecture-3.pdf --pack $P --title "Lecture 3: Alkanes"
@@ -59,9 +59,9 @@ This writes a lesson file and a question file with `TODO`s in them. `academy che
 
 Open the pack folder in Claude Code, Codex, or any agent that can run shell commands, and describe what you want:
 
-> Plan a 15-topic introduction to organic chemistry for a first-year student, using the lecture notes in sources/. Show me the plan, then write the lessons for unit 1.
+> Create an introductory organic chemistry course for a first-year student using the lecture notes in sources/.
 
-The agent reads `AGENTS.md` and follows the skills that come with the pack: `plan-course`, `write-lesson`, `write-questions`, `set-weights` and `write-from-sources`. It creates files with the CLI and runs `academy check` until everything passes. Check the topic plan before it starts writing lessons, and spot-check the maths in what it writes.
+The agent follows the pack’s `create-course` skill. It asks about the learner’s goal and starting knowledge, has another agent check the prerequisites, and shows you the outline. After the outline check-in it writes each unit and assigns independent reviews of the source claims and answers. A final reviewer checks the learning outcomes and the results of the whole-course simulation. These reviews use the authoring host’s subagents or separate AI sessions. The handoff identifies any reviews still pending.
 
 After each topic's questions are done, use `.agents/skills/set-weights/SKILL.md` to score how much they practise each prerequisite. A separate agent or session works out its own scores before comparing with the writer. Once the two passes agree on which steps each question uses, record the weights. Before shipping, combine the reviewed uses files for the whole pack and verify them:
 

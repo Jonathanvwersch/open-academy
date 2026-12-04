@@ -8,7 +8,7 @@ source:
 concepts:
   - momentum-adam
   - sgd-minibatch
-why_this_week: This week you study momentum and Adam, the optimiser behind most deep learning. This short paper introduces Adam. It is a good first real paper because the algorithm fits in a box, and you can check every line against what you have just learned.
+why_this_week: This week you study momentum and Adam, an optimiser that adjusts each parameter’s step using its gradient history. This short paper introduces Adam. It is a good first real paper because the algorithm fits in a box, and you can check every line against what you have just learned.
 how_to_read: Read the introduction and the algorithm box closely, and make sure you can say what each line does. Read the section on bias correction. Skip the convergence proof; it was later found to have an error. Read the experiments section for the main plots only.
 questions:
   - id: claim
@@ -42,4 +42,4 @@ summary:
       criterion: Names a real limitation, e.g. the flawed convergence proof, or cases where Adam generalises worse than SGD
       weight: 1
       required: false
-  exemplar: Adam tackles the difficulty of picking one learning rate that suits every weight in a large, noisy optimisation problem. It keeps a running average of each weight's gradient, like momentum, and a running average of its squared gradient, which measures how large that gradient usually is. Each step moves the weight by the first average divided by the square root of the second, so weights with large, noisy gradients take smaller steps. Bias correction fixes the fact that both averages start at zero. Experiments on logistic regression, multilayer networks and CNNs show it trains as fast as or faster than the alternatives, but its convergence proof was later found to be wrong.
+  exemplar: Adam tackles the difficulty of picking one learning rate that suits every weight in a large, noisy optimisation problem. It keeps a running average of each weight's gradient, like momentum, and a running average of its squared gradient, which measures how large that gradient usually is. Adam corrects both averages for their zero initialization. It divides the corrected signed average by the square root of the corrected squared average plus a small constant. Gradients that change sign can cancel in the numerator. Multiplying a whole gradient history by ten scales the numerator and square-root term together, so the step barely changes when the small constant is negligible. Experiments on logistic regression, multilayer networks and CNNs show it trains as fast as or faster than the alternatives, but its convergence proof was later found to be wrong.
