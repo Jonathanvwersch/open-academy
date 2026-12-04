@@ -176,7 +176,7 @@ exercises:
           correct: false,
           feedback: "Training error does not measure validation predictions. The wiggly curve's validation error is worst.",
         }
-    solution: Choose the smooth curve because 28 is the lowest validation error. The wiggly curve's perfect training predictions do not carry over to validation houses.
+    solution: Choose the smooth curve because 28 is the lowest validation error. The wiggly curve's training error rounds to zero, but its validation error is the largest.
   - id: ovf-perfect-not-proof
     dimension: conceptual
     type: mc
@@ -699,7 +699,7 @@ exercises:
         weight: 1
         required: true
       - id: overfit-change
-        criterion: Propose testing a simpler model, more training data or earlier stopping for the overfitting curve.
+        criterion: Propose a relevant change to test for overfitting, such as a simpler curve, a stronger penalty on large coefficients, more representative training examples or earlier stopping.
         weight: 1
         required: true
     exemplar: "The straight line likely underfits because even its training error of $50$ is too high to be useful. The wiggly curve likely overfits because training error is $0$ while validation error is $93$. I would test a simpler model for the wiggly curve."
@@ -780,7 +780,7 @@ exercises:
     knowledge_point: ovf-error-gap
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A model has nearly zero training error but much higher validation error on similar houses. Which possibility is consistent with these scores?"
+    prompt: "A model has nearly zero training error but much higher validation error on similar houses. Which possibility do these scores most directly suggest?"
     options:
       - id: a
         text: "Its predictions might change a lot if it were fitted to a different training sample."
@@ -789,7 +789,7 @@ exercises:
       - id: b
         text: "It systematically misses bends in its training data."
         correct: false
-        feedback: "That is high bias, which shows up as high training error too."
+        feedback: "The near-zero training error provides little evidence of substantial misses on the training houses."
       - id: c
         text: "The validation houses must be mislabelled, since the model fits the training houses well."
         correct: false

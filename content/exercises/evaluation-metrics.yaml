@@ -371,15 +371,13 @@ exercises:
       - id: b
         text: Favour precision while still reporting recall.
         correct: true
-        feedback:
-          High precision means blocked messages are mostly genuine spam. Recall shows how much spam
-          slips through.
+        feedback: High precision means most blocked messages are spam. Recall measures the fraction of all spam blocked.
       - id: c
         text: Favour accuracy alone, without checking blocked messages.
         correct: false
         feedback: Accuracy can hide the costly false positives among many correctly delivered messages.
-    solution: Blocking genuine email is a false positive. Precision directly checks the genuine-spam
-      share of blocked messages, but recall is still needed to reveal missed spam.
+    solution: Blocking genuine email is a false positive. Precision measures the share of blocked
+      messages that are spam. One minus recall is the share of spam that slips through.
   - id: evm-numbers-basics
     dimension: conceptual
     type: mc
@@ -475,7 +473,7 @@ exercises:
       is zero. What is the mistake?
     options:
       - id: a
-        text: Nothing; errors of $+20$ and $−20$ balance, so the model is accurate on average.
+        text: Nothing; the errors balance, so both individual predictions have zero error.
         correct: false
         feedback: A zero signed average hides two misses of $20$; it does not mean accurate individual predictions.
       - id: b
@@ -575,7 +573,7 @@ exercises:
         weight: 1
         required: true
       - id: second
-        criterion: Explain that correctly cleared legitimate transactions can give high accuracy while the detector misses every case of fraud.
+        criterion: Explain that correctly cleared legitimate transactions can dominate accuracy and conceal missed fraud, even when the detector catches few or no fraudulent transactions.
         weight: 1
         required: true
     exemplar: Accuracy is the share of all test transactions the detector gets right. When cases of fraud are rare, correctly clearing the many legitimate transactions can give high accuracy even when every case of fraud is missed.

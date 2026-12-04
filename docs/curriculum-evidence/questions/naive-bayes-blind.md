@@ -1,0 +1,47 @@
+# Independent answers for naive-bayes
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `nb-joint-basics` — a. Conditional independence means the other word's class-conditioned probability is unaffected.
+- `nb-joint-why` — b. Both rates must come from the hypothesized spam class to estimate the within-spam likelihood.
+- `nb-joint-product` — 0.15. 0.3×0.5.
+- `nb-joint-absent` — 0.4. 0.5×(1−0.2).
+- `nb-joint-duplicate` — b. Deterministic duplicates can count the same evidence twice.
+- `nb-joint-builds` — 0.06. 0.4×0.5×(1−0.7).
+- `nb-score-basics` — a. Prior times the class-conditioned likelihood is proportional to posterior for the same evidence.
+- `nb-score-why` — b. Sum joint class/evidence scores to get marginal chance of the clues.
+- `nb-score-posterior` — 0.636. 0.14/(0.14+0.08)=7/11.
+- `nb-score-rare` — a. A sufficiently high inbox prior can overcome the adverse likelihood ratio.
+- `nb-score-normalize` — 0.6. 0.12/(0.12+0.02+0.06).
+- `nb-score-tickets` — 0.5. Scores are 0.25×0.6×0.6=0.09 and 0.75×0.2×0.6=0.09.
+- `nb-count-basics` — c. Divide spam containing the word by all spam.
+- `nb-count-why` — b. One pseudocount for each of the binary outcomes adds two in total.
+- `nb-count-smooth` — 0.3. (2+1)/(8+2).
+- `nb-count-prior` — 0.4. 10/25.
+- `nb-count-absence` — 0.25. (1+1)/(6+2).
+- `nb-count-builds` — 0.0625. 0.5×(0+1)/(6+2).
+- `nb-code-basics` — b. Initialize with that class's prior.
+- `nb-code-why` — a. The observed word indicator is zero.
+- `nb-code-absent` — 1-p.
+- `nb-code-output` — 0.2. 0.5×0.8×0.5.
+- `nb-code-reset` — Line 4, a. Multiply running score by the next chance; restarting from prior discards preceding features.
+- `nb-code-tags` — access. Scores 0.4×0.5×0.8=0.16 vs 0.6×0.4×0.5=0.12.
+- `nb-joint-explain` — Given the class, learning other feature values leaves each feature's conditional probability unchanged. Multiply the class-conditioned probabilities of all observed feature values.
+- `nb-joint-recall` — a. Different between-class rates say nothing about dependence within one class.
+- `nb-joint-formula` — a*b.
+- `nb-score-explain` — Multiply the prior by the product of within-class feature probabilities, using the probability of each observed value. Divide by the sum of all class scores to get that class's posterior, when the sum is positive.
+- `nb-score-recall` — c. Conditioning on words turns a prior into a posterior class probability.
+- `nb-score-formula` — s/(s+i).
+- `nb-count-explain` — Add one to both the presence and absence counts. This avoids estimated zero probability for an unobserved value and hence avoids a zero product from that value.
+- `nb-count-recall` — b. With n>0 presences and zero absences, smoothed p=(n+1)/(n+2)<1.
+- `nb-count-formula` — (k+1)/(n+2).
+- `nb-code-explain` — Start with class prior; for zero multiply by one minus the class's stored probability of one.
+- `nb-code-recall` — c. Use the class-conditioned chance of zero.
+- `nb-code-formula` — s*(1-p).
+- `nb-review-within` — a. Conditional independence within spam gives product of conditional marginals.
+- `nb-review-rank` — a. Divide all scores by the same positive total.
+- `nb-review-score` — 0.16. 0.4×0.5×0.8.
+- `nb-review-zero` — 0.05. One pseudo-absence out of 20 smoothed entries.
+- `nb-review-loop` — score * chance.
+- `nb-review-code-prob` — 0.35. 0.5×(1−0.3).
+- `nb-explain` — Conditioned on the class, model the feature values as independent. Score each class by its prior times the product of probabilities of those observed values and select a largest score. For binary word features add one to both counts so an unseen value still receives positive probability.

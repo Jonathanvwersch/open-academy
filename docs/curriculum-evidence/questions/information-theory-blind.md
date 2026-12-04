@@ -1,0 +1,49 @@
+# Independent answers for information-theory
+
+Seed 1. Written from displayed prompts, options, and attached lesson-only context before opening keyed fields.
+
+- `it-surprise-basics` — a. Surprise quantifies how improbable the observed event was under its assigned probability.
+- `it-surprise-why` — c. Halving probability multiplies its reciprocal by two, adding one bit.
+- `it-surprise-fixed` — 3. −log₂(1/8).
+- `it-surprise-template` — 5. 2⁵=32.
+- `it-surprise-product` — 3. Specified HHH has probability (1/2)³=1/8.
+- `it-surprise-robot` — b. −log₂(1/8)=3 exceeds −log₂(1/2)=1.
+- `it-entropy-basics` — a. Expected surprise under the true distribution.
+- `it-entropy-why` — c. A half-probability event gets half the averaging weight.
+- `it-entropy-fixed` — 1. Both outcomes yield one bit.
+- `it-entropy-template` — 4. log₂16.
+- `it-entropy-zero` — b. The sure outcome has surprise zero; the zero-probability outcomes contribute zero by limit.
+- `it-entropy-sensor` — 1.75. 0.5×1+0.25×2+2×0.125×3.
+- `it-cross-basics` — a. Average −log₂q over draws from p.
+- `it-cross-why` — c. True frequency 1/2 and model probability 1/4 give weighted contribution 1/2×2.
+- `it-cross-fixed` — 1. Both model outcomes have surprise one bit.
+- `it-cross-template` — 4. −log₂(1/16).
+- `it-cross-zero` — b. Zero probability assigned to an observed class yields positive infinite loss.
+- `it-cross-robot` — 3. (2+4)/2.
+- `it-cross-confidence` — a. Both miss the label but −log₂(1/8)=3 exceeds −log₂(1/4)=2.
+- `it-kl-basics` — c. Excess average log loss of q relative to using p.
+- `it-kl-why` — b. Subtract actual entropy as irreducible baseline log loss.
+- `it-kl-fixed` — 0.25. 1.25−1.
+- `it-kl-template` — 1.25. Fixed entropy means change equals 2.25−1.
+- `it-kl-direction` — a. Point mass assigns zero to a positive-mass outcome of b in the reverse direction; forward loss gap is one bit.
+- `it-kl-robot` — c. On the same target distribution H(p) is fixed.
+- `it-check-entropy` — 2. log₂4.
+- `it-check-loss` — 2. −log₂(1/4).
+- `it-diagnostic` — 1.5. 0.5×1+0.5×2.
+- `it-core-cross` — 1.75. Probabilities weight log losses 1,2,2.
+- `it-review-match` — b. q=p gives H(p,p)=H(p) and hence KL zero.
+- `it-transfer-grasp` — a. Equal numbers of correct decisions can accompany different probabilities on the actual labels.
+- `it-explain-classification` — Observed class i has surprise −log₂qᵢ. Average this using pᵢ to obtain cross-entropy. KL(p‖q)=H(p,q)−H(p), so if p stays fixed, decreasing cross-entropy decreases KL by the same amount.
+- `lab-gauss-forecast-gap` — 0.25. Entropy is 1.5; cross-entropy is 0.25×1+0.5×2+0.25×2=1.75.
+- `it-recall-surprise-say` — Surprise quantifies how unlikely the outcome was under the assigned probability. It equals −log₂ of that probability in bits.
+- `it-recall-surprise-contrast` — a. Surprise or self-information.
+- `it-recall-surprise-formula` — -log2(r).
+- `it-recall-entropy-say` — Expected surprise of the actual distribution: weight −log₂pᵢ by the same pᵢ and sum.
+- `it-recall-entropy-contrast` — b. H(p) weights −log p by p.
+- `it-recall-entropy-formula` — -p*log2(p)-(1-p)*log2(1-p).
+- `it-recall-cross-say` — Cross-entropy is the expected forecast surprise computed as the sum over i of pᵢ times −log₂qᵢ.
+- `it-recall-cross-contrast` — a. Use q in logs and p as weights.
+- `it-recall-cross-formula` — -p*log2(q)-(1-p)*log2(1-q).
+- `it-recall-kl-say` — It is the extra expected surprise using q in place of p. Compute H(p,q)−H(p).
+- `it-recall-kl-contrast` — c. KL(p‖p)=0 universally; entropy, cross-entropy and least-likely-outcome surprise may be positive.
+- `it-recall-kl-formula` — H(p,q), cross-entropy of p relative to q.

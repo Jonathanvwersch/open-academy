@@ -572,7 +572,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     knowledge_point: nb-score-classes
-    prompt: "In one or two sentences, how do you get a Naive Bayes class score, and how do you turn it into the posterior probability of the class?"
+    prompt: "In one or two sentences, how do you get a Naive Bayes class score, and how do you turn it into the posterior probability of the class when the total score is positive?"
     rubric:
       - {
           id: "class-score",
@@ -586,8 +586,8 @@ exercises:
           weight: 1,
           required: true,
         }
-    exemplar: "Multiply the prior by the chance of the observed features given the class. Divide that score by the total of all the class scores to get the posterior."
-    solution: "Multiply the prior by the chance of the observed features given the class. Divide that score by the total of all the class scores to get the posterior."
+    exemplar: "Multiply the prior by the chance of the observed features given the class. Divide that score by the positive total of all class scores to get the posterior."
+    solution: "Multiply the prior by the chance of the observed features given the class. Divide that score by the positive total of all class scores to get the posterior."
 
   - id: nb-score-recall
     type: mc

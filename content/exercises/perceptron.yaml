@@ -12,7 +12,7 @@ exercises:
       - { id: a, text: "The step gives 1 for any positive score.", correct: true }
       - {
           id: b,
-          text: "The step caps the score at 1, its largest output.",
+          text: "The step returns the smaller of the score and 1, so a score of 0.4 would stay 0.4.",
           correct: false,
           feedback: "The step doesn't cap scores. A score of 0.4 would also give 1, because the step only checks whether the score is positive.",
         }

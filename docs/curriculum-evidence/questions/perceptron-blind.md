@@ -1,0 +1,43 @@
+# Perceptron answers before revealing keys
+
+Seed 1, including adjacent worked material for lesson-only questions.
+
+- `percp-score-reason` — a. All positive scores map to 1. Option b could be read as a true description of the output bound; clipping at one would agree at the particular score 3 but would fail at .5.
+- `percp-boundary-reason` — a. The origin is a convenient test point with negative bias here. Its sign labels an entire half-plane.
+- `percp-xor-reason` — a. XOR labels (1,1) zero; strict positivity forces a one.
+- `perc-score-and-step-basics` — b. The neuron thresholds its affine score. Weighted addition alone leaves out that last operation.
+- `perc-straight-boundary-basics` — a. The zero level set separates the two open sides.
+- `perc-and-or-xor-basics` — b. The segments joining the like-labelled diagonal corners intersect, precluding strict separation.
+- `perc-check-1` — 1. The score is 1−1+1+.5=1.5.
+- `dx-dl-1` — 0. The score is 2−3+.5=−.5.
+- `perc-xor` — a. Both pairs of like-labelled corners have the same midpoint.
+- `perc-boundary` — 2. Substitute x₂=0 in 3x₁+x₂−6=0.
+- `perc-review-and` — a. Scores for zero, one, two positive bits are −.5,.5,1.5.
+- `perc-explain` — Compute w·x+b, then output 1 for positive score and 0 otherwise. A nonconstant unit divides the plane into two half-planes. XOR’s diagonally opposed yes corners and no corners share a midpoint, so one line cannot separate them.
+- `percp-output` — 1. Score 2−1−.5=.5.
+- `percp-score-template` — −5. The three terms are 6, −9 and −2.
+- `percp-score-zero` — a. Zero is excluded by the strict positivity rule.
+- `percp-weight-sign` — a. The change is −1×1.
+- `percp-why-bias` — a. Subtracting two from an additive constant subtracts two from every score.
+- `percp-robot-gripper` — a. The two input coefficients are 3 and −2. The −1 is a bias.
+- `percp-boundary-meaning` — a. A boundary point satisfies w·x+b=0.
+- `percp-crossing-template` — 1.5. At distance zero, 2x₁−3=0.
+- `percp-which-side` — a. 3−1.5−1=.5, while the three other scores are nonpositive.
+- `percp-bias-shift` — a. The normal vector is unchanged; x₂=2x₁−1 becomes x₂=2x₁−2.
+- `percp-why-straight` — a. A nonzero affine normal defines a line in two dimensions.
+- `percp-no-curve` — a. A disk cannot coincide with a half-plane or a constant decision rule.
+- `percp-xor-why` — a. Convexity of half-planes rules out this labeling of the four corners.
+- `percp-count-yes-template` — 3. The scores are −1,1,1,3.
+- `percp-or-bias` — a. Bias −.5 keeps only (0,0) nonpositive.
+- `percp-nand-output` — 0. Score −1−1+1.5=−.5.
+- `percp-which-pattern` — a. Weights (−1,−1), bias .5 select (0,0) alone. Both diagonal patterns are nonseparable.
+- `percp-robot-bumpers` — a. Exact-one alerts give XOR. The other weight choices implement AND and OR.
+- `perc-recall-score-say` — Add weighted inputs and a bias. Output 1 if the sum is positive and 0 otherwise.
+- `perc-recall-score-contrast` — b. Both scores are positive.
+- `perc-recall-score-formula` — w1*x1+w2*x2+b.
+- `perc-recall-boundary-say` — The boundary consists of zero-score points. With a fixed nonzero normal vector, changing the bias translates that plane parallel to itself.
+- `perc-recall-boundary-contrast` — c. From a boundary point, moving εw adds ε||w||²>0 to the score.
+- `perc-recall-boundary-formula` — -(w1*x1+b)/w2.
+- `perc-recall-xor-say` — Exactly one of the two input bits is one. The two positive corners and the two negative corners have crossing diagonals.
+- `perc-recall-xor-contrast` — d. This is NOT(AND).
+- `perc-recall-xor-formula` — NAND. OR removes the (0,0) case, and NAND removes the (1,1) case. XOR itself cannot be the second single perceptron.
