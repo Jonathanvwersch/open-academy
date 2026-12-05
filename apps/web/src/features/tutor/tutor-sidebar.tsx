@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query';
-import { X } from 'lucide-react';
 import {
   createContext,
   useCallback,
@@ -10,19 +9,11 @@ import {
   useState,
 } from 'react';
 import { TortoiseMark } from '../../components/tortoise-mark.js';
-import { Loader } from '../../components/ui/ai/loader.js';
 import { Button } from '../../components/ui/button.js';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarInset,
-  SidebarProvider,
-} from '../../components/ui/sidebar.js';
+import { Sidebar, SidebarInset, SidebarProvider } from '../../components/ui/sidebar.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip.js';
 import { useIsMobile } from '../../hooks/use-mobile.js';
 import { readBrowserStorage, writeBrowserStorage } from '../../lib/browser-storage.js';
-import { ConnectYourAi } from './connect-your-ai.js';
 import { tutorStatusQueryOptions } from './queries.js';
 import type { TutorRequestContext } from './tutor-chat-helpers.js';
 import { TutorConversationView } from './tutor-conversation-view.js';
@@ -87,9 +78,8 @@ export function TutorContextProvider({
   const [open, setOpen] = useState(() => readBrowserStorage('localStorage', OPEN_KEY) === 'true');
   const tutorFlag = useQuery(tutorStatusQueryOptions());
   const enabled = context.enabled || tutorFlag.data?.tutorEnabled === true;
-  const connector = tutorFlag.data?.publicLessonsMcp;
-  const visibleOpen = open && routeAllowed && context.allowed;
-  const loadingTutor = !context.enabled && tutorFlag.isPending && context.allowed;
+  const available = enabled && routeAllowed && context.allowed;
+  const visibleOpen = open && available;
 
   useEffect(() => {
     writeBrowserStorage('localStorage', OPEN_KEY, String(open));
@@ -133,9 +123,9 @@ export function TutorContextProvider({
       open: openTutor,
       openConversation: chat.openConversation,
       startChat: chat.startChat,
-      isOpen: open,
+      isOpen: visibleOpen,
     }),
-    [chat.openConversation, chat.startChat, clearContext, open, openTutor],
+    [chat.openConversation, chat.startChat, clearContext, openTutor, visibleOpen],
   );
 
   const selectionPreview = context.selection
@@ -146,13 +136,13 @@ export function TutorContextProvider({
     <SidebarProvider
       open={visibleOpen}
       onOpenChange={(nextOpen) => {
-        if (context.allowed && routeAllowed) setOpen(nextOpen);
+        if (available) setOpen(nextOpen);
       }}
       openMobile={visibleOpen}
       onOpenMobileChange={(nextOpen) => {
-        if (context.allowed && routeAllowed) setOpen(nextOpen);
+        if (available) setOpen(nextOpen);
       }}
-      disableKeyboardShortcut={!context.allowed || !routeAllowed}
+      disableKeyboardShortcut={!available}
       className="min-h-0 flex-1"
       style={{ '--sidebar-width': `${resize.sidebarWidth}px` } as React.CSSProperties}
     >
@@ -160,7 +150,7 @@ export function TutorContextProvider({
         <SidebarInset as="div" className="min-h-0 min-w-0">
           {children}
         </SidebarInset>
-        {routeAllowed && context.allowed && (!shouldPushSidebar || visibleOpen) ? (
+        {available && (!shouldPushSidebar || visibleOpen) ? (
           <Sidebar
             side="right"
             collapsible={shouldPushSidebar ? 'none' : 'offcanvas'}
@@ -186,89 +176,48 @@ export function TutorContextProvider({
                 className="tutor-resize-handle absolute inset-y-0 left-[-4px] z-20 m-0 h-full w-2 cursor-col-resize border-0 bg-transparent p-0 touch-none select-none"
               />
             ) : null}
-            {enabled && context.allowed ? (
-              chat.view === 'list' ? (
-                <TutorThreadList
-                  threads={chat.threads}
-                  selectedId={chat.selectedId}
-                  onStartNewChat={chat.startNewChat}
-                  onOpenThread={chat.openThread}
-                  onClose={() => setOpen(false)}
-                />
-              ) : (
-                <TutorConversationView
-                  newChatSelected={chat.newChatSelected}
-                  selectedId={chat.selectedId}
-                  selectedThread={chat.selectedThread}
-                  threads={chat.threads}
-                  detail={chat.detail}
-                  older={chat.canLoadOlder ? chat.older : undefined}
-                  messages={chat.messages}
-                  visibleLocalMessages={chat.visibleLocalMessages}
-                  showGreeting={chat.showGreeting}
-                  greeting={chat.greeting}
-                  isSending={chat.isSending}
-                  noChats={chat.noChats}
-                  selectionPreview={selectionPreview}
-                  draft={chat.draft}
-                  draftLength={chat.draftLength}
-                  draftTooLong={chat.draftTooLong}
-                  error={chat.error}
-                  conversationContextRef={chat.conversationContextRef}
-                  onBackToList={() => chat.setView('list')}
-                  onStartNewChat={chat.startNewChat}
-                  onClose={() => setOpen(false)}
-                  onClearSelection={clearSelection}
-                  onDraftChange={chat.setDraft}
-                  onSend={chat.send}
-                  onRetryFailedSend={chat.retryFailedSend}
-                  onEditFailedSend={chat.editFailedSend}
-                  renderSvgCodeBlock={renderTutorSvgCodeBlock}
-                />
-              )
+            {chat.view === 'list' ? (
+              <TutorThreadList
+                threads={chat.threads}
+                selectedId={chat.selectedId}
+                onStartNewChat={chat.startNewChat}
+                onOpenThread={chat.openThread}
+                onClose={() => setOpen(false)}
+              />
             ) : (
-              <>
-                <SidebarHeader className="border-b p-4">
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-base font-medium">
-                      {connector
-                        ? 'Use your own AI'
-                        : chat.view === 'list'
-                          ? 'Chats'
-                          : 'Conversation'}
-                    </h2>
-                    <Button
-                      type="button"
-                      aria-label="Close tutor"
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setOpen(false)}
-                    >
-                      <X aria-hidden="true" />
-                    </Button>
-                  </div>
-                </SidebarHeader>
-                <SidebarContent className="p-4 text-sm text-muted-foreground">
-                  {loadingTutor ? (
-                    <div
-                      role="status"
-                      aria-label="Loading tutor"
-                      className="flex flex-1 items-center justify-center gap-2 p-6 text-sm text-muted-foreground"
-                    >
-                      <Loader size={16} aria-hidden="true" />
-                      Loading tutor…
-                    </div>
-                  ) : connector ? (
-                    <ConnectYourAi path={connector} topic={context.conceptTitle} />
-                  ) : (
-                    'Tutor is unavailable.'
-                  )}
-                </SidebarContent>
-              </>
+              <TutorConversationView
+                newChatSelected={chat.newChatSelected}
+                selectedId={chat.selectedId}
+                selectedThread={chat.selectedThread}
+                threads={chat.threads}
+                detail={chat.detail}
+                older={chat.canLoadOlder ? chat.older : undefined}
+                messages={chat.messages}
+                visibleLocalMessages={chat.visibleLocalMessages}
+                showGreeting={chat.showGreeting}
+                greeting={chat.greeting}
+                isSending={chat.isSending}
+                noChats={chat.noChats}
+                selectionPreview={selectionPreview}
+                draft={chat.draft}
+                draftLength={chat.draftLength}
+                draftTooLong={chat.draftTooLong}
+                error={chat.error}
+                conversationContextRef={chat.conversationContextRef}
+                onBackToList={() => chat.setView('list')}
+                onStartNewChat={chat.startNewChat}
+                onClose={() => setOpen(false)}
+                onClearSelection={clearSelection}
+                onDraftChange={chat.setDraft}
+                onSend={chat.send}
+                onRetryFailedSend={chat.retryFailedSend}
+                onEditFailedSend={chat.editFailedSend}
+                renderSvgCodeBlock={renderTutorSvgCodeBlock}
+              />
             )}
           </Sidebar>
         ) : null}
-        {(enabled || connector) && context.allowed && routeAllowed && !open ? (
+        {available && !open ? (
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -277,12 +226,12 @@ export function TutorContextProvider({
                 variant="outline"
                 className="fixed bottom-5 right-5 z-40 size-11 rounded-full bg-card shadow-md"
                 size="icon-lg"
-                aria-label={enabled ? 'Open tutor' : 'Use your own AI'}
+                aria-label="Open tutor"
               >
                 <TortoiseMark className="size-7" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>{enabled ? 'Tutor' : 'Use your own AI'}</TooltipContent>
+            <TooltipContent>Tutor</TooltipContent>
           </Tooltip>
         ) : null}
       </TutorContext.Provider>

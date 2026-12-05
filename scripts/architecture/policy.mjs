@@ -10,6 +10,7 @@ export const publicFeatureModules = {
     'features/sessions/start-session.ts',
     'features/progress/streak-card.tsx',
     'features/tutor/tutor-sidebar.tsx',
+    'features/tutor/connect-your-ai.tsx',
     'features/course/queries.ts',
     'features/auth/queries.ts',
     'features/landing/host-routing.ts',
@@ -161,7 +162,7 @@ export const sourceLineAllowlist = {
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/tutor-sidebar.spec.ts': {
-    max: 3103,
+    max: 3088,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
 };

@@ -20,6 +20,7 @@ import { Input } from '../../components/ui/input.js';
 import { Label } from '../../components/ui/label.js';
 import { setAppShellHint } from '../../lib/app-shell-hint.js';
 import { courseQueryKeyRoot, invalidateSessionPlanQueries } from '../course/queries.js';
+import { AiConnectionSettings } from '../tutor/connect-your-ai.js';
 import { settingsQueryOptions } from './queries.js';
 
 export function SettingsPage() {
@@ -148,6 +149,7 @@ export function SettingsPage() {
           </CardFooter>
         </Card>
       </form>
+      <AiConnectionSettings />
       {auth?.authenticated ? (
         <Card>
           <CardHeader>

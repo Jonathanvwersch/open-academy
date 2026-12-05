@@ -214,8 +214,12 @@ test.describe('guest demo', () => {
     context,
   }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.addInitScript(() => localStorage.setItem('academy.tutor.open', 'true'));
     await page.goto('/');
-    await page.getByRole('button', { name: 'Use your own AI' }).click();
+    await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Use your own AI' })).toHaveCount(0);
+    await expect(page.getByRole('complementary', { name: 'Tutor' })).toHaveCount(0);
+    await page.getByRole('link', { name: 'Settings' }).click();
     await expect(page.getByRole('heading', { name: 'Use your own AI' })).toBeVisible();
     await expect(page.getByLabel('Server URL')).toHaveValue(
       new URL('/api/mcp/study', page.url()).href,
