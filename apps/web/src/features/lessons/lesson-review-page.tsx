@@ -85,7 +85,7 @@ export function LessonReviewPage() {
           if (activity) {
             await navigate({
               to: '/session/$id',
-              params: { id: session.id },
+              params: { id: active.id },
               search: { activity: activity.id },
             });
             return;
