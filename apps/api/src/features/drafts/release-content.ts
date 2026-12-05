@@ -4,7 +4,7 @@ import {
   parseCourses,
   scopePublishedContent,
 } from '@open-academy/engine/node';
-import { and, eq, or, sql } from 'drizzle-orm';
+import { and, eq, or } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseEnrollments, courseReleases } from '../../db/schema.js';
@@ -19,18 +19,13 @@ const releaseCoursePrefix = /^published-([0-9a-f-]{36})-([0-9]+)--/;
 const releasePrefix = ({ id, version }: z.infer<typeof releaseReference>) =>
   `published-${id}-${version}--`;
 
-export async function learnerReleaseContent(db: Database, userId: string, base: ContentIndex) {
-  const enrolled = await db
-    .select({ courseId: courseEnrollments.courseId })
-    .from(courseEnrollments)
-    .where(
-      and(
-        eq(courseEnrollments.userId, userId),
-        sql`${courseEnrollments.courseId} LIKE 'published-%'`,
-      ),
-    );
+export async function learnerReleaseContent(
+  db: Database,
+  enrolledCourseIds: string[],
+  base: ContentIndex,
+) {
   const references = new Map<string, z.infer<typeof releaseReference>>();
-  for (const { courseId } of enrolled) {
+  for (const courseId of enrolledCourseIds) {
     const match = releaseCoursePrefix.exec(courseId);
     if (!match) continue;
     const ref = releaseReference.safeParse({ id: match[1], version: match[2] });

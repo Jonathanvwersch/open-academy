@@ -1,11 +1,12 @@
 import type { ContentIndex } from '@open-academy/engine';
 import { EngineLearnerRepository, type EngineUser } from '@open-academy/engine/store';
-import { and, asc, eq, isNull, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, getTableColumns, isNull, ne, sql } from 'drizzle-orm';
 import type { Context } from 'hono';
 import { Hono } from 'hono';
 import { env } from '../config.js';
 import type { Database } from '../db/client.js';
 import { drizzleLearnerStore } from '../db/learner-store.js';
+import { publishedCourseIds } from '../db/published-enrollments.js';
 import { users, xpEvents } from '../db/schema.js';
 import { registerCourseRoutes } from '../features/course/overview-routes.js';
 import { registerLearnCourseRoutes } from '../features/course/routes.js';
@@ -48,7 +49,9 @@ export function createApiRoutes(deps: {
     if (!current) {
       current = deps
         .content()
-        .then((base) => learnerReleaseContent(deps.db, context.get('userId'), base));
+        .then((base) =>
+          learnerReleaseContent(deps.db, context.get('user').publishedCourseIds, base),
+        );
       requests.set(context, current);
     }
     return current;
@@ -67,7 +70,7 @@ export function createApiRoutes(deps: {
       context.get('user') || deps.demo
         ? [context.get('user')]
         : await db
-            .select()
+            .select({ ...getTableColumns(users), publishedCourseIds })
             .from(users)
             .where(
               and(

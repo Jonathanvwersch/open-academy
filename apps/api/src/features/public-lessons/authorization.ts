@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { and, eq, gt } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
+import { publishedCourseIds } from '../../db/published-enrollments.js';
 import { mcpCodes, mcpGrants, users } from '../../db/schema.js';
 
 export const studyPath = '/api/mcp/study';
@@ -146,6 +147,7 @@ export async function studyIdentity(
       timeZone: users.timezone,
       grant: mcpGrants.id,
       author: mcpGrants.authorEnabled,
+      publishedCourseIds,
     })
     .from(mcpGrants)
     .innerJoin(users, eq(users.id, mcpGrants.userId))

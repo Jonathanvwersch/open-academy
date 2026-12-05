@@ -1,9 +1,10 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { localDateKey } from '@open-academy/engine';
-import { and, eq, gt, gte, isNull, lt, or, sql } from 'drizzle-orm';
+import { and, eq, getTableColumns, gt, gte, isNull, lt, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { hasStudyAccess } from '../../db/guest-retention.js';
+import { publishedCourseIds } from '../../db/published-enrollments.js';
 import {
   authSessions,
   googleLoginChallenges,
@@ -32,7 +33,10 @@ export async function issueChallenge(db: Database, now: Date) {
 
 export async function sessionAccount(db: Database, token: string, now: Date) {
   const [session] = await db
-    .select({ user: users, lastSeen: authSessions.lastSeenAt })
+    .select({
+      user: { ...getTableColumns(users), publishedCourseIds },
+      lastSeen: authSessions.lastSeenAt,
+    })
     .from(authSessions)
     .innerJoin(users, eq(authSessions.userId, users.id))
     .where(and(eq(authSessions.tokenHash, digest(token)), gt(authSessions.expiresAt, now)));

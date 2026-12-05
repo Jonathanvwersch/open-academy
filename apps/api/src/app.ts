@@ -123,7 +123,8 @@ export function createApp(deps: {
           return context.json({ error: 'Too many study requests.' }, 429, { 'Retry-After': '60' });
         const studyEngine = createApiEngine({
           db: deps.db,
-          content: async () => learnerReleaseContent(deps.db, identity.id, await content()),
+          content: async () =>
+            learnerReleaseContent(deps.db, identity.publishedCourseIds, await content()),
           tutorEnabled: false,
         });
         const study = createPublicLessonsMcp(
