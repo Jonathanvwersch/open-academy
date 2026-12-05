@@ -1,12 +1,12 @@
 # Open Academy
 
-Open Academy is an engine for building adaptive courses in the style of [Math Academy](https://www.mathacademy.com). It is heavily based on Math Academy's methods, which are described in their [pedagogy page](https://www.mathacademy.com/pedagogy) and in the book _The Math Academy Way_, and it works for any subject.
+Open Academy is a free, open-source engine for building interactive courses on any subject using AI. Take a course in your browser or study with your own AI agent.
 
-You describe a subject as a graph of topics and write the lessons and questions in YAML, by hand or with an AI agent that works from your notes, textbooks and other sources. The `academy` CLI sets up the course files and checks them. The engine decides what each learner should study today, grades their answers, and schedules reviews so they keep what they learned. You can build your own web app, mobile app or CLI on top of it.
+- **Try AI Academy.** Start Machine Learning Foundations as a guest, then work through short lessons, practice questions and scheduled reviews. [Open the browser demo](https://open-academy-demo.vercel.app)
+- **Study with your AI agent.** Open **Study in AI Chat**, choose your AI app, and approve its connection. Then ask your agent to start a lesson or pick up where you left off.
+- **Build your own course.** Choose **Build your own course** from the homepage. Once connected, tell your AI what you want to learn and what you already know. Sign in and allow course editing to save a draft. Publish a version to share a link that others can use to enroll. For local files, see the [course pack guide](docs/first-course.md).
 
-The repo also includes a sample web app, a sample API and a full AI course, so you can see the whole thing working. There's a demo at [open-academy-demo.vercel.app](https://open-academy-demo.vercel.app).
-
-![The Home page](docs/images/home.png)
+![The learner study plan](docs/images/home.png)
 
 ## How the engine works
 
@@ -54,17 +54,17 @@ The [engine README](packages/engine/README.md) lists the entry points, the store
 | Path              | What's there                                                                     |
 | ----------------- | -------------------------------------------------------------------------------- |
 | `packages/engine` | The engine, the `academy` CLI and the learner simulator                          |
-| `apps/api`        | A sample API: sign-in, PostgreSQL storage and the tutor                          |
-| `apps/web`        | A sample React app built on that API                                             |
+| `apps/api`        | The API for sign-in, study records, the MCP connector and the optional tutor     |
+| `apps/web`        | The React learner app and public website                                         |
 | `content`         | A full AI course pack, from the maths through to LLMs and reinforcement learning |
 | `labs`            | Starter code and tests for the course's programming projects                     |
 | `packages/shared` | Small helpers shared by the two apps                                             |
 
 The sample app adds an optional AI tutor next to every lesson if you set an OpenAI API key. The tutor gives hints while you work on a question and walks through the solution once you've answered. Grading is done by code.
 
-### The AI course
+### AI Academy
 
-The repo includes a full AI course, from the maths up to LLMs and reinforcement learning:
+AI Academy is a free six-course curriculum in artificial intelligence:
 
 - **Mathematics for Machine Learning:** vectors, matrices, eigenvalues and SVD, derivatives and gradients, probability, maximum likelihood, entropy
 - **Machine Learning Foundations:** linear and logistic regression, loss functions, gradient descent, softmax, evaluation
@@ -77,7 +77,7 @@ The repo includes a full AI course, from the maths up to LLMs and reinforcement 
 
 ## Run it locally
 
-You need Node 24, pnpm and Docker.
+You need Node 24, pnpm 12.16.1 and Docker.
 
 ```sh
 git clone https://github.com/Jonathanvwersch/open-academy.git
@@ -86,11 +86,11 @@ pnpm bootstrap
 pnpm dev
 ```
 
-Then open http://localhost:5173. The AI course loads by default. To turn on the tutor, set `OPENAI_API_KEY` in your environment.
+Then open http://localhost:5173. AI Academy loads by default. Open [Study in AI Chat](http://localhost:5173/docs) for the connection steps. To turn on the tutor, set `OPENAI_API_KEY` in your environment.
 
 ![A lesson](docs/images/lesson.png)
 
-## Write your own course
+## Build a course locally
 
 A course pack is a folder of YAML files holding topics, lessons, questions and courses. The `academy` CLI creates a pack and checks it for mistakes.
 
@@ -107,14 +107,16 @@ You can supply notes, slides, readings or links. Tell the agent if you want it t
 pnpm academy sources add ~/Downloads/week-3-notes.pdf --pack ~/courses/organic-chemistry
 ```
 
-Your source files stay on your machine and aren't committed. [Writing your first course](docs/first-course.md) walks through it step by step.
+Your source files stay on your machine and aren't committed. The [course pack guide](docs/first-course.md) covers prerequisites, practice questions, validation and preview. AI assistants can discover the guides through the site’s root `/llms.txt`.
 
 ## Host it
 
-- **Vercel and Neon:** [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FJonathanvwersch%2Fopen-academy&env=DATABASE_URL,ACADEMY_PASSWORD&envDescription=A%20Postgres%20URL%20%28Neon%20works%29%20and%20a%20sign-in%20password%20of%20at%20least%2012%20characters&envLink=https%3A%2F%2Fgithub.com%2FJonathanvwersch%2Fopen-academy%2Fblob%2Fmain%2Fdocs%2Fself-hosting.md)
+- **Vercel and Neon:** [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FJonathanvwersch%2Fopen-academy&env=DATABASE_URL,GOOGLE_CLIENT_ID&envDescription=A%20Postgres%20URL%20%28Neon%20works%29%20and%20a%20Google%20Web%20client%20ID&envLink=https%3A%2F%2Fgithub.com%2FJonathanvwersch%2Fopen-academy%2Fblob%2Fmain%2Fdocs%2Fself-hosting.md)
 - **Your own server:** `docker compose -f deploy/docker-compose.yml up -d`
 
-[Self-hosting](docs/self-hosting.md) covers both. Each instance is for one learner and is protected by a password you choose (`ACADEMY_PASSWORD`). There's also a [public demo mode](docs/self-hosting.md#public-demo) like the one above, where each visitor gets temporary progress.
+[Self-hosting](docs/self-hosting.md) covers both. Each learner signs in with Google and has their own study history. [Public demo mode](docs/self-hosting.md#public-demo) lets visitors start as guests and save their first lesson to an account.
+
+On a public demo, **Use your own AI** lets learners study in their own AI client over MCP. They can browse public lessons or connect their profile to answer questions, take quizzes and save reviews. Their AI provider handles the conversation. [Connector setup](docs/self-hosting.md#connect-your-own-ai)
 
 [Architecture](docs/architecture.md) and [Content format](docs/CONTENT_FORMAT.md) go into more detail.
 

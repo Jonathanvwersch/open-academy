@@ -5,6 +5,8 @@ export {
   loadContentFromDirectory,
   loadContentReportFromDirectory,
   loadContentUncheckedFromDirectory,
+  parseCourses,
 } from './course/load.js';
+export { mergePublishedContent, scopePublishedContent } from './course/published-content.js';
 export type { ContentIndex, ContentIssue, ContentSourceData } from './course/types.js';
 export { contentWarnings } from './course/warnings.js';

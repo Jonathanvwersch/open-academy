@@ -4,6 +4,8 @@
   "outputDirectory": "apps/web/dist",
   "framework": null,
   "rewrites": [
+    { "source": "/.well-known/oauth-protected-resource/api/mcp/study", "destination": "/api" },
+    { "source": "/.well-known/oauth-authorization-server", "destination": "/api" },
     {
       "source": "/api/:path*",
       "destination": "/api"
@@ -17,7 +19,7 @@
     "api/index.ts": {
       "maxDuration": 120,
       "supportsCancellation": true,
-      "includeFiles": "{content/**,apps/api/dist-vercel/content.bin,apps/api/dist-vercel/prompts/**,apps/api/drizzle/**,node_modules/.pnpm/pdfjs-dist@*/node_modules/pdfjs-dist/standard_fonts/**}"
+      "includeFiles": "{content/**,docs/first-course.md,docs/CONTENT_FORMAT.md,apps/api/dist-vercel/content.bin,apps/api/dist-vercel/prompts/**,apps/api/drizzle/**,node_modules/.pnpm/pdfjs-dist@*/node_modules/pdfjs-dist/standard_fonts/**}"
     }
   },
   "git": {

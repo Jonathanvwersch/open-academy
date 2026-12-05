@@ -33,7 +33,7 @@ describe('API request boundaries', () => {
       { 'sec-fetch-site': 'cross-site' },
       { 'sec-fetch-site': 'same-site' },
     ]) {
-      const response = await app.request('/api/auth/login', {
+      const response = await app.request('/api/auth/logout', {
         method: 'POST',
         headers,
         body: '{}',
@@ -47,7 +47,7 @@ describe('API request boundaries', () => {
       { origin: 'http://localhost', 'sec-fetch-site': 'same-origin' },
       {},
     ]) {
-      const response = await app.request('/api/auth/login', {
+      const response = await app.request('/api/auth/logout', {
         method: 'POST',
         headers,
         body: '{}',
@@ -58,7 +58,7 @@ describe('API request boundaries', () => {
 
   it('allows Vite proxy writes using browser fetch metadata or the original Host', async () => {
     for (const metadata of <Record<string, string>[]>[{}, { 'sec-fetch-site': 'same-origin' }]) {
-      const response = await app.request('http://localhost:3002/api/auth/login', {
+      const response = await app.request('http://localhost:3002/api/auth/logout', {
         method: 'POST',
         headers: { origin: 'http://localhost:5174', host: 'localhost:5174', ...metadata },
         body: '{}',
@@ -69,7 +69,7 @@ describe('API request boundaries', () => {
 
   it('allows same-origin browser writes behind HTTPS termination', async () => {
     for (const metadata of <Record<string, string>[]>[{}, { 'sec-fetch-site': 'same-origin' }]) {
-      const response = await app.request('http://academy.example/api/auth/login', {
+      const response = await app.request('http://academy.example/api/auth/logout', {
         method: 'POST',
         headers: { origin: 'https://academy.example', 'x-forwarded-proto': 'https', ...metadata },
         body: '{}',
@@ -79,14 +79,14 @@ describe('API request boundaries', () => {
   });
 
   it('rejects malformed JSON before a route can apply defaults', async () => {
-    const response = await app.request('/api/auth/login', { method: 'POST', body: '{' });
+    const response = await app.request('/api/auth/logout', { method: 'POST', body: '{' });
     expect(response.status).toBe(400);
   });
 
   it('bounds JSON requests before parsing', async () => {
-    const response = await app.request('/api/auth/login', {
+    const response = await app.request('/api/auth/logout', {
       method: 'POST',
-      body: JSON.stringify({ password: 'x'.repeat(1024 * 1024) }),
+      body: JSON.stringify({ padding: 'x'.repeat(1024 * 1024) }),
     });
     expect(response.status).toBe(413);
   });

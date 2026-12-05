@@ -18,7 +18,7 @@ export function AcademyMascot({
       }
       className={className}
     >
-      <ellipse cx="79" cy="137" rx="54" ry="5" fill="#e9e7dd" />
+      <ellipse cx="79" cy="137" rx="54" ry="5" fill="var(--mascot-shadow, #e9e7dd)" />
       <g fill="#7d8760" stroke="#515d3d" strokeWidth="2.5" strokeLinejoin="round">
         <path d="M46 105 43 125Q43 130 51 130H60L63 107Z" />
         <path d="M88 107 87 125Q87 130 95 130H103L106 105Z" />

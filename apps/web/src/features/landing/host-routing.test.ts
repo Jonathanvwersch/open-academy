@@ -15,7 +15,7 @@ const resolve = (
   });
 
 describe('resolveHostRoute', () => {
-  it.each(['/', '/courses', '/how-it-works/'])(
+  it.each(['/', '/courses', '/ai', '/ai/courses/', '/ai/demo', '/catalog', '/how-it-works/'])(
     'renders public site path %s without auth',
     (pathname) => {
       expect(resolve({ role: 'site', pathname })).toEqual({ type: 'render', auth: undefined });
@@ -40,6 +40,21 @@ describe('resolveHostRoute', () => {
     expect(resolve({ role: 'site', pathname: '/login' })).toEqual({
       type: 'redirect',
       href: 'https://app.openacademy.dev/login',
+      reloadDocument: true,
+    });
+  });
+
+  it('opens a public sign-in link on the same host that saves the guest lesson', () => {
+    expect(
+      resolve({
+        role: 'combined',
+        pathname: '/login',
+        search: '?redirect=%2Fprogress',
+        signInUrl: (path) => `https://learn.example.org${path}`,
+      }),
+    ).toEqual({
+      type: 'redirect',
+      href: 'https://learn.example.org/login?redirect=%2Fprogress',
       reloadDocument: true,
     });
   });
@@ -77,6 +92,24 @@ describe('resolveHostRoute', () => {
     });
   });
 
+  it.each(['/ai', '/ai/courses', '/ai/demo', '/catalog'])(
+    'sends app visitors on %s to the public site',
+    (pathname) => {
+      expect(resolve({ role: 'app', pathname, search: '?ref=launch' })).toEqual({
+        type: 'redirect',
+        href: siteUrl(`${pathname}?ref=launch`),
+        reloadDocument: true,
+      });
+    },
+  );
+
+  it.each(['/ai/', '/ai/courses', '/ai/demo/', '/catalog'])(
+    'renders combined-host public page %s before auth',
+    (pathname) => {
+      expect(resolve({ role: 'combined', pathname })).toEqual({ type: 'render', auth: undefined });
+    },
+  );
+
   it('renders signed-in app routes', () => {
     const auth = { authRequired: true, authenticated: true };
     expect(resolve({ role: 'app', pathname: '/lessons/vectors', auth })).toEqual({
@@ -85,14 +118,9 @@ describe('resolveHostRoute', () => {
     });
   });
 
-  it('redirects passwordless app visitors away from login', () => {
-    expect(
-      resolve({
-        role: 'app',
-        pathname: '/login',
-        auth: { authRequired: false, authenticated: false },
-      }),
-    ).toEqual({ type: 'redirect', to: '/' });
+  it('keeps login available before the app has a Google client ID', () => {
+    const auth = { authRequired: false, authenticated: false };
+    expect(resolve({ role: 'app', pathname: '/login', auth })).toEqual({ type: 'render', auth });
   });
 
   it('redirects signed-in app users away from login', () => {

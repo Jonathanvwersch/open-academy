@@ -1,0 +1,255 @@
+import { and, eq, gt, lt, or } from 'drizzle-orm';
+import type { Context, Hono } from 'hono';
+import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
+import { html } from 'hono/html';
+import { z } from 'zod';
+import type { Database } from '../../db/client.js';
+import { mcpClients, mcpCodes, mcpGrants } from '../../db/schema.js';
+import type { ApiEnv } from '../../http/context.js';
+import {
+  authorizationRequest,
+  callback,
+  digest,
+  exchange,
+  issueCode,
+  loopback,
+  refreshSeconds,
+  secret,
+  studyPath,
+  studyScope,
+  tokenRequest,
+} from './authorization.js';
+
+const base = '/api/mcp/oauth';
+export const authorizePath = `${base}/authorize`;
+export const metadataPath = '/.well-known/oauth-protected-resource/api/mcp/study';
+type Dependencies = { db: Database; origin?: string; now: () => Date; ip: (c: Context) => string };
+
+export function connectorOrigin(c: Context, configured?: string) {
+  if (configured) return configured;
+  const url = new URL(c.req.url);
+  url.host = c.req.header('Host') ?? url.host;
+  if (loopback(url.hostname)) return url.origin;
+}
+
+// Limits are per warm server instance. A deployment-wide quota belongs at the ingress.
+export function rateLimit(max: number, interval: number) {
+  const counts = new Map<string, { count: number; until: number }>();
+  let nextSweep = 0;
+  return (key: string, now: number) => {
+    if (now >= nextSweep) {
+      for (const [k, v] of counts) if (v.until <= now) counts.delete(k);
+      nextSweep = now + interval;
+    }
+    const last = counts.get(key);
+    if (last && last.until > now) return ++last.count <= max;
+    counts.set(key, { count: 1, until: now + interval });
+    return true;
+  };
+}
+
+export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies) {
+  const registrationLimit = rateLimit(30, 3600_000);
+  const tokenLimit = rateLimit(120, 60_000);
+  const resourceMetadata = (c: Context) => {
+    const origin = connectorOrigin(c, deps.origin);
+    if (!origin) return c.json({ error: 'Connector origin is not configured.' }, 503);
+    return c.json({
+      resource: origin + studyPath,
+      authorization_servers: [origin],
+      scopes_supported: [studyScope],
+      bearer_methods_supported: ['header'],
+      resource_name: 'Open Academy study',
+    });
+  };
+  app.get(metadataPath, resourceMetadata);
+  app.get(`${base}/resource`, resourceMetadata);
+  app.get('/.well-known/oauth-authorization-server', (c) => {
+    const origin = connectorOrigin(c, deps.origin);
+    if (!origin) return c.json({ error: 'Connector origin is not configured.' }, 503);
+    return c.json({
+      issuer: origin,
+      authorization_response_iss_parameter_supported: true,
+      authorization_endpoint: origin + authorizePath,
+      token_endpoint: `${origin + base}/token`,
+      registration_endpoint: `${origin + base}/register`,
+      revocation_endpoint: `${origin + base}/revoke`,
+      response_types_supported: ['code'],
+      grant_types_supported: ['authorization_code', 'refresh_token'],
+      token_endpoint_auth_methods_supported: ['none'],
+      scopes_supported: [studyScope],
+      code_challenge_methods_supported: ['S256'],
+    });
+  });
+  app.post(`${base}/register`, async (c) => {
+    if (!registrationLimit(deps.ip(c), +deps.now()))
+      return c.json({ error: 'temporarily_unavailable' }, 429, { 'Retry-After': '3600' });
+    const registration = z
+      .object({
+        client_name: z.string().trim().min(1).max(120).default('MCP client'),
+        redirect_uris: z.array(callback).min(1).max(8),
+        token_endpoint_auth_method: z.literal('none').default('none'),
+        grant_types: z.array(z.enum(['authorization_code', 'refresh_token'])).optional(),
+        response_types: z.array(z.literal('code')).optional(),
+        scope: z.literal(studyScope).optional(),
+      })
+      .safeParse(await c.req.json().catch(() => null));
+    if (!registration.success) return c.json({ error: 'invalid_client_metadata' }, 400);
+    const data = registration.data;
+    const [client] = await deps.db
+      .insert(mcpClients)
+      .values({ name: data.client_name, redirectUris: data.redirect_uris })
+      .returning({ id: mcpClients.id });
+    return c.json({ ...data, client_id: client.id }, 201);
+  });
+  app.post(`${base}/token`, async (c) => {
+    const origin = connectorOrigin(c, deps.origin);
+    if (!origin) return c.json({ error: 'temporarily_unavailable' }, 503);
+    if (!tokenLimit(deps.ip(c), +deps.now()))
+      return c.json({ error: 'temporarily_unavailable' }, 429, { 'Retry-After': '60' });
+    const request = tokenRequest.safeParse(await c.req.parseBody().catch(() => ({})));
+    if (!request.success) return c.json({ error: 'invalid_request' }, 400);
+    const tokens = await exchange(deps.db, request.data, origin + studyPath, deps.now());
+    return tokens ? c.json(tokens) : c.json({ error: 'invalid_grant' }, 400);
+  });
+  app.post(`${base}/revoke`, async (c) => {
+    const body = z
+      .object({ client_id: z.uuid(), token: z.string().min(1).max(256) })
+      .safeParse(await c.req.parseBody().catch(() => ({})));
+    if (!body.success) return c.json({ error: 'invalid_request' }, 400);
+    const hash = digest(body.data.token);
+    await deps.db
+      .delete(mcpGrants)
+      .where(
+        and(
+          eq(mcpGrants.clientId, body.data.client_id),
+          or(eq(mcpGrants.refreshHash, hash), eq(mcpGrants.accessHash, hash)),
+        ),
+      );
+    return c.body(null, 200);
+  });
+}
+
+// This route runs after the normal learner resolver. The authorization decision belongs to the browser.
+export function registerConnectorConsent(
+  app: Hono<ApiEnv>,
+  deps: Dependencies & { googleSignIn: boolean },
+) {
+  app.on(['GET', 'POST'], authorizePath, async (c) => {
+    c.header('Referrer-Policy', 'no-referrer');
+    const origin = connectorOrigin(c, deps.origin);
+    const parsed = authorizationRequest.safeParse(c.req.query());
+    if (!origin || !parsed.success || parsed.data.resource !== origin + studyPath)
+      return c.text('Invalid authorization request. Reconnect from your AI app.', 400);
+    const request = parsed.data;
+    const [client] = await deps.db
+      .select()
+      .from(mcpClients)
+      .where(eq(mcpClients.id, request.client_id));
+    if (!client?.redirectUris.includes(request.redirect_uri))
+      return c.text('Unregistered callback address.', 400);
+    const callbackOrigin = new URL(request.redirect_uri).origin;
+    // Browsers also apply form-action to the redirect after the learner submits consent.
+    c.header(
+      'Content-Security-Policy',
+      `default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self' ${callbackOrigin}; frame-ancestors 'none'; base-uri 'none'`,
+    );
+    const fingerprint = digest(JSON.stringify(request));
+    const cookie = `academy_mcp_${fingerprint.slice(0, 12)}`;
+    const options = {
+      httpOnly: true,
+      secure: origin.startsWith('https:'),
+      sameSite: 'Lax' as const,
+      path: authorizePath,
+      maxAge: 600,
+    };
+    if (c.req.method === 'GET') {
+      const csrf = secret();
+      setCookie(c, cookie, digest(csrf + fingerprint + c.get('user').id), options);
+      return c.html(html`<!doctype html>
+        <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Connect to Open Academy</title>
+            <link rel="stylesheet" href="/connector/consent.css">
+          </head>
+          <body><main>
+            <section aria-labelledby="consent-title">
+              <header><img src="/favicon.svg" alt="" width="32" height="32">Open Academy</header>
+              <div class="consent">
+                <h1 id="consent-title">Connect your<br>study progress?</h1>
+                <p><strong>${client.name}</strong> can read your course progress, update study settings, save private lessons and notes, submit answers, and start quizzes.</p>
+                ${
+                  c.get('signedIn')
+                    ? html`<p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`
+                    : html`<p class="identity">As a guest, you may lose access to your progress if you clear your browser data or switch devices.</p>`
+                }
+                <form method="post">
+                  <input type="hidden" name="csrf" value="${csrf}">
+                  ${!c.get('signedIn') && deps.googleSignIn ? html`<a class="primary" href="/login?redirect=${encodeURIComponent(authorizePath + new URL(c.req.url).search)}">Sign in with Google</a>` : ''}
+                  <button class="${c.get('signedIn') || !deps.googleSignIn ? 'primary' : ''}" name="decision" value="allow">${c.get('signedIn') ? 'Connect' : 'Connect as guest'}</button>
+                  <button class="cancel" name="decision" value="deny">Cancel</button>
+                </form>
+              </div>
+              <footer><a href="/privacy.html" target="_blank" rel="noreferrer">Privacy</a></footer>
+            </section>
+            <div class="art" aria-hidden="true"><img src="/connector/academy-door.svg" alt=""></div>
+          </main></body>
+        </html>`);
+    }
+    const body = await c.req.parseBody();
+    if (
+      typeof body.csrf !== 'string' ||
+      !['allow', 'deny'].includes(String(body.decision)) ||
+      getCookie(c, cookie) !== digest(body.csrf + fingerprint + c.get('user').id)
+    )
+      return c.text('Connection request expired. Reconnect from your AI app.', 403);
+    deleteCookie(c, cookie, { path: authorizePath });
+    const redirect = new URL(request.redirect_uri);
+    redirect.searchParams.set('iss', origin);
+    if (request.state !== undefined) redirect.searchParams.set('state', request.state);
+    if (body.decision === 'deny') redirect.searchParams.set('error', 'access_denied');
+    else {
+      const now = deps.now();
+      await deps.db.delete(mcpCodes).where(lt(mcpCodes.expiresAt, now));
+      redirect.searchParams.set('code', await issueCode(deps.db, c.get('user').id, request, now));
+      if (!c.get('signedIn'))
+        setCookie(c, 'academy_demo', c.get('user').id, {
+          ...options,
+          path: '/',
+          maxAge: refreshSeconds,
+        });
+    }
+    return c.redirect(redirect.href, 303);
+  });
+  app.get('/api/mcp/connections', async (c) =>
+    c.json(
+      await deps.db
+        .select({ id: mcpGrants.id, name: mcpClients.name, authorEnabled: mcpGrants.authorEnabled })
+        .from(mcpGrants)
+        .innerJoin(mcpClients, eq(mcpGrants.clientId, mcpClients.id))
+        .where(and(eq(mcpGrants.userId, c.get('user').id), gt(mcpGrants.refreshUntil, deps.now()))),
+    ),
+  );
+  app.put('/api/mcp/connections/:id', async (c) => {
+    if (!c.get('signedIn')) return c.json({ error: 'Sign in to enable course editing.' }, 403);
+    const id = z.uuid().safeParse(c.req.param('id'));
+    const body = z.strictObject({ authorEnabled: z.boolean() }).safeParse(await c.req.json());
+    if (!id.success || !body.success) return c.json({ error: 'Invalid permission change.' }, 400);
+    const changed = await deps.db
+      .update(mcpGrants)
+      .set(body.data)
+      .where(and(eq(mcpGrants.userId, c.get('user').id), eq(mcpGrants.id, id.data)))
+      .returning({ id: mcpGrants.id });
+    return changed.length ? c.body(null, 204) : c.notFound();
+  });
+  app.delete('/api/mcp/connections/:id', async (c) => {
+    const id = z.uuid().safeParse(c.req.param('id'));
+    if (!id.success) return c.notFound();
+    await deps.db
+      .delete(mcpGrants)
+      .where(and(eq(mcpGrants.userId, c.get('user').id), eq(mcpGrants.id, id.data)));
+    return c.body(null, 204);
+  });
+}

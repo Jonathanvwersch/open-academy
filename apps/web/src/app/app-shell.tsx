@@ -9,7 +9,8 @@ import { PageSkeleton } from '../components/skeletons.js';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '../components/ui/sidebar.js';
 import { TooltipProvider } from '../components/ui/tooltip.js';
 import { authQueryOptions } from '../features/auth/queries.js';
-import { isPublicPath, normalizePath, PUBLIC_PATHS } from '../features/landing/public-paths.js';
+import { SaveProgressPrompt } from '../features/auth/save-progress-prompt.js';
+import { isPublicOnlyPath, isPublicPath, normalizePath } from '../features/landing/public-paths.js';
 import { TutorContextProvider } from '../features/tutor/tutor-sidebar.js';
 import { hasAppShellHint } from '../lib/app-shell-hint.js';
 import { readBrowserStorage, writeBrowserStorage } from '../lib/browser-storage.js';
@@ -135,7 +136,7 @@ export function RootLayout() {
   if (
     role === 'site' ||
     normalizedPath === '/login' ||
-    normalizedPath === PUBLIC_PATHS.howItWorks ||
+    isPublicOnlyPath(pathname) ||
     isSignedOutPublicPath
   ) {
     return (
@@ -173,14 +174,14 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
           >
             {!isQuiz && me?.demo ? (
               <div className="border-b border-border px-4 py-2 text-xs text-muted-foreground sm:px-6">
-                Demo: your progress stays in this browser for {me.demo.ttlHours} hours, then it's
-                deleted.{' '}
-                <a
-                  className="underline underline-offset-2"
-                  href="https://github.com/Jonathanvwersch/open-academy/blob/main/docs/self-hosting.md"
-                >
-                  Run your own
-                </a>
+                Guest progress is linked to this browser. Clearing site data can make you lose
+                access. Without a connected AI agent or account, the demo expires {me.demo.ttlHours}{' '}
+                hours after you start.
+                {me.googleSignIn ? (
+                  <Link className="ml-3 underline underline-offset-2" to="/login">
+                    Sign in to save your progress
+                  </Link>
+                ) : null}
               </div>
             ) : null}
             <div
@@ -191,6 +192,12 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
               className={pageFrameClassName(pathname)}
             >
               <LearningActivityContext.Provider value={setLearningActivity}>
+                {me?.demo && me.firstCompletedLessonId ? (
+                  <SaveProgressPrompt
+                    key={me.firstCompletedLessonId}
+                    lessonId={me.firstCompletedLessonId}
+                  />
+                ) : null}
                 <Outlet />
               </LearningActivityContext.Provider>
             </div>

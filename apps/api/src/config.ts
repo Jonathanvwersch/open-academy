@@ -1,4 +1,5 @@
 import { config } from 'dotenv';
+import { googleSignIn } from './features/auth/google.js';
 import { repositoryPath } from './paths.js';
 
 config({ path: repositoryPath('.env'), quiet: true });
@@ -12,7 +13,24 @@ const envSchema = z.object({
     .url()
     .default('postgres://academy:academy@localhost:5433/academy_test'),
   PORT: z.coerce.number().int().positive().default(3001),
-  ACADEMY_PASSWORD: z.string().max(200).optional(),
+  ACADEMY_MCP_ORIGIN: z
+    .url()
+    .refine((value) => {
+      const url = new URL(value);
+      return (
+        value === url.origin &&
+        (url.protocol === 'https:' ||
+          (url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)))
+      );
+    }, 'Use a canonical HTTPS origin or a loopback origin for local development.')
+    .optional(),
+  GOOGLE_CLIENT_ID: z.preprocess(
+    (value) => (value === '' ? undefined : value),
+    z
+      .string()
+      .regex(/^[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/)
+      .optional(),
+  ),
   ACADEMY_DEMO: z
     .string()
     .optional()
@@ -25,15 +43,12 @@ const envSchema = z.object({
 
 export const env = envSchema.parse(process.env);
 
-export function productionAuth(demo: boolean, password?: string) {
-  if (demo && password) {
-    throw new Error('ACADEMY_DEMO and ACADEMY_PASSWORD cannot both be set.');
-  }
-  if (demo) return null;
-  if (!password || password.length < 12) {
+export function configuredAuth(demo: boolean, clientId?: string, production = true) {
+  if (clientId) return googleSignIn(clientId);
+  if ((!demo && production) || process.env.ACADEMY_PASSWORD) {
     throw new Error(
-      'ACADEMY_PASSWORD must be set to at least 12 characters before starting production.',
+      'Set GOOGLE_CLIENT_ID to enable Google sign-in. Remove the previous ACADEMY_PASSWORD setting.',
     );
   }
-  return { password };
+  return null;
 }

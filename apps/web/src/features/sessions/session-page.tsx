@@ -360,12 +360,21 @@ export function SessionPage() {
 
   if (!activity || activityTitle === undefined) {
     return (
-      <SessionCompletion
-        xp={sessionQuery.data.xp}
-        onFinish={endSession}
-        finishing={endingSession}
-        error={endSessionError}
-      />
+      <div className="space-y-4">
+        {sessionQuery.data.returnCourse && (
+          <Button asChild>
+            <Link to="/courses/$courseId" params={{ courseId: sessionQuery.data.returnCourse }}>
+              Continue your original course
+            </Link>
+          </Button>
+        )}
+        <SessionCompletion
+          xp={sessionQuery.data.xp}
+          onFinish={endSession}
+          finishing={endingSession}
+          error={endSessionError}
+        />
+      </div>
     );
   }
   if (activity.kind === 'mixed_quiz') {

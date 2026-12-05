@@ -66,6 +66,7 @@ export interface PaperTutorContext {
 
 export interface TutorStatus {
   tutorEnabled: boolean;
+  publicLessonsMcp?: string;
 }
 
 export interface TutorThreadSummary {

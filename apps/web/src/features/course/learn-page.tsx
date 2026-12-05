@@ -11,6 +11,7 @@ import { useStartSession } from '../sessions/start-session.js';
 import { CourseStartCard } from './course-start-card.js';
 import { LearnProgressCard } from './learn-progress-card.js';
 import { coursesQueryOptions, invalidateSessionPlanQueries, learnQueryOptions } from './queries.js';
+import { SavedWork } from './saved-work.js';
 
 function formatXp(amount: number) {
   return `${amount < 0 ? '−' : '+'}${Math.abs(amount)}`;
@@ -72,6 +73,7 @@ export function LearnPage() {
   if (today.needsCourseChoice) {
     return (
       <section className="space-y-6">
+        <SavedWork />
         <h1 className="sr-only">Learn</h1>
         <Card>
           <CardHeader>
@@ -112,6 +114,7 @@ export function LearnPage() {
   if (today.courseStart.needed && courseToStart) {
     return (
       <section className="space-y-6">
+        <SavedWork />
         <h1 className="sr-only">Learn</h1>
         <CourseStartCard
           courseId={courseToStart.id}
@@ -124,6 +127,7 @@ export function LearnPage() {
 
   return (
     <section className="space-y-6">
+      <SavedWork />
       <h1 className="sr-only">Learn</h1>
       <StreakCard streak={data.streak} />
       <div className="grid gap-5 @min-[40rem]/page:grid-cols-2 @min-[40rem]/page:items-start">

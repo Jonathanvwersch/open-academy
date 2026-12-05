@@ -3,6 +3,15 @@ title: LLM Inference
 description: "You'll learn how memory bandwidth and KV-cache size can limit inference performance. You'll study caching, quantisation, speculative decoding and batching, and see how ML compilers generate GPU kernels."
 subject: ai
 application_practice: true
+entrySkills:
+  - skill: "Trace how a language model uses earlier tokens to generate the next one."
+    topicId: autoregressive-lm
+  - skill: "Follow the roles of queries, keys and values in attention."
+    topicId: attention
+outcomes:
+  - "Calculate throughput and time to first token from request timings."
+  - "Implement a KV cache and verify its predictions against full-prefix decoding."
+  - "Store decoder weights as INT8 and measure the change in storage and output quality."
 units:
   - title: Inference
     intro: "You'll learn how memory bandwidth and KV-cache size can limit inference performance. You'll study caching, quantisation, speculative decoding and batching, and see how ML compilers generate GPU kernels."

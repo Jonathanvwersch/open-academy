@@ -1,14 +1,17 @@
 import type { ContentIndex } from '@open-academy/engine';
 import { EngineLearnerRepository, type EngineUser } from '@open-academy/engine/store';
-import { and, asc, eq, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, getTableColumns, isNull, ne, sql } from 'drizzle-orm';
 import type { Context } from 'hono';
 import { Hono } from 'hono';
 import { env } from '../config.js';
 import type { Database } from '../db/client.js';
 import { drizzleLearnerStore } from '../db/learner-store.js';
+import { publishedCourseIds } from '../db/published-enrollments.js';
 import { users, xpEvents } from '../db/schema.js';
 import { registerCourseRoutes } from '../features/course/overview-routes.js';
 import { registerLearnCourseRoutes } from '../features/course/routes.js';
+import { learnerReleaseContent } from '../features/drafts/release-content.js';
+import { registerDraftRoutes } from '../features/drafts/routes.js';
 import { registerExercisesRoutes } from '../features/exercises/routes.js';
 import { registerLessonsRoutes } from '../features/lessons/review-routes.js';
 import { registerLessonRunRoutes } from '../features/lessons/run-routes.js';
@@ -33,35 +36,50 @@ import { createApiEngine, fsrsFuzzEnabled } from './engine.js';
 import { isValidTimeZone, requestNow } from './request-context.js';
 export function createApiRoutes(deps: {
   db: Database;
-  content?: ContentIndex;
+  content: () => Promise<ContentIndex>;
+  publicLessonsMcp?: string;
   tutorProvider?: TutorProvider | null;
   paperFetcher?: PaperFetcher;
   demo?: { ttlHours: number } | null;
 }) {
   const api = new Hono<ApiEnv>();
-  let contentPromise: Promise<ContentIndex> | undefined;
-  const content = () => {
-    contentPromise ??= deps.content
-      ? Promise.resolve(deps.content)
-      : import('../content/load.js')
-          .then(({ loadContent }) => loadContent())
-          .catch((error) => {
-            contentPromise = undefined;
-            throw error;
-          });
-    return contentPromise;
+  const requests = new WeakMap<Context<ApiEnv>, Promise<ContentIndex>>();
+  const content = (context: Context<ApiEnv>) => {
+    let current = requests.get(context);
+    if (!current) {
+      current = deps
+        .content()
+        .then((base) =>
+          learnerReleaseContent(deps.db, context.get('user').publishedCourseIds, base),
+        );
+      requests.set(context, current);
+    }
+    return current;
   };
   const db = deps.db;
   const tutorProvider =
     deps.tutorProvider === undefined
       ? process.env.ACADEMY_E2E === '1'
         ? new E2ETutorProvider()
-        : createTutorProvider({ apiKey: env.OPENAI_API_KEY, model: env.OPENAI_MODEL })
+        : deps.demo
+          ? null
+          : createTutorProvider({ apiKey: env.OPENAI_API_KEY, model: env.OPENAI_MODEL })
       : deps.tutorProvider;
   api.use('*', async (context, next) => {
-    const [user] = deps.demo
-      ? [context.get('user')]
-      : await db.select().from(users).orderBy(asc(users.createdAt), asc(users.id)).limit(1);
+    const [user] =
+      context.get('user') || deps.demo
+        ? [context.get('user')]
+        : await db
+            .select({ ...getTableColumns(users), publishedCourseIds })
+            .from(users)
+            .where(
+              and(
+                isNull(users.googleSubject),
+                sql`coalesce(${users.prefs}->>'demo', 'false') <> 'true'`,
+              ),
+            )
+            .orderBy(asc(users.createdAt), asc(users.id))
+            .limit(1);
     if (!user) {
       return context.json({ error: 'Seed the default learner before using the API.' }, 503);
     }
@@ -96,7 +114,7 @@ export function createApiRoutes(deps: {
       drizzleLearnerStore(db, { schedulerTimezone: context.get('user').timezone ?? 'UTC' }),
       context.get('userId'),
       context.get('user') as EngineUser,
-      { load: content, now: () => requestNow(context) },
+      { load: () => content(context), now: () => requestNow(context) },
       fsrsFuzzEnabled(),
     );
   const tutor = (context: Context<ApiEnv>) =>
@@ -108,12 +126,15 @@ export function createApiRoutes(deps: {
       env.TUTOR_DAILY_CALL_CAP,
       context.get('timeZone'),
     );
-  const engine = createApiEngine({ db, content, tutorEnabled: tutorProvider !== null });
   const learner = (
     context: Context<ApiEnv>,
     { grade, hasTutorReply, generateHint, tutorPaper, judgeExplanation }: LearnerOptions = {},
   ) =>
-    engine.learner({
+    createApiEngine({
+      db,
+      content: () => content(context),
+      tutorEnabled: tutorProvider !== null,
+    }).learner({
       id: context.get('userId'),
       timeZone: context.get('timeZone'),
       now: () => requestNow(context),
@@ -135,8 +156,9 @@ export function createApiRoutes(deps: {
   registerLessonRunRoutes(api, {
     ...services,
   });
+  registerDraftRoutes(api, services);
   registerLearnCourseRoutes(api, services);
-  registerTutorThreadRoutes(api, services);
+  registerTutorThreadRoutes(api, { ...services, publicLessonsMcp: deps.publicLessonsMcp });
   registerPaperRoutes(api, {
     ...services,
     paperFetcher: deps.paperFetcher,

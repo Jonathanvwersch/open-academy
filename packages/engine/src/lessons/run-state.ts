@@ -116,6 +116,7 @@ export async function readLessonState(
               (row) =>
                 row.practiceOnly &&
                 row.knowledgePointId === knowledgePoint.id &&
+                row.correct !== null &&
                 row.answeredAt !== null &&
                 row.answeredAt > latestQuizSubmittedAt,
             ).length,

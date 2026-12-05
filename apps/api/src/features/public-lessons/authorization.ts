@@ -1,0 +1,162 @@
+import { createHash, randomBytes } from 'node:crypto';
+import { and, eq, gt } from 'drizzle-orm';
+import { z } from 'zod';
+import type { Database } from '../../db/client.js';
+import { publishedCourseIds } from '../../db/published-enrollments.js';
+import { mcpCodes, mcpGrants, users } from '../../db/schema.js';
+
+export const studyPath = '/api/mcp/study';
+export const studyScope = 'study';
+export const refreshSeconds = 90 * 86400;
+const accessSeconds = 3600;
+export const digest = (value: string) => createHash('sha256').update(value).digest('base64url');
+export const secret = () => randomBytes(32).toString('base64url');
+export const loopback = (host: string) => ['localhost', '127.0.0.1', '[::1]'].includes(host);
+export const callback = z
+  .url()
+  .max(2048)
+  .refine((value) => {
+    const url = new URL(value);
+    return (
+      !url.username &&
+      !url.password &&
+      !url.hash &&
+      (url.protocol === 'https:' || (url.protocol === 'http:' && loopback(url.hostname)))
+    );
+  });
+export const authorizationRequest = z.object({
+  response_type: z.literal('code'),
+  client_id: z.uuid(),
+  redirect_uri: callback,
+  resource: z.url(),
+  scope: z.literal(studyScope).default(studyScope),
+  code_challenge_method: z.literal('S256'),
+  code_challenge: z.string().regex(/^[\w-]{43}$/),
+  state: z.string().max(2048).optional(),
+});
+export type AuthorizationRequest = z.infer<typeof authorizationRequest>;
+export const tokenRequest = z.discriminatedUnion('grant_type', [
+  z.object({
+    grant_type: z.literal('authorization_code'),
+    client_id: z.uuid(),
+    code: z.string().max(256),
+    code_verifier: z.string().regex(/^[a-zA-Z0-9._~-]{43,128}$/),
+    redirect_uri: callback,
+    resource: z.url().optional(),
+  }),
+  z.object({
+    grant_type: z.literal('refresh_token'),
+    client_id: z.uuid(),
+    refresh_token: z.string().max(256),
+    resource: z.url().optional(),
+    scope: z.literal(studyScope).optional(),
+  }),
+]);
+
+export async function issueCode(
+  db: Database,
+  userId: string,
+  request: AuthorizationRequest,
+  now: Date,
+) {
+  const code = secret();
+  await db.insert(mcpCodes).values({
+    hash: digest(code),
+    clientId: request.client_id,
+    userId,
+    redirectUri: request.redirect_uri,
+    resource: request.resource,
+    challenge: request.code_challenge,
+    expiresAt: new Date(+now + 300_000),
+  });
+  return code;
+}
+
+export async function exchange(
+  db: Database,
+  input: z.infer<typeof tokenRequest>,
+  resource: string,
+  now: Date,
+) {
+  if (input.resource !== undefined && input.resource !== resource) return;
+  const access = secret();
+  const refresh = secret();
+  const replacement = {
+    accessHash: digest(access),
+    refreshHash: digest(refresh),
+    accessUntil: new Date(+now + accessSeconds * 1000),
+    refreshUntil: new Date(+now + refreshSeconds * 1000),
+  };
+  const issued = await db.transaction(async (tx) => {
+    if (input.grant_type === 'refresh_token') {
+      const [updated] = await tx
+        .update(mcpGrants)
+        .set(replacement)
+        .where(
+          and(
+            eq(mcpGrants.refreshHash, digest(input.refresh_token)),
+            eq(mcpGrants.clientId, input.client_id),
+            eq(mcpGrants.resource, resource),
+            gt(mcpGrants.refreshUntil, now),
+          ),
+        )
+        .returning({ id: mcpGrants.id });
+      return updated;
+    }
+    const [code] = await tx
+      .delete(mcpCodes)
+      .where(
+        and(
+          eq(mcpCodes.hash, digest(input.code)),
+          eq(mcpCodes.clientId, input.client_id),
+          eq(mcpCodes.redirectUri, input.redirect_uri),
+          eq(mcpCodes.resource, resource),
+          eq(mcpCodes.challenge, digest(input.code_verifier)),
+          gt(mcpCodes.expiresAt, now),
+        ),
+      )
+      .returning();
+    if (!code) return;
+    const [grant] = await tx
+      .insert(mcpGrants)
+      .values({ ...replacement, resource, clientId: code.clientId, userId: code.userId })
+      .returning({ id: mcpGrants.id });
+    return grant;
+  });
+  if (issued)
+    return {
+      access_token: access,
+      refresh_token: refresh,
+      token_type: 'Bearer',
+      expires_in: accessSeconds,
+      scope: studyScope,
+    };
+}
+
+export async function studyIdentity(
+  db: Database,
+  authorization: string | undefined,
+  resource: string,
+  now: Date,
+) {
+  const match = /^Bearer ([\w-]{43})$/i.exec(authorization ?? '');
+  if (!match) return;
+  const [identity] = await db
+    .select({
+      id: users.id,
+      timeZone: users.timezone,
+      grant: mcpGrants.id,
+      author: mcpGrants.authorEnabled,
+      publishedCourseIds,
+    })
+    .from(mcpGrants)
+    .innerJoin(users, eq(users.id, mcpGrants.userId))
+    .where(
+      and(
+        eq(mcpGrants.accessHash, digest(match[1])),
+        eq(mcpGrants.resource, resource),
+        gt(mcpGrants.accessUntil, now),
+      ),
+    );
+  return identity;
+}

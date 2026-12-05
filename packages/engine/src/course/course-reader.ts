@@ -26,6 +26,7 @@ export class CourseReader {
   constructor(
     readonly store: CourseStore,
     readonly input: CourseReadInput,
+    private readonly prepareDemoCourse = false,
   ) {}
 
   settings() {
@@ -52,10 +53,18 @@ export class CourseReader {
   studyCourseIds() {
     const { userId, content, now } = this.input;
     this.studyCourseIdsPromise ??= this.settings().then((settings) =>
-      studyCourseIds(this.store, userId, content, now, settings, (refresh) => {
-        if (refresh) this.enrollmentPromise = undefined;
-        return this.enrollments();
-      }),
+      studyCourseIds(
+        this.store,
+        userId,
+        content,
+        now,
+        settings,
+        (refresh) => {
+          if (refresh) this.enrollmentPromise = undefined;
+          return this.enrollments();
+        },
+        this.prepareDemoCourse,
+      ),
     );
     return this.studyCourseIdsPromise;
   }

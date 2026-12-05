@@ -222,7 +222,16 @@ export function buildCoursePayload(
   return {
     courseStart,
     course: activeCourse
-      ? { id: activeCourse.id, title: activeCourse.title, description: activeCourse.description }
+      ? {
+          id: activeCourse.id,
+          title: activeCourse.title,
+          description: activeCourse.description,
+          outcomes: activeCourse.outcomes,
+          entrySkills: activeCourse.entrySkills?.map((entry) => ({
+            ...entry,
+            demonstrated: entry.topicId ? complete.has(entry.topicId) : undefined,
+          })),
+        }
       : { id: '', title: '', description: '' },
     courses,
     currentUnit: currentLearnerUnit(state, index),

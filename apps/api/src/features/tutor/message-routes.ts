@@ -69,7 +69,7 @@ export function registerTutorMessageRoutes(
       : [];
     if (requestedThreadId && !thread) return c.json({ error: 'Thread not found' }, 404);
     const turnResult = await deps
-      .learner(c, { tutorPaper: loadTutorPaper(db, c.get('userId'), deps.content) })
+      .learner(c, { tutorPaper: loadTutorPaper(db, c.get('userId'), () => deps.content(c)) })
       .tutorContext({
         page: input.page,
         conceptId: input.conceptId,
@@ -87,7 +87,7 @@ export function registerTutorMessageRoutes(
     if (turnResult.status !== 200) return c.json(turnResult.body, turnResult.status);
     const turn = turnResult.body as TutorTurn;
     const { conceptId, activityId, exerciseId } = turn;
-    const index = await deps.content();
+    const index = await deps.content(c);
     const service = deps.tutor(c);
     if (!service) return c.json({ error: 'Tutor unavailable' }, 503);
 

@@ -1,8 +1,8 @@
 import { afterAll, beforeEach, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
-import { env, productionAuth } from '../../src/config.js';
+import { configuredAuth, env } from '../../src/config.js';
 import { createDb } from '../../src/db/client.js';
-import { users } from '../../src/db/schema.js';
+import { courseEnrollments, studySessions, users } from '../../src/db/schema.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 let now = new Date('2026-01-01T12:00:00Z');
@@ -50,6 +50,49 @@ test('a returning browser reuses its learner', async () => {
   const rows = await db.select().from(users);
   expect(rows).toHaveLength(1);
   expect(cookie(first)).toBe(`academy_demo=${rows[0]?.id}`);
+});
+
+test('opening Learn prepares the default course and starts the first lesson only on request', async () => {
+  const target = app();
+  const headers = {
+    cookie: cookie(await target.request('/api/auth/me')),
+    'content-type': 'application/json',
+  };
+  expect((await target.request('/api/courses', { headers })).status).toBe(200);
+  expect(await db.select().from(courseEnrollments)).toHaveLength(0);
+  const learn = async () => (await target.request('/api/learn', { headers })).json();
+  const plans = await Promise.all([learn(), learn()]);
+  for (const plan of plans) {
+    expect(plan.activeSessionId).toBeNull();
+    expect(plan.today.needsCourseChoice).toBe(false);
+    expect(plan.today.courseStart).toMatchObject({ courseId: 'ml-foundations', needed: false });
+    expect(plan.tasks[0]).toMatchObject({ conceptId: 'what-is-ml' });
+  }
+  expect(await db.select().from(studySessions)).toHaveLength(0);
+  expect(await db.select().from(courseEnrollments)).toHaveLength(1);
+  const catalog = await (await target.request('/api/courses', { headers })).json();
+  const courses = catalog.subjects.flatMap(
+    (s: { courses: { id: string; status: string }[] }) => s.courses,
+  );
+  expect(courses).toHaveLength(6);
+  expect(courses.filter((c: { status: string }) => c.status === 'active')).toMatchObject([
+    { id: 'ml-foundations' },
+  ]);
+
+  const response = await target.request('/api/sessions', { method: 'POST', headers, body: '{}' });
+  expect(response.status).toBe(201);
+  const session = await response.json();
+  expect((await learn()).activeSessionId).toBe(session.id);
+});
+
+test('an earlier empty demo gets its first course, and a paused course stays paused', async () => {
+  const target = app();
+  const headers = { cookie: cookie(await target.request('/api/auth/me')) };
+  await db.update(users).set({ studySetInitializedAt: now });
+  const learn = async () => (await target.request('/api/learn', { headers })).json();
+  expect((await learn()).studyCourses).toMatchObject([{ id: 'ml-foundations' }]);
+  await db.update(courseEnrollments).set({ status: 'paused' });
+  expect((await learn()).studyCourses).toHaveLength(0);
 });
 
 test('separate browsers have isolated settings and tutor disabled', async () => {
@@ -125,10 +168,12 @@ test('non-demo uses the first learner and reports demo null', async () => {
   expect(await db.select().from(users)).toHaveLength(1);
 });
 
-test('startup rejects ambiguous demo and password configuration', () => {
-  expect(() => productionAuth(true, 'password-12345')).toThrow('cannot both be set');
-  expect(productionAuth(true)).toBeNull();
-  expect(() => productionAuth(false)).toThrow('at least 12 characters');
+test('production accepts guest-only mode and requires Google for accounts', () => {
+  expect(configuredAuth(true)).toBeNull();
+  expect(() => configuredAuth(false)).toThrow('GOOGLE_CLIENT_ID');
+  expect(configuredAuth(true, 'test.apps.googleusercontent.com')?.clientId).toBe(
+    'test.apps.googleusercontent.com',
+  );
 });
 
 test('demo cleanup and cookies cannot delete or adopt a permanent learner', async () => {

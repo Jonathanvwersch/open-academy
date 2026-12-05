@@ -3,6 +3,14 @@ title: Deep Learning
 description: "Neural networks from single neurons to convolutional networks and autoencoders: backpropagation, training loops from scratch, and how to train deep models well."
 subject: ai
 application_practice: true
+entrySkills:
+  - skill: "Calculate a dot product from two lists of numbers."
+    topicId: dot-product
+  - skill: "Use a loss and a gradient to update the weights of a linear model."
+    courseId: ml-foundations
+outcomes:
+  - "Implement the forward and backward passes of a two-layer neural network."
+  - "Train an image classifier and compare how regularisation changes its validation results."
 units:
   - title: Neural networks
     intro: A straight-line model can't capture every pattern. You'll build a neural network from neurons and layers, and learn backpropagation, which applies the chain rule to compute gradients through the network.

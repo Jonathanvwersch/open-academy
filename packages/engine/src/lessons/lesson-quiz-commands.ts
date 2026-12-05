@@ -90,6 +90,7 @@ export async function startLessonQuiz(
             (problem) =>
               problem.practiceOnly &&
               problem.knowledgePointId === pointId &&
+              problem.correct !== null &&
               problem.answeredAt !== null &&
               problem.answeredAt > lastSubmittedAt,
           ).length < 3,

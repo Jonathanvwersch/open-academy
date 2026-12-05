@@ -1,5 +1,17 @@
-.landing {
+html:has(.landing) {
   --landing-deep: #3c4939;
+  background-color: var(--landing-deep);
+}
+
+html:has(.landing) > body {
+  min-width: 0;
+}
+
+html:has(.landing-menu) {
+  scrollbar-gutter: auto;
+}
+
+.landing {
   --landing-ink: #2b3127;
   --landing-muted: #5f6656;
   --landing-bone: #f4f1e8;
@@ -74,8 +86,4 @@
     top: -0.75rem;
     left: 0;
   }
-}
-
-html:has(.landing) {
-  scrollbar-gutter: auto;
 }

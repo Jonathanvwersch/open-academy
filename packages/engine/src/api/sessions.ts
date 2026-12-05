@@ -99,6 +99,7 @@ export interface SessionPayload {
     completedFinalId?: string;
     openableIds: string[];
   };
+  returnCourse?: string;
   quizFollowUp?: string;
   plannedMinutes: number;
   startedAt?: string;

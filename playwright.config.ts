@@ -1,5 +1,4 @@
 import { defineConfig, devices } from '@playwright/test';
-import { e2ePassword, storageStatePath } from './tests/e2e/auth-config.js';
 
 const apiPort = process.env.PLAYWRIGHT_API_PORT ?? '3002';
 const webPort = process.env.PLAYWRIGHT_WEB_PORT ?? '5174';
@@ -15,7 +14,6 @@ export default defineConfig({
   ],
   use: {
     baseURL: `http://127.0.0.1:${webPort}`,
-    storageState: storageStatePath,
     viewport: { width: 1280, height: 900 },
   },
   globalSetup: './tests/e2e/global-setup.ts',
@@ -32,7 +30,9 @@ export default defineConfig({
       NODE_ENV: 'test',
       NOW_OVERRIDE: '2026-01-01T12:00:00.000Z',
       ACADEMY_E2E: '1',
-      ACADEMY_PASSWORD: e2ePassword,
+      GOOGLE_CLIENT_ID: '',
+      ACADEMY_PASSWORD: '',
+      ACADEMY_DEMO: '0',
       VITE_E2E: '1',
       PORT: apiPort,
       VITE_PORT: webPort,

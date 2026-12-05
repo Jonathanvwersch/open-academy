@@ -23,19 +23,43 @@ export async function exerciseAttempt(
       answer: z.unknown(),
       mode: z.enum(['practice', 'assessment', 'diagnostic', 'review']).default('practice'),
       durationMs: z.number().int().nonnegative().optional(),
+      expectedAttempt: z.number().int().positive().optional(),
     })
     .safeParse(input);
   if (!body.success) return respond({ error: 'Invalid attempt' }, 400);
+  if (body.data.expectedAttempt !== undefined) {
+    return request.store.transaction(async (tx) => {
+      await tx.lockLearner(request.userId, 'no_key_update');
+      return submitExercise(
+        { ...request, store: tx, repo: request.freshRepo(tx, true) },
+        body.data,
+      );
+    });
+  }
+  return submitExercise(request, body.data);
+}
+
+async function submitExercise(
+  request: EngineRequest,
+  input: {
+    exerciseId: string;
+    activityId?: string;
+    answer: unknown;
+    mode: 'practice' | 'assessment' | 'diagnostic' | 'review';
+    durationMs?: number;
+    expectedAttempt?: number;
+  },
+): Promise<EngineResult> {
   const index = request.content;
-  const exercise = index.exercisesById.get(body.data.exerciseId);
+  const exercise = index.exercisesById.get(input.exerciseId);
   if (!exercise) return respond({ error: 'Exercise not found' }, 404);
-  const emptyMessage = emptyAnswerMessage(exercise.type, body.data.answer);
+  const emptyMessage = emptyAnswerMessage(exercise.type, input.answer);
   if (emptyMessage) return respond({ error: emptyMessage }, 422);
   if (isTemplate(exercise)) {
     return respond({ error: 'Template exercises must be answered through a lesson run.' }, 400);
   }
   const { store, userId, repo } = request;
-  const prepared = await prepareExerciseAttempt(store, userId, index, exercise, body.data, (id) =>
+  const prepared = await prepareExerciseAttempt(store, userId, index, exercise, input, (id) =>
     repo.session(id),
   );
   if (prepared.kind !== 'ready') {
@@ -44,7 +68,12 @@ export async function exerciseAttempt(
       prepared.kind === 'not_found' ? 404 : prepared.kind === 'conflict' ? 409 : 400,
     );
   }
-  const result = await gradeAttempt(request, exercise, body.data.answer);
+  if (input.expectedAttempt !== undefined && input.expectedAttempt !== prepared.attemptNo)
+    return respond(
+      { error: 'This answer was already recorded. Get the current activity before retrying.' },
+      409,
+    );
+  const result = await gradeAttempt(request, exercise, input.answer);
   const rubricForFeedback =
     exercise.type === 'explain' && 'rubric' in result && Array.isArray(result.rubric)
       ? rubricFeedbackWithScoredFlags(exercise.rubric, result.rubric)
@@ -55,11 +84,11 @@ export async function exerciseAttempt(
         ? {
             ...result,
             ...(rubricForFeedback ? { rubric: rubricForFeedback } : {}),
-            ...(typeof body.data.answer === 'object' &&
-            body.data.answer !== null &&
-            'text' in body.data.answer &&
-            typeof body.data.answer.text === 'string'
-              ? { yourAnswer: body.data.answer.text }
+            ...(typeof input.answer === 'object' &&
+            input.answer !== null &&
+            'text' in input.answer &&
+            typeof input.answer.text === 'string'
+              ? { yourAnswer: input.answer.text }
               : {}),
             exemplar: exercise.exemplar,
             ...(exercise.solution ? { solution: exercise.solution } : {}),
@@ -90,7 +119,7 @@ export async function exerciseAttempt(
     request.timeZone,
   );
   const answerWithheld = attempt.retryAllowed;
-  const answerOptions = answerOptionsFor(exercise, body.data.answer, !answerWithheld);
+  const answerOptions = answerOptionsFor(exercise, input.answer, !answerWithheld);
   const resultForResponse: Record<string, unknown> = { ...result };
   if (answerWithheld) {
     delete resultForResponse.exemplar;

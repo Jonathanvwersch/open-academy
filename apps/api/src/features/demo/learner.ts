@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { localDateKey } from '@open-academy/engine';
-import { and, eq, lt, sql } from 'drizzle-orm';
+import { and, eq, getTableColumns, gte, isNull, lt, not, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
+import { hasStudyAccess } from '../../db/guest-retention.js';
+import { publishedCourseIds } from '../../db/published-enrollments.js';
 import { users } from '../../db/schema.js';
 
 export function createDemoLearnerResolver(db: Database, ttlHours: number) {
@@ -14,10 +16,17 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
     const parsedCookie = z.string().uuid().safeParse(input.cookie);
     if (parsedCookie.success) {
       const [user] = await db
-        .select()
+        .select({ ...getTableColumns(users), publishedCourseIds })
         .from(users)
-        .where(and(eq(users.id, parsedCookie.data), sql`${users.prefs}->>'demo' = 'true'`));
-      if (user && user.createdAt >= cutoff) return { user, created: false };
+        .where(
+          and(
+            isNull(users.googleSubject),
+            eq(users.id, parsedCookie.data),
+            or(gte(users.createdAt, cutoff), hasStudyAccess(input.now)),
+            sql`${users.prefs}->>'demo' = 'true'`,
+          ),
+        );
+      if (user) return { user, created: false };
     }
     for (const [ip, attempts] of creations) {
       const recent = attempts.filter((time) => time > timestamp - 3_600_000);
@@ -32,7 +41,14 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
       lastCleanup = timestamp;
       await db
         .delete(users)
-        .where(and(lt(users.createdAt, cutoff), sql`${users.prefs}->>'demo' = 'true'`));
+        .where(
+          and(
+            isNull(users.googleSubject),
+            lt(users.createdAt, cutoff),
+            not(hasStudyAccess(input.now)),
+            sql`${users.prefs}->>'demo' = 'true'`,
+          ),
+        );
     }
     const [user] = await db
       .insert(users)
@@ -46,6 +62,6 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
       })
       .returning();
     if (!user) throw new Error('Could not create demo learner');
-    return { user, created: true };
+    return { user: { ...user, publishedCourseIds: [] }, created: true };
   };
 }

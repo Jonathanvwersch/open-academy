@@ -72,7 +72,7 @@ describe('XP calculations', () => {
         { kind: 'learn', plannedMinutes: 30 },
         { points: [{ status: 'passed' }, { status: 'active' }, { status: 'locked' }] },
       ),
-    ).toBe(20);
+    ).toBe(30);
     expect(estimateTaskXp({ kind: 'practice', plannedMinutes: 12 })).toBe(12);
   });
 

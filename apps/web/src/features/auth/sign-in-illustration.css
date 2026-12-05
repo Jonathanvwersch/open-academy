@@ -1,0 +1,99 @@
+.sign-in-page:has(.google-sign-in-control:focus-within),
+.sign-in-page[data-door-open] {
+  /* Foreshorten the door and bring its free edge toward the viewer. */
+  --sign-in-door-swing: matrix(0.36, -0.2, 0, 1, 0, 0);
+  --sign-in-door-light: 1;
+  --sign-in-turtle-step: 0px;
+}
+
+.sign-in-door {
+  transform-box: fill-box;
+  transform-origin: right center;
+  transform: var(--sign-in-door-swing, matrix(1, 0, 0, 1, 0, 0));
+}
+
+.sign-in-door-light {
+  opacity: var(--sign-in-door-light, 0);
+}
+
+.sign-in-turtle {
+  --mascot-shadow: #25322145;
+  transform: translateX(var(--sign-in-turtle-step, -36px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sign-in-door {
+    transition: transform 520ms cubic-bezier(0.22, 0.7, 0.24, 1);
+  }
+
+  .sign-in-door-light {
+    transition: opacity 350ms ease;
+  }
+
+  .sign-in-turtle {
+    transition: transform 520ms ease-in-out;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sign-in-page[data-entering] .sign-in-turtle {
+    transform-box: fill-box;
+    transform-origin: center 82%;
+    animation: sign-in-scamper 620ms linear forwards;
+  }
+
+  .sign-in-page[data-entering] .sign-in-door {
+    animation: sign-in-door-shut 210ms 620ms ease-in both;
+  }
+
+  .sign-in-page[data-entering] .sign-in-door-light {
+    animation: sign-in-light-out 210ms 620ms ease-in both;
+  }
+}
+
+@keyframes sign-in-scamper {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  14% {
+    transform: translate(24px, -10px) scale(0.92) rotate(-3deg);
+  }
+  28% {
+    transform: translate(48px, -3px) scale(0.84) rotate(2deg);
+  }
+  43% {
+    transform: translate(73px, -18px) scale(0.75) rotate(-3deg);
+  }
+  57% {
+    transform: translate(94px, -13px) scale(0.66) rotate(2deg);
+  }
+  72% {
+    transform: translate(116px, -29px) scale(0.54) rotate(-2deg);
+  }
+  84% {
+    transform: translate(132px, -25px) scale(0.44);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(150px, -39px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes sign-in-door-shut {
+  from {
+    transform: matrix(0.36, -0.2, 0, 1, 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes sign-in-light-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

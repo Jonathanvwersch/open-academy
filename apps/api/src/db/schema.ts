@@ -17,7 +17,7 @@ import {
   uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core';
-
+import { users } from './account-schema.js';
 export const sessionKindEnum = pgEnum('session_kind', ['weekday', 'saturday', 'sunday', 'custom']);
 export const sessionStatusEnum = pgEnum('session_status', [
   'planned',
@@ -93,19 +93,9 @@ export const xpEventKindEnum = pgEnum('xp_event_kind', [
   'project',
 ]);
 
-export const users = pgTable('users', {
-  id: uuid('id').primaryKey().defaultRandom(),
-  displayName: text('display_name').notNull(),
-  timezone: text('timezone').notNull().default('Europe/London'),
-  startDate: text('start_date').notNull().default(''),
-  prefs: jsonb('prefs').notNull().default({}),
-  activeCourseId: text('active_course_id'),
-  studySetInitializedAt: timestamp('study_set_initialized_at', {
-    withTimezone: true,
-    mode: 'date',
-  }),
-  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
-});
+export { authSessions, googleLoginChallenges, users } from './account-schema.js';
+export { courseDrafts, courseReleases } from './draft-schema.js';
+export { mcpClients, mcpCodes, mcpGrants } from './mcp-schema.js';
 
 export const studySessions = pgTable(
   'study_sessions',
@@ -690,7 +680,6 @@ export const llmCalls = pgTable(
 );
 
 export { paperFiles, paperPages } from './paper-cache-schema.js';
-
 export const paperProgress = pgTable(
   'paper_progress',
   {
@@ -709,10 +698,3 @@ export const paperProgress = pgTable(
   },
   (table) => [primaryKey({ columns: [table.userId, table.paperId] })],
 );
-
-export const authSessions = pgTable('auth_sessions', {
-  tokenHash: text('token_hash').primaryKey(),
-  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
-  expiresAt: timestamp('expires_at', { withTimezone: true, mode: 'date' }).notNull(),
-  lastSeenAt: timestamp('last_seen_at', { withTimezone: true, mode: 'date' }),
-});

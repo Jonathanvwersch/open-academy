@@ -4,17 +4,29 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
+import { env } from './config.js';
 import type { Database } from './db/client.js';
-import {
-  type AuthOptions,
-  createAuth,
-  isSecureRequest,
-  requestIp,
-} from './features/auth/routes.js';
+import { drizzleLearnerStore } from './db/learner-store.js';
+import type { GoogleSignIn } from './features/auth/google.js';
+import { createAuth, isSecureRequest, requestIp } from './features/auth/routes.js';
 import { createDemoLearnerResolver } from './features/demo/learner.js';
+import { learnerReleaseContent } from './features/drafts/release-content.js';
+import { registerReleaseRoutes } from './features/drafts/routes.js';
+import { registerDraftTools } from './features/drafts/tools.js';
 import type { PaperFetcher } from './features/papers/fetcher.js';
+import { studyIdentity, studyPath } from './features/public-lessons/authorization.js';
+import { createPublicLessonsMcp } from './features/public-lessons/mcp.js';
+import {
+  authorizePath,
+  connectorOrigin,
+  metadataPath,
+  rateLimit,
+  registerConnectorConsent,
+  registerConnectorDiscovery,
+} from './features/public-lessons/oauth-routes.js';
 import type { TutorProvider } from './features/tutor/provider.js';
 import type { ApiEnv } from './http/context.js';
+import { createApiEngine } from './http/engine.js';
 import { isValidTimeZone } from './http/request-context.js';
 import { createApiRoutes } from './http/routes.js';
 
@@ -28,11 +40,30 @@ export function createApp(deps: {
   content?: ContentIndex;
   tutorProvider?: TutorProvider | null;
   paperFetcher?: PaperFetcher;
-  auth?: AuthOptions | null;
+  auth?: GoogleSignIn | null;
   authClock?: () => Date;
   demo?: { ttlHours: number } | null;
 }) {
   const app = new Hono<ApiEnv>();
+  const demo = deps.demo ?? null;
+  let contentPromise: Promise<ContentIndex> | undefined;
+  const content = () => {
+    contentPromise ??= deps.content
+      ? Promise.resolve(deps.content)
+      : import('./content/load.js')
+          .then(({ loadContent }) => loadContent())
+          .catch((error) => {
+            contentPromise = undefined;
+            throw error;
+          });
+    return contentPromise;
+  };
+  const mcpPath = '/api/mcp';
+  const mcp = demo ? createPublicLessonsMcp(content) : undefined;
+  const clock = deps.authClock ?? (() => new Date());
+  const connector = { db: deps.db, origin: env.ACADEMY_MCP_ORIGIN, now: clock, ip: requestIp };
+  const publicLimit = rateLimit(180, 60_000);
+  const studyLimit = rateLimit(180, 60_000);
   app.use('/api/*', async (context, next) => {
     await next();
     if (!context.res.headers.has('Cache-Control')) {
@@ -47,7 +78,9 @@ export function createApp(deps: {
     }),
   );
   app.use('/api/*', async (context, next) => {
-    if (!['GET', 'HEAD', 'OPTIONS'].includes(context.req.method)) {
+    const path = context.req.path;
+    const isMcp = path === mcpPath || path === studyPath;
+    if (isMcp || !['GET', 'HEAD', 'OPTIONS'].includes(context.req.method)) {
       const origin = context.req.header('Origin');
       const site = context.req.header('Sec-Fetch-Site');
       const requestUrl = new URL(context.req.url);
@@ -58,9 +91,75 @@ export function createApp(deps: {
         site === 'same-site' ||
         (site !== 'same-origin' && origin !== undefined && origin !== requestUrl.origin)
       ) {
-        return context.json({ error: 'Cross-origin writes are not allowed.' }, 403);
+        return context.json(
+          { error: isMcp ? 'Origin is not allowed.' : 'Cross-origin writes are not allowed.' },
+          403,
+        );
       }
-      if (context.req.raw.body) {
+      if (isMcp) {
+        if (!mcp) return context.notFound();
+        if (path === mcpPath) {
+          if (!publicLimit(requestIp(context), +clock()))
+            return context.json({ error: 'Too many requests.' }, 429, { 'Retry-After': '60' });
+          return mcp.fetch(context.req.raw);
+        }
+        const origin = connectorOrigin(context, connector.origin);
+        if (!origin)
+          return context.json(
+            { error: 'Set ACADEMY_MCP_ORIGIN to enable study connections.' },
+            503,
+          );
+        const identity = await studyIdentity(
+          deps.db,
+          context.req.header('Authorization'),
+          origin + studyPath,
+          clock(),
+        );
+        if (!identity)
+          return context.json({ error: 'Connect your learner to study.' }, 401, {
+            'WWW-Authenticate': `Bearer resource_metadata="${origin}${metadataPath}", scope="study"${context.req.header('Authorization') ? ', error="invalid_token"' : ''}`,
+          });
+        if (!studyLimit(identity.grant, +clock()))
+          return context.json({ error: 'Too many study requests.' }, 429, { 'Retry-After': '60' });
+        const studyEngine = createApiEngine({
+          db: deps.db,
+          content: async () =>
+            learnerReleaseContent(deps.db, identity.publishedCourseIds, await content()),
+          tutorEnabled: false,
+        });
+        const study = createPublicLessonsMcp(
+          content,
+          {
+            learner: () =>
+              studyEngine.learner({
+                id: identity.id,
+                timeZone: identity.timeZone,
+                now: clock,
+                random: Math.random,
+              }),
+            activeQuiz: async () =>
+              (
+                await drizzleLearnerStore(deps.db).listTimedQuizRuns(identity.id, { active: true })
+              )[0]?.id,
+          },
+          (server) =>
+            registerDraftTools(
+              server,
+              {
+                db: deps.db,
+                userId: identity.id,
+                author: identity.author,
+                now: clock,
+              },
+              origin,
+            ),
+        );
+        return study.fetch(context.req.raw);
+      }
+      if (
+        context.req.raw.body &&
+        ![authorizePath, '/api/mcp/oauth/token', '/api/mcp/oauth/revoke'].includes(path)
+      ) {
         try {
           const body = await context.req.text();
           if (body.length > 0) await context.req.json();
@@ -71,13 +170,19 @@ export function createApp(deps: {
     }
     await next();
   });
-  const demo = deps.demo ?? null;
+  registerReleaseRoutes(app, deps.db);
+  if (demo) registerConnectorDiscovery(app, connector);
   const auth = createAuth({ db: deps.db, auth: deps.auth, now: deps.authClock, demo });
+  app.use('/api/*', auth.middleware);
   if (demo) {
     const resolve = createDemoLearnerResolver(deps.db, demo.ttlHours);
     app.use('/api/*', async (context, next) => {
       const path = context.req.path;
-      if (path === '/api/health' || (path.startsWith('/api/auth/') && path !== '/api/auth/me'))
+      if (
+        context.get('signedIn') ||
+        path === '/api/health' ||
+        (path.startsWith('/api/auth/') && path !== '/api/auth/me')
+      )
         return next();
       const requestedTimeZone = context.req.header('X-Time-Zone');
       const result = await resolve({
@@ -107,7 +212,6 @@ export function createApp(deps: {
     await next();
     context.header('Server-Timing', `api;dur=${(performance.now() - started).toFixed(1)}`);
   });
-  app.use('/api/*', auth.middleware);
 
   app.get('/api/health', async (context) => {
     await deps.db.execute(sql`select 1`);
@@ -115,7 +219,11 @@ export function createApp(deps: {
   });
 
   app.route('/api/auth', auth.routes);
-  app.route('/api', createApiRoutes(deps));
+  if (demo) registerConnectorConsent(app, { ...connector, googleSignIn: Boolean(deps.auth) });
+  app.route(
+    '/api',
+    createApiRoutes({ ...deps, content, publicLessonsMcp: mcp ? mcpPath : undefined }),
+  );
 
   return app;
 }

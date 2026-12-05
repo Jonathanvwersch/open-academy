@@ -68,7 +68,7 @@ export function SettingsPage() {
     setAuthError('');
     setLoggingOut(true);
     try {
-      const response = await apiFetch('/api/auth/logout', { method: 'POST' });
+      const response = await apiFetch('/api/auth/logout', { method: 'POST' }, 'account');
       if (!response.ok) {
         setAuthError('Could not log out.');
         return;
@@ -148,7 +148,7 @@ export function SettingsPage() {
           </CardFooter>
         </Card>
       </form>
-      {auth?.authRequired ? (
+      {auth?.authenticated ? (
         <Card>
           <CardHeader>
             <CardTitle>Security</CardTitle>

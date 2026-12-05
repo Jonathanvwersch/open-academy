@@ -1,192 +1,278 @@
-import { createHash } from 'node:crypto';
+import { eq } from 'drizzle-orm';
 import { afterAll, beforeEach, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { createDb } from '../../src/db/client.js';
-import { authSessions } from '../../src/db/schema.js';
+import {
+  authSessions,
+  courseEnrollments,
+  googleLoginChallenges,
+  lessonRuns,
+  reviewCards,
+  users,
+  xpEvents,
+} from '../../src/db/schema.js';
+import { digest } from '../../src/features/auth/accounts.js';
+import { createTestGoogle } from './google-fixture.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
-const password = 'test-password-123';
-let currentTime = new Date('2026-01-01T12:00:00.000Z');
-
-function app() {
-  return createApp({
+const { auth, token } = await createTestGoogle();
+const clientId = auth.clientId;
+let now = new Date();
+const app = (guestMode = false) =>
+  createApp({
     db,
-    auth: { password },
-    authClock: () => new Date(currentTime),
+    auth,
+    tutorProvider: null,
+    authClock: () => now,
+    demo: guestMode ? { ttlHours: 24 } : null,
   });
+type App = ReturnType<typeof app>;
+const cookies = (r: Response) =>
+  r.headers
+    .getSetCookie()
+    .map((v) => v.split(';')[0])
+    .join('; ');
+const signedCookie = (r: Response) =>
+  cookies(r)
+    .split('; ')
+    .find((v) => v.startsWith('academy_session=')) ?? '';
+async function challenge(a: App) {
+  const response = await a.request('/api/auth/google/challenge', { method: 'POST' });
+  expect(response.status).toBe(200);
+  const { nonce } = await response.json();
+  return { nonce: nonce as string, cookie: cookies(response) };
 }
-
-function hash(token: string): string {
-  return createHash('sha256').update(token).digest('hex');
-}
-
-function sessionCookie(token: string): string {
-  return `academy_session=${token}`;
-}
-
-async function login(
-  target: ReturnType<typeof app>,
-  candidate: string,
-  ip = '203.0.113.1',
-  forwardedProto?: string,
+async function submit(
+  a: App,
+  c: Awaited<ReturnType<typeof challenge>>,
+  credential: string,
+  cookie = '',
+  intent = 'signin',
+  lessonId?: string,
 ) {
-  const headers = new Headers({ 'content-type': 'application/json', 'x-forwarded-for': ip });
-  if (forwardedProto) headers.set('x-forwarded-proto', forwardedProto);
-  return target.request('/api/auth/login', {
+  return a.request('https://academy.example/api/auth/google', {
     method: 'POST',
-    headers,
-    body: JSON.stringify({ password: candidate }),
+    headers: {
+      cookie: [c.cookie, cookie].filter(Boolean).join('; '),
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({ credential, nonce: c.nonce, intent, lessonId }),
   });
 }
-
+async function login(
+  a: App,
+  subject: string,
+  guestCookie = '',
+  intent = 'signin',
+  lessonId?: string,
+) {
+  const c = await challenge(a);
+  return submit(a, c, await token(c.nonce, subject), guestCookie, intent, lessonId);
+}
+async function guestWithLesson(a: App) {
+  const cookie = cookies(await a.request('/api/auth/me'));
+  const userId = cookie.slice('academy_demo='.length);
+  const [lesson] = await db
+    .insert(lessonRuns)
+    .values({ userId, conceptId: 'what-is-ml', status: 'completed', completedAt: now })
+    .returning({ id: lessonRuns.id });
+  if (!lesson) throw new Error('Expected completed lesson');
+  return { cookie, lessonId: lesson.id };
+}
+const me = async (a: App, cookie = '') =>
+  (await a.request('/api/auth/me', { headers: { cookie } })).json();
 beforeEach(async () => {
-  currentTime = new Date('2026-01-01T12:00:00.000Z');
+  now = new Date();
   await db.delete(authSessions);
+  await db.delete(googleLoginChallenges);
+  await db.delete(users);
 });
-
 afterAll(async () => {
   await db.$client.end();
 });
 
-test('unauthenticated API requests are rejected while health stays public', async () => {
-  const target = app();
-  const today = await target.request('/api/today');
-  expect(today.status).toBe(401);
-  expect(await today.json()).toEqual({ error: 'unauthenticated' });
-
-  const health = await target.request('/api/health');
-  expect(health.status).toBe(200);
-  expect(await health.json()).toEqual({ ok: true, db: true });
-});
-
-test('auth can be disabled for local and existing application use', async () => {
-  const response = await createApp({ db }).request('/api/auth/me');
+test('Google is the only sign-in and private routes require a bound learner', async () => {
+  const a = app();
+  expect((await a.request('/api/learn')).status).toBe(401);
+  expect(await me(a)).toMatchObject({
+    authenticated: false,
+    authRequired: true,
+    googleSignIn: true,
+  });
+  expect((await a.request('/api/auth/login', { method: 'POST', body: '{}' })).status).toBe(404);
+  await db.insert(users).values({ displayName: 'Original personal learner' });
+  await db
+    .insert(authSessions)
+    .values({ tokenHash: digest('legacy'), expiresAt: new Date(+now + 10000) });
+  expect((await me(a, 'academy_session=legacy')).authenticated).toBe(false);
+  const response = await login(a, 'new-user');
   expect(response.status).toBe(200);
-  expect(await response.json()).toEqual({ authenticated: false, authRequired: false, demo: null });
-  expect((await createApp({ db }).request('/api/today')).status).not.toBe(401);
+  expect(response.headers.getSetCookie().find((c) => c.startsWith('academy_session='))).toMatch(
+    /Secure; HttpOnly|HttpOnly; Secure/,
+  );
+  expect(await me(a, signedCookie(response))).toMatchObject({ authenticated: true, demo: null });
+  expect((await db.select().from(users)).length).toBe(2);
+  const [session] = await db
+    .select()
+    .from(authSessions)
+    .where(
+      eq(authSessions.tokenHash, digest(signedCookie(response).slice('academy_session='.length))),
+    );
+  expect(session?.userId).toBeTruthy();
 });
 
-test('wrong passwords return 401', async () => {
-  const response = await login(app(), 'not-the-password');
-  expect(response.status).toBe(401);
-  expect(await response.json()).toEqual({ error: 'Wrong password' });
-});
-
-test('the sixth attempt from an IP is blocked before password comparison', async () => {
-  const target = app();
-  for (let attempt = 0; attempt < 5; attempt += 1) {
-    expect((await login(target, 'wrong', '198.51.100.1')).status).toBe(401);
+test('identity is verified for Google, this application, this browser, and one unexpired challenge', async () => {
+  const a = app();
+  const c = await challenge(a);
+  for (const credential of [
+    await token('wrong'),
+    await token(c.nonce, 'a', 'another-audience'),
+    await token(c.nonce, 'a', clientId, '-1m'),
+    'invalid',
+  ]) {
+    expect((await submit(a, c, credential)).status).toBe(401);
   }
-  const response = await login(target, password, '198.51.100.1');
-  expect(response.status).toBe(429);
-  expect(await response.json()).toEqual({ error: 'Too many attempts, try again later' });
+  const valid = await token(c.nonce);
+  expect((await submit(a, { ...c, cookie: '' }, valid)).status).toBe(401);
+  expect((await submit(a, c, valid)).status).toBe(200);
+  expect((await submit(a, c, valid)).status).toBe(401);
+  const expired = await challenge(a);
+  now = new Date(+now + 11 * 60_000);
+  expect((await submit(a, expired, await token(expired.nonce))).status).toBe(401);
 });
 
-test('a successful login resets the IP failure counter', async () => {
-  const target = app();
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    expect((await login(target, 'wrong', '198.51.100.2')).status).toBe(401);
-  }
-  expect((await login(target, password, '198.51.100.2')).status).toBe(200);
-  for (let attempt = 0; attempt < 5; attempt += 1) {
-    expect((await login(target, 'wrong', '198.51.100.2')).status).toBe(401);
-  }
-  expect((await login(target, password, '198.51.100.2')).status).toBe(429);
-});
-
-test('the global failure limit blocks the next attempt across IPs', async () => {
-  const target = app();
-  for (let ip = 0; ip < 6; ip += 1) {
-    for (let attempt = 0; attempt < 5; attempt += 1) {
-      expect((await login(target, 'wrong', `198.51.100.${ip + 1}`)).status).toBe(401);
-    }
-  }
-  expect((await login(target, password, '203.0.113.200')).status).toBe(429);
-});
-
-test('login sets a secure one-year cookie and stores only its hash', async () => {
-  const target = app();
-  const response = await login(target, password, '203.0.113.10', 'https');
+test('saving after the first lesson keeps the same guest, its enrollment, settings and history past guest expiry', async () => {
+  const a = app(true);
+  const visit = await a.request('/api/auth/me');
+  const guestCookie = cookies(visit);
+  expect((await visit.json()).firstCompletedLessonId).toBeUndefined();
+  const [guest] = await db.select().from(users);
+  if (!guest) throw Error('Missing guest');
+  await a.request('/api/learn', { headers: { cookie: guestCookie } });
+  const dueAt = new Date(+now + 5 * 86_400_000);
+  await db.insert(reviewCards).values({
+    userId: guest.id,
+    conceptId: 'what-is-ml',
+    dimension: 'conceptual',
+    fsrs: {},
+    dueAt,
+  });
+  await db.insert(xpEvents).values({
+    userId: guest.id,
+    conceptId: 'what-is-ml',
+    kind: 'activity',
+    sourceKey: 'first-lesson',
+    amount: 30,
+    localDate: '2026-12-03',
+  });
+  const [lesson] = await db
+    .insert(lessonRuns)
+    .values({ userId: guest.id, conceptId: 'what-is-ml', status: 'completed', completedAt: now })
+    .returning();
+  expect((await me(a, guestCookie)).firstCompletedLessonId).toBe(lesson?.id);
+  const response = await login(a, 'learner-a', guestCookie, 'save', lesson?.id);
   expect(response.status).toBe(200);
-  expect(await response.json()).toEqual({ ok: true });
-  const setCookie = response.headers.get('set-cookie') ?? '';
-  expect(setCookie).toContain('HttpOnly');
-  expect(setCookie).toContain('SameSite=Lax');
-  expect(setCookie).toContain('Max-Age=31536000');
-  expect(setCookie).toContain('Path=/');
-  expect(setCookie).toContain('Secure');
-
-  const cookie = setCookie.split(';', 1)[0] ?? '';
-  const token = cookie.slice('academy_session='.length);
-  expect(token).toHaveLength(43);
-  const [session] = await db.select().from(authSessions);
-  expect(session?.tokenHash).toBe(hash(token));
-  expect(JSON.stringify(session)).not.toContain(token);
-
-  const me = await target.request('/api/auth/me', { headers: { cookie } });
-  expect(me.status).toBe(200);
-  expect(await me.json()).toEqual({ authenticated: true, authRequired: true, demo: null });
+  expect(await me(a, signedCookie(response))).toMatchObject({ authenticated: true, demo: null });
+  const secondDevice = await login(a, 'learner-a');
+  expect(secondDevice.status).toBe(200);
+  const accounts = await db.select().from(users).where(eq(users.googleSubject, 'learner-a'));
+  expect(accounts).toHaveLength(1);
+  expect(accounts[0]?.id).toBe(guest.id);
+  expect(accounts[0]?.prefs).not.toHaveProperty('demo');
+  const sessions = await db.select().from(authSessions);
+  expect(sessions.map((s) => s.userId)).toEqual([guest.id, guest.id]);
+  now = new Date(+now + 2 * 86_400_000);
+  await a.request('/api/auth/me', { headers: { cookie: guestCookie } });
+  expect((await db.select().from(lessonRuns).where(eq(lessonRuns.userId, guest.id)))[0]?.id).toBe(
+    lesson?.id,
+  );
+  expect(
+    await db.select().from(courseEnrollments).where(eq(courseEnrollments.userId, guest.id)),
+  ).toHaveLength(1);
+  expect(
+    await db
+      .select({ dueAt: reviewCards.dueAt })
+      .from(reviewCards)
+      .where(eq(reviewCards.userId, guest.id)),
+  ).toEqual([{ dueAt }]);
+  expect(
+    await db
+      .select({ amount: xpEvents.amount })
+      .from(xpEvents)
+      .where(eq(xpEvents.userId, guest.id)),
+  ).toEqual([{ amount: 30 }]);
+  expect((await me(a, signedCookie(secondDevice))).authenticated).toBe(true);
 });
 
-test('expired sessions are rejected', async () => {
-  const target = app();
-  const token = 'expired-session-token';
-  await db.insert(authSessions).values({
-    tokenHash: hash(token),
-    expiresAt: new Date(currentTime.getTime() - 1),
-    lastSeenAt: currentTime,
-  });
-  const response = await target.request('/api/today', {
-    headers: { cookie: sessionCookie(token) },
-  });
-  expect(response.status).toBe(401);
-  expect(await response.json()).toEqual({ error: 'unauthenticated' });
+test('returning identities keep their own progress and a guest save never silently replaces it', async () => {
+  const a = app(true);
+  const first = await login(a, 'saved');
+  const { cookie: guestCookie, lessonId } = await guestWithLesson(a);
+  const c = await challenge(a),
+    credential = await token(c.nonce, 'saved');
+  const conflict = await submit(a, c, credential, guestCookie, 'save', lessonId);
+  expect(conflict.status).toBe(409);
+  expect((await conflict.json()).code).toBe('existing_account');
+  const switched = await submit(a, c, credential, guestCookie, 'signin');
+  expect(switched.status).toBe(200);
+  expect((await switched.json()).switchedLearner).toBe(true);
+  expect((await me(a, guestCookie)).authenticated).toBe(false);
+  const another = await login(a, 'other');
+  const sessions = await db.select().from(authSessions);
+  expect(new Set(sessions.map((s) => s.userId)).size).toBe(2);
+  expect(
+    (
+      await a.request('/api/auth/logout-all', {
+        method: 'POST',
+        headers: { cookie: signedCookie(first) },
+      })
+    ).status,
+  ).toBe(200);
+  expect((await me(a, signedCookie(switched))).authenticated).toBe(false);
+  expect((await me(a, signedCookie(another))).authenticated).toBe(true);
 });
 
-test('sessions renew after a day of inactivity', async () => {
-  const target = app();
-  const token = 'renewable-session-token';
-  const lastSeenAt = new Date(currentTime.getTime() - 2 * 24 * 60 * 60 * 1000);
-  await db.insert(authSessions).values({
-    tokenHash: hash(token),
-    expiresAt: new Date(currentTime.getTime() + 10 * 24 * 60 * 60 * 1000),
-    lastSeenAt,
-  });
+test('concurrent claims cannot create duplicate accounts or give a second identity the same guest', async () => {
+  const a = app(true);
+  const { cookie: guestCookie, lessonId } = await guestWithLesson(a);
+  const responses = await Promise.all([
+    login(a, 'same', guestCookie, 'save', lessonId),
+    login(a, 'same', guestCookie, 'save', lessonId),
+  ]);
+  expect(responses.map((r) => r.status)).toEqual([200, 200]);
+  expect(await db.select().from(users).where(eq(users.googleSubject, 'same'))).toHaveLength(1);
+  expect((await login(a, 'different', guestCookie, 'save', lessonId)).status).toBe(410);
+  expect(await db.select().from(users).where(eq(users.googleSubject, 'different'))).toHaveLength(0);
+});
 
-  const response = await target.request('/api/auth/me', {
-    headers: { cookie: sessionCookie(token) },
-  });
-  expect(await response.json()).toEqual({ authenticated: true, authRequired: true, demo: null });
-  expect(response.headers.get('set-cookie')).toContain('Max-Age=31536000');
-  const [session] = await db.select().from(authSessions);
-  expect(session?.lastSeenAt?.toISOString()).toBe(currentTime.toISOString());
-  expect(session?.expiresAt.toISOString()).toBe(
-    new Date(currentTime.getTime() + 365 * 24 * 60 * 60 * 1000).toISOString(),
+test('an expired save link cannot claim the replacement guest profile', async () => {
+  const a = app(true);
+  const original = await guestWithLesson(a);
+  now = new Date(+now + 25 * 3_600_000);
+  const replacement = await guestWithLesson(a);
+  expect((await login(a, 'late', replacement.cookie, 'save', original.lessonId)).status).toBe(410);
+  expect(await db.select().from(users).where(eq(users.googleSubject, 'late'))).toHaveLength(0);
+  expect((await login(a, 'late', replacement.cookie, 'save', replacement.lessonId)).status).toBe(
+    200,
   );
 });
 
-test('logout-all revokes the current and other sessions', async () => {
-  const target = app();
-  const tokens = ['first-session-token', 'second-session-token'];
-  await db.insert(authSessions).values(
-    tokens.map((token) => ({
-      tokenHash: hash(token),
-      expiresAt: new Date(currentTime.getTime() + 365 * 24 * 60 * 60 * 1000),
-      lastSeenAt: currentTime,
-    })),
-  );
-
-  const logout = await target.request('/api/auth/logout-all', {
-    method: 'POST',
-    headers: { cookie: sessionCookie(tokens[0] ?? '') },
-  });
-  expect(logout.status).toBe(200);
-  expect(await db.select().from(authSessions)).toHaveLength(0);
-  for (const token of tokens) {
-    const response = await target.request('/api/today', {
-      headers: { cookie: sessionCookie(token) },
-    });
-    expect(response.status).toBe(401);
-  }
+test('logout and expiry revoke only the affected session', async () => {
+  const a = app();
+  const one = await login(a, 'same');
+  const two = await login(a, 'same');
+  expect(
+    (
+      await a.request('/api/auth/logout', {
+        method: 'POST',
+        headers: { cookie: signedCookie(one) },
+      })
+    ).status,
+  ).toBe(200);
+  expect((await me(a, signedCookie(one))).authenticated).toBe(false);
+  expect((await me(a, signedCookie(two))).authenticated).toBe(true);
+  now = new Date(+now + 366 * 86_400_000);
+  expect((await me(a, signedCookie(two))).authenticated).toBe(false);
+  expect(await db.select().from(users).where(eq(users.googleSubject, 'same'))).toHaveLength(1);
 });

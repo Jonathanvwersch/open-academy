@@ -20,10 +20,18 @@ goals:
 `subject` and `grounded` are optional. When `grounded: true`, every authored lesson must cite at least one source listed in `sources/index.yaml`.
 
 ## content/courses/<course-id>.yaml
+
+Each optional entry skill describes what a learner should already be able to do. Link a refresher with an existing `topicId` or `courseId`. Outcomes describe what learners can do after completing the course.
 ```yaml
 id: ml-basics
 title: Machine learning basics
 description: "A first path through the subject."
+entrySkills:
+  - skill: Substitute numbers into a formula.
+  - skill: Interpret the components of a vector.
+    topicId: vectors
+outcomes:
+  - Fit a linear model and interpret its predictions.
 units:
   - title: Foundations
     intro: "..."

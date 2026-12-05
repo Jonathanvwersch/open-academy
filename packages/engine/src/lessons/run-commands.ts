@@ -177,6 +177,7 @@ export async function practiceLessonPoint(
           (problem) =>
             problem.practiceOnly &&
             problem.knowledgePointId === input.pointId &&
+            problem.correct !== null &&
             problem.answeredAt !== null &&
             problem.answeredAt > latestSubmittedAt,
         ).length;
@@ -276,6 +277,14 @@ export async function answerLessonProblem<S extends PlacementReviewStore>(
     }
     const exercise = resolveLessonExercise(indexed, joined.problem.seed);
     if (!exercise) return { kind: 'invalid' as const };
+    if (input.revealSolution) {
+      await tx.patchLessonProblem(userId, joined.run.id, joined.problem.id, {
+        answeredAt: now,
+        correct: null,
+        assisted: true,
+      });
+      return { kind: 'explained' as const, solution: exercise.solution };
+    }
     const graded = await host.grade(exercise, input.answer, {
       random: runtime.random,
       requireAnswer: true,

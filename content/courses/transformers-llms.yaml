@@ -3,6 +3,13 @@ title: Transformers and LLMs
 description: "How language models work and are trained: tokens, attention, the transformer block, pretraining, then post-training with fine-tuning, preference learning and reinforcement learning."
 subject: ai
 application_practice: true
+entrySkills:
+  - skill: "Count repeated pieces of text and look up numbers in a table."
+  - skill: "For the model-building units, trace a forward pass and describe how training updates network weights."
+    courseId: deep-learning
+outcomes:
+  - "Train a character-level transformer and sample text from it."
+  - "Adapt a small language model with supervised fine-tuning and compare its responses with the original model on held-out prompts."
 units:
   - title: Transformers and LLMs
     intro: "Build a small language model from tokens, embeddings and attention to see how text assistants generate replies."

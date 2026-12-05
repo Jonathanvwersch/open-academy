@@ -23,7 +23,9 @@ function parseThreadCursor(before: string) {
 
 export function registerTutorThreadRoutes(
   api: Hono<ApiEnv>,
-  deps: Pick<ApiServices, 'db' | 'content' | 'tutor' | 'requestNow' | 'learner'>,
+  deps: Pick<ApiServices, 'db' | 'content' | 'tutor' | 'requestNow' | 'learner'> & {
+    publicLessonsMcp?: string;
+  },
 ) {
   const { db } = deps;
   const messageInThread = eq(tutorMessages.threadId, tutorThreads.id);
@@ -36,7 +38,10 @@ export function registerTutorThreadRoutes(
       .limit(1);
 
   api.get('/tutor/status', (context) =>
-    context.json({ tutorEnabled: deps.tutor(context) !== null }),
+    context.json({
+      tutorEnabled: deps.tutor(context) !== null,
+      publicLessonsMcp: deps.publicLessonsMcp,
+    }),
   );
   api.get('/tutor/threads', async (c) => {
     const limit = pageSize.safeParse(c.req.header('X-History-Limit'));
@@ -78,7 +83,7 @@ export function registerTutorThreadRoutes(
         Buffer.from(JSON.stringify({ updated, created, id })).toString('base64url'),
       );
     }
-    const index = await deps.content();
+    const index = await deps.content(c);
     return c.json(
       rows.map((thread) => ({
         id: thread.id,

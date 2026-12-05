@@ -1,7 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, redirect } from '@tanstack/react-router';
 import { RootLayout, RootPending } from '@/app/app-shell.js';
-import { appUrl, hostRole, siteUrl } from '@/lib/site-origins.js';
+import { appUrl, hostRole, signInUrl, siteUrl } from '@/lib/site-origins.js';
 import { PageNotFound } from '../components/route-error.js';
 import { authQueryOptions } from '../features/auth/queries.js';
 import { resolveHostRoute } from '../features/landing/host-routing.js';
@@ -19,6 +19,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       pathname: location.pathname,
       search: location.searchStr,
       appUrl,
+      signInUrl,
       siteUrl,
     };
     let decision = resolveHostRoute(routeInput);

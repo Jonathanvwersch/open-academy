@@ -34,6 +34,8 @@ The check stops a course that has a missing topic, a prerequisite cycle, or a qu
 
 Topic IDs are global. A topic in one course can use a topic from a different course as a prerequisite.
 
+A new demo learner starts with the pack’s default course, or its first course if no default is set. Opening Learn shows the plan. Selecting Start learning creates the first study session. Returning guests keep their course choices.
+
 ## 3. Unlocking (`graph/`)
 
 A topic unlocks only when its full chain of hard prerequisites is complete. **[MA]** The engine checks every level of the chain, not only the direct prerequisites.
@@ -343,3 +345,5 @@ The author writes 3–6 parts with at least two distinct topics. **[Ours]** The 
 The first answer to each part sets that part's review rating: Good when correct and Again when wrong. The engine uses the normal review path for FIRe, speed and mastery evidence. Activity XP depends on the share of parts correct on the first try and uses the tiered activity XP rule. **[Ours]**
 
 The session keeps the context above the current part and links to that part's lesson. On a small screen, the context can collapse. The tutor follows the same rules as for a review question. The simulator answers each part using the learner's skill for its topic and checks that every multistep topic is complete before it is offered. **[Ours]**
+
+When a learner asks their connected AI to explain the current lesson practice problem, Academy marks it as assisted and shows the worked solution. This earns no credit and does not count as a wrong answer. The learner can continue with another practice problem.

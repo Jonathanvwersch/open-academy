@@ -40,7 +40,7 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
   const { userId, content: index, timeZone } = input;
   const now = input.now();
   const todayLocal = localDateKey(now, timeZone);
-  const reader = new CourseReader(store, input);
+  const reader = new CourseReader(store, input, true);
   const recentLearnCutoff = new Date(now.getTime() - 7 * 86_400_000);
   const [runRowsRaw, completedRowsRaw, projectRowsRaw] = await Promise.all([
     store.listLessonRuns(userId),
@@ -66,21 +66,21 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
       (recentLearnMinutesByConcept[activity.conceptId] ?? 0) + activity.plannedMinutes;
   }
   const projectRows = projectRowsRaw.filter((project) => index.projectsById.has(project.projectId));
-  const [masteryRows, user, xpRows, active, placementRuns, enrollments, completedPlacementRuns] =
+  const [masteryRows, user, xpRows, active, placementRuns, studyCourseIds, completedPlacementRuns] =
     await Promise.all([
       store.listMastery(userId),
       reader.settings(),
       store.listXpSummary(userId, todayLocal),
       reader.activeSession(now),
       activePlacementRuns(store, userId),
-      reader.enrollments(),
+      reader.studyCourseIds(),
       store.listPlacementGrants(userId),
     ]);
   const mastery = filterMasteryRecordsForContent(index, masteryRows);
   const activeCourseId = index.coursesById.has(user?.activeCourseId ?? '')
     ? (user?.activeCourseId ?? null)
     : null;
-  const studyCourseIds = await reader.studyCourseIds();
+  const enrollments = await reader.enrollments();
   const prefs = (user?.prefs ?? {}) as SessionPreferences & { focusSubjectId?: unknown };
   const activeSubjectIds = new Set(
     studyCourseIds.map((courseId) => subjectForCourse(index, courseId).id),

@@ -14,7 +14,12 @@ import type { users } from '../db/schema.js';
 import type { TutorProvider } from '../features/tutor/provider.js';
 import type { TutorService } from '../features/tutor/service.js';
 export type ApiEnv = {
-  Variables: { userId: string; timeZone: string; user: typeof users.$inferSelect };
+  Variables: {
+    signedIn?: boolean;
+    userId: string;
+    timeZone: string;
+    user: typeof users.$inferSelect & { publishedCourseIds: string[] };
+  };
 };
 export type LearnerOptions = {
   grade?: EngineGrade;
@@ -26,7 +31,7 @@ export type LearnerOptions = {
 export interface ApiServices {
   db: Database;
   tutorProvider: TutorProvider | null;
-  content: () => Promise<ContentIndex>;
+  content: (context: Context<ApiEnv>) => Promise<ContentIndex>;
   withRepo: (context: Context<ApiEnv>) => EngineLearnerRepository;
   tutor: (context: Context<ApiEnv>) => TutorService | null;
   requestNow: (context: Context<ApiEnv>) => Date;

@@ -1,6 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { HowItWorksPage } from '@/features/landing/how-it-works-page.js';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/how-it-works')({
-  component: HowItWorksPage,
+  beforeLoad: () => {
+    throw redirect({ to: '/', hash: 'how-learning-works', replace: true });
+  },
 });

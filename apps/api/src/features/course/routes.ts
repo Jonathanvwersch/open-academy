@@ -7,6 +7,14 @@ const send = (context: RouteContext, result: EngineResult) =>
   context.json(result.body, result.status);
 
 export function registerLearnCourseRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
+  api.get('/topics', async (c) => {
+    const index = await deps.content(c);
+    return c.json(
+      index.concepts
+        .filter((topic) => topic.status === 'authored' && index.lessonsByConcept.has(topic.id))
+        .map(({ id, title }) => ({ id, title })),
+    );
+  });
   api.get('/learn', async (context) => {
     return send(context, await deps.learner(context).learn());
   });

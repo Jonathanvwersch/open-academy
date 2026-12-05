@@ -1,5 +1,5 @@
 import type { QueryClient } from '@tanstack/react-query';
-import { onLearnerChanged } from '../api/learner-changes.js';
+import { type LearnerChange, onLearnerChanged } from '../api/learner-changes.js';
 import { refreshQueries } from '../api/refresh-queries.js';
 
 const dateSensitiveQueries = new Set([
@@ -47,7 +47,11 @@ export function trackQueryFreshness(client: QueryClient) {
     if (document.visibilityState === 'visible') refresh();
   }
 
-  function learnerChanged() {
+  function learnerChanged(change?: LearnerChange) {
+    if (change === 'account') {
+      window.location.reload();
+      return;
+    }
     pendingChanges = true;
     refreshWhenVisible();
   }

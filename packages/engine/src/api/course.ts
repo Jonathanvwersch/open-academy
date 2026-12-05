@@ -111,7 +111,18 @@ export interface LearnPayload {
 }
 
 export interface CoursePayload {
-  course: { id: string; title: string; description: string };
+  course: {
+    id: string;
+    title: string;
+    description: string;
+    entrySkills?: Array<{
+      skill: string;
+      topicId?: string;
+      courseId?: string;
+      demonstrated?: boolean;
+    }>;
+    outcomes?: string[];
+  };
   courseStart: { courseId: string | null; needed: boolean; placementRunId: string | null };
   courses: Array<{
     id: string;
