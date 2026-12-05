@@ -5,6 +5,12 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "open-academy-rust\\.vercel\\.app" }],
+      "destination": "https://app.openacademy.dev/",
+      "statusCode": 303
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "open-academy-rust\\.vercel\\.app" }],
       "destination": "https://app.openacademy.dev/:path*",
