@@ -57,6 +57,23 @@ interface TutorContextValue {
 
 const TutorContext = createContext<TutorContextValue | null>(null);
 const OPEN_KEY = 'academy.tutor.open';
+const AVAILABILITY_KEY = 'academy.tutor.available';
+
+function wasTutorAvailable() {
+  return readBrowserStorage('localStorage', AVAILABILITY_KEY) === 'true';
+}
+
+function TutorSidebarSpacer({ width }: { width: number }) {
+  return <div aria-hidden="true" className="hidden shrink-0 md:block" style={{ width }} />;
+}
+
+export function PendingTutorSidebar() {
+  const isMobile = useIsMobile();
+  const { sidebarWidth } = useTutorSidebarResize(isMobile);
+  return wasTutorAvailable() && readBrowserStorage('localStorage', OPEN_KEY) === 'true' ? (
+    <TutorSidebarSpacer width={sidebarWidth} />
+  ) : null;
+}
 
 export function TutorContextProvider({
   children,
@@ -81,8 +98,13 @@ export function TutorContextProvider({
   const allowed = routeAllowed && context.allowed;
   const available = enabled && allowed;
   const visibleOpen = open && available;
-  // Keep the restored desktop layout steady while the tutor status loads.
-  const reserveSidebar = open && allowed && !enabled && tutorFlag.isPending && !isMobile;
+  const reserveSidebar = open && allowed && !enabled && tutorFlag.isPending && wasTutorAvailable();
+
+  useEffect(() => {
+    if (tutorFlag.data) {
+      writeBrowserStorage('localStorage', AVAILABILITY_KEY, String(tutorFlag.data.tutorEnabled));
+    }
+  }, [tutorFlag.data]);
 
   useEffect(() => {
     writeBrowserStorage('localStorage', OPEN_KEY, String(open));
@@ -153,9 +175,7 @@ export function TutorContextProvider({
         <SidebarInset as="div" className="min-h-0 min-w-0">
           {children}
         </SidebarInset>
-        {reserveSidebar ? (
-          <div aria-hidden="true" className="hidden w-(--sidebar-width) shrink-0 md:block" />
-        ) : null}
+        {reserveSidebar ? <TutorSidebarSpacer width={resize.sidebarWidth} /> : null}
         {available && (!shouldPushSidebar || visibleOpen) ? (
           <Sidebar
             side="right"

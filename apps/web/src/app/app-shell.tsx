@@ -11,7 +11,7 @@ import { TooltipProvider } from '../components/ui/tooltip.js';
 import { authQueryOptions } from '../features/auth/queries.js';
 import { SaveProgressPrompt } from '../features/auth/save-progress-prompt.js';
 import { isPublicOnlyPath, isPublicPath, normalizePath } from '../features/landing/public-paths.js';
-import { TutorContextProvider } from '../features/tutor/tutor-sidebar.js';
+import { PendingTutorSidebar, TutorContextProvider } from '../features/tutor/tutor-sidebar.js';
 import { hasAppShellHint } from '../lib/app-shell-hint.js';
 import { readBrowserStorage, writeBrowserStorage } from '../lib/browser-storage.js';
 import {
@@ -41,6 +41,10 @@ function pageFrameClassName(pathname: string) {
     return 'flex min-h-0 min-w-0 w-full flex-1 flex-col px-0 py-0';
   }
   return '@container/page mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col px-4 pt-6 pb-20 sm:px-6 sm:py-8 md:pt-3';
+}
+
+function allowsTutor(pathname: string) {
+  return !pathname.startsWith('/quizzes/') && !pathname.startsWith('/placement');
 }
 
 function MobileAppHeader({ hidden = false }: { hidden?: boolean } = {}) {
@@ -90,13 +94,18 @@ function AppShellSkeleton() {
           className={isPaperReader ? 'h-dvh min-h-0 min-w-0 overflow-hidden' : 'min-w-0'}
         >
           <MobileAppHeader />
-          <div
-            id="main-content"
-            tabIndex={-1}
-            data-page-frame
-            className={pageFrameClassName(pathname)}
-          >
-            <PageSkeleton />
+          <div className="flex min-h-0 min-w-0 flex-1">
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div
+                id="main-content"
+                tabIndex={-1}
+                data-page-frame
+                className={pageFrameClassName(pathname)}
+              >
+                <PageSkeleton />
+              </div>
+            </div>
+            {allowsTutor(pathname) ? <PendingTutorSidebar /> : null}
           </div>
         </SidebarInset>
       </SidebarProvider>
@@ -173,10 +182,7 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
           className={isPaperReader ? 'h-dvh min-h-0 min-w-0 overflow-hidden' : 'min-w-0'}
         >
           <MobileAppHeader hidden={isQuiz} />
-          <TutorContextProvider
-            routeAllowed={!isQuiz && !pathname.startsWith('/placement')}
-            pushSidebar={isPaperReader}
-          >
+          <TutorContextProvider routeAllowed={allowsTutor(pathname)} pushSidebar={isPaperReader}>
             {!isQuiz && me?.demo ? (
               <div className="border-b border-border px-4 py-2 text-xs text-muted-foreground sm:px-6">
                 Guest progress is linked to this browser. Clearing site data can make you lose
