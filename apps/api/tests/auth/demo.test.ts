@@ -58,6 +58,8 @@ test('opening Learn prepares the default course and starts the first lesson only
     cookie: cookie(await target.request('/api/auth/me')),
     'content-type': 'application/json',
   };
+  expect((await target.request('/api/courses', { headers })).status).toBe(200);
+  expect(await db.select().from(courseEnrollments)).toHaveLength(0);
   const learn = async () => (await target.request('/api/learn', { headers })).json();
   const plans = await Promise.all([learn(), learn()]);
   for (const plan of plans) {

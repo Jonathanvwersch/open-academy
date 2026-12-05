@@ -40,7 +40,7 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
   const { userId, content: index, timeZone } = input;
   const now = input.now();
   const todayLocal = localDateKey(now, timeZone);
-  const reader = new CourseReader(store, input);
+  const reader = new CourseReader(store, input, true);
   const recentLearnCutoff = new Date(now.getTime() - 7 * 86_400_000);
   const [runRowsRaw, completedRowsRaw, projectRowsRaw] = await Promise.all([
     store.listLessonRuns(userId),

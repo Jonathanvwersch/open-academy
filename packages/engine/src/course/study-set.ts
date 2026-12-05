@@ -49,10 +49,11 @@ export async function studyCourseIds(
   now: () => Date,
   settings: Settings | undefined,
   loadEnrollments = (_refresh: boolean) => store.listEnrollments(learnerId),
+  prepareDemoCourse = false,
 ) {
   if (!settings) return [];
   let enrollments = await loadEnrollments(false);
-  const demo = settings.prefs.demo === true;
+  const demo = prepareDemoCourse && settings.prefs.demo === true;
   if (!settings.studySetInitializedAt || (demo && enrollments.length === 0)) {
     const [mastery, runs] = await Promise.all([
       store.listMastery(learnerId),
