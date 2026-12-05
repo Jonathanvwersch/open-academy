@@ -37,12 +37,10 @@ describe('createSiteOrigins', () => {
   it('uses the hosted guest demo on the official public site', () => {
     const origins = createSiteOrigins();
 
-    expect(origins.demoUrl('https://openacademy.dev')).toBe(
-      'https://open-academy-demo.vercel.app/',
-    );
+    expect(origins.demoUrl('https://openacademy.dev')).toBe('https://app.openacademy.dev/demo');
     expect(origins.demoUrl('https://academy.example.org')).toBeUndefined();
     expect(origins.signInUrl('/login', 'https://openacademy.dev')).toBe(
-      'https://open-academy-demo.vercel.app/login',
+      'https://app.openacademy.dev/login',
     );
   });
 
@@ -53,7 +51,7 @@ describe('createSiteOrigins', () => {
       'https://try.example.org/',
     );
 
-    expect(origins.demoUrl('https://learn.example.org')).toBe('https://try.example.org/');
+    expect(origins.demoUrl('https://learn.example.org')).toBe('https://try.example.org/demo');
     expect(origins.demoUrl('https://try.example.org')).toBeUndefined();
     expect(origins.signInUrl('/login?redirect=%2Fprogress', 'https://learn.example.org')).toBe(
       'https://try.example.org/login?redirect=%2Fprogress',

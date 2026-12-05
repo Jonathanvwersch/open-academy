@@ -48,7 +48,7 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
     expect((await x.listPrompts()).prompts.map(({ name }) => name)).toContain('get_started');
     const starter = await x.getPrompt({ name: 'get_started' });
     expect(starter.messages[0].content).toMatchObject({
-      text: expect.stringContaining('what they can already do'),
+      text: expect.stringContaining('starting knowledge'),
     });
     const { tools } = await x.listTools();
     expect(
@@ -126,7 +126,7 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
     expect(JSON.stringify(next)).not.toContain(a.userId);
     expect(await data(x, 'study_progress', { view: 'reviews' })).toBeTruthy();
     clock = new Date(+clock + 2 * 86400_000);
-    await app.request('/api/auth/me');
+    await app.request('/api/auth/demo', { method: 'POST' });
     expect(
       (await app.request('/api/auth/me', { headers: { cookie: a.browser } })).headers.get(
         'set-cookie',

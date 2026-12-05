@@ -11,7 +11,13 @@ import { users } from '../../db/schema.js';
 export function createDemoLearnerResolver(db: Database, ttlHours: number) {
   let lastCleanup = Number.NEGATIVE_INFINITY;
   const creations = new Map<string, number[]>();
-  return async (input: { cookie?: string; ip: string; timeZone: string; now: Date }) => {
+  return async (input: {
+    cookie?: string;
+    allowCreate: boolean;
+    ip: string;
+    timeZone: string;
+    now: Date;
+  }) => {
     const timestamp = input.now.getTime();
     const cutoff = new Date(timestamp - ttlHours * 3_600_000);
     const parsedCookie = z.string().uuid().safeParse(input.cookie);
@@ -29,6 +35,7 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
         );
       if (user) return { user, created: false };
     }
+    if (!input.allowCreate) return null;
     for (const [ip, attempts] of creations) {
       const recent = attempts.filter((time) => time > timestamp - 3_600_000);
       if (recent.length) creations.set(ip, recent);

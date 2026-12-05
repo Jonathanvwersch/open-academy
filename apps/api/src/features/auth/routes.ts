@@ -50,6 +50,10 @@ function cookieOptions(context: Context) {
   return { httpOnly: true, sameSite: 'Lax' as const, path: '/', secure: isSecureRequest(context) };
 }
 
+export function publishedEnrollmentPage(path: string) {
+  return /^\/api\/course-releases\/[0-9a-f-]{36}\/\d+(?=\/enroll\/[^/]+$)/.exec(path)?.[0];
+}
+
 export function createAuth({
   db,
   auth,
@@ -78,9 +82,8 @@ export function createAuth({
       }
     }
     if (auth && !demo && !context.get('signedIn') && !path.startsWith('/api/auth/')) {
-      const release = /^\/api\/course-releases\/[0-9a-f-]{36}\/\d+(?=\/enroll\/)/.exec(path);
-      if (release && context.req.method === 'POST')
-        return context.redirect(`/login?redirect=${encodeURIComponent(release[0])}`, 303);
+      const release = context.req.method === 'POST' ? publishedEnrollmentPage(path) : undefined;
+      if (release) return context.redirect(`/login?redirect=${encodeURIComponent(release)}`, 303);
       return context.json({ error: 'unauthenticated' }, 401);
     }
     return next();
@@ -93,7 +96,7 @@ export function createAuth({
     const guest = !authenticated && demo ? context.get('user') : undefined;
     return context.json({
       authenticated,
-      authRequired: Boolean(auth && !demo),
+      authRequired: demo ? !authenticated && !guest : Boolean(auth),
       demo: authenticated ? null : (demo ?? null),
       ...(auth ? { googleSignIn: true } : {}),
       ...(auth && guest
@@ -101,6 +104,8 @@ export function createAuth({
         : {}),
     });
   });
+
+  routes.post('/demo', (context) => (demo ? context.json({ ok: true }) : context.notFound()));
 
   routes.post('/google/challenge', async (context) => {
     if (!auth) return context.json({ error: 'Google sign-in is not configured.' }, 503);

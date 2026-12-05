@@ -29,8 +29,10 @@ for (const tutorEnabled of [false, true]) {
       await tutorGate;
       await route.fulfill({ json: { tutorEnabled } });
     });
-    await page.goto('/');
     const nextUp = page.getByRole('heading', { name: 'Next up' });
+    await page.goto('/demo');
+    await expect(nextUp).toBeVisible();
+    await page.goto('/');
     await expect(nextUp).toBeVisible();
     await expect
       .poll(() => page.evaluate(() => localStorage.getItem('academy.tutor.available')))

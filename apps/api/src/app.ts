@@ -8,7 +8,12 @@ import { env } from './config.js';
 import type { Database } from './db/client.js';
 import { drizzleLearnerStore } from './db/learner-store.js';
 import type { GoogleSignIn } from './features/auth/google.js';
-import { createAuth, isSecureRequest, requestIp } from './features/auth/routes.js';
+import {
+  createAuth,
+  isSecureRequest,
+  publishedEnrollmentPage,
+  requestIp,
+} from './features/auth/routes.js';
 import { createDemoLearnerResolver } from './features/demo/learner.js';
 import { learnerReleaseContent } from './features/drafts/release-content.js';
 import { registerReleaseRoutes } from './features/drafts/routes.js';
@@ -182,21 +187,32 @@ export function createApp(deps: {
     const resolve = createDemoLearnerResolver(deps.db, demo.ttlHours);
     app.use('/api/*', async (context, next) => {
       const path = context.req.path;
+      const startDemo = path === '/api/auth/demo' && context.req.method === 'POST';
       if (
         context.get('signedIn') ||
         path === '/api/health' ||
-        (path.startsWith('/api/auth/') && path !== '/api/auth/me')
+        (path.startsWith('/api/auth/') && path !== '/api/auth/me' && !startDemo)
       )
         return next();
+      // Connector authorization and enrolling from a shared course are explicit guest entry points.
+      const allowCreate =
+        startDemo ||
+        path === authorizePath ||
+        (context.req.method === 'POST' && Boolean(publishedEnrollmentPage(path)));
       const requestedTimeZone = context.req.header('X-Time-Zone');
       const result = await resolve({
         cookie: getCookie(context, 'academy_demo'),
+        allowCreate,
         ip: requestIp(context),
         timeZone: isValidTimeZone(requestedTimeZone) ? requestedTimeZone : 'Europe/London',
         now: deps.authClock?.() ?? new Date(),
       });
-      if (!result)
-        return context.json({ error: 'Too many new demo learners, try again later' }, 429);
+      if (!result) {
+        if (allowCreate)
+          return context.json({ error: 'Too many new demo learners, try again later' }, 429);
+        if (path === '/api/auth/me') return next();
+        return context.json({ error: 'unauthenticated' }, 401);
+      }
       context.set('user', result.user);
       if (result.created)
         setCookie(context, 'academy_demo', result.user.id, {

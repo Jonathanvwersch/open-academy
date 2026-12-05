@@ -38,6 +38,8 @@ export function resolveHostRoute({
 }): HostRouteDecision {
   const normalizedPath = normalizePath(pathname);
 
+  if (normalizedPath === '/demo') return { type: 'render', auth: undefined };
+
   if (normalizedPath === '/login' && role !== 'app' && signInUrl) {
     const path = pathname + search;
     const href = signInUrl(path);
@@ -71,8 +73,12 @@ export function resolveHostRoute({
     return auth.authenticated ? { type: 'redirect', to: '/' } : { type: 'render', auth };
   }
 
-  if (auth.authRequired && !auth.authenticated && (role === 'app' || !isPublicPath(pathname))) {
-    if (role === 'app' && normalizedPath === '/') return { type: 'redirect', to: '/login' };
+  if (
+    auth.authRequired &&
+    !auth.authenticated &&
+    (role === 'app' || !isPublicPath(pathname) || (normalizedPath === '/' && auth.demo))
+  ) {
+    if (normalizedPath === '/') return { type: 'redirect', to: '/login' };
     return {
       type: 'redirect',
       to: '/login',

@@ -69,6 +69,18 @@ describe('resolveHostRoute', () => {
     ).toEqual({ type: 'redirect', to: '/login' });
   });
 
+  it('requires sign-in before a signed-out browser explicitly opens the demo', () => {
+    const auth = { authRequired: true, authenticated: false, demo: { ttlHours: 24 } };
+    expect(resolve({ role: 'combined', pathname: '/', auth })).toEqual({
+      type: 'redirect',
+      to: '/login',
+    });
+    expect(resolve({ role: 'app', pathname: '/demo' })).toEqual({
+      type: 'render',
+      auth: undefined,
+    });
+  });
+
   it('keeps the redirect destination for other signed-out app paths', () => {
     expect(
       resolve({
