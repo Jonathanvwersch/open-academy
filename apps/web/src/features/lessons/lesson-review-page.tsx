@@ -7,6 +7,7 @@ import { Card, CardContent } from '../../components/ui/card.js';
 import { useReportLearningActivity } from '../../lib/current-learning-activity.js';
 import { invalidateSessionPlanQueries } from '../course/queries.js';
 import { exerciseQueryOptions } from '../exercises/queries.js';
+import { activeSessionQueryOptions, sessionQueryOptions } from '../sessions/queries.js';
 import { useTutorSidebar } from '../tutor/tutor-sidebar.js';
 import { LessonBlock } from './lesson-block.js';
 import { LessonCourseLine } from './lesson-course-line.js';
@@ -57,10 +58,40 @@ export function LessonReviewPage() {
     if (!step) return;
     document.getElementById(step)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [step]);
+  const isLessonActivity = (activity: {
+    kind: string;
+    conceptId?: string | null;
+    status: string;
+  }) =>
+    activity.kind === 'learn' &&
+    activity.conceptId === conceptId &&
+    (activity.status === 'in_progress' || activity.status === 'planned');
+
   const openQuiz = async () => {
     setStartingQuiz(true);
     setQuizStartError('');
     try {
+      if (runStatus === 'quiz' && !returnCourse) {
+        const active = await queryClient.fetchQuery({
+          ...activeSessionQueryOptions(),
+          staleTime: 0,
+        });
+        if (active?.activities.some(isLessonActivity)) {
+          const session = await queryClient.fetchQuery({
+            ...sessionQueryOptions(active.id),
+            staleTime: 0,
+          });
+          const activity = session.activities.find(isLessonActivity);
+          if (activity) {
+            await navigate({
+              to: '/session/$id',
+              params: { id: session.id },
+              search: { activity: activity.id },
+            });
+            return;
+          }
+        }
+      }
       const response = await apiFetch('/api/sessions', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
