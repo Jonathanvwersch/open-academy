@@ -1,6 +1,6 @@
 import { mkdirSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { expect } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { test } from './auth-config.js';
 
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -8,6 +8,13 @@ test.use({ storageState: { cookies: [], origins: [] } });
 const aiHeading = 'Learn AI from the ground up.';
 const screenshotDir = 'test-results/screenshots/screenshots/landing';
 mkdirSync(screenshotDir, { recursive: true });
+
+function horizontalOverflow(page: Page) {
+  return page.evaluate(() => {
+    const { scrollWidth, clientWidth } = document.documentElement;
+    return scrollWidth - clientWidth;
+  });
+}
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://api.github.com/repos/Jonathanvwersch/open-academy', async (route) => {
@@ -58,7 +65,7 @@ test('AI setup shows both options and uses one shared connection picker', async 
   await expect(
     study.getByText('AI Academy is our only course right now', { exact: false }),
   ).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  expect(await horizontalOverflow(page)).toBe(0);
 });
 
 test('signed-out visitors can find AI Academy from the Open Academy homepage', async ({ page }) => {
@@ -360,7 +367,7 @@ test('the mobile landing page fits and keeps its sign-in action in view', async 
   expect(bounds).not.toBeNull();
   if (!bounds) throw new Error('Expected the hero sign-in link to have a bounding box');
   expect(bounds.y + bounds.height).toBeLessThanOrEqual(844);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  expect(await horizontalOverflow(page)).toBe(0);
 
   await page.screenshot({
     path: `${screenshotDir}/landing-mobile.png`,
@@ -371,7 +378,7 @@ test('the mobile landing page fits and keeps its sign-in action in view', async 
   await page.goto('/ai');
   await expect(page.getByRole('heading', { name: aiHeading, level: 1 })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  expect(await horizontalOverflow(page)).toBe(0);
 });
 
 test('public pages fit mobile viewports and expose their links through the menu', async ({
@@ -433,7 +440,7 @@ test('public pages fit mobile viewports and expose their links through the menu'
       await expect(menu).toBeHidden();
       await expect(mainNav).toBeHidden();
       await expect(menuButton).toBeFocused();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      expect(await horizontalOverflow(page)).toBe(0);
     }
   }
 });

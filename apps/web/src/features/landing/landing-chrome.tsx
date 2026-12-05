@@ -182,7 +182,7 @@ export function LandingHeader() {
             <Dialog.Overlay className="fixed inset-0 z-50" />
             <Dialog.Content
               aria-describedby={undefined}
-              className="landing fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-(--landing-deep) px-6 pb-6 text-(--landing-bone) antialiased"
+              className="landing landing-menu fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-(--landing-deep) px-6 pb-6 text-(--landing-bone) antialiased"
             >
               <div className="flex items-center justify-between gap-3 border-b border-(--landing-bone)/20 py-3">
                 <Dialog.Title className={headerBrandClasses}>
