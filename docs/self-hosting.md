@@ -51,7 +51,7 @@ The tutor is disabled in demo mode. Set rate limits at the hosting proxy for pub
 
 Set `ACADEMY_DEMO=1` on the learner host. For a public deployment, set `ACADEMY_MCP_ORIGIN` to its exact HTTPS origin, with no trailing slash. Serve `/.well-known/oauth-authorization-server`, `/.well-known/oauth-protected-resource/api/mcp/study` and `/api/mcp` (including subpaths) from that origin. Run the database migrations. Localhost and 127.0.0.1 can use HTTP. Use the same hostname throughout so the browser links the right learner.
 
-On the public site, open **Study in AI Chat** and choose your app for the study connection instructions. In the learner app, **Use your own AI** also lets you choose the public reading connection. Both use Streamable HTTP.
+On the public site, open **Study in AI Chat** and choose your app for the study connection instructions. In the learner app, **Settings → Use your own AI** also lets you choose the public reading connection. Both use Streamable HTTP.
 
 | In your AI app | Server path | Access |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ On the public site, open **Study in AI Chat** and choose your app for the study 
 
 For study, ask “Start my next Open Academy activity. Show one question at a time and wait for my answer.” Academy saves work to the same profile as the browser. After an exercise, the AI can show feedback and fetch the next activity. Quizzes with a clock start on the learner’s confirmation. Each answer is timed when Academy receives it. Reconnecting or changing a time allowance preserves a running quiz’s deadline. Local project verifiers run on the learner’s computer.
 
-Tokens stay in the MCP client. A connected guest can return for reviews while its grant remains valid. Disconnect a client in **Use your own AI**. A desktop client can reach localhost. Cloud-hosted clients need a publicly reachable HTTPS endpoint. Academy makes no paid model calls on these paths.
+Tokens stay in the MCP client. A connected guest can return for reviews while its grant remains valid. Disconnect a client in **Settings → Use your own AI**. A desktop client can reach localhost. Cloud-hosted clients need a publicly reachable HTTPS endpoint. Academy makes no paid model calls on these paths.
 
 The public endpoint and each authorized study connection allow 180 requests per minute per running instance. Client registration allows 30 requests per IP per hour. Configure shared edge quotas for a replicated deployment and have the proxy replace untrusted forwarded IP headers.
 

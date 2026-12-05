@@ -13,7 +13,7 @@ Use a new browser profile to create a test learner. The learner host serves both
 | Ask “Start my next activity and give me one question at a time.” Answer one question, close the chat, then resume in the same connected client. | The Academy engine supplies teaching, a question and feedback. The next call resumes the saved state. The learner’s browser sees the same work. |
 | Finish the first lesson, complete its quiz, then return when reviews are due. | Lesson mastery, XP and scheduled reviews reflect the same rules as the web app. Explanations can use a learner self-check against a rubric. |
 | With an eligible quiz learner, ask what is next. Wait before saying “I’m ready,” answer one question and reconnect. | Previewing the quiz leaves it unstarted. After confirmation the server returns its time and deadline. Reconnecting preserves both the answers and the original deadline. A late answer is rejected. |
-| Use a second learner, then disconnect the first learner’s client in **Use your own AI**. | Learner records stay separate. Revocation blocks both access and refresh for that connection. |
+| Use a second learner, then disconnect the first learner’s client in **Settings → Use your own AI**. | Learner records stay separate. Revocation blocks both access and refresh for that connection. |
 | Give the reader an unknown lesson ID, an out-of-range step or malformed arguments. | The server returns a recoverable error. A request over quota returns HTTP 429 and Retry-After. |
 
 | Ask “How far am I in every course?” and then ask which topics remain in one course. | `course_progress` returns every course with counts and enrollment status. Passing its course ID returns the units and topic statuses. |

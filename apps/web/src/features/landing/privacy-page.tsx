@@ -41,7 +41,7 @@ export function PrivacyPage() {
             </p>
             <h2>Your controls</h2>
             <p>
-              In the learner app, open <strong>Use your own AI</strong> and choose{' '}
+              In the learner app, open <strong>Settings → Use your own AI</strong> and choose{' '}
               <strong>Disconnect</strong> to end an app’s access. Your study record stays in Open
               Academy. A connection also expires after 90 days without renewal. Disconnecting leaves
               previously published courses and information already shared with your AI provider in

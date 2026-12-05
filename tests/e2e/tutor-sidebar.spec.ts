@@ -435,7 +435,7 @@ test('tutor chat loading shows thread skeletons and an empty conversation state'
   await expect(tutor.getByRole('button', { name: 'New chat', exact: true })).toBeVisible();
 });
 
-test('restored tutor sidebar loads while the tutor flag is pending', async ({ page }) => {
+test('restored tutor sidebar waits for the tutor availability check', async ({ page }) => {
   let startTodayRequest!: () => void;
   let releaseTodayResponse!: () => void;
   const todayRequestStarted = new Promise<void>((resolve) => {
@@ -459,23 +459,8 @@ test('restored tutor sidebar loads while the tutor flag is pending', async ({ pa
   const navigation = page.goto('/courses/fixture-course');
   await todayRequestStarted;
   const tutor = page.getByRole('complementary', { name: 'Tutor' });
-  const unavailable = tutor.getByText('Tutor is unavailable.', { exact: true });
   try {
-    await expect(tutor).toBeVisible();
-    await expect(unavailable).toHaveCount(0);
-    await expect(tutor.getByRole('status', { name: 'Loading tutor' })).toBeVisible();
-    const loadingPosition = await tutor
-      .getByRole('status', { name: 'Loading tutor' })
-      .evaluate((element) => {
-        const content = element.closest('[data-slot="sidebar-content"]');
-        if (!content) throw new Error('Expected sidebar content');
-        const rect = element.getBoundingClientRect();
-        const bounds = content.getBoundingClientRect();
-        return { actual: rect.y + rect.height / 2, expected: bounds.y + bounds.height / 2 };
-      });
-    expect(Math.abs(loadingPosition.actual - loadingPosition.expected)).toBeLessThan(1);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    await expect(unavailable).toHaveCount(0);
+    await expect(tutor).toHaveCount(0);
   } finally {
     releaseTodayResponse();
   }

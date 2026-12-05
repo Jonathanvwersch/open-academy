@@ -4,10 +4,28 @@ import { apiFetch } from '../../api/authenticated-fetch.js';
 import { getJson } from '../../api/query-client.js';
 import { CopyTextButton } from '../../components/copy-text-button.js';
 import { Button } from '../../components/ui/button.js';
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
+import { tutorStatusQueryOptions } from './queries.js';
 
 const connectionsKey = ['mcp-connections'] as const;
 
-export function ConnectYourAi({ path, topic }: { path: string; topic?: string }) {
+export function AiConnectionSettings() {
+  const { data } = useQuery(tutorStatusQueryOptions());
+  if (!data?.publicLessonsMcp) return null;
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Use your own AI</CardTitle>
+      </CardHeader>
+      <CardContent className="pb-6">
+        <ConnectYourAi path={data.publicLessonsMcp} />
+      </CardContent>
+    </Card>
+  );
+}
+
+function ConnectYourAi({ path }: { path: string }) {
   const [mode, setMode] = useState<'study' | 'library'>('study');
   const study = mode === 'study';
   const url = new URL(study ? `${path}/study` : path, window.location.origin);
@@ -93,9 +111,7 @@ export function ConnectYourAi({ path, topic }: { path: string; topic?: string })
       <blockquote className="border-l-2 border-primary/40 pl-3">
         {study
           ? '“Start my next Open Academy activity. Ask me one question at a time.”'
-          : topic
-            ? `“Walk me through the Open Academy lesson on ${topic}.”`
-            : '“Find an Open Academy lesson on vectors.”'}
+          : '“Find an Open Academy lesson on vectors.”'}
       </blockquote>
       <p className="text-muted-foreground">
         Your AI provider handles the conversation.{' '}

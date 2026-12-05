@@ -6,7 +6,7 @@ A course pack is a folder of topics, lessons and practice questions. You can wri
 
 1. Ask what the learner wants to do by the end and what they can already do. Ask for an example if they give a broad label such as “beginner.” If the course is for someone else, ask about that audience's starting level.
 2. Use their answers to propose a short topic outline. State the skills you assume and the prerequisites the course will teach. Ask for feedback before drafting the first lesson.
-3. Connect a signed-in learner account and enable course editing under **Use your own AI**. Use `save_course_draft` to save the pack as YAML files. If you start with `build_from_lesson`, treat the result as a scaffold. Add the missing practice, review, and final assessment material before publishing. The validation tool reports what still needs work.
+3. Connect a signed-in learner account and enable course editing under **Settings → Use your own AI**. Use `save_course_draft` to save the pack as YAML files. If you start with `build_from_lesson`, treat the result as a scaffold. Add the missing practice, review, and final assessment material before publishing. The validation tool reports what still needs work.
 4. Call `export_course` to check the draft. Fix the issues it reports, then use `preview_course` to walk through a worked example and practice questions with the author. Ask the author to try answering before you explain.
 5. Ask before calling `publish_course`. It returns a path to a readable, shareable release and downloadable course files. A learner can open the link and choose **Take this course**, or give the link to an AI app with a study connection. The agent can use `published_course_outline` to check the entry skills, then call `enroll_published_course` when the learner is ready. Enrollment saves progress and schedules reviews for that exact version. Catalog submission is a separate approval.
 
@@ -106,7 +106,7 @@ Open the localhost address printed by Vite and start the course from Learn. Rest
 
 ## Author through your AI
 
-Connect your AI to the learner site's `/api/mcp/study` endpoint. Sign in and choose **Allow course editing** for that app under **Use your own AI → Connected apps**. Ask it to read `academy://guides/build-a-course` and agree on entry skills and outcomes with you.
+Connect your AI to the learner site's `/api/mcp/study` endpoint. Sign in and choose **Allow course editing** for that app under **Settings → Use your own AI → Connected apps**. Ask it to read `academy://guides/build-a-course` and agree on entry skills and outcomes with you.
 
 Use `save_course_draft` to create a draft or update individual content files. File paths start at the content directory. Use the ID and revision returned by the last save when making edits. Use `open_draft` to reopen the source and `export_course` to validate it and retrieve the portable files. Write those files under `content/` to preview or simulate the pack locally. Ask the author before calling `publish_course` to create a public snapshot. Catalog submission is a separate decision.
 
