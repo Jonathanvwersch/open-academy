@@ -3,6 +3,14 @@
   "buildCommand": "pnpm vercel-build",
   "outputDirectory": "apps/web/dist",
   "framework": null,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "open-academy-rust\\.vercel\\.app" }],
+      "destination": "https://app.openacademy.dev/:path*",
+      "statusCode": 303
+    }
+  ],
   "rewrites": [
     { "source": "/.well-known/oauth-protected-resource/api/mcp/study", "destination": "/api" },
     { "source": "/.well-known/oauth-authorization-server", "destination": "/api" },

@@ -214,6 +214,9 @@ test.describe('guest demo', () => {
     context,
   }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.route('**/api/mcp/connections', (route) =>
+      route.fulfill({ json: [{ id: 'test-connection', name: 'Grok Bot', authorEnabled: false }] }),
+    );
     await page.addInitScript(() => localStorage.setItem('academy.tutor.open', 'true'));
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
@@ -221,13 +224,23 @@ test.describe('guest demo', () => {
     await expect(page.getByRole('complementary', { name: 'Tutor' })).toHaveCount(0);
     await page.getByRole('link', { name: 'Settings' }).click();
     await expect(page.getByRole('heading', { name: 'Use your own AI' })).toBeVisible();
-    await expect(page.getByLabel('Server URL')).toHaveValue(
-      new URL('/api/mcp/study', page.url()).href,
+    const connection = page.getByRole('listitem').filter({ hasText: 'Grok Bot' });
+    await expect(connection.getByRole('button', { name: 'Allow course editing' })).toHaveAttribute(
+      'data-variant',
+      'default',
     );
+    await expect(connection.getByRole('button', { name: 'Disconnect Grok Bot' })).toHaveAttribute(
+      'data-variant',
+      'destructive',
+    );
+    await expect(page.getByLabel('Server URL')).toHaveValue(new URL('/api/mcp', page.url()).href);
+    await expect(page.getByRole('radio')).toHaveCount(0);
+    await expect(
+      page.getByRole('link', { name: 'Connect your AI agent to save study progress' }),
+    ).toHaveAttribute('href', '/docs#study');
     const protectedResponse = await page.request.post(new URL('/api/mcp/study', page.url()).href);
     expect(protectedResponse.status()).toBe(401);
     expect(protectedResponse.headers()['www-authenticate']).toContain('oauth-protected-resource');
-    await page.getByLabel('Read public lessons').check();
     await page.getByRole('button', { name: 'Copy server URL' }).click();
     const url = await page.evaluate(() => navigator.clipboard.readText());
     expect(url).toBe(new URL('/api/mcp', page.url()).href);
@@ -238,6 +251,8 @@ test.describe('guest demo', () => {
     expect(result.ok()).toBe(true);
     expect(await result.text()).toContain('read_lesson');
     await expect(page.getByRole('textbox', { name: 'Ask the tutor' })).toHaveCount(0);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(() => horizontalOverflow(page)).toBe(0);
   });
   test('the public demo link opens Learn without starting a session', async ({ page }) => {
     let sessionsCreated = 0;
