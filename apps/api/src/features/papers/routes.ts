@@ -72,7 +72,6 @@ export function registerPaperRoutes(
       pdfLoads.delete(key);
     }
   };
-  const paperFor = async (id: string) => (await deps.content()).papersById.get(id);
 
   api.get('/papers', async (c) => {
     const response = await deps.learner(c).papers();
@@ -105,7 +104,7 @@ export function registerPaperRoutes(
     return c.json(response.body, response.status);
   });
   api.get('/papers/:id/pdf', async (c) => {
-    const paper = await paperFor(c.req.param('id'));
+    const paper = (await deps.content(c)).papersById.get(c.req.param('id'));
     if (!paper) return c.json({ error: 'Paper not found' }, 404);
     try {
       const { bytes, sha256 } = await loadPdf(paper);

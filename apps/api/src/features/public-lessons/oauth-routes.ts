@@ -131,7 +131,10 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
 }
 
 // This route runs after the normal learner resolver. The authorization decision belongs to the browser.
-export function registerConnectorConsent(app: Hono<ApiEnv>, deps: Dependencies) {
+export function registerConnectorConsent(
+  app: Hono<ApiEnv>,
+  deps: Dependencies & { googleSignIn: boolean },
+) {
   app.on(['GET', 'POST'], authorizePath, async (c) => {
     c.header('Referrer-Policy', 'no-referrer');
     const origin = connectorOrigin(c, deps.origin);
@@ -149,7 +152,7 @@ export function registerConnectorConsent(app: Hono<ApiEnv>, deps: Dependencies) 
     // Browsers also apply form-action to the redirect after the learner submits consent.
     c.header(
       'Content-Security-Policy',
-      `default-src 'none'; style-src 'unsafe-inline'; form-action 'self' ${callbackOrigin}; frame-ancestors 'none'; base-uri 'none'`,
+      `default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self' ${callbackOrigin}; frame-ancestors 'none'; base-uri 'none'`,
     );
     const fingerprint = digest(JSON.stringify(request));
     const cookie = `academy_mcp_${fingerprint.slice(0, 12)}`;
@@ -169,27 +172,29 @@ export function registerConnectorConsent(app: Hono<ApiEnv>, deps: Dependencies) 
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>Connect to Open Academy</title>
-            <style>
-              body { background: #f6f4ef; color: #263629; font: 1.05rem/1.55 system-ui; margin: 0 }
-              main { max-width: 34rem; margin: 12vh auto; padding: 1.5rem }
-              h1 { font: 2.5rem/1.1 Georgia, serif }
-              a { color: inherit }
-              small { overflow-wrap: anywhere }
-              button { padding: .8rem 1.3rem; border-radius: .4rem; border: 1px solid #465541; background: transparent; color: inherit; font: inherit; cursor: pointer }
-              button[value="allow"] { color: white; background: #384a38 }
-            </style>
+            <link rel="stylesheet" href="/connector/consent.css">
           </head>
           <body><main>
-            <p>Open Academy</p>
-            <h1>Connect your study progress?</h1>
-            <p><strong>${client.name}</strong> can read your study plan and notes, submit answers, and start quizzes. Work you do in the app counts toward your courses.</p>
-            <p><small>After you choose, you’ll return to <strong>${callbackOrigin}</strong>.</small></p>
-            <p><a href="/connector/privacy.html" target="_blank" rel="noreferrer">Privacy</a> · <a href="/connector/terms.html" target="_blank" rel="noreferrer">Connector terms</a></p>
-            <form method="post">
-              <input type="hidden" name="csrf" value="${csrf}">
-              <button name="decision" value="allow">Connect</button>
-              <button name="decision" value="deny">Cancel</button>
-            </form>
+            <section aria-labelledby="consent-title">
+              <header><img src="/favicon.svg" alt="" width="32" height="32">Open Academy</header>
+              <div class="consent">
+                <h1 id="consent-title">Connect your<br>study progress?</h1>
+                <p><strong>${client.name}</strong> can read your course progress, update study settings, save private lessons and notes, submit answers, and start quizzes.</p>
+                ${
+                  c.get('signedIn')
+                    ? html`<p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`
+                    : html`<p class="identity">As a guest, you may lose access to your progress if you clear your browser data or switch devices.</p>`
+                }
+                <form method="post">
+                  <input type="hidden" name="csrf" value="${csrf}">
+                  ${!c.get('signedIn') && deps.googleSignIn ? html`<a class="primary" href="/login?redirect=${encodeURIComponent(authorizePath + new URL(c.req.url).search)}">Sign in with Google</a>` : ''}
+                  <button class="${c.get('signedIn') || !deps.googleSignIn ? 'primary' : ''}" name="decision" value="allow">${c.get('signedIn') ? 'Connect' : 'Connect as guest'}</button>
+                  <button class="cancel" name="decision" value="deny">Cancel</button>
+                </form>
+              </div>
+              <footer><a href="/privacy.html" target="_blank" rel="noreferrer">Privacy</a></footer>
+            </section>
+            <div class="art" aria-hidden="true"><img src="/connector/academy-door.svg" alt=""></div>
           </main></body>
         </html>`);
     }
@@ -221,12 +226,24 @@ export function registerConnectorConsent(app: Hono<ApiEnv>, deps: Dependencies) 
   app.get('/api/mcp/connections', async (c) =>
     c.json(
       await deps.db
-        .select({ id: mcpGrants.id, name: mcpClients.name })
+        .select({ id: mcpGrants.id, name: mcpClients.name, authorEnabled: mcpGrants.authorEnabled })
         .from(mcpGrants)
         .innerJoin(mcpClients, eq(mcpGrants.clientId, mcpClients.id))
         .where(and(eq(mcpGrants.userId, c.get('user').id), gt(mcpGrants.refreshUntil, deps.now()))),
     ),
   );
+  app.put('/api/mcp/connections/:id', async (c) => {
+    if (!c.get('signedIn')) return c.json({ error: 'Sign in to enable course editing.' }, 403);
+    const id = z.uuid().safeParse(c.req.param('id'));
+    const body = z.strictObject({ authorEnabled: z.boolean() }).safeParse(await c.req.json());
+    if (!id.success || !body.success) return c.json({ error: 'Invalid permission change.' }, 400);
+    const changed = await deps.db
+      .update(mcpGrants)
+      .set(body.data)
+      .where(and(eq(mcpGrants.userId, c.get('user').id), eq(mcpGrants.id, id.data)))
+      .returning({ id: mcpGrants.id });
+    return changed.length ? c.body(null, 204) : c.notFound();
+  });
   app.delete('/api/mcp/connections/:id', async (c) => {
     const id = z.uuid().safeParse(c.req.param('id'));
     if (!id.success) return c.notFound();

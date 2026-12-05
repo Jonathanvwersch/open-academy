@@ -2,7 +2,15 @@
 
 A course pack is a folder of topics, lessons and practice questions. You can write it yourself or give this guide to a coding assistant that can edit files and run commands.
 
-## Start with your AI
+## Build through the MCP connection
+
+1. Ask what the learner wants to do by the end and what they can already do. Ask for an example if they give a broad label such as “beginner.” If the course is for someone else, ask about that audience's starting level.
+2. Use their answers to propose a short topic outline. State the skills you assume and the prerequisites the course will teach. Ask for feedback before drafting the first lesson.
+3. Connect a signed-in learner account and enable course editing under **Use your own AI**. Use `save_course_draft` to save the pack as YAML files. If you start with `build_from_lesson`, treat the result as a scaffold. Add the missing practice, review, and final assessment material before publishing. The validation tool reports what still needs work.
+4. Call `export_course` to check the draft. Fix the issues it reports, then use `preview_course` to walk through a worked example and practice questions with the author. Ask the author to try answering before you explain.
+5. Ask before calling `publish_course`. It returns a path to a readable, shareable release and downloadable course files. A learner can open the link and choose **Take this course**, or give the link to an AI app with a study connection. The agent can use `published_course_outline` to check the entry skills, then call `enroll_published_course` when the learner is ready. Enrollment saves progress and schedules reviews for that exact version. Catalog submission is a separate approval.
+
+## Build with a local course pack
 
 Replace the subject and outcome in this example. Include any notes or readings you want the course to use.
 
@@ -11,6 +19,8 @@ Replace the subject and outcome in this example. Include any notes or readings y
 Give your assistant the [plain Markdown guide](https://raw.githubusercontent.com/Jonathanvwersch/open-academy/main/docs/first-course.md). It can follow the commands below from the Open Academy checkout. Each new pack contains an `AGENTS.md` with instructions, sample YAML and the skills for writing lessons and checking questions. Read that file before editing the pack.
 
 The agent follows the pack’s `create-course` skill. It asks about the learner’s goal and starting knowledge, has another agent check the prerequisites, and shows you the outline. After the outline check-in it writes each unit and assigns independent reviews of the source claims and answers. A final reviewer checks the learning outcomes and the results of the whole-course simulation. These reviews use the authoring host’s subagents or separate AI sessions. The handoff identifies any reviews still pending.
+
+Create the pack, open its folder in your coding assistant, describe the course, then preview it with `academy dev`. Give the assistant two concrete examples: what the learner can already do and a task they should be able to do afterwards.
 
 ## 1. Create a pack
 
@@ -93,3 +103,13 @@ pnpm academy dev "$P"
 ```
 
 Open the localhost address printed by Vite and start the course from Learn. Restart the preview after editing the pack. When you're ready to share it, follow the [self-hosting guide](self-hosting.md).
+
+## Author through your AI
+
+Connect your AI to the learner site's `/api/mcp/study` endpoint. Sign in and choose **Allow course editing** for that app under **Use your own AI → Connected apps**. Ask it to read `academy://guides/build-a-course` and agree on entry skills and outcomes with you.
+
+Use `save_course_draft` to create a draft or update individual content files. File paths start at the content directory. Use the ID and revision returned by the last save when making edits. Use `open_draft` to reopen the source and `export_course` to validate it and retrieve the portable files. Write those files under `content/` to preview or simulate the pack locally. Ask the author before calling `publish_course` to create a public snapshot. Catalog submission is a separate decision.
+
+To turn a saved private lesson into a course, use `build_from_lesson`. It copies the teaching material and questions into a new draft. Add the final assessment and use the export validation feedback to finish it.
+
+For a single private topic, use `save_private_lesson` with an explanation, worked example and questions supplied by the learner’s AI. Use `open_draft` to present each question, `answer_private_lesson` to record an answer, and `list_drafts` to find reviews. Use published topic practice to demonstrate mastery for a course.

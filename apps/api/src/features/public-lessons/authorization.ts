@@ -141,7 +141,12 @@ export async function studyIdentity(
   const match = /^Bearer ([\w-]{43})$/i.exec(authorization ?? '');
   if (!match) return;
   const [identity] = await db
-    .select({ id: users.id, timeZone: users.timezone, grant: mcpGrants.id })
+    .select({
+      id: users.id,
+      timeZone: users.timezone,
+      grant: mcpGrants.id,
+      author: mcpGrants.authorEnabled,
+    })
     .from(mcpGrants)
     .innerJoin(users, eq(users.id, mcpGrants.userId))
     .where(

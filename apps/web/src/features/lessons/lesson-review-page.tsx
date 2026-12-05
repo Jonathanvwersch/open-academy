@@ -7,11 +7,6 @@ import { Card, CardContent } from '../../components/ui/card.js';
 import { useReportLearningActivity } from '../../lib/current-learning-activity.js';
 import { invalidateSessionPlanQueries } from '../course/queries.js';
 import { exerciseQueryOptions } from '../exercises/queries.js';
-import {
-  activeSessionQueryOptions,
-  sessionQueryOptions,
-  todayQueryOptions,
-} from '../sessions/queries.js';
 import { useTutorSidebar } from '../tutor/tutor-sidebar.js';
 import { LessonBlock } from './lesson-block.js';
 import { LessonCourseLine } from './lesson-course-line.js';
@@ -23,7 +18,7 @@ import { RestartTopicDialog } from './restart-topic-dialog.js';
 const Route = getRouteApi('/lessons/$conceptId');
 export function LessonReviewPage() {
   const { conceptId } = Route.useParams();
-  const { from, step } = Route.useSearch();
+  const { from, step, returnCourse } = Route.useSearch();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const reviewQuery = useSuspenseQuery(lessonReviewQueryOptions(conceptId));
@@ -66,42 +61,10 @@ export function LessonReviewPage() {
     setStartingQuiz(true);
     setQuizStartError('');
     try {
-      const activeSession = await queryClient.fetchQuery({
-        ...activeSessionQueryOptions(),
-        staleTime: 0,
-      });
-      const activeLesson = activeSession?.activities.find(
-        (activity) =>
-          activity.kind === 'learn' &&
-          activity.conceptId === conceptId &&
-          (activity.status === 'in_progress' || activity.status === 'planned'),
-      );
-      if (activeSession && activeLesson) {
-        const session = await queryClient.fetchQuery({
-          ...sessionQueryOptions(activeSession.id),
-          staleTime: 0,
-        });
-        const lessonActivity = session.activities.find(
-          (activity) =>
-            activity.kind === 'learn' &&
-            activity.conceptId === conceptId &&
-            (activity.status === 'in_progress' || activity.status === 'planned'),
-        );
-        if (lessonActivity) {
-          await navigate({
-            to: '/session/$id',
-            params: { id: activeSession.id },
-            search: { activity: lessonActivity.id },
-          });
-          return;
-        }
-      }
-
-      const today = await queryClient.fetchQuery({ ...todayQueryOptions(), staleTime: 0 });
       const response = await apiFetch('/api/sessions', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ focusConceptId: conceptId, kind: today.sessionKind }),
+        body: JSON.stringify({ standaloneTopic: conceptId, returnCourse }),
       });
       const session = (await response.json()) as { id?: string; error?: string };
       if (!response.ok || !session.id) {
@@ -132,6 +95,13 @@ export function LessonReviewPage() {
 
   return (
     <section className="space-y-6">
+      {returnCourse && (
+        <Button asChild variant="link">
+          <Link to="/courses/$courseId" params={{ courseId: returnCourse }}>
+            Continue your original course
+          </Link>
+        </Button>
+      )}
       {from ? (
         <Button asChild variant="link" className="px-0">
           <Link to="/session/$id" params={{ id: from }}>
@@ -144,6 +114,12 @@ export function LessonReviewPage() {
           <LessonCourseLine course={reviewQuery.data.course} />
           <h1 className="text-3xl font-semibold">{conceptTitle}</h1>
         </div>
+        {runStatus !== 'quiz' && (
+          <Button onClick={() => void openQuiz()} loading={startingQuiz}>
+            Practise this topic
+          </Button>
+        )}
+        {quizStartError && runStatus !== 'quiz' && <p role="alert">{quizStartError}</p>}
         {reviewQuery.data.canRestart ? (
           <Button
             type="button"

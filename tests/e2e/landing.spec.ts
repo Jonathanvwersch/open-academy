@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test('the homepage opens the printable course guide and copies a prompt for an AI', async ({
+test('AI setup shows both options and uses one shared connection picker', async ({
   page,
   context,
 }) => {
@@ -26,17 +26,38 @@ test('the homepage opens the printable course guide and copies a prompt for an A
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.getByRole('link', { name: 'Build your own course' }).click();
-  await expect(page).toHaveURL('/build');
+  await expect(page).toHaveURL('/docs#build');
+  const builder = page.getByRole('region', { name: 'Build your own course' });
+  const study = page.getByRole('region', { name: 'Study a prebuilt course' });
+  await expect(builder).toBeVisible();
+  const index = await page.request.get('/llms.txt');
+  await expect(page.getByRole('link', { name: 'llms.txt' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'To start, connect your AI' })).toHaveCount(1);
+  await expect(page.getByText('Server URL', { exact: true })).toBeHidden();
+  await page.getByRole('button', { name: 'Set up in Claude', exact: true }).click();
+  await expect(page.getByText('Open Settings → Connectors', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Copy connection link' }).click();
+  await page.getByText('Connection details', { exact: true }).click();
+  await expect(page.getByRole('textbox', { name: 'Server URL' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('/api/mcp/study');
+  await expect(page.getByRole('button', { name: 'Set up in Cursor' })).toHaveCount(0);
+  const grok = page.getByRole('button', { name: 'Set up in Grok Bot' });
+  await expect(grok.locator('img')).toHaveJSProperty('complete', true);
+  await grok.click();
+  await expect(page.getByText('In Grok Bot desktop', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Copy connection link' }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('/api/mcp/study');
+  expect(await index.text()).toContain('/docs/first-course.md');
+  await page.goto('/ai');
+  await page
+    .getByRole('region', { name: aiHeading })
+    .getByRole('link', { name: 'Study in AI Chat' })
+    .click();
+  await expect(page).toHaveURL('/docs#study');
   await expect(
-    page.getByRole('heading', { name: 'Build your own course', level: 1 }),
+    study.getByText('AI Academy is our only course right now', { exact: false }),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Copy prompt and guide link' }).click();
-  await expect(page.getByText('Copied', { exact: true })).toBeVisible();
-  const prompt = await page.evaluate(() => navigator.clipboard.readText());
-  expect(prompt).toContain('shutter speed');
-  expect(prompt).toContain(
-    'raw.githubusercontent.com/Jonathanvwersch/open-academy/main/docs/first-course.md',
-  );
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
@@ -45,19 +66,25 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
   await page.goto('/');
 
   await expect(page).toHaveURL('/');
-  await expect(page.getByRole('heading', { name: 'Open Academy', level: 1 })).toBeVisible();
-  await expect(page.getByRole('main').getByRole('paragraph')).toHaveText(
-    'A free, open-source engine for building interactive courses on any subject. Our first course is AI Academy, a free six-course curriculum in artificial intelligence.',
+  await expect(
+    page.getByRole('heading', { name: 'The best way to learn anything with AI', level: 1 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: 'The best way to learn anything with AI' }).locator('h1 + p'),
+  ).toHaveText(
+    'Open Academy is a free, open-source engine for building and teaching courses in any subject using AI. Create your own course or take one from our library, then study in our app or with your own AI agent.',
   );
   await expect(
     page.getByRole('banner').getByRole('link', { name: 'Star on GitHub, 1,234 stars' }),
   ).toHaveAttribute('href', 'https://github.com/Jonathanvwersch/open-academy');
   await expect(page.getByRole('link', { name: 'Build your own course' })).toHaveAttribute(
     'href',
-    '/build',
+    '/docs#build',
   );
   await page.screenshot({ path: `${screenshotDir}/open-academy-desktop.png`, fullPage: true });
-  await page.getByRole('link', { name: 'Explore AI Academy' }).click();
+  await page.getByRole('link', { name: 'Browse courses' }).click();
+  await expect(page).toHaveURL('/catalog');
+  await page.getByRole('link', { name: 'AI Academy', exact: true }).click();
   await expect(page).toHaveURL('/ai');
   await expect(page).toHaveTitle('AI Academy · Open Academy');
   await expect(page.getByRole('heading', { name: aiHeading, level: 1 })).toBeVisible();
@@ -68,10 +95,8 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Courses' }),
   ).toHaveAttribute('href', '/catalog');
   await expect(
-    page
-      .getByRole('navigation', { name: 'Main' })
-      .getByRole('link', { name: 'How learning works' }),
-  ).toHaveAttribute('href', '/how-it-works');
+    page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' }),
+  ).toHaveAttribute('href', '/about');
 
   const signInLinks = page.getByRole('link', { name: 'Sign in', exact: true });
   await expect(signInLinks).toHaveCount(3);
@@ -114,7 +139,7 @@ test('signed-out visitors can navigate to the public courses and how it works pa
   await expect(page.getByText('More courses coming soon.')).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'AI Academy', exact: true }),
-  ).toHaveAccessibleDescription(aiHeading);
+  ).toHaveAccessibleDescription('Six courses in artificial intelligence.');
   expect(await coursesLink.boundingBox()).toEqual(homePosition);
   await expect(page).toHaveTitle('Courses · Open Academy');
   await expect(page.locator('[data-sidebar="sidebar"]')).toHaveCount(0);
@@ -129,25 +154,28 @@ test('signed-out visitors can navigate to the public courses and how it works pa
   await expect(coursesLink).toHaveAttribute('aria-current', 'location');
   expect(await coursesLink.boundingBox()).toEqual(homePosition);
 
-  await mainNav.getByRole('link', { name: 'How learning works' }).click();
-  await expect(page).toHaveURL('/how-it-works');
-  await expect(page.getByRole('heading', { name: 'How learning works' })).toBeVisible();
-  await expect(page).toHaveTitle('How learning works · Open Academy');
-  expect(await coursesLink.boundingBox()).toEqual(homePosition);
-  await expect(page.locator('[data-sidebar="sidebar"]')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Settings' })).toHaveCount(0);
-  await expect(mainNav.getByRole('link', { name: 'How learning works' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
-  await page.getByRole('link', { name: 'Review earlier topics with spaced repetition.' }).click();
-  await expect(page.getByRole('heading', { name: 'Spaced repetition' })).toBeInViewport();
-  await page.getByRole('link', { name: 'Browse courses' }).click();
+  await mainNav.getByRole('link', { name: 'About' }).click();
+  await expect(page).toHaveURL('/about');
+  await expect(page.getByRole('heading', { name: 'Why Open Academy?' })).toBeVisible();
+  await page.goto('/ai');
+  await page.getByRole('link', { name: 'How learning works' }).click();
+  await expect(page).toHaveURL('/#how-learning-works');
+  await expect(page.getByRole('heading', { name: 'How learning works' })).toBeInViewport();
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Footer' })
+      .getByRole('link', { name: 'How learning works' }),
+  ).toHaveCount(0);
+  await page
+    .getByRole('navigation', { name: 'Footer' })
+    .getByRole('link', { name: 'Courses', exact: true })
+    .click();
   await expect(page).toHaveURL('/catalog');
 
   await page.goto('/courses/');
   await expect(page.getByRole('heading', { name: 'Courses', level: 1 })).toBeVisible();
   await page.goto('/how-it-works/');
+  await expect(page).toHaveURL('/#how-learning-works');
   await expect(page.getByRole('heading', { name: 'How learning works' })).toBeVisible();
 });
 
@@ -177,9 +205,10 @@ test.describe('guest demo', () => {
 
   test('consent returns the learner to the registered MCP client on approval or cancellation', async ({
     page,
+    baseURL,
   }) => {
-    await page.goto('/');
-    const issuer = new URL(page.url()).origin;
+    if (!baseURL) throw new Error('Missing learner test origin');
+    const issuer = new URL(baseURL).origin;
     const callbackServer = createServer((_request, response) =>
       response.end('Returned to the client.'),
     );
@@ -198,7 +227,7 @@ test.describe('guest demo', () => {
       });
       expect(registration.status()).toBe(201);
       const { client_id } = await registration.json();
-      for (const decision of ['Connect', 'Cancel'] as const) {
+      for (const decision of ['Connect as guest', 'Cancel', 'Connect'] as const) {
         const query = new URLSearchParams({
           client_id,
           redirect_uri: redirectUri,
@@ -210,12 +239,17 @@ test.describe('guest demo', () => {
           code_challenge: 'a'.repeat(43),
         });
         await page.goto('/api/mcp/oauth/authorize?' + query);
+        if (decision === 'Connect') {
+          await page.getByRole('link', { name: 'Sign in with Google' }).click();
+          await page.getByRole('button', { name: 'Sign in with Google' }).click();
+          await expect(page.getByText('Signed in as', { exact: false })).toBeVisible();
+        }
         await page.getByRole('button', { name: decision, exact: true }).click();
         await page.waitForURL((url) => url.origin + url.pathname === redirectUri);
         const result = new URL(page.url()).searchParams;
         expect(result.get('state')).toBe('browser-review');
         expect(result.get('iss')).toBe(issuer);
-        expect(result.has('code')).toBe(decision === 'Connect');
+        expect(result.has('code')).toBe(decision !== 'Cancel');
         expect(result.get('error')).toBe(decision === 'Cancel' ? 'access_denied' : null);
       }
     } finally {
@@ -257,7 +291,7 @@ test.describe('guest demo', () => {
     });
     await page.goto('/ai');
     const hero = page.getByRole('region', { name: aiHeading });
-    const start = hero.getByRole('link', { name: 'Open demo' });
+    const start = hero.getByRole('link', { name: 'Start the first lesson' });
     await expect(start).toHaveAttribute('href', '/ai/demo');
     await expect(hero.getByText('No account needed.')).toHaveCount(0);
     await expect(hero.getByRole('link', { name: 'Sign in' })).toHaveCount(0);
@@ -346,18 +380,22 @@ test('public pages fit mobile viewports and expose their links through the menu'
   for (const width of [390, 320]) {
     const height = width === 320 ? 640 : 844;
     const pages = {
-      '/': 'Open Academy',
+      '/': 'The best way to learn anything with AI',
+      '/about': 'Why Open Academy?',
       '/ai': aiHeading,
       '/catalog': 'Courses',
+      '/privacy-policy': 'Privacy',
+      '/docs': 'Learn with Open Academy right from your AI chat.',
+      '/docs/connect': 'Learn with Open Academy right from your AI chat.',
+      '/docs/build': 'Learn with Open Academy right from your AI chat.',
       '/ai/courses': 'AI Academy syllabus',
-      '/how-it-works': 'How learning works',
     };
     for (const [path, heading] of Object.entries(pages)) {
       await page.setViewportSize({ width, height });
       await page.goto(path);
       await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeVisible();
       if (path === '/' && width === 390) {
-        await expect(page.getByRole('link', { name: 'Explore AI Academy' })).toBeInViewport();
+        await expect(page.getByRole('link', { name: 'Browse courses' })).toBeInViewport();
         await page.screenshot({ path: `${screenshotDir}/open-academy-mobile.png`, fullPage: true });
       }
       if (path === '/catalog' && width === 390) {
@@ -373,7 +411,10 @@ test('public pages fit mobile viewports and expose their links through the menu'
       await expect(closeButton).toBeFocused();
       expect(await menu.boundingBox()).toEqual({ x: 0, y: 0, width, height });
       await expect(mainNav.getByRole('link', { name: 'Courses' })).toBeVisible();
-      await expect(mainNav.getByRole('link', { name: 'How learning works' })).toBeVisible();
+      await expect(
+        mainNav.getByRole('link', { name: 'Study in AI Chat', exact: true }),
+      ).toBeVisible();
+      await expect(mainNav.getByRole('link', { name: 'About' })).toBeVisible();
       await expect(
         mainNav.getByRole('link', { name: 'Star on GitHub, 1,234 stars' }),
       ).toBeVisible();

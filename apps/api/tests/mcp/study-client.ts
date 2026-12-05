@@ -15,7 +15,11 @@ const clients: string[] = [];
 const origin = 'http://localhost';
 export const endpoint = new URL('/api/mcp/study', origin);
 
-export async function connect(app: ReturnType<typeof createApp>, decision = 'allow') {
+export async function connect(
+  app: ReturnType<typeof createApp>,
+  decision = 'allow',
+  sessionCookie = '',
+) {
   let info: Awaited<ReturnType<OAuthClientProvider['clientInformation']>>;
   let tokens: Awaited<ReturnType<OAuthClientProvider['tokens']>>;
   let redirect: URL | undefined;
@@ -57,12 +61,13 @@ export async function connect(app: ReturnType<typeof createApp>, decision = 'all
   expect(await auth(provider, sdk)).toBe('REDIRECT');
   if (!redirect) throw new Error('Missing consent URL');
   const consentUrl = redirect;
-  const consent = await app.request(consentUrl);
+  const consent = await app.request(consentUrl, { headers: { cookie: sessionCookie } });
   expect(consent.status).toBe(200);
   const cookies = consent.headers.getSetCookie().map((value) => value.split(';')[0]);
   const browser = cookies.find((value) => value.startsWith('academy_demo=')) ?? '';
   const userId = browser.split('=')[1];
-  ids.push(userId);
+  if (userId) ids.push(userId);
+  if (sessionCookie) cookies.push(sessionCookie);
   const csrf = (await consent.text()).match(/name="csrf" value="([^"]+)"/)?.[1] ?? '';
   const post = (choice: string, nonce: string) =>
     app.request(consentUrl, {

@@ -26,7 +26,7 @@ COPY --from=build /app/apps/api/drizzle apps/api/drizzle
 COPY --from=build /app/packages/engine/src packages/engine/src
 COPY --from=build /app/packages/shared/src packages/shared/src
 COPY --from=build /app/content content
-COPY --from=build /app/docs/first-course.md docs/first-course.md
+COPY --from=build /app/docs/first-course.md /app/docs/CONTENT_FORMAT.md docs/
 
 ENV NODE_ENV=production
 ENV PORT=3001

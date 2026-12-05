@@ -71,6 +71,9 @@ export function createAuth({
       }
     }
     if (auth && !demo && !context.get('signedIn') && !path.startsWith('/api/auth/')) {
+      const release = /^\/api\/course-releases\/[0-9a-f-]{36}\/\d+(?=\/enroll\/)/.exec(path);
+      if (release && context.req.method === 'POST')
+        return context.redirect(`/login?redirect=${encodeURIComponent(release[0])}`, 303);
       return context.json({ error: 'unauthenticated' }, 401);
     }
     return next();

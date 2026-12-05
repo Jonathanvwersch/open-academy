@@ -3,6 +3,15 @@ title: Reinforcement Learning
 description: "Learning from reward: MDPs, value functions, Q-learning, policy gradients and PPO, and training agents in simulation."
 subject: ai
 application_practice: true
+entrySkills:
+  - skill: "Use probabilities to calculate a weighted average of possible outcomes."
+    topicId: probability-basics
+  - skill: "For the policy-gradient units, use a gradient to update a parameter."
+    topicId: gradient-descent
+outcomes:
+  - "Represent a decision problem with states, actions, rewards and transition probabilities."
+  - "Calculate a Q-learning update from a transition."
+  - "Compare the returns of REINFORCE and PPO on the same simulated task."
 units:
   - title: Reinforcement learning
     intro: "Learn by trial and error using rewards. Work through decision problems, value functions, Q-learning, policy gradients and PPO, one algorithm used to train language models from human feedback."

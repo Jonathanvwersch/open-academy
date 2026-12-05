@@ -47,6 +47,10 @@ export function createSiteOrigins(
     appUrl(pathAndSearch: string) {
       return splitActive && appOrigin ? new URL(pathAndSearch, appOrigin).href : pathAndSearch;
     },
+    homeUrl(origin = typeof window === 'undefined' ? '' : window.location.origin) {
+      const home = siteOrigin ?? (origin === openAcademyDemoOrigin ? openAcademyOrigin : undefined);
+      return home && home !== origin ? new URL('/', home).href : '/';
+    },
     siteUrl(path: string) {
       return splitActive && siteOrigin ? new URL(path, siteOrigin).href : path;
     },
@@ -65,6 +69,7 @@ const siteOrigins = createSiteOrigins(
 
 export const hostRole = siteOrigins.hostRole;
 export const appUrl = siteOrigins.appUrl;
+export const homeUrl = siteOrigins.homeUrl;
 export const siteUrl = siteOrigins.siteUrl;
 export const demoUrl = siteOrigins.demoUrl;
 export const signInUrl = siteOrigins.signInUrl;

@@ -17,6 +17,16 @@ describe('createSiteOrigins', () => {
     expect(origins.siteUrl('/how-it-works')).toBe('https://openacademy.dev/how-it-works');
   });
 
+  it('returns from demo login to the configured or hosted public homepage', () => {
+    expect(createSiteOrigins('http://localhost:5187').homeUrl('http://127.0.0.1:5189')).toBe(
+      'http://localhost:5187/',
+    );
+    expect(createSiteOrigins().homeUrl('https://open-academy-demo.vercel.app')).toBe(
+      'https://openacademy.dev/',
+    );
+    expect(createSiteOrigins().homeUrl('https://academy.example.org')).toBe('/');
+  });
+
   it('uses the current browser origin by default', () => {
     vi.stubGlobal('window', { location: { origin: 'https://app.openacademy.dev' } });
     const origins = createSiteOrigins('https://openacademy.dev', 'https://app.openacademy.dev');

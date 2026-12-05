@@ -31,7 +31,7 @@ export type LearnerOptions = {
 export interface ApiServices {
   db: Database;
   tutorProvider: TutorProvider | null;
-  content: () => Promise<ContentIndex>;
+  content: (context: Context<ApiEnv>) => Promise<ContentIndex>;
   withRepo: (context: Context<ApiEnv>) => EngineLearnerRepository;
   tutor: (context: Context<ApiEnv>) => TutorService | null;
   requestNow: (context: Context<ApiEnv>) => Date;

@@ -1,0 +1,43 @@
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uuid,
+} from 'drizzle-orm/pg-core';
+import { users } from './account-schema.js';
+
+export const courseDrafts = pgTable(
+  'course_drafts',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    kind: text('kind').notNull(),
+    title: text('title').notNull(),
+    document: jsonb('document').notNull(),
+    revision: integer('revision').notNull().default(1),
+    attempts: integer('attempts').notNull().default(0),
+    dueAt: timestamp('due_at', { withTimezone: true }),
+  },
+  (table) => [index('course_drafts_owner').on(table.userId)],
+);
+
+export const courseReleases = pgTable(
+  'course_releases',
+  {
+    draftId: uuid('draft_id')
+      .notNull()
+      .references(() => courseDrafts.id, { onDelete: 'cascade' }),
+    version: integer('version').notNull(),
+    title: text('title').notNull(),
+    files: jsonb('files').$type<Record<string, string>>().notNull(),
+    catalogRequested: boolean('catalog_requested').notNull().default(false),
+  },
+  (table) => [primaryKey({ columns: [table.draftId, table.version] })],
+);

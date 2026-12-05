@@ -1,0 +1,185 @@
+import type { McpServer } from '@modelcontextprotocol/server';
+import { z } from 'zod';
+import { type DraftAccess, DraftError, draftLibrary } from './library.js';
+import {
+  enrollPublishedCourse,
+  publishedCourseOutline,
+  releaseReference,
+} from './release-content.js';
+import { fileChanges, privateLesson } from './schemas.js';
+
+export function registerDraftTools(server: McpServer, access: DraftAccess, origin: string) {
+  const library = draftLibrary(access);
+  const version = { id: z.uuid(), revision: z.int().positive() };
+  const edit = { existing: z.strictObject(version).optional() };
+  function tool<T extends z.ZodObject>(
+    name: string,
+    title: string,
+    description: string,
+    schema: T,
+    read: boolean,
+    run: (args: z.output<T>) => Promise<unknown>,
+    publicWrite = false,
+  ) {
+    server.registerTool(
+      name,
+      {
+        title,
+        description,
+        inputSchema: schema as z.ZodObject,
+        outputSchema: z.object({ data: z.unknown() }),
+        annotations: {
+          readOnlyHint: read,
+          destructiveHint: !read,
+          idempotentHint: read,
+          openWorldHint: publicWrite,
+        },
+        _meta: { securitySchemes: [{ type: 'oauth2', scopes: ['study'] }] },
+      },
+      async (args) => {
+        try {
+          const data = await run(args as z.output<T>);
+          return {
+            content: [{ type: 'text' as const, text: JSON.stringify(data) }],
+            structuredContent: { data },
+          };
+        } catch (error) {
+          return {
+            isError: true,
+            content: [
+              {
+                type: 'text' as const,
+                text:
+                  error instanceof DraftError
+                    ? error.message
+                    : 'Could not complete this draft operation.',
+              },
+            ],
+          };
+        }
+      },
+    );
+  }
+  tool(
+    'published_course_outline',
+    'Read a shared course outline',
+    'Look up a published release by the ID and version in its link. Review its entry skills and outcomes before the learner decides whether to enroll.',
+    releaseReference,
+    true,
+    (ref) => publishedCourseOutline(access.db, ref),
+  );
+  tool(
+    'enroll_published_course',
+    'Enroll in a published course',
+    'When the learner asks to start a shared course, use the release ID and version from its link and the course ID from published_course_outline. Returns the learner course ID for course_progress and study_topic. Repeating the call preserves progress.',
+    releaseReference.extend({ courseId: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/) }),
+    false,
+    async ({ id, version, courseId }) => {
+      const enrollment = await enrollPublishedCourse(
+        access.db,
+        access.userId,
+        { id, version },
+        courseId,
+        access.now(),
+      );
+      return { ...enrollment, url: new URL(enrollment.path, origin).href };
+    },
+  );
+  tool(
+    'list_drafts',
+    'List saved work',
+    'List your saved lessons, their review dates, and authorized course drafts.',
+    z.strictObject({}),
+    true,
+    () => library.list(),
+  );
+  tool(
+    'open_draft',
+    'Open saved work',
+    'Reopen a private draft. For lessons, present the teaching material and current question, then wait for an answer.',
+    z.strictObject({ id: version.id }),
+    true,
+    async ({ id }) => {
+      const draft = await library.preview(id);
+      return draft.kind === 'lesson'
+        ? {
+            ...draft,
+            tutoring: {
+              mode: 'practice',
+              guidance:
+                'Explain the worked example, then ask one question and wait. If the learner wants a direct explanation, give it. Only record answers the learner supplied independently.',
+            },
+          }
+        : draft;
+    },
+  );
+  tool(
+    'save_private_lesson',
+    'Save a private lesson',
+    'If no published lesson fits, offer to write a private lesson. Save or revise it with learner consent. Private practice does not award published topic mastery.',
+    z.strictObject({ ...edit, lesson: privateLesson }),
+    false,
+    ({ existing, lesson }) => library.lesson(lesson, existing?.id, existing?.revision),
+  );
+  tool(
+    'answer_private_lesson',
+    'Answer a private lesson question',
+    'Record the learner’s selected zero-based option and schedule review. Read the next question with open_draft.',
+    z.strictObject({ ...version, attempt: z.int().positive(), option: z.int().nonnegative() }),
+    false,
+    ({ id, revision, attempt, option }) => library.answer(id, revision, attempt, option),
+  );
+  tool(
+    'build_from_lesson',
+    'Build a course from a lesson',
+    'Copy a private lesson and its questions into a new course draft. Agree on prerequisites, add a final assessment, then validate before release.',
+    z.strictObject(version),
+    false,
+    ({ id, revision }) => library.fromLesson(id, revision),
+  );
+  tool(
+    'save_course_draft',
+    'Edit a private course',
+    'Requires course editing permission. Before drafting, ask the author what the learner can already do and what they want to learn. Wait for an answer, then use the authoring guide. Send changed content-pack YAML files by relative path, or null to remove a file. Send an existing ID and revision to continue a draft.',
+    z.strictObject({ ...edit, title: z.string().trim().min(1).max(160), files: fileChanges }),
+    false,
+    ({ title, files, existing }) => library.course(title, files, existing?.id, existing?.revision),
+  );
+  tool(
+    'preview_course',
+    'Preview course lessons',
+    'List draft units or preview a lesson and its practice questions without writing learner progress.',
+    z.strictObject({ ...version, topicId: z.string().min(1).max(160).optional() }),
+    true,
+    ({ id, revision, topicId }) => library.previewCourse(id, revision, topicId),
+  );
+  tool(
+    'export_course',
+    'Check and export a course',
+    'Validate the current revision and return the course pack as YAML files, keyed by their paths under content/.',
+    z.strictObject(version),
+    true,
+    ({ id, revision }) => library.checked(id, revision),
+  );
+  tool(
+    'publish_course',
+    'Publish a course version',
+    'Create an immutable, publicly readable copy of this exact revision with downloadable files. Ask the author before publishing.',
+    z.strictObject(version),
+    false,
+    async ({ id, revision }) => {
+      const release = await library.publish(id, revision);
+      return { ...release, url: new URL(release.path, origin).href };
+    },
+    true,
+  );
+  tool(
+    'submit_course_to_catalog',
+    'Request catalog inclusion',
+    'Submit an already published version for catalog review after author approval.',
+    z.strictObject({ id: version.id, version: version.revision }),
+    false,
+    ({ id, version }) => library.submit(id, version),
+    true,
+  );
+}

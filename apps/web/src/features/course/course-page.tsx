@@ -185,6 +185,49 @@ export function CoursePage() {
           </CardContent>
         </Card>
       ) : null}
+      {data.course.entrySkills?.length ? (
+        <section>
+          <h2 className="font-semibold">Before you start</h2>
+          <ul>
+            {data.course.entrySkills.map((entry) => (
+              <li key={entry.skill}>
+                {entry.skill}{' '}
+                {entry.demonstrated ? (
+                  ' · Already demonstrated'
+                ) : entry.topicId ? (
+                  <Link
+                    className="underline"
+                    to="/lessons/$conceptId"
+                    params={{ conceptId: entry.topicId }}
+                    search={{ returnCourse: courseId }}
+                  >
+                    Review topic
+                  </Link>
+                ) : null}{' '}
+                {entry.courseId && (
+                  <Link
+                    className="underline"
+                    to="/courses/$courseId"
+                    params={{ courseId: entry.courseId }}
+                  >
+                    Suggested course
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {data.course.outcomes?.length ? (
+        <section>
+          <h2 className="font-semibold">What you’ll learn</h2>
+          <ul>
+            {data.course.outcomes.map((outcome) => (
+              <li key={outcome}>{outcome}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {showStartCard ? (
         <CourseStartCard
           courseId={data.course.id}

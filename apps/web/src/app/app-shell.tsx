@@ -174,17 +174,12 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
           >
             {!isQuiz && me?.demo ? (
               <div className="border-b border-border px-4 py-2 text-xs text-muted-foreground sm:px-6">
-                Guest progress expires after {me.demo.ttlHours} hours unless you connect your AI
-                {me.googleSignIn ? ' or sign in' : ''}.{' '}
-                <a
-                  className="underline underline-offset-2"
-                  href="https://github.com/Jonathanvwersch/open-academy/blob/main/docs/self-hosting.md"
-                >
-                  Run your own
-                </a>
+                Guest progress is linked to this browser. Clearing site data can make you lose
+                access. Without a connected AI agent or account, the demo expires {me.demo.ttlHours}{' '}
+                hours after you start.
                 {me.googleSignIn ? (
                   <Link className="ml-3 underline underline-offset-2" to="/login">
-                    Sign in
+                    Sign in to save your progress
                   </Link>
                 ) : null}
               </div>

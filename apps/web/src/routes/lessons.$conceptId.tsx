@@ -8,8 +8,9 @@ import { lessonReviewQueryOptions } from '../features/lessons/queries.js';
 export const Route = createFileRoute('/lessons/$conceptId')({
   pendingComponent: LessonReviewSkeleton,
   validateSearch: (search: Record<string, unknown>) => ({
-    from: typeof search.from === 'string' ? search.from : undefined,
-    step: typeof search.step === 'string' ? search.step : undefined,
+    ...(typeof search.returnCourse === 'string' ? { returnCourse: search.returnCourse } : {}),
+    ...(typeof search.from === 'string' ? { from: search.from } : {}),
+    ...(typeof search.step === 'string' ? { step: search.step } : {}),
   }),
   loader: async ({ context, params }) => {
     const payload = await context.queryClient.fetchQuery(

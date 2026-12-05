@@ -16,6 +16,9 @@ Use a new browser profile to create a test learner. The learner host serves both
 | Use a second learner, then disconnect the first learner’s client in **Use your own AI**. | Learner records stay separate. Revocation blocks both access and refresh for that connection. |
 | Give the reader an unknown lesson ID, an out-of-range step or malformed arguments. | The server returns a recoverable error. A request over quota returns HTTP 429 and Retry-After. |
 
+| Ask “How far am I in every course?” and then ask which topics remain in one course. | `course_progress` returns every course with counts and enrollment status. Passing its course ID returns the units and topic statuses. |
+| Ask “Set Tuesdays to 25 minutes,” then open Settings in the browser. | `update_study_settings` changes Tuesday only. The same tool accepts a quiz time multiplier for future quizzes. |
+
 Run `pnpm check`, `pnpm test` and the landing/login Playwright suites to rehearse locally. The database-backed tests in `apps/api/tests/mcp` use the official MCP TypeScript client, its OAuth flow and controlled quiz times. They use disposable learner records. The timed scenario prepares an eligible learner in test storage.
 
 ## Protocol and data
@@ -33,7 +36,7 @@ Requests carry no client clock for timed-quiz scoring. Chat and network latency 
 | Listing name and category | Open Academy · Education. Short description “Study adaptive courses in chat”. Description “Read lessons, answer practice questions, and keep up with spaced reviews in your AI chat. With your permission, Open Academy saves your answers and progress.” |
 | Permissions and side effects | Discovery lists a title, strict input schema, description, output schema and behavior annotations for each tool. Reading public lessons and updating a learner are separate access modes. |
 | Logo and screenshots | The app’s existing artwork is in `apps/web/public`. Capture the chat, consent and mobile screenshots against the actual release candidate in the target client. Use the destination’s current dimensions. |
-| Privacy, terms and support | First-party pages are served at `/connector/privacy.html` and `/connector/terms.html`, with software support through the repository’s issue tracker. The operator must approve the public privacy policy, terms, support contact and deletion route for its own deployment. |
+| Privacy, terms and support | First-party pages are served at `/privacy.html` and `/connector/terms.html`, with software support through the repository’s issue tracker. The operator must approve the public privacy policy, terms, support contact and deletion route for its own deployment. |
 | Production and reviewer access | Set the learner host’s canonical HTTPS origin, migrate its database, and confirm discovery and redirects through its real proxy. Use a disposable reviewer profile. A local SDK test cannot verify a cloud marketplace. |
 | Publisher, monitoring and rollback | The owner must verify publisher identity and domain, name a release and support owner, and confirm alarms and rollback against the chosen deployment. If necessary, disable the connector at the ingress, including OAuth endpoints, while preserving learner data. |
 | Final review | Have a second person follow the walkthrough against the production candidate. Run each tool in the target marketplace client, check malformed requests, recovery from a service interruption, and revoked access. Record the results against the release version. |

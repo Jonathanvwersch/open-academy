@@ -196,7 +196,10 @@ export async function replacePlannedActivities(
     initialProgress: InitialProgress;
   },
 ) {
-  if ((session.plan as { quizFollowUp?: string }).quizFollowUp) {
+  if (
+    (session.plan as { standaloneTopic?: string }).standaloneTopic ||
+    (session.plan as { quizFollowUp?: string }).quizFollowUp
+  ) {
     return {
       activities: session.activities.map((activity) =>
         sessionActivityPayload(withReviewTopics(activity, index)),

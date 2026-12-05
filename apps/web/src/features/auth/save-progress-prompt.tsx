@@ -15,7 +15,10 @@ export function SaveProgressPrompt({ lessonId }: { lessonId: string }) {
   return (
     <Card className="mb-5">
       <CardContent className="space-y-3">
-        <p className="text-sm">Save your first lesson and come back when your reviews are due.</p>
+        <p className="text-sm">
+          You’ve finished your first lesson. If you clear your browser data or switch devices, you
+          may lose access to your guest progress. Sign in to pick up where you left off.
+        </p>
         <div className="flex flex-wrap gap-2">
           <Button asChild>
             <Link to="/login" search={{ intent: 'save', lesson: lessonId, redirect: location }}>

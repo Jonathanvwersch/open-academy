@@ -20,6 +20,7 @@ import { updateSessionProgress } from '../planner/session-progress.js';
 import { localDateKey, xpGoalFor } from '../progress/xp.js';
 import type { EngineLearnerRepository } from './repository.js';
 import { currentActivity } from './session-current-activity.js';
+import { standaloneSession } from './standalone-session.js';
 import { type EngineRequest, type EngineResult, respond } from './types.js';
 
 export function createSessionOperation(
@@ -44,12 +45,16 @@ async function createSessionRequest(request: EngineRequest, input: unknown) {
       kind: z.enum(['weekday', 'saturday', 'sunday', 'custom']).optional(),
       budgetMinutes: z.number().int().positive().max(600).optional(),
       focusConceptId: z.string().optional(),
+      standaloneTopic: z.string().min(1).optional(),
+      returnCourse: z.string().optional(),
     })
     .safeParse(input);
   if (!body.success) {
     return respond({ error: 'Invalid session request', issues: body.error.issues }, 400);
   }
   const { store, userId, repo } = request;
+  if (body.data.standaloneTopic)
+    return standaloneSession(request, body.data.standaloneTopic, body.data.returnCourse);
   const outcome = await createSession(
     store,
     userId,
@@ -226,6 +231,7 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
   const sessionActivities = currentActivity(serializedActivities, runStatuses, request.content);
   return respond({
     ...session,
+    returnCourse: (session.plan as { returnCourse?: string }).returnCourse,
     quizFollowUp: (session.plan as { quizFollowUp?: string }).quizFollowUp,
     xp,
     activities: sessionActivities.activities,

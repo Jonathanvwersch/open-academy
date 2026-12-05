@@ -21,7 +21,7 @@ export function registerExercisesRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
     const generateHint: EngineGenerateHint = async ({ prompt, level }) => {
       const tutor = deps.tutor(context);
       if (!tutor) return { kind: 'disabled' as const };
-      const index = await deps.content();
+      const index = await deps.content(context);
       const generated = await tutor.respond({ ...prompt, history: [] }, level, index);
       return generated.status === 'ok' && generated.value
         ? { kind: 'ok' as const, text: generated.value.message_md }

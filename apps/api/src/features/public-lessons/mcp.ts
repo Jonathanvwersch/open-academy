@@ -16,7 +16,15 @@ const id = z.string().min(1).max(160);
 const pageSize = 40;
 const courseOutput = z.object({
   courses: z.array(
-    z.object({ courseId: id, title: z.string(), description: z.string().optional() }),
+    z.object({
+      courseId: id,
+      title: z.string(),
+      description: z.string().optional(),
+      entrySkills: z
+        .array(z.object({ skill: z.string(), topicId: id.optional(), courseId: id.optional() }))
+        .optional(),
+      outcomes: z.array(z.string()).optional(),
+    }),
   ),
 });
 const lessonsOutput = z.object({
@@ -75,7 +83,17 @@ function readLesson(title: string, lesson: IndexedLesson, step?: number) {
   return textResult(text.join('\n\n'));
 }
 
-export function createPublicLessonsMcp(load: () => Promise<ContentIndex>, study?: StudyAccess) {
+const learnerOnboarding = [
+  'If someone asks to get started with Open Academy and has not chosen a goal, ask whether they want to build a course or study an existing one.',
+  'When they want to build, ask what they want to learn and what they can already do. Wait for their answer before drafting an outline. Read academy://guides/build-a-course and ask before publishing.',
+  'When they want to study and have not named a course, use course_progress to check what they are studying. Offer to resume or help them pick a course. When the learner asks to start or resume, follow the study tools.',
+].join(' ');
+
+export function createPublicLessonsMcp(
+  load: () => Promise<ContentIndex>,
+  study?: StudyAccess,
+  extend?: (server: McpServer) => void,
+) {
   async function loadLibrary() {
     try {
       return await load();
@@ -89,10 +107,31 @@ export function createPublicLessonsMcp(load: () => Promise<ContentIndex>, study?
         { name: 'open-academy', title: 'Open Academy', version: '1.0.0' },
         {
           instructions: study
-            ? 'Use next_activity to continue this learner’s course. Present one question at a time and wait for their answer. A timed quiz requires explicit readiness. Academy uses its own clock.'
-            : 'Find a public lesson by title, then read its teaching material to help the learner in this conversation.',
+            ? learnerOnboarding +
+              ' Answer one-off questions directly. When the learner wants practice, follow the tutoring guidance returned with each activity. Ask one focused question, wait for their reasoning, then respond to what they actually said. Explain directly when asked. Never submit your own answer for the learner. Use next_activity to continue this learner’s course. Present one question at a time and wait for their answer. A timed quiz requires explicit readiness. Academy uses its own clock. If no published lesson fits, offer to create a private lesson. Use course_progress for course-by-course progress and update_study_settings for preferences.'
+            : 'Answer direct questions directly. For tutoring, find a public lesson, explain with a worked example and ask one question at a time. Public reading does not save progress. Mention the study connection when the learner asks to save or resume.',
         },
       );
+      if (study) {
+        server.registerPrompt(
+          'get_started',
+          {
+            title: 'Get started with Open Academy',
+            description: 'Choose whether to build a course or study one.',
+          },
+          () => ({
+            messages: [
+              {
+                role: 'user',
+                content: {
+                  type: 'text',
+                  text: 'Help me get started with Open Academy. ' + learnerOnboarding,
+                },
+              },
+            ],
+          }),
+        );
+      }
       const security = {
         securitySchemes: study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
       };
@@ -109,9 +148,15 @@ export function createPublicLessonsMcp(load: () => Promise<ContentIndex>, study?
             {
               uri: uri.href,
               mimeType: 'text/markdown',
-              text: await readFile(repositoryPath('docs', 'first-course.md'), 'utf8').catch(() => {
-                throw new Error('The course-authoring guide is temporarily unavailable.');
-              }),
+              text: await Promise.all(
+                ['first-course.md', 'CONTENT_FORMAT.md'].map((file) =>
+                  readFile(repositoryPath('docs', file), 'utf8'),
+                ),
+              )
+                .then((parts) => parts.join('\n\n'))
+                .catch(() => {
+                  throw new Error('The course-authoring guide is temporarily unavailable.');
+                }),
             },
           ],
         }),
@@ -128,11 +173,15 @@ export function createPublicLessonsMcp(load: () => Promise<ContentIndex>, study?
         },
         async () => {
           const index = await loadLibrary();
-          const courses = index.courses.map(({ id: courseId, title, description }) => ({
-            courseId,
-            title,
-            description,
-          }));
+          const courses = index.courses.map(
+            ({ id: courseId, title, description, entrySkills, outcomes }) => ({
+              courseId,
+              title,
+              description,
+              entrySkills,
+              outcomes,
+            }),
+          );
           return { ...textResult(JSON.stringify(courses)), structuredContent: { courses } };
         },
       );
@@ -198,6 +247,7 @@ export function createPublicLessonsMcp(load: () => Promise<ContentIndex>, study?
               };
         },
       );
+      extend?.(server);
       if (study) registerStudyTools(server, study);
       return server;
     },

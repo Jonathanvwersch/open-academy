@@ -11,6 +11,8 @@ Own the work from the first conversation to a verified course in this pack. If t
 
 Start with the most consequential unanswered question. For “I want to learn economics,” find out whether the learner wants to understand the national economy, decisions made by people and firms, or another subject. Ask what they want to do with it and what they already know. Use information they already gave you. Ask about time, depth or sources when the answer would change the course. Accept a topic, a list of things to cover, pasted notes, files, links, or a combination. Use these to shape the brief. A request to cover central banks defines scope without supplying evidence for any particular claim.
 
+Record the starting skills in the course YAML under `entrySkills`. Each row has a `skill` and may link an existing `topicId` or recommended `courseId`. Record observable end tasks in `outcomes`. Ask a reviewer to compare the opening lesson and first assessment to these assumptions and flag any undeclared skill.
+
 Express the goal as observable outcomes. Pair each outcome with a fresh task the learner should be able to do by the end. For a learner following economic news, interpreting a new inflation release and calculating a percentage change test different skills.
 
 ### Establish what may supply the content

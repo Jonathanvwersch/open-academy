@@ -52,6 +52,7 @@ export function AiAcademyPage() {
         >
           <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-6 pb-16 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-[min(5.56vw,80px)] lg:px-20 lg:pb-24 lg:pt-16">
             <div className="flex flex-col items-start gap-6 lg:gap-7">
+              <p className="font-semibold text-(--landing-subline)">AI Academy</p>
               <h1
                 className="max-w-[640px] text-[48px] leading-[1.02] font-medium tracking-[-0.03em] text-balance sm:text-[64px] lg:text-[clamp(64px,6.1vw,88px)]"
                 id="landing-title"
@@ -62,7 +63,12 @@ export function AiAcademyPage() {
                 AI Academy takes you through the math and foundations of machine learning, then into
                 neural networks, large language models, inference and reinforcement learning.
               </p>
-              <LearningEntryLink tone="light" />
+              <div className="flex flex-wrap items-center gap-5">
+                <LearningEntryLink tone="light" />
+                <Link className="underline underline-offset-4" to={PUBLIC_PATHS.docs} hash="study">
+                  Study in AI Chat
+                </Link>
+              </div>
             </div>
             <div className="landing-hero-visual relative mx-auto flex aspect-square w-[min(90vw,420px)] items-center justify-center rounded-full bg-(--landing-shell) lg:w-[min(40vw,560px)]">
               <AcademyMascot decorative className="w-[82%]" />
@@ -157,7 +163,8 @@ export function AiAcademyPage() {
           </div>
           <Link
             className="mt-8 inline-flex text-base font-semibold text-(--landing-deep) underline underline-offset-4 hover:text-(--landing-ink) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--landing-deep) focus-visible:ring-offset-2"
-            to={PUBLIC_PATHS.howItWorks}
+            to={PUBLIC_PATHS.home}
+            hash="how-learning-works"
           >
             How learning works
           </Link>

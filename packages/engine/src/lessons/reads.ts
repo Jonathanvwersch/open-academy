@@ -149,10 +149,12 @@ export async function lessonRunState(
       ? answerOptionsFor(lastInstance, lastAttempt.answer, true)
       : undefined;
   const feedback =
-    lastInstance?.type === 'mc' && attemptFeedback === MULTIPLE_CHOICE_FALLBACK_FEEDBACK
-      ? ''
-      : (attemptFeedback ??
-        (lastRow?.correct === 1 ? 'Correct.' : MULTIPLE_CHOICE_FALLBACK_FEEDBACK));
+    lastRow?.assisted && lastRow.correct === null
+      ? 'You viewed the explanation.'
+      : lastInstance?.type === 'mc' && attemptFeedback === MULTIPLE_CHOICE_FALLBACK_FEEDBACK
+        ? ''
+        : (attemptFeedback ??
+          (lastRow?.correct === 1 ? 'Correct.' : MULTIPLE_CHOICE_FALLBACK_FEEDBACK));
   const practiceExercise = practicePending
     ? index.exercisesById.get(practicePending.exerciseId)
     : undefined;

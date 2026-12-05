@@ -1,15 +1,31 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { parse } from 'yaml';
 
 const guideFile = new URL('../../docs/first-course.md', import.meta.url);
 const guidePath = 'docs/first-course.md';
 export default defineConfig({
   root: fileURLToPath(new URL('./', import.meta.url)),
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  define: {
+    __ACADEMY_COURSE_ENTRIES__: JSON.stringify(
+      Object.fromEntries(
+        readdirSync(new URL('../../content/courses/', import.meta.url))
+          .filter((name) => name.endsWith('.yaml'))
+          .map((name) => {
+            const { id, entrySkills, outcomes } = parse(
+              readFileSync(new URL(`../../content/courses/${name}`, import.meta.url), 'utf8'),
+            );
+            return [id, { entrySkills, outcomes }];
+          }),
+      ),
+    ),
+  },
   plugins: [
     {
       name: 'public-course-authoring-guide',

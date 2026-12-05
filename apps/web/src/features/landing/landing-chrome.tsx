@@ -47,7 +47,7 @@ export function LearningEntryLink({ tone }: { tone: 'light' | 'dark' }) {
   return (
     <Button asChild className={`h-12 rounded-full px-6 text-base font-semibold ${toneClasses}`}>
       {hasDemo ? (
-        <a href={PUBLIC_PATHS.aiDemo}>Open demo</a>
+        <a href={PUBLIC_PATHS.aiDemo}>Start the first lesson</a>
       ) : canStudyHere ? (
         <Link to="/">Start learning</Link>
       ) : role === 'site' ? (
@@ -106,13 +106,21 @@ function LandingPageLinks({ onSelect }: { onSelect?: () => void }) {
   const pathname = useRouterState({ select: (state) => normalizePath(state.location.pathname) });
   const inCatalog = pathname === PUBLIC_PATHS.courses || pathname === PUBLIC_PATHS.catalog;
   const inCourse = pathname === PUBLIC_PATHS.ai || pathname === PUBLIC_PATHS.aiCourses;
-  const howItWorksActive = pathname === PUBLIC_PATHS.howItWorks;
+  const inDocs = pathname === PUBLIC_PATHS.docs || pathname.startsWith(PUBLIC_PATHS.docs + '/');
   const navLinkClasses = `${headerFocusClasses} flex min-h-14 items-center font-heading text-3xl md:min-h-10 md:font-sans md:text-base`;
   const activeClasses = 'text-(--landing-bone) underline decoration-2 underline-offset-[6px]';
   const inactiveClasses = 'text-(--landing-subline) hover:text-(--landing-bone)';
 
   return (
     <>
+      <Link
+        to={PUBLIC_PATHS.about}
+        aria-current={pathname === PUBLIC_PATHS.about ? 'page' : undefined}
+        className={`${navLinkClasses} ${pathname === PUBLIC_PATHS.about ? activeClasses : inactiveClasses}`}
+        onClick={onSelect}
+      >
+        About
+      </Link>
       <Link
         to={PUBLIC_PATHS.catalog}
         aria-current={inCatalog ? 'page' : inCourse ? 'location' : undefined}
@@ -122,12 +130,12 @@ function LandingPageLinks({ onSelect }: { onSelect?: () => void }) {
         Courses
       </Link>
       <Link
-        to={PUBLIC_PATHS.howItWorks}
-        aria-current={howItWorksActive ? 'page' : undefined}
-        className={`${navLinkClasses} ${howItWorksActive ? activeClasses : inactiveClasses}`}
+        to={PUBLIC_PATHS.docs}
+        aria-current={pathname === PUBLIC_PATHS.docs ? 'page' : inDocs ? 'location' : undefined}
+        className={`${navLinkClasses} ${inDocs ? activeClasses : inactiveClasses}`}
         onClick={onSelect}
       >
-        How learning works
+        Study in AI Chat
       </Link>
     </>
   );
@@ -214,23 +222,25 @@ export function LandingHeader() {
 
 export function LandingFinalCta() {
   return (
-    <section
-      aria-labelledby="start-heading"
-      className="mx-auto flex max-w-[1440px] flex-col items-start gap-8 px-6 py-16 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-20 lg:py-24"
-    >
-      <div>
-        <h2
-          className="text-[40px] leading-[1.08] font-medium tracking-[-0.02em] text-balance sm:text-[44px] lg:text-[48px]"
-          id="start-heading"
-        >
-          What is machine learning?
-        </h2>
-        <p className="mt-3 text-lg text-(--landing-muted)">
-          The first lesson in Machine Learning Foundations.
-        </p>
-      </div>
-      <LearningEntryLink tone="dark" />
-    </section>
+    <div className="mx-auto max-w-[1440px] px-6 pb-12 sm:px-8 lg:px-20 lg:pb-16">
+      <section
+        aria-labelledby="start-heading"
+        className="flex flex-col items-start gap-6 rounded-2xl bg-(--landing-deep) px-6 py-8 text-(--landing-bone) sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:p-12"
+      >
+        <div>
+          <h2
+            className="text-[40px] leading-[1.08] font-medium tracking-[-0.02em] text-balance sm:text-[44px] lg:text-[48px]"
+            id="start-heading"
+          >
+            What is machine learning?
+          </h2>
+          <p className="mt-3 text-lg text-(--landing-subline)">
+            The first lesson in Machine Learning Foundations.
+          </p>
+        </div>
+        <LearningEntryLink tone="light" />
+      </section>
+    </div>
   );
 }
 
@@ -246,12 +256,15 @@ export function LandingFooter() {
           <span>© 2026 Open Academy</span>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link className={footerLinkClasses} to={PUBLIC_PATHS.docs}>
+            Study in AI Chat
+          </Link>
           <Link className={footerLinkClasses} to={PUBLIC_PATHS.catalog}>
             Courses
           </Link>
-          <Link className={footerLinkClasses} to={PUBLIC_PATHS.howItWorks}>
-            How learning works
-          </Link>
+          <a className={footerLinkClasses} href="/privacy-policy">
+            Privacy
+          </a>
           <a className={footerLinkClasses} href={repositoryUrl} rel="noreferrer" target="_blank">
             GitHub
           </a>

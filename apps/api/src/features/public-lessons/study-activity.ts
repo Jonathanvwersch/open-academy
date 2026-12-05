@@ -1,5 +1,6 @@
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
 import type { LessonRunPayload, QuizPayload, SessionPayload } from '@open-academy/engine/api';
+import { tutoring } from './tutoring.js';
 
 export type StudyAccess = {
   learner: () => EngineLearner;
@@ -19,6 +20,7 @@ export async function presentQuiz(operation: Promise<EngineResult>): Promise<Eng
     ),
     ...(quiz.question && !quiz.expired
       ? {
+          tutoring: tutoring('timed_quiz'),
           target: {
             kind: 'timed_quiz',
             quizId: quiz.id,
@@ -33,14 +35,19 @@ export async function presentQuiz(operation: Promise<EngineResult>): Promise<Eng
   });
 }
 
-export async function nextActivity(access: StudyAccess): Promise<EngineResult> {
+export async function nextActivity(
+  access: StudyAccess,
+  selectedSessionId?: string,
+): Promise<EngineResult> {
   const learner = access.learner();
   const quizId = await access.activeQuiz();
-  if (quizId) {
+  if (quizId && !selectedSessionId) {
     const quiz = await presentQuiz(learner.timedQuiz({ quizId }));
     return quiz.status >= 400 ? quiz : ok({ stage: 'timed_quiz', quizId, quiz: quiz.body });
   }
-  const started = await learner.createSession({ body: {}, resume: true });
+  const started = selectedSessionId
+    ? ok({ id: selectedSessionId })
+    : await learner.createSession({ body: {}, resume: true });
   if (started.status >= 400) return started;
   const sessionId = (started.body as { id: string }).id;
   const state = await learner.session({ sessionId });
@@ -62,6 +69,7 @@ export async function nextActivity(access: StudyAccess): Promise<EngineResult> {
     return ok({
       ...ref,
       stage: 'timed_quiz_offer',
+      tutoring: tutoring('timed_quiz'),
       plannedMinutes: activity.plannedMinutes,
       next: 'start_timed_quiz',
       instructions:
@@ -81,6 +89,7 @@ export async function nextActivity(access: StudyAccess): Promise<EngineResult> {
       return ok({
         ...ref,
         stage: 'lesson_question',
+        tutoring: tutoring('lesson'),
         teaching: run.currentPoint,
         question: question.exercise,
         target: { kind: 'lesson', activityId, conceptId, problemId: question.id },
@@ -93,6 +102,7 @@ export async function nextActivity(access: StudyAccess): Promise<EngineResult> {
         ? ok({
             ...ref,
             stage: 'lesson_quiz',
+            tutoring: tutoring('assessment'),
             question: item.exercise,
             target: { kind: 'lesson_quiz', activityId, conceptId, itemId: item.id },
             next: 'submit_answer',
@@ -146,6 +156,7 @@ export async function nextActivity(access: StudyAccess): Promise<EngineResult> {
       : ok({
           ...ref,
           stage: 'read',
+          tutoring: tutoring('lesson'),
           lesson: lesson.body,
           next: 'advance_activity',
           action: 'read',
@@ -164,6 +175,7 @@ export async function nextActivity(access: StudyAccess): Promise<EngineResult> {
       : ok({
           ...ref,
           stage: 'question',
+          tutoring: tutoring(mode),
           context: activity.multistep,
           question: exercise.body,
           target: {

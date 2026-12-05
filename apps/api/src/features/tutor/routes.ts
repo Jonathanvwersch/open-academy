@@ -83,7 +83,7 @@ export function registerTutorThreadRoutes(
         Buffer.from(JSON.stringify({ updated, created, id })).toString('base64url'),
       );
     }
-    const index = await deps.content();
+    const index = await deps.content(c);
     return c.json(
       rows.map((thread) => ({
         id: thread.id,

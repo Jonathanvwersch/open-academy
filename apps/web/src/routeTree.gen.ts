@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiRouteImport } from './routes/ai'
 import { Route as BuildRouteImport } from './routes/build'
 import { Route as CatalogRouteImport } from './routes/catalog'
@@ -20,6 +21,7 @@ import { Route as LabRouteImport } from './routes/lab'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as PlacementRouteImport } from './routes/placement'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -28,6 +30,10 @@ import { Route as AiCoursesRouteImport } from './routes/ai.courses'
 import { Route as AiDemoRouteImport } from './routes/ai.demo'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
+import { Route as DocsIndexRouteImport } from './routes/docs.index'
+import { Route as DocsBuildRouteImport } from './routes/docs.build'
+import { Route as DocsConnectRouteImport } from './routes/docs.connect'
+import { Route as DocsLocalRouteImport } from './routes/docs.local'
 import { Route as LessonsConceptIdRouteImport } from './routes/lessons.$conceptId'
 import { Route as PapersPaperIdRouteImport } from './routes/papers.$paperId'
 import { Route as PlacementIndexRouteImport } from './routes/placement.index'
@@ -39,6 +45,11 @@ import { Route as SessionIdRouteImport } from './routes/session.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiRoute = AiRouteImport.update({
@@ -91,6 +102,11 @@ const PlacementRoute = PlacementRouteImport.update({
   path: '/placement',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgressRoute = ProgressRouteImport.update({
   id: '/progress',
   path: '/progress',
@@ -131,6 +147,26 @@ const CoursesCourseIdRoute = CoursesCourseIdRouteImport.update({
   path: '/$courseId',
   getParentRoute: () => CoursesRoute,
 } as any)
+const DocsIndexRoute = DocsIndexRouteImport.update({
+  id: '/docs/',
+  path: '/docs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsBuildRoute = DocsBuildRouteImport.update({
+  id: '/docs/build',
+  path: '/docs/build',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsConnectRoute = DocsConnectRouteImport.update({
+  id: '/docs/connect',
+  path: '/docs/connect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsLocalRoute = DocsLocalRouteImport.update({
+  id: '/docs/local',
+  path: '/docs/local',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LessonsConceptIdRoute = LessonsConceptIdRouteImport.update({
   id: '/lessons/$conceptId',
   path: '/lessons/$conceptId',
@@ -169,6 +205,7 @@ const SessionIdRoute = SessionIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/ai': typeof AiRouteWithChildren
   '/build': typeof BuildRoute
   '/catalog': typeof CatalogRoute
@@ -179,12 +216,16 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/map': typeof MapRoute
   '/placement': typeof PlacementRouteWithChildren
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
   '/ai/courses': typeof AiCoursesRoute
   '/ai/demo': typeof AiDemoRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/docs/build': typeof DocsBuildRoute
+  '/docs/connect': typeof DocsConnectRoute
+  '/docs/local': typeof DocsLocalRoute
   '/lessons/$conceptId': typeof LessonsConceptIdRoute
   '/papers/$paperId': typeof PapersPaperIdRoute
   '/placement/results': typeof PlacementResultsRoute
@@ -193,10 +234,12 @@ export interface FileRoutesByFullPath {
   '/session/$id': typeof SessionIdRoute
   '/ai/': typeof AiIndexRoute
   '/courses/': typeof CoursesIndexRoute
+  '/docs/': typeof DocsIndexRoute
   '/placement/': typeof PlacementIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/build': typeof BuildRoute
   '/catalog': typeof CatalogRoute
   '/course': typeof CourseRoute
@@ -204,12 +247,16 @@ export interface FileRoutesByTo {
   '/lab': typeof LabRoute
   '/login': typeof LoginRoute
   '/map': typeof MapRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
   '/ai/courses': typeof AiCoursesRoute
   '/ai/demo': typeof AiDemoRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/docs/build': typeof DocsBuildRoute
+  '/docs/connect': typeof DocsConnectRoute
+  '/docs/local': typeof DocsLocalRoute
   '/lessons/$conceptId': typeof LessonsConceptIdRoute
   '/papers/$paperId': typeof PapersPaperIdRoute
   '/placement/results': typeof PlacementResultsRoute
@@ -218,11 +265,13 @@ export interface FileRoutesByTo {
   '/session/$id': typeof SessionIdRoute
   '/ai': typeof AiIndexRoute
   '/courses': typeof CoursesIndexRoute
+  '/docs': typeof DocsIndexRoute
   '/placement': typeof PlacementIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/ai': typeof AiRouteWithChildren
   '/build': typeof BuildRoute
   '/catalog': typeof CatalogRoute
@@ -233,12 +282,16 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/map': typeof MapRoute
   '/placement': typeof PlacementRouteWithChildren
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/reviews': typeof ReviewsRoute
   '/settings': typeof SettingsRoute
   '/ai/courses': typeof AiCoursesRoute
   '/ai/demo': typeof AiDemoRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/docs/build': typeof DocsBuildRoute
+  '/docs/connect': typeof DocsConnectRoute
+  '/docs/local': typeof DocsLocalRoute
   '/lessons/$conceptId': typeof LessonsConceptIdRoute
   '/papers/$paperId': typeof PapersPaperIdRoute
   '/placement/results': typeof PlacementResultsRoute
@@ -247,12 +300,14 @@ export interface FileRoutesById {
   '/session/$id': typeof SessionIdRoute
   '/ai/': typeof AiIndexRoute
   '/courses/': typeof CoursesIndexRoute
+  '/docs/': typeof DocsIndexRoute
   '/placement/': typeof PlacementIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/ai'
     | '/build'
     | '/catalog'
@@ -263,12 +318,16 @@ export interface FileRouteTypes {
     | '/login'
     | '/map'
     | '/placement'
+    | '/privacy-policy'
     | '/progress'
     | '/reviews'
     | '/settings'
     | '/ai/courses'
     | '/ai/demo'
     | '/courses/$courseId'
+    | '/docs/build'
+    | '/docs/connect'
+    | '/docs/local'
     | '/lessons/$conceptId'
     | '/papers/$paperId'
     | '/placement/results'
@@ -277,10 +336,12 @@ export interface FileRouteTypes {
     | '/session/$id'
     | '/ai/'
     | '/courses/'
+    | '/docs/'
     | '/placement/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/build'
     | '/catalog'
     | '/course'
@@ -288,12 +349,16 @@ export interface FileRouteTypes {
     | '/lab'
     | '/login'
     | '/map'
+    | '/privacy-policy'
     | '/progress'
     | '/reviews'
     | '/settings'
     | '/ai/courses'
     | '/ai/demo'
     | '/courses/$courseId'
+    | '/docs/build'
+    | '/docs/connect'
+    | '/docs/local'
     | '/lessons/$conceptId'
     | '/papers/$paperId'
     | '/placement/results'
@@ -302,10 +367,12 @@ export interface FileRouteTypes {
     | '/session/$id'
     | '/ai'
     | '/courses'
+    | '/docs'
     | '/placement'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/ai'
     | '/build'
     | '/catalog'
@@ -316,12 +383,16 @@ export interface FileRouteTypes {
     | '/login'
     | '/map'
     | '/placement'
+    | '/privacy-policy'
     | '/progress'
     | '/reviews'
     | '/settings'
     | '/ai/courses'
     | '/ai/demo'
     | '/courses/$courseId'
+    | '/docs/build'
+    | '/docs/connect'
+    | '/docs/local'
     | '/lessons/$conceptId'
     | '/papers/$paperId'
     | '/placement/results'
@@ -330,11 +401,13 @@ export interface FileRouteTypes {
     | '/session/$id'
     | '/ai/'
     | '/courses/'
+    | '/docs/'
     | '/placement/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AiRoute: typeof AiRouteWithChildren
   BuildRoute: typeof BuildRoute
   CatalogRoute: typeof CatalogRoute
@@ -345,14 +418,19 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MapRoute: typeof MapRoute
   PlacementRoute: typeof PlacementRouteWithChildren
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProgressRoute: typeof ProgressRoute
   ReviewsRoute: typeof ReviewsRoute
   SettingsRoute: typeof SettingsRoute
+  DocsBuildRoute: typeof DocsBuildRoute
+  DocsConnectRoute: typeof DocsConnectRoute
+  DocsLocalRoute: typeof DocsLocalRoute
   LessonsConceptIdRoute: typeof LessonsConceptIdRoute
   PapersPaperIdRoute: typeof PapersPaperIdRoute
   ProjectsProjectIdRoute: typeof ProjectsProjectIdRoute
   QuizzesIdRoute: typeof QuizzesIdRoute
   SessionIdRoute: typeof SessionIdRoute
+  DocsIndexRoute: typeof DocsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -362,6 +440,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai': {
@@ -434,6 +519,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlacementRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/progress': {
       id: '/progress'
       path: '/progress'
@@ -489,6 +581,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/courses/$courseId'
       preLoaderRoute: typeof CoursesCourseIdRouteImport
       parentRoute: typeof CoursesRoute
+    }
+    '/docs/': {
+      id: '/docs/'
+      path: '/docs'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/build': {
+      id: '/docs/build'
+      path: '/docs/build'
+      fullPath: '/docs/build'
+      preLoaderRoute: typeof DocsBuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/connect': {
+      id: '/docs/connect'
+      path: '/docs/connect'
+      fullPath: '/docs/connect'
+      preLoaderRoute: typeof DocsConnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/local': {
+      id: '/docs/local'
+      path: '/docs/local'
+      fullPath: '/docs/local'
+      preLoaderRoute: typeof DocsLocalRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/lessons/$conceptId': {
       id: '/lessons/$conceptId'
@@ -585,6 +705,7 @@ const PlacementRouteWithChildren = PlacementRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AiRoute: AiRouteWithChildren,
   BuildRoute: BuildRoute,
   CatalogRoute: CatalogRoute,
@@ -595,14 +716,19 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MapRoute: MapRoute,
   PlacementRoute: PlacementRouteWithChildren,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProgressRoute: ProgressRoute,
   ReviewsRoute: ReviewsRoute,
   SettingsRoute: SettingsRoute,
+  DocsBuildRoute: DocsBuildRoute,
+  DocsConnectRoute: DocsConnectRoute,
+  DocsLocalRoute: DocsLocalRoute,
   LessonsConceptIdRoute: LessonsConceptIdRoute,
   PapersPaperIdRoute: PapersPaperIdRoute,
   ProjectsProjectIdRoute: ProjectsProjectIdRoute,
   QuizzesIdRoute: QuizzesIdRoute,
   SessionIdRoute: SessionIdRoute,
+  DocsIndexRoute: DocsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

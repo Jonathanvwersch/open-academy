@@ -8,7 +8,10 @@ import { respond } from './types.js';
 
 const settingsBody = z
   .object({
-    dailyMinutes: z.record(z.enum(studyDays), z.number().int().min(5).max(600)).optional(),
+    dailyMinutes: z
+      .partialRecord(z.enum(studyDays), z.number().int().min(5).max(600))
+      .refine((days) => Object.keys(days).length > 0)
+      .optional(),
     scheduleMinutes: z.number().int().min(5).max(600).optional(),
     saturdayMinutes: z.number().int().min(5).max(600).optional(),
     sundayMinutes: z.number().int().min(5).max(600).optional(),
@@ -43,10 +46,22 @@ export async function saveSettingsOperation(
   if (!body.success) return respond({ error: 'Invalid settings' }, 400);
   const { startDate, ...preferences } = body.data;
   const saved = await request.store.transaction(async (tx) => {
+    await tx.lockLearner(request.userId, 'no_key_update');
     const settings = await tx.getSettings(request.userId);
     await tx.patchSettings(request.userId, {
       ...(startDate === undefined ? {} : { startDate }),
-      prefs: { ...settings?.prefs, ...preferences },
+      prefs: {
+        ...settings?.prefs,
+        ...preferences,
+        ...(preferences.dailyMinutes
+          ? {
+              dailyMinutes: {
+                ...dailyStudyMinutes(settings?.prefs ?? {}),
+                ...preferences.dailyMinutes,
+              },
+            }
+          : {}),
+      },
     });
     return tx.getSettings(request.userId);
   });

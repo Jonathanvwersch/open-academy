@@ -1,12 +1,12 @@
 # Open Academy
 
-Open Academy is an engine for building adaptive courses in the style of [Math Academy](https://www.mathacademy.com). It is heavily based on Math Academy's methods, which are described in their [pedagogy page](https://www.mathacademy.com/pedagogy) and in the book _The Math Academy Way_, and it works for any subject.
+Open Academy is a free, open-source engine for building interactive courses on any subject using AI. Take a course in your browser or study with your own AI agent.
 
-You describe a subject as a graph of topics and write the lessons and questions in YAML, by hand or with an AI agent that works from your notes, textbooks and other sources. The `academy` CLI sets up the course files and checks them. The engine decides what each learner should study today, grades their answers, and schedules reviews so they keep what they learned. You can build your own web app, mobile app or CLI on top of it.
+- **Try AI Academy.** Start Machine Learning Foundations as a guest, then work through short lessons, practice questions and scheduled reviews. [Open the browser demo](https://open-academy-demo.vercel.app)
+- **Study with your AI agent.** In **Docs → Study with your AI**, copy the study instructions into an AI chat that supports MCP. Approve the connection so your agent can pick up your next lesson or review and record your answers.
+- **Build your own course.** In **Docs → Build your own course**, copy the course-building instructions into your AI chat. Tell it what you want to teach and who it’s for. To save a course draft through the connector, sign in and enable course editing for that app. To work with local files, follow the [course pack guide](docs/first-course.md).
 
-The repo also includes a sample web app, a sample API and a full AI course, so you can see the whole thing working. There's a demo at [open-academy-demo.vercel.app](https://open-academy-demo.vercel.app).
-
-![The Home page](docs/images/home.png)
+![The learner study plan](docs/images/home.png)
 
 ## How the engine works
 
@@ -54,17 +54,17 @@ The [engine README](packages/engine/README.md) lists the entry points, the store
 | Path              | What's there                                                                     |
 | ----------------- | -------------------------------------------------------------------------------- |
 | `packages/engine` | The engine, the `academy` CLI and the learner simulator                          |
-| `apps/api`        | A sample API: sign-in, PostgreSQL storage and the tutor                          |
-| `apps/web`        | A sample React app built on that API                                             |
+| `apps/api`        | The API for sign-in, study records, the MCP connector and the optional tutor     |
+| `apps/web`        | The React learner app and public website                                         |
 | `content`         | A full AI course pack, from the maths through to LLMs and reinforcement learning |
 | `labs`            | Starter code and tests for the course's programming projects                     |
 | `packages/shared` | Small helpers shared by the two apps                                             |
 
 The sample app adds an optional AI tutor next to every lesson if you set an OpenAI API key. The tutor gives hints while you work on a question and walks through the solution once you've answered. Grading is done by code.
 
-### The AI course
+### AI Academy
 
-The repo includes a full AI course, from the maths up to LLMs and reinforcement learning:
+AI Academy is a free six-course curriculum in artificial intelligence:
 
 - **Mathematics for Machine Learning:** vectors, matrices, eigenvalues and SVD, derivatives and gradients, probability, maximum likelihood, entropy
 - **Machine Learning Foundations:** linear and logistic regression, loss functions, gradient descent, softmax, evaluation
@@ -77,7 +77,7 @@ The repo includes a full AI course, from the maths up to LLMs and reinforcement 
 
 ## Run it locally
 
-You need Node 24, pnpm and Docker.
+You need Node 24, pnpm 12.16.1 and Docker.
 
 ```sh
 git clone https://github.com/Jonathanvwersch/open-academy.git
@@ -86,11 +86,11 @@ pnpm bootstrap
 pnpm dev
 ```
 
-Then open http://localhost:5173. The AI course loads by default. To turn on the tutor, set `OPENAI_API_KEY` in your environment.
+Then open http://localhost:5173. AI Academy loads by default. Open [Docs](http://localhost:5173/docs) for the study and course-building instructions. To turn on the tutor, set `OPENAI_API_KEY` in your environment.
 
 ![A lesson](docs/images/lesson.png)
 
-## Write your own course
+## Build a course locally
 
 A course pack is a folder of YAML files holding topics, lessons, questions and courses. The `academy` CLI creates a pack and checks it for mistakes.
 
@@ -107,7 +107,7 @@ You can supply notes, slides, readings or links. Tell the agent if you want it t
 pnpm academy sources add ~/Downloads/week-3-notes.pdf --pack ~/courses/organic-chemistry
 ```
 
-Your source files stay on your machine and aren't committed. The site’s **Build your own course** page includes a starter prompt. [Course authoring guide](docs/first-course.md) · [Plain Markdown for your AI](https://raw.githubusercontent.com/Jonathanvwersch/open-academy/main/docs/first-course.md)
+Your source files stay on your machine and aren't committed. The [course pack guide](docs/first-course.md) covers prerequisites, practice questions, validation and preview. AI assistants can discover the guides through the site’s root `/llms.txt`.
 
 ## Host it
 

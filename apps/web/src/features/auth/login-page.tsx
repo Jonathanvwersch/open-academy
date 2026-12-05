@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
 import { BrandLockup } from '../../components/brand-lockup.js';
 import { Button } from '../../components/ui/button.js';
-import { siteUrl } from '../../lib/site-origins.js';
+import { homeUrl } from '../../lib/site-origins.js';
 import googleButtonArtwork from './assets/google-sign-in.png';
 import { loadGoogleIdentity } from './google-identity.js';
 import { authQueryOptions } from './queries.js';
@@ -30,6 +30,7 @@ export function LoginPage() {
   const retrySignIn = useRef<() => void>(undefined);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [signedInDestination, setSignedInDestination] = useState<string>();
   const [ready, setReady] = useState(false);
   const [existing, setExisting] = useState(false);
   const [lessonExpired, setLessonExpired] = useState(false);
@@ -40,6 +41,13 @@ export function LoginPage() {
   const save = intent === 'save' && !lessonExpired;
   const button = useRef<HTMLDivElement>(null);
   const openExisting = useRef<() => void>(undefined);
+
+  useEffect(() => {
+    if (!signedInDestination) return;
+    // Also finish when a background tab or disabled animations suppress animationend.
+    const timer = window.setTimeout(() => window.location.replace(signedInDestination), 1100);
+    return () => window.clearTimeout(timer);
+  }, [signedInDestination]);
 
   useEffect(() => {
     // Focus inside Google's iframe belongs to another document.
@@ -110,17 +118,24 @@ export function LoginPage() {
           } else if (!response.ok) {
             throw new Error(result.error ?? 'Could not sign in. Please try again.');
           } else {
-            window.location.replace(result.switchedLearner ? '/' : destination);
+            const returningToConsent =
+              new URL(destination, window.location.origin).pathname === '/api/mcp/oauth/authorize';
+            const next = result.switchedLearner && !returningToConsent ? '/' : destination;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              window.location.replace(next);
+            } else {
+              setSignedInDestination(next);
+            }
+            return;
           }
         } catch (cause) {
           if (!signal.aborted) {
             setExisting(false);
             setError(cause instanceof Error ? cause.message : 'Could not reach Open Academy.');
           }
-        } finally {
-          submitting = false;
-          if (!signal.aborted) setBusy(false);
         }
+        submitting = false;
+        if (!signal.aborted) setBusy(false);
       }
       google.initialize({
         client_id: clientId,
@@ -169,6 +184,12 @@ export function LoginPage() {
   }
   return (
     <main
+      data-entering={signedInDestination ? true : undefined}
+      onAnimationEnd={(event) => {
+        if (signedInDestination && event.animationName === 'sign-in-door-shut') {
+          window.location.replace(signedInDestination);
+        }
+      }}
       data-door-open={
         overGoogle ||
         (googleReady && googleFrameFocused) ||
@@ -181,7 +202,7 @@ export function LoginPage() {
     >
       <div className="flex min-w-0 flex-col px-6 pt-5 sm:px-10 sm:pt-7 md:px-[clamp(2rem,4.5vw,6rem)] md:py-[clamp(2rem,5vh,4.5rem)]">
         <a
-          href={siteUrl('/')}
+          href={homeUrl()}
           aria-label="Open Academy home"
           className="inline-flex min-h-11 w-fit items-center rounded-sm"
         >
@@ -232,17 +253,27 @@ export function LoginPage() {
             ) : null}
             <div
               hidden={existing}
-              inert={busy}
               onPointerEnter={() => setOverGoogle(true)}
               onPointerLeave={() => setOverGoogle(false)}
-              className="google-sign-in-control grid min-h-12 w-fit items-center"
+              className="google-sign-in-control grid min-h-12 w-[216px] items-center"
             >
               <div
                 ref={button}
+                inert={busy}
+                style={{ visibility: busy ? 'hidden' : undefined }}
                 hidden={!auth?.googleSignIn || isError || Boolean(error)}
                 className="col-start-1 row-start-1"
               />
-              {!googleReady ? (
+              {busy ? (
+                <Button
+                  loading
+                  variant="outline"
+                  className="col-start-1 row-start-1 h-10 w-full rounded-full border-[#747775] bg-white text-[#1f1f1f]"
+                >
+                  Signing in…
+                </Button>
+              ) : null}
+              {!googleReady && !busy ? (
                 <button
                   type="button"
                   disabled={loading}
@@ -269,7 +300,7 @@ export function LoginPage() {
               </p>
             ) : null}
             {loading || busy ? (
-              <p role="status" className={busy ? 'text-muted-foreground' : 'sr-only'}>
+              <p role="status" className="sr-only">
                 {busy ? 'Signing in…' : 'Loading sign-in…'}
               </p>
             ) : null}

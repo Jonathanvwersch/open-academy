@@ -185,6 +185,15 @@ export function validateCourses(
     }
   }
   for (const course of data.courses) {
+    for (const entry of course.value.entrySkills ?? []) {
+      if (entry.topicId && !concepts.has(entry.topicId))
+        addIssue(issues, course.file, course.value.id, `unknown entry topic "${entry.topicId}"`);
+      if (
+        entry.courseId &&
+        (!listedCourses.has(entry.courseId) || entry.courseId === course.value.id)
+      )
+        addIssue(issues, course.file, course.value.id, `invalid entry course "${entry.courseId}"`);
+    }
     if (!listedCourses.has(course.value.id)) {
       addIssue(issues, course.file, course.value.id, 'course id is not listed in curriculum');
     }

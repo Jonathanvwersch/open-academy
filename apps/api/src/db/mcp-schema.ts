@@ -1,4 +1,4 @@
-import { index, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { boolean, index, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 import { users } from './account-schema.js';
 
 export const mcpClients = pgTable('mcp_clients', {
@@ -33,6 +33,7 @@ export const mcpGrants = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     resource: text('resource').notNull(),
+    authorEnabled: boolean('author_enabled').notNull().default(false),
     accessHash: text('access_hash').notNull().unique(),
     refreshHash: text('refresh_hash').notNull().unique(),
     accessUntil: timestamp('access_until', { withTimezone: true }).notNull(),

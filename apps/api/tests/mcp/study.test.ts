@@ -45,6 +45,11 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
   const x = await a.open();
   const y = await b.open({ pin: '2026-07-28' });
   try {
+    expect((await x.listPrompts()).prompts.map(({ name }) => name)).toContain('get_started');
+    const starter = await x.getPrompt({ name: 'get_started' });
+    expect(starter.messages[0].content).toMatchObject({
+      text: expect.stringContaining('what they can already do'),
+    });
     const { tools } = await x.listTools();
     expect(
       tools.every(
@@ -75,8 +80,39 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
     expect((await call(y, 'submit_answer', { target: first.target, answer: 'a' })).isError).toBe(
       true,
     );
-    const answer = first.question.options?.[0].id ?? '1';
-    await data(x, 'submit_answer', { target: first.target, answer });
+    expect(first.tutoring.mode).toBe('lesson');
+    const help = {
+      conceptId: first.conceptId,
+      activityId: first.activityId,
+      problemId: first.target.problemId,
+    };
+    expect((await call(y, 'explain_lesson_problem', help)).isError).toBe(true);
+    expect(await data(x, 'explain_lesson_problem', help)).toMatchObject({
+      assisted: true,
+      credit: 0,
+      solution: expect.any(String),
+    });
+    expect((await call(x, 'submit_answer', { target: first.target, answer: 'a' })).isError).toBe(
+      true,
+    );
+    const independent = await data(x, 'next_activity');
+    expect(independent.question.id).not.toBe(first.question.id);
+    const run = (
+      await (
+        await app.request(
+          '/api/lessons/' + first.conceptId + '/run?activityId=' + first.activityId,
+          { headers: { cookie: a.browser } },
+        )
+      ).json()
+    ).run;
+    expect(run.lastAnsweredProblem).toMatchObject({
+      id: first.target.problemId,
+      assisted: true,
+      correct: null,
+    });
+    expect(run.pendingProblem.id).toBe(independent.target.problemId);
+    const answer = independent.question.options?.[0].id ?? '1';
+    await data(x, 'submit_answer', { target: independent.target, answer });
     const next = await data(x, 'next_activity');
     expect(next.target.problemId).not.toBe(first.target.problemId);
     const browser = await app.request(`/api/sessions/${first.sessionId}`, {
@@ -167,6 +203,7 @@ test('timed study offers wait for readiness and keep the same deadline across cl
     });
     const offer = await data(x, 'next_activity');
     expect(offer.stage).toBe('timed_quiz_offer');
+    expect(offer.tutoring.mode).toBe('timed_quiz');
     const ref = { sessionId: offer.sessionId, activityId: offer.activityId };
     expect((await call(x, 'start_timed_quiz', ref)).isError).toBe(true);
     expect(
@@ -367,6 +404,7 @@ test('the connector handles course placement, paper notes and local project evid
     const { id: placementId } = await data(client, 'start_placement', { courseId: 'maths-for-ml' });
     const question = await data(client, 'placement_question', { placementId });
     expect(question.exercise.prompt).toBeTruthy();
+    expect(question.tutoring.mode).toBe('placement');
     await data(client, 'placement_unknown', { placementId, exerciseId: question.exercise.id });
     await data(client, 'start_course', { courseId: 'ml-foundations' });
     const papers = await data(client, 'read_paper');

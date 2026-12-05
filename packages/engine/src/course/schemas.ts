@@ -55,6 +55,18 @@ export const CourseSchema = z
     title: z.string().min(1),
     description: z.string(),
     subject: IdSchema.optional(),
+    entrySkills: z
+      .array(
+        z
+          .object({
+            skill: z.string().trim().min(1),
+            topicId: IdSchema.optional(),
+            courseId: IdSchema.optional(),
+          })
+          .strict(),
+      )
+      .optional(),
+    outcomes: z.array(z.string().trim().min(1)).optional(),
     application_practice: z.boolean().optional(),
     units: z.array(CourseUnitSchema).min(1),
   })

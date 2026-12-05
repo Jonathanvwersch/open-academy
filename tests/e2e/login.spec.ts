@@ -148,13 +148,22 @@ test.describe('touch sign-in', () => {
       await paused;
       await route.continue();
     });
+    const before = await signInLayout(page);
     await google.tap();
     try {
       await credential;
+      await expect(page.getByRole('button', { name: 'Signing in…' })).toBeDisabled();
+      await expect(page.getByTestId('button-spinner')).toBeVisible();
+      expect(await signInLayout(page)).toEqual(before);
       await expectDoorOpen(page, true);
     } finally {
       finishSignIn();
     }
+    await expect(page.locator('[data-entering] .sign-in-turtle')).toHaveCSS(
+      'animation-name',
+      'sign-in-scamper',
+    );
+    await expect(page.locator('.sign-in-door')).toHaveCSS('animation-name', 'sign-in-door-shut');
     await expect(page.getByRole('heading', { name: 'Learn', level: 1 })).toBeVisible();
   });
 });

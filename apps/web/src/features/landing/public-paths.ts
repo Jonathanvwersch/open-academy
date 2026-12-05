@@ -1,6 +1,12 @@
 export const PUBLIC_PATHS = {
   home: '/',
+  about: '/about',
+  privacy: '/privacy-policy',
   build: '/build',
+  docs: '/docs',
+  connect: '/docs/connect',
+  buildGuide: '/docs/build',
+  localGuide: '/docs/local',
   ai: '/ai',
   aiCourses: '/ai/courses',
   aiDemo: '/ai/demo',
@@ -16,8 +22,14 @@ export function normalizePath(pathname: string) {
 export function isPublicOnlyPath(pathname: string) {
   const path = normalizePath(pathname);
   return (
+    path === PUBLIC_PATHS.about ||
+    path === PUBLIC_PATHS.privacy ||
     path === PUBLIC_PATHS.ai ||
     path === PUBLIC_PATHS.build ||
+    path === PUBLIC_PATHS.docs ||
+    path === PUBLIC_PATHS.connect ||
+    path === PUBLIC_PATHS.buildGuide ||
+    path === PUBLIC_PATHS.localGuide ||
     path === PUBLIC_PATHS.aiCourses ||
     path === PUBLIC_PATHS.aiDemo ||
     path === PUBLIC_PATHS.catalog ||

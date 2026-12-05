@@ -10,6 +10,9 @@ import { drizzleLearnerStore } from './db/learner-store.js';
 import type { GoogleSignIn } from './features/auth/google.js';
 import { createAuth, isSecureRequest, requestIp } from './features/auth/routes.js';
 import { createDemoLearnerResolver } from './features/demo/learner.js';
+import { learnerReleaseContent } from './features/drafts/release-content.js';
+import { registerReleaseRoutes } from './features/drafts/routes.js';
+import { registerDraftTools } from './features/drafts/tools.js';
 import type { PaperFetcher } from './features/papers/fetcher.js';
 import { studyIdentity, studyPath } from './features/public-lessons/authorization.js';
 import { createPublicLessonsMcp } from './features/public-lessons/mcp.js';
@@ -59,7 +62,6 @@ export function createApp(deps: {
   const mcp = demo ? createPublicLessonsMcp(content) : undefined;
   const clock = deps.authClock ?? (() => new Date());
   const connector = { db: deps.db, origin: env.ACADEMY_MCP_ORIGIN, now: clock, ip: requestIp };
-  const studyEngine = demo ? createApiEngine({ db: deps.db, content, tutorEnabled: false }) : null;
   const publicLimit = rateLimit(180, 60_000);
   const studyLimit = rateLimit(180, 60_000);
   app.use('/api/*', async (context, next) => {
@@ -95,7 +97,7 @@ export function createApp(deps: {
         );
       }
       if (isMcp) {
-        if (!mcp || !studyEngine) return context.notFound();
+        if (!mcp) return context.notFound();
         if (path === mcpPath) {
           if (!publicLimit(requestIp(context), +clock()))
             return context.json({ error: 'Too many requests.' }, 429, { 'Retry-After': '60' });
@@ -119,18 +121,38 @@ export function createApp(deps: {
           });
         if (!studyLimit(identity.grant, +clock()))
           return context.json({ error: 'Too many study requests.' }, 429, { 'Retry-After': '60' });
-        const study = createPublicLessonsMcp(content, {
-          learner: () =>
-            studyEngine.learner({
-              id: identity.id,
-              timeZone: identity.timeZone,
-              now: clock,
-              random: Math.random,
-            }),
-          activeQuiz: async () =>
-            (await drizzleLearnerStore(deps.db).listTimedQuizRuns(identity.id, { active: true }))[0]
-              ?.id,
+        const studyEngine = createApiEngine({
+          db: deps.db,
+          content: async () => learnerReleaseContent(deps.db, identity.id, await content()),
+          tutorEnabled: false,
         });
+        const study = createPublicLessonsMcp(
+          content,
+          {
+            learner: () =>
+              studyEngine.learner({
+                id: identity.id,
+                timeZone: identity.timeZone,
+                now: clock,
+                random: Math.random,
+              }),
+            activeQuiz: async () =>
+              (
+                await drizzleLearnerStore(deps.db).listTimedQuizRuns(identity.id, { active: true })
+              )[0]?.id,
+          },
+          (server) =>
+            registerDraftTools(
+              server,
+              {
+                db: deps.db,
+                userId: identity.id,
+                author: identity.author,
+                now: clock,
+              },
+              origin,
+            ),
+        );
         return study.fetch(context.req.raw);
       }
       if (
@@ -147,6 +169,7 @@ export function createApp(deps: {
     }
     await next();
   });
+  registerReleaseRoutes(app, deps.db);
   if (demo) registerConnectorDiscovery(app, connector);
   const auth = createAuth({ db: deps.db, auth: deps.auth, now: deps.authClock, demo });
   app.use('/api/*', auth.middleware);
@@ -195,7 +218,7 @@ export function createApp(deps: {
   });
 
   app.route('/api/auth', auth.routes);
-  if (demo) registerConnectorConsent(app, connector);
+  if (demo) registerConnectorConsent(app, { ...connector, googleSignIn: Boolean(deps.auth) });
   app.route(
     '/api',
     createApiRoutes({ ...deps, content, publicLessonsMcp: mcp ? mcpPath : undefined }),

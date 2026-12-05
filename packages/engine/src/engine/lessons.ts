@@ -86,6 +86,7 @@ export async function lessonOperation(
     answerLessonProblem: z
       .object({
         problemId: z.string(),
+        revealSolution: z.boolean().optional(),
         answer: z.unknown(),
         activityId: z.string().optional(),
         durationMs: z.number().int().nonnegative().optional(),
@@ -187,6 +188,8 @@ export async function lessonOperation(
         { applyMastery, grade, hasTutorReply: request.hasTutorReply },
       );
       if (result.kind === 'not_found') return respond({ error: 'Lesson problem not found' }, 404);
+      if (result.kind === 'explained')
+        return respond({ solution: result.solution, assisted: true, credit: 0 });
       if (result.kind === 'invalid') return respond({ error: 'Invalid answer' }, 422);
       if (result.kind === 'conflict') {
         return respond(

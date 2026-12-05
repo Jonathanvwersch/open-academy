@@ -1,3 +1,14 @@
+declare const __ACADEMY_COURSE_ENTRIES__: Record<
+  string,
+  {
+    entrySkills?: Array<{ skill: string; topicId?: string; courseId?: string }>;
+    outcomes?: string[];
+  }
+>;
+export const courseEntries =
+  typeof __ACADEMY_COURSE_ENTRIES__ === 'undefined'
+    ? ({} as typeof __ACADEMY_COURSE_ENTRIES__)
+    : __ACADEMY_COURSE_ENTRIES__;
 type PublicCourse = {
   id: string;
   title: string;

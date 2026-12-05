@@ -1,10 +1,11 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
-import { onScreenOptions } from '@open-academy/engine/api';
+import { onScreenOptions, studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { nextActivity, presentQuiz, type StudyAccess } from './study-activity.js';
+import { guidedResult } from './tutoring.js';
 
-const id = z.string().min(1).max(160);
+const id = z.string().min(1).max(256);
 const rowId = z.uuid();
 const lesson = { conceptId: id, activityId: rowId };
 const activity = { sessionId: rowId, activityId: rowId };
@@ -47,9 +48,9 @@ const read = {
 const write = { ...read, readOnlyHint: false, idempotentHint: false };
 const update = { ...write, destructiveHint: true };
 
-function toolResult(result: EngineResult) {
+function toolResult(result: EngineResult, toolName: string) {
   // Store records can contain the anonymous browser credential as userId. Return learner-facing data only.
-  const json = JSON.stringify(result.body, function (key, value) {
+  const json = JSON.stringify(guidedResult(result, toolName), function (key, value) {
     if (key === 'userId' || key === 'learnerId') return undefined;
     if (key === 'options' && Array.isArray(value) && this.id && this.prompt)
       return onScreenOptions(value, this.id);
@@ -111,7 +112,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
       },
       async (args) => {
         try {
-          return toolResult(await run(access.learner(), args as z.output<T>));
+          return toolResult(await run(access.learner(), args as z.output<T>), name);
         } catch {
           console.error('Academy study tool unavailable', name);
           return {
@@ -128,16 +129,101 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     );
   }
   tool(
+    'choose_active_course',
+    'Choose the active course',
+    'Select the learner’s active course by ID.',
+    z.strictObject({ courseId: id }),
+    { ...update, idempotentHint: true },
+    (l, body) => l.setActiveCourse({ body }),
+  );
+  tool(
+    'restart_topic',
+    'Restart a topic',
+    'Reset this topic’s saved study state. Ask for explicit confirmation before calling.',
+    z.strictObject({ conceptId: id, confirmed: z.literal(true) }),
+    update,
+    (l, { conceptId }) => l.restartTopic({ conceptId }),
+  );
+  tool(
+    'replan_session',
+    'Adjust a session',
+    'Replan the remaining activities using the requested time budget.',
+    z.strictObject({ sessionId: rowId, remainingBudgetMinutes: z.int().min(0).max(600) }),
+    write,
+    (l, { sessionId, remainingBudgetMinutes }) =>
+      l.replanSession({ sessionId, body: { remainingBudgetMinutes } }),
+  );
+  tool(
+    'course_progress',
+    'View progress by course',
+    'Show completed and total topics for every course, including unstarted and paused courses. Supply a course ID to see progress by unit and topic.',
+    z.strictObject({ courseId: id.optional() }),
+    read,
+    (l, { courseId }) => (courseId ? l.course({ courseId }) : l.courseCatalog()),
+  );
+  tool(
+    'update_study_settings',
+    'Update study settings',
+    'Set study minutes for the specified weekdays or the time allowance for future quizzes. Other days and settings keep their values.',
+    z.strictObject({
+      dailyMinutes: z.partialRecord(z.enum(studyDays), z.int().min(5).max(600)).optional(),
+      quizTimeMultiplier: z.number().min(1).max(5).optional(),
+    }),
+    { ...update, idempotentHint: true },
+    (l, body) => l.saveSettings({ body }),
+  );
+  tool(
+    'set_course_enrollment',
+    'Pause or resume a course',
+    'Change an existing enrollment while retaining its saved progress.',
+    z.strictObject({ courseId: id, status: z.enum(['active', 'paused']) }),
+    { ...update, idempotentHint: true },
+    (l, { courseId, status }) => l.setEnrollment({ courseId, body: { status } }),
+  );
+  tool(
+    'set_study_focus',
+    'Change study focus',
+    'Focus the plan on a subject, or supply null to study across enrolled subjects.',
+    z.strictObject({ subjectId: id.nullable() }),
+    { ...update, idempotentHint: true },
+    (l, body) => l.setFocus({ body }),
+  );
+  tool(
+    'course_readiness',
+    'Check course prerequisites',
+    'Read the course syllabus, entry skills and existing learner evidence. Offer a linked refresher before starting if requested.',
+    z.strictObject({ courseId: id }),
+    read,
+    (l, { courseId }) => l.course({ courseId }),
+  );
+  tool(
+    'study_topic',
+    'Practise one published topic',
+    'Start or reopen one published topic without enrolling in a course. Use its sessionId with next_activity.',
+    z.strictObject({ topicId: id, returnCourse: id.optional() }),
+    { ...write, idempotentHint: true },
+    async (l, { topicId, returnCourse }) => {
+      const started = await l.createSession({ body: { standaloneTopic: topicId, returnCourse } });
+      return started.status >= 400
+        ? started
+        : nextActivity({ ...access, learner: () => l }, (started.body as { id: string }).id);
+    },
+  );
+  tool(
     'study_progress',
     'View study progress',
     'Read this learner’s study plan, progress, due reviews, settings, or course enrollments.',
     z.strictObject({
-      view: z.enum(['plan', 'progress', 'reviews', 'courses', 'settings']).default('progress'),
+      view: z
+        .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings'])
+        .default('progress'),
     }),
     read,
     (l, { view }) =>
       ({
         plan: () => l.today(),
+        week: () => l.planWeek(),
+        map: () => l.studyMap(),
         progress: () => l.progressSummary(),
         reviews: () => l.reviews(),
         courses: () => l.courseCatalog(),
@@ -148,9 +234,9 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     'next_activity',
     'Continue studying',
     'Start or resume the current study session. Returns the next lesson step, review question, or a timed quiz invitation. Ask the learner each question before submitting an answer.',
-    z.strictObject({}),
+    z.strictObject({ sessionId: rowId.optional() }),
     { ...write, idempotentHint: true },
-    (l) => nextActivity({ ...access, learner: () => l }),
+    (l, { sessionId }) => nextActivity({ ...access, learner: () => l }, sessionId),
   );
   tool(
     'submit_answer',
@@ -215,6 +301,15 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     (l, a) => l.lessonQuizReview(a),
   );
   tool(
+    'explain_lesson_problem',
+    'Explain this practice question',
+    'When the learner asks for the solution to the current lesson problem, record it as assisted, show the authored explanation, then call next_activity for a fresh check. Available only for lesson practice.',
+    z.strictObject({ ...lesson, problemId: rowId }),
+    write,
+    (l, { conceptId, ...body }) =>
+      l.answerLessonProblem({ conceptId, body: { ...body, revealSolution: true, answer: null } }),
+  );
+  tool(
     'get_practice_hint',
     'Get a practice hint',
     'Request the next authored hint for a practice exercise. A review requires the learner to say they are stuck. Using a hint is recorded.',
@@ -223,6 +318,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
       activityId: rowId,
       mode: z.enum(['practice', 'review']),
       stuck: z.boolean(),
+      revealSolution: z.boolean().optional(),
     }),
     write,
     (l, a) => l.hint({ body: a }),

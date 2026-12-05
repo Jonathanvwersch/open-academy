@@ -15,11 +15,27 @@ export function ConnectYourAi({ path, topic }: { path: string; topic?: string })
   const connections = useQuery({
     queryKey: connectionsKey,
     queryFn: ({ signal }) =>
-      getJson<Array<{ id: string; name: string }>>(
+      getJson<Array<{ id: string; name: string; authorEnabled: boolean }>>(
         '/api/mcp/connections',
         'Could not load connected apps.',
         signal,
       ),
+  });
+  const editing = useMutation({
+    mutationFn: async ({ id, authorEnabled }: { id: string; authorEnabled: boolean }) => {
+      const res = await apiFetch('/api/mcp/connections/' + encodeURIComponent(id), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ authorEnabled }),
+      });
+      if (!res.ok)
+        throw new Error(
+          res.status === 403
+            ? 'Sign in to enable course editing.'
+            : 'Could not change course editing permission.',
+        );
+    },
+    onSuccess: () => client.invalidateQueries({ queryKey: connectionsKey }),
   });
   const disconnect = useMutation({
     mutationFn: async (id: string) => {
@@ -86,16 +102,24 @@ export function ConnectYourAi({ path, topic }: { path: string; topic?: string })
         {study
           ? 'Open Academy saves your answers and review dates.'
           : 'Public reading shares no learner records.'}{' '}
-        <a className="underline" href="/connector/privacy.html">
-          Connector privacy
+        <a className="underline" href="/privacy.html">
+          Privacy
         </a>
       </p>
       {connections.data?.length ? (
         <section className="space-y-2">
           <h3 className="font-medium">Connected apps</h3>
-          {connections.data.map(({ id, name }) => (
+          {connections.data.map(({ id, name, authorEnabled }) => (
             <div key={id} className="flex flex-wrap items-center justify-between gap-2">
               <span>{name}</span>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={editing.isPending}
+                onClick={() => editing.mutate({ id, authorEnabled: !authorEnabled })}
+              >
+                {authorEnabled ? 'Remove course editing' : 'Allow course editing'}
+              </Button>
               <Button
                 variant="outline"
                 size="sm"
@@ -109,8 +133,10 @@ export function ConnectYourAi({ path, topic }: { path: string; topic?: string })
           ))}
         </section>
       ) : null}
-      {connections.error || disconnect.error ? (
-        <p role="alert">{connections.error?.message ?? disconnect.error?.message}</p>
+      {editing.error || connections.error || disconnect.error ? (
+        <p role="alert">
+          {editing.error?.message ?? connections.error?.message ?? disconnect.error?.message}
+        </p>
       ) : null}
     </div>
   );

@@ -17,8 +17,8 @@ const send = (context: LessonContext, result: EngineResult) =>
   context.json(result.body, result.status);
 
 export function registerLessonRunRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
-  const lessonFor = async (conceptId: string) => {
-    const index = await deps.content();
+  const lessonFor = async (context: LessonContext, conceptId: string) => {
+    const index = await deps.content(context);
     const lesson = index.lessonsByConcept.get(conceptId);
     if (!lesson?.knowledge_points?.length) return undefined;
     return { index, lesson };
@@ -52,7 +52,7 @@ export function registerLessonRunRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
 
   api.post('/lessons/:conceptId/run', async (context) => {
     const conceptId = context.req.param('conceptId');
-    if (!(await lessonFor(conceptId)))
+    if (!(await lessonFor(context, conceptId)))
       return context.json({ error: 'Knowledge-point lesson not found' }, 404);
     const body = z
       .object({
@@ -71,7 +71,7 @@ export function registerLessonRunRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
   });
   api.post('/lessons/:conceptId/run/practice', async (context) => {
     const conceptId = context.req.param('conceptId');
-    if (!(await lessonFor(conceptId)))
+    if (!(await lessonFor(context, conceptId)))
       return context.json({ error: 'Knowledge-point lesson not found' }, 404);
     const body = z
       .object({
@@ -91,7 +91,7 @@ export function registerLessonRunRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
   });
   api.post('/lessons/:conceptId/run/answer', async (context) => {
     const conceptId = context.req.param('conceptId');
-    if (!(await lessonFor(conceptId)))
+    if (!(await lessonFor(context, conceptId)))
       return context.json({ error: 'Knowledge-point lesson not found' }, 404);
     const body = z
       .object({
@@ -112,7 +112,7 @@ export function registerLessonRunRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
   });
   api.post('/lessons/:conceptId/quiz/start', async (context) => {
     const conceptId = context.req.param('conceptId');
-    if (!(await lessonFor(conceptId)))
+    if (!(await lessonFor(context, conceptId)))
       return context.json({ error: 'Knowledge-point lesson not found' }, 404);
     const body = z
       .object({ activityId: z.string().uuid().optional() })
@@ -128,7 +128,7 @@ export function registerLessonRunRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
   });
   api.post('/lessons/:conceptId/quiz/answer', async (context) => {
     const conceptId = context.req.param('conceptId');
-    if (!(await lessonFor(conceptId)))
+    if (!(await lessonFor(context, conceptId)))
       return context.json({ error: 'Knowledge-point lesson not found' }, 404);
     const body = z
       .object({
@@ -149,7 +149,7 @@ export function registerLessonRunRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
   });
   api.post('/lessons/:conceptId/quiz/submit', async (context) => {
     const conceptId = context.req.param('conceptId');
-    if (!(await lessonFor(conceptId)))
+    if (!(await lessonFor(context, conceptId)))
       return context.json({ error: 'Knowledge-point lesson not found' }, 404);
     const body = z
       .object({ activityId: z.string().uuid().optional() })
@@ -191,7 +191,7 @@ export function registerLessonRunRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
         )
         .limit(1);
       if (!row) return context.json({ error: 'Lesson problem not found' }, 404);
-      const content = await deps.content();
+      const content = await deps.content(context);
       if (!content.exercisesById.has(row.problem.exerciseId)) {
         return context.json({ error: 'Exercise not found' }, 404);
       }
@@ -215,7 +215,7 @@ export function registerLessonRunRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
         )
         .limit(1);
       if (!row) return context.json({ error: 'Quiz item not found' }, 404);
-      const content = await deps.content();
+      const content = await deps.content(context);
       if (!content.exercisesById.has(row.item.exerciseId)) {
         return context.json({ error: 'Exercise not found' }, 404);
       }

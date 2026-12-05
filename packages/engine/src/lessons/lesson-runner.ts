@@ -95,6 +95,7 @@ export function deriveLessonState<Row extends LessonProblemRow>(
     let answeredCount = 0;
     let misses = 0;
     for (const problem of answered) {
+      if (problem.assisted && problem.correct === null) continue;
       answeredCount += 1;
       if (problem.applicationCheck && problem.assisted && problem.correct === 1) continue;
       streak = problem.correct === 1 ? streak + 1 : 0;

@@ -345,3 +345,5 @@ The author writes 3–6 parts with at least two distinct topics. **[Ours]** The 
 The first answer to each part sets that part's review rating: Good when correct and Again when wrong. The engine uses the normal review path for FIRe, speed and mastery evidence. Activity XP depends on the share of parts correct on the first try and uses the tiered activity XP rule. **[Ours]**
 
 The session keeps the context above the current part and links to that part's lesson. On a small screen, the context can collapse. The tutor follows the same rules as for a review question. The simulator answers each part using the learner's skill for its topic and checks that every multistep topic is complete before it is offered. **[Ours]**
+
+When a learner asks their connected AI to explain the current lesson practice problem, Academy marks it as assisted and shows the worked solution. This earns no credit and does not count as a wrong answer. The learner can continue with another practice problem.

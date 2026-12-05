@@ -249,7 +249,7 @@ test('signed-out root auth pending shows the centered loader without app navigat
   } finally {
     releaseAuth();
   }
-  await expect(page.getByRole('heading', { name: 'Open Academy', level: 1 })).toBeVisible();
+  await expect(page.locator('main h1')).toHaveText('The best way to learn anything with AI');
 });
 
 test('settings edits stay accessible and the save spinner keeps its geometry', async ({ page }) => {

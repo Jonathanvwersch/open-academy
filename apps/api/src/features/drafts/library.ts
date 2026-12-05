@@ -1,0 +1,229 @@
+import { ContentValidationError, parseCourses } from '@open-academy/engine/node';
+import { and, asc, eq } from 'drizzle-orm';
+import type { z } from 'zod';
+import type { Database } from '../../db/client.js';
+import { courseDrafts, courseReleases } from '../../db/schema.js';
+import { courseFromLesson } from './course-from-lesson.js';
+import type { fileChanges } from './schemas.js';
+import { pack, privateLesson } from './schemas.js';
+
+export class DraftError extends Error {}
+export type DraftAccess = { db: Database; userId: string; author: boolean; now: () => Date };
+export function draftLibrary({ db, userId, author, now }: DraftAccess) {
+  const own = (id: string) => and(eq(courseDrafts.id, id), eq(courseDrafts.userId, userId));
+  const writeAuthor = () => {
+    if (!author) throw new DraftError('Enable course editing for this app under Connected apps.');
+  };
+  async function get(id: string) {
+    const [draft] = await db.select().from(courseDrafts).where(own(id));
+    if (!draft) throw new DraftError('Draft unavailable.');
+    return draft;
+  }
+  async function save(
+    kind: 'lesson' | 'course',
+    name: string,
+    document: unknown,
+    id?: string,
+    revision?: number,
+  ) {
+    if (kind === 'course') writeAuthor();
+    const fields = { kind, title: name, document };
+    const rows = id
+      ? await db
+          .update(courseDrafts)
+          .set({ ...fields, revision: (revision ?? 0) + 1, attempts: 0, dueAt: null })
+          .where(
+            and(own(id), eq(courseDrafts.kind, kind), eq(courseDrafts.revision, revision ?? 0)),
+          )
+          .returning({ id: courseDrafts.id, revision: courseDrafts.revision })
+      : await db
+          .insert(courseDrafts)
+          .values({ ...fields, userId })
+          .returning({ id: courseDrafts.id, revision: courseDrafts.revision });
+    if (!rows[0]) throw new DraftError('Reopen the draft to get its current revision.');
+    return rows[0];
+  }
+  async function preview(id: string) {
+    const draft = await get(id);
+    if (draft.kind === 'course') {
+      writeAuthor();
+      return {
+        id,
+        title: draft.title,
+        kind: draft.kind,
+        revision: draft.revision,
+        files: pack.parse(draft.document).files,
+      };
+    }
+    const lesson = privateLesson.parse(draft.document);
+    const question = lesson.questions[draft.attempts % lesson.questions.length];
+    return {
+      id,
+      revision: draft.revision,
+      kind: draft.kind,
+      title: lesson.title,
+      objective: lesson.objective,
+      explanation: lesson.explanation,
+      workedExample: lesson.workedExample,
+      attempt: draft.attempts + 1,
+      dueAt: draft.dueAt,
+      question: { prompt: question.prompt, options: question.options },
+    };
+  }
+  async function checked(id: string, revision: number) {
+    writeAuthor();
+    const draft = await get(id);
+    if (draft.kind !== 'course' || draft.revision !== revision)
+      throw new DraftError('Open the current course revision first.');
+    const { files } = pack.parse(draft.document);
+    try {
+      const index = parseCourses(files);
+      if (!index.courses.length || !index.lessonsByConcept.size || !index.exercisesById.size)
+        throw new DraftError('Include a course, authored lesson and practice questions.');
+    } catch (error) {
+      if (error instanceof ContentValidationError)
+        throw new DraftError(
+          error.issues
+            .slice(0, 12)
+            .map((i) => i.file + ' [' + i.id + '] ' + i.message)
+            .join('\n')
+            .slice(0, 7000),
+        );
+      throw error;
+    }
+    return { title: draft.title, files };
+  }
+  return {
+    list: () =>
+      db
+        .select({
+          id: courseDrafts.id,
+          title: courseDrafts.title,
+          kind: courseDrafts.kind,
+          revision: courseDrafts.revision,
+          dueAt: courseDrafts.dueAt,
+        })
+        .from(courseDrafts)
+        .where(
+          and(
+            eq(courseDrafts.userId, userId),
+            author ? undefined : eq(courseDrafts.kind, 'lesson'),
+          ),
+        )
+        .orderBy(asc(courseDrafts.title)),
+    preview,
+    lesson: (lesson: z.infer<typeof privateLesson>, id?: string, revision?: number) =>
+      save('lesson', lesson.title, lesson, id, revision),
+    async answer(id: string, revision: number, attempt: number, option: number) {
+      const draft = await get(id);
+      if (draft.kind !== 'lesson' || draft.revision !== revision || draft.attempts + 1 !== attempt)
+        throw new DraftError('Reopen this lesson before answering.');
+      const lesson = privateLesson.parse(draft.document);
+      const question = lesson.questions[draft.attempts % lesson.questions.length];
+      if (option < 0 || option >= question.options.length)
+        throw new DraftError('Choose an option from the question.');
+      const correct = option === question.correctIndex;
+      const dueAt = new Date(+now() + (correct ? 86400000 : 600000));
+      const changed = await db
+        .update(courseDrafts)
+        .set({ attempts: attempt, dueAt })
+        .where(
+          and(own(id), eq(courseDrafts.revision, revision), eq(courseDrafts.attempts, attempt - 1)),
+        )
+        .returning({ id: courseDrafts.id });
+      if (!changed.length) throw new DraftError('The question has changed. Reopen this lesson.');
+      return { correct, feedback: question.feedback, dueAt };
+    },
+    async fromLesson(id: string, revision: number) {
+      writeAuthor();
+      const draft = await get(id);
+      if (draft.kind !== 'lesson' || draft.revision !== revision)
+        throw new DraftError('Open the current private lesson first.');
+      const lesson = privateLesson.parse(draft.document);
+      return save('course', lesson.title, {
+        title: lesson.title,
+        files: courseFromLesson(lesson, id),
+      });
+    },
+    async course(
+      name: string,
+      changes: z.infer<typeof fileChanges>,
+      id?: string,
+      revision?: number,
+    ) {
+      writeAuthor();
+      const existing = id ? await get(id) : null;
+      if (existing && existing.kind !== 'course') throw new DraftError('Expected a course draft.');
+      const files = existing ? pack.parse(existing.document).files : {};
+      for (const [path, value] of Object.entries(changes)) {
+        if (value === null) delete files[path];
+        else files[path] = value;
+      }
+      if (Object.keys(files).length > 300 || JSON.stringify(files).length > 1000000)
+        throw new DraftError('Course exceeds the hosted draft limit.');
+      return save('course', name, { title: name, files }, id, revision);
+    },
+    async previewCourse(id: string, revision: number, topicId?: string) {
+      const { files } = await checked(id, revision);
+      const index = parseCourses(files);
+      if (!topicId)
+        return index.courses.map((course) => ({
+          title: course.title,
+          entrySkills: course.entrySkills ?? [],
+          units: course.units.map((unit) => ({
+            title: unit.title,
+            topics: unit.concepts.map((id) => {
+              const topic = index.conceptsById.get(id);
+              return { id, title: topic?.title, prerequisites: topic?.prereqs ?? [] };
+            }),
+          })),
+        }));
+      const lesson = index.lessonsByConcept.get(topicId);
+      if (!lesson) throw new DraftError('Unknown draft lesson.');
+      return {
+        title: index.conceptsById.get(topicId)?.title,
+        summary: lesson.summary,
+        points: lesson.knowledge_points?.map((point) => ({
+          title: point.title,
+          explanation: point.explain,
+          worked: point.worked,
+        })),
+        questions: index.exercises
+          .filter((q) => q.concept === topicId)
+          .map((q) => ({
+            id: q.id,
+            prompt: q.prompt,
+            ...(q.type === 'mc'
+              ? { options: q.options.map(({ id, text }) => ({ id, text })) }
+              : {}),
+          })),
+      };
+    },
+    checked,
+    async publish(id: string, revision: number) {
+      const snapshot = await checked(id, revision);
+      await db
+        .insert(courseReleases)
+        .values({ ...snapshot, draftId: id, version: revision })
+        .onConflictDoNothing();
+      return {
+        id,
+        path: `/api/course-releases/${id}/${revision}`,
+        version: revision,
+        courses: parseCourses(snapshot.files).courses.map(({ id, title }) => ({ id, title })),
+      };
+    },
+    async submit(id: string, version: number) {
+      writeAuthor();
+      await get(id);
+      const changed = await db
+        .update(courseReleases)
+        .set({ catalogRequested: true })
+        .where(and(eq(courseReleases.draftId, id), eq(courseReleases.version, version)))
+        .returning({ version: courseReleases.version });
+      if (!changed.length)
+        throw new DraftError('Publish this version before requesting a catalog listing.');
+      return { requested: true, version };
+    },
+  };
+}

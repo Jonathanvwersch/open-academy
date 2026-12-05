@@ -12,6 +12,7 @@ export type LessonCommand = {
 export type Attachment = { activityId?: string; sessionId?: string };
 export type ProblemAnswer = Attachment & {
   problemId: string;
+  revealSolution?: boolean;
   answer: unknown;
   durationMs?: number;
 };
