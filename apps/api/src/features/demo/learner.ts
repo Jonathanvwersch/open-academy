@@ -5,6 +5,7 @@ import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { hasStudyAccess } from '../../db/guest-retention.js';
 import { publishedCourseIds } from '../../db/published-enrollments.js';
+import { requestBudget } from '../../db/request-budget.js';
 import { users } from '../../db/schema.js';
 
 export function createDemoLearnerResolver(db: Database, ttlHours: number) {
@@ -37,6 +38,7 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
     if (attempts.length >= 30) return null;
     attempts.push(timestamp);
     creations.set(input.ip, attempts);
+    if (!(await requestBudget(db, 'guest-creation', 600, 60_000))) return null;
     if (timestamp - lastCleanup >= 600_000) {
       lastCleanup = timestamp;
       await db

@@ -137,14 +137,6 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     (l, body) => l.setActiveCourse({ body }),
   );
   tool(
-    'restart_topic',
-    'Restart a topic',
-    'Reset this topic’s saved study state. Ask for explicit confirmation before calling.',
-    z.strictObject({ conceptId: id, confirmed: z.literal(true) }),
-    update,
-    (l, { conceptId }) => l.restartTopic({ conceptId }),
-  );
-  tool(
     'replan_session',
     'Adjust a session',
     'Replan the remaining activities using the requested time budget.',

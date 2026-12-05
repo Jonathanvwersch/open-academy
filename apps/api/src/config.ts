@@ -1,3 +1,4 @@
+import { isIP } from 'node:net';
 import { config } from 'dotenv';
 import { googleSignIn } from './features/auth/google.js';
 import { repositoryPath } from './paths.js';
@@ -35,6 +36,10 @@ const envSchema = z.object({
     .string()
     .optional()
     .transform((value) => value === '1'),
+  ACADEMY_TRUSTED_PROXY: z
+    .string()
+    .refine((address) => isIP(address) !== 0)
+    .optional(),
   ACADEMY_DEMO_TTL_HOURS: z.coerce.number().int().positive().default(24),
   OPENAI_API_KEY: z.string().min(1).optional(),
   OPENAI_MODEL: z.string().default('gpt-6.1-sol'),

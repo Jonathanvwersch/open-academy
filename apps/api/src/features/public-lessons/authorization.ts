@@ -3,7 +3,7 @@ import { and, eq, gt } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { publishedCourseIds } from '../../db/published-enrollments.js';
-import { mcpCodes, mcpGrants, users } from '../../db/schema.js';
+import { mcpClients, mcpCodes, mcpGrants, users } from '../../db/schema.js';
 
 export const studyPath = '/api/mcp/study';
 export const studyScope = 'study';
@@ -58,18 +58,33 @@ export async function issueCode(
   userId: string,
   request: AuthorizationRequest,
   now: Date,
+  signedIn: boolean,
 ) {
   const code = secret();
-  await db.insert(mcpCodes).values({
-    hash: digest(code),
-    clientId: request.client_id,
-    userId,
-    redirectUri: request.redirect_uri,
-    resource: request.resource,
-    challenge: request.code_challenge,
-    expiresAt: new Date(+now + 300_000),
+  return db.transaction(async (tx) => {
+    const [client] = await tx
+      .select({ id: mcpClients.id })
+      .from(mcpClients)
+      .where(eq(mcpClients.id, request.client_id))
+      .for('key share');
+    if (!client) return;
+    const [learner] = await tx
+      .select({ googleSubject: users.googleSubject })
+      .from(users)
+      .where(eq(users.id, userId))
+      .for('update');
+    if (!learner || Boolean(learner.googleSubject) !== signedIn) return;
+    await tx.insert(mcpCodes).values({
+      hash: digest(code),
+      clientId: request.client_id,
+      userId,
+      redirectUri: request.redirect_uri,
+      resource: request.resource,
+      challenge: request.code_challenge,
+      expiresAt: new Date(+now + 300_000),
+    });
+    return code;
   });
-  return code;
 }
 
 export async function exchange(
@@ -103,6 +118,18 @@ export async function exchange(
         .returning({ id: mcpGrants.id });
       return updated;
     }
+    const [pending] = await tx
+      .select({ userId: mcpCodes.userId })
+      .from(mcpCodes)
+      .where(eq(mcpCodes.hash, digest(input.code)));
+    if (!pending) return;
+    // Serialize exchange with guest promotion before consuming the code.
+    const [learner] = await tx
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.id, pending.userId))
+      .for('update');
+    if (!learner) return;
     const [code] = await tx
       .delete(mcpCodes)
       .where(

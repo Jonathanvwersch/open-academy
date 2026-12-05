@@ -24,6 +24,7 @@ services:
       DATABASE_URL: postgres://academy:academy@db:5432/academy
       PORT: "3001"
       ACADEMY_MCP_ORIGIN:
+      ACADEMY_TRUSTED_PROXY:
       GOOGLE_CLIENT_ID:
       OPENAI_API_KEY:
       OPENAI_MODEL: "${OPENAI_MODEL:-gpt-6.1-sol}"
@@ -33,7 +34,7 @@ services:
       # Uncomment with the volume below to use a mounted pack.
       # CONTENT_DIR: /pack
     ports:
-      - "3000:3001"
+      - "${ACADEMY_BIND_ADDRESS:-127.0.0.1}:3000:3001"
     # volumes:
     #   - ../my-pack:/pack:ro
 

@@ -1,9 +1,10 @@
-import { and, eq, gt, lt, or } from 'drizzle-orm';
+import { and, eq, gt, inArray, lt, notExists, or } from 'drizzle-orm';
 import type { Context, Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { html } from 'hono/html';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
+import { requestBudget } from '../../db/request-budget.js';
 import { mcpClients, mcpCodes, mcpGrants } from '../../db/schema.js';
 import type { ApiEnv } from '../../http/context.js';
 import {
@@ -81,6 +82,7 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
       code_challenge_methods_supported: ['S256'],
     });
   });
+  let nextRegistrationCleanup = 0;
   app.post(`${base}/register`, async (c) => {
     if (!registrationLimit(deps.ip(c), +deps.now()))
       return c.json({ error: 'temporarily_unavailable' }, 429, { 'Retry-After': '3600' });
@@ -95,6 +97,35 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
       })
       .safeParse(await c.req.json().catch(() => null));
     if (!registration.success) return c.json({ error: 'invalid_client_metadata' }, 400);
+    if (!(await requestBudget(deps.db, 'mcp-registration', 400, 3_600_000)))
+      return c.json({ error: 'temporarily_unavailable' }, 429, { 'Retry-After': '3600' });
+    const now = +deps.now();
+    if (now >= nextRegistrationCleanup) {
+      nextRegistrationCleanup = now + 86_400_000;
+      await deps.db.transaction(async (tx) => {
+        const unused = and(
+          notExists(tx.select().from(mcpGrants).where(eq(mcpGrants.clientId, mcpClients.id))),
+          notExists(tx.select().from(mcpCodes).where(eq(mcpCodes.clientId, mcpClients.id))),
+        );
+        const stale = await tx
+          .select({ id: mcpClients.id })
+          .from(mcpClients)
+          .where(and(lt(mcpClients.registeredAt, new Date(now - refreshSeconds * 1000)), unused))
+          .limit(500)
+          .for('update', { skipLocked: true });
+        // Recheck after locking so a just-issued code cannot be deleted through the foreign key.
+        if (stale.length)
+          await tx.delete(mcpClients).where(
+            and(
+              inArray(
+                mcpClients.id,
+                stale.map(({ id }) => id),
+              ),
+              unused,
+            ),
+          );
+      });
+    }
     const data = registration.data;
     const [client] = await deps.db
       .insert(mcpClients)
@@ -137,6 +168,7 @@ export function registerConnectorConsent(
 ) {
   app.on(['GET', 'POST'], authorizePath, async (c) => {
     c.header('Referrer-Policy', 'no-referrer');
+    c.header('X-Frame-Options', 'DENY');
     const origin = connectorOrigin(c, deps.origin);
     const parsed = authorizationRequest.safeParse(c.req.query());
     if (!origin || !parsed.success || parsed.data.resource !== origin + studyPath)
@@ -256,7 +288,9 @@ export function registerConnectorConsent(
     else {
       const now = deps.now();
       await deps.db.delete(mcpCodes).where(lt(mcpCodes.expiresAt, now));
-      redirect.searchParams.set('code', await issueCode(deps.db, c.get('user').id, request, now));
+      const code = await issueCode(deps.db, c.get('user').id, request, now, signedIn);
+      if (!code) return c.json({ expired: true }, 403);
+      redirect.searchParams.set('code', code);
       if (!c.get('signedIn'))
         setCookie(c, 'academy_demo', c.get('user').id, {
           ...options,

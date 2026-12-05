@@ -139,7 +139,7 @@ test('garbage or missing learner cookies create learners and invalid timezones f
   );
 });
 
-test('31st creation is capped per IP and allowance resets after an hour', async () => {
+test('guest creation rejects untrusted forwarded identities and recovers after an hour', async () => {
   const target = app();
   for (let index = 0; index < 30; index++)
     expect((await target.request('/api/auth/me')).status).toBe(200);
@@ -149,7 +149,7 @@ test('31st creation is capped per IP and allowance resets after an hour', async 
   expect(
     (await target.request('/api/auth/me', { headers: { 'x-forwarded-for': '203.0.113.2' } }))
       .status,
-  ).toBe(200);
+  ).toBe(429);
   now = new Date(now.getTime() + 3600_000);
   expect((await target.request('/api/auth/me')).status).toBe(200);
 });

@@ -29,6 +29,7 @@ import type { ApiEnv } from './http/context.js';
 import { createApiEngine } from './http/engine.js';
 import { isValidTimeZone } from './http/request-context.js';
 import { createApiRoutes } from './http/routes.js';
+import { securityHeaders } from './http/security-headers.js';
 
 const HealthResponseSchema = z.object({
   ok: z.literal(true),
@@ -45,6 +46,7 @@ export function createApp(deps: {
   demo?: { ttlHours: number } | null;
 }) {
   const app = new Hono<ApiEnv>();
+  if (process.env.NODE_ENV === 'production') app.use('*', securityHeaders);
   const demo = deps.demo ?? null;
   let contentPromise: Promise<ContentIndex> | undefined;
   const content = () => {
