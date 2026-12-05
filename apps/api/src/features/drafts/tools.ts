@@ -140,7 +140,7 @@ export function registerDraftTools(server: McpServer, access: DraftAccess, origi
   tool(
     'save_course_draft',
     'Edit a private course',
-    'Requires course editing permission. Before drafting, ask the author what the learner can already do and what they want to learn. Wait for an answer, then use the authoring guide. Send changed content-pack YAML files by relative path, or null to remove a file. Send an existing ID and revision to continue a draft.',
+    'Requires course editing permission. Before drafting, agree on the learner’s goal, starting knowledge, total study time, finish date and spaced review preference. Reuse their answers and follow the authoring guide. Send changed content-pack YAML files by relative path, or null to remove a file. Send an existing ID and revision to continue a draft.',
     z.strictObject({ ...edit, title: z.string().trim().min(1).max(160), files: fileChanges }),
     false,
     ({ title, files, existing }) => library.course(title, files, existing?.id, existing?.revision),

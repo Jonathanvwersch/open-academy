@@ -245,7 +245,7 @@ export function registerConnectorConsent(
               </div>
               <footer><a href="/privacy.html" target="_blank" rel="noreferrer">Privacy</a></footer>
             </section>
-            <div class="art" aria-hidden="true"><img src="/connector/academy-door.svg" alt=""></div>
+            <div class="art" id="connector-art" aria-hidden="true"><img src="/connector/academy-door.svg" alt=""></div>
           </main></body>
         </html>`);
     }

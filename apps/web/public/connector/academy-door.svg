@@ -23,9 +23,9 @@
       <circle cx="311" cy="308" r="8" fill="#dec486" stroke="#665d41" stroke-width="2" />
       <circle cx="311" cy="321" r="1.7" fill="#29382d" />
     </g>
-    <g id="turtle" style="--mascot-shadow:#25322145">
+    <g id="turtle">
       <svg aria-hidden="true" x="85" y="231" width="286" height="286" viewBox="0 0 160 160">
-        <ellipse cx="79" cy="137" rx="54" ry="5" fill="var(--mascot-shadow, #e9e7dd)" />
+        <ellipse cx="79" cy="137" rx="54" ry="5" fill="#25322145" />
         <g fill="#7d8760" stroke="#515d3d" stroke-width="2.5" stroke-linejoin="round">
           <path d="M46 105 43 125Q43 130 51 130H60L63 107Z" />
           <path d="M88 107 87 125Q87 130 95 130H103L106 105Z" />
@@ -44,8 +44,12 @@
       </svg>
     </g>
   </defs>
-  <use href="#light" />
+  <use class="door-light" href="#light" />
   <use href="#frame" />
-  <use href="#door" transform="translate(479 0) matrix(.36 -.2 0 1 0 0) translate(-479 0)" />
-  <use href="#turtle" />
+  <g transform="translate(479 0)">
+    <g class="door-panel" transform="matrix(.36 -.2 0 1 0 0)">
+      <use href="#door" transform="translate(-479 0)" />
+    </g>
+  </g>
+  <use class="door-turtle" href="#turtle" />
 </svg>

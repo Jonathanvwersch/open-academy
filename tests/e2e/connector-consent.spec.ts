@@ -42,17 +42,44 @@ test('consent returns the learner to the registered MCP client on approval or ca
         code_challenge: challenge,
       });
       await page.goto(`/api/mcp/oauth/authorize?${query}`);
+      const art = page.locator('#connector-art');
+      await expect(art.locator('svg').first()).toBeVisible();
+      if (decision === 'Connect as guest') {
+        await page.route(page.url(), (route) => route.fulfill({ status: 503, json: {} }), {
+          times: 1,
+        });
+        await page.getByRole('button', { name: decision, exact: true }).click();
+        await expect(art).toHaveAttribute('data-door', 'closed');
+        await expect(page.getByRole('status')).toContainText('Could not finish the connection.');
+      }
       if (decision === 'Connect') {
         const consentUrl = page.url();
         const formToken = await page.locator('input[name="csrf"]').inputValue();
         await page.reload();
         await expect(page.locator('input[name="csrf"]')).toHaveValue(formToken);
-        await page.getByRole('button', { name: 'Sign in with Google' }).click();
+        const signIn = page.getByRole('button', { name: 'Sign in with Google' });
+        await page.route(
+          '**/api/auth/google',
+          (route) =>
+            route.fulfill({
+              status: 401,
+              json: { error: 'Google sign-in could not be verified.' },
+            }),
+          { times: 1 },
+        );
+        await signIn.click();
+        await expect(art).toHaveAttribute('data-door', 'closed');
+        await expect(page.getByRole('status')).toHaveText('Google sign-in could not be verified.');
+        await signIn.click();
         await expect(page.getByText('Signed in as', { exact: false })).toBeVisible();
         await expect(page).toHaveURL(consentUrl);
         await expect(page.locator('input[name="csrf"]')).not.toHaveValue(formToken);
       }
       await page.getByRole('button', { name: decision, exact: true }).click();
+      if (decision !== 'Cancel') {
+        await expect(art).toHaveAttribute('data-door', 'entered');
+        await expect(art.locator('.door-panel')).toHaveCSS('animation-name', 'close-after-entry');
+      }
       await page.waitForURL((url) => url.origin + url.pathname === redirectUri);
       const result = new URL(page.url()).searchParams;
       expect(result.get('state')).toBe('browser-review');
