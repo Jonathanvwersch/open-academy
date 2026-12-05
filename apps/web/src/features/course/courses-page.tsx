@@ -6,6 +6,7 @@ import { Badge } from '../../components/ui/badge.js';
 import { Card, CardContent } from '../../components/ui/card.js';
 import { Progress } from '../../components/ui/progress.js';
 import { coursesQueryOptions } from './queries.js';
+import { SavedWork } from './saved-work.js';
 
 const statusLabels = {
   active: 'In my courses',
@@ -43,7 +44,10 @@ export function CoursesPage() {
         </nav>
       </header>
       {view === 'mine' ? (
-        <MyCourses subjects={data.subjects} />
+        <>
+          <MyCourses subjects={data.subjects} />
+          <SavedWork />
+        </>
       ) : (
         data.subjects.map((subject) => (
           <section key={subject.id} className="space-y-4">

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
 import { getJson } from '../../api/query-client.js';
 import { Button } from '../../components/ui/button.js';
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
 
 type Draft = { id: string; title: string; kind: string; revision: number; dueAt: string | null };
 type Preview = Draft & {
@@ -49,69 +50,73 @@ export function SavedWork() {
   if (!list.data?.length) return null;
   const current = preview.data;
   return (
-    <section className="space-y-3">
-      <h2 className="text-lg font-medium">Saved work</h2>
-      <ul>
-        {list.data.map((item) => (
-          <li key={item.id}>
-            <button
-              className="underline"
-              type="button"
-              onClick={() => {
-                select(item.id);
-                setFeedback('');
-                answer.reset();
-              }}
-            >
-              {item.title}
-            </button>
-            {item.dueAt && Date.parse(item.dueAt) <= Date.now() ? ' · Review due' : ''}
-          </li>
-        ))}
-      </ul>
-      {preview.error || answer.error ? (
-        <p role="alert">{preview.error?.message ?? answer.error?.message}</p>
-      ) : null}
-      {current ? (
-        <article className="space-y-3 rounded border p-4">
-          <h3 className="font-medium">{current.title}</h3>
-          {current.question ? (
-            <>
-              <p>Private AI lesson</p>
-              <p>{current.objective}</p>
-              <p className="whitespace-pre-line">{current.explanation}</p>
-              <p className="whitespace-pre-line">{current.workedExample}</p>
-              <p>{current.question.prompt}</p>
-              {current.question.options.map((option, i) => (
-                <Button
-                  key={option}
-                  variant="outline"
-                  disabled={answer.isPending}
-                  onClick={() => answer.mutate(i)}
-                >
-                  {option}
-                </Button>
-              ))}
-              <p role="status">{feedback}</p>
-            </>
-          ) : (
-            <>
-              <a
-                className="underline"
-                href={`/api/drafts/${current.id}/preview/${current.revision}`}
+    <Card>
+      <CardHeader>
+        <CardTitle>Saved work</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <ul className="divide-y">
+          {list.data.map((item) => (
+            <li key={item.id} className="py-2 first:pt-0 last:pb-0">
+              <button
+                className="break-words text-left underline-offset-4 hover:underline focus-visible:outline-ring"
+                type="button"
+                onClick={() => {
+                  select(item.id);
+                  setFeedback('');
+                  answer.reset();
+                }}
               >
-                Preview course
-              </a>
-              {Object.entries(current.files ?? {}).map(([name, source]) => (
-                <details key={name}>
-                  <summary>{name}</summary>
-                  <pre className="overflow-auto whitespace-pre-wrap">{source}</pre>
-                </details>
-              ))}
-            </>
-          )}
-        </article>
-      ) : null}
-    </section>
+                {item.title}
+              </button>
+              {item.dueAt && Date.parse(item.dueAt) <= Date.now() ? ' · Review due' : ''}
+            </li>
+          ))}
+        </ul>
+        {preview.error || answer.error ? (
+          <p role="alert">{preview.error?.message ?? answer.error?.message}</p>
+        ) : null}
+        {current ? (
+          <article className="space-y-3 rounded-xl border bg-muted/30 p-4">
+            <h3 className="font-medium">{current.title}</h3>
+            {current.question ? (
+              <>
+                <p>Private AI lesson</p>
+                <p>{current.objective}</p>
+                <p className="whitespace-pre-line">{current.explanation}</p>
+                <p className="whitespace-pre-line">{current.workedExample}</p>
+                <p>{current.question.prompt}</p>
+                {current.question.options.map((option, i) => (
+                  <Button
+                    key={option}
+                    variant="outline"
+                    disabled={answer.isPending}
+                    onClick={() => answer.mutate(i)}
+                  >
+                    {option}
+                  </Button>
+                ))}
+                <p role="status">{feedback}</p>
+              </>
+            ) : (
+              <>
+                <a
+                  className="underline"
+                  href={`/api/drafts/${current.id}/preview/${current.revision}`}
+                >
+                  Preview course
+                </a>
+                {Object.entries(current.files ?? {}).map(([name, source]) => (
+                  <details key={name}>
+                    <summary>{name}</summary>
+                    <pre className="overflow-auto whitespace-pre-wrap">{source}</pre>
+                  </details>
+                ))}
+              </>
+            )}
+          </article>
+        ) : null}
+      </CardContent>
+    </Card>
   );
 }
