@@ -11,7 +11,7 @@ mkdirSync(screenshotDir, { recursive: true });
 
 function horizontalOverflow(page: Page) {
   return page.evaluate(() => {
-    const { scrollWidth, clientWidth } = document.documentElement;
+    const { scrollWidth, clientWidth } = document.body;
     return scrollWidth - clientWidth;
   });
 }
