@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button.js';
 import { signInUrl } from '@/lib/site-origins.js';
 import claudeIcon from './assets/ai-apps/claude.svg';
+import claudeCodeIcon from './assets/ai-apps/claude-code.svg';
 import codexIcon from './assets/ai-apps/codex.svg';
 import grokIcon from './assets/ai-apps/grok.svg';
 import openAiIcon from './assets/ai-apps/openai.svg';
@@ -34,7 +35,7 @@ const appSetup: ReadonlyArray<{ name: string; settings: string; icon?: string; c
     },
     {
       name: 'Claude Code',
-      icon: claudeIcon,
+      icon: claudeCodeIcon,
       settings: 'Run this command in your terminal.',
       command: 'claude mcp add --transport http open-academy',
     },

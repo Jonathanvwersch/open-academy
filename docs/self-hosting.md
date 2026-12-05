@@ -51,7 +51,7 @@ The tutor is disabled in demo mode. Set rate limits at the hosting proxy for pub
 
 Set `ACADEMY_DEMO=1` on the learner host. For a public deployment, set `ACADEMY_MCP_ORIGIN` to its exact HTTPS origin, with no trailing slash. Serve `/.well-known/oauth-authorization-server`, `/.well-known/oauth-protected-resource/api/mcp/study` and `/api/mcp` (including subpaths) from that origin. Run the database migrations. Localhost and 127.0.0.1 can use HTTP. Use the same hostname throughout so the browser links the right learner.
 
-Open **Use your own AI**, choose an access mode and copy the server URL into a remote MCP client using Streamable HTTP.
+On the public site, open **Study in AI Chat** and choose your app for the study connection instructions. In the learner app, **Use your own AI** also lets you choose the public reading connection. Both use Streamable HTTP.
 
 | In your AI app | Server path | Access |
 | --- | --- | --- |

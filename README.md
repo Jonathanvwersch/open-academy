@@ -3,8 +3,8 @@
 Open Academy is a free, open-source engine for building interactive courses on any subject using AI. Take a course in your browser or study with your own AI agent.
 
 - **Try AI Academy.** Start Machine Learning Foundations as a guest, then work through short lessons, practice questions and scheduled reviews. [Open the browser demo](https://open-academy-demo.vercel.app)
-- **Study with your AI agent.** In **Docs → Study with your AI**, copy the study instructions into an AI chat that supports MCP. Approve the connection so your agent can pick up your next lesson or review and record your answers.
-- **Build your own course.** In **Docs → Build your own course**, copy the course-building instructions into your AI chat. Tell it what you want to teach and who it’s for. To save a course draft through the connector, sign in and enable course editing for that app. To work with local files, follow the [course pack guide](docs/first-course.md).
+- **Study with your AI agent.** Open **Study in AI Chat**, choose your AI app, and approve its connection. Then ask your agent to start a lesson or pick up where you left off.
+- **Build your own course.** Choose **Build your own course** from the homepage. Once connected, tell your AI what you want to learn and what you already know. Sign in and allow course editing to save a draft. Publish a version to share a link that others can use to enroll. For local files, see the [course pack guide](docs/first-course.md).
 
 ![The learner study plan](docs/images/home.png)
 
@@ -86,7 +86,7 @@ pnpm bootstrap
 pnpm dev
 ```
 
-Then open http://localhost:5173. AI Academy loads by default. Open [Docs](http://localhost:5173/docs) for the study and course-building instructions. To turn on the tutor, set `OPENAI_API_KEY` in your environment.
+Then open http://localhost:5173. AI Academy loads by default. Open [Study in AI Chat](http://localhost:5173/docs) for the connection steps. To turn on the tutor, set `OPENAI_API_KEY` in your environment.
 
 ![A lesson](docs/images/lesson.png)
 
