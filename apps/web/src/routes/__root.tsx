@@ -2,7 +2,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, redirect } from '@tanstack/react-router';
 import { RootLayout, RootPending } from '@/app/app-shell.js';
 import { appUrl, hostRole, signInUrl, siteUrl } from '@/lib/site-origins.js';
-import { PageNotFound } from '../components/route-error.js';
+import { PageLoadError, PageNotFound } from '../components/route-error.js';
 import { authQueryOptions } from '../features/auth/queries.js';
 import { resolveHostRoute } from '../features/landing/host-routing.js';
 import { setAppShellHint } from '../lib/app-shell-hint.js';
@@ -12,8 +12,11 @@ interface RouterContext {
 }
 export const Route = createRootRouteWithContext<RouterContext>()({
   pendingComponent: RootPending,
+  errorComponent: PageLoadError,
   notFoundComponent: PageNotFound,
-  beforeLoad: async ({ context, location }) => {
+  beforeLoad: async ({ context, location, matches }) => {
+    // Let the router show an unmatched URL even if the learner API is unavailable.
+    if (matches.some((match) => match._notFound)) return { auth: undefined };
     const routeInput = {
       role: hostRole(),
       pathname: location.pathname,

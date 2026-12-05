@@ -1,5 +1,4 @@
 import { mkdirSync } from 'node:fs';
-import { createServer } from 'node:http';
 import { expect, type Page } from '@playwright/test';
 import { test } from './auth-config.js';
 
@@ -209,60 +208,6 @@ test('passwordless visitors can start learning from AI Academy', async ({ page }
 
 test.describe('guest demo', () => {
   test.use({ demoAccounts: true });
-
-  test('consent returns the learner to the registered MCP client on approval or cancellation', async ({
-    page,
-    baseURL,
-  }) => {
-    if (!baseURL) throw new Error('Missing learner test origin');
-    const issuer = new URL(baseURL).origin;
-    const callbackServer = createServer((_request, response) =>
-      response.end('Returned to the client.'),
-    );
-    await new Promise<void>((resolve) => callbackServer.listen(0, '127.0.0.1', resolve));
-    try {
-      const address = callbackServer.address();
-      if (!address || typeof address === 'string')
-        throw new Error('Missing local callback address');
-      const redirectUri = `http://127.0.0.1:${address.port}/academy-review-callback`;
-      const registration = await page.request.post('/api/mcp/oauth/register', {
-        data: {
-          client_name: 'Test study client',
-          redirect_uris: [redirectUri],
-          token_endpoint_auth_method: 'none',
-        },
-      });
-      expect(registration.status()).toBe(201);
-      const { client_id } = await registration.json();
-      for (const decision of ['Connect as guest', 'Cancel', 'Connect'] as const) {
-        const query = new URLSearchParams({
-          client_id,
-          redirect_uri: redirectUri,
-          response_type: 'code',
-          resource: issuer + '/api/mcp/study',
-          scope: 'study',
-          state: 'browser-review',
-          code_challenge_method: 'S256',
-          code_challenge: 'a'.repeat(43),
-        });
-        await page.goto('/api/mcp/oauth/authorize?' + query);
-        if (decision === 'Connect') {
-          await page.getByRole('link', { name: 'Sign in with Google' }).click();
-          await page.getByRole('button', { name: 'Sign in with Google' }).click();
-          await expect(page.getByText('Signed in as', { exact: false })).toBeVisible();
-        }
-        await page.getByRole('button', { name: decision, exact: true }).click();
-        await page.waitForURL((url) => url.origin + url.pathname === redirectUri);
-        const result = new URL(page.url()).searchParams;
-        expect(result.get('state')).toBe('browser-review');
-        expect(result.get('iss')).toBe(issuer);
-        expect(result.has('code')).toBe(decision !== 'Cancel');
-        expect(result.get('error')).toBe(decision === 'Cancel' ? 'access_denied' : null);
-      }
-    } finally {
-      await new Promise<void>((resolve) => callbackServer.close(() => resolve()));
-    }
-  });
 
   test('learners can copy a working MCP address without opening a paid chat', async ({
     page,

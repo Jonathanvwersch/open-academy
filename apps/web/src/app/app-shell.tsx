@@ -129,12 +129,17 @@ function AppToaster() {
 
 export function RootLayout() {
   const role = hostRole();
-  const { data: me } = useQuery({ ...authQueryOptions(), enabled: role !== 'site' });
+  const missingPage = useRouterState({ select: (state) => state.matches[0]?._notFound === true });
+  const { data: me } = useQuery({
+    ...authQueryOptions(),
+    enabled: role !== 'site' && !missingPage,
+  });
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const normalizedPath = normalizePath(pathname);
   const isSignedOutPublicPath = isPublicPath(pathname) && me?.authRequired && !me.authenticated;
   if (
     role === 'site' ||
+    missingPage ||
     normalizedPath === '/login' ||
     isPublicOnlyPath(pathname) ||
     isSignedOutPublicPath

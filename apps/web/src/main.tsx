@@ -42,6 +42,7 @@ const router = createRouter({
   defaultPendingMinMs: 0,
   defaultPendingComponent: PageSkeleton,
   defaultErrorComponent: DefaultRouteError,
+  notFoundMode: 'root',
 });
 
 declare module '@tanstack/react-router' {

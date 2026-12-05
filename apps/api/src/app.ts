@@ -59,7 +59,9 @@ export function createApp(deps: {
     return contentPromise;
   };
   const mcpPath = '/api/mcp';
-  const mcp = demo ? createPublicLessonsMcp(content) : undefined;
+  const mcp = demo
+    ? createPublicLessonsMcp(content, { origin: env.ACADEMY_MCP_ORIGIN })
+    : undefined;
   const clock = deps.authClock ?? (() => new Date());
   const connector = { db: deps.db, origin: env.ACADEMY_MCP_ORIGIN, now: clock, ip: requestIp };
   const publicLimit = rateLimit(180, 60_000);
@@ -127,9 +129,9 @@ export function createApp(deps: {
             learnerReleaseContent(deps.db, identity.publishedCourseIds, await content()),
           tutorEnabled: false,
         });
-        const study = createPublicLessonsMcp(
-          content,
-          {
+        const study = createPublicLessonsMcp(content, {
+          origin,
+          study: {
             learner: () =>
               studyEngine.learner({
                 id: identity.id,
@@ -142,7 +144,7 @@ export function createApp(deps: {
                 await drizzleLearnerStore(deps.db).listTimedQuizRuns(identity.id, { active: true })
               )[0]?.id,
           },
-          (server) =>
+          extend: (server) =>
             registerDraftTools(
               server,
               {
@@ -153,7 +155,7 @@ export function createApp(deps: {
               },
               origin,
             ),
-        );
+        });
         return study.fetch(context.req.raw);
       }
       if (
