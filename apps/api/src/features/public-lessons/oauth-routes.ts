@@ -149,10 +149,23 @@ export function registerConnectorConsent(
     if (!client?.redirectUris.includes(request.redirect_uri))
       return c.text('Unregistered callback address.', 400);
     const callbackOrigin = new URL(request.redirect_uri).origin;
+    const signedIn = Boolean(c.get('signedIn'));
+    const showGoogle = !signedIn && deps.googleSignIn;
+    const google = 'https://accounts.google.com/gsi/';
     // Browsers also apply form-action to the redirect after the learner submits consent.
     c.header(
       'Content-Security-Policy',
-      `default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self' ${callbackOrigin}; frame-ancestors 'none'; base-uri 'none'`,
+      [
+        "default-src 'none'",
+        `script-src 'self'${showGoogle ? ` ${google}client` : ''}`,
+        `style-src 'self'${showGoogle ? ` ${google}style` : ''}`,
+        "img-src 'self'",
+        `connect-src 'self'${showGoogle ? ` ${google}` : ''}`,
+        ...(showGoogle ? [`frame-src ${google}`] : []),
+        `form-action 'self' ${callbackOrigin}`,
+        "frame-ancestors 'none'",
+        "base-uri 'none'",
+      ].join('; '),
     );
     const fingerprint = digest(JSON.stringify(request));
     const cookie = `academy_mcp_${fingerprint.slice(0, 12)}`;
@@ -163,9 +176,13 @@ export function registerConnectorConsent(
       path: authorizePath,
       maxAge: 600,
     };
+    const json = c.req.header('Accept') === 'application/json';
+    const consentIdentity = c.get('user').id + (signedIn ? ':account' : ':guest');
     if (c.req.method === 'GET') {
-      const csrf = secret();
-      setCookie(c, cookie, digest(csrf + fingerprint + c.get('user').id), options);
+      // Reopening the same request must not invalidate a previously rendered consent form.
+      const browserSecret = getCookie(c, cookie) || secret();
+      const csrf = digest(browserSecret + fingerprint + consentIdentity);
+      setCookie(c, cookie, browserSecret, options);
       return c.html(html`<!doctype html>
         <html lang="en">
           <head>
@@ -173,6 +190,7 @@ export function registerConnectorConsent(
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>Connect to Open Academy</title>
             <link rel="stylesheet" href="/connector/consent.css">
+            <script src="/connector/consent.js" defer></script>
           </head>
           <body><main>
             <section aria-labelledby="consent-title">
@@ -181,16 +199,17 @@ export function registerConnectorConsent(
                 <h1 id="consent-title">Connect your<br>study progress?</h1>
                 <p><strong>${client.name}</strong> can read your course progress, update study settings, save private lessons and notes, submit answers, and start quizzes.</p>
                 ${
-                  c.get('signedIn')
+                  signedIn
                     ? html`<p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`
                     : html`<p class="identity">As a guest, you may lose access to your progress if you clear your browser data or switch devices.</p>`
                 }
-                <form method="post">
+                ${showGoogle ? html`<div id="connector-google">Loading Google sign-in…</div>` : ''}
+                <form method="post" id="connector-decision">
                   <input type="hidden" name="csrf" value="${csrf}">
-                  ${!c.get('signedIn') && deps.googleSignIn ? html`<a class="primary" href="/login?redirect=${encodeURIComponent(authorizePath + new URL(c.req.url).search)}">Sign in with Google</a>` : ''}
-                  <button class="${c.get('signedIn') || !deps.googleSignIn ? 'primary' : ''}" name="decision" value="allow">${c.get('signedIn') ? 'Connect' : 'Connect as guest'}</button>
+                  <button class="${showGoogle ? '' : 'primary'}" name="decision" value="allow">${signedIn ? 'Connect' : 'Connect as guest'}</button>
                   <button class="cancel" name="decision" value="deny">Cancel</button>
                 </form>
+                <p class="identity" id="connector-status" role="status"></p>
               </div>
               <footer><a href="/privacy.html" target="_blank" rel="noreferrer">Privacy</a></footer>
             </section>
@@ -199,12 +218,36 @@ export function registerConnectorConsent(
         </html>`);
     }
     const body = await c.req.parseBody();
+    const browserSecret = getCookie(c, cookie);
     if (
       typeof body.csrf !== 'string' ||
       !['allow', 'deny'].includes(String(body.decision)) ||
-      getCookie(c, cookie) !== digest(body.csrf + fingerprint + c.get('user').id)
-    )
-      return c.text('Connection request expired. Reconnect from your AI app.', 403);
+      !browserSecret ||
+      body.csrf !== digest(browserSecret + fingerprint + consentIdentity)
+    ) {
+      if (json) return c.json({ expired: true }, 403);
+      const retry = authorizePath + new URL(c.req.url).search;
+      return c.html(
+        html`<!doctype html>
+        <html lang="en"><head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Connection request expired · Open Academy</title>
+          <link rel="stylesheet" href="/connector/consent.css">
+        </head><body><main>
+          <section>
+            <header><img src="/favicon.svg" alt="" width="32" height="32">Open Academy</header>
+            <div class="consent">
+              <h1>Connection request expired</h1>
+              <p>Try again here, or start a new connection in your AI app if it has stopped waiting.</p>
+              <p class="identity"><a href="${retry}">Try again</a></p>
+            </div>
+          </section>
+          <div class="art" aria-hidden="true"><img src="/connector/academy-door.svg" alt=""></div>
+        </main></body></html>`,
+        403,
+      );
+    }
     deleteCookie(c, cookie, { path: authorizePath });
     const redirect = new URL(request.redirect_uri);
     redirect.searchParams.set('iss', origin);
@@ -221,7 +264,7 @@ export function registerConnectorConsent(
           maxAge: refreshSeconds,
         });
     }
-    return c.redirect(redirect.href, 303);
+    return json ? c.json({ redirect: redirect.href }) : c.redirect(redirect.href, 303);
   });
   app.get('/api/mcp/connections', async (c) =>
     c.json(

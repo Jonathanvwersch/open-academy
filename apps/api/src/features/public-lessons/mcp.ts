@@ -91,8 +91,15 @@ const learnerOnboarding = [
 
 export function createPublicLessonsMcp(
   load: () => Promise<ContentIndex>,
-  study?: StudyAccess,
-  extend?: (server: McpServer) => void,
+  {
+    study,
+    extend,
+    origin,
+  }: {
+    study?: StudyAccess;
+    extend?: (server: McpServer) => void;
+    origin?: string;
+  } = {},
 ) {
   async function loadLibrary() {
     try {
@@ -104,7 +111,20 @@ export function createPublicLessonsMcp(
   return createMcpHandler(
     () => {
       const server = new McpServer(
-        { name: 'open-academy', title: 'Open Academy', version: '1.0.0' },
+        {
+          name: 'open-academy',
+          title: 'Open Academy',
+          version: '1.0.0',
+          icons: origin?.startsWith('https://')
+            ? [
+                {
+                  src: new URL('/mcp-icon.png', origin).href,
+                  mimeType: 'image/png',
+                  sizes: ['120x120'],
+                },
+              ]
+            : undefined,
+        },
         {
           instructions: study
             ? learnerOnboarding +

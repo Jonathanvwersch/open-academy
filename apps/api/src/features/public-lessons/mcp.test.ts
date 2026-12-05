@@ -11,6 +11,31 @@ const fixture = loadContent('tests/fixtures/content');
 const db = {} as Database;
 
 test.each(['legacy', { pin: '2026-07-28' }] as const)(
+  'the MCP server advertises the same-origin Open Academy logo (%j)',
+  async (mode) => {
+    const origin = 'https://academy.example';
+    const server = createPublicLessonsMcp(() => fixture, { origin });
+    const client = new Client(
+      { name: 'academy-logo-test', version: '1.0' },
+      { versionNegotiation: { mode } },
+    );
+    const transport = new StreamableHTTPClientTransport(new URL('/api/mcp', origin), {
+      fetch: (input, init) => server.fetch(new Request(input, init)),
+    });
+
+    try {
+      await client.connect(transport);
+      await client.listTools();
+      expect(client.getServerVersion()?.icons).toEqual([
+        { src: `${origin}/mcp-icon.png`, mimeType: 'image/png', sizes: ['120x120'] },
+      ]);
+    } finally {
+      await client.close();
+    }
+  },
+);
+
+test.each(['legacy', { pin: '2026-07-28' }] as const)(
   'an MCP client discovers and reads public lessons (%j)',
   async (mode) => {
     const content = await fixture;

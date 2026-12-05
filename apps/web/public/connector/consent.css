@@ -58,8 +58,7 @@ form {
   gap: 0.65rem;
   margin: 1.65rem 0 0.65rem;
 }
-button,
-form a {
+button {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
@@ -132,4 +131,22 @@ a {
     min-height: 12rem;
     aspect-ratio: 2 / 1;
   }
+}
+
+#connector-google {
+  margin-top: 1.65rem;
+  min-height: 40px;
+}
+
+#connector-google + form {
+  margin-top: 0.75rem;
+}
+
+#connector-status:empty {
+  display: none;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
