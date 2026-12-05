@@ -1439,7 +1439,7 @@ test('passing a knowledge point increases Learn XP after reload', async ({ page 
       const response = await page.evaluate(async () => (await fetch('/api/learn')).json());
       return response.xp.today;
     })
-    .toBe(10);
+    .toBe(15);
 });
 
 async function answerCurrentProblem(page: Page) {
