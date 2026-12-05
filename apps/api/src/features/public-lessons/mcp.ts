@@ -85,7 +85,7 @@ function readLesson(title: string, lesson: IndexedLesson, step?: number) {
 
 const learnerOnboarding = [
   'If someone asks to get started with Open Academy and has not chosen a goal, ask whether they want to build a course or study an existing one.',
-  'When they want to build, ask what they want to learn and what they can already do. Wait for their answer before drafting an outline. Read academy://guides/build-a-course and ask before publishing.',
+  'When they want to build, read academy://guides/build-a-course. Ask only for missing details: their goal, starting knowledge, total study time, when they want to finish, and whether they want spaced reviews. Wait for their answer before drafting an outline. For one-off study without reviews, teach in chat with worked examples, practice and a final quiz without enrolling or scheduling reviews. Ask before publishing.',
   'When they want to study and have not named a course, use course_progress to check what they are studying. Offer to resume or help them pick a course. When the learner asks to start or resume, follow the study tools.',
 ].join(' ');
 

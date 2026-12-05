@@ -150,3 +150,102 @@ button:disabled {
   opacity: 0.65;
   cursor: wait;
 }
+
+.art > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.art .door-panel {
+  transition: transform 300ms ease-in-out;
+}
+
+.art .door-light {
+  transition: opacity 300ms ease-in-out;
+}
+
+.art[data-door="closed"] .door-panel,
+.art[data-door="entered"] .door-panel {
+  transform: matrix(1, 0, 0, 1, 0, 0);
+}
+
+.art[data-door="closed"] .door-light,
+.art[data-door="entered"] .door-light {
+  opacity: 0;
+}
+
+.art[data-door="entered"] .door-panel,
+.art[data-door="entered"] .door-light {
+  transition: none;
+}
+
+.art[data-door="entered"] .door-panel {
+  animation: close-after-entry 950ms ease-in-out both;
+}
+
+.art[data-door="entered"] .door-light {
+  animation: fade-door-light 950ms ease-in-out both;
+}
+
+@keyframes close-after-entry {
+  0%,
+  65% {
+    transform: matrix(0.36, -0.2, 0, 1, 0, 0);
+  }
+  100% {
+    transform: matrix(1, 0, 0, 1, 0, 0);
+  }
+}
+
+@keyframes fade-door-light {
+  0%,
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.art[data-door="entered"] .door-turtle {
+  transform-origin: 226px 466px;
+  animation: walk-through-door 660ms ease-in forwards;
+}
+
+@keyframes walk-through-door {
+  20% {
+    transform: translate(20px, -4px) scale(0.96);
+  }
+  40% {
+    transform: translate(54px, -8px) scale(0.88);
+  }
+  60% {
+    transform: translate(93px, -24px) scale(0.79);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(135px, -38px) scale(0.67);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(154px, -51px) scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art .door-panel,
+  .art .door-light {
+    transition: none;
+  }
+
+  .art[data-door="entered"] .door-panel,
+  .art[data-door="entered"] .door-light,
+  .art[data-door="entered"] .door-turtle {
+    animation: none;
+  }
+
+  .art[data-door="entered"] .door-turtle {
+    opacity: 0;
+  }
+}
