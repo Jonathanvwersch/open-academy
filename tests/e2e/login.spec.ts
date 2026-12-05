@@ -242,7 +242,7 @@ test.describe('saving a guest lesson', () => {
     accounts,
     googleSubject,
   }) => {
-    await page.goto('/');
+    await page.goto('/demo');
     const save = page.getByRole('link', { name: 'Save my progress' });
     await expect(page.getByRole('heading', { name: 'Learn', level: 1 })).toBeVisible();
     await expect(save).toHaveCount(0);
@@ -335,7 +335,7 @@ test.describe('saving a guest lesson', () => {
     page,
     accounts,
   }) => {
-    await page.goto('/');
+    await page.goto('/demo');
     await expect(page.getByRole('heading', { name: 'Learn', level: 1 })).toBeVisible();
     const guest = (await page.context().cookies()).find((c) => c.name === 'academy_demo');
     if (!guest) throw Error('Missing guest profile');
@@ -362,7 +362,7 @@ test.describe('saving a guest lesson', () => {
       .insert(users)
       .values({ displayName: 'Returning learner', googleSubject })
       .returning({ id: users.id });
-    await page.goto('/');
+    await page.goto('/demo');
     await expect(page.getByRole('heading', { name: 'Learn', level: 1 })).toBeVisible();
     const guest = (await page.context().cookies()).find((cookie) => cookie.name === 'academy_demo');
     if (!existing || !guest) throw Error('Expected both learner profiles');

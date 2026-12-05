@@ -24,7 +24,7 @@ test('a shared course link enrolls a browser learner and opens the course outlin
         }),
     ),
   );
-  await page.request.get('/api/auth/me');
+  await page.request.post('/api/auth/demo');
   const browserCookies = await page.context().cookies();
   const owner = browserCookies.find((cookie) => cookie.name === 'academy_demo')?.value;
   if (!owner) throw new Error('Expected the guest learner to have a browser session');
@@ -37,6 +37,7 @@ test('a shared course link enrolls a browser learner and opens the course outlin
       document: {},
     })
     .returning({ id: courseDrafts.id });
+  await page.context().clearCookies();
   try {
     await accounts.db.insert(courseReleases).values({
       draftId: draft.id,
@@ -50,6 +51,9 @@ test('a shared course link enrolls a browser learner and opens the course outlin
     await expect(page).toHaveURL(new RegExp(`/courses/published-${draft.id}-1--[a-z0-9-]+$`));
     await expect(page.getByText('0 of', { exact: false })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Remove', exact: true })).toBeVisible();
+    expect(
+      (await page.context().cookies()).find((c) => c.name === 'academy_demo')?.value,
+    ).toBeTruthy();
   } finally {
     await accounts.db.delete(courseDrafts).where(eq(courseDrafts.id, draft.id));
   }

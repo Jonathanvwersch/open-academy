@@ -1,6 +1,7 @@
 type HostRole = 'site' | 'app' | 'combined';
 
 const openAcademyOrigin = 'https://openacademy.dev';
+const openAcademyAppOrigin = 'https://app.openacademy.dev';
 const openAcademyDemoOrigin = 'https://open-academy-demo.vercel.app';
 
 function asOrigin(value: string | undefined) {
@@ -24,7 +25,7 @@ export function createSiteOrigins(
   const splitActive =
     siteOrigin !== undefined && appOrigin !== undefined && siteOrigin !== appOrigin;
   const guestHost = (origin: string) =>
-    demoOrigin ?? (origin === openAcademyOrigin ? openAcademyDemoOrigin : undefined);
+    demoOrigin ?? (origin === openAcademyOrigin ? openAcademyAppOrigin : undefined);
 
   return {
     splitActive,
@@ -48,7 +49,11 @@ export function createSiteOrigins(
       return splitActive && appOrigin ? new URL(pathAndSearch, appOrigin).href : pathAndSearch;
     },
     homeUrl(origin = typeof window === 'undefined' ? '' : window.location.origin) {
-      const home = siteOrigin ?? (origin === openAcademyDemoOrigin ? openAcademyOrigin : undefined);
+      const home =
+        siteOrigin ??
+        (origin === openAcademyDemoOrigin || origin === openAcademyAppOrigin
+          ? openAcademyOrigin
+          : undefined);
       return home && home !== origin ? new URL('/', home).href : '/';
     },
     siteUrl(path: string) {
@@ -56,7 +61,7 @@ export function createSiteOrigins(
     },
     demoUrl(origin = typeof window === 'undefined' ? '' : window.location.origin) {
       const destination = guestHost(origin);
-      return destination && destination !== origin ? new URL('/', destination).href : undefined;
+      return destination && destination !== origin ? new URL('/demo', destination).href : undefined;
     },
   };
 }

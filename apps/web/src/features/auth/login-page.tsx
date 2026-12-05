@@ -289,6 +289,11 @@ export function LoginPage() {
                 </button>
               ) : null}
             </div>
+            {auth?.demo && !save ? (
+              <a href="/demo" className="w-fit text-sm font-medium underline underline-offset-4">
+                Try the demo as a guest
+              </a>
+            ) : null}
             {requestedSignIn && auth && !auth.googleSignIn && !isError ? (
               <p role="status" className="text-muted-foreground">
                 Google sign-in isn’t connected yet.

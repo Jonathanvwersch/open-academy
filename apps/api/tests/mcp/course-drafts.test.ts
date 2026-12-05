@@ -127,7 +127,7 @@ test('a signed-in author can build via MCP and publish from the browser preview'
   try {
     const guide = await client.readResource({ uri: 'academy://guides/build-a-course' });
     expect(guide.contents[0]).toMatchObject({
-      text: expect.stringContaining('what they can already do'),
+      text: expect.stringContaining('what they already know'),
     });
     const connections = await app.request('/api/mcp/connections', { headers: { cookie } });
     const [connection] = await connections.json();
@@ -311,8 +311,15 @@ test('a signed-in author can build via MCP and publish from the browser preview'
       const duplicate = await app.request(action, { method: 'POST', headers: browser });
       expect(duplicate.status).toBe(303);
       expect(duplicate.headers.get('location')).toBe(enrolled.path);
-      expect((await app.request('/api' + enrolled.path, { headers: browser })).status).toBe(200);
-      expect((await app.request('/api' + enrolled.path)).status).toBe(404);
+      const enrolledApiPath = `/api${enrolled.path}`;
+      expect((await app.request(enrolledApiPath, { headers: browser })).status).toBe(200);
+      expect((await app.request(enrolledApiPath)).status).toBe(401);
+      const newGuest = await app.request('/api/auth/demo', { method: 'POST' });
+      const otherGuest = newGuest.headers.getSetCookie()[0]?.split(';')[0];
+      if (!otherGuest) throw new Error('Missing second guest session');
+      expect((await app.request(enrolledApiPath, { headers: { cookie: otherGuest } })).status).toBe(
+        404,
+      );
       const started = await data(studyClient, 'study_topic', { topicId });
       expect(started).toMatchObject({ conceptId: topicId, stage: 'lesson_question' });
       const originalAnswer = (id: string) => answerFor(content, id.split('--').at(-1) ?? id);

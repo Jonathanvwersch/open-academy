@@ -47,7 +47,7 @@ export function LearningEntryLink({ tone }: { tone: 'light' | 'dark' }) {
   return (
     <Button asChild className={`h-12 rounded-full px-6 text-base font-semibold ${toneClasses}`}>
       {hasDemo ? (
-        <a href={PUBLIC_PATHS.aiDemo}>Start the first lesson</a>
+        <a href={PUBLIC_PATHS.demo}>Start the first lesson</a>
       ) : canStudyHere ? (
         <Link to="/">Start learning</Link>
       ) : role === 'site' ? (

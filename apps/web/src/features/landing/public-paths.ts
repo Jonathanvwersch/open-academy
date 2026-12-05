@@ -10,6 +10,7 @@ export const PUBLIC_PATHS = {
   ai: '/ai',
   aiCourses: '/ai/courses',
   aiDemo: '/ai/demo',
+  demo: '/demo',
   catalog: '/catalog',
   courses: '/courses',
   howItWorks: '/how-it-works',

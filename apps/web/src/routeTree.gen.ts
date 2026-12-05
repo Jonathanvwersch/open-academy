@@ -16,6 +16,7 @@ import { Route as BuildRouteImport } from './routes/build'
 import { Route as CatalogRouteImport } from './routes/catalog'
 import { Route as CourseRouteImport } from './routes/course'
 import { Route as CoursesRouteImport } from './routes/courses'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as LoginRouteImport } from './routes/login'
@@ -75,6 +76,11 @@ const CourseRoute = CourseRouteImport.update({
 const CoursesRoute = CoursesRouteImport.update({
   id: '/courses',
   path: '/courses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
@@ -211,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/catalog': typeof CatalogRoute
   '/course': typeof CourseRoute
   '/courses': typeof CoursesRouteWithChildren
+  '/demo': typeof DemoRoute
   '/how-it-works': typeof HowItWorksRoute
   '/lab': typeof LabRoute
   '/login': typeof LoginRoute
@@ -243,6 +250,7 @@ export interface FileRoutesByTo {
   '/build': typeof BuildRoute
   '/catalog': typeof CatalogRoute
   '/course': typeof CourseRoute
+  '/demo': typeof DemoRoute
   '/how-it-works': typeof HowItWorksRoute
   '/lab': typeof LabRoute
   '/login': typeof LoginRoute
@@ -277,6 +285,7 @@ export interface FileRoutesById {
   '/catalog': typeof CatalogRoute
   '/course': typeof CourseRoute
   '/courses': typeof CoursesRouteWithChildren
+  '/demo': typeof DemoRoute
   '/how-it-works': typeof HowItWorksRoute
   '/lab': typeof LabRoute
   '/login': typeof LoginRoute
@@ -313,6 +322,7 @@ export interface FileRouteTypes {
     | '/catalog'
     | '/course'
     | '/courses'
+    | '/demo'
     | '/how-it-works'
     | '/lab'
     | '/login'
@@ -345,6 +355,7 @@ export interface FileRouteTypes {
     | '/build'
     | '/catalog'
     | '/course'
+    | '/demo'
     | '/how-it-works'
     | '/lab'
     | '/login'
@@ -378,6 +389,7 @@ export interface FileRouteTypes {
     | '/catalog'
     | '/course'
     | '/courses'
+    | '/demo'
     | '/how-it-works'
     | '/lab'
     | '/login'
@@ -413,6 +425,7 @@ export interface RootRouteChildren {
   CatalogRoute: typeof CatalogRoute
   CourseRoute: typeof CourseRoute
   CoursesRoute: typeof CoursesRouteWithChildren
+  DemoRoute: typeof DemoRoute
   HowItWorksRoute: typeof HowItWorksRoute
   LabRoute: typeof LabRoute
   LoginRoute: typeof LoginRoute
@@ -482,6 +495,13 @@ declare module '@tanstack/react-router' {
       path: '/courses'
       fullPath: '/courses'
       preLoaderRoute: typeof CoursesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-it-works': {
@@ -711,6 +731,7 @@ const rootRouteChildren: RootRouteChildren = {
   CatalogRoute: CatalogRoute,
   CourseRoute: CourseRoute,
   CoursesRoute: CoursesRouteWithChildren,
+  DemoRoute: DemoRoute,
   HowItWorksRoute: HowItWorksRoute,
   LabRoute: LabRoute,
   LoginRoute: LoginRoute,

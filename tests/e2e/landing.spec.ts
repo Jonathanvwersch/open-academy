@@ -218,10 +218,12 @@ test.describe('guest demo', () => {
       route.fulfill({ json: [{ id: 'test-connection', name: 'Grok Bot', authorEnabled: false }] }),
     );
     await page.addInitScript(() => localStorage.setItem('academy.tutor.open', 'true'));
-    await page.goto('/');
+    await page.goto('/demo');
     await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Use your own AI' })).toHaveCount(0);
     await expect(page.getByRole('complementary', { name: 'Tutor' })).toHaveCount(0);
+    const navigationToggle = page.getByRole('button', { name: 'Open navigation' });
+    if (await navigationToggle.isVisible()) await navigationToggle.click();
     await page.getByRole('link', { name: 'Settings' }).click();
     await expect(page.getByRole('heading', { name: 'Use your own AI' })).toBeVisible();
     const connection = page.getByRole('listitem').filter({ hasText: 'Grok Bot' });
@@ -278,7 +280,7 @@ test.describe('guest demo', () => {
       }),
     );
 
-    await page.goto('/');
+    await page.goto('/demo');
     await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Saved work' })).toHaveCount(0);
     const navigationToggle = page.getByRole('button', { name: 'Open navigation' });
@@ -299,12 +301,14 @@ test.describe('guest demo', () => {
     await page.goto('/ai');
     const hero = page.getByRole('region', { name: aiHeading });
     const start = hero.getByRole('link', { name: 'Start the first lesson' });
-    await expect(start).toHaveAttribute('href', '/ai/demo');
+    await expect(start).toHaveAttribute('href', '/demo');
     await expect(hero.getByText('No account needed.')).toHaveCount(0);
     await expect(hero.getByRole('link', { name: 'Sign in' })).toHaveCount(0);
     await start.click();
-    await expect(page).toHaveURL('/');
+    await expect(page).toHaveURL('/demo');
     await expect(page.getByRole('heading', { name: 'Learn', level: 1 })).toBeVisible();
+    const navigationToggle = page.getByRole('button', { name: 'Open navigation' });
+    if (await navigationToggle.isVisible()) await navigationToggle.click();
     const sidebar = page.getByRole('navigation', { name: 'Main navigation' });
     await expect(sidebar.getByRole('link', { name: 'Learn', exact: true })).toBeVisible();
     await expect(sidebar.getByText('My courses', { exact: true })).toHaveCount(0);

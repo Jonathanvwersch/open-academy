@@ -2,7 +2,7 @@
 
 Open Academy is a free, open-source engine for building interactive courses on any subject using AI. Take a course in your browser or study with your own AI agent.
 
-- **Try AI Academy.** Start Machine Learning Foundations as a guest, then work through short lessons, practice questions and scheduled reviews. [Open the browser demo](https://app.openacademy.dev/)
+- **Try AI Academy.** Start Machine Learning Foundations as a guest, then work through short lessons, practice questions and scheduled reviews. [Open the browser demo](https://app.openacademy.dev/demo)
 - **Study with your AI agent.** Open **Study in AI Chat**, choose your AI app, and approve its connection. Then ask your agent to start a lesson or pick up where you left off.
 - **Build your own course.** Choose **Build your own course** from the homepage. Once connected, tell your AI what you want to learn and what you already know. Sign in and allow course editing to save a draft. Ask your agent for a publishing preview, then select **Publish this version** in your browser to create a link others can use to enroll. For local files, see the [course pack guide](docs/first-course.md).
 

@@ -74,7 +74,7 @@ async function login(
   return submit(a, c, await token(c.nonce, subject), guestCookie, intent, lessonId);
 }
 async function guestWithLesson(a: App) {
-  const cookie = cookies(await a.request('/api/auth/me'));
+  const cookie = cookies(await a.request('/api/auth/demo', { method: 'POST' }));
   const userId = cookie.slice('academy_demo='.length);
   const [lesson] = await db
     .insert(lessonRuns)
@@ -148,9 +148,9 @@ test('identity is verified for Google, this application, this browser, and one u
 
 test('saving after the first lesson keeps the same guest, its enrollment, settings and history past guest expiry', async () => {
   const a = app(true);
-  const visit = await a.request('/api/auth/me');
+  const visit = await a.request('/api/auth/demo', { method: 'POST' });
   const guestCookie = cookies(visit);
-  expect((await visit.json()).firstCompletedLessonId).toBeUndefined();
+  expect((await me(a, guestCookie)).firstCompletedLessonId).toBeUndefined();
   const [guest] = await db.select().from(users);
   if (!guest) throw Error('Missing guest');
   await a.request('/api/learn', { headers: { cookie: guestCookie } });

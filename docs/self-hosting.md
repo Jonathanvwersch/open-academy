@@ -26,7 +26,7 @@ Migrations run automatically, so there's no separate database step.
 
 For a split-domain build, set `VITE_SITE_ORIGIN=https://openacademy.dev` and `VITE_APP_ORIGIN=https://app.openacademy.dev`.
 
-Set `VITE_DEMO_ORIGIN` on the public site's build to point `/ai/demo` at a separate guest deployment. Guests open Learn with the course pack’s default course ready. Selecting Start learning begins a study session.
+Set `VITE_DEMO_ORIGIN` on the public site's build to point `/demo` at a separate guest deployment. By default, the Open Academy site links to `https://app.openacademy.dev/demo`. Opening `/demo` starts or resumes a guest account and opens Learn. Selecting Start learning begins a study session.
 
 To use your own course pack, commit the pack folder to your copy of the repository and set `CONTENT_DIR` to its path, for example `packs/organic-chemistry`. The pack is bundled at build time, so push to redeploy after editing it.
 
