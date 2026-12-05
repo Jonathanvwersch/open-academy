@@ -78,8 +78,11 @@ export function TutorContextProvider({
   const [open, setOpen] = useState(() => readBrowserStorage('localStorage', OPEN_KEY) === 'true');
   const tutorFlag = useQuery(tutorStatusQueryOptions());
   const enabled = context.enabled || tutorFlag.data?.tutorEnabled === true;
-  const available = enabled && routeAllowed && context.allowed;
+  const allowed = routeAllowed && context.allowed;
+  const available = enabled && allowed;
   const visibleOpen = open && available;
+  // Keep the restored desktop layout steady while the tutor status loads.
+  const reserveSidebar = open && allowed && !enabled && tutorFlag.isPending && !isMobile;
 
   useEffect(() => {
     writeBrowserStorage('localStorage', OPEN_KEY, String(open));
@@ -150,6 +153,9 @@ export function TutorContextProvider({
         <SidebarInset as="div" className="min-h-0 min-w-0">
           {children}
         </SidebarInset>
+        {reserveSidebar ? (
+          <div aria-hidden="true" className="hidden w-(--sidebar-width) shrink-0 md:block" />
+        ) : null}
         {available && (!shouldPushSidebar || visibleOpen) ? (
           <Sidebar
             side="right"
