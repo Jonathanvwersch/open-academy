@@ -15,6 +15,7 @@ function renderCourse(
   files: Record<string, string>,
   published: boolean,
   releaseId?: string,
+  publishAction?: string,
 ) {
   const pack = parseCourses(files);
   return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -22,6 +23,14 @@ function renderCourse(
    <style>body{background:#f6f4ef;color:#263629;margin:0;font:1.05rem/1.6 system-ui}main{max-width:45rem;margin:3rem auto;padding:1rem}h1,h2{font-family:Georgia,serif}summary{cursor:pointer;padding:.5rem 0}article p{white-space:pre-line}a{color:inherit}</style></head>
    <body><main><h1>${title}</h1><p>${published ? 'Published version' : 'Private preview'} ${revision}
    ${published ? html` · <a href="?format=files">Download course files</a>` : ''}</p>
+   ${
+     publishAction
+       ? html`<form method="post" action="${publishAction}">
+     <p>Publishing makes this version and its downloadable course files public.</p>
+     <button type="submit">Publish this version</button>
+   </form>`
+       : ''
+   }
    ${pack.courses.map(
      (course) => html`<section><h2>${course.title}</h2><p>${course.description}</p>
      ${course.entrySkills?.length ? html`<p>Before you start, you should be able to:</p><ul>${course.entrySkills.map((skill) => html`<li>${skill.skill}</li>`)}</ul>` : ''}
@@ -111,7 +120,27 @@ export function registerDraftRoutes(api: Hono<ApiEnv>, services: ApiServices) {
     if (!revision.success) return c.notFound();
     const pack = await library(c).checked(c.req.param('id'), revision.data);
     c.header('Cache-Control', 'private, no-store');
-    return c.html(renderCourse(pack.title, revision.data, pack.files, false));
+    return c.html(
+      renderCourse(
+        pack.title,
+        revision.data,
+        pack.files,
+        false,
+        undefined,
+        `/api/drafts/${c.req.param('id')}/preview/${revision.data}/publish`,
+      ),
+    );
+  });
+  routes.post('/:id/preview/:revision/publish', async (c) => {
+    if (!c.get('signedIn') || c.req.header('Sec-Fetch-Site') !== 'same-origin')
+      return c.json({ error: 'Publish from your signed-in browser preview.' }, 403);
+    const revision = z
+      .int()
+      .positive()
+      .safeParse(Number(c.req.param('revision')));
+    if (!revision.success) return c.notFound();
+    const release = await library(c).publish(c.req.param('id'), revision.data);
+    return c.redirect(release.path, 303);
   });
   routes.get('/:id', async (c) => c.json(await library(c).preview(c.req.param('id'))));
   routes.post('/:id/answers', async (c) => {

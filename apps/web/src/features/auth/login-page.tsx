@@ -12,12 +12,12 @@ import { SignInIllustration } from './sign-in-illustration.js';
 
 const Route = getRouteApi('/login');
 const googleButtonWidth = 216;
-function safeRedirectPath(path: string | undefined): string {
+function safeRedirectDestination(path: string | undefined): string {
   if (!path?.startsWith('/') || path.startsWith('//')) return '/';
   try {
     const url = new URL(path, window.location.origin);
     return url.origin === window.location.origin && url.pathname.replace(/\/$/, '') !== '/login'
-      ? url.pathname + url.search + url.hash
+      ? url.href
       : '/';
   } catch {
     return '/';
@@ -37,7 +37,7 @@ export function LoginPage() {
   const [requestedSignIn, setRequestedSignIn] = useState(false);
   const [overGoogle, setOverGoogle] = useState(false);
   const [googleFrameFocused, setGoogleFrameFocused] = useState(false);
-  const destination = lessonExpired ? '/' : safeRedirectPath(redirect);
+  const destination = lessonExpired ? '/' : safeRedirectDestination(redirect);
   const save = intent === 'save' && !lessonExpired;
   const button = useRef<HTMLDivElement>(null);
   const openExisting = useRef<() => void>(undefined);

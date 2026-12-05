@@ -45,7 +45,7 @@ Previous single-password installs keep their learner data in the database. Old p
 
 Set `ACADEMY_DEMO=1` for guest access. Each browser gets its own learner through an HTTP-only cookie. Guests can study without signing in. With `GOOGLE_CLIENT_ID` configured, guests see **Save my progress** after completing their first lesson. The default guest lifetime is 24 hours. The API removes expired guest records when new learners arrive. Saved accounts keep their progress across devices.
 
-The tutor is disabled in demo mode. Set rate limits at the hosting proxy for public deployments and configure it to replace untrusted forwarded IP headers.
+The tutor is disabled in demo mode. Guest creation, sign-in challenges, and MCP registration have shared database quotas. Keep ingress rate limits for public deployments.
 
 ### Connect your own AI
 
@@ -60,9 +60,9 @@ On the public site, open **Study in AI Chat** and choose your app for the study 
 
 For study, ask “Start my next Open Academy activity. Show one question at a time and wait for my answer.” Academy saves work to the same profile as the browser. After an exercise, the AI can show feedback and fetch the next activity. Quizzes with a clock start on the learner’s confirmation. Each answer is timed when Academy receives it. Reconnecting or changing a time allowance preserves a running quiz’s deadline. Local project verifiers run on the learner’s computer.
 
-Tokens stay in the MCP client. A connected guest can return for reviews while its grant remains valid. Disconnect a client in **Settings → Use your own AI**. A desktop client can reach localhost. Cloud-hosted clients need a publicly reachable HTTPS endpoint. Academy makes no paid model calls on these paths.
+Tokens stay in the MCP client. A connected guest can return for reviews while its grant remains valid. After saving a guest learner to a Google account, reconnect from the signed-in browser to approve study access to the saved profile. Disconnect a client in **Settings → Use your own AI**. A desktop client can reach localhost. Cloud-hosted clients need a publicly reachable HTTPS endpoint. Academy makes no paid model calls on these paths.
 
-The public endpoint and each authorized study connection allow 180 requests per minute per running instance. Client registration allows 30 requests per IP per hour. Configure shared edge quotas for a replicated deployment and have the proxy replace untrusted forwarded IP headers.
+The public endpoint and each authorized study connection allow 180 requests per minute per running instance. Client registration allows 30 requests per IP per hour. Configure edge quotas for read and study traffic across replicas. Vercel supplies the client IP. A self-hosted server uses the socket peer unless `ACADEMY_TRUSTED_PROXY` matches it. If configured, the proxy must replace `X-Forwarded-For` with exactly one client IP.
 
 The [reviewer guide](mcp-review.md) describes the wire contract and submission checks. [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)
 
@@ -91,7 +91,7 @@ To use your own course pack, uncomment the `volumes` and `CONTENT_DIR` lines in 
 
 The pack is read when the server starts, so restart the app after editing it: `docker compose -f deploy/docker-compose.yml restart app`.
 
-Put the app behind a reverse proxy with HTTPS (Caddy, nginx, or a Cloudflare tunnel) before you expose it to the internet. Without HTTPS, your sign-in requests and session cookie travel unencrypted.
+Compose binds the host port to loopback by default. If your reverse proxy needs a different bind address, set `ACADEMY_BIND_ADDRESS` to that address and restrict access to the proxy. Put the app behind a reverse proxy with HTTPS (Caddy, nginx, or a Cloudflare tunnel) before you expose it to the internet. Without HTTPS, your sign-in requests and session cookie travel unencrypted.
 
 ## Switching packs
 

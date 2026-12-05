@@ -163,15 +163,14 @@ export function registerDraftTools(server: McpServer, access: DraftAccess, origi
   );
   tool(
     'publish_course',
-    'Publish a course version',
-    'Create an immutable, publicly readable copy of this exact revision with downloadable files. Ask the author before publishing.',
+    'Open publishing approval',
+    'Give the author the approval link. Only the signed-in author can publish the previewed revision from their browser.',
     z.strictObject(version),
-    false,
-    async ({ id, revision }) => {
-      const release = await library.publish(id, revision);
-      return { ...release, url: new URL(release.path, origin).href };
-    },
     true,
+    async ({ id, revision }) => {
+      await library.checked(id, revision);
+      return { approvalUrl: new URL(`/api/drafts/${id}/preview/${revision}`, origin).href };
+    },
   );
   tool(
     'submit_course_to_catalog',

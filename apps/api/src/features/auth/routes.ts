@@ -1,8 +1,11 @@
+import { isIP } from 'node:net';
 import { eq } from 'drizzle-orm';
 import { type Context, Hono, type MiddlewareHandler } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
+import { env } from '../../config.js';
 import type { Database } from '../../db/client.js';
+import { requestBudget } from '../../db/request-budget.js';
 import { authSessions } from '../../db/schema.js';
 import type { ApiEnv } from '../../http/context.js';
 import { isValidTimeZone } from '../../http/request-context.js';
@@ -32,11 +35,15 @@ export function isSecureRequest(context: Context): boolean {
 }
 
 export function requestIp(context: Context): string {
-  return (
-    context.req.header('x-forwarded-for')?.split(',')[0]?.trim() ||
-    context.env?.incoming?.socket?.remoteAddress ||
-    'unknown'
-  );
+  const peer = context.env?.incoming?.socket?.remoteAddress?.replace(/^::ffff:/i, '');
+  const header =
+    process.env.VERCEL === '1'
+      ? 'x-vercel-forwarded-for'
+      : peer && peer === env.ACADEMY_TRUSTED_PROXY
+        ? 'x-forwarded-for'
+        : undefined;
+  const forwarded = header && context.req.header(header)?.trim();
+  return forwarded && isIP(forwarded) ? forwarded : peer || 'unknown';
 }
 
 function cookieOptions(context: Context) {
@@ -105,6 +112,10 @@ export function createAuth({
       return context.json({ error: 'Too many sign-in attempts. Please try again later.' }, 429);
     attempts.count++;
     challengesByIp.set(ip, attempts);
+    if (!(await requestBudget(db, 'google-challenge', 1000, 60_000)))
+      return context.json({ error: 'Sign-in is busy. Please try again shortly.' }, 429, {
+        'Retry-After': '60',
+      });
     const { browserSecret, nonce } = await issueChallenge(db, time);
     setCookie(context, challengeCookie(nonce), browserSecret, {
       ...cookieOptions(context),

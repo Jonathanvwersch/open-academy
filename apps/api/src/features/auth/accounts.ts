@@ -9,6 +9,8 @@ import {
   authSessions,
   googleLoginChallenges,
   lessonRuns,
+  mcpCodes,
+  mcpGrants,
   sessionActivities,
   studySessions,
   users,
@@ -130,6 +132,8 @@ export async function signInAccount(
     }
     let account = existing;
     if (!account && guest) {
+      await tx.delete(mcpGrants).where(eq(mcpGrants.userId, guest.id));
+      await tx.delete(mcpCodes).where(eq(mcpCodes.userId, guest.id));
       [account] = await tx
         .update(users)
         .set({

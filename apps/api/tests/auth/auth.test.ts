@@ -8,11 +8,14 @@ import {
   courseEnrollments,
   googleLoginChallenges,
   lessonRuns,
+  mcpCodes,
+  mcpGrants,
   reviewCards,
   users,
   xpEvents,
 } from '../../src/db/schema.js';
 import { digest } from '../../src/features/auth/accounts.js';
+import { connect, endpoint, removeTestConnections } from '../mcp/study-client.js';
 import { createTestGoogle } from './google-fixture.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -89,6 +92,7 @@ beforeEach(async () => {
   await db.delete(users);
 });
 afterAll(async () => {
+  await removeTestConnections(db);
   await db.$client.end();
 });
 
@@ -275,4 +279,29 @@ test('logout and expiry revoke only the affected session', async () => {
   now = new Date(+now + 366 * 86_400_000);
   expect((await me(a, signedCookie(two))).authenticated).toBe(false);
   expect(await db.select().from(users).where(eq(users.googleSubject, 'same'))).toHaveLength(1);
+});
+
+test('signing in keeps the guest learner and requires new study consent', async () => {
+  const a = app(true);
+  const guest = await connect(a);
+  const response = await login(a, 'guest-grant-promotion', guest.browser);
+  expect(response.status).toBe(200);
+  expect(await db.select().from(mcpGrants).where(eq(mcpGrants.userId, guest.userId))).toEqual([]);
+  expect(await db.select().from(mcpCodes).where(eq(mcpCodes.userId, guest.userId))).toEqual([]);
+  const [learner] = await db.select().from(users).where(eq(users.id, guest.userId));
+  expect(learner.googleSubject).toBe('guest-grant-promotion');
+  const tokens = await guest.provider.tokens();
+  const privateTools = await a.request(endpoint, {
+    headers: { Authorization: `Bearer ${tokens?.access_token}` },
+  });
+  expect(privateTools.status).toBe(401);
+  const account = await connect(a, 'allow', signedCookie(response));
+  const client = await account.open();
+  try {
+    const tools = await client.listTools();
+    expect(tools.tools.some(({ name }) => name === 'restart_topic')).toBe(false);
+    expect(tools.tools.some(({ name }) => name === 'study_progress')).toBe(true);
+  } finally {
+    await client.close();
+  }
 });

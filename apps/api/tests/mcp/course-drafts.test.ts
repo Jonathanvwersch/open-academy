@@ -19,7 +19,7 @@ afterAll(async () => {
   await removeTestConnections(db);
   await db.$client.end();
 });
-test('an author can revise, preview, export and release one version privately before requesting catalog review', async () => {
+test('an author can revise, preview and export private course drafts', async () => {
   const dir = repositoryPath('tests', 'fixtures', 'content');
   const app = createApp({
     db,
@@ -82,18 +82,11 @@ test('an author can revise, preview, export and release one version privately be
     expect(
       (await data(x, 'preview_course', { ...saved, topicId: 'vectors' })).questions.length,
     ).toBeGreaterThan(0);
-    const released = await data(x, 'publish_course', saved);
-    await data(x, 'save_course_draft', {
-      existing: saved,
-      title: 'Changed',
-      files: { 'curriculum.yaml': null },
-    });
-    const snapshot = await (await app.request(released.path + '?format=files')).json();
-    expect(snapshot.title).toBe('Fixture course');
-    expect(snapshot.files).toEqual(files);
-    expect(
-      await data(x, 'submit_course_to_catalog', { id: saved.id, version: saved.revision }),
-    ).toMatchObject({ requested: true });
+    const approval = await data(x, 'publish_course', saved);
+    expect(approval.approvalUrl).toContain(`/preview/${saved.revision}`);
+    expect((await app.request(`/api/course-releases/${saved.id}/${saved.revision}`)).status).toBe(
+      404,
+    );
     await db
       .update(mcpGrants)
       .set({ authorEnabled: false })
@@ -105,7 +98,7 @@ test('an author can revise, preview, export and release one version privately be
   }
 }, 60000);
 
-test('a signed-in author can build, correct, preview and publish a new course through MCP', async () => {
+test('a signed-in author can build via MCP and publish from the browser preview', async () => {
   const subject = randomUUID();
   const google = await createTestGoogle();
   const app = createApp({ db, auth: google.auth, demo: { ttlHours: 24 }, tutorProvider: null });
@@ -262,7 +255,29 @@ test('a signed-in author can build, correct, preview and publish a new course th
     expect(preview.questions.map((question: { prompt: string }) => question.prompt)).toContain(
       'How far does a 5 cm line represent?',
     );
-    const release = await data(client, 'publish_course', ready);
+    const publish = async (revision: { id: string; revision: number }) => {
+      const { approvalUrl } = await data(client, 'publish_course', revision);
+      const path = `/api/course-releases/${revision.id}/${revision.revision}`;
+      expect((await app.request(path)).status).toBe(404);
+      const previewPage = await app.request(approvalUrl, { headers: { cookie } });
+      expect(await previewPage.text()).toContain('Publish this version');
+      const withoutBrowserContext = await app.request(`${approvalUrl}/publish`, {
+        method: 'POST',
+        headers: { cookie },
+      });
+      expect(withoutBrowserContext.status).toBe(403);
+      const response = await app.request(`${approvalUrl}/publish`, {
+        method: 'POST',
+        headers: { cookie, 'Sec-Fetch-Site': 'same-origin' },
+      });
+      expect(response.status).toBe(303);
+      expect(response.headers.get('Location')).toBe(path);
+      return { id: revision.id, version: revision.revision, path };
+    };
+    const release = await publish(ready);
+    expect(
+      await data(client, 'submit_course_to_catalog', { id: ready.id, version: ready.revision }),
+    ).toMatchObject({ requested: true });
     const page = await app.request(release.path);
     expect(page.status).toBe(200);
     expect(await page.text()).toContain('A 3 cm line represents 300 cm, or 3 m.');
@@ -377,7 +392,7 @@ test('a signed-in author can build, correct, preview and publish a new course th
         existing: ready,
         files: {},
       });
-      const newer = await data(client, 'publish_course', update);
+      const newer = await publish(update);
       const newerEnrollment = await data(studyClient, 'enroll_published_course', {
         id: newer.id,
         version: newer.version,
