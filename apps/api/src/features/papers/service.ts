@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { EngineResult, IndexedPaper } from '@open-academy/engine';
 import { and, asc, between, eq, isNull } from 'drizzle-orm';
@@ -16,9 +17,16 @@ type PaperPdfDocument = {
 type PaperPdfLoader = (bytes: Uint8Array) => Promise<PaperPdfDocument>;
 
 async function loadPaperPdfDocument(bytes: Uint8Array): Promise<PaperPdfDocument> {
-  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const staged = new URL('./pdfjs/pdf.mjs', import.meta.url);
+  const bundled = existsSync(staged);
+  const pdfModuleUrl = bundled
+    ? staged
+    : new URL(import.meta.resolve('pdfjs-dist/legacy/build/pdf.mjs'));
+  const pdfjs = (await import(
+    pdfModuleUrl.href
+  )) as typeof import('pdfjs-dist/legacy/build/pdf.mjs');
   const standardFontDataUrl = fileURLToPath(
-    new URL('../../standard_fonts/', import.meta.resolve('pdfjs-dist/legacy/build/pdf.mjs')),
+    new URL(bundled ? './standard_fonts/' : '../../standard_fonts/', pdfModuleUrl),
   );
   return pdfjs.getDocument({ data: Uint8Array.from(bytes), standardFontDataUrl }).promise;
 }
