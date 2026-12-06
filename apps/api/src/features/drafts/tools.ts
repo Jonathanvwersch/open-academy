@@ -1,5 +1,12 @@
 import type { McpServer } from '@modelcontextprotocol/server';
+import type { ContentIndex } from '@open-academy/engine/node';
 import { z } from 'zod';
+import {
+  courseExtensionInput,
+  courseExtensionVersion,
+  extendCourse,
+  learnerCourseExtensions,
+} from './course-extensions.js';
 import { type DraftAccess, DraftError, draftLibrary } from './library.js';
 import {
   enrollPublishedCourse,
@@ -8,7 +15,12 @@ import {
 } from './release-content.js';
 import { fileChanges, privateLesson } from './schemas.js';
 
-export function registerDraftTools(server: McpServer, access: DraftAccess, origin: string) {
+export function registerDraftTools(
+  server: McpServer,
+  access: DraftAccess,
+  origin: string,
+  loadBase: () => Promise<ContentIndex>,
+) {
   const library = draftLibrary(access);
   const version = { id: z.uuid(), revision: z.int().positive() };
   const edit = { existing: z.strictObject(version).optional() };
@@ -136,6 +148,63 @@ export function registerDraftTools(server: McpServer, access: DraftAccess, origi
     z.strictObject(version),
     false,
     ({ id, revision }) => library.fromLesson(id, revision),
+  );
+  tool(
+    'course_extension_context',
+    'Inspect a course for extension',
+    'Read the course scope, numbered units, topic descriptions, domains and prerequisite edges to plan an extension. Use the course from the conversation or the current lesson. If the course is unclear, check course_progress and ask the learner only if the target is still unclear.',
+    z.strictObject({ courseId: courseExtensionInput.shape.courseId }),
+    true,
+    async ({ courseId }) => {
+      const index = await learnerCourseExtensions(access.db, access.userId, await loadBase());
+      const course = index.coursesById.get(courseId);
+      if (!course) throw new DraftError('Course unavailable.');
+      return {
+        courseId,
+        courseVersion: courseExtensionVersion(index, courseId),
+        title: course.title,
+        description: course.description,
+        units: course.units.map(({ title, intro, concepts }, indexInCourse) => ({
+          unitNumber: indexInCourse + 1,
+          title,
+          intro,
+          topics: concepts.map((id) => {
+            const topic = index.conceptsById.get(id);
+            return {
+              id,
+              title: topic?.title,
+              description: topic?.description,
+              domain: topic?.domain,
+              prerequisites: topic?.prereqs,
+            };
+          }),
+        })),
+        sourceIds: index.sourceIndex?.sources.map(({ id }) => id),
+        authoringGuide: 'academy://guides/build-a-course',
+      };
+    },
+  );
+  tool(
+    'extend_course',
+    'Extend a course with new lessons',
+    [
+      'Save an agreed extension to the learner’s course. Requires course editing permission.',
+      'First inspect course_extension_context and read the section on extending a course in academy://guides/build-a-course.',
+      'Compare the request with existing lesson topics and descriptions. If it is already taught, point to the lesson and offer a follow-up that adds something new. For a one-off explanation and quiz, teach in chat and leave the course alone. Saved additions use spaced review.',
+      'If the request seems unrelated to the course, explain the mismatch and ask whether to keep it here or study it separately. If a required prerequisite is missing or thinly covered, ask whether the learner already knows it or wants it included. Reuse any answers they already gave.',
+      'Show the proposed topics in order, where they fit, and which prerequisites are already covered, assumed known, or would be added. Let the learner remove or change topics and wait for their approval of the resulting plan before writing or saving.',
+      'If the learner drops a prerequisite they still need, offer a short refresher or narrow the new material to what they can study. If a new prerequisite or refresher belongs before a lesson they already completed, offer it as optional practice and preserve the existing lesson’s requirements.',
+      'Send the courseVersion returned by course_extension_context for the plan. If the course changed, read it again and show any material changes to the topics, prerequisites or placement for approval before retrying.',
+      'Write new concept, lesson and exercise YAML with reliable citations, practice and review questions, and a final assessment per topic. Register new sources in sources/index.yaml and cite them in lessons by link and page or section.',
+      'Place topic groups before or after an existing or earlier added topic, or at a numbered unit’s start or end. Place prerequisites first. The validated extension is saved atomically. Read course_extension_context again to show the updated map.',
+    ].join(' '),
+    courseExtensionInput,
+    false,
+    async ({ courseVersion, ...extension }) => {
+      if (!access.author)
+        throw new DraftError('Enable course editing for this app under Connected apps.');
+      return extendCourse(access.db, access.userId, await loadBase(), extension, courseVersion);
+    },
   );
   tool(
     'save_course_draft',

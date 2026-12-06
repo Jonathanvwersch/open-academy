@@ -10,6 +10,7 @@ import { publishedCourseIds } from '../db/published-enrollments.js';
 import { users, xpEvents } from '../db/schema.js';
 import { registerCourseRoutes } from '../features/course/overview-routes.js';
 import { registerLearnCourseRoutes } from '../features/course/routes.js';
+import { learnerCourseExtensions } from '../features/drafts/course-extensions.js';
 import { learnerReleaseContent } from '../features/drafts/release-content.js';
 import { registerDraftRoutes } from '../features/drafts/routes.js';
 import { registerExercisesRoutes } from '../features/exercises/routes.js';
@@ -51,7 +52,8 @@ export function createApiRoutes(deps: {
         .content()
         .then((base) =>
           learnerReleaseContent(deps.db, context.get('user').publishedCourseIds, base),
-        );
+        )
+        .then((base) => learnerCourseExtensions(deps.db, context.get('userId'), base));
       requests.set(context, current);
     }
     return current;

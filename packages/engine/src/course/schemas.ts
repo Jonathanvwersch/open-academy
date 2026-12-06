@@ -1,6 +1,10 @@
 import { z } from 'zod';
 
-export const IdSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+export const IdSchema = z
+  .string()
+  .regex(
+    /^(?:published-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}-[0-9]+--)?[a-z0-9]+(?:-[a-z0-9]+)*$/,
+  );
 const ProjectEvidenceIdSchema = z.string().regex(/^[a-z0-9]+(?:[_-][a-z0-9]+)*$/);
 
 export const DimensionSchema = z.enum(['conceptual', 'math', 'implementation', 'transfer']);

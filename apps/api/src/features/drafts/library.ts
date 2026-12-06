@@ -1,5 +1,5 @@
 import { ContentValidationError, parseCourses } from '@open-academy/engine/node';
-import { and, asc, eq } from 'drizzle-orm';
+import { and, asc, eq, inArray } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases } from '../../db/schema.js';
@@ -55,6 +55,7 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
         files: pack.parse(draft.document).files,
       };
     }
+    if (draft.kind !== 'lesson') throw new DraftError('Draft unavailable.');
     const lesson = privateLesson.parse(draft.document);
     const question = lesson.questions[draft.attempts % lesson.questions.length];
     return {
@@ -107,7 +108,7 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
         .where(
           and(
             eq(courseDrafts.userId, userId),
-            author ? undefined : eq(courseDrafts.kind, 'lesson'),
+            inArray(courseDrafts.kind, author ? ['lesson', 'course'] : ['lesson']),
           ),
         )
         .orderBy(asc(courseDrafts.title)),
