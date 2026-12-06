@@ -119,3 +119,33 @@ test('punctuation attachment preserves inline equation wrapping and display equa
     expect(pageWidth.actual).toBeLessThanOrEqual(pageWidth.available);
   }
 });
+
+test('selecting an equation omits duplicate hidden math and copying still uses its TeX', async ({
+  page,
+}) => {
+  await page.goto('/lessons/vectors');
+  const equation = page.locator('.katex-display .katex');
+  await expect(equation.locator('.katex-mathml math')).toBeAttached();
+  const selected = await equation.evaluate((element) => {
+    const selection = window.getSelection();
+    if (!selection) throw new Error('Could not select the equation');
+    const range = document.createRange();
+    range.selectNode(element);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    const text = selection.toString();
+    let copied = '';
+    document.addEventListener(
+      'copy',
+      (event) => {
+        copied = event.clipboardData?.getData('text/plain') ?? '';
+      },
+      { once: true },
+    );
+    document.execCommand('copy');
+    selection.removeAllRanges();
+    return { text, copied };
+  });
+  expect(selected.text.match(/=/g)).toHaveLength(1);
+  expect(selected.copied).toContain(`${longSum}=0`);
+});

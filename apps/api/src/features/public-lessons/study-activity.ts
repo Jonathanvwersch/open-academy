@@ -90,6 +90,12 @@ export async function nextActivity(
       return ok({
         ...ref,
         stage: 'lesson_question',
+        questionType: run.pendingPracticeProblem
+          ? 'extra_practice'
+          : run.pendingProblem?.applicationCheck
+            ? 'application_check'
+            : 'step_check',
+        stepProgress: run.points.find(({ id }) => id === question.knowledgePointId),
         tutoring: tutoring('lesson'),
         teaching: run.currentPoint,
         question: question.exercise,

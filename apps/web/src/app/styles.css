@@ -155,6 +155,11 @@ label[for],
   font-size: calc(1em / 1.21);
 }
 
+/* Keep accessible MathML while selecting only the visible equation. */
+.markdown .katex-mathml {
+  user-select: none;
+}
+
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
