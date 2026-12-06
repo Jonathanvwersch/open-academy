@@ -18,13 +18,9 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 import { users } from './account-schema.js';
-export const sessionKindEnum = pgEnum('session_kind', ['weekday', 'saturday', 'sunday', 'custom']);
-export const sessionStatusEnum = pgEnum('session_status', [
-  'planned',
-  'active',
-  'completed',
-  'abandoned',
-]);
+import { studySessions } from './study-session-schema.js';
+
+export { sessionKindEnum, sessionStatusEnum, studySessions } from './study-session-schema.js';
 export const activityKindEnum = pgEnum('activity_kind', [
   'review',
   'learn',
@@ -96,24 +92,6 @@ export const xpEventKindEnum = pgEnum('xp_event_kind', [
 export { authSessions, googleLoginChallenges, users } from './account-schema.js';
 export { courseDrafts, courseReleases } from './draft-schema.js';
 export { mcpClients, mcpCodes, mcpGrants } from './mcp-schema.js';
-export const studySessions = pgTable(
-  'study_sessions',
-  {
-    id: uuid('id').primaryKey().defaultRandom(),
-    userId: uuid('user_id')
-      .notNull()
-      .references(() => users.id, { onDelete: 'cascade' }),
-    kind: sessionKindEnum('kind').notNull().default('weekday'),
-    plannedMinutes: integer('planned_minutes').notNull(),
-    startedAt: timestamp('started_at', { withTimezone: true, mode: 'date' }),
-    endedAt: timestamp('ended_at', { withTimezone: true, mode: 'date' }),
-    status: sessionStatusEnum('status').notNull().default('planned'),
-    plan: jsonb('plan').notNull().default({}),
-    activeSeconds: integer('active_seconds').notNull().default(0),
-  },
-  (table) => [index('study_sessions_user_status_idx').on(table.userId, table.status)],
-);
-
 export const sessionActivities = pgTable(
   'session_activities',
   {
@@ -698,3 +676,8 @@ export const paperProgress = pgTable(
   },
   (table) => [primaryKey({ columns: [table.userId, table.paperId] })],
 );
+export {
+  studyMemories,
+  tutoringOverrides,
+  tutoringReviewPauses,
+} from './tutoring-memory-schema.js';

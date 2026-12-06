@@ -1,4 +1,5 @@
 import type { TutorContextInput, TutorPrompt } from '../api/tutor.js';
+import type { MemorySource, TutoringMemoryRequest } from '../api/tutoring-memory.js';
 import type { ContentIndex, IndexedPaper } from '../course/types.js';
 import type { gradeExercise } from '../lessons/grading/index.js';
 import type { GradeResult } from '../lessons/grading/types.js';
@@ -31,6 +32,8 @@ export type EngineOperation =
   | { kind: 'courseCatalog' }
   | { kind: 'settings' }
   | { kind: 'saveSettings'; body: unknown }
+  | { kind: 'tutoringMemory'; query: TutoringMemoryRequest }
+  | { kind: 'updateTutoringMemory'; body: unknown; source?: MemorySource }
   | { kind: 'course'; courseId?: string; course?: string }
   | { kind: 'setActiveCourse'; body: unknown }
   | { kind: 'setFocus'; body: unknown }

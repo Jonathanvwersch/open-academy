@@ -58,6 +58,7 @@ import {
   sessionById,
 } from './sessions.js';
 import { saveSettingsOperation, settingsOperation } from './settings.js';
+import { readTutoringMemory, updateTutoringMemory } from './tutoring-memory.js';
 import { type EngineOperation, type EngineRequest, type EngineResult, respond } from './types.js';
 
 export async function runEngineOperation(
@@ -149,6 +150,10 @@ export async function runEngineOperation(
       return respond(await getCourseCatalog(store, await courseInput(request)));
     case 'settings':
       return settingsOperation(request);
+    case 'tutoringMemory':
+      return readTutoringMemory(request, operation.query);
+    case 'updateTutoringMemory':
+      return updateTutoringMemory(request, operation.body, operation.source);
     case 'saveSettings':
       return saveSettingsOperation(request, operation.body);
     case 'course': {

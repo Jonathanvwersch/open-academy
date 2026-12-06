@@ -194,6 +194,22 @@ function nextMidnightTime(now: Date, timezone: string): number {
     candidate += adjustment;
     if (adjustment === 0) break;
   }
+  // Some timezones jump at midnight. Verify the calendar boundary when the first
+  // local hour is missing or occurs twice.
+  const sameDay = (at: number) => {
+    const date = fields(new Date(at));
+    return date.year === current.year && date.month === current.month && date.day === current.day;
+  };
+  if (sameDay(candidate) || !sameDay(candidate - 1)) {
+    let low = time;
+    let high = time + 2 * 86_400_000;
+    while (high - low > 1) {
+      const mid = Math.floor((low + high) / 2);
+      if (sameDay(mid)) low = mid;
+      else high = mid;
+    }
+    candidate = high;
+  }
   lastDayBoundary = { time, timezone, midnight: candidate };
   return candidate;
 }

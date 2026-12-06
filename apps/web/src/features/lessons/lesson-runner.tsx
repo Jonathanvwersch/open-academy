@@ -22,7 +22,7 @@ export { LessonSteps };
 export function LessonRunner({
   conceptId,
   activityId,
-  sessionId,
+  session,
   title,
   activityLabel,
   lessonLink,
@@ -34,7 +34,7 @@ export function LessonRunner({
 }: {
   conceptId: string;
   activityId: string;
-  sessionId: string;
+  session: { id: string; open: boolean };
   title: string;
   activityLabel: string;
   lessonLink?: LessonLink;
@@ -44,6 +44,7 @@ export function LessonRunner({
   onStepChange: (step?: string, replace?: boolean) => void;
   onContinue: () => Promise<void>;
 }) {
+  const sessionId = session.id;
   const queryOptions = lessonRunQueryOptions(conceptId, activityId);
   const query = useSuspenseQuery(queryOptions);
   const lesson = useSuspenseQuery(lessonQueryOptions(conceptId)).data;
@@ -323,6 +324,9 @@ export function LessonRunner({
         title={title}
         label={activityLabel}
         lessonLink={lessonLink}
+        handoff={
+          session.open ? { sessionId, courseId: query.data.course?.id, conceptId } : undefined
+        }
         subtitle={sessionSubtitle}
       />
       <LessonSteps

@@ -96,6 +96,10 @@ export function SessionActivityView({
   questionMinHeight,
   questionFeedback,
 }: SessionActivityViewProps) {
+  const handoff =
+    sessionQuery.data.status === 'planned' || sessionQuery.data.status === 'active'
+      ? { sessionId: id, conceptId: activity.conceptId ?? undefined }
+      : undefined;
   const { submitError, hints, tutorUnavailable } = questionFeedback;
   const { questionFrame, questionContent } = questionRefs;
   const { isMixedReview, reviewTopicTitles, headerTopics, multistepContext } = review;
@@ -199,6 +203,7 @@ export function SessionActivityView({
         <SessionActivityHeader
           title={activityTitle}
           label={activityLabel}
+          handoff={handoff}
           lessonLink={lessonLink}
         />
         <div className="space-y-5">
@@ -257,6 +262,7 @@ export function SessionActivityView({
       <SessionActivityHeader
         title={activityTitle}
         label={activityLabel}
+        handoff={handoff}
         lessonLink={
           isMixedReview || (isExplainQuestion && canSubmitAnswer) ? undefined : lessonLink
         }

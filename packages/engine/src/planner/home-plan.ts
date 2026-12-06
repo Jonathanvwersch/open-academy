@@ -11,6 +11,7 @@ import { localDateKey, sessionKindForDate } from '../progress/xp.js';
 import { quizOffer } from '../quizzes/quiz-offer.js';
 import type { FlowStore } from '../store/flow-store.js';
 import type { Activity, Session } from '../store/session-store.js';
+import { deferredSessionReviews, isScheduledReview } from '../tutor/review-preferences.js';
 import { currentLearnerUnit } from './course-context.js';
 import { reviewTopicsForActivity } from './review-topics.js';
 import { planSession } from './scheduler.js';
@@ -86,7 +87,7 @@ export async function loadHomePlan(
         sessionActivityIsInContent(index, activity),
     );
   const activeSessionId = hasCurrentActivity ? (active?.id ?? null) : null;
-  const activeActivities =
+  const pendingActivities =
     activeSessionId && activeSession
       ? activeSession.activities.filter(
           (activity) =>
@@ -94,12 +95,19 @@ export async function loadHomePlan(
             sessionActivityIsInContent(index, activity),
         )
       : [];
-  const inProgressReviewActivityIds = activeActivities
-    .filter((activity) => activity.kind === 'review' && activity.status === 'in_progress')
+  const inProgressReviewActivityIds = pendingActivities
+    .filter((activity) => isScheduledReview(activity) && activity.status === 'in_progress')
     .map((activity) => activity.id);
   const attemptedByActivity = await repo.attemptedExerciseIdsByActivity(
     inProgressReviewActivityIds,
   );
+  const deferred = deferredSessionReviews(
+    pendingActivities,
+    attemptedByActivity,
+    Boolean(state.reviewsPaused),
+    activeSession?.plan,
+  );
+  const activeActivities = pendingActivities.filter((row) => !deferred.has(row.id));
   const plan =
     activeSessionId && activeSession
       ? {
@@ -207,6 +215,8 @@ export async function loadHomePlan(
     },
     sessionKind,
     activeSessionId,
+    ...(state.reviewsPaused !== undefined ? { reviewsPaused: state.reviewsPaused } : {}),
+    ...(deferred.size ? { deferredReviewId: deferred.values().next().value } : {}),
     tutorEnabled,
     plan: {
       ...plan,

@@ -1,3 +1,4 @@
+import type { TutoringOverride } from '../api/tutoring-memory.js';
 import type { Dimension } from '../course/schemas.js';
 import type { TopicSpeedEvidence } from '../memory/speed.js';
 import type { MasteryRecord } from '../memory/types.js';
@@ -27,6 +28,7 @@ import type {
 } from './lesson-store.js';
 import type { DiagnosticRun, PlacementGrant } from './placement-review-store.js';
 import type { Activity, RemediationFlag, SchedulerFacts, Session } from './session-store.js';
+import type { StoredStudyMemory } from './tutoring-memory-store.js';
 
 export type MemoryLearnerStore = CourseStore & {
   addRemediationFlag(
@@ -37,6 +39,9 @@ export type MemoryLearnerStore = CourseStore & {
 };
 
 export type LearnerState = {
+  reviewPausedUntil: Date | null;
+  tutoringOverrides: Map<string, TutoringOverride>;
+  studyMemories: Map<string, StoredStudyMemory>;
   mastery: Map<string, MasteryRecord>;
   topicSpeed: Map<string, TopicSpeedEvidence>;
   events: StoredMasteryEvent[];

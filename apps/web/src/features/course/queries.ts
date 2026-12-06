@@ -4,7 +4,7 @@ import type {
   LearnPayload,
 } from '@open-academy/engine/api';
 import { type QueryClient, queryOptions } from '@tanstack/react-query';
-import { getJson } from '../../api/query-client.js';
+import { getJson, timeSensitiveRefetchInterval } from '../../api/query-client.js';
 import { refreshQueries } from '../../api/refresh-queries.js';
 import { authQueryOptions } from '../auth/queries.js';
 import { papersQueryOptions } from '../papers/queries.js';
@@ -16,6 +16,8 @@ export const learnQueryOptions = () =>
   queryOptions({
     queryKey: ['learn'] as const,
     queryFn: ({ signal }) => getJson<LearnPayload>('/api/learn', 'Could not load Learn', signal),
+    refetchInterval: (query) =>
+      timeSensitiveRefetchInterval(query.state.data?.today.reviewsPaused !== undefined),
   });
 
 export const courseQueryKeyRoot = ['course'] as const;

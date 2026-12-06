@@ -14,6 +14,7 @@ import type {
 } from './memory-store-state.js';
 import { LearnerSnapshots } from './memory-store-state.js';
 import { memoryTimedQuizStore } from './memory-store-timed-quiz.js';
+import { memoryTutoringStore } from './memory-store-tutoring.js';
 
 export function memoryStore(seed: MemorySeed = {}): MemoryLearnerStore {
   return scopedStore(
@@ -65,6 +66,9 @@ function scopedStore(
     let state = data.learners.get(learnerId);
     if (!state) {
       state = {
+        reviewPausedUntil: null,
+        studyMemories: new Map(),
+        tutoringOverrides: new Map(),
         mastery: new Map(),
         topicSpeed: new Map(),
         events: [],
@@ -214,6 +218,7 @@ function scopedStore(
       assertOpen();
       data.settings.get(learnerId);
     },
+    ...memoryTutoringStore({ data, stateFor, markWrite, assertOpen }),
     ...memoryAccountStore(context),
     ...memoryReviewStore(context),
     ...memoryTimedQuizStore(context),

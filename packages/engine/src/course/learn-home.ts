@@ -171,6 +171,8 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
     choices,
     doneToday,
     activeSessionId,
+    deferredReviewId,
+    reviewsPaused,
   } = await getLearnHomeActivities({
     store,
     reader,
@@ -413,6 +415,8 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
   return {
     streak: buildStreak(xpRows, todayLocal),
     today: {
+      ...(reviewsPaused !== undefined ? { reviewsPaused } : {}),
+      ...(deferredReviewId ? { deferredReviewId } : {}),
       needsCourseChoice: needsChoice,
       courseStart: startState.courseStart,
       studyCourses,

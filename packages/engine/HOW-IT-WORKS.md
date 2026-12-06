@@ -154,6 +154,7 @@ The planner adds work in this order:
 Rules that apply to the whole plan:
 
 - **Lessons replace reviews.** A planned lesson can practise a due topic enough to move its due date past today. Then the planner does not add a separate review for that topic. **[MA]**
+- A learner can pause automatic reviews until a time or during recurring local quiet hours. The planner defers regular and multistep reviews. Review cards keep their due dates. A learner can continue a review they already answered in, or choose to review during a pause. **[Ours]**
 - **Early reviews.** The planner can add a review that is not yet due, but only if it covers 2 or more due topics that nothing else covers. **[MA]** (the number 2 is ours)
 - **Mixed reviews.** The planner puts reviews into groups of up to 3 topics, taken in turn from each course. **[MA]** (the number 3 is ours)
 - **Size.** A session has at most 6 activities. **[Ours]**
@@ -287,6 +288,16 @@ A _withdrawn_ grant gives no credit.
 [Ours] For an explain answer, the host judges the text with the authored rubric. The engine scores the returned criteria and uses its grader if the host cannot judge the answer.
 
 [Ours] The engine compares a submitted formula with the answer key at sampled values. It checks each variable at both ends of its declared range or at each value in its list. It also checks both variables in each pair together, using the ends of their ranges or lists. It holds the remaining variables at their middle values. It also checks random combinations. It skips a sample if any part of the answer key has no finite real value. The submitted formula must have finite real values at every step on the remaining samples. A later calculation cannot hide an earlier division by zero.
+
+### Learner memory **[Ours]**
+
+A browser and a connected AI app share the learner’s saved preferences. The learner can inspect, correct or forget them in Settings or in chat. A request for this session can override a standing preference until the session ends. A request with an end time expires at that instant. For each teaching preference, a session override wins over a time-limited account override, which wins over the standing value. Within the same scope the latest active instruction wins.
+
+“No reviews tonight” pauses automatic review offers until the next local date. Recurring quiet hours use the learner’s local clock and can span midnight. The learner can still request a review or continue one they started. The pause leaves the cards’ due dates intact.
+
+A learner can save a short note about a teaching approach, a concept to revisit, or where to resume. A session has one handoff with a next step. Each note records its creation time and source. Notes can refer to a course, a concept, or a study session. The study tools read the live session to find the actual unanswered question. When a session has ended, the tutor can reopen an unfinished topic in a new session. If the learner has since completed the topic, the tutor returns to the current plan. The lesson overview can recall up to three relevant notes. A study note never awards mastery or XP.
+
+To suggest an approach for a topic, the engine examines up to 30 recently rated or updated approach notes in scope from the past 90 days. Each suggestion includes the IDs of the notes that support it. It requires helpful feedback for examples from at least two distinct local dates and withholds a suggestion if that history contains unhelpful feedback for the approach. Editing the note clears its rating. A learner can change or delete the underlying evidence. This threshold is a product rule. Suggestions stay separate from explicitly stated preferences.
 
 ## 13. What the engine does not do
 

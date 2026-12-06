@@ -18,8 +18,9 @@ import {
 } from '../planner/session-commands.js';
 import { updateSessionProgress } from '../planner/session-progress.js';
 import { localDateKey, xpGoalFor } from '../progress/xp.js';
+import { loadDeferredSessionReviews } from '../tutor/review-preferences.js';
 import type { EngineLearnerRepository } from './repository.js';
-import { currentActivity } from './session-current-activity.js';
+import { closedSessionTopic, currentActivity } from './session-current-activity.js';
 import { standaloneSession } from './standalone-session.js';
 import { type EngineRequest, type EngineResult, respond } from './types.js';
 
@@ -43,6 +44,7 @@ async function createSessionRequest(request: EngineRequest, input: unknown) {
   const body = z
     .object({
       kind: z.enum(['weekday', 'saturday', 'sunday', 'custom']).optional(),
+      requestedReviews: z.literal(true).optional(),
       budgetMinutes: z.number().int().positive().max(600).optional(),
       focusConceptId: z.string().optional(),
       standaloneTopic: z.string().min(1).optional(),
@@ -228,14 +230,33 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
         };
       })[0],
   }));
-  const sessionActivities = currentActivity(serializedActivities, runStatuses, request.content);
+  const { deferred, reviewsPaused } = await loadDeferredSessionReviews(
+    session,
+    activities,
+    attemptedByActivity,
+    {
+      store,
+      userId,
+      settings: () => repo.settings(),
+      now: request.now(),
+      timeZone: request.timeZone,
+    },
+  );
+  const sessionActivities = currentActivity(serializedActivities, runStatuses, index, deferred);
   return respond({
     ...session,
+    resumeTopicId: closedSessionTopic(
+      session.status,
+      sessionActivities,
+      index,
+      runsByConcept,
+      masteryByKey,
+    ),
     returnCourse: (session.plan as { returnCourse?: string }).returnCourse,
     quizFollowUp: (session.plan as { quizFollowUp?: string }).quizFollowUp,
     xp,
-    activities: sessionActivities.activities,
-    current: sessionActivities.current,
+    ...(reviewsPaused !== undefined ? { reviewsPaused } : {}),
+    ...sessionActivities,
     serverNow: request.now(),
     tutorEnabled: request.tutorEnabled,
   });

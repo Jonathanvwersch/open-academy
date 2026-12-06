@@ -6,6 +6,7 @@ import { topicSpeed } from '../memory/speed.js';
 import { localDateKey } from '../progress/xp.js';
 import type { Id, Settings } from '../store/core-store.js';
 import type { SessionStore } from '../store/session-store.js';
+import { reviewScheduleStatus } from '../tutor/review-preferences.js';
 import { effectiveFocusSubjectId } from './course-context.js';
 import type { SchedulerState } from './types.js';
 
@@ -25,7 +26,7 @@ export async function loadSchedulerState(
   now: Date,
   loaded: LoadedSchedulerState = {},
 ): Promise<SchedulerState> {
-  const [settings, studyCourseIds, facts] = await Promise.all([
+  const [settings, studyCourseIds, facts, reviewPause] = await Promise.all([
     loaded.settings === undefined ? store.getSettings(learnerId) : loaded.settings,
     loaded.studyCourseIds ??
       store
@@ -38,6 +39,7 @@ export async function loadSchedulerState(
         (key) => loaded[key] !== undefined,
       ),
     }),
+    store.readReviewPause(learnerId, now),
   ]);
   const timezone = settings?.timeZone ?? 'UTC';
   const {
@@ -79,6 +81,7 @@ export async function loadSchedulerState(
   const focusSubjectId = effectiveFocusSubjectId(settings?.prefs, studyCourseIds, content);
   return {
     timezone,
+    reviewsPaused: reviewScheduleStatus(settings?.prefs, reviewPause, now, timezone),
     topicSpeeds: Object.fromEntries(
       speedEvidence.map((record) => [record.conceptId, topicSpeed(record)]),
     ),

@@ -229,7 +229,7 @@ export function registerConnectorConsent(
               <header><img src="/favicon.svg" alt="" width="32" height="32">Open Academy</header>
               <div class="consent">
                 <h1 id="consent-title">Connect your<br>study progress?</h1>
-                <p><strong>${client.name}</strong> can read your course progress, update study settings, save private lessons and notes, submit answers, and start quizzes.</p>
+                <p><strong>${client.name}</strong> can read your course progress, update study settings, read and update your learner memory, save private lessons and notes, submit answers, and start quizzes.</p>
                 ${
                   signedIn
                     ? html`<p>It can also create and edit courses in your account. Publishing a course still needs your approval in Open Academy.</p><p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`

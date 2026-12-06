@@ -1,11 +1,16 @@
 import type { SessionActivity, SessionPayload } from '../api/sessions.js';
+import { topicIsComplete } from '../graph/course-status.js';
+import { masteryKey } from '../graph/prerequisites.js';
+import type { MasteryState } from '../memory/types.js';
 import { selectSessionActivity } from '../planner/select-session-activity.js';
+import type { LessonRun } from '../store/lesson-store.js';
 import type { EngineRequest } from './types.js';
 
 export function currentActivity(
   activities: SessionActivity[],
   runStatuses: ReadonlyMap<string, { status: string } | undefined>,
   content: Pick<EngineRequest['content'], 'lessonsByConcept' | 'multistepsById' | 'conceptsById'>,
+  deferredReviews: ReadonlySet<string> = new Set(),
 ): { activities: SessionActivity[]; current: SessionPayload['current'] } {
   const withLessonState: SessionActivity[] = activities.map((activity) => {
     if (activity.kind !== 'learn') return activity;
@@ -27,7 +32,7 @@ export function currentActivity(
     };
   });
   const { selected, final, active, lesson } = selectSessionActivity(
-    withLessonState,
+    withLessonState.filter((activity) => !deferredReviews.has(activity.id)),
     (id) => runStatuses.get(id)?.status,
   );
   const sessionActivities = withLessonState.map((activity) => {
@@ -66,17 +71,39 @@ export function currentActivity(
         : {}),
     };
   });
+  const deferredReview = withLessonState.find((activity) => deferredReviews.has(activity.id));
   return {
     activities: sessionActivities,
     current: {
+      ...(deferredReview && !lesson && !final ? { deferredReviewId: deferredReview.id } : {}),
       ...(selected ? { activityId: selected.id } : {}),
       ...(final ? { completedFinalId: final.id } : {}),
       openableIds:
-        active && !lesson && !final
+        (active || deferredReview) && !lesson && !final
           ? withLessonState
               .filter((item) => ['completed', 'in_progress', 'planned'].includes(item.status))
               .map((item) => item.id)
           : [],
     },
   };
+}
+
+export function closedSessionTopic(
+  status: SessionPayload['status'],
+  { activities, current }: Pick<SessionPayload, 'activities' | 'current'>,
+  content: Pick<EngineRequest['content'], 'conceptsById' | 'lessonsByConcept'>,
+  runs: ReadonlyMap<string, Pick<LessonRun, 'status'>>,
+  mastery: ReadonlyMap<string, { state: MasteryState }>,
+) {
+  if (status !== 'completed' && status !== 'abandoned') return;
+  const interrupted = activities.find((row) => row.id === current.activityId);
+  if (interrupted?.kind !== 'learn' || !interrupted.conceptId) return;
+  const topic = content.conceptsById.get(interrupted.conceptId);
+  if (!topic || !content.lessonsByConcept.has(topic.id)) return;
+  const run = runs.get(topic.id);
+  if (!run && interrupted.status !== 'in_progress') return;
+  const dimensions = topic.dimensions.map(
+    (dimension) => mastery.get(masteryKey(topic.id, dimension))?.state ?? 'not_assessed',
+  );
+  return topicIsComplete(run?.status, dimensions) ? undefined : topic.id;
 }

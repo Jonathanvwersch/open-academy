@@ -1,4 +1,5 @@
 import type { LearnerStore } from './learner-store.js';
+import type { TutoringMemoryStore } from './tutoring-memory-store.js';
 
 export type Id = string;
 export type DayKey = string;
@@ -105,7 +106,7 @@ export type EnrollmentWrite =
       ifStatus?: Enrollment['status'];
     };
 
-export interface CoreStore extends LearnerStore {
+export interface CoreStore extends LearnerStore, TutoringMemoryStore {
   transaction<T>(fn: (tx: this) => Promise<T>): Promise<T>;
   lockLearner(learnerId: Id, strength: LockStrength): Promise<void>;
   listAttempts(learnerId: Id, query: AttemptQuery): Promise<Attempt[]>;

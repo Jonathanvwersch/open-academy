@@ -7,6 +7,7 @@ import { drizzleLessonStore } from './learner-lesson-store.js';
 import { drizzlePlacementReviewStore } from './learner-placement-review-store.js';
 import { drizzleSessionStore } from './learner-session-store.js';
 import { users } from './schema.js';
+import { drizzleTutoringMemoryStore } from './tutoring-memory-store.js';
 
 export function drizzleLearnerStore(
   db: DrizzleConnection,
@@ -35,6 +36,7 @@ export function drizzleLearnerStore(
         .for(strength === 'no_key_update' ? 'no key update' : 'update');
     },
     ...core,
+    ...drizzleTutoringMemoryStore(db),
     ...drizzleSessionStore(db, core, { schedulerTimezone }),
     ...drizzleLessonStore(db),
     ...drizzlePlacementReviewStore(db, { activeReviewCardsOnly }),

@@ -5,6 +5,8 @@ import type {
   LessonRunPayload,
   SessionPayload,
 } from '@open-academy/engine/api';
+import { endedSession } from './study-activity.js';
+import { recallLessonMemory } from './study-memory-tools.js';
 import { lessonWalkthroughGuidance } from './tutoring.js';
 
 const ok = (body: unknown): EngineResult => ({ status: 200, body });
@@ -40,6 +42,8 @@ export async function currentLesson(
   const sessionResult = await learner.session({ sessionId });
   if (sessionResult.status >= 400) return sessionResult;
   const session = sessionResult.body as SessionPayload;
+  const ended = endedSession(sessionId, session);
+  if (ended) return ended;
   const activity = session.activities.find(({ id }) => id === session.current.activityId);
   if (!activity?.conceptId || activity.kind !== 'learn') return ok(absent);
 
@@ -49,10 +53,13 @@ export async function currentLesson(
   const lesson = lessonResult.body as LessonPayload;
   const points = lesson.knowledge_points ?? [];
   let run: LessonRunPayload['run'] = null;
+  let courseId: string | undefined;
   if (points.length) {
     const runResult = await learner.lessonRun({ conceptId, activityId });
     if (runResult.status >= 400) return runResult;
-    run = (runResult.body as LessonRunPayload).run;
+    const state = runResult.body as LessonRunPayload;
+    run = state.run;
+    courseId = state.course?.id;
   }
 
   const ref = { sessionId, activityId, conceptId, title };
@@ -73,10 +80,17 @@ export async function currentLesson(
 
   const selected = section === undefined ? undefined : sections[section - 1];
   const pointStatus = new Map(run?.points.map(({ id, status }) => [id, status]));
+  // Load a short teaching context on the overview. Section turns and quizzes
+  // continue through the existing lesson state.
+  const learnerContext =
+    section === undefined && title
+      ? await recallLessonMemory(learner, { topic: title, conceptId, sessionId, courseId })
+      : undefined;
   const goal = lesson.blocks.find(({ kind }) => kind === 'objective')?.md;
   return ok({
     ...ref,
     stage: 'lesson_walkthrough',
+    ...(learnerContext ? { learnerContext } : {}),
     currentStep,
     steps: points.map(({ id, title }, index) => ({
       number: index + 1,

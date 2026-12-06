@@ -1,0 +1,125 @@
+import { fileURLToPath } from 'node:url';
+import { expect, it } from 'vitest';
+import type { LearnPayload, SessionPayload, TodayPayload } from '../api/index.js';
+import { loadContentFromDirectory } from '../course/load.js';
+import { newReviewCard } from '../memory/fsrs.js';
+import { activityRow, sessionRow } from '../store/learner-store.contract.js';
+import { memoryStore } from '../store/memory-store.js';
+import { createEngine } from './create-engine.js';
+
+const content = loadContentFromDirectory(
+  fileURLToPath(new URL('../../../../tests/fixtures/content', import.meta.url)),
+);
+const timeZone = 'America/Los_Angeles';
+
+async function fixture() {
+  const index = await content;
+  const userId = 'calendar-learner';
+  let now = new Date('2026-03-08T05:30:00Z'); // 21:30 in Los Angeles.
+  const store = memoryStore({
+    settings: new Map([
+      [
+        userId,
+        {
+          activeCourseId: 'fixture-course',
+          timeZone,
+          startDate: '2026-03-07',
+          studySetInitializedAt: now,
+          prefs: {},
+        },
+      ],
+    ]),
+  });
+  const engine = createEngine({ content: async () => index, store });
+  const learner = () => engine.learner({ id: userId, timeZone, now: () => now, random: () => 0.5 });
+  const session = await store.insertSession(userId, sessionRow(now));
+  const [review, lesson] = await store.insertActivities(userId, session.id, [
+    activityRow(0, {
+      kind: 'review',
+      exerciseIds: ['vectors-fixture-1-basics'],
+      status: 'in_progress',
+    }),
+    activityRow(1, { exerciseIds: [], status: 'planned' }),
+  ]);
+  const due = new Date('2026-03-06T15:00:00Z');
+  await store.insertReviewCard(userId, {
+    conceptId: 'vectors',
+    dimension: 'math',
+    fsrs: newReviewCard(due),
+    dueAt: due,
+    lastReviewAt: null,
+    reps: 0,
+    lapses: 0,
+  });
+  return {
+    userId,
+    store,
+    learner,
+    setNow: (next: string) => {
+      now = new Date(next);
+    },
+    session,
+    review,
+    lesson,
+    due,
+  };
+}
+
+it('applies a pause to a saved plan on both clients and restores the original queue at local midnight', async () => {
+  const { learner, store, userId, session, review, lesson, setNow, due } = await fixture();
+  const read = async () =>
+    (await learner().session({ sessionId: session.id })).body as SessionPayload;
+  expect((await read()).current.activityId).toBe(review.id);
+  expect(
+    (await learner().updateTutoringMemory({ body: { action: 'pause_reviews', until: 'tonight' } }))
+      .status,
+  ).toBe(200);
+  const paused = await read();
+  expect(paused.reviewsPaused).toBe(true);
+  expect(paused.current).toMatchObject({ activityId: lesson.id, deferredReviewId: review.id });
+  expect(paused.current.openableIds).toContain(review.id);
+  expect(((await learner().learn()).body as LearnPayload).tasks.map(({ id }) => id)).toEqual([
+    lesson.id,
+  ]);
+  expect(
+    ((await learner().today()).body as TodayPayload).plan.activities.map(({ kind }) => kind),
+  ).toEqual(['learn']);
+  setNow('2026-03-08T08:00:00Z');
+  expect((await read()).reviewsPaused).toBeUndefined();
+  expect((await read()).current.activityId).toBe(review.id);
+  expect((await store.getReviewCard(userId, 'vectors', 'math'))?.dueAt).toEqual(due);
+});
+
+it('keeps manual reviews available during recurring quiet hours, including the DST change', async () => {
+  const { learner, store, userId, session, review, lesson, setNow } = await fixture();
+  await learner().updateTutoringMemory({
+    body: {
+      action: 'set_preferences',
+      preferences: { reviewQuietHours: { start: '21:00', end: '07:00' } },
+    },
+  });
+  await store.patchActivities(userId, { ids: [lesson.id] }, { status: 'skipped' });
+  const read = async (id: string) =>
+    (await learner().session({ sessionId: id })).body as SessionPayload;
+  const current = (await read(session.id)).current;
+  expect(current).toMatchObject({ deferredReviewId: review.id });
+  expect(current.activityId).toBeUndefined();
+  const manual = await learner().createSession({ body: { requestedReviews: true } });
+  expect(manual.status).toBe(201);
+  const manualId = (manual.body as { id: string }).id;
+  const requested = await read(manualId);
+  expect(requested.activities.map(({ kind }) => kind)).toEqual(['review']);
+  expect(requested.current.activityId).toBe(requested.activities[0]?.id);
+  expect((await learner().createSession({ body: { requestedReviews: true } })).body).toMatchObject({
+    id: manualId,
+  });
+  expect((await store.listSessions(userId, { ids: [session.id] }))[0]?.status).toBe('active');
+  setNow('2026-03-08T13:59:59Z');
+  expect((await read(session.id)).current.activityId).toBeUndefined();
+  setNow('2026-03-08T14:00:00Z');
+  // A recurring rule will start again tonight. Visible clients keep their refresh timer.
+  expect((await read(session.id)).reviewsPaused).toBe(false);
+  expect(((await learner().today()).body as TodayPayload).reviewsPaused).toBe(false);
+  expect(((await learner().learn()).body as LearnPayload).today.reviewsPaused).toBe(false);
+  expect((await read(session.id)).current.activityId).toBe(review.id);
+});

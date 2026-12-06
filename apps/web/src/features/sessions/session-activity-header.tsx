@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { Button } from '../../components/ui/button.js';
+import { SessionHandoff } from './session-handoff.js';
 
 export interface LessonLink {
   conceptId: string;
@@ -14,6 +15,7 @@ export function SessionActivityHeader({
   lessonLinkPosition = 'aside',
   subtitle,
   context,
+  handoff,
 }: {
   title: string;
   label: string;
@@ -21,6 +23,7 @@ export function SessionActivityHeader({
   lessonLinkPosition?: 'aside' | 'below';
   subtitle?: string;
   context?: ReactNode;
+  handoff?: { sessionId: string; courseId?: string; conceptId?: string };
 }) {
   const headerSubtitle =
     subtitle ?? (label.toLowerCase() !== title.toLowerCase() ? label : undefined);
@@ -35,6 +38,12 @@ export function SessionActivityHeader({
       </Link>
     </Button>
   ) : null;
+  const actions = (
+    <div className="flex flex-wrap items-center gap-2">
+      {lessonLinkButton}
+      {handoff && <SessionHandoff key={handoff.sessionId} {...handoff} topic={title} />}
+    </div>
+  );
   return (
     <header
       className={
@@ -49,13 +58,11 @@ export function SessionActivityHeader({
         {headerSubtitle !== undefined ? (
           <h2 className="mt-1 text-base text-muted-foreground">{headerSubtitle}</h2>
         ) : null}
-        {lessonLinkPosition === 'below' && lessonLinkButton ? (
-          <div className="mt-3">{lessonLinkButton}</div>
+        {lessonLinkPosition === 'below' && (lessonLinkButton || handoff) ? (
+          <div className="mt-3">{actions}</div>
         ) : null}
       </div>
-      {lessonLinkPosition === 'aside' ? (
-        <div className="flex items-center gap-2">{lessonLinkButton}</div>
-      ) : null}
+      {lessonLinkPosition === 'aside' ? actions : null}
     </header>
   );
 }

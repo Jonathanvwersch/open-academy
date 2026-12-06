@@ -9,6 +9,16 @@ export function registerSettingsRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
   api.get('/settings', async (context) => {
     return send(context, await deps.learner(context).settings());
   });
+  api.get('/settings/tutoring-memory', async (context) => {
+    return send(
+      context,
+      await deps.learner(context).tutoringMemory({ query: context.req.query() }),
+    );
+  });
+  api.put('/settings/tutoring-memory', async (context) => {
+    const body = await context.req.json().catch(() => null);
+    return send(context, await deps.learner(context).updateTutoringMemory({ body, source: 'web' }));
+  });
   api.put('/settings', async (context) => {
     const body = await context.req.json().catch(() => ({}));
     return send(context, await deps.learner(context).saveSettings({ body }));

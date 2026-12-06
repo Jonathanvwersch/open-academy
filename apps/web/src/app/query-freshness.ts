@@ -13,6 +13,7 @@ const dateSensitiveQueries = new Set([
   'reviews',
   'session',
   'today',
+  'tutoring-memory',
 ]);
 
 export function trackQueryFreshness(client: QueryClient) {

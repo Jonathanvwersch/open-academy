@@ -46,6 +46,7 @@ export interface SchedulerState {
   topicSpeeds?: Record<string, number>;
   pendingQuiz?: { plannedMinutes: number };
   multistepsAllowed?: boolean;
+  reviewsPaused?: boolean;
   timezone?: string;
   activeCourseId: string | null;
   studyCourseIds: string[];
@@ -114,6 +115,7 @@ export type ReviewSelectionResult =
   | 'selected'
   | 'selected:overdue'
   | 'covered'
+  | 'not_candidate:reviewsPaused'
   | 'not_candidate:reviewedToday'
   | 'not_candidate:stub'
   | 'not_candidate:focusFilter'
