@@ -122,4 +122,4 @@ Use `save_course_draft` to create a draft or update individual content files. Fi
 
 To turn a saved private lesson into a course, use `build_from_lesson`. It copies the teaching material and questions into a new draft. Add the final assessment and use the export validation feedback to finish it.
 
-For a single private topic, use `save_private_lesson` with an explanation, worked example and questions supplied by the learner’s AI. Use `open_draft` to present each question, `answer_private_lesson` to record an answer, and `list_drafts` to find reviews. Use published topic practice to demonstrate mastery for a course.
+For a quick study session, tell your AI the topic and how much time you have. It can teach in chat with a worked example, practice and a short quiz. You can ask it to save the material as a standalone private lesson with `save_private_lesson` and reopen it later with `open_draft`. If you want future reviews, have it record your answers with `answer_private_lesson`, which schedules review. Use `list_drafts` to find those reviews.
