@@ -19,6 +19,8 @@ import { learnerReleaseContent } from './features/drafts/release-content.js';
 import { registerReleaseRoutes } from './features/drafts/routes.js';
 import { registerDraftTools } from './features/drafts/tools.js';
 import type { PaperFetcher } from './features/papers/fetcher.js';
+import { createPaperPdfLoader } from './features/papers/pdf-loader.js';
+import { readPaperPage } from './features/papers/service.js';
 import { studyIdentity, studyPath } from './features/public-lessons/authorization.js';
 import { createPublicLessonsMcp } from './features/public-lessons/mcp.js';
 import {
@@ -53,6 +55,7 @@ export function createApp(deps: {
   const app = new Hono<ApiEnv>();
   if (process.env.NODE_ENV === 'production') app.use('*', securityHeaders);
   const demo = deps.demo ?? null;
+  const loadPaperPdf = createPaperPdfLoader(deps.db, deps.paperFetcher);
   let contentPromise: Promise<ContentIndex> | undefined;
   const content = () => {
     contentPromise ??= deps.content
@@ -130,15 +133,23 @@ export function createApp(deps: {
           });
         if (!studyLimit(identity.grant, +clock()))
           return context.json({ error: 'Too many study requests.' }, 429, { 'Retry-After': '60' });
+        const studyContent = async () =>
+          learnerReleaseContent(deps.db, identity.publishedCourseIds, await content());
         const studyEngine = createApiEngine({
           db: deps.db,
-          content: async () =>
-            learnerReleaseContent(deps.db, identity.publishedCourseIds, await content()),
+          content: studyContent,
           tutorEnabled: false,
         });
         const study = createPublicLessonsMcp(content, {
           origin,
           study: {
+            readPaperPage: async (paperId, page) =>
+              readPaperPage(
+                deps.db,
+                loadPaperPdf,
+                (await studyContent()).papersById.get(paperId),
+                page,
+              ),
             learner: () =>
               studyEngine.learner({
                 id: identity.id,
@@ -242,7 +253,12 @@ export function createApp(deps: {
   if (demo) registerConnectorConsent(app, { ...connector, googleSignIn: Boolean(deps.auth) });
   app.route(
     '/api',
-    createApiRoutes({ ...deps, content, publicLessonsMcp: mcp ? mcpPath : undefined }),
+    createApiRoutes({
+      ...deps,
+      content,
+      loadPaperPdf,
+      publicLessonsMcp: mcp ? mcpPath : undefined,
+    }),
   );
 
   return app;

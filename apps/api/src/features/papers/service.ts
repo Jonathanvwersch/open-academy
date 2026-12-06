@@ -1,9 +1,10 @@
 import { fileURLToPath } from 'node:url';
-import type { IndexedPaper } from '@open-academy/engine';
+import type { EngineResult, IndexedPaper } from '@open-academy/engine';
 import { and, asc, between, eq, isNull } from 'drizzle-orm';
 import type { Database } from '../../db/client.js';
 import { paperFiles, paperPages } from '../../db/schema.js';
 import { paperSourceKey } from './fetcher.js';
+import type { PaperPdfLoader as CachedPaperPdfLoader } from './pdf-loader.js';
 
 type PaperPdfDocument = {
   numPages: number;
@@ -71,4 +72,43 @@ export async function readPaperPages(
     await tx.update(paperFiles).set({ pageCount: document.numPages }).where(version);
   });
   return window();
+}
+
+export async function readPaperPage(
+  db: Database,
+  loadPdf: CachedPaperPdfLoader,
+  paper: IndexedPaper | undefined,
+  page: number,
+): Promise<EngineResult> {
+  if (!paper) return { status: 404, body: { error: 'Paper not found.' } };
+  const read = async () =>
+    (await readPaperPages(db, paper, page)).find((item) => item.page === page);
+  let selectedPage = await read();
+  if (!selectedPage) {
+    try {
+      await loadPdf(paper);
+      selectedPage = await read();
+    } catch {
+      return { status: 422, body: { error: 'The paper PDF is unavailable.' } };
+    }
+  }
+  if (!selectedPage) return { status: 404, body: { error: 'PDF page not found.' } };
+  const text = selectedPage.text.trim();
+  if (!text) {
+    return {
+      status: 422,
+      body: { error: 'This PDF page has no extractable text. Open the original PDF.' },
+    };
+  }
+  const maxCharacters = 12_000;
+  return {
+    status: 200,
+    body: {
+      paperId: paper.id,
+      title: paper.title,
+      page,
+      text: text.slice(0, maxCharacters),
+      truncated: text.length > maxCharacters,
+    },
+  };
 }

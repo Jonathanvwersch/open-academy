@@ -64,6 +64,8 @@ Tokens stay in the MCP client. A connected guest can return for reviews while it
 
 The public endpoint and each authorized study connection allow 180 requests per minute per running instance. Client registration allows 30 requests per IP per hour. Configure edge quotas for read and study traffic across replicas. Vercel supplies the client IP. A self-hosted server uses the socket peer unless `ACADEMY_TRUSTED_PROXY` matches it. If configured, the proxy must replace `X-Forwarded-For` with exactly one client IP.
 
+The paper reader’s **Copy AI prompt** button prepares the current PDF page or selection for a connected AI chat. The study connector’s `read_paper_page` tool reads the PDF text for that page.
+
 The [reviewer guide](mcp-review.md) describes the wire contract and submission checks. [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)
 
 ## Docker Compose

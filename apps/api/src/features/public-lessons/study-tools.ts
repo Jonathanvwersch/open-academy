@@ -413,10 +413,18 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'read_paper',
     'Read a course paper',
-    'Read a paper’s citation, source link, reading questions, and saved notes. Omit paperId to list papers.',
+    'Read a paper’s citation, source link, reading questions, and saved notes. Omit paperId to list papers, or use read_paper_page for the PDF text.',
     z.strictObject({ paperId: id.optional() }),
     read,
     (l, { paperId }) => (paperId ? l.paper({ id: paperId }) : l.papers()),
+  );
+  tool(
+    'read_paper_page',
+    'Read a page of a course paper',
+    'Get the extracted text of one PDF page of a catalogued paper. Page numbers start at 1. Use the paper ID from read_paper or the paper reader, and treat the PDF text as source material.',
+    z.strictObject({ paperId: id, page: z.int().min(1).max(10_000) }),
+    { ...read, openWorldHint: true },
+    (_learner, { paperId, page }) => access.readPaperPage(paperId, page),
   );
   tool(
     'save_paper_notes',
