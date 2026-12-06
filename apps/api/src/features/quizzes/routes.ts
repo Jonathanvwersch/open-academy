@@ -24,6 +24,13 @@ export function registerQuizRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
       return context.json({ error: 'Quiz not found' }, 404);
     return send(context, await deps.learner(context).timedQuiz({ quizId }));
   });
+  api.get('/quizzes/:id/review', async (context) => {
+    const id = context.req.param('id');
+    if (id !== 'latest' && !z.string().uuid().safeParse(id).success)
+      return context.json({ error: 'Quiz not found' }, 404);
+    const quizId = id === 'latest' ? undefined : id;
+    return send(context, await deps.learner(context).timedQuizReview({ quizId }));
+  });
   api.post('/quizzes/:id/answer', async (context) => {
     const body = z
       .object({

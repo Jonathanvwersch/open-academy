@@ -155,6 +155,7 @@ export function createEngine(options: CreateEngineOptions) {
         placementResults: (input) => call({ kind: 'placementResults', ...input }),
         startTimedQuiz: (input) => call({ kind: 'startTimedQuiz', ...input }),
         timedQuiz: (input) => call({ kind: 'timedQuiz', ...input }),
+        timedQuizReview: (input) => call({ kind: 'timedQuizReview', ...input }),
         answerTimedQuiz: (input) => call({ kind: 'answerTimedQuiz', ...input }),
         finalizeTimedQuiz: (input) => call({ kind: 'finalizeTimedQuiz', ...input }),
         retakeTimedQuiz: (input) => call({ kind: 'retakeTimedQuiz', ...input }),

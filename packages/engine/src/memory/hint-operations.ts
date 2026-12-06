@@ -20,6 +20,8 @@ const hintRequest = z.object({
   mode: z.enum(['practice', 'review', 'assessment', 'diagnostic']).default('practice'),
   stuck: z.boolean().default(false),
   revealSolution: z.boolean().default(false),
+  authoredOnly: z.boolean().optional(),
+  fallbackHint: z.string().trim().min(1).max(1000).optional(),
 });
 
 export async function hintOperation(request: EngineRequest, input: unknown): Promise<EngineResult> {
@@ -84,8 +86,9 @@ export async function hintOperation(request: EngineRequest, input: unknown): Pro
   const level = hintsUsed + 1;
   let text = authoredHints[level - 1];
   let generated = false;
-  let generationDisabled = !request.tutorEnabled;
-  if (!text && level <= 4 && request.tutorEnabled) {
+  let tutorUnavailable = false;
+  const useProvider = request.tutorEnabled && !body.data.authoredOnly;
+  if (!text && level <= 4 && useProvider && !body.data.fallbackHint) {
     const recentAttempts = await request.store.listAttempts(request.userId, {
       order: 'recent',
       limit: 100,
@@ -140,27 +143,24 @@ export async function hintOperation(request: EngineRequest, input: unknown): Pro
           level: level === 1 ? 'nudge' : level === 2 ? 'hint' : 'worked_step',
         })
       : { kind: 'disabled' as const };
-    if (result.kind === 'disabled') generationDisabled = true;
-    else if (result.kind === 'ok') {
-      text = result.text;
+    if (result.kind === 'ok') {
+      text = result.text.trim();
       generated = true;
     } else {
-      return respond({
-        level,
-        hasMore: false,
-        revealedSolution: false,
-        tutorUnavailable: true,
-      });
+      tutorUnavailable = result.kind !== 'disabled';
     }
   }
-  if (!text && generationDisabled) {
+  if (!text && body.data.fallbackHint && level <= 4) {
+    text = body.data.fallbackHint;
+    generated = true;
+  }
+  if (!text || level > 4)
     return respond({
       level,
-      hasMore: level < authoredHints.length,
+      hasMore: false,
       revealedSolution: false,
+      ...(tutorUnavailable ? { tutorUnavailable: true } : {}),
     });
-  }
-  if (!text || level > 4) return respond({ level, hasMore: false, revealedSolution: false });
   const event = await request.store.insertHintEvent(request.userId, {
     activityId: body.data.activityId ?? null,
     exerciseId: exercise.id,
@@ -172,9 +172,7 @@ export async function hintOperation(request: EngineRequest, input: unknown): Pro
   return respond({
     level,
     text,
-    hasMore: request.tutorEnabled
-      ? level < Math.max(authoredHints.length, 4)
-      : level < authoredHints.length,
+    hasMore: useProvider ? level < Math.max(authoredHints.length, 4) : level < authoredHints.length,
     revealedSolution: false,
     hintEventId: event.id,
   });

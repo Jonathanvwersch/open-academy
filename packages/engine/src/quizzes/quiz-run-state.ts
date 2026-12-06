@@ -1,5 +1,6 @@
 import { serializeExercise } from '../course/serialize.js';
 import type { ContentIndex } from '../course/types.js';
+import { answerDisplay, correctAnswerDisplay } from '../lessons/answer-display.js';
 import type { FlowStore, TimedQuizItem, TimedQuizRun } from '../store/flow-store.js';
 import {
   type QuizQuestion,
@@ -150,6 +151,48 @@ export async function quizPayload(
           reviewed: item.followUpActivityId !== null,
         })),
       retake: { id: retake.id, eligible: Boolean(retake.questions?.length) },
+    },
+  };
+}
+
+export async function readTimedQuizReview(
+  store: FlowStore,
+  learnerId: string,
+  quizId: string | undefined,
+  content: ContentIndex,
+) {
+  const [run] = await store.listTimedQuizRuns(
+    learnerId,
+    quizId ? { id: quizId } : { latestFinalized: true },
+  );
+  if (!run) return { kind: 'not_found' as const, error: 'Quiz not found' };
+  if (!run.finalizedAt)
+    return { kind: 'conflict' as const, error: 'Finish the timed quiz before reviewing it' };
+  const items = (await store.listTimedQuizItems(learnerId, [run.id]))
+    .filter(({ question }) => !question.withdrawn)
+    .sort((left, right) => left.position - right.position);
+  return {
+    kind: 'ok' as const,
+    body: {
+      quizId: run.id,
+      score: run.score,
+      questions: items.flatMap(({ question, submission, conceptId, correct }, index) => {
+        if (!submission) return [];
+        const { exercise } = question;
+        return [
+          {
+            number: index + 1,
+            conceptId,
+            title: content.conceptsById.get(conceptId)?.title ?? conceptId,
+            question: serializeExercise(exercise, learnerId),
+            yourAnswer: answerDisplay(exercise, submission.answer),
+            correct,
+            correctAnswer: correctAnswerDisplay(exercise),
+            solution: exercise.solution ?? '',
+          },
+        ];
+      }),
+      unanswered: items.filter(({ submission }) => !submission).length,
     },
   };
 }

@@ -195,7 +195,7 @@ Rules that apply to the whole plan:
 - Keep saved answers when questions are deleted. Before the deadline, replace an unanswered deleted question with a fresh question from the same topic. If none is available, drop the question. Drop any still-deleted unanswered question at expiry. Do not rate it or require a follow-up. **[Ours]**
 - Send the question ID with the answer. If the question changed, reject the old answer. Show the message and load the current question. An older tab can send a position without an ID only for an unchanged question. **[Ours]**
 - Accept answers in question order. Measure each answer's time from the start or from the preceding answer. Allow the learner to finish when all answers arrive or time expires. **[Ours]**
-- Keep hints, the tutor and lesson links out of the timed quiz. **[Ours]**
+- Keep hints, the tutor and lesson links out of the timed quiz. After grading, let the learner review the questions they answered, their saved answers and the solutions. Keep unanswered and reserve questions out of that review. **[Ours]**
 - Rate each wrong answer Again. Rate a correct answer Hard when its time exceeds the question's target. Rate other correct answers Good. Apply normal FIRe credit for Good. **[Ours]**
 - Make a follow-up review due immediately for each missed topic. **[MA]**
 - Make a follow-up review due immediately for each slow correct answer at every speed. Apply speed only when the quiz uses the FSRS due date. Skip suspended cards when the quiz rates, gives FIRe credit, or schedules reviews. **[Ours]**
@@ -282,7 +282,7 @@ A _withdrawn_ grant gives no credit.
 
 [Ours] The engine prepares context for Fable. Fable cannot see recall questions or placement questions. Before a final answer, Fable gets the authored hints and no solution. After a wrong answer with a retry left, Fable also gets the learner's answer, the verdict and the feedback. After a final answer, Fable gets the learner's answer, the verdict, the feedback and the solution, and no hints. Fable sees options in the same order as they appear on the screen.
 
-[Ours] The engine builds a hint prompt from the exercise, its authored hints, recent mistakes and any prior answer. It sends the solution only after a final answer.
+[Ours] The engine builds a hint prompt from the exercise, its authored hints, recent mistakes and any prior answer. It sends the solution only after a final answer. When MCP cannot get an authored hint, the connected tutor can supply a short hint of its own. The engine records that hint as help for the current practice or review question.
 
 [Ours] For an explain answer, the host judges the text with the authored rubric. The engine scores the returned criteria and uses its grader if the host cannot judge the answer.
 

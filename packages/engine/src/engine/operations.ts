@@ -44,6 +44,7 @@ import {
   startQuizFollowUps,
   startQuizRetake,
 } from '../quizzes/quiz-commands.js';
+import { readTimedQuizReview } from '../quizzes/quiz-run-state.js';
 import { tutorContextOperation } from '../tutor/context.js';
 import { exerciseAttempt, placementAnswer, placementCommand } from './attempts.js';
 import { lessonOperation } from './lessons.js';
@@ -318,6 +319,8 @@ export async function runEngineOperation(
       return quizResponse(
         await getQuiz(store, userId, operation.quizId, async () => content, request.now),
       );
+    case 'timedQuizReview':
+      return quizResponse(await readTimedQuizReview(store, userId, operation.quizId, content));
     case 'answerTimedQuiz': {
       const body = z
         .object({

@@ -13,7 +13,6 @@ import {
   studySessions,
   xpEvents,
 } from '../../src/db/schema.js';
-
 import { call, connect, data, endpoint, removeTestConnections } from './study-client.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -190,7 +189,6 @@ test('timed study offers wait for readiness and keep the same deadline across cl
   const learner = await connect(app);
   const x = await learner.open();
   try {
-    await data(x, 'study_progress', { view: 'courses' });
     expect((await data(x, 'set_quiz_time', { multiplier: 2 })).quizTimeMultiplier).toBe(2);
     await db.insert(lessonRuns).values(
       (await content).lessons.map((row) => ({
@@ -225,14 +223,13 @@ test('timed study offers wait for readiness and keep the same deadline across cl
       answer: answerFor(await content, quiz.question.exercise.id),
     });
     expect(afterAnswer.question.position).toBeGreaterThan(quiz.question.position);
-    expect(afterAnswer.result).toBeNull();
+    const reviewRef = { quizId: quiz.id };
+    expect((await call(x, 'review_timed_quiz', reviewRef)).isError).toBe(true);
     const reconnect = await learner.open({ pin: '2026-07-28' });
     try {
       const resumed = await data(reconnect, 'next_activity', { lessonMode: 'check' });
       expect(resumed.quiz.deadline).toBe(quiz.deadline);
       expect(resumed.quiz.target).toEqual(afterAnswer.target);
-      const again = await data(reconnect, 'start_timed_quiz', { ...ref, confirmed: true });
-      expect(again.id).toBe(quiz.id);
       let last = afterAnswer;
       while (last.question.number < last.totalItems) {
         last = await data(reconnect, 'submit_answer', {
@@ -241,15 +238,27 @@ test('timed study offers wait for readiness and keep the same deadline across cl
         });
       }
       clock = new Date(quiz.deadline);
-      const current = await data(reconnect, 'timed_quiz_status', { quizId: quiz.id });
-      expect(current.expired).toBe(true);
+      expect(await data(reconnect, 'timed_quiz_status', reviewRef)).toMatchObject({
+        expired: true,
+      });
       const late = await call(reconnect, 'submit_answer', {
         target: last.target,
         answer: 'a',
       });
       expect(late.isError).toBe(true);
-      const final = await data(reconnect, 'finish_timed_quiz', { quizId: quiz.id });
-      expect(final.result.topics.length).toBeGreaterThan(0);
+      const browser = await app.request(`/api/quizzes/${quiz.id}/finalize`, {
+        method: 'POST',
+        headers: { cookie: learner.browser, 'X-Now': clock.toISOString() },
+      });
+      expect(browser.status).toBe(200);
+      const final = await data(reconnect, 'start_timed_quiz', { ...ref, confirmed: true });
+      expect(final).toMatchObject({ id: quiz.id, reviewTool: 'review_timed_quiz' });
+      const feedback = await data(reconnect, 'review_timed_quiz');
+      expect(feedback.quizId).toBe(quiz.id);
+      expect(feedback.unanswered).toBe(1);
+      expect(feedback.questions[0].question).toEqual(
+        expect.objectContaining(quiz.question.exercise),
+      );
       const followup = await data(reconnect, 'start_quiz_followups', { quizId: quiz.id });
       for (let turn = 0; turn < 50; turn++) {
         const review = await data(reconnect, 'next_activity', { lessonMode: 'check' });

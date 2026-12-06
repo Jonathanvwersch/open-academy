@@ -16,7 +16,7 @@ const guidance = {
   practice:
     'Ask one question and wait for the learner’s reasoning. Use get_practice_hint before giving question-specific help. If they ask for the solution, request revealSolution. Only submit answers the learner gives.',
   review:
-    'Ask for unaided recall first. If the learner says they are stuck, use get_practice_hint so Academy records the help. Discuss their reasoning after their attempt.',
+    'Ask for unaided recall first. If the learner says they are stuck, use get_practice_hint. If no text comes back, write a small nudge or guiding question and send it back as fallbackHint so Academy records the help. Discuss their reasoning after their attempt.',
   explain_it:
     'This is Explain it, the learner’s written response before the quiz. Present the authored question and wait for their own words. Submit only what they choose to save. If they want teaching, work a separate example and let them return to their own answer. After the response is recorded, follow the returned action. Academy advances the saved explanation in chat. Refresh next_activity before offering the quiz.',
   assessment:
