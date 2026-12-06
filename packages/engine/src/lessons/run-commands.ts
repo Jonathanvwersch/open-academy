@@ -275,6 +275,15 @@ export async function answerLessonProblem<S extends PlacementReviewStore>(
     ) {
       return { kind: 'conflict' as const, runId: joined.run.id };
     }
+    if (input.mcpSubmission === 'hold') {
+      await tx.patchLessonProblem(userId, joined.run.id, joined.problem.id, {
+        mcpSubmissionHeld: true,
+      });
+      return { kind: 'held' as const };
+    }
+    if (joined.problem.mcpSubmissionHeld && input.mcpSubmission === 'submit') {
+      return { kind: 'confirmation_required' as const };
+    }
     const exercise = resolveLessonExercise(indexed, joined.problem.seed);
     if (!exercise) return { kind: 'invalid' as const };
     if (input.revealSolution) {

@@ -34,11 +34,12 @@ test('course progress, partial settings and saved lessons follow the authorized 
     const detail = await data(x, 'course_progress', { courseId: courses[0].id });
     expect(detail.units[0].topics.length).toBeGreaterThan(0);
     const topic = (await content).courses.at(-1)?.units[0].concepts[0];
-    const selected = await data(x, 'study_topic', { topicId: topic });
+    const selected = await data(x, 'study_topic', { topicId: topic, lessonMode: 'check' });
     expect(selected.conceptId).toBe(topic);
-    expect((await data(x, 'next_activity', { sessionId: selected.sessionId })).target).toEqual(
-      selected.target,
-    );
+    expect(
+      (await data(x, 'next_activity', { sessionId: selected.sessionId, lessonMode: 'check' }))
+        .target,
+    ).toEqual(selected.target);
     const before = await data(x, 'study_progress', { view: 'settings' });
     const other = await data(y, 'study_progress', { view: 'settings' });
     await Promise.all([

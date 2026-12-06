@@ -96,7 +96,6 @@ export const xpEventKindEnum = pgEnum('xp_event_kind', [
 export { authSessions, googleLoginChallenges, users } from './account-schema.js';
 export { courseDrafts, courseReleases } from './draft-schema.js';
 export { mcpClients, mcpCodes, mcpGrants } from './mcp-schema.js';
-
 export const studySessions = pgTable(
   'study_sessions',
   {
@@ -213,6 +212,7 @@ export const lessonProblems = pgTable(
     applicationCheck: boolean('application_check').notNull().default(false),
     practiceOnly: boolean('practice_only').notNull().default(false),
     assisted: boolean('assisted').notNull().default(false),
+    mcpSubmissionHeld: boolean('mcp_submission_held').notNull().default(false),
     servedAt: timestamp('served_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
     answeredAt: timestamp('answered_at', { withTimezone: true, mode: 'date' }),
     correct: real('correct'),

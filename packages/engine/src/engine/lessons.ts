@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { emptyAnswerMessage } from '../api/answer-validation.js';
+import type { SessionActivity } from '../api/sessions.js';
 import { lessonStudyCourseIds, resolveLessonCourse } from '../lessons/course-context.js';
 import type { GradeResult } from '../lessons/grading/types.js';
 import {
@@ -87,12 +88,15 @@ export async function lessonOperation(
       .object({
         problemId: z.string(),
         revealSolution: z.boolean().optional(),
+        mcpSubmission: z.enum(['hold', 'submit', 'confirmed']).optional(),
         answer: z.unknown(),
         activityId: z.string().optional(),
         durationMs: z.number().int().nonnegative().optional(),
       })
       .safeParse(input),
-    startLessonQuiz: z.object({ activityId: z.string().optional() }).safeParse(input),
+    startLessonQuiz: z
+      .object({ activityId: z.string().optional(), requireExplainIt: z.boolean().optional() })
+      .safeParse(input),
     answerLessonQuiz: z
       .object({
         itemId: z.string(),
@@ -179,6 +183,8 @@ export async function lessonOperation(
           ...command,
           ...(body as {
             problemId: string;
+            mcpSubmission?: 'hold' | 'submit' | 'confirmed';
+            revealSolution?: boolean;
             answer: unknown;
             activityId?: string;
             durationMs?: number;
@@ -188,6 +194,16 @@ export async function lessonOperation(
         { applyMastery, grade, hasTutorReply: request.hasTutorReply },
       );
       if (result.kind === 'not_found') return respond({ error: 'Lesson problem not found' }, 404);
+      if (result.kind === 'held') return respond({ submissionHeld: true });
+      if (result.kind === 'confirmation_required')
+        return respond(
+          {
+            code: 'confirmation_required',
+            error:
+              'This question is on hold. Ask the learner to explicitly approve recording an answer or assistance before continuing.',
+          },
+          409,
+        );
       if (result.kind === 'explained')
         return respond({ solution: result.solution, assisted: true, credit: 0 });
       if (result.kind === 'invalid') return respond({ error: 'Invalid answer' }, 422);
@@ -206,6 +222,16 @@ export async function lessonOperation(
       });
     }
     case 'startLessonQuiz': {
+      const progress = activity.activity?.progress as SessionActivity['progress'] | undefined;
+      if (
+        'requireExplainIt' in body &&
+        body.requireExplainIt &&
+        lesson.final &&
+        activity.activity?.exerciseIds.includes(lesson.final) &&
+        !progress?.finalQuestionContinued
+      ) {
+        return respond({ error: 'Finish Explain it before starting the lesson quiz.' }, 409);
+      }
       const result = await startLessonQuiz(store, runtime(request), command);
       if (result.kind === 'not_found') return respond({ error: 'Lesson run not found' }, 404);
       if (result.kind === 'steps_incomplete') {

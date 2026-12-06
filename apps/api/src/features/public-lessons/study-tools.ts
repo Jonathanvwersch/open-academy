@@ -3,42 +3,16 @@ import type { EngineLearner, EngineResult } from '@open-academy/engine';
 import { onScreenOptions, studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { currentLesson } from './current-lesson.js';
+import { presentLessonQuiz } from './lesson-quiz-turn.js';
 import { nextActivity, presentQuiz, type StudyAccess } from './study-activity.js';
-import { guidedResult, resumeAfterSavedAnswer } from './tutoring.js';
+import { answer, lessonProblem, submit, target, updateLessonAnswer } from './study-answers.js';
+import { guidedResult } from './tutoring.js';
 
 const id = z.string().min(1).max(256);
 const rowId = z.uuid();
+const lessonMode = z.enum(['teach', 'check']).optional();
 const lesson = { conceptId: id, activityId: rowId };
 const activity = { sessionId: rowId, activityId: rowId };
-const practiceMode = z.enum(['practice', 'review', 'assessment']);
-const target = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('lesson'), ...lesson, problemId: rowId }),
-  z.strictObject({ kind: z.literal('lesson_quiz'), ...lesson, itemId: rowId }),
-  z.strictObject({
-    kind: z.literal('exercise'),
-    exerciseId: id,
-    activityId: rowId,
-    mode: practiceMode,
-    expectedAttempt: z.int().positive(),
-  }),
-  z.strictObject({
-    kind: z.literal('timed_quiz'),
-    quizId: rowId,
-    position: z.int().nonnegative(),
-    questionId: id,
-  }),
-  z.strictObject({ kind: z.literal('placement'), placementId: rowId, exerciseId: id }),
-]);
-const answerSchema = z.union([
-  z.string().max(8000),
-  z.number(),
-  z.array(id).max(100),
-  z.strictObject({ text: z.string().max(8000), metCriteria: z.array(id).max(100).optional() }),
-  z.strictObject({ line: z.int().positive(), fixId: id }),
-]);
-const answer = answerSchema.describe(
-  'Use the option ID (or an array of option IDs for multi-select), a number or expression, {line,fixId}, or {text,metCriteria?} for an explanation.',
-);
 const output = z.object({ data: z.unknown() });
 const read = {
   readOnlyHint: true,
@@ -63,35 +37,6 @@ function toolResult(result: EngineResult, toolName: string) {
       ? { isError: true }
       : { structuredContent: { data: JSON.parse(json ?? 'null') } }),
   };
-}
-
-async function submit(
-  learner: EngineLearner,
-  to: z.infer<typeof target>,
-  answer: z.infer<typeof answerSchema>,
-) {
-  switch (to.kind) {
-    case 'lesson':
-      return resumeAfterSavedAnswer(
-        await learner.answerLessonProblem({ conceptId: to.conceptId, body: { ...to, answer } }),
-      );
-    case 'lesson_quiz':
-      return learner.answerLessonQuiz({ conceptId: to.conceptId, body: { ...to, answer } });
-    case 'exercise':
-      return learner.exerciseAttempt({ body: { ...to, answer } });
-    case 'timed_quiz':
-      return presentQuiz(
-        learner.answerTimedQuiz({
-          quizId: to.quizId,
-          body: { position: to.position, questionId: to.questionId, answer },
-        }),
-      );
-    case 'placement':
-      return learner.placementAnswer({
-        placementId: to.placementId,
-        body: { exerciseId: to.exerciseId, answer },
-      });
-  }
 }
 
 export function registerStudyTools(server: McpServer, access: StudyAccess) {
@@ -194,14 +139,18 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_topic',
     'Practise one published topic',
-    'Start or reopen one published topic without enrolling in a course. Use its sessionId with next_activity.',
-    z.strictObject({ topicId: id, returnCourse: id.optional() }),
+    'Start or reopen one published topic without enrolling in a course. This defaults to teaching. Use its sessionId with current_lesson to read the step and next_activity with lessonMode set to check when the learner is ready.',
+    z.strictObject({ topicId: id, returnCourse: id.optional(), lessonMode }),
     { ...write, idempotentHint: true },
-    async (l, { topicId, returnCourse }) => {
+    async (l, { topicId, returnCourse, lessonMode }) => {
       const started = await l.createSession({ body: { standaloneTopic: topicId, returnCourse } });
       return started.status >= 400
         ? started
-        : nextActivity({ ...access, learner: () => l }, (started.body as { id: string }).id);
+        : nextActivity(
+            { ...access, learner: () => l },
+            (started.body as { id: string }).id,
+            lessonMode,
+          );
     },
   );
   tool(
@@ -240,18 +189,19 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'next_activity',
     'Continue studying',
-    'Start or resume study and get the current saved question or next activity. For teaching a lesson, first use current_lesson and work through its sections. Present a saved question when the learner is ready. Refresh with this tool if they answered in the browser.',
-    z.strictObject({ sessionId: rowId.optional() }),
+    'Start or resume study. For a lesson this defaults to teaching. Use current_lesson to work through the authored sections and worked example. Set lessonMode to check only when the learner is ready for the recorded question or explicitly asks to skip ahead. Refresh after an answer before saying what comes next. This returns Explain it separately from the quiz.',
+    z.strictObject({ sessionId: rowId.optional(), lessonMode }),
     { ...write, idempotentHint: true },
-    (l, { sessionId }) => nextActivity({ ...access, learner: () => l }, sessionId),
+    (l, { sessionId, lessonMode }) =>
+      nextActivity({ ...access, learner: () => l }, sessionId, lessonMode),
   );
   tool(
     'submit_answer',
     'Submit an answer',
-    'Grade the learner’s answer and save it to their progress. Use the target from the question. For a timed quiz use its ID, question position and exercise ID. Send timed answers immediately.',
-    z.strictObject({ target, answer }),
+    'Grade the learner’s own answer and save it. Use the question target. If the learner asked not to submit a lesson check, first call hold_lesson_answer. Only set confirmed after the learner explicitly says to submit the held answer. Record material help with explain_lesson_problem instead of submitting a coached answer. For a lesson quiz, this returns the current question and one buffered upNext after saving. Continue from this result without another next_activity call. Use a savedAnswers target to revise an answer if the learner asks. Send timed answers immediately.',
+    z.strictObject({ target, answer, confirmed: z.literal(true).optional() }),
     write,
-    (l, a) => submit(l, a.target, a.answer),
+    (l, a) => submit(l, a.target, a.answer, a.confirmed),
   );
   tool(
     'advance_activity',
@@ -286,10 +236,14 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'start_lesson_quiz',
     'Start the lesson quiz',
-    'Open the untimed end-of-lesson questions once the lesson steps are finished.',
+    'Open the untimed quiz after Explain it is complete and next_activity returns lesson_quiz_ready. Present only the active question and keep upNext ready. Saved answers remain editable until finish_lesson_quiz.',
     z.strictObject(lesson),
     write,
-    (l, { conceptId, ...body }) => l.startLessonQuiz({ conceptId, body }),
+    (l, { conceptId, activityId }) =>
+      presentLessonQuiz(
+        l.startLessonQuiz({ conceptId, body: { activityId, requireExplainIt: true } }),
+        { conceptId, activityId },
+      ),
   );
   tool(
     'finish_lesson_quiz',
@@ -308,13 +262,31 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     (l, a) => l.lessonQuizReview(a),
   );
   tool(
+    'hold_lesson_answer',
+    'Hold a lesson answer',
+    'When the learner says not to submit the current lesson question or asks to check their reasoning without grading, put it on hold immediately. A hold saves no answer. The learner must explicitly approve submission or recorded assistance before it can proceed in chat.',
+    lessonProblem,
+    { ...write, idempotentHint: true },
+    (l, key) => updateLessonAnswer(l, key, { answer: null, mcpSubmission: 'hold' }),
+  );
+  tool(
     'explain_lesson_problem',
-    'Explain this practice question',
-    'When the learner asks for the solution to the current lesson problem, record it as assisted, show the authored explanation, then call next_activity for a fresh check. Available only for lesson practice.',
-    z.strictObject({ ...lesson, problemId: rowId }),
+    'Record help on this lesson question',
+    'Use before giving the solution or decisive hints on a saved step question, or if you already gave such help. It records assistance with no independent credit and allows a fresh check. Set showSolution false if you already supplied the reasoning. For a held question ask before recording assistance, and set confirmed only after explicit approval.',
+    lessonProblem.extend({
+      showSolution: z.boolean().default(true),
+      confirmed: z.literal(true).optional(),
+    }),
     write,
-    (l, { conceptId, ...body }) =>
-      l.answerLessonProblem({ conceptId, body: { ...body, revealSolution: true, answer: null } }),
+    async (l, { showSolution, confirmed, ...key }) => {
+      const result = await updateLessonAnswer(l, key, {
+        answer: null,
+        revealSolution: true,
+        mcpSubmission: confirmed ? 'confirmed' : 'submit',
+      });
+      if (result.status >= 400 || showSolution) return result;
+      return { ...result, body: { assisted: true, credit: 0, next: 'next_activity' } };
+    },
   );
   tool(
     'get_practice_hint',

@@ -11,6 +11,7 @@ export type LessonCommand = {
 };
 export type Attachment = { activityId?: string; sessionId?: string };
 export type ProblemAnswer = Attachment & {
+  mcpSubmission?: 'hold' | 'submit' | 'confirmed';
   problemId: string;
   revealSolution?: boolean;
   answer: unknown;
