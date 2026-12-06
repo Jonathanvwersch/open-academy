@@ -12,6 +12,7 @@ import { Markdown } from '../../components/markdown.js';
 import { Button } from '../../components/ui/button.js';
 import { Input } from '../../components/ui/input.js';
 import { useTutorSidebar } from '../tutor/tutor-sidebar.js';
+import { PaperAiPrompt } from './paper-ai-prompt.js';
 import { PaperGuidePanel } from './paper-guide-panel.js';
 import { paperQueryOptions, papersQueryOptions } from './queries.js';
 
@@ -115,6 +116,7 @@ export function PaperReaderPage() {
   const [retry, setRetry] = useState(0);
   const [selected, setSelected] = useState<{
     text: string;
+    page: number;
     rect: { left: number; top: number; bottom: number; width: number };
   } | null>(null);
   const [askTutorPosition, setAskTutorPosition] = useState<{ left: number; top: number } | null>(
@@ -217,7 +219,7 @@ export function PaperReaderPage() {
       pageNumber: boundedPage,
       pageLabel: `${data.paper.title} · page ${boundedPage} of ${pageCount || '?'}`,
       allowed: true,
-      enabled: true,
+      enabled: false,
     });
     return () => tutor.clearContext();
   }, [boundedPage, data.paper.title, pageCount, paperId, tutor.setContext, tutor.clearContext]);
@@ -263,7 +265,8 @@ export function PaperReaderPage() {
   const onSelection = () => {
     const selection = window.getSelection();
     const text = selection?.toString().trim() ?? '';
-    const node = selection?.anchorNode?.parentElement;
+    const anchor = selection?.anchorNode;
+    const node = anchor instanceof Element ? anchor : anchor?.parentElement;
     if (!text || text.length > 2000 || !node?.closest('.react-pdf__Page__textContent')) {
       setSelected(null);
       return;
@@ -272,6 +275,7 @@ export function PaperReaderPage() {
     if (rect) {
       setSelected({
         text,
+        page: Number(node.closest('[data-page]')?.getAttribute('data-page')) || boundedPage,
         rect: {
           left: rect.left,
           top: rect.top,
@@ -369,6 +373,13 @@ export function PaperReaderPage() {
             />
             of {pageCount || '…'}
           </label>
+          <PaperAiPrompt
+            paperId={paperId}
+            title={data.paper.title}
+            sourceUrl={original}
+            page={boundedPage}
+            selection={selected}
+          />
           <Button
             variant={guideOpen ? 'secondary' : 'outline'}
             size="sm"
@@ -449,7 +460,7 @@ export function PaperReaderPage() {
           progressCreated={progressCreated}
         />
       </div>
-      {selected ? (
+      {selected && tutor.available ? (
         <Button
           ref={askTutorButton}
           className="fixed z-50"
@@ -463,7 +474,6 @@ export function PaperReaderPage() {
               selection: selected.text,
               pageLabel: `${data.paper.title} · page ${boundedPage} of ${pageCount || '?'} · selected passage`,
               allowed: true,
-              enabled: true,
             });
             setSelected(null);
             setAskTutorPosition(null);

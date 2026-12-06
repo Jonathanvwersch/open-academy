@@ -15,7 +15,7 @@ import { registerDraftRoutes } from '../features/drafts/routes.js';
 import { registerExercisesRoutes } from '../features/exercises/routes.js';
 import { registerLessonsRoutes } from '../features/lessons/review-routes.js';
 import { registerLessonRunRoutes } from '../features/lessons/run-routes.js';
-import type { PaperFetcher } from '../features/papers/fetcher.js';
+import type { PaperPdfLoader } from '../features/papers/pdf-loader.js';
 import { registerPaperRoutes } from '../features/papers/routes.js';
 import { registerPlacementRoutes } from '../features/placement/routes.js';
 import { registerProgressRoutes } from '../features/progress/routes.js';
@@ -39,7 +39,7 @@ export function createApiRoutes(deps: {
   content: () => Promise<ContentIndex>;
   publicLessonsMcp?: string;
   tutorProvider?: TutorProvider | null;
-  paperFetcher?: PaperFetcher;
+  loadPaperPdf: PaperPdfLoader;
   demo?: { ttlHours: number } | null;
 }) {
   const api = new Hono<ApiEnv>();
@@ -161,7 +161,7 @@ export function createApiRoutes(deps: {
   registerTutorThreadRoutes(api, { ...services, publicLessonsMcp: deps.publicLessonsMcp });
   registerPaperRoutes(api, {
     ...services,
-    paperFetcher: deps.paperFetcher,
+    loadPdf: deps.loadPaperPdf,
   });
   registerSessionsRoutes(api, services);
   registerExercisesRoutes(api, services);

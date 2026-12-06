@@ -5,6 +5,7 @@ import { tutoring } from './tutoring.js';
 export type StudyAccess = {
   learner: () => EngineLearner;
   activeQuiz: () => Promise<string | undefined>;
+  readPaperPage: (paperId: string, page: number) => Promise<EngineResult>;
 };
 const ok = (body: unknown): EngineResult => ({ status: 200, body });
 
