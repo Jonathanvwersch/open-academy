@@ -202,7 +202,7 @@ test('a learner can correct or forget their memory while other learners cannot r
 });
 
 test('approach suggestions require feedback on distinct local days and respect corrections and topic boundaries', async () => {
-  const { owner, setTime } = await workspace();
+  const { app, owner, setTime } = await workspace();
   const chat = await owner.open();
   try {
     const record = async (summary: string) => {
@@ -227,10 +227,18 @@ test('approach suggestions require feedback on distinct local days and respect c
     expect(suggested.approachEvidence).toMatchObject([
       { approach: 'worked_example', helpfulDays: 2, memoryIds: expect.arrayContaining([third]) },
     ]);
-    setTime('2026-06-09T07:01:00Z');
-    expect((await data(chat, 'tutoring_memory', { topic })).suggestedApproaches).toEqual([]);
-    expect((await data(chat, 'tutoring_memory', { topic })).memories).toHaveLength(3);
-    setTime('2026-03-09T07:01:00Z');
+    // Advance the study clock independently of the demo account's access token.
+    const future = await app.request(`${memoryPath}?${new URLSearchParams({ topic })}`, {
+      headers: {
+        cookie: owner.browser,
+        'X-Now': '2026-06-09T07:01:00Z',
+        'X-Time-Zone': 'America/Los_Angeles',
+      },
+    });
+    expect(future.status).toBe(200);
+    const expiredEvidence = await future.json();
+    expect(expiredEvidence.suggestedApproaches).toEqual([]);
+    expect(expiredEvidence.memories).toHaveLength(3);
     expect(
       (await data(chat, 'tutoring_memory', { topic: 'Macroeconomics' })).suggestedApproaches,
     ).toEqual([]);
