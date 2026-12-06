@@ -82,3 +82,4 @@ export type {
   SessionQuery,
   SessionStore,
 } from './session-store.js';
+export type { StoredStudyMemory, TutoringMemoryStore } from './tutoring-memory-store.js';

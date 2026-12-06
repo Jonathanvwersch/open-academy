@@ -21,6 +21,7 @@ import { Label } from '../../components/ui/label.js';
 import { setAppShellHint } from '../../lib/app-shell-hint.js';
 import { courseQueryKeyRoot, invalidateSessionPlanQueries } from '../course/queries.js';
 import { AiConnectionSettings } from '../tutor/connect-your-ai.js';
+import { LearnerMemorySettings } from './learner-memory-settings.js';
 import { settingsQueryOptions } from './queries.js';
 
 export function SettingsPage() {
@@ -150,6 +151,7 @@ export function SettingsPage() {
         </Card>
       </form>
       <AiConnectionSettings />
+      <LearnerMemorySettings />
       {auth?.authenticated ? (
         <Card>
           <CardHeader>

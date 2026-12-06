@@ -74,7 +74,9 @@ export function explainReviewSelection(
   const reviewOrder = new Map(trace.selectionOrder.map((conceptId, index) => [conceptId, index]));
   return conceptIds.map((conceptId) => ({
     conceptId,
-    result: trace.results.get(conceptId) ?? 'rejected:other',
+    result:
+      trace.results.get(conceptId) ??
+      (state.reviewsPaused ? 'not_candidate:reviewsPaused' : 'rejected:other'),
     ...(trace.coveringConceptIds.has(conceptId)
       ? { coveringConceptId: trace.coveringConceptIds.get(conceptId) }
       : {}),

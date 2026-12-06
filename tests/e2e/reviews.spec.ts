@@ -410,15 +410,18 @@ test('Continue reviews resumes the active session without starting another', asy
     })
     .returning();
   if (!session) throw new Error('Could not create active review session');
-  await db.insert(sessionActivities).values({
-    sessionId: session.id,
-    idx: 0,
-    kind: 'review',
-    conceptId: 'supervised-learning',
-    exerciseIds: ['sl-explain-setup'],
-    plannedMinutes: 5,
-    status: 'in_progress',
-  });
+  const [activity] = await db
+    .insert(sessionActivities)
+    .values({
+      sessionId: session.id,
+      idx: 0,
+      kind: 'review',
+      conceptId: 'supervised-learning',
+      exerciseIds: ['sl-explain-setup'],
+      plannedMinutes: 5,
+      status: 'in_progress',
+    })
+    .returning();
   const fsrs = newReviewCard(new Date('2026-01-01T12:00:00.000Z'));
   await db.insert(reviewCards).values({
     userId,
@@ -436,6 +439,15 @@ test('Continue reviews resumes the active session without starting another', asy
   await expect(continueLink).toHaveAttribute('href', `/session/${session.id}`);
   await continueLink.click();
   await expect(page).toHaveURL(`/session/${session.id}`);
+
+  const pause = await page.request.put('/api/settings/tutoring-memory', {
+    data: { action: 'pause_reviews', until: 'tonight' },
+  });
+  expect(pause.ok()).toBe(true);
+  await page.goto('/reviews');
+  await page.getByRole('button', { name: 'Review now' }).click();
+  await expect(page).toHaveURL(`/session/${session.id}?activity=${activity.id}`);
+  await expect(page.getByRole('heading', { name: 'Reviews are paused' })).toHaveCount(0);
 
   const sessions = await db
     .select({ id: studySessions.id })

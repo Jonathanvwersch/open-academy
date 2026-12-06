@@ -33,7 +33,9 @@ export function PrivacyPage() {
             <p>
               If you approve a study connection, that app can read progress across your courses,
               submit answers, start quizzes, change study settings, and save private lessons and
-              notes. Your AI provider handles your conversation under its own privacy policy.
+              notes. Connected apps share your saved tutoring preferences, feedback on teaching
+              approaches, and notes about where to resume. Your AI provider handles your
+              conversation under its own privacy policy.
             </p>
             <p>
               An app connected to a signed-in account can read, edit and export your course drafts.
@@ -41,6 +43,11 @@ export function PrivacyPage() {
               published version.
             </p>
             <h2>Your controls</h2>
+            <p>
+              Open <strong>Settings → Learner memory</strong> to inspect, correct or delete what
+              Open Academy remembers about how you like to learn. Clearing learner memory preserves
+              your course progress.
+            </p>
             <p>
               In the learner app, open <strong>Settings → Use your own AI</strong> and choose{' '}
               <strong>Disconnect</strong> to end an app’s access. Your study record stays in Open

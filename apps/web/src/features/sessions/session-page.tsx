@@ -75,7 +75,6 @@ export function SessionPage() {
   const requestedCompletedActivity = requested?.status === 'completed' ? requested : undefined;
   const shownActivity = shown ? activities.find((item) => item.id === shown.activityId) : undefined;
   const activity = shownActivity ?? chosenActivity(session, requestedActivityId);
-  const lessonQuizActive = activity?.lessonQuiz ?? false;
   const navigateToLessonStep = useCallback(
     (nextStep?: string, replace = false) => {
       const stepValue = nextStep && /^\d+$/.test(nextStep) ? Number(nextStep) : nextStep;
@@ -105,7 +104,7 @@ export function SessionPage() {
     }
   }, [activities, activity, queryClient]);
   const showingRequestedCompletedActivity = Boolean(
-    activity && activity.id === requestedCompletedActivity?.id && !lessonQuizActive,
+    activity && activity.id === requestedCompletedActivity?.id && !activity.lessonQuiz,
   );
   const labProjectId = activity?.kind === 'lab' ? activity.projectId : undefined;
   const labProjectQuery = useQuery({
@@ -361,15 +360,17 @@ export function SessionPage() {
   if (!activity || activityTitle === undefined) {
     return (
       <div className="space-y-4">
-        {sessionQuery.data.returnCourse && (
+        {session.returnCourse && (
           <Button asChild>
-            <Link to="/courses/$courseId" params={{ courseId: sessionQuery.data.returnCourse }}>
+            <Link to="/courses/$courseId" params={{ courseId: session.returnCourse }}>
               Continue your original course
             </Link>
           </Button>
         )}
         <SessionCompletion
-          xp={sessionQuery.data.xp}
+          sessionId={id}
+          deferredReviewId={session.current.deferredReviewId}
+          xp={session.xp}
           onFinish={endSession}
           finishing={endingSession}
           error={endSessionError}
@@ -433,7 +434,7 @@ export function SessionPage() {
         key={activity.id}
         conceptId={activity.conceptId}
         activityId={activity.id}
-        sessionId={id}
+        session={{ id, open: session.status === 'planned' || session.status === 'active' }}
         title={activity.conceptTitle ?? activity.conceptId}
         activityLabel={activityLabel}
         lessonLink={lessonLink}

@@ -32,7 +32,7 @@ function shiftDate(date: string, days: number): string {
 export function ReviewsPage() {
   const { data } = useSuspenseQuery(reviewsQueryOptions());
   const { data: today } = useSuspenseQuery(todayQueryOptions());
-  const startSession = useStartSession(today.sessionKind);
+  const startSession = useStartSession(today.sessionKind, today.reviewsPaused);
   const [openDates, setOpenDates] = useState<Set<string>>(() => new Set());
   const todayDate = shiftDate(data.upcoming[0]?.date ?? new Date().toISOString().slice(0, 10), -1);
   const topicsByDate = useMemo(() => {
@@ -80,7 +80,7 @@ export function ReviewsPage() {
                 </p>
               ) : null}
               <TopicGroups groups={dueDateGroups} />
-              {today.activeSessionId ? (
+              {today.activeSessionId && !today.reviewsPaused ? (
                 <Button asChild>
                   <Link to="/session/$id" params={{ id: today.activeSessionId }}>
                     Continue reviews
@@ -92,7 +92,7 @@ export function ReviewsPage() {
                   onClick={() => startSession.mutate()}
                   loading={startSession.isPending}
                 >
-                  Start reviews
+                  {today.reviewsPaused ? 'Review now' : 'Start reviews'}
                 </Button>
               )}
               {startSession.isError ? (

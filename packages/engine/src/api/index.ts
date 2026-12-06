@@ -55,3 +55,17 @@ export type {
   TutorTurn,
 } from './tutor.js';
 export { tutorLessonStages } from './tutor.js';
+export type {
+  MemorySource,
+  StudyMemory,
+  StudyMemoryFeedback,
+  StudyMemoryKind,
+  StudyMemoryNote,
+  TutoringApproach,
+  TutoringMemoryPayload,
+  TutoringMemoryRequest,
+  TutoringMemoryUpdate,
+  TutoringOverride,
+  TutoringPreferences,
+} from './tutoring-memory.js';
+export { studyMemoryTopicLabel, studyMemoryTopicLimit } from './tutoring-memory.js';

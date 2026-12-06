@@ -270,7 +270,11 @@ export function LearnPage() {
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-muted-foreground">No tasks planned for today.</p>
+                <p className="text-sm text-muted-foreground">
+                  {today.deferredReviewId
+                    ? 'Your remaining reviews are paused.'
+                    : 'No tasks planned for today.'}
+                </p>
               )}
               {!data.activeSessionId && data.choices.length > 1 ? (
                 <div className="space-y-3 border-t pt-4">

@@ -161,6 +161,7 @@ it('plans a multistep only for complete part concepts with two due topics', () =
   const topicIds = [...new Set(multistep.parts.map(({ concept }) => concept))];
   const dueState = multistepState(content, topicIds);
   const [activity] = plannedMultisteps(content, dueState);
+  expect(plannedMultisteps(content, { ...dueState, reviewsPaused: true })).toHaveLength(0);
 
   expect(activity).toMatchObject({
     kind: 'multistep',

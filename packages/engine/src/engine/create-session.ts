@@ -1,0 +1,85 @@
+import { z } from 'zod';
+import type { SessionPayload } from '../api/sessions.js';
+import { initialLearnProgress } from '../lessons/initial-learn-progress.js';
+import type { SessionPreferences } from '../planner/session-budget.js';
+import { createSession } from '../planner/session-commands.js';
+import { isScheduledReview } from '../tutor/review-preferences.js';
+import { activeSession, sessionById } from './sessions.js';
+import { standaloneSession } from './standalone-session.js';
+import { type EngineRequest, type EngineResult, respond } from './types.js';
+
+export function createSessionOperation(
+  request: EngineRequest,
+  input: unknown,
+  resume = false,
+): Promise<EngineResult> {
+  return request.store.transaction(async (tx) => {
+    await tx.lockLearner(request.userId, 'no_key_update');
+    const repo = request.freshRepo(tx, resume);
+    if (resume) {
+      const active = await activeSession({ ...request, store: tx, repo });
+      if (active.body) return active;
+    }
+    return createSessionRequest({ ...request, store: tx, repo }, input);
+  });
+}
+
+async function createSessionRequest(request: EngineRequest, input: unknown) {
+  const body = z
+    .object({
+      kind: z.enum(['weekday', 'saturday', 'sunday', 'custom']).optional(),
+      requestedReviews: z.literal(true).optional(),
+      reviewFromSessionId: z.uuid().optional(),
+      budgetMinutes: z.number().int().positive().max(600).optional(),
+      focusConceptId: z.string().optional(),
+      standaloneTopic: z.string().min(1).optional(),
+      returnCourse: z.string().optional(),
+    })
+    .safeParse(input);
+  if (!body.success) {
+    return respond({ error: 'Invalid session request', issues: body.error.issues }, 400);
+  }
+  const { store, userId, repo } = request;
+  if (body.data.standaloneTopic)
+    return standaloneSession(request, body.data.standaloneTopic, body.data.returnCourse);
+  if (body.data.requestedReviews) {
+    const review = await existingReview(request, body.data.reviewFromSessionId);
+    if (review) return review;
+  }
+  const outcome = await createSession(
+    store,
+    userId,
+    request.content,
+    request.now(),
+    request.timeZone,
+    body.data,
+    {
+      schedulerState: (date, course) => repo.schedulerState(date, course),
+      preferences: async () => ((await repo.user())?.prefs ?? {}) as SessionPreferences,
+      initialProgress: (activity, lesson) => initialLearnProgress(store, userId, activity, lesson),
+    },
+  );
+  return outcome.kind === 'created'
+    ? respond(outcome.session, 201)
+    : respond({ error: outcome.error }, outcome.kind === 'not_found' ? 404 : 409);
+}
+
+async function existingReview(request: EngineRequest, selectedId?: string) {
+  const sessionId = selectedId ?? (await request.repo.activeSession(request.now()))?.id;
+  if (!sessionId) return;
+  const result = await sessionById(request, sessionId);
+  if (result.status >= 400) return result;
+  const session = result.body as SessionPayload;
+  if (session.status !== 'active') return selectedId ? respond({ id: sessionId }) : undefined;
+  const openReviews = session.activities.filter(
+    (row) =>
+      isScheduledReview(row) &&
+      (row.status === 'in_progress' || row.status === 'planned') &&
+      (row.id === session.current.activityId || session.current.openableIds.includes(row.id)),
+  );
+  const review =
+    openReviews.find((row) => row.lastAttempt) ??
+    openReviews.find((row) => row.id === session.current.activityId) ??
+    openReviews[0];
+  if (review) return respond({ id: sessionId, reviewActivityId: review.id });
+}

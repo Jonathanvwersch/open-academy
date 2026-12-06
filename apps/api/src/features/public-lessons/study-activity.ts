@@ -10,6 +10,21 @@ export type StudyAccess = {
 };
 const ok = (body: unknown): EngineResult => ({ status: 200, body });
 
+export function endedSession(sessionId: string, session: SessionPayload): EngineResult | undefined {
+  if (session.status !== 'completed' && session.status !== 'abandoned') return;
+  const topicId = session.resumeTopicId;
+  return ok({
+    stage: 'session_ended',
+    sessionId,
+    status: session.status,
+    next: topicId ? 'study_topic' : 'next_activity',
+    arguments: topicId ? { topicId } : {},
+    instructions: topicId
+      ? 'When the learner wants to resume this lesson, call study_topic with the returned arguments. It opens the topic at its saved progress.'
+      : 'The source session has ended. When the learner wants to keep studying, call next_activity without a session ID for their current work.',
+  });
+}
+
 export async function presentQuiz(operation: Promise<EngineResult>): Promise<EngineResult> {
   const result = await operation;
   if (result.status >= 400) return result;
@@ -45,6 +60,7 @@ export async function nextActivity(
   access: StudyAccess,
   selectedSessionId?: string,
   lessonMode: 'teach' | 'check' = 'teach',
+  reviewNow = false,
 ): Promise<EngineResult> {
   const learner = access.learner();
   const quizId = await access.activeQuiz();
@@ -52,15 +68,33 @@ export async function nextActivity(
     const quiz = await presentQuiz(learner.timedQuiz({ quizId }));
     return quiz.status >= 400 ? quiz : ok({ stage: 'timed_quiz', quizId, quiz: quiz.body });
   }
-  const started = selectedSessionId
-    ? ok({ id: selectedSessionId })
-    : await learner.createSession({ body: {}, resume: true });
+  const started = reviewNow
+    ? await learner.createSession({
+        body: { requestedReviews: true, reviewFromSessionId: selectedSessionId },
+      })
+    : selectedSessionId
+      ? ok({ id: selectedSessionId })
+      : await learner.createSession({ body: {}, resume: true });
   if (started.status >= 400) return started;
-  const sessionId = (started.body as { id: string }).id;
+  const { id: sessionId, reviewActivityId } = started.body as {
+    id: string;
+    reviewActivityId?: string;
+  };
   const state = await learner.session({ sessionId });
   if (state.status >= 400) return state;
   const session = state.body as SessionPayload;
-  const activity = session.activities.find((row) => row.id === session.current.activityId);
+  const ended = endedSession(sessionId, session);
+  if (ended) return ended;
+  const currentId = reviewActivityId ?? session.current.activityId;
+  const activity = session.activities.find((row) => row.id === currentId);
+  if (!activity && session.current.deferredReviewId)
+    return ok({
+      stage: 'reviews_paused',
+      sessionId,
+      next: 'next_activity',
+      instructions:
+        'The remaining reviews are paused. Offer to study another topic or stop here. Set reviewNow only if the learner asks to review now.',
+    });
   if (!activity)
     return ok({ stage: 'session_complete', sessionId, xp: session.xp, next: 'end_session' });
   const activityId = activity.id;

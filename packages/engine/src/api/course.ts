@@ -45,7 +45,12 @@ export interface LearnPayload {
   streak: StreakPayload;
   today: Pick<
     TodayPayload,
-    'needsCourseChoice' | 'courseStart' | 'sessionKind' | 'studyCourses'
+    | 'needsCourseChoice'
+    | 'courseStart'
+    | 'sessionKind'
+    | 'studyCourses'
+    | 'deferredReviewId'
+    | 'reviewsPaused'
   > & {
     studyFinish: { atPace: string | null; atGoal: string | null };
   };

@@ -114,6 +114,8 @@ export function createEngine(options: CreateEngineOptions) {
         learn: () => call({ kind: 'learn' }),
         courseCatalog: () => call({ kind: 'courseCatalog' }),
         settings: () => call({ kind: 'settings' }),
+        tutoringMemory: (input) => call({ kind: 'tutoringMemory', ...input }),
+        updateTutoringMemory: (input) => call({ kind: 'updateTutoringMemory', ...input }),
         saveSettings: (input) => call({ kind: 'saveSettings', ...input }),
         course: (input) => call({ kind: 'course', ...input }),
         setActiveCourse: (input) => call({ kind: 'setActiveCourse', ...input }),

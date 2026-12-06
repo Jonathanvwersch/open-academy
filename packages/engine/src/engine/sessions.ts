@@ -11,67 +11,13 @@ import { attemptAllowsRetry } from '../memory/retry.js';
 import { withReviewTopics } from '../planner/home-plan.js';
 import { attemptedExerciseIdsByActivity } from '../planner/review-topics.js';
 import type { SessionPreferences } from '../planner/session-budget.js';
-import {
-  createSession,
-  replacePlannedActivities,
-  sessionActivityPayload,
-} from '../planner/session-commands.js';
+import { replacePlannedActivities, sessionActivityPayload } from '../planner/session-commands.js';
 import { updateSessionProgress } from '../planner/session-progress.js';
 import { localDateKey, xpGoalFor } from '../progress/xp.js';
+import { loadDeferredSessionReviews } from '../tutor/review-preferences.js';
 import type { EngineLearnerRepository } from './repository.js';
-import { currentActivity } from './session-current-activity.js';
-import { standaloneSession } from './standalone-session.js';
+import { closedSessionTopic, currentActivity } from './session-current-activity.js';
 import { type EngineRequest, type EngineResult, respond } from './types.js';
-
-export function createSessionOperation(
-  request: EngineRequest,
-  input: unknown,
-  resume = false,
-): Promise<EngineResult> {
-  return request.store.transaction(async (tx) => {
-    await tx.lockLearner(request.userId, 'no_key_update');
-    const repo = request.freshRepo(tx, resume);
-    if (resume) {
-      const active = await activeSession({ ...request, store: tx, repo });
-      if (active.body) return active;
-    }
-    return createSessionRequest({ ...request, store: tx, repo }, input);
-  });
-}
-
-async function createSessionRequest(request: EngineRequest, input: unknown) {
-  const body = z
-    .object({
-      kind: z.enum(['weekday', 'saturday', 'sunday', 'custom']).optional(),
-      budgetMinutes: z.number().int().positive().max(600).optional(),
-      focusConceptId: z.string().optional(),
-      standaloneTopic: z.string().min(1).optional(),
-      returnCourse: z.string().optional(),
-    })
-    .safeParse(input);
-  if (!body.success) {
-    return respond({ error: 'Invalid session request', issues: body.error.issues }, 400);
-  }
-  const { store, userId, repo } = request;
-  if (body.data.standaloneTopic)
-    return standaloneSession(request, body.data.standaloneTopic, body.data.returnCourse);
-  const outcome = await createSession(
-    store,
-    userId,
-    request.content,
-    request.now(),
-    request.timeZone,
-    body.data,
-    {
-      schedulerState: (date, course) => repo.schedulerState(date, course),
-      preferences: async () => ((await repo.user())?.prefs ?? {}) as SessionPreferences,
-      initialProgress: (activity, lesson) => initialLearnProgress(store, userId, activity, lesson),
-    },
-  );
-  return outcome.kind === 'created'
-    ? respond(outcome.session, 201)
-    : respond({ error: outcome.error }, outcome.kind === 'not_found' ? 404 : 409);
-}
 
 export async function sessionById(request: EngineRequest, sessionId: string) {
   const { store, userId, repo } = request;
@@ -228,14 +174,33 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
         };
       })[0],
   }));
-  const sessionActivities = currentActivity(serializedActivities, runStatuses, request.content);
+  const { deferred, reviewsPaused } = await loadDeferredSessionReviews(
+    session,
+    activities,
+    attemptedByActivity,
+    {
+      store,
+      userId,
+      settings: () => repo.settings(),
+      now: request.now(),
+      timeZone: request.timeZone,
+    },
+  );
+  const sessionActivities = currentActivity(serializedActivities, runStatuses, index, deferred);
   return respond({
     ...session,
+    resumeTopicId: closedSessionTopic(
+      session.status,
+      sessionActivities,
+      index,
+      runsByConcept,
+      masteryByKey,
+    ),
     returnCourse: (session.plan as { returnCourse?: string }).returnCourse,
     quizFollowUp: (session.plan as { quizFollowUp?: string }).quizFollowUp,
     xp,
-    activities: sessionActivities.activities,
-    current: sessionActivities.current,
+    ...(reviewsPaused !== undefined ? { reviewsPaused } : {}),
+    ...sessionActivities,
     serverNow: request.now(),
     tutorEnabled: request.tutorEnabled,
   });

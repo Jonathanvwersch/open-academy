@@ -65,6 +65,18 @@ export function httpRequestFor(operation: SimulatorOperation): SimulatorHttpRequ
       return { method: 'GET', path: '/courses' };
     case 'settings':
       return { method: 'GET', path: '/settings' };
+    case 'tutoringMemory': {
+      const query = new URLSearchParams();
+      for (const [key, value] of Object.entries(operation.query)) {
+        if (value !== undefined) query.set(key, value);
+      }
+      return {
+        method: 'GET',
+        path: query.size ? `/settings/tutoring-memory?${query}` : '/settings/tutoring-memory',
+      };
+    }
+    case 'updateTutoringMemory':
+      return { method: 'PUT', path: '/settings/tutoring-memory', body: operation.body };
     case 'saveSettings':
       return { method: 'PUT', path: '/settings', body: operation.body };
     case 'course':

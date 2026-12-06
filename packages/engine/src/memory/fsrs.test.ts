@@ -14,3 +14,13 @@ it('keeps the midnight cutoff specific to the instant and timezone across DST', 
   now.setTime(Date.parse(midnight));
   expect(isDueToday(midnight, now, zone)).toBe(true);
 });
+
+it.each([
+  ['Asia/Beirut', '2026-03-28T19:00:00Z', '2026-03-28T22:00:00.000Z'],
+  ['Africa/Cairo', '2026-04-23T19:00:00Z', '2026-04-23T22:00:00.000Z'],
+])(
+  'uses the first instant of the next date when midnight is skipped in %s',
+  (zone, now, expected) => {
+    expect(startOfNextCalendarDay(new Date(now), zone).toISOString()).toBe(expected);
+  },
+);

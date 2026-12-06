@@ -34,3 +34,4 @@ export { gradeExercise } from './lessons/grading/index.js';
 export { ACTIVITY_XP_SCALE, localDateKey } from './progress/xp.js';
 export { memoryStore } from './store/memory-store.js';
 export { sanitizePageContent } from './tutor/page-context.js';
+export { tutoringMemoryRequest, tutoringMemoryUpdate } from './tutor/tutoring-memory-schema.js';

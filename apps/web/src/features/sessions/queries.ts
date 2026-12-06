@@ -1,6 +1,6 @@
 import type { ActiveSessionPayload, SessionPayload, TodayPayload } from '@open-academy/engine/api';
 import { queryOptions } from '@tanstack/react-query';
-import { getJson } from '../../api/query-client.js';
+import { getJson, timeSensitiveRefetchInterval } from '../../api/query-client.js';
 
 export function chosenActivity(
   session: Pick<SessionPayload, 'activities' | 'current'>,
@@ -29,6 +29,8 @@ export const todayQueryOptions = () =>
   queryOptions({
     queryKey: ['today'] as const,
     queryFn: ({ signal }) => getJson<TodayPayload>('/api/today', 'Could not load Today', signal),
+    refetchInterval: (query) =>
+      timeSensitiveRefetchInterval(query.state.data?.reviewsPaused !== undefined),
   });
 
 export const sessionQueryOptions = (id: string) =>
@@ -40,4 +42,6 @@ export const sessionQueryOptions = (id: string) =>
         'Session not found',
         signal,
       ),
+    refetchInterval: (query) =>
+      timeSensitiveRefetchInterval(query.state.data?.reviewsPaused !== undefined),
   });

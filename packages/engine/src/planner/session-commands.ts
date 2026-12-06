@@ -12,6 +12,7 @@ import type { Id, NewRow } from '../store/core-store.js';
 import type { FlowStore } from '../store/flow-store.js';
 import type { Activity, Session, SessionStore } from '../store/session-store.js';
 import { withReviewTopics } from './home-plan.js';
+import { buildReviewActivityForConcept, collectDueReviewCards } from './review-candidates.js';
 import { planSession, replan } from './scheduler.js';
 import { type SessionPreferences, sessionBudget } from './session-budget.js';
 import type { PlannedActivity, SchedulerState } from './types.js';
@@ -66,7 +67,12 @@ export async function createSession(
   index: ContentIndex,
   now: Date,
   timeZone: string,
-  input: { kind?: Session['kind']; budgetMinutes?: number; focusConceptId?: Id },
+  input: {
+    kind?: Session['kind'];
+    budgetMinutes?: number;
+    focusConceptId?: Id;
+    requestedReviews?: true;
+  },
   reads: {
     schedulerState(now: Date, content: ContentIndex): Promise<SchedulerState>;
     preferences(): Promise<SessionPreferences>;
@@ -143,9 +149,32 @@ export async function createSession(
     availableQuiz.plannedMinutes === undefined
       ? undefined
       : { plannedMinutes: availableQuiz.plannedMinutes };
-  const plan = planSession(state, index, now, budgetMinutes, sessionKind, undefined, undefined, {
-    focusConceptId: input.focusConceptId,
-  });
+  if (input.requestedReviews) {
+    const existing = await store.listSessions(learnerId, {
+      status: 'active',
+      localDay: { date: localDateKey(now, timeZone), timeZone },
+    });
+    for (const session of existing) {
+      if (!(session.plan as { requestedReviews?: boolean } | null)?.requestedReviews) continue;
+      const activities = await store.listActivities(learnerId, { sessionIds: [session.id] });
+      if (activities.some((row) => row.status === 'planned' || row.status === 'in_progress'))
+        return {
+          kind: 'created' as const,
+          session: {
+            ...session,
+            userId: learnerId,
+            activities: activities.map((row) =>
+              sessionActivityPayload(withReviewTopics(row, index)),
+            ),
+          },
+        };
+    }
+  }
+  let plan = input.requestedReviews
+    ? requestedReviewPlan(state, index, now)
+    : planSession(state, index, now, budgetMinutes, sessionKind, undefined, undefined, {
+        focusConceptId: input.focusConceptId,
+      });
   if (
     input.focusConceptId &&
     !plan.activities.some(
@@ -156,14 +185,30 @@ export async function createSession(
   ) {
     return { kind: 'conflict' as const, error: 'No eligible exercise exists for this concept.' };
   }
-  await store.patchSessions(learnerId, { status: 'active' }, { status: 'abandoned', endedAt: now });
+  // If all remaining work is deferred, keep the original plan available to resume.
+  if (!plan.activities.length && state.reviewsPaused && !input.requestedReviews)
+    plan = planSession({ ...state, reviewsPaused: false }, index, now, budgetMinutes, sessionKind);
+  if (input.requestedReviews && !plan.activities.length)
+    return { kind: 'conflict' as const, error: 'There are no eligible review questions due now.' };
+  if (!input.requestedReviews) {
+    await store.patchSessions(
+      learnerId,
+      { status: 'active' },
+      { status: 'abandoned', endedAt: now },
+    );
+  }
   const session = await store.insertSession(learnerId, {
     kind: sessionKind,
     plannedMinutes: budgetMinutes,
     startedAt: now,
     endedAt: null,
     status: 'active',
-    plan: { activities: plan.activities, reasons: plan.reasons, schedulerVersion: '1' },
+    plan: {
+      activities: plan.activities,
+      reasons: plan.reasons,
+      schedulerVersion: '1',
+      ...(input.requestedReviews ? { requestedReviews: true } : {}),
+    },
     activeSeconds: 0,
   });
   const activities = await Promise.all(
@@ -183,6 +228,22 @@ export async function createSession(
   return { kind: 'created' as const, session: { ...session, userId: learnerId, activities } };
 }
 
+function requestedReviewPlan(state: SchedulerState, content: ContentIndex, now: Date) {
+  const reviewState = { ...state, focusSubjectId: undefined };
+  const due = collectDueReviewCards(reviewState, content, now, undefined, new Set());
+  const byDueDate = [...due.entries()].sort(
+    (left, right) =>
+      Math.min(...left[1].map((card) => Date.parse(card.dueAt))) -
+        Math.min(...right[1].map((card) => Date.parse(card.dueAt))) ||
+      left[0].localeCompare(right[0]),
+  );
+  for (const [conceptId, cards] of byDueDate) {
+    const activity = buildReviewActivityForConcept(reviewState, content, now, conceptId, cards);
+    if (activity) return { activities: [activity], reasons: [activity.reason] };
+  }
+  return { activities: [], reasons: [] };
+}
+
 export async function replacePlannedActivities(
   store: SessionStore,
   learnerId: Id,
@@ -198,7 +259,8 @@ export async function replacePlannedActivities(
 ) {
   if (
     (session.plan as { standaloneTopic?: string }).standaloneTopic ||
-    (session.plan as { quizFollowUp?: string }).quizFollowUp
+    (session.plan as { quizFollowUp?: string }).quizFollowUp ||
+    (session.plan as { requestedReviews?: boolean }).requestedReviews
   ) {
     return {
       activities: session.activities.map((activity) =>

@@ -1,81 +1,19 @@
 import type { McpServer } from '@modelcontextprotocol/server';
-import type { EngineLearner, EngineResult } from '@open-academy/engine';
-import { onScreenOptions, studyDays } from '@open-academy/engine/api';
+import { studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { currentLesson } from './current-lesson.js';
 import { presentLessonQuiz } from './lesson-quiz-turn.js';
 import { nextActivity, presentQuiz, type StudyAccess } from './study-activity.js';
 import { answer, lessonProblem, submit, target, updateLessonAnswer } from './study-answers.js';
-import { guidedResult } from './tutoring.js';
+import { read, studyTool, update, write } from './study-tool-registry.js';
 
 const id = z.string().min(1).max(256);
 const rowId = z.uuid();
 const lessonMode = z.enum(['teach', 'check']).optional();
 const lesson = { conceptId: id, activityId: rowId };
 const activity = { sessionId: rowId, activityId: rowId };
-const output = z.object({ data: z.unknown() });
-const read = {
-  readOnlyHint: true,
-  destructiveHint: false,
-  idempotentHint: true,
-  openWorldHint: false,
-};
-const write = { ...read, readOnlyHint: false, idempotentHint: false };
-const update = { ...write, destructiveHint: true };
-
-function toolResult(result: EngineResult, toolName: string) {
-  // Store records can contain the anonymous browser credential as userId. Return learner-facing data only.
-  const json = JSON.stringify(guidedResult(result, toolName), function (key, value) {
-    if (key === 'userId' || key === 'learnerId') return undefined;
-    if (key === 'options' && Array.isArray(value) && this.id && this.prompt)
-      return onScreenOptions(value, this.id);
-    return value;
-  });
-  return {
-    content: [{ type: 'text' as const, text: json ?? 'null' }],
-    ...(result.status >= 400
-      ? { isError: true }
-      : { structuredContent: { data: JSON.parse(json ?? 'null') } }),
-  };
-}
-
 export function registerStudyTools(server: McpServer, access: StudyAccess) {
-  function tool<T extends z.ZodObject>(
-    name: string,
-    title: string,
-    description: string,
-    schema: T,
-    annotations: typeof read,
-    run: (learner: EngineLearner, args: z.output<T>) => Promise<EngineResult>,
-  ) {
-    server.registerTool(
-      name,
-      {
-        title,
-        description,
-        inputSchema: schema as z.ZodObject,
-        outputSchema: output,
-        annotations,
-        _meta: { securitySchemes: [{ type: 'oauth2', scopes: ['study'] }] },
-      },
-      async (args) => {
-        try {
-          return toolResult(await run(access.learner(), args as z.output<T>), name);
-        } catch {
-          console.error('Academy study tool unavailable', name);
-          return {
-            isError: true,
-            content: [
-              {
-                type: 'text' as const,
-                text: 'Academy could not load the saved study state. Reopen the current activity before submitting again.',
-              },
-            ],
-          };
-        }
-      },
-    );
-  }
+  const tool = studyTool(server, access);
   tool(
     'choose_active_course',
     'Choose the active course',
@@ -190,10 +128,17 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     'next_activity',
     'Continue studying',
     'Start or resume study. For a lesson this defaults to teaching. Use current_lesson to work through the authored sections and worked example. Set lessonMode to check only when the learner is ready for the recorded question or explicitly asks to skip ahead. Refresh after an answer before saying what comes next. This returns Explain it separately from the quiz.',
-    z.strictObject({ sessionId: rowId.optional(), lessonMode }),
+    z.strictObject({
+      sessionId: rowId.optional(),
+      lessonMode,
+      reviewNow: z
+        .literal(true)
+        .optional()
+        .describe('Only when the learner explicitly asks to review now despite a pause.'),
+    }),
     { ...write, idempotentHint: true },
-    (l, { sessionId, lessonMode }) =>
-      nextActivity({ ...access, learner: () => l }, sessionId, lessonMode),
+    (l, { sessionId, lessonMode, reviewNow }) =>
+      nextActivity({ ...access, learner: () => l }, sessionId, lessonMode, reviewNow),
   );
   tool(
     'submit_answer',

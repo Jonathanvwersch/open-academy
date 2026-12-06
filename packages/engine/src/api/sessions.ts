@@ -21,6 +21,8 @@ export interface TodayPayload {
   quizOffer?: { xpBalance: number; plannedMinutes: number | null; active: boolean };
   sessionKind: 'weekday' | 'saturday' | 'sunday';
   activeSessionId: string | null;
+  deferredReviewId?: string;
+  reviewsPaused?: boolean;
   plan: {
     activities: Array<{
       kind: string;
@@ -93,9 +95,13 @@ export interface ActiveSessionPayload {
 }
 
 export interface SessionPayload {
+  status: 'planned' | 'active' | 'completed' | 'abandoned';
+  resumeTopicId?: string;
+  reviewsPaused?: boolean;
   activities: SessionActivity[];
   current: {
     activityId?: string;
+    deferredReviewId?: string;
     completedFinalId?: string;
     openableIds: string[];
   };

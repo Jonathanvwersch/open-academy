@@ -32,6 +32,7 @@ import { quizOffer } from '../quizzes/quiz-offer.js';
 import type { CourseProjectProgress, CourseStore } from '../store/course-store.js';
 import type { LessonRun } from '../store/lesson-store.js';
 import type { Activity, Session } from '../store/session-store.js';
+import { isScheduledReview, loadDeferredSessionReviews } from '../tutor/review-preferences.js';
 import type { CourseReader } from './course-reader.js';
 import { replanSessionActivities } from './progress-commands.js';
 import type { ContentIndex } from './types.js';
@@ -111,13 +112,34 @@ export async function getLearnHomeActivities({
     });
     activeSession = await reader.session(activeSession.id);
   }
-  const candidates =
+  const allCandidates =
     activeSession?.activities.filter(
       (activity) =>
         sessionActivityIsInContent(index, activity) &&
         ((activity.status !== 'planned' && activity.status !== 'in_progress') ||
           labActivityReady(activity, masteryByKey, lessonRunState, index)),
     ) ?? [];
+  const inProgressReviewActivityIds = allCandidates
+    .filter((row) => isScheduledReview(row) && row.status === 'in_progress')
+    .map((row) => row.id);
+  const attemptedExerciseIdsByActivity = inProgressReviewActivityIds.length
+    ? groupAttemptedExerciseIdsByActivity(
+        await store.listActivityAttemptKeys(userId, inProgressReviewActivityIds),
+      )
+    : new Map<string, Set<string>>();
+  const { deferred, reviewsPaused } = await loadDeferredSessionReviews(
+    activeSession,
+    allCandidates,
+    attemptedExerciseIdsByActivity,
+    {
+      store,
+      userId,
+      settings: () => reader.settings(),
+      now,
+      timeZone,
+    },
+  );
+  const candidates = allCandidates.filter((row) => !deferred.has(row.id));
   const pendingRuns = candidates.flatMap((activity) => {
     if (!uncontinuedLesson(activity) || !activity.conceptId) return [];
     const run = runsByConcept.get(activity.conceptId);
@@ -161,16 +183,8 @@ export async function getLearnHomeActivities({
   const activeActivities = candidates.filter(
     (activity) => activity.status === 'planned' || activity.status === 'in_progress',
   );
-  const inProgressReviewActivityIds = activeActivities
-    .filter((activity) => activity.kind === 'review' && activity.status === 'in_progress')
-    .map((activity) => activity.id);
-  const attemptedExerciseIdsByActivity = inProgressReviewActivityIds.length
-    ? groupAttemptedExerciseIdsByActivity(
-        await store.listActivityAttemptKeys(userId, inProgressReviewActivityIds),
-      )
-    : new Map<string, Set<string>>();
   const activeSessionId =
-    activeSession && (activeSession.activities.length === 0 || selected)
+    activeSession && (activeSession.activities.length === 0 || selected || deferred.size)
       ? (active?.id ?? null)
       : null;
   const activities: Array<Activity | PlannedActivity> = activeSessionId
@@ -410,6 +424,8 @@ export async function getLearnHomeActivities({
     choices,
     doneToday,
     activeSessionId,
+    deferredReviewId: deferred.values().next().value,
+    reviewsPaused: reviewsPaused ?? schedulerState?.reviewsPaused,
   };
 }
 

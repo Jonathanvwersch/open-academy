@@ -138,6 +138,8 @@ export function generateCandidates(
     }
   }
 
+  if (state.reviewsPaused) return candidates;
+
   const dueCardsByConcept = collectDueReviewCards(
     state,
     content,
