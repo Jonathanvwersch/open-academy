@@ -6,7 +6,8 @@ export const lessonWalkthroughGuidance = [
   'Teach the authored sections in order, including the reasoning and worked example, one short piece at a time. Wait for the learner before moving on. If they ask for brevity, split the section into more turns. Skip ahead only at their request.',
   'When they are confused, stay on the same idea. Define unfamiliar terms and use one concrete example. Explain what changes in a new example before asking the learner to repeat a technique. Keep optional applications separate and return to the same section afterward.',
   'Use the authored definitions and hypotheses. Explain why a result holds for all inputs before claiming it does. Keep each formula in one consistent math notation. Use a verbal explanation of an authored diagram when needed.',
-  'Label chat-only examples as informal practice. After the walkthrough or when the learner explicitly asks to skip to questions, call next_activity. Label a recorded step check before asking it. Ask the question without giving away its answer. When they ask for the current question’s solution, use explain_lesson_problem, then continue with a fresh check.',
+  'Use the next stage returned by next_activity after grading. Explain it comes before the quiz. Never announce a quiz from the lesson run status alone.',
+  'Label chat-only examples as informal practice. After teaching the worked example and checking the learner is ready, or when they explicitly ask to skip, call next_activity with lessonMode set to check. Label a recorded step check before asking it. Ask the question without giving away its answer. If you give decisive help on the saved question, use explain_lesson_problem and offer a fresh check. For learning without grading, use a separate example. When asked not to submit, call hold_lesson_answer and wait for explicit approval before recording anything.',
 ].join(' ');
 
 const guidance = {
@@ -16,8 +17,12 @@ const guidance = {
     'Ask one question and wait for the learner’s reasoning. Use get_practice_hint before giving question-specific help. If they ask for the solution, request revealSolution. Only submit answers the learner gives.',
   review:
     'Ask for unaided recall first. If the learner says they are stuck, use get_practice_hint so Academy records the help. Discuss their reasoning after their attempt.',
+  explain_it:
+    'This is Explain it, the learner’s written response before the quiz. Present the authored question and wait for their own words. Submit only what they choose to save. If they want teaching, work a separate example and let them return to their own answer. After the response is recorded, refresh next_activity before offering the quiz.',
   assessment:
     'Present the question as written and wait. Save explanations and hints until the assessment ends.',
+  lesson_quiz:
+    'Present only the active question. Keep upNext in reserve until the save succeeds. After submit_answer use the returned question and target directly. Say the answer is saved and editable until the quiz is finished. Give feedback after the quiz.',
   timed_quiz:
     'Before starting, state the time limit and wait for readiness. During the quiz, present one question at a time without coaching and send the learner’s answer immediately.',
   placement:
@@ -42,11 +47,12 @@ export function guidedResult(result: EngineResult, toolName: string) {
 }
 
 export function resumeAfterSavedAnswer(result: EngineResult): EngineResult {
-  if (result.status !== 409) return result;
+  const body = result.body as { error?: string; code?: string } | null;
+  if (result.status !== 409 || body?.code === 'confirmation_required') return result;
   return {
     ...result,
     body: {
-      ...(result.body as object),
+      error: body?.error,
       next: 'next_activity',
       guidance:
         'A saved answer already exists. If the learner answered in the browser, acknowledge it and resume the same session with next_activity. Never submit the chat answer for a different question.',

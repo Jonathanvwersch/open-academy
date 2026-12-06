@@ -1,5 +1,6 @@
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
 import type { LessonRunPayload, QuizPayload, SessionPayload } from '@open-academy/engine/api';
+import { lessonQuizTurn } from './lesson-quiz-turn.js';
 import { tutoring } from './tutoring.js';
 
 export type StudyAccess = {
@@ -39,6 +40,7 @@ export async function presentQuiz(operation: Promise<EngineResult>): Promise<Eng
 export async function nextActivity(
   access: StudyAccess,
   selectedSessionId?: string,
+  lessonMode: 'teach' | 'check' = 'teach',
 ): Promise<EngineResult> {
   const learner = access.learner();
   const quizId = await access.activeQuiz();
@@ -86,7 +88,19 @@ export async function nextActivity(
     const { run } = lesson.body as LessonRunPayload;
     if (!run) return { status: 409, body: { error: 'Lesson could not be started.' } };
     const question = run.pendingPracticeProblem ?? run.pendingProblem;
-    if (question)
+    if (question) {
+      const stepProgress = run.points.find(({ id }) => id === question.knowledgePointId);
+      const point = run.currentPoint;
+      const teaching = point && { id: point.id, title: point.title };
+      if (lessonMode === 'teach' && !run.pendingPracticeProblem)
+        return ok({
+          ...ref,
+          stage: 'lesson_walkthrough',
+          teaching,
+          stepProgress,
+          next: 'current_lesson',
+        });
+
       return ok({
         ...ref,
         stage: 'lesson_question',
@@ -95,27 +109,17 @@ export async function nextActivity(
           : run.pendingProblem?.applicationCheck
             ? 'application_check'
             : 'step_check',
-        stepProgress: run.points.find(({ id }) => id === question.knowledgePointId),
+        stepProgress,
         tutoring: tutoring('lesson'),
-        teaching: run.currentPoint,
+        teaching,
+        submissionHeld: question.mcpSubmissionHeld ?? false,
         question: question.exercise,
         target: { kind: 'lesson', activityId, conceptId, problemId: question.id },
         next: 'submit_answer',
       });
-    const current = run.quiz.current;
-    if (current) {
-      const item = current.items.find((row) => !row.answered && !row.locked && row.exercise);
-      return item
-        ? ok({
-            ...ref,
-            stage: 'lesson_quiz',
-            tutoring: tutoring('assessment'),
-            question: item.exercise,
-            target: { kind: 'lesson_quiz', activityId, conceptId, itemId: item.id },
-            next: 'submit_answer',
-          })
-        : ok({ ...ref, stage: 'lesson_quiz_finished', next: 'finish_lesson_quiz' });
     }
+    const current = run.quiz.current;
+    if (current) return ok({ ...ref, ...lessonQuizTurn(current, { activityId, conceptId }) });
     if (run.status === 'needs_retry' || run.quiz.reviewRequired.length)
       return ok({
         ...ref,
@@ -137,7 +141,7 @@ export async function nextActivity(
       });
     return ok({
       ...ref,
-      stage: 'lesson_step_finished',
+      stage: run.status === 'quiz' ? 'explain_it_ready' : 'lesson_step_finished',
       result: run.quiz.last,
       next: 'advance_activity',
       action: 'continue',
@@ -171,6 +175,10 @@ export async function nextActivity(
   }
   if (activity.exerciseId) {
     const exercise = await learner.exercise({ id: activity.exerciseId });
+    const explainIt =
+      activity.kind === 'learn' &&
+      activity.progress.lessonRunnerContinued &&
+      (exercise.body as { type?: string } | null)?.type === 'explain';
     const mode =
       activity.kind === 'quick_check'
         ? 'assessment'
@@ -181,8 +189,8 @@ export async function nextActivity(
       ? exercise
       : ok({
           ...ref,
-          stage: 'question',
-          tutoring: tutoring(mode),
+          stage: explainIt ? 'explain_it' : 'question',
+          tutoring: tutoring(explainIt ? 'explain_it' : mode),
           context: activity.multistep,
           question: exercise.body,
           target: {

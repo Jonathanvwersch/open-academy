@@ -160,6 +160,7 @@ test('MCP extends one learner’s existing course with validated teaching conten
       .returning();
     const active = await data(client, 'study_topic', {
       topicId: 'derivatives',
+      lessonMode: 'check',
       returnCourse: courseId,
     });
     expect(active).toMatchObject({
@@ -209,7 +210,9 @@ test('MCP extends one learner’s existing course with validated teaching conten
         text: expect.stringContaining('The course changed since you read it'),
       }),
     ]);
-    expect(await data(client, 'next_activity', { sessionId: active.sessionId })).toMatchObject({
+    expect(
+      await data(client, 'next_activity', { sessionId: active.sessionId, lessonMode: 'check' }),
+    ).toMatchObject({
       conceptId: 'derivatives',
       sessionId: active.sessionId,
       activityId: active.activityId,

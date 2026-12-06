@@ -32,6 +32,7 @@ export type LessonProblem = {
   practiceOnly: boolean;
   applicationCheck?: boolean;
   assisted: boolean;
+  mcpSubmissionHeld?: boolean;
   servedAt: Date;
   answeredAt: Date | null;
   correct: number | null;

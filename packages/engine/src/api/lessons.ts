@@ -71,6 +71,7 @@ export interface LessonRunPayload {
     };
     pendingProblem?: {
       applicationCheck?: boolean;
+      mcpSubmissionHeld?: boolean;
       id: string;
       knowledgePointId: string;
       round: number;
@@ -80,6 +81,7 @@ export interface LessonRunPayload {
       exercise: ClientExercise;
     };
     pendingPracticeProblem?: {
+      mcpSubmissionHeld?: boolean;
       id: string;
       knowledgePointId: string;
       round: number;

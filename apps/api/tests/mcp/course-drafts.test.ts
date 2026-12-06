@@ -320,7 +320,7 @@ test('a signed-in author can build via MCP and publish from the browser preview'
       expect((await app.request(enrolledApiPath, { headers: { cookie: otherGuest } })).status).toBe(
         404,
       );
-      const started = await data(studyClient, 'study_topic', { topicId });
+      const started = await data(studyClient, 'study_topic', { topicId, lessonMode: 'check' });
       expect(started).toMatchObject({ conceptId: topicId, stage: 'lesson_question' });
       const originalAnswer = (id: string) => answerFor(content, id.split('--').at(-1) ?? id);
       expect(
@@ -338,7 +338,7 @@ test('a signed-in author can build via MCP and publish from the browser preview'
       const resumed = await learner.open();
       try {
         const { sessionId, activityId } = started;
-        let next = await data(resumed, 'next_activity', { sessionId });
+        let next = await data(resumed, 'next_activity', { sessionId, lessonMode: 'check' });
         expect(next).toMatchObject({ sessionId, conceptId: topicId });
         expect(next.target).not.toEqual(started.target);
         for (let turn = 0; turn < 30 && next.next !== 'finish_lesson_quiz'; turn++) {
@@ -373,7 +373,7 @@ test('a signed-in author can build via MCP and publish from the browser preview'
             default:
               throw new Error('Unexpected course step: ' + next.next);
           }
-          next = await data(resumed, 'next_activity', { sessionId });
+          next = await data(resumed, 'next_activity', { sessionId, lessonMode: 'check' });
         }
         expect(next.next).toBe('finish_lesson_quiz');
         const completed = await data(resumed, 'finish_lesson_quiz', {

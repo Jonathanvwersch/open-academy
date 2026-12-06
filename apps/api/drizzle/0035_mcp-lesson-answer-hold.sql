@@ -1,0 +1,1 @@
+ALTER TABLE "lesson_problems" ADD COLUMN "mcp_submission_held" boolean DEFAULT false NOT NULL;

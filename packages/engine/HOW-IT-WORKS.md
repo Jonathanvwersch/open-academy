@@ -346,4 +346,8 @@ The first answer to each part sets that part's review rating: Good when correct 
 
 The session keeps the context above the current part and links to that part's lesson. On a small screen, the context can collapse. The tutor follows the same rules as for a review question. The simulator answers each part using the learner's skill for its topic and checks that every multistep topic is complete before it is offered. **[Ours]**
 
+The connected AI gets the current question and one upcoming question for an open lesson quiz. Saving or editing an answer returns the updated pair. The quiz grades the answers when the learner finishes it.
+
+When a learner asks the connected AI to hold a lesson question, Academy saves the hold on that question without saving an answer. The connected AI needs the learner's explicit permission to submit an answer or record assistance after the hold. The learner can still answer directly in the app.
+
 When a learner asks their connected AI to explain the current lesson practice problem, Academy marks it as assisted and shows the worked solution. This earns no credit and does not count as a wrong answer. The learner can continue with another practice problem.
