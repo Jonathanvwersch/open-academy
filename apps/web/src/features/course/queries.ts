@@ -17,7 +17,7 @@ export const learnQueryOptions = () =>
     queryKey: ['learn'] as const,
     queryFn: ({ signal }) => getJson<LearnPayload>('/api/learn', 'Could not load Learn', signal),
     refetchInterval: (query) =>
-      timeSensitiveRefetchInterval(query.state.data?.today.reviewsPaused !== undefined),
+      timeSensitiveRefetchInterval(query.state.data?.today?.reviewsPaused !== undefined),
   });
 
 export const courseQueryKeyRoot = ['course'] as const;
