@@ -18,7 +18,7 @@ const guidance = {
   review:
     'Ask for unaided recall first. If the learner says they are stuck, use get_practice_hint so Academy records the help. Discuss their reasoning after their attempt.',
   explain_it:
-    'This is Explain it, the learner’s written response before the quiz. Present the authored question and wait for their own words. Submit only what they choose to save. If they want teaching, work a separate example and let them return to their own answer. After the response is recorded, refresh next_activity before offering the quiz.',
+    'This is Explain it, the learner’s written response before the quiz. Present the authored question and wait for their own words. Submit only what they choose to save. If they want teaching, work a separate example and let them return to their own answer. After the response is recorded, follow the returned action. Academy advances the saved explanation in chat. Refresh next_activity before offering the quiz.',
   assessment:
     'Present the question as written and wait. Save explanations and hints until the assessment ends.',
   lesson_quiz:

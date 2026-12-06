@@ -17,6 +17,7 @@ import {
 import type { LessonRuntime } from '../lessons/run-recovery.js';
 import type { LessonGrader } from '../lessons/run-types.js';
 import { applyMastery } from '../memory/mastery-service.js';
+import { continueActivityOperation } from './sessions.js';
 import { type EngineRequest, type EngineResult, respond } from './types.js';
 
 function runtime(request: EngineRequest): LessonRuntime {
@@ -105,7 +106,9 @@ export async function lessonOperation(
         durationMs: z.number().int().nonnegative().optional(),
       })
       .safeParse(input),
-    submitLessonQuiz: z.object({ activityId: z.string().optional() }).safeParse(input),
+    submitLessonQuiz: z
+      .object({ activityId: z.string().optional(), completeActivity: z.literal(true).optional() })
+      .safeParse(input),
   }[kind];
   if (!parsed.success) {
     const errors = {
@@ -283,10 +286,23 @@ export async function lessonOperation(
         return respond({ error: 'A saved quiz answer could not be graded' }, 422);
       }
       const run = await state(result.runId);
+      const complete = body.completeActivity === true;
+      const activityCompleted = Boolean(
+        complete &&
+          sessionId &&
+          body.activityId &&
+          run?.status === 'completed' &&
+          (
+            await continueActivityOperation(request, sessionId, body.activityId, {
+              after: 'lesson_complete',
+            })
+          ).status === 200,
+      );
       return respond({
         run,
         course: await course(),
         xpAwarded: result.kind === 'submitted' ? result.xpAwarded : 0,
+        ...(complete ? { activityCompleted, next: 'next_activity' } : {}),
       });
     }
   }

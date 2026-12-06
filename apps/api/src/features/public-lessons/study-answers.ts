@@ -1,4 +1,5 @@
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
+import type { AttemptResponse, SessionPayload } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { presentLessonQuiz } from './lesson-quiz-turn.js';
 import { presentQuiz } from './study-activity.js';
@@ -20,6 +21,13 @@ const practiceMode = z.enum(['practice', 'review', 'assessment']);
 export const target = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('lesson'), ...lesson, problemId: rowId }),
   z.strictObject({ kind: z.literal('lesson_quiz'), ...lesson, itemId: rowId }),
+  z.strictObject({
+    kind: z.literal('explain_it'),
+    sessionId: rowId,
+    activityId: rowId,
+    exerciseId: id,
+    expectedAttempt: z.int().positive(),
+  }),
   z.strictObject({
     kind: z.literal('exercise'),
     exerciseId: id,
@@ -64,6 +72,8 @@ export async function submit(
         learner.answerLessonQuiz({ conceptId: to.conceptId, body: { ...to, answer } }),
         { conceptId: to.conceptId, activityId: to.activityId },
       );
+    case 'explain_it':
+      return submitExplanation(learner, to, answer);
     case 'exercise':
       return learner.exerciseAttempt({ body: { ...to, answer } });
     case 'timed_quiz':
@@ -79,6 +89,37 @@ export async function submit(
         body: { exerciseId: to.exerciseId, answer },
       });
   }
+}
+
+async function submitExplanation(
+  learner: EngineLearner,
+  question: Extract<z.infer<typeof target>, { kind: 'explain_it' }>,
+  answer: z.infer<typeof answerSchema>,
+): Promise<EngineResult> {
+  const { sessionId, activityId, exerciseId, expectedAttempt } = question;
+  const result = await learner.exerciseAttempt({
+    body: { activityId, exerciseId, expectedAttempt, mode: 'practice', answer },
+  });
+  const feedback = result.body as AttemptResponse;
+  if (result.status >= 400 || !feedback.attemptId) return result;
+
+  const state = await learner.session({ sessionId });
+  const finalSaved =
+    state.status < 400 && (state.body as SessionPayload).current.completedFinalId === activityId;
+  if (!finalSaved) return { ...result, body: { ...feedback, next: 'next_activity' } };
+
+  const continued = await learner.continueActivity({
+    sessionId,
+    activityId,
+    body: { after: 'final' },
+  });
+  return {
+    ...result,
+    body:
+      continued.status < 400
+        ? { ...feedback, explanationContinued: true, next: 'next_activity' }
+        : { ...feedback, next: 'advance_activity', action: 'after_final', sessionId, activityId },
+  };
 }
 
 function savedLessonAnswer(result: EngineResult): EngineResult {

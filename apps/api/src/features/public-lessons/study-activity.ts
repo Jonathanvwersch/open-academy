@@ -68,6 +68,16 @@ export async function nextActivity(
     title: activity.conceptTitle,
     kind: activity.kind,
   };
+  async function completeSavedLesson() {
+    const result = await learner.continueActivity({
+      sessionId,
+      activityId,
+      body: { after: 'lesson_complete' },
+    });
+    return result.status >= 400
+      ? result
+      : ok({ ...ref, stage: 'lesson_completed', activityCompleted: true, next: 'next_activity' });
+  }
   if (activity.kind === 'mixed_quiz') {
     return ok({
       ...ref,
@@ -120,6 +130,11 @@ export async function nextActivity(
     }
     const current = run.quiz.current;
     if (current) return ok({ ...ref, ...lessonQuizTurn(current, { activityId, conceptId }) });
+    if (
+      run.status === 'completed' &&
+      activity.exerciseIds.every((id) => activity.progress.completedExerciseIds?.includes(id))
+    )
+      return completeSavedLesson();
     if (run.status === 'needs_retry' || run.quiz.reviewRequired.length)
       return ok({
         ...ref,
@@ -147,7 +162,12 @@ export async function nextActivity(
       action: 'continue',
     });
   }
-  if (session.current.completedFinalId === activityId)
+  if (session.current.completedFinalId === activityId) {
+    if (conceptId && !activity.lessonQuiz) {
+      const saved = await learner.lessonRun({ conceptId, activityId });
+      if (saved.status < 400 && (saved.body as LessonRunPayload).run?.status === 'completed')
+        return completeSavedLesson();
+    }
     return ok({
       ...ref,
       stage: 'final_answer_saved',
@@ -155,6 +175,7 @@ export async function nextActivity(
       next: 'advance_activity',
       action: 'after_final',
     });
+  }
   if (
     activity.kind === 'learn' &&
     conceptId &&
@@ -194,10 +215,9 @@ export async function nextActivity(
           context: activity.multistep,
           question: exercise.body,
           target: {
-            kind: 'exercise',
+            ...(explainIt ? { kind: 'explain_it', sessionId } : { kind: 'exercise', mode }),
             activityId,
             exerciseId: activity.exerciseId,
-            mode,
             expectedAttempt:
               activity.lastAttempt?.exerciseId === activity.exerciseId
                 ? (activity.lastAttempt.attemptNo ?? 0) + 1

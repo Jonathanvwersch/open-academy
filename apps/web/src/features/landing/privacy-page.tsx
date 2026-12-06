@@ -36,8 +36,9 @@ export function PrivacyPage() {
               notes. Your AI provider handles your conversation under its own privacy policy.
             </p>
             <p>
-              If you separately enable course editing, that app can read, edit, export, and publish
-              your course drafts. Published versions can be read by anyone with the link.
+              An app connected to a signed-in account can read, edit and export your course drafts.
+              Publishing requires your approval in Open Academy. Anyone with the link can read a
+              published version.
             </p>
             <h2>Your controls</h2>
             <p>

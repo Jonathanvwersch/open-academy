@@ -31,27 +31,11 @@ function ConnectYourAi({ path }: { path: string }) {
   const connections = useQuery({
     queryKey: connectionsKey,
     queryFn: ({ signal }) =>
-      getJson<Array<{ id: string; name: string; authorEnabled: boolean }>>(
+      getJson<Array<{ id: string; name: string }>>(
         '/api/mcp/connections',
         'Could not load connected apps.',
         signal,
       ),
-  });
-  const editing = useMutation({
-    mutationFn: async ({ id, authorEnabled }: { id: string; authorEnabled: boolean }) => {
-      const res = await apiFetch(`/api/mcp/connections/${encodeURIComponent(id)}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ authorEnabled }),
-      });
-      if (!res.ok)
-        throw new Error(
-          res.status === 403
-            ? 'Sign in to enable course editing.'
-            : 'Could not change course editing permission.',
-        );
-    },
-    onSuccess: () => client.invalidateQueries({ queryKey: connectionsKey }),
   });
   const disconnect = useMutation({
     mutationFn: async (id: string) => {
@@ -93,42 +77,29 @@ function ConnectYourAi({ path }: { path: string }) {
         <section className="space-y-2 border-t pt-4">
           <h3 className="font-heading font-medium">Connected apps</h3>
           <ul className="divide-y">
-            {connections.data.map(({ id, name, authorEnabled }) => (
+            {connections.data.map(({ id, name }) => (
               <li
                 key={id}
                 className="flex flex-col items-start gap-2 py-2 sm:flex-row sm:items-center sm:justify-between"
               >
                 <span className="min-w-0 break-words">{name}</span>
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant={authorEnabled ? 'outline' : 'default'}
-                    disabled={editing.isPending}
-                    onClick={() => editing.mutate({ id, authorEnabled: !authorEnabled })}
-                  >
-                    {authorEnabled ? 'Remove course editing' : 'Allow course editing'}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="destructive"
-                    size="sm"
-                    disabled={disconnect.isPending}
-                    onClick={() => disconnect.mutate(id)}
-                    aria-label={`Disconnect ${name}`}
-                  >
-                    Disconnect
-                  </Button>
-                </div>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  size="sm"
+                  disabled={disconnect.isPending}
+                  onClick={() => disconnect.mutate(id)}
+                  aria-label={`Disconnect ${name}`}
+                >
+                  Disconnect
+                </Button>
               </li>
             ))}
           </ul>
         </section>
       ) : null}
-      {editing.error || connections.error || disconnect.error ? (
-        <p role="alert">
-          {editing.error?.message ?? connections.error?.message ?? disconnect.error?.message}
-        </p>
+      {connections.error || disconnect.error ? (
+        <p role="alert">{connections.error?.message ?? disconnect.error?.message}</p>
       ) : null}
     </div>
   );

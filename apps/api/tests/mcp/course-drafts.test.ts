@@ -3,15 +3,15 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { parseCourses } from '@open-academy/engine/node';
 import { answerFor } from '@open-academy/engine/simulator';
-import { eq } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { mcpGrants, users } from '../../src/db/schema.js';
+import { sessionActivities, studySessions, users } from '../../src/db/schema.js';
 import { repositoryPath } from '../../src/paths.js';
-import { createTestGoogle } from '../auth/google-fixture.js';
+import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -21,21 +21,28 @@ afterAll(async () => {
 });
 test('an author can revise, preview and export private course drafts', async () => {
   const dir = repositoryPath('tests', 'fixtures', 'content');
+  const google = await createTestGoogle();
   const app = createApp({
     db,
+    auth: google.auth,
     content: await loadContent(dir),
     demo: { ttlHours: 24 },
     tutorProvider: null,
   });
-  const owner = await connect(app),
-    other = await connect(app);
-  const x = await owner.open(),
-    y = await other.open();
+  const guest = await (await connect(app)).open();
   try {
-    await db
-      .update(mcpGrants)
-      .set({ authorEnabled: true })
-      .where(eq(mcpGrants.userId, owner.userId));
+    expect(
+      (await call(guest, 'save_course_draft', { title: 'Guest draft', files: {} })).isError,
+    ).toBe(true);
+  } finally {
+    await guest.close();
+  }
+  const subjects = [randomUUID(), randomUUID()];
+  const owner = await connect(app, 'allow', await signInWithTestGoogle(app, google, subjects[0]));
+  const other = await connect(app, 'allow', await signInWithTestGoogle(app, google, subjects[1]));
+  const x = await owner.open();
+  const y = await other.open();
+  try {
     const lesson = await data(x, 'save_private_lesson', {
       lesson: {
         title: 'Map scales',
@@ -87,14 +94,10 @@ test('an author can revise, preview and export private course drafts', async () 
     expect((await app.request(`/api/course-releases/${saved.id}/${saved.revision}`)).status).toBe(
       404,
     );
-    await db
-      .update(mcpGrants)
-      .set({ authorEnabled: false })
-      .where(eq(mcpGrants.userId, owner.userId));
-    expect((await call(x, 'open_draft', { id: saved.id })).isError).toBe(true);
   } finally {
     await x.close();
     await y.close();
+    await db.delete(users).where(inArray(users.googleSubject, subjects));
   }
 }, 60000);
 
@@ -102,26 +105,7 @@ test('a signed-in author can build via MCP and publish from the browser preview'
   const subject = randomUUID();
   const google = await createTestGoogle();
   const app = createApp({ db, auth: google.auth, demo: { ttlHours: 24 }, tutorProvider: null });
-  const challenge = await app.request('/api/auth/google/challenge', { method: 'POST' });
-  const { nonce } = await challenge.json();
-  const signIn = await app.request('/api/auth/google', {
-    method: 'POST',
-    headers: {
-      cookie: challenge.headers.getSetCookie()[0].split(';')[0],
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      nonce,
-      credential: await google.token(nonce, subject),
-      intent: 'signin',
-    }),
-  });
-  expect(signIn.status).toBe(200);
-  const cookie = signIn.headers
-    .getSetCookie()
-    .find((value) => value.startsWith('academy_session='))
-    ?.split(';')[0];
-  if (!cookie) throw new Error('Missing signed-in browser session');
+  const cookie = await signInWithTestGoogle(app, google, subject);
   const author = await connect(app, 'allow', cookie);
   const client = await author.open();
   try {
@@ -131,15 +115,8 @@ test('a signed-in author can build via MCP and publish from the browser preview'
     });
     const connections = await app.request('/api/mcp/connections', { headers: { cookie } });
     const [connection] = await connections.json();
-    const setEditing = (authorEnabled: boolean) =>
-      app.request('/api/mcp/connections/' + connection.id, {
-        method: 'PUT',
-        headers: { cookie, 'content-type': 'application/json' },
-        body: JSON.stringify({ authorEnabled }),
-      });
+    expect(connection).toMatchObject({ id: expect.any(String), name: expect.any(String) });
     const title = 'Scale drawings';
-    expect((await call(client, 'save_course_draft', { title, files: {} })).isError).toBe(true);
-    expect((await setEditing(true)).status).toBe(204);
     const lesson = await data(client, 'save_private_lesson', {
       lesson: {
         title,
@@ -381,6 +358,38 @@ test('a signed-in author can build via MCP and publish from the browser preview'
           activityId,
         });
         expect(completed.run.quiz.last.attemptId).toBeTruthy();
+        expect(completed.activityCompleted).toBe(true);
+        const [activity] = await db
+          .select()
+          .from(sessionActivities)
+          .where(eq(sessionActivities.id, activityId));
+        expect(activity.status).toBe('completed');
+        // An older client graded both pieces without continuing the saved explanation.
+        await db
+          .update(studySessions)
+          .set({ status: 'active', endedAt: null })
+          .where(eq(studySessions.id, sessionId));
+        await db
+          .update(sessionActivities)
+          .set({
+            status: 'in_progress',
+            completedAt: null,
+            progress: {
+              ...(activity.progress as object),
+              finalQuestionContinued: false,
+              quizContinued: false,
+            },
+          })
+          .where(eq(sessionActivities.id, activityId));
+        expect(await data(resumed, 'next_activity', { sessionId })).toMatchObject({
+          stage: 'lesson_completed',
+          activityCompleted: true,
+        });
+        const replayed = await data(resumed, 'finish_lesson_quiz', {
+          conceptId: topicId,
+          activityId,
+        });
+        expect(replayed).toMatchObject({ xpAwarded: 0, activityCompleted: true });
         const browserProgress = await (
           await app.request('/api' + enrolled.path, { headers: browser })
         ).json();
@@ -418,8 +427,12 @@ test('a signed-in author can build via MCP and publish from the browser preview'
       await studyClient.close();
     }
 
-    expect((await setEditing(false)).status).toBe(204);
-    expect((await call(client, 'publish_course', ready)).isError).toBe(true);
+    const disconnected = await app.request('/api/mcp/connections/' + connection.id, {
+      method: 'DELETE',
+      headers: { cookie },
+    });
+    expect(disconnected.status).toBe(204);
+    await expect(call(client, 'publish_course', ready)).rejects.toThrow('Connect your learner');
   } finally {
     await client.close();
     await db.delete(users).where(eq(users.googleSubject, subject));

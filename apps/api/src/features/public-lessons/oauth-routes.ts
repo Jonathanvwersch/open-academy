@@ -232,7 +232,7 @@ export function registerConnectorConsent(
                 <p><strong>${client.name}</strong> can read your course progress, update study settings, save private lessons and notes, submit answers, and start quizzes.</p>
                 ${
                   signedIn
-                    ? html`<p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`
+                    ? html`<p>It can also create and edit courses in your account. Publishing a course still needs your approval in Open Academy.</p><p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`
                     : html`<p class="identity">As a guest, you may lose access to your progress if you clear your browser data or switch devices.</p>`
                 }
                 ${showGoogle ? html`<div id="connector-google">Loading Google sign-in…</div>` : ''}
@@ -303,24 +303,12 @@ export function registerConnectorConsent(
   app.get('/api/mcp/connections', async (c) =>
     c.json(
       await deps.db
-        .select({ id: mcpGrants.id, name: mcpClients.name, authorEnabled: mcpGrants.authorEnabled })
+        .select({ id: mcpGrants.id, name: mcpClients.name })
         .from(mcpGrants)
         .innerJoin(mcpClients, eq(mcpGrants.clientId, mcpClients.id))
         .where(and(eq(mcpGrants.userId, c.get('user').id), gt(mcpGrants.refreshUntil, deps.now()))),
     ),
   );
-  app.put('/api/mcp/connections/:id', async (c) => {
-    if (!c.get('signedIn')) return c.json({ error: 'Sign in to enable course editing.' }, 403);
-    const id = z.uuid().safeParse(c.req.param('id'));
-    const body = z.strictObject({ authorEnabled: z.boolean() }).safeParse(await c.req.json());
-    if (!id.success || !body.success) return c.json({ error: 'Invalid permission change.' }, 400);
-    const changed = await deps.db
-      .update(mcpGrants)
-      .set(body.data)
-      .where(and(eq(mcpGrants.userId, c.get('user').id), eq(mcpGrants.id, id.data)))
-      .returning({ id: mcpGrants.id });
-    return changed.length ? c.body(null, 204) : c.notFound();
-  });
   app.delete('/api/mcp/connections/:id', async (c) => {
     const id = z.uuid().safeParse(c.req.param('id'));
     if (!id.success) return c.notFound();

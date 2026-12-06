@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
@@ -12,8 +13,9 @@ import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { lessonRuns, mcpGrants } from '../../src/db/schema.js';
+import { lessonRuns, users } from '../../src/db/schema.js';
 import { repositoryPath } from '../../src/paths.js';
+import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -25,15 +27,22 @@ afterAll(async () => {
 test('MCP extends one learner’s existing course with validated teaching content', async () => {
   const dir = repositoryPath('tests', 'fixtures', 'content');
   const base = await loadContent(dir);
+  const google = await createTestGoogle();
+  const subject = randomUUID();
   const app = createApp({
     db,
+    auth: google.auth,
     content: base,
     demo: { ttlHours: 24 },
     tutorProvider: null,
   });
-  const owner = await connect(app);
+  const ownerCookie = await signInWithTestGoogle(app, google, subject);
+  const [owner] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.googleSubject, subject));
   const other = await connect(app);
-  const client = await owner.open();
+  const client = await (await connect(app, 'allow', ownerCookie)).open();
   const courseId = 'fixture-course';
   const topicId = 'extension-vectors';
   const paths = [
@@ -127,7 +136,7 @@ test('MCP extends one learner’s existing course with validated teaching conten
     );
   }
   try {
-    const original = await courseTopics(owner.browser);
+    const original = await courseTopics(ownerCookie);
     const { tools } = await client.listTools();
     expect(tools.find(({ name }) => name === 'extend_course')?.description).toContain(
       'wait for their approval of the resulting plan',
@@ -138,13 +147,14 @@ test('MCP extends one learner’s existing course with validated teaching conten
       id: 'vectors',
       description: expect.any(String),
     });
-    expect(await courseTopics(owner.browser)).toEqual(original);
+    expect(await courseTopics(ownerCookie)).toEqual(original);
     const plannedExtension = { ...extension, courseVersion: context.courseVersion };
-    expect((await call(client, 'extend_course', plannedExtension)).isError).toBe(true);
-    await db
-      .update(mcpGrants)
-      .set({ authorEnabled: true })
-      .where(eq(mcpGrants.userId, owner.userId));
+    const guest = await other.open();
+    try {
+      expect((await call(guest, 'extend_course', plannedExtension)).isError).toBe(true);
+    } finally {
+      await guest.close();
+    }
 
     const unversioned = await call(client, 'extend_course', extension);
     expect(unversioned.isError).toBe(true);
@@ -152,7 +162,7 @@ test('MCP extends one learner’s existing course with validated teaching conten
     const [completedLesson] = await db
       .insert(lessonRuns)
       .values({
-        userId: owner.userId,
+        userId: owner.id,
         conceptId: 'vectors',
         status: 'completed',
         completedAt: new Date(),
@@ -189,7 +199,7 @@ test('MCP extends one learner’s existing course with validated teaching conten
       },
     };
     expect((await call(client, 'extend_course', outOfOrder)).isError).toBe(true);
-    expect(await courseTopics(owner.browser)).toEqual(original);
+    expect(await courseTopics(ownerCookie)).toEqual(original);
 
     expect(await data(client, 'extend_course', plannedExtension)).toEqual({
       courseId,
@@ -221,10 +231,10 @@ test('MCP extends one learner’s existing course with validated teaching conten
       await db
         .select()
         .from(lessonRuns)
-        .where(and(eq(lessonRuns.userId, owner.userId), eq(lessonRuns.conceptId, 'vectors'))),
+        .where(and(eq(lessonRuns.userId, owner.id), eq(lessonRuns.conceptId, 'vectors'))),
     ).toEqual([completedLesson]);
 
-    const updated = await courseTopics(owner.browser);
+    const updated = await courseTopics(ownerCookie);
     expect(updated[updated.indexOf('vectors') + 1]).toBe(topicId);
     expect(updated.filter((id: string) => id !== topicId)).toEqual(original);
     expect(await courseTopics(other.browser)).toEqual(original);
@@ -242,7 +252,7 @@ test('MCP extends one learner’s existing course with validated teaching conten
     expect(graph.sourceIds).toContain('extension-source');
     expect(await data(client, 'list_drafts')).toEqual([]);
     const lesson = await app.request(`/api/lessons/${topicId}`, {
-      headers: { cookie: owner.browser },
+      headers: { cookie: ownerCookie },
     });
     expect(lesson.status).toBe(200);
     expect(await lesson.text()).toContain('extension-source');
@@ -252,5 +262,6 @@ test('MCP extends one learner’s existing course with validated teaching conten
     expect(isolated.status).toBe(404);
   } finally {
     await client.close();
+    await db.delete(users).where(eq(users.googleSubject, subject));
   }
 }, 60000);

@@ -326,7 +326,7 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
           continue;
         }
         if (graded.status === 'self_check_required') {
-          await data(x, 'submit_answer', {
+          const saved = await data(x, 'submit_answer', {
             target: a.target,
             answer: {
               text:
@@ -336,6 +336,8 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
               metCriteria: graded.rubric.map((item: { id: string }) => item.id),
             },
           });
+          if (a.stage === 'explain_it')
+            expect(saved).toMatchObject({ explanationContinued: true, next: 'next_activity' });
         }
       } else if (a.next === 'advance_activity')
         await data(x, a.next, { sessionId, activityId: a.activityId, action: a.action });
@@ -358,19 +360,13 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
           a = quiz;
           continue;
         }
-        {
-          const reviewed = await data(x, 'review_lesson_quiz', {
-            conceptId: firstTopic,
-            attemptId: quiz.run.quiz.last.attemptId,
-          });
-          expect(reviewed.items.length).toBeGreaterThan(0);
-          await data(x, 'advance_activity', {
-            sessionId,
-            activityId: a.activityId,
-            action: 'continue',
-          });
-          break;
-        }
+        expect(quiz).toMatchObject({ activityCompleted: true, next: 'next_activity' });
+        const reviewed = await data(x, 'review_lesson_quiz', {
+          conceptId: firstTopic,
+          attemptId: quiz.run.quiz.last.attemptId,
+        });
+        expect(reviewed.items.length).toBeGreaterThan(0);
+        break;
       } else throw new Error(`Unexpected lesson stage ${a.stage}`);
       a = await data(x, 'next_activity', { lessonMode: 'check' });
     }
@@ -379,7 +375,6 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
         'lesson_question',
         'explain_it_ready',
         'explain_it',
-        'final_answer_saved',
         'lesson_quiz',
         'lesson_quiz_finished',
       ]),
