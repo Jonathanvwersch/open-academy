@@ -53,6 +53,7 @@ interface TutorContextValue {
   openConversation: (context?: Partial<TutorRequestContext>) => void;
   startChat: (context: Partial<TutorRequestContext>, greeting: string) => void;
   isOpen: boolean;
+  available: boolean;
 }
 
 const TutorContext = createContext<TutorContextValue | null>(null);
@@ -149,8 +150,9 @@ export function TutorContextProvider({
       openConversation: chat.openConversation,
       startChat: chat.startChat,
       isOpen: visibleOpen,
+      available,
     }),
-    [chat.openConversation, chat.startChat, clearContext, openTutor, visibleOpen],
+    [available, chat.openConversation, chat.startChat, clearContext, openTutor, visibleOpen],
   );
 
   const selectionPreview = context.selection

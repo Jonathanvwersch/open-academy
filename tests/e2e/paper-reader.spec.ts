@@ -42,6 +42,24 @@ test.afterAll(async () => {
   await db.$client.end();
 });
 
+test('the paper reader keeps the tutor hidden when the server disables it', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('academy.tutor.open', 'true'));
+  await page.route('**/api/tutor/status', (route) =>
+    route.fulfill({ json: { tutorEnabled: false } }),
+  );
+  await page.goto('/papers/fixture-paper-one');
+  const textLayer = page.locator('[data-page="1"] .react-pdf__Page__textContent').first();
+  await expect(textLayer).toContainText('Fixture page one');
+  await expect(page.getByRole('complementary', { name: 'Tutor' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open tutor' })).toHaveCount(0);
+  await textLayer.selectText();
+  await textLayer.dispatchEvent('mouseup');
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toContain(
+    'Fixture page one',
+  );
+  await expect(page.getByRole('button', { name: 'Ask tutor' })).toHaveCount(0);
+});
+
 test('Course opens a paper reader with PDF pages, persisted notes/summary, tutor selection, and low CLS', async ({
   page,
 }) => {

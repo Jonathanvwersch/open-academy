@@ -217,7 +217,7 @@ export function PaperReaderPage() {
       pageNumber: boundedPage,
       pageLabel: `${data.paper.title} · page ${boundedPage} of ${pageCount || '?'}`,
       allowed: true,
-      enabled: true,
+      enabled: false,
     });
     return () => tutor.clearContext();
   }, [boundedPage, data.paper.title, pageCount, paperId, tutor.setContext, tutor.clearContext]);
@@ -264,7 +264,12 @@ export function PaperReaderPage() {
     const selection = window.getSelection();
     const text = selection?.toString().trim() ?? '';
     const node = selection?.anchorNode?.parentElement;
-    if (!text || text.length > 2000 || !node?.closest('.react-pdf__Page__textContent')) {
+    if (
+      !tutor.available ||
+      !text ||
+      text.length > 2000 ||
+      !node?.closest('.react-pdf__Page__textContent')
+    ) {
       setSelected(null);
       return;
     }
@@ -449,7 +454,7 @@ export function PaperReaderPage() {
           progressCreated={progressCreated}
         />
       </div>
-      {selected ? (
+      {selected && tutor.available ? (
         <Button
           ref={askTutorButton}
           className="fixed z-50"
@@ -463,7 +468,6 @@ export function PaperReaderPage() {
               selection: selected.text,
               pageLabel: `${data.paper.title} · page ${boundedPage} of ${pageCount || '?'} · selected passage`,
               allowed: true,
-              enabled: true,
             });
             setSelected(null);
             setAskTutorPosition(null);
