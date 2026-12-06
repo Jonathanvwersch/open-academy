@@ -66,6 +66,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       ]);
       const guide = await client.readResource({ uri: resources[0].uri });
       expect(guide.contents[0]).toMatchObject({ text: expect.stringContaining('academy init') });
+      expect(guide.contents[0]).toMatchObject({
+        text: expect.stringContaining('Extend an existing course through MCP'),
+      });
       const courses = await client.callTool({ name: 'list_courses', arguments: {} });
       expect(courses.content).toMatchObject([
         { type: 'text', text: expect.stringContaining('fixture-course') },

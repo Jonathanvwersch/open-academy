@@ -128,6 +128,17 @@ test('MCP extends one learner’s existing course with validated teaching conten
   }
   try {
     const original = await courseTopics(owner.browser);
+    const { tools } = await client.listTools();
+    expect(tools.find(({ name }) => name === 'extend_course')?.description).toContain(
+      'wait for their approval of the resulting plan',
+    );
+    const context = await data(client, 'course_extension_context', { courseId });
+    expect(context.description).toBe('Main content fixture.');
+    expect(context.units[0].topics[0]).toMatchObject({
+      id: 'vectors',
+      description: expect.any(String),
+    });
+    expect(await courseTopics(owner.browser)).toEqual(original);
     expect((await call(client, 'extend_course', extension)).isError).toBe(true);
     await db
       .update(mcpGrants)

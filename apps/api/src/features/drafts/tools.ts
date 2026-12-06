@@ -151,7 +151,7 @@ export function registerDraftTools(
   tool(
     'course_extension_context',
     'Inspect a course for extension',
-    'Read the course’s numbered units, ordered topics, domains and prerequisite edges. Use the course from the conversation or the current lesson. If the course is unclear, check course_progress and ask the learner only if the target is still unclear.',
+    'Read the course scope, numbered units, topic descriptions, domains and prerequisite edges to plan an extension. Use the course from the conversation or the current lesson. If the course is unclear, check course_progress and ask the learner only if the target is still unclear.',
     z.strictObject({ courseId: courseExtensionInput.shape.courseId }),
     true,
     async ({ courseId }) => {
@@ -161,14 +161,17 @@ export function registerDraftTools(
       return {
         courseId,
         title: course.title,
-        units: course.units.map(({ title, concepts }, indexInCourse) => ({
+        description: course.description,
+        units: course.units.map(({ title, intro, concepts }, indexInCourse) => ({
           unitNumber: indexInCourse + 1,
           title,
+          intro,
           topics: concepts.map((id) => {
             const topic = index.conceptsById.get(id);
             return {
               id,
               title: topic?.title,
+              description: topic?.description,
               domain: topic?.domain,
               prerequisites: topic?.prereqs,
             };
@@ -182,7 +185,14 @@ export function registerDraftTools(
   tool(
     'extend_course',
     'Extend a course with new lessons',
-    'When the learner asks to add topics to a course or follow up on a lesson, inspect course_extension_context and read academy://guides/build-a-course. The learner can just name the topic. Use the course graph to choose which existing topics are genuine prerequisites and where the new material fits. Follow any requested location that works with those prerequisites. Find reliable sources and write new concept, lesson and exercise YAML files with source citations, practice questions, review questions and a final assessment for each topic. Register new sources in sources/index.yaml and cite them in the lesson with links and page or section references. Place a group of new topic IDs before or after any existing or earlier added topic, or at the start or end of a numbered unit. Put prerequisites before the topics that need them. Adds the validated topics atomically to this learner’s course. Requires course editing permission.',
+    [
+      'Save an agreed extension to the learner’s course. Requires course editing permission.',
+      'First inspect course_extension_context and read the section on extending a course in academy://guides/build-a-course.',
+      'If the request seems unrelated to the course, explain the mismatch and ask whether to keep it here or study it separately. If a required prerequisite is missing or thinly covered, ask whether the learner already knows it or wants it included. Reuse any answers they already gave.',
+      'Show the proposed topics in order, where they fit, and which prerequisites are already covered, assumed known, or would be added. Let the learner remove or change topics and wait for their approval of the resulting plan before writing or saving.',
+      'Write new concept, lesson and exercise YAML with reliable citations, practice and review questions, and a final assessment per topic. Register new sources in sources/index.yaml and cite them in lessons by link and page or section.',
+      'Place topic groups before or after an existing or earlier added topic, or at a numbered unit’s start or end. Place prerequisites first. The validated extension is saved atomically. Read course_extension_context again to show the updated map.',
+    ].join(' '),
     courseExtensionInput,
     false,
     async (extension) => {
