@@ -14,13 +14,18 @@ type Preview = Draft & {
   attempt?: number;
   files?: Record<string, string>;
 };
-export function SavedWork() {
+export function SavedWork({ courseId }: { courseId?: string } = {}) {
   const client = useQueryClient();
   const [id, select] = useState('');
   const [feedback, setFeedback] = useState('');
   const list = useQuery({
-    queryKey: ['private-drafts'],
-    queryFn: () => getJson<Draft[]>('/api/drafts', 'Could not load saved work.'),
+    queryKey: ['private-drafts', courseId],
+    queryFn: () =>
+      getJson<Draft[]>(
+        courseId ? `/api/drafts?courseId=${encodeURIComponent(courseId)}` : '/api/drafts',
+        'Could not load saved work.',
+      ),
+    refetchOnWindowFocus: courseId ? 'always' : true,
   });
   const preview = useQuery({
     queryKey: ['private-draft', id],
@@ -50,9 +55,9 @@ export function SavedWork() {
   if (!list.data?.length) return null;
   const current = preview.data;
   return (
-    <Card>
+    <Card id={courseId ? 'extra-lessons' : undefined}>
       <CardHeader>
-        <CardTitle>Saved work</CardTitle>
+        <CardTitle>{courseId ? 'Extra lessons' : 'Saved work'}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <ul className="divide-y">

@@ -425,3 +425,70 @@ test('a signed-in author can build via MCP and publish from the browser preview'
     await db.delete(users).where(eq(users.googleSubject, subject));
   }
 }, 60000);
+
+test('private study lessons can extend a course and stay scoped to the learner', async () => {
+  const app = createApp({
+    db,
+    content: await loadContent(repositoryPath('tests', 'fixtures', 'content')),
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const owner = await connect(app);
+  const other = await connect(app);
+  const client = await owner.open();
+  const lesson = {
+    title: 'Map scales',
+    objective: 'Read scale',
+    explanation: 'Measure distance on a map.',
+    workedExample: 'One centimetre represents one metre.',
+    questions: [
+      {
+        prompt: 'At 1:100, what does 2 cm represent?',
+        options: ['2 m', '20 m'],
+        correctIndex: 0,
+        feedback: 'Multiply by 100.',
+      },
+    ],
+  };
+  const courseId = 'fixture-course';
+  const path = `/api/drafts?courseId=${courseId}`;
+  const list = async (cookie: string, url = path) => {
+    const response = await app.request(url, { headers: { cookie } });
+    expect(response.status).toBe(200);
+    return response.json();
+  };
+  try {
+    expect(
+      (await call(client, 'save_private_lesson', { courseId: 'missing', lesson })).isError,
+    ).toBe(true);
+    const standalone = await data(client, 'save_private_lesson', { lesson });
+    const extension = await data(client, 'save_private_lesson', { courseId, lesson });
+    expect(extension.courseUrl).toContain(`/courses/${courseId}#extra-lessons`);
+    expect((await list(owner.browser)).map(({ id }: { id: string }) => id)).toEqual([extension.id]);
+    expect(await list(other.browser)).toEqual([]);
+    expect(await list(owner.browser, '/api/drafts?courseId=fixture-switching-course')).toEqual([]);
+
+    const revised = await data(client, 'save_private_lesson', {
+      existing: { id: extension.id, revision: extension.revision },
+      lesson: { ...lesson, title: 'Revised map scales' },
+    });
+    const opened = await data(client, 'open_draft', { id: revised.id });
+    expect(opened.courseId).toBe(courseId);
+    expect(
+      await data(client, 'answer_private_lesson', {
+        id: revised.id,
+        revision: revised.revision,
+        attempt: opened.attempt,
+        option: 0,
+      }),
+    ).toMatchObject({ correct: true, dueAt: expect.any(String) });
+    expect(await list(owner.browser)).toEqual([
+      expect.objectContaining({ id: revised.id, dueAt: expect.any(String) }),
+    ]);
+    expect(await list(owner.browser, '/api/drafts')).toEqual(
+      expect.arrayContaining([expect.objectContaining({ id: standalone.id, courseId: null })]),
+    );
+  } finally {
+    await client.close();
+  }
+}, 60000);

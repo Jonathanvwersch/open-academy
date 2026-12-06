@@ -6,9 +6,14 @@ import {
   publishedCourseOutline,
   releaseReference,
 } from './release-content.js';
-import { fileChanges, privateLesson } from './schemas.js';
+import { fileChanges, lessonCourseId, privateLesson } from './schemas.js';
 
-export function registerDraftTools(server: McpServer, access: DraftAccess, origin: string) {
+export function registerDraftTools(
+  server: McpServer,
+  access: DraftAccess,
+  origin: string,
+  hasCourse: (courseId: string) => Promise<boolean>,
+) {
   const library = draftLibrary(access);
   const version = { id: z.uuid(), revision: z.int().positive() };
   const edit = { existing: z.strictObject(version).optional() };
@@ -116,10 +121,20 @@ export function registerDraftTools(server: McpServer, access: DraftAccess, origi
   tool(
     'save_private_lesson',
     'Save a private lesson',
-    'If no published lesson fits, offer to write a private lesson. Save or revise it with learner consent. Private practice does not award published topic mastery.',
-    z.strictObject({ ...edit, lesson: privateLesson }),
+    'If no published lesson fits, offer to write a private lesson. If the learner wants to extend an existing course, pass its courseId to add private lessons to that course page. Save or revise with learner consent. Private practice does not award published topic mastery.',
+    z.strictObject({ ...edit, lesson: privateLesson, courseId: lessonCourseId.optional() }),
     false,
-    ({ existing, lesson }) => library.lesson(lesson, existing?.id, existing?.revision),
+    async ({ existing, lesson, courseId }) => {
+      if (courseId && !(await hasCourse(courseId))) throw new DraftError('Course unavailable.');
+      const saved = await library.lesson({ ...lesson, courseId }, existing?.id, existing?.revision);
+      return courseId
+        ? {
+            ...saved,
+            courseUrl: new URL(`/courses/${encodeURIComponent(courseId)}#extra-lessons`, origin)
+              .href,
+          }
+        : saved;
+    },
   );
   tool(
     'answer_private_lesson',
