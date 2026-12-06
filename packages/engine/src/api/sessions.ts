@@ -47,6 +47,8 @@ export interface SessionActivity {
   projectId?: string | null;
   exerciseIds: string[];
   exerciseId?: string;
+  /** Recorded attempts for unfinished exercises, keyed by exercise ID. */
+  exerciseAttemptCounts?: Record<string, number>;
   plannedMinutes: number;
   status: string;
   lessonAvailable?: boolean;

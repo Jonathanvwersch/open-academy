@@ -1,0 +1,311 @@
+import { randomUUID } from 'node:crypto';
+import {
+  activityRow,
+  sessionRow,
+} from '@open-academy/engine/internal/store/learner-store.contract';
+import { eq } from 'drizzle-orm';
+import { afterAll, expect, test } from 'vitest';
+import { createApp } from '../../src/app.js';
+import { env } from '../../src/config.js';
+import { loadContent } from '../../src/content/load.js';
+import { createDb } from '../../src/db/client.js';
+import { attempts, sessionActivities, studySessions } from '../../src/db/schema.js';
+import { call, connect, data, removeTestConnections } from './study-client.js';
+
+const db = createDb(env.TEST_DATABASE_URL);
+const content = loadContent('tests/fixtures/content');
+afterAll(async () => {
+  await removeTestConnections(db);
+  await db.$client.end();
+});
+
+async function startReview(exerciseIds: string[], multistepId?: string) {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const learner = await connect(app);
+  const [session] = await db
+    .insert(studySessions)
+    .values({ ...sessionRow(new Date()), userId: learner.userId })
+    .returning();
+  const [activity] = await db
+    .insert(sessionActivities)
+    .values({
+      ...activityRow(0, {
+        kind: multistepId ? 'multistep' : 'review',
+        reason: multistepId ? { multistepId } : {},
+        conceptId: null,
+        status: 'in_progress',
+        exerciseIds,
+      }),
+      sessionId: session.id,
+    })
+    .returning();
+  return {
+    app,
+    browser: learner.browser,
+    client: await learner.open(),
+    sessionId: session.id,
+    attemptsForActivity: () =>
+      db.select().from(attempts).where(eq(attempts.activityId, activity.id)),
+  };
+}
+
+test('mixed review returns one public question ahead and refills it with each submitted answer', async () => {
+  const { client, sessionId, attemptsForActivity } = await startReview([
+    'sl-check-target',
+    'vectors-fixture-1-basics',
+    'sl-classify-vs-regress',
+  ]);
+  try {
+    const first = await data(client, 'next_activity', { sessionId });
+    expect(first).toMatchObject({
+      stage: 'question',
+      question: { id: 'sl-check-target' },
+      upNext: {
+        canPresentWhileSaving: true,
+        question: { id: 'vectors-fixture-1-basics', prompt: expect.any(String) },
+        target: { exerciseId: 'vectors-fixture-1-basics', expectedAttempt: 1 },
+      },
+    });
+    expect(JSON.stringify(first.upNext)).not.toMatch(/"(correct|feedback|solution|answer)":/);
+    expect(JSON.stringify(first)).not.toContain('sl-classify-vs-regress');
+    const early = await call(client, 'submit_answer', { target: first.upNext.target, answer: 'a' });
+    expect(early.isError).toBe(true);
+    expect(await attemptsForActivity()).toHaveLength(0);
+
+    const second = await data(client, 'submit_answer', { target: first.target, answer: 'a' });
+    expect(second).toMatchObject({
+      saved: true,
+      status: 'graded',
+      attemptId: expect.any(String),
+      question: first.upNext.question,
+      target: first.upNext.target,
+      upNext: { question: { id: 'sl-classify-vs-regress' } },
+    });
+    const third = await data(client, 'submit_answer', { target: second.target, answer: 'a' });
+    expect(third).toMatchObject({
+      question: second.upNext.question,
+      target: second.upNext.target,
+      upNext: null,
+    });
+    const final = await data(client, 'submit_answer', { target: third.target, answer: ['a', 'c'] });
+    expect(final).toMatchObject({ status: 'graded', activityCompleted: true });
+    expect(final.question).toBeUndefined();
+    expect(await attemptsForActivity()).toHaveLength(3);
+  } finally {
+    await client.close();
+  }
+});
+
+test('a self-check and partial explanation keep the same question active until the learner finishes it', async () => {
+  const { client, sessionId, attemptsForActivity } = await startReview([
+    'sl-explain-setup',
+    'sl-check-target',
+  ]);
+  try {
+    const first = await data(client, 'next_activity', { sessionId });
+    expect(first.upNext).toMatchObject({
+      canPresentWhileSaving: false,
+      canPresentWithFullSelfCheck: true,
+    });
+    const text = 'Delivery distance is the input and delivery time is the target.';
+    const selfCheck = await data(client, 'submit_answer', {
+      target: first.target,
+      answer: { text },
+    });
+    expect(selfCheck.status).toBe('self_check_required');
+    expect(selfCheck.question).toBeUndefined();
+    expect(await attemptsForActivity()).toHaveLength(0);
+    const retry = await data(client, 'submit_answer', {
+      target: first.target,
+      answer: { text, metCriteria: ['r1'] },
+    });
+    expect(retry).toMatchObject({
+      followUp: true,
+      retryAllowed: true,
+      question: first.question,
+      target: { ...first.target, expectedAttempt: 2 },
+    });
+    const saved = await data(client, 'submit_answer', {
+      target: retry.target,
+      answer: {
+        text: `${text} Fit a line using past deliveries and minimize squared timing errors.`,
+        metCriteria: ['r1', 'r2', 'r3'],
+      },
+    });
+    expect(saved).toMatchObject({ question: first.upNext.question, target: first.upNext.target });
+    expect(await attemptsForActivity()).toHaveLength(2);
+  } finally {
+    await client.close();
+  }
+});
+
+test('a fully self-checked review answer advances directly to the buffered question', async () => {
+  const { client, sessionId, attemptsForActivity } = await startReview([
+    'sl-explain-setup',
+    'sl-check-target',
+  ]);
+  try {
+    const first = await data(client, 'next_activity', { sessionId });
+    expect(first.upNext.canPresentWithFullSelfCheck).toBe(true);
+    const saved = await data(client, 'submit_answer', {
+      target: first.target,
+      answer: {
+        text: 'Predict delivery time from distance, fitting a line to past deliveries with squared error.',
+        metCriteria: ['r1', 'r2', 'r3'],
+      },
+    });
+    expect(saved).toMatchObject({
+      saved: true,
+      retryAllowed: false,
+      target: first.upNext.target,
+      question: first.upNext.question,
+    });
+    expect(await attemptsForActivity()).toHaveLength(1);
+  } finally {
+    await client.close();
+  }
+});
+
+test('a chat with a stale question can resume after a browser answer without recording it twice', async () => {
+  const { app, browser, client, sessionId, attemptsForActivity } = await startReview([
+    'sl-check-target',
+    'sl-classify-vs-regress',
+  ]);
+  try {
+    const first = await data(client, 'next_activity', { sessionId });
+    const web = await app.request('/api/attempts', {
+      method: 'POST',
+      headers: { cookie: browser, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        activityId: first.activityId,
+        exerciseId: first.question.id,
+        mode: 'review',
+        answer: 'a',
+      }),
+    });
+    expect(web.status).toBe(200);
+    const stale = await call(client, 'submit_answer', { target: first.target, answer: 'b' });
+    expect(stale.isError).toBe(true);
+    expect(JSON.stringify(stale.content)).toContain('next_activity');
+    const resumed = await data(client, 'next_activity', { sessionId });
+    expect(resumed).toMatchObject({ target: first.upNext.target, question: first.upNext.question });
+    expect(await attemptsForActivity()).toHaveLength(1);
+    const { sessionId: _, ...legacyTarget } = resumed.target;
+    const final = await data(client, 'submit_answer', { target: legacyTarget, answer: ['a', 'c'] });
+    expect(final).toMatchObject({ status: 'graded', activityCompleted: true });
+  } finally {
+    await client.close();
+  }
+});
+
+test('dependent multistep questions stay buffered until grading returns their own part context', async () => {
+  const { client, sessionId } = await startReview(
+    [
+      'fixture-multistep-derivative',
+      'fixture-multistep-gradient',
+      'fixture-multistep-gradient-step',
+    ],
+    'fixture-gradient-path',
+  );
+  try {
+    const first = await data(client, 'next_activity', { sessionId });
+    expect(first).toMatchObject({
+      context: { partNumber: 1, conceptId: 'derivatives' },
+      upNext: {
+        canPresentWhileSaving: false,
+        question: { id: 'fixture-multistep-gradient' },
+      },
+    });
+    const second = await data(client, 'submit_answer', { target: first.target, answer: 4 });
+    expect(second).toMatchObject({
+      question: first.upNext.question,
+      target: first.upNext.target,
+      context: { partNumber: 2, conceptId: 'gradients' },
+      upNext: { canPresentWhileSaving: false, question: { id: 'fixture-multistep-gradient-step' } },
+    });
+  } finally {
+    await client.close();
+  }
+});
+
+test('a review target belongs to its session and concurrent browser and chat answers save once', async () => {
+  const { app, browser, client, sessionId, attemptsForActivity } = await startReview([
+    'sl-check-target',
+    'sl-classify-vs-regress',
+  ]);
+  try {
+    const first = await data(client, 'next_activity', { sessionId });
+    const mismatched = await call(client, 'submit_answer', {
+      target: { ...first.target, sessionId: randomUUID() },
+      answer: 'a',
+    });
+    expect(mismatched.isError).toBe(true);
+    expect(await attemptsForActivity()).toHaveLength(0);
+
+    const [web, chat] = await Promise.all([
+      app.request('/api/attempts', {
+        method: 'POST',
+        headers: { cookie: browser, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          activityId: first.activityId,
+          exerciseId: first.question.id,
+          mode: 'review',
+          answer: 'b',
+        }),
+      }),
+      call(client, 'submit_answer', { target: first.target, answer: 'a' }),
+    ]);
+    if (web.status === 200) {
+      expect(chat.isError).toBe(true);
+      expect(JSON.stringify(chat.content)).toContain('next_activity');
+    } else {
+      expect(web.status).toBe(409);
+      expect(chat.isError).not.toBe(true);
+    }
+    expect(await attemptsForActivity()).toMatchObject([{ answer: web.status === 200 ? 'b' : 'a' }]);
+    const resumed = await data(client, 'next_activity', { sessionId });
+    expect(resumed).toMatchObject({ target: first.upNext.target, question: first.upNext.question });
+  } finally {
+    await client.close();
+  }
+});
+
+test('a pending retry keeps its own attempt number when a legacy client answers another card', async () => {
+  const { client, sessionId, attemptsForActivity } = await startReview([
+    'sl-explain-setup',
+    'sl-check-target',
+    'sl-classify-vs-regress',
+  ]);
+  try {
+    const first = await data(client, 'next_activity', { sessionId });
+    const pendingRetry = await data(client, 'submit_answer', {
+      target: first.target,
+      answer: { text: 'Distance is an input.', metCriteria: ['r1'] },
+    });
+    expect(pendingRetry.target).toMatchObject({
+      exerciseId: 'sl-explain-setup',
+      expectedAttempt: 2,
+    });
+    const { sessionId: _, ...legacyTarget } = first.upNext.target;
+    await data(client, 'submit_answer', { target: legacyTarget, answer: 'a' });
+    const resumed = await data(client, 'next_activity', { sessionId });
+    expect(resumed.target).toEqual(pendingRetry.target);
+    expect(resumed.upNext.target.exerciseId).toBe('sl-classify-vs-regress');
+    const saved = await data(client, 'submit_answer', {
+      target: resumed.target,
+      answer: {
+        text: 'Fit delivery time to distance using squared error.',
+        metCriteria: ['r1', 'r2', 'r3'],
+      },
+    });
+    expect(saved).toMatchObject({ saved: true, attemptNo: 2, target: resumed.upNext.target });
+    expect(await attemptsForActivity()).toHaveLength(3);
+  } finally {
+    await client.close();
+  }
+});

@@ -119,7 +119,7 @@ export function registerDraftTools(
             tutoring: {
               mode: 'practice',
               guidance:
-                'Explain the worked example, then ask one question and wait. If the learner wants a direct explanation, give it. Only record answers the learner supplied independently.',
+                'Explain the worked example, then ask one question and wait. If the learner wants a direct explanation, give it. Only record answers the learner supplied independently. Keep upNext in reserve until the learner answers. You can present it while saving, then confirm its target against the save result before recording another answer.',
             },
           }
         : draft;
@@ -136,7 +136,7 @@ export function registerDraftTools(
   tool(
     'answer_private_lesson',
     'Answer a private lesson question',
-    'Record the learner’s selected zero-based option and schedule review. Use this when the learner has opted into future review. Read the next question with open_draft.',
+    'Record the learner’s selected zero-based option and schedule review. Use this when the learner has opted into future review. Use the returned question and target for the next turn. If the save fails, reopen the draft. When passComplete is true, this pass is finished.',
     z.strictObject({ ...version, attempt: z.int().positive(), option: z.int().nonnegative() }),
     false,
     ({ id, revision, attempt, option }) => library.answer(id, revision, attempt, option),

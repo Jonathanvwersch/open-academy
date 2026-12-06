@@ -436,6 +436,19 @@ export async function answerLessonProblem<S extends PlacementReviewStore>(
           updatedAt: now,
           completedAt: state.status === 'completed' ? now : null,
         });
+        if (input.mcpSubmission && state.currentPointId === joined.problem.knowledgePointId) {
+          await serveNextRunProblem(
+            tx,
+            userId,
+            joined.run,
+            resolved.lesson,
+            resolved.index,
+            problems,
+            state,
+            now,
+            runtime.random,
+          );
+        }
       }
     }
     return {

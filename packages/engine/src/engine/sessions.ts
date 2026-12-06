@@ -187,6 +187,19 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
     },
   );
   const sessionActivities = currentActivity(serializedActivities, runStatuses, index, deferred);
+  const byId = new Map(sessionActivities.activities.map((activity) => [activity.id, activity]));
+  for (const { activityId, exerciseId } of activityAttempts) {
+    const activity = activityId ? byId.get(activityId) : undefined;
+    if (
+      !activity?.exerciseIds.includes(exerciseId) ||
+      activity.progress?.completedExerciseIds?.includes(exerciseId)
+    )
+      continue;
+    // Different questions can have identical timestamps or have been answered out of order.
+    activity.exerciseAttemptCounts ??= Object.create(null) as Record<string, number>;
+    const counts = activity.exerciseAttemptCounts;
+    counts[exerciseId] = (counts[exerciseId] ?? 0) + 1;
+  }
   return respond({
     ...session,
     resumeTopicId: closedSessionTopic(

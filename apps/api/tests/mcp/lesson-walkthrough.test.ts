@@ -16,6 +16,12 @@ afterAll(async () => {
   await db.$client.end();
 });
 
+async function problem(problemId: string) {
+  const [row] = await db.select().from(lessonProblems).where(eq(lessonProblems.id, problemId));
+  if (!row) throw new Error('Expected a saved lesson problem');
+  return row;
+}
+
 test('MCP reads an authored lesson one section at a time and resumes after a browser answer', async () => {
   const app = createApp({
     db,
@@ -25,11 +31,6 @@ test('MCP reads an authored lesson one section at a time and resumes after a bro
   });
   const learner = await connect(app);
   const client = await learner.open();
-  async function problem(problemId: string) {
-    const [row] = await db.select().from(lessonProblems).where(eq(lessonProblems.id, problemId));
-    if (!row) throw new Error('Expected a saved lesson problem');
-    return row;
-  }
   try {
     expect(await data(client, 'current_lesson')).toEqual({ stage: 'no_current_lesson' });
     expect(
@@ -147,6 +148,51 @@ test('MCP reads an authored lesson one section at a time and resumes after a bro
     });
     expect(committed).toMatchObject({ correct: 1, next: 'next_activity' });
     expect(committed.state).toBeUndefined();
+  } finally {
+    await client.close();
+  }
+});
+
+test('a saved lesson check returns the next check on the same step and pauses to teach a new step', async () => {
+  const pack = await content;
+  const app = createApp({ db, content: pack, demo: { ttlHours: 24 }, tutorProvider: null });
+  const learner = await connect(app);
+  const client = await learner.open();
+  try {
+    const started = await data(client, 'study_topic', { topicId: 'positive-definite' });
+    const session = { sessionId: started.sessionId };
+    const first = await data(client, 'next_activity', { ...session, lessonMode: 'check' });
+    const firstProblem = await problem(first.target.problemId);
+    const second = await data(client, 'submit_answer', {
+      target: first.target,
+      answer: answerFor(pack, first.question.id, firstProblem.seed ?? 0),
+    });
+    expect(second).toMatchObject({
+      correct: 1,
+      stage: 'lesson_question',
+      next: 'submit_answer',
+      stepProgress: { id: first.stepProgress.id, streak: 1 },
+      target: { activityId: first.activityId, conceptId: first.conceptId, kind: 'lesson' },
+      submissionHeld: false,
+    });
+    expect(second.target.problemId).not.toBe(first.target.problemId);
+    const secondProblem = await problem(second.target.problemId);
+    expect(secondProblem).toMatchObject({
+      answeredAt: null,
+      knowledgePointId: first.stepProgress.id,
+    });
+    expect(second.question).not.toHaveProperty('solution');
+    expect(second).not.toHaveProperty('state');
+    const passed = await data(client, 'submit_answer', {
+      target: second.target,
+      answer: answerFor(pack, second.question.id, secondProblem.seed ?? 0),
+    });
+    expect(passed).toMatchObject({ correct: 1, next: 'next_activity' });
+    expect(passed).not.toHaveProperty('question');
+    expect(await data(client, 'next_activity', session)).toMatchObject({
+      stage: 'lesson_walkthrough',
+      next: 'current_lesson',
+    });
   } finally {
     await client.close();
   }

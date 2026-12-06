@@ -15,9 +15,9 @@ export const read = {
 export const write = { ...read, readOnlyHint: false, idempotentHint: false };
 export const update = { ...write, destructiveHint: true };
 
-function toolResult(result: EngineResult, toolName: string) {
+function toolResult(result: EngineResult) {
   // Store records can contain the anonymous browser credential as userId. Return learner-facing data only.
-  const json = JSON.stringify(guidedResult(result, toolName), function (key, value) {
+  const json = JSON.stringify(guidedResult(result), function (key, value) {
     if (key === 'userId' || key === 'learnerId') return undefined;
     if (key === 'options' && Array.isArray(value) && this.id && this.prompt)
       return onScreenOptions(value, this.id);
@@ -52,7 +52,7 @@ export function studyTool(server: McpServer, access: StudyAccess) {
       },
       async (args) => {
         try {
-          return toolResult(await run(access.learner(), args as z.output<T>), name);
+          return toolResult(await run(access.learner(), args as z.output<T>));
         } catch {
           console.error('Academy study tool unavailable', name);
           return {

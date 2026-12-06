@@ -186,8 +186,18 @@ export async function placementNext(
   run: DiagnosticRun,
   content: ContentIndex,
 ) {
-  const state = run.state as PlacementState;
-  const progress = await placementProgress(store, learnerId);
+  return placementTurn(
+    run.state as PlacementState,
+    content,
+    await placementProgress(store, learnerId),
+  );
+}
+
+function placementTurn(
+  state: PlacementState,
+  content: ContentIndex,
+  progress: Awaited<ReturnType<typeof placementProgress>>,
+) {
   const exercise = nextPlacementExercise(state, content, progress.mastery, progress.lessonRuns);
   if (!exercise) return { complete: true as const };
   return {
@@ -283,10 +293,10 @@ export async function answerPlacement(
     progress.lessonRuns,
   );
   const updated = await placementProgress(store, userId);
-  const complete = placementComplete(nextState, content, updated.mastery, updated.lessonRuns);
-  if (complete) await completeRun(store, command, runId, nextState, content, updated.mastery);
+  const next = placementTurn(nextState, content, updated);
+  if (next.complete) await completeRun(store, command, runId, nextState, content, updated.mastery);
   else await store.patchDiagnosticRun(userId, runId, { state: nextState });
-  return { complete };
+  return next;
 }
 
 export async function placementResults(

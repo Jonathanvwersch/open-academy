@@ -1,3 +1,4 @@
+import { answerFor } from '@open-academy/engine/internal/simulator/support';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
@@ -72,23 +73,97 @@ test('course progress, partial settings and saved lessons follow the authorized 
             correctIndex: 0,
             feedback: 'Multiply the map distance by 100.',
           },
+          {
+            prompt: 'At 1:100, how far does 3 cm represent?',
+            options: ['3 m', '30 m'],
+            correctIndex: 0,
+            feedback: 'Three map centimetres represent three metres.',
+          },
+          {
+            prompt: 'At 1:200, how far does 3 cm represent?',
+            options: ['3 m', '6 m'],
+            correctIndex: 1,
+            feedback: 'One map centimetre represents two metres.',
+          },
         ],
       },
     });
     expect((await call(y, 'open_draft', { id: saved.id })).isError).toBe(true);
     const preview = await data(x, 'open_draft', { id: saved.id });
     expect(preview.question.correctIndex).toBeUndefined();
+    expect(preview.upNext).toEqual({
+      target: { ...saved, attempt: 2 },
+      question: { prompt: 'At 1:100, how far does 3 cm represent?', options: ['3 m', '30 m'] },
+      canPresentWhileSaving: true,
+    });
     const answer = { ...saved, attempt: 1, option: 0 };
-    expect(await data(x, 'answer_private_lesson', answer)).toMatchObject({
+    const second = await data(x, 'answer_private_lesson', answer);
+    expect(second).toMatchObject({
+      target: preview.upNext.target,
+      question: preview.upNext.question,
       correct: true,
       dueAt: expect.any(String),
+      next: 'answer_private_lesson',
+      upNext: {
+        target: { ...saved, attempt: 3 },
+        question: { prompt: 'At 1:200, how far does 3 cm represent?' },
+      },
     });
     expect((await call(x, 'answer_private_lesson', answer)).isError).toBe(true);
+    expect(await data(x, 'answer_private_lesson', { ...second.target, option: 1 })).toMatchObject({
+      target: second.upNext.target,
+      question: second.upNext.question,
+      correct: false,
+      upNext: null,
+    });
+    expect(
+      await data(x, 'answer_private_lesson', { ...second.upNext.target, option: 1 }),
+    ).toMatchObject({
+      correct: true,
+      passComplete: true,
+      next: null,
+      question: null,
+      upNext: null,
+    });
+    expect(await data(x, 'open_draft', { id: saved.id })).toMatchObject({
+      attempt: 4,
+      question: preview.question,
+      upNext: { target: { ...saved, attempt: 5 }, question: preview.upNext.question },
+    });
     expect((await call(x, 'save_course_draft', { title: 'Map reading', files: {} })).isError).toBe(
       true,
     );
   } finally {
     await x.close();
     await y.close();
+  }
+});
+
+test('placement answers and unknowns return the adaptive next question', async () => {
+  const learner = await connect(await server());
+  const client = await learner.open();
+  try {
+    const plan = await data(client, 'study_progress', { view: 'plan' });
+    expect(plan.activeSessionId).toBeNull();
+    const { id: placementId } = await data(client, 'start_placement', { courseId: 'maths-for-ml' });
+    const question = await data(client, 'placement_question', { placementId });
+    expect(question.exercise.prompt).toBeTruthy();
+    expect(question.tutoring.mode).toBe('placement');
+    const nextPlacement = await data(client, 'submit_answer', {
+      target: question.target,
+      answer: answerFor(await content, question.exercise.id),
+    });
+    expect(nextPlacement.questionNumber).toBe(2);
+    expect(nextPlacement.exercise.id).not.toBe(question.exercise.id);
+    expect(nextPlacement.exercise.answer).toBeUndefined();
+    expect(nextPlacement).toEqual(await data(client, 'placement_question', { placementId }));
+    const afterUnknown = await data(client, 'placement_unknown', {
+      placementId,
+      exerciseId: nextPlacement.exercise.id,
+    });
+    if (afterUnknown.complete) expect(afterUnknown.exercise).toBeUndefined();
+    else expect(afterUnknown).toEqual(await data(client, 'placement_question', { placementId }));
+  } finally {
+    await client.close();
   }
 });

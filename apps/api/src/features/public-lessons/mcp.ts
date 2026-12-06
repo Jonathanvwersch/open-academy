@@ -151,7 +151,7 @@ export function createPublicLessonsMcp(
                 learnerOnboarding,
                 tutoringMemoryGuidance,
                 lessonWalkthroughGuidance,
-                'For course practice, follow the tutoring guidance returned with each activity. Never submit your own answer for the learner. Use next_activity to continue the course. A timed quiz requires explicit readiness. Academy uses its own clock. Use update_study_settings for study time and quiz timing. Use update_tutoring_memory for teaching preferences.',
+                'For course practice, follow the tutoring guidance returned with each activity. Never submit your own answer for the learner. Continue directly from the question returned by a save. Use next_activity to resume or when the result directs you there. A timed quiz requires explicit readiness. Academy uses its own clock. Use update_study_settings for study time and quiz timing. Use update_tutoring_memory for teaching preferences.',
               ].join(' ')
             : quickStudyGuidance +
               ' Public reading does not save progress. Mention the study connection when the learner asks to save, resume or build a course.',
