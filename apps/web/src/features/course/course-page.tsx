@@ -1,10 +1,9 @@
 import type { CourseQueueStatus } from '@open-academy/engine/api';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi, Link } from '@tanstack/react-router';
-import { ChevronDown, ChevronRight, Copy } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Collapsible } from 'radix-ui';
 import { Fragment, useEffect, useState } from 'react';
-import { toast } from 'sonner';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
 import { useTutorSidebar } from '../tutor/tutor-sidebar.js';
@@ -15,7 +14,6 @@ import { CourseUnitCard } from './course-unit-card.js';
 import { foundationsHeading } from './foundations-heading.js';
 import { useCourseEnrollment } from './mutations.js';
 import { courseDetailQueryOptions } from './queries.js';
-import { SavedWork } from './saved-work.js';
 import {
   isUnitOpen,
   readCourseUnitOpenOverrides,
@@ -100,20 +98,6 @@ export function CoursePage() {
     });
     return () => tutorSidebar.clearContext();
   }, [tutorSidebar]);
-  async function copyExtensionPrompt() {
-    const prompt = [
-      `Help me extend my Open Academy course ${data.course.title} (courseId: ${courseId}).`,
-      'Use course_progress with this courseId to see what the course already covers. Ask me which topics I want to add and how much detail I want.',
-      'For each topic we agree on, use save_private_lesson with this courseId to save a private lesson with a worked example and practice questions.',
-    ].join('\n\n');
-    try {
-      await navigator.clipboard.writeText(prompt);
-      toast.success('Prompt copied. Paste it into your connected AI chat.');
-    } catch {
-      toast.error('Could not copy the prompt.');
-    }
-  }
-
   return (
     <section className="space-y-6">
       <header className="flex flex-col items-start justify-between gap-4 @min-[34rem]/page:flex-row @min-[34rem]/page:items-center">
@@ -150,31 +134,25 @@ export function CoursePage() {
             <QueueStatusLine queue={data.queue} hasStartableTopics={hasStartableTopics} />
           ) : null}
         </div>
-        <div className="flex shrink-0 flex-wrap gap-2">
-          <Button type="button" variant="outline" onClick={copyExtensionPrompt}>
-            <Copy aria-hidden="true" />
-            Copy AI prompt to add lessons
+        {!showStartCard && data.status === 'active' ? (
+          <Button
+            type="button"
+            variant="outline"
+            loading={enrollment.isPending}
+            onClick={() => enrollment.mutate('paused')}
+          >
+            Remove
           </Button>
-          {!showStartCard && data.status === 'active' ? (
-            <Button
-              type="button"
-              variant="outline"
-              loading={enrollment.isPending}
-              onClick={() => enrollment.mutate('paused')}
-            >
-              Remove
-            </Button>
-          ) : !showStartCard && data.status === 'paused' ? (
-            <Button
-              type="button"
-              variant="outline"
-              loading={enrollment.isPending}
-              onClick={() => enrollment.mutate('active')}
-            >
-              Add to my courses
-            </Button>
-          ) : null}
-        </div>
+        ) : !showStartCard && data.status === 'paused' ? (
+          <Button
+            type="button"
+            variant="outline"
+            loading={enrollment.isPending}
+            onClick={() => enrollment.mutate('active')}
+          >
+            Add to my courses
+          </Button>
+        ) : null}
       </header>
       {enrollment.isError ? (
         <p role="alert" className="text-sm text-destructive">
@@ -304,7 +282,6 @@ export function CoursePage() {
           />
         ))}
       </div>
-      <SavedWork key={courseId} courseId={courseId} />
     </section>
   );
 }

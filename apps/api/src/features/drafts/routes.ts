@@ -8,7 +8,6 @@ import { courseReleases } from '../../db/schema.js';
 import type { ApiEnv, ApiServices } from '../../http/context.js';
 import { DraftError, draftLibrary } from './library.js';
 import { enrollPublishedCourse, releaseReference } from './release-content.js';
-import { lessonCourseId } from './schemas.js';
 
 function renderCourse(
   title: string,
@@ -115,12 +114,7 @@ export function registerDraftRoutes(api: Hono<ApiEnv>, services: ApiServices) {
       author: Boolean(c.get('signedIn')),
       now: () => services.requestNow(c),
     });
-  routes.get('/', async (c) => {
-    const courseId = lessonCourseId.optional().safeParse(c.req.query('courseId'));
-    if (!courseId.success) return c.json({ error: 'Invalid course.' }, 400);
-    c.header('Cache-Control', 'private, no-store');
-    return c.json(await library(c).list(courseId.data));
-  });
+  routes.get('/', async (c) => c.json(await library(c).list()));
   routes.get('/:id/preview/:revision', async (c) => {
     const revision = z.coerce.number().int().positive().safeParse(c.req.param('revision'));
     if (!revision.success) return c.notFound();

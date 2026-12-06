@@ -6,14 +6,9 @@ import {
   publishedCourseOutline,
   releaseReference,
 } from './release-content.js';
-import { fileChanges, lessonCourseId, privateLesson } from './schemas.js';
+import { fileChanges, privateLesson } from './schemas.js';
 
-export function registerDraftTools(
-  server: McpServer,
-  access: DraftAccess,
-  origin: string,
-  hasCourse: (courseId: string) => Promise<boolean>,
-) {
+export function registerDraftTools(server: McpServer, access: DraftAccess, origin: string) {
   const library = draftLibrary(access);
   const version = { id: z.uuid(), revision: z.int().positive() };
   const edit = { existing: z.strictObject(version).optional() };
@@ -121,20 +116,10 @@ export function registerDraftTools(
   tool(
     'save_private_lesson',
     'Save a private lesson',
-    'If no published lesson fits, offer to write a private lesson. If the learner wants to extend an existing course, pass its courseId to add private lessons to that course page. Save or revise with learner consent. Private practice does not award published topic mastery.',
-    z.strictObject({ ...edit, lesson: privateLesson, courseId: lessonCourseId.optional() }),
+    'If no published lesson fits, offer to write a private lesson. Save or revise it with learner consent. Private practice does not award published topic mastery.',
+    z.strictObject({ ...edit, lesson: privateLesson }),
     false,
-    async ({ existing, lesson, courseId }) => {
-      if (courseId && !(await hasCourse(courseId))) throw new DraftError('Course unavailable.');
-      const saved = await library.lesson({ ...lesson, courseId }, existing?.id, existing?.revision);
-      return courseId
-        ? {
-            ...saved,
-            courseUrl: new URL(`/courses/${encodeURIComponent(courseId)}#extra-lessons`, origin)
-              .href,
-          }
-        : saved;
-    },
+    ({ existing, lesson }) => library.lesson(lesson, existing?.id, existing?.revision),
   );
   tool(
     'answer_private_lesson',

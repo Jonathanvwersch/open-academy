@@ -172,7 +172,6 @@ export function createApp(deps: {
                 now: clock,
               },
               origin,
-              async (courseId) => (await studyContent()).courses.some(({ id }) => id === courseId),
             ),
         });
         return study.fetch(context.req.raw);

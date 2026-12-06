@@ -21,9 +21,6 @@ export const privateLesson = z.strictObject({
     .min(1)
     .max(20),
 });
-export const lessonCourseId = z.string().min(1).max(200);
-export const storedPrivateLesson = privateLesson.extend({ courseId: lessonCourseId.optional() });
-
 const filename = z
   .string()
   .regex(

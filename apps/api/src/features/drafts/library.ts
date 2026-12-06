@@ -1,11 +1,11 @@
 import { ContentValidationError, parseCourses } from '@open-academy/engine/node';
-import { and, asc, eq, sql } from 'drizzle-orm';
+import { and, asc, eq } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases } from '../../db/schema.js';
 import { courseFromLesson } from './course-from-lesson.js';
 import type { fileChanges } from './schemas.js';
-import { pack, storedPrivateLesson } from './schemas.js';
+import { pack, privateLesson } from './schemas.js';
 
 export class DraftError extends Error {}
 export type DraftAccess = { db: Database; userId: string; author: boolean; now: () => Date };
@@ -55,7 +55,7 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
         files: pack.parse(draft.document).files,
       };
     }
-    const lesson = storedPrivateLesson.parse(draft.document);
+    const lesson = privateLesson.parse(draft.document);
     const question = lesson.questions[draft.attempts % lesson.questions.length];
     return {
       id,
@@ -67,7 +67,6 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
       workedExample: lesson.workedExample,
       attempt: draft.attempts + 1,
       dueAt: draft.dueAt,
-      ...(lesson.courseId ? { courseId: lesson.courseId } : {}),
       question: { prompt: question.prompt, options: question.options },
     };
   }
@@ -95,7 +94,7 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
     return { title: draft.title, files };
   }
   return {
-    list: (courseId?: string) =>
+    list: () =>
       db
         .select({
           id: courseDrafts.id,
@@ -103,34 +102,23 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
           kind: courseDrafts.kind,
           revision: courseDrafts.revision,
           dueAt: courseDrafts.dueAt,
-          courseId: sql<string | null>`${courseDrafts.document} ->> 'courseId'`,
         })
         .from(courseDrafts)
         .where(
           and(
             eq(courseDrafts.userId, userId),
-            courseId || !author ? eq(courseDrafts.kind, 'lesson') : undefined,
-            courseId ? sql`${courseDrafts.document} ->> 'courseId' = ${courseId}` : undefined,
+            author ? undefined : eq(courseDrafts.kind, 'lesson'),
           ),
         )
         .orderBy(asc(courseDrafts.title)),
     preview,
-    async lesson(lesson: z.infer<typeof storedPrivateLesson>, id?: string, revision?: number) {
-      if (id) {
-        const existing = await get(id);
-        if (existing.kind !== 'lesson') throw new DraftError('Expected a private lesson.');
-        const previous = storedPrivateLesson.parse(existing.document);
-        if (lesson.courseId && previous.courseId && lesson.courseId !== previous.courseId)
-          throw new DraftError('This lesson is already linked to another course.');
-        lesson = { ...lesson, courseId: lesson.courseId ?? previous.courseId };
-      }
-      return save('lesson', lesson.title, lesson, id, revision);
-    },
+    lesson: (lesson: z.infer<typeof privateLesson>, id?: string, revision?: number) =>
+      save('lesson', lesson.title, lesson, id, revision),
     async answer(id: string, revision: number, attempt: number, option: number) {
       const draft = await get(id);
       if (draft.kind !== 'lesson' || draft.revision !== revision || draft.attempts + 1 !== attempt)
         throw new DraftError('Reopen this lesson before answering.');
-      const lesson = storedPrivateLesson.parse(draft.document);
+      const lesson = privateLesson.parse(draft.document);
       const question = lesson.questions[draft.attempts % lesson.questions.length];
       if (option < 0 || option >= question.options.length)
         throw new DraftError('Choose an option from the question.');
@@ -151,7 +139,7 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
       const draft = await get(id);
       if (draft.kind !== 'lesson' || draft.revision !== revision)
         throw new DraftError('Open the current private lesson first.');
-      const lesson = storedPrivateLesson.parse(draft.document);
+      const lesson = privateLesson.parse(draft.document);
       return save('course', lesson.title, {
         title: lesson.title,
         files: courseFromLesson(lesson, id),
