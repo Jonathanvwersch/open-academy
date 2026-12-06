@@ -31,3 +31,19 @@ await build({
 await cp(resolve(apiRoot, 'src/features/tutor/prompts'), resolve(outputDirectory, 'prompts'), {
   recursive: true,
 });
+
+// PDF.js resolves its worker at runtime, so Vercel cannot rely on tracing the import.
+const legacyPdf = new URL(import.meta.resolve('pdfjs-dist/legacy/build/pdf.mjs'));
+const pdfAssets = resolve(outputDirectory, 'pdfjs');
+await mkdir(pdfAssets, { recursive: true });
+await Promise.all([
+  cp(fileURLToPath(legacyPdf), resolve(pdfAssets, 'pdf.mjs')),
+  cp(fileURLToPath(new URL('./pdf.worker.mjs', legacyPdf)), resolve(pdfAssets, 'pdf.worker.mjs')),
+  cp(
+    fileURLToPath(new URL('../../standard_fonts/', legacyPdf)),
+    resolve(pdfAssets, 'standard_fonts'),
+    {
+      recursive: true,
+    },
+  ),
+]);
