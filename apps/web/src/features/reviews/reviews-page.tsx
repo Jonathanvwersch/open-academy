@@ -80,13 +80,9 @@ export function ReviewsPage() {
                 </p>
               ) : null}
               <TopicGroups groups={dueDateGroups} />
-              {today.activeSessionId && (!today.reviewsPaused || today.deferredReviewId) ? (
+              {today.activeSessionId && !today.reviewsPaused ? (
                 <Button asChild>
-                  <Link
-                    to="/session/$id"
-                    params={{ id: today.activeSessionId }}
-                    search={{ activity: today.deferredReviewId }}
-                  >
+                  <Link to="/session/$id" params={{ id: today.activeSessionId }}>
                     Continue reviews
                   </Link>
                 </Button>
@@ -96,7 +92,7 @@ export function ReviewsPage() {
                   onClick={() => startSession.mutate()}
                   loading={startSession.isPending}
                 >
-                  Start reviews
+                  {today.reviewsPaused ? 'Review now' : 'Start reviews'}
                 </Button>
               )}
               {startSession.isError ? (

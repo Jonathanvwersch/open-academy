@@ -68,3 +68,4 @@ export type {
   TutoringOverride,
   TutoringPreferences,
 } from './tutoring-memory.js';
+export { studyMemoryTopicLabel, studyMemoryTopicLimit } from './tutoring-memory.js';

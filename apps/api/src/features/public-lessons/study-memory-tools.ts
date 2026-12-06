@@ -19,7 +19,7 @@ export function registerTutoringMemoryTools(server: McpServer, access: StudyAcce
   tool(
     'update_tutoring_memory',
     'Update tutoring memory',
-    'Change stated preferences, set or end a temporary review pause, save or revise a note, record feedback, or forget memory when the learner asks. Null removes a standing preference. Use set_override for time or session limits. For new notes reuse creationId if retrying. For edits use id and expectedUpdatedAt from the saved note. Notes from a course can include courseId and sessionId. Clear memory only at the learner’s explicit request. Only save concise study notes with the learner’s agreement.',
+    'Change stated preferences, set or end a temporary review pause, save or revise a note, record feedback, or forget memory when the learner asks. Null removes a standing preference. Use set_override for time or session limits. For new notes reuse creationId if retrying. For edits and ratings use id and pass the displayed note’s updatedAt as expectedUpdatedAt. If a rating conflicts, show the revised note before asking for feedback again. Notes from a course can include courseId and sessionId. Clear memory only at the learner’s explicit request. Only save concise study notes with the learner’s agreement.',
     z.strictObject({ change: tutoringMemoryUpdate }),
     update,
     (learner, { change }) => learner.updateTutoringMemory({ body: change, source: 'mcp' }),
@@ -44,6 +44,7 @@ export async function recallLessonMemory(learner: EngineLearner, query: Tutoring
       notes: memories.slice(0, 3).map((note) => ({
         id: note.id,
         kind: note.kind,
+        updatedAt: note.updatedAt,
         summary: note.summary,
         ...(note.kind === 'handoff' ? { nextStep: note.nextStep } : {}),
       })),

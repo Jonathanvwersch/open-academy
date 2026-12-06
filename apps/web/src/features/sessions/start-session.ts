@@ -21,11 +21,15 @@ export function useStartSession(
         }),
       });
       if (!response.ok) throw new Error('Could not start session');
-      return response.json() as Promise<{ id: string }>;
+      return response.json() as Promise<{ id: string; reviewActivityId?: string }>;
     },
-    onSuccess: async ({ id }) => {
+    onSuccess: async ({ id, reviewActivityId }) => {
       void invalidateSessionPlanQueries(queryClient);
-      await navigate({ to: '/session/$id', params: { id } });
+      await navigate({
+        to: '/session/$id',
+        params: { id },
+        search: { activity: reviewActivityId },
+      });
     },
   });
 }

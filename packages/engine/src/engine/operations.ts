@@ -47,13 +47,13 @@ import {
 import { readTimedQuizReview } from '../quizzes/quiz-run-state.js';
 import { tutorContextOperation } from '../tutor/context.js';
 import { exerciseAttempt, placementAnswer, placementCommand } from './attempts.js';
+import { createSessionOperation } from './create-session.js';
 import { lessonOperation } from './lessons.js';
 import type { EngineLearnerRepository } from './repository.js';
 import {
   activeSession,
   activityProgressOperation,
   continueActivityOperation,
-  createSessionOperation,
   replanSessionOperation,
   sessionById,
 } from './sessions.js';

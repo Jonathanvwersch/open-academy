@@ -68,30 +68,25 @@ export async function nextActivity(
     const quiz = await presentQuiz(learner.timedQuiz({ quizId }));
     return quiz.status >= 400 ? quiz : ok({ stage: 'timed_quiz', quizId, quiz: quiz.body });
   }
-  const started = selectedSessionId
-    ? ok({ id: selectedSessionId })
-    : await learner.createSession({
-        body: reviewNow ? { requestedReviews: true } : {},
-        resume: true,
-      });
+  const started = reviewNow
+    ? await learner.createSession({
+        body: { requestedReviews: true, reviewFromSessionId: selectedSessionId },
+      })
+    : selectedSessionId
+      ? ok({ id: selectedSessionId })
+      : await learner.createSession({ body: {}, resume: true });
   if (started.status >= 400) return started;
-  const sessionId = (started.body as { id: string }).id;
+  const { id: sessionId, reviewActivityId } = started.body as {
+    id: string;
+    reviewActivityId?: string;
+  };
   const state = await learner.session({ sessionId });
   if (state.status >= 400) return state;
   const session = state.body as SessionPayload;
   const ended = endedSession(sessionId, session);
   if (ended) return ended;
-  const currentId = (reviewNow && session.current.deferredReviewId) || session.current.activityId;
+  const currentId = reviewActivityId ?? session.current.activityId;
   const activity = session.activities.find((row) => row.id === currentId);
-  if (
-    reviewNow &&
-    !session.current.deferredReviewId &&
-    !['review', 'multistep'].includes(activity?.kind ?? '')
-  ) {
-    const review = await learner.createSession({ body: { requestedReviews: true } });
-    if (review.status >= 400) return review;
-    return nextActivity(access, (review.body as { id: string }).id, lessonMode);
-  }
   if (!activity && session.current.deferredReviewId)
     return ok({
       stage: 'reviews_paused',

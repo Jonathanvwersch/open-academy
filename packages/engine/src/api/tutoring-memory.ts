@@ -7,6 +7,16 @@ export const tutoringApproaches = [
 ] as const;
 
 export const studyMemoryKinds = ['approach', 'misconception', 'handoff'] as const;
+export const studyMemoryTopicLimit = 160;
+
+export function studyMemoryTopicLabel(title: string) {
+  const label = title.trim() || 'Study session';
+  if (label.length <= studyMemoryTopicLimit) return label;
+  // Keep a complete character if the UTF-16 length limit splits a surrogate pair.
+  const prefix = label.slice(0, studyMemoryTopicLimit - 1).replace(/[\uD800-\uDBFF]$/u, '');
+  return `${prefix.trimEnd()}…`;
+}
+
 export type TutoringApproach = (typeof tutoringApproaches)[number];
 export type StudyMemoryKind = (typeof studyMemoryKinds)[number];
 export type StudyMemoryFeedback = 'helpful' | 'unhelpful';
@@ -72,7 +82,7 @@ export type TutoringMemoryUpdate =
       expectedUpdatedAt?: string;
       memory: StudyMemoryNote;
     }
-  | { action: 'rate_memory'; id: string; feedback: StudyMemoryFeedback }
+  | { action: 'rate_memory'; id: string; expectedUpdatedAt: string; feedback: StudyMemoryFeedback }
   | { action: 'forget_memory'; id: string }
   | { action: 'clear_memory' };
 

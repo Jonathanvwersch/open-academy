@@ -1,4 +1,9 @@
-import type { StudyMemory, StudyMemoryNote, TutoringApproach } from '@open-academy/engine/api';
+import {
+  type StudyMemory,
+  type StudyMemoryNote,
+  studyMemoryTopicLimit,
+  type TutoringApproach,
+} from '@open-academy/engine/api';
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { Button } from '../../components/ui/button.js';
@@ -65,7 +70,7 @@ function NoteEditor({
           <Input
             id={`topic-${note.id}`}
             required
-            maxLength={160}
+            maxLength={studyMemoryTopicLimit}
             value={topic}
             onChange={(event) => setTopic(event.target.value)}
           />
@@ -190,7 +195,14 @@ export function MemoryNote({
                   variant={note.feedback === feedback ? 'secondary' : 'outline'}
                   disabled={busy}
                   aria-pressed={note.feedback === feedback}
-                  onClick={() => save({ action: 'rate_memory', id: note.id, feedback })}
+                  onClick={() =>
+                    save({
+                      action: 'rate_memory',
+                      id: note.id,
+                      expectedUpdatedAt: note.updatedAt,
+                      feedback,
+                    })
+                  }
                 >
                   {feedback === 'helpful' ? 'Helpful' : 'Unhelpful'}
                 </Button>

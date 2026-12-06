@@ -1,4 +1,4 @@
-import type { StudyMemory } from '@open-academy/engine/api';
+import { type StudyMemory, studyMemoryTopicLabel } from '@open-academy/engine/api';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { refreshQueries } from '../../api/refresh-queries.js';
@@ -97,7 +97,15 @@ function HandoffForm({
         id: original?.id,
         creationId: original ? undefined : creationId,
         expectedUpdatedAt: original?.updatedAt,
-        memory: { kind: 'handoff', sessionId, courseId, conceptId, topic, summary, nextStep },
+        memory: {
+          kind: 'handoff',
+          sessionId,
+          courseId,
+          conceptId,
+          topic: studyMemoryTopicLabel(topic),
+          summary,
+          nextStep,
+        },
       }),
     onError: () => void refreshQueries(client, { queryKey: memoryQueryKey }),
     onSuccess: () => {

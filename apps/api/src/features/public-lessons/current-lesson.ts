@@ -1,9 +1,10 @@
 import { type EngineLearner, type EngineResult, sanitizePageContent } from '@open-academy/engine';
-import type {
-  ActiveSessionPayload,
-  LessonPayload,
-  LessonRunPayload,
-  SessionPayload,
+import {
+  type ActiveSessionPayload,
+  type LessonPayload,
+  type LessonRunPayload,
+  type SessionPayload,
+  studyMemoryTopicLabel,
 } from '@open-academy/engine/api';
 import { endedSession } from './study-activity.js';
 import { recallLessonMemory } from './study-memory-tools.js';
@@ -83,8 +84,13 @@ export async function currentLesson(
   // Load a short teaching context on the overview. Section turns and quizzes
   // continue through the existing lesson state.
   const learnerContext =
-    section === undefined && title
-      ? await recallLessonMemory(learner, { topic: title, conceptId, sessionId, courseId })
+    section === undefined
+      ? await recallLessonMemory(learner, {
+          topic: studyMemoryTopicLabel(title ?? conceptId),
+          conceptId,
+          sessionId,
+          courseId,
+        })
       : undefined;
   const goal = lesson.blocks.find(({ kind }) => kind === 'objective')?.md;
   return ok({

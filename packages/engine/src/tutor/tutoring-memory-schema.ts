@@ -1,13 +1,14 @@
 import { z } from 'zod';
 import {
   studyMemoryKinds,
+  studyMemoryTopicLimit,
   type TutoringMemoryRequest,
   type TutoringMemoryUpdate,
   tutoringApproaches,
 } from '../api/tutoring-memory.js';
 
 const clockTime = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);
-const topic = z.string().trim().min(1).max(160);
+const topic = z.string().trim().min(1).max(studyMemoryTopicLimit);
 const text = z.string().trim().min(1).max(1200);
 
 const quietHours = z
@@ -40,8 +41,8 @@ const studyMemoryKind = z.enum(studyMemoryKinds);
 const studyMemoryFeedback = z.enum(['helpful', 'unhelpful']);
 const memoryId = z.uuid();
 const scope = {
-  conceptId: z.string().trim().min(1).max(160).optional(),
-  courseId: z.string().trim().min(1).max(160).optional(),
+  conceptId: z.string().trim().min(1).optional(),
+  courseId: z.string().trim().min(1).optional(),
   sessionId: z.uuid().optional(),
 };
 const note = { topic, summary: text, ...scope };
@@ -111,7 +112,12 @@ export const tutoringMemoryUpdate = z.discriminatedUnion('action', [
       (change) => !(change.id && change.creationId) && (!change.expectedUpdatedAt || !!change.id),
       'Use an existing id to edit or a creationId to retry a new note.',
     ),
-  z.strictObject({ action: z.literal('rate_memory'), id: memoryId, feedback: studyMemoryFeedback }),
+  z.strictObject({
+    action: z.literal('rate_memory'),
+    id: memoryId,
+    expectedUpdatedAt: z.iso.datetime(),
+    feedback: studyMemoryFeedback,
+  }),
   z.strictObject({ action: z.literal('forget_memory'), id: memoryId }),
   z.strictObject({ action: z.literal('clear_memory') }),
 ]) satisfies z.ZodType<TutoringMemoryUpdate>;

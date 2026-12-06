@@ -138,6 +138,45 @@ test('retrying a save is idempotent and a stale editor cannot overwrite a later 
   expect((await read()).memories).toMatchObject([{ summary: 'Two hills helped.' }]);
 });
 
+test('feedback can be retried and a stale rating cannot change the edited note', async () => {
+  const { read, write } = fixture();
+  const id = crypto.randomUUID();
+  const diagram = {
+    kind: 'approach',
+    topic: 'Vectors',
+    approach: 'visual_explanation',
+    summary: 'We drew two vectors.',
+  } as const;
+  await write({ action: 'save_memory', creationId: id, memory: diagram });
+  const [original] = (await read({ id })).memories;
+  const rating = {
+    action: 'rate_memory',
+    id,
+    expectedUpdatedAt: original.updatedAt,
+    feedback: 'helpful',
+  } as const;
+  const rated = await write(rating);
+  expect(rated.status).toBe(200);
+  expect(await write(rating)).toEqual(rated);
+
+  const example = {
+    ...diagram,
+    approach: 'worked_example',
+    summary: 'We calculated a dot product.',
+  } as const;
+  const [beforeEdit] = (await read({ id })).memories;
+  await write({
+    action: 'save_memory',
+    id,
+    expectedUpdatedAt: beforeEdit.updatedAt,
+    memory: example,
+  });
+  expect((await write(rating)).status).toBe(409);
+  const [edited] = (await read({ id })).memories;
+  expect(edited).toMatchObject({ approach: 'worked_example', feedback: null });
+  expect((await write({ ...rating, expectedUpdatedAt: edited.updatedAt })).status).toBe(200);
+});
+
 test('course recall includes unscoped notes and excludes matching words from a different course', async () => {
   const { write, read } = fixture();
   const [course, other] = (await content).courses;

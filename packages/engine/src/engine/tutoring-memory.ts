@@ -279,6 +279,8 @@ export async function updateTutoringMemory(
         if (memory.note.kind !== 'approach')
           return respond({ error: 'Feedback applies to teaching approaches' }, 400);
         if (memory.feedback === change.feedback) return respond({ memory: display(memory) });
+        if (memory.updatedAt.toISOString() !== change.expectedUpdatedAt)
+          return respond({ error: 'This note changed. Review it before rating it.' }, 409);
         const saved = {
           ...memory,
           feedback: change.feedback,

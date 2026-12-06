@@ -212,10 +212,15 @@ test('approach suggestions require feedback on distinct local days and respect c
           memory: { kind: 'approach', topic, summary, approach: 'worked_example' },
         },
       });
-      await data(chat, 'update_tutoring_memory', {
-        change: { action: 'rate_memory', id: memory.id, feedback: 'helpful' },
+      const { memory: rated } = await data(chat, 'update_tutoring_memory', {
+        change: {
+          action: 'rate_memory',
+          id: memory.id,
+          expectedUpdatedAt: memory.updatedAt,
+          feedback: 'helpful',
+        },
       });
-      return memory.id;
+      return rated;
     };
     await record('A worked example helped with eigenvalues.');
     await record('A second example helped with signs.');
@@ -225,7 +230,7 @@ test('approach suggestions require feedback on distinct local days and respect c
     const suggested = await data(chat, 'tutoring_memory', { topic });
     expect(suggested.suggestedApproaches).toEqual(['worked_example']);
     expect(suggested.approachEvidence).toMatchObject([
-      { approach: 'worked_example', helpfulDays: 2, memoryIds: expect.arrayContaining([third]) },
+      { approach: 'worked_example', helpfulDays: 2, memoryIds: expect.arrayContaining([third.id]) },
     ]);
     // Advance the study clock independently of the demo account's access token.
     const future = await app.request(`${memoryPath}?${new URLSearchParams({ topic })}`, {
@@ -243,10 +248,17 @@ test('approach suggestions require feedback on distinct local days and respect c
       (await data(chat, 'tutoring_memory', { topic: 'Macroeconomics' })).suggestedApproaches,
     ).toEqual([]);
     await data(chat, 'update_tutoring_memory', {
-      change: { action: 'rate_memory', id: third, feedback: 'unhelpful' },
+      change: {
+        action: 'rate_memory',
+        id: third.id,
+        expectedUpdatedAt: third.updatedAt,
+        feedback: 'unhelpful',
+      },
     });
     expect((await data(chat, 'tutoring_memory', { topic })).suggestedApproaches).toEqual([]);
-    await data(chat, 'update_tutoring_memory', { change: { action: 'forget_memory', id: third } });
+    await data(chat, 'update_tutoring_memory', {
+      change: { action: 'forget_memory', id: third.id },
+    });
     expect((await data(chat, 'tutoring_memory', { topic })).suggestedApproaches).toEqual([]);
   } finally {
     await chat.close();

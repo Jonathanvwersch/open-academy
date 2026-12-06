@@ -104,6 +104,23 @@ it('keeps manual reviews available during recurring quiet hours, including the D
   const current = (await read(session.id)).current;
   expect(current).toMatchObject({ deferredReviewId: review.id });
   expect(current.activityId).toBeUndefined();
+  const queued = await learner().createSession({ body: { requestedReviews: true } });
+  expect(queued).toMatchObject({
+    status: 200,
+    body: { id: session.id, reviewActivityId: review.id },
+  });
+  // While Explain it is awaiting Continue, its session cannot open another activity.
+  const exerciseId = 'vectors-fixture-1-basics';
+  await store.patchActivities(
+    userId,
+    { ids: [lesson.id] },
+    {
+      status: 'completed',
+      exerciseIds: [exerciseId],
+      progress: { lessonRunnerContinued: true, completedExerciseIds: [exerciseId] },
+    },
+  );
+  expect((await read(session.id)).current.openableIds).toEqual([]);
   const manual = await learner().createSession({ body: { requestedReviews: true } });
   expect(manual.status).toBe(201);
   const manualId = (manual.body as { id: string }).id;
@@ -114,6 +131,7 @@ it('keeps manual reviews available during recurring quiet hours, including the D
     id: manualId,
   });
   expect((await store.listSessions(userId, { ids: [session.id] }))[0]?.status).toBe('active');
+  await store.patchActivities(userId, { ids: [lesson.id] }, { status: 'skipped' });
   setNow('2026-03-08T13:59:59Z');
   expect((await read(session.id)).current.activityId).toBeUndefined();
   setNow('2026-03-08T14:00:00Z');
@@ -122,4 +140,43 @@ it('keeps manual reviews available during recurring quiet hours, including the D
   expect(((await learner().today()).body as TodayPayload).reviewsPaused).toBe(false);
   expect(((await learner().learn()).body as LearnPayload).today.reviewsPaused).toBe(false);
   expect((await read(session.id)).current.activityId).toBe(review.id);
+});
+
+it('resumes an attempted review ahead of another queued review during quiet hours', async () => {
+  const { learner, store, userId, session, review } = await fixture();
+  const [attemptedReview] = await store.insertActivities(userId, session.id, [
+    activityRow(2, {
+      kind: 'review',
+      exerciseIds: ['vectors-fixture-1-basics', 'vectors-fixture-2-basics'],
+      status: 'in_progress',
+    }),
+  ]);
+  await store.insertAttempt(userId, {
+    id: '00000000-0000-4000-8000-000000000001',
+    sessionId: session.id,
+    activityId: attemptedReview.id,
+    exerciseId: attemptedReview.exerciseIds[0],
+    exerciseVersion: '1',
+    conceptId: 'vectors',
+    dimension: 'math',
+    mode: 'review',
+    answer: { value: 2 },
+    correct: 1,
+    credit: 1,
+    hintsUsed: 0,
+    attemptNo: 1,
+    gradedBy: 'deterministic',
+    feedback: {},
+    mistakeCategory: null,
+    durationMs: null,
+    createdAt: new Date('2026-03-08T05:29:00Z'),
+  });
+  await learner().updateTutoringMemory({ body: { action: 'pause_reviews', until: 'tonight' } });
+  const read = (await learner().session({ sessionId: session.id })).body as SessionPayload;
+  expect(read.current.deferredReviewId).toBe(review.id);
+  const resumed = await learner().createSession({ body: { requestedReviews: true } });
+  expect(resumed).toMatchObject({
+    status: 200,
+    body: { id: session.id, reviewActivityId: attemptedReview.id },
+  });
 });
