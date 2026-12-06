@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { repositoryPath } from '../../paths.js';
 import type { StudyAccess } from './study-activity.js';
 import { registerStudyTools } from './study-tools.js';
+import { lessonWalkthroughGuidance } from './tutoring.js';
 
 const annotations = {
   readOnlyHint: true,
@@ -129,6 +130,8 @@ export function createPublicLessonsMcp(
         {
           instructions: study
             ? learnerOnboarding +
+              ' ' +
+              lessonWalkthroughGuidance +
               ' Answer one-off questions directly. When the learner wants practice, follow the tutoring guidance returned with each activity. Ask one focused question, wait for their reasoning, then respond to what they actually said. Explain directly when asked. Never submit your own answer for the learner. Use next_activity to continue this learner’s course. Present one question at a time and wait for their answer. A timed quiz requires explicit readiness. Academy uses its own clock. If no published lesson fits, offer to create a private lesson. Use course_progress for course-by-course progress and update_study_settings for preferences.'
             : 'Answer direct questions directly. For tutoring, find a public lesson, explain with a worked example and ask one question at a time. Public reading does not save progress. Mention the study connection when the learner asks to save or resume.',
         },

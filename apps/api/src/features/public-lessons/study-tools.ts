@@ -2,8 +2,9 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
 import { onScreenOptions, studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
+import { currentLesson } from './current-lesson.js';
 import { nextActivity, presentQuiz, type StudyAccess } from './study-activity.js';
-import { guidedResult } from './tutoring.js';
+import { guidedResult, resumeAfterSavedAnswer } from './tutoring.js';
 
 const id = z.string().min(1).max(256);
 const rowId = z.uuid();
@@ -71,7 +72,9 @@ async function submit(
 ) {
   switch (to.kind) {
     case 'lesson':
-      return learner.answerLessonProblem({ conceptId: to.conceptId, body: { ...to, answer } });
+      return resumeAfterSavedAnswer(
+        await learner.answerLessonProblem({ conceptId: to.conceptId, body: { ...to, answer } }),
+      );
     case 'lesson_quiz':
       return learner.answerLessonQuiz({ conceptId: to.conceptId, body: { ...to, answer } });
     case 'exercise':
@@ -223,9 +226,21 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
       })[view](),
   );
   tool(
+    'current_lesson',
+    'Read the current lesson',
+    'Use first when the learner asks to read, explain or learn their current lesson. Returns the lesson goal and ordered section roadmap or one section at a time. Call without a section for the roadmap, then use the numbered sections to teach. Does not start a session or submit an answer.',
+    z.strictObject({
+      sessionId: rowId.optional(),
+      step: z.int().positive().optional(),
+      section: z.int().positive().optional(),
+    }),
+    read,
+    currentLesson,
+  );
+  tool(
     'next_activity',
     'Continue studying',
-    'Start or resume the current study session. Returns the next lesson step, review question, or a timed quiz invitation. Ask the learner each question before submitting an answer.',
+    'Start or resume study and get the current saved question or next activity. For teaching a lesson, first use current_lesson and work through its sections. Present a saved question when the learner is ready. Refresh with this tool if they answered in the browser.',
     z.strictObject({ sessionId: rowId.optional() }),
     { ...write, idempotentHint: true },
     (l, { sessionId }) => nextActivity({ ...access, learner: () => l }, sessionId),

@@ -72,6 +72,11 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
       target: duplicate.target,
       sessionId: duplicate.sessionId,
     });
+    expect(await data(x, 'current_lesson')).toMatchObject({
+      sessionId: first.sessionId,
+      stage: 'lesson_walkthrough',
+    });
+    expect((await call(y, 'current_lesson', { sessionId: first.sessionId })).isError).toBe(true);
     expect(first.question.prompt).toBeTruthy();
     expect(first.question.answer).toBeUndefined();
     expect(
@@ -285,6 +290,11 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
     let extraPractice = false;
     const stages = new Set<string>();
     for (let turn = 0; turn < 65 && a.conceptId === firstTopic; turn++) {
+      if (a.stage === 'lesson_quiz' && !stages.has(a.stage)) {
+        const walkthrough = await data(x, 'current_lesson', { sessionId });
+        expect(walkthrough).toMatchObject({ stage: 'lesson_quiz', next: 'next_activity' });
+        expect(walkthrough.steps).toBeUndefined();
+      }
       stages.add(a.stage);
       if (a.next === 'submit_answer') {
         const answer = answerFor(pack, a.question.id);
