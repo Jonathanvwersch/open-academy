@@ -1,0 +1,121 @@
+import {
+  applyCourseExtension,
+  type ContentIndex,
+  ContentValidationError,
+  type CourseExtension,
+  checkAuthoredAnswers,
+} from '@open-academy/engine/node';
+import { and, asc, eq, sql } from 'drizzle-orm';
+import { z } from 'zod';
+import type { Database } from '../../db/client.js';
+import { courseDrafts } from '../../db/schema.js';
+import { DraftError } from './library.js';
+
+const kind = 'extension';
+const id = z.string().min(1).max(256);
+export const courseExtensionInput = z.strictObject({
+  courseId: id,
+  placements: z
+    .array(
+      z.strictObject({
+        afterTopicId: id,
+        topicIds: z.array(id).min(1).max(10),
+      }),
+    )
+    .min(1)
+    .max(10),
+  files: z.record(z.string().max(200), z.string().max(30000)),
+});
+
+function listExtensions(db: Pick<Database, 'select'>, userId: string) {
+  return db
+    .select({ document: courseDrafts.document, revision: courseDrafts.revision })
+    .from(courseDrafts)
+    .where(and(eq(courseDrafts.userId, userId), eq(courseDrafts.kind, kind)))
+    .orderBy(asc(courseDrafts.revision));
+}
+
+function replayExtensions(base: ContentIndex, rows: Awaited<ReturnType<typeof listExtensions>>) {
+  return rows.reduce((content, { document }) => {
+    const extension = courseExtensionInput.parse(document);
+    try {
+      return applyCourseExtension(content, extension, { validate: false });
+    } catch (error) {
+      // A shared curriculum revision can remove a course or insertion point.
+      // Preserve that extension's data and keep the rest of the library readable.
+      if (error instanceof ContentValidationError) return content;
+      throw error;
+    }
+  }, base);
+}
+
+export async function learnerCourseExtensions(db: Database, userId: string, base: ContentIndex) {
+  return replayExtensions(base, await listExtensions(db, userId));
+}
+
+export async function extendCourse(
+  db: Database,
+  userId: string,
+  base: ContentIndex,
+  extension: CourseExtension,
+) {
+  if (Object.keys(extension.files).length > 40) {
+    throw new DraftError('Include at most 40 files per extension.');
+  }
+  return db.transaction(async (tx) => {
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`course-extensions:${userId}`}, 0))`,
+    );
+    const rows = await listExtensions(tx, userId);
+    const topicIds = extension.placements.flatMap(({ topicIds }) => topicIds);
+    const content = replayExtensions(base, rows);
+    const retry = rows.some(({ document }) => {
+      const saved = courseExtensionInput.parse(document);
+      const files = Object.entries(extension.files);
+      return (
+        saved.courseId === extension.courseId &&
+        JSON.stringify(saved.placements) === JSON.stringify(extension.placements) &&
+        files.length === Object.keys(saved.files).length &&
+        files.every(([path, source]) => saved.files[path] === source)
+      );
+    });
+    if (retry && topicIds.every((id) => content.lessonsByConcept.has(id))) {
+      return { courseId: extension.courseId, topicIds };
+    }
+    if (rows.length >= 100) throw new DraftError('Course extension limit reached.');
+    let updated: ContentIndex;
+    try {
+      updated = applyCourseExtension(content, extension);
+    } catch (error) {
+      if (error instanceof ContentValidationError) {
+        throw new DraftError(
+          error.issues
+            .slice(0, 12)
+            .map((issue) => `${issue.file} [${issue.id}] ${issue.message}`)
+            .join('\n')
+            .slice(0, 7000),
+        );
+      }
+      throw error;
+    }
+    const checks = await checkAuthoredAnswers({
+      ...updated,
+      exercisesById: new Map(
+        [...updated.exercisesById].filter(([id]) => !content.exercisesById.has(id)),
+      ),
+    });
+    if (checks.failures.length) {
+      throw new DraftError(checks.failures.slice(0, 8).join('\n').slice(0, 7000));
+    }
+    const course = updated.coursesById.get(extension.courseId);
+    if (!course) throw new DraftError('Course unavailable.');
+    await tx.insert(courseDrafts).values({
+      userId,
+      kind,
+      title: course.title,
+      document: extension,
+      revision: (rows.at(-1)?.revision ?? 0) + 1,
+    });
+    return { courseId: extension.courseId, topicIds };
+  });
+}

@@ -15,6 +15,7 @@ import {
   requestIp,
 } from './features/auth/routes.js';
 import { createDemoLearnerResolver } from './features/demo/learner.js';
+import { learnerCourseExtensions } from './features/drafts/course-extensions.js';
 import { learnerReleaseContent } from './features/drafts/release-content.js';
 import { registerReleaseRoutes } from './features/drafts/routes.js';
 import { registerDraftTools } from './features/drafts/tools.js';
@@ -133,8 +134,10 @@ export function createApp(deps: {
           });
         if (!studyLimit(identity.grant, +clock()))
           return context.json({ error: 'Too many study requests.' }, 429, { 'Retry-After': '60' });
-        const studyContent = async () =>
+        const studyBase = async () =>
           learnerReleaseContent(deps.db, identity.publishedCourseIds, await content());
+        const studyContent = async () =>
+          learnerCourseExtensions(deps.db, identity.id, await studyBase());
         const studyEngine = createApiEngine({
           db: deps.db,
           content: studyContent,
@@ -172,6 +175,7 @@ export function createApp(deps: {
                 now: clock,
               },
               origin,
+              studyBase,
             ),
         });
         return study.fetch(context.req.raw);

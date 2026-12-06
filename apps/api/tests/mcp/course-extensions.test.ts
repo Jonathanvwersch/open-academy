@@ -1,0 +1,168 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import {
+  applyCourseExtension,
+  mergePublishedContent,
+  scopePublishedContent,
+} from '@open-academy/engine/node';
+import { eq } from 'drizzle-orm';
+import { afterAll, expect, test } from 'vitest';
+import { parse } from 'yaml';
+import { createApp } from '../../src/app.js';
+import { env } from '../../src/config.js';
+import { loadContent } from '../../src/content/load.js';
+import { createDb } from '../../src/db/client.js';
+import { mcpGrants } from '../../src/db/schema.js';
+import { repositoryPath } from '../../src/paths.js';
+import { call, connect, data, removeTestConnections } from './study-client.js';
+
+const db = createDb(env.TEST_DATABASE_URL);
+afterAll(async () => {
+  await removeTestConnections(db);
+  await db.$client.end();
+});
+
+test('MCP extends one learner’s existing course with validated teaching content', async () => {
+  const dir = repositoryPath('tests', 'fixtures', 'content');
+  const base = await loadContent(dir);
+  const app = createApp({
+    db,
+    content: base,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const owner = await connect(app);
+  const other = await connect(app);
+  const client = await owner.open();
+  const courseId = 'fixture-course';
+  const topicId = 'extension-vectors';
+  const paths = [
+    'lessons/vectors.yaml',
+    'exercises/vectors.yaml',
+    'exercises/vectors-kp.yaml',
+    'exercises/vectors-review-pool.yaml',
+  ];
+  const files = Object.fromEntries(
+    await Promise.all(
+      paths.map(async (path) => [
+        path,
+        (await readFile(join(dir, path), 'utf8'))
+          .replaceAll('vectors', topicId)
+          .replaceAll('fixture-notes', 'extension-source'),
+      ]),
+    ),
+  );
+  files['sources/index.yaml'] = JSON.stringify({
+    sources: [
+      {
+        id: 'extension-source',
+        title: 'Public notes',
+        file: 'https://example.com/vector-notes',
+        kind: 'notes',
+      },
+    ],
+  });
+  const vectors = parse(await readFile(join(dir, 'concepts/math.yaml'), 'utf8')).concepts[0];
+  const concept = {
+    ...vectors,
+    id: topicId,
+    title: 'Vector follow-up',
+    projects: [],
+    prereqs: [{ id: 'vectors', strength: 'hard' }],
+  };
+  files['concepts/extension.yaml'] = JSON.stringify({ domain: 'math', concepts: [concept] });
+  const extension = {
+    courseId,
+    placements: [{ afterTopicId: 'vectors', topicIds: [topicId] }],
+    files,
+  };
+
+  const prefix = 'published-2b7d00bb-6dda-43c2-bf5c-369731cc7d0a-1--';
+  const published = mergePublishedContent(base, scopePublishedContent(base, prefix));
+  const extendedPublished = applyCourseExtension(published, {
+    ...extension,
+    courseId: prefix + courseId,
+    placements: [{ afterTopicId: prefix + 'vectors', topicIds: [topicId] }],
+    files: {
+      ...files,
+      'concepts/extension.yaml': JSON.stringify({
+        domain: prefix + 'math',
+        concepts: [{ ...concept, prereqs: [{ id: prefix + 'vectors', strength: 'hard' }] }],
+      }),
+    },
+  });
+  expect(extendedPublished.coursesById.get(prefix + courseId)?.units[0].concepts).toEqual(
+    expect.arrayContaining([prefix + 'vectors', topicId]),
+  );
+  expect(extendedPublished.edges).toContainEqual({
+    conceptId: topicId,
+    prerequisiteId: prefix + 'vectors',
+    strength: 'hard',
+  });
+
+  async function courseTopics(cookie: string) {
+    const response = await app.request(`/api/courses/${courseId}`, { headers: { cookie } });
+    expect(response.status).toBe(200);
+    const course = await response.json();
+    return course.units.flatMap(({ topics }: { topics: { conceptId: string }[] }) =>
+      topics.map(({ conceptId }) => conceptId),
+    );
+  }
+  try {
+    const original = await courseTopics(owner.browser);
+    expect((await call(client, 'extend_course', extension)).isError).toBe(true);
+    await db
+      .update(mcpGrants)
+      .set({ authorEnabled: true })
+      .where(eq(mcpGrants.userId, owner.userId));
+
+    const outOfOrder = {
+      ...extension,
+      files: {
+        ...files,
+        'concepts/extension.yaml': JSON.stringify({
+          domain: 'math',
+          concepts: [{ ...concept, prereqs: [{ id: 'linear-algebra', strength: 'hard' }] }],
+        }),
+      },
+    };
+    expect((await call(client, 'extend_course', outOfOrder)).isError).toBe(true);
+    expect(await courseTopics(owner.browser)).toEqual(original);
+
+    expect(await data(client, 'extend_course', extension)).toEqual({
+      courseId,
+      topicIds: [topicId],
+    });
+    expect(await data(client, 'extend_course', extension)).toEqual({
+      courseId,
+      topicIds: [topicId],
+    });
+
+    const updated = await courseTopics(owner.browser);
+    expect(updated[updated.indexOf('vectors') + 1]).toBe(topicId);
+    expect(updated.filter((id: string) => id !== topicId)).toEqual(original);
+    expect(await courseTopics(other.browser)).toEqual(original);
+    const graph = await data(client, 'course_extension_context', { courseId });
+    expect(graph.units[0].topics).toContainEqual(
+      expect.objectContaining({
+        id: topicId,
+        prerequisites: expect.arrayContaining([
+          expect.objectContaining({ id: 'vectors', strength: 'hard' }),
+        ]),
+      }),
+    );
+    expect(graph.sourceIds).toContain('extension-source');
+    expect(await data(client, 'list_drafts')).toEqual([]);
+    const lesson = await app.request(`/api/lessons/${topicId}`, {
+      headers: { cookie: owner.browser },
+    });
+    expect(lesson.status).toBe(200);
+    expect(await lesson.text()).toContain('extension-source');
+    const isolated = await app.request(`/api/lessons/${topicId}`, {
+      headers: { cookie: other.browser },
+    });
+    expect(isolated.status).toBe(404);
+  } finally {
+    await client.close();
+  }
+}, 60000);

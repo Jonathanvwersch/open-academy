@@ -88,12 +88,21 @@ export function parseCourses(
   return buildContentIndex(parseContentData(normalizedFiles, { validate }));
 }
 
+export function parseCourseExtensionFiles(files: Record<string, string>): ContentSourceData {
+  return parseContentData(files, { extension: true });
+}
+
 function parseContentData(
   files: Record<string, string>,
   {
     validate = true,
+    extension = false,
     onDocument,
-  }: { validate?: boolean; onDocument?: (value: unknown, file: string) => void } = {},
+  }: {
+    validate?: boolean;
+    extension?: boolean;
+    onDocument?: (value: unknown, file: string) => void;
+  } = {},
 ): ContentSourceData {
   const data: ContentSourceData = {
     concepts: [],
@@ -215,7 +224,7 @@ function parseContentData(
   const notationRaw = readYaml(files, 'notation.yaml', issues, onDocument);
   if (notationRaw !== undefined) {
     data.notation = parseEntry('notation.yaml', notationRaw, NotationSchema);
-  } else if (data.concepts.length > 0) {
+  } else if (!extension && data.concepts.length > 0) {
     issues.push({
       file: 'notation.yaml',
       id: '<file>',
@@ -228,7 +237,7 @@ function parseContentData(
   data.papers = parseDirectory('papers', PaperSchema);
 
   if (validate) {
-    issues.push(...validateContent(data));
+    if (!extension) issues.push(...validateContent(data));
     if (issues.length > 0) {
       throw new ContentValidationError(issues);
     }

@@ -1,4 +1,5 @@
 export { checkAuthoredAnswers } from './course/check-authored-answers.js';
+export { applyCourseExtension, type CourseExtension } from './course/course-extension.js';
 export { buildContentIndex, getLessonPrerequisites, subjectForCourse } from './course/index.js';
 export {
   ContentValidationError,

@@ -1,5 +1,11 @@
 import type { McpServer } from '@modelcontextprotocol/server';
+import type { ContentIndex } from '@open-academy/engine/node';
 import { z } from 'zod';
+import {
+  courseExtensionInput,
+  extendCourse,
+  learnerCourseExtensions,
+} from './course-extensions.js';
 import { type DraftAccess, DraftError, draftLibrary } from './library.js';
 import {
   enrollPublishedCourse,
@@ -8,7 +14,12 @@ import {
 } from './release-content.js';
 import { fileChanges, privateLesson } from './schemas.js';
 
-export function registerDraftTools(server: McpServer, access: DraftAccess, origin: string) {
+export function registerDraftTools(
+  server: McpServer,
+  access: DraftAccess,
+  origin: string,
+  loadBase: () => Promise<ContentIndex>,
+) {
   const library = draftLibrary(access);
   const version = { id: z.uuid(), revision: z.int().positive() };
   const edit = { existing: z.strictObject(version).optional() };
@@ -136,6 +147,48 @@ export function registerDraftTools(server: McpServer, access: DraftAccess, origi
     z.strictObject(version),
     false,
     ({ id, revision }) => library.fromLesson(id, revision),
+  );
+  tool(
+    'course_extension_context',
+    'Inspect a course for extension',
+    'Before extending a course, read its ordered units, topic IDs, domains and prerequisite edges. Use course_progress first if the learner has not named a course.',
+    z.strictObject({ courseId: courseExtensionInput.shape.courseId }),
+    true,
+    async ({ courseId }) => {
+      const index = await learnerCourseExtensions(access.db, access.userId, await loadBase());
+      const course = index.coursesById.get(courseId);
+      if (!course) throw new DraftError('Course unavailable.');
+      return {
+        courseId,
+        title: course.title,
+        units: course.units.map(({ title, concepts }) => ({
+          title,
+          topics: concepts.map((id) => {
+            const topic = index.conceptsById.get(id);
+            return {
+              id,
+              title: topic?.title,
+              domain: topic?.domain,
+              prerequisites: topic?.prereqs,
+            };
+          }),
+        })),
+        sourceIds: index.sourceIndex?.sources.map(({ id }) => id),
+        authoringGuide: 'academy://guides/build-a-course',
+      };
+    },
+  );
+  tool(
+    'extend_course',
+    'Extend a course with new lessons',
+    'When the learner asks to add topics to a course or follow up on a lesson, inspect course_extension_context and read academy://guides/build-a-course. Decide the best placement and prerequisites, find reliable sources, and write new concept, lesson and exercise YAML files with source citations, practice questions, review questions and a final assessment for each topic. Register new sources in sources/index.yaml and cite them in the lesson with links and page or section references. Supply ordered placements after existing or earlier added topic IDs. Adds the validated topics atomically to this learner’s course. Requires course editing permission.',
+    courseExtensionInput,
+    false,
+    async (extension) => {
+      if (!access.author)
+        throw new DraftError('Enable course editing for this app under Connected apps.');
+      return extendCourse(access.db, access.userId, await loadBase(), extension);
+    },
   );
   tool(
     'save_course_draft',
