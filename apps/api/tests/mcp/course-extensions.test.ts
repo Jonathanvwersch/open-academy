@@ -5,14 +5,14 @@ import {
   mergePublishedContent,
   scopePublishedContent,
 } from '@open-academy/engine/node';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { parse } from 'yaml';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { mcpGrants } from '../../src/db/schema.js';
+import { lessonRuns, mcpGrants } from '../../src/db/schema.js';
 import { repositoryPath } from '../../src/paths.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
@@ -139,14 +139,37 @@ test('MCP extends one learner’s existing course with validated teaching conten
       description: expect.any(String),
     });
     expect(await courseTopics(owner.browser)).toEqual(original);
-    expect((await call(client, 'extend_course', extension)).isError).toBe(true);
+    const plannedExtension = { ...extension, courseVersion: context.courseVersion };
+    expect((await call(client, 'extend_course', plannedExtension)).isError).toBe(true);
     await db
       .update(mcpGrants)
       .set({ authorEnabled: true })
       .where(eq(mcpGrants.userId, owner.userId));
 
+    const unversioned = await call(client, 'extend_course', extension);
+    expect(unversioned.isError).toBe(true);
+
+    const [completedLesson] = await db
+      .insert(lessonRuns)
+      .values({
+        userId: owner.userId,
+        conceptId: 'vectors',
+        status: 'completed',
+        completedAt: new Date(),
+      })
+      .returning();
+    const active = await data(client, 'study_topic', {
+      topicId: 'derivatives',
+      returnCourse: courseId,
+    });
+    expect(active).toMatchObject({
+      conceptId: 'derivatives',
+      sessionId: expect.any(String),
+      activityId: expect.any(String),
+    });
+
     const missingUnit = await call(client, 'extend_course', {
-      ...extension,
+      ...plannedExtension,
       placements: [{ unitNumber: 3, position: 'end', topicIds: [topicId] }],
     });
     expect(missingUnit.isError).toBe(true);
@@ -155,7 +178,7 @@ test('MCP extends one learner’s existing course with validated teaching conten
     ]);
 
     const outOfOrder = {
-      ...extension,
+      ...plannedExtension,
       files: {
         ...files,
         'concepts/extension.yaml': JSON.stringify({
@@ -167,20 +190,43 @@ test('MCP extends one learner’s existing course with validated teaching conten
     expect((await call(client, 'extend_course', outOfOrder)).isError).toBe(true);
     expect(await courseTopics(owner.browser)).toEqual(original);
 
-    expect(await data(client, 'extend_course', extension)).toEqual({
+    expect(await data(client, 'extend_course', plannedExtension)).toEqual({
       courseId,
       topicIds: [topicId],
     });
-    expect(await data(client, 'extend_course', extension)).toEqual({
+    expect(await data(client, 'extend_course', plannedExtension)).toEqual({
       courseId,
       topicIds: [topicId],
     });
+
+    const stale = await call(client, 'extend_course', {
+      ...plannedExtension,
+      placements: [{ afterTopicId: 'derivatives', topicIds: [topicId] }],
+    });
+    expect(stale.isError).toBe(true);
+    expect(stale.content).toEqual([
+      expect.objectContaining({
+        text: expect.stringContaining('The course changed since you read it'),
+      }),
+    ]);
+    expect(await data(client, 'next_activity', { sessionId: active.sessionId })).toMatchObject({
+      conceptId: 'derivatives',
+      sessionId: active.sessionId,
+      activityId: active.activityId,
+    });
+    expect(
+      await db
+        .select()
+        .from(lessonRuns)
+        .where(and(eq(lessonRuns.userId, owner.userId), eq(lessonRuns.conceptId, 'vectors'))),
+    ).toEqual([completedLesson]);
 
     const updated = await courseTopics(owner.browser);
     expect(updated[updated.indexOf('vectors') + 1]).toBe(topicId);
     expect(updated.filter((id: string) => id !== topicId)).toEqual(original);
     expect(await courseTopics(other.browser)).toEqual(original);
     const graph = await data(client, 'course_extension_context', { courseId });
+    expect(graph.courseVersion).not.toBe(context.courseVersion);
     expect(graph.units.map(({ unitNumber }: { unitNumber: number }) => unitNumber)).toEqual([1, 2]);
     expect(graph.units[0].topics).toContainEqual(
       expect.objectContaining({

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import {
   applyCourseExtension,
   type ContentIndex,
@@ -14,7 +15,7 @@ import { DraftError } from './library.js';
 const kind = 'extension';
 const id = z.string().min(1).max(256);
 const topicIds = z.array(id).min(1).max(10);
-export const courseExtensionInput = z.strictObject({
+const savedExtension = z.strictObject({
   courseId: id,
   placements: z
     .array(
@@ -33,6 +34,24 @@ export const courseExtensionInput = z.strictObject({
   files: z.record(z.string().max(200), z.string().max(30000)),
 });
 
+export const courseExtensionInput = savedExtension.extend({
+  courseVersion: z.string().regex(/^[0-9a-f]{64}$/),
+});
+
+export function courseExtensionVersion(content: ContentIndex, courseId: string) {
+  const course = content.coursesById.get(courseId);
+  if (!course) throw new DraftError('Course unavailable.');
+  const topicVersions = course.units.flatMap(({ concepts }) =>
+    concepts.map((id) => [
+      content.conceptsById.get(id)?.contentVersion,
+      content.lessonsByConcept.get(id)?.contentVersion,
+    ]),
+  );
+  return createHash('sha256')
+    .update(JSON.stringify([course.contentVersion, topicVersions]))
+    .digest('hex');
+}
+
 function listExtensions(db: Pick<Database, 'select'>, userId: string) {
   return db
     .select({ document: courseDrafts.document, revision: courseDrafts.revision })
@@ -43,7 +62,7 @@ function listExtensions(db: Pick<Database, 'select'>, userId: string) {
 
 function replayExtensions(base: ContentIndex, rows: Awaited<ReturnType<typeof listExtensions>>) {
   return rows.reduce((content, { document }) => {
-    const extension = courseExtensionInput.parse(document);
+    const extension = savedExtension.parse(document);
     try {
       return applyCourseExtension(content, extension, { validate: false });
     } catch (error) {
@@ -64,6 +83,7 @@ export async function extendCourse(
   userId: string,
   base: ContentIndex,
   extension: CourseExtension,
+  courseVersion: string,
 ) {
   if (Object.keys(extension.files).length > 40) {
     throw new DraftError('Include at most 40 files per extension.');
@@ -76,7 +96,7 @@ export async function extendCourse(
     const topicIds = extension.placements.flatMap(({ topicIds }) => topicIds);
     const content = replayExtensions(base, rows);
     const retry = rows.some(({ document }) => {
-      const saved = courseExtensionInput.parse(document);
+      const saved = savedExtension.parse(document);
       const files = Object.entries(extension.files);
       return (
         saved.courseId === extension.courseId &&
@@ -87,6 +107,11 @@ export async function extendCourse(
     });
     if (retry && topicIds.every((id) => content.lessonsByConcept.has(id))) {
       return { courseId: extension.courseId, topicIds };
+    }
+    if (courseExtensionVersion(content, extension.courseId) !== courseVersion) {
+      throw new DraftError(
+        'The course changed since you read it. Read course_extension_context again and compare the placement and prerequisites with the agreed plan. Ask the learner to approve any material changes before retrying.',
+      );
     }
     if (rows.length >= 100) throw new DraftError('Course extension limit reached.');
     let updated: ContentIndex;
