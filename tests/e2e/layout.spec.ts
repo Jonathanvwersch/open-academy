@@ -209,10 +209,12 @@ test('root auth pending renders the app-shell skeleton', async ({ page }) => {
   await expect(shell).toBeVisible();
   await expect(shell.getByTestId('route-skeleton')).toBeVisible();
   const navigation = shell.getByRole('navigation', { name: 'Main navigation' });
-  for (const label of ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress']) {
+  for (const label of ['Learn', 'Reviews', 'Library', 'Browse courses']) {
     await expect(navigation.getByRole('link', { name: label, exact: true })).toBeVisible();
   }
-  await expect(navigation.getByRole('link', { name: 'Settings', exact: true })).toBeVisible();
+  await expect(
+    navigation.getByRole('button', { name: 'Account menu', exact: true }),
+  ).toBeDisabled();
   await expect(navigation.getByTestId('reviews-due-skeleton')).toBeVisible();
   await expect(
     navigation.locator('[data-sidebar="menu"]').first().locator('[data-sidebar="menu-skeleton"]'),
@@ -520,7 +522,7 @@ test('plain Settings and Course pages do not load the Markdown and math renderer
   await expect(page.getByRole('button', { name: 'Save goal' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Open tutor' })).toBeVisible();
   expect(markdownRequests).toEqual([]);
-  await page.getByRole('link', { name: 'Courses', exact: true }).click();
+  await page.getByRole('link', { name: 'Library', exact: true }).click();
   await page
     .getByRole('main')
     .getByRole('link', { name: /Fixture course/ })

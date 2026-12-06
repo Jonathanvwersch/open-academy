@@ -28,7 +28,11 @@ test.beforeEach(async () => {
 
 async function openMemory(page: Page) {
   await page.goto('/settings');
-  await page.getByRole('button', { name: 'Manage memory' }).click();
+  const memory = page.getByRole('button', { name: 'Learner memory', exact: true });
+  await expect(memory).toHaveAttribute('aria-expanded', 'false');
+  await memory.click();
+  await expect(memory).toHaveAttribute('aria-expanded', 'true');
+  await expect(page).toHaveURL('/settings');
   await expect(page.getByRole('heading', { name: 'Teaching preferences' })).toBeVisible();
 }
 
@@ -69,7 +73,7 @@ test('teaching preferences and temporary instructions can be managed independent
   ).toBeVisible();
 });
 
-test('a saved browser session can be found, corrected and reopened from memory', async ({
+test('a saved browser handoff is available to the connected AI and when resuming the session', async ({
   page,
 }) => {
   const response = await page.request.post('/api/sessions', {
@@ -84,13 +88,6 @@ test('a saved browser session can be found, corrected and reopened from memory',
   await page.getByRole('button', { name: 'Save study note' }).click();
   await expect(page.getByRole('button', { name: 'Study note saved' })).toBeVisible();
 
-  await openMemory(page);
-  const note = page.getByRole('listitem').filter({ hasText: 'I identified the labels' });
-  await note.getByRole('button', { name: 'Edit note' }).click();
-  await note.getByLabel('Next step').fill('Try a regression example.');
-  await note.getByRole('button', { name: 'Save note' }).click();
-  await expect(note.getByRole('button', { name: 'Edit note' })).toBeVisible();
-  await expect(note.getByText(/Try a regression example/)).toBeVisible();
   const apiResult = await page.request.get(
     `/api/settings/tutoring-memory?kind=handoff&sourceSessionId=${id}`,
   );
@@ -100,141 +97,45 @@ test('a saved browser session can be found, corrected and reopened from memory',
     sessionId: id,
     createdVia: 'web',
     conceptId: 'supervised-learning',
-    nextStep: 'Try a regression example.',
+    nextStep: 'Identify the features in a new example.',
   });
-  await note.getByRole('link', { name: 'Open session' }).click();
-  await expect(page).toHaveURL(`/session/${id}`);
+  await page.reload();
   await page.getByRole('button', { name: 'Save for later' }).click();
-  await expect(page.getByLabel('What to pick up next')).toHaveValue('Try a regression example.');
-  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
-  expect((await page.request.post(`/api/sessions/${id}/end`)).ok()).toBe(true);
-  await openMemory(page);
-  await expect(note.getByText('Session ended')).toBeVisible();
-  await expect(note.getByRole('link', { name: 'Open session' })).toHaveCount(0);
-  await expect(note.getByRole('link', { name: 'View course' })).toBeVisible();
+  await expect(page.getByLabel('What to pick up next')).toHaveValue(
+    'Identify the features in a new example.',
+  );
 });
 
-test('notes can be searched, rated, forgotten and cleared on a narrow screen', async ({ page }) => {
+test('learner memory expands in Settings and clearing saved notes requires confirmation', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await write(page, {
     action: 'save_memory',
     memory: {
-      kind: 'approach',
+      kind: 'misconception',
       topic: 'Geometry',
-      summary: 'Drawing a triangle helped.',
-      approach: 'visual_explanation',
+      summary: 'Revisit the difference between a direction and a point.',
     },
   });
-  await write(page, {
-    action: 'save_memory',
-    memory: { kind: 'misconception', topic: 'Limits', summary: 'Revisit continuity.' },
-  });
   await openMemory(page);
-  await page.getByRole('searchbox').fill('triangle');
-  await page.getByRole('button', { name: 'Search', exact: true }).click();
-  await expect(page.getByText('Revisit continuity.')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Helpful', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Helpful', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  await page.getByRole('button', { name: 'Forget', exact: true }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Forget note' }).click();
-  await expect(page.getByText('No matching study notes.')).toBeVisible();
-  await page.getByRole('button', { name: 'Clear search' }).click();
-  await expect(page.getByText('Revisit continuity.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Study notes', exact: true })).toHaveCount(0);
+  const trigger = page.getByRole('button', { name: 'Learner memory', exact: true });
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('heading', { name: 'Teaching preferences' })).toHaveCount(0);
+  await trigger.click();
   await page.getByRole('button', { name: 'Clear learner memory' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
-  await expect(page.getByText('Revisit continuity.')).toBeVisible();
+  const notes = async (): Promise<TutoringMemoryPayload> =>
+    (await page.request.get('/api/settings/tutoring-memory')).json();
+  expect((await notes()).memories).toHaveLength(1);
+
   await page.getByRole('button', { name: 'Clear learner memory' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Clear memory' }).click();
-  await expect(page.getByText('No saved study notes yet.')).toBeVisible();
+  await page.getByRole('dialog').getByRole('button', { name: 'Clear memory', exact: true }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  expect((await notes()).memories).toHaveLength(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-});
-
-test('long notes fit on desktop and mobile and a failed edit preserves the draft', async ({
-  page,
-}, testInfo) => {
-  const longTopic = 'Gradient'.repeat(20);
-  await write(page, {
-    action: 'save_memory',
-    memory: {
-      kind: 'misconception',
-      topic: longTopic,
-      summary:
-        'I confused the direction of steepest increase with the direction of a gradient descent step.',
-    },
-  });
-  await openMemory(page);
-  const card = page
-    .locator('[data-slot="card"]')
-    .filter({ has: page.getByRole('heading', { name: 'Learner memory' }) });
-  for (const width of [1280, 320]) {
-    await page.setViewportSize({ width, height: 850 });
-    await card.screenshot({ path: testInfo.outputPath(`learner-memory-${width}.png`) });
-    const noteHeading = page.getByRole('heading', { name: longTopic });
-    expect(await noteHeading.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(
-      true,
-    );
-  }
-  await page.getByRole('button', { name: 'Edit note' }).click();
-  const edited = 'The gradient points toward the steepest increase.';
-  await page.getByRole('textbox', { name: 'Note', exact: true }).fill(edited);
-  let release = () => {};
-  const wait = new Promise<void>((done) => {
-    release = done;
-  });
-  await page.route('**/api/settings/tutoring-memory', async (route) => {
-    await wait;
-    await route.fulfill({ status: 503, json: { error: 'Could not save your note.' } });
-  });
-  await page.getByRole('button', { name: 'Save note' }).click();
-  await expect(page.getByRole('button', { name: 'Save note' })).toBeDisabled();
-  await card.screenshot({ path: testInfo.outputPath('learner-memory-saving.png') });
-  release();
-  await expect(page.getByRole('alert')).toContainText('Could not save your note.');
-  await expect(page.getByRole('textbox', { name: 'Note', exact: true })).toHaveValue(edited);
-  await card.screenshot({ path: testInfo.outputPath('learner-memory-error.png') });
-  await page.unroute('**/api/settings/tutoring-memory');
-  await page.getByRole('button', { name: 'Save note' }).click();
-  await expect(page.getByText(edited, { exact: true })).toBeVisible();
-});
-
-test('an edit from another client is preserved until the learner reopens the updated note', async ({
-  page,
-}) => {
-  const first = {
-    kind: 'misconception' as const,
-    topic: 'Projection',
-    summary: 'Revisit distances.',
-  };
-  await write(page, { action: 'save_memory', memory: first });
-  await openMemory(page);
-  await page.getByRole('button', { name: 'Edit note' }).click();
-  await page.getByRole('textbox', { name: 'Note', exact: true }).fill('My browser edit.');
-  const payload: TutoringMemoryPayload = await (
-    await page.request.get('/api/settings/tutoring-memory')
-  ).json();
-  const previous = payload.memories[0];
-  if (!previous) throw new Error('Expected the saved projection note.');
-  await write(page, {
-    action: 'save_memory',
-    id: previous.id,
-    expectedUpdatedAt: previous.updatedAt,
-    memory: { ...first, summary: 'Clarified from my other client.' },
-  });
-  await page.getByRole('button', { name: 'Save note' }).click();
-  await expect(page.getByRole('alert')).toContainText('This note changed');
-  await expect(page.getByRole('textbox', { name: 'Note', exact: true })).toHaveValue(
-    'My browser edit.',
-  );
-  await page.getByRole('button', { name: 'Cancel' }).click();
-  await page.getByRole('button', { name: 'Edit note' }).click();
-  const reopened = page.getByRole('textbox', { name: 'Note', exact: true });
-  await expect(reopened).toHaveValue('Clarified from my other client.');
-  await reopened.fill('Reconciled note.');
-  await page.getByRole('button', { name: 'Save note' }).click();
-  await expect(page.getByText('Reconciled note.', { exact: true })).toBeVisible();
 });
 
 test('an open session enters and leaves quiet hours without a page reload', async ({ page }) => {

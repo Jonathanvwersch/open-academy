@@ -1,5 +1,5 @@
 import type { TutoringMemoryUpdate } from '@open-academy/engine/api';
-import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { timeSensitiveRefetchInterval } from '../../api/query-client.js';
 import { refreshQueries } from '../../api/refresh-queries.js';
 import {
@@ -9,15 +9,13 @@ import {
 } from '../../api/tutoring-memory.js';
 import { invalidateSessionPlanQueries } from '../course/queries.js';
 
-export function useLearnerMemory(search: string) {
-  return useInfiniteQuery({
-    queryKey: [...memoryQueryKey, 'notes', search],
-    initialPageParam: null as string | null,
-    queryFn: ({ signal, pageParam }) =>
-      readLearnerMemory({ query: search || undefined, cursor: pageParam ?? undefined }, signal),
+export function useLearnerMemory() {
+  return useQuery({
+    queryKey: [...memoryQueryKey, 'settings'],
+    queryFn: ({ signal }) => readLearnerMemory({}, signal),
     refetchOnWindowFocus: 'always',
     refetchInterval: (query) => {
-      const memory = query.state.data?.pages[0];
+      const memory = query.state.data;
       return timeSensitiveRefetchInterval(
         Boolean(
           memory?.preferences.reviewQuietHours ||
@@ -26,7 +24,6 @@ export function useLearnerMemory(search: string) {
         ),
       );
     },
-    getNextPageParam: (page) => page.nextCursor,
   });
 }
 

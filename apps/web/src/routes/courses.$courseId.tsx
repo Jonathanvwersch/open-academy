@@ -5,6 +5,8 @@ import { PageSkeleton } from '../components/skeletons.js';
 import { courseDetailQueryOptions } from '../features/course/queries.js';
 
 export const Route = createFileRoute('/courses/$courseId')({
+  validateSearch: (search: Record<string, unknown>): { from?: 'catalog' } =>
+    search.from === 'catalog' ? { from: 'catalog' } : {},
   pendingComponent: PageSkeleton,
   loader: ({ context, params }) =>
     context.queryClient.fetchQuery(courseDetailQueryOptions(params.courseId)),

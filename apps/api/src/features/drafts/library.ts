@@ -1,5 +1,5 @@
 import { ContentValidationError, parseCourses } from '@open-academy/engine/node';
-import { and, asc, eq, inArray } from 'drizzle-orm';
+import { and, asc, eq, inArray, max } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases } from '../../db/schema.js';
@@ -106,16 +106,22 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
           kind: courseDrafts.kind,
           revision: courseDrafts.revision,
           dueAt: courseDrafts.dueAt,
+          publishedVersion: max(courseReleases.version),
         })
         .from(courseDrafts)
+        .leftJoin(courseReleases, eq(courseReleases.draftId, courseDrafts.id))
         .where(
           and(
             eq(courseDrafts.userId, userId),
             inArray(courseDrafts.kind, author ? ['lesson', 'course'] : ['lesson']),
           ),
         )
+        .groupBy(courseDrafts.id)
         .orderBy(asc(courseDrafts.title)),
     preview,
+    async deleteLesson(id: string) {
+      await db.delete(courseDrafts).where(and(own(id), eq(courseDrafts.kind, 'lesson')));
+    },
     lesson: (lesson: z.infer<typeof privateLesson>, id?: string, revision?: number) =>
       save('lesson', lesson.title, lesson, id, revision),
     async answer(id: string, revision: number, attempt: number, option: number) {

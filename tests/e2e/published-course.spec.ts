@@ -50,10 +50,19 @@ test('a shared course link enrolls a browser learner and opens the course outlin
     await page.getByRole('button', { name: 'Take this course' }).first().click();
     await expect(page).toHaveURL(new RegExp(`/courses/published-${draft.id}-1--[a-z0-9-]+$`));
     await expect(page.getByText('0 of', { exact: false })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Remove', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Unenroll', exact: true })).toBeVisible();
     expect(
       (await page.context().cookies()).find((c) => c.name === 'academy_demo')?.value,
     ).toBeTruthy();
+    const sharedCourse = page
+      .getByRole('main')
+      .locator(`a[href^="/courses/published-${draft.id}-"]`);
+    const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+    await navigation.getByRole('link', { name: 'Library', exact: true }).click();
+    await expect(sharedCourse).toHaveCount(1);
+    await navigation.getByRole('link', { name: 'Browse courses', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Browse courses', level: 1 })).toBeVisible();
+    await expect(sharedCourse).toHaveCount(0);
   } finally {
     await accounts.db.delete(courseDrafts).where(eq(courseDrafts.id, draft.id));
   }

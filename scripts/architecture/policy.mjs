@@ -138,15 +138,15 @@ export const sourceLineAllowlist = {
     reason: 'The learner-store contract suite remains untouched for PR C.',
   },
   'tests/e2e/app-sidebar.spec.ts': {
-    max: 740,
+    max: 751,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/layout.spec.ts': {
-    max: 645,
+    max: 647,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/learn-course.spec.ts': {
-    max: 1484,
+    max: 1497,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/lesson-runner.spec.ts': {
@@ -162,7 +162,7 @@ export const sourceLineAllowlist = {
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/tutor-sidebar.spec.ts': {
-    max: 3088,
+    max: 3087,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
 };

@@ -224,7 +224,13 @@ test.describe('guest demo', () => {
     await expect(page.getByRole('complementary', { name: 'Tutor' })).toHaveCount(0);
     const navigationToggle = page.getByRole('button', { name: 'Open navigation' });
     if (await navigationToggle.isVisible()) await navigationToggle.click();
-    await page.getByRole('link', { name: 'Settings' }).click();
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .getByRole('link', { name: 'Sign in', exact: true }),
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Account menu' }).click();
+    await page.getByRole('menuitem', { name: 'Settings', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Use your own AI' })).toBeVisible();
     const connection = page.getByRole('listitem').filter({ hasText: 'Grok Bot' });
     await expect(connection.getByRole('button', { name: /course editing/i })).toHaveCount(0);
@@ -253,7 +259,7 @@ test.describe('guest demo', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await expect.poll(() => horizontalOverflow(page)).toBe(0);
   });
-  test('saved lessons are available in My courses and stay off the Learn dashboard', async ({
+  test('standalone lessons open from My learning and stay off the Learn dashboard', async ({
     page,
   }) => {
     const lesson = {
@@ -269,6 +275,8 @@ test.describe('guest demo', () => {
         json: {
           ...lesson,
           explanation: 'A spinning motor generates a voltage.',
+          workedExample: 'Spin a disconnected motor and measure across its terminals.',
+          attempt: 1,
           question: {
             prompt: 'What does a spinning motor generate?',
             options: ['Voltage', 'Light'],
@@ -282,10 +290,9 @@ test.describe('guest demo', () => {
     await expect(page.getByRole('heading', { name: 'Saved work' })).toHaveCount(0);
     const navigationToggle = page.getByRole('button', { name: 'Open navigation' });
     if (await navigationToggle.isVisible()) await navigationToggle.click();
-    await page.getByRole('link', { name: 'Courses', exact: true }).click();
-    await page.getByRole('link', { name: 'My courses', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Saved work' })).toBeVisible();
-    await page.getByRole('button', { name: lesson.title }).click();
+    await page.getByRole('link', { name: 'Library', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Standalone lessons' })).toBeVisible();
+    await page.getByRole('link', { name: lesson.title }).click();
     await expect(page.getByRole('heading', { name: lesson.title })).toBeVisible();
   });
 
@@ -325,7 +332,7 @@ test('signed-in visitors can open AI Academy and keep the app catalogue', async 
   await page.getByRole('button', { name: 'Sign in with Google' }).click();
   await expect(page).toHaveURL('/');
 
-  await page.goto('/courses');
+  await page.goto('/courses/browse');
   await expect(page.locator('[data-sidebar="sidebar"]').first()).toBeVisible();
   await expect(page.locator('[data-page-frame] a[href^="/courses/"]').first()).toBeVisible();
 
@@ -471,5 +478,7 @@ test('signing in from the landing page opens Learn', async ({ page }) => {
 
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Settings' }).first()).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Account menu for A learner', exact: true }),
+  ).toBeVisible();
 });

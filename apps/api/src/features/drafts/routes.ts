@@ -143,6 +143,10 @@ export function registerDraftRoutes(api: Hono<ApiEnv>, services: ApiServices) {
     return c.redirect(release.path, 303);
   });
   routes.get('/:id', async (c) => c.json(await library(c).preview(c.req.param('id'))));
+  routes.delete('/:id', async (c) => {
+    await library(c).deleteLesson(c.req.param('id'));
+    return c.body(null, 204);
+  });
   routes.post('/:id/answers', async (c) => {
     const body = z
       .strictObject({

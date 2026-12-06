@@ -1,6 +1,7 @@
+import type { AuthPayload } from '@open-academy/engine/api';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useMatch, useRouterState } from '@tanstack/react-router';
-import { Activity, BookOpen, House, ListOrdered, RotateCcw, Settings, X } from 'lucide-react';
+import { Link, useRouterState } from '@tanstack/react-router';
+import { Compass, House, Library, RotateCcw, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { BrandLockup } from '../components/brand-lockup.js';
 import { Button } from '../components/ui/button.js';
@@ -21,13 +22,13 @@ import {
 import { Skeleton } from '../components/ui/skeleton.js';
 import { dueReviewCountQueryOptions } from '../features/reviews/queries.js';
 import type { LearningActivity } from '../lib/current-learning-activity.js';
+import { SidebarAccount } from './sidebar-account.js';
 
 const navigation = [
   { label: 'Learn', to: '/', icon: House },
-  { label: 'Courses', to: '/courses', icon: BookOpen },
-  { label: 'Up next', to: '/map', icon: ListOrdered },
   { label: 'Reviews', to: '/reviews', icon: RotateCcw },
-  { label: 'Progress', to: '/progress', icon: Activity },
+  { label: 'Library', to: '/courses', icon: Library },
+  { label: 'Browse courses', to: '/courses/browse', icon: Compass },
 ] as const;
 
 function isActive(pathname: string, to: string) {
@@ -35,22 +36,22 @@ function isActive(pathname: string, to: string) {
 }
 
 interface AppSidebarViewProps {
+  auth?: AuthPayload;
   learningActivity?: LearningActivity | null;
   reviewsDue?: number;
   loadingReviews: boolean;
 }
 
 export function AppSidebarView({
+  auth,
   learningActivity,
   reviewsDue,
   loadingReviews,
 }: AppSidebarViewProps) {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const courseTitle = useMatch({
-    from: '/courses/$courseId',
-    shouldThrow: false,
-    select: (match) => match.loaderData?.course.title,
-  });
+  const { pathname, search } = useRouterState({ select: (state) => state.location });
+  const inCatalog =
+    pathname === '/courses/browse' ||
+    (pathname.startsWith('/courses/') && search.from === 'catalog');
   const { isMobile, state, setOpenMobile } = useSidebar();
   const isQuiz = pathname.startsWith('/quizzes/');
   useEffect(() => {
@@ -117,20 +118,28 @@ export function AppSidebarView({
           <SidebarGroupContent>
             <SidebarMenu className="gap-1">
               {navigation.map(({ label, to, icon: Icon }) => {
-                const subEntry: LearningActivity | null | undefined =
-                  to === '/' && pathname !== '/'
-                    ? learningActivity
-                    : to === '/courses' && courseTitle
-                      ? { title: courseTitle }
-                      : null;
+                const courseNav = inCatalog ? '/courses/browse' : '/courses';
+                const active =
+                  to === '/courses' || to === '/courses/browse'
+                    ? to === courseNav && isActive(pathname, '/courses')
+                    : isActive(pathname, to) ||
+                      (to === '/' && (pathname === '/map' || pathname === '/progress'));
+                const subEntry = to === '/' && pathname !== '/' ? learningActivity : null;
                 const showSubEntry = showExpandedGroups && subEntry;
                 return (
-                  <SidebarMenuItem key={to}>
+                  <SidebarMenuItem
+                    key={to}
+                    className={
+                      to === '/courses/browse'
+                        ? 'mt-2 border-t border-sidebar-border pt-2'
+                        : undefined
+                    }
+                  >
                     <SidebarMenuButton
                       asChild
                       isActive={
                         !isMobile &&
-                        ((isActive(pathname, to) && !showSubEntry) ||
+                        ((active && !showSubEntry) ||
                           (to === '/' && !showExpandedGroups && Boolean(learningActivity)))
                       }
                       tooltip={label}
@@ -183,30 +192,23 @@ export function AppSidebarView({
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="border-t border-sidebar-border p-2">
-        <SidebarMenu className="gap-1">
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              isActive={!isMobile && isActive(pathname, '/settings')}
-              tooltip="Settings"
-              className="text-sm"
-            >
-              <Link to="/settings" aria-label="Settings" onClick={closeMobile}>
-                <Settings aria-hidden="true" />
-                <span>Settings</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+        <SidebarAccount auth={auth} closeMobile={closeMobile} />
       </SidebarFooter>
     </Sidebar>
   );
 }
 
-export function AppSidebar({ learningActivity }: { learningActivity: LearningActivity | null }) {
+export function AppSidebar({
+  auth,
+  learningActivity,
+}: {
+  auth?: AuthPayload;
+  learningActivity: LearningActivity | null;
+}) {
   const reviewsQuery = useQuery(dueReviewCountQueryOptions());
   return (
     <AppSidebarView
+      auth={auth}
       learningActivity={learningActivity}
       reviewsDue={reviewsQuery.data?.dueNow}
       loadingReviews={reviewsQuery.isPending && !reviewsQuery.data}

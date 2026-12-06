@@ -83,7 +83,7 @@ export function MapPage() {
   return (
     <section className="space-y-6">
       <header className="space-y-3">
-        <h1 className="sr-only">Up next</h1>
+        <h1 className="sr-only">Upcoming topics</h1>
         <p className="text-sm text-muted-foreground">
           {focused && !showAllSubjects
             ? `Your next ${data.focusSubjectTitle} topics, in projected study order. Other subjects are paused while you focus on ${data.focusSubjectTitle}.`

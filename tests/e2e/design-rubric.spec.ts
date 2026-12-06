@@ -1,4 +1,3 @@
-import type { CourseCatalogPayload } from '@open-academy/engine/api';
 import { expect, test } from '@playwright/test';
 import { env } from '../../apps/api/src/config.js';
 import { createDb } from '../../apps/api/src/db/client.js';
@@ -48,58 +47,36 @@ test('the mobile navigation has an explicit close action and restores focus', as
 test('a catalogue with one subject keeps course headings directly below the page heading', async ({
   page,
 }) => {
-  await page.goto('/courses');
+  await page.goto('/courses/browse');
   const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { name: 'Courses', level: 1 })).toHaveCSS(
-    'position',
-    'absolute',
-  );
+  await expect(main.getByRole('heading', { name: 'Browse courses', level: 1 })).toBeVisible();
   await expect(main.getByRole('heading', { name: 'Fixture course', level: 2 })).toBeVisible();
 });
 
-test('My courses opens the selected course as a nested sidebar entry', async ({ page }) => {
-  await page.route('**/api/courses', async (route) => {
-    const response = await route.fetch();
-    const catalog: CourseCatalogPayload = await response.json();
-    const course = catalog.subjects
-      .flatMap((subject) => subject.courses)
-      .find((course) => course.id === 'fixture-course');
-    if (!course) throw new Error('Missing fixture course');
-    course.lastStudiedAt = Date.UTC(2026, 0, 1);
-    await route.fulfill({ response, json: catalog });
-  });
-  await page.goto('/courses?view=mine');
+test('course details highlight the sidebar section they were opened from', async ({ page }) => {
   const main = page.getByRole('main');
-  await expect(main.getByText('Recently studied', { exact: true })).toHaveCount(0);
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  const library = navigation.getByRole('link', { name: 'Library', exact: true });
+  const catalog = navigation.getByRole('link', { name: 'Browse courses', exact: true });
+  await page.goto('/courses');
   await main.getByRole('link', { name: /Fixture course/ }).click();
   await expect(page).toHaveURL('/courses/fixture-course');
+  await expect(library).toHaveAttribute('data-active', 'true');
 
-  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  const coursesLink = page.getByRole('link', { name: 'Courses', exact: true });
-  const courseEntry = navigation
-    .getByRole('listitem')
-    .filter({ has: coursesLink })
-    .getByRole('list')
-    .locator('[aria-current="page"]');
-  await expect(courseEntry).toHaveText('Fixture course');
-  await expect(courseEntry).toBeVisible();
-  await page.reload();
-  await expect(courseEntry).toBeVisible();
-  await page.goBack();
-  await expect(page).toHaveURL('/courses?view=mine');
-  await expect(courseEntry).toHaveCount(0);
-
-  await page.setViewportSize({ width: 390, height: 844 });
+  await catalog.click();
   await main.getByRole('link', { name: /Fixture course/ }).click();
-  await page.getByRole('button', { name: 'Open navigation' }).click();
-  await expect(courseEntry).toBeVisible();
+  await expect(page).toHaveURL('/courses/fixture-course?from=catalog');
+  await expect(catalog).toHaveAttribute('data-active', 'true');
+  await expect(library).toHaveAttribute('data-active', 'false');
+  await page.reload();
+  await expect(catalog).toHaveAttribute('data-active', 'true');
 });
 
 test('the course card visibly responds to both pointer hover and keyboard focus', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/courses');
+  await page.goto('/courses/browse');
   const link = page
     .getByRole('main')
     .getByRole('link')

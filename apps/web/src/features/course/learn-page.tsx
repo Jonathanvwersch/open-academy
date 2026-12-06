@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/ca
 import { Progress } from '../../components/ui/progress.js';
 import { StreakCard } from '../progress/streak-card.js';
 import { useStartSession } from '../sessions/start-session.js';
-import { CourseStartCard } from './course-start-card.js';
+import { CourseStartActions } from './course-start-actions.js';
 import { LearnProgressCard } from './learn-progress-card.js';
 import { coursesQueryOptions, invalidateSessionPlanQueries, learnQueryOptions } from './queries.js';
 
@@ -113,7 +113,8 @@ export function LearnPage() {
     return (
       <section className="space-y-6">
         <h1 className="sr-only">Learn</h1>
-        <CourseStartCard
+        <h2 className="text-xl font-semibold">{courseToStart.title}</h2>
+        <CourseStartActions
           courseId={courseToStart.id}
           courseTitle={courseToStart.title}
           placementRunId={today.courseStart.placementRunId}
@@ -129,8 +130,14 @@ export function LearnPage() {
       <div className="grid gap-5 @min-[40rem]/page:grid-cols-2 @min-[40rem]/page:items-start">
         <div className="space-y-5">
           <Card>
-            <CardHeader>
+            <CardHeader className="flex flex-wrap items-baseline justify-between gap-x-3">
               <CardTitle>Next up</CardTitle>
+              <Link
+                to="/map"
+                className="text-sm text-muted-foreground underline-offset-4 hover:underline"
+              >
+                Upcoming topics
+              </Link>
             </CardHeader>
             <CardContent className="space-y-5">
               {data.activeSubjects.length > 1 ? (

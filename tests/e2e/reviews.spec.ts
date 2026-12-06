@@ -308,7 +308,7 @@ test('mixed reviews show their topics on Learn and beside each session question'
   await expect(page.getByRole('heading', { name: 'Mixed review' })).toBeVisible();
   await expect(page.getByText(`From: ${lastTopicTitle}`)).toBeVisible();
   await expect(currentActivity.getByText(topicNames)).toBeVisible();
-  await expect(navigation.getByRole('link', { name: 'Courses', exact: true })).toBeVisible();
+  await expect(navigation.getByRole('link', { name: 'Library', exact: true })).toBeVisible();
   await page.screenshot({
     path: testInfo.outputPath('session-desktop.png'),
     fullPage: true,

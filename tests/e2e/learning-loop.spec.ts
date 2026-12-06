@@ -104,11 +104,10 @@ test('route loaders keep content stable under 300ms latency', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
   await assertStable('/');
   for (const route of [
-    { name: 'Progress', path: '/progress', heading: 'Progress' },
-    { name: 'Settings', path: '/settings', heading: 'Settings' },
-    { name: 'Courses', path: '/course', heading: 'Fixture course' },
+    { name: 'View progress', path: '/progress', heading: 'Progress' },
+    { name: 'Library', path: '/courses', heading: 'Library' },
   ]) {
-    await page.getByRole('link', { name: route.name }).click();
+    await page.getByRole('link', { name: route.name, exact: true }).click();
     await expect(page.getByRole('heading', { name: route.heading })).toBeVisible();
     await assertStable(route.path);
     await page.screenshot({

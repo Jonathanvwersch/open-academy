@@ -4,6 +4,7 @@ export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
   googleSubject: text('google_subject').unique(),
   displayName: text('display_name').notNull(),
+  email: text('email'),
   timezone: text('timezone').notNull().default('Europe/London'),
   startDate: text('start_date').notNull().default(''),
   prefs: jsonb('prefs').notNull().default({}),

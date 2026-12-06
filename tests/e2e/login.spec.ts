@@ -193,8 +193,13 @@ test('Google sign-in remembers the learner, returns to the requested page, and s
   await expect(
     otherTab.getByRole('heading', { name: 'Progress', exact: true, level: 1 }),
   ).toBeVisible();
-  await page.getByRole('link', { name: 'Settings' }).click();
-  await page.getByRole('button', { name: 'Log out', exact: true }).click();
+  const accountMenu = page.getByRole('button', { name: 'Account menu for A learner' });
+  await accountMenu.click();
+  await expect(page.getByRole('menu')).toContainText('learner@example.test');
+  await page.getByRole('menuitem', { name: 'Settings', exact: true }).click();
+  await expect(page).toHaveURL('/settings');
+  await accountMenu.click();
+  await page.getByRole('menuitem', { name: 'Sign out', exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
   await expect(otherTab).toHaveURL(/\/login\?redirect=%2Fprogress$/);
   await page.goto('/progress');

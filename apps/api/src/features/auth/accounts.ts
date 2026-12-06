@@ -68,7 +68,7 @@ export async function firstCompletedLesson(db: Pick<Database, 'execute'>, userId
 export async function signInAccount(
   db: Database,
   input: {
-    identity: { subject: string; name: string };
+    identity: { subject: string; name: string; email?: string };
     guestCookie?: string;
     guestTtlHours?: number;
     intent: 'save' | 'signin';
@@ -96,7 +96,7 @@ export async function signInAccount(
     if (!challenge) return { status: 'expired' } as const;
 
     const [existing] = await tx
-      .select({ id: users.id })
+      .select({ id: users.id, email: users.email })
       .from(users)
       .where(eq(users.googleSubject, input.identity.subject));
     const guestId = z.uuid().safeParse(input.guestCookie);
@@ -130,7 +130,10 @@ export async function signInAccount(
         return { status: 'guest_missing' } as const;
       if (existing && guest) return { status: 'existing' } as const;
     }
-    let account = existing;
+    let account: { id: string } | undefined = existing;
+    if (existing && input.identity.email && input.identity.email !== existing.email) {
+      await tx.update(users).set({ email: input.identity.email }).where(eq(users.id, existing.id));
+    }
     if (!account && guest) {
       await tx.delete(mcpGrants).where(eq(mcpGrants.userId, guest.id));
       await tx.delete(mcpCodes).where(eq(mcpCodes.userId, guest.id));
@@ -139,6 +142,7 @@ export async function signInAccount(
         .set({
           googleSubject: input.identity.subject,
           displayName: input.identity.name,
+          email: input.identity.email,
           prefs: sql`${users.prefs} - 'demo'`,
         })
         .where(eq(users.id, guest.id))
@@ -149,6 +153,7 @@ export async function signInAccount(
         .values({
           googleSubject: input.identity.subject,
           displayName: input.identity.name,
+          email: input.identity.email,
           timezone: input.timeZone,
           startDate: localDateKey(input.now, input.timeZone),
           prefs: { scheduleMinutes: 60 },
