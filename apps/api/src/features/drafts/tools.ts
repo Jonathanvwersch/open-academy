@@ -151,7 +151,7 @@ export function registerDraftTools(
   tool(
     'course_extension_context',
     'Inspect a course for extension',
-    'Before extending a course, read its ordered units, topic IDs, domains and prerequisite edges. Use course_progress first if the learner has not named a course.',
+    'Read the course’s numbered units, ordered topics, domains and prerequisite edges. Use the course from the conversation or the current lesson. If the course is unclear, check course_progress and ask the learner only if the target is still unclear.',
     z.strictObject({ courseId: courseExtensionInput.shape.courseId }),
     true,
     async ({ courseId }) => {
@@ -161,7 +161,8 @@ export function registerDraftTools(
       return {
         courseId,
         title: course.title,
-        units: course.units.map(({ title, concepts }) => ({
+        units: course.units.map(({ title, concepts }, indexInCourse) => ({
+          unitNumber: indexInCourse + 1,
           title,
           topics: concepts.map((id) => {
             const topic = index.conceptsById.get(id);
@@ -181,7 +182,7 @@ export function registerDraftTools(
   tool(
     'extend_course',
     'Extend a course with new lessons',
-    'When the learner asks to add topics to a course or follow up on a lesson, inspect course_extension_context and read academy://guides/build-a-course. Decide the best placement and prerequisites, find reliable sources, and write new concept, lesson and exercise YAML files with source citations, practice questions, review questions and a final assessment for each topic. Register new sources in sources/index.yaml and cite them in the lesson with links and page or section references. Supply ordered placements after existing or earlier added topic IDs. Adds the validated topics atomically to this learner’s course. Requires course editing permission.',
+    'When the learner asks to add topics to a course or follow up on a lesson, inspect course_extension_context and read academy://guides/build-a-course. The learner can just name the topic. Use the course graph to choose which existing topics are genuine prerequisites and where the new material fits. Follow any requested location that works with those prerequisites. Find reliable sources and write new concept, lesson and exercise YAML files with source citations, practice questions, review questions and a final assessment for each topic. Register new sources in sources/index.yaml and cite them in the lesson with links and page or section references. Place a group of new topic IDs before or after any existing or earlier added topic, or at the start or end of a numbered unit. Put prerequisites before the topics that need them. Adds the validated topics atomically to this learner’s course. Requires course editing permission.',
     courseExtensionInput,
     false,
     async (extension) => {

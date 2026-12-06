@@ -7,7 +7,13 @@ import { validateContent } from './validate.js';
 
 export type CourseExtension = {
   courseId: string;
-  placements: { afterTopicId: string; topicIds: string[] }[];
+  placements: ({
+    topicIds: string[];
+  } & (
+    | { beforeTopicId: string }
+    | { afterTopicId: string }
+    | { unitNumber: number; position: 'start' | 'end' }
+  ))[];
   files: Record<string, string>;
 };
 
@@ -68,10 +74,20 @@ export function applyCourseExtension(
     }
   }
   const units = course.units.map((unit) => ({ ...unit, concepts: [...unit.concepts] }));
-  for (const { afterTopicId, topicIds } of placements) {
-    const unit = units.find(({ concepts }) => concepts.includes(afterTopicId));
-    if (!unit) invalid(afterTopicId, 'Place topics after a topic in this course.');
-    unit.concepts.splice(unit.concepts.indexOf(afterTopicId) + 1, 0, ...topicIds);
+  for (const placement of placements) {
+    if ('unitNumber' in placement) {
+      const unit = units[placement.unitNumber - 1];
+      if (!unit) invalid(courseId, `Unit ${placement.unitNumber} is unavailable.`);
+      const start = placement.position === 'start' ? 0 : unit.concepts.length;
+      unit.concepts.splice(start, 0, ...placement.topicIds);
+      continue;
+    }
+    const after = 'afterTopicId' in placement;
+    const anchor = after ? placement.afterTopicId : placement.beforeTopicId;
+    const unit = units.find(({ concepts }) => concepts.includes(anchor));
+    if (!unit) invalid(anchor, 'Use a placement anchor in this course.');
+    const position = unit.concepts.indexOf(anchor) + (after ? 1 : 0);
+    unit.concepts.splice(position, 0, ...placement.topicIds);
   }
   const count = units.reduce(
     (total, unit) => total + unit.concepts.filter((id) => added.has(id)).length,

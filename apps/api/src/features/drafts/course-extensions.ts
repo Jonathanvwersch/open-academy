@@ -13,14 +13,20 @@ import { DraftError } from './library.js';
 
 const kind = 'extension';
 const id = z.string().min(1).max(256);
+const topicIds = z.array(id).min(1).max(10);
 export const courseExtensionInput = z.strictObject({
   courseId: id,
   placements: z
     .array(
-      z.strictObject({
-        afterTopicId: id,
-        topicIds: z.array(id).min(1).max(10),
-      }),
+      z.union([
+        z.strictObject({ beforeTopicId: id, topicIds }),
+        z.strictObject({ afterTopicId: id, topicIds }),
+        z.strictObject({
+          unitNumber: z.int().min(1),
+          position: z.enum(['start', 'end']),
+          topicIds,
+        }),
+      ]),
     )
     .min(1)
     .max(10),

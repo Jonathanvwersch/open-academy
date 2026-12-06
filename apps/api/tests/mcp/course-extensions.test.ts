@@ -73,7 +73,7 @@ test('MCP extends one learner’s existing course with validated teaching conten
   files['concepts/extension.yaml'] = JSON.stringify({ domain: 'math', concepts: [concept] });
   const extension = {
     courseId,
-    placements: [{ afterTopicId: 'vectors', topicIds: [topicId] }],
+    placements: [{ beforeTopicId: 'derivatives', topicIds: [topicId] }],
     files,
   };
 
@@ -100,6 +100,24 @@ test('MCP extends one learner’s existing course with validated teaching conten
     strength: 'hard',
   });
 
+  const first = applyCourseExtension(base, {
+    ...extension,
+    placements: [{ unitNumber: 1, position: 'start', topicIds: [topicId] }],
+    files: {
+      ...files,
+      'concepts/extension.yaml': JSON.stringify({
+        domain: 'math',
+        concepts: [{ ...concept, prereqs: [] }],
+      }),
+    },
+  });
+  expect(first.coursesById.get(courseId)?.units[0].concepts[0]).toBe(topicId);
+
+  const last = applyCourseExtension(base, {
+    ...extension,
+    placements: [{ unitNumber: 2, position: 'end', topicIds: [topicId] }],
+  });
+  expect(last.coursesById.get(courseId)?.units[1].concepts.at(-1)).toBe(topicId);
   async function courseTopics(cookie: string) {
     const response = await app.request(`/api/courses/${courseId}`, { headers: { cookie } });
     expect(response.status).toBe(200);
@@ -115,6 +133,15 @@ test('MCP extends one learner’s existing course with validated teaching conten
       .update(mcpGrants)
       .set({ authorEnabled: true })
       .where(eq(mcpGrants.userId, owner.userId));
+
+    const missingUnit = await call(client, 'extend_course', {
+      ...extension,
+      placements: [{ unitNumber: 3, position: 'end', topicIds: [topicId] }],
+    });
+    expect(missingUnit.isError).toBe(true);
+    expect(missingUnit.content).toEqual([
+      expect.objectContaining({ text: expect.stringContaining('Unit 3 is unavailable.') }),
+    ]);
 
     const outOfOrder = {
       ...extension,
@@ -143,6 +170,7 @@ test('MCP extends one learner’s existing course with validated teaching conten
     expect(updated.filter((id: string) => id !== topicId)).toEqual(original);
     expect(await courseTopics(other.browser)).toEqual(original);
     const graph = await data(client, 'course_extension_context', { courseId });
+    expect(graph.units.map(({ unitNumber }: { unitNumber: number }) => unitNumber)).toEqual([1, 2]);
     expect(graph.units[0].topics).toContainEqual(
       expect.objectContaining({
         id: topicId,
