@@ -257,7 +257,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'review_lesson_quiz',
     'Review a graded lesson quiz',
-    'See feedback for a finished quiz attempt, including the learner’s answers.',
+    'See feedback for a passed lesson quiz. Use review_timed_quiz for a timed mixed quiz.',
     z.strictObject({ conceptId: id, attemptId: rowId }),
     read,
     (l, a) => l.lessonQuizReview(a),
@@ -292,21 +292,38 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'get_practice_hint',
     'Get a practice hint',
-    'Request the next authored hint for a practice exercise. A review requires the learner to say they are stuck. Using a hint is recorded.',
+    'Get a hint for a practice or review question when the learner is stuck. If no hint text is available, write one short hint yourself and call again with fallbackHint to record it. Give a nudge or guiding question and keep the answer for the learner to work out.',
     z.strictObject({
       exerciseId: id,
       activityId: rowId,
       mode: z.enum(['practice', 'review']),
       stuck: z.boolean(),
       revealSolution: z.boolean().optional(),
+      fallbackHint: z.string().trim().min(1).max(1000).optional(),
     }),
     write,
-    (l, a) => l.hint({ body: a }),
+    async (l, a) => {
+      const result = await l.hint({ body: { ...a, authoredOnly: true } });
+      if (result.status >= 400) return result;
+      const hint = result.body as { level: number; text?: string };
+      if (hint.text) return result;
+      return {
+        ...result,
+        body: {
+          ...hint,
+          hintRecorded: false,
+          guidance:
+            hint.level <= 4
+              ? 'No hint was returned or recorded. Write one short hint yourself, record it with fallbackHint, then give it to the learner.'
+              : 'The hint limit is reached. Offer to work through a separate example.',
+        },
+      };
+    },
   );
   tool(
     'start_timed_quiz',
     'Start a timed quiz',
-    'Start the server clock only after the learner explicitly says they are ready. Returns a deadline, server time, and the first question. Reopening the same quiz preserves its deadline.',
+    'Start the server clock only after the learner explicitly says they are ready. Read the response before announcing a start. Reopening a running quiz preserves its deadline. Reopening a graded quiz returns its saved result.',
     z.strictObject({ ...activity, confirmed: z.literal(true) }),
     { ...write, idempotentHint: true },
     (l, { sessionId, activityId }) =>
@@ -321,6 +338,14 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     (l, a) => presentQuiz(l.timedQuiz(a)),
   );
   tool(
+    'review_timed_quiz',
+    'Review questions from a graded timed quiz',
+    'Read the exact answered questions, saved answers and solutions after a timed mixed quiz is graded, even if it was taken in the web app. Use the quiz ID from the graded result when known. Omit it to review the latest graded timed quiz. This does not start a new session or schedule follow-ups.',
+    z.strictObject({ quizId: rowId.optional() }),
+    read,
+    (l, a) => l.timedQuizReview(a),
+  );
+  tool(
     'finish_timed_quiz',
     'Finish a timed quiz',
     'Finalize the timed quiz and save its score when time expires, all items are answered, or the learner asks to finish early.',
@@ -331,7 +356,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'start_quiz_followups',
     'Study missed quiz topics',
-    'Schedule review questions for missed topics from a graded timed quiz.',
+    'Start a separate review session for missed or slow quiz answers when the learner requests practice. To discuss their exact quiz questions, use review_timed_quiz first.',
     z.strictObject({ quizId: rowId }),
     write,
     (l, a) => l.timedQuizFollowUps(a),

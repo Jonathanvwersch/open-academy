@@ -32,7 +32,11 @@ export async function presentQuiz(operation: Promise<EngineResult>): Promise<Eng
           next: 'submit_answer',
         }
       : quiz.result
-        ? {}
+        ? {
+            reviewTool: 'review_timed_quiz',
+            instructions:
+              'This quiz is already graded. If the learner wants to discuss their answers, use review_timed_quiz with this quiz ID.',
+          }
         : { next: 'finish_timed_quiz' }),
   });
 }

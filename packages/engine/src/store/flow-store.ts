@@ -43,6 +43,7 @@ export type TimedQuizQuery = {
   active?: true;
   original?: true;
   finalizedThrough?: Date;
+  latestFinalized?: true;
 };
 
 export type TimedQuizItemKey = {

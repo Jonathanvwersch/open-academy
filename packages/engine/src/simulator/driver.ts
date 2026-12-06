@@ -173,6 +173,8 @@ export function httpRequestFor(operation: SimulatorOperation): SimulatorHttpRequ
       return { method: 'POST', path: '/quizzes/start', body: operation.body };
     case 'timedQuiz':
       return { method: 'GET', path: `/quizzes/${operation.quizId}` };
+    case 'timedQuizReview':
+      return { method: 'GET', path: `/quizzes/${operation.quizId ?? 'latest'}/review` };
     case 'answerTimedQuiz':
       return { method: 'POST', path: `/quizzes/${operation.quizId}/answer`, body: operation.body };
     case 'finalizeTimedQuiz':

@@ -70,7 +70,16 @@ export function memoryTimedQuizStore({
     },
     async listTimedQuizRuns(
       learnerId,
-      { id, activityId, activityIds, retakeOf, active, original, finalizedThrough },
+      {
+        id,
+        activityId,
+        activityIds,
+        retakeOf,
+        active,
+        original,
+        finalizedThrough,
+        latestFinalized,
+      },
     ) {
       assertOpen();
       const rows = [...(data.learners.get(learnerId)?.timedQuizRuns.values() ?? [])].filter(
@@ -82,13 +91,12 @@ export function memoryTimedQuizStore({
           (retakeOf === undefined || run.retakeOf === retakeOf) &&
           (!active || run.finalizedAt === null) &&
           (!original || run.retakeOf === null) &&
+          (!latestFinalized || run.finalizedAt !== null) &&
           (finalizedThrough === undefined ||
             (run.finalizedAt !== null && run.finalizedAt <= finalizedThrough)),
       );
-      if (original) {
-        rows.sort(compareFinalizedRuns);
-      }
-      return structuredClone(rows);
+      if (original || latestFinalized) rows.sort(compareFinalizedRuns);
+      return structuredClone(latestFinalized ? rows.slice(-1) : rows);
     },
     async listTimedQuizItems(learnerId, runIds) {
       assertOpen();

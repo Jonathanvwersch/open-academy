@@ -61,6 +61,7 @@ export type EngineOperation =
   | { kind: 'placementResults'; placementId: string }
   | { kind: 'startTimedQuiz'; body: unknown }
   | { kind: 'timedQuiz'; quizId: string }
+  | { kind: 'timedQuizReview'; quizId?: string }
   | { kind: 'answerTimedQuiz'; quizId: string; body: unknown }
   | { kind: 'finalizeTimedQuiz'; quizId: string }
   | { kind: 'retakeTimedQuiz'; quizId: string }

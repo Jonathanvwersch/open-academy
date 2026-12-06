@@ -103,7 +103,16 @@ export function drizzleFlowStore(db: DrizzleConnection): DrizzleFlowStore {
     },
     async listTimedQuizRuns(
       learnerId,
-      { id, activityId, activityIds, retakeOf, active, original, finalizedThrough },
+      {
+        id,
+        activityId,
+        activityIds,
+        retakeOf,
+        active,
+        original,
+        finalizedThrough,
+        latestFinalized,
+      },
     ) {
       const query = db
         .select(timedQuizFields)
@@ -117,11 +126,16 @@ export function drizzleFlowStore(db: DrizzleConnection): DrizzleFlowStore {
             retakeOf === undefined ? undefined : eq(quizRuns.retakeOf, retakeOf),
             active ? isNull(quizRuns.finalizedAt) : undefined,
             original ? isNull(quizRuns.retakeOf) : undefined,
+            latestFinalized ? isNotNull(quizRuns.finalizedAt) : undefined,
             finalizedThrough === undefined
               ? undefined
               : lte(quizRuns.finalizedAt, finalizedThrough),
           ),
         );
+      if (latestFinalized)
+        return query
+          .orderBy(desc(quizRuns.finalizedAt), desc(quizRuns.startedAt), desc(quizRuns.seed))
+          .limit(1);
       return original
         ? query.orderBy(asc(quizRuns.finalizedAt), asc(quizRuns.startedAt), asc(quizRuns.seed))
         : query;
