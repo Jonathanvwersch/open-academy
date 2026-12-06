@@ -180,6 +180,22 @@ test('paper page extraction skips PDF parsing when pages are already stored', as
   expect(loader).not.toHaveBeenCalled();
 });
 
+test('paper extraction caches PDF text containing null characters', async () => {
+  await app.request('/api/papers/fixture-paper-one/pdf');
+  const paper = content.papersById.get('fixture-paper-one');
+  if (!paper) throw new Error('Missing test paper');
+  const loadDocument = vi.fn(async () => ({
+    numPages: 1,
+    getPage: async () => ({
+      getTextContent: async () => ({ items: [{ str: 'A theory\u0000 of communication' }] }),
+    }),
+  }));
+  const expected = [{ page: 1, text: 'A theory of communication' }];
+  expect(await readPaperPages(db, paper, 1, loadDocument)).toEqual(expected);
+  expect(await readPaperPages(db, paper, 1, loadDocument)).toEqual(expected);
+  expect(loadDocument).toHaveBeenCalledOnce();
+});
+
 test('paper progress rejects question IDs not in the guide', async () => {
   const response = await app.request('/api/papers/fixture-paper-one/progress', {
     method: 'PUT',
