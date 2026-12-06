@@ -84,11 +84,20 @@ function readLesson(title: string, lesson: IndexedLesson, step?: number) {
   return textResult(text.join('\n\n'));
 }
 
+const quickStudyGuidance = [
+  'Answer a specific question directly. If the learner asks for practice, give them a question.',
+  'Use a quick chat session when the learner names a focused topic or asks to study for a single sitting. Start with the time, goal and background they already gave you.',
+  'For a broad request like “teach me macroeconomics” with no clear time horizon, offer a short chat session or a course to study over time in one question. If the learner leaves the choice to you, start a quick session.',
+  'For a quick session, choose a goal that fits the available time. Ask a brief diagnostic question only if the answer would change what you teach. Explain with a worked example, let them practise, then offer a short quiz using fresh examples. Ask one question at a time and give feedback after each answer. Skip the quiz if the learner only wants an explanation.',
+  'Keep quick sessions in chat by default, even when the library has no matching lesson. Use a relevant public lesson as a reference when helpful. Create a course, enroll, save work or schedule reviews only when the learner chooses that option.',
+].join(' ');
+
 const learnerOnboarding = [
-  'If someone asks to get started with Open Academy and has not chosen a goal, ask whether they want to build a course or study an existing one.',
-  'When they want to build, read academy://guides/build-a-course. Ask only for missing details: their goal, starting knowledge, total study time, when they want to finish, and whether they want spaced reviews. Wait for their answer before drafting an outline. For one-off study without reviews, teach in chat with worked examples, practice and a final quiz without enrolling or scheduling reviews. Ask before publishing.',
-  'When the learner asks to extend a course, use their current course when clear and inspect course_extension_context. Flag material that seems out of scope and ask about needed prerequisites the course does not cover well. Show the proposed additions and where they fit. Let the learner revise the plan and wait for approval before using extend_course. Show the updated course map after saving.',
-  'When they want to study and have not named a course, use course_progress to check what they are studying. Offer to resume or help them pick a course. When the learner asks to start or resume, follow the study tools.',
+  'If someone asks to get started with Open Academy without a goal, offer a quick chat session, studying an existing course, or building a new one.',
+  'When the learner chooses to build a course, read academy://guides/build-a-course. Ask only for missing details: their goal, starting knowledge, total study time, when they want to finish, and whether they want spaced reviews. Wait for their answer before drafting an outline. Ask before publishing.',
+  'When they want to extend a course, use their current course when clear and inspect course_extension_context. Flag material that seems out of scope and ask about needed prerequisites the course does not cover well. Show the proposed additions and where they fit. Let the learner revise the plan and wait for approval before using extend_course. Show the updated course map after saving.',
+  'When they ask to start or resume an existing course and the course is unclear, use course_progress to find it. Follow the study tools for course progress.',
+  'If they want to keep a quick session, offer to save it as a private lesson with save_private_lesson. Use open_draft to reopen it. Use answer_private_lesson only if they also want future reviews, since recording an answer there schedules review. If they later ask for a course based on the saved lesson, use build_from_lesson as a starting draft.',
 ].join(' ');
 
 export function createPublicLessonsMcp(
@@ -129,11 +138,14 @@ export function createPublicLessonsMcp(
         },
         {
           instructions: study
-            ? learnerOnboarding +
-              ' ' +
-              lessonWalkthroughGuidance +
-              ' Answer one-off questions directly. When the learner wants practice, follow the tutoring guidance returned with each activity. Ask one focused question, wait for their reasoning, then respond to what they actually said. Explain directly when asked. Never submit your own answer for the learner. Use next_activity to continue this learner’s course. Present one question at a time and wait for their answer. A timed quiz requires explicit readiness. Academy uses its own clock. If no published lesson fits, offer to create a private lesson. Use course_progress for course-by-course progress and update_study_settings for preferences.'
-            : 'Answer direct questions directly. For tutoring, find a public lesson, explain with a worked example and ask one question at a time. Public reading does not save progress. Mention the study connection when the learner asks to save or resume.',
+            ? [
+                quickStudyGuidance,
+                learnerOnboarding,
+                lessonWalkthroughGuidance,
+                'For course practice, follow the tutoring guidance returned with each activity. Never submit your own answer for the learner. Use next_activity to continue the course. A timed quiz requires explicit readiness. Academy uses its own clock. Use update_study_settings for preferences.',
+              ].join(' ')
+            : quickStudyGuidance +
+              ' Public reading does not save progress. Mention the study connection when the learner asks to save, resume or build a course.',
         },
       );
       if (study) {
@@ -141,7 +153,7 @@ export function createPublicLessonsMcp(
           'get_started',
           {
             title: 'Get started with Open Academy',
-            description: 'Choose whether to build a course or study one.',
+            description: 'Choose a quick session, study an existing course, or build one.',
           },
           () => ({
             messages: [
@@ -149,7 +161,7 @@ export function createPublicLessonsMcp(
                 role: 'user',
                 content: {
                   type: 'text',
-                  text: 'Help me get started with Open Academy. ' + learnerOnboarding,
+                  text: `Help me get started with Open Academy. ${quickStudyGuidance} ${learnerOnboarding}`,
                 },
               },
             ],

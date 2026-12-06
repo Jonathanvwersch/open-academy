@@ -46,9 +46,11 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
   const y = await b.open({ pin: '2026-07-28' });
   try {
     expect((await x.listPrompts()).prompts.map(({ name }) => name)).toContain('get_started');
+    expect(x.getInstructions()).toContain('asks to study for a single sitting');
+    expect(y.getInstructions()).toContain('only if they also want future reviews');
     const starter = await x.getPrompt({ name: 'get_started' });
     expect(starter.messages[0].content).toMatchObject({
-      text: expect.stringContaining('starting knowledge'),
+      text: expect.stringContaining('offer a quick chat session'),
     });
     const { tools } = await x.listTools();
     expect(

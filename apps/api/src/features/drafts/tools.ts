@@ -128,7 +128,7 @@ export function registerDraftTools(
   tool(
     'save_private_lesson',
     'Save a private lesson',
-    'If no published lesson fits, offer to write a private lesson. Save or revise it with learner consent. Private practice does not award published topic mastery.',
+    'Save or revise a standalone lesson when the learner asks to keep it. A saved lesson can be reopened or used to start a course draft. Saving alone does not schedule review.',
     z.strictObject({ ...edit, lesson: privateLesson }),
     false,
     ({ existing, lesson }) => library.lesson(lesson, existing?.id, existing?.revision),
@@ -136,7 +136,7 @@ export function registerDraftTools(
   tool(
     'answer_private_lesson',
     'Answer a private lesson question',
-    'Record the learner’s selected zero-based option and schedule review. Read the next question with open_draft.',
+    'Record the learner’s selected zero-based option and schedule review. Use this when the learner has opted into future review. Read the next question with open_draft.',
     z.strictObject({ ...version, attempt: z.int().positive(), option: z.int().nonnegative() }),
     false,
     ({ id, revision, attempt, option }) => library.answer(id, revision, attempt, option),
