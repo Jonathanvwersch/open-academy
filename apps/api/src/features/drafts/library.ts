@@ -12,7 +12,10 @@ export type DraftAccess = { db: Database; userId: string; author: boolean; now: 
 export function draftLibrary({ db, userId, author, now }: DraftAccess) {
   const own = (id: string) => and(eq(courseDrafts.id, id), eq(courseDrafts.userId, userId));
   const writeAuthor = () => {
-    if (!author) throw new DraftError('Enable course editing for this app under Connected apps.');
+    if (!author)
+      throw new DraftError(
+        'Sign in to Open Academy and connect this app to your account to edit courses.',
+      );
   };
   async function get(id: string) {
     const [draft] = await db.select().from(courseDrafts).where(own(id));

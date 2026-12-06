@@ -188,7 +188,7 @@ export function registerDraftTools(
     'extend_course',
     'Extend a course with new lessons',
     [
-      'Save an agreed extension to the learner’s course. Requires course editing permission.',
+      'Save an agreed extension to the learner’s course. Requires a connection to a signed-in learner account.',
       'First inspect course_extension_context and read the section on extending a course in academy://guides/build-a-course.',
       'Compare the request with existing lesson topics and descriptions. If it is already taught, point to the lesson and offer a follow-up that adds something new. For a one-off explanation and quiz, teach in chat and leave the course alone. Saved additions use spaced review.',
       'If the request seems unrelated to the course, explain the mismatch and ask whether to keep it here or study it separately. If a required prerequisite is missing or thinly covered, ask whether the learner already knows it or wants it included. Reuse any answers they already gave.',
@@ -202,14 +202,16 @@ export function registerDraftTools(
     false,
     async ({ courseVersion, ...extension }) => {
       if (!access.author)
-        throw new DraftError('Enable course editing for this app under Connected apps.');
+        throw new DraftError(
+          'Sign in to Open Academy and connect this app to your account to edit courses.',
+        );
       return extendCourse(access.db, access.userId, await loadBase(), extension, courseVersion);
     },
   );
   tool(
     'save_course_draft',
     'Edit a private course',
-    'Requires course editing permission. Before drafting, agree on the learner’s goal, starting knowledge, total study time, finish date and spaced review preference. Reuse their answers and follow the authoring guide. Send changed content-pack YAML files by relative path, or null to remove a file. Send an existing ID and revision to continue a draft.',
+    'Requires a connection to a signed-in learner account. Before drafting, agree on the learner’s goal, starting knowledge, total study time, finish date and spaced review preference. Reuse their answers and follow the authoring guide. Send changed content-pack YAML files by relative path, or null to remove a file. Send an existing ID and revision to continue a draft.',
     z.strictObject({ ...edit, title: z.string().trim().min(1).max(160), files: fileChanges }),
     false,
     ({ title, files, existing }) => library.course(title, files, existing?.id, existing?.revision),

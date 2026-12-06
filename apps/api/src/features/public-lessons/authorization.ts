@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { and, eq, gt } from 'drizzle-orm';
+import { and, eq, gt, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { publishedCourseIds } from '../../db/published-enrollments.js';
@@ -173,7 +173,7 @@ export async function studyIdentity(
       id: users.id,
       timeZone: users.timezone,
       grant: mcpGrants.id,
-      author: mcpGrants.authorEnabled,
+      author: sql<boolean>`${users.googleSubject} is not null`,
       publishedCourseIds,
     })
     .from(mcpGrants)

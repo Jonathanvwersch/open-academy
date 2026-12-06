@@ -215,7 +215,7 @@ test.describe('guest demo', () => {
   }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.route('**/api/mcp/connections', (route) =>
-      route.fulfill({ json: [{ id: 'test-connection', name: 'Grok Bot', authorEnabled: false }] }),
+      route.fulfill({ json: [{ id: 'test-connection', name: 'Grok Bot' }] }),
     );
     await page.addInitScript(() => localStorage.setItem('academy.tutor.open', 'true'));
     await page.goto('/demo');
@@ -227,10 +227,7 @@ test.describe('guest demo', () => {
     await page.getByRole('link', { name: 'Settings' }).click();
     await expect(page.getByRole('heading', { name: 'Use your own AI' })).toBeVisible();
     const connection = page.getByRole('listitem').filter({ hasText: 'Grok Bot' });
-    await expect(connection.getByRole('button', { name: 'Allow course editing' })).toHaveAttribute(
-      'data-variant',
-      'default',
-    );
+    await expect(connection.getByRole('button', { name: /course editing/i })).toHaveCount(0);
     await expect(connection.getByRole('button', { name: 'Disconnect Grok Bot' })).toHaveAttribute(
       'data-variant',
       'destructive',

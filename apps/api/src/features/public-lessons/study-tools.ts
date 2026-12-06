@@ -248,10 +248,11 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'finish_lesson_quiz',
     'Grade the lesson quiz',
-    'Finish the current lesson quiz and save its score. Submit after the learner answers the items.',
+    'Finish the quiz and save its score after every answer is entered. A passed lesson closes its study activity automatically. Use activityCompleted to confirm completion, then next_activity to continue.',
     z.strictObject(lesson),
     update,
-    (l, { conceptId, ...body }) => l.submitLessonQuiz({ conceptId, body }),
+    (l, { conceptId, ...body }) =>
+      l.submitLessonQuiz({ conceptId, body: { ...body, completeActivity: true } }),
   );
   tool(
     'review_lesson_quiz',

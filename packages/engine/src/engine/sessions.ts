@@ -309,7 +309,7 @@ export async function continueActivityOperation(
   input: unknown,
 ): Promise<EngineResult> {
   const body = z
-    .object({ after: z.literal('final').optional() })
+    .object({ after: z.enum(['final', 'lesson_complete']).optional() })
     .strict()
     .safeParse(input);
   if (!body.success) return respond({ error: 'Invalid continue request' }, 400);
@@ -332,7 +332,18 @@ export async function continueActivityOperation(
     const run = await tx.getLessonRun(request.userId, { conceptId: activity.conceptId });
     let progressBody: Record<string, unknown>;
 
-    if (body.data.after === 'final') {
+    if (body.data.after === 'lesson_complete') {
+      if (run?.status !== 'completed' || finalPending)
+        return respond({ error: 'Finish the lesson before completing this activity' }, 409);
+      if (activity.status === 'completed' && progress.quizContinued)
+        return respond({ activityCompleted: true });
+      progressBody = {
+        lessonRunnerContinued: true,
+        finalQuestionContinued: true,
+        quizContinued: true,
+        complete: true,
+      };
+    } else if (body.data.after === 'final') {
       if (!progress.finalQuestionContinued && !finalPending) {
         progressBody = { finalQuestionContinued: true };
       } else {
