@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { balancedShard } from './balanced-shard.ts';
 
 const [index, count, suite] = process.argv.slice(2);
-// Rounded durations from GitHub Actions run 47754563611. Give new tests a
+// Rounded durations from GitHub Actions runs 47754563611 and 47755815623. Give new tests a
 // default estimate so they are distributed along with the known tests.
 const secondsByTest = new Map<string, number>(
   Object.entries(

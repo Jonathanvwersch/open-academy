@@ -67,8 +67,9 @@ export function testMarkdownCorpus(batches: number[]) {
         const sample = authoredSamples[index];
         if (!sample) throw new Error(`Missing authored Markdown sample ${index}`);
         const html = renderToStaticMarkup(createElement(Markdown, null, sample.md));
-        expect(html, sample.id).not.toContain('katex-error');
-        expect(html, sample.id).not.toContain('|---|');
+        if (html.includes('katex-error') || html.includes('|---|')) {
+          throw new Error(`Markdown did not render cleanly: ${sample.id}`);
+        }
       }
     },
     20_000,
