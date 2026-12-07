@@ -57,7 +57,7 @@ const secondsByFile = new Map<string, number>([
   ['packages/engine/src/simulator/cli.test.ts', 4],
   ['packages/engine/src/simulator/memory-driver.test.ts', 39],
   ['packages/engine/src/tutor/context.test.ts', 6],
-  ['tests/integration/markdown-render.test.ts', 91],
+  ['tests/integration/markdown-render.test.ts', 77],
 ]);
 
 export default class DurationSequencer extends BaseSequencer {

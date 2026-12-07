@@ -8,6 +8,7 @@ export default defineConfig({
     fileParallelism: false,
     sequence: { sequencer: DurationSequencer },
     testTimeout: 30_000,
+    hookTimeout: 30_000,
     projects: [
       {
         extends: true,

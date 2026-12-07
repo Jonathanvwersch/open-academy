@@ -149,9 +149,13 @@ export const sourceLineAllowlist = {
     max: 1497,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
+  'tests/e2e/lesson-quiz.spec.ts': {
+    max: 936,
+    reason: 'Quiz coverage keeps submission, revision, warm-up, and retake in one browser journey.',
+  },
   'tests/e2e/lesson-runner.spec.ts': {
-    max: 2738,
-    reason: 'Lesson flow covers XP, quiz access, and Home resume in one browser session.',
+    max: 1780,
+    reason: 'Lesson flow tests share the lesson runner and practice session setup.',
   },
   'tests/e2e/lesson-step-navigation.spec.ts': {
     max: 857,
