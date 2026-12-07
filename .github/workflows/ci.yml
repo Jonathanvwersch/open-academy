@@ -137,26 +137,25 @@ jobs:
         env:
           SUITE: ${{ matrix.suite }}
         run: |
-          args=()
-          fixture_pid=
-          if [[ "$SUITE" == authored ]]; then
-            export ACADEMY_CI_AUTHORED_FIXTURE=/tmp/academy-authored-fixture.bin
-            export PLAYWRIGHT_CONTENT_DIR=content
-            pnpm exec tsx apps/api/tests/write-authored-fixture.ts &
-            fixture_pid=$!
-            args+=(--grep @authored)
-          fi
-          FORCE_COLOR=0 pnpm exec playwright test --fully-parallel --list "${args[@]}" > "$RUNNER_TEMP/playwright-tests.txt" &
-          list_pid=$!
           docker compose up -d &
           database_pid=$!
           pnpm exec playwright install --only-shell chromium &
           chromium_pid=$!
-          pnpm build:e2e
-          if [[ -n "$fixture_pid" ]]; then wait "$fixture_pid"; fi
+          pnpm build:e2e &
+          web_pid=$!
+
+          args=()
+          if [[ "$SUITE" == authored ]]; then
+            export ACADEMY_CI_AUTHORED_FIXTURE=/tmp/academy-authored-fixture.bin
+            export PLAYWRIGHT_CONTENT_DIR=content
+            pnpm exec tsx apps/api/tests/write-authored-fixture.ts
+            args+=(--grep @authored)
+          fi
+          FORCE_COLOR=0 pnpm exec playwright test --fully-parallel --list "${args[@]}" > "$RUNNER_TEMP/playwright-tests.txt"
+
           wait "$database_pid"
           wait "$chromium_pid"
-          wait "$list_pid"
+          wait "$web_pid"
           node scripts/wait-for-db.mjs
           docker compose exec -T db createdb -U academy academy_test_parallel
       - name: Run browser tests
