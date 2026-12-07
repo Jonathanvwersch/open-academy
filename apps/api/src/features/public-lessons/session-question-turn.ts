@@ -7,6 +7,7 @@ export async function sessionQuestionTurn(
   sessionId: string,
   activity: SessionActivity,
   exerciseId: string,
+  nextReview?: SessionActivity,
 ): Promise<EngineResult> {
   const { id: activityId, kind, progress } = activity;
   const mode =
@@ -16,28 +17,30 @@ export async function sessionQuestionTurn(
         ? 'review'
         : 'practice';
   // A learn activity can finish early or select another exercise based on the answer.
-  const upcomingId =
+  const sameActivityExerciseId =
     kind === 'learn'
       ? undefined
       : activity.exerciseIds
           .slice(activity.exerciseIds.indexOf(exerciseId) + 1)
           .find((id) => !progress?.completedExerciseIds?.includes(id));
+  const upcomingActivity = sameActivityExerciseId ? activity : nextReview;
+  const upcomingId = sameActivityExerciseId ?? nextReview?.exerciseId;
   const [current, upcoming] = await Promise.all([
     learner.exercise({ id: exerciseId }),
-    upcomingId && learner.exercise({ id: upcomingId }),
+    upcomingId && learner.exercise({ id: upcomingId }).catch(() => undefined),
   ]);
   if (current.status >= 400) return current;
   const question = current.body as ClientExercise;
   const explainIt =
     kind === 'learn' && progress.lessonRunnerContinued && question.type === 'explain';
-  function target(id: string) {
+  function target(row: SessionActivity, id: string) {
     return {
       kind: explainIt ? 'explain_it' : 'exercise',
       ...(explainIt ? {} : { mode }),
       sessionId,
-      activityId,
+      activityId: row.id,
       exerciseId: id,
-      expectedAttempt: (activity.exerciseAttemptCounts?.[id] ?? 0) + 1,
+      expectedAttempt: (row.exerciseAttemptCounts?.[id] ?? 0) + 1,
     };
   }
   return {
@@ -52,12 +55,12 @@ export async function sessionQuestionTurn(
       tutoring: tutoring(explainIt ? 'explain_it' : mode),
       context: activity.multistep,
       question,
-      target: target(exerciseId),
+      target: target(activity, exerciseId),
       upNext:
-        upcoming && upcoming.status < 400 && upcomingId
+        upcoming && upcoming.status < 400 && upcomingId && upcomingActivity
           ? {
               question: upcoming.body,
-              target: target(upcomingId),
+              target: target(upcomingActivity, upcomingId),
               canPresentWhileSaving:
                 (kind === 'review' || kind === 'quick_check') && question.type !== 'explain',
               ...(kind === 'review' && question.type === 'explain'

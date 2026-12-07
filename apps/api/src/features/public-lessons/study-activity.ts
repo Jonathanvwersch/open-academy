@@ -286,8 +286,26 @@ export async function sessionTurn(
           action: 'read',
         });
   }
-  if (activity.exerciseId)
-    return sessionQuestionTurn(learner, sessionId, activity, activity.exerciseId);
+  if (activity.exerciseId) {
+    // Quiz follow-ups can have one question per review activity. Keep a single
+    // preview across those activities and let the save confirm the new target.
+    const nextPlanned =
+      session.quizFollowUp &&
+      activity.kind === 'review' &&
+      activity.id === session.current.activityId &&
+      !session.activities.some((row) => row.id !== activity.id && row.status === 'in_progress')
+        ? session.activities
+            .filter((row) => row.id !== activity.id && row.status === 'planned')
+            .sort((left, right) => left.idx - right.idx)[0]
+        : undefined;
+    return sessionQuestionTurn(
+      learner,
+      sessionId,
+      activity,
+      activity.exerciseId,
+      nextPlanned?.kind === 'review' ? nextPlanned : undefined,
+    );
+  }
   if (activity.kind === 'paper')
     return ok({
       ...ref,

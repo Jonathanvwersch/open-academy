@@ -101,6 +101,48 @@ test('mixed review returns one public question ahead and refills it with each su
   }
 });
 
+test('quiz follow-up buffers across separate review activities and confirms the next target on save', async () => {
+  const { client, sessionId } = await startReview(['sl-check-target']);
+  try {
+    await db
+      .update(studySessions)
+      .set({ plan: { quizFollowUp: randomUUID() } })
+      .where(eq(studySessions.id, sessionId));
+    const [nextActivity] = await db
+      .insert(sessionActivities)
+      .values({
+        ...activityRow(1, {
+          kind: 'review',
+          conceptId: null,
+          status: 'planned',
+          exerciseIds: ['vectors-fixture-1-basics'],
+        }),
+        sessionId,
+      })
+      .returning();
+
+    const first = await data(client, 'next_activity', { sessionId });
+    expect(first.upNext).toMatchObject({
+      canPresentWhileSaving: true,
+      question: { id: 'vectors-fixture-1-basics' },
+      target: { activityId: nextActivity.id, expectedAttempt: 1 },
+    });
+    const early = await call(client, 'submit_answer', { target: first.upNext.target, answer: 'a' });
+    expect(early.isError).toBe(true);
+
+    const second = await data(client, 'submit_answer', { target: first.target, answer: 'a' });
+    expect(second).toMatchObject({
+      saved: true,
+      activityCompleted: true,
+      question: first.upNext.question,
+      target: first.upNext.target,
+      upNext: null,
+    });
+  } finally {
+    await client.close();
+  }
+});
+
 test('a self-check and partial explanation keep the same question active until the learner finishes it', async () => {
   const { client, sessionId, attemptsForActivity } = await startReview([
     'sl-explain-setup',

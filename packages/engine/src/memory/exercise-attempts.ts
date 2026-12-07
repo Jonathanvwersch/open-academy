@@ -32,7 +32,7 @@ export type ExerciseSubmission = {
   durationMs?: number;
 };
 
-type Session = Pick<StoredSession, 'id' | 'status'> & { activities: Activity[] };
+type Session = Pick<StoredSession, 'id' | 'status' | 'plan'> & { activities: Activity[] };
 type LoadSession = (id: string) => Promise<Session | undefined>;
 
 export async function prepareExerciseAttempt(
@@ -56,11 +56,17 @@ export async function prepareExerciseAttempt(
     const currentId = activity?.exerciseIds.find(
       (id) => !progress?.completedExerciseIds?.includes(id),
     );
+    // A quiz follow-up may preview a planned review before the active review saves.
+    const waitingForActiveReview =
+      activity?.status === 'planned' &&
+      (session?.plan as { quizFollowUp?: string } | undefined)?.quizFollowUp &&
+      session?.activities.some((row) => row.status === 'in_progress');
     if (
       session?.id !== input.sessionId ||
       session.status !== 'active' ||
       (activity?.status !== 'planned' && activity?.status !== 'in_progress') ||
-      currentId !== exercise.id
+      currentId !== exercise.id ||
+      waitingForActiveReview
     ) {
       return {
         kind: 'conflict' as const,

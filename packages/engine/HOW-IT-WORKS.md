@@ -285,7 +285,7 @@ A _withdrawn_ grant gives no credit.
 
 [Ours] The engine builds a hint prompt from the exercise, its authored hints, recent mistakes and any prior answer. It sends the solution only after a final answer. When MCP cannot get an authored hint, the connected tutor can supply a short hint of its own. The engine records that hint as help for the current practice or review question.
 
-[Ours] During a fixed-order review, the tutor loads the current question and one upcoming question together. It can show an independent question while saving a choice or a written self-check that meets every scored criterion. An outstanding self-check or retry keeps the learner on the current question. The engine checks the session, exercise order and attempt number before accepting an answer from a buffered turn.
+[Ours] During a fixed-order review, the tutor loads the current question and one upcoming question together. It can show an independent question while saving a choice or a written self-check that meets every scored criterion. An outstanding self-check or retry keeps the learner on the current question. The engine checks the session, exercise order and attempt number before accepting an answer from a buffered turn. A quiz follow-up can show the first question of the next review activity early. The active review must finish before the connected AI can save an answer to the preview.
 
 [Ours] A placement answer can change which question comes next. The engine selects that question after grading and returns it with the save. It also returns the next recorded check when a learner studying in chat needs another check on the same lesson step. When the learner passes the step, teaching resumes before the next check.
 
