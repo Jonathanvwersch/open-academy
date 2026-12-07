@@ -51,7 +51,7 @@ export async function getCourseCatalog(
   const complete = completedTopicIds(index, mastery, runs);
   const enrollmentByCourse = new Map(enrollments.map((row) => [row.courseId, row]));
   const courseOrder = orderCourseIdsBySubject(index);
-  const subjects = new Map<string, CourseCatalogPayload['subjects'][number]['courses']>();
+  const subjects = new Map<string, CourseCatalogPayload['subjects'][number]>();
   for (const courseId of courseOrder) {
     const course = index.coursesById.get(courseId);
     if (!course) continue;
@@ -62,8 +62,8 @@ export async function getCourseCatalog(
         ? 'completed'
         : (enrollmentByCourse.get(courseId)?.status ?? 'not_started');
     const subject = subjectForCourse(index, courseId);
-    const rows = subjects.get(subject.id) ?? [];
-    rows.push({
+    const group = subjects.get(subject.id) ?? { ...subject, courses: [] };
+    group.courses.push({
       id: course.id,
       title: course.title,
       description: course.description,
@@ -86,21 +86,13 @@ export async function getCourseCatalog(
           lessonRuns: runs,
         }).needed,
     });
-    subjects.set(subject.id, rows);
+    subjects.set(subject.id, group);
   }
-  await reader.completePayloadCourses({ courses: [...subjects.values()].flat() }, now);
-  const catalogSubjects = index.curriculum?.subjects
-    ? index.curriculum.subjects.flatMap((subject) => {
-        const courses = subjects.get(subject.id);
-        return courses?.length ? [{ id: subject.id, title: subject.title, courses }] : [];
-      })
-    : [
-        {
-          id: 'default',
-          title: index.curriculum?.subject?.title ?? 'Courses',
-          courses: subjects.get('default') ?? [],
-        },
-      ];
+  const catalogSubjects = [...subjects.values()];
+  await reader.completePayloadCourses(
+    { courses: catalogSubjects.flatMap(({ courses }) => courses) },
+    now,
+  );
   return { subjects: catalogSubjects };
 }
 

@@ -52,8 +52,14 @@ export function LearnProgressCard({
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="flex flex-wrap items-baseline justify-between gap-x-3">
         <CardTitle>Your progress</CardTitle>
+        <Link
+          to="/progress"
+          className="text-sm text-muted-foreground underline-offset-4 hover:underline"
+        >
+          View progress
+        </Link>
       </CardHeader>
       <CardContent className="space-y-5">
         <div className="space-y-3">

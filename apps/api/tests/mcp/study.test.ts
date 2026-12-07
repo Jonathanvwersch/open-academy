@@ -49,7 +49,7 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
     expect(y.getInstructions()).toContain('only if they also want future reviews');
     const starter = await x.getPrompt({ name: 'get_started' });
     expect(starter.messages[0].content).toMatchObject({
-      text: expect.stringContaining('offer a quick chat session'),
+      text: expect.stringMatching(/built-in choice controls.*offer a quick chat session/),
     });
     const { tools } = await x.listTools();
     expect(

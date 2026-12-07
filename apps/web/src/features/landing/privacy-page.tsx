@@ -44,9 +44,9 @@ export function PrivacyPage() {
             </p>
             <h2>Your controls</h2>
             <p>
-              Open <strong>Settings → Learner memory</strong> to inspect, correct or delete what
-              Open Academy remembers about how you like to learn. Clearing learner memory preserves
-              your course progress.
+              Open <strong>Settings → Learner memory</strong> to review your teaching preferences or
+              clear learner memory. You can ask a connected AI app to show or forget individual
+              study notes. Clearing learner memory preserves your course progress.
             </p>
             <p>
               In the learner app, open <strong>Settings → Use your own AI</strong> and choose{' '}

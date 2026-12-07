@@ -182,7 +182,7 @@ test('starting from the beginning enrolls without a placement run', async ({ pag
   const firstCourse = content.courses[0];
   if (!firstCourse) throw new Error('Expected a course fixture');
   await page.goto(`/courses/${firstCourse.id}`);
-  await page.getByRole('button', { name: "I'm new to this — start from the beginning" }).click();
+  await page.getByRole('button', { name: 'Start from the beginning' }).click();
   await expect(page).toHaveURL(`/courses/${firstCourse.id}`);
   await expect(page.getByRole('heading', { name: firstCourse.title, exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: /^Start / })).toHaveCount(0);
@@ -195,10 +195,10 @@ test('adding a second course keeps both courses in My courses', async ({ page })
   const otherCourse = content.courses[1];
   if (!startedCourse || !otherCourse) throw new Error('Expected two course fixtures');
   await page.goto(`/courses/${startedCourse.id}`);
-  await page.getByRole('button', { name: "I'm new to this — start from the beginning" }).click();
+  await page.getByRole('button', { name: 'Start from the beginning' }).click();
   await page.goto(`/courses/${otherCourse.id}`);
   await expect(page.getByRole('heading', { name: `Start ${otherCourse.title}` })).toBeVisible();
-  await page.getByRole('button', { name: "I'm new to this — start from the beginning" }).click();
+  await page.getByRole('button', { name: 'Start from the beginning' }).click();
   await expect(page.getByRole('heading', { name: `Start ${otherCourse.title}` })).toHaveCount(0);
   await page.goto('/courses?view=mine');
   const library = page.getByRole('main');

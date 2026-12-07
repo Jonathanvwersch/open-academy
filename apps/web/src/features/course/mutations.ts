@@ -89,7 +89,7 @@ function useOptimisticCourseStatus(
     },
     onSuccess: async (_data, status) => {
       if (status === 'paused') {
-        toast('Removed from My courses', {
+        toast('Unenrolled', {
           action: {
             label: 'Undo',
             onClick: () => mutation.mutate('active'),

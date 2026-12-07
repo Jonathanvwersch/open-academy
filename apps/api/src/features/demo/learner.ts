@@ -4,7 +4,7 @@ import { and, eq, getTableColumns, gte, isNull, lt, not, or, sql } from 'drizzle
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { hasStudyAccess } from '../../db/guest-retention.js';
-import { publishedCourseIds } from '../../db/published-enrollments.js';
+import { hasCourseExtensions, publishedCourseIds } from '../../db/learner-content-state.js';
 import { requestBudget } from '../../db/request-budget.js';
 import { users } from '../../db/schema.js';
 
@@ -23,7 +23,7 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
     const parsedCookie = z.string().uuid().safeParse(input.cookie);
     if (parsedCookie.success) {
       const [user] = await db
-        .select({ ...getTableColumns(users), publishedCourseIds })
+        .select({ ...getTableColumns(users), publishedCourseIds, hasCourseExtensions })
         .from(users)
         .where(
           and(
@@ -71,6 +71,6 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
       })
       .returning();
     if (!user) throw new Error('Could not create demo learner');
-    return { user: { ...user, publishedCourseIds: [] }, created: true };
+    return { user: { ...user, publishedCourseIds: [], hasCourseExtensions: false }, created: true };
   };
 }

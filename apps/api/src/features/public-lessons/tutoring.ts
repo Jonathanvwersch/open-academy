@@ -1,6 +1,12 @@
 import type { EngineResult } from '@open-academy/engine';
 import type { LessonRunPayload } from '@open-academy/engine/api';
 
+export const choicePresentationGuidance = [
+  'When the chat app offers built-in choice controls, use them for questions with choices and for decisions such as how to study. If unavailable, use a plain text list.',
+  'Keep the choices in the returned order and keep each option’s text paired with its label and underlying id. Use the label shown in the payload (A, B, C in display order), or assign letters by list position if none are provided. Never use raw option IDs as display letters.',
+  'Translate the learner’s selected label or widget value to the original option id for submit_answer. For a private lesson, answer_private_lesson takes the selected option’s zero-based position.',
+].join(' ');
+
 export const lessonWalkthroughGuidance = [
   'For a lesson request, call current_lesson and start with the step’s goal, why it matters in the authored example, and the ordered section names. Explain what is left and distinguish saved progress from material discussed in chat.',
   'Teach the authored sections in order, including the reasoning and worked example, one short piece at a time. Wait for the learner before moving on. If they ask for brevity, split the section into more turns. Skip ahead only at their request.',
@@ -30,7 +36,7 @@ const guidance = {
 } as const;
 
 export function tutoring(mode: keyof typeof guidance) {
-  return { mode, guidance: guidance[mode] };
+  return { mode, guidance: `${guidance[mode]} ${choicePresentationGuidance}` };
 }
 
 export function guidedResult(result: EngineResult) {

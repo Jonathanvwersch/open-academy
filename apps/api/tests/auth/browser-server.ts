@@ -1,23 +1,31 @@
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
 import { serve } from '@hono/node-server';
 import { answerFor } from '@open-academy/engine/simulator';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
+import { repositoryPath } from '../../src/paths.js';
 import { createTestGoogle } from './google-fixture.js';
 
 export async function startAccountTestServer(demo: boolean) {
   const google = await createTestGoogle();
   const db = createDb(env.TEST_DATABASE_URL);
-  const content = await loadContent(process.env.PLAYWRIGHT_CONTENT_DIR ?? 'tests/fixtures/content');
+  const contentDir = process.env.PLAYWRIGHT_CONTENT_DIR ?? 'tests/fixtures/content';
+  const content = await loadContent(contentDir);
   const app = createApp({
     db,
     auth: google.auth,
     demo: demo ? { ttlHours: 24 } : null,
     tutorProvider: null,
     content,
+    ...(contentDir === 'tests/fixtures/content' && {
+      paperFetcher: {
+        fetch: (paper) => readFile(repositoryPath('tests/fixtures/papers', `${paper.id}.pdf`)),
+      },
+    }),
   });
   const vite = `http://127.0.0.1:${process.env.PLAYWRIGHT_WEB_PORT ?? '5174'}`;
   const server = serve({

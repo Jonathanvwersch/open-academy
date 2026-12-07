@@ -2,7 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { and, eq, gt, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
-import { publishedCourseIds } from '../../db/published-enrollments.js';
+import { publishedCourseIds } from '../../db/learner-content-state.js';
 import { mcpClients, mcpCodes, mcpGrants, users } from '../../db/schema.js';
 
 export const studyPath = '/api/mcp/study';

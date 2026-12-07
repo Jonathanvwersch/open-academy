@@ -19,8 +19,16 @@ function toolResult(result: EngineResult) {
   // Store records can contain the anonymous browser credential as userId. Return learner-facing data only.
   const json = JSON.stringify(guidedResult(result), function (key, value) {
     if (key === 'userId' || key === 'learnerId') return undefined;
-    if (key === 'options' && Array.isArray(value) && this.id && this.prompt)
-      return onScreenOptions(value, this.id);
+    if (
+      (key === 'options' || key === 'fix_options') &&
+      Array.isArray(value) &&
+      this.id &&
+      this.prompt
+    )
+      return onScreenOptions(value, this.id).map((option, index) => ({
+        label: String.fromCharCode(65 + index),
+        ...option,
+      }));
     return value;
   });
   return {

@@ -5,8 +5,8 @@ import type { Context } from 'hono';
 import { Hono } from 'hono';
 import { env } from '../config.js';
 import type { Database } from '../db/client.js';
+import { hasCourseExtensions, publishedCourseIds } from '../db/learner-content-state.js';
 import { drizzleLearnerStore } from '../db/learner-store.js';
-import { publishedCourseIds } from '../db/published-enrollments.js';
 import { users, xpEvents } from '../db/schema.js';
 import { registerCourseRoutes } from '../features/course/overview-routes.js';
 import { registerLearnCourseRoutes } from '../features/course/routes.js';
@@ -53,7 +53,11 @@ export function createApiRoutes(deps: {
         .then((base) =>
           learnerReleaseContent(deps.db, context.get('user').publishedCourseIds, base),
         )
-        .then((base) => learnerCourseExtensions(deps.db, context.get('userId'), base));
+        .then((base) =>
+          context.get('user').hasCourseExtensions
+            ? learnerCourseExtensions(deps.db, context.get('userId'), base)
+            : base,
+        );
       requests.set(context, current);
     }
     return current;
@@ -72,7 +76,7 @@ export function createApiRoutes(deps: {
       context.get('user') || deps.demo
         ? [context.get('user')]
         : await db
-            .select({ ...getTableColumns(users), publishedCourseIds })
+            .select({ ...getTableColumns(users), publishedCourseIds, hasCourseExtensions })
             .from(users)
             .where(
               and(

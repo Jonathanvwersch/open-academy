@@ -100,11 +100,11 @@ test('Learn and Up next reuse the same fresh study plan', async ({ page }) => {
     return route.continue();
   });
   await page.goto('/');
-  const upNext = page.getByRole('link', { name: 'Up next', exact: true });
+  const upNext = page.getByRole('link', { name: 'Upcoming topics', exact: true });
   await expect(upNext).toBeVisible();
   await upNext.click();
   await expect(page).toHaveURL('/map');
-  await expect(page.getByRole('heading', { name: 'Up next', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Upcoming topics', exact: true })).toBeVisible();
   expect(reads).toBe(1);
 });
 
@@ -139,7 +139,7 @@ test('a paper note survives immediate navigation away from the reader', async ({
   );
   await page
     .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'Progress', exact: true })
+    .getByRole('link', { name: 'Library', exact: true })
     .click();
   expect((await saved).ok()).toBe(true);
   await page.goto('/papers/fixture-paper-one');
