@@ -84,14 +84,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { suite: fixture, shard: 1, total: 8 }
-          - { suite: fixture, shard: 2, total: 8 }
-          - { suite: fixture, shard: 3, total: 8 }
-          - { suite: fixture, shard: 4, total: 8 }
-          - { suite: fixture, shard: 5, total: 8 }
-          - { suite: fixture, shard: 6, total: 8 }
-          - { suite: fixture, shard: 7, total: 8 }
-          - { suite: fixture, shard: 8, total: 8 }
+          - { suite: fixture, shard: 1, total: 7 }
+          - { suite: fixture, shard: 2, total: 7 }
+          - { suite: fixture, shard: 3, total: 7 }
+          - { suite: fixture, shard: 4, total: 7 }
+          - { suite: fixture, shard: 5, total: 7 }
+          - { suite: fixture, shard: 6, total: 7 }
+          - { suite: fixture, shard: 7, total: 7 }
           - { suite: authored, shard: 1, total: 2 }
           - { suite: authored, shard: 2, total: 2 }
     steps:
