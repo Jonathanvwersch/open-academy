@@ -119,7 +119,7 @@ export function registerDraftTools(
             tutoring: {
               mode: 'practice',
               guidance:
-                'Explain the worked example, then ask one question and wait. If the learner wants a direct explanation, give it. Only record answers the learner supplied independently.',
+                'Explain the worked example, then ask one question and wait. Show options in order using the chat app’s built-in choice controls if available or a plain A, B, C list. Use the selected option’s zero-based position for answer_private_lesson. Only record answers the learner supplied independently.',
             },
           }
         : draft;
