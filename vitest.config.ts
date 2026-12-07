@@ -1,10 +1,12 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
+import DurationSequencer from './scripts/ci/vitest-sequencer.js';
 export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./apps/web/src', import.meta.url)) } },
   test: {
     environment: 'node',
     fileParallelism: false,
+    sequence: { sequencer: DurationSequencer },
     testTimeout: 30_000,
     projects: [
       {

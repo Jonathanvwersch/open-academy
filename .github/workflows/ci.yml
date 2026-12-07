@@ -15,57 +15,92 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
-        with:
-          node-version: 24
-          cache: pnpm
-      - name: Install locked dependencies
-        run: pnpm bootstrap
-      - name: Install Python lab dependencies
-        run: pnpm labs:setup
+      - uses: ./.github/actions/setup
       - name: Check repository
         run: pnpm check
-      - name: Run unit and API tests
-        run: pnpm test
       - name: Build both apps
         run: pnpm build
       - name: Test the installed engine package
         run: pnpm test:installed-engine
-  browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
-        with:
-          node-version: 24
-          cache: pnpm
-      - name: Install locked dependencies
-        run: pnpm bootstrap
       - name: Install browser
         run: pnpm exec playwright install --with-deps chromium
-      - name: Run browser tests
-        run: pnpm test:e2e
-      - name: Test authored curriculum journeys
-        env:
-          PLAYWRIGHT_CONTENT_DIR: content
-        run: pnpm exec playwright test --grep @authored
       - name: Test a generated course pack
         run: pnpm test:e2e:generated-pack
       - name: Upload browser failure details
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: browser-failure-details
+          name: browser-failure-details-generated-pack
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  vitest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Install Python lab dependencies
+        run: pnpm labs:setup
+      - name: Run unit and API tests
+        env:
+          TEST_SHARD: ${{ matrix.shard }}/9
+        run: pnpm test --shard="$TEST_SHARD"
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { suite: fixture, shard: 1, total: 8 }
+          - { suite: fixture, shard: 2, total: 8 }
+          - { suite: fixture, shard: 3, total: 8 }
+          - { suite: fixture, shard: 4, total: 8 }
+          - { suite: fixture, shard: 5, total: 8 }
+          - { suite: fixture, shard: 6, total: 8 }
+          - { suite: fixture, shard: 7, total: 8 }
+          - { suite: fixture, shard: 8, total: 8 }
+          - { suite: authored, shard: 1, total: 2 }
+          - { suite: authored, shard: 2, total: 2 }
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Install browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run browser tests
+        if: matrix.suite == 'fixture'
+        env:
+          TEST_SHARD: ${{ matrix.shard }}/${{ matrix.total }}
+        run: pnpm test:e2e --fully-parallel --shard="$TEST_SHARD" --reporter=list
+      - name: Test authored curriculum journeys
+        if: matrix.suite == 'authored'
+        env:
+          PLAYWRIGHT_CONTENT_DIR: content
+          TEST_SHARD: ${{ matrix.shard }}/${{ matrix.total }}
+        run: pnpm exec playwright test --grep @authored --fully-parallel --shard="$TEST_SHARD" --reporter=list
+      - name: Upload browser failure details
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: browser-failure-details-${{ matrix.suite }}-${{ matrix.shard }}
           path: |
             test-results/
             playwright-report/

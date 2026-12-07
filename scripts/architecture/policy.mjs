@@ -98,8 +98,8 @@ export const sourceLineAllowlist = {
     reason: 'Large review-invariant tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/simulate-learners.test.ts': {
-    max: 1538,
-    reason: 'Large simulator integration tests remain untouched for PR C.',
+    max: 1368,
+    reason: 'Simulator invariant and setup coverage share the same fixtures.',
   },
   'apps/api/tests/lessons/lesson-runs.test.ts': {
     max: 2427,
@@ -122,8 +122,8 @@ export const sourceLineAllowlist = {
     reason: 'The shared sidebar implementation keeps its stateful accessibility behavior together.',
   },
   'packages/engine/src/cli/index.test.ts': {
-    max: 1698,
-    reason: 'Large CLI integration tests remain untouched for PR C.',
+    max: 768,
+    reason: 'CLI entry point, template initialization and validation share fixture builders.',
   },
   'packages/engine/src/engine/create-engine.test.ts': {
     max: 749,
