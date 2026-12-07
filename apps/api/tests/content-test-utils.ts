@@ -1,4 +1,23 @@
+import { readFile } from 'node:fs/promises';
+import { deserialize } from 'node:v8';
 import type { ContentIndex } from '@open-academy/engine/internal/course/types';
+import { loadContent, resolveContentDirectory } from '../src/content/load.js';
+
+const contentFixtures = new Map<string, Promise<ContentIndex>>();
+
+export async function loadContentFixture(directory?: string): Promise<ContentIndex> {
+  const path = resolveContentDirectory(directory);
+  let fixture = contentFixtures.get(path);
+  if (!fixture) {
+    const snapshot = process.env.ACADEMY_CI_AUTHORED_FIXTURE;
+    fixture =
+      snapshot && path === resolveContentDirectory('content')
+        ? readFile(snapshot).then((bytes) => deserialize(bytes) as ContentIndex)
+        : loadContent(path);
+    contentFixtures.set(path, fixture);
+  }
+  return structuredClone(await fixture);
+}
 
 export function withStubConcept(content: ContentIndex, conceptId: string): ContentIndex {
   const concept = content.conceptsById.get(conceptId);

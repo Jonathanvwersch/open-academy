@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  NODE_COMPILE_CACHE: /tmp/academy-node-compile
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -21,16 +24,24 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Check repository
-        run: pnpm check
-      - name: Build both apps
-        run: pnpm build
-      - name: Test the installed engine package
-        run: pnpm test:installed-engine
-      - name: Install browser
-        run: pnpm exec playwright install --only-shell chromium
-      - name: Test a generated course pack
-        run: pnpm test:e2e:generated-pack
+      - name: Check, build and smoke-test the workspace
+        run: |
+          pnpm check &
+          check_pid=$!
+          pnpm test:installed-engine &
+          installed_pid=$!
+          (
+            pnpm build &&
+            pnpm build:e2e &&
+            pnpm exec playwright install --only-shell chromium &&
+            PLAYWRIGHT_PREBUILT_WEB=1 pnpm test:e2e:generated-pack
+          ) &
+          build_pid=$!
+          status=0
+          for pid in "$check_pid" "$installed_pid" "$build_pid"; do
+            wait "$pid" || status=1
+          done
+          exit "$status"
       - name: Upload browser failure details
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -54,16 +65,22 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Prepare PostgreSQL and Python labs
+      - name: Prepare PostgreSQL, Python labs and curriculum
+        env:
+          ACADEMY_CI_AUTHORED_FIXTURE: /tmp/academy-authored-fixture.bin
         run: |
           docker compose up -d &
           database_pid=$!
+          pnpm exec tsx apps/api/tests/write-authored-fixture.ts &
+          fixture_pid=$!
           pnpm labs:setup
           wait "$database_pid"
+          wait "$fixture_pid"
           node scripts/wait-for-db.mjs
           docker compose exec -T db createdb -U academy academy_test_parallel
       - name: Run unit and API tests
         env:
+          ACADEMY_CI_AUTHORED_FIXTURE: /tmp/academy-authored-fixture.bin
           SHARD_INDEX: ${{ matrix.shard }}
           SHARD_COUNT: 7
         run: |
@@ -110,27 +127,36 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Prepare PostgreSQL and Chromium
+      - name: Prepare PostgreSQL, Chromium and the web build
         run: |
           docker compose up -d &
           database_pid=$!
-          pnpm exec playwright install --only-shell chromium
+          pnpm exec playwright install --only-shell chromium &
+          chromium_pid=$!
+          pnpm build:e2e
           wait "$database_pid"
+          wait "$chromium_pid"
+          node scripts/wait-for-db.mjs
+          docker compose exec -T db createdb -U academy academy_test_parallel
       - name: Run browser tests
-        if: matrix.suite == 'fixture'
         env:
+          PLAYWRIGHT_PREBUILT_WEB: 1
+          SUITE: ${{ matrix.suite }}
           SHARD_INDEX: ${{ matrix.shard }}
           SHARD_COUNT: ${{ matrix.total }}
         run: |
           total=$((SHARD_COUNT * 2))
-          node scripts/wait-for-db.mjs
-          docker compose exec -T db createdb -U academy academy_test_parallel
+          args=()
+          if [[ "$SUITE" == authored ]]; then
+            export PLAYWRIGHT_CONTENT_DIR=content
+            args+=(--grep @authored)
+          fi
 
           run_browser() {
             TEST_DATABASE_URL="postgres://academy:academy@127.0.0.1:5433/$1" \
               PLAYWRIGHT_API_PORT="$2" PLAYWRIGHT_WEB_PORT="$3" \
               pnpm exec playwright test --fully-parallel --shard="$4/$total" \
-                --output="test-results/shard-$4" --reporter=list
+                --output="test-results/shard-$4" --reporter=list "${args[@]}"
           }
 
           run_browser academy_test 3002 5174 "$SHARD_INDEX" &
@@ -142,12 +168,6 @@ jobs:
             wait "$pid" || status=1
           done
           exit "$status"
-      - name: Test authored curriculum journeys
-        if: matrix.suite == 'authored'
-        env:
-          PLAYWRIGHT_CONTENT_DIR: content
-          TEST_SHARD: ${{ matrix.shard }}/${{ matrix.total }}
-        run: pnpm exec playwright test --grep @authored --fully-parallel --shard="$TEST_SHARD" --reporter=list
       - name: Upload browser failure details
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

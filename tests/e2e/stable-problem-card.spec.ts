@@ -3,6 +3,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { env } from '../../apps/api/src/config.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { sessionActivities, studySessions, users } from '../../apps/api/src/db/schema.js';
+import { screenshot } from './diagnostic-screenshot.js';
 
 const screenshotDir = 'test-results/screenshots/screenshots/stable-card';
 mkdirSync(screenshotDir, { recursive: true });
@@ -129,7 +130,10 @@ test('lesson problem inputs, action, and feedback stay in place across answers a
     option: await box(firstOption),
     button: await box(submit),
   };
-  await page.screenshot({ path: `${screenshotDir}/lesson-answering.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/lesson-answering.png`,
+    fullPage: true,
+  });
 
   const correct = await correctAnswer(page, firstRun.pendingProblem.id);
   await submitLessonAnswer(page, correct);
@@ -143,7 +147,10 @@ test('lesson problem inputs, action, and feedback stay in place across answers a
   expectStableBox(before.button, afterCorrect.button);
   await expect(page.locator('[role="status"]').filter({ hasText: 'Correct' })).toBeVisible();
   await expect(page.getByText('Your answer:')).toHaveCount(0);
-  await page.screenshot({ path: `${screenshotDir}/lesson-correct.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/lesson-correct.png`,
+    fullPage: true,
+  });
 
   await nextLessonProblem(page);
   let run = await currentRun(page);
@@ -191,9 +198,15 @@ test('lesson problem inputs, action, and feedback stay in place across answers a
   expectStableBox(promptBeforeNext, afterWrong.prompt);
   expectStableBox(optionBeforeWrong, afterWrong.option);
   expectStableBox(buttonBeforeWrong, afterWrong.button);
-  await page.screenshot({ path: `${screenshotDir}/lesson-wrong.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/lesson-wrong.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${screenshotDir}/lesson-wrong-mobile.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/lesson-wrong-mobile.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.getByRole('button', { name: 'Next problem' }).scrollIntoViewIfNeeded();
   const afterWrongDesktop = {
@@ -245,7 +258,10 @@ test('lesson problem inputs, action, and feedback stay in place across answers a
   expectStableBox(aboveBeforeNext.header, aboveAfterNext.header);
   expectStableBox(afterWrongDesktop.prompt, afterNextPrompt, ['y']);
   expectStableBox(afterWrongDesktop.button, afterNextButton, ['y']);
-  await page.screenshot({ path: `${screenshotDir}/next-problem.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/next-problem.png`,
+    fullPage: true,
+  });
 });
 
 test('session retries keep the action in place and reveal the answer only after the final attempt', async ({
@@ -327,7 +343,10 @@ test('session retries keep the action in place and reveal the answer only after 
     'data-option-state',
     'incorrect',
   );
-  await page.screenshot({ path: `${screenshotDir}/practice-retry.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/practice-retry.png`,
+    fullPage: true,
+  });
 
   await page.locator(`[id="${exercise.id}-${wrong.id}"]`).click();
   await retry.click();
@@ -369,7 +388,7 @@ for (const width of [320, 1280]) {
           return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
         }),
       );
-    await page.screenshot({
+    await screenshot(page, {
       path: `${screenshotDir}/measured-loaded-${width}.png`,
       fullPage: true,
     });
@@ -427,7 +446,7 @@ for (const width of [320, 1280]) {
         for (const field of ['x', 'y', 'width', 'height'] as const)
           expect(Math.abs(card[field] - placeholder[field])).toBeLessThanOrEqual(1);
       }
-      await page.screenshot({
+      await screenshot(page, {
         path: `${screenshotDir}/measured-skeleton-${width}.png`,
         fullPage: true,
       });

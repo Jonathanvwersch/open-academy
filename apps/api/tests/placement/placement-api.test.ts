@@ -4,7 +4,6 @@ import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import {
   attempts,
@@ -17,6 +16,7 @@ import {
   reviewCards,
   users,
 } from '../../src/db/schema.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const userId = '00000000-0000-4000-8000-000000000123';
@@ -26,7 +26,7 @@ let app: ReturnType<typeof createApp>;
 let content: ContentIndex;
 
 beforeAll(async () => {
-  content = await loadContent('tests/fixtures/content');
+  content = await loadContentFixture('tests/fixtures/content');
   app = createApp({ db, content, tutorProvider: null });
 });
 
@@ -418,7 +418,7 @@ test('mixed placement credits placed-out topics, creates reviews, and keeps unkn
 test('placement results separate known foundations from course topics', async () => {
   const originalApp = app;
   const originalContent = content;
-  const foundationContent = await loadContent('tests/fixtures/content');
+  const foundationContent = await loadContentFixture('tests/fixtures/content');
   const vectors = foundationContent.conceptsById.get('vectors');
   if (!vectors) throw new Error('Missing vectors fixture');
   const foundation = {
@@ -483,7 +483,7 @@ test('placement results separate known foundations from course topics', async ()
 test('a correctly answered single-dimension topic keeps its placed-out badge without an event', async () => {
   const originalApp = app;
   const originalContent = content;
-  const singleContent = await loadContent('tests/fixtures/content');
+  const singleContent = await loadContentFixture('tests/fixtures/content');
   const baseCourse = singleContent.coursesById.get('fixture-course');
   const baseConcept = singleContent.conceptsById.get('vectors');
   const baseExercise = singleContent.exercises.find(
@@ -564,7 +564,7 @@ test('a correctly answered single-dimension topic keeps its placed-out badge wit
 test('placement results keep their first topic after switching courses', async () => {
   const originalApp = app;
   const originalContent = content;
-  const realContent = await loadContent('content');
+  const realContent = await loadContentFixture('content');
   content = realContent;
   app = createApp({ db, content, tutorProvider: null });
 

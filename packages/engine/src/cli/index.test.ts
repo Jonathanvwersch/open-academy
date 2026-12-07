@@ -4,7 +4,14 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { parse, stringify } from 'yaml';
 
-import { root, run, runFromPack, runWithInitCwd, temporaryDirectory } from './tests/helpers.js';
+import {
+  root,
+  run,
+  runFromPack,
+  runWithInitCwd,
+  runWorkspaceScript,
+  temporaryDirectory,
+} from './tests/helpers.js';
 
 vi.setConfig({ testTimeout: 60_000 });
 
@@ -47,7 +54,7 @@ describe('academy CLI', () => {
   });
 
   it('prints root and per-command help', () => {
-    const noArguments = run([]);
+    const noArguments = runWorkspaceScript([]);
     const rootHelp = run(['--help']);
     expect(noArguments.status).toBe(0);
     expect(rootHelp.status).toBe(0);

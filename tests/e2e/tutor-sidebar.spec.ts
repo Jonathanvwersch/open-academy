@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm';
 import { env } from '../../apps/api/src/config.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { sessionActivities, studySessions, users } from '../../apps/api/src/db/schema.js';
+import { screenshot } from './diagnostic-screenshot.js';
 
 declare global {
   interface Window {
@@ -413,7 +414,7 @@ test('tutor chat loading shows thread skeletons and an empty conversation state'
   ).toBe(true);
 
   mkdirSync(testInfo.outputDir, { recursive: true });
-  await page.screenshot({
+  await screenshot(page, {
     path: testInfo.outputPath('tutor-threads-loading-1440x900.png'),
     animations: 'disabled',
   });
@@ -545,10 +546,10 @@ test('tutor sidebar width resizes, persists, responds to the keyboard, and clamp
     expect(action.leftPadding).toBeGreaterThanOrEqual(0);
     expect(action.rightPadding).toBeGreaterThanOrEqual(0);
   }
-  await startActions.screenshot({
+  await screenshot(startActions, {
     path: `${tutorSidebarScreenshotDir}/course-actions-with-tutor.png`,
   });
-  await page.screenshot({ path: `${tutorSidebarScreenshotDir}/widened.png` });
+  await screenshot(page, { path: `${tutorSidebarScreenshotDir}/widened.png` });
 
   await page.reload();
   await expect.poll(width).toBe(648);
@@ -616,7 +617,7 @@ test('chat text stays visible while Markdown loads', async ({ page }) => {
     );
     await expect(tutor.getByRole('status', { name: 'Loading message' })).toHaveCount(0);
     await expect(tutor.locator('[data-testid="tutor-user-message"] svg')).toHaveCount(0);
-    await page.screenshot({ path: `${screenshotDir}/markdown-loading.png` });
+    await screenshot(page, { path: `${screenshotDir}/markdown-loading.png` });
   } finally {
     releaseMarkdown();
   }
@@ -640,7 +641,7 @@ test('tutor renders a projection diagram from the E2E provider', async ({ page }
     .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
     .toBeGreaterThan(0);
   await waitForTutorSidebarToSettle(page, '[data-slot="sidebar-container"]');
-  await page.screenshot({ path: testInfo.outputPath('tutor-diagram.png') });
+  await screenshot(page, { path: testInfo.outputPath('tutor-diagram.png') });
 });
 
 test('tutor replaces a malformed diagram from the E2E provider with a placeholder', async ({
@@ -686,7 +687,7 @@ test('pending tutor reply shows pulsing Thinking within the mobile conversation'
     if (!bounds) throw new Error('Thinking indicator is not visible');
     expect(bounds.x).toBeGreaterThanOrEqual(0);
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(390);
-    await page.screenshot({ path: `${screenshotDir}/tutor-pending-mobile.png` });
+    await screenshot(page, { path: `${screenshotDir}/tutor-pending-mobile.png` });
   } finally {
     releaseReply();
   }
@@ -789,7 +790,7 @@ test('tutor chat sends optimistically and supports chat-list navigation', async 
   await expect(sendButton).toBeEnabled();
   await textarea.fill('');
   await expect(textarea).toHaveValue('');
-  await page.screenshot({ path: `${screenshotDir}/tutor-pending.png` });
+  await screenshot(page, { path: `${screenshotDir}/tutor-pending.png` });
 
   releaseTutorRequest();
   await expect(tutor.getByText('Tutor reply to: Explain the first step')).toBeVisible();
@@ -803,7 +804,7 @@ test('tutor chat sends optimistically and supports chat-list navigation', async 
     return clone.textContent?.trim() ?? '';
   });
   expect(visibleHeaderText).toBe('Chats');
-  await page.screenshot({ path: `${screenshotDir}/tutor-conversation.png` });
+  await screenshot(page, { path: `${screenshotDir}/tutor-conversation.png` });
 
   const cls = await page.evaluate(() =>
     window.__layoutShifts.reduce((total, value) => total + value, 0),
@@ -856,7 +857,7 @@ test('tutor chat sends optimistically and supports chat-list navigation', async 
   await expect(threadRows.filter({ hasText: 'Why are targets useful?' })).toHaveCount(1);
   await expect(threadRows.first().locator('[data-slot="badge"]')).toHaveText('Supervised learning');
   await expect(threadRows.nth(1).locator('[data-slot="badge"]')).toHaveText('Supervised learning');
-  await page.screenshot({ path: `${screenshotDir}/tutor-chats.png` });
+  await screenshot(page, { path: `${screenshotDir}/tutor-chats.png` });
 
   const firstThread = restoredTutor
     .locator('[data-testid^="tutor-thread-"]')
@@ -957,7 +958,7 @@ test('Ask the tutor starts a fresh greeted chat on each problem launch', async (
   await expect(tutor.getByTestId('tutor-assistant-message')).toHaveCount(0);
   const composer = tutor.getByLabel('Ask the tutor');
   await expect(composer).toBeFocused();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${greetingScreenshotDir}/greeting.png`,
     fullPage: true,
   });
@@ -982,7 +983,7 @@ test('Ask the tutor starts a fresh greeted chat on each problem launch', async (
   await expect(greetingAndMessages).toHaveCount(2);
   await expect(greetingAndMessages.first()).toHaveAttribute('data-testid', 'tutor-greeting');
   await expect(greetingAndMessages.last()).toHaveAttribute('data-testid', 'tutor-user-message');
-  await page.screenshot({
+  await screenshot(page, {
     path: `${greetingScreenshotDir}/after-send.png`,
     fullPage: true,
   });
@@ -1093,7 +1094,9 @@ test('tutor send failure stays in a retryable bubble and retry sends it once', a
   await expect(textarea).toHaveValue('');
   await expect(tutor.getByRole('alert')).toHaveCount(0);
   await expect(tutor.getByTestId('tutor-thinking-bubble')).toHaveCount(0);
-  await page.screenshot({ path: `${tutorSteerScreenshotDir}/failed-retry-edit-1440.png` });
+  await screenshot(page, {
+    path: `${tutorSteerScreenshotDir}/failed-retry-edit-1440.png`,
+  });
 
   await textarea.fill('new draft');
   await failedBubble.getByRole('button', { name: 'Retry' }).click();
@@ -1134,7 +1137,9 @@ test('a failed tutor message can be edited into the draft', async ({ page }) => 
   await expect(failedBubble).toContainText("Didn't send.");
   await expect(failedBubble).not.toContainText('Tutor unavailable');
   await expect(textarea).toHaveValue('');
-  await page.screenshot({ path: `${tutorSteerScreenshotDir}/failed-retry-edit-390.png` });
+  await screenshot(page, {
+    path: `${tutorSteerScreenshotDir}/failed-retry-edit-390.png`,
+  });
 
   await failedBubble.getByRole('button', { name: 'Edit' }).click();
   await expect(textarea).toHaveValue(question);
@@ -1295,7 +1300,9 @@ test('two quick messages stay in order through a partial refetch on desktop and 
     expect(samples.every((sample) => JSON.stringify(sample) === JSON.stringify(['A', 'B']))).toBe(
       true,
     );
-    await page.screenshot({ path: `${chatRaceScreenshotDir}/chat-AB-${width}.png` });
+    await screenshot(page, {
+      path: `${chatRaceScreenshotDir}/chat-AB-${width}.png`,
+    });
     releaseSecond.resolve();
     await expect(tutor.getByTestId('tutor-assistant-message')).toContainText('Tutor reply to: B');
     await expect(userMessages).toHaveCount(2);
@@ -2080,7 +2087,9 @@ test('a failed steered message is rolled back before retrying once', async ({ pa
   ).toHaveCount(1);
   await expect(tutor.getByRole('alert')).toHaveCount(0);
   await expect(textarea).toHaveValue('');
-  await page.screenshot({ path: `${tutorSteerScreenshotDir}/failed-retry-edit-1440.png` });
+  await screenshot(page, {
+    path: `${tutorSteerScreenshotDir}/failed-retry-edit-1440.png`,
+  });
 
   releaseFirstRequest.resolve();
   await firstResponseFinished.promise;
@@ -2210,7 +2219,7 @@ test('Stop and steering keep tutor messages server-backed at desktop and mobile 
     await expect(stopButton).toHaveClass(/rounded-full/);
     await expect(stopButton).toHaveClass(/bg-primary/);
     await expect(stopButton.locator('svg')).toHaveClass(/fill-current/);
-    await page.screenshot({
+    await screenshot(page, {
       path: `${tutorSteerScreenshotDir}/pending-stop-${width}.png`,
     });
 
@@ -2424,7 +2433,7 @@ test('three quick tutor messages stay once each while the latest reply is pendin
     await expect(userMessages.nth(2)).toContainText('C');
     await expect(tutor.getByTestId('tutor-thinking-bubble')).toHaveCount(1);
     await expect(tutor.getByTestId('tutor-assistant-message')).toHaveCount(0);
-    await page.screenshot({
+    await screenshot(page, {
       path: `${tutorSteerScreenshotDir}/steering-three-pending-${width}.png`,
     });
 
@@ -2568,7 +2577,10 @@ test('tutor reply renders TeX inline and display delimiters', async ({ page }) =
   expect(renderedMathText).not.toContain('\\frac');
   expect(renderedMathText).not.toContain('\\(');
   expect(renderedMathText).not.toContain('\\[');
-  await page.screenshot({ path: `${latexScreenshotDir}/reply.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${latexScreenshotDir}/reply.png`,
+    fullPage: true,
+  });
 });
 
 test('copying tutor math preserves its TeX source as plain text', async ({ page }) => {
@@ -2654,7 +2666,7 @@ for (const viewport of [
       )
       .toBe(true);
     expect(await page.evaluate(() => window.__tutorScrollSamples)).toEqual([]);
-    await page.screenshot({
+    await screenshot(page, {
       path: `${tutorSidebarScreenshotDir}/opens-at-latest-${viewport.width}.png`,
     });
   });
@@ -2701,7 +2713,9 @@ test('tutor scroll-to-latest button returns to the bottom', async ({ page }) => 
 
   const scrollButton = tutor.getByRole('button', { name: 'Scroll to latest message' });
   await expect(scrollButton).toBeVisible();
-  await page.screenshot({ path: `${tutorSidebarScreenshotDir}/scroll-latest.png` });
+  await screenshot(page, {
+    path: `${tutorSidebarScreenshotDir}/scroll-latest.png`,
+  });
   await scrollButton.click();
   await expect.poll(atBottom).toBe(true);
   await expect(scrollButton).toHaveCount(0);
@@ -2757,14 +2771,16 @@ test('long tutor display math wraps within its message at desktop and mobile wid
 
   await expect(assistantMessage.locator('.katex-error')).toHaveCount(0);
   await measure('desktop');
-  await page.screenshot({ path: `${tutorSidebarScreenshotDir}/default-width.png` });
+  await screenshot(page, {
+    path: `${tutorSidebarScreenshotDir}/default-width.png`,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileTutor = page.locator('[data-slot="sidebar"][data-mobile="true"]');
   await expect(mobileTutor).toBeVisible();
   await waitForTutorSidebarToSettle(page, '[data-slot="sidebar"][data-mobile="true"]');
   await expect(mobileTutor.getByRole('separator', { name: 'Resize tutor' })).toHaveCount(0);
   await measure('mobile', true);
-  await page.screenshot({ path: `${tutorSidebarScreenshotDir}/mobile.png` });
+  await screenshot(page, { path: `${tutorSidebarScreenshotDir}/mobile.png` });
 });
 
 test('wide tutor fractions stay within their message and panel', async ({ page }) => {
@@ -2849,7 +2865,7 @@ test('tutor fraction numerators and denominators are not clipped by the scrollpo
       expect(glyph.top).toBeGreaterThanOrEqual(geometry.top);
       expect(glyph.bottom).toBeLessThanOrEqual(geometry.bottom);
     }
-    await message.screenshot({
+    await screenshot(message, {
       path: `${tutorMathScreenshotDir}/fraction-${mobile ? 'mobile' : 'desktop'}.png`,
       animations: 'disabled',
     });
@@ -2869,7 +2885,7 @@ test('short tutor display math fits without scrolling', async ({ page }) => {
   await expect
     .poll(() => display.evaluate((element) => element.scrollWidth - element.clientWidth))
     .toBe(0);
-  await tutor.screenshot({
+  await screenshot(tutor, {
     path: `${tutorMathScreenshotDir}/short-equation.png`,
     animations: 'disabled',
   });
@@ -2894,7 +2910,7 @@ S &= \sum_i e_i^2
   await expect
     .poll(() => display.evaluate((element) => element.scrollWidth - element.clientWidth))
     .toBe(0);
-  await tutor.screenshot({
+  await screenshot(tutor, {
     path: `${tutorMathScreenshotDir}/aligned-equation.png`,
     animations: 'disabled',
   });
@@ -2914,7 +2930,7 @@ test('tutor Context follows the session, lesson, and home pages', async ({ page 
   await expect(page.getByRole('heading', { name: 'Supervised learning' })).toBeVisible();
   await page.getByRole('button', { name: 'Ask the tutor' }).click();
   const tutor = page.getByRole('complementary', { name: 'Tutor' });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${pageContextScreenshotDir}/tutor-session.png`,
     fullPage: true,
   });
@@ -2967,16 +2983,16 @@ test('tutor Context follows the session, lesson, and home pages', async ({ page 
   await expect(tutor.getByTestId('tutor-assistant-message').last()).toContainText(
     'Tutor reply to: What does the full lesson explain?',
   );
-  await page.screenshot({ path: `${headerScreenshotDir}/desktop.png` });
+  await screenshot(page, { path: `${headerScreenshotDir}/desktop.png` });
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileTutor = page.locator('[data-slot="sidebar"][data-mobile="true"]');
   await expect(mobileTutor).toBeVisible();
   await expect(mobileTutor.getByTestId('tutor-conversation-title')).toHaveText(
     'What does this step mean?',
   );
-  await page.screenshot({ path: `${headerScreenshotDir}/mobile.png` });
+  await screenshot(page, { path: `${headerScreenshotDir}/mobile.png` });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${pageContextScreenshotDir}/tutor-lesson.png`,
     fullPage: true,
   });
@@ -3068,6 +3084,8 @@ test('Unicode-accented predictions render without red errors and preserve code e
         : assistantMessage;
     await expect(message.locator('.katex')).toHaveCount(7);
     await expect(message.locator('.katex-error')).toHaveCount(0);
-    await page.screenshot({ path: testInfo.outputPath(`prediction-notation-${width}.png`) });
+    await screenshot(page, {
+      path: testInfo.outputPath(`prediction-notation-${width}.png`),
+    });
   }
 });

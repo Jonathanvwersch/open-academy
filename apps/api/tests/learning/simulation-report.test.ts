@@ -4,8 +4,8 @@ import { simulateLearners } from '@open-academy/engine/internal/simulator/simula
 import { afterAll, expect, test } from 'vitest';
 import { httpPostgresDriver } from '../../scripts/learner-simulation-http-driver.js';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 
@@ -45,7 +45,7 @@ const invariants: InvariantId[] = [
 ];
 
 test('diligent and graph-change Mathematics for ML runs produce structured reports', async () => {
-  const content = await loadContent();
+  const content = await loadContentFixture();
   const report = await simulateLearners(httpPostgresDriver(db), content, {
     profiles: ['diligent', 'graph-change'],
     days: 30,

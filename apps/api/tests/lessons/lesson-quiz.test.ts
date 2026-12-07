@@ -9,7 +9,7 @@ import {
   selectQuizItems,
 } from '@open-academy/engine/internal/lessons/lesson-quiz';
 import { expect, test } from 'vitest';
-import { loadContent } from '../../src/content/load.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 function exercise(id: string, difficulty: number, template = false): Exercise {
   return ExerciseSchema.parse({
@@ -241,7 +241,7 @@ test('recall exercises are not included in lesson quizzes', () => {
 });
 
 test('information-theory quiz excludes its worked-example self-explanations', async () => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   const lesson = content.lessonsByConcept.get('information-theory');
   if (!lesson) throw new Error('Missing information-theory lesson');
 

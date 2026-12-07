@@ -10,6 +10,7 @@ import {
   sessionActivities,
   users,
 } from '../../apps/api/src/db/schema.js';
+import { screenshot } from './diagnostic-screenshot.js';
 import {
   conceptId,
   createSession,
@@ -144,9 +145,9 @@ test('lesson quiz results are hidden until submit, resume after reload, and allo
   await askTutorButton.click();
   await expect(tutorPanel).toBeVisible();
   await expect(quizChip).toHaveAttribute('aria-label', 'Lesson quiz, upcoming');
-  await page.screenshot({ path: `${quizUiScreenshotDir}/step-row-desktop.png` });
+  await screenshot(page, { path: `${quizUiScreenshotDir}/step-row-desktop.png` });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${quizUiScreenshotDir}/step-row-mobile.png` });
+  await screenshot(page, { path: `${quizUiScreenshotDir}/step-row-mobile.png` });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.setViewportSize({ width: 1280, height: 900 });
   await tutorPanel.getByRole('button', { name: 'Close tutor' }).click();
@@ -237,10 +238,16 @@ test('lesson quiz results are hidden until submit, resume after reload, and allo
   await lessonQuizEntry.getByRole('button', { name: 'Take the quiz' }).click();
   await expect(page.getByTestId('lesson-quiz-intro')).toBeVisible();
   await expect(page).toHaveURL(new RegExp(`/session/${sessionId}(?:\\?.*)?$`));
-  await page.screenshot({ path: `${lessonQuizScreenshotDir}/quiz-intro.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${lessonQuizScreenshotDir}/quiz-intro.png`,
+    fullPage: true,
+  });
   await page.getByRole('button', { name: 'Start quiz' }).click();
   await expect(page.getByTestId('lesson-quiz-question')).toBeVisible();
-  await page.screenshot({ path: `${lessonQuizScreenshotDir}/quiz-question.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${lessonQuizScreenshotDir}/quiz-question.png`,
+    fullPage: true,
+  });
   await expect(tutorPanel).toBeHidden();
   await expect(page.getByRole('button', { name: 'Open tutor' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Ask the tutor' })).toHaveCount(0);
@@ -341,12 +348,12 @@ test('lesson quiz results are hidden until submit, resume after reload, and allo
   await fillQuizAnswer(page, firstItem, firstAnswer);
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page.getByRole('heading', { name: `Question 2 of ${questionCount}` })).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${quizReviseScreenshotDir}/question-with-back-1280.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${quizReviseScreenshotDir}/question-with-back-390.png`,
     fullPage: true,
   });
@@ -406,16 +413,19 @@ test('lesson quiz results are hidden until submit, resume after reload, and allo
     }
   };
   await prepareQuizRetryScreenshot('Retry');
-  await page.screenshot({
+  await screenshot(page, {
     path: `${quizRetryScreenshotDir}/failed-card-desktop.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await prepareQuizRetryScreenshot('Retry');
-  await page.screenshot({ path: `${quizRetryScreenshotDir}/failed-card-390.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${quizRetryScreenshotDir}/failed-card-390.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${spacedReviewScreenshotDir}/failed-quiz-pending-desktop.png`,
     fullPage: true,
   });
@@ -430,7 +440,7 @@ test('lesson quiz results are hidden until submit, resume after reload, and allo
   await expect(failedLessonEntry).toContainText(
     /Quiz not passed yet · \d+ of \d+\. Practise the steps you missed, then retake it\./,
   );
-  await page.screenshot({
+  await screenshot(page, {
     path: `${failedQuizScreenshotDir}/lesson-page-card.png`,
     fullPage: true,
   });
@@ -536,7 +546,7 @@ test('lesson quiz results are hidden until submit, resume after reload, and allo
           ? 'Start the retake'
           : undefined;
     await prepareQuizRetryScreenshot(actionName);
-    await page.screenshot({
+    await screenshot(page, {
       path: `${quizRetryScreenshotDir}/${name}-desktop.png`,
       fullPage: true,
     });
@@ -545,7 +555,7 @@ test('lesson quiz results are hidden until submit, resume after reload, and allo
       390,
     );
     await prepareQuizRetryScreenshot(actionName);
-    await page.screenshot({
+    await screenshot(page, {
       path: `${quizRetryScreenshotDir}/${name}-390.png`,
       fullPage: true,
     });
@@ -749,11 +759,20 @@ test('lesson quiz results are hidden until submit, resume after reload, and allo
   }
   expect(seeBounds.x).toBeLessThan(retakeBounds.x);
   expect(retakeBounds.x).toBeLessThan(continueBounds.x);
-  await page.screenshot({ path: `${lessonQuizScreenshotDir}/passed-results.png`, fullPage: true });
-  await page.screenshot({ path: `${quizUiScreenshotDir}/passed-desktop.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${lessonQuizScreenshotDir}/passed-results.png`,
+    fullPage: true,
+  });
+  await screenshot(page, {
+    path: `${quizUiScreenshotDir}/passed-desktop.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: `${quizUiScreenshotDir}/passed-mobile.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${quizUiScreenshotDir}/passed-mobile.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.route(`**/api/lessons/${conceptId}/quiz/*/review`, async (route) => {
     const response = await route.fetch();
@@ -782,13 +801,22 @@ test('lesson quiz results are hidden until submit, resume after reload, and allo
   await expect(
     rightMark.locator('xpath=ancestor::article').getByText('Correct answer:'),
   ).toHaveCount(0);
-  await page.screenshot({ path: `${quizUiScreenshotDir}/review-desktop.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${quizUiScreenshotDir}/review-desktop.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: `${quizUiScreenshotDir}/review-mobile.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${quizUiScreenshotDir}/review-mobile.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(review).toContainText('Correct answer:');
-  await page.screenshot({ path: `${lessonQuizScreenshotDir}/see-answers.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${lessonQuizScreenshotDir}/see-answers.png`,
+    fullPage: true,
+  });
   await page.getByRole('button', { name: 'Back to results' }).click();
   await page.getByRole('button', { name: 'Retake quiz' }).click();
   await expect(page.getByTestId('lesson-quiz-question')).toBeVisible();

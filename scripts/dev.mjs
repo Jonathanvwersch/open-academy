@@ -22,9 +22,29 @@ await waitForDatabase();
 run('pnpm', ['run', 'db:migrate']);
 run('pnpm', ['run', 'db:seed']);
 
-const children = ['dev:api', 'dev:web'].map((script) =>
-  spawn('pnpm', ['run', script], { stdio: 'inherit' }),
-);
+const commands =
+  process.env.NODE_ENV === 'test' && process.env.PLAYWRIGHT_PREBUILT_WEB === '1'
+    ? [
+        ['--filter', '@academy/api', 'exec', 'tsx', 'src/index.ts'],
+        [
+          '--filter',
+          '@academy/web',
+          'exec',
+          'vite',
+          'preview',
+          '--outDir',
+          '../../node_modules/.cache/academy-e2e',
+          '--host',
+          '127.0.0.1',
+          '--port',
+          process.env.VITE_PORT ?? '5174',
+        ],
+      ]
+    : [
+        ['run', 'dev:api'],
+        ['run', 'dev:web'],
+      ];
+const children = commands.map((args) => spawn('pnpm', args, { stdio: 'inherit' }));
 const exitedChildren = new Set();
 let shuttingDown = false;
 

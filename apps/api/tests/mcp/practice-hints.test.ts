@@ -6,9 +6,9 @@ import { eq } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { hintEvents, sessionActivities, studySessions } from '../../src/db/schema.js';
+import { loadContentFixture } from '../content-test-utils.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -18,7 +18,7 @@ afterAll(async () => {
 });
 
 test('MCP invites a chat hint when no authored hint exists and records it once supplied', async () => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   const exerciseId = 'orth-recall-least-squares-say';
   expect(content.exercisesById.get(exerciseId)?.hints).toEqual([]);
   const app = createApp({ db, content, demo: { ttlHours: 24 }, tutorProvider: null });

@@ -4,6 +4,7 @@ import { env } from '../../apps/api/src/config.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { sessionActivities, studySessions, users } from '../../apps/api/src/db/schema.js';
 import { enrollInDefaultCourse } from './course-start.js';
+import { screenshot } from './diagnostic-screenshot.js';
 
 const screenshotDir = 'test-results/screenshots/screenshots/shadcn';
 mkdirSync(screenshotDir, { recursive: true });
@@ -110,7 +111,7 @@ test('route loaders keep content stable under 300ms latency', async ({ page }) =
     await page.getByRole('link', { name: route.name, exact: true }).click();
     await expect(page.getByRole('heading', { name: route.heading })).toBeVisible();
     await assertStable(route.path);
-    await page.screenshot({
+    await screenshot(page, {
       path: `${screenshotDir}/${route.name.toLowerCase()}.png`,
       fullPage: true,
     });
@@ -119,7 +120,7 @@ test('route loaders keep content stable under 300ms latency', async ({ page }) =
   await page.goto('/projects/linreg-numpy');
   await expect(page.getByRole('heading', { name: 'Linear regression in NumPy' })).toBeVisible();
   await assertStable('/projects/linreg-numpy');
-  await page.screenshot({
+  await screenshot(page, {
     path: `${screenshotDir}/linear-regression-project.png`,
     fullPage: true,
   });

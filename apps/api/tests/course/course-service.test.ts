@@ -7,13 +7,12 @@ import {
 import type { ContentIndex } from '@open-academy/engine/internal/course/types';
 import { courseFoundationIds } from '@open-academy/engine/internal/graph/prerequisites';
 import { beforeAll, expect, test } from 'vitest';
-import { loadContent } from '../../src/content/load.js';
-import { withStubConcept } from '../content-test-utils.js';
+import { loadContentFixture, withStubConcept } from '../content-test-utils.js';
 
 let content: ContentIndex;
 
 beforeAll(async () => {
-  content = await loadContent();
+  content = await loadContentFixture();
 });
 
 function topicStateFor(

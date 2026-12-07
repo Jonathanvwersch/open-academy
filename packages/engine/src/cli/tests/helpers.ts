@@ -12,7 +12,15 @@ export function temporaryDirectory() {
 }
 
 export function run(args: string[], cwd = root, env: NodeJS.ProcessEnv = process.env) {
-  return spawnSync('pnpm', ['academy', ...args], { cwd, env, encoding: 'utf8' });
+  return spawnSync(join(root, 'node_modules/.bin/tsx'), [cli, ...args], {
+    cwd,
+    env: { ...env, INIT_CWD: cwd },
+    encoding: 'utf8',
+  });
+}
+
+export function runWorkspaceScript(args: string[]) {
+  return spawnSync('pnpm', ['academy', ...args], { cwd: root, encoding: 'utf8' });
 }
 
 export function runWithInitCwd(

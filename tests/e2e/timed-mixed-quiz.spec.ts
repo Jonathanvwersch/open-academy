@@ -9,6 +9,7 @@ import { env } from '../../apps/api/src/config.js';
 import { loadContent } from '../../apps/api/src/content/load.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { lessonRuns, quizItems, quizRuns, users, xpEvents } from '../../apps/api/src/db/schema.js';
+import { screenshot } from './diagnostic-screenshot.js';
 import { watchReviewsCache } from './quiz-review-cache.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -20,7 +21,9 @@ async function captureShellTransitionFrames(page: Page, testInfo: TestInfo, name
   for (const timestamp of timestamps) {
     const remaining = timestamp - (Date.now() - startedAt);
     if (remaining > 0) await page.waitForTimeout(remaining);
-    await page.screenshot({ path: testInfo.outputPath(`${name}-${timestamp}ms.png`) });
+    await screenshot(page, {
+      path: testInfo.outputPath(`${name}-${timestamp}ms.png`),
+    });
   }
 }
 
@@ -164,7 +167,9 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('academy.app-sidebar.open')))
     .toBe('true');
-  await page.screenshot({ path: testInfo.outputPath('desktop-home-expanded-final.png') });
+  await screenshot(page, {
+    path: testInfo.outputPath('desktop-home-expanded-final.png'),
+  });
   const resumeSession = page.getByRole('link', { name: /^Resume/ });
   await expect(resumeSession).toHaveAttribute('href', `/session/${sessionId}`);
   await resumeSession.click();
@@ -179,8 +184,8 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
   await expect(page.getByRole('button', { name: /hint|tutor/i })).toHaveCount(0);
   await expect(page.locator('a[href*="/lessons/"]')).toHaveCount(0);
   await expectSidebarFullyOffcanvas(page);
-  await page.screenshot({ path: testInfo.outputPath('desktop-quiz-final.png') });
-  await page.screenshot({ path: testInfo.outputPath('timed-quiz-desktop.png') });
+  await screenshot(page, { path: testInfo.outputPath('desktop-quiz-final.png') });
+  await screenshot(page, { path: testInfo.outputPath('timed-quiz-desktop.png') });
 
   const quizId = new URL(page.url()).pathname.split('/').at(-1) ?? '';
   const headers = () => ({ 'x-now': now, 'x-time-zone': 'UTC' });
@@ -223,7 +228,9 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
   );
   expect(headerTransitionProperty).toContain('height');
   expect(headerTransitionProperty).toContain('opacity');
-  await mobilePage.screenshot({ path: testInfo.outputPath('mobile-quiz-final.png') });
+  await screenshot(mobilePage, {
+    path: testInfo.outputPath('mobile-quiz-final.png'),
+  });
   await mobilePage.goBack();
   await expect(mobilePage).toHaveURL(`/session/${sessionId}`);
   await expect(mobileHeader).toHaveAttribute('data-mark', '1');
@@ -247,7 +254,9 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
   await expect(mobilePage).toHaveURL(`/session/${sessionId}`);
   await mobileHeader.getByRole('link', { name: 'Open Academy home' }).click();
   await expect(mobilePage.getByRole('heading', { name: 'Next up', exact: true })).toBeVisible();
-  await mobilePage.screenshot({ path: testInfo.outputPath('mobile-home-after-quiz-final.png') });
+  await screenshot(mobilePage, {
+    path: testInfo.outputPath('mobile-home-after-quiz-final.png'),
+  });
   await mobilePage.close();
 
   const readQuiz = async () =>
@@ -275,7 +284,9 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
   await expect(page.getByTestId('quiz-prompt')).not.toBeEmpty();
   expect((await readQuiz()).deadline).toBe(opened.deadline);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: testInfo.outputPath('timed-quiz-refreshed-mobile.png') });
+  await screenshot(page, {
+    path: testInfo.outputPath('timed-quiz-refreshed-mobile.png'),
+  });
 
   const expectReviewsRefresh = await watchReviewsCache(page);
   now = opened.deadline;
@@ -293,10 +304,14 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
   await expect(page.getByText('1 of 8 correct')).toBeVisible();
   await expect(page.getByText('Then you can retake the quiz once, if you want.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Retake quiz now' })).toHaveCount(0);
-  await page.screenshot({ path: testInfo.outputPath('timed-quiz-results-mobile.png') });
+  await screenshot(page, {
+    path: testInfo.outputPath('timed-quiz-results-mobile.png'),
+  });
   const previousViewport = page.viewportSize();
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.screenshot({ path: testInfo.outputPath('timed-quiz-results-desktop.png') });
+  await screenshot(page, {
+    path: testInfo.outputPath('timed-quiz-results-desktop.png'),
+  });
   if (previousViewport) await page.setViewportSize(previousViewport);
   const locked = await page.request.post(`/api/quizzes/${quizId}/retake`, { headers: headers() });
   expect(locked.status()).toBe(409);
@@ -319,9 +334,13 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
   ).toBeVisible();
   await expect(page.getByRole('link', { name: /Skip the retake/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Retake quiz now' })).toBeVisible();
-  await page.screenshot({ path: testInfo.outputPath('timed-quiz-retake-mobile.png') });
+  await screenshot(page, {
+    path: testInfo.outputPath('timed-quiz-retake-mobile.png'),
+  });
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.screenshot({ path: testInfo.outputPath('timed-quiz-retake-desktop.png') });
+  await screenshot(page, {
+    path: testInfo.outputPath('timed-quiz-retake-desktop.png'),
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Retake quiz now' }).click();
   await expect(page.getByRole('heading', { name: 'Quiz retake' })).toBeVisible();
@@ -379,9 +398,13 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
     ),
   ).toBeVisible();
   await expect(page.getByRole('link', { name: 'Back to Learn' })).toHaveAttribute('href', '/');
-  await page.screenshot({ path: testInfo.outputPath('completed-retake-mobile.png') });
+  await screenshot(page, {
+    path: testInfo.outputPath('completed-retake-mobile.png'),
+  });
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.screenshot({ path: testInfo.outputPath('completed-retake-desktop.png') });
+  await screenshot(page, {
+    path: testInfo.outputPath('completed-retake-desktop.png'),
+  });
   await page.getByRole('link', { name: 'Back to Learn' }).click();
   await expect(page).toHaveURL('/');
   await captureShellTransitionFrames(page, testInfo, 'desktop-exit-quiz');
@@ -390,7 +413,7 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('academy.app-sidebar.open')))
     .toBe('true');
-  await page.screenshot({
+  await screenshot(page, {
     path: testInfo.outputPath('desktop-home-after-quiz-expanded-final.png'),
   });
 
@@ -402,7 +425,9 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
   await page.goto(`/quizzes/${retakeId}`);
   await expect(page.getByRole('heading', { name: 'Retake results' })).toBeVisible();
   await expectSidebarFullyOffcanvas(page);
-  await page.screenshot({ path: testInfo.outputPath('desktop-collapsed-quiz-final.png') });
+  await screenshot(page, {
+    path: testInfo.outputPath('desktop-collapsed-quiz-final.png'),
+  });
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('academy.app-sidebar.open')))
     .toBe('false');
@@ -414,7 +439,7 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('academy.app-sidebar.open')))
     .toBe('false');
-  await page.screenshot({
+  await screenshot(page, {
     path: testInfo.outputPath('desktop-home-after-quiz-collapsed-final.png'),
   });
 });
@@ -481,7 +506,9 @@ test('@authored a stale answer shows the changed question and keeps the quiz usa
   expect((await db.select().from(quizRuns).where(eq(quizRuns.id, run.id)))[0].deadline).toEqual(
     deadline,
   );
-  await page.screenshot({ path: testInfo.outputPath('timed-quiz-question-changed.png') });
+  await screenshot(page, {
+    path: testInfo.outputPath('timed-quiz-question-changed.png'),
+  });
   const replacement = replaced.question.exercise;
   if (replacement.type === 'mc') {
     await page

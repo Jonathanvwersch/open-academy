@@ -4,7 +4,6 @@ import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import {
   attempts,
@@ -16,6 +15,7 @@ import {
   studySessions,
   users,
 } from '../../src/db/schema.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const userId = '00000000-0000-4000-8000-000000000096';
@@ -29,7 +29,7 @@ let content: ContentIndex;
 let staleSessionId: string;
 
 beforeAll(async () => {
-  content = await loadContent();
+  content = await loadContentFixture();
   app = createApp({ db, content, tutorProvider: null });
 });
 

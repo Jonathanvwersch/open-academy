@@ -16,6 +16,7 @@ import { keyPrereqsForPoint } from '@open-academy/engine/internal/graph/prerequi
 import { gradeText } from '@open-academy/engine/internal/lessons/grading/text';
 import { expect, test } from 'vitest';
 import { loadContent } from '../../src/content/load.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 function required<T>(value: T | undefined, label: string): T {
   if (value === undefined) {
@@ -261,7 +262,7 @@ test('exercise target_seconds must be an integer from 5 to 600', () => {
 test('real content indexes round-trip with subject and confusable lookups intact', {
   timeout: 30_000,
 }, async () => {
-  const loadedContent = await loadContent('content');
+  const loadedContent = await loadContentFixture('content');
   const content = buildContentIndex(sourceDataFromIndex(loadedContent));
   const roundTripped = deserialize(serialize(content)) as ContentIndex;
   const expectedPairs = [
@@ -337,7 +338,7 @@ test('source citations reject duplicate IDs, unknown references, and grounded le
 });
 
 test('linear regression bias recall accepts vector notation for n ones', async () => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   const exercise = required(content.exercisesById.get('lrp-recall-batch-formula'), 'bias recall');
   if (exercise.type !== 'text') throw new Error('Bias recall must be text type');
 
@@ -348,7 +349,7 @@ test('linear regression bias recall accepts vector notation for n ones', async (
 });
 
 test('real authored papers load and every course unit has reading', async () => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
 
   expect(content.papers.length).toBeGreaterThan(0);
   expect(content.papersById.size).toBe(content.papers.length);
@@ -445,7 +446,7 @@ test.each([
 });
 
 test('Maths for ML has no NumPy instruction in lesson steps', async () => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   const course = required(
     content.courses.find((candidate) => candidate.id === 'maths-for-ml'),
     'maths course',
@@ -461,7 +462,7 @@ test('Maths for ML has no NumPy instruction in lesson steps', async () => {
 });
 
 test('authored Gaussian project loads with unit prerequisites and reflection exercises', async () => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   const project = required(content.projectsById.get('gaussian-mle'), 'Gaussian project');
   const course = required(
     content.courses.find((candidate) => candidate.id === 'maths-for-ml'),
@@ -487,7 +488,7 @@ test('authored Gaussian project loads with unit prerequisites and reflection exe
 });
 
 test('authored neural-network project loads with its reflection exercises', async () => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   const project = required(content.projectsById.get('nn-from-scratch'), 'neural-network project');
 
   expect(project.status).toBe('authored');
@@ -539,7 +540,7 @@ test('authored neural-network project loads with its reflection exercises', asyn
 });
 
 test('every real lesson knowledge point has non-basics problems at difficulties one through three', async () => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   const missingDifficulties: string[] = [];
 
   for (const lesson of content.lessons) {
@@ -611,7 +612,7 @@ test('paper validation rejects unsafe sources, malformed identifiers, invalid qu
 });
 
 test('client-safe exercise views omit keys, hints, and rubric weights', async () => {
-  const content = await loadContent('tests/fixtures/content');
+  const content = await loadContentFixture('tests/fixtures/content');
   const numeric = required(content.exercisesById.get('vectors-magnitude'), 'numeric exercise');
   const choice = required(content.exercisesById.get('dx-vectors'), 'choice exercise');
   const explain = required(content.exercisesById.get('derivatives-explain'), 'explain exercise');
@@ -635,7 +636,7 @@ test('client-safe exercise views omit keys, hints, and rubric weights', async ()
 });
 
 test('explain exercises can use their exemplar without a separate solution', async () => {
-  const content = await loadContent('tests/fixtures/content');
+  const content = await loadContentFixture('tests/fixtures/content');
   const explain = required(content.exercisesById.get('derivatives-explain'), 'explain exercise');
   const input = Object.fromEntries(
     Object.entries(explain).filter(
@@ -648,7 +649,7 @@ test('explain exercises can use their exemplar without a separate solution', asy
 });
 
 test('client-safe template views hide expressions and sampling ranges', async () => {
-  const content = await loadContent();
+  const content = await loadContentFixture();
   const template = required(content.exercisesById.get('slp-predict'), 'parameterised exercise');
   const serialized = serializeExercise(template);
   expect(serialized).not.toHaveProperty('answer_expr');
@@ -1035,7 +1036,7 @@ test('every concept, project, and paper must appear in at least one course unit'
 });
 
 test('real content has a valid course graph', async () => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   expect(content.courses).toHaveLength(6);
 });
 
@@ -1963,7 +1964,7 @@ test('template validator rejects adjacent negative signs but allows parenthesise
 });
 
 async function notationFixture(): Promise<ContentSourceData> {
-  const content = await loadContent('tests/fixtures/content');
+  const content = await loadContentFixture('tests/fixtures/content');
   return sourceDataFromIndex(content);
 }
 

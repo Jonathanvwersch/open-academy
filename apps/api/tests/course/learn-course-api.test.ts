@@ -13,7 +13,6 @@ import { asc, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { drizzleLearnerStore } from '../../src/db/learner-store.js';
 import {
@@ -42,6 +41,7 @@ import {
   foundationGroupFixture,
   hardPrerequisiteAncestors,
   hasAuthoredTopicBlockedByStub,
+  loadContentFixture,
   withStubConcept,
 } from '../content-test-utils.js';
 
@@ -60,7 +60,7 @@ const repositoryFor = (learnerId = userId) =>
   );
 
 beforeAll(async () => {
-  content = await loadContent();
+  content = await loadContentFixture();
   app = createApp({ db, content, tutorProvider: null });
 });
 
@@ -1124,7 +1124,7 @@ test('switching to an unknown course returns 404 without changing learner state'
 });
 
 test('course outlines list shared-course dependents once', async () => {
-  const fixtureContent = await loadContent('tests/fixtures/content');
+  const fixtureContent = await loadContentFixture('tests/fixtures/content');
   const fixtureApp = createApp({ db, content: fixtureContent, tutorProvider: null });
   const response = await fixtureApp.request('/api/course', {
     headers: { 'X-Now': '2026-01-07T12:00:00.000Z' },
@@ -1419,7 +1419,7 @@ test('course payload exposes the authored inference project behind its prerequis
 });
 
 test('Home previews the same quiz-first activities as a new session', async () => {
-  const quizContent = await loadContent('content');
+  const quizContent = await loadContentFixture('content');
   const quizApp = createApp({ db, content: quizContent, tutorProvider: null });
   const now = '2026-01-14T12:00:00.000Z';
   await db
@@ -1599,7 +1599,7 @@ test('lesson choices exclude locked, completed and stub concepts and retain the 
 });
 
 test('course details group builds-on topics by source course in subject order', async () => {
-  const index = foundationGroupFixture(await loadContent('tests/fixtures/content'));
+  const index = foundationGroupFixture(await loadContentFixture('tests/fixtures/content'));
   const fixtureApp = createApp({ db, content: index, tutorProvider: null });
   const payload = await (await fixtureApp.request('/api/courses/fixture-third-course')).json();
 
@@ -2677,7 +2677,7 @@ test('done-today XP rows include lesson quiz XP and sum to the earned total', as
 });
 
 test('done-today XP rows include XP from a finalized timed quiz', async () => {
-  const quizContent = await loadContent('content');
+  const quizContent = await loadContentFixture('content');
   const quizApp = createApp({ db, content: quizContent, tutorProvider: null });
   const now = '2026-01-14T12:00:00.000Z';
   await db

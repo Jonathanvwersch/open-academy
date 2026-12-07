@@ -56,10 +56,10 @@ import { afterAll, expect, test } from 'vitest';
 
 import { httpPostgresDriver } from '../../scripts/learner-simulation-http-driver.js';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { drizzleLearnerStore } from '../../src/db/learner-store.js';
 import { reviewLogs, users } from '../../src/db/schema.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 test('P28 independently computes the speed, local floor and cap', () => {
@@ -146,7 +146,7 @@ test('P24 distinguishes a missed in-window opportunity from a legitimate late of
 });
 
 test('P24–P28 observe a quiz, a slow correct answer, timeout, follow-ups, and a fresh retake', async () => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   const {
     profiles: [profile],
   } = await simulateLearners(httpPostgresDriver(db), content, {
@@ -435,7 +435,7 @@ test('P10 ignores a case-1 retry that cannot fit after preserved in-progress wor
 });
 
 test('P10 counts a newly started prerequisite review without double counting carried-over work', async () => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   const now = new Date('2026-01-14T12:00:00.000Z');
   const state = {
     lessonRuns: [
@@ -596,7 +596,7 @@ test('P10 accounts for resumed and overdue-retry work ahead of a lower-priority 
 });
 
 test('P10 includes ready lesson topics beyond the first five course choices', async () => {
-  const content = await loadContent();
+  const content = await loadContentFixture();
   const conceptIds = [...content.lessonsByConcept.keys()]
     .filter((conceptId) => content.conceptsById.get(conceptId)?.status !== 'stub')
     .slice(0, 6);
@@ -717,7 +717,7 @@ test.each([
       new Set(['original-lesson']),
     );
     expect(execution.map(({ id }) => id)).toEqual(['prerequisite', 'covering-review']);
-    const content = await loadContent();
+    const content = await loadContentFixture();
     const result = compressionPlanEvidence(state, content, now, execution, 'replan');
     expect([...result.redundantReviews]).toEqual(redundant);
     expect(result.coveredSkips).toBe(0);
@@ -1295,7 +1295,7 @@ test('P23 reports changed or removed history rows and allows new rows', () => {
 });
 
 test('overplaced learner loses conditional placement credit without P20-P23 violations', async () => {
-  const report = await simulateLearners(httpPostgresDriver(db), await loadContent(), {
+  const report = await simulateLearners(httpPostgresDriver(db), await loadContentFixture(), {
     profiles: ['overplaced'],
     days: 30,
     courseIds: ['maths-for-ml'],

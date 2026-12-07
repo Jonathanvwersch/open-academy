@@ -12,7 +12,6 @@ import { eq, inArray } from 'drizzle-orm';
 import { Rating } from 'ts-fsrs';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { drizzleLearnerStore } from '../../src/db/learner-store.js';
 import {
@@ -29,16 +28,21 @@ import {
   users,
   xpEvents,
 } from '../../src/db/schema.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const learners: string[] = [];
-let authoredContent: Awaited<ReturnType<typeof loadContent>>;
+let authoredContent: Awaited<ReturnType<typeof loadContentFixture>>;
 
 beforeAll(async () => {
-  authoredContent = await loadContent('content');
+  authoredContent = await loadContentFixture('content');
 });
 
-function quizLearner(userId: string, content: Awaited<ReturnType<typeof loadContent>>, now: Date) {
+function quizLearner(
+  userId: string,
+  content: Awaited<ReturnType<typeof loadContentFixture>>,
+  now: Date,
+) {
   return createEngine({
     content: async () => content,
     store: drizzleLearnerStore(db),
@@ -85,7 +89,13 @@ test('mixed quiz cadence ignores malformed activity XP keys without losing valid
     })),
   );
   expect(
-    await quizOffer(drizzleLearnerStore(db), userId, await loadContent(), now, 'maths-for-ml'),
+    await quizOffer(
+      drizzleLearnerStore(db),
+      userId,
+      await loadContentFixture(),
+      now,
+      'maths-for-ml',
+    ),
   ).toEqual({ xpBalance: 5 });
 });
 

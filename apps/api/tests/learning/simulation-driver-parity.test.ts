@@ -4,8 +4,8 @@ import { simulateLearners } from '@open-academy/engine/internal/simulator/simula
 import { afterAll, expect, test } from 'vitest';
 import { httpPostgresDriver } from '../../scripts/learner-simulation-http-driver.js';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 
@@ -27,7 +27,7 @@ function stripWallClockFields(value: unknown): unknown {
 }
 
 test('the HTTP driver and a second HTTP run match the direct driver over 10 days', async () => {
-  const content = await loadContent();
+  const content = await loadContentFixture();
   const options = {
     profiles: ['average', 'struggling'] as SimulationProfile[],
     days: 10,

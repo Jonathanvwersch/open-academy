@@ -20,6 +20,7 @@ import {
   xpEvents,
 } from '../../apps/api/src/db/schema.js';
 import { enrollInDefaultCourse, markProjectPrerequisitesDone } from './course-start.js';
+import { screenshot } from './diagnostic-screenshot.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const screenshotDir = 'test-results/screenshots/screenshots/learn-course';
@@ -143,8 +144,11 @@ test('Learn shows XP and tasks, starts a session, and Course links to lessons an
   await expect(finishStatus.locator('.sr-only')).toHaveText(finishDescription);
   await expect(page.getByText('Total XP').locator('..')).toContainText('45');
   await expect(page.getByRole('button', { name: 'Start learning' })).toBeEnabled();
-  await page.screenshot({ path: `${screenshotDir}/learn-with-xp.png`, fullPage: true });
-  await page.screenshot({
+  await screenshot(page, {
+    path: `${screenshotDir}/learn-with-xp.png`,
+    fullPage: true,
+  });
+  await screenshot(page, {
     path: `${xpFinishScreenshotDir}/home-progress.png`,
     fullPage: true,
   });
@@ -167,11 +171,11 @@ test('Learn shows XP and tasks, starts a session, and Course links to lessons an
     .filter({ has: page.getByText('Supervised learning', { exact: true }) });
   await expect(supervisedRow).not.toContainText('Builds on:');
   await expect(supervisedRow).not.toContainText('Leads to:');
-  await page.screenshot({
+  await screenshot(page, {
     path: `${courseStructureScreenshotDir}/course-week-1.png`,
     fullPage: true,
   });
-  await page.screenshot({ path: `${screenshotDir}/course.png`, fullPage: true });
+  await screenshot(page, { path: `${screenshotDir}/course.png`, fullPage: true });
   await weekOneProject.getByRole('link', { name: 'Linear regression in NumPy' }).click();
   await expect(page).toHaveURL('/projects/linreg-numpy');
   await expect(page.getByRole('heading', { name: 'Linear regression in NumPy' })).toBeVisible();
@@ -364,7 +368,7 @@ test('Course units default to the current unit and remember toggles', async ({ p
   const weekOneIntroGap = weekOneIntroBounds.y - (weekOneTitleBounds.y + weekOneTitleBounds.height);
   expect(weekOneIntroGap).toBeGreaterThanOrEqual(8);
   expect(weekOneIntroGap).toBeLessThanOrEqual(12);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${failedQuizScreenshotDir}/course-week1-open-with-intro-desktop.png`,
     fullPage: true,
   });
@@ -407,12 +411,12 @@ test('Course units default to the current unit and remember toggles', async ({ p
   const contentGap = weekTwoContent.y - (weekTwoTitle.y + weekTwoTitle.height);
   expect(contentGap).toBeGreaterThanOrEqual(8);
   expect(contentGap).toBeLessThanOrEqual(12);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${failedQuizScreenshotDir}/course-week1-collapsed-week2-open-desktop.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${failedQuizScreenshotDir}/course-week1-collapsed-week2-open-mobile.png`,
     fullPage: true,
   });
@@ -436,9 +440,15 @@ test('course detail shows prerequisite foundations and catalog navigation', asyn
   await page.goto('/courses/fixture-course');
   await expect(page.getByRole('heading', { name: 'Fixture course', exact: true })).toBeVisible();
   await expect(page.getByText(/^\d+ of \d+ topics done$/)).toBeVisible();
-  await page.screenshot({ path: `${courseModelScreenshotDir}/course-1280.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${courseModelScreenshotDir}/course-1280.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${courseModelScreenshotDir}/course-390.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${courseModelScreenshotDir}/course-390.png`,
+    fullPage: true,
+  });
 
   const targetCourseTitle = 'Fixture switching course';
   await page.goto('/courses/browse');
@@ -466,12 +476,12 @@ test('course detail shows prerequisite foundations and catalog navigation', asyn
   await expect(foundationIntro).toBeHidden();
   await page.getByRole('button', { name: 'Expand foundations' }).click();
   await expect(foundationIntro).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${courseModelScreenshotDir}/foundations-1280.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${courseModelScreenshotDir}/foundations-390.png`,
     fullPage: true,
   });
@@ -742,14 +752,14 @@ test('Learn offers alternative lessons and starts the selected lesson', async ({
   const chosenRow = choicesList.getByRole('listitem').filter({ hasText: chosen.title });
   await expect(chosenRow.getByText(`+${chosen.xp} XP`, { exact: true })).toBeVisible();
   await expect(chosenRow.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${chooseLessonScreenshotDir}/home-desktop.png`,
     fullPage: true,
   });
 
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${chooseLessonScreenshotDir}/home-mobile.png`,
     fullPage: true,
   });
@@ -902,7 +912,7 @@ test('navigation cleanup pages render at desktop and mobile widths', async ({ pa
   await expect(doneTodayCard.getByText('Vectors', { exact: true }).first()).toBeVisible();
   await expect(doneTodayCard.getByText('Dot product practice', { exact: true })).toBeVisible();
   expect(duplicateKeyWarnings).toEqual([]);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${navCleanupScreenshotDir}/home-desktop.png`,
     fullPage: true,
   });
@@ -912,7 +922,7 @@ test('navigation cleanup pages render at desktop and mobile widths', async ({ pa
     'Done today',
     'Your progress',
   ]);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${navCleanupScreenshotDir}/home-mobile.png`,
     fullPage: true,
   });
@@ -928,29 +938,29 @@ test('navigation cleanup pages render at desktop and mobile widths', async ({ pa
   await expect(weekOneCard).toContainText('Linear regression in NumPy');
   await weekTwoCard.getByRole('button', { name: 'Expand unit 2' }).click();
   await expect(weekTwoCard).toContainText('Project coming soon');
-  await weekOneCard.screenshot({
+  await screenshot(weekOneCard, {
     path: `${navCleanupScreenshotDir}/course-week-1-desktop.png`,
   });
-  await weekTwoCard.screenshot({
+  await screenshot(weekTwoCard, {
     path: `${navCleanupScreenshotDir}/course-week-2-desktop.png`,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await weekOneCard.screenshot({
+  await screenshot(weekOneCard, {
     path: `${navCleanupScreenshotDir}/course-week-1-mobile.png`,
   });
-  await weekTwoCard.screenshot({
+  await screenshot(weekTwoCard, {
     path: `${navCleanupScreenshotDir}/course-week-2-mobile.png`,
   });
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/progress');
   await expect(page.getByRole('heading', { name: 'By course' })).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${navCleanupScreenshotDir}/progress-desktop.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${navCleanupScreenshotDir}/progress-mobile.png`,
     fullPage: true,
   });
@@ -958,12 +968,12 @@ test('navigation cleanup pages render at desktop and mobile widths', async ({ pa
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/projects/linreg-numpy');
   await expect(page.getByRole('heading', { name: 'Linear regression in NumPy' })).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${navCleanupScreenshotDir}/project-desktop.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${navCleanupScreenshotDir}/project-mobile.png`,
     fullPage: true,
   });
@@ -993,7 +1003,9 @@ test('@authored authored course-structure lessons render their diagrams', async 
     image.style.width = '800px';
     image.style.maxWidth = 'none';
   });
-  await roadmap.screenshot({ path: `${courseStructureBatch1ScreenshotDir}/what-is-ml-kp2.png` });
+  await screenshot(roadmap, {
+    path: `${courseStructureBatch1ScreenshotDir}/what-is-ml-kp2.png`,
+  });
 
   await mockLessonReview(page, 'matrices', 'Matrices');
   await page.goto('/lessons/matrices');
@@ -1007,7 +1019,7 @@ test('@authored authored course-structure lessons render their diagrams', async 
     image.style.width = '800px';
     image.style.maxWidth = 'none';
   });
-  await matrixDiagram.screenshot({
+  await screenshot(matrixDiagram, {
     path: `${courseStructureBatch1ScreenshotDir}/matrices-kp1.png`,
   });
 
@@ -1024,7 +1036,7 @@ test('@authored authored course-structure lessons render their diagrams', async 
     for (let index = 0; index < (await knowledgePoints.count()); index += 1) {
       const knowledgePoint = knowledgePoints.nth(index);
       await expect(knowledgePoint.locator(':scope > h2')).toContainText(`${index + 1}.`);
-      await knowledgePoint.screenshot({
+      await screenshot(knowledgePoint, {
         path: `${courseStructureBatch1ScreenshotDir}/${conceptId}-kp${index + 1}.png`,
       });
     }
@@ -1045,7 +1057,7 @@ test('@authored authored course-structure lessons render their diagrams', async 
     for (let index = 0; index < (await knowledgePoints.count()); index += 1) {
       const knowledgePoint = knowledgePoints.nth(index);
       await expect(knowledgePoint.locator(':scope > h2')).toContainText(`${index + 1}.`);
-      await knowledgePoint.screenshot({
+      await screenshot(knowledgePoint, {
         path: `${courseStructureBatch2ScreenshotDir}/${conceptId}-kp${index + 1}.png`,
       });
     }
@@ -1069,7 +1081,7 @@ test('@authored authored course-structure lessons render their diagrams', async 
     image.style.width = '800px';
     image.style.maxWidth = 'none';
   });
-  await derivativeDiagram.screenshot({
+  await screenshot(derivativeDiagram, {
     path: `${courseStructureBatch3ScreenshotDir}/derivatives-kp1.png`,
   });
 
@@ -1132,7 +1144,7 @@ test('@authored authored course-structure lessons render their diagrams', async 
       await expect(knowledgePoint.locator('figure img[alt]')).toHaveCount(1);
     }
     await expect(knowledgePoint.locator('.katex-error')).toHaveCount(0);
-    await knowledgePoint.screenshot({
+    await screenshot(knowledgePoint, {
       path: `${mathLinesScreenshotDir}/${screenshotName}.png`,
     });
   }
@@ -1190,17 +1202,20 @@ test('a fresh learner sees course choice without XP', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Choose a course' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Fixture course/ })).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${brandScreenshotDir}/home-desktop.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${brandScreenshotDir}/home-mobile.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.screenshot({ path: `${screenshotDir}/learn-fresh.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/learn-fresh.png`,
+    fullPage: true,
+  });
 });
 
 test('a fresh started learner sees outline order and prerequisite needs', async ({ page }) => {
@@ -1211,7 +1226,7 @@ test('a fresh started learner sees outline order and prerequisite needs', async 
     .filter({ has: page.getByText('Lesson', { exact: true }) })
     .first();
   await expect(firstLessonTask).toContainText('Vectors');
-  await page.screenshot({
+  await screenshot(page, {
     path: `${screenshotDir}/learn-fresh-outline.png`,
     fullPage: true,
   });
@@ -1251,16 +1266,19 @@ test('a fresh started learner sees outline order and prerequisite needs', async 
   await expect(weekTwoProject.getByText('Project coming soon', { exact: true })).toBeVisible();
   await expect(weekTwoProject.getByRole('link')).toHaveCount(0);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${courseComingSoonScreenshotDir}/desktop.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${courseComingSoonScreenshotDir}/mobile.png`,
     fullPage: true,
   });
-  await page.screenshot({ path: `${screenshotDir}/course-fresh.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/course-fresh.png`,
+    fullPage: true,
+  });
 });
 
 test('Course marks completed lessons green and links the whole row', async ({ page }) => {
@@ -1341,16 +1359,19 @@ test('Course marks completed lessons green and links the whole row', async ({ pa
   await expect(
     page.locator('[data-slot="sidebar"][aria-label="Tutor"] [data-slot="sidebar-container"]'),
   ).toBeHidden();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${screenshotDir}/course-closed-1280x720.png`,
   });
-  await page.screenshot({ path: `${screenshotDir}/course-complete-row.png`, fullPage: true });
-  await page.screenshot({
+  await screenshot(page, {
+    path: `${screenshotDir}/course-complete-row.png`,
+    fullPage: true,
+  });
+  await screenshot(page, {
     path: `${masteryLevelsScreenshotDir}/desktop.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${masteryLevelsScreenshotDir}/mobile.png`,
     fullPage: true,
   });
@@ -1396,7 +1417,9 @@ test('learner can restart a completed topic', async ({ page }) => {
     .locator('[data-slot="card"]')
     .filter({ has: page.getByRole('heading', { name: 'Your progress' }) });
   await expect(progressCard).toBeVisible();
-  await progressCard.screenshot({ path: `${restartTopicScreenshotDir}/home-course-card.png` });
+  await screenshot(progressCard, {
+    path: `${restartTopicScreenshotDir}/home-course-card.png`,
+  });
 
   await page.goto('/courses/fixture-course');
   const topicRow = page.getByRole('link', { name: /1\.1.*Vectors/ });
@@ -1411,13 +1434,15 @@ test('learner can restart a completed topic', async ({ page }) => {
   await expect(dialog).toContainText(
     "Your progress and reviews for this topic are cleared and it goes back to not started. XP you've earned stays.",
   );
-  await dialog.screenshot({ path: `${restartTopicScreenshotDir}/lesson-restart-dialog.png` });
+  await screenshot(dialog, {
+    path: `${restartTopicScreenshotDir}/lesson-restart-dialog.png`,
+  });
   await dialog.getByRole('button', { name: 'Restart topic' }).click();
   await expect(page).toHaveURL('/courses/fixture-course');
   const restartedTopicRow = page.getByRole('link', { name: /1\.1.*Vectors/ });
   await expect(restartedTopicRow).not.toContainText('Complete');
   await expect(page.getByRole('button', { name: 'Restart', exact: true })).toHaveCount(0);
-  await restartedTopicRow.screenshot({
+  await screenshot(restartedTopicRow, {
     path: `${restartTopicScreenshotDir}/course-topic-restarted.png`,
   });
 });

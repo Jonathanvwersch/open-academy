@@ -49,8 +49,11 @@ import {
 import { memoryStore } from '@open-academy/engine/internal/store/memory-store';
 import { fsrs, generatorParameters, Rating, State } from 'ts-fsrs';
 import { beforeAll, expect, test } from 'vitest';
-import { loadContent } from '../../src/content/load.js';
-import { hardPrerequisiteAncestors, withStubConcept } from '../content-test-utils.js';
+import {
+  hardPrerequisiteAncestors,
+  loadContentFixture,
+  withStubConcept,
+} from '../content-test-utils.js';
 
 const now = new Date('2026-01-14T12:00:00.000Z');
 let content: ContentIndex;
@@ -97,8 +100,8 @@ function reviewCandidate(
 }
 
 beforeAll(async () => {
-  content = await loadContent('tests/fixtures/content');
-  courseContent = await loadContent('content');
+  content = await loadContentFixture('tests/fixtures/content');
+  courseContent = await loadContentFixture('content');
 });
 
 function contentWithRecall(

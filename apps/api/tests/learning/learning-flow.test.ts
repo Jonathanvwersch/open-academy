@@ -23,7 +23,6 @@ import { type Card, Rating, State } from 'ts-fsrs';
 import { afterAll, beforeAll, expect, test, vi } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { drizzleLearnerStore } from '../../src/db/learner-store.js';
 import {
@@ -46,6 +45,7 @@ import {
 } from '../../src/db/schema.js';
 import { FakeProvider } from '../../src/features/tutor/provider.js';
 import { fsrsFuzzEnabled } from '../../src/http/engine.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const userId = '00000000-0000-4000-8000-000000000001';
@@ -56,8 +56,8 @@ let content: ContentIndex;
 let fullContent: ContentIndex;
 
 beforeAll(async () => {
-  content = await loadContent('tests/fixtures/content');
-  fullContent = await loadContent('content');
+  content = await loadContentFixture('tests/fixtures/content');
+  fullContent = await loadContentFixture('content');
   app = createApp({ db, content, tutorProvider: new FakeProvider() });
   noTutorApp = createApp({ db, content, tutorProvider: null });
   await db.delete(users);
@@ -2267,7 +2267,7 @@ test('asking the tutor never lowers session practice credit', async () => {
 });
 
 test('tutor hints without authored hints reduce credit; explicit solution reveal is final', async () => {
-  const fixture = await loadContent('tests/fixtures/content');
+  const fixture = await loadContentFixture('tests/fixtures/content');
   const exercise = fixture.exercisesById.get('vectors-magnitude');
   if (exercise?.type !== 'numeric' || !('answer' in exercise)) {
     throw new Error('Missing hint-free numeric item');
