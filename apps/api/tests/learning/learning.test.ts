@@ -1154,7 +1154,7 @@ test('weekday planning still selects two topics when they are the only topics in
 });
 
 test('new lessons follow outline order even when a later candidate has a higher score', async () => {
-  const fullContent = await loadContent();
+  const fullContent = courseContent;
   const ids = new Set(['vectors', 'derivatives', 'probability-basics', 'supervised-learning']);
   const probabilityExerciseTemplate = fullContent.exercisesByConcept
     .get('supervised-learning')
@@ -1274,13 +1274,13 @@ test('new lessons follow outline order even when a later candidate has a higher 
 });
 
 test('outline positions place missing concepts last', async () => {
-  const fullContent = await loadContent();
+  const fullContent = courseContent;
   expect(outlinePosition('vectors', fullContent)).toEqual([0, 2]);
   expect(compareOutlinePosition('vectors', 'not-in-outline', fullContent)).toBeLessThan(0);
 });
 
 test('a completed KP lesson satisfies a prerequisite despite introduced mastery', async () => {
-  const fullContent = await loadContent();
+  const fullContent = courseContent;
   const masteryByKey = new Map([
     [
       masteryKey('supervised-learning', 'conceptual'),
@@ -1299,7 +1299,7 @@ test('a completed KP lesson satisfies a prerequisite despite introduced mastery'
 });
 
 test('stub concepts never satisfy a prerequisite', async () => {
-  const fullContent = await loadContent();
+  const fullContent = courseContent;
   const source = required(fullContent.concepts[0], 'concept to mark as a stub');
   const contentWithStub = withStubConcept(fullContent, source.id);
   const stub = required(contentWithStub.conceptsById.get(source.id), 'stub concept');
@@ -1321,7 +1321,7 @@ test('stub concepts never satisfy a prerequisite', async () => {
 });
 
 test('an existing lesson run requires quiz completion regardless of assisted mastery', async () => {
-  const fullContent = await loadContent();
+  const fullContent = courseContent;
   const masteryByKey = new Map([
     [
       masteryKey('supervised-learning', 'conceptual'),

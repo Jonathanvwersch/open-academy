@@ -98,8 +98,12 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Install browser
-        run: pnpm exec playwright install --only-shell chromium
+      - name: Prepare PostgreSQL and Chromium
+        run: |
+          docker compose up -d &
+          database_pid=$!
+          pnpm exec playwright install --only-shell chromium
+          wait "$database_pid"
       - name: Run browser tests
         if: matrix.suite == 'fixture'
         env:

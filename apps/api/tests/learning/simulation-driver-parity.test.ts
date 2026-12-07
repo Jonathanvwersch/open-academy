@@ -48,6 +48,8 @@ test('the HTTP driver and a second HTTP run match the direct driver over 15 days
     ).toBe(0);
     expect(profile.p28.successfulReviewsChecked).toBeGreaterThan(0);
   }
+  const struggling = first.profiles.find(({ profile }) => profile === 'struggling');
+  expect(struggling?.dailyStats.some((stats) => stats.reviews > 0)).toBe(true);
   expect(first.profiles.some((profile) => profile.p28.topicsBelowOne > 0)).toBe(true);
   expect(first.profiles.some((profile) => profile.p28.topicsAboveOne > 0)).toBe(true);
   expect(first.profiles.some((profile) => profile.p28.slowTargetsGated > 0)).toBe(true);

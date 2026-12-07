@@ -2739,7 +2739,7 @@ test('review mode partial explain answers get one retry before card rating and c
 
 test('a missing optional explain point keeps a review answer correct and rates the card', async () => {
   await resetLearner();
-  const authoredContent = await loadContent('content');
+  const authoredContent = fullContent;
   const exercise = Array.from(authoredContent.exercisesById.values()).find(
     (candidate) =>
       candidate.type === 'explain' &&

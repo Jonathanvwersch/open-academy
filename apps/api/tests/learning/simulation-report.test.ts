@@ -69,12 +69,6 @@ test('diligent and graph-change Mathematics for ML runs produce structured repor
     first30Days.reduce((total, stats) => total + stats.newTopicsCompleted, 0),
   ).toBeGreaterThanOrEqual(10);
   expect(renderMarkdownReport(report)).toContain('P11 ambiguous');
-  const struggling = await simulateLearners(httpPostgresDriver(db), content, {
-    profiles: ['struggling'],
-    days: 12,
-    courseIds: ['maths-for-ml'],
-  });
-  expect(struggling.profiles[0]?.dailyStats.some((stats) => stats.reviews > 0)).toBe(true);
   for (const profile of report.profiles) {
     expect(profile.daysSimulated).toBeLessThanOrEqual(45);
     expect(profile.dailyStats).toEqual(expect.any(Array));
