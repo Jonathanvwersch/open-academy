@@ -27,6 +27,7 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Check, build and smoke-test the workspace
         run: |
+          pnpm install --frozen-lockfile
           pnpm check &
           check_pid=$!
           pnpm test:installed-engine &
@@ -60,23 +61,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Prepare PostgreSQL, Python labs, curriculum and the CLI
+      - name: Install dependencies and prepare the database, labs and fixtures
         env:
           ACADEMY_CI_AUTHORED_FIXTURE: /tmp/academy-authored-fixture.bin
         run: |
           docker compose up -d &
           database_pid=$!
+          python3 scripts/lab-environment.py setup --use-system-pip &
+          labs_pid=$!
+          pnpm install --frozen-lockfile
           pnpm exec tsx apps/api/tests/write-authored-fixture.ts &
           fixture_pid=$!
           pnpm --filter @open-academy/engine build &
           cli_pid=$!
-          pnpm labs:setup --use-system-pip
+          wait "$labs_pid"
           wait "$cli_pid"
           wait "$database_pid"
           wait "$fixture_pid"
@@ -86,7 +90,7 @@ jobs:
         env:
           ACADEMY_CI_AUTHORED_FIXTURE: /tmp/academy-authored-fixture.bin
           SHARD_INDEX: ${{ matrix.shard }}
-          SHARD_COUNT: 7
+          SHARD_COUNT: 8
         run: |
           api_shard_count=$((SHARD_COUNT * 2))
           run_api() {
@@ -118,16 +122,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { suite: fixture, shard: 1, total: 10 }
-          - { suite: fixture, shard: 2, total: 10 }
-          - { suite: fixture, shard: 3, total: 10 }
-          - { suite: fixture, shard: 4, total: 10 }
-          - { suite: fixture, shard: 5, total: 10 }
-          - { suite: fixture, shard: 6, total: 10 }
-          - { suite: fixture, shard: 7, total: 10 }
-          - { suite: fixture, shard: 8, total: 10 }
-          - { suite: fixture, shard: 9, total: 10 }
-          - { suite: fixture, shard: 10, total: 10 }
+          - { suite: fixture, shard: 1, total: 9 }
+          - { suite: fixture, shard: 2, total: 9 }
+          - { suite: fixture, shard: 3, total: 9 }
+          - { suite: fixture, shard: 4, total: 9 }
+          - { suite: fixture, shard: 5, total: 9 }
+          - { suite: fixture, shard: 6, total: 9 }
+          - { suite: fixture, shard: 7, total: 9 }
+          - { suite: fixture, shard: 8, total: 9 }
+          - { suite: fixture, shard: 9, total: 9 }
           - { suite: authored, shard: 1, total: 2 }
           - { suite: authored, shard: 2, total: 2 }
     steps:
@@ -135,12 +138,13 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Prepare PostgreSQL, Chromium and the web build
+      - name: Install dependencies and prepare PostgreSQL, Chromium and the web build
         env:
           SUITE: ${{ matrix.suite }}
         run: |
           docker compose up -d &
           database_pid=$!
+          pnpm install --frozen-lockfile
           pnpm exec playwright install --only-shell chromium &
           chromium_pid=$!
           pnpm build:e2e &

@@ -1,5 +1,5 @@
-name: Install workspace dependencies
-description: Set up the pinned Node and pnpm versions and install the locked dependencies.
+name: Set up workspace tooling
+description: Set up the pinned Node and pnpm versions and restore the pnpm cache.
 runs:
   using: composite
   steps:
@@ -8,6 +8,3 @@ runs:
       with:
         node-version: 24
         cache: pnpm
-    - name: Install locked dependencies
-      shell: bash
-      run: pnpm install --frozen-lockfile
