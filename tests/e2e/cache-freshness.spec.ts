@@ -94,6 +94,10 @@ test('paper notes refresh in an already-open reader in another tab', async ({ pa
 });
 
 test('Learn and Up next reuse the same fresh study plan', async ({ page }) => {
+  const courseStart = await page.request.post('/api/courses/fixture-course/start', {
+    data: { method: 'beginning' },
+  });
+  expect(courseStart.ok()).toBe(true);
   let reads = 0;
   await page.route('**/api/learn', (route) => {
     reads += 1;

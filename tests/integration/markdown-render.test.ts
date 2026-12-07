@@ -56,7 +56,7 @@ let authoredSamples: Array<{ id: string; md: string }> = [];
 
 beforeAll(async () => {
   const content = await loadContent();
-  authoredSamples = [
+  const samples = [
     ...content.lessons.flatMap((lesson) => [
       ...lesson.blocks.flatMap((block) =>
         'md' in block && block.md ? [{ id: `${lesson.concept} lesson`, md: block.md }] : [],
@@ -97,6 +97,8 @@ beforeAll(async () => {
       ];
     }),
   ];
+  // Identical Markdown always produces the same markup. Check each input once.
+  authoredSamples = [...new Map(samples.map((sample) => [sample.md, sample])).values()];
   expect(authoredSamples.length).toBeGreaterThan(0);
 }, 30_000);
 

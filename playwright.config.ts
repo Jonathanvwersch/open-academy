@@ -13,6 +13,7 @@ export default defineConfig({
     },
   ],
   use: {
+    screenshot: 'only-on-failure',
     baseURL: `http://127.0.0.1:${webPort}`,
     viewport: { width: 1280, height: 900 },
   },

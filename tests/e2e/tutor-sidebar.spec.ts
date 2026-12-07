@@ -470,26 +470,6 @@ test('restored tutor sidebar waits for the tutor availability check', async ({ p
   await expect(tutor.getByRole('button', { name: 'New chat' }).first()).toBeVisible();
 });
 
-test('tutor sidebar defaults to 448px when width storage is empty', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.addInitScript(() => {
-    localStorage.removeItem('academy.tutor.width');
-    localStorage.removeItem('academy.tutor.thread');
-    localStorage.setItem('academy.tutor.open', 'true');
-  });
-  await page.goto('/courses/fixture-course');
-
-  const tutor = page.getByRole('complementary', { name: 'Tutor' });
-  const container = tutor.locator('[data-slot="sidebar-container"]');
-  await expect(container).toBeVisible();
-  await expect
-    .poll(() => container.evaluate((element) => element.getBoundingClientRect().width))
-    .toBe(448);
-  await expect
-    .poll(() => page.evaluate(() => localStorage.getItem('academy.tutor.width')))
-    .toBeNull();
-});
-
 test('tutor sidebar width resizes, persists, responds to the keyboard, and clamps', async ({
   page,
 }) => {
@@ -509,8 +489,11 @@ test('tutor sidebar width resizes, persists, responds to the keyboard, and clamp
   const separator = tutor.getByRole('separator', { name: 'Resize tutor' });
   const width = () => container.evaluate((element) => element.getBoundingClientRect().width);
   const inset = page.locator('div[data-slot="sidebar-inset"]');
-  const insetWidthBefore = await inset.evaluate((element) => element.getBoundingClientRect().width);
+  const insetWidth = () => inset.evaluate((element) => element.getBoundingClientRect().width);
   await expect.poll(width).toBe(448);
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('academy.tutor.width')))
+    .toBeNull();
 
   const startActions = page.locator('#course-start-actions');
   const actionLayout = () =>
@@ -525,6 +508,8 @@ test('tutor sidebar width resizes, persists, responds to the keyboard, and clamp
         rightPadding: frame.right - action.right,
       }));
     });
+  await expect(startActions.getByRole('link', { name: 'Take the placement check' })).toBeVisible();
+  const insetWidthBefore = await insetWidth();
   const [placementBefore, beginningBefore] = await actionLayout();
   expect(placementBefore.top).toBeCloseTo(beginningBefore.top);
 
@@ -552,8 +537,9 @@ test('tutor sidebar width resizes, persists, responds to the keyboard, and clamp
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('academy.tutor.width')))
     .toBe('648');
-  const insetWidthAfter = await inset.evaluate((element) => element.getBoundingClientRect().width);
-  expect(Math.abs(insetWidthBefore - insetWidthAfter - 200)).toBeLessThanOrEqual(4);
+  await expect
+    .poll(async () => Math.abs(insetWidthBefore - (await insetWidth()) - 200))
+    .toBeLessThanOrEqual(4);
   const [placementAfter, beginningAfter] = await actionLayout();
   for (const action of [placementAfter, beginningAfter]) {
     expect(action.leftPadding).toBeGreaterThanOrEqual(0);

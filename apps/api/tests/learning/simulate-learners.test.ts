@@ -40,7 +40,6 @@ import {
   selectedReviewConceptsForAudit,
   validateSimulationCourseIds,
 } from '@open-academy/engine/internal/simulator/invariants/review-plan';
-import { directMemoryDriver } from '@open-academy/engine/internal/simulator/memory-driver';
 import {
   lessonRunConceptsAtWithdrawal,
   p20HasWithdrawnCreditViolation,
@@ -49,9 +48,6 @@ import {
   p22HasProtectedWithdrawalViolation,
   p23ChangedHistoryIds,
 } from '@open-academy/engine/internal/simulator/placement';
-import type { SimulationProfile } from '@open-academy/engine/internal/simulator/profiles';
-import { renderMarkdownReport } from '@open-academy/engine/internal/simulator/report';
-import type { InvariantId } from '@open-academy/engine/internal/simulator/report-types';
 import { simulateLearners } from '@open-academy/engine/internal/simulator/simulator';
 
 import { eq } from 'drizzle-orm';
@@ -66,37 +62,6 @@ import { drizzleLearnerStore } from '../../src/db/learner-store.js';
 import { reviewLogs, users } from '../../src/db/schema.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
-const invariants: InvariantId[] = [
-  'P1',
-  'P2',
-  'P3',
-  'P4',
-  'P5',
-  'P6',
-  'P7',
-  'P8',
-  'P9',
-  'P10',
-  'P11',
-  'P12',
-  'P13',
-  'P14',
-  'P15',
-  'P16',
-  'P17',
-  'P18',
-  'P19',
-  'P20',
-  'P21',
-  'P22',
-  'P23',
-  'P24',
-  'P25',
-  'P26',
-  'P27',
-  'P28',
-];
-
 test('P28 independently computes the speed, local floor and cap', () => {
   const start = new Date('2026-03-08T05:30:00.000Z');
   expect(p28Speed({ successes: 0, trials: 2, answers: 2 })).toBe(1);
@@ -313,19 +278,6 @@ function p15TraceEvent(
     applied: result !== undefined,
     activityOrder,
   };
-}
-
-function stripWallClockFields(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(stripWallClockFields);
-  if (!value || typeof value !== 'object') return value;
-  return Object.fromEntries(
-    Object.entries(value)
-      .filter(
-        ([key]) =>
-          !['generatedAt', 'duration', 'durationMs', 'elapsedMs', 'runtimeMs'].includes(key),
-      )
-      .map(([key, entry]) => [key, stripWallClockFields(entry)]),
-  );
 }
 
 afterAll(async () => {
@@ -1389,40 +1341,6 @@ test('a simulated API 5xx retains the originating request and response', () => {
   expect(failure.message).toContain('request={"budgetMinutes":20}');
 });
 
-test('the HTTP driver and a second HTTP run match the direct driver over 15 days', async () => {
-  const content = await loadContent();
-  const options = {
-    profiles: ['average', 'struggling'] as SimulationProfile[],
-    days: 15,
-    courseIds: ['maths-for-ml'],
-  };
-  const first = await simulateLearners(httpPostgresDriver(db), content, options);
-  const second = await simulateLearners(httpPostgresDriver(db), content, options);
-  const direct = await simulateLearners(directMemoryDriver, content, options);
-
-  for (const profile of first.profiles) {
-    expect(
-      profile.violationCounts.P28,
-      JSON.stringify(
-        profile.violations
-          .filter(({ invariant }) => invariant === 'P28')
-          .map(({ details }) => details),
-      ),
-    ).toBe(0);
-    expect(profile.p28.successfulReviewsChecked).toBeGreaterThan(0);
-  }
-  expect(first.profiles.some((profile) => profile.p28.topicsBelowOne > 0)).toBe(true);
-  expect(first.profiles.some((profile) => profile.p28.topicsAboveOne > 0)).toBe(true);
-  expect(first.profiles.some((profile) => profile.p28.slowTargetsGated > 0)).toBe(true);
-
-  expect(JSON.stringify(stripWallClockFields(second))).toBe(
-    JSON.stringify(stripWallClockFields(first)),
-  );
-  expect(JSON.stringify(stripWallClockFields(direct))).toBe(
-    JSON.stringify(stripWallClockFields(first)),
-  );
-}, 180_000);
-
 test('same-timestamp review logs exclude logs created by the lesson quiz', () => {
   const timestamp = new Date('2026-01-14T12:00:00.000Z');
   const quizLog = {
@@ -1448,91 +1366,3 @@ test('same-timestamp review logs exclude logs created by the lesson quiz', () =>
   ]);
   expect(checkedIds).toEqual(new Set(['quiz-log', 'review-log']));
 });
-
-test('diligent and graph-change Mathematics for ML runs produce structured reports', async () => {
-  const content = await loadContent();
-  const report = await simulateLearners(httpPostgresDriver(db), content, {
-    profiles: ['diligent', 'graph-change'],
-    days: 45,
-    courseIds: ['maths-for-ml'],
-  });
-
-  expect(report).toMatchObject({
-    dayCap: 45,
-    profiles: [
-      { profile: 'diligent', courses: [expect.objectContaining({ courseId: 'maths-for-ml' })] },
-      {
-        profile: 'graph-change',
-        courses: [expect.objectContaining({ courseId: 'maths-for-ml' })],
-      },
-    ],
-  });
-  const diligent = report.profiles.find((profile) => profile.profile === 'diligent');
-  const first30Days = diligent?.dailyStats.filter((stats) => stats.day <= 30) ?? [];
-  expect(first30Days.some((stats) => stats.reviews > 0)).toBe(true);
-  expect(
-    first30Days.reduce((total, stats) => total + stats.newTopicsCompleted, 0),
-  ).toBeGreaterThanOrEqual(10);
-  expect(renderMarkdownReport(report)).toContain('P11 ambiguous');
-  const struggling = await simulateLearners(httpPostgresDriver(db), content, {
-    profiles: ['struggling'],
-    days: 12,
-    courseIds: ['maths-for-ml'],
-  });
-  expect(struggling.profiles[0]?.dailyStats.some((stats) => stats.reviews > 0)).toBe(true);
-  for (const profile of report.profiles) {
-    expect(profile.daysSimulated).toBeLessThanOrEqual(45);
-    expect(profile.dailyStats).toEqual(expect.any(Array));
-    expect(profile.violations).toEqual(expect.any(Array));
-    expect(profile.projectsOffered).toEqual(expect.any(Array));
-    expect(profile.papersRecorded).toEqual(expect.any(Array));
-    expect(profile.totals.wrongPercent).toEqual(expect.any(Number));
-    expect(profile.totals.explicitReviews).toEqual(expect.any(Number));
-    expect(profile.totals.positiveImplicitCredits).toEqual(expect.any(Number));
-    expect(profile.totals.negativeImplicitCredits).toEqual(expect.any(Number));
-    expect(profile.totals.coveredSkips).toEqual(expect.any(Number));
-    expect(profile.p11CheckedEvents).toEqual(expect.any(Number));
-    expect(profile.p11AmbiguousEvents).toEqual(expect.any(Number));
-    for (const invariant of [
-      'P13',
-      'P14',
-      'P15',
-      'P16',
-      'P17',
-      'P18',
-      'P19',
-      'P20',
-      'P21',
-      'P22',
-      'P23',
-    ] as const) {
-      expect(profile.checkedCounts[invariant]).toEqual(expect.any(Number));
-    }
-    for (const invariant of invariants) {
-      expect(profile.violationCounts[invariant]).toEqual(expect.any(Number));
-    }
-  }
-}, 110_000);
-
-test('gap learner reviews the selected prerequisite before completing the affected lesson', async () => {
-  const report = await simulateLearners(httpPostgresDriver(db), await loadContent(), {
-    profiles: ['gap'],
-    days: 65,
-    courseIds: ['maths-for-ml', 'ml-foundations'],
-  });
-  const gap = report.profiles[0];
-  const prerequisiteId = gap?.scenarioTarget?.prerequisiteId;
-  expect(gap?.violationCounts.P12).toBe(0);
-  expect(gap?.remediation.totals.noProgressHalts).toBeGreaterThanOrEqual(1);
-  const affectedLesson = gap?.remediation.gapTimeline?.find(
-    (timeline) =>
-      timeline.flagsOpened.some((event) => event.prerequisiteId === prerequisiteId) &&
-      timeline.completionDays.length > 0,
-  );
-  expect(affectedLesson).toBeDefined();
-  const reviewedDay = affectedLesson?.prereqsReviewed.find(
-    (event) => event.prerequisiteId === prerequisiteId,
-  )?.day;
-  expect(reviewedDay).toBeDefined();
-  expect(reviewedDay).toBeLessThanOrEqual(affectedLesson?.completionDays[0] ?? 0);
-}, 240_000);

@@ -10,7 +10,7 @@ import {
 } from '@open-academy/engine/internal/quizzes/quiz-offer';
 import { eq, inArray } from 'drizzle-orm';
 import { Rating } from 'ts-fsrs';
-import { afterAll, expect, test } from 'vitest';
+import { afterAll, beforeAll, expect, test } from 'vitest';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
@@ -32,6 +32,11 @@ import {
 
 const db = createDb(env.TEST_DATABASE_URL);
 const learners: string[] = [];
+let authoredContent: Awaited<ReturnType<typeof loadContent>>;
+
+beforeAll(async () => {
+  authoredContent = await loadContent('content');
+});
 
 function quizLearner(userId: string, content: Awaited<ReturnType<typeof loadContent>>, now: Date) {
   return createEngine({
@@ -152,7 +157,7 @@ test('mixed quizzes use only effective confirmed, non-legacy grants for the lear
 
 test('follow-up XP stays on its session when resuming the original timed quiz', async () => {
   const userId = await createLearner();
-  const content = await loadContent('content');
+  const content = authoredContent;
   const now = new Date('2026-01-14T12:00:00.000Z');
   const exercise = content.exercisesByConcept.get('vectors')?.find(({ type }) => type === 'mc');
   if (!exercise) throw new Error('No multiple-choice exercise for vectors');
@@ -238,7 +243,7 @@ test.each([false, true])(
   'quiz finalization skips a suspended card when correct is %s',
   async (correct) => {
     const userId = await createLearner();
-    const content = await loadContent('content');
+    const content = authoredContent;
     const now = new Date('2026-01-14T12:00:00.000Z');
     const startedAt = new Date('2026-01-14T11:55:00.000Z');
     const dueAt = new Date('2026-01-18T12:00:00.000Z');
@@ -342,7 +347,7 @@ test.each([false, true])(
   'an older quiz tab can answer by position unless the question was replaced: %s',
   async (deleted) => {
     const userId = await createLearner();
-    const content = await loadContent('content');
+    const content = authoredContent;
     const exercise = content.exercisesByConcept
       .get('vectors')
       ?.find((item) => item.type === 'mc' && !item.multi);
@@ -392,7 +397,7 @@ test.each([1, 1.6])(
   'a slow correct quiz answer keeps the immediate Hard schedule at speed %s',
   async (speed) => {
     const userId = await createLearner();
-    const content = await loadContent('content');
+    const content = authoredContent;
     const exercise = content.exercisesByConcept.get('vectors')?.find((item) => item.type === 'mc');
     if (exercise?.type !== 'mc') throw new Error('No vectors quiz exercise');
     const question: QuizQuestion = { exercise, seed: 0, key: exercise.id };

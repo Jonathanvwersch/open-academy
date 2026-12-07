@@ -98,8 +98,8 @@ export const sourceLineAllowlist = {
     reason: 'Large review-invariant tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/simulate-learners.test.ts': {
-    max: 1538,
-    reason: 'Large simulator integration tests remain untouched for PR C.',
+    max: 1368,
+    reason: 'Simulator invariant and setup coverage share the same fixtures.',
   },
   'apps/api/tests/lessons/lesson-runs.test.ts': {
     max: 2427,
@@ -120,10 +120,6 @@ export const sourceLineAllowlist = {
   'apps/web/src/components/ui/sidebar.tsx': {
     max: 553,
     reason: 'The shared sidebar implementation keeps its stateful accessibility behavior together.',
-  },
-  'packages/engine/src/cli/index.test.ts': {
-    max: 1698,
-    reason: 'Large CLI integration tests remain untouched for PR C.',
   },
   'packages/engine/src/engine/create-engine.test.ts': {
     max: 749,
@@ -149,9 +145,13 @@ export const sourceLineAllowlist = {
     max: 1497,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
+  'tests/e2e/lesson-quiz.spec.ts': {
+    max: 936,
+    reason: 'Quiz coverage keeps submission, revision, warm-up, and retake in one browser journey.',
+  },
   'tests/e2e/lesson-runner.spec.ts': {
-    max: 2738,
-    reason: 'Lesson flow covers XP, quiz access, and Home resume in one browser session.',
+    max: 1780,
+    reason: 'Lesson flow tests share the lesson runner and practice session setup.',
   },
   'tests/e2e/lesson-step-navigation.spec.ts': {
     max: 857,
@@ -162,7 +162,7 @@ export const sourceLineAllowlist = {
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/tutor-sidebar.spec.ts': {
-    max: 3087,
+    max: 3073,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
 };

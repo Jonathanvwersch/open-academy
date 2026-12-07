@@ -15,57 +15,144 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
-        with:
-          node-version: 24
-          cache: pnpm
-      - name: Install locked dependencies
-        run: pnpm bootstrap
-      - name: Install Python lab dependencies
-        run: pnpm labs:setup
+      - uses: ./.github/actions/setup
       - name: Check repository
         run: pnpm check
-      - name: Run unit and API tests
-        run: pnpm test
       - name: Build both apps
         run: pnpm build
       - name: Test the installed engine package
         run: pnpm test:installed-engine
-  browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
-        with:
-          node-version: 24
-          cache: pnpm
-      - name: Install locked dependencies
-        run: pnpm bootstrap
       - name: Install browser
-        run: pnpm exec playwright install --with-deps chromium
-      - name: Run browser tests
-        run: pnpm test:e2e
-      - name: Test authored curriculum journeys
-        env:
-          PLAYWRIGHT_CONTENT_DIR: content
-        run: pnpm exec playwright test --grep @authored
+        run: pnpm exec playwright install --only-shell chromium
       - name: Test a generated course pack
         run: pnpm test:e2e:generated-pack
       - name: Upload browser failure details
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: browser-failure-details
+          name: browser-failure-details-generated-pack
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  vitest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Prepare PostgreSQL and Python labs
+        run: |
+          docker compose up -d &
+          database_pid=$!
+          pnpm labs:setup
+          wait "$database_pid"
+          node scripts/wait-for-db.mjs
+          docker compose exec -T db createdb -U academy academy_test_parallel
+      - name: Run unit and API tests
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: 7
+        run: |
+          api_shard_count=$((SHARD_COUNT * 2))
+          run_api() {
+            TEST_DATABASE_URL="postgres://academy:academy@127.0.0.1:5433/$1" \
+              pnpm exec python3 scripts/lab-environment.py --project api --shard="$2/$api_shard_count"
+          }
+
+          # API files run serially within each database. A second database lets
+          # the runner use another core without sharing learner state.
+          unit_shard="$((SHARD_COUNT + 1 - SHARD_INDEX))/$SHARD_COUNT"
+          pnpm test:unit --shard="$unit_shard" &
+          unit_pid=$!
+          run_api academy_test "$SHARD_INDEX" &
+          api_pid=$!
+          run_api academy_test_parallel "$((api_shard_count + 1 - SHARD_INDEX))" &
+          parallel_api_pid=$!
+          status=0
+          for pid in "$unit_pid" "$api_pid" "$parallel_api_pid"; do
+            wait "$pid" || status=1
+          done
+          exit "$status"
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { suite: fixture, shard: 1, total: 8 }
+          - { suite: fixture, shard: 2, total: 8 }
+          - { suite: fixture, shard: 3, total: 8 }
+          - { suite: fixture, shard: 4, total: 8 }
+          - { suite: fixture, shard: 5, total: 8 }
+          - { suite: fixture, shard: 6, total: 8 }
+          - { suite: fixture, shard: 7, total: 8 }
+          - { suite: fixture, shard: 8, total: 8 }
+          - { suite: authored, shard: 1, total: 2 }
+          - { suite: authored, shard: 2, total: 2 }
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Prepare PostgreSQL and Chromium
+        run: |
+          docker compose up -d &
+          database_pid=$!
+          pnpm exec playwright install --only-shell chromium
+          wait "$database_pid"
+      - name: Run browser tests
+        if: matrix.suite == 'fixture'
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: ${{ matrix.total }}
+        run: |
+          total=$((SHARD_COUNT * 2))
+          node scripts/wait-for-db.mjs
+          docker compose exec -T db createdb -U academy academy_test_parallel
+
+          run_browser() {
+            TEST_DATABASE_URL="postgres://academy:academy@127.0.0.1:5433/$1" \
+              PLAYWRIGHT_API_PORT="$2" PLAYWRIGHT_WEB_PORT="$3" \
+              pnpm exec playwright test --fully-parallel --shard="$4/$total" \
+                --output="test-results/shard-$4" --reporter=list
+          }
+
+          run_browser academy_test 3002 5174 "$SHARD_INDEX" &
+          browser_pid=$!
+          run_browser academy_test_parallel 3003 5175 "$((total + 1 - SHARD_INDEX))" &
+          parallel_browser_pid=$!
+          status=0
+          for pid in "$browser_pid" "$parallel_browser_pid"; do
+            wait "$pid" || status=1
+          done
+          exit "$status"
+      - name: Test authored curriculum journeys
+        if: matrix.suite == 'authored'
+        env:
+          PLAYWRIGHT_CONTENT_DIR: content
+          TEST_SHARD: ${{ matrix.shard }}/${{ matrix.total }}
+        run: pnpm exec playwright test --grep @authored --fully-parallel --shard="$TEST_SHARD" --reporter=list
+      - name: Upload browser failure details
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: browser-failure-details-${{ matrix.suite }}-${{ matrix.shard }}
           path: |
             test-results/
             playwright-report/
