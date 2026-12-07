@@ -7,13 +7,17 @@ import { afterAll } from 'vitest';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../..');
 export const cli = join(root, 'packages/engine/src/cli/index.ts');
+const cliArgs =
+  process.env.ACADEMY_TEST_BUILT_CLI === '1'
+    ? [join(root, 'packages/engine/dist/cli/index.js')]
+    : ['--import', 'tsx', cli];
 
 export function temporaryDirectory() {
   return mkdtempSync(join(tmpdir(), 'academy-cli-'));
 }
 
 export function run(args: string[], cwd = root, env: NodeJS.ProcessEnv = process.env) {
-  return spawnSync(join(root, 'node_modules/.bin/tsx'), [cli, ...args], {
+  return spawnSync(process.execPath, [...cliArgs, ...args], {
     cwd,
     env: { ...env, INIT_CWD: cwd },
     encoding: 'utf8',
@@ -29,7 +33,7 @@ export function runWithInitCwd(
   initCwd: string,
   environment: NodeJS.ProcessEnv = {},
 ) {
-  return spawnSync(join(root, 'node_modules/.bin/tsx'), [cli, ...args], {
+  return spawnSync(process.execPath, [...cliArgs, ...args], {
     cwd: root,
     env: { ...process.env, ...environment, INIT_CWD: initCwd },
     encoding: 'utf8',
@@ -40,7 +44,7 @@ export function runFromPack(args: string[], pack: string) {
   const environment: NodeJS.ProcessEnv = { ...process.env };
   delete environment.INIT_CWD;
   delete environment.CONTENT_DIR;
-  return spawnSync(join(root, 'node_modules/.bin/tsx'), [cli, ...args], {
+  return spawnSync(process.execPath, [...cliArgs, ...args], {
     cwd: pack,
     env: environment,
     encoding: 'utf8',

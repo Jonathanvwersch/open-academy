@@ -16,10 +16,11 @@ function run(command, args) {
   }
 }
 
-run('docker', ['compose', 'up', '-d']);
-await waitForDatabase();
-
 const prebuiltE2e = process.env.NODE_ENV === 'test' && process.env.PLAYWRIGHT_PREBUILT_WEB === '1';
+if (!prebuiltE2e || process.env.PLAYWRIGHT_DATABASE_READY !== '1') {
+  run('docker', ['compose', 'up', '-d']);
+  await waitForDatabase();
+}
 if (!prebuiltE2e) {
   run('pnpm', ['run', 'db:migrate']);
   run('pnpm', ['run', 'db:seed']);

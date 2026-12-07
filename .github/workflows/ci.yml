@@ -66,7 +66,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Prepare PostgreSQL, Python labs and curriculum
+      - name: Prepare PostgreSQL, Python labs, curriculum and the CLI
         env:
           ACADEMY_CI_AUTHORED_FIXTURE: /tmp/academy-authored-fixture.bin
         run: |
@@ -74,7 +74,10 @@ jobs:
           database_pid=$!
           pnpm exec tsx apps/api/tests/write-authored-fixture.ts &
           fixture_pid=$!
+          pnpm --filter @open-academy/engine build &
+          cli_pid=$!
           pnpm labs:setup
+          wait "$cli_pid"
           wait "$database_pid"
           wait "$fixture_pid"
           node scripts/wait-for-db.mjs
@@ -94,7 +97,7 @@ jobs:
           # API files run serially within each database. A second database lets
           # the runner use another core without sharing learner state.
           unit_shard="$((SHARD_COUNT + 1 - SHARD_INDEX))/$SHARD_COUNT"
-          pnpm test:unit --shard="$unit_shard" --fileParallelism --maxWorkers=2 &
+          ACADEMY_TEST_BUILT_CLI=1 pnpm test:unit --shard="$unit_shard" --fileParallelism --maxWorkers=2 &
           unit_pid=$!
           run_api academy_test "$SHARD_INDEX" &
           api_pid=$!
@@ -113,14 +116,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { suite: fixture, shard: 1, total: 8 }
-          - { suite: fixture, shard: 2, total: 8 }
-          - { suite: fixture, shard: 3, total: 8 }
-          - { suite: fixture, shard: 4, total: 8 }
-          - { suite: fixture, shard: 5, total: 8 }
-          - { suite: fixture, shard: 6, total: 8 }
-          - { suite: fixture, shard: 7, total: 8 }
-          - { suite: fixture, shard: 8, total: 8 }
+          - { suite: fixture, shard: 1, total: 10 }
+          - { suite: fixture, shard: 2, total: 10 }
+          - { suite: fixture, shard: 3, total: 10 }
+          - { suite: fixture, shard: 4, total: 10 }
+          - { suite: fixture, shard: 5, total: 10 }
+          - { suite: fixture, shard: 6, total: 10 }
+          - { suite: fixture, shard: 7, total: 10 }
+          - { suite: fixture, shard: 8, total: 10 }
+          - { suite: fixture, shard: 9, total: 10 }
+          - { suite: fixture, shard: 10, total: 10 }
           - { suite: authored, shard: 1, total: 2 }
           - { suite: authored, shard: 2, total: 2 }
     steps:
@@ -151,6 +156,7 @@ jobs:
       - name: Run browser tests
         env:
           PLAYWRIGHT_PREBUILT_WEB: 1
+          PLAYWRIGHT_DATABASE_READY: 1
           SUITE: ${{ matrix.suite }}
           SHARD_INDEX: ${{ matrix.shard }}
           SHARD_COUNT: ${{ matrix.total }}
@@ -163,11 +169,15 @@ jobs:
             args+=(--grep @authored)
           fi
 
+          FORCE_COLOR=0 pnpm exec playwright test --fully-parallel --list "${args[@]}" > "$RUNNER_TEMP/playwright-tests.txt"
+
           run_browser() {
+            local list="$RUNNER_TEMP/playwright-shard-$4.txt"
+            node scripts/ci/browser-shard.ts "$4" "$total" < "$RUNNER_TEMP/playwright-tests.txt" > "$list"
             TEST_DATABASE_URL="postgres://academy:academy@127.0.0.1:5433/$1" \
               PLAYWRIGHT_API_PORT="$2" PLAYWRIGHT_WEB_PORT="$3" \
-              pnpm exec playwright test --fully-parallel --shard="$4/$total" \
-                --output="test-results/shard-$4" --reporter=list "${args[@]}"
+              pnpm exec playwright test --fully-parallel --test-list="$list" \
+                --output="test-results/shard-$4" --reporter=list
           }
 
           run_browser academy_test 3002 5174 "$SHARD_INDEX" &

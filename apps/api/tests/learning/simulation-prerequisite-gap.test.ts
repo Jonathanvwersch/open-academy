@@ -14,7 +14,8 @@ afterAll(async () => {
 test('gap learner reviews the selected prerequisite before completing the affected lesson', async () => {
   const report = await simulateLearners(httpPostgresDriver(db), await loadContentFixture(), {
     profiles: ['gap'],
-    days: 30,
+    // Two weeks cover the prerequisite flag, review, and affected lesson completion.
+    days: 14,
     courseIds: ['maths-for-ml', 'ml-foundations'],
   });
   const gap = report.profiles[0];
