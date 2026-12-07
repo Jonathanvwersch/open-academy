@@ -1,13 +1,18 @@
-import { resolve } from 'node:path';
 import { beforeAll, expect, it } from 'vitest';
-import { loadContentFromDirectory } from '../../course/load.js';
 import { gradeExercise } from './index.js';
 import { parseNumeric } from './shared.js';
+import { loadAuthoredExercises } from './tests/authored-exercises.js';
 
-let curriculum: Awaited<ReturnType<typeof loadContentFromDirectory>>;
+let exercises: Awaited<ReturnType<typeof loadAuthoredExercises>>;
 
 beforeAll(async () => {
-  curriculum = await loadContentFromDirectory(resolve('content'));
+  exercises = await loadAuthoredExercises([
+    'tool-use-agents.yaml',
+    'request-scheduling.yaml',
+    'prompting.yaml',
+    'ppo.yaml',
+    'quantization.yaml',
+  ]);
 });
 
 it.each([
@@ -22,7 +27,7 @@ it.each([
   ['ppo-recall-clip-formula', ' The   minimum. ', 1],
   ['qzp-clipped-activation', '−2.54', 1],
 ])('grades %s with answer %s as %i', async (id, answer, correct) => {
-  const exercise = curriculum.exercisesById.get(id);
+  const exercise = exercises.get(id);
   if (!exercise) throw new Error(`Missing exercise ${id}`);
   expect(await gradeExercise(exercise, answer)).toMatchObject({ status: 'graded', correct });
 });

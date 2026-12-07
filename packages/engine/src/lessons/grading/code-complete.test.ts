@@ -1,14 +1,13 @@
-import { resolve } from 'node:path';
 import { beforeAll, expect, it } from 'vitest';
-import { loadContentFromDirectory } from '../../course/load.js';
 import { gradeExercise } from './index.js';
+import { loadAuthoredExercises } from './tests/authored-exercises.js';
 import type { CodeCompleteExercise } from './types.js';
 
 let exercise: CodeCompleteExercise;
 
 beforeAll(async () => {
-  const content = await loadContentFromDirectory(resolve('content'));
-  const candidate = content.exercisesById.get('km-runs-stop-code');
+  const exercises = await loadAuthoredExercises(['k-means.yaml']);
+  const candidate = exercises.get('km-runs-stop-code');
   if (candidate?.type !== 'code_complete') throw new Error('Missing k-means stop exercise');
   exercise = candidate;
 });

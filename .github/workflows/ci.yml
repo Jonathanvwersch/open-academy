@@ -62,13 +62,16 @@ jobs:
           wait "$database_pid"
       - name: Run unit and API tests
         env:
-          TEST_SHARD: ${{ matrix.shard }}/8
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: 8
         run: |
-          pnpm test:unit --shard="$TEST_SHARD" &
+          # Spread the longest individual test files across runners.
+          unit_shard="$((SHARD_COUNT + 1 - SHARD_INDEX))/$SHARD_COUNT"
+          pnpm test:unit --shard="$unit_shard" &
           unit_pid=$!
           api_status=0
           (node scripts/wait-for-db.mjs &&
-            pnpm exec python3 scripts/lab-environment.py --project api --shard="$TEST_SHARD") ||
+            pnpm exec python3 scripts/lab-environment.py --project api --shard="$SHARD_INDEX/$SHARD_COUNT") ||
             api_status=$?
           unit_status=0
           wait "$unit_pid" || unit_status=$?

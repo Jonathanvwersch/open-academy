@@ -1,4 +1,5 @@
 import { globSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { balancedShard } from './balanced-shard.js';
 
 // Rounded test durations per file from GitHub Actions run 47727291885.
@@ -46,7 +47,7 @@ const secondsByFile = new Map<string, number>([
   ['tutor-sidebar.spec.ts', 78],
 ]);
 
-export function browserShard(testDir: string, shard: string): string[] {
+export function browserShard(testDir: string, shard: string): RegExp[] {
   const [index, count] = shard.split('/').map(Number);
   const tests = globSync('**/*.{spec,test}.{js,jsx,ts,tsx,mjs,mjsx,mts,mtsx,cjs,cjsx,cts,ctsx}', {
     cwd: testDir,
@@ -54,5 +55,8 @@ export function browserShard(testDir: string, shard: string): string[] {
   }).map((path) => ({ test: path, path, seconds: secondsByFile.get(path) ?? 5 }));
 
   // Assign complete spec files so beforeAll and serial groups stay together.
-  return balancedShard(tests, index, count).map((path) => `**/${path}`);
+  return balancedShard(tests, index, count).map((path) => {
+    const absolute = resolve(testDir, path).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`^${absolute}$`);
+  });
 }
