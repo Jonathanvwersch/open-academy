@@ -48,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+        shard: [1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -60,22 +60,33 @@ jobs:
           database_pid=$!
           pnpm labs:setup
           wait "$database_pid"
+          node scripts/wait-for-db.mjs
+          docker compose exec -T db createdb -U academy academy_test_parallel
       - name: Run unit and API tests
         env:
           SHARD_INDEX: ${{ matrix.shard }}
-          SHARD_COUNT: 8
+          SHARD_COUNT: 7
         run: |
-          # Spread the longest individual test files across runners.
+          api_shard_count=$((SHARD_COUNT * 2))
+          run_api() {
+            TEST_DATABASE_URL="postgres://academy:academy@127.0.0.1:5433/$1" \
+              pnpm exec python3 scripts/lab-environment.py --project api --shard="$2/$api_shard_count"
+          }
+
+          # API files run serially within each database. A second database lets
+          # the runner use another core without sharing learner state.
           unit_shard="$((SHARD_COUNT + 1 - SHARD_INDEX))/$SHARD_COUNT"
           pnpm test:unit --shard="$unit_shard" &
           unit_pid=$!
-          api_status=0
-          (node scripts/wait-for-db.mjs &&
-            pnpm exec python3 scripts/lab-environment.py --project api --shard="$SHARD_INDEX/$SHARD_COUNT") ||
-            api_status=$?
-          unit_status=0
-          wait "$unit_pid" || unit_status=$?
-          (( api_status == 0 && unit_status == 0 ))
+          run_api academy_test "$SHARD_INDEX" &
+          api_pid=$!
+          run_api academy_test_parallel "$((api_shard_count + 1 - SHARD_INDEX))" &
+          parallel_api_pid=$!
+          status=0
+          for pid in "$unit_pid" "$api_pid" "$parallel_api_pid"; do
+            wait "$pid" || status=1
+          done
+          exit "$status"
 
   browser:
     runs-on: ubuntu-latest
@@ -84,13 +95,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { suite: fixture, shard: 1, total: 7 }
-          - { suite: fixture, shard: 2, total: 7 }
-          - { suite: fixture, shard: 3, total: 7 }
-          - { suite: fixture, shard: 4, total: 7 }
-          - { suite: fixture, shard: 5, total: 7 }
-          - { suite: fixture, shard: 6, total: 7 }
-          - { suite: fixture, shard: 7, total: 7 }
+          - { suite: fixture, shard: 1, total: 8 }
+          - { suite: fixture, shard: 2, total: 8 }
+          - { suite: fixture, shard: 3, total: 8 }
+          - { suite: fixture, shard: 4, total: 8 }
+          - { suite: fixture, shard: 5, total: 8 }
+          - { suite: fixture, shard: 6, total: 8 }
+          - { suite: fixture, shard: 7, total: 8 }
+          - { suite: fixture, shard: 8, total: 8 }
           - { suite: authored, shard: 1, total: 2 }
           - { suite: authored, shard: 2, total: 2 }
     steps:
