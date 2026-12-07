@@ -40,7 +40,6 @@ const restartTopicScreenshotDir = 'test-results/screenshots/restart-topic';
 const masteryLevelsScreenshotDir = 'test-results/screenshots/mastery-levels';
 mkdirSync(screenshotDir, { recursive: true });
 mkdirSync(brandScreenshotDir, { recursive: true });
-mkdirSync(courseStructureScreenshotDir, { recursive: true });
 mkdirSync(courseStructureBatch1ScreenshotDir, { recursive: true });
 mkdirSync(courseStructureBatch2ScreenshotDir, { recursive: true });
 mkdirSync(courseStructureBatch3ScreenshotDir, { recursive: true });
@@ -979,175 +978,176 @@ test('navigation cleanup pages render at desktop and mobile widths', async ({ pa
   });
 });
 
-test('@authored authored course-structure lessons render their diagrams', async ({ page }) => {
-  // This batch visits many lessons and captures each diagram; CI needs time for those screenshots.
-  test.setTimeout(120_000);
+test.describe('@authored course-structure lesson diagrams', () => {
   test.skip(
     process.env.PLAYWRIGHT_CONTENT_DIR !== 'content',
     'requires the repository content directory',
   );
-  await page.setViewportSize({ width: 800, height: 1000 });
-  await mockLessonReview(
-    page,
-    'what-is-ml',
-    'What machine learning is, and how this course fits together',
-  );
-  await page.goto('/lessons/what-is-ml');
-  await hideTutorLauncher(page);
-  await expect(page.locator('article > h2').nth(1)).toContainText('2.');
-  const roadmap = page.getByRole('img', {
-    name: /^The seven steps of the house-price model/,
-  });
-  await expect(roadmap).toBeVisible();
-  await roadmap.evaluate((image) => {
-    image.style.width = '800px';
-    image.style.maxWidth = 'none';
-  });
-  await screenshot(roadmap, {
-    path: `${courseStructureBatch1ScreenshotDir}/what-is-ml-kp2.png`,
-  });
+  test.use({ viewport: { width: 800, height: 1000 } });
 
-  await mockLessonReview(page, 'matrices', 'Matrices');
-  await page.goto('/lessons/matrices');
-  await hideTutorLauncher(page);
-  await expect(page.locator('article > h2').first()).toContainText('1.');
-  const matrixDiagram = page.getByRole('img', {
-    name: 'House rows (12, 3, 20) and (8, 2, 5) are each dotted with weights (25, 10, minus 1) to give prices 310 and 215',
-  });
-  await expect(matrixDiagram).toBeVisible();
-  await matrixDiagram.evaluate((image) => {
-    image.style.width = '800px';
-    image.style.maxWidth = 'none';
-  });
-  await screenshot(matrixDiagram, {
-    path: `${courseStructureBatch1ScreenshotDir}/matrices-kp1.png`,
-  });
-
-  for (const [conceptId, title] of [
-    ['supervised-learning', 'Supervised learning'],
-    ['vectors', 'Vectors'],
-    ['dot-product', 'Dot product'],
-  ]) {
-    const knowledgePointCount = await mockLessonReview(page, conceptId, title);
-    await page.goto(`/lessons/${conceptId}`);
+  test('shows the house-price roadmap and matrix diagram', async ({ page }) => {
+    await mockLessonReview(
+      page,
+      'what-is-ml',
+      'What machine learning is, and how this course fits together',
+    );
+    await page.goto('/lessons/what-is-ml');
     await hideTutorLauncher(page);
-    const knowledgePoints = page.locator('article');
-    await expect(knowledgePoints).toHaveCount(knowledgePointCount);
-    for (let index = 0; index < (await knowledgePoints.count()); index += 1) {
-      const knowledgePoint = knowledgePoints.nth(index);
-      await expect(knowledgePoint.locator(':scope > h2')).toContainText(`${index + 1}.`);
-      await screenshot(knowledgePoint, {
-        path: `${courseStructureBatch1ScreenshotDir}/${conceptId}-kp${index + 1}.png`,
-      });
-    }
-  }
+    await expect(page.locator('article > h2').nth(1)).toContainText('2.');
+    const roadmap = page.getByRole('img', {
+      name: /^The seven steps of the house-price model/,
+    });
+    await expect(roadmap).toBeVisible();
+    await roadmap.evaluate((image) => {
+      image.style.width = '800px';
+      image.style.maxWidth = 'none';
+    });
+    await screenshot(roadmap, {
+      path: `${courseStructureBatch1ScreenshotDir}/what-is-ml-kp2.png`,
+    });
 
-  for (const [conceptId, title] of [
-    ['linear-regression', 'Linear regression'],
-    ['derivatives', 'Derivatives'],
-    ['loss-functions', 'Loss functions'],
-    ['partial-derivatives', 'Partial derivatives'],
-    ['gradients', 'Gradients'],
-  ]) {
-    const knowledgePointCount = await mockLessonReview(page, conceptId, title);
-    await page.goto(`/lessons/${conceptId}`);
+    await mockLessonReview(page, 'matrices', 'Matrices');
+    await page.goto('/lessons/matrices');
     await hideTutorLauncher(page);
-    const knowledgePoints = page.locator('article');
-    await expect(knowledgePoints).toHaveCount(knowledgePointCount);
-    for (let index = 0; index < (await knowledgePoints.count()); index += 1) {
-      const knowledgePoint = knowledgePoints.nth(index);
-      await expect(knowledgePoint.locator(':scope > h2')).toContainText(`${index + 1}.`);
-      await screenshot(knowledgePoint, {
-        path: `${courseStructureBatch2ScreenshotDir}/${conceptId}-kp${index + 1}.png`,
-      });
-    }
-  }
-
-  await mockLessonReview(page, 'derivatives', 'Derivatives');
-  await page.goto('/lessons/derivatives');
-  await hideTutorLauncher(page);
-  await expect(page.getByRole('heading', { name: 'Goal', exact: true })).toHaveCount(0);
-  await expect(
-    page.getByRole('heading', { name: "What you're learning", exact: true }),
-  ).toHaveCount(0);
-  await expect(
-    page.getByRole('heading', { name: 'What is a derivative?', exact: true }),
-  ).toBeVisible();
-  const derivativeDiagram = page.getByRole('img', {
-    name: /curve d equals t squared.*slope 7.*slope 6/i,
-  });
-  await expect(derivativeDiagram).toBeVisible();
-  await derivativeDiagram.evaluate((image) => {
-    image.style.width = '800px';
-    image.style.maxWidth = 'none';
-  });
-  await screenshot(derivativeDiagram, {
-    path: `${courseStructureBatch3ScreenshotDir}/derivatives-kp1.png`,
+    await expect(page.locator('article > h2').first()).toContainText('1.');
+    const matrixDiagram = page.getByRole('img', {
+      name: 'House rows (12, 3, 20) and (8, 2, 5) are each dotted with weights (25, 10, minus 1) to give prices 310 and 215',
+    });
+    await expect(matrixDiagram).toBeVisible();
+    await matrixDiagram.evaluate((image) => {
+      image.style.width = '800px';
+      image.style.maxWidth = 'none';
+    });
+    await screenshot(matrixDiagram, {
+      path: `${courseStructureBatch1ScreenshotDir}/matrices-kp1.png`,
+    });
   });
 
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  for (const [conceptId, title, knowledgePointTitle, screenshotName, expectedTexts] of [
-    [
-      'partial-derivatives',
-      'Partial derivatives',
-      'Change one input at a time',
-      'pd-hold-fixed',
-      ['A function with two inputs', 'The definition'],
-    ],
-    [
-      'backpropagation',
-      'Backpropagation',
-      'Work backwards through a small network',
-      'bp-by-hand',
-      ['One backward step at a time', 'Worked example'],
-    ],
-    [
-      'chain-rule',
-      'Chain rule',
-      'Multiply the rates along a chain',
-      'cr-rates-multiply',
+  test('numbers knowledge points across the first two batches', async ({ page }) => {
+    for (const [directory, lessons] of [
       [
-        'A nudge passing through two steps',
-        'The chain rule',
-        'How the second rate changes the answer',
+        courseStructureBatch1ScreenshotDir,
+        [
+          ['supervised-learning', 'Supervised learning'],
+          ['vectors', 'Vectors'],
+          ['dot-product', 'Dot product'],
+        ],
       ],
-    ],
-    [
-      'gradient-descent',
-      'Gradient descent',
-      'Take one step downhill',
-      'gd-downhill-update',
-      ['One step on a bowl', 'The update rule', 'Worked example'],
-    ],
-  ] as const) {
-    await mockLessonReview(page, conceptId, title);
-    await page.goto(`/lessons/${conceptId}`);
+      [
+        courseStructureBatch2ScreenshotDir,
+        [
+          ['linear-regression', 'Linear regression'],
+          ['derivatives', 'Derivatives'],
+          ['loss-functions', 'Loss functions'],
+          ['partial-derivatives', 'Partial derivatives'],
+          ['gradients', 'Gradients'],
+        ],
+      ],
+    ] as const) {
+      for (const [conceptId, title] of lessons) {
+        const knowledgePointCount = await mockLessonReview(page, conceptId, title);
+        await page.goto(`/lessons/${conceptId}`);
+        await hideTutorLauncher(page);
+        const knowledgePoints = page.locator('article');
+        await expect(knowledgePoints).toHaveCount(knowledgePointCount);
+        for (let index = 0; index < (await knowledgePoints.count()); index += 1) {
+          const knowledgePoint = knowledgePoints.nth(index);
+          await expect(knowledgePoint.locator(':scope > h2')).toContainText(`${index + 1}.`);
+          await screenshot(knowledgePoint, {
+            path: `${directory}/${conceptId}-kp${index + 1}.png`,
+          });
+        }
+      }
+    }
+  });
+
+  test('shows the derivative and optimization diagrams', async ({ page }) => {
+    await mockLessonReview(page, 'derivatives', 'Derivatives');
+    await page.goto('/lessons/derivatives');
     await hideTutorLauncher(page);
     await expect(page.getByRole('heading', { name: 'Goal', exact: true })).toHaveCount(0);
     await expect(
       page.getByRole('heading', { name: "What you're learning", exact: true }),
     ).toHaveCount(0);
-    if (conceptId === 'gradient-descent') {
-      await expect(
-        page.getByRole('heading', { name: 'What is gradient descent?', exact: true }),
-      ).toBeVisible();
-    }
-    const knowledgePoint = page
-      .locator('article')
-      .filter({ has: page.getByRole('heading', { name: new RegExp(knowledgePointTitle) }) });
-    await expect(knowledgePoint).toHaveCount(1);
-    const usesWriteLessonLabels = conceptId === 'chain-rule' || conceptId === 'gradient-descent';
-    for (const expectedText of expectedTexts) {
-      await expect(knowledgePoint).toContainText(expectedText);
-    }
-    if (usesWriteLessonLabels) {
-      await expect(knowledgePoint.locator('figure img[alt]')).toHaveCount(1);
-    }
-    await expect(knowledgePoint.locator('.katex-error')).toHaveCount(0);
-    await screenshot(knowledgePoint, {
-      path: `${mathLinesScreenshotDir}/${screenshotName}.png`,
+    await expect(
+      page.getByRole('heading', { name: 'What is a derivative?', exact: true }),
+    ).toBeVisible();
+    const derivativeDiagram = page.getByRole('img', {
+      name: /curve d equals t squared.*slope 7.*slope 6/i,
     });
-  }
+    await expect(derivativeDiagram).toBeVisible();
+    await derivativeDiagram.evaluate((image) => {
+      image.style.width = '800px';
+      image.style.maxWidth = 'none';
+    });
+    await screenshot(derivativeDiagram, {
+      path: `${courseStructureBatch3ScreenshotDir}/derivatives-kp1.png`,
+    });
+
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    for (const [conceptId, title, knowledgePointTitle, screenshotName, expectedTexts] of [
+      [
+        'partial-derivatives',
+        'Partial derivatives',
+        'Change one input at a time',
+        'pd-hold-fixed',
+        ['A function with two inputs', 'The definition'],
+      ],
+      [
+        'backpropagation',
+        'Backpropagation',
+        'Work backwards through a small network',
+        'bp-by-hand',
+        ['One backward step at a time', 'Worked example'],
+      ],
+      [
+        'chain-rule',
+        'Chain rule',
+        'Multiply the rates along a chain',
+        'cr-rates-multiply',
+        [
+          'A nudge passing through two steps',
+          'The chain rule',
+          'How the second rate changes the answer',
+        ],
+      ],
+      [
+        'gradient-descent',
+        'Gradient descent',
+        'Take one step downhill',
+        'gd-downhill-update',
+        ['One step on a bowl', 'The update rule', 'Worked example'],
+      ],
+    ] as const) {
+      await mockLessonReview(page, conceptId, title);
+      await page.goto(`/lessons/${conceptId}`);
+      await hideTutorLauncher(page);
+      await expect(page.getByRole('heading', { name: 'Goal', exact: true })).toHaveCount(0);
+      await expect(
+        page.getByRole('heading', { name: "What you're learning", exact: true }),
+      ).toHaveCount(0);
+      if (conceptId === 'gradient-descent') {
+        await expect(
+          page.getByRole('heading', { name: 'What is gradient descent?', exact: true }),
+        ).toBeVisible();
+      }
+      const knowledgePoint = page
+        .locator('article')
+        .filter({ has: page.getByRole('heading', { name: new RegExp(knowledgePointTitle) }) });
+      await expect(knowledgePoint).toHaveCount(1);
+      const usesWriteLessonLabels = conceptId === 'chain-rule' || conceptId === 'gradient-descent';
+      for (const expectedText of expectedTexts) {
+        await expect(knowledgePoint).toContainText(expectedText);
+      }
+      if (usesWriteLessonLabels) {
+        await expect(knowledgePoint.locator('figure img[alt]')).toHaveCount(1);
+      }
+      await expect(knowledgePoint.locator('.katex-error')).toHaveCount(0);
+      await screenshot(knowledgePoint, {
+        path: `${mathLinesScreenshotDir}/${screenshotName}.png`,
+      });
+    }
+  });
 });
 
 async function mockLessonReview(
