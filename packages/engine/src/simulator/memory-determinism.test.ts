@@ -1,11 +1,8 @@
-import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
-import { loadContentFromDirectory } from '../course/load.js';
+import { loadAuthoredContentFixture } from '../course/tests/authored-content.js';
 import { directMemoryDriver } from './memory-driver.js';
 import type { SimulationProfile } from './profiles.js';
 import { simulateLearners } from './simulator.js';
-
-const contentDirectory = fileURLToPath(new URL('../../../../content', import.meta.url));
 
 function stripWallClockFields(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(stripWallClockFields);
@@ -21,7 +18,7 @@ function stripWallClockFields(value: unknown): unknown {
 }
 
 test('two direct 15-day runs from the same seed produce byte-identical reports', async () => {
-  const content = await loadContentFromDirectory(contentDirectory);
+  const content = await loadAuthoredContentFixture();
   const options = {
     profiles: ['average', 'struggling'] as SimulationProfile[],
     days: 15,

@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { beforeAll, expect, test } from 'vitest';
 import { loadContentFromDirectory } from '../../course/load.js';
+import { loadAuthoredContentFixture } from '../../course/tests/authored-content.js';
 import { gradeExpression } from './expression.js';
 import type { ExpressionExercise } from './types.js';
 
@@ -289,7 +290,7 @@ test('normalizes stored natural-log expressions before grading', () => {
 });
 
 test('grades the y-only derp-log-base answer and equivalent expressions', async () => {
-  const content = await loadContentFromDirectory(resolve('content'));
+  const content = await loadAuthoredContentFixture();
   const logarithmExercise = content.exercises.find((item) => item.id === 'derp-log-base');
   if (logarithmExercise?.type !== 'expression') {
     throw new Error('Expected derp-log-base to be an expression exercise');

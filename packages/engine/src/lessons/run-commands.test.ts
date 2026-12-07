@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import { loadContentFromDirectory } from '../course/load.js';
+import { loadAuthoredContentFixture } from '../course/tests/authored-content.js';
 import { applyMastery } from '../memory/mastery-service.js';
 import { memoryStore } from '../store/memory-store.js';
 import { answerLessonProblem, startLessonRun } from './run-commands.js';
@@ -114,9 +115,7 @@ test('three misses halt the lesson and retry starts a fresh round on the next lo
 
 test('a procedural step resumes its application after tutor help and passes on an independent answer', async () => {
   const { store, command, runtime } = await fixture();
-  const index = await loadContentFromDirectory(
-    fileURLToPath(new URL('../../../../content', import.meta.url)),
-  );
+  const index = await loadAuthoredContentFixture();
   const lesson = index.lessonsByConcept.get('gradient-descent');
   if (!lesson?.knowledge_points?.[0]) throw new Error('Missing procedural lesson');
   const input = { ...command, conceptId: lesson.concept, resolved: { index, lesson } };

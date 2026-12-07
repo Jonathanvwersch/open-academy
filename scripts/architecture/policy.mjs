@@ -122,11 +122,11 @@ export const sourceLineAllowlist = {
     reason: 'The shared sidebar implementation keeps its stateful accessibility behavior together.',
   },
   'packages/engine/src/engine/create-engine.test.ts': {
-    max: 749,
+    max: 746,
     reason: 'Large engine integration tests remain untouched for PR C.',
   },
   'packages/engine/src/quizzes/quiz-commands.test.ts': {
-    max: 559,
+    max: 556,
     reason: 'Large quiz-command tests remain untouched for PR C.',
   },
   'packages/engine/src/store/learner-store.contract.ts': {

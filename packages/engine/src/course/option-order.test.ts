@@ -1,11 +1,8 @@
-import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
-import { loadContentFromDirectory } from './load.js';
 import { seededOrder } from './option-order.js';
+import { loadAuthoredContentFixture } from './tests/authored-content.js';
 
-const content = loadContentFromDirectory(
-  fileURLToPath(new URL('../../../../content', import.meta.url)),
-);
+const content = loadAuthoredContentFixture();
 
 test('seededOrder is deterministic, returns a permutation, and does not mutate its input', () => {
   const items = ['alpha', 'beta', 'gamma', 'delta'];
@@ -40,4 +37,4 @@ test('real single-answer MC content has fewer than 40% correct options displayed
     `Correct-at-first-position for real single-answer MC: before ${beforePercentage.toFixed(2)}% (${authoredFirst}/${questions.length}); after ${afterPercentage.toFixed(2)}% (${shuffledFirst}/${questions.length})`,
   );
   expect(afterPercentage).toBeLessThan(40);
-}, 15_000);
+});

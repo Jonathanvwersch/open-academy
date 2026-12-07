@@ -6,12 +6,11 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { expect, test } from 'vitest';
 import { loadContentFromDirectory } from '../course/load.js';
+import { loadAuthoredContentFixture } from '../course/tests/authored-content.js';
 import { memoryStore } from '../store/memory-store.js';
 import { memorySimulatorAudit } from './memory-audit.js';
 import { directMemoryDriver } from './memory-driver.js';
 import { simulateLearners } from './simulator.js';
-
-const contentDirectory = fileURLToPath(new URL('../../../../content', import.meta.url));
 
 test('memory simulator audit counts only XP events with a rushing reason', async () => {
   const store = memoryStore();
@@ -94,7 +93,7 @@ test('the simulator CLI runs in direct mode by default without database config',
 }, 60_000);
 
 test('direct scripted scenarios and the timed quiz scenario pass every invariant', async () => {
-  const content = await loadContentFromDirectory(contentDirectory);
+  const content = await loadAuthoredContentFixture();
   const scenarioContent = await loadContentFromDirectory(
     fileURLToPath(new URL('../../../../tests/fixtures/content', import.meta.url)),
   );
