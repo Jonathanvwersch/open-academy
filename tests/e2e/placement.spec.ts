@@ -254,7 +254,7 @@ test('@authored real-content results keep known foundations separate from course
   const foundations = courseFoundations(content, course.id);
   if (foundations.length === 0) throw new Error('Deep Learning should have foundation topics');
   await page.goto(`/courses/${course.id}`);
-  await expect(page.getByRole('heading', { name: `Start ${course.title}` })).toBeVisible();
+  await expect(page.getByRole('heading', { name: course.title, exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Take the placement check' }).click();
   await expect(page.getByRole('heading', { name: /Placement check ·/ })).toBeVisible();
 

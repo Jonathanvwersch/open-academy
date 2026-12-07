@@ -1,10 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
+import { browserShard } from './scripts/ci/browser-shard.js';
 
 const apiPort = process.env.PLAYWRIGHT_API_PORT ?? '3002';
 const webPort = process.env.PLAYWRIGHT_WEB_PORT ?? '5174';
 
+const testDir = './tests/e2e';
+const fixtureShard = process.env.PLAYWRIGHT_FIXTURE_SHARD;
+
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir,
+  ...(fixtureShard ? { testMatch: browserShard(testDir, fixtureShard) } : {}),
   workers: 1,
   projects: [
     {
@@ -13,6 +18,7 @@ export default defineConfig({
     },
   ],
   use: {
+    screenshot: 'only-on-failure',
     baseURL: `http://127.0.0.1:${webPort}`,
     viewport: { width: 1280, height: 900 },
   },

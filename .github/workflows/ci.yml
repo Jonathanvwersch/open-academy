@@ -28,7 +28,7 @@ jobs:
       - name: Test the installed engine package
         run: pnpm test:installed-engine
       - name: Install browser
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install --only-shell chromium
       - name: Test a generated course pack
         run: pnpm test:e2e:generated-pack
       - name: Upload browser failure details
@@ -48,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -58,8 +58,15 @@ jobs:
         run: pnpm labs:setup
       - name: Run unit and API tests
         env:
-          TEST_SHARD: ${{ matrix.shard }}/9
-        run: pnpm test --shard="$TEST_SHARD"
+          TEST_SHARD: ${{ matrix.shard }}/8
+        run: |
+          pnpm test:unit --shard="$TEST_SHARD" &
+          unit_pid=$!
+          api_status=0
+          pnpm test --project api --shard="$TEST_SHARD" || api_status=$?
+          unit_status=0
+          wait "$unit_pid" || unit_status=$?
+          (( api_status == 0 && unit_status == 0 ))
 
   browser:
     runs-on: ubuntu-latest
@@ -84,12 +91,12 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - name: Install browser
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install --only-shell chromium
       - name: Run browser tests
         if: matrix.suite == 'fixture'
         env:
-          TEST_SHARD: ${{ matrix.shard }}/${{ matrix.total }}
-        run: pnpm test:e2e --fully-parallel --shard="$TEST_SHARD" --reporter=list
+          PLAYWRIGHT_FIXTURE_SHARD: ${{ matrix.shard }}/${{ matrix.total }}
+        run: pnpm test:e2e --reporter=list
       - name: Test authored curriculum journeys
         if: matrix.suite == 'authored'
         env:

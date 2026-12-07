@@ -162,7 +162,7 @@ export const sourceLineAllowlist = {
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/tutor-sidebar.spec.ts': {
-    max: 3087,
+    max: 3073,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
 };
