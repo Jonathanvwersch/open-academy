@@ -10,10 +10,9 @@ export function registerSettingsRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
     return send(context, await deps.learner(context).settings());
   });
   api.get('/settings/tutoring-memory', async (context) => {
-    return send(
-      context,
-      await deps.learner(context).tutoringMemory({ query: context.req.query() }),
-    );
+    // Vercel forwards the catch-all rewrite's path parameter in the query string.
+    const { path: _rewritePath, ...query } = context.req.query();
+    return send(context, await deps.learner(context).tutoringMemory({ query }));
   });
   api.put('/settings/tutoring-memory', async (context) => {
     const body = await context.req.json().catch(() => null);

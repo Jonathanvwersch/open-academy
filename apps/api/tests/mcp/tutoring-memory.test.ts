@@ -49,6 +49,17 @@ afterAll(async () => {
   await db.$client.end();
 });
 
+test('settings loads learner memory through the Vercel API rewrite', async () => {
+  const { owner, browser } = await workspace();
+  const path = `${memoryPath}?path=settings%2Ftutoring-memory`;
+  const response = await browser(owner.browser, path, 'GET');
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({ preferences: {}, memories: [] });
+
+  const invalid = await browser(owner.browser, `${path}&kind=invalid`, 'GET');
+  expect(invalid.status).toBe(400);
+});
+
 test('a second OAuth app resumes a browser handoff the next day after a one-night review pause expires', async () => {
   const { app, owner, browser, setTime } = await workspace();
   const secondApp = await connect(app, 'allow', owner.browser);
@@ -87,7 +98,7 @@ test('a second OAuth app resumes a browser handoff the next day after a one-nigh
     });
     const tonight = await browser(
       owner.browser,
-      `${memoryPath}?${new URLSearchParams({ topic })}`,
+      `${memoryPath}?${new URLSearchParams({ topic, path: 'settings/tutoring-memory' })}`,
       'GET',
     );
     expect(await tonight.json()).toMatchObject({
