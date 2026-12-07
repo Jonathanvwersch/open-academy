@@ -1,15 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
-import { browserShard } from './scripts/ci/browser-shard.js';
 
 const apiPort = process.env.PLAYWRIGHT_API_PORT ?? '3002';
 const webPort = process.env.PLAYWRIGHT_WEB_PORT ?? '5174';
 
-const testDir = './tests/e2e';
-const fixtureShard = process.env.PLAYWRIGHT_FIXTURE_SHARD;
-
 export default defineConfig({
-  testDir,
-  ...(fixtureShard ? { testMatch: browserShard(testDir, fixtureShard) } : {}),
+  testDir: './tests/e2e',
   workers: 1,
   projects: [
     {

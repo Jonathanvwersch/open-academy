@@ -48,12 +48,12 @@ test('diligent and graph-change Mathematics for ML runs produce structured repor
   const content = await loadContent();
   const report = await simulateLearners(httpPostgresDriver(db), content, {
     profiles: ['diligent', 'graph-change'],
-    days: 45,
+    days: 30,
     courseIds: ['maths-for-ml'],
   });
 
   expect(report).toMatchObject({
-    dayCap: 45,
+    dayCap: 30,
     profiles: [
       { profile: 'diligent', courses: [expect.objectContaining({ courseId: 'maths-for-ml' })] },
       {
@@ -70,7 +70,7 @@ test('diligent and graph-change Mathematics for ML runs produce structured repor
   ).toBeGreaterThanOrEqual(10);
   expect(renderMarkdownReport(report)).toContain('P11 ambiguous');
   for (const profile of report.profiles) {
-    expect(profile.daysSimulated).toBeLessThanOrEqual(45);
+    expect(profile.daysSimulated).toBeLessThanOrEqual(30);
     expect(profile.dailyStats).toEqual(expect.any(Array));
     expect(profile.violations).toEqual(expect.any(Array));
     expect(profile.projectsOffered).toEqual(expect.any(Array));

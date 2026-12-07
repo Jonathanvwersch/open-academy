@@ -119,8 +119,29 @@ jobs:
       - name: Run browser tests
         if: matrix.suite == 'fixture'
         env:
-          PLAYWRIGHT_FIXTURE_SHARD: ${{ matrix.shard }}/${{ matrix.total }}
-        run: pnpm test:e2e --reporter=list
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: ${{ matrix.total }}
+        run: |
+          total=$((SHARD_COUNT * 2))
+          node scripts/wait-for-db.mjs
+          docker compose exec -T db createdb -U academy academy_test_parallel
+
+          run_browser() {
+            TEST_DATABASE_URL="postgres://academy:academy@127.0.0.1:5433/$1" \
+              PLAYWRIGHT_API_PORT="$2" PLAYWRIGHT_WEB_PORT="$3" \
+              pnpm exec playwright test --fully-parallel --shard="$4/$total" \
+                --output="test-results/shard-$4" --reporter=list
+          }
+
+          run_browser academy_test 3002 5174 "$SHARD_INDEX" &
+          browser_pid=$!
+          run_browser academy_test_parallel 3003 5175 "$((total + 1 - SHARD_INDEX))" &
+          parallel_browser_pid=$!
+          status=0
+          for pid in "$browser_pid" "$parallel_browser_pid"; do
+            wait "$pid" || status=1
+          done
+          exit "$status"
       - name: Test authored curriculum journeys
         if: matrix.suite == 'authored'
         env:

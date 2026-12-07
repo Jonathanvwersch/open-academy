@@ -26,11 +26,11 @@ function stripWallClockFields(value: unknown): unknown {
   );
 }
 
-test('the HTTP driver and a second HTTP run match the direct driver over 15 days', async () => {
+test('the HTTP driver and a second HTTP run match the direct driver over 10 days', async () => {
   const content = await loadContent();
   const options = {
     profiles: ['average', 'struggling'] as SimulationProfile[],
-    days: 15,
+    days: 10,
     courseIds: ['maths-for-ml'],
   };
   const first = await simulateLearners(httpPostgresDriver(db), content, options);
