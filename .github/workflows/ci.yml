@@ -112,6 +112,8 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      BROWSER_PROCESSES: ${{ matrix.suite == 'fixture' && 3 || 2 }}
     strategy:
       fail-fast: false
       matrix:
@@ -157,7 +159,9 @@ jobs:
           wait "$chromium_pid"
           wait "$web_pid"
           node scripts/wait-for-db.mjs
-          docker compose exec -T db createdb -U academy academy_test_parallel
+          for ((worker = 1; worker < BROWSER_PROCESSES; worker++)); do
+            docker compose exec -T db createdb -U academy "academy_test_$worker"
+          done
       - name: Run browser tests
         env:
           PLAYWRIGHT_PREBUILT_WEB: 1
@@ -166,7 +170,7 @@ jobs:
           SHARD_INDEX: ${{ matrix.shard }}
           SHARD_COUNT: ${{ matrix.total }}
         run: |
-          total=$((SHARD_COUNT * 2))
+          total=$((SHARD_COUNT * BROWSER_PROCESSES))
           if [[ "$SUITE" == authored ]]; then
             export PLAYWRIGHT_CONTENT_DIR=content
             export ACADEMY_CI_AUTHORED_FIXTURE=/tmp/academy-authored-fixture.bin
@@ -181,12 +185,18 @@ jobs:
                 --output="test-results/shard-$4" --reporter=list
           }
 
-          run_browser academy_test 3002 5174 "$SHARD_INDEX" &
-          browser_pid=$!
-          run_browser academy_test_parallel 3003 5175 "$((total + 1 - SHARD_INDEX))" &
-          parallel_browser_pid=$!
+          browser_pids=()
+          # Each process gets its own database and app servers. The first
+          # database was created when PostgreSQL started.
+          for ((worker = 0; worker < BROWSER_PROCESSES; worker++)); do
+            database=academy_test
+            if ((worker > 0)); then database="academy_test_$worker"; fi
+            run_browser "$database" "$((3002 + worker))" "$((5174 + worker))" \
+              "$((worker * SHARD_COUNT + SHARD_INDEX))" &
+            browser_pids+=("$!")
+          done
           status=0
-          for pid in "$browser_pid" "$parallel_browser_pid"; do
+          for pid in "${browser_pids[@]}"; do
             wait "$pid" || status=1
           done
           exit "$status"

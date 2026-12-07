@@ -27,7 +27,7 @@ for (const line of lines) {
   const group = groups.get(path) ?? { test: [], path, seconds: 0 };
   group.test.push(entry);
   const authoredOnly = suite === 'fixture' && title.includes('@authored');
-  group.seconds += authoredOnly ? 0.25 : (secondsByTest.get(key) ?? 1.5);
+  group.seconds += authoredOnly ? 0.25 : (secondsByTest.get(key) ?? 2);
   groups.set(path, group);
 }
 
