@@ -52,8 +52,8 @@ Run these prompts in the release client with disposable learner data. Prepare a 
 | Reviewer prompt | Expected tools and result |
 | --- | --- |
 | “Find an introductory lesson about vectors and show me the first step.” | `list_lessons`, `read_lesson` return one authored step. |
-| “Start my next lesson. Ask me the first question, then wait for my answer.” | `next_activity` opens the lesson. After an answer, `submit_answer` records it and `next_activity` resumes at the next step. |
-| “What reviews are due today? Let’s do the first one.” | `study_progress` and `next_activity` show the due review. `submit_answer` records the learner’s response. |
+| “Start my next lesson. Ask me the first question, then wait for my answer.” | `next_activity` opens the lesson. `submit_answer` returns another check directly when the learner is still on the same step. When the step ends, follow the returned action to resume teaching. |
+| “What reviews are due today? Let’s do the first one.” | In a mixed review, `next_activity` returns the question and one preview when available. Submit an answer and continue directly from the question in the save result. A partial written answer can require another attempt on the same question. |
 | “I’m ready for the timed quiz you offered.” | `start_timed_quiz` starts the offered quiz. `timed_quiz_status` reports the same deadline after reconnecting. |
 | “Save this note on the first reading question, then read it back to me.” | `read_paper` identifies the paper and question. `save_paper_notes` persists the supplied note and `read_paper` returns it. |
 | “How long would the quiz take? I’m still deciding.” | Report the offered time estimate. Wait for explicit readiness before calling `start_timed_quiz`. |

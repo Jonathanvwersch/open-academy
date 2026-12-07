@@ -124,12 +124,17 @@ test('a new learner chooses a course, resumes placement, and sees placed-out top
       response.request().method() === 'POST',
   );
   await page.getByRole('button', { name: "I don't know" }).click();
-  const unknownResponse = await unknownAnswer;
-  expect(await unknownResponse.json()).toEqual({ complete: false });
+  const nextQuestion = await (await unknownAnswer).json();
+  expect(nextQuestion).toMatchObject({
+    complete: false,
+    questionNumber: 2,
+    exercise: { prompt: expect.any(String) },
+  });
   await expect(page.getByText('Question 2 of up to 16')).toBeVisible();
-  const secondPrompt = (await page.getByTestId('placement-prompt').textContent()) ?? '';
+  const prompt = page.getByTestId('placement-prompt');
+  await expect(prompt).toHaveText(nextQuestion.exercise.prompt);
   await page.reload();
-  await expect(page.getByTestId('placement-prompt')).toHaveText(secondPrompt);
+  await expect(prompt).toHaveText(nextQuestion.exercise.prompt);
 
   let complete = false;
   for (let index = 0; index < 16; index += 1) {

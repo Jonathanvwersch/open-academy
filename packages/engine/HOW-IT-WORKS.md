@@ -285,6 +285,10 @@ A _withdrawn_ grant gives no credit.
 
 [Ours] The engine builds a hint prompt from the exercise, its authored hints, recent mistakes and any prior answer. It sends the solution only after a final answer. When MCP cannot get an authored hint, the connected tutor can supply a short hint of its own. The engine records that hint as help for the current practice or review question.
 
+[Ours] During a fixed-order review, the tutor loads the current question and one upcoming question together. It can show an independent question while saving a choice or a written self-check that meets every scored criterion. An outstanding self-check or retry keeps the learner on the current question. The engine checks the session, exercise order and attempt number before accepting an answer from a buffered turn. A quiz follow-up can show the first question of the next review activity early. The active review must finish before the connected AI can save an answer to the preview.
+
+[Ours] A placement answer can change which question comes next. The engine selects that question after grading and returns it with the save. It also returns the next recorded check when a learner studying in chat needs another check on the same lesson step. When the learner passes the step, teaching resumes before the next check.
+
 [Ours] For an explain answer, the host judges the text with the authored rubric. The engine scores the returned criteria and uses its grader if the host cannot judge the answer.
 
 [Ours] The engine compares a submitted formula with the answer key at sampled values. It checks each variable at both ends of its declared range or at each value in its list. It also checks both variables in each pair together, using the ends of their ranges or lists. It holds the remaining variables at their middle values. It also checks random combinations. It skips a sample if any part of the answer key has no finite real value. The submitted formula must have finite real values at every step on the remaining samples. A later calculation cannot hide an earlier division by zero.

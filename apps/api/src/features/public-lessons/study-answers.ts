@@ -1,8 +1,13 @@
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
-import type { AttemptResponse, SessionPayload } from '@open-academy/engine/api';
+import type {
+  AttemptResponse,
+  LessonRunAnswerPayload,
+  SessionPayload,
+} from '@open-academy/engine/api';
 import { z } from 'zod';
 import { presentLessonQuiz } from './lesson-quiz-turn.js';
-import { presentQuiz } from './study-activity.js';
+import { answerPlacementTurn } from './placement-turn.js';
+import { lessonCheckTurn, presentQuiz, sessionTurn } from './study-activity.js';
 import { resumeAfterSavedAnswer } from './tutoring.js';
 
 const id = z.string().min(1).max(256);
@@ -30,6 +35,7 @@ export const target = z.discriminatedUnion('kind', [
   }),
   z.strictObject({
     kind: z.literal('exercise'),
+    sessionId: rowId.optional(),
     exerciseId: id,
     activityId: rowId,
     mode: practiceMode,
@@ -66,6 +72,7 @@ export async function submit(
           answer,
           mcpSubmission: confirmed ? 'confirmed' : 'submit',
         }),
+        to,
       );
     case 'lesson_quiz':
       return presentLessonQuiz(
@@ -75,7 +82,7 @@ export async function submit(
     case 'explain_it':
       return submitExplanation(learner, to, answer);
     case 'exercise':
-      return learner.exerciseAttempt({ body: { ...to, answer } });
+      return submitExercise(learner, to, answer);
     case 'timed_quiz':
       return presentQuiz(
         learner.answerTimedQuiz({
@@ -84,11 +91,44 @@ export async function submit(
         }),
       );
     case 'placement':
-      return learner.placementAnswer({
-        placementId: to.placementId,
-        body: { exerciseId: to.exerciseId, answer },
-      });
+      return answerPlacementTurn(learner, to.placementId, { exerciseId: to.exerciseId, answer });
   }
+}
+
+async function submitExercise(
+  learner: EngineLearner,
+  question: Extract<z.infer<typeof target>, { kind: 'exercise' }>,
+  answer: z.infer<typeof answerSchema>,
+): Promise<EngineResult> {
+  const result = await learner.exerciseAttempt({ body: { ...question, answer } });
+  const { sessionId, activityId } = question;
+  if (!sessionId) return result;
+  const feedback = result.body as AttemptResponse;
+  const resume = { sessionId, next: 'next_activity', arguments: { sessionId }, upNext: null };
+  if (result.status === 409)
+    return {
+      ...result,
+      body: {
+        ...feedback,
+        ...resume,
+        guidance:
+          'Discard the cached question and resume this session. Never apply the submitted answer to a different question.',
+      },
+    };
+  if (result.status >= 400 || !feedback.attemptId) return result;
+  // The attempt has committed. A failure to read the continuation must still return its receipt.
+  const next = await sessionTurn(learner, sessionId, { afterAnswerActivityId: activityId }).catch(
+    () => undefined,
+  );
+  return {
+    ...result,
+    body: {
+      ...feedback,
+      saved: true,
+      upNext: null,
+      ...(next && next.status < 400 ? (next.body as Record<string, unknown>) : resume),
+    },
+  };
 }
 
 async function submitExplanation(
@@ -122,18 +162,29 @@ async function submitExplanation(
   };
 }
 
-function savedLessonAnswer(result: EngineResult): EngineResult {
+function savedLessonAnswer(
+  result: EngineResult,
+  target: z.infer<typeof lessonProblem>,
+): EngineResult {
   if (result.status >= 400) return resumeAfterSavedAnswer(result);
-  const { state, ...feedback } = result.body as {
-    state?: { points: unknown; xpEarned: number };
-  };
-  // Refresh after saving to find the next activity. Do not send the next question as feedback.
+  const { state, ...feedback } = result.body as LessonRunAnswerPayload;
+  const last = state?.lastAnsweredProblem;
+  const question = state?.pendingProblem;
+  const sameStep =
+    state?.status === 'in_progress' &&
+    !state.halted &&
+    last?.id === target.problemId &&
+    !last.practiceOnly &&
+    !state.pendingPracticeProblem &&
+    question &&
+    !question.mcpSubmissionHeld &&
+    question.knowledgePointId === last.knowledgePointId;
   return {
     ...result,
     body: {
       ...feedback,
       progress: state && { points: state.points, xpEarned: state.xpEarned },
-      next: 'next_activity',
+      ...(sameStep ? lessonCheckTurn(state, question, target) : { next: 'next_activity' }),
     },
   };
 }

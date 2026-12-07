@@ -1,3 +1,4 @@
+import type { SessionActivity } from '../api/sessions.js';
 import type { ContentIndex, IndexedExercise } from '../course/types.js';
 import { isExplainItBeforeQuiz } from '../lessons/initial-learn-progress.js';
 import {
@@ -10,7 +11,7 @@ import { LESSON_EXPLANATION_XP, localDateKey } from '../progress/xp.js';
 import type { Attempt } from '../store/core-store.js';
 import type { FlowStore } from '../store/flow-store.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
-import type { Activity } from '../store/session-store.js';
+import type { Activity, Session as StoredSession } from '../store/session-store.js';
 import { hintsSincePreviousAttempt } from './hint-evidence.js';
 import { calculateCredit } from './mastery.js';
 import { applyMastery } from './mastery-service.js';
@@ -25,12 +26,13 @@ import type { GradedBy, MasteryRecord } from './types.js';
 
 export type ExerciseSubmission = {
   activityId?: string;
+  sessionId?: string;
   mode: Attempt['mode'];
   answer: unknown;
   durationMs?: number;
 };
 
-type Session = { id: string; activities: Activity[] };
+type Session = Pick<StoredSession, 'id' | 'status' | 'plan'> & { activities: Activity[] };
 type LoadSession = (id: string) => Promise<Session | undefined>;
 
 export async function prepareExerciseAttempt(
@@ -48,6 +50,29 @@ export async function prepareExerciseAttempt(
   const activity = session?.activities.find((item) => item.id === input.activityId);
   if (input.activityId && !activity) {
     return { kind: 'not_found' as const, body: { error: 'Activity not found' } };
+  }
+  if (input.sessionId !== undefined) {
+    const progress = activity?.progress as SessionActivity['progress'] | undefined;
+    const currentId = activity?.exerciseIds.find(
+      (id) => !progress?.completedExerciseIds?.includes(id),
+    );
+    // A quiz follow-up may preview a planned review before the active review saves.
+    const waitingForActiveReview =
+      activity?.status === 'planned' &&
+      (session?.plan as { quizFollowUp?: string } | undefined)?.quizFollowUp &&
+      session?.activities.some((row) => row.status === 'in_progress');
+    if (
+      session?.id !== input.sessionId ||
+      session.status !== 'active' ||
+      (activity?.status !== 'planned' && activity?.status !== 'in_progress') ||
+      currentId !== exercise.id ||
+      waitingForActiveReview
+    ) {
+      return {
+        kind: 'conflict' as const,
+        body: { error: 'This is not the current exercise. Refresh the activity before answering.' },
+      };
+    }
   }
   if (input.mode === 'review' && !input.activityId) {
     return { kind: 'invalid' as const, body: { error: 'Review attempts need a review activity.' } };

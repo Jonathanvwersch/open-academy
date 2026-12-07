@@ -9,6 +9,27 @@ import { pack, privateLesson } from './schemas.js';
 
 export class DraftError extends Error {}
 export type DraftAccess = { db: Database; userId: string; author: boolean; now: () => Date };
+
+function privateLessonTurn(
+  lesson: z.infer<typeof privateLesson>,
+  id: string,
+  revision: number,
+  attempt: number,
+) {
+  const index = (attempt - 1) % lesson.questions.length;
+  const present = (offset: number) => {
+    const { prompt, options } = lesson.questions[index + offset];
+    return { question: { prompt, options }, target: { id, revision, attempt: attempt + offset } };
+  };
+  return {
+    attempt,
+    ...present(0),
+    upNext:
+      index + 1 < lesson.questions.length ? { ...present(1), canPresentWhileSaving: true } : null,
+    next: 'answer_private_lesson',
+  };
+}
+
 export function draftLibrary({ db, userId, author, now }: DraftAccess) {
   const own = (id: string) => and(eq(courseDrafts.id, id), eq(courseDrafts.userId, userId));
   const writeAuthor = () => {
@@ -60,7 +81,6 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
     }
     if (draft.kind !== 'lesson') throw new DraftError('Draft unavailable.');
     const lesson = privateLesson.parse(draft.document);
-    const question = lesson.questions[draft.attempts % lesson.questions.length];
     return {
       id,
       revision: draft.revision,
@@ -69,9 +89,8 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
       objective: lesson.objective,
       explanation: lesson.explanation,
       workedExample: lesson.workedExample,
-      attempt: draft.attempts + 1,
       dueAt: draft.dueAt,
-      question: { prompt: question.prompt, options: question.options },
+      ...privateLessonTurn(lesson, id, draft.revision, draft.attempts + 1),
     };
   }
   async function checked(id: string, revision: number) {
@@ -142,7 +161,16 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
         )
         .returning({ id: courseDrafts.id });
       if (!changed.length) throw new DraftError('The question has changed. Reopen this lesson.');
-      return { correct, feedback: question.feedback, dueAt };
+      return {
+        id,
+        revision,
+        correct,
+        feedback: question.feedback,
+        dueAt,
+        ...(attempt % lesson.questions.length === 0
+          ? { question: null, upNext: null, next: null, passComplete: true }
+          : privateLessonTurn(lesson, id, revision, attempt + 1)),
+      };
     },
     async fromLesson(id: string, revision: number) {
       writeAuthor();

@@ -3,6 +3,7 @@ import { studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { currentLesson } from './current-lesson.js';
 import { presentLessonQuiz } from './lesson-quiz-turn.js';
+import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
 import { nextActivity, presentQuiz, type StudyAccess } from './study-activity.js';
 import { answer, lessonProblem, submit, target, updateLessonAnswer } from './study-answers.js';
 import { read, studyTool, update, write } from './study-tool-registry.js';
@@ -127,7 +128,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'next_activity',
     'Continue studying',
-    'Start or resume study. For a lesson this defaults to teaching. Use current_lesson to work through the authored sections and worked example. Set lessonMode to check only when the learner is ready for the recorded question or explicitly asks to skip ahead. Refresh after an answer before saying what comes next. This returns Explain it separately from the quiz.',
+    'Start or resume study. If submit_answer already returned a question, use it directly. For a lesson this defaults to teaching. Use current_lesson to work through the authored sections and worked example. Set lessonMode to check only when the learner is ready for the recorded question or explicitly asks to skip ahead. Follow the returned next action at stage boundaries. This returns Explain it separately from the quiz.',
     z.strictObject({
       sessionId: rowId.optional(),
       lessonMode,
@@ -143,7 +144,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'submit_answer',
     'Submit an answer',
-    'Grade the learner’s own answer and save it. Use the question target. If the learner asked not to submit a lesson check, first call hold_lesson_answer. Only set confirmed after the learner explicitly says to submit the held answer. Record material help with explain_lesson_problem instead of submitting a coached answer. For a lesson quiz, this returns the current question and one buffered upNext after saving. Continue from this result without another next_activity call. Use a savedAnswers target to revise an answer if the learner asks. Send timed answers immediately.',
+    'Grade and save the learner’s own answer using its current target. Submit a clear answer in the same turn unless the learner asks you to hold it. When upNext.canPresentWhileSaving is true, start with the buffered question and save the previous answer in the same turn. If the host waits for the save, use the returned question immediately. Skip standalone submission updates and extra next_activity calls when you already have the question. Treat an early preview as provisional and confirm its target from the result before submitting any answer to it. Follow the returned action on a retry, conflict or activity boundary. For a held lesson check, call hold_lesson_answer and only set confirmed when the learner explicitly says to submit. Record material help with explain_lesson_problem. Use a savedAnswers target to revise a lesson quiz answer on request. Send timed answers immediately.',
     z.strictObject({ target, answer, confirmed: z.literal(true).optional() }),
     write,
     (l, a) => submit(l, a.target, a.answer, a.confirmed),
@@ -356,17 +357,17 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
       const next = await l.placementNext(a);
       return next.status === 200 && (next.body as { complete?: boolean }).complete
         ? l.placementResults(a)
-        : next;
+        : presentPlacement(next, a.placementId);
     },
   );
   tool(
     'placement_unknown',
     'Mark a placement answer unknown',
-    'Record that the learner does not know this placement question.',
+    'Record that the learner does not know this placement question and present the returned next exercise.',
     z.strictObject({ placementId: rowId, exerciseId: id }),
     write,
     (l, { placementId, exerciseId }) =>
-      l.placementAnswer({ placementId, body: { exerciseId, dontKnow: true } }),
+      answerPlacementTurn(l, placementId, { exerciseId, dontKnow: true }),
   );
   tool(
     'read_paper',

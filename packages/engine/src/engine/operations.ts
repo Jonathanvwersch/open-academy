@@ -11,7 +11,6 @@ import { readExercise } from '../course/exercise-reads.js';
 import { getLearnHome } from '../course/learn-home.js';
 import { conceptDetail, planWeek, studyMap } from '../course/learning-reads.js';
 import { restartTopic, updateLearningFocus } from '../course/progress-commands.js';
-import { serializeExercise } from '../course/serialize.js';
 import type { GradeResult } from '../lessons/grading/types.js';
 import {
   readLesson,
@@ -46,7 +45,12 @@ import {
 } from '../quizzes/quiz-commands.js';
 import { readTimedQuizReview } from '../quizzes/quiz-run-state.js';
 import { tutorContextOperation } from '../tutor/context.js';
-import { exerciseAttempt, placementAnswer, placementCommand } from './attempts.js';
+import {
+  exerciseAttempt,
+  placementAnswer,
+  placementCommand,
+  placementResponse,
+} from './attempts.js';
 import { createSessionOperation } from './create-session.js';
 import { lessonOperation } from './lessons.js';
 import type { EngineLearnerRepository } from './repository.js';
@@ -300,9 +304,7 @@ export async function runEngineOperation(
       const run = await getPlacementRun(store, userId, operation.placementId);
       if (!run) return respond({ error: 'Placement not found' }, 404);
       const next = await placementNext(store, userId, run, content);
-      return respond(
-        next.complete ? next : { ...next, exercise: serializeExercise(next.exercise, userId) },
-      );
+      return placementResponse(next, userId);
     }
     case 'placementAnswer':
       return placementAnswer(request, operation.placementId, operation.body);

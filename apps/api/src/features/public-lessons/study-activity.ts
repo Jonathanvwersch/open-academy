@@ -1,6 +1,7 @@
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
 import type { LessonRunPayload, QuizPayload, SessionPayload } from '@open-academy/engine/api';
 import { lessonQuizTurn } from './lesson-quiz-turn.js';
+import { sessionQuestionTurn } from './session-question-turn.js';
 import { tutoring } from './tutoring.js';
 
 export type StudyAccess = {
@@ -23,6 +24,34 @@ export function endedSession(sessionId: string, session: SessionPayload): Engine
       ? 'When the learner wants to resume this lesson, call study_topic with the returned arguments. It opens the topic at its saved progress.'
       : 'The source session has ended. When the learner wants to keep studying, call next_activity without a session ID for their current work.',
   });
+}
+
+type LessonState = NonNullable<LessonRunPayload['run']>;
+
+export function lessonCheckTurn(
+  run: LessonState,
+  question: NonNullable<LessonState['pendingProblem'] | LessonState['pendingPracticeProblem']>,
+  { activityId, conceptId }: { activityId: string; conceptId: string },
+) {
+  const point = run.currentPoint;
+  return {
+    activityId,
+    conceptId,
+    stage: 'lesson_question',
+    questionType:
+      run.pendingPracticeProblem?.id === question.id
+        ? 'extra_practice'
+        : 'applicationCheck' in question && question.applicationCheck
+          ? 'application_check'
+          : 'step_check',
+    stepProgress: run.points.find(({ id }) => id === question.knowledgePointId),
+    tutoring: tutoring('lesson'),
+    teaching: point && { id: point.id, title: point.title },
+    submissionHeld: question.mcpSubmissionHeld ?? false,
+    question: question.exercise,
+    target: { kind: 'lesson', activityId, conceptId, problemId: question.id },
+    next: 'submit_answer',
+  };
 }
 
 export async function presentQuiz(operation: Promise<EngineResult>): Promise<EngineResult> {
@@ -80,12 +109,41 @@ export async function nextActivity(
     id: string;
     reviewActivityId?: string;
   };
+  return sessionTurn(learner, sessionId, { reviewActivityId, lessonMode });
+}
+
+export async function sessionTurn(
+  learner: EngineLearner,
+  sessionId: string,
+  {
+    reviewActivityId,
+    afterAnswerActivityId,
+    lessonMode = 'teach',
+  }: {
+    reviewActivityId?: string;
+    afterAnswerActivityId?: string;
+    lessonMode?: 'teach' | 'check';
+  },
+): Promise<EngineResult> {
   const state = await learner.session({ sessionId });
   if (state.status >= 400) return state;
   const session = state.body as SessionPayload;
   const ended = endedSession(sessionId, session);
+  if (ended && afterAnswerActivityId) {
+    const { status: sessionStatus, ...turn } = ended.body as Record<string, unknown>;
+    return ok({ ...turn, sessionStatus });
+  }
   if (ended) return ended;
-  const currentId = reviewActivityId ?? session.current.activityId;
+  // Explicitly requested reviews can be open alongside the scheduled activity.
+  const continuing =
+    afterAnswerActivityId &&
+    session.activities.find(
+      (row) =>
+        row.id === afterAnswerActivityId &&
+        (row.status === 'planned' || row.status === 'in_progress') &&
+        session.current.openableIds.includes(row.id),
+    );
+  const currentId = reviewActivityId ?? (continuing ? continuing.id : session.current.activityId);
   const activity = session.activities.find((row) => row.id === currentId);
   if (!activity && session.current.deferredReviewId)
     return ok({
@@ -97,6 +155,20 @@ export async function nextActivity(
     });
   if (!activity)
     return ok({ stage: 'session_complete', sessionId, xp: session.xp, next: 'end_session' });
+  // Crossing into a different workflow can start a lesson or advance a saved final.
+  // Let its own entry point handle that transition after returning the grade.
+  if (
+    afterAnswerActivityId &&
+    (activity.kind === 'mixed_quiz' ||
+      !activity.exerciseId ||
+      (activity.kind === 'learn' &&
+        (activity.id !== afterAnswerActivityId ||
+          activity.lessonRunner ||
+          session.current.completedFinalId === activity.id ||
+          (!activity.progress.lessonViewed && !activity.progress.lessonRunnerContinued))))
+  ) {
+    return ok({ sessionId, next: 'next_activity', arguments: { sessionId } });
+  }
   const activityId = activity.id;
   const conceptId = activity.conceptId;
   const ref = {
@@ -137,34 +209,16 @@ export async function nextActivity(
     if (!run) return { status: 409, body: { error: 'Lesson could not be started.' } };
     const question = run.pendingPracticeProblem ?? run.pendingProblem;
     if (question) {
-      const stepProgress = run.points.find(({ id }) => id === question.knowledgePointId);
-      const point = run.currentPoint;
-      const teaching = point && { id: point.id, title: point.title };
+      const check = lessonCheckTurn(run, question, { activityId, conceptId });
       if (lessonMode === 'teach' && !run.pendingPracticeProblem)
         return ok({
           ...ref,
           stage: 'lesson_walkthrough',
-          teaching,
-          stepProgress,
+          teaching: check.teaching,
+          stepProgress: check.stepProgress,
           next: 'current_lesson',
         });
-
-      return ok({
-        ...ref,
-        stage: 'lesson_question',
-        questionType: run.pendingPracticeProblem
-          ? 'extra_practice'
-          : run.pendingProblem?.applicationCheck
-            ? 'application_check'
-            : 'step_check',
-        stepProgress,
-        tutoring: tutoring('lesson'),
-        teaching,
-        submissionHeld: question.mcpSubmissionHeld ?? false,
-        question: question.exercise,
-        target: { kind: 'lesson', activityId, conceptId, problemId: question.id },
-        next: 'submit_answer',
-      });
+      return ok({ ...ref, ...check });
     }
     const current = run.quiz.current;
     if (current) return ok({ ...ref, ...lessonQuizTurn(current, { activityId, conceptId }) });
@@ -233,36 +287,24 @@ export async function nextActivity(
         });
   }
   if (activity.exerciseId) {
-    const exercise = await learner.exercise({ id: activity.exerciseId });
-    const explainIt =
-      activity.kind === 'learn' &&
-      activity.progress.lessonRunnerContinued &&
-      (exercise.body as { type?: string } | null)?.type === 'explain';
-    const mode =
-      activity.kind === 'quick_check'
-        ? 'assessment'
-        : ['review', 'multistep'].includes(activity.kind)
-          ? 'review'
-          : 'practice';
-    return exercise.status >= 400
-      ? exercise
-      : ok({
-          ...ref,
-          stage: explainIt ? 'explain_it' : 'question',
-          tutoring: tutoring(explainIt ? 'explain_it' : mode),
-          context: activity.multistep,
-          question: exercise.body,
-          target: {
-            ...(explainIt ? { kind: 'explain_it', sessionId } : { kind: 'exercise', mode }),
-            activityId,
-            exerciseId: activity.exerciseId,
-            expectedAttempt:
-              activity.lastAttempt?.exerciseId === activity.exerciseId
-                ? (activity.lastAttempt.attemptNo ?? 0) + 1
-                : 1,
-          },
-          next: 'submit_answer',
-        });
+    // Quiz follow-ups can have one question per review activity. Keep a single
+    // preview across those activities and let the save confirm the new target.
+    const nextPlanned =
+      session.quizFollowUp &&
+      activity.kind === 'review' &&
+      activity.id === session.current.activityId &&
+      !session.activities.some((row) => row.id !== activity.id && row.status === 'in_progress')
+        ? session.activities
+            .filter((row) => row.id !== activity.id && row.status === 'planned')
+            .sort((left, right) => left.idx - right.idx)[0]
+        : undefined;
+    return sessionQuestionTurn(
+      learner,
+      sessionId,
+      activity,
+      activity.exerciseId,
+      nextPlanned?.kind === 'review' ? nextPlanned : undefined,
+    );
   }
   if (activity.kind === 'paper')
     return ok({

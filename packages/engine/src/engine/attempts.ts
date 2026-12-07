@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { emptyAnswerMessage } from '../api/answer-validation.js';
+import { serializeExercise } from '../course/serialize.js';
 import { isTemplate } from '../course/templates.js';
 import type { IndexedExercise } from '../course/types.js';
 import { answerOptionsFor } from '../lessons/answer-options.js';
@@ -20,6 +21,7 @@ export async function exerciseAttempt(
     .object({
       exerciseId: z.string(),
       activityId: z.string().optional(),
+      sessionId: z.string().optional(),
       answer: z.unknown(),
       mode: z.enum(['practice', 'assessment', 'diagnostic', 'review']).default('practice'),
       durationMs: z.number().int().nonnegative().optional(),
@@ -27,53 +29,70 @@ export async function exerciseAttempt(
     })
     .safeParse(input);
   if (!body.success) return respond({ error: 'Invalid attempt' }, 400);
-  if (body.data.expectedAttempt !== undefined) {
-    return request.store.transaction(async (tx) => {
-      await tx.lockLearner(request.userId, 'no_key_update');
-      return submitExercise(
-        { ...request, store: tx, repo: request.freshRepo(tx, true) },
-        body.data,
-      );
-    });
-  }
-  return submitExercise(request, body.data);
-}
-
-async function submitExercise(
-  request: EngineRequest,
-  input: {
-    exerciseId: string;
-    activityId?: string;
-    answer: unknown;
-    mode: 'practice' | 'assessment' | 'diagnostic' | 'review';
-    durationMs?: number;
-    expectedAttempt?: number;
-  },
-): Promise<EngineResult> {
-  const index = request.content;
-  const exercise = index.exercisesById.get(input.exerciseId);
+  const submission = body.data;
+  const exercise = request.content.exercisesById.get(submission.exerciseId);
   if (!exercise) return respond({ error: 'Exercise not found' }, 404);
-  const emptyMessage = emptyAnswerMessage(exercise.type, input.answer);
+  const emptyMessage = emptyAnswerMessage(exercise.type, submission.answer);
   if (emptyMessage) return respond({ error: emptyMessage }, 422);
   if (isTemplate(exercise)) {
     return respond({ error: 'Template exercises must be answered through a lesson run.' }, 400);
   }
-  const { store, userId, repo } = request;
-  const prepared = await prepareExerciseAttempt(store, userId, index, exercise, input, (id) =>
-    repo.session(id),
-  );
-  if (prepared.kind !== 'ready') {
-    return respond(
-      prepared.body,
-      prepared.kind === 'not_found' ? 404 : prepared.kind === 'conflict' ? 409 : 400,
+
+  const prepare = async (context: EngineRequest, expected: number | undefined) => {
+    const attempt = await prepareExerciseAttempt(
+      context.store,
+      context.userId,
+      context.content,
+      exercise,
+      submission,
+      (id) => context.repo.session(id),
     );
+    if (attempt.kind !== 'ready') {
+      return respond(
+        attempt.body,
+        attempt.kind === 'not_found' ? 404 : attempt.kind === 'conflict' ? 409 : 400,
+      );
+    }
+    if (expected !== undefined && expected !== attempt.attemptNo)
+      return respond(
+        { error: 'This answer was already recorded. Get the current activity before retrying.' },
+        409,
+      );
+    return attempt;
+  };
+
+  const needsLock = submission.activityId !== undefined || submission.expectedAttempt !== undefined;
+  let pregraded: { attemptNo: number; grade: EngineGradeResult } | undefined;
+  if (needsLock && request.judgeExplanation && exercise.type === 'explain') {
+    // The browser grader takes its own learner lock to account for tutor usage.
+    // Check eligibility before invoking it, then verify the same attempt under the write lock.
+    const attempt = await prepare(request, submission.expectedAttempt);
+    if ('status' in attempt) return attempt;
+    pregraded = {
+      attemptNo: attempt.attemptNo,
+      grade: await gradeAttempt(request, exercise, submission.answer),
+    };
   }
-  if (input.expectedAttempt !== undefined && input.expectedAttempt !== prepared.attemptNo)
-    return respond(
-      { error: 'This answer was already recorded. Get the current activity before retrying.' },
-      409,
-    );
-  const result = await gradeAttempt(request, exercise, input.answer);
+  const save = async (context: EngineRequest) => {
+    const attempt = await prepare(context, pregraded?.attemptNo ?? submission.expectedAttempt);
+    if ('status' in attempt) return attempt;
+    const grade = pregraded?.grade ?? (await gradeAttempt(context, exercise, submission.answer));
+    return finishExerciseAttempt(context, attempt, grade);
+  };
+  if (!needsLock) return save(request);
+  return request.store.transaction(async (tx) => {
+    await tx.lockLearner(request.userId, 'no_key_update');
+    return save({ ...request, store: tx, repo: request.freshRepo(tx, true) });
+  });
+}
+
+async function finishExerciseAttempt(
+  request: EngineRequest,
+  prepared: Extract<Awaited<ReturnType<typeof prepareExerciseAttempt>>, { kind: 'ready' }>,
+  result: EngineGradeResult,
+): Promise<EngineResult> {
+  const { exercise, input } = prepared;
+  const { store, repo } = request;
   const rubricForFeedback =
     exercise.type === 'explain' && 'rubric' in result && Array.isArray(result.rubric)
       ? rubricFeedbackWithScoredFlags(exercise.rubric, result.rubric)
@@ -203,6 +222,15 @@ const placementAnswerBody = z.union([
   z.object({ exerciseId: z.string(), answer: z.unknown(), durationMs }),
 ]);
 
+export function placementResponse(
+  next: Awaited<ReturnType<typeof answerPlacement>>,
+  userId: string,
+) {
+  return respond(
+    next.complete ? next : { ...next, exercise: serializeExercise(next.exercise, userId) },
+  );
+}
+
 export async function placementAnswer(
   request: EngineRequest,
   placementId: string,
@@ -234,6 +262,9 @@ export async function placementAnswer(
       grade = { status: 'graded', correct: 0, credit: 0, feedback: '', graded_by: 'self' };
     }
     if (grade.status !== 'graded') return respond({ error: 'Answer could not be graded' }, 422);
-    return respond(await answerPlacement(tx, placementCommand(request), prepared, grade));
+    return placementResponse(
+      await answerPlacement(tx, placementCommand(request), prepared, grade),
+      request.userId,
+    );
   });
 }

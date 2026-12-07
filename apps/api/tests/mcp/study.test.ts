@@ -451,19 +451,12 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
   }
 }, 90_000);
 
-test('the connector handles course placement, paper notes and local project evidence', async () => {
+test('the connector handles paper notes and local project evidence', async () => {
   clock = new Date('2026-01-08T12:00:00Z');
   const app = await server();
   const learner = await connect(app);
   const client = await learner.open();
   try {
-    const plan = await data(client, 'study_progress', { view: 'plan' });
-    expect(plan.activeSessionId).toBeNull();
-    const { id: placementId } = await data(client, 'start_placement', { courseId: 'maths-for-ml' });
-    const question = await data(client, 'placement_question', { placementId });
-    expect(question.exercise.prompt).toBeTruthy();
-    expect(question.tutoring.mode).toBe('placement');
-    await data(client, 'placement_unknown', { placementId, exerciseId: question.exercise.id });
     await data(client, 'start_course', { courseId: 'ml-foundations' });
     const papers = await data(client, 'read_paper');
     const paperId = papers.units.flatMap((unit: { papers: { id: string }[] }) => unit.papers)[0].id;

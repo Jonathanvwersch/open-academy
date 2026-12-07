@@ -31,7 +31,12 @@ export function lessonQuizTurn(quiz: LessonQuiz, ref: LessonQuizRef) {
         ...present(current),
         stage: 'lesson_quiz' as const,
         tutoring: tutoring('lesson_quiz'),
-        upNext: upcoming ? present(upcoming) : null,
+        upNext: upcoming
+          ? {
+              ...present(upcoming),
+              canPresentWhileSaving: current.item.exercise?.type !== 'explain',
+            }
+          : null,
         next: 'submit_answer' as const,
       }
     : {
