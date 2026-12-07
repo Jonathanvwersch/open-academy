@@ -21,8 +21,11 @@ test('the demo paper reader copies context for a connected AI chat', async ({
   if ((await guide.getAttribute('aria-expanded')) === 'true') await guide.click();
   const firstPage = page.locator('[data-page="1"] .react-pdf__Page__textContent').first();
   await expect(firstPage).toContainText('Fixture page one');
-  const width = page.viewportSize()?.width;
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('paper-ai-prompt.png') });
   await firstPage.selectText();
   await firstPage.dispatchEvent('mouseup');

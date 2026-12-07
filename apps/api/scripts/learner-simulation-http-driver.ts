@@ -82,14 +82,25 @@ class HttpPostgresDriver implements SimulatorDriver {
   async call(operation: SimulatorOperation, now: Date): Promise<ApiResult> {
     const { method, path, body } = httpRequestFor(operation);
     this.now = now;
-    const random = this.randomness.next({ method, path, body }, now);
-    const originalRandom = Math.random;
-    Math.random = random;
     const headers = new Headers({
       'X-Now': now.toISOString(),
       'X-Time-Zone': this.timeZone,
     });
-    if (this.cookie) headers.set('cookie', this.cookie);
+    if (!this.cookie) {
+      const demo = await this.app.request('http://academy.local/api/auth/demo', {
+        method: 'POST',
+        headers,
+      });
+      const cookie = demo.headers.get('set-cookie');
+      if (!demo.ok || !cookie?.startsWith('academy_demo=')) {
+        throw new Error(`Could not start the simulation's demo learner (${demo.status}).`);
+      }
+      this.cookie = cookie.split(';', 1)[0];
+    }
+    headers.set('cookie', this.cookie);
+    const random = this.randomness.next({ method, path, body }, now);
+    const originalRandom = Math.random;
+    Math.random = random;
     if (body !== undefined) headers.set('content-type', 'application/json');
     const trace: ImplicitRepetitionTraceEvent[] = [];
     setImplicitRepetitionTrace((event) => trace.push(event));

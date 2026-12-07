@@ -18,6 +18,10 @@ export function googleSignIn(clientId: string, keys: Parameters<typeof jwtVerify
       return {
         subject: payload.sub,
         name: typeof payload.name === 'string' ? payload.name : 'Learner',
+        email:
+          payload.email_verified === true && typeof payload.email === 'string'
+            ? payload.email
+            : undefined,
       };
     },
   };

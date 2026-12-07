@@ -177,7 +177,7 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
         disableKeyboardShortcut
       >
         <SkipToContent />
-        <AppSidebar learningActivity={learningActivity} />
+        <AppSidebar auth={me} learningActivity={learningActivity} />
         <SidebarInset
           className={isPaperReader ? 'h-dvh min-h-0 min-w-0 overflow-hidden' : 'min-w-0'}
         >

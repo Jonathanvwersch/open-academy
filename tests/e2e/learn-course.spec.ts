@@ -305,7 +305,7 @@ test('Learn focus changes the plan and keeps outside reviews visible', async ({ 
   await markCourseStarted();
   await page.goto('/');
 
-  await page.getByRole('link', { name: 'Up next', exact: true }).click();
+  await page.getByRole('link', { name: 'Upcoming topics', exact: true }).click();
   await expect(page.getByRole('link', { name: /Mathematics projected topic/ })).toBeVisible();
   await page.getByRole('link', { name: 'Learn', exact: true }).click();
 
@@ -328,7 +328,7 @@ test('Learn focus changes the plan and keeps outside reviews visible', async ({ 
   await expect(pausedStatus.locator('[aria-hidden="true"]')).toHaveText('Paused');
   await expect(pausedStatus.locator('.sr-only')).toHaveText('Paused while you focus on AI');
   await expect(page.getByText(/^All current AI lessons done by /)).toBeVisible();
-  await page.getByRole('link', { name: 'Up next', exact: true }).click();
+  await page.getByRole('link', { name: 'Upcoming topics', exact: true }).click();
   await expect(page.getByRole('link', { name: /AI projected topic/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /Mathematics projected topic/ })).toHaveCount(0);
   await page.getByRole('link', { name: 'Learn', exact: true }).click();
@@ -441,10 +441,10 @@ test('course detail shows prerequisite foundations and catalog navigation', asyn
   await page.screenshot({ path: `${courseModelScreenshotDir}/course-390.png`, fullPage: true });
 
   const targetCourseTitle = 'Fixture switching course';
-  await page.goto('/courses');
+  await page.goto('/courses/browse');
   await page.getByRole('link', { name: new RegExp(targetCourseTitle) }).click();
   await expect(page.getByRole('heading', { name: targetCourseTitle, exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Add to my courses' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Enroll again' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Take the placement check' })).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Start Fixture switching course', exact: true }),
@@ -609,7 +609,7 @@ test('failed project uploads update the Course status without a reload', async (
   expect(response.status(), JSON.stringify(result)).toBe(201);
   expect(result.status).toBe('in_progress');
 
-  await page.getByRole('link', { name: 'Courses', exact: true }).click();
+  await page.getByRole('link', { name: 'Library', exact: true }).click();
   await expect(page).toHaveURL('/courses');
   await page.getByRole('link', { name: /Fixture course/ }).click();
   const updatedProject = page.getByRole('region', { name: 'Project' }).first();
@@ -677,16 +677,29 @@ test('lab activities show project progress and finish without awarding XP', asyn
   expect(await db.select().from(xpEvents).where(eq(xpEvents.userId, userId))).toHaveLength(0);
 });
 
-test('navigation includes Up next and Lab redirects to Courses', async ({ page }) => {
+test('Learn links to upcoming topics and progress, and Lab redirects to Library', async ({
+  page,
+}) => {
+  await markCourseStarted();
   await page.goto('/');
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  for (const label of ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress', 'Settings']) {
+  for (const label of ['Learn', 'Reviews', 'Library', 'Browse courses']) {
     await expect(navigation.getByRole('link', { name: label, exact: true })).toBeVisible();
   }
+  await expect(navigation.getByRole('link', { name: /^(Up next|Progress)$/ })).toHaveCount(0);
+  const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: 'Upcoming topics', exact: true })).toHaveAttribute(
+    'href',
+    '/map',
+  );
+  await expect(main.getByRole('link', { name: 'View progress', exact: true })).toHaveAttribute(
+    'href',
+    '/progress',
+  );
 
   await page.goto('/lab');
   await expect(page).toHaveURL('/courses');
-  await expect(page.getByRole('heading', { name: 'Courses', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Library', exact: true })).toBeVisible();
 });
 
 test('Learn offers alternative lessons and starts the selected lesson', async ({ page }) => {

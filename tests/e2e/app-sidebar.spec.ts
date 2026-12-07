@@ -58,8 +58,10 @@ test('desktop sidebar collapse persists across reload', async ({ page }) => {
   await expect(
     footer.getByRole('button', { name: /Collapse navigation|Expand navigation/ }),
   ).toHaveCount(0);
-  await expect(navigation.locator('a[href^="/courses/"]')).toHaveCount(0);
-  const navRows = ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress'].map((name) =>
+  await expect(
+    navigation.locator('a[href^="/courses/"]:not([href="/courses/browse"])'),
+  ).toHaveCount(0);
+  const navRows = ['Learn', 'Reviews', 'Library', 'Browse courses'].map((name) =>
     navigation.getByRole('link', { name, exact: true }),
   );
   const navBoxes = await Promise.all(navRows.map((row) => row.boundingBox()));
@@ -122,12 +124,13 @@ test('auth-pending shell shows the real sidebar without shifting navigation', as
     await expect.poll(() => authRequestStarted).toBe(true);
     await expect(shell).toBeVisible();
     const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-    for (const label of ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress']) {
+    for (const label of ['Learn', 'Reviews', 'Library', 'Browse courses']) {
       await expect(navigation.getByRole('link', { name: label, exact: true })).toBeVisible();
       await expect(navigation.getByText(label, { exact: true })).toBeVisible();
     }
-    await expect(navigation.getByRole('link', { name: 'Settings', exact: true })).toBeVisible();
-    await expect(navigation.getByText('Settings', { exact: true })).toBeVisible();
+    await expect(
+      navigation.getByRole('button', { name: 'Account menu', exact: true }),
+    ).toBeDisabled();
     await expect(navigation.getByRole('button', { name: 'Collapse navigation' })).toBeVisible();
     await expect(navigation.getByTestId('reviews-due-skeleton')).toBeVisible();
     const navMenu = navigation.locator('[data-sidebar="menu"]').first();
@@ -135,7 +138,7 @@ test('auth-pending shell shows the real sidebar without shifting navigation', as
     expect(coursesRequests).toBe(0);
     expect(reviewsRequests).toBe(0);
 
-    const linkLabels = ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress', 'Settings'];
+    const linkLabels = ['Learn', 'Reviews', 'Library', 'Browse courses'];
     const pendingBoxes = await Promise.all(
       linkLabels.map((label) =>
         navigation.getByRole('link', { name: label, exact: true }).boundingBox(),
@@ -334,7 +337,7 @@ test('collapsed navigation delays the first tooltip and opens the next one immed
   await expect(home).toHaveAttribute('data-state', 'closed');
   await expect(home).toHaveAttribute('data-state', 'delayed-open');
 
-  const courses = navigation.getByRole('link', { name: 'Courses', exact: true });
+  const courses = navigation.getByRole('link', { name: 'Library', exact: true });
   await courses.hover();
   await expect(courses).toHaveAttribute('data-state', 'instant-open');
 });
@@ -388,25 +391,23 @@ test('reduced motion keeps the mobile navigation fade without moving the sheet',
 test('My courses filters enrollment and restores its URL on reload and Back', async ({ page }) => {
   await page.goto('/courses');
   const main = page.getByRole('main');
-  await main.getByRole('link', { name: 'My courses', exact: true }).click();
-  await expect(page).toHaveURL('/courses?view=mine');
   await page.reload();
-  await expect(main.getByRole('link', { name: 'My courses', exact: true })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
+  await expect(main.getByRole('heading', { name: 'Library' })).toBeVisible();
   await expect(main.getByRole('link', { name: /Fixture third course/ })).toHaveCount(0);
   await main.getByRole('link', { name: /Fixture switching course/ }).click();
   await expect(page).toHaveURL('/courses/fixture-switching-course');
   await page.goBack();
-  await expect(page).toHaveURL('/courses?view=mine');
-  await main.getByRole('link', { name: 'All', exact: true }).click();
   await expect(page).toHaveURL('/courses');
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Browse courses', exact: true })
+    .click();
+  await expect(page).toHaveURL('/courses/browse');
   await expect(main.getByRole('link', { name: /Fixture third course/ })).toBeVisible();
 });
 
 test('course catalogue links every course and legacy course URLs redirect', async ({ page }) => {
-  await page.goto('/courses');
+  await page.goto('/courses/browse');
   const catalogue = page.getByRole('main');
   await expect(catalogue.getByRole('link', { name: /Fixture course/ })).toBeVisible();
   await expect(catalogue.getByRole('link', { name: /Fixture switching course/ })).toBeVisible();
@@ -470,17 +471,17 @@ test('adding a course from the beginning adds it to My courses', async ({ page }
       ),
     );
   await page.goto('/courses/fixture-switching-course');
-  await expect(page.getByRole('button', { name: 'Add to my courses' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Enroll again' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Take the placement check' })).toBeVisible();
-  await page.getByRole('button', { name: "I'm new to this — start from the beginning" }).click();
-  await expect(page.getByRole('button', { name: 'Remove' })).toBeVisible();
+  await page.getByRole('button', { name: 'Start from the beginning' }).click();
+  await expect(page.getByRole('button', { name: 'Unenroll' })).toBeVisible();
   await page.goto('/courses?view=mine');
   await expect(
     page.getByRole('main').getByRole('link', { name: /Fixture switching course/ }),
   ).toBeVisible();
 });
 
-test('removing a course keeps its due reviews and Undo restores it', async ({ page }) => {
+test('unenrolling confirms the change, keeps due reviews and supports Undo', async ({ page }) => {
   await db.insert(reviewCards).values({
     userId,
     conceptId: 'switching-topic',
@@ -491,12 +492,19 @@ test('removing a course keeps its due reviews and Undo restores it', async ({ pa
     lapses: 0,
   });
   await page.goto('/courses/fixture-switching-course');
-  await page.getByRole('button', { name: 'Remove' }).click();
-  await expect(page.getByRole('button', { name: 'Add to my courses' })).toBeVisible();
+  const unenroll = page.getByRole('main').getByRole('button', { name: 'Unenroll' });
+  const dialog = page.getByRole('dialog', { name: 'Unenroll from this course?' });
+  await unenroll.click();
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(unenroll).toBeEnabled();
+  await unenroll.click();
+  await dialog.getByRole('button', { name: 'Unenroll' }).click();
+  await expect(page.getByRole('button', { name: 'Enroll again' })).toBeVisible();
   await page.getByRole('button', { name: 'Undo' }).click();
-  await expect(page.getByRole('button', { name: 'Remove' })).toBeVisible();
-  await page.getByRole('button', { name: 'Remove' }).click();
-  await expect(page.getByRole('button', { name: 'Add to my courses' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Unenroll' })).toBeVisible();
+  await unenroll.click();
+  await dialog.getByRole('button', { name: 'Unenroll' }).click();
+  await expect(page.getByRole('button', { name: 'Enroll again' })).toBeVisible();
   await page.goto('/courses?view=mine');
   await expect(page.getByRole('heading', { name: 'Fixture course', exact: true })).toBeVisible();
   await expect(
@@ -533,7 +541,7 @@ test('captures multi-course desktop and mobile screenshots', async ({ page }) =>
       animations: 'disabled',
     });
 
-    await page.goto('/courses');
+    await page.goto('/courses/browse');
     await expect(page.getByRole('heading', { name: 'Fixture course', exact: true })).toBeVisible();
     await expect(
       page.getByRole('heading', { name: 'Mathematics for Machine Learning', exact: true }),
@@ -552,7 +560,7 @@ test('captures multi-course desktop and mobile screenshots', async ({ page }) =>
     await expect(
       page.getByRole('heading', { name: 'Fixture third course', exact: true }),
     ).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Add to my courses' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Enroll again' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Take the placement check' })).toBeVisible();
     await page.screenshot({
       path: `${screenshots}/not-started-detail-${viewport.suffix}.png`,
@@ -729,10 +737,13 @@ test('All groups by subject and My courses sorts by latest study', async ({ page
     }),
   );
 
-  await page.goto('/courses');
+  await page.goto('/courses/browse');
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 2 })).toHaveText(['Mathematics', 'AI']);
-  await main.getByRole('link', { name: 'My courses', exact: true }).click();
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Library', exact: true })
+    .click();
   await expect(main.getByRole('heading', { level: 3 })).toHaveText([
     'ML Foundations',
     'Mathematics for Machine Learning',

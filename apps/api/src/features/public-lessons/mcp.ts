@@ -6,7 +6,7 @@ import { repositoryPath } from '../../paths.js';
 import type { StudyAccess } from './study-activity.js';
 import { registerTutoringMemoryTools } from './study-memory-tools.js';
 import { registerStudyTools } from './study-tools.js';
-import { lessonWalkthroughGuidance } from './tutoring.js';
+import { choicePresentationGuidance, lessonWalkthroughGuidance } from './tutoring.js';
 
 const annotations = {
   readOnlyHint: true,
@@ -86,6 +86,7 @@ function readLesson(title: string, lesson: IndexedLesson, step?: number) {
 }
 
 const quickStudyGuidance = [
+  choicePresentationGuidance,
   'Answer a specific question directly. If the learner asks for practice, give them a question.',
   'Use a quick chat session when the learner names a focused topic or asks to study for a single sitting. Start with the time, goal and background they already gave you.',
   'For a broad request like “teach me macroeconomics” with no clear time horizon, offer a short chat session or a course to study over time in one question. If the learner leaves the choice to you, start a quick session.',

@@ -31,6 +31,7 @@ import { Route as AiCoursesRouteImport } from './routes/ai.courses'
 import { Route as AiDemoRouteImport } from './routes/ai.demo'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
+import { Route as CoursesBrowseRouteImport } from './routes/courses.browse'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
 import { Route as DocsBuildRouteImport } from './routes/docs.build'
 import { Route as DocsConnectRouteImport } from './routes/docs.connect'
@@ -153,6 +154,11 @@ const CoursesCourseIdRoute = CoursesCourseIdRouteImport.update({
   path: '/$courseId',
   getParentRoute: () => CoursesRoute,
 } as any)
+const CoursesBrowseRoute = CoursesBrowseRouteImport.update({
+  id: '/browse',
+  path: '/browse',
+  getParentRoute: () => CoursesRoute,
+} as any)
 const DocsIndexRoute = DocsIndexRouteImport.update({
   id: '/docs/',
   path: '/docs/',
@@ -230,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/ai/courses': typeof AiCoursesRoute
   '/ai/demo': typeof AiDemoRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/courses/browse': typeof CoursesBrowseRoute
   '/docs/build': typeof DocsBuildRoute
   '/docs/connect': typeof DocsConnectRoute
   '/docs/local': typeof DocsLocalRoute
@@ -262,6 +269,7 @@ export interface FileRoutesByTo {
   '/ai/courses': typeof AiCoursesRoute
   '/ai/demo': typeof AiDemoRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/courses/browse': typeof CoursesBrowseRoute
   '/docs/build': typeof DocsBuildRoute
   '/docs/connect': typeof DocsConnectRoute
   '/docs/local': typeof DocsLocalRoute
@@ -298,6 +306,7 @@ export interface FileRoutesById {
   '/ai/courses': typeof AiCoursesRoute
   '/ai/demo': typeof AiDemoRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/courses/browse': typeof CoursesBrowseRoute
   '/docs/build': typeof DocsBuildRoute
   '/docs/connect': typeof DocsConnectRoute
   '/docs/local': typeof DocsLocalRoute
@@ -335,6 +344,7 @@ export interface FileRouteTypes {
     | '/ai/courses'
     | '/ai/demo'
     | '/courses/$courseId'
+    | '/courses/browse'
     | '/docs/build'
     | '/docs/connect'
     | '/docs/local'
@@ -367,6 +377,7 @@ export interface FileRouteTypes {
     | '/ai/courses'
     | '/ai/demo'
     | '/courses/$courseId'
+    | '/courses/browse'
     | '/docs/build'
     | '/docs/connect'
     | '/docs/local'
@@ -402,6 +413,7 @@ export interface FileRouteTypes {
     | '/ai/courses'
     | '/ai/demo'
     | '/courses/$courseId'
+    | '/courses/browse'
     | '/docs/build'
     | '/docs/connect'
     | '/docs/local'
@@ -602,6 +614,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesCourseIdRouteImport
       parentRoute: typeof CoursesRoute
     }
+    '/courses/browse': {
+      id: '/courses/browse'
+      path: '/browse'
+      fullPath: '/courses/browse'
+      preLoaderRoute: typeof CoursesBrowseRouteImport
+      parentRoute: typeof CoursesRoute
+    }
     '/docs/': {
       id: '/docs/'
       path: '/docs'
@@ -698,11 +717,13 @@ const AiRouteWithChildren = AiRoute._addFileChildren(AiRouteChildren)
 
 interface CoursesRouteChildren {
   CoursesCourseIdRoute: typeof CoursesCourseIdRoute
+  CoursesBrowseRoute: typeof CoursesBrowseRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
 }
 
 const CoursesRouteChildren: CoursesRouteChildren = {
   CoursesCourseIdRoute: CoursesCourseIdRoute,
+  CoursesBrowseRoute: CoursesBrowseRoute,
   CoursesIndexRoute: CoursesIndexRoute,
 }
 

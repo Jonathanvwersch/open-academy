@@ -6,9 +6,11 @@ import { Collapsible } from 'radix-ui';
 import { Fragment, useEffect, useState } from 'react';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '../../components/ui/dialog.js';
+import { Progress } from '../../components/ui/progress.js';
 import { useTutorSidebar } from '../tutor/tutor-sidebar.js';
-import { buildsOnLineItems, buildsOnLineText } from './builds-on-line.js';
-import { CourseStartCard } from './course-start-card.js';
+import { buildsOnLineItems } from './builds-on-line.js';
+import { CourseStartActions } from './course-start-actions.js';
 import { TopicRows } from './course-topic-rows.js';
 import { CourseUnitCard } from './course-unit-card.js';
 import { foundationsHeading } from './foundations-heading.js';
@@ -78,8 +80,11 @@ export function CoursePage() {
   const tutorSidebar = useTutorSidebar();
   const [unitOpenOverrides, setUnitOpenOverrides] = useState(readCourseUnitOpenOverrides);
   const [foundationsOpen, setFoundationsOpen] = useState(false);
+  const [confirmUnenroll, setConfirmUnenroll] = useState(false);
   const enrollment = useCourseEnrollment(courseId, data.course.title);
   const courseProgress = data.courses.find((course) => course.id === courseId);
+  const topicsDone = courseProgress?.topicsDone ?? 0;
+  const topicsTotal = courseProgress?.topicsTotal ?? 0;
   const showStartCard = data.status === 'not_started' || data.courseStart.needed;
   const buildsOnItems = buildsOnLineItems(data.buildsOn);
   const hasStartableTopics = data.units.some((unit) =>
@@ -100,61 +105,114 @@ export function CoursePage() {
   }, [tutorSidebar]);
   return (
     <section className="space-y-6">
-      <header className="flex flex-col items-start justify-between gap-4 @min-[34rem]/page:flex-row @min-[34rem]/page:items-center">
-        <div className="space-y-1">
+      <header className="space-y-4">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2">
           <h1 className="text-2xl font-semibold tracking-tight">{data.course.title}</h1>
-          <p className="max-w-[70ch] text-sm text-muted-foreground">{data.course.description}</p>
-          <p className="text-sm font-medium">
-            {courseProgress?.topicsDone ?? 0} of {courseProgress?.topicsTotal ?? 0} topics done
+          <Dialog
+            open={confirmUnenroll}
+            onOpenChange={(open) => {
+              if (!enrollment.isPending) setConfirmUnenroll(open);
+            }}
+          >
+            {data.status === 'active' ? (
+              <DialogTrigger asChild>
+                <Button type="button" variant="outline" size="sm" disabled={enrollment.isPending}>
+                  Unenroll
+                </Button>
+              </DialogTrigger>
+            ) : !showStartCard && data.status === 'paused' ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                loading={enrollment.isPending}
+                onClick={() => enrollment.mutate('active')}
+              >
+                Enroll again
+              </Button>
+            ) : null}
+            <DialogContent aria-describedby="unenroll-description">
+              <DialogTitle>Unenroll from this course?</DialogTitle>
+              <p id="unenroll-description" className="mt-2 text-sm text-muted-foreground">
+                Open Academy will stop scheduling new lessons from “{data.course.title}”. Your
+                progress and scheduled reviews are kept.
+              </p>
+              {enrollment.isError && (
+                <p role="alert" className="mt-3 text-sm text-destructive">
+                  {enrollment.error.message}
+                </p>
+              )}
+              <div className="mt-5 flex justify-end gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={enrollment.isPending}
+                  onClick={() => setConfirmUnenroll(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  loading={enrollment.isPending}
+                  onClick={() =>
+                    enrollment.mutate('paused', { onSuccess: () => setConfirmUnenroll(false) })
+                  }
+                >
+                  Unenroll
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+          <p className="col-span-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
+            {data.course.description}
           </p>
-          <p className="text-sm text-muted-foreground">
-            {buildsOnItems.length > 0 ? (
-              <>
-                Builds on{' '}
-                {buildsOnItems.map(({ courseId: sourceCourseId, title, separator, suffix }) => (
-                  <Fragment key={sourceCourseId}>
-                    {separator}
-                    <Link
-                      to="/courses/$courseId"
-                      params={{ courseId: sourceCourseId }}
-                      className="underline underline-offset-2"
-                    >
-                      {title}
-                    </Link>{' '}
-                    ({suffix})
-                  </Fragment>
-                ))}
-                .
-              </>
-            ) : (
-              buildsOnLineText(data.buildsOn)
-            )}
-          </p>
-          {data.queue ? (
-            <QueueStatusLine queue={data.queue} hasStartableTopics={hasStartableTopics} />
-          ) : null}
         </div>
-        {!showStartCard && data.status === 'active' ? (
-          <Button
-            type="button"
-            variant="outline"
-            loading={enrollment.isPending}
-            onClick={() => enrollment.mutate('paused')}
-          >
-            Remove
-          </Button>
-        ) : !showStartCard && data.status === 'paused' ? (
-          <Button
-            type="button"
-            variant="outline"
-            loading={enrollment.isPending}
-            onClick={() => enrollment.mutate('active')}
-          >
-            Add to my courses
-          </Button>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-3">
+          {topicsTotal > 0 && (
+            <div className="flex items-center gap-3 text-sm text-muted-foreground">
+              <Progress
+                aria-label="Course progress"
+                className="w-16 sm:w-24"
+                value={(100 * topicsDone) / topicsTotal}
+              />
+              <span className="tabular-nums">
+                {topicsDone} of {topicsTotal} topics done
+              </span>
+            </div>
+          )}
+          {data.queue && data.status !== 'paused' && (
+            <div className="flex items-center gap-3">
+              {topicsTotal > 0 && (
+                <span aria-hidden="true" className="text-muted-foreground">
+                  ·
+                </span>
+              )}
+              <QueueStatusLine queue={data.queue} hasStartableTopics={hasStartableTopics} />
+            </div>
+          )}
+        </div>
+        {buildsOnItems.length > 0 && (
+          <p className="text-sm text-muted-foreground">
+            Builds on{' '}
+            {buildsOnItems.map(({ courseId: sourceCourseId, title, separator, suffix }) => (
+              <Fragment key={sourceCourseId}>
+                {separator}
+                <Link
+                  to="/courses/$courseId"
+                  params={{ courseId: sourceCourseId }}
+                  className="underline underline-offset-2"
+                >
+                  {title}
+                </Link>{' '}
+                ({suffix})
+              </Fragment>
+            ))}
+            .
+          </p>
+        )}
       </header>
-      {enrollment.isError ? (
+      {enrollment.isError && !confirmUnenroll ? (
         <p role="alert" className="text-sm text-destructive">
           {enrollment.error.message}
         </p>
@@ -186,7 +244,7 @@ export function CoursePage() {
         </Card>
       ) : null}
       {showStartCard ? (
-        <CourseStartCard
+        <CourseStartActions
           courseId={data.course.id}
           courseTitle={data.course.title}
           placementRunId={data.courseStart.placementRunId}

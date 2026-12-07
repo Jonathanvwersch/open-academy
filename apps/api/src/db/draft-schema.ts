@@ -11,6 +11,8 @@ import {
 } from 'drizzle-orm/pg-core';
 import { users } from './account-schema.js';
 
+export const courseExtensionDraftKind = 'extension';
+
 export const courseDrafts = pgTable(
   'course_drafts',
   {

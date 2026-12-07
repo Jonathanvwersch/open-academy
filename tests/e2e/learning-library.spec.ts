@@ -1,0 +1,120 @@
+import { expect } from '@playwright/test';
+import { eq } from 'drizzle-orm';
+import { courseDrafts, users } from '../../apps/api/src/db/schema.js';
+import { test } from './auth-config.js';
+
+test('an authored draft opens without enrollment and stays off the public catalog', async ({
+  accounts,
+  googleSubject,
+  page,
+}) => {
+  await page.goto('/login');
+  await page.getByRole('button', { name: 'Sign in with Google' }).click();
+  await expect(page).toHaveURL('/');
+  const [owner] = await accounts.db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.googleSubject, googleSubject));
+  const [draft] = await accounts.db
+    .insert(courseDrafts)
+    .values({
+      userId: owner.id,
+      kind: 'course',
+      title: 'Macroeconomics',
+      document: { title: 'Macroeconomics', files: {} },
+    })
+    .returning({ id: courseDrafts.id });
+  await page.goto('/courses');
+  const main = page.getByRole('main');
+  const courses = main.getByRole('region', { name: 'My courses', exact: true });
+  const item = courses.getByRole('link', { name: /Macroeconomics/ });
+  await expect(item).toContainText('Your draft');
+  await expect(main.getByRole('region', { name: 'Standalone lessons' })).not.toContainText(
+    'Macroeconomics',
+  );
+  await item.click();
+  await expect(page).toHaveURL(`/courses?item=${draft.id}`);
+  await expect(main.getByRole('heading', { name: 'Macroeconomics' })).toBeVisible();
+  await page.reload();
+  await expect(main.getByRole('link', { name: 'Preview course' })).toHaveAttribute(
+    'href',
+    `/api/drafts/${draft.id}/preview/1`,
+  );
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  await navigation.getByRole('link', { name: 'Browse courses', exact: true }).click();
+  await expect(page).toHaveURL('/courses/browse');
+  await expect(
+    navigation.getByRole('link', { name: 'Browse courses', exact: true }),
+  ).toHaveAttribute('aria-current', 'page');
+  await expect(navigation.getByRole('link', { name: 'Library', exact: true })).not.toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect(main.getByRole('heading', { name: 'Browse courses', level: 1 })).toHaveClass(
+    'sr-only',
+  );
+  await expect(main).not.toContainText('Macroeconomics');
+});
+
+test('a standalone answer is checked explicitly and deleting the lesson requires confirmation', async ({
+  accounts,
+  googleSubject,
+  page,
+}) => {
+  await page.goto('/login');
+  await page.getByRole('button', { name: 'Sign in with Google' }).click();
+  await expect(page).toHaveURL('/');
+  const [owner] = await accounts.db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.googleSubject, googleSubject));
+  const title = 'Interest rates and car loans';
+  const [lesson] = await accounts.db
+    .insert(courseDrafts)
+    .values({
+      userId: owner.id,
+      kind: 'lesson',
+      title,
+      document: {
+        title,
+        objective: 'Predict what higher rates do to borrowing.',
+        explanation: 'Higher rates make loans more expensive.',
+        workedExample: 'Some car buyers wait when the monthly payment goes up.',
+        questions: [
+          {
+            prompt: 'What could higher rates do to demand for cars?',
+            options: ['Reduce demand', 'Increase demand'],
+            correctIndex: 0,
+            feedback: 'Some borrowers put off buying.',
+          },
+        ],
+      },
+    })
+    .returning({ id: courseDrafts.id });
+  await page.goto('/courses');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: 'Library' })).toHaveClass('sr-only');
+  await main.getByRole('link', { name: title }).click();
+  await expect(main.getByRole('link', { name: /My learning/ })).toHaveCount(0);
+  const check = main.getByRole('button', { name: 'Check answer' });
+  await expect(check).toBeDisabled();
+  await main.getByRole('radio', { name: 'Reduce demand' }).click();
+  await expect(main.getByText('Some borrowers put off buying.')).toHaveCount(0);
+  await check.click();
+  await expect(main.getByRole('status')).toHaveText('Correct. Some borrowers put off buying.');
+
+  const remove = main.getByRole('button', { name: 'Delete lesson' });
+  await remove.click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(main.getByRole('heading', { name: title })).toBeVisible();
+  await remove.click();
+  await dialog.getByRole('button', { name: 'Delete lesson' }).click();
+  await expect(page).toHaveURL('/courses');
+  await expect(main.getByRole('link', { name: title })).toHaveCount(0);
+  await page.reload();
+  await expect(main.getByText('Lessons you save outside a course will appear here.')).toBeVisible();
+  expect(
+    await accounts.db.select().from(courseDrafts).where(eq(courseDrafts.id, lesson.id)),
+  ).toEqual([]);
+});

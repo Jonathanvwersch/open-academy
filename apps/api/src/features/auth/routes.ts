@@ -92,10 +92,15 @@ export function createAuth({
   const challengesByIp = new Map<string, { until: number; count: number }>();
   const routes = new Hono<ApiEnv>();
   routes.get('/me', async (context) => {
+    context.header('Cache-Control', 'private, no-store');
     const authenticated = Boolean(context.get('signedIn'));
-    const guest = !authenticated && demo ? context.get('user') : undefined;
+    const learner = context.get('user');
+    const guest = !authenticated && demo ? learner : undefined;
     return context.json({
       authenticated,
+      ...(authenticated && learner
+        ? { account: { displayName: learner.displayName, email: learner.email } }
+        : {}),
       authRequired: demo ? !authenticated && !guest : Boolean(auth),
       demo: authenticated ? null : (demo ?? null),
       ...(auth ? { googleSignIn: true } : {}),

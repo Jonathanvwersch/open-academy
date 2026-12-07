@@ -1,3 +1,4 @@
+import { onScreenOptions } from '@open-academy/engine/api';
 import { answerFor } from '@open-academy/engine/internal/simulator/support';
 import { eq } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
@@ -77,6 +78,23 @@ test('MCP reads an authored lesson one section at a time and resumes after a bro
     expect(question).toMatchObject({ questionType: 'step_check' });
     const { conceptId, activityId, problemId } = question.target;
     const target = { conceptId, activityId, problemId };
+    const browserRun = await app.request(`/api/lessons/${conceptId}/run?activityId=${activityId}`, {
+      headers: { cookie: learner.browser },
+    });
+    expect(browserRun.ok).toBe(true);
+    const browserQuestion = (await browserRun.json()).run.pendingProblem.exercise;
+    const expectedOptions = onScreenOptions<{ id: string; text: string }>(
+      browserQuestion.options,
+      browserQuestion.id,
+    );
+    expect(expectedOptions.length).toBeGreaterThan(1);
+    expect(question.question.options).toEqual(
+      expectedOptions.map((option, index) => ({
+        ...option,
+        label: String.fromCharCode(65 + index),
+      })),
+    );
+    expect(question.tutoring.guidance).toContain('built-in choice controls');
     expect(await data(client, 'hold_lesson_answer', target)).toEqual({ submissionHeld: true });
     const reopened = await learner.open();
     try {

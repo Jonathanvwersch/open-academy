@@ -13,10 +13,7 @@ async function clickSidebarLink(page: Page, label: string) {
   }
   await page
     .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', {
-      name: label,
-      exact: true,
-    })
+    .getByRole('link', { name: label, exact: true })
     .click();
 }
 
@@ -209,10 +206,12 @@ test('root auth pending renders the app-shell skeleton', async ({ page }) => {
   await expect(shell).toBeVisible();
   await expect(shell.getByTestId('route-skeleton')).toBeVisible();
   const navigation = shell.getByRole('navigation', { name: 'Main navigation' });
-  for (const label of ['Learn', 'Courses', 'Up next', 'Reviews', 'Progress']) {
+  for (const label of ['Learn', 'Reviews', 'Library', 'Browse courses']) {
     await expect(navigation.getByRole('link', { name: label, exact: true })).toBeVisible();
   }
-  await expect(navigation.getByRole('link', { name: 'Settings', exact: true })).toBeVisible();
+  await expect(
+    navigation.getByRole('button', { name: 'Account menu', exact: true }),
+  ).toBeDisabled();
   await expect(navigation.getByTestId('reviews-due-skeleton')).toBeVisible();
   await expect(
     navigation.locator('[data-sidebar="menu"]').first().locator('[data-sidebar="menu-skeleton"]'),
@@ -295,7 +294,9 @@ test('settings edits stay accessible and the save spinner keeps its geometry', a
   expect(await (await page.request.get('/api/today')).json()).toMatchObject({ budgetMinutes: 90 });
   await clickSidebarLink(page, 'Learn');
   await expect(page.getByRole('heading', { name: 'Next up', exact: true })).toBeVisible();
-  await clickSidebarLink(page, 'Settings');
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.getByRole('button', { name: 'Account menu', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Settings', exact: true }).click();
   await expect(page.getByLabel('Monday study goal', { exact: true })).toHaveValue('90');
   await expect(page.getByLabel('Saturday study goal', { exact: true })).toHaveValue('120');
   await expect(page.getByLabel('Sunday study goal', { exact: true })).toHaveValue('90');
@@ -520,7 +521,7 @@ test('plain Settings and Course pages do not load the Markdown and math renderer
   await expect(page.getByRole('button', { name: 'Save goal' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Open tutor' })).toBeVisible();
   expect(markdownRequests).toEqual([]);
-  await page.getByRole('link', { name: 'Courses', exact: true }).click();
+  await page.getByRole('link', { name: 'Library', exact: true }).click();
   await page
     .getByRole('main')
     .getByRole('link', { name: /Fixture course/ })

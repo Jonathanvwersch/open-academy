@@ -11,7 +11,12 @@ export async function createTestGoogle() {
   return {
     auth: googleSignIn(clientId, jwks),
     token(nonce: string, subject = 'google-a', audience = clientId, expires = '5m') {
-      return new SignJWT({ nonce, name: 'A learner' })
+      return new SignJWT({
+        nonce,
+        name: 'A learner',
+        email: 'learner@example.test',
+        email_verified: true,
+      })
         .setProtectedHeader({ alg: 'RS256', kid: 'test-key' })
         .setSubject(subject)
         .setIssuer('https://accounts.google.com')
