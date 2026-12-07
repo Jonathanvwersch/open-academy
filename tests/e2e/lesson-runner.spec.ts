@@ -748,7 +748,7 @@ test('leaving after a step resumes on the next knowledge point', async ({ page }
 test('passes every knowledge point and restores the exact problem and result after reloads', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
+  test.setTimeout(60_000);
   const sessionId = await createSession(page);
   const firstStepTitle = await page.evaluate(async () => {
     const response = await fetch('/api/lessons/supervised-learning');

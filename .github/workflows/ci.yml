@@ -56,7 +56,7 @@ jobs:
           retention-days: 7
 
   vitest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -71,7 +71,7 @@ jobs:
         env:
           ACADEMY_CI_AUTHORED_FIXTURE: /tmp/academy-authored-fixture.bin
         run: |
-          docker compose up -d &
+          bash scripts/ci/start-postgres.sh academy_test_parallel &
           database_pid=$!
           python3 scripts/lab-environment.py setup --use-system-pip &
           labs_pid=$!
@@ -84,8 +84,6 @@ jobs:
           wait "$cli_pid"
           wait "$database_pid"
           wait "$fixture_pid"
-          node scripts/wait-for-db.mjs
-          docker compose exec -T db createdb -U academy academy_test_parallel
       - name: Run unit and API tests
         env:
           ACADEMY_CI_AUTHORED_FIXTURE: /tmp/academy-authored-fixture.bin
@@ -114,7 +112,7 @@ jobs:
           exit "$status"
 
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       BROWSER_PROCESSES: ${{ matrix.suite == 'fixture' && 3 || 2 }}
@@ -142,7 +140,11 @@ jobs:
         env:
           SUITE: ${{ matrix.suite }}
         run: |
-          docker compose up -d &
+          databases=()
+          for ((worker = 1; worker < BROWSER_PROCESSES; worker++)); do
+            databases+=("academy_test_$worker")
+          done
+          bash scripts/ci/start-postgres.sh "${databases[@]}" &
           database_pid=$!
           pnpm install --frozen-lockfile
           pnpm exec playwright install --only-shell chromium &
@@ -162,10 +164,6 @@ jobs:
           wait "$database_pid"
           wait "$chromium_pid"
           wait "$web_pid"
-          node scripts/wait-for-db.mjs
-          for ((worker = 1; worker < BROWSER_PROCESSES; worker++)); do
-            docker compose exec -T db createdb -U academy "academy_test_$worker"
-          done
       - name: Run browser tests
         env:
           PLAYWRIGHT_PREBUILT_WEB: 1
