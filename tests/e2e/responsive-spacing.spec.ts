@@ -89,7 +89,7 @@ test('the streak and summary share gutters and the days fit beneath the streak t
 });
 
 test('the course catalogue stacks cards when the main pane narrows', async ({ page }) => {
-  await openWithTutor(page, '/courses');
+  await openWithTutor(page, '/courses/browse');
   const cards = page.locator('[data-page-frame] [data-slot="card"]');
   await expect(cards).toHaveCount(3);
   const first = await bounds(cards.nth(0));

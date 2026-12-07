@@ -18,7 +18,10 @@ export type ApiEnv = {
     signedIn?: boolean;
     userId: string;
     timeZone: string;
-    user: typeof users.$inferSelect & { publishedCourseIds: string[] };
+    user: typeof users.$inferSelect & {
+      publishedCourseIds: string[];
+      hasCourseExtensions: boolean;
+    };
   };
 };
 export type LearnerOptions = {

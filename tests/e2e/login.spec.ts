@@ -58,7 +58,10 @@ test('the Google button is visible before setup and connects once a client is re
   const google = controls.getByRole('button', { name: 'Sign in with Google' });
   await expect(google).toBeEnabled();
   await expect(controls.getByRole('button')).toHaveCount(1);
-  await expect(controls.getByRole('link')).toHaveCount(0);
+  await expect(controls.getByRole('link', { name: 'Try the demo as a guest' })).toHaveAttribute(
+    'href',
+    '/demo',
+  );
   const notice = controls.getByText('Google sign-in isn’t connected yet.');
   await expect(notice).toHaveCount(0);
   await expectDoorOpen(page, false);

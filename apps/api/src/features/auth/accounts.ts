@@ -4,7 +4,7 @@ import { and, eq, getTableColumns, gt, gte, isNull, lt, or, sql } from 'drizzle-
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { hasStudyAccess } from '../../db/guest-retention.js';
-import { publishedCourseIds } from '../../db/published-enrollments.js';
+import { hasCourseExtensions, publishedCourseIds } from '../../db/learner-content-state.js';
 import {
   authSessions,
   googleLoginChallenges,
@@ -36,7 +36,7 @@ export async function issueChallenge(db: Database, now: Date) {
 export async function sessionAccount(db: Database, token: string, now: Date) {
   const [session] = await db
     .select({
-      user: { ...getTableColumns(users), publishedCourseIds },
+      user: { ...getTableColumns(users), publishedCourseIds, hasCourseExtensions },
       lastSeen: authSessions.lastSeenAt,
     })
     .from(authSessions)

@@ -13,10 +13,7 @@ async function clickSidebarLink(page: Page, label: string) {
   }
   await page
     .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', {
-      name: label,
-      exact: true,
-    })
+    .getByRole('link', { name: label, exact: true })
     .click();
 }
 
@@ -297,7 +294,9 @@ test('settings edits stay accessible and the save spinner keeps its geometry', a
   expect(await (await page.request.get('/api/today')).json()).toMatchObject({ budgetMinutes: 90 });
   await clickSidebarLink(page, 'Learn');
   await expect(page.getByRole('heading', { name: 'Next up', exact: true })).toBeVisible();
-  await clickSidebarLink(page, 'Settings');
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.getByRole('button', { name: 'Account menu', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Settings', exact: true }).click();
   await expect(page.getByLabel('Monday study goal', { exact: true })).toHaveValue('90');
   await expect(page.getByLabel('Saturday study goal', { exact: true })).toHaveValue('120');
   await expect(page.getByLabel('Sunday study goal', { exact: true })).toHaveValue('90');

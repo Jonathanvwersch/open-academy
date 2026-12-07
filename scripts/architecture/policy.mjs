@@ -142,7 +142,7 @@ export const sourceLineAllowlist = {
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/layout.spec.ts': {
-    max: 647,
+    max: 646,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/learn-course.spec.ts': {

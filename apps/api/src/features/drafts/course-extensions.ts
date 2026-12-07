@@ -9,10 +9,11 @@ import {
 import { and, asc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
+import { courseExtensionDraftKind } from '../../db/draft-schema.js';
 import { courseDrafts } from '../../db/schema.js';
 import { DraftError } from './library.js';
 
-const kind = 'extension';
+const kind = courseExtensionDraftKind;
 const id = z.string().min(1).max(256);
 const topicIds = z.array(id).min(1).max(10);
 const savedExtension = z.strictObject({
