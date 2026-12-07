@@ -597,11 +597,14 @@ test('chat text stays visible while Markdown loads', async ({ page }) => {
   const markdownRequested = new Promise<void>((resolve) => {
     markMarkdownRequested = resolve;
   });
-  await page.route('**/src/components/markdown.tsx*', async (route) => {
-    markMarkdownRequested();
-    await markdownGate;
-    await route.continue();
-  });
+  await page.route(
+    /\/(?:src\/components\/markdown\.tsx(?:\?.*)?|assets\/markdown-[^/]+\.js)$/,
+    async (route) => {
+      markMarkdownRequested();
+      await markdownGate;
+      await route.continue();
+    },
+  );
   await page.goto('/courses/fixture-course');
   await page.getByRole('button', { name: 'Open tutor' }).click();
   const tutor = page.getByRole('complementary', { name: 'Tutor' });

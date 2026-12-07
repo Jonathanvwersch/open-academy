@@ -3,9 +3,10 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { parse, stringify } from 'yaml';
 
-import { root, run, runWithInitCwd, temporaryDirectory } from './tests/helpers.js';
+import { root, run, runWithInitCwd, temporaryDirectory, usePackFixture } from './tests/helpers.js';
 
 vi.setConfig({ testTimeout: 60_000 });
+const copyPack = usePackFixture('Applied Science');
 
 describe('academy CLI', () => {
   it('finds concept files by their domain header and topic ID', () => {
@@ -52,7 +53,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       const renamedFile = join(pack, 'concepts/science.yaml');
       renameSync(join(pack, 'concepts/main.yaml'), renamedFile);
       const created = run([
@@ -77,7 +78,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       const courseFile = join(pack, 'courses/advanced-path.yaml');
       renameSync(join(pack, 'courses/applied-science-basics.yaml'), courseFile);
       const added = run([
@@ -114,7 +115,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      run(['init', pack, '--title', 'Applied Science']);
+      copyPack(pack);
       const conceptFile = join(pack, 'concepts/main.yaml');
       const conceptData = parse(readFileSync(conceptFile, 'utf8')) as {
         concepts: Array<{ id: string }>;

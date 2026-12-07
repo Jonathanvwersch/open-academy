@@ -19,31 +19,33 @@ function run(command, args) {
 run('docker', ['compose', 'up', '-d']);
 await waitForDatabase();
 
-run('pnpm', ['run', 'db:migrate']);
-run('pnpm', ['run', 'db:seed']);
+const prebuiltE2e = process.env.NODE_ENV === 'test' && process.env.PLAYWRIGHT_PREBUILT_WEB === '1';
+if (!prebuiltE2e) {
+  run('pnpm', ['run', 'db:migrate']);
+  run('pnpm', ['run', 'db:seed']);
+}
 
-const commands =
-  process.env.NODE_ENV === 'test' && process.env.PLAYWRIGHT_PREBUILT_WEB === '1'
-    ? [
-        ['--filter', '@academy/api', 'exec', 'tsx', 'src/index.ts'],
-        [
-          '--filter',
-          '@academy/web',
-          'exec',
-          'vite',
-          'preview',
-          '--outDir',
-          '../../node_modules/.cache/academy-e2e',
-          '--host',
-          '127.0.0.1',
-          '--port',
-          process.env.VITE_PORT ?? '5174',
-        ],
-      ]
-    : [
-        ['run', 'dev:api'],
-        ['run', 'dev:web'],
-      ];
+const commands = prebuiltE2e
+  ? [
+      ['--filter', '@academy/api', 'exec', 'tsx', 'tests/e2e-server.ts'],
+      [
+        '--filter',
+        '@academy/web',
+        'exec',
+        'vite',
+        'preview',
+        '--outDir',
+        '../../node_modules/.cache/academy-e2e',
+        '--host',
+        '127.0.0.1',
+        '--port',
+        process.env.VITE_PORT ?? '5174',
+      ],
+    ]
+  : [
+      ['run', 'dev:api'],
+      ['run', 'dev:web'],
+    ];
 const children = commands.map((args) => spawn('pnpm', args, { stdio: 'inherit' }));
 const exitedChildren = new Set();
 let shuttingDown = false;

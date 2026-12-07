@@ -6,9 +6,9 @@ import type { Page, TestInfo } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { asc, eq } from 'drizzle-orm';
 import { env } from '../../apps/api/src/config.js';
-import { loadContent } from '../../apps/api/src/content/load.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { lessonRuns, quizItems, quizRuns, users, xpEvents } from '../../apps/api/src/db/schema.js';
+import { loadContentFixture } from '../../apps/api/tests/content-test-utils.js';
 import { screenshot } from './diagnostic-screenshot.js';
 import { watchReviewsCache } from './quiz-review-cache.js';
 
@@ -108,7 +108,7 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
   page,
 }, testInfo) => {
   test.setTimeout(90_000);
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   await db.delete(users);
   const [user] = await db
     .insert(users)
@@ -447,7 +447,7 @@ test('@authored starts a quiz, preserves progress on refresh, and unlocks a fres
 test('@authored a stale answer shows the changed question and keeps the quiz usable', async ({
   page,
 }, testInfo) => {
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   const exercise = content.exercisesById.get('vecp-entry');
   if (exercise?.type !== 'numeric') throw new Error('Missing timed quiz fixture');
   await db.delete(users);

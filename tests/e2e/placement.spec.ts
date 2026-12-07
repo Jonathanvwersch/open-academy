@@ -4,15 +4,15 @@ import type { IndexedExercise } from '@open-academy/engine/internal/course/types
 import { courseFoundations } from '@open-academy/engine/internal/graph/prerequisites';
 import { expect, type Page, test } from '@playwright/test';
 import { env } from '../../apps/api/src/config.js';
-import { loadContent } from '../../apps/api/src/content/load.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { users } from '../../apps/api/src/db/schema.js';
+import { loadContentFixture } from '../../apps/api/tests/content-test-utils.js';
 import { screenshot } from './diagnostic-screenshot.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const contentPath =
   process.env.PLAYWRIGHT_CONTENT_DIR === 'content' ? 'content' : 'tests/fixtures/content';
-const content = await loadContent(contentPath);
+const content = await loadContentFixture(contentPath);
 const screenshots =
   process.env.PLACEMENT_SCREENSHOT_DIR ??
   (process.env.PLAYWRIGHT_CONTENT_DIR === 'content'

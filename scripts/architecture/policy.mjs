@@ -167,7 +167,7 @@ export const sourceLineAllowlist = {
       'Timed quiz journeys verify persisted attempts, safe recovery, and retakes across page reloads.',
   },
   'tests/e2e/tutor-sidebar.spec.ts': {
-    max: 3091,
+    max: 3094,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
 };

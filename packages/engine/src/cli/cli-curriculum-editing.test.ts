@@ -3,16 +3,17 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { parse, stringify } from 'yaml';
 
-import { run, temporaryDirectory } from './tests/helpers.js';
+import { run, temporaryDirectory, usePackFixture } from './tests/helpers.js';
 
 vi.setConfig({ testTimeout: 60_000 });
+const copyPack = usePackFixture('Applied Science');
 
 describe('academy CLI', () => {
   it('creates topics and courses while preserving YAML comments', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       const conceptFile = join(pack, 'concepts/main.yaml');
       writeFileSync(conceptFile, `# Keep this note\n${readFileSync(conceptFile, 'utf8')}`);
       expect(
@@ -58,7 +59,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       const created = run([
         'new',
         'topic',
@@ -91,7 +92,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       const created = run([
         'new',
         'topic',
@@ -127,7 +128,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       const starterId = 'applied-science-first-topic';
       expect(run(['new', 'lesson', starterId, '--pack', pack]).status).toBe(0);
       const created = run([
@@ -164,7 +165,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       const starterId = 'applied-science-first-topic';
       const courseFile = join(pack, 'courses/applied-science-basics.yaml');
       const originalCourse = parse(readFileSync(courseFile, 'utf8')) as {
@@ -222,7 +223,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       expect(
         run(['new', 'course', 'advanced-path', '--title', 'Advanced path', '--pack', pack]).status,
       ).toBe(0);
@@ -257,7 +258,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       expect(
         run(['new', 'course', 'advanced-path', '--title', 'Advanced path', '--pack', pack]).status,
       ).toBe(0);
@@ -302,7 +303,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       const starterId = 'applied-science-first-topic';
       const conceptsFile = join(pack, 'concepts/main.yaml');
       const conceptFile = parse(readFileSync(conceptsFile, 'utf8')) as {
@@ -335,7 +336,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       const starterId = 'applied-science-first-topic';
       mkdirSync(join(pack, 'exercises'), { recursive: true });
       writeFileSync(
@@ -387,7 +388,7 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'pack');
-      expect(run(['init', pack, '--title', 'Applied Science']).status).toBe(0);
+      copyPack(pack);
       const starterId = 'applied-science-first-topic';
       const curriculumFile = join(pack, 'curriculum.yaml');
       const curriculum = parse(readFileSync(curriculumFile, 'utf8')) as {

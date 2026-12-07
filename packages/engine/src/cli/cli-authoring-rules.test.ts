@@ -1,0 +1,360 @@
+import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import { parse, stringify } from 'yaml';
+
+import { root, run, runFromPack, runWithInitCwd, temporaryDirectory } from './tests/helpers.js';
+
+vi.setConfig({ testTimeout: 60_000 });
+
+describe('academy CLI', () => {
+  it('verifies encompassing weights against every eligible question and prerequisite step', () => {
+    const parent = temporaryDirectory();
+    try {
+      const pack = join(parent, 'pack');
+      cpSync(join(root, 'tests/fixtures/content'), pack, { recursive: true });
+
+      const gradientLessonPath = join(pack, 'lessons/gradient-descent.yaml');
+      const gradientLesson = parse(readFileSync(gradientLessonPath, 'utf8')) as {
+        knowledge_points: Array<{ id: string; key_prereqs?: string[] }>;
+      };
+      gradientLesson.knowledge_points[0].key_prereqs = ['derivatives', 'gradients'];
+      gradientLesson.knowledge_points[1].key_prereqs = ['derivatives'];
+      writeFileSync(gradientLessonPath, stringify(gradientLesson));
+
+      const gradientExercises = parse(
+        readFileSync(join(pack, 'exercises/gradient-descent.yaml'), 'utf8'),
+      ) as { exercises: Array<{ id: string }> };
+      const review = gradientExercises.exercises.find(
+        ({ id }) => id === 'gradient-descent-fixture-review',
+      );
+      writeFileSync(
+        join(pack, 'exercises/additional-questions.yaml'),
+        stringify({
+          concept: 'gradient-descent',
+          exercises: [
+            { ...review, id: 'additional-review' },
+            {
+              ...review,
+              id: 'additional-recall',
+              role: 'recall',
+              knowledge_point: gradientLesson.knowledge_points[0].id,
+            },
+          ],
+        }),
+      );
+
+      const exerciseIds = new Map<string, string[]>();
+      for (const file of readdirSync(join(pack, 'exercises'))) {
+        const { concept, exercises } = parse(
+          readFileSync(join(pack, 'exercises', file), 'utf8'),
+        ) as { concept: string; exercises: Array<{ id: string; role: string }> };
+        exerciseIds.set(concept, [
+          ...(exerciseIds.get(concept) ?? []),
+          ...exercises.filter(({ role }) => role !== 'recall').map(({ id }) => id),
+        ]);
+      }
+
+      type Entry = {
+        weight: number;
+        exercises: number;
+        steps: number;
+        uses: Record<string, string[]>;
+      };
+      const uses: Record<string, Record<string, Entry>> = {};
+      for (const [concept, prerequisite] of [
+        ['derivatives', 'vectors'],
+        ['gradients', 'derivatives'],
+        ['linear-algebra', 'vectors'],
+        ['linear-models', 'vectors'],
+        ['loss-functions', 'linear-models'],
+        ['gradient-descent', 'gradients'],
+        ['gradient-descent', 'loss-functions'],
+        ['gradient-descent', 'derivatives'],
+      ]) {
+        const ids = exerciseIds.get(concept) ?? [];
+        uses[concept] ??= {};
+        uses[concept][prerequisite] = {
+          weight: 0,
+          exercises: ids.length,
+          steps: 2,
+          uses: Object.fromEntries(ids.map((id) => [id, []])),
+        };
+      }
+      const edge = uses['gradient-descent'].derivatives;
+      expect(edge.exercises).toBe(26);
+      edge.uses['additional-review'] = ['derivatives-fixture-1', 'derivatives-fixture-2'];
+      edge.uses['dx-gradient-descent'] = ['derivatives-fixture-1', 'derivatives-fixture-2'];
+      edge.weight = 0.08;
+
+      for (const domain of ['math', 'ml']) {
+        const file = join(pack, 'concepts', `${domain}.yaml`);
+        const data = parse(readFileSync(file, 'utf8')) as {
+          concepts: Array<{
+            id: string;
+            encompassings?: Array<{ id: string; weight: number }>;
+          }>;
+        };
+        for (const concept of data.concepts) {
+          concept.encompassings = Object.entries(uses[concept.id] ?? {}).map(
+            ([id, { weight }]) => ({
+              id,
+              weight,
+            }),
+          );
+        }
+        writeFileSync(file, stringify(data));
+      }
+
+      function verify(data: typeof uses) {
+        writeFileSync(join(parent, 'uses.yaml'), stringify(data));
+        return runWithInitCwd(['weights', 'verify', 'uses.yaml', '--pack', 'pack'], parent);
+      }
+
+      const verified = verify(uses);
+      expect(verified.status, verified.stderr).toBe(0);
+      expect(verified.stdout).toContain('Verified 8 encompassing weights.');
+
+      function expectInvalid(change: (data: typeof uses, entry: Entry) => void, message: string) {
+        const data = structuredClone(uses);
+        change(data, data['gradient-descent'].derivatives);
+        const result = verify(data);
+        expect(result.status).toBe(1);
+        expect(result.stderr).toContain(message);
+      }
+      expectInvalid((data) => {
+        delete data['gradient-descent'].derivatives;
+      }, 'gradient-descent -> derivatives: missing edge in uses');
+      expectInvalid((_, entry) => {
+        entry.uses['additional-recall'] = [];
+      }, 'unexpected exercise id "additional-recall"');
+      expectInvalid((_, entry) => {
+        delete entry.uses['dx-gradient-descent'];
+      }, 'missing uses for dx-gradient-descent');
+      expectInvalid((_, entry) => {
+        entry.uses['additional-review'] = ['gradients-fixture-1'];
+      }, 'unknown prerequisite step "gradients-fixture-1"');
+      expectInvalid((_, entry) => {
+        entry.uses['additional-review'] = ['derivatives-fixture-1', 'derivatives-fixture-1'];
+      }, 'duplicate step "derivatives-fixture-1"');
+      expectInvalid((_, entry) => {
+        entry.steps = 1;
+      }, 'expected 26 exercises and 2 steps');
+      expectInvalid((_, entry) => {
+        entry.weight = 0.12;
+      }, 'expected weight 0.08 from uses');
+      expectInvalid((_, entry) => {
+        entry.uses['additional-review'] = [];
+        entry.weight = 0.04;
+      }, 'expected encompassing weight 0.04 in concept file');
+    } finally {
+      rmSync(parent, { recursive: true, force: true });
+    }
+  });
+
+  it('makes uses optional for planned topics but verifies any supplied entries', () => {
+    const parent = temporaryDirectory();
+    try {
+      const pack = join(parent, 'pack');
+      const initialized = run(['init', pack, '--title', 'Applied Science']);
+      expect(initialized.status, initialized.stderr).toBe(0);
+      const planned = run([
+        'new',
+        'topic',
+        'second-topic',
+        '--title',
+        'Second topic',
+        '--requires',
+        'applied-science-first-topic',
+        '--pack',
+        pack,
+      ]);
+      expect(planned.status, planned.stderr).toBe(0);
+
+      function verify(data: unknown) {
+        writeFileSync(join(parent, 'uses.yaml'), stringify(data));
+        return runWithInitCwd(['weights', 'verify', 'uses.yaml', '--pack', 'pack'], parent);
+      }
+
+      const prerequisite = 'applied-science-first-topic';
+      const entry = { weight: 0, exercises: 0, steps: 0, uses: {} };
+      const omitted = verify({});
+      expect(omitted.status, omitted.stderr).toBe(0);
+      expect(omitted.stdout).toContain('Verified 0 encompassing weights.');
+      const supplied = { 'second-topic': { [prerequisite]: entry } };
+      const missing = verify(supplied);
+      expect(missing.status).toBe(1);
+      expect(missing.stderr).toContain('missing encompassing in concept file');
+
+      for (const [data, message] of [
+        [{ 'missing-topic': { [prerequisite]: entry } }, 'Unknown concept "missing-topic"'],
+        [{ 'second-topic': { 'missing-prereq': entry } }, 'unexpected edge in uses'],
+        [{ [prerequisite]: { 'second-topic': entry } }, 'unexpected edge in uses'],
+        [
+          { 'second-topic': { [prerequisite]: { ...entry, uses: { 'missing-exercise': [] } } } },
+          'unexpected exercise id "missing-exercise"',
+        ],
+        [
+          { 'second-topic': { [prerequisite]: { ...entry, weight: 0.5 } } },
+          'expected weight 0.00 from uses',
+        ],
+      ] as const) {
+        const result = verify(data);
+        expect(result.status).toBe(1);
+        expect(result.stderr).toContain(message);
+      }
+
+      const file = join(pack, 'concepts/main.yaml');
+      const data = parse(readFileSync(file, 'utf8')) as {
+        concepts: Array<{ id: string; encompassings?: Array<{ id: string; weight: number }> }>;
+      };
+      const topic = data.concepts.find(({ id }) => id === 'second-topic');
+      if (!topic) throw new Error('Missing planned topic');
+      topic.encompassings = [{ id: prerequisite, weight: 0.5 }];
+      writeFileSync(file, stringify(data));
+      const mismatch = verify(supplied);
+      expect(mismatch.status).toBe(1);
+      expect(mismatch.stderr).toContain('expected encompassing weight 0.00 in concept file');
+
+      topic.encompassings = [{ id: prerequisite, weight: 0 }];
+      writeFileSync(file, stringify(data));
+      const match = verify(supplied);
+      expect(match.status, match.stderr).toBe(0);
+      expect(match.stdout).toContain('Verified 1 encompassing weight.');
+    } finally {
+      rmSync(parent, { recursive: true, force: true });
+    }
+  });
+
+  it('prints hard prerequisite lessons first and keeps soft links untaught', () => {
+    const parent = temporaryDirectory();
+    try {
+      const pack = join(parent, 'pack');
+      cpSync(join(root, 'tests/fixtures/content'), pack, { recursive: true });
+
+      const conceptFile = join(pack, 'concepts/ml.yaml');
+      const conceptData = parse(readFileSync(conceptFile, 'utf8')) as {
+        concepts: Array<{
+          id: string;
+          prereqs: Array<{ id: string; strength?: 'hard' | 'soft' }>;
+        }>;
+      };
+      const topic = conceptData.concepts.find(({ id }) => id === 'gradient-descent');
+      if (!topic) throw new Error('Missing gradient-descent fixture topic');
+      topic.prereqs.push({ id: 'matrix-products', strength: 'hard' });
+      writeFileSync(conceptFile, stringify(conceptData));
+
+      const courseFile = join(pack, 'courses/fixture-course.yaml');
+      const courseData = parse(readFileSync(courseFile, 'utf8')) as {
+        units: Array<{ concepts: string[] }>;
+      };
+      const optimizationUnit = courseData.units.find(({ concepts }) =>
+        concepts.includes('gradient-descent'),
+      );
+      if (!optimizationUnit) throw new Error('Missing optimization fixture unit');
+      const matrixProductsIndex = optimizationUnit.concepts.indexOf('matrix-products');
+      if (matrixProductsIndex < 0) throw new Error('Missing matrix-products fixture topic');
+      optimizationUnit.concepts.splice(matrixProductsIndex, 1);
+      const gradientDescentIndex = optimizationUnit.concepts.indexOf('gradient-descent');
+      optimizationUnit.concepts.splice(gradientDescentIndex, 0, 'matrix-products');
+      writeFileSync(courseFile, stringify(courseData));
+
+      const supervisedLessonFile = join(pack, 'lessons/supervised-learning.yaml');
+      const supervisedLesson = parse(readFileSync(supervisedLessonFile, 'utf8')) as {
+        knowledge_points: Array<{ id: string; explain: string }>;
+      };
+      const supervisedStep = supervisedLesson.knowledge_points.find(
+        ({ id }) => id === 'sl-inputs-targets',
+      );
+      if (!supervisedStep) throw new Error('Missing supervised-learning fixture step');
+      supervisedStep.explain +=
+        '\n\nA known-answer example pairs an input with its correct target.';
+      writeFileSync(supervisedLessonFile, stringify(supervisedLesson));
+
+      const notationFile = join(pack, 'notation.yaml');
+      const notation = parse(readFileSync(notationFile, 'utf8')) as {
+        terms: Array<{
+          id: string;
+          label: string;
+          match: string[];
+          introduced_by: string[];
+        }>;
+      };
+      notation.terms.push(
+        {
+          id: 'vector-coordinate-list',
+          label: 'ordered coordinate list',
+          match: ['A vector is an ordered list of coordinates'],
+          introduced_by: ['vectors'],
+        },
+        {
+          id: 'known-answer-examples',
+          label: 'known-answer examples',
+          match: ['A known-answer example pairs an input with its correct target'],
+          introduced_by: ['supervised-learning'],
+        },
+      );
+      writeFileSync(notationFile, stringify(notation));
+
+      const result = runFromPack(['prereqs', 'gradient-descent'], pack);
+      expect(result.status, result.stderr).toBe(0);
+      expect(result.stdout).toContain(
+        '# What a learner starting Gradient descent (gradient-descent) has been taught',
+      );
+      const requiredSection = result.stdout.slice(
+        result.stdout.indexOf('## Required topics'),
+        result.stdout.indexOf('## Notation and ideas already taught'),
+      );
+      const prerequisiteOrder = [
+        '### Vectors (vectors)',
+        '### Derivatives (derivatives)',
+        '### Linear algebra for ML (linear-algebra)',
+        '### Linear models (linear-models)',
+        '### Gradients (gradients)',
+        '### Loss functions (loss-functions)',
+        '### Matrix products (matrix-products)',
+      ];
+      expect(prerequisiteOrder.every((title) => requiredSection.includes(title))).toBe(true);
+      expect(prerequisiteOrder.map((title) => requiredSection.indexOf(title))).toEqual(
+        [...prerequisiteOrder.map((title) => requiredSection.indexOf(title))].sort(
+          (left, right) => left - right,
+        ),
+      );
+      expect(requiredSection).toContain(
+        '- **Vector magnitude**: A vector is an ordered list of coordinates, and its magnitude is its length.',
+      );
+      expect(requiredSection).toContain('A graph node reserved for a later lesson.');
+      expect(requiredSection).toContain('(no lesson yet)');
+      expect(requiredSection).not.toContain('Supervised learning');
+      expect(result.stdout).toContain('- ordered coordinate list (introduced by vectors)');
+
+      const softSection = result.stdout.slice(
+        result.stdout.indexOf('## Soft links'),
+        result.stdout.indexOf('## Not yet taught at this point'),
+      );
+      expect(softSection).toContain('- Supervised learning (supervised-learning)');
+      expect(result.stdout).toContain(
+        '- known-answer examples (introduced by supervised-learning)',
+      );
+
+      const unknown = runFromPack(['prereqs', 'unknown-topic'], pack);
+      expect(unknown.status).toBe(1);
+      expect(unknown.stderr).toContain('unknown-topic');
+    } finally {
+      rmSync(parent, { recursive: true, force: true });
+    }
+  }, 30_000);
+
+  it('prints help and exits unsuccessfully for unknown commands and subcommands', () => {
+    for (const args of [
+      ['unknown'],
+      ['new', 'unknown'],
+      ['sources', 'unknown'],
+      ['unknown', '--help'],
+    ]) {
+      const result = run(args);
+      expect(result.status).toBe(1);
+      expect(result.stdout).toContain('academy');
+    }
+  }, 15_000);
+});

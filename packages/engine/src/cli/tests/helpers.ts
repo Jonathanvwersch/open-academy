@@ -1,8 +1,9 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { afterAll } from 'vitest';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../..');
 export const cli = join(root, 'packages/engine/src/cli/index.ts');
@@ -44,4 +45,22 @@ export function runFromPack(args: string[], pack: string) {
     env: environment,
     encoding: 'utf8',
   });
+}
+
+export function usePackFixture(title: string) {
+  let parent: string | undefined;
+  afterAll(() => {
+    if (parent) rmSync(parent, { recursive: true, force: true });
+  });
+
+  return (destination: string) => {
+    if (!parent) {
+      parent = temporaryDirectory();
+      const result = run(['init', join(parent, 'pack'), '--title', title]);
+      if (result.status !== 0) {
+        throw new Error(result.stderr || 'Could not initialize the CLI pack fixture.');
+      }
+    }
+    cpSync(join(parent, 'pack'), destination, { recursive: true });
+  };
 }

@@ -10,6 +10,7 @@ permissions:
 
 env:
   NODE_COMPILE_CACHE: /tmp/academy-node-compile
+  COMPOSE_FILE: docker-compose.yml:.github/docker-compose.ci.yml
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -93,7 +94,7 @@ jobs:
           # API files run serially within each database. A second database lets
           # the runner use another core without sharing learner state.
           unit_shard="$((SHARD_COUNT + 1 - SHARD_INDEX))/$SHARD_COUNT"
-          pnpm test:unit --shard="$unit_shard" &
+          pnpm test:unit --shard="$unit_shard" --fileParallelism --maxWorkers=2 &
           unit_pid=$!
           run_api academy_test "$SHARD_INDEX" &
           api_pid=$!
@@ -128,12 +129,21 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - name: Prepare PostgreSQL, Chromium and the web build
+        env:
+          SUITE: ${{ matrix.suite }}
         run: |
+          fixture_pid=
+          if [[ "$SUITE" == authored ]]; then
+            export ACADEMY_CI_AUTHORED_FIXTURE=/tmp/academy-authored-fixture.bin
+            pnpm exec tsx apps/api/tests/write-authored-fixture.ts &
+            fixture_pid=$!
+          fi
           docker compose up -d &
           database_pid=$!
           pnpm exec playwright install --only-shell chromium &
           chromium_pid=$!
           pnpm build:e2e
+          if [[ -n "$fixture_pid" ]]; then wait "$fixture_pid"; fi
           wait "$database_pid"
           wait "$chromium_pid"
           node scripts/wait-for-db.mjs
@@ -149,6 +159,7 @@ jobs:
           args=()
           if [[ "$SUITE" == authored ]]; then
             export PLAYWRIGHT_CONTENT_DIR=content
+            export ACADEMY_CI_AUTHORED_FIXTURE=/tmp/academy-authored-fixture.bin
             args+=(--grep @authored)
           fi
 
