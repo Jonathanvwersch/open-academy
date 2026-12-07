@@ -15,11 +15,19 @@ PYTHON = BIN / "python3"
 
 def main():
     os.chdir(ROOT)
-    if sys.argv[1:] == ["setup"]:
-        venv.create(ENV, with_pip=True)
+    if sys.argv[1:2] == ["setup"]:
+        use_system_pip = sys.argv[2:] == ["--use-system-pip"]
+        if sys.argv[2:] and not use_system_pip:
+            sys.exit("Usage: lab-environment.py setup [--use-system-pip]")
+        venv.create(ENV, with_pip=not use_system_pip)
         requirements = sorted((ROOT / "labs").glob("*/requirements.txt"))
         arguments = [arg for file in requirements for arg in ("-r", str(file))]
-        subprocess.run([PYTHON, "-m", "pip", "install", *arguments], check=True)
+        pip = (
+            [sys.executable, "-m", "pip", "--python", str(PYTHON)]
+            if use_system_pip
+            else [PYTHON, "-m", "pip"]
+        )
+        subprocess.run([*pip, "install", *arguments], check=True)
         return
 
     env = os.environ.copy()

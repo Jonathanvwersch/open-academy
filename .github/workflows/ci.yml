@@ -76,7 +76,7 @@ jobs:
           fixture_pid=$!
           pnpm --filter @open-academy/engine build &
           cli_pid=$!
-          pnpm labs:setup
+          pnpm labs:setup --use-system-pip
           wait "$cli_pid"
           wait "$database_pid"
           wait "$fixture_pid"
@@ -137,12 +137,17 @@ jobs:
         env:
           SUITE: ${{ matrix.suite }}
         run: |
+          args=()
           fixture_pid=
           if [[ "$SUITE" == authored ]]; then
             export ACADEMY_CI_AUTHORED_FIXTURE=/tmp/academy-authored-fixture.bin
+            export PLAYWRIGHT_CONTENT_DIR=content
             pnpm exec tsx apps/api/tests/write-authored-fixture.ts &
             fixture_pid=$!
+            args+=(--grep @authored)
           fi
+          FORCE_COLOR=0 pnpm exec playwright test --fully-parallel --list "${args[@]}" > "$RUNNER_TEMP/playwright-tests.txt" &
+          list_pid=$!
           docker compose up -d &
           database_pid=$!
           pnpm exec playwright install --only-shell chromium &
@@ -151,6 +156,7 @@ jobs:
           if [[ -n "$fixture_pid" ]]; then wait "$fixture_pid"; fi
           wait "$database_pid"
           wait "$chromium_pid"
+          wait "$list_pid"
           node scripts/wait-for-db.mjs
           docker compose exec -T db createdb -U academy academy_test_parallel
       - name: Run browser tests
@@ -162,18 +168,14 @@ jobs:
           SHARD_COUNT: ${{ matrix.total }}
         run: |
           total=$((SHARD_COUNT * 2))
-          args=()
           if [[ "$SUITE" == authored ]]; then
             export PLAYWRIGHT_CONTENT_DIR=content
             export ACADEMY_CI_AUTHORED_FIXTURE=/tmp/academy-authored-fixture.bin
-            args+=(--grep @authored)
           fi
-
-          FORCE_COLOR=0 pnpm exec playwright test --fully-parallel --list "${args[@]}" > "$RUNNER_TEMP/playwright-tests.txt"
 
           run_browser() {
             local list="$RUNNER_TEMP/playwright-shard-$4.txt"
-            node scripts/ci/browser-shard.ts "$4" "$total" < "$RUNNER_TEMP/playwright-tests.txt" > "$list"
+            node scripts/ci/browser-shard.ts "$4" "$total" "$SUITE" < "$RUNNER_TEMP/playwright-tests.txt" > "$list"
             TEST_DATABASE_URL="postgres://academy:academy@127.0.0.1:5433/$1" \
               PLAYWRIGHT_API_PORT="$2" PLAYWRIGHT_WEB_PORT="$3" \
               pnpm exec playwright test --fully-parallel --test-list="$list" \

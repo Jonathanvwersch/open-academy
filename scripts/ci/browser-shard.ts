@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { balancedShard } from './balanced-shard.ts';
 
-const [index, count] = process.argv.slice(2);
-// Rounded durations from GitHub Actions run 47740598856. Give new tests a
+const [index, count, suite] = process.argv.slice(2);
+// Rounded durations from GitHub Actions run 47754563611. Give new tests a
 // default estimate so they are distributed along with the known tests.
 const secondsByTest = new Map<string, number>(
   Object.entries(
@@ -26,7 +26,8 @@ for (const line of lines) {
   const path = file === 'stable-problem-card.spec.ts' ? file : entry;
   const group = groups.get(path) ?? { test: [], path, seconds: 0 };
   group.test.push(entry);
-  group.seconds += secondsByTest.get(key) ?? 1.5;
+  const authoredOnly = suite === 'fixture' && title.includes('@authored');
+  group.seconds += authoredOnly ? 0.25 : (secondsByTest.get(key) ?? 1.5);
   groups.set(path, group);
 }
 

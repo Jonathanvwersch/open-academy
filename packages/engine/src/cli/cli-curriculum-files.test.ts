@@ -1,9 +1,9 @@
-import { cpSync, existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { parse, stringify } from 'yaml';
 
-import { root, run, runWithInitCwd, temporaryDirectory, usePackFixture } from './tests/helpers.js';
+import { run, runWithInitCwd, temporaryDirectory, usePackFixture } from './tests/helpers.js';
 
 vi.setConfig({ testTimeout: 60_000 });
 const copyPack = usePackFixture('Applied Science');
@@ -13,37 +13,32 @@ describe('academy CLI', () => {
     const parent = temporaryDirectory();
     try {
       const pack = join(parent, 'content');
-      cpSync(join(root, 'content'), pack, { recursive: true });
-      const topicId = 'new-post-training-topic';
+      copyPack(pack);
+      const conceptFile = join(pack, 'concepts/science.yaml');
+      renameSync(join(pack, 'concepts/main.yaml'), conceptFile);
+      const topicId = 'new-science-topic';
       const createdTopic = run([
         'new',
         'topic',
         topicId,
         '--title',
-        'New post-training topic',
+        'New science topic',
         '--domain',
-        'llm-post-training',
+        'main',
         '--pack',
         pack,
       ]);
       expect(createdTopic.status).toBe(0);
-      expect(readFileSync(join(pack, 'concepts/post-training.yaml'), 'utf8')).toContain(
-        `id: ${topicId}`,
-      );
-      expect(existsSync(join(pack, 'concepts/llm-post-training.yaml'))).toBe(false);
-
-      const postTraining = parse(
-        readFileSync(join(pack, 'concepts/post-training.yaml'), 'utf8'),
-      ) as { concepts: Array<{ id: string; status: string }> };
-      const stub = postTraining.concepts.find((concept) => concept.status === 'stub');
-      if (!stub) throw new Error('Expected a stub topic in post-training.yaml');
-      expect(run(['new', 'lesson', stub.id, '--pack', pack]).status).toBe(0);
+      expect(readFileSync(conceptFile, 'utf8')).toContain(`id: ${topicId}`);
+      expect(existsSync(join(pack, 'concepts/main.yaml'))).toBe(false);
+      const createdLesson = run(['new', 'lesson', topicId, '--pack', pack]);
+      expect(createdLesson.status, createdLesson.stderr).toBe(0);
 
       const checked = runWithInitCwd(['check', pack], parent);
       expect(checked.status).toBe(1);
       const issues = checked.stderr.trim().split('\n').filter(Boolean);
       expect(issues.length).toBeGreaterThan(0);
-      expect(issues.every((issue) => issue.includes('TODO field at '))).toBe(true);
+      expect(issues.filter((issue) => !issue.includes('TODO field at '))).toEqual([]);
     } finally {
       rmSync(parent, { recursive: true, force: true });
     }
