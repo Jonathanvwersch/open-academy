@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { env } from '../../apps/api/src/config.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { sessionActivities, studySessions, users } from '../../apps/api/src/db/schema.js';
+import { screenshot } from './diagnostic-screenshot.js';
 
 const conceptId = 'probability-basics';
 const screenshotDir = 'test-results/screenshots/screenshots/probability-lesson';
@@ -52,17 +53,23 @@ test.describe('@authored Probability basics real-content rendering', () => {
       await expect(point).toContainText('Be careful');
       await expect(point.getByRole('img')).toHaveCount(1);
       await expect(point.locator('.katex-error')).toHaveCount(0);
-      await point.screenshot({
+      await screenshot(point, {
         path: `${screenshotDir}/kp-${index + 1}-${title.toLowerCase().replaceAll(' ', '-')}.png`,
       });
     }
     await expect(page.locator('.katex-error')).toHaveCount(0);
     await expect.poll(async () => hasHorizontalOverflow(page)).toBe(false);
-    await page.screenshot({ path: `${screenshotDir}/full-lesson.png`, fullPage: true });
+    await screenshot(page, {
+      path: `${screenshotDir}/full-lesson.png`,
+      fullPage: true,
+    });
 
     await page.setViewportSize({ width: 390, height: 844 });
     await expect.poll(async () => hasHorizontalOverflow(page)).toBe(false);
-    await page.screenshot({ path: `${screenshotDir}/full-lesson-mobile.png`, fullPage: true });
+    await screenshot(page, {
+      path: `${screenshotDir}/full-lesson-mobile.png`,
+      fullPage: true,
+    });
   });
 
   test('shows a basics question and numeric wrong-answer feedback', async ({ page }) => {
@@ -97,7 +104,10 @@ test.describe('@authored Probability basics real-content rendering', () => {
     await expect(page.getByTestId('lesson-problem-prompt')).toContainText('What is an event?');
     const firstRun = await currentRun(page);
     expect(firstRun.pendingProblem.exercise.id).toBe('pb-events-basics');
-    await page.screenshot({ path: `${screenshotDir}/basics-question.png`, fullPage: true });
+    await screenshot(page, {
+      path: `${screenshotDir}/basics-question.png`,
+      fullPage: true,
+    });
 
     const answerPayload = await page.evaluate(async (problemId) => {
       const response = await fetch(`/api/test/lesson-problems/${problemId}/answer`);
@@ -135,7 +145,7 @@ test.describe('@authored Probability basics real-content rendering', () => {
     expect((await calculationResponse).status()).toBe(200);
     await page.reload();
     await expect(page.getByRole('status')).toContainText('That is the above-asking estimate');
-    await page.screenshot({
+    await screenshot(page, {
       path: `${screenshotDir}/calculation-wrong-feedback.png`,
       fullPage: true,
     });

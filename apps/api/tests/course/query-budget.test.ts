@@ -4,9 +4,9 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { drizzleLearnerStore } from '../../src/db/learner-store.js';
 import * as schema from '../../src/db/schema.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 // Match the single-connection production pool: redundant reads cannot hide behind concurrency.
 const client = postgres(env.TEST_DATABASE_URL, { max: 1, prepare: false });
@@ -23,7 +23,7 @@ beforeAll(async () => {
     .returning();
   if (!user) throw new Error('Expected a learner');
   userId = user.id;
-  app = createApp({ db, content: await loadContent(), tutorProvider: null });
+  app = createApp({ db, content: await loadContentFixture(), tutorProvider: null });
 });
 afterAll(async () => {
   await db.delete(schema.users);
@@ -51,7 +51,7 @@ test('tutor availability does not read any learning state', async () => {
 });
 
 test('study map reads shared progress once for multiple courses', async () => {
-  const content = await loadContent();
+  const content = await loadContentFixture();
   await db
     .update(schema.users)
     .set({ studySetInitializedAt: new Date() })

@@ -4,14 +4,15 @@ import type { IndexedExercise } from '@open-academy/engine/internal/course/types
 import { courseFoundations } from '@open-academy/engine/internal/graph/prerequisites';
 import { expect, type Page, test } from '@playwright/test';
 import { env } from '../../apps/api/src/config.js';
-import { loadContent } from '../../apps/api/src/content/load.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { users } from '../../apps/api/src/db/schema.js';
+import { loadContentFixture } from '../../apps/api/tests/content-test-utils.js';
+import { screenshot } from './diagnostic-screenshot.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const contentPath =
   process.env.PLAYWRIGHT_CONTENT_DIR === 'content' ? 'content' : 'tests/fixtures/content';
-const content = await loadContent(contentPath);
+const content = await loadContentFixture(contentPath);
 const screenshots =
   process.env.PLACEMENT_SCREENSHOT_DIR ??
   (process.env.PLAYWRIGHT_CONTENT_DIR === 'content'
@@ -98,24 +99,42 @@ test('a new learner chooses a course, resumes placement, and sees placed-out top
   for (const course of content.courses) {
     await expect(page.getByRole('heading', { name: course.title, exact: true })).toBeVisible();
   }
-  await page.screenshot({ path: `${screenshots}/choose-course-1280.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/choose-course-1280.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${screenshots}/choose-course-390.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/choose-course-390.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.getByRole('link', { name: new RegExp(firstCourse.title) }).click();
   await expect(page.getByRole('heading', { name: /^Start / })).toBeVisible();
-  await page.screenshot({ path: `${screenshots}/start-card-1280.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/start-card-1280.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${screenshots}/start-card-390.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/start-card-390.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.getByRole('link', { name: 'Take the placement check' }).click();
   await expect(page.getByRole('heading', { name: /Placement check ·/ })).toBeVisible();
   await expect(page.getByText('Question 1 of up to 16')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Submit', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Open tutor' })).toHaveCount(0);
-  await page.screenshot({ path: `${screenshots}/question-1280.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/question-1280.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${screenshots}/question-390.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/question-390.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 1280, height: 900 });
   const unknownAnswer = page.waitForResponse(
     (response) =>
@@ -143,16 +162,28 @@ test('a new learner chooses a course, resumes placement, and sees placed-out top
   }
   await expect(page).toHaveURL(/\/placement\/results\?id=/);
   await expect(page.getByRole('heading', { name: /You placed out of/ })).toBeVisible();
-  await page.screenshot({ path: `${screenshots}/results-1280.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/results-1280.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${screenshots}/results-390.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/results-390.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.getByRole('link', { name: 'Start learning' }).click();
   await page.goto(`/courses/${firstCourse.id}`);
   await expect(page.getByText('Placed out', { exact: true }).first()).toBeVisible();
-  await page.screenshot({ path: `${screenshots}/placed-out-1280.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/placed-out-1280.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${screenshots}/placed-out-390.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/placed-out-390.png`,
+    fullPage: true,
+  });
 });
 
 test('a failed placement start can be retried', async ({ page }) => {
@@ -281,7 +312,13 @@ test('@authored real-content results keep known foundations separate from course
   });
   expect(results.foundationsPlacedOut.length).toBeGreaterThan(0);
   await expect(page.getByText(results.foundationsPlacedOut[0], { exact: true })).toBeVisible();
-  await page.screenshot({ path: `${screenshots}/foundations-results-1280.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/foundations-results-1280.png`,
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${screenshots}/foundations-results-390.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshots}/foundations-results-390.png`,
+    fullPage: true,
+  });
 });

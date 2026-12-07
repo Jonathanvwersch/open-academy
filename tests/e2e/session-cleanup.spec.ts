@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm';
 import { env } from '../../apps/api/src/config.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { sessionActivities, studySessions, users, xpEvents } from '../../apps/api/src/db/schema.js';
+import { screenshot } from './diagnostic-screenshot.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const screenshotDir = 'test-results/screenshots/screenshots/shadcn';
@@ -87,7 +88,7 @@ test('legacy session header links to a read-only lesson and returns with the res
   await expect(page.getByText(/About \d+ minutes remaining/)).toHaveCount(0);
   await expect(page.getByText('Review', { exact: true })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'View full lesson' })).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${screenshotDir}/legacy-practice-header.png`,
     fullPage: true,
   });
@@ -101,7 +102,10 @@ test('legacy session header links to a read-only lesson and returns with the res
   await expect(page).toHaveURL(new RegExp(`/lessons/vectors\\?from=${sessionId}`));
   await expect(page.getByRole('heading', { name: 'Vectors' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Show answer' }).first()).toBeVisible();
-  await page.screenshot({ path: `${screenshotDir}/legacy-lesson.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/legacy-lesson.png`,
+    fullPage: true,
+  });
   await page.getByRole('link', { name: 'Back to session' }).click();
   await expect(page.getByRole('heading', { name: 'Vectors' })).toBeVisible();
   await expect(page.getByText('Not quite', { exact: true })).toBeVisible();
@@ -115,7 +119,10 @@ test('wrong numeric answers offer one persisted retry', async ({ page }) => {
   await page.getByRole('button', { name: 'Submit answer' }).click();
   await expect(page.getByText('Not quite', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Try again · 1 try left' })).toBeVisible();
-  await page.screenshot({ path: `${screenshotDir}/wrong-numeric-retry.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/wrong-numeric-retry.png`,
+    fullPage: true,
+  });
   await page.reload();
   await expect(page.getByRole('button', { name: 'Try again · 1 try left' })).toBeVisible();
 });
@@ -150,7 +157,7 @@ test('session hints stack in order and remain until the answer is graded', async
   const secondHintBox = await hint2.boundingBox();
   if (!firstHintBox || !secondHintBox) throw new Error('Hint headings must have bounding boxes');
   expect(firstHintBox.y + firstHintBox.height).toBeLessThanOrEqual(secondHintBox.y);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${lessonReviewScreenshotDir}/stacked-hints.png`,
     fullPage: true,
   });
@@ -240,7 +247,7 @@ test('session completion shows XP and daily goal progress', async ({ page }) => 
       indicator.getAnimations().map((animation) => animation.finished.catch(() => undefined)),
     );
   });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${xpFinishScreenshotDir}/session-complete-desktop.png`,
     fullPage: true,
   });
@@ -248,7 +255,7 @@ test('session completion shows XP and daily goal progress', async ({ page }) => 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByText(`+${xp.session} XP`, { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${xpFinishScreenshotDir}/session-complete-mobile.png`,
     fullPage: true,
   });
@@ -342,7 +349,7 @@ test('session completion identifies a rushed-answer penalty', async ({ page }) =
     page.getByText('Answers were too quick to be careful work', { exact: true }),
   ).toBeVisible();
   await expect(page.getByText('Today: −10 / 60 XP', { exact: true })).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${xpFinishScreenshotDir}/session-penalty-desktop.png`,
     fullPage: true,
   });
@@ -352,7 +359,7 @@ test('session completion identifies a rushed-answer penalty', async ({ page }) =
     page.getByText('Answers were too quick to be careful work', { exact: true }),
   ).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${xpFinishScreenshotDir}/session-penalty-mobile.png`,
     fullPage: true,
   });
@@ -396,7 +403,7 @@ test('practice question progress shows outcomes, current question, and wraps on 
   await expect(dots.nth(0)).toHaveAttribute('data-state', 'correct');
   await expect(dots.nth(1)).toHaveAttribute('data-state', 'incorrect');
   await expect(dots.nth(2)).toHaveAttribute('data-state', 'upcoming');
-  await page.screenshot({
+  await screenshot(page, {
     path: `${questionDotsScreenshotDir}/practice-desktop.png`,
     fullPage: true,
   });
@@ -404,7 +411,7 @@ test('practice question progress shows outcomes, current question, and wraps on 
   await page.setViewportSize({ width: 390, height: 844 });
   const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(pageWidth).toBeLessThanOrEqual(390);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${questionDotsScreenshotDir}/practice-mobile.png`,
     fullPage: true,
   });
@@ -448,7 +455,10 @@ test('knowledge-point lesson review shows explanations, final check and summary 
       );
     }),
   ).toBe(true);
-  await page.screenshot({ path: `${screenshotDir}/knowledge-point-lesson.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/knowledge-point-lesson.png`,
+    fullPage: true,
+  });
 });
 
 test('@authored legacy lesson review presents labelled blocks as cards with checks inside', async ({
@@ -539,7 +549,7 @@ test('@authored legacy lesson review presents labelled blocks as cards with chec
     .getByRole('heading', { name: 'Check yourself', exact: true })
     .locator('xpath=../..');
   await expect(checkCard.getByRole('button', { name: 'Show answer' })).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${lessonCardScreenshotDir}/legacy-train-test-split.png`,
     fullPage: true,
   });
@@ -601,7 +611,10 @@ test('explain tutor feedback shows rubric and model answer, and survives reload'
   await expect(page.getByText('Partly correct', { exact: true })).toBeVisible();
   await expect(page.getByText('Model answer', { exact: true })).toBeVisible();
   await expect(page.getByText('Predict delivery time in minutes', { exact: false })).toBeVisible();
-  await page.screenshot({ path: `${screenshotDir}/explain-rubric-feedback.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/explain-rubric-feedback.png`,
+    fullPage: true,
+  });
   await page.reload();
   await expect(page.getByText('Model answer', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Your answer')).toHaveAttribute('readonly', '');
@@ -667,7 +680,7 @@ test('fallback explain flow reveals the answer for self-check and then offers Al
   await expect(page.getByText('Which of these did your answer include?')).toBeVisible();
   await expect(page.getByText('key point', { exact: true })).toHaveCount(2);
   await expect(page.getByRole('checkbox')).toHaveCount(3);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${screenshotDir}/explain-fallback-step-2.png`,
     fullPage: true,
   });

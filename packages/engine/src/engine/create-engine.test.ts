@@ -1,14 +1,11 @@
-import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
-import { loadContentFromDirectory } from '../course/load.js';
+import { loadAuthoredContentFixture } from '../course/tests/authored-content.js';
 import { activityRow, sessionRow } from '../store/learner-store.contract.js';
 import { memoryStore } from '../store/memory-store.js';
 import { createEngine } from './create-engine.js';
 import type { EngineHintContext } from './types.js';
 
-const content = loadContentFromDirectory(
-  fileURLToPath(new URL('../../../../content', import.meta.url)),
-);
+const content = loadAuthoredContentFixture();
 
 async function continueFixture(
   options: {

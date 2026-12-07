@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import type {
   StudyMemory,
@@ -6,13 +5,11 @@ import type {
   TutoringMemoryRequest,
   TutoringMemoryUpdate,
 } from '../api/tutoring-memory.js';
-import { loadContentFromDirectory } from '../course/load.js';
+import { loadAuthoredContentFixture } from '../course/tests/authored-content.js';
 import { memoryStore } from '../store/memory-store.js';
 import { createEngine } from './create-engine.js';
 
-const content = loadContentFromDirectory(
-  fileURLToPath(new URL('../../../../content', import.meta.url)),
-);
+const content = loadAuthoredContentFixture();
 const now = '2026-12-06T05:15:00Z';
 function fixture() {
   const id = 'memory-learner';

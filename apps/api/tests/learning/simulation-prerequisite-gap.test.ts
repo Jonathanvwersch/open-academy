@@ -2,8 +2,8 @@ import { simulateLearners } from '@open-academy/engine/internal/simulator/simula
 import { afterAll, expect, test } from 'vitest';
 import { httpPostgresDriver } from '../../scripts/learner-simulation-http-driver.js';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 
@@ -12,9 +12,10 @@ afterAll(async () => {
 });
 
 test('gap learner reviews the selected prerequisite before completing the affected lesson', async () => {
-  const report = await simulateLearners(httpPostgresDriver(db), await loadContent(), {
+  const report = await simulateLearners(httpPostgresDriver(db), await loadContentFixture(), {
     profiles: ['gap'],
-    days: 30,
+    // Two weeks cover the prerequisite flag, review, and affected lesson completion.
+    days: 14,
     courseIds: ['maths-for-ml', 'ml-foundations'],
   });
   const gap = report.profiles[0];

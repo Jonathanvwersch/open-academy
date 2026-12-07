@@ -1,7 +1,6 @@
-import { fileURLToPath } from 'node:url';
 import { Rating } from 'ts-fsrs';
 import { expect, test, vi } from 'vitest';
-import { loadContentFromDirectory } from '../course/load.js';
+import { loadAuthoredContentFixture } from '../course/tests/authored-content.js';
 import { activityRow, sessionRow } from '../store/learner-store.contract.js';
 import { memoryStore } from '../store/memory-store.js';
 import type { QuizQuestion } from './mixed-quiz.js';
@@ -11,9 +10,7 @@ import { quizOffer } from './quiz-offer.js';
 const learnerId = 'learner';
 const startedAt = new Date('2026-01-17T12:00:00Z');
 const deadline = new Date(startedAt.getTime() + 60_000);
-const content = loadContentFromDirectory(
-  fileURLToPath(new URL('../../../../content', import.meta.url)),
-);
+const content = loadAuthoredContentFixture();
 
 function question(concept: string, variant = 0): QuizQuestion {
   const id = `${concept}-${variant}`;

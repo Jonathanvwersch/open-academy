@@ -1,6 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 import { test } from './auth-config.js';
+import { screenshot } from './diagnostic-screenshot.js';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
@@ -87,7 +88,10 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     'href',
     '/docs#build',
   );
-  await page.screenshot({ path: `${screenshotDir}/open-academy-desktop.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/open-academy-desktop.png`,
+    fullPage: true,
+  });
   await page.getByRole('link', { name: 'Browse courses' }).click();
   await expect(page).toHaveURL('/catalog');
   await page.getByRole('link', { name: 'AI Academy', exact: true }).click();
@@ -109,14 +113,14 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
   for (let index = 0; index < 3; index += 1) {
     await expect(signInLinks.nth(index)).toHaveAttribute('href', '/login');
   }
-  await page.screenshot({
+  await screenshot(page, {
     path: `${screenshotDir}/landing-desktop.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 800, height: 1000 });
   await page.goto('/ai');
   await expect(page.getByRole('heading', { name: aiHeading, level: 1 })).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${screenshotDir}/landing-tablet.png`,
     fullPage: true,
   });
@@ -154,7 +158,7 @@ test('signed-out visitors can navigate to the public courses and how it works pa
     'aria-current',
     'page',
   );
-  await page.screenshot({ path: `${screenshotDir}/catalog-desktop.png` });
+  await screenshot(page, { path: `${screenshotDir}/catalog-desktop.png` });
   await page.getByRole('link', { name: 'AI Academy', exact: true }).click();
   await expect(page).toHaveURL('/ai');
   await expect(coursesLink).toHaveAttribute('aria-current', 'location');
@@ -377,7 +381,7 @@ test('the mobile landing page fits and keeps its sign-in action in view', async 
   expect(bounds.y + bounds.height).toBeLessThanOrEqual(844);
   expect(await horizontalOverflow(page)).toBe(0);
 
-  await page.screenshot({
+  await screenshot(page, {
     path: `${screenshotDir}/landing-mobile.png`,
     fullPage: true,
   });
@@ -411,11 +415,14 @@ test('public pages fit mobile viewports and expose their links through the menu'
       await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeVisible();
       if (path === '/' && width === 390) {
         await expect(page.getByRole('link', { name: 'Browse courses' })).toBeInViewport();
-        await page.screenshot({ path: `${screenshotDir}/open-academy-mobile.png`, fullPage: true });
+        await screenshot(page, {
+          path: `${screenshotDir}/open-academy-mobile.png`,
+          fullPage: true,
+        });
       }
       if (path === '/catalog' && width === 390) {
         await expect(page.getByRole('link', { name: 'AI Academy', exact: true })).toBeInViewport();
-        await page.screenshot({ path: `${screenshotDir}/catalog-mobile.png` });
+        await screenshot(page, { path: `${screenshotDir}/catalog-mobile.png` });
       }
       const mainNav = page.getByRole('navigation', { name: 'Main' });
       const menuButton = page.getByRole('button', { name: 'Open menu' });
@@ -438,7 +445,7 @@ test('public pages fit mobile viewports and expose their links through the menu'
         '/login',
       );
       if (path === '/ai' && width === 390) {
-        await page.screenshot({ path: `${screenshotDir}/full-screen-menu.png` });
+        await screenshot(page, { path: `${screenshotDir}/full-screen-menu.png` });
         await closeButton.click();
         await expect(menu).toBeHidden();
         await menuButton.click();

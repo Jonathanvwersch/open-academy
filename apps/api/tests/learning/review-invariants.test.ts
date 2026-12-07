@@ -44,7 +44,6 @@ import { Rating } from 'ts-fsrs';
 import { afterAll, beforeAll, expect, vi, it as vitestIt } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
-import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { drizzleLearnerStore } from '../../src/db/learner-store.js';
 import {
@@ -59,6 +58,7 @@ import {
 } from '../../src/db/schema.js';
 import { FakeProvider } from '../../src/features/tutor/provider.js';
 import { fsrsFuzzEnabled } from '../../src/http/engine.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const realDataAuditMode = process.env.REVIEW_AUDIT_REALDATA === '1';
@@ -2443,7 +2443,7 @@ beforeAll(async () => {
     if (!apiBaseUrl) {
       throw new Error('Real-data audit requires REVIEW_AUDIT_API_URL.');
     }
-    content = await loadContent();
+    content = await loadContentFixture();
     const learners = await db.select({ id: users.id }).from(users).limit(2);
     if (learners.length !== 1) {
       throw new Error(`Expected one real learner in ${databaseName}, found ${learners.length}.`);
@@ -2558,7 +2558,7 @@ beforeAll(async () => {
     dueAtHistory.clear();
     return;
   }
-  content = await loadContent('tests/fixtures/content');
+  content = await loadContentFixture('tests/fixtures/content');
   app = createApp({ db, content, tutorProvider: new FakeProvider() });
   const planSession = schedulerModule.planSession;
   const replan = schedulerModule.replan;

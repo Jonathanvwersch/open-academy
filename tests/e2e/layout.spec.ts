@@ -3,6 +3,7 @@ import { env } from '../../apps/api/src/config.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { sessionActivities, studySessions, users } from '../../apps/api/src/db/schema.js';
 import { enrollInDefaultCourse } from './course-start.js';
+import { screenshot } from './diagnostic-screenshot.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 let userId = '';
@@ -217,7 +218,9 @@ test('root auth pending renders the app-shell skeleton', async ({ page }) => {
     navigation.locator('[data-sidebar="menu"]').first().locator('[data-sidebar="menu-skeleton"]'),
   ).toHaveCount(0);
   await expectCenteredPageLoader(page);
-  await page.screenshot({ path: 'test-results/sidebar-app-shell-skeleton-desktop.png' });
+  await screenshot(page, {
+    path: 'test-results/sidebar-app-shell-skeleton-desktop.png',
+  });
   await expect(shell).toBeHidden();
 });
 
@@ -279,7 +282,10 @@ test('settings edits stay accessible and the save spinner keeps its geometry', a
   try {
     await expect(save).toHaveAttribute('aria-busy', 'true');
     await expect(page.getByLabel('Monday study goal', { exact: true })).toBeDisabled();
-    await page.screenshot({ path: 'test-results/settings-goal-saving.png', fullPage: true });
+    await screenshot(page, {
+      path: 'test-results/settings-goal-saving.png',
+      fullPage: true,
+    });
     const during = await save.boundingBox();
     const spinner = await save.getByTestId('button-spinner').locator('svg').boundingBox();
     expect(during).toEqual(before);
@@ -304,7 +310,10 @@ test('settings edits stay accessible and the save spinner keeps its geometry', a
   await expect(page.getByLabel('Tuesday study goal', { exact: true })).toHaveValue('60');
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.screenshot({ path: `test-results/settings-goal-${width}.png`, fullPage: true });
+    await screenshot(page, {
+      path: `test-results/settings-goal-${width}.png`,
+      fullPage: true,
+    });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);
@@ -332,7 +341,7 @@ test('first visits wait for real layout data without inventing placeholder cards
     await expect(pending.locator('[data-layout-shape]')).toHaveCount(0);
     await expect(page.locator('[data-page-frame] [data-slot="card"]')).toHaveCount(0);
     await expectCenteredPageLoader(page);
-    await page.screenshot({ path: 'test-results/academy-loading-desktop.png' });
+    await screenshot(page, { path: 'test-results/academy-loading-desktop.png' });
   } finally {
     release();
   }
@@ -365,7 +374,9 @@ test('first-visit loaders stay centered on mobile during auth and page loading',
   try {
     await expect(page.getByTestId('app-shell-skeleton')).toBeVisible();
     await expectCenteredPageLoader(page);
-    await page.screenshot({ path: 'test-results/sidebar-app-shell-skeleton-mobile.png' });
+    await screenshot(page, {
+      path: 'test-results/sidebar-app-shell-skeleton-mobile.png',
+    });
     releaseAuth();
     await page.getByRole('button', { name: 'Save goal' }).waitFor();
     await page.getByRole('button', { name: 'Open navigation' }).click();
@@ -375,7 +386,7 @@ test('first-visit loaders stay centered on mobile during auth and page loading',
     await expect(appNavigation).toBeHidden();
     navigation = page.goto('/courses/fixture-course').then(() => {});
     await expectCenteredPageLoader(page);
-    await page.screenshot({ path: 'test-results/academy-loading-mobile.png' });
+    await screenshot(page, { path: 'test-results/academy-loading-mobile.png' });
   } finally {
     releaseAuth();
     releasePage();
@@ -593,7 +604,9 @@ for (const failure of ['save response', 'save network', 'Learn refresh'] as cons
         expect(
           await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
         ).toBe(true);
-        await page.screenshot({ path: `test-results/session-finish-error-${width}.png` });
+        await screenshot(page, {
+          path: `test-results/session-finish-error-${width}.png`,
+        });
       }
     }
     await page.unroute(failedPath);
@@ -633,7 +646,7 @@ test('study goal save failures keep the draft available to retry', async ({ page
   await expect(page.getByLabel('Wednesday study goal')).toHaveValue('35');
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.screenshot({
+    await screenshot(page, {
       path: `test-results/settings-goal-error-${width}.png`,
       fullPage: true,
     });

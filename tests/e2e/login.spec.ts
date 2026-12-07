@@ -314,7 +314,9 @@ test.describe('saving a guest lesson', () => {
     await expect(save).toBeVisible();
     await save.click();
     await expect(page.getByRole('heading', { name: 'Save your progress' })).toBeVisible();
-    await page.getByRole('button', { name: 'Sign in with Google' }).click();
+    await page
+      .getByRole('button', { name: 'Sign in with Google', exact: true, disabled: false })
+      .click();
     await expect(page).toHaveURL(new RegExp(`/session/${session.id}`));
     await expect(save).toHaveCount(0);
     const [account] = await accounts.db
@@ -327,7 +329,9 @@ test.describe('saving a guest lesson', () => {
       const second = await other.newPage();
       await installTestGoogle(second, accounts, googleSubject);
       await second.goto('/login');
-      await second.getByRole('button', { name: 'Sign in with Google' }).click();
+      await second
+        .getByRole('button', { name: 'Sign in with Google', exact: true, disabled: false })
+        .click();
       await expect(second.getByRole('heading', { name: 'Learn', level: 1 })).toBeVisible();
       const history = await (await second.request.get('/api/lessons/vectors/run')).json();
       expect(history.run).toMatchObject({ status: 'completed' });

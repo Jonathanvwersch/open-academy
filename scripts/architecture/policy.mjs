@@ -78,7 +78,7 @@ export const sourceLineAllowlist = {
     reason: 'Drizzle schemas and relations stay together for migration tooling.',
   },
   'apps/api/tests/content/content.test.ts': {
-    max: 2681,
+    max: 2682,
     reason: 'Large content integration tests remain untouched for PR C.',
   },
   'apps/api/tests/course/learn-course-api.test.ts': {
@@ -90,7 +90,7 @@ export const sourceLineAllowlist = {
     reason: 'Large learning-flow integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/learning.test.ts': {
-    max: 4709,
+    max: 4712,
     reason: 'Large learning integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/review-invariants.test.ts': {
@@ -122,11 +122,11 @@ export const sourceLineAllowlist = {
     reason: 'The shared sidebar implementation keeps its stateful accessibility behavior together.',
   },
   'packages/engine/src/engine/create-engine.test.ts': {
-    max: 749,
+    max: 746,
     reason: 'Large engine integration tests remain untouched for PR C.',
   },
   'packages/engine/src/quizzes/quiz-commands.test.ts': {
-    max: 559,
+    max: 556,
     reason: 'Large quiz-command tests remain untouched for PR C.',
   },
   'packages/engine/src/store/learner-store.contract.ts': {
@@ -134,23 +134,23 @@ export const sourceLineAllowlist = {
     reason: 'The learner-store contract suite remains untouched for PR C.',
   },
   'tests/e2e/app-sidebar.spec.ts': {
-    max: 751,
+    max: 755,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/layout.spec.ts': {
-    max: 646,
+    max: 659,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/learn-course.spec.ts': {
-    max: 1497,
+    max: 1522,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/lesson-quiz.spec.ts': {
-    max: 936,
+    max: 964,
     reason: 'Quiz coverage keeps submission, revision, warm-up, and retake in one browser journey.',
   },
   'tests/e2e/lesson-runner.spec.ts': {
-    max: 1780,
+    max: 1815,
     reason: 'Lesson flow tests share the lesson runner and practice session setup.',
   },
   'tests/e2e/lesson-step-navigation.spec.ts': {
@@ -158,11 +158,16 @@ export const sourceLineAllowlist = {
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
   'tests/e2e/session-cleanup.spec.ts': {
-    max: 687,
+    max: 700,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
+  'tests/e2e/timed-mixed-quiz.spec.ts': {
+    max: 526,
+    reason:
+      'Timed quiz journeys verify persisted attempts, safe recovery, and retakes across page reloads.',
+  },
   'tests/e2e/tutor-sidebar.spec.ts': {
-    max: 3073,
+    max: 3094,
     reason: 'Large end-to-end specifications remain untouched for PR C.',
   },
 };

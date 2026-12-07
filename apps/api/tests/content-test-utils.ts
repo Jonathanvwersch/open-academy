@@ -1,4 +1,21 @@
+import { loadAuthoredContentFixture } from '@open-academy/engine/internal/course/tests/authored-content';
 import type { ContentIndex } from '@open-academy/engine/internal/course/types';
+import { loadContent, resolveContentDirectory } from '../src/content/load.js';
+
+const contentFixtures = new Map<string, Promise<ContentIndex>>();
+
+export async function loadContentFixture(directory?: string): Promise<ContentIndex> {
+  const path = resolveContentDirectory(directory);
+  if (process.env.ACADEMY_CI_AUTHORED_FIXTURE && path === resolveContentDirectory('content')) {
+    return loadAuthoredContentFixture();
+  }
+  let fixture = contentFixtures.get(path);
+  if (!fixture) {
+    fixture = loadContent(path);
+    contentFixtures.set(path, fixture);
+  }
+  return structuredClone(await fixture);
+}
 
 export function withStubConcept(content: ContentIndex, conceptId: string): ContentIndex {
   const concept = content.conceptsById.get(conceptId);

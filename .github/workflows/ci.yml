@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+env:
+  NODE_COMPILE_CACHE: /tmp/academy-node-compile
+  COMPOSE_FILE: docker-compose.yml:.github/docker-compose.ci.yml
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -21,16 +25,25 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Check repository
-        run: pnpm check
-      - name: Build both apps
-        run: pnpm build
-      - name: Test the installed engine package
-        run: pnpm test:installed-engine
-      - name: Install browser
-        run: pnpm exec playwright install --only-shell chromium
-      - name: Test a generated course pack
-        run: pnpm test:e2e:generated-pack
+      - name: Check, build and smoke-test the workspace
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm check &
+          check_pid=$!
+          pnpm test:installed-engine &
+          installed_pid=$!
+          (
+            pnpm build &&
+            pnpm build:e2e &&
+            pnpm exec playwright install --only-shell chromium &&
+            PLAYWRIGHT_PREBUILT_WEB=1 pnpm test:e2e:generated-pack
+          ) &
+          build_pid=$!
+          status=0
+          for pid in "$check_pid" "$installed_pid" "$build_pid"; do
+            wait "$pid" || status=1
+          done
+          exit "$status"
       - name: Upload browser failure details
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -43,29 +56,39 @@ jobs:
           retention-days: 7
 
   vitest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Prepare PostgreSQL and Python labs
+      - name: Install dependencies and prepare the database, labs and fixtures
+        env:
+          ACADEMY_CI_AUTHORED_FIXTURE: /tmp/academy-authored-fixture.bin
         run: |
-          docker compose up -d &
+          bash scripts/ci/start-postgres.sh academy_test_parallel &
           database_pid=$!
-          pnpm labs:setup
+          python3 scripts/lab-environment.py setup --use-system-pip &
+          labs_pid=$!
+          pnpm install --frozen-lockfile
+          pnpm exec tsx apps/api/tests/write-authored-fixture.ts &
+          fixture_pid=$!
+          pnpm --filter @open-academy/engine build &
+          cli_pid=$!
+          wait "$labs_pid"
+          wait "$cli_pid"
           wait "$database_pid"
-          node scripts/wait-for-db.mjs
-          docker compose exec -T db createdb -U academy academy_test_parallel
+          wait "$fixture_pid"
       - name: Run unit and API tests
         env:
+          ACADEMY_CI_AUTHORED_FIXTURE: /tmp/academy-authored-fixture.bin
           SHARD_INDEX: ${{ matrix.shard }}
-          SHARD_COUNT: 7
+          SHARD_COUNT: 8
         run: |
           api_shard_count=$((SHARD_COUNT * 2))
           run_api() {
@@ -76,7 +99,7 @@ jobs:
           # API files run serially within each database. A second database lets
           # the runner use another core without sharing learner state.
           unit_shard="$((SHARD_COUNT + 1 - SHARD_INDEX))/$SHARD_COUNT"
-          pnpm test:unit --shard="$unit_shard" &
+          ACADEMY_TEST_BUILT_CLI=1 pnpm test:unit --shard="$unit_shard" --fileParallelism --maxWorkers=2 &
           unit_pid=$!
           run_api academy_test "$SHARD_INDEX" &
           api_pid=$!
@@ -89,20 +112,23 @@ jobs:
           exit "$status"
 
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      BROWSER_PROCESSES: ${{ matrix.suite == 'fixture' && 3 || 2 }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { suite: fixture, shard: 1, total: 8 }
-          - { suite: fixture, shard: 2, total: 8 }
-          - { suite: fixture, shard: 3, total: 8 }
-          - { suite: fixture, shard: 4, total: 8 }
-          - { suite: fixture, shard: 5, total: 8 }
-          - { suite: fixture, shard: 6, total: 8 }
-          - { suite: fixture, shard: 7, total: 8 }
-          - { suite: fixture, shard: 8, total: 8 }
+          - { suite: fixture, shard: 1, total: 9 }
+          - { suite: fixture, shard: 2, total: 9 }
+          - { suite: fixture, shard: 3, total: 9 }
+          - { suite: fixture, shard: 4, total: 9 }
+          - { suite: fixture, shard: 5, total: 9 }
+          - { suite: fixture, shard: 6, total: 9 }
+          - { suite: fixture, shard: 7, total: 9 }
+          - { suite: fixture, shard: 8, total: 9 }
+          - { suite: fixture, shard: 9, total: 9 }
           - { suite: authored, shard: 1, total: 2 }
           - { suite: authored, shard: 2, total: 2 }
     steps:
@@ -110,44 +136,72 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Prepare PostgreSQL and Chromium
-        run: |
-          docker compose up -d &
-          database_pid=$!
-          pnpm exec playwright install --only-shell chromium
-          wait "$database_pid"
-      - name: Run browser tests
-        if: matrix.suite == 'fixture'
+      - name: Install dependencies and prepare PostgreSQL, Chromium and the web build
         env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          databases=()
+          for ((worker = 1; worker < BROWSER_PROCESSES; worker++)); do
+            databases+=("academy_test_$worker")
+          done
+          bash scripts/ci/start-postgres.sh "${databases[@]}" &
+          database_pid=$!
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --only-shell chromium &
+          chromium_pid=$!
+          pnpm build:e2e &
+          web_pid=$!
+
+          args=()
+          if [[ "$SUITE" == authored ]]; then
+            export ACADEMY_CI_AUTHORED_FIXTURE=/tmp/academy-authored-fixture.bin
+            export PLAYWRIGHT_CONTENT_DIR=content
+            pnpm exec tsx apps/api/tests/write-authored-fixture.ts
+            args+=(--grep @authored)
+          fi
+          FORCE_COLOR=0 pnpm exec playwright test --fully-parallel --list "${args[@]}" > "$RUNNER_TEMP/playwright-tests.txt"
+
+          wait "$database_pid"
+          wait "$chromium_pid"
+          wait "$web_pid"
+      - name: Run browser tests
+        env:
+          PLAYWRIGHT_PREBUILT_WEB: 1
+          PLAYWRIGHT_DATABASE_READY: 1
+          SUITE: ${{ matrix.suite }}
           SHARD_INDEX: ${{ matrix.shard }}
           SHARD_COUNT: ${{ matrix.total }}
         run: |
-          total=$((SHARD_COUNT * 2))
-          node scripts/wait-for-db.mjs
-          docker compose exec -T db createdb -U academy academy_test_parallel
+          total=$((SHARD_COUNT * BROWSER_PROCESSES))
+          if [[ "$SUITE" == authored ]]; then
+            export PLAYWRIGHT_CONTENT_DIR=content
+            export ACADEMY_CI_AUTHORED_FIXTURE=/tmp/academy-authored-fixture.bin
+          fi
 
           run_browser() {
+            local list="$RUNNER_TEMP/playwright-shard-$4.txt"
+            node scripts/ci/browser-shard.ts "$4" "$total" "$SUITE" < "$RUNNER_TEMP/playwright-tests.txt" > "$list"
             TEST_DATABASE_URL="postgres://academy:academy@127.0.0.1:5433/$1" \
               PLAYWRIGHT_API_PORT="$2" PLAYWRIGHT_WEB_PORT="$3" \
-              pnpm exec playwright test --fully-parallel --shard="$4/$total" \
+              pnpm exec playwright test --fully-parallel --test-list="$list" \
                 --output="test-results/shard-$4" --reporter=list
           }
 
-          run_browser academy_test 3002 5174 "$SHARD_INDEX" &
-          browser_pid=$!
-          run_browser academy_test_parallel 3003 5175 "$((total + 1 - SHARD_INDEX))" &
-          parallel_browser_pid=$!
+          browser_pids=()
+          # Each process gets its own database and app servers. The first
+          # database was created when PostgreSQL started.
+          for ((worker = 0; worker < BROWSER_PROCESSES; worker++)); do
+            database=academy_test
+            if ((worker > 0)); then database="academy_test_$worker"; fi
+            run_browser "$database" "$((3002 + worker))" "$((5174 + worker))" \
+              "$((worker * SHARD_COUNT + SHARD_INDEX))" &
+            browser_pids+=("$!")
+          done
           status=0
-          for pid in "$browser_pid" "$parallel_browser_pid"; do
+          for pid in "${browser_pids[@]}"; do
             wait "$pid" || status=1
           done
           exit "$status"
-      - name: Test authored curriculum journeys
-        if: matrix.suite == 'authored'
-        env:
-          PLAYWRIGHT_CONTENT_DIR: content
-          TEST_SHARD: ${{ matrix.shard }}/${{ matrix.total }}
-        run: pnpm exec playwright test --grep @authored --fully-parallel --shard="$TEST_SHARD" --reporter=list
       - name: Upload browser failure details
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

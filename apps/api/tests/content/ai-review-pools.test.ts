@@ -1,9 +1,9 @@
 import { isReviewPoolExercise } from '@open-academy/engine/internal/course/review-pool';
 import { expect, test } from 'vitest';
-import { loadContent } from '../../src/content/load.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 test('each AI topic dimension has two fixed review questions outside the lesson and quiz', async () => {
-  const pack = await loadContent('content');
+  const pack = await loadContentFixture('content');
   const topics = new Set(
     pack.courses
       .filter((course) => course.subject === 'ai')

@@ -4,7 +4,7 @@ import { compressionPlanEvidence } from '@open-academy/engine/internal/simulator
 import { dueMultistepTopicsAtSelection } from '@open-academy/engine/internal/simulator/invariants/review-coverage';
 import { Rating, State } from 'ts-fsrs';
 import { expect, test } from 'vitest';
-import { loadContent } from '../../src/content/load.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 function reviewCard(dueAt: string) {
   const reviewedAt = new Date('2025-12-01T12:00:00.000Z');
@@ -54,7 +54,7 @@ test('P12 keeps the fixed parts of a multistep when another task also covers one
     ...activity,
     exerciseIds: [...activity.exerciseIds],
   }));
-  const content = await loadContent();
+  const content = await loadContentFixture();
   const result = compressionPlanEvidence(state, content, now, execution, 'home');
   expect([...result.redundantReviews]).toEqual([]);
   expect(result.coveredSkips).toBe(0);
@@ -62,7 +62,7 @@ test('P12 keeps the fixed parts of a multistep when another task also covers one
 
 test('P19 counts distinct due topics in the dimensions a multistep tests', async () => {
   const now = new Date('2026-01-01T15:00:00.000Z');
-  const content = await loadContent();
+  const content = await loadContentFixture();
   const ids = ['mat-product-entry', 'mat-product-entry', 'rspp-rank-fixed'];
   const activity = { exerciseIds: ids, progress: {} };
   const card = (

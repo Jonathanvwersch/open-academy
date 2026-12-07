@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { env } from '../../apps/api/src/config.js';
-import { loadContent } from '../../apps/api/src/content/load.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { lessonRuns, users, xpEvents } from '../../apps/api/src/db/schema.js';
+import { loadContentFixture } from '../../apps/api/tests/content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const now = '2026-01-01T12:00:00.000Z';
@@ -20,7 +20,7 @@ test('@authored returning from the timed quiz intro keeps the queue and the quiz
   page,
 }) => {
   test.setTimeout(60_000);
-  const content = await loadContent('content');
+  const content = await loadContentFixture('content');
   await db.delete(users);
   const [user] = await db
     .insert(users)

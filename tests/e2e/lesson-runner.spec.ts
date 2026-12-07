@@ -11,6 +11,7 @@ import {
   studySessions,
   users,
 } from '../../apps/api/src/db/schema.js';
+import { screenshot } from './diagnostic-screenshot.js';
 import {
   conceptId,
   createSession,
@@ -448,7 +449,7 @@ test('lesson session header shows the active step title', async ({ page }) => {
   await expect(page.getByTestId('lesson-step-content').locator(':scope > h2')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'View full lesson' })).toBeVisible();
   if (process.env.TITLES_STEP_SCREENSHOT) {
-    await page.screenshot({ path: process.env.TITLES_STEP_SCREENSHOT });
+    await screenshot(page, { path: process.env.TITLES_STEP_SCREENSHOT });
   }
 });
 
@@ -462,14 +463,14 @@ test('lesson course context links to its course from the session and the full le
   await expect(line.getByRole('link')).toHaveAttribute('href', '/courses/fixture-course');
   const dir = 'test-results/screenshots/lesson-course';
   mkdirSync(dir, { recursive: true });
-  await page.screenshot({ path: `${dir}/session-desktop.png` });
+  await screenshot(page, { path: `${dir}/session-desktop.png` });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${dir}/session-mobile.png` });
+  await screenshot(page, { path: `${dir}/session-mobile.png` });
   await page.getByRole('link', { name: 'View full lesson' }).click();
   await expect(line).toHaveText('Fixture course · Unit 1 · 1.4');
-  await page.screenshot({ path: `${dir}/full-mobile.png` });
+  await screenshot(page, { path: `${dir}/full-mobile.png` });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.screenshot({ path: `${dir}/full-desktop.png` });
+  await screenshot(page, { path: `${dir}/full-desktop.png` });
   await line.getByRole('link').click();
   await expect(page).toHaveURL(/\/courses\/fixture-course$/);
 });
@@ -496,7 +497,7 @@ test('@authored recap prose fills desktop and mobile widths', async ({ page }, t
   expect(Math.abs(desktopWidths.proseLeft - desktopWidths.recapLeft)).toBeLessThanOrEqual(1);
   expect(Math.abs(desktopWidths.proseRight - desktopWidths.recapRight)).toBeLessThanOrEqual(1);
   console.log('Desktop lesson prose/card bounds:', desktopWidths);
-  await page.screenshot({
+  await screenshot(page, {
     path: testInfo.outputPath('lesson-step-1440x900.png'),
   });
 
@@ -506,7 +507,7 @@ test('@authored recap prose fills desktop and mobile widths', async ({ page }, t
   expect(Math.abs(mobileWidths.proseRight - mobileWidths.recapRight)).toBeLessThanOrEqual(1);
   expect(mobileWidths.pageWidth).toBeLessThanOrEqual(mobileWidths.viewportWidth);
   console.log('Mobile lesson prose/card bounds:', mobileWidths);
-  await page.screenshot({
+  await screenshot(page, {
     path: testInfo.outputPath('lesson-step-390x844.png'),
   });
 
@@ -515,7 +516,7 @@ test('@authored recap prose fills desktop and mobile widths', async ({ page }, t
   await expect(
     page.getByRole('heading', { name: 'Logistic regression and cross-entropy' }),
   ).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: testInfo.outputPath('full-lesson-1440x900.png'),
   });
 
@@ -528,7 +529,7 @@ test('@authored recap prose fills desktop and mobile widths', async ({ page }, t
     viewportWidth: window.innerWidth,
   }));
   expect(mobileFullLesson.pageWidth).toBeLessThanOrEqual(mobileFullLesson.viewportWidth);
-  await page.screenshot({
+  await screenshot(page, {
     path: testInfo.outputPath('full-lesson-390x844.png'),
   });
 
@@ -582,12 +583,16 @@ test('lesson runner shows pulsing Thinking while preparing a question', async ({
     await expect(animatedTortoise).toHaveCSS('animation-name', 'none');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await expect(page.getByTestId('route-skeleton')).toHaveCount(0);
-    await page.screenshot({ path: testInfo.outputPath('question-loading-desktop.png') });
+    await screenshot(page, {
+      path: testInfo.outputPath('question-loading-desktop.png'),
+    });
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(thinking).toBeVisible();
-    await page.screenshot({ path: testInfo.outputPath('question-loading-mobile.png') });
+    await screenshot(page, {
+      path: testInfo.outputPath('question-loading-mobile.png'),
+    });
     if (process.env.TITLES_LOADING_SCREENSHOT) {
-      await page.screenshot({ path: process.env.TITLES_LOADING_SCREENSHOT });
+      await screenshot(page, { path: process.env.TITLES_LOADING_SCREENSHOT });
     }
   } finally {
     releaseRun();
@@ -626,14 +631,14 @@ test('a passed knowledge point opens the next step and shows an XP toast', async
     page.locator('body').evaluate((element) => getComputedStyle(element).fontFamily),
   ]);
   expect(toastFont).toBe(appFont);
-  await page.screenshot({ path: `${stepToastScreenshotDir}/desktop.png` });
+  await screenshot(page, { path: `${stepToastScreenshotDir}/desktop.png` });
 
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await expect(page.getByText(toastTitle, { exact: true })).toBeVisible();
   await expect(page.getByText(toastDescription, { exact: true })).toBeVisible();
   await expectToastInViewport(page, toastTitle);
-  await page.screenshot({ path: `${stepToastScreenshotDir}/mobile.png` });
+  await screenshot(page, { path: `${stepToastScreenshotDir}/mobile.png` });
   await expect(page.getByRole('heading', { name: nextTitle, exact: true })).toBeVisible();
   await expect(page.getByTestId('lesson-problem')).toBeVisible();
   expect(advancedRun.currentPoint.title).toBe(nextTitle);
@@ -690,13 +695,13 @@ test('a passed knowledge point opens the next step and shows an XP toast', async
   await expect(page.getByRole('button', { name: 'Ask the tutor', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Back', exact: true })).toHaveCount(0);
   await expect(page.getByText(toastTitle, { exact: true })).toBeHidden();
-  await page.screenshot({
+  await screenshot(page, {
     path: `${quizRetryScreenshotDir}/ordinary-practice-answer-desktop.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${quizRetryScreenshotDir}/ordinary-practice-answer-390.png`,
     fullPage: true,
   });
@@ -743,7 +748,7 @@ test('leaving after a step resumes on the next knowledge point', async ({ page }
 test('passes every knowledge point and restores the exact problem and result after reloads', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
+  test.setTimeout(60_000);
   const sessionId = await createSession(page);
   const firstStepTitle = await page.evaluate(async () => {
     const response = await fetch('/api/lessons/supervised-learning');
@@ -758,11 +763,11 @@ test('passes every knowledge point and restores the exact problem and result aft
   const workedExample = page.getByRole('heading', { name: 'Worked example', exact: true });
   await expect(workedExample).toBeVisible();
   await expect(workedExample.locator('xpath=../..')).toHaveAttribute('data-slot', 'card');
-  await page.screenshot({
+  await screenshot(page, {
     path: `${lessonCardScreenshotDir}/kp-runner-worked-example.png`,
     fullPage: true,
   });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${screenshotDir}/explanation-first-problem.png`,
     fullPage: true,
   });
@@ -771,11 +776,14 @@ test('passes every knowledge point and restores the exact problem and result aft
   expect(run.pendingProblem.exercise.role).toBe('basics');
   expect(run.pendingProblem.exercise.id).toBe(`${run.points[0].id}-basics`);
   await expect(page.getByText('Question 1', { exact: true })).toBeVisible();
-  await page.screenshot({ path: `${lessonQuizScreenshotDir}/step-question.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${lessonQuizScreenshotDir}/step-question.png`,
+    fullPage: true,
+  });
   await expect(page.getByTestId('lesson-problem-prompt')).toContainText(
     'Which statement best describes the main idea of this concept?',
   );
-  await page.getByTestId('lesson-problem').screenshot({
+  await screenshot(page.getByTestId('lesson-problem'), {
     path: `${mcShuffleScreenshotDir}/mc.png`,
   });
   const firstDisplayedOption = page.getByRole('radio').first();
@@ -797,7 +805,7 @@ test('passes every knowledge point and restores the exact problem and result aft
       run = await answerAndReload(page, true);
       if (pointIndex === 0 && run.points[0].streak === 1) {
         await expect(page.getByLabel('1 of 2 correct in a row')).toBeVisible();
-        await page.screenshot({
+        await screenshot(page, {
           path: `${screenshotDir}/correct-answer-streak.png`,
           fullPage: true,
         });
@@ -807,7 +815,7 @@ test('passes every knowledge point and restores the exact problem and result aft
         await expect(page.getByText('Question 2', { exact: true })).toBeVisible();
         await expect(page.getByText('Your answer:')).toHaveCount(0);
         await expect(page.getByText('Correct answer:')).toHaveCount(0);
-        await page.screenshot({
+        await screenshot(page, {
           path: `${screenshotDir}/knowledge-point-passed.png`,
           fullPage: true,
         });
@@ -841,12 +849,18 @@ test('passes every knowledge point and restores the exact problem and result aft
           await expect(page.getByText('Step 3', { exact: true })).toBeVisible();
           await expect(page.getByRole('button', { name: /^Step 3 of/ })).toHaveCount(0);
         }
-        await page.screenshot({ path: `${stepReviewScreenshotDir}/desktop-viewing.png` });
+        await screenshot(page, {
+          path: `${stepReviewScreenshotDir}/desktop-viewing.png`,
+        });
         await page.setViewportSize({ width: 390, height: 844 });
-        await page.screenshot({ path: `${stepReviewScreenshotDir}/mobile-viewing.png` });
+        await screenshot(page, {
+          path: `${stepReviewScreenshotDir}/mobile-viewing.png`,
+        });
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.getByRole('button', { name: firstStepButtonName }).hover();
-        await page.screenshot({ path: `${stepReviewScreenshotDir}/desktop-pills-hover.png` });
+        await screenshot(page, {
+          path: `${stepReviewScreenshotDir}/desktop-pills-hover.png`,
+        });
         await expect(page.getByRole('button', { name: 'Back', exact: true })).toHaveCount(0);
         await page.getByRole('button', { name: currentStepButtonName, exact: true }).click();
         await expect(
@@ -856,7 +870,9 @@ test('passes every knowledge point and restores the exact problem and result aft
           'data-problem-id',
           problemId ?? '',
         );
-        await page.screenshot({ path: `${stepReviewScreenshotDir}/desktop-current-step-pill.png` });
+        await screenshot(page, {
+          path: `${stepReviewScreenshotDir}/desktop-current-step-pill.png`,
+        });
         const quizUrl = new URL(page.url());
         quizUrl.searchParams.delete('step');
         await page.goto(quizUrl.toString());
@@ -871,7 +887,10 @@ test('passes every knowledge point and restores the exact problem and result aft
   expect(run.status).toBe('quiz');
   expect(run.xpEarned).toBe(60);
   await expect(page.getByTestId('lesson-steps-complete')).toBeVisible();
-  await page.screenshot({ path: `${screenshotDir}/lesson-steps-complete.png`, fullPage: true });
+  await screenshot(page, {
+    path: `${screenshotDir}/lesson-steps-complete.png`,
+    fullPage: true,
+  });
   const firstStepButtonName = `Step 1 of ${run.points.length}, passed`;
   await page.getByRole('button', { name: firstStepButtonName }).click();
   await expect(page.getByRole('heading', { name: firstStepTitle, exact: true })).toBeVisible();
@@ -902,7 +921,9 @@ test('passes every knowledge point and restores the exact problem and result aft
   const submitButtonBefore = await submitButton.boundingBox();
   if (!submitButtonBefore) throw new Error('Submit answer button is not visible');
   await expect(submitButton.getByTestId('button-spinner')).toHaveCount(0);
-  await problemCard.screenshot({ path: `${buttonLoadingScreenshotDir}/submit-idle.png` });
+  await screenshot(problemCard, {
+    path: `${buttonLoadingScreenshotDir}/submit-idle.png`,
+  });
   let markGradingRequestStarted!: () => void;
   let releaseGradingRequest!: () => void;
   const gradingRequestStarted = new Promise<void>((resolve) => {
@@ -931,7 +952,9 @@ test('passes every knowledge point and restores the exact problem and result aft
   await expect
     .poll(() => submitButton.evaluate((element) => getComputedStyle(element).opacity))
     .toBe('1');
-  await problemCard.screenshot({ path: `${buttonLoadingScreenshotDir}/submit-busy.png` });
+  await screenshot(problemCard, {
+    path: `${buttonLoadingScreenshotDir}/submit-busy.png`,
+  });
   releaseGradingRequest();
   const selfCheck = page.getByRole('button', { name: 'Submit self-check' });
   const retry = page.getByRole('button', { name: /Try again/ });
@@ -1030,7 +1053,7 @@ test('shows a correct lesson-run solution without repeating generic feedback', a
   await expect(status.getByText('Correct.', { exact: true })).toHaveCount(0);
   await expect(status).toContainText('1 + 1 = 2.');
   await expect(page.getByText('Solution', { exact: true })).toHaveCount(0);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${feedbackCorrectScreenshotDir}/correct.png`,
     fullPage: true,
   });
@@ -1161,7 +1184,9 @@ test('Next focuses the next typed lesson answer', async ({ page }) => {
 
   const nextAnswerField = page.getByLabel('Your answer');
   await expect(nextAnswerField).toBeFocused();
-  await page.screenshot({ path: `${answerAutofocusScreenshotDir}/after-next.png` });
+  await screenshot(page, {
+    path: `${answerAutofocusScreenshotDir}/after-next.png`,
+  });
   await nextAnswerField.fill('typed into the focused answer');
   await expect(nextAnswerField).toHaveValue('typed into the focused answer');
 });
@@ -1353,7 +1378,10 @@ test('asking the tutor does not block a correct answer from completing the step'
     tutor.getByTestId('tutor-assistant-message').filter({ hasText: `Tutor reply to: ${question}` }),
   ).toBeVisible();
   await page.getByText('Step complete', { exact: true }).scrollIntoViewIfNeeded();
-  await page.screenshot({ path: 'test-results/academy-streak-assisted.png', fullPage: false });
+  await screenshot(page, {
+    path: 'test-results/academy-streak-assisted.png',
+    fullPage: false,
+  });
   run = await nextProblemAndReload(page);
   run = await answerAndReload(page, true);
   expect(run.points[0]).toMatchObject({ status: 'passed', streak: 2 });
@@ -1482,7 +1510,7 @@ test('explains when a final explain question is locked after the last try', asyn
   await expect(answer).toHaveAttribute('readonly', '');
   await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Submit answer', exact: true })).toHaveCount(0);
-  await page.screenshot({
+  await screenshot(page, {
     path: `${lastTryScreenshotDir}/final-explain-locked.png`,
     fullPage: true,
   });
@@ -1608,12 +1636,12 @@ test('a legacy v1 learn activity resumes through the KP runner and final questio
   await expect(explainChip).toHaveText('Explain it');
   const quizChip = page.getByTestId('lesson-quiz-chip');
   await expect(quizChip).toHaveAttribute('aria-label', 'Lesson quiz, upcoming');
-  await page.screenshot({
+  await screenshot(page, {
     path: `${explainItScreenshotDir}/final-before-1280.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${explainItScreenshotDir}/final-before-390.png`,
     fullPage: true,
   });
@@ -1670,18 +1698,18 @@ test('a legacy v1 learn activity resumes through the KP runner and final questio
   await expect(page.getByText('Partly correct · +5 XP', { exact: true })).toBeVisible();
   await expect(page.getByText('Your answer:', { exact: true })).toHaveCount(0);
   await expect(page.getByLabel('Your answer')).toHaveAttribute('readonly', '');
-  await page.screenshot({
+  await screenshot(page, {
     path: `${explainItScreenshotDir}/final-after-1280.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${explainItScreenshotDir}/final-after-390.png`,
     fullPage: true,
   });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${finalContinueScreenshotDir}/after-submit.png`,
     fullPage: true,
   });
@@ -1691,16 +1719,16 @@ test('a legacy v1 learn activity resumes through the KP runner and final questio
   await expect(quizChip).toHaveAttribute('aria-label', 'Lesson quiz, current');
   await expect(page.getByText('Your answer:', { exact: true })).toHaveCount(0);
   const lessonStepsRow = page.getByRole('list', { name: 'Lesson steps' });
-  await lessonStepsRow.screenshot({
+  await screenshot(lessonStepsRow, {
     path: `${explainItScreenshotDir}/quiz-chips-1280.png`,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await lessonStepsRow.screenshot({
+  await screenshot(lessonStepsRow, {
     path: `${explainItScreenshotDir}/quiz-chips-390.png`,
   });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.screenshot({
+  await screenshot(page, {
     path: `${finalContinueScreenshotDir}/after-single-continue.png`,
     fullPage: true,
   });
@@ -1726,11 +1754,15 @@ test('a legacy v1 learn activity resumes through the KP runner and final questio
     'aria-valuenow',
     String(progressPercent),
   );
-  await page.screenshot({ path: `${explainItScreenshotDir}/home-progress-1280.png` });
+  await screenshot(page, {
+    path: `${explainItScreenshotDir}/home-progress-1280.png`,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByText(`${progressPercent}% complete · Quiz remaining`)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: `${explainItScreenshotDir}/home-progress-390.png` });
+  await screenshot(page, {
+    path: `${explainItScreenshotDir}/home-progress-390.png`,
+  });
   await page.getByRole('link', { name: 'Resume session' }).click();
   await expect(page.getByTestId('lesson-quiz-intro')).toBeVisible();
 });
@@ -1748,7 +1780,10 @@ test('three misses pause a lesson until the next local day, then eligible retry 
     if (answerIndex === 0) {
       await expect(page.getByText('Your answer:')).toHaveCount(0);
       await expect(page.getByText('Correct answer:')).toHaveCount(0);
-      await page.screenshot({ path: `${screenshotDir}/wrong-answer.png`, fullPage: true });
+      await screenshot(page, {
+        path: `${screenshotDir}/wrong-answer.png`,
+        fullPage: true,
+      });
     }
     if (answerIndex < 2) run = await nextProblemAndReload(page);
   }

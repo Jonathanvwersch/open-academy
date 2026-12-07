@@ -1,14 +1,11 @@
-import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
-import { loadContentFromDirectory } from '../course/load.js';
+import { loadAuthoredContentFixture } from '../course/tests/authored-content.js';
 import { initialMastery } from '../memory/types.js';
 import { generateCandidates } from './candidate-selection.js';
 import type { SchedulerState } from './types.js';
 
 it('resumes an in-progress generalization lesson for Deep Learning learners', async () => {
-  const content = await loadContentFromDirectory(
-    fileURLToPath(new URL('../../../../content', import.meta.url)),
-  );
+  const content = await loadAuthoredContentFixture();
   const course = content.coursesById.get('deep-learning');
   if (!course) throw new Error('Missing Deep Learning course');
   const state: SchedulerState = {

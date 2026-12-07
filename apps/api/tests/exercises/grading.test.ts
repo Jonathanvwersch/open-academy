@@ -7,7 +7,7 @@ import type {
   NumericExercise,
 } from '@open-academy/engine/internal/lessons/grading/types';
 import { beforeAll, expect, test } from 'vitest';
-import { loadContent } from '../../src/content/load.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 let content: ContentIndex;
 
@@ -31,7 +31,7 @@ function expressionExercise(
 }
 
 beforeAll(async () => {
-  content = await loadContent('tests/fixtures/content');
+  content = await loadContentFixture('tests/fixtures/content');
 });
 
 test('multiple choice requires an exact option set and returns option feedback', async () => {
@@ -250,7 +250,7 @@ test('expression common-wrong answers use the same implicit multiplication norma
 });
 
 test('every authored expression answer in content is accepted', async () => {
-  const realContent = await loadContent('content');
+  const realContent = await loadContentFixture('content');
   const expressions = realContent.exercises.filter((exercise) => exercise.type === 'expression');
   expect(expressions.length).toBeGreaterThan(0);
 
@@ -283,7 +283,7 @@ test('text accepts normalized answers and regular-expression matches', async () 
 });
 
 test('text answers for the vector addition exercise ignore trailing sentence punctuation', async () => {
-  const realContent = await loadContent('content');
+  const realContent = await loadContentFixture('content');
   const exercise = required(
     realContent.exercisesById.get('vec-recall-points-moves-formula'),
     'vector addition text exercise',

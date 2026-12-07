@@ -12,6 +12,7 @@ import {
   users,
 } from '../../apps/api/src/db/schema.js';
 import { enrollInDefaultCourse } from './course-start.js';
+import { screenshot } from './diagnostic-screenshot.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 let userId = '';
@@ -74,14 +75,14 @@ test('desktop sidebar collapse persists across reload', async ({ page }) => {
       4,
     );
   }
-  await page.screenshot({
+  await screenshot(page, {
     path: 'test-results/sidebar-home-expanded.png',
     animations: 'disabled',
   });
   await header.getByRole('button', { name: 'Collapse navigation' }).click();
   await expect(header.getByRole('button', { name: 'Expand navigation' })).toBeVisible();
   await expect(header.getByRole('link', { name: 'Open Academy home' })).toHaveCount(0);
-  await page.screenshot({
+  await screenshot(page, {
     path: 'test-results/sidebar-home-collapsed.png',
     animations: 'disabled',
   });
@@ -145,14 +146,14 @@ test('auth-pending shell shows the real sidebar without shifting navigation', as
       ),
     );
     mkdirSync(testInfo.outputDir, { recursive: true });
-    await page.screenshot({
+    await screenshot(page, {
       path: testInfo.outputPath('root-pending-expanded-1440x900.png'),
       animations: 'disabled',
     });
 
     await navigation.getByRole('button', { name: 'Collapse navigation' }).click();
     await expect(navigation.getByRole('button', { name: 'Expand navigation' })).toBeVisible();
-    await page.screenshot({
+    await screenshot(page, {
       path: testInfo.outputPath('root-pending-collapsed-1440x900.png'),
       animations: 'disabled',
     });
@@ -207,7 +208,7 @@ test('mobile auth-pending shell uses the real header and navigation', async ({
     await expect(shell.getByRole('button', { name: 'Open navigation' })).toBeVisible();
     await expect(shell.getByRole('link', { name: 'Open Academy home' })).toBeVisible();
     mkdirSync(testInfo.outputDir, { recursive: true });
-    await page.screenshot({
+    await screenshot(page, {
       path: testInfo.outputPath('root-pending-mobile-390x844.png'),
       animations: 'disabled',
     });
@@ -217,7 +218,7 @@ test('mobile auth-pending shell uses the real header and navigation', async ({
     await expect(navigation).toBeVisible();
     await expect(navigation.getByRole('link', { name: 'Learn', exact: true })).toBeVisible();
     await expect(navigation.getByTestId('reviews-due-skeleton')).toBeVisible();
-    await page.screenshot({
+    await screenshot(page, {
       path: testInfo.outputPath('root-pending-mobile-navigation-390x844.png'),
       animations: 'disabled',
     });
@@ -249,7 +250,7 @@ test('mobile sidebar closes after navigating to Reviews', async ({ page }) => {
     scrollWidth: element.scrollWidth,
   }));
   expect(navigationWidth.scrollWidth).toBeLessThanOrEqual(navigationWidth.clientWidth);
-  await page.screenshot({
+  await screenshot(page, {
     path: 'test-results/sidebar-mobile-open.png',
     animations: 'disabled',
   });
@@ -257,7 +258,7 @@ test('mobile sidebar closes after navigating to Reviews', async ({ page }) => {
   await expect(page).toHaveURL(/\/reviews$/);
   await expect(page.getByRole('heading', { name: 'Reviews' })).toBeVisible();
   await expect(navigation).toBeHidden();
-  await page.screenshot({
+  await screenshot(page, {
     path: 'test-results/sidebar-mobile-closed.png',
     animations: 'disabled',
   });
@@ -536,7 +537,7 @@ test('captures multi-course desktop and mobile screenshots', async ({ page }) =>
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Next up', exact: true })).toBeVisible();
-    await page.screenshot({
+    await screenshot(page, {
       path: `${screenshots}/home-two-courses-${viewport.suffix}.png`,
       animations: 'disabled',
     });
@@ -546,13 +547,13 @@ test('captures multi-course desktop and mobile screenshots', async ({ page }) =>
     await expect(
       page.getByRole('heading', { name: 'Mathematics for Machine Learning', exact: true }),
     ).toBeVisible();
-    await page.screenshot({
+    await screenshot(page, {
       path: `${screenshots}/catalogue-${viewport.suffix}.png`,
       animations: 'disabled',
     });
     await page.goto('/courses/fixture-course');
     await expect(page.getByRole('heading', { name: 'Fixture course', exact: true })).toBeVisible();
-    await page.screenshot({
+    await screenshot(page, {
       path: `${screenshots}/active-detail-${viewport.suffix}.png`,
       animations: 'disabled',
     });
@@ -562,7 +563,7 @@ test('captures multi-course desktop and mobile screenshots', async ({ page }) =>
     ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Enroll again' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Take the placement check' })).toBeVisible();
-    await page.screenshot({
+    await screenshot(page, {
       path: `${screenshots}/not-started-detail-${viewport.suffix}.png`,
       animations: 'disabled',
     });
@@ -576,7 +577,7 @@ test('captures multi-course desktop and mobile screenshots', async ({ page }) =>
     await expect(
       page.getByRole('main').getByRole('link', { name: /Fixture third course/ }),
     ).toBeVisible();
-    await page.screenshot({
+    await screenshot(page, {
       path: `${screenshots}/my-three-courses-${viewport.suffix}.png`,
       animations: 'disabled',
     });
@@ -629,7 +630,7 @@ test('Reviews badge and Start reviews work from the sidebar', async ({ page }) =
   await expect(page.getByTestId('reviews-due-count')).toHaveText('1');
   await page.getByRole('link', { name: 'Reviews', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Start reviews' })).toBeVisible();
-  await page.screenshot({
+  await screenshot(page, {
     path: 'test-results/sidebar-reviews-badge.png',
     animations: 'disabled',
   });
@@ -689,7 +690,10 @@ test('tutor opens without moving the app navigation', async ({ page }) => {
   const before = await navigation.boundingBox();
   await page.getByRole('button', { name: 'Open tutor' }).click();
   await expect(page.getByRole('complementary', { name: 'Tutor' })).toBeVisible();
-  await page.screenshot({ path: 'test-results/sidebar-tutor-open.png', animations: 'disabled' });
+  await screenshot(page, {
+    path: 'test-results/sidebar-tutor-open.png',
+    animations: 'disabled',
+  });
   const after = await navigation.boundingBox();
   expect(after?.x).toBe(before?.x);
   expect(after?.width).toBe(before?.width);

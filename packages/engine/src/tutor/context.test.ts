@@ -1,16 +1,13 @@
-import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import type { TutorTurn } from '../api/tutor.js';
-import { loadContentFromDirectory } from '../course/load.js';
+import { loadAuthoredContentFixture } from '../course/tests/authored-content.js';
 import type { IndexedExercise } from '../course/types.js';
 import { createEngine } from '../engine/create-engine.js';
 import type { Attempt } from '../store/core-store.js';
 import { activityRow, sessionRow } from '../store/learner-store.contract.js';
 import { memoryStore } from '../store/memory-store.js';
 
-const content = loadContentFromDirectory(
-  fileURLToPath(new URL('../../../../content', import.meta.url)),
-);
+const content = loadAuthoredContentFixture();
 const learnerId = 'learner';
 const now = new Date('2026-01-17T12:00:00Z');
 

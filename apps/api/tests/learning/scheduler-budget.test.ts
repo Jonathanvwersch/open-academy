@@ -11,13 +11,13 @@ import type { SchedulerState } from '@open-academy/engine/internal/planner/types
 import { dueTopicsCoveredBy } from '@open-academy/engine/internal/planner/weekday-coverage';
 import { Rating, State } from 'ts-fsrs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { loadContent } from '../../src/content/load.js';
+import { loadContentFixture } from '../content-test-utils.js';
 
 const now = new Date('2026-01-14T12:00:00.000Z');
 let fixtureContent: ContentIndex;
 
 beforeAll(async () => {
-  fixtureContent = await loadContent('tests/fixtures/content');
+  fixtureContent = await loadContentFixture('tests/fixtures/content');
 });
 
 function plannerState(
@@ -309,7 +309,7 @@ describe('review budget reservation', () => {
     let content: ContentIndex;
 
     beforeAll(async () => {
-      content = await loadContent('content');
+      content = await loadContentFixture('content');
     });
 
     it('reserves one of the six activity slots for the timed quiz', () => {
