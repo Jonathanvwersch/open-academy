@@ -54,8 +54,12 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: Install Python lab dependencies
-        run: pnpm labs:setup
+      - name: Prepare PostgreSQL and Python labs
+        run: |
+          docker compose up -d &
+          database_pid=$!
+          pnpm labs:setup
+          wait "$database_pid"
       - name: Run unit and API tests
         env:
           TEST_SHARD: ${{ matrix.shard }}/8
@@ -63,7 +67,9 @@ jobs:
           pnpm test:unit --shard="$TEST_SHARD" &
           unit_pid=$!
           api_status=0
-          pnpm test --project api --shard="$TEST_SHARD" || api_status=$?
+          (node scripts/wait-for-db.mjs &&
+            pnpm exec python3 scripts/lab-environment.py --project api --shard="$TEST_SHARD") ||
+            api_status=$?
           unit_status=0
           wait "$unit_pid" || unit_status=$?
           (( api_status == 0 && unit_status == 0 ))
@@ -75,14 +81,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { suite: fixture, shard: 1, total: 8 }
-          - { suite: fixture, shard: 2, total: 8 }
-          - { suite: fixture, shard: 3, total: 8 }
-          - { suite: fixture, shard: 4, total: 8 }
-          - { suite: fixture, shard: 5, total: 8 }
-          - { suite: fixture, shard: 6, total: 8 }
-          - { suite: fixture, shard: 7, total: 8 }
-          - { suite: fixture, shard: 8, total: 8 }
+          - { suite: fixture, shard: 1, total: 7 }
+          - { suite: fixture, shard: 2, total: 7 }
+          - { suite: fixture, shard: 3, total: 7 }
+          - { suite: fixture, shard: 4, total: 7 }
+          - { suite: fixture, shard: 5, total: 7 }
+          - { suite: fixture, shard: 6, total: 7 }
+          - { suite: fixture, shard: 7, total: 7 }
           - { suite: authored, shard: 1, total: 2 }
           - { suite: authored, shard: 2, total: 2 }
     steps:
