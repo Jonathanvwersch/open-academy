@@ -160,7 +160,13 @@ function LibraryHeading({
       </h2>
       <Popover.Root>
         <Popover.Trigger asChild>
-          <Button type="button" variant="ghost" size="icon" aria-label={infoLabel}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={infoLabel}
+            className="-translate-y-0.5"
+          >
             <Info className="size-4 text-muted-foreground" aria-hidden="true" />
           </Button>
         </Popover.Trigger>
