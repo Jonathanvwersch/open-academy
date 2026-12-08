@@ -1,21 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
 import { getJson } from '../../api/query-client.js';
+import { PageSkeleton } from '../../components/skeletons.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent } from '../../components/ui/card.js';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '../../components/ui/dialog.js';
-import { RadioGroup, RadioGroupItem } from '../../components/ui/radio-group.js';
+import { MultipleChoiceInput } from '../exercises/exercise-option-inputs.js';
+import { FeedbackPanel } from '../exercises/feedback-panel.js';
+import { LessonBlock } from '../lessons/lesson-block.js';
+import { LessonMarkdown } from '../lessons/lesson-markdown.js';
+import { type Draft, organizeSavedLessons } from './saved-lesson-series.js';
 
-export type Draft = {
-  id: string;
-  title: string;
-  kind: 'course' | 'lesson';
-  revision: number;
-  dueAt: string | null;
-  publishedVersion?: number | null;
-};
 type Lesson = Draft & {
   kind: 'lesson';
   explanation: string;
@@ -43,12 +40,30 @@ export function LibraryItem({ id }: { id: string }) {
         signal,
       ),
   });
-  if (preview.isPending) return <p role="status">Loading…</p>;
-  if (preview.isError) return <p role="alert">{preview.error.message}</p>;
+  if (preview.isPending) return <PageSkeleton />;
+  if (!preview.data)
+    return (
+      <Card data-layout-error>
+        <CardContent className="space-y-3">
+          <p role="alert" className="text-sm text-destructive">
+            {preview.error.message}
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            loading={preview.isFetching}
+            onClick={() => void preview.refetch()}
+          >
+            Try again
+          </Button>
+        </CardContent>
+      </Card>
+    );
 
   const current = preview.data;
   return current.kind === 'lesson' ? (
-    <StandaloneLesson lesson={current} />
+    <SavedLesson lesson={current} />
   ) : (
     <section className="space-y-4">
       <h1 className="text-2xl font-semibold">{current.title}</h1>
@@ -59,8 +74,15 @@ export function LibraryItem({ id }: { id: string }) {
   );
 }
 
-function StandaloneLesson({ lesson }: { lesson: Lesson }) {
+function SavedLesson({ lesson }: { lesson: Lesson }) {
   const client = useQueryClient();
+  const drafts = useLibraryDrafts();
+  const group = organizeSavedLessons(drafts.data ?? []).groups.find((group) =>
+    group.lessons.some(({ draft }) => draft.id === lesson.id),
+  );
+  const index = group?.lessons.findIndex(({ draft }) => draft.id === lesson.id) ?? -1;
+  const entry = group?.lessons[index];
+  const next = group?.lessons[index + 1];
   const [selection, setSelection] = useState<{
     attempt: number;
     revision: number;
@@ -74,7 +96,11 @@ function StandaloneLesson({ lesson }: { lesson: Lesson }) {
         body: JSON.stringify({ revision: current.revision, attempt: current.attempt, option }),
       });
       if (!response.ok) throw new Error('Could not save your answer. Please try again.');
-      return (await response.json()) as { correct: boolean; feedback: string };
+      return (await response.json()) as {
+        correct: boolean;
+        feedback: string;
+        passComplete?: boolean;
+      };
     },
     onSettled: () =>
       Promise.all([
@@ -90,80 +116,88 @@ function StandaloneLesson({ lesson }: { lesson: Lesson }) {
       : '';
   return (
     <article className="space-y-6">
-      <header className="space-y-4">
-        <h1 className="text-2xl font-semibold tracking-tight">{lesson.title}</h1>
-        <p className="max-w-prose whitespace-pre-line leading-relaxed">{lesson.explanation}</p>
-        <div className="space-y-1 rounded-lg border bg-muted/35 px-4 py-3">
-          <h2 className="font-medium">Worked example</h2>
-          <p className="max-w-prose whitespace-pre-line leading-relaxed">{lesson.workedExample}</p>
-        </div>
+      <header className="space-y-1">
+        <Link
+          to="/courses"
+          search={{}}
+          hash="library-lessons"
+          className="text-sm text-muted-foreground hover:underline"
+        >
+          {group?.title ?? lesson.series?.title ?? 'Lessons'}
+        </Link>
+        <h1 className="text-3xl font-semibold">{entry?.title ?? lesson.title}</h1>
       </header>
-      <Card>
-        <CardContent>
-          <form
-            className="space-y-4"
-            onSubmit={(event) => {
-              event.preventDefault();
-              if (selected && !graded && !answer.isPending) {
-                answer.mutate({ current, option: Number(selected) });
-              }
-            }}
-          >
-            <h2 id="practice-prompt" className="text-lg font-semibold">
-              {current.question.prompt}
-            </h2>
-            <RadioGroup
-              aria-labelledby="practice-prompt"
-              value={selected}
-              disabled={answer.isPending || Boolean(graded)}
-              onValueChange={(option) =>
-                setSelection({ attempt: current.attempt, revision: current.revision, option })
-              }
-            >
-              {current.question.options.map((option, i) => (
-                <label
-                  key={option}
-                  htmlFor={`practice-option-${i}`}
-                  className="flex items-start gap-3 rounded-lg border px-4 py-3 has-data-[state=checked]:border-primary/60 has-data-[state=checked]:bg-muted/40"
-                >
-                  <RadioGroupItem id={`practice-option-${i}`} className="mt-1" value={String(i)} />
-                  <span className="min-w-0 break-words">{option}</span>
-                </label>
-              ))}
-            </RadioGroup>
-            {answer.error && (
-              <p role="alert" className="text-sm text-destructive">
-                {answer.error.message}
-              </p>
-            )}
-            {graded ? (
-              <>
-                <p role="status" className="rounded-lg bg-muted/55 px-4 py-3 text-sm">
-                  <strong>{graded.correct ? 'Correct.' : 'Incorrect.'}</strong> {graded.feedback}
-                </p>
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={answer.isPending}
-                  onClick={() => {
-                    setSelection(undefined);
-                    answer.reset();
-                  }}
-                >
-                  {current.question.prompt === lesson.question.prompt
-                    ? 'Practice again'
-                    : 'Next question'}
-                </Button>
-              </>
-            ) : (
-              <Button type="submit" loading={answer.isPending} disabled={!selected}>
-                Check answer
+      <LessonBlock kind="intuition" md={lesson.explanation} />
+      <LessonBlock kind="worked" md={lesson.workedExample} />
+      <LessonBlock kind="check">
+        <form
+          aria-labelledby="saved-lesson-prompt"
+          className="space-y-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (selected && !graded && !answer.isPending) {
+              answer.mutate({ current, option: Number(selected) });
+            }
+          }}
+        >
+          <div id="saved-lesson-prompt">
+            <LessonMarkdown>{current.question.prompt}</LessonMarkdown>
+          </div>
+          <MultipleChoiceInput
+            exercise={{ id: `saved-lesson-${current.id}` }}
+            orderedOptions={current.question.options.map((text, index) => ({
+              id: String(index),
+              text,
+            }))}
+            selected={selected ? [selected] : []}
+            setSelected={([option]) =>
+              setSelection({ attempt: current.attempt, revision: current.revision, option })
+            }
+            locked={Boolean(graded)}
+            inputsLocked={answer.isPending || Boolean(graded)}
+            answerOptions={
+              graded
+                ? { selected: [selected], correct: graded.correct ? [selected] : undefined }
+                : undefined
+            }
+          />
+          {answer.error && (
+            <p role="alert" className="text-sm text-destructive">
+              {answer.error.message}
+            </p>
+          )}
+          {graded ? (
+            <>
+              <FeedbackPanel result={{ correct: graded.correct, feedback: graded.feedback }} />
+              <Button
+                type="button"
+                variant="outline"
+                disabled={answer.isPending}
+                onClick={() => {
+                  setSelection(undefined);
+                  answer.reset();
+                }}
+              >
+                {graded.passComplete ? 'Practice again' : 'Next question'}
               </Button>
-            )}
-          </form>
-        </CardContent>
-      </Card>
-      <DeleteLesson lesson={lesson} />
+            </>
+          ) : (
+            <Button type="submit" loading={answer.isPending} disabled={!selected}>
+              Check answer
+            </Button>
+          )}
+        </form>
+      </LessonBlock>
+      {next && (
+        <Button asChild variant="outline" className="h-auto min-h-9 whitespace-normal text-left">
+          <Link to="/courses" search={{ item: next.draft.id }}>
+            Next lesson · {next.title}
+          </Link>
+        </Button>
+      )}
+      <div>
+        <DeleteLesson lesson={lesson} />
+      </div>
     </article>
   );
 }

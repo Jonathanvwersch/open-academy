@@ -107,7 +107,7 @@ const learnerOnboarding = [
   'When the learner chooses to build a course, read academy://guides/build-a-course. Ask only for missing details: their goal, starting knowledge, total study time, when they want to finish, and whether they want spaced reviews. Wait for their answer before drafting an outline. Ask before publishing.',
   'When they want to extend a course, use their current course when clear and inspect course_extension_context. Flag material that seems out of scope and ask about needed prerequisites the course does not cover well. Show the proposed additions and where they fit. Let the learner revise the plan and wait for approval before using extend_course. Show the updated course map after saving.',
   'When they ask to start or resume an existing course and the course is unclear, use course_progress to find it. Follow the study tools for course progress.',
-  'If they want to keep a quick session, offer to save it as a private lesson with save_private_lesson. Use open_draft to reopen it. Use answer_private_lesson only if they also want future reviews, since recording an answer there schedules review. If they later ask for a course based on the saved lesson, use build_from_lesson as a starting draft.',
+  'If they want to keep a quick session, offer to save it as a private lesson with save_private_lesson. Include shared series metadata when saving an ordered set of related lessons. Use open_draft to reopen it. Use answer_private_lesson only if they also want future reviews, since recording an answer there schedules review. If they later ask for a course based on the saved lesson, use build_from_lesson as a starting draft.',
 ].join(' ');
 
 export function createPublicLessonsMcp(

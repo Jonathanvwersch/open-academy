@@ -43,8 +43,10 @@ test('an author can revise, preview and export private course drafts', async () 
   const x = await owner.open();
   const y = await other.open();
   try {
+    const series = { id: 'reading-maps', title: 'Reading maps', position: 1 };
     const lesson = await data(x, 'save_private_lesson', {
       lesson: {
+        series,
         title: 'Map scales',
         objective: 'Read scale',
         explanation: 'Measure distance on a map.',
@@ -59,6 +61,12 @@ test('an author can revise, preview and export private course drafts', async () 
         ],
       },
     });
+    const listed = await data(x, 'list_drafts', {});
+    expect(listed).toContainEqual(
+      expect.objectContaining({ id: lesson.id, series, createdAt: expect.any(String) }),
+    );
+    expect(await data(y, 'list_drafts', {})).toEqual([]);
+    expect(await data(x, 'open_draft', { id: lesson.id })).toMatchObject({ series });
     const converted = await data(x, 'build_from_lesson', lesson);
     const source = await data(x, 'open_draft', { id: converted.id });
     expect(Object.values(source.files).join(' ')).toContain('One centimetre represents one metre.');

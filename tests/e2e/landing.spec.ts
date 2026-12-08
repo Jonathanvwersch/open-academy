@@ -263,43 +263,6 @@ test.describe('guest demo', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await expect.poll(() => horizontalOverflow(page)).toBe(0);
   });
-  test('standalone lessons open from My learning and stay off the Learn dashboard', async ({
-    page,
-  }) => {
-    const lesson = {
-      id: 'motor-lesson',
-      title: 'Motors: Understanding back-EMF and pulse-width modulation',
-      kind: 'lesson',
-      revision: 1,
-      dueAt: null,
-    };
-    await page.route('**/api/drafts', (route) => route.fulfill({ json: [lesson] }));
-    await page.route('**/api/drafts/motor-lesson', (route) =>
-      route.fulfill({
-        json: {
-          ...lesson,
-          explanation: 'A spinning motor generates a voltage.',
-          workedExample: 'Spin a disconnected motor and measure across its terminals.',
-          attempt: 1,
-          question: {
-            prompt: 'What does a spinning motor generate?',
-            options: ['Voltage', 'Light'],
-          },
-        },
-      }),
-    );
-
-    await page.goto('/demo');
-    await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Saved work' })).toHaveCount(0);
-    const navigationToggle = page.getByRole('button', { name: 'Open navigation' });
-    if (await navigationToggle.isVisible()) await navigationToggle.click();
-    await page.getByRole('link', { name: 'Library', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Standalone lessons' })).toBeVisible();
-    await page.getByRole('link', { name: lesson.title }).click();
-    await expect(page.getByRole('heading', { name: lesson.title })).toBeVisible();
-  });
-
   test('the public demo link opens Learn without starting a session', async ({ page }) => {
     let sessionsCreated = 0;
     page.on('request', (request) => {

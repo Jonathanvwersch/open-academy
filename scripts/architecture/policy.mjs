@@ -1,9 +1,11 @@
 export const publicFeatureModules = {
   web: new Set([
     'features/exercises/exercise-form.tsx',
+    'features/exercises/exercise-option-inputs.tsx',
     'features/exercises/feedback-panel.tsx',
     'features/exercises/hint-ladder.tsx',
     'features/lessons/lesson-block.tsx',
+    'features/lessons/lesson-markdown.tsx',
     'features/lessons/lesson-runner.tsx',
     'features/quizzes/quiz-start.tsx',
     'features/sessions/session-activity-header.tsx',

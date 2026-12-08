@@ -26,6 +26,7 @@ export const courseDrafts = pgTable(
     revision: integer('revision').notNull().default(1),
     attempts: integer('attempts').notNull().default(0),
     dueAt: timestamp('due_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow(),
   },
   (table) => [index('course_drafts_owner').on(table.userId)],
 );

@@ -4,6 +4,16 @@ const line = z.string().trim().min(1).max(2000);
 const title = line.max(160);
 export const privateLesson = z.strictObject({
   title,
+  series: z
+    .strictObject({
+      id: z
+        .string()
+        .max(160)
+        .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      title,
+      position: z.int().positive(),
+    })
+    .optional(),
   objective: line,
   explanation: z.string().trim().min(1).max(12000),
   workedExample: line,
