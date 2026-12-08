@@ -58,7 +58,7 @@ function MobileAppHeader({ hidden = false }: { hidden?: boolean } = {}) {
       }`}
     >
       <SidebarTrigger aria-label="Open navigation" title="Open navigation" />
-      <Link to="/" aria-label="Open Academy home" className="min-w-0">
+      <Link to="/" aria-label="Open Academy home" className="flex min-w-0 items-center">
         <BrandLockup size="sm" />
       </Link>
     </header>

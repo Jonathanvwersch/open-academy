@@ -36,7 +36,6 @@ const xpFinishScreenshotDir = 'test-results/screenshots/screenshots/xp-finish';
 const chooseLessonScreenshotDir = 'test-results/screenshots/screenshots/choose-lesson';
 const failedQuizScreenshotDir = 'test-results/screenshots/failed-quiz';
 const courseModelScreenshotDir = 'test-results/screenshots/courses';
-const restartTopicScreenshotDir = 'test-results/screenshots/restart-topic';
 const masteryLevelsScreenshotDir = 'test-results/screenshots/mastery-levels';
 mkdirSync(screenshotDir, { recursive: true });
 mkdirSync(brandScreenshotDir, { recursive: true });
@@ -50,7 +49,6 @@ mkdirSync(xpFinishScreenshotDir, { recursive: true });
 mkdirSync(chooseLessonScreenshotDir, { recursive: true });
 mkdirSync(failedQuizScreenshotDir, { recursive: true });
 mkdirSync(courseModelScreenshotDir, { recursive: true });
-mkdirSync(restartTopicScreenshotDir, { recursive: true });
 mkdirSync(masteryLevelsScreenshotDir, { recursive: true });
 let userId = '';
 
@@ -899,7 +897,6 @@ test('navigation cleanup pages render at desktop and mobile widths', async ({ pa
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  await hideTutorLauncher(page);
   const nextUpCard = page
     .locator('[data-slot="card"]')
     .filter({ has: page.getByRole('heading', { name: 'Next up' }) });
@@ -992,7 +989,6 @@ test.describe('@authored course-structure lesson diagrams', () => {
       'What machine learning is, and how this course fits together',
     );
     await page.goto('/lessons/what-is-ml');
-    await hideTutorLauncher(page);
     await expect(page.locator('article > h2').nth(1)).toContainText('2.');
     const roadmap = page.getByRole('img', {
       name: /^The seven steps of the house-price model/,
@@ -1008,7 +1004,6 @@ test.describe('@authored course-structure lesson diagrams', () => {
 
     await mockLessonReview(page, 'matrices', 'Matrices');
     await page.goto('/lessons/matrices');
-    await hideTutorLauncher(page);
     await expect(page.locator('article > h2').first()).toContainText('1.');
     const matrixDiagram = page.getByRole('img', {
       name: 'House rows (12, 3, 20) and (8, 2, 5) are each dotted with weights (25, 10, minus 1) to give prices 310 and 215',
@@ -1047,7 +1042,6 @@ test.describe('@authored course-structure lesson diagrams', () => {
       for (const [conceptId, title] of lessons) {
         const knowledgePointCount = await mockLessonReview(page, conceptId, title);
         await page.goto(`/lessons/${conceptId}`);
-        await hideTutorLauncher(page);
         const knowledgePoints = page.locator('article');
         await expect(knowledgePoints).toHaveCount(knowledgePointCount);
         for (let index = 0; index < (await knowledgePoints.count()); index += 1) {
@@ -1064,7 +1058,6 @@ test.describe('@authored course-structure lesson diagrams', () => {
   test('shows the derivative and optimization diagrams', async ({ page }) => {
     await mockLessonReview(page, 'derivatives', 'Derivatives');
     await page.goto('/lessons/derivatives');
-    await hideTutorLauncher(page);
     await expect(page.getByRole('heading', { name: 'Goal', exact: true })).toHaveCount(0);
     await expect(
       page.getByRole('heading', { name: "What you're learning", exact: true }),
@@ -1121,7 +1114,6 @@ test.describe('@authored course-structure lesson diagrams', () => {
     ] as const) {
       await mockLessonReview(page, conceptId, title);
       await page.goto(`/lessons/${conceptId}`);
-      await hideTutorLauncher(page);
       await expect(page.getByRole('heading', { name: 'Goal', exact: true })).toHaveCount(0);
       await expect(
         page.getByRole('heading', { name: "What you're learning", exact: true }),
@@ -1187,12 +1179,6 @@ async function mockLessonReview(
     });
   });
   return knowledgePoints.length;
-}
-
-async function hideTutorLauncher(page: Page) {
-  await page.addStyleTag({
-    content: 'button[aria-label="Open tutor"] { display: none !important; }',
-  });
 }
 
 test('a fresh learner sees course choice without XP', async ({ page }) => {
@@ -1379,7 +1365,7 @@ test('Course marks completed lessons green and links the whole row', async ({ pa
   await expect(page).toHaveURL(/\/lessons\/vectors$/);
 });
 
-test('learner can restart a completed topic', async ({ page }) => {
+test('completed topics count across active courses and open the full lesson', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await markCourseStarted();
   await db.insert(courseEnrollments).values(
@@ -1417,9 +1403,6 @@ test('learner can restart a completed topic', async ({ page }) => {
     .locator('[data-slot="card"]')
     .filter({ has: page.getByRole('heading', { name: 'Your progress' }) });
   await expect(progressCard).toBeVisible();
-  await screenshot(progressCard, {
-    path: `${restartTopicScreenshotDir}/home-course-card.png`,
-  });
 
   await page.goto('/courses/fixture-course');
   const topicRow = page.getByRole('link', { name: /1\.1.*Vectors/ });
@@ -1428,23 +1411,6 @@ test('learner can restart a completed topic', async ({ page }) => {
   await topicRow.click();
   await expect(page).toHaveURL(/\/lessons\/vectors$/);
   await expect(page.getByRole('heading', { name: 'Vectors', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Restart topic', exact: true }).click();
-  const dialog = page.getByRole('dialog');
-  await expect(dialog.getByRole('heading', { name: 'Restart Vectors?' })).toBeVisible();
-  await expect(dialog).toContainText(
-    "Your progress and reviews for this topic are cleared and it goes back to not started. XP you've earned stays.",
-  );
-  await screenshot(dialog, {
-    path: `${restartTopicScreenshotDir}/lesson-restart-dialog.png`,
-  });
-  await dialog.getByRole('button', { name: 'Restart topic' }).click();
-  await expect(page).toHaveURL('/courses/fixture-course');
-  const restartedTopicRow = page.getByRole('link', { name: /1\.1.*Vectors/ });
-  await expect(restartedTopicRow).not.toContainText('Complete');
-  await expect(page.getByRole('button', { name: 'Restart', exact: true })).toHaveCount(0);
-  await screenshot(restartedTopicRow, {
-    path: `${restartTopicScreenshotDir}/course-topic-restarted.png`,
-  });
 });
 
 test('passing a knowledge point increases Learn XP after reload', async ({ page }) => {

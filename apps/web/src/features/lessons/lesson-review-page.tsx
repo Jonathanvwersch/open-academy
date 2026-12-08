@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router';
+import { Check } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
 import { Button } from '../../components/ui/button.js';
@@ -12,13 +13,16 @@ import { useTutorSidebar } from '../tutor/tutor-sidebar.js';
 import { LessonBlock } from './lesson-block.js';
 import { LessonCourseLine } from './lesson-course-line.js';
 import { LessonMarkdown as Markdown } from './lesson-markdown.js';
-import { useRestartTopic } from './mutations.js';
 import { lessonReviewQueryOptions, lessonRunQueryOptions } from './queries.js';
-import { RestartTopicDialog } from './restart-topic-dialog.js';
+import { TopicPracticeQuestion, useTopicPractice } from './topic-practice.js';
 
 const Route = getRouteApi('/lessons/$conceptId');
 export function LessonReviewPage() {
   const { conceptId } = Route.useParams();
+  return <LessonReview key={conceptId} conceptId={conceptId} />;
+}
+
+function LessonReview({ conceptId }: { conceptId: string }) {
   const { from, step, returnCourse } = Route.useSearch();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -27,7 +31,6 @@ export function LessonReviewPage() {
   const cachedRun = useQuery({ ...lessonRunQueryOptions(conceptId), enabled: false });
   const { lesson, checkAnswers, conceptTitle } = reviewQuery.data;
   useReportLearningActivity(conceptTitle);
-  const restart = useRestartTopic();
   const runStatus =
     cachedRun.dataUpdatedAt > reviewQuery.dataUpdatedAt
       ? (cachedRun.data?.run?.status ?? null)
@@ -36,8 +39,9 @@ export function LessonReviewPage() {
     ...lessonRunQueryOptions(conceptId),
     enabled: runStatus === 'quiz',
   });
+  const topicComplete = runStatus === 'completed';
+  const practice = useTopicPractice(conceptId, lesson.knowledge_points);
   const tutorSidebar = useTutorSidebar();
-  const [restartOpen, setRestartOpen] = useState(false);
   const [startingQuiz, setStartingQuiz] = useState(false);
   const [quizStartError, setQuizStartError] = useState('');
   const finalBlock = lesson.blocks.find(
@@ -109,21 +113,6 @@ export function LessonReviewPage() {
       setStartingQuiz(false);
     }
   };
-  const confirmRestart = () => {
-    restart.mutate(
-      { conceptId, topicTitle: conceptTitle },
-      {
-        onSuccess: () => {
-          setRestartOpen(false);
-          const course = reviewQuery.data.course;
-          void navigate(
-            course ? { to: '/courses/$courseId', params: { courseId: course.id } } : { to: '/' },
-          );
-        },
-      },
-    );
-  };
-
   return (
     <section className="space-y-6">
       {returnCourse && (
@@ -140,39 +129,48 @@ export function LessonReviewPage() {
           </Link>
         </Button>
       ) : null}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1 space-y-1">
+      <header className="space-y-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <LessonCourseLine course={reviewQuery.data.course} />
-          <h1 className="text-3xl font-semibold">{conceptTitle}</h1>
+          {runStatus !== 'quiz' && (
+            <Button
+              type="button"
+              size="lg"
+              className="h-11 w-40 sm:ml-auto"
+              loading={startingQuiz || practice.isStarting}
+              onClick={() => {
+                if (practice.problem) practice.close();
+                else if (topicComplete) practice.start();
+                else void openQuiz();
+              }}
+            >
+              {practice.problem
+                ? 'Back to topic'
+                : topicComplete
+                  ? 'Re-practice topic'
+                  : 'Practise this topic'}
+            </Button>
+          )}
         </div>
-        {runStatus !== 'quiz' && (
-          <Button onClick={() => void openQuiz()} loading={startingQuiz}>
-            Practise this topic
-          </Button>
+        <h1 className="text-3xl font-semibold text-pretty">{conceptTitle}</h1>
+        {topicComplete && (
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-primary">
+            <Check className="size-4" aria-hidden="true" />
+            Topic Complete
+          </p>
         )}
-        {quizStartError && runStatus !== 'quiz' && <p role="alert">{quizStartError}</p>}
-        {reviewQuery.data.canRestart ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="shrink-0"
-            onClick={() => setRestartOpen(true)}
-          >
-            Restart topic
-          </Button>
-        ) : null}
-      </div>
-      <RestartTopicDialog
-        open={restartOpen}
-        topicTitle={conceptTitle}
-        isPending={restart.isPending}
-        onOpenChange={setRestartOpen}
-        onConfirm={confirmRestart}
-      />
-      {runStatus === 'completed' ? (
-        <p className="text-sm text-muted-foreground">Quiz passed</p>
-      ) : runStatus === 'quiz' ? (
+        {runStatus !== 'quiz' && quizStartError && (
+          <p role="alert" className="text-sm text-destructive">
+            {quizStartError}
+          </p>
+        )}
+        {practice.error && (
+          <p role="alert" className="text-sm text-destructive">
+            {practice.error.message}
+          </p>
+        )}
+      </header>
+      {runStatus === 'quiz' ? (
         runQuery.data?.run?.status === 'quiz' ? (
           <Card className="gap-0 border-amber-300 bg-amber-50" data-testid="lesson-quiz-entry">
             <CardContent className="space-y-4 text-amber-950">
@@ -197,7 +195,15 @@ export function LessonReviewPage() {
           </p>
         )
       ) : null}
-      {lesson.knowledge_points?.length ? (
+      {practice.problem ? (
+        <TopicPracticeQuestion
+          key={practice.problem.id}
+          conceptId={conceptId}
+          problem={practice.problem}
+          loadingNext={practice.isStarting}
+          onNext={practice.next}
+        />
+      ) : lesson.knowledge_points?.length ? (
         <div className="space-y-5">
           {lesson.where_this_fits ? (
             <LessonBlock

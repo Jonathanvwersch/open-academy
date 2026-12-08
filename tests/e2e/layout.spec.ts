@@ -515,9 +515,9 @@ test('Learn and tutor availability avoid building a second learning plan', async
   });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Open tutor' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open tutor' })).toHaveCount(0);
   expect(todayRequests).toBe(0);
-  expect(statusRequests).toBe(1);
+  await expect.poll(() => statusRequests).toBe(1);
 });
 
 test('plain Settings and Course pages do not load the Markdown and math renderer', async ({
@@ -530,7 +530,7 @@ test('plain Settings and Course pages do not load the Markdown and math renderer
   });
   await page.goto('/settings');
   await expect(page.getByRole('button', { name: 'Save goal' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Open tutor' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open tutor' })).toHaveCount(0);
   expect(markdownRequests).toEqual([]);
   await page.getByRole('link', { name: 'Library', exact: true }).click();
   await page

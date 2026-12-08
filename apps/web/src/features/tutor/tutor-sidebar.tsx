@@ -11,7 +11,6 @@ import {
 import { TortoiseMark } from '../../components/tortoise-mark.js';
 import { Button } from '../../components/ui/button.js';
 import { Sidebar, SidebarInset, SidebarProvider } from '../../components/ui/sidebar.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip.js';
 import { useIsMobile } from '../../hooks/use-mobile.js';
 import { readBrowserStorage, writeBrowserStorage } from '../../lib/browser-storage.js';
 import { tutorStatusQueryOptions } from './queries.js';
@@ -244,23 +243,6 @@ export function TutorContextProvider({
               />
             )}
           </Sidebar>
-        ) : null}
-        {available && !open ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                onClick={() => setOpen(true)}
-                variant="outline"
-                className="fixed bottom-5 right-5 z-40 size-11 rounded-full bg-card shadow-md"
-                size="icon-lg"
-                aria-label="Open tutor"
-              >
-                <TortoiseMark className="size-7" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Tutor</TooltipContent>
-          </Tooltip>
         ) : null}
       </TutorContext.Provider>
     </SidebarProvider>

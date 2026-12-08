@@ -5,6 +5,7 @@ import { env } from '../../apps/api/src/config.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { sessionActivities, studySessions, users } from '../../apps/api/src/db/schema.js';
 import { screenshot } from './diagnostic-screenshot.js';
+import { openTutorWithShortcut } from './tutor-shortcut.js';
 
 declare global {
   interface Window {
@@ -309,7 +310,7 @@ async function openMockedLongTutorThread(page: Page, threadId: string) {
 
   await page.goto(`/session/${sessionId}`);
   await expect(page.getByRole('heading', { name: 'Supervised learning' })).toBeVisible();
-  await page.getByRole('button', { name: 'Open tutor' }).click();
+  await openTutorWithShortcut(page);
   const tutor = page.getByRole('complementary', { name: 'Tutor' });
   await expect(tutor.getByTestId('tutor-assistant-message').last()).toContainText('Reply 20:');
   await waitForTutorSidebarToSettle(
@@ -606,7 +607,7 @@ test('chat text stays visible while Markdown loads', async ({ page }) => {
     },
   );
   await page.goto('/courses/fixture-course');
-  await page.getByRole('button', { name: 'Open tutor' }).click();
+  await openTutorWithShortcut(page);
   const tutor = page.getByRole('complementary', { name: 'Tutor' });
   await tutor.getByRole('button', { name: 'New chat' }).click();
   const question = 'Explain this without hiding my message';
@@ -675,7 +676,7 @@ test('pending tutor reply shows pulsing Thinking within the mobile conversation'
     await route.continue();
   });
   await page.goto('/courses/fixture-course');
-  await page.getByRole('button', { name: 'Open tutor' }).click();
+  await openTutorWithShortcut(page);
   const conversation = page.getByLabel('Ask the tutor');
   await page.getByRole('button', { name: 'New chat' }).click();
   try {
@@ -731,7 +732,7 @@ test('tutor chat sends optimistically and supports chat-list navigation', async 
   await page.goto(`/session/${sessionId}`);
   await expect(page.getByRole('heading', { name: 'Supervised learning' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Ask the tutor' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Open tutor' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open tutor' })).toHaveCount(0);
 
   await page.evaluate(() => {
     window.__layoutShifts = [];
@@ -1272,7 +1273,7 @@ test('two quick messages stay in order through a partial refetch on desktop and 
     });
 
     await page.goto(`/session/${sessionId}`);
-    await page.getByRole('button', { name: 'Open tutor' }).click();
+    await openTutorWithShortcut(page);
     const tutor = page.getByRole('complementary', { name: 'Tutor' });
     await tutor.getByTestId(`tutor-thread-${threadId}`).click();
     const textarea = tutor.getByLabel('Ask the tutor');
@@ -1708,7 +1709,7 @@ test('switching threads preserves a pending tutor message in its original thread
   });
 
   await page.goto(`/session/${sessionId}`);
-  await page.getByRole('button', { name: 'Open tutor' }).click();
+  await openTutorWithShortcut(page);
   const tutor = page.getByRole('complementary', { name: 'Tutor' });
   const textarea = tutor.getByLabel('Ask the tutor');
   await textarea.fill('Stay in the first chat.');
@@ -1869,7 +1870,7 @@ test('sending in a new chat does not abort a pending reply in another thread', a
 
   try {
     await page.goto(`/session/${sessionId}`);
-    await page.getByRole('button', { name: 'Open tutor' }).click();
+    await openTutorWithShortcut(page);
     const tutor = page.getByRole('complementary', { name: 'Tutor' });
     let textarea = tutor.getByLabel('Ask the tutor');
     await textarea.fill(firstQuestion);
@@ -2066,7 +2067,7 @@ test('a failed steered message is rolled back before retrying once', async ({ pa
     localStorage.setItem('academy.tutor.thread', id);
   }, threadId);
   await page.goto(`/session/${sessionId}`);
-  await page.getByRole('button', { name: 'Open tutor' }).click();
+  await openTutorWithShortcut(page);
   const tutor = page.getByRole('complementary', { name: 'Tutor' });
   const textarea = tutor.getByLabel('Ask the tutor');
   await textarea.fill(firstQuestion);
@@ -2406,7 +2407,7 @@ test('three quick tutor messages stay once each while the latest reply is pendin
     });
 
     await page.goto(`/session/${sessionId}`);
-    await page.getByRole('button', { name: 'Open tutor' }).click();
+    await openTutorWithShortcut(page);
     const tutor = page.getByRole('complementary', { name: 'Tutor' });
     await tutor.getByTestId(`tutor-thread-${threadId}`).click();
     const textarea = tutor.getByLabel('Ask the tutor');
@@ -2658,7 +2659,7 @@ for (const viewport of [
       };
       requestAnimationFrame(sample);
     });
-    await page.getByRole('button', { name: 'Open tutor' }).click();
+    await openTutorWithShortcut(page);
     await tutor.getByTestId('tutor-thread-00000000-0000-4000-8000-000000000016').click();
     await expect(tutor.getByTestId('tutor-assistant-message').last()).toContainText('Reply 20:');
     await expect
@@ -2969,7 +2970,7 @@ test('tutor Context follows the session, lesson, and home pages', async ({ page 
   });
   await expect(page).toHaveURL(/\/lessons\/supervised-learning$/);
   await expect(page.getByRole('heading', { name: 'Supervised learning' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Restart topic' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Practise this topic' })).toBeVisible();
   const lessonTextarea = tutor.getByLabel('Ask the tutor');
   await lessonTextarea.fill('What does the full lesson explain?');
   const lessonResponse = page.waitForResponse(

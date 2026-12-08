@@ -1,8 +1,4 @@
-import type {
-  LessonRunAnswerPayload,
-  LessonRunPayload,
-  QuizReviewPayload,
-} from '@open-academy/engine/api';
+import type { LessonRunPayload, QuizReviewPayload } from '@open-academy/engine/api';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   type Dispatch,
@@ -19,6 +15,7 @@ import { refreshQueries } from '../../api/refresh-queries.js';
 import { invalidateLearningProgressQueries } from '../course/queries.js';
 import { progressQueryOptions } from '../progress/queries.js';
 import { sessionQueryOptions } from '../sessions/queries.js';
+import { startLessonPractice, submitLessonProblem } from './mutations.js';
 import { lessonQueryOptions, lessonReviewQueryOptions, lessonRunQueryKey } from './queries.js';
 
 type LessonRunState = NonNullable<LessonRunPayload['run']>;
@@ -133,13 +130,12 @@ export function useLessonRunnerActions({
     setBusyAction('submit');
     setError('');
     try {
-      const response = await apiFetch(`/api/lessons/${encodeURIComponent(conceptId)}/run/answer`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ problemId: pending.id, answer, activityId, durationMs }),
+      const data = await submitLessonProblem(conceptId, {
+        problemId: pending.id,
+        answer,
+        activityId,
+        durationMs,
       });
-      const data = (await response.json()) as LessonRunAnswerPayload & { error?: string };
-      if (!response.ok || !data.state) throw new Error(data.error ?? 'Your answer was not saved.');
       await updateState(data.state);
       if (
         data.xpAwarded ||
@@ -255,21 +251,14 @@ export function useLessonRunnerActions({
     setBusy(true);
     setError('');
     try {
-      const response = await apiFetch(
-        `/api/lessons/${encodeURIComponent(conceptId)}/run/practice`,
-        {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ pointId: practiceTargetPointId, activityId, warmup }),
-        },
-      );
-      const data = (await response.json()) as LessonRunPayload & { error?: string };
-      if (!response.ok || !data.run) {
-        throw new Error(data.error ?? 'Could not load a practice question.');
-      }
+      const run = await startLessonPractice(conceptId, {
+        pointId: practiceTargetPointId,
+        activityId,
+        warmup,
+      });
       setViewingPointId(practiceTargetPointId);
       setPracticePointId(practiceTargetPointId);
-      await updateState(data.run);
+      await updateState(run);
       const pointIndex =
         state?.points.findIndex((point) => point.id === practiceTargetPointId) ?? -1;
       if (pointIndex >= 0) onStepChange(String(pointIndex + 1), true);

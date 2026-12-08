@@ -9,6 +9,7 @@ import {
   users,
 } from '../../apps/api/src/db/schema.js';
 import { enrollInDefaultCourse } from './course-start.js';
+import { openTutorWithShortcut } from './tutor-shortcut.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 let userId = '';
@@ -365,7 +366,7 @@ test('Explain it step recaps follow the URL and set step tutor context', async (
     path: 'test-results/screenshots/lesson-step-navigation/explain-recap-url.png',
   });
 
-  await page.getByRole('button', { name: 'Open tutor' }).click();
+  await openTutorWithShortcut(page);
   const tutor = page.getByRole('complementary', { name: 'Tutor' });
   await tutor.getByRole('button', { name: 'New chat' }).click();
   const textarea = tutor.getByLabel('Ask the tutor');
@@ -495,7 +496,7 @@ test('lesson step tabs are restored from URL and invalid steps fall back', async
     'aria-label',
     'Explain it, current',
   );
-  await page.getByRole('button', { name: 'Open tutor' }).click();
+  await openTutorWithShortcut(page);
   const tutor = page.getByRole('complementary', { name: 'Tutor' });
   await tutor.getByRole('button', { name: 'New chat' }).click();
   const textarea = tutor.getByLabel('Ask the tutor');
@@ -641,7 +642,7 @@ test('failed quiz Retry keeps the warm-up point in the URL', async ({ page }) =>
 
   await page.goto(`/session/${sessionId}`);
   await expect(page.getByTestId('lesson-quiz-results')).toBeVisible();
-  await page.getByRole('button', { name: 'Open tutor' }).click();
+  await openTutorWithShortcut(page);
   const tutor = page.getByRole('complementary', { name: 'Tutor' });
   await tutor.getByRole('button', { name: 'New chat' }).click();
   const tutorInput = tutor.getByLabel('Ask the tutor');
