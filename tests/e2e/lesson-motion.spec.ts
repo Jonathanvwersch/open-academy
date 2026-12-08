@@ -7,7 +7,7 @@ import { createDb } from '../../apps/api/src/db/client.js';
 import { users } from '../../apps/api/src/db/schema.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
-const screenshotStyle = 'header, button[aria-label="Open tutor"] { visibility: hidden; }';
+const screenshotStyle = 'header { visibility: hidden; }';
 const lesson = parse(
   readFileSync(new URL('../../content/lessons/eigen-svd.yaml', import.meta.url), 'utf8'),
 ) as {

@@ -13,6 +13,7 @@ import {
 } from '../../apps/api/src/db/schema.js';
 import { enrollInDefaultCourse } from './course-start.js';
 import { screenshot } from './diagnostic-screenshot.js';
+import { openTutorWithShortcut } from './tutor-shortcut.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 let userId = '';
@@ -688,7 +689,7 @@ test('tutor opens without moving the app navigation', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Supervised learning' })).toBeVisible();
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
   const before = await navigation.boundingBox();
-  await page.getByRole('button', { name: 'Open tutor' }).click();
+  await openTutorWithShortcut(page);
   await expect(page.getByRole('complementary', { name: 'Tutor' })).toBeVisible();
   await screenshot(page, {
     path: 'test-results/sidebar-tutor-open.png',

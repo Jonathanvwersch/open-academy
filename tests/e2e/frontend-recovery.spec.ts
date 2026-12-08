@@ -3,6 +3,7 @@ import { env } from '../../apps/api/src/config.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { sessionActivities, studySessions, users } from '../../apps/api/src/db/schema.js';
 import { enrollInDefaultCourse } from './course-start.js';
+import { openTutorWithShortcut } from './tutor-shortcut.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 let userId = '';
@@ -203,9 +204,9 @@ test('blocked browser storage still allows navigation and tutor use', async ({ p
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/courses/fixture-course');
   await expect(page.getByRole('heading', { name: 'Fixture course', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Open tutor', exact: true }).click();
+  await openTutorWithShortcut(page);
   await expect(page.getByRole('complementary', { name: 'Tutor' })).toBeVisible();
   await page.getByRole('button', { name: 'Close tutor', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Open tutor', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Close tutor', exact: true })).toHaveCount(0);
   expect(errors).toEqual([]);
 });

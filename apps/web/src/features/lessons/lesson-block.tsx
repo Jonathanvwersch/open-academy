@@ -79,7 +79,7 @@ export function LessonBlock({
               ))}
             </p>
           ) : null}
-          {content ? <Markdown>{content}</Markdown> : null}
+          {content ? <Markdown className="lesson-intro">{content}</Markdown> : null}
           {children}
         </div>
       </>
