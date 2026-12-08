@@ -3,6 +3,7 @@ export type Draft = {
   title: string;
   kind: 'course' | 'lesson';
   revision: number;
+  createdAt?: string | null;
   dueAt: string | null;
   publishedVersion?: number | null;
   series?: { id: string; title: string; position: number } | null;

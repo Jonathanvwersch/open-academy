@@ -21,17 +21,17 @@ test('an authored draft opens without enrollment and stays off the public catalo
       userId: owner.id,
       kind: 'course',
       title: 'Macroeconomics',
+      createdAt: new Date('2026-12-07T12:00:00.000Z'),
       document: { title: 'Macroeconomics', files: {} },
     })
     .returning({ id: courseDrafts.id });
   await page.goto('/courses');
   const main = page.getByRole('main');
-  const courses = main.getByRole('region', { name: 'My courses', exact: true });
+  const courses = main.getByRole('region', { name: 'Courses', exact: true });
   const item = courses.getByRole('link', { name: /Macroeconomics/ });
-  await expect(item).toContainText('Your draft');
-  await expect(main.getByRole('region', { name: 'Saved lessons' })).not.toContainText(
-    'Macroeconomics',
-  );
+  await expect(item).toContainText('Draft');
+  await expect(item.locator('time')).toHaveAttribute('datetime', '2026-12-07T12:00:00.000Z');
+  await expect(main.getByRole('region', { name: 'Lessons' })).not.toContainText('Macroeconomics');
   await item.click();
   await expect(page).toHaveURL(`/courses?item=${draft.id}`);
   await expect(main.getByRole('heading', { name: 'Macroeconomics' })).toBeVisible();
@@ -75,6 +75,7 @@ test('a standalone answer is checked explicitly and deleting the lesson requires
       userId: owner.id,
       kind: 'lesson',
       title,
+      createdAt: new Date('2026-12-06T12:00:00.000Z'),
       document: {
         title,
         objective: 'Predict what higher rates do to borrowing.',
@@ -94,7 +95,9 @@ test('a standalone answer is checked explicitly and deleting the lesson requires
   await page.goto('/courses');
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { name: 'Library' })).toHaveClass('sr-only');
-  await main.getByRole('link', { name: title }).click();
+  const item = main.getByRole('link', { name: title });
+  await expect(item.locator('time')).toHaveAttribute('datetime', '2026-12-06T12:00:00.000Z');
+  await item.click();
   await expect(main.getByRole('link', { name: /My learning/ })).toHaveCount(0);
   const check = main.getByRole('button', { name: 'Check answer' });
   await expect(check).toBeDisabled();
@@ -137,7 +140,7 @@ test.describe('demo library', () => {
         json: [
           { ...lesson, id: 'final', title: 'Motors Final Assessment' },
           { ...lesson, id: 'motor-lesson-two', title: 'Motors 2: Brushed and brushless motors' },
-          { ...lesson, id: 'other', title: 'Motor maintenance' },
+          { ...lesson, id: 'other', title: 'Motor maintenance', createdAt: null },
           {
             ...lesson,
             id: 'parallel',
@@ -171,11 +174,11 @@ test.describe('demo library', () => {
 
     await page.goto('/demo');
     await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Saved lessons' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Lessons' })).toHaveCount(0);
     const navigationToggle = page.getByRole('button', { name: 'Open navigation' });
     if (await navigationToggle.isVisible()) await navigationToggle.click();
     await page.getByRole('link', { name: 'Library', exact: true }).click();
-    const saved = page.getByRole('region', { name: 'Saved lessons' });
+    const saved = page.getByRole('region', { name: 'Lessons' });
     const motors = saved.getByRole('region', { name: 'Motors', exact: true });
     await expect(motors.getByRole('link')).toHaveText([
       'Back-EMF and PWM',
@@ -186,7 +189,9 @@ test.describe('demo library', () => {
       'Current and voltage',
       'Parallel circuits',
     ]);
-    await expect(saved.getByRole('link', { name: 'Motor maintenance' })).toBeVisible();
+    const individual = saved.getByRole('link', { name: 'Motor maintenance' });
+    await expect(individual).toBeVisible();
+    await expect(individual.locator('time')).toHaveCount(0);
     await motors.getByRole('link', { name: 'Back-EMF and PWM' }).click();
     const main = page.getByRole('main');
     await expect(main.getByRole('heading', { name: 'Back-EMF and PWM' })).toBeVisible();

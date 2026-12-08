@@ -62,7 +62,9 @@ test('an author can revise, preview and export private course drafts', async () 
       },
     });
     const listed = await data(x, 'list_drafts', {});
-    expect(listed).toContainEqual(expect.objectContaining({ id: lesson.id, series }));
+    expect(listed).toContainEqual(
+      expect.objectContaining({ id: lesson.id, series, createdAt: expect.any(String) }),
+    );
     expect(await data(y, 'list_drafts', {})).toEqual([]);
     expect(await data(x, 'open_draft', { id: lesson.id })).toMatchObject({ series });
     const converted = await data(x, 'build_from_lesson', lesson);

@@ -89,6 +89,16 @@ function releaseDraftId(courseId: string) {
   return /^published-([0-9a-f-]{36})-\d+--/.exec(courseId)?.[1];
 }
 
+const creationDateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
+
+function CreationDate({ createdAt }: { createdAt: string }) {
+  return (
+    <>
+      Created <time dateTime={createdAt}>{creationDateFormat.format(new Date(createdAt))}</time>
+    </>
+  );
+}
+
 const rowClass =
   'flex w-full items-center gap-3 px-4 py-3.5 hover:bg-muted/40 focus-visible:outline-ring sm:px-5';
 function DraftRow({ draft, title = draft.title }: { draft: Draft; title?: string }) {
@@ -99,9 +109,11 @@ function DraftRow({ draft, title = draft.title }: { draft: Draft; title?: string
     <>
       <div className="min-w-0 flex-1">
         <span className="font-medium">{title}</span>
-        {isCourse && (
+        {(isCourse || draft.createdAt) && (
           <p className="text-sm text-muted-foreground">
-            {released ? 'Created by you' : 'Your draft'}
+            {isCourse && (released ? 'Created by you' : 'Draft')}
+            {isCourse && draft.createdAt && ' · '}
+            {draft.createdAt && <CreationDate createdAt={draft.createdAt} />}
           </p>
         )}
       </div>
@@ -146,7 +158,7 @@ function MyLearning({ subjects }: Pick<CourseCatalogPayload, 'subjects'>) {
       <h1 className="sr-only">Library</h1>
       <section className="space-y-3" aria-labelledby="library-courses">
         <h2 id="library-courses" className="text-lg font-semibold">
-          My courses
+          Courses
         </h2>
         <p className="text-sm text-muted-foreground">
           Courses you join and courses you create, including drafts.
@@ -167,6 +179,12 @@ function MyLearning({ subjects }: Pick<CourseCatalogPayload, 'subjects'>) {
                       <h3 className="font-medium">{course.title}</h3>
                       <p className="text-sm text-muted-foreground">
                         {own ? 'Created by you' : source ? 'Shared course' : 'Open Academy'}
+                        {own?.createdAt && (
+                          <>
+                            {' '}
+                            · <CreationDate createdAt={own.createdAt} />
+                          </>
+                        )}
                       </p>
                     </div>
                     {course.status === 'paused' ? (
@@ -214,7 +232,7 @@ function MyLearning({ subjects }: Pick<CourseCatalogPayload, 'subjects'>) {
       {drafts.error && <p role="alert">{drafts.error.message}</p>}
       <section className="mt-8 space-y-3" aria-labelledby="library-lessons">
         <h2 id="library-lessons" className="text-lg font-semibold">
-          Saved lessons
+          Lessons
         </h2>
         <p className="text-sm text-muted-foreground">
           Private lessons you save from chat, including lesson series.

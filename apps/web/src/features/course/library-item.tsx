@@ -123,7 +123,7 @@ function SavedLesson({ lesson }: { lesson: Lesson }) {
           hash="library-lessons"
           className="text-sm text-muted-foreground hover:underline"
         >
-          {group?.title ?? lesson.series?.title ?? 'Saved lessons'}
+          {group?.title ?? lesson.series?.title ?? 'Lessons'}
         </Link>
         <h1 className="text-3xl font-semibold">{entry?.title ?? lesson.title}</h1>
       </header>
