@@ -66,6 +66,19 @@ test('a second OAuth app resumes a browser handoff the next day after a one-nigh
   const chat = await owner.open();
   const resumed = await secondApp.open();
   try {
+    for (const client of [chat, resumed]) {
+      expect(client.getInstructions()).toContain(
+        'Infer preferences from repeated corrections, choices, or feedback.',
+      );
+    }
+    const starter = await chat.getPrompt({ name: 'get_started' });
+    expect(starter.messages[0].content).toMatchObject({
+      text: expect.stringContaining('without waiting for a request to remember it'),
+    });
+    const { tools } = await chat.listTools();
+    expect(tools.find(({ name }) => name === 'update_tutoring_memory')?.description).toContain(
+      'Apply one-off or ambiguous signals to the current conversation only.',
+    );
     const question = await data(chat, 'study_topic', {
       topicId: 'positive-definite',
       lessonMode: 'check',
@@ -94,6 +107,9 @@ test('a second OAuth app resumes a browser handoff the next day after a one-nigh
       change: { action: 'set_preferences', preferences: { hintStyle: 'one_nudge' } },
     });
     await data(chat, 'update_tutoring_memory', {
+      change: { action: 'set_preferences', preferences: { exampleOrder: 'quiz_first' } },
+    });
+    await data(chat, 'update_tutoring_memory', {
       change: { action: 'pause_reviews', until: 'tonight' },
     });
     const tonight = await browser(
@@ -105,7 +121,7 @@ test('a second OAuth app resumes a browser handoff the next day after a one-nigh
       timeZone: 'America/Los_Angeles',
       reviewsPaused: true,
       reviewsPausedUntil: '2026-03-09T07:00:00.000Z',
-      preferences: { hintStyle: 'one_nudge' },
+      preferences: { hintStyle: 'one_nudge', exampleOrder: 'quiz_first' },
       memories: [{ ...handoff, id, createdVia: 'web' }],
     });
     setTime('2026-03-09T07:00:00Z');
@@ -116,7 +132,7 @@ test('a second OAuth app resumes a browser handoff the next day after a one-nigh
     expect(tomorrow).toMatchObject({
       reviewsPaused: false,
       reviewsPausedUntil: null,
-      preferences: { hintStyle: 'one_nudge' },
+      preferences: { hintStyle: 'one_nudge', exampleOrder: 'quiz_first' },
       memories: [{ ...handoff, id, createdVia: 'web' }],
     });
     expect(
