@@ -5,6 +5,7 @@ export type Draft = {
   revision: number;
   createdAt?: string | null;
   dueAt: string | null;
+  objective?: string | null;
   publishedVersion?: number | null;
   series?: { id: string; title: string; position: number } | null;
 };

@@ -28,6 +28,16 @@ test('an authored draft opens without enrollment and stays off the public catalo
   await page.goto('/courses');
   const main = page.getByRole('main');
   const courses = main.getByRole('region', { name: 'Courses', exact: true });
+  const courseInfo = courses.getByRole('button', { name: 'About courses' });
+  const explanation = page.getByRole('dialog', { name: 'About courses' });
+  await expect(explanation).toHaveCount(0);
+  await courseInfo.click();
+  await expect(explanation).toHaveText(
+    'Courses you join and courses you create, including drafts.',
+  );
+  await page.keyboard.press('Escape');
+  await expect(explanation).toHaveCount(0);
+  await expect(courseInfo).toBeFocused();
   const item = courses.getByRole('link', { name: /Macroeconomics/ });
   await expect(item).toContainText('Draft');
   await expect(item.locator('time')).toHaveAttribute('datetime', '2026-12-07T12:00:00.000Z');
@@ -95,9 +105,13 @@ test('a standalone answer is checked explicitly and deleting the lesson requires
   await page.goto('/courses');
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { name: 'Library' })).toHaveClass('sr-only');
-  const item = main.getByRole('link', { name: title });
+  const item = main.locator('details').filter({ hasText: title });
   await expect(item.locator('time')).toHaveAttribute('datetime', '2026-12-06T12:00:00.000Z');
-  await item.click();
+  const open = item.getByRole('link', { name: 'Open lesson' });
+  await expect(open).toBeHidden();
+  await item.locator('summary').click();
+  await expect(item.getByText('Predict what higher rates do to borrowing.')).toBeVisible();
+  await open.click();
   await expect(main.getByRole('link', { name: /My learning/ })).toHaveCount(0);
   const check = main.getByRole('button', { name: 'Check answer' });
   await expect(check).toBeDisabled();
@@ -114,7 +128,7 @@ test('a standalone answer is checked explicitly and deleting the lesson requires
   await remove.click();
   await dialog.getByRole('button', { name: 'Delete lesson' }).click();
   await expect(page).toHaveURL('/courses');
-  await expect(main.getByRole('link', { name: title })).toHaveCount(0);
+  await expect(main.getByText(title, { exact: true })).toHaveCount(0);
   await page.reload();
   await expect(main.getByText('You haven’t saved any lessons yet.')).toBeVisible();
   expect(
@@ -179,17 +193,27 @@ test.describe('demo library', () => {
     if (await navigationToggle.isVisible()) await navigationToggle.click();
     await page.getByRole('link', { name: 'Library', exact: true }).click();
     const saved = page.getByRole('region', { name: 'Lessons' });
-    const motors = saved.getByRole('region', { name: 'Motors', exact: true });
+    await saved.getByRole('button', { name: 'About lessons' }).click();
+    await expect(page.getByRole('dialog', { name: 'About lessons' })).toHaveText(
+      'Private lessons you save from chat, including lesson series.',
+    );
+    await page.keyboard.press('Escape');
+    const motors = saved.locator('details').filter({ hasText: /^Motors/ });
+    await expect(motors.getByRole('link', { name: 'Back-EMF and PWM' })).toBeHidden();
+    await motors.locator('summary').focus();
+    await page.keyboard.press('Enter');
     await expect(motors.getByRole('link')).toHaveText([
       'Back-EMF and PWM',
       'Brushed and brushless motors',
       'Final assessment',
     ]);
-    await expect(saved.getByRole('region', { name: 'Circuits' }).getByRole('link')).toHaveText([
+    const circuits = saved.locator('details').filter({ hasText: /^Circuits/ });
+    await circuits.locator('summary').click();
+    await expect(circuits.getByRole('link')).toHaveText([
       'Current and voltage',
       'Parallel circuits',
     ]);
-    const individual = saved.getByRole('link', { name: 'Motor maintenance' });
+    const individual = saved.locator('details').filter({ hasText: /^Motor maintenance/ });
     await expect(individual).toBeVisible();
     await expect(individual.locator('time')).toHaveCount(0);
     await motors.getByRole('link', { name: 'Back-EMF and PWM' }).click();

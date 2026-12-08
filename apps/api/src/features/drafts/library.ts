@@ -127,6 +127,7 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
           revision: courseDrafts.revision,
           createdAt: courseDrafts.createdAt,
           dueAt: courseDrafts.dueAt,
+          objective: sql<string | null>`${courseDrafts.document}->>'objective'`,
           series: sql<
             z.infer<typeof privateLesson>['series'] | null
           >`${courseDrafts.document}->'series'`,

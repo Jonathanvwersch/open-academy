@@ -1,8 +1,12 @@
 import type { CourseCatalogPayload } from '@open-academy/engine/api';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi, Link } from '@tanstack/react-router';
-import { ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronRight, Info } from 'lucide-react';
+import { Popover } from 'radix-ui';
+import type { ReactNode } from 'react';
+import { Markdown } from '../../components/markdown.js';
 import { Badge } from '../../components/ui/badge.js';
+import { Button } from '../../components/ui/button.js';
 import { Card, CardContent } from '../../components/ui/card.js';
 import { Progress } from '../../components/ui/progress.js';
 import { LibraryItem, useLibraryDrafts } from './library-item.js';
@@ -101,10 +105,13 @@ function CreationDate({ createdAt }: { createdAt: string }) {
 
 const rowClass =
   'flex w-full items-center gap-3 px-4 py-3.5 hover:bg-muted/40 focus-visible:outline-ring sm:px-5';
+function reviewDue(draft: Draft) {
+  return draft.dueAt !== null && Date.parse(draft.dueAt) <= Date.now();
+}
+
 function DraftRow({ draft, title = draft.title }: { draft: Draft; title?: string }) {
   const isCourse = draft.kind === 'course';
   const released = isCourse && draft.revision === draft.publishedVersion;
-  const due = draft.dueAt && Date.parse(draft.dueAt) <= Date.now();
   const body = (
     <>
       <div className="min-w-0 flex-1">
@@ -117,7 +124,7 @@ function DraftRow({ draft, title = draft.title }: { draft: Draft; title?: string
           </p>
         )}
       </div>
-      {due && <span className="text-xs text-primary">Review due</span>}
+      {reviewDue(draft) && <span className="text-xs text-primary">Review due</span>}
       <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
     </>
   );
@@ -132,6 +139,76 @@ function DraftRow({ draft, title = draft.title }: { draft: Draft; title?: string
           {body}
         </Link>
       )}
+    </li>
+  );
+}
+
+function LibraryHeading({
+  id,
+  title,
+  description,
+}: {
+  id: string;
+  title: string;
+  description: string;
+}) {
+  const infoLabel = `About ${title.toLowerCase()}`;
+  return (
+    <div className="flex items-center gap-1.5">
+      <h2 id={id} className="text-xl font-semibold">
+        {title}
+      </h2>
+      <Popover.Root>
+        <Popover.Trigger asChild>
+          <Button type="button" variant="ghost" size="icon" aria-label={infoLabel}>
+            <Info className="size-4 text-muted-foreground" aria-hidden="true" />
+          </Button>
+        </Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Content asChild align="start" sideOffset={6} aria-label={infoLabel}>
+            <Card className="z-50 w-64 max-w-(--radix-popover-content-available-width)">
+              <CardContent className="px-4 py-3 text-sm text-muted-foreground">
+                {description}
+              </CardContent>
+            </Card>
+          </Popover.Content>
+        </Popover.Portal>
+      </Popover.Root>
+    </div>
+  );
+}
+
+function LessonDisclosure({
+  title,
+  metadata,
+  due,
+  children,
+}: {
+  title: string;
+  metadata?: ReactNode;
+  due: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <li>
+      <Card>
+        <details className="group/lesson">
+          <summary
+            className={`${rowClass} cursor-pointer list-none focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden`}
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block font-sans text-base font-medium">{title}</span>
+              {metadata && <span className="block text-sm text-muted-foreground">{metadata}</span>}
+            </span>
+            {due && <span className="shrink-0 text-xs text-primary">Review due</span>}
+            <ChevronDown
+              aria-hidden="true"
+              className="size-4 shrink-0 text-muted-foreground group-open/lesson:rotate-180"
+            />
+          </summary>
+          <div className="border-t">{children}</div>
+        </details>
+      </Card>
     </li>
   );
 }
@@ -157,12 +234,11 @@ function MyLearning({ subjects }: Pick<CourseCatalogPayload, 'subjects'>) {
     <section>
       <h1 className="sr-only">Library</h1>
       <section className="space-y-3" aria-labelledby="library-courses">
-        <h2 id="library-courses" className="text-lg font-semibold">
-          Courses
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Courses you join and courses you create, including drafts.
-        </p>
+        <LibraryHeading
+          id="library-courses"
+          title="Courses"
+          description="Courses you join and courses you create, including drafts."
+        />
         {enrolled.length + otherDrafts.length > 0 ? (
           <ul className="divide-y overflow-hidden rounded-xl border bg-card">
             {enrolled.map((course) => {
@@ -231,26 +307,43 @@ function MyLearning({ subjects }: Pick<CourseCatalogPayload, 'subjects'>) {
       </section>
       {drafts.error && <p role="alert">{drafts.error.message}</p>}
       <section className="mt-8 space-y-3" aria-labelledby="library-lessons">
-        <h2 id="library-lessons" className="text-lg font-semibold">
-          Lessons
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Private lessons you save from chat, including lesson series.
-        </p>
-        {lessons.groups.map((group) => (
-          <section key={group.id} className="space-y-2 pt-2" aria-label={group.title}>
-            <h3 className="font-semibold">{group.title}</h3>
-            <ul className="divide-y overflow-hidden rounded-xl border bg-card">
-              {group.lessons.map(({ draft, title }) => (
-                <DraftRow key={draft.id} draft={draft} title={title} />
-              ))}
-            </ul>
-          </section>
-        ))}
-        {lessons.individual.length > 0 && (
-          <ul className="divide-y overflow-hidden rounded-xl border bg-card">
-            {lessons.individual.map((d) => (
-              <DraftRow key={d.id} draft={d} />
+        <LibraryHeading
+          id="library-lessons"
+          title="Lessons"
+          description="Private lessons you save from chat, including lesson series."
+        />
+        {(lessons.groups.length > 0 || lessons.individual.length > 0) && (
+          <ul className="space-y-3">
+            {lessons.groups.map((group) => (
+              <LessonDisclosure
+                key={group.id}
+                title={group.title}
+                metadata={`${group.lessons.length} ${group.lessons.length === 1 ? 'lesson' : 'lessons'}`}
+                due={group.lessons.some(({ draft }) => reviewDue(draft))}
+              >
+                <ul className="divide-y bg-muted/20">
+                  {group.lessons.map(({ draft, title }) => (
+                    <DraftRow key={draft.id} draft={draft} title={title} />
+                  ))}
+                </ul>
+              </LessonDisclosure>
+            ))}
+            {lessons.individual.map((draft) => (
+              <LessonDisclosure
+                key={draft.id}
+                title={draft.title}
+                metadata={draft.createdAt && <CreationDate createdAt={draft.createdAt} />}
+                due={reviewDue(draft)}
+              >
+                <div className="space-y-3 bg-muted/20 px-4 py-3.5 sm:px-5">
+                  {draft.objective && <Markdown>{draft.objective}</Markdown>}
+                  <Button asChild variant="outline" size="sm">
+                    <Link to="/courses" search={{ item: draft.id }}>
+                      Open lesson
+                    </Link>
+                  </Button>
+                </div>
+              </LessonDisclosure>
             ))}
           </ul>
         )}
