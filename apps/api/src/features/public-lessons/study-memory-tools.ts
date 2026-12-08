@@ -6,6 +6,9 @@ import { z } from 'zod';
 import type { StudyAccess } from './study-activity.js';
 import { read, studyTool, update } from './study-tool-registry.js';
 
+export const standingPreferenceGuidance =
+  'Use update_tutoring_memory with set_preferences as soon as the conversation gives strong evidence of a lasting teaching preference. Save it in Open Academy during the conversation without waiting for a request to remember it or asking for confirmation. Infer preferences from repeated corrections, choices, or feedback. For example, repeatedly choosing to try a new problem before seeing an example supports exampleOrder=quiz_first. Apply one-off or ambiguous signals to the current conversation only. Update only the fields supported by the evidence, keep unrelated saved preferences, and skip writes when nothing has changed.';
+
 export function registerTutoringMemoryTools(server: McpServer, access: StudyAccess) {
   const tool = studyTool(server, access);
   tool(
@@ -19,7 +22,10 @@ export function registerTutoringMemoryTools(server: McpServer, access: StudyAcce
   tool(
     'update_tutoring_memory',
     'Update tutoring memory',
-    'Change stated preferences, set or end a temporary review pause, save or revise a note, record feedback, or forget memory when the learner asks. Null removes a standing preference. Use set_override for time or session limits. For new notes reuse creationId if retrying. For edits and ratings use id and pass the displayed note’s updatedAt as expectedUpdatedAt. If a rating conflicts, show the revised note before asking for feedback again. Notes from a course can include courseId and sessionId. Clear memory only at the learner’s explicit request. Only save concise study notes with the learner’s agreement.',
+    [
+      standingPreferenceGuidance,
+      'Use set_override for time or session limits. Set or end review pauses when requested. Remove preferences, forget notes, or clear memory only at the learner’s request. Null removes a standing preference. Only save concise study notes with the learner’s agreement. For new notes reuse creationId if retrying. For edits and ratings use id and pass the displayed note’s updatedAt as expectedUpdatedAt. If a rating conflicts, show the revised note before asking for feedback again. Notes from a course can include courseId and sessionId.',
+    ].join(' '),
     z.strictObject({ change: tutoringMemoryUpdate }),
     update,
     (learner, { change }) => learner.updateTutoringMemory({ body: change, source: 'mcp' }),
