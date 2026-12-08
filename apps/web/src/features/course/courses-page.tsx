@@ -5,8 +5,9 @@ import { ChevronRight } from 'lucide-react';
 import { Badge } from '../../components/ui/badge.js';
 import { Card, CardContent } from '../../components/ui/card.js';
 import { Progress } from '../../components/ui/progress.js';
-import { type Draft, LibraryItem, useLibraryDrafts } from './library-item.js';
+import { LibraryItem, useLibraryDrafts } from './library-item.js';
 import { coursesQueryOptions } from './queries.js';
+import { type Draft, organizeSavedLessons } from './saved-lesson-series.js';
 
 const statusLabels = {
   active: 'In my courses',
@@ -90,14 +91,14 @@ function releaseDraftId(courseId: string) {
 
 const rowClass =
   'flex w-full items-center gap-3 px-4 py-3.5 hover:bg-muted/40 focus-visible:outline-ring sm:px-5';
-function DraftRow({ draft }: { draft: Draft }) {
+function DraftRow({ draft, title = draft.title }: { draft: Draft; title?: string }) {
   const isCourse = draft.kind === 'course';
   const released = isCourse && draft.revision === draft.publishedVersion;
   const due = draft.dueAt && Date.parse(draft.dueAt) <= Date.now();
   const body = (
     <>
       <div className="min-w-0 flex-1">
-        <span className="font-medium">{draft.title}</span>
+        <span className="font-medium">{title}</span>
         {isCourse && (
           <p className="text-sm text-muted-foreground">
             {released ? 'Created by you' : 'Your draft'}
@@ -128,7 +129,7 @@ function MyLearning({ subjects }: Pick<CourseCatalogPayload, 'subjects'>) {
   const courseDrafts = new Map(
     drafts.data?.filter((d) => d.kind === 'course').map((d) => [d.id, d]),
   );
-  const lessons = drafts.data?.filter((d) => d.kind === 'lesson') ?? [];
+  const lessons = organizeSavedLessons(drafts.data ?? []);
   const enrolled = subjects
     .flatMap((subject) => subject.courses)
     .filter(
@@ -147,6 +148,9 @@ function MyLearning({ subjects }: Pick<CourseCatalogPayload, 'subjects'>) {
         <h2 id="library-courses" className="text-lg font-semibold">
           My courses
         </h2>
+        <p className="text-sm text-muted-foreground">
+          Courses you join and courses you create, including drafts.
+        </p>
         {enrolled.length + otherDrafts.length > 0 ? (
           <ul className="divide-y overflow-hidden rounded-xl border bg-card">
             {enrolled.map((course) => {
@@ -203,29 +207,37 @@ function MyLearning({ subjects }: Pick<CourseCatalogPayload, 'subjects'>) {
           </ul>
         ) : (
           drafts.isSuccess && (
-            <p className="text-sm text-muted-foreground">
-              Courses you enroll in or create will appear here.
-            </p>
+            <p className="text-sm text-muted-foreground">You don’t have any courses yet.</p>
           )
         )}
       </section>
       {drafts.error && <p role="alert">{drafts.error.message}</p>}
       <section className="mt-8 space-y-3" aria-labelledby="library-lessons">
         <h2 id="library-lessons" className="text-lg font-semibold">
-          Standalone lessons
+          Saved lessons
         </h2>
-        {lessons.length ? (
+        <p className="text-sm text-muted-foreground">
+          Private lessons you save from chat, including lesson series.
+        </p>
+        {lessons.groups.map((group) => (
+          <section key={group.id} className="space-y-2 pt-2" aria-label={group.title}>
+            <h3 className="font-semibold">{group.title}</h3>
+            <ul className="divide-y overflow-hidden rounded-xl border bg-card">
+              {group.lessons.map(({ draft, title }) => (
+                <DraftRow key={draft.id} draft={draft} title={title} />
+              ))}
+            </ul>
+          </section>
+        ))}
+        {lessons.individual.length > 0 && (
           <ul className="divide-y overflow-hidden rounded-xl border bg-card">
-            {lessons.map((d) => (
+            {lessons.individual.map((d) => (
               <DraftRow key={d.id} draft={d} />
             ))}
           </ul>
-        ) : (
-          drafts.isSuccess && (
-            <p className="text-sm text-muted-foreground">
-              Lessons you save outside a course will appear here.
-            </p>
-          )
+        )}
+        {drafts.isSuccess && !lessons.groups.length && !lessons.individual.length && (
+          <p className="text-sm text-muted-foreground">You haven’t saved any lessons yet.</p>
         )}
         {drafts.isPending && <p role="status">Loading your lessons and drafts…</p>}
       </section>

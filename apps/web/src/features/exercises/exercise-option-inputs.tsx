@@ -65,10 +65,10 @@ export function MultipleChoiceInput({
   locked,
   inputsLocked,
 }: {
-  exercise: ClientExercise;
+  exercise: Pick<ClientExercise, 'id' | 'multi'>;
   orderedOptions: Array<{ id: string; text: string }>;
   selected: string[];
-  setSelected: Dispatch<SetStateAction<string[]>>;
+  setSelected: (next: string[]) => void;
   answerOptions?: AnswerOptions;
   locked: boolean;
   inputsLocked: boolean;
@@ -102,8 +102,10 @@ export function MultipleChoiceInput({
                   indicator={optionIcon(state)}
                   className={`mt-1 ${optionControlClassName(state) ?? ''}`}
                   onCheckedChange={(checked) =>
-                    setSelected((current) =>
-                      checked ? [...current, option.id] : current.filter((id) => id !== option.id),
+                    setSelected(
+                      checked
+                        ? [...selected, option.id]
+                        : selected.filter((id) => id !== option.id),
                     )
                   }
                 />

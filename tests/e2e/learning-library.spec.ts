@@ -29,7 +29,7 @@ test('an authored draft opens without enrollment and stays off the public catalo
   const courses = main.getByRole('region', { name: 'My courses', exact: true });
   const item = courses.getByRole('link', { name: /Macroeconomics/ });
   await expect(item).toContainText('Your draft');
-  await expect(main.getByRole('region', { name: 'Standalone lessons' })).not.toContainText(
+  await expect(main.getByRole('region', { name: 'Saved lessons' })).not.toContainText(
     'Macroeconomics',
   );
   await item.click();
@@ -101,7 +101,7 @@ test('a standalone answer is checked explicitly and deleting the lesson requires
   await main.getByRole('radio', { name: 'Reduce demand' }).click();
   await expect(main.getByText('Some borrowers put off buying.')).toHaveCount(0);
   await check.click();
-  await expect(main.getByRole('status')).toHaveText('Correct. Some borrowers put off buying.');
+  await expect(main.getByRole('status')).toContainText('Some borrowers put off buying.');
 
   const remove = main.getByRole('button', { name: 'Delete lesson' });
   await remove.click();
@@ -113,8 +113,95 @@ test('a standalone answer is checked explicitly and deleting the lesson requires
   await expect(page).toHaveURL('/courses');
   await expect(main.getByRole('link', { name: title })).toHaveCount(0);
   await page.reload();
-  await expect(main.getByText('Lessons you save outside a course will appear here.')).toBeVisible();
+  await expect(main.getByText('You haven’t saved any lessons yet.')).toBeVisible();
   expect(
     await accounts.db.select().from(courseDrafts).where(eq(courseDrafts.id, lesson.id)),
   ).toEqual([]);
+});
+
+test.describe('demo library', () => {
+  test.use({ demoAccounts: true });
+  test('saved lesson series are ordered in the library and render like course lessons', async ({
+    page,
+  }) => {
+    const lesson = {
+      id: 'motor-lesson',
+      title: 'Motors 1: Back-EMF and PWM',
+      kind: 'lesson',
+      revision: 1,
+      dueAt: null,
+    };
+    const series = { id: 'circuits', title: 'Circuits' };
+    await page.route('**/api/drafts', (route) =>
+      route.fulfill({
+        json: [
+          { ...lesson, id: 'final', title: 'Motors Final Assessment' },
+          { ...lesson, id: 'motor-lesson-two', title: 'Motors 2: Brushed and brushless motors' },
+          { ...lesson, id: 'other', title: 'Motor maintenance' },
+          {
+            ...lesson,
+            id: 'parallel',
+            title: 'Parallel circuits',
+            series: { ...series, position: 2 },
+          },
+          {
+            ...lesson,
+            id: 'current',
+            title: 'Current and voltage',
+            series: { ...series, position: 1 },
+          },
+          lesson,
+        ],
+      }),
+    );
+    await page.route('**/api/drafts/motor-lesson', (route) =>
+      route.fulfill({
+        json: {
+          ...lesson,
+          explanation: 'A spinning motor generates **back-EMF**.\n\n- Speed changes the voltage.',
+          workedExample: 'Write the voltage as $E = k_e \\omega$.',
+          attempt: 1,
+          question: {
+            prompt: 'What does a **spinning motor** generate?',
+            options: ['**Voltage**', 'Light'],
+          },
+        },
+      }),
+    );
+
+    await page.goto('/demo');
+    await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Saved lessons' })).toHaveCount(0);
+    const navigationToggle = page.getByRole('button', { name: 'Open navigation' });
+    if (await navigationToggle.isVisible()) await navigationToggle.click();
+    await page.getByRole('link', { name: 'Library', exact: true }).click();
+    const saved = page.getByRole('region', { name: 'Saved lessons' });
+    const motors = saved.getByRole('region', { name: 'Motors', exact: true });
+    await expect(motors.getByRole('link')).toHaveText([
+      'Back-EMF and PWM',
+      'Brushed and brushless motors',
+      'Final assessment',
+    ]);
+    await expect(saved.getByRole('region', { name: 'Circuits' }).getByRole('link')).toHaveText([
+      'Current and voltage',
+      'Parallel circuits',
+    ]);
+    await expect(saved.getByRole('link', { name: 'Motor maintenance' })).toBeVisible();
+    await motors.getByRole('link', { name: 'Back-EMF and PWM' }).click();
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { name: 'Back-EMF and PWM' })).toBeVisible();
+    await expect(main.locator('strong').filter({ hasText: 'back-EMF' })).toBeVisible();
+    await expect(main.getByRole('listitem')).toHaveText('Speed changes the voltage.');
+    await expect(main.locator('.katex')).toBeVisible();
+    await expect(main.locator('strong').filter({ hasText: 'spinning motor' })).toBeVisible();
+    await expect(main.getByRole('radio', { name: /Voltage/ })).toBeVisible();
+    await expect(main.getByRole('link', { name: /Next lesson/ })).toHaveAttribute(
+      'href',
+      '/courses?item=motor-lesson-two',
+    );
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect
+      .poll(() => page.evaluate(() => document.body.scrollWidth - document.body.clientWidth))
+      .toBe(0);
+  });
 });

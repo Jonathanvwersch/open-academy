@@ -128,7 +128,7 @@ export function registerDraftTools(
   tool(
     'save_private_lesson',
     'Save a private lesson',
-    'Save or revise a standalone lesson when the learner asks to keep it. A saved lesson can be reopened or used to start a course draft. Saving alone does not schedule review.',
+    'Save or revise a private lesson when the learner asks to keep it. For lessons planned as a sequence, reuse a unique series ID and its display title, and set each lesson’s position starting at 1, with any final assessment last. Give each lesson its own title. Use Markdown for headings, emphasis, lists and fenced code, and dollar-delimited LaTeX for math. For an enrolled course with prerequisites and tracked topic progress, use the course authoring workflow. Saving alone does not schedule review.',
     z.strictObject({ ...edit, lesson: privateLesson }),
     false,
     ({ existing, lesson }) => library.lesson(lesson, existing?.id, existing?.revision),

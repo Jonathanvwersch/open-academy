@@ -1,5 +1,5 @@
 import { ContentValidationError, parseCourses } from '@open-academy/engine/node';
-import { and, asc, eq, inArray, max } from 'drizzle-orm';
+import { and, asc, eq, inArray, max, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases } from '../../db/schema.js';
@@ -87,6 +87,7 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
       kind: draft.kind,
       title: lesson.title,
       objective: lesson.objective,
+      series: lesson.series,
       explanation: lesson.explanation,
       workedExample: lesson.workedExample,
       dueAt: draft.dueAt,
@@ -125,6 +126,9 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
           kind: courseDrafts.kind,
           revision: courseDrafts.revision,
           dueAt: courseDrafts.dueAt,
+          series: sql<
+            z.infer<typeof privateLesson>['series'] | null
+          >`${courseDrafts.document}->'series'`,
           publishedVersion: max(courseReleases.version),
         })
         .from(courseDrafts)
@@ -141,8 +145,16 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
     async deleteLesson(id: string) {
       await db.delete(courseDrafts).where(and(own(id), eq(courseDrafts.kind, 'lesson')));
     },
-    lesson: (lesson: z.infer<typeof privateLesson>, id?: string, revision?: number) =>
-      save('lesson', lesson.title, lesson, id, revision),
+    async lesson(lesson: z.infer<typeof privateLesson>, id?: string, revision?: number) {
+      if (id && !lesson.series) {
+        const draft = await get(id);
+        if (draft.kind === 'lesson' && draft.revision === revision) {
+          const { series } = privateLesson.parse(draft.document);
+          if (series) lesson = { ...lesson, series };
+        }
+      }
+      return save('lesson', lesson.title, lesson, id, revision);
+    },
     async answer(id: string, revision: number, attempt: number, option: number) {
       const draft = await get(id);
       if (draft.kind !== 'lesson' || draft.revision !== revision || draft.attempts + 1 !== attempt)
