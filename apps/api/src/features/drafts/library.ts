@@ -144,8 +144,16 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
         .groupBy(courseDrafts.id)
         .orderBy(asc(courseDrafts.title)),
     preview,
-    async deleteLesson(id: string) {
-      await db.delete(courseDrafts).where(and(own(id), eq(courseDrafts.kind, 'lesson')));
+    async deleteLessons(ids: string[]) {
+      await db
+        .delete(courseDrafts)
+        .where(
+          and(
+            eq(courseDrafts.userId, userId),
+            eq(courseDrafts.kind, 'lesson'),
+            inArray(courseDrafts.id, ids),
+          ),
+        );
     },
     async lesson(lesson: z.infer<typeof privateLesson>, id?: string, revision?: number) {
       if (id && !lesson.series) {
