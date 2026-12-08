@@ -136,6 +136,96 @@ test('a standalone answer is checked explicitly and deleting the lesson requires
   ).toEqual([]);
 });
 
+test('individual saved lessons and their series can be deleted from the Library', async ({
+  accounts,
+  googleSubject,
+  page,
+}) => {
+  await page.goto('/login');
+  await page.getByRole('button', { name: 'Sign in with Google' }).click();
+  await expect(page).toHaveURL('/');
+  const [owner] = await accounts.db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.googleSubject, googleSubject));
+  const titles = ['Back-EMF and PWM', 'Brushed vs brushless (BLDC)', 'Stepper motors'];
+  const [target, ...siblings] = await accounts.db
+    .insert(courseDrafts)
+    .values(
+      titles.map((title, index) => ({
+        userId: owner.id,
+        kind: 'lesson' as const,
+        title: `Motors ${index + 1}: ${title}`,
+        document: {},
+        dueAt: new Date('2025-12-31T12:00:00.000Z'),
+      })),
+    )
+    .returning({ id: courseDrafts.id });
+  const [other] = await accounts.db
+    .insert(courseDrafts)
+    .values({
+      userId: owner.id,
+      kind: 'lesson',
+      title: 'Circuit maintenance',
+      document: {},
+    })
+    .returning({ id: courseDrafts.id });
+
+  await page.goto('/courses');
+  const lessons = page.getByRole('region', { name: 'Lessons' });
+  const motors = lessons.locator('details').filter({ hasText: /^Motors/ });
+  await motors.locator('summary').click();
+  await expect(motors).toContainText('3 lessons');
+  await expect(lessons.getByText('Review due')).toHaveCount(0);
+  const remove = motors.getByRole('button', { name: `Delete lesson: ${titles[0]}` });
+  const dialog = page.getByRole('dialog', { name: 'Delete this lesson?' });
+  await remove.click();
+  await expect(dialog).toContainText(titles[0]);
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(remove).toBeFocused();
+  await expect(motors.getByRole('link', { name: titles[0] })).toBeVisible();
+
+  await remove.click();
+  await dialog.getByRole('button', { name: 'Delete lesson' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL('/courses');
+  await expect(motors).toContainText('2 lessons');
+  await expect(motors.getByRole('link', { name: titles[0] })).toHaveCount(0);
+  await expect(motors.getByRole('link', { name: titles[1] })).toBeVisible();
+
+  await page.reload();
+  const deleteSeries = lessons.getByRole('button', { name: 'Delete series: Motors' });
+  await expect(deleteSeries).toBeVisible();
+  await deleteSeries.click();
+  const seriesDialog = page.getByRole('dialog', { name: 'Delete Motors?' });
+  await expect(seriesDialog).toContainText('all 2 lessons');
+  await seriesDialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(deleteSeries).toBeFocused();
+  await expect(motors).toContainText('2 lessons');
+  await motors.locator('summary').click();
+  await expect(motors.getByRole('link')).toHaveCount(2);
+  await expect(motors.getByRole('link', { name: titles[1] })).toBeVisible();
+  const savedIds = async () =>
+    (
+      await accounts.db
+        .select({ id: courseDrafts.id })
+        .from(courseDrafts)
+        .where(eq(courseDrafts.userId, owner.id))
+    ).map(({ id }) => id);
+  expect(await savedIds()).toEqual(expect.arrayContaining(siblings.map(({ id }) => id)));
+  expect(await savedIds()).not.toContain(target.id);
+
+  await deleteSeries.click();
+  await seriesDialog.getByRole('button', { name: 'Delete series' }).click();
+  await expect(seriesDialog).toBeHidden();
+  await expect(motors).toHaveCount(0);
+  await expect(lessons.getByText('Circuit maintenance')).toBeVisible();
+  await page.reload();
+  await expect(lessons.getByText('Circuit maintenance')).toBeVisible();
+  await expect(motors).toHaveCount(0);
+  expect(await savedIds()).toEqual([other.id]);
+});
+
 test.describe('demo library', () => {
   test.use({ demoAccounts: true });
   test('saved lesson series are ordered in the library and render like course lessons', async ({

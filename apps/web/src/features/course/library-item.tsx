@@ -6,11 +6,12 @@ import { getJson } from '../../api/query-client.js';
 import { PageSkeleton } from '../../components/skeletons.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent } from '../../components/ui/card.js';
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '../../components/ui/dialog.js';
 import { MultipleChoiceInput } from '../exercises/exercise-option-inputs.js';
 import { FeedbackPanel } from '../exercises/feedback-panel.js';
 import { LessonBlock } from '../lessons/lesson-block.js';
 import { LessonMarkdown } from '../lessons/lesson-markdown.js';
+import { DeleteSavedLessons } from './delete-saved-lessons.js';
+import { libraryDraftKey, libraryDraftsKey, useLibraryDrafts } from './library-queries.js';
 import { type Draft, organizeSavedLessons } from './saved-lesson-series.js';
 
 type Lesson = Draft & {
@@ -22,17 +23,9 @@ type Lesson = Draft & {
 };
 type Preview = Lesson | (Draft & { kind: 'course' });
 
-export function useLibraryDrafts() {
-  return useQuery({
-    queryKey: ['private-drafts'],
-    queryFn: ({ signal }) =>
-      getJson<Draft[]>('/api/drafts', 'Could not load your lessons and drafts.', signal),
-  });
-}
-
 export function LibraryItem({ id }: { id: string }) {
   const preview = useQuery({
-    queryKey: ['private-draft', id],
+    queryKey: libraryDraftKey(id),
     queryFn: ({ signal }) =>
       getJson<Preview>(
         `/api/drafts/${encodeURIComponent(id)}`,
@@ -76,6 +69,7 @@ export function LibraryItem({ id }: { id: string }) {
 
 function SavedLesson({ lesson }: { lesson: Lesson }) {
   const client = useQueryClient();
+  const navigate = useNavigate();
   const drafts = useLibraryDrafts();
   const group = organizeSavedLessons(drafts.data ?? []).groups.find((group) =>
     group.lessons.some(({ draft }) => draft.id === lesson.id),
@@ -104,8 +98,8 @@ function SavedLesson({ lesson }: { lesson: Lesson }) {
     },
     onSettled: () =>
       Promise.all([
-        client.invalidateQueries({ queryKey: ['private-draft', lesson.id] }),
-        client.invalidateQueries({ queryKey: ['private-drafts'] }),
+        client.invalidateQueries({ queryKey: libraryDraftKey(lesson.id) }),
+        client.invalidateQueries({ queryKey: libraryDraftsKey }),
       ]),
   });
   const graded = answer.data;
@@ -196,71 +190,11 @@ function SavedLesson({ lesson }: { lesson: Lesson }) {
         </Button>
       )}
       <div>
-        <DeleteLesson lesson={lesson} />
+        <DeleteSavedLessons
+          target={{ kind: 'lesson', id: lesson.id, title: entry?.title ?? lesson.title }}
+          onDeleted={() => navigate({ to: '/courses', search: {}, replace: true })}
+        />
       </div>
     </article>
-  );
-}
-
-function DeleteLesson({ lesson }: { lesson: Lesson }) {
-  const client = useQueryClient();
-  const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
-  const deletion = useMutation({
-    mutationFn: async () => {
-      const response = await apiFetch(`/api/drafts/${lesson.id}`, { method: 'DELETE' });
-      if (!response.ok) throw new Error('Could not delete this lesson. Please try again.');
-    },
-    onSuccess: async () => {
-      await client.invalidateQueries({ queryKey: ['private-drafts'] });
-      await navigate({ to: '/courses', search: {}, replace: true });
-      client.removeQueries({ queryKey: ['private-draft', lesson.id] });
-    },
-  });
-  return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (!deletion.isPending) {
-          if (next) deletion.reset();
-          setOpen(next);
-        }
-      }}
-    >
-      <DialogTrigger asChild>
-        <Button type="button" variant="ghost" size="sm" className="text-muted-foreground">
-          Delete lesson
-        </Button>
-      </DialogTrigger>
-      <DialogContent aria-describedby="delete-lesson-description">
-        <DialogTitle>Delete this lesson?</DialogTitle>
-        <p id="delete-lesson-description" className="mt-2 text-sm text-muted-foreground">
-          This permanently deletes “{lesson.title}” and its scheduled review.
-        </p>
-        {deletion.error && (
-          <p role="alert" className="mt-3 text-sm text-destructive">
-            {deletion.error.message}
-          </p>
-        )}
-        <div className="mt-5 flex justify-end gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={deletion.isPending}
-            onClick={() => setOpen(false)}
-          >
-            Cancel
-          </Button>
-          <Button
-            type="button"
-            variant="destructive"
-            loading={deletion.isPending}
-            onClick={() => deletion.mutate()}
-          >
-            Delete lesson
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
   );
 }

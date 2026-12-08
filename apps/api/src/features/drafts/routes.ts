@@ -115,6 +115,14 @@ export function registerDraftRoutes(api: Hono<ApiEnv>, services: ApiServices) {
       now: () => services.requestNow(c),
     });
   routes.get('/', async (c) => c.json(await library(c).list()));
+  routes.delete('/', async (c) => {
+    const body = z
+      .strictObject({ ids: z.array(z.uuid()).min(1) })
+      .safeParse(await c.req.json().catch(() => null));
+    if (!body.success) return c.json({ error: 'Choose lessons to delete.' }, 400);
+    await library(c).deleteLessons(body.data.ids);
+    return c.body(null, 204);
+  });
   routes.get('/:id/preview/:revision', async (c) => {
     const revision = z.coerce.number().int().positive().safeParse(c.req.param('revision'));
     if (!revision.success) return c.notFound();
@@ -144,7 +152,7 @@ export function registerDraftRoutes(api: Hono<ApiEnv>, services: ApiServices) {
   });
   routes.get('/:id', async (c) => c.json(await library(c).preview(c.req.param('id'))));
   routes.delete('/:id', async (c) => {
-    await library(c).deleteLesson(c.req.param('id'));
+    await library(c).deleteLessons([c.req.param('id')]);
     return c.body(null, 204);
   });
   routes.post('/:id/answers', async (c) => {

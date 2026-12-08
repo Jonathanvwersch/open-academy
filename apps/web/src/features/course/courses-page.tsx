@@ -1,7 +1,7 @@
 import type { CourseCatalogPayload } from '@open-academy/engine/api';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi, Link } from '@tanstack/react-router';
-import { ChevronDown, ChevronRight, Info } from 'lucide-react';
+import { ChevronDown, ChevronRight, Info, Trash2 } from 'lucide-react';
 import { Popover } from 'radix-ui';
 import type { ReactNode } from 'react';
 import { Markdown } from '../../components/markdown.js';
@@ -9,7 +9,9 @@ import { Badge } from '../../components/ui/badge.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent } from '../../components/ui/card.js';
 import { Progress } from '../../components/ui/progress.js';
-import { LibraryItem, useLibraryDrafts } from './library-item.js';
+import { DeleteSavedLessons } from './delete-saved-lessons.js';
+import { LibraryItem } from './library-item.js';
+import { useLibraryDrafts } from './library-queries.js';
 import { coursesQueryOptions } from './queries.js';
 import { type Draft, organizeSavedLessons } from './saved-lesson-series.js';
 
@@ -105,10 +107,6 @@ function CreationDate({ createdAt }: { createdAt: string }) {
 
 const rowClass =
   'flex w-full items-center gap-3 px-4 py-3.5 hover:bg-muted/40 focus-visible:outline-ring sm:px-5';
-function reviewDue(draft: Draft) {
-  return draft.dueAt !== null && Date.parse(draft.dueAt) <= Date.now();
-}
-
 function DraftRow({ draft, title = draft.title }: { draft: Draft; title?: string }) {
   const isCourse = draft.kind === 'course';
   const released = isCourse && draft.revision === draft.publishedVersion;
@@ -124,20 +122,33 @@ function DraftRow({ draft, title = draft.title }: { draft: Draft; title?: string
           </p>
         )}
       </div>
-      {reviewDue(draft) && <span className="text-xs text-primary">Review due</span>}
       <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
     </>
   );
   return (
-    <li>
+    <li className={isCourse ? undefined : 'flex items-center pr-2 sm:pr-3'}>
       {released ? (
         <a className={rowClass} href={`/api/course-releases/${draft.id}/${draft.publishedVersion}`}>
           {body}
         </a>
       ) : (
-        <Link className={rowClass} to="/courses" search={{ item: draft.id }}>
+        <Link className={`${rowClass} min-w-0`} to="/courses" search={{ item: draft.id }}>
           {body}
         </Link>
+      )}
+      {!isCourse && (
+        <DeleteSavedLessons target={{ kind: 'lesson', id: draft.id, title }}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-lg"
+            className="text-muted-foreground hover:text-destructive"
+            aria-label={`Delete lesson: ${title}`}
+            title={`Delete lesson: ${title}`}
+          >
+            <Trash2 aria-hidden="true" />
+          </Button>
+        </DeleteSavedLessons>
       )}
     </li>
   );
@@ -187,26 +198,25 @@ function LibraryHeading({
 function LessonDisclosure({
   title,
   metadata,
-  due,
+  action,
   children,
 }: {
   title: string;
   metadata?: ReactNode;
-  due: boolean;
+  action?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <li>
-      <Card>
+      <Card className="relative">
         <details className="group/lesson">
           <summary
-            className={`${rowClass} cursor-pointer list-none focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden`}
+            className={`${rowClass} cursor-pointer list-none focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden ${action ? 'pr-36 sm:pr-40' : ''}`}
           >
             <span className="min-w-0 flex-1">
-              <span className="block font-sans text-base font-medium">{title}</span>
+              <span className="block font-sans text-base font-medium wrap-anywhere">{title}</span>
               {metadata && <span className="block text-sm text-muted-foreground">{metadata}</span>}
             </span>
-            {due && <span className="shrink-0 text-xs text-primary">Review due</span>}
             <ChevronDown
               aria-hidden="true"
               className="size-4 shrink-0 text-muted-foreground group-open/lesson:rotate-180"
@@ -214,6 +224,7 @@ function LessonDisclosure({
           </summary>
           <div className="border-t">{children}</div>
         </details>
+        {action && <div className="absolute top-[1.125rem] right-2 sm:right-3">{action}</div>}
       </Card>
     </li>
   );
@@ -325,7 +336,25 @@ function MyLearning({ subjects }: Pick<CourseCatalogPayload, 'subjects'>) {
                 key={group.id}
                 title={group.title}
                 metadata={`${group.lessons.length} ${group.lessons.length === 1 ? 'lesson' : 'lessons'}`}
-                due={group.lessons.some(({ draft }) => reviewDue(draft))}
+                action={
+                  <DeleteSavedLessons
+                    target={{
+                      kind: 'series',
+                      ids: group.lessons.map(({ draft }) => draft.id),
+                      title: group.title,
+                    }}
+                  >
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      className="text-muted-foreground hover:text-destructive"
+                      aria-label={`Delete series: ${group.title}`}
+                    >
+                      <Trash2 aria-hidden="true" />
+                      Delete series
+                    </Button>
+                  </DeleteSavedLessons>
+                }
               >
                 <ul className="divide-y bg-muted/20">
                   {group.lessons.map(({ draft, title }) => (
@@ -339,15 +368,19 @@ function MyLearning({ subjects }: Pick<CourseCatalogPayload, 'subjects'>) {
                 key={draft.id}
                 title={draft.title}
                 metadata={draft.createdAt && <CreationDate createdAt={draft.createdAt} />}
-                due={reviewDue(draft)}
               >
                 <div className="space-y-3 bg-muted/20 px-4 py-3.5 sm:px-5">
                   {draft.objective && <Markdown>{draft.objective}</Markdown>}
-                  <Button asChild variant="outline" size="sm">
-                    <Link to="/courses" search={{ item: draft.id }}>
-                      Open lesson
-                    </Link>
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button asChild variant="outline" size="sm">
+                      <Link to="/courses" search={{ item: draft.id }}>
+                        Open lesson
+                      </Link>
+                    </Button>
+                    <DeleteSavedLessons
+                      target={{ kind: 'lesson', id: draft.id, title: draft.title }}
+                    />
+                  </div>
                 </div>
               </LessonDisclosure>
             ))}
