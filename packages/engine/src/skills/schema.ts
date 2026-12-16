@@ -1,0 +1,65 @@
+import { z } from 'zod';
+
+const skillId = z
+  .string()
+  .trim()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+  .max(80);
+const topicId = skillId;
+const rowId = z.string().trim().min(1).max(200);
+
+export const skillSpecSchema = z.strictObject({
+  id: skillId,
+  label: z.string().trim().min(1).max(80),
+  topicId: topicId.optional(),
+});
+
+export const skillProbeSchema = z.strictObject({
+  skillIds: z.array(skillId).min(1).max(10),
+  demonstrates: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
+  result: z.enum(['correct', 'incorrect', 'unknown']),
+  help: z.enum(['none', 'hint', 'explanation']),
+  phase: z.enum(['diagnostic', 'practice']),
+});
+
+export const topicLinkSchema = z.strictObject({
+  topicId,
+  courseId: topicId.optional(),
+});
+
+export const skillDiagnosticStateSchema = z.strictObject({
+  topic: z.string().trim().min(1).max(160),
+  courseId: topicId.nullable().optional(),
+  skills: z.array(skillSpecSchema).min(4).max(10),
+  probes: z.array(skillProbeSchema).max(40),
+  complete: z.boolean(),
+  topicLinks: z.array(topicLinkSchema).max(20).optional(),
+});
+
+export type SkillDiagnosticState = z.infer<typeof skillDiagnosticStateSchema>;
+
+export const saveSkillDiagnosticInput = z.strictObject({
+  topic: z.string().trim().min(1).max(160),
+  diagnosticId: rowId.optional(),
+  skills: z.array(skillSpecSchema).min(4).max(10).optional(),
+  probes: z
+    .array(skillProbeSchema.omit({ phase: true }))
+    .max(5)
+    .optional(),
+  complete: z.boolean().optional(),
+  courseId: topicId.nullable().optional(),
+});
+
+export const updateSkillEvidenceInput = z.strictObject({
+  diagnosticId: rowId,
+  probes: z
+    .array(skillProbeSchema.omit({ phase: true }))
+    .min(1)
+    .max(8),
+});
+
+export const readSkillMapInput = z.strictObject({
+  diagnosticId: rowId.optional(),
+  courseId: topicId.optional(),
+  topic: z.string().trim().min(1).max(160).optional(),
+});

@@ -62,6 +62,14 @@ export type EngineOperation =
   | { kind: 'placementNext'; placementId: string }
   | { kind: 'placementAnswer'; placementId: string; body: unknown }
   | { kind: 'placementResults'; placementId: string }
+  | { kind: 'saveSkillDiagnostic'; body: unknown }
+  | { kind: 'updateSkillEvidence'; body: unknown }
+  | {
+      kind: 'readSkillMap';
+      diagnosticId?: string;
+      courseId?: string;
+      topic?: string;
+    }
   | { kind: 'startTimedQuiz'; body: unknown }
   | { kind: 'timedQuiz'; quizId: string }
   | { kind: 'timedQuizReview'; quizId?: string }

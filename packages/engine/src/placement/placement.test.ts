@@ -235,3 +235,19 @@ test('concept exercises are restricted to diagnostic, check and core roles', () 
     'role-diagnostic',
   );
 });
+
+test('skill-diagnostic seeds do not use up the placement question budget', () => {
+  const content = makeContent(['known', 'next']);
+  const state = {
+    ...createPlacementState('placement-test'),
+    known: ['known'],
+    answers: Array.from({ length: 16 }, (_, index) => ({
+      conceptId: 'known',
+      exerciseId: `skill-diagnostic:run:${index}`,
+      correct: true,
+      source: 'skill_diagnostic' as const,
+    })),
+  };
+  expect(placementComplete(state, content)).toBe(false);
+  expect(nextPlacementExercise(state, content)?.concept).toBe('next');
+});

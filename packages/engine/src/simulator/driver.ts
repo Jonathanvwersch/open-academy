@@ -181,6 +181,18 @@ export function httpRequestFor(operation: SimulatorOperation): SimulatorHttpRequ
       };
     case 'placementResults':
       return { method: 'GET', path: `/placement/${operation.placementId}/results` };
+    case 'saveSkillDiagnostic':
+      return { method: 'POST', path: '/skills/diagnostic', body: operation.body };
+    case 'updateSkillEvidence':
+      return { method: 'POST', path: '/skills/evidence', body: operation.body };
+    case 'readSkillMap': {
+      const params = new URLSearchParams();
+      if (operation.diagnosticId) params.set('diagnosticId', operation.diagnosticId);
+      if (operation.courseId) params.set('courseId', operation.courseId);
+      if (operation.topic) params.set('topic', operation.topic);
+      const query = params.toString();
+      return { method: 'GET', path: query ? `/skills/map?${query}` : '/skills/map' };
+    }
     case 'startTimedQuiz':
       return { method: 'POST', path: '/quizzes/start', body: operation.body };
     case 'timedQuiz':

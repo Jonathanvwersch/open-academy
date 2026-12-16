@@ -1,0 +1,1 @@
+ALTER TYPE "public"."diagnostic_kind" ADD VALUE 'skill_map';

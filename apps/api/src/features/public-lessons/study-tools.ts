@@ -35,7 +35,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'course_progress',
     'View progress by course',
-    'Show completed and total topics for every course, including unstarted and paused courses. Supply a course ID to see progress by unit and topic.',
+    'Show completed and total topics for every course, including unstarted and paused courses. Supply a course ID to see progress by unit and topic, including the 0-5 skill map when any topic has a demonstrated level.',
     z.strictObject({ courseId: id.optional() }),
     read,
     (l, { courseId }) => (courseId ? l.course({ courseId }) : l.courseCatalog()),
@@ -95,10 +95,10 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_progress',
     'View study progress',
-    'Read this learner’s study plan, progress, due reviews, settings, or course enrollments.',
+    'Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map.',
     z.strictObject({
       view: z
-        .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings'])
+        .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings', 'skills'])
         .default('progress'),
     }),
     read,
@@ -111,6 +111,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
         reviews: () => l.reviews(),
         courses: () => l.courseCatalog(),
         settings: () => l.settings(),
+        skills: () => l.readSkillMap({}),
       })[view](),
   );
   tool(
@@ -342,7 +343,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'start_placement',
     'Start a placement check',
-    'Start or resume a placement check for a chosen course.',
+    'Start or resume a placement check for a chosen course. Topics already scored by a finished skill diagnostic are seeded, so the learner is not tested twice. Show the skill map when the check finishes.',
     z.strictObject({ courseId: id }),
     write,
     (l, a) => l.startPlacement({ body: a }),

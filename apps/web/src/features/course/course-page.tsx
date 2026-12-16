@@ -4,6 +4,7 @@ import { getRouteApi, Link } from '@tanstack/react-router';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Collapsible } from 'radix-ui';
 import { Fragment, useEffect, useState } from 'react';
+import { SkillMap } from '../../components/skill-map.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '../../components/ui/dialog.js';
@@ -212,6 +213,20 @@ export function CoursePage() {
           </p>
         )}
       </header>
+      <SkillMap
+        skills={[...data.foundations, ...data.units.flatMap((unit) => unit.topics)]
+          .filter(
+            (topic, index, topics) =>
+              topic.skillLevel !== undefined &&
+              topics.findIndex((item) => item.conceptId === topic.conceptId) === index,
+          )
+          .map((topic) => ({
+            id: topic.conceptId,
+            label: topic.title,
+            level: topic.skillLevel ?? null,
+            note: topic.skillLevelLabel,
+          }))}
+      />
       {enrollment.isError && !confirmUnenroll ? (
         <p role="alert" className="text-sm text-destructive">
           {enrollment.error.message}

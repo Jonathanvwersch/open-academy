@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { PageLayoutSkeleton } from '../../components/page-layout-skeleton.js';
+import { SkillMap } from '../../components/skill-map.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
 import { placementResultsQueryOptions } from './queries.js';
@@ -29,6 +30,14 @@ export function PlacementResultsPage({ runId }: { runId?: string }) {
       <h1 className="text-xl font-semibold tracking-tight">
         You placed out of {results.placedOut.length} of {results.topicsTotal} topics
       </h1>
+      <SkillMap
+        skills={results.skills?.map((skill) => ({
+          id: skill.id,
+          label: skill.label,
+          level: skill.level,
+          note: skill.note,
+        }))}
+      />
       {results.placedOut.length > 0 ? (
         <Card>
           <CardHeader>

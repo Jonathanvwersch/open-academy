@@ -311,7 +311,12 @@ test('@authored real-content results keep known foundations separate from course
     return response.json();
   });
   expect(results.foundationsPlacedOut.length).toBeGreaterThan(0);
-  await expect(page.getByText(results.foundationsPlacedOut[0], { exact: true })).toBeVisible();
+  const foundationsCard = page
+    .getByRole('heading', { name: 'Foundations you already know' })
+    .locator('xpath=ancestor::*[.//ul][1]');
+  await expect(
+    foundationsCard.getByText(results.foundationsPlacedOut[0], { exact: true }),
+  ).toBeVisible();
   await screenshot(page, {
     path: `${screenshots}/foundations-results-1280.png`,
     fullPage: true,

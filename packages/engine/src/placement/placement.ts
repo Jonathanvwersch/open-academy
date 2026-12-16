@@ -11,6 +11,9 @@ export interface PlacementAnswer {
   exerciseId: string;
   correct: boolean;
   attemptId?: string;
+  dontKnow?: boolean;
+  /** Recorded from a finished skill diagnostic, so it does not use a placement question. */
+  source?: 'skill_diagnostic';
 }
 
 export interface PlacementState {
@@ -18,6 +21,12 @@ export interface PlacementState {
   answers: PlacementAnswer[];
   known: string[];
   unknown: string[];
+  /** Levels carried in from a skill diagnostic, keyed by topic id. */
+  skillLevels?: Record<string, 0 | 1 | 2 | 3 | 4 | 5>;
+}
+
+function placementQuestionsAsked(state: PlacementState): number {
+  return state.answers.filter((answer) => answer.source !== 'skill_diagnostic').length;
 }
 
 export type PlacementMasteryRecord = Pick<MasteryRecord, 'conceptId' | 'dimension' | 'state'>;
@@ -105,7 +114,7 @@ export function nextPlacementExercise(
   mastery: readonly PlacementMasteryRecord[] = [],
   lessonRuns: readonly PlacementLessonRun[] = [],
 ): IndexedExercise | undefined {
-  if (state.answers.length >= PLACEMENT_MAX_QUESTIONS) return undefined;
+  if (placementQuestionsAsked(state) >= PLACEMENT_MAX_QUESTIONS) return undefined;
   const determined = new Set([...state.known, ...state.unknown]);
   const answered = new Set(state.answers.map((answer) => answer.conceptId));
   const probeable = placementConceptIds(state.courseId, content, mastery, lessonRuns)
@@ -186,7 +195,7 @@ export function placementComplete(
   lessonRuns: readonly PlacementLessonRun[] = [],
 ): boolean {
   return (
-    state.answers.length >= PLACEMENT_MAX_QUESTIONS ||
+    placementQuestionsAsked(state) >= PLACEMENT_MAX_QUESTIONS ||
     nextPlacementExercise(state, content, mastery, lessonRuns) === undefined
   );
 }

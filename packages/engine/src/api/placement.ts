@@ -23,6 +23,14 @@ export interface PlacementResultsPayload {
   topicsTotal: number;
   topicsDone: number;
   firstTopic: string | null;
+  skills?: Array<{
+    id: string;
+    label: string;
+    level: 0 | 1 | 2 | 3 | 4 | 5 | null;
+    note?: string;
+  }>;
+  skillMap?: string;
+  guidance?: string;
 }
 
 export type PlacementAnswerInput =

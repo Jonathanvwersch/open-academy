@@ -3,6 +3,7 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { type ContentIndex, type IndexedLesson, sanitizePageContent } from '@open-academy/engine';
 import { z } from 'zod';
 import { repositoryPath } from '../../paths.js';
+import { registerSkillTools } from './skill-tools.js';
 import type { StudyAccess } from './study-activity.js';
 import { registerTutoringMemoryTools, standingPreferenceGuidance } from './study-memory-tools.js';
 import { registerStudyTools } from './study-tools.js';
@@ -90,7 +91,7 @@ const quickStudyGuidance = [
   'Answer a specific question directly. If the learner asks for practice, give them a question.',
   'Use a quick chat session when the learner names a focused topic or asks to study for a single sitting. Start with the time, goal and background they already gave you.',
   'For a broad request like “teach me macroeconomics” with no clear time horizon, offer a short chat session or a course to study over time in one question. If the learner leaves the choice to you, start a quick session.',
-  'For a quick session, choose a goal that fits the available time. Ask a brief diagnostic question only if the answer would change what you teach. Explain with a worked example, let them practise, then offer a short quiz using fresh examples. Ask one question at a time and give feedback after each answer. Skip the quiz if the learner only wants an explanation.',
+  'For a quick session, choose a goal that fits the available time. Before teaching, break the topic into 4 to 10 concrete sub-skills and run a short diagnostic of 3 to 5 questions, one at a time, from easy to hard. Tell the learner you are checking what they already know. Do not explain, hint, or work an example during the diagnostic. When a study connection is available, record every answer so far with save_skill_diagnostic and show the skill map it returns. Without a study connection, render the same map in chat and do not claim it was saved. The scale is 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, and 5 can teach it or handle an edge case. A line looks like `activation functions [██░░░░░░░░] 1/5 heard of it`. Raise a level only when save_skill_diagnostic or update_skill_evidence reports that change. Do not withhold explanations: once the map is shown, explain and work an example before practice. After the map, ask whether the learner wants a full course on the topic or to learn it in this chat. If they choose here, teach the weakest sub-skills first with the explain-first loop, then a short quiz on fresh examples. Ask one question at a time and give feedback after each answer. When a practice answer is wrong, ask one why or predict-what-happens follow-up about that mistake, then explain and try a fresh question. Record demonstrated practice with update_skill_evidence. Skip the diagnostic and the quiz if the learner only wants an explanation.',
   'Keep quick sessions in chat by default, even when the library has no matching lesson. Use a relevant public lesson as a reference when helpful. Create a course, enroll, save a private lesson or schedule reviews only when the learner chooses that option.',
 ].join(' ');
 
@@ -104,7 +105,7 @@ const tutoringMemoryGuidance = [
 
 const learnerOnboarding = [
   'If someone asks to get started with Open Academy without a goal, offer a quick chat session, studying an existing course, or building a new one.',
-  'When the learner chooses to build a course, read academy://guides/build-a-course. Ask only for missing details: their goal, starting knowledge, total study time, when they want to finish, and whether they want spaced reviews. Wait for their answer before drafting an outline. Ask before publishing.',
+  'When the learner chooses to build a course, read academy://guides/build-a-course. Ask only for missing details: their goal, starting knowledge, total study time, when they want to finish, and whether they want spaced reviews. If save_skill_diagnostic or read_skill_map already has a diagnostic for this topic, use that map as starting knowledge instead of asking again. Go light on or skip sub-skills at 4 or 5, and teach the weaker ones. Set topicId on each sub-skill that matches a course topic so placement does not test it again. Wait for their answer before drafting an outline. Ask before publishing.',
   'When they want to extend a course, use their current course when clear and inspect course_extension_context. Flag material that seems out of scope and ask about needed prerequisites the course does not cover well. Show the proposed additions and where they fit. Let the learner revise the plan and wait for approval before using extend_course. Show the updated course map after saving.',
   'When they ask to start or resume an existing course and the course is unclear, use course_progress to find it. Follow the study tools for course progress.',
   'If they want to keep a quick session, offer to save it as a private lesson with save_private_lesson. Include shared series metadata when saving an ordered set of related lessons. Use open_draft to reopen it. Use answer_private_lesson only if they also want future reviews, since recording an answer there schedules review. If they later ask for a course based on the saved lesson, use build_from_lesson as a starting draft.',
@@ -153,7 +154,7 @@ export function createPublicLessonsMcp(
                 learnerOnboarding,
                 tutoringMemoryGuidance,
                 lessonWalkthroughGuidance,
-                'For course practice, follow the tutoring guidance returned with each activity. Never submit your own answer for the learner. Continue directly from the question returned by a save. Use next_activity to resume or when the result directs you there. A timed quiz requires explicit readiness. Academy uses its own clock. Use update_study_settings for study time and quiz timing. Use update_tutoring_memory for teaching preferences.',
+                'For course practice, follow the tutoring guidance returned with each activity. Never submit your own answer for the learner. Continue directly from the question returned by a save. Use next_activity to resume or when the result directs you there. A timed quiz requires explicit readiness. Academy uses its own clock. Use update_study_settings for study time and quiz timing. Use update_tutoring_memory for teaching preferences. When placement results, course progress, or read_skill_map include a skill map, show that map. It uses the same 0-5 scale as a quick session.',
               ].join(' ')
             : quickStudyGuidance +
               ' Public reading does not save progress. Mention the study connection when the learner asks to save, resume or build a course.',
@@ -297,6 +298,7 @@ export function createPublicLessonsMcp(
       extend?.(server);
       if (study) {
         registerStudyTools(server, study);
+        registerSkillTools(server, study);
         registerTutoringMemoryTools(server, study);
       }
       return server;

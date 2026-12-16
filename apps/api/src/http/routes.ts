@@ -25,6 +25,7 @@ import { registerQuizRoutes } from '../features/quizzes/routes.js';
 import { registerReviewsRoutes } from '../features/reviews/routes.js';
 import { registerSessionsRoutes } from '../features/sessions/routes.js';
 import { registerSettingsRoutes } from '../features/settings/routes.js';
+import { registerSkillRoutes } from '../features/skills/routes.js';
 import {
   createTutorProvider,
   E2ETutorProvider,
@@ -179,5 +180,6 @@ export function createApiRoutes(deps: {
   registerProgressRoutes(api, services);
   registerReviewsRoutes(api, services);
   registerQuizRoutes(api, services);
+  registerSkillRoutes(api, services);
   return api;
 }

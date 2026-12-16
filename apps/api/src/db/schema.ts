@@ -62,6 +62,7 @@ export const diagnosticKindEnum = pgEnum('diagnostic_kind', [
   'day60',
   'day90',
   'placement',
+  'skill_map',
 ]);
 export const diagnosticStatusEnum = pgEnum('diagnostic_status', [
   'active',

@@ -56,6 +56,12 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(client.getInstructions()).toContain('Answer a specific question directly');
       expect(client.getInstructions()).toContain('with no clear time horizon');
       expect(client.getInstructions()).toContain('Keep quick sessions in chat by default');
+      expect(client.getInstructions()).toContain(
+        'activation functions [██░░░░░░░░] 1/5 heard of it',
+      );
+      expect(client.getInstructions()).not.toContain(
+        'only if the answer would change what you teach',
+      );
       const { tools } = await client.listTools();
       expect(tools.map((tool) => tool.name).sort()).toEqual([
         'list_courses',

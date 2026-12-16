@@ -7,6 +7,20 @@ export function courseFromLesson(lesson: z.infer<typeof privateLesson>, sourceId
     course = 'course-' + sourceId,
     point = topic + '-intro';
   const { title, objective, explanation, workedExample } = lesson;
+  const skills = lesson.skillMap?.skills ?? [];
+  const strong = skills.filter((skill) => skill.level !== null && skill.level >= 4);
+  const weak = skills.filter((skill) => skill.level !== null && skill.level < 4);
+  const description = [
+    objective,
+    strong.length
+      ? `The learner can already do: ${strong.map((skill) => `${skill.label} (${skill.level}/5)`).join(', ')}.`
+      : '',
+    weak.length
+      ? `Focus on: ${weak.map((skill) => `${skill.label} (${skill.level}/5)`).join(', ')}.`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
   const exercises = lesson.questions.map((q, i) => ({
     id: topic + '-q' + (i + 1),
     type: 'mc',
@@ -34,7 +48,10 @@ export function courseFromLesson(lesson: z.infer<typeof privateLesson>, sourceId
     ['courses/' + course + '.yaml']: {
       id: course,
       title,
-      description: objective,
+      description,
+      ...(strong.length
+        ? { entrySkills: strong.map((skill) => ({ skill: `${skill.label} (${skill.level}/5)` })) }
+        : {}),
       outcomes: [objective],
       units: [{ title, concepts: [topic] }],
     },

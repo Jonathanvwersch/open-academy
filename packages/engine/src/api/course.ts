@@ -127,6 +127,7 @@ export interface CoursePayload {
       demonstrated?: boolean;
     }>;
     outcomes?: string[];
+    skillMap?: string;
   };
   courseStart: { courseId: string | null; needed: boolean; placementRunId: string | null };
   courses: Array<{
@@ -198,6 +199,8 @@ export interface CourseTopic {
     | 'Proficient'
     | 'Baseline mastery'
     | 'Full mastery';
+  skillLevel?: 0 | 1 | 2 | 3 | 4 | 5;
+  skillLevelLabel?: string;
   nextReviewAt?: string;
   needs?: Array<{ id: string; title: string; quiz?: boolean }>;
   buildsOn: Array<{ id: string; title: string }>;

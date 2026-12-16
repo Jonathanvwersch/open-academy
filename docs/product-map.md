@@ -34,7 +34,7 @@ flowchart TD
 
 > “Teach me dot products. I have ten minutes.”
 
-Find a published lesson that fits the request. If the learner only wants an explanation, give it. If they want practice, show a worked example, ask a question, wait for their answer and give feedback. The learner can finish there.
+Find a published lesson that fits the request. If the learner only wants an explanation, give it. If they want to study the topic, first ask 3 to 5 easy-to-hard questions across its sub-skills and show a 0–5 skill map. Then either build a course or teach the weakest sub-skills in chat: explanation, worked example, practice, and a short quiz. A wrong practice answer gets one “why” or “what happens next” question, then an explanation. If they want practice on a known lesson, show a worked example, ask a question, wait for their answer and give feedback. The learner can finish there.
 
 If the library has no match, offer “Want a short lesson on that now?” The learner’s AI can draft a private lesson and identifies it as freshly generated. Let the learner try it and save it for review. Designing a syllabus is a choice they can make later.
 
@@ -52,7 +52,7 @@ Topic prerequisites and placement already exist in the engine. Each course now e
 
 From Courses, open AI Academy to see the six-course syllabus. Start the first lesson opens Learn with the first course ready. A returning learner resumes their plan. Someone with prior knowledge can choose a course or take a placement check.
 
-During study, Academy chooses the next lesson or due review and records the learner’s responses. Courses can also include quizzes, readings and projects. A timed quiz shows its allowance and waits for “I’m ready.” Academy timestamps incoming answers and keeps the same deadline when the learner reconnects.
+During study, Academy chooses the next lesson or due review and records the learner’s responses. Courses can also include quizzes, readings and projects. After placement, and on the progress view, each gauged topic uses the same 0–5 skill map as a quick session. A timed quiz shows its allowance and waits for “I’m ready.” Academy timestamps incoming answers and keeps the same deadline when the learner reconnects.
 
 ## Keep what you learn
 
@@ -91,6 +91,6 @@ Course packs hold the material and assessments. Each learner host holds its own 
 
 ## Programmatic access
 
-Use `course_progress` to see every course, including paused and unstarted courses. Pass a course ID for unit and topic progress. `study_progress` exposes the study plan, week, map, reviews and settings. The browser and MCP both save through the learning engine. A change to one day’s study minutes leaves the other six days intact. A learner can adjust future quiz allowances, pause or resume a course and change study focus in chat.
+Use `course_progress` to see every course, including paused and unstarted courses. Pass a course ID for unit and topic progress, including the 0–5 skill map when a topic has a demonstrated level. `study_progress` exposes the study plan, week, map, reviews, settings, and the skill map. `read_skill_map` reads a saved diagnostic or a course. The browser and MCP both save through the learning engine. A change to one day’s study minutes leaves the other six days intact. A learner can adjust future quiz allowances, pause or resume a course and change study focus in chat.
 
 The learner gives account and connection permissions in their browser. Author permission is separate for each connected app. Public Google sign-in and remote cloud clients require the deployment's client ID and HTTPS learner origin.
