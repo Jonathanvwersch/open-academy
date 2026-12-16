@@ -94,7 +94,7 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     'href',
     '/#how-it-works',
   );
-  await expect(mainNav.getByRole('link', { name: 'Pedagogy' })).toHaveAttribute(
+  await expect(mainNav.getByRole('link', { name: 'How learning works' })).toHaveAttribute(
     'href',
     '/#how-learning-works',
   );
@@ -193,7 +193,7 @@ test('signed-out visitors can navigate to the public courses and how it works pa
   await page.goto('/about');
   await expect(page.getByRole('heading', { name: 'Why Open Academy?' })).toBeVisible();
   await page.goto('/ai');
-  await page.getByRole('link', { name: 'How learning works' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'How learning works' }).click();
   await expect(page).toHaveURL('/#how-learning-works');
   await expect(page.getByRole('heading', { name: 'How learning works' })).toBeInViewport();
   await expect(
@@ -418,7 +418,7 @@ test('public pages fit mobile viewports and expose their links through the menu'
       expect(await menu.boundingBox()).toEqual({ x: 0, y: 0, width, height });
       await expect(mainNav.getByRole('link', { name: 'Courses' })).toHaveCount(0);
       await expect(mainNav.getByRole('link', { name: 'How it works' })).toBeVisible();
-      await expect(mainNav.getByRole('link', { name: 'Pedagogy' })).toBeVisible();
+      await expect(mainNav.getByRole('link', { name: 'How learning works' })).toBeVisible();
       await expect(mainNav.getByRole('link', { name: 'Connect your AI' })).toBeVisible();
       await expect(mainNav.getByRole('link', { name: 'About' })).toHaveCount(0);
       await expect(
