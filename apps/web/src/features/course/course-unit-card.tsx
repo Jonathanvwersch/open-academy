@@ -142,12 +142,12 @@ export function CourseUnitCard({
                               {topic.status === 'complete'
                                 ? topic.mastery
                                 : `Mastery: ${topic.mastery}`}
-                              {topic.skillLevel !== undefined
-                                ? ` · ${topic.skillLevel}/5 ${topic.skillLevelLabel}`
-                                : ''}
                               {topic.status === 'complete' && topic.nextReviewAt
                                 ? ` · ${nextReviewLabel(topic.nextReviewAt)}`
                                 : null}
+                              {topic.skillLevel !== undefined
+                                ? ` · ${topic.skillLevel}/5 ${topic.skillLevelLabel}`
+                                : ''}
                             </span>
                           ) : null}
                         </div>
