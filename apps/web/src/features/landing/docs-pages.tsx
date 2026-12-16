@@ -10,6 +10,7 @@ import grokIcon from './assets/ai-apps/grok.svg';
 import openAiIcon from './assets/ai-apps/openai.svg';
 import vscodeIcon from './assets/ai-apps/vscode.svg';
 import { LandingFooter, LandingHeader, SkipLink, useDocumentTitle } from './landing-chrome.js';
+import { cursorInstallUrl, vscodeInstallUrl } from './mcp-install.js';
 import { PageTitle } from './page-title.js';
 import { PUBLIC_PATHS } from './public-paths.js';
 import './landing.css';
@@ -52,7 +53,7 @@ const appSetup: ReadonlyArray<{ name: string; settings: string; icon?: string; c
   ];
 
 export function DocsIndex() {
-  useDocumentTitle('Study in AI Chat · Open Academy');
+  useDocumentTitle('Study in AI Chat · Open Academy', '/docs');
   return (
     <div className="landing min-h-svh bg-(--landing-bone) text-(--landing-ink)">
       <SkipLink />
@@ -125,6 +126,14 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
       </h2>
       <p className="mt-3 text-lg text-(--landing-muted)">Which app do you use?</p>
       <div className="mt-5 flex flex-wrap gap-2">
+        <Button asChild variant="outline" className="h-11 rounded-full px-5">
+          <a href={cursorInstallUrl(endpoint.href)}>Add to Cursor</a>
+        </Button>
+        <Button asChild variant="outline" className="h-11 rounded-full px-5">
+          <a href={vscodeInstallUrl(endpoint.href)}>Install in VS Code</a>
+        </Button>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
         {appSetup.map((choice) => (
           <Button
             key={choice.name}

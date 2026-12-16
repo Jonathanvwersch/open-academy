@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jonathanvwersch/open-academy",
+  "title": "Open Academy",
+  "description": "A free MCP that teaches any subject in your AI chat and schedules reviews so it sticks.",
+  "version": "1.0.0",
+  "websiteUrl": "https://openacademy.dev/",
+  "repository": {
+    "url": "https://github.com/Jonathanvwersch/open-academy",
+    "source": "github",
+    "id": "1445004737"
+  },
+  "icons": [
+    {
+      "src": "https://openacademy.dev/mcp-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["120x120"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.openacademy.dev/api/mcp/study"
+    }
+  ]
+}

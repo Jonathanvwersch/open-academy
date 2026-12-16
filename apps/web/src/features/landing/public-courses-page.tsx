@@ -13,7 +13,7 @@ import { PUBLIC_PATHS } from './public-paths.js';
 import './landing.css';
 
 export function PublicCoursesPage() {
-  useDocumentTitle('Syllabus · AI Academy · Open Academy');
+  useDocumentTitle('Syllabus · AI Academy · Open Academy', '/ai/courses');
 
   return (
     <div className="landing min-h-screen bg-(--landing-bone) text-(--landing-ink) antialiased">

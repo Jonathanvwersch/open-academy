@@ -3,7 +3,7 @@ import { PageTitle } from './page-title.js';
 import './landing.css';
 
 export function PrivacyPage() {
-  useDocumentTitle('Privacy · Open Academy');
+  useDocumentTitle('Privacy · Open Academy', '/privacy-policy');
   return (
     <div className="landing min-h-svh bg-(--landing-bone) text-(--landing-ink)">
       <SkipLink />

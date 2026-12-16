@@ -38,7 +38,7 @@ const features = [
 ];
 
 export function AiAcademyPage() {
-  useDocumentTitle('AI Academy · Open Academy');
+  useDocumentTitle('AI Academy · Open Academy', '/ai');
 
   return (
     <div className="landing min-h-screen bg-(--landing-bone) text-(--landing-ink) antialiased">

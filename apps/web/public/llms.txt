@@ -1,6 +1,12 @@
 # Open Academy
 
-> Open Academy is an open-source engine for building and studying interactive courses.
+Open Academy is a free, open-source MCP for learning. It teaches any subject in your AI chat, checks what you already know, and brings reviews back so what you learn sticks.
+
+## Connect
+
+The study server uses Streamable HTTP at https://app.openacademy.dev/api/mcp/study. Approve the connection in your browser when your AI app asks you to sign in. You can also use Add to Cursor or Install in VS Code on https://openacademy.dev/#connect.
+
+Reading public lessons without an account uses https://app.openacademy.dev/api/mcp with the same transport and no sign-in.
 
 ## Course authoring
 

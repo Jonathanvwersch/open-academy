@@ -12,7 +12,7 @@ const outlineButton =
   'h-11 rounded-full border-(--landing-subline)/50 bg-transparent px-3 text-[15px] font-semibold text-(--landing-bone) hover:bg-(--landing-bone)/10 hover:text-(--landing-bone) focus-visible:ring-(--landing-bone) sm:px-5 sm:text-base';
 
 export function OpenAcademyPage() {
-  useDocumentTitle('Open Academy');
+  useDocumentTitle('Open Academy', '/');
 
   return (
     <div className="landing flex min-h-svh flex-col bg-(--landing-deep) text-(--landing-bone) antialiased">
