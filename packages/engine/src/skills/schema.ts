@@ -14,12 +14,21 @@ export const skillSpecSchema = z.strictObject({
   topicId: topicId.optional(),
 });
 
+const storedSkillSchema = skillSpecSchema.extend({
+  level: z.number().int().min(0).max(5).nullable().optional(),
+});
+
 export const skillProbeSchema = z.strictObject({
   skillIds: z.array(skillId).min(1).max(10),
   demonstrates: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
   result: z.enum(['correct', 'incorrect', 'unknown']),
   help: z.enum(['none', 'hint', 'explanation']),
-  phase: z.enum(['diagnostic', 'practice']),
+  phase: z.enum(['diagnostic', 'practice', 'review']),
+  on: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
+  spaced: z.boolean().optional(),
 });
 
 export const topicLinkSchema = z.strictObject({
@@ -30,10 +39,21 @@ export const topicLinkSchema = z.strictObject({
 export const skillDiagnosticStateSchema = z.strictObject({
   topic: z.string().trim().min(1).max(160),
   courseId: topicId.nullable().optional(),
-  skills: z.array(skillSpecSchema).min(4).max(10),
+  skills: z.array(storedSkillSchema).min(4).max(10),
   probes: z.array(skillProbeSchema).max(40),
   complete: z.boolean(),
   topicLinks: z.array(topicLinkSchema).max(20).optional(),
+  lastChanges: z
+    .array(
+      z.strictObject({
+        id: skillId,
+        label: z.string().min(1).max(80),
+        from: z.number().int().min(0).max(5).nullable(),
+        to: z.number().int().min(0).max(5).nullable(),
+      }),
+    )
+    .max(10)
+    .optional(),
 });
 
 export type SkillDiagnosticState = z.infer<typeof skillDiagnosticStateSchema>;
@@ -53,7 +73,11 @@ export const saveSkillDiagnosticInput = z.strictObject({
 export const updateSkillEvidenceInput = z.strictObject({
   diagnosticId: rowId,
   probes: z
-    .array(skillProbeSchema.omit({ phase: true }))
+    .array(
+      skillProbeSchema.omit({ phase: true }).extend({
+        phase: z.enum(['practice', 'review']).optional(),
+      }),
+    )
     .min(1)
     .max(8),
 });

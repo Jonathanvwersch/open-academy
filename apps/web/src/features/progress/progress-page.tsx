@@ -87,7 +87,16 @@ export function ProgressPage() {
                           <p className="text-xs text-muted-foreground">{legend}</p>
                         </>
                       ) : null}
-                      <SkillMap skills={course.skills} plain />
+                      <SkillMap
+                        skills={course.skills?.map((skill) => ({
+                          id: skill.id,
+                          label: skill.label,
+                          level: skill.level,
+                          teachingMode: skill.teachingMode,
+                          previousLevel: skill.previousLevel,
+                        }))}
+                        plain
+                      />
                       {course.lessonsComingSoon ? (
                         <p className="text-sm text-muted-foreground">
                           {course.lessonsComingSoon}{' '}

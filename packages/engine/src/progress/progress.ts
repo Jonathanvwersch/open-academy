@@ -6,7 +6,15 @@ import type { ContentIndex } from '../course/types.js';
 import { filterMasteryRecordsForContent } from '../graph/content-filters.js';
 import { deriveLearningDebt } from '../memory/debt.js';
 import { type MasteryEvent, type MasteryRecord, masteryRank } from '../memory/types.js';
-import { skillLevelLabel, skillMapText, topicSkillLevel } from '../skills/gauge.js';
+import {
+  skillLevelLabel,
+  skillMapText,
+  teachingGuidance,
+  teachingMode,
+  topicSkillLevel,
+} from '../skills/gauge.js';
+import { reviewedTopicAdjustment } from '../skills/review.js';
+import { type SkillDiagnosticState, skillDiagnosticStateSchema } from '../skills/schema.js';
 import type { CourseStore } from '../store/course-store.js';
 import type { LessonRun } from '../store/lesson-store.js';
 import { buildStreak } from './streak.js';
@@ -145,6 +153,7 @@ export function buildProgressSubjects(
   courseIds: readonly string[],
   records: MasteryRecord[],
   runs: LessonRun[],
+  diagnostics: readonly { state: SkillDiagnosticState }[] = [],
 ): ProgressSubjectPayload[] {
   const topicState = courseTopicState(content, records, runs, new Set());
   const masteryByKey = new Map(
@@ -189,13 +198,28 @@ export function buildProgressSubjects(
     const skillRows = conceptIds.flatMap((conceptId) => {
       const concept = content.conceptsById.get(conceptId);
       if (!concept || concept.status === 'stub') return [];
-      const level = topicSkillLevel(
-        records.filter((record) => record.conceptId === conceptId),
-        concept.dimensions,
-      );
-      return level === null
-        ? []
-        : [{ id: concept.id, label: concept.title, level, labelText: skillLevelLabel(level) }];
+      const reviewed = reviewedTopicAdjustment(diagnostics, conceptId);
+      const level =
+        reviewed?.level ??
+        topicSkillLevel(
+          records.filter((record) => record.conceptId === conceptId),
+          concept.dimensions,
+        );
+      if (level === null) return [];
+      const mode = teachingMode(level);
+      return [
+        {
+          id: concept.id,
+          label: concept.title,
+          level,
+          labelText: skillLevelLabel(level),
+          teachingMode: mode,
+          teachingGuidance: teachingGuidance(mode),
+          ...(reviewed?.previousLevel !== undefined
+            ? { previousLevel: reviewed.previousLevel }
+            : {}),
+        },
+      ];
     });
     group.courses.push({
       id: course.id,
@@ -223,18 +247,25 @@ type ProgressRead = {
 
 async function progressInputs(store: CourseStore, input: ProgressRead) {
   const { userId, content, timeZone } = input;
-  const [allRecords, runs, courseIds, xpEvents] = await Promise.all([
+  const [allRecords, runs, courseIds, xpEvents, diagnosticRuns] = await Promise.all([
     store.listMastery(userId),
     store.listLessonRuns(userId),
     input.studyCourseIds(),
     store.listProgressXpDays?.(userId) ?? store.listXpEvents(userId, {}),
+    store.listDiagnosticRuns(userId, { status: 'completed' }),
   ]);
   const records = filterMasteryRecordsForContent(content, allRecords);
+  const diagnostics = diagnosticRuns.flatMap((run) => {
+    if (run.kind !== 'skill_map') return [];
+    const state = skillDiagnosticStateSchema.safeParse(run.state);
+    return state.success ? [{ state: state.data }] : [];
+  });
   const subjects = buildProgressSubjects(
     content,
     courseIds,
     records,
     runs.filter((run) => content.conceptsById.has(run.conceptId)),
+    diagnostics,
   );
   return { subjects, records, xpEvents, timeZone, now: input.now() };
 }

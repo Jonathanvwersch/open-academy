@@ -40,7 +40,7 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
   tool(
     'update_skill_evidence',
     'Update skill levels from practice',
-    'After the diagnostic, record a demonstrated practice answer. help none can raise an independent or edge-case level. A hint caps the award at 3 and an explanation caps it at 2. A later unaided miss can lower a level. Show the returned map. Do not raise a level the result did not change.',
+    'After the diagnostic, record a demonstrated practice or review answer. A rise needs two correct answers at the new level, one of them unaided and either on a later day (on: YYYY-MM-DD) or spaced review. A hint caps the award at 3 and an explanation caps it at 2. A poor review lowers the level by one. Show the returned map and its teachingMode. Do not claim a rise the result did not report.',
     z.strictObject({
       diagnosticId: z.uuid(),
       probes: z.array(probe).min(1).max(8),

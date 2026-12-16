@@ -4,6 +4,9 @@ export {
   type SkillLevel,
   skillBar,
   skillLevelLabel,
+  type TeachingMode,
+  teachingGuidance,
+  teachingMode,
 } from './api/skill-map.js';
 export type { Exercise, Multistep } from './course/exercise-schemas.js';
 export { ExerciseSchema, MultistepSchema } from './course/exercise-schemas.js';

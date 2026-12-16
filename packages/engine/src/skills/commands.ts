@@ -3,14 +3,18 @@ import { courseFoundations } from '../graph/prerequisites.js';
 import { type PlacementState, placementConceptIds } from '../placement/placement.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
 import {
+  applyEvidenceLevels,
   type GaugedSkill,
   gaugeSkills,
   type SkillLevel,
   type SkillProbe,
   skillLevelLabel,
   skillMapText,
+  stampSkillLevels,
   startingKnowledge,
   teachFirst,
+  teachingGuidance,
+  teachingMode,
   topicSkillLevel,
 } from './gauge.js';
 import { applySkillSeed, skillSeeds } from './placement.js';
@@ -25,13 +29,23 @@ import {
 
 export class SkillDiagnosticError extends Error {}
 
+export interface SkillLevelChange {
+  id: string;
+  label: string;
+  from: SkillLevel | null;
+  to: SkillLevel | null;
+}
+
 export interface SkillMapSkill {
   id: string;
   label: string;
   level: SkillLevel | null;
   labelText: string;
+  teachingMode: GaugedSkill['teachingMode'];
+  teachingGuidance: string;
   topicId?: string;
   note?: string;
+  previousLevel?: SkillLevel | null;
 }
 
 export interface SkillMapPayload {
@@ -47,12 +61,13 @@ export interface SkillMapPayload {
   startingKnowledge: string;
   questionsAsked?: number;
   guidance: string;
+  changes?: SkillLevelChange[];
 }
 
 const diagnosticGuidance =
   'Do not teach, hint, or work an example yet. Ask the next question, from easy to hard, and wait for the learner. Then call save_skill_diagnostic again with every diagnostic answer so far.';
-const teachingGuidance =
-  'Show this map, then ask whether the learner wants a full course or to learn the weakest sub-skills here. Teaching stays explain, worked example, practice, then a short quiz. After a wrong practice answer, ask one why or predict-what-happens follow-up, then explain. Record demonstrated practice with update_skill_evidence. Raise a level only when this result says it changed.';
+const teachingGuidanceText =
+  'Show this map, then ask whether the learner wants a full course or to learn the weakest sub-skills here. Follow each skill’s teachingMode: explain is a worked example then practice, faded is a partial example the learner finishes, and socratic asks before explaining. A learner can always ask to be told. Record practice with update_skill_evidence, including on and spaced when a correct answer is from a later day or a review. A level rises only when this result says it changed.';
 
 function view(
   id: string,
@@ -62,6 +77,15 @@ function view(
   const skills = gaugeSkills(state.skills, state.probes);
   const asked = state.probes.filter((probe) => probe.phase === 'diagnostic').length;
   const changes = previous ? levelChanges(previous, skills) : [];
+  const recorded =
+    changes.length > 0
+      ? changes
+      : (state.lastChanges ?? []).map((change) => ({
+          id: change.id,
+          label: change.label,
+          from: asLevel(change.from),
+          to: asLevel(change.to),
+        }));
   return {
     kind: 'diagnostic',
     diagnosticId: id,
@@ -70,7 +94,8 @@ function view(
     phase: state.complete ? 'teaching' : 'diagnostic',
     complete: state.complete,
     map: state.complete ? skillMapText(state.topic, skills) : '',
-    skills: skills.map(presentSkill),
+    skills: skills.map((skill) => presentSkill(skill, recorded)),
+    changes: recorded,
     teachFirst: teachFirst(skills).map(({ id: skillId, label, level }) => ({
       id: skillId,
       label,
@@ -80,19 +105,25 @@ function view(
     questionsAsked: asked,
     guidance: state.complete
       ? changes.length > 0
-        ? `${teachingGuidance} Level changes: ${changes.join('; ')}.`
-        : teachingGuidance
+        ? `${teachingGuidanceText} Level changes: ${changes
+            .map((change) => `${change.label} ${change.from ?? '—'}/5 → ${change.to ?? '—'}/5`)
+            .join('; ')}.`
+        : teachingGuidanceText
       : diagnosticGuidance,
   };
 }
 
-function presentSkill(skill: GaugedSkill): SkillMapSkill {
+function presentSkill(skill: GaugedSkill, changes?: readonly SkillLevelChange[]): SkillMapSkill {
+  const change = changes?.find((item) => item.id === skill.id);
   return {
     id: skill.id,
     label: skill.label,
     level: skill.level,
     labelText: skill.labelText,
+    teachingMode: skill.teachingMode,
+    teachingGuidance: skill.teachingGuidance,
     ...(skill.topicId ? { topicId: skill.topicId } : {}),
+    ...(change && change.from !== skill.level ? { previousLevel: asLevel(change.from) } : {}),
   };
 }
 
@@ -100,8 +131,21 @@ function levelChanges(previous: readonly GaugedSkill[], next: readonly GaugedSki
   return next.flatMap((skill) => {
     const before = previous.find((item) => item.id === skill.id)?.level ?? null;
     if (before === skill.level) return [];
-    return [`${skill.label} ${before ?? '—'}/5 → ${skill.level ?? '—'}/5`];
+    return [
+      {
+        id: skill.id,
+        label: skill.label,
+        from: before,
+        to: skill.level,
+      },
+    ];
   });
+}
+
+function retainProbes(probes: SkillDiagnosticState['probes']) {
+  const diagnostic = probes.filter((probe) => probe.phase === 'diagnostic');
+  const later = probes.filter((probe) => probe.phase !== 'diagnostic').slice(-30);
+  return [...diagnostic, ...later];
 }
 
 function assertDiagnosticProbes(skills: SkillDiagnosticState['skills'], probes: SkillProbe[]) {
@@ -160,7 +204,7 @@ export async function saveSkillDiagnostic(
       ...probe,
       phase: 'diagnostic' as const,
     }));
-    const practice = existing?.probes.filter((probe) => probe.phase === 'practice') ?? [];
+    const later = existing?.probes.filter((probe) => probe.phase !== 'diagnostic') ?? [];
     const diagnosticProbes = input.data.probes
       ? probes
       : (existing?.probes.filter((probe) => probe.phase === 'diagnostic') ?? []);
@@ -174,14 +218,16 @@ export async function saveSkillDiagnostic(
         'This diagnostic is finished. Record later evidence with update_skill_evidence.',
       );
     }
+    const savedProbes = [...diagnosticProbes, ...later];
     const state: SkillDiagnosticState = {
       topic: input.data.topic,
       courseId:
         input.data.courseId === undefined ? (existing?.courseId ?? null) : input.data.courseId,
-      skills,
-      probes: [...diagnosticProbes, ...practice],
+      skills: stampSkillLevels(skills, savedProbes),
+      probes: savedProbes,
       complete: existing?.complete || complete,
       ...(existing?.topicLinks ? { topicLinks: existing.topicLinks } : {}),
+      ...(existing?.lastChanges ? { lastChanges: existing.lastChanges } : {}),
     };
     const diagnosticId = input.data.diagnosticId;
     if (existing && diagnosticId) {
@@ -224,15 +270,20 @@ export async function updateSkillEvidence(
       throw new SkillDiagnosticError('Finish the diagnostic before recording practice.');
     }
     const incoming = input.data.probes.map((probe) =>
-      skillProbeSchema.parse({ ...probe, phase: 'practice' }),
+      skillProbeSchema.parse({ ...probe, phase: probe.phase ?? 'practice' }),
     );
     const ids = new Set(state.skills.map((skill) => skill.id));
     if (incoming.some((probe) => probe.skillIds.some((id) => !ids.has(id)))) {
       throw new SkillDiagnosticError('Each answer must name sub-skills from this diagnostic.');
     }
     const previous = gaugeSkills(state.skills, state.probes);
-    const next: SkillDiagnosticState = { ...state, probes: [...state.probes, ...incoming] };
+    const next: SkillDiagnosticState = {
+      ...state,
+      skills: applyEvidenceLevels(state.skills, state.probes, incoming),
+      probes: retainProbes([...state.probes, ...incoming]),
+    };
     const payload = view(input.data.diagnosticId, next, previous);
+    next.lastChanges = payload.changes;
     await tx.patchDiagnosticRun(userId, input.data.diagnosticId, {
       state: next,
       summary: payload,
@@ -336,11 +387,21 @@ async function courseSkillMap(
     if (!concept || concept.status === 'stub') continue;
     const level = mergedTopicLevel(records, concept.dimensions, diagnostics, topicId);
     if (level === null) continue;
+    const mode = teachingMode(level);
+    const change = diagnostics.flatMap((diagnostic) =>
+      (diagnostic.state.lastChanges ?? []).filter(
+        (item) =>
+          diagnostic.state.skills.find((skill) => skill.id === item.id)?.topicId === topicId,
+      ),
+    )[0];
     skills.push({
       id: topicId,
       label: concept.title,
       level,
       labelText: skillLevelLabel(level),
+      teachingMode: mode,
+      teachingGuidance: teachingGuidance(mode),
+      ...(change && change.from !== level ? { previousLevel: asLevel(change.from) } : {}),
     });
   }
   const gauged = skills.map((skill) => ({
@@ -348,6 +409,8 @@ async function courseSkillMap(
     label: skill.label,
     level: skill.level,
     labelText: skill.labelText,
+    teachingMode: skill.teachingMode,
+    teachingGuidance: skill.teachingGuidance,
   }));
   return {
     kind: 'course',
@@ -358,8 +421,13 @@ async function courseSkillMap(
     teachFirst: teachFirst(gauged).map(({ id, label, level }) => ({ id, label, level })),
     startingKnowledge: startingKnowledge(course.title, gauged),
     guidance:
-      'Show this skill map. It uses the same 0-5 scale as a quick session. Do not raise a level without a demonstrated answer.',
+      'Show this skill map and any level change. Follow each skill’s teachingMode. A level rises only after two demonstrated answers, including one unaided answer on a later day or in review. A poor review lowers a level by one.',
   };
+}
+
+function asLevel(value: number | null): SkillLevel | null {
+  if (value === null || value < 0 || value > 5) return null;
+  return value as SkillLevel;
 }
 
 function mergedTopicLevel(
@@ -372,13 +440,25 @@ function mergedTopicLevel(
     records.filter((record) => record.conceptId === topicId),
     dimensions,
   );
-  const diagnosticLevels = diagnostics.flatMap((diagnostic) =>
+  const matched = diagnostics.flatMap((diagnostic) =>
     gaugeSkills(diagnostic.state.skills, diagnostic.state.probes).flatMap((skill) =>
-      skill.topicId === topicId && skill.level !== null ? [skill.level] : [],
+      skill.topicId === topicId && skill.level !== null ? [skill] : [],
     ),
   );
   const diagnostic =
-    diagnosticLevels.length > 0 ? (Math.max(...diagnosticLevels) as SkillLevel) : null;
+    matched.length > 0
+      ? (Math.min(...matched.map((skill) => skill.level ?? 0)) as SkillLevel)
+      : null;
+  const reviewed = diagnostics.some((diagnostic) =>
+    diagnostic.state.probes.some(
+      (probe) =>
+        probe.phase === 'review' &&
+        probe.skillIds.some(
+          (id) => diagnostic.state.skills.find((skill) => skill.id === id)?.topicId === topicId,
+        ),
+    ),
+  );
+  if (reviewed && diagnostic !== null) return diagnostic;
   if (mastery === null) return diagnostic;
   if (diagnostic === 5 && mastery >= 4) return 5;
   return mastery;

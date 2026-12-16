@@ -5,11 +5,21 @@ import {
   type SkillMapRow,
   skillBar,
   skillLevelLabel,
+  type TeachingMode,
+  teachingGuidance,
+  teachingMode,
 } from '../api/skill-map.js';
 import type { MasteryRecord } from '../memory/types.js';
 
-export type { SkillLevel, SkillMapRow };
-export { formatSkillMap, SKILL_LEVEL_LABELS, skillBar, skillLevelLabel };
+export type { SkillLevel, SkillMapRow, TeachingMode };
+export {
+  formatSkillMap,
+  SKILL_LEVEL_LABELS,
+  skillBar,
+  skillLevelLabel,
+  teachingGuidance,
+  teachingMode,
+};
 export type SkillProbeResult = 'correct' | 'incorrect' | 'unknown';
 export type SkillProbeHelp = 'none' | 'hint' | 'explanation';
 
@@ -19,7 +29,11 @@ export interface SkillProbe {
   demonstrates: Exclude<SkillLevel, 0>;
   result: SkillProbeResult;
   help: SkillProbeHelp;
-  phase: 'diagnostic' | 'practice';
+  phase: 'diagnostic' | 'practice' | 'review';
+  /** Local calendar day, YYYY-MM-DD. A later day can earn a raise. */
+  on?: string;
+  /** Spaced review, which can earn a raise without waiting for another day. */
+  spaced?: boolean;
 }
 
 export interface SkillSpec {
@@ -31,6 +45,8 @@ export interface SkillSpec {
 export interface GaugedSkill extends SkillSpec {
   level: SkillLevel | null;
   labelText: string;
+  teachingMode: TeachingMode;
+  teachingGuidance: string;
 }
 
 function award(probe: SkillProbe): SkillLevel | null {
@@ -61,48 +77,157 @@ function gaugeDiagnostic(probes: readonly SkillProbe[]): SkillLevel | null {
   return Math.max(0, ceiling - 1) as SkillLevel;
 }
 
-function applyPractice(level: SkillLevel | null, probe: SkillProbe): SkillLevel | null {
+interface EarnedSuccess {
+  award: SkillLevel;
+  unaided: boolean;
+  on?: string;
+  spaced: boolean;
+}
+
+function isDelayed(success: EarnedSuccess, supporting: readonly EarnedSuccess[]): boolean {
+  if (!success.unaided) return false;
+  if (success.spaced) return true;
+  const day = success.on;
+  if (!day) return false;
+  return supporting.some((other) => other.on !== undefined && other.on < day);
+}
+
+/** A raise needs two correct awards at the new level, one of them unaided and delayed. */
+function applyEarned(level: SkillLevel | null, probe: SkillProbe, successes: EarnedSuccess[]) {
   const value = award(probe);
-  if (value !== null) return level === null ? value : (Math.max(level, value) as SkillLevel);
+  if (value !== null) {
+    const success = {
+      award: value,
+      unaided: probe.help === 'none',
+      on: probe.on,
+      spaced: countsAsSpaced(probe),
+    };
+    successes.push(success);
+    if (level !== null && value <= level) return level;
+    const supporting = successes.filter((item) => item.award >= value);
+    const delayed = supporting.some((item) => isDelayed(item, supporting));
+    if (supporting.length >= 2 && delayed) return value;
+    return level;
+  }
   if (probe.help !== 'none') return level;
   if (level === null) return probe.result === 'unknown' ? 0 : 1;
-  if (probe.demonstrates <= level) {
-    return Math.min(level, Math.max(0, probe.demonstrates - 1)) as SkillLevel;
+  if (probe.phase === 'review' || probe.demonstrates <= level) {
+    return Math.max(0, level - 1) as SkillLevel;
   }
   return level;
 }
 
-export function gaugeProbes(probes: readonly SkillProbe[]): SkillLevel | null {
-  const diagnostic = probes.filter((probe) => probe.phase === 'diagnostic');
-  const practice = probes.filter((probe) => probe.phase === 'practice');
-  return practice.reduce<SkillLevel | null>(
-    (level, probe) => applyPractice(level, probe),
-    gaugeDiagnostic(diagnostic),
-  );
+function countsAsSpaced(probe: SkillProbe): boolean {
+  return probe.spaced === true || probe.phase === 'review';
 }
 
-export function gaugeSkills(
-  skills: readonly SkillSpec[],
-  probes: readonly SkillProbe[],
-): GaugedSkill[] {
+function collectSuccesses(probes: readonly SkillProbe[]): EarnedSuccess[] {
+  const successes: EarnedSuccess[] = [];
+  for (const probe of probes) {
+    if (probe.phase === 'diagnostic') continue;
+    const value = award(probe);
+    if (value === null) continue;
+    successes.push({
+      award: value,
+      unaided: probe.help === 'none',
+      on: probe.on,
+      spaced: countsAsSpaced(probe),
+    });
+  }
+  return successes;
+}
+
+export function applyEvidenceLevels(
+  skills: readonly (SkillSpec & { level?: number | null })[],
+  priorProbes: readonly SkillProbe[],
+  incoming: readonly SkillProbe[],
+) {
   return skills.map((skill) => {
-    const level = gaugeProbes(probes.filter((probe) => probe.skillIds.includes(skill.id)));
+    const prior = priorProbes.filter((probe) => probe.skillIds.includes(skill.id));
+    const added = incoming.filter((probe) => probe.skillIds.includes(skill.id));
+    const baseline = skill.level === undefined ? gaugeProbes(prior) : asStoredLevel(skill.level);
     return {
-      ...skill,
-      level,
-      labelText: level === null ? 'not checked' : skillLevelLabel(level),
+      id: skill.id,
+      label: skill.label,
+      ...(skill.topicId ? { topicId: skill.topicId } : {}),
+      level: advanceSkillLevel(baseline, prior, added),
     };
   });
 }
 
-export function skillMapText(topic: string, skills: readonly GaugedSkill[]): string {
+/** Apply new answers on top of a stored level, keeping earlier successes as evidence. */
+export function advanceSkillLevel(
+  level: SkillLevel | null,
+  prior: readonly SkillProbe[],
+  incoming: readonly SkillProbe[],
+): SkillLevel | null {
+  const successes = collectSuccesses(prior);
+  return incoming.reduce((current, probe) => applyEarned(current, probe, successes), level);
+}
+
+export function gaugeProbes(probes: readonly SkillProbe[]): SkillLevel | null {
+  const diagnostic = probes.filter((probe) => probe.phase === 'diagnostic');
+  const later = probes.filter((probe) => probe.phase !== 'diagnostic');
+  const successes: EarnedSuccess[] = [];
+  return later.reduce<SkillLevel | null>(
+    (level, probe) => applyEarned(level, probe, successes),
+    gaugeDiagnostic(diagnostic),
+  );
+}
+
+function asStoredLevel(value: number | null): SkillLevel | null {
+  if (value === null || value < 0 || value > 5) return null;
+  return value as SkillLevel;
+}
+
+export function gaugeSkills(
+  skills: readonly (SkillSpec & { level?: number | null })[],
+  probes: readonly SkillProbe[],
+): GaugedSkill[] {
+  return skills.map((skill) => {
+    const level =
+      skill.level !== undefined
+        ? asStoredLevel(skill.level)
+        : gaugeProbes(probes.filter((probe) => probe.skillIds.includes(skill.id)));
+    const mode = teachingMode(level);
+    return {
+      ...skill,
+      level,
+      labelText: level === null ? 'not checked' : skillLevelLabel(level),
+      teachingMode: mode,
+      teachingGuidance: teachingGuidance(mode),
+    };
+  });
+}
+
+/** Recompute levels from the full probe list and store them on each sub-skill. */
+export function stampSkillLevels(skills: readonly SkillSpec[], probes: readonly SkillProbe[]) {
+  return gaugeSkills(
+    skills.map(({ id, label, topicId }) => ({
+      id,
+      label,
+      ...(topicId ? { topicId } : {}),
+    })),
+    probes,
+  ).map(({ id, label, topicId, level }) => ({
+    id,
+    label,
+    ...(topicId ? { topicId } : {}),
+    level,
+  }));
+}
+
+export function skillMapText(
+  topic: string,
+  skills: readonly { label: string; level: SkillLevel | null }[],
+): string {
   return formatSkillMap(
     topic,
     skills.map((skill) => ({ label: skill.label, level: skill.level })),
   );
 }
 
-export function teachFirst(skills: readonly GaugedSkill[]): GaugedSkill[] {
+export function teachFirst<T extends { level: SkillLevel | null }>(skills: readonly T[]): T[] {
   return skills
     .map((skill, index) => ({ skill, index }))
     .sort((left, right) => {
@@ -113,7 +238,10 @@ export function teachFirst(skills: readonly GaugedSkill[]): GaugedSkill[] {
     .map(({ skill }) => skill);
 }
 
-export function startingKnowledge(topic: string, skills: readonly GaugedSkill[]): string {
+export function startingKnowledge(
+  topic: string,
+  skills: readonly { label: string; level: SkillLevel | null }[],
+): string {
   const strong = skills.filter((skill) => skill.level !== null && skill.level >= 4);
   const weak = skills.filter((skill) => skill.level !== null && skill.level < 4);
   const unchecked = skills.filter((skill) => skill.level === null);
@@ -139,6 +267,27 @@ export function startingKnowledge(topic: string, skills: readonly GaugedSkill[])
   return parts.join(' ');
 }
 
+function applySnapshot(level: SkillLevel | null, probe: SkillProbe): SkillLevel | null {
+  const value = award(probe);
+  if (value !== null) return level === null ? value : (Math.max(level, value) as SkillLevel);
+  if (probe.help !== 'none') return level;
+  if (level === null) return probe.result === 'unknown' ? 0 : 1;
+  if (probe.demonstrates <= level) {
+    return Math.min(level, Math.max(0, probe.demonstrates - 1)) as SkillLevel;
+  }
+  return level;
+}
+
+/** Course mastery keeps the snapshot gauge. Earned raises apply only to the skill map. */
+function gaugeSnapshot(probes: readonly SkillProbe[]): SkillLevel | null {
+  const diagnostic = probes.filter((probe) => probe.phase === 'diagnostic');
+  const later = probes.filter((probe) => probe.phase !== 'diagnostic');
+  return later.reduce<SkillLevel | null>(
+    (level, probe) => applySnapshot(level, probe),
+    gaugeDiagnostic(diagnostic),
+  );
+}
+
 function masteryProbe(attempt: MasteryRecord['attempts'][number]): SkillProbe {
   const independent = attempt.independent;
   const helped = attempt.hintsUsed > 0 || !independent;
@@ -152,7 +301,7 @@ function masteryProbe(attempt: MasteryRecord['attempts'][number]): SkillProbe {
 }
 
 export function masterySkillLevel(record: MasteryRecord): SkillLevel | null {
-  if (record.attempts.length > 0) return gaugeProbes(record.attempts.map(masteryProbe));
+  if (record.attempts.length > 0) return gaugeSnapshot(record.attempts.map(masteryProbe));
   if (record.state === 'introduced') return 1;
   if (record.state === 'assisted') return 3;
   if (record.state === 'independent' || record.state === 'retained') return 4;

@@ -11,6 +11,7 @@ import { buildReviewActivityForConcept } from '../planner/review-candidates.js';
 import { interleaveReviewExercises } from '../planner/review-compression.js';
 import { reviewActivityReason } from '../planner/review-topics.js';
 import type { SchedulerState } from '../planner/types.js';
+import { applySpacedReview } from '../skills/review.js';
 import type { Attempt } from '../store/core-store.js';
 import type { FlowStore } from '../store/flow-store.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
@@ -113,6 +114,7 @@ export async function recordReviewRating(
     rating === Rating.Again
       ? await store.listReviewLogs(userId, { cardIds: [card.id], limit: 1 })
       : [];
+  await applySpacedReview(store, userId, card.conceptId, rating, now, timeZone);
   const speed = await getTopicSpeed(store, userId, card.conceptId);
   const scheduled = scheduleReviewWithDetails(
     card.fsrs,

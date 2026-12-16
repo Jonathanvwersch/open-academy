@@ -8,6 +8,23 @@ export const SKILL_LEVEL_LABELS = [
 ] as const;
 
 export type SkillLevel = 0 | 1 | 2 | 3 | 4 | 5;
+export type TeachingMode = 'explain' | 'faded' | 'socratic';
+
+export function teachingMode(level: SkillLevel | null): TeachingMode {
+  if (level !== null && level >= 4) return 'socratic';
+  if (level === 3) return 'faded';
+  return 'explain';
+}
+
+export function teachingGuidance(mode: TeachingMode): string {
+  if (mode === 'socratic') {
+    return 'Question first. Hold back the answer and ask a probing question. After a wrong answer, ask a sharper follow-up instead of giving the answer. If the learner asks to be told, explain directly.';
+  }
+  if (mode === 'faded') {
+    return 'Use a partially worked example and let the learner finish the remaining steps. Ask why and what happens next. Explain only the part they cannot complete.';
+  }
+  return 'Explain first: give a worked example, then practice.';
+}
 
 export interface SkillMapRow {
   label: string;

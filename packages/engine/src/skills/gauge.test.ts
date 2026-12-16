@@ -35,49 +35,122 @@ test('a skill map uses a 10-cell bar and the 0-5 labels', () => {
   );
 });
 
-test('diagnostic misses cap higher guesses, and later practice can raise the level', () => {
+test('diagnostic misses cap higher guesses, and a raise needs a second delayed success', () => {
   const skills = [{ id: 'relu', label: 'ReLU' }];
   const diagnostic = gaugeSkills(skills, [
     probe({ skillIds: ['relu'], demonstrates: 2, result: 'incorrect' }),
     probe({ skillIds: ['relu'], demonstrates: 4, result: 'correct' }),
   ]);
   expect(diagnostic[0]?.level).toBe(1);
+  expect(diagnostic[0]?.teachingMode).toBe('explain');
 
-  const taught = gaugeSkills(skills, [
+  const sameDay = gaugeSkills(skills, [
     probe({ skillIds: ['relu'], demonstrates: 2, result: 'incorrect' }),
     probe({ skillIds: ['relu'], demonstrates: 4, result: 'correct' }),
-    probe({ skillIds: ['relu'], demonstrates: 4, result: 'correct', phase: 'practice' }),
+    probe({
+      skillIds: ['relu'],
+      demonstrates: 4,
+      result: 'correct',
+      phase: 'practice',
+      on: '2026-06-01',
+    }),
+    probe({
+      skillIds: ['relu'],
+      demonstrates: 4,
+      result: 'correct',
+      phase: 'practice',
+      on: '2026-06-01',
+    }),
   ]);
-  expect(taught[0]?.level).toBe(4);
+  expect(sameDay[0]?.level).toBe(1);
+
+  const earned = gaugeSkills(skills, [
+    probe({ skillIds: ['relu'], demonstrates: 2, result: 'incorrect' }),
+    probe({ skillIds: ['relu'], demonstrates: 4, result: 'correct' }),
+    probe({
+      skillIds: ['relu'],
+      demonstrates: 4,
+      result: 'correct',
+      phase: 'practice',
+      on: '2026-06-01',
+    }),
+    probe({
+      skillIds: ['relu'],
+      demonstrates: 4,
+      result: 'correct',
+      phase: 'review',
+      spaced: true,
+      on: '2026-06-08',
+    }),
+  ]);
+  expect(earned[0]?.level).toBe(4);
+  expect(earned[0]?.teachingMode).toBe('socratic');
 });
 
 test('help cannot award an independent or teaching level', () => {
   expect(
     gaugeProbes([
-      probe({ demonstrates: 5, result: 'correct', help: 'explanation', phase: 'practice' }),
+      probe({
+        demonstrates: 5,
+        result: 'correct',
+        help: 'explanation',
+        phase: 'practice',
+        on: '2026-06-01',
+      }),
+      probe({
+        demonstrates: 2,
+        result: 'correct',
+        phase: 'review',
+        spaced: true,
+        on: '2026-06-02',
+      }),
     ]),
   ).toBe(2);
   expect(
-    gaugeProbes([probe({ demonstrates: 4, result: 'correct', help: 'hint', phase: 'practice' })]),
+    gaugeProbes([
+      probe({
+        demonstrates: 4,
+        result: 'correct',
+        help: 'hint',
+        phase: 'practice',
+        on: '2026-06-01',
+      }),
+      probe({
+        demonstrates: 3,
+        result: 'correct',
+        phase: 'review',
+        spaced: true,
+        on: '2026-06-02',
+      }),
+    ]),
   ).toBe(3);
   expect(gaugeProbes([probe({ demonstrates: 5, result: 'correct' })])).toBe(5);
   expect(gaugeProbes([probe({ demonstrates: 2, result: 'unknown' })])).toBe(0);
 });
 
-test('a later unaided miss lowers an independent level', () => {
+test('a later unaided miss or a poor review lowers a level by one', () => {
   expect(
     gaugeProbes([
-      probe({ demonstrates: 4, result: 'correct', phase: 'practice' }),
-      probe({ demonstrates: 4, result: 'incorrect', phase: 'practice' }),
+      probe({ demonstrates: 4, result: 'correct' }),
+      probe({ demonstrates: 4, result: 'incorrect', phase: 'review', spaced: true }),
     ]),
   ).toBe(3);
+  expect(
+    gaugeSkills(
+      [{ id: 'relu', label: 'ReLU' }],
+      [
+        probe({ skillIds: ['relu'], demonstrates: 4, result: 'correct' }),
+        probe({ skillIds: ['relu'], demonstrates: 2, result: 'incorrect', phase: 'review' }),
+      ],
+    )[0]?.teachingMode,
+  ).toBe('faded');
 });
 
 test('starting knowledge names strong and weak sub-skills', () => {
   const text = startingKnowledge('shapes', [
-    { id: 'relu', label: 'ReLU', level: 4, labelText: 'can do independently' },
-    { id: 'softmax', label: 'Softmax', level: 1, labelText: 'heard of it' },
-    { id: 'gelu', label: 'GELU', level: null, labelText: 'not checked' },
+    { label: 'ReLU', level: 4 },
+    { label: 'Softmax', level: 1 },
+    { label: 'GELU', level: null },
   ]);
   expect(text).toContain('ReLU (4/5)');
   expect(text).toContain('Softmax (1/5)');
@@ -87,8 +160,27 @@ test('starting knowledge names strong and weak sub-skills', () => {
 test('course levels come from demonstrated mastery and stay below 5', () => {
   const seen = { ...initialMastery('vectors', 'conceptual'), state: 'introduced' as const };
   const independent = { ...initialMastery('vectors', 'conceptual'), state: 'retained' as const };
+  const oneAttempt = {
+    ...initialMastery('vectors', 'conceptual'),
+    attempts: [
+      {
+        attemptId: 'attempt-1',
+        exerciseId: 'exercise-1',
+        correct: 1,
+        credit: 1,
+        hintsUsed: 0,
+        attemptNo: 1,
+        mode: 'practice' as const,
+        itemRole: 'practice' as const,
+        gradedBy: 'deterministic' as const,
+        independent: true,
+        createdAt: '2026-06-01T00:00:00.000Z',
+      },
+    ],
+  };
   expect(masterySkillLevel(seen)).toBe(1);
   expect(masterySkillLevel(independent)).toBe(4);
+  expect(masterySkillLevel(oneAttempt)).toBe(4);
   expect(topicSkillLevel([independent], ['conceptual', 'math'])).toBe(2);
   expect(
     topicSkillLevel([independent, { ...independent, dimension: 'math' }], ['conceptual', 'math']),
