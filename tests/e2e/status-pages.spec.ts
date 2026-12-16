@@ -30,7 +30,9 @@ test('shows the academy error page when the API fails and retries the same route
 
   apiAvailable = true;
   await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByRole('heading', { name: 'Learn anything, properly.' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'The best way to learn anything with AI' }),
+  ).toBeVisible();
 });
 
 test('shows the turtle 404 for an unknown public URL', async ({ page }, testInfo) => {

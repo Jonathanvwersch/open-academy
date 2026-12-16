@@ -239,6 +239,9 @@ export function LandingFooter() {
           <Link className={footerLinkClasses} to={PUBLIC_PATHS.docs}>
             Study in AI Chat
           </Link>
+          <Link className={footerLinkClasses} to={PUBLIC_PATHS.catalog}>
+            Courses
+          </Link>
           <a className={footerLinkClasses} href="/privacy-policy">
             Privacy
           </a>

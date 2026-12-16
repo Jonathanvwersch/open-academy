@@ -1,11 +1,15 @@
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button.js';
+import { CourseWalkthrough } from './course-walkthrough.js';
 import { ConnectionSetup } from './docs-pages.js';
 import { HeroLesson } from './hero-lesson.js';
 import { LandingFooter, LandingHeader, SkipLink, useDocumentTitle } from './landing-chrome.js';
 import { landingSubline, landingTagline } from './landing-copy.js';
 import { PUBLIC_PATHS } from './public-paths.js';
 import './landing.css';
+
+const outlineButton =
+  'h-11 rounded-full border-(--landing-subline)/50 bg-transparent px-3 text-[15px] font-semibold text-(--landing-bone) hover:bg-(--landing-bone)/10 hover:text-(--landing-bone) focus-visible:ring-(--landing-bone) sm:px-5 sm:text-base';
 
 export function OpenAcademyPage() {
   useDocumentTitle('Open Academy');
@@ -38,11 +42,20 @@ export function OpenAcademyPage() {
                   Connect your AI
                 </Link>
               </Button>
+              <Button asChild variant="outline" className={outlineButton}>
+                <Link to={PUBLIC_PATHS.catalog}>Browse courses</Link>
+              </Button>
+              <Button asChild variant="outline" className={outlineButton}>
+                <Link to={PUBLIC_PATHS.docs} hash="build">
+                  Build your own course
+                </Link>
+              </Button>
             </div>
           </div>
           <HeroLesson />
         </section>
         <div className="bg-(--landing-bone) text-(--landing-ink)">
+          <CourseWalkthrough />
           <section
             id="how-learning-works"
             aria-labelledby="methods-heading"
@@ -52,11 +65,29 @@ export function OpenAcademyPage() {
               <h2 id="methods-heading" className="font-heading text-4xl tracking-tight lg:text-5xl">
                 How learning works
               </h2>
-              <p className="mt-8 max-w-[66ch] text-lg leading-relaxed text-(--landing-muted)">
-                You ask to learn something. It checks your level with a short diagnostic and a 0–5
-                skill map, then you learn in the chat, save the lessons, or turn it into a course.
-                Reviews come back later so it sticks.
-              </p>
+              <div className="mt-8 grid gap-7 md:grid-cols-3 lg:gap-12">
+                {[
+                  [
+                    'Learn topics in order',
+                    'Each course maps out which topics depend on others. You can start at the beginning or take a placement check to skip what you already know. As you master a topic, the lessons that need it open up.',
+                  ],
+                  [
+                    'Lessons and practice',
+                    'Study a worked example, then solve a similar problem and get feedback. A quiz checks whether you can apply the same idea on your own.',
+                  ],
+                  [
+                    'Spaced repetition reviews',
+                    'Reviews mix questions from earlier topics so you practice choosing the right approach. Your answers determine when each topic comes back, helping you remember it over time.',
+                  ],
+                ].map(([title, description]) => (
+                  <div key={title}>
+                    <h3 className="font-heading text-2xl">{title}</h3>
+                    <p className="mt-2 text-lg leading-relaxed text-(--landing-muted)">
+                      {description}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
           <div className="mx-auto max-w-[1440px] px-6 py-12 sm:px-8 lg:px-20 lg:py-16">

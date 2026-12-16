@@ -78,17 +78,29 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
 
   await expect(page).toHaveURL('/');
   await expect(
-    page.getByRole('heading', { name: 'Learn anything, properly.', level: 1 }),
+    page.getByRole('heading', { name: 'The best way to learn anything with AI', level: 1 }),
   ).toBeVisible();
   await expect(
-    page.getByRole('region', { name: 'Learn anything, properly.' }).locator('h1 + p'),
-  ).toHaveText('Open Academy is an MCP for learning.');
+    page.getByRole('region', { name: 'The best way to learn anything with AI' }).locator('h1 + p'),
+  ).toHaveText(
+    'Open Academy is an MCP for learning. It’s a free, open-source engine that teaches any subject in your AI chat: it checks what you already know, teaches you step by step, and brings reviews back so what you learn sticks. Save your lessons, take a course from our library, or build your own.',
+  );
   await expect(page.getByRole('link', { name: 'Connect your AI' })).toHaveAttribute(
     'href',
     '/#connect',
   );
-  await expect(page.getByRole('region', { name: 'Example lesson' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Browse courses' })).toHaveAttribute(
+    'href',
+    '/catalog',
+  );
+  await expect(page.getByRole('link', { name: 'Build your own course' })).toHaveAttribute(
+    'href',
+    '/docs#build',
+  );
+  await expect(page.getByRole('region', { name: 'Example lessons' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How learning works' })).toBeVisible();
+  await expect(page.getByText('0–5 skill map', { exact: false })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'To start, connect your AI' })).toBeVisible();
   await expect(
     page.getByRole('banner').getByRole('link', { name: 'Star on GitHub, 1,234 stars' }),
@@ -103,7 +115,9 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     path: `${screenshotDir}/open-academy-desktop.png`,
     fullPage: true,
   });
-  await page.goto('/ai');
+  await page.getByRole('link', { name: 'Browse courses' }).click();
+  await expect(page).toHaveURL('/catalog');
+  await page.getByRole('link', { name: 'AI Academy', exact: true }).click();
   await expect(page).toHaveTitle('AI Academy · Open Academy');
   await expect(page.getByRole('heading', { name: aiHeading, level: 1 })).toBeVisible();
   await expect(page.locator('[data-slot="sidebar-wrapper"]')).toHaveCount(0);
@@ -171,9 +185,11 @@ test('signed-out visitors can navigate to the public courses and how it works pa
       .getByRole('navigation', { name: 'Footer' })
       .getByRole('link', { name: 'How learning works' }),
   ).toHaveCount(0);
-  await expect(
-    page.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'Courses' }),
-  ).toHaveCount(0);
+  await page
+    .getByRole('navigation', { name: 'Footer' })
+    .getByRole('link', { name: 'Courses', exact: true })
+    .click();
+  await expect(page).toHaveURL('/catalog');
 
   await page.goto('/courses/');
   await expect(page.getByRole('heading', { name: 'Courses', level: 1 })).toBeVisible();
@@ -351,7 +367,7 @@ test('public pages fit mobile viewports and expose their links through the menu'
   for (const width of [390, 320]) {
     const height = width === 320 ? 640 : 844;
     const pages = {
-      '/': 'Learn anything, properly.',
+      '/': 'The best way to learn anything with AI',
       '/about': 'Why Open Academy?',
       '/ai': aiHeading,
       '/catalog': 'Courses',
