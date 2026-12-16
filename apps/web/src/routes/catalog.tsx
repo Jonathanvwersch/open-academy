@@ -1,6 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { PublicCatalogPage } from '@/features/landing/public-catalog-page.js';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/catalog')({
-  component: PublicCatalogPage,
+  beforeLoad: () => {
+    throw redirect({ to: '/courses', replace: true });
+  },
 });

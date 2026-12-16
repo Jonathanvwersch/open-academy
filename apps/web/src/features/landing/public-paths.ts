@@ -11,7 +11,7 @@ export const PUBLIC_PATHS = {
   aiCourses: '/ai/courses',
   aiDemo: '/ai/demo',
   demo: '/demo',
-  catalog: '/catalog',
+  catalog: '/courses',
   courses: '/courses',
   howItWorks: '/how-it-works',
 } as const;
@@ -33,12 +33,15 @@ export function isPublicOnlyPath(pathname: string) {
     path === PUBLIC_PATHS.localGuide ||
     path === PUBLIC_PATHS.aiCourses ||
     path === PUBLIC_PATHS.aiDemo ||
-    path === PUBLIC_PATHS.catalog ||
+    path === '/catalog' ||
     path === PUBLIC_PATHS.howItWorks
   );
 }
 
 export function isPublicPath(pathname: string) {
   const normalizedPath = normalizePath(pathname);
-  return Object.values(PUBLIC_PATHS).some((path) => path === normalizedPath);
+  return (
+    normalizedPath === '/catalog' ||
+    Object.values(PUBLIC_PATHS).some((path) => path === normalizedPath)
+  );
 }

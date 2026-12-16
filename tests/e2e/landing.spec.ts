@@ -102,14 +102,11 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     'href',
     '/#connect',
   );
-  await expect(page.getByRole('link', { name: 'Browse courses' })).toHaveAttribute(
+  await expect(hero.getByRole('link', { name: 'Browse courses' })).toHaveAttribute(
     'href',
-    '/catalog',
+    '/courses',
   );
-  await expect(page.getByRole('link', { name: 'Build your own course' })).toHaveAttribute(
-    'href',
-    '/docs#build',
-  );
+  await expect(hero.getByRole('link', { name: 'Build your own course' })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Example lessons' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How learning works' })).toBeVisible();
@@ -132,7 +129,7 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     fullPage: true,
   });
   await page.getByRole('link', { name: 'Browse courses' }).click();
-  await expect(page).toHaveURL('/catalog');
+  await expect(page).toHaveURL('/courses');
   await page.getByRole('link', { name: 'AI Academy', exact: true }).click();
   await expect(page).toHaveTitle('AI Academy · Open Academy');
   await expect(page.getByRole('heading', { name: aiHeading, level: 1 })).toBeVisible();
@@ -180,8 +177,9 @@ test('signed-out visitors can navigate to the public courses and how it works pa
   await expect(mainNav.getByRole('link', { name: 'Courses', exact: true })).toHaveCount(0);
   await expect(mainNav.getByRole('link', { name: 'About' })).toHaveCount(0);
   await page.goto('/catalog');
+  await expect(page).toHaveURL('/courses');
   await expect(page.getByRole('heading', { name: 'Courses', level: 1 })).toBeVisible();
-  await expect(page.getByText('More courses coming soon.')).toBeVisible();
+  await expect(page.getByText('More courses coming soon.')).toHaveCount(0);
   await expect(
     page.getByRole('link', { name: 'AI Academy', exact: true }),
   ).toHaveAccessibleDescription('Six courses in artificial intelligence.');
@@ -205,7 +203,7 @@ test('signed-out visitors can navigate to the public courses and how it works pa
     .getByRole('navigation', { name: 'Footer' })
     .getByRole('link', { name: 'Courses', exact: true })
     .click();
-  await expect(page).toHaveURL('/catalog');
+  await expect(page).toHaveURL('/courses');
 
   await page.goto('/courses/');
   await expect(page.getByRole('heading', { name: 'Courses', level: 1 })).toBeVisible();
@@ -332,8 +330,9 @@ test('signed-in visitors can open AI Academy and keep the app catalogue', async 
   await expect(page.getByRole('heading', { name: aiHeading, level: 1 })).toBeVisible();
   await expect(page.locator('[data-sidebar="sidebar"]')).toHaveCount(0);
   await page.goto('/catalog');
-  await expect(page.locator('[data-sidebar="sidebar"]')).toHaveCount(0);
-  await page.getByRole('link', { name: 'AI Academy', exact: true }).click();
+  await expect(page).toHaveURL('/courses');
+  await expect(page.locator('[data-sidebar="sidebar"]').first()).toBeVisible();
+  await page.goto('/ai');
   await page.getByRole('link', { name: 'View the syllabus' }).click();
   await expect(page).toHaveURL('/ai/courses');
   await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText(

@@ -45,11 +45,6 @@ export function OpenAcademyPage() {
               <Button asChild variant="outline" className={outlineButton}>
                 <Link to={PUBLIC_PATHS.catalog}>Browse courses</Link>
               </Button>
-              <Button asChild variant="outline" className={outlineButton}>
-                <Link to={PUBLIC_PATHS.docs} hash="build">
-                  Build your own course
-                </Link>
-              </Button>
             </div>
           </div>
           <HeroLesson />
