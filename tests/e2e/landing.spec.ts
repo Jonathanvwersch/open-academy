@@ -82,7 +82,7 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
   await expect(
     page.getByRole('region', { name: 'The best way to learn anything with AI' }).locator('h1 + p'),
   ).toHaveText(
-    'Open Academy is an MCP for learning. It’s a free, open-source engine that teaches any subject in your AI chat. It checks what you already know, teaches you step by step, and brings reviews back so what you learn sticks. Save your lessons, take a course from our library, or build your own.',
+    'Open Academy is an MCP for learning. It’s a free, open-source engine that teaches any subject in your AI chat. It checks what you already know, teaches you step by step, and brings reviews back so what you learn sticks.',
   );
   const hero = page.getByRole('region', { name: 'The best way to learn anything with AI' });
   await expect(hero.getByRole('link', { name: 'Connect your AI' })).toHaveAttribute(

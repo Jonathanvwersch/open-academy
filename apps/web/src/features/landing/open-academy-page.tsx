@@ -90,8 +90,8 @@ export function OpenAcademyPage() {
               </div>
             </div>
           </section>
-          <div className="mx-auto max-w-[1440px] px-6 py-12 sm:px-8 lg:px-20 lg:py-16">
-            <ConnectionSetup />
+          <div className="mx-auto max-w-[1440px] px-6 py-14 sm:px-8 lg:px-20 lg:py-20">
+            <ConnectionSetup spaced={false} />
           </div>
         </div>
       </main>

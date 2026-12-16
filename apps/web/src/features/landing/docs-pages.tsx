@@ -107,7 +107,7 @@ export function DocsIndex() {
   );
 }
 
-export function ConnectionSetup() {
+export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
   const [app, setApp] = useState<(typeof appSetup)[number]>();
   const endpoint = new URL(signInUrl('/api/mcp/study'), window.location.origin);
   const command = app?.command ? `${app.command} ${endpoint.href}` : undefined;
@@ -116,7 +116,9 @@ export function ConnectionSetup() {
     <section
       id="connect"
       aria-labelledby="connect-heading"
-      className="mt-12 scroll-mt-24 sm:mt-16 lg:scroll-mt-32"
+      className={
+        spaced ? 'mt-12 scroll-mt-24 sm:mt-16 lg:scroll-mt-32' : 'scroll-mt-24 lg:scroll-mt-32'
+      }
     >
       <h2 id="connect-heading" className="font-heading text-3xl tracking-tight sm:text-4xl">
         To start, connect your AI
