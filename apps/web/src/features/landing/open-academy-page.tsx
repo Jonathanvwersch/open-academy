@@ -65,15 +65,24 @@ export function OpenAcademyPage() {
               <h2 id="methods-heading" className="font-heading text-4xl tracking-tight lg:text-5xl">
                 How learning works
               </h2>
-              <div className="mt-10 grid gap-10 md:grid-cols-3 lg:mt-14 lg:gap-16">
+              <div className="mt-8 grid gap-7 md:grid-cols-3 lg:gap-12">
                 {[
-                  ['Topics in order', 'You learn a topic before the ones that depend on it.'],
-                  ['Then you practice', 'See a worked example, then try a similar problem.'],
-                  ['Reviews come back', 'Old questions return later so you still remember them.'],
+                  [
+                    'Learn topics in order',
+                    'Each course maps out which topics depend on others. You can start at the beginning or take a placement check to skip what you already know. As you master a topic, the lessons that need it open up.',
+                  ],
+                  [
+                    'Lessons and practice',
+                    'Study a worked example, then solve a similar problem and get feedback. A quiz checks whether you can apply the same idea on your own.',
+                  ],
+                  [
+                    'Spaced repetition reviews',
+                    'Reviews mix questions from earlier topics so you practice choosing the right approach. Your answers determine when each topic comes back, helping you remember it over time.',
+                  ],
                 ].map(([title, description]) => (
                   <div key={title}>
-                    <h3 className="font-heading text-3xl leading-tight lg:text-4xl">{title}</h3>
-                    <p className="mt-3 max-w-[28ch] text-lg leading-snug text-(--landing-ink)">
+                    <h3 className="font-heading text-2xl">{title}</h3>
+                    <p className="mt-2 text-lg leading-relaxed text-(--landing-muted)">
                       {description}
                     </p>
                   </div>
