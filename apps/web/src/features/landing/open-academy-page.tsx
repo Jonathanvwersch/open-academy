@@ -21,12 +21,12 @@ export function OpenAcademyPage() {
       <main id="main-content">
         <section
           aria-labelledby="hero-heading"
-          className="mx-auto grid w-full max-w-[1440px]  content-center gap-10 px-6 py-9 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)] sm:items-center sm:px-8 sm:py-14 lg:gap-16 lg:px-20"
+          className="mx-auto grid w-full max-w-[1440px] content-center gap-10 px-6 py-9 sm:grid-cols-[minmax(0,1.2fr)_minmax(260px,0.58fr)] sm:items-center sm:px-8 sm:py-14 lg:gap-16 lg:px-20"
         >
           <div>
             <h1
               id="hero-heading"
-              className="font-heading text-[clamp(48px,7vw,104px)] leading-[0.94] font-medium tracking-[-0.045em] text-balance"
+              className="max-w-[14ch] font-heading text-[clamp(40px,5.6vw,88px)] leading-[0.96] font-medium tracking-[-0.045em] sm:max-w-none"
             >
               {landingTagline}
             </h1>
