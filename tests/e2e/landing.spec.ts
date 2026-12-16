@@ -113,8 +113,9 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
   await expect(page.getByRole('region', { name: 'Example lessons' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How learning works' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Just ask to learn something' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Or turn it into a course' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Ask to learn anything, or build a course' }),
+  ).toBeVisible();
   await expect(page.getByText('builds a skill map', { exact: false })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'To start, connect your AI' })).toBeVisible();
   await expect(
