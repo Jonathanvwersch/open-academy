@@ -19,6 +19,8 @@ export interface ProgressCoursePayload {
   topicsTotal: number;
   masteryCounts: Record<ProgressMasteryState, number>;
   lessonsComingSoon: number;
+  skillMap?: string;
+  skills?: Array<{ id: string; label: string; level: 0 | 1 | 2 | 3 | 4 | 5; labelText: string }>;
 }
 
 export interface ProgressSubjectPayload {

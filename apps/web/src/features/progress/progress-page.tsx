@@ -1,4 +1,5 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
+import { SkillMap } from '../../components/skill-map.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
 import { masteryStateLabels } from './mastery-labels.js';
 import { progressQueryOptions } from './queries.js';
@@ -86,6 +87,7 @@ export function ProgressPage() {
                           <p className="text-xs text-muted-foreground">{legend}</p>
                         </>
                       ) : null}
+                      <SkillMap skills={course.skills} plain />
                       {course.lessonsComingSoon ? (
                         <p className="text-sm text-muted-foreground">
                           {course.lessonsComingSoon}{' '}

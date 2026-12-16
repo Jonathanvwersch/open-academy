@@ -1,3 +1,10 @@
+export {
+  formatSkillMap,
+  SKILL_LEVEL_LABELS,
+  type SkillLevel,
+  skillBar,
+  skillLevelLabel,
+} from './api/skill-map.js';
 export type { Exercise, Multistep } from './course/exercise-schemas.js';
 export { ExerciseSchema, MultistepSchema } from './course/exercise-schemas.js';
 export { ContentValidationError, parseCourses } from './course/load.js';
@@ -32,6 +39,7 @@ export type {
 export { createEngine } from './engine/create-engine.js';
 export { gradeExercise } from './lessons/grading/index.js';
 export { ACTIVITY_XP_SCALE, localDateKey } from './progress/xp.js';
+export { presentSkillDiagnostic, relinkSkillDiagnostic } from './skills/commands.js';
 export { memoryStore } from './store/memory-store.js';
 export { sanitizePageContent } from './tutor/page-context.js';
 export { tutoringMemoryRequest, tutoringMemoryUpdate } from './tutor/tutoring-memory-schema.js';

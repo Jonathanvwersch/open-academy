@@ -2,6 +2,21 @@ import { z } from 'zod';
 
 const line = z.string().trim().min(1).max(2000);
 const title = line.max(160);
+export const skillMapSnapshot = z.strictObject({
+  diagnosticId: z.string().trim().min(1).max(200),
+  topic: title,
+  map: z.string().max(8000),
+  skills: z
+    .array(
+      z.strictObject({
+        id: z.string().trim().min(1).max(80),
+        label: z.string().trim().min(1).max(80),
+        level: z.number().int().min(0).max(5).nullable(),
+        topicId: z.string().trim().min(1).max(80).optional(),
+      }),
+    )
+    .max(10),
+});
 export const privateLesson = z.strictObject({
   title,
   series: z
@@ -30,6 +45,8 @@ export const privateLesson = z.strictObject({
     )
     .min(1)
     .max(20),
+  diagnosticId: z.string().trim().min(1).max(200).optional(),
+  skillMap: skillMapSnapshot.optional(),
 });
 const filename = z
   .string()

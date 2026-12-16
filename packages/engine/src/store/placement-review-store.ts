@@ -13,7 +13,7 @@ export type DiagnosticRun = {
   id: Id;
   /** Derived from state, including for rows written before this store was introduced. */
   courseId: Id | null;
-  kind: 'baseline' | 'day30' | 'day60' | 'day90' | 'placement';
+  kind: 'baseline' | 'day30' | 'day60' | 'day90' | 'placement' | 'skill_map';
   status: 'active' | 'completed' | 'abandoned';
   state: unknown;
   startedAt: Date;

@@ -46,6 +46,11 @@ export function TopicRows({ topics }: { topics: CourseTopic[] }) {
                   {COURSE_STATUS_LABEL[topic.status]}
                 </Badge>
               ) : null}
+              {topic.skillLevel !== undefined ? (
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  {topic.skillLevel}/5 {topic.skillLevelLabel}
+                </span>
+              ) : null}
             </span>
             {topic.hasLesson ? (
               <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />

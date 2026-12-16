@@ -6,6 +6,7 @@ import type { ContentIndex } from '../course/types.js';
 import { filterMasteryRecordsForContent } from '../graph/content-filters.js';
 import { deriveLearningDebt } from '../memory/debt.js';
 import { type MasteryEvent, type MasteryRecord, masteryRank } from '../memory/types.js';
+import { skillLevelLabel, skillMapText, topicSkillLevel } from '../skills/gauge.js';
 import type { CourseStore } from '../store/course-store.js';
 import type { LessonRun } from '../store/lesson-store.js';
 import { buildStreak } from './streak.js';
@@ -185,6 +186,17 @@ export function buildProgressSubjects(
         );
       masteryCounts[bestState] += 1;
     }
+    const skillRows = conceptIds.flatMap((conceptId) => {
+      const concept = content.conceptsById.get(conceptId);
+      if (!concept || concept.status === 'stub') return [];
+      const level = topicSkillLevel(
+        records.filter((record) => record.conceptId === conceptId),
+        concept.dimensions,
+      );
+      return level === null
+        ? []
+        : [{ id: concept.id, label: concept.title, level, labelText: skillLevelLabel(level) }];
+    });
     group.courses.push({
       id: course.id,
       title: course.title,
@@ -193,6 +205,9 @@ export function buildProgressSubjects(
         .length,
       masteryCounts,
       lessonsComingSoon,
+      ...(skillRows.length > 0
+        ? { skillMap: skillMapText(course.title, skillRows), skills: skillRows }
+        : {}),
     });
   }
   return [...subjects.values()];

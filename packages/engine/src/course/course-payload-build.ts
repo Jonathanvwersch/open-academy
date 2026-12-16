@@ -13,6 +13,7 @@ import {
 import { hasFullMastery } from '../memory/mastery-level.js';
 import { currentLearnerUnit } from '../planner/course-context.js';
 import type { SchedulerState } from '../planner/types.js';
+import { skillLevelLabel, skillMapText, topicSkillLevel } from '../skills/gauge.js';
 import type { StoredReviewCard } from '../store/learner-store.js';
 import {
   courseTopicState,
@@ -98,6 +99,13 @@ export function buildCoursePayload(
           ? 'Full mastery'
           : 'Baseline mastery'
         : masteryLabel(lowestMasteryState(dimensionStates));
+    const skillLevel = topicSkillLevel(
+      concept.dimensions.flatMap((dimension) => {
+        const record = masteryByKey.get(masteryKey(concept.id, dimension));
+        return record ? [record] : [];
+      }),
+      concept.dimensions,
+    );
     return {
       number,
       conceptId,
@@ -107,6 +115,7 @@ export function buildCoursePayload(
       status,
       ...(retry ? { retry } : {}),
       mastery,
+      ...(skillLevel === null ? {} : { skillLevel, skillLevelLabel: skillLevelLabel(skillLevel) }),
       ...(nextReview ? { nextReviewAt: nextReview } : {}),
       placedOut,
       ...(movedBack ? { movedBack } : {}),
@@ -219,6 +228,23 @@ export function buildCoursePayload(
     mastery: masteryRecords,
     lessonRuns: runs.map(({ conceptId, status }) => ({ conceptId, status })),
   };
+  const gaugedTopics = [...foundations, ...activeUnits.flatMap((unit) => unit.topics)].filter(
+    (topic, index, topics) =>
+      topic.skillLevel !== undefined &&
+      topics.findIndex((item) => item.conceptId === topic.conceptId) === index,
+  );
+  const skillMap =
+    activeCourse && gaugedTopics.length > 0
+      ? skillMapText(
+          activeCourse.title,
+          gaugedTopics.map((topic) => ({
+            id: topic.conceptId,
+            label: topic.title,
+            level: topic.skillLevel ?? null,
+            labelText: topic.skillLevelLabel ?? 'not checked',
+          })),
+        )
+      : undefined;
   return {
     courseStart,
     course: activeCourse
@@ -231,6 +257,7 @@ export function buildCoursePayload(
             ...entry,
             demonstrated: entry.topicId ? complete.has(entry.topicId) : undefined,
           })),
+          ...(skillMap ? { skillMap } : {}),
         }
       : { id: '', title: '', description: '' },
     courses,

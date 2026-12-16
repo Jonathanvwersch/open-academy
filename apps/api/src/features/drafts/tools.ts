@@ -211,7 +211,7 @@ export function registerDraftTools(
   tool(
     'save_course_draft',
     'Edit a private course',
-    'Requires a connection to a signed-in learner account. Before drafting, agree on the learner’s goal, starting knowledge, total study time, finish date and spaced review preference. Reuse their answers and follow the authoring guide. Send changed content-pack YAML files by relative path, or null to remove a file. Send an existing ID and revision to continue a draft.',
+    'Requires a connection to a signed-in learner account. Before drafting, agree on the learner’s goal, starting knowledge, total study time, finish date and spaced review preference. If a skill diagnostic exists, use its levels as starting knowledge instead of asking again, go light on sub-skills at 4 or 5, and set their topic IDs so placement does not retest them. Reuse their answers and follow the authoring guide. Send changed content-pack YAML files by relative path, or null to remove a file. Send an existing ID and revision to continue a draft.',
     z.strictObject({ ...edit, title: z.string().trim().min(1).max(160), files: fileChanges }),
     false,
     ({ title, files, existing }) => library.course(title, files, existing?.id, existing?.revision),

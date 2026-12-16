@@ -10,6 +10,8 @@ import { planSession } from '../planner/scheduler.js';
 import type { SessionPreferences } from '../planner/session-budget.js';
 import { sessionBudget } from '../planner/session-budget.js';
 import { localDateKey, sessionKindForDate } from '../progress/xp.js';
+import { seedPlacementState } from '../skills/commands.js';
+import { placementSkillMap } from '../skills/placement.js';
 import type { DiagnosticRun, PlacementReviewStore } from '../store/placement-review-store.js';
 import { placementGrantStates, recordPlacementGrants } from './grant-commands.js';
 import {
@@ -159,8 +161,17 @@ export async function startPlacement(
     const activeRun = (
       await tx.listDiagnosticRuns(userId, { courseId: course.id, status: 'active' })
     ).find(({ kind }) => kind === 'placement');
-    const state = activeRun ? (activeRun.state as PlacementState) : createPlacementState(course.id);
     const progress = await placementProgress(tx, userId);
+    const state = activeRun
+      ? (activeRun.state as PlacementState)
+      : await seedPlacementState(
+          tx,
+          userId,
+          course.id,
+          content,
+          createPlacementState(course.id),
+          progress,
+        );
     const complete = placementComplete(state, content, progress.mastery, progress.lessonRuns);
     if (activeRun) {
       if (complete) await completeRun(tx, command, activeRun.id, state, content, progress.mastery);
@@ -175,7 +186,7 @@ export async function startPlacement(
       completedAt: complete ? now() : null,
       summary: complete ? state : {},
     });
-    if (complete) await startCourse(tx, userId, course.id, now());
+    if (complete) await completeRun(tx, command, run.id, state, content, progress.mastery);
     return { kind: 'created' as const, id: run.id };
   });
 }
@@ -287,6 +298,7 @@ export async function answerPlacement(
       exerciseId: exercise.id,
       correct: grade.correct >= 1,
       attemptId: attempt.id,
+      ...(submitted ? {} : { dontKnow: true }),
     },
     content,
     progress.mastery,
@@ -371,5 +383,8 @@ export async function placementResults(
     topicsTotal: progressTopicIds.length,
     topicsDone,
     firstTopic: firstTopic ? (content.conceptsById.get(firstTopic)?.title ?? firstTopic) : null,
+    ...placementSkillMap(state, content),
+    guidance:
+      'Show the skill map. It uses the same 0-5 scale as a quick session. Do not retest a topic the map already scored.',
   };
 }

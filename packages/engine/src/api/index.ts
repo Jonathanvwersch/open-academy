@@ -46,6 +46,13 @@ export type {
 } from './sessions.js';
 export type { SettingsPayload } from './settings.js';
 export { studyDays } from './settings.js';
+export {
+  formatSkillMap,
+  SKILL_LEVEL_LABELS,
+  type SkillLevel,
+  skillBar,
+  skillLevelLabel,
+} from './skill-map.js';
 export type {
   TutorLessonStage,
   TutorPrompt,

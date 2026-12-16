@@ -19,7 +19,8 @@ Use a new browser profile to create a test learner. The learner host serves both
 | Use a second learner, then disconnect the first learner’s client in **Settings → Use your own AI**. | Learner records stay separate. Revocation blocks both access and refresh for that connection. |
 | Give the reader an unknown lesson ID, an out-of-range step or malformed arguments. | The server returns a recoverable error. A request over quota returns HTTP 429 and Retry-After. |
 
-| Ask “How far am I in every course?” and then ask which topics remain in one course. | `course_progress` returns every course with counts and enrollment status. Passing its course ID returns the units and topic statuses. |
+| Ask “How far am I in every course?” and then ask which topics remain in one course. | `course_progress` returns every course with counts and enrollment status. Passing its course ID returns the units, topic statuses, and the 0–5 skill map when a topic has a demonstrated level. |
+| Ask to learn one new topic in chat. | The assistant asks 3 to 5 diagnostic questions before teaching, shows a 0–5 skill map, and then offers a course or an explain-first chat. A saved private lesson keeps that map. |
 | Ask “Set Tuesdays to 25 minutes,” then open Settings in the browser. | `update_study_settings` changes Tuesday only. The same tool accepts a quiz time multiplier for future quizzes. |
 
 Run `pnpm check`, `pnpm test` and the landing/login Playwright suites to rehearse locally. The database-backed tests in `apps/api/tests/mcp` use the official MCP TypeScript client, its OAuth flow and controlled quiz times. They use disposable learner records. The timed scenario prepares an eligible learner in test storage.

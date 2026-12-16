@@ -1,11 +1,12 @@
+import { presentSkillDiagnostic, relinkSkillDiagnostic } from '@open-academy/engine';
 import { ContentValidationError, parseCourses } from '@open-academy/engine/node';
 import { and, asc, eq, inArray, max, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
-import { courseDrafts, courseReleases } from '../../db/schema.js';
+import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
 import { courseFromLesson } from './course-from-lesson.js';
 import type { fileChanges } from './schemas.js';
-import { pack, privateLesson } from './schemas.js';
+import { pack, privateLesson, skillMapSnapshot } from './schemas.js';
 
 export class DraftError extends Error {}
 export type DraftAccess = { db: Database; userId: string; author: boolean; now: () => Date };
@@ -38,6 +39,29 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
         'Sign in to Open Academy and connect this app to your account to edit courses.',
       );
   };
+  async function skillDiagnostic(id: string) {
+    const [run] = await db
+      .select()
+      .from(diagnosticRuns)
+      .where(and(eq(diagnosticRuns.id, id), eq(diagnosticRuns.userId, userId)));
+    if (run?.kind !== 'skill_map') return null;
+    const view = presentSkillDiagnostic(run.state, run.id);
+    if (!view) return null;
+    return { run, view };
+  }
+  function snapshot(view: NonNullable<ReturnType<typeof presentSkillDiagnostic>>) {
+    return skillMapSnapshot.parse({
+      diagnosticId: view.diagnosticId,
+      topic: view.topic,
+      map: view.map,
+      skills: view.skills.map((skill) => ({
+        id: skill.id,
+        label: skill.label,
+        level: skill.level,
+        ...(skill.topicId ? { topicId: skill.topicId } : {}),
+      })),
+    });
+  }
   async function get(id: string) {
     const [draft] = await db.select().from(courseDrafts).where(own(id));
     if (!draft) throw new DraftError('Draft unavailable.');
@@ -80,7 +104,11 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
       };
     }
     if (draft.kind !== 'lesson') throw new DraftError('Draft unavailable.');
-    const lesson = privateLesson.parse(draft.document);
+    const parsed = privateLesson.parse(draft.document);
+    const fresh = parsed.diagnosticId
+      ? ((await skillDiagnostic(parsed.diagnosticId))?.view ?? null)
+      : null;
+    const lesson = fresh ? { ...parsed, skillMap: snapshot(fresh) } : parsed;
     return {
       id,
       revision: draft.revision,
@@ -88,6 +116,9 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
       title: lesson.title,
       objective: lesson.objective,
       series: lesson.series,
+      diagnosticId: lesson.diagnosticId,
+      skillMap: lesson.skillMap,
+      startingKnowledge: fresh?.startingKnowledge,
       explanation: lesson.explanation,
       workedExample: lesson.workedExample,
       dueAt: draft.dueAt,
@@ -156,12 +187,26 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
         );
     },
     async lesson(lesson: z.infer<typeof privateLesson>, id?: string, revision?: number) {
-      if (id && !lesson.series) {
+      if (id && (!lesson.series || !lesson.diagnosticId)) {
         const draft = await get(id);
         if (draft.kind === 'lesson' && draft.revision === revision) {
-          const { series } = privateLesson.parse(draft.document);
-          if (series) lesson = { ...lesson, series };
+          const saved = privateLesson.parse(draft.document);
+          lesson = {
+            ...lesson,
+            ...(lesson.series || !saved.series ? {} : { series: saved.series }),
+            ...(lesson.diagnosticId || !saved.diagnosticId
+              ? {}
+              : { diagnosticId: saved.diagnosticId }),
+          };
         }
+      }
+      if (lesson.diagnosticId) {
+        const found = await skillDiagnostic(lesson.diagnosticId);
+        if (!found) throw new DraftError('Skill diagnostic not found.');
+        lesson = { ...lesson, skillMap: snapshot(found.view) };
+      } else {
+        const { skillMap: _skillMap, ...withoutMap } = lesson;
+        lesson = withoutMap;
       }
       return save('lesson', lesson.title, lesson, id, revision);
     },
@@ -199,11 +244,25 @@ export function draftLibrary({ db, userId, author, now }: DraftAccess) {
       const draft = await get(id);
       if (draft.kind !== 'lesson' || draft.revision !== revision)
         throw new DraftError('Open the current private lesson first.');
-      const lesson = privateLesson.parse(draft.document);
-      return save('course', lesson.title, {
+      const parsed = privateLesson.parse(draft.document);
+      const fresh = parsed.diagnosticId ? await skillDiagnostic(parsed.diagnosticId) : null;
+      const lesson = fresh ? { ...parsed, skillMap: snapshot(fresh.view) } : parsed;
+      const topicId = `topic-${id}`;
+      const courseId = `course-${id}`;
+      if (fresh) {
+        const linked = relinkSkillDiagnostic(fresh.run.state, topicId, courseId);
+        if (linked) {
+          await db
+            .update(diagnosticRuns)
+            .set({ state: linked.state, summary: linked.summary })
+            .where(and(eq(diagnosticRuns.id, fresh.run.id), eq(diagnosticRuns.userId, userId)));
+        }
+      }
+      const saved = await save('course', lesson.title, {
         title: lesson.title,
         files: courseFromLesson(lesson, id),
       });
+      return fresh ? { ...saved, startingKnowledge: fresh.view.startingKnowledge } : saved;
     },
     async course(
       name: string,

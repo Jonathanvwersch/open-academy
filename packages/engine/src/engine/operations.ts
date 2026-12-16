@@ -44,6 +44,12 @@ import {
   startQuizRetake,
 } from '../quizzes/quiz-commands.js';
 import { readTimedQuizReview } from '../quizzes/quiz-run-state.js';
+import {
+  readSkillMap,
+  SkillDiagnosticError,
+  saveSkillDiagnostic,
+  updateSkillEvidence,
+} from '../skills/commands.js';
 import { tutorContextOperation } from '../tutor/context.js';
 import {
   exerciseAttempt,
@@ -363,7 +369,35 @@ export async function runEngineOperation(
       return savePaperProgress(request, operation.id, operation.body);
     case 'submitPaperSummary':
       return submitPaperSummary(request, operation.id, operation.body);
+    case 'saveSkillDiagnostic':
+      return skillResponse(saveSkillDiagnostic(store, userId, request.now(), operation.body));
+    case 'updateSkillEvidence':
+      return skillResponse(updateSkillEvidence(store, userId, request.now(), operation.body));
+    case 'readSkillMap':
+      return skillResponse(
+        readSkillMap(
+          store,
+          userId,
+          content,
+          {
+            ...(operation.diagnosticId ? { diagnosticId: operation.diagnosticId } : {}),
+            ...(operation.courseId ? { courseId: operation.courseId } : {}),
+            ...(operation.topic ? { topic: operation.topic } : {}),
+          },
+          (await request.repo.settings())?.activeCourseId,
+        ),
+      );
   }
+}
+
+function skillResponse(result: Promise<unknown>): Promise<EngineResult> {
+  return result.then(
+    (body) => respond(body),
+    (error: unknown) =>
+      error instanceof SkillDiagnosticError
+        ? respond({ error: error.message }, 400)
+        : Promise.reject(error instanceof Error ? error : new Error('Skill map failed')),
+  );
 }
 
 function homeReads(repo: EngineLearnerRepository) {
