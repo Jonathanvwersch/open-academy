@@ -32,9 +32,8 @@ test('AI setup shows both options and uses one shared connection picker', async 
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Open menu' }).click();
   await page
-    .getByRole('navigation', { name: 'Main' })
+    .getByRole('navigation', { name: 'Footer' })
     .getByRole('link', { name: 'Study in AI Chat' })
     .click();
   await expect(page).toHaveURL('/docs');
@@ -83,9 +82,23 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
   await expect(
     page.getByRole('region', { name: 'The best way to learn anything with AI' }).locator('h1 + p'),
   ).toHaveText(
-    'Open Academy is an MCP for learning. It’s a free, open-source engine that teaches any subject in your AI chat: it checks what you already know, teaches you step by step, and brings reviews back so what you learn sticks. Save your lessons, take a course from our library, or build your own.',
+    'Open Academy is an MCP for learning. It’s a free, open-source engine that teaches any subject in your AI chat. It checks what you already know, teaches you step by step, and brings reviews back so what you learn sticks. Save your lessons, take a course from our library, or build your own.',
   );
-  await expect(page.getByRole('link', { name: 'Connect your AI' })).toHaveAttribute(
+  const hero = page.getByRole('region', { name: 'The best way to learn anything with AI' });
+  await expect(hero.getByRole('link', { name: 'Connect your AI' })).toHaveAttribute(
+    'href',
+    '/#connect',
+  );
+  const mainNav = page.getByRole('navigation', { name: 'Main' });
+  await expect(mainNav.getByRole('link', { name: 'How it works' })).toHaveAttribute(
+    'href',
+    '/#how-it-works',
+  );
+  await expect(mainNav.getByRole('link', { name: 'Pedagogy' })).toHaveAttribute(
+    'href',
+    '/#how-learning-works',
+  );
+  await expect(mainNav.getByRole('link', { name: 'Connect your AI' })).toHaveAttribute(
     'href',
     '/#connect',
   );
@@ -401,9 +414,9 @@ test('public pages fit mobile viewports and expose their links through the menu'
       await expect(closeButton).toBeFocused();
       expect(await menu.boundingBox()).toEqual({ x: 0, y: 0, width, height });
       await expect(mainNav.getByRole('link', { name: 'Courses' })).toHaveCount(0);
-      await expect(
-        mainNav.getByRole('link', { name: 'Study in AI Chat', exact: true }),
-      ).toBeVisible();
+      await expect(mainNav.getByRole('link', { name: 'How it works' })).toBeVisible();
+      await expect(mainNav.getByRole('link', { name: 'Pedagogy' })).toBeVisible();
+      await expect(mainNav.getByRole('link', { name: 'Connect your AI' })).toBeVisible();
       await expect(mainNav.getByRole('link', { name: 'About' })).toHaveCount(0);
       await expect(
         mainNav.getByRole('link', { name: 'Star on GitHub, 1,234 stars' }),
@@ -418,7 +431,7 @@ test('public pages fit mobile viewports and expose their links through the menu'
         await expect(menu).toBeHidden();
         await menuButton.click();
       }
-      await mainNav.getByRole('link', { name: 'Study in AI Chat' }).focus();
+      await mainNav.getByRole('link', { name: 'How it works' }).focus();
       await page.keyboard.press('Escape');
       await expect(menu).toBeHidden();
       await expect(mainNav).toBeHidden();
@@ -434,9 +447,15 @@ test('selecting a mobile menu link navigates and closes the menu', async ({ page
   await page.getByRole('button', { name: 'Open menu' }).click();
   await page
     .getByRole('navigation', { name: 'Main' })
-    .getByRole('link', { name: 'Study in AI Chat' })
+    .getByRole('link', { name: 'How it works' })
     .click();
-  await expect(page).toHaveURL('/docs');
+  await expect(page).toHaveURL('/#how-it-works');
+  const heading = page.getByRole('heading', { name: 'How it works', level: 2 });
+  await expect(heading).toBeInViewport();
+  const header = await page.getByRole('banner').boundingBox();
+  const target = await heading.boundingBox();
+  if (!header || !target) throw new Error('Expected the header and section heading to be visible');
+  expect(target.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
   await expect(page.getByRole('button', { name: 'Open menu' })).toHaveAttribute(
     'aria-expanded',
     'false',

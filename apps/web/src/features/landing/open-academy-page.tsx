@@ -59,30 +59,21 @@ export function OpenAcademyPage() {
           <section
             id="how-learning-works"
             aria-labelledby="methods-heading"
-            className="border-t border-(--landing-border) bg-(--landing-ivory)"
+            className="scroll-mt-24 border-t border-(--landing-border) bg-(--landing-ivory) lg:scroll-mt-32"
           >
             <div className="mx-auto max-w-[1440px] px-6 py-14 sm:px-8 lg:px-20 lg:py-20">
               <h2 id="methods-heading" className="font-heading text-4xl tracking-tight lg:text-5xl">
                 How learning works
               </h2>
-              <div className="mt-8 grid gap-7 md:grid-cols-3 lg:gap-12">
+              <div className="mt-10 grid gap-10 md:grid-cols-3 lg:mt-14 lg:gap-16">
                 {[
-                  [
-                    'Learn topics in order',
-                    'Each course maps out which topics depend on others. You can start at the beginning or take a placement check to skip what you already know. As you master a topic, the lessons that need it open up.',
-                  ],
-                  [
-                    'Lessons and practice',
-                    'Study a worked example, then solve a similar problem and get feedback. A quiz checks whether you can apply the same idea on your own.',
-                  ],
-                  [
-                    'Spaced repetition reviews',
-                    'Reviews mix questions from earlier topics so you practice choosing the right approach. Your answers determine when each topic comes back, helping you remember it over time.',
-                  ],
+                  ['Topics in order', 'You learn a topic before the ones that depend on it.'],
+                  ['Then you practice', 'See a worked example, then try a similar problem.'],
+                  ['Reviews come back', 'Old questions return later so you still remember them.'],
                 ].map(([title, description]) => (
                   <div key={title}>
-                    <h3 className="font-heading text-2xl">{title}</h3>
-                    <p className="mt-2 text-lg leading-relaxed text-(--landing-muted)">
+                    <h3 className="font-heading text-3xl leading-tight lg:text-4xl">{title}</h3>
+                    <p className="mt-3 max-w-[28ch] text-lg leading-snug text-(--landing-ink)">
                       {description}
                     </p>
                   </div>

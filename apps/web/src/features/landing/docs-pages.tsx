@@ -31,7 +31,7 @@ const appSetup: ReadonlyArray<{ name: string; settings: string; icon?: string; c
     {
       name: 'VS Code',
       icon: vscodeIcon,
-      settings: 'In the Command Palette, choose MCP: Add Server → HTTP.',
+      settings: 'In the Command Palette, choose Add Server for MCP, then HTTP.',
     },
     {
       name: 'Claude Code',
@@ -113,7 +113,11 @@ export function ConnectionSetup() {
   const command = app?.command ? `${app.command} ${endpoint.href}` : undefined;
 
   return (
-    <section id="connect" aria-labelledby="connect-heading" className="mt-12 scroll-mt-8 sm:mt-16">
+    <section
+      id="connect"
+      aria-labelledby="connect-heading"
+      className="mt-12 scroll-mt-24 sm:mt-16 lg:scroll-mt-32"
+    >
       <h2 id="connect-heading" className="font-heading text-3xl tracking-tight sm:text-4xl">
         To start, connect your AI
       </h2>

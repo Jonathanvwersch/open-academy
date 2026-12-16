@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Link, useRouterState } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 import { Menu, Star, X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { useEffect, useState } from 'react';
@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button.js';
 import { Logo } from '@/components/ui/logo.js';
 import { demoUrl, hostRole, signInUrl } from '@/lib/site-origins.js';
 import { authQueryOptions } from '../auth/queries.js';
-import { normalizePath, PUBLIC_PATHS } from './public-paths.js';
+import { PUBLIC_PATHS } from './public-paths.js';
 
 const repository = 'Jonathanvwersch/open-academy';
 export const repositoryUrl = `https://github.com/${repository}`;
@@ -102,22 +102,30 @@ function GitHubStarLink({ onClick }: { onClick?: () => void }) {
   );
 }
 
+const sectionLinks = [
+  { label: 'How it works', hash: 'how-it-works' },
+  { label: 'Pedagogy', hash: 'how-learning-works' },
+  { label: 'Connect your AI', hash: 'connect' },
+] as const;
+
 function LandingPageLinks({ onSelect }: { onSelect?: () => void }) {
-  const pathname = useRouterState({ select: (state) => normalizePath(state.location.pathname) });
-  const inDocs = pathname === PUBLIC_PATHS.docs || pathname.startsWith(`${PUBLIC_PATHS.docs}/`);
-  const navLinkClasses = `${headerFocusClasses} flex min-h-14 items-center font-heading text-3xl md:min-h-10 md:font-sans md:text-base`;
-  const activeClasses = 'text-(--landing-bone) underline decoration-2 underline-offset-[6px]';
+  const navLinkClasses = `${headerFocusClasses} flex min-h-14 items-center font-heading text-3xl lg:min-h-10 lg:font-sans lg:text-base`;
   const inactiveClasses = 'text-(--landing-subline) hover:text-(--landing-bone)';
 
   return (
-    <Link
-      to={PUBLIC_PATHS.docs}
-      aria-current={pathname === PUBLIC_PATHS.docs ? 'page' : inDocs ? 'location' : undefined}
-      className={`${navLinkClasses} ${inDocs ? activeClasses : inactiveClasses}`}
-      onClick={onSelect}
-    >
-      Study in AI Chat
-    </Link>
+    <>
+      {sectionLinks.map((item) => (
+        <Link
+          key={item.hash}
+          to={PUBLIC_PATHS.home}
+          hash={item.hash}
+          className={`${navLinkClasses} ${inactiveClasses}`}
+          onClick={onSelect}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </>
   );
 }
 
@@ -127,8 +135,8 @@ export function LandingHeader() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="bg-(--landing-deep) text-(--landing-bone)">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-x-3 px-6 py-3 sm:px-8 md:grid md:grid-cols-[1fr_auto_1fr] md:py-6 lg:px-20 lg:py-7">
+    <header className="sticky top-0 z-40 bg-(--landing-deep) text-(--landing-bone)">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-x-3 px-6 py-3 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-20 lg:py-7">
         <Link
           to="/"
           aria-label="Open Academy home"
@@ -137,10 +145,10 @@ export function LandingHeader() {
           <Logo className="h-[23px] w-[26px] shrink-0 sm:h-[27px] sm:w-[30px]" />
           <span>Open Academy</span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-6 md:flex lg:gap-9">
+        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex lg:gap-9">
           <LandingPageLinks />
         </nav>
-        <div className="hidden items-center gap-4 justify-self-end md:flex">
+        <div className="hidden items-center gap-4 justify-self-end lg:flex">
           <a className={headerFocusClasses} href={signInHref}>
             Sign in
           </a>
@@ -153,7 +161,7 @@ export function LandingHeader() {
               variant="ghost"
               size="icon"
               aria-label="Open menu"
-              className={`${headerIconClasses} md:hidden`}
+              className={`${headerIconClasses} lg:hidden`}
             >
               <Menu className="size-6" aria-hidden="true" />
             </Button>
