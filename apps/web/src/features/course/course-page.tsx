@@ -1,4 +1,5 @@
 import type { CourseQueueStatus } from '@open-academy/engine/api';
+import { teachingMode } from '@open-academy/engine/api';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi, Link } from '@tanstack/react-router';
 import { ChevronDown, ChevronRight } from 'lucide-react';
@@ -225,6 +226,7 @@ export function CoursePage() {
             label: topic.title,
             level: topic.skillLevel ?? null,
             note: topic.skillLevelLabel,
+            teachingMode: teachingMode(topic.skillLevel ?? null),
           }))}
       />
       {enrollment.isError && !confirmUnenroll ? (

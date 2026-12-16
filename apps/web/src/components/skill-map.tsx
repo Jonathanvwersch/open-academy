@@ -1,4 +1,9 @@
-import { type SkillLevel, skillBar, skillLevelLabel } from '@open-academy/engine/api';
+import {
+  type SkillLevel,
+  skillBar,
+  skillLevelLabel,
+  type TeachingMode,
+} from '@open-academy/engine/api';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card.js';
 
 export interface SkillMapSkill {
@@ -6,7 +11,15 @@ export interface SkillMapSkill {
   label: string;
   level: SkillLevel | null;
   note?: string;
+  teachingMode?: TeachingMode;
+  previousLevel?: SkillLevel | null;
 }
+
+const teachingLabel: Record<TeachingMode, string> = {
+  explain: 'explain first',
+  faded: 'faded example',
+  socratic: 'question first',
+};
 
 function score(skill: SkillMapSkill): string {
   if (skill.level === null) return skill.note ?? 'not checked';
@@ -24,9 +37,15 @@ export function SkillMap({ skills, plain = false }: { skills?: SkillMapSkill[]; 
       <ul className="space-y-3">
         {skills.map((skill) => (
           <li key={skill.id} className="space-y-1">
-            <div className="flex items-baseline justify-between gap-3 text-sm">
-              <span className="min-w-0">{skill.label}</span>
-              <span className="shrink-0 font-mono text-xs tabular-nums">{score(skill)}</span>
+            <div className="flex flex-col gap-0.5 text-sm sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+              <span className="min-w-0 sm:flex-1">{skill.label}</span>
+              <span className="font-mono text-xs leading-5 tabular-nums sm:shrink-0 sm:text-right">
+                {score(skill)}
+                {skill.previousLevel !== undefined && skill.previousLevel !== skill.level
+                  ? ` · was ${skill.previousLevel ?? '—'}`
+                  : ''}
+                {skill.teachingMode ? ` · ${teachingLabel[skill.teachingMode]}` : ''}
+              </span>
             </div>
             <div
               aria-hidden="true"

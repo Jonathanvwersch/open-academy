@@ -52,6 +52,9 @@ export {
   type SkillLevel,
   skillBar,
   skillLevelLabel,
+  type TeachingMode,
+  teachingGuidance,
+  teachingMode,
 } from './skill-map.js';
 export type {
   TutorLessonStage,

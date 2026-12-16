@@ -7,7 +7,13 @@ import {
   startPlacement,
 } from '../placement/diagnostic-commands.js';
 import { memoryStore } from '../store/memory-store.js';
-import { SkillDiagnosticError, saveSkillDiagnostic, updateSkillEvidence } from './commands.js';
+import {
+  readSkillMap,
+  SkillDiagnosticError,
+  saveSkillDiagnostic,
+  updateSkillEvidence,
+} from './commands.js';
+import { applySpacedReview } from './review.js';
 
 const content = loadContentFromDirectory(
   fileURLToPath(new URL('../../../../tests/fixtures/content', import.meta.url)),
@@ -72,11 +78,32 @@ test('a diagnostic returns an honest map and seeds placement for linked topics',
     }),
   ).rejects.toBeInstanceOf(SkillDiagnosticError);
 
-  const raised = await updateSkillEvidence(store, 'learner', now, {
+  const notYet = await updateSkillEvidence(store, 'learner', now, {
     diagnosticId: saved.diagnosticId,
-    probes: [{ skillIds: ['edge'], demonstrates: 4, result: 'correct', help: 'none' }],
+    probes: [
+      { skillIds: ['edge'], demonstrates: 4, result: 'correct', help: 'none', on: '2026-06-01' },
+    ],
   });
-  expect(raised.skills.find((skill) => skill.id === 'edge')?.level).toBe(4);
+  expect(notYet.skills.find((skill) => skill.id === 'edge')?.level).toBe(0);
+  const raised = await updateSkillEvidence(store, 'learner', new Date('2026-06-08T12:00:00Z'), {
+    diagnosticId: saved.diagnosticId,
+    probes: [
+      {
+        skillIds: ['edge'],
+        demonstrates: 4,
+        result: 'correct',
+        help: 'none',
+        phase: 'review',
+        spaced: true,
+        on: '2026-06-08',
+      },
+    ],
+  });
+  expect(raised.skills.find((skill) => skill.id === 'edge')).toMatchObject({
+    level: 4,
+    previousLevel: 0,
+    teachingMode: 'socratic',
+  });
   expect(raised.guidance).toContain('Edge cases');
 
   const command = {
@@ -98,6 +125,69 @@ test('a diagnostic returns an honest map and seeds placement for linked topics',
   if (!next.complete) expect(next.exercise.concept).not.toBe('vectors');
 });
 
+test('a poor spaced review lowers a linked skill by one and records the change', async () => {
+  const store = memoryStore();
+  const saved = await saveSkillDiagnostic(store, 'learner', new Date('2026-06-01T12:00:00Z'), {
+    topic: 'Vectors',
+    skills,
+    probes,
+    complete: true,
+  });
+  await applySpacedReview(store, 'learner', 'vectors', 1, new Date('2026-06-08T12:00:00Z'));
+  const map = await readSkillMap(store, 'learner', await content, {
+    diagnosticId: saved.diagnosticId,
+  });
+  const apply = map.skills.find((skill) => skill.id === 'apply');
+  expect(apply).toMatchObject({ level: 3, previousLevel: 4, teachingMode: 'faded' });
+  expect(map.changes).toEqual([expect.objectContaining({ id: 'apply', from: 4, to: 3 })]);
+});
+
+test('a full practice history does not rewind an earned level', async () => {
+  const store = memoryStore();
+  const saved = await saveSkillDiagnostic(store, 'learner', new Date('2026-06-01T12:00:00Z'), {
+    topic: 'Vectors',
+    skills,
+    probes,
+    complete: true,
+  });
+  await updateSkillEvidence(store, 'learner', new Date('2026-06-01T12:10:00Z'), {
+    diagnosticId: saved.diagnosticId,
+    probes: [
+      { skillIds: ['edge'], demonstrates: 4, result: 'correct', help: 'none', on: '2026-06-01' },
+    ],
+  });
+  await updateSkillEvidence(store, 'learner', new Date('2026-06-08T12:00:00Z'), {
+    diagnosticId: saved.diagnosticId,
+    probes: [
+      {
+        skillIds: ['edge'],
+        demonstrates: 4,
+        result: 'correct',
+        help: 'none',
+        phase: 'review',
+        spaced: true,
+        on: '2026-06-08',
+      },
+    ],
+  });
+  const harderMiss = {
+    skillIds: ['edge'],
+    demonstrates: 5 as const,
+    result: 'incorrect' as const,
+    help: 'none' as const,
+  };
+  for (let batch = 0; batch < 4; batch += 1) {
+    await updateSkillEvidence(store, 'learner', new Date('2026-06-09T12:00:00Z'), {
+      diagnosticId: saved.diagnosticId,
+      probes: Array.from({ length: 8 }, () => harderMiss),
+    });
+  }
+  const map = await readSkillMap(store, 'learner', await content, {
+    diagnosticId: saved.diagnosticId,
+  });
+  expect(map.skills.find((skill) => skill.id === 'edge')?.level).toBe(4);
+});
+
 test('an explanation during practice cannot jump a skill to level 5', async () => {
   const store = memoryStore();
   const saved = await saveSkillDiagnostic(store, 'learner', new Date('2026-06-01T12:00:00Z'), {
@@ -114,5 +204,5 @@ test('an explanation during practice cannot jump a skill to level 5', async () =
     diagnosticId: saved.diagnosticId,
     probes: [{ skillIds: ['apply'], demonstrates: 5, result: 'correct', help: 'explanation' }],
   });
-  expect(practiced.skills.find((skill) => skill.id === 'apply')?.level).toBe(2);
+  expect(practiced.skills.find((skill) => skill.id === 'apply')?.level).toBe(1);
 });

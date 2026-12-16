@@ -95,7 +95,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_progress',
     'View study progress',
-    'Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map.',
+    'Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The skills view includes each level, any recent drop or rise, and the teachingMode to use.',
     z.strictObject({
       view: z
         .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings', 'skills'])

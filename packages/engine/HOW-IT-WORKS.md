@@ -273,8 +273,9 @@ A _withdrawn_ grant gives no credit.
 
 A quick session can gauge 4 to 10 sub-skills with 3 to 5 questions before teaching. The scale is 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, and 5 can teach it or handle an edge case. **[Ours]**
 
-- A correct answer raises a level only as far as the question demonstrates. A hint caps that award at 3. An explanation caps it at 2. An unaided miss does not raise a level. **[Ours]**
-- During the diagnostic, a miss caps a higher correct answer on the same sub-skill, because nothing was taught between the questions. Later practice can raise the level again. A later unaided miss can lower it. **[Ours]**
+- The diagnostic places a starting level in one sitting. A later rise needs two correct answers at the new level. At least one of those is unaided and either from a later day or from spaced review. A hint caps an award at 3. An explanation caps an award at 2. **[Ours]**
+- During the diagnostic, a miss caps a higher correct answer on the same sub-skill, because nothing was taught between the questions. After that, an unaided miss at or below the current level lowers it by one. A miss on a harder question does not. A poor spaced review, rated Again or Hard, also lowers the linked sub-skills by one. The stored level stays put when old practice answers roll off the recent history. **[Ours]**
+- Levels 0 to 2 are taught with a worked example first. Level 3 uses a partial example the learner finishes. Levels 4 and 5 start with a question and hold the answer until the learner asks to be told. **[Ours]**
 - "I don't know" with no correct answer is 0. A wrong attempt with no correct answer is 1. An unchecked sub-skill stays unchecked. **[Ours]**
 - Course topics use the same scale. Lesson viewing is 1. Help or a partial success is at most 3. Independent or retained mastery is 4. Level 5 comes only from an unaided edge-case or teaching answer on a skill diagnostic. A topic with an unchecked dimension is at most 2. **[Ours]**
 - A finished diagnostic can seed placement. A linked topic at 4 or 5 is known and is not asked again. A probed topic below 4 is unknown and is not asked again. Those seeded answers do not count toward the 16-question limit. A course topic linked to the diagnostic is placed out only when every sub-skill is at least 4. **[Ours]**

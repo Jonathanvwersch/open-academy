@@ -1,7 +1,13 @@
 import type { ContentIndex } from '../course/types.js';
 import { courseFoundations } from '../graph/prerequisites.js';
 import type { PlacementState } from '../placement/placement.js';
-import { formatSkillMap, gaugeSkills, type SkillLevel, type SkillProbe } from './gauge.js';
+import {
+  formatSkillMap,
+  gaugeProbes,
+  gaugeSkills,
+  type SkillLevel,
+  type SkillProbe,
+} from './gauge.js';
 import type { SkillDiagnosticState } from './schema.js';
 
 export interface SkillSeed {
@@ -14,11 +20,23 @@ export function skillSeeds(
   diagnostics: readonly { id: string; state: SkillDiagnosticState }[],
   courseTopicIds: ReadonlySet<string>,
 ): SkillSeed[] {
+  const storedByTopic = new Map<string, { diagnosticId: string; levels: SkillLevel[] }>();
   const probesByTopic = new Map<string, { diagnosticId: string; probes: SkillProbe[] }>();
   for (const diagnostic of diagnostics) {
     for (const skill of diagnostic.state.skills) {
       const linkedTopic = skill.topicId;
       if (!linkedTopic || !courseTopicIds.has(linkedTopic)) continue;
+      if (skill.level !== undefined) {
+        const current = storedByTopic.get(linkedTopic) ?? {
+          diagnosticId: diagnostic.id,
+          levels: [],
+        };
+        if (skill.level !== null && skill.level >= 0 && skill.level <= 5) {
+          current.levels.push(skill.level as SkillLevel);
+        }
+        storedByTopic.set(linkedTopic, current);
+        continue;
+      }
       const probes = diagnostic.state.probes
         .filter((probe) => probe.skillIds.includes(skill.id))
         .map((probe) => ({ ...probe, skillIds: [linkedTopic] }));
@@ -30,9 +48,18 @@ export function skillSeeds(
     }
   }
   const seeds: SkillSeed[] = [];
+  for (const [topicId, group] of storedByTopic) {
+    if (group.levels.length === 0) continue;
+    seeds.push({
+      topicId,
+      level: Math.min(...group.levels) as SkillLevel,
+      diagnosticId: group.diagnosticId,
+    });
+  }
   for (const [topicId, group] of probesByTopic) {
-    const level = gaugeSkills([{ id: topicId, label: topicId }], group.probes)[0]?.level;
-    if (level === null || level === undefined) continue;
+    if (storedByTopic.has(topicId)) continue;
+    const level = gaugeProbes(group.probes);
+    if (level === null) continue;
     seeds.push({ topicId, level, diagnosticId: group.diagnosticId });
   }
   for (const diagnostic of diagnostics) {

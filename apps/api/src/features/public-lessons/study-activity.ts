@@ -213,6 +213,7 @@ export async function sessionTurn(
       if (lessonMode === 'teach' && !run.pendingPracticeProblem)
         return ok({
           ...ref,
+          ...(await topicTeaching(learner, conceptId)),
           stage: 'lesson_walkthrough',
           teaching: check.teaching,
           stepProgress: check.stepProgress,
@@ -322,4 +323,31 @@ export async function sessionTurn(
       next: 'submit_project',
     });
   return ok({ ...ref, stage: 'activity', next: 'advance_activity', action: 'complete' });
+}
+
+async function topicTeaching(learner: EngineLearner, conceptId: string) {
+  try {
+    const result = await learner.readSkillMap({});
+    if (result.status >= 400 || !result.body || typeof result.body !== 'object') return {};
+    const skills = (
+      result.body as {
+        skills?: Array<{
+          id: string;
+          topicId?: string;
+          level: number | null;
+          teachingMode?: string;
+          teachingGuidance?: string;
+        }>;
+      }
+    ).skills;
+    const skill = skills?.find((item) => item.topicId === conceptId || item.id === conceptId);
+    if (!skill?.teachingMode) return {};
+    return {
+      skillLevel: skill.level,
+      teachingMode: skill.teachingMode,
+      teachingGuidance: skill.teachingGuidance,
+    };
+  } catch {
+    return {};
+  }
 }
