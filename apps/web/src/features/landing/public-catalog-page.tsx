@@ -14,7 +14,7 @@ export function PublicCatalogPage() {
       <SkipLink />
       <LandingHeader />
       <main className="flex-1" id="main-content">
-        <PageTitle title="Courses" description="More courses coming soon." />
+        <PageTitle title="Courses" />
         <div className="mx-auto grid max-w-[1440px] gap-5 md:grid-cols-2 px-6 py-9 sm:px-8 lg:px-20 lg:py-14">
           <Link
             to={PUBLIC_PATHS.ai}

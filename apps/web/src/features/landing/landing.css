@@ -1,6 +1,20 @@
 html:has(.landing) {
   --landing-deep: #3c4939;
   background-color: var(--landing-deep);
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  html:has(.landing) {
+    scroll-padding-top: 7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing) {
+    scroll-behavior: auto;
+  }
 }
 
 html:has(.landing) > body {
