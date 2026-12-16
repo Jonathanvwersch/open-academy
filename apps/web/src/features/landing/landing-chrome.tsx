@@ -104,40 +104,20 @@ function GitHubStarLink({ onClick }: { onClick?: () => void }) {
 
 function LandingPageLinks({ onSelect }: { onSelect?: () => void }) {
   const pathname = useRouterState({ select: (state) => normalizePath(state.location.pathname) });
-  const inCatalog = pathname === PUBLIC_PATHS.courses || pathname === PUBLIC_PATHS.catalog;
-  const inCourse = pathname === PUBLIC_PATHS.ai || pathname === PUBLIC_PATHS.aiCourses;
-  const inDocs = pathname === PUBLIC_PATHS.docs || pathname.startsWith(PUBLIC_PATHS.docs + '/');
+  const inDocs = pathname === PUBLIC_PATHS.docs || pathname.startsWith(`${PUBLIC_PATHS.docs}/`);
   const navLinkClasses = `${headerFocusClasses} flex min-h-14 items-center font-heading text-3xl md:min-h-10 md:font-sans md:text-base`;
   const activeClasses = 'text-(--landing-bone) underline decoration-2 underline-offset-[6px]';
   const inactiveClasses = 'text-(--landing-subline) hover:text-(--landing-bone)';
 
   return (
-    <>
-      <Link
-        to={PUBLIC_PATHS.about}
-        aria-current={pathname === PUBLIC_PATHS.about ? 'page' : undefined}
-        className={`${navLinkClasses} ${pathname === PUBLIC_PATHS.about ? activeClasses : inactiveClasses}`}
-        onClick={onSelect}
-      >
-        About
-      </Link>
-      <Link
-        to={PUBLIC_PATHS.catalog}
-        aria-current={inCatalog ? 'page' : inCourse ? 'location' : undefined}
-        className={`${navLinkClasses} ${inCatalog || inCourse ? activeClasses : inactiveClasses}`}
-        onClick={onSelect}
-      >
-        Courses
-      </Link>
-      <Link
-        to={PUBLIC_PATHS.docs}
-        aria-current={pathname === PUBLIC_PATHS.docs ? 'page' : inDocs ? 'location' : undefined}
-        className={`${navLinkClasses} ${inDocs ? activeClasses : inactiveClasses}`}
-        onClick={onSelect}
-      >
-        Study in AI Chat
-      </Link>
-    </>
+    <Link
+      to={PUBLIC_PATHS.docs}
+      aria-current={pathname === PUBLIC_PATHS.docs ? 'page' : inDocs ? 'location' : undefined}
+      className={`${navLinkClasses} ${inDocs ? activeClasses : inactiveClasses}`}
+      onClick={onSelect}
+    >
+      Study in AI Chat
+    </Link>
   );
 }
 
@@ -258,9 +238,6 @@ export function LandingFooter() {
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link className={footerLinkClasses} to={PUBLIC_PATHS.docs}>
             Study in AI Chat
-          </Link>
-          <Link className={footerLinkClasses} to={PUBLIC_PATHS.catalog}>
-            Courses
           </Link>
           <a className={footerLinkClasses} href="/privacy-policy">
             Privacy

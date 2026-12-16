@@ -107,7 +107,7 @@ export function DocsIndex() {
   );
 }
 
-function ConnectionSetup() {
+export function ConnectionSetup() {
   const [app, setApp] = useState<(typeof appSetup)[number]>();
   const endpoint = new URL(signInUrl('/api/mcp/study'), window.location.origin);
   const command = app?.command ? `${app.command} ${endpoint.href}` : undefined;
