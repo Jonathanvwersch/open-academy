@@ -32,10 +32,22 @@ test('AI setup shows both options and uses one shared connection picker', async 
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page
-    .getByRole('navigation', { name: 'Footer' })
-    .getByRole('link', { name: 'Study in AI Chat' })
-    .click();
+  const footer = page.getByRole('navigation', { name: 'Footer' });
+  await expect(footer.getByRole('link')).toHaveCount(3);
+  await expect(footer.getByRole('link', { name: 'Courses', exact: true })).toHaveAttribute(
+    'href',
+    '/courses',
+  );
+  await expect(footer.getByRole('link', { name: 'Privacy', exact: true })).toHaveAttribute(
+    'href',
+    '/privacy-policy',
+  );
+  await expect(footer.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute(
+    'href',
+    'https://github.com/Jonathanvwersch/open-academy',
+  );
+  await expect(footer.getByRole('link', { name: 'Study in AI Chat' })).toHaveCount(0);
+  await page.goto('/docs');
   await expect(page).toHaveURL('/docs');
   const builder = page.getByRole('region', { name: 'Build your own course' });
   const study = page.getByRole('region', { name: 'Study a prebuilt course' });
@@ -189,7 +201,15 @@ test('signed-out visitors can navigate to the public courses and how it works pa
   await expect(mainNav.getByRole('link', { name: 'Courses' })).toHaveCount(0);
   await screenshot(page, { path: `${screenshotDir}/catalog-desktop.png` });
   await page.goto('/about');
-  await expect(page.getByRole('heading', { name: 'Why Open Academy?' })).toBeVisible();
+  await expect(page).toHaveURL('/');
+  await expect(
+    page.getByRole('heading', { name: 'The best way to learn anything with AI', level: 1 }),
+  ).toBeVisible();
+  await page.goto('/docs/local');
+  await expect(page).toHaveURL('/docs#build');
+  await expect(
+    page.getByRole('heading', { name: 'Build your own course', level: 2 }),
+  ).toBeVisible();
   await page.goto('/ai');
   await page.getByRole('main').getByRole('link', { name: 'How learning works' }).click();
   await expect(page).toHaveURL('/#how-learning-works');
@@ -383,7 +403,6 @@ test('public pages fit mobile viewports and expose their links through the menu'
     const height = width === 320 ? 640 : 844;
     const pages = {
       '/': 'The best way to learn anything with AI',
-      '/about': 'Why Open Academy?',
       '/ai': aiHeading,
       '/catalog': 'Courses',
       '/privacy-policy': 'Privacy',

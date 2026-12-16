@@ -1,3 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { AboutPage } from '@/features/landing/about-page.js';
-export const Route = createFileRoute('/about')({ component: AboutPage });
+import { createFileRoute, redirect } from '@tanstack/react-router';
+
+export const Route = createFileRoute('/about')({
+  beforeLoad: () => {
+    throw redirect({ to: '/', replace: true });
+  },
+});

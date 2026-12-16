@@ -15,12 +15,19 @@ const resolve = (
   });
 
 describe('resolveHostRoute', () => {
-  it.each(['/', '/courses', '/ai', '/ai/courses/', '/ai/demo', '/catalog', '/how-it-works/'])(
-    'renders public site path %s without auth',
-    (pathname) => {
-      expect(resolve({ role: 'site', pathname })).toEqual({ type: 'render', auth: undefined });
-    },
-  );
+  it.each([
+    '/',
+    '/courses',
+    '/about',
+    '/ai',
+    '/ai/courses/',
+    '/ai/demo',
+    '/catalog',
+    '/docs/local',
+    '/how-it-works/',
+  ])('renders public site path %s without auth', (pathname) => {
+    expect(resolve({ role: 'site', pathname })).toEqual({ type: 'render', auth: undefined });
+  });
 
   it('sends non-public site paths to the app with their search preserved', () => {
     expect(
@@ -104,7 +111,7 @@ describe('resolveHostRoute', () => {
     });
   });
 
-  it.each(['/ai', '/ai/courses', '/ai/demo', '/catalog'])(
+  it.each(['/about', '/ai', '/ai/courses', '/ai/demo', '/catalog', '/docs/local'])(
     'sends app visitors on %s to the public site',
     (pathname) => {
       expect(resolve({ role: 'app', pathname, search: '?ref=launch' })).toEqual({
@@ -115,7 +122,7 @@ describe('resolveHostRoute', () => {
     },
   );
 
-  it.each(['/ai/', '/ai/courses', '/ai/demo/', '/catalog'])(
+  it.each(['/about', '/ai/', '/ai/courses', '/ai/demo/', '/catalog', '/docs/local'])(
     'renders combined-host public page %s before auth',
     (pathname) => {
       expect(resolve({ role: 'combined', pathname })).toEqual({ type: 'render', auth: undefined });

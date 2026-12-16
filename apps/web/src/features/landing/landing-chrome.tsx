@@ -244,9 +244,6 @@ export function LandingFooter() {
           <span>© 2026 Open Academy</span>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <Link className={footerLinkClasses} to={PUBLIC_PATHS.docs}>
-            Study in AI Chat
-          </Link>
           <Link className={footerLinkClasses} to={PUBLIC_PATHS.catalog}>
             Courses
           </Link>
