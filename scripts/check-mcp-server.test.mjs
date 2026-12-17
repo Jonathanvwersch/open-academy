@@ -7,7 +7,7 @@ const server = JSON.parse(readFileSync(new URL('../server.json', import.meta.url
 
 test('server.json matches the official MCP registry schema', () => {
   assert.deepEqual(validateAgainstSchema(server), []);
-  assert.equal(server.name, 'io.github.jonathanvwersch/open-academy');
+  assert.equal(server.name, 'io.github.Jonathanvwersch/open-academy');
   assert.equal(server.remotes[0].type, 'streamable-http');
   assert.equal(server.remotes[0].url, 'https://app.openacademy.dev/api/mcp/study');
   assert.ok(server.description.length <= 100);
