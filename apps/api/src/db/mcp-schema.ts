@@ -1,4 +1,14 @@
-import { boolean, index, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import {
+  boolean,
+  check,
+  index,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from 'drizzle-orm/pg-core';
 import { users } from './account-schema.js';
 
 export const mcpClients = pgTable('mcp_clients', {
@@ -38,6 +48,30 @@ export const mcpGrants = pgTable(
     refreshHash: text('refresh_hash').notNull().unique(),
     accessUntil: timestamp('access_until', { withTimezone: true }).notNull(),
     refreshUntil: timestamp('refresh_until', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow(),
   },
   (table) => [index('mcp_grants_user_idx').on(table.userId)],
+);
+
+export const mcpEvents = pgTable(
+  'mcp_events',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    endpoint: text('endpoint').notNull(),
+    rpcMethod: text('rpc_method'),
+    toolName: text('tool_name'),
+    userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
+    grantId: uuid('grant_id').references(() => mcpGrants.id, { onDelete: 'set null' }),
+    clientName: text('client_name'),
+    userAgent: text('user_agent'),
+    status: integer('status').notNull(),
+    isError: boolean('is_error').notNull().default(false),
+    durationMs: integer('duration_ms'),
+  },
+  (table) => [
+    index('mcp_events_created_at_idx').on(table.createdAt),
+    index('mcp_events_user_idx').on(table.userId),
+    check('mcp_events_endpoint_check', sql`${table.endpoint} in ('public', 'study')`),
+  ],
 );

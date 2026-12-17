@@ -14,6 +14,7 @@ Settings for both options:
 | `OPENAI_MODEL` | no | The tutor's model. |
 | `TUTOR_DAILY_CALL_CAP` | no | Maximum tutor calls per day (default 200). |
 | `CONTENT_DIR` | no | The course pack to load. Defaults to the demo pack in `content/`. |
+| `STATS_TOKEN` | no | Bearer token for `GET /api/admin/stats`. Leave it unset to disable that endpoint. |
 
 Migrations run automatically, so there's no separate database step.
 
@@ -21,7 +22,7 @@ Migrations run automatically, so there's no separate database step.
 
 1. Click **Deploy with Vercel** in the README. Vercel copies the repository to your GitHub account and creates a project.
 2. When it asks for `DATABASE_URL`, create a database at [neon.tech](https://neon.tech) and paste its connection string. Alternatively, add Neon from the project's **Storage** tab, which sets `DATABASE_URL` for you.
-3. Set `GOOGLE_CLIENT_ID`. Set `OPENAI_API_KEY` if you want the tutor.
+3. Set `GOOGLE_CLIENT_ID`. Set `OPENAI_API_KEY` if you want the tutor. Set `STATS_TOKEN` in the production environment to enable `GET /api/admin/stats`.
 4. Deploy. The build runs the migrations, so the database has to be reachable at build time. If Neon gives you a direct (unpooled) connection string as well, set it as `DATABASE_URL_UNPOOLED`, and migrations will use it.
 
 For a split-domain build, set `VITE_SITE_ORIGIN=https://openacademy.dev` and `VITE_APP_ORIGIN=https://app.openacademy.dev`.
