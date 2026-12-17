@@ -18,7 +18,7 @@ export type DraftAccess = {
 };
 
 export function guestAuthoringMessage(origin?: string) {
-  const signUpUrl = origin ? new URL('/login?intent=save', origin).href : '/login?intent=save';
+  const signUpUrl = origin ? new URL('/login', origin).href : '/login';
   return [
     'Sign in or create an account to edit courses.',
     `Open ${signUpUrl} and sign in with Google. A first sign-in creates an account.`,

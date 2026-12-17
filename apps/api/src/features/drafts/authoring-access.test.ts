@@ -44,7 +44,8 @@ test('a guest who tries to author a course gets the sign-up link and reconnect i
               },
       });
       expect(blocked.isError).toBe(true);
-      expect(JSON.stringify(blocked.content)).toContain(`${origin}/login?intent=save`);
+      expect(JSON.stringify(blocked.content)).toContain(`${origin}/login`);
+      expect(JSON.stringify(blocked.content)).not.toContain('intent=save');
       expect(JSON.stringify(blocked.content)).toContain('reconnect this app');
     }
   } finally {

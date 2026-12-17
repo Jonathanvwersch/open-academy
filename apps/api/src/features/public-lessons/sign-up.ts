@@ -19,7 +19,7 @@ const signUpOutput = z.object({
 });
 
 function accountSignUpUrl(origin: string) {
-  return new URL('/login?intent=save', origin).href;
+  return new URL('/login', origin).href;
 }
 
 function studyLinks(origin: string) {

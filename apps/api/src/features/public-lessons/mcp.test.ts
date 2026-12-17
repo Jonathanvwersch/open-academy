@@ -93,7 +93,8 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
         instructions: string;
       };
       expect(new URL(links.studyUrl).pathname).toBe('/api/mcp/study');
-      expect(links.signUpUrl).toBe(new URL('/login?intent=save', links.studyUrl).href);
+      expect(links.signUpUrl).toBe(new URL('/login', links.studyUrl).href);
+      expect(new URL(links.signUpUrl).search).toBe('');
       expect(links.cursorInstallUrl).toBe(cursorInstallUrl(links.studyUrl));
       expect(links.vscodeInstallUrl).toBe(vscodeInstallUrl(links.studyUrl));
       expect(links.instructions).toContain('create an account immediately');
@@ -239,13 +240,12 @@ test('sign_up confirms a Google account and sends a guest to create one', async 
   );
   try {
     expect(guest.getInstructions()).toContain('Call sign_up when the learner wants an account');
-    expect(await guest.callTool({ name: 'sign_up', arguments: {} })).toMatchObject({
-      content: [
-        {
-          text: expect.stringContaining(`${origin}/login?intent=save`),
-        },
-      ],
-    });
+    const guestSignup = JSON.parse(
+      ((await guest.callTool({ name: 'sign_up', arguments: {} })).content as { text: string }[])[0]
+        ?.text ?? '',
+    ) as { signUpUrl: string };
+    expect(new URL(guestSignup.signUpUrl).pathname).toBe('/login');
+    expect(new URL(guestSignup.signUpUrl).search).toBe('');
     const saved = JSON.parse(
       (
         (await account.callTool({ name: 'sign_up', arguments: {} })).content as { text: string }[]

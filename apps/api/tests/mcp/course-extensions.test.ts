@@ -153,7 +153,8 @@ test('MCP extends one learner’s existing course with validated teaching conten
     try {
       const blocked = await call(guest, 'extend_course', plannedExtension);
       expect(blocked.isError).toBe(true);
-      expect(JSON.stringify(blocked.content)).toContain('/login?intent=save');
+      expect(JSON.stringify(blocked.content)).toContain('/login');
+      expect(JSON.stringify(blocked.content)).not.toContain('intent=save');
       expect(JSON.stringify(blocked.content)).toContain('reconnect this app');
     } finally {
       await guest.close();

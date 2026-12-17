@@ -33,11 +33,12 @@ test('an author can revise, preview and export private course drafts', async () 
   try {
     const blocked = await call(guest, 'save_course_draft', { title: 'Guest draft', files: {} });
     expect(blocked.isError).toBe(true);
-    expect(JSON.stringify(blocked.content)).toContain('/login?intent=save');
+    expect(JSON.stringify(blocked.content)).toContain('/login');
+    expect(JSON.stringify(blocked.content)).not.toContain('intent=save');
     expect(JSON.stringify(blocked.content)).toContain('reconnect this app');
     expect(await data(guest, 'sign_up')).toMatchObject({
       signedIn: false,
-      signUpUrl: expect.stringContaining('/login?intent=save'),
+      signUpUrl: expect.stringMatching(/\/login$/),
     });
   } finally {
     await guest.close();
