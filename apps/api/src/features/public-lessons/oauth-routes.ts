@@ -235,7 +235,13 @@ export function registerConnectorConsent(
                     ? html`<p>It can also create and edit courses in your account. Publishing a course still needs your approval in Open Academy.</p><p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`
                     : html`<p class="identity">As a guest, you may lose access to your progress if you clear your browser data or switch devices.</p>`
                 }
-                ${showGoogle ? html`<div id="connector-google">Loading Google sign-in…</div>` : ''}
+                ${
+                  showGoogle
+                    ? html`<h2>Sign in or create an account with Google</h2>
+                        <p class="identity">A first sign-in creates your account.</p>
+                        <div id="connector-google">Loading Google…</div>`
+                    : ''
+                }
                 <form method="post" id="connector-decision">
                   <input type="hidden" name="csrf" value="${csrf}">
                   <button class="${showGoogle ? '' : 'primary'}" name="decision" value="allow">${signedIn ? 'Connect' : 'Connect as guest'}</button>

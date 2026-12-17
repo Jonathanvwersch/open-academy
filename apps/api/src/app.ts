@@ -73,9 +73,6 @@ export function createApp(deps: {
     return contentPromise;
   };
   const mcpPath = '/api/mcp';
-  const mcp = demo
-    ? createPublicLessonsMcp(content, { origin: env.ACADEMY_MCP_ORIGIN })
-    : undefined;
   const clock = deps.authClock ?? (() => new Date());
   const connector = { db: deps.db, origin: env.ACADEMY_MCP_ORIGIN, now: clock, ip: requestIp };
   const publicLimit = rateLimit(180, 60_000);
@@ -104,7 +101,7 @@ export function createApp(deps: {
         async () => {
           const rejected = originRejection(context, true);
           if (rejected) return { response: rejected };
-          if (!mcp) return { response: await context.notFound() };
+          if (!demo) return { response: await context.notFound() };
           if (path === mcpPath) {
             if (!publicLimit(requestIp(context), +clock())) {
               return {
@@ -113,7 +110,11 @@ export function createApp(deps: {
                 }),
               };
             }
-            return { response: await mcp.fetch(context.req.raw) };
+            return {
+              response: await createPublicLessonsMcp(content, {
+                origin: connectorOrigin(context, connector.origin),
+              }).fetch(context.req.raw),
+            };
           }
           const origin = connectorOrigin(context, connector.origin);
           if (!origin) {
@@ -156,6 +157,7 @@ export function createApp(deps: {
           });
           const study = createPublicLessonsMcp(content, {
             origin,
+            signedIn: identity.author,
             study: {
               readPaperPage: async (paperId, page) =>
                 readPaperPage(
@@ -280,7 +282,7 @@ export function createApp(deps: {
       ...deps,
       content,
       loadPaperPdf,
-      publicLessonsMcp: mcp ? mcpPath : undefined,
+      publicLessonsMcp: demo ? mcpPath : undefined,
     }),
   );
 

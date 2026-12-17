@@ -9,7 +9,24 @@ import type { fileChanges } from './schemas.js';
 import { pack, privateLesson, skillMapSnapshot } from './schemas.js';
 
 export class DraftError extends Error {}
-export type DraftAccess = { db: Database; userId: string; author: boolean; now: () => Date };
+export type DraftAccess = {
+  db: Database;
+  userId: string;
+  author: boolean;
+  now: () => Date;
+  origin?: string;
+};
+
+export function guestAuthoringMessage(origin?: string) {
+  const signUpUrl = origin ? new URL('/login', origin).href : '/login';
+  return [
+    'Sign in or create an account to edit courses.',
+    `Open ${signUpUrl} and sign in with Google. A first sign-in creates an account.`,
+    origin ? 'Then reconnect this app so the connection uses your account.' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
 
 function privateLessonTurn(
   lesson: z.infer<typeof privateLesson>,
@@ -31,13 +48,10 @@ function privateLessonTurn(
   };
 }
 
-export function draftLibrary({ db, userId, author, now }: DraftAccess) {
+export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
   const own = (id: string) => and(eq(courseDrafts.id, id), eq(courseDrafts.userId, userId));
   const writeAuthor = () => {
-    if (!author)
-      throw new DraftError(
-        'Sign in to Open Academy and connect this app to your account to edit courses.',
-      );
+    if (!author) throw new DraftError(guestAuthoringMessage(origin));
   };
   async function skillDiagnostic(id: string) {
     const [run] = await db

@@ -133,8 +133,21 @@ a {
   }
 }
 
+.consent h2 {
+  margin: 1.65rem 0 0.35rem;
+  color: inherit;
+  font:
+    600 1.05rem / 1.35 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+}
+
+.consent h2 + .identity {
+  margin-top: 0;
+}
+
 #connector-google {
-  margin-top: 1.65rem;
+  margin-top: 0.85rem;
   min-height: 40px;
 }
 

@@ -31,9 +31,15 @@ test('an author can revise, preview and export private course drafts', async () 
   });
   const guest = await (await connect(app)).open();
   try {
-    expect(
-      (await call(guest, 'save_course_draft', { title: 'Guest draft', files: {} })).isError,
-    ).toBe(true);
+    const blocked = await call(guest, 'save_course_draft', { title: 'Guest draft', files: {} });
+    expect(blocked.isError).toBe(true);
+    expect(JSON.stringify(blocked.content)).toContain('/login');
+    expect(JSON.stringify(blocked.content)).not.toContain('intent=save');
+    expect(JSON.stringify(blocked.content)).toContain('reconnect this app');
+    expect(await data(guest, 'sign_up')).toMatchObject({
+      signedIn: false,
+      signUpUrl: expect.stringMatching(/\/login$/),
+    });
   } finally {
     await guest.close();
   }
@@ -43,6 +49,10 @@ test('an author can revise, preview and export private course drafts', async () 
   const x = await owner.open();
   const y = await other.open();
   try {
+    expect(await data(x, 'sign_up')).toMatchObject({
+      signedIn: true,
+      instructions: expect.stringContaining('already signed in'),
+    });
     const series = { id: 'reading-maps', title: 'Reading maps', position: 1 };
     const lesson = await data(x, 'save_private_lesson', {
       lesson: {
