@@ -8,19 +8,51 @@ import { Logo } from '@/components/ui/logo.js';
 import { demoUrl, hostRole, signInUrl } from '@/lib/site-origins.js';
 import { authQueryOptions } from '../auth/queries.js';
 import { PUBLIC_PATHS } from './public-paths.js';
+import { siteDescription, siteOrigin } from './site-meta.js';
 
 const repository = 'Jonathanvwersch/open-academy';
 export const repositoryUrl = `https://github.com/${repository}`;
 const starCountFormat = new Intl.NumberFormat('en');
 
-export function useDocumentTitle(title: string) {
+function setMeta(attribute: 'name' | 'property', key: string, content: string) {
+  const selector = `meta[${attribute}="${key}"]`;
+  let element = document.head.querySelector(selector);
+  if (!element) {
+    element = document.createElement('meta');
+    element.setAttribute(attribute, key);
+    document.head.appendChild(element);
+  }
+  element.setAttribute('content', content);
+}
+
+export function useDocumentTitle(title: string, path = '/') {
   useEffect(() => {
     const previousTitle = document.title;
     document.title = title;
+    const canonical = new URL(path, siteOrigin).href;
+    const existing = document.head.querySelector('link[rel="canonical"]');
+    const link = existing instanceof HTMLLinkElement ? existing : document.createElement('link');
+    if (!existing) document.head.appendChild(link);
+    link.rel = 'canonical';
+    link.href = canonical;
+    for (const [key, content] of [
+      ['description', siteDescription],
+      ['twitter:title', title],
+      ['twitter:description', siteDescription],
+    ] as const) {
+      setMeta('name', key, content);
+    }
+    for (const [key, content] of [
+      ['og:title', title],
+      ['og:description', siteDescription],
+      ['og:url', canonical],
+    ] as const) {
+      setMeta('property', key, content);
+    }
     return () => {
       document.title = previousTitle;
     };
-  }, [title]);
+  }, [title, path]);
 }
 
 export function SkipLink() {

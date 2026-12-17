@@ -7,7 +7,7 @@ import { PUBLIC_PATHS } from './public-paths.js';
 import './landing.css';
 
 export function PublicCatalogPage() {
-  useDocumentTitle('Courses · Open Academy');
+  useDocumentTitle('Courses · Open Academy', '/courses');
 
   return (
     <div className="landing flex min-h-screen flex-col bg-(--landing-bone) text-(--landing-ink) antialiased">
