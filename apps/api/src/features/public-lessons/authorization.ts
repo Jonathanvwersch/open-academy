@@ -174,10 +174,12 @@ export async function studyIdentity(
       timeZone: users.timezone,
       grant: mcpGrants.id,
       author: sql<boolean>`${users.googleSubject} is not null`,
+      clientName: mcpClients.name,
       publishedCourseIds,
     })
     .from(mcpGrants)
     .innerJoin(users, eq(users.id, mcpGrants.userId))
+    .innerJoin(mcpClients, eq(mcpClients.id, mcpGrants.clientId))
     .where(
       and(
         eq(mcpGrants.accessHash, digest(match[1])),

@@ -1,5 +1,6 @@
 import type { ContentIndex } from '@open-academy/engine';
 import { sql } from 'drizzle-orm';
+import type { Context } from 'hono';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { getCookie, setCookie } from 'hono/cookie';
@@ -7,6 +8,7 @@ import { z } from 'zod';
 import { env } from './config.js';
 import type { Database } from './db/client.js';
 import { drizzleLearnerStore } from './db/learner-store.js';
+import { registerAdminStats } from './features/admin/stats.js';
 import type { GoogleSignIn } from './features/auth/google.js';
 import {
   createAuth,
@@ -24,6 +26,7 @@ import { createPaperPdfLoader } from './features/papers/pdf-loader.js';
 import { readPaperPage } from './features/papers/service.js';
 import { studyIdentity, studyPath } from './features/public-lessons/authorization.js';
 import { createPublicLessonsMcp } from './features/public-lessons/mcp.js';
+import { trackMcpRequest } from './features/public-lessons/mcp-telemetry.js';
 import {
   authorizePath,
   connectorOrigin,
@@ -93,93 +96,108 @@ export function createApp(deps: {
   app.use('/api/*', async (context, next) => {
     const path = context.req.path;
     const isMcp = path === mcpPath || path === studyPath;
-    if (isMcp || !['GET', 'HEAD', 'OPTIONS'].includes(context.req.method)) {
-      const origin = context.req.header('Origin');
-      const site = context.req.header('Sec-Fetch-Site');
-      const requestUrl = new URL(context.req.url);
-      requestUrl.host = context.req.header('Host') ?? requestUrl.host;
-      if (isSecureRequest(context)) requestUrl.protocol = 'https:';
-      if (
-        site === 'cross-site' ||
-        site === 'same-site' ||
-        (site !== 'same-origin' && origin !== undefined && origin !== requestUrl.origin)
-      ) {
-        return context.json(
-          { error: isMcp ? 'Origin is not allowed.' : 'Cross-origin writes are not allowed.' },
-          403,
-        );
-      }
-      if (isMcp) {
-        if (!mcp) return context.notFound();
-        if (path === mcpPath) {
-          if (!publicLimit(requestIp(context), +clock()))
-            return context.json({ error: 'Too many requests.' }, 429, { 'Retry-After': '60' });
-          return mcp.fetch(context.req.raw);
-        }
-        const origin = connectorOrigin(context, connector.origin);
-        if (!origin)
-          return context.json(
-            { error: 'Set ACADEMY_MCP_ORIGIN to enable study connections.' },
-            503,
-          );
-        const identity = await studyIdentity(
-          deps.db,
-          context.req.header('Authorization'),
-          origin + studyPath,
-          clock(),
-        );
-        if (!identity)
-          return context.json({ error: 'Connect your learner to study.' }, 401, {
-            'WWW-Authenticate': `Bearer resource_metadata="${origin}${metadataPath}", scope="study"${context.req.header('Authorization') ? ', error="invalid_token"' : ''}`,
-          });
-        if (!studyLimit(identity.grant, +clock()))
-          return context.json({ error: 'Too many study requests.' }, 429, { 'Retry-After': '60' });
-        const studyBase = async () =>
-          learnerReleaseContent(deps.db, identity.publishedCourseIds, await content());
-        const studyContent = async () =>
-          learnerCourseExtensions(deps.db, identity.id, await studyBase());
-        const studyEngine = createApiEngine({
-          db: deps.db,
-          content: studyContent,
-          tutorEnabled: false,
-        });
-        const study = createPublicLessonsMcp(content, {
-          origin,
-          study: {
-            readPaperPage: async (paperId, page) =>
-              readPaperPage(
-                deps.db,
-                loadPaperPdf,
-                (await studyContent()).papersById.get(paperId),
-                page,
+    if (isMcp) {
+      return trackMcpRequest(
+        deps.db,
+        context.req.raw,
+        path === mcpPath ? 'public' : 'study',
+        async () => {
+          const rejected = originRejection(context, true);
+          if (rejected) return { response: rejected };
+          if (!mcp) return { response: await context.notFound() };
+          if (path === mcpPath) {
+            if (!publicLimit(requestIp(context), +clock())) {
+              return {
+                response: context.json({ error: 'Too many requests.' }, 429, {
+                  'Retry-After': '60',
+                }),
+              };
+            }
+            return { response: await mcp.fetch(context.req.raw) };
+          }
+          const origin = connectorOrigin(context, connector.origin);
+          if (!origin) {
+            return {
+              response: context.json(
+                { error: 'Set ACADEMY_MCP_ORIGIN to enable study connections.' },
+                503,
               ),
-            learner: () =>
-              studyEngine.learner({
-                id: identity.id,
-                timeZone: identity.timeZone,
-                now: clock,
-                random: Math.random,
+            };
+          }
+          const identity = await studyIdentity(
+            deps.db,
+            context.req.header('Authorization'),
+            origin + studyPath,
+            clock(),
+          );
+          if (!identity) {
+            return {
+              response: context.json({ error: 'Connect your learner to study.' }, 401, {
+                'WWW-Authenticate': `Bearer resource_metadata="${origin}${metadataPath}", scope="study"${context.req.header('Authorization') ? ', error="invalid_token"' : ''}`,
               }),
-            activeQuiz: async () =>
-              (
-                await drizzleLearnerStore(deps.db).listTimedQuizRuns(identity.id, { active: true })
-              )[0]?.id,
-          },
-          extend: (server) =>
-            registerDraftTools(
-              server,
-              {
-                db: deps.db,
-                userId: identity.id,
-                author: identity.author,
-                now: clock,
-              },
-              origin,
-              studyBase,
-            ),
-        });
-        return study.fetch(context.req.raw);
-      }
+            };
+          }
+          if (!studyLimit(identity.grant, +clock())) {
+            return {
+              response: context.json({ error: 'Too many study requests.' }, 429, {
+                'Retry-After': '60',
+              }),
+              actor: identity,
+            };
+          }
+          const studyBase = async () =>
+            learnerReleaseContent(deps.db, identity.publishedCourseIds, await content());
+          const studyContent = async () =>
+            learnerCourseExtensions(deps.db, identity.id, await studyBase());
+          const studyEngine = createApiEngine({
+            db: deps.db,
+            content: studyContent,
+            tutorEnabled: false,
+          });
+          const study = createPublicLessonsMcp(content, {
+            origin,
+            study: {
+              readPaperPage: async (paperId, page) =>
+                readPaperPage(
+                  deps.db,
+                  loadPaperPdf,
+                  (await studyContent()).papersById.get(paperId),
+                  page,
+                ),
+              learner: () =>
+                studyEngine.learner({
+                  id: identity.id,
+                  timeZone: identity.timeZone,
+                  now: clock,
+                  random: Math.random,
+                }),
+              activeQuiz: async () =>
+                (
+                  await drizzleLearnerStore(deps.db).listTimedQuizRuns(identity.id, {
+                    active: true,
+                  })
+                )[0]?.id,
+            },
+            extend: (server) =>
+              registerDraftTools(
+                server,
+                {
+                  db: deps.db,
+                  userId: identity.id,
+                  author: identity.author,
+                  now: clock,
+                },
+                origin,
+                studyBase,
+              ),
+          });
+          return { response: await study.fetch(context.req.raw), actor: identity };
+        },
+      );
+    }
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(context.req.method)) {
+      const rejected = originRejection(context, false);
+      if (rejected) return rejected;
       if (
         context.req.raw.body &&
         ![authorizePath, '/api/mcp/oauth/token', '/api/mcp/oauth/revoke'].includes(path)
@@ -194,6 +212,7 @@ export function createApp(deps: {
     }
     await next();
   });
+  registerAdminStats(app, deps.db);
   registerReleaseRoutes(app, deps.db);
   if (demo) registerConnectorDiscovery(app, connector);
   const auth = createAuth({ db: deps.db, auth: deps.auth, now: deps.authClock, demo });
@@ -266,4 +285,22 @@ export function createApp(deps: {
   );
 
   return app;
+}
+
+function originRejection(context: Context<ApiEnv>, mcp: boolean) {
+  const origin = context.req.header('Origin');
+  const site = context.req.header('Sec-Fetch-Site');
+  const requestUrl = new URL(context.req.url);
+  requestUrl.host = context.req.header('Host') ?? requestUrl.host;
+  if (isSecureRequest(context)) requestUrl.protocol = 'https:';
+  if (
+    site === 'cross-site' ||
+    site === 'same-site' ||
+    (site !== 'same-origin' && origin !== undefined && origin !== requestUrl.origin)
+  ) {
+    return context.json(
+      { error: mcp ? 'Origin is not allowed.' : 'Cross-origin writes are not allowed.' },
+      403,
+    );
+  }
 }

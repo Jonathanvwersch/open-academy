@@ -92,7 +92,7 @@ export const xpEventKindEnum = pgEnum('xp_event_kind', [
 
 export { authSessions, googleLoginChallenges, users } from './account-schema.js';
 export { courseDrafts, courseReleases } from './draft-schema.js';
-export { mcpClients, mcpCodes, mcpGrants } from './mcp-schema.js';
+export { mcpClients, mcpCodes, mcpEvents, mcpGrants } from './mcp-schema.js';
 export const sessionActivities = pgTable(
   'session_activities',
   {

@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
+import { Analytics } from '@vercel/analytics/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { trackQueryFreshness } from './app/query-freshness.js';
@@ -79,6 +80,7 @@ window.addEventListener('pointermove', usePointerMotion, { capture: true, passiv
 createRoot(rootElement).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
+      <Analytics />
       <RouterProvider router={router} />
     </QueryClientProvider>
   </StrictMode>,
