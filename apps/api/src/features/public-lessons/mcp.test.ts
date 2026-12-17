@@ -1,9 +1,11 @@
+import { cursorInstallUrl, vscodeInstallUrl } from '@academy/shared/mcp-install';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { expect, test, vi } from 'vitest';
 import { createApp } from '../../app.js';
 import { loadContent } from '../../content/load.js';
 import type { Database } from '../../db/client.js';
 import { createPublicLessonsMcp } from './mcp.js';
+import type { StudyAccess } from './study-activity.js';
 
 const endpoint = new URL('http://localhost/api/mcp');
 const fixture = loadContent('tests/fixtures/content');
@@ -57,6 +59,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(client.getInstructions()).toContain('with no clear time horizon');
       expect(client.getInstructions()).toContain('Keep quick sessions in chat by default');
       expect(client.getInstructions()).toContain(
+        'Call sign_up whenever the learner asks to save progress, resume later, or create a course.',
+      );
+      expect(client.getInstructions()).toContain(
         'activation functions [██░░░░░░░░] 1/5 heard of it',
       );
       expect(client.getInstructions()).not.toContain(
@@ -67,6 +72,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
         'list_courses',
         'list_lessons',
         'read_lesson',
+        'sign_up',
       ]);
       expect(tools.every((tool) => tool.annotations?.readOnlyHint)).toBe(true);
       const { resources } = await client.listResources();
@@ -78,6 +84,20 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(guide.contents[0]).toMatchObject({
         text: expect.stringContaining('Extend an existing course through MCP'),
       });
+      const signup = await client.callTool({ name: 'sign_up', arguments: {} });
+      const links = JSON.parse((signup.content as { text: string }[])[0]?.text ?? '{}') as {
+        studyUrl: string;
+        cursorInstallUrl: string;
+        vscodeInstallUrl: string;
+        signUpUrl: string;
+        instructions: string;
+      };
+      expect(new URL(links.studyUrl).pathname).toBe('/api/mcp/study');
+      expect(links.signUpUrl).toBe(new URL('/login?intent=save', links.studyUrl).href);
+      expect(links.cursorInstallUrl).toBe(cursorInstallUrl(links.studyUrl));
+      expect(links.vscodeInstallUrl).toBe(vscodeInstallUrl(links.studyUrl));
+      expect(links.instructions).toContain('create an account immediately');
+      expect(links.instructions).toContain('connect as a guest');
       const courses = await client.callTool({ name: 'list_courses', arguments: {} });
       expect(courses.content).toMatchObject([
         { type: 'text', text: expect.stringContaining('fixture-course') },
@@ -182,6 +202,76 @@ test('a library outage is recoverable without returning loader diagnostics to th
     expect(retry.structuredContent).toMatchObject({
       courses: expect.arrayContaining([expect.objectContaining({ courseId: 'fixture-course' })]),
     });
+  } finally {
+    await client.close();
+  }
+});
+
+const studyAccess = {
+  learner: () => {
+    throw new Error('unused');
+  },
+  activeQuiz: async () => undefined,
+  readPaperPage: async () => {
+    throw new Error('unused');
+  },
+} satisfies StudyAccess;
+
+async function openDirect(server: ReturnType<typeof createPublicLessonsMcp>, url: string) {
+  const client = new Client({ name: 'academy-signup-test', version: '1.0' });
+  await client.connect(
+    new StreamableHTTPClientTransport(new URL(url), {
+      fetch: (input, init) => server.fetch(new Request(input, init)),
+    }),
+  );
+  return client;
+}
+
+test('sign_up confirms a Google account and sends a guest to create one', async () => {
+  const origin = 'https://academy.example';
+  const guest = await openDirect(
+    createPublicLessonsMcp(() => fixture, { origin, signedIn: false, study: studyAccess }),
+    `${origin}/api/mcp/study`,
+  );
+  const account = await openDirect(
+    createPublicLessonsMcp(() => fixture, { origin, signedIn: true, study: studyAccess }),
+    `${origin}/api/mcp/study`,
+  );
+  try {
+    expect(guest.getInstructions()).toContain('Call sign_up when the learner wants an account');
+    expect(await guest.callTool({ name: 'sign_up', arguments: {} })).toMatchObject({
+      content: [
+        {
+          text: expect.stringContaining(`${origin}/login?intent=save`),
+        },
+      ],
+    });
+    const saved = JSON.parse(
+      (
+        (await account.callTool({ name: 'sign_up', arguments: {} })).content as { text: string }[]
+      )[0]?.text ?? '',
+    );
+    expect(saved).toMatchObject({
+      signedIn: true,
+      instructions: expect.stringContaining('already signed in'),
+    });
+    expect(saved.signUpUrl).toBeUndefined();
+  } finally {
+    await guest.close();
+    await account.close();
+  }
+});
+
+test('sign_up reports a missing study origin instead of inventing links', async () => {
+  const client = await openDirect(
+    createPublicLessonsMcp(() => fixture),
+    endpoint.href,
+  );
+  try {
+    const missing = await client.callTool({ name: 'sign_up', arguments: {} });
+    expect(missing.isError).toBe(true);
+    expect(JSON.stringify(missing.content)).toContain('not configured');
+    expect(JSON.stringify(missing)).not.toContain('cursor.com');
   } finally {
     await client.close();
   }

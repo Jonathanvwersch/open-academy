@@ -44,6 +44,10 @@ test('consent returns the learner to the registered MCP client on approval or ca
       await page.goto(`/api/mcp/oauth/authorize?${query}`);
       const art = page.locator('#connector-art');
       await expect(art.locator('svg').first()).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: 'Sign in or create an account with Google' }),
+      ).toBeVisible();
+      await expect(page.getByText('A first sign-in creates your account.')).toBeVisible();
       if (decision === 'Connect as guest') {
         await page.route(page.url(), (route) => route.fulfill({ status: 503, json: {} }), {
           times: 1,
@@ -72,6 +76,9 @@ test('consent returns the learner to the registered MCP client on approval or ca
         await expect(page.getByRole('status')).toHaveText('Google sign-in could not be verified.');
         await signIn.click();
         await expect(page.getByText('Signed in as', { exact: false })).toBeVisible();
+        await expect(
+          page.getByRole('heading', { name: 'Sign in or create an account with Google' }),
+        ).toHaveCount(0);
         await expect(page).toHaveURL(consentUrl);
         await expect(page.locator('input[name="csrf"]')).not.toHaveValue(formToken);
       }

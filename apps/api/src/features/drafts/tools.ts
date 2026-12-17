@@ -7,7 +7,7 @@ import {
   extendCourse,
   learnerCourseExtensions,
 } from './course-extensions.js';
-import { type DraftAccess, DraftError, draftLibrary } from './library.js';
+import { type DraftAccess, DraftError, draftLibrary, guestAuthoringMessage } from './library.js';
 import {
   enrollPublishedCourse,
   publishedCourseOutline,
@@ -21,7 +21,7 @@ export function registerDraftTools(
   origin: string,
   loadBase: () => Promise<ContentIndex>,
 ) {
-  const library = draftLibrary(access);
+  const library = draftLibrary({ ...access, origin });
   const version = { id: z.uuid(), revision: z.int().positive() };
   const edit = { existing: z.strictObject(version).optional() };
   function tool<T extends z.ZodObject>(
@@ -201,10 +201,7 @@ export function registerDraftTools(
     courseExtensionInput,
     false,
     async ({ courseVersion, ...extension }) => {
-      if (!access.author)
-        throw new DraftError(
-          'Sign in to Open Academy and connect this app to your account to edit courses.',
-        );
+      if (!access.author) throw new DraftError(guestAuthoringMessage(origin));
       return extendCourse(access.db, access.userId, await loadBase(), extension, courseVersion);
     },
   );
