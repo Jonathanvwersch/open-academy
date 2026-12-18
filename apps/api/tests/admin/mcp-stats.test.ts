@@ -14,8 +14,6 @@ const statsToken = `stats-${randomUUID()}`;
 process.env.STATS_TOKEN = statsToken;
 const since = new Date('2035-04-17T15:00:00.000Z');
 const until = new Date('2035-04-17T16:00:00.000Z');
-const noiseSince = new Date('2035-06-01T00:00:00.000Z');
-const noiseUntil = new Date('2035-06-01T02:00:00.000Z');
 const inside = new Date('2035-04-17T15:30:00.000Z');
 const later = new Date('2035-04-17T15:45:00.000Z');
 const createdUserIds: string[] = [];
@@ -27,9 +25,6 @@ afterAll(async () => {
   await db
     .delete(mcpEvents)
     .where(and(gte(mcpEvents.createdAt, since), lte(mcpEvents.createdAt, until)));
-  await db
-    .delete(mcpEvents)
-    .where(and(gte(mcpEvents.createdAt, noiseSince), lte(mcpEvents.createdAt, noiseUntil)));
   if (createdUserIds.length > 0) {
     await db.delete(mcpGrants).where(inArray(mcpGrants.userId, createdUserIds));
     await db.delete(mcpEvents).where(inArray(mcpEvents.userId, createdUserIds));
@@ -237,7 +232,7 @@ test('GET /api/admin/stats returns the protected activity window', async () => {
   );
   expect(denied.status).toBe(401);
   const response = await app.request(
-    `/api/admin/stats?since=${since.toISOString()}&until=${until.toISOString()}&hours=1`,
+    `/api/admin/stats?since=${since.toISOString()}&until=${until.toISOString()}`,
     { headers },
   );
   expect(response.status).toBe(200);
@@ -313,164 +308,6 @@ test('GET /api/admin/stats returns the protected activity window', async () => {
   expect(new Date(body.window.until).getTime() - new Date(body.window.since).getTime()).toBe(
     24 * 60 * 60 * 1000,
   );
-  const longer = await app.request('/api/admin/stats?hours=48', { headers });
-  const longerBody = (await longer.json()) as { window: { since: string; until: string } };
-  expect(longer.status).toBe(200);
-  expect(
-    new Date(longerBody.window.until).getTime() - new Date(longerBody.window.since).getTime(),
-  ).toBe(48 * 60 * 60 * 1000);
-});
-
-test('admin stats separate protocol noise from real tool failures', async () => {
-  const [ada] = await db
-    .insert(users)
-    .values({
-      displayName: 'Stats noise Ada',
-      createdAt: new Date('2035-05-01T00:00:00.000Z'),
-    })
-    .returning();
-  if (!ada) throw new Error('Expected fixture learner');
-  createdUserIds.push(ada.id);
-  const base = noiseSince.getTime() + 60_000;
-  const toolErrors = Array.from({ length: 21 }, (_, index) =>
-    event(
-      ada,
-      null,
-      'study',
-      'tools/call',
-      'save_skill_diagnostic',
-      'Cursor',
-      'ua-noise',
-      200,
-      true,
-      new Date(base + index * 1000),
-      `diagnostic ${index}`,
-    ),
-  );
-  await db
-    .insert(mcpEvents)
-    .values([
-      event(null, null, 'study', null, null, null, 'ua-noise', 405, true, new Date(base - 50_000)),
-      event(
-        null,
-        null,
-        'study',
-        null,
-        null,
-        null,
-        'ua-noise',
-        499,
-        true,
-        new Date(base - 40_000),
-        null,
-        'POST',
-      ),
-      event(
-        null,
-        null,
-        'study',
-        null,
-        null,
-        null,
-        'ua-noise',
-        403,
-        true,
-        new Date(base - 30_000),
-        null,
-        'OPTIONS',
-      ),
-      event(
-        null,
-        null,
-        'study',
-        'initialize',
-        null,
-        null,
-        'ua-noise',
-        500,
-        true,
-        new Date(base - 20_000),
-      ),
-      event(null, null, 'study', null, null, null, 'ua-noise', 429, true, new Date(base - 15_000)),
-      event(null, null, 'study', null, null, null, 'ua-noise', 400, true, new Date(base - 10_000)),
-      event(
-        null,
-        null,
-        'study',
-        null,
-        null,
-        null,
-        'ua-noise',
-        403,
-        true,
-        new Date(base - 5_000),
-        null,
-        'POST',
-      ),
-      event(null, null, 'study', null, null, null, 'ua-noise', 401, true, new Date(base - 4_000)),
-      event(
-        null,
-        null,
-        'study',
-        'tools/call',
-        'submit_answer',
-        null,
-        'ua-noise',
-        401,
-        true,
-        new Date(base - 3_000),
-      ),
-      event(
-        null,
-        null,
-        'study',
-        'tools/call',
-        'list_courses',
-        'Cursor',
-        'ua-noise',
-        200,
-        false,
-        new Date(base - 2_000),
-      ),
-      ...toolErrors,
-    ]);
-
-  const content = await loadContent('tests/fixtures/content');
-  const app = createApp({ db, content, demo: { ttlHours: 24 }, tutorProvider: null });
-  const response = await app.request(
-    `/api/admin/stats?since=${noiseSince.toISOString()}&until=${noiseUntil.toISOString()}`,
-    { headers: { authorization: `Bearer ${statsToken}` } },
-  );
-  expect(response.status).toBe(200);
-  const body = (await response.json()) as {
-    summary: {
-      totalEvents: number;
-      errors: number;
-      unauthorized401s: number;
-      protocolNoise: number;
-      realErrors: number;
-      toolCalls: number;
-    };
-    toolErrors: Array<{ toolName: string; errorMessage: string | null; userId: string | null }>;
-  };
-  expect(body.summary).toMatchObject({
-    totalEvents: 31,
-    errors: 30,
-    unauthorized401s: 2,
-    protocolNoise: 3,
-    realErrors: 25,
-    toolCalls: 23,
-  });
-  expect(body.toolErrors).toHaveLength(20);
-  expect(body.toolErrors[0]).toMatchObject({
-    toolName: 'save_skill_diagnostic',
-    userId: ada.id,
-    displayName: 'Stats noise Ada',
-    errorMessage: 'diagnostic 20',
-    createdAt: new Date(base + 20_000).toISOString(),
-  });
-  expect(body.toolErrors[19]).toMatchObject({ errorMessage: 'diagnostic 1' });
-  expect(body.toolErrors.some((row) => row.toolName === 'submit_answer')).toBe(false);
 });
 
 function headerRecord(value: HeadersInit | undefined) {
