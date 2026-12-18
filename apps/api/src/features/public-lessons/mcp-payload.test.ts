@@ -1,0 +1,178 @@
+import { expect, test } from 'vitest';
+import type { Database } from '../../db/client.js';
+import { sanitizeMcpPayload } from './mcp-payload.js';
+import type { McpEndpoint } from './mcp-telemetry.js';
+import { trackMcpRequest } from './mcp-telemetry.js';
+
+function recordingDb() {
+  const inserted: Array<Record<string, unknown>[]> = [];
+  const db = {
+    insert: () => ({
+      values: async (rows: Record<string, unknown>[]) => {
+        inserted.push(rows);
+      },
+    }),
+  } as unknown as Database;
+  return { db, inserted };
+}
+
+function request(body: unknown) {
+  return new Request('http://localhost/api/mcp', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+test('keeps ordinary tool arguments and redacts nested secrets', () => {
+  const jwt =
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghij1234567890';
+  const lesson = 'Vectors compare measurements.';
+  expect(
+    sanitizeMcpPayload({
+      name: 'read_lesson',
+      arguments: { lessonId: 'vectors', note: lesson },
+    }),
+  ).toEqual({
+    name: 'read_lesson',
+    arguments: { lessonId: 'vectors', note: lesson },
+  });
+  expect(
+    sanitizeMcpPayload({
+      arguments: {
+        note: `login bearer ${jwt} then stop`,
+        nested: {
+          access_token: 'raw-token',
+          apiKey: 'sk-proj-abcdefghijklmnopqrstuvwxyz',
+          refreshToken: { value: 'again' },
+          ok: true,
+        },
+        password: 'hunter2',
+        cookie: 'session=abc',
+        secret: 'hidden',
+        authorization: 'Bearer night-token',
+        github: 'ghp_abcdefghijklmnopqrstuvwxyz',
+        pat: 'github_pat_abcdefghijklmnopqrstuvwxyz',
+        slack: 'xoxb-1234567890-abcdefghij',
+      },
+    }),
+  ).toEqual({
+    arguments: {
+      note: 'login bearer [redacted] then stop',
+      nested: {
+        access_token: '[redacted]',
+        apiKey: '[redacted]',
+        refreshToken: '[redacted]',
+        ok: true,
+      },
+      password: '[redacted]',
+      cookie: '[redacted]',
+      secret: '[redacted]',
+      authorization: '[redacted]',
+      github: '[redacted]',
+      pat: '[redacted]',
+      slack: '[redacted]',
+    },
+  });
+});
+
+test('truncates huge strings and keeps the serialized payload under 32 KB', () => {
+  const huge = 'm'.repeat(9_000);
+  expect(sanitizeMcpPayload(huge)).toBe(`${'m'.repeat(8_000)}[truncated]`);
+  const wide = Object.fromEntries(
+    Array.from({ length: 20 }, (_, index) => [`field${index}`, 'n'.repeat(3_000)]),
+  );
+  const capped = sanitizeMcpPayload(wide);
+  const encoded = JSON.stringify(capped);
+  expect(encoded.length).toBeLessThanOrEqual(32 * 1024);
+  expect(encoded).toContain('[truncated]');
+  expect(encoded).not.toContain('n'.repeat(3_000));
+});
+
+test('stores full params and responses for every non-scanner call on both endpoints', async () => {
+  const { db, inserted } = recordingDb();
+  const methods = [
+    {
+      method: 'initialize',
+      params: { protocolVersion: '2025-06-18', clientInfo: { name: 'Cursor' }, capabilities: {} },
+    },
+    { method: 'tools/call', params: { name: 'read_lesson', arguments: { lessonId: 'vectors' } } },
+    { method: 'tools/list', params: {} },
+    { method: 'prompts/get', params: { name: 'lesson' } },
+    { method: 'resources/read', params: { uri: 'academy://lessons/vectors' } },
+  ];
+  for (const endpoint of ['public', 'study'] as const satisfies readonly McpEndpoint[]) {
+    for (const call of methods) {
+      const id = `${endpoint}-${call.method}`;
+      await trackMcpRequest(
+        db,
+        request({ jsonrpc: '2.0', id, method: call.method, params: call.params }),
+        endpoint,
+        async () => ({
+          actor:
+            endpoint === 'study'
+              ? { id: 'user-1', grant: 'grant-1', clientName: 'Cursor' }
+              : undefined,
+          response: Response.json({ jsonrpc: '2.0', id, result: { ok: call.method } }),
+        }),
+      );
+    }
+  }
+  expect(inserted).toHaveLength(methods.length * 2);
+  for (const [index, row] of inserted.entries()) {
+    const call = methods[index % methods.length];
+    expect(row[0]).toMatchObject({
+      endpoint: index < methods.length ? 'public' : 'study',
+      rpcMethod: call?.method,
+      requestParams: call?.params,
+      responseBody: { jsonrpc: '2.0', result: { ok: call?.method } },
+    });
+  }
+});
+
+test('skips payload storage for unauthenticated 401 and 405 scanner noise', async () => {
+  const { db, inserted } = recordingDb();
+  const secret = 'ghp_abcdefghijklmnopqrstuvwxyz';
+  const body = {
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'tools/call',
+    params: { name: 'read_lesson', arguments: { lessonId: 'vectors', token: secret } },
+  };
+  for (const status of [401, 405]) {
+    await trackMcpRequest(db, request(body), 'study', async () => ({
+      response: Response.json({ error: 'nope', token: secret }, { status }),
+    }));
+  }
+  await trackMcpRequest(db, request(body), 'study', async () => ({
+    actor: { id: 'user-1', grant: 'grant-1', clientName: 'Cursor' },
+    response: Response.json({ error: 'expired', token: secret }, { status: 401 }),
+  }));
+  expect(inserted[0]?.[0]).toMatchObject({ status: 401, requestParams: null, responseBody: null });
+  expect(inserted[1]?.[0]).toMatchObject({ status: 405, requestParams: null, responseBody: null });
+  expect(JSON.stringify(inserted)).not.toContain(secret);
+  expect(inserted[2]?.[0]).toMatchObject({
+    status: 401,
+    requestParams: {
+      name: 'read_lesson',
+      arguments: { lessonId: 'vectors', token: '[redacted]' },
+    },
+    responseBody: { error: 'expired', token: '[redacted]' },
+  });
+});
+
+test('reads a JSON-RPC frame out of a server-sent event response', async () => {
+  const { db, inserted } = recordingDb();
+  const payload = { jsonrpc: '2.0', id: 4, result: { content: [{ type: 'text', text: 'ok' }] } };
+  await trackMcpRequest(
+    db,
+    request({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'list_courses' } }),
+    'public',
+    async () => ({
+      response: new Response(`event: message\ndata: ${JSON.stringify(payload)}\n\n`, {
+        headers: { 'content-type': 'text/event-stream' },
+      }),
+    }),
+  );
+  expect(inserted[0]?.[0]?.responseBody).toEqual(payload);
+});
