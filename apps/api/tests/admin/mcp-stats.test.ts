@@ -78,6 +78,8 @@ test('public and study MCP requests are recorded, including 401s and tool errors
     rpcMethod: 'tools/call',
     toolName: 'read_lesson',
     isError: true,
+    errorMessage: 'Unknown public lesson. Use list_lessons to find a lesson ID.',
+    method: 'POST',
     userId: null,
   });
   const scanner = await db
@@ -85,7 +87,15 @@ test('public and study MCP requests are recorded, including 401s and tool errors
     .from(mcpEvents)
     .where(eq(mcpEvents.userAgent, `${agent}-scanner`));
   expect(scanner).toMatchObject([
-    { endpoint: 'study', rpcMethod: 'tools/list', status: 401, isError: true, userId: null },
+    {
+      endpoint: 'study',
+      rpcMethod: 'tools/list',
+      status: 401,
+      isError: true,
+      errorMessage: 'Connect your learner to study.',
+      method: 'POST',
+      userId: null,
+    },
   ]);
   await db.delete(mcpEvents).where(eq(mcpEvents.userAgent, agent));
   await db.delete(mcpEvents).where(eq(mcpEvents.userAgent, `${agent}-scanner`));
@@ -185,6 +195,7 @@ test('GET /api/admin/stats returns the protected activity window', async () => {
         200,
         true,
         later,
+        'Unknown public lesson. Use list_lessons to find a lesson ID.',
       ),
       event(
         gus,
@@ -240,7 +251,18 @@ test('GET /api/admin/stats returns the protected activity window', async () => {
       newOAuthClients: 1,
       errors: 2,
       unauthorized401s: 1,
+      protocolNoise: 0,
+      realErrors: 1,
     },
+    toolErrors: [
+      {
+        createdAt: later.toISOString(),
+        toolName: 'read_lesson',
+        userId: ada.id,
+        displayName: 'Stats fixture Ada',
+        errorMessage: 'Unknown public lesson. Use list_lessons to find a lesson ID.',
+      },
+    ],
     users: [
       {
         userId: ada.id,
@@ -303,6 +325,8 @@ function event(
   status: number,
   isError: boolean,
   createdAt: Date,
+  errorMessage: string | null = null,
+  method: string | null = 'POST',
 ) {
   return {
     endpoint,
@@ -314,6 +338,8 @@ function event(
     userAgent,
     status,
     isError,
+    errorMessage,
+    method,
     durationMs: 12,
     createdAt,
   };

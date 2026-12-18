@@ -67,6 +67,8 @@ export const mcpEvents = pgTable(
     userAgent: text('user_agent'),
     status: integer('status').notNull(),
     isError: boolean('is_error').notNull().default(false),
+    errorMessage: text('error_message'),
+    method: text('method'),
     durationMs: integer('duration_ms'),
   },
   (table) => [

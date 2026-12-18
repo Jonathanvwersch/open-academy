@@ -12,18 +12,33 @@ const accessSeconds = 3600;
 export const digest = (value: string) => createHash('sha256').update(value).digest('base64url');
 export const secret = () => randomBytes(32).toString('base64url');
 export const loopback = (host: string) => ['localhost', '127.0.0.1', '[::1]'].includes(host);
-export const callback = z
-  .url()
-  .max(2048)
-  .refine((value) => {
-    const url = new URL(value);
-    return (
-      !url.username &&
-      !url.password &&
-      !url.hash &&
-      (url.protocol === 'https:' || (url.protocol === 'http:' && loopback(url.hostname)))
-    );
-  });
+const blockedProtocols = new Set(['javascript:', 'data:', 'vbscript:', 'file:', 'blob:', 'about:']);
+const privateScheme = /^[a-z][a-z0-9+.-]*$/;
+
+// Native apps register private-use schemes (RFC 8252), for example cursor://.
+function allowedCallback(value: string) {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  if (url.username || url.password || url.hash) return false;
+  if (url.protocol === 'https:') return true;
+  if (url.protocol === 'http:') return loopback(url.hostname);
+  if (blockedProtocols.has(url.protocol)) return false;
+  const scheme = url.protocol.endsWith(':') ? url.protocol.slice(0, -1) : url.protocol;
+  if (!privateScheme.test(scheme)) return false;
+  if (url.hostname.length > 0) return true;
+  return url.pathname.length > 1 || (url.pathname.length > 0 && !url.pathname.startsWith('/'));
+}
+
+export const callback = z.url().max(2048).refine(allowedCallback);
+
+export function callbackSource(redirectUri: string) {
+  const url = new URL(redirectUri);
+  return url.protocol === 'http:' || url.protocol === 'https:' ? url.origin : url.protocol;
+}
 export const authorizationRequest = z.object({
   response_type: z.literal('code'),
   client_id: z.uuid(),
