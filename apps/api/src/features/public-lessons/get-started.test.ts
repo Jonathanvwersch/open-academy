@@ -42,6 +42,12 @@ async function expectOnboarding(client: Client, connected: boolean) {
   const startedTool = tools.find((tool) => tool.name === 'get_started');
   expect(startedTool?.description).toBe(getStartedDescription);
   expect(startedTool?.description).not.toMatch(/[:—–]/);
+  expect(tools.map((tool) => tool.name)).toEqual(
+    expect.arrayContaining(['get_started', 'send_feedback']),
+  );
+  for (const name of ['save_skill_diagnostic', 'submit_answer', 'update_skill_evidence']) {
+    expect(instructions.includes(name)).toBe(connected);
+  }
   expect(startedTool?.annotations).toEqual({
     readOnlyHint: true,
     destructiveHint: false,
@@ -60,6 +66,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(script).toContain('list_courses');
   expect(script).toContain('academy://guides/build-a-course');
   expect(script).toContain('course_authoring_guide');
+  expect(script.includes('Call sign_up first')).toBe(!connected);
   expect(script.includes('study_progress')).toBe(connected);
   if (connected) expect(script).toContain('resume where they left off');
   const { prompts } = await client.listPrompts();

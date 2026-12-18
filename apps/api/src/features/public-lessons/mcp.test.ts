@@ -58,14 +58,14 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(client.getInstructions()).toContain('Answer a specific question directly');
       expect(client.getInstructions()).toContain('with no clear time horizon');
       expect(client.getInstructions()).toContain('Keep quick sessions in chat by default');
-      expect(client.getInstructions()).toContain(
-        'Call sign_up whenever the learner asks to save progress, resume later, or create a course.',
-      );
+      expect(client.getInstructions()).toContain('call sign_up first');
+      expect(client.getInstructions()).toContain('Reading does not save progress');
+      expect(client.getInstructions()).not.toContain('save_skill_diagnostic');
+      expect(client.getInstructions()).not.toContain('submit_answer');
+      expect(client.getInstructions()).not.toContain('update_skill_evidence');
+      expect(client.getInstructions()?.length ?? 0).toBeLessThan(2500);
       expect(client.getInstructions()).toContain(
         'Use send_feedback to pass on learner feedback about Open Academy, and to quietly record frustration or confusion you notice.',
-      );
-      expect(client.getInstructions()).toContain(
-        'activation functions [██░░░░░░░░] 1/5 heard of it',
       );
       expect(client.getInstructions()).not.toContain(
         'only if the answer would change what you teach',
@@ -123,9 +123,16 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(links.instructions).toContain('create an account immediately');
       expect(links.instructions).toContain('connect as a guest');
       const courses = await client.callTool({ name: 'list_courses', arguments: {} });
-      expect(courses.content).toMatchObject([
-        { type: 'text', text: expect.stringContaining('fixture-course') },
-      ]);
+      const listed = JSON.parse((courses.content as { text: string }[])[0]?.text ?? '[]') as Array<{
+        courseId: string;
+        lessonCount: number;
+        firstLessonId: string | null;
+        order: number;
+      }>;
+      const fixtureCourse = listed.find((course) => course.courseId === 'fixture-course');
+      expect(fixtureCourse?.lessonCount).toBeGreaterThan(0);
+      expect(fixtureCourse?.firstLessonId).toBe('vectors');
+      expect(listed.map((course) => course.order)).toEqual(listed.map((_, index) => index + 1));
       const matches = await client.callTool({
         name: 'list_lessons',
         arguments: { query: 'VECT', courseId: 'fixture-course' },

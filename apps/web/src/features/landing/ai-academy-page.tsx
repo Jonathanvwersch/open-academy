@@ -19,7 +19,7 @@ const features = [
   {
     title: 'Lessons',
     image: lessonScreenshot,
-    alt: 'Lesson: Dot product and cosine similarity',
+    alt: 'Lesson on dot product and cosine similarity',
     description:
       'Read a worked example, then solve a similar problem. You get feedback as soon as you answer.',
   },
@@ -32,7 +32,7 @@ const features = [
   {
     title: 'Course progress',
     image: courseScreenshot,
-    alt: 'Course page: Machine Learning Foundations unit 1',
+    alt: 'Course page for Machine Learning Foundations unit 1',
     description: 'The course outline shows what you’ve passed and what you can study next.',
   },
 ];
