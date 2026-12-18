@@ -9,16 +9,19 @@ import { courseProgressStatus } from './study-progress-view.js';
 const fixture = loadContent('tests/fixtures/content');
 const ok = (body: unknown) => ({ status: 200 as const, body });
 
-test('unstarted enrollments are not marked active', () => {
+test('unstarted enrollments are enrolled and started courses are active regardless of current', () => {
   expect(
     courseProgressStatus({ status: 'active', topicsDone: 0, topicsTotal: 12, current: true }),
+  ).toBe('enrolled');
+  expect(
+    courseProgressStatus({ status: 'active', topicsDone: 0, topicsTotal: 12, current: false }),
   ).toBe('enrolled');
   expect(
     courseProgressStatus({ status: 'active', topicsDone: 4, topicsTotal: 10, current: true }),
   ).toBe('active');
   expect(
     courseProgressStatus({ status: 'active', topicsDone: 4, topicsTotal: 10, current: false }),
-  ).toBe('enrolled');
+  ).toBe('active');
   expect(
     courseProgressStatus({ status: 'not_started', topicsDone: 0, topicsTotal: 8, current: false }),
   ).toBe('not_started');
@@ -41,39 +44,73 @@ test('plan and reviews share one due count and unstarted courses get a next step
         ],
       }),
     course: async ({ courseId }: { courseId?: string }) =>
-      ok({
-        status: 'active',
-        suggestedNext: [],
-        course: {
-          id: courseId,
-          title: 'Machine Learning Foundations',
-          description: 'Fit models',
-        },
-        courses: [
-          {
-            id: courseId,
-            title: 'Machine Learning Foundations',
-            description: 'Fit models',
-            topicsDone: 0,
-            topicsTotal: 12,
-            active: true,
-            started: true,
-          },
-        ],
-        units: [
-          {
-            topics: [
+      courseId === 'deep-learning'
+        ? ok({
+            status: 'active',
+            suggestedNext: [],
+            course: {
+              id: courseId,
+              title: 'Deep Learning',
+              description: 'Train neural networks',
+            },
+            courses: [
               {
-                conceptId: 'vectors',
-                title: 'Dot product and cosine similarity',
-                hasLesson: true,
-                status: 'not_started',
+                id: courseId,
+                title: 'Deep Learning',
+                description: 'Train neural networks',
+                topicsDone: 4,
+                topicsTotal: 10,
+                active: false,
+                started: true,
               },
             ],
-          },
-        ],
-        foundations: [],
-      }),
+            units: [
+              {
+                topics: [
+                  {
+                    conceptId: 'backprop',
+                    title: 'Backpropagation',
+                    hasLesson: true,
+                    status: 'not_started',
+                  },
+                ],
+              },
+            ],
+            foundations: [],
+          })
+        : ok({
+            status: 'active',
+            suggestedNext: [],
+            course: {
+              id: courseId,
+              title: 'Machine Learning Foundations',
+              description: 'Fit models',
+            },
+            courses: [
+              {
+                id: courseId,
+                title: 'Machine Learning Foundations',
+                description: 'Fit models',
+                topicsDone: 0,
+                topicsTotal: 12,
+                active: true,
+                started: true,
+              },
+            ],
+            units: [
+              {
+                topics: [
+                  {
+                    conceptId: 'vectors',
+                    title: 'Dot product and cosine similarity',
+                    hasLesson: true,
+                    status: 'not_started',
+                  },
+                ],
+              },
+            ],
+            foundations: [],
+          }),
     today: async () =>
       ok({
         dueReviews: 10,
@@ -137,16 +174,18 @@ test('plan and reviews share one due count and unstarted courses get a next step
       topicsDone: 0,
     });
     expect(courses.find((item) => item.id === 'deep-learning')).toMatchObject({
-      status: 'enrolled',
+      status: 'active',
       current: false,
+      topicsDone: 4,
     });
+    expect(courses.find((item) => item.id === 'deep-learning')?.suggestedNext).toBeUndefined();
     expect(courses.find((item) => item.id === 'maths-for-ml')).toMatchObject({
       status: 'not_started',
     });
     expect(courses.find((item) => item.id === 'ml-foundations')?.suggestedNext).toEqual([
       expect.objectContaining({ id: 'ml-foundations' }),
     ]);
-    expect(catalog.suggestedNext.length).toBeGreaterThan(0);
+    expect(catalog.suggestedNext).toEqual([expect.objectContaining({ id: 'ml-foundations' })]);
     expect(catalog.nextStep).toContain('Machine Learning Foundations');
     expect(catalog.nextStep).toContain('not started');
     const detail = await data(client, 'course_progress', { courseId: 'ml-foundations' });
@@ -162,7 +201,13 @@ test('plan and reviews share one due count and unstarted courses get a next step
     expect(detail.nextStep).toBe(
       'Start Machine Learning Foundations with Dot product and cosine similarity.',
     );
-    expect(`${catalog.nextStep} ${detail.nextStep} ${plan.nextStep}`).not.toMatch(/[:—–]/);
+    const activeDetail = await data(client, 'course_progress', { courseId: 'deep-learning' });
+    expect(activeDetail.status).toBe('active');
+    expect(activeDetail.current).toBe(false);
+    expect(activeDetail.nextStep).toBe('Continue Deep Learning. Next is Backpropagation.');
+    expect(
+      `${catalog.nextStep} ${detail.nextStep} ${activeDetail.nextStep} ${plan.nextStep}`,
+    ).not.toMatch(/[:—–]/);
   } finally {
     await client.close();
   }

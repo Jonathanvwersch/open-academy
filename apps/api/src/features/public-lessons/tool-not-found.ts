@@ -35,10 +35,12 @@ export async function enrichUnknownToolResponse(response: Response, tools: reado
   if (!text.includes(' not found')) return response;
   const updated = rewriteUnknownToolMessage(text, tools);
   if (updated === text) return response;
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
   return new Response(updated, {
     status: response.status,
     statusText: response.statusText,
-    headers: response.headers,
+    headers,
   });
 }
 

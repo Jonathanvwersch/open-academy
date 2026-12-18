@@ -28,7 +28,7 @@ export function courseProgressStatus(course: {
   status: string;
   topicsDone: number;
   topicsTotal: number;
-  current: boolean;
+  current?: boolean;
 }): ProgressStatus {
   if (
     course.status === 'completed' ||
@@ -38,8 +38,7 @@ export function courseProgressStatus(course: {
   }
   if (course.status === 'paused') return 'paused';
   if (course.status !== 'active') return 'not_started';
-  if (course.topicsDone <= 0) return 'enrolled';
-  return course.current ? 'active' : 'enrolled';
+  return course.topicsDone <= 0 ? 'enrolled' : 'active';
 }
 
 export async function presentCourseProgress(
@@ -187,6 +186,8 @@ function catalogNextStep(courses: readonly PresentedCourse[]) {
   }
   if (current?.status === 'active') return `Continue ${current.title}.`;
   if (current?.status === 'not_started') return `Start ${current.title}.`;
+  const active = courses.find((course) => course.status === 'active');
+  if (active) return `Continue ${active.title}.`;
   const enrolled = courses.find((course) => course.status === 'enrolled');
   if (enrolled) return `Start ${enrolled.title}. It is enrolled and not started yet.`;
   const first = courses.find((course) => course.status === 'not_started') ?? courses[0];
