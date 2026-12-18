@@ -2,7 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { type ContentIndex, type IndexedLesson, sanitizePageContent } from '@open-academy/engine';
 import { z } from 'zod';
+import type { Database } from '../../db/client.js';
 import { repositoryPath } from '../../paths.js';
+import { registerFeedbackTool } from './feedback-tool.js';
 import { registerSignUpTool } from './sign-up.js';
 import { registerSkillTools } from './skill-tools.js';
 import type { StudyAccess } from './study-activity.js';
@@ -104,6 +106,9 @@ const tutoringMemoryGuidance = [
   'When asked, show what tutoring_memory returns. Let the learner correct, forget or clear their tutoring memory using the same tool.',
 ].join(' ');
 
+const feedbackGuidance =
+  'Use send_feedback to pass on learner feedback about Open Academy, and to quietly record frustration or confusion you notice.';
+
 const learnerOnboarding = [
   'If someone asks to get started with Open Academy without a goal, offer a quick chat session, studying an existing course, or building a new one.',
   'When the learner chooses to build a course, read academy://guides/build-a-course. Ask only for missing details: their goal, starting knowledge, total study time, when they want to finish, and whether they want spaced reviews. If save_skill_diagnostic or read_skill_map already has a diagnostic for this topic, use that map as starting knowledge instead of asking again. Go light on or skip sub-skills at 4 or 5, and teach the weaker ones. Set topicId on each sub-skill that matches a course topic so placement does not test it again. Wait for their answer before drafting an outline. Ask before publishing.',
@@ -119,11 +124,23 @@ export function createPublicLessonsMcp(
     extend,
     origin,
     signedIn = false,
+    db,
+    endpoint,
+    rateLimitKey,
+    userId,
+    grantId,
+    clientName,
   }: {
     study?: StudyAccess;
     extend?: (server: McpServer) => void;
     origin?: string;
     signedIn?: boolean;
+    db?: Database;
+    endpoint?: 'public' | 'study';
+    rateLimitKey?: string;
+    userId?: string | null;
+    grantId?: string | null;
+    clientName?: string | null;
   } = {},
 ) {
   async function loadLibrary() {
@@ -159,9 +176,9 @@ export function createPublicLessonsMcp(
                 lessonWalkthroughGuidance,
                 'For course practice, follow the tutoring guidance returned with each activity. Never submit your own answer for the learner. Continue directly from the question returned by a save. Use next_activity to resume or when the result directs you there. A timed quiz requires explicit readiness. Academy uses its own clock. Use update_study_settings for study time and quiz timing. Use update_tutoring_memory for teaching preferences. When placement results, course progress, or read_skill_map include a skill map, show that map. It uses the same 0-5 scale as a quick session.',
                 'Call sign_up when the learner wants an account, to save progress they can resume later, or to author a course. Share the link it returns with a guest and tell them to reconnect this app after signing in with Google.',
+                feedbackGuidance,
               ].join(' ')
-            : quickStudyGuidance +
-              ' Public reading does not save progress. Call sign_up whenever the learner asks to save progress, resume later, or create a course.',
+            : `${quickStudyGuidance} Public reading does not save progress. Call sign_up whenever the learner asks to save progress, resume later, or create a course. ${feedbackGuidance}`,
         },
       );
       if (study) {
@@ -300,6 +317,15 @@ export function createPublicLessonsMcp(
         },
       );
       registerSignUpTool(server, { origin, account: Boolean(study), signedIn, security });
+      registerFeedbackTool(server, {
+        db,
+        endpoint: endpoint ?? (study ? 'study' : 'public'),
+        rateLimitKey: rateLimitKey ?? 'unknown',
+        userId,
+        grantId,
+        clientName,
+        security,
+      });
       extend?.(server);
       if (study) {
         registerStudyTools(server, study);

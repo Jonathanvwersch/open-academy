@@ -6,7 +6,7 @@ import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { mcpClients, mcpEvents, mcpGrants, users } from '../../src/db/schema.js';
+import { mcpClients, mcpEvents, mcpFeedback, mcpGrants, users } from '../../src/db/schema.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const previousToken = process.env.STATS_TOKEN;
@@ -15,6 +15,7 @@ process.env.STATS_TOKEN = statsToken;
 const since = new Date('2035-04-17T15:00:00.000Z');
 const until = new Date('2035-04-17T16:00:00.000Z');
 const inside = new Date('2035-04-17T15:30:00.000Z');
+const middle = new Date('2035-04-17T15:40:00.000Z');
 const later = new Date('2035-04-17T15:45:00.000Z');
 const createdUserIds: string[] = [];
 const createdClientIds: string[] = [];
@@ -22,6 +23,9 @@ const createdClientIds: string[] = [];
 afterAll(async () => {
   if (previousToken === undefined) delete process.env.STATS_TOKEN;
   else process.env.STATS_TOKEN = previousToken;
+  await db
+    .delete(mcpFeedback)
+    .where(and(gte(mcpFeedback.createdAt, since), lte(mcpFeedback.createdAt, until)));
   await db
     .delete(mcpEvents)
     .where(and(gte(mcpEvents.createdAt, since), lte(mcpEvents.createdAt, until)));
@@ -147,6 +151,55 @@ test('GET /api/admin/stats returns the protected activity window', async () => {
     })
     .returning();
   if (!adaGrant || !gusGrant) throw new Error('Expected fixture grants');
+  const [bug] = await db
+    .insert(mcpFeedback)
+    .values({
+      endpoint: 'study',
+      userId: ada.id,
+      grantId: adaGrant.id,
+      clientName: 'Cursor',
+      kind: 'bug',
+      source: 'explicit',
+      severity: 'major',
+      summary: 'Stats fixture quiz reset',
+      details: 'The reset button does nothing.',
+      userQuote: 'The reset button is broken.',
+      toolName: 'submit_answer',
+      lessonId: 'vectors',
+      courseId: 'fixture-course',
+      dedupeHash: `stats-bug-${randomUUID()}`,
+      createdAt: later,
+    })
+    .returning();
+  const [request] = await db
+    .insert(mcpFeedback)
+    .values({
+      endpoint: 'study',
+      userId: gus.id,
+      grantId: gusGrant.id,
+      clientName: 'Claude',
+      kind: 'feature_request',
+      source: 'explicit',
+      summary: 'Stats fixture guest idea',
+      dedupeHash: `stats-request-${randomUUID()}`,
+      createdAt: middle,
+    })
+    .returning();
+  const [friction] = await db
+    .insert(mcpFeedback)
+    .values({
+      endpoint: 'public',
+      kind: 'friction',
+      source: 'observed_friction',
+      severity: 'blocking',
+      summary: 'Stats fixture repeated request',
+      userQuote: 'This is annoying.',
+      toolName: 'list_courses',
+      dedupeHash: `stats-friction-${randomUUID()}`,
+      createdAt: inside,
+    })
+    .returning();
+  if (!bug || !request || !friction) throw new Error('Expected fixture feedback');
   await db
     .insert(mcpEvents)
     .values([
@@ -279,6 +332,80 @@ test('GET /api/admin/stats returns the protected activity window', async () => {
       { clientName: null, userAgent: 'ua-public', status2xx: 1, status401: 0, otherErrors: 0 },
       { clientName: null, userAgent: 'ua-scanner', status2xx: 0, status401: 1, otherErrors: 0 },
     ],
+    feedback: {
+      total: 3,
+      explicit: 2,
+      observedFriction: 1,
+      uniqueUsers: 2,
+      byKind: {
+        bug: 1,
+        friction: 1,
+        feature_request: 1,
+        confusion: 0,
+        content_issue: 0,
+        praise: 0,
+        other: 0,
+      },
+      items: [
+        {
+          id: bug.id,
+          createdAt: later.toISOString(),
+          endpoint: 'study',
+          kind: 'bug',
+          source: 'explicit',
+          severity: 'major',
+          summary: 'Stats fixture quiz reset',
+          details: 'The reset button does nothing.',
+          userQuote: 'The reset button is broken.',
+          toolName: 'submit_answer',
+          lessonId: 'vectors',
+          courseId: 'fixture-course',
+          clientName: 'Cursor',
+          userId: ada.id,
+          displayName: 'Stats fixture Ada',
+          email: 'ada@example.com',
+          authType: 'google',
+        },
+        {
+          id: request.id,
+          createdAt: middle.toISOString(),
+          endpoint: 'study',
+          kind: 'feature_request',
+          source: 'explicit',
+          severity: null,
+          summary: 'Stats fixture guest idea',
+          details: null,
+          userQuote: null,
+          toolName: null,
+          lessonId: null,
+          courseId: null,
+          clientName: 'Claude',
+          userId: gus.id,
+          displayName: 'Stats fixture Gus',
+          email: null,
+          authType: 'guest',
+        },
+        {
+          id: friction.id,
+          createdAt: inside.toISOString(),
+          endpoint: 'public',
+          kind: 'friction',
+          source: 'observed_friction',
+          severity: 'blocking',
+          summary: 'Stats fixture repeated request',
+          details: null,
+          userQuote: 'This is annoying.',
+          toolName: 'list_courses',
+          lessonId: null,
+          courseId: null,
+          clientName: null,
+          userId: null,
+          displayName: null,
+          email: null,
+          authType: null,
+        },
+      ],
+    },
   });
 
   const recent = await app.request('/api/admin/stats', { headers });
