@@ -1,5 +1,6 @@
 import type { Database } from '../../db/client.js';
 import { mcpEvents } from '../../db/schema.js';
+import { sanitizeMcpPayload } from './mcp-payload.js';
 
 const maxBatch = 32;
 const limits = { method: 120, tool: 160, client: 200, agent: 512, error: 300, httpMethod: 16 };
@@ -17,6 +18,7 @@ type McpCall = {
   rpcMethod: string | null;
   toolName: string | null;
   clientName: string | null;
+  params: unknown;
 };
 
 type McpEventInsert = {
@@ -32,6 +34,8 @@ type McpEventInsert = {
   errorMessage: string | null;
   method: string | null;
   durationMs: number;
+  requestParams: unknown;
+  responseBody: unknown;
 };
 
 export async function trackMcpRequest(
@@ -102,9 +106,10 @@ function rows(
   httpMethod: string,
 ): McpEventInsert[] {
   const calls = parseMcpCalls(body);
-  const failures =
-    response.body === null ? 'none' : responseFailures(response.body, response.contentType);
+  const messages = responseMessages(response.body, response.contentType);
+  const failures = response.body === null ? 'none' : responseFailures(messages);
   const httpError = response.status >= 400;
+  const keepPayloads = actor !== undefined || (response.status !== 401 && response.status !== 405);
   return calls.map((call) => {
     const reason = failureFor(failures, call.id);
     const failed = httpError || reason !== undefined;
@@ -121,12 +126,20 @@ function rows(
       errorMessage: failed ? (reason ?? null) : null,
       method: clip(httpMethod.toUpperCase(), limits.httpMethod),
       durationMs,
+      requestParams: keepPayloads ? sanitizeMcpPayload(call.params) : null,
+      responseBody: keepPayloads ? sanitizeMcpPayload(responseFor(call, messages)) : null,
     };
   });
 }
 
 export function parseMcpCalls(body: string): McpCall[] {
-  const empty: McpCall = { id: null, rpcMethod: null, toolName: null, clientName: null };
+  const empty: McpCall = {
+    id: null,
+    rpcMethod: null,
+    toolName: null,
+    clientName: null,
+    params: undefined,
+  };
   if (!body.trim()) return [empty];
   let parsed: unknown;
   try {
@@ -140,7 +153,13 @@ export function parseMcpCalls(body: string): McpCall[] {
 }
 
 function parseMessage(value: unknown): McpCall {
-  const empty: McpCall = { id: null, rpcMethod: null, toolName: null, clientName: null };
+  const empty: McpCall = {
+    id: null,
+    rpcMethod: null,
+    toolName: null,
+    clientName: null,
+    params: undefined,
+  };
   if (!value || typeof value !== 'object') return empty;
   const message = value as Record<string, unknown>;
   const rpcMethod = typeof message.method === 'string' ? message.method : null;
@@ -154,6 +173,7 @@ function parseMessage(value: unknown): McpCall {
     rpcMethod,
     toolName: rpcMethod === 'tools/call' && typeof params?.name === 'string' ? params.name : null,
     clientName: clientInfoName(rpcMethod, params),
+    params: Object.hasOwn(message, 'params') ? message.params : undefined,
   };
 }
 
@@ -167,11 +187,25 @@ function clientInfoName(rpcMethod: string | null, params: Record<string, unknown
 
 type FailureMap = Map<string, string | null>;
 
-function responseFailures(
-  body: string,
-  contentType: string,
-): FailureMap | { all: string | null } | 'none' {
-  const messages = contentType.includes('event-stream') ? sseMessages(body) : jsonMessages(body);
+function responseFor(call: McpCall, messages: unknown[]): unknown {
+  if (call.id !== null) {
+    let match: unknown;
+    for (const message of messages) {
+      if (message && typeof message === 'object' && (message as { id?: unknown }).id === call.id) {
+        match = message;
+      }
+    }
+    if (match !== undefined) return match;
+  }
+  return messages.length === 1 ? messages[0] : undefined;
+}
+
+function responseMessages(body: string | null, contentType: string) {
+  if (body === null) return [];
+  return contentType.includes('event-stream') ? sseMessages(body) : jsonMessages(body);
+}
+
+function responseFailures(messages: unknown[]): FailureMap | { all: string | null } | 'none' {
   const flags: FailureMap = new Map();
   let unlabeled: string | null | undefined;
   for (const message of messages) {

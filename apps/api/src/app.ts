@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { env } from './config.js';
 import type { Database } from './db/client.js';
 import { drizzleLearnerStore } from './db/learner-store.js';
+import { registerAdminEvents } from './features/admin/events.js';
 import { registerAdminStats } from './features/admin/stats.js';
 import type { GoogleSignIn } from './features/auth/google.js';
 import {
@@ -224,6 +225,7 @@ export function createApp(deps: {
     await next();
   });
   registerAdminStats(app, deps.db);
+  registerAdminEvents(app, deps.db);
   registerReleaseRoutes(app, deps.db);
   if (demo) registerConnectorDiscovery(app, connector);
   const auth = createAuth({ db: deps.db, auth: deps.auth, now: deps.authClock, demo });

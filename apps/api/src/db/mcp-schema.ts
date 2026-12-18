@@ -4,6 +4,7 @@ import {
   check,
   index,
   integer,
+  jsonb,
   pgTable,
   text,
   timestamp,
@@ -70,6 +71,8 @@ export const mcpEvents = pgTable(
     errorMessage: text('error_message'),
     method: text('method'),
     durationMs: integer('duration_ms'),
+    requestParams: jsonb('request_params'),
+    responseBody: jsonb('response_body'),
   },
   (table) => [
     index('mcp_events_created_at_idx').on(table.createdAt),

@@ -1,14 +1,10 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
 import { and, asc, desc, eq, gte, isNotNull, lte, sql } from 'drizzle-orm';
 import type { Context, Hono } from 'hono';
-import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { mcpClients, mcpEvents, mcpFeedback, mcpGrants, users } from '../../db/schema.js';
 import type { ApiEnv } from '../../http/context.js';
+import { iso, statsDenied, statsWindow } from './access.js';
 
-const hourMs = 60 * 60 * 1000;
-const defaultHours = 24;
-const maxHours = defaultHours * 365;
 const feedbackKinds = [
   'bug',
   'friction',
@@ -24,12 +20,8 @@ export function registerAdminStats(app: Hono<ApiEnv>, db: Database) {
 }
 
 async function adminStats(context: Context<ApiEnv>, db: Database) {
-  const expected = process.env.STATS_TOKEN;
-  if (!expected) return context.json({ error: 'Stats are not configured.' }, 503);
-  const provided = bearerToken(context.req.header('Authorization'));
-  if (!provided || !tokenMatches(provided, expected)) {
-    return context.json({ error: 'Unauthorized.' }, 401);
-  }
+  const denied = statsDenied(context);
+  if (denied) return denied;
   const window = statsWindow(
     context.req.query('since'),
     context.req.query('until'),
@@ -56,6 +48,7 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
     feedbackTotals,
     feedbackKindRows,
     feedbackItems,
+    activityRows,
   ] = await Promise.all([
     db
       .select({
@@ -196,6 +189,32 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
       .where(feedbackWindow())
       .orderBy(desc(mcpFeedback.createdAt), desc(mcpFeedback.id))
       .limit(50),
+    db
+      .select({
+        id: mcpEvents.id,
+        createdAt: mcpEvents.createdAt,
+        endpoint: mcpEvents.endpoint,
+        toolName: mcpEvents.toolName,
+        status: mcpEvents.status,
+        isError: mcpEvents.isError,
+        durationMs: mcpEvents.durationMs,
+        errorMessage: mcpEvents.errorMessage,
+        clientName: mcpEvents.clientName,
+        userId: mcpEvents.userId,
+        displayName: users.displayName,
+        email: users.email,
+        authType: sql<'google' | 'guest' | null>`case
+            when ${users.id} is null then null
+            when ${users.googleSubject} is null then 'guest'
+            else 'google'
+          end`,
+        requestParams: mcpEvents.requestParams,
+      })
+      .from(mcpEvents)
+      .leftJoin(users, eq(users.id, mcpEvents.userId))
+      .where(and(inWindow(), eq(mcpEvents.rpcMethod, 'tools/call')))
+      .orderBy(desc(mcpEvents.createdAt), desc(mcpEvents.id))
+      .limit(30),
   ]);
   const summary = totals[0];
   return context.json({
@@ -287,6 +306,22 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
         authType: row.authType,
       })),
     },
+    recentActivity: activityRows.map((row) => ({
+      id: row.id,
+      createdAt: iso(row.createdAt),
+      endpoint: row.endpoint,
+      toolName: row.toolName,
+      status: row.status,
+      isError: row.isError,
+      durationMs: row.durationMs,
+      errorMessage: row.errorMessage,
+      clientName: row.clientName,
+      userId: row.userId,
+      displayName: row.displayName,
+      email: row.email,
+      authType: row.authType,
+      requestParams: row.requestParams ?? null,
+    })),
   });
 }
 
@@ -303,62 +338,6 @@ function feedbackByKind(rows: { kind: string; count: unknown }[]) {
   return byKind;
 }
 
-function statsWindow(
-  sinceValue: string | undefined,
-  untilValue: string | undefined,
-  hoursValue: string | undefined,
-) {
-  const hours = parseHours(hoursValue);
-  if (hoursValue !== undefined && hours === null) {
-    return { error: `hours must be a whole number from 1 to ${maxHours}.` };
-  }
-  const span = (hours ?? defaultHours) * hourMs;
-  if (sinceValue === undefined && untilValue === undefined) {
-    const until = new Date();
-    return { since: new Date(until.getTime() - span), until };
-  }
-  const since = parseBound(sinceValue);
-  const until = parseBound(untilValue);
-  if (sinceValue !== undefined && since === null) {
-    return { error: 'since must be an ISO-8601 timestamp.' };
-  }
-  if (untilValue !== undefined && until === null) {
-    return { error: 'until must be an ISO-8601 timestamp.' };
-  }
-  const end = until ?? new Date();
-  const start = since ?? new Date(end.getTime() - span);
-  if (start.getTime() > end.getTime()) return { error: 'since must be before until.' };
-  return { since: start, until: end };
-}
-
-function parseHours(value: string | undefined): number | null | undefined {
-  if (value === undefined) return undefined;
-  if (!/^[1-9]\d*$/.test(value)) return null;
-  const hours = Number(value);
-  if (!Number.isSafeInteger(hours) || hours > maxHours) return null;
-  return hours;
-}
-
-function parseBound(value: string | undefined): Date | null | undefined {
-  if (value === undefined) return undefined;
-  const datetime = z.iso.datetime({ offset: true }).safeParse(value);
-  if (datetime.success) return new Date(datetime.data);
-  const date = z.iso.date().safeParse(value);
-  if (date.success) return new Date(`${date.data}T00:00:00.000Z`);
-  return null;
-}
-
-function bearerToken(header: string | undefined) {
-  if (!header || header.length > 4096) return undefined;
-  return /^Bearer (\S+)$/i.exec(header)?.[1];
-}
-
-function tokenMatches(provided: string, expected: string) {
-  const left = createHash('sha256').update(provided).digest();
-  const right = createHash('sha256').update(expected).digest();
-  return timingSafeEqual(left, right);
-}
-
 function count(value: unknown) {
   const parsed = typeof value === 'number' ? value : Number(value ?? 0);
   return Number.isFinite(parsed) ? parsed : 0;
@@ -369,9 +348,4 @@ function strings(value: unknown) {
     ? value.filter((item): item is string => typeof item === 'string')
     : [];
   return [...new Set(list)].sort((left, right) => left.localeCompare(right));
-}
-
-function iso(value: unknown) {
-  const date = value instanceof Date ? value : new Date(String(value));
-  return date.toISOString();
 }

@@ -289,7 +289,16 @@ test('GET /api/admin/stats returns the protected activity window', async () => {
     { headers },
   );
   expect(response.status).toBe(200);
-  expect(await response.json()).toEqual({
+  const payload = (await response.json()) as {
+    recentActivity: Array<{
+      toolName: string | null;
+      userId: string | null;
+      isError: boolean;
+      requestParams: unknown;
+    }>;
+  };
+  const { recentActivity, ...statsBody } = payload;
+  expect(statsBody).toEqual({
     window: { since: since.toISOString(), until: until.toISOString() },
     summary: {
       totalEvents: 6,
@@ -429,6 +438,19 @@ test('GET /api/admin/stats returns the protected activity window', async () => {
       ],
     },
   });
+  expect(recentActivity).toHaveLength(4);
+  expect(recentActivity[0]).toMatchObject({
+    toolName: 'read_lesson',
+    userId: ada.id,
+    isError: true,
+    requestParams: null,
+  });
+  expect(recentActivity.map((row) => row.toolName).sort()).toEqual([
+    'list_courses',
+    'list_courses',
+    'list_lessons',
+    'read_lesson',
+  ]);
 
   const recent = await app.request('/api/admin/stats', { headers });
   const body = (await recent.json()) as { window: { since: string; until: string } };

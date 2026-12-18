@@ -82,6 +82,17 @@ test('records initialize, batch tool calls, and JSON-RPC or tool errors', async 
     { rpcMethod: 'tools/call', toolName: 'read_lesson', isError: true, errorMessage: 'missing' },
   ]);
   expect(inserted[0]?.[0]?.durationMs).toEqual(expect.any(Number));
+  expect(inserted[0]?.[0]?.requestParams).toEqual({ clientInfo: { name: 'Cursor' } });
+  expect(inserted[0]?.[0]?.responseBody).toEqual({
+    jsonrpc: '2.0',
+    id: 1,
+    result: { protocolVersion: '2025-06-18' },
+  });
+  expect(inserted[0]?.[1]?.requestParams).toEqual({ name: 'list_courses', arguments: {} });
+  expect(inserted[0]?.[2]?.responseBody).toMatchObject({
+    id: 3,
+    result: { isError: true },
+  });
 });
 
 test('reads tool errors from a streamable HTTP event stream and keeps the body', async () => {
@@ -114,6 +125,8 @@ test('reads tool errors from a streamable HTTP event stream and keeps the body',
       isError: true,
       errorMessage: 'Unknown public lesson.',
       status: 200,
+      requestParams: { name: 'read_lesson' },
+      responseBody: payload,
     },
   ]);
 });
@@ -170,6 +183,8 @@ test('records unauthorized requests, unlabeled RPC errors, and caps large batche
       isError: true,
       errorMessage: 'Connect your learner to study.',
       method: 'GET',
+      requestParams: null,
+      responseBody: null,
     },
   ]);
 
@@ -345,7 +360,14 @@ test('stores a short tool or JSON-RPC reason without request arguments or payloa
   });
   expect(inserted[2]?.[0]).toMatchObject({ isError: true, errorMessage: null });
   expect(inserted[3]?.[0]?.errorMessage).toBe('x'.repeat(300));
-  expect(JSON.stringify(inserted)).not.toContain(secret);
+  expect(JSON.stringify(inserted.flat().map((row) => row.errorMessage))).not.toContain(secret);
+  expect(inserted[0]?.[0]?.requestParams).toEqual({
+    name: 'save_skill_diagnostic',
+    arguments: { answer: secret },
+  });
+  expect(inserted[1]?.[0]?.responseBody).toMatchObject({
+    error: { message: 'Login failed: bearer [redacted]', data: { answer: secret } },
+  });
 });
 
 test('records the HTTP method so protocol noise can be separated later', async () => {
