@@ -285,7 +285,7 @@ export async function answerLessonProblem<S extends PlacementReviewStore>(
       return { kind: 'confirmation_required' as const };
     }
     const exercise = resolveLessonExercise(indexed, joined.problem.seed);
-    if (!exercise) return { kind: 'invalid' as const };
+    if (!exercise) return { kind: 'invalid' as const, feedback: 'Invalid answer' };
     if (input.revealSolution) {
       await tx.patchLessonProblem(userId, joined.run.id, joined.problem.id, {
         answeredAt: now,
@@ -298,7 +298,7 @@ export async function answerLessonProblem<S extends PlacementReviewStore>(
       random: runtime.random,
       requireAnswer: true,
     });
-    if (graded.status !== 'graded') return { kind: 'invalid' as const, graded };
+    if (graded.status !== 'graded') return { kind: 'invalid' as const, feedback: graded.feedback };
     const tutorHelped = await host.hasTutorReply(tx, userId, joined.problem.id);
     const attemptId = runtime.newId();
     const credit = calculateCredit({

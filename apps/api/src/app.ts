@@ -19,6 +19,7 @@ import {
 } from './features/auth/routes.js';
 import { createDemoLearnerResolver } from './features/demo/learner.js';
 import { learnerCourseExtensions } from './features/drafts/course-extensions.js';
+import { draftLibrary } from './features/drafts/library.js';
 import { learnerReleaseContent } from './features/drafts/release-content.js';
 import { registerReleaseRoutes } from './features/drafts/routes.js';
 import { registerDraftTools } from './features/drafts/tools.js';
@@ -156,6 +157,12 @@ export function createApp(deps: {
           content: studyContent,
           tutorEnabled: false,
         });
+        const drafts = {
+          db: deps.db,
+          userId: identity.id,
+          author: identity.author,
+          now: clock,
+        };
         const study = createPublicLessonsMcp(content, {
           origin,
           signedIn: identity.author,
@@ -186,19 +193,10 @@ export function createApp(deps: {
                   active: true,
                 })
               )[0]?.id,
+            duePrivateLessons: () =>
+              draftLibrary({ ...drafts, origin }).dueLessons(identity.timeZone),
           },
-          extend: (server) =>
-            registerDraftTools(
-              server,
-              {
-                db: deps.db,
-                userId: identity.id,
-                author: identity.author,
-                now: clock,
-              },
-              origin,
-              studyBase,
-            ),
+          extend: (server) => registerDraftTools(server, drafts, origin, studyBase),
         });
         return { response: await study.fetch(request), actor: identity };
       });

@@ -96,14 +96,14 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_progress',
     'View study progress',
-    'Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The plan and reviews views share one due-review count. The skills view includes each level, any recent drop or rise, and the teachingMode to use. nextStep is a short recommendation.',
+    'Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The plan and reviews views share one due-review count and include due and overdue private-lesson reviews in privateLessons. Open one with open_draft. The skills view includes each level, any recent drop or rise, and the teachingMode to use. nextStep is a short recommendation.',
     z.strictObject({
       view: z
         .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings', 'skills'])
         .default('progress'),
     }),
     read,
-    (l, { view }) => presentStudyProgress(l, view),
+    (l, { view }) => presentStudyProgress(l, view, access.duePrivateLessons),
   );
   tool(
     'current_lesson',
@@ -136,7 +136,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'submit_answer',
     'Submit an answer',
-    'Grade and save the learner’s own answer using its current target. Submit a clear answer in the same turn unless the learner asks you to hold it. When upNext.canPresentWhileSaving is true, start with the buffered question and save the previous answer in the same turn. If the host waits for the save, use the returned question immediately. Skip standalone submission updates and extra next_activity calls when you already have the question. Treat an early preview as provisional and confirm its target from the result before submitting any answer to it. Follow the returned action on a retry, conflict or activity boundary. For a held lesson check, call hold_lesson_answer and only set confirmed when the learner explicitly says to submit. Record material help with explain_lesson_problem. Use a savedAnswers target to revise a lesson quiz answer on request. Send timed answers immediately.',
+    'Grade and save the learner’s own answer using its current target. For multiple choice, pass each option’s id, never its display label. An unknown id is rejected and lists the valid option ids. Submit a clear answer in the same turn unless the learner asks you to hold it. When upNext.canPresentWhileSaving is true, start with the buffered question and save the previous answer in the same turn. If the host waits for the save, use the returned question immediately. Skip standalone submission updates and extra next_activity calls when you already have the question. Treat an early preview as provisional and confirm its target from the result before submitting any answer to it. Follow the returned action on a retry, conflict or activity boundary. For a held lesson check, call hold_lesson_answer and only set confirmed when the learner explicitly says to submit. Record material help with explain_lesson_problem. Use a savedAnswers target to revise a lesson quiz answer on request. Send timed answers immediately.',
     z.strictObject({ target, answer, confirmed: z.literal(true).optional() }),
     write,
     (l, a) => submit(l, a.target, a.answer, a.confirmed),

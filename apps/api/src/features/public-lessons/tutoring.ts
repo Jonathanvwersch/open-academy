@@ -4,7 +4,7 @@ import type { LessonRunPayload } from '@open-academy/engine/api';
 export const choicePresentationGuidance = [
   'When the chat app offers built-in choice controls, use them for questions with choices and for decisions such as how to study. If unavailable, use a plain text list.',
   'Keep the choices in the returned order and keep each option’s text paired with its label and underlying id. Use the label shown in the payload (A, B, C in display order), or assign letters by list position if none are provided. Never use raw option IDs as display letters.',
-  'Translate the learner’s selected label or widget value to the original option id for submit_answer. For a private lesson, answer_private_lesson takes the selected option’s zero-based position.',
+  'Translate the learner’s selected label or widget value to the original option id for submit_answer. Pass each option’s id, never its display label. For a private lesson, answer_private_lesson accepts the option id (a, b, c), the display letter (A, B, C), or the 0-based index.',
 ].join(' ');
 
 export const lessonWalkthroughGuidance = [

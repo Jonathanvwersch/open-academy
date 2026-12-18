@@ -94,7 +94,14 @@ test('course progress, partial settings and saved lessons follow the authorized 
     expect(preview.question.correctIndex).toBeUndefined();
     expect(preview.upNext).toEqual({
       target: { ...saved, attempt: 2 },
-      question: { prompt: 'At 1:100, how far does 3 cm represent?', options: ['3 m', '30 m'] },
+      question: {
+        prompt: 'At 1:100, how far does 3 cm represent?',
+        options: ['3 m', '30 m'],
+        choices: [
+          { id: 'a', label: 'A', text: '3 m' },
+          { id: 'b', label: 'B', text: '30 m' },
+        ],
+      },
       canPresentWhileSaving: true,
     });
     const answer = { ...saved, attempt: 1, option: 0 };

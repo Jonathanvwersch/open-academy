@@ -4,6 +4,7 @@ import type {
   CourseDetailPayload,
   TodayPayload,
 } from '@open-academy/engine/api';
+import type { StudyAccess } from './study-activity.js';
 
 export type ProgressStatus = 'not_started' | 'enrolled' | 'active' | 'paused' | 'completed';
 type Suggestion = { id: string; title: string; reason: string };
@@ -68,9 +69,12 @@ export async function presentCourseProgress(
 export async function presentStudyProgress(
   learner: EngineLearner,
   view: StudyView,
+  duePrivateLessons?: StudyAccess['duePrivateLessons'],
 ): Promise<EngineResult> {
   if (view === 'courses') return presentCourseProgress(learner);
-  if (view === 'plan' || view === 'reviews') return presentReviewCount(learner, view);
+  if (view === 'plan' || view === 'reviews') {
+    return presentReviewCount(learner, view, duePrivateLessons);
+  }
   const result = await {
     week: () => learner.planWeek(),
     map: () => learner.studyMap(),
@@ -92,25 +96,34 @@ const genericNextStep = {
 async function presentReviewCount(
   learner: Pick<EngineLearner, 'today' | 'reviews' | 'dueReviewCount'>,
   view: 'plan' | 'reviews',
+  loadPrivateLessons?: StudyAccess['duePrivateLessons'],
 ) {
-  const [result, due] = await Promise.all([
+  const [result, due, privateLessons] = await Promise.all([
     view === 'plan' ? learner.today() : learner.reviews(),
     learner.dueReviewCount().catch(() => undefined),
+    loadPrivateLessons ? loadPrivateLessons() : Promise.resolve(undefined),
   ]);
   if (result.status >= 400 || !isRecord(result.body)) return result;
   const count = due ? dueNow(due) : undefined;
+  const privateCount = privateLessons?.length ?? 0;
+  const privateField = privateLessons ? { privateLessons } : {};
   if (view === 'plan') {
-    const dueReviews = count ?? numberField(result.body, 'dueReviews') ?? 0;
-    const body = { ...result.body, dueReviews };
+    const dueReviews = (count ?? numberField(result.body, 'dueReviews') ?? 0) + privateCount;
+    const body = { ...result.body, dueReviews, ...privateField };
     return {
       ...result,
-      body: { ...body, nextStep: planNextStep(body as unknown as TodayPayload) },
+      body: { ...body, nextStep: planNextStep(body as unknown as TodayPayload, privateCount) },
     };
   }
-  const dueCount = count ?? numberField(result.body, 'dueNow') ?? 0;
+  const dueCount = (count ?? numberField(result.body, 'dueNow') ?? 0) + privateCount;
   return {
     ...result,
-    body: { ...result.body, dueNow: dueCount, nextStep: reviewsNextStep(dueCount) },
+    body: {
+      ...result.body,
+      dueNow: dueCount,
+      ...privateField,
+      nextStep: reviewsNextStep(dueCount, privateCount),
+    },
   };
 }
 
@@ -216,14 +229,18 @@ function courseNextStep(
   return lesson ? `Continue ${title}. Next is ${lesson.title}.` : `Continue ${title}.`;
 }
 
-function planNextStep(plan: TodayPayload) {
+function planNextStep(plan: TodayPayload, privateCount = 0) {
   if (plan.activeSessionId) return 'Resume the lesson already in progress.';
-  if (plan.needsCourseChoice || plan.studyCourses.length === 0) {
-    return 'Pick a course and start its first lesson.';
-  }
   if (plan.dueReviews > 0) {
+    if (privateCount > 0 && privateCount === plan.dueReviews) {
+      const reviews = privateCount === 1 ? 'private-lesson review' : 'private-lesson reviews';
+      return `You have ${privateCount} ${reviews} due. Open one with open_draft.`;
+    }
     const reviews = plan.dueReviews === 1 ? 'review' : 'reviews';
     return `You have ${plan.dueReviews} ${reviews} due. Start with today's plan.`;
+  }
+  if (plan.needsCourseChoice || plan.studyCourses.length === 0) {
+    return 'Pick a course and start its first lesson.';
   }
   const course =
     plan.studyCourses.find((item) => item.title === plan.courseTitle) ?? plan.studyCourses[0];
@@ -236,9 +253,13 @@ function planNextStep(plan: TodayPayload) {
     : 'Continue the current course.';
 }
 
-function reviewsNextStep(dueReviews: number) {
+function reviewsNextStep(dueReviews: number, privateCount = 0) {
   if (!Number.isFinite(dueReviews) || dueReviews <= 0) {
     return 'Nothing is due for review. Continue the current course.';
+  }
+  if (privateCount > 0 && privateCount === dueReviews) {
+    const reviews = privateCount === 1 ? 'private-lesson review' : 'private-lesson reviews';
+    return `You have ${privateCount} ${reviews} due. Open one with open_draft.`;
   }
   const reviews = dueReviews === 1 ? 'review' : 'reviews';
   return `You have ${dueReviews} ${reviews} due. Start with the first one.`;

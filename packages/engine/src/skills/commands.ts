@@ -1,13 +1,20 @@
 import type { ContentIndex } from '../course/types.js';
 import { courseFoundations } from '../graph/prerequisites.js';
 import { type PlacementState, placementConceptIds } from '../placement/placement.js';
+import { localDateKey } from '../progress/xp.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
+import {
+  assertDiagnosticProbes,
+  explainSkillRejection,
+  SkillDiagnosticError,
+  skillFailure,
+  stampEvidenceProbe,
+} from './errors.js';
 import {
   applyEvidenceLevels,
   type GaugedSkill,
   gaugeSkills,
   type SkillLevel,
-  type SkillProbe,
   skillLevelLabel,
   skillMapText,
   stampSkillLevels,
@@ -27,7 +34,7 @@ import {
   updateSkillEvidenceInput,
 } from './schema.js';
 
-export class SkillDiagnosticError extends Error {}
+export { SkillDiagnosticError };
 
 export interface SkillLevelChange {
   id: string;
@@ -148,33 +155,6 @@ function retainProbes(probes: SkillDiagnosticState['probes']) {
   return [...diagnostic, ...later];
 }
 
-function assertDiagnosticProbes(skills: SkillDiagnosticState['skills'], probes: SkillProbe[]) {
-  const ids = new Set(skills.map((skill) => skill.id));
-  if (new Set(skills.map((skill) => skill.id)).size !== skills.length) {
-    throw new SkillDiagnosticError('Each sub-skill needs its own id.');
-  }
-  let last = 0;
-  probes.forEach((probe, index) => {
-    if (probe.phase !== 'diagnostic') {
-      throw new SkillDiagnosticError('Diagnostic answers cannot be recorded as practice.');
-    }
-    if (probe.help !== 'none') {
-      throw new SkillDiagnosticError('Do not give hints or explanations during the diagnostic.');
-    }
-    if (probe.skillIds.some((id) => !ids.has(id))) {
-      throw new SkillDiagnosticError('Each answer must name sub-skills from this diagnostic.');
-    }
-    if (index === 0 && probe.demonstrates > 2) {
-      throw new SkillDiagnosticError('Start the diagnostic with an easy question.');
-    }
-    if (probe.demonstrates < last) {
-      throw new SkillDiagnosticError('Ask diagnostic questions from easy to hard.');
-    }
-    last = probe.demonstrates;
-  });
-  if (probes.length > 5) throw new SkillDiagnosticError('A diagnostic has at most 5 questions.');
-}
-
 function parseState(value: unknown, id: string): SkillDiagnosticState {
   const parsed = skillDiagnosticStateSchema.safeParse(value);
   if (!parsed.success) throw new SkillDiagnosticError(`Skill diagnostic ${id} could not be read.`);
@@ -188,17 +168,21 @@ export async function saveSkillDiagnostic(
   body: unknown,
 ): Promise<SkillMapPayload> {
   const input = saveSkillDiagnosticInput.safeParse(body);
-  if (!input.success) throw new SkillDiagnosticError('Send a topic and 4 to 10 sub-skills.');
+  if (!input.success) throw await explainSkillRejection(store, userId, input.error, body);
   return store.transaction(async (tx) => {
     await tx.lockLearner(userId, 'update');
     const existing = input.data.diagnosticId
       ? await loadOwned(tx, userId, input.data.diagnosticId)
       : undefined;
     const skills = input.data.skills ?? existing?.skills;
-    if (!skills)
-      throw new SkillDiagnosticError('Name 4 to 10 sub-skills before the first question.');
+    if (!skills) {
+      throw skillFailure(
+        'Name 4 to 10 sub-skills before the first question. Each id is lowercase kebab-case.',
+        existing,
+      );
+    }
     if (existing && input.data.skills && !sameSkillIds(existing.skills, input.data.skills)) {
-      throw new SkillDiagnosticError('Keep the same sub-skill ids for this diagnostic.');
+      throw skillFailure('Keep the same sub-skill ids for this diagnostic.', existing);
     }
     const probes = (input.data.probes ?? []).map((probe) => ({
       ...probe,
@@ -208,14 +192,15 @@ export async function saveSkillDiagnostic(
     const diagnosticProbes = input.data.probes
       ? probes
       : (existing?.probes.filter((probe) => probe.phase === 'diagnostic') ?? []);
-    assertDiagnosticProbes(skills, diagnosticProbes);
+    assertDiagnosticProbes(input.data.topic, skills, diagnosticProbes);
     const complete = Boolean(input.data.complete || diagnosticProbes.length >= 5);
     if (complete && (diagnosticProbes.length < 3 || diagnosticProbes.length > 5)) {
-      throw new SkillDiagnosticError('Finish the diagnostic with 3 to 5 questions.');
+      throw skillFailure('Finish the diagnostic with 3 to 5 questions.', existing);
     }
     if (existing?.complete && input.data.probes) {
-      throw new SkillDiagnosticError(
+      throw skillFailure(
         'This diagnostic is finished. Record later evidence with update_skill_evidence.',
+        existing,
       );
     }
     const savedProbes = [...diagnosticProbes, ...later];
@@ -260,21 +245,26 @@ export async function updateSkillEvidence(
   userId: string,
   now: Date,
   body: unknown,
+  timeZone = 'UTC',
 ): Promise<SkillMapPayload> {
   const input = updateSkillEvidenceInput.safeParse(body);
-  if (!input.success) throw new SkillDiagnosticError('Send the diagnostic id and the new answers.');
+  if (!input.success) throw await explainSkillRejection(store, userId, input.error, body);
+  const today = localDateKey(now, timeZone);
   return store.transaction(async (tx) => {
     await tx.lockLearner(userId, 'update');
     const state = await loadOwned(tx, userId, input.data.diagnosticId);
     if (!state.complete) {
-      throw new SkillDiagnosticError('Finish the diagnostic before recording practice.');
+      throw skillFailure(
+        'Finish the diagnostic before recording practice. Call save_skill_diagnostic with this diagnosticId and 3 to 5 questions, then set complete.',
+        state,
+      );
     }
     const incoming = input.data.probes.map((probe) =>
-      skillProbeSchema.parse({ ...probe, phase: probe.phase ?? 'practice' }),
+      skillProbeSchema.parse(stampEvidenceProbe(probe, today)),
     );
     const ids = new Set(state.skills.map((skill) => skill.id));
     if (incoming.some((probe) => probe.skillIds.some((id) => !ids.has(id)))) {
-      throw new SkillDiagnosticError('Each answer must name sub-skills from this diagnostic.');
+      throw skillFailure('Each answer must name sub-skills from this diagnostic.', state);
     }
     const previous = gaugeSkills(state.skills, state.probes);
     const next: SkillDiagnosticState = {

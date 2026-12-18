@@ -1,11 +1,25 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
-import { onScreenOptions } from '@open-academy/engine/api';
+import { onScreenOptions, screenChoices } from '@open-academy/engine/api';
 import { z } from 'zod';
 import type { StudyAccess } from './study-activity.js';
 import { guidedResult } from './tutoring.js';
 
 const output = z.object({ data: z.unknown() });
+
+function hasOptionId(option: unknown): option is { id: string } {
+  return Boolean(
+    option && typeof option === 'object' && 'id' in option && typeof option.id === 'string',
+  );
+}
+
+function labeledChoices(value: unknown[], exerciseId: string) {
+  if (value.every(hasOptionId)) return screenChoices(value, exerciseId);
+  return onScreenOptions(value, exerciseId).map((option, index) => ({
+    label: String.fromCharCode(65 + index),
+    ...(option && typeof option === 'object' ? option : { text: option }),
+  }));
+}
 export const read = {
   readOnlyHint: true,
   destructiveHint: false,
@@ -25,10 +39,7 @@ function toolResult(result: EngineResult) {
       this.id &&
       this.prompt
     )
-      return onScreenOptions(value, this.id).map((option, index) => ({
-        label: String.fromCharCode(65 + index),
-        ...option,
-      }));
+      return labeledChoices(value, String(this.id));
     return value;
   });
   return {

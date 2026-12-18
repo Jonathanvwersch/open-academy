@@ -213,6 +213,74 @@ test('plan and reviews share one due count and unstarted courses get a next step
   }
 });
 
+test('plan and reviews include duePrivateLessons in shared count and nextStep', async () => {
+  const duePrivate = [
+    {
+      id: 'draft-1',
+      title: 'Scale maps',
+      revision: 1,
+      dueAt: '2026-06-01T12:00:00Z',
+      overdue: true,
+      next: 'open_draft' as const,
+      arguments: { id: 'draft-1' },
+    },
+  ];
+  let courseDue = 0;
+  const learner = {
+    today: async () =>
+      ok({
+        dueReviews: 0,
+        courseTitle: '',
+        unitTitle: '',
+        needsCourseChoice: true,
+        activeSessionId: null,
+        studyCourses: [],
+      }),
+    dueReviewCount: async () => ok({ dueNow: courseDue }),
+    reviews: async () => ok({ dueNow: 0, topics: [], upcoming: [] }),
+  } as unknown as EngineLearner;
+  const server = createPublicLessonsMcp(() => fixture, {
+    origin: 'https://academy.example',
+    study: {
+      learner: () => learner,
+      activeQuiz: async () => undefined,
+      readPaperPage: async () => {
+        throw new Error('unused');
+      },
+      duePrivateLessons: async () => duePrivate,
+    },
+  });
+  const client = new Client({ name: 'private-review-test', version: '1.0' });
+  await client.connect(
+    new StreamableHTTPClientTransport(new URL('https://academy.example/api/mcp/study'), {
+      fetch: (input, init) => server.fetch(new Request(input, init)),
+    }),
+  );
+  try {
+    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    expect(plan.dueReviews).toBe(1);
+    expect(reviews.dueNow).toBe(1);
+    expect(plan.privateLessons).toEqual(duePrivate);
+    expect(reviews.privateLessons).toEqual(duePrivate);
+    expect(reviews.nextStep).not.toContain('Nothing is due for review');
+    expect(reviews.nextStep).toContain('open_draft');
+    expect(plan.nextStep).toContain('open_draft');
+    expect(`${plan.nextStep} ${reviews.nextStep}`).not.toMatch(/[:—–]/);
+
+    courseDue = 2;
+    const combinedPlan = await data(client, 'study_progress', { view: 'plan' });
+    const combinedReviews = await data(client, 'study_progress', { view: 'reviews' });
+    expect(combinedPlan.dueReviews).toBe(3);
+    expect(combinedReviews.dueNow).toBe(3);
+    expect(combinedPlan.nextStep).toContain('3');
+    expect(combinedReviews.nextStep).toContain('3');
+    expect(`${combinedPlan.nextStep} ${combinedReviews.nextStep}`).not.toMatch(/[:—–]/);
+  } finally {
+    await client.close();
+  }
+});
+
 function course(
   id: string,
   title: string,
@@ -236,6 +304,7 @@ type Payload = {
   dueReviews: number;
   dueNow: number;
   nextStep: string;
+  privateLessons?: Array<Record<string, unknown>>;
   status: string;
   current: boolean;
   suggestedNext: Array<{ id: string; title: string; reason: string }>;

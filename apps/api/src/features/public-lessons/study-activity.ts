@@ -4,10 +4,21 @@ import { lessonQuizTurn } from './lesson-quiz-turn.js';
 import { sessionQuestionTurn } from './session-question-turn.js';
 import { tutoring } from './tutoring.js';
 
+export type DuePrivateLesson = {
+  id: string;
+  title: string;
+  revision: number;
+  dueAt: string;
+  overdue: boolean;
+  next: 'open_draft';
+  arguments: { id: string };
+};
+
 export type StudyAccess = {
   learner: () => EngineLearner;
   activeQuiz: () => Promise<string | undefined>;
   readPaperPage: (paperId: string, page: number) => Promise<EngineResult>;
+  duePrivateLessons?: () => Promise<DuePrivateLesson[]>;
 };
 const ok = (body: unknown): EngineResult => ({ status: 200, body });
 

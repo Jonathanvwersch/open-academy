@@ -55,6 +55,7 @@ The learner does the steps in order. Each step has a worked example, then questi
 - Courses can enable `application_practice`. On the second answer of a streak the learner must solve a standalone difficulty-2 or harder problem when the step has one. The engine prefers doing a calculation or tracing code, then applying the idea to a decision. Tutor help on this problem keeps the first correct answer and offers another application. Previously recorded steps retain the rule in force when their questions were served. **[Ours]**
 - Questions get harder after a correct answer and easier after a wrong answer.
 - Text answers ignore case and extra spaces by default. An exercise that asks for exact text, such as a tool call, checks case and the text within the answer. Numeric answers accept both minus-sign forms, `-` and `−`. **[Ours]**
+- A multiple-choice answer is graded only when every selection is an option id. A display letter or any other value is rejected and not scored. **[Ours]**
 - Each passed step earns 15 XP. **[Ours]**
 - After 3 wrong answers on one step, the lesson stops. **[MA]** (the number 3 is ours) The learner can try the lesson again the next day.
 - If the lesson stops again at the same step or an earlier step, the engine opens a review for each key prerequisite of that step. **[MA]** The lesson stays locked until those reviews are done.
@@ -273,7 +274,7 @@ A _withdrawn_ grant gives no credit.
 
 A quick session can gauge 4 to 10 sub-skills with 3 to 5 questions before teaching. The scale is 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, and 5 can teach it or handle an edge case. **[Ours]**
 
-- The diagnostic places a starting level in one sitting. A later rise needs two correct answers at the new level. At least one of those is unaided and either from a later day or from spaced review. A hint caps an award at 3. An explanation caps an award at 2. **[Ours]**
+- The diagnostic places a starting level in one sitting. A later rise needs two correct answers at the new level. At least one of those is unaided and either from a later local day or from spaced review. An omitted day uses the learner's local calendar day. A hint caps an award at 3. An explanation caps an award at 2. **[Ours]**
 - During the diagnostic, a miss caps a higher correct answer on the same sub-skill, because nothing was taught between the questions. After that, an unaided miss at or below the current level lowers it by one. A miss on a harder question does not. A poor spaced review, rated Again or Hard, also lowers the linked sub-skills by one. The stored level stays put when old practice answers roll off the recent history. **[Ours]**
 - Levels 0 to 2 are taught with a worked example first. Level 3 uses a partial example the learner finishes. Levels 4 and 5 start with a question and hold the answer until the learner asks to be told. **[Ours]**
 - "I don't know" with no correct answer is 0. A wrong attempt with no correct answer is 1. An unchecked sub-skill stays unchecked. **[Ours]**
