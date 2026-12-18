@@ -2,7 +2,7 @@ import type { Database } from '../../db/client.js';
 import { mcpEvents } from '../../db/schema.js';
 
 const maxBatch = 32;
-const limits = { method: 120, tool: 160, client: 200, agent: 512 };
+const limits = { method: 120, tool: 160, client: 200, agent: 512, error: 300, httpMethod: 16 };
 
 export type McpEndpoint = 'public' | 'study';
 
@@ -29,6 +29,8 @@ type McpEventInsert = {
   userAgent: string | null;
   status: number;
   isError: boolean;
+  errorMessage: string | null;
+  method: string | null;
   durationMs: number;
 };
 
@@ -46,7 +48,15 @@ export async function trackMcpRequest(
     const captured = await captureBody(request, outcome.response);
     await insertEvents(
       db,
-      rows(endpoint, await body, userAgent, outcome.actor, captured, elapsed(started)),
+      rows(
+        endpoint,
+        await body,
+        userAgent,
+        outcome.actor,
+        captured,
+        elapsed(started),
+        request.method,
+      ),
     );
     return captured.response;
   } catch (error) {
@@ -59,6 +69,7 @@ export async function trackMcpRequest(
         undefined,
         { status: 500, body: null, contentType: '' },
         elapsed(started),
+        request.method,
       ),
     );
     throw error;
@@ -88,16 +99,15 @@ function rows(
   actor: McpRequestActor | undefined,
   response: { status: number; body: string | null; contentType: string },
   durationMs: number,
+  httpMethod: string,
 ): McpEventInsert[] {
   const calls = parseMcpCalls(body);
-  const flags = response.body === null ? 'none' : errorFlags(response.body, response.contentType);
+  const failures =
+    response.body === null ? 'none' : responseFailures(response.body, response.contentType);
   const httpError = response.status >= 400;
   return calls.map((call) => {
-    const flagged =
-      flags !== 'none' &&
-      flags !== 'all' &&
-      call.id !== null &&
-      flags.get(String(call.id)) === true;
+    const reason = failureFor(failures, call.id);
+    const failed = httpError || reason !== undefined;
     return {
       endpoint,
       rpcMethod: clip(call.rpcMethod, limits.method),
@@ -107,7 +117,9 @@ function rows(
       clientName: clip(call.clientName ?? actor?.clientName ?? null, limits.client),
       userAgent,
       status: response.status,
-      isError: httpError || flags === 'all' || flagged,
+      isError: failed,
+      errorMessage: failed ? (reason ?? null) : null,
+      method: clip(httpMethod.toUpperCase(), limits.httpMethod),
       durationMs,
     };
   });
@@ -153,31 +165,97 @@ function clientInfoName(rpcMethod: string | null, params: Record<string, unknown
   return typeof name === 'string' ? name : null;
 }
 
-function errorFlags(body: string, contentType: string): Map<string, boolean> | 'all' | 'none' {
+type FailureMap = Map<string, string | null>;
+
+function responseFailures(
+  body: string,
+  contentType: string,
+): FailureMap | { all: string | null } | 'none' {
   const messages = contentType.includes('event-stream') ? sseMessages(body) : jsonMessages(body);
-  const flags = new Map<string, boolean>();
-  let unlabeledError = false;
+  const flags: FailureMap = new Map();
+  let unlabeled: string | null | undefined;
   for (const message of messages) {
     if (!message || typeof message !== 'object') continue;
     const record = message as Record<string, unknown>;
-    const failed = messageFailed(record);
+    const reason = failureReason(record);
+    if (reason === undefined) continue;
     const id = record.id;
-    if (typeof id === 'string' || typeof id === 'number') flags.set(String(id), failed);
-    else if (failed) unlabeledError = true;
+    if (typeof id === 'string' || typeof id === 'number') flags.set(String(id), reason);
+    else if (unlabeled === undefined) unlabeled = reason;
   }
-  if (unlabeledError && flags.size === 0) return 'all';
+  if (unlabeled !== undefined && flags.size === 0) return { all: unlabeled };
   if (flags.size === 0) return 'none';
   return flags;
 }
 
-function messageFailed(record: Record<string, unknown>) {
-  if (record.error != null) return true;
+function failureFor(
+  failures: FailureMap | { all: string | null } | 'none',
+  id: string | number | null,
+): string | null | undefined {
+  if (failures === 'none') return undefined;
+  if ('all' in failures) return failures.all;
+  if (id === null) return undefined;
+  return failures.get(String(id));
+}
+
+function failureReason(record: Record<string, unknown>): string | null | undefined {
+  if (record.error != null) return jsonRpcReason(record.error);
   const result = record.result;
-  return (
+  if (
     result != null &&
     typeof result === 'object' &&
     (result as { isError?: unknown }).isError === true
-  );
+  ) {
+    return toolReason(result);
+  }
+  return undefined;
+}
+
+function jsonRpcReason(error: unknown): string | null {
+  if (typeof error === 'string') return sanitizeReason(error);
+  if (!error || typeof error !== 'object') return null;
+  const message = (error as { message?: unknown }).message;
+  return typeof message === 'string' ? sanitizeReason(message) : null;
+}
+
+function toolReason(result: object): string | null {
+  const content = (result as { content?: unknown }).content;
+  if (!Array.isArray(content)) return null;
+  const text = content
+    .flatMap((part) => {
+      if (!part || typeof part !== 'object') return [];
+      const value = (part as { text?: unknown }).text;
+      return typeof value === 'string' ? [value] : [];
+    })
+    .join('\n')
+    .trim();
+  if (!text) return null;
+  const structured = structuredReason(text);
+  if (structured !== undefined) return structured;
+  return sanitizeReason(text);
+}
+
+function structuredReason(text: string): string | null | undefined {
+  if (text[0] !== '{' && text[0] !== '[') return undefined;
+  try {
+    const parsed = JSON.parse(text) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    const record = parsed as Record<string, unknown>;
+    if (typeof record.error === 'string' && record.error.trim())
+      return sanitizeReason(record.error);
+    if (typeof record.message === 'string' && record.message.trim())
+      return sanitizeReason(record.message);
+    return null;
+  } catch {
+    return undefined;
+  }
+}
+
+function sanitizeReason(value: string) {
+  const redacted = value
+    .replace(/bearer\s+\S+/gi, 'bearer [redacted]')
+    .replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, '[redacted]');
+  return clip(redacted.replace(/\s+/g, ' '), limits.error);
 }
 
 function jsonMessages(body: string): unknown[] {

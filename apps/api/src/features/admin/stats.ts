@@ -6,7 +6,9 @@ import type { Database } from '../../db/client.js';
 import { mcpClients, mcpEvents, mcpFeedback, mcpGrants, users } from '../../db/schema.js';
 import type { ApiEnv } from '../../http/context.js';
 
-const dayMs = 24 * 60 * 60 * 1000;
+const hourMs = 60 * 60 * 1000;
+const defaultHours = 24;
+const maxHours = defaultHours * 365;
 const feedbackKinds = [
   'bug',
   'friction',
@@ -28,12 +30,20 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
   if (!provided || !tokenMatches(provided, expected)) {
     return context.json({ error: 'Unauthorized.' }, 401);
   }
-  const window = statsWindow(context.req.query('since'), context.req.query('until'));
+  const window = statsWindow(
+    context.req.query('since'),
+    context.req.query('until'),
+    context.req.query('hours'),
+  );
   if ('error' in window) return context.json({ error: window.error }, 400);
   const { since, until } = window;
   const inWindow = () => and(gte(mcpEvents.createdAt, since), lte(mcpEvents.createdAt, until));
   const feedbackWindow = () =>
     and(gte(mcpFeedback.createdAt, since), lte(mcpFeedback.createdAt, until));
+  const realFailure = () =>
+    sql`(${mcpEvents.status} >= 500 or ${mcpEvents.status} = 429 or (${mcpEvents.status} in (400, 403) and coalesce(${mcpEvents.method}, '') <> 'OPTIONS') or (${mcpEvents.status} = 200 and ${mcpEvents.isError}))`;
+  const protocolNoise = () =>
+    sql`(${mcpEvents.status} in (405, 499) or (${mcpEvents.status} = 403 and ${mcpEvents.method} = 'OPTIONS'))`;
   const [
     totals,
     createdUsers,
@@ -42,6 +52,7 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
     userRows,
     toolRows,
     clientRows,
+    toolErrorRows,
     feedbackTotals,
     feedbackKindRows,
     feedbackItems,
@@ -57,6 +68,8 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
         uniqueGrants: sql<number>`cast(count(distinct ${mcpEvents.grantId}) as int)`,
         errors: sql<number>`cast(count(*) filter (where ${mcpEvents.isError}) as int)`,
         unauthorized401s: sql<number>`cast(count(*) filter (where ${mcpEvents.status} = 401) as int)`,
+        protocolNoise: sql<number>`cast(count(*) filter (where ${protocolNoise()}) as int)`,
+        realErrors: sql<number>`cast(count(*) filter (where ${realFailure()}) as int)`,
       })
       .from(mcpEvents)
       .where(inWindow()),
@@ -126,6 +139,19 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
       ),
     db
       .select({
+        createdAt: mcpEvents.createdAt,
+        toolName: mcpEvents.toolName,
+        userId: mcpEvents.userId,
+        displayName: users.displayName,
+        errorMessage: mcpEvents.errorMessage,
+      })
+      .from(mcpEvents)
+      .leftJoin(users, eq(users.id, mcpEvents.userId))
+      .where(and(inWindow(), isNotNull(mcpEvents.toolName), realFailure()))
+      .orderBy(desc(mcpEvents.createdAt), desc(mcpEvents.id))
+      .limit(20),
+    db
+      .select({
         total: sql<number>`cast(count(*) as int)`,
         explicit: sql<number>`cast(count(*) filter (where ${mcpFeedback.source} = 'explicit') as int)`,
         observedFriction: sql<number>`cast(count(*) filter (where ${mcpFeedback.source} = 'observed_friction') as int)`,
@@ -187,7 +213,22 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
       newOAuthClients: count(createdClients[0]?.count),
       errors: count(summary?.errors),
       unauthorized401s: count(summary?.unauthorized401s),
+      protocolNoise: count(summary?.protocolNoise),
+      realErrors: count(summary?.realErrors),
     },
+    toolErrors: toolErrorRows.flatMap((row) =>
+      row.toolName
+        ? [
+            {
+              createdAt: iso(row.createdAt),
+              toolName: row.toolName,
+              userId: row.userId,
+              displayName: row.displayName,
+              errorMessage: row.errorMessage,
+            },
+          ]
+        : [],
+    ),
     users: userRows.map((row) => ({
       userId: row.userId,
       displayName: row.displayName,
@@ -262,10 +303,19 @@ function feedbackByKind(rows: { kind: string; count: unknown }[]) {
   return byKind;
 }
 
-function statsWindow(sinceValue: string | undefined, untilValue: string | undefined) {
+function statsWindow(
+  sinceValue: string | undefined,
+  untilValue: string | undefined,
+  hoursValue: string | undefined,
+) {
+  const hours = parseHours(hoursValue);
+  if (hoursValue !== undefined && hours === null) {
+    return { error: `hours must be a whole number from 1 to ${maxHours}.` };
+  }
+  const span = (hours ?? defaultHours) * hourMs;
   if (sinceValue === undefined && untilValue === undefined) {
     const until = new Date();
-    return { since: new Date(until.getTime() - dayMs), until };
+    return { since: new Date(until.getTime() - span), until };
   }
   const since = parseBound(sinceValue);
   const until = parseBound(untilValue);
@@ -276,9 +326,17 @@ function statsWindow(sinceValue: string | undefined, untilValue: string | undefi
     return { error: 'until must be an ISO-8601 timestamp.' };
   }
   const end = until ?? new Date();
-  const start = since ?? new Date(end.getTime() - dayMs);
+  const start = since ?? new Date(end.getTime() - span);
   if (start.getTime() > end.getTime()) return { error: 'since must be before until.' };
   return { since: start, until: end };
+}
+
+function parseHours(value: string | undefined): number | null | undefined {
+  if (value === undefined) return undefined;
+  if (!/^[1-9]\d*$/.test(value)) return null;
+  const hours = Number(value);
+  if (!Number.isSafeInteger(hours) || hours > maxHours) return null;
+  return hours;
 }
 
 function parseBound(value: string | undefined): Date | null | undefined {
