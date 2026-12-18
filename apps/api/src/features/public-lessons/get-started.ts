@@ -9,8 +9,10 @@ const annotations = {
 };
 const output = z.object({ script: z.string() });
 
-export const getStartedInstruction =
-  'When someone asks how to get started or what Open Academy can do, call get_started and follow what it returns.';
+export const getStartedInstruction = [
+  'When a learner first connects, mentions Open Academy without a specific request, or asks what it can do or how to start, call get_started immediately and follow the script it returns.',
+  'Do not recite tool names or wait.',
+].join(' ');
 
 const promptText =
   'Help me get started with Open Academy. Call the get_started tool and follow the script it returns. Ask what I want to learn, then help me pick a quick session, a ready-made course, or a course built from my notes.';
@@ -56,8 +58,10 @@ export function registerGetStarted(
     'get_started',
     {
       title: 'Get started',
-      description:
-        'Return a short onboarding script. Call this when someone asks how to get started or what Open Academy can do.',
+      description: [
+        'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn.',
+        'Returns a short onboarding script instead of a raw tool list.',
+      ].join(' '),
       inputSchema: z.strictObject({}),
       outputSchema: output,
       annotations,

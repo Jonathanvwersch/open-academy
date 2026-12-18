@@ -23,8 +23,23 @@ test('the study route returns get_started from tools/list, prompts/list and prom
   const session = await connect(app);
   const client = await session.open();
   try {
+    const instructions = client.getInstructions() ?? '';
+    const later = instructions.indexOf('Answer a specific question directly');
+    expect(later).toBeGreaterThan(0);
+    expect(instructions.startsWith('When a learner first connects')).toBe(true);
+    expect(instructions.slice(0, later)).toContain(
+      'mentions Open Academy without a specific request',
+    );
+    expect(instructions.slice(0, later)).toContain('call get_started immediately');
+    expect(instructions.slice(0, later)).toContain('Do not recite tool names or wait.');
+    expect(instructions.slice(0, later)).not.toMatch(/[:—–]/);
     const { tools } = await client.listTools();
-    expect(tools.find((tool) => tool.name === 'get_started')?.annotations).toMatchObject({
+    const startedTool = tools.find((tool) => tool.name === 'get_started');
+    expect(startedTool?.description).toBe(
+      'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn. Returns a short onboarding script instead of a raw tool list.',
+    );
+    expect(startedTool?.description).not.toMatch(/[:—–]/);
+    expect(startedTool?.annotations).toMatchObject({
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
