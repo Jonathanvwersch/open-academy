@@ -225,6 +225,11 @@ export function LoginPage() {
             )}
           </h1>
           <div className="mt-6 flex max-w-[38ch] flex-col items-start gap-5 text-[1.0625rem] leading-snug sm:text-lg md:mt-8">
+            {!save ? (
+              <p className="text-muted-foreground">
+                Open Academy teaches any subject in your AI chat.
+              </p>
+            ) : null}
             {existing ? (
               <>
                 <p className="text-muted-foreground">
@@ -292,6 +297,14 @@ export function LoginPage() {
             {auth?.demo && !save ? (
               <a href="/demo" className="w-fit text-sm font-medium underline underline-offset-4">
                 Try the demo as a guest
+              </a>
+            ) : null}
+            {!save ? (
+              <a
+                href="https://openacademy.dev/#connect"
+                className="w-fit text-sm font-medium underline underline-offset-4"
+              >
+                Connect your AI
               </a>
             ) : null}
             {requestedSignIn && auth && !auth.googleSignIn && !isError ? (

@@ -59,6 +59,9 @@ test('AI setup shows both options and uses one shared connection picker', async 
   await expect(page.getByText('Server URL', { exact: true })).toBeHidden();
   await page.getByRole('button', { name: 'Set up in Claude', exact: true }).click();
   await expect(page.getByText('Open Settings → Connectors', { exact: false })).toBeVisible();
+  await expect(page.getByText('Teach me about large language models')).toBeVisible();
+  await expect(page.getByText('Help me get started with Open Academy')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(3);
   await page.getByRole('button', { name: 'Copy connection link' }).click();
   await page.getByText('Connection details', { exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Server URL' })).toBeVisible();
@@ -77,9 +80,7 @@ test('AI setup shows both options and uses one shared connection picker', async 
     .getByRole('link', { name: 'Study in AI Chat' })
     .click();
   await expect(page).toHaveURL('/docs#study');
-  await expect(
-    study.getByText('AI Academy is our only course right now', { exact: false }),
-  ).toBeVisible();
+  await expect(study.getByText('a free set of six courses', { exact: false })).toBeVisible();
   expect(await horizontalOverflow(page)).toBe(0);
 });
 

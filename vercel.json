@@ -19,7 +19,11 @@
   ],
   "rewrites": [
     { "source": "/.well-known/oauth-protected-resource/api/mcp/study", "destination": "/api" },
+    { "source": "/.well-known/oauth-protected-resource", "destination": "/api" },
     { "source": "/.well-known/oauth-authorization-server", "destination": "/api" },
+    { "source": "/.well-known/:path*", "destination": "/api" },
+    { "source": "/api/mcp/", "destination": "/api" },
+    { "source": "/api/mcp/study/", "destination": "/api" },
     {
       "source": "/api/:path*",
       "destination": "/api"

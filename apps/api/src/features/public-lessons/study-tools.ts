@@ -6,7 +6,7 @@ import { presentLessonQuiz } from './lesson-quiz-turn.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
 import { nextActivity, presentQuiz, type StudyAccess } from './study-activity.js';
 import { answer, lessonProblem, submit, target, updateLessonAnswer } from './study-answers.js';
-import { withDuePrivateLessons } from './study-progress.js';
+import { presentCourseProgress, presentStudyProgress } from './study-progress-view.js';
 import { read, studyTool, update, write } from './study-tool-registry.js';
 
 const id = z.string().min(1).max(256);
@@ -36,10 +36,10 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'course_progress',
     'View progress by course',
-    'Show completed and total topics for every course, including unstarted and paused courses. Supply a course ID to see progress by unit and topic, including the 0-5 skill map when any topic has a demonstrated level.',
+    'Show completed and total topics for every course, including unstarted and paused courses. Supply a course ID to see progress by unit and topic, including the 0-5 skill map when any topic has a demonstrated level. Unstarted enrollments are enrolled rather than active, and nextStep says what to do.',
     z.strictObject({ courseId: id.optional() }),
     read,
-    (l, { courseId }) => (courseId ? l.course({ courseId }) : l.courseCatalog()),
+    (l, { courseId }) => presentCourseProgress(l, courseId),
   );
   tool(
     'update_study_settings',
@@ -96,28 +96,14 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_progress',
     'View study progress',
-    'Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The skills view includes each level, any recent drop or rise, and the teachingMode to use. The plan and reviews views include due and overdue private-lesson reviews in privateLessons. Open one with open_draft.',
+    'Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The plan and reviews views share one due-review count and include due and overdue private-lesson reviews in privateLessons. Open one with open_draft. The skills view includes each level, any recent drop or rise, and the teachingMode to use. nextStep is a short recommendation.',
     z.strictObject({
       view: z
         .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings', 'skills'])
         .default('progress'),
     }),
     read,
-    async (l, { view }) =>
-      withDuePrivateLessons(
-        view,
-        await {
-          plan: () => l.today(),
-          week: () => l.planWeek(),
-          map: () => l.studyMap(),
-          progress: () => l.progressSummary(),
-          reviews: () => l.reviews(),
-          courses: () => l.courseCatalog(),
-          settings: () => l.settings(),
-          skills: () => l.readSkillMap({}),
-        }[view](),
-        access.duePrivateLessons,
-      ),
+    (l, { view }) => presentStudyProgress(l, view, access.duePrivateLessons),
   );
   tool(
     'current_lesson',

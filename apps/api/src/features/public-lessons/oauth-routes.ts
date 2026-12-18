@@ -1,3 +1,4 @@
+import { starterPrompts } from '@academy/shared/starter-prompts';
 import { and, eq, gt, inArray, lt, notExists, or } from 'drizzle-orm';
 import type { Context, Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
@@ -21,7 +22,6 @@ import {
   studyScope,
   tokenRequest,
 } from './authorization.js';
-import { starterPrompts } from './starter-prompts.js';
 
 const base = '/api/mcp/oauth';
 export const authorizePath = `${base}/authorize`;
@@ -66,6 +66,7 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
     });
   };
   app.get(metadataPath, resourceMetadata);
+  app.get('/.well-known/oauth-protected-resource', resourceMetadata);
   app.get(`${base}/resource`, resourceMetadata);
   app.get('/.well-known/oauth-authorization-server', (c) => {
     const origin = connectorOrigin(c, deps.origin);

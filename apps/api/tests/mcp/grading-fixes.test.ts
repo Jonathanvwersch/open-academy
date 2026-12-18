@@ -226,12 +226,15 @@ test('private lessons accept letters, keep review progress, and show due reviews
       }),
     ]);
     expect(reviews.dueNow).toBeGreaterThanOrEqual(1);
+    expect(reviews.nextStep).not.toContain('Nothing is due for review');
+    expect(reviews.nextStep).toContain('open_draft');
     now = new Date('2026-06-01T23:20:00Z');
     const plan = await data(client, 'study_progress', { view: 'plan' });
     expect(plan.privateLessons).toEqual([
       expect.objectContaining({ id: saved.id, overdue: true, next: 'open_draft' }),
     ]);
     expect(plan.dueReviews).toBeGreaterThanOrEqual(1);
+    expect(plan.nextStep).toContain('open_draft');
 
     const later = await data(client, 'save_private_lesson', {
       lesson: { ...lessonBody, title: 'A later map review' },
