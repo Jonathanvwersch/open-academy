@@ -171,16 +171,16 @@ export function createPublicLessonsMcp(
         {
           instructions: study
             ? [
+                getStartedInstruction,
                 quickStudyGuidance,
                 learnerOnboarding,
                 tutoringMemoryGuidance,
                 lessonWalkthroughGuidance,
                 'For course practice, follow the tutoring guidance returned with each activity. Never submit your own answer for the learner. Continue directly from the question returned by a save. Use next_activity to resume or when the result directs you there. A timed quiz requires explicit readiness. Academy uses its own clock. Use update_study_settings for study time and quiz timing. Use update_tutoring_memory for teaching preferences. When placement results, course progress, or read_skill_map include a skill map, show that map. It uses the same 0-5 scale as a quick session.',
                 'Call sign_up when the learner wants an account, to save progress they can resume later, or to author a course. Share the link it returns with a guest and tell them to reconnect this app after signing in with Google.',
-                getStartedInstruction,
                 feedbackGuidance,
               ].join(' ')
-            : `${quickStudyGuidance} Public reading does not save progress. Call sign_up whenever the learner asks to save progress, resume later, or create a course. ${getStartedInstruction} ${feedbackGuidance}`,
+            : `${getStartedInstruction} ${quickStudyGuidance} Public reading does not save progress. Call sign_up whenever the learner asks to save progress, resume later, or create a course. ${feedbackGuidance}`,
         },
       );
       const security = {

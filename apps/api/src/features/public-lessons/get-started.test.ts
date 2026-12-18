@@ -27,12 +27,22 @@ async function openClient(
   return client;
 }
 
+const getStartedDescription =
+  'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn. Returns a short onboarding script instead of a raw tool list.';
+
 async function expectOnboarding(client: Client, connected: boolean) {
-  expect(client.getInstructions()).toContain(
-    'When someone asks how to get started or what Open Academy can do, call get_started',
-  );
+  const instructions = client.getInstructions() ?? '';
+  const later = instructions.indexOf('Answer a specific question directly');
+  expect(later).toBeGreaterThan(0);
+  expect(instructions.startsWith('When a learner first connects')).toBe(true);
+  expect(instructions.slice(0, later)).toContain('call get_started immediately');
+  expect(instructions.slice(0, later)).toContain('Do not recite tool names or wait.');
+  expect(instructions.slice(0, later)).not.toMatch(/[:—–]/);
   const { tools } = await client.listTools();
-  expect(tools.find((tool) => tool.name === 'get_started')?.annotations).toEqual({
+  const startedTool = tools.find((tool) => tool.name === 'get_started');
+  expect(startedTool?.description).toBe(getStartedDescription);
+  expect(startedTool?.description).not.toMatch(/[:—–]/);
+  expect(startedTool?.annotations).toEqual({
     readOnlyHint: true,
     destructiveHint: false,
     idempotentHint: true,

@@ -1,0 +1,8 @@
+---
+description: Call get_started on a first or vague Open Academy chat and leave unrelated coding alone
+alwaysApply: true
+---
+
+When the user mentions Open Academy, asks what Open Academy can do, asks how to start with Open Academy, or asks to learn, study, quiz, or build a course without naming a specific lesson or action yet, call the `get_started` tool first instead of listing raw tool names, and follow the short script it returns.
+
+Do not interrupt normal coding tasks that are not about learning or Open Academy. If they already named a lesson or a concrete action, carry that out without this opener.
