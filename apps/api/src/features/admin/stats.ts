@@ -3,12 +3,21 @@ import { and, asc, desc, eq, gte, isNotNull, lte, sql } from 'drizzle-orm';
 import type { Context, Hono } from 'hono';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
-import { mcpClients, mcpEvents, mcpGrants, users } from '../../db/schema.js';
+import { mcpClients, mcpEvents, mcpFeedback, mcpGrants, users } from '../../db/schema.js';
 import type { ApiEnv } from '../../http/context.js';
 
 const hourMs = 60 * 60 * 1000;
 const defaultHours = 24;
 const maxHours = defaultHours * 365;
+const feedbackKinds = [
+  'bug',
+  'friction',
+  'feature_request',
+  'confusion',
+  'content_issue',
+  'praise',
+  'other',
+] as const;
 
 export function registerAdminStats(app: Hono<ApiEnv>, db: Database) {
   app.get('/api/admin/stats', (context) => adminStats(context, db));
@@ -29,6 +38,8 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
   if ('error' in window) return context.json({ error: window.error }, 400);
   const { since, until } = window;
   const inWindow = () => and(gte(mcpEvents.createdAt, since), lte(mcpEvents.createdAt, until));
+  const feedbackWindow = () =>
+    and(gte(mcpFeedback.createdAt, since), lte(mcpFeedback.createdAt, until));
   const realFailure = () =>
     sql`(${mcpEvents.status} >= 500 or ${mcpEvents.status} = 429 or (${mcpEvents.status} in (400, 403) and coalesce(${mcpEvents.method}, '') <> 'OPTIONS') or (${mcpEvents.status} = 200 and ${mcpEvents.isError}))`;
   const protocolNoise = () =>
@@ -42,6 +53,9 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
     toolRows,
     clientRows,
     toolErrorRows,
+    feedbackTotals,
+    feedbackKindRows,
+    feedbackItems,
   ] = await Promise.all([
     db
       .select({
@@ -136,6 +150,52 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
       .where(and(inWindow(), isNotNull(mcpEvents.toolName), realFailure()))
       .orderBy(desc(mcpEvents.createdAt), desc(mcpEvents.id))
       .limit(20),
+    db
+      .select({
+        total: sql<number>`cast(count(*) as int)`,
+        explicit: sql<number>`cast(count(*) filter (where ${mcpFeedback.source} = 'explicit') as int)`,
+        observedFriction: sql<number>`cast(count(*) filter (where ${mcpFeedback.source} = 'observed_friction') as int)`,
+        uniqueUsers: sql<number>`cast(count(distinct ${mcpFeedback.userId}) as int)`,
+      })
+      .from(mcpFeedback)
+      .where(feedbackWindow()),
+    db
+      .select({
+        kind: mcpFeedback.kind,
+        count: sql<number>`cast(count(*) as int)`,
+      })
+      .from(mcpFeedback)
+      .where(feedbackWindow())
+      .groupBy(mcpFeedback.kind),
+    db
+      .select({
+        id: mcpFeedback.id,
+        createdAt: mcpFeedback.createdAt,
+        endpoint: mcpFeedback.endpoint,
+        kind: mcpFeedback.kind,
+        source: mcpFeedback.source,
+        severity: mcpFeedback.severity,
+        summary: mcpFeedback.summary,
+        details: mcpFeedback.details,
+        userQuote: mcpFeedback.userQuote,
+        toolName: mcpFeedback.toolName,
+        lessonId: mcpFeedback.lessonId,
+        courseId: mcpFeedback.courseId,
+        clientName: mcpFeedback.clientName,
+        userId: mcpFeedback.userId,
+        displayName: users.displayName,
+        email: users.email,
+        authType: sql<'google' | 'guest' | null>`case
+            when ${users.id} is null then null
+            when ${users.googleSubject} is null then 'guest'
+            else 'google'
+          end`,
+      })
+      .from(mcpFeedback)
+      .leftJoin(users, eq(users.id, mcpFeedback.userId))
+      .where(feedbackWindow())
+      .orderBy(desc(mcpFeedback.createdAt), desc(mcpFeedback.id))
+      .limit(50),
   ]);
   const summary = totals[0];
   return context.json({
@@ -201,7 +261,46 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
       status401: count(row.status401),
       otherErrors: count(row.otherErrors),
     })),
+    feedback: {
+      total: count(feedbackTotals[0]?.total),
+      explicit: count(feedbackTotals[0]?.explicit),
+      observedFriction: count(feedbackTotals[0]?.observedFriction),
+      uniqueUsers: count(feedbackTotals[0]?.uniqueUsers),
+      byKind: feedbackByKind(feedbackKindRows),
+      items: feedbackItems.map((row) => ({
+        id: row.id,
+        createdAt: iso(row.createdAt),
+        endpoint: row.endpoint,
+        kind: row.kind,
+        source: row.source,
+        severity: row.severity,
+        summary: row.summary,
+        details: row.details,
+        userQuote: row.userQuote,
+        toolName: row.toolName,
+        lessonId: row.lessonId,
+        courseId: row.courseId,
+        clientName: row.clientName,
+        userId: row.userId,
+        displayName: row.displayName,
+        email: row.email,
+        authType: row.authType,
+      })),
+    },
   });
+}
+
+function feedbackByKind(rows: { kind: string; count: unknown }[]) {
+  const byKind = Object.fromEntries(feedbackKinds.map((kind) => [kind, 0])) as Record<
+    (typeof feedbackKinds)[number],
+    number
+  >;
+  for (const row of rows) {
+    if ((feedbackKinds as readonly string[]).includes(row.kind)) {
+      byKind[row.kind as (typeof feedbackKinds)[number]] = count(row.count);
+    }
+  }
+  return byKind;
 }
 
 function statsWindow(

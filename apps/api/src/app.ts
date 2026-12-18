@@ -113,6 +113,9 @@ export function createApp(deps: {
             return {
               response: await createPublicLessonsMcp(content, {
                 origin: connectorOrigin(context, connector.origin),
+                db: deps.db,
+                endpoint: 'public',
+                rateLimitKey: requestIp(context),
               }).fetch(context.req.raw),
             };
           }
@@ -158,6 +161,12 @@ export function createApp(deps: {
           const study = createPublicLessonsMcp(content, {
             origin,
             signedIn: identity.author,
+            db: deps.db,
+            endpoint: 'study',
+            rateLimitKey: identity.id,
+            userId: identity.id,
+            grantId: identity.grant,
+            clientName: identity.clientName,
             study: {
               readPaperPage: async (paperId, page) =>
                 readPaperPage(

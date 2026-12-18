@@ -77,3 +77,39 @@ export const mcpEvents = pgTable(
     check('mcp_events_endpoint_check', sql`${table.endpoint} in ('public', 'study')`),
   ],
 );
+
+export const mcpFeedback = pgTable(
+  'mcp_feedback',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    endpoint: text('endpoint').notNull(),
+    userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
+    grantId: uuid('grant_id').references(() => mcpGrants.id, { onDelete: 'set null' }),
+    clientName: text('client_name'),
+    kind: text('kind').notNull(),
+    source: text('source').notNull(),
+    severity: text('severity'),
+    summary: text('summary').notNull(),
+    details: text('details'),
+    userQuote: text('user_quote'),
+    toolName: text('tool_name'),
+    lessonId: text('lesson_id'),
+    courseId: text('course_id'),
+    dedupeHash: text('dedupe_hash').notNull(),
+  },
+  (table) => [
+    index('mcp_feedback_created_at_idx').on(table.createdAt),
+    index('mcp_feedback_user_idx').on(table.userId),
+    check('mcp_feedback_endpoint_check', sql`${table.endpoint} in ('public', 'study')`),
+    check(
+      'mcp_feedback_kind_check',
+      sql`${table.kind} in ('bug', 'friction', 'feature_request', 'confusion', 'content_issue', 'praise', 'other')`,
+    ),
+    check('mcp_feedback_source_check', sql`${table.source} in ('explicit', 'observed_friction')`),
+    check(
+      'mcp_feedback_severity_check',
+      sql`${table.severity} IS NULL OR ${table.severity} in ('minor', 'major', 'blocking')`,
+    ),
+  ],
+);

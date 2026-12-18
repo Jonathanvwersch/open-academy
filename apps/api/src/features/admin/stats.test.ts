@@ -65,3 +65,152 @@ test('since and until must be ordered ISO-8601 timestamps', async () => {
   expect(huge.status).toBe(400);
   expect(await hours.json()).toEqual({ error: 'hours must be a whole number from 1 to 8760.' });
 });
+
+test('feedback counts and the newest reports are included in the stats payload', async () => {
+  process.env.STATS_TOKEN = 'stats-secret';
+  const createdAt = new Date('2035-04-17T15:45:00.000Z');
+  const results = [
+    [
+      {
+        totalEvents: 0,
+        authenticatedEvents: 0,
+        publicEvents: 0,
+        toolCalls: 0,
+        initializes: 0,
+        uniqueUsers: 0,
+        uniqueGrants: 0,
+        errors: 0,
+        unauthorized401s: 0,
+      },
+    ],
+    [{ count: 0 }],
+    [{ count: 0 }],
+    [{ count: 0 }],
+    [],
+    [],
+    [],
+    [],
+    [{ total: 2, explicit: 1, observedFriction: 1, uniqueUsers: 1 }],
+    [
+      { kind: 'bug', count: 1 },
+      { kind: 'friction', count: 1 },
+    ],
+    [
+      {
+        id: 'bug-id',
+        createdAt,
+        endpoint: 'study',
+        kind: 'bug',
+        source: 'explicit',
+        severity: 'major',
+        summary: 'The quiz reset does nothing',
+        details: 'Clicked reset twice.',
+        userQuote: 'Reset is broken.',
+        toolName: 'submit_answer',
+        lessonId: 'vectors',
+        courseId: 'fixture-course',
+        clientName: 'Cursor',
+        userId: 'ada-id',
+        displayName: 'Ada',
+        email: 'ada@example.com',
+        authType: 'google',
+      },
+      {
+        id: 'friction-id',
+        createdAt,
+        endpoint: 'public',
+        kind: 'friction',
+        source: 'observed_friction',
+        severity: null,
+        summary: 'Repeated the same request',
+        details: null,
+        userQuote: null,
+        toolName: null,
+        lessonId: null,
+        courseId: null,
+        clientName: null,
+        userId: null,
+        displayName: null,
+        email: null,
+        authType: null,
+      },
+    ],
+  ];
+  let call = 0;
+  const db = {
+    select() {
+      return query(results[call++] ?? []);
+    },
+  } as unknown as Database;
+  const response = await statsApp(db).request('/api/admin/stats', {
+    headers: { authorization: 'Bearer stats-secret' },
+  });
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({
+    feedback: {
+      total: 2,
+      explicit: 1,
+      observedFriction: 1,
+      uniqueUsers: 1,
+      byKind: {
+        bug: 1,
+        friction: 1,
+        feature_request: 0,
+        confusion: 0,
+        content_issue: 0,
+        praise: 0,
+        other: 0,
+      },
+      items: [
+        {
+          id: 'bug-id',
+          createdAt: createdAt.toISOString(),
+          endpoint: 'study',
+          kind: 'bug',
+          source: 'explicit',
+          severity: 'major',
+          summary: 'The quiz reset does nothing',
+          userQuote: 'Reset is broken.',
+          displayName: 'Ada',
+          email: 'ada@example.com',
+          authType: 'google',
+        },
+        {
+          id: 'friction-id',
+          endpoint: 'public',
+          authType: null,
+          displayName: null,
+          email: null,
+          userId: null,
+        },
+      ],
+    },
+  });
+});
+
+function query(result: unknown) {
+  const builder = Object.assign(Promise.resolve(result), {
+    from() {
+      return builder;
+    },
+    where() {
+      return builder;
+    },
+    innerJoin() {
+      return builder;
+    },
+    leftJoin() {
+      return builder;
+    },
+    groupBy() {
+      return builder;
+    },
+    orderBy() {
+      return builder;
+    },
+    limit() {
+      return builder;
+    },
+  });
+  return builder;
+}
