@@ -1,3 +1,4 @@
+import { starterPrompts } from '@academy/shared/starter-prompts';
 import { Link } from '@tanstack/react-router';
 import { Copy, Plug } from 'lucide-react';
 import { useState } from 'react';
@@ -89,8 +90,8 @@ export function DocsIndex() {
                 Study a prebuilt course
               </h2>
               <p className="mt-3 max-w-[48ch] text-lg text-(--landing-muted)">
-                AI Academy is our only course right now. It’s a free curriculum in artificial
-                intelligence. Study in chat and pick up where you left off.
+                AI Academy is a free set of six courses in artificial intelligence. Study in chat
+                and pick up where you left off.
               </p>
               <Link
                 to={PUBLIC_PATHS.ai}
@@ -201,6 +202,17 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
               The preview link works with local clients. Hosted apps need the published site.
             </p>
           )}
+          <div className="mt-6">
+            <h3 className="font-heading text-xl">Try one of these once you are connected</h3>
+            <ul className="mt-3 space-y-3">
+              {starterPrompts.map((prompt) => (
+                <li key={prompt} className="flex flex-wrap items-center gap-3">
+                  <code className="rounded-lg bg-(--landing-bone) px-3 py-2 text-sm">{prompt}</code>
+                  <CopyControl label="Copy prompt" value={prompt} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       )}
     </section>

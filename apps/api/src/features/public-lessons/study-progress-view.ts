@@ -1,0 +1,296 @@
+import type { EngineLearner, EngineResult } from '@open-academy/engine';
+import type {
+  CourseCatalogPayload,
+  CourseDetailPayload,
+  TodayPayload,
+} from '@open-academy/engine/api';
+
+export type ProgressStatus = 'not_started' | 'enrolled' | 'active' | 'paused' | 'completed';
+type Suggestion = { id: string; title: string; reason: string };
+type CatalogCourse = CourseCatalogPayload['subjects'][number]['courses'][number];
+type PresentedCourse = Omit<CatalogCourse, 'status'> & {
+  status: ProgressStatus;
+  current: boolean;
+  suggestedNext?: Suggestion[];
+};
+type StudyView =
+  | 'plan'
+  | 'week'
+  | 'map'
+  | 'progress'
+  | 'reviews'
+  | 'courses'
+  | 'settings'
+  | 'skills';
+type Topic = { conceptId?: string; title?: string; hasLesson?: boolean; status?: string };
+
+export function courseProgressStatus(course: {
+  status: string;
+  topicsDone: number;
+  topicsTotal: number;
+  current: boolean;
+}): ProgressStatus {
+  if (
+    course.status === 'completed' ||
+    (course.topicsTotal > 0 && course.topicsDone >= course.topicsTotal)
+  ) {
+    return 'completed';
+  }
+  if (course.status === 'paused') return 'paused';
+  if (course.status !== 'active') return 'not_started';
+  if (course.topicsDone <= 0) return 'enrolled';
+  return course.current ? 'active' : 'enrolled';
+}
+
+export async function presentCourseProgress(
+  learner: Pick<EngineLearner, 'course' | 'courseCatalog' | 'today'>,
+  courseId?: string,
+): Promise<EngineResult> {
+  if (courseId) return presentCourseDetail(learner, courseId);
+  const catalog = await learner.courseCatalog();
+  if (catalog.status >= 400 || !isRecord(catalog.body)) return catalog;
+  const today = await readToday(learner);
+  const currentId = currentCourseId(today);
+  const subjects = (catalog.body as unknown as CourseCatalogPayload).subjects.map((subject) => ({
+    ...subject,
+    courses: subject.courses.map((course) => presentCatalogCourse(course, currentId)),
+  }));
+  const courses = subjects.flatMap((subject) => subject.courses);
+  return {
+    ...catalog,
+    body: {
+      subjects,
+      suggestedNext: catalogSuggestions(courses),
+      nextStep: catalogNextStep(courses),
+    },
+  };
+}
+
+export async function presentStudyProgress(
+  learner: EngineLearner,
+  view: StudyView,
+): Promise<EngineResult> {
+  if (view === 'courses') return presentCourseProgress(learner);
+  if (view === 'plan' || view === 'reviews') return presentReviewCount(learner, view);
+  const result = await {
+    week: () => learner.planWeek(),
+    map: () => learner.studyMap(),
+    progress: () => learner.progressSummary(),
+    settings: () => learner.settings(),
+    skills: () => learner.readSkillMap({}),
+  }[view]();
+  return withNextStep(result, genericNextStep[view]);
+}
+
+const genericNextStep = {
+  week: 'Follow this week and start with the next open lesson.',
+  map: 'Use the study map to pick the next open topic.',
+  progress: 'Continue the course with the least progress.',
+  settings: 'Save any study time changes, then continue the current course.',
+  skills: 'Practice the weakest skill on this map.',
+} as const;
+
+async function presentReviewCount(
+  learner: Pick<EngineLearner, 'today' | 'reviews' | 'dueReviewCount'>,
+  view: 'plan' | 'reviews',
+) {
+  const [result, due] = await Promise.all([
+    view === 'plan' ? learner.today() : learner.reviews(),
+    learner.dueReviewCount().catch(() => undefined),
+  ]);
+  if (result.status >= 400 || !isRecord(result.body)) return result;
+  const count = due ? dueNow(due) : undefined;
+  if (view === 'plan') {
+    const dueReviews = count ?? numberField(result.body, 'dueReviews') ?? 0;
+    const body = { ...result.body, dueReviews };
+    return {
+      ...result,
+      body: { ...body, nextStep: planNextStep(body as unknown as TodayPayload) },
+    };
+  }
+  const dueCount = count ?? numberField(result.body, 'dueNow') ?? 0;
+  return {
+    ...result,
+    body: { ...result.body, dueNow: dueCount, nextStep: reviewsNextStep(dueCount) },
+  };
+}
+
+async function presentCourseDetail(
+  learner: Pick<EngineLearner, 'course' | 'today'>,
+  courseId: string,
+) {
+  const [result, today] = await Promise.all([learner.course({ courseId }), readToday(learner)]);
+  if (result.status >= 400 || !isRecord(result.body) || !('course' in result.body)) return result;
+  const detail = result.body as unknown as CourseDetailPayload;
+  const row = detail.courses.find((course) => course.id === courseId);
+  const current = courseId === currentCourseId(today);
+  const status = courseProgressStatus({
+    status: detail.status,
+    topicsDone: row?.topicsDone ?? 0,
+    topicsTotal: row?.topicsTotal ?? 0,
+    current,
+  });
+  const lesson = nextLesson(detail);
+  const suggestedNext =
+    status === 'completed' ? detail.suggestedNext : lesson ? [lesson] : detail.suggestedNext;
+  return {
+    ...result,
+    body: {
+      ...detail,
+      status,
+      current,
+      suggestedNext,
+      nextStep: courseNextStep(detail.course.title, status, lesson, suggestedNext[0]),
+    },
+  };
+}
+
+function presentCatalogCourse(
+  course: CatalogCourse,
+  currentId: string | undefined,
+): PresentedCourse {
+  const current = course.id === currentId;
+  const status = courseProgressStatus({ ...course, current });
+  const presented: PresentedCourse = { ...course, status, current };
+  if (status === 'enrolled') {
+    presented.suggestedNext = [
+      {
+        id: course.id,
+        title: course.title,
+        reason: 'Start this course from the first lesson',
+      },
+    ];
+  }
+  return presented;
+}
+
+function catalogSuggestions(courses: readonly PresentedCourse[]) {
+  const enrolled = courses.filter((course) => course.status === 'enrolled');
+  const source = enrolled.length
+    ? enrolled
+    : courses.filter((course) => course.status === 'not_started');
+  return source.slice(0, 2).flatMap((course) => course.suggestedNext ?? [courseSuggestion(course)]);
+}
+
+function courseSuggestion(course: PresentedCourse): Suggestion {
+  return {
+    id: course.id,
+    title: course.title,
+    reason: course.status === 'enrolled' ? 'Enrolled and not started' : 'A course you can start',
+  };
+}
+
+function catalogNextStep(courses: readonly PresentedCourse[]) {
+  const current = courses.find((course) => course.current);
+  if (current?.status === 'enrolled') {
+    return `Start ${current.title}. It is enrolled and not started yet.`;
+  }
+  if (current?.status === 'active') return `Continue ${current.title}.`;
+  if (current?.status === 'not_started') return `Start ${current.title}.`;
+  const enrolled = courses.find((course) => course.status === 'enrolled');
+  if (enrolled) return `Start ${enrolled.title}. It is enrolled and not started yet.`;
+  const first = courses.find((course) => course.status === 'not_started') ?? courses[0];
+  return first
+    ? `Pick a course to start. ${first.title} is a good place to begin.`
+    : 'Pick a course to start.';
+}
+
+function courseNextStep(
+  title: string,
+  status: ProgressStatus,
+  lesson: Suggestion | undefined,
+  suggestion: Suggestion | undefined,
+) {
+  if (status === 'completed') {
+    return suggestion
+      ? `You finished ${title}. ${suggestion.title} builds on it.`
+      : `You finished ${title}.`;
+  }
+  if (status === 'paused') {
+    return lesson ? `Resume ${title} and continue with ${lesson.title}.` : `Resume ${title}.`;
+  }
+  if (status === 'enrolled' || status === 'not_started') {
+    return lesson ? `Start ${title} with ${lesson.title}.` : `Start ${title}.`;
+  }
+  return lesson ? `Continue ${title}. Next is ${lesson.title}.` : `Continue ${title}.`;
+}
+
+function planNextStep(plan: TodayPayload) {
+  if (plan.activeSessionId) return 'Resume the lesson already in progress.';
+  if (plan.needsCourseChoice || plan.studyCourses.length === 0) {
+    return 'Pick a course and start its first lesson.';
+  }
+  if (plan.dueReviews > 0) {
+    const reviews = plan.dueReviews === 1 ? 'review' : 'reviews';
+    return `You have ${plan.dueReviews} ${reviews} due. Start with today's plan.`;
+  }
+  const course =
+    plan.studyCourses.find((item) => item.title === plan.courseTitle) ?? plan.studyCourses[0];
+  const title = plan.courseTitle || course?.title;
+  if (course && course.topicsDone === 0 && title) {
+    return `Start ${title}. It is enrolled and not started yet.`;
+  }
+  return title
+    ? `Continue ${title}. The next work is in ${plan.unitTitle}.`
+    : 'Continue the current course.';
+}
+
+function reviewsNextStep(dueReviews: number) {
+  if (!Number.isFinite(dueReviews) || dueReviews <= 0) {
+    return 'Nothing is due for review. Continue the current course.';
+  }
+  const reviews = dueReviews === 1 ? 'review' : 'reviews';
+  return `You have ${dueReviews} ${reviews} due. Start with the first one.`;
+}
+
+function nextLesson(detail: {
+  foundations?: Topic[];
+  units?: Array<{ topics?: Topic[] }>;
+}): Suggestion | undefined {
+  const topics = [
+    ...(detail.foundations ?? []),
+    ...(detail.units ?? []).flatMap((unit) => unit.topics ?? []),
+  ];
+  const next = topics.find(
+    (topic) =>
+      topic.conceptId && topic.title && topic.hasLesson !== false && topic.status !== 'complete',
+  );
+  if (!next?.conceptId || !next.title) return;
+  return { id: next.conceptId, title: next.title, reason: 'This is the next lesson' };
+}
+
+function currentCourseId(today: TodayPayload | undefined) {
+  if (!today?.courseTitle) return;
+  return today.studyCourses.find((course) => course.title === today.courseTitle)?.id;
+}
+
+async function readToday(learner: Pick<EngineLearner, 'today'>) {
+  try {
+    const result = await learner.today();
+    return result.status < 400 && isRecord(result.body)
+      ? (result.body as unknown as TodayPayload)
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function withNextStep(result: EngineResult, nextStep: string): EngineResult {
+  if (result.status >= 400 || !isRecord(result.body)) return result;
+  return { ...result, body: { ...result.body, nextStep } };
+}
+
+function dueNow(result: EngineResult) {
+  return result.status < 400 && isRecord(result.body)
+    ? numberField(result.body, 'dueNow')
+    : undefined;
+}
+
+function numberField(body: object, key: string) {
+  const value = (body as Record<string, unknown>)[key];
+  return typeof value === 'number' ? value : undefined;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object';
+}

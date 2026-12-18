@@ -62,6 +62,13 @@ test('the Google button is visible before setup and connects once a client is re
     'href',
     '/demo',
   );
+  await expect(
+    controls.getByText('Open Academy teaches any subject in your AI chat.'),
+  ).toBeVisible();
+  await expect(controls.getByRole('link', { name: 'Connect your AI' })).toHaveAttribute(
+    'href',
+    'https://openacademy.dev/#connect',
+  );
   const notice = controls.getByText('Google sign-in isn’t connected yet.');
   await expect(notice).toHaveCount(0);
   await expectDoorOpen(page, false);
