@@ -119,7 +119,7 @@ export function registerDraftTools(
             tutoring: {
               mode: 'practice',
               guidance:
-                'Explain the worked example, then ask one question and wait. If the learner wants a direct explanation, give it. Show options in order using the chat app’s built-in choice controls if available or a plain A, B, C list. Use the selected option’s zero-based position for answer_private_lesson. Only record answers the learner supplied independently. Keep upNext in reserve until the learner answers. You can present it while saving, then confirm its target against the save result before recording another answer.',
+                'Explain the worked example, then ask one question and wait. If the learner wants a direct explanation, give it. Show options in order using the chat app’s built-in choice controls if available or a plain A, B, C list. For answer_private_lesson, pass the option id (a, b, c), the display letter (A, B, C), or the 0-based index. Never pass a 1-based position. Only record answers the learner supplied independently. Keep upNext in reserve until the learner answers. You can present it while saving, then confirm its target against the save result before recording another answer.',
             },
           }
         : draft;
@@ -128,7 +128,7 @@ export function registerDraftTools(
   tool(
     'save_private_lesson',
     'Save a private lesson',
-    'Save or revise a private lesson when the learner asks to keep it. For lessons planned as a sequence, reuse a unique series ID and its display title, and set each lesson’s position starting at 1, with any final assessment last. Give each lesson its own title. Use Markdown for headings, emphasis, lists and fenced code, and dollar-delimited LaTeX for math. For an enrolled course with prerequisites and tracked topic progress, use the course authoring workflow. Saving alone does not schedule review.',
+    'Save or revise a private lesson when the learner asks to keep it. Revising an existing lesson keeps its answer count and next review date. For lessons planned as a sequence, reuse a unique series ID and its display title, and set each lesson’s position starting at 1, with any final assessment last. Give each lesson its own title. Use Markdown for headings, emphasis, lists and fenced code, and dollar-delimited LaTeX for math. For an enrolled course with prerequisites and tracked topic progress, use the course authoring workflow. Saving alone does not schedule review.',
     z.strictObject({ ...edit, lesson: privateLesson }),
     false,
     ({ existing, lesson }) => library.lesson(lesson, existing?.id, existing?.revision),
@@ -136,8 +136,12 @@ export function registerDraftTools(
   tool(
     'answer_private_lesson',
     'Answer a private lesson question',
-    'Record the learner’s selected zero-based option and schedule review. Use this when the learner has opted into future review. Use the returned question and target for the next turn. If the save fails, reopen the draft. When passComplete is true, this pass is finished.',
-    z.strictObject({ ...version, attempt: z.int().positive(), option: z.int().nonnegative() }),
+    'Record the learner’s answer and schedule review. option may be the option id (a, b, c), the display letter (A, B, C), or the 0-based index. An out-of-range or unknown value is rejected and lists the valid choices. Use this when the learner has opted into future review. Use the returned question and target for the next turn. If the save fails, reopen the draft. When passComplete is true, this pass is finished.',
+    z.strictObject({
+      ...version,
+      attempt: z.int().positive(),
+      option: z.union([z.int().nonnegative(), z.string().trim().min(1).max(2000)]),
+    }),
     false,
     ({ id, revision, attempt, option }) => library.answer(id, revision, attempt, option),
   );

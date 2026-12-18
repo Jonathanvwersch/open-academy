@@ -188,6 +188,89 @@ test('a full practice history does not rewind an earned level', async () => {
   expect(map.skills.find((skill) => skill.id === 'edge')?.level).toBe(4);
 });
 
+test('an omitted day uses the learner timezone and can raise a level on a later local day', async () => {
+  const store = memoryStore();
+  const saved = await saveSkillDiagnostic(store, 'learner', new Date('2026-06-01T12:00:00Z'), {
+    topic: 'Vectors',
+    skills,
+    probes: [
+      { skillIds: ['name'], demonstrates: 1, result: 'unknown', help: 'none' },
+      { skillIds: ['follow'], demonstrates: 2, result: 'incorrect', help: 'none' },
+      { skillIds: ['edge'], demonstrates: 2, result: 'incorrect', help: 'none' },
+      { skillIds: ['apply'], demonstrates: 2, result: 'incorrect', help: 'none' },
+    ],
+    complete: true,
+  });
+  const first = await updateSkillEvidence(
+    store,
+    'learner',
+    new Date('2026-06-02T06:00:00Z'),
+    {
+      diagnosticId: saved.diagnosticId,
+      probes: [
+        { skillIds: ['edge'], demonstrates: 4, result: 'correct', help: 'none', phase: 'practice' },
+      ],
+    },
+    'America/Los_Angeles',
+  );
+  expect(first.skills.find((skill) => skill.id === 'edge')?.level).toBe(1);
+  const raised = await updateSkillEvidence(
+    store,
+    'learner',
+    new Date('2026-06-02T08:00:00Z'),
+    {
+      diagnosticId: saved.diagnosticId,
+      probes: [
+        {
+          skillIds: ['edge'],
+          demonstrates: 4,
+          result: 'correct',
+          help: 'none',
+          phase: 'review',
+          spaced: true,
+        },
+      ],
+    },
+    'America/Los_Angeles',
+  );
+  expect(raised.skills.find((skill) => skill.id === 'edge')?.level).toBe(4);
+  expect(raised.changes).toEqual([expect.objectContaining({ id: 'edge', from: 1, to: 4 })]);
+});
+
+test('skill input errors name the id format and keep an in-progress map', async () => {
+  const store = memoryStore();
+  await expect(
+    saveSkillDiagnostic(store, 'learner', new Date('2026-06-01T12:00:00Z'), {
+      topic: 'Vectors',
+      skills: [
+        { id: 'Name the idea', label: 'Name' },
+        { id: 'follow', label: 'Follow' },
+        { id: 'apply', label: 'Apply' },
+        { id: 'edge', label: 'Edge' },
+      ],
+    }),
+  ).rejects.toThrow(/lowercase kebab-case/);
+
+  const started = await saveSkillDiagnostic(store, 'learner', new Date('2026-06-01T12:00:00Z'), {
+    topic: 'Vectors',
+    skills,
+    probes: [probes[0]],
+  });
+  expect(started.complete).toBe(false);
+  await expect(
+    updateSkillEvidence(store, 'learner', new Date('2026-06-01T13:00:00Z'), {
+      diagnosticId: started.diagnosticId,
+      probes: [{ skillIds: ['Not a skill'], demonstrates: 2, result: 'correct', help: 'none' }],
+    }),
+  ).rejects.toThrow(/Partial skill map/);
+  await expect(
+    updateSkillEvidence(store, 'learner', new Date('2026-06-01T13:00:00Z'), {
+      diagnosticId: started.diagnosticId,
+      probes: [{ skillIds: ['missing'], demonstrates: 2, result: 'correct', help: 'none' }],
+    }),
+  ).rejects.toThrow(/Use these sub-skill ids: name, follow, apply, edge/);
+});
+
 test('an explanation during practice cannot jump a skill to level 5', async () => {
   const store = memoryStore();
   const saved = await saveSkillDiagnostic(store, 'learner', new Date('2026-06-01T12:00:00Z'), {

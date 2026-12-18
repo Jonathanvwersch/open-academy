@@ -261,7 +261,7 @@ export async function placementAnswer(
     } else {
       grade = { status: 'graded', correct: 0, credit: 0, feedback: '', graded_by: 'self' };
     }
-    if (grade.status !== 'graded') return respond({ error: 'Answer could not be graded' }, 422);
+    if (grade.status !== 'graded') return respond({ error: grade.feedback }, 422);
     return placementResponse(
       await answerPlacement(tx, placementCommand(request), prepared, grade),
       request.userId,

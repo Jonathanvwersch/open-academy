@@ -1,10 +1,11 @@
-import { presentSkillDiagnostic, relinkSkillDiagnostic } from '@open-academy/engine';
+import { localDateKey, presentSkillDiagnostic, relinkSkillDiagnostic } from '@open-academy/engine';
 import { ContentValidationError, parseCourses } from '@open-academy/engine/node';
 import { and, asc, eq, inArray, max, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
 import { courseFromLesson } from './course-from-lesson.js';
+import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
 import type { fileChanges } from './schemas.js';
 import { pack, privateLesson, skillMapSnapshot } from './schemas.js';
 
@@ -37,7 +38,10 @@ function privateLessonTurn(
   const index = (attempt - 1) % lesson.questions.length;
   const present = (offset: number) => {
     const { prompt, options } = lesson.questions[index + offset];
-    return { question: { prompt, options }, target: { id, revision, attempt: attempt + offset } };
+    return {
+      question: { prompt, options, choices: privateLessonChoices(options) },
+      target: { id, revision, attempt: attempt + offset },
+    };
   };
   return {
     attempt,
@@ -93,7 +97,11 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
     const rows = id
       ? await db
           .update(courseDrafts)
-          .set({ ...fields, revision: (revision ?? 0) + 1, attempts: 0, dueAt: null })
+          .set({
+            ...fields,
+            revision: (revision ?? 0) + 1,
+            ...(kind === 'lesson' ? {} : { attempts: 0, dueAt: null }),
+          })
           .where(
             and(own(id), eq(courseDrafts.kind, kind), eq(courseDrafts.revision, revision ?? 0)),
           )
@@ -188,6 +196,34 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
         )
         .groupBy(courseDrafts.id)
         .orderBy(asc(courseDrafts.title)),
+    async dueLessons(timeZone: string) {
+      const today = localDateKey(now(), timeZone);
+      const rows = await db
+        .select({
+          id: courseDrafts.id,
+          title: courseDrafts.title,
+          revision: courseDrafts.revision,
+          dueAt: courseDrafts.dueAt,
+        })
+        .from(courseDrafts)
+        .where(and(eq(courseDrafts.userId, userId), eq(courseDrafts.kind, 'lesson')));
+      return rows.flatMap((row) => {
+        if (!row.dueAt) return [];
+        const dueOn = localDateKey(row.dueAt, timeZone);
+        if (dueOn > today) return [];
+        return [
+          {
+            id: row.id,
+            title: row.title,
+            revision: row.revision,
+            dueAt: row.dueAt.toISOString(),
+            overdue: dueOn < today,
+            next: 'open_draft' as const,
+            arguments: { id: row.id },
+          },
+        ];
+      });
+    },
     preview,
     async deleteLessons(ids: string[]) {
       await db
@@ -224,15 +260,15 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
       }
       return save('lesson', lesson.title, lesson, id, revision);
     },
-    async answer(id: string, revision: number, attempt: number, option: number) {
+    async answer(id: string, revision: number, attempt: number, option: number | string) {
       const draft = await get(id);
       if (draft.kind !== 'lesson' || draft.revision !== revision || draft.attempts + 1 !== attempt)
         throw new DraftError('Reopen this lesson before answering.');
       const lesson = privateLesson.parse(draft.document);
       const question = lesson.questions[draft.attempts % lesson.questions.length];
-      if (option < 0 || option >= question.options.length)
-        throw new DraftError('Choose an option from the question.');
-      const correct = option === question.correctIndex;
+      const selected = resolvePrivateLessonOption(question.options, option);
+      if ('error' in selected) throw new DraftError(selected.error);
+      const correct = selected.index === question.correctIndex;
       const dueAt = new Date(+now() + (correct ? 86400000 : 600000));
       const changed = await db
         .update(courseDrafts)

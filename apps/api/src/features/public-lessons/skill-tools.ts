@@ -6,31 +6,67 @@ import { read, studyTool, write } from './study-tool-registry.js';
 const skillId = z
   .string()
   .trim()
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
-  .max(80);
-const probe = z.strictObject({
-  skillIds: z.array(skillId).min(1).max(10),
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
+    error: 'Use lowercase kebab-case, such as activation-functions.',
+  })
+  .max(80)
+  .describe('Lowercase kebab-case id, such as activation-functions.');
+const help = z
+  .enum(['none', 'hint', 'explanation'])
+  .describe(
+    'Required. none, hint, or explanation. Diagnostic answers use none. A hint caps a rise at 3 and an explanation caps it at 2.',
+  );
+const probeFields = {
+  skillIds: z
+    .array(skillId)
+    .min(1)
+    .max(10)
+    .describe('Lowercase kebab-case ids from this diagnostic, such as activation-functions.'),
   demonstrates: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
   result: z.enum(['correct', 'incorrect', 'unknown']),
-  help: z.enum(['none', 'hint', 'explanation']),
+  help,
+};
+const diagnosticProbe = z.strictObject(probeFields);
+const evidenceProbe = z.strictObject({
+  ...probeFields,
+  on: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .describe(
+      'Local calendar day YYYY-MM-DD. Omit to use today in the learner timezone. A later day can raise a level.',
+    ),
+  spaced: z
+    .boolean()
+    .optional()
+    .describe('True for spaced review. Spaced review can raise a level without another day.'),
+  phase: z
+    .enum(['practice', 'review'])
+    .optional()
+    .describe('practice or review. Defaults to practice. Use review for a spaced review.'),
 });
 const skill = z.strictObject({
   id: skillId,
   label: z.string().trim().min(1).max(80),
-  topicId: skillId.optional(),
+  topicId: skillId
+    .optional()
+    .describe('Lowercase kebab-case published topic id, when this sub-skill is one.'),
 });
+
+const idFormat =
+  'skillIds, topicId, and courseId are lowercase kebab-case, such as activation-functions.';
 
 export function registerSkillTools(server: McpServer, access: StudyAccess) {
   const tool = studyTool(server, access);
   tool(
     'save_skill_diagnostic',
     'Save a skill diagnostic',
-    'Record a quick-session diagnostic before teaching. Send 4 to 10 sub-skills and every diagnostic answer so far. Each answer names the sub-skills it tests, the level a correct unaided answer demonstrates (1-5), and whether it was correct, incorrect, or unknown. Diagnostic answers use help none. Ask from easy to hard, with the first question at 1 or 2. Set complete after 3 to 5 questions. The result is the 0-5 map; show that map and do not claim a higher level than it reports. Set topicId when a sub-skill is a published topic so placement will not ask it again. Passing diagnosticId continues the same diagnostic.',
+    `Record a quick-session diagnostic before teaching. Send 4 to 10 sub-skills and every diagnostic answer so far. ${idFormat} Each answer names the sub-skills it tests, the level a correct unaided answer demonstrates (1-5), result (correct, incorrect, or unknown), and help. help is required. Diagnostic answers use help none. Ask from easy to hard, with the first question at 1 or 2. Set complete after 3 to 5 questions. The result is the 0-5 map; show that map and do not claim a higher level than it reports. Set topicId when a sub-skill is a published topic so placement will not ask it again. Passing diagnosticId continues the same diagnostic.`,
     z.strictObject({
       topic: z.string().trim().min(1).max(160),
       diagnosticId: z.uuid().optional(),
       skills: z.array(skill).min(4).max(10).optional(),
-      probes: z.array(probe).max(5).optional(),
+      probes: z.array(diagnosticProbe).max(5).optional(),
       complete: z.boolean().optional(),
       courseId: skillId.nullable().optional(),
     }),
@@ -40,10 +76,10 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
   tool(
     'update_skill_evidence',
     'Update skill levels from practice',
-    'After the diagnostic, record a demonstrated practice or review answer. A rise needs two correct answers at the new level, one of them unaided and either on a later day (on: YYYY-MM-DD) or spaced review. A hint caps the award at 3 and an explanation caps it at 2. A poor review lowers the level by one. Show the returned map and its teachingMode. Do not claim a rise the result did not report.',
+    `After the diagnostic, record a demonstrated practice or review answer. ${idFormat} Each probe requires skillIds, demonstrates (1-5), result (correct, incorrect, or unknown), and help (none, hint, or explanation). Optional on is YYYY-MM-DD; when omitted, Academy uses today in the learner's timezone. Optional spaced is true for a spaced review. Optional phase is practice or review and defaults to practice. A rise needs two correct answers at the new level, one of them unaided and either on a later day or spaced. A hint caps the award at 3 and an explanation caps it at 2. A poor review lowers the level by one. Show the returned map and its teachingMode. Do not claim a rise the result did not report.`,
     z.strictObject({
       diagnosticId: z.uuid(),
-      probes: z.array(probe).min(1).max(8),
+      probes: z.array(evidenceProbe).min(1).max(8),
     }),
     write,
     (learner, body) => learner.updateSkillEvidence({ body }),
@@ -51,7 +87,7 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
   tool(
     'read_skill_map',
     'Read a skill map',
-    'Read a saved quick-session diagnostic, or the 0-5 skill map for a course. Omit every argument to read the active course. Use the same scale as a quick session: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, 5 can teach it or handle an edge case.',
+    'Read a saved quick-session diagnostic, or the 0-5 skill map for a course. Omit every argument to read the active course. Use the same scale as a quick session: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, 5 can teach it or handle an edge case. diagnosticId, courseId, and topic use the saved ids. courseId is lowercase kebab-case.',
     z.strictObject({
       diagnosticId: z.uuid().optional(),
       courseId: skillId.optional(),

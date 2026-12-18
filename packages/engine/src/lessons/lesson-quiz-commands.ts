@@ -198,12 +198,12 @@ export async function answerLessonQuiz(
     }
     const indexed = resolved.index.exercisesById.get(item.exerciseId);
     const exercise = indexed ? resolveLessonExercise(indexed, item.seed) : undefined;
-    if (!exercise) return { kind: 'invalid' as const };
+    if (!exercise) return { kind: 'invalid' as const, feedback: 'Invalid answer' };
     const graded = await grade(exercise, input.answer, {
       random: quizRandom(item.id),
       requireAnswer: true,
     });
-    if (graded.status !== 'graded') return { kind: 'invalid' as const };
+    if (graded.status !== 'graded') return { kind: 'invalid' as const, feedback: graded.feedback };
     await tx.patchLessonQuizItem(userId, run.id, item.id, {
       answer: input.answer,
       evidence: lessonQuizEvidence(exercise, graded),
@@ -256,9 +256,11 @@ export async function submitLessonQuiz(
       const indexed = resolved.index.exercisesById.get(item.exerciseId);
       if (!indexed) continue;
       const exercise = resolveLessonExercise(indexed, item.seed);
-      if (!exercise) return { kind: 'invalid_answer' as const };
+      if (!exercise) return { kind: 'invalid_answer' as const, feedback: 'Invalid answer' };
       const graded = await host.grade(exercise, item.answer, { random: quizRandom(item.id) });
-      if (graded.status !== 'graded') return { kind: 'invalid_answer' as const };
+      if (graded.status !== 'graded') {
+        return { kind: 'invalid_answer' as const, feedback: graded.feedback };
+      }
       pendingGrades.push({ item, evidence: lessonQuizEvidence(exercise, graded) });
     }
     const finalItems = new Map(items.map((item) => [item.id, item]));

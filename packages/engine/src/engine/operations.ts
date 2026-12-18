@@ -372,7 +372,9 @@ export async function runEngineOperation(
     case 'saveSkillDiagnostic':
       return skillResponse(saveSkillDiagnostic(store, userId, request.now(), operation.body));
     case 'updateSkillEvidence':
-      return skillResponse(updateSkillEvidence(store, userId, request.now(), operation.body));
+      return skillResponse(
+        updateSkillEvidence(store, userId, request.now(), operation.body, request.timeZone),
+      );
     case 'readSkillMap':
       return skillResponse(
         readSkillMap(

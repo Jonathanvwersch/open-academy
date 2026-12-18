@@ -23,3 +23,18 @@ export function seededOrder<T>(items: readonly T[], seed: string): T[] {
 export function onScreenOptions<T>(options: readonly T[], exerciseId: string): T[] {
   return seededOrder(options, exerciseId);
 }
+
+const letterOptionId = /^[a-z]$/;
+
+/** Screen order plus a label that does not collide with a single-letter option id. */
+export function screenChoices<T extends { id: string }>(
+  options: readonly T[],
+  exerciseId: string,
+): Array<T & { label: string }> {
+  const ordered = onScreenOptions(options, exerciseId);
+  const numericLabels = ordered.some((option) => letterOptionId.test(option.id));
+  return ordered.map((option, index) => ({
+    ...option,
+    label: numericLabels ? String(index + 1) : String.fromCharCode(65 + index),
+  }));
+}

@@ -209,7 +209,7 @@ export async function lessonOperation(
         );
       if (result.kind === 'explained')
         return respond({ solution: result.solution, assisted: true, credit: 0 });
-      if (result.kind === 'invalid') return respond({ error: 'Invalid answer' }, 422);
+      if (result.kind === 'invalid') return respond({ error: result.feedback }, 422);
       if (result.kind === 'conflict') {
         return respond(
           { error: 'Lesson problem has already been answered.', state: await state(result.runId) },
@@ -264,7 +264,7 @@ export async function lessonOperation(
         grade,
       );
       if (result.kind === 'not_found') return respond({ error: 'Quiz item not found' }, 404);
-      if (result.kind === 'invalid') return respond({ error: 'Invalid answer' }, 422);
+      if (result.kind === 'invalid') return respond({ error: result.feedback }, 422);
       if (result.kind === 'conflict') {
         return respond({ error: 'Quiz item has already been answered.' }, 409);
       }
@@ -283,7 +283,7 @@ export async function lessonOperation(
         return respond({ error: 'Answer every quiz question before submitting' }, 409);
       }
       if (result.kind === 'invalid_answer') {
-        return respond({ error: 'A saved quiz answer could not be graded' }, 422);
+        return respond({ error: result.feedback }, 422);
       }
       const run = await state(result.runId);
       const complete = body.completeActivity === true;

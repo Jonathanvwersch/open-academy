@@ -160,7 +160,7 @@ export function registerDraftRoutes(api: Hono<ApiEnv>, services: ApiServices) {
       .strictObject({
         revision: z.int().positive(),
         attempt: z.int().positive(),
-        option: z.int().nonnegative(),
+        option: z.union([z.int().nonnegative(), z.string().trim().min(1).max(2000)]),
       })
       .safeParse(await c.req.json());
     if (!body.success) return c.json({ error: 'Invalid answer.' }, 400);
