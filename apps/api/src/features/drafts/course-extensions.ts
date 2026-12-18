@@ -8,6 +8,7 @@ import {
 } from '@open-academy/engine/node';
 import { and, asc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
+import { unknownPublicCourseMessage } from '../../content/messages.js';
 import type { Database } from '../../db/client.js';
 import { courseExtensionDraftKind } from '../../db/draft-schema.js';
 import { courseDrafts } from '../../db/schema.js';
@@ -39,9 +40,16 @@ export const courseExtensionInput = savedExtension.extend({
   courseVersion: z.string().regex(/^[0-9a-f]{64}$/),
 });
 
+export function resolveCourse(content: ContentIndex, courseId: string) {
+  return (
+    content.coursesById.get(courseId) ??
+    content.courses.find((course) => course.id.toLowerCase() === courseId.toLowerCase())
+  );
+}
+
 export function courseExtensionVersion(content: ContentIndex, courseId: string) {
-  const course = content.coursesById.get(courseId);
-  if (!course) throw new DraftError('Course unavailable.');
+  const course = resolveCourse(content, courseId);
+  if (!course) throw new DraftError(unknownPublicCourseMessage);
   const topicVersions = course.units.flatMap(({ concepts }) =>
     concepts.map((id) => [
       content.conceptsById.get(id)?.contentVersion,
@@ -94,8 +102,13 @@ export async function extendCourse(
       sql`select pg_advisory_xact_lock(hashtextextended(${`course-extensions:${userId}`}, 0))`,
     );
     const rows = await listExtensions(tx, userId);
-    const topicIds = extension.placements.flatMap(({ topicIds }) => topicIds);
     const content = replayExtensions(base, rows);
+    const resolvedCourse = resolveCourse(content, extension.courseId);
+    if (!resolvedCourse) throw new DraftError(unknownPublicCourseMessage);
+    if (resolvedCourse.id !== extension.courseId) {
+      extension = { ...extension, courseId: resolvedCourse.id };
+    }
+    const topicIds = extension.placements.flatMap(({ topicIds }) => topicIds);
     const retry = rows.some(({ document }) => {
       const saved = savedExtension.parse(document);
       const files = Object.entries(extension.files);
@@ -139,8 +152,8 @@ export async function extendCourse(
     if (checks.failures.length) {
       throw new DraftError(checks.failures.slice(0, 8).join('\n').slice(0, 7000));
     }
-    const course = updated.coursesById.get(extension.courseId);
-    if (!course) throw new DraftError('Course unavailable.');
+    const course = resolveCourse(updated, extension.courseId);
+    if (!course) throw new DraftError(unknownPublicCourseMessage);
     await tx.insert(courseDrafts).values({
       userId,
       kind,

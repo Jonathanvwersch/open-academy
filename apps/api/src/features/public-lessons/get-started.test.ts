@@ -59,6 +59,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(script).toContain('quick 10-minute session');
   expect(script).toContain('list_courses');
   expect(script).toContain('academy://guides/build-a-course');
+  expect(script).toContain('course_authoring_guide');
   expect(script.includes('study_progress')).toBe(connected);
   if (connected) expect(script).toContain('resume where they left off');
   const { prompts } = await client.listPrompts();

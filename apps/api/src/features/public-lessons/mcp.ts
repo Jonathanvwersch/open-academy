@@ -1,11 +1,13 @@
-import { readFile } from 'node:fs/promises';
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
-import { type ContentIndex, type IndexedLesson, sanitizePageContent } from '@open-academy/engine';
+import type { ContentIndex } from '@open-academy/engine';
 import { z } from 'zod';
+import { unknownPublicCourseMessage } from '../../content/messages.js';
 import type { Database } from '../../db/client.js';
-import { repositoryPath } from '../../paths.js';
+import { courseAuthoringGuideUri, readCourseAuthoringGuide } from './course-authoring-guide.js';
 import { registerFeedbackTool } from './feedback-tool.js';
 import { getStartedInstruction, registerGetStarted } from './get-started.js';
+import { nextLessonId, publicLessonRows, resolveCourseId, searchLessons } from './lesson-search.js';
+import { readPublicLesson } from './read-public-lesson.js';
 import { registerSignUpTool } from './sign-up.js';
 import { registerSkillTools } from './skill-tools.js';
 import type { StudyAccess } from './study-activity.js';
@@ -37,57 +39,21 @@ const courseOutput = z.object({
 const lessonsOutput = z.object({
   lessons: z.array(z.object({ courseId: id, unit: z.string(), lessonId: id, title: z.string() })),
   nextOffset: z.int().nullable(),
+  hint: z.string().optional(),
 });
-const lessonOutput = z.object({ lessonId: id, title: z.string(), markdown: z.string() });
-
-function publicLessons(index: ContentIndex) {
-  return index.courses.flatMap((course) =>
-    course.units.flatMap((unit) =>
-      unit.concepts.flatMap((lessonId) => {
-        const topic = index.conceptsById.get(lessonId);
-        return topic?.status === 'authored' && index.lessonsByConcept.has(lessonId)
-          ? [{ courseId: course.id, unit: unit.title, lessonId, title: topic.title }]
-          : [];
-      }),
-    ),
-  );
-}
+const lessonOutput = z.object({
+  lessonId: id,
+  courseId: id,
+  title: z.string(),
+  markdown: z.string(),
+  step: z.int().positive().nullable(),
+  totalSteps: z.int().nonnegative(),
+  nextStep: z.int().positive().nullable(),
+  nextLessonId: id.optional(),
+});
 
 function textResult(text: string, isError = false) {
   return { content: [{ type: 'text' as const, text }], ...(isError ? { isError: true } : {}) };
-}
-
-function readLesson(title: string, lesson: IndexedLesson, step?: number) {
-  // Project only the text a learner reads. Exercise-backed blocks also exist in older packs.
-  const sections =
-    lesson.knowledge_points?.map((point) => ({
-      title: point.title,
-      body: [point.tldr, point.explain, point.worked].filter(Boolean).join('\n\n'),
-    })) ??
-    lesson.blocks.flatMap((block) =>
-      'exercise' in block ? [] : [{ title: block.kind, body: block.md }],
-    );
-  if (step !== undefined && !sections[step - 1]) {
-    return textResult(`This lesson has ${sections.length} steps.`, true);
-  }
-  const text = [`# ${title}`];
-  if (!step && lesson.knowledge_points) {
-    const objective = lesson.blocks.find((block) => block.kind === 'objective')?.md;
-    for (const part of [
-      objective,
-      lesson.where_this_fits,
-      ...(lesson.recap?.map((item) => item.text) ?? []),
-    ]) {
-      if (part) text.push(sanitizePageContent(part));
-    }
-  }
-  sections.forEach((section, i) => {
-    if (!step || step === i + 1)
-      text.push(`## ${i + 1}. ${section.title}\n\n${sanitizePageContent(section.body)}`);
-  });
-  if (!step && lesson.knowledge_points && lesson.summary)
-    text.push(sanitizePageContent(lesson.summary));
-  return textResult(text.join('\n\n'));
 }
 
 const quickStudyGuidance = [
@@ -112,7 +78,7 @@ const feedbackGuidance =
 
 const learnerOnboarding = [
   'If someone asks to get started with Open Academy without a goal, offer a quick chat session, studying an existing course, or building a new one.',
-  'When the learner chooses to build a course, read academy://guides/build-a-course. Ask only for missing details: their goal, starting knowledge, total study time, when they want to finish, and whether they want spaced reviews. If save_skill_diagnostic or read_skill_map already has a diagnostic for this topic, use that map as starting knowledge instead of asking again. Go light on or skip sub-skills at 4 or 5, and teach the weaker ones. Set topicId on each sub-skill that matches a course topic so placement does not test it again. Wait for their answer before drafting an outline. Ask before publishing.',
+  'When the learner chooses to build a course, read academy://guides/build-a-course or call course_authoring_guide. Ask only for missing details: their goal, starting knowledge, total study time, when they want to finish, and whether they want spaced reviews. If save_skill_diagnostic or read_skill_map already has a diagnostic for this topic, use that map as starting knowledge instead of asking again. Go light on or skip sub-skills at 4 or 5, and teach the weaker ones. Set topicId on each sub-skill that matches a course topic so placement does not test it again. Wait for their answer before drafting an outline. Ask before publishing.',
   'When they want to extend a course, use their current course when clear and inspect course_extension_context. Flag material that seems out of scope and ask about needed prerequisites the course does not cover well. Show the proposed additions and where they fit. Let the learner revise the plan and wait for approval before using extend_course. Show the updated course map after saving.',
   'When they ask to start or resume an existing course and the course is unclear, use course_progress to find it. Follow the study tools for course progress.',
   'If they want to keep a quick session, offer to save it as a private lesson with save_private_lesson. Include shared series metadata when saving an ordered set of related lessons. Use open_draft to reopen it. Use answer_private_lesson only if they also want future reviews, since recording an answer there schedules review. If they later ask for a course based on the saved lesson, use build_from_lesson as a starting draft.',
@@ -180,7 +146,7 @@ export function createPublicLessonsMcp(
                 'Call sign_up when the learner wants an account, to save progress they can resume later, or to author a course. Share the link it returns with a guest and tell them to reconnect this app after signing in with Google.',
                 feedbackGuidance,
               ].join(' ')
-            : `${getStartedInstruction} ${quickStudyGuidance} Public reading does not save progress. Call sign_up whenever the learner asks to save progress, resume later, or create a course. ${feedbackGuidance}`,
+            : `${getStartedInstruction} ${quickStudyGuidance} Public reading does not save progress. Call sign_up whenever the learner asks to save progress, resume later, or create a course. To build a course, read ${courseAuthoringGuideUri} or call course_authoring_guide. ${feedbackGuidance}`,
         },
       );
       const security = {
@@ -189,10 +155,11 @@ export function createPublicLessonsMcp(
       registerGetStarted(server, { connected: Boolean(study), security });
       server.registerResource(
         'course-authoring-guide',
-        'academy://guides/build-a-course',
+        courseAuthoringGuideUri,
         {
           title: 'Build a course',
-          description: 'The Markdown guide for creating and checking an Open Academy course.',
+          description:
+            'The Markdown guide for creating and checking an Open Academy course. Call course_authoring_guide when resources/read is unavailable.',
           mimeType: 'text/markdown',
         },
         async (uri) => ({
@@ -200,18 +167,26 @@ export function createPublicLessonsMcp(
             {
               uri: uri.href,
               mimeType: 'text/markdown',
-              text: await Promise.all(
-                ['first-course.md', 'CONTENT_FORMAT.md'].map((file) =>
-                  readFile(repositoryPath('docs', file), 'utf8'),
-                ),
-              )
-                .then((parts) => parts.join('\n\n'))
-                .catch(() => {
-                  throw new Error('The course-authoring guide is temporarily unavailable.');
-                }),
+              text: await readCourseAuthoringGuide(),
             },
           ],
         }),
+      );
+      server.registerTool(
+        'course_authoring_guide',
+        {
+          title: 'Read the course authoring guide',
+          outputSchema: z.object({ uri: z.string(), markdown: z.string() }),
+          _meta: security,
+          description: `Read the course authoring guide at ${courseAuthoringGuideUri}. Use this when the client cannot read MCP resources.`,
+          inputSchema: z.strictObject({}),
+          annotations,
+        },
+        async () => {
+          const markdown = await readCourseAuthoringGuide();
+          const guide = { uri: courseAuthoringGuideUri, markdown };
+          return { ...textResult(markdown), structuredContent: guide };
+        },
       );
       server.registerTool(
         'list_courses',
@@ -244,7 +219,7 @@ export function createPublicLessonsMcp(
           outputSchema: lessonsOutput,
           _meta: security,
           description:
-            'Find published lessons by title or ID, or browse a course in unit order. Use nextOffset to see more results.',
+            'Find published lessons by title, description, unit, course, or ID, or browse a course in unit order. courseId is case-insensitive. An empty search includes a hint with close matches or a way to study the topic anyway. Use nextOffset to see more results.',
           inputSchema: z.strictObject({
             courseId: id.optional(),
             query: z.string().trim().min(1).max(160).optional(),
@@ -254,18 +229,25 @@ export function createPublicLessonsMcp(
         },
         async ({ courseId, query, offset = 0 }) => {
           const index = await loadLibrary();
-          if (courseId && !index.courses.some((course) => course.id === courseId))
-            return textResult('Unknown public course. Use list_courses to find a course ID.', true);
-          const search = query?.toLowerCase();
-          const matches = publicLessons(index).filter(
-            (row) =>
-              (!courseId || row.courseId === courseId) &&
-              (!search || `${row.title} ${row.lessonId}`.toLowerCase().includes(search)),
+          const rows = publicLessonRows(index);
+          const resolved = courseId ? resolveCourseId(index.courses, courseId) : undefined;
+          if (courseId && !resolved) return textResult(unknownPublicCourseMessage, true);
+          const found = searchLessons(
+            resolved ? rows.filter((row) => row.courseId === resolved) : rows,
+            query,
           );
           const end = offset + pageSize;
           const page = {
-            lessons: matches.slice(offset, end),
-            nextOffset: end < matches.length ? end : null,
+            lessons: found.matches
+              .slice(offset, end)
+              .map(({ courseId: listedCourseId, unit, lessonId, title }) => ({
+                courseId: listedCourseId,
+                unit,
+                lessonId,
+                title,
+              })),
+            nextOffset: end < found.matches.length ? end : null,
+            ...(found.matches.length === 0 && found.hint ? { hint: found.hint } : {}),
           };
           return { ...textResult(JSON.stringify(page)), structuredContent: page };
         },
@@ -277,26 +259,54 @@ export function createPublicLessonsMcp(
           outputSchema: lessonOutput,
           _meta: security,
           description:
-            'Read a published lesson, including its worked examples. Supply a one-based step number to read a single step.',
+            'Read a published lesson, including its worked examples. Pass courseId (case-insensitive) when the lesson ID is in more than one course. Supply a one-based step to read a single step. The response includes courseId, step (null for the whole lesson), totalSteps, nextStep (null on the last step or for the whole lesson), and nextLessonId when another lesson follows. Step 1 includes the goal and introduction. The last step includes the summary and next pointer.',
           inputSchema: z.strictObject({
             lessonId: id,
+            courseId: id.optional(),
             step: z.number().int().positive().optional(),
           }),
           annotations,
         },
-        async ({ lessonId, step }) => {
+        async ({ lessonId, courseId, step }) => {
           const index = await loadLibrary();
-          const row = publicLessons(index).find((item) => item.lessonId === lessonId);
+          const rows = publicLessonRows(index);
+          const resolved = courseId ? resolveCourseId(index.courses, courseId) : undefined;
+          if (courseId && !resolved) return textResult(unknownPublicCourseMessage, true);
+          const matches = rows.filter(
+            (row) => row.lessonId === lessonId && (!resolved || row.courseId === resolved),
+          );
+          const row = matches[0];
           const lesson = index.lessonsByConcept.get(lessonId);
-          if (!row || !lesson)
-            return textResult('Unknown public lesson. Use list_lessons to find a lesson ID.', true);
-          const result = readLesson(row.title, lesson, step);
-          return result.isError
-            ? result
-            : {
-                ...result,
-                structuredContent: { lessonId, title: row.title, markdown: result.content[0].text },
-              };
+          if (!row || !lesson) {
+            return textResult(
+              resolved
+                ? 'That lesson is not in this course. Use list_lessons to find where it appears.'
+                : 'Unknown public lesson. Use list_lessons to find a lesson ID.',
+              true,
+            );
+          }
+          const page = readPublicLesson(row.title, lesson, step);
+          if ('error' in page) return textResult(page.error, true);
+          const others = matches.slice(1).map((item) => item.courseId);
+          const note =
+            !resolved && others.length
+              ? `This lesson is in more than one course. This copy uses ${row.courseId}. Pass courseId to read another: ${others.join(', ')}.`
+              : '';
+          const markdown = note ? `${note}\n\n${page.markdown}` : page.markdown;
+          const following = nextLessonId(rows, row.courseId, lessonId);
+          return {
+            ...textResult(markdown),
+            structuredContent: {
+              lessonId,
+              courseId: row.courseId,
+              title: row.title,
+              markdown,
+              step: page.step,
+              totalSteps: page.totalSteps,
+              nextStep: page.nextStep,
+              ...(following ? { nextLessonId: following } : {}),
+            },
+          };
         },
       );
       registerSignUpTool(server, { origin, account: Boolean(study), signedIn, security });
