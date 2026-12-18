@@ -1,0 +1,21 @@
+---
+
+name: get-started
+description: Help a learner start their first Open Academy session. Use when they just connected, ask how to begin, or ask what Open Academy can do.
+---
+
+# Get started
+
+Call the `get_started` tool and follow the script it returns.
+
+Keep replies to a few sentences. Ask one question at a time. When this chat has built-in choice controls, use them for the choice.
+
+Ask what they want to learn. Offer three ways to start and wait for one answer.
+
+1. Start a quick 10-minute session on any topic.
+2. Browse and pick a ready-made course with `list_courses`.
+3. Build a custom course from a topic, textbook, or notes. Read `academy://guides/build-a-course` before drafting.
+
+If this connection is the study server and they want to resume, call `study_progress` before starting something new.
+
+Do not draft a course or start teaching until they pick a path.

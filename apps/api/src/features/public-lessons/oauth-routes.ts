@@ -21,6 +21,7 @@ import {
   studyScope,
   tokenRequest,
 } from './authorization.js';
+import { starterPrompts } from './starter-prompts.js';
 
 const base = '/api/mcp/oauth';
 export const authorizePath = `${base}/authorize`;
@@ -243,6 +244,17 @@ export function registerConnectorConsent(
                         <div id="connector-google">Loading Google…</div>`
                     : ''
                 }
+                <h2 id="starter-prompts-title">Try asking once connected</h2>
+                <p class="identity">Copy one and paste it in chat.</p>
+                <ul class="starter-prompts" aria-labelledby="starter-prompts-title">
+                  ${starterPrompts.map(
+                    (prompt) =>
+                      html`<li>
+                        <span class="starter-prompt">${prompt}</span>
+                        <button type="button" class="copy-prompt">Copy</button>
+                      </li>`,
+                  )}
+                </ul>
                 <form method="post" id="connector-decision">
                   <input type="hidden" name="csrf" value="${csrf}">
                   <button class="${showGoogle ? '' : 'primary'}" name="decision" value="allow">${signedIn ? 'Connect' : 'Connect as guest'}</button>

@@ -76,6 +76,23 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
+for (const button of document.querySelectorAll('.copy-prompt')) {
+  button.addEventListener('click', async () => {
+    const prompt = button.previousElementSibling?.textContent?.trim() ?? '';
+    if (!prompt) return;
+    const previous = button.textContent;
+    try {
+      await navigator.clipboard.writeText(prompt);
+      button.textContent = 'Copied';
+      window.setTimeout(() => {
+        button.textContent = previous;
+      }, 1500);
+    } catch {
+      button.textContent = 'Select the prompt';
+    }
+  });
+}
+
 if (googleButton) {
   startGoogle().catch(async () => {
     await animateDoor('closed', 300);

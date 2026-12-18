@@ -72,6 +72,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       );
       const { tools } = await client.listTools();
       expect(tools.map((tool) => tool.name).sort()).toEqual([
+        'get_started',
         'list_courses',
         'list_lessons',
         'read_lesson',
