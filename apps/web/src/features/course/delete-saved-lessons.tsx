@@ -8,6 +8,7 @@ import type { Draft } from './saved-lesson-series.js';
 
 type DeleteTarget =
   | { kind: 'lesson'; id: string; title: string }
+  | { kind: 'course'; id: string; title: string; published?: boolean }
   | { kind: 'series'; ids: string[]; title: string };
 
 export function DeleteSavedLessons({
@@ -23,7 +24,12 @@ export function DeleteSavedLessons({
   const [open, setOpen] = useState(false);
   const descriptionId = useId();
   const isSeries = target.kind === 'series';
-  const buttonLabel = isSeries ? 'Delete series' : 'Delete lesson';
+  const buttonLabel =
+    target.kind === 'series'
+      ? 'Delete series'
+      : target.kind === 'course'
+        ? 'Delete course draft'
+        : 'Delete lesson';
   const deletion = useMutation({
     mutationFn: async (ids: string[]) => {
       const response = await apiFetch('/api/drafts', {
@@ -32,7 +38,12 @@ export function DeleteSavedLessons({
         body: JSON.stringify({ ids }),
       });
       if (!response.ok) {
-        const item = isSeries ? 'series' : 'lesson';
+        const item =
+          target.kind === 'series'
+            ? 'series'
+            : target.kind === 'course'
+              ? 'course draft'
+              : 'lesson';
         throw new Error(`Could not delete this ${item}. Please try again.`);
       }
     },
@@ -67,12 +78,18 @@ export function DeleteSavedLessons({
       </DialogTrigger>
       <DialogContent aria-describedby={descriptionId}>
         <DialogTitle className="pr-8 text-lg font-semibold wrap-anywhere">
-          {isSeries ? `Delete ${target.title}?` : 'Delete this lesson?'}
+          {isSeries
+            ? `Delete ${target.title}?`
+            : target.kind === 'course'
+              ? 'Delete this course draft?'
+              : 'Delete this lesson?'}
         </DialogTitle>
         <p id={descriptionId} className="mt-2 text-sm text-muted-foreground wrap-anywhere">
           {isSeries
             ? `This permanently deletes ${target.ids.length === 1 ? 'the lesson' : `all ${target.ids.length} lessons`} in this series and any scheduled reviews.`
-            : `This permanently deletes “${target.title}” and any scheduled review.`}
+            : target.kind === 'course'
+              ? courseDeletionCopy(target.title, target.published)
+              : `This permanently deletes “${target.title}” and any scheduled review.`}
         </p>
         {deletion.error && (
           <p role="alert" className="mt-3 text-sm text-destructive">
@@ -100,4 +117,13 @@ export function DeleteSavedLessons({
       </DialogContent>
     </Dialog>
   );
+}
+
+function courseDeletionCopy(title: string, published?: boolean) {
+  const name = `“${title}”`;
+  if (published === false) return `This permanently deletes the course draft ${name}.`;
+  if (published === true) {
+    return `This permanently deletes the course draft ${name} and its published link.`;
+  }
+  return `This permanently deletes the course draft ${name}. If it was published, its public link is removed too.`;
 }

@@ -1,11 +1,13 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { ContentIndex } from '@open-academy/engine/node';
 import { z } from 'zod';
+import { unknownPublicCourseMessage } from '../../content/messages.js';
 import {
   courseExtensionInput,
   courseExtensionVersion,
   extendCourse,
   learnerCourseExtensions,
+  resolveCourse,
 } from './course-extensions.js';
 import { type DraftAccess, DraftError, draftLibrary, guestAuthoringMessage } from './library.js';
 import {
@@ -22,14 +24,15 @@ export function registerDraftTools(
   loadBase: () => Promise<ContentIndex>,
 ) {
   const library = draftLibrary({ ...access, origin });
-  const version = { id: z.uuid(), revision: z.int().positive() };
-  const edit = { existing: z.strictObject(version).optional() };
+  const versionShape = { id: z.uuid(), revision: z.int().positive() };
+  const version = z.object(versionShape);
+  const edit = { existing: version.optional() };
   function tool<T extends z.ZodObject>(
     name: string,
     title: string,
     description: string,
     schema: T,
-    read: boolean,
+    read: boolean | 'delete',
     run: (args: z.output<T>) => Promise<unknown>,
     publicWrite = false,
   ) {
@@ -41,9 +44,9 @@ export function registerDraftTools(
         inputSchema: schema as z.ZodObject,
         outputSchema: z.object({ data: z.unknown() }),
         annotations: {
-          readOnlyHint: read,
-          destructiveHint: !read,
-          idempotentHint: read,
+          readOnlyHint: read === true,
+          destructiveHint: read !== true,
+          idempotentHint: read !== false,
           openWorldHint: publicWrite,
         },
         _meta: { securitySchemes: [{ type: 'oauth2', scopes: ['study'] }] },
@@ -109,7 +112,7 @@ export function registerDraftTools(
     'open_draft',
     'Open saved work',
     'Reopen a private draft. For lessons, present the teaching material and current question, then wait for an answer.',
-    z.strictObject({ id: version.id }),
+    z.strictObject({ id: versionShape.id }),
     true,
     async ({ id }) => {
       const draft = await library.preview(id);
@@ -138,7 +141,7 @@ export function registerDraftTools(
     'Answer a private lesson question',
     'Record the learner’s answer and schedule review. option may be the option id (a, b, c), the display letter (A, B, C), or the 0-based index. An out-of-range or unknown value is rejected and lists the valid choices. Use this when the learner has opted into future review. Use the returned question and target for the next turn. If the save fails, reopen the draft. When passComplete is true, this pass is finished.',
     z.strictObject({
-      ...version,
+      ...versionShape,
       attempt: z.int().positive(),
       option: z.union([z.int().nonnegative(), z.string().trim().min(1).max(2000)]),
     }),
@@ -149,23 +152,23 @@ export function registerDraftTools(
     'build_from_lesson',
     'Build a course from a lesson',
     'Copy a private lesson and its questions into a new course draft. Agree on prerequisites, add a final assessment, then validate before release.',
-    z.strictObject(version),
+    version,
     false,
     ({ id, revision }) => library.fromLesson(id, revision),
   );
   tool(
     'course_extension_context',
     'Inspect a course for extension',
-    'Read the course scope, numbered units, topic descriptions, domains and prerequisite edges to plan an extension. Use the course from the conversation or the current lesson. If the course is unclear, check course_progress and ask the learner only if the target is still unclear.',
+    'Read the course scope, numbered units, topic descriptions, domains and prerequisite edges to plan an extension. courseId is case-insensitive. Use the course from the conversation or the current lesson. If the course is unclear, check course_progress and ask the learner only if the target is still unclear. Read academy://guides/build-a-course or call course_authoring_guide before drafting an extension.',
     z.strictObject({ courseId: courseExtensionInput.shape.courseId }),
     true,
     async ({ courseId }) => {
       const index = await learnerCourseExtensions(access.db, access.userId, await loadBase());
-      const course = index.coursesById.get(courseId);
-      if (!course) throw new DraftError('Course unavailable.');
+      const course = resolveCourse(index, courseId);
+      if (!course) throw new DraftError(unknownPublicCourseMessage);
       return {
-        courseId,
-        courseVersion: courseExtensionVersion(index, courseId),
+        courseId: course.id,
+        courseVersion: courseExtensionVersion(index, course.id),
         title: course.title,
         description: course.description,
         units: course.units.map(({ title, intro, concepts }, indexInCourse) => ({
@@ -185,6 +188,7 @@ export function registerDraftTools(
         })),
         sourceIds: index.sourceIndex?.sources.map(({ id }) => id),
         authoringGuide: 'academy://guides/build-a-course',
+        authoringGuideTool: 'course_authoring_guide',
       };
     },
   );
@@ -193,7 +197,7 @@ export function registerDraftTools(
     'Extend a course with new lessons',
     [
       'Save an agreed extension to the learner’s course. Requires a connection to a signed-in learner account.',
-      'First inspect course_extension_context and read the section on extending a course in academy://guides/build-a-course.',
+      'First inspect course_extension_context and read the section on extending a course in academy://guides/build-a-course, or call course_authoring_guide.',
       'Compare the request with existing lesson topics and descriptions. If it is already taught, point to the lesson and offer a follow-up that adds something new. For a one-off explanation and quiz, teach in chat and leave the course alone. Saved additions use spaced review.',
       'If the request seems unrelated to the course, explain the mismatch and ask whether to keep it here or study it separately. If a required prerequisite is missing or thinly covered, ask whether the learner already knows it or wants it included. Reuse any answers they already gave.',
       'Show the proposed topics in order, where they fit, and which prerequisites are already covered, assumed known, or would be added. Let the learner remove or change topics and wait for their approval of the resulting plan before writing or saving.',
@@ -212,7 +216,7 @@ export function registerDraftTools(
   tool(
     'save_course_draft',
     'Edit a private course',
-    'Requires a connection to a signed-in learner account. Before drafting, agree on the learner’s goal, starting knowledge, total study time, finish date and spaced review preference. If a skill diagnostic exists, use its levels as starting knowledge instead of asking again, go light on sub-skills at 4 or 5, and set their topic IDs so placement does not retest them. Reuse their answers and follow the authoring guide. Send changed content-pack YAML files by relative path, or null to remove a file. Send an existing ID and revision to continue a draft.',
+    'Requires a connection to a signed-in learner account. Before drafting, read academy://guides/build-a-course or call course_authoring_guide, and agree on the learner’s goal, starting knowledge, total study time, finish date and spaced review preference. If a skill diagnostic exists, use its levels as starting knowledge instead of asking again, go light on sub-skills at 4 or 5, and set their topic IDs so placement does not retest them. Reuse their answers. Send changed content-pack YAML files by relative path, or null to remove a file. Send an existing ID and revision to continue a draft. The response lists current validation issues, if any.',
     z.strictObject({ ...edit, title: z.string().trim().min(1).max(160), files: fileChanges }),
     false,
     ({ title, files, existing }) => library.course(title, files, existing?.id, existing?.revision),
@@ -221,7 +225,7 @@ export function registerDraftTools(
     'preview_course',
     'Preview course lessons',
     'List draft units or preview a lesson and its practice questions without writing learner progress.',
-    z.strictObject({ ...version, topicId: z.string().min(1).max(160).optional() }),
+    version.extend({ topicId: z.string().min(1).max(160).optional() }),
     true,
     ({ id, revision, topicId }) => library.previewCourse(id, revision, topicId),
   );
@@ -229,7 +233,7 @@ export function registerDraftTools(
     'export_course',
     'Check and export a course',
     'Validate the current revision and return the course pack as YAML files, keyed by their paths under content/.',
-    z.strictObject(version),
+    version,
     true,
     ({ id, revision }) => library.checked(id, revision),
   );
@@ -237,7 +241,7 @@ export function registerDraftTools(
     'publish_course',
     'Open publishing approval',
     'Give the author the approval link. Only the signed-in author can publish the previewed revision from their browser.',
-    z.strictObject(version),
+    version,
     true,
     async ({ id, revision }) => {
       await library.checked(id, revision);
@@ -248,9 +252,17 @@ export function registerDraftTools(
     'submit_course_to_catalog',
     'Request catalog inclusion',
     'Submit an already published version for catalog review after author approval.',
-    z.strictObject({ id: version.id, version: version.revision }),
+    z.strictObject({ id: versionShape.id, version: versionShape.revision }),
     false,
     ({ id, version }) => library.submit(id, version),
     true,
+  );
+  tool(
+    'delete_draft',
+    'Delete a saved draft',
+    'Permanently delete one of your private lessons or course drafts. Only a draft you own can be deleted. Deleting a published course draft also removes its public release.',
+    z.object({ id: versionShape.id }),
+    'delete',
+    ({ id }) => library.deleteDraft(id),
   );
 }

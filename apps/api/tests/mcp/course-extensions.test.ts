@@ -142,6 +142,19 @@ test('MCP extends one learner’s existing course with validated teaching conten
       'wait for their approval of the resulting plan',
     );
     const context = await data(client, 'course_extension_context', { courseId });
+    expect(
+      await data(client, 'course_extension_context', { courseId: 'Fixture-Course' }),
+    ).toMatchObject({
+      courseId,
+      courseVersion: context.courseVersion,
+    });
+    const missingCourse = await call(client, 'course_extension_context', {
+      courseId: 'missing-course',
+    });
+    expect(missingCourse.isError).toBe(true);
+    expect(JSON.stringify(missingCourse.content)).toContain(
+      'Unknown public course. Use list_courses to find a course ID.',
+    );
     expect(context.description).toBe('Main content fixture.');
     expect(context.units[0].topics[0]).toMatchObject({
       id: 'vectors',

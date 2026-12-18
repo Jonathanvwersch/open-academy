@@ -24,8 +24,8 @@ export function getStartedScript(connected: boolean) {
     '1. Start a quick 10-minute session on any topic.',
     '2. Browse and pick a ready-made course. Call list_courses and let them choose.',
     connected
-      ? '3. Build a custom course from a topic, textbook, or notes. Read academy://guides/build-a-course and follow it. Wait for their answer before drafting.'
-      : '3. Build a custom course from a topic, textbook, or notes. Call sign_up first so the course can be saved, then read academy://guides/build-a-course and follow it. Wait for their answer before drafting.',
+      ? '3. Build a custom course from a topic, textbook, or notes. Read academy://guides/build-a-course, or call course_authoring_guide if you cannot read that resource. Follow it. Wait for their answer before drafting.'
+      : '3. Build a custom course from a topic, textbook, or notes. Call sign_up first so the course can be saved, then read academy://guides/build-a-course, or call course_authoring_guide if you cannot read that resource. Follow it. Wait for their answer before drafting.',
   ];
   if (connected) {
     lines.push(

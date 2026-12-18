@@ -1,0 +1,97 @@
+import { expect, test } from 'vitest';
+import { loadContent } from '../../content/load.js';
+import { unknownPublicCourseMessage } from '../../content/messages.js';
+import {
+  type PublicLesson,
+  publicLessonRows,
+  resolveCourseId,
+  searchLessons,
+} from './lesson-search.js';
+
+const catalog = publicLessonRows(await loadContent());
+
+function ids(query: string) {
+  return new Set(searchLessons(catalog, query).matches.map((lesson) => lesson.lessonId));
+}
+
+test('lesson search matches words, plurals, spelling, and curated synonyms', () => {
+  expect(unknownPublicCourseMessage).toBe(
+    'Unknown public course. Use list_courses to find a course ID.',
+  );
+  expect(resolveCourseId([{ id: 'deep-learning' }], 'Deep-Learning')).toBe('deep-learning');
+  for (const [query, lessonId] of [
+    ['KV cache', 'kv-cache'],
+    ['KV-cache', 'kv-cache'],
+    ['Bayesian', 'bayes-rule'],
+    ['FlashAttention', 'fast-attention'],
+    ['flash attention', 'fast-attention'],
+    ['vLLM', 'llm-serving'],
+    ['linear algebra', 'vectors'],
+    ['transformers', 'attention'],
+    ['neural network', 'perceptron'],
+    ['deep learning', 'perceptron'],
+    ['reinforcement learning', 'mdp'],
+    ['regularisation', 'regularization'],
+    ['normalisation', 'weight-init-normalization'],
+    ['CNN', 'convolutions'],
+    ['RAG', 'retrieval-augmented-generation'],
+    ['MoE', 'mixture-of-experts'],
+  ] as const) {
+    expect(ids(query).has(lessonId), query).toBe(true);
+  }
+});
+
+test('lesson search ignores interior substrings and explains an empty result', () => {
+  expect(ids('Rust').has('trust-regions')).toBe(false);
+  expect(ids('LoRA').has('exploration')).toBe(false);
+  expect(ids('LoRA').has('lora')).toBe(true);
+  expect(ids('PPO').has('svm')).toBe(false);
+  expect(ids('PPO').has('ppo')).toBe(true);
+  expect(ids('LLM').has('value-functions')).toBe(false);
+  expect(ids('LLM').has('llm-serving')).toBe(true);
+
+  const missing = searchLessons(catalog, 'underwater basket weaving');
+  expect(missing.matches).toEqual([]);
+  expect(missing.hint).toMatch(/10-minute Socratic session/);
+  expect(missing.hint).toMatch(/custom course/);
+  expect(missing.hint).not.toMatch(/Close matches/);
+
+  expect(ids('algebr').has('vectors')).toBe(true);
+  const typo = searchLessons(catalog, 'algeba');
+  expect(typo.matches).toEqual([]);
+  expect(typo.hint).toMatch(/Close matches:.*Linear algebra/);
+  expect(typo.hint).toMatch(/10-minute Socratic session/);
+});
+
+test('search normalization stays on word boundaries for a small catalog', () => {
+  const rows: PublicLesson[] = [
+    lesson('trust-regions', 'Trust regions and KL limits (TRPO)', 'How a policy step stays local.'),
+    lesson('exploration', 'Exploration vs exploitation', 'Try uncertain actions.'),
+    lesson('svm', 'Support vector machines', 'A maximum-margin boundary.'),
+    lesson('value-functions', 'Value functions and Bellman equations', 'Bellman backups.'),
+    lesson('self-attention', 'Attention', 'Each token uses self-attention over the sequence.'),
+  ];
+  expect(searchLessons(rows, 'Rust').matches).toEqual([]);
+  expect(searchLessons(rows, 'LoRA').matches).toEqual([]);
+  expect(searchLessons(rows, 'PPO').matches).toEqual([]);
+  expect(searchLessons(rows, 'LLM').matches).toEqual([]);
+  expect(searchLessons(rows, 'self-attention').matches.map((row) => row.lessonId)).toEqual([
+    'self-attention',
+  ]);
+  expect(searchLessons(rows, 'KV_cache').matches).toEqual([]);
+  const hinted = searchLessons(rows, 'trusst');
+  expect(hinted.matches).toEqual([]);
+  expect(hinted.hint).toContain('trust-regions');
+  expect(hinted.hint).toContain('Sample unit');
+});
+
+function lesson(lessonId: string, title: string, description: string): PublicLesson {
+  return {
+    courseId: 'sample',
+    courseTitle: 'Sample course',
+    unit: 'Sample unit',
+    lessonId,
+    title,
+    description,
+  };
+}
