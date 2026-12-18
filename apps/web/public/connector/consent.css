@@ -159,6 +159,47 @@ a {
   display: none;
 }
 
+.starter-prompts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.starter-prompts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #d7dcd3;
+  border-radius: 0.7rem;
+  background: #fff;
+  padding: 0.35rem 0.35rem 0.35rem 0.7rem;
+}
+
+.starter-prompt {
+  flex: 1;
+  min-width: 12rem;
+  user-select: all;
+  cursor: text;
+  overflow-wrap: anywhere;
+  font:
+    0.88rem / 1.35 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+.copy-prompt {
+  flex: none;
+  min-height: 36px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.82rem;
+}
+
 button:disabled {
   opacity: 0.65;
   cursor: wait;

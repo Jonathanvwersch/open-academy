@@ -1,0 +1,23 @@
+---
+
+name: create-course
+description: Guide a learner who wants a custom Open Academy course from a topic, textbook, or notes. Use when they ask to build or design a course in chat.
+---
+
+# Create a course
+
+Read `academy://guides/build-a-course` and follow it. Ask only for details they have not already given.
+
+Ask, one question at a time, for their goal, what they already know, how much time they can spend, when they want to finish, and whether they want spaced reviews. If `save_skill_diagnostic` or `read_skill_map` already has a map for this topic, use it and do not ask again. Go light on sub-skills at 4 or 5 and teach the weaker ones.
+
+Wait for their answers. Show an outline and where it fits. Let them revise it. Do not draft or save until they agree.
+
+Then use the course authoring tools.
+
+- `save_course_draft` saves the pack. A guest needs to sign in and reconnect before a draft can be kept.
+- `export_course` checks the draft. Fix what it reports.
+- `preview_course` walks through a worked example and practice with the learner.
+- `publish_course` returns a browser preview. Ask before publishing. The learner still confirms the release in the browser.
+- To extend a course they already have, read `course_extension_context`, show the proposed additions, and wait for approval before `extend_course`.
+
+A one-off session without reviews stays in chat. Do not enroll them in a saved course unless they ask.

@@ -73,7 +73,7 @@ test('a second OAuth app resumes a browser handoff the next day after a one-nigh
     }
     const starter = await chat.getPrompt({ name: 'get_started' });
     expect(starter.messages[0].content).toMatchObject({
-      text: expect.stringContaining('without waiting for a request to remember it'),
+      text: expect.stringContaining('Call the get_started tool'),
     });
     const { tools } = await chat.listTools();
     expect(tools.find(({ name }) => name === 'update_tutoring_memory')?.description).toContain(

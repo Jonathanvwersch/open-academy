@@ -5,6 +5,7 @@ import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { repositoryPath } from '../../paths.js';
 import { registerFeedbackTool } from './feedback-tool.js';
+import { getStartedInstruction, registerGetStarted } from './get-started.js';
 import { registerSignUpTool } from './sign-up.js';
 import { registerSkillTools } from './skill-tools.js';
 import type { StudyAccess } from './study-activity.js';
@@ -176,34 +177,16 @@ export function createPublicLessonsMcp(
                 lessonWalkthroughGuidance,
                 'For course practice, follow the tutoring guidance returned with each activity. Never submit your own answer for the learner. Continue directly from the question returned by a save. Use next_activity to resume or when the result directs you there. A timed quiz requires explicit readiness. Academy uses its own clock. Use update_study_settings for study time and quiz timing. Use update_tutoring_memory for teaching preferences. When placement results, course progress, or read_skill_map include a skill map, show that map. It uses the same 0-5 scale as a quick session.',
                 'Call sign_up when the learner wants an account, to save progress they can resume later, or to author a course. Share the link it returns with a guest and tell them to reconnect this app after signing in with Google.',
+                getStartedInstruction,
                 feedbackGuidance,
               ].join(' ')
-            : `${quickStudyGuidance} Public reading does not save progress. Call sign_up whenever the learner asks to save progress, resume later, or create a course. ${feedbackGuidance}`,
+            : `${quickStudyGuidance} Public reading does not save progress. Call sign_up whenever the learner asks to save progress, resume later, or create a course. ${getStartedInstruction} ${feedbackGuidance}`,
         },
       );
-      if (study) {
-        server.registerPrompt(
-          'get_started',
-          {
-            title: 'Get started with Open Academy',
-            description: 'Choose a quick session, study an existing course, or build one.',
-          },
-          () => ({
-            messages: [
-              {
-                role: 'user',
-                content: {
-                  type: 'text',
-                  text: `Help me get started with Open Academy. ${quickStudyGuidance} ${learnerOnboarding} ${tutoringMemoryGuidance}`,
-                },
-              },
-            ],
-          }),
-        );
-      }
       const security = {
         securitySchemes: study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
       };
+      registerGetStarted(server, { connected: Boolean(study), security });
       server.registerResource(
         'course-authoring-guide',
         'academy://guides/build-a-course',
