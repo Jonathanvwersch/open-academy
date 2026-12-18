@@ -50,7 +50,7 @@ The tutor is disabled in demo mode. Guest creation, sign-in challenges, and MCP 
 
 ### Connect your own AI
 
-Set `ACADEMY_DEMO=1` on the learner host. For a public deployment, set `ACADEMY_MCP_ORIGIN` to its exact HTTPS origin, with no trailing slash. Serve `/.well-known/oauth-authorization-server`, `/.well-known/oauth-protected-resource/api/mcp/study` and `/api/mcp` (including subpaths) from that origin. Run the database migrations. Localhost and 127.0.0.1 can use HTTP. Use the same hostname throughout so the browser links the right learner.
+Set `ACADEMY_DEMO=1` on the learner host. For a public deployment, set `ACADEMY_MCP_ORIGIN` to its exact HTTPS origin, with no trailing slash. Serve `/.well-known/oauth-authorization-server`, `/.well-known/oauth-protected-resource`, `/.well-known/oauth-protected-resource/api/mcp/study`, `/api/mcp` and `/api/mcp/study` from that origin, including the trailing-slash forms `/api/mcp/` and `/api/mcp/study/`. Run the database migrations. Localhost and 127.0.0.1 can use HTTP. Use the same hostname throughout so the browser links the right learner.
 
 On the public site, open **Study in AI Chat** and choose your app for the study connection instructions. In the learner app, **Settings → Use your own AI** shows the public reading connection and offers a link to the signed-in study setup. Both use Streamable HTTP.
 

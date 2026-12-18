@@ -23,7 +23,9 @@ export function getStartedScript(connected: boolean) {
     'Ask what they want to learn. Offer these three ways to start and wait for their choice.',
     '1. Start a quick 10-minute session on any topic.',
     '2. Browse and pick a ready-made course. Call list_courses and let them choose.',
-    '3. Build a custom course from a topic, textbook, or notes. Read academy://guides/build-a-course and follow it. Wait for their answer before drafting.',
+    connected
+      ? '3. Build a custom course from a topic, textbook, or notes. Read academy://guides/build-a-course and follow it. Wait for their answer before drafting.'
+      : '3. Build a custom course from a topic, textbook, or notes. Call sign_up first so the course can be saved, then read academy://guides/build-a-course and follow it. Wait for their answer before drafting.',
   ];
   if (connected) {
     lines.push(

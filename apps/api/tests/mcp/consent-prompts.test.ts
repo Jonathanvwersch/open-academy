@@ -1,11 +1,11 @@
 import { createHash, randomBytes } from 'node:crypto';
+import { starterPrompts } from '@academy/shared/starter-prompts';
 import { inArray } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { createDb } from '../../src/db/client.js';
 import { mcpClients, users } from '../../src/db/schema.js';
-import { starterPrompts } from '../../src/features/public-lessons/starter-prompts.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const origin = 'http://localhost';

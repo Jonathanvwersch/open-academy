@@ -42,6 +42,7 @@ test('course progress, partial settings and saved lessons follow the authorized 
         .target,
     ).toEqual(selected.target);
     const before = await data(x, 'study_progress', { view: 'settings' });
+    const { nextStep: _nextStep, ...savedSettings } = before;
     const other = await data(y, 'study_progress', { view: 'settings' });
     await Promise.all([
       data(x, 'update_study_settings', { dailyMinutes: { monday: 17 } }),
@@ -51,9 +52,9 @@ test('course progress, partial settings and saved lessons follow the authorized 
       await app.request('/api/settings', { headers: { cookie: a.browser } })
     ).json();
     expect(browserSettings).toEqual({
-      ...before,
+      ...savedSettings,
       quizTimeMultiplier: 3,
-      dailyMinutes: { ...before.dailyMinutes, monday: 17, tuesday: 29 },
+      dailyMinutes: { ...savedSettings.dailyMinutes, monday: 17, tuesday: 29 },
     });
     expect(await data(y, 'study_progress', { view: 'settings' })).toEqual(other);
     expect((await call(x, 'update_study_settings', {})).isError).toBe(true);
