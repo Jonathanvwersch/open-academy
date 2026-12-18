@@ -67,6 +67,8 @@ test('records initialize, batch tool calls, and JSON-RPC or tool errors', async 
       userAgent: 'Cursor/1.0',
       status: 200,
       isError: false,
+      errorMessage: null,
+      method: 'POST',
       userId: null,
       grantId: null,
     },
@@ -75,8 +77,9 @@ test('records initialize, batch tool calls, and JSON-RPC or tool errors', async 
       toolName: 'list_courses',
       clientName: null,
       isError: false,
+      errorMessage: null,
     },
-    { rpcMethod: 'tools/call', toolName: 'read_lesson', isError: true },
+    { rpcMethod: 'tools/call', toolName: 'read_lesson', isError: true, errorMessage: 'missing' },
   ]);
   expect(inserted[0]?.[0]?.durationMs).toEqual(expect.any(Number));
 });
@@ -109,6 +112,7 @@ test('reads tool errors from a streamable HTTP event stream and keeps the body',
       userId: 'user-1',
       grantId: 'grant-1',
       isError: true,
+      errorMessage: 'Unknown public lesson.',
       status: 200,
     },
   ]);
@@ -164,6 +168,8 @@ test('records unauthorized requests, unlabeled RPC errors, and caps large batche
       userAgent: 'python-requests/2',
       status: 401,
       isError: true,
+      errorMessage: 'Connect your learner to study.',
+      method: 'GET',
     },
   ]);
 
@@ -173,7 +179,12 @@ test('records unauthorized requests, unlabeled RPC errors, and caps large batche
       { status: 400 },
     ),
   }));
-  expect(inserted[1]?.[0]).toMatchObject({ rpcMethod: null, status: 400, isError: true });
+  expect(inserted[1]?.[0]).toMatchObject({
+    rpcMethod: null,
+    status: 400,
+    isError: true,
+    errorMessage: 'Parse error',
+  });
 
   const batch = Array.from({ length: 40 }, (_, index) => ({
     jsonrpc: '2.0',
@@ -189,7 +200,9 @@ test('records unauthorized requests, unlabeled RPC errors, and caps large batche
     }),
   }));
   expect(inserted[2]).toHaveLength(32);
-  expect(inserted[2]?.every((row) => row.isError === true)).toBe(true);
+  expect(inserted[2]?.every((row) => row.isError === true && row.errorMessage === 'Invalid')).toBe(
+    true,
+  );
   expect(inserted[2]?.[0]).toMatchObject({ toolName: 'tool-0' });
   expect(inserted[2]?.[31]).toMatchObject({ toolName: 'tool-31' });
 });
@@ -233,6 +246,119 @@ test('a telemetry insert failure is logged and does not change the MCP response'
   } finally {
     spy.mockRestore();
   }
+});
+
+test('stores a short tool or JSON-RPC reason without request arguments or payload fields', async () => {
+  const { db, inserted } = recordingDb();
+  const secret = 'do-not-store-learner-answer';
+  await trackMcpRequest(
+    db,
+    request({
+      jsonrpc: '2.0',
+      id: 7,
+      method: 'tools/call',
+      params: { name: 'save_skill_diagnostic', arguments: { answer: secret } },
+    }),
+    'study',
+    async () => ({
+      response: Response.json({
+        jsonrpc: '2.0',
+        id: 7,
+        result: {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify({
+                error: 'Could not save the diagnostic.',
+                probes: [{ answer: secret }],
+              }),
+            },
+          ],
+        },
+      }),
+    }),
+  );
+  await trackMcpRequest(
+    db,
+    request({
+      jsonrpc: '2.0',
+      id: 8,
+      method: 'tools/call',
+      params: { name: 'save_skill_diagnostic' },
+    }),
+    'study',
+    async () => ({
+      response: Response.json({
+        jsonrpc: '2.0',
+        id: 8,
+        error: {
+          code: -32603,
+          message: `Login failed: bearer ${secret}`,
+          data: { answer: secret },
+        },
+      }),
+    }),
+  );
+  await trackMcpRequest(
+    db,
+    request({
+      jsonrpc: '2.0',
+      id: 9,
+      method: 'tools/call',
+      params: { name: 'save_skill_diagnostic' },
+    }),
+    'study',
+    async () => ({
+      response: Response.json({
+        jsonrpc: '2.0',
+        id: 9,
+        result: {
+          isError: true,
+          content: [{ type: 'text', text: JSON.stringify({ probes: [{ answer: secret }] }) }],
+        },
+      }),
+    }),
+  );
+  const long = 'x'.repeat(400);
+  await trackMcpRequest(
+    db,
+    request({ jsonrpc: '2.0', id: 10, method: 'tools/call', params: { name: 'read_lesson' } }),
+    'public',
+    async () => ({
+      response: Response.json({
+        jsonrpc: '2.0',
+        id: 10,
+        result: { isError: true, content: [{ type: 'text', text: long }] },
+      }),
+    }),
+  );
+
+  expect(inserted[0]?.[0]).toMatchObject({
+    toolName: 'save_skill_diagnostic',
+    isError: true,
+    errorMessage: 'Could not save the diagnostic.',
+  });
+  expect(inserted[1]?.[0]).toMatchObject({
+    isError: true,
+    errorMessage: 'Login failed: bearer [redacted]',
+  });
+  expect(inserted[2]?.[0]).toMatchObject({ isError: true, errorMessage: null });
+  expect(inserted[3]?.[0]?.errorMessage).toBe('x'.repeat(300));
+  expect(JSON.stringify(inserted)).not.toContain(secret);
+});
+
+test('records the HTTP method so protocol noise can be separated later', async () => {
+  const { db, inserted } = recordingDb();
+  await trackMcpRequest(
+    db,
+    new Request('http://localhost/api/mcp', { method: 'OPTIONS' }),
+    'public',
+    async () => ({ response: new Response(null, { status: 403 }) }),
+  );
+  expect(inserted[0]).toMatchObject([
+    { method: 'OPTIONS', status: 403, isError: true, errorMessage: null, rpcMethod: null },
+  ]);
 });
 
 test('missing storage is ignored so a fake database cannot fail the request', async () => {

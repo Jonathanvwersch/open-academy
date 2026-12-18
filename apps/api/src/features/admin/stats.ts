@@ -6,7 +6,9 @@ import type { Database } from '../../db/client.js';
 import { mcpClients, mcpEvents, mcpGrants, users } from '../../db/schema.js';
 import type { ApiEnv } from '../../http/context.js';
 
-const dayMs = 24 * 60 * 60 * 1000;
+const hourMs = 60 * 60 * 1000;
+const defaultHours = 24;
+const maxHours = defaultHours * 365;
 
 export function registerAdminStats(app: Hono<ApiEnv>, db: Database) {
   app.get('/api/admin/stats', (context) => adminStats(context, db));
@@ -19,91 +21,122 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
   if (!provided || !tokenMatches(provided, expected)) {
     return context.json({ error: 'Unauthorized.' }, 401);
   }
-  const window = statsWindow(context.req.query('since'), context.req.query('until'));
+  const window = statsWindow(
+    context.req.query('since'),
+    context.req.query('until'),
+    context.req.query('hours'),
+  );
   if ('error' in window) return context.json({ error: window.error }, 400);
   const { since, until } = window;
   const inWindow = () => and(gte(mcpEvents.createdAt, since), lte(mcpEvents.createdAt, until));
-  const [totals, createdUsers, createdGrants, createdClients, userRows, toolRows, clientRows] =
-    await Promise.all([
-      db
-        .select({
-          totalEvents: sql<number>`cast(count(*) as int)`,
-          authenticatedEvents: sql<number>`cast(count(*) filter (where ${mcpEvents.userId} is not null) as int)`,
-          publicEvents: sql<number>`cast(count(*) filter (where ${mcpEvents.endpoint} = 'public') as int)`,
-          toolCalls: sql<number>`cast(count(*) filter (where ${mcpEvents.rpcMethod} = 'tools/call') as int)`,
-          initializes: sql<number>`cast(count(*) filter (where ${mcpEvents.rpcMethod} = 'initialize') as int)`,
-          uniqueUsers: sql<number>`cast(count(distinct ${mcpEvents.userId}) as int)`,
-          uniqueGrants: sql<number>`cast(count(distinct ${mcpEvents.grantId}) as int)`,
-          errors: sql<number>`cast(count(*) filter (where ${mcpEvents.isError}) as int)`,
-          unauthorized401s: sql<number>`cast(count(*) filter (where ${mcpEvents.status} = 401) as int)`,
-        })
-        .from(mcpEvents)
-        .where(inWindow()),
-      db
-        .select({ count: sql<number>`cast(count(*) as int)` })
-        .from(users)
-        .where(and(gte(users.createdAt, since), lte(users.createdAt, until))),
-      db
-        .select({ count: sql<number>`cast(count(*) as int)` })
-        .from(mcpGrants)
-        .where(and(gte(mcpGrants.createdAt, since), lte(mcpGrants.createdAt, until))),
-      db
-        .select({ count: sql<number>`cast(count(*) as int)` })
-        .from(mcpClients)
-        .where(and(gte(mcpClients.registeredAt, since), lte(mcpClients.registeredAt, until))),
-      db
-        .select({
-          userId: users.id,
-          displayName: users.displayName,
-          email: users.email,
-          authType: sql<
-            'google' | 'guest'
-          >`case when ${users.googleSubject} is null then 'guest' else 'google' end`,
-          totalCalls: sql<number>`cast(count(*) as int)`,
-          toolCalls: sql<number>`cast(count(*) filter (where ${mcpEvents.rpcMethod} = 'tools/call') as int)`,
-          toolsUsed: sql<
-            string[] | null
-          >`array_agg(distinct ${mcpEvents.toolName}) filter (where ${mcpEvents.toolName} is not null)`,
-          clients: sql<
-            string[] | null
-          >`array_agg(distinct ${mcpEvents.clientName}) filter (where ${mcpEvents.clientName} is not null)`,
-          firstSeen: sql<Date>`min(${mcpEvents.createdAt})`,
-          lastSeen: sql<Date>`max(${mcpEvents.createdAt})`,
-        })
-        .from(mcpEvents)
-        .innerJoin(users, eq(users.id, mcpEvents.userId))
-        .where(inWindow())
-        .groupBy(users.id, users.displayName, users.email, users.googleSubject)
-        .orderBy(desc(sql`count(*)`), asc(users.id)),
-      db
-        .select({
-          toolName: mcpEvents.toolName,
-          endpoint: mcpEvents.endpoint,
-          calls: sql<number>`cast(count(*) as int)`,
-          uniqueUsers: sql<number>`cast(count(distinct ${mcpEvents.userId}) as int)`,
-          errors: sql<number>`cast(count(*) filter (where ${mcpEvents.isError}) as int)`,
-        })
-        .from(mcpEvents)
-        .where(and(inWindow(), isNotNull(mcpEvents.toolName)))
-        .groupBy(mcpEvents.toolName, mcpEvents.endpoint)
-        .orderBy(desc(sql`count(*)`), asc(mcpEvents.toolName), asc(mcpEvents.endpoint)),
-      db
-        .select({
-          clientName: mcpEvents.clientName,
-          userAgent: mcpEvents.userAgent,
-          status2xx: sql<number>`cast(count(*) filter (where ${mcpEvents.status} >= 200 and ${mcpEvents.status} < 300) as int)`,
-          status401: sql<number>`cast(count(*) filter (where ${mcpEvents.status} = 401) as int)`,
-          otherErrors: sql<number>`cast(count(*) filter (where ${mcpEvents.status} < 200 or (${mcpEvents.status} >= 300 and ${mcpEvents.status} <> 401)) as int)`,
-        })
-        .from(mcpEvents)
-        .where(inWindow())
-        .groupBy(mcpEvents.clientName, mcpEvents.userAgent)
-        .orderBy(
-          desc(sql`count(*)`),
-          sql`${mcpEvents.clientName} asc nulls last`,
-          sql`${mcpEvents.userAgent} asc nulls last`,
-        ),
-    ]);
+  const realFailure = () =>
+    sql`(${mcpEvents.status} >= 500 or ${mcpEvents.status} = 429 or (${mcpEvents.status} in (400, 403) and coalesce(${mcpEvents.method}, '') <> 'OPTIONS') or (${mcpEvents.status} = 200 and ${mcpEvents.isError}))`;
+  const protocolNoise = () =>
+    sql`(${mcpEvents.status} in (405, 499) or (${mcpEvents.status} = 403 and ${mcpEvents.method} = 'OPTIONS'))`;
+  const [
+    totals,
+    createdUsers,
+    createdGrants,
+    createdClients,
+    userRows,
+    toolRows,
+    clientRows,
+    toolErrorRows,
+  ] = await Promise.all([
+    db
+      .select({
+        totalEvents: sql<number>`cast(count(*) as int)`,
+        authenticatedEvents: sql<number>`cast(count(*) filter (where ${mcpEvents.userId} is not null) as int)`,
+        publicEvents: sql<number>`cast(count(*) filter (where ${mcpEvents.endpoint} = 'public') as int)`,
+        toolCalls: sql<number>`cast(count(*) filter (where ${mcpEvents.rpcMethod} = 'tools/call') as int)`,
+        initializes: sql<number>`cast(count(*) filter (where ${mcpEvents.rpcMethod} = 'initialize') as int)`,
+        uniqueUsers: sql<number>`cast(count(distinct ${mcpEvents.userId}) as int)`,
+        uniqueGrants: sql<number>`cast(count(distinct ${mcpEvents.grantId}) as int)`,
+        errors: sql<number>`cast(count(*) filter (where ${mcpEvents.isError}) as int)`,
+        unauthorized401s: sql<number>`cast(count(*) filter (where ${mcpEvents.status} = 401) as int)`,
+        protocolNoise: sql<number>`cast(count(*) filter (where ${protocolNoise()}) as int)`,
+        realErrors: sql<number>`cast(count(*) filter (where ${realFailure()}) as int)`,
+      })
+      .from(mcpEvents)
+      .where(inWindow()),
+    db
+      .select({ count: sql<number>`cast(count(*) as int)` })
+      .from(users)
+      .where(and(gte(users.createdAt, since), lte(users.createdAt, until))),
+    db
+      .select({ count: sql<number>`cast(count(*) as int)` })
+      .from(mcpGrants)
+      .where(and(gte(mcpGrants.createdAt, since), lte(mcpGrants.createdAt, until))),
+    db
+      .select({ count: sql<number>`cast(count(*) as int)` })
+      .from(mcpClients)
+      .where(and(gte(mcpClients.registeredAt, since), lte(mcpClients.registeredAt, until))),
+    db
+      .select({
+        userId: users.id,
+        displayName: users.displayName,
+        email: users.email,
+        authType: sql<
+          'google' | 'guest'
+        >`case when ${users.googleSubject} is null then 'guest' else 'google' end`,
+        totalCalls: sql<number>`cast(count(*) as int)`,
+        toolCalls: sql<number>`cast(count(*) filter (where ${mcpEvents.rpcMethod} = 'tools/call') as int)`,
+        toolsUsed: sql<
+          string[] | null
+        >`array_agg(distinct ${mcpEvents.toolName}) filter (where ${mcpEvents.toolName} is not null)`,
+        clients: sql<
+          string[] | null
+        >`array_agg(distinct ${mcpEvents.clientName}) filter (where ${mcpEvents.clientName} is not null)`,
+        firstSeen: sql<Date>`min(${mcpEvents.createdAt})`,
+        lastSeen: sql<Date>`max(${mcpEvents.createdAt})`,
+      })
+      .from(mcpEvents)
+      .innerJoin(users, eq(users.id, mcpEvents.userId))
+      .where(inWindow())
+      .groupBy(users.id, users.displayName, users.email, users.googleSubject)
+      .orderBy(desc(sql`count(*)`), asc(users.id)),
+    db
+      .select({
+        toolName: mcpEvents.toolName,
+        endpoint: mcpEvents.endpoint,
+        calls: sql<number>`cast(count(*) as int)`,
+        uniqueUsers: sql<number>`cast(count(distinct ${mcpEvents.userId}) as int)`,
+        errors: sql<number>`cast(count(*) filter (where ${mcpEvents.isError}) as int)`,
+      })
+      .from(mcpEvents)
+      .where(and(inWindow(), isNotNull(mcpEvents.toolName)))
+      .groupBy(mcpEvents.toolName, mcpEvents.endpoint)
+      .orderBy(desc(sql`count(*)`), asc(mcpEvents.toolName), asc(mcpEvents.endpoint)),
+    db
+      .select({
+        clientName: mcpEvents.clientName,
+        userAgent: mcpEvents.userAgent,
+        status2xx: sql<number>`cast(count(*) filter (where ${mcpEvents.status} >= 200 and ${mcpEvents.status} < 300) as int)`,
+        status401: sql<number>`cast(count(*) filter (where ${mcpEvents.status} = 401) as int)`,
+        otherErrors: sql<number>`cast(count(*) filter (where ${mcpEvents.status} < 200 or (${mcpEvents.status} >= 300 and ${mcpEvents.status} <> 401)) as int)`,
+      })
+      .from(mcpEvents)
+      .where(inWindow())
+      .groupBy(mcpEvents.clientName, mcpEvents.userAgent)
+      .orderBy(
+        desc(sql`count(*)`),
+        sql`${mcpEvents.clientName} asc nulls last`,
+        sql`${mcpEvents.userAgent} asc nulls last`,
+      ),
+    db
+      .select({
+        createdAt: mcpEvents.createdAt,
+        toolName: mcpEvents.toolName,
+        userId: mcpEvents.userId,
+        displayName: users.displayName,
+        errorMessage: mcpEvents.errorMessage,
+      })
+      .from(mcpEvents)
+      .leftJoin(users, eq(users.id, mcpEvents.userId))
+      .where(and(inWindow(), isNotNull(mcpEvents.toolName), realFailure()))
+      .orderBy(desc(mcpEvents.createdAt), desc(mcpEvents.id))
+      .limit(20),
+  ]);
   const summary = totals[0];
   return context.json({
     window: { since: since.toISOString(), until: until.toISOString() },
@@ -120,7 +153,22 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
       newOAuthClients: count(createdClients[0]?.count),
       errors: count(summary?.errors),
       unauthorized401s: count(summary?.unauthorized401s),
+      protocolNoise: count(summary?.protocolNoise),
+      realErrors: count(summary?.realErrors),
     },
+    toolErrors: toolErrorRows.flatMap((row) =>
+      row.toolName
+        ? [
+            {
+              createdAt: iso(row.createdAt),
+              toolName: row.toolName,
+              userId: row.userId,
+              displayName: row.displayName,
+              errorMessage: row.errorMessage,
+            },
+          ]
+        : [],
+    ),
     users: userRows.map((row) => ({
       userId: row.userId,
       displayName: row.displayName,
@@ -156,10 +204,19 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
   });
 }
 
-function statsWindow(sinceValue: string | undefined, untilValue: string | undefined) {
+function statsWindow(
+  sinceValue: string | undefined,
+  untilValue: string | undefined,
+  hoursValue: string | undefined,
+) {
+  const hours = parseHours(hoursValue);
+  if (hoursValue !== undefined && hours === null) {
+    return { error: `hours must be a whole number from 1 to ${maxHours}.` };
+  }
+  const span = (hours ?? defaultHours) * hourMs;
   if (sinceValue === undefined && untilValue === undefined) {
     const until = new Date();
-    return { since: new Date(until.getTime() - dayMs), until };
+    return { since: new Date(until.getTime() - span), until };
   }
   const since = parseBound(sinceValue);
   const until = parseBound(untilValue);
@@ -170,9 +227,17 @@ function statsWindow(sinceValue: string | undefined, untilValue: string | undefi
     return { error: 'until must be an ISO-8601 timestamp.' };
   }
   const end = until ?? new Date();
-  const start = since ?? new Date(end.getTime() - dayMs);
+  const start = since ?? new Date(end.getTime() - span);
   if (start.getTime() > end.getTime()) return { error: 'since must be before until.' };
   return { since: start, until: end };
+}
+
+function parseHours(value: string | undefined): number | null | undefined {
+  if (value === undefined) return undefined;
+  if (!/^[1-9]\d*$/.test(value)) return null;
+  const hours = Number(value);
+  if (!Number.isSafeInteger(hours) || hours > maxHours) return null;
+  return hours;
 }
 
 function parseBound(value: string | undefined): Date | null | undefined {

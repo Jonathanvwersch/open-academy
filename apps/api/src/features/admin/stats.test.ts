@@ -57,4 +57,11 @@ test('since and until must be ordered ISO-8601 timestamps', async () => {
   );
   expect(reversed.status).toBe(400);
   expect(await reversed.json()).toEqual({ error: 'since must be before until.' });
+  const hours = await app.request('/api/admin/stats?hours=0', { headers });
+  const fractional = await app.request('/api/admin/stats?hours=1.5', { headers });
+  const huge = await app.request('/api/admin/stats?hours=9000', { headers });
+  expect(hours.status).toBe(400);
+  expect(fractional.status).toBe(400);
+  expect(huge.status).toBe(400);
+  expect(await hours.json()).toEqual({ error: 'hours must be a whole number from 1 to 8760.' });
 });

@@ -10,6 +10,7 @@ import type { ApiEnv } from '../../http/context.js';
 import {
   authorizationRequest,
   callback,
+  callbackSource,
   digest,
   exchange,
   issueCode,
@@ -180,7 +181,7 @@ export function registerConnectorConsent(
       .where(eq(mcpClients.id, request.client_id));
     if (!client?.redirectUris.includes(request.redirect_uri))
       return c.text('Unregistered callback address.', 400);
-    const callbackOrigin = new URL(request.redirect_uri).origin;
+    const callbackOrigin = callbackSource(request.redirect_uri);
     const signedIn = Boolean(c.get('signedIn'));
     const showGoogle = !signedIn && deps.googleSignIn;
     const google = 'https://accounts.google.com/gsi/';
