@@ -5,6 +5,7 @@ import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
 import { courseFromLesson } from './course-from-lesson.js';
+import { courseDraftIssues } from './course-issues.js';
 import type { fileChanges } from './schemas.js';
 import { pack, privateLesson, skillMapSnapshot } from './schemas.js';
 
@@ -189,16 +190,24 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
         .groupBy(courseDrafts.id)
         .orderBy(asc(courseDrafts.title)),
     preview,
-    async deleteLessons(ids: string[]) {
+    async deleteDrafts(ids: string[]) {
       await db
         .delete(courseDrafts)
         .where(
           and(
             eq(courseDrafts.userId, userId),
-            eq(courseDrafts.kind, 'lesson'),
+            inArray(courseDrafts.kind, ['lesson', 'course']),
             inArray(courseDrafts.id, ids),
           ),
         );
+    },
+    async deleteDraft(id: string) {
+      const draft = await get(id);
+      if (draft.kind !== 'lesson' && draft.kind !== 'course') {
+        throw new DraftError('Draft unavailable.');
+      }
+      await db.delete(courseDrafts).where(own(id));
+      return { id, kind: draft.kind, title: draft.title, deleted: true };
     },
     async lesson(lesson: z.infer<typeof privateLesson>, id?: string, revision?: number) {
       if (id && (!lesson.series || !lesson.diagnosticId)) {
@@ -294,7 +303,8 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
       }
       if (Object.keys(files).length > 300 || JSON.stringify(files).length > 1000000)
         throw new DraftError('Course exceeds the hosted draft limit.');
-      return save('course', name, { title: name, files }, id, revision);
+      const saved = await save('course', name, { title: name, files }, id, revision);
+      return { ...saved, issues: courseDraftIssues(files) };
     },
     async previewCourse(id: string, revision: number, topicId?: string) {
       const { files } = await checked(id, revision);

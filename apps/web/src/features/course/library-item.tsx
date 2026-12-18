@@ -58,11 +58,27 @@ export function LibraryItem({ id }: { id: string }) {
   return current.kind === 'lesson' ? (
     <SavedLesson lesson={current} />
   ) : (
+    <CourseDraft course={current} />
+  );
+}
+
+function CourseDraft({ course }: { course: Draft & { kind: 'course' } }) {
+  const navigate = useNavigate();
+  const drafts = useLibraryDrafts();
+  const listed = drafts.data?.find((draft) => draft.id === course.id);
+  const published = listed ? listed.revision === listed.publishedVersion : undefined;
+  return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-semibold">{current.title}</h1>
-      <Button asChild variant="outline">
-        <a href={`/api/drafts/${current.id}/preview/${current.revision}`}>Preview course</a>
-      </Button>
+      <h1 className="text-2xl font-semibold">{course.title}</h1>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button asChild variant="outline">
+          <a href={`/api/drafts/${course.id}/preview/${course.revision}`}>Preview course</a>
+        </Button>
+        <DeleteSavedLessons
+          target={{ kind: 'course', id: course.id, title: course.title, published }}
+          onDeleted={() => navigate({ to: '/courses', search: {}, replace: true })}
+        />
+      </div>
     </section>
   );
 }

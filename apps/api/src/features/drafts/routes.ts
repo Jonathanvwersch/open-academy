@@ -119,8 +119,8 @@ export function registerDraftRoutes(api: Hono<ApiEnv>, services: ApiServices) {
     const body = z
       .strictObject({ ids: z.array(z.uuid()).min(1) })
       .safeParse(await c.req.json().catch(() => null));
-    if (!body.success) return c.json({ error: 'Choose lessons to delete.' }, 400);
-    await library(c).deleteLessons(body.data.ids);
+    if (!body.success) return c.json({ error: 'Choose drafts to delete.' }, 400);
+    await library(c).deleteDrafts(body.data.ids);
     return c.body(null, 204);
   });
   routes.get('/:id/preview/:revision', async (c) => {
@@ -152,7 +152,7 @@ export function registerDraftRoutes(api: Hono<ApiEnv>, services: ApiServices) {
   });
   routes.get('/:id', async (c) => c.json(await library(c).preview(c.req.param('id'))));
   routes.delete('/:id', async (c) => {
-    await library(c).deleteLessons([c.req.param('id')]);
+    await library(c).deleteDrafts([c.req.param('id')]);
     return c.body(null, 204);
   });
   routes.post('/:id/answers', async (c) => {

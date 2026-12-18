@@ -6,7 +6,7 @@ description: Guide a learner who wants a custom Open Academy course from a topic
 
 # Create a course
 
-Read `academy://guides/build-a-course` and follow it. Ask only for details they have not already given.
+Read `academy://guides/build-a-course`, or call `course_authoring_guide` if you cannot read that resource, and follow it. Ask only for details they have not already given.
 
 Ask, one question at a time, for their goal, what they already know, how much time they can spend, when they want to finish, and whether they want spaced reviews. If `save_skill_diagnostic` or `read_skill_map` already has a map for this topic, use it and do not ask again. Go light on sub-skills at 4 or 5 and teach the weaker ones.
 
@@ -14,7 +14,8 @@ Wait for their answers. Show an outline and where it fits. Let them revise it. D
 
 Then use the course authoring tools.
 
-- `save_course_draft` saves the pack. A guest needs to sign in and reconnect before a draft can be kept.
+- `save_course_draft` saves the pack and returns any current validation issues. A guest needs to sign in and reconnect before a draft can be kept.
+- `delete_draft` permanently deletes one of the learner’s private lessons or course drafts.
 - `export_course` checks the draft. Fix what it reports.
 - `preview_course` walks through a worked example and practice with the learner.
 - `publish_course` returns a browser preview. Ask before publishing. The learner still confirms the release in the browser.

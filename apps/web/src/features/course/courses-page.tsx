@@ -125,31 +125,39 @@ function DraftRow({ draft, title = draft.title }: { draft: Draft; title?: string
       <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
     </>
   );
+  const linkClass = `${rowClass} min-w-0 flex-1`;
   return (
-    <li className={isCourse ? undefined : 'flex items-center pr-2 sm:pr-3'}>
+    <li className="flex items-center pr-2 sm:pr-3">
       {released ? (
-        <a className={rowClass} href={`/api/course-releases/${draft.id}/${draft.publishedVersion}`}>
+        <a
+          className={linkClass}
+          href={`/api/course-releases/${draft.id}/${draft.publishedVersion}`}
+        >
           {body}
         </a>
       ) : (
-        <Link className={`${rowClass} min-w-0`} to="/courses" search={{ item: draft.id }}>
+        <Link className={linkClass} to="/courses" search={{ item: draft.id }}>
           {body}
         </Link>
       )}
-      {!isCourse && (
-        <DeleteSavedLessons target={{ kind: 'lesson', id: draft.id, title }}>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-lg"
-            className="text-muted-foreground hover:text-destructive"
-            aria-label={`Delete lesson: ${title}`}
-            title={`Delete lesson: ${title}`}
-          >
-            <Trash2 aria-hidden="true" />
-          </Button>
-        </DeleteSavedLessons>
-      )}
+      <DeleteSavedLessons
+        target={
+          isCourse
+            ? { kind: 'course', id: draft.id, title, published: released }
+            : { kind: 'lesson', id: draft.id, title }
+        }
+      >
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-lg"
+          className="text-muted-foreground hover:text-destructive"
+          aria-label={isCourse ? `Delete course draft: ${title}` : `Delete lesson: ${title}`}
+          title={isCourse ? `Delete course draft: ${title}` : `Delete lesson: ${title}`}
+        >
+          <Trash2 aria-hidden="true" />
+        </Button>
+      </DeleteSavedLessons>
     </li>
   );
 }
