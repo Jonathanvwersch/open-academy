@@ -7,7 +7,7 @@ import {
 import { and, eq, or } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
-import { courseEnrollments, courseReleases } from '../../db/schema.js';
+import { courseEnrollments, courseReleases, users } from '../../db/schema.js';
 import { DraftError } from './library.js';
 
 export const releaseReference = z.object({
@@ -92,14 +92,17 @@ export async function enrollPublishedCourse(
   if (!index.courses.some((course) => course.id === courseId))
     throw new DraftError('Choose a course from this published version.');
   const enrolledId = releasePrefix(ref) + courseId;
-  await db
-    .insert(courseEnrollments)
-    .values({
-      userId,
-      courseId: enrolledId,
-      startMethod: 'beginning',
-      startedAt: now,
-    })
-    .onConflictDoNothing();
+  await db.transaction(async (tx) => {
+    await tx
+      .insert(courseEnrollments)
+      .values({
+        userId,
+        courseId: enrolledId,
+        startMethod: 'beginning',
+        startedAt: now,
+      })
+      .onConflictDoNothing();
+    await tx.update(users).set({ activeCourseId: enrolledId }).where(eq(users.id, userId));
+  });
   return { courseId: enrolledId, path: `/courses/${enrolledId}` };
 }

@@ -86,7 +86,7 @@ export function registerDraftTools(
   tool(
     'enroll_published_course',
     'Enroll in a published course',
-    'When the learner asks to start a shared course, use the release ID and version from its link and the course ID from published_course_outline. Returns the learner course ID for course_progress and study_topic. Repeating the call preserves progress.',
+    'When the learner asks to start a shared course, use the release ID and version from its link and the course ID from published_course_outline. Enrolling also sets the course as active. Call next_activity immediately when the learner is ready to start studying, or course_progress or study_topic with the returned courseId. Repeating the call preserves progress.',
     releaseReference.extend({ courseId: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/) }),
     false,
     async ({ id, version, courseId }) => {
@@ -97,7 +97,12 @@ export function registerDraftTools(
         courseId,
         access.now(),
       );
-      return { ...enrollment, url: new URL(enrollment.path, origin).href };
+      return {
+        ...enrollment,
+        url: new URL(enrollment.path, origin).href,
+        nextStep:
+          'Enrolled and set as your active course. Call next_activity now to start the first lesson, or course_progress with this courseId to view the syllabus.',
+      };
     },
   );
   tool(

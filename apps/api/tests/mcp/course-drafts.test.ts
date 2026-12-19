@@ -290,6 +290,12 @@ test('a signed-in author can build via MCP and publish from the browser preview'
         courseId: course.id,
       });
       expect(enrolled.courseId).not.toBe(course.id);
+      expect(enrolled.nextStep).toContain('next_activity');
+      const [enrolledLearner] = await db
+        .select({ activeCourseId: users.activeCourseId })
+        .from(users)
+        .where(eq(users.id, learner.userId));
+      expect(enrolledLearner?.activeCourseId).toBe(enrolled.courseId);
       expect(
         (await call(studyClient, 'enroll_published_course', { ...ref, courseId: 'missing-course' }))
           .isError,
