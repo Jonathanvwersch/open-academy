@@ -28,6 +28,10 @@ import { createPaperPdfLoader } from './features/papers/pdf-loader.js';
 import { readPaperPage } from './features/papers/service.js';
 import { studyIdentity, studyPath } from './features/public-lessons/authorization.js';
 import { createPublicLessonsMcp } from './features/public-lessons/mcp.js';
+import {
+  apiRequestBodyLimit,
+  mcpRequestTooLargeResponse,
+} from './features/public-lessons/mcp-body-limit.js';
 import { trackMcpRequest } from './features/public-lessons/mcp-telemetry.js';
 import {
   authorizePath,
@@ -88,8 +92,14 @@ export function createApp(deps: {
   app.use(
     '/api/*',
     bodyLimit({
-      maxSize: 1024 * 1024,
-      onError: (context) => context.json({ error: 'Request body exceeds the 1 MB limit.' }, 413),
+      maxSize: apiRequestBodyLimit,
+      onError: (context) => {
+        const path = canonicalMcpPath(context.req.path);
+        if (path === mcpPath || path === studyPath) {
+          return mcpRequestTooLargeResponse(path === studyPath);
+        }
+        return context.json({ error: 'Request body exceeds the 1 MB limit.' }, 413);
+      },
     }),
   );
   app.use('/api/*', async (context, next) => {

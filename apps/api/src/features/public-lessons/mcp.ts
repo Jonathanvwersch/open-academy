@@ -7,6 +7,11 @@ import { courseAuthoringGuideUri, readCourseAuthoringGuide } from './course-auth
 import { registerFeedbackTool } from './feedback-tool.js';
 import { registerGetStarted } from './get-started.js';
 import { nextLessonId, publicLessonRows, resolveCourseId, searchLessons } from './lesson-search.js';
+import {
+  publicMcpRequestBodyLimit,
+  rewriteMcpBodyTooLarge,
+  studyMcpRequestBodyLimit,
+} from './mcp-body-limit.js';
 import { guestServerInstructions, studyServerInstructions } from './mcp-instructions.js';
 import { readPublicLesson } from './read-public-lesson.js';
 import { registerSignUpTool } from './sign-up.js';
@@ -292,12 +297,15 @@ export function createPublicLessonsMcp(
       }
       return server;
     },
-    { maxRequestBodySize: 64 * 1024 },
+    { maxRequestBodySize: study ? studyMcpRequestBodyLimit : publicMcpRequestBodyLimit },
   );
   return {
     ...handler,
     fetch: async (request: Request, options?: Parameters<typeof handler.fetch>[1]) =>
-      enrichUnknownToolResponse(await handler.fetch(request, options), toolNames),
+      rewriteMcpBodyTooLarge(
+        await enrichUnknownToolResponse(await handler.fetch(request, options), toolNames),
+        Boolean(study),
+      ),
   };
 }
 
