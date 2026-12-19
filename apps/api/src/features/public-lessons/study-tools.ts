@@ -1,4 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server';
+import type { EngineResult } from '@open-academy/engine';
 import { studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { currentLesson } from './current-lesson.js';
@@ -19,15 +20,23 @@ const rowId = z.uuid();
 const lessonMode = z.enum(['teach', 'check']).optional();
 const lesson = { conceptId: id, activityId: rowId };
 const activity = { sessionId: rowId, activityId: rowId };
+function withNextStep(result: EngineResult, nextStep: string): EngineResult {
+  if (result.status >= 400 || !result.body || typeof result.body !== 'object') return result;
+  return { ...result, body: { ...result.body, nextStep } };
+}
 export function registerStudyTools(server: McpServer, access: StudyAccess) {
   const tool = studyTool(server, access);
   tool(
     'choose_active_course',
     'Choose the active course',
-    'Select the learner’s active course by ID.',
+    'Select the learner’s active course by ID. Follow immediately with next_activity when the learner is ready to study.',
     z.strictObject({ courseId: id }),
     { ...update, idempotentHint: true },
-    (l, body) => l.setActiveCourse({ body }),
+    async (l, body) =>
+      withNextStep(
+        await l.setActiveCourse({ body }),
+        'Call next_activity now to start or resume studying this course.',
+      ),
   );
   tool(
     'replan_session',
@@ -334,10 +343,14 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'start_course',
     'Start a course',
-    'Enroll this learner in a course from its first topic.',
+    'Enroll this learner in a course from its first topic. Follow with next_activity to begin the first lesson.',
     z.strictObject({ courseId: id }),
     write,
-    (l, { courseId }) => l.startCourse({ courseId, body: { method: 'beginning' } }),
+    async (l, { courseId }) =>
+      withNextStep(
+        await l.startCourse({ courseId, body: { method: 'beginning' } }),
+        'Call next_activity now to begin the first lesson.',
+      ),
   );
   tool(
     'start_placement',
