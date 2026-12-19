@@ -11,7 +11,13 @@ import grokIcon from './assets/ai-apps/grok.svg';
 import openAiIcon from './assets/ai-apps/openai.svg';
 import vscodeIcon from './assets/ai-apps/vscode.svg';
 import { LandingFooter, LandingHeader, SkipLink, useDocumentTitle } from './landing-chrome.js';
-import { cursorInstallUrl, vscodeInstallUrl } from './mcp-install.js';
+import {
+  cursorInstallUrl,
+  tutorSkillInstallCommand,
+  tutorSkillPath,
+  tutorSkillUrl,
+  vscodeInstallUrl,
+} from './mcp-install.js';
 import { PageTitle } from './page-title.js';
 import { PUBLIC_PATHS } from './public-paths.js';
 import { siteOrigin } from './site-meta.js';
@@ -217,7 +223,52 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
           ))}
         </ul>
       </div>
+      <TutorSkillInstall origin={origin} />
     </section>
+  );
+}
+
+function TutorSkillInstall({ origin }: { origin: string }) {
+  const skillUrl = tutorSkillUrl(origin);
+  const installs = [
+    {
+      name: 'Claude Code',
+      command: tutorSkillInstallCommand('~/.claude/skills', skillUrl),
+    },
+    {
+      name: 'Cursor',
+      command: tutorSkillInstallCommand('~/.cursor/skills', skillUrl),
+    },
+  ] as const;
+
+  return (
+    <div className="mt-6 max-w-xl rounded-2xl border border-(--landing-border) bg-(--landing-ivory) p-6">
+      <h3 className="font-heading text-xl">Drop in the tutor skill</h3>
+      <p className="mt-3 leading-relaxed text-(--landing-muted)">
+        If you use Claude Code or Cursor, add this skill after you connect. It starts when you say
+        teach me, quiz me, drill me, help me master, study my notes, or resume from. Your skill map
+        stays saved in Open Academy, so a socratic-tutor save state only needs to be pasted once.
+      </p>
+      <div className="mt-5 space-y-5">
+        {installs.map((install) => (
+          <div key={install.name}>
+            <p className="font-semibold">For {install.name}</p>
+            <pre className="mt-2 overflow-x-auto rounded-lg bg-(--landing-bone) p-3 text-sm">
+              <code>{install.command}</code>
+            </pre>
+            <div className="mt-3">
+              <CopyControl label={`Copy ${install.name} install`} value={install.command} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 text-sm text-(--landing-muted)">
+        For a Cursor project, use .cursor/skills instead of ~/.cursor/skills. You can also{' '}
+        <a className="underline underline-offset-4" href={tutorSkillPath}>
+          open the skill file.
+        </a>
+      </p>
+    </div>
   );
 }
 

@@ -4,11 +4,35 @@ import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { parse } from 'yaml';
 
 const guideFile = new URL('../../docs/first-course.md', import.meta.url);
 const guidePath = 'docs/first-course.md';
+const tutorSkillFile = new URL('../../skills/tutor/SKILL.md', import.meta.url);
+const tutorSkillPath = 'skills/tutor/SKILL.md';
+
+function servePublicMarkdown(name: string, file: URL, publicPath: string): Plugin {
+  return {
+    name,
+    configureServer(server) {
+      server.middlewares.use(`/${publicPath}`, (_request, response, next) => {
+        readFile(file, 'utf8').then((text) => {
+          response.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+          response.end(text);
+        }, next);
+      });
+    },
+    async generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: publicPath,
+        source: await readFile(file, 'utf8'),
+      });
+    },
+  };
+}
+
 export default defineConfig({
   root: fileURLToPath(new URL('./', import.meta.url)),
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
@@ -27,24 +51,8 @@ export default defineConfig({
     ),
   },
   plugins: [
-    {
-      name: 'public-course-authoring-guide',
-      configureServer(server) {
-        server.middlewares.use(`/${guidePath}`, (_request, response, next) => {
-          readFile(guideFile, 'utf8').then((guide) => {
-            response.setHeader('Content-Type', 'text/markdown; charset=utf-8');
-            response.end(guide);
-          }, next);
-        });
-      },
-      async generateBundle() {
-        this.emitFile({
-          type: 'asset',
-          fileName: guidePath,
-          source: await readFile(guideFile, 'utf8'),
-        });
-      },
-    },
+    servePublicMarkdown('public-course-authoring-guide', guideFile, guidePath),
+    servePublicMarkdown('public-tutor-skill', tutorSkillFile, tutorSkillPath),
     tanstackRouter({
       target: 'react',
       autoCodeSplitting: true,
