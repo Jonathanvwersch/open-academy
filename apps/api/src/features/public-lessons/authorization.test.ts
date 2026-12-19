@@ -1,11 +1,15 @@
 import { expect, test } from 'vitest';
-import { callback, callbackSource } from './authorization.js';
+import { authorizationCodeMs, callback, callbackSource } from './authorization.js';
 
 const cursorRedirects = [
   'cursor://anysphere.cursor-mcp/oauth/callback',
   'https://www.cursor.com/agents/mcp/oauth/callback',
   'http://localhost:8787/callback',
 ];
+
+test('authorization codes last long enough to copy a prompt before continuing', () => {
+  expect(authorizationCodeMs).toBeGreaterThanOrEqual(5 * 60 * 1000);
+});
 
 test('accepts Cursor registration callbacks and other private-use app schemes', () => {
   expect(callback.array().safeParse(cursorRedirects).success).toBe(true);

@@ -289,3 +289,13 @@ test('an explanation during practice cannot jump a skill to level 5', async () =
   });
   expect(practiced.skills.find((skill) => skill.id === 'apply')?.level).toBe(1);
 });
+
+test('readSkillMap accepts an uppercase or padded course id', async () => {
+  const store = memoryStore();
+  const index = await content;
+  const upper = await readSkillMap(store, 'learner', index, { courseId: 'FIXTURE-COURSE' });
+  const padded = await readSkillMap(store, 'learner', index, { courseId: ' fixture-course ' });
+  expect(upper.courseId).toBe('fixture-course');
+  expect(upper.kind).toBe('course');
+  expect(padded.courseId).toBe('fixture-course');
+});

@@ -68,6 +68,27 @@ test('lesson search ignores interior substrings and explains an empty result', (
   expect(missing.hint).toMatch(/10-minute Socratic session/);
   expect(missing.hint).toMatch(/custom course/);
   expect(missing.hint).not.toMatch(/Close matches/);
+  expect(missing.hint).not.toMatch(/sign_up/);
+  const guestMissing = searchLessons(catalog, 'underwater basket weaving', undefined, true);
+  expect(guestMissing.hint).toMatch(/sign_up/);
+  expect(guestMissing.hint).toMatch(/10-minute Socratic session/);
+  expect(guestMissing.hint).toMatch(/custom course/);
+  expect(guestMissing.hint).not.toMatch(/[:—]/);
+
+  expect(ids('attention mechanism').has('attention')).toBe(true);
+  expect(ids('attention mechanism').has('fast-attention')).toBe(true);
+  for (const query of ['optimiser', 'optimisers', 'optimizer', 'optimizers']) {
+    expect(ids(query).has('momentum-adam'), query).toBe(true);
+    expect(ids(query).has('gradient-descent'), query).toBe(true);
+    expect(ids(query).has('convex-optimization'), query).toBe(true);
+  }
+  for (const query of ['atention', 'bayseian']) {
+    const result = searchLessons(catalog, query);
+    expect(result.matches, query).toEqual([]);
+    expect(result.hint, query).toMatch(/Close matches/);
+  }
+  expect(searchLessons(catalog, 'atention').hint).toMatch(/[Aa]ttention/);
+  expect(searchLessons(catalog, 'bayseian').hint).toMatch(/[Bb]ayes/);
 
   expect(ids('algebr').has('vectors')).toBe(true);
   const typo = searchLessons(catalog, 'algeba');

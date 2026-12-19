@@ -58,7 +58,8 @@ form {
   gap: 0.65rem;
   margin: 1.65rem 0 0.65rem;
 }
-button {
+button,
+a.primary {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
@@ -76,7 +77,8 @@ button {
   background: #3c4939;
   color: #fff;
 }
-button:hover {
+button:hover,
+a.primary:hover {
   border-color: #354432;
 }
 .primary:hover {
@@ -227,6 +229,10 @@ a {
 
 #connected-copy-status:empty {
   display: none;
+}
+
+.return-action {
+  margin-top: 1.25rem;
 }
 
 button:disabled {

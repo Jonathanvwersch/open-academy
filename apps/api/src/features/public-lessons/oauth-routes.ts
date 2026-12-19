@@ -91,6 +91,21 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
   app.get(`${base}/resource`, resourceMetadata);
   app.get('/.well-known/oauth-authorization-server', authorizationServerMetadata);
   app.get('/.well-known/oauth-authorization-server/', authorizationServerMetadata);
+  for (const path of [
+    metadataPath,
+    `${metadataPath}/`,
+    '/.well-known/oauth-protected-resource',
+    '/.well-known/oauth-protected-resource/',
+    '/.well-known/oauth-authorization-server',
+    '/.well-known/oauth-authorization-server/',
+  ]) {
+    app.options(path, (c) => {
+      c.header('Access-Control-Allow-Origin', '*');
+      c.header('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+      c.header('Access-Control-Max-Age', '86400');
+      return c.body(null, 204);
+    });
+  }
   let nextRegistrationCleanup = 0;
   app.post(`${base}/register`, async (c) => {
     if (!registrationLimit(deps.ip(c), +deps.now()))
@@ -259,7 +274,7 @@ export function registerConnectorConsent(
                       (prompt) =>
                         html`<li>
                           <span class="starter-prompt">${prompt}</span>
-                          <button type="button" class="copy-prompt">Copy</button>
+                          <button type="button" class="copy-prompt">Copy prompt</button>
                         </li>`,
                     )}
                   </ul>
@@ -278,7 +293,7 @@ export function registerConnectorConsent(
                     <button type="button" class="primary copy-featured-prompt" data-copy-target="connected-prompt">Copy prompt</button>
                   </div>
                   <p class="identity" id="connected-copy-status" role="status"></p>
-                  <p class="identity"><a id="connected-return" href="#">Open ${client.name} again</a></p>
+                  <p class="return-action"><a class="primary" id="connected-return" href="#">Continue to ${client.name}</a></p>
                 </div>
               </div>
               <footer><a href="/privacy.html" target="_blank" rel="noreferrer">Privacy</a></footer>

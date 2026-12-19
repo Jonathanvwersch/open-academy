@@ -195,6 +195,7 @@ export function createPublicLessonsMcp(
             resolved ? rows.filter((row) => row.courseId === resolved) : rows,
             query,
             resolved ? { allRows: rows, courseId: resolved } : undefined,
+            !study,
           );
           const end = offset + pageSize;
           const page = {

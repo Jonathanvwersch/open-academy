@@ -87,3 +87,10 @@ export const readSkillMapInput = z.strictObject({
   courseId: topicId.optional(),
   topic: z.string().trim().min(1).max(160).optional(),
 });
+
+export function normalizeCourseIdInput(body: unknown) {
+  if (!body || typeof body !== 'object' || !('courseId' in body)) return body;
+  const courseId = (body as { courseId?: unknown }).courseId;
+  if (typeof courseId !== 'string') return body;
+  return { ...body, courseId: courseId.trim().toLowerCase() };
+}

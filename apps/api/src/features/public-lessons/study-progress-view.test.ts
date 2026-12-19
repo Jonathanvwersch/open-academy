@@ -152,7 +152,8 @@ test('plan and reviews share one due count and unstarted courses get a next step
     studyMap: async () => ok({}),
     progressSummary: async () => ok({}),
     settings: async () => ok({}),
-    readSkillMap: async () => ok({}),
+    readSkillMap: async (query?: { courseId?: string }) =>
+      ok(query?.courseId ? { courseId: query.courseId } : {}),
   } as unknown as EngineLearner;
   const access = {
     learner: () => learner,
@@ -255,6 +256,18 @@ test('plan and reviews share one due count and unstarted courses get a next step
       }),
     ]);
     expect(activeDetail.nextStep).toBe('Continue Deep Learning. Next is Backpropagation.');
+    const paddedDeep = await data(client, 'course_progress', { courseId: ' DEEP-LEARNING ' });
+    expect(paddedDeep.status).toBe('active');
+    expect(paddedDeep.nextStep).toContain('Backpropagation');
+    const paddedFoundations = await data(client, 'course_progress', {
+      courseId: ' ML-Foundations ',
+    });
+    expect(paddedFoundations.status).toBe('enrolled');
+    expect(paddedFoundations.courses).toContainEqual(
+      expect.objectContaining({ id: 'ml-foundations', status: 'enrolled' }),
+    );
+    const skillMap = await data(client, 'read_skill_map', { courseId: ' ML-Foundations ' });
+    expect(skillMap.courseId).toBe('ml-foundations');
     expect(
       `${catalog.nextStep} ${detail.nextStep} ${activeDetail.nextStep} ${plan.nextStep}`,
     ).not.toMatch(/[:—–]/);
@@ -360,6 +373,7 @@ type Payload = {
   nextStep: string;
   privateLessons?: Array<Record<string, unknown>>;
   status: string;
+  courseId?: string;
   current: boolean;
   courses?: Array<Record<string, unknown>>;
   suggestedNext: Array<{ id: string; title: string; reason: string }>;

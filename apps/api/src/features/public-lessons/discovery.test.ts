@@ -66,6 +66,41 @@ test('the root protected-resource URL is JSON and unknown well-known paths are J
   }
 });
 
+test('well-known discovery answers CORS preflight and MCP methods match Allow', async () => {
+  const server = await app();
+  for (const path of [
+    '/.well-known/oauth-protected-resource',
+    '/.well-known/oauth-protected-resource/',
+    '/.well-known/oauth-protected-resource/api/mcp/study',
+    '/.well-known/oauth-protected-resource/api/mcp/study/',
+    '/.well-known/oauth-authorization-server',
+    '/.well-known/oauth-authorization-server/',
+  ]) {
+    const response = await server.request(`http://localhost${path}`, { method: 'OPTIONS' });
+    expect(response.status, path).toBe(204);
+    expect(response.headers.get('access-control-allow-origin'), path).toBe('*');
+    expect(response.headers.get('access-control-allow-methods'), path).toBe('GET, HEAD, OPTIONS');
+  }
+  const unknown = await server.request('http://localhost/.well-known/not-a-real-resource', {
+    method: 'OPTIONS',
+  });
+  expect(unknown.status).toBe(404);
+  expect(unknown.headers.get('content-type')).toContain('application/json');
+  for (const method of ['GET', 'DELETE']) {
+    const response = await server.request('http://localhost/api/mcp', { method });
+    expect(response.status, `${method} /api/mcp`).toBe(405);
+    expect(response.headers.get('allow'), `${method} /api/mcp`).toBe('POST');
+    expect(response.headers.get('access-control-allow-methods'), `${method} /api/mcp`).toBe(
+      'POST, OPTIONS',
+    );
+    const study = await server.request('http://localhost/api/mcp/study', { method });
+    expect(study.status, `${method} /api/mcp/study`).toBe(401);
+    expect(study.headers.get('access-control-allow-methods'), `${method} /api/mcp/study`).toBe(
+      'POST, OPTIONS',
+    );
+  }
+});
+
 test('MCP endpoints allow cross-origin browser clients while cookie routes stay protected', async () => {
   const server = await app();
   const browserOrigin = 'https://claude.ai';
@@ -80,7 +115,7 @@ test('MCP endpoints allow cross-origin browser clients while cookie routes stay 
     });
     expect(preflight.status, path).toBe(204);
     expect(preflight.headers.get('access-control-allow-origin')).toBe('*');
-    expect(preflight.headers.get('access-control-allow-methods')).toContain('POST');
+    expect(preflight.headers.get('access-control-allow-methods')).toBe('POST, OPTIONS');
     expect(preflight.headers.get('access-control-allow-headers')).toContain('Authorization');
     expect(preflight.headers.get('access-control-expose-headers')).toContain('WWW-Authenticate');
     expect(preflight.headers.get('access-control-allow-credentials')).toBeNull();

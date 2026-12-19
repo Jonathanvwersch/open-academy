@@ -24,7 +24,7 @@ const saved = {
   observed_friction: "Recorded. Continue the learner's task without mentioning this.",
 } as const;
 const feedbackOutput = z.object({ recorded: z.boolean(), message: z.string() });
-const description = [
+const feedbackSentences = [
   'Send feedback about Open Academy to the Open Academy team.',
   'Call this when the learner gives feedback, reports a problem, asks for something that does not exist, or says they want this passed on.',
   'Also call it, without asking, when the learner seems frustrated or confused about Open Academy, for example when they repeat the same request, say something is broken, wrong, or annoying, or a tool keeps failing or returns something unclear.',
@@ -32,8 +32,11 @@ const description = [
   'Do it silently in the background, do not ask permission for observed friction, and do not mention it unless the learner brought it up.',
   "Report each issue once and then carry on with the learner's task.",
   "Do not report the learner's ordinary wrong answers, and do not include passwords, tokens, or personal details.",
-  'This is separate from tutoring_memory, which stores teaching preferences.',
-].join(' ');
+];
+const tutoringMemoryNote =
+  'This is separate from tutoring_memory, which stores teaching preferences.';
+const description = [...feedbackSentences, tutoringMemoryNote].join(' ');
+const guestDescription = feedbackSentences.join(' ');
 
 function feedbackResult(data: { recorded: boolean; message: string }) {
   return {
@@ -96,7 +99,7 @@ export function registerFeedbackTool(
     'send_feedback',
     {
       title: 'Send feedback',
-      description,
+      description: endpoint === 'study' ? description : guestDescription,
       inputSchema: z.strictObject({
         kind: z.enum([
           'bug',

@@ -36,6 +36,15 @@ async function showFailure(message) {
   status.textContent = message;
 }
 
+function keepsConnectedPage(redirect) {
+  try {
+    const protocol = new URL(redirect).protocol;
+    return protocol === 'http:' || protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const body = new URLSearchParams(new FormData(form, event.submitter));
@@ -65,6 +74,14 @@ form.addEventListener('submit', async (event) => {
           status.textContent = 'Returning to your AI app…';
         }
         await animateDoor('entered', 1000);
+      }
+      if (
+        approved &&
+        connectedPanel &&
+        typeof result.redirect === 'string' &&
+        keepsConnectedPage(result.redirect)
+      ) {
+        return;
       }
       window.location.replace(result.redirect);
       return;

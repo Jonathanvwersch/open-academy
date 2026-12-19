@@ -36,7 +36,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'course_progress',
     'View progress by course',
-    'Show completed and total topics for every course, including unstarted and paused courses. Supply a course ID to see progress by unit and topic, including the 0-5 skill map when any topic has a demonstrated level. Unstarted enrollments are enrolled rather than active, and nextStep says what to do.',
+    'Show completed and total topics for every course, including unstarted and paused courses. Supply a course ID to see progress by unit and topic, including the 0-5 skill map when any topic has a demonstrated level. The course ID ignores case and surrounding spaces. Unstarted enrollments are enrolled rather than active, and nextStep says what to do.',
     z.strictObject({ courseId: id.optional() }),
     read,
     (l, { courseId }) => presentCourseProgress(l, courseId),

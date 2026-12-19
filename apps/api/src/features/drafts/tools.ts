@@ -159,7 +159,7 @@ export function registerDraftTools(
   tool(
     'course_extension_context',
     'Inspect a course for extension',
-    'Read the course scope, numbered units, topic descriptions, domains and prerequisite edges to plan an extension. courseId is case-insensitive. Use the course from the conversation or the current lesson. If the course is unclear, check course_progress and ask the learner only if the target is still unclear. Read academy://guides/build-a-course or call course_authoring_guide before drafting an extension.',
+    'Read the course scope, numbered units, topic descriptions, domains and prerequisite edges to plan an extension. courseId is case-insensitive. Surrounding spaces are ignored. Use the course from the conversation or the current lesson. If the course is unclear, check course_progress and ask the learner only if the target is still unclear. Read academy://guides/build-a-course or call course_authoring_guide before drafting an extension.',
     z.strictObject({ courseId: courseExtensionInput.shape.courseId }),
     true,
     async ({ courseId }) => {

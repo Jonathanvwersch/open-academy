@@ -26,6 +26,7 @@ import {
 } from './gauge.js';
 import { applySkillSeed, skillSeeds } from './placement.js';
 import {
+  normalizeCourseIdInput,
   readSkillMapInput,
   type SkillDiagnosticState,
   saveSkillDiagnosticInput,
@@ -291,7 +292,7 @@ export async function readSkillMap(
   body: unknown,
   activeCourseId?: string | null,
 ): Promise<SkillMapPayload> {
-  const input = readSkillMapInput.safeParse(body ?? {});
+  const input = readSkillMapInput.safeParse(normalizeCourseIdInput(body ?? {}));
   if (!input.success)
     throw new SkillDiagnosticError('Say which diagnostic, topic, or course to read.');
   if (input.data.diagnosticId) {
