@@ -13,6 +13,8 @@ const statsToken = `stats-errors-${randomUUID()}`;
 process.env.STATS_TOKEN = statsToken;
 const since = new Date('2035-06-01T00:00:00.000Z');
 const until = new Date('2035-06-01T02:00:00.000Z');
+const payloadSince = new Date('2035-06-02T00:00:00.000Z');
+const payloadUntil = new Date('2035-06-02T02:00:00.000Z');
 const createdUserIds: string[] = [];
 const headers = { authorization: `Bearer ${statsToken}` };
 
@@ -22,6 +24,9 @@ afterAll(async () => {
   await db
     .delete(mcpEvents)
     .where(and(gte(mcpEvents.createdAt, since), lte(mcpEvents.createdAt, until)));
+  await db
+    .delete(mcpEvents)
+    .where(and(gte(mcpEvents.createdAt, payloadSince), lte(mcpEvents.createdAt, payloadUntil)));
   if (createdUserIds.length > 0) {
     await db.delete(mcpEvents).where(inArray(mcpEvents.userId, createdUserIds));
     await db.delete(users).where(inArray(users.id, createdUserIds));
@@ -125,6 +130,48 @@ test('admin stats separate protocol noise from real tool failures', async () => 
   });
   expect(body.toolErrors[19]).toMatchObject({ errorMessage: 'diagnostic 1' });
   expect(body.toolErrors.some((row) => row.toolName === 'submit_answer')).toBe(false);
+});
+
+test('HTTP 413 payload failures count as real tool errors', async () => {
+  process.env.STATS_TOKEN = statsToken;
+  const [ada] = await db
+    .insert(users)
+    .values({
+      displayName: 'Stats payload Ada',
+      createdAt: new Date('2035-05-01T00:00:00.000Z'),
+    })
+    .returning();
+  if (!ada) throw new Error('Expected fixture learner');
+  createdUserIds.push(ada.id);
+  const createdAt = new Date(payloadSince.getTime() + 60_000);
+  await db.insert(mcpEvents).values([
+    event(ada, 'tools/call', 'save_course_draft', 413, true, createdAt, {
+      errorMessage:
+        'The request body is too large. Send a smaller request. For a course draft, save fewer files at a time and continue with the ID and revision from the last save.',
+    }),
+    event(ada, 'tools/call', 'list_courses', 200, false, new Date(createdAt.getTime() + 1000)),
+  ]);
+
+  const content = await loadContent('tests/fixtures/content');
+  const app = createApp({ db, content, demo: { ttlHours: 24 }, tutorProvider: null });
+  const response = await app.request(
+    `/api/admin/stats?since=${payloadSince.toISOString()}&until=${payloadUntil.toISOString()}`,
+    { headers },
+  );
+  expect(response.status).toBe(200);
+  const body = (await response.json()) as {
+    summary: { realErrors: number; toolCalls: number };
+    toolErrors: Array<{ toolName: string; errorMessage: string | null; userId: string | null }>;
+  };
+  expect(body.summary).toMatchObject({ realErrors: 1, toolCalls: 2 });
+  expect(body.toolErrors).toEqual([
+    expect.objectContaining({
+      toolName: 'save_course_draft',
+      userId: ada.id,
+      errorMessage:
+        'The request body is too large. Send a smaller request. For a course draft, save fewer files at a time and continue with the ID and revision from the last save.',
+    }),
+  ]);
 });
 
 function event(
