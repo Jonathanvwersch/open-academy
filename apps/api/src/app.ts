@@ -96,113 +96,119 @@ export function createApp(deps: {
     const path = canonicalMcpPath(context.req.path);
     const isMcp = path === mcpPath || path === studyPath;
     if (isMcp) {
+      if (!demo) return await context.notFound();
+      if (context.req.method === 'OPTIONS') {
+        return new Response(null, {
+          status: 204,
+          headers: { ...mcpCorsHeaders, 'Access-Control-Max-Age': '86400' },
+        });
+      }
       const request = mcpRequest(context.req.raw, path);
-      return trackMcpRequest(deps.db, request, path === mcpPath ? 'public' : 'study', async () => {
-        const rejected = originRejection(context, true);
-        if (rejected) return { response: rejected };
-        if (!demo) return { response: await context.notFound() };
-        if (path === mcpPath) {
-          if (!publicLimit(requestIp(context), +clock())) {
+      return withMcpCors(
+        await trackMcpRequest(deps.db, request, path === mcpPath ? 'public' : 'study', async () => {
+          if (path === mcpPath) {
+            if (!publicLimit(requestIp(context), +clock())) {
+              return {
+                response: context.json({ error: 'Too many requests.' }, 429, {
+                  'Retry-After': '60',
+                }),
+              };
+            }
             return {
-              response: context.json({ error: 'Too many requests.' }, 429, {
-                'Retry-After': '60',
+              response: await createPublicLessonsMcp(content, {
+                origin: connectorOrigin(context, connector.origin),
+                db: deps.db,
+                endpoint: 'public',
+                rateLimitKey: requestIp(context),
+              }).fetch(request),
+            };
+          }
+          const origin = connectorOrigin(context, connector.origin);
+          if (!origin) {
+            return {
+              response: context.json(
+                { error: 'Set ACADEMY_MCP_ORIGIN to enable study connections.' },
+                503,
+              ),
+            };
+          }
+          const identity = await studyIdentity(
+            deps.db,
+            context.req.header('Authorization'),
+            origin + studyPath,
+            clock(),
+          );
+          if (!identity) {
+            return {
+              response: context.json({ error: 'Connect your learner to study.' }, 401, {
+                'WWW-Authenticate': `Bearer resource_metadata="${origin}${metadataPath}", scope="study"${context.req.header('Authorization') ? ', error="invalid_token"' : ''}`,
               }),
             };
           }
-          return {
-            response: await createPublicLessonsMcp(content, {
-              origin: connectorOrigin(context, connector.origin),
-              db: deps.db,
-              endpoint: 'public',
-              rateLimitKey: requestIp(context),
-            }).fetch(request),
-          };
-        }
-        const origin = connectorOrigin(context, connector.origin);
-        if (!origin) {
-          return {
-            response: context.json(
-              { error: 'Set ACADEMY_MCP_ORIGIN to enable study connections.' },
-              503,
-            ),
-          };
-        }
-        const identity = await studyIdentity(
-          deps.db,
-          context.req.header('Authorization'),
-          origin + studyPath,
-          clock(),
-        );
-        if (!identity) {
-          return {
-            response: context.json({ error: 'Connect your learner to study.' }, 401, {
-              'WWW-Authenticate': `Bearer resource_metadata="${origin}${metadataPath}", scope="study"${context.req.header('Authorization') ? ', error="invalid_token"' : ''}`,
-            }),
-          };
-        }
-        if (!studyLimit(identity.grant, +clock())) {
-          return {
-            response: context.json({ error: 'Too many study requests.' }, 429, {
-              'Retry-After': '60',
-            }),
-            actor: identity,
-          };
-        }
-        const studyBase = async () =>
-          learnerReleaseContent(deps.db, identity.publishedCourseIds, await content());
-        const studyContent = async () =>
-          learnerCourseExtensions(deps.db, identity.id, await studyBase());
-        const studyEngine = createApiEngine({
-          db: deps.db,
-          content: studyContent,
-          tutorEnabled: false,
-        });
-        const drafts = {
-          db: deps.db,
-          userId: identity.id,
-          author: identity.author,
-          now: clock,
-        };
-        const study = createPublicLessonsMcp(content, {
-          origin,
-          signedIn: identity.author,
-          db: deps.db,
-          endpoint: 'study',
-          rateLimitKey: identity.id,
-          userId: identity.id,
-          grantId: identity.grant,
-          clientName: identity.clientName,
-          study: {
-            readPaperPage: async (paperId, page) =>
-              readPaperPage(
-                deps.db,
-                loadPaperPdf,
-                (await studyContent()).papersById.get(paperId),
-                page,
-              ),
-            learner: () =>
-              studyEngine.learner({
-                id: identity.id,
-                timeZone: identity.timeZone,
-                now: clock,
-                random: Math.random,
+          if (!studyLimit(identity.grant, +clock())) {
+            return {
+              response: context.json({ error: 'Too many study requests.' }, 429, {
+                'Retry-After': '60',
               }),
-            activeQuiz: async () =>
-              (
-                await drizzleLearnerStore(deps.db).listTimedQuizRuns(identity.id, {
-                  active: true,
-                })
-              )[0]?.id,
-            duePrivateLessons: () =>
-              draftLibrary({ ...drafts, origin }).dueLessons(identity.timeZone),
-          },
-          extend: (server) => registerDraftTools(server, drafts, origin, studyBase),
-        });
-        return { response: await study.fetch(request), actor: identity };
-      });
+              actor: identity,
+            };
+          }
+          const studyBase = async () =>
+            learnerReleaseContent(deps.db, identity.publishedCourseIds, await content());
+          const studyContent = async () =>
+            learnerCourseExtensions(deps.db, identity.id, await studyBase());
+          const studyEngine = createApiEngine({
+            db: deps.db,
+            content: studyContent,
+            tutorEnabled: false,
+          });
+          const drafts = {
+            db: deps.db,
+            userId: identity.id,
+            author: identity.author,
+            now: clock,
+          };
+          const study = createPublicLessonsMcp(content, {
+            origin,
+            signedIn: identity.author,
+            db: deps.db,
+            endpoint: 'study',
+            rateLimitKey: identity.id,
+            userId: identity.id,
+            grantId: identity.grant,
+            clientName: identity.clientName,
+            study: {
+              readPaperPage: async (paperId, page) =>
+                readPaperPage(
+                  deps.db,
+                  loadPaperPdf,
+                  (await studyContent()).papersById.get(paperId),
+                  page,
+                ),
+              learner: () =>
+                studyEngine.learner({
+                  id: identity.id,
+                  timeZone: identity.timeZone,
+                  now: clock,
+                  random: Math.random,
+                }),
+              activeQuiz: async () =>
+                (
+                  await drizzleLearnerStore(deps.db).listTimedQuizRuns(identity.id, {
+                    active: true,
+                  })
+                )[0]?.id,
+              duePrivateLessons: () =>
+                draftLibrary({ ...drafts, origin }).dueLessons(identity.timeZone),
+            },
+            extend: (server) => registerDraftTools(server, drafts, origin, studyBase),
+          });
+          return { response: await study.fetch(request), actor: identity };
+        }),
+      );
     }
     if (!['GET', 'HEAD', 'OPTIONS'].includes(context.req.method)) {
-      const rejected = originRejection(context, false);
+      const rejected = originRejection(context);
       if (rejected) return rejected;
       if (
         context.req.raw.body &&
@@ -223,6 +229,7 @@ export function createApp(deps: {
   registerReleaseRoutes(app, deps.db);
   if (demo) registerConnectorDiscovery(app, connector);
   app.all('/.well-known', (context) => context.json({ error: 'Not found' }, 404));
+  app.all('/.well-known/', (context) => context.json({ error: 'Not found' }, 404));
   app.all('/.well-known/*', (context) => context.json({ error: 'Not found' }, 404));
   const auth = createAuth({ db: deps.db, auth: deps.auth, now: deps.authClock, demo });
   app.use('/api/*', auth.middleware);
@@ -308,7 +315,28 @@ function mcpRequest(request: Request, path: string) {
   return new Request(url, request);
 }
 
-function originRejection(context: Context<ApiEnv>, mcp: boolean) {
+const mcpCorsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers':
+    'Content-Type, Accept, Authorization, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID',
+  'Access-Control-Expose-Headers': 'Mcp-Session-Id, MCP-Protocol-Version, WWW-Authenticate',
+} as const;
+
+function withMcpCors(response: Response) {
+  const headers = new Headers(response.headers);
+  for (const [key, value] of Object.entries(mcpCorsHeaders)) {
+    headers.set(key, value);
+  }
+  headers.delete('Access-Control-Allow-Credentials');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+function originRejection(context: Context<ApiEnv>) {
   const origin = context.req.header('Origin');
   const site = context.req.header('Sec-Fetch-Site');
   const requestUrl = new URL(context.req.url);
@@ -319,9 +347,6 @@ function originRejection(context: Context<ApiEnv>, mcp: boolean) {
     site === 'same-site' ||
     (site !== 'same-origin' && origin !== undefined && origin !== requestUrl.origin)
   ) {
-    return context.json(
-      { error: mcp ? 'Origin is not allowed.' : 'Cross-origin writes are not allowed.' },
-      403,
-    );
+    return context.json({ error: 'Cross-origin writes are not allowed.' }, 403);
   }
 }

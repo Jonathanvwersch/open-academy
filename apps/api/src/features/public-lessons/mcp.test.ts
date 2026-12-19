@@ -318,15 +318,32 @@ test('public request quotas recover after the retry interval and cross-origin re
     demo: { ttlHours: 24 },
     authClock: () => new Date(now),
   });
-  const rejected = await app.request(endpoint, {
+  const crossOrigin = await app.request(endpoint, {
     method: 'POST',
-    headers: { Origin: 'https://other.example' },
+    headers: {
+      Origin: 'https://claude.ai',
+      'content-type': 'application/json',
+      accept: 'application/json, text/event-stream',
+    },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'initialize',
+      params: {
+        protocolVersion: '2025-06-18',
+        capabilities: {},
+        clientInfo: { name: 'cors-test', version: '1.0' },
+      },
+    }),
   });
-  expect(rejected.status).toBe(403);
-  for (let i = 0; i < 180; i++) await app.request(endpoint);
+  expect(crossOrigin.status).toBe(200);
+  expect(crossOrigin.headers.get('access-control-allow-origin')).toBe('*');
+  expect(crossOrigin.headers.get('set-cookie')).toBeNull();
+  for (let i = 0; i < 179; i++) await app.request(endpoint);
   const limited = await app.request(endpoint);
   expect(limited.status).toBe(429);
   expect(limited.headers.get('Retry-After')).toBe('60');
+  expect(limited.headers.get('access-control-allow-origin')).toBe('*');
   now += 60_000;
   expect((await app.request(endpoint)).status).not.toBe(429);
 });

@@ -48,10 +48,22 @@ export const privateLesson = z.strictObject({
   diagnosticId: z.string().trim().min(1).max(200).optional(),
   skillMap: skillMapSnapshot.optional(),
 });
-const filename = z
-  .string()
-  .regex(
-    /^(?:(?:curriculum|notation)|sources\/index|(?:courses|concepts|lessons|exercises|projects|papers|multisteps)\/[a-z0-9][a-z0-9-]{0,100})\.yaml$/,
+const filenamePattern =
+  /^(?:(?:curriculum|notation)|sources\/index|(?:courses|concepts|lessons|exercises|projects|papers|multisteps)\/[a-z0-9][a-z0-9-]{0,100})\.yaml$/;
+const filename = z.string().regex(filenamePattern);
+export function invalidPackFilePaths(paths: readonly string[]) {
+  return paths.filter((path) => !filenamePattern.test(path));
+}
+export function invalidPackFilePathMessage(invalid: readonly string[]) {
+  const label = invalid.length === 1 ? 'Invalid file path' : 'Invalid file paths';
+  const listed = invalid.slice(0, 5).join(', ');
+  const more = invalid.length > 5 ? ` and ${invalid.length - 5} more` : '';
+  return (
+    `${label} ${listed}${more}. ` +
+    'Omit any leading content/ prefix and use curriculum.yaml, notation.yaml, sources/index.yaml, ' +
+    'or courses/<slug>.yaml, concepts/<slug>.yaml, lessons/<slug>.yaml, exercises/<slug>.yaml, ' +
+    'projects/<slug>.yaml, papers/<slug>.yaml, or multisteps/<slug>.yaml with lowercase hyphenated slugs.'
   );
-export const fileChanges = z.record(filename, z.string().max(60000).nullable());
+}
+export const fileChanges = z.record(z.string(), z.string().max(60000).nullable());
 export const pack = z.strictObject({ title, files: z.record(filename, z.string()) });

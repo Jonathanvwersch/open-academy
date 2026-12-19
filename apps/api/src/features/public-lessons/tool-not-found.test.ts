@@ -8,6 +8,7 @@ import {
 
 const guestTools = [
   'get_started',
+  'course_authoring_guide',
   'list_courses',
   'list_lessons',
   'read_lesson',
@@ -26,7 +27,7 @@ test('an unknown tool name points at the closest real tool', () => {
 test('a name with no close match lists the tools a guest can call', () => {
   expect(closestToolNames('save_skill_diagnostic', guestTools)).toEqual([]);
   expect(toolNotFoundHint('save_skill_diagnostic', guestTools)).toBe(
-    'Available tools include get_started, list_courses, list_lessons, read_lesson, sign_up and send_feedback.',
+    'Available tools include get_started, course_authoring_guide, list_courses, list_lessons, read_lesson, sign_up and send_feedback.',
   );
   const body = JSON.stringify({
     jsonrpc: '2.0',

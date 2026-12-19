@@ -128,20 +128,54 @@ async function presentReviewCount(
 }
 
 async function presentCourseDetail(
-  learner: Pick<EngineLearner, 'course' | 'today'>,
+  learner: Pick<EngineLearner, 'course' | 'courseCatalog' | 'today'>,
   courseId: string,
 ) {
-  const [result, today] = await Promise.all([learner.course({ courseId }), readToday(learner)]);
+  const [result, today, catalog] = await Promise.all([
+    learner.course({ courseId }),
+    readToday(learner),
+    readCatalog(learner),
+  ]);
   if (result.status >= 400 || !isRecord(result.body) || !('course' in result.body)) return result;
   const detail = result.body as unknown as CourseDetailPayload;
-  const row = detail.courses.find((course) => course.id === courseId);
-  const current = courseId === currentCourseId(today);
-  const status = courseProgressStatus({
-    status: detail.status,
-    topicsDone: row?.topicsDone ?? 0,
-    topicsTotal: row?.topicsTotal ?? 0,
-    current,
+  const currentId = currentCourseId(today);
+  const catalogStatusById = new Map(
+    catalog?.subjects.flatMap((subject) =>
+      subject.courses.map((course) => [course.id, course.status] as const),
+    ) ?? [],
+  );
+  const courses = detail.courses.map((course) => {
+    const current = course.id === currentId;
+    const rawStatus =
+      catalogStatusById.get(course.id) ??
+      (course.id === courseId ? detail.status : course.started ? 'active' : 'not_started');
+    const status = courseProgressStatus({
+      status: rawStatus,
+      topicsDone: course.topicsDone,
+      topicsTotal: course.topicsTotal,
+      current,
+    });
+    return {
+      ...course,
+      status,
+      current,
+      active: status === 'active',
+      started:
+        status === 'active' ||
+        status === 'completed' ||
+        (status === 'paused' && course.topicsDone > 0),
+    };
   });
+  const row = courses.find((course) => course.id === courseId);
+  const current = courseId === currentId;
+  const status =
+    row?.status ??
+    courseProgressStatus({
+      status: detail.status,
+      topicsDone: 0,
+      topicsTotal: 0,
+      current,
+    });
   const lesson = nextLesson(detail);
   const suggestedNext =
     status === 'completed' ? detail.suggestedNext : lesson ? [lesson] : detail.suggestedNext;
@@ -149,6 +183,7 @@ async function presentCourseDetail(
     ...result,
     body: {
       ...detail,
+      courses,
       status,
       current,
       suggestedNext,
@@ -232,11 +267,14 @@ function courseNextStep(
 function planNextStep(plan: TodayPayload, privateCount = 0) {
   if (plan.activeSessionId) return 'Resume the lesson already in progress.';
   if (plan.dueReviews > 0) {
+    const privateReviews = privateCount === 1 ? 'private-lesson review' : 'private-lesson reviews';
     if (privateCount > 0 && privateCount === plan.dueReviews) {
-      const reviews = privateCount === 1 ? 'private-lesson review' : 'private-lesson reviews';
-      return `You have ${privateCount} ${reviews} due. Open one with open_draft.`;
+      return `You have ${privateCount} ${privateReviews} due. Open one with open_draft.`;
     }
     const reviews = plan.dueReviews === 1 ? 'review' : 'reviews';
+    if (privateCount > 0) {
+      return `You have ${plan.dueReviews} ${reviews} due, including ${privateCount} ${privateReviews}. Start today's plan or open a private lesson with open_draft.`;
+    }
     return `You have ${plan.dueReviews} ${reviews} due. Start with today's plan.`;
   }
   if (plan.needsCourseChoice || plan.studyCourses.length === 0) {
@@ -257,11 +295,14 @@ function reviewsNextStep(dueReviews: number, privateCount = 0) {
   if (!Number.isFinite(dueReviews) || dueReviews <= 0) {
     return 'Nothing is due for review. Continue the current course.';
   }
+  const privateReviews = privateCount === 1 ? 'private-lesson review' : 'private-lesson reviews';
   if (privateCount > 0 && privateCount === dueReviews) {
-    const reviews = privateCount === 1 ? 'private-lesson review' : 'private-lesson reviews';
-    return `You have ${privateCount} ${reviews} due. Open one with open_draft.`;
+    return `You have ${privateCount} ${privateReviews} due. Open one with open_draft.`;
   }
   const reviews = dueReviews === 1 ? 'review' : 'reviews';
+  if (privateCount > 0) {
+    return `You have ${dueReviews} ${reviews} due, including ${privateCount} ${privateReviews}. Start with the first one or open a private lesson with open_draft.`;
+  }
   return `You have ${dueReviews} ${reviews} due. Start with the first one.`;
 }
 
@@ -291,6 +332,17 @@ async function readToday(learner: Pick<EngineLearner, 'today'>) {
     const result = await learner.today();
     return result.status < 400 && isRecord(result.body)
       ? (result.body as unknown as TodayPayload)
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+async function readCatalog(learner: Pick<EngineLearner, 'courseCatalog'>) {
+  try {
+    const result = await learner.courseCatalog();
+    return result.status < 400 && isRecord(result.body)
+      ? (result.body as unknown as CourseCatalogPayload)
       : undefined;
   } catch {
     return undefined;

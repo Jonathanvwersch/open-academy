@@ -54,13 +54,13 @@ test('AI setup shows both options and uses one shared connection picker', async 
   await expect(builder).toBeVisible();
   const index = await page.request.get('/llms.txt');
   await expect(page.getByRole('link', { name: 'llms.txt' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(3);
+  await expect(page.getByText('Teach me about large language models')).toBeVisible();
+  await expect(page.getByText('Help me get started with Open Academy')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'To start, connect your AI' })).toHaveCount(1);
   await expect(page.getByText('Server URL', { exact: true })).toBeHidden();
   await page.getByRole('button', { name: 'Set up in Claude', exact: true }).click();
   await expect(page.getByText('Open Settings → Connectors', { exact: false })).toBeVisible();
-  await expect(page.getByText('Teach me about large language models')).toBeVisible();
-  await expect(page.getByText('Help me get started with Open Academy')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(3);
   await page.getByRole('button', { name: 'Copy connection link' }).click();
   await page.getByText('Connection details', { exact: true }).click();

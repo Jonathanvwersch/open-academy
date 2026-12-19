@@ -194,6 +194,7 @@ export function createPublicLessonsMcp(
           const found = searchLessons(
             resolved ? rows.filter((row) => row.courseId === resolved) : rows,
             query,
+            resolved ? { allRows: rows, courseId: resolved } : undefined,
           );
           const end = offset + pageSize;
           const page = {
@@ -218,7 +219,7 @@ export function createPublicLessonsMcp(
           outputSchema: lessonOutput,
           _meta: security,
           description:
-            'Read a published lesson, including its worked examples. Pass courseId (case-insensitive) when the lesson ID is in more than one course. Supply a one-based step to read a single step. The response includes courseId, step (null for the whole lesson), totalSteps, nextStep (null on the last step or for the whole lesson), and nextLessonId when another lesson follows. Step 1 includes the goal and introduction. The last step includes the summary and next pointer.',
+            'Read a published lesson, including its worked examples. lessonId and courseId are case-insensitive. Pass courseId when the lesson ID is in more than one course. Supply a one-based step to read a single step. The response includes courseId, step (null for the whole lesson), totalSteps, nextStep (null on the last step or for the whole lesson), and nextLessonId when another lesson follows. Step 1 includes the goal and introduction. The last step includes the summary and next pointer.',
           inputSchema: z.strictObject({
             lessonId: id,
             courseId: id.optional(),
@@ -231,11 +232,15 @@ export function createPublicLessonsMcp(
           const rows = publicLessonRows(index);
           const resolved = courseId ? resolveCourseId(index.courses, courseId) : undefined;
           if (courseId && !resolved) return textResult(unknownPublicCourseMessage, true);
+          const normalizedLessonId = lessonId.trim().toLowerCase();
           const matches = rows.filter(
-            (row) => row.lessonId === lessonId && (!resolved || row.courseId === resolved),
+            (row) =>
+              row.lessonId.toLowerCase() === normalizedLessonId &&
+              (!resolved || row.courseId === resolved),
           );
           const row = matches[0];
-          const lesson = index.lessonsByConcept.get(lessonId);
+          const canonicalLessonId = row?.lessonId ?? normalizedLessonId;
+          const lesson = index.lessonsByConcept.get(canonicalLessonId);
           if (!row || !lesson) {
             return textResult(
               resolved
@@ -252,11 +257,11 @@ export function createPublicLessonsMcp(
               ? `This lesson is in more than one course. This copy uses ${row.courseId}. Pass courseId to read another: ${others.join(', ')}.`
               : '';
           const markdown = note ? `${note}\n\n${page.markdown}` : page.markdown;
-          const following = nextLessonId(rows, row.courseId, lessonId);
+          const following = nextLessonId(rows, row.courseId, canonicalLessonId);
           return {
             ...textResult(markdown),
             structuredContent: {
-              lessonId,
+              lessonId: canonicalLessonId,
               courseId: row.courseId,
               title: row.title,
               markdown,

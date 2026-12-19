@@ -60,6 +60,21 @@ test('the OAuth consent page shows starter prompts without inline scripts', asyn
   expect(page).toContain('Copy one and paste it in chat.');
   for (const prompt of starterPrompts) expect(page).toContain(prompt);
   expect(page.match(/class="copy-prompt"/g)).toHaveLength(starterPrompts.length);
+  expect(page).toContain('id="connector-connected"');
+  expect(page).toContain('You’re connected');
+  expect(page).toContain(
+    'Switch back to <strong>Cursor</strong> and paste this prompt in chat to start.',
+  );
+  expect(page).toContain('Teach me something with Open Academy');
+  expect(page).toContain('Copy prompt');
+  expect(page).toContain('Open Cursor again');
+  const connectedSection =
+    page.match(/<div id="connector-connected"[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? '';
+  const connectedText = connectedSection
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  expect(connectedText).not.toMatch(/[:—]/);
   expect(page).not.toMatch(/onclick\s*=/i);
   expect(page).not.toMatch(/<script(?![^>]*\bsrc=)/i);
   expect(page).toContain('<script src="/connector/consent.js" defer></script>');

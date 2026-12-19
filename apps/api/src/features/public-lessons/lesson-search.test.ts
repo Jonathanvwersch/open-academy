@@ -36,9 +36,22 @@ test('lesson search matches words, plurals, spelling, and curated synonyms', () 
     ['CNN', 'convolutions'],
     ['RAG', 'retrieval-augmented-generation'],
     ['MoE', 'mixture-of-experts'],
+    ['ml-foundations', 'what-is-ml'],
+    ['llm-inference', 'kv-cache'],
   ] as const) {
     expect(ids(query).has(lessonId), query).toBe(true);
   }
+  const mlLessons = catalog.filter((row) => row.courseId === 'ml-foundations');
+  const mlSearch = searchLessons(catalog, 'ml-foundations');
+  expect(mlSearch.matches.map((row) => row.lessonId)).toEqual(mlLessons.map((row) => row.lessonId));
+
+  const wrongCourse = searchLessons(mlLessons, 'linear algebra', {
+    allRows: catalog,
+    courseId: 'ml-foundations',
+  });
+  expect(wrongCourse.matches).toEqual([]);
+  expect(wrongCourse.hint).toContain('maths-for-ml');
+  expect(wrongCourse.hint).not.toMatch(/[:—]/);
 });
 
 test('lesson search ignores interior substrings and explains an empty result', () => {

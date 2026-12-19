@@ -4,9 +4,9 @@ A course pack is a folder of topics, lessons and practice questions. You can wri
 
 ## Build through the MCP connection
 
-1. Agree on the learner’s goal, what they already know, how much time they can spend, and when they want to finish. Ask whether they want spaced reviews after studying. Reuse details they already gave you. If a skill diagnostic was already run, its 0–5 map is the starting knowledge: go light on or skip sub-skills at 4 or 5, teach the weaker ones, and keep those topic links so placement does not test them again. If they ask for a short course, ask what “short” means to them.
+1. Read `academy://guides/build-a-course` or call `course_authoring_guide` when the client cannot read MCP resources. Agree on the learner’s goal, what they already know, how much time they can spend, and when they want to finish. Ask whether they want spaced reviews after studying. Reuse details they already gave you. If a skill diagnostic was already run, its 0–5 map is the starting knowledge. Go light on or skip sub-skills at 4 or 5, teach the weaker ones, and keep those topic links so placement does not test them again. If they ask for a short course, ask what “short” means to them.
 2. Propose an outline that fits the budget, including time to practice and take a final quiz. For an hour today, pick one outcome and teach it in a single sitting. For a week, use the learner’s available days and time per day to pace the work. If they want a one-off course without spaced reviews, teach it in chat with worked examples, practice questions, and a final quiz. Skip enrollment and review scheduling for that path. Saved Academy course enrollments use the review scheduler. Ask for feedback on the outline before drafting.
-3. Connect your AI app to a signed-in learner account. Use `save_course_draft` to save the pack as YAML files. If you start with `build_from_lesson`, treat the result as a scaffold. Add the missing practice, review, and final assessment material before publishing. The validation tool reports what still needs work.
+3. Connect your AI app to a signed-in learner account. Use `save_course_draft` to save the pack as YAML files. If you start with `build_from_lesson`, treat the result as a scaffold. Add the missing practice, review, and final assessment material before publishing. The validation tool reports what still needs work. Use `delete_draft` to permanently delete a course draft or private lesson you no longer need.
 4. Call `export_course` to check the draft. Fix the issues it reports, then use `preview_course` to walk through a worked example and practice questions with the author. Ask the author to try answering before you explain.
 5. Use `publish_course` to get the private browser preview link. The author must select **Publish this version** there to create a public release with downloadable course files. A learner can open the link and choose **Take this course**, or give the link to an AI app with a study connection. The agent can use `published_course_outline` to check the entry skills, then call `enroll_published_course` when the learner is ready. Enrollment saves progress and schedules reviews for that exact version. Catalog submission is a separate approval.
 
@@ -30,7 +30,7 @@ Give your assistant the [plain Markdown guide](https://raw.githubusercontent.com
 
 The agent follows the pack’s `create-course` skill. It asks about the learner’s goal and starting knowledge, has another agent check the prerequisites, and shows you the outline. After the outline check-in it writes each unit and assigns independent reviews of the source claims and answers. A final reviewer checks the learning outcomes and the results of the whole-course simulation. These reviews use the authoring host’s subagents or separate AI sessions. The handoff identifies any reviews still pending.
 
-Create the pack, open its folder in your coding assistant, describe the course, then preview it with `academy dev`. Give the assistant two concrete examples: what the learner can already do and a task they should be able to do afterwards.
+Create the pack, open its folder in your coding assistant, describe the course, then preview it with `academy dev`. Give the assistant two concrete examples, showing what the learner can already do and a task they should be able to do afterwards.
 
 ## 1. Create a pack
 
@@ -70,14 +70,14 @@ pnpm academy new topic alkanes --pack $P --title "Alkanes" --requires functional
 
 ## 3. Add your sources (optional)
 
-You can start with just a subject or a list of things to cover and ask the agent to research it. You can also supply pasted notes, links, slides or a textbook. Say “use only my notes” for a course bounded by that material, or ask the agent to fill gaps with cited research. To register a local file:
+You can start with just a subject or a list of things to cover and ask the agent to research it. You can also supply pasted notes, links, slides or a textbook. Say “use only my notes” for a course bounded by that material, or ask the agent to fill gaps with cited research. To register a local file, run these commands.
 
 ```sh
 pnpm academy sources add ~/Downloads/lecture-3.pdf --pack $P --title "Lecture 3: Alkanes"
 pnpm academy sources list --pack $P
 ```
 
-Files are copied into `sources/`, which is ignored by git, and listed in `sources/index.yaml`. A lesson lists the sources it was written from:
+Files are copied into `sources/`, which is ignored by git, and listed in `sources/index.yaml`. A lesson lists the sources it was written from like this.
 
 ```yaml
 sources:
@@ -98,7 +98,7 @@ This writes a lesson file and a question file with `TODO`s in them. `academy che
 
 Run `pnpm academy check "$P"` after writing the lesson. Look for at least one lesson and its questions in the counts. Work through a question yourself and check its answer against your source. The pack's `AGENTS.md` lists the review instructions for your version of the engine.
 
-After each topic's questions are done, use `.agents/skills/set-weights/SKILL.md` to score how much they practise each prerequisite. A separate agent or session works out its own scores before comparing with the writer. Once the two passes agree on which steps each question uses, record the weights. Before shipping, combine the reviewed uses files for the whole pack and verify them:
+After each topic's questions are done, use `.agents/skills/set-weights/SKILL.md` to score how much they practise each prerequisite. A separate agent or session works out its own scores before comparing with the writer. Once the two passes agree on which steps each question uses, record the weights. Before shipping, combine the reviewed uses files for the whole pack and verify them.
 
 ```sh
 pnpm academy weights verify "$P/uses.yaml" --pack "$P"
@@ -116,9 +116,9 @@ Open the localhost address printed by Vite and start the course from Learn. Rest
 
 ## Author through your AI
 
-Connect your AI to the learner site's `/api/mcp/study` endpoint. Sign in and approve the app’s connection to your learner account. Ask it to read `academy://guides/build-a-course` and agree on entry skills and outcomes with you.
+Connect your AI to the learner site's `/api/mcp/study` endpoint. Sign in and approve the app’s connection to your learner account. Ask it to read `academy://guides/build-a-course`, or call `course_authoring_guide` if the client cannot read MCP resources, and agree on entry skills and outcomes with you.
 
-Use `save_course_draft` to create a draft or update individual content files. File paths start at the content directory. Use the ID and revision returned by the last save when making edits. Use `open_draft` to reopen the source and `export_course` to validate it and retrieve the portable files. Write those files under `content/` to preview or simulate the pack locally. Use `publish_course` to request a preview link, then let the author approve publication in their browser. Catalog submission is a separate decision.
+Use `save_course_draft` to create a draft or update individual content files. File paths start at the content directory. Use the ID and revision returned by the last save when making edits. Use `open_draft` to reopen the source, `delete_draft` to permanently delete a course draft or private lesson, and `export_course` to validate a course draft and retrieve the portable files. Write those files under `content/` to preview or simulate the pack locally. Use `publish_course` to request a preview link, then let the author approve publication in their browser. Catalog submission is a separate decision.
 
 To turn a saved private lesson into a course, use `build_from_lesson`. It copies the teaching material and questions into a new draft. Add the final assessment and use the export validation feedback to finish it.
 

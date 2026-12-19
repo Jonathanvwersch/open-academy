@@ -1,4 +1,5 @@
 const closestDistance = 3;
+const maxListedTools = 8;
 
 export function closestToolNames(name: string, tools: readonly string[], limit = 3) {
   const folded = fold(name);
@@ -15,7 +16,7 @@ export function closestToolNames(name: string, tools: readonly string[], limit =
 export function toolNotFoundHint(name: string, tools: readonly string[]) {
   const closest = closestToolNames(name, tools);
   if (closest.length) return `Closest matches are ${joinList(closest)}.`;
-  if (tools.length) return `Available tools include ${joinList(tools.slice(0, 6))}.`;
+  if (tools.length) return `Available tools include ${joinList(tools.slice(0, maxListedTools))}.`;
   return '';
 }
 
