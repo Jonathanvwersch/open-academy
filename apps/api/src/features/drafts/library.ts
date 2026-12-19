@@ -8,7 +8,13 @@ import { courseFromLesson } from './course-from-lesson.js';
 import { courseDraftIssues } from './course-issues.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
 import type { fileChanges } from './schemas.js';
-import { pack, privateLesson, skillMapSnapshot } from './schemas.js';
+import {
+  invalidPackFilePathMessage,
+  invalidPackFilePaths,
+  pack,
+  privateLesson,
+  skillMapSnapshot,
+} from './schemas.js';
 
 export class DraftError extends Error {}
 export type DraftAccess = {
@@ -238,12 +244,14 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
         );
     },
     async deleteDraft(id: string) {
-      const draft = await get(id);
-      if (draft.kind !== 'lesson' && draft.kind !== 'course') {
-        throw new DraftError('Draft unavailable.');
+      const [deleted] = await db
+        .delete(courseDrafts)
+        .where(and(own(id), inArray(courseDrafts.kind, ['lesson', 'course'])))
+        .returning({ id: courseDrafts.id, kind: courseDrafts.kind, title: courseDrafts.title });
+      if (!deleted) {
+        return { id, deleted: false, alreadyDeleted: true };
       }
-      await db.delete(courseDrafts).where(own(id));
-      return { id, kind: draft.kind, title: draft.title, deleted: true };
+      return { id: deleted.id, kind: deleted.kind, title: deleted.title, deleted: true };
     },
     async lesson(lesson: z.infer<typeof privateLesson>, id?: string, revision?: number) {
       if (id && (!lesson.series || !lesson.diagnosticId)) {
@@ -330,6 +338,8 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
       revision?: number,
     ) {
       writeAuthor();
+      const invalidPaths = invalidPackFilePaths(Object.keys(changes));
+      if (invalidPaths.length > 0) throw new DraftError(invalidPackFilePathMessage(invalidPaths));
       const existing = id ? await get(id) : null;
       if (existing && existing.kind !== 'course') throw new DraftError('Expected a course draft.');
       const files = existing ? pack.parse(existing.document).files : {};

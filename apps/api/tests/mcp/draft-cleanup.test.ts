@@ -29,9 +29,22 @@ test('an owner can delete a course draft or private lesson and sees save validat
     const guide = guideResult.structuredContent as { uri: string; markdown: string };
     expect(guide.uri).toBe('academy://guides/build-a-course');
     expect(guide.markdown).toContain('what they already know');
+    expect(guide.markdown).toContain('course_authoring_guide');
+    expect(guide.markdown).toContain('delete_draft');
     expect((guideResult.content as { text: string }[])[0]?.text).toContain(
       'what they already know',
     );
+    const invalidPath = await call(owner, 'save_course_draft', {
+      title: 'Bad path draft',
+      files: { 'content/curriculum.yaml': 'courses: []' },
+    });
+    expect(invalidPath.isError).toBe(true);
+    const invalidPathText = (invalidPath.content as { text: string }[])[0]?.text ?? '';
+    expect(invalidPathText).toContain('content/curriculum.yaml');
+    expect(invalidPathText).toContain('curriculum.yaml');
+    expect(invalidPathText).toContain('lessons/<slug>.yaml');
+    expect(invalidPathText).not.toContain('Invalid key in record');
+    expect(invalidPathText).not.toMatch(/[:—]/);
     const saved = await data(owner, 'save_course_draft', {
       title: 'Abandoned draft',
       files: { 'courses/broken.yaml': 'id: [' },
@@ -67,11 +80,31 @@ test('an owner can delete a course draft or private lesson and sees save validat
         document: {},
       })
       .returning({ id: courseDrafts.id });
-    expect((await call(other, 'delete_draft', { id: saved.id })).isError).toBe(true);
+    expect(await data(other, 'delete_draft', { id: saved.id })).toEqual({
+      id: saved.id,
+      deleted: false,
+      alreadyDeleted: true,
+    });
+    expect(
+      await db
+        .select({ id: courseDrafts.id })
+        .from(courseDrafts)
+        .where(eq(courseDrafts.id, saved.id)),
+    ).toHaveLength(1);
+    expect(await data(owner, 'delete_draft', { id: extension.id })).toEqual({
+      id: extension.id,
+      deleted: false,
+      alreadyDeleted: true,
+    });
     expect(await data(owner, 'delete_draft', { id: lesson.id })).toMatchObject({
       id: lesson.id,
       kind: 'lesson',
       deleted: true,
+    });
+    expect(await data(owner, 'delete_draft', { id: lesson.id })).toEqual({
+      id: lesson.id,
+      deleted: false,
+      alreadyDeleted: true,
     });
     const removed = await app.request('/api/drafts', {
       method: 'DELETE',
@@ -84,7 +117,11 @@ test('an owner can delete a course draft or private lesson and sees save validat
       .from(courseDrafts)
       .where(inArray(courseDrafts.id, [saved.id, lesson.id, extension.id]));
     expect(remaining).toEqual([{ id: extension.id, kind: courseExtensionDraftKind }]);
-    expect((await call(owner, 'delete_draft', { id: saved.id })).isError).toBe(true);
+    expect(await data(owner, 'delete_draft', { id: saved.id })).toEqual({
+      id: saved.id,
+      deleted: false,
+      alreadyDeleted: true,
+    });
   } finally {
     await owner.close();
     await other.close();
