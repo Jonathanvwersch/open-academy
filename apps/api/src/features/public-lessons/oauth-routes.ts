@@ -57,6 +57,7 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
   const resourceMetadata = (c: Context) => {
     const origin = connectorOrigin(c, deps.origin);
     if (!origin) return c.json({ error: 'Connector origin is not configured.' }, 503);
+    c.header('Access-Control-Allow-Origin', '*');
     return c.json({
       resource: origin + studyPath,
       authorization_servers: [origin],
@@ -65,12 +66,10 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
       resource_name: 'Open Academy study',
     });
   };
-  app.get(metadataPath, resourceMetadata);
-  app.get('/.well-known/oauth-protected-resource', resourceMetadata);
-  app.get(`${base}/resource`, resourceMetadata);
-  app.get('/.well-known/oauth-authorization-server', (c) => {
+  const authorizationServerMetadata = (c: Context) => {
     const origin = connectorOrigin(c, deps.origin);
     if (!origin) return c.json({ error: 'Connector origin is not configured.' }, 503);
+    c.header('Access-Control-Allow-Origin', '*');
     return c.json({
       issuer: origin,
       authorization_response_iss_parameter_supported: true,
@@ -84,7 +83,14 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
       scopes_supported: [studyScope],
       code_challenge_methods_supported: ['S256'],
     });
-  });
+  };
+  app.get(metadataPath, resourceMetadata);
+  app.get(`${metadataPath}/`, resourceMetadata);
+  app.get('/.well-known/oauth-protected-resource', resourceMetadata);
+  app.get('/.well-known/oauth-protected-resource/', resourceMetadata);
+  app.get(`${base}/resource`, resourceMetadata);
+  app.get('/.well-known/oauth-authorization-server', authorizationServerMetadata);
+  app.get('/.well-known/oauth-authorization-server/', authorizationServerMetadata);
   let nextRegistrationCleanup = 0;
   app.post(`${base}/register`, async (c) => {
     if (!registrationLimit(deps.ip(c), +deps.now()))
@@ -231,37 +237,49 @@ export function registerConnectorConsent(
             <section aria-labelledby="consent-title">
               <header><img src="/favicon.svg" alt="" width="32" height="32">Open Academy</header>
               <div class="consent">
-                <h1 id="consent-title">Connect your<br>study progress?</h1>
-                <p><strong>${client.name}</strong> can read your course progress, update study settings, read and update your learner memory, save private lessons and notes, submit answers, and start quizzes.</p>
-                ${
-                  signedIn
-                    ? html`<p>It can also create and edit courses in your account. Publishing a course still needs your approval in Open Academy.</p><p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`
-                    : html`<p class="identity">As a guest, you may lose access to your progress if you clear your browser data or switch devices.</p>`
-                }
-                ${
-                  showGoogle
-                    ? html`<h2>Sign in or create an account with Google</h2>
-                        <p class="identity">A first sign-in creates your account.</p>
-                        <div id="connector-google">Loading Google…</div>`
-                    : ''
-                }
-                <h2 id="starter-prompts-title">Try asking once connected</h2>
-                <p class="identity">Copy one and paste it in chat.</p>
-                <ul class="starter-prompts" aria-labelledby="starter-prompts-title">
-                  ${starterPrompts.map(
-                    (prompt) =>
-                      html`<li>
-                        <span class="starter-prompt">${prompt}</span>
-                        <button type="button" class="copy-prompt">Copy</button>
-                      </li>`,
-                  )}
-                </ul>
-                <form method="post" id="connector-decision">
-                  <input type="hidden" name="csrf" value="${csrf}">
-                  <button class="${showGoogle ? '' : 'primary'}" name="decision" value="allow">${signedIn ? 'Connect' : 'Connect as guest'}</button>
-                  <button class="cancel" name="decision" value="deny">Cancel</button>
-                </form>
-                <p class="identity" id="connector-status" role="status"></p>
+                <div id="connector-approval">
+                  <h1 id="consent-title">Connect your<br>study progress?</h1>
+                  <p><strong>${client.name}</strong> can read your course progress, update study settings, read and update your learner memory, save private lessons and notes, submit answers, and start quizzes.</p>
+                  ${
+                    signedIn
+                      ? html`<p>It can also create and edit courses in your account. Publishing a course still needs your approval in Open Academy.</p><p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`
+                      : html`<p class="identity">As a guest, you may lose access to your progress if you clear your browser data or switch devices.</p>`
+                  }
+                  ${
+                    showGoogle
+                      ? html`<h2>Sign in or create an account with Google</h2>
+                          <p class="identity">A first sign-in creates your account.</p>
+                          <div id="connector-google">Loading Google…</div>`
+                      : ''
+                  }
+                  <h2 id="starter-prompts-title">Try asking once connected</h2>
+                  <p class="identity">Copy one and paste it in chat.</p>
+                  <ul class="starter-prompts" aria-labelledby="starter-prompts-title">
+                    ${starterPrompts.map(
+                      (prompt) =>
+                        html`<li>
+                          <span class="starter-prompt">${prompt}</span>
+                          <button type="button" class="copy-prompt">Copy</button>
+                        </li>`,
+                    )}
+                  </ul>
+                  <form method="post" id="connector-decision">
+                    <input type="hidden" name="csrf" value="${csrf}">
+                    <button class="${showGoogle ? '' : 'primary'}" name="decision" value="allow">${signedIn ? 'Connect' : 'Connect as guest'}</button>
+                    <button class="cancel" name="decision" value="deny">Cancel</button>
+                  </form>
+                  <p class="identity" id="connector-status" role="status"></p>
+                </div>
+                <div id="connector-connected" class="connected-panel" hidden>
+                  <h1 id="connected-title">You’re connected</h1>
+                  <p>Switch back to <strong>${client.name}</strong> and paste this prompt in chat to start.</p>
+                  <div class="featured-prompt">
+                    <span class="starter-prompt" id="connected-prompt">Teach me something with Open Academy</span>
+                    <button type="button" class="primary copy-featured-prompt" data-copy-target="connected-prompt">Copy prompt</button>
+                  </div>
+                  <p class="identity" id="connected-copy-status" role="status"></p>
+                  <p class="identity"><a id="connected-return" href="#">Open ${client.name} again</a></p>
+                </div>
               </div>
               <footer><a href="/privacy.html" target="_blank" rel="noreferrer">Privacy</a></footer>
             </section>

@@ -1,6 +1,10 @@
 const form = document.querySelector('#connector-decision');
 const status = document.querySelector('#connector-status');
 const googleButton = document.querySelector('#connector-google');
+const approvalPanel = document.querySelector('#connector-approval');
+const connectedPanel = document.querySelector('#connector-connected');
+const connectedReturn = document.querySelector('#connected-return');
+const connectedCopyStatus = document.querySelector('#connected-copy-status');
 
 const art = document.querySelector('#connector-art');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -52,7 +56,14 @@ form.addEventListener('submit', async (event) => {
     const result = await response.json();
     if (response.ok) {
       if (approved) {
-        status.textContent = 'Returning to your AI app…';
+        if (connectedReturn && result.redirect) connectedReturn.href = result.redirect;
+        if (approvalPanel && connectedPanel) {
+          approvalPanel.hidden = true;
+          connectedPanel.hidden = false;
+          connectedPanel.querySelector('.copy-featured-prompt')?.focus();
+        } else {
+          status.textContent = 'Returning to your AI app…';
+        }
         await animateDoor('entered', 1000);
       }
       window.location.replace(result.redirect);
@@ -76,18 +87,30 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
-for (const button of document.querySelectorAll('.copy-prompt')) {
+for (const button of document.querySelectorAll('.copy-prompt, .copy-featured-prompt')) {
   button.addEventListener('click', async () => {
-    const prompt = button.previousElementSibling?.textContent?.trim() ?? '';
+    const targetId = button.dataset.copyTarget;
+    const source = targetId ? document.getElementById(targetId) : button.previousElementSibling;
+    const prompt = source?.textContent?.trim() ?? '';
     if (!prompt) return;
     const previous = button.textContent;
     try {
       await navigator.clipboard.writeText(prompt);
       button.textContent = 'Copied';
+      if (targetId && connectedCopyStatus) {
+        connectedCopyStatus.textContent = 'Copied to clipboard.';
+      }
       window.setTimeout(() => {
         button.textContent = previous;
-      }, 1500);
+      }, 2000);
     } catch {
+      if (source && window.getSelection) {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+      }
       button.textContent = 'Select the prompt';
     }
   });
