@@ -33,7 +33,7 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
   const feedbackWindow = () =>
     and(gte(mcpFeedback.createdAt, since), lte(mcpFeedback.createdAt, until));
   const realFailure = () =>
-    sql`(${mcpEvents.status} >= 500 or ${mcpEvents.status} = 429 or (${mcpEvents.status} in (400, 403) and coalesce(${mcpEvents.method}, '') <> 'OPTIONS') or (${mcpEvents.status} = 200 and ${mcpEvents.isError}))`;
+    sql`(${mcpEvents.status} >= 500 or ${mcpEvents.status} = 429 or ${mcpEvents.status} = 413 or (${mcpEvents.status} in (400, 403) and coalesce(${mcpEvents.method}, '') <> 'OPTIONS') or (${mcpEvents.status} = 200 and ${mcpEvents.isError}))`;
   const protocolNoise = () =>
     sql`(${mcpEvents.status} in (405, 499) or (${mcpEvents.status} = 403 and ${mcpEvents.method} = 'OPTIONS'))`;
   const [
