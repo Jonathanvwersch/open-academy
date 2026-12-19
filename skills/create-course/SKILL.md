@@ -14,7 +14,7 @@ Wait for their answers. Show an outline and where it fits. Let them revise it. D
 
 Then use the course authoring tools.
 
-- `save_course_draft` saves the pack and returns any current validation issues. A guest needs to sign in and reconnect before a draft can be kept.
+- `save_course_draft` saves the pack and returns any current validation issues. A normal full course can be saved in one request. If a save is rejected as too large, send fewer files and continue with the returned ID and revision. A guest needs to sign in and reconnect before a draft can be kept.
 - `delete_draft` permanently deletes one of the learner’s private lessons or course drafts.
 - `export_course` checks the draft. Fix what it reports.
 - `preview_course` walks through a worked example and practice with the learner.

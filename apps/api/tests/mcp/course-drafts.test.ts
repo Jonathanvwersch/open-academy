@@ -89,7 +89,7 @@ test('an author can revise, preview and export private course drafts', async () 
       const path = join(entry.parentPath, entry.name);
       files[relative(dir, path)] = await readFile(path, 'utf8');
     }
-    // A client can save a pack larger than a single MCP request by editing individual files.
+    // Incremental file saves remain valid when a client prefers to edit one file at a time.
     const initial = saved;
     for (const [path, source] of Object.entries(files)) {
       saved = await data(x, 'save_course_draft', {
