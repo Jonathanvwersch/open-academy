@@ -4,6 +4,7 @@ import type {
   CourseDetailPayload,
   TodayPayload,
 } from '@open-academy/engine/api';
+import { unknownCourseMessage } from '../../content/messages.js';
 import type { StudyAccess } from './study-activity.js';
 
 export type ProgressStatus = 'not_started' | 'enrolled' | 'active' | 'paused' | 'completed';
@@ -40,6 +41,13 @@ export function courseProgressStatus(course: {
   if (course.status === 'paused') return 'paused';
   if (course.status !== 'active') return 'not_started';
   return course.topicsDone <= 0 ? 'enrolled' : 'active';
+}
+
+export async function presentCourseReadiness(
+  learner: Pick<EngineLearner, 'course'>,
+  courseId: string,
+): Promise<EngineResult> {
+  return explainUnknownCourse(await learner.course({ courseId: courseId.trim().toLowerCase() }));
 }
 
 export async function presentCourseProgress(
@@ -136,7 +144,9 @@ async function presentCourseDetail(
     readToday(learner),
     readCatalog(learner),
   ]);
-  if (result.status >= 400 || !isRecord(result.body) || !('course' in result.body)) return result;
+  if (result.status >= 400 || !isRecord(result.body) || !('course' in result.body)) {
+    return explainUnknownCourse(result);
+  }
   const detail = result.body as unknown as CourseDetailPayload;
   const currentId = currentCourseId(today);
   const catalogStatusById = new Map(
@@ -347,6 +357,13 @@ async function readCatalog(learner: Pick<EngineLearner, 'courseCatalog'>) {
   } catch {
     return undefined;
   }
+}
+
+function explainUnknownCourse(result: EngineResult): EngineResult {
+  if (result.status < 400 || !isRecord(result.body) || result.body.error !== 'Course not found') {
+    return result;
+  }
+  return { ...result, body: { ...result.body, error: unknownCourseMessage } };
 }
 
 function withNextStep(result: EngineResult, nextStep: string): EngineResult {

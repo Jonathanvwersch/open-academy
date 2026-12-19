@@ -308,4 +308,4 @@ summary: |
   - To differentiate a formula inside a formula, take the outer rate at the inner value and multiply by the inner rate: $(f\circ g)'(x)=f'(g(x))\cdot g'(x)$.
   - When an input reaches the output by more than one route, multiply the rates along each route and add their contributions: $\frac{df}{dx}=\frac{\partial f}{\partial u}\cdot\frac{du}{dx}+\frac{\partial f}{\partial v}\cdot\frac{dv}{dx}$.
 
-  **Next:** You'll draw longer calculations as diagrams of values and arrows, like the one in the last step, and use them to follow every route in the chain rule.
+  **Next:** The gradients lesson gathers one slope for each input into a gradient vector and shows why moving with that vector climbs fastest and moving against it descends fastest.

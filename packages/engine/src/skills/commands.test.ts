@@ -290,6 +290,14 @@ test('an explanation during practice cannot jump a skill to level 5', async () =
   expect(practiced.skills.find((skill) => skill.id === 'apply')?.level).toBe(1);
 });
 
+test('an unknown course tells the caller to use list_courses', async () => {
+  await expect(
+    readSkillMap(memoryStore(), 'learner', await content, { courseId: 'nonexistent-course-xyz' }),
+  ).rejects.toMatchObject({
+    message: 'Course not found. Use list_courses to find a course ID.',
+  });
+});
+
 test('readSkillMap accepts an uppercase or padded course id', async () => {
   const store = memoryStore();
   const index = await content;

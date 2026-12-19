@@ -6,7 +6,11 @@ import { presentLessonQuiz } from './lesson-quiz-turn.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
 import { nextActivity, presentQuiz, type StudyAccess } from './study-activity.js';
 import { answer, lessonProblem, submit, target, updateLessonAnswer } from './study-answers.js';
-import { presentCourseProgress, presentStudyProgress } from './study-progress-view.js';
+import {
+  presentCourseProgress,
+  presentCourseReadiness,
+  presentStudyProgress,
+} from './study-progress-view.js';
 import { read, studyTool, update, write } from './study-tool-registry.js';
 
 const id = z.string().min(1).max(256);
@@ -74,7 +78,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     'Read the course syllabus, entry skills and existing learner evidence. Offer a linked refresher before starting if requested.',
     z.strictObject({ courseId: id }),
     read,
-    (l, { courseId }) => l.course({ courseId }),
+    (l, { courseId }) => presentCourseReadiness(l, courseId),
   );
   tool(
     'study_topic',

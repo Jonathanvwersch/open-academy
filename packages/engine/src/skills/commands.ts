@@ -360,7 +360,9 @@ async function courseSkillMap(
   courseId: string,
 ): Promise<SkillMapPayload> {
   const course = content.coursesById.get(courseId);
-  if (!course) throw new SkillDiagnosticError('Course not found.');
+  if (!course) {
+    throw new SkillDiagnosticError('Course not found. Use list_courses to find a course ID.');
+  }
   const [records, diagnostics] = await Promise.all([
     store.listMastery(userId),
     completedDiagnostics(store, userId),
