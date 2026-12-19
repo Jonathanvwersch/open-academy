@@ -1,5 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
+import { presentSkillMapResult } from './skill-map-mcp.js';
 import type { StudyAccess } from './study-activity.js';
 import { read, studyTool, write } from './study-tool-registry.js';
 
@@ -62,7 +63,7 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
   tool(
     'save_skill_diagnostic',
     'Save a skill diagnostic',
-    `Record a quick-session diagnostic before teaching. Send 4 to 10 sub-skills and every diagnostic answer so far. ${diagnosticIdFormat} Each answer names the sub-skills it tests, the level a correct unaided answer demonstrates (1-5), result (correct, incorrect, or unknown), and help. help is required. Diagnostic answers use help none. Ask from easy to hard, with the first question at 1 or 2. Set complete after 3 to 5 questions. The result is the 0-5 map; show that map and do not claim a higher level than it reports. Set topicId when a sub-skill is a published topic so placement will not ask it again. Passing diagnosticId continues the same diagnostic.`,
+    `Record a quick-session diagnostic before teaching. Send 4 to 10 sub-skills and every diagnostic answer so far. ${diagnosticIdFormat} Each answer names the sub-skills it tests, the level a correct unaided answer demonstrates (1-5), result (correct, incorrect, or unknown), and help. help is required. Diagnostic answers use help none. Ask from easy to hard, with the first question at 1 or 2. Set complete after 3 to 5 questions. The result is the 0-5 map. When complete is true, show that map and ask the first practice question on the top teachFirst skill. Mention in passing that they can ask for a full course or switch skills anytime. Do not claim a higher level than the map reports. After each later practice answer, call update_skill_evidence. Set topicId when a sub-skill is a published topic so placement will not ask it again. Passing diagnosticId continues the same diagnostic.`,
     z.strictObject({
       topic: z.string().trim().min(1).max(160),
       diagnosticId: z.uuid().optional(),
@@ -72,18 +73,18 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
       courseId: skillId.nullable().optional(),
     }),
     write,
-    (learner, body) => learner.saveSkillDiagnostic({ body }),
+    async (learner, body) => presentSkillMapResult(await learner.saveSkillDiagnostic({ body })),
   );
   tool(
     'update_skill_evidence',
     'Update skill levels from practice',
-    `After the diagnostic, record a demonstrated practice or review answer. ${evidenceIdFormat} Each probe requires skillIds, demonstrates (1-5), result (correct, incorrect, or unknown), and help (none, hint, or explanation). Optional on is YYYY-MM-DD; when omitted, Academy uses today in the learner's timezone. Optional spaced is true for a spaced review. Optional phase is practice or review and defaults to practice. A rise needs two correct answers at the new level, one of them unaided and either on a later day or spaced. A hint caps the award at 3 and an explanation caps it at 2. A poor review lowers the level by one. Show the returned map and its teachingMode. Do not claim a rise the result did not report.`,
+    `Call this after every learner practice or review answer in a quick session. Chat practice is saved only when you call this tool. ${evidenceIdFormat} Each probe requires skillIds, demonstrates (1-5), result (correct, incorrect, or unknown), and help (none, hint, or explanation). Optional on is YYYY-MM-DD. When omitted, Academy uses today in the learner timezone. Optional spaced is true for a spaced review. Optional phase is practice or review and defaults to practice. A rise needs two correct answers at the new level, one of them unaided and either on a later day or spaced. A hint caps the award at 3 and an explanation caps it at 2. A poor review lowers the level by one. Show the returned map and its teachingMode. If the learner wants Socratic tutoring, ask first even when a skill is still new. If they are stuck or ask to be told, explain with a worked example. Do not claim a rise the result did not report.`,
     z.strictObject({
       diagnosticId: z.uuid(),
       probes: z.array(evidenceProbe).min(1).max(8),
     }),
     write,
-    (learner, body) => learner.updateSkillEvidence({ body }),
+    async (learner, body) => presentSkillMapResult(await learner.updateSkillEvidence({ body })),
   );
   tool(
     'read_skill_map',
@@ -95,9 +96,11 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
       topic: z.string().trim().min(1).max(160).optional(),
     }),
     read,
-    (learner, query) =>
-      learner.readSkillMap(
-        query.courseId ? { ...query, courseId: query.courseId.trim().toLowerCase() } : query,
+    async (learner, query) =>
+      presentSkillMapResult(
+        await learner.readSkillMap(
+          query.courseId ? { ...query, courseId: query.courseId.trim().toLowerCase() } : query,
+        ),
       ),
   );
 }

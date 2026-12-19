@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { currentLesson } from './current-lesson.js';
 import { presentLessonQuiz } from './lesson-quiz-turn.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
+import { presentSkillMapResult } from './skill-map-mcp.js';
 import { nextActivity, presentQuiz, type StudyAccess } from './study-activity.js';
 import { answer, lessonProblem, submit, target, updateLessonAnswer } from './study-answers.js';
 import {
@@ -100,14 +101,17 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_progress',
     'View study progress',
-    'Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The plan and reviews views share one due-review count and include due and overdue private-lesson reviews in privateLessons. Open one with open_draft. The skills view includes each level, any recent drop or rise, and the teachingMode to use. nextStep is a short recommendation. Unstarted enrollments are enrolled rather than active.',
+    'Call this when a returning learner starts a study chat, asks what is due, or wants to pick up where they left off. It covers courses, skill maps, due reviews, and saved private lessons or drafts. Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The plan and reviews views share one due-review count and include due and overdue private-lesson reviews in privateLessons. Open one with open_draft. The skills view includes each level, any recent drop or rise, and the teachingMode to use. nextStep is a short recommendation. Unstarted enrollments are enrolled rather than active.',
     z.strictObject({
       view: z
         .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings', 'skills'])
         .default('progress'),
     }),
     read,
-    (l, { view }) => presentStudyProgress(l, view, access.duePrivateLessons),
+    async (l, { view }) => {
+      const result = await presentStudyProgress(l, view, access.duePrivateLessons);
+      return view === 'skills' ? presentSkillMapResult(result) : result;
+    },
   );
   tool(
     'current_lesson',

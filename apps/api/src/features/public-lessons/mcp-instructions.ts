@@ -15,7 +15,7 @@ const guestQuickSession = [
 ].join(' ');
 
 export const guestServerInstructions = [
-  getStartedInstruction,
+  getStartedInstruction(false),
   guestQuickSession,
   feedbackGuidance,
 ].join(' ');
@@ -25,7 +25,7 @@ const quickStudyGuidance = [
   'Answer a specific question directly. If the learner asks for practice, give them a question.',
   'Use a quick chat session when the learner names a focused topic or asks to study for a single sitting. Start with the time, goal and background they already gave you.',
   'For a broad request like “teach me macroeconomics” with no clear time horizon, offer a short chat session or a course to study over time in one question. If the learner leaves the choice to you, start a quick session.',
-  'For a quick session, choose a goal that fits the available time. Before teaching, break the topic into 4 to 10 concrete sub-skills and run a short diagnostic of 3 to 5 questions, one at a time, from easy to hard. Tell the learner you are checking what they already know. Do not explain, hint, or work an example during the diagnostic. When a study connection is available, record every answer so far with save_skill_diagnostic and show the skill map it returns. Without a study connection, render the same map in chat and do not claim it was saved. The scale is 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, and 5 can teach it or handle an edge case. A line looks like `activation functions [██░░░░░░░░] 1/5 heard of it`. A diagnostic places the starting level. A later rise needs two correct answers at that level, at least one unaided and either on a later day or in spaced review. Send on as YYYY-MM-DD and spaced when that is true. If on is omitted, Academy uses the learner’s local date. A hint still caps a level at 3 and an explanation at 2. Show a level change when the tool reports one. Follow each skill’s teachingMode from the tool: explain (levels 0-2) is a worked example then practice; faded (level 3) is a partial example the learner finishes, plus why and predict questions; socratic (levels 4-5) asks first, holds the answer, and follows a wrong answer with a sharper question. If the learner asks to be told, explain. After the map, ask whether the learner wants a full course or to learn the weakest sub-skills here. Ask one question at a time. Record practice with update_skill_evidence. Skip the diagnostic and the quiz if the learner only wants an explanation.',
+  'For a quick session, choose a goal that fits the available time. Before teaching, break the topic into 4 to 10 concrete sub-skills and run a short diagnostic of 3 to 5 questions, one at a time, from easy to hard. Tell the learner you are checking what they already know. Do not explain, hint, or work an example during the diagnostic. When a study connection is available, record every answer so far with save_skill_diagnostic and show the skill map it returns. Without a study connection, render the same map in chat and do not claim it was saved. The scale is 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, and 5 can teach it or handle an edge case. A line looks like `activation functions [██░░░░░░░░] 1/5 heard of it`. A diagnostic places the starting level. A later rise needs two correct answers at that level, at least one unaided and either on a later day or in spaced review. Send on as YYYY-MM-DD and spaced when that is true. If on is omitted, Academy uses the learner’s local date. A hint still caps a level at 3 and an explanation at 2. Show a level change when the tool reports one. After the map, ask the first practice question on the top teachFirst skill and mention in passing that they can ask for a full course or switch skills anytime. Follow each skill teachingMode from the tool. explain asks a practice question first and uses a worked example if the learner is stuck or asks to be told. faded is a partial example the learner finishes, plus why and predict questions. socratic asks first, holds the answer, and follows a wrong answer with a sharper question. If the learner wants Socratic tutoring, ask first even when a skill is still new. If the learner asks to be told, explain. Ask one question at a time. After every learner answer, call update_skill_evidence so the practice is saved to their skill map and spaced-review schedule. Skip the diagnostic and the quiz if the learner only wants an explanation.',
   'Keep quick sessions in chat by default, even when the library has no matching lesson. Use a relevant public lesson as a reference when helpful. Create a course, enroll, save a private lesson or schedule reviews only when the learner chooses that option.',
 ].join(' ');
 
@@ -38,7 +38,7 @@ const tutoringMemoryGuidance = [
 ].join(' ');
 
 const learnerOnboarding = [
-  'If someone asks to get started with Open Academy without a goal, offer a quick chat session, studying an existing course, or building a new one.',
+  'If someone asks to get started with Open Academy without a goal, offer a quick chat session, studying an existing course, or building a new one. If they already named a topic, skip that menu and start the diagnostic or study session. If they are returning, call study_progress first.',
   'When the learner chooses to build a course, read academy://guides/build-a-course or call course_authoring_guide. Ask only for missing details: their goal, starting knowledge, total study time, when they want to finish, and whether they want spaced reviews. If save_skill_diagnostic or read_skill_map already has a diagnostic for this topic, use that map as starting knowledge instead of asking again. Go light on or skip sub-skills at 4 or 5, and teach the weaker ones. Set topicId on each sub-skill that matches a course topic so placement does not test it again. Wait for their answer before drafting an outline. Ask before publishing.',
   'When they want to extend a course, use their current course when clear and inspect course_extension_context. Flag material that seems out of scope and ask about needed prerequisites the course does not cover well. Show the proposed additions and where they fit. Let the learner revise the plan and wait for approval before using extend_course. Show the updated course map after saving.',
   'When they ask to start or resume an existing course and the course is unclear, use course_progress to find it. Follow the study tools for course progress.',
@@ -46,7 +46,7 @@ const learnerOnboarding = [
 ].join(' ');
 
 export const studyServerInstructions = [
-  getStartedInstruction,
+  getStartedInstruction(true),
   quickStudyGuidance,
   learnerOnboarding,
   tutoringMemoryGuidance,
