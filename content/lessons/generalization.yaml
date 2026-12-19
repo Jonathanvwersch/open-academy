@@ -193,4 +193,4 @@ summary: |
   - Distribution shift can change house measurements or the prices associated with them, so evaluate on examples from the setting where the model will be used.
   - Keep related records together and respect time order when forecasting, so held-out scores do not benefit from information unavailable in real use.
 
-  **Next:** A later lesson explains how a system that learns to choose actions from examples can make mistakes that lead it into unfamiliar situations, where further mistakes become more likely.
+  **Next:** Error on new examples can be split into a part from a form that cannot follow the pattern and a part from a fit that changes with the training examples, and a run that stops improving can be checked with its loss curve and a very small batch.

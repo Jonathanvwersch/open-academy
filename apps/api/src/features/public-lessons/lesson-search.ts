@@ -16,7 +16,8 @@ const synonymGroups = [
   ['cnn', 'convolutional network'],
   ['rag', 'retrieval augmented generation'],
   ['moe', 'mixture of experts'],
-  ['selfattention', 'self attention'],
+  ['attention', 'attention mechanism', 'self attention', 'selfattention'],
+  ['optimizer', 'optimiser', 'optimization', 'optimisation', 'gradient descent', 'adam'],
 ];
 
 export function publicLessonRows(index: ContentIndex): PublicLesson[] {
@@ -57,6 +58,7 @@ export function searchLessons(
   rows: readonly PublicLesson[],
   query?: string,
   scope?: { allRows: readonly PublicLesson[]; courseId: string },
+  guest = false,
 ) {
   const trimmed = query?.trim();
   if (!trimmed) return { matches: [...rows] };
@@ -74,7 +76,7 @@ export function searchLessons(
       : [];
   return {
     matches: [],
-    hint: searchHint(trimmed, closeLessons(rows, trimmed), scope?.courseId, otherCourses),
+    hint: searchHint(trimmed, closeLessons(rows, trimmed), scope?.courseId, otherCourses, guest),
   };
 }
 
@@ -102,10 +104,12 @@ function searchHint(
   close: readonly PublicLesson[],
   courseId?: string,
   otherCourses: readonly string[] = [],
+  guest = false,
 ) {
   const topic = `“${query}”`;
-  const offer =
-    'You can start a 10-minute Socratic session or build a custom course on this topic.';
+  const offer = guest
+    ? 'Call sign_up first to save progress or build a custom course. You can also start a 10-minute Socratic session on this topic.'
+    : 'You can start a 10-minute Socratic session or build a custom course on this topic.';
   const inCourse = courseId ? ` in ${courseId}` : '';
   const elsewhere = otherCourses.length
     ? ` Matching lessons appear in ${joinList(otherCourses)}.`
@@ -183,13 +187,30 @@ function closeScore(row: PublicLesson, needles: readonly string[]) {
   let score = 0;
   for (const needle of needles) {
     let best = 0;
+    const forms = relatedTokens(needle);
     fields.forEach((tokens, index) => {
-      if (tokens.some((token) => near(needle, token))) best = Math.max(best, 3 - index);
+      if (tokens.some((token) => near(needle, token) || forms.includes(token))) {
+        best = Math.max(best, 3 - index);
+      }
     });
     if (!best) return 0;
     score += best;
   }
   return score;
+}
+
+function relatedTokens(needle: string) {
+  const forms = new Set<string>();
+  for (const group of synonymGroups) {
+    const tokens = group.flatMap((item) => tokenize(normalizeText(item)).map(canon));
+    if (!tokens.some((token) => near(needle, token))) continue;
+    for (const item of group) {
+      const parts = tokenize(normalizeText(item)).map(canon);
+      if (parts.length === 1 && parts[0]) forms.add(parts[0]);
+      for (const part of parts) if (near(needle, part)) forms.add(part);
+    }
+  }
+  return [...forms];
 }
 
 function near(left: string, right: string) {
@@ -202,7 +223,7 @@ function near(left: string, right: string) {
   return (
     left.length >= 5 &&
     right.length >= 5 &&
-    sharedPrefix(left, right) >= 3 &&
+    sharedPrefix(left, right) >= 2 &&
     editDistance(left, right) === 1
   );
 }
@@ -241,9 +262,21 @@ function cartesian(choices: string[][][]) {
 
 function synonymPhrases(phrase: string) {
   const key = normalizeText(phrase);
-  const group = synonymGroups.find((items) => items.some((item) => normalizeText(item) === key));
+  const keys = new Set([key, canonPhrase(key)]);
+  const group = synonymGroups.find((items) =>
+    items.some((item) => {
+      const text = normalizeText(item);
+      return keys.has(text) || keys.has(canonPhrase(text));
+    }),
+  );
   if (!group) return [];
-  return group.map((item) => normalizeText(item)).filter((item) => item && item !== key);
+  return group
+    .map((item) => normalizeText(item))
+    .filter((item) => item && !keys.has(item) && !keys.has(canonPhrase(item)));
+}
+
+function canonPhrase(phrase: string) {
+  return tokenize(phrase).map(canon).join(' ');
 }
 
 function tokenize(value: string) {
@@ -285,17 +318,33 @@ function sharedPrefix(left: string, right: string) {
 
 function editDistance(left: string, right: string) {
   if (Math.abs(left.length - right.length) > 1) return 2;
-  const row = Array.from({ length: right.length + 1 }, (_, index) => index);
-  for (let i = 1; i <= left.length; i += 1) {
-    let corner = row[0] ?? 0;
-    row[0] = i;
-    for (let j = 1; j <= right.length; j += 1) {
-      const upper = row[j] ?? 0;
-      const cost = left[i - 1] === right[j - 1] ? 0 : 1;
-      const next = Math.min(upper + 1, (row[j - 1] ?? 0) + 1, corner + cost);
-      row[j] = next;
-      corner = upper;
+  const width = right.length + 1;
+  const dist = Array.from({ length: (left.length + 1) * width }, () => 0);
+  const at = (row: number, column: number) => dist[row * width + column] ?? 0;
+  const set = (row: number, column: number, value: number) => {
+    dist[row * width + column] = value;
+  };
+  for (let row = 0; row <= left.length; row += 1) set(row, 0, row);
+  for (let column = 0; column <= right.length; column += 1) set(0, column, column);
+  for (let row = 1; row <= left.length; row += 1) {
+    for (let column = 1; column <= right.length; column += 1) {
+      const cost = left[row - 1] === right[column - 1] ? 0 : 1;
+      let best = Math.min(
+        at(row - 1, column) + 1,
+        at(row, column - 1) + 1,
+        at(row - 1, column - 1) + cost,
+      );
+      if (
+        row > 1 &&
+        column > 1 &&
+        left[row - 1] === right[column - 2] &&
+        left[row - 2] === right[column - 1]
+      ) {
+        best = Math.min(best, at(row - 2, column - 2) + 1);
+      }
+      set(row, column, best);
     }
   }
-  return row[right.length] ?? 2;
+  const distance = at(left.length, right.length);
+  return distance > 1 ? 2 : distance;
 }

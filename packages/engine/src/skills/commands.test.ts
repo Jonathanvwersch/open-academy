@@ -297,3 +297,13 @@ test('an unknown course tells the caller to use list_courses', async () => {
     message: 'Course not found. Use list_courses to find a course ID.',
   });
 });
+
+test('readSkillMap accepts an uppercase or padded course id', async () => {
+  const store = memoryStore();
+  const index = await content;
+  const upper = await readSkillMap(store, 'learner', index, { courseId: 'FIXTURE-COURSE' });
+  const padded = await readSkillMap(store, 'learner', index, { courseId: ' fixture-course ' });
+  expect(upper.courseId).toBe('fixture-course');
+  expect(upper.kind).toBe('course');
+  expect(padded.courseId).toBe('fixture-course');
+});

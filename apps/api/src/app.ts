@@ -317,17 +317,28 @@ function mcpRequest(request: Request, path: string) {
 
 const mcpCorsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Access-Control-Allow-Headers':
     'Content-Type, Accept, Authorization, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID',
   'Access-Control-Expose-Headers': 'Mcp-Session-Id, MCP-Protocol-Version, WWW-Authenticate',
 } as const;
+
+function corsMethods(allow: string) {
+  const methods = allow
+    .split(',')
+    .map((method) => method.trim())
+    .filter(Boolean);
+  if (!methods.some((method) => method.toUpperCase() === 'OPTIONS')) methods.push('OPTIONS');
+  return methods.join(', ');
+}
 
 function withMcpCors(response: Response) {
   const headers = new Headers(response.headers);
   for (const [key, value] of Object.entries(mcpCorsHeaders)) {
     headers.set(key, value);
   }
+  const allow = headers.get('Allow');
+  if (allow) headers.set('Access-Control-Allow-Methods', corsMethods(allow));
   headers.delete('Access-Control-Allow-Credentials');
   return new Response(response.body, {
     status: response.status,

@@ -54,7 +54,7 @@ export async function presentCourseProgress(
   learner: Pick<EngineLearner, 'course' | 'courseCatalog' | 'today'>,
   courseId?: string,
 ): Promise<EngineResult> {
-  if (courseId) return presentCourseDetail(learner, courseId);
+  if (courseId) return presentCourseDetail(learner, courseId.trim().toLowerCase());
   const catalog = await learner.courseCatalog();
   if (catalog.status >= 400 || !isRecord(catalog.body)) return catalog;
   const today = await readToday(learner);

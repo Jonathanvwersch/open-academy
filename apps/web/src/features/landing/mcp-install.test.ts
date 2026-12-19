@@ -41,6 +41,7 @@ describe('public discovery files', () => {
     expect(guide).toContain('/docs/first-course.md');
     expect(guide).toContain('academy://guides/build-a-course');
     expect(guide).toContain('course_authoring_guide');
+    expect(guide).toContain('delete_draft');
     const firstCourse = readFileSync(new URL('docs/first-course.md', root), 'utf8');
     expect(firstCourse).toContain('academy://guides/build-a-course');
     expect(firstCourse).toContain('course_authoring_guide');

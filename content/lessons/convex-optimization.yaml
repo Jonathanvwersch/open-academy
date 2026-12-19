@@ -257,4 +257,4 @@ summary: |-
   - For a smooth equality constraint $h(\mathbf x)=0$ with nonzero $\nabla h$ at the minimum, the Lagrangian $L=f+\lambda h$ satisfies $\nabla f+\lambda\nabla h=\mathbf 0$. The multiplier $\lambda$ can have either sign or be zero.
   - For $g(\mathbf x)\le0$, the KKT conditions add $\lambda\ge0$ and $\lambda g(\mathbf x)=0$. For a convex problem, a point meeting them is a global minimum.
 
-  **Next:** The support vector machine lesson sets up a constrained minimisation to find a separating line with a wide margin.
+  **Next:** The probability basics lesson turns uncertainty into numbers you can multiply and average, which later losses use when a model is unsure.

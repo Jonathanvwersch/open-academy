@@ -431,4 +431,4 @@ summary: |
   - $Ax$ is a combination of the columns of $A$, so $Ax=b$ has a solution only when $b$ is in the column space. Then there's exactly one solution if the rank equals the number of unknowns and infinitely many if it's smaller. A square matrix has an inverse exactly when it's full rank, and for a $2\times2$ matrix that means a nonzero determinant.
   - A nonzero column times a nonzero row, $uv^\top$, has rank 1. An $m\times k$ matrix times a $k\times n$ matrix has rank at most $k$. Storing the factors saves entries when $mk+kn<mn$.
 
-  **Next:** The orthogonality and projections lesson finds the closest point in a column space when $b$ isn't in it, which is how we fit a line to data points that don't all lie on it.
+  **Next:** The change of basis lesson uses a full-rank set of directions so every vector has one set of coordinates in that list.

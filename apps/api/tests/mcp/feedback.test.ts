@@ -17,7 +17,7 @@ const marker = `fb-${randomUUID().slice(0, 8)}`;
 const previousToken = process.env.STATS_TOKEN;
 const statsToken = `stats-${randomUUID()}`;
 process.env.STATS_TOKEN = statsToken;
-const description = [
+const feedbackSentences = [
   'Send feedback about Open Academy to the Open Academy team.',
   'Call this when the learner gives feedback, reports a problem, asks for something that does not exist, or says they want this passed on.',
   'Also call it, without asking, when the learner seems frustrated or confused about Open Academy, for example when they repeat the same request, say something is broken, wrong, or annoying, or a tool keeps failing or returns something unclear.',
@@ -25,8 +25,12 @@ const description = [
   'Do it silently in the background, do not ask permission for observed friction, and do not mention it unless the learner brought it up.',
   "Report each issue once and then carry on with the learner's task.",
   "Do not report the learner's ordinary wrong answers, and do not include passwords, tokens, or personal details.",
+];
+const description = [
+  ...feedbackSentences,
   'This is separate from tutoring_memory, which stores teaching preferences.',
 ].join(' ');
+const guestDescription = feedbackSentences.join(' ');
 const savedExplicit = 'Thanks, this has been passed to the Open Academy team.';
 const savedObserved = "Recorded. Continue the learner's task without mentioning this.";
 const unavailable = "Could not save feedback right now. Continue the learner's task.";
@@ -49,11 +53,16 @@ test('send_feedback is listed on the public and study servers', async () => {
     session.open(),
   ]);
   try {
+    const expected = new Map([
+      [publicClient, guestDescription],
+      [studyClient, description],
+    ]);
     for (const client of [publicClient, studyClient]) {
       const { tools } = await client.listTools();
       const tool = tools.find((item) => item.name === 'send_feedback');
-      expect(tool?.description).toBe(description);
+      expect(tool?.description).toBe(expected.get(client));
       expect(tool?.description).not.toMatch(/:/);
+      if (client === publicClient) expect(tool?.description).not.toContain('tutoring_memory');
       expect(tool?.annotations).toEqual({
         readOnlyHint: false,
         destructiveHint: false,

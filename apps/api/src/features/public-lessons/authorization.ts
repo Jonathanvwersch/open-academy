@@ -8,6 +8,7 @@ import { mcpClients, mcpCodes, mcpGrants, users } from '../../db/schema.js';
 export const studyPath = '/api/mcp/study';
 export const studyScope = 'study';
 export const refreshSeconds = 90 * 86400;
+export const authorizationCodeMs = 300_000;
 const accessSeconds = 3600;
 export const digest = (value: string) => createHash('sha256').update(value).digest('base64url');
 export const secret = () => randomBytes(32).toString('base64url');
@@ -96,7 +97,7 @@ export async function issueCode(
       redirectUri: request.redirect_uri,
       resource: request.resource,
       challenge: request.code_challenge,
-      expiresAt: new Date(+now + 300_000),
+      expiresAt: new Date(+now + authorizationCodeMs),
     });
     return code;
   });

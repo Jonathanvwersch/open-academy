@@ -103,7 +103,9 @@ test('read_lesson selects a course and reports step navigation', async () => {
       await client.callTool({ name: 'list_lessons', arguments: { query: 'underwater basket' } }),
     );
     expect(empty.lessons).toEqual([]);
+    expect(empty.hint).toMatch(/sign_up/);
     expect(empty.hint).toMatch(/10-minute Socratic session/);
+    expect(empty.hint).not.toMatch(/[:—]/);
   } finally {
     await client.close();
   }

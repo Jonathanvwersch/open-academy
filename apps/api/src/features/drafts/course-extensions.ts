@@ -41,9 +41,12 @@ export const courseExtensionInput = savedExtension.extend({
 });
 
 export function resolveCourse(content: ContentIndex, courseId: string) {
+  const trimmed = courseId.trim();
+  const normalized = trimmed.toLowerCase();
   return (
-    content.coursesById.get(courseId) ??
-    content.courses.find((course) => course.id.toLowerCase() === courseId.toLowerCase())
+    content.coursesById.get(trimmed) ??
+    content.coursesById.get(normalized) ??
+    content.courses.find((course) => course.id.toLowerCase() === normalized)
   );
 }
 

@@ -281,4 +281,4 @@ summary: |
   - A labelled example has categorical log loss $-\log_2 q_{\text{label}}=\log_2(1/q_{\text{label}})$, where $q_{\text{label}}$ is the forecast probability given to the observed label. Averaging that loss across recorded examples gives cross-entropy, penalising forecasts that leave tiny probability for what actually happens.
   - KL is $\mathrm{KL}(p\Vert q)=H(p,q)-H(p)$. Swapping actual and forecast probabilities can change it. With fixed actual probabilities, lower cross-entropy lowers KL.
 
-  **Next:** A later lesson shows how to build a model that predicts a probability for each label.
+  **Next:** A probability can be updated after a new observation, and a model can also be trained to give a probability to every label.
