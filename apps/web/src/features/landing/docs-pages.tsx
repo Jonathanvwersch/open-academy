@@ -14,6 +14,7 @@ import { LandingFooter, LandingHeader, SkipLink, useDocumentTitle } from './land
 import { cursorInstallUrl, vscodeInstallUrl } from './mcp-install.js';
 import { PageTitle } from './page-title.js';
 import { PUBLIC_PATHS } from './public-paths.js';
+import { siteOrigin } from './site-meta.js';
 import './landing.css';
 
 const appSetup: ReadonlyArray<{ name: string; settings: string; icon?: string; command?: string }> =
@@ -111,7 +112,8 @@ export function DocsIndex() {
 
 export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
   const [app, setApp] = useState<(typeof appSetup)[number]>();
-  const endpoint = new URL(signInUrl('/api/mcp/study'), window.location.origin);
+  const origin = typeof window === 'undefined' ? siteOrigin : window.location.origin;
+  const endpoint = new URL(signInUrl('/api/mcp/study'), origin);
   const command = app?.command ? `${app.command} ${endpoint.href}` : undefined;
 
   return (
@@ -202,19 +204,19 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
               The preview link works with local clients. Hosted apps need the published site.
             </p>
           )}
-          <div className="mt-6">
-            <h3 className="font-heading text-xl">Try one of these once you are connected</h3>
-            <ul className="mt-3 space-y-3">
-              {starterPrompts.map((prompt) => (
-                <li key={prompt} className="flex flex-wrap items-center gap-3">
-                  <code className="rounded-lg bg-(--landing-bone) px-3 py-2 text-sm">{prompt}</code>
-                  <CopyControl label="Copy prompt" value={prompt} />
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       )}
+      <div className="mt-6 max-w-xl rounded-2xl border border-(--landing-border) bg-(--landing-ivory) p-6">
+        <h3 className="font-heading text-xl">Try one of these once you are connected</h3>
+        <ul className="mt-3 space-y-3">
+          {starterPrompts.map((prompt) => (
+            <li key={prompt} className="flex flex-wrap items-center gap-3">
+              <code className="rounded-lg bg-(--landing-bone) px-3 py-2 text-sm">{prompt}</code>
+              <CopyControl label="Copy prompt" value={prompt} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
