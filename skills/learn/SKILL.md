@@ -1,7 +1,7 @@
 ---
 
 name: learn
-description: Start a focused learning session on one topic. Use when a learner wants to study, be quizzed, or be taught step by step.
+description: Start a focused learning session on one topic. Use when a learner wants a short Open Academy sitting. Prefer the tutor skill when they say teach me, quiz me, drill me, help me master, study my notes, or resume from.
 ---
 
 # Learn a topic

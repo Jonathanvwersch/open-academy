@@ -4,7 +4,14 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { ConnectionSetup } from './docs-pages.js';
-import { cursorInstallUrl, hostedStudyUrl, vscodeInstallUrl } from './mcp-install.js';
+import {
+  cursorInstallUrl,
+  hostedStudyUrl,
+  tutorSkillInstallCommand,
+  tutorSkillPath,
+  tutorSkillUrl,
+  vscodeInstallUrl,
+} from './mcp-install.js';
 import { publicSitemapPaths, siteDescription, siteOrigin } from './site-meta.js';
 
 describe('one-click MCP install links', () => {
@@ -39,6 +46,7 @@ describe('public discovery files', () => {
     expect(robots).toContain(`${siteOrigin}/sitemap.xml`);
     expect(guide).toContain(hostedStudyUrl);
     expect(guide).toContain('/docs/first-course.md');
+    expect(guide).toContain(tutorSkillPath);
     expect(guide).toContain('academy://guides/build-a-course');
     expect(guide).toContain('course_authoring_guide');
     expect(guide).toContain('delete_draft');
@@ -64,5 +72,49 @@ describe('public discovery files', () => {
       expect(markup).toContain(prompt);
     }
     expect(markup.match(/Copy prompt/g)).toHaveLength(starterPrompts.length);
+  });
+
+  it('offers Claude Code and Cursor tutor skill install commands on connect', () => {
+    const markup = renderToStaticMarkup(createElement(ConnectionSetup, { spaced: false }));
+    const skillUrl = tutorSkillUrl(siteOrigin);
+    const claude = tutorSkillInstallCommand('~/.claude/skills', skillUrl);
+    const cursor = tutorSkillInstallCommand('~/.cursor/skills', skillUrl);
+    expect(markup).toContain('Drop in the tutor skill');
+    expect(markup).toContain('socratic-tutor save state');
+    expect(markup).toContain(claude.replaceAll('&', '&amp;'));
+    expect(markup).toContain(cursor.replaceAll('&', '&amp;'));
+    expect(markup).toContain(`href="${tutorSkillPath}"`);
+    const visible = markup
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/https?:\/\/\S+/g, '')
+      .replace(/&[a-z]+;/g, ' ');
+    expect(visible).not.toMatch(/[:—–]/);
+  });
+});
+
+describe('tutor skill', () => {
+  const root = new URL('../../../../../', import.meta.url);
+
+  it('ships a drop-in SKILL.md that persists progress through Open Academy', () => {
+    const skill = readFileSync(new URL('skills/tutor/SKILL.md', root), 'utf8');
+    expect(skill.split('\n').length).toBeLessThan(500);
+    expect(skill).toContain('name: tutor');
+    for (const phrase of [
+      'teach me',
+      'quiz me',
+      'drill me',
+      'help me master',
+      'study my notes',
+      'resume from',
+      'what is X',
+      'save state',
+      'study_progress',
+      'save_skill_diagnostic',
+      'update_skill_evidence',
+      'read_skill_map',
+      'save_private_lesson',
+    ]) {
+      expect(skill).toContain(phrase);
+    }
   });
 });
