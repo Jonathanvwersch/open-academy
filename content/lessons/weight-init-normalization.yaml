@@ -422,4 +422,4 @@ summary: |
   - Layer normalization rescales one example's outputs from a layer via $\hat h_i=(h_i-\mu)/\sqrt{s^2+\epsilon}$, and can apply a learned gain $\gamma_i$ and shift $\beta_i$ to adjust the scale and centre of the values the next layer sees.
   - During training, batch normalization works across the examples in a batch for each neuron. The usual setup uses saved statistics at prediction time. LayerNorm always uses the example itself.
 
-  **Next:** The transformer block lesson builds the repeated block inside language models, which uses layer normalization to keep a very deep network trainable.
+  **Next:** The generalization lesson explains when scores on examples a network did not train on are a fair check, and when that check breaks.

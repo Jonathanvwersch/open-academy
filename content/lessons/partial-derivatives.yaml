@@ -324,4 +324,4 @@ summary: |
   - To find a partial-derivative formula, treat the other inputs as constants and use the ordinary derivative rules. A constant factor stays, and a term without the moving input gives $0$.
   - For a model's squared error $L=(wx+b-y)^2$, training holds the observed $x$ and $y$ fixed. The parameter slopes are $\frac{\partial L}{\partial w}=2(wx+b-y)x$ and $\frac{\partial L}{\partial b}=2(wx+b-y)$.
 
-  **Next:** The gradients lesson collects a function's partial derivatives into one list and uses it to find which direction makes a smooth surface rise fastest near a point.
+  **Next:** These one-input slopes are multiplied together when one calculation feeds the next, and a later list of them shows which direction makes a smooth surface rise fastest.

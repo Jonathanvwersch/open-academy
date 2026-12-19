@@ -366,4 +366,4 @@ summary: |
   - Correct the zero start using $\hat m_t=m_t/(1-\beta_1^t)$ and $\hat v_t=v_t/(1-\beta_2^t)$, then update with $w_t=w_{t-1}-\eta\hat m_t/(\sqrt{\hat v_t}+\epsilon)$.
   - Keep the raw averages for the next update and compute a fresh gradient there; adaptive scaling still needs a suitable learning rate.
 
-  **Next:** Debugging training runs uses loss curves and small checks to investigate why training isn't improving.
+  **Next:** The initialization and normalization lesson explains why the scale of a network's starting weights can make the numbers in a deep stack grow or shrink too fast, and how rescaling a layer's outputs can keep them in range.

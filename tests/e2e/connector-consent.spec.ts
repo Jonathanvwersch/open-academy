@@ -86,6 +86,7 @@ test('consent returns the learner to the registered MCP client on approval or ca
       if (decision !== 'Cancel') {
         await expect(art).toHaveAttribute('data-door', 'entered');
         await expect(art.locator('.door-panel')).toHaveCSS('animation-name', 'close-after-entry');
+        await page.getByRole('link', { name: 'Continue to Test study client' }).click();
       }
       await page.waitForURL((url) => url.origin + url.pathname === redirectUri);
       const result = new URL(page.url()).searchParams;

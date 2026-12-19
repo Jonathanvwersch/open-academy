@@ -512,4 +512,4 @@ summary: |
   - For a linear model with squared error, each weight's slope is twice the error times its input, $2e\,x_j$, and the bias's slope is $2e$. With a batch, we average the slopes over the examples.
   - A training loop repeats predict, loss, slopes and update, recalculating the slopes each time. One stopping rule is to stop when the loss barely falls. A small drop doesn't prove the loss is as low as it can go.
 
-  **Next:** The training and evaluation splits lesson checks whether a model trained this way also does well on examples it has never seen.
+  **Next:** These downhill steps are one way to choose weights. The same slopes can be set to zero and solved directly, and a fitted model still has to be checked on examples it has never seen.
