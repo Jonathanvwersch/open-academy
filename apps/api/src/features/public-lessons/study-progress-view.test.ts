@@ -55,6 +55,15 @@ test('plan and reviews share one due count and unstarted courses get a next step
             },
             courses: [
               {
+                id: 'ml-foundations',
+                title: 'Machine Learning Foundations',
+                description: 'Fit models',
+                topicsDone: 0,
+                topicsTotal: 12,
+                active: false,
+                started: true,
+              },
+              {
                 id: courseId,
                 title: 'Deep Learning',
                 description: 'Train neural networks',
@@ -62,6 +71,15 @@ test('plan and reviews share one due count and unstarted courses get a next step
                 topicsTotal: 10,
                 active: false,
                 started: true,
+              },
+              {
+                id: 'maths-for-ml',
+                title: 'Mathematics for Machine Learning',
+                description: 'Math foundations',
+                topicsDone: 0,
+                topicsTotal: 8,
+                active: false,
+                started: false,
               },
             ],
             units: [
@@ -191,6 +209,15 @@ test('plan and reviews share one due count and unstarted courses get a next step
     const detail = await data(client, 'course_progress', { courseId: 'ml-foundations' });
     expect(detail.status).toBe('enrolled');
     expect(detail.current).toBe(true);
+    expect(detail.courses).toContainEqual(
+      expect.objectContaining({
+        id: 'ml-foundations',
+        status: 'enrolled',
+        current: true,
+        active: false,
+        started: false,
+      }),
+    );
     expect(detail.suggestedNext).toEqual([
       {
         id: 'vectors',
@@ -204,6 +231,29 @@ test('plan and reviews share one due count and unstarted courses get a next step
     const activeDetail = await data(client, 'course_progress', { courseId: 'deep-learning' });
     expect(activeDetail.status).toBe('active');
     expect(activeDetail.current).toBe(false);
+    expect(activeDetail.courses).toEqual([
+      expect.objectContaining({
+        id: 'ml-foundations',
+        status: 'enrolled',
+        current: true,
+        active: false,
+        started: false,
+      }),
+      expect.objectContaining({
+        id: 'deep-learning',
+        status: 'active',
+        current: false,
+        active: true,
+        started: true,
+      }),
+      expect.objectContaining({
+        id: 'maths-for-ml',
+        status: 'not_started',
+        current: false,
+        active: false,
+        started: false,
+      }),
+    ]);
     expect(activeDetail.nextStep).toBe('Continue Deep Learning. Next is Backpropagation.');
     expect(
       `${catalog.nextStep} ${detail.nextStep} ${activeDetail.nextStep} ${plan.nextStep}`,
@@ -274,7 +324,11 @@ test('plan and reviews include duePrivateLessons in shared count and nextStep', 
     expect(combinedPlan.dueReviews).toBe(3);
     expect(combinedReviews.dueNow).toBe(3);
     expect(combinedPlan.nextStep).toContain('3');
+    expect(combinedPlan.nextStep).toContain('private-lesson review');
+    expect(combinedPlan.nextStep).toContain('open_draft');
     expect(combinedReviews.nextStep).toContain('3');
+    expect(combinedReviews.nextStep).toContain('private-lesson review');
+    expect(combinedReviews.nextStep).toContain('open_draft');
     expect(`${combinedPlan.nextStep} ${combinedReviews.nextStep}`).not.toMatch(/[:—–]/);
   } finally {
     await client.close();
@@ -307,6 +361,7 @@ type Payload = {
   privateLessons?: Array<Record<string, unknown>>;
   status: string;
   current: boolean;
+  courses?: Array<Record<string, unknown>>;
   suggestedNext: Array<{ id: string; title: string; reason: string }>;
   subjects: Array<{ courses: Array<Record<string, unknown>> }>;
 };
