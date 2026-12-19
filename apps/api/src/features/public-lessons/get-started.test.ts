@@ -27,8 +27,10 @@ async function openClient(
   return client;
 }
 
-const getStartedDescription =
-  'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn. Returns a short onboarding script instead of a raw tool list.';
+const guestGetStartedDescription =
+  'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn. Returns a short onboarding script instead of a raw tool list. If they already named a topic, the script skips the starter menu. If they have not named a topic, the script offers a quick session, a course, or a new course.';
+const studyGetStartedDescription =
+  'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn. Returns a short onboarding script instead of a raw tool list. If they already named a topic, the script skips the starter menu. If they are returning, the script tells you to call study_progress.';
 
 async function expectOnboarding(client: Client, connected: boolean) {
   const instructions = client.getInstructions() ?? '';
@@ -40,7 +42,9 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(instructions.slice(0, later)).not.toMatch(/[:—–]/);
   const { tools } = await client.listTools();
   const startedTool = tools.find((tool) => tool.name === 'get_started');
-  expect(startedTool?.description).toBe(getStartedDescription);
+  expect(startedTool?.description).toBe(
+    connected ? studyGetStartedDescription : guestGetStartedDescription,
+  );
   expect(startedTool?.description).not.toMatch(/[:—–]/);
   expect(tools.map((tool) => tool.name)).toEqual(
     expect.arrayContaining(['get_started', 'send_feedback']),
@@ -62,13 +66,19 @@ async function expectOnboarding(client: Client, connected: boolean) {
     '';
   expect(script).toContain('Ask one question at a time');
   expect(script).toContain('built-in choice controls');
+  expect(script).toContain('skip the three-choice menu');
+  expect(script).toContain('already named a topic');
   expect(script).toContain('quick 10-minute session');
   expect(script).toContain('list_courses');
   expect(script).toContain('academy://guides/build-a-course');
   expect(script).toContain('course_authoring_guide');
   expect(script.includes('Call sign_up first')).toBe(!connected);
   expect(script.includes('study_progress')).toBe(connected);
-  if (connected) expect(script).toContain('resume where they left off');
+  expect(instructions.includes('call study_progress')).toBe(connected);
+  if (connected) {
+    expect(script).toContain('Call study_progress right away');
+    expect(script).toContain('due reviews, saved skill maps, and open drafts or private lessons');
+  }
   const { prompts } = await client.listPrompts();
   expect(prompts.map(({ name }) => name)).toContain('get_started');
   const prompt = await client.getPrompt({ name: 'get_started' });

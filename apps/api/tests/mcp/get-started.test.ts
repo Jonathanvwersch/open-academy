@@ -36,7 +36,7 @@ test('the study route returns get_started from tools/list, prompts/list and prom
     const { tools } = await client.listTools();
     const startedTool = tools.find((tool) => tool.name === 'get_started');
     expect(startedTool?.description).toBe(
-      'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn. Returns a short onboarding script instead of a raw tool list.',
+      'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn. Returns a short onboarding script instead of a raw tool list. If they already named a topic, the script skips the starter menu. If they are returning, the script tells you to call study_progress.',
     );
     expect(startedTool?.description).not.toMatch(/[:—–]/);
     expect(startedTool?.annotations).toMatchObject({
@@ -50,7 +50,14 @@ test('the study route returns get_started from tools/list, prompts/list and prom
     const script = (started.structuredContent as { script?: string } | undefined)?.script ?? '';
     expect(script).toContain('list_courses');
     expect(script).toContain('study_progress');
+    expect(script).toContain('skip the three-choice menu');
+    expect(script).toContain('Call study_progress right away');
     expect(script).toContain('academy://guides/build-a-course');
+    const studyProgress = tools.find((tool) => tool.name === 'study_progress');
+    expect(studyProgress?.description).toContain('returning learner starts a study chat');
+    expect(studyProgress?.description).toContain('pick up where they left off');
+    expect(studyProgress?.description).toContain('saved private lessons or drafts');
+    expect(studyProgress?.description).not.toMatch(/[:—–]/);
     const { prompts } = await client.listPrompts();
     expect(prompts.map(({ name }) => name)).toEqual(['get_started']);
     const prompt = await client.getPrompt({ name: 'get_started' });

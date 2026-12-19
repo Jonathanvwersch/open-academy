@@ -1,0 +1,84 @@
+import type { EngineResult } from '@open-academy/engine';
+
+const teachingGuidance = {
+  explain:
+    'Ask a practice question first. If the learner is stuck or asks to be told, give a worked example and then another question.',
+  faded:
+    'Ask the learner to finish a partial example and to say why or what happens next. If they are stuck or ask to be told, explain the missing part.',
+  socratic:
+    'Ask first and hold the answer. After a wrong answer, ask a sharper follow-up. If the learner is stuck or asks to be told, explain with a worked example.',
+} as const;
+
+const diagnosticGuidance =
+  'Do not teach, hint, or work an example yet. Ask the next question, from easy to hard, and wait for the learner. Then call save_skill_diagnostic again with every diagnostic answer so far.';
+
+const teachingStartGuidance =
+  'Show this skill map, then ask the first practice question on the top teachFirst skill. Mention in passing that they can ask for a full course or switch skills anytime. Do not pause for another menu. If the learner wants Socratic tutoring, ask first even when a skill is still new. After every learner answer, call update_skill_evidence with this diagnosticId so the practice is saved to their skill map and spaced-review schedule. A level rises only when this result says it changed.';
+
+const courseGuidance =
+  'Show this skill map and any level change. Follow each skill teachingMode, and if the learner wants Socratic tutoring ask first. If they are stuck or ask to be told, explain with a worked example. A level rises only after two demonstrated answers, including one unaided answer on a later day or in review. A poor review lowers a level by one.';
+
+type TeachingMode = keyof typeof teachingGuidance;
+
+type SkillRow = {
+  teachingMode?: string;
+  teachingGuidance?: string;
+  [key: string]: unknown;
+};
+
+type SkillMapBody = {
+  kind?: string;
+  complete?: boolean;
+  phase?: string;
+  guidance?: string;
+  skills?: SkillRow[];
+  changes?: Array<{ label?: string; from?: number | null; to?: number | null }>;
+  [key: string]: unknown;
+};
+
+export function presentSkillMapForMcp(body: unknown): unknown {
+  if (!isSkillMap(body)) return body;
+  const remapExplain = body.kind === 'diagnostic' && body.complete === true;
+  return {
+    ...body,
+    skills: body.skills?.map((skill) => presentSkill(skill, remapExplain)),
+    guidance: mcpGuidance(body),
+  };
+}
+
+export function presentSkillMapResult(result: EngineResult): EngineResult {
+  if (result.status >= 400) return result;
+  return { ...result, body: presentSkillMapForMcp(result.body) };
+}
+
+function presentSkill(skill: SkillRow, remapExplain: boolean): SkillRow {
+  const mode = teachingMode(skill.teachingMode, remapExplain);
+  if (!mode) return skill;
+  return { ...skill, teachingMode: mode, teachingGuidance: teachingGuidance[mode] };
+}
+
+function teachingMode(value: string | undefined, remapExplain: boolean): TeachingMode | undefined {
+  if (value === 'faded' || value === 'socratic') return value;
+  if (value !== 'explain') return undefined;
+  return remapExplain ? 'socratic' : 'explain';
+}
+
+function mcpGuidance(body: SkillMapBody) {
+  if (body.kind === 'course') return courseGuidance;
+  if (body.complete !== true) return diagnosticGuidance;
+  const changes = (body.changes ?? []).flatMap((change) => {
+    if (!change.label) return [];
+    return [`${change.label} went from ${score(change.from)} to ${score(change.to)}`];
+  });
+  return changes.length > 0
+    ? `${teachingStartGuidance} Level changes. ${changes.join('. ')}.`
+    : teachingStartGuidance;
+}
+
+function score(value: number | null | undefined) {
+  return value === null || value === undefined ? 'unchecked' : `${value}/5`;
+}
+
+function isSkillMap(value: unknown): value is SkillMapBody {
+  return value !== null && typeof value === 'object' && ('guidance' in value || 'skills' in value);
+}
