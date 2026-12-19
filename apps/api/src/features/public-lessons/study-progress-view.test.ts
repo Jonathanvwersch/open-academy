@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
 import { loadContent } from '../../content/load.js';
 import { createPublicLessonsMcp } from './mcp.js';
 import type { StudyAccess } from './study-activity.js';
-import { courseProgressStatus } from './study-progress-view.js';
+import { courseProgressState, courseProgressStatus } from './study-progress-view.js';
 
 const fixture = loadContent('tests/fixtures/content');
 const ok = (body: unknown) => ({ status: 200 as const, body });
@@ -25,6 +25,43 @@ test('unstarted enrollments are enrolled and started courses are active regardle
   expect(
     courseProgressStatus({ status: 'not_started', topicsDone: 0, topicsTotal: 8, current: false }),
   ).toBe('not_started');
+});
+
+test('enrollment flags distinguish enrolled, active, paused, completed, and unenrolled', () => {
+  expect(
+    courseProgressState({ status: 'active', topicsDone: 0, topicsTotal: 12, current: true }),
+  ).toEqual({ status: 'enrolled', started: false, active: false });
+  expect(
+    courseProgressState({ status: 'active', topicsDone: 0, topicsTotal: 12, current: false }),
+  ).toEqual({ status: 'enrolled', started: false, active: false });
+  expect(
+    courseProgressState({ status: 'active', topicsDone: 4, topicsTotal: 10, current: false }),
+  ).toEqual({ status: 'active', started: true, active: true });
+  expect(courseProgressState({ status: 'paused', topicsDone: 3, topicsTotal: 9 })).toEqual({
+    status: 'paused',
+    started: true,
+    active: false,
+  });
+  expect(courseProgressState({ status: 'paused', topicsDone: 0, topicsTotal: 5 })).toEqual({
+    status: 'paused',
+    started: false,
+    active: false,
+  });
+  expect(courseProgressState({ status: 'completed', topicsDone: 7, topicsTotal: 7 })).toEqual({
+    status: 'completed',
+    started: true,
+    active: false,
+  });
+  expect(courseProgressState({ status: 'active', topicsDone: 5, topicsTotal: 5 })).toEqual({
+    status: 'completed',
+    started: true,
+    active: false,
+  });
+  expect(courseProgressState({ status: 'not_started', topicsDone: 0, topicsTotal: 8 })).toEqual({
+    status: 'not_started',
+    started: false,
+    active: false,
+  });
 });
 
 test('plan and reviews share one due count and unstarted courses get a next step', async () => {

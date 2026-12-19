@@ -43,11 +43,33 @@ export function courseProgressStatus(course: {
   return course.topicsDone <= 0 ? 'enrolled' : 'active';
 }
 
+export function courseProgressState(course: {
+  status: string;
+  topicsDone: number;
+  topicsTotal: number;
+  current?: boolean;
+}): { status: ProgressStatus; started: boolean; active: boolean } {
+  const status = courseProgressStatus(course);
+  const started =
+    status === 'active' || status === 'completed' || (status === 'paused' && course.topicsDone > 0);
+  return { status, active: status === 'active', started };
+}
+
 export async function presentCourseReadiness(
-  learner: Pick<EngineLearner, 'course'>,
+  learner: Pick<EngineLearner, 'course' | 'courseCatalog' | 'today'>,
   courseId: string,
 ): Promise<EngineResult> {
-  return explainUnknownCourse(await learner.course({ courseId: courseId.trim().toLowerCase() }));
+  const loaded = await loadPresentedCourse(learner, courseId.trim().toLowerCase());
+  if (!('detail' in loaded)) return loaded.explained;
+  return {
+    ...loaded.explained,
+    body: {
+      ...loaded.detail,
+      courses: loaded.courses,
+      status: loaded.status,
+      current: loaded.current,
+    },
+  };
 }
 
 export async function presentCourseProgress(
@@ -139,58 +161,14 @@ async function presentCourseDetail(
   learner: Pick<EngineLearner, 'course' | 'courseCatalog' | 'today'>,
   courseId: string,
 ) {
-  const [result, today, catalog] = await Promise.all([
-    learner.course({ courseId }),
-    readToday(learner),
-    readCatalog(learner),
-  ]);
-  if (result.status >= 400 || !isRecord(result.body) || !('course' in result.body)) {
-    return explainUnknownCourse(result);
-  }
-  const detail = result.body as unknown as CourseDetailPayload;
-  const currentId = currentCourseId(today);
-  const catalogStatusById = new Map(
-    catalog?.subjects.flatMap((subject) =>
-      subject.courses.map((course) => [course.id, course.status] as const),
-    ) ?? [],
-  );
-  const courses = detail.courses.map((course) => {
-    const current = course.id === currentId;
-    const rawStatus =
-      catalogStatusById.get(course.id) ??
-      (course.id === courseId ? detail.status : course.started ? 'active' : 'not_started');
-    const status = courseProgressStatus({
-      status: rawStatus,
-      topicsDone: course.topicsDone,
-      topicsTotal: course.topicsTotal,
-      current,
-    });
-    return {
-      ...course,
-      status,
-      current,
-      active: status === 'active',
-      started:
-        status === 'active' ||
-        status === 'completed' ||
-        (status === 'paused' && course.topicsDone > 0),
-    };
-  });
-  const row = courses.find((course) => course.id === courseId);
-  const current = courseId === currentId;
-  const status =
-    row?.status ??
-    courseProgressStatus({
-      status: detail.status,
-      topicsDone: 0,
-      topicsTotal: 0,
-      current,
-    });
+  const loaded = await loadPresentedCourse(learner, courseId);
+  if (!('detail' in loaded)) return loaded.explained;
+  const { explained, detail, courses, status, current } = loaded;
   const lesson = nextLesson(detail);
   const suggestedNext =
     status === 'completed' ? detail.suggestedNext : lesson ? [lesson] : detail.suggestedNext;
   return {
-    ...result,
+    ...explained,
     body: {
       ...detail,
       courses,
@@ -200,6 +178,77 @@ async function presentCourseDetail(
       nextStep: courseNextStep(detail.course.title, status, lesson, suggestedNext[0]),
     },
   };
+}
+
+type DetailCourse = CourseDetailPayload['courses'][number];
+type PresentedDetailCourse = DetailCourse & { status: ProgressStatus; current: boolean };
+
+function presentDetailCourses(
+  courses: readonly DetailCourse[],
+  courseId: string,
+  detailStatus: string,
+  catalog: CourseCatalogPayload | undefined,
+  currentId: string | undefined,
+): PresentedDetailCourse[] {
+  const statuses = new Map(
+    catalog?.subjects.flatMap((subject) =>
+      subject.courses.map((course) => [course.id, course.status] as const),
+    ) ?? [],
+  );
+  return courses.map((course) => {
+    const current = course.id === currentId;
+    const rawStatus =
+      statuses.get(course.id) ??
+      (course.id === courseId ? detailStatus : course.started ? 'active' : 'not_started');
+    return {
+      ...course,
+      current,
+      ...courseProgressState({
+        status: rawStatus,
+        topicsDone: course.topicsDone,
+        topicsTotal: course.topicsTotal,
+        current,
+      }),
+    };
+  });
+}
+
+async function loadPresentedCourse(
+  learner: Pick<EngineLearner, 'course' | 'courseCatalog' | 'today'>,
+  courseId: string,
+): Promise<
+  | { explained: EngineResult }
+  | {
+      explained: EngineResult;
+      detail: CourseDetailPayload;
+      courses: PresentedDetailCourse[];
+      status: ProgressStatus;
+      current: boolean;
+    }
+> {
+  const [result, today, catalog] = await Promise.all([
+    learner.course({ courseId }),
+    readToday(learner),
+    readCatalog(learner),
+  ]);
+  const explained = explainUnknownCourse(result);
+  if (explained.status >= 400 || !isRecord(explained.body) || !('course' in explained.body)) {
+    return { explained };
+  }
+  const detail = explained.body as unknown as CourseDetailPayload;
+  if (!Array.isArray(detail.courses)) return { explained };
+  const currentId = currentCourseId(today);
+  const current = courseId === currentId;
+  const courses = presentDetailCourses(detail.courses, courseId, detail.status, catalog, currentId);
+  const status =
+    courses.find((course) => course.id === courseId)?.status ??
+    courseProgressState({
+      status: detail.status,
+      topicsDone: 0,
+      topicsTotal: 0,
+      current,
+    }).status;
+  return { explained, detail, courses, status, current };
 }
 
 function presentCatalogCourse(
