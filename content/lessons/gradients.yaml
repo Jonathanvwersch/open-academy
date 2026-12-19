@@ -227,4 +227,4 @@ summary: |-
   - If $f$ is differentiable at $P$, the slope in a unit direction $\mathbf u$ is $\nabla f(P)\cdot\mathbf u$. For a small input change $\delta$ from $P$, the output change is approximately $\nabla f(P)\cdot\delta$.
   - At a differentiable point, a nonzero gradient points steepest uphill and its negative points steepest downhill. A zero gradient gives zero starting slope in every direction.
 
-  **Next:** Gradient descent uses the same downhill steps to train a model. We treat the model's loss as the height and its parameters as the inputs to adjust.
+  **Next:** These downhill directions are one way to choose a model's numbers, and the same list of slopes can be stacked into a grid when several outputs change together.

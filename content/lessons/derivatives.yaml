@@ -404,4 +404,4 @@ summary: |
   - $e^x$ is its own derivative, $(e^x)'=e^x$, and the natural logarithm has derivative $(\ln x)'=\frac1x$ for $x>0$.
   - A product uses $(uv)'=u'v+uv'$ and a quotient uses $\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$ where $v\ne0$.
 
-  **Next:** Loss functions give the score a model tries to make small, and these slopes show how that score responds as the model's numbers change.
+  **Next:** These one-input slopes show how a score changes when one number moves, and the same idea later tracks one input at a time when a calculation depends on several inputs.
