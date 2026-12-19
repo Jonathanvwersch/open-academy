@@ -53,15 +53,16 @@ const skill = z.strictObject({
     .describe('Lowercase kebab-case published topic id, when this sub-skill is one.'),
 });
 
-const idFormat =
+const diagnosticIdFormat =
   'skillIds, topicId, and courseId are lowercase kebab-case, such as activation-functions.';
+const evidenceIdFormat = 'skillIds are lowercase kebab-case, such as activation-functions.';
 
 export function registerSkillTools(server: McpServer, access: StudyAccess) {
   const tool = studyTool(server, access);
   tool(
     'save_skill_diagnostic',
     'Save a skill diagnostic',
-    `Record a quick-session diagnostic before teaching. Send 4 to 10 sub-skills and every diagnostic answer so far. ${idFormat} Each answer names the sub-skills it tests, the level a correct unaided answer demonstrates (1-5), result (correct, incorrect, or unknown), and help. help is required. Diagnostic answers use help none. Ask from easy to hard, with the first question at 1 or 2. Set complete after 3 to 5 questions. The result is the 0-5 map; show that map and do not claim a higher level than it reports. Set topicId when a sub-skill is a published topic so placement will not ask it again. Passing diagnosticId continues the same diagnostic.`,
+    `Record a quick-session diagnostic before teaching. Send 4 to 10 sub-skills and every diagnostic answer so far. ${diagnosticIdFormat} Each answer names the sub-skills it tests, the level a correct unaided answer demonstrates (1-5), result (correct, incorrect, or unknown), and help. help is required. Diagnostic answers use help none. Ask from easy to hard, with the first question at 1 or 2. Set complete after 3 to 5 questions. The result is the 0-5 map; show that map and do not claim a higher level than it reports. Set topicId when a sub-skill is a published topic so placement will not ask it again. Passing diagnosticId continues the same diagnostic.`,
     z.strictObject({
       topic: z.string().trim().min(1).max(160),
       diagnosticId: z.uuid().optional(),
@@ -76,7 +77,7 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
   tool(
     'update_skill_evidence',
     'Update skill levels from practice',
-    `After the diagnostic, record a demonstrated practice or review answer. ${idFormat} Each probe requires skillIds, demonstrates (1-5), result (correct, incorrect, or unknown), and help (none, hint, or explanation). Optional on is YYYY-MM-DD; when omitted, Academy uses today in the learner's timezone. Optional spaced is true for a spaced review. Optional phase is practice or review and defaults to practice. A rise needs two correct answers at the new level, one of them unaided and either on a later day or spaced. A hint caps the award at 3 and an explanation caps it at 2. A poor review lowers the level by one. Show the returned map and its teachingMode. Do not claim a rise the result did not report.`,
+    `After the diagnostic, record a demonstrated practice or review answer. ${evidenceIdFormat} Each probe requires skillIds, demonstrates (1-5), result (correct, incorrect, or unknown), and help (none, hint, or explanation). Optional on is YYYY-MM-DD; when omitted, Academy uses today in the learner's timezone. Optional spaced is true for a spaced review. Optional phase is practice or review and defaults to practice. A rise needs two correct answers at the new level, one of them unaided and either on a later day or spaced. A hint caps the award at 3 and an explanation caps it at 2. A poor review lowers the level by one. Show the returned map and its teachingMode. Do not claim a rise the result did not report.`,
     z.strictObject({
       diagnosticId: z.uuid(),
       probes: z.array(evidenceProbe).min(1).max(8),

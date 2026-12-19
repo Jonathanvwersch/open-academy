@@ -636,4 +636,4 @@ summary: |
   - Max pooling keeps the largest value in each patch without weights or biases.
   - Stack $L$ stride-1 convolutions whose filters cover neighbouring pixels in a square of side $k$. With full windows and no pooling, one output cell has a receptive field of side $1+L(k-1)$.
 
-  **Next:** In the image-classifier project, you'll build a network that labels whole images by putting these layers together.
+  **Next:** The residual connections lesson adds skip connections that let gradients flow through deep networks.
