@@ -61,19 +61,22 @@ test('read_lesson selects a course and reports step navigation', async () => {
     expect(last.markdown).not.toContain('A robot, image, or model');
 
     const whole = structured<LessonPage>(
-      await client.callTool({ name: 'read_lesson', arguments: { lessonId: 'vectors' } }),
+      await client.callTool({ name: 'read_lesson', arguments: { lessonId: ' VECTORS ' } }),
     );
+    expect(whole.lessonId).toBe('vectors');
     expect(whole.step).toBeNull();
     expect(whole.nextStep).toBeNull();
+    expect(whole.nextLessonId).toBe('derivatives');
     expect(whole.markdown).toContain('Vector magnitude');
     expect(whole.markdown).toContain('Vector operations');
 
     const switched = structured<LessonPage>(
       await client.callTool({
         name: 'read_lesson',
-        arguments: { lessonId: 'linear-models', courseId: 'Fixture-Switching-Course' },
+        arguments: { lessonId: 'Linear-Models', courseId: 'Fixture-Switching-Course' },
       }),
     );
+    expect(switched.lessonId).toBe('linear-models');
     expect(switched.courseId).toBe('fixture-switching-course');
     expect(switched.nextLessonId).toBe('switching-topic');
     const shared = structured<LessonPage>(
@@ -87,6 +90,15 @@ test('read_lesson selects a course and reports step navigation', async () => {
     });
     expect(absent.isError).toBe(true);
     expect(JSON.stringify(absent.content)).toContain('not in this course');
+    const elsewhere = structured<{ lessons: unknown[]; hint: string }>(
+      await client.callTool({
+        name: 'list_lessons',
+        arguments: { courseId: 'fixture-third-course', query: 'derivatives' },
+      }),
+    );
+    expect(elsewhere.lessons).toEqual([]);
+    expect(elsewhere.hint).toContain('fixture-course');
+    expect(elsewhere.hint).not.toMatch(/[:—]/);
     const empty = structured<{ lessons: unknown[]; hint: string }>(
       await client.callTool({ name: 'list_lessons', arguments: { query: 'underwater basket' } }),
     );
@@ -98,6 +110,7 @@ test('read_lesson selects a course and reports step navigation', async () => {
 });
 
 type LessonPage = {
+  lessonId: string;
   courseId: string;
   markdown: string;
   step: number | null;

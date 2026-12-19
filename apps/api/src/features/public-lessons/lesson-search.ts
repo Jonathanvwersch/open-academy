@@ -45,13 +45,19 @@ export function resolveCourseId(
   courses: readonly { id: string }[],
   courseId: string,
 ): string | undefined {
+  const normalized = courseId.trim().toLowerCase();
+  if (!normalized) return undefined;
   return (
     courses.find((course) => course.id === courseId)?.id ??
-    courses.find((course) => course.id.toLowerCase() === courseId.toLowerCase())?.id
+    courses.find((course) => course.id.toLowerCase() === normalized)?.id
   );
 }
 
-export function searchLessons(rows: readonly PublicLesson[], query?: string) {
+export function searchLessons(
+  rows: readonly PublicLesson[],
+  query?: string,
+  scope?: { allRows: readonly PublicLesson[]; courseId: string },
+) {
   const trimmed = query?.trim();
   if (!trimmed) return { matches: [...rows] };
   const sequences = querySequences(trimmed);
@@ -59,7 +65,17 @@ export function searchLessons(rows: readonly PublicLesson[], query?: string) {
     ? rows.filter((row) => sequences.some((sequence) => rowMatches(row, sequence)))
     : [];
   if (matches.length) return { matches: [...matches] };
-  return { matches: [], hint: searchHint(trimmed, closeLessons(rows, trimmed)) };
+  const otherCourses =
+    scope && sequences.length
+      ? matchingCourseIds(
+          scope.allRows.filter((row) => row.courseId !== scope.courseId),
+          sequences,
+        )
+      : [];
+  return {
+    matches: [],
+    hint: searchHint(trimmed, closeLessons(rows, trimmed), scope?.courseId, otherCourses),
+  };
 }
 
 export function nextLessonId(rows: readonly PublicLesson[], courseId: string, lessonId: string) {
@@ -68,19 +84,57 @@ export function nextLessonId(rows: readonly PublicLesson[], courseId: string, le
   return lessons[index + 1]?.lessonId;
 }
 
-function searchHint(query: string, close: readonly PublicLesson[]) {
+function matchingCourseIds(rows: readonly PublicLesson[], sequences: readonly string[][]) {
+  const seen = new Set<string>();
+  const courseIds: string[] = [];
+  for (const row of rows) {
+    if (seen.has(row.courseId)) continue;
+    if (sequences.some((sequence) => rowMatches(row, sequence))) {
+      seen.add(row.courseId);
+      courseIds.push(row.courseId);
+    }
+  }
+  return courseIds;
+}
+
+function searchHint(
+  query: string,
+  close: readonly PublicLesson[],
+  courseId?: string,
+  otherCourses: readonly string[] = [],
+) {
   const topic = `“${query}”`;
   const offer =
     'You can start a 10-minute Socratic session or build a custom course on this topic.';
-  if (!close.length) return `No lessons matched ${topic}. ${offer}`;
+  const inCourse = courseId ? ` in ${courseId}` : '';
+  const elsewhere = otherCourses.length
+    ? ` Matching lessons appear in ${joinList(otherCourses)}.`
+    : '';
+  if (!close.length) return `No lessons matched ${topic}${inCourse}.${elsewhere} ${offer}`;
   const names = close
     .map((lesson) => `${lesson.title} (${lesson.lessonId}, ${lesson.unit})`)
     .join(', ');
-  return `No lessons matched ${topic}. Close matches: ${names}. ${offer}`;
+  if (elsewhere) {
+    return `No lessons matched ${topic}${inCourse}.${elsewhere} Close matches in ${courseId} are ${names}. ${offer}`;
+  }
+  return `No lessons matched ${topic}${inCourse}. Close matches: ${names}. ${offer}`;
+}
+
+function joinList(items: readonly string[]) {
+  if (items.length <= 1) return items[0] ?? '';
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 }
 
 function rowMatches(row: PublicLesson, sequence: readonly string[]) {
-  const fields = [row.title, row.lessonId, row.description, row.unit, row.courseTitle];
+  const fields = [
+    row.title,
+    row.lessonId,
+    row.description,
+    row.unit,
+    row.courseTitle,
+    row.courseId,
+  ];
   return fields.some((field) => containsSequence(tokenize(field), sequence));
 }
 
@@ -124,7 +178,7 @@ function closeScore(row: PublicLesson, needles: readonly string[]) {
   const fields = [
     tokenize(row.title).map(canon),
     tokenize(row.lessonId).map(canon),
-    tokenize(`${row.description} ${row.unit} ${row.courseTitle}`).map(canon),
+    tokenize(`${row.description} ${row.unit} ${row.courseTitle} ${row.courseId}`).map(canon),
   ];
   let score = 0;
   for (const needle of needles) {
