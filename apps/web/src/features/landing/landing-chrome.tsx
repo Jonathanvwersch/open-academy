@@ -285,6 +285,14 @@ export function LandingFooter() {
           <a className={footerLinkClasses} href={repositoryUrl} rel="noreferrer" target="_blank">
             GitHub
           </a>
+          <a
+            className={footerLinkClasses}
+            href="https://glama.ai/mcp/connectors/io.github.Jonathanvwersch/open-academy"
+            rel="noreferrer"
+            target="_blank"
+          >
+            Glama
+          </a>
         </nav>
       </div>
     </footer>
