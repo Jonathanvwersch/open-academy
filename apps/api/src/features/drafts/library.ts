@@ -1,11 +1,11 @@
 import { localDateKey, presentSkillDiagnostic, relinkSkillDiagnostic } from '@open-academy/engine';
-import { ContentValidationError, parseCourses } from '@open-academy/engine/node';
+import { parseCourses } from '@open-academy/engine/node';
 import { and, asc, eq, inArray, max, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
 import { courseFromLesson } from './course-from-lesson.js';
-import { courseDraftIssues } from './course-issues.js';
+import { courseDraftIssues, courseDraftNextStep } from './course-issues.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
 import type { fileChanges } from './schemas.js';
 import {
@@ -170,21 +170,8 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
     if (draft.kind !== 'course' || draft.revision !== revision)
       throw new DraftError('Open the current course revision first.');
     const { files } = pack.parse(draft.document);
-    try {
-      const index = parseCourses(files);
-      if (!index.courses.length || !index.lessonsByConcept.size || !index.exercisesById.size)
-        throw new DraftError('Include a course, authored lesson and practice questions.');
-    } catch (error) {
-      if (error instanceof ContentValidationError)
-        throw new DraftError(
-          error.issues
-            .slice(0, 12)
-            .map((i) => i.file + ' [' + i.id + '] ' + i.message)
-            .join('\n')
-            .slice(0, 7000),
-        );
-      throw error;
-    }
+    const issues = courseDraftIssues(files);
+    if (issues.length) throw new DraftError(issues.join('\n').slice(0, 7000));
     return { title: draft.title, files };
   }
   return {
@@ -355,7 +342,8 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
       if (Object.keys(files).length > 300 || JSON.stringify(files).length > 1000000)
         throw new DraftError('Course exceeds the hosted draft limit.');
       const saved = await save('course', name, { title: name, files }, id, revision);
-      return { ...saved, issues: courseDraftIssues(files) };
+      const issues = courseDraftIssues(files);
+      return { ...saved, issues, nextStep: courseDraftNextStep(issues) };
     },
     async previewCourse(id: string, revision: number, topicId?: string) {
       const { files } = await checked(id, revision);

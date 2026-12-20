@@ -24,6 +24,11 @@ function withNextStep(result: EngineResult, nextStep: string): EngineResult {
   if (result.status >= 400 || !result.body || typeof result.body !== 'object') return result;
   return { ...result, body: { ...result.body, nextStep } };
 }
+function withAdvanceNext(result: EngineResult): EngineResult {
+  if (result.status >= 400 || !result.body || typeof result.body !== 'object') return result;
+  if ('next' in result.body) return result;
+  return { ...result, body: { ...result.body, next: 'next_activity' } };
+}
 export function registerStudyTools(server: McpServer, access: StudyAccess) {
   const tool = studyTool(server, access);
   tool(
@@ -167,18 +172,20 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
       action: z.enum(['continue', 'after_final', 'read', 'complete']),
     }),
     update,
-    (l, { sessionId, activityId, action }) =>
-      action === 'continue' || action === 'after_final'
-        ? l.continueActivity({
-            sessionId,
-            activityId,
-            body: action === 'after_final' ? { after: 'final' } : {},
-          })
-        : l.activityProgress({
-            sessionId,
-            activityId,
-            body: action === 'read' ? { lessonViewed: true } : { complete: true },
-          }),
+    async (l, { sessionId, activityId, action }) =>
+      withAdvanceNext(
+        await (action === 'continue' || action === 'after_final'
+          ? l.continueActivity({
+              sessionId,
+              activityId,
+              body: action === 'after_final' ? { after: 'final' } : {},
+            })
+          : l.activityProgress({
+              sessionId,
+              activityId,
+              body: action === 'read' ? { lessonViewed: true } : { complete: true },
+            })),
+      ),
   );
   tool(
     'practice_lesson_step',
