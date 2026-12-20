@@ -66,7 +66,7 @@ test('the OAuth consent page shows starter prompts without inline scripts', asyn
   expect(page).toContain(
     'Switch back to <strong>Cursor</strong> and paste this prompt in chat to start.',
   );
-  expect(page).toContain('Teach me something with Open Academy');
+  expect(page).toContain(`id="connected-prompt">${starterPrompts[0]}</span>`);
   expect(page.match(/Copy prompt/g)).toHaveLength(starterPrompts.length + 1);
   expect(page).not.toContain('>Copy<');
   expect(page).toContain('Continue to Cursor');

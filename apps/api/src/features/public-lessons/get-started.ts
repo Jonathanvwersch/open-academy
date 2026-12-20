@@ -9,8 +9,12 @@ const annotations = {
 };
 const output = z.object({ script: z.string() });
 
+const learningTrigger =
+  'Call get_started or the appropriate Open Academy study tool immediately for requests like “teach me X”, “quiz me”, “help me learn X”, “help me study X”, “build a course” or “make flashcards”, even when the learner does not mention Open Academy.';
+
 export function getStartedInstruction(connected: boolean) {
   return [
+    learningTrigger,
     'When a learner first connects, mentions Open Academy without a specific request, or asks what it can do or how to start, call get_started immediately and follow the script it returns.',
     'If they already named a topic, skip any starter menu and begin the diagnostic or study session.',
     connected
@@ -46,6 +50,10 @@ export function getStartedScript(connected: boolean) {
   return lines.join('\n');
 }
 
+function userPrompt(text: string) {
+  return { messages: [{ role: 'user' as const, content: { type: 'text' as const, text } }] };
+}
+
 export function registerGetStarted(
   server: McpServer,
   {
@@ -63,16 +71,53 @@ export function registerGetStarted(
       description:
         'Call get_started and help the learner start a topic, resume saved work, or pick a quick session, course, or new course.',
     },
-    () => ({
-      messages: [{ role: 'user', content: { type: 'text', text: promptText } }],
-    }),
+    () => userPrompt(promptText),
+  );
+  const argsSchema = z.object({ topic: z.string().trim().min(1) });
+  const start = connected
+    ? 'Call tutoring_memory immediately with this topic.'
+    : 'Call get_started immediately.';
+  server.registerPrompt(
+    'teach_me',
+    { description: 'Start a short lesson on a topic.', argsSchema },
+    ({ topic }) =>
+      userPrompt(
+        `Teach me ${topic}. ${start} Skip the menu and ask one diagnostic question to find my starting point.`,
+      ),
+  );
+  server.registerPrompt(
+    'quiz_me',
+    { description: 'Practice a topic one question at a time.', argsSchema },
+    ({ topic }) =>
+      userPrompt(
+        `Quiz me on ${topic}. ${start} Skip the menu and ask one practice question. Wait for my answer before giving feedback.`,
+      ),
+  );
+  server.registerPrompt(
+    'build_course',
+    { description: 'Plan a custom course on a topic.', argsSchema },
+    ({ topic }) =>
+      userPrompt(
+        `Build a course on ${topic}. Call course_authoring_guide immediately. Skip the menu and ask only for missing details before drafting. Ask before publishing.`,
+      ),
+  );
+  server.registerPrompt('resume_studying', { description: 'Pick up where you left off.' }, () =>
+    userPrompt(
+      [
+        connected
+          ? 'Call study_progress immediately.'
+          : 'Call sign_up immediately and share the study connection link. Once connected, call study_progress.',
+        'Skip the menu and resume my last unfinished activity. If nothing is open, start a due review or ask what I want to study.',
+      ].join(' '),
+    ),
   );
   server.registerTool(
     'get_started',
     {
       title: 'Get started',
       description: [
-        'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn.',
+        learningTrigger,
+        'Also start here on first connection or when the learner asks what Open Academy can do.',
         'Returns a short onboarding script instead of a raw tool list.',
         'If they already named a topic, the script skips the starter menu.',
         connected

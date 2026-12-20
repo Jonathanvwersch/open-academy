@@ -27,24 +27,34 @@ async function openClient(
   return client;
 }
 
-const guestGetStartedDescription =
-  'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn. Returns a short onboarding script instead of a raw tool list. If they already named a topic, the script skips the starter menu. If they have not named a topic, the script offers a quick session, a course, or a new course.';
-const studyGetStartedDescription =
-  'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn. Returns a short onboarding script instead of a raw tool list. If they already named a topic, the script skips the starter menu. If they are returning, the script tells you to call study_progress.';
-
 async function expectOnboarding(client: Client, connected: boolean) {
   const instructions = client.getInstructions() ?? '';
   const later = instructions.indexOf('Answer a specific question directly');
   expect(later).toBeGreaterThan(0);
-  expect(instructions.startsWith('When a learner first connects')).toBe(true);
+  expect(
+    instructions.startsWith(
+      'Call get_started or the appropriate Open Academy study tool immediately',
+    ),
+  ).toBe(true);
   expect(instructions.slice(0, later)).toContain('call get_started immediately');
   expect(instructions.slice(0, later)).toContain('Do not recite tool names or wait.');
   expect(instructions.slice(0, later)).not.toMatch(/[:—–]/);
   const { tools } = await client.listTools();
   const startedTool = tools.find((tool) => tool.name === 'get_started');
-  expect(startedTool?.description).toBe(
-    connected ? studyGetStartedDescription : guestGetStartedDescription,
-  );
+  const opening = instructions.split('When a learner first connects')[0];
+  for (const phrase of [
+    'teach me X',
+    'quiz me',
+    'help me learn X',
+    'help me study X',
+    'build a course',
+    'make flashcards',
+    'does not mention Open Academy',
+  ]) {
+    expect(opening).toContain(phrase);
+    expect(startedTool?.description).toContain(phrase);
+  }
+  expect(startedTool?.description?.includes('study_progress')).toBe(connected);
   expect(startedTool?.description).not.toMatch(/[:—–]/);
   expect(tools.map((tool) => tool.name)).toEqual(
     expect.arrayContaining(['get_started', 'send_feedback']),
@@ -82,6 +92,41 @@ async function expectOnboarding(client: Client, connected: boolean) {
   }
   const { prompts } = await client.listPrompts();
   expect(prompts.map(({ name }) => name)).toContain('get_started');
+  for (const [name, action] of [
+    ['teach_me', 'diagnostic question'],
+    ['quiz_me', 'practice question'],
+    ['build_course', 'course_authoring_guide'],
+  ] as const) {
+    expect(prompts.find((p) => p.name === name)?.arguments).toMatchObject([
+      { name: 'topic', required: true },
+    ]);
+    await expect(client.getPrompt({ name, arguments: {} })).rejects.toThrow();
+    const result = await client.getPrompt({ name, arguments: { topic: 'lunar phases' } });
+    const message = result.messages[0]?.content;
+    expect(message?.type).toBe('text');
+    if (message?.type !== 'text') throw new Error('Expected prompt text');
+    for (const part of [
+      'lunar phases',
+      action,
+      'Skip the menu',
+      name === 'build_course'
+        ? 'course_authoring_guide'
+        : connected
+          ? 'tutoring_memory'
+          : 'get_started',
+    ]) {
+      expect(message.text).toContain(part);
+    }
+    expect(message.text).not.toMatch(/[:—]/);
+  }
+  const resume = await client.getPrompt({ name: 'resume_studying' });
+  expect(resume.messages[0]?.content).toMatchObject({
+    text: expect.stringMatching(
+      connected
+        ? /^Call study_progress.*resume my last/
+        : /^Call sign_up.*study_progress.*resume my last/,
+    ),
+  });
   const prompt = await client.getPrompt({ name: 'get_started' });
   expect(prompt.messages[0]?.content).toMatchObject({
     text: expect.stringContaining('Call the get_started tool'),
