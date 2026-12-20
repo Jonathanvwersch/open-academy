@@ -39,15 +39,22 @@ const MATH_PROSE_KEYS = new Set([
   'solution',
 ]);
 const PLAIN_TEXT_MATH = /[A-Za-z]_[A-Za-z0-9({]|[A-Za-z][\u2080-\u2089]|[∇θ‖]/u;
+function mathOrCode() {
+  return /\$\$[\s\S]*?\$\$|\$[^$]*\$|```[\s\S]*?```|~~~[\s\S]*?~~~|(`+)[\s\S]*?\1/g;
+}
+
+function stripMathAndCode(text: string): string {
+  return text.replace(mathOrCode(), '');
+}
+
+function maskMathAndCode(text: string): string {
+  return text.replace(mathOrCode(), (segment) => ' '.repeat(segment.length));
+}
 
 function containsPlainTextMath(value: unknown, key?: string): boolean {
   if (typeof value === 'string') {
     if (!key || !MATH_PROSE_KEYS.has(key)) return false;
-    const prose = value
-      .replace(/\$\$[\s\S]*?\$\$/g, '')
-      .replace(/\$[^$]*\$/g, '')
-      .replace(/(`+)[\s\S]*?\1/g, '');
-    return PLAIN_TEXT_MATH.test(prose);
+    return PLAIN_TEXT_MATH.test(stripMathAndCode(value));
   }
   if (Array.isArray(value)) return value.some((entry) => containsPlainTextMath(entry, key));
   if (value && typeof value === 'object') {
@@ -73,7 +80,7 @@ function mixedNumberFormatting(text: string): string | null {
     numberTokens.push({ kind: 'math', start, end: start + segment.length });
   }
 
-  const withoutMath = text.replace(/\$[^$]*\$/g, (segment) => ' '.repeat(segment.length));
+  const withoutMath = maskMathAndCode(text);
   for (const match of withoutMath.matchAll(/(?<![\w.])[+-]?\d+(?:\.\d+)?(?![\w]|\.\d)/g)) {
     const start = match.index ?? 0;
     numberTokens.push({ kind: 'plain', start, end: start + match[0].length });
@@ -93,9 +100,7 @@ function mixedNumberFormatting(text: string): string | null {
 }
 
 function plainNegativeNumber(text: string): string | null {
-  const withoutMathOrCode = text.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$|(`+)[\s\S]*?\1/g, (segment) =>
-    ' '.repeat(segment.length),
-  );
+  const withoutMathOrCode = maskMathAndCode(text);
   const match = /(?<![\w.)\]])[-\u2212]\d+(?:\.\d+)?/.exec(withoutMathOrCode);
   return match ? text.slice(match.index, match.index + match[0].length) : null;
 }

@@ -76,32 +76,23 @@ New CLI packs include common notation terms with empty `introduced_by`; add each
 
 Stub concepts may have exercises only when `role: diagnostic`, and must not have a lesson file. These exercises can be used as placement probes. Stub concepts are not scheduled for lessons or practice until authored.
 
-## content/lessons/<concept-id>.yaml  (required iff status: authored)
+## content/notation.yaml
 ```yaml
-concept: gradient-descent
-version: 1
-sources: [{ source: gradient-descent-notes, section: "Chapter 2" }]  # optional citations
-blocks:                           # rendered in order
-  - { kind: objective, md: "..." }
-  - { kind: intuition, md: "..." }
-  - { kind: example, md: "..." }
-  - { kind: check, exercise: gd-check-lr }        # inline practice item
-  - { kind: math, md: "..." }
-  - { kind: worked, md: "..." }
-  - { kind: faded, md: "...", exercise: gd-faded-step }   # partially worked; learner completes the exercise
-  - { kind: summary, md: "..." }
-fast_path: [objective, summary]   # kinds shown to learners with prior evidence (others collapsible)
+terms: []   # required file; use an empty list when the course does not register notation
+avoid: []   # optional prose replacements
 ```
-Each citation's `source` must match an ID in `sources/index.yaml`; `section` is optional. Source files are not checked for existence.
-After the blocks, the runner serves independent `core` exercises for the concept not already used in the lesson.
+The loader requires `notation.yaml` whenever the pack has concepts. Each term has an `id`, `label`, `match` regexes, and `introduced_by` topic IDs. A course that does not use maths notation can keep `terms: []`.
 
-New lessons may use knowledge points instead of authored blocks:
+## content/lessons/<concept-id>.yaml  (required iff status: authored)
+
+Authored lessons must use `version: 3` and `knowledge_points`. A `version: 1` lesson with `blocks` fails validation with `authored lessons must use knowledge_points`.
+
 ```yaml
 concept: supervised-learning
 version: 3
 objective: "What the learner will be able to do."
 where_this_fits: |
-  Explain how this lesson connects to what the learner already knows.
+  Explain how this lesson connects to what the learner already knows, in 30 to 130 words.
 recap:
   - concept: vectors
     text: "A vector is a list of numbers that can represent a direction or a quantity."
@@ -119,13 +110,21 @@ knowledge_points:
     explain: "..."
     worked: "..."
     problems: [slp-squared-error, slp-error-sum, slp-why-square]
-summary: "..."
+final: sl-explain
+summary: |
+  Restate the main results.
+  **Next:** Name the next lesson or the practice that follows.
 ```
+Each citation's `source` must match an ID in `sources/index.yaml`; `section` is optional. Source files are not checked for existence.
+`where_this_fits` must contain 30–130 words. `summary` must contain a line starting with `**Next:**`. `final` must name a core `explain` exercise for the same concept.
+
 `recap` is optional. If present, include exactly one entry for every prerequisite that has an authored lesson. Each `concept` must be a prerequisite with an authored lesson, and its `text` must state one fact in at most 40 words. The lesson shows each prerequisite as a link with its recap; without this field, it shows the usual “Before this” links instead. When a recap is present, `where_this_fits` is rendered as plain lesson prose below the Recap card.
 
-Knowledge-point lessons have 1–4 steps, as many as the topic needs. The first problem in each step is the concept multiple-choice question, marked `role: basics` in content but labelled like every other question.
+Knowledge-point lessons have 1–4 steps, as many as the topic needs. The first problem in each step is the concept multiple-choice question, marked `role: basics` in content but labelled like every other question. Each point also needs one `lesson_only` self-explanation question about its worked example.
 
-Knowledge-point IDs are globally unique. Each point needs at least 5 practice problems across difficulties 1–3, with at least one fixed problem. A parameterised template may provide fresh values when fixed items are exhausted. These questions supply both step practice and the lesson quiz. The loader derives legacy-compatible objective, intuition, worked, check, and summary blocks; each check uses the point's first fixed problem.
+Knowledge-point IDs are globally unique. Each point needs at least 3 problems, at least 1 fixed problem, and either 3 fixed problems or at least 1 template. The authoring skill asks for at least 5 practice problems across difficulties 1–3. A parameterised template may provide fresh values when fixed items are exhausted. These questions supply both step practice and the lesson quiz. The loader derives legacy-compatible objective, intuition, worked, check, and summary blocks; each check uses the point's first fixed problem.
+
+Legacy `version: 1` files with `blocks` still parse, but authored concepts cannot use that format.
 
 ## content/exercises/<concept-id>.yaml
 ```yaml
@@ -144,6 +143,8 @@ exercises:
     # type-specific fields:
 ```
 `target_seconds` is an optional integer from 5 to 600. In review and lesson quizzes, a correct answer that takes longer than this is rated Hard.
+
+Each authored dimension needs at least 5 review questions with role `review`, `core`, `practice`, `transfer`, or `basics`. `lesson_only` questions and templates do not count. Multiple-choice options must write negative numbers in maths, such as `$-1$`. Inline code and fenced code are ignored by that check.
 
 Type-specific fields:
 - `mc`: `options: [{ id, text, correct: bool, feedback?, category? }]`, `multi?: bool` (default single).

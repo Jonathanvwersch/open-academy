@@ -10,6 +10,126 @@ A course pack is a folder of topics, lessons and practice questions. You can wri
 4. Call `export_course` to check the draft. Fix the issues it reports, then use `preview_course` to walk through a worked example and practice questions with the author. Ask the author to try answering before you explain.
 5. Use `publish_course` to get the private browser preview link. The author must select **Publish this version** there to create a public release with downloadable course files. A learner can open the link and choose **Take this course**, or give the link to an AI app with a study connection. The agent can use `published_course_outline` to check the entry skills, then call `enroll_published_course` when the learner is ready. Enrollment saves progress and schedules reviews for that exact version. Catalog submission is a separate approval.
 
+## MCP course pack YAML reference
+
+Send pack files to `save_course_draft` with paths relative to the pack root. Do not prefix them with `content/`. Authored lessons must use `version: 3` and `knowledge_points`. A `version: 1` lesson with `blocks` fails validation.
+
+Include these files.
+
+- `curriculum.yaml` with `schedule`, `domains`, `courses`, and `default_course`
+- `notation.yaml`. For a course that does not use maths notation, set `terms: []`
+- `courses/<id>.yaml`
+- `concepts/<domain>.yaml`
+- `lessons/<id>.yaml` for each authored topic
+- `exercises/<id>.yaml` for each authored topic
+
+`notation.yaml` is required whenever the pack has concepts. An empty `terms` list is valid.
+
+```yaml
+# curriculum.yaml
+schedule: { mon: 45, tue: 45, wed: 45, thu: 45, fri: 45, sat: 120, sun: 60 }
+domains:
+  - { id: csharp, title: C#, description: "A first path through C#." }
+courses: [csharp-basics]
+default_course: csharp-basics
+```
+
+```yaml
+# notation.yaml
+terms: []
+```
+
+```yaml
+# courses/csharp-basics.yaml
+id: csharp-basics
+title: C# basics
+description: "A first path through C#."
+units:
+  - title: Basics
+    concepts: [csharp-variables]
+```
+
+```yaml
+# concepts/csharp.yaml
+domain: csharp
+concepts:
+  - id: csharp-variables
+    title: Variables
+    description: "Store a value under a name and read it back."
+    difficulty: 1
+    est_minutes: 20
+    goal_weight: 1
+    dimensions: [conceptual]
+    prereqs: []
+    related: []
+    objectives:
+      - { text: "Declare a variable and read its value.", dimension: conceptual }
+    projects: []
+    sources: []
+    status: authored
+```
+
+A lesson needs `objective`, `where_this_fits` with 30 to 130 words, 1 to 4 `knowledge_points`, a `final` explain exercise, and a `summary` that contains a line starting with `**Next:**`. Each knowledge point needs `title`, `explain`, a `worked` example, and at least 3 `problems`. The first problem must be a conceptual multiple-choice question with `role: basics`.
+
+```yaml
+# lessons/csharp-variables.yaml
+concept: csharp-variables
+version: 3
+objective: "Declare a variable, assign a value, and read it back."
+where_this_fits: |
+  A variable stores a value under a name so later lines can reuse it. Beginners often copy the same number into many places, then miss one when the value changes. Naming the value once keeps the program consistent and prepares you to pass that value into a function. This lesson shows how to declare a variable, assign a value, and read it back.
+knowledge_points:
+  - id: csharp-declare-variable
+    title: Name a value
+    explain: "A variable is a named box. You put a value in, then read that name later."
+    worked: "Write int apples = 3; then print apples. The program shows 3 because the name still holds that value."
+    problems:
+      - csharp-variables-basics
+      - csharp-variables-why-name
+      - csharp-variables-read
+      - csharp-variables-update
+      - csharp-variables-reuse
+final: csharp-variables-explain
+summary: |
+  A variable stores a value under a name so later lines can reuse it.
+  **Next:** Practice declaring variables, then continue to the next lesson.
+```
+
+Each knowledge point needs one `lesson_only` self-explanation question about its worked example. That question does not count toward reviews. Each dimension listed on an authored concept needs at least 5 review questions. Those questions use role `review`, `core`, `practice`, `transfer`, or `basics`, and they are not `lesson_only` and not templates. The lesson `final` is type `explain` with role `core`, and it must not appear in a knowledge point `problems` list. The exercise sample below is only the first two questions. Add the remaining review questions, the other knowledge-point problems, and the final explain exercise before export.
+
+```yaml
+# exercises/csharp-variables.yaml
+concept: csharp-variables
+exercises:
+  - id: csharp-variables-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What does a variable store?"
+    hints: []
+    solution: "It stores a value under a name."
+    options:
+      - { id: a, text: "A value under a name", correct: true, feedback: "Later lines read that name." }
+      - { id: b, text: "Only the file name", correct: false, feedback: "The file name is not the stored value.", category: misunderstood_definition }
+  - id: csharp-variables-why-name
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why print apples instead of typing 3 again?"
+    hints: []
+    solution: "The name still holds the stored value, so the print uses the same 3."
+    options:
+      - { id: a, text: "The name still holds the stored value", correct: true, feedback: "Printing the name reads the value that was assigned." }
+      - { id: b, text: "Print can only show names", correct: false, feedback: "Print can show a number directly. The name is used so the stored value stays in one place.", category: incorrect_reasoning }
+```
+
+Write negative numbers in maths, such as `$-1$`. Do not write `-1` in plain text in a multiple-choice option. Inline code and fenced code are ignored by that check, so `return -1;` is fine. Wrap maths such as `x_1` in `$…$`. Keep the rest of the field list in the content format notes that follow.
+
 ## Extend an existing course through MCP
 
 A request like “Can we extend this course to cover harmonic drives?” is enough to start planning.

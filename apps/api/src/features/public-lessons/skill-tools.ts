@@ -84,7 +84,8 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
       probes: z.array(evidenceProbe).min(1).max(8),
     }),
     write,
-    async (learner, body) => presentSkillMapResult(await learner.updateSkillEvidence({ body })),
+    async (learner, body) =>
+      presentSkillMapResult(await learner.updateSkillEvidence({ body }), 'practice'),
   );
   tool(
     'read_skill_map',

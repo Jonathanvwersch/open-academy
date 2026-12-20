@@ -15,6 +15,9 @@ const diagnosticGuidance =
 const teachingStartGuidance =
   'Show this skill map, then ask the first practice question on the top teachFirst skill. Mention in passing that they can ask for a full course or switch skills anytime. Do not pause for another menu. If the learner wants Socratic tutoring, ask first even when a skill is still new. After every learner answer, call update_skill_evidence with this diagnosticId so the practice is saved to their skill map and spaced-review schedule. A level rises only when this result says it changed.';
 
+const practiceGuidance =
+  'Briefly acknowledge the answer, note any level change this result reports, and ask the next practice question on the top teachFirst skill. After every learner answer, call update_skill_evidence with this diagnosticId. Do not pause for another menu. A level rises only when this result says it changed.';
+
 const courseGuidance =
   'Show this skill map and any level change. Follow each skill teachingMode, and if the learner wants Socratic tutoring ask first. If they are stuck or ask to be told, explain with a worked example. A level rises only after two demonstrated answers, including one unaided answer on a later day or in review. A poor review lowers a level by one.';
 
@@ -36,19 +39,25 @@ type SkillMapBody = {
   [key: string]: unknown;
 };
 
-export function presentSkillMapForMcp(body: unknown): unknown {
+export function presentSkillMapForMcp(
+  body: unknown,
+  moment: 'save' | 'practice' | 'read' = 'read',
+): unknown {
   if (!isSkillMap(body)) return body;
   const remapExplain = body.kind === 'diagnostic' && body.complete === true;
   return {
     ...body,
     skills: body.skills?.map((skill) => presentSkill(skill, remapExplain)),
-    guidance: mcpGuidance(body),
+    guidance: mcpGuidance(body, moment),
   };
 }
 
-export function presentSkillMapResult(result: EngineResult): EngineResult {
+export function presentSkillMapResult(
+  result: EngineResult,
+  moment: 'save' | 'practice' | 'read' = 'read',
+): EngineResult {
   if (result.status >= 400) return result;
-  return { ...result, body: presentSkillMapForMcp(result.body) };
+  return { ...result, body: presentSkillMapForMcp(result.body, moment) };
 }
 
 function presentSkill(skill: SkillRow, remapExplain: boolean): SkillRow {
@@ -63,16 +72,15 @@ function teachingMode(value: string | undefined, remapExplain: boolean): Teachin
   return remapExplain ? 'socratic' : 'explain';
 }
 
-function mcpGuidance(body: SkillMapBody) {
+function mcpGuidance(body: SkillMapBody, moment: 'save' | 'practice' | 'read') {
   if (body.kind === 'course') return courseGuidance;
   if (body.complete !== true) return diagnosticGuidance;
+  const start = moment === 'practice' ? practiceGuidance : teachingStartGuidance;
   const changes = (body.changes ?? []).flatMap((change) => {
     if (!change.label) return [];
     return [`${change.label} went from ${score(change.from)} to ${score(change.to)}`];
   });
-  return changes.length > 0
-    ? `${teachingStartGuidance} Level changes. ${changes.join('. ')}.`
-    : teachingStartGuidance;
+  return changes.length > 0 ? `${start} Level changes. ${changes.join('. ')}.` : start;
 }
 
 function score(value: number | null | undefined) {
