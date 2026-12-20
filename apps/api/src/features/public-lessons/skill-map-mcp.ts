@@ -73,6 +73,11 @@ function teachingMode(value: string | undefined, remapExplain: boolean): Teachin
 }
 
 function mcpGuidance(body: SkillMapBody, moment: 'save' | 'practice' | 'read') {
+  if (body.kind === 'empty') {
+    return typeof body.guidance === 'string' && body.guidance
+      ? body.guidance
+      : 'No skill map is saved yet. Ask what the learner wants to study, then start a skill diagnostic or pick a course.';
+  }
   if (body.kind === 'course') return courseGuidance;
   if (body.complete !== true) return diagnosticGuidance;
   const start = moment === 'practice' ? practiceGuidance : teachingStartGuidance;

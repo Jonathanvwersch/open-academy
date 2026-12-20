@@ -110,7 +110,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_progress',
     'View study progress',
-    'Call this when a returning learner starts a study chat, asks what is due, or wants to pick up where they left off. It covers courses, skill maps, due reviews, and saved private lessons or drafts. Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The plan and reviews views share one due-review count and include due and overdue private-lesson reviews in privateLessons. Open one with open_draft. The skills view includes each level, any recent drop or rise, and the teachingMode to use. nextStep is a short recommendation. Unstarted enrollments are enrolled rather than active.',
+    'Call this when a returning learner starts a study chat, asks what is due, or wants to pick up where they left off. It covers courses, skill maps, due reviews, and saved private lessons or drafts. Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The plan and reviews views share one due-review count and include due and overdue private-lesson reviews in privateLessons. Open one with open_draft. The skills view includes each level, any recent drop or rise, and the teachingMode to use. When no course is active, it returns the latest saved diagnostic or an empty map. nextStep is a short recommendation. Unstarted enrollments are enrolled rather than active.',
     z.strictObject({
       view: z
         .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings', 'skills'])

@@ -1,8 +1,8 @@
 import type { ContentIndex } from '../course/types.js';
-import { courseFoundations } from '../graph/prerequisites.js';
 import { type PlacementState, placementConceptIds } from '../placement/placement.js';
 import { localDateKey } from '../progress/xp.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
+import { asLevel, completedDiagnostics, courseSkillMap } from './course-map.js';
 import {
   assertDiagnosticProbes,
   explainSkillRejection,
@@ -14,16 +14,12 @@ import {
   applyEvidenceLevels,
   type GaugedSkill,
   gaugeSkills,
-  type SkillLevel,
-  skillLevelLabel,
   skillMapText,
   stampSkillLevels,
   startingKnowledge,
   teachFirst,
-  teachingGuidance,
-  teachingMode,
-  topicSkillLevel,
 } from './gauge.js';
+import type { SkillLevelChange, SkillMapPayload, SkillMapSkill } from './payload.js';
 import { applySkillSeed, skillSeeds } from './placement.js';
 import {
   normalizeCourseIdInput,
@@ -35,42 +31,8 @@ import {
   updateSkillEvidenceInput,
 } from './schema.js';
 
+export type { SkillLevelChange, SkillMapPayload, SkillMapSkill } from './payload.js';
 export { SkillDiagnosticError };
-
-export interface SkillLevelChange {
-  id: string;
-  label: string;
-  from: SkillLevel | null;
-  to: SkillLevel | null;
-}
-
-export interface SkillMapSkill {
-  id: string;
-  label: string;
-  level: SkillLevel | null;
-  labelText: string;
-  teachingMode: GaugedSkill['teachingMode'];
-  teachingGuidance: string;
-  topicId?: string;
-  note?: string;
-  previousLevel?: SkillLevel | null;
-}
-
-export interface SkillMapPayload {
-  kind: 'diagnostic' | 'course';
-  diagnosticId?: string;
-  topic: string;
-  courseId?: string;
-  phase?: 'diagnostic' | 'teaching';
-  complete?: boolean;
-  map: string;
-  skills: SkillMapSkill[];
-  teachFirst: Array<{ id: string; label: string; level: SkillLevel | null }>;
-  startingKnowledge: string;
-  questionsAsked?: number;
-  guidance: string;
-  changes?: SkillLevelChange[];
-}
 
 const diagnosticGuidance =
   'Do not teach, hint, or work an example yet. Ask the next question, from easy to hard, and wait for the learner. Then call save_skill_diagnostic again with every diagnostic answer so far.';
@@ -306,8 +268,9 @@ export async function readSkillMap(
     return view(match.id, match.state);
   }
   const courseId = input.data.courseId ?? activeCourseId ?? undefined;
-  if (!courseId) throw new SkillDiagnosticError('No skill map yet.');
-  return courseSkillMap(store, userId, content, courseId);
+  if (courseId) return courseSkillMap(store, userId, content, courseId);
+  const latest = await latestSkillDiagnostic(store, userId);
+  return latest ? view(latest.id, latest.state) : emptySkillMap();
 }
 
 export async function seedPlacementState(
@@ -353,112 +316,20 @@ export function presentSkillDiagnostic(value: unknown, id: string): SkillMapPayl
   return view(id, state.data);
 }
 
-async function courseSkillMap(
-  store: PlacementReviewStore,
-  userId: string,
-  content: ContentIndex,
-  courseId: string,
-): Promise<SkillMapPayload> {
-  const course = content.coursesById.get(courseId);
-  if (!course) {
-    throw new SkillDiagnosticError('Course not found. Use list_courses to find a course ID.');
+async function findTopicDiagnostic(store: PlacementReviewStore, userId: string, topic: string) {
+  const needle = topic.trim().toLowerCase();
+  for (const diagnostic of await skillDiagnostics(store, userId)) {
+    if (diagnostic.state.topic.trim().toLowerCase() === needle) return diagnostic;
   }
-  const [records, diagnostics] = await Promise.all([
-    store.listMastery(userId),
-    completedDiagnostics(store, userId),
-  ]);
-  const topicIds = [
-    ...course.units.flatMap((unit) => unit.concepts),
-    ...courseFoundations(content, course.id).map((concept) => concept.id),
-  ];
-  const seen = new Set<string>();
-  const skills: SkillMapSkill[] = [];
-  for (const topicId of topicIds) {
-    if (seen.has(topicId)) continue;
-    seen.add(topicId);
-    const concept = content.conceptsById.get(topicId);
-    if (!concept || concept.status === 'stub') continue;
-    const level = mergedTopicLevel(records, concept.dimensions, diagnostics, topicId);
-    if (level === null) continue;
-    const mode = teachingMode(level);
-    const change = diagnostics.flatMap((diagnostic) =>
-      (diagnostic.state.lastChanges ?? []).filter(
-        (item) =>
-          diagnostic.state.skills.find((skill) => skill.id === item.id)?.topicId === topicId,
-      ),
-    )[0];
-    skills.push({
-      id: topicId,
-      label: concept.title,
-      level,
-      labelText: skillLevelLabel(level),
-      teachingMode: mode,
-      teachingGuidance: teachingGuidance(mode),
-      ...(change && change.from !== level ? { previousLevel: asLevel(change.from) } : {}),
-    });
-  }
-  const gauged = skills.map((skill) => ({
-    id: skill.id,
-    label: skill.label,
-    level: skill.level,
-    labelText: skill.labelText,
-    teachingMode: skill.teachingMode,
-    teachingGuidance: skill.teachingGuidance,
-  }));
-  return {
-    kind: 'course',
-    courseId,
-    topic: course.title,
-    map: skills.length ? skillMapText(course.title, gauged) : '',
-    skills,
-    teachFirst: teachFirst(gauged).map(({ id, label, level }) => ({ id, label, level })),
-    startingKnowledge: startingKnowledge(course.title, gauged),
-    guidance:
-      'Show this skill map and any level change. Follow each skill’s teachingMode. A level rises only after two demonstrated answers, including one unaided answer on a later day or in review. A poor review lowers a level by one.',
-  };
+  return undefined;
 }
 
-function asLevel(value: number | null): SkillLevel | null {
-  if (value === null || value < 0 || value > 5) return null;
-  return value as SkillLevel;
+async function latestSkillDiagnostic(store: PlacementReviewStore, userId: string) {
+  return (await skillDiagnostics(store, userId))[0];
 }
 
-function mergedTopicLevel(
-  records: Awaited<ReturnType<PlacementReviewStore['listMastery']>>,
-  dimensions: readonly string[],
-  diagnostics: readonly { id: string; state: SkillDiagnosticState }[],
-  topicId: string,
-): SkillLevel | null {
-  const mastery = topicSkillLevel(
-    records.filter((record) => record.conceptId === topicId),
-    dimensions,
-  );
-  const matched = diagnostics.flatMap((diagnostic) =>
-    gaugeSkills(diagnostic.state.skills, diagnostic.state.probes).flatMap((skill) =>
-      skill.topicId === topicId && skill.level !== null ? [skill] : [],
-    ),
-  );
-  const diagnostic =
-    matched.length > 0
-      ? (Math.min(...matched.map((skill) => skill.level ?? 0)) as SkillLevel)
-      : null;
-  const reviewed = diagnostics.some((diagnostic) =>
-    diagnostic.state.probes.some(
-      (probe) =>
-        probe.phase === 'review' &&
-        probe.skillIds.some(
-          (id) => diagnostic.state.skills.find((skill) => skill.id === id)?.topicId === topicId,
-        ),
-    ),
-  );
-  if (reviewed && diagnostic !== null) return diagnostic;
-  if (mastery === null) return diagnostic;
-  if (diagnostic === 5 && mastery >= 4) return 5;
-  return mastery;
-}
-
-async function completedDiagnostics(store: PlacementReviewStore, userId: string) {
-  const runs = await store.listDiagnosticRuns(userId, { status: 'completed' });
+async function skillDiagnostics(store: PlacementReviewStore, userId: string) {
+  const runs = await store.listDiagnosticRuns(userId, {});
   return runs.flatMap((run) => {
     if (run.kind !== 'skill_map') return [];
     const state = skillDiagnosticStateSchema.safeParse(run.state);
@@ -466,17 +337,17 @@ async function completedDiagnostics(store: PlacementReviewStore, userId: string)
   });
 }
 
-async function findTopicDiagnostic(store: PlacementReviewStore, userId: string, topic: string) {
-  const needle = topic.trim().toLowerCase();
-  const runs = await store.listDiagnosticRuns(userId, {});
-  for (const run of runs) {
-    if (run.kind !== 'skill_map') continue;
-    const state = skillDiagnosticStateSchema.safeParse(run.state);
-    if (state.success && state.data.topic.trim().toLowerCase() === needle) {
-      return { id: run.id, state: state.data };
-    }
-  }
-  return undefined;
+function emptySkillMap(): SkillMapPayload {
+  return {
+    kind: 'empty',
+    topic: 'No skill map yet',
+    map: '',
+    skills: [],
+    teachFirst: [],
+    startingKnowledge: 'No skill map is saved yet.',
+    guidance:
+      'No skill map is saved yet. Ask what the learner wants to study, then start a skill diagnostic or pick a course.',
+  };
 }
 
 async function loadOwned(store: PlacementReviewStore, userId: string, id: string) {

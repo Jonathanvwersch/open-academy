@@ -307,3 +307,66 @@ test('readSkillMap accepts an uppercase or padded course id', async () => {
   expect(upper.kind).toBe('course');
   expect(padded.courseId).toBe('fixture-course');
 });
+
+test('readSkillMap returns an empty map when no course or diagnostic is saved', async () => {
+  const map = await readSkillMap(memoryStore(), 'learner', await content, {}, null);
+  expect(map).toMatchObject({
+    kind: 'empty',
+    skills: [],
+    teachFirst: [],
+    map: '',
+  });
+  expect(map.guidance).toContain('skill diagnostic');
+});
+
+test('readSkillMap returns the latest standalone diagnostic when no course is active', async () => {
+  const store = memoryStore();
+  const index = await content;
+  const first = await saveSkillDiagnostic(store, 'learner', new Date('2026-06-01T12:00:00Z'), {
+    topic: 'Vectors',
+    skills,
+    probes,
+    complete: true,
+  });
+  const latest = await saveSkillDiagnostic(store, 'learner', new Date('2026-06-02T12:00:00Z'), {
+    topic: 'Matrices',
+    skills,
+    probes: [probes[0]],
+  });
+  const map = await readSkillMap(store, 'learner', index, {}, null);
+  expect(map).toMatchObject({
+    kind: 'diagnostic',
+    diagnosticId: latest.diagnosticId,
+    topic: 'Matrices',
+    complete: false,
+  });
+  expect(map.diagnosticId).not.toBe(first.diagnosticId);
+});
+
+test('readSkillMap still prefers the active course over a standalone diagnostic', async () => {
+  const store = memoryStore();
+  await saveSkillDiagnostic(store, 'learner', new Date('2026-06-01T12:00:00Z'), {
+    topic: 'Vectors',
+    skills,
+    probes,
+    complete: true,
+  });
+  const map = await readSkillMap(store, 'learner', await content, {}, 'fixture-course');
+  expect(map).toMatchObject({ kind: 'course', courseId: 'fixture-course' });
+});
+
+test('readSkillMap keeps explicit lookup errors for a missing diagnostic, topic, or course', async () => {
+  const store = memoryStore();
+  const index = await content;
+  await expect(
+    readSkillMap(store, 'learner', index, { diagnosticId: 'missing' }, null),
+  ).rejects.toMatchObject({ message: 'Skill diagnostic not found.' });
+  await expect(
+    readSkillMap(store, 'learner', index, { topic: 'Missing topic' }, null),
+  ).rejects.toMatchObject({ message: 'No skill diagnostic for that topic.' });
+  await expect(
+    readSkillMap(store, 'learner', index, { courseId: 'nonexistent-course-xyz' }, null),
+  ).rejects.toMatchObject({
+    message: 'Course not found. Use list_courses to find a course ID.',
+  });
+});

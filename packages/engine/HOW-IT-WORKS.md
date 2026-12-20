@@ -280,6 +280,7 @@ A quick session can gauge 4 to 10 sub-skills with 3 to 5 questions before teachi
 - "I don't know" with no correct answer is 0. A wrong attempt with no correct answer is 1. An unchecked sub-skill stays unchecked. **[Ours]**
 - Course topics use the same scale. Lesson viewing is 1. Help or a partial success is at most 3. Independent or retained mastery is 4. Level 5 comes only from an unaided edge-case or teaching answer on a skill diagnostic. A topic with an unchecked dimension is at most 2. **[Ours]**
 - A finished diagnostic can seed placement. A linked topic at 4 or 5 is known and is not asked again. A probed topic below 4 is unknown and is not asked again. Those seeded answers do not count toward the 16-question limit. A course topic linked to the diagnostic is placed out only when every sub-skill is at least 4. **[Ours]**
+- Reading the skill map with no diagnostic, topic, or course uses the active course. If no course is active, it returns the latest saved diagnostic, or an empty map when none is saved. A missing diagnostic, topic, or course id is still an error. **[Ours]**
 - The map is `name [██░░░░░░░░] 1/5 heard of it`. Two cells fill for each level. **[Ours]**
 
 ## 11. XP and streaks (`progress/`)
