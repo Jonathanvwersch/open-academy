@@ -350,9 +350,14 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
           if (a.stage === 'explain_it')
             expect(saved).toMatchObject({ explanationContinued: true, next: 'next_activity' });
         }
-      } else if (a.next === 'advance_activity')
-        await data(x, a.next, { sessionId, activityId: a.activityId, action: a.action });
-      else if (a.next === 'start_lesson_quiz' && !extraPractice) {
+      } else if (a.next === 'advance_activity') {
+        const advanced = await data(x, a.next, {
+          sessionId,
+          activityId: a.activityId,
+          action: a.action,
+        });
+        expect(advanced.next).toBe('next_activity');
+      } else if (a.next === 'start_lesson_quiz' && !extraPractice) {
         const practice = await data(x, 'practice_lesson_step', {
           conceptId: firstTopic,
           activityId: a.activityId,

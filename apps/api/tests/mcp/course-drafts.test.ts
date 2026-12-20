@@ -82,6 +82,9 @@ test('an author can revise, preview and export private course drafts', async () 
     expect(Object.values(source.files).join(' ')).toContain('One centimetre represents one metre.');
     expect((await call(x, 'export_course', converted)).isError).toBe(true);
     let saved = await data(x, 'save_course_draft', { title: 'Fixture course', files: {} });
+    expect(saved.issues.length).toBeGreaterThan(0);
+    expect(saved.nextStep).toContain('save_course_draft');
+    expect(saved.nextStep).toContain('existing');
     expect((await call(x, 'export_course', saved)).isError).toBe(true);
     const entries = await readdir(dir, { recursive: true, withFileTypes: true });
     const files: Record<string, string> = {};
@@ -98,6 +101,9 @@ test('an author can revise, preview and export private course drafts', async () 
         files: { [path]: source },
       });
     }
+    expect(saved.issues).toEqual([]);
+    expect(saved.nextStep).toContain('preview_course');
+    expect(saved.nextStep).toContain('publish_course');
     expect(
       (await call(x, 'save_course_draft', { title: 'Stale', existing: initial, files: {} }))
         .isError,
