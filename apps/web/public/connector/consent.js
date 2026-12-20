@@ -73,7 +73,11 @@ form.addEventListener('submit', async (event) => {
         } else {
           status.textContent = 'Returning to your AI app…';
         }
-        await animateDoor('entered', 1000);
+        const entering = animateDoor('entered', 1000);
+        if (connectedPanel && /^cursor:\/\//i.test(result.redirect)) {
+          await new Promise((resolve) => window.setTimeout(resolve, 6000));
+        }
+        await entering;
       }
       if (
         approved &&

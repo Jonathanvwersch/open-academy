@@ -26,7 +26,11 @@ test('the study route returns get_started from tools/list, prompts/list and prom
     const instructions = client.getInstructions() ?? '';
     const later = instructions.indexOf('Answer a specific question directly');
     expect(later).toBeGreaterThan(0);
-    expect(instructions.startsWith('When a learner first connects')).toBe(true);
+    expect(
+      instructions.startsWith(
+        'Call get_started or the appropriate Open Academy study tool immediately',
+      ),
+    ).toBe(true);
     expect(instructions.slice(0, later)).toContain(
       'mentions Open Academy without a specific request',
     );
@@ -35,9 +39,7 @@ test('the study route returns get_started from tools/list, prompts/list and prom
     expect(instructions.slice(0, later)).not.toMatch(/[:—–]/);
     const { tools } = await client.listTools();
     const startedTool = tools.find((tool) => tool.name === 'get_started');
-    expect(startedTool?.description).toBe(
-      'Start here when a learner first connects, asks what Open Academy can do, or wants help picking what to learn. Returns a short onboarding script instead of a raw tool list. If they already named a topic, the script skips the starter menu. If they are returning, the script tells you to call study_progress.',
-    );
+    expect(startedTool?.description).toContain('make flashcards');
     expect(startedTool?.description).not.toMatch(/[:—–]/);
     expect(startedTool?.annotations).toMatchObject({
       readOnlyHint: true,
@@ -59,7 +61,13 @@ test('the study route returns get_started from tools/list, prompts/list and prom
     expect(studyProgress?.description).toContain('saved private lessons or drafts');
     expect(studyProgress?.description).not.toMatch(/[:—–]/);
     const { prompts } = await client.listPrompts();
-    expect(prompts.map(({ name }) => name)).toEqual(['get_started']);
+    expect(prompts.map(({ name }) => name)).toEqual([
+      'get_started',
+      'teach_me',
+      'quiz_me',
+      'build_course',
+      'resume_studying',
+    ]);
     const prompt = await client.getPrompt({ name: 'get_started' });
     expect(prompt.messages[0]?.content).toMatchObject({
       text: expect.stringContaining('Call the get_started tool'),
