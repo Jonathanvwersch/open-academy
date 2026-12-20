@@ -4,7 +4,11 @@ import { expect, test } from 'vitest';
 import { loadContent } from '../../content/load.js';
 import { createPublicLessonsMcp } from './mcp.js';
 import type { StudyAccess } from './study-activity.js';
-import { courseProgressState, courseProgressStatus } from './study-progress-view.js';
+import {
+  courseProgressState,
+  courseProgressStatus,
+  presentStudyProgress,
+} from './study-progress-view.js';
 
 const fixture = loadContent('tests/fixtures/content');
 const ok = (body: unknown) => ({ status: 200 as const, body });
@@ -383,6 +387,44 @@ test('plan and reviews include duePrivateLessons in shared count and nextStep', 
   } finally {
     await client.close();
   }
+});
+
+test('progress view tells a learner with no courses how to start', async () => {
+  const learner = {
+    progressSummary: async () =>
+      ok({
+        topicsDone: 0,
+        topicsTotal: 0,
+        studyTimeHours: 0,
+        subjects: [],
+        streakDays: 0,
+      }),
+  } as unknown as EngineLearner;
+  const presented = await presentStudyProgress(learner, 'progress');
+  expect(presented.status).toBe(200);
+  expect(presented.body).toMatchObject({
+    subjects: [],
+    topicsTotal: 0,
+    nextStep:
+      'No courses are started yet. Ask what the learner wants to study, then call list_courses or start a skill diagnostic.',
+  });
+  expect(String((presented.body as { nextStep: string }).nextStep)).not.toContain(
+    'Continue the course with the least progress.',
+  );
+  expect(String((presented.body as { nextStep: string }).nextStep)).not.toMatch(/[:—–]/);
+
+  const started = {
+    progressSummary: async () =>
+      ok({
+        topicsDone: 1,
+        topicsTotal: 8,
+        subjects: [{ id: 'ai', title: 'AI', courses: [] }],
+      }),
+  } as unknown as EngineLearner;
+  const continued = await presentStudyProgress(started, 'progress');
+  expect(continued.body).toMatchObject({
+    nextStep: 'Continue the course with the least progress.',
+  });
 });
 
 function course(

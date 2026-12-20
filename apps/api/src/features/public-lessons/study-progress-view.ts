@@ -112,7 +112,10 @@ export async function presentStudyProgress(
     settings: () => learner.settings(),
     skills: () => learner.readSkillMap({}),
   }[view]();
-  return withNextStep(result, genericNextStep[view]);
+  return withNextStep(
+    result,
+    view === 'progress' ? progressNextStep(result) : genericNextStep[view],
+  );
 }
 
 const genericNextStep = {
@@ -413,6 +416,16 @@ function explainUnknownCourse(result: EngineResult): EngineResult {
     return result;
   }
   return { ...result, body: { ...result.body, error: unknownCourseMessage } };
+}
+
+function progressNextStep(result: EngineResult) {
+  if (result.status >= 400 || !isRecord(result.body)) return genericNextStep.progress;
+  const subjects = result.body.subjects;
+  const topicsTotal = numberField(result.body, 'topicsTotal');
+  if ((Array.isArray(subjects) && subjects.length === 0) || topicsTotal === 0) {
+    return 'No courses are started yet. Ask what the learner wants to study, then call list_courses or start a skill diagnostic.';
+  }
+  return genericNextStep.progress;
 }
 
 function withNextStep(result: EngineResult, nextStep: string): EngineResult {

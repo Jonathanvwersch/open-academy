@@ -50,21 +50,29 @@ test('an unfinished diagnostic still waits for the next question', () => {
 });
 
 test('practice results still require update_skill_evidence and keep faded or socratic modes', () => {
-  const presented = presentSkillMapForMcp({
-    kind: 'diagnostic',
-    complete: true,
-    skills: [
-      { ...explainSkill, teachingMode: 'faded', level: 3 },
-      { ...explainSkill, id: 'proofs', teachingMode: 'socratic', level: 4 },
-    ],
-    changes: [{ label: 'Locks', from: 1, to: 3 }],
-    guidance: 'Record practice with update_skill_evidence',
-  }) as {
+  const presented = presentSkillMapForMcp(
+    {
+      kind: 'diagnostic',
+      complete: true,
+      skills: [
+        { ...explainSkill, teachingMode: 'faded', level: 3 },
+        { ...explainSkill, id: 'proofs', teachingMode: 'socratic', level: 4 },
+      ],
+      changes: [{ label: 'Locks', from: 1, to: 3 }],
+      guidance: 'Record practice with update_skill_evidence',
+    },
+    'practice',
+  ) as {
     guidance: string;
     skills: Array<{ teachingMode: string; teachingGuidance: string }>;
   };
   expect(presented.skills.map((skill) => skill.teachingMode)).toEqual(['faded', 'socratic']);
+  expect(presented.guidance).toContain('Briefly acknowledge the answer');
+  expect(presented.guidance).toContain('next practice question');
+  expect(presented.guidance).toContain('teachFirst');
   expect(presented.guidance).toContain('Locks went from 1/5 to 3/5');
   expect(presented.guidance).toContain('update_skill_evidence');
+  expect(presented.guidance).toContain('Do not pause for another menu');
+  expect(presented.guidance).not.toContain('first practice question');
   expect(presented.guidance).not.toMatch(/[:—–]/);
 });

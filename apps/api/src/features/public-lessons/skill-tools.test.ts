@@ -82,6 +82,17 @@ test('save_skill_diagnostic returns practice-first guidance and asks for update_
       teachingGuidance: expect.stringContaining('worked example'),
     });
     expect(saved.guidance).not.toMatch(/[:—–]/);
+
+    const practiced = await data(client, 'update_skill_evidence', {
+      diagnosticId: '11111111-1111-4111-8111-111111111111',
+      probes: [{ skillIds: ['locks'], demonstrates: 2, result: 'correct', help: 'none' }],
+    });
+    expect(practiced.guidance).toContain('Briefly acknowledge the answer');
+    expect(practiced.guidance).toContain('next practice question');
+    expect(practiced.guidance).toContain('update_skill_evidence');
+    expect(practiced.guidance).toContain('Do not pause for another menu');
+    expect(practiced.guidance).not.toContain('first practice question');
+    expect(practiced.guidance).not.toMatch(/[:—–]/);
   } finally {
     await client.close();
   }

@@ -54,6 +54,9 @@ describe('public discovery files', () => {
     expect(firstCourse).toContain('academy://guides/build-a-course');
     expect(firstCourse).toContain('course_authoring_guide');
     expect(firstCourse).toContain('delete_draft');
+    expect(firstCourse).toContain('MCP course pack YAML reference');
+    expect(firstCourse).toContain('terms: []');
+    expect(firstCourse).toContain('knowledge_points');
     const proseOnly = firstCourse
       .replace(/```[\s\S]*?```/g, '')
       .replace(/`[^`]*`/g, '')
