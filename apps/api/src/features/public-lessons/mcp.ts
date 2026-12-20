@@ -13,6 +13,7 @@ import {
   studyMcpRequestBodyLimit,
 } from './mcp-body-limit.js';
 import { guestServerInstructions, studyServerInstructions } from './mcp-instructions.js';
+import { listLessonsHandoff } from './next-lesson-handoff.js';
 import { readPublicLesson } from './read-public-lesson.js';
 import { registerSignUpTool } from './sign-up.js';
 import { registerSkillTools } from './skill-tools.js';
@@ -49,6 +50,16 @@ const lessonsOutput = z.object({
   lessons: z.array(z.object({ courseId: id, unit: z.string(), lessonId: id, title: z.string() })),
   nextOffset: z.int().nullable(),
   hint: z.string().optional(),
+  nextLesson: z
+    .object({
+      lessonId: id,
+      conceptId: id,
+      title: z.string(),
+      courseId: id,
+    })
+    .optional(),
+  next: z.string().optional(),
+  arguments: z.record(z.string(), z.unknown()).optional(),
 });
 const lessonOutput = z.object({
   lessonId: id,
@@ -183,7 +194,7 @@ export function createPublicLessonsMcp(
           outputSchema: lessonsOutput,
           _meta: security,
           description:
-            'Find published lessons by title, description, unit, course, or ID, or browse a course in unit order. courseId is case-insensitive. An empty search includes a hint with close matches or a way to study the topic anyway. Use nextOffset to see more results.',
+            'Find published lessons by title, description, unit, course, or ID, or browse a course in unit order. courseId is case-insensitive. An empty search includes a hint with close matches or a way to study the topic anyway. Use nextOffset to see more results. When lessons match, nextLesson names the first result and next names the tool that starts it.',
           inputSchema: z.strictObject({
             courseId: id.optional(),
             query: z.string().trim().min(1).max(160).optional(),
@@ -214,6 +225,7 @@ export function createPublicLessonsMcp(
               })),
             nextOffset: end < found.matches.length ? end : null,
             ...(found.matches.length === 0 && found.hint ? { hint: found.hint } : {}),
+            ...listLessonsHandoff(found.matches[offset], Boolean(study)),
           };
           return { ...textResult(JSON.stringify(page)), structuredContent: page };
         },
