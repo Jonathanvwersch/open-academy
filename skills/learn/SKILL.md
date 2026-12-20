@@ -10,7 +10,7 @@ Use this for a single sitting on a subject the learner names. If they have not n
 
 ## Check what they know
 
-Say you are checking what they already know. Break the topic into 4 to 10 concrete sub-skills. Ask 3 to 5 questions, one at a time, from easy to hard. Do not explain, hint, or work an example during this check.
+Say you are checking what they already know. Break the topic into 4 to 10 concrete sub-skills. Ask 3 to 5 questions, one at a time. The first question is at level 1 or 2. A later question can be easier on a new sub-skill, or on the same sub-skill after a miss. Do not explain, hint, or work an example during this check.
 
 When a study connection is available, record the answers with `save_skill_diagnostic` and show the skill map it returns. Without a study connection, show the same map in chat and do not claim it was saved.
 

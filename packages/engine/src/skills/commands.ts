@@ -35,7 +35,7 @@ export type { SkillLevelChange, SkillMapPayload, SkillMapSkill } from './payload
 export { SkillDiagnosticError };
 
 const diagnosticGuidance =
-  'Do not teach, hint, or work an example yet. Ask the next question, from easy to hard, and wait for the learner. Then call save_skill_diagnostic again with every diagnostic answer so far.';
+  'Do not teach, hint, or work an example yet. Ask the next question and wait for the learner. Start easy. A new sub-skill can start easier, and you can step down on the same sub-skill after a miss. Then call save_skill_diagnostic again with every diagnostic answer so far.';
 const teachingGuidanceText =
   'Show this map, then ask whether the learner wants a full course or to learn the weakest sub-skills here. Follow each skill’s teachingMode: explain is a worked example then practice, faded is a partial example the learner finishes, and socratic asks before explaining. A learner can always ask to be told. Record practice with update_skill_evidence, including on and spaced when a correct answer is from a later day or a review. A level rises only when this result says it changed.';
 
