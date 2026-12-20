@@ -1,0 +1,152 @@
+import { randomUUID } from 'node:crypto';
+import { readdir, readFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import { eq } from 'drizzle-orm';
+import { afterAll, expect, test } from 'vitest';
+import { createApp } from '../../src/app.js';
+import { env } from '../../src/config.js';
+import { loadContent } from '../../src/content/load.js';
+import { createDb } from '../../src/db/client.js';
+import { mcpGrants, users } from '../../src/db/schema.js';
+import { repositoryPath } from '../../src/paths.js';
+import { createTestGoogle } from '../auth/google-fixture.js';
+import { call, connect, data, removeTestConnections } from './study-client.js';
+
+const db = createDb(env.TEST_DATABASE_URL);
+afterAll(async () => {
+  await removeTestConnections(db);
+  await db.$client.end();
+});
+
+async function fixtureFiles() {
+  const dir = repositoryPath('tests', 'fixtures', 'content');
+  const entries = await readdir(dir, { recursive: true, withFileTypes: true });
+  const files: Record<string, string> = {};
+  for (const entry of entries.filter((entry) => entry.isFile() && entry.name.endsWith('.yaml'))) {
+    const path = join(entry.parentPath, entry.name);
+    files[relative(dir, path)] = await readFile(path, 'utf8');
+  }
+  return files;
+}
+
+async function signInGuest(
+  app: ReturnType<typeof createApp>,
+  google: Awaited<ReturnType<typeof createTestGoogle>>,
+  subject: string,
+  guestCookie: string,
+) {
+  const challenge = await app.request('/api/auth/google/challenge', { method: 'POST' });
+  expect(challenge.status).toBe(200);
+  const { nonce } = (await challenge.json()) as { nonce: string };
+  const challengeCookie = challenge.headers.getSetCookie()[0]?.split(';')[0] ?? '';
+  const result = await app.request('/api/auth/google', {
+    method: 'POST',
+    headers: {
+      cookie: [challengeCookie, guestCookie].filter(Boolean).join('; '),
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({
+      nonce,
+      credential: await google.token(nonce, subject),
+      intent: 'signin',
+    }),
+  });
+  expect(result.status).toBe(200);
+  expect(await result.json()).toMatchObject({ ok: true, switchedLearner: false });
+  const cookie = result.headers
+    .getSetCookie()
+    .find((value) => value.startsWith('academy_session='))
+    ?.split(';')[0];
+  if (!cookie) throw new Error('Missing signed-in browser session');
+  return cookie;
+}
+
+test('a guest can draft a course and keep it after a first sign-in', async () => {
+  const dir = repositoryPath('tests', 'fixtures', 'content');
+  const google = await createTestGoogle();
+  const app = createApp({
+    db,
+    auth: google.auth,
+    content: await loadContent(dir),
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const guestConnection = await connect(app);
+  const otherGuest = await connect(app);
+  const guest = await guestConnection.open();
+  const stranger = await otherGuest.open();
+  const subject = randomUUID();
+  try {
+    const guideResult = await call(guest, 'course_authoring_guide', {});
+    expect(guideResult.isError).not.toBe(true);
+    const guide = guideResult.structuredContent as { markdown: string };
+    expect(guide.markdown).toContain(
+      'A guest or signed-in learner can save, list, open, preview, and edit course drafts',
+    );
+    expect(guide.markdown).toContain('Publishing needs a signed-in account');
+    expect(guide.markdown).toContain('A first sign-in keeps them');
+    const signup = await data(guest, 'sign_up', {});
+    expect(signup).toMatchObject({
+      signedIn: false,
+      signUpUrl: expect.stringMatching(/\/login$/),
+    });
+    expect(signup.instructions).toContain('save private lessons and course drafts');
+    expect(signup.instructions).toContain('first sign-in keeps this guest profile');
+    expect(signup.instructions).not.toContain('stops working');
+    expect(signup.instructions).not.toMatch(/[:—]/);
+
+    const files = await fixtureFiles();
+    let saved = await data(guest, 'save_course_draft', { title: 'Guest maps', files });
+    expect(saved.id).toEqual(expect.any(String));
+    expect(await data(guest, 'list_drafts', {})).toContainEqual(
+      expect.objectContaining({ id: saved.id, kind: 'course', title: 'Guest maps' }),
+    );
+    expect(await data(stranger, 'list_drafts', {})).toEqual([]);
+    expect((await call(stranger, 'open_draft', { id: saved.id })).isError).toBe(true);
+    const opened = await data(guest, 'open_draft', { id: saved.id });
+    expect(opened.files).toEqual(files);
+    saved = await data(guest, 'save_course_draft', {
+      title: 'Guest maps revised',
+      existing: saved,
+      files: {},
+    });
+    expect((await data(guest, 'export_course', saved)).files).toEqual(files);
+    expect(
+      (await data(guest, 'preview_course', { ...saved, topicId: 'vectors' })).questions.length,
+    ).toBeGreaterThan(0);
+    const blocked = await call(guest, 'publish_course', saved);
+    expect(blocked.isError).toBe(true);
+    const blockedText = (blocked.content as { text: string }[])[0]?.text ?? '';
+    expect(blockedText).toContain('Your course draft is saved');
+    expect(blockedText).toContain('/login');
+    expect(blockedText).not.toContain('intent=save');
+    expect(blockedText).toContain('reconnect this app');
+    expect(blockedText.replace(/https?:\/\/\S+/g, '')).not.toMatch(/[:—]/);
+
+    const cookie = await signInGuest(app, google, subject, guestConnection.browser);
+    const [account] = await db.select().from(users).where(eq(users.googleSubject, subject));
+    expect(account?.id).toBe(guestConnection.userId);
+    expect(
+      await db.select().from(mcpGrants).where(eq(mcpGrants.userId, guestConnection.userId)),
+    ).toEqual([]);
+    await expect(call(guest, 'list_drafts', {})).rejects.toThrow('Connect your learner');
+
+    const signedIn = await connect(app, 'allow', cookie);
+    const client = await signedIn.open();
+    try {
+      expect(await data(client, 'sign_up')).toMatchObject({ signedIn: true });
+      expect(await data(client, 'list_drafts', {})).toContainEqual(
+        expect.objectContaining({ id: saved.id, kind: 'course', title: 'Guest maps revised' }),
+      );
+      expect((await data(client, 'open_draft', { id: saved.id })).files).toEqual(files);
+      const approval = await data(client, 'publish_course', saved);
+      expect(approval.approvalUrl).toContain(`/preview/${saved.revision}`);
+    } finally {
+      await client.close();
+    }
+  } finally {
+    await guest.close();
+    await stranger.close();
+    await db.delete(users).where(eq(users.googleSubject, subject));
+  }
+}, 60000);

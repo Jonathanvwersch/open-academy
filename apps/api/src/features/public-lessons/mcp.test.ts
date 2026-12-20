@@ -58,7 +58,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(client.getInstructions()).toContain('Answer a specific question directly');
       expect(client.getInstructions()).toContain('with no clear time horizon');
       expect(client.getInstructions()).toContain('Keep quick sessions in chat by default');
-      expect(client.getInstructions()).toContain('call sign_up first');
+      expect(client.getInstructions()).toContain('guest study connection can save course drafts');
       expect(client.getInstructions()).toContain('Reading does not save progress');
       expect(client.getInstructions()).not.toContain('save_skill_diagnostic');
       expect(client.getInstructions()).not.toContain('submit_answer');
@@ -276,9 +276,13 @@ test('sign_up confirms a Google account and sends a guest to create one', async 
     const guestSignup = JSON.parse(
       ((await guest.callTool({ name: 'sign_up', arguments: {} })).content as { text: string }[])[0]
         ?.text ?? '',
-    ) as { signUpUrl: string };
+    ) as { signUpUrl: string; instructions: string };
     expect(new URL(guestSignup.signUpUrl).pathname).toBe('/login');
     expect(new URL(guestSignup.signUpUrl).search).toBe('');
+    expect(guestSignup.instructions).toContain('save private lessons and course drafts');
+    expect(guestSignup.instructions).toContain('first sign-in keeps this guest profile');
+    expect(guestSignup.instructions).not.toContain('stops working');
+    expect(guestSignup.instructions).not.toMatch(/[:—]/);
     const saved = JSON.parse(
       (
         (await account.callTool({ name: 'sign_up', arguments: {} })).content as { text: string }[]

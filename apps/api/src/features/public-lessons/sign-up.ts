@@ -41,10 +41,11 @@ const publicInstructions = [
 
 const guestInstructions = [
   'You are connected as a guest.',
-  'Open the sign-up link and sign in with Google to create an account or link one you already have.',
-  'A first sign-in creates an account.',
+  'You can save private lessons and course drafts on this guest profile.',
+  'Publishing a course needs a signed-in account.',
+  'Open the sign-up link and sign in with Google to create an account or open one you already have.',
+  'A first sign-in keeps this guest profile, including saved drafts and study progress.',
   'Then reconnect this app so it uses your account.',
-  'The current guest connection stops working after you sign up.',
 ].join(' ');
 
 const signedInInstructions =
@@ -76,7 +77,7 @@ export function registerSignUpTool(
     {
       title: account ? 'Sign up or confirm your account' : 'Sign up to save progress',
       description: account
-        ? 'Confirm this connection already belongs to a Google account, or return the link a guest needs to create one. After a guest signs in, they must reconnect this app so it uses their account.'
+        ? 'Confirm this connection already belongs to a Google account, or return the link a guest needs to create one. Guests can save course drafts. A first sign-in keeps those drafts. After a guest signs in, they must reconnect this app so it uses their account.'
         : 'Return the study connection, one-click Cursor and VS Code install links, and the web sign-up page. Call this when the learner asks to save progress, resume later, or create a course. No sign-in is required.',
       inputSchema: z.strictObject({}),
       outputSchema: signUpOutput,

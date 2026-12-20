@@ -31,14 +31,21 @@ test('an author can revise, preview and export private course drafts', async () 
   });
   const guest = await (await connect(app)).open();
   try {
-    const blocked = await call(guest, 'save_course_draft', { title: 'Guest draft', files: {} });
+    const guestDraft = await data(guest, 'save_course_draft', { title: 'Guest draft', files: {} });
+    expect(guestDraft.id).toEqual(expect.any(String));
+    expect(await data(guest, 'list_drafts', {})).toContainEqual(
+      expect.objectContaining({ id: guestDraft.id, kind: 'course', title: 'Guest draft' }),
+    );
+    const blocked = await call(guest, 'publish_course', guestDraft);
     expect(blocked.isError).toBe(true);
+    expect(JSON.stringify(blocked.content)).toContain('Your course draft is saved');
     expect(JSON.stringify(blocked.content)).toContain('/login');
     expect(JSON.stringify(blocked.content)).not.toContain('intent=save');
     expect(JSON.stringify(blocked.content)).toContain('reconnect this app');
     expect(await data(guest, 'sign_up')).toMatchObject({
       signedIn: false,
       signUpUrl: expect.stringMatching(/\/login$/),
+      instructions: expect.stringContaining('saved drafts'),
     });
   } finally {
     await guest.close();

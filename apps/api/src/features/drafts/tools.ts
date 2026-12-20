@@ -9,7 +9,13 @@ import {
   learnerCourseExtensions,
   resolveCourse,
 } from './course-extensions.js';
-import { type DraftAccess, DraftError, draftLibrary, guestAuthoringMessage } from './library.js';
+import {
+  type DraftAccess,
+  DraftError,
+  draftLibrary,
+  guestAuthoringMessage,
+  guestPublishMessage,
+} from './library.js';
 import {
   enrollPublishedCourse,
   publishedCourseOutline,
@@ -108,7 +114,7 @@ export function registerDraftTools(
   tool(
     'list_drafts',
     'List saved work',
-    'List your saved lessons, their review dates, and authorized course drafts.',
+    'List your saved lessons, their review dates, and course drafts.',
     z.strictObject({}),
     true,
     () => library.list(),
@@ -221,7 +227,7 @@ export function registerDraftTools(
   tool(
     'save_course_draft',
     'Edit a private course',
-    'Requires a connection to a signed-in learner account. Before drafting, read academy://guides/build-a-course or call course_authoring_guide, and agree on the learner’s goal, starting knowledge, total study time, finish date and spaced review preference. If a skill diagnostic exists, use its levels as starting knowledge instead of asking again, go light on sub-skills at 4 or 5, and set their topic IDs so placement does not retest them. Reuse their answers. Send changed content-pack YAML files by relative path, or null to remove a file. A normal full course can be saved in one request. If a save is rejected as too large, send fewer files and continue with the returned ID and revision. Send an existing ID and revision to continue a draft. The response lists current validation issues, if any.',
+    'A guest or signed-in study connection can save a private course draft. Before drafting, read academy://guides/build-a-course or call course_authoring_guide, and agree on the learner’s goal, starting knowledge, total study time, finish date and spaced review preference. If a skill diagnostic exists, use its levels as starting knowledge instead of asking again, go light on sub-skills at 4 or 5, and set their topic IDs so placement does not retest them. Reuse their answers. Send changed content-pack YAML files by relative path, or null to remove a file. A normal full course can be saved in one request. If a save is rejected as too large, send fewer files and continue with the returned ID and revision. Send an existing ID and revision to continue a draft. The response lists current validation issues, if any. Publishing still needs a signed-in account. A first sign-in keeps saved drafts.',
     z.strictObject({ ...edit, title: z.string().trim().min(1).max(160), files: fileChanges }),
     false,
     ({ title, files, existing }) => library.course(title, files, existing?.id, existing?.revision),
@@ -245,10 +251,11 @@ export function registerDraftTools(
   tool(
     'publish_course',
     'Open publishing approval',
-    'Give the author the approval link. Only the signed-in author can publish the previewed revision from their browser.',
+    'Give the author the approval link. Only the signed-in author can publish the previewed revision from their browser. A guest draft stays saved and carries over on a first sign-in.',
     version,
     true,
     async ({ id, revision }) => {
+      if (!access.author) throw new DraftError(guestPublishMessage(origin));
       await library.checked(id, revision);
       return { approvalUrl: new URL(`/api/drafts/${id}/preview/${revision}`, origin).href };
     },

@@ -108,7 +108,7 @@ function searchHint(
 ) {
   const topic = `“${query}”`;
   const offer = guest
-    ? 'Call sign_up first to save progress or build a custom course. You can also start a 10-minute Socratic session on this topic.'
+    ? 'Call sign_up to connect the study server and save progress. A guest study connection can save a custom course draft. You can also start a 10-minute Socratic session on this topic.'
     : 'You can start a 10-minute Socratic session or build a custom course on this topic.';
   const inCourse = courseId ? ` in ${courseId}` : '';
   const elsewhere = otherCourses.length
