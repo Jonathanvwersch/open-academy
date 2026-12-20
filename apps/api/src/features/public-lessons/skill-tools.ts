@@ -90,7 +90,7 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
   tool(
     'read_skill_map',
     'Read a skill map',
-    'Read a saved quick-session diagnostic, or the 0-5 skill map for a course. Omit every argument to read the active course. Use the same scale as a quick session: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, 5 can teach it or handle an edge case. diagnosticId, courseId, and topic use the saved ids. courseId ignores case and surrounding spaces.',
+    'Read a saved quick-session diagnostic, or the 0-5 skill map for a course. Omit every argument to read the active course, or the latest saved diagnostic when no course is active. An empty map is returned when nothing is saved yet. Use the same scale as a quick session: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, 5 can teach it or handle an edge case. diagnosticId, courseId, and topic use the saved ids. courseId ignores case and surrounding spaces.',
     z.strictObject({
       diagnosticId: z.uuid().optional(),
       courseId: z.string().trim().min(1).max(80).optional(),

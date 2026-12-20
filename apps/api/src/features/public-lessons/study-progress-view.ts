@@ -114,7 +114,11 @@ export async function presentStudyProgress(
   }[view]();
   return withNextStep(
     result,
-    view === 'progress' ? progressNextStep(result) : genericNextStep[view],
+    view === 'progress'
+      ? progressNextStep(result)
+      : view === 'skills'
+        ? skillsNextStep(result)
+        : genericNextStep[view],
   );
 }
 
@@ -426,6 +430,23 @@ function progressNextStep(result: EngineResult) {
     return 'No courses are started yet. Ask what the learner wants to study, then call list_courses or start a skill diagnostic.';
   }
   return genericNextStep.progress;
+}
+
+function skillsNextStep(result: EngineResult) {
+  if (result.status >= 400 || !isRecord(result.body)) return genericNextStep.skills;
+  if (
+    result.body.kind === 'empty' ||
+    (Array.isArray(result.body.skills) &&
+      result.body.skills.length === 0 &&
+      !result.body.courseId &&
+      !result.body.diagnosticId)
+  ) {
+    return 'No skill map yet. Ask what the learner wants to study, then call list_courses or start a skill diagnostic.';
+  }
+  if (result.body.kind === 'diagnostic' && result.body.complete !== true) {
+    return 'Continue the skill diagnostic. Ask the next question from easy to hard, then save every answer so far.';
+  }
+  return genericNextStep.skills;
 }
 
 function withNextStep(result: EngineResult, nextStep: string): EngineResult {

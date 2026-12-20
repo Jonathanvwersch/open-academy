@@ -49,6 +49,23 @@ test('an unfinished diagnostic still waits for the next question', () => {
   expect(presented.guidance).not.toMatch(/[:—–]/);
 });
 
+test('an empty skill map keeps the start guidance and does not look like a diagnostic', () => {
+  const presented = presentSkillMapForMcp({
+    kind: 'empty',
+    topic: 'No skill map yet',
+    map: '',
+    skills: [],
+    teachFirst: [],
+    guidance:
+      'No skill map is saved yet. Ask what the learner wants to study, then start a skill diagnostic or pick a course.',
+  }) as { kind: string; guidance: string; skills: unknown[] };
+  expect(presented.kind).toBe('empty');
+  expect(presented.skills).toEqual([]);
+  expect(presented.guidance).toContain('start a skill diagnostic');
+  expect(presented.guidance).not.toContain('Do not teach');
+  expect(presented.guidance).not.toMatch(/[:—–]/);
+});
+
 test('practice results still require update_skill_evidence and keep faded or socratic modes', () => {
   const presented = presentSkillMapForMcp(
     {
