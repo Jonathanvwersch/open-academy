@@ -32,7 +32,6 @@ export function assertDiagnosticProbes(
       state,
     );
   }
-  let last = 0;
   probes.forEach((probe, index) => {
     if (probe.phase !== 'diagnostic') {
       throw skillFailure(
@@ -55,10 +54,12 @@ export function assertDiagnosticProbes(
         state,
       );
     }
-    if (probe.demonstrates < last) {
-      throw skillFailure('Ask diagnostic questions from easy to hard.', state);
+    if (goesBackwardOnKnownSkills(probes, index, probe)) {
+      throw skillFailure(
+        'That easier question goes backward. Ask it only on a new sub-skill, or on the same sub-skill after a miss or unknown.',
+        state,
+      );
     }
-    last = probe.demonstrates;
   });
   if (probes.length > 5) {
     throw skillFailure('A diagnostic has at most 5 questions.', state);
@@ -144,4 +145,22 @@ function diagnosticIdFrom(body: unknown): string | undefined {
   if (!body || typeof body !== 'object' || !('diagnosticId' in body)) return;
   const id = body.diagnosticId;
   return typeof id === 'string' && id.trim() ? id.trim() : undefined;
+}
+
+function goesBackwardOnKnownSkills(
+  probes: readonly SkillProbe[],
+  index: number,
+  probe: SkillProbe,
+): boolean {
+  if (probe.skillIds.length === 0) return false;
+  return probe.skillIds.every((skillId) =>
+    probes
+      .slice(0, index)
+      .some(
+        (earlier) =>
+          earlier.result === 'correct' &&
+          earlier.demonstrates > probe.demonstrates &&
+          earlier.skillIds.includes(skillId),
+      ),
+  );
 }

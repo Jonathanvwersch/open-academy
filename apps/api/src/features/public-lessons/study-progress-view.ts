@@ -453,7 +453,7 @@ function skillsNextStep(result: EngineResult) {
     return 'No skill map yet. Ask what the learner wants to study, then call list_courses or start a skill diagnostic.';
   }
   if (result.body.kind === 'diagnostic' && result.body.complete !== true) {
-    return 'Continue the skill diagnostic. Ask the next question from easy to hard, then save every answer so far.';
+    return 'Continue the skill diagnostic. Ask the next question, then save every answer so far. A new sub-skill can start easier, and you can step down after a miss.';
   }
   return genericNextStep.skills;
 }

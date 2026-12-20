@@ -39,7 +39,7 @@ If the save fails, keep the pasted levels in chat, say they were not saved, and 
 
 ## Diagnostic
 
-Say you are checking what they already know. Break the topic into 4 to 10 concrete sub-skills. Ask 3 to 5 questions, one at a time, from easy to hard. The first question is at level 1 or 2. Do not explain, hint, or work an example during this check.
+Say you are checking what they already know. Break the topic into 4 to 10 concrete sub-skills. Ask 3 to 5 questions, one at a time. The first question is at level 1 or 2. A later question can be easier on a new sub-skill, or on the same sub-skill after a miss. Do not explain, hint, or work an example during this check.
 
 Record every diagnostic answer with `save_skill_diagnostic`. Diagnostic answers use `help` `none`. Set `complete` after 3 to 5 questions. Show the returned map and start from the weakest useful sub-skill. Let the learner override.
 

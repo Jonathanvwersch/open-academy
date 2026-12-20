@@ -10,7 +10,7 @@ const teachingGuidance = {
 } as const;
 
 const diagnosticGuidance =
-  'Do not teach, hint, or work an example yet. Ask the next question, from easy to hard, and wait for the learner. Then call save_skill_diagnostic again with every diagnostic answer so far.';
+  'Do not teach, hint, or work an example yet. Ask the next question and wait for the learner. Start easy. A new sub-skill can start easier, and you can step down on the same sub-skill after a miss. Then call save_skill_diagnostic again with every diagnostic answer so far.';
 
 const teachingStartGuidance =
   'Show this skill map, then ask the first practice question on the top teachFirst skill. Mention in passing that they can ask for a full course or switch skills anytime. Do not pause for another menu. If the learner wants Socratic tutoring, ask first even when a skill is still new. After every learner answer, call update_skill_evidence with this diagnosticId so the practice is saved to their skill map and spaced-review schedule. A level rises only when this result says it changed.';
