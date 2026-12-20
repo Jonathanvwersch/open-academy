@@ -72,7 +72,8 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(script).toContain('list_courses');
   expect(script).toContain('academy://guides/build-a-course');
   expect(script).toContain('course_authoring_guide');
-  expect(script.includes('Call sign_up first')).toBe(!connected);
+  expect(script.includes('Call sign_up to get the study connection')).toBe(!connected);
+  expect(script.includes('guest study connection can save course drafts')).toBe(!connected);
   expect(script.includes('study_progress')).toBe(connected);
   expect(instructions.includes('call study_progress')).toBe(connected);
   if (connected) {

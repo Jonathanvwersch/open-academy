@@ -258,7 +258,7 @@ export function registerConnectorConsent(
                   ${
                     signedIn
                       ? html`<p>It can also create and edit courses in your account. Publishing a course still needs your approval in Open Academy.</p><p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`
-                      : html`<p class="identity">As a guest, you may lose access to your progress if you clear your browser data or switch devices.</p>`
+                      : html`<p class="identity">As a guest, you can save course drafts and study progress. Publishing a course needs a signed-in account. You may lose access to this guest profile if you clear your browser data or switch devices.</p>`
                   }
                   ${
                     showGoogle

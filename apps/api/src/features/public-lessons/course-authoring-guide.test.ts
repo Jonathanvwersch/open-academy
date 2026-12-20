@@ -14,4 +14,9 @@ test('the course authoring guide includes the MCP YAML pack reference', async ()
   expect(guide).toContain('at least 5 review questions');
   expect(guide).toContain('$-1$');
   expect(guide).toContain('authored lessons must use knowledge_points');
+  expect(guide).toContain(
+    'A guest or signed-in learner can save, list, open, preview, and edit course drafts',
+  );
+  expect(guide).toContain('Publishing needs a signed-in account');
+  expect(guide).toContain('A first sign-in keeps them');
 });

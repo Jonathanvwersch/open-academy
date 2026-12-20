@@ -138,9 +138,9 @@ test('course progress, partial settings and saved lessons follow the authorized 
       question: preview.question,
       upNext: { target: { ...saved, attempt: 5 }, question: preview.upNext.question },
     });
-    expect((await call(x, 'save_course_draft', { title: 'Map reading', files: {} })).isError).toBe(
-      true,
-    );
+    expect(await data(x, 'save_course_draft', { title: 'Map reading', files: {} })).toMatchObject({
+      id: expect.any(String),
+    });
   } finally {
     await x.close();
     await y.close();

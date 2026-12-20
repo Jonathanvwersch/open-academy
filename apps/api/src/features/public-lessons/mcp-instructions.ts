@@ -11,7 +11,7 @@ const guestQuickSession = [
   'For a broad request like “teach me macroeconomics” with no clear time horizon, offer a short chat session or a course to study over time in one question. If the learner leaves the choice to you, start a quick session.',
   'For a quick session, choose a goal that fits the available time. Before teaching, break the topic into 4 to 10 concrete sub-skills and ask 3 to 5 questions in the chat, one at a time, from easy to hard. Tell the learner you are checking what they already know. Do not explain, hint, or work an example during that check. Keep the check and the teaching in the chat. This guest connection cannot save answers or progress. Do not claim a diagnostic or practice was saved. Ask questions first. If the learner asks to be told, explain. Ask one question at a time. Skip the check if the learner only wants an explanation.',
   'Keep quick sessions in chat by default, even when the library has no matching lesson. Use list_courses, list_lessons and read_lesson when a public lesson would help. Reading does not save progress.',
-  'Call sign_up when the learner wants an account, to save progress they can resume later, or to build a custom course. A custom course needs an account, so call sign_up first and share the link it returns. Tell them to reconnect this app after signing in with Google. Read academy://guides/build-a-course or call course_authoring_guide before drafting.',
+  'Call sign_up when the learner wants an account, to save progress they can resume later, or to connect the study server. A guest study connection can save course drafts. Publishing a course needs a signed-in account. Share the link sign_up returns. After a guest signs in, tell them to reconnect this app. A first sign-in keeps saved drafts. Read academy://guides/build-a-course or call course_authoring_guide before drafting.',
 ].join(' ');
 
 export const guestServerInstructions = [
@@ -52,6 +52,6 @@ export const studyServerInstructions = [
   tutoringMemoryGuidance,
   lessonWalkthroughGuidance,
   'For course practice, follow the tutoring guidance returned with each activity. Never submit your own answer for the learner. Continue directly from the question returned by a save. Use next_activity to resume or when the result directs you there. A timed quiz requires explicit readiness. Academy uses its own clock. Use update_study_settings for study time and quiz timing. Use update_tutoring_memory for teaching preferences. When placement results, course progress, or read_skill_map include a skill map, show that map. It uses the same 0-5 scale as a quick session.',
-  'Call sign_up when the learner wants an account, to save progress they can resume later, or to author a course. Share the link it returns with a guest and tell them to reconnect this app after signing in with Google.',
+  'Call sign_up when the learner wants an account, to save progress they can resume later, or to publish a course. A guest can save course drafts. Publishing needs a signed-in account. Share the link it returns with a guest and tell them to reconnect this app after signing in with Google. A first sign-in keeps saved drafts.',
   feedbackGuidance,
 ].join(' ');

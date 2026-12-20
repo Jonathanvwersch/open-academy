@@ -36,6 +36,19 @@ export function guestAuthoringMessage(origin?: string) {
     .join(' ');
 }
 
+export function guestPublishMessage(origin?: string) {
+  const signUpUrl = origin ? new URL('/login', origin).href : '/login';
+  return [
+    'Your course draft is saved.',
+    'Sign in or create an account to publish it.',
+    `Open ${signUpUrl} and sign in with Google.`,
+    'A first sign-in keeps this guest profile, including saved drafts.',
+    origin ? 'Then reconnect this app so the connection uses your account.' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
 function privateLessonTurn(
   lesson: z.infer<typeof privateLesson>,
   id: string,
@@ -62,7 +75,7 @@ function privateLessonTurn(
 export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
   const own = (id: string) => and(eq(courseDrafts.id, id), eq(courseDrafts.userId, userId));
   const writeAuthor = () => {
-    if (!author) throw new DraftError(guestAuthoringMessage(origin));
+    if (!author) throw new DraftError(guestPublishMessage(origin));
   };
   async function skillDiagnostic(id: string) {
     const [run] = await db
@@ -99,7 +112,6 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
     id?: string,
     revision?: number,
   ) {
-    if (kind === 'course') writeAuthor();
     const fields = { kind, title: name, document };
     const rows = id
       ? await db
@@ -123,7 +135,6 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
   async function preview(id: string) {
     const draft = await get(id);
     if (draft.kind === 'course') {
-      writeAuthor();
       return {
         id,
         title: draft.title,
@@ -155,7 +166,6 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
     };
   }
   async function checked(id: string, revision: number) {
-    writeAuthor();
     const draft = await get(id);
     if (draft.kind !== 'course' || draft.revision !== revision)
       throw new DraftError('Open the current course revision first.');
@@ -183,10 +193,7 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
         .from(courseDrafts)
         .leftJoin(courseReleases, eq(courseReleases.draftId, courseDrafts.id))
         .where(
-          and(
-            eq(courseDrafts.userId, userId),
-            inArray(courseDrafts.kind, author ? ['lesson', 'course'] : ['lesson']),
-          ),
+          and(eq(courseDrafts.userId, userId), inArray(courseDrafts.kind, ['lesson', 'course'])),
         )
         .groupBy(courseDrafts.id)
         .orderBy(asc(courseDrafts.title)),
@@ -294,7 +301,6 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
       };
     },
     async fromLesson(id: string, revision: number) {
-      writeAuthor();
       const draft = await get(id);
       if (draft.kind !== 'lesson' || draft.revision !== revision)
         throw new DraftError('Open the current private lesson first.');
@@ -324,7 +330,6 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
       id?: string,
       revision?: number,
     ) {
-      writeAuthor();
       const invalidPaths = invalidPackFilePaths(Object.keys(changes));
       if (invalidPaths.length > 0) throw new DraftError(invalidPackFilePathMessage(invalidPaths));
       const existing = id ? await get(id) : null;
@@ -378,6 +383,7 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
     },
     checked,
     async publish(id: string, revision: number) {
+      writeAuthor();
       const snapshot = await checked(id, revision);
       await db
         .insert(courseReleases)
@@ -391,7 +397,7 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
       };
     },
     async submit(id: string, version: number) {
-      writeAuthor();
+      if (!author) throw new DraftError(guestPublishMessage(origin));
       await get(id);
       const changed = await db
         .update(courseReleases)
