@@ -254,35 +254,26 @@ export function registerConnectorConsent(
               <div class="consent">
                 <div id="connector-approval">
                   <h1 id="consent-title">Connect your<br>study progress?</h1>
-                  <p><strong>${client.name}</strong> can read your course progress, update study settings, read and update your learner memory, save private lessons and notes, submit answers, and start quizzes.</p>
+                  <p><strong>${client.name}</strong> can run lessons and quizzes, save your study progress, and edit your course drafts.</p>
                   ${
                     signedIn
-                      ? html`<p>It can also create and edit courses in your account. Publishing a course still needs your approval in Open Academy.</p><p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`
-                      : html`<p class="identity">As a guest, you can save course drafts and study progress. Publishing a course needs a signed-in account. You may lose access to this guest profile if you clear your browser data or switch devices.</p>`
+                      ? html`<p class="identity">Signed in as <strong>${c.get('user').displayName}</strong>.</p>`
+                      : showGoogle
+                        ? html`<div id="connector-google">Loading Google…</div>
+                          <p class="identity">Syncs progress across devices and lets you publish courses.</p>
+                          <p class="or-divider">or</p>`
+                        : ''
                   }
-                  ${
-                    showGoogle
-                      ? html`<h2>Sign in or create an account with Google</h2>
-                          <p class="identity">A first sign-in creates your account.</p>
-                          <div id="connector-google">Loading Google…</div>`
-                      : ''
-                  }
-                  <h2 id="starter-prompts-title">Try asking once connected</h2>
-                  <p class="identity">Copy one and paste it in chat.</p>
-                  <ul class="starter-prompts" aria-labelledby="starter-prompts-title">
-                    ${starterPrompts.map(
-                      (prompt) =>
-                        html`<li>
-                          <span class="starter-prompt">${prompt}</span>
-                          <button type="button" class="copy-prompt">Copy prompt</button>
-                        </li>`,
-                    )}
-                  </ul>
                   <form method="post" id="connector-decision">
                     <input type="hidden" name="csrf" value="${csrf}">
                     <button class="${showGoogle ? '' : 'primary'}" name="decision" value="allow">${signedIn ? 'Connect' : 'Connect as guest'}</button>
                     <button class="cancel" name="decision" value="deny">Cancel</button>
                   </form>
+                  ${
+                    signedIn
+                      ? ''
+                      : html`<p class="identity">Guests can study and save drafts on this browser.</p>`
+                  }
                   <p class="identity" id="connector-status" role="status"></p>
                 </div>
                 <div id="connector-connected" class="connected-panel" hidden>
