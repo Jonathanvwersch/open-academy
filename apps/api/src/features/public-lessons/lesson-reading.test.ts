@@ -22,13 +22,26 @@ test('read_lesson selects a course and reports step navigation', async () => {
         fetch: async (input, init) => app.request(input, init),
       }),
     );
-    const listed = structured<{ lessons: { lessonId: string }[]; hint?: string }>(
+    const listed = structured<{
+      lessons: { lessonId: string; title: string; courseId: string }[];
+      hint?: string;
+      nextLesson?: { lessonId: string; conceptId: string; title: string; courseId: string };
+      next?: string;
+      arguments?: Record<string, unknown>;
+    }>(
       await client.callTool({
         name: 'list_lessons',
         arguments: { courseId: 'FIXTURE-COURSE', query: 'vectors' },
       }),
     );
     expect(listed.lessons.map((lesson) => lesson.lessonId)).toContain('vectors');
+    expect(listed.nextLesson).toMatchObject({
+      lessonId: 'vectors',
+      conceptId: 'vectors',
+      courseId: 'fixture-course',
+    });
+    expect(listed.next).toBe('read_lesson');
+    expect(listed.arguments).toEqual({ lessonId: 'vectors', courseId: 'fixture-course' });
     const unknownCourse = await client.callTool({
       name: 'list_lessons',
       arguments: { courseId: 'missing-course' },

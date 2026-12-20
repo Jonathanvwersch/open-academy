@@ -5,6 +5,14 @@ import type {
   TodayPayload,
 } from '@open-academy/engine/api';
 import { unknownCourseMessage } from '../../content/messages.js';
+import {
+  courseStudyHandoff,
+  loadCourseNextLesson,
+  nextAuthoredLesson,
+  planActivityLesson,
+  planStudyHandoff,
+  recommendedCatalogCourse,
+} from './next-lesson-handoff.js';
 import type { StudyAccess } from './study-activity.js';
 
 export type ProgressStatus = 'not_started' | 'enrolled' | 'active' | 'paused' | 'completed';
@@ -24,8 +32,6 @@ type StudyView =
   | 'courses'
   | 'settings'
   | 'skills';
-type Topic = { conceptId?: string; title?: string; hasLesson?: boolean; status?: string };
-
 export function courseProgressStatus(course: {
   status: string;
   topicsDone: number;
@@ -86,12 +92,15 @@ export async function presentCourseProgress(
     courses: subject.courses.map((course) => presentCatalogCourse(course, currentId)),
   }));
   const courses = subjects.flatMap((subject) => subject.courses);
+  const recommended = recommendedCatalogCourse(courses);
+  const nextLesson = recommended ? await loadCourseNextLesson(learner, recommended.id) : undefined;
   return {
     ...catalog,
     body: {
       subjects,
       suggestedNext: catalogSuggestions(courses),
       nextStep: catalogNextStep(courses),
+      ...(nextLesson ? courseStudyHandoff(nextLesson, recommended?.current === true) : {}),
     },
   };
 }
@@ -131,7 +140,7 @@ const genericNextStep = {
 } as const;
 
 async function presentReviewCount(
-  learner: Pick<EngineLearner, 'today' | 'reviews' | 'dueReviewCount'>,
+  learner: Pick<EngineLearner, 'today' | 'reviews' | 'dueReviewCount' | 'course'>,
   view: 'plan' | 'reviews',
   loadPrivateLessons?: StudyAccess['duePrivateLessons'],
 ) {
@@ -147,9 +156,18 @@ async function presentReviewCount(
   if (view === 'plan') {
     const dueReviews = (count ?? numberField(result.body, 'dueReviews') ?? 0) + privateCount;
     const body = { ...result.body, dueReviews, ...privateField };
+    const plan = body as unknown as TodayPayload;
+    const courseId = currentCourseId(plan) ?? plan.studyCourses?.[0]?.id;
+    const nextLesson =
+      planActivityLesson(plan, courseId) ??
+      (courseId ? await loadCourseNextLesson(learner, courseId) : undefined);
     return {
       ...result,
-      body: { ...body, nextStep: planNextStep(body as unknown as TodayPayload, privateCount) },
+      body: {
+        ...body,
+        nextStep: planNextStep(plan, privateCount),
+        ...(nextLesson ? planStudyHandoff(nextLesson) : {}),
+      },
     };
   }
   const dueCount = (count ?? numberField(result.body, 'dueNow') ?? 0) + privateCount;
@@ -171,9 +189,15 @@ async function presentCourseDetail(
   const loaded = await loadPresentedCourse(learner, courseId);
   if (!('detail' in loaded)) return loaded.explained;
   const { explained, detail, courses, status, current } = loaded;
-  const lesson = nextLesson(detail);
+  const authored = nextAuthoredLesson(detail);
+  const lesson = authored
+    ? { id: authored.conceptId, title: authored.title, reason: 'This is the next lesson' }
+    : undefined;
   const suggestedNext =
     status === 'completed' ? detail.suggestedNext : lesson ? [lesson] : detail.suggestedNext;
+  const nextLesson = authored
+    ? { conceptId: authored.conceptId, title: authored.title, courseId: detail.course.id }
+    : undefined;
   return {
     ...explained,
     body: {
@@ -183,6 +207,7 @@ async function presentCourseDetail(
       current,
       suggestedNext,
       nextStep: courseNextStep(detail.course.title, status, lesson, suggestedNext[0]),
+      ...(nextLesson && status !== 'completed' ? courseStudyHandoff(nextLesson, current) : {}),
     },
   };
 }
@@ -370,22 +395,6 @@ function reviewsNextStep(dueReviews: number, privateCount = 0) {
     return `You have ${dueReviews} ${reviews} due, including ${privateCount} ${privateReviews}. Start with the first one or open a private lesson with open_draft.`;
   }
   return `You have ${dueReviews} ${reviews} due. Start with the first one.`;
-}
-
-function nextLesson(detail: {
-  foundations?: Topic[];
-  units?: Array<{ topics?: Topic[] }>;
-}): Suggestion | undefined {
-  const topics = [
-    ...(detail.foundations ?? []),
-    ...(detail.units ?? []).flatMap((unit) => unit.topics ?? []),
-  ];
-  const next = topics.find(
-    (topic) =>
-      topic.conceptId && topic.title && topic.hasLesson !== false && topic.status !== 'complete',
-  );
-  if (!next?.conceptId || !next.title) return;
-  return { id: next.conceptId, title: next.title, reason: 'This is the next lesson' };
 }
 
 function currentCourseId(today: TodayPayload | undefined) {
