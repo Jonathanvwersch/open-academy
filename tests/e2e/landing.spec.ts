@@ -1,10 +1,10 @@
 import { mkdirSync } from 'node:fs';
+import { starterPrompts } from '@academy/shared/starter-prompts';
 import { expect, type Page } from '@playwright/test';
 import { test } from './auth-config.js';
 import { screenshot } from './diagnostic-screenshot.js';
 
 test.use({ storageState: { cookies: [], origins: [] } });
-
 const aiHeading = 'Learn AI from the ground up.';
 const screenshotDir = 'test-results/screenshots/screenshots/landing';
 mkdirSync(screenshotDir, { recursive: true });
@@ -55,8 +55,8 @@ test('AI setup shows both options and uses one shared connection picker', async 
   const index = await page.request.get('/llms.txt');
   await expect(page.getByRole('link', { name: 'llms.txt' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(3);
-  await expect(page.getByText('Teach me about large language models')).toBeVisible();
-  await expect(page.getByText('Help me get started with Open Academy')).toBeVisible();
+  await expect(page.getByText(starterPrompts[0])).toBeVisible();
+  await expect(page.getByText(starterPrompts[2])).toBeVisible();
   await expect(page.getByRole('heading', { name: 'To start, connect your AI' })).toHaveCount(1);
   await expect(page.getByText('Server URL', { exact: true })).toBeHidden();
   await page.getByRole('button', { name: 'Set up in Claude', exact: true }).click();
