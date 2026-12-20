@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
+import { starterPrompts } from '@academy/shared/starter-prompts';
 import { expect } from '@playwright/test';
 import { test } from './auth-config.js';
 
@@ -45,9 +46,28 @@ test('consent returns the learner to the registered MCP client on approval or ca
       const art = page.locator('#connector-art');
       await expect(art.locator('svg').first()).toBeVisible();
       await expect(
-        page.getByRole('heading', { name: 'Sign in or create an account with Google' }),
+        page.getByRole('heading', { name: 'Connect your study progress?' }),
       ).toBeVisible();
-      await expect(page.getByText('A first sign-in creates your account.')).toBeVisible();
+      await expect(
+        page.getByText(
+          'Test study client can run lessons and quizzes, save your study progress, and edit your course drafts.',
+        ),
+      ).toBeVisible();
+      await expect(page.locator('#connector-google')).toBeVisible();
+      await expect(
+        page.getByText('Syncs progress across devices and lets you publish courses.'),
+      ).toBeVisible();
+      await expect(page.locator('.or-divider')).toHaveText('or');
+      await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeVisible();
+      await expect(
+        page.getByText('Guests can study and save drafts on this browser.'),
+      ).toBeVisible();
+      await expect(page.getByText('Try asking once connected')).toHaveCount(0);
+      await expect(page.locator('#connector-approval .starter-prompts')).toHaveCount(0);
+      await expect(
+        page.getByRole('heading', { name: 'Sign in or create an account with Google' }),
+      ).toHaveCount(0);
+      await expect(page.getByText('A first sign-in creates your account.')).toHaveCount(0);
       if (decision === 'Connect as guest') {
         await page.route(page.url(), (route) => route.fulfill({ status: 503, json: {} }), {
           times: 1,
@@ -76,6 +96,12 @@ test('consent returns the learner to the registered MCP client on approval or ca
         await expect(page.getByRole('status')).toHaveText('Google sign-in could not be verified.');
         await signIn.click();
         await expect(page.getByText('Signed in as', { exact: false })).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Connect', exact: true })).toBeVisible();
+        await expect(page.locator('#connector-google')).toHaveCount(0);
+        await expect(page.locator('.or-divider')).toHaveCount(0);
+        await expect(
+          page.getByText('Guests can study and save drafts on this browser.'),
+        ).toHaveCount(0);
         await expect(
           page.getByRole('heading', { name: 'Sign in or create an account with Google' }),
         ).toHaveCount(0);
@@ -86,6 +112,9 @@ test('consent returns the learner to the registered MCP client on approval or ca
       if (decision !== 'Cancel') {
         await expect(art).toHaveAttribute('data-door', 'entered');
         await expect(art.locator('.door-panel')).toHaveCSS('animation-name', 'close-after-entry');
+        await expect(page.getByRole('heading', { name: 'You’re connected' })).toBeVisible();
+        await expect(page.locator('#connected-prompt')).toHaveText(starterPrompts[0]);
+        await expect(page.getByRole('button', { name: 'Copy prompt' })).toBeVisible();
         await page.getByRole('link', { name: 'Continue to Test study client' }).click();
       }
       await page.waitForURL((url) => url.origin + url.pathname === redirectUri);

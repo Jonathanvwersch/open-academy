@@ -108,19 +108,17 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
-for (const button of document.querySelectorAll('.copy-prompt, .copy-featured-prompt')) {
+for (const button of document.querySelectorAll('.copy-featured-prompt')) {
   button.addEventListener('click', async () => {
     const targetId = button.dataset.copyTarget;
-    const source = targetId ? document.getElementById(targetId) : button.previousElementSibling;
+    const source = targetId ? document.getElementById(targetId) : null;
     const prompt = source?.textContent?.trim() ?? '';
     if (!prompt) return;
     const previous = button.textContent;
     try {
       await navigator.clipboard.writeText(prompt);
       button.textContent = 'Copied';
-      if (targetId && connectedCopyStatus) {
-        connectedCopyStatus.textContent = 'Copied to clipboard.';
-      }
+      if (connectedCopyStatus) connectedCopyStatus.textContent = 'Copied to clipboard.';
       window.setTimeout(() => {
         button.textContent = previous;
       }, 2000);
