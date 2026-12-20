@@ -33,19 +33,15 @@ test('AI setup shows both options and uses one shared connection picker', async 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const footer = page.getByRole('navigation', { name: 'Footer' });
-  await expect(footer.getByRole('link')).toHaveCount(3);
-  await expect(footer.getByRole('link', { name: 'Courses', exact: true })).toHaveAttribute(
-    'href',
-    '/courses',
-  );
-  await expect(footer.getByRole('link', { name: 'Privacy', exact: true })).toHaveAttribute(
-    'href',
-    '/privacy-policy',
-  );
-  await expect(footer.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute(
-    'href',
-    'https://github.com/Jonathanvwersch/open-academy',
-  );
+  await expect(footer.getByRole('link')).toHaveCount(4);
+  for (const [name, href] of [
+    ['Courses', '/courses'],
+    ['Privacy', '/privacy-policy'],
+    ['GitHub', 'https://github.com/Jonathanvwersch/open-academy'],
+    ['Glama', 'https://glama.ai/mcp/connectors/io.github.Jonathanvwersch/open-academy'],
+  ] as const) {
+    await expect(footer.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+  }
   await expect(footer.getByRole('link', { name: 'Study in AI Chat' })).toHaveCount(0);
   await page.goto('/docs');
   await expect(page).toHaveURL('/docs');
