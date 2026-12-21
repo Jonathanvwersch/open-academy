@@ -378,7 +378,7 @@ function planNextStep(plan: TodayPayload, privateCount = 0) {
     return `You have ${plan.dueReviews} ${reviews} due. Start with today's plan.`;
   }
   if (plan.needsCourseChoice || plan.studyCourses.length === 0) {
-    return 'Pick a course and start its first lesson.';
+    return 'Build a private lesson on any topic with save_private_lesson, or pick a course and start its first lesson.';
   }
   const course =
     plan.studyCourses.find((item) => item.title === plan.courseTitle) ?? plan.studyCourses[0];
@@ -448,7 +448,7 @@ function progressNextStep(result: EngineResult) {
   const subjects = result.body.subjects;
   const topicsTotal = numberField(result.body, 'topicsTotal');
   if ((Array.isArray(subjects) && subjects.length === 0) || topicsTotal === 0) {
-    return 'No courses are started yet. Ask what the learner wants to study, then call list_courses or start a skill diagnostic.';
+    return 'No courses are started yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.';
   }
   if (topicsTotal && numberField(result.body, 'topicsDone') === topicsTotal) {
     return 'You finished all your topics. Call course_progress to choose what to study next.';
@@ -465,7 +465,7 @@ function skillsNextStep(result: EngineResult) {
       !result.body.courseId &&
       !result.body.diagnosticId)
   ) {
-    return 'No skill map yet. Ask what the learner wants to study, then call list_courses or start a skill diagnostic.';
+    return 'No skill map yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.';
   }
   if (result.body.kind === 'diagnostic' && result.body.complete !== true) {
     return 'Continue the skill diagnostic. Ask the next question, then save every answer so far. A new sub-skill can start easier, and you can step down after a miss.';

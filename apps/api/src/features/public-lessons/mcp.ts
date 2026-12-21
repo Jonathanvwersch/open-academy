@@ -178,7 +178,7 @@ export function createPublicLessonsMcp(
           outputSchema: courseOutput,
           _meta: security,
           description:
-            'List the public courses in suggested study order. Each course includes lessonCount, firstLessonId and order.',
+            'List the public courses in suggested study order. Each course includes lessonCount, firstLessonId and order. An obvious first step is also to build a private lesson or series on any topic, then browse this catalog if the learner wants a ready-made course.',
           inputSchema: z.strictObject({}),
           annotations,
         },

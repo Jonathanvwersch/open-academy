@@ -6,6 +6,7 @@ import { currentLesson } from './current-lesson.js';
 import { presentLessonQuiz } from './lesson-quiz-turn.js';
 import { chooseActiveCourse, courseSelectionResult } from './next-lesson-handoff.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
+import { presentLessonQuizPass } from './quiz-pass-handoff.js';
 import { presentSkillMapResult } from './skill-map-mcp.js';
 import { nextActivity, presentQuiz, type StudyAccess } from './study-activity.js';
 import { answer, lessonProblem, submit, target, updateLessonAnswer } from './study-answers.js';
@@ -112,7 +113,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_progress',
     'View study progress',
-    'Call this when a returning learner starts a study chat, asks what is due, or wants to pick up where they left off. It covers courses, skill maps, due reviews, and saved private lessons or drafts. Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The plan and reviews views share one due-review count and include due and overdue private-lesson reviews in privateLessons. Open one with open_draft. The skills view includes each level, any recent drop or rise, and the teachingMode to use. When no course is active, it returns the latest saved diagnostic or an empty map. When no course is enrolled, it surfaces unpublished course drafts and saved skill diagnostics instead of a catalog default. nextStep is a short recommendation. Unstarted enrollments are enrolled rather than active. The plan view includes nextLesson and next when a topic is ready to study.',
+    'Call this when a returning learner starts a study chat, asks what is due, or wants to pick up where they left off. An obvious first step for a new learner is to build a private lesson or series on any topic with save_private_lesson, or browse the catalog with list_courses. It covers courses, skill maps, due reviews, and saved private lessons or drafts. Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The plan and reviews views share one due-review count and include due and overdue private-lesson reviews in privateLessons. Open one with open_draft. The skills view includes each level, any recent drop or rise, and the teachingMode to use. When no course is active, it returns the latest saved diagnostic or an empty map. When no course is enrolled, it surfaces unpublished course drafts and saved skill diagnostics instead of a catalog default. nextStep is a short recommendation. Unstarted enrollments are enrolled rather than active. The plan view includes nextLesson and next when a topic is ready to study.',
     z.strictObject({
       view: z
         .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings', 'skills'])
@@ -222,11 +223,14 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'finish_lesson_quiz',
     'Grade the lesson quiz',
-    'Finish the quiz and save its score after every answer is entered. A passed lesson closes its study activity automatically. Use activityCompleted to confirm completion, then next_activity to continue.',
+    'Finish the quiz and save its score after every answer is entered. A passed lesson closes its study activity automatically. Use activityCompleted to confirm completion. When the quiz is passed, nextLesson and nextStep name the next uncompleted lesson or quiz in the same course, or graduation guidance when the course is finished.',
     z.strictObject(lesson),
     update,
-    (l, { conceptId, ...body }) =>
-      l.submitLessonQuiz({ conceptId, body: { ...body, completeActivity: true } }),
+    async (l, { conceptId, ...body }) =>
+      presentLessonQuizPass(
+        l,
+        await l.submitLessonQuiz({ conceptId, body: { ...body, completeActivity: true } }),
+      ),
   );
   tool(
     'review_lesson_quiz',

@@ -114,7 +114,7 @@ export function registerDraftTools(
   tool(
     'list_drafts',
     'List saved work',
-    'List your saved lessons, their review dates, and course drafts.',
+    'List your saved lessons, their review dates, and course drafts. An obvious first step for a new learner is to build a private lesson or series on any topic with save_private_lesson.',
     z.strictObject({}),
     true,
     () => library.list(),
@@ -142,7 +142,7 @@ export function registerDraftTools(
   tool(
     'save_private_lesson',
     'Save a private lesson',
-    'Save or revise a private lesson when the learner asks to keep it. Revising an existing lesson keeps its answer count and next review date. For lessons planned as a sequence, reuse a unique series ID and its display title, and set each lesson’s position starting at 1, with any final assessment last. Give each lesson its own title. Use Markdown for headings, emphasis, lists and fenced code, and dollar-delimited LaTeX for math. For an enrolled course with prerequisites and tracked topic progress, use the course authoring workflow. Saving alone does not schedule review.',
+    'Build a private lesson or series on any topic. This is an obvious first step when the learner wants to start studying. Save or revise a private lesson when the learner asks to keep it. Revising an existing lesson keeps its answer count and next review date. For lessons planned as a sequence, reuse a unique series ID and its display title, and set each lesson’s position starting at 1, with any final assessment last. Give each lesson its own title. Use Markdown for headings, emphasis, lists and fenced code, and dollar-delimited LaTeX for math. For an enrolled course with prerequisites and tracked topic progress, use the course authoring workflow. Saving alone does not schedule review.',
     z.strictObject({ ...edit, lesson: privateLesson }),
     false,
     ({ existing, lesson }) => library.lesson(lesson, existing?.id, existing?.revision),
@@ -150,7 +150,7 @@ export function registerDraftTools(
   tool(
     'answer_private_lesson',
     'Answer a private lesson question',
-    'Record the learner’s answer and schedule review. option may be the option id (a, b, c), the display letter (A, B, C), or the 0-based index. An out-of-range or unknown value is rejected and lists the valid choices. Use this when the learner has opted into future review. Use the returned question and target for the next turn. If the save fails, reopen the draft. When passComplete is true, this pass is finished.',
+    'Record the learner’s answer and schedule review. option may be the option id (a, b, c), the display letter (A, B, C), or the 0-based index. An out-of-range or unknown value is rejected and lists the valid choices. Use this when the learner has opted into future review. Use the returned question and target for the next turn. If the save fails, reopen the draft. When passComplete is true, this pass is finished. If the lesson is in a series, nextLesson and nextStep name the next uncompleted lesson, or graduation guidance when the series is finished.',
     z.strictObject({
       ...versionShape,
       attempt: z.int().positive(),
@@ -227,7 +227,7 @@ export function registerDraftTools(
   tool(
     'save_course_draft',
     'Edit a private course',
-    'A guest or signed-in study connection can save a private course draft. Before drafting, read academy://guides/build-a-course or call course_authoring_guide, and agree on the learner’s goal, starting knowledge, total study time, finish date and spaced review preference. If a skill diagnostic exists, use its levels as starting knowledge instead of asking again, go light on sub-skills at 4 or 5, and set their topic IDs so placement does not retest them. Reuse their answers. Send changed content-pack YAML files by relative path, or null to remove a file. A normal full course can be saved in one request. If a save is rejected as too large, send fewer files and continue with the returned ID and revision. Send an existing ID and revision to continue a draft. The response lists current validation issues, if any. Publishing still needs a signed-in account. A first sign-in keeps saved drafts.',
+    'A guest or signed-in study connection can save a private course draft. An obvious first step for a single topic is to build a private lesson or series with save_private_lesson. Before drafting a full course, read academy://guides/build-a-course or call course_authoring_guide, and agree on the learner’s goal, starting knowledge, total study time, finish date and spaced review preference. If a skill diagnostic exists, use its levels as starting knowledge instead of asking again, go light on sub-skills at 4 or 5, and set their topic IDs so placement does not retest them. Reuse their answers. Send changed content-pack YAML files by relative path, or null to remove a file. A normal full course can be saved in one request. If a save is rejected as too large, send fewer files and continue with the returned ID and revision. Send an existing ID and revision to continue a draft. The response lists current validation issues, if any. Publishing still needs a signed-in account. A first sign-in keeps saved drafts.',
     z.strictObject({ ...edit, title: z.string().trim().min(1).max(160), files: fileChanges }),
     false,
     ({ title, files, existing }) => library.course(title, files, existing?.id, existing?.revision),

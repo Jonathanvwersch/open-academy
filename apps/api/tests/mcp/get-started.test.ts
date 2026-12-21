@@ -52,7 +52,10 @@ test('the study route returns get_started from tools/list, prompts/list and prom
     const script = (started.structuredContent as { script?: string } | undefined)?.script ?? '';
     expect(script).toContain('list_courses');
     expect(script).toContain('study_progress');
-    expect(script).toContain('skip the three-choice menu');
+    expect(script).toContain('skip the starter menu');
+    expect(script).toContain(
+      'An obvious first step is to build a private lesson or series on any topic',
+    );
     expect(script).toContain('Call study_progress right away');
     expect(script).toContain('academy://guides/build-a-course');
     const studyProgress = tools.find((tool) => tool.name === 'study_progress');
