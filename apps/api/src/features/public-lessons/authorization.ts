@@ -44,13 +44,15 @@ export const authorizationRequest = z.object({
   response_type: z.literal('code'),
   client_id: z.uuid(),
   redirect_uri: callback,
-  resource: z.url(),
+  resource: z.url().optional(),
   scope: z.literal(studyScope).default(studyScope),
   code_challenge_method: z.literal('S256'),
   code_challenge: z.string().regex(/^[\w-]{43}$/),
   state: z.string().max(2048).optional(),
 });
-export type AuthorizationRequest = z.infer<typeof authorizationRequest>;
+export type AuthorizationRequest = Omit<z.infer<typeof authorizationRequest>, 'resource'> & {
+  resource: string;
+};
 export const tokenRequest = z.discriminatedUnion('grant_type', [
   z.object({
     grant_type: z.literal('authorization_code'),

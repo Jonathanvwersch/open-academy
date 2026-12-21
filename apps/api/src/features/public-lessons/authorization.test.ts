@@ -1,5 +1,10 @@
 import { expect, test } from 'vitest';
-import { authorizationCodeMs, callback, callbackSource } from './authorization.js';
+import {
+  authorizationCodeMs,
+  authorizationRequest,
+  callback,
+  callbackSource,
+} from './authorization.js';
 
 const cursorRedirects = [
   'cursor://anysphere.cursor-mcp/oauth/callback',
@@ -9,6 +14,25 @@ const cursorRedirects = [
 
 test('authorization codes last long enough to copy a prompt before continuing', () => {
   expect(authorizationCodeMs).toBeGreaterThanOrEqual(5 * 60 * 1000);
+});
+
+test('authorization requests may omit resource and still reject a malformed one', () => {
+  const request = {
+    response_type: 'code',
+    client_id: '3f1c0a6e-8b24-4d91-9c5a-2e7f0b1d4a68',
+    redirect_uri: 'https://chatgpt.com/connector/oauth/callback',
+    code_challenge_method: 'S256',
+    code_challenge: 'a'.repeat(43),
+    state: 'openai-state',
+  };
+  expect(authorizationRequest.safeParse(request).success).toBe(true);
+  expect(
+    authorizationRequest.safeParse({
+      ...request,
+      resource: 'https://app.openacademy.dev/api/mcp/study',
+    }).success,
+  ).toBe(true);
+  expect(authorizationRequest.safeParse({ ...request, resource: 'not a URI' }).success).toBe(false);
 });
 
 test('accepts Cursor registration callbacks and other private-use app schemes', () => {

@@ -195,9 +195,13 @@ export function registerConnectorConsent(
     c.header('X-Frame-Options', 'DENY');
     const origin = connectorOrigin(c, deps.origin);
     const parsed = authorizationRequest.safeParse(c.req.query());
-    if (!origin || !parsed.success || parsed.data.resource !== origin + studyPath)
+    if (
+      !origin ||
+      !parsed.success ||
+      (parsed.data.resource !== undefined && parsed.data.resource !== origin + studyPath)
+    )
       return c.text('Invalid authorization request. Reconnect from your AI app.', 400);
-    const request = parsed.data;
+    const request = { ...parsed.data, resource: origin + studyPath };
     const [client] = await deps.db
       .select()
       .from(mcpClients)
