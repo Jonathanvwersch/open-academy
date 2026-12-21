@@ -14,6 +14,7 @@ async function app() {
     content: await fixture,
     demo: { ttlHours: 24 },
     tutorProvider: null,
+    openaiAppsChallenge: null,
   });
 }
 

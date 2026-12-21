@@ -11,6 +11,7 @@ Settings for both options:
 | `ACADEMY_DEMO` | no | Set to `1` to enable public demo mode. |
 | `ACADEMY_DEMO_TTL_HOURS` | no | Demo learner lifetime in hours (positive integer, default 24). |
 | `OPENAI_API_KEY` | no | Turns on the tutor. Without it, everything else works. |
+| `OPENAI_APPS_CHALLENGE` | no | Optional OpenAI domain verification token served at `/.well-known/openai-apps-challenge`. Scope to the target production host; changes take effect on restart or redeploy. |
 | `OPENAI_MODEL` | no | The tutor's model. |
 | `TUTOR_DAILY_CALL_CAP` | no | Maximum tutor calls per day (default 200). |
 | `CONTENT_DIR` | no | The course pack to load. Defaults to the demo pack in `content/`. |
