@@ -7,22 +7,30 @@ import claudeIcon from './assets/ai-apps/claude.svg';
 import claudeCodeIcon from './assets/ai-apps/claude-code.svg';
 import codexIcon from './assets/ai-apps/codex.svg';
 import cursorIcon from './assets/ai-apps/cursor.svg';
+import geminiIcon from './assets/ai-apps/gemini.svg';
 import grokIcon from './assets/ai-apps/grok.svg';
+import instinctIcon from './assets/ai-apps/instinct.svg';
 import openAiIcon from './assets/ai-apps/openai.svg';
-import vscodeIcon from './assets/ai-apps/vscode.svg';
 import { LandingFooter, LandingHeader, SkipLink, useDocumentTitle } from './landing-chrome.js';
-import { cursorInstallUrl, hostedStudyUrl, vscodeInstallUrl } from './mcp-install.js';
+import { cursorInstallUrl, hostedStudyUrl } from './mcp-install.js';
 import { PageTitle } from './page-title.js';
 import { PUBLIC_PATHS } from './public-paths.js';
 import { siteOrigin } from './site-meta.js';
 import './landing.css';
+
+const instinctMessage = `Connect to Open Academy's MCP server at ${hostedStudyUrl} and send me the sign-in link`;
+const geminiCommand = `gemini mcp add --transport http open-academy ${hostedStudyUrl}`;
 
 const appSetup: ReadonlyArray<{
   name: string;
   settings: string;
   icon?: string;
   command?: string;
-  install?: 'cursor' | 'vscode';
+  commandUrl?: boolean;
+  install?: 'cursor';
+  pasteLink?: boolean;
+  followUp?: string;
+  approve?: string | false;
 }> = [
   { name: 'ChatGPT', icon: openAiIcon, settings: 'Open Plugins → Add custom MCP server.' },
   {
@@ -35,6 +43,24 @@ const appSetup: ReadonlyArray<{
     icon: grokIcon,
     settings:
       'In Grok Bot desktop, open Connect apps → Add a custom connector and choose Remote HTTPS.',
+    followUp: 'Choose Add plugin, then Authenticate.',
+  },
+  {
+    name: 'Instinct',
+    icon: instinctIcon,
+    settings: 'Open Connected Apps at app.instinct.com and add the server URL.',
+    followUp: `Or text Instinct "${instinctMessage}".`,
+    pasteLink: false,
+    approve: 'Sign in and approve access.',
+  },
+  {
+    name: 'Gemini',
+    icon: geminiIcon,
+    settings: 'Run this command in Gemini CLI.',
+    command: geminiCommand,
+    commandUrl: false,
+    followUp: 'Complete browser sign-in when prompted.',
+    approve: false,
   },
   {
     name: 'Cursor',
@@ -43,19 +69,14 @@ const appSetup: ReadonlyArray<{
     install: 'cursor',
   },
   {
-    name: 'VS Code',
-    icon: vscodeIcon,
-    settings: 'Choose Install in VS Code.',
-    install: 'vscode',
-  },
-  {
     name: 'Claude Code',
     icon: claudeCodeIcon,
     settings: 'Run this command in your terminal.',
     command: 'claude mcp add --transport http open-academy',
+    followUp: 'In Claude Code, run /mcp and choose Open Academy to sign in.',
   },
   {
-    name: 'Codex CLI',
+    name: 'Codex',
     icon: codexIcon,
     settings: 'Run this command in your terminal.',
     command: 'codex mcp add open-academy --url',
@@ -126,7 +147,16 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
   const [app, setApp] = useState<(typeof appSetup)[number]>();
   const origin = typeof window === 'undefined' ? siteOrigin : window.location.origin;
   const endpoint = new URL(signInUrl('/api/mcp/study'), origin);
-  const command = app?.command ? `${app.command} ${endpoint.href}` : undefined;
+  const command = app?.command
+    ? app.commandUrl === false
+      ? app.command
+      : `${app.command} ${endpoint.href}`
+    : undefined;
+  const pasteLink = Boolean(app && app.pasteLink !== false && !command && !app.install);
+  const approve =
+    app?.approve === false
+      ? undefined
+      : (app?.approve ?? 'Approve the connection when Open Academy opens.');
 
   return (
     <section
@@ -169,14 +199,9 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
         >
           <ol className="list-decimal space-y-3 pl-5 leading-relaxed">
             <li>{app.settings}</li>
-            {!command && !app.install && (
-              <li>Name it Open Academy and paste the connection link.</li>
-            )}
-            {app.name === 'Claude Code' && (
-              <li>In Claude Code, run /mcp and choose Open Academy to sign in.</li>
-            )}
-            {app.name === 'Grok Bot' && <li>Choose Add plugin, then Authenticate.</li>}
-            <li>Approve the connection when Open Academy opens.</li>
+            {pasteLink && <li>Name it Open Academy and paste the connection link.</li>}
+            {app.followUp && <li>{app.followUp}</li>}
+            {approve && <li>{approve}</li>}
             <li>Ask your AI to help you build or study a course with Open Academy.</li>
           </ol>
           {command && (
@@ -193,12 +218,6 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
                   target="_blank"
                 >
                   Add to Cursor
-                </a>
-              </Button>
-            ) : app.install === 'vscode' ? (
-              <Button asChild className="h-11 min-w-48 rounded-full px-5">
-                <a href={vscodeInstallUrl(endpoint.href)} rel="noopener noreferrer" target="_blank">
-                  Install in VS Code
                 </a>
               </Button>
             ) : (

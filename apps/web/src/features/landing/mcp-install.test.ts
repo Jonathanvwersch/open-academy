@@ -86,12 +86,28 @@ describe('public discovery files', () => {
   it('keeps connect setup to the app picker without extra prompt or skill cards', () => {
     const markup = renderToStaticMarkup(createElement(ConnectionSetup, { spaced: false }));
     expect(markup).toContain('Set up in Cursor');
-    expect(markup).toContain('Set up in VS Code');
+    expect(markup).toContain('Set up in Instinct');
+    expect(markup).toContain('Set up in Gemini');
+    expect(markup).toContain('Set up in Codex');
+    expect(markup).not.toContain('Set up in VS Code');
+    expect(markup).not.toContain('Codex CLI');
     expect(markup).not.toContain('Try one of these once you are connected');
     expect(markup).not.toContain('Drop in the tutor skill');
     expect(markup).not.toContain('Copy prompt');
     expect(markup).not.toContain('Add to Cursor');
     expect(markup).not.toContain('Install in VS Code');
+    const labels = [...markup.matchAll(/aria-label="([^"]+)"/g)].map((match) => match[1]);
+    expect(labels).toEqual([
+      'Set up in ChatGPT',
+      'Set up in Claude',
+      'Set up in Grok Bot',
+      'Set up in Instinct',
+      'Set up in Gemini',
+      'Set up in Cursor',
+      'Set up in Claude Code',
+      'Set up in Codex',
+      'Another app',
+    ]);
     const visible = markup
       .replace(/<[^>]+>/g, ' ')
       .replace(/https?:\/\/\S+/g, '')
