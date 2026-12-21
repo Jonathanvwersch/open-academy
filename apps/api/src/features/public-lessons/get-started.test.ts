@@ -110,6 +110,34 @@ async function expectOnboarding(client: Client, connected: boolean) {
       readOnlyHint: false,
       destructiveHint: true,
     });
+    expect(tools.find((tool) => tool.name === 'update_skill_evidence')?.annotations).toEqual({
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false,
+    });
+    expect(tools.find((tool) => tool.name === 'replan_session')?.annotations).toMatchObject({
+      readOnlyHint: false,
+      destructiveHint: true,
+    });
+    expect(tools.find((tool) => tool.name === 'explain_lesson_problem')?.annotations).toMatchObject(
+      {
+        readOnlyHint: false,
+        destructiveHint: true,
+      },
+    );
+    expect(tools.find((tool) => tool.name === 'submit_project')?.annotations).toMatchObject({
+      readOnlyHint: false,
+      destructiveHint: true,
+    });
+    expect(tools.find((tool) => tool.name === 'save_skill_diagnostic')?.annotations).toMatchObject({
+      readOnlyHint: false,
+      destructiveHint: false,
+    });
+    expect(tools.find((tool) => tool.name === 'get_practice_hint')?.annotations).toMatchObject({
+      readOnlyHint: false,
+      destructiveHint: false,
+    });
   }
   const { prompts } = await client.listPrompts();
   expect(prompts.map(({ name }) => name)).toContain('get_started');

@@ -235,8 +235,16 @@ test('hosting sends well-known paths and MCP trailing slashes to the API', () =>
   const config = JSON.parse(
     readFileSync(new URL('../../../../../vercel.json', import.meta.url), 'utf8'),
   ) as {
+    redirects: Array<{ source: string; destination: string; permanent?: boolean }>;
     rewrites: Array<{ source: string; destination: string }>;
   };
+  for (const source of ['/privacy-policy', '/privacy-policy/']) {
+    expect(config.redirects.find((redirect) => redirect.source === source)).toEqual({
+      source,
+      destination: '/connector/privacy.html',
+      permanent: true,
+    });
+  }
   const sources = config.rewrites.map((rewrite) => rewrite.source);
   for (const source of [
     '/.well-known/oauth-protected-resource',

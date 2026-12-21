@@ -43,7 +43,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     'Adjust a session',
     'Replan the remaining activities using the requested time budget.',
     z.strictObject({ sessionId: rowId, remainingBudgetMinutes: z.int().min(0).max(600) }),
-    write,
+    update,
     (l, { sessionId, remainingBudgetMinutes }) =>
       l.replanSession({ sessionId, body: { remainingBudgetMinutes } }),
   );
@@ -256,7 +256,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
       showSolution: z.boolean().default(true),
       confirmed: z.literal(true).optional(),
     }),
-    write,
+    update,
     async (l, { showSolution, confirmed, ...key }) => {
       const result = await updateLessonAnswer(l, key, {
         answer: null,
@@ -468,7 +468,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
       metrics: z.record(id, z.number()),
       generated_at: z.string().max(64),
     }),
-    write,
+    update,
     (l, body) => l.submitProjectResults({ id: body.project, body }),
   );
 }
