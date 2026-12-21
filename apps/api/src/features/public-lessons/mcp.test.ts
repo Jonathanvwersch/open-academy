@@ -68,7 +68,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(client.getInstructions()).not.toContain('update_skill_evidence');
       expect(client.getInstructions()?.length ?? 0).toBeLessThan(2500);
       expect(client.getInstructions()).toContain(
-        'Use send_feedback to pass on learner feedback about Open Academy, and to quietly record frustration or confusion you notice.',
+        'Use send_feedback when the learner asks to pass on feedback about Open Academy.',
       );
       expect(client.getInstructions()).not.toContain(
         'only if the answer would change what you teach',
@@ -277,7 +277,7 @@ test('sign_up confirms a Google account and sends a guest to create one', async 
   try {
     expect(guest.getInstructions()).toContain('Call sign_up when the learner wants an account');
     expect(guest.getInstructions()).toContain(
-      'Use send_feedback to pass on learner feedback about Open Academy, and to quietly record frustration or confusion you notice.',
+      'Use send_feedback when the learner asks to pass on feedback about Open Academy.',
     );
     const guestSignup = JSON.parse(
       ((await guest.callTool({ name: 'sign_up', arguments: {} })).content as { text: string }[])[0]

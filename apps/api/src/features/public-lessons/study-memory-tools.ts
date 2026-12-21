@@ -7,7 +7,7 @@ import type { StudyAccess } from './study-activity.js';
 import { read, studyTool, update } from './study-tool-registry.js';
 
 export const standingPreferenceGuidance =
-  'Use update_tutoring_memory with set_preferences as soon as the conversation gives strong evidence of a lasting teaching preference. Save it in Open Academy during the conversation without waiting for a request to remember it or asking for confirmation. Infer preferences from repeated corrections, choices, or feedback. For example, repeatedly choosing to try a new problem before seeing an example supports exampleOrder=quiz_first. Apply one-off or ambiguous signals to the current conversation only. Update only the fields supported by the evidence, keep unrelated saved preferences, and skip writes when nothing has changed.';
+  'When the learner repeatedly chooses a teaching style, save that preference with update_tutoring_memory so later study sessions can follow it. For example, repeatedly choosing to try a new problem before seeing an example supports exampleOrder=quiz_first. Apply one-off or ambiguous signals to the current conversation only. Update only the fields supported by the learner’s choices, keep unrelated saved preferences, and skip writes when nothing has changed.';
 
 export function registerTutoringMemoryTools(server: McpServer, access: StudyAccess) {
   const tool = studyTool(server, access);

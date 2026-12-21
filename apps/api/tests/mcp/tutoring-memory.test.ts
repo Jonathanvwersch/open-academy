@@ -68,7 +68,10 @@ test('a second OAuth app resumes a browser handoff the next day after a one-nigh
   try {
     for (const client of [chat, resumed]) {
       expect(client.getInstructions()).toContain(
-        'Infer preferences from repeated corrections, choices, or feedback.',
+        'When the learner repeatedly chooses a teaching style, save that preference with update_tutoring_memory so later study sessions can follow it.',
+      );
+      expect(client.getInstructions()).not.toContain(
+        'without waiting for a request to remember it or asking for confirmation',
       );
     }
     const starter = await chat.getPrompt({ name: 'get_started' });

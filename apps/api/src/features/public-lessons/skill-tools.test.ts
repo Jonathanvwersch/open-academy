@@ -55,8 +55,13 @@ test('save_skill_diagnostic returns practice-first guidance and asks for update_
     const evidence = tools.find((tool) => tool.name === 'update_skill_evidence')?.description ?? '';
     expect(diagnostic).toContain('first practice question');
     expect(diagnostic).toContain('update_skill_evidence');
-    expect(evidence).toContain('after every learner practice or review answer');
-    expect(evidence).toContain('Chat practice is saved only when you call this tool');
+    expect(evidence).toContain('mastery levels and spaced-review schedule');
+    expect(evidence).toContain(
+      'Chat practice updates their saved skill map only when you call this tool',
+    );
+    expect(diagnostic).toContain('place starting mastery');
+    expect(diagnostic).not.toContain('every diagnostic answer so far');
+    expect(evidence).not.toContain('after every learner practice or review answer');
     expect(`${diagnostic} ${evidence}`).not.toMatch(/[:—–]/);
 
     const saved = await data(client, 'save_skill_diagnostic', {
