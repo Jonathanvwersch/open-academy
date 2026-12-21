@@ -14,11 +14,20 @@ export type DuePrivateLesson = {
   arguments: { id: string };
 };
 
+export type ListedStudyDraft = {
+  id: string;
+  title: string;
+  kind: string;
+  revision: number;
+  publishedVersion?: number | null;
+};
+
 export type StudyAccess = {
   learner: () => EngineLearner;
   activeQuiz: () => Promise<string | undefined>;
   readPaperPage: (paperId: string, page: number) => Promise<EngineResult>;
   duePrivateLessons?: () => Promise<DuePrivateLesson[]>;
+  listDrafts?: () => Promise<readonly ListedStudyDraft[]>;
 };
 const ok = (body: unknown): EngineResult => ({ status: 200, body });
 

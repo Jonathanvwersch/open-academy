@@ -37,6 +37,7 @@ export function getStartedScript(connected: boolean) {
   if (connected) {
     lines.push(
       'They are connected on the study server. Call study_progress right away to check due reviews, saved skill maps, and open drafts or private lessons.',
+      'If study_progress shows a saved diagnostic or unpublished course draft and no enrolled course, continue that work instead of starting a catalog course.',
     );
   }
   lines.push(
