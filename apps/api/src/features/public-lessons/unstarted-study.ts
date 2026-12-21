@@ -1,5 +1,6 @@
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
 import type { ListedStudyDraft, StudyAccess } from './study-activity.js';
+import { readCatalog } from './study-progress-view.js';
 
 export type UnstartedDraft = {
   id: string;
@@ -28,7 +29,41 @@ export async function applyUnstartedStudy(
   if (result.status >= 400 || !isRecord(result.body)) return result;
   if (await hasEnrolledStudy(learner, view, result.body)) return result;
   const work = await loadUnstartedWork(learner, listDrafts);
-  if (!work) return result;
+  if (!work) {
+    // Reading today's plan retires completed courses from the active study set.
+    if (
+      (view === 'progress' || view === 'plan') &&
+      !result.body.activeSessionId &&
+      dueCount(result.body) === 0 &&
+      (await hasCompletedCourse(learner))
+    ) {
+      const body = {
+        ...result.body,
+        nextStep: 'You finished a course. Call course_progress to choose what to study next.',
+      };
+      return { ...result, body };
+    }
+    if (view === 'week') {
+      return {
+        ...result,
+        body: {
+          ...result.body,
+          units: [],
+          nextStep: 'Choose a course with list_courses before planning the week.',
+        },
+      };
+    }
+    if (view === 'reviews' && result.body.dueNow === 0) {
+      return {
+        ...result,
+        body: {
+          ...result.body,
+          nextStep: 'Nothing is due for review. Call list_courses to choose a course.',
+        },
+      };
+    }
+    return result;
+  }
   return { ...result, body: presentUnstartedBody(view, result.body, work) };
 }
 
@@ -100,6 +135,13 @@ async function readDiagnostic(learner: EngineLearner): Promise<UnstartedDiagnost
   } catch {
     return;
   }
+}
+
+async function hasCompletedCourse(learner: EngineLearner) {
+  const catalog = await readCatalog(learner);
+  return catalog?.subjects.some((subject) =>
+    subject.courses.some((course) => course.status === 'completed'),
+  );
 }
 
 async function hasEnrolledStudy(

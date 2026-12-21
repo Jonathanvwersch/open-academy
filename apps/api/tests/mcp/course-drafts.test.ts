@@ -355,10 +355,16 @@ test('a signed-in author can build via MCP and publish from the browser preview'
         let next = await data(resumed, 'next_activity', { sessionId, lessonMode: 'check' });
         expect(next).toMatchObject({ sessionId, conceptId: topicId });
         expect(next.target).not.toEqual(started.target);
-        for (let turn = 0; turn < 30 && next.next !== 'finish_lesson_quiz'; turn++) {
+        const quiz = { conceptId: topicId, activityId };
+        let retaking = false;
+        for (let turn = 0; turn < 30; turn++) {
+          if (retaking && next.next === 'finish_lesson_quiz') break;
           switch (next.next) {
             case 'submit_answer': {
-              const answer = originalAnswer(next.question.id);
+              let answer = originalAnswer(next.question.id);
+              if (!retaking && next.stage === 'lesson_quiz') {
+                answer = next.question.options.find((o: { id: string }) => o.id !== answer).id;
+              }
               const result = await data(resumed, 'submit_answer', { target: next.target, answer });
               if (result.status === 'self_check_required') {
                 await data(resumed, 'submit_answer', {
@@ -381,8 +387,18 @@ test('a signed-in author can build via MCP and publish from the browser preview'
                 action: next.action,
               });
               break;
+            case 'finish_lesson_quiz':
+              await data(resumed, 'finish_lesson_quiz', quiz);
+              retaking = true;
+              break;
+            case 'practice_lesson_step': {
+              const { pointId, answered, needed } = next.steps[0];
+              expect(answered).toBeLessThan(needed);
+              await data(resumed, 'practice_lesson_step', { ...quiz, pointId });
+              break;
+            }
             case 'start_lesson_quiz':
-              await data(resumed, 'start_lesson_quiz', { conceptId: topicId, activityId });
+              await data(resumed, 'start_lesson_quiz', quiz);
               break;
             default:
               throw new Error('Unexpected course step: ' + next.next);
@@ -390,12 +406,15 @@ test('a signed-in author can build via MCP and publish from the browser preview'
           next = await data(resumed, 'next_activity', { sessionId, lessonMode: 'check' });
         }
         expect(next.next).toBe('finish_lesson_quiz');
-        const completed = await data(resumed, 'finish_lesson_quiz', {
-          conceptId: topicId,
-          activityId,
-        });
+        const completed = await data(resumed, 'finish_lesson_quiz', quiz);
+        expect(completed.run.quiz.last.attemptNo).toBe(2);
         expect(completed.run.quiz.last.attemptId).toBeTruthy();
         expect(completed.activityCompleted).toBe(true);
+        for (const view of ['plan', 'progress']) {
+          const summary = await data(resumed, 'study_progress', { view });
+          expect(summary.nextStep).toContain('You finished');
+          expect(summary.nextStep).toContain('course_progress');
+        }
         const [activity] = await db
           .select()
           .from(sessionActivities)
@@ -422,10 +441,7 @@ test('a signed-in author can build via MCP and publish from the browser preview'
           stage: 'lesson_completed',
           activityCompleted: true,
         });
-        const replayed = await data(resumed, 'finish_lesson_quiz', {
-          conceptId: topicId,
-          activityId,
-        });
+        const replayed = await data(resumed, 'finish_lesson_quiz', quiz);
         expect(replayed).toMatchObject({ xpAwarded: 0, activityCompleted: true });
         const browserProgress = await (
           await app.request('/api' + enrolled.path, { headers: browser })

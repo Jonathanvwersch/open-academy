@@ -248,14 +248,15 @@ export async function sessionTurn(
       activity.exerciseIds.every((id) => activity.progress.completedExerciseIds?.includes(id))
     )
       return completeSavedLesson();
-    if (run.status === 'needs_retry' || run.quiz.reviewRequired.length)
+    const remaining = run.quiz.reviewRequired.filter((step) => step.answered < step.needed);
+    if (run.status === 'needs_retry' || remaining.length)
       return ok({
         ...ref,
         stage: 'lesson_review',
         retry: run.retry,
-        steps: run.quiz.reviewRequired,
+        steps: remaining,
         points: run.points,
-        next: run.quiz.reviewRequired.length ? 'practice_lesson_step' : 'advance_activity',
+        next: remaining.length ? 'practice_lesson_step' : 'advance_activity',
       });
     if (
       run.status === 'quiz' &&

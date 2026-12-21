@@ -383,6 +383,9 @@ function planNextStep(plan: TodayPayload, privateCount = 0) {
   const course =
     plan.studyCourses.find((item) => item.title === plan.courseTitle) ?? plan.studyCourses[0];
   const title = plan.courseTitle || course?.title;
+  if (course && course.topicsTotal > 0 && course.topicsDone >= course.topicsTotal) {
+    return `You finished ${course.title}. Call course_progress to choose what to study next.`;
+  }
   if (course && course.topicsDone === 0 && title) {
     return `Start ${title}. It is enrolled and not started yet.`;
   }
@@ -422,7 +425,7 @@ async function readToday(learner: Pick<EngineLearner, 'today'>) {
   }
 }
 
-async function readCatalog(learner: Pick<EngineLearner, 'courseCatalog'>) {
+export async function readCatalog(learner: Pick<EngineLearner, 'courseCatalog'>) {
   try {
     const result = await learner.courseCatalog();
     return result.status < 400 && isRecord(result.body)
@@ -446,6 +449,9 @@ function progressNextStep(result: EngineResult) {
   const topicsTotal = numberField(result.body, 'topicsTotal');
   if ((Array.isArray(subjects) && subjects.length === 0) || topicsTotal === 0) {
     return 'No courses are started yet. Ask what the learner wants to study, then call list_courses or start a skill diagnostic.';
+  }
+  if (topicsTotal && numberField(result.body, 'topicsDone') === topicsTotal) {
+    return 'You finished all your topics. Call course_progress to choose what to study next.';
   }
   return genericNextStep.progress;
 }
