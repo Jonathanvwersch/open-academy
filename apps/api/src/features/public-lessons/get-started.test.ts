@@ -96,6 +96,20 @@ async function expectOnboarding(client: Client, connected: boolean) {
     expect(instructions).toContain('save_private_lesson');
     const studyProgress = tools.find((tool) => tool.name === 'study_progress');
     expect(studyProgress?.description).toContain('build a private lesson or series on any topic');
+    expect(instructions).toContain('save their diagnostic answers with save_skill_diagnostic');
+    expect(instructions).toContain('update their mastery levels and spaced-review schedule');
+    expect(instructions).not.toContain('record every answer so far');
+    expect(instructions).not.toContain('After every learner answer, call update_skill_evidence');
+    expect(tools.find((tool) => tool.name === 'submit_answer')?.annotations).toMatchObject({
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false,
+    });
+    expect(tools.find((tool) => tool.name === 'placement_unknown')?.annotations).toMatchObject({
+      readOnlyHint: false,
+      destructiveHint: true,
+    });
   }
   const { prompts } = await client.listPrompts();
   expect(prompts.map(({ name }) => name)).toContain('get_started');

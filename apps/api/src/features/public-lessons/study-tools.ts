@@ -171,9 +171,9 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'submit_answer',
     'Submit an answer',
-    'Grade and save the learner’s own answer using its current target. For multiple choice, pass each option’s id, never its display label. An unknown id is rejected and lists the valid option ids. Submit a clear answer in the same turn unless the learner asks you to hold it. When upNext.canPresentWhileSaving is true, start with the buffered question and save the previous answer in the same turn. If the host waits for the save, use the returned question immediately. Skip standalone submission updates and extra next_activity calls when you already have the question. Treat an early preview as provisional and confirm its target from the result before submitting any answer to it. Follow the returned action on a retry, conflict or activity boundary. For a held lesson check, call hold_lesson_answer and only set confirmed when the learner explicitly says to submit. Record material help with explain_lesson_problem. Use a savedAnswers target to revise a lesson quiz answer on request. Send timed answers immediately.',
+    'Grade and save the learner’s own answer using its current target. This updates mastery, progress, and review state. Timed quiz and placement answers are committed and cannot be changed. Lesson quiz answers stay editable until the quiz is finished, and a later save can overwrite an earlier lesson quiz answer. For multiple choice, pass each option’s id, never its display label. An unknown id is rejected and lists the valid option ids. Submit a clear answer in the same turn unless the learner asks you to hold it. When upNext.canPresentWhileSaving is true, start with the buffered question and save the previous answer in the same turn. If the host waits for the save, use the returned question immediately. Skip standalone submission updates and extra next_activity calls when you already have the question. Treat an early preview as provisional and confirm its target from the result before submitting any answer to it. Follow the returned action on a retry, conflict or activity boundary. For a held lesson check, call hold_lesson_answer and only set confirmed when the learner explicitly says to submit. Record material help with explain_lesson_problem. Use a savedAnswers target to revise a lesson quiz answer on request. Send timed answers immediately.',
     z.strictObject({ target, answer, confirmed: z.literal(true).optional() }),
-    write,
+    update,
     (l, a) => submit(l, a.target, a.answer, a.confirmed),
   );
   tool(
@@ -401,9 +401,9 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'placement_unknown',
     'Mark a placement answer unknown',
-    'Record that the learner does not know this placement question and present the returned next exercise.',
+    'Record that the learner does not know this placement question and present the returned next exercise. This commits the placement answer and cannot be undone.',
     z.strictObject({ placementId: rowId, exerciseId: id }),
-    write,
+    update,
     (l, { placementId, exerciseId }) =>
       answerPlacementTurn(l, placementId, { exerciseId, dontKnow: true }),
   );

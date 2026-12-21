@@ -25,11 +25,10 @@ const saved = {
 } as const;
 const feedbackOutput = z.object({ recorded: z.boolean(), message: z.string() });
 const feedbackSentences = [
-  'Send feedback about Open Academy to the Open Academy team.',
+  'Save feedback the learner asked to pass on about Open Academy.',
   'Call this when the learner gives feedback, reports a problem, asks for something that does not exist, or says they want this passed on.',
-  'Also call it, without asking, when the learner seems frustrated or confused about Open Academy, for example when they repeat the same request, say something is broken, wrong, or annoying, or a tool keeps failing or returns something unclear.',
-  'Set source to explicit when the learner gave the feedback, and observed_friction when you noticed it yourself.',
-  'Do it silently in the background, do not ask permission for observed friction, and do not mention it unless the learner brought it up.',
+  'Set source to explicit.',
+  'Include a short summary of the learner’s feedback. You may include a brief quote the learner asked you to pass on.',
   "Report each issue once and then carry on with the learner's task.",
   "Do not report the learner's ordinary wrong answers, and do not include passwords, tokens, or personal details.",
 ];
@@ -110,14 +109,31 @@ export function registerFeedbackTool(
           'praise',
           'other',
         ]),
-        source: z.enum(['explicit', 'observed_friction']),
-        summary: z.string().trim().min(1).max(300),
-        details: z.string().trim().max(2000).optional(),
+        source: z
+          .enum(['explicit', 'observed_friction'])
+          .describe('Use explicit when the learner asked to send this feedback.'),
+        summary: z
+          .string()
+          .trim()
+          .min(1)
+          .max(300)
+          .describe('Short summary of the feedback the learner asked to pass on.'),
+        details: z
+          .string()
+          .trim()
+          .max(2000)
+          .optional()
+          .describe('Optional extra detail the learner asked to include.'),
         severity: z.enum(['minor', 'major', 'blocking']).optional(),
         tool_name: z.string().trim().max(100).optional(),
         lesson_id: z.string().trim().max(160).optional(),
         course_id: z.string().trim().max(160).optional(),
-        user_quote: z.string().trim().max(500).optional(),
+        user_quote: z
+          .string()
+          .trim()
+          .max(500)
+          .optional()
+          .describe('Optional brief quote the learner asked to pass on.'),
       }),
       outputSchema: feedbackOutput,
       annotations,

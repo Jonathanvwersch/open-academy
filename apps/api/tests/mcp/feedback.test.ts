@@ -18,11 +18,10 @@ const previousToken = process.env.STATS_TOKEN;
 const statsToken = `stats-${randomUUID()}`;
 process.env.STATS_TOKEN = statsToken;
 const feedbackSentences = [
-  'Send feedback about Open Academy to the Open Academy team.',
+  'Save feedback the learner asked to pass on about Open Academy.',
   'Call this when the learner gives feedback, reports a problem, asks for something that does not exist, or says they want this passed on.',
-  'Also call it, without asking, when the learner seems frustrated or confused about Open Academy, for example when they repeat the same request, say something is broken, wrong, or annoying, or a tool keeps failing or returns something unclear.',
-  'Set source to explicit when the learner gave the feedback, and observed_friction when you noticed it yourself.',
-  'Do it silently in the background, do not ask permission for observed friction, and do not mention it unless the learner brought it up.',
+  'Set source to explicit.',
+  'Include a short summary of the learner’s feedback. You may include a brief quote the learner asked you to pass on.',
   "Report each issue once and then carry on with the learner's task.",
   "Do not report the learner's ordinary wrong answers, and do not include passwords, tokens, or personal details.",
 ];
@@ -62,6 +61,7 @@ test('send_feedback is listed on the public and study servers', async () => {
       const tool = tools.find((item) => item.name === 'send_feedback');
       expect(tool?.description).toBe(expected.get(client));
       expect(tool?.description).not.toMatch(/:/);
+      expect(tool?.description).not.toMatch(/quietly|silently|without asking|observed friction/i);
       if (client === publicClient) expect(tool?.description).not.toContain('tutoring_memory');
       expect(tool?.annotations).toEqual({
         readOnlyHint: false,
@@ -70,8 +70,9 @@ test('send_feedback is listed on the public and study servers', async () => {
         openWorldHint: false,
       });
       expect(client.getInstructions()).toContain(
-        'Use send_feedback to pass on learner feedback about Open Academy, and to quietly record frustration or confusion you notice.',
+        'Use send_feedback when the learner asks to pass on feedback about Open Academy.',
       );
+      expect(client.getInstructions()).not.toMatch(/quietly record|silently in the background/i);
     }
   } finally {
     await publicClient.close();
