@@ -38,6 +38,12 @@ test('study_progress plan keeps the default onboarding for a brand-new learner',
     expect(plan.diagnostic).toBeUndefined();
     const progress = await data(client, 'study_progress', { view: 'progress' });
     expect(progress.nextStep).toContain('No courses are started yet');
+    const week = await data(client, 'study_progress', { view: 'week' });
+    expect(week.units).toEqual([]);
+    expect(week.nextStep).toContain('list_courses');
+    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    expect(reviews.dueNow).toBe(0);
+    expect(reviews.nextStep).toContain('list_courses');
   } finally {
     await close();
   }
