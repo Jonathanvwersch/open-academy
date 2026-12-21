@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import { starterPrompts } from '@academy/shared/starter-prompts';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -7,9 +6,7 @@ import { ConnectionSetup } from './docs-pages.js';
 import {
   cursorInstallUrl,
   hostedStudyUrl,
-  tutorSkillInstallCommand,
   tutorSkillPath,
-  tutorSkillUrl,
   vscodeInstallUrl,
 } from './mcp-install.js';
 import { publicSitemapPaths, siteDescription, siteOrigin } from './site-meta.js';
@@ -84,24 +81,15 @@ describe('public discovery files', () => {
     expect(privacyHtml).not.toContain('/privacy-policy');
   });
 
-  it('renders copyable starter prompts on #connect by default before choosing an app', () => {
+  it('keeps connect setup to the app picker without extra prompt or skill cards', () => {
     const markup = renderToStaticMarkup(createElement(ConnectionSetup, { spaced: false }));
-    for (const prompt of starterPrompts) {
-      expect(markup).toContain(prompt);
-    }
-    expect(markup.match(/Copy prompt/g)).toHaveLength(starterPrompts.length);
-  });
-
-  it('offers Claude Code and Cursor tutor skill install commands on connect', () => {
-    const markup = renderToStaticMarkup(createElement(ConnectionSetup, { spaced: false }));
-    const skillUrl = tutorSkillUrl(siteOrigin);
-    const claude = tutorSkillInstallCommand('~/.claude/skills', skillUrl);
-    const cursor = tutorSkillInstallCommand('~/.cursor/skills', skillUrl);
-    expect(markup).toContain('Drop in the tutor skill');
-    expect(markup).toContain('socratic-tutor save state');
-    expect(markup).toContain(claude.replaceAll('&', '&amp;'));
-    expect(markup).toContain(cursor.replaceAll('&', '&amp;'));
-    expect(markup).toContain(`href="${tutorSkillPath}"`);
+    expect(markup).toContain('Set up in Cursor');
+    expect(markup).toContain('Set up in VS Code');
+    expect(markup).not.toContain('Try one of these once you are connected');
+    expect(markup).not.toContain('Drop in the tutor skill');
+    expect(markup).not.toContain('Copy prompt');
+    expect(markup).not.toContain('Add to Cursor');
+    expect(markup).not.toContain('Install in VS Code');
     const visible = markup
       .replace(/<[^>]+>/g, ' ')
       .replace(/https?:\/\/\S+/g, '')

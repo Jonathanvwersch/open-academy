@@ -1,4 +1,3 @@
-import { starterPrompts } from '@academy/shared/starter-prompts';
 import { Link } from '@tanstack/react-router';
 import { Copy, Plug } from 'lucide-react';
 import { useState } from 'react';
@@ -7,58 +6,65 @@ import { signInUrl } from '@/lib/site-origins.js';
 import claudeIcon from './assets/ai-apps/claude.svg';
 import claudeCodeIcon from './assets/ai-apps/claude-code.svg';
 import codexIcon from './assets/ai-apps/codex.svg';
+import cursorIcon from './assets/ai-apps/cursor.svg';
 import grokIcon from './assets/ai-apps/grok.svg';
 import openAiIcon from './assets/ai-apps/openai.svg';
 import vscodeIcon from './assets/ai-apps/vscode.svg';
 import { LandingFooter, LandingHeader, SkipLink, useDocumentTitle } from './landing-chrome.js';
-import {
-  cursorInstallUrl,
-  tutorSkillInstallCommand,
-  tutorSkillPath,
-  tutorSkillUrl,
-  vscodeInstallUrl,
-} from './mcp-install.js';
+import { cursorInstallUrl, hostedStudyUrl, vscodeInstallUrl } from './mcp-install.js';
 import { PageTitle } from './page-title.js';
 import { PUBLIC_PATHS } from './public-paths.js';
 import { siteOrigin } from './site-meta.js';
 import './landing.css';
 
-const appSetup: ReadonlyArray<{ name: string; settings: string; icon?: string; command?: string }> =
-  [
-    { name: 'ChatGPT', icon: openAiIcon, settings: 'Open Plugins → Add custom MCP server.' },
-    {
-      name: 'Claude',
-      icon: claudeIcon,
-      settings: 'Open Settings → Connectors → Add custom connector.',
-    },
-    {
-      name: 'Grok Bot',
-      icon: grokIcon,
-      settings:
-        'In Grok Bot desktop, open Connect apps → Add a custom connector and choose Remote HTTPS.',
-    },
-    {
-      name: 'VS Code',
-      icon: vscodeIcon,
-      settings: 'In the Command Palette, choose Add Server for MCP, then HTTP.',
-    },
-    {
-      name: 'Claude Code',
-      icon: claudeCodeIcon,
-      settings: 'Run this command in your terminal.',
-      command: 'claude mcp add --transport http open-academy',
-    },
-    {
-      name: 'Codex CLI',
-      icon: codexIcon,
-      settings: 'Run this command in your terminal.',
-      command: 'codex mcp add open-academy --url',
-    },
-    {
-      name: 'Another app',
-      settings: 'Open your app’s integration settings and add a remote MCP server.',
-    },
-  ];
+const appSetup: ReadonlyArray<{
+  name: string;
+  settings: string;
+  icon?: string;
+  command?: string;
+  install?: 'cursor' | 'vscode';
+}> = [
+  { name: 'ChatGPT', icon: openAiIcon, settings: 'Open Plugins → Add custom MCP server.' },
+  {
+    name: 'Claude',
+    icon: claudeIcon,
+    settings: 'Open Settings → Connectors → Add custom connector.',
+  },
+  {
+    name: 'Grok Bot',
+    icon: grokIcon,
+    settings:
+      'In Grok Bot desktop, open Connect apps → Add a custom connector and choose Remote HTTPS.',
+  },
+  {
+    name: 'Cursor',
+    icon: cursorIcon,
+    settings: 'Choose Add to Cursor.',
+    install: 'cursor',
+  },
+  {
+    name: 'VS Code',
+    icon: vscodeIcon,
+    settings: 'Choose Install in VS Code.',
+    install: 'vscode',
+  },
+  {
+    name: 'Claude Code',
+    icon: claudeCodeIcon,
+    settings: 'Run this command in your terminal.',
+    command: 'claude mcp add --transport http open-academy',
+  },
+  {
+    name: 'Codex CLI',
+    icon: codexIcon,
+    settings: 'Run this command in your terminal.',
+    command: 'codex mcp add open-academy --url',
+  },
+  {
+    name: 'Another app',
+    settings: 'Open your app’s integration settings and add a remote MCP server.',
+  },
+];
 
 export function DocsIndex() {
   useDocumentTitle('Study in AI Chat · Open Academy', '/docs');
@@ -135,14 +141,6 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
       </h2>
       <p className="mt-3 text-lg text-(--landing-muted)">Which app do you use?</p>
       <div className="mt-5 flex flex-wrap gap-2">
-        <Button asChild variant="outline" className="h-11 rounded-full px-5">
-          <a href={cursorInstallUrl(endpoint.href)}>Add to Cursor</a>
-        </Button>
-        <Button asChild variant="outline" className="h-11 rounded-full px-5">
-          <a href={vscodeInstallUrl(endpoint.href)}>Install in VS Code</a>
-        </Button>
-      </div>
-      <div className="mt-3 flex flex-wrap gap-2">
         {appSetup.map((choice) => (
           <Button
             key={choice.name}
@@ -171,7 +169,9 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
         >
           <ol className="list-decimal space-y-3 pl-5 leading-relaxed">
             <li>{app.settings}</li>
-            {!command && <li>Name it Open Academy and paste the connection link.</li>}
+            {!command && !app.install && (
+              <li>Name it Open Academy and paste the connection link.</li>
+            )}
             {app.name === 'Claude Code' && (
               <li>In Claude Code, run /mcp and choose Open Academy to sign in.</li>
             )}
@@ -185,10 +185,28 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
             </pre>
           )}
           <div className="mt-4">
-            <CopyControl
-              label={command ? 'Copy command' : 'Copy connection link'}
-              value={command ?? endpoint.href}
-            />
+            {app.install === 'cursor' ? (
+              <Button asChild className="h-11 min-w-48 rounded-full px-5">
+                <a
+                  href={cursorInstallUrl(hostedStudyUrl)}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Add to Cursor
+                </a>
+              </Button>
+            ) : app.install === 'vscode' ? (
+              <Button asChild className="h-11 min-w-48 rounded-full px-5">
+                <a href={vscodeInstallUrl(endpoint.href)} rel="noopener noreferrer" target="_blank">
+                  Install in VS Code
+                </a>
+              </Button>
+            ) : (
+              <CopyControl
+                label={command ? 'Copy command' : 'Copy connection link'}
+                value={command ?? endpoint.href}
+              />
+            )}
           </div>
           <details className="mt-4 text-sm text-(--landing-muted)">
             <summary className="w-fit cursor-pointer underline underline-offset-4">
@@ -212,63 +230,7 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
           )}
         </div>
       )}
-      <div className="mt-6 max-w-xl rounded-2xl border border-(--landing-border) bg-(--landing-ivory) p-6">
-        <h3 className="font-heading text-xl">Try one of these once you are connected</h3>
-        <ul className="mt-3 space-y-3">
-          {starterPrompts.map((prompt) => (
-            <li key={prompt} className="flex flex-wrap items-center gap-3">
-              <code className="rounded-lg bg-(--landing-bone) px-3 py-2 text-sm">{prompt}</code>
-              <CopyControl label="Copy prompt" value={prompt} />
-            </li>
-          ))}
-        </ul>
-      </div>
-      <TutorSkillInstall origin={origin} />
     </section>
-  );
-}
-
-function TutorSkillInstall({ origin }: { origin: string }) {
-  const skillUrl = tutorSkillUrl(origin);
-  const installs = [
-    {
-      name: 'Claude Code',
-      command: tutorSkillInstallCommand('~/.claude/skills', skillUrl),
-    },
-    {
-      name: 'Cursor',
-      command: tutorSkillInstallCommand('~/.cursor/skills', skillUrl),
-    },
-  ] as const;
-
-  return (
-    <div className="mt-6 max-w-xl rounded-2xl border border-(--landing-border) bg-(--landing-ivory) p-6">
-      <h3 className="font-heading text-xl">Drop in the tutor skill</h3>
-      <p className="mt-3 leading-relaxed text-(--landing-muted)">
-        If you use Claude Code or Cursor, add this skill after you connect. It starts when you say
-        teach me, quiz me, drill me, help me master, study my notes, or resume from. Your skill map
-        stays saved in Open Academy, so a socratic-tutor save state only needs to be pasted once.
-      </p>
-      <div className="mt-5 space-y-5">
-        {installs.map((install) => (
-          <div key={install.name}>
-            <p className="font-semibold">For {install.name}</p>
-            <pre className="mt-2 overflow-x-auto rounded-lg bg-(--landing-bone) p-3 text-sm">
-              <code>{install.command}</code>
-            </pre>
-            <div className="mt-3">
-              <CopyControl label={`Copy ${install.name} install`} value={install.command} />
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className="mt-4 text-sm text-(--landing-muted)">
-        For a Cursor project, use .cursor/skills instead of ~/.cursor/skills. You can also{' '}
-        <a className="underline underline-offset-4" href={tutorSkillPath}>
-          open the skill file.
-        </a>
-      </p>
-    </div>
   );
 }
 
