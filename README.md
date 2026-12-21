@@ -4,7 +4,7 @@ Open Academy is a free, open-source engine for building interactive courses on a
 
 [![Add to Cursor](https://img.shields.io/badge/Add%20to-Cursor-000000?style=flat)](https://cursor.com/install-mcp?name=open-academy&config=eyJ1cmwiOiJodHRwczovL2FwcC5vcGVuYWNhZGVteS5kZXYvYXBpL21jcC9zdHVkeSJ9)
 [![Install in VS Code](https://img.shields.io/badge/Install%20in-VS%20Code-0098FF?style=flat)](https://vscode.dev/redirect/mcp/install?name=open-academy&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.openacademy.dev%2Fapi%2Fmcp%2Fstudy%22%7D)
-[![Jonathanvwersch/open-academy MCP server](https://glama.ai/mcp/servers/Jonathanvwersch/open-academy/badges/score.svg)](https://glama.ai/mcp/servers/Jonathanvwersch/open-academy)
+[![Jonathanvwersch/open-academy MCP server](https://glama.ai/mcp/connectors/io.github.Jonathanvwersch/open-academy/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Jonathanvwersch/open-academy)
 [![Official MCP Registry](https://img.shields.io/badge/Official-MCP%20Registry-000000?style=flat)](https://registry.modelcontextprotocol.io/?q=io.github.Jonathanvwersch/open-academy)
 
 - **Try AI Academy.** Start Machine Learning Foundations as a guest, then work through short lessons, practice questions and scheduled reviews. [Open the browser demo](https://app.openacademy.dev/demo)

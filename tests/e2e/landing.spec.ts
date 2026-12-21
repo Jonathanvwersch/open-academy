@@ -113,6 +113,7 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     'href',
     '/courses',
   );
+  await expect(hero.getByRole('link', { name: 'Add to Cursor' })).toHaveCount(0);
   await expect(hero.getByRole('link', { name: 'Build your own course' })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Example lessons' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible();

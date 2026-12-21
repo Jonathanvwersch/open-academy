@@ -6,14 +6,13 @@ test.use({ storageState: { cookies: [], origins: [] } });
 const hostedCursorInstall =
   'https://cursor.com/install-mcp?name=open-academy&config=eyJ1cmwiOiJodHRwczovL2FwcC5vcGVuYWNhZGVteS5kZXYvYXBpL21jcC9zdHVkeSJ9';
 
-test('the landing hero offers a one-click Add to Cursor install', async ({ page }) => {
+test('the landing hero does not offer a separate Add to Cursor button', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const hero = page.getByRole('region', { name: 'The best way to learn anything with AI' });
-  const cursor = hero.getByRole('link', { name: 'Add to Cursor' });
-  await expect(cursor).toHaveAttribute('href', hostedCursorInstall);
-  await expect(cursor).toHaveAttribute('target', '_blank');
-  await expect(cursor).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(hero.getByRole('link', { name: 'Add to Cursor' })).toHaveCount(0);
+  await expect(hero.getByRole('link', { name: 'Connect your AI' })).toBeVisible();
+  await expect(hero.getByRole('link', { name: 'Browse courses' })).toBeVisible();
 });
 
 for (const path of ['/', '/docs#build'] as const) {

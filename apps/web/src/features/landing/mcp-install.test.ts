@@ -29,8 +29,10 @@ describe('one-click MCP install links', () => {
     const readme = readFileSync(new URL('../../../../../README.md', import.meta.url), 'utf8');
     expect(readme).toContain(cursorInstallUrl(hostedStudyUrl));
     expect(readme).toContain(
-      '[![Jonathanvwersch/open-academy MCP server](https://glama.ai/mcp/servers/Jonathanvwersch/open-academy/badges/score.svg)](https://glama.ai/mcp/servers/Jonathanvwersch/open-academy)',
+      '[![Jonathanvwersch/open-academy MCP server](https://glama.ai/mcp/connectors/io.github.Jonathanvwersch/open-academy/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Jonathanvwersch/open-academy)',
     );
+    const landing = readFileSync(new URL('./open-academy-page.tsx', import.meta.url), 'utf8');
+    expect(landing).not.toContain('Add to Cursor');
     expect(readme).toContain(
       '[![Official MCP Registry](https://img.shields.io/badge/Official-MCP%20Registry-000000?style=flat)](https://registry.modelcontextprotocol.io/?q=io.github.Jonathanvwersch/open-academy)',
     );

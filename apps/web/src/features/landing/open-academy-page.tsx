@@ -5,7 +5,6 @@ import { ConnectionSetup } from './docs-pages.js';
 import { HeroLesson } from './hero-lesson.js';
 import { LandingFooter, LandingHeader, SkipLink, useDocumentTitle } from './landing-chrome.js';
 import { landingSubline, landingTagline } from './landing-copy.js';
-import { cursorInstallUrl, hostedStudyUrl } from './mcp-install.js';
 import { PUBLIC_PATHS } from './public-paths.js';
 import './landing.css';
 
@@ -42,15 +41,6 @@ export function OpenAcademyPage() {
                 <Link to={PUBLIC_PATHS.home} hash="connect">
                   Connect your AI
                 </Link>
-              </Button>
-              <Button asChild variant="outline" className={outlineButton}>
-                <a
-                  href={cursorInstallUrl(hostedStudyUrl)}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Add to Cursor
-                </a>
               </Button>
               <Button asChild variant="outline" className={outlineButton}>
                 <Link to={PUBLIC_PATHS.catalog}>Browse courses</Link>
