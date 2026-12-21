@@ -93,3 +93,23 @@ test('practice results still require update_skill_evidence and keep faded or soc
   expect(presented.guidance).not.toContain('first practice question');
   expect(presented.guidance).not.toMatch(/[:—–]/);
 });
+
+test('practice with banked same-day work tells the tutor to move on', () => {
+  const presented = presentSkillMapForMcp(
+    {
+      kind: 'diagnostic',
+      complete: true,
+      skills: [{ ...explainSkill, pendingLevel: 3 }],
+      changes: [],
+      teachFirst: [{ id: 'proofs', label: 'Proofs', level: 1 }],
+      guidance: 'Record practice with update_skill_evidence',
+    },
+    'practice',
+  ) as { guidance: string };
+  expect(presented.guidance).toContain('progress is banked');
+  expect(presented.guidance).toContain('later-day or spaced review check');
+  expect(presented.guidance).toContain('top teachFirst skill');
+  expect(presented.guidance).toContain('update_skill_evidence');
+  expect(presented.guidance).not.toContain('note any level change');
+  expect(presented.guidance).not.toMatch(/[:—–]/);
+});

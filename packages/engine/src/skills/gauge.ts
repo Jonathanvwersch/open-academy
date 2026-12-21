@@ -44,6 +44,8 @@ export interface SkillSpec {
 
 export interface GaugedSkill extends SkillSpec {
   level: SkillLevel | null;
+  /** Highest earned practice award still waiting on a later-day or spaced check. */
+  pendingLevel?: SkillLevel;
   labelText: string;
   teachingMode: TeachingMode;
   teachingGuidance: string;
@@ -185,19 +187,39 @@ export function gaugeSkills(
   probes: readonly SkillProbe[],
 ): GaugedSkill[] {
   return skills.map((skill) => {
-    const level =
-      skill.level !== undefined
-        ? asStoredLevel(skill.level)
-        : gaugeProbes(probes.filter((probe) => probe.skillIds.includes(skill.id)));
+    const skillProbes = probes.filter((probe) => probe.skillIds.includes(skill.id));
+    const level = skill.level !== undefined ? asStoredLevel(skill.level) : gaugeProbes(skillProbes);
+    const pending = pendingAward(level, skillProbes);
     const mode = teachingMode(level);
+    const { pendingLevel: _stalePending, ...base } = skill as typeof skill & {
+      pendingLevel?: SkillLevel;
+    };
     return {
-      ...skill,
+      ...base,
       level,
+      ...(pending === undefined ? {} : { pendingLevel: pending }),
       labelText: level === null ? 'not checked' : skillLevelLabel(level),
       teachingMode: mode,
       teachingGuidance: teachingGuidance(mode),
     };
   });
+}
+
+/** Highest non-diagnostic award still above the current level, waiting on a delayed check. */
+function pendingAward(
+  level: SkillLevel | null,
+  probes: readonly SkillProbe[],
+): SkillLevel | undefined {
+  let highest: SkillLevel | undefined;
+  for (const probe of probes) {
+    if (probe.phase === 'diagnostic') continue;
+    const value = award(probe);
+    if (value === null) continue;
+    if (highest === undefined || value > highest) highest = value;
+  }
+  if (highest === undefined) return undefined;
+  if (level !== null && highest <= level) return undefined;
+  return highest;
 }
 
 /** Recompute levels from the full probe list and store them on each sub-skill. */
@@ -227,13 +249,17 @@ export function skillMapText(
   );
 }
 
-export function teachFirst<T extends { level: SkillLevel | null }>(skills: readonly T[]): T[] {
+export function teachFirst<T extends { level: SkillLevel | null; pendingLevel?: SkillLevel }>(
+  skills: readonly T[],
+): T[] {
   return skills
     .map((skill, index) => ({ skill, index }))
     .sort((left, right) => {
+      const leftBanked = left.skill.pendingLevel === undefined ? 0 : 1;
+      const rightBanked = right.skill.pendingLevel === undefined ? 0 : 1;
       const leftLevel = left.skill.level ?? 6;
       const rightLevel = right.skill.level ?? 6;
-      return leftLevel - rightLevel || left.index - right.index;
+      return leftBanked - rightBanked || leftLevel - rightLevel || left.index - right.index;
     })
     .map(({ skill }) => skill);
 }

@@ -18,6 +18,9 @@ const teachingStartGuidance =
 const practiceGuidance =
   'Briefly acknowledge the answer, note any level change this result reports, and ask the next practice question on the top teachFirst skill. After every learner answer, call update_skill_evidence with this diagnosticId. Do not pause for another menu. A level rises only when this result says it changed.';
 
+const bankedPracticeGuidance =
+  'Briefly acknowledge the answer. Same-day practice is saved and waiting on a later-day or spaced review check to raise the level. Let the learner know their progress is banked, then move straight to the top teachFirst skill. After every learner answer, call update_skill_evidence with this diagnosticId. Do not pause for another menu. A level rises only when this result says it changed.';
+
 const courseGuidance =
   'Show this skill map and any level change. Follow each skill teachingMode, and if the learner wants Socratic tutoring ask first. If they are stuck or ask to be told, explain with a worked example. A level rises only after two demonstrated answers, including one unaided answer on a later day or in review. A poor review lowers a level by one.';
 
@@ -26,6 +29,7 @@ type TeachingMode = keyof typeof teachingGuidance;
 type SkillRow = {
   teachingMode?: string;
   teachingGuidance?: string;
+  pendingLevel?: number;
   [key: string]: unknown;
 };
 
@@ -85,7 +89,13 @@ function mcpGuidance(body: SkillMapBody, moment: 'save' | 'practice' | 'read') {
     if (!change.label) return [];
     return [`${change.label} went from ${score(change.from)} to ${score(change.to)}`];
   });
-  return changes.length > 0 ? `${start} Level changes. ${changes.join('. ')}.` : start;
+  if (changes.length > 0) return `${start} Level changes. ${changes.join('. ')}.`;
+  if (moment === 'practice' && hasBankedPractice(body)) return bankedPracticeGuidance;
+  return start;
+}
+
+function hasBankedPractice(body: SkillMapBody) {
+  return (body.skills ?? []).some((skill) => typeof skill.pendingLevel === 'number');
 }
 
 function score(value: number | null | undefined) {
