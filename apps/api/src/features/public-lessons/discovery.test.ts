@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { expect, test, vi } from 'vitest';
 import { createApp } from '../../app.js';
-import { envSchema } from '../../config.js';
+import { envSchema, openaiAppsChallengeWarning } from '../../config.js';
 import { loadContent } from '../../content/load.js';
 import type { Database } from '../../db/client.js';
 
@@ -78,26 +78,77 @@ test('the OpenAI apps challenge is a JSON 404 when not configured or invalid', a
   }
 });
 
-test('OPENAI_APPS_CHALLENGE env parsing normalizes blanks and rejects invalid tokens', () => {
-  expect(envSchema.parse({}).OPENAI_APPS_CHALLENGE).toBeUndefined();
-  expect(envSchema.parse({ OPENAI_APPS_CHALLENGE: '' }).OPENAI_APPS_CHALLENGE).toBeUndefined();
-  expect(
-    envSchema.parse({ OPENAI_APPS_CHALLENGE: '   \t\n ' }).OPENAI_APPS_CHALLENGE,
-  ).toBeUndefined();
-  expect(
-    envSchema.parse({ OPENAI_APPS_CHALLENGE: `  ${challenge}_123.+/=  ` }).OPENAI_APPS_CHALLENGE,
-  ).toBe(`${challenge}_123.+/=`);
+const invalidChallenges = [
+  'synthetic token',
+  'line1\nline2',
+  'line1\rline2',
+  'bad\u0000token',
+  'bad\u007ftoken',
+  'caf\u00e9-token',
+  'a'.repeat(513),
+];
 
-  for (const bad of [
-    'synthetic token',
-    'line1\nline2',
-    'line1\rline2',
-    'bad\u0000token',
-    'a'.repeat(513),
-  ]) {
-    expect(envSchema.safeParse({ OPENAI_APPS_CHALLENGE: bad }).success, JSON.stringify(bad)).toBe(
-      false,
+test('OPENAI_APPS_CHALLENGE env parsing normalizes blanks and keeps valid tokens without warning', () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  try {
+    expect(envSchema.parse({}).OPENAI_APPS_CHALLENGE).toBeUndefined();
+    expect(envSchema.parse({ OPENAI_APPS_CHALLENGE: '' }).OPENAI_APPS_CHALLENGE).toBeUndefined();
+    expect(
+      envSchema.parse({ OPENAI_APPS_CHALLENGE: '   \t\n ' }).OPENAI_APPS_CHALLENGE,
+    ).toBeUndefined();
+    expect(envSchema.parse({ OPENAI_APPS_CHALLENGE: challenge }).OPENAI_APPS_CHALLENGE).toBe(
+      challenge,
     );
+    expect(
+      envSchema.parse({ OPENAI_APPS_CHALLENGE: `  ${challenge}_123.+/=  ` }).OPENAI_APPS_CHALLENGE,
+    ).toBe(`${challenge}_123.+/=`);
+    expect(envSchema.parse({ OPENAI_APPS_CHALLENGE: 'a'.repeat(512) }).OPENAI_APPS_CHALLENGE).toBe(
+      'a'.repeat(512),
+    );
+    expect(warn).not.toHaveBeenCalled();
+  } finally {
+    warn.mockRestore();
+  }
+});
+
+test('invalid nonblank OPENAI_APPS_CHALLENGE disables the route with a warning instead of failing', () => {
+  for (const bad of invalidChallenges) {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const parsed = envSchema.safeParse({ OPENAI_APPS_CHALLENGE: bad });
+      expect(parsed.success, JSON.stringify(bad)).toBe(true);
+      expect(parsed.data?.OPENAI_APPS_CHALLENGE, JSON.stringify(bad)).toBeUndefined();
+      expect(warn, JSON.stringify(bad)).toHaveBeenCalledTimes(1);
+      expect(warn).toHaveBeenCalledWith(openaiAppsChallengeWarning);
+      expect(String(warn.mock.calls[0]?.[0])).not.toContain(bad);
+    } finally {
+      warn.mockRestore();
+    }
+  }
+});
+
+test('an invalid OPENAI_APPS_CHALLENGE env var loads the app, warns, and serves a JSON 404', async () => {
+  for (const bad of ['synthetic token', 'line1\nline2', 'a'.repeat(513)]) {
+    vi.stubEnv('OPENAI_APPS_CHALLENGE', bad);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      vi.resetModules();
+      const { createApp: createEnvApp } = await import('../../app.js');
+      expect(warn, JSON.stringify(bad)).toHaveBeenCalledWith(openaiAppsChallengeWarning);
+      const server = createEnvApp({
+        db,
+        content: await fixture,
+        demo: { ttlHours: 24 },
+        tutorProvider: null,
+      });
+      const response = await server.request('http://localhost/.well-known/openai-apps-challenge');
+      expect(response.status, JSON.stringify(bad)).toBe(404);
+      expect(await response.json()).toEqual({ error: 'Not found' });
+    } finally {
+      warn.mockRestore();
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
   }
 });
 

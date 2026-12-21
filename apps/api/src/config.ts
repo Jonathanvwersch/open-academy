@@ -25,6 +25,20 @@ export function normalizeOpenaiAppsChallenge(value: string | undefined) {
   return parsed.success ? parsed.data : undefined;
 }
 
+export const openaiAppsChallengeWarning =
+  'OPENAI_APPS_CHALLENGE is invalid (expected a single-line printable ASCII token without spaces, ' +
+  'at most 512 characters); /.well-known/openai-apps-challenge is disabled.';
+
+export function resolveOpenaiAppsChallengeEnv(
+  value: unknown,
+  warn: (message: string) => void = console.warn,
+): string | undefined {
+  const parsed = openaiAppsChallengeSchema.safeParse(value);
+  if (parsed.success) return parsed.data;
+  warn(openaiAppsChallengeWarning);
+  return undefined;
+}
+
 export const envSchema = z.object({
   DATABASE_URL: z.string().url().default('postgres://academy:academy@localhost:5433/academy'),
   TEST_DATABASE_URL: z
@@ -60,7 +74,10 @@ export const envSchema = z.object({
     .optional(),
   ACADEMY_DEMO_TTL_HOURS: z.coerce.number().int().positive().default(24),
   OPENAI_API_KEY: z.string().min(1).optional(),
-  OPENAI_APPS_CHALLENGE: openaiAppsChallengeSchema,
+  OPENAI_APPS_CHALLENGE: z
+    .string()
+    .optional()
+    .transform((value) => resolveOpenaiAppsChallengeEnv(value)),
   OPENAI_MODEL: z.string().default('gpt-6.1-sol'),
   TUTOR_DAILY_CALL_CAP: z.coerce.number().int().positive().default(200),
 });
