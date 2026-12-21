@@ -29,6 +29,14 @@ describe('one-click MCP install links', () => {
       type: 'http',
       url: hostedStudyUrl,
     });
+    const readme = readFileSync(new URL('../../../../../README.md', import.meta.url), 'utf8');
+    expect(readme).toContain(cursorInstallUrl(hostedStudyUrl));
+    expect(readme).toContain(
+      '[![Jonathanvwersch/open-academy MCP server](https://glama.ai/mcp/servers/Jonathanvwersch/open-academy/badges/score.svg)](https://glama.ai/mcp/servers/Jonathanvwersch/open-academy)',
+    );
+    expect(readme).toContain(
+      '[![Official MCP Registry](https://img.shields.io/badge/Official-MCP%20Registry-000000?style=flat)](https://registry.modelcontextprotocol.io/?q=io.github.Jonathanvwersch/open-academy)',
+    );
   });
 });
 
