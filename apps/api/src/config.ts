@@ -7,7 +7,25 @@ config({ path: repositoryPath('.env'), quiet: true });
 
 import { z } from 'zod';
 
-const envSchema = z.object({
+export const openaiAppsChallengeSchema = z.preprocess(
+  (value) => {
+    if (typeof value !== 'string') return value;
+    const trimmed = value.trim();
+    return trimmed === '' ? undefined : trimmed;
+  },
+  z
+    .string()
+    .max(512)
+    .regex(/^[!-~]+$/, 'Use a single-line printable ASCII challenge token without spaces.')
+    .optional(),
+);
+
+export function normalizeOpenaiAppsChallenge(value: string | undefined) {
+  const parsed = openaiAppsChallengeSchema.safeParse(value);
+  return parsed.success ? parsed.data : undefined;
+}
+
+export const envSchema = z.object({
   DATABASE_URL: z.string().url().default('postgres://academy:academy@localhost:5433/academy'),
   TEST_DATABASE_URL: z
     .string()
@@ -42,6 +60,7 @@ const envSchema = z.object({
     .optional(),
   ACADEMY_DEMO_TTL_HOURS: z.coerce.number().int().positive().default(24),
   OPENAI_API_KEY: z.string().min(1).optional(),
+  OPENAI_APPS_CHALLENGE: openaiAppsChallengeSchema,
   OPENAI_MODEL: z.string().default('gpt-6.1-sol'),
   TUTOR_DAILY_CALL_CAP: z.coerce.number().int().positive().default(200),
 });

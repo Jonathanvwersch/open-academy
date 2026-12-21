@@ -5,7 +5,7 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
-import { env } from './config.js';
+import { env, normalizeOpenaiAppsChallenge } from './config.js';
 import type { Database } from './db/client.js';
 import { drizzleLearnerStore } from './db/learner-store.js';
 import { registerAdminEvents } from './features/admin/events.js';
@@ -61,6 +61,7 @@ export function createApp(deps: {
   auth?: GoogleSignIn | null;
   authClock?: () => Date;
   demo?: { ttlHours: number } | null;
+  openaiAppsChallenge?: string;
 }) {
   const app = new Hono<ApiEnv>();
   if (process.env.NODE_ENV === 'production') app.use('*', securityHeaders);
@@ -239,6 +240,18 @@ export function createApp(deps: {
   registerAdminEvents(app, deps.db);
   registerReleaseRoutes(app, deps.db);
   if (demo) registerConnectorDiscovery(app, connector);
+  app.get('/.well-known/openai-apps-challenge', (context) => {
+    const token =
+      'openaiAppsChallenge' in deps
+        ? normalizeOpenaiAppsChallenge(deps.openaiAppsChallenge)
+        : env.OPENAI_APPS_CHALLENGE;
+    if (!token) return context.json({ error: 'Not found' }, 404);
+    return context.text(token, 200, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    });
+  });
   app.all('/.well-known', (context) => context.json({ error: 'Not found' }, 404));
   app.all('/.well-known/', (context) => context.json({ error: 'Not found' }, 404));
   app.all('/.well-known/*', (context) => context.json({ error: 'Not found' }, 404));

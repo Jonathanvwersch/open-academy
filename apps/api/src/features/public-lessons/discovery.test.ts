@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { createApp } from '../../app.js';
+import { envSchema } from '../../config.js';
 import { loadContent } from '../../content/load.js';
 import type { Database } from '../../db/client.js';
 
@@ -14,8 +15,114 @@ async function app() {
     content: await fixture,
     demo: { ttlHours: 24 },
     tutorProvider: null,
+    openaiAppsChallenge: undefined,
   });
 }
+
+const challenge = 'synthetic-openai-apps-challenge-placeholder-token';
+
+test('the OpenAI apps challenge is served as exact plain text when configured', async () => {
+  const server = createApp({
+    db,
+    content: await fixture,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+    openaiAppsChallenge: `  ${challenge}  `,
+  });
+  const url = 'http://localhost/.well-known/openai-apps-challenge';
+  const response = await server.request(url);
+  expect(response.status).toBe(200);
+  expect(response.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+  expect(response.headers.get('Cache-Control')).toBe('no-store');
+  expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff');
+  expect(await response.text()).toBe(challenge);
+
+  const head = await server.request(url, { method: 'HEAD' });
+  expect(head.status).toBe(200);
+  expect(head.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+  expect(head.headers.get('Cache-Control')).toBe('no-store');
+  expect(head.headers.get('X-Content-Type-Options')).toBe('nosniff');
+  expect(await head.text()).toBe('');
+
+  for (const method of ['POST', 'OPTIONS']) {
+    const disallowed = await server.request(url, { method });
+    expect(disallowed.status, method).toBe(404);
+    expect(await disallowed.json()).toEqual({ error: 'Not found' });
+  }
+
+  for (const path of ['/.well-known/openai-apps-challenge/', '/.well-known/not-a-real-resource']) {
+    const unknown = await server.request(`http://localhost${path}`);
+    expect(unknown.status, path).toBe(404);
+    expect(await unknown.json()).toEqual({ error: 'Not found' });
+  }
+});
+
+test('the OpenAI apps challenge is a JSON 404 when not configured or invalid', async () => {
+  const response = await (await app()).request(
+    'http://localhost/.well-known/openai-apps-challenge',
+  );
+  expect(response.status).toBe(404);
+  expect(await response.json()).toEqual({ error: 'Not found' });
+
+  for (const invalid of ['', '   ', 'synthetic token', 'line1\nline2']) {
+    const server = createApp({
+      db,
+      content: await fixture,
+      demo: { ttlHours: 24 },
+      tutorProvider: null,
+      openaiAppsChallenge: invalid,
+    });
+    const res = await server.request('http://localhost/.well-known/openai-apps-challenge');
+    expect(res.status, JSON.stringify(invalid)).toBe(404);
+    expect(await res.json()).toEqual({ error: 'Not found' });
+  }
+});
+
+test('OPENAI_APPS_CHALLENGE env parsing normalizes blanks and rejects invalid tokens', () => {
+  expect(envSchema.parse({}).OPENAI_APPS_CHALLENGE).toBeUndefined();
+  expect(envSchema.parse({ OPENAI_APPS_CHALLENGE: '' }).OPENAI_APPS_CHALLENGE).toBeUndefined();
+  expect(
+    envSchema.parse({ OPENAI_APPS_CHALLENGE: '   \t\n ' }).OPENAI_APPS_CHALLENGE,
+  ).toBeUndefined();
+  expect(
+    envSchema.parse({ OPENAI_APPS_CHALLENGE: `  ${challenge}_123.+/=  ` }).OPENAI_APPS_CHALLENGE,
+  ).toBe(`${challenge}_123.+/=`);
+
+  for (const bad of [
+    'synthetic token',
+    'line1\nline2',
+    'line1\rline2',
+    'bad\u0000token',
+    'a'.repeat(513),
+  ]) {
+    expect(envSchema.safeParse({ OPENAI_APPS_CHALLENGE: bad }).success, JSON.stringify(bad)).toBe(
+      false,
+    );
+  }
+});
+
+test('createApp serves OPENAI_APPS_CHALLENGE from process.env when deps omits it', async () => {
+  vi.stubEnv('OPENAI_APPS_CHALLENGE', `  ${challenge}  `);
+  try {
+    vi.resetModules();
+    const { createApp: createEnvApp } = await import('../../app.js');
+    const server = createEnvApp({
+      db,
+      content: await fixture,
+      demo: { ttlHours: 24 },
+      tutorProvider: null,
+    });
+    const response = await server.request('http://localhost/.well-known/openai-apps-challenge');
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
+    expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(await response.text()).toBe(challenge);
+  } finally {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  }
+});
 
 test('the root protected-resource URL is JSON and unknown well-known paths are JSON 404s', async () => {
   const server = await app();
