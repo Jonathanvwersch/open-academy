@@ -2,7 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { presentSkillMapResult } from './skill-map-mcp.js';
 import type { StudyAccess } from './study-activity.js';
-import { read, studyTool, write } from './study-tool-registry.js';
+import { read, studyTool, update, write } from './study-tool-registry.js';
 
 const skillId = z
   .string()
@@ -83,7 +83,7 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
       diagnosticId: z.uuid(),
       probes: z.array(evidenceProbe).min(1).max(8),
     }),
-    write,
+    update,
     async (learner, body) =>
       presentSkillMapResult(await learner.updateSkillEvidence({ body }), 'practice'),
   );

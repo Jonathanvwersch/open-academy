@@ -67,6 +67,13 @@ describe('public discovery files', () => {
     for (const path of publicSitemapPaths) {
       expect(sitemap).toContain(`${siteOrigin}${path === '/' ? '/' : path}`);
     }
+    const privacy = readFileSync(new URL('apps/web/public/connector/privacy.html', root), 'utf8');
+    expect(privacy).toContain('<h1>Privacy</h1>');
+    expect(privacy).toContain('Open Academy stores your answers, quiz results, review dates');
+    expect(privacy).not.toContain('http-equiv="refresh"');
+    const privacyHtml = readFileSync(new URL('apps/web/public/privacy.html', root), 'utf8');
+    expect(privacyHtml).toContain('/connector/privacy.html');
+    expect(privacyHtml).not.toContain('/privacy-policy');
   });
 
   it('renders copyable starter prompts on #connect by default before choosing an app', () => {

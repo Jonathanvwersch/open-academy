@@ -47,6 +47,26 @@ test('the study route returns get_started from tools/list, prompts/list and prom
       idempotentHint: true,
       openWorldHint: false,
     });
+    expect(tools.find((tool) => tool.name === 'update_skill_evidence')?.annotations).toEqual({
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false,
+    });
+    expect(tools.find((tool) => tool.name === 'replan_session')?.annotations).toMatchObject({
+      destructiveHint: true,
+    });
+    expect(tools.find((tool) => tool.name === 'explain_lesson_problem')?.annotations).toMatchObject(
+      {
+        destructiveHint: true,
+      },
+    );
+    expect(tools.find((tool) => tool.name === 'submit_project')?.annotations).toMatchObject({
+      destructiveHint: true,
+    });
+    expect(tools.find((tool) => tool.name === 'save_skill_diagnostic')?.annotations).toMatchObject({
+      destructiveHint: false,
+    });
     const started = await client.callTool({ name: 'get_started', arguments: {} });
     expect(started.isError).not.toBe(true);
     const script = (started.structuredContent as { script?: string } | undefined)?.script ?? '';

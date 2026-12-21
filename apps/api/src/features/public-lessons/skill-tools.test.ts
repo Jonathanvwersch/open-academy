@@ -63,6 +63,16 @@ test('save_skill_diagnostic returns practice-first guidance and asks for update_
     expect(diagnostic).not.toContain('every diagnostic answer so far');
     expect(evidence).not.toContain('after every learner practice or review answer');
     expect(`${diagnostic} ${evidence}`).not.toMatch(/[:—–]/);
+    expect(tools.find((tool) => tool.name === 'update_skill_evidence')?.annotations).toEqual({
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false,
+    });
+    expect(tools.find((tool) => tool.name === 'save_skill_diagnostic')?.annotations).toMatchObject({
+      readOnlyHint: false,
+      destructiveHint: false,
+    });
 
     const saved = await data(client, 'save_skill_diagnostic', {
       topic: 'C++ concurrency',
