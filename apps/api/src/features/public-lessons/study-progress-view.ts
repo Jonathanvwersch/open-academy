@@ -83,9 +83,9 @@ export async function presentCourseProgress(
   courseId?: string,
 ): Promise<EngineResult> {
   if (courseId) return presentCourseDetail(learner, courseId.trim().toLowerCase());
+  const today = await readToday(learner);
   const catalog = await learner.courseCatalog();
   if (catalog.status >= 400 || !isRecord(catalog.body)) return catalog;
-  const today = await readToday(learner);
   const currentId = currentCourseId(today);
   const subjects = (catalog.body as unknown as CourseCatalogPayload).subjects.map((subject) => ({
     ...subject,
@@ -100,7 +100,9 @@ export async function presentCourseProgress(
       subjects,
       suggestedNext: catalogSuggestions(courses),
       nextStep: catalogNextStep(courses),
-      ...(nextLesson ? courseStudyHandoff(nextLesson, recommended?.current === true) : {}),
+      ...(nextLesson
+        ? courseStudyHandoff(nextLesson, recommended?.current === true, recommended?.startNeeded)
+        : {}),
     },
   };
 }
@@ -207,7 +209,9 @@ async function presentCourseDetail(
       current,
       suggestedNext,
       nextStep: courseNextStep(detail.course.title, status, lesson, suggestedNext[0]),
-      ...(nextLesson && status !== 'completed' ? courseStudyHandoff(nextLesson, current) : {}),
+      ...(nextLesson && status !== 'completed'
+        ? courseStudyHandoff(nextLesson, current, loaded.startNeeded)
+        : {}),
     },
   };
 }
@@ -256,6 +260,7 @@ async function loadPresentedCourse(
       courses: PresentedDetailCourse[];
       status: ProgressStatus;
       current: boolean;
+      startNeeded: boolean;
     }
 > {
   const [result, today, catalog] = await Promise.all([
@@ -280,7 +285,11 @@ async function loadPresentedCourse(
       topicsTotal: 0,
       current,
     }).status;
-  return { explained, detail, courses, status, current };
+  const startNeeded =
+    catalog?.subjects.some((subject) =>
+      subject.courses.some((course) => course.id === courseId && course.startNeeded),
+    ) ?? false;
+  return { explained, detail, courses, status, current, startNeeded };
 }
 
 function presentCatalogCourse(

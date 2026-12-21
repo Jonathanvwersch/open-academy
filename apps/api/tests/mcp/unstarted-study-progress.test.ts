@@ -153,3 +153,47 @@ function expectUnstartedPlan(plan: {
   expect(plan.nextStep).not.toContain('Machine Learning Foundations');
   expect(plan.nextStep).not.toContain('Pick a course and start its first lesson.');
 }
+
+test('a fresh account can follow the enrollment handoff and switch courses', async () => {
+  const { client, close } = await signedInClient();
+  try {
+    const catalog = await data(client, 'course_progress');
+    expect(catalog.next).toBe('start_course');
+    for (const courseId of ['ml-foundations', 'maths-for-ml']) {
+      const choice = await data(client, 'choose_active_course', { courseId });
+      expect(choice).toMatchObject({ next: 'start_course', arguments: { courseId } });
+      const started = await data(client, choice.next, choice.arguments);
+      const activity = await data(client, started.next, started.arguments);
+      expect(activity.conceptId).toBe(courseId === 'ml-foundations' ? 'what-is-ml' : 'vectors');
+    }
+  } finally {
+    await close();
+  }
+});
+
+test('an unfinished diagnostic can resume from the returned probes', async () => {
+  const { client, close } = await signedInClient();
+  try {
+    const topic = diagnosticTopic;
+    const probe = { skillIds: ['accounts'], demonstrates: 2, result: 'correct', help: 'none' };
+    const { diagnosticId } = await data(client, 'save_skill_diagnostic', {
+      topic,
+      skills,
+      probes: [probe],
+    });
+    expect(await data(client, 'next_activity')).toMatchObject({
+      next: 'read_skill_map',
+      arguments: { diagnosticId },
+    });
+    const map = await data(client, 'read_skill_map', { diagnosticId });
+    expect(map.probes).toEqual([probe]);
+    const saved = await data(client, 'save_skill_diagnostic', {
+      diagnosticId,
+      topic,
+      probes: [...map.probes, { ...probe, skillIds: ['entries'], demonstrates: 1 }],
+    });
+    expect(saved.questionsAsked).toBe(2);
+  } finally {
+    await close();
+  }
+});

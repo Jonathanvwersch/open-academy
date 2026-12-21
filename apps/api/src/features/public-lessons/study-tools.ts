@@ -4,6 +4,7 @@ import { studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { currentLesson } from './current-lesson.js';
 import { presentLessonQuiz } from './lesson-quiz-turn.js';
+import { chooseActiveCourse, courseSelectionResult } from './next-lesson-handoff.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
 import { presentSkillMapResult } from './skill-map-mcp.js';
 import { nextActivity, presentQuiz, type StudyAccess } from './study-activity.js';
@@ -21,10 +22,6 @@ const rowId = z.uuid();
 const lessonMode = z.enum(['teach', 'check']).optional();
 const lesson = { conceptId: id, activityId: rowId };
 const activity = { sessionId: rowId, activityId: rowId };
-function withNextStep(result: EngineResult, nextStep: string): EngineResult {
-  if (result.status >= 400 || !result.body || typeof result.body !== 'object') return result;
-  return { ...result, body: { ...result.body, nextStep } };
-}
 function withAdvanceNext(result: EngineResult): EngineResult {
   if (result.status >= 400 || !result.body || typeof result.body !== 'object') return result;
   if ('next' in result.body) return result;
@@ -35,14 +32,10 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'choose_active_course',
     'Choose the active course',
-    'Select the learner’s active course by ID. Follow immediately with next_activity when the learner is ready to study.',
+    'Select the learner’s active course by ID. Follow the returned next step when the learner is ready to study.',
     z.strictObject({ courseId: id }),
     { ...update, idempotentHint: true },
-    async (l, body) =>
-      withNextStep(
-        await l.setActiveCourse({ body }),
-        'Call next_activity now to start or resume studying this course.',
-      ),
+    chooseActiveCourse,
   );
   tool(
     'replan_session',
@@ -157,8 +150,22 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
         .describe('Only when the learner explicitly asks to review now despite a pause.'),
     }),
     { ...write, idempotentHint: true },
-    (l, { sessionId, lessonMode, reviewNow }) =>
-      nextActivity({ ...access, learner: () => l }, sessionId, lessonMode, reviewNow),
+    async (l, { sessionId, lessonMode, reviewNow }) => {
+      const turn = await nextActivity(
+        { ...access, learner: () => l },
+        sessionId,
+        lessonMode,
+        reviewNow,
+      );
+      if (
+        !sessionId &&
+        !reviewNow &&
+        (turn.body as { stage?: string })?.stage === 'session_complete'
+      ) {
+        return applyUnstartedStudy(l, 'activity', turn, access.listDrafts);
+      }
+      return turn;
+    },
   );
   tool(
     'submit_answer',
@@ -355,11 +362,13 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'start_course',
     'Start a course',
-    'Enroll this learner in a course from its first topic. Follow with next_activity to begin the first lesson.',
+    'Enroll this learner in a course from its first topic. Follow the returned next step to begin the first lesson.',
     z.strictObject({ courseId: id }),
     write,
     async (l, { courseId }) =>
-      withNextStep(
+      courseSelectionResult(
+        l,
+        courseId,
         await l.startCourse({ courseId, body: { method: 'beginning' } }),
         'Call next_activity now to begin the first lesson.',
       ),

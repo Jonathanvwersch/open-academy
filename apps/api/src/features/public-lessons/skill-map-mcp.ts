@@ -10,10 +10,10 @@ const teachingGuidance = {
 } as const;
 
 const diagnosticGuidance =
-  'Do not teach, hint, or work an example yet. Ask the next question and wait for the learner. Start easy. A new sub-skill can start easier, and you can step down on the same sub-skill after a miss. Then call save_skill_diagnostic again with every diagnostic answer so far.';
+  'Do not teach, hint, or work an example yet. Ask the next question and wait for the learner. Start easy. A new sub-skill can start easier, and you can step down on the same sub-skill after a miss. Append the answer to the returned probes and call save_skill_diagnostic with the same diagnosticId, topic and full probes list.';
 
 const teachingStartGuidance =
-  'Show this skill map, then ask the first practice question on the top teachFirst skill. Mention in passing that they can ask for a full course or switch skills anytime. Do not pause for another menu. If the learner wants Socratic tutoring, ask first even when a skill is still new. After every learner answer, call update_skill_evidence with this diagnosticId so the practice is saved to their skill map and spaced-review schedule. A level rises only when this result says it changed.';
+  'Show this skill map, then ask the first practice question on the top teachFirst skill. Mention in passing that they can ask for a full course or switch skills anytime. Do not pause for another menu. If the learner wants Socratic tutoring, ask first even when a skill is still new. After every learner answer, call update_skill_evidence with this diagnosticId so the practice is saved to their skill map. A level rises only when this result says it changed.';
 
 const practiceGuidance =
   'Briefly acknowledge the answer, note any level change this result reports, and ask the next practice question on the top teachFirst skill. After every learner answer, call update_skill_evidence with this diagnosticId. Do not pause for another menu. A level rises only when this result says it changed.';
@@ -84,6 +84,9 @@ function mcpGuidance(body: SkillMapBody, moment: 'save' | 'practice' | 'read') {
   }
   if (body.kind === 'course') return courseGuidance;
   if (body.complete !== true) return diagnosticGuidance;
+  if (body.skills?.length && body.skills.every((skill) => typeof skill.pendingLevel === 'number')) {
+    return 'Practice is banked for every skill. If this is the same session, wrap up and suggest coming back another day. On a later day or at a spaced review, ask one unaided question at the pending level and save the answer with update_skill_evidence.';
+  }
   const start = moment === 'practice' ? practiceGuidance : teachingStartGuidance;
   const changes = (body.changes ?? []).flatMap((change) => {
     if (!change.label) return [];

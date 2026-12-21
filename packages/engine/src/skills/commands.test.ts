@@ -113,6 +113,11 @@ test('a diagnostic returns an honest map and seeds placement for linked topics',
   });
   expect(raised.skills.find((skill) => skill.id === 'edge')?.pendingLevel).toBeUndefined();
   expect(raised.guidance).toContain('Edge cases');
+  const unchanged = await updateSkillEvidence(store, 'learner', new Date('2026-06-08T12:00:00Z'), {
+    diagnosticId: saved.diagnosticId,
+    probes: [{ skillIds: ['edge'], demonstrates: 4, result: 'correct', help: 'none' }],
+  });
+  expect(unchanged.changes).toEqual([]);
 
   const command = {
     userId: 'learner',

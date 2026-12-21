@@ -103,7 +103,10 @@ test('update_skill_evidence tells the tutor same-day practice is banked', async 
     ...engineMap,
     changes: [],
     teachFirst: [{ id: 'threads', label: 'Threads', level: 1 }],
-    skills: [{ ...engineMap.skills[0], pendingLevel: 3 }],
+    skills: [
+      { ...engineMap.skills[0], pendingLevel: 3 },
+      { ...engineMap.skills[0], id: 'threads', label: 'Threads' },
+    ],
   };
   const learner = {
     saveSkillDiagnostic: async () => ({ status: 200 as const, body: engineMap }),

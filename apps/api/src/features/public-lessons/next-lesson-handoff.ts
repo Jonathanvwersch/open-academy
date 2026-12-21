@@ -1,5 +1,5 @@
-import type { EngineLearner } from '@open-academy/engine';
-import type { TodayPayload } from '@open-academy/engine/api';
+import type { EngineLearner, EngineResult } from '@open-academy/engine';
+import type { CourseCatalogPayload, TodayPayload } from '@open-academy/engine/api';
 
 export type NextLesson = {
   conceptId: string;
@@ -40,7 +40,17 @@ export function nextAuthoredLesson(detail: {
   return { conceptId: next.conceptId, title: next.title };
 }
 
-export function courseStudyHandoff(nextLesson: NextLesson, current: boolean): NextLessonHandoff {
+export function courseStudyHandoff(
+  nextLesson: NextLesson,
+  current: boolean,
+  needsStart = false,
+): NextLessonHandoff {
+  if (needsStart)
+    return {
+      nextLesson,
+      next: 'start_course',
+      arguments: { courseId: nextLesson.courseId },
+    };
   if (current) return { nextLesson, next: 'next_activity', arguments: {} };
   return {
     nextLesson,
@@ -120,4 +130,64 @@ export async function loadCourseNextLesson(
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object';
+}
+
+export async function courseSelectionResult(
+  learner: Pick<EngineLearner, 'activeSession' | 'course'>,
+  courseId: string,
+  result: EngineResult,
+  nextStep: string,
+): Promise<EngineResult> {
+  if (result.status >= 400 || !isRecord(result.body)) return result;
+  const active = await learner.activeSession();
+  if (active.body && active.status < 400) {
+    const lesson = await loadCourseNextLesson(learner, courseId);
+    if (lesson)
+      return {
+        ...result,
+        body: {
+          ...result.body,
+          nextLesson: lesson,
+          next: 'study_topic',
+          arguments: { topicId: lesson.conceptId, returnCourse: courseId },
+          nextStep:
+            'Call study_topic for the selected lesson. Use its sessionId with next_activity to stay in that lesson.',
+        },
+      };
+  }
+  return { ...result, body: { ...result.body, nextStep, next: 'next_activity', arguments: {} } };
+}
+
+export async function chooseActiveCourse(
+  l: EngineLearner,
+  body: { courseId: string },
+): Promise<EngineResult> {
+  const result = await l.setActiveCourse({ body });
+  if (result.status >= 400) return result;
+  // Reading today initializes the guest enrollment before checking the catalog.
+  await l.today();
+  const catalog = await l.courseCatalog();
+  const subjects = (catalog.body as CourseCatalogPayload)?.subjects;
+  if (
+    subjects?.some((subject) =>
+      subject.courses.some((course) => course.id === body.courseId && course.startNeeded),
+    )
+  ) {
+    return {
+      ...result,
+      body: {
+        ...body,
+        next: 'start_course',
+        arguments: body,
+        nextStep:
+          'Call start_course to begin from the first topic, then follow the returned next step. Offer start_placement if the learner wants a placement check.',
+      },
+    };
+  }
+  return courseSelectionResult(
+    l,
+    body.courseId,
+    result,
+    'Call next_activity now to start or resume studying this course.',
+  );
 }
