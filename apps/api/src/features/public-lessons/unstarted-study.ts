@@ -71,7 +71,10 @@ async function readDrafts(listDrafts?: StudyAccess['listDrafts']): Promise<Unsta
   try {
     const rows = await listDrafts();
     return rows.flatMap((row: ListedStudyDraft): UnstartedDraft[] => {
-      if (row.kind === 'course' && row.publishedVersion == null) {
+      if (
+        row.kind === 'course' &&
+        (row.publishedVersion == null || row.revision > row.publishedVersion)
+      ) {
         return [{ id: row.id, title: row.title, kind: 'course', revision: row.revision }];
       }
       if (row.kind === 'lesson') {

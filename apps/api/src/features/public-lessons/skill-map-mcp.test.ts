@@ -99,7 +99,10 @@ test('practice with banked same-day work tells the tutor to move on', () => {
     {
       kind: 'diagnostic',
       complete: true,
-      skills: [{ ...explainSkill, pendingLevel: 3 }],
+      skills: [
+        { ...explainSkill, id: 'proofs' },
+        { ...explainSkill, pendingLevel: 3 },
+      ],
       changes: [],
       teachFirst: [{ id: 'proofs', label: 'Proofs', level: 1 }],
       guidance: 'Record practice with update_skill_evidence',
@@ -112,4 +115,17 @@ test('practice with banked same-day work tells the tutor to move on', () => {
   expect(presented.guidance).toContain('update_skill_evidence');
   expect(presented.guidance).not.toContain('note any level change');
   expect(presented.guidance).not.toMatch(/[:—–]/);
+});
+
+test('fully banked maps offer a stopping point after practice and on reopen', () => {
+  const map = {
+    kind: 'diagnostic',
+    complete: true,
+    skills: [{ ...explainSkill, pendingLevel: 2 }],
+  };
+  for (const moment of ['practice', 'read'] as const) {
+    expect(presentSkillMapForMcp(map, moment)).toMatchObject({
+      guidance: expect.stringContaining('wrap up'),
+    });
+  }
 });

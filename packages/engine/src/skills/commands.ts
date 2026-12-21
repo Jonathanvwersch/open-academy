@@ -47,17 +47,16 @@ function view(
   previous?: readonly GaugedSkill[],
 ): SkillMapPayload {
   const skills = gaugeSkills(state.skills, state.probes);
-  const asked = state.probes.filter((probe) => probe.phase === 'diagnostic').length;
+  const diagnostic = state.probes.filter((probe) => probe.phase === 'diagnostic');
   const changes = previous ? levelChanges(previous, skills) : [];
-  const recorded =
-    changes.length > 0
-      ? changes
-      : (state.lastChanges ?? []).map((change) => ({
-          id: change.id,
-          label: change.label,
-          from: asLevel(change.from),
-          to: asLevel(change.to),
-        }));
+  const recorded = previous
+    ? changes
+    : (state.lastChanges ?? []).map((change) => ({
+        id: change.id,
+        label: change.label,
+        from: asLevel(change.from),
+        to: asLevel(change.to),
+      }));
   return {
     kind: 'diagnostic',
     diagnosticId: id,
@@ -74,7 +73,15 @@ function view(
       level,
     })),
     startingKnowledge: startingKnowledge(state.topic, skills),
-    questionsAsked: asked,
+    questionsAsked: diagnostic.length,
+    ...(!state.complete && {
+      probes: diagnostic.map(({ skillIds, demonstrates, result, help }) => ({
+        skillIds,
+        demonstrates,
+        result,
+        help,
+      })),
+    }),
     guidance: state.complete
       ? changes.length > 0
         ? `${teachingGuidanceText} Level changes: ${changes

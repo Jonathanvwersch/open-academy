@@ -1,4 +1,4 @@
-import type { GaugedSkill, SkillLevel } from './gauge.js';
+import type { GaugedSkill, SkillLevel, SkillProbe } from './gauge.js';
 
 export interface SkillLevelChange {
   id: string;
@@ -32,6 +32,7 @@ export interface SkillMapPayload {
   teachFirst: Array<{ id: string; label: string; level: SkillLevel | null }>;
   startingKnowledge: string;
   questionsAsked?: number;
+  probes?: Pick<SkillProbe, 'skillIds' | 'demonstrates' | 'result' | 'help'>[];
   guidance: string;
   changes?: SkillLevelChange[];
 }

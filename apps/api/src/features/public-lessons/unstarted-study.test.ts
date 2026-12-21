@@ -327,3 +327,17 @@ async function data(client: Client, name: string, args: Record<string, unknown> 
   if (structured?.data) return structured.data;
   return JSON.parse((result.content as { text: string }[])[0]?.text ?? '{}') as Payload;
 }
+
+test('an edit after publishing is an unpublished revision', async () => {
+  const client = await openClient({
+    drafts: [{ ...unpublishedDraft, revision: 2, publishedVersion: 1 }],
+  });
+  try {
+    expect(await data(client, 'study_progress', { view: 'plan' })).toMatchObject({
+      next: 'open_draft',
+      arguments: { id: draftId },
+    });
+  } finally {
+    await client.close();
+  }
+});
