@@ -8,6 +8,7 @@ import {
   type SkillProbe,
   skillBar,
   startingKnowledge,
+  teachFirst,
   topicSkillLevel,
 } from './gauge.js';
 
@@ -63,6 +64,8 @@ test('diagnostic misses cap higher guesses, and a raise needs a second delayed s
     }),
   ]);
   expect(sameDay[0]?.level).toBe(1);
+  expect(sameDay[0]?.pendingLevel).toBe(4);
+  expect(diagnostic[0]?.pendingLevel).toBeUndefined();
 
   const earned = gaugeSkills(skills, [
     probe({ skillIds: ['relu'], demonstrates: 2, result: 'incorrect' }),
@@ -84,7 +87,30 @@ test('diagnostic misses cap higher guesses, and a raise needs a second delayed s
     }),
   ]);
   expect(earned[0]?.level).toBe(4);
+  expect(earned[0]?.pendingLevel).toBeUndefined();
   expect(earned[0]?.teachingMode).toBe('socratic');
+});
+
+test('teachFirst puts banked same-day practice after unpracticed weak skills', () => {
+  const skills = [
+    { id: 'relu', label: 'ReLU' },
+    { id: 'softmax', label: 'Softmax' },
+    { id: 'gelu', label: 'GELU' },
+  ];
+  const gauged = gaugeSkills(skills, [
+    probe({ skillIds: ['relu'], demonstrates: 2, result: 'incorrect' }),
+    probe({ skillIds: ['softmax'], demonstrates: 2, result: 'incorrect' }),
+    probe({ skillIds: ['gelu'], demonstrates: 2, result: 'unknown' }),
+    probe({
+      skillIds: ['relu'],
+      demonstrates: 3,
+      result: 'correct',
+      phase: 'practice',
+      on: '2026-06-01',
+    }),
+  ]);
+  expect(gauged.find((skill) => skill.id === 'relu')?.pendingLevel).toBe(3);
+  expect(teachFirst(gauged).map((skill) => skill.id)).toEqual(['gelu', 'softmax', 'relu']);
 });
 
 test('help cannot award an independent or teaching level', () => {

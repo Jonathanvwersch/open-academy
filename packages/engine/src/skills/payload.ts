@@ -11,6 +11,7 @@ export interface SkillMapSkill {
   id: string;
   label: string;
   level: SkillLevel | null;
+  pendingLevel?: SkillLevel;
   labelText: string;
   teachingMode: GaugedSkill['teachingMode'];
   teachingGuidance: string;

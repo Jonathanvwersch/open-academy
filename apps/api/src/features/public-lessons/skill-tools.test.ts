@@ -98,6 +98,48 @@ test('save_skill_diagnostic returns practice-first guidance and asks for update_
   }
 });
 
+test('update_skill_evidence tells the tutor same-day practice is banked', async () => {
+  const bankedMap = {
+    ...engineMap,
+    changes: [],
+    teachFirst: [{ id: 'threads', label: 'Threads', level: 1 }],
+    skills: [{ ...engineMap.skills[0], pendingLevel: 3 }],
+  };
+  const learner = {
+    saveSkillDiagnostic: async () => ({ status: 200 as const, body: engineMap }),
+    updateSkillEvidence: async () => ({ status: 200 as const, body: bankedMap }),
+    readSkillMap: async () => ({ status: 200 as const, body: engineMap }),
+  } as unknown as EngineLearner;
+  const server = createPublicLessonsMcp(() => fixture, {
+    origin: 'https://academy.example',
+    study: {
+      learner: () => learner,
+      activeQuiz: async () => undefined,
+      readPaperPage: async () => {
+        throw new Error('unused');
+      },
+    } satisfies StudyAccess,
+  });
+  const client = new Client({ name: 'skill-tools-banked-test', version: '1.0' });
+  await client.connect(
+    new StreamableHTTPClientTransport(new URL('https://academy.example/api/mcp/study'), {
+      fetch: (input, init) => server.fetch(new Request(input, init)),
+    }),
+  );
+  try {
+    const practiced = await data(client, 'update_skill_evidence', {
+      diagnosticId: '11111111-1111-4111-8111-111111111111',
+      probes: [{ skillIds: ['locks'], demonstrates: 3, result: 'correct', help: 'none' }],
+    });
+    expect(practiced.skills[0]).toMatchObject({ pendingLevel: 3, level: 1 });
+    expect(practiced.guidance).toContain('progress is banked');
+    expect(practiced.guidance).toContain('top teachFirst skill');
+    expect(practiced.guidance).not.toMatch(/[:—–]/);
+  } finally {
+    await client.close();
+  }
+});
+
 async function data(client: Client, name: string, args: Record<string, unknown>) {
   const result = await client.callTool({ name, arguments: args });
   expect(result.isError).not.toBe(true);

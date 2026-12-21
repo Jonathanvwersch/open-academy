@@ -38,6 +38,8 @@ const diagnosticGuidance =
   'Do not teach, hint, or work an example yet. Ask the next question and wait for the learner. Start easy. A new sub-skill can start easier, and you can step down on the same sub-skill after a miss. Then call save_skill_diagnostic again with every diagnostic answer so far.';
 const teachingGuidanceText =
   'Show this map, then ask whether the learner wants a full course or to learn the weakest sub-skills here. Follow each skill’s teachingMode: explain is a worked example then practice, faded is a partial example the learner finishes, and socratic asks before explaining. A learner can always ask to be told. Record practice with update_skill_evidence, including on and spaced when a correct answer is from a later day or a review. A level rises only when this result says it changed.';
+const bankedPracticeGuidance =
+  'Same-day practice is saved and waiting on a later-day or spaced review check to raise the level. Let the learner know their progress is banked, then move straight to the top teachFirst skill. Record practice with update_skill_evidence. A level rises only when this result says it changed.';
 
 function view(
   id: string,
@@ -78,7 +80,9 @@ function view(
         ? `${teachingGuidanceText} Level changes: ${changes
             .map((change) => `${change.label} ${change.from ?? '—'}/5 → ${change.to ?? '—'}/5`)
             .join('; ')}.`
-        : teachingGuidanceText
+        : skills.some((skill) => skill.pendingLevel !== undefined)
+          ? bankedPracticeGuidance
+          : teachingGuidanceText
       : diagnosticGuidance,
   };
 }
@@ -93,6 +97,7 @@ function presentSkill(skill: GaugedSkill, changes?: readonly SkillLevelChange[])
     teachingMode: skill.teachingMode,
     teachingGuidance: skill.teachingGuidance,
     ...(skill.topicId ? { topicId: skill.topicId } : {}),
+    ...(skill.pendingLevel === undefined ? {} : { pendingLevel: skill.pendingLevel }),
     ...(change && change.from !== skill.level ? { previousLevel: asLevel(change.from) } : {}),
   };
 }

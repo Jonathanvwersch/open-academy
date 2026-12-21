@@ -84,7 +84,14 @@ test('a diagnostic returns an honest map and seeds placement for linked topics',
       { skillIds: ['edge'], demonstrates: 4, result: 'correct', help: 'none', on: '2026-06-01' },
     ],
   });
-  expect(notYet.skills.find((skill) => skill.id === 'edge')?.level).toBe(0);
+  expect(notYet.skills.find((skill) => skill.id === 'edge')).toMatchObject({
+    level: 0,
+    pendingLevel: 4,
+  });
+  expect(notYet.changes).toEqual([]);
+  expect(notYet.teachFirst[0]?.id).toBe('name');
+  expect(notYet.guidance).toContain('progress is banked');
+  expect(notYet.guidance).not.toMatch(/[:—–]/);
   const raised = await updateSkillEvidence(store, 'learner', new Date('2026-06-08T12:00:00Z'), {
     diagnosticId: saved.diagnosticId,
     probes: [
@@ -104,6 +111,7 @@ test('a diagnostic returns an honest map and seeds placement for linked topics',
     previousLevel: 0,
     teachingMode: 'socratic',
   });
+  expect(raised.skills.find((skill) => skill.id === 'edge')?.pendingLevel).toBeUndefined();
   expect(raised.guidance).toContain('Edge cases');
 
   const command = {
