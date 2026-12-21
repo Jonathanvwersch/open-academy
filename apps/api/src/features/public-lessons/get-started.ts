@@ -32,7 +32,7 @@ const promptText =
 export function getStartedScript(connected: boolean) {
   const lines = [
     'Keep each reply to a few sentences. Ask one question at a time. When this chat offers built-in choice controls, use them.',
-    'If they already named a topic they want to learn, skip the three-choice menu and start a diagnostic or study session on that topic.',
+    'If they already named a topic they want to learn, skip the starter menu and start a diagnostic or study session on that topic.',
   ];
   if (connected) {
     lines.push(
@@ -41,12 +41,18 @@ export function getStartedScript(connected: boolean) {
     );
   }
   lines.push(
-    'If they have not named a topic and are not picking up earlier work, ask what they want to learn. Offer these three ways to start and wait for their choice.',
-    '1. Start a quick 10-minute session on any topic.',
-    '2. Browse and pick a ready-made course. Call list_courses and let them choose.',
     connected
-      ? '3. Build a custom course from a topic, textbook, or notes. Read academy://guides/build-a-course, or call course_authoring_guide if you cannot read that resource. Follow it. Wait for their answer before drafting.'
-      : '3. Build a custom course from a topic, textbook, or notes. Call sign_up to get the study connection. A guest study connection can save course drafts. Publishing needs a signed-in account. Then read academy://guides/build-a-course, or call course_authoring_guide if you cannot read that resource. Follow it. Wait for their answer before drafting.',
+      ? 'An obvious first step is to build a private lesson or series on any topic with save_private_lesson. You can also browse the catalog with list_courses.'
+      : 'An obvious first step is to build a private lesson or series on any topic after connecting the study server. You can also browse the catalog with list_courses.',
+    'If they have not named a topic and are not picking up earlier work, ask what they want to learn. Offer these ways to start and wait for their choice.',
+    '1. Start a quick 10-minute session on any topic.',
+    connected
+      ? '2. Build a private lesson or series on any topic with save_private_lesson.'
+      : '2. Build a private lesson or series on any topic after connecting the study server with sign_up.',
+    '3. Browse and pick a ready-made course. Call list_courses and let them choose.',
+    connected
+      ? '4. Build a custom course from a topic, textbook, or notes. Read academy://guides/build-a-course, or call course_authoring_guide if you cannot read that resource. Follow it. Wait for their answer before drafting.'
+      : '4. Build a custom course from a topic, textbook, or notes. Call sign_up to get the study connection. A guest study connection can save course drafts. Publishing needs a signed-in account. Then read academy://guides/build-a-course, or call course_authoring_guide if you cannot read that resource. Follow it. Wait for their answer before drafting.',
   );
   return lines.join('\n');
 }
@@ -120,10 +126,11 @@ export function registerGetStarted(
         learningTrigger,
         'Also start here on first connection or when the learner asks what Open Academy can do.',
         'Returns a short onboarding script instead of a raw tool list.',
+        'An obvious first step is to build a private lesson or series on any topic, or browse the catalog.',
         'If they already named a topic, the script skips the starter menu.',
         connected
           ? 'If they are returning, the script tells you to call study_progress.'
-          : 'If they have not named a topic, the script offers a quick session, a course, or a new course.',
+          : 'If they have not named a topic, the script offers a quick session, a private lesson, a catalog course, or a new course.',
       ].join(' '),
       inputSchema: z.strictObject({}),
       outputSchema: output,

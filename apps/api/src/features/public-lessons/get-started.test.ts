@@ -76,7 +76,10 @@ async function expectOnboarding(client: Client, connected: boolean) {
     '';
   expect(script).toContain('Ask one question at a time');
   expect(script).toContain('built-in choice controls');
-  expect(script).toContain('skip the three-choice menu');
+  expect(script).toContain('skip the starter menu');
+  expect(script).toContain(
+    'An obvious first step is to build a private lesson or series on any topic',
+  );
   expect(script).toContain('already named a topic');
   expect(script).toContain('quick 10-minute session');
   expect(script).toContain('list_courses');
@@ -89,6 +92,10 @@ async function expectOnboarding(client: Client, connected: boolean) {
   if (connected) {
     expect(script).toContain('Call study_progress right away');
     expect(script).toContain('due reviews, saved skill maps, and open drafts or private lessons');
+    expect(script).toContain('save_private_lesson');
+    expect(instructions).toContain('save_private_lesson');
+    const studyProgress = tools.find((tool) => tool.name === 'study_progress');
+    expect(studyProgress?.description).toContain('build a private lesson or series on any topic');
   }
   const { prompts } = await client.listPrompts();
   expect(prompts.map(({ name }) => name)).toContain('get_started');

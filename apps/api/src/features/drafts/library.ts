@@ -7,6 +7,7 @@ import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js
 import { courseFromLesson } from './course-from-lesson.js';
 import { courseDraftIssues, courseDraftNextStep } from './course-issues.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
+import { loadSeriesLessons, seriesPassGuidance } from './private-series-handoff.js';
 import type { fileChanges } from './schemas.js';
 import {
   invalidPackFilePathMessage,
@@ -289,14 +290,29 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
         )
         .returning({ id: courseDrafts.id });
       if (!changed.length) throw new DraftError('The question has changed. Reopen this lesson.');
+      const finished = attempt % lesson.questions.length === 0;
+      const seriesGuidance =
+        finished && lesson.series
+          ? seriesPassGuidance({
+              currentId: id,
+              series: lesson.series,
+              lessons: await loadSeriesLessons(db, userId, lesson.series.id),
+            })
+          : undefined;
       return {
         id,
         revision,
         correct,
         feedback: question.feedback,
         dueAt,
-        ...(attempt % lesson.questions.length === 0
-          ? { question: null, upNext: null, next: null, passComplete: true }
+        ...(finished
+          ? {
+              question: null,
+              upNext: null,
+              next: seriesGuidance?.next ?? null,
+              passComplete: true,
+              ...(seriesGuidance ?? {}),
+            }
           : privateLessonTurn(lesson, id, revision, attempt + 1)),
       };
     },

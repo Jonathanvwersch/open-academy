@@ -29,7 +29,7 @@ test('skills view returns an empty map and a start next step when nothing is sav
     kind: 'empty',
     skills: [],
     nextStep:
-      'No skill map yet. Ask what the learner wants to study, then call list_courses or start a skill diagnostic.',
+      'No skill map yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.',
   });
   expect(String((presented.body as { nextStep: string }).nextStep)).not.toMatch(/[:—–]/);
 
@@ -42,7 +42,7 @@ test('skills view returns an empty map and a start next step when nothing is sav
       kind: 'empty',
       skills: [],
       nextStep:
-        'No skill map yet. Ask what the learner wants to study, then call list_courses or start a skill diagnostic.',
+        'No skill map yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.',
     });
     expect(skills.nextStep).not.toContain('Practice the weakest skill on this map.');
   } finally {

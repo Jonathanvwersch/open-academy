@@ -38,7 +38,7 @@ test('study_progress skills returns an empty map or the latest diagnostic when n
       kind: 'empty',
       skills: [],
       nextStep:
-        'No skill map yet. Ask what the learner wants to study, then call list_courses or start a skill diagnostic.',
+        'No skill map yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.',
     });
     const emptyHttp = await app.request('/api/skills/map', {
       headers: { cookie: learner.browser },

@@ -9,8 +9,9 @@ const guestQuickSession = [
   'Answer a specific question directly. If the learner asks for practice, give them a question in the chat.',
   'Use a quick chat session when the learner names a focused topic or asks to study for a single sitting. Start with the time, goal and background they already gave you.',
   'For a broad request like “teach me macroeconomics” with no clear time horizon, offer a short chat session or a course to study over time in one question. If the learner leaves the choice to you, start a quick session.',
-  'For a quick session, choose a goal that fits the available time. Before teaching, break the topic into 4 to 10 concrete sub-skills and ask 3 to 5 questions in the chat, one at a time. Start at 1 or 2. A later question can be easier on a new sub-skill or after a miss. Tell the learner you are checking what they already know. Do not explain, hint, or work an example during that check. Keep the check and the teaching in the chat. This guest connection cannot save answers or progress. Do not claim a diagnostic or practice was saved. Ask questions first. If the learner asks to be told, explain. Ask one question at a time. Skip the check if the learner only wants an explanation.',
+  'For a quick session, choose a goal that fits the available time. Before teaching, break the topic into 4 to 10 concrete sub-skills and ask 3 to 5 questions in the chat, one at a time. Tell the learner you are checking what they already know. Do not explain, hint, or work an example during that check. This guest connection cannot save answers or progress. Do not claim a diagnostic or practice was saved. Ask questions first. If the learner asks to be told, explain. Ask one question at a time. Skip the check if the learner only wants an explanation.',
   'Keep quick sessions in chat by default, even when the library has no matching lesson. Use list_courses, list_lessons and read_lesson when a public lesson would help. Reading does not save progress.',
+  'An obvious first step is to build a private lesson or series on any topic after connecting the study server.',
   'Call sign_up when the learner wants an account, to save progress they can resume later, or to connect the study server. A guest study connection can save course drafts. Publishing a course needs a signed-in account. Share the link sign_up returns. After a guest signs in, tell them to reconnect this app. A first sign-in keeps saved drafts. Read academy://guides/build-a-course or call course_authoring_guide before drafting.',
 ].join(' ');
 
@@ -38,7 +39,8 @@ const tutoringMemoryGuidance = [
 ].join(' ');
 
 const learnerOnboarding = [
-  'If someone asks to get started with Open Academy without a goal, offer a quick chat session, studying an existing course, or building a new one. If they already named a topic, skip that menu and start the diagnostic or study session. If they are returning, call study_progress first.',
+  'An obvious first step is to build a private lesson or series on any topic with save_private_lesson. You can also browse the catalog with list_courses.',
+  'If someone asks to get started with Open Academy without a goal, offer a quick chat session, studying an existing course, building a private lesson, or building a new course. If they already named a topic, skip that menu and start the diagnostic or study session. If they are returning, call study_progress first.',
   'When the learner chooses to build a course, read academy://guides/build-a-course or call course_authoring_guide. Ask only for missing details: their goal, starting knowledge, total study time, when they want to finish, and whether they want spaced reviews. If save_skill_diagnostic or read_skill_map already has a diagnostic for this topic, use that map as starting knowledge instead of asking again. Go light on or skip sub-skills at 4 or 5, and teach the weaker ones. Set topicId on each sub-skill that matches a course topic so placement does not test it again. Wait for their answer before drafting an outline. Ask before publishing.',
   'When they want to extend a course, use their current course when clear and inspect course_extension_context. Flag material that seems out of scope and ask about needed prerequisites the course does not cover well. Show the proposed additions and where they fit. Let the learner revise the plan and wait for approval before using extend_course. Show the updated course map after saving.',
   'When they ask to start or resume an existing course and the course is unclear, use course_progress to find it. Follow the study tools for course progress.',
@@ -47,6 +49,7 @@ const learnerOnboarding = [
 
 export const studyServerInstructions = [
   getStartedInstruction(true),
+  'An obvious first step is to build a private lesson or series on any topic with save_private_lesson. You can also browse the catalog with list_courses.',
   quickStudyGuidance,
   learnerOnboarding,
   tutoringMemoryGuidance,

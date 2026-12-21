@@ -60,6 +60,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(client.getInstructions()).toContain('Keep quick sessions in chat by default');
       expect(client.getInstructions()).toContain('guest study connection can save course drafts');
       expect(client.getInstructions()).toContain('Reading does not save progress');
+      expect(client.getInstructions()).toContain(
+        'An obvious first step is to build a private lesson or series on any topic',
+      );
       expect(client.getInstructions()).not.toContain('save_skill_diagnostic');
       expect(client.getInstructions()).not.toContain('submit_answer');
       expect(client.getInstructions()).not.toContain('update_skill_evidence');
@@ -133,6 +136,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(fixtureCourse?.lessonCount).toBeGreaterThan(0);
       expect(fixtureCourse?.firstLessonId).toBe('vectors');
       expect(listed.map((course) => course.order)).toEqual(listed.map((_, index) => index + 1));
+      expect(tools.find((tool) => tool.name === 'list_courses')?.description).toContain(
+        'build a private lesson or series on any topic',
+      );
       const matches = await client.callTool({
         name: 'list_lessons',
         arguments: { query: 'VECT', courseId: 'fixture-course' },

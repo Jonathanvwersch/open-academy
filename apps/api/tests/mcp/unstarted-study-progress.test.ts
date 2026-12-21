@@ -33,7 +33,9 @@ test('study_progress plan keeps the default onboarding for a brand-new learner',
     expect(plan.studyCourses).toEqual([]);
     expect(plan.courseTitle).toBe('Machine Learning Foundations');
     expect(plan.unitTitle).toBe('ML fundamentals');
-    expect(plan.nextStep).toBe('Pick a course and start its first lesson.');
+    expect(plan.nextStep).toBe(
+      'Build a private lesson on any topic with save_private_lesson, or pick a course and start its first lesson.',
+    );
     expect(plan.drafts).toBeUndefined();
     expect(plan.diagnostic).toBeUndefined();
     const progress = await data(client, 'study_progress', { view: 'progress' });
