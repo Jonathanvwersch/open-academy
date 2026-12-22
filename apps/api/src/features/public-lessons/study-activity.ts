@@ -22,12 +22,21 @@ export type ListedStudyDraft = {
   publishedVersion?: number | null;
 };
 
+export type OpenPrivateLesson = {
+  id: string;
+  title: string;
+  seriesId?: string;
+  seriesTitle?: string;
+  position?: number;
+};
+
 export type StudyAccess = {
   learner: () => EngineLearner;
   activeQuiz: () => Promise<string | undefined>;
   readPaperPage: (paperId: string, page: number) => Promise<EngineResult>;
   duePrivateLessons?: () => Promise<DuePrivateLesson[]>;
   listDrafts?: () => Promise<readonly ListedStudyDraft[]>;
+  openPrivateLessons?: () => Promise<readonly OpenPrivateLesson[]>;
 };
 const ok = (body: unknown): EngineResult => ({ status: 200, body });
 

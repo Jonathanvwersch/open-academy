@@ -7,7 +7,11 @@ import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js
 import { courseFromLesson } from './course-from-lesson.js';
 import { courseDraftIssues, courseDraftNextStep } from './course-issues.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
-import { loadSeriesLessons, seriesPassGuidance } from './private-series-handoff.js';
+import {
+  loadOpenPrivateLessons,
+  loadSeriesLessons,
+  seriesPassGuidance,
+} from './private-series-handoff.js';
 import type { fileChanges } from './schemas.js';
 import {
   invalidPackFilePathMessage,
@@ -226,6 +230,7 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
         ];
       });
     },
+    openLessons: () => loadOpenPrivateLessons(db, userId),
     preview,
     async deleteDrafts(ids: string[]) {
       await db

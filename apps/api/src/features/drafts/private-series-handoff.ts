@@ -50,6 +50,44 @@ export function seriesPassGuidance(input: {
   };
 }
 
+export type OpenPrivateLesson = {
+  id: string;
+  title: string;
+  seriesId?: string;
+  seriesTitle?: string;
+  position?: number;
+};
+
+export async function loadOpenPrivateLessons(
+  db: Database,
+  userId: string,
+): Promise<OpenPrivateLesson[]> {
+  const rows = await db
+    .select({
+      id: courseDrafts.id,
+      title: courseDrafts.title,
+      attempts: courseDrafts.attempts,
+      document: courseDrafts.document,
+    })
+    .from(courseDrafts)
+    .where(and(eq(courseDrafts.userId, userId), eq(courseDrafts.kind, 'lesson')));
+  return rows.flatMap((row) => {
+    const parsed = privateLesson.safeParse(row.document);
+    if (!parsed.success) return [];
+    if (privateLessonPassComplete(row.attempts, parsed.data.questions.length)) return [];
+    const series = parsed.data.series;
+    return [
+      {
+        id: row.id,
+        title: parsed.data.title || row.title,
+        ...(series
+          ? { seriesId: series.id, seriesTitle: series.title, position: series.position }
+          : {}),
+      },
+    ];
+  });
+}
+
 export async function loadSeriesLessons(
   db: Database,
   userId: string,

@@ -3,6 +3,7 @@ import type { EngineResult } from '@open-academy/engine';
 import { studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { currentLesson } from './current-lesson.js';
+import { applyEmptyReviewsGuidance } from './empty-reviews.js';
 import { presentLessonQuiz } from './lesson-quiz-turn.js';
 import { chooseActiveCourse, courseSelectionResult } from './next-lesson-handoff.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
@@ -123,7 +124,10 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     async (l, { view }) => {
       const result = await presentStudyProgress(l, view, access.duePrivateLessons);
       const presented = view === 'skills' ? presentSkillMapResult(result) : result;
-      return applyUnstartedStudy(l, view, presented, access.listDrafts);
+      const unstarted = await applyUnstartedStudy(l, view, presented, access.listDrafts);
+      return view === 'reviews'
+        ? applyEmptyReviewsGuidance(l, unstarted, access.openPrivateLessons)
+        : unstarted;
     },
   );
   tool(
