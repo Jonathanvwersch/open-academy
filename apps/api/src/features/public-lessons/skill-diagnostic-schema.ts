@@ -73,6 +73,8 @@ function diagnosticIssueText(issue: z.ZodIssue): string {
       ? `Remove unrecognized ${keys.length === 1 ? 'key' : 'keys'} ${keys.join(', ')}.`
       : 'Remove unrecognized keys.';
   }
+  const limit = limitIssueText(issue, path);
+  if (limit) return limit;
   if (parts.includes('topic')) {
     return 'topic is required. Send a topic name of 1 to 160 characters.';
   }
@@ -113,4 +115,28 @@ function diagnosticIssueText(issue: z.ZodIssue): string {
 function namedPath(parts: string[], ...names: string[]): string {
   const index = parts.findIndex((part) => names.includes(part));
   return index >= 0 ? parts.slice(0, index + 1).join('.') : parts.join('.') || names[0] || 'field';
+}
+
+function limitIssueText(issue: z.ZodIssue, path: string): string | undefined {
+  const field = path || 'input';
+  const origin = 'origin' in issue ? issue.origin : undefined;
+  if (issue.code === 'too_big' && 'maximum' in issue) {
+    if (origin === 'array') {
+      return `${field} must list at most ${String(issue.maximum)} ${Number(issue.maximum) === 1 ? 'item' : 'items'}.`;
+    }
+    if (origin === 'string') {
+      return `${field} must be at most ${String(issue.maximum)} characters.`;
+    }
+    return `${field} must be at most ${String(issue.maximum)}.`;
+  }
+  if (issue.code === 'too_small' && 'minimum' in issue) {
+    if (origin === 'array') {
+      return `${field} must list at least ${String(issue.minimum)} ${Number(issue.minimum) === 1 ? 'item' : 'items'}.`;
+    }
+    if (origin === 'string' && Number(issue.minimum) <= 1) return `${field} is required.`;
+    if (origin === 'string') {
+      return `${field} must be at least ${String(issue.minimum)} characters.`;
+    }
+    return `${field} must be at least ${String(issue.minimum)}.`;
+  }
 }

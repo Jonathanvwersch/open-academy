@@ -122,7 +122,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
           .set({
             ...fields,
             revision: (revision ?? 0) + 1,
-            ...(kind === 'lesson' ? {} : { attempts: 0, misses: 0, dueAt: null }),
+            ...(kind === 'lesson' ? {} : { attempts: 0, dueAt: null }),
           })
           .where(
             and(own(id), eq(courseDrafts.kind, kind), eq(courseDrafts.revision, revision ?? 0)),
@@ -283,7 +283,6 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
       const selected = resolvePrivateLessonOption(question.options, option);
       if ('error' in selected) throw new DraftError(selected.error);
       const correct = selected.index === question.correctIndex;
-      const misses = correct ? draft.misses : draft.misses + 1;
       const answeredAt = now();
       const dueAt = privateLessonDueAt({ correct, now: answeredAt, timeZone });
       const finished = correct && attempt % lesson.questions.length === 0;
@@ -291,7 +290,6 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
         .update(courseDrafts)
         .set({
           attempts: correct ? attempt : draft.attempts,
-          misses: finished ? 0 : misses,
           dueAt,
         })
         .where(

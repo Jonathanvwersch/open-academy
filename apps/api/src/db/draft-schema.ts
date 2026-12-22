@@ -25,7 +25,6 @@ export const courseDrafts = pgTable(
     document: jsonb('document').notNull(),
     revision: integer('revision').notNull().default(1),
     attempts: integer('attempts').notNull().default(0),
-    misses: integer('misses').notNull().default(0),
     dueAt: timestamp('due_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow(),
   },

@@ -57,7 +57,63 @@ test('save_skill_diagnostic validation names the missing or invalid fields', () 
     topic: 'Vectors',
     skills: [{ id: 'name', label: 'Name' }],
   });
-  expect(tooFew).toContain('4 to 10 sub-skills');
+  expect(tooFew).toContain('skills must list at least 4 items');
+});
+
+test('save_skill_diagnostic validation names the size limit that failed', () => {
+  const skills = [
+    { id: 'name', label: 'Name' },
+    { id: 'follow', label: 'Follow' },
+    { id: 'apply', label: 'Apply' },
+    { id: 'edge', label: 'Edge' },
+  ];
+  const probe = {
+    skillIds: ['name'],
+    demonstrates: 1 as const,
+    result: 'unknown' as const,
+    help: 'none' as const,
+  };
+
+  const tooManyProbes = textFor({
+    topic: 'Vectors',
+    skills,
+    probes: Array.from({ length: 6 }, () => probe),
+  });
+  expect(tooManyProbes).toContain('probes must list at most 5 items');
+  expect(tooManyProbes).not.toContain('diagnostic answers so far');
+
+  const longLabel = textFor({
+    topic: 'Vectors',
+    skills: [{ id: 'name', label: 'x'.repeat(81) }, ...skills.slice(1)],
+  });
+  expect(longLabel).toContain('skills.0.label must be at most 80 characters');
+  expect(longLabel).not.toContain('is required');
+
+  const longTopic = textFor({ topic: 'x'.repeat(161), skills });
+  expect(longTopic).toContain('topic must be at most 160 characters');
+
+  const longId = textFor({
+    topic: 'Vectors',
+    skills: [{ id: 'a'.repeat(81), label: 'Name' }, ...skills.slice(1)],
+  });
+  expect(longId).toContain('skills.0.id must be at most 80 characters');
+
+  const emptySkillIds = textFor({
+    topic: 'Vectors',
+    skills,
+    probes: [{ ...probe, skillIds: [] }],
+  });
+  expect(emptySkillIds).toContain('probes.0.skillIds must list at least 1 item');
+
+  const tooManySkillIds = textFor({
+    topic: 'Vectors',
+    skills,
+    probes: [{ ...probe, skillIds: Array.from({ length: 11 }, (_, index) => `skill-${index}`) }],
+  });
+  expect(tooManySkillIds).toContain('probes.0.skillIds must list at most 10 items');
+  expect(
+    `${tooManyProbes} ${longLabel} ${longTopic} ${longId} ${emptySkillIds} ${tooManySkillIds}`,
+  ).not.toMatch(/[:—–]/);
 });
 
 test('save_skill_diagnostic validation errors stay concise and avoid colons', () => {
