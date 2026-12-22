@@ -62,16 +62,21 @@ export function PrivacyPage() {
             <h2>Retention and deletion</h2>
             <p>
               Open Academy keeps account and study data while your account remains active, or until
-              you ask us to delete it.
+              deletion is requested.
             </p>
             <p>
-              You can request deletion of your account and study data by emailing{' '}
-              <a href="mailto:team@openacademy.dev">team@openacademy.dev</a>.
+              On the hosted Open Academy service at openacademy.dev, request deletion of your
+              account and study data by emailing{' '}
+              <a href="mailto:team@openacademy.dev">team@openacademy.dev</a>. On a self-hosted Open
+              Academy site, contact the operator of the Open Academy site where you study. That
+              operator keeps the records in their own database.
             </p>
             <h2>Contact</h2>
             <p>
-              For privacy questions or requests about your data, email{' '}
-              <a href="mailto:team@openacademy.dev">team@openacademy.dev</a>.
+              For privacy questions about the hosted Open Academy service at openacademy.dev, email{' '}
+              <a href="mailto:team@openacademy.dev">team@openacademy.dev</a>. For privacy or
+              deletion requests on a self-hosted site, contact the operator of the Open Academy site
+              where you study.
             </p>
           </article>
         </div>
