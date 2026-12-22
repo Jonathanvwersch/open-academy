@@ -4,13 +4,24 @@ import {
   courseStudyHandoff,
   loadCourseNextLesson,
   type NextLesson,
-  planActivityLesson,
+  type NextLessonHandoff,
   recommendedCatalogCourse,
 } from './next-lesson-handoff.js';
 import type { OpenPrivateLesson, StudyAccess } from './study-activity.js';
 import { readCatalog } from './study-progress-view.js';
 
 type CatalogCourse = CourseCatalogPayload['subjects'][number]['courses'][number];
+type CourseHandoff = NextLessonHandoff & {
+  followWithArguments?: Record<string, unknown>;
+};
+type CourseGuidance = {
+  lesson: NextLesson;
+  courseTitle: string;
+  startNeeded: boolean;
+  current: boolean;
+  paused: boolean;
+  handoff: CourseHandoff;
+};
 
 export async function applyEmptyReviewsGuidance(
   learner: EngineLearner,
@@ -31,22 +42,23 @@ export async function applyEmptyReviewsGuidance(
   const nextCourse = await loadNextCourseLesson(learner, today, enrolled);
   if (today?.activeSessionId) {
     return withGuidance(result, {
-      nextStep: activeSessionStep(nextPrivate, nextCourse?.lesson),
+      nextStep: activeSessionStep(today.activeSessionId, nextPrivate),
       next: 'next_activity',
-      arguments: {},
-      ...(nextCourse ? { nextLesson: nextCourse.lesson } : {}),
+      arguments: { sessionId: today.activeSessionId },
+      ...(nextCourse ? { waitingLesson: nextCourse.lesson } : {}),
       ...(nextPrivate ? { waitingPrivateLesson: privateLessonRef(nextPrivate) } : {}),
     });
   }
   if (nextPrivate) {
     return withGuidance(result, {
-      nextStep: privateLessonStep(nextPrivate, nextCourse?.lesson, nextCourse?.courseTitle),
+      nextStep: privateLessonStep(nextPrivate, nextCourse),
       next: 'open_draft',
       arguments: { id: nextPrivate.id },
       nextLesson: privateLessonRef(nextPrivate),
       ...(nextCourse
         ? {
             followWith: nextCourse.handoff.next,
+            followWithArguments: nextCourse.handoff.arguments,
             waitingLesson: nextCourse.lesson,
           }
         : {}),
@@ -91,35 +103,49 @@ async function loadNextCourseLesson(
   learner: Pick<EngineLearner, 'course'>,
   today: TodayPayload | undefined,
   enrolled: readonly CatalogCourse[],
-) {
+): Promise<CourseGuidance | undefined> {
   const incomplete = enrolled.filter((course) => !courseComplete(course));
   if (incomplete.length === 0) return;
   const currentId = currentCourseId(today);
   const recommended =
-    incomplete.find((course) => course.id === currentId) ??
+    incomplete.find((course) => course.id === currentId && course.status !== 'paused') ??
     recommendedCatalogCourse(
       incomplete.map((course) => ({
         ...course,
-        current: course.id === currentId,
+        current: course.id === currentId && course.status !== 'paused',
       })),
     ) ??
     incomplete[0];
   if (!recommended) return;
-  const lesson =
-    (today && recommended.id === currentId
-      ? planActivityLesson(today, recommended.id)
-      : undefined) ?? (await loadCourseNextLesson(learner, recommended.id));
+  const lesson = await loadCourseNextLesson(learner, recommended.id);
   if (!lesson) return;
+  const paused = recommended.status === 'paused';
   const current = recommended.id === currentId;
   return {
     lesson,
     courseTitle: recommended.title,
     startNeeded: recommended.startNeeded,
     current,
-    handoff: current
-      ? { nextLesson: lesson, next: 'next_activity', arguments: {} }
-      : courseStudyHandoff(lesson, current, recommended.startNeeded),
+    paused,
+    handoff: courseHandoff(lesson, { current, paused, startNeeded: recommended.startNeeded }),
   };
+}
+
+function courseHandoff(
+  nextLesson: NextLesson,
+  course: { current: boolean; paused: boolean; startNeeded: boolean },
+): CourseHandoff {
+  if (course.paused) {
+    return {
+      nextLesson,
+      next: 'set_course_enrollment',
+      arguments: { courseId: nextLesson.courseId, status: 'active' },
+      followWith: course.current ? 'next_activity' : 'choose_active_course',
+      ...(course.current ? {} : { followWithArguments: { courseId: nextLesson.courseId } }),
+    };
+  }
+  if (course.current) return { nextLesson, next: 'next_activity', arguments: {} };
+  return courseStudyHandoff(nextLesson, course.current, course.startNeeded);
 }
 
 function nextOpenPrivateLesson(lessons: readonly OpenPrivateLesson[]) {
@@ -148,42 +174,43 @@ function privateLessonRef(lesson: OpenPrivateLesson) {
   };
 }
 
-function privateLessonStep(
-  lesson: OpenPrivateLesson,
-  courseLesson: NextLesson | undefined,
-  courseTitle: string | undefined,
-) {
+function privateLessonStep(lesson: OpenPrivateLesson, nextCourse: CourseGuidance | undefined) {
   const series = lesson.seriesTitle ? ` in ${lesson.seriesTitle}` : '';
   const start = `Nothing is due for review. Next is ${lesson.title}${series} with id ${lesson.id}. Call open_draft to start that lesson.`;
-  if (!courseLesson || !courseTitle) return start;
-  return `${start} You can also call next_activity for ${courseLesson.title} in ${courseTitle}.`;
+  if (!nextCourse) return start;
+  return `${start} You can also ${uncapitalize(courseAction(nextCourse))}.`;
 }
 
-function courseLessonStep(next: {
-  lesson: NextLesson;
-  courseTitle: string;
-  startNeeded: boolean;
-  current: boolean;
-}) {
-  const lead = `Nothing is due for review. Next is ${next.lesson.title} in ${next.courseTitle}.`;
+function courseLessonStep(next: CourseGuidance) {
+  return `Nothing is due for review. Next is ${next.lesson.title} in ${next.courseTitle}. ${courseAction(next)}.`;
+}
+
+function courseAction(next: CourseGuidance) {
+  const named = `${next.lesson.title} in ${next.courseTitle}`;
+  const courseId = next.lesson.courseId;
+  if (next.paused && next.current) {
+    return `Call set_course_enrollment with courseId ${courseId} and status active, then next_activity for ${named}`;
+  }
+  if (next.paused) {
+    return `Call set_course_enrollment with courseId ${courseId} and status active, then choose_active_course, then next_activity for ${named}`;
+  }
   if (next.startNeeded) {
-    return `${lead} Call start_course with courseId ${next.lesson.courseId}, then next_activity.`;
+    return `Call start_course with courseId ${courseId}, then next_activity for ${named}`;
   }
   if (!next.current) {
-    return `${lead} Call choose_active_course with courseId ${next.lesson.courseId}, then next_activity.`;
+    return `Call choose_active_course with courseId ${courseId}, then next_activity for ${named}`;
   }
-  return `${lead} Call next_activity to continue.`;
+  return `Call next_activity to continue ${named}`;
 }
 
-function activeSessionStep(
-  privateLesson: OpenPrivateLesson | undefined,
-  courseLesson?: NextLesson,
-) {
-  const resume = courseLesson
-    ? `Nothing is due for review. A lesson is already in progress. Call next_activity to continue ${courseLesson.title}.`
-    : 'Nothing is due for review. A lesson is already in progress. Call next_activity to continue.';
+function activeSessionStep(sessionId: string, privateLesson: OpenPrivateLesson | undefined) {
+  const resume = `Nothing is due for review. A lesson is already in progress. Call next_activity with sessionId ${sessionId} to continue.`;
   if (!privateLesson) return resume;
   return `${resume} ${privateLesson.title} is also waiting. Call open_draft with id ${privateLesson.id}.`;
+}
+
+function uncapitalize(value: string) {
+  return value.charAt(0).toLowerCase() + value.slice(1);
 }
 
 function withGuidance(result: EngineResult, extra: Record<string, unknown>): EngineResult {
