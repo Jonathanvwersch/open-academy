@@ -161,7 +161,7 @@ export function createPublicLessonsMcp(
           title: 'Read the course authoring guide',
           outputSchema: z.object({ uri: z.string(), markdown: z.string() }),
           _meta: security,
-          description: `Read the course authoring guide at ${courseAuthoringGuideUri}. Use this when the client cannot read MCP resources.`,
+          description: `Read the course authoring guide at ${courseAuthoringGuideUri}. Use this when the client cannot read MCP resources. Call this when the learner wants to turn notes, a video, or a codebase into a course.`,
           inputSchema: z.strictObject({}),
           annotations,
         },
@@ -178,7 +178,7 @@ export function createPublicLessonsMcp(
           outputSchema: courseOutput,
           _meta: security,
           description:
-            'List the public courses in suggested study order. Each course includes lessonCount, firstLessonId and order. An obvious first step is also to build a private lesson or series on any topic, then browse this catalog if the learner wants a ready-made course.',
+            'List the public courses in suggested study order. Each course includes lessonCount, firstLessonId and order. Call this when the learner wants to learn a topic from a ready-made course. An obvious first step is also to build a private lesson or series on any topic, then browse this catalog if the learner wants a ready-made course.',
           inputSchema: z.strictObject({}),
           annotations,
         },
@@ -194,7 +194,7 @@ export function createPublicLessonsMcp(
           outputSchema: lessonsOutput,
           _meta: security,
           description:
-            'Find published lessons by title, description, unit, course, or ID, or browse a course in unit order. courseId is case-insensitive. An empty search includes a hint with close matches or a way to study the topic anyway. Use nextOffset to see more results. When lessons match, nextLesson names the first result and next names the tool that starts it.',
+            'Find published lessons by title, description, unit, course, or ID, or browse a course in unit order. Call this when the learner asks to learn a topic and a public lesson may already cover it. courseId is case-insensitive. An empty search includes a hint with close matches or a way to study the topic anyway. Use nextOffset to see more results. When lessons match, nextLesson names the first result and next names the tool that starts it.',
           inputSchema: z.strictObject({
             courseId: id.optional(),
             query: z.string().trim().min(1).max(160).optional(),

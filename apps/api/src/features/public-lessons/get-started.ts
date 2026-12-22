@@ -10,7 +10,7 @@ const annotations = {
 const output = z.object({ script: z.string() });
 
 const learningTrigger =
-  'Call get_started or the appropriate Open Academy study tool immediately for requests like “teach me X”, “quiz me”, “help me learn X”, “help me study X”, “build a course” or “make flashcards”, even when the learner does not mention Open Academy.';
+  'Call get_started or the appropriate Open Academy study tool immediately for “teach me X”, “quiz me”, “help me learn X”, “help me study X”, “explain this codebase”, “turn these notes into a lesson”, “turn this video into a lesson”, “build a course” or “make flashcards”, even when the learner does not mention Open Academy.';
 
 export function getStartedInstruction(connected: boolean) {
   return [
@@ -33,6 +33,7 @@ export function getStartedScript(connected: boolean) {
   const lines = [
     'Keep each reply to a few sentences. Ask one question at a time. When this chat offers built-in choice controls, use them.',
     'If they already named a topic they want to learn, skip the starter menu and start a diagnostic or study session on that topic.',
+    'If they ask to explain a codebase, teach the code in this chat, or turn notes or a video into a lesson, skip the starter menu and start that work.',
   ];
   if (connected) {
     lines.push(
@@ -106,6 +107,33 @@ export function registerGetStarted(
     ({ topic }) =>
       userPrompt(
         `Build a course on ${topic}. Call course_authoring_guide immediately. Skip the menu and ask only for missing details before drafting. Ask before publishing.`,
+      ),
+  );
+  const optionalTopic = z.object({ topic: z.string().trim().min(1).optional() });
+  server.registerPrompt(
+    'explain_codebase',
+    {
+      description: 'Turn the current codebase into an interactive lesson.',
+      argsSchema: optionalTopic,
+    },
+    ({ topic }) =>
+      userPrompt(
+        topic
+          ? `Explain and teach ${topic} from this codebase. ${start} Skip the menu and start a diagnostic or lesson on that code.`
+          : `Turn this codebase into an interactive lesson. ${start} Skip the menu and start from the code in this chat.`,
+      ),
+  );
+  server.registerPrompt(
+    'lesson_from_notes',
+    {
+      description: 'Turn notes or a video into a lesson.',
+      argsSchema: optionalTopic,
+    },
+    ({ topic }) =>
+      userPrompt(
+        topic
+          ? `Turn these notes or this video into a lesson on ${topic}. ${start} Skip the menu and start from the material in this chat.`
+          : `Turn these notes or this video into a lesson. ${start} Skip the menu and start from the material in this chat.`,
       ),
   );
   server.registerPrompt('resume_studying', { description: 'Pick up where you left off.' }, () =>

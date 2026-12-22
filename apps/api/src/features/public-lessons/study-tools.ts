@@ -96,7 +96,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_topic',
     'Practise one published topic',
-    'Start or reopen one published topic without enrolling in a course. This defaults to teaching. Use its sessionId with current_lesson to read the step and next_activity with lessonMode set to check when the learner is ready.',
+    'Start or reopen one published topic without enrolling in a course. Call this when the learner asks to learn or practise one published topic. This defaults to teaching. Use its sessionId with current_lesson to read the step and next_activity with lessonMode set to check when the learner is ready.',
     z.strictObject({ topicId: id, returnCourse: id.optional(), lessonMode }),
     { ...write, idempotentHint: true },
     async (l, { topicId, returnCourse, lessonMode }) => {

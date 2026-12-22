@@ -6,6 +6,10 @@ import { test } from './auth-config.js';
 
 test.use({ demoAccounts: true, storageState: { cookies: [], origins: [] } });
 
+test.beforeEach(async ({ context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+});
+
 test('consent returns the learner to the registered MCP client on approval or cancellation', async ({
   page,
   baseURL,
@@ -113,8 +117,16 @@ test('consent returns the learner to the registered MCP client on approval or ca
         await expect(art).toHaveAttribute('data-door', 'entered');
         await expect(art.locator('.door-panel')).toHaveCSS('animation-name', 'close-after-entry');
         await expect(page.getByRole('heading', { name: 'You’re connected' })).toBeVisible();
-        await expect(page.locator('#connected-prompt')).toHaveText(starterPrompts[0]);
-        await expect(page.getByRole('button', { name: 'Copy prompt' })).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(
+          starterPrompts.length,
+        );
+        for (const [index, prompt] of starterPrompts.entries()) {
+          await expect(page.locator(`#connected-prompt-${index}`)).toHaveText(prompt);
+        }
+        await expect(page.getByText('Turn this codebase into an interactive lesson')).toBeVisible();
+        await page.getByRole('button', { name: 'Copy prompt' }).first().click();
+        await expect(page.getByRole('status')).toContainText('Copied to clipboard.');
+        await expect(page.getByRole('heading', { name: 'You’re connected' })).toBeVisible();
         await page.getByRole('link', { name: 'Continue to Test study client' }).click();
       }
       await page.waitForURL((url) => url.origin + url.pathname === redirectUri);

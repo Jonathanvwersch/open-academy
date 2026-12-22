@@ -8,7 +8,7 @@ const script = readFileSync(
 );
 
 test.each([
-  ['cursor://anysphere.cursor-mcp/oauth/callback', 'allow', 6000],
+  ['cursor://anysphere.cursor-mcp/oauth/callback', 'allow', null],
   ['cursor://anysphere.cursor-mcp/oauth/callback', 'deny', 0],
   ['vscode://vscode.git/auth', 'allow', 0],
   ['https://example.org/callback', 'allow', null],

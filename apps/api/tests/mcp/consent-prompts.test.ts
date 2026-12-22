@@ -90,10 +90,14 @@ test('the OAuth consent page shows a clean approval screen without inline script
   expect(page).toContain('id="connector-connected"');
   expect(page).toContain('You’re connected');
   expect(page).toContain(
-    'Switch back to <strong>Cursor</strong> and paste this prompt in chat to start.',
+    'Switch back to <strong>Cursor</strong> and paste one of these prompts in chat to start.',
   );
-  expect(page).toContain(`id="connected-prompt">${starterPrompts[0]}</span>`);
-  expect(page.match(/Copy prompt/g)).toHaveLength(1);
+  for (const [index, prompt] of starterPrompts.entries()) {
+    expect(page).toContain(`id="connected-prompt-${index}">${prompt}</span>`);
+    expect(page).toContain(`data-copy-target="connected-prompt-${index}"`);
+  }
+  expect(page.match(/Copy prompt/g)).toHaveLength(starterPrompts.length);
+  expect(page).toContain('Turn this codebase into an interactive lesson');
   expect(page).not.toContain('>Copy<');
   expect(page).toContain('Continue to Cursor');
   expect(page).not.toContain('Open Cursor again');
@@ -126,8 +130,9 @@ test('web callbacks stay on the connected screen and custom schemes still leave'
     keepsConnectedPage('https://www.cursor.com/agents/mcp/oauth/callback?code=1&state=abc'),
   ).toBe(true);
   expect(keepsConnectedPage('http://127.0.0.1:9/cb')).toBe(true);
-  expect(keepsConnectedPage('cursor://anysphere.cursor-mcp/oauth/callback')).toBe(false);
+  expect(keepsConnectedPage('cursor://anysphere.cursor-mcp/oauth/callback')).toBe(true);
   expect(keepsConnectedPage('vscode://vscode.git/auth')).toBe(false);
+  expect(script).not.toContain('6000');
 
   const registration = await app.request('/api/mcp/oauth/register', {
     method: 'POST',
@@ -162,7 +167,8 @@ test('web callbacks stay on the connected screen and custom schemes still leave'
   if (userId) userIds.push(userId);
   const page = await consent.text();
   expect(page).toContain('Continue to Cursor web');
-  expect(page).toContain('Copy prompt');
+  expect(page.match(/Copy prompt/g)).toHaveLength(starterPrompts.length);
+  for (const prompt of starterPrompts) expect(page).toContain(prompt);
   expect(approvalSection(page)).not.toContain('Try asking once connected');
   expect(visibleText(connectedSection(page))).not.toMatch(/[:—]/);
   const csrf = page.match(/name="csrf" value="([^"]+)"/)?.[1] ?? '';
@@ -253,5 +259,8 @@ test('Google sign-in and a signed-in account keep the approval screen concise', 
   expect(signedInApproval).not.toContain('Guests can study and save drafts on this browser.');
   expect(signedInApproval).not.toContain('Try asking once connected');
   expect(visibleText(signedInApproval)).not.toMatch(/[:—]/);
-  expect(signedInPage).toContain(`id="connected-prompt">${starterPrompts[0]}</span>`);
+  for (const [index, prompt] of starterPrompts.entries()) {
+    expect(signedInPage).toContain(`id="connected-prompt-${index}">${prompt}</span>`);
+  }
+  expect(signedInPage.match(/Copy prompt/g)).toHaveLength(starterPrompts.length);
 });
