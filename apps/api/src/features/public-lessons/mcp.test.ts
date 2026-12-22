@@ -63,6 +63,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(client.getInstructions()).toContain(
         'An obvious first step is to build a private lesson or series on any topic',
       );
+      expect(client.getInstructions()).toContain('explain this codebase');
+      expect(client.getInstructions()).toContain('turn these notes into a lesson');
+      expect(client.getInstructions()).toContain('turn this video into a lesson');
       expect(client.getInstructions()).not.toContain('save_skill_diagnostic');
       expect(client.getInstructions()).not.toContain('submit_answer');
       expect(client.getInstructions()).not.toContain('update_skill_evidence');
@@ -138,6 +141,15 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(listed.map((course) => course.order)).toEqual(listed.map((_, index) => index + 1));
       expect(tools.find((tool) => tool.name === 'list_courses')?.description).toContain(
         'build a private lesson or series on any topic',
+      );
+      expect(tools.find((tool) => tool.name === 'list_courses')?.description).toContain(
+        'learn a topic from a ready-made course',
+      );
+      expect(tools.find((tool) => tool.name === 'list_lessons')?.description).toContain(
+        'learn a topic',
+      );
+      expect(tools.find((tool) => tool.name === 'course_authoring_guide')?.description).toContain(
+        'turn notes, a video, or a codebase into a course',
       );
       const matches = await client.callTool({
         name: 'list_lessons',

@@ -1,5 +1,5 @@
 export const starterPrompts = [
   'Teach me how a language model predicts the next word',
-  'Build a course on Python for beginners',
+  'Turn this codebase into an interactive lesson',
   'Quiz me on Spanish greetings',
 ] as const;

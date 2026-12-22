@@ -47,6 +47,9 @@ async function expectOnboarding(client: Client, connected: boolean) {
     'quiz me',
     'help me learn X',
     'help me study X',
+    'explain this codebase',
+    'turn these notes into a lesson',
+    'turn this video into a lesson',
     'build a course',
     'make flashcards',
     'does not mention Open Academy',
@@ -81,6 +84,8 @@ async function expectOnboarding(client: Client, connected: boolean) {
     'An obvious first step is to build a private lesson or series on any topic',
   );
   expect(script).toContain('already named a topic');
+  expect(script).toContain('explain a codebase');
+  expect(script).toContain('turn notes or a video into a lesson');
   expect(script).toContain('quick 10-minute session');
   expect(script).toContain('list_courses');
   expect(script).toContain('academy://guides/build-a-course');
@@ -140,7 +145,34 @@ async function expectOnboarding(client: Client, connected: boolean) {
     });
   }
   const { prompts } = await client.listPrompts();
-  expect(prompts.map(({ name }) => name)).toContain('get_started');
+  expect(prompts.map(({ name }) => name)).toEqual(
+    expect.arrayContaining([
+      'get_started',
+      'teach_me',
+      'quiz_me',
+      'build_course',
+      'explain_codebase',
+      'lesson_from_notes',
+      'resume_studying',
+    ]),
+  );
+  expect(prompts.find((prompt) => prompt.name === 'explain_codebase')?.description).toBe(
+    'Turn the current codebase into an interactive lesson.',
+  );
+  expect(prompts.find((prompt) => prompt.name === 'lesson_from_notes')?.description).toBe(
+    'Turn notes or a video into a lesson.',
+  );
+  const codebasePrompt = await client.getPrompt({ name: 'explain_codebase' });
+  expect(codebasePrompt.messages[0]?.content).toMatchObject({
+    text: expect.stringContaining('Turn this codebase into an interactive lesson'),
+  });
+  const notesPrompt = await client.getPrompt({
+    name: 'lesson_from_notes',
+    arguments: { topic: 'lunar phases' },
+  });
+  expect(notesPrompt.messages[0]?.content).toMatchObject({
+    text: expect.stringContaining('lunar phases'),
+  });
   for (const [name, action] of [
     ['teach_me', 'diagnostic question'],
     ['quiz_me', 'practice question'],
