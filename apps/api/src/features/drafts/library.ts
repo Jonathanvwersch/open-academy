@@ -7,6 +7,7 @@ import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js
 import { courseFromLesson } from './course-from-lesson.js';
 import { courseDraftIssues, courseDraftNextStep } from './course-issues.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
+import { missedPrivateLessonFeedback, privateLessonDueAt } from './private-lesson-review.js';
 import {
   loadOpenPrivateLessons,
   loadSeriesLessons,
@@ -27,6 +28,7 @@ export type DraftAccess = {
   userId: string;
   author: boolean;
   now: () => Date;
+  timeZone?: string;
   origin?: string;
 };
 
@@ -77,7 +79,7 @@ function privateLessonTurn(
   };
 }
 
-export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
+export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC' }: DraftAccess) {
   const own = (id: string) => and(eq(courseDrafts.id, id), eq(courseDrafts.userId, userId));
   const writeAuthor = () => {
     if (!author) throw new DraftError(guestPublishMessage(origin));
@@ -286,16 +288,31 @@ export function draftLibrary({ db, userId, author, now, origin }: DraftAccess) {
       const selected = resolvePrivateLessonOption(question.options, option);
       if ('error' in selected) throw new DraftError(selected.error);
       const correct = selected.index === question.correctIndex;
-      const dueAt = new Date(+now() + (correct ? 86400000 : 600000));
+      const answeredAt = now();
+      const dueAt = privateLessonDueAt({ correct, now: answeredAt, timeZone });
+      const finished = correct && attempt % lesson.questions.length === 0;
       const changed = await db
         .update(courseDrafts)
-        .set({ attempts: attempt, dueAt })
+        .set({
+          attempts: correct ? attempt : draft.attempts,
+          dueAt,
+        })
         .where(
           and(own(id), eq(courseDrafts.revision, revision), eq(courseDrafts.attempts, attempt - 1)),
         )
         .returning({ id: courseDrafts.id });
       if (!changed.length) throw new DraftError('The question has changed. Reopen this lesson.');
-      const finished = attempt % lesson.questions.length === 0;
+      if (!correct) {
+        return {
+          id,
+          revision,
+          correct,
+          feedback: missedPrivateLessonFeedback(question.feedback),
+          dueAt,
+          retry: true,
+          ...privateLessonTurn(lesson, id, revision, attempt),
+        };
+      }
       const seriesGuidance =
         finished && lesson.series
           ? seriesPassGuidance({

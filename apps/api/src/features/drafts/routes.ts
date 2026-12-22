@@ -113,6 +113,7 @@ export function registerDraftRoutes(api: Hono<ApiEnv>, services: ApiServices) {
       userId: c.get('userId'),
       author: Boolean(c.get('signedIn')),
       now: () => services.requestNow(c),
+      timeZone: c.get('timeZone'),
     });
   routes.get('/', async (c) => c.json(await library(c).list()));
   routes.delete('/', async (c) => {

@@ -119,10 +119,15 @@ test('course progress, partial settings and saved lessons follow the authorized 
     });
     expect((await call(x, 'answer_private_lesson', answer)).isError).toBe(true);
     expect(await data(x, 'answer_private_lesson', { ...second.target, option: 1 })).toMatchObject({
+      target: second.target,
+      question: second.question,
+      correct: false,
+      retry: true,
+    });
+    expect(await data(x, 'answer_private_lesson', { ...second.target, option: 0 })).toMatchObject({
       target: second.upNext.target,
       question: second.upNext.question,
-      correct: false,
-      upNext: null,
+      correct: true,
     });
     expect(
       await data(x, 'answer_private_lesson', { ...second.upNext.target, option: 1 }),

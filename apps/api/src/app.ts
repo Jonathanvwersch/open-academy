@@ -185,6 +185,7 @@ export function createApp(deps: {
             userId: identity.id,
             author: identity.author,
             now: clock,
+            timeZone: identity.timeZone,
           };
           const study = createPublicLessonsMcp(content, {
             origin,

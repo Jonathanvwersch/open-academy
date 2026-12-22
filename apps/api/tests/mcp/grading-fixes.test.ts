@@ -203,7 +203,13 @@ test('private lessons accept letters, keep review progress, and show due reviews
     });
     expect(right.correct).toBe(true);
     const wrong = await data(client, 'answer_private_lesson', { ...right.target, option: 'b' });
-    expect(wrong).toMatchObject({ correct: false, dueAt: expect.any(String) });
+    expect(wrong).toMatchObject({
+      correct: false,
+      retry: true,
+      dueAt: expect.any(String),
+      feedback: expect.stringContaining('try again'),
+    });
+    expect(wrong.target).toEqual(right.target);
 
     const revised = await data(client, 'save_private_lesson', {
       existing: saved,
@@ -212,7 +218,7 @@ test('private lessons accept letters, keep review progress, and show due reviews
     const reopened = await data(client, 'open_draft', { id: revised.id });
     expect(reopened).toMatchObject({
       title: 'Drawing a revised scale map',
-      attempt: 3,
+      attempt: 2,
       dueAt: wrong.dueAt,
       revision: revised.revision,
     });

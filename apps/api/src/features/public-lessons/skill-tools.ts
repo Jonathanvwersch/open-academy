@@ -1,5 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
+import { saveSkillDiagnosticInputSchema } from './skill-diagnostic-schema.js';
 import { presentSkillMapResult } from './skill-map-mcp.js';
 import type { StudyAccess } from './study-activity.js';
 import { read, studyTool, update, write } from './study-tool-registry.js';
@@ -27,7 +28,6 @@ const probeFields = {
   result: z.enum(['correct', 'incorrect', 'unknown']),
   help,
 };
-const diagnosticProbe = z.strictObject(probeFields);
 const evidenceProbe = z.strictObject({
   ...probeFields,
   on: z
@@ -46,14 +46,6 @@ const evidenceProbe = z.strictObject({
     .optional()
     .describe('practice or review. Defaults to practice. Use review for a spaced review.'),
 });
-const skill = z.strictObject({
-  id: skillId,
-  label: z.string().trim().min(1).max(80),
-  topicId: skillId
-    .optional()
-    .describe('Lowercase kebab-case published topic id, when this sub-skill is one.'),
-});
-
 const diagnosticIdFormat =
   'skillIds, topicId, and courseId are lowercase kebab-case, such as activation-functions.';
 const evidenceIdFormat = 'skillIds are lowercase kebab-case, such as activation-functions.';
@@ -64,14 +56,7 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
     'save_skill_diagnostic',
     'Save a skill diagnostic',
     `Save the learner’s quick-session diagnostic so Academy can place starting mastery before teaching. Send 4 to 10 sub-skills and the diagnostic answers the learner has given so far. ${diagnosticIdFormat} Each answer names the sub-skills it tests, the level a correct unaided answer demonstrates (1-5), result (correct, incorrect, or unknown), and help. help is required. Diagnostic answers use help none. Start with the first question at 1 or 2. A later question can be easier on a new sub-skill, or on the same sub-skill after a miss or unknown. Do not ask an easier question when every named sub-skill already had a correct answer at a harder level. Set complete after 3 to 5 questions. The result is the 0-5 map. When complete is true, show that map and ask the first practice question on the top teachFirst skill. Mention in passing that they can ask for a full course or switch skills anytime. Do not claim a higher level than the map reports. After each later practice answer, call update_skill_evidence to update mastery and spaced review. Set topicId when a sub-skill is a published topic so placement will not ask it again. Passing diagnosticId continues the same diagnostic.`,
-    z.strictObject({
-      topic: z.string().trim().min(1).max(160),
-      diagnosticId: z.uuid().optional(),
-      skills: z.array(skill).min(4).max(10).optional(),
-      probes: z.array(diagnosticProbe).max(5).optional(),
-      complete: z.boolean().optional(),
-      courseId: skillId.nullable().optional(),
-    }),
+    saveSkillDiagnosticInputSchema() as unknown as z.ZodObject,
     write,
     async (learner, body) => presentSkillMapResult(await learner.saveSkillDiagnostic({ body })),
   );
