@@ -110,6 +110,7 @@ function SavedLesson({ lesson }: { lesson: Lesson }) {
         correct: boolean;
         feedback: string;
         passComplete?: boolean;
+        retry?: boolean;
       };
     },
     onSettled: () =>
@@ -188,7 +189,11 @@ function SavedLesson({ lesson }: { lesson: Lesson }) {
                   answer.reset();
                 }}
               >
-                {graded.passComplete ? 'Practice again' : 'Next question'}
+                {graded.correct
+                  ? graded.passComplete
+                    ? 'Practice again'
+                    : 'Next question'
+                  : 'Try again'}
               </Button>
             </>
           ) : (

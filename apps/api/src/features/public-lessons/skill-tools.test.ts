@@ -74,6 +74,13 @@ test('save_skill_diagnostic returns practice-first guidance and asks for update_
       destructiveHint: false,
     });
 
+    const missingTopic = await client.callTool({ name: 'save_skill_diagnostic', arguments: {} });
+    expect(missingTopic.isError).toBe(true);
+    const missingText = (missingTopic.content as { text: string }[])[0]?.text ?? '';
+    expect(missingText).toContain('topic is required');
+    expect(missingText).not.toContain('Each answer needs help');
+    expect(missingText.length).toBeLessThan(280);
+
     const saved = await data(client, 'save_skill_diagnostic', {
       topic: 'C++ concurrency',
       skills: [

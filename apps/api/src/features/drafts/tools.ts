@@ -150,7 +150,7 @@ export function registerDraftTools(
   tool(
     'answer_private_lesson',
     'Answer a private lesson question',
-    'Record the learner’s answer and schedule review. option may be the option id (a, b, c), the display letter (A, B, C), or the 0-based index. An out-of-range or unknown value is rejected and lists the valid choices. Use this when the learner has opted into future review. Use the returned question and target for the next turn. If the save fails, reopen the draft. When passComplete is true, this pass is finished. If the lesson is in a series, nextLesson and nextStep name the next uncompleted lesson, or graduation guidance when the series is finished.',
+    'Record the learner’s answer and schedule review. option may be the option id (a, b, c), the display letter (A, B, C), or the 0-based index. An out-of-range or unknown value is rejected and lists the valid choices. A missed answer stays on the same question, returns feedback, and keeps the lesson in the review queue. Use this when the learner has opted into future review. Use the returned question and target for the next turn. If the save fails, reopen the draft. When passComplete is true, this pass is finished. If the lesson is in a series, nextLesson and nextStep name the next uncompleted lesson, or graduation guidance when the series is finished.',
     z.strictObject({
       ...versionShape,
       attempt: z.int().positive(),

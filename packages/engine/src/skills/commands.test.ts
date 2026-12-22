@@ -262,7 +262,18 @@ test('skill input errors name the id format and keep an in-progress map', async 
         { id: 'edge', label: 'Edge' },
       ],
     }),
-  ).rejects.toThrow(/lowercase kebab-case/);
+  ).rejects.toThrow(/skills\.0\.id/);
+  await expect(
+    saveSkillDiagnostic(store, 'learner', new Date('2026-06-01T12:00:00Z'), {
+      topic: 'Vectors',
+      skills: [
+        { id: 'Name the idea', label: 'Name' },
+        { id: 'follow', label: 'Follow' },
+        { id: 'apply', label: 'Apply' },
+        { id: 'edge', label: 'Edge' },
+      ],
+    }),
+  ).rejects.toThrow(/kebab-case/);
 
   const started = await saveSkillDiagnostic(store, 'learner', new Date('2026-06-01T12:00:00Z'), {
     topic: 'Vectors',
