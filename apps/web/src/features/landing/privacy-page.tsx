@@ -57,9 +57,21 @@ export function PrivacyPage() {
             </p>
             <p>
               Saved accounts keep their study records. Guest records are eligible for expiry after
-              their last study connection ends, according to the site’s retention settings. For
-              access or deletion requests, contact the operator of the Open Academy site where you
-              study.
+              their last study connection ends, according to the site’s retention settings.
+            </p>
+            <h2>Retention and deletion</h2>
+            <p>
+              Open Academy keeps account and study data while your account remains active, or until
+              you ask us to delete it.
+            </p>
+            <p>
+              You can request deletion of your account and study data by emailing{' '}
+              <a href="mailto:team@openacademy.dev">team@openacademy.dev</a>.
+            </p>
+            <h2>Contact</h2>
+            <p>
+              For privacy questions or requests about your data, email{' '}
+              <a href="mailto:team@openacademy.dev">team@openacademy.dev</a>.
             </p>
           </article>
         </div>

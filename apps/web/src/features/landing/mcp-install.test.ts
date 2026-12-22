@@ -77,7 +77,15 @@ describe('public discovery files', () => {
     const privacy = readFileSync(new URL('apps/web/public/connector/privacy.html', root), 'utf8');
     expect(privacy).toContain('<h1>Privacy</h1>');
     expect(privacy).toContain('Open Academy stores your answers, quiz results, review dates');
+    expect(privacy).toContain(
+      'while your account remains active, or until you ask us to delete it',
+    );
+    expect(privacy).toContain('mailto:team@openacademy.dev');
+    expect(privacy).toContain('team@openacademy.dev');
+    expect(privacy).not.toContain('jonathan@phases.ai');
     expect(privacy).not.toContain('http-equiv="refresh"');
+    const privacyVisible = privacy.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
+    expect(privacyVisible).not.toMatch(/[:—]/);
     const privacyHtml = readFileSync(new URL('apps/web/public/privacy.html', root), 'utf8');
     expect(privacyHtml).toContain('/connector/privacy.html');
     expect(privacyHtml).not.toContain('/privacy-policy');
