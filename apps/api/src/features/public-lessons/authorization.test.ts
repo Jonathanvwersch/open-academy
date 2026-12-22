@@ -56,6 +56,22 @@ test('accepts Cursor registration callbacks and other private-use app schemes', 
   );
 });
 
+test('allows RFC 8252 loopback HTTP callbacks on any port', () => {
+  for (const uri of [
+    'http://localhost/callback',
+    'http://localhost:8787/callback',
+    'http://localhost:54321/oauth/callback',
+    'http://127.0.0.1/callback',
+    'http://127.0.0.1:4747/callback',
+    'http://[::1]/callback',
+    'http://[::1]:4747/callback',
+  ]) {
+    expect(callback.safeParse(uri).success, uri).toBe(true);
+  }
+  expect(callbackSource('http://127.0.0.1:4747/callback')).toBe('http://127.0.0.1:4747');
+  expect(callbackSource('http://[::1]:4747/callback')).toBe('http://[::1]:4747');
+});
+
 test('rejects dangerous, non-loopback, and malformed callbacks without throwing', () => {
   for (const uri of [
     'javascript:alert(1)',
@@ -67,6 +83,9 @@ test('rejects dangerous, non-loopback, and malformed callbacks without throwing'
     'blob:https://example.com/uuid',
     'about:blank',
     'http://example.com/callback',
+    'http://example.com:8787/callback',
+    'http://192.168.1.10/callback',
+    'http://0.0.0.0:8787/callback',
     'http://localhost.evil.com/callback',
     'https://user:pass@example.com/cb',
     'https://example.com/cb#fragment',

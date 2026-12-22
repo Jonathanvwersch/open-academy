@@ -11,6 +11,31 @@ import {
 } from './mcp-install.js';
 import { publicSitemapPaths, siteDescription, siteOrigin } from './site-meta.js';
 
+const namedHtmlEntities: Record<string, string> = {
+  amp: '&',
+  apos: "'",
+  colon: ':',
+  gt: '>',
+  lt: '<',
+  mdash: '—',
+  nbsp: ' ',
+  ndash: '–',
+  quot: '"',
+};
+
+function decodeHtmlEntities(value: string) {
+  return value.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, body: string) => {
+    if (!body.startsWith('#')) return namedHtmlEntities[body.toLowerCase()] ?? entity;
+    const codePoint =
+      body[1] === 'x' || body[1] === 'X'
+        ? Number.parseInt(body.slice(2), 16)
+        : Number.parseInt(body.slice(1), 10);
+    return Number.isInteger(codePoint) && codePoint >= 0 && codePoint <= 0x10ffff
+      ? String.fromCodePoint(codePoint)
+      : entity;
+  });
+}
+
 describe('one-click MCP install links', () => {
   it('builds Cursor and VS Code links for the hosted study server', () => {
     const cursor = new URL(cursorInstallUrl(hostedStudyUrl));
@@ -77,7 +102,18 @@ describe('public discovery files', () => {
     const privacy = readFileSync(new URL('apps/web/public/connector/privacy.html', root), 'utf8');
     expect(privacy).toContain('<h1>Privacy</h1>');
     expect(privacy).toContain('Open Academy stores your answers, quiz results, review dates');
+    expect(privacy).toContain('while your account remains active, or until deletion is requested');
+    expect(privacy).toContain('hosted Open Academy service at openacademy.dev');
+    expect(privacy).toContain('mailto:team@openacademy.dev');
+    expect(privacy).toContain('team@openacademy.dev');
+    expect(privacy).toContain('contact the operator of the Open Academy site where you study');
+    expect(privacy).not.toContain('jonathan@phases.ai');
     expect(privacy).not.toContain('http-equiv="refresh"');
+    const privacyVisible = decodeHtmlEntities(privacy.replace(/<[^>]+>/g, ' '));
+    expect(privacyVisible).not.toMatch(/[:—]/);
+    expect(decodeHtmlEntities('Encoded&colon; text &mdash; &#58; &#x2014; &#8212;')).toMatch(
+      /[:—]/,
+    );
     const privacyHtml = readFileSync(new URL('apps/web/public/privacy.html', root), 'utf8');
     expect(privacyHtml).toContain('/connector/privacy.html');
     expect(privacyHtml).not.toContain('/privacy-policy');
