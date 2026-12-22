@@ -40,6 +40,9 @@ test('the study route returns get_started from tools/list, prompts/list and prom
     const { tools } = await client.listTools();
     const startedTool = tools.find((tool) => tool.name === 'get_started');
     expect(startedTool?.description).toContain('make flashcards');
+    expect(startedTool?.description).toContain('explain this codebase');
+    expect(startedTool?.description).toContain('turn these notes into a lesson');
+    expect(startedTool?.description).toContain('turn this video into a lesson');
     expect(startedTool?.description).not.toMatch(/[:—–]/);
     expect(startedTool?.annotations).toMatchObject({
       readOnlyHint: true,
@@ -89,6 +92,8 @@ test('the study route returns get_started from tools/list, prompts/list and prom
       'teach_me',
       'quiz_me',
       'build_course',
+      'explain_codebase',
+      'lesson_from_notes',
       'resume_studying',
     ]);
     const prompt = await client.getPrompt({ name: 'get_started' });

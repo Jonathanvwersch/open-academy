@@ -282,11 +282,13 @@ export function registerConnectorConsent(
                 </div>
                 <div id="connector-connected" class="connected-panel" hidden>
                   <h1 id="connected-title">You’re connected</h1>
-                  <p>Switch back to <strong>${client.name}</strong> and paste this prompt in chat to start.</p>
-                  <div class="featured-prompt">
-                    <span class="starter-prompt" id="connected-prompt">${starterPrompts[0]}</span>
-                    <button type="button" class="primary copy-featured-prompt" data-copy-target="connected-prompt">Copy prompt</button>
-                  </div>
+                  <p>Switch back to <strong>${client.name}</strong> and paste one of these prompts in chat to start.</p>
+                  ${starterPrompts.map(
+                    (prompt, index) => html`<div class="featured-prompt">
+                    <span class="starter-prompt" id="${`connected-prompt-${index}`}">${prompt}</span>
+                    <button type="button" class="${index === 0 ? 'primary ' : ''}copy-featured-prompt" data-copy-target="${`connected-prompt-${index}`}">Copy prompt</button>
+                  </div>`,
+                  )}
                   <p class="identity" id="connected-copy-status" role="status"></p>
                   <p class="return-action"><a class="primary" id="connected-return" href="#">Continue to ${client.name}</a></p>
                 </div>

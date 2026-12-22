@@ -39,7 +39,8 @@ async function showFailure(message) {
 function keepsConnectedPage(redirect) {
   try {
     const protocol = new URL(redirect).protocol;
-    return protocol === 'http:' || protocol === 'https:';
+    // Stay on the connected page for web callbacks and Cursor so the learner can copy a prompt.
+    return protocol === 'http:' || protocol === 'https:' || protocol === 'cursor:';
   } catch {
     return false;
   }
@@ -74,9 +75,6 @@ form.addEventListener('submit', async (event) => {
           status.textContent = 'Returning to your AI app…';
         }
         const entering = animateDoor('entered', 1000);
-        if (connectedPanel && /^cursor:\/\//i.test(result.redirect)) {
-          await new Promise((resolve) => window.setTimeout(resolve, 6000));
-        }
         await entering;
       }
       if (
