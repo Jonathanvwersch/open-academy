@@ -1,5 +1,4 @@
 import { mkdirSync } from 'node:fs';
-import { starterPrompts } from '@academy/shared/starter-prompts';
 import { expect, type Page } from '@playwright/test';
 import { test } from './auth-config.js';
 import { screenshot } from './diagnostic-screenshot.js';
@@ -50,19 +49,18 @@ test('AI setup shows both options and uses one shared connection picker', async 
   await expect(builder).toBeVisible();
   const index = await page.request.get('/llms.txt');
   await expect(page.getByRole('link', { name: 'llms.txt' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(3);
-  await expect(page.getByText(starterPrompts[0])).toBeVisible();
-  await expect(page.getByText(starterPrompts[2])).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Drop in the tutor skill' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'To start, connect your AI' })).toHaveCount(1);
   await expect(page.getByText('Server URL', { exact: true })).toBeHidden();
   await page.getByRole('button', { name: 'Set up in Claude', exact: true }).click();
   await expect(page.getByText('Open Settings → Connectors', { exact: false })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(3);
+  await expect(page.getByRole('button', { name: 'Copy prompt' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Copy connection link' }).click();
   await page.getByText('Connection details', { exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Server URL' })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('/api/mcp/study');
-  await expect(page.getByRole('button', { name: 'Set up in Cursor' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Set up in Cursor' })).toBeVisible();
   const grok = page.getByRole('button', { name: 'Set up in Grok Bot' });
   await expect(grok.locator('img')).toHaveJSProperty('complete', true);
   await grok.click();
@@ -115,6 +113,7 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     'href',
     '/courses',
   );
+  await expect(hero.getByRole('link', { name: 'Add to Cursor' })).toHaveCount(0);
   await expect(hero.getByRole('link', { name: 'Build your own course' })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Example lessons' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible();

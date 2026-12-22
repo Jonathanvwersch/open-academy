@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import { starterPrompts } from '@academy/shared/starter-prompts';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -7,9 +6,7 @@ import { ConnectionSetup } from './docs-pages.js';
 import {
   cursorInstallUrl,
   hostedStudyUrl,
-  tutorSkillInstallCommand,
   tutorSkillPath,
-  tutorSkillUrl,
   vscodeInstallUrl,
 } from './mcp-install.js';
 import { publicSitemapPaths, siteDescription, siteOrigin } from './site-meta.js';
@@ -29,6 +26,16 @@ describe('one-click MCP install links', () => {
       type: 'http',
       url: hostedStudyUrl,
     });
+    const readme = readFileSync(new URL('../../../../../README.md', import.meta.url), 'utf8');
+    expect(readme).toContain(cursorInstallUrl(hostedStudyUrl));
+    expect(readme).toContain(
+      '[![Jonathanvwersch/open-academy MCP server](https://glama.ai/mcp/connectors/io.github.Jonathanvwersch/open-academy/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Jonathanvwersch/open-academy)',
+    );
+    const landing = readFileSync(new URL('./open-academy-page.tsx', import.meta.url), 'utf8');
+    expect(landing).not.toContain('Add to Cursor');
+    expect(readme).toContain(
+      '[![Official MCP Registry](https://img.shields.io/badge/Official-MCP%20Registry-000000?style=flat)](https://registry.modelcontextprotocol.io/?q=io.github.Jonathanvwersch/open-academy)',
+    );
   });
 });
 
@@ -76,24 +83,31 @@ describe('public discovery files', () => {
     expect(privacyHtml).not.toContain('/privacy-policy');
   });
 
-  it('renders copyable starter prompts on #connect by default before choosing an app', () => {
+  it('keeps connect setup to the app picker without extra prompt or skill cards', () => {
     const markup = renderToStaticMarkup(createElement(ConnectionSetup, { spaced: false }));
-    for (const prompt of starterPrompts) {
-      expect(markup).toContain(prompt);
-    }
-    expect(markup.match(/Copy prompt/g)).toHaveLength(starterPrompts.length);
-  });
-
-  it('offers Claude Code and Cursor tutor skill install commands on connect', () => {
-    const markup = renderToStaticMarkup(createElement(ConnectionSetup, { spaced: false }));
-    const skillUrl = tutorSkillUrl(siteOrigin);
-    const claude = tutorSkillInstallCommand('~/.claude/skills', skillUrl);
-    const cursor = tutorSkillInstallCommand('~/.cursor/skills', skillUrl);
-    expect(markup).toContain('Drop in the tutor skill');
-    expect(markup).toContain('socratic-tutor save state');
-    expect(markup).toContain(claude.replaceAll('&', '&amp;'));
-    expect(markup).toContain(cursor.replaceAll('&', '&amp;'));
-    expect(markup).toContain(`href="${tutorSkillPath}"`);
+    expect(markup).toContain('Set up in Cursor');
+    expect(markup).toContain('Set up in Instinct');
+    expect(markup).toContain('Set up in Gemini');
+    expect(markup).toContain('Set up in Codex');
+    expect(markup).not.toContain('Set up in VS Code');
+    expect(markup).not.toContain('Codex CLI');
+    expect(markup).not.toContain('Try one of these once you are connected');
+    expect(markup).not.toContain('Drop in the tutor skill');
+    expect(markup).not.toContain('Copy prompt');
+    expect(markup).not.toContain('Add to Cursor');
+    expect(markup).not.toContain('Install in VS Code');
+    const labels = [...markup.matchAll(/aria-label="([^"]+)"/g)].map((match) => match[1]);
+    expect(labels).toEqual([
+      'Set up in ChatGPT',
+      'Set up in Claude',
+      'Set up in Grok Bot',
+      'Set up in Instinct',
+      'Set up in Gemini',
+      'Set up in Cursor',
+      'Set up in Claude Code',
+      'Set up in Codex',
+      'Another app',
+    ]);
     const visible = markup
       .replace(/<[^>]+>/g, ' ')
       .replace(/https?:\/\/\S+/g, '')
