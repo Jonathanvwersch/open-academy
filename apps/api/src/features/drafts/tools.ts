@@ -162,7 +162,7 @@ export function registerDraftTools(
   tool(
     'build_from_lesson',
     'Build a course from a lesson',
-    'Copy a private lesson and its questions into a new course draft. Agree on prerequisites, add a final assessment, then validate before release.',
+    'Copy a private lesson into a new course draft with practice questions, review material, and a final assessment. Validate before release.',
     version,
     false,
     ({ id, revision }) => library.fromLesson(id, revision),

@@ -87,7 +87,7 @@ test('an author can revise, preview and export private course drafts', async () 
     const converted = await data(x, 'build_from_lesson', lesson);
     const source = await data(x, 'open_draft', { id: converted.id });
     expect(Object.values(source.files).join(' ')).toContain('One centimetre represents one metre.');
-    expect((await call(x, 'export_course', converted)).isError).toBe(true);
+    expect((await call(x, 'export_course', converted)).isError).not.toBe(true);
     let saved = await data(x, 'save_course_draft', { title: 'Fixture course', files: {} });
     expect(saved.issues.length).toBeGreaterThan(0);
     expect(saved.nextStep).toContain('save_course_draft');
@@ -172,7 +172,7 @@ test('a signed-in author can build via MCP and publish from the browser preview'
       },
     });
     const draft = await data(client, 'build_from_lesson', lesson);
-    expect((await call(client, 'publish_course', draft)).isError).toBe(true);
+    expect((await data(client, 'export_course', draft)).files).toBeTruthy();
     const { files } = await data(client, 'open_draft', { id: draft.id });
     const coursePath = Object.keys(files).find((path) => path.startsWith('courses/'));
     const exercisesPath = Object.keys(files).find((path) => path.startsWith('exercises/'));
@@ -229,25 +229,22 @@ test('a signed-in author can build via MCP and publish from the browser preview'
       });
     }
     course.entrySkills = [{ skill: 'Convert centimetres to metres.' }];
-    exercises.exercises.push({
-      id: exercises.concept + '-final',
-      type: 'explain',
-      role: 'core',
-      dimension: 'conceptual',
-      difficulty: 1,
-      est_minutes: 2,
-      prompt:
-        'At 1:100, a wall measures 4 cm on a drawing. Explain how to find its length in metres.',
-      rubric: [
-        {
-          id: 'conversion',
-          criterion: 'Multiply by 100 to get 400 cm, then divide by 100 to get 4 m.',
-          weight: 1,
-          required: true,
-        },
-      ],
-      exemplar: 'Multiply by 100 to get 400 cm, then divide by 100 to get 4 m.',
-    });
+    const finalExercise = exercises.exercises.find(
+      (exercise: { id: string }) => exercise.id === teaching.final,
+    );
+    if (!finalExercise) throw new Error('The generated draft needs a final assessment.');
+    finalExercise.prompt =
+      'At 1:100, a wall measures 4 cm on a drawing. Explain how to find its length in metres.';
+    finalExercise.rubric = [
+      {
+        id: 'conversion',
+        criterion: 'Multiply by 100 to get 400 cm, then divide by 100 to get 4 m.',
+        weight: 1,
+        required: true,
+      },
+    ];
+    finalExercise.exemplar = 'Multiply by 100 to get 400 cm, then divide by 100 to get 4 m.';
+    finalExercise.solution = finalExercise.exemplar;
     const ready = await data(client, 'save_course_draft', {
       title,
       existing: draft,
