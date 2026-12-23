@@ -369,3 +369,27 @@ test('public request quotas recover after the retry interval and cross-origin re
   now += 60_000;
   expect((await app.request(endpoint)).status).not.toBe(429);
 });
+
+test('a public MCP POST closes the response body instead of leaving a stream open', async () => {
+  const server = createPublicLessonsMcp(() => fixture);
+  const response = await server.fetch(
+    new Request(endpoint, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        accept: 'application/json, text/event-stream',
+      },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/list',
+        params: {},
+      }),
+    }),
+  );
+  const started = Date.now();
+  const body = await response.text();
+  expect(Date.now() - started).toBeLessThan(1_000);
+  expect(response.status).toBe(200);
+  expect(body.length).toBeGreaterThan(0);
+});

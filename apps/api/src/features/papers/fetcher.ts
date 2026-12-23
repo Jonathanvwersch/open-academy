@@ -4,6 +4,7 @@ import type { IndexedPaper } from '@open-academy/engine';
 import { repositoryPath } from '../../paths.js';
 
 const MAX_PDF_BYTES = 40 * 1024 * 1024;
+export const paperFetchTimeoutMs = 18_000;
 const ALLOWED_HOSTS = new Set([
   'arxiv.org',
   'homes.cs.washington.edu',
@@ -31,7 +32,7 @@ export class HttpPaperFetcher implements PaperFetcher {
   async fetch(paper: IndexedPaper): Promise<Uint8Array> {
     const source = paper.source;
     let url = 'arxiv' in source ? `https://arxiv.org/pdf/${source.arxiv}` : source.url;
-    const signal = AbortSignal.timeout(60_000);
+    const signal = AbortSignal.timeout(paperFetchTimeoutMs);
     for (let redirects = 0; redirects <= 5; redirects += 1) {
       const parsed = new URL(url);
       if (parsed.protocol !== 'https:' || !ALLOWED_HOSTS.has(parsed.hostname)) {

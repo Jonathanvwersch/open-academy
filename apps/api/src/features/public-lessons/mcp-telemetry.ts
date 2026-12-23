@@ -1,5 +1,15 @@
 import type { Database } from '../../db/client.js';
 import { mcpEvents } from '../../db/schema.js';
+import { captureBody } from './mcp-capture.js';
+import {
+  bindMcpDeadline,
+  logMcpDeadline,
+  McpDeadlineError,
+  mcpDeadlineResponse,
+  mcpRequestTimeoutMs,
+  mcpTelemetryInsertTimeoutMs,
+  raceMcpDeadline,
+} from './mcp-deadline.js';
 import { sanitizeMcpPayload } from './mcp-payload.js';
 
 const maxBatch = 32;
@@ -42,14 +52,19 @@ export async function trackMcpRequest(
   db: Database,
   request: Request,
   endpoint: McpEndpoint,
-  handle: () => Promise<{ response: Response; actor?: McpRequestActor }>,
+  handle: (request: Request) => Promise<{ response: Response; actor?: McpRequestActor }>,
+  options: { timeoutMs?: number } = {},
 ): Promise<Response> {
   const started = performance.now();
   const body = readBody(request);
   const userAgent = clip(request.headers.get('user-agent'), limits.agent);
+  const timeoutMs = options.timeoutMs ?? mcpRequestTimeoutMs;
+  const deadline = bindMcpDeadline(request, timeoutMs);
+  const pending = handle(deadline.request);
+  pending.catch(() => {});
   try {
-    const outcome = await handle();
-    const captured = await captureBody(request, outcome.response);
+    const outcome = await raceMcpDeadline(pending, deadline.signal, deadline.timeout);
+    const captured = await captureBody(deadline.request, outcome.response);
     await insertEvents(
       db,
       rows(
@@ -64,11 +79,36 @@ export async function trackMcpRequest(
     );
     return captured.response;
   } catch (error) {
+    const requestBody = await body;
+    if (error instanceof McpDeadlineError || deadline.signal.aborted) {
+      const kind =
+        error instanceof McpDeadlineError
+          ? error.kind
+          : deadline.timeout.aborted
+            ? 'timeout'
+            : 'abort';
+      const response = mcpDeadlineResponse(requestId(requestBody), kind);
+      const payload = await response.clone().text();
+      logMcpDeadline(kind, endpoint, firstCall(requestBody), elapsed(started));
+      await insertEvents(
+        db,
+        rows(
+          endpoint,
+          requestBody,
+          userAgent,
+          undefined,
+          { status: response.status, body: payload, contentType: 'application/json' },
+          elapsed(started),
+          request.method,
+        ),
+      );
+      return response;
+    }
     await insertEvents(
       db,
       rows(
         endpoint,
-        await body,
+        requestBody,
         userAgent,
         undefined,
         { status: 500, body: null, contentType: '' },
@@ -321,44 +361,36 @@ function sseMessages(body: string): unknown[] {
   return messages;
 }
 
-async function captureBody(request: Request, response: Response) {
-  const contentType = response.headers.get('content-type') ?? '';
-  const method = request.method.toUpperCase();
-  const readable =
-    response.body !== null &&
-    (contentType.includes('application/json') ||
-      (method === 'POST' && contentType.includes('text/event-stream')));
-  if (!readable) return { response, body: null, contentType, status: response.status };
-  try {
-    const body = await response.text();
-    const headers = new Headers(response.headers);
-    headers.delete('content-length');
-    headers.delete('transfer-encoding');
-    return {
-      body,
-      contentType,
-      status: response.status,
-      response: new Response(body, {
-        status: response.status,
-        statusText: response.statusText,
-        headers,
-      }),
-    };
-  } catch {
-    return { response, body: null, contentType, status: response.status };
-  }
-}
-
 async function insertEvents(db: Database, events: McpEventInsert[]) {
   if (events.length === 0 || typeof db.insert !== 'function') return;
   try {
-    await db.insert(mcpEvents).values(events);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      await Promise.race([
+        db.insert(mcpEvents).values(events),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('timed out')), mcpTelemetryInsertTimeoutMs);
+        }),
+      ]);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   } catch (error) {
     console.error(
       'mcp telemetry insert failed',
       error instanceof Error ? error.message : 'unknown error',
     );
   }
+}
+
+function requestId(body: string) {
+  const calls = parseMcpCalls(body);
+  return calls.length === 1 ? (calls[0]?.id ?? null) : null;
+}
+
+function firstCall(body: string) {
+  const call = parseMcpCalls(body)[0];
+  return { rpcMethod: call?.rpcMethod ?? null, toolName: call?.toolName ?? null };
 }
 
 function clip(value: string | null, max: number) {
