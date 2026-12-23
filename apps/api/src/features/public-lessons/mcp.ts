@@ -30,7 +30,7 @@ const annotations = {
   openWorldHint: false,
 };
 const id = z.string().min(1).max(160);
-const lessonIdInput = z.string().max(160).trim().optional();
+const lessonIdInput = z.string().trim().max(160).nullish();
 const pageSize = 40;
 const courseOutput = z.object({
   courses: z.array(

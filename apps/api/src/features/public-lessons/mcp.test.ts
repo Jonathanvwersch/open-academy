@@ -166,7 +166,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(JSON.stringify(page.content)).not.toMatch(
         /fixture-notes|vectors-fixture|Vector operations/,
       );
-      for (const args of [{}, { lessonId: '' }, { lessonId: '   ' }]) {
+      for (const args of [{}, { lessonId: null }, { lessonId: '' }, { lessonId: '   ' }]) {
         const missing = await client.callTool({ name: 'read_lesson', arguments: args });
         expect(missing.isError).toBe(true);
         expect(missing.content).toMatchObject([
@@ -178,7 +178,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       }
       for (const args of [
         { id: ' VECTORS ' },
+        { lessonId: null, id: 'vectors' },
         { lessonId: ' ', id: 'vectors' },
+        { lessonId: 'vectors'.padEnd(161), id: null },
         { lessonId: 'vectors', id: 'unknown' },
       ]) {
         const aliased = await client.callTool({
