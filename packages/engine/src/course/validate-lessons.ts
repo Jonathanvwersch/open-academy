@@ -191,11 +191,7 @@ export function validateKnowledgePointContent(
           `lesson where_this_fits has ${openingWords} words; expected 30–130`,
         );
       }
-      if (
-        !(lesson.summary ?? '')
-          .split(/\r?\n/)
-          .some((line) => line.trimStart().startsWith('**Next:**'))
-      ) {
+      if (!(lesson.summary ?? '').split(/\r?\n/).some((line) => /^\s*\*\*Next:?\*\*/.test(line))) {
         addIssue(
           issues,
           file,

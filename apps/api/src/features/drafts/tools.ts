@@ -22,7 +22,7 @@ import {
   publishedCourseOutline,
   releaseReference,
 } from './release-content.js';
-import { fileChanges, privateLesson } from './schemas.js';
+import { fileChanges, privateLesson, seriesId } from './schemas.js';
 
 // Keep the JSON reference reusable as input to strict follow-up tools.
 class DraftResponse {
@@ -178,11 +178,28 @@ export function registerDraftTools(
   );
   tool(
     'build_from_lesson',
-    'Build a course from a lesson',
-    'Copy a private lesson into a new course draft with practice questions, review material, and a final assessment. Validate before release.',
-    version,
+    'Build a course from a lesson or series',
+    'Create one private course draft with practice, review and a final assessment for each lesson. Supply exactly one of lessonId or seriesId. A series uses all your current lessons in position order. For one lesson you can also pass the id and revision returned by save_private_lesson. Use the returned draft id and revision with export_course.',
+    z.object({
+      lessonId: z.uuid().optional(),
+      seriesId: seriesId.optional(),
+      id: versionShape.id.optional(),
+      revision: versionShape.revision.optional(),
+    }),
     false,
-    ({ id, revision }) => library.fromLesson(id, revision),
+    async ({ id, lessonId, seriesId, revision }) => {
+      if ([id, lessonId, seriesId].filter(Boolean).length !== 1)
+        throw new DraftError('Provide exactly one of lessonId or seriesId.');
+      if (seriesId) {
+        if (revision !== undefined)
+          throw new DraftError('A series uses the current lesson revisions.');
+        return library.fromSeries(seriesId);
+      }
+      if (lessonId) return library.fromLesson(lessonId, revision);
+      if (!id || revision === undefined)
+        throw new DraftError('Provide the saved revision with id.');
+      return library.fromLesson(id, revision);
+    },
   );
   tool(
     'course_extension_context',

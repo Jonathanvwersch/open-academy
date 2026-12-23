@@ -1,11 +1,13 @@
-import { localDateKey, presentSkillDiagnostic, relinkSkillDiagnostic } from '@open-academy/engine';
+import { randomUUID } from 'node:crypto';
+import { localDateKey, relinkSkillDiagnostic } from '@open-academy/engine';
 import { parseCourses } from '@open-academy/engine/node';
 import { and, asc, eq, inArray, max, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
-import { courseFromLesson } from './course-from-lesson.js';
+import { courseFromLesson, courseFromLessons } from './course-from-lesson.js';
 import { courseDraftIssues, courseDraftNextStep } from './course-issues.js';
+import { refreshSeriesSkills, skillDiagnostics, snapshot } from './lesson-diagnostics.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
 import { missedPrivateLessonFeedback, privateLessonDueAt } from './private-lesson-review.js';
 import {
@@ -19,10 +21,17 @@ import {
   invalidPackFilePaths,
   pack,
   privateLesson,
-  skillMapSnapshot,
 } from './schemas.js';
 
 export class DraftError extends Error {}
+
+function checkPackSize(files: Record<string, string>) {
+  if (Object.keys(files).length > 300 || JSON.stringify(files).length > 1_000_000)
+    throw new DraftError(
+      'Course exceeds the hosted draft limit of 300 files or 1,000,000 characters.',
+    );
+}
+
 export type DraftAccess = {
   db: Database;
   userId: string;
@@ -85,27 +94,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
     if (!author) throw new DraftError(guestPublishMessage(origin));
   };
   async function skillDiagnostic(id: string) {
-    const [run] = await db
-      .select()
-      .from(diagnosticRuns)
-      .where(and(eq(diagnosticRuns.id, id), eq(diagnosticRuns.userId, userId)));
-    if (run?.kind !== 'skill_map') return null;
-    const view = presentSkillDiagnostic(run.state, run.id);
-    if (!view) return null;
-    return { run, view };
-  }
-  function snapshot(view: NonNullable<ReturnType<typeof presentSkillDiagnostic>>) {
-    return skillMapSnapshot.parse({
-      diagnosticId: view.diagnosticId,
-      topic: view.topic,
-      map: view.map,
-      skills: view.skills.map((skill) => ({
-        id: skill.id,
-        label: skill.label,
-        level: skill.level,
-        ...(skill.topicId ? { topicId: skill.topicId } : {}),
-      })),
-    });
+    return (await skillDiagnostics(db, userId, [id])).get(id);
   }
   async function get(id: string) {
     const [draft] = await db.select().from(courseDrafts).where(own(id));
@@ -138,6 +127,14 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
           .returning({ id: courseDrafts.id, revision: courseDrafts.revision });
     if (!rows[0]) throw new DraftError('Reopen the draft to get its current revision.');
     return rows[0];
+  }
+  async function saveGeneratedCourse(title: string, files: Record<string, string>) {
+    checkPackSize(files);
+    if (courseDraftIssues(files).length)
+      throw new DraftError(
+        'The lesson material did not pass course validation. Check the source lessons before building again.',
+      );
+    return save('course', title, { title, files });
   }
   async function preview(id: string) {
     const draft = await get(id);
@@ -338,13 +335,41 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
           : privateLessonTurn(lesson, id, revision, attempt + 1)),
       };
     },
-    async fromLesson(id: string, revision: number) {
+    async fromSeries(seriesId: string) {
+      const rows = await db
+        .select({ id: courseDrafts.id, document: courseDrafts.document })
+        .from(courseDrafts)
+        .where(
+          and(
+            eq(courseDrafts.userId, userId),
+            eq(courseDrafts.kind, 'lesson'),
+            sql`${courseDrafts.document}->'series'->>'id' = ${seriesId}`,
+          ),
+        )
+        .orderBy(
+          sql`(${courseDrafts.document}->'series'->>'position')::bigint`,
+          courseDrafts.createdAt,
+          courseDrafts.id,
+        );
+      const lessons = rows.map(({ id, document }) => ({
+        id,
+        lesson: privateLesson.parse(document),
+      }));
+      const title = lessons[0]?.lesson.series?.title;
+      if (!title) throw new DraftError('No private lessons found for this series.');
+      await refreshSeriesSkills(db, userId, lessons);
+      const files = courseFromLessons(lessons, title, randomUUID());
+      const saved = await saveGeneratedCourse(title, files);
+      return { ...saved, seriesId, lessonCount: lessons.length };
+    },
+    async fromLesson(id: string, revision?: number) {
       const draft = await get(id);
-      if (draft.kind !== 'lesson' || draft.revision !== revision)
+      if (draft.kind !== 'lesson' || (revision !== undefined && draft.revision !== revision))
         throw new DraftError('Open the current private lesson first.');
       const parsed = privateLesson.parse(draft.document);
       const fresh = parsed.diagnosticId ? await skillDiagnostic(parsed.diagnosticId) : null;
       const lesson = fresh ? { ...parsed, skillMap: snapshot(fresh.view) } : parsed;
+      const saved = await saveGeneratedCourse(lesson.title, courseFromLesson(lesson, id));
       const topicId = `topic-${id}`;
       const courseId = `course-${id}`;
       if (fresh) {
@@ -356,10 +381,6 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
             .where(and(eq(diagnosticRuns.id, fresh.run.id), eq(diagnosticRuns.userId, userId)));
         }
       }
-      const saved = await save('course', lesson.title, {
-        title: lesson.title,
-        files: courseFromLesson(lesson, id),
-      });
       return fresh ? { ...saved, startingKnowledge: fresh.view.startingKnowledge } : saved;
     },
     async course(
@@ -377,8 +398,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
         if (value === null) delete files[path];
         else files[path] = value;
       }
-      if (Object.keys(files).length > 300 || JSON.stringify(files).length > 1000000)
-        throw new DraftError('Course exceeds the hosted draft limit.');
+      checkPackSize(files);
       const saved = await save('course', name, { title: name, files }, id, revision);
       const issues = courseDraftIssues(files);
       return { ...saved, issues, nextStep: courseDraftNextStep(issues) };

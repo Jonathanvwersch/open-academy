@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { z } from 'zod';
-import { courseFromLesson } from './course-from-lesson.js';
+import { courseFromLesson, courseFromLessons } from './course-from-lesson.js';
 import { courseDraftIssues } from './course-issues.js';
 import type { privateLesson } from './schemas.js';
 
@@ -138,4 +138,43 @@ test('mixed numbers, plain maths, currency, and lesson-only prompts still export
       ) && !exercise.lesson_only,
   ).length;
   expect(reviewCount).toBeGreaterThanOrEqual(5);
+});
+
+test('nine identical topics keep separate checks, finals and review pools', () => {
+  const sources = Array.from({ length: 9 }, (_, index) => {
+    const lesson = lessonWithQuestions(3 + (index % 2));
+    if (!index)
+      for (const question of lesson.questions)
+        question.prompt = 'Use the worked example to choose a distance.';
+    return { lesson, id: `source-${index}` };
+  });
+  const files = courseFromLessons(sources, 'Scale drawings', sourceId);
+  expect(courseDraftIssues(files)).toEqual([]);
+  const topics = sources.map(({ id }) => `topic-${id}`);
+  const course = JSON.parse(files[`courses/course-${sourceId}.yaml`]);
+  expect(course.units).toEqual([{ title: 'Scale drawings', concepts: topics }]);
+  const seen = new Set<string>();
+  for (const topic of topics) {
+    const teaching = JSON.parse(files[`lessons/${topic}.yaml`]);
+    const exercises = JSON.parse(files[`exercises/${topic}.yaml`]).exercises as {
+      id: string;
+      role: string;
+      dimension: string;
+      lesson_only?: boolean;
+    }[];
+    const ids = exercises.map((exercise) => exercise.id);
+    expect(ids).toEqual([...teaching.knowledge_points[0].problems, teaching.final]);
+    for (const id of ids) {
+      expect(seen.has(id)).toBe(false);
+      seen.add(id);
+    }
+    expect(
+      exercises.filter(
+        (e) =>
+          e.dimension === 'conceptual' &&
+          ['basics', 'practice', 'core'].includes(e.role) &&
+          !e.lesson_only,
+      ),
+    ).toHaveLength(5);
+  }
 });
