@@ -166,6 +166,29 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(JSON.stringify(page.content)).not.toMatch(
         /fixture-notes|vectors-fixture|Vector operations/,
       );
+      for (const args of [{}, { lessonId: null }, { lessonId: '' }, { lessonId: '   ' }]) {
+        const missing = await client.callTool({ name: 'read_lesson', arguments: args });
+        expect(missing.isError).toBe(true);
+        expect(missing.content).toMatchObject([
+          {
+            type: 'text',
+            text: 'Pass lessonId to read_lesson. Use list_lessons to find a lesson ID.',
+          },
+        ]);
+      }
+      for (const args of [
+        { id: ' VECTORS ' },
+        { lessonId: null, id: 'vectors' },
+        { lessonId: ' ', id: 'vectors' },
+        { lessonId: 'vectors'.padEnd(161), id: null },
+        { lessonId: 'vectors', id: 'unknown' },
+      ]) {
+        const aliased = await client.callTool({
+          name: 'read_lesson',
+          arguments: { ...args, courseId: 'FIXTURE-COURSE', step: 1 },
+        });
+        expect(aliased.structuredContent).toEqual(page.structuredContent);
+      }
       const wrongStep = await client.callTool({
         name: 'read_lesson',
         arguments: { lessonId: 'vectors', step: 999 },
@@ -265,6 +288,39 @@ const studyAccess = {
     throw new Error('unused');
   },
 } satisfies StudyAccess;
+
+test.each(['public', 'study'] as const)(
+  '%s MCP acknowledges no change notifications and closes the subscription immediately',
+  async (kind) => {
+    const study = kind === 'study' ? studyAccess : undefined;
+    const server = createPublicLessonsMcp(() => fixture, { study });
+    const client = new Client(
+      { name: 'academy-listen-test', version: '1.0' },
+      { versionNegotiation: { mode: { pin: '2026-07-28' } } },
+    );
+    try {
+      await client.connect(
+        new StreamableHTTPClientTransport(study ? new URL('/api/mcp/study', endpoint) : endpoint, {
+          fetch: (input, init) => server.fetch(new Request(input, init)),
+        }),
+      );
+      const subscription = await client.listen(
+        { toolsListChanged: true, resourcesListChanged: true },
+        { signal: AbortSignal.timeout(1_000) },
+      );
+      expect(subscription.honoredFilter).toEqual({});
+      await expect(subscription.closed).resolves.toBe('graceful');
+      expect(client.getServerCapabilities()).toMatchObject({
+        tools: { listChanged: false },
+        resources: { listChanged: false, subscribe: false },
+        prompts: { listChanged: false },
+      });
+    } finally {
+      await client.close();
+      await server.close();
+    }
+  },
+);
 
 async function openDirect(server: ReturnType<typeof createPublicLessonsMcp>, url: string) {
   const client = new Client({ name: 'academy-signup-test', version: '1.0' });
