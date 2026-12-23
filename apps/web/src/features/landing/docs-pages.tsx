@@ -20,6 +20,7 @@ import './landing.css';
 
 const instinctMessage = `Connect to Open Academy's MCP server at ${hostedStudyUrl} and send me the sign-in link`;
 const geminiCommand = `gemini mcp add --transport http open-academy ${hostedStudyUrl}`;
+const claudeDirectoryUrl = 'https://claude.ai/directory/connectors/open-academy';
 
 const appSetup: ReadonlyArray<{
   name: string;
@@ -27,7 +28,7 @@ const appSetup: ReadonlyArray<{
   icon?: string;
   command?: string;
   commandUrl?: boolean;
-  install?: 'cursor';
+  install?: 'cursor' | 'claude';
   pasteLink?: boolean;
   followUp?: string;
   approve?: string | false;
@@ -36,7 +37,11 @@ const appSetup: ReadonlyArray<{
   {
     name: 'Claude',
     icon: claudeIcon,
-    settings: 'Open Settings → Connectors → Add custom connector.',
+    settings: 'Open Open Academy in the Claude Connectors Directory and choose Connect.',
+    install: 'claude',
+    pasteLink: false,
+    followUp:
+      'Prefer manual setup? Open Settings → Connectors → Add custom connector and paste the connection link.',
   },
   {
     name: 'Grok Bot',
@@ -220,6 +225,15 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
                   Add to Cursor
                 </a>
               </Button>
+            ) : app.install === 'claude' ? (
+              <div className="flex flex-wrap gap-3">
+                <Button asChild className="h-11 min-w-48 rounded-full px-5">
+                  <a href={claudeDirectoryUrl} rel="noopener noreferrer" target="_blank">
+                    Add to Claude
+                  </a>
+                </Button>
+                <CopyControl label="Copy connection link" value={endpoint.href} />
+              </div>
             ) : (
               <CopyControl
                 label={command ? 'Copy command' : 'Copy connection link'}
