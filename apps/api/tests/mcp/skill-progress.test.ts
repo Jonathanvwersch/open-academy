@@ -63,7 +63,7 @@ test('study_progress skills returns an empty map or the latest diagnostic when n
       topic: 'Vectors',
       complete: true,
     });
-    expect(mapped.nextStep).toBe('Practice the weakest skill on this map.');
+    expect(mapped.nextStep).toContain('Stop quizzing');
     const mappedHttp = await app.request('/api/skills/map', {
       headers: { cookie: learner.browser },
     });

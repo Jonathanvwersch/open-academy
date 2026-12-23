@@ -51,7 +51,7 @@ test('skill evidence accepts on, spaced and phase, and a later local day can rai
     const partial = await data(client, 'save_skill_diagnostic', {
       topic: 'Vectors',
       skills,
-      probes: [{ skillIds: ['name'], demonstrates: 1, result: 'unknown', help: 'none' }],
+      probes: [{ skillIds: ['name'], demonstrates: 1, result: 'correct', help: 'none' }],
     });
     const early = await call(client, 'update_skill_evidence', {
       diagnosticId: partial.diagnosticId,
@@ -67,7 +67,7 @@ test('skill evidence accepts on, spaced and phase, and a later local day can rai
       topic: 'Vectors',
       diagnosticId: partial.diagnosticId,
       probes: [
-        { skillIds: ['name'], demonstrates: 1, result: 'unknown', help: 'none' },
+        { skillIds: ['name'], demonstrates: 1, result: 'correct', help: 'none' },
         { skillIds: ['follow'], demonstrates: 2, result: 'incorrect', help: 'none' },
         { skillIds: ['edge'], demonstrates: 2, result: 'incorrect', help: 'none' },
       ],

@@ -467,6 +467,8 @@ function skillsNextStep(result: EngineResult) {
   ) {
     return 'No skill map yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.';
   }
+  if (result.body.teachNowSkillId && typeof result.body.guidance === 'string')
+    return result.body.guidance;
   if (result.body.kind === 'diagnostic' && result.body.complete !== true) {
     return 'Continue the skill diagnostic. Ask the next question, then save every answer so far. A new sub-skill can start easier, and you can step down after a miss.';
   }
