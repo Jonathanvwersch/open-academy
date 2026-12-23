@@ -1,0 +1,186 @@
+import { expect, test, vi } from 'vitest';
+import type { Database } from '../../db/client.js';
+import { mcpRequestCancelledMessage, mcpRequestTimedOutMessage } from './mcp-deadline.js';
+import { trackMcpRequest } from './mcp-telemetry.js';
+
+function recordingDb() {
+  const inserted: Array<Record<string, unknown>[]> = [];
+  const db = {
+    insert: () => ({
+      values: async (rows: Record<string, unknown>[]) => {
+        inserted.push(rows);
+      },
+    }),
+  } as unknown as Database;
+  return { db, inserted };
+}
+
+function request(body: unknown, signal?: AbortSignal) {
+  return new Request('http://localhost/api/mcp/study', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'user-agent': 'Cursor/1.0' },
+    body: JSON.stringify(body),
+    signal,
+  });
+}
+
+test('a stalled MCP handler hits the bounded timeout and records telemetry', async () => {
+  const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    const { db, inserted } = recordingDb();
+    const started = Date.now();
+    const response = await trackMcpRequest(
+      db,
+      request({
+        jsonrpc: '2.0',
+        id: 11,
+        method: 'tools/call',
+        params: { name: 'read_paper_page', arguments: { paperId: 'paper-1', page: 1 } },
+      }),
+      'study',
+      () => new Promise(() => {}),
+      { timeoutMs: 40 },
+    );
+
+    expect(Date.now() - started).toBeLessThan(1_000);
+    expect(mcpRequestTimedOutMessage).not.toMatch(/[:—–]/);
+    expect(await response.json()).toEqual({
+      jsonrpc: '2.0',
+      id: 11,
+      error: { code: -32000, message: mcpRequestTimedOutMessage },
+    });
+    expect(inserted[0]?.[0]).toMatchObject({
+      endpoint: 'study',
+      rpcMethod: 'tools/call',
+      toolName: 'read_paper_page',
+      isError: true,
+      errorMessage: mcpRequestTimedOutMessage,
+    });
+    expect(spy).toHaveBeenCalledWith(
+      'mcp request timed out',
+      expect.objectContaining({
+        endpoint: 'study',
+        rpcMethod: 'tools/call',
+        toolName: 'read_paper_page',
+      }),
+    );
+  } finally {
+    spy.mockRestore();
+  }
+});
+
+test('a text/event-stream response returns without blocking on captureBody', async () => {
+  const { db, inserted } = recordingDb();
+  const stream = new ReadableStream({
+    start() {},
+  });
+  const started = Date.now();
+  const response = await trackMcpRequest(
+    db,
+    request({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
+    'study',
+    async () => ({
+      response: new Response(stream, { headers: { 'content-type': 'text/event-stream' } }),
+    }),
+  );
+
+  expect(Date.now() - started).toBeLessThan(1_000);
+  expect(response.headers.get('content-type')).toContain('text/event-stream');
+  expect(inserted[0]?.[0]).toMatchObject({ rpcMethod: 'tools/list', status: 200 });
+  void response.body?.cancel();
+});
+
+test('a stalled request body stream still hits the deadline and returns promptly', async () => {
+  const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    const { db, inserted } = recordingDb();
+    const stream = new ReadableStream({
+      start() {},
+    });
+    const started = Date.now();
+    const response = await trackMcpRequest(
+      db,
+      new Request('http://localhost/api/mcp/study', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'user-agent': 'Cursor/1.0' },
+        body: stream,
+        duplex: 'half',
+      } as RequestInit),
+      'study',
+      () => new Promise(() => {}),
+      { timeoutMs: 40 },
+    );
+
+    expect(Date.now() - started).toBeLessThan(1_000);
+    expect(await response.json()).toEqual({
+      jsonrpc: '2.0',
+      id: null,
+      error: { code: -32000, message: mcpRequestTimedOutMessage },
+    });
+    expect(inserted[0]?.[0]).toMatchObject({
+      rpcMethod: null,
+      toolName: null,
+      isError: true,
+      errorMessage: mcpRequestTimedOutMessage,
+    });
+    expect(spy).toHaveBeenCalledWith(
+      'mcp request timed out',
+      expect.objectContaining({
+        endpoint: 'study',
+        rpcMethod: null,
+        toolName: null,
+      }),
+    );
+  } finally {
+    spy.mockRestore();
+  }
+});
+
+test('an aborted request signal settles promptly without hanging', async () => {
+  const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    const { db, inserted } = recordingDb();
+    const controller = new AbortController();
+    const pending = trackMcpRequest(
+      db,
+      request(
+        {
+          jsonrpc: '2.0',
+          id: 5,
+          method: 'tools/call',
+          params: { name: 'next_activity' },
+        },
+        controller.signal,
+      ),
+      'study',
+      () => new Promise(() => {}),
+      { timeoutMs: 5_000 },
+    );
+    controller.abort();
+    const started = Date.now();
+    const response = await pending;
+
+    expect(Date.now() - started).toBeLessThan(1_000);
+    expect(mcpRequestCancelledMessage).not.toMatch(/[:—–]/);
+    expect(await response.json()).toEqual({
+      jsonrpc: '2.0',
+      id: 5,
+      error: { code: -32000, message: mcpRequestCancelledMessage },
+    });
+    expect(inserted[0]?.[0]).toMatchObject({
+      toolName: 'next_activity',
+      isError: true,
+      errorMessage: mcpRequestCancelledMessage,
+    });
+    expect(spy).toHaveBeenCalledWith(
+      'mcp request aborted',
+      expect.objectContaining({
+        endpoint: 'study',
+        rpcMethod: 'tools/call',
+        toolName: 'next_activity',
+      }),
+    );
+  } finally {
+    spy.mockRestore();
+  }
+});

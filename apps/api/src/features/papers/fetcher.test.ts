@@ -1,7 +1,7 @@
 import type { IndexedPaper } from '@open-academy/engine/internal/course/types';
 import { afterEach, beforeAll, expect, test, vi } from 'vitest';
 import { loadContent } from '../../content/load.js';
-import { HttpPaperFetcher } from './fetcher.js';
+import { HttpPaperFetcher, paperFetchTimeoutMs } from './fetcher.js';
 
 const pdf = new TextEncoder().encode('%PDF-1.4 test document');
 let paper: IndexedPaper;
@@ -30,7 +30,11 @@ test.each([
   const url = `https://${host}/paper.pdf`;
 
   await expect(new HttpPaperFetcher().fetch({ ...paper, source: { url } })).resolves.toEqual(pdf);
-  expect(fetch).toHaveBeenCalledWith(url, expect.objectContaining({ redirect: 'manual' }));
+  expect(paperFetchTimeoutMs).toBeLessThanOrEqual(20_000);
+  expect(fetch).toHaveBeenCalledWith(
+    url,
+    expect.objectContaining({ redirect: 'manual', signal: expect.any(AbortSignal) }),
+  );
 });
 
 test('follows relative and cross-host redirects between allowed PDF hosts', async () => {

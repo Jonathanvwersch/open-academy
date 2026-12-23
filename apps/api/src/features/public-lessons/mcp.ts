@@ -12,6 +12,7 @@ import {
   rewriteMcpBodyTooLarge,
   studyMcpRequestBodyLimit,
 } from './mcp-body-limit.js';
+import { closePostedMcpStream } from './mcp-deadline.js';
 import { guestServerInstructions, studyServerInstructions } from './mcp-instructions.js';
 import { listLessonsHandoff } from './next-lesson-handoff.js';
 import { readPublicLesson } from './read-public-lesson.js';
@@ -309,13 +310,19 @@ export function createPublicLessonsMcp(
       }
       return server;
     },
-    { maxRequestBodySize: study ? studyMcpRequestBodyLimit : publicMcpRequestBodyLimit },
+    {
+      maxRequestBodySize: study ? studyMcpRequestBodyLimit : publicMcpRequestBodyLimit,
+      keepAliveMs: 0,
+    },
   );
   return {
     ...handler,
     fetch: async (request: Request, options?: Parameters<typeof handler.fetch>[1]) =>
       rewriteMcpBodyTooLarge(
-        await enrichUnknownToolResponse(await handler.fetch(request, options), toolNames),
+        await enrichUnknownToolResponse(
+          await closePostedMcpStream(request, await handler.fetch(request, options)),
+          toolNames,
+        ),
         Boolean(study),
       ),
   };
