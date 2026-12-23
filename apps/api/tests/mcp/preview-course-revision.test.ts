@@ -1,0 +1,129 @@
+import { randomUUID } from 'node:crypto';
+import { readdir, readFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import { inArray } from 'drizzle-orm';
+import { afterAll, expect, test } from 'vitest';
+import { createApp } from '../../src/app.js';
+import { env } from '../../src/config.js';
+import { createDb } from '../../src/db/client.js';
+import { users } from '../../src/db/schema.js';
+import { repositoryPath } from '../../src/paths.js';
+import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
+import { call, connect, data, removeTestConnections } from './study-client.js';
+
+const db = createDb(env.TEST_DATABASE_URL);
+afterAll(async () => {
+  await removeTestConnections(db);
+  await db.$client.end();
+});
+
+async function fixtureFiles() {
+  const dir = repositoryPath('tests', 'fixtures', 'content');
+  const entries = await readdir(dir, { recursive: true, withFileTypes: true });
+  const files: Record<string, string> = {};
+  for (const entry of entries.filter((entry) => entry.isFile() && entry.name.endsWith('.yaml'))) {
+    const path = join(entry.parentPath, entry.name);
+    files[relative(dir, path)] = await readFile(path, 'utf8');
+  }
+  return files;
+}
+
+function errorText(result: { content?: unknown }) {
+  return ((result.content as { text: string }[])[0]?.text ?? '') as string;
+}
+
+const lessonBody = (title: string) => ({
+  title,
+  objective: 'Read a scale',
+  explanation: 'Measure distance on a map.',
+  workedExample: 'One centimetre represents one metre.',
+  questions: [
+    {
+      prompt: 'At 1:100, what does 2 cm represent?',
+      options: ['2 m', '20 m'],
+      correctIndex: 0,
+      feedback: 'Multiply by 100.',
+    },
+  ],
+});
+
+test('preview_course reads the current course after opening drafts and listing them', async () => {
+  const google = await createTestGoogle();
+  const app = createApp({ db, auth: google.auth, demo: { ttlHours: 24 }, tutorProvider: null });
+  const subjects = [randomUUID(), randomUUID()];
+  const owner = await connect(app, 'allow', await signInWithTestGoogle(app, google, subjects[0]));
+  const other = await connect(app, 'allow', await signInWithTestGoogle(app, google, subjects[1]));
+  const client = await owner.open();
+  const stranger = await other.open();
+  try {
+    const lessonA = await data(client, 'save_private_lesson', { lesson: lessonBody('Alpha map') });
+    const lessonB = await data(client, 'save_private_lesson', { lesson: lessonBody('Beta map') });
+    const course = await data(client, 'save_course_draft', {
+      title: 'Fixture course',
+      files: await fixtureFiles(),
+    });
+    expect(course.issues).toEqual([]);
+
+    for (const id of [lessonA.id, lessonB.id, course.id]) {
+      await data(client, 'open_draft', { id });
+    }
+    const listed = await data(client, 'list_drafts', {});
+    const listedCourse = listed.find((draft: { id: string }) => draft.id === course.id);
+    const listedLesson = listed.find((draft: { id: string }) => draft.id === lessonA.id);
+    expect(listedCourse).toMatchObject({ id: course.id, kind: 'course' });
+    expect(listedLesson).toMatchObject({ id: lessonA.id, kind: 'lesson' });
+
+    const listedPreview = await data(client, 'preview_course', {
+      id: listedCourse.id,
+      revision: listedCourse.revision,
+    });
+    expect(listedPreview[0].units[0].topics.length).toBeGreaterThan(0);
+
+    const idOnlyPreview = await data(client, 'preview_course', { id: course.id });
+    expect(idOnlyPreview[0].title).toBe(listedPreview[0].title);
+
+    const stalePreview = await data(client, 'preview_course', {
+      id: course.id,
+      revision: course.revision + 1,
+    });
+    expect(stalePreview[0].title).toBe(listedPreview[0].title);
+
+    const topicPreview = await data(client, 'preview_course', {
+      id: course.id,
+      topicId: 'vectors',
+    });
+    expect(topicPreview.questions.length).toBeGreaterThan(0);
+
+    const lessonPreview = await call(client, 'preview_course', {
+      id: listedLesson.id,
+      revision: listedLesson.revision,
+    });
+    expect(lessonPreview.isError).toBe(true);
+    expect(errorText(lessonPreview)).toContain('private lesson');
+    expect(errorText(lessonPreview)).toContain('open_draft');
+    expect(errorText(lessonPreview)).not.toContain('Open the current course revision first.');
+    expect(errorText(lessonPreview)).not.toMatch(/[:—]/);
+
+    const strangerPreview = await call(stranger, 'preview_course', { id: course.id });
+    expect(strangerPreview.isError).toBe(true);
+    expect(errorText(strangerPreview)).toBe('Draft unavailable.');
+
+    const staleExport = await call(client, 'export_course', {
+      id: course.id,
+      revision: course.revision + 1,
+    });
+    expect(staleExport.isError).toBe(true);
+    expect(errorText(staleExport)).toBe('Open the current course revision first.');
+
+    const stalePublish = await call(client, 'publish_course', {
+      id: course.id,
+      revision: course.revision + 1,
+    });
+    expect(stalePublish.isError).toBe(true);
+    expect(errorText(stalePublish)).toBe('Open the current course revision first.');
+  } finally {
+    await client.close();
+    await stranger.close();
+    await db.delete(users).where(inArray(users.googleSubject, subjects));
+  }
+}, 60_000);

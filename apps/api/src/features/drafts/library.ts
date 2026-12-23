@@ -383,8 +383,16 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
       const issues = courseDraftIssues(files);
       return { ...saved, issues, nextStep: courseDraftNextStep(issues) };
     },
-    async previewCourse(id: string, revision: number, topicId?: string) {
-      const { files } = await checked(id, revision);
+    async previewCourse(id: string, topicId?: string) {
+      const draft = await get(id);
+      if (draft.kind === 'lesson')
+        throw new DraftError(
+          'This id is a private lesson. Open it with open_draft. Call preview_course with a course draft id.',
+        );
+      if (draft.kind !== 'course') throw new DraftError('Draft unavailable.');
+      const { files } = pack.parse(draft.document);
+      const issues = courseDraftIssues(files);
+      if (issues.length) throw new DraftError(issues.join('\n').slice(0, 7000));
       const index = parseCourses(files);
       if (!topicId)
         return index.courses.map((course) => ({
