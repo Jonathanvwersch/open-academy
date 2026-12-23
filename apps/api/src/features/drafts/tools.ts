@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import type { ContentIndex } from '@open-academy/engine/node';
 import { z } from 'zod';
 import { unknownPublicCourseMessage } from '../../content/messages.js';
+import { lessonOption, publishOption } from '../mcp-web-option.js';
 import {
   courseExtensionInput,
   courseExtensionVersion,
@@ -22,6 +23,14 @@ import {
   releaseReference,
 } from './release-content.js';
 import { fileChanges, privateLesson } from './schemas.js';
+
+// Keep the JSON reference reusable as input to strict follow-up tools.
+class DraftResponse {
+  constructor(
+    readonly data: unknown,
+    readonly option: { webOption?: string } = {},
+  ) {}
+}
 
 export function registerDraftTools(
   server: McpServer,
@@ -59,9 +68,14 @@ export function registerDraftTools(
       },
       async (args) => {
         try {
-          const data = await run(args as z.output<T>);
+          const result = await run(args as z.output<T>);
+          const { data, option } =
+            result instanceof DraftResponse ? result : new DraftResponse(result);
           return {
-            content: [{ type: 'text' as const, text: JSON.stringify(data) }],
+            content: [
+              { type: 'text' as const, text: JSON.stringify(data) },
+              ...(option.webOption ? [{ type: 'text' as const, text: option.webOption }] : []),
+            ],
             structuredContent: { data },
           };
         } catch (error) {
@@ -145,7 +159,10 @@ export function registerDraftTools(
     'Build a private lesson or series on any topic. This is an obvious first step when the learner wants to start studying. Save or revise a private lesson when the learner asks to keep it. Revising an existing lesson keeps its answer count and next review date. For lessons planned as a sequence, reuse a unique series ID and its display title, and set each lesson’s position starting at 1, with any final assessment last. Give each lesson its own title. Use Markdown for headings, emphasis, lists and fenced code, and dollar-delimited LaTeX for math. For an enrolled course with prerequisites and tracked topic progress, use the course authoring workflow. Saving alone does not schedule review.',
     z.strictObject({ ...edit, lesson: privateLesson }),
     false,
-    ({ existing, lesson }) => library.lesson(lesson, existing?.id, existing?.revision),
+    async ({ existing, lesson }) => {
+      const saved = await library.lesson(lesson, existing?.id, existing?.revision);
+      return new DraftResponse(saved, await lessonOption(access, origin, saved, lesson.series?.id));
+    },
   );
   tool(
     'answer_private_lesson',
@@ -261,7 +278,12 @@ export function registerDraftTools(
     async ({ id, revision }) => {
       if (!access.author) throw new DraftError(guestPublishMessage(origin));
       await library.checked(id, revision);
-      return { approvalUrl: new URL(`/api/drafts/${id}/preview/${revision}`, origin).href };
+      return new DraftResponse(
+        {
+          approvalUrl: new URL(`/api/drafts/${id}/preview/${revision}`, origin).href,
+        },
+        await publishOption(access, origin, id, revision),
+      );
     },
   );
   tool(

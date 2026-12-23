@@ -23,6 +23,7 @@ import { draftLibrary } from './features/drafts/library.js';
 import { learnerReleaseContent } from './features/drafts/release-content.js';
 import { registerReleaseRoutes } from './features/drafts/routes.js';
 import { registerDraftTools } from './features/drafts/tools.js';
+import { activityOption } from './features/mcp-web-option.js';
 import type { PaperFetcher } from './features/papers/fetcher.js';
 import { createPaperPdfLoader } from './features/papers/pdf-loader.js';
 import { readPaperPage } from './features/papers/service.js';
@@ -201,6 +202,7 @@ export function createApp(deps: {
               grantId: identity.grant,
               clientName: identity.clientName,
               study: {
+                activityOption: (id) => activityOption(drafts, origin, id),
                 readPaperPage: async (paperId, page) =>
                   readPaperPage(
                     deps.db,
