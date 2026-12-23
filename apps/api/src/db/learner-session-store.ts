@@ -34,7 +34,11 @@ import {
   studySessions,
 } from './schema.js';
 
-const { userId: _sessionOwner, ...sessionFields } = getTableColumns(studySessions);
+const {
+  userId: _sessionOwner,
+  channel: _channel,
+  ...sessionFields
+} = getTableColumns(studySessions);
 const { userId: _flagOwner, ...flagFields } = getTableColumns(remediationFlags);
 
 export type DrizzleSessionStore = Pick<
@@ -56,7 +60,7 @@ export function drizzleSessionStore(
     DrizzleCoreStore,
     'getSettings' | 'listAttempts' | 'listMastery' | 'listTopicSpeedEvidence'
   >,
-  { schedulerTimezone }: { schedulerTimezone?: string } = {},
+  { schedulerTimezone, channel }: { schedulerTimezone?: string; channel?: 'mcp' | 'web' } = {},
 ): DrizzleSessionStore {
   function sessionWhere(learnerId: string, query: SessionQuery) {
     return and(
@@ -106,7 +110,7 @@ export function drizzleSessionStore(
     async insertSession(learnerId, session) {
       const [row] = await db
         .insert(studySessions)
-        .values({ ...session, userId: learnerId })
+        .values({ ...session, userId: learnerId, channel })
         .returning(sessionFields);
       if (!row) throw new Error('Unable to insert session');
       return row;

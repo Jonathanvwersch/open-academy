@@ -4,6 +4,8 @@ import type { Database } from '../../db/client.js';
 import { mcpClients, mcpEvents, mcpFeedback, mcpGrants, users } from '../../db/schema.js';
 import type { ApiEnv } from '../../http/context.js';
 import { iso, statsDenied, statsWindow } from './access.js';
+import { statsExclusions } from './stats-exclusions.js';
+import { studyBreakdown } from './study-breakdown.js';
 
 const feedbackKinds = [
   'bug',
@@ -28,10 +30,26 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
     context.req.query('hours'),
   );
   if ('error' in window) return context.json({ error: window.error }, 400);
+  const exclusions = statsExclusions(
+    db,
+    context.req.queries('excludeEmails'),
+    context.req.queries('excludeUserIds'),
+  );
+  if ('error' in exclusions) return context.json({ error: exclusions.error }, 400);
+  const { include } = exclusions;
   const { since, until } = window;
-  const inWindow = () => and(gte(mcpEvents.createdAt, since), lte(mcpEvents.createdAt, until));
+  const inWindow = () =>
+    and(
+      gte(mcpEvents.createdAt, since),
+      lte(mcpEvents.createdAt, until),
+      include(mcpEvents.userId),
+    );
   const feedbackWindow = () =>
-    and(gte(mcpFeedback.createdAt, since), lte(mcpFeedback.createdAt, until));
+    and(
+      gte(mcpFeedback.createdAt, since),
+      lte(mcpFeedback.createdAt, until),
+      include(mcpFeedback.userId),
+    );
   const realFailure = () =>
     sql`(${mcpEvents.status} >= 500 or ${mcpEvents.status} = 429 or ${mcpEvents.status} = 413 or (${mcpEvents.status} in (400, 403) and coalesce(${mcpEvents.method}, '') <> 'OPTIONS') or (${mcpEvents.status} = 200 and ${mcpEvents.isError}))`;
   const protocolNoise = () =>
@@ -49,6 +67,7 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
     feedbackKindRows,
     feedbackItems,
     activityRows,
+    study,
   ] = await Promise.all([
     db
       .select({
@@ -69,11 +88,17 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
     db
       .select({ count: sql<number>`cast(count(*) as int)` })
       .from(users)
-      .where(and(gte(users.createdAt, since), lte(users.createdAt, until))),
+      .where(and(gte(users.createdAt, since), lte(users.createdAt, until), include(users.id))),
     db
       .select({ count: sql<number>`cast(count(*) as int)` })
       .from(mcpGrants)
-      .where(and(gte(mcpGrants.createdAt, since), lte(mcpGrants.createdAt, until))),
+      .where(
+        and(
+          gte(mcpGrants.createdAt, since),
+          lte(mcpGrants.createdAt, until),
+          include(mcpGrants.userId),
+        ),
+      ),
     db
       .select({ count: sql<number>`cast(count(*) as int)` })
       .from(mcpClients)
@@ -215,10 +240,12 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
       .where(and(inWindow(), eq(mcpEvents.rpcMethod, 'tools/call')))
       .orderBy(desc(mcpEvents.createdAt), desc(mcpEvents.id))
       .limit(30),
+    studyBreakdown(db, window, include),
   ]);
   const summary = totals[0];
   return context.json({
     window: { since: since.toISOString(), until: until.toISOString() },
+    study,
     summary: {
       totalEvents: count(summary?.totalEvents),
       authenticatedEvents: count(summary?.authenticatedEvents),

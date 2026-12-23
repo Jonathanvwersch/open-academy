@@ -1,4 +1,4 @@
-import { index, integer, jsonb, pgEnum, pgTable, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { index, integer, jsonb, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 import { users } from './account-schema.js';
 export const sessionKindEnum = pgEnum('session_kind', ['weekday', 'saturday', 'sunday', 'custom']);
 export const sessionStatusEnum = pgEnum('session_status', [
@@ -14,6 +14,7 @@ export const studySessions = pgTable(
     userId: uuid('user_id')
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
+    channel: text('channel', { enum: ['mcp', 'web'] }),
     kind: sessionKindEnum('kind').notNull().default('weekday'),
     plannedMinutes: integer('planned_minutes').notNull(),
     startedAt: timestamp('started_at', { withTimezone: true, mode: 'date' }),

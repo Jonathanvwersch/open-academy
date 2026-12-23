@@ -136,10 +136,18 @@ test('feedback counts and the newest reports are included in the stats payload',
       },
     ],
   ];
+  const activityRows: unknown[] = [];
+  const studyRows = [
+    { owner: 'ada', channel: 'mcp', sessions: 1, activities: 2 },
+    { owner: 'ada', channel: 'web', sessions: 0, activities: 1 },
+    { owner: 'ada', channel: null, sessions: 1, activities: 0 },
+    { owner: 'gus', channel: 'web', sessions: 2, activities: 1 },
+  ];
+  const responses = [...results, activityRows, [], [], studyRows];
   let call = 0;
   const db = {
     select() {
-      return query(results[call++] ?? []);
+      return query(responses[call++] ?? []);
     },
   } as unknown as Database;
   const response = await statsApp(db).request('/api/admin/stats', {
@@ -147,6 +155,13 @@ test('feedback counts and the newest reports are included in the stats payload',
   });
   expect(response.status).toBe(200);
   expect(await response.json()).toMatchObject({
+    study: {
+      total: { users: 2, sessions: 4, activities: 4 },
+      mcp: { users: 1, sessions: 1, activities: 2 },
+      web: { users: 2, sessions: 2, activities: 2 },
+      unknown: { users: 1, sessions: 1, activities: 0 },
+      bothUsers: 1,
+    },
     feedback: {
       total: 2,
       explicit: 1,
@@ -190,6 +205,12 @@ test('feedback counts and the newest reports are included in the stats payload',
 
 function query(result: unknown) {
   const builder = Object.assign(Promise.resolve(result), {
+    unionAll() {
+      return builder;
+    },
+    as() {
+      return builder;
+    },
     from() {
       return builder;
     },
@@ -214,3 +235,22 @@ function query(result: unknown) {
   });
   return builder;
 }
+
+test('exclusion lists are validated after authentication and before queries', async () => {
+  process.env.STATS_TOKEN = 'stats-secret';
+  const app = statsApp();
+  const headers = { authorization: 'Bearer stats-secret' };
+  const path = '/api/admin/stats?';
+  expect((await app.request(`${path}excludeEmails=bad`)).status).toBe(401);
+  for (const query of [
+    'excludeEmails=',
+    'excludeEmails=a@example.org,',
+    'excludeEmails=a@example.org&excludeEmails=bad',
+    'excludeUserIds=invalid',
+    'excludeUserIds=%27%20OR%201%3D1',
+    `excludeEmails=${Array(51).fill('a@example.org').join(',')}`,
+    `excludeUserIds=${Array(51).fill('00000000-0000-4000-8000-000000000001').join(',')}`,
+  ]) {
+    expect((await app.request(path + query, { headers })).status, query).toBe(400);
+  }
+});

@@ -14,9 +14,11 @@ export function drizzleLearnerStore(
   {
     activeReviewCardsOnly = false,
     schedulerTimezone,
+    channel,
   }: {
     activeReviewCardsOnly?: boolean;
     schedulerTimezone?: string;
+    channel?: 'mcp' | 'web';
   } = {},
 ): CourseStore & { connection: DrizzleConnection } {
   const core = drizzleCoreStore(db);
@@ -25,7 +27,13 @@ export function drizzleLearnerStore(
     connection: db,
     async transaction(fn) {
       return db.transaction((tx) =>
-        fn(drizzleLearnerStore(tx, { activeReviewCardsOnly, schedulerTimezone }) as typeof this),
+        fn(
+          drizzleLearnerStore(tx, {
+            activeReviewCardsOnly,
+            schedulerTimezone,
+            channel,
+          }) as typeof this,
+        ),
       );
     },
     async lockLearner(learnerId, strength) {
@@ -37,7 +45,7 @@ export function drizzleLearnerStore(
     },
     ...core,
     ...drizzleTutoringMemoryStore(db),
-    ...drizzleSessionStore(db, core, { schedulerTimezone }),
+    ...drizzleSessionStore(db, core, { schedulerTimezone, channel }),
     ...drizzleLessonStore(db),
     ...drizzlePlacementReviewStore(db, { activeReviewCardsOnly }),
     ...drizzleFlowStore(db),
