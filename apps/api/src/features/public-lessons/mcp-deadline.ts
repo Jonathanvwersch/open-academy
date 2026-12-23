@@ -1,8 +1,10 @@
 export const mcpRequestTimeoutMs = 25_000;
 export const mcpCaptureTimeoutMs = 250;
+export const mcpBodyReadTimeoutMs = 250;
 export const mcpCaptureByteCap = 256 * 1024;
 export const mcpTelemetryInsertTimeoutMs = 2_000;
-export const mcpRequestTimedOutMessage = 'The MCP request timed out. Try again.';
+export const mcpRequestTimedOutMessage =
+  'The MCP request timed out. Check whether any recent save completed before trying again.';
 export const mcpRequestCancelledMessage = 'The MCP request was cancelled.';
 
 export type McpDeadlineKind = 'timeout' | 'abort';
@@ -88,13 +90,17 @@ export async function readCappedText(
         return null;
       }
       let timer: ReturnType<typeof setTimeout> | undefined;
-      const chunk = await Promise.race([
-        reader.read(),
-        new Promise<'timeout'>((resolve) => {
-          timer = setTimeout(() => resolve('timeout'), remaining);
-        }),
-      ]);
-      if (timer) clearTimeout(timer);
+      let chunk: ReadableStreamReadResult<Uint8Array> | 'timeout';
+      try {
+        chunk = await Promise.race([
+          reader.read(),
+          new Promise<'timeout'>((resolve) => {
+            timer = setTimeout(() => resolve('timeout'), remaining);
+          }),
+        ]);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
       if (chunk === 'timeout') {
         void reader.cancel().catch(() => {});
         return null;

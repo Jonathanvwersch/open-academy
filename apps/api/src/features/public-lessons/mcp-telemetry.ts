@@ -5,6 +5,7 @@ import {
   bindMcpDeadline,
   logMcpDeadline,
   McpDeadlineError,
+  mcpBodyReadTimeoutMs,
   mcpDeadlineResponse,
   mcpRequestTimeoutMs,
   mcpTelemetryInsertTimeoutMs,
@@ -69,7 +70,7 @@ export async function trackMcpRequest(
       db,
       rows(
         endpoint,
-        await body,
+        await settledBody(body),
         userAgent,
         outcome.actor,
         captured,
@@ -79,7 +80,7 @@ export async function trackMcpRequest(
     );
     return captured.response;
   } catch (error) {
-    const requestBody = await body;
+    const requestBody = await settledBody(body);
     if (error instanceof McpDeadlineError || deadline.signal.aborted) {
       const kind =
         error instanceof McpDeadlineError
@@ -129,6 +130,20 @@ function readBody(request: Request): Promise<string> {
       .catch(() => '');
   } catch {
     return Promise.resolve('');
+  }
+}
+
+async function settledBody(body: Promise<string>) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      body,
+      new Promise<string>((resolve) => {
+        timer = setTimeout(() => resolve(''), mcpBodyReadTimeoutMs);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 

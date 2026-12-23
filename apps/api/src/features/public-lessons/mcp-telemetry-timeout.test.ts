@@ -90,6 +90,52 @@ test('a text/event-stream response returns without blocking on captureBody', asy
   void response.body?.cancel();
 });
 
+test('a stalled request body stream still hits the deadline and returns promptly', async () => {
+  const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    const { db, inserted } = recordingDb();
+    const stream = new ReadableStream({
+      start() {},
+    });
+    const started = Date.now();
+    const response = await trackMcpRequest(
+      db,
+      new Request('http://localhost/api/mcp/study', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'user-agent': 'Cursor/1.0' },
+        body: stream,
+        duplex: 'half',
+      } as RequestInit),
+      'study',
+      () => new Promise(() => {}),
+      { timeoutMs: 40 },
+    );
+
+    expect(Date.now() - started).toBeLessThan(1_000);
+    expect(await response.json()).toEqual({
+      jsonrpc: '2.0',
+      id: null,
+      error: { code: -32000, message: mcpRequestTimedOutMessage },
+    });
+    expect(inserted[0]?.[0]).toMatchObject({
+      rpcMethod: null,
+      toolName: null,
+      isError: true,
+      errorMessage: mcpRequestTimedOutMessage,
+    });
+    expect(spy).toHaveBeenCalledWith(
+      'mcp request timed out',
+      expect.objectContaining({
+        endpoint: 'study',
+        rpcMethod: null,
+        toolName: null,
+      }),
+    );
+  } finally {
+    spy.mockRestore();
+  }
+});
+
 test('an aborted request signal settles promptly without hanging', async () => {
   const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
   try {
