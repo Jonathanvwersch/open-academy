@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ConnectionSetup } from './docs-pages.js';
 import {
   cursorInstallUrl,
@@ -37,6 +37,30 @@ function decodeHtmlEntities(value: string) {
 }
 
 describe('one-click MCP install links', () => {
+  it('offers the Claude directory only for the hosted study server', () => {
+    function renderClaude(origin: string) {
+      vi.stubGlobal('window', { location: { origin } });
+      try {
+        return renderToStaticMarkup(createElement(ConnectionSetup, { initialApp: 'Claude' }));
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    }
+
+    const hosted = renderClaude('https://app.openacademy.dev');
+    expect(hosted).toContain('href="https://claude.ai/directory/connectors/open-academy"');
+    expect(hosted).toContain('Add to Claude</a>');
+    expect(hosted).toContain('Prefer manual setup? Open Settings → Connectors');
+    expect(hosted).toContain('Copy connection link</button>');
+
+    const manual = renderClaude('https://academy.example.org');
+    expect(manual).not.toContain('Add to Claude');
+    expect(manual).not.toContain('Prefer manual setup?');
+    expect(manual).toContain('Open Settings → Connectors → Add custom connector.');
+    expect(manual).toContain('Name it Open Academy and paste the connection link.');
+    expect(manual).toContain('Copy connection link</button>');
+  });
+
   it('builds Cursor and VS Code links for the hosted study server', () => {
     const cursor = new URL(cursorInstallUrl(hostedStudyUrl));
     const vscode = new URL(vscodeInstallUrl(hostedStudyUrl));

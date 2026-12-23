@@ -20,6 +20,7 @@ import './landing.css';
 
 const instinctMessage = `Connect to Open Academy's MCP server at ${hostedStudyUrl} and send me the sign-in link`;
 const geminiCommand = `gemini mcp add --transport http open-academy ${hostedStudyUrl}`;
+const claudeDirectoryUrl = 'https://claude.ai/directory/connectors/open-academy';
 
 const appSetup: ReadonlyArray<{
   name: string;
@@ -27,7 +28,7 @@ const appSetup: ReadonlyArray<{
   icon?: string;
   command?: string;
   commandUrl?: boolean;
-  install?: 'cursor';
+  install?: 'cursor' | 'claude';
   pasteLink?: boolean;
   followUp?: string;
   approve?: string | false;
@@ -36,7 +37,11 @@ const appSetup: ReadonlyArray<{
   {
     name: 'Claude',
     icon: claudeIcon,
-    settings: 'Open Settings → Connectors → Add custom connector.',
+    settings: 'Open Open Academy in the Claude Connectors Directory and choose Connect.',
+    install: 'claude',
+    pasteLink: false,
+    followUp:
+      'Prefer manual setup? Open Settings → Connectors → Add custom connector and paste the connection link.',
   },
   {
     name: 'Grok Bot',
@@ -143,10 +148,21 @@ export function DocsIndex() {
   );
 }
 
-export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
-  const [app, setApp] = useState<(typeof appSetup)[number]>();
+export function ConnectionSetup({
+  spaced = true,
+  initialApp,
+}: {
+  spaced?: boolean;
+  initialApp?: string;
+}) {
+  const [selected, setSelected] = useState(initialApp);
   const origin = typeof window === 'undefined' ? siteOrigin : window.location.origin;
   const endpoint = new URL(signInUrl('/api/mcp/study'), origin);
+  const setup = appSetup.find((entry) => entry.name === selected);
+  const app: (typeof appSetup)[number] | undefined =
+    setup?.install === 'claude' && endpoint.hostname !== 'app.openacademy.dev'
+      ? { name: setup.name, settings: 'Open Settings → Connectors → Add custom connector.' }
+      : setup;
   const command = app?.command
     ? app.commandUrl === false
       ? app.command
@@ -175,11 +191,11 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
           <Button
             key={choice.name}
             type="button"
-            variant={app === choice ? 'default' : 'outline'}
+            variant={selected === choice.name ? 'default' : 'outline'}
             aria-label={choice.name === 'Another app' ? choice.name : `Set up in ${choice.name}`}
-            aria-pressed={app === choice}
+            aria-pressed={selected === choice.name}
             className="h-11 rounded-full px-5"
-            onClick={() => setApp(choice)}
+            onClick={() => setSelected(choice.name)}
           >
             {choice.icon ? (
               <span className="grid size-6 place-items-center rounded-full bg-white">
@@ -220,6 +236,15 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
                   Add to Cursor
                 </a>
               </Button>
+            ) : app.install === 'claude' ? (
+              <div className="flex flex-wrap gap-3">
+                <Button asChild className="h-11 min-w-48 rounded-full px-5">
+                  <a href={claudeDirectoryUrl} rel="noopener noreferrer" target="_blank">
+                    Add to Claude
+                  </a>
+                </Button>
+                <CopyControl label="Copy connection link" value={endpoint.href} />
+              </div>
             ) : (
               <CopyControl
                 label={command ? 'Copy command' : 'Copy connection link'}
