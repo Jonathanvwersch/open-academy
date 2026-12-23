@@ -148,10 +148,21 @@ export function DocsIndex() {
   );
 }
 
-export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
-  const [app, setApp] = useState<(typeof appSetup)[number]>();
+export function ConnectionSetup({
+  spaced = true,
+  initialApp,
+}: {
+  spaced?: boolean;
+  initialApp?: string;
+}) {
+  const [selected, setSelected] = useState(initialApp);
   const origin = typeof window === 'undefined' ? siteOrigin : window.location.origin;
   const endpoint = new URL(signInUrl('/api/mcp/study'), origin);
+  const setup = appSetup.find((entry) => entry.name === selected);
+  const app: (typeof appSetup)[number] | undefined =
+    setup?.install === 'claude' && endpoint.hostname !== 'app.openacademy.dev'
+      ? { name: setup.name, settings: 'Open Settings → Connectors → Add custom connector.' }
+      : setup;
   const command = app?.command
     ? app.commandUrl === false
       ? app.command
@@ -180,11 +191,11 @@ export function ConnectionSetup({ spaced = true }: { spaced?: boolean }) {
           <Button
             key={choice.name}
             type="button"
-            variant={app === choice ? 'default' : 'outline'}
+            variant={selected === choice.name ? 'default' : 'outline'}
             aria-label={choice.name === 'Another app' ? choice.name : `Set up in ${choice.name}`}
-            aria-pressed={app === choice}
+            aria-pressed={selected === choice.name}
             className="h-11 rounded-full px-5"
-            onClick={() => setApp(choice)}
+            onClick={() => setSelected(choice.name)}
           >
             {choice.icon ? (
               <span className="grid size-6 place-items-center rounded-full bg-white">
