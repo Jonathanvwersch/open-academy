@@ -383,24 +383,38 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
       const issues = courseDraftIssues(files);
       return { ...saved, issues, nextStep: courseDraftNextStep(issues) };
     },
-    async previewCourse(id: string, revision: number, topicId?: string) {
-      const { files } = await checked(id, revision);
+    async previewCourse(id: string, topicId?: string) {
+      const draft = await get(id);
+      if (draft.kind === 'lesson')
+        throw new DraftError(
+          'This id is a private lesson. Open it with open_draft. Call preview_course with a course draft id.',
+        );
+      if (draft.kind !== 'course') throw new DraftError('Draft unavailable.');
+      const { files } = pack.parse(draft.document);
+      const issues = courseDraftIssues(files);
+      if (issues.length) throw new DraftError(issues.join('\n').slice(0, 7000));
       const index = parseCourses(files);
       if (!topicId)
-        return index.courses.map((course) => ({
-          title: course.title,
-          entrySkills: course.entrySkills ?? [],
-          units: course.units.map((unit) => ({
-            title: unit.title,
-            topics: unit.concepts.map((id) => {
-              const topic = index.conceptsById.get(id);
-              return { id, title: topic?.title, prerequisites: topic?.prereqs ?? [] };
-            }),
+        return {
+          id,
+          revision: draft.revision,
+          courses: index.courses.map((course) => ({
+            title: course.title,
+            entrySkills: course.entrySkills ?? [],
+            units: course.units.map((unit) => ({
+              title: unit.title,
+              topics: unit.concepts.map((id) => {
+                const topic = index.conceptsById.get(id);
+                return { id, title: topic?.title, prerequisites: topic?.prereqs ?? [] };
+              }),
+            })),
           })),
-        }));
+        };
       const lesson = index.lessonsByConcept.get(topicId);
       if (!lesson) throw new DraftError('Unknown draft lesson.');
       return {
+        id,
+        revision: draft.revision,
         title: index.conceptsById.get(topicId)?.title,
         summary: lesson.summary,
         points: lesson.knowledge_points?.map((point) => ({

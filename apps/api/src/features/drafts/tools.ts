@@ -235,10 +235,14 @@ export function registerDraftTools(
   tool(
     'preview_course',
     'Preview course lessons',
-    'List draft units or preview a lesson and its practice questions without writing learner progress.',
-    version.extend({ topicId: z.string().min(1).max(160).optional() }),
+    'List units in a saved course draft, or preview one course topic and its practice questions. Pass the course draft id from list_drafts or open_draft. This reads the current saved draft, returns that revision, and does not change learner progress.',
+    z.object({
+      id: versionShape.id,
+      revision: versionShape.revision.optional(),
+      topicId: z.string().min(1).max(160).optional(),
+    }),
     true,
-    ({ id, revision, topicId }) => library.previewCourse(id, revision, topicId),
+    ({ id, topicId }) => library.previewCourse(id, topicId),
   );
   tool(
     'export_course',
