@@ -1,4 +1,12 @@
 import type { z } from 'zod';
+import {
+  clipWords,
+  courseSafeProse,
+  needsLessonOnly,
+  sanitizePackValue,
+  uniqueOptionTexts,
+  wordList,
+} from './course-from-lesson-text.js';
 import type { privateLesson } from './schemas.js';
 
 // Matches the authored-course review pool. Keep this in the generator so drafts export cleanly.
@@ -10,21 +18,6 @@ const MAX_EXPLAIN_WORDS = 380;
 type Lesson = z.infer<typeof privateLesson>;
 type Question = Lesson['questions'][number];
 
-function wordList(text: string) {
-  return text
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g, ' math ')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-}
-
-function clipWords(text: string, max: number) {
-  const words = wordList(text);
-  if (words.length <= max) return text.trim();
-  return text.trim().split(/\s+/).filter(Boolean).slice(0, max).join(' ');
-}
-
 function whereThisFits(lesson: Lesson) {
   const pad =
     'This lesson teaches the main idea, shows one complete example, and then checks the same idea with short questions. Read the explanation and the example together before you answer.';
@@ -33,17 +26,9 @@ function whereThisFits(lesson: Lesson) {
     .filter(Boolean)
     .join(' ');
   while (wordList(text).length < MIN_WHERE_WORDS) text = `${text} ${pad}`.trim();
+  text = clipWords(text, MAX_WHERE_WORDS);
+  while (wordList(text).length < MIN_WHERE_WORDS) text = `${text} ${pad}`.trim();
   return clipWords(text, MAX_WHERE_WORDS);
-}
-
-function uniqueOptionTexts(options: string[]) {
-  const seen = new Map<string, number>();
-  return options.map((text, index) => {
-    const key = text.trim().toLowerCase();
-    const count = seen.get(key) ?? 0;
-    seen.set(key, count + 1);
-    return count === 0 ? text : `${text} (${index + 1})`;
-  });
 }
 
 function choiceExercise(
@@ -110,14 +95,13 @@ function paddedReviewQuestions(lesson: Lesson, needed: number) {
     ),
   ];
   for (let index = 0; extras.length < needed; index += 1) {
-    const source = lesson.questions[index % lesson.questions.length];
     const template = templates[index % templates.length];
     extras.push(
       index < templates.length
         ? template
         : {
-            ...source,
-            prompt: `${source.prompt} (${index + 1})`,
+            ...template,
+            prompt: `${template.prompt} (${index + 1})`,
           },
     );
   }
@@ -146,12 +130,18 @@ export function courseFromLesson(lesson: Lesson, sourceId: string) {
     .filter(Boolean)
     .join(' ');
   const sourceExercises = lesson.questions.map((question, index) =>
-    choiceExercise(`${topic}-q${index + 1}`, index === 0 ? 'basics' : 'practice', question),
+    choiceExercise(
+      `${topic}-q${index + 1}`,
+      index === 0 ? 'basics' : 'practice',
+      question,
+      needsLessonOnly(question.prompt),
+    ),
   );
   // The core final counts toward the review pool, so pad only the remaining gap.
+  const reviewSourceCount = sourceExercises.filter((exercise) => !exercise.lesson_only).length;
   const extraQuestions = paddedReviewQuestions(
     lesson,
-    Math.max(0, MIN_REVIEW_QUESTIONS - sourceExercises.length - 1),
+    Math.max(0, MIN_REVIEW_QUESTIONS - reviewSourceCount - 1),
   );
   const extraExercises = extraQuestions.map((question, index) =>
     choiceExercise(`${topic}-review-${index + 1}`, 'practice', question),
@@ -167,6 +157,12 @@ export function courseFromLesson(lesson: Lesson, sourceId: string) {
     ),
     true,
   );
+  const modelAnswer = courseSafeProse(
+    [objective, explanation, workedExample]
+      .map((part) => part.trim())
+      .filter(Boolean)
+      .join(' '),
+  );
   const exercises = [
     ...sourceExercises,
     ...extraExercises,
@@ -179,7 +175,7 @@ export function courseFromLesson(lesson: Lesson, sourceId: string) {
       difficulty: 1,
       est_minutes: 2,
       prompt: 'Explain the main idea in your own words and say why it matters.',
-      solution: objective,
+      solution: modelAnswer,
       rubric: [
         {
           id: 'main-idea',
@@ -188,7 +184,7 @@ export function courseFromLesson(lesson: Lesson, sourceId: string) {
           required: true,
         },
       ],
-      exemplar: objective,
+      exemplar: modelAnswer,
     },
   ];
   const pointTitle = title.replaceAll('$', '').trim() || 'Main idea';
@@ -256,6 +252,9 @@ export function courseFromLesson(lesson: Lesson, sourceId: string) {
     'notation.yaml': { terms: [] },
   };
   return Object.fromEntries(
-    Object.entries(files).map(([path, document]) => [path, JSON.stringify(document, null, 2)]),
+    Object.entries(files).map(([path, document]) => [
+      path,
+      JSON.stringify(sanitizePackValue(document), null, 2),
+    ]),
   );
 }
