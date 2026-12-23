@@ -81,3 +81,65 @@ test.each([3, 4, 5, 6])(
   },
   60000,
 );
+
+test('build and export only owned lessons in numeric series order', async () => {
+  const google = await createTestGoogle();
+  const app = createApp({ db, auth: google.auth, demo: { ttlHours: 24 }, tutorProvider: null });
+  const owner = await (await connect(app)).open();
+  const other = await (await connect(app)).open();
+  const seriesId = 'scale-series';
+  const save = (client: typeof owner, position: number, id = seriesId) =>
+    data(client, 'save_private_lesson', {
+      lesson: {
+        title: 'Distance',
+        series: { id, title: 'Scale drawings', position },
+        objective: 'Convert a plan distance into metres.',
+        explanation: 'Each centimetre represents a metre.',
+        workedExample: 'A line of 3 cm represents 3 m.',
+        questions: lessonQuestions(position === 2 ? 4 : 3),
+      },
+    });
+  try {
+    const last = await save(owner, 10);
+    const middle = await save(owner, 2);
+    const first = await save(owner, 1);
+    const tied = await save(owner, 2);
+    await save(owner, 1, 'different');
+    await save(other, 1);
+    await save(other, 2, 'other-only');
+    for (const id of ['other-only', 'missing']) {
+      const result = await call(owner, 'build_from_lesson', { seriesId: id });
+      expect(result.isError).toBe(true);
+      expect(result.content).toEqual([
+        { type: 'text', text: 'No private lessons found for this series.' },
+      ]);
+    }
+    for (const args of [{}, { lessonId: first.id, seriesId }, { ...first, seriesId }]) {
+      const result = await call(owner, 'build_from_lesson', args);
+      expect(result.isError).toBe(true);
+      expect(JSON.stringify(result.content)).toContain(
+        'Provide exactly one of lessonId or seriesId.',
+      );
+    }
+    const draft = await data(owner, 'build_from_lesson', { seriesId });
+    expect(draft).toMatchObject({ seriesId, lessonCount: 4, revision: 1 });
+    const { files, title } = await data(owner, 'export_course', draft);
+    expect(title).toBe('Scale drawings');
+    const paths = Object.keys(files).filter((path) => path.startsWith('courses/'));
+    expect(paths).toHaveLength(1);
+    const topics = [first, middle, tied, last].map((row) => `topic-${row.id}`);
+    expect(JSON.parse(files[paths[0]]).units[0].concepts).toEqual(topics);
+    expect(Object.keys(files).filter((path) => path.startsWith('lessons/'))).toHaveLength(4);
+    for (const topic of topics) {
+      expect(JSON.parse(files[`lessons/${topic}.yaml`]).final).toBe(`${topic}-final`);
+      expect(JSON.parse(files[`exercises/${topic}.yaml`]).exercises[0].id).toBe(`${topic}-q1`);
+    }
+    const single = await data(owner, 'build_from_lesson', { lessonId: first.id });
+    const exported = await data(owner, 'export_course', single);
+    expect(JSON.parse(exported.files['concepts/main.yaml']).concepts).toHaveLength(1);
+    expect((await call(owner, 'build_from_lesson', { ...first, revision: 2 })).isError).toBe(true);
+  } finally {
+    await owner.close();
+    await other.close();
+  }
+}, 60000);

@@ -1,10 +1,11 @@
+import { randomUUID } from 'node:crypto';
 import { localDateKey, presentSkillDiagnostic, relinkSkillDiagnostic } from '@open-academy/engine';
 import { parseCourses } from '@open-academy/engine/node';
 import { and, asc, eq, inArray, max, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
-import { courseFromLesson } from './course-from-lesson.js';
+import { courseFromLesson, courseFromLessons } from './course-from-lesson.js';
 import { courseDraftIssues, courseDraftNextStep } from './course-issues.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
 import { missedPrivateLessonFeedback, privateLessonDueAt } from './private-lesson-review.js';
@@ -138,6 +139,13 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
           .returning({ id: courseDrafts.id, revision: courseDrafts.revision });
     if (!rows[0]) throw new DraftError('Reopen the draft to get its current revision.');
     return rows[0];
+  }
+  async function saveGeneratedCourse(title: string, files: Record<string, string>) {
+    if (courseDraftIssues(files).length)
+      throw new DraftError(
+        'The lesson material did not pass course validation. Check the source lessons before building again.',
+      );
+    return save('course', title, { title, files });
   }
   async function preview(id: string) {
     const draft = await get(id);
@@ -338,13 +346,40 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
           : privateLessonTurn(lesson, id, revision, attempt + 1)),
       };
     },
-    async fromLesson(id: string, revision: number) {
+    async fromSeries(seriesId: string) {
+      const rows = await db
+        .select({ id: courseDrafts.id, document: courseDrafts.document })
+        .from(courseDrafts)
+        .where(
+          and(
+            eq(courseDrafts.userId, userId),
+            eq(courseDrafts.kind, 'lesson'),
+            sql`${courseDrafts.document}->'series'->>'id' = ${seriesId}`,
+          ),
+        )
+        .orderBy(
+          sql`(${courseDrafts.document}->'series'->>'position')::bigint`,
+          courseDrafts.createdAt,
+          courseDrafts.id,
+        );
+      const lessons = rows.map(({ id, document }) => ({
+        id,
+        lesson: privateLesson.parse(document),
+      }));
+      const title = lessons[0]?.lesson.series?.title;
+      if (!title) throw new DraftError('No private lessons found for this series.');
+      const files = courseFromLessons(lessons, title, randomUUID());
+      const saved = await saveGeneratedCourse(title, files);
+      return { ...saved, seriesId, lessonCount: lessons.length };
+    },
+    async fromLesson(id: string, revision?: number) {
       const draft = await get(id);
-      if (draft.kind !== 'lesson' || draft.revision !== revision)
+      if (draft.kind !== 'lesson' || (revision !== undefined && draft.revision !== revision))
         throw new DraftError('Open the current private lesson first.');
       const parsed = privateLesson.parse(draft.document);
       const fresh = parsed.diagnosticId ? await skillDiagnostic(parsed.diagnosticId) : null;
       const lesson = fresh ? { ...parsed, skillMap: snapshot(fresh.view) } : parsed;
+      const saved = await saveGeneratedCourse(lesson.title, courseFromLesson(lesson, id));
       const topicId = `topic-${id}`;
       const courseId = `course-${id}`;
       if (fresh) {
@@ -356,10 +391,6 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
             .where(and(eq(diagnosticRuns.id, fresh.run.id), eq(diagnosticRuns.userId, userId)));
         }
       }
-      const saved = await save('course', lesson.title, {
-        title: lesson.title,
-        files: courseFromLesson(lesson, id),
-      });
       return fresh ? { ...saved, startingKnowledge: fresh.view.startingKnowledge } : saved;
     },
     async course(

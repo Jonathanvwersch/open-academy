@@ -109,9 +109,8 @@ function paddedReviewQuestions(lesson: Lesson, needed: number) {
 }
 
 // Keep the user's material, then add the review questions and final assessment the course format requires.
-export function courseFromLesson(lesson: Lesson, sourceId: string) {
+function buildTopic(lesson: Lesson, sourceId: string) {
   const topic = `topic-${sourceId}`,
-    course = `course-${sourceId}`,
     point = `${topic}-intro`,
     finalId = `${topic}-final`;
   const { title, objective, explanation, workedExample } = lesson;
@@ -188,10 +187,69 @@ export function courseFromLesson(lesson: Lesson, sourceId: string) {
     },
   ];
   const pointTitle = title.replaceAll('$', '').trim() || 'Main idea';
+  return {
+    description,
+    entrySkills: strong.map((skill) => `${skill.label} (${skill.level}/5)`),
+    concept: {
+      id: topic,
+      title,
+      description: objective,
+      difficulty: 1,
+      est_minutes: 10,
+      goal_weight: 1,
+      dimensions: ['conceptual'],
+      prereqs: [],
+      related: [],
+      objectives: [{ text: objective, dimension: 'conceptual' }],
+      projects: [],
+      sources: [],
+      status: 'authored',
+    },
+    files: {
+      [`lessons/${topic}.yaml`]: {
+        concept: topic,
+        version: 3,
+        objective,
+        where_this_fits: whereThisFits(lesson),
+        knowledge_points: [
+          {
+            id: point,
+            title: pointTitle,
+            explain: clipWords(explanation, MAX_EXPLAIN_WORDS),
+            worked: workedExample,
+            problems: [
+              ...sourceExercises.map((exercise) => exercise.id),
+              ...extraExercises.map((exercise) => exercise.id),
+              selfExplanation.id,
+            ],
+          },
+        ],
+        summary: `${objective}\n\n**Next** Practice these questions, then review the same idea later.`,
+        final: finalId,
+      },
+      [`exercises/${topic}.yaml`]: { concept: topic, exercises },
+    },
+  };
+}
+
+export function courseFromLesson(lesson: Lesson, sourceId: string) {
+  return courseFromLessons([{ lesson, id: sourceId }], lesson.title, sourceId);
+}
+
+export function courseFromLessons(
+  lessons: { lesson: Lesson; id: string }[],
+  title: string,
+  sourceId: string,
+) {
+  const course = `course-${sourceId}`;
+  const topics = lessons.map(({ lesson, id }) => buildTopic(lesson, id));
+  const concepts = topics.map((topic) => topic.concept);
+  const outcomes = concepts.map((concept) => concept.description);
+  const skills = new Set(topics.flatMap((topic) => topic.entrySkills));
   const files: Record<string, unknown> = {
     'curriculum.yaml': {
       schedule: { mon: 15, tue: 15, wed: 15, thu: 15, fri: 15, sat: 15, sun: 15 },
-      domains: [{ id: 'main', title, description: objective }],
+      domains: [{ id: 'main', title, description: outcomes.join(' ') }],
       courses: [course],
       default_course: course,
       subject: { title },
@@ -199,58 +257,16 @@ export function courseFromLesson(lesson: Lesson, sourceId: string) {
     [`courses/${course}.yaml`]: {
       id: course,
       title,
-      description,
-      ...(strong.length
-        ? { entrySkills: strong.map((skill) => ({ skill: `${skill.label} (${skill.level}/5)` })) }
-        : {}),
-      outcomes: [objective],
-      units: [{ title, concepts: [topic] }],
+      description: topics.map((topic) => topic.description).join(' '),
+      ...(skills.size ? { entrySkills: Array.from(skills, (skill) => ({ skill })) } : {}),
+      outcomes,
+      units: [{ title, concepts: concepts.map((concept) => concept.id) }],
     },
-    'concepts/main.yaml': {
-      domain: 'main',
-      concepts: [
-        {
-          id: topic,
-          title,
-          description: objective,
-          difficulty: 1,
-          est_minutes: 10,
-          goal_weight: 1,
-          dimensions: ['conceptual'],
-          prereqs: [],
-          related: [],
-          objectives: [{ text: objective, dimension: 'conceptual' }],
-          projects: [],
-          sources: [],
-          status: 'authored',
-        },
-      ],
-    },
-    [`lessons/${topic}.yaml`]: {
-      concept: topic,
-      version: 3,
-      objective,
-      where_this_fits: whereThisFits(lesson),
-      knowledge_points: [
-        {
-          id: point,
-          title: pointTitle,
-          explain: clipWords(explanation, MAX_EXPLAIN_WORDS),
-          worked: workedExample,
-          problems: [
-            ...sourceExercises.map((exercise) => exercise.id),
-            ...extraExercises.map((exercise) => exercise.id),
-            selfExplanation.id,
-          ],
-        },
-      ],
-      summary: `${objective}\n\n**Next:** Practice these questions, then review the same idea later.`,
-      final: finalId,
-    },
-    [`exercises/${topic}.yaml`]: { concept: topic, exercises },
+    'concepts/main.yaml': { domain: 'main', concepts },
     'sources/index.yaml': { sources: [] },
     'notation.yaml': { terms: [] },
   };
+  for (const topic of topics) Object.assign(files, topic.files);
   return Object.fromEntries(
     Object.entries(files).map(([path, document]) => [
       path,

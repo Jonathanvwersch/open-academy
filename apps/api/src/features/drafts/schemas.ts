@@ -17,14 +17,15 @@ export const skillMapSnapshot = z.strictObject({
     )
     .max(10),
 });
+export const seriesId = z
+  .string()
+  .max(160)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 export const privateLesson = z.strictObject({
   title,
   series: z
     .strictObject({
-      id: z
-        .string()
-        .max(160)
-        .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      id: seriesId,
       title,
       position: z.int().positive(),
     })
