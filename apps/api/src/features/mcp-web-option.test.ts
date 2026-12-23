@@ -1,5 +1,7 @@
+import { DatabaseSync } from 'node:sqlite';
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineLearner } from '@open-academy/engine';
+import { drizzle } from 'drizzle-orm/pg-proxy';
 import { expect, test, vi } from 'vitest';
 import type { Database } from '../db/client.js';
 import * as library from './drafts/library.js';
@@ -114,4 +116,32 @@ test('first next_activity includes the course URL once per learner across reques
   expect((await start('two')).body).toEqual(first.body);
   access.query.where.mockResolvedValue([]);
   expect((await start('three')).body).not.toHaveProperty('webOption');
+});
+
+test('a standalone activity uses the enrolled returnCourse from the learner’s session plan', async () => {
+  using sqlite = new DatabaseSync(':memory:');
+  sqlite.exec(`
+    CREATE TABLE study_sessions (id, user_id, plan);
+    CREATE TABLE session_activities (id, session_id, reason);
+    CREATE TABLE course_enrollments (user_id, course_id);
+    INSERT INTO study_sessions VALUES ('session', 'owner', '{"standaloneTopic":"vectors","returnCourse":"maps"}');
+    INSERT INTO session_activities VALUES ('activity', 'session', '{}');
+    INSERT INTO course_enrollments VALUES ('other', 'maps');
+  `);
+  // Execute the actual Drizzle lookup against SQLite's compatible JSON operators.
+  const lookup = drizzle(async (sql, params) => {
+    const statement = sqlite.prepare(sql);
+    statement.setReturnArrays(true);
+    return {
+      rows: statement.all(Object.fromEntries(params.map((value, i) => [`$${i + 1}`, value]))),
+    };
+  });
+  const access = storage();
+  Object.assign(access.db, { select: lookup.select.bind(lookup) });
+  expect(await activityOption(access, origin, 'activity')).toEqual({});
+  sqlite.exec("INSERT INTO course_enrollments VALUES ('owner', 'maps')");
+  expect(await activityOption({ ...access, userId: 'other' }, origin, 'activity')).toEqual({});
+  expect(await activityOption(access, origin, 'activity')).toMatchObject({
+    webOption: expect.stringContaining(`${origin}/courses/maps`),
+  });
 });

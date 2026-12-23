@@ -1,7 +1,11 @@
 import { and, eq, sql } from 'drizzle-orm';
 import type { Database } from '../db/client.js';
-import { mcpCourseMentions } from '../db/mcp-schema.js';
-import { courseEnrollments, sessionActivities, studySessions } from '../db/schema.js';
+import {
+  courseEnrollments,
+  mcpCourseMentions,
+  sessionActivities,
+  studySessions,
+} from '../db/schema.js';
 
 type Access = { db: Database; userId: string };
 
@@ -46,7 +50,10 @@ export async function activityOption(access: Access, origin: string, activityId:
       courseEnrollments,
       and(
         eq(courseEnrollments.userId, studySessions.userId),
-        eq(courseEnrollments.courseId, sql`${sessionActivities.reason}->>'courseId'`),
+        eq(
+          courseEnrollments.courseId,
+          sql`coalesce(${sessionActivities.reason}->>'courseId', ${studySessions.plan}->>'returnCourse')`,
+        ),
       ),
     )
     .where(and(eq(studySessions.userId, access.userId), eq(sessionActivities.id, activityId)));
