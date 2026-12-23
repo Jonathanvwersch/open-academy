@@ -258,7 +258,8 @@ test('a signed-in author can build via MCP and publish from the browser preview'
       },
     });
     const outline = await data(client, 'preview_course', ready);
-    expect(outline[0].entrySkills).toEqual(course.entrySkills);
+    expect(outline.revision).toBe(ready.revision);
+    expect(outline.courses[0].entrySkills).toEqual(course.entrySkills);
     const preview = await data(client, 'preview_course', { ...ready, topicId: exercises.concept });
     expect(preview.questions.map((question: { prompt: string }) => question.prompt)).toContain(
       'How far does a 5 cm line represent?',

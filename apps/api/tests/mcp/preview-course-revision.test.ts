@@ -77,21 +77,43 @@ test('preview_course reads the current course after opening drafts and listing t
       id: listedCourse.id,
       revision: listedCourse.revision,
     });
-    expect(listedPreview[0].units[0].topics.length).toBeGreaterThan(0);
+    expect(listedPreview.revision).toBe(course.revision);
+    expect(listedPreview.courses[0].units[0].topics.length).toBeGreaterThan(0);
 
     const idOnlyPreview = await data(client, 'preview_course', { id: course.id });
-    expect(idOnlyPreview[0].title).toBe(listedPreview[0].title);
+    expect(idOnlyPreview.revision).toBe(course.revision);
+    expect(idOnlyPreview.courses[0].title).toBe(listedPreview.courses[0].title);
+
+    const files = await fixtureFiles();
+    const revised = await data(client, 'save_course_draft', {
+      title: 'Fixture course',
+      existing: { id: course.id, revision: course.revision },
+      files: {
+        'courses/fixture-course.yaml': files['courses/fixture-course.yaml'].replace(
+          'title: Fixture course',
+          'title: Fixture course revised',
+        ),
+      },
+    });
+    expect(revised.issues).toEqual([]);
+    expect(revised.revision).toBe(course.revision + 1);
 
     const stalePreview = await data(client, 'preview_course', {
       id: course.id,
-      revision: course.revision + 1,
+      revision: course.revision,
     });
-    expect(stalePreview[0].title).toBe(listedPreview[0].title);
+    expect(stalePreview.revision).toBe(revised.revision);
+    expect(stalePreview.courses[0].title).toBe('Fixture course revised');
+
+    const currentPreview = await data(client, 'preview_course', { id: course.id });
+    expect(currentPreview.revision).toBe(revised.revision);
+    expect(currentPreview.courses[0].title).toBe('Fixture course revised');
 
     const topicPreview = await data(client, 'preview_course', {
       id: course.id,
       topicId: 'vectors',
     });
+    expect(topicPreview.revision).toBe(revised.revision);
     expect(topicPreview.questions.length).toBeGreaterThan(0);
 
     const lessonPreview = await call(client, 'preview_course', {
@@ -110,14 +132,14 @@ test('preview_course reads the current course after opening drafts and listing t
 
     const staleExport = await call(client, 'export_course', {
       id: course.id,
-      revision: course.revision + 1,
+      revision: course.revision,
     });
     expect(staleExport.isError).toBe(true);
     expect(errorText(staleExport)).toBe('Open the current course revision first.');
 
     const stalePublish = await call(client, 'publish_course', {
       id: course.id,
-      revision: course.revision + 1,
+      revision: course.revision,
     });
     expect(stalePublish.isError).toBe(true);
     expect(errorText(stalePublish)).toBe('Open the current course revision first.');
