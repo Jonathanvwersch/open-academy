@@ -7,7 +7,7 @@ import { topicIsComplete } from '../graph/course-status.js';
 import { courseFoundationIds } from '../graph/prerequisites.js';
 import { isDueToday, startOfNextCalendarDay } from '../memory/fsrs.js';
 import { masteryRank } from '../memory/types.js';
-import { activePlacementRuns } from '../placement/diagnostic-commands.js';
+import { isActivePlacementRun } from '../placement/diagnostic-commands.js';
 import {
   currentLearnerUnit,
   effectiveFocusSubjectId,
@@ -68,13 +68,13 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
       (recentLearnMinutesByConcept[activity.conceptId] ?? 0) + activity.plannedMinutes;
   }
   const projectRows = projectRowsRaw.filter((project) => index.projectsById.has(project.projectId));
-  const [masteryRows, user, xpRows, active, placementRuns, studyCourseIds, completedPlacementRuns] =
+  const placementRuns = diagnostics.filter(isActivePlacementRun);
+  const [masteryRows, user, xpRows, active, studyCourseIds, completedPlacementRuns] =
     await Promise.all([
       store.listMastery(userId),
       reader.settings(),
       store.listXpSummary(userId, todayLocal),
       reader.activeSession(now),
-      activePlacementRuns(store, userId),
       reader.studyCourseIds(),
       store.listPlacementGrants(userId),
     ]);
