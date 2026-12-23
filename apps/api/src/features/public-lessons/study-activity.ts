@@ -31,6 +31,7 @@ export type OpenPrivateLesson = {
 };
 
 export type StudyAccess = {
+  activityOption?: (id: string) => Promise<{ webOption?: string }>;
   learner: () => EngineLearner;
   activeQuiz: () => Promise<string | undefined>;
   readPaperPage: (paperId: string, page: number) => Promise<EngineResult>;
@@ -138,7 +139,10 @@ export async function nextActivity(
     id: string;
     reviewActivityId?: string;
   };
-  return sessionTurn(learner, sessionId, { reviewActivityId, lessonMode });
+  const turn = await sessionTurn(learner, sessionId, { reviewActivityId, lessonMode });
+  const body = turn.body as { activityId?: string };
+  if (turn.status >= 400 || !access.activityOption || !body?.activityId || reviewNow) return turn;
+  return { ...turn, body: { ...body, ...(await access.activityOption(body.activityId)) } };
 }
 
 export async function sessionTurn(

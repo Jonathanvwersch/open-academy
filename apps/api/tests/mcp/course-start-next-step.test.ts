@@ -69,6 +69,8 @@ test('choose_active_course and start_course tell the client to call next_activit
     expect(row?.activeCourseId).toBe('ml-foundations');
     const next = await data(client, 'next_activity', { lessonMode: 'check' });
     expect(next.conceptId).toBeTruthy();
+    expect(next.webOption).toContain('http://localhost/courses/ml-foundations');
+    expect(await data(client, 'next_activity')).not.toHaveProperty('webOption');
   } finally {
     await client.close();
   }

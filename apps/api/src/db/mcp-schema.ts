@@ -6,6 +6,7 @@ import {
   integer,
   jsonb,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uuid,
@@ -115,4 +116,15 @@ export const mcpFeedback = pgTable(
       sql`${table.severity} IS NULL OR ${table.severity} in ('minor', 'major', 'blocking')`,
     ),
   ],
+);
+
+export const mcpCourseMentions = pgTable(
+  'mcp_course_mentions',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    courseKey: text('course_key').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.courseKey] })],
 );
