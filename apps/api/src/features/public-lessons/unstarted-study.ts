@@ -195,8 +195,9 @@ function presentUnstartedBody(
     ...body,
     drafts: work.drafts,
     ...(work.diagnostic ? { diagnostic: work.diagnostic } : {}),
-    nextStep,
-    ...unstartedHandoff(work),
+    ...(isRecord(body.skillReviews) && dueCount(body.skillReviews) > 0
+      ? {}
+      : { nextStep, ...unstartedHandoff(work) }),
   };
   if (view === 'plan') {
     presented.courseTitle = '';

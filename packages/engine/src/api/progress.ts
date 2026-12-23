@@ -1,6 +1,8 @@
 export interface StreakPayload {
   current: number;
   longest: number;
+  activeDays: number;
+  lastActiveDate: string | null;
   todayComplete: boolean;
   days: Array<{ date: string; complete: boolean }>;
 }

@@ -130,6 +130,7 @@ test('resuming Home uses the existing session instead of rebuilding the schedule
   const response = await app.request('/api/learn', { headers: { 'X-Now': now } });
   expect(response.status).toBe(200);
   expect((await response.json()).activeSessionId).toBe(session.id);
+  expect(statements.filter((sql) => sql.includes('from "diagnostic_runs"'))).toHaveLength(1);
   expect(statements.length).toBeLessThanOrEqual(12); // Membership and recent-learn data stay within baseline.
   expect(statements.join('\n')).not.toMatch(/"review_cards"|"attempts"|"remediation_flags"/);
 });
