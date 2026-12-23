@@ -143,3 +143,89 @@ test('build and export only owned lessons in numeric series order', async () => 
     await other.close();
   }
 }, 60000);
+
+function seriesLesson(position: number) {
+  return {
+    title: 'Distance',
+    series: { id: 'scale', title: 'Scale drawings', position },
+    objective: 'Convert a plan distance into metres.',
+    explanation: 'Each centimetre represents a metre.',
+    workedExample: 'A line of 3 cm represents 3 m.',
+    questions: lessonQuestions(3),
+  };
+}
+
+test('oversized series return a draft limit error without saving a course', async () => {
+  const app = createApp({ db, demo: { ttlHours: 24 }, tutorProvider: null });
+  const client = await (await connect(app)).open();
+  try {
+    // Each exercise includes the feedback in its solution and all eight options.
+    const questions = lessonQuestions(20).map((question) => ({
+      ...question,
+      options: Array.from({ length: 8 }, (_, i) => String(i + 1)),
+      feedback: 'Use the scale. '.repeat(130),
+    }));
+    for (const position of [1, 2, 3]) {
+      await data(client, 'save_private_lesson', {
+        lesson: { ...seriesLesson(position), questions },
+      });
+    }
+    const result = await call(client, 'build_from_lesson', { seriesId: 'scale' });
+    expect(result.isError).toBe(true);
+    expect(result.content).toEqual([
+      {
+        type: 'text',
+        text: 'Course exceeds the hosted draft limit of 300 files or 1,000,000 characters.',
+      },
+    ]);
+    expect(await data(client, 'list_drafts')).toHaveLength(3);
+  } finally {
+    await client.close();
+  }
+});
+
+test('series use current skill evidence for every lesson sharing a diagnostic', async () => {
+  const app = createApp({ db, demo: { ttlHours: 24 }, tutorProvider: null });
+  const client = await (await connect(app)).open();
+  try {
+    const { diagnosticId } = await data(client, 'save_skill_diagnostic', {
+      topic: 'Scale drawings',
+      skills: [
+        { id: 'measure', label: 'Measure lines' },
+        { id: 'convert', label: 'Convert units' },
+        { id: 'draw', label: 'Draw plans' },
+        { id: 'read', label: 'Read scales' },
+      ],
+      probes: [{ skillIds: ['measure'], demonstrates: 2, result: 'incorrect', help: 'none' }],
+      complete: true,
+    });
+    for (const position of [1, 2]) {
+      await data(client, 'save_private_lesson', {
+        lesson: { ...seriesLesson(position), diagnosticId },
+      });
+    }
+    await data(client, 'update_skill_evidence', {
+      diagnosticId,
+      probes: [
+        { skillIds: ['measure'], demonstrates: 4, result: 'correct', help: 'none' },
+        {
+          skillIds: ['measure'],
+          demonstrates: 4,
+          result: 'correct',
+          help: 'none',
+          phase: 'review',
+          spaced: true,
+        },
+      ],
+    });
+    const draft = await data(client, 'build_from_lesson', { seriesId: 'scale' });
+    const { files } = await data(client, 'export_course', draft);
+    const path = Object.keys(files).find((key) => key.startsWith('courses/'));
+    if (!path) throw new Error('Missing course file.');
+    const course = JSON.parse(files[path]);
+    expect(course.entrySkills).toEqual([{ skill: 'Measure lines (4/5)' }]);
+    expect(course.description.match(/Measure lines \(4\/5\)/g)).toHaveLength(2);
+  } finally {
+    await client.close();
+  }
+});
