@@ -30,6 +30,7 @@ const annotations = {
   openWorldHint: false,
 };
 const id = z.string().min(1).max(160);
+const lessonIdInput = z.string().max(160).trim().optional();
 const pageSize = 40;
 const courseOutput = z.object({
   courses: z.array(
@@ -130,6 +131,12 @@ export function createPublicLessonsMcp(
         },
         {
           instructions: study ? studyServerInstructions : guestServerInstructions,
+          // With no push notifications, the SDK acknowledges an empty filter and closes the stream.
+          capabilities: {
+            tools: { listChanged: false },
+            resources: { listChanged: false, subscribe: false },
+            prompts: { listChanged: false },
+          },
         },
       );
       captureToolNames(server, toolNames);
@@ -240,18 +247,25 @@ export function createPublicLessonsMcp(
           description:
             'Read a published lesson, including its worked examples. lessonId and courseId are case-insensitive. Pass courseId when the lesson ID is in more than one course. Supply a one-based step to read a single step. The response includes courseId, step (null for the whole lesson), totalSteps, nextStep (null on the last step or for the whole lesson), and nextLessonId when another lesson follows. Step 1 includes the goal and introduction. The last step includes the summary and next pointer.',
           inputSchema: z.strictObject({
-            lessonId: id,
+            lessonId: lessonIdInput,
+            id: lessonIdInput.describe('Fallback when lessonId is missing or blank.'),
             courseId: id.optional(),
             step: z.number().int().positive().optional(),
           }),
           annotations,
         },
-        async ({ lessonId, courseId, step }) => {
+        async ({ lessonId, id, courseId, step }) => {
+          const normalizedLessonId = (lessonId || id)?.toLowerCase();
+          if (!normalizedLessonId) {
+            return textResult(
+              'Pass lessonId to read_lesson. Use list_lessons to find a lesson ID.',
+              true,
+            );
+          }
           const index = await loadLibrary();
           const rows = publicLessonRows(index);
           const resolved = courseId ? resolveCourseId(index.courses, courseId) : undefined;
           if (courseId && !resolved) return textResult(unknownPublicCourseMessage, true);
-          const normalizedLessonId = lessonId.trim().toLowerCase();
           const matches = rows.filter(
             (row) =>
               row.lessonId.toLowerCase() === normalizedLessonId &&
