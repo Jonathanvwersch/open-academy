@@ -1,0 +1,88 @@
+import { localDateKey, shiftLocalDate } from '../progress/xp.js';
+import type { DiagnosticRun } from '../store/placement-review-store.js';
+import { type SkillDiagnosticState, skillDiagnosticStateSchema } from './schema.js';
+
+type Probes = SkillDiagnosticState['probes'];
+
+export function skillActivityRuns(runs: DiagnosticRun[]) {
+  return runs.flatMap((run) => {
+    if (run.kind !== 'skill_map' || run.status === 'abandoned') return [];
+    const parsed = skillDiagnosticStateSchema.safeParse(run.state);
+    return parsed.success ? [{ id: run.id, startedAt: run.startedAt, state: parsed.data }] : [];
+  });
+}
+
+// Keep only daily participation outside the bounded mastery evidence window.
+export function retainEvidence(state: SkillDiagnosticState, probes: Probes) {
+  const diagnostic = probes.filter((p) => p.phase === 'diagnostic');
+  const later = probes.filter((p) => p.phase !== 'diagnostic');
+  const archive = dailyActivity(state.archive, later.slice(0, -30));
+  return {
+    probes: [...diagnostic, ...later.slice(-30)],
+    ...(archive.length ? { archive } : {}),
+  };
+}
+
+function validDate(date: string) {
+  return Number.isFinite(Date.parse(date)) && shiftLocalDate(date, 0) === date;
+}
+
+function dailyActivity(archive: SkillDiagnosticState['archive'] = [], probes: Probes) {
+  const days = new Map(archive.map((day) => [day.on, { ...day }]));
+  for (const probe of probes) {
+    if (!probe.on || !validDate(probe.on) || probe.phase === 'diagnostic') continue;
+    const day = days.get(probe.on) ?? { on: probe.on, practice: [], review: [] };
+    const kind = probe.spaced || probe.phase === 'review' ? 'review' : 'practice';
+    day[kind] = [...new Set([...day[kind], ...probe.skillIds])];
+    days.set(day.on, day);
+  }
+  return [...days.values()].sort((a, b) => a.on.localeCompare(b.on));
+}
+
+type SkillRuns = ReturnType<typeof skillActivityRuns>;
+
+export function skillStudyDays(runs: SkillRuns, timeZone: string) {
+  const dates = new Set<string>();
+  for (const { startedAt, state } of runs) {
+    for (const day of state.archive ?? []) dates.add(day.on);
+    for (const probe of state.probes) {
+      // Diagnostic answers were originally saved without dates.
+      const date =
+        probe.on ?? (probe.phase === 'diagnostic' ? localDateKey(startedAt, timeZone) : undefined);
+      if (date && validDate(date)) dates.add(date);
+    }
+  }
+  return dates;
+}
+
+export function skillReviews(runs: SkillRuns, today: string) {
+  const queue = [];
+  let completed = 0;
+  let practiced = 0;
+  for (const { id, state } of runs) {
+    const days = dailyActivity(state.archive, state.probes).filter(({ on }) => on <= today);
+    for (const skill of state.skills) {
+      let dueOn: string | undefined;
+      for (const day of days) {
+        const practice = day.practice.includes(skill.id);
+        const review = day.review.includes(skill.id);
+        if (!practice && !review) continue;
+        practiced++;
+        // One check per skill and local day. A later answer satisfies the pending check.
+        if (review || dueOn) completed++;
+        dueOn = review ? undefined : shiftLocalDate(day.on, 1);
+      }
+      if (dueOn) {
+        queue.push({
+          diagnosticId: id,
+          skillId: skill.id,
+          label: skill.label,
+          dueOn,
+          due: dueOn <= today,
+        });
+      }
+    }
+  }
+  queue.sort((a, b) => a.dueOn.localeCompare(b.dueOn));
+  return { practiced, completed, dueNow: queue.filter((s) => s.due).length, queue };
+}

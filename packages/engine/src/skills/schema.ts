@@ -24,10 +24,7 @@ export const skillProbeSchema = z.strictObject({
   result: z.enum(['correct', 'incorrect', 'unknown']),
   help: z.enum(['none', 'hint', 'explanation']),
   phase: z.enum(['diagnostic', 'practice', 'review']),
-  on: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/)
-    .optional(),
+  on: z.iso.date().optional(),
   spaced: z.boolean().optional(),
 });
 
@@ -40,7 +37,26 @@ export const skillDiagnosticStateSchema = z.strictObject({
   topic: z.string().trim().min(1).max(160),
   courseId: topicId.nullable().optional(),
   skills: z.array(storedSkillSchema).min(4).max(10),
-  probes: z.array(skillProbeSchema).max(40),
+  // Older saves accepted calendar-shaped dates even when the day did not exist.
+  probes: z
+    .array(
+      skillProbeSchema.extend({
+        on: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional(),
+      }),
+    )
+    .max(40),
+  archive: z
+    .array(
+      z.strictObject({
+        on: z.iso.date(),
+        practice: z.array(skillId),
+        review: z.array(skillId),
+      }),
+    )
+    .optional(),
   complete: z.boolean(),
   topicLinks: z.array(topicLinkSchema).max(20).optional(),
   lastChanges: z

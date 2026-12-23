@@ -1,8 +1,10 @@
+import { localDateKey } from '@open-academy/engine';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
+import { xpEvents } from '../../src/db/schema.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -95,5 +97,88 @@ test('study_progress skills returns an empty map or the latest diagnostic when n
     });
   } finally {
     await client.close();
+  }
+});
+
+test('skill answers contribute local days and follow-up reviews only for their learner', async () => {
+  const app = await server();
+  const learner = await connect(app);
+  const client = await learner.open();
+  const other = await (await connect(app)).open();
+  const progress = (view: string) => data(client, 'study_progress', { view });
+  const today = localDateKey(new Date(), 'Europe/London');
+  function day(offset: number) {
+    return new Date(Date.parse(today) + offset * 86400000).toISOString().slice(0, 10);
+  }
+  const probe = { skillIds: ['name'], demonstrates: 1, result: 'correct', help: 'none' };
+  try {
+    const { diagnosticId } = await data(client, 'save_skill_diagnostic', {
+      topic: 'Vectors',
+      skills,
+      complete: true,
+      probes: skills.slice(0, 3).map(({ id }) => ({ ...probe, skillIds: [id] })),
+    });
+    await data(client, 'update_skill_evidence', {
+      diagnosticId,
+      probes: [
+        { ...probe, on: day(-2) },
+        { ...probe, on: day(-1) },
+      ],
+    });
+    expect(await progress('progress')).toMatchObject({
+      streakDays: 3,
+      streak: { current: 3, longest: 3, todayComplete: true },
+      studyTimeHours: 0,
+    });
+    expect(await progress('plan')).toMatchObject({ dueReviews: 1 });
+    expect(await progress('reviews')).toMatchObject({
+      dueNow: 1,
+      next: 'read_skill_map',
+      arguments: { diagnosticId },
+      skillReviews: {
+        practiced: 2,
+        completed: 1,
+        dueNow: 1,
+        queue: [{ diagnosticId, skillId: 'name', dueOn: today, due: true }],
+      },
+    });
+    expect(await data(other, 'study_progress', { view: 'progress' })).toMatchObject({
+      streakDays: 0,
+    });
+    const isolated = await data(other, 'study_progress', { view: 'reviews' });
+    expect(isolated.dueNow).toBe(0);
+    expect(isolated.skillReviews).toBeUndefined();
+
+    await data(client, 'update_skill_evidence', {
+      diagnosticId,
+      probes: [
+        { ...probe, phase: 'review' },
+        { ...probe, skillIds: ['apply'] },
+      ],
+    });
+    expect(await progress('reviews')).toMatchObject({
+      dueNow: 0,
+      skillReviews: { completed: 2, queue: [{ skillId: 'apply', dueOn: day(1), due: false }] },
+      upcoming: expect.arrayContaining([{ date: day(1), count: 1 }]),
+    });
+    expect(await progress('plan')).toMatchObject({ dueReviews: 0 });
+    for (const localDate of [day(-3), day(-1)]) {
+      await db.insert(xpEvents).values({
+        userId: learner.userId,
+        kind: 'activity',
+        sourceKey: localDate,
+        amount: 15,
+        localDate,
+      });
+    }
+    const mixed = await progress('progress');
+    expect(mixed).toMatchObject({
+      streakDays: 4,
+      streak: { longest: 4, activeDays: 4, lastActiveDate: today },
+      studyTimeHours: 0.5,
+    });
+    expect(mixed.streak.days.filter((d: { complete: boolean }) => d.complete)).toHaveLength(4);
+  } finally {
+    await Promise.all([client.close(), other.close()]);
   }
 });

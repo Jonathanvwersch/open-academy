@@ -2,6 +2,7 @@ import type { ContentIndex } from '../course/types.js';
 import { type PlacementState, placementConceptIds } from '../placement/placement.js';
 import { localDateKey } from '../progress/xp.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
+import { retainEvidence } from './activity.js';
 import { asLevel, completedDiagnostics, courseSkillMap } from './course-map.js';
 import {
   assertDiagnosticProbes,
@@ -124,12 +125,6 @@ function levelChanges(previous: readonly GaugedSkill[], next: readonly GaugedSki
   });
 }
 
-function retainProbes(probes: SkillDiagnosticState['probes']) {
-  const diagnostic = probes.filter((probe) => probe.phase === 'diagnostic');
-  const later = probes.filter((probe) => probe.phase !== 'diagnostic').slice(-30);
-  return [...diagnostic, ...later];
-}
-
 function parseState(value: unknown, id: string): SkillDiagnosticState {
   const parsed = skillDiagnosticStateSchema.safeParse(value);
   if (!parsed.success) throw new SkillDiagnosticError(`Skill diagnostic ${id} could not be read.`);
@@ -141,6 +136,7 @@ export async function saveSkillDiagnostic(
   userId: string,
   now: Date,
   body: unknown,
+  timeZone = 'UTC',
 ): Promise<SkillMapPayload> {
   const input = saveSkillDiagnosticInput.safeParse(body);
   if (!input.success) throw await explainSkillRejection(store, userId, input.error, body);
@@ -159,14 +155,15 @@ export async function saveSkillDiagnostic(
     if (existing && input.data.skills && !sameSkillIds(existing.skills, input.data.skills)) {
       throw skillFailure('Keep the same sub-skill ids for this diagnostic.', existing);
     }
-    const probes = (input.data.probes ?? []).map((probe) => ({
+    const previous = existing?.probes.filter((probe) => probe.phase === 'diagnostic') ?? [];
+    const probes = (input.data.probes ?? []).map((probe, index) => ({
       ...probe,
+      // Leave undated legacy answers tied to the original start of the diagnostic.
+      on: probe.on ?? (previous[index] ? previous[index].on : localDateKey(now, timeZone)),
       phase: 'diagnostic' as const,
     }));
     const later = existing?.probes.filter((probe) => probe.phase !== 'diagnostic') ?? [];
-    const diagnosticProbes = input.data.probes
-      ? probes
-      : (existing?.probes.filter((probe) => probe.phase === 'diagnostic') ?? []);
+    const diagnosticProbes = input.data.probes ? probes : previous;
     assertDiagnosticProbes(input.data.topic, skills, diagnosticProbes);
     const complete = Boolean(input.data.complete || diagnosticProbes.length >= 5);
     if (complete && (diagnosticProbes.length < 3 || diagnosticProbes.length > 5)) {
@@ -185,6 +182,7 @@ export async function saveSkillDiagnostic(
         input.data.courseId === undefined ? (existing?.courseId ?? null) : input.data.courseId,
       skills: stampSkillLevels(skills, savedProbes),
       probes: savedProbes,
+      ...(existing?.archive ? { archive: existing.archive } : {}),
       complete: existing?.complete || complete,
       ...(existing?.topicLinks ? { topicLinks: existing.topicLinks } : {}),
       ...(existing?.lastChanges ? { lastChanges: existing.lastChanges } : {}),
@@ -245,7 +243,7 @@ export async function updateSkillEvidence(
     const next: SkillDiagnosticState = {
       ...state,
       skills: applyEvidenceLevels(state.skills, state.probes, incoming),
-      probes: retainProbes([...state.probes, ...incoming]),
+      ...retainEvidence(state, [...state.probes, ...incoming]),
     };
     const payload = view(input.data.diagnosticId, next, previous);
     next.lastChanges = payload.changes;

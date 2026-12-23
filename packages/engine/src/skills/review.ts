@@ -1,6 +1,7 @@
 import { type SkillLevel, teachingMode } from '../api/skill-map.js';
 import { localDateKey } from '../progress/xp.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
+import { retainEvidence } from './activity.js';
 import { applyEvidenceLevels, gaugeSkills, stampSkillLevels } from './gauge.js';
 import {
   type SkillDiagnosticState,
@@ -94,8 +95,8 @@ export async function applySpacedReview(
         : parsed.data.skills;
     const before = gaugeSkills(parsed.data.skills, parsed.data.probes);
     const skills = applyEvidenceLevels(base, priorProbes, [probe]);
-    const probes = retain(priorProbes, probe);
-    const after = gaugeSkills(skills, probes);
+    const retained = retainEvidence(parsed.data, [...priorProbes, probe]);
+    const after = gaugeSkills(skills, retained.probes);
     const lastChanges = after.flatMap((skill) => {
       const from = before.find((item) => item.id === skill.id)?.level ?? null;
       return from === skill.level
@@ -106,19 +107,10 @@ export async function applySpacedReview(
       state: {
         ...parsed.data,
         skills,
-        probes,
+        ...retained,
         ...(lastChanges.length > 0 ? { lastChanges } : {}),
       },
       summary: { changes: lastChanges, teachingMode: teachingMode(after[0]?.level ?? null) },
     });
   }
-}
-
-function retain(
-  existing: SkillDiagnosticState['probes'],
-  probe: SkillDiagnosticState['probes'][number],
-) {
-  const diagnostic = existing.filter((item) => item.phase === 'diagnostic');
-  const later = [...existing.filter((item) => item.phase !== 'diagnostic'), probe].slice(-30);
-  return [...diagnostic, ...later];
 }

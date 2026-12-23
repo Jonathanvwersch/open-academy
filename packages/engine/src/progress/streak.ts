@@ -5,15 +5,18 @@ import { shiftLocalDate, type XpEventDate } from './xp.js';
 export function buildStreak(
   events: readonly (XpEventDate & { hasPositiveXp?: boolean })[],
   today: string,
+  skillDays: Iterable<string> = [],
 ): StreakPayload {
-  const dates = [
-    ...new Set(
-      events
-        .filter((event) => (event.hasPositiveXp ?? event.amount > 0) && event.localDate <= today)
-        .map((event) => event.localDate),
-    ),
-  ].sort();
-  const active = new Set(dates);
+  const active = new Set<string>();
+  for (const date of skillDays) {
+    if (date <= today) active.add(date);
+  }
+  for (const event of events) {
+    if ((event.hasPositiveXp ?? event.amount > 0) && event.localDate <= today) {
+      active.add(event.localDate);
+    }
+  }
+  const dates = [...active].sort();
   const todayComplete = active.has(today);
   let cursor = todayComplete ? today : shiftLocalDate(today, -1);
   let current = 0;
@@ -32,6 +35,8 @@ export function buildStreak(
   return {
     current,
     longest,
+    activeDays: active.size,
+    lastActiveDate: dates.at(-1) ?? null,
     todayComplete,
     days: Array.from({ length: 7 }, (_, index) => {
       const date = shiftLocalDate(today, index - 6);
