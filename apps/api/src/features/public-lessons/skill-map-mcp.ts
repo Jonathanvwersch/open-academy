@@ -1,8 +1,7 @@
 import type { EngineResult } from '@open-academy/engine';
 
 const teachingGuidance = {
-  explain:
-    'Ask a practice question first. If the learner is stuck or asks to be told, give a worked example and then another question.',
+  explain: 'Explain first. Give a worked example before practice.',
   faded:
     'Ask the learner to finish a partial example and to say why or what happens next. If they are stuck or ask to be told, explain the missing part.',
   socratic:
@@ -10,21 +9,19 @@ const teachingGuidance = {
 } as const;
 
 const diagnosticGuidance =
-  'Do not teach, hint, or work an example yet. Ask the next question and wait for the learner. Start easy. A new sub-skill can start easier, and you can step down on the same sub-skill after a miss. Append the answer to the returned probes and call save_skill_diagnostic with the same diagnosticId, topic and full probes list.';
+  'Ask one unaided question at a time, starting easy. Stop probing and teach immediately if all answers are unknown or incorrect. Append the answer to the returned probes and call save_skill_diagnostic with the same diagnosticId, topic and full probes list.';
 
 const teachingStartGuidance =
-  'Show this skill map, then ask the first practice question on the top teachFirst skill. Mention in passing that they can ask for a full course or switch skills anytime. Do not pause for another menu. If the learner wants Socratic tutoring, ask first even when a skill is still new. After every learner answer, call update_skill_evidence with this diagnosticId so the practice is saved to their skill map. A level rises only when this result says it changed.';
+  'Show this skill map, then start with the top teachFirst skill using its teachingMode. Mention in passing that they can ask for a full course or switch skills anytime. Do not pause for another menu. For practice or review answers, call update_skill_evidence with this diagnosticId so the practice is saved to their skill map. A level rises only when this result says it changed.';
 
 const practiceGuidance =
-  'Briefly acknowledge the answer, note any level change this result reports, and ask the next practice question on the top teachFirst skill. After every learner answer, call update_skill_evidence with this diagnosticId. Do not pause for another menu. A level rises only when this result says it changed.';
+  'Briefly acknowledge the answer, note any level change this result reports, and continue with the top teachFirst skill using its teachingMode. For practice or review answers, call update_skill_evidence with this diagnosticId. Do not pause for another menu. A level rises only when this result says it changed.';
 
 const bankedPracticeGuidance =
-  'Briefly acknowledge the answer. Same-day practice is saved and waiting on a later-day or spaced review check to raise the level. Let the learner know their progress is banked, then move straight to the top teachFirst skill. After every learner answer, call update_skill_evidence with this diagnosticId. Do not pause for another menu. A level rises only when this result says it changed.';
+  'Briefly acknowledge the answer. Same-day practice is saved and waiting on a later-day or spaced review check to raise the level. Let the learner know their progress is banked, then move straight to the top teachFirst skill. For practice or review answers, call update_skill_evidence with this diagnosticId. Do not pause for another menu. A level rises only when this result says it changed.';
 
 const courseGuidance =
   'Show this skill map and any level change. Follow each skill teachingMode, and if the learner wants Socratic tutoring ask first. If they are stuck or ask to be told, explain with a worked example. A level rises only after two demonstrated answers, including one unaided answer on a later day or in review. A poor review lowers a level by one.';
-
-type TeachingMode = keyof typeof teachingGuidance;
 
 type SkillRow = {
   teachingMode?: string;
@@ -36,6 +33,7 @@ type SkillRow = {
 type SkillMapBody = {
   kind?: string;
   complete?: boolean;
+  teachNowSkillId?: string;
   phase?: string;
   guidance?: string;
   skills?: SkillRow[];
@@ -48,10 +46,9 @@ export function presentSkillMapForMcp(
   moment: 'save' | 'practice' | 'read' = 'read',
 ): unknown {
   if (!isSkillMap(body)) return body;
-  const remapExplain = body.kind === 'diagnostic' && body.complete === true;
   return {
     ...body,
-    skills: body.skills?.map((skill) => presentSkill(skill, remapExplain)),
+    skills: body.skills?.map(presentSkill),
     guidance: mcpGuidance(body, moment),
   };
 }
@@ -64,16 +61,10 @@ export function presentSkillMapResult(
   return { ...result, body: presentSkillMapForMcp(result.body, moment) };
 }
 
-function presentSkill(skill: SkillRow, remapExplain: boolean): SkillRow {
-  const mode = teachingMode(skill.teachingMode, remapExplain);
-  if (!mode) return skill;
+function presentSkill(skill: SkillRow): SkillRow {
+  const mode = skill.teachingMode;
+  if (mode !== 'explain' && mode !== 'faded' && mode !== 'socratic') return skill;
   return { ...skill, teachingMode: mode, teachingGuidance: teachingGuidance[mode] };
-}
-
-function teachingMode(value: string | undefined, remapExplain: boolean): TeachingMode | undefined {
-  if (value === 'faded' || value === 'socratic') return value;
-  if (value !== 'explain') return undefined;
-  return remapExplain ? 'socratic' : 'explain';
 }
 
 function mcpGuidance(body: SkillMapBody, moment: 'save' | 'practice' | 'read') {
@@ -83,6 +74,7 @@ function mcpGuidance(body: SkillMapBody, moment: 'save' | 'practice' | 'read') {
       : 'No skill map is saved yet. Ask what the learner wants to study, then start a skill diagnostic or pick a course.';
   }
   if (body.kind === 'course') return courseGuidance;
+  if (body.teachNowSkillId && body.guidance) return body.guidance;
   if (body.complete !== true) return diagnosticGuidance;
   if (body.skills?.length && body.skills.every((skill) => typeof skill.pendingLevel === 'number')) {
     return 'Practice is banked for every skill. If this is the same session, wrap up and suggest coming back another day. On a later day or at a spaced review, ask one unaided question at the pending level and save the answer with update_skill_evidence.';

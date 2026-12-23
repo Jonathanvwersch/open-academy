@@ -274,18 +274,16 @@ export function startingKnowledge(
   const parts = [`Starting knowledge for ${topic}.`];
   if (strong.length > 0) {
     parts.push(
-      `Already strong, so go light or skip: ${strong
+      `Already strong, so go light or skip ${strong
         .map((skill) => `${skill.label} (${skill.level}/5)`)
         .join(', ')}.`,
     );
   }
   if (weak.length > 0) {
-    parts.push(
-      `Teach these: ${weak.map((skill) => `${skill.label} (${skill.level}/5)`).join(', ')}.`,
-    );
+    parts.push(`Teach ${weak.map((skill) => `${skill.label} (${skill.level}/5)`).join(', ')}.`);
   }
   if (unchecked.length > 0) {
-    parts.push(`Not checked: ${unchecked.map((skill) => skill.label).join(', ')}.`);
+    parts.push(`Still to check are ${unchecked.map((skill) => skill.label).join(', ')}.`);
   }
   if (strong.length === 0 && weak.length === 0 && unchecked.length === 0) {
     parts.push('No sub-skills were recorded.');

@@ -292,7 +292,7 @@ test('skill input errors name the id format and keep an in-progress map', async 
       diagnosticId: started.diagnosticId,
       probes: [{ skillIds: ['missing'], demonstrates: 2, result: 'correct', help: 'none' }],
     }),
-  ).rejects.toThrow(/Use these sub-skill ids: name, follow, apply, edge/);
+  ).rejects.toThrow(/Use these sub-skill ids. name, follow, apply, edge/);
 });
 
 test('an explanation during practice cannot jump a skill to level 5', async () => {
@@ -393,4 +393,103 @@ test('readSkillMap keeps explicit lookup errors for a missing diagnostic, topic,
   ).rejects.toMatchObject({
     message: 'Course not found. Use list_courses to find a course ID.',
   });
+});
+
+test.each(['unknown', 'incorrect'])(
+  'teach immediately after one or two %s answers',
+  async (result) => {
+    const now = new Date();
+    const miss = { skillIds: ['edge'], demonstrates: 2, result, help: 'none' };
+    for (const answers of [[miss], [miss, miss]]) {
+      const store = memoryStore();
+      const saved = await saveSkillDiagnostic(store, 'learner', now, {
+        topic: 'Vectors',
+        skills,
+        probes: answers,
+        complete: answers.length === 2,
+      });
+      expect(saved).toMatchObject({
+        complete: true,
+        phase: 'teaching',
+        questionsAsked: answers.length,
+        teachNowSkillId: 'edge',
+      });
+      expect(saved.probes).toBeUndefined();
+      expect(saved.skills[0]?.level).toBeNull();
+      expect(saved.skills[3]).toMatchObject({
+        level: result === 'unknown' ? 0 : 1,
+        teachingMode: 'explain',
+      });
+      const diagnosticId = saved.diagnosticId;
+      const practiced = await updateSkillEvidence(store, 'learner', now, {
+        diagnosticId,
+        probes: answers,
+      });
+      const reopened = await readSkillMap(store, 'learner', await content, { diagnosticId });
+      for (const map of [saved, practiced, reopened]) {
+        expect(map.guidance).toContain('Stop quizzing');
+        expect(map.guidance).toContain('worked example');
+        expect(map.guidance).not.toMatch(/[:—]|next question/);
+        expect(map.teachFirst[0]?.id).toBe('edge');
+      }
+    }
+  },
+);
+
+test('short diagnostics with a success still require more evidence', async () => {
+  for (const answers of [[], probes.slice(0, 1), probes.slice(0, 2)]) {
+    await expect(
+      saveSkillDiagnostic(memoryStore(), 'learner', new Date(), {
+        topic: 'Vectors',
+        skills,
+        probes: answers,
+        complete: true,
+      }),
+    ).rejects.toThrow(/3 to 5/);
+  }
+});
+
+test('a miss takes priority over banked progress until the next success', async () => {
+  const store = memoryStore();
+  const now = new Date();
+  const { diagnosticId } = await saveSkillDiagnostic(store, 'learner', now, {
+    topic: 'Vectors',
+    skills,
+    probes,
+    complete: true,
+  });
+  const answer = { skillIds: ['edge'], demonstrates: 3, result: 'correct', help: 'none' };
+  const record = (result: string) =>
+    updateSkillEvidence(store, 'learner', now, { diagnosticId, probes: [{ ...answer, result }] });
+  await record('correct');
+  const missed = await record('incorrect');
+  expect(missed.teachFirst[0]?.id).toBe('edge');
+  expect(missed.guidance).toContain('Stop quizzing');
+  expect((await record('correct')).guidance).toContain('progress is banked');
+});
+
+test('two consecutive misses after an easy success end the check', async () => {
+  const saved = await saveSkillDiagnostic(memoryStore(), 'learner', new Date(), {
+    topic: 'Vectors',
+    skills,
+    probes: [probes[0], probes[1], { ...probes[1], result: 'incorrect' }],
+  });
+  expect(saved).toMatchObject({ complete: true, phase: 'teaching', teachNowSkillId: 'edge' });
+});
+
+test('a hard miss at level four preserves Socratic teaching', async () => {
+  const store = memoryStore();
+  const now = new Date();
+  const { diagnosticId } = await saveSkillDiagnostic(store, 'learner', now, {
+    topic: 'Vectors',
+    skills,
+    probes,
+    complete: true,
+  });
+  const result = await updateSkillEvidence(store, 'learner', now, {
+    diagnosticId,
+    probes: [{ skillIds: ['apply'], demonstrates: 5, result: 'incorrect', help: 'none' }],
+  });
+  expect(result.teachNowSkillId).toBeUndefined();
+  expect(result.skills[2]).toMatchObject({ level: 4, teachingMode: 'socratic' });
 });
