@@ -12,6 +12,8 @@ const db = createDb(env.TEST_DATABASE_URL);
 const previousToken = process.env.STATS_TOKEN;
 const statsToken = `stats-${randomUUID()}`;
 process.env.STATS_TOKEN = statsToken;
+const zero = { users: 0, sessions: 0, activities: 0 };
+const emptyStudy = { total: zero, mcp: zero, web: zero, unknown: zero, bothUsers: 0 };
 const since = new Date('2035-04-17T15:00:00.000Z');
 const until = new Date('2035-04-17T16:00:00.000Z');
 const inside = new Date('2035-04-17T15:30:00.000Z');
@@ -299,6 +301,7 @@ test('GET /api/admin/stats returns the protected activity window', async () => {
   };
   const { recentActivity, ...statsBody } = payload;
   expect(statsBody).toEqual({
+    study: emptyStudy,
     window: { since: since.toISOString(), until: until.toISOString() },
     summary: {
       totalEvents: 6,

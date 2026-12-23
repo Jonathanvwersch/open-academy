@@ -138,6 +138,7 @@ export function createApiRoutes(deps: {
     { grade, hasTutorReply, generateHint, tutorPaper, judgeExplanation }: LearnerOptions = {},
   ) =>
     createApiEngine({
+      channel: 'web',
       db,
       content: () => content(context),
       tutorEnabled: tutorProvider !== null,

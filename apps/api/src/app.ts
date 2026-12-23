@@ -181,6 +181,7 @@ export function createApp(deps: {
             const studyContent = async () =>
               learnerCourseExtensions(deps.db, identity.id, await studyBase());
             const studyEngine = createApiEngine({
+              channel: 'mcp',
               db: deps.db,
               content: studyContent,
               tutorEnabled: false,

@@ -8,13 +8,14 @@ export function fsrsFuzzEnabled(): boolean {
 }
 
 export function createApiEngine(input: {
+  channel: 'mcp' | 'web';
   db: Database;
   content: () => Promise<ContentIndex>;
   tutorEnabled: boolean;
 }) {
   return createEngine({
     content: input.content,
-    store: drizzleLearnerStore(input.db),
+    store: drizzleLearnerStore(input.db, { channel: input.channel }),
     fsrsFuzz: fsrsFuzzEnabled(),
     tutorEnabled: input.tutorEnabled,
   });

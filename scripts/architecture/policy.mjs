@@ -75,10 +75,6 @@ export const cliBuiltins = new Set([
 export const simulatorBuiltins = new Set(['node:fs/promises', 'node:path', 'node:url']);
 
 export const sourceLineAllowlist = {
-  'apps/api/src/db/schema.ts': {
-    max: 684,
-    reason: 'Drizzle schemas and relations stay together for migration tooling.',
-  },
   'apps/api/tests/content/content.test.ts': {
     max: 2682,
     reason: 'Large content integration tests remain untouched for PR C.',
