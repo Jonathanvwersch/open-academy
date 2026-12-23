@@ -7,7 +7,7 @@ import { topicIsComplete } from '../graph/course-status.js';
 import { courseFoundationIds } from '../graph/prerequisites.js';
 import { isDueToday, startOfNextCalendarDay } from '../memory/fsrs.js';
 import { masteryRank } from '../memory/types.js';
-import { activePlacementRuns } from '../placement/diagnostic-commands.js';
+import { isActivePlacementRun } from '../placement/diagnostic-commands.js';
 import {
   currentLearnerUnit,
   effectiveFocusSubjectId,
@@ -27,6 +27,7 @@ import {
   weekXp,
   xpGoalFor,
 } from '../progress/xp.js';
+import { skillActivityRuns, skillStudyDays } from '../skills/activity.js';
 import type { CourseStore } from '../store/course-store.js';
 import { orderCourseIdsBySubject } from './course-order.js';
 import { courseTopicState, placedOutConceptsFromGrants } from './course-payload.js';
@@ -42,10 +43,11 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
   const todayLocal = localDateKey(now, timeZone);
   const reader = new CourseReader(store, input, true);
   const recentLearnCutoff = new Date(now.getTime() - 7 * 86_400_000);
-  const [runRowsRaw, completedRowsRaw, projectRowsRaw] = await Promise.all([
+  const [runRowsRaw, completedRowsRaw, projectRowsRaw, diagnostics] = await Promise.all([
     store.listLessonRuns(userId),
     store.listCompletedActivities(userId, recentLearnCutoff),
     store.listProjectProgress(userId),
+    store.listDiagnosticRuns(userId, {}),
   ]);
   const runRows = runRowsRaw.filter((run) => index.conceptsById.has(run.conceptId));
   const completedRows = completedRowsRaw.filter((activity) =>
@@ -66,13 +68,13 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
       (recentLearnMinutesByConcept[activity.conceptId] ?? 0) + activity.plannedMinutes;
   }
   const projectRows = projectRowsRaw.filter((project) => index.projectsById.has(project.projectId));
-  const [masteryRows, user, xpRows, active, placementRuns, studyCourseIds, completedPlacementRuns] =
+  const placementRuns = diagnostics.filter(isActivePlacementRun);
+  const [masteryRows, user, xpRows, active, studyCourseIds, completedPlacementRuns] =
     await Promise.all([
       store.listMastery(userId),
       reader.settings(),
       store.listXpSummary(userId, todayLocal),
       reader.activeSession(now),
-      activePlacementRuns(store, userId),
       reader.studyCourseIds(),
       store.listPlacementGrants(userId),
     ]);
@@ -413,7 +415,11 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
       ).size
     : 0;
   return {
-    streak: buildStreak(xpRows, todayLocal),
+    streak: buildStreak(
+      xpRows,
+      todayLocal,
+      skillStudyDays(skillActivityRuns(diagnostics), timeZone),
+    ),
     today: {
       ...(reviewsPaused !== undefined ? { reviewsPaused } : {}),
       ...(deferredReviewId ? { deferredReviewId } : {}),

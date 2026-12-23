@@ -43,9 +43,13 @@ async function placementProgress(store: PlacementReviewStore, learnerId: string)
   return { mastery, lessonRuns };
 }
 
+export function isActivePlacementRun(run: DiagnosticRun) {
+  return run.kind === 'placement' && run.status === 'active';
+}
+
 export async function activePlacementRuns(store: PlacementReviewStore, learnerId: string) {
   return (await store.listDiagnosticRuns(learnerId, { status: 'active' })).filter(
-    ({ kind }) => kind === 'placement',
+    isActivePlacementRun,
   );
 }
 

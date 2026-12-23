@@ -104,6 +104,11 @@ The engine uses the FSRS algorithm (the `ts-fsrs` library) for spaced repetition
 - Reviews that help the learner retry a lesson or revisit a hard prerequisite give basics questions first choice among fresh questions. If all questions are recent, basics questions again get first choice. **[Ours]**
 - When a review card gets Again twice in a row, the engine brings the weakest eligible hard prerequisite card due now. If cards tie, choose the alphabetically first topic ID, then the alphabetically first dimension. **[Ours]**
 
+### Skill-map reviews (`skills/activity.ts`)
+
+- Count at most one check per sub-skill per local day. Diagnostic answers do not schedule reviews. **[Ours]**
+- Practice without a spaced review that day makes a follow-up due the next day. Later practice completes the pending check and schedules another for the next day. A spaced review clears the check without scheduling another. **[Ours]**
+
 ### Learning speed (`memory/speed.ts`)
 
 - Each learner has one speed per topic across all dimensions. **[Ours]**
@@ -272,10 +277,12 @@ A _withdrawn_ grant gives no credit.
 
 ### Skill levels
 
-A quick session can gauge 4 to 10 sub-skills with 3 to 5 questions before teaching. The scale is 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, and 5 can teach it or handle an edge case. **[Ours]**
+A quick session can gauge 4 to 10 sub-skills and usually takes 3 to 5 questions. The scale is 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, and 5 can teach it or handle an edge case. **[Ours]**
 
 - The diagnostic places a starting level in one sitting. A later rise needs two correct answers at the new level. At least one of those is unaided and either from a later local day or from spaced review. An omitted day uses the learner's local calendar day. A hint caps an award at 3. An explanation caps an award at 2. **[Ours]**
-- Same-day practice that has not yet raised a level is banked as `pendingLevel` on that sub-skill. It is the highest earned practice award still above the current level. `teachFirst` lists sub-skills without banked practice before those waiting on a later-day or spaced review check. **[Ours]**
+- Same-day practice that has not yet raised a level is banked as `pendingLevel` on that sub-skill. It is the highest earned practice award still above the current level. By default, `teachFirst` lists sub-skills without banked practice before those waiting on a later-day or spaced review check. **[Ours]**
+- The diagnostic ends immediately if every answer so far is unknown or incorrect, even after one question. It also ends after 3 or more questions if the last 2 answers are unknown or incorrect and no correct answer demonstrated a level above 2. **[Ours]**
+- When the diagnostic ends or during later practice, a miss on the latest question takes priority. The engine moves the first sub-skill in `teachFirst` that the question tested and that does not use Socratic teaching to the front, even if it has banked practice. It sets `teachNowSkillId` so teaching starts on that sub-skill immediately. **[Ours]**
 - The first diagnostic question is at demonstrates 1 or 2. A later question can use a lower demonstrates value on a new sub-skill, or on the same sub-skill after an incorrect or unknown answer. The engine rejects a lower demonstrates value only when every named sub-skill already had a correct diagnostic answer at a higher demonstrates value. **[Ours]**
 - During the diagnostic, a miss caps a higher correct answer on the same sub-skill, because nothing was taught between the questions. After that, an unaided miss at or below the current level lowers it by one. A miss on a harder question does not. A poor spaced review, rated Again or Hard, also lowers the linked sub-skills by one. The stored level stays put when old practice answers roll off the recent history. **[Ours]**
 - Levels 0 to 2 are taught with a worked example first. Level 3 uses a partial example the learner finishes. Levels 4 and 5 start with a question and hold the answer until the learner asks to be told. **[Ours]**
@@ -292,8 +299,8 @@ A quick session can gauge 4 to 10 sub-skills with 3 to 5 questions before teachi
 - Let P be planned XP. Score is the share of the activity's current questions, among those the learner answered, that were right on the first try. If review recovery replaced every answered question, the score uses the replaced questions the learner answered instead. **[Ours]**
 - A perfect score gives 1.25 × P. A score of 0.8 or higher gives P. A score of 0.6 or higher gives 0.75 × P. A score of 0.4 or higher gives 0.25 × P. A lower score gives 0 XP. Round scaled XP to the nearest integer. **[Ours]**
 - A penalty applies when at least 3 wrong answers were each submitted in under 4 seconds, and they make up at least half of all answers saved under the activity, including answers to questions later removed during review recovery. The first penalty that local day is −round(0.5 × P). A later penalty that day is −P. Answers without a recorded duration do not count as rushed. **[Ours]**
-- The daily XP goal is the day's time budget.
-- The daily goal uses net XP. A day counts for the streak when the learner earns positive XP in their own time zone. Penalties do not break a streak.
+- The daily XP goal is the day's time budget. Progress toward the goal uses net XP.
+- A day counts for the streak when the learner earns positive XP from course work or answers a skill-map question during a diagnostic, practice or review. Each local calendar day counts once, even when the learner does both. Penalties do not break a streak. **[Ours]**
 
 ## 12. Tutor context
 

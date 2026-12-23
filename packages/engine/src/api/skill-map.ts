@@ -23,7 +23,7 @@ export function teachingGuidance(mode: TeachingMode): string {
   if (mode === 'faded') {
     return 'Use a partially worked example and let the learner finish the remaining steps. Ask why and what happens next. Explain only the part they cannot complete.';
   }
-  return 'Explain first: give a worked example, then practice.';
+  return 'Explain first. Give a worked example, then practice.';
 }
 
 export interface SkillMapRow {
@@ -54,7 +54,7 @@ export function formatSkillMap(topic: string, rows: readonly SkillMapRow[]): str
     return `${row.label.padEnd(width)} [${skillBar(row.level)}] ${score}`;
   });
   return [
-    `Topic: ${topic}`,
+    `Topic · ${topic}`,
     SKILL_LEVEL_LABELS.map((label, level) => `${level} ${label}`).join(' · '),
     ...lines,
   ].join('\n');

@@ -29,7 +29,7 @@ test('a skill map uses a 10-cell bar and the 0-5 labels', () => {
     formatSkillMap('activation functions', [{ label: 'activation functions', level: 1 }]),
   ).toBe(
     [
-      'Topic: activation functions',
+      'Topic · activation functions',
       '0 unaware · 1 heard of it · 2 can follow along · 3 can do with help · 4 can do independently · 5 can teach it',
       'activation functions [██░░░░░░░░] 1/5 heard of it',
     ].join('\n'),

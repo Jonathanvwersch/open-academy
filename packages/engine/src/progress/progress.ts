@@ -6,6 +6,7 @@ import type { ContentIndex } from '../course/types.js';
 import { filterMasteryRecordsForContent } from '../graph/content-filters.js';
 import { deriveLearningDebt } from '../memory/debt.js';
 import { type MasteryEvent, type MasteryRecord, masteryRank } from '../memory/types.js';
+import { skillActivityRuns, skillStudyDays } from '../skills/activity.js';
 import {
   skillLevelLabel,
   skillMapText,
@@ -14,7 +15,7 @@ import {
   topicSkillLevel,
 } from '../skills/gauge.js';
 import { reviewedTopicAdjustment } from '../skills/review.js';
-import { type SkillDiagnosticState, skillDiagnosticStateSchema } from '../skills/schema.js';
+import type { SkillDiagnosticState } from '../skills/schema.js';
 import type { CourseStore } from '../store/course-store.js';
 import type { LessonRun } from '../store/lesson-store.js';
 import { buildStreak } from './streak.js';
@@ -43,6 +44,7 @@ export function buildProgress(input: {
   submissions: Array<{ projectId: string; results: unknown }>;
   subjects: ProgressSubjectPayload[];
   xpEvents: readonly XpEventDate[];
+  skillDays?: Iterable<string>;
   now: Date;
   timeZone: string;
 }) {
@@ -117,10 +119,15 @@ export function buildProgress(input: {
 function buildProgressSummary(input: {
   subjects: ProgressSubjectPayload[];
   xpEvents: readonly XpEventDate[];
+  skillDays?: Iterable<string>;
   now: Date;
   timeZone: string;
 }) {
-  const streak = buildStreak(input.xpEvents, localDateKey(input.now, input.timeZone));
+  const streak = buildStreak(
+    input.xpEvents,
+    localDateKey(input.now, input.timeZone),
+    input.skillDays,
+  );
   const courses = input.subjects.flatMap((subject) => subject.courses);
   return {
     topicsDone: courses.reduce((total, course) => total + course.topicsDone, 0),
@@ -252,22 +259,20 @@ async function progressInputs(store: CourseStore, input: ProgressRead) {
     store.listLessonRuns(userId),
     input.studyCourseIds(),
     store.listProgressXpDays?.(userId) ?? store.listXpEvents(userId, {}),
-    store.listDiagnosticRuns(userId, { status: 'completed' }),
+    store.listDiagnosticRuns(userId, {}),
   ]);
   const records = filterMasteryRecordsForContent(content, allRecords);
-  const diagnostics = diagnosticRuns.flatMap((run) => {
-    if (run.kind !== 'skill_map') return [];
-    const state = skillDiagnosticStateSchema.safeParse(run.state);
-    return state.success ? [{ state: state.data }] : [];
-  });
+  const diagnostics = skillActivityRuns(diagnosticRuns);
+  const now = input.now();
+  const skillDays = skillStudyDays(diagnostics, timeZone);
   const subjects = buildProgressSubjects(
     content,
     courseIds,
     records,
     runs.filter((run) => content.conceptsById.has(run.conceptId)),
-    diagnostics,
+    diagnostics.filter(({ state }) => state.complete),
   );
-  return { subjects, records, xpEvents, timeZone, now: input.now() };
+  return { subjects, records, xpEvents, skillDays, timeZone, now };
 }
 
 export async function readProgressSummary(store: CourseStore, input: ProgressRead) {

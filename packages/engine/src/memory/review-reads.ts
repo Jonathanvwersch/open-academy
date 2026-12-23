@@ -3,6 +3,7 @@ import { orderCourseIdsBySubject } from '../course/course-order.js';
 import type { ContentIndex } from '../course/types.js';
 import { courseConceptIds, courseFoundationIds } from '../graph/prerequisites.js';
 import { localDateDifference, localDateKey, shiftLocalDate } from '../progress/xp.js';
+import { skillActivityRuns, skillReviews } from '../skills/activity.js';
 import type { CourseStore } from '../store/course-store.js';
 import { isDueToday, startOfNextCalendarDay } from './fsrs.js';
 
@@ -12,13 +13,17 @@ export async function readDueReviewCount(
   content: ContentIndex,
   now: Date,
   timeZone: string,
-): Promise<Pick<ReviewsPayload, 'dueNow'>> {
-  const ids = await store.listDueReviewConcepts(userId, startOfNextCalendarDay(now, timeZone));
+) {
+  const [ids, runs] = await Promise.all([
+    store.listDueReviewConcepts(userId, startOfNextCalendarDay(now, timeZone)),
+    store.listDiagnosticRuns(userId, { status: 'completed' }),
+  ]);
+  const reviews = skillReviews(skillActivityRuns(runs), localDateKey(now, timeZone));
   const dueNow = [...new Set(ids)].filter((id) => {
     const concept = content.conceptsById.get(id);
     return concept && concept.status !== 'stub';
   }).length;
-  return { dueNow };
+  return { dueNow, ...(reviews.practiced ? { skillReviews: reviews } : {}) };
 }
 
 export async function readReviews(

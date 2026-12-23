@@ -2,6 +2,7 @@ import type { ContentIndex } from '../course/types.js';
 import { type PlacementState, placementConceptIds } from '../placement/placement.js';
 import { localDateKey } from '../progress/xp.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
+import { retainEvidence } from './activity.js';
 import { asLevel, completedDiagnostics, courseSkillMap } from './course-map.js';
 import {
   assertDiagnosticProbes,
@@ -35,11 +36,21 @@ export type { SkillLevelChange, SkillMapPayload, SkillMapSkill } from './payload
 export { SkillDiagnosticError };
 
 const diagnosticGuidance =
-  'Do not teach, hint, or work an example yet. Ask the next question and wait for the learner. Start easy. A new sub-skill can start easier, and you can step down on the same sub-skill after a miss. Then call save_skill_diagnostic again with every diagnostic answer so far.';
+  'Ask one unaided question at a time, starting easy. Append the answer to probes and call save_skill_diagnostic with the same diagnosticId and topic. Normally set complete after 3 to 5 questions. If the learner has only unknown or incorrect answers, stop probing and teach immediately.';
 const teachingGuidanceText =
-  'Show this map, then ask whether the learner wants a full course or to learn the weakest sub-skills here. Follow each skill’s teachingMode: explain is a worked example then practice, faded is a partial example the learner finishes, and socratic asks before explaining. A learner can always ask to be told. Record practice with update_skill_evidence, including on and spaced when a correct answer is from a later day or a review. A level rises only when this result says it changed.';
+  'Show this map, then ask whether the learner wants a full course or to learn the weakest sub-skills here. Follow each skill’s teachingMode. Explain is a worked example then practice, faded is a partial example the learner finishes, and socratic asks before explaining. A learner can always ask to be told. Record practice with update_skill_evidence, including on and spaced when a correct answer is from a later day or a review. A level rises only when this result says it changed.';
 const bankedPracticeGuidance =
   'Same-day practice is saved and waiting on a later-day or spaced review check to raise the level. Let the learner know their progress is banked, then move straight to the top teachFirst skill. Record practice with update_skill_evidence. A level rises only when this result says it changed.';
+
+function readyForTeaching(probes: SkillDiagnosticState['probes']) {
+  if (!probes.length) return false;
+  if (probes.every((probe) => probe.result !== 'correct')) return true;
+  return (
+    probes.length >= 3 &&
+    probes.slice(-2).every((probe) => probe.result !== 'correct') &&
+    !probes.some((probe) => probe.result === 'correct' && probe.demonstrates > 2)
+  );
+}
 
 function view(
   id: string,
@@ -48,6 +59,15 @@ function view(
 ): SkillMapPayload {
   const skills = gaugeSkills(state.skills, state.probes);
   const diagnostic = state.probes.filter((probe) => probe.phase === 'diagnostic');
+  const latest = state.probes.at(-1);
+  const ordered = teachFirst(skills);
+  const focus =
+    latest && latest.result !== 'correct' && (state.complete || readyForTeaching(diagnostic))
+      ? ordered.find(
+          (skill) => latest.skillIds.includes(skill.id) && skill.teachingMode !== 'socratic',
+        )
+      : undefined;
+  const priority = focus ? [focus, ...ordered.filter((skill) => skill !== focus)] : ordered;
   const changes = previous ? levelChanges(previous, skills) : [];
   const recorded = previous
     ? changes
@@ -67,7 +87,8 @@ function view(
     map: state.complete ? skillMapText(state.topic, skills) : '',
     skills: skills.map((skill) => presentSkill(skill, recorded)),
     changes: recorded,
-    teachFirst: teachFirst(skills).map(({ id: skillId, label, level }) => ({
+    ...(focus && { teachNowSkillId: focus.id }),
+    teachFirst: priority.map(({ id: skillId, label, level }) => ({
       id: skillId,
       label,
       level,
@@ -82,16 +103,37 @@ function view(
         help,
       })),
     }),
-    guidance: state.complete
-      ? changes.length > 0
-        ? `${teachingGuidanceText} Level changes: ${changes
-            .map((change) => `${change.label} ${change.from ?? '—'}/5 → ${change.to ?? '—'}/5`)
-            .join('; ')}.`
-        : skills.some((skill) => skill.pendingLevel !== undefined)
-          ? bankedPracticeGuidance
-          : teachingGuidanceText
-      : diagnosticGuidance,
+    guidance: nextGuidance(state.complete, focus, changes, skills),
   };
+}
+
+function nextGuidance(
+  complete: boolean,
+  focus: GaugedSkill | undefined,
+  changes: SkillLevelChange[],
+  skills: GaugedSkill[],
+) {
+  if (focus) {
+    const example =
+      focus.teachingMode === 'faded'
+        ? 'Show a partially worked example and explain the missing step.'
+        : 'Explain the missed step in plain language and show a worked example.';
+    const followUp = complete
+      ? 'Show the map and any reported level changes. Save later practice with update_skill_evidence.'
+      : 'Call save_skill_diagnostic with this diagnosticId, topic and complete set to true to finish without another probe.';
+    return `Stop quizzing and teach the top teachFirst skill now. ${example} Wait until after the example to ask another question. ${followUp}`;
+  }
+  if (!complete) return diagnosticGuidance;
+  if (changes.length) {
+    const scores = changes.map(
+      (change) =>
+        `${change.label} went from ${change.from ?? 'unchecked'} to ${change.to ?? 'unchecked'}`,
+    );
+    return `${teachingGuidanceText} Level changes. ${scores.join('. ')}.`;
+  }
+  return skills.some((skill) => skill.pendingLevel !== undefined)
+    ? bankedPracticeGuidance
+    : teachingGuidanceText;
 }
 
 function presentSkill(skill: GaugedSkill, changes?: readonly SkillLevelChange[]): SkillMapSkill {
@@ -124,12 +166,6 @@ function levelChanges(previous: readonly GaugedSkill[], next: readonly GaugedSki
   });
 }
 
-function retainProbes(probes: SkillDiagnosticState['probes']) {
-  const diagnostic = probes.filter((probe) => probe.phase === 'diagnostic');
-  const later = probes.filter((probe) => probe.phase !== 'diagnostic').slice(-30);
-  return [...diagnostic, ...later];
-}
-
 function parseState(value: unknown, id: string): SkillDiagnosticState {
   const parsed = skillDiagnosticStateSchema.safeParse(value);
   if (!parsed.success) throw new SkillDiagnosticError(`Skill diagnostic ${id} could not be read.`);
@@ -141,6 +177,7 @@ export async function saveSkillDiagnostic(
   userId: string,
   now: Date,
   body: unknown,
+  timeZone = 'UTC',
 ): Promise<SkillMapPayload> {
   const input = saveSkillDiagnosticInput.safeParse(body);
   if (!input.success) throw await explainSkillRejection(store, userId, input.error, body);
@@ -159,18 +196,23 @@ export async function saveSkillDiagnostic(
     if (existing && input.data.skills && !sameSkillIds(existing.skills, input.data.skills)) {
       throw skillFailure('Keep the same sub-skill ids for this diagnostic.', existing);
     }
-    const probes = (input.data.probes ?? []).map((probe) => ({
+    const previous = existing?.probes.filter((probe) => probe.phase === 'diagnostic') ?? [];
+    const probes = (input.data.probes ?? []).map((probe, index) => ({
       ...probe,
+      // Leave undated legacy answers tied to the original start of the diagnostic.
+      on: probe.on ?? (previous[index] ? previous[index].on : localDateKey(now, timeZone)),
       phase: 'diagnostic' as const,
     }));
     const later = existing?.probes.filter((probe) => probe.phase !== 'diagnostic') ?? [];
-    const diagnosticProbes = input.data.probes
-      ? probes
-      : (existing?.probes.filter((probe) => probe.phase === 'diagnostic') ?? []);
+    const diagnosticProbes = input.data.probes ? probes : previous;
     assertDiagnosticProbes(input.data.topic, skills, diagnosticProbes);
-    const complete = Boolean(input.data.complete || diagnosticProbes.length >= 5);
-    if (complete && (diagnosticProbes.length < 3 || diagnosticProbes.length > 5)) {
-      throw skillFailure('Finish the diagnostic with 3 to 5 questions.', existing);
+    const beginner = readyForTeaching(diagnosticProbes);
+    const complete = Boolean(beginner || input.data.complete || diagnosticProbes.length >= 5);
+    if (complete && !beginner && diagnosticProbes.length < 3) {
+      throw skillFailure(
+        'Finish with 3 to 5 questions unless all answers are unknown or incorrect.',
+        existing,
+      );
     }
     if (existing?.complete && input.data.probes) {
       throw skillFailure(
@@ -185,6 +227,7 @@ export async function saveSkillDiagnostic(
         input.data.courseId === undefined ? (existing?.courseId ?? null) : input.data.courseId,
       skills: stampSkillLevels(skills, savedProbes),
       probes: savedProbes,
+      ...(existing?.archive ? { archive: existing.archive } : {}),
       complete: existing?.complete || complete,
       ...(existing?.topicLinks ? { topicLinks: existing.topicLinks } : {}),
       ...(existing?.lastChanges ? { lastChanges: existing.lastChanges } : {}),
@@ -230,7 +273,7 @@ export async function updateSkillEvidence(
     const state = await loadOwned(tx, userId, input.data.diagnosticId);
     if (!state.complete) {
       throw skillFailure(
-        'Finish the diagnostic before recording practice. Call save_skill_diagnostic with this diagnosticId and 3 to 5 questions, then set complete.',
+        'Finish the diagnostic before recording practice. Call save_skill_diagnostic with this diagnosticId, topic and answers so far. Stop probing when the tool returns a completed map.',
         state,
       );
     }
@@ -245,7 +288,7 @@ export async function updateSkillEvidence(
     const next: SkillDiagnosticState = {
       ...state,
       skills: applyEvidenceLevels(state.skills, state.probes, incoming),
-      probes: retainProbes([...state.probes, ...incoming]),
+      ...retainEvidence(state, [...state.probes, ...incoming]),
     };
     const payload = view(input.data.diagnosticId, next, previous);
     next.lastChanges = payload.changes;

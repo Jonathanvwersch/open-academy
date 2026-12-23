@@ -10,10 +10,10 @@ export { skillIssueText };
 export function skillFailure(message: string, state?: SkillDiagnosticState): SkillDiagnosticError {
   if (!state) return new SkillDiagnosticError(message);
   const ids = state.skills.map((skill) => skill.id).join(', ');
-  const located = `${message} Use these sub-skill ids: ${ids}.`;
+  const located = `${message} Use these sub-skill ids. ${ids}.`;
   if (state.complete) return new SkillDiagnosticError(located);
   const map = skillMapText(state.topic, gaugeSkills(state.skills, state.probes));
-  return new SkillDiagnosticError(`${located} Partial skill map:\n${map}`);
+  return new SkillDiagnosticError(`${located} Partial skill map.\n${map}`);
 }
 
 export function assertDiagnosticProbes(

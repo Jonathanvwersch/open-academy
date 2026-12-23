@@ -31,6 +31,7 @@ export interface SkillMapPayload {
   skills: SkillMapSkill[];
   teachFirst: Array<{ id: string; label: string; level: SkillLevel | null }>;
   startingKnowledge: string;
+  teachNowSkillId?: string;
   questionsAsked?: number;
   probes?: Pick<SkillProbe, 'skillIds' | 'demonstrates' | 'result' | 'help'>[];
   guidance: string;

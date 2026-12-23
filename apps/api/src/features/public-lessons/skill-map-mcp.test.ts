@@ -6,10 +6,10 @@ const explainSkill = {
   label: 'Locks',
   level: 1,
   teachingMode: 'explain',
-  teachingGuidance: 'Explain first: give a worked example, then practice.',
+  teachingGuidance: 'Explain first. Give a worked example, then practice.',
 };
 
-test('a finished diagnostic starts practice and keeps Socratic questioning available', () => {
+test('a finished diagnostic preserves the engine teaching mode', () => {
   const presented = presentSkillMapForMcp({
     kind: 'diagnostic',
     complete: true,
@@ -22,15 +22,15 @@ test('a finished diagnostic starts practice and keeps Socratic questioning avail
     guidance: string;
     skills: Array<{ teachingMode: string; teachingGuidance: string }>;
   };
-  expect(presented.guidance).toContain('first practice question');
+  expect(presented.guidance).toContain('teachingMode');
   expect(presented.guidance).toContain('teachFirst');
   expect(presented.guidance).toContain('full course or switch skills anytime');
   expect(presented.guidance).toContain('update_skill_evidence');
-  expect(presented.guidance).toContain('Socratic');
+  expect(presented.guidance).not.toContain('ask first');
   expect(presented.guidance).not.toContain('ask whether the learner wants a full course');
   expect(presented.skills[0]).toMatchObject({
-    teachingMode: 'socratic',
-    teachingGuidance: expect.stringContaining('Ask first'),
+    teachingMode: 'explain',
+    teachingGuidance: expect.stringContaining('Explain first'),
   });
   expect(presented.skills[0]?.teachingGuidance).toContain('worked example');
   expect(`${presented.guidance} ${presented.skills[0]?.teachingGuidance}`).not.toMatch(/[:—–]/);
@@ -44,7 +44,7 @@ test('an unfinished diagnostic still waits for the next question', () => {
     guidance: 'old',
   }) as { guidance: string; skills: Array<{ teachingMode: string }> };
   expect(presented.guidance).toContain('save_skill_diagnostic');
-  expect(presented.guidance).toContain('Do not teach');
+  expect(presented.guidance).toContain('unaided question');
   expect(presented.skills[0]?.teachingMode).toBe('explain');
   expect(presented.guidance).not.toMatch(/[:—–]/);
 });
@@ -85,7 +85,7 @@ test('practice results still require update_skill_evidence and keep faded or soc
   };
   expect(presented.skills.map((skill) => skill.teachingMode)).toEqual(['faded', 'socratic']);
   expect(presented.guidance).toContain('Briefly acknowledge the answer');
-  expect(presented.guidance).toContain('next practice question');
+  expect(presented.guidance).toContain('teachingMode');
   expect(presented.guidance).toContain('teachFirst');
   expect(presented.guidance).toContain('Locks went from 1/5 to 3/5');
   expect(presented.guidance).toContain('update_skill_evidence');

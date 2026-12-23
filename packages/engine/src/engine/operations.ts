@@ -370,7 +370,9 @@ export async function runEngineOperation(
     case 'submitPaperSummary':
       return submitPaperSummary(request, operation.id, operation.body);
     case 'saveSkillDiagnostic':
-      return skillResponse(saveSkillDiagnostic(store, userId, request.now(), operation.body));
+      return skillResponse(
+        saveSkillDiagnostic(store, userId, request.now(), operation.body, request.timeZone),
+      );
     case 'updateSkillEvidence':
       return skillResponse(
         updateSkillEvidence(store, userId, request.now(), operation.body, request.timeZone),
