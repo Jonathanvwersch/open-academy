@@ -104,6 +104,11 @@ The engine uses the FSRS algorithm (the `ts-fsrs` library) for spaced repetition
 - Reviews that help the learner retry a lesson or revisit a hard prerequisite give basics questions first choice among fresh questions. If all questions are recent, basics questions again get first choice. **[Ours]**
 - When a review card gets Again twice in a row, the engine brings the weakest eligible hard prerequisite card due now. If cards tie, choose the alphabetically first topic ID, then the alphabetically first dimension. **[Ours]**
 
+### Skill-map reviews (`skills/activity.ts`)
+
+- Count at most one check per sub-skill per local day. Diagnostic answers do not schedule reviews. **[Ours]**
+- Practice without a spaced review that day makes a follow-up due the next day. Later practice completes the pending check and schedules another for the next day. A spaced review clears the check without scheduling another. **[Ours]**
+
 ### Learning speed (`memory/speed.ts`)
 
 - Each learner has one speed per topic across all dimensions. **[Ours]**
@@ -292,8 +297,8 @@ A quick session can gauge 4 to 10 sub-skills with 3 to 5 questions before teachi
 - Let P be planned XP. Score is the share of the activity's current questions, among those the learner answered, that were right on the first try. If review recovery replaced every answered question, the score uses the replaced questions the learner answered instead. **[Ours]**
 - A perfect score gives 1.25 × P. A score of 0.8 or higher gives P. A score of 0.6 or higher gives 0.75 × P. A score of 0.4 or higher gives 0.25 × P. A lower score gives 0 XP. Round scaled XP to the nearest integer. **[Ours]**
 - A penalty applies when at least 3 wrong answers were each submitted in under 4 seconds, and they make up at least half of all answers saved under the activity, including answers to questions later removed during review recovery. The first penalty that local day is −round(0.5 × P). A later penalty that day is −P. Answers without a recorded duration do not count as rushed. **[Ours]**
-- The daily XP goal is the day's time budget.
-- The daily goal uses net XP. A day counts for the streak when the learner earns positive XP in their own time zone. Penalties do not break a streak.
+- The daily XP goal is the day's time budget. Progress toward the goal uses net XP.
+- A day counts for the streak when the learner earns positive XP from course work or answers a skill-map question during a diagnostic, practice or review. Each local calendar day counts once, even when the learner does both. Penalties do not break a streak. **[Ours]**
 
 ## 12. Tutor context
 
