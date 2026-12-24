@@ -198,9 +198,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     const account = await discover('signed-in', mode);
     expect(account).toEqual(guest);
     expect(checkDiscovery(guest, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 322_207 : 322_352,
-      tools: 322_197,
-      instructions: 5_826,
+      result: mode === 'legacy' ? 322_683 : 322_828,
+      tools: 322_673,
+      instructions: 5_917,
     });
   },
 );
@@ -212,6 +212,15 @@ test('study discovery explains assessment and evidence requirements', async () =
     expect(tools.get(name)?.description, name).toContain('confirmed');
     expect(tools.get(name)?.description, name).toContain('explicitly says they are ready');
   }
+  for (const { description } of list.tools) {
+    expect(description).not.toMatch(/placement_unknown|set_quiz_time|course_readiness/);
+  }
+  expect(tools.get('submit_answer')?.description).toContain('answer.dontKnow');
+  expect(tools.get('update_study_settings')?.description).toContain(
+    'running quiz deadlines stay unchanged',
+  );
+  expect(tools.get('course_progress')?.description).toMatch(/course.entrySkills.*demonstrated/);
+  expect(tools.get('study_progress')?.description).toMatch(/course_progress.*read_skill_map/);
   expect(tools.get('update_skill_evidence')?.description).toContain('at that level or higher');
   expect(tools.get('finish_timed_quiz')?.description).toContain(
     'Before expiry, unanswered questions block finishing',

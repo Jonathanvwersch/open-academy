@@ -52,7 +52,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'course_progress',
     'View progress by course',
-    'Compare completed and total topics across courses, including paused and unstarted courses. Supply a courseId for units, topic progress, available skill levels and the recommended next lesson. IDs ignore case and surrounding spaces. An enrollment with no work started appears as enrolled. This can initialize enrollments, mark courses complete or reopen them as progress changes. Use course_readiness for prerequisites alone or study_progress for today’s plan.',
+    'Compare completed and total topics across courses, including paused and unstarted courses. Supply a courseId for units, topic progress, skill levels and the recommended next lesson. Check course.entrySkills for prerequisites and each demonstrated flag for learner evidence. See buildsOn for prior courses and foundations for topic progress. IDs ignore case and surrounding spaces. An enrollment with no work started appears as enrolled. This can initialize enrollments, mark courses complete or reopen them as progress changes. Use study_progress for today’s plan.',
     z.strictObject({ courseId: id.optional() }),
     idempotentUpdate,
     async (l, { courseId }) => {
@@ -90,7 +90,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'course_readiness',
     'Check course prerequisites',
-    'Check a courseId against the learner’s existing evidence before choosing where to start. Returns the syllabus, entry skills and progress without starting a placement test. An enrollment with no work started appears as enrolled. This can initialize enrollments, complete courses or reopen them. Use course_progress for a recommended next step.',
+    'Check a courseId against the learner’s existing evidence before choosing where to start. Returns the syllabus, entry skills and progress without starting a placement test. An enrollment with no work started appears as enrolled. This can initialize enrollments, complete courses or reopen them. Prefer course_progress with courseId for the same evidence and a recommended next step.',
     z.strictObject({ courseId: id }),
     idempotentUpdate,
     (l, { courseId }) => presentCourseReadiness(l, courseId),
@@ -115,7 +115,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_progress',
     'View study progress',
-    'Use when a returning learner starts a study chat, asks what is due or wants to pick up where they left off. The default view summarizes progress. Use plan for today’s next step or reviews for due work. Both include due private lessons to open with open_draft. Other views cover the week, map, courses, skills and settings. Some views can initialize enrollments, complete courses or reopen them. An enrollment with no work started appears as enrolled. Use course_progress for one course or course_readiness for prerequisites. With no enrollment, look for saved private lessons or drafts.',
+    'Use when a returning learner starts a study chat, asks what is due or wants to pick up where they left off. The default view summarizes progress. Use plan for today’s next step or reviews for due work. Both include due private lessons to open with open_draft. Other views cover the week, map and settings. Some views can initialize enrollments, complete courses or reopen them. An enrollment with no work started appears as enrolled. Prefer course_progress over the courses view and read_skill_map over the skills view. With no enrollment, look for saved private lessons or drafts.',
     z.strictObject({
       view: z
         .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings', 'skills'])
@@ -176,7 +176,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'submit_answer',
     'Submit an answer',
-    'Save the learner’s own answer with the exact current target. Grading can change mastery, progress and reviews. Submit clear answers immediately unless the learner asks to hold. Timed quiz and placement answers are final. Send timed answers before the server deadline. Use placement_unknown for an explicit unknown. Lesson quiz answers stay editable until finish_lesson_quiz. Use a savedAnswers target to revise one on request. For multiple choice use option IDs, never display labels. Call hold_lesson_answer for a held lesson check and set confirmed only with explicit approval to submit. Record decisive help with explain_lesson_problem. When upNext.canPresentWhileSaving is true, present the preview while saving and confirm its target against the result before submitting. Use the returned question directly or follow the next action at a boundary or conflict.',
+    'Save the learner’s own answer with the exact current target. Grading can change mastery, progress and reviews. Submit clear answers immediately unless the learner asks to hold. Timed quiz and placement answers are final. Send timed answers before the server deadline. Only for placement, set answer.dontKnow to true if the learner explicitly says they do not know. Lesson quiz answers stay editable until finish_lesson_quiz. Use a savedAnswers target to revise one on request. For multiple choice use option IDs, never display labels. Call hold_lesson_answer for a held lesson check and set confirmed only with explicit approval to submit. Record decisive help with explain_lesson_problem. When upNext.canPresentWhileSaving is true, present the preview while saving and confirm its target against the result before submitting. Use the returned question directly or follow the next action at a boundary or conflict.',
     z.strictObject({ target, answer, confirmed: z.literal(true).optional() }),
     update,
     (l, a) => submit(l, a.target, a.answer, a.confirmed),
@@ -355,7 +355,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'set_quiz_time',
     'Set quiz time allowance',
-    'Save a multiplier from 1 to 5 for future timed quizzes and return the updated settings. A running quiz keeps its deadline. This sets the same quizTimeMultiplier as update_study_settings, which can also change weekday study minutes.',
+    'Save a multiplier from 1 to 5 for future timed quizzes and return the updated settings. A running quiz keeps its deadline. Prefer update_study_settings with quizTimeMultiplier. It can also change weekday study minutes.',
     z.strictObject({ multiplier: z.number().min(1).max(5) }),
     idempotentUpdate,
     (l, { multiplier }) => l.saveSettings({ body: { quizTimeMultiplier: multiplier } }),
@@ -385,7 +385,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'start_placement',
     'Start a placement check',
-    'Start or resume a course placement test when the learner wants to find their starting point. Use a courseId from list_courses. Prior diagnostic evidence can skip topics or finish placement immediately. Completion enrolls the learner and can update mastery and reviews. Pass the returned id as placementId to placement_question. Use course_readiness to inspect prerequisites without testing.',
+    'Start or resume a course placement test when the learner wants to find their starting point. Use a courseId from list_courses. Prior diagnostic evidence can skip topics or finish placement immediately. Completion enrolls the learner and can update mastery and reviews. Pass the returned id as placementId to placement_question. Use course_progress with courseId to inspect prerequisites without testing.',
     z.strictObject({ courseId: id }),
     update,
     (l, a) => l.startPlacement({ body: a }),
@@ -393,7 +393,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'placement_question',
     'Get a placement question',
-    'Pass the id from start_placement as placementId to get the next question and target or the completed placement results. Loading results may initialize course enrollments. Use submit_answer for the learner’s answer or placement_unknown if they explicitly say they do not know. Show the final skill map.',
+    'Pass the id from start_placement as placementId to get the next question and target or the completed placement results. Loading results may initialize course enrollments. Use submit_answer with the target. Set answer.dontKnow to true only if the learner explicitly says they do not know. Show the final skill map.',
     z.strictObject({ placementId: rowId }),
     idempotentWrite,
     async (l, a) => {
@@ -406,7 +406,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'placement_unknown',
     'Mark a placement answer unknown',
-    'Only when the learner explicitly says they do not know, pass placementId and exerciseId from the current placement target. This permanently records an unknown answer and advances the test. Present the returned question or call placement_question for final results. Use submit_answer for an attempted answer.',
+    'Only when the learner explicitly says they do not know, pass placementId and exerciseId from the current placement target. This permanently records an unknown answer and advances the test. Present the returned question or call placement_question for final results. Prefer submit_answer with answer.dontKnow set to true for an explicit unknown.',
     z.strictObject({ placementId: rowId, exerciseId: id }),
     update,
     (l, { placementId, exerciseId }) =>

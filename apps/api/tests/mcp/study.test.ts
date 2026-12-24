@@ -217,6 +217,7 @@ test('timed study offers wait for readiness and keep the same deadline across cl
     clock = new Date(+clock + 35_000);
     const quiz = await data(x, 'start_timed_quiz', { ...ref, confirmed: true });
     expect(Date.parse(quiz.startedAt)).toBe(+clock);
+    await data(x, 'update_study_settings', { quizTimeMultiplier: 2 });
     clock = new Date(+clock + 1000);
     const afterAnswer = await data(x, 'submit_answer', {
       target: quiz.target,

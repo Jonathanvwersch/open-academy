@@ -136,12 +136,15 @@ test('discovered output contracts accept empty, active and ended study results',
 
 test('set_quiz_time persists the same multiplier as update_study_settings', async () => {
   const client = await openGuest();
+  const canonical = await data(client, 'update_study_settings', { quizTimeMultiplier: 2 });
+  expect(await data(client, 'study_progress', { view: 'settings' })).toMatchObject(canonical);
+  await data(client, 'update_study_settings', { quizTimeMultiplier: 1 });
   const legacy = await data(client, 'set_quiz_time', { multiplier: 2 });
   expect(legacy.quizTimeMultiplier).toBe(2);
   expect(await data(client, 'study_progress', { view: 'settings' })).toMatchObject({
     quizTimeMultiplier: 2,
   });
-  expect(await data(client, 'update_study_settings', { quizTimeMultiplier: 2 })).toEqual(legacy);
+  expect(canonical).toEqual(legacy);
 });
 
 test('course_readiness retains the course and prerequisite evidence exposed by course_progress', async () => {
@@ -152,6 +155,7 @@ test('course_readiness retains the course and prerequisite evidence exposed by c
   expect(readiness.course.id).toBe(courseId);
   expect(readiness.units.length).toBeGreaterThan(0);
   expect(readiness).toMatchObject({
+    courses: progress.courses,
     course: progress.course,
     status: progress.status,
     current: progress.current,
@@ -164,6 +168,7 @@ test('course_readiness retains the course and prerequisite evidence exposed by c
 
 test.each([
   { name: 'placement_unknown', level: 0 },
+  { name: 'submit_answer', level: 0 },
   { name: 'submit_answer', level: 1 },
 ])('$name scores the same placement question at level $level', async ({ name, level }) => {
   const client = await openGuest();
@@ -171,15 +176,38 @@ test.each([
   const { id: placementId } = await data(client, 'start_placement', {
     courseId: 'fixture-third-course',
   });
-  const { target } = await data(client, 'placement_question', { placementId });
+  const { target, tutoring } = await data(client, 'placement_question', { placementId });
+  expect(tutoring.guidance).toMatch(/submit_answer.*answer.dontKnow/);
   const { exerciseId } = target;
   const args =
     name === 'placement_unknown'
       ? { placementId, exerciseId }
-      : { target, answer: wrongAnswerFor(await content, exerciseId) };
+      : {
+          target,
+          answer: level === 0 ? { dontKnow: true } : wrongAnswerFor(await content, exerciseId),
+        };
   expect(await data(client, name, args)).toMatchObject({ complete: true });
   const result = await data(client, 'placement_question', { placementId });
   expect(result.skills).toEqual([expect.objectContaining({ id: 'switching-topic', level })]);
+});
+
+test('a placement unknown cannot consume a lesson check', async () => {
+  const client = await openGuest();
+  await data(client, 'start_course', { courseId });
+  const { target, sessionId } = await data(client, 'study_topic', {
+    topicId: 'vectors',
+    lessonMode: 'check',
+  });
+  expect(target.kind).toBe('lesson');
+  const result = await call(client, 'submit_answer', { target, answer: { dontKnow: true } });
+  expect(result.isError).toBe(true);
+  expect(result.structuredContent).toBeUndefined();
+  expect(JSON.parse((result.content[0] as { text: string }).text)).toEqual({
+    error: 'Use dontKnow only for placement questions.',
+  });
+  expect((await data(client, 'next_activity', { sessionId, lessonMode: 'check' })).target).toEqual(
+    target,
+  );
 });
 
 test('paper tools read a local page and retain notes and the completed summary', async () => {

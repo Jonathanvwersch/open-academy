@@ -104,7 +104,9 @@ test('course readiness matches course progress for unstarted, started, and unenr
   expect(padded.nextStep).toBeUndefined();
   expect(padded.course).toMatchObject({
     id: 'reinforcement-learning',
-    entrySkills: [{ skill: 'Read a probability table', topicId: 'probability' }],
+    entrySkills: [
+      { skill: 'Read a probability table', topicId: 'probability', demonstrated: true },
+    ],
   });
   expect(enrollmentState(padded.courses ?? [])).toEqual(expectedRows);
 
@@ -121,6 +123,7 @@ test('course readiness matches course progress for unstarted, started, and unenr
     expect(enrollmentState(readiness.courses ?? [])).toEqual(expectedRows);
     expect(enrollmentState(progress.courses ?? [])).toEqual(expectedRows);
     expect(readiness.course).toMatchObject({ id: courseId });
+    expect(progress.course).toEqual(readiness.course);
   }
 
   const catalog = presented(await presentStudyProgress(learner, 'courses'));
@@ -186,7 +189,9 @@ function readinessLearner() {
             id: selected[0],
             title: selected[1],
             description: selected[1],
-            entrySkills: [{ skill: 'Read a probability table', topicId: 'probability' }],
+            entrySkills: [
+              { skill: 'Read a probability table', topicId: 'probability', demonstrated: true },
+            ],
           },
           courses: library.map((course) => ({
             id: course[0],

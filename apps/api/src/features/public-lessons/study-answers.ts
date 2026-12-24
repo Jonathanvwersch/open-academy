@@ -56,15 +56,28 @@ const answerSchema = z.union([
   z.strictObject({ text: z.string().max(8000), metCriteria: z.array(id).max(100).optional() }),
   z.strictObject({ line: z.int().positive(), fixId: id }),
 ]);
-export const answer = answerSchema.describe(
-  'Use the option ID (or an array of option IDs for multi-select), a number or expression, {line,fixId}, or {text,metCriteria?} for an explanation.',
+const submission = z.union([
+  ...answerSchema.options,
+  z.strictObject({ dontKnow: z.literal(true) }),
+]);
+export const answer = submission.describe(
+  'Use the option ID (or an array of option IDs for multi-select), a number or expression, {line,fixId}, or {text,metCriteria?} for an explanation. Only for placement, send an object with dontKnow set to true when the learner explicitly says they do not know.',
 );
 export async function submit(
   learner: EngineLearner,
   to: z.infer<typeof target>,
-  answer: z.infer<typeof answerSchema>,
+  answer: z.infer<typeof submission>,
   confirmed?: true,
-) {
+): Promise<EngineResult> {
+  if (typeof answer === 'object' && 'dontKnow' in answer) {
+    if (to.kind !== 'placement') {
+      return { status: 400, body: { error: 'Use dontKnow only for placement questions.' } };
+    }
+    return answerPlacementTurn(learner, to.placementId, {
+      exerciseId: to.exerciseId,
+      dontKnow: true,
+    });
+  }
   switch (to.kind) {
     case 'lesson':
       return savedLessonAnswer(

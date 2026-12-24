@@ -32,7 +32,7 @@ const guidance = {
   timed_quiz:
     'Before starting, state the time limit and wait for readiness. During the quiz, present one question at a time without coaching and send the learner’s answer immediately.',
   placement:
-    'Ask the placement question without coaching. Use placement_unknown if the learner says they do not know.',
+    'Ask the placement question without coaching. Use submit_answer with the current target. Set answer.dontKnow to true only if the learner explicitly says they do not know.',
 } as const;
 
 export function tutoring(mode: keyof typeof guidance) {
