@@ -64,12 +64,14 @@ export function logMcpDeadline(
   call: { rpcMethod: string | null; toolName: string | null },
   durationMs: number,
 ) {
-  console.error(kind === 'timeout' ? 'mcp request timed out' : 'mcp request aborted', {
+  const details = {
     endpoint,
     rpcMethod: call.rpcMethod,
     toolName: call.toolName,
     durationMs,
-  });
+  };
+  if (kind === 'timeout') console.error('mcp request timed out', details);
+  else console.info('mcp request aborted', details);
 }
 
 export async function readCappedText(
