@@ -1,0 +1,34 @@
+dl,
+section div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+dl {
+  justify-content: flex-start;
+  column-gap: 2rem;
+}
+dt,
+small {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary, inherit);
+}
+dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+section {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+strong {
+  white-space: pre-wrap;
+}
+progress {
+  display: block;
+  margin: 0.45rem 0;
+}
