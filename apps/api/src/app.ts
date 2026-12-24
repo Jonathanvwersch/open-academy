@@ -271,6 +271,15 @@ export function createApp(deps: {
       'X-Content-Type-Options': 'nosniff',
     });
   });
+  // Public proof of openacademy.dev ownership for the Official MCP Registry (HTTP domain auth).
+  // The matching Ed25519 private key is never stored in the repository.
+  app.get('/.well-known/mcp-registry-auth', (context) =>
+    context.text('v=MCPv1; k=ed25519; p=Sk8d0KgyqcqEYJM7o61RLiA8pTMu1aUCVk0hItubxiU=', 200, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    }),
+  );
   app.all('/.well-known', (context) => context.json({ error: 'Not found' }, 404));
   app.all('/.well-known/', (context) => context.json({ error: 'Not found' }, 404));
   app.all('/.well-known/*', (context) => context.json({ error: 'Not found' }, 404));
