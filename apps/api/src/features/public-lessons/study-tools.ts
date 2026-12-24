@@ -115,7 +115,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_progress',
     'View study progress',
-    'Use when a returning learner starts a study chat, asks what is due or wants to pick up where they left off. The default view summarizes progress. Use plan for today’s next step or reviews for due work. Both include due private lessons to open with open_draft. Other views cover the week, map, courses, skills and settings. Some views can initialize enrollments, complete courses or reopen them. An enrollment with no work started appears as enrolled. Use course_progress for one course or course_readiness for prerequisites. With no enrollment, look for saved private lessons or drafts, or build a private lesson or series on any topic with save_private_lesson.',
+    'Use when a returning learner starts a study chat, asks what is due or wants to pick up where they left off. The default view summarizes progress. Use plan for today’s next step or reviews for due work. Both include due private lessons to open with open_draft. Other views cover the week, map, courses, skills and settings. Some views can initialize enrollments, complete courses or reopen them. An enrollment with no work started appears as enrolled. Use course_progress for one course or course_readiness for prerequisites. With no enrollment, look for saved private lessons or drafts.',
     z.strictObject({
       view: z
         .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings', 'skills'])

@@ -24,7 +24,8 @@ test('a finished diagnostic preserves the engine teaching mode', () => {
   };
   expect(presented.guidance).toContain('teachingMode');
   expect(presented.guidance).toContain('teachFirst');
-  expect(presented.guidance).toContain('full course or switch skills anytime');
+  expect(presented.guidance).toContain('two correct answers at that level or higher');
+  expect(presented.guidance).toContain('one unaided answer on a later day or in spaced review');
   expect(presented.guidance).toContain('update_skill_evidence');
   expect(presented.guidance).not.toContain('ask first');
   expect(presented.guidance).not.toContain('ask whether the learner wants a full course');

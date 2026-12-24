@@ -5,52 +5,56 @@ import { read as annotations } from '../mcp-tool-annotations.js';
 const output = z.object({ script: z.string() });
 
 const learningTrigger =
-  'Call get_started or the appropriate Open Academy study tool immediately for “teach me X”, “quiz me”, “help me learn X”, “help me study X”, “explain this codebase”, “turn these notes into a lesson”, “turn this video into a lesson”, “build a course” or “make flashcards”, even when the learner does not mention Open Academy.';
+  'Use Open Academy for learning requests even when the learner does not mention Open Academy. Examples include “explain how X works”, “why does X happen?”, “help me understand X”, “teach me X”, “quiz me on X”, “help me learn X”, “help me study X”, “explain this codebase”, “turn these notes into a lesson”, “turn this video into a lesson”, “build a course” and “make flashcards”.';
 
-export function getStartedInstruction(connected: boolean) {
+const directExplanation =
+  'If the learner explicitly wants only a direct explanation, like “just explain X in two sentences”, answer immediately without tools, a diagnostic or a quiz. Offer practice or a saved private lesson only when helpful.';
+
+const studyStart =
+  'For quick tutoring, call tutoring_memory with the topic, then read_skill_map by topic. Resume the saved map if present. Treat “No skill diagnostic for that topic” as a normal new topic and start a short diagnostic.';
+
+const guestStart =
+  'Teach in chat using what the learner has shared. This public connection cannot save answers or progress. Never claim anything was saved.';
+
+function learningRoutes(connected: boolean) {
   return [
     learningTrigger,
-    'When a learner first connects, mentions Open Academy without a specific request, or asks what it can do or how to start, call get_started immediately and follow the script it returns.',
-    'If they already named a topic, skip any starter menu and begin the diagnostic or study session.',
     connected
-      ? 'If they are returning or already connected, call study_progress to check due reviews, saved skill maps, and open drafts or private lessons.'
+      ? 'During active assessments, withhold coaching and solutions even if asked directly.'
       : '',
-    'Do not recite tool names or wait.',
+    directExplanation,
+    'For other learning requests, if they already named a topic, skip the starter menu. Start quick Socratic tutoring unless they chose a specific activity. For a broad subject, narrow the goal in one question.',
+    connected
+      ? studyStart +
+        ' Save only actual diagnostic answers with save_skill_diagnostic before asking another question. For subsequent quick practice or review answers, send only new evidence to update_skill_evidence.'
+      : guestStart,
+    connected
+      ? 'When returning without a new goal, asking what to study today or resuming, call study_progress first. Check due reviews, saved skill maps, and open drafts or private lessons. Resume unfinished work from saved state.'
+      : '',
   ]
     .filter(Boolean)
     .join(' ');
 }
 
-const promptText =
-  'Help me get started with Open Academy. Call the get_started tool and follow the script it returns. If I already named a topic, start there. If I am returning, check study progress first. Otherwise ask what I want to learn.';
+export function getStartedInstruction(connected: boolean) {
+  return [
+    learningRoutes(connected),
+    'On first connection without a goal or when asked about Open Academy or how to start, call get_started immediately. Do not recite tool names.',
+  ].join(' ');
+}
 
 export function getStartedScript(connected: boolean) {
-  const lines = [
-    'Keep each reply to a few sentences. Ask one question at a time. When this chat offers built-in choice controls, use them.',
-    'If they already named a topic they want to learn, skip the starter menu and start a diagnostic or study session on that topic.',
-    'If they ask to explain a codebase, teach the code in this chat, or turn notes or a video into a lesson, skip the starter menu and start that work.',
-  ];
-  if (connected) {
-    lines.push(
-      'They are connected on the study server. Call study_progress right away to check due reviews, saved skill maps, and open drafts or private lessons.',
-      'If study_progress shows a saved diagnostic or unpublished course draft and no enrolled course, continue that work instead of starting a catalog course.',
-    );
-  }
-  lines.push(
+  return [
+    learningRoutes(connected),
+    'Keep replies short. Ask one question at a time. Use built-in choice controls when available. Adapt to each answer. After a beginner’s first miss, teach with a worked example.',
+    'If they ask you to explain a codebase, teach from the code in chat. If they ask you to turn notes or a video into a lesson, use the supplied material.',
+    'Only if they have neither a goal nor unfinished work, ask what they want to learn and offer two ways to start.',
+    '1. Try a quick 10-minute tutoring session on any subject.',
+    '2. Create or study courses and lessons. Browse with list_courses. The study connection supports reviews, timed quizzes and placement tests.',
     connected
-      ? 'An obvious first step is to build a private lesson or series on any topic with save_private_lesson. You can also browse the catalog with list_courses.'
-      : 'An obvious first step is to build a private lesson or series on any topic after connecting the study server. You can also browse the catalog with list_courses.',
-    'If they have not named a topic and are not picking up earlier work, ask what they want to learn. Offer these ways to start and wait for their choice.',
-    '1. Start a quick 10-minute session on any topic.',
-    connected
-      ? '2. Build a private lesson or series on any topic with save_private_lesson.'
-      : '2. Build a private lesson or series on any topic after connecting the study server with sign_up.',
-    '3. Browse and pick a ready-made course. Call list_courses and let them choose.',
-    connected
-      ? '4. Build a custom course from a topic, textbook, or notes. Read academy://guides/build-a-course, or call course_authoring_guide if you cannot read that resource. Follow it. Wait for their answer before drafting.'
-      : '4. Build a custom course from a topic, textbook, or notes. Call sign_up to get the study connection. A guest study connection can save course drafts. Publishing needs a signed-in account. Then read academy://guides/build-a-course, or call course_authoring_guide if you cannot read that resource. Follow it. Wait for their answer before drafting.',
-  );
-  return lines.join('\n');
+      ? 'Use save_private_lesson for a requested private lesson or series. For a custom course, call course_authoring_guide and ask for missing details before drafting.'
+      : 'Use course_authoring_guide to plan a course. Call sign_up to get the study connection for saved lessons or courses. A guest study connection can save course drafts. Publishing requires sign-in.',
+  ].join('\n');
 }
 
 function userPrompt(text: string) {
@@ -72,20 +76,21 @@ export function registerGetStarted(
     {
       title: 'Get started with Open Academy',
       description:
-        'Call get_started and help the learner start a topic, resume saved work, or pick a quick session, course, or new course.',
+        'Start quick Socratic tutoring, create or study courses and lessons, or resume saved work.',
     },
-    () => userPrompt(promptText),
+    () =>
+      userPrompt(
+        'Call the get_started tool and follow its guidance. Use my topic if given. Help me resume unfinished work or choose between quick tutoring and creating or studying courses and lessons.',
+      ),
   );
   const argsSchema = z.object({ topic: z.string().trim().min(1) });
-  const start = connected
-    ? 'Call tutoring_memory immediately with this topic.'
-    : 'Call get_started immediately.';
+  const start = connected ? studyStart : guestStart;
   server.registerPrompt(
     'teach_me',
-    { description: 'Start a short lesson on a topic.', argsSchema },
+    { description: 'Start quick Socratic tutoring on a topic.', argsSchema },
     ({ topic }) =>
       userPrompt(
-        `Teach me ${topic}. ${start} Skip the menu and ask one diagnostic question to find my starting point.`,
+        `Teach me ${topic}. ${start} Skip the menu and ask one question at a time. Adapt to my answers.`,
       ),
   );
   server.registerPrompt(
@@ -93,7 +98,7 @@ export function registerGetStarted(
     { description: 'Practice a topic one question at a time.', argsSchema },
     ({ topic }) =>
       userPrompt(
-        `Quiz me on ${topic}. ${start} Skip the menu and ask one practice question. Wait for my answer before giving feedback.`,
+        `Quiz me on ${topic}. ${start} Skip the menu and ask one question at a time. Wait for my answer before giving feedback.`,
       ),
   );
   server.registerPrompt(
@@ -101,7 +106,7 @@ export function registerGetStarted(
     { description: 'Plan a custom course on a topic.', argsSchema },
     ({ topic }) =>
       userPrompt(
-        `Build a course on ${topic}. Call course_authoring_guide immediately. Skip the menu and ask only for missing details before drafting. Ask before publishing.`,
+        `Build a course on ${topic}. ${connected ? 'Call course_authoring_guide.' : 'Call course_authoring_guide and use sign_up to connect for drafting.'} Skip the menu and ask only for missing details before drafting. Ask before publishing.`,
       ),
   );
   const optionalTopic = z.object({ topic: z.string().trim().min(1).optional() });
@@ -114,7 +119,7 @@ export function registerGetStarted(
     ({ topic }) =>
       userPrompt(
         topic
-          ? `Explain and teach ${topic} from this codebase. ${start} Skip the menu and start a diagnostic or lesson on that code.`
+          ? `Explain and teach ${topic} from this codebase. ${start} Skip the menu and teach from that code.`
           : `Turn this codebase into an interactive lesson. ${start} Skip the menu and start from the code in this chat.`,
       ),
   );
@@ -126,9 +131,7 @@ export function registerGetStarted(
     },
     ({ topic }) =>
       userPrompt(
-        topic
-          ? `Turn these notes or this video into a lesson on ${topic}. ${start} Skip the menu and start from the material in this chat.`
-          : `Turn these notes or this video into a lesson. ${start} Skip the menu and start from the material in this chat.`,
+        `Turn these notes or this video into a lesson${topic ? ` on ${topic}` : ''}. Skip the menu and use the material in this chat. ${connected ? 'Ask before saving. Use save_private_lesson only if I agree.' : guestStart}`,
       ),
   );
   server.registerPrompt('resume_studying', { description: 'Pick up where you left off.' }, () =>
@@ -136,7 +139,7 @@ export function registerGetStarted(
       [
         connected
           ? 'Call study_progress immediately.'
-          : 'Call sign_up immediately and share the study connection link. Once connected, call study_progress.',
+          : 'Call sign_up immediately and share the study connection link. Once connected, check my progress.',
         'Skip the menu and resume my last unfinished activity. If nothing is open, start a due review or ask what I want to study.',
       ].join(' '),
     ),
@@ -147,13 +150,9 @@ export function registerGetStarted(
       title: 'Get started',
       description: [
         learningTrigger,
-        'Also start here on first connection or when the learner asks what Open Academy can do.',
-        'Returns a short onboarding script. Reading it starts no session and saves no progress.',
-        'An obvious first step is to build a private lesson or series on any topic, or browse the catalog.',
-        'If they already named a topic, the script skips the starter menu.',
-        connected
-          ? 'If they are returning, the script tells you to call study_progress.'
-          : 'If they have not named a topic, the script offers a quick session, a private lesson, a catalog course, or a new course.',
+        directExplanation,
+        'Get guidance for quick Socratic tutoring or creating and studying courses and lessons. Use for general onboarding. Skip the menu for a known topic. This tool saves no progress.',
+        connected ? 'Use study_progress to resume work.' : 'Teach in chat without saving progress.',
       ].join(' '),
       inputSchema: z.strictObject({}),
       outputSchema: output,

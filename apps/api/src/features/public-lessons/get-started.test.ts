@@ -29,22 +29,23 @@ async function openClient(
 
 async function expectOnboarding(client: Client, connected: boolean) {
   const instructions = client.getInstructions() ?? '';
-  const later = instructions.indexOf('Answer a specific question directly');
-  expect(later).toBeGreaterThan(0);
-  expect(
-    instructions.startsWith(
-      'Call get_started or the appropriate Open Academy study tool immediately',
-    ),
-  ).toBe(true);
-  expect(instructions.slice(0, later)).toContain('call get_started immediately');
-  expect(instructions.slice(0, later)).toContain('Do not recite tool names or wait.');
-  expect(instructions.slice(0, later)).not.toMatch(/[:—–]/);
+  expect(instructions).toContain('call get_started immediately');
+  expect(instructions).toContain(
+    'If the first answer is unknown or incorrect, stop the diagnostic',
+  );
+  expect(instructions).toContain('worked example');
+  expect(instructions).not.toMatch(/[:—–]/);
   const { tools } = await client.listTools();
   const startedTool = tools.find((tool) => tool.name === 'get_started');
-  const opening = instructions.split('When a learner first connects')[0];
-  for (const phrase of [
+  const triggers = [
+    'explain how X works',
+    'why does X happen?',
+    'help me understand X',
     'teach me X',
-    'quiz me',
+    'quiz me on X',
+    'just explain X in two sentences',
+    'answer immediately without tools, a diagnostic or a quiz',
+    'Offer practice or a saved private lesson only when helpful',
     'help me learn X',
     'help me study X',
     'explain this codebase',
@@ -53,8 +54,9 @@ async function expectOnboarding(client: Client, connected: boolean) {
     'build a course',
     'make flashcards',
     'does not mention Open Academy',
-  ]) {
-    expect(opening).toContain(phrase);
+  ];
+  for (const phrase of triggers) {
+    expect(instructions).toContain(phrase);
     expect(startedTool?.description).toContain(phrase);
   }
   expect(startedTool?.description?.includes('study_progress')).toBe(connected);
@@ -80,29 +82,42 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(script).toContain('Ask one question at a time');
   expect(script).toContain('built-in choice controls');
   expect(script).toContain('skip the starter menu');
-  expect(script).toContain(
-    'An obvious first step is to build a private lesson or series on any topic',
-  );
+  for (const phrase of triggers) expect(script).toContain(phrase);
+  for (const copy of [instructions, script]) {
+    expect(copy).toContain('Start quick Socratic tutoring');
+    expect(copy).not.toMatch(/[:—–]|obvious first step/);
+    if (connected) {
+      expect(copy).toContain('tutoring_memory with the topic, then read_skill_map by topic');
+      expect(copy).toContain('Resume the saved map');
+      expect(copy).toContain('withhold coaching and solutions even if asked directly');
+      expect(copy).toContain('“No skill diagnostic for that topic” as a normal new topic');
+      expect(copy).toContain('Save only actual diagnostic answers with save_skill_diagnostic');
+      expect(copy).toContain('send only new evidence to update_skill_evidence');
+    } else {
+      expect(copy).toContain('cannot save answers or progress');
+      expect(copy).not.toMatch(
+        /tutoring_memory|read_skill_map|save_skill_diagnostic|update_skill_evidence|save_private_lesson/,
+      );
+    }
+  }
   expect(script).toContain('already named a topic');
   expect(script).toContain('explain a codebase');
   expect(script).toContain('turn notes or a video into a lesson');
-  expect(script).toContain('quick 10-minute session');
+  expect(script).toContain('quick 10-minute tutoring session');
   expect(script).toContain('list_courses');
-  expect(script).toContain('academy://guides/build-a-course');
+  expect(script).toContain('reviews, timed quizzes and placement tests');
   expect(script).toContain('course_authoring_guide');
   expect(script.includes('Call sign_up to get the study connection')).toBe(!connected);
   expect(script.includes('guest study connection can save course drafts')).toBe(!connected);
   expect(script.includes('study_progress')).toBe(connected);
   expect(instructions.includes('call study_progress')).toBe(connected);
   if (connected) {
-    expect(script).toContain('Call study_progress right away');
+    expect(script).toContain('call study_progress first');
     expect(script).toContain('due reviews, saved skill maps, and open drafts or private lessons');
     expect(script).toContain('save_private_lesson');
     expect(instructions).toContain('save_private_lesson');
     const studyProgress = tools.find((tool) => tool.name === 'study_progress');
-    expect(studyProgress?.description).toContain('build a private lesson or series on any topic');
-    expect(instructions).toContain('save their diagnostic answers with save_skill_diagnostic');
-    expect(instructions).toContain('update their mastery levels and spaced-review schedule');
+    expect(studyProgress?.description).toContain('look for saved private lessons or drafts');
     expect(instructions).not.toContain('record every answer so far');
     expect(instructions).not.toContain('After every learner answer, call update_skill_evidence');
     expect(tools.find((tool) => tool.name === 'submit_answer')?.annotations).toMatchObject({
@@ -162,6 +177,21 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(prompts.find((prompt) => prompt.name === 'lesson_from_notes')?.description).toBe(
     'Turn notes or a video into a lesson.',
   );
+  for (const { name, title, description } of prompts) {
+    expect(`${title} ${description}`, name).not.toMatch(/[:—–]/);
+    const result = await client.getPrompt({
+      name,
+      arguments: ['teach_me', 'quiz_me', 'build_course'].includes(name) ? { topic: 'gravity' } : {},
+    });
+    const content = result.messages[0]?.content;
+    if (content?.type !== 'text') throw new Error('Expected prompt text');
+    expect(content.text, name).not.toMatch(/[:—–]/);
+    if (!connected) {
+      expect(content.text, name).not.toMatch(
+        /study_progress|tutoring_memory|read_skill_map|save_private_lesson/,
+      );
+    }
+  }
   const codebasePrompt = await client.getPrompt({ name: 'explain_codebase' });
   expect(codebasePrompt.messages[0]?.content).toMatchObject({
     text: expect.stringContaining('Turn this codebase into an interactive lesson'),
@@ -173,9 +203,14 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(notesPrompt.messages[0]?.content).toMatchObject({
     text: expect.stringContaining('lunar phases'),
   });
+  expect(notesPrompt.messages[0]?.content).toMatchObject({
+    text: expect.stringContaining(
+      connected ? 'Use save_private_lesson only if I agree' : 'cannot save answers or progress',
+    ),
+  });
   for (const [name, action] of [
-    ['teach_me', 'diagnostic question'],
-    ['quiz_me', 'practice question'],
+    ['teach_me', 'Adapt to my answers'],
+    ['quiz_me', 'Wait for my answer'],
     ['build_course', 'course_authoring_guide'],
   ] as const) {
     expect(prompts.find((p) => p.name === name)?.arguments).toMatchObject([
@@ -194,9 +229,13 @@ async function expectOnboarding(client: Client, connected: boolean) {
         ? 'course_authoring_guide'
         : connected
           ? 'tutoring_memory'
-          : 'get_started',
+          : 'cannot save answers or progress',
     ]) {
       expect(message.text).toContain(part);
+    }
+    if (name !== 'build_course') {
+      expect(message.text.includes('read_skill_map')).toBe(connected);
+      expect(message.text).toContain('one question at a time');
     }
     expect(message.text).not.toMatch(/[:—]/);
   }
@@ -205,7 +244,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
     text: expect.stringMatching(
       connected
         ? /^Call study_progress.*resume my last/
-        : /^Call sign_up.*study_progress.*resume my last/,
+        : /^Call sign_up.*check my progress.*resume my last/,
     ),
   });
   const prompt = await client.getPrompt({ name: 'get_started' });

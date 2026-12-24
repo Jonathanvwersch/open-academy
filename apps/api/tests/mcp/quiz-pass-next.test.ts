@@ -67,11 +67,9 @@ test('passing episode 2 of a private series points back to unfinished episode 1'
       'save_private_lesson',
     );
     expect(tools.find((tool) => tool.name === 'list_courses')?.description).toContain(
-      'build a private lesson or series on any topic',
+      'Browse the public catalog',
     );
-    expect(client.getInstructions()).toContain(
-      'An obvious first step is to build a private lesson or series on any topic with save_private_lesson',
-    );
+    expect(client.getInstructions()).toContain('For a requested private lesson or series');
     const first = await data(client, 'save_private_lesson', {
       lesson: privateLesson('Episode 1', 1),
     });

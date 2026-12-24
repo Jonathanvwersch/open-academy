@@ -220,7 +220,25 @@ export async function saveSkillDiagnostic(
         existing,
       );
     }
-    const savedProbes = [...diagnosticProbes, ...later];
+    // A resumed chat may have read an older list before acquiring the learner lock.
+    for (const [index, saved] of previous.entries()) {
+      const proposed = diagnosticProbes[index];
+      if (
+        !proposed ||
+        proposed.result !== saved.result ||
+        proposed.demonstrates !== saved.demonstrates ||
+        proposed.help !== saved.help ||
+        proposed.on !== saved.on ||
+        (proposed.spaced !== undefined && proposed.spaced !== saved.spaced) ||
+        proposed.skillIds.length !== saved.skillIds.length ||
+        proposed.skillIds.some((id, i) => id !== saved.skillIds[i])
+      ) {
+        throw new SkillDiagnosticError(
+          'Saved answers differ. Reload this diagnostic with read_skill_map before adding another answer.',
+        );
+      }
+    }
+    const savedProbes = [...previous, ...diagnosticProbes.slice(previous.length), ...later];
     const state: SkillDiagnosticState = {
       topic: input.data.topic,
       courseId:
