@@ -21,6 +21,7 @@ export const publicFeatureModules = {
     'features/reviews/queries.ts',
   ]),
   api: new Set([
+    'features/mcp-apps/resources.ts',
     'features/papers/service.ts',
     'features/tutor/provider.ts',
     'features/tutor/judge-explanation.ts',

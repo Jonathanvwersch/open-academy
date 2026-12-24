@@ -7,14 +7,16 @@
     "build": "tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
     "start": "tsx src/prod.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "vercel:bundle": "tsx scripts/bundle-vercel.mjs",
+    "vercel:bundle": "pnpm widgets:build && tsx scripts/bundle-vercel.mjs",
     "db:generate": "drizzle-kit generate --config drizzle.config.ts",
     "db:migrate": "drizzle-kit migrate --config drizzle.config.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "tsx scripts/db-reset.ts",
     "content:check": "tsx src/content/check.ts",
     "simulate": "tsx scripts/simulate-learners.ts",
-    "vercel:migrate": "tsx scripts/vercel-migrate.ts"
+    "vercel:migrate": "tsx scripts/vercel-migrate.ts",
+    "widgets:build": "node scripts/build-widgets.mjs",
+    "widgets:check": "node scripts/build-widgets.mjs --check"
   },
   "exports": {
     "./content": "./src/content/public.ts"
@@ -38,10 +40,15 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/core": "2.4.0",
+    "@modelcontextprotocol/ext-apps": "2.2.0",
     "@types/node": "26.6.6",
     "drizzle-kit": "0.31.11",
     "esbuild": "0.28.2",
+    "parse5": "8.1.1",
     "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vite-plugin-singlefile": "2.3.4",
     "vitest": "5.1.0"
   }
 }

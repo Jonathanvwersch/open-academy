@@ -19,6 +19,21 @@ await build({
   entryPoints: [resolve(apiRoot, 'src/vercel.ts')],
   outfile: resolve(outputDirectory, 'server.mjs'),
   bundle: true,
+  loader: { '.html': 'text' },
+  plugins: [
+    {
+      name: 'inline-widgets',
+      setup(builder) {
+        // esbuild expands this glob-style require into a static lookup of HTML text imports.
+        builder.onLoad({ filter: /[/\\]mcp-apps[/\\]widget-html\.ts$/ }, ({ path }) => ({
+          resolveDir: dirname(path),
+          contents: `export function readWidgetHtml(name) {
+            return require('./generated/' + name + '.html');
+          }`,
+        }));
+      },
+    },
+  ],
   platform: 'node',
   format: 'esm',
   target: 'node24',
