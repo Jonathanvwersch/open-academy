@@ -1,14 +1,16 @@
 import { randomUUID } from 'node:crypto';
 import { glob, readFile } from 'node:fs/promises';
+import type { CourseDetailPayload } from '@open-academy/engine/api';
 import { wrongAnswerFor } from '@open-academy/engine/internal/simulator/support';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { afterAll, expect, onTestFinished, test } from 'vitest';
 import { parse } from 'yaml';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { paperFiles, users } from '../../src/db/schema.js';
+import { courseReleases, paperFiles, paperPages, users } from '../../src/db/schema.js';
+import { repositoryPath } from '../../src/paths.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 import { studyToolNames } from './tool-names.fixture.js';
@@ -29,7 +31,9 @@ async function openGuest(pack?: Awaited<typeof content>) {
     demo: { ttlHours: 24 },
     tutorProvider: null,
     authClock: () => new Date('2026-01-08T12:00:00Z'),
-    paperFetcher: { fetch: () => readFile('tests/fixtures/papers/fixture-paper-one.pdf') },
+    paperFetcher: {
+      fetch: () => readFile(repositoryPath('tests', 'fixtures', 'papers', 'fixture-paper-one.pdf')),
+    },
   });
   const client = await (await connect(app)).open();
   onTestFinished(() => client.close());
@@ -141,6 +145,7 @@ test('paper tools read a local page and retain notes and the completed summary',
   const paperId = `mcp-paper-${randomUUID()}`;
   pack.papersById.set(paperId, { ...paper, id: paperId });
   onTestFinished(async () => {
+    await db.delete(paperPages).where(eq(paperPages.paperId, paperId));
     await db.delete(paperFiles).where(eq(paperFiles.paperId, paperId));
   });
   const client = await openGuest(pack);
@@ -162,7 +167,9 @@ test('paper tools read a local page and retain notes and the completed summary',
 
 test('project tools accept local verifier results and report completion', async () => {
   const client = await openGuest();
-  const results = JSON.parse(await readFile('tests/fixtures/project-results.json', 'utf8'));
+  const results = JSON.parse(
+    await readFile(repositoryPath('tests', 'fixtures', 'project-results.json'), 'utf8'),
+  );
   const projectId = results.project;
   expect(await data(client, 'read_project', { projectId })).toMatchObject({
     project: { id: projectId },
@@ -177,7 +184,7 @@ test('project tools accept local verifier results and report completion', async 
 });
 
 async function courseFiles() {
-  const cwd = 'tests/fixtures/content';
+  const cwd = repositoryPath('tests', 'fixtures', 'content');
   const files: Record<string, string> = {};
   for await (const path of glob('**/*.yaml', { cwd })) {
     files[path] = await readFile(`${cwd}/${path}`, 'utf8');
@@ -247,6 +254,13 @@ test('guests can draft but only signed-in authors can extend, publish and reques
     courseId,
     topicIds: ['extra-vectors'],
   });
+  const { units }: Pick<CourseDetailPayload, 'units'> = await data(author, 'course_progress', {
+    courseId,
+  });
+  expect(units.flatMap((unit) => unit.topics)).toContainEqual(
+    expect.objectContaining({ conceptId: 'extra-vectors' }),
+  );
+
   const saved = await data(author, 'save_course_draft', draft);
   const { approvalUrl } = await data(author, 'publish_course', saved);
   expect(approvalUrl).toContain(`/api/drafts/${saved.id}/preview/${saved.revision}`);
@@ -258,4 +272,9 @@ test('guests can draft but only signed-in authors can extend, publish and reques
   expect(
     await data(author, 'submit_course_to_catalog', { id: saved.id, version: saved.revision }),
   ).toEqual({ requested: true, version: saved.revision });
+  const [release] = await db
+    .select({ catalogRequested: courseReleases.catalogRequested })
+    .from(courseReleases)
+    .where(and(eq(courseReleases.draftId, saved.id), eq(courseReleases.version, saved.revision)));
+  expect(release?.catalogRequested).toBe(true);
 });
