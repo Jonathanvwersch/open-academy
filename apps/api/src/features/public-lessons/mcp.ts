@@ -138,7 +138,7 @@ export function createPublicLessonsMcp(
           },
         },
       );
-      captureToolNames(server, toolNames);
+      configureToolDiscovery(server, toolNames);
       const security = {
         securitySchemes: study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
       };
@@ -385,11 +385,27 @@ export function createPublicLessonsMcp(
   };
 }
 
-function captureToolNames(server: McpServer, names: string[]) {
+const alwaysLoad = new Set([
+  'get_started',
+  'tutoring_memory',
+  'read_skill_map',
+  'save_skill_diagnostic',
+  'update_skill_evidence',
+  'study_progress',
+  'current_lesson',
+  'next_activity',
+  'submit_answer',
+]);
+
+function configureToolDiscovery(server: McpServer, names: string[]) {
   const register = server.registerTool.bind(server);
   server.registerTool = ((...args: Parameters<McpServer['registerTool']>) => {
     const name = args[0];
     if (typeof name === 'string' && !names.includes(name)) names.push(name);
+    if (alwaysLoad.has(name)) {
+      const config = args[1];
+      args[1] = { ...config, _meta: { ...config._meta, 'anthropic/alwaysLoad': true } };
+    }
     return register(...args);
   }) as McpServer['registerTool'];
 }

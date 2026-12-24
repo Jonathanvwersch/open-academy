@@ -6,7 +6,10 @@ import { createApp } from '../../app.js';
 import type { Database } from '../../db/client.js';
 import * as authorization from './authorization.js';
 
-async function discover(access: 'public' | 'guest' | 'signed-in') {
+async function discover(
+  access: 'public' | 'guest' | 'signed-in',
+  mode: 'legacy' | { pin: '2026-07-28' } = 'legacy',
+) {
   const study = access !== 'public';
   const path = study ? '/api/mcp/study' : '/api/mcp';
   const app = createApp({ db: {} as Database, demo: { ttlHours: 24 }, tutorProvider: null });
@@ -19,7 +22,10 @@ async function discover(access: 'public' | 'guest' | 'signed-in') {
     clientName: 'discovery-test',
     publishedCourseIds: [],
   });
-  const client = new Client({ name: 'discovery-test', version: '1.0' });
+  const client = new Client(
+    { name: 'discovery-test', version: '1.0' },
+    { versionNegotiation: { mode } },
+  );
   try {
     await client.connect(
       new StreamableHTTPClientTransport(new URL(path, 'http://localhost'), {
@@ -33,6 +39,18 @@ async function discover(access: 'public' | 'guest' | 'signed-in') {
     await client.close();
   }
 }
+
+const coreTools = new Set([
+  'current_lesson',
+  'get_started',
+  'next_activity',
+  'read_skill_map',
+  'save_skill_diagnostic',
+  'study_progress',
+  'submit_answer',
+  'tutoring_memory',
+  'update_skill_evidence',
+]);
 
 const widgets = new Map([
   ['start_lesson_quiz', 'ui://open-academy/quiz.html'],
@@ -52,7 +70,7 @@ function checkDiscovery(
   for (const { name, title, description, annotations, _meta } of list.tools) {
     expect(description?.trim(), name).toBeTruthy();
     expect(`${title} ${description}`, name).not.toMatch(/[:—–]/);
-    expect(_meta?.['anthropic/alwaysLoad'], name).toBeUndefined();
+    expect(_meta?.['anthropic/alwaysLoad'], name).toBe(coreTools.has(name) ? true : undefined);
     if (annotations?.readOnlyHint) {
       expect(annotations, name).toMatchObject({
         destructiveHint: false,
@@ -76,24 +94,30 @@ function checkDiscovery(
   };
 }
 
-test('/api/mcp advertises the seven public tools without authentication', async () => {
-  expect(checkDiscovery(await discover('public'), publicToolNames, false)).toEqual({
-    result: 10_782,
-    tools: 10_772,
-    instructions: 2_269,
-  });
-});
+test.each(['legacy', { pin: '2026-07-28' }] as const)(
+  '/api/mcp keeps all seven public tools and hints only get_started (%j)',
+  async (mode) => {
+    expect(checkDiscovery(await discover('public', mode), publicToolNames, false)).toEqual({
+      result: mode === 'legacy' ? 10_810 : 10_955,
+      tools: 10_800,
+      instructions: 2_269,
+    });
+  },
+);
 
-test('/api/mcp/study advertises the same 65 tools and instructions to guests and accounts', async () => {
-  const guest = await discover('guest');
-  const account = await discover('signed-in');
-  expect(account).toEqual(guest);
-  expect(checkDiscovery(guest, studyToolNames, true)).toEqual({
-    result: 104_468,
-    tools: 104_458,
-    instructions: 5_826,
-  });
-});
+test.each(['legacy', { pin: '2026-07-28' }] as const)(
+  '/api/mcp/study preserves all 65 tools, OAuth and widgets with nine preload hints (%j)',
+  async (mode) => {
+    const guest = await discover('guest', mode);
+    const account = await discover('signed-in', mode);
+    expect(account).toEqual(guest);
+    expect(checkDiscovery(guest, studyToolNames, true)).toEqual({
+      result: mode === 'legacy' ? 104_720 : 104_865,
+      tools: 104_710,
+      instructions: 5_826,
+    });
+  },
+);
 
 test('study discovery flags conditional writes and irreversible actions', async () => {
   const { list } = await discover('signed-in');
