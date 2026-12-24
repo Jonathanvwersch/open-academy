@@ -22,11 +22,14 @@ await build({
   loader: { '.html': 'text' },
   plugins: [
     {
-      name: 'inline-widget',
+      name: 'inline-widgets',
       setup(builder) {
-        // Replace the local Node filesystem reader with the static widget itself.
-        builder.onResolve({ filter: /^\.\/widget-html\.js$/ }, ({ resolveDir }) => ({
-          path: resolve(resolveDir, 'generated/smoke.html'),
+        // esbuild expands this glob-style require into a static lookup of HTML text imports.
+        builder.onLoad({ filter: /[/\\]mcp-apps[/\\]widget-html\.ts$/ }, ({ path }) => ({
+          resolveDir: dirname(path),
+          contents: `export function readWidgetHtml(name) {
+            return require('./generated/' + name + '.html');
+          }`,
         }));
       },
     },
