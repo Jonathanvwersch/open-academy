@@ -10,6 +10,7 @@ import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { attempts, sessionActivities, studySessions } from '../../src/db/schema.js';
+import { classify, gradedReview } from '../../src/features/mcp-apps/widgets/review-data.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -62,6 +63,7 @@ test('mixed review returns one public question ahead and refills it with each su
   ]);
   try {
     const first = await data(client, 'next_activity', { sessionId });
+    expect(classify(first).type).toBe('review');
     expect(first).toMatchObject({
       stage: 'question',
       question: { id: 'sl-check-target' },
@@ -78,6 +80,7 @@ test('mixed review returns one public question ahead and refills it with each su
     expect(await attemptsForActivity()).toHaveLength(0);
 
     const second = await data(client, 'submit_answer', { target: first.target, answer: 'a' });
+    expect(gradedReview(second)?.nextReview?.target).toEqual(second.target);
     expect(second).toMatchObject({
       saved: true,
       status: 'graded',

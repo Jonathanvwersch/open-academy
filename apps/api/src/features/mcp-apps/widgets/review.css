@@ -1,0 +1,21 @@
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary, inherit);
+}
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+[data-outcome="correct"] {
+  color: var(--color-text-success, light-dark(#166641, #81dfb5));
+}
+[data-outcome="incorrect"] {
+  color: var(--color-text-warning, light-dark(#904202, #ffc381));
+}
+button:not([aria-pressed]) {
+  margin-top: 0.25rem;
+  background: var(--color-text-primary, CanvasText);
+  color: var(--color-background-primary, Canvas);
+}

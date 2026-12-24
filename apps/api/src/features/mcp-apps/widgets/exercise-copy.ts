@@ -1,6 +1,17 @@
 import katex from 'katex';
 
 export const ui = {
+  loadingReview: 'Loading review…',
+  unavailableReview: 'Reopen the activity in chat.',
+  activity: 'Study activity',
+  resume: 'Continue with my current study activity in chat.',
+  resumeReview: 'Continue with my reviews.',
+  nextReview: 'Next review',
+  retryReview: 'Try again',
+  continue: 'Continue',
+  incorrect: 'Incorrect',
+  solution: 'Solution',
+  selfCheck: 'Check your answer against the criteria and submit again.',
   unavailable: 'Quiz unavailable. Reopen the lesson quiz in chat.',
   retry: 'Could not confirm the result. Try again or resume in chat.',
   progress: 'Quiz progress',
@@ -68,4 +79,32 @@ export function rich<K extends keyof HTMLElementTagNameMap>(tag: K, text: string
     }
   }
   return node;
+}
+
+export const stageLabels = new Map([
+  ['read', 'Lesson reading'],
+  ['lesson_walkthrough', 'Lesson walkthrough'],
+  ['lesson_question', 'Lesson check'],
+  ['lesson_review', 'Lesson review'],
+  ['lesson_quiz_ready', 'Lesson quiz ready'],
+  ['lesson_quiz', 'Lesson quiz'],
+  ['lesson_quiz_finished', 'Lesson quiz finished'],
+  ['lesson_completed', 'Lesson complete'],
+  ['lesson_step_finished', 'Lesson step complete'],
+  ['explain_it_ready', 'Ready to explain'],
+  ['explain_it', 'Explain it'],
+  ['final_answer_saved', 'Answer saved'],
+  ['question', 'Practice question'],
+  ['reviews_paused', 'Reviews paused'],
+  ['session_complete', 'Session complete'],
+  ['session_ended', 'Session ended'],
+  ['course_complete', 'Course complete'],
+  ['timed_quiz_offer', 'Timed quiz available'],
+  ['timed_quiz', 'Timed quiz'],
+  ['lab', 'Lab'],
+  ['paper', 'Paper reading'],
+]);
+
+export function stageLabel(stage?: string) {
+  return stageLabels.get(stage ?? '') ?? ui.activity;
 }

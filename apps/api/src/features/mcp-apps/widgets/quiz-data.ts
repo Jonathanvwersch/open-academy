@@ -1,16 +1,8 @@
 import { z } from 'zod';
 
+import { exercise } from './exercise.js';
+
 const id = z.string().min(1);
-const option = z.object({ id, text: z.string(), label: z.string().optional() });
-const exercise = z.object({
-  type: id,
-  prompt: id,
-  code: z.string().optional(),
-  options: z.array(option).optional(),
-  multi: z.boolean().optional(),
-  rubric: z.array(z.object({ id, criterion: id })).optional(),
-  fix_options: z.array(option).optional(),
-});
 const lesson = { conceptId: id, activityId: id };
 const target = z.strictObject({ ...lesson, kind: z.literal('lesson_quiz'), itemId: id });
 const turn = z
@@ -73,19 +65,3 @@ export const review = z.object({
     }),
   ),
 });
-
-export function answerFor(question: Turn['question'], selected: string[], input: string) {
-  const value = input.trim();
-  switch (question.type) {
-    case 'mc':
-      return question.multi ? selected : selected[0];
-    case 'debug':
-      return { line: Number(value), fixId: selected[0] };
-    case 'explain':
-      return { text: value, metCriteria: selected };
-    case 'numeric':
-      return Number.isFinite(Number(value)) ? Number(value) : value;
-    default:
-      return value;
-  }
-}
