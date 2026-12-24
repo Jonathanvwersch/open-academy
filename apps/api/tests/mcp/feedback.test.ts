@@ -19,7 +19,7 @@ const statsToken = `stats-${randomUUID()}`;
 process.env.STATS_TOKEN = statsToken;
 const feedbackSentences = [
   'Save feedback the learner asked to pass on about Open Academy.',
-  'Call this when the learner gives feedback, reports a problem, asks for something that does not exist, or says they want this passed on.',
+  'Use only when the learner asks to send a report, suggestion or other feedback to the Open Academy team. Check recorded before saying it was saved.',
   'Set source to explicit.',
   'Include a short summary of the learner’s feedback. You may include a brief quote the learner asked you to pass on.',
   "Report each issue once and then carry on with the learner's task.",

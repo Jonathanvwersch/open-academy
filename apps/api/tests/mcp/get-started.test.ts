@@ -68,7 +68,7 @@ test('the study route returns get_started from tools/list, prompts/list and prom
       destructiveHint: true,
     });
     expect(tools.find((tool) => tool.name === 'save_skill_diagnostic')?.annotations).toMatchObject({
-      destructiveHint: false,
+      destructiveHint: true,
     });
     const started = await client.callTool({ name: 'get_started', arguments: {} });
     expect(started.isError).not.toBe(true);

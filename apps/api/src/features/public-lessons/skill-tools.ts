@@ -1,9 +1,10 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
+import { read, update } from '../mcp-tool-annotations.js';
 import { saveSkillDiagnosticInputSchema } from './skill-diagnostic-schema.js';
 import { presentSkillMapResult } from './skill-map-mcp.js';
 import type { StudyAccess } from './study-activity.js';
-import { read, studyTool, update, write } from './study-tool-registry.js';
+import { studyTool } from './study-tool-registry.js';
 
 const skillId = z
   .string()
@@ -55,16 +56,16 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
   tool(
     'save_skill_diagnostic',
     'Save a skill diagnostic',
-    `Save the learner’s quick-session diagnostic so Academy can place starting mastery before teaching. Send 4 to 10 sub-skills and the diagnostic answers the learner has given so far. ${diagnosticIdFormat} Each answer names the sub-skills it tests, the level a correct unaided answer demonstrates (1-5), result (correct, incorrect, or unknown), and help. help is required. Diagnostic answers use help none. Start with the first question at 1 or 2. A later question can be easier on a new sub-skill, or on the same sub-skill after a miss or unknown. Do not ask an easier question when every named sub-skill already had a correct answer at a harder level. Save each answer with the full probes list. Normally set complete after 3 to 5 questions. If all answers so far are unknown or incorrect, stop the diagnostic after the first miss and teach immediately with a worked example. The tool completes automatically in that case. Show the returned 0-5 map and follow its guidance. Mention in passing that they can ask for a full course or switch skills anytime. Do not claim a higher level than the map reports. After each later practice answer, call update_skill_evidence to update mastery and spaced review. Set topicId when a sub-skill is a published topic so placement will not ask it again. Passing diagnosticId continues the same diagnostic.`,
+    `Save a quick chat diagnostic to place starting mastery before teaching. Use start_placement for a course placement test. Send a topic and 4 to 10 sub-skills. ${diagnosticIdFormat} Link published sub-skills with topicId to avoid retesting. Begin at level 1 or 2. Each probe gives skillIds, demonstrates from 1 to 5, result and help set to none. Ask easier questions on new skills or after a miss. Reuse the returned diagnosticId with the full probes list after each answer. It replaces prior diagnostic answers. Normally set complete after 3 to 5 questions. If all answers so far are unknown or incorrect, stop the diagnostic after the first miss. It completes automatically. Show the returned 0-5 map and teach with a worked example. Use update_skill_evidence for later practice.`,
     saveSkillDiagnosticInputSchema() as unknown as z.ZodObject,
-    write,
+    update,
     async (learner, body) =>
       presentSkillMapResult(await learner.saveSkillDiagnostic({ body }), 'save'),
   );
   tool(
     'update_skill_evidence',
     'Update skill levels from practice',
-    `Update the learner’s mastery levels and spaced-review schedule after they answer a practice or review question in a quick session. Chat practice updates their saved skill map only when you call this tool. ${evidenceIdFormat} Each probe requires skillIds, demonstrates (1-5), result (correct, incorrect, or unknown), and help (none, hint, or explanation). Optional on is YYYY-MM-DD. When omitted, Academy uses today in the learner timezone. Optional spaced is true for a spaced review. Optional phase is practice or review and defaults to practice. A rise needs two correct answers at the new level, one of them unaided and either on a later day or spaced. A hint caps the award at 3 and an explanation caps it at 2. A poor review lowers the level by one. Show the returned map and its teachingMode. After an unknown or incorrect answer at levels 0 to 3, stop quizzing. Explain the missed step plainly and show a worked example before asking another question. Do not claim a rise the result did not report.`,
+    `Update the learner’s mastery levels and spaced-review schedule after they answer a practice or review question in a quick session. Use the diagnosticId of a completed save_skill_diagnostic result. Send only new probes to avoid recording an answer twice. Chat practice updates their saved skill map only when you call this tool. ${evidenceIdFormat} Each probe requires skillIds, demonstrates (1-5), result (correct, incorrect, or unknown), and help (none, hint, or explanation). Optional on is YYYY-MM-DD. When omitted, Academy uses today in the learner timezone. Optional spaced is true for a spaced review. Optional phase is practice or review and defaults to practice. A rise needs two correct answers at the new level, one of them unaided and either on a later day or spaced. A hint caps the award at 3 and an explanation caps it at 2. A poor review lowers the level by one. Show the returned map and its teachingMode. After an unknown or incorrect answer at levels 0 to 3, stop quizzing. Explain the missed step plainly and show a worked example before asking another question. Do not claim a rise the result did not report.`,
     z.strictObject({
       diagnosticId: z.uuid(),
       probes: z.array(evidenceProbe).min(1).max(8),
@@ -76,7 +77,7 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
   tool(
     'read_skill_map',
     'Read a skill map',
-    'Read a saved quick-session diagnostic, or the 0-5 skill map for a course. Omit every argument to read the active course, or the latest saved diagnostic when no course is active. An empty map is returned when nothing is saved yet. Use the same scale as a quick session. 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, 5 can teach it or handle an edge case. diagnosticId, courseId, and topic use the saved ids. courseId ignores case and surrounding spaces.',
+    'Check prior knowledge without starting a test. Pass diagnosticId for a saved quick session, topic for a matching diagnostic or courseId for a course skill map. Omit every argument to read the active course, or the latest saved diagnostic when no course is active. An empty map is returned when nothing is saved yet. Use the same scale as a quick session. 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, 5 can teach it or handle an edge case. Course IDs ignore case and surrounding spaces. Use course_progress for completion and next lessons.',
     z.strictObject({
       diagnosticId: z.uuid().optional(),
       courseId: z.string().trim().min(1).max(80).optional(),

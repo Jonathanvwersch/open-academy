@@ -53,9 +53,13 @@ test('course readiness normalizes a course id and points unknown courses to list
     const readiness = tools.find((tool) => tool.name === 'course_readiness')?.description ?? '';
     const courseProgress = tools.find((tool) => tool.name === 'course_progress')?.description ?? '';
     const studyProgress = tools.find((tool) => tool.name === 'study_progress')?.description ?? '';
-    expect(readiness).toContain('Unstarted enrollments are enrolled rather than active.');
-    expect(courseProgress).toContain('Unstarted enrollments are enrolled rather than active');
-    expect(studyProgress).toContain('Unstarted enrollments are enrolled rather than active.');
+    for (const description of [readiness, courseProgress, studyProgress]) {
+      expect(description).toContain('An enrollment with no work started appears as enrolled.');
+      expect(description).toContain('initialize enrollments');
+    }
+    expect(readiness).toContain('entry skills');
+    expect(courseProgress).toContain('recommended next lesson');
+    expect(studyProgress).toContain('reviews for due work');
     expect(
       `${evidence} ${readiness} ${courseProgress} ${studyProgress} ${unknownCourseMessage}`,
     ).not.toMatch(/[:—–]/);
