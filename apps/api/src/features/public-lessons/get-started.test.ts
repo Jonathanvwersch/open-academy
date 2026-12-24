@@ -137,7 +137,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
     });
     expect(tools.find((tool) => tool.name === 'save_skill_diagnostic')?.annotations).toMatchObject({
       readOnlyHint: false,
-      destructiveHint: false,
+      destructiveHint: true,
     });
     expect(tools.find((tool) => tool.name === 'get_practice_hint')?.annotations).toMatchObject({
       readOnlyHint: false,

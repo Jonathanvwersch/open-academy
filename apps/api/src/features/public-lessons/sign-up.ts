@@ -1,14 +1,9 @@
 import { cursorInstallUrl, vscodeInstallUrl } from '@academy/shared/mcp-install';
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
+import { read as annotations } from '../mcp-tool-annotations.js';
 import { studyPath } from './authorization.js';
 
-const annotations = {
-  readOnlyHint: true,
-  destructiveHint: false,
-  idempotentHint: true,
-  openWorldHint: false,
-};
 const signUpOutput = z.object({
   signedIn: z.boolean().optional(),
   studyUrl: z.url().optional(),
@@ -77,8 +72,8 @@ export function registerSignUpTool(
     {
       title: account ? 'Sign up or confirm your account' : 'Sign up to save progress',
       description: account
-        ? 'Confirm this connection already belongs to a Google account, or return the link a guest needs to create one. Guests can save course drafts. A first sign-in keeps those drafts. After a guest signs in, they must reconnect this app so it uses their account.'
-        : 'Return the study connection, one-click Cursor and VS Code install links, and the web sign-up page. Call this when the learner asks to save progress, resume later, or create a course. No sign-in is required.',
+        ? 'Check whether this study connection is signed in with Google. Guests get a browser link to sign in or create an account. A first sign-in keeps guest progress and drafts. Ask the learner to reconnect afterward. This call alone leaves the account unchanged.'
+        : 'Get the study connection, Cursor and VS Code install links and web sign-up page when the learner wants to save progress, resume later or create a course. This returns links only. The learner can connect as a guest or sign in through the browser.',
       inputSchema: z.strictObject({}),
       outputSchema: signUpOutput,
       annotations,

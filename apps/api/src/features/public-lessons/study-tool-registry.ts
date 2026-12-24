@@ -3,6 +3,7 @@ import type { EngineLearner, EngineResult } from '@open-academy/engine';
 import { onScreenOptions, screenChoices } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { withAppUi } from '../mcp-apps/resources.js';
+import type { read } from '../mcp-tool-annotations.js';
 import type { StudyAccess } from './study-activity.js';
 import { guidedResult } from './tutoring.js';
 
@@ -21,14 +22,6 @@ function labeledChoices(value: unknown[], exerciseId: string) {
     ...(option && typeof option === 'object' ? option : { text: option }),
   }));
 }
-export const read = {
-  readOnlyHint: true,
-  destructiveHint: false,
-  idempotentHint: true,
-  openWorldHint: false,
-};
-export const write = { ...read, readOnlyHint: false, idempotentHint: false };
-export const update = { ...write, destructiveHint: true };
 
 function toolResult(result: EngineResult) {
   // Store records can contain the anonymous browser credential as userId. Return learner-facing data only.

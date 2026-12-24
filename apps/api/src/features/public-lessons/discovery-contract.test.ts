@@ -46,8 +46,17 @@ function checkDiscovery(
   study: boolean,
 ) {
   expect(list.tools.map(({ name }) => name).sort()).toEqual(names);
-  for (const { name, description, _meta } of list.tools) {
+  for (const { name, title, description, annotations, _meta } of list.tools) {
     expect(description?.trim(), name).toBeTruthy();
+    expect(`${title} ${description}`, name).not.toMatch(/[:—–]/);
+    expect(_meta?.['anthropic/alwaysLoad'], name).toBeUndefined();
+    if (annotations?.readOnlyHint) {
+      expect(annotations, name).toMatchObject({
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      });
+    }
     expect(_meta?.securitySchemes, name).toEqual(
       study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
     );
@@ -66,8 +75,8 @@ function checkDiscovery(
 
 test('/api/mcp advertises the seven public tools without authentication', async () => {
   expect(checkDiscovery(await discover('public'), publicToolNames, false)).toEqual({
-    result: 10_877,
-    tools: 10_867,
+    result: 10_812,
+    tools: 10_802,
     instructions: 2_455,
   });
 });
@@ -77,10 +86,55 @@ test('/api/mcp/study advertises the same 65 tools and instructions to guests and
   const account = await discover('signed-in');
   expect(account).toEqual(guest);
   expect(checkDiscovery(guest, studyToolNames, true)).toEqual({
-    result: 99_479,
-    tools: 99_469,
+    result: 104_501,
+    tools: 104_491,
     instructions: 12_033,
   });
+});
+
+test('study discovery flags conditional writes and irreversible actions', async () => {
+  const { list } = await discover('signed-in');
+  const tools = new Map(list.tools.map((tool) => [tool.name, tool]));
+  for (const name of [
+    'study_progress',
+    'course_progress',
+    'course_readiness',
+    'current_lesson',
+    'timed_quiz_status',
+    'practice_lesson_step',
+    'start_course',
+    'finish_timed_quiz',
+  ]) {
+    expect(tools.get(name)?.annotations, name).toEqual({
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: true,
+      openWorldHint: false,
+    });
+  }
+  for (const name of ['placement_question', 'publish_course', 'read_paper', 'read_paper_page']) {
+    expect(tools.get(name)?.annotations, name).toEqual({
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: name === 'read_paper_page',
+    });
+  }
+  for (const name of ['delete_draft', 'submit_course_to_catalog']) {
+    expect(tools.get(name)?.annotations, name).toEqual({
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: true,
+      openWorldHint: true,
+    });
+  }
+  for (const name of ['start_timed_quiz', 'retake_timed_quiz']) {
+    expect(tools.get(name)?.description, name).toContain('confirmed');
+    expect(tools.get(name)?.description, name).toContain('explicitly says they are ready');
+  }
+  expect(tools.get('finish_timed_quiz')?.description).toContain(
+    'Before expiry, unanswered questions block finishing',
+  );
 });
 
 test('offline routing cases reference only tools in the study registry', async () => {

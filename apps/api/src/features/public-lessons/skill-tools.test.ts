@@ -91,7 +91,7 @@ test.each(['unknown', 'incorrect'])(
         tools.find((tool) => tool.name === 'save_skill_diagnostic')?.annotations,
       ).toMatchObject({
         readOnlyHint: false,
-        destructiveHint: false,
+        destructiveHint: true,
       });
 
       const missingTopic = await client.callTool({ name: 'save_skill_diagnostic', arguments: {} });

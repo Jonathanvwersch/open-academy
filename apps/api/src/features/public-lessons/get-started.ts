@@ -1,12 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
+import { read as annotations } from '../mcp-tool-annotations.js';
 
-const annotations = {
-  readOnlyHint: true,
-  destructiveHint: false,
-  idempotentHint: true,
-  openWorldHint: false,
-};
 const output = z.object({ script: z.string() });
 
 const learningTrigger =
@@ -153,7 +148,7 @@ export function registerGetStarted(
       description: [
         learningTrigger,
         'Also start here on first connection or when the learner asks what Open Academy can do.',
-        'Returns a short onboarding script instead of a raw tool list.',
+        'Returns a short onboarding script. Reading it starts no session and saves no progress.',
         'An obvious first step is to build a private lesson or series on any topic, or browse the catalog.',
         'If they already named a topic, the script skips the starter menu.',
         connected

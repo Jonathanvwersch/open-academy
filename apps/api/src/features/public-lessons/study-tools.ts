@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineResult } from '@open-academy/engine';
 import { studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
+import { idempotentUpdate, idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
 import { currentLesson } from './current-lesson.js';
 import { applyEmptyReviewsGuidance } from './empty-reviews.js';
 import { presentLessonQuiz } from './lesson-quiz-turn.js';
@@ -16,7 +17,7 @@ import {
   presentCourseReadiness,
   presentStudyProgress,
 } from './study-progress-view.js';
-import { read, studyTool, update, write } from './study-tool-registry.js';
+import { studyTool } from './study-tool-registry.js';
 import { applyUnstartedStudy } from './unstarted-study.js';
 
 const id = z.string().min(1).max(256);
@@ -34,15 +35,15 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'choose_active_course',
     'Choose the active course',
-    'Select the learner’s active course by ID. Follow the returned next step when the learner is ready to study.',
+    'Switch the learner’s preferred course by courseId from course_progress. This can also refresh enrollment and completion status. Follow the returned next action when ready to study. Use start_course to enroll from the beginning or set_course_enrollment to pause or resume.',
     z.strictObject({ courseId: id }),
-    { ...update, idempotentHint: true },
+    idempotentUpdate,
     chooseActiveCourse,
   );
   tool(
     'replan_session',
     'Adjust a session',
-    'Replan the remaining activities using the requested time budget.',
+    'When the learner has more or less time today, pass the sessionId from next_activity and remainingBudgetMinutes from 0 to 600. This replaces planned activities and returns the updated list with new IDs. Completed and in-progress work stays intact. Standalone topics, quiz follow-ups and explicitly requested review sessions keep their plans. Use update_study_settings for recurring changes.',
     z.strictObject({ sessionId: rowId, remainingBudgetMinutes: z.int().min(0).max(600) }),
     update,
     (l, { sessionId, remainingBudgetMinutes }) =>
@@ -51,9 +52,9 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'course_progress',
     'View progress by course',
-    'Show completed and total topics for every course, including unstarted and paused courses. Supply a course ID to see progress by unit and topic, including the 0-5 skill map when any topic has a demonstrated level. The course ID ignores case and surrounding spaces. Unstarted enrollments are enrolled rather than active, and nextStep says what to do. When a lesson remains, nextLesson names the next topic and next names the tool to call.',
+    'Compare completed and total topics across courses, including paused and unstarted courses. Supply a courseId for units, topic progress, available skill levels and the recommended next lesson. IDs ignore case and surrounding spaces. An enrollment with no work started appears as enrolled. This can initialize enrollments, mark courses complete or reopen them as progress changes. Use course_readiness for prerequisites alone or study_progress for today’s plan.',
     z.strictObject({ courseId: id.optional() }),
-    read,
+    idempotentUpdate,
     async (l, { courseId }) => {
       const result = await presentCourseProgress(l, courseId);
       return courseId ? result : applyUnstartedStudy(l, 'courses', result, access.listDrafts);
@@ -62,44 +63,44 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'update_study_settings',
     'Update study settings',
-    'Set study minutes for the specified weekdays or the time allowance for future quizzes. Other days and settings keep their values.',
+    'Save recurring study minutes for one or more weekdays, a quizTimeMultiplier from 1 to 5 for future timed quizzes, or both. Returns the updated settings. Other days and running quiz deadlines stay unchanged. Use replan_session to adjust only today’s remaining work.',
     z.strictObject({
       dailyMinutes: z.partialRecord(z.enum(studyDays), z.int().min(5).max(600)).optional(),
       quizTimeMultiplier: z.number().min(1).max(5).optional(),
     }),
-    { ...update, idempotentHint: true },
+    idempotentUpdate,
     (l, body) => l.saveSettings({ body }),
   );
   tool(
     'set_course_enrollment',
     'Pause or resume a course',
-    'Change an existing enrollment while retaining its saved progress.',
+    'Pause or resume an existing enrollment using the courseId from course_progress. Set status to paused to leave the course out of the study plan or active to include it again. This clears any enrollment completion date but keeps topic progress. Returns the course ID and new status. Use start_course for a new enrollment or choose_active_course to switch courses.',
     z.strictObject({ courseId: id, status: z.enum(['active', 'paused']) }),
-    { ...update, idempotentHint: true },
+    idempotentUpdate,
     (l, { courseId, status }) => l.setEnrollment({ courseId, body: { status } }),
   );
   tool(
     'set_study_focus',
     'Change study focus',
-    'Focus the plan on a subject, or supply null to study across enrolled subjects.',
+    'Save a subjectId to focus future study, or pass null to include all enrolled subjects. This also replaces planned activities in the active session and returns the saved focusSubjectId. Use replan_session for a one-time change to the minutes left.',
     z.strictObject({ subjectId: id.nullable() }),
-    { ...update, idempotentHint: true },
+    update,
     (l, body) => l.setFocus({ body }),
   );
   tool(
     'course_readiness',
     'Check course prerequisites',
-    'Read the course syllabus, entry skills and existing learner evidence. Unstarted enrollments are enrolled rather than active. Offer a linked refresher before starting if requested.',
+    'Check a courseId against the learner’s existing evidence before choosing where to start. Returns the syllabus, entry skills and progress without starting a placement test. An enrollment with no work started appears as enrolled. This can initialize enrollments, complete courses or reopen them. Use course_progress for a recommended next step.',
     z.strictObject({ courseId: id }),
-    read,
+    idempotentUpdate,
     (l, { courseId }) => presentCourseReadiness(l, courseId),
   );
   tool(
     'study_topic',
     'Practise one published topic',
-    'Start or reopen one published topic without enrolling in a course. Call this when the learner asks to learn or practise one published topic. This defaults to teaching. Use its sessionId with current_lesson to read the step and next_activity with lessonMode set to check when the learner is ready.',
+    'Start or reopen a standalone session for one published topic without enrolling. Pass the lessonId from list_lessons as topicId and keep the returned sessionId for current_lesson and next_activity. This can repair stale questions and complete a previously passed activity. Teach first and set lessonMode to check only when the learner is ready. Use read_lesson for text alone or next_activity to follow the study plan.',
     z.strictObject({ topicId: id, returnCourse: id.optional(), lessonMode }),
-    { ...write, idempotentHint: true },
+    update,
     async (l, { topicId, returnCourse, lessonMode }) => {
       const started = await l.createSession({ body: { standaloneTopic: topicId, returnCourse } });
       return started.status >= 400
@@ -114,13 +115,13 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'study_progress',
     'View study progress',
-    'Call this when a returning learner starts a study chat, asks what is due, or wants to pick up where they left off. An obvious first step for a new learner is to build a private lesson or series on any topic with save_private_lesson, or browse the catalog with list_courses. It covers courses, skill maps, due reviews, and saved private lessons or drafts. Read this learner’s study plan, progress, due reviews, settings, course enrollments, or the 0-5 skill map. The plan and reviews views share one due-review count and include due and overdue private-lesson reviews in privateLessons. Open one with open_draft. The skills view includes each level, any recent drop or rise, and the teachingMode to use. When no course is active, it returns the latest saved diagnostic or an empty map. When no course is enrolled, it surfaces unpublished course drafts and saved skill diagnostics instead of a catalog default. nextStep is a short recommendation. Unstarted enrollments are enrolled rather than active. The plan view includes nextLesson and next when a topic is ready to study.',
+    'Use when a returning learner starts a study chat, asks what is due or wants to pick up where they left off. The default view summarizes progress. Use plan for today’s next step or reviews for due work. Both include due private lessons to open with open_draft. Other views cover the week, map, courses, skills and settings. Some views can initialize enrollments, complete courses or reopen them. An enrollment with no work started appears as enrolled. Use course_progress for one course or course_readiness for prerequisites. With no enrollment, look for saved private lessons or drafts, or build a private lesson or series on any topic with save_private_lesson.',
     z.strictObject({
       view: z
         .enum(['plan', 'week', 'map', 'progress', 'reviews', 'courses', 'settings', 'skills'])
         .default('progress'),
     }),
-    read,
+    idempotentUpdate,
     async (l, { view }) => {
       const result = await presentStudyProgress(l, view, access.duePrivateLessons);
       const presented = view === 'skills' ? presentSkillMapResult(result) : result;
@@ -133,19 +134,19 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'current_lesson',
     'Read the current lesson',
-    'Use first when the learner asks to read, explain or learn their current lesson. Returns the lesson goal and ordered section roadmap or one section at a time. Call without a section for the roadmap, then use the numbered sections to teach. Does not start a session or submit an answer.',
+    'Inspect the lesson in an existing session without starting one or submitting an answer. Omit section for the goal, saved steps and roadmap, then use one-based step and section numbers for the text. Loading saved work can replace or remove stale lesson questions and quiz items. Use read_lesson for text by ID or next_activity to open the current turn.',
     z.strictObject({
       sessionId: rowId.optional(),
       step: z.int().positive().optional(),
       section: z.int().positive().optional(),
     }),
-    read,
+    idempotentUpdate,
     currentLesson,
   );
   tool(
     'next_activity',
     'Continue studying',
-    'Start or resume study. If submit_answer already returned a question, use it directly. For a lesson this defaults to teaching. Use current_lesson to work through the authored sections and worked example. Set lessonMode to check only when the learner is ready for the recorded question or explicitly asks to skip ahead. Follow the returned next action at stage boundaries. This returns Explain it separately from the quiz.',
+    'Start or resume planned study, or pass sessionId to continue a specific session. This can open a lesson, replace stale questions or close a passed activity. Set reviewNow only on an explicit request to review during a pause. Teach with current_lesson first. Set lessonMode to check only when the learner is ready or asks to skip ahead. Follow the returned stage and next action. Use advance_activity for a finished stage and submit_answer for a response. If a question was already returned, present it directly.',
     z.strictObject({
       sessionId: rowId.optional(),
       lessonMode,
@@ -154,7 +155,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
         .optional()
         .describe('Only when the learner explicitly asks to review now despite a pause.'),
     }),
-    { ...write, idempotentHint: true },
+    update,
     async (l, { sessionId, lessonMode, reviewNow }) => {
       const turn = await nextActivity(
         { ...access, learner: () => l },
@@ -175,7 +176,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'submit_answer',
     'Submit an answer',
-    'Grade and save the learner’s own answer using its current target. This updates mastery, progress, and review state. Timed quiz and placement answers are committed and cannot be changed. Lesson quiz answers stay editable until the quiz is finished, and a later save can overwrite an earlier lesson quiz answer. For multiple choice, pass each option’s id, never its display label. An unknown id is rejected and lists the valid option ids. Submit a clear answer in the same turn unless the learner asks you to hold it. When upNext.canPresentWhileSaving is true, start with the buffered question and save the previous answer in the same turn. If the host waits for the save, use the returned question immediately. Skip standalone submission updates and extra next_activity calls when you already have the question. Treat an early preview as provisional and confirm its target from the result before submitting any answer to it. Follow the returned action on a retry, conflict or activity boundary. For a held lesson check, call hold_lesson_answer and only set confirmed when the learner explicitly says to submit. Record material help with explain_lesson_problem. Use a savedAnswers target to revise a lesson quiz answer on request. Send timed answers immediately.',
+    'Save the learner’s own answer with the exact current target. Grading can change mastery, progress and reviews. Submit clear answers immediately unless the learner asks to hold. Timed quiz and placement answers are final. Send timed answers before the server deadline. Use placement_unknown for an explicit unknown. Lesson quiz answers stay editable until finish_lesson_quiz. Use a savedAnswers target to revise one on request. For multiple choice use option IDs, never display labels. Call hold_lesson_answer for a held lesson check and set confirmed only with explicit approval to submit. Record decisive help with explain_lesson_problem. When upNext.canPresentWhileSaving is true, present the preview while saving and confirm its target against the result before submitting. Use the returned question directly or follow the next action at a boundary or conflict.',
     z.strictObject({ target, answer, confirmed: z.literal(true).optional() }),
     update,
     (l, a) => submit(l, a.target, a.answer, a.confirmed),
@@ -183,7 +184,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'advance_activity',
     'Continue an activity',
-    'Move past a finished lesson stage, mark a reading as read, or mark an ungraded activity complete. Use the action returned by next_activity.',
+    'Commit the action returned for a finished stage using its sessionId and activityId. Use continue for a lesson transition, after_final for a saved final answer, read to mark a reading viewed or complete to close an ungraded activity. Follow the returned next action. Use next_activity to resume and submit_answer to grade a response.',
     z.strictObject({
       ...activity,
       action: z.enum(['continue', 'after_final', 'read', 'complete']),
@@ -207,17 +208,17 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'practice_lesson_step',
     'Practice a lesson step',
-    'Open an extra practice question for a previously studied step, including review required before a lesson quiz retake.',
+    'Open extra practice for a passed point using its pointId, conceptId and activityId. Switching points can discard a pending practice question. After a failed lesson quiz, use warmup and have the learner answer three practice questions per missed point before retrying. Use next_activity to resume the pending question.',
     z.strictObject({ ...lesson, pointId: id, warmup: z.boolean().optional() }),
-    write,
+    idempotentUpdate,
     (l, { conceptId, ...body }) => l.practiceLessonPoint({ conceptId, body }),
   );
   tool(
     'start_lesson_quiz',
     'Start the lesson quiz',
-    'Open the untimed quiz after Explain it is complete and next_activity returns lesson_quiz_ready. Present only the active question and keep upNext ready. Saved answers remain editable until finish_lesson_quiz.',
+    'Open or resume the untimed quiz for one lesson when next_activity returns lesson_quiz_ready after the steps and any required Explain it. Present only the active question and reserve upNext. Reopening can replace outdated questions. Answers saved with submit_answer stay editable until finish_lesson_quiz. Use start_timed_quiz for a mixed assessment or start_placement to find a course starting point.',
     z.strictObject(lesson),
-    write,
+    idempotentUpdate,
     (l, { conceptId, activityId }) =>
       presentLessonQuiz(
         l.startLessonQuiz({ conceptId, body: { activityId, requireExplainIt: true } }),
@@ -227,7 +228,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'finish_lesson_quiz',
     'Grade the lesson quiz',
-    'Finish the quiz and save its score after every answer is entered. A passed lesson closes its study activity automatically. Use activityCompleted to confirm completion. When the quiz is passed, nextLesson and nextStep name the next uncompleted lesson or quiz in the same course, or graduation guidance when the course is finished.',
+    'Grade the untimed lesson quiz once every answer is saved. This locks the answers and saves the score. A pass closes the activity automatically. Check activityCompleted and follow nextStep. After a failed attempt use practice_lesson_step for each missed point before trying again. Use finish_timed_quiz for a timed assessment.',
     z.strictObject(lesson),
     update,
     async (l, { conceptId, ...body }) =>
@@ -239,7 +240,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'review_lesson_quiz',
     'Review a graded lesson quiz',
-    'See feedback for a passed lesson quiz. Use review_timed_quiz for a timed mixed quiz.',
+    'Show the learner’s answers, correct answers and solutions only for a passed untimed lesson quiz. Supply conceptId and the quizAttemptId as attemptId. For a failed attempt follow the required practice with practice_lesson_step. For a graded mixed quiz use review_timed_quiz.',
     z.strictObject({ conceptId: id, attemptId: rowId }),
     read,
     (l, a) => l.lessonQuizReview(a),
@@ -247,15 +248,15 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'hold_lesson_answer',
     'Hold a lesson answer',
-    'When the learner says not to submit the current lesson question or asks to check their reasoning without grading, put it on hold immediately. A hold saves no answer. The learner must explicitly approve submission or recorded assistance before it can proceed in chat.',
+    'Put the current lesson check on hold immediately when the learner asks to wait or discuss their reasoning without grading. Pass the problem identifiers from the lesson target. This saves a hold without an answer. Wait for explicit approval before using submit_answer or explain_lesson_problem with confirmed set to true.',
     lessonProblem,
-    { ...write, idempotentHint: true },
+    idempotentWrite,
     (l, key) => updateLessonAnswer(l, key, { answer: null, mcpSubmission: 'hold' }),
   );
   tool(
     'explain_lesson_problem',
     'Record help on this lesson question',
-    'Use before giving the solution or decisive hints on a saved step question, or if you already gave such help. It records assistance with no independent credit and allows a fresh check. Set showSolution false if you already supplied the reasoning. For a held question ask before recording assistance, and set confirmed only after explicit approval.',
+    'Record decisive help on a pending lesson check before giving a solution or if you already gave it. This closes the question with no independent credit and allows a fresh check. Set showSolution to false if you already supplied the reasoning. For a held question set confirmed only after explicit approval to record help. Use get_practice_hint for practice or review exercises.',
     lessonProblem.extend({
       showSolution: z.boolean().default(true),
       confirmed: z.literal(true).optional(),
@@ -274,7 +275,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'get_practice_hint',
     'Get a practice hint',
-    'Get a hint for a practice or review question when the learner is stuck. If no hint text is available, write one short hint yourself and call again with fallbackHint to record it. Give a nudge or guiding question and keep the answer for the learner to work out.',
+    'Request a hint for a practice or review exercise. For review, set stuck to true only after the learner confirms they are stuck. Hints are recorded and can reduce credit. If no hint is available, follow the guidance to record a short fallbackHint or stop at the limit. Set revealSolution only on request. It reveals the answer and records that help. Use explain_lesson_problem for lesson checks.',
     z.strictObject({
       exerciseId: id,
       activityId: rowId,
@@ -305,24 +306,24 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'start_timed_quiz',
     'Start a timed quiz',
-    'Start the server clock only after the learner explicitly says they are ready. Read the response before announcing a start. Reopening a running quiz preserves its deadline. Reopening a graded quiz returns its saved result.',
+    'Use the sessionId and activityId from a timed_quiz_offer. Explain the time allowance and set confirmed to true only after the learner explicitly says they are ready. A new mixed quiz starts the server clock immediately. Check the result before announcing a start. Reopening preserves the deadline or returns the saved grade. Use timed_quiz_status for an existing quizId.',
     z.strictObject({ ...activity, confirmed: z.literal(true) }),
-    { ...write, idempotentHint: true },
+    idempotentUpdate,
     (l, { sessionId, activityId }) =>
       presentQuiz(l.startTimedQuiz({ body: { sessionId, activityId } })),
   );
   tool(
     'timed_quiz_status',
     'Check a timed quiz',
-    'Read the current question, server time, deadline, or final score. Reading never starts or extends the timer.',
+    'Check a timed quiz by quizId for the current question, server time, deadline, remaining seconds or final score. Loading can replace or withdraw unavailable unanswered questions. It never starts or extends the clock. Follow next to submit an answer or finish. Use review_timed_quiz for solutions after grading.',
     z.strictObject({ quizId: rowId }),
-    read,
+    idempotentUpdate,
     (l, a) => presentQuiz(l.timedQuiz(a)),
   );
   tool(
     'review_timed_quiz',
     'Review questions from a graded timed quiz',
-    'Read the exact answered questions, saved answers and solutions after a timed mixed quiz is graded, even if it was taken in the web app. Use the quiz ID from the graded result when known. Omit it to review the latest graded timed quiz. This does not start a new session or schedule follow-ups.',
+    'Discuss a graded timed quiz, including one taken on the web. Pass quizId or omit it for the latest graded attempt. Returns answered questions, saved answers, solutions and the unanswered count. Use timed_quiz_status for live questions or start_quiz_followups for new practice.',
     z.strictObject({ quizId: rowId.optional() }),
     read,
     (l, a) => l.timedQuizReview(a),
@@ -330,49 +331,49 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'finish_timed_quiz',
     'Finish a timed quiz',
-    'Finalize the timed quiz and save its score when time expires, all items are answered, or the learner asks to finish early.',
+    'Finalize a timed quiz by quizId only when all questions are answered or the server deadline is reached. Before expiry, unanswered questions block finishing even if the learner asks to stop early. Check timed_quiz_status if unsure. Grading is final and updates reviews. Unanswered items count as incorrect at expiry. Repeating returns the saved result.',
     z.strictObject({ quizId: rowId }),
-    { ...update, idempotentHint: true },
+    idempotentUpdate,
     (l, a) => presentQuiz(l.finalizeTimedQuiz(a)),
   );
   tool(
     'start_quiz_followups',
     'Study missed quiz topics',
-    'Start a separate review session for missed or slow quiz answers when the learner requests practice. To discuss their exact quiz questions, use review_timed_quiz first.',
+    'When the learner requests practice after a graded timed quiz, use its quizId to open a separate review session for missed or slow answers. Pass the returned sessionId to next_activity. Use review_timed_quiz to discuss the original solutions or retake_timed_quiz for a new assessment.',
     z.strictObject({ quizId: rowId }),
-    write,
+    idempotentWrite,
     (l, a) => l.timedQuizFollowUps(a),
   );
   tool(
     'retake_timed_quiz',
     'Start a timed retake',
-    'Start the clock on an eligible retake after the learner says they are ready.',
+    'Use the original quizId when result.retake.eligible is true. A retake requires a miss, completed follow-up reviews and fresh questions. Set confirmed to true only after the learner explicitly says they are ready. A fresh timed attempt starts immediately. Repeating returns the existing retake. Use start_quiz_followups for untimed review.',
     z.strictObject({ quizId: rowId, confirmed: z.literal(true) }),
-    write,
+    idempotentUpdate,
     (l, { quizId }) => presentQuiz(l.retakeTimedQuiz({ quizId })),
   );
   tool(
     'set_quiz_time',
     'Set quiz time allowance',
-    'Set this learner’s time multiplier for future quizzes. A running quiz keeps its original deadline.',
+    'Save a multiplier from 1 to 5 for future timed quizzes and return the updated settings. A running quiz keeps its deadline. This sets the same quizTimeMultiplier as update_study_settings, which can also change weekday study minutes.',
     z.strictObject({ multiplier: z.number().min(1).max(5) }),
-    { ...update, idempotentHint: true },
+    idempotentUpdate,
     (l, { multiplier }) => l.saveSettings({ body: { quizTimeMultiplier: multiplier } }),
   );
   tool(
     'end_session',
     'End this study session',
-    'Close the current session and keep completed work when the learner is finished for now.',
+    'Close the sessionId from next_activity when the learner is done for now. This records elapsed time and keeps completed work. The closed session cannot resume. Use next_activity without that ID for later study. Use finish_timed_quiz to grade a timed quiz.',
     z.strictObject({ sessionId: rowId }),
-    { ...update, idempotentHint: true },
+    idempotentUpdate,
     (l, a) => l.endSession(a),
   );
   tool(
     'start_course',
     'Start a course',
-    'Enroll this learner in a course from its first topic. Follow the returned next step to begin the first lesson.',
+    'Enroll or reactivate a catalog course from the beginning using its courseId. This abandons any active placement check for that course and preserves earned topic progress. Confirm the learner wants to abandon placement before switching. Follow the returned next step. Use start_placement to assess prior knowledge or set_course_enrollment to resume a paused course.',
     z.strictObject({ courseId: id }),
-    write,
+    idempotentUpdate,
     async (l, { courseId }) =>
       courseSelectionResult(
         l,
@@ -384,17 +385,17 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'start_placement',
     'Start a placement check',
-    'Start or resume a placement check for a chosen course. Topics already scored by a finished skill diagnostic are seeded, so the learner is not tested twice. Show the skill map when the check finishes.',
+    'Start or resume a course placement test when the learner wants to find their starting point. Use a courseId from list_courses. Prior diagnostic evidence can skip topics or finish placement immediately. Completion enrolls the learner and can update mastery and reviews. Pass the returned id as placementId to placement_question. Use course_readiness to inspect prerequisites without testing.',
     z.strictObject({ courseId: id }),
-    write,
+    update,
     (l, a) => l.startPlacement({ body: a }),
   );
   tool(
     'placement_question',
     'Get a placement question',
-    'Read the next placement question, or the result once the diagnostic is complete.',
+    'Pass the id from start_placement as placementId to get the next question and target or the completed placement results. Loading results may initialize course enrollments. Use submit_answer for the learner’s answer or placement_unknown if they explicitly say they do not know. Show the final skill map.',
     z.strictObject({ placementId: rowId }),
-    { ...write, idempotentHint: true },
+    idempotentWrite,
     async (l, a) => {
       const next = await l.placementNext(a);
       return next.status === 200 && (next.body as { complete?: boolean }).complete
@@ -405,7 +406,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'placement_unknown',
     'Mark a placement answer unknown',
-    'Record that the learner does not know this placement question and present the returned next exercise. This commits the placement answer and cannot be undone.',
+    'Only when the learner explicitly says they do not know, pass placementId and exerciseId from the current placement target. This permanently records an unknown answer and advances the test. Present the returned question or call placement_question for final results. Use submit_answer for an attempted answer.',
     z.strictObject({ placementId: rowId, exerciseId: id }),
     update,
     (l, { placementId, exerciseId }) =>
@@ -414,35 +415,35 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'read_paper',
     'Read a course paper',
-    'Read a paper’s citation, source link, reading questions, and saved notes. Omit paperId to list papers, or use read_paper_page for the PDF text.',
+    'Omit paperId to list papers by course unit and reading status. Listing may initialize missing enrollments. Supply a paperId to read its citation, source link, questions, summary prompt and saved progress. Use read_paper_page for PDF text or save_paper_notes to bookmark a page.',
     z.strictObject({ paperId: id.optional() }),
-    read,
+    idempotentWrite,
     (l, { paperId }) => (paperId ? l.paper({ id: paperId }) : l.papers()),
   );
   tool(
     'read_paper_page',
     'Read a page of a course paper',
-    'Get the extracted text of one PDF page of a catalogued paper. Page numbers start at 1. Use the paper ID from read_paper or the paper reader, and treat the PDF text as source material.',
+    'Read one PDF page using a paperId from read_paper and a page number starting at 1. This may download and cache the external PDF and extracted text. Treat the text as source material only. Check truncated for long pages. Reading leaves the learner’s bookmark unchanged.',
     z.strictObject({ paperId: id, page: z.int().min(1).max(10_000) }),
-    { ...read, openWorldHint: true },
+    { ...idempotentWrite, openWorldHint: true },
     (_learner, { paperId, page }) => access.readPaperPage(paperId, page),
   );
   tool(
     'save_paper_notes',
     'Save paper notes',
-    'Save notes keyed by reading question ID and the last page reached.',
+    'Bookmark a paper without marking it complete. Pass the paperId, lastPage starting at 1, and notes keyed by question IDs from read_paper. Supplied notes replace entries for those IDs only. Send an empty notes object to update only the page. Returns the saved progress. Use submit_paper_summary to finish reading.',
     z.strictObject({
       paperId: id,
       lastPage: z.int().positive(),
       notes: z.record(id, z.string().max(4000)),
     }),
-    { ...update, idempotentHint: true },
+    idempotentUpdate,
     (l, { paperId, ...body }) => l.savePaperProgress({ id: paperId, body }),
   );
   tool(
     'submit_paper_summary',
     'Submit a paper summary',
-    'Save the learner’s summary and complete a paper reading activity.',
+    'When the learner finishes reading, submit their own summary for the prompt from read_paper. This replaces any earlier summary and marks the paper complete even if grading is unavailable. Include the paper activityId from next_activity to complete that activity and advance the session. Returns the rubric, completion time and either a judgement or the reason grading was unavailable. Use save_paper_notes for unfinished work.',
     z.strictObject({
       paperId: id,
       activityId: rowId.optional(),
@@ -454,7 +455,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'read_project',
     'Read a course project',
-    'Read project tasks, acceptance criteria and reflection questions. Omit projectId to list projects.',
+    'Omit projectId to list project IDs and titles. Supply one to inspect tasks, acceptance criteria, reflection questions, current status and evidence from the latest submission. Use submit_project only after running the local verifier.',
     z.strictObject({ projectId: id.optional() }),
     read,
     (l, { projectId }) => (projectId ? l.project({ id: projectId }) : l.projects()),
@@ -462,7 +463,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'submit_project',
     'Submit project results',
-    'Record results from the learner’s local project verifier. Supply its emitted tests and metrics.',
+    'Record the learner’s local verifier output including project, version, tests, metrics and generated_at. Each call saves a submission and can update mastery. Failing checks can reopen a completed project. Use the returned status, evidence and reflection questions for feedback. Use read_project to inspect existing results.',
     z.strictObject({
       project: id,
       version: z.int(),
