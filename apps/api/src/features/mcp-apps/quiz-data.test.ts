@@ -1,6 +1,7 @@
 import { emptyAnswerMessage } from '@open-academy/engine/api';
 import { expect, test } from 'vitest';
-import { answerFor, quizData } from './widgets/quiz-data.js';
+import { answerFor } from './widgets/exercise.js';
+import { quizData } from './widgets/quiz-data.js';
 
 const lesson = { conceptId: 'algebra', activityId: 'activity' };
 const target = { ...lesson, kind: 'lesson_quiz', itemId: 'current' };

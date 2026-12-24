@@ -7,9 +7,10 @@ import type { StudyAccess } from '../../src/features/public-lessons/study-activi
 
 const uri = 'ui://open-academy/smoke.html';
 const quiz = 'ui://open-academy/quiz.html';
+const review = 'ui://open-academy/review.html';
 const mimeType = 'text/html;profile=mcp-app';
 
-test('only the quiz starter and test tool advertise their self-contained widgets', async () => {
+test('only next_activity, the quiz starter and test tool advertise their self-contained widgets', async () => {
   const securitySchemes = [{ type: 'oauth2', scopes: ['study'] }];
   const server = createPublicLessonsMcp(
     async () => {
@@ -36,8 +37,13 @@ test('only the quiz starter and test tool advertise their self-contained widgets
     await client.connect(transport);
     const { tools } = await client.listTools();
     const bound = tools.filter(({ _meta }) => _meta?.['ui/resourceUri'] || _meta?.ui);
-    expect(bound.map(({ name }) => name).sort()).toEqual(['start_lesson_quiz', 'test_widget']);
+    expect(bound.map(({ name }) => name).sort()).toEqual([
+      'next_activity',
+      'start_lesson_quiz',
+      'test_widget',
+    ]);
     for (const [name, resourceUri] of [
+      ['next_activity', review],
       ['start_lesson_quiz', quiz],
       ['test_widget', uri],
     ]) {
@@ -51,6 +57,7 @@ test('only the quiz starter and test tool advertise their self-contained widgets
     const widgets = resources.filter((resource) => resource.uri.startsWith('ui://'));
     expect(widgets).toContainEqual(expect.objectContaining({ uri, mimeType }));
     expect(widgets).toContainEqual(expect.objectContaining({ uri: quiz, mimeType }));
+    expect(widgets).toContainEqual(expect.objectContaining({ uri: review, mimeType }));
     for (const widget of widgets) {
       const { contents } = await client.readResource({ uri: widget.uri });
       const html = readFileSync(

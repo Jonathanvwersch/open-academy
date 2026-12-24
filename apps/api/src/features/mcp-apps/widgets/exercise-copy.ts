@@ -1,6 +1,17 @@
 import katex from 'katex';
 
 export const ui = {
+  loadingReview: 'Loading review…',
+  unavailableReview: 'Reopen the activity in chat.',
+  activity: 'Study activity',
+  resume: 'Continue with my current study activity in chat.',
+  resumeReview: 'Call next_activity and continue studying with me.',
+  nextReview: 'Next review',
+  retryReview: 'Try again',
+  continue: 'Continue',
+  incorrect: 'Incorrect',
+  solution: 'Solution',
+  selfCheck: 'Check your answer against the criteria and submit again.',
   unavailable: 'Quiz unavailable. Reopen the lesson quiz in chat.',
   retry: 'Could not confirm the result. Try again or resume in chat.',
   progress: 'Quiz progress',

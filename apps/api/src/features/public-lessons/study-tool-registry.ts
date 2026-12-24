@@ -69,7 +69,12 @@ export function studyTool(server: McpServer, access: StudyAccess) {
         inputSchema: schema as z.ZodObject,
         outputSchema: output,
         annotations,
-        _meta: name === 'start_lesson_quiz' ? withAppUi(meta, 'ui://open-academy/quiz.html') : meta,
+        _meta:
+          name === 'start_lesson_quiz'
+            ? withAppUi(meta, 'ui://open-academy/quiz.html')
+            : name === 'next_activity'
+              ? withAppUi(meta, 'ui://open-academy/review.html')
+              : meta,
       },
       async (args) => {
         try {
