@@ -205,7 +205,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
   });
   expect(notesPrompt.messages[0]?.content).toMatchObject({
     text: expect.stringContaining(
-      connected ? 'save_private_lesson' : 'cannot save answers or progress',
+      connected ? 'Use save_private_lesson only if I agree' : 'cannot save answers or progress',
     ),
   });
   for (const [name, action] of [

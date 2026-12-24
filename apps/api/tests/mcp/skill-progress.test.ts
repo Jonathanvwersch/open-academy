@@ -182,3 +182,38 @@ test('skill answers contribute local days and follow-up reviews only for their l
     await Promise.all([client.close(), other.close()]);
   }
 });
+
+test('resuming a topic in two chats cannot replace an acknowledged diagnostic answer', async () => {
+  const learner = await connect(await server());
+  const first = await learner.open();
+  const second = await learner.open();
+  try {
+    const topic = 'Vectors';
+    const probe = { skillIds: ['name'], demonstrates: 1, result: 'correct', help: 'none' };
+    const { diagnosticId } = await data(first, 'save_skill_diagnostic', {
+      topic,
+      skills,
+      probes: [probe],
+    });
+    const snapshot = await data(second, 'read_skill_map', { topic });
+    const accepted = [probe, { ...probe, skillIds: ['follow'] }];
+    const save = { topic, diagnosticId, probes: accepted };
+    await data(first, 'save_skill_diagnostic', save);
+    const next = { ...probe, skillIds: ['apply'] };
+    for (const probes of [snapshot.probes, [...snapshot.probes, next]]) {
+      const stale = await call(second, 'save_skill_diagnostic', { topic, diagnosticId, probes });
+      expect(stale.isError).toBe(true);
+      expect(stale.content).toMatchObject([{ text: expect.stringContaining('read_skill_map') }]);
+    }
+    const current = await data(second, 'read_skill_map', { topic });
+    expect(current.probes).toEqual(accepted);
+    const resumed = await data(second, 'save_skill_diagnostic', {
+      topic,
+      diagnosticId,
+      probes: [...current.probes, next],
+    });
+    expect(resumed.probes).toEqual([...accepted, next]);
+  } finally {
+    await Promise.all([first.close(), second.close()]);
+  }
+});

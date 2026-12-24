@@ -131,7 +131,7 @@ export function registerGetStarted(
     },
     ({ topic }) =>
       userPrompt(
-        `Turn these notes or this video into a lesson${topic ? ` on ${topic}` : ''}. Skip the menu and use the material in this chat. ${connected ? 'Use save_private_lesson.' : guestStart}`,
+        `Turn these notes or this video into a lesson${topic ? ` on ${topic}` : ''}. Skip the menu and use the material in this chat. ${connected ? 'Ask before saving. Use save_private_lesson only if I agree.' : guestStart}`,
       ),
   );
   server.registerPrompt('resume_studying', { description: 'Pick up where you left off.' }, () =>

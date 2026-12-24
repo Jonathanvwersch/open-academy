@@ -89,8 +89,8 @@ test('/api/mcp/study advertises the same 65 tools and instructions to guests and
   const account = await discover('signed-in');
   expect(account).toEqual(guest);
   expect(checkDiscovery(guest, studyToolNames, true)).toEqual({
-    result: 104_446,
-    tools: 104_436,
+    result: 104_468,
+    tools: 104_458,
     instructions: 5_826,
   });
 });
@@ -143,6 +143,7 @@ test('study discovery flags conditional writes and irreversible actions', async 
     expect(tools.get(name)?.description, name).toContain('confirmed');
     expect(tools.get(name)?.description, name).toContain('explicitly says they are ready');
   }
+  expect(tools.get('update_skill_evidence')?.description).toContain('at that level or higher');
   expect(tools.get('finish_timed_quiz')?.description).toContain(
     'Before expiry, unanswered questions block finishing',
   );
