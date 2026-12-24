@@ -84,7 +84,8 @@ test('public and study MCP requests are recorded, including 401s and tool errors
     rpcMethod: 'tools/call',
     toolName: 'read_lesson',
     isError: true,
-    errorMessage: 'Unknown public lesson. Use list_lessons to find a lesson ID.',
+    errorMessage:
+      'Lesson not found. Use list_lessons for published lessons. On the study server, use list_drafts for your own private lesson IDs.',
     method: 'POST',
     userId: null,
   });

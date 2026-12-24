@@ -66,7 +66,10 @@ const lessonsOutput = z.object({
 });
 const lessonOutput = z.object({
   lessonId: id,
-  courseId: id,
+  courseId: id.nullable(),
+  kind: z.literal('private').optional(),
+  draftId: z.uuid().optional(),
+  revision: z.int().positive().optional(),
   title: z.string(),
   markdown: z.string(),
   step: z.int().positive().nullable(),
@@ -242,11 +245,16 @@ export function createPublicLessonsMcp(
       server.registerTool(
         'read_lesson',
         {
-          title: 'Read a public lesson',
+          title: study
+            ? 'Read a published lesson or your own private lesson'
+            : 'Read a published lesson',
           outputSchema: lessonOutput,
           _meta: security,
           description:
-            'Read a published lesson, including its worked examples. lessonId and courseId are case-insensitive. Pass courseId when the lesson ID is in more than one course. Supply a one-based step to read a single step. The response includes courseId, step (null for the whole lesson), totalSteps, nextStep (null on the last step or for the whole lesson), and nextLessonId when another lesson follows. Step 1 includes the goal and introduction. The last step includes the summary and next pointer.',
+            'Read a published lesson by lessonId from list_lessons. IDs are case-insensitive. Pass courseId to choose between published copies. Supply a one-based step to read a single step. The response includes step, totalSteps, nextStep and nextLessonId when another lesson follows.' +
+            (study
+              ? ' To read your own private lesson, pass the id from save_private_lesson or list_drafts as lessonId and omit courseId. Private lessons have one step and no courseId. Use open_draft to practise.'
+              : ''),
           inputSchema: z.strictObject({
             lessonId: lessonIdInput,
             id: lessonIdInput.describe('Fallback when lessonId is missing or blank.'),
@@ -276,10 +284,46 @@ export function createPublicLessonsMcp(
           const canonicalLessonId = row?.lessonId ?? normalizedLessonId;
           const lesson = index.lessonsByConcept.get(canonicalLessonId);
           if (!row || !lesson) {
+            if (
+              !courseId &&
+              study?.readPrivateLesson &&
+              z.uuid().safeParse(normalizedLessonId).success
+            ) {
+              const draft = await study.readPrivateLesson(normalizedLessonId);
+              if (draft) {
+                if (step !== undefined && step !== 1)
+                  return textResult('This lesson has one step.', true);
+                const { title, objective, explanation, workedExample, revision } = draft;
+                const markdown = [
+                  `# ${title}`,
+                  '## Objective',
+                  objective,
+                  '## Explanation',
+                  explanation,
+                  '## Worked example',
+                  workedExample,
+                ].join('\n\n');
+                return {
+                  ...textResult(markdown),
+                  structuredContent: {
+                    kind: 'private' as const,
+                    draftId: normalizedLessonId,
+                    lessonId: normalizedLessonId,
+                    revision,
+                    courseId: null,
+                    title,
+                    markdown,
+                    step: step ?? null,
+                    totalSteps: 1,
+                    nextStep: null,
+                  },
+                };
+              }
+            }
             return textResult(
               resolved
                 ? 'That lesson is not in this course. Use list_lessons to find where it appears.'
-                : 'Unknown public lesson. Use list_lessons to find a lesson ID.',
+                : 'Lesson not found. Use list_lessons for published lessons. On the study server, use list_drafts for your own private lesson IDs.',
               true,
             );
           }
@@ -288,7 +332,7 @@ export function createPublicLessonsMcp(
           const others = matches.slice(1).map((item) => item.courseId);
           const note =
             !resolved && others.length
-              ? `This lesson is in more than one course. This copy uses ${row.courseId}. Pass courseId to read another: ${others.join(', ')}.`
+              ? `This lesson is in more than one course. This copy uses ${row.courseId}. Pass courseId to read another copy from ${others.join(', ')}.`
               : '';
           const markdown = note ? `${note}\n\n${page.markdown}` : page.markdown;
           const following = nextLessonId(rows, row.courseId, canonicalLessonId);

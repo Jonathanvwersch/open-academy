@@ -1,21 +1,24 @@
 import { z } from 'zod';
 
-const line = z.string().trim().min(1).max(2000);
-const title = line.max(160);
+const limitedText = (limit: number) =>
+  z.string().trim().min(1).max(limit).describe(`1 to ${limit} characters.`);
+const line = limitedText(2000);
+const title = limitedText(160);
 export const skillMapSnapshot = z.strictObject({
-  diagnosticId: z.string().trim().min(1).max(200),
+  diagnosticId: limitedText(200),
   topic: title,
-  map: z.string().max(8000),
+  map: z.string().max(8000).describe('Up to 8000 characters.'),
   skills: z
     .array(
       z.strictObject({
-        id: z.string().trim().min(1).max(80),
-        label: z.string().trim().min(1).max(80),
+        id: limitedText(80),
+        label: limitedText(80),
         level: z.number().int().min(0).max(5).nullable(),
-        topicId: z.string().trim().min(1).max(80).optional(),
+        topicId: limitedText(80).optional(),
       }),
     )
-    .max(10),
+    .max(10)
+    .describe('Up to 10 skills.'),
 });
 export const seriesId = z
   .string()
@@ -25,28 +28,33 @@ export const privateLesson = z.strictObject({
   title,
   series: z
     .strictObject({
-      id: seriesId,
+      id: seriesId.describe('Up to 160 characters using lowercase letters, digits and hyphens.'),
       title,
       position: z.int().positive(),
     })
     .optional(),
   objective: line,
-  explanation: z.string().trim().min(1).max(12000),
-  workedExample: line,
+  explanation: limitedText(24000),
+  workedExample: limitedText(6000),
   questions: z
     .array(
       z
         .strictObject({
           prompt: line,
-          options: z.array(line).min(2).max(8),
-          correctIndex: z.int().nonnegative(),
+          options: z
+            .array(line)
+            .min(2)
+            .max(8)
+            .describe('2 to 8 options of up to 2000 characters each.'),
+          correctIndex: z.int().nonnegative().describe('Zero-based index of the correct option.'),
           feedback: line,
         })
         .refine((q) => q.correctIndex < q.options.length, 'Choose a valid option index.'),
     )
     .min(1)
-    .max(20),
-  diagnosticId: z.string().trim().min(1).max(200).optional(),
+    .max(20)
+    .describe('1 to 20 questions.'),
+  diagnosticId: limitedText(200).optional(),
   skillMap: skillMapSnapshot.optional(),
 });
 const filenamePattern =
