@@ -89,6 +89,51 @@ test('all 65 original study names are listed and resolve through tools/call', as
   }
 });
 
+test('discovered output contracts accept empty, active and ended study results', async () => {
+  const client = await openGuest();
+  expect(await data(client, 'list_drafts')).toEqual([]);
+  expect(await data(client, 'current_lesson')).toEqual({ stage: 'no_current_lesson' });
+  expect(await data(client, 'read_skill_map')).toMatchObject({ kind: 'empty', skills: [] });
+  const missing = await call(client, 'open_draft', { id: randomUUID() });
+  expect(missing.isError).toBe(true);
+  expect(missing.structuredContent).toBeUndefined();
+
+  await data(client, 'start_course', { courseId });
+  for (const view of [
+    'courses',
+    'progress',
+    'week',
+    'reviews',
+    'map',
+    'plan',
+    'settings',
+    'skills',
+  ]) {
+    const result = await call(client, 'study_progress', { view });
+    expect(result.isError, view).not.toBe(true);
+    expect(result.structuredContent).toEqual({
+      data: JSON.parse((result.content[0] as { text: string }).text),
+    });
+  }
+  expect(await data(client, 'set_study_focus', { subjectId: null })).toEqual({
+    focusSubjectId: null,
+  });
+  for (const status of ['paused', 'active']) {
+    expect(await data(client, 'set_course_enrollment', { courseId, status })).toEqual({
+      id: courseId,
+      status,
+    });
+  }
+  const { sessionId } = await data(client, 'study_topic', { topicId: 'vectors' });
+  expect(
+    await data(client, 'replan_session', { sessionId, remainingBudgetMinutes: 10 }),
+  ).toMatchObject({ activities: expect.any(Array) });
+  await data(client, 'end_session', { sessionId });
+  expect(await data(client, 'current_lesson', { sessionId })).toMatchObject({
+    stage: 'session_ended',
+  });
+});
+
 test('set_quiz_time persists the same multiplier as update_study_settings', async () => {
   const client = await openGuest();
   const legacy = await data(client, 'set_quiz_time', { multiplier: 2 });

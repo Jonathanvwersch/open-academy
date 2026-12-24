@@ -17,12 +17,14 @@ const engineMap = {
   diagnosticId: '11111111-1111-4111-8111-111111111111',
   topic: 'C++ concurrency',
   map: 'Topic · C++ concurrency',
+  startingKnowledge: 'Locks',
   teachFirst: [{ id: 'locks', label: 'Locks', level: 1 }],
   skills: [
     {
       id: 'locks',
       label: 'Locks',
       level: 1,
+      labelText: 'heard of it',
       teachingMode: 'explain',
       teachingGuidance: 'Explain first. Give a worked example, then practice.',
     },

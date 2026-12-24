@@ -253,6 +253,7 @@ test('timed study offers wait for readiness and keep the same deadline across cl
       expect(browser.status).toBe(200);
       const final = await data(reconnect, 'start_timed_quiz', { ...ref, confirmed: true });
       expect(final).toMatchObject({ id: quiz.id, reviewTool: 'review_timed_quiz' });
+      expect(await data(reconnect, 'finish_timed_quiz', reviewRef)).toMatchObject({ id: quiz.id });
       const feedback = await data(reconnect, 'review_timed_quiz');
       expect(feedback.quizId).toBe(quiz.id);
       expect(feedback.unanswered).toBe(1);

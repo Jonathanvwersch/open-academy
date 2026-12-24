@@ -4,10 +4,23 @@ import { onScreenOptions, screenChoices } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { withAppUi } from '../mcp-apps/resources.js';
 import type { read } from '../mcp-tool-annotations.js';
+import { activityOutputs } from './outputs/activities.js';
+import { assessmentOutputs } from './outputs/assessments.js';
+import { courseworkOutputs } from './outputs/coursework.js';
+import { lessonOutputs } from './outputs/lessons.js';
+import { progressOutputs } from './outputs/progress.js';
+import { skillOutputs } from './outputs/skills.js';
 import type { StudyAccess } from './study-activity.js';
 import { guidedResult } from './tutoring.js';
 
-const output = z.object({ data: z.unknown() });
+const outputs = {
+  ...activityOutputs,
+  ...assessmentOutputs,
+  ...courseworkOutputs,
+  ...lessonOutputs,
+  ...progressOutputs,
+  ...skillOutputs,
+};
 
 function hasOptionId(option: unknown): option is { id: string } {
   return Boolean(
@@ -46,7 +59,7 @@ function toolResult(result: EngineResult) {
 
 export function studyTool(server: McpServer, access: StudyAccess) {
   return function tool<T extends z.ZodObject>(
-    name: string,
+    name: keyof typeof outputs,
     title: string,
     description: string,
     schema: T,
@@ -60,7 +73,7 @@ export function studyTool(server: McpServer, access: StudyAccess) {
         title,
         description,
         inputSchema: schema as z.ZodObject,
-        outputSchema: output,
+        outputSchema: z.object({ data: outputs[name] }) as z.ZodObject,
         annotations,
         _meta:
           name === 'start_lesson_quiz'

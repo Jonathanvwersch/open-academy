@@ -1,4 +1,5 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { AjvJsonSchemaValidator } from '@modelcontextprotocol/client/validators/ajv';
 import { expect, test, vi } from 'vitest';
 import { publicToolNames, studyToolNames } from '../../../tests/mcp/tool-names.fixture.js';
 import { toolSelectionEvals } from '../../../tests/mcp/tool-selection-evals.fixture.js';
@@ -58,6 +59,81 @@ const widgets = new Map([
   ['study_progress', 'ui://open-academy/progress.html'],
 ]);
 
+// Keep the expected effects independent of the annotations used at registration.
+const reads = new Set([
+  ...publicToolNames.filter((name) => name !== 'send_feedback'),
+  'review_lesson_quiz',
+  'review_timed_quiz',
+  'read_project',
+  'read_skill_map',
+  'tutoring_memory',
+  'published_course_outline',
+  'list_drafts',
+  'open_draft',
+  'course_extension_context',
+  'preview_course',
+  'export_course',
+]);
+const writes = new Set(['send_feedback', 'get_practice_hint', 'start_quiz_followups']);
+const repeatableWrites = new Set([
+  'hold_lesson_answer',
+  'placement_question',
+  'read_paper',
+  'publish_course',
+  'read_paper_page',
+]);
+const repeatableUpdates = new Set([
+  'choose_active_course',
+  'course_progress',
+  'update_study_settings',
+  'set_course_enrollment',
+  'course_readiness',
+  'study_progress',
+  'current_lesson',
+  'start_lesson_quiz',
+  'start_timed_quiz',
+  'timed_quiz_status',
+  'finish_timed_quiz',
+  'retake_timed_quiz',
+  'set_quiz_time',
+  'end_session',
+  'start_course',
+  'save_paper_notes',
+  'enroll_published_course',
+  'extend_course',
+  'submit_course_to_catalog',
+  'delete_draft',
+]);
+
+function expectedAnnotations(name: string) {
+  const readOnlyHint = reads.has(name);
+  return {
+    readOnlyHint,
+    destructiveHint: !readOnlyHint && !writes.has(name) && !repeatableWrites.has(name),
+    idempotentHint: readOnlyHint || repeatableWrites.has(name) || repeatableUpdates.has(name),
+    openWorldHint: ['read_paper_page', 'submit_course_to_catalog', 'delete_draft'].includes(name),
+  };
+}
+
+function checkDataSchema(schema: unknown, name: string) {
+  expect(schema, name).toBeTypeOf('object');
+  const shape = schema as {
+    type?: string;
+    properties?: object;
+    items?: unknown;
+    anyOf?: unknown[];
+  };
+  if (shape.anyOf) {
+    expect(shape.anyOf.length, name).toBeGreaterThan(0);
+    for (const variant of shape.anyOf) checkDataSchema(variant, name);
+  } else if (shape.type === 'array') {
+    checkDataSchema(shape.items, name);
+  } else {
+    expect(shape.type, name).toBe('object');
+    expect(Object.keys(shape.properties ?? {}).length, name).toBeGreaterThan(0);
+  }
+}
+
 function checkDiscovery(
   { list, instructions }: Awaited<ReturnType<typeof discover>>,
   names: readonly string[],
@@ -67,17 +143,26 @@ function checkDiscovery(
   expect(instructions).toContain('Start quick Socratic tutoring');
   expect(instructions).not.toMatch(/[:—–]/);
   expect(list.tools.map(({ name }) => name).sort()).toEqual(names);
-  for (const { name, title, description, annotations, _meta } of list.tools) {
+  expect(list.tools).toHaveLength(study ? 65 : 7);
+  expect(list.tools.filter((tool) => tool._meta?.['anthropic/alwaysLoad'])).toHaveLength(
+    study ? 9 : 1,
+  );
+  let envelopes = 0;
+  for (const { name, title, description, annotations, _meta, outputSchema } of list.tools) {
+    expect(annotations, name).toEqual(expectedAnnotations(name));
+    expect(outputSchema, name).toMatchObject({ type: 'object', properties: expect.any(Object) });
+    const properties = outputSchema?.properties as Record<string, unknown>;
+    expect(Object.keys(properties).length, name).toBeGreaterThan(0);
+    if ('data' in properties) {
+      envelopes++;
+      expect(outputSchema?.required, name).toContain('data');
+      checkDataSchema(properties.data, name);
+    }
+    const descriptions = JSON.stringify(outputSchema).matchAll(/"description":"([^"]*)"/g);
+    for (const [, copy] of descriptions) expect(copy, name).not.toMatch(/[:—–]/);
     expect(description?.trim(), name).toBeTruthy();
     expect(`${title} ${description}`, name).not.toMatch(/[:—–]/);
     expect(_meta?.['anthropic/alwaysLoad'], name).toBe(coreTools.has(name) ? true : undefined);
-    if (annotations?.readOnlyHint) {
-      expect(annotations, name).toMatchObject({
-        destructiveHint: false,
-        idempotentHint: true,
-        openWorldHint: false,
-      });
-    }
     expect(_meta?.securitySchemes, name).toEqual(
       study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
     );
@@ -85,6 +170,7 @@ function checkDiscovery(
     expect(_meta?.ui, name).toEqual(uri ? { resourceUri: uri } : undefined);
     expect(_meta?.['ui/resourceUri'], name).toBe(uri);
   }
+  expect(envelopes).toBe(study ? 58 : 0);
   // UTF-8 bytes of the compact tools/list result (excluding JSON-RPC framing),
   // the tools array alone for comparison with audit dumps, and the raw instructions.
   return {
@@ -112,57 +198,16 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     const account = await discover('signed-in', mode);
     expect(account).toEqual(guest);
     expect(checkDiscovery(guest, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 104_720 : 104_865,
-      tools: 104_710,
+      result: mode === 'legacy' ? 322_207 : 322_352,
+      tools: 322_197,
       instructions: 5_826,
     });
   },
 );
 
-test('study discovery flags conditional writes and irreversible actions', async () => {
+test('study discovery explains assessment and evidence requirements', async () => {
   const { list } = await discover('signed-in');
   const tools = new Map(list.tools.map((tool) => [tool.name, tool]));
-  for (const name of [
-    'study_progress',
-    'course_progress',
-    'course_readiness',
-    'current_lesson',
-    'timed_quiz_status',
-    'start_course',
-    'finish_timed_quiz',
-  ]) {
-    expect(tools.get(name)?.annotations, name).toEqual({
-      readOnlyHint: false,
-      destructiveHint: true,
-      idempotentHint: true,
-      openWorldHint: false,
-    });
-  }
-  // A delayed retry can replace another point’s question or start a new session after closure.
-  for (const name of ['practice_lesson_step', 'start_quiz_followups']) {
-    expect(tools.get(name)?.annotations, name).toEqual({
-      readOnlyHint: false,
-      destructiveHint: name === 'practice_lesson_step',
-      idempotentHint: false,
-      openWorldHint: false,
-    });
-  }
-  for (const name of ['placement_question', 'publish_course', 'read_paper', 'read_paper_page']) {
-    expect(tools.get(name)?.annotations, name).toEqual({
-      readOnlyHint: false,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: name === 'read_paper_page',
-    });
-  }
-  for (const name of ['delete_draft', 'submit_course_to_catalog']) {
-    expect(tools.get(name)?.annotations, name).toEqual({
-      readOnlyHint: false,
-      destructiveHint: true,
-      idempotentHint: true,
-      openWorldHint: true,
-    });
-  }
   for (const name of ['start_timed_quiz', 'retake_timed_quiz']) {
     expect(tools.get(name)?.description, name).toContain('confirmed');
     expect(tools.get(name)?.description, name).toContain('explicitly says they are ready');
@@ -187,5 +232,28 @@ test('offline routing cases reference only tools in the study registry', async (
     const references = [...expectedTools, ...forbiddenTools];
     expect(new Set(references).size, id).toBe(references.length);
     for (const name of references) expect(names, id).toContain(name);
+  }
+});
+
+test('study contracts reject unrelated payloads and accept nullable grading evidence', async () => {
+  const { list } = await discover('guest');
+  const validator = new AjvJsonSchemaValidator();
+  for (const { name, outputSchema } of list.tools) {
+    if (!outputSchema) throw new Error(name);
+    const validate = validator.getValidator(outputSchema);
+    expect(validate({ data: { unrelated: true } }).valid, name).toBe(false);
+    if (name === 'submit_paper_summary') {
+      const result = validate({
+        data: {
+          completedAt: '2026-01-08T12:00:00Z',
+          judgement: {
+            criteria: [{ id: 'claim', judgement: 'missing', evidence: null }],
+            feedback_md: 'State the claim.',
+          },
+          rubric: [{ id: 'claim', criterion: 'States the claim', weight: 1, required: true }],
+        },
+      });
+      expect(result.valid, result.errorMessage).toBe(true);
+    }
   }
 });

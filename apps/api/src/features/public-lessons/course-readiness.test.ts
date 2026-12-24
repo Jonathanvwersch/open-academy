@@ -19,7 +19,17 @@ test('course readiness normalizes a course id and points unknown courses to list
     course: async ({ courseId }: { courseId?: string }) => {
       lookups.push(courseId);
       return courseId === 'llm-inference'
-        ? { status: 200 as const, body: { course: { id: courseId, title: 'LLM Inference' } } }
+        ? {
+            status: 200 as const,
+            body: {
+              course: { id: courseId, title: 'LLM Inference', description: 'Run a model.' },
+              courses: [],
+              units: [],
+              foundations: [],
+              status: 'not_started',
+              suggestedNext: [],
+            },
+          }
         : { status: 404 as const, body: { error: 'Course not found' } };
     },
   } as unknown as EngineLearner;

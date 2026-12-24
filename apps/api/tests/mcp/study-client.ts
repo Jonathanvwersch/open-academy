@@ -113,6 +113,9 @@ export async function connect(
         requestInit: { headers: { Authorization: `Bearer ${tokens?.access_token}` } },
       }),
     );
+    // Populate the SDK validator cache so calls check the advertised JSON Schema
+    // after transport as well as the server's Zod schema before serialization.
+    await client.listTools();
     return client;
   };
   return { open, browser, userId, provider, exchange };
