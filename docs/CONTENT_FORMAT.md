@@ -66,6 +66,8 @@ concepts:
     status: authored | stub       # stub = graph node with placement probes only; no lesson or practice
 ```
 
+On a concept, `related` is an array of concept ID strings (`string[]`). Use `[other-concept-id]` for one link or `[]` for none. Objects are invalid.
+
 Concepts are core unless they set `supplemental: true`. A supplemental topic cannot be a direct or transitive hard prerequisite of a core topic; the content checker reports the core topic, supplemental ancestor and prerequisite chain. Soft prerequisites do not count.
 
 `confused_with` is optional. List an easily confused topic on one side only; the content index treats the relation as symmetric. Each ID must refer to another concept and cannot be the concept itself. The scheduler does not plan either topic as new learning on the same local day.

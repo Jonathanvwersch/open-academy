@@ -112,6 +112,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
         'academy://guides/build-a-course',
       );
       expect(JSON.stringify(guideTool.content)).toContain('academy init');
+      expect(JSON.stringify(guideTool.content)).toContain(
+        'related` is an array of concept ID strings (`string[]`)',
+      );
       expect(client.getInstructions()).toContain('course_authoring_guide');
       const signup = await client.callTool({ name: 'sign_up', arguments: {} });
       const links = JSON.parse((signup.content as { text: string }[])[0]?.text ?? '{}') as {

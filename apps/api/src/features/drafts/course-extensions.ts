@@ -12,6 +12,7 @@ import { unknownPublicCourseMessage } from '../../content/messages.js';
 import type { Database } from '../../db/client.js';
 import { courseExtensionDraftKind } from '../../db/draft-schema.js';
 import { courseDrafts } from '../../db/schema.js';
+import { formatValidationIssues } from './course-issues.js';
 import { DraftError } from './library.js';
 
 const kind = courseExtensionDraftKind;
@@ -137,11 +138,9 @@ export async function extendCourse(
     } catch (error) {
       if (error instanceof ContentValidationError) {
         throw new DraftError(
-          error.issues
-            .slice(0, 12)
-            .map((issue) => `${issue.file} [${issue.id}] ${issue.message}`)
-            .join('\n')
-            .slice(0, 7000),
+          formatValidationIssues(
+            error.issues.map((issue) => `${issue.file} [${issue.id}] ${issue.message}`),
+          ),
         );
       }
       throw error;
@@ -153,7 +152,7 @@ export async function extendCourse(
       ),
     });
     if (checks.failures.length) {
-      throw new DraftError(checks.failures.slice(0, 8).join('\n').slice(0, 7000));
+      throw new DraftError(formatValidationIssues(checks.failures, 8));
     }
     const course = resolveCourse(updated, extension.courseId);
     if (!course) throw new DraftError(unknownPublicCourseMessage);

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { courseDraftIssues, courseDraftNextStep } from './course-issues.js';
+import { courseDraftIssues, courseDraftNextStep, formatValidationIssues } from './course-issues.js';
 
 const skeleton = {
   'notation.yaml': 'terms: []\n',
@@ -61,4 +61,17 @@ test('a course skeleton names the missing lessons and practice questions', () =>
   expect(courseDraftNextStep([])).toContain('export_course');
   expect(courseDraftNextStep([])).toContain('publish_course');
   expect(`${courseDraftNextStep(issues)} ${courseDraftNextStep([])}`).not.toMatch(/[:—–]/);
+});
+
+test('validation messages fit whole issues and count every omission', () => {
+  const first = 'a'.repeat(6967);
+  const second = 'b'.repeat(32);
+  expect(formatValidationIssues([first, second])).toBe(`${first}\n${second}`);
+  const result = formatValidationIssues([first, second, 'last']);
+  expect(result).toBe(`${first}\n... and 2 more validation issues`);
+  expect(result.length).toBeLessThanOrEqual(7000);
+  expect(formatValidationIssues(['x'.repeat(7001)])).toBe('... and 1 more validation issue');
+  expect(formatValidationIssues(['one', 'two', 'three'], 2)).toBe(
+    'one\ntwo\n... and 1 more validation issue',
+  );
 });

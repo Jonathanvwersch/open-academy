@@ -69,6 +69,8 @@ concepts:
     status: authored
 ```
 
+On a concept, `related` is an array of concept ID strings (`string[]`). Use `[other-concept-id]` for one link or `[]` for none. Objects are invalid.
+
 A lesson needs `objective`, `where_this_fits` with 30 to 130 words, 1 to 4 `knowledge_points`, a `final` explain exercise, and a `summary` that contains a line starting with `**Next:**`. Each knowledge point needs `title`, `explain`, a `worked` example, and at least 3 `problems`. The first problem must be a conceptual multiple-choice question with `role: basics`.
 
 ```yaml
