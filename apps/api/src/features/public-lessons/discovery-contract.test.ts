@@ -200,7 +200,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(checkDiscovery(guest, studyToolNames, true)).toEqual({
       result: mode === 'legacy' ? 322_683 : 322_828,
       tools: 322_673,
-      instructions: 5_917,
+      instructions: 5_940,
     });
   },
 );

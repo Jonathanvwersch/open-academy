@@ -114,7 +114,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
   if (connected) {
     expect(script).toContain('call study_progress first');
     expect(script).toContain('due reviews and open drafts or private lessons');
-    expect(script).toContain('course_progress for courses and prerequisites');
+    expect(script).toContain('course_progress with courseId for course prerequisites and evidence');
     expect(instructions).toContain('answer.dontKnow');
     expect(instructions).not.toMatch(/placement_unknown|set_quiz_time|course_readiness/);
     expect(script).toContain('save_private_lesson');

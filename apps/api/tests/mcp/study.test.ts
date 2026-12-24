@@ -211,13 +211,13 @@ test('timed study offers wait for readiness and keep the same deadline across cl
     expect(offer.tutoring.mode).toBe('timed_quiz');
     const ref = { sessionId: offer.sessionId, activityId: offer.activityId };
     expect((await call(x, 'start_timed_quiz', ref)).isError).toBe(true);
-    expect(
-      await db.select().from(quizRuns).where(eq(quizRuns.userId, learner.userId)),
-    ).toHaveLength(0);
+    const runs = await db.select().from(quizRuns).where(eq(quizRuns.userId, learner.userId));
+    expect(runs).toHaveLength(0);
     clock = new Date(+clock + 35_000);
     const quiz = await data(x, 'start_timed_quiz', { ...ref, confirmed: true });
     expect(Date.parse(quiz.startedAt)).toBe(+clock);
-    await data(x, 'update_study_settings', { quizTimeMultiplier: 2 });
+    const settings = await data(x, 'update_study_settings', { quizTimeMultiplier: 3 });
+    expect(settings.quizTimeMultiplier).toBe(3);
     clock = new Date(+clock + 1000);
     const afterAnswer = await data(x, 'submit_answer', {
       target: quiz.target,

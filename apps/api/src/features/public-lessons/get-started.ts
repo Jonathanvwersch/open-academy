@@ -29,7 +29,7 @@ function learningRoutes(connected: boolean) {
         ' Save only actual diagnostic answers with save_skill_diagnostic before asking another question. For subsequent quick practice or review answers, send only new evidence to update_skill_evidence.'
       : guestStart,
     connected
-      ? 'When returning without a new goal, asking what to study today or resuming, call study_progress first. Check due reviews and open drafts or private lessons. Prefer course_progress for courses and prerequisites and read_skill_map for skills. Resume unfinished work from saved state.'
+      ? 'When returning without a new goal, asking what to study today or resuming, call study_progress first. Check due reviews and open drafts or private lessons. Prefer course_progress with courseId for course prerequisites and evidence, and read_skill_map for skills. Resume unfinished work from saved state.'
       : '',
   ]
     .filter(Boolean)
