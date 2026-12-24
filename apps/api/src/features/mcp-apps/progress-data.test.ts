@@ -68,6 +68,25 @@ test('empty learners can explore courses or resume saved work without exposing i
   expect(JSON.stringify(saved)).not.toContain('internal-id');
 });
 
+test('courses without started work resume a saved next step or offer exploration', () => {
+  const data = { subjects: [{ courses: [{ ...course, status: 'not_started' }] }] };
+  for (const input of [
+    data,
+    { ...data, next: 'start_course' },
+    { ...data, next: 'choose_active_course' },
+  ])
+    expect(summary(input)).toMatchObject({
+      heading: copy.courses,
+      courses: [],
+      action: { label: copy.explore, message: copy.browse },
+    });
+  for (const next of ['open_draft', 'read_skill_map'])
+    expect(summary({ ...data, next }).action).toEqual({
+      label: copy.resume,
+      message: copy.continueMessage,
+    });
+});
+
 test('additional views get a summary without showing raw server instructions', () => {
   expect(summary({ subjects: [{ courses: [{ ...course, status: 'active' }] }] }).heading).toBe(
     copy.courses,
