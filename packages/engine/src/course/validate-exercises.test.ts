@@ -3,8 +3,9 @@ import { ExerciseSchema } from './exercise-schemas.js';
 import type { ContentIssue } from './types.js';
 import { validateExerciseRules } from './validate-exercises.js';
 
-function optionIssues(text: string) {
+function optionIssues(text: string, prompt = 'What does this return?') {
   return exerciseIssues({
+    prompt,
     options: [
       { id: 'a', text, correct: true, feedback: 'Yes.' },
       { id: 'b', text: 'zero', correct: false, feedback: 'That is not the sentinel.' },
@@ -66,3 +67,60 @@ test('inline and fenced code may contain negative numbers and plain maths', () =
   ).toEqual([]);
   expect(exerciseIssues({ prompt: 'Use x_1 here.' })).toEqual(['plain-text maths; wrap in $…$']);
 });
+
+test.each([
+  'sshd_config',
+  'authorized_keys',
+  'docker_compose',
+  '/etc/ssh/sshd_config',
+  'linux_home_assistant',
+  'hw_transcoding',
+  '/dev/sda_1',
+  'foo_bar',
+  'a_b_c',
+  '/tmp/x_1',
+])('allows technical identifier %s in prose', (name) => {
+  expect(exerciseIssues({ prompt: `Use ${name} here.` })).toEqual([]);
+});
+
+test.each(['x_1', 'a_n', 'v_0', 'x_{i+1}', 'a_(n)', 'x_12', 'x₁', 'θ'])(
+  'detects plain maths %s',
+  (value) => {
+    expect(optionIssues(value)).toEqual(['plain-text maths; wrap in $…$']);
+  },
+);
+
+test.each([
+  'kill -9',
+  'pkill -9',
+  'kill -15',
+  'SIGKILL (-9)',
+  'SIGTERM (-15)',
+  'signal -9',
+  'flag -9',
+  'tail -20',
+  'head -10',
+  'nice -10',
+  'chmod -755',
+  'permissions -0644',
+  '/tmp/-9',
+])('allows Unix syntax %s', (value) => {
+  expect(optionIssues(value)).toEqual([]);
+});
+
+test.each([
+  'Which signal?',
+  'Which number sends SIGKILL?',
+  'Which CLI flag?',
+  'Which option for kill?',
+  'Which command line flag?',
+])('allows a bare flag for %s', (prompt) => {
+  expect(optionIssues('-9', prompt)).toEqual([]);
+});
+
+test.each(['-1', '-9', 'The slope is -3', '-2.5', 'y = -4', '−2', '1/-2', 'kill -9 returns -1'])(
+  'detects a negative number in %s',
+  (value) => {
+    expect(optionIssues(value)).toEqual([expect.stringContaining('writes a negative number')]);
+  },
+);

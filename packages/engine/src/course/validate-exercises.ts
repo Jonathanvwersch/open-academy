@@ -38,7 +38,8 @@ const MATH_PROSE_KEYS = new Set([
   'hints',
   'solution',
 ]);
-const PLAIN_TEXT_MATH = /[A-Za-z]_[A-Za-z0-9({]|[A-Za-z][\u2080-\u2089]|[∇θ‖]/u;
+const PLAIN_TEXT_MATH =
+  /(?<![\w/])[A-Za-z]_(?:[({]|(?:[A-Za-z]|\d+)(?![\w/]))|[A-Za-z][\u2080-\u2089]|[∇θ‖]/u;
 function mathOrCode() {
   return /\$\$[\s\S]*?\$\$|\$[^$]*\$|```[\s\S]*?```|~~~[\s\S]*?~~~|(`+)[\s\S]*?\1/g;
 }
@@ -99,10 +100,25 @@ function mixedNumberFormatting(text: string): string | null {
   return null;
 }
 
-function plainNegativeNumber(text: string): string | null {
-  const withoutMathOrCode = maskMathAndCode(text);
-  const match = /(?<![\w.)\]])[-\u2212]\d+(?:\.\d+)?/.exec(withoutMathOrCode);
-  return match ? text.slice(match.index, match.index + match[0].length) : null;
+const cliCommand = /\b(?:kill|pkill|killall|tail|head|nice|chmod|signal|flag)\s*\(?\s*$/i;
+const cliPrompt =
+  /\b(?:cli|command|flags?|signals?|kill|pkill|killall|tail|head|nice|chmod|permissions?|octal)\b/i;
+
+function plainNegativeNumber(text: string, prompt: string): string | null {
+  const prose = maskMathAndCode(text);
+  for (const match of prose.matchAll(/(?<![\w.)\]])[-\u2212]\d+(?:\.\d+)?/g)) {
+    const number = match[0];
+    if (/^-\d+$/.test(number)) {
+      const prefix = prose.slice(0, match.index);
+      if (cliCommand.test(prefix) || /\bSIG[A-Z]+\s*\(?\s*$/.test(prefix)) continue;
+      if (/(?:^|\s)(?:[./~A-Za-z]\S*)?\/$/.test(prefix)) continue;
+      if (prose.trim() === number && (cliPrompt.test(prompt) || /\bSIG[A-Z]+\b/.test(prompt)))
+        continue;
+      if (/^-[0-7]{3,4}$/.test(number) && /\b(?:mode|permissions?|octal)\b/i.test(prefix)) continue;
+    }
+    return number;
+  }
+  return null;
 }
 
 type ExerciseDefinition = ContentSourceData['exercises'][number]['value'];
@@ -165,7 +181,7 @@ export function validateExerciseRules(
           `option "${option.id}" mixes plain and maths numbers (${JSON.stringify(mixedNumbers)}); write them all in maths, e.g. "$3$ and $-2$"`,
         );
       }
-      const plainNegative = plainNegativeNumber(option.text);
+      const plainNegative = plainNegativeNumber(option.text, exercise.prompt);
       if (plainNegative) {
         addIssue(
           issues,
