@@ -210,7 +210,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     'Practice a lesson step',
     'Open extra practice for a passed point using its pointId, conceptId and activityId. Switching points can discard a pending practice question. After a failed lesson quiz, use warmup and have the learner answer three practice questions per missed point before retrying. Use next_activity to resume the pending question.',
     z.strictObject({ ...lesson, pointId: id, warmup: z.boolean().optional() }),
-    idempotentUpdate,
+    update,
     (l, { conceptId, ...body }) => l.practiceLessonPoint({ conceptId, body }),
   );
   tool(
@@ -341,7 +341,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     'Study missed quiz topics',
     'When the learner requests practice after a graded timed quiz, use its quizId to open a separate review session for missed or slow answers. Pass the returned sessionId to next_activity. Use review_timed_quiz to discuss the original solutions or retake_timed_quiz for a new assessment.',
     z.strictObject({ quizId: rowId }),
-    idempotentWrite,
+    write,
     (l, a) => l.timedQuizFollowUps(a),
   );
   tool(

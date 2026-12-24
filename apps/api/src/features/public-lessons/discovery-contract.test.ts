@@ -86,8 +86,8 @@ test('/api/mcp/study advertises the same 65 tools and instructions to guests and
   const account = await discover('signed-in');
   expect(account).toEqual(guest);
   expect(checkDiscovery(guest, studyToolNames, true)).toEqual({
-    result: 104_501,
-    tools: 104_491,
+    result: 104_503,
+    tools: 104_493,
     instructions: 12_033,
   });
 });
@@ -101,7 +101,6 @@ test('study discovery flags conditional writes and irreversible actions', async 
     'course_readiness',
     'current_lesson',
     'timed_quiz_status',
-    'practice_lesson_step',
     'start_course',
     'finish_timed_quiz',
   ]) {
@@ -109,6 +108,15 @@ test('study discovery flags conditional writes and irreversible actions', async 
       readOnlyHint: false,
       destructiveHint: true,
       idempotentHint: true,
+      openWorldHint: false,
+    });
+  }
+  // A delayed retry can replace another point’s question or start a new session after closure.
+  for (const name of ['practice_lesson_step', 'start_quiz_followups']) {
+    expect(tools.get(name)?.annotations, name).toEqual({
+      readOnlyHint: false,
+      destructiveHint: name === 'practice_lesson_step',
+      idempotentHint: false,
       openWorldHint: false,
     });
   }
