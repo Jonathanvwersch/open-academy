@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { z } from 'zod';
-import { courseFromLesson, courseFromLessons } from './course-from-lesson.js';
+import { boundGeneratedFile, courseFromLesson, courseFromLessons } from './course-from-lesson.js';
 import { courseDraftIssues } from './course-issues.js';
 import type { privateLesson } from './schemas.js';
 
@@ -177,4 +177,42 @@ test('nine identical topics keep separate checks, finals and review pools', () =
       ),
     ).toHaveLength(5);
   }
+});
+
+const fill = (unit: string, length: number) =>
+  unit.repeat(Math.ceil(length / unit.length)).slice(0, length);
+
+test.each(['Explain this idea. ', '\\\\', '"quoted" \\ text ', 'é'])(
+  'a maximum length private lesson builds course files within the 60,000 character edit limit (%j)',
+  (unit) => {
+    for (const count of [1, 20]) {
+      const lesson: z.infer<typeof privateLesson> = {
+        ...lessonWithQuestions(count),
+        objective: fill(unit, 2000),
+        explanation: fill(unit, 24000),
+        workedExample: fill(unit, 6000),
+        questions: Array.from({ length: count }, (_, index) => ({
+          prompt: fill(`Question ${index} ${unit}`, 2000),
+          options: Array.from({ length: 8 }, (_, option) => fill(`${option} ${unit}`, 2000)),
+          correctIndex: 0,
+          feedback: fill(`Feedback ${unit}`, 2000),
+        })),
+      };
+      const files = Object.fromEntries(
+        Object.entries(courseFromLesson(lesson, sourceId)).map(([path, text]) => [
+          path,
+          boundGeneratedFile(text),
+        ]),
+      );
+      for (const text of Object.values(files)) expect(text.length).toBeLessThanOrEqual(60000);
+      expect(courseDraftIssues(files)).toEqual([]);
+    }
+  },
+);
+
+test('a short private lesson keeps its generated summary and references intact', () => {
+  const files = courseFromLesson(lessonWithQuestions(3), sourceId);
+  const teaching = JSON.parse(files[`lessons/topic-${sourceId}.yaml`]);
+  expect(teaching.summary).toContain('\n\n**Next**');
+  expect(JSON.stringify(files)).not.toContain('…');
 });

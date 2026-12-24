@@ -5,7 +5,7 @@ import { and, asc, eq, inArray, max, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
-import { courseFromLesson, courseFromLessons } from './course-from-lesson.js';
+import { boundGeneratedFile, courseFromLesson, courseFromLessons } from './course-from-lesson.js';
 import { courseDraftIssues, courseDraftNextStep, formatValidationIssues } from './course-issues.js';
 import { refreshSeriesSkills, skillDiagnostics, snapshot } from './lesson-diagnostics.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
@@ -130,6 +130,10 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
   }
   async function saveGeneratedCourse(title: string, files: Record<string, string>) {
     checkPackSize(files);
+    // Bound each file only after the aggregate limit check, so oversized series still fail as before.
+    files = Object.fromEntries(
+      Object.entries(files).map(([path, text]) => [path, boundGeneratedFile(text)]),
+    );
     if (courseDraftIssues(files).length)
       throw new DraftError(
         'The lesson material did not pass course validation. Check the source lessons before building again.',
