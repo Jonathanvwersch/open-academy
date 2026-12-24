@@ -137,7 +137,8 @@ test('a stalled request body stream still hits the deadline and returns promptly
 });
 
 test('an aborted request signal settles promptly without hanging', async () => {
-  const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+  const error = vi.spyOn(console, 'error').mockImplementation(() => {});
   try {
     const { db, inserted } = recordingDb();
     const controller = new AbortController();
@@ -169,10 +170,11 @@ test('an aborted request signal settles promptly without hanging', async () => {
     });
     expect(inserted[0]?.[0]).toMatchObject({
       toolName: 'next_activity',
-      isError: true,
-      errorMessage: mcpRequestCancelledMessage,
+      isError: false,
+      errorMessage: null,
     });
-    expect(spy).toHaveBeenCalledWith(
+    expect(error).not.toHaveBeenCalled();
+    expect(info).toHaveBeenCalledWith(
       'mcp request aborted',
       expect.objectContaining({
         endpoint: 'study',
@@ -181,6 +183,37 @@ test('an aborted request signal settles promptly without hanging', async () => {
       }),
     );
   } finally {
-    spy.mockRestore();
+    info.mockRestore();
+    error.mockRestore();
+  }
+});
+
+test('disconnecting a study GET stream is informational', async () => {
+  const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+  const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    const { db, inserted } = recordingDb();
+    const controller = new AbortController();
+    const probe = new Request('http://localhost/api/mcp/study', {
+      headers: { accept: 'text/event-stream', 'user-agent': 'Cursor/1.0.0' },
+      signal: controller.signal,
+    });
+    const pending = trackMcpRequest(db, probe, 'study', () => new Promise(() => {}));
+    controller.abort();
+    await pending;
+    expect(inserted[0]?.[0]).toMatchObject({
+      method: 'GET',
+      rpcMethod: null,
+      isError: false,
+      errorMessage: null,
+    });
+    expect(info).toHaveBeenCalledWith(
+      'mcp request aborted',
+      expect.objectContaining({ endpoint: 'study' }),
+    );
+    expect(error).not.toHaveBeenCalled();
+  } finally {
+    info.mockRestore();
+    error.mockRestore();
   }
 });

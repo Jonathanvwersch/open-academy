@@ -6,7 +6,7 @@ import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
 import { courseFromLesson, courseFromLessons } from './course-from-lesson.js';
-import { courseDraftIssues, courseDraftNextStep } from './course-issues.js';
+import { courseDraftIssues, courseDraftNextStep, formatValidationIssues } from './course-issues.js';
 import { refreshSeriesSkills, skillDiagnostics, snapshot } from './lesson-diagnostics.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
 import { missedPrivateLessonFeedback, privateLessonDueAt } from './private-lesson-review.js';
@@ -175,7 +175,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
       throw new DraftError('Open the current course revision first.');
     const { files } = pack.parse(draft.document);
     const issues = courseDraftIssues(files);
-    if (issues.length) throw new DraftError(issues.join('\n').slice(0, 7000));
+    if (issues.length) throw new DraftError(formatValidationIssues(issues));
     return { title: draft.title, files };
   }
   return {
@@ -400,7 +400,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
       }
       checkPackSize(files);
       const saved = await save('course', name, { title: name, files }, id, revision);
-      const issues = courseDraftIssues(files);
+      const issues = courseDraftIssues(files).slice(0, 12);
       return { ...saved, issues, nextStep: courseDraftNextStep(issues) };
     },
     async previewCourse(id: string, topicId?: string) {
@@ -412,7 +412,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
       if (draft.kind !== 'course') throw new DraftError('Draft unavailable.');
       const { files } = pack.parse(draft.document);
       const issues = courseDraftIssues(files);
-      if (issues.length) throw new DraftError(issues.join('\n').slice(0, 7000));
+      if (issues.length) throw new DraftError(formatValidationIssues(issues));
       const index = parseCourses(files);
       if (!topicId)
         return {

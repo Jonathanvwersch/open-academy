@@ -38,13 +38,14 @@ const MATH_PROSE_KEYS = new Set([
   'hints',
   'solution',
 ]);
-const PLAIN_TEXT_MATH = /[A-Za-z]_[A-Za-z0-9({]|[A-Za-z][\u2080-\u2089]|[∇θ‖]/u;
+const PLAIN_TEXT_MATH =
+  /(?<![A-Za-z_])[A-Za-z]_(?:[({]|(?:[A-Za-z]|\d+)(?!\w))|[A-Za-z][\u2080-\u2089]|[∇θ‖]/u;
 function mathOrCode() {
   return /\$\$[\s\S]*?\$\$|\$[^$]*\$|```[\s\S]*?```|~~~[\s\S]*?~~~|(`+)[\s\S]*?\1/g;
 }
 
-function stripMathAndCode(text: string): string {
-  return text.replace(mathOrCode(), '');
+function outsideUnixPaths(text: string): string {
+  return text.replace(/(?<![\w/])(?:~|\.{1,2})?\/(?:[\w.-]+\/)+[\w.-]+/g, ' ');
 }
 
 function maskMathAndCode(text: string): string {
@@ -54,7 +55,7 @@ function maskMathAndCode(text: string): string {
 function containsPlainTextMath(value: unknown, key?: string): boolean {
   if (typeof value === 'string') {
     if (!key || !MATH_PROSE_KEYS.has(key)) return false;
-    return PLAIN_TEXT_MATH.test(stripMathAndCode(value));
+    return PLAIN_TEXT_MATH.test(outsideUnixPaths(maskMathAndCode(value)));
   }
   if (Array.isArray(value)) return value.some((entry) => containsPlainTextMath(entry, key));
   if (value && typeof value === 'object') {
@@ -99,10 +100,29 @@ function mixedNumberFormatting(text: string): string | null {
   return null;
 }
 
-function plainNegativeNumber(text: string): string | null {
-  const withoutMathOrCode = maskMathAndCode(text);
-  const match = /(?<![\w.)\]])[-\u2212]\d+(?:\.\d+)?/.exec(withoutMathOrCode);
-  return match ? text.slice(match.index, match.index + match[0].length) : null;
+const cliCommand = /\b(?:kill|pkill|killall|tail|head|nice|chmod|signal|flag)\s*\(?\s*$/i;
+const cliPrompt =
+  /\b(?:cli|unix|linux|posix|shell|bash|terminal|command[- ](?:line|flags?)|kill|pkill|killall|chmod|chown|umask|sshd?|systemd|process(?:es)?)\b/i;
+
+function plainNegativeNumber(text: string, prompt: string): string | null {
+  const prose = outsideUnixPaths(maskMathAndCode(text));
+  for (const match of prose.matchAll(/(?<![\w.)\]])[-\u2212]\d+(?:\.\d+)?/g)) {
+    const number = match[0];
+    if (/^-\d+$/.test(number)) {
+      const prefix = prose.slice(0, match.index);
+      if (cliCommand.test(prefix) || /\bSIG[A-Z]+\s*\(?\s*$/.test(prefix)) continue;
+      if (/(?:^|\s)[A-Za-z][\w.-]+\/$/.test(prefix)) continue;
+      if (prose.trim() === number && (cliPrompt.test(prompt) || /\bSIG[A-Z]+\b/.test(prompt)))
+        continue;
+      if (
+        /^-[0-7]{3,4}$/.test(number) &&
+        /\b(?:permissions?|octal|chmod|umask|file\s+mode)\b/i.test(prefix)
+      )
+        continue;
+    }
+    return number;
+  }
+  return null;
 }
 
 type ExerciseDefinition = ContentSourceData['exercises'][number]['value'];
@@ -165,7 +185,7 @@ export function validateExerciseRules(
           `option "${option.id}" mixes plain and maths numbers (${JSON.stringify(mixedNumbers)}); write them all in maths, e.g. "$3$ and $-2$"`,
         );
       }
-      const plainNegative = plainNegativeNumber(option.text);
+      const plainNegative = plainNegativeNumber(option.text, exercise.prompt);
       if (plainNegative) {
         addIssue(
           issues,

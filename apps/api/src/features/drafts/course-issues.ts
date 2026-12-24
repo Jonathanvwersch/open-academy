@@ -16,9 +16,7 @@ export function courseDraftIssues(files: Record<string, string>) {
     return issues;
   } catch (error) {
     if (error instanceof ContentValidationError) {
-      return error.issues
-        .slice(0, 12)
-        .map((issue) => `${issue.file} [${issue.id}] ${issue.message}`);
+      return error.issues.map((issue) => `${issue.file} [${issue.id}] ${issue.message}`);
     }
     return ['The course draft could not be checked.'];
   }
@@ -28,4 +26,17 @@ export function courseDraftNextStep(issues: readonly string[]) {
   return issues.length
     ? 'Call save_course_draft again with existing set to the returned id and revision, then fix the listed issues before previewing or publishing.'
     : 'This draft is ready for preview_course, export_course, or publish_course using the returned id and revision.';
+}
+
+export function formatValidationIssues(issues: readonly string[], limit = 12) {
+  const shown = issues.slice(0, limit);
+  while (true) {
+    const remaining = issues.length - shown.length;
+    const lines = remaining
+      ? [...shown, `... and ${remaining} more validation issue${remaining === 1 ? '' : 's'}`]
+      : shown;
+    const message = lines.join('\n');
+    if (message.length <= 7000) return message;
+    shown.pop();
+  }
 }

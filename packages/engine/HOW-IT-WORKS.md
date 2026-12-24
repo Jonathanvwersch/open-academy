@@ -30,7 +30,9 @@ A course is a folder of YAML files. The engine loads the folder and checks it.
 
 The check stops a course that has a missing topic, a prerequisite cycle, or a question for a topic that does not exist.
 
+- Write subscripts such as `x_1` in maths, including in `2x_1` and `x_1/x_2`. The check skips identifiers such as `sshd_config` and Unix paths such as `/tmp/x_1`.
 - Multiple-choice options can't mix plain and maths numbers (`3 and $-2$`) or write a negative number in plain text (`-1`). Write them in maths: `$3$ and $-2$`, `$-1$`. Inline code and fenced code are ignored by these checks.
+- The negative number check skips Unix paths, command flags such as `tail -20`, signals such as `SIGKILL (-9)`, and octal file permissions. A bare integer such as `-9` is allowed when the prompt gives Unix, command line, or process context. The word `signal` alone is not enough.
 
 Topic IDs are global. A topic in one course can use a topic from a different course as a prerequisite.
 

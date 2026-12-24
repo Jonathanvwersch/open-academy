@@ -89,7 +89,7 @@ export async function trackMcpRequest(
             ? 'timeout'
             : 'abort';
       const response = mcpDeadlineResponse(requestId(requestBody), kind);
-      const payload = await response.clone().text();
+      const payload = kind === 'timeout' ? await response.clone().text() : null;
       logMcpDeadline(kind, endpoint, firstCall(requestBody), elapsed(started));
       await insertEvents(
         db,
