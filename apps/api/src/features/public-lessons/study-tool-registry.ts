@@ -74,7 +74,9 @@ export function studyTool(server: McpServer, access: StudyAccess) {
             ? withAppUi(meta, 'ui://open-academy/quiz.html')
             : name === 'next_activity'
               ? withAppUi(meta, 'ui://open-academy/review.html')
-              : meta,
+              : name === 'study_progress'
+                ? withAppUi(meta, 'ui://open-academy/progress.html')
+                : meta,
       },
       async (args) => {
         try {

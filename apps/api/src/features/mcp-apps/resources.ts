@@ -11,7 +11,10 @@ export function withAppUi<T extends Record<string, unknown> & { ui?: Record<stri
   return { ...meta, ui: { ...meta.ui, resourceUri }, 'ui/resourceUri': resourceUri };
 }
 
-const widgets = ['smoke', 'quiz', 'review'].map((name) => ({ name, html: readWidgetHtml(name) }));
+const widgets = ['quiz', 'review', 'progress'].map((name) => ({
+  name,
+  html: readWidgetHtml(name),
+}));
 
 export function registerAppResources(server: McpServer) {
   const _meta = { ui: { csp } };

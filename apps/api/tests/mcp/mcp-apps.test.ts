@@ -1,16 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { expect, test } from 'vitest';
-import { withAppUi } from '../../src/features/mcp-apps/resources.js';
 import { createPublicLessonsMcp } from '../../src/features/public-lessons/mcp.js';
 import type { StudyAccess } from '../../src/features/public-lessons/study-activity.js';
 
-const uri = 'ui://open-academy/smoke.html';
+const uri = 'ui://open-academy/progress.html';
 const quiz = 'ui://open-academy/quiz.html';
 const review = 'ui://open-academy/review.html';
 const mimeType = 'text/html;profile=mcp-app';
 
-test('only next_activity, the quiz starter and test tool advertise their self-contained widgets', async () => {
+test('only the activity, quiz and progress tools advertise their self-contained widgets', async () => {
   const securitySchemes = [{ type: 'oauth2', scopes: ['study'] }];
   const server = createPublicLessonsMcp(
     async () => {
@@ -18,15 +17,6 @@ test('only next_activity, the quiz starter and test tool advertise their self-co
     },
     {
       study: {} as StudyAccess,
-      extend(mcp) {
-        mcp.registerTool(
-          'test_widget',
-          {
-            _meta: withAppUi({ securitySchemes }, uri),
-          },
-          async () => ({ content: [] }),
-        );
-      },
     },
   );
   const client = new Client({ name: 'widget-test', version: '1' });
@@ -40,12 +30,12 @@ test('only next_activity, the quiz starter and test tool advertise their self-co
     expect(bound.map(({ name }) => name).sort()).toEqual([
       'next_activity',
       'start_lesson_quiz',
-      'test_widget',
+      'study_progress',
     ]);
     for (const [name, resourceUri] of [
       ['next_activity', review],
       ['start_lesson_quiz', quiz],
-      ['test_widget', uri],
+      ['study_progress', uri],
     ]) {
       expect(bound.find((tool) => tool.name === name)?._meta).toMatchObject({
         securitySchemes,
@@ -55,6 +45,7 @@ test('only next_activity, the quiz starter and test tool advertise their self-co
     }
     const { resources } = await client.listResources();
     const widgets = resources.filter((resource) => resource.uri.startsWith('ui://'));
+    expect(widgets.map(({ uri }) => uri).sort()).toEqual([uri, quiz, review]);
     expect(widgets).toContainEqual(expect.objectContaining({ uri, mimeType }));
     expect(widgets).toContainEqual(expect.objectContaining({ uri: quiz, mimeType }));
     expect(widgets).toContainEqual(expect.objectContaining({ uri: review, mimeType }));
