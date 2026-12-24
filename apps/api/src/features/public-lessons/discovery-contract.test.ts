@@ -45,6 +45,9 @@ function checkDiscovery(
   names: readonly string[],
   study: boolean,
 ) {
+  expect(Buffer.byteLength(instructions)).toBeLessThanOrEqual(study ? 6_000 : 2_500);
+  expect(instructions).toContain('Start quick Socratic tutoring');
+  expect(instructions).not.toMatch(/[:—–]/);
   expect(list.tools.map(({ name }) => name).sort()).toEqual(names);
   for (const { name, title, description, annotations, _meta } of list.tools) {
     expect(description?.trim(), name).toBeTruthy();
@@ -75,9 +78,9 @@ function checkDiscovery(
 
 test('/api/mcp advertises the seven public tools without authentication', async () => {
   expect(checkDiscovery(await discover('public'), publicToolNames, false)).toEqual({
-    result: 10_812,
-    tools: 10_802,
-    instructions: 2_455,
+    result: 10_782,
+    tools: 10_772,
+    instructions: 2_269,
   });
 });
 
@@ -86,9 +89,9 @@ test('/api/mcp/study advertises the same 65 tools and instructions to guests and
   const account = await discover('signed-in');
   expect(account).toEqual(guest);
   expect(checkDiscovery(guest, studyToolNames, true)).toEqual({
-    result: 104_503,
-    tools: 104_493,
-    instructions: 12_033,
+    result: 104_446,
+    tools: 104_436,
+    instructions: 5_826,
   });
 });
 

@@ -12,7 +12,7 @@ const diagnosticGuidance =
   'Ask one unaided question at a time, starting easy. Stop probing and teach immediately if all answers are unknown or incorrect. Append the answer to the returned probes and call save_skill_diagnostic with the same diagnosticId, topic and full probes list.';
 
 const teachingStartGuidance =
-  'Show this skill map, then start with the top teachFirst skill using its teachingMode. Mention in passing that they can ask for a full course or switch skills anytime. Do not pause for another menu. For practice or review answers, call update_skill_evidence with this diagnosticId so the practice is saved to their skill map. A level rises only when this result says it changed.';
+  'Show this skill map, then start with the top teachFirst skill using its teachingMode. Use the 0 to 5 scale. A rise needs two correct answers at that level, including one unaided answer on a later day or in spaced review. Do not pause for another menu. For practice or review answers, call update_skill_evidence with this diagnosticId so the practice is saved to their skill map. A level rises only when this result says it changed.';
 
 const practiceGuidance =
   'Briefly acknowledge the answer, note any level change this result reports, and continue with the top teachFirst skill using its teachingMode. For practice or review answers, call update_skill_evidence with this diagnosticId. Do not pause for another menu. A level rises only when this result says it changed.';

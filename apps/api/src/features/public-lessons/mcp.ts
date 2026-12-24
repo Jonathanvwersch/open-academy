@@ -186,7 +186,7 @@ export function createPublicLessonsMcp(
           outputSchema: courseOutput,
           _meta: security,
           description:
-            'Browse the public catalog in suggested study order when the learner wants to learn a topic from a ready-made course. Compare entry skills, outcomes and lesson counts. Pass a courseId to list_lessons or a firstLessonId to read_lesson. To build a private lesson or series on any topic, use the study connection.',
+            'Browse the public catalog in suggested study order when the learner wants to learn a topic from a ready-made course. Compare entry skills, outcomes and lesson counts. Pass a courseId to list_lessons or a firstLessonId to read_lesson.',
           inputSchema: z.strictObject({}),
           annotations,
         },

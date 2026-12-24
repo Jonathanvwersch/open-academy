@@ -24,19 +24,10 @@ test('the study route returns get_started from tools/list, prompts/list and prom
   const client = await session.open();
   try {
     const instructions = client.getInstructions() ?? '';
-    const later = instructions.indexOf('Answer a specific question directly');
-    expect(later).toBeGreaterThan(0);
-    expect(
-      instructions.startsWith(
-        'Call get_started or the appropriate Open Academy study tool immediately',
-      ),
-    ).toBe(true);
-    expect(instructions.slice(0, later)).toContain(
-      'mentions Open Academy without a specific request',
-    );
-    expect(instructions.slice(0, later)).toContain('call get_started immediately');
-    expect(instructions.slice(0, later)).toContain('Do not recite tool names or wait.');
-    expect(instructions.slice(0, later)).not.toMatch(/[:—–]/);
+    expect(instructions).toContain('explain how X works');
+    expect(instructions).toContain('answer immediately without tools, a diagnostic or a quiz');
+    expect(instructions).toContain('call get_started immediately');
+    expect(instructions).not.toMatch(/[:—–]/);
     const { tools } = await client.listTools();
     const startedTool = tools.find((tool) => tool.name === 'get_started');
     expect(startedTool?.description).toContain('make flashcards');
@@ -76,11 +67,10 @@ test('the study route returns get_started from tools/list, prompts/list and prom
     expect(script).toContain('list_courses');
     expect(script).toContain('study_progress');
     expect(script).toContain('skip the starter menu');
-    expect(script).toContain(
-      'An obvious first step is to build a private lesson or series on any topic',
-    );
-    expect(script).toContain('Call study_progress right away');
-    expect(script).toContain('academy://guides/build-a-course');
+    expect(script).toContain('Start quick Socratic tutoring');
+    expect(script).toContain('call study_progress first');
+    expect(script).toContain('course_authoring_guide');
+    expect(script).not.toMatch(/[:—–]/);
     const studyProgress = tools.find((tool) => tool.name === 'study_progress');
     expect(studyProgress?.description).toContain('returning learner starts a study chat');
     expect(studyProgress?.description).toContain('pick up where they left off');

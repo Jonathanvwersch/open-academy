@@ -55,13 +55,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     });
     try {
       await client.connect(transport);
-      expect(client.getInstructions()).toContain('Answer a specific question directly');
-      expect(client.getInstructions()).toContain('with no clear time horizon');
+      expect(client.getInstructions()).toContain('answer immediately without tools');
+      expect(client.getInstructions()).toContain('narrow the goal in one question');
       expect(client.getInstructions()).toContain('Keep quick sessions in chat by default');
       expect(client.getInstructions()).toContain('guest study connection can save course drafts');
       expect(client.getInstructions()).toContain('Reading does not save progress');
       expect(client.getInstructions()).toContain(
-        'An obvious first step is to build a private lesson or series on any topic',
+        'This public connection cannot save answers or progress',
       );
       expect(client.getInstructions()).toContain('explain this codebase');
       expect(client.getInstructions()).toContain('turn these notes into a lesson');
@@ -143,7 +143,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(fixtureCourse?.firstLessonId).toBe('vectors');
       expect(listed.map((course) => course.order)).toEqual(listed.map((_, index) => index + 1));
       expect(tools.find((tool) => tool.name === 'list_courses')?.description).toContain(
-        'build a private lesson or series on any topic',
+        'Browse the public catalog',
       );
       expect(tools.find((tool) => tool.name === 'list_courses')?.description).toContain(
         'learn a topic from a ready-made course',
