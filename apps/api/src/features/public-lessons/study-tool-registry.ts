@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
 import { onScreenOptions, screenChoices } from '@open-academy/engine/api';
 import { z } from 'zod';
+import { withAppUi } from '../mcp-apps/resources.js';
 import type { StudyAccess } from './study-activity.js';
 import { guidedResult } from './tutoring.js';
 
@@ -59,6 +60,7 @@ export function studyTool(server: McpServer, access: StudyAccess) {
     annotations: typeof read,
     run: (learner: EngineLearner, args: z.output<T>) => Promise<EngineResult>,
   ) {
+    const meta = { securitySchemes: [{ type: 'oauth2', scopes: ['study'] }] };
     server.registerTool(
       name,
       {
@@ -67,7 +69,7 @@ export function studyTool(server: McpServer, access: StudyAccess) {
         inputSchema: schema as z.ZodObject,
         outputSchema: output,
         annotations,
-        _meta: { securitySchemes: [{ type: 'oauth2', scopes: ['study'] }] },
+        _meta: name === 'start_lesson_quiz' ? withAppUi(meta, 'ui://open-academy/quiz.html') : meta,
       },
       async (args) => {
         try {

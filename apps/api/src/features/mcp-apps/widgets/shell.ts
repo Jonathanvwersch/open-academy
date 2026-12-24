@@ -9,5 +9,4 @@ function applyTheme() {
 }
 
 app.onhostcontextchanged = applyTheme;
-await app.connect();
-applyTheme();
+export const ready = app.connect().then(applyTheme);

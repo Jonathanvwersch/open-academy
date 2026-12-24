@@ -6,9 +6,10 @@ import { createPublicLessonsMcp } from '../../src/features/public-lessons/mcp.js
 import type { StudyAccess } from '../../src/features/public-lessons/study-activity.js';
 
 const uri = 'ui://open-academy/smoke.html';
+const quiz = 'ui://open-academy/quiz.html';
 const mimeType = 'text/html;profile=mcp-app';
 
-test('study clients can read the self-contained shell and only the test tool advertises it', async () => {
+test('only the quiz starter and test tool advertise their self-contained widgets', async () => {
   const securitySchemes = [{ type: 'oauth2', scopes: ['study'] }];
   const server = createPublicLessonsMcp(
     async () => {
@@ -34,21 +35,22 @@ test('study clients can read the self-contained shell and only the test tool adv
   try {
     await client.connect(transport);
     const { tools } = await client.listTools();
-    expect(
-      tools.filter(
-        ({ _meta }) =>
-          _meta?.['ui/resourceUri'] === uri ||
-          (_meta?.ui as { resourceUri?: string } | undefined)?.resourceUri === uri,
-      ),
-    ).toMatchObject([
-      {
-        name: 'test_widget',
-        _meta: { securitySchemes, ui: { resourceUri: uri }, 'ui/resourceUri': uri },
-      },
-    ]);
+    const bound = tools.filter(({ _meta }) => _meta?.['ui/resourceUri'] || _meta?.ui);
+    expect(bound.map(({ name }) => name).sort()).toEqual(['start_lesson_quiz', 'test_widget']);
+    for (const [name, resourceUri] of [
+      ['start_lesson_quiz', quiz],
+      ['test_widget', uri],
+    ]) {
+      expect(bound.find((tool) => tool.name === name)?._meta).toMatchObject({
+        securitySchemes,
+        ui: { resourceUri },
+        'ui/resourceUri': resourceUri,
+      });
+    }
     const { resources } = await client.listResources();
     const widgets = resources.filter((resource) => resource.uri.startsWith('ui://'));
     expect(widgets).toContainEqual(expect.objectContaining({ uri, mimeType }));
+    expect(widgets).toContainEqual(expect.objectContaining({ uri: quiz, mimeType }));
     for (const widget of widgets) {
       const { contents } = await client.readResource({ uri: widget.uri });
       const html = readFileSync(

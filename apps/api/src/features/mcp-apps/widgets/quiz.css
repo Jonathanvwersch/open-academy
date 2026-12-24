@@ -1,0 +1,71 @@
+main {
+  --accent: var(--color-background-info, light-dark(#def0ff, #173857));
+  --border: var(--color-border-secondary, color-mix(in srgb, currentColor 25%, transparent));
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+#card,
+form,
+details[open] {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+h2,
+p,
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+h2 {
+  font-size: 1.15rem;
+}
+progress {
+  width: 100%;
+  height: 0.5rem;
+  accent-color: var(--color-text-info, light-dark(#135c98, #89caff));
+}
+button,
+input,
+textarea,
+select,
+pre {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--color-background-primary, transparent);
+  color: inherit;
+  font: inherit;
+}
+pre {
+  font-family: var(--font-mono, monospace);
+}
+textarea {
+  field-sizing: content;
+  min-height: 6rem;
+}
+button {
+  background: var(--accent);
+  font-weight: 600;
+}
+button[aria-pressed] {
+  text-align: left;
+}
+button[aria-pressed="false"] {
+  background: transparent;
+  font-weight: normal;
+}
+button[aria-pressed="true"],
+button:hover {
+  border-color: currentColor;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+[role="status"]:not(:empty) {
+  margin-top: 0.75rem;
+}
