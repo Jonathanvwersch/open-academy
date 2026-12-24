@@ -32,7 +32,7 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "boundaries": "node scripts/architecture/check.mjs",
-    "check": "pnpm boundaries && pnpm lint && pnpm typecheck && pnpm content:check && pnpm test:architecture && pnpm test:tooling && pnpm mcp:check",
+    "check": "pnpm --filter @academy/api widgets:check && pnpm boundaries && pnpm lint && pnpm typecheck && pnpm content:check && pnpm test:architecture && pnpm test:tooling && pnpm mcp:check",
     "build": "pnpm --filter @academy/web build && pnpm --filter @academy/api build",
     "academy": "tsx packages/engine/src/cli/index.ts",
     "start": "pnpm --filter @academy/api start",

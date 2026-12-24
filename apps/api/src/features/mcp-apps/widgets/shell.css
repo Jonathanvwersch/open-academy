@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light dark;
+  color: var(--color-text-primary, CanvasText);
+  background: transparent;
+  font: 1rem / 1.5 var(--font-sans, system-ui, sans-serif);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  padding: 1rem;
+  background: var(--color-background-secondary, transparent);
+  border-radius: 12px;
+}
+
+summary,
+button {
+  min-height: 44px;
+  min-width: 44px;
+  line-height: 44px;
+  cursor: pointer;
+}

@@ -3,6 +3,7 @@ import type { ContentIndex } from '@open-academy/engine';
 import { z } from 'zod';
 import { unknownPublicCourseMessage } from '../../content/messages.js';
 import type { Database } from '../../db/client.js';
+import { registerAppResources } from '../mcp-apps/resources.js';
 import { courseAuthoringGuideUri, readCourseAuthoringGuide } from './course-authoring-guide.js';
 import { registerFeedbackTool } from './feedback-tool.js';
 import { registerGetStarted } from './get-started.js';
@@ -318,6 +319,7 @@ export function createPublicLessonsMcp(
       });
       extend?.(server);
       if (study) {
+        registerAppResources(server);
         registerStudyTools(server, study);
         registerSkillTools(server, study);
         registerTutoringMemoryTools(server, study);

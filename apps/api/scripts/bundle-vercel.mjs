@@ -19,6 +19,18 @@ await build({
   entryPoints: [resolve(apiRoot, 'src/vercel.ts')],
   outfile: resolve(outputDirectory, 'server.mjs'),
   bundle: true,
+  loader: { '.html': 'text' },
+  plugins: [
+    {
+      name: 'inline-widget',
+      setup(builder) {
+        // Replace the local Node filesystem reader with the static widget itself.
+        builder.onResolve({ filter: /^\.\/widget-html\.js$/ }, ({ resolveDir }) => ({
+          path: resolve(resolveDir, 'generated/smoke.html'),
+        }));
+      },
+    },
+  ],
   platform: 'node',
   format: 'esm',
   target: 'node24',
