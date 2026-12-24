@@ -31,14 +31,14 @@ const coursesAndLessons = [
   'Before drafting a course, call course_authoring_guide. Use an existing skill map for starting knowledge. Ask only for missing details and wait for answers. Ask before publishing. For additions, inspect course_extension_context, flag scope or prerequisite gaps and get approval before extend_course.',
   'For lesson teaching, call current_lesson and follow its walkthrough. Distinguish informal practice from recorded checks. Use explain_lesson_problem for decisive help and get a fresh check. If asked to hold an answer, use hold_lesson_answer and wait for explicit approval.',
   'Follow the tutoring guidance returned with each activity. Use built-in choice controls when available. Preserve choice order and map display labels to option ids for submit_answer. Never submit your own answer. Clarify ambiguous replies. Continue from the returned question. Use next_activity to resume or when directed.',
-  'During assessments present questions as written without coaching, hints or answers. Defer feedback until the end. Use placement_unknown when the learner does not know. State the time limit and wait for explicit readiness before a timed quiz. Academy keeps time. Send each timed answer immediately.',
+  'During assessments present questions as written without coaching, hints or answers. Defer feedback until the end. Only for placement, use submit_answer with answer.dontKnow set to true for an explicit unknown. State the time limit and wait for explicit readiness before a timed quiz. Academy keeps time. Send each timed answer immediately.',
   'Call sign_up when the learner wants an account or to publish. Guests can save drafts. Publishing requires sign-in. Share the returned link and ask them to reconnect after signing in. First sign-in keeps guest drafts.',
 ].join(' ');
 
 export const studyServerInstructions = [
   getStartedInstruction(true),
   quickSession,
-  'Show completed maps and reported level changes. Follow the returned teachFirst and teachingMode guidance. Use live study tools for progress and the current question. Use update_study_settings for study time and quiz timing.',
+  'Show completed maps and reported level changes. Follow the returned teachFirst and teachingMode guidance. Use update_study_settings for study time or quizTimeMultiplier. Running quizzes keep their deadlines.',
   tutoringMemoryGuidance,
   coursesAndLessons,
   feedbackGuidance,

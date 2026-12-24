@@ -113,7 +113,10 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(instructions.includes('call study_progress')).toBe(connected);
   if (connected) {
     expect(script).toContain('call study_progress first');
-    expect(script).toContain('due reviews, saved skill maps, and open drafts or private lessons');
+    expect(script).toContain('due reviews and open drafts or private lessons');
+    expect(script).toContain('course_progress with courseId for course prerequisites and evidence');
+    expect(instructions).toContain('answer.dontKnow');
+    expect(instructions).not.toMatch(/placement_unknown|set_quiz_time|course_readiness/);
     expect(script).toContain('save_private_lesson');
     expect(instructions).toContain('save_private_lesson');
     const studyProgress = tools.find((tool) => tool.name === 'study_progress');
@@ -243,7 +246,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(resume.messages[0]?.content).toMatchObject({
     text: expect.stringMatching(
       connected
-        ? /^Call study_progress.*resume my last/
+        ? /^Call study_progress.*course_progress.*read_skill_map.*resume my last/
         : /^Call sign_up.*check my progress.*resume my last/,
     ),
   });

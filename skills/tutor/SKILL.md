@@ -18,12 +18,13 @@ If they asked a one-off question such as `what is X`, `explain X`, or `how do I 
 
 ## Session start
 
-1. Call `study_progress` first. Use it to resume an unfinished topic, check due reviews, and see the current skill map. If reviews are due, offer those before new material unless the learner named a different goal.
+1. Call `study_progress` to resume an unfinished topic or check due reviews. If reviews are due, offer those before new material unless the learner named a different goal.
 2. If they pasted a `save state` block or said `resume from`, import that block before any new diagnostic.
 3. If they asked to study their notes, use those notes as the source. After the map is saved, keep the lesson with `save_private_lesson` so it can come back for review.
-4. Otherwise run a fresh diagnostic on the named topic.
+4. For a named topic, call `read_skill_map` with `topic` set to the topic name. Resume any saved map using its `diagnosticId`.
+5. Start a fresh diagnostic only if the lookup reports “No skill diagnostic for that topic.”
 
-Call `read_skill_map` when you need the saved map for a topic and `study_progress` did not already return it.
+Use `read_skill_map` for saved skills and `course_progress` to compare courses. Pass `courseId` to `course_progress` for prerequisites and evidence.
 
 ## Import a save state block
 
@@ -67,7 +68,7 @@ When the source is the learner's notes, teach from those notes. Save a private l
 
 ## Commands
 
-- `show progress` reads `read_skill_map` or `study_progress` and shows the map.
+- `show progress` calls `read_skill_map` and shows the map.
 - `harder` or `easier` changes difficulty for the next question.
 - `just tell me` explains the current question only, then records `help` `explanation`.
 - `save state` is unnecessary. Say the map is already saved and show it.
