@@ -39,13 +39,13 @@ const MATH_PROSE_KEYS = new Set([
   'solution',
 ]);
 const PLAIN_TEXT_MATH =
-  /(?<![\w/])[A-Za-z]_(?:[({]|(?:[A-Za-z]|\d+)(?![\w/]))|[A-Za-z][\u2080-\u2089]|[∇θ‖]/u;
+  /(?<![A-Za-z_])[A-Za-z]_(?:[({]|(?:[A-Za-z]|\d+)(?!\w))|[A-Za-z][\u2080-\u2089]|[∇θ‖]/u;
 function mathOrCode() {
   return /\$\$[\s\S]*?\$\$|\$[^$]*\$|```[\s\S]*?```|~~~[\s\S]*?~~~|(`+)[\s\S]*?\1/g;
 }
 
-function stripMathAndCode(text: string): string {
-  return text.replace(mathOrCode(), '');
+function outsideUnixPaths(text: string): string {
+  return text.replace(/(?<![\w/])(?:~|\.{1,2})?\/(?:[\w.-]+\/)+[\w.-]+/g, ' ');
 }
 
 function maskMathAndCode(text: string): string {
@@ -55,7 +55,7 @@ function maskMathAndCode(text: string): string {
 function containsPlainTextMath(value: unknown, key?: string): boolean {
   if (typeof value === 'string') {
     if (!key || !MATH_PROSE_KEYS.has(key)) return false;
-    return PLAIN_TEXT_MATH.test(stripMathAndCode(value));
+    return PLAIN_TEXT_MATH.test(outsideUnixPaths(maskMathAndCode(value)));
   }
   if (Array.isArray(value)) return value.some((entry) => containsPlainTextMath(entry, key));
   if (value && typeof value === 'object') {
@@ -102,19 +102,23 @@ function mixedNumberFormatting(text: string): string | null {
 
 const cliCommand = /\b(?:kill|pkill|killall|tail|head|nice|chmod|signal|flag)\s*\(?\s*$/i;
 const cliPrompt =
-  /\b(?:cli|command|flags?|signals?|kill|pkill|killall|tail|head|nice|chmod|permissions?|octal)\b/i;
+  /\b(?:cli|unix|linux|posix|shell|bash|terminal|command[- ](?:line|flags?)|kill|pkill|killall|chmod|chown|umask|sshd?|systemd|process(?:es)?)\b/i;
 
 function plainNegativeNumber(text: string, prompt: string): string | null {
-  const prose = maskMathAndCode(text);
+  const prose = outsideUnixPaths(maskMathAndCode(text));
   for (const match of prose.matchAll(/(?<![\w.)\]])[-\u2212]\d+(?:\.\d+)?/g)) {
     const number = match[0];
     if (/^-\d+$/.test(number)) {
       const prefix = prose.slice(0, match.index);
       if (cliCommand.test(prefix) || /\bSIG[A-Z]+\s*\(?\s*$/.test(prefix)) continue;
-      if (/(?:^|\s)(?:[./~A-Za-z]\S*)?\/$/.test(prefix)) continue;
+      if (/(?:^|\s)[A-Za-z][\w.-]+\/$/.test(prefix)) continue;
       if (prose.trim() === number && (cliPrompt.test(prompt) || /\bSIG[A-Z]+\b/.test(prompt)))
         continue;
-      if (/^-[0-7]{3,4}$/.test(number) && /\b(?:mode|permissions?|octal)\b/i.test(prefix)) continue;
+      if (
+        /^-[0-7]{3,4}$/.test(number) &&
+        /\b(?:permissions?|octal|chmod|umask|file\s+mode)\b/i.test(prefix)
+      )
+        continue;
     }
     return number;
   }

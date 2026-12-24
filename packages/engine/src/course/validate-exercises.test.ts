@@ -79,11 +79,14 @@ test.each([
   'foo_bar',
   'a_b_c',
   '/tmp/x_1',
+  './dir/file_1',
+  '~/path/a_1',
+  './dir/x_1',
 ])('allows technical identifier %s in prose', (name) => {
   expect(exerciseIssues({ prompt: `Use ${name} here.` })).toEqual([]);
 });
 
-test.each(['x_1', 'a_n', 'v_0', 'x_{i+1}', 'a_(n)', 'x_12', 'x₁', 'θ'])(
+test.each(['x_1/x_2', '2x_1', 'x_1', 'a_n', 'v_0', 'x_{i+1}', 'a_(n)', 'x_12', 'x₁', 'θ'])(
   'detects plain maths %s',
   (value) => {
     expect(optionIssues(value)).toEqual(['plain-text maths; wrap in $…$']);
@@ -104,12 +107,18 @@ test.each([
   'chmod -755',
   'permissions -0644',
   '/tmp/-9',
+  './dir/-9',
+  '~/dir/-9',
+  'dir/-9',
+  'file mode -755',
 ])('allows Unix syntax %s', (value) => {
   expect(optionIssues(value)).toEqual([]);
 });
 
 test.each([
-  'Which signal?',
+  'Which Unix signal?',
+  'Which process signal?',
+  'Which command flag?',
   'Which number sends SIGKILL?',
   'Which CLI flag?',
   'Which option for kill?',
@@ -118,9 +127,31 @@ test.each([
   expect(optionIssues('-9', prompt)).toEqual([]);
 });
 
-test.each(['-1', '-9', 'The slope is -3', '-2.5', 'y = -4', '−2', '1/-2', 'kill -9 returns -1'])(
-  'detects a negative number in %s',
-  (value) => {
-    expect(optionIssues(value)).toEqual([expect.stringContaining('writes a negative number')]);
-  },
-);
+test.each([
+  '-1',
+  '-9',
+  'The slope is -3',
+  '-2.5',
+  'y = -4',
+  '−2',
+  '1/-2',
+  'x/-2',
+  '1 /-2',
+  'The mode is -123',
+  'kill -9 returns -1',
+])('detects a negative number in %s', (value) => {
+  expect(optionIssues(value)).toEqual([expect.stringContaining('writes a negative number')]);
+});
+
+test.each([
+  ['What is the slope of the signal?', '-3'],
+  ['A signal changes from $3$ to $-6$. What is its change?', '-9'],
+  ['Which signal?', '-9'],
+  ['What is the tail probability?', '-1'],
+  ['What is the height of the flag?', '-3'],
+  ['How far did the head move?', '-2'],
+])('keeps negative number checks for %s', (prompt, value) => {
+  expect(optionIssues(value, prompt)).toEqual([
+    expect.stringContaining('writes a negative number'),
+  ]);
+});
