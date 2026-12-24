@@ -1,0 +1,195 @@
+import { z } from 'zod';
+
+// Drizzle returns Dates before the SDK serializes structuredContent to JSON.
+const timestamp = z.preprocess(
+  (value) => (value instanceof Date ? value.toISOString() : value),
+  z.string(),
+);
+const version = {
+  id: z.string(),
+  revision: z.number().describe('Use this revision for the next edit or export.'),
+};
+const series = z.object({ id: z.string(), title: z.string(), position: z.number() });
+const choice = z.object({ id: z.string(), text: z.string() });
+const question = z.object({
+  prompt: z.string(),
+  options: z.array(z.string()),
+  choices: z.array(choice.extend({ label: z.string() })),
+});
+const target = z
+  .object({ ...version, attempt: z.number() })
+  .describe('Copy these fields into answer_private_lesson with the chosen option.');
+const turn = {
+  attempt: z.number(),
+  question,
+  target,
+  upNext: z.object({ question, target, canPresentWhileSaving: z.boolean() }).nullable(),
+  next: z.literal('answer_private_lesson'),
+};
+const files = z
+  .record(z.string(), z.string())
+  .describe('YAML source keyed by relative content path.');
+const prerequisites = z.array(z.object({ id: z.string(), strength: z.enum(['hard', 'soft']) }));
+const entrySkills = z.array(
+  z.object({ skill: z.string(), topicId: z.string().optional(), courseId: z.string().optional() }),
+);
+const grade = { ...version, correct: z.boolean(), feedback: z.string(), dueAt: timestamp };
+const nextStep = z.string().describe('How to continue from this result.');
+export const draftOutputs = {
+  published_course_outline: z.object({
+    id: z.string(),
+    version: z.number(),
+    title: z.string(),
+    courses: z.array(
+      z.object({
+        id: z.string(),
+        title: z.string(),
+        description: z.string().optional(),
+        entrySkills: entrySkills.optional(),
+        outcomes: z.array(z.string()).optional(),
+      }),
+    ),
+  }),
+  enroll_published_course: z.object({
+    courseId: z.string(),
+    path: z.string(),
+    url: z.string(),
+    nextStep,
+  }),
+  list_drafts: z.array(
+    z.object({
+      ...version,
+      title: z.string(),
+      kind: z.enum(['course', 'lesson']),
+      createdAt: timestamp,
+      dueAt: timestamp.nullable(),
+      objective: z.string().nullable(),
+      series: series.nullable(),
+      publishedVersion: z.number().nullable(),
+    }),
+  ),
+  open_draft: z.union([
+    z.object({ ...version, kind: z.literal('course'), title: z.string(), files }),
+    z.object({
+      ...version,
+      kind: z.literal('lesson'),
+      title: z.string(),
+      objective: z.string(),
+      series: series.optional(),
+      diagnosticId: z.string().optional(),
+      skillMap: z
+        .object({
+          diagnosticId: z.string(),
+          topic: z.string(),
+          map: z.string(),
+          skills: z.array(
+            z.looseObject({
+              id: z.string(),
+              label: z.string(),
+              level: z.number().nullable(),
+              topicId: z.string().optional(),
+            }),
+          ),
+        })
+        .optional(),
+      startingKnowledge: z.string().optional(),
+      explanation: z.string(),
+      workedExample: z.string(),
+      dueAt: timestamp.nullable(),
+      ...turn,
+      tutoring: z.object({ mode: z.string(), guidance: z.string() }),
+    }),
+  ]),
+  save_private_lesson: z.object(version),
+  answer_private_lesson: z.union([
+    z.object({ ...grade, retry: z.boolean().optional(), ...turn }),
+    z.object({
+      ...grade,
+      question: z.null(),
+      upNext: z.null(),
+      passComplete: z.literal(true),
+      next: z.literal('open_draft').nullable(),
+      nextStep: nextStep.optional(),
+      arguments: z.object({ id: z.string() }).optional(),
+      nextLesson: z
+        .object({ id: z.string(), title: z.string(), seriesId: z.string(), position: z.number() })
+        .optional(),
+    }),
+  ]),
+  build_from_lesson: z.object({
+    ...version,
+    seriesId: z.string().optional(),
+    lessonCount: z.number().optional(),
+    startingKnowledge: z.string().optional(),
+  }),
+  course_extension_context: z.object({
+    courseId: z.string(),
+    courseVersion: z.string().describe('Pass this version to extend_course after plan approval.'),
+    title: z.string(),
+    description: z.string().optional(),
+    units: z.array(
+      z.object({
+        unitNumber: z.number(),
+        title: z.string(),
+        intro: z.string().optional(),
+        topics: z.array(
+          z.object({
+            id: z.string(),
+            title: z.string().optional(),
+            description: z.string().optional(),
+            domain: z.string().optional(),
+            prerequisites: prerequisites.optional(),
+          }),
+        ),
+      }),
+    ),
+    sourceIds: z.array(z.string()).optional(),
+    authoringGuide: z.string(),
+    authoringGuideTool: z.string(),
+  }),
+  extend_course: z.object({ courseId: z.string(), topicIds: z.array(z.string()) }),
+  save_course_draft: z.object({ ...version, issues: z.array(z.string()), nextStep }),
+  preview_course: z.union([
+    z.object({
+      ...version,
+      courses: z.array(
+        z.object({
+          title: z.string(),
+          entrySkills,
+          units: z.array(
+            z.object({
+              title: z.string(),
+              topics: z.array(
+                z.object({
+                  id: z.string(),
+                  title: z.string().optional(),
+                  prerequisites,
+                }),
+              ),
+            }),
+          ),
+        }),
+      ),
+    }),
+    z.object({
+      ...version,
+      title: z.string().optional(),
+      summary: z.string().optional(),
+      points: z
+        .array(z.object({ title: z.string(), explanation: z.string(), worked: z.string() }))
+        .optional(),
+      questions: z.array(
+        z.object({ id: z.string(), prompt: z.string(), options: z.array(choice).optional() }),
+      ),
+    }),
+  ]),
+  export_course: z.object({ title: z.string(), files }),
+  publish_course: z.object({
+    approvalUrl: z.string().describe('Share this link with the author for browser approval.'),
+  }),
+  submit_course_to_catalog: z.object({ requested: z.literal(true), version: z.number() }),
+  delete_draft: z.union([
+    z.object({ id: z.string(), deleted: z.literal(true), kind: z.string(), title: z.string() }),
+    z.object({ id: z.string(), deleted: z.literal(false), alreadyDeleted: z.literal(true) }),
+  ]),
+};

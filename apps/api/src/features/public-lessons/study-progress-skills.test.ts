@@ -63,6 +63,7 @@ test('skills view returns the latest standalone diagnostic when no course is act
         id: 'edge',
         label: 'Edge cases',
         level: 0,
+        labelText: 'unaware',
         teachingMode: 'explain',
         teachingGuidance: 'Explain first: give a worked example, then practice.',
       },

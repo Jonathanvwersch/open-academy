@@ -24,6 +24,7 @@ import {
   releaseReference,
 } from './release-content.js';
 import { fileChanges, privateLesson, seriesId } from './schemas.js';
+import { draftOutputs } from './tool-outputs.js';
 
 // Keep the JSON reference reusable as input to strict follow-up tools.
 class DraftResponse {
@@ -44,7 +45,7 @@ export function registerDraftTools(
   const version = z.object(versionShape);
   const edit = { existing: version.optional() };
   function tool<T extends z.ZodObject>(
-    name: string,
+    name: keyof typeof draftOutputs,
     title: string,
     description: string,
     schema: T,
@@ -57,7 +58,7 @@ export function registerDraftTools(
         title,
         description,
         inputSchema: schema as z.ZodObject,
-        outputSchema: z.object({ data: z.unknown() }),
+        outputSchema: z.object({ data: draftOutputs[name] }) as z.ZodObject,
         annotations,
         _meta: { securitySchemes: [{ type: 'oauth2', scopes: ['study'] }] },
       },

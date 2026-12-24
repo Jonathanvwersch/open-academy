@@ -194,7 +194,16 @@ test('plan and reviews share one due count and unstarted courses get a next step
     progressSummary: async () => ok({}),
     settings: async () => ok({}),
     readSkillMap: async (query?: { courseId?: string }) =>
-      ok(query?.courseId ? { courseId: query.courseId } : {}),
+      ok({
+        kind: 'course',
+        courseId: query?.courseId,
+        topic: 'Machine Learning Foundations',
+        map: '',
+        skills: [],
+        teachFirst: [],
+        startingKnowledge: '',
+        guidance: 'Show this map.',
+      }),
   } as unknown as EngineLearner;
   const access = {
     learner: () => learner,
