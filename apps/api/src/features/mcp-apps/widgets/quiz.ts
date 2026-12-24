@@ -1,4 +1,4 @@
-import { element, rich } from './quiz-copy.js';
+import { element, rich, ui } from './quiz-copy.js';
 import { answerFor, quizData, review, type Summary, type Turn } from './quiz-data.js';
 import { app, ready } from './shell.js';
 
@@ -10,7 +10,6 @@ function requiredElement(selector: string) {
 const card = requiredElement('#card');
 const status = requiredElement('[role=status]');
 const options = { timeout: 30000 };
-const fallback = 'Quiz unavailable. Reopen the lesson quiz in chat.';
 let version = 0;
 let conceptId = '';
 let busy = false;
@@ -46,7 +45,7 @@ async function request<T>(message: string, send: () => Promise<T>, show: (result
   } catch {
     if (current !== version) return;
     lock(false);
-    status.textContent = 'Could not confirm the result. Try again or resume in chat.';
+    status.textContent = ui.retry;
   }
 }
 
@@ -55,10 +54,10 @@ function questionCard(turn: Turn) {
   const progress = element('progress');
   progress.max = totalQuestions;
   progress.value = questionNumber;
-  progress.setAttribute('aria-label', 'Quiz progress');
+  progress.setAttribute('aria-label', ui.progress);
   const form = element('form');
   card.replaceChildren(
-    element('strong', `Question ${questionNumber} of ${totalQuestions}`),
+    element('strong', `${ui.question} ${questionNumber} ${ui.of} ${totalQuestions}`),
     progress,
     rich('h2', question.prompt),
   );
@@ -71,10 +70,9 @@ function questionCard(turn: Turn) {
       : element('textarea');
   if (question.type !== 'mc') {
     input.maxLength = 8000;
-    input.placeholder = question.type === 'debug' ? 'Line number' : 'Your answer';
+    input.placeholder = question.type === 'debug' ? ui.line : ui.answer;
     input.setAttribute('aria-label', input.placeholder);
-    if (input instanceof HTMLInputElement)
-      input.inputMode = question.type === 'debug' ? 'numeric' : 'decimal';
+    if (question.type === 'debug') input.inputMode = 'numeric';
     if (input instanceof HTMLTextAreaElement) {
       input.oninput = () => {
         input.style.height = 'auto';
@@ -89,15 +87,8 @@ function questionCard(turn: Turn) {
       ? question.rubric?.map(({ id, criterion }) => ({ id, text: criterion, label: '' }))
       : (question.fix_options ?? question.options);
   const selected = new Set<string>();
-  if (multiple && choices)
-    form.append(
-      element(
-        'p',
-        question.type === 'explain'
-          ? 'Select the ideas you included in your answer'
-          : 'Select all that apply',
-      ),
-    );
+  if (multiple && choices?.length)
+    form.append(element('p', question.type === 'explain' ? ui.ideas : ui.multi));
   for (const choice of choices ?? []) {
     const button = rich('button', choice.label ? `${choice.label} · ${choice.text}` : choice.text);
     button.type = 'button';
@@ -114,26 +105,24 @@ function questionCard(turn: Turn) {
     };
     form.append(button);
   }
-  form.append(
-    element('button', questionNumber === totalQuestions ? 'Submit and finish' : 'Submit answer'),
-  );
+  form.append(element('button', questionNumber === totalQuestions ? ui.submitLast : ui.submit));
   form.onsubmit = (event) => {
     event.preventDefault();
     if ((question.type === 'mc' || question.type === 'debug') && !selected.size) {
-      status.textContent = 'Select an option first.';
+      status.textContent = ui.selectFirst;
       return;
     }
     if (question.type !== 'mc' && !input.value.trim()) {
-      status.textContent = 'Enter your answer first.';
+      status.textContent = ui.answerFirst;
       return;
     }
     if (question.type === 'debug' && !/^[1-9]\d*$/.test(input.value.trim())) {
-      status.textContent = 'Enter a positive line number.';
+      status.textContent = ui.positiveLine;
       return;
     }
     const answer = answerFor(question, [...selected], input.value);
     request(
-      'Saving answer…',
+      ui.saving,
       () =>
         app.callServerTool(
           {
@@ -146,46 +135,42 @@ function questionCard(turn: Turn) {
     );
   };
   if (turn.feedback) card.append(rich('p', turn.feedback));
-  if (turn.saved) status.textContent = 'Answer saved';
+  if (turn.saved) status.textContent = ui.saved;
 }
 
 function summaryCard(data: Summary) {
   const { last, reviewRequired } = data.run.quiz;
   card.replaceChildren(
-    element('h2', last.passed ? 'Quiz passed' : 'More practice needed'),
+    element('h2', last.passed ? ui.passed : ui.practice),
     element(
       'strong',
-      `${Math.round(last.score * 100)}% · ${last.correctCount} of ${last.total} correct`,
+      `${Math.round(last.score * 100)}% · ${last.correctCount} ${ui.of} ${last.total} ${ui.scoreUnit}`,
     ),
   );
   for (const step of reviewRequired ?? []) {
-    card.append(
-      rich('p', `${step.title} · ${step.needed - step.answered} practice questions left`),
-    );
+    card.append(rich('p', `${step.title} · ${step.needed - step.answered} ${ui.remaining}`));
   }
-  if (data.nextLesson) card.append(rich('p', `Up next · ${data.nextLesson.title}`));
+  if (data.nextLesson) card.append(rich('p', `${ui.upNext} · ${data.nextLesson.title}`));
   else if (data.nextStep) card.append(rich('p', data.nextStep));
   if (data.nextLesson || !last.passed) {
-    const text = last.passed
-      ? 'Continue to my next lesson.'
-      : 'Help me practise the missed steps and retry the lesson quiz.';
-    const next = action(last.passed ? 'Continue to next lesson' : 'Practise and retry', () =>
+    const text = last.passed ? ui.continueMessage : ui.practiceMessage;
+    const next = action(last.passed ? ui.continueLesson : ui.practiceAgain, () =>
       request(
-        'Sending…',
+        ui.sending,
         () => app.sendMessage({ role: 'user', content: [{ type: 'text', text }] }, options),
         (result) => {
           if (result.isError) throw new Error();
           next.remove();
-          status.textContent = 'Continue in chat';
+          status.textContent = ui.continueChat;
         },
       ),
     );
     card.append(next);
   }
   if (!last.passed || !conceptId) return;
-  const solutions = action('Review answers', () =>
+  const solutions = action(ui.reviewAnswers, () =>
     request(
-      'Loading solutions…',
+      ui.loadingSolutions,
       () =>
         app.callServerTool(
           {
@@ -203,14 +188,14 @@ function summaryCard(data: Summary) {
           details.append(
             element(
               'summary',
-              `Question ${index + 1} · ${item.correct === 1 ? 'Correct' : 'Review'}`,
+              `${ui.question} ${index + 1} · ${item.correct === 1 ? ui.correct : ui.review}`,
             ),
             rich('p', item.exercise.prompt),
           );
           if (item.exercise.code) details.append(element('pre', item.exercise.code));
-          if (item.yourAnswer) details.append(rich('p', `Your answer · ${item.yourAnswer}`));
+          if (item.yourAnswer) details.append(rich('p', `${ui.answer} · ${item.yourAnswer}`));
           if (item.correctAnswer)
-            details.append(rich('p', `Correct answer · ${item.correctAnswer}`));
+            details.append(rich('p', `${ui.correctAnswer} · ${item.correctAnswer}`));
           details.append(rich('p', item.solution));
           card.append(details);
         });
@@ -246,9 +231,7 @@ function receive(result: Result) {
       status.replaceChildren(rich('p', feedback));
       return;
     }
-    status.textContent = card.childElementCount
-      ? 'Could not confirm that action. Try again or resume in chat.'
-      : fallback;
+    status.textContent = card.childElementCount ? ui.retry : ui.unavailable;
     return;
   }
   const data = parsed.data;
@@ -257,7 +240,7 @@ function receive(result: Result) {
   if (data.stage === 'lesson_quiz') return questionCard(data);
   const finish = () =>
     request(
-      'Grading quiz…',
+      ui.grading,
       () =>
         app.callServerTool(
           {
@@ -272,12 +255,12 @@ function receive(result: Result) {
         receive(result);
       },
     );
-  card.replaceChildren(element('p', 'All answers saved'), action('Finish quiz', finish));
+  card.replaceChildren(element('p', ui.allSaved), action(ui.finish, finish));
   finish();
 }
 
 const waiting = window.setTimeout(() => {
-  status.textContent = fallback;
+  status.textContent = ui.unavailable;
 }, options.timeout);
 app.ontoolresult = (result) => {
   window.clearTimeout(waiting);
@@ -287,5 +270,5 @@ app.ontoolresult = (result) => {
   receive(result);
 };
 ready.catch(() => {
-  status.textContent = fallback;
+  status.textContent = ui.unavailable;
 });

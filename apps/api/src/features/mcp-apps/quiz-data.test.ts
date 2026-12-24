@@ -1,5 +1,5 @@
+import { emptyAnswerMessage } from '@open-academy/engine/api';
 import { expect, test } from 'vitest';
-import { copy } from './widgets/quiz-copy.js';
 import { answerFor, quizData } from './widgets/quiz-data.js';
 
 const lesson = { conceptId: 'algebra', activityId: 'activity' };
@@ -48,5 +48,19 @@ test('formats selections, numbers and written answers for submit_answer', () => 
     text: 'Because',
     metCriteria: ['idea'],
   });
-  expect(copy('Example: x — y')).not.toMatch(/[:—]/);
+});
+
+test('keeps negative numbers, fractions and expressions available to the grader', () => {
+  const numeric = { ...question, type: 'numeric' };
+  expect(answerFor(numeric, [], '-9')).toBe(-9);
+  expect(answerFor(numeric, [], '1/2')).toBe('1/2');
+  expect(answerFor(numeric, [], 'sqrt(2)')).toBe('sqrt(2)');
+});
+
+test('explanations can be submitted without checking criteria', () => {
+  for (const rubric of [[], [{ id: 'idea', criterion: 'Explain why' }]]) {
+    const answer = answerFor({ type: 'explain', prompt: 'Why?', rubric }, [], 'Because');
+    expect(answer).toEqual({ text: 'Because', metCriteria: [] });
+    expect(emptyAnswerMessage('explain', answer)).toBeNull();
+  }
 });
