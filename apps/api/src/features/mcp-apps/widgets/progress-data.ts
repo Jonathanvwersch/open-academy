@@ -109,7 +109,12 @@ export function summary(data: unknown): Summary {
     });
     if (!('topicsTotal' in data) && !('topicsDone' in data)) {
       const courses = rows.filter((row) => record(row) && row.status !== 'not_started').map(course);
-      return { heading: copy.courses, courses, lesson, action: courses.length ? resume : explore };
+      return {
+        heading: copy.courses,
+        courses,
+        lesson,
+        action: data.next || courses.length ? resume : explore,
+      };
     }
     if (!count(topicsDone) || !count(topicsTotal) || topicsDone > topicsTotal) throw new Error();
     if (!rows.length && !topicsTotal) return empty;
