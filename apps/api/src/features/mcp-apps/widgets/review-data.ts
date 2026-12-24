@@ -49,7 +49,22 @@ const receipt = z.object({
 });
 
 export function gradedReview(data: unknown) {
-  const grade = receipt.parse(data);
-  const activity = classify(data);
-  return { ...grade, nextReview: activity.type === 'review' ? activity.turn : undefined };
+  const grade = receipt.safeParse(data);
+  if (!grade.success) return undefined;
+  return { ...grade.data, nextReview: review.safeParse(data).data };
+}
+
+const feedback = z.object({ feedback: z.string().min(1) });
+
+export function reviewFeedback(data: unknown, content?: unknown) {
+  const message = feedback.safeParse(data).data?.feedback;
+  if (message || !Array.isArray(content)) return message;
+  const text = content[0]?.text;
+  if (typeof text !== 'string') return;
+  try {
+    return feedback.safeParse(JSON.parse(text)).data?.feedback;
+  } catch {
+    // Only display explicit feedback from the tool's JSON response.
+    return undefined;
+  }
 }

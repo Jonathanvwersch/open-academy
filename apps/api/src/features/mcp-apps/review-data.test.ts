@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { submission } from './widgets/exercise.js';
-import { classify, gradedReview } from './widgets/review-data.js';
+import { stageLabel, ui } from './widgets/exercise-copy.js';
+import { classify, gradedReview, reviewFeedback } from './widgets/review-data.js';
 
 const ref = { sessionId: 'session', activityId: 'activity' };
 const target = {
@@ -47,7 +48,7 @@ test('continues from the saved turn or refreshed retry target and never from a p
     gradedReview({ ...turn, target: retry, outcome: 'incorrect', retryAllowed: true }),
   ).toMatchObject({ retryAllowed: true, nextReview: { target: retry } });
   expect(
-    gradedReview({ ...receipt, upNext: turn, next: 'next_activity' }).nextReview,
+    gradedReview({ ...receipt, upNext: turn, next: 'next_activity' })?.nextReview,
   ).toBeUndefined();
 });
 
@@ -75,4 +76,30 @@ test('does not grade multistep questions or mismatched targets as reviews', () =
     { ...turn, target: { ...target, exerciseId: 'later' } },
   ])
     expect(classify(data).type).toBe('chat');
+});
+
+test('ungraded results allow recovery and preserve feedback', () => {
+  for (const data of [
+    undefined,
+    null,
+    {},
+    turn,
+    { outcome: 'unknown' },
+    { feedback: receipt.feedback },
+  ]) {
+    expect(gradedReview(data)).toBeUndefined();
+  }
+  expect(reviewFeedback({ feedback: receipt.feedback })).toBe(receipt.feedback);
+  expect(reviewFeedback(undefined)).toBeUndefined();
+  expect(reviewFeedback(undefined, [{ text: JSON.stringify(receipt) }])).toBe(receipt.feedback);
+  expect(reviewFeedback(undefined, [{ text: 'not JSON' }])).toBeUndefined();
+  expect(gradedReview({ ...receipt, stage: 42 })).toEqual({ ...receipt, nextReview: undefined });
+});
+
+test('labels known activities and hides unknown stage names', () => {
+  expect(stageLabel('lesson_quiz_ready')).toBe('Lesson quiz ready');
+  expect(stageLabel('course_complete')).toBe('Course complete');
+  expect(stageLabel('read')).toBe('Lesson reading');
+  expect(stageLabel('internal_step')).toBe(ui.activity);
+  expect(stageLabel()).toBe(ui.activity);
 });

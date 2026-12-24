@@ -80,7 +80,7 @@ test('mixed review returns one public question ahead and refills it with each su
     expect(await attemptsForActivity()).toHaveLength(0);
 
     const second = await data(client, 'submit_answer', { target: first.target, answer: 'a' });
-    expect(gradedReview(second).nextReview?.target).toEqual(second.target);
+    expect(gradedReview(second)?.nextReview?.target).toEqual(second.target);
     expect(second).toMatchObject({
       saved: true,
       status: 'graded',

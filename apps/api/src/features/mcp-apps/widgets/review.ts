@@ -10,8 +10,8 @@ import {
   request,
   status,
 } from './exercise-card.js';
-import { element, rich, ui } from './exercise-copy.js';
-import { classify, gradedReview, type Review } from './review-data.js';
+import { element, rich, stageLabel, ui } from './exercise-copy.js';
+import { classify, gradedReview, type Review, reviewFeedback } from './review-data.js';
 import { app } from './shell.js';
 
 function chat(label: string, message: string) {
@@ -52,12 +52,9 @@ function front(turn: Review) {
 }
 
 function reveal(result: Result) {
-  if (result.isError) {
-    status.textContent = errorFeedback(result) ?? ui.retry;
-    return;
-  }
   const data = payload(result);
   if (
+    !result.isError &&
     data &&
     typeof data === 'object' &&
     'status' in data &&
@@ -66,7 +63,12 @@ function reveal(result: Result) {
     status.textContent = ui.selfCheck;
     return;
   }
-  const grade = gradedReview(data);
+  const grade = result.isError ? undefined : gradedReview(data);
+  if (!grade) {
+    status.textContent = reviewFeedback(data, result.content) ?? errorFeedback(result) ?? ui.retry;
+    if (!card.querySelector('form + button')) card.append(chat(ui.continueChat, ui.resumeReview));
+    return;
+  }
   const next = grade.nextReview;
   const outcome = element('h2', grade.outcome === 'correct' ? ui.correct : ui.incorrect);
   outcome.dataset.outcome = grade.outcome;
@@ -87,7 +89,7 @@ listen((result) => {
     if (result.isError) throw new Error();
     const activity = classify(payload(result));
     if (activity.type === 'review') return front(activity.turn);
-    const stage = (activity.stage ?? activity.next)?.replaceAll('_', ' ') ?? ui.activity;
+    const stage = stageLabel(activity.stage);
     card.replaceChildren(heading(stage));
     if (activity.title) card.append(rich('h2', activity.title));
     card.append(chat(ui.continueChat, ui.resume));
