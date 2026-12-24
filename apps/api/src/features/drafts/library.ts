@@ -231,6 +231,15 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
     },
     openLessons: () => loadOpenPrivateLessons(db, userId),
     preview,
+    async readLesson(id: string) {
+      const [draft] = await db
+        .select({ document: courseDrafts.document, revision: courseDrafts.revision })
+        .from(courseDrafts)
+        .where(and(own(id), eq(courseDrafts.kind, 'lesson')));
+      if (!draft) return;
+      const { title, objective, explanation, workedExample } = privateLesson.parse(draft.document);
+      return { title, objective, explanation, workedExample, revision: draft.revision };
+    },
     async deleteDrafts(ids: string[]) {
       await db
         .delete(courseDrafts)

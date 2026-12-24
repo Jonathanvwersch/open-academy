@@ -36,6 +36,16 @@ export type StudyAccess = {
   activeQuiz: () => Promise<string | undefined>;
   readPaperPage: (paperId: string, page: number) => Promise<EngineResult>;
   duePrivateLessons?: () => Promise<DuePrivateLesson[]>;
+  readPrivateLesson?: (id: string) => Promise<
+    | {
+        title: string;
+        objective: string;
+        explanation: string;
+        workedExample: string;
+        revision: number;
+      }
+    | undefined
+  >;
   listDrafts?: () => Promise<readonly ListedStudyDraft[]>;
   openPrivateLessons?: () => Promise<readonly OpenPrivateLesson[]>;
 };
