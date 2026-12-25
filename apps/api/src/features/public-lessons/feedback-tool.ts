@@ -6,7 +6,7 @@ import type { Database } from '../../db/client.js';
 import { requestBudget } from '../../db/request-budget.js';
 import { mcpFeedback } from '../../db/schema.js';
 import { write as annotations } from '../mcp-tool-annotations.js';
-import { sanitizeMcpText } from './mcp-text.js';
+import { redactMcpText, sanitizeMcpText } from './mcp-text.js';
 
 const hourMs = 60 * 60 * 1000;
 const dayMs = 24 * hourMs;
@@ -44,7 +44,7 @@ function feedbackResult(data: { recorded: boolean; message: string }) {
 }
 
 function redactFeedbackText(value: string) {
-  return sanitizeMcpText(value)
+  return value
     .replace(/\bBearer\s+[A-Za-z0-9\-._~+/]+=*/gi, redacted)
     .replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, redacted)
     .replace(
@@ -57,7 +57,7 @@ function redactFeedbackText(value: string) {
 
 function cleanText(value: string | undefined) {
   if (!value) return null;
-  const cleaned = redactFeedbackText(value).trim();
+  const cleaned = redactMcpText(value, redactFeedbackText).trim();
   return cleaned.length > 0 ? cleaned : null;
 }
 

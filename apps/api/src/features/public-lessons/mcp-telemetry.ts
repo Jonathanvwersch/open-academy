@@ -12,7 +12,7 @@ import {
   raceMcpDeadline,
 } from './mcp-deadline.js';
 import { sanitizeMcpPayload } from './mcp-payload.js';
-import { sanitizeMcpText } from './mcp-text.js';
+import { redactMcpText, sanitizeMcpText } from './mcp-text.js';
 
 const maxBatch = 32;
 const limits = { method: 120, tool: 160, client: 200, agent: 512, error: 300, httpMethod: 16 };
@@ -342,9 +342,11 @@ function structuredReason(text: string): string | null | undefined {
 }
 
 function sanitizeReason(value: string) {
-  const redacted = sanitizeMcpText(value)
-    .replace(/bearer\s+\S+/gi, 'bearer [redacted]')
-    .replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, '[redacted]');
+  const redacted = redactMcpText(value, (text) =>
+    text
+      .replace(/bearer\s+\S+/gi, 'bearer [redacted]')
+      .replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, '[redacted]'),
+  );
   return clip(redacted.replace(/\s+/g, ' '), limits.error);
 }
 

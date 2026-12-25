@@ -29,7 +29,7 @@ test('send_feedback cleans all free text before redaction, deduplication and sto
           kind: 'bug',
           source: 'explicit',
           summary,
-          details: 'Be\0arer token',
+          details: 'Be\0arer token Bearer\vopaque-example-credential Bearer\fother',
           user_quote: dirty,
           tool_name: `${dirty}read`,
           course_id: `a${dirty}`,
@@ -41,7 +41,7 @@ test('send_feedback cleans all free text before redaction, deduplication and sto
     expect(values).toHaveBeenCalledTimes(2);
     expect(values.mock.calls[0]?.[0]).toMatchObject({
       summary: 'fuzz',
-      details: '[redacted]',
+      details: '[redacted] [redacted] [redacted]',
       userQuote: null,
       toolName: 'read',
       courseId: 'a',

@@ -1,4 +1,4 @@
-import { sanitizeMcpText } from './mcp-text.js';
+import { redactMcpText, sanitizeMcpText } from './mcp-text.js';
 
 const stringCap = 8_000;
 const payloadCap = 32 * 1024;
@@ -48,7 +48,7 @@ function encodedSize(value: unknown) {
 
 function sanitizeValue(value: unknown, cap: number, depth: number): unknown {
   if (depth > maxDepth) return truncated;
-  if (typeof value === 'string') return capString(redactString(sanitizeMcpText(value)), cap);
+  if (typeof value === 'string') return capString(redactMcpText(value, redactString), cap);
   if (value === null || typeof value === 'number' || typeof value === 'boolean') return value;
   if (typeof value === 'bigint') return capString(value.toString(), cap);
   if (Array.isArray(value)) {
@@ -62,6 +62,10 @@ function sanitizeObject(value: object, cap: number, depth: number) {
   const output: Record<string, unknown> = {};
   for (const [rawKey, item] of Object.entries(value)) {
     const key = sanitizeMcpText(rawKey);
+    if (Object.hasOwn(output, key)) {
+      output[key] = '[key collision]';
+      continue;
+    }
     Object.defineProperty(output, key, {
       value: sensitiveKey(key) ? redacted : sanitizeValue(item, cap, depth + 1),
       enumerable: true,

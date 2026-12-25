@@ -234,3 +234,22 @@ test('cleans telemetry columns and both JSON payloads without changing the RPC r
     { toolName: clean },
   ]);
 });
+
+test('redacts bearer separators and marks cleaned key collisions in requests and responses', async () => {
+  const { db, inserted } = recordingDb();
+  const message = 'Bearer\vopaque-example-credential Bearer\fother Be\0arer token';
+  const data = [{ a: 1, 'a\u202e': 2, 'a\0': 3, ok: message }];
+  await trackMcpRequest(
+    db,
+    request({ id: 1, method: 'tools/call', params: { arguments: { data } } }),
+    'public',
+    async () => ({ response: Response.json({ id: 1, error: { message, data } }) }),
+  );
+  const masked = 'bearer [redacted] bearer [redacted] bearer [redacted]';
+  const cleaned = [{ a: '[key collision]', ok: masked }];
+  expect(inserted[0]?.[0]).toMatchObject({
+    requestParams: { arguments: { data: cleaned } },
+    responseBody: { error: { message: masked, data: cleaned } },
+    errorMessage: masked,
+  });
+});
