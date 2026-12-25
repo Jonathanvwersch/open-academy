@@ -1,6 +1,7 @@
 import { cursorInstallUrl, vscodeInstallUrl } from '@academy/shared/mcp-install';
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
+import { publishingGuidance } from '../mcp-publishing.js';
 import { read as annotations } from '../mcp-tool-annotations.js';
 import { studyPath } from './authorization.js';
 
@@ -37,7 +38,7 @@ const publicInstructions = [
 const guestInstructions = [
   'You are connected as a guest.',
   'You can save private lessons and course drafts on this guest profile.',
-  'Publishing a course needs a signed-in account.',
+  publishingGuidance,
   'Open the sign-up link and sign in with Google to create an account or open one you already have.',
   'A first sign-in keeps this guest profile, including saved drafts and study progress.',
   'Then reconnect this app so it uses your account.',
@@ -71,9 +72,12 @@ export function registerSignUpTool(
     'sign_up',
     {
       title: account ? 'Sign up or confirm your account' : 'Sign up to save progress',
-      description: account
-        ? 'Use when checking Google sign-in or connecting an account. Returns sign-in status and instructions. Do not use when resuming study. Use get_study_progress. Guests get a browser link to sign in or create an account. A first sign-in keeps guest progress and drafts. Ask the learner to reconnect afterward. This call alone leaves the account unchanged.'
-        : 'Returns the study connection, Cursor and VS Code install links and web sign-up page. Use when the learner wants to save progress, resume later or create a course. Do not use when browsing public lessons. Use list_lessons. The learner can connect as a guest or sign in through the browser.',
+      description:
+        (account
+          ? 'Use when checking Google sign-in or connecting an account. Returns sign-in status and instructions. Do not use when resuming study. Use get_study_progress. Guests get a browser link to sign in or create an account. A first sign-in keeps guest progress and drafts. Ask the learner to reconnect afterward. This call alone leaves the account unchanged.'
+          : 'Returns the study connection, Cursor and VS Code install links and web sign-up page. Use when the learner wants to save progress, resume later or create a course. Do not use when browsing public lessons. Use list_lessons. The learner can connect as a guest or sign in through the browser.') +
+        ' ' +
+        publishingGuidance,
       inputSchema: z.strictObject({}),
       outputSchema: signUpOutput,
       annotations,

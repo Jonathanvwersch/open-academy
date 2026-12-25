@@ -73,14 +73,34 @@ test('save_private_lesson and publish_course give one direct link and preserve r
     .mockResolvedValueOnce({ id, revision: 1 })
     .mockResolvedValueOnce({ id, revision: 2 });
   vi.spyOn(draft, 'checked').mockResolvedValue({ title: 'Maps', files: {} });
+  const publish = vi.spyOn(draft, 'publish').mockImplementation(async (id, version) => ({
+    id,
+    version,
+    path: `/api/course-releases/${id}/${version}`,
+    courses: [{ id: 'maps', title: 'Maps' }],
+  }));
+  for (const confirmPublish of [undefined, false]) {
+    const preview = await tools.publish_course({ id, revision: 3, confirmPublish });
+    expect(preview.content).toHaveLength(1);
+    expect(JSON.parse(preview.content[0].text)).toMatchObject({
+      published: false,
+      title: 'Maps',
+      id,
+      revision: 3,
+      nextStep: expect.stringContaining('explicit confirmation'),
+    });
+  }
+  expect(publish).not.toHaveBeenCalled();
   const saved = await tools.save_private_lesson({ lesson: {} });
   expect(saved.content[1].text).toContain(`${origin}/courses?item=${id}`);
   const existing = JSON.parse(saved.content[0].text);
   expect(existing).toEqual({ id, revision: 1 });
   expect((await tools.save_private_lesson({ existing, lesson: {} })).content).toHaveLength(1);
-  const published = await tools.publish_course({ id, revision: 3 });
+  const published = await tools.publish_course({ id, revision: 3, confirmPublish: true });
   expect(published.content[1].text).toContain(`${origin}/api/course-releases/${id}/3`);
-  expect((await tools.publish_course({ id, revision: 4 })).content).toHaveLength(1);
+  expect(
+    (await tools.publish_course({ id, revision: 4, confirmPublish: true })).content,
+  ).toHaveLength(1);
   access.query.where.mockResolvedValue([{ id: `published-${id}-4--maps` }]);
   expect(await activityOption(access, origin, 'activity')).toEqual({});
 });

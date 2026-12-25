@@ -16,7 +16,9 @@ export function courseDraftIssues(files: Record<string, string>) {
     return issues;
   } catch (error) {
     if (error instanceof ContentValidationError) {
-      return error.issues.map((issue) => `${issue.file} [${issue.id}] ${issue.message}`);
+      return error.issues.map((issue) =>
+        `${issue.file} [${issue.id}] ${issue.message}`.replace(/[:—–]/g, ' '),
+      );
     }
     return ['The course draft could not be checked.'];
   }
@@ -27,7 +29,7 @@ export function courseDraftNextStep(issues: readonly string[], author: boolean) 
     return 'Call save_course_draft again with existing set to the returned id and revision, then fix the listed issues before previewing or publishing.';
   }
   return author
-    ? 'This draft is ready for preview_course, export_course, or publish_course using the returned id and revision.'
+    ? 'Use preview_course or export_course. Ask before making all files public with publish_course using this id and revision.'
     : 'Use preview_course or export_course with the returned id and revision. Publishing requires sign-in. Call sign_up if the learner wants to publish.';
 }
 

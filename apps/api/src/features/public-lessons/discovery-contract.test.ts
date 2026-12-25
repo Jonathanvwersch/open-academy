@@ -16,6 +16,7 @@ import { toolSelectionEvals } from '../../../tests/mcp/tool-selection-evals.fixt
 import { createApp } from '../../app.js';
 import { env, envSchema } from '../../config.js';
 import type { Database } from '../../db/client.js';
+import { publishingGuidance } from '../mcp-publishing.js';
 import * as authorization from './authorization.js';
 import { createPublicLessonsMcp } from './mcp.js';
 
@@ -150,7 +151,12 @@ function expectedAnnotations(name: string) {
     readOnlyHint,
     destructiveHint: !readOnlyHint && !writes.has(name) && !repeatableWrites.has(name),
     idempotentHint: readOnlyHint || repeatableWrites.has(name) || repeatableUpdates.has(name),
-    openWorldHint: ['read_paper_page', 'submit_course_to_catalog', 'delete_draft'].includes(name),
+    openWorldHint: [
+      'read_paper_page',
+      'publish_course',
+      'submit_course_to_catalog',
+      'delete_draft',
+    ].includes(name),
   };
 }
 
@@ -246,9 +252,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
   '/api/mcp keeps all seven public tools and hints only get_started (%j)',
   async (mode) => {
     expect(checkDiscovery(await discover('public', mode), publicToolNames, false)).toEqual({
-      result: mode === 'legacy' ? 12_158 : 12_303,
-      tools: 12_148,
-      instructions: 2_274,
+      result: mode === 'legacy' ? 12_320 : 12_465,
+      tools: 12_310,
+      instructions: 2_436,
     });
   },
 );
@@ -260,13 +266,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(await unfiltered('signed-in', mode)).toEqual(full);
     expect(full.list.tools).toHaveLength(61);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 356_944 : 357_089,
-      tools: 356_934,
-      instructions: 5_984,
+      result: mode === 'legacy' ? 359_577 : 359_722,
+      tools: 359_567,
+      instructions: 5_986,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 49, 322_520],
-      ['signed-in', signedInToolNames, 52, 330_466],
+      ['guest', guestToolNames, 49, 322_980],
+      ['signed-in', signedInToolNames, 52, 333_099],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
@@ -277,7 +283,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true)).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_984,
+        instructions: 5_986,
       });
     }
   },
@@ -337,15 +343,21 @@ test('the SDK validates hidden tool inputs and rejects malformed learner output'
 });
 
 test.each(['guest', 'signed-in'] as const)(
-  '%s study instructions and tool descriptions reference only visible tools',
+  '%s study instructions and tool descriptions limit hidden references to the sign-in explanation',
   async (access) => {
     const { list, instructions } = await discover(access);
     const visible = new Set<string>(access === 'guest' ? guestToolNames : signedInToolNames);
     const hidden = legacyStudyToolNames.filter((name) => !visible.has(name));
     const references = new RegExp(`\\b(${hidden.join('|')})\\b`);
-    expect(instructions).not.toMatch(references);
+    expect(instructions).toContain(publishingGuidance);
+    expect(instructions.replace(publishingGuidance, '')).not.toMatch(references);
     for (const tool of list.tools) {
-      expect(JSON.stringify(tool), tool.name).not.toMatch(references);
+      const explainsSignIn = ['sign_up', 'save_course_draft', 'preview_course'].includes(tool.name);
+      if (explainsSignIn) expect(tool.description).toContain(publishingGuidance);
+      const copy = JSON.stringify(tool);
+      expect(explainsSignIn ? copy.replace(publishingGuidance, '') : copy, tool.name).not.toMatch(
+        references,
+      );
     }
   },
 );

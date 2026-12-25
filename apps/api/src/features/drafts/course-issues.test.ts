@@ -43,6 +43,7 @@ test('course draft checks report what is still missing or invalid', () => {
   ]);
   const issues = courseDraftIssues({ 'courses/broken.yaml': 'id: [' });
   expect(issues.length).toBeGreaterThan(0);
+  expect(formatValidationIssues(issues)).not.toMatch(/[:—–]/);
   expect(issues.some((issue) => issue.includes('courses/broken.yaml'))).toBe(true);
 });
 
