@@ -149,7 +149,11 @@ Weights come from the questions. **[MA]** For each question, count the prerequis
 
 The planner makes one session for each day. The session has a time budget. The default is 60 minutes on weekdays, 300 on Saturday and 60 on Sunday. The learner can change these.
 
-The planner adds work in this order:
+When enrollment selects a course, the next regular session gives that course priority. The planner starts with the first eligible lesson or practice activity in course order that fits the time budget. In this case, it defers the timed mixed quiz. If no activity qualifies, the usual rules apply. **[Ours]**
+
+Creating a regular session uses this priority once, even if no activity fits. Viewing the plan, resuming a session, choosing a specific lesson or requesting reviews does not use it. The priority applies only while the selected course is active and in the study plan. **[Ours]**
+
+The usual order follows.
 
 1. **Timed mixed quiz.** Reserve time for the chosen lesson before checking if the pending quiz fits. Put the quiz first if it fits. Count its minutes against the budget. Count it as one of the 6 activities. **[Ours]**
 2. **Chosen lesson.** Add the chosen lesson next, if there is one. Its time counts against the budget.
@@ -351,6 +355,8 @@ The engine reads and writes mastery and review state through `LearnerStore`. `Co
 `CourseStore` adds project and paper progress, completed activities and the evidence for course progress. The engine builds Home, the course catalog and course pages from this state. Home replans the remaining session if a planned lesson no longer meets its prerequisites. Done today shows the topics from completed mixed reviews. It gets timed quiz XP from the original run's XP event, not from a retake.
 
 Course reads check whether courses are complete and update enrollments when needed. Stub topics do not count toward course completion. If a completed course gains an incomplete authored topic, the engine reopens it for planning. Starting a specific course from the beginning abandons its active placement test before saving the enrollment. The older active-course start does not abandon placement tests.
+
+Published course enrollment and catalog starts through MCP select the course for study. A switch closes previous study sessions and keeps saved progress. Repeating enrollment keeps the current session when its activity belongs to the selected course. For a mixed review, all topics must belong to that course or its required foundations. Setting `makeActive` to false on `enroll_published_course` keeps the current selection and session. The HTTP catalog start also keeps them. **[Ours]**
 
 A transaction gives the engine a store for that transaction. All its reads and writes use that store. If a transaction throws, its changes roll back. A nested transaction can roll back while the outer transaction continues.
 

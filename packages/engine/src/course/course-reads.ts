@@ -191,7 +191,7 @@ export async function startCourseFromBeginning(
       .map((run) => store.patchDiagnosticRun(input.userId, run.id, { status: 'abandoned' })),
   );
   if (makeActive) {
-    await enrollForStudy(store, input.userId, courseId, now);
+    await enrollForStudy(store, input.userId, courseId, now, makeActive, input.content);
     return { courseId, method: 'beginning' as const };
   }
   return enrollFromBeginning(store, input.userId, courseId, now);

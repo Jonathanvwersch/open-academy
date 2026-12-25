@@ -106,6 +106,7 @@ export async function enrollPublishedCourse(
     enrolledId,
     now,
     makeActive,
+    scopePublishedContent(index, releasePrefix(ref)),
   );
   return { ...selection, courseId: enrolledId, path: `/courses/${enrolledId}` };
 }

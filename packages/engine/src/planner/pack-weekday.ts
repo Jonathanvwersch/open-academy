@@ -75,7 +75,12 @@ function createManualFocusCandidate(
 }
 
 // Only reserve a slot for eligible work. Keep other enrollments and subject preferences intact.
-function enrollmentCandidate(state: SchedulerState, content: ContentIndex, now: Date) {
+function enrollmentCandidate(
+  state: SchedulerState,
+  content: ContentIndex,
+  now: Date,
+  budgetMinutes: number,
+) {
   const courseId = state.nextStudyCourseId;
   if (!courseId || courseId !== state.activeCourseId || !state.studyCourseIds.includes(courseId))
     return;
@@ -84,14 +89,16 @@ function enrollmentCandidate(state: SchedulerState, content: ContentIndex, now: 
     content,
     now,
   );
-  return eligible.sort((a, b) =>
-    compareOutlinePosition(
-      a.activity.conceptId ?? '',
-      b.activity.conceptId ?? '',
-      content,
-      courseId,
-    ),
-  )[0];
+  return eligible
+    .sort((a, b) =>
+      compareOutlinePosition(
+        a.activity.conceptId ?? '',
+        b.activity.conceptId ?? '',
+        content,
+        courseId,
+      ),
+    )
+    .find((candidate) => candidate.adjustedMinutes <= budgetMinutes);
 }
 
 export function packWeekday(
@@ -104,7 +111,9 @@ export function packWeekday(
   reviewSelectionTrace?: ReviewSelectionTrace,
   options: { focusConceptId?: string } = {},
 ): SessionPlan {
-  const enrollment = options.focusConceptId ? undefined : enrollmentCandidate(state, content, now);
+  const enrollment = options.focusConceptId
+    ? undefined
+    : enrollmentCandidate(state, content, now, sessionBudgetMinutes);
   const focusConceptId = options.focusConceptId ?? enrollment?.activity.conceptId ?? undefined;
   const generatedCandidates = generateCandidates(state, content, now, reviewSelectionTrace);
   const focusAllowedLessonConcepts = new Set(

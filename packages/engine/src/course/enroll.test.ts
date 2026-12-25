@@ -34,7 +34,7 @@ async function setup() {
   const engine = createEngine({ content: async () => content, store });
   const learner = () => engine.learner({ id, timeZone: 'UTC', now: () => now, random: () => 0.5 });
   const next = () => learner().createSession({ body: {}, resume: true });
-  return { store, learner, next };
+  return { store, learner, next, content };
 }
 
 test.each([true, false])('selection takes priority once with prior session %s', async (started) => {
@@ -94,3 +94,39 @@ test('enrollment resumes paused study only when selected and preserves completio
   await enrollForStudy(store, id, published, now);
   expect(await enrollment()).toMatchObject({ status: 'completed', completedAt: now });
 });
+
+test('automatic enrollment priority respects a short session budget', async () => {
+  const { store, learner } = await setup();
+  await enrollForStudy(store, id, published, now);
+  const session = await learner().createSession({ body: { budgetMinutes: 5 } });
+  expect(session.status).toBe(201);
+  const activities = await store.listActivities(id, { statuses: ['planned', 'in_progress'] });
+  expect(activities.reduce((sum, row) => sum + row.plannedMinutes, 0)).toBeLessThanOrEqual(5);
+});
+
+test.each([
+  { topics: ['shared-vectors', 'shared-derivatives'], expected: 'active' },
+  { topics: ['shared-vectors', 'vectors'], expected: 'abandoned' },
+  { topics: [], expected: 'abandoned' },
+])(
+  'retrying enrollment leaves a mixed review $expected for $topics',
+  async ({ topics, expected }) => {
+    const { store, next, content } = await setup();
+    await enrollForStudy(store, id, published, now);
+    const session = await next();
+    const sessionId = (session.body as { id: string }).id;
+    await store.patchActivities(
+      id,
+      { sessionIds: [sessionId], statuses: ['in_progress'] },
+      {
+        kind: 'review',
+        conceptId: null,
+        reason: { topicIds: topics },
+      },
+    );
+    await enrollForStudy(store, id, published, now, true, content);
+    expect(await store.listSessions(id, { ids: [sessionId] })).toMatchObject([
+      { status: expected },
+    ]);
+  },
+);
