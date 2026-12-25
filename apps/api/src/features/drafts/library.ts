@@ -414,7 +414,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
       checkPackSize(files);
       const saved = await save('course', name, { title: name, files }, id, revision);
       const issues = courseDraftIssues(files).slice(0, 12);
-      return { ...saved, issues, nextStep: courseDraftNextStep(issues) };
+      return { ...saved, issues, nextStep: courseDraftNextStep(issues, author) };
     },
     async previewCourse(id: string, topicId?: string) {
       const draft = await get(id);

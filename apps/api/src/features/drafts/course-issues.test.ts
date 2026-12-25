@@ -54,13 +54,15 @@ test('a course skeleton names the missing lessons and practice questions', () =>
   ]);
   expect(issues.join(' ')).not.toContain('Include a course');
   expect(issues.join(' ')).not.toMatch(/[:—–]/);
-  expect(courseDraftNextStep(issues)).toContain('save_course_draft');
-  expect(courseDraftNextStep(issues)).toContain('existing');
-  expect(courseDraftNextStep(issues)).toContain('returned id and revision');
-  expect(courseDraftNextStep([])).toContain('preview_course');
-  expect(courseDraftNextStep([])).toContain('export_course');
-  expect(courseDraftNextStep([])).toContain('publish_course');
-  expect(`${courseDraftNextStep(issues)} ${courseDraftNextStep([])}`).not.toMatch(/[:—–]/);
+  expect(courseDraftNextStep(issues, false)).toContain('save_course_draft');
+  expect(courseDraftNextStep(issues, false)).toContain('existing');
+  expect(courseDraftNextStep(issues, false)).toContain('returned id and revision');
+  expect(courseDraftNextStep([], true)).toContain('preview_course');
+  expect(courseDraftNextStep([], true)).toContain('export_course');
+  expect(courseDraftNextStep([], true)).toContain('publish_course');
+  expect(`${courseDraftNextStep(issues, false)} ${courseDraftNextStep([], true)}`).not.toMatch(
+    /[:—–]/,
+  );
 });
 
 test('validation messages fit whole issues and count every omission', () => {

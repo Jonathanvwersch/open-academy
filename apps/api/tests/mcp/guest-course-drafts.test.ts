@@ -98,6 +98,8 @@ test('a guest can draft a course and keep it after a first sign-in', async () =>
     const files = await fixtureFiles();
     let saved = await data(guest, 'save_course_draft', { title: 'Guest maps', files });
     expect(saved.id).toEqual(expect.any(String));
+    expect(saved.nextStep).toContain('sign_up');
+    expect(saved.nextStep).not.toMatch(/publish_course|[:—–]/);
     expect(await data(guest, 'list_drafts', {})).toContainEqual(
       expect.objectContaining({ id: saved.id, kind: 'course', title: 'Guest maps' }),
     );

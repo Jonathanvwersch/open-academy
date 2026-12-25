@@ -219,13 +219,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(await unfiltered('signed-in', mode)).toEqual(full);
     expect(full.list.tools).toHaveLength(65);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 322_683 : 322_828,
-      tools: 322_673,
-      instructions: 5_940,
+      result: mode === 'legacy' ? 322_796 : 322_941,
+      tools: 322_786,
+      instructions: 5_988,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 53, 289_627],
-      ['signed-in', signedInToolNames, 56, 296_345],
+      ['guest', guestToolNames, 53, 289_740],
+      ['signed-in', signedInToolNames, 56, 296_458],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
@@ -236,7 +236,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true)).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_940,
+        instructions: 5_988,
       });
     }
   },
@@ -293,15 +293,26 @@ test('the SDK validates hidden tool inputs and rejects malformed learner output'
   }
 });
 
+test.each(['guest', 'signed-in'] as const)(
+  '%s study instructions and tool descriptions reference only visible tools',
+  async (access) => {
+    const { list, instructions } = await discover(access);
+    const visible = new Set<string>(access === 'guest' ? guestToolNames : signedInToolNames);
+    const hidden = studyToolNames.filter((name) => !visible.has(name));
+    const references = new RegExp(`\\b(${hidden.join('|')})\\b`);
+    expect(instructions).not.toMatch(references);
+    for (const tool of list.tools) {
+      expect(JSON.stringify(tool), tool.name).not.toMatch(references);
+    }
+  },
+);
+
 test('study discovery explains assessment and evidence requirements', async () => {
   const { list } = await discover('signed-in');
   const tools = new Map(list.tools.map((tool) => [tool.name, tool]));
   for (const name of ['start_timed_quiz', 'retake_timed_quiz']) {
     expect(tools.get(name)?.description, name).toContain('confirmed');
     expect(tools.get(name)?.description, name).toContain('explicitly says they are ready');
-  }
-  for (const { description } of list.tools) {
-    expect(description).not.toMatch(/placement_unknown|set_quiz_time|course_readiness/);
   }
   expect(tools.get('submit_answer')?.description).toContain('answer.dontKnow');
   expect(tools.get('update_study_settings')?.description).toContain(
