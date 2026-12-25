@@ -1,10 +1,13 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { expect, test } from 'vitest';
+import { beforeEach, expect, test } from 'vitest';
+import { pinFilteredDiscovery } from '../../../tests/mcp/filtered-discovery.fixture.js';
 import { createApp } from '../../app.js';
 import { loadContent } from '../../content/load.js';
 import type { Database } from '../../db/client.js';
 import { createPublicLessonsMcp } from './mcp.js';
 import type { StudyAccess } from './study-activity.js';
+
+beforeEach(pinFilteredDiscovery);
 
 const fixture = loadContent('tests/fixtures/content');
 const db = {} as Database;
@@ -129,10 +132,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
       idempotentHint: false,
       openWorldHint: false,
     });
-    expect(tools.find((tool) => tool.name === 'placement_unknown')?.annotations).toMatchObject({
-      readOnlyHint: false,
-      destructiveHint: true,
-    });
+    expect(tools.some((tool) => tool.name === 'placement_unknown')).toBe(false);
     expect(tools.find((tool) => tool.name === 'update_skill_evidence')?.annotations).toEqual({
       readOnlyHint: false,
       destructiveHint: true,
@@ -149,10 +149,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
         destructiveHint: true,
       },
     );
-    expect(tools.find((tool) => tool.name === 'submit_project')?.annotations).toMatchObject({
-      readOnlyHint: false,
-      destructiveHint: true,
-    });
+    expect(tools.some((tool) => tool.name === 'submit_project')).toBe(false);
     expect(tools.find((tool) => tool.name === 'save_skill_diagnostic')?.annotations).toMatchObject({
       readOnlyHint: false,
       destructiveHint: true,

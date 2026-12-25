@@ -3,7 +3,7 @@ import { glob, readFile } from 'node:fs/promises';
 import type { CourseDetailPayload } from '@open-academy/engine/api';
 import { wrongAnswerFor } from '@open-academy/engine/internal/simulator/support';
 import { and, eq } from 'drizzle-orm';
-import { afterAll, expect, onTestFinished, test } from 'vitest';
+import { afterAll, beforeEach, expect, onTestFinished, test } from 'vitest';
 import { parse } from 'yaml';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
@@ -12,8 +12,11 @@ import { createDb } from '../../src/db/client.js';
 import { courseReleases, paperFiles, paperPages, users } from '../../src/db/schema.js';
 import { repositoryPath } from '../../src/paths.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
+import { pinFilteredDiscovery } from './filtered-discovery.fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
-import { studyToolNames } from './tool-names.fixture.js';
+import { guestToolNames, signedInToolNames, studyToolNames } from './tool-names.fixture.js';
+
+beforeEach(pinFilteredDiscovery);
 
 const db = createDb(env.TEST_DATABASE_URL);
 const content = loadContent('tests/fixtures/content');
@@ -40,10 +43,11 @@ async function openGuest(pack?: Awaited<typeof content>) {
   return client;
 }
 
-test('all 65 original study names are listed and resolve through tools/call', async () => {
+test('guests discover 53 tools and all 65 original study names resolve through tools/call', async () => {
   const client = await openGuest();
   const { tools } = await client.listTools();
-  expect.soft(tools.map(({ name }) => name).sort()).toEqual(studyToolNames);
+  expect(tools).toHaveLength(53);
+  expect(tools.map(({ name }) => name).sort()).toEqual(guestToolNames);
 
   type StudyTool = (typeof studyToolNames)[number];
   const validInputs: Partial<Record<StudyTool, Record<string, unknown>>> = {
@@ -322,7 +326,9 @@ test('guests can draft but only signed-in authors can extend, publish and reques
   const cookie = await signInWithTestGoogle(app, google, subject);
   const author = await (await connect(app, 'allow', cookie)).open();
   onTestFinished(() => author.close());
-  expect((await author.listTools()).tools.map(({ name }) => name).sort()).toEqual(studyToolNames);
+  expect((await author.listTools()).tools.map(({ name }) => name).sort()).toEqual(
+    signedInToolNames,
+  );
   expect(await data(author, 'extend_course', extension)).toEqual({
     courseId,
     topicIds: ['extra-vectors'],

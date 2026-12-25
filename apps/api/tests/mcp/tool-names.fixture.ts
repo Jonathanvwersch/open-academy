@@ -76,3 +76,20 @@ export const studyToolNames = [
   'update_study_settings',
   'update_tutoring_memory',
 ] as const;
+
+const hidden = new Set([
+  'course_readiness',
+  'placement_unknown',
+  'read_paper',
+  'read_paper_page',
+  'read_project',
+  'save_paper_notes',
+  'set_quiz_time',
+  'submit_paper_summary',
+  'submit_project',
+]);
+
+export const signedInToolNames = studyToolNames.filter((name) => !hidden.has(name));
+export const guestToolNames = signedInToolNames.filter(
+  (name) => !['extend_course', 'publish_course', 'submit_course_to_catalog'].includes(name),
+);
