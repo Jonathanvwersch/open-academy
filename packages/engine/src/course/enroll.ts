@@ -1,6 +1,9 @@
 import { courseUnitPositions } from '../graph/prerequisites.js';
 import { reviewActivityReason } from '../planner/review-topics.js';
+import { activeSessionForDate } from '../planner/session-state.js';
+import type { Settings } from '../store/core-store.js';
 import type { CourseStore } from '../store/course-store.js';
+import { completedTopicIds, countCourseTopics } from './course-topic-counts.js';
 import type { ContentIndex } from './types.js';
 
 export async function enrollFromBeginning(
@@ -39,18 +42,59 @@ export async function enrollForStudy(
       await enrollFromBeginning(tx, userId, courseId, now);
     if (!makeActive) return { activeCourseId: settings?.activeCourseId ?? null };
 
-    if (
-      settings?.activeCourseId === courseId &&
-      (await studyingCourse(tx, userId, courseId, content))
-    )
-      return { activeCourseId: courseId };
-
-    await tx.patchSessions(userId, { status: 'active' }, { status: 'abandoned', endedAt: now });
-    await tx.patchSettings(userId, {
-      activeCourseId: courseId,
-      prefs: { ...settings?.prefs, nextStudyCourseId: courseId },
-    });
+    await selectForStudy(tx, userId, courseId, now, settings, content);
     return { activeCourseId: courseId };
+  });
+}
+
+export async function startCatalogCourseForStudy(
+  store: CourseStore,
+  userId: string,
+  courseId: string,
+  now: Date,
+  content: ContentIndex,
+) {
+  return store.transaction(async (tx) => {
+    await tx.lockLearner(userId, 'no_key_update');
+    const existing = (await tx.listEnrollments(userId)).find((item) => item.courseId === courseId);
+    const course = content.coursesById.get(courseId);
+    if (existing?.status === 'completed' && course) {
+      const completed = completedTopicIds(
+        content,
+        await tx.listMastery(userId),
+        await tx.listLessonRuns(userId),
+      );
+      const { topicsDone, topicsTotal } = countCourseTopics(
+        content,
+        course.units.flatMap((unit) => unit.concepts),
+        completed,
+      );
+      if (topicsTotal > 0 && topicsTotal === topicsDone)
+        return { courseId, method: 'beginning' as const, completed: true };
+    }
+    const result = await enrollFromBeginning(tx, userId, courseId, now);
+    await selectForStudy(tx, userId, courseId, now, await tx.getSettings(userId), content);
+    return result;
+  });
+}
+
+async function selectForStudy(
+  store: CourseStore,
+  userId: string,
+  courseId: string,
+  now: Date,
+  settings: Settings | undefined,
+  content?: ContentIndex,
+) {
+  if (
+    settings?.activeCourseId === courseId &&
+    (await studyingCourse(store, userId, courseId, now, settings.timeZone, content))
+  )
+    return;
+  await store.patchSessions(userId, { status: 'active' }, { status: 'abandoned', endedAt: now });
+  await store.patchSettings(userId, {
+    activeCourseId: courseId,
+    prefs: { ...settings?.prefs, nextStudyCourseId: courseId },
   });
 }
 
@@ -59,9 +103,11 @@ async function studyingCourse(
   store: CourseStore,
   userId: string,
   courseId: string,
+  now: Date,
+  timeZone: string,
   content?: ContentIndex,
 ) {
-  const [current] = await store.listSessions(userId, { status: 'active', limit: 1 });
+  const current = await activeSessionForDate(store, userId, now, timeZone);
   if (!current) return false;
   const activities = await store.listActivities(userId, {
     sessionIds: [current.id],

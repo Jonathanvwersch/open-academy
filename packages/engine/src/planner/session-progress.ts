@@ -47,6 +47,12 @@ export async function updateSessionProgress(
   if (!activity) {
     return { kind: 'not_found' as const, body: { error: 'Activity not found' } };
   }
+  // The caller holds the session lock. A retry can read an earned result but cannot edit it.
+  if (session?.status === 'completed' || session?.status === 'abandoned') {
+    if (activity.status === 'completed' && input.complete === true)
+      return { kind: 'ok' as const, body: activity };
+    return { kind: 'conflict' as const, body: { error: 'This study session has ended' } };
+  }
   if (activity.kind === 'mixed_quiz') {
     return {
       kind: 'conflict' as const,

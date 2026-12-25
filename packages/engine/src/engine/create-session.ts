@@ -46,12 +46,23 @@ async function createSessionRequest(request: EngineRequest, input: unknown) {
     const review = await existingReview(request, body.data.reviewFromSessionId);
     if (review) return review;
   }
-  const prefs = (await repo.user())?.prefs ?? {};
+  const user = await repo.user();
+  const prefs = user?.prefs ?? {};
   const { nextStudyCourseId, ...remainingPrefs } = prefs;
   const useSelection =
     typeof nextStudyCourseId === 'string' &&
     !body.data.requestedReviews &&
     !body.data.focusConceptId;
+  // The request may have loaded its releases before enrollment acquired the learner lock.
+  if (
+    useSelection &&
+    nextStudyCourseId === user?.activeCourseId &&
+    !request.content.coursesById.has(nextStudyCourseId)
+  )
+    return respond(
+      { error: 'Your course selection changed. Try starting the session again.' },
+      409,
+    );
   const outcome = await createSession(
     store,
     userId,

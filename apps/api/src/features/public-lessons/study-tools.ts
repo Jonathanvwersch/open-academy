@@ -400,7 +400,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     'Start a course',
     'Use when enrolling or reactivating a catalog course from the beginning. Selects the course for study and closes the previous session. Returns the course selection, method and next step. This abandons any active placement check for that course and preserves earned topic progress. Confirm the learner wants to abandon placement before switching. Follow the returned next step. Do not use when assessing prior knowledge. Use start_placement for placement or set_course_enrollment to resume a paused course.',
     z.strictObject({ courseId }),
-    idempotentUpdate,
+    update,
     async (l, { courseId }) =>
       courseSelectionResult(
         l,

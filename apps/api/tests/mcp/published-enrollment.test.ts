@@ -11,6 +11,7 @@ import {
   courseEnrollments,
   courseReleases,
   lessonRuns,
+  sessionActivities,
   studySessions,
   users,
 } from '../../src/db/schema.js';
@@ -71,6 +72,19 @@ test('published enrollment replaces stale study and keeps saved work and other l
     expect(
       await db.select().from(studySessions).where(eq(studySessions.id, old.sessionId)),
     ).toMatchObject([{ status: 'abandoned' }]);
+    const oldActivity = () =>
+      db.select().from(sessionActivities).where(eq(sessionActivities.id, old.activityId));
+    const before = await oldActivity();
+    const stale = await app.request(
+      `/api/sessions/${old.sessionId}/activities/${old.activityId}/progress`,
+      {
+        method: 'POST',
+        headers: { cookie: learner.browser, 'content-type': 'application/json' },
+        body: JSON.stringify({ lessonViewed: true, complete: true }),
+      },
+    );
+    expect(stale.status).toBe(409);
+    expect(await oldActivity()).toEqual(before);
     expect(await db.select().from(lessonRuns).where(eq(lessonRuns.userId, learner.userId))).toEqual(
       expect.arrayContaining(saved),
     );

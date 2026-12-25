@@ -433,13 +433,16 @@ export async function submitLessonQuiz(
       input.activityId ?? quizAnswerAttempts.find((answer) => answer.activityId)?.activityId;
     if (attachedActivityId) {
       const [activityRow] = await tx.listActivities(userId, { ids: [attachedActivityId] });
-      const [sessionRow] = activityRow
-        ? await tx.listSessions(userId, { ids: [activityRow.sessionId] })
-        : [];
-      const session = sessionRow && {
-        ...sessionRow,
-        activities: await tx.listActivities(userId, { sessionIds: [sessionRow.id] }),
-      };
+      const sessionRow = activityRow
+        ? await tx.lockSession(userId, activityRow.sessionId)
+        : undefined;
+      const session =
+        sessionRow?.status === 'active'
+          ? {
+              ...sessionRow,
+              activities: await tx.listActivities(userId, { sessionIds: [sessionRow.id] }),
+            }
+          : undefined;
       const sessionActivity = session?.activities.find((item) => item.id === attachedActivityId);
       if (sessionActivity?.kind === 'learn' && sessionActivity.conceptId === conceptId && session) {
         await updateActivityAndAdvance(tx, {

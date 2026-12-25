@@ -432,6 +432,8 @@ async function replanSession(
   const { store, userId, repo } = request;
   const session = await repo.session(sessionId, locked);
   if (!session) return respond({ error: 'Session not found' }, 404);
+  if (session.status === 'completed' || session.status === 'abandoned')
+    return respond({ error: 'This study session has ended' }, 409);
   const now = request.now();
   const body = z
     .object({ remainingBudgetMinutes: z.number().int().min(0).max(600).optional() })

@@ -153,6 +153,10 @@ When enrollment selects a course, the next regular session gives that course pri
 
 Creating a regular session uses this priority once, even if no activity fits. Viewing the plan, resuming a session, choosing a specific lesson or requesting reviews does not use it. The priority applies only while the selected course is active and in the study plan. **[Ours]**
 
+Home and the daily plan show a course with an active placement test first. Otherwise, they show the selected course if it is in the active study set. If it is outside that set, they show the first active course in curriculum order. If the set is empty, they use the saved selection when available. **[Ours]**
+
+A replan keeps lessons already in progress. It excludes those lessons and completed lessons from the enrollment choice. If the planner has not loaded the newly selected course, session creation asks the learner to retry and keeps the preference. **[Ours]**
+
 The usual order follows.
 
 1. **Timed mixed quiz.** Reserve time for the chosen lesson before checking if the pending quiz fits. Put the quiz first if it fits. Count its minutes against the budget. Count it as one of the 6 activities. **[Ours]**
@@ -356,7 +360,7 @@ The engine reads and writes mastery and review state through `LearnerStore`. `Co
 
 Course reads check whether courses are complete and update enrollments when needed. Stub topics do not count toward course completion. If a completed course gains an incomplete authored topic, the engine reopens it for planning. Starting a specific course from the beginning abandons its active placement test before saving the enrollment. The older active-course start does not abandon placement tests.
 
-Published course enrollment and catalog starts through MCP select the course for study. A switch closes previous study sessions and keeps saved progress. Repeating enrollment keeps the current session when its activity belongs to the selected course. For a mixed review, all topics must belong to that course or its required foundations. Setting `makeActive` to false on `enroll_published_course` keeps the current selection and session. The HTTP catalog start also keeps them. **[Ours]**
+Published course enrollment and catalog starts through MCP select the course for study. A switch closes previous study sessions and keeps saved progress. Repeating enrollment keeps a session from the current local day when its activity belongs to the selected course. A later activation can switch away from other work. Closed sessions keep earned results and reject new progress. For a mixed review, all topics must belong to that course or its required foundations. Setting `makeActive` to false on `enroll_published_course` keeps the current selection and session. The HTTP catalog start also keeps them. Starting a completed catalog course through MCP restores it to the study set if it has unfinished topics. If all topics are complete, the learner can review the course without closing the current session. **[Ours]**
 
 A transaction gives the engine a store for that transaction. All its reads and writes use that store. If a transaction throws, its changes roll back. A nested transaction can roll back while the outer transaction continues.
 

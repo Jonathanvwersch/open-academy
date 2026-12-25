@@ -125,7 +125,7 @@ export function registerDraftTools(
         .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
         .describe('Exact lowercase course ID from get_published_course_outline.'),
     }),
-    idempotentUpdate,
+    update,
     async ({ id, version, courseId, makeActive }) => {
       const enrollment = await enrollPublishedCourse(
         access.db,

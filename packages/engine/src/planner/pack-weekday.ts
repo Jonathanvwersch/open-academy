@@ -80,6 +80,7 @@ function enrollmentCandidate(
   content: ContentIndex,
   now: Date,
   budgetMinutes: number,
+  excludedLearnConceptIds: ReadonlySet<string>,
 ) {
   const courseId = state.nextStudyCourseId;
   if (!courseId || courseId !== state.activeCourseId || !state.studyCourseIds.includes(courseId))
@@ -98,7 +99,11 @@ function enrollmentCandidate(
         courseId,
       ),
     )
-    .find((candidate) => candidate.adjustedMinutes <= budgetMinutes);
+    .find(
+      (candidate) =>
+        candidate.adjustedMinutes <= budgetMinutes &&
+        !excludedLearnConceptIds.has(candidate.activity.conceptId ?? ''),
+    );
 }
 
 export function packWeekday(
@@ -113,7 +118,7 @@ export function packWeekday(
 ): SessionPlan {
   const enrollment = options.focusConceptId
     ? undefined
-    : enrollmentCandidate(state, content, now, sessionBudgetMinutes);
+    : enrollmentCandidate(state, content, now, sessionBudgetMinutes, excludedLearnConceptIds);
   const focusConceptId = options.focusConceptId ?? enrollment?.activity.conceptId ?? undefined;
   const generatedCandidates = generateCandidates(state, content, now, reviewSelectionTrace);
   const focusAllowedLessonConcepts = new Set(
