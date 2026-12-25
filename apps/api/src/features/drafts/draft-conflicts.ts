@@ -31,7 +31,7 @@ export async function checkPosition(
     .map((row) => `“${row.title}” (id ${row.id}, revision ${row.revision})`)
     .join(', ');
   throw new DraftError(
-    `Position ${series.position} in ${series.id} is already occupied by ${details}. Pass existing with that id and revision to update the lesson or choose a free position.`,
+    `Position ${series.position} in ${series.id} is already occupied by ${details}. Choose a free position for a new lesson. Do not retry as an edit. Only pass existing with a draft’s id and revision after the learner explicitly confirms they want to replace that specific draft.`,
   );
 }
 

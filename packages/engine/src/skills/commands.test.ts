@@ -322,7 +322,7 @@ test('an unknown course tells the caller to use list_courses', async () => {
   });
 });
 
-test('readSkillMap accepts an uppercase or padded course id', async () => {
+test('readSkillMap resolves uppercase, padded and active course IDs consistently', async () => {
   const store = memoryStore();
   const index = await content;
   const upper = await readSkillMap(store, 'learner', index, { courseId: 'FIXTURE-COURSE' });
@@ -330,6 +330,11 @@ test('readSkillMap accepts an uppercase or padded course id', async () => {
   expect(upper.courseId).toBe('fixture-course');
   expect(upper.kind).toBe('course');
   expect(padded.courseId).toBe('fixture-course');
+  const courseId = 'fixture-course';
+  const active = await readSkillMap(store, 'learner', index, {}, courseId, true);
+  expect(active).toMatchObject({ kind: 'empty', courseId, skills: [] });
+  expect(active).toEqual(await readSkillMap(store, 'learner', index, { courseId }, null, true));
+  expect(await readSkillMap(store, 'learner', index, {}, courseId)).toEqual(upper);
 });
 
 test('readSkillMap returns an empty map when no course or diagnostic is saved', async () => {

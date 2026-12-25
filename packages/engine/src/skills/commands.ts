@@ -343,7 +343,7 @@ export async function readSkillMap(
     return view(match.id, match.state);
   }
   const courseId = input.data.courseId ?? activeCourseId ?? undefined;
-  if (courseId && emptyOnMissing && input.data.courseId) {
+  if (courseId && emptyOnMissing) {
     const course = content.coursesById.get(courseId);
     const map = course && (await courseSkillMap(store, userId, content, courseId));
     return map?.skills.length ? map : { ...emptySkillMap(course?.title ?? courseId), courseId };

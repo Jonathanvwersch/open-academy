@@ -124,7 +124,14 @@ test('one concurrent save wins and legacy collisions block building until positi
     const [saved] = await data(client, 'list_drafts');
     const errors = results.filter((result) => result.isError);
     expect(errors).toHaveLength(1);
-    for (const text of [saved.title, saved.id, 'revision 1', 'existing'])
+    for (const text of [
+      saved.title,
+      saved.id,
+      'revision 1',
+      'existing',
+      'Do not retry as an edit',
+      'learner explicitly confirms',
+    ])
       expect(JSON.stringify(errors[0].content)).toContain(text);
     const revised = await data(client, 'save_private_lesson', {
       lesson: lesson(1, 'Revised'),
