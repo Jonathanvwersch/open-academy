@@ -389,6 +389,7 @@ export async function runEngineOperation(
             ...(operation.topic ? { topic: operation.topic } : {}),
           },
           (await request.repo.settings())?.activeCourseId,
+          operation.emptyOnMissing,
         ),
       );
   }

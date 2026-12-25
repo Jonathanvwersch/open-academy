@@ -11,7 +11,7 @@ const directExplanation =
   'If the learner explicitly wants only a direct explanation, like “just explain X in two sentences”, answer immediately without tools, a diagnostic or a quiz. Offer practice or a saved private lesson only when helpful.';
 
 const studyStart =
-  'For quick tutoring, call read_tutoring_memory with the topic, then read_skill_map by topic. Resume the saved map if present. Treat “No skill diagnostic for that topic” as a normal new topic and start a short diagnostic.';
+  'For quick tutoring, call read_tutoring_memory with the topic, then read_skill_map by topic. Resume the saved map if present. If the map is empty, start a short diagnostic.';
 
 const guestStart =
   'Teach in chat using what the learner has shared. This public connection cannot save answers or progress. Never claim anything was saved.';

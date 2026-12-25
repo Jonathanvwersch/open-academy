@@ -103,7 +103,7 @@ test('build and export only owned lessons in numeric series order', async () => 
     const last = await save(owner, 10);
     const middle = await save(owner, 2);
     const first = await save(owner, 1);
-    const tied = await save(owner, 2);
+    const third = await save(owner, 3);
     await save(owner, 1, 'different');
     await save(other, 1);
     await save(other, 2, 'other-only');
@@ -127,7 +127,7 @@ test('build and export only owned lessons in numeric series order', async () => 
     expect(title).toBe('Scale drawings');
     const paths = Object.keys(files).filter((path) => path.startsWith('courses/'));
     expect(paths).toHaveLength(1);
-    const topics = [first, middle, tied, last].map((row) => `topic-${row.id}`);
+    const topics = [first, middle, third, last].map((row) => `topic-${row.id}`);
     expect(JSON.parse(files[paths[0]]).units[0].concepts).toEqual(topics);
     expect(Object.keys(files).filter((path) => path.startsWith('lessons/'))).toHaveLength(4);
     for (const topic of topics) {

@@ -93,7 +93,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
       expect(copy).toContain('read_tutoring_memory with the topic, then read_skill_map by topic');
       expect(copy).toContain('Resume the saved map');
       expect(copy).toContain('withhold coaching and solutions even if asked directly');
-      expect(copy).toContain('“No skill diagnostic for that topic” as a normal new topic');
+      expect(copy).toContain('If the map is empty, start a short diagnostic.');
       expect(copy).toContain('Save only actual diagnostic answers with save_skill_diagnostic');
       expect(copy).toContain('send only new evidence to update_skill_evidence');
     } else {

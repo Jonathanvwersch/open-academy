@@ -83,11 +83,21 @@ test('get_study_progress skills returns an empty map or the latest diagnostic wh
     expect(JSON.parse((missingId.content as { text: string }[])[0].text)).toEqual({
       error: 'Skill diagnostic not found.',
     });
-    const missingTopic = await call(client, 'read_skill_map', { topic: 'Missing topic' });
-    expect(missingTopic.isError).toBe(true);
-    expect(JSON.parse((missingTopic.content as { text: string }[])[0].text)).toEqual({
-      error: 'No skill diagnostic for that topic.',
-    });
+    for (const selector of [
+      { topic: 'ROS 2' },
+      { courseId: 'fixture-course' },
+      { courseId: 'nonexistent-course-xyz' },
+    ]) {
+      const empty = await data(client, 'read_skill_map', selector);
+      expect(empty).toMatchObject({
+        ...selector,
+        kind: 'empty',
+        map: '',
+        skills: [],
+        teachFirst: [],
+        guidance: expect.stringContaining('save_skill_diagnostic'),
+      });
+    }
     const missingCourse = await app.request('/api/skills/map?courseId=nonexistent-course-xyz', {
       headers: { cookie: learner.browser },
     });

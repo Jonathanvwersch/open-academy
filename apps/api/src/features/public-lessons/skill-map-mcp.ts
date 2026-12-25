@@ -69,9 +69,7 @@ function presentSkill(skill: SkillRow): SkillRow {
 
 function mcpGuidance(body: SkillMapBody, moment: 'save' | 'practice' | 'read') {
   if (body.kind === 'empty') {
-    return typeof body.guidance === 'string' && body.guidance
-      ? body.guidance
-      : 'No skill map is saved yet. Ask what the learner wants to study, then start a skill diagnostic or pick a course.';
+    return 'No skill map is saved yet. Ask what the learner wants to study, then start a skill diagnostic with save_skill_diagnostic or use save_private_lesson if they ask to save a lesson.';
   }
   if (body.kind === 'course') return courseGuidance;
   if (body.teachNowSkillId && body.guidance) return body.guidance;

@@ -201,17 +201,21 @@ export function createPublicLessonsMcp(
       server.registerTool(
         'list_lessons',
         {
-          title: 'Find public lessons',
+          title: study ? 'Find published lessons or your private series' : 'Find public lessons',
           outputSchema: lessonsOutput,
           _meta: security,
           description:
             'Find a published lesson. Use when the learner wants to learn a topic. Search by title, description, unit or ID, or pass a case-insensitive courseId to browse in unit order. Pass nextOffset as offset for more results. Check hint if nothing matches. Returns lesson IDs, titles, units and nextOffset. Do not use when fetching text. Use read_lesson.' +
-            (study ? ' To start practice, use the returned study_topic arguments.' : ''),
+            (study
+              ? ' For published practice use the returned study_topic arguments. If no course matches, courseId can be your private series ID. Use open_draft with a private lessonId as id.'
+              : ''),
           inputSchema: z.strictObject({
             courseId: id
               .optional()
               .describe(
-                'Case-insensitive ID from list_courses. Omit to search all public courses.',
+                study
+                  ? 'Course ID from list_courses or private series ID from list_drafts. Omit for all published lessons.'
+                  : 'Case-insensitive ID from list_courses. Omit to search all public courses.',
               ),
             query: z
               .string()
@@ -235,14 +239,35 @@ export function createPublicLessonsMcp(
           const index = await loadLibrary();
           const rows = publicLessonRows(index);
           const resolved = courseId ? resolveCourseId(index.courses, courseId) : undefined;
-          if (courseId && !resolved) return textResult(unknownPublicCourseMessage, true);
+          const privateSeries = courseId && !resolved;
+          let candidates = resolved ? rows.filter((row) => row.courseId === resolved) : rows;
+          if (privateSeries) {
+            const seriesId = courseId.trim().toLowerCase();
+            const drafts = seriesId && study?.listDrafts ? await study.listDrafts(seriesId) : [];
+            candidates = drafts.flatMap(({ id, title, objective, series, kind }) =>
+              kind === 'lesson' && series?.id === seriesId
+                ? [
+                    {
+                      courseId: seriesId,
+                      courseTitle: series.title,
+                      unit: series.title,
+                      lessonId: id,
+                      title,
+                      description: objective ?? '',
+                    },
+                  ]
+                : [],
+            );
+            if (!candidates.length) return textResult(unknownPublicCourseMessage, true);
+          }
           const found = searchLessons(
-            resolved ? rows.filter((row) => row.courseId === resolved) : rows,
+            candidates,
             query,
             resolved ? { allRows: rows, courseId: resolved } : undefined,
             !study,
           );
           const end = offset + pageSize;
+          const first = found.matches[offset];
           const page = {
             lessons: found.matches
               .slice(offset, end)
@@ -254,7 +279,9 @@ export function createPublicLessonsMcp(
               })),
             nextOffset: end < found.matches.length ? end : null,
             ...(found.matches.length === 0 && found.hint ? { hint: found.hint } : {}),
-            ...listLessonsHandoff(found.matches[offset], Boolean(study)),
+            ...(privateSeries
+              ? first && { next: 'open_draft', arguments: { id: first.lessonId } }
+              : listLessonsHandoff(first, Boolean(study))),
           };
           return { ...textResult(JSON.stringify(page)), structuredContent: page };
         },

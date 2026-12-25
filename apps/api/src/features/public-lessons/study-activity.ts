@@ -19,6 +19,8 @@ export type ListedStudyDraft = {
   title: string;
   kind: string;
   revision: number;
+  objective?: string | null;
+  series?: { id: string; title: string; position: number } | null;
   publishedVersion?: number | null;
 };
 
@@ -46,7 +48,7 @@ export type StudyAccess = {
       }
     | undefined
   >;
-  listDrafts?: () => Promise<readonly ListedStudyDraft[]>;
+  listDrafts?: (seriesId?: string) => Promise<readonly ListedStudyDraft[]>;
   openPrivateLessons?: () => Promise<readonly OpenPrivateLesson[]>;
 };
 const ok = (body: unknown): EngineResult => ({ status: 200, body });
