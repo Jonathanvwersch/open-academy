@@ -28,12 +28,33 @@ test('uses only the confirmed lesson quiz target and rejects invalid turns', () 
   ]) {
     expect(quizData.safeParse(invalid).success).toBe(false);
   }
-  expect(
-    quizData.parse({ ...lesson, stage: 'lesson_quiz_finished', next: 'finish_quiz' }).stage,
-  ).toBe('lesson_quiz_finished');
+  const finished = { ...lesson, stage: 'lesson_quiz_finished' };
+  for (const next of ['finish_quiz', 'finish_lesson_quiz']) {
+    const parsed = quizData.parse({ ...finished, next });
+    if (parsed.stage !== 'lesson_quiz_finished') throw new Error('Expected a grading handoff');
+    expect(parsed.finishCall).toEqual({
+      name: next,
+      arguments: next === 'finish_quiz' ? { quiz: { kind: 'lesson', ...lesson } } : lesson,
+    });
+  }
+  expect(quizData.safeParse({ ...finished, next: 'finish_timed_quiz' }).success).toBe(false);
   const last = { passed: true, score: 1, correctCount: 2, total: 2, attemptId: 'attempt' };
   expect(
-    quizData.parse({ run: { quiz: { last } }, nextLesson: { title: 'Geometry' } }),
+    quizData.parse({
+      run: { quiz: { last } },
+      activityCompleted: false,
+      nextLesson: { title: 'Geometry' },
+    }),
+  ).toMatchObject({
+    nextLesson: undefined,
+    nextStep: expect.stringContaining('Resume the original lesson'),
+  });
+  expect(
+    quizData.parse({
+      run: { quiz: { last } },
+      activityCompleted: true,
+      nextLesson: { title: 'Geometry' },
+    }),
   ).toMatchObject({
     stage: 'summary',
     nextLesson: { title: 'Geometry' },

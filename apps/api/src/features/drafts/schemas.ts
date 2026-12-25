@@ -71,7 +71,9 @@ export const privateLesson = z.strictObject({
     .describe('ID from save_skill_diagnostic. Max 200 characters.'),
   skillMap: skillMapSnapshot
     .optional()
-    .describe('Optional starting knowledge copied from read_skill_map.'),
+    .describe(
+      'Provide diagnosticId and omit skillMap. The server generates skillMap from the stored diagnostic and ignores any supplied map.',
+    ),
 });
 const filenamePattern =
   /^(?:(?:curriculum|notation)|sources\/index|(?:courses|concepts|lessons|exercises|projects|papers|multisteps)\/[a-z0-9][a-z0-9-]{0,100})\.yaml$/;

@@ -132,16 +132,7 @@ function receive(result: Result) {
   const finish = () =>
     request(
       ui.grading,
-      () =>
-        app.callServerTool(
-          {
-            name: 'finish_quiz',
-            arguments: {
-              quiz: { kind: 'lesson', conceptId: data.conceptId, activityId: data.activityId },
-            },
-          },
-          options,
-        ),
+      () => app.callServerTool(data.finishCall, options),
       (result) => {
         if (!result.isError && quizData.safeParse(payload(result)).data?.stage !== 'summary')
           throw new Error();

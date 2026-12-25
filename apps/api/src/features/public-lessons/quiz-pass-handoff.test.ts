@@ -63,6 +63,7 @@ test('passing a later lesson still points to an earlier uncompleted lesson', asy
     ok({
       run: { status: 'completed', quiz: { last: { passed: true } } },
       course: { id: 'fixture-course', title: 'Fixture course' },
+      activityCompleted: true,
       next: 'get_next_activity',
     }),
   );
@@ -107,6 +108,25 @@ test('a passed quiz with every lesson complete keeps graduation guidance', async
     'You finished Fixture course. Call get_course_progress to choose what to study next.',
   );
 });
+
+test.each([false, undefined])(
+  'a saved pass needs confirmed activity completion before advancing (%s)',
+  async (activityCompleted) => {
+    const result = await presentLessonQuizPass(
+      courseLearner({ course: { id: 'fixture-course' }, units: [] }),
+      ok({
+        activityCompleted,
+        run: { status: 'completed', quiz: { last: { passed: true } } },
+        course: { id: 'fixture-course' },
+      }),
+    );
+    expect(result.body).toMatchObject({
+      next: 'get_next_activity',
+      nextStep: expect.stringMatching(/Resume the original activity.*sessionId/),
+    });
+    expect(result.body).not.toHaveProperty('nextLesson');
+  },
+);
 
 test('a failed quiz does not add next-lesson guidance', async () => {
   const original = ok({

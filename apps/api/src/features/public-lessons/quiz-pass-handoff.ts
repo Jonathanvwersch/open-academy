@@ -19,6 +19,17 @@ export async function presentLessonQuizPass(
   if (result.status >= 400 || !isRecord(result.body) || !lessonQuizPassed(result.body)) {
     return result;
   }
+  if (result.body.activityCompleted !== true) {
+    return {
+      ...result,
+      body: {
+        ...result.body,
+        next: 'get_next_activity',
+        nextStep:
+          'The pass is saved. Resume the original activity with get_next_activity using its sessionId before announcing progression.',
+      },
+    };
+  }
   const course = lessonCourse(result.body);
   if (!course) return result;
   const detail = await loadCourseDetail(learner, course.id);

@@ -25,11 +25,23 @@ const turn = z
       (data.question.type !== 'mc' || data.question.options?.length) &&
       (data.question.type !== 'debug' || data.question.fix_options?.length),
   );
-const finished = z.object({
-  ...lesson,
-  stage: z.literal('lesson_quiz_finished'),
-  next: z.literal('finish_quiz'),
-});
+const finished = z
+  .object({
+    ...lesson,
+    stage: z.literal('lesson_quiz_finished'),
+    next: z.enum(['finish_quiz', 'finish_lesson_quiz']),
+  })
+  .transform(({ next, conceptId, activityId, ...data }) => {
+    const ref = { conceptId, activityId };
+    return {
+      ...data,
+      ...ref,
+      finishCall: {
+        name: next,
+        arguments: next === 'finish_quiz' ? { quiz: { kind: 'lesson', ...ref } } : ref,
+      },
+    };
+  });
 const summary = z
   .object({
     run: z.object({
@@ -46,10 +58,20 @@ const summary = z
           .optional(),
       }),
     }),
+    activityCompleted: z.boolean().optional(),
     nextLesson: z.object({ title: id }).optional(),
     nextStep: z.string().optional(),
   })
-  .transform((data) => ({ ...data, stage: 'summary' as const }));
+  .transform((data) => ({
+    ...data,
+    stage: 'summary' as const,
+    ...(data.run.quiz.last.passed && data.activityCompleted !== true
+      ? {
+          nextLesson: undefined,
+          nextStep: 'Your pass is saved. Resume the original lesson in chat.',
+        }
+      : {}),
+  }));
 // Timed answers stay in chat. Never run the lesson widget's automatic finish on a timed attempt.
 const timed = z
   .object({

@@ -260,13 +260,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(await unfiltered('signed-in', mode)).toEqual(full);
     expect(full.list.tools).toHaveLength(61);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 356_557 : 356_702,
-      tools: 356_547,
-      instructions: 5_902,
+      result: mode === 'legacy' ? 356_944 : 357_089,
+      tools: 356_934,
+      instructions: 5_984,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 49, 322_133],
-      ['signed-in', signedInToolNames, 52, 330_079],
+      ['guest', guestToolNames, 49, 322_520],
+      ['signed-in', signedInToolNames, 52, 330_466],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
@@ -277,7 +277,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true)).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_902,
+        instructions: 5_984,
       });
     }
   },
@@ -366,6 +366,10 @@ test('study discovery explains assessment and evidence requirements', async () =
     /get_course_progress.*read_skill_map/,
   );
   expect(tools.get('update_skill_evidence')?.description).toContain('at that level or higher');
+  expect(tools.get('get_quiz_status')?.description).toContain('quizAttemptId');
+  expect(tools.get('finish_quiz')?.description).toMatch(
+    /latest lesson attempt.*activityCompleted.*original activity/,
+  );
   expect(tools.get('finish_quiz')?.description).toContain(
     'Before expiry, unanswered questions block finishing',
   );

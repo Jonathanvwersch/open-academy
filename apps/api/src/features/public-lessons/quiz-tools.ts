@@ -95,7 +95,7 @@ export function registerQuizTools(tool: ReturnType<typeof studyTool>) {
   tool(
     'get_quiz_status',
     'Check a quiz in progress',
-    'Use when resuming an existing quiz or checking unanswered items. Returns lesson state or the current question, target and unanswered count. Timed attempts include server time, deadline, remaining seconds and any final result. Loading may replace stale items but never starts or extends a timer. Do not use when seeking graded solutions. Use review_quiz.',
+    'Use when resuming an existing quiz or checking unanswered items. Returns lesson state or the current question, target and unanswered count. For a live lesson, compare quizAttemptId with the intended attempt before grading. Timed attempts include server time, deadline, remaining seconds and any final result. Loading may replace stale items but never starts or extends a timer. Do not use when seeking graded solutions. Use review_quiz.',
     existing,
     idempotentUpdate,
     (l, { quiz }) => {
@@ -107,7 +107,7 @@ export function registerQuizTools(tool: ReturnType<typeof studyTool>) {
   tool(
     'finish_quiz',
     'Grade a quiz',
-    'Use when all answers are saved or a timed deadline has passed. Before expiry, unanswered questions block finishing. At expiry they count as incorrect. Lesson answers remain editable until grading and a pass closes the activity. Returns the lesson run with score and XP or the timed result with follow-up topics and retake eligibility. Do not use when checking readiness. Use get_quiz_status.',
+    'Use when all answers are saved or a timed deadline has passed. Before expiry, unanswered questions block finishing. At expiry they count as incorrect. Lesson answers remain editable until grading. This grades the latest lesson attempt. If quizAttemptId changed, confirm the new attempt with the learner first. After a pass, announce progression only if activityCompleted is true. Otherwise resume the original activity with get_next_activity and its sessionId. Returns the lesson run with score and XP or the timed result with follow-up topics and retake eligibility. Do not use when checking readiness. Use get_quiz_status.',
     existing,
     update,
     (l, { quiz }) => (quiz.kind === 'lesson' ? finishLesson(l, quiz) : finishTimed(l, quiz)),
