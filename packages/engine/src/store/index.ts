@@ -1,3 +1,4 @@
+export { enrollForStudy } from '../course/enroll.js';
 export type { Dimension } from '../course/schemas.js';
 export type { EngineUser } from '../engine/repository.js';
 export { EngineLearnerRepository } from '../engine/repository.js';

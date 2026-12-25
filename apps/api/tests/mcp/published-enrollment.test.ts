@@ -1,0 +1,126 @@
+import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { eq } from 'drizzle-orm';
+import { afterAll, expect, test } from 'vitest';
+import { createApp } from '../../src/app.js';
+import { env } from '../../src/config.js';
+import { loadContent } from '../../src/content/load.js';
+import { createDb } from '../../src/db/client.js';
+import {
+  courseDrafts,
+  courseEnrollments,
+  courseReleases,
+  lessonRuns,
+  studySessions,
+  users,
+} from '../../src/db/schema.js';
+import { repositoryPath } from '../../src/paths.js';
+import { call, connect, data, removeTestConnections } from './study-client.js';
+
+const db = createDb(env.TEST_DATABASE_URL);
+const content = loadContent('content');
+afterAll(async () => {
+  await removeTestConnections(db);
+  await db.$client.end();
+});
+
+async function release(userId: string) {
+  const root = repositoryPath('tests', 'fixtures', 'content');
+  const files: Record<string, string> = {};
+  for (const path of await readdir(root, { recursive: true })) {
+    if (path.endsWith('.yaml')) files[path] = await readFile(join(root, path), 'utf8');
+  }
+  const title = 'Shared fixture';
+  const [draft] = await db
+    .insert(courseDrafts)
+    .values({ userId, kind: 'course', title, document: { files } })
+    .returning();
+  if (!draft) throw new Error('Missing course draft');
+  await db.insert(courseReleases).values({ draftId: draft.id, version: 1, title, files });
+  return { id: draft.id, version: 1, courseId: 'fixture-course' };
+}
+
+test('published enrollment replaces stale study and keeps saved work and other learners intact', async () => {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const learner = await connect(app);
+  const other = await connect(app);
+  const client = await learner.open();
+  const second = await other.open();
+  try {
+    const ref = await release(other.userId);
+    const courseId = 'ml-foundations';
+    for (const caller of [client, second]) await data(caller, 'start_course', { courseId });
+    const old = await data(client, 'get_next_activity', { lessonMode: 'check' });
+    const untouched = await data(second, 'get_next_activity');
+    const saved = await db.select().from(lessonRuns).where(eq(lessonRuns.userId, learner.userId));
+    expect(saved).toContainEqual(expect.objectContaining({ conceptId: old.conceptId }));
+    const enrolled = await data(client, 'enroll_published_course', ref);
+    const next = await data(client, 'get_next_activity');
+    expect(enrolled.activeCourseId).toBe(enrolled.courseId);
+    expect(next.conceptId).toBe(`published-${ref.id}-1--vectors`);
+    expect(next.sessionId).not.toBe(old.sessionId);
+    expect(await data(client, 'get_course_progress')).toMatchObject({
+      nextLesson: { courseId: enrolled.courseId },
+      next: 'get_next_activity',
+    });
+    expect(
+      await db.select().from(studySessions).where(eq(studySessions.id, old.sessionId)),
+    ).toMatchObject([{ status: 'abandoned' }]);
+    expect(await db.select().from(lessonRuns).where(eq(lessonRuns.userId, learner.userId))).toEqual(
+      expect.arrayContaining(saved),
+    );
+    expect(
+      await db.select().from(courseEnrollments).where(eq(courseEnrollments.userId, learner.userId)),
+    ).toContainEqual(expect.objectContaining({ courseId, status: 'active' }));
+    await data(client, 'enroll_published_course', ref);
+    expect(await data(client, 'get_next_activity')).toMatchObject({ sessionId: next.sessionId });
+    expect(await data(second, 'get_next_activity')).toMatchObject({
+      sessionId: untouched.sessionId,
+    });
+    expect(await db.select().from(users).where(eq(users.id, other.userId))).toMatchObject([
+      { activeCourseId: courseId },
+    ]);
+  } finally {
+    await client.close();
+    await second.close();
+  }
+});
+
+test('opt-out keeps the current session and browser enrollment switches it', async () => {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const learner = await connect(app);
+  const client = await learner.open();
+  try {
+    const ref = await release(learner.userId);
+    const courseId = 'ml-foundations';
+    await data(client, 'start_course', { courseId });
+    const old = await data(client, 'get_next_activity');
+    expect(
+      (await call(client, 'enroll_published_course', { ...ref, makeActive: 'false' })).isError,
+    ).toBe(true);
+    const result = await data(client, 'enroll_published_course', { ...ref, makeActive: false });
+    expect(result.activeCourseId).toBe(courseId);
+    expect(result.nextStep).toContain('without changing');
+    expect(await data(client, 'get_next_activity')).toMatchObject({ sessionId: old.sessionId });
+    const response = await app.request(`/api/course-releases/${ref.id}/1/enroll/${ref.courseId}`, {
+      method: 'POST',
+      headers: { cookie: learner.browser },
+    });
+    expect(response.status).toBe(303);
+    expect((await data(client, 'get_next_activity')).conceptId).toBe(
+      `published-${ref.id}-1--vectors`,
+    );
+  } finally {
+    await client.close();
+  }
+});

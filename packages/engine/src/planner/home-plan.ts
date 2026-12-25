@@ -1,3 +1,4 @@
+import { selectedStudyCourse } from '../course/study-set.js';
 import type { ContentIndex } from '../course/types.js';
 import {
   filterSchedulerStateForContent,
@@ -76,7 +77,8 @@ export async function loadHomePlan(
   const placementCourseId = placementRuns
     .map((run) => run.courseId)
     .find((id): id is string => typeof id === 'string' && index.coursesById.has(id));
-  const currentCourseId = placementCourseId ?? state.studyCourseIds[0] ?? state.activeCourseId;
+  const currentCourseId =
+    placementCourseId ?? selectedStudyCourse(state.studyCourseIds, state.activeCourseId);
   const activeSession = active ? await repo.session(active.id) : undefined;
   const hasCurrentActivity =
     !activeSession ||

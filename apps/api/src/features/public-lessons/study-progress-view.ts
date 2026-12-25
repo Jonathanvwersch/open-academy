@@ -373,7 +373,10 @@ function courseNextStep(
   return lesson ? `Continue ${title}. Next is ${lesson.title}.` : `Continue ${title}.`;
 }
 
-function currentCourseId(today: TodayPayload | undefined) {
+export function currentCourseId(today: TodayPayload | undefined) {
+  // Published versions can share a title while having distinct enrollments.
+  const selected = today?.courseStart?.courseId;
+  if (selected && today?.studyCourses.some((course) => course.id === selected)) return selected;
   if (!today?.courseTitle) return;
   return today.studyCourses.find((course) => course.title === today.courseTitle)?.id;
 }

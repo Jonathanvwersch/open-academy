@@ -4,10 +4,12 @@ import {
   parseCourses,
   scopePublishedContent,
 } from '@open-academy/engine/node';
+import { enrollForStudy } from '@open-academy/engine/store';
 import { and, eq, or } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
-import { courseEnrollments, courseReleases, users } from '../../db/schema.js';
+import { drizzleLearnerStore } from '../../db/learner-store.js';
+import { courseReleases } from '../../db/schema.js';
 import { DraftError } from './library.js';
 
 export const releaseReference = z.object({
@@ -92,22 +94,18 @@ export async function enrollPublishedCourse(
   ref: z.infer<typeof releaseReference>,
   courseId: string,
   now: Date,
+  makeActive = true,
 ) {
   const { index } = await loadPublishedRelease(db, ref);
   if (!index.courses.some((course) => course.id === courseId))
     throw new DraftError('Choose a course from this published version.');
   const enrolledId = releasePrefix(ref) + courseId;
-  await db.transaction(async (tx) => {
-    await tx
-      .insert(courseEnrollments)
-      .values({
-        userId,
-        courseId: enrolledId,
-        startMethod: 'beginning',
-        startedAt: now,
-      })
-      .onConflictDoNothing();
-    await tx.update(users).set({ activeCourseId: enrolledId }).where(eq(users.id, userId));
-  });
-  return { courseId: enrolledId, path: `/courses/${enrolledId}` };
+  const selection = await enrollForStudy(
+    drizzleLearnerStore(db),
+    userId,
+    enrolledId,
+    now,
+    makeActive,
+  );
+  return { ...selection, courseId: enrolledId, path: `/courses/${enrolledId}` };
 }

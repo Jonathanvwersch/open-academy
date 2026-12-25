@@ -1,4 +1,5 @@
 import type { ContentIndex } from '../course/types.js';
+import { compareOutlinePosition } from '../graph/prerequisites.js';
 import { isLessonRetryReady } from '../lessons/lesson-retry.js';
 import { masteryRank } from '../memory/types.js';
 import { localDateKey } from '../progress/xp.js';
@@ -73,6 +74,26 @@ function createManualFocusCandidate(
   };
 }
 
+// Only reserve a slot for eligible work. Keep other enrollments and subject preferences intact.
+function enrollmentCandidate(state: SchedulerState, content: ContentIndex, now: Date) {
+  const courseId = state.nextStudyCourseId;
+  if (!courseId || courseId !== state.activeCourseId || !state.studyCourseIds.includes(courseId))
+    return;
+  const eligible = generateCandidates(
+    { ...state, studyCourseIds: [courseId], focusSubjectId: undefined, reviewsPaused: true },
+    content,
+    now,
+  );
+  return eligible.sort((a, b) =>
+    compareOutlinePosition(
+      a.activity.conceptId ?? '',
+      b.activity.conceptId ?? '',
+      content,
+      courseId,
+    ),
+  )[0];
+}
+
 export function packWeekday(
   state: SchedulerState,
   content: ContentIndex,
@@ -83,7 +104,8 @@ export function packWeekday(
   reviewSelectionTrace?: ReviewSelectionTrace,
   options: { focusConceptId?: string } = {},
 ): SessionPlan {
-  const focusConceptId = options.focusConceptId;
+  const enrollment = options.focusConceptId ? undefined : enrollmentCandidate(state, content, now);
+  const focusConceptId = options.focusConceptId ?? enrollment?.activity.conceptId ?? undefined;
   const generatedCandidates = generateCandidates(state, content, now, reviewSelectionTrace);
   const focusAllowedLessonConcepts = new Set(
     (state.lessonRuns ?? [])
@@ -108,7 +130,7 @@ export function packWeekday(
     (candidate) =>
       (candidate.activity.kind !== 'learn' ||
         (!excludedLearnConceptIds.has(candidate.activity.conceptId ?? '') &&
-          (!focusConceptId ||
+          (!options.focusConceptId ||
             candidate.activity.conceptId === focusConceptId ||
             focusAllowedLessonConcepts.has(candidate.activity.conceptId ?? '')))) &&
       (candidate.activity.kind !== 'review' ||
@@ -125,13 +147,16 @@ export function packWeekday(
     }
   }
   const focusCandidate =
-    focusConceptId === undefined
+    enrollment ??
+    (focusConceptId === undefined
       ? undefined
       : (candidates.find(
           (candidate) =>
             candidate.activity.kind === 'learn' && candidate.activity.conceptId === focusConceptId,
-        ) ?? createManualFocusCandidate(state, content, focusConceptId));
-  const quiz = plannedQuiz(state, sessionBudgetMinutes - (focusCandidate?.adjustedMinutes ?? 0));
+        ) ?? createManualFocusCandidate(state, content, focusConceptId)));
+  const quiz = enrollment
+    ? undefined
+    : plannedQuiz(state, sessionBudgetMinutes - (focusCandidate?.adjustedMinutes ?? 0));
   const packing = createWeekdayPacking(content, sessionBudgetMinutes, quiz, reviewSelectionTrace);
   const timezone = state.timezone ?? 'UTC';
   const localToday = localDateKey(now, timezone);
