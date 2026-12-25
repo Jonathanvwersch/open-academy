@@ -18,7 +18,7 @@ Then use the course authoring tools.
 - `delete_draft` permanently deletes one of the learner’s private lessons or course drafts.
 - `export_course` checks the draft. Fix what it reports.
 - `preview_course` walks through a worked example and practice with the learner.
-- Ask before publishing. For signed-in authors, `publish_course` returns a browser preview. The learner still confirms the release in the browser.
+- Use `publish_course` with the signed-in author’s draft id and revision for a private preview. Ask for explicit confirmation to make that revision and all files public. Only then repeat with `confirmPublish` set to true. Request review with `submit_course_to_catalog` only with separate approval.
 - To extend a course they already have, read `get_course_extension_context`, show the proposed additions, and wait for approval. Call `extend_course` only when the learner is signed in.
 
 A one-off session without reviews stays in chat. Do not enroll them in a saved course unless they ask.

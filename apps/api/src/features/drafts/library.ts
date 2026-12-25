@@ -7,6 +7,7 @@ import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
 import { boundGeneratedFile, courseFromLesson, courseFromLessons } from './course-from-lesson.js';
 import { courseDraftIssues, courseDraftNextStep, formatValidationIssues } from './course-issues.js';
+import { guestPublishMessage } from './guest-access.js';
 import { refreshSeriesSkills, skillDiagnostics, snapshot } from './lesson-diagnostics.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
 import { missedPrivateLessonFeedback, privateLessonDueAt } from './private-lesson-review.js';
@@ -40,30 +41,6 @@ export type DraftAccess = {
   timeZone?: string;
   origin?: string;
 };
-
-export function guestAuthoringMessage(origin?: string) {
-  const signUpUrl = origin ? new URL('/login', origin).href : '/login';
-  return [
-    'Sign in or create an account to edit courses.',
-    `Open ${signUpUrl} and sign in with Google. A first sign-in creates an account.`,
-    origin ? 'Then reconnect this app so the connection uses your account.' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-}
-
-export function guestPublishMessage(origin?: string) {
-  const signUpUrl = origin ? new URL('/login', origin).href : '/login';
-  return [
-    'Your course draft is saved.',
-    'Sign in or create an account to publish it.',
-    `Open ${signUpUrl} and sign in with Google.`,
-    'A first sign-in keeps this guest profile, including saved drafts.',
-    origin ? 'Then reconnect this app so the connection uses your account.' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-}
 
 function privateLessonTurn(
   lesson: z.infer<typeof privateLesson>,
@@ -174,13 +151,18 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
     };
   }
   async function checked(id: string, revision: number) {
-    const draft = await get(id);
+    return validateDraft(await get(id), revision);
+  }
+  function validateDraft(draft: typeof courseDrafts.$inferSelect, revision: number) {
     if (draft.kind !== 'course' || draft.revision !== revision)
       throw new DraftError('Open the current course revision first.');
     const { files } = pack.parse(draft.document);
+    validateFiles(files);
+    return { title: draft.title, files };
+  }
+  function validateFiles(files: Record<string, string>) {
     const issues = courseDraftIssues(files);
     if (issues.length) throw new DraftError(formatValidationIssues(issues));
-    return { title: draft.title, files };
   }
   return {
     list: () =>
@@ -469,29 +451,42 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
     checked,
     async publish(id: string, revision: number) {
       writeAuthor();
-      const snapshot = await checked(id, revision);
-      await db
-        .insert(courseReleases)
-        .values({ ...snapshot, draftId: id, version: revision })
-        .onConflictDoNothing();
-      return {
-        id,
-        path: `/api/course-releases/${id}/${revision}`,
-        version: revision,
-        courses: parseCourses(snapshot.files).courses.map(({ id, title }) => ({ id, title })),
-      };
+      return db.transaction(async (tx) => {
+        // Serialize edits, deletion and both publishing paths until the snapshot commits.
+        const [draft] = await tx.select().from(courseDrafts).where(own(id)).for('update');
+        if (!draft) throw new DraftError('Draft unavailable.');
+        const snapshot = validateDraft(draft, revision);
+        await tx
+          .insert(courseReleases)
+          .values({ ...snapshot, draftId: draft.id, version: revision })
+          .onConflictDoNothing();
+        return {
+          id: draft.id,
+          path: `/api/course-releases/${draft.id}/${revision}`,
+          version: revision,
+          courses: parseCourses(snapshot.files).courses.map(({ id, title }) => ({ id, title })),
+        };
+      });
     },
     async submit(id: string, version: number) {
-      if (!author) throw new DraftError(guestPublishMessage(origin));
-      await get(id);
-      const changed = await db
-        .update(courseReleases)
-        .set({ catalogRequested: true })
-        .where(and(eq(courseReleases.draftId, id), eq(courseReleases.version, version)))
-        .returning({ version: courseReleases.version });
-      if (!changed.length)
-        throw new DraftError('Publish this version before requesting a catalog listing.');
-      return { requested: true, version };
+      writeAuthor();
+      return db.transaction(async (tx) => {
+        const [draft] = await tx
+          .select({ kind: courseDrafts.kind })
+          .from(courseDrafts)
+          .where(own(id))
+          .for('update');
+        if (draft?.kind !== 'course') throw new DraftError('Draft unavailable.');
+        const target = and(eq(courseReleases.draftId, id), eq(courseReleases.version, version));
+        const [release] = await tx.select().from(courseReleases).where(target);
+        if (!release)
+          throw new DraftError('Publish this version before requesting a catalog listing.');
+        if (!release.catalogRequested) {
+          validateFiles(release.files);
+          await tx.update(courseReleases).set({ catalogRequested: true }).where(target);
+        }
+        return { requested: true, version };
+      });
     },
   };
 }

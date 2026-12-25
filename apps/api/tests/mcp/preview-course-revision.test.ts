@@ -1,12 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { inArray } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { createDb } from '../../src/db/client.js';
-import { users } from '../../src/db/schema.js';
+import { courseReleases, mcpEvents, users } from '../../src/db/schema.js';
 import { repositoryPath } from '../../src/paths.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
@@ -143,6 +143,128 @@ test('preview_course reads the current course after opening drafts and listing t
     });
     expect(stalePublish.isError).toBe(true);
     expect(errorText(stalePublish)).toBe('Open the current course revision first.');
+  } finally {
+    await client.close();
+    await stranger.close();
+    await db.delete(users).where(inArray(users.googleSubject, subjects));
+  }
+}, 60_000);
+
+test('only the owner can confirm a validated current revision and request catalog review', async () => {
+  const google = await createTestGoogle();
+  const app = createApp({ db, auth: google.auth, demo: { ttlHours: 24 }, tutorProvider: null });
+  const subjects = [randomUUID(), randomUUID()];
+  const owner = await connect(app, 'allow', await signInWithTestGoogle(app, google, subjects[0]));
+  const other = await connect(app, 'allow', await signInWithTestGoogle(app, google, subjects[1]));
+  const client = await owner.open();
+  const stranger = await other.open();
+  try {
+    const title = 'Fixture course';
+    const initial = await data(client, 'save_course_draft', { title, files: {} });
+    const invalid = await call(client, 'publish_course', { ...initial, confirmPublish: true });
+    expect(invalid.isError).toBe(true);
+    expect(errorText(invalid)).toContain('Add a course file');
+    expect(errorText(invalid)).not.toMatch(/[:—–]/);
+
+    const files = await fixtureFiles();
+    const { id, revision } = await data(client, 'save_course_draft', {
+      title,
+      existing: initial,
+      files,
+    });
+    const confirmed = { id, revision, confirmPublish: true };
+    const ref = { id, version: revision };
+    const releases = () => db.select().from(courseReleases).where(eq(courseReleases.draftId, id));
+    const anonymous = await app.request('/api/mcp/study', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: { name: 'publish_course', arguments: confirmed },
+      }),
+    });
+    expect(anonymous.status).toBe(401);
+    expect(errorText(await call(stranger, 'publish_course', confirmed))).toBe('Draft unavailable.');
+    expect(
+      errorText(await call(client, 'publish_course', { ...initial, confirmPublish: true })),
+    ).toContain('current course revision');
+    expect(errorText(await call(client, 'submit_course_to_catalog', ref))).toContain(
+      'Publish this version',
+    );
+    for (const confirmPublish of [undefined, false]) {
+      const preview = await data(client, 'publish_course', { id, revision, confirmPublish });
+      expect(preview).toMatchObject({
+        published: false,
+        title,
+        id,
+        revision,
+        nextStep: expect.stringContaining('confirmPublish'),
+      });
+      expect(preview.nextStep).not.toMatch(/[:—–]/);
+    }
+    const malformed = await call(client, 'publish_course', {
+      id,
+      revision,
+      confirmPublish: 'true',
+    });
+    expect(malformed.isError).toBe(true);
+    expect(errorText(malformed)).not.toMatch(/[:—–]/);
+    expect(await releases()).toEqual([]);
+
+    const publish = () => data(client, 'publish_course', confirmed);
+    const [release, retry] = await Promise.all([publish(), publish()]);
+    expect(retry).toEqual(release);
+    expect(release).toMatchObject({
+      ...ref,
+      published: true,
+      courseId: 'fixture-course',
+      courses: expect.arrayContaining([{ id: 'fixture-course', title }]),
+    });
+    expect(new URL(release.url).pathname).toBe(`/api/course-releases/${id}/${revision}`);
+    expect((await app.request(release.url)).status).toBe(200);
+    expect(errorText(await call(stranger, 'submit_course_to_catalog', ref))).toBe(
+      'Draft unavailable.',
+    );
+    expect(await releases()).toMatchObject([{ version: revision, catalogRequested: false, files }]);
+
+    await data(client, 'save_course_draft', {
+      title,
+      existing: { id, revision },
+      files: { 'courses/fixture-course.yaml': null },
+    });
+    expect(errorText(await call(client, 'publish_course', confirmed))).toContain(
+      'current course revision',
+    );
+    const submit = () => data(client, 'submit_course_to_catalog', ref);
+    expect(await Promise.all([submit(), submit()])).toEqual(
+      Array(2).fill({ requested: true, version: revision }),
+    );
+    expect(await releases()).toMatchObject([{ version: revision, catalogRequested: true, files }]);
+    const events = await db
+      .select({
+        toolName: mcpEvents.toolName,
+        isError: mcpEvents.isError,
+        grantId: mcpEvents.grantId,
+        requestParams: mcpEvents.requestParams,
+      })
+      .from(mcpEvents)
+      .innerJoin(users, eq(users.id, mcpEvents.userId))
+      .where(eq(users.googleSubject, subjects[0]));
+    for (const [toolName, args] of [
+      ['publish_course', confirmed],
+      ['submit_course_to_catalog', ref],
+    ] as const) {
+      expect(events).toContainEqual(
+        expect.objectContaining({
+          toolName,
+          isError: false,
+          grantId: expect.any(String),
+          requestParams: expect.objectContaining({ arguments: args }),
+        }),
+      );
+    }
   } finally {
     await client.close();
     await stranger.close();

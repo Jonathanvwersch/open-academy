@@ -36,7 +36,7 @@ async function claim({ db, userId }: Access, courseKey: string) {
 
 export async function publishOption(access: Access, origin: string, id: string, revision: number) {
   return (await claim(access, `draft/${id}`))
-    ? note(origin, `/api/course-releases/${id}/${revision}`, 'this course after publishing')
+    ? note(origin, `/api/course-releases/${id}/${revision}`, 'this published course')
     : {};
 }
 

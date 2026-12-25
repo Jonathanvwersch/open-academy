@@ -308,7 +308,7 @@ test('guests can draft but only signed-in authors can extend, publish and reques
   const extension = vectorExtension(draft.files, courseVersion);
   for (const [name, args] of [
     ['extend_course', extension],
-    ['publish_course', { id, revision }],
+    ['publish_course', { id, revision, confirmPublish: true }],
     ['submit_course_to_catalog', { id, version: revision }],
   ] as const) {
     const blocked = await call(guest, name, args);

@@ -186,9 +186,28 @@ export const draftOutputs = {
     }),
   ]),
   export_course: z.object({ title: z.string(), files }),
-  publish_course: z.object({
-    approvalUrl: z.string().describe('Share this link with the author for browser approval.'),
-  }),
+  publish_course: z.union([
+    z.object({
+      published: z.literal(false).describe('This call only validated the draft.'),
+      id: z.uuid(),
+      revision: z.int().positive(),
+      title: z.string(),
+      approvalUrl: z.url().describe('Optional private browser preview.'),
+      nextStep: z.string().describe('Ask for explicit confirmation before publishing through MCP.'),
+    }),
+    z.object({
+      published: z.literal(true),
+      id: z.uuid().describe('Release ID for enrollment and catalog review.'),
+      version: z.int().positive().describe('Published draft revision.'),
+      url: z.url().describe('Public course page with downloadable source files.'),
+      path: z.string(),
+      courseId: z.string().describe('First course ID in this release.'),
+      courses: z
+        .array(z.object({ id: z.string(), title: z.string() }))
+        .min(1)
+        .describe('All courses in the release. Choose the intended ID for enrollment.'),
+    }),
+  ]),
   submit_course_to_catalog: z.object({ requested: z.literal(true), version: z.number() }),
   delete_draft: z.union([
     z.object({ id: z.string(), deleted: z.literal(true), kind: z.string(), title: z.string() }),

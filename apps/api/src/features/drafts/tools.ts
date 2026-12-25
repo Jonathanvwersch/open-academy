@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import type { ContentIndex } from '@open-academy/engine/node';
 import { z } from 'zod';
 import { unknownPublicCourseMessage } from '../../content/messages.js';
+import { publishingGuidance } from '../mcp-publishing.js';
 import { idempotentUpdate, idempotentWrite, read, update } from '../mcp-tool-annotations.js';
 import { lessonOption, publishOption } from '../mcp-web-option.js';
 import {
@@ -11,13 +12,8 @@ import {
   learnerCourseExtensions,
   resolveCourse,
 } from './course-extensions.js';
-import {
-  type DraftAccess,
-  DraftError,
-  draftLibrary,
-  guestAuthoringMessage,
-  guestPublishMessage,
-} from './library.js';
+import { guestAuthoringMessage, guestPublishMessage } from './guest-access.js';
+import { type DraftAccess, DraftError, draftLibrary } from './library.js';
 import {
   enrollPublishedCourse,
   publishedCourseOutline,
@@ -292,7 +288,8 @@ export function registerDraftTools(
   tool(
     'save_course_draft',
     'Edit a private course',
-    'Use when saving a private course as content pack YAML for a guest or signed-in learner. Returns the draft ID, revision, issues and next step. Do not use when saving one lesson or a series. Use save_private_lesson. To convert saved lessons use build_from_lesson. First call read_course_authoring_guide and agree on the goal, prior knowledge, study time, finish date and review preferences. Reuse diagnostic levels and topic IDs to avoid retesting. Send files by relative path. Pass existing with the current id and revision to edit. Supplied files replace their previous contents and null deletes a file. For large courses send smaller batches using each returned revision. Check issues and nextStep before preview_course. Publishing requires separate browser approval.',
+    'Use when saving a private course as content pack YAML for a guest or signed-in learner. Returns the draft ID, revision, issues and next step. Do not use when saving one lesson or a series. Use save_private_lesson. To convert saved lessons use build_from_lesson. First call read_course_authoring_guide and agree on the goal, prior knowledge, study time, finish date and review preferences. Reuse diagnostic levels and topic IDs to avoid retesting. Send files by relative path. Pass existing with the current id and revision to edit. Supplied files replace their previous contents and null deletes a file. For large courses send smaller batches using each returned revision. Check issues and nextStep before preview_course. ' +
+      publishingGuidance,
     z.strictObject({
       ...edit,
       title: z
@@ -311,7 +308,8 @@ export function registerDraftTools(
   tool(
     'preview_course',
     'Preview course lessons',
-    'Use when previewing the latest saved course draft. Returns the current revision and outline or lesson preview. Do not use when exact revision validation is required. Use export_course. Omit topicId for the units and prerequisites or supply it for one lesson and its questions. Check the returned revision even if you supplied one. Use open_draft for private lessons.',
+    'Use when previewing the latest saved course draft. Returns the current revision and outline or lesson preview. Do not use when exact revision validation is required. Use export_course. Omit topicId for the units and prerequisites or supply it for one lesson and its questions. Check the returned revision even if you supplied one. Use open_draft for private lessons. ' +
+      publishingGuidance,
     z.object({
       id: versionShape.id,
       revision: versionShape.revision
@@ -330,37 +328,61 @@ export function registerDraftTools(
   tool(
     'export_course',
     'Check and export a course',
-    'Use when validating and exporting an exact saved course revision. Returns the title and YAML files keyed by path under content/. Reopen a stale revision with open_draft. Do not use when inspecting lessons. Use preview_course. Publishing requires sign-in and browser approval.',
+    'Use when validating and exporting an exact saved course revision. Returns the title and YAML files keyed by path under content/. Reopen a stale revision with open_draft. Do not use when inspecting lessons. Use preview_course. Signed-in authors can publish directly through MCP after confirmation.',
     version,
     read,
     ({ id, revision }) => library.checked(id, revision),
   );
   tool(
     'publish_course',
-    'Open publishing approval',
-    'Use when a signed-in author wants to publish an exact revision. Returns approvalUrl after validation. This can record a one-time web reminder. Give the link to the author. Only their approval in the browser publishes the revision. Do not use when requesting catalog review. Use submit_course_to_catalog.',
-    version,
-    idempotentWrite,
-    async ({ id, revision }) => {
+    'Publish a course',
+    'Use when a signed-in author wants to publish a validated course directly through MCP. Pass the owned draft id and exact current revision. Omit confirmPublish to check the title and revision first. Explain that all files become public and downloadable. Only set confirmPublish to true after explicit author confirmation for that revision. Returns the public URL, id, version, courseId and all courses. Retrying the same current revision returns the same release. Do not use when requesting catalog review. Use submit_course_to_catalog.',
+    version.extend({
+      confirmPublish: z
+        .boolean()
+        .optional()
+        .describe(
+          'Set true only after the author explicitly approves making this exact revision and all files public. False or omitted returns a private preview and confirmation prompt.',
+        ),
+    }),
+    { ...idempotentWrite, openWorldHint: true },
+    async ({ id, revision, confirmPublish }) => {
       if (!access.author) throw new DraftError(guestPublishMessage(origin));
-      await library.checked(id, revision);
+      if (confirmPublish !== true) {
+        const { title } = await library.checked(id, revision);
+        return {
+          published: false,
+          id,
+          revision,
+          title,
+          approvalUrl: new URL(`/api/drafts/${id}/preview/${revision}`, origin).href,
+          nextStep:
+            'Ask the author to confirm making this revision and all downloadable files public. Only after explicit confirmation call publish_course with the same id and revision and confirmPublish set to true.',
+        };
+      }
+      const release = await library.publish(id, revision);
       return new DraftResponse(
         {
-          approvalUrl: new URL(`/api/drafts/${id}/preview/${revision}`, origin).href,
+          ...release,
+          published: true,
+          courseId: release.courses[0].id,
+          url: new URL(release.path, origin).href,
         },
-        await publishOption(access, origin, id, revision),
+        await publishOption(access, origin, release.id, revision),
       );
     },
   );
   tool(
     'submit_course_to_catalog',
     'Request catalog inclusion',
-    'Use when a signed-in author approves catalog review of an already published course. Do not use when publishing a draft. Use publish_course. Pass the draft id and published version from list_drafts. Returns the requested version. Repeating keeps the same request. This does not publish a draft or guarantee a listing.',
+    'Use when a signed-in author approves catalog review of an already published course. Do not use when publishing a draft. Use publish_course. Pass the owned release id and version from publish_course or list_drafts. Checks the published files and requests review directly through MCP. Returns requested and version. Repeating keeps the same request. This does not publish a draft or guarantee a listing.',
     z.strictObject({
-      id: versionShape.id,
-      version: versionShape.revision.describe(
-        'Published version from list_drafts, independent of the draft revision.',
-      ),
+      id: versionShape.id.describe('Owned draft ID from publish_course or list_drafts.'),
+      version: versionShape.revision
+        .max(2147483647)
+        .describe(
+          'Published version from publish_course or list_drafts, independent of the draft revision.',
+        ),
     }),
     { ...idempotentUpdate, openWorldHint: true },
     ({ id, version }) => library.submit(id, version),

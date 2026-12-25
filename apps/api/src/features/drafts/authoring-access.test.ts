@@ -45,7 +45,7 @@ test('a guest who tries to extend or publish a course gets the sign-up link and 
     expect(JSON.stringify(blockedExtend.content)).toContain('reconnect this app');
     const blockedPublish = await client.callTool({
       name: 'publish_course',
-      arguments: { id: '00000000-0000-4000-8000-000000000002', revision: 1 },
+      arguments: { id: '00000000-0000-4000-8000-000000000002', revision: 1, confirmPublish: true },
     });
     expect(blockedPublish.isError).toBe(true);
     expect(JSON.stringify(blockedPublish.content)).toContain('Your course draft is saved');
