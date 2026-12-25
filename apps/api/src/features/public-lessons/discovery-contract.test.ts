@@ -1,7 +1,8 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { AjvJsonSchemaValidator } from '@modelcontextprotocol/client/validators/ajv';
 import type { EngineLearner } from '@open-academy/engine';
-import { expect, test, vi } from 'vitest';
+import { beforeEach, expect, test, vi } from 'vitest';
+import { pinFilteredDiscovery } from '../../../tests/mcp/filtered-discovery.fixture.js';
 import {
   guestToolNames,
   publicToolNames,
@@ -14,6 +15,8 @@ import { env, envSchema } from '../../config.js';
 import type { Database } from '../../db/client.js';
 import * as authorization from './authorization.js';
 import { createPublicLessonsMcp } from './mcp.js';
+
+beforeEach(pinFilteredDiscovery);
 
 async function discover(
   access: 'public' | 'guest' | 'signed-in',

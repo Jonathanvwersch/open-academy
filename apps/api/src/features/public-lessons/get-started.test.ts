@@ -1,10 +1,13 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { expect, test } from 'vitest';
+import { beforeEach, expect, test } from 'vitest';
+import { pinFilteredDiscovery } from '../../../tests/mcp/filtered-discovery.fixture.js';
 import { createApp } from '../../app.js';
 import { loadContent } from '../../content/load.js';
 import type { Database } from '../../db/client.js';
 import { createPublicLessonsMcp } from './mcp.js';
 import type { StudyAccess } from './study-activity.js';
+
+beforeEach(pinFilteredDiscovery);
 
 const fixture = loadContent('tests/fixtures/content');
 const db = {} as Database;

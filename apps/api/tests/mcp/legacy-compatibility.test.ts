@@ -3,7 +3,7 @@ import { glob, readFile } from 'node:fs/promises';
 import type { CourseDetailPayload } from '@open-academy/engine/api';
 import { wrongAnswerFor } from '@open-academy/engine/internal/simulator/support';
 import { and, eq } from 'drizzle-orm';
-import { afterAll, expect, onTestFinished, test } from 'vitest';
+import { afterAll, beforeEach, expect, onTestFinished, test } from 'vitest';
 import { parse } from 'yaml';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
@@ -12,8 +12,11 @@ import { createDb } from '../../src/db/client.js';
 import { courseReleases, paperFiles, paperPages, users } from '../../src/db/schema.js';
 import { repositoryPath } from '../../src/paths.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
+import { pinFilteredDiscovery } from './filtered-discovery.fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 import { guestToolNames, signedInToolNames, studyToolNames } from './tool-names.fixture.js';
+
+beforeEach(pinFilteredDiscovery);
 
 const db = createDb(env.TEST_DATABASE_URL);
 const content = loadContent('tests/fixtures/content');

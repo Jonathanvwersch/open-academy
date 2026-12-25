@@ -1,6 +1,7 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import type { EngineLearner } from '@open-academy/engine';
-import { expect, test } from 'vitest';
+import { beforeEach, expect, test } from 'vitest';
+import { pinFilteredDiscovery } from '../../../tests/mcp/filtered-discovery.fixture.js';
 import { loadContent } from '../../content/load.js';
 import { unknownCourseMessage } from '../../content/messages.js';
 import { createPublicLessonsMcp } from './mcp.js';
@@ -10,6 +11,8 @@ import {
   presentCourseReadiness,
   presentStudyProgress,
 } from './study-progress-view.js';
+
+beforeEach(pinFilteredDiscovery);
 
 const fixture = loadContent('tests/fixtures/content');
 

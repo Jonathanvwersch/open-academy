@@ -1,9 +1,12 @@
-import { afterAll, expect, test } from 'vitest';
+import { afterAll, beforeEach, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
+import { pinFilteredDiscovery } from './filtered-discovery.fixture.js';
 import { connect, removeTestConnections } from './study-client.js';
+
+beforeEach(pinFilteredDiscovery);
 
 const db = createDb(env.TEST_DATABASE_URL);
 const content = loadContent('tests/fixtures/content');
