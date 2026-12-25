@@ -6,6 +6,7 @@ import type { Database } from '../../db/client.js';
 import { requestBudget } from '../../db/request-budget.js';
 import { mcpFeedback } from '../../db/schema.js';
 import { write as annotations } from '../mcp-tool-annotations.js';
+import { sanitizeMcpText } from './mcp-text.js';
 
 const hourMs = 60 * 60 * 1000;
 const dayMs = 24 * hourMs;
@@ -43,7 +44,7 @@ function feedbackResult(data: { recorded: boolean; message: string }) {
 }
 
 function redactFeedbackText(value: string) {
-  return value
+  return sanitizeMcpText(value)
     .replace(/\bBearer\s+[A-Za-z0-9\-._~+/]+=*/gi, redacted)
     .replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, redacted)
     .replace(
@@ -61,7 +62,7 @@ function cleanText(value: string | undefined) {
 }
 
 function present(value: string | null | undefined) {
-  const trimmed = value?.trim();
+  const trimmed = value && sanitizeMcpText(value).trim();
   return trimmed ? trimmed : null;
 }
 
@@ -163,7 +164,8 @@ export function registerFeedbackTool(
           console.error('mcp feedback save failed', 'database unavailable');
           return feedbackResult(unavailable);
         }
-        const summary = redactFeedbackText(input.summary).trim();
+        const summary = cleanText(input.summary);
+        if (!summary) return feedbackResult(unavailable);
         const allowed = await requestBudget(
           db,
           endpoint === 'study'
