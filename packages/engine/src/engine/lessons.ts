@@ -302,7 +302,7 @@ export async function lessonOperation(
         run,
         course: await course(),
         xpAwarded: result.kind === 'submitted' ? result.xpAwarded : 0,
-        ...(complete ? { activityCompleted, next: 'next_activity' } : {}),
+        ...(complete ? { activityCompleted, next: 'get_next_activity' } : {}),
       });
     }
   }

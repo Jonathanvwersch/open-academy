@@ -41,9 +41,19 @@ export function registerDraftTools(
   loadBase: () => Promise<ContentIndex>,
 ) {
   const library = draftLibrary({ ...access, origin });
-  const versionShape = { id: z.uuid(), revision: z.int().positive() };
+  const versionShape = {
+    id: z.uuid().describe('Owned draft ID from list_drafts or the latest save.'),
+    revision: z
+      .int()
+      .positive()
+      .describe('Exact current revision from list_drafts or the latest save.'),
+  };
   const version = z.object(versionShape);
-  const edit = { existing: version.optional() };
+  const edit = {
+    existing: version
+      .optional()
+      .describe('Supply current ID and revision to replace an owned draft. Omit to create one.'),
+  };
   function tool<T extends z.ZodObject>(
     name: keyof typeof draftOutputs,
     title: string,
@@ -92,9 +102,9 @@ export function registerDraftTools(
     );
   }
   tool(
-    'published_course_outline',
+    'get_published_course_outline',
     'Read a shared course outline',
-    'Inspect a shared course link without enrolling. Pass the release id and version to see each course ID, entry skills and outcomes. If the learner chooses a course, pass its ID and the same release reference to enroll_published_course.',
+    'Use when inspecting a shared course link without enrolling. Returns release details, course IDs, entry skills and outcomes. Do not use when browsing the public catalog. Use list_courses. If the learner chooses a course, pass its ID and the same release reference to enroll_published_course.',
     releaseReference,
     read,
     (ref) => publishedCourseOutline(access.db, ref),
@@ -102,8 +112,13 @@ export function registerDraftTools(
   tool(
     'enroll_published_course',
     'Enroll in a published course',
-    'When the learner chooses a shared course, pass the release id and version from the link and courseId from published_course_outline. This enrolls them and selects the course as active. Repeating preserves progress. Use the returned courseId for course_progress or call next_activity to begin.',
-    releaseReference.extend({ courseId: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/) }),
+    'Use when the learner chooses a shared course. Returns its courseId, path, URL and next step. Do not use when joining a catalog course. Use start_course. Pass the release id and version from the link and courseId from get_published_course_outline. This enrolls them and selects the course as active. Repeating preserves progress. Use the returned courseId for get_course_progress or call get_next_activity to begin.',
+    releaseReference.extend({
+      courseId: z
+        .string()
+        .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+        .describe('Exact lowercase course ID from get_published_course_outline.'),
+    }),
     idempotentUpdate,
     async ({ id, version, courseId }) => {
       const enrollment = await enrollPublishedCourse(
@@ -117,14 +132,14 @@ export function registerDraftTools(
         ...enrollment,
         url: new URL(enrollment.path, origin).href,
         nextStep:
-          'Enrolled and set as your active course. Call next_activity now to start the first lesson, or course_progress with this courseId to view the syllabus.',
+          'Enrolled and set as your active course. Call get_next_activity now to start the first lesson, or get_course_progress with this courseId to view the syllabus.',
       };
     },
   );
   tool(
     'list_drafts',
     'List saved work',
-    'Find the learner’s private lessons and course drafts by title, kind, ID and revision. Check lesson review dates, series and published course versions. Use open_draft for a lesson question or course files and preview_course for a rendered course outline.',
+    'Use when finding saved private lessons and course drafts. Returns titles, kinds, IDs and revisions. Do not use when reading source files. Use open_draft. Check lesson review dates, series and published course versions. Use preview_course for a rendered course outline.',
     z.strictObject({}),
     read,
     () => library.list(),
@@ -132,7 +147,7 @@ export function registerDraftTools(
   tool(
     'open_draft',
     'Open saved work',
-    'Pass an id from list_drafts to reopen saved work at its current revision. For a private lesson, teach the worked example, present the current question and wait before using answer_private_lesson. Use read_lesson for text alone. A course draft returns source files for editing with save_course_draft.',
+    'Use when reopening a private lesson for practice or a course draft for editing. Returns the latest lesson question and target or course source files. Do not use when reading text alone or starting public practice. Use read_lesson or study_topic. For a private lesson, teach the worked example, present the current question and wait before using answer_private_lesson. Edit course files with save_course_draft.',
     z.strictObject({ id: versionShape.id }),
     read,
     async ({ id }) => {
@@ -152,8 +167,13 @@ export function registerDraftTools(
   tool(
     'save_private_lesson',
     'Save a private lesson',
-    'Build a private lesson or series on any topic when the learner asks to save it. Send the objective, explanation, worked example and questions. Use Markdown and dollar-delimited LaTeX. Pass existing with the current id and revision to replace a lesson while keeping its answer count and review date. For a series reuse the series ID and title, number positions from 1 and put any final assessment last. Use the returned id with open_draft. Saving alone schedules no reviews. Use build_from_lesson to turn saved lessons into a course or save_course_draft for course YAML. Character limits are 160 for title, series ID and series title, 2000 for objective, 24000 for explanation and 6000 for workedExample. Include 1 to 20 questions with 2 to 8 options each. Each prompt, option and feedback allows 2000 characters. Diagnostic IDs allow 200 characters. The skill map allows 8000 characters, a 160 character topic and up to 10 skills with 80 characters per ID, label or topic ID.',
-    z.strictObject({ ...edit, lesson: privateLesson }),
+    'Build a private lesson or series on any topic. Use when the learner asks to save it. Returns the lesson id and revision. Do not use when saving course YAML. Use save_course_draft. Send the objective, explanation, worked example and questions. Use Markdown and dollar-delimited LaTeX. Pass existing with the current id and revision to replace a lesson while keeping its answer count and review date. For a series reuse the series ID and title, number positions from 1 and put any final assessment last. Use the returned id with open_draft. Saving alone schedules no reviews. Use build_from_lesson to turn saved lessons into a course. Character limits are 160 for title, series ID and series title, 2000 for objective, 24000 for explanation and 6000 for workedExample. Include 1 to 20 questions with 2 to 8 options each. Each prompt, option and feedback allows 2000 characters. Diagnostic IDs allow 200 characters. The skill map allows 8000 characters, a 160 character topic and up to 10 skills with 80 characters per ID, label or topic ID.',
+    z.strictObject({
+      ...edit,
+      lesson: privateLesson.describe(
+        'Lesson content and questions. Include series metadata only for an ordered series.',
+      ),
+    }),
     update,
     async ({ existing, lesson }) => {
       const saved = await library.lesson(lesson, existing?.id, existing?.revision);
@@ -163,11 +183,13 @@ export function registerDraftTools(
   tool(
     'answer_private_lesson',
     'Answer a private lesson question',
-    'Grade an independent answer to a private lesson only when the learner has opted into review. Use the id, revision and attempt from open_draft or the latest question target. Pass an option ID, display letter or zero-based index. This schedules review. A miss returns feedback and keeps the same question. Follow the returned target until passComplete, then check nextLesson for a series. Reopen on conflict. Use submit_answer for course lessons.',
+    'Use when grading an independent private lesson answer with learner consent to review. Returns correctness, feedback, due date and the next question or completion. Use the id, revision and attempt from open_draft or the latest question target. Pass an option ID, display letter or zero-based index. This schedules review. A miss returns feedback and keeps the same question. Follow the returned target until passComplete, then check nextLesson for a series. Reopen on conflict. Do not use when grading course lessons. Use submit_answer.',
     z.strictObject({
       ...versionShape,
-      attempt: z.int().positive(),
-      option: z.union([z.int().nonnegative(), z.string().trim().min(1).max(2000)]),
+      attempt: z.int().positive().describe('Attempt from the current open_draft target.'),
+      option: z
+        .union([z.int().nonnegative(), z.string().trim().min(1).max(2000)])
+        .describe('Option ID, display letter or zero-based index from the current question.'),
     }),
     update,
     ({ id, revision, attempt, option }) => library.answer(id, revision, attempt, option),
@@ -175,12 +197,25 @@ export function registerDraftTools(
   tool(
     'build_from_lesson',
     'Build a course from a lesson or series',
-    'Create a separate private course draft from saved lessons with practice, review and a final assessment per lesson. Pass lessonId, a seriesId for all current lessons in order, or the id and revision from save_private_lesson. A single lesson can link its skill diagnostic to the new course. Each call creates a draft. Use its id and revision with export_course or save_course_draft.',
+    'Use when converting saved lessons into a new private course with practice, review and assessment. Returns the draft ID and revision. Do not use when editing an existing course. Use save_course_draft. Pass lessonId, a seriesId for all current lessons in order, or the id and revision from save_private_lesson. A single lesson can link its skill diagnostic to the new course. Each call creates a draft. Use its id and revision with export_course or save_course_draft.',
     z.object({
-      lessonId: z.uuid().optional(),
-      seriesId: seriesId.optional(),
-      id: versionShape.id.optional(),
-      revision: versionShape.revision.optional(),
+      lessonId: z
+        .uuid()
+        .optional()
+        .describe(
+          'Private lesson ID from list_drafts. Choose exactly one of lessonId, seriesId or id.',
+        ),
+      seriesId: seriesId
+        .optional()
+        .describe(
+          'Lowercase series ID from list_drafts. Uses all current revisions. Omit revision.',
+        ),
+      id: versionShape.id.optional().describe('Alternate saved lesson ID. Requires revision.'),
+      revision: versionShape.revision
+        .optional()
+        .describe(
+          'Required with id, optional with lessonId to check freshness. Omit with seriesId.',
+        ),
     }),
     update,
     async ({ id, lessonId, seriesId, revision }) => {
@@ -198,9 +233,9 @@ export function registerDraftTools(
     },
   );
   tool(
-    'course_extension_context',
+    'get_course_extension_context',
     'Inspect a course for extension',
-    'Inspect an existing course before proposing new lessons. Use its courseId from the conversation or course_progress. IDs ignore case and surrounding spaces. Returns courseVersion, numbered units, topics, prerequisites and source IDs. Read course_authoring_guide and get approval for the plan. Saving additions requires sign-in and the returned courseVersion.',
+    'Use when planning additions to an existing course. Do not use when inspecting a private draft. Use preview_course. Use its courseId from the conversation or get_course_progress. IDs ignore case and surrounding spaces. Returns courseVersion, numbered units, topics, prerequisites and source IDs. Read read_course_authoring_guide and get approval for the plan. Saving additions requires sign-in and the returned courseVersion.',
     z.strictObject({ courseId: courseExtensionInput.shape.courseId }),
     read,
     async ({ courseId }) => {
@@ -229,7 +264,7 @@ export function registerDraftTools(
         })),
         sourceIds: index.sourceIndex?.sources.map(({ id }) => id),
         authoringGuide: 'academy://guides/build-a-course',
-        authoringGuideTool: 'course_authoring_guide',
+        authoringGuideTool: 'read_course_authoring_guide',
       };
     },
   );
@@ -237,15 +272,15 @@ export function registerDraftTools(
     'extend_course',
     'Extend a course with new lessons',
     [
-      'Add approved lessons directly to a signed-in learner’s course. Use save_course_draft to edit an unpublished draft.',
-      'First inspect course_extension_context and call course_authoring_guide for extension rules.',
+      'Use when adding approved lessons directly to a signed-in learner’s course. Do not use when editing an unpublished draft. Use save_course_draft.',
+      'First inspect get_course_extension_context and call read_course_authoring_guide for extension rules.',
       'Compare the request with existing lesson topics and descriptions. If it is already taught, point to the lesson and offer a follow-up that adds something new. For a one-off explanation and quiz, teach in chat and leave the course alone. Saved additions use spaced review.',
       'If the request seems unrelated to the course, explain the mismatch and ask whether to keep it here or study it separately. If a required prerequisite is missing or thinly covered, ask whether the learner already knows it or wants it included. Reuse any answers they already gave.',
       'Show the proposed topics in order, where they fit, and which prerequisites are already covered, assumed known, or would be added. Let the learner remove or change topics and wait for their approval of the resulting plan before writing or saving.',
       'If the learner drops a prerequisite they still need, offer a short refresher or narrow the new material to what they can study. If a new prerequisite or refresher belongs before a lesson they already completed, offer it as optional practice and preserve the existing lesson’s requirements.',
-      'Send the courseVersion returned by course_extension_context for the plan. If the course changed, read it again and show any material changes to the topics, prerequisites or placement for approval before retrying.',
+      'Send the courseVersion returned by get_course_extension_context for the plan. If the course changed, read it again and show any material changes to the topics, prerequisites or placement for approval before retrying.',
       'Write new concept, lesson and exercise YAML with reliable citations, practice and review questions, and a final assessment per topic. Register new sources in sources/index.yaml and cite them in lessons by link and page or section.',
-      'Place topic groups before or after an existing or earlier added topic, or at a numbered unit’s start or end. Place prerequisites first. The validated extension is saved atomically and returns the course and topic IDs. Identical retries reuse the saved extension. Read course_extension_context again to show the updated map.',
+      'Place topic groups before or after an existing or earlier added topic, or at a numbered unit’s start or end. Place prerequisites first. Saves the validated extension atomically. Returns the course and topic IDs. Identical retries reuse the saved extension. Read get_course_extension_context again to show the updated map.',
     ].join(' '),
     courseExtensionInput,
     idempotentUpdate,
@@ -257,19 +292,37 @@ export function registerDraftTools(
   tool(
     'save_course_draft',
     'Edit a private course',
-    'Save a private course as content pack YAML for a guest or signed-in learner. For one lesson or a series use save_private_lesson. To convert saved lessons use build_from_lesson. First call course_authoring_guide and agree on the goal, prior knowledge, study time, finish date and review preferences. Reuse diagnostic levels and topic IDs to avoid retesting. Send files by relative path. Pass existing with the current id and revision to edit. Supplied files replace their previous contents and null deletes a file. For large courses send smaller batches using each returned revision. Check issues and nextStep before preview_course. Publishing requires separate browser approval.',
-    z.strictObject({ ...edit, title: z.string().trim().min(1).max(160), files: fileChanges }),
+    'Use when saving a private course as content pack YAML for a guest or signed-in learner. Returns the draft ID, revision, issues and next step. Do not use when saving one lesson or a series. Use save_private_lesson. To convert saved lessons use build_from_lesson. First call read_course_authoring_guide and agree on the goal, prior knowledge, study time, finish date and review preferences. Reuse diagnostic levels and topic IDs to avoid retesting. Send files by relative path. Pass existing with the current id and revision to edit. Supplied files replace their previous contents and null deletes a file. For large courses send smaller batches using each returned revision. Check issues and nextStep before preview_course. Publishing requires separate browser approval.',
+    z.strictObject({
+      ...edit,
+      title: z
+        .string()
+        .trim()
+        .min(1)
+        .max(160)
+        .describe('Display title of the private course draft.'),
+      files: fileChanges.describe(
+        'Map relative paths without content/ to YAML strings or null for deletion.',
+      ),
+    }),
     update,
     ({ title, files, existing }) => library.course(title, files, existing?.id, existing?.revision),
   );
   tool(
     'preview_course',
     'Preview course lessons',
-    'Validate and preview the latest saved course draft by id. Omit topicId for the units and prerequisites or supply it for one lesson and its questions. Check the returned revision even if you supplied one. Use export_course to require an exact revision or open_draft for private lessons.',
+    'Use when previewing the latest saved course draft. Returns the current revision and outline or lesson preview. Do not use when exact revision validation is required. Use export_course. Omit topicId for the units and prerequisites or supply it for one lesson and its questions. Check the returned revision even if you supplied one. Use open_draft for private lessons.',
     z.object({
       id: versionShape.id,
-      revision: versionShape.revision.optional(),
-      topicId: z.string().min(1).max(160).optional(),
+      revision: versionShape.revision
+        .optional()
+        .describe('Optional reference only. Preview always reads the latest revision.'),
+      topicId: z
+        .string()
+        .min(1)
+        .max(160)
+        .optional()
+        .describe('Exact topic ID from the outline. Omit for all units.'),
     }),
     read,
     ({ id, topicId }) => library.previewCourse(id, topicId),
@@ -277,7 +330,7 @@ export function registerDraftTools(
   tool(
     'export_course',
     'Check and export a course',
-    'Validate a saved course draft using its id and exact current revision. Returns the title and YAML files keyed by path under content/. Reopen a stale revision with open_draft. Use preview_course to inspect lessons. Publishing requires sign-in and browser approval.',
+    'Use when validating and exporting an exact saved course revision. Returns the title and YAML files keyed by path under content/. Reopen a stale revision with open_draft. Do not use when inspecting lessons. Use preview_course. Publishing requires sign-in and browser approval.',
     version,
     read,
     ({ id, revision }) => library.checked(id, revision),
@@ -285,7 +338,7 @@ export function registerDraftTools(
   tool(
     'publish_course',
     'Open publishing approval',
-    'Validate the exact course draft id and revision for a signed-in author and return approvalUrl. This can record a one-time web reminder. Give the link to the author. Only their approval in the browser publishes the revision. Use submit_course_to_catalog separately for catalog review.',
+    'Use when a signed-in author wants to publish an exact revision. Returns approvalUrl after validation. This can record a one-time web reminder. Give the link to the author. Only their approval in the browser publishes the revision. Do not use when requesting catalog review. Use submit_course_to_catalog.',
     version,
     idempotentWrite,
     async ({ id, revision }) => {
@@ -302,15 +355,20 @@ export function registerDraftTools(
   tool(
     'submit_course_to_catalog',
     'Request catalog inclusion',
-    'Only after the signed-in author approves, request catalog review of an already published course. Pass the draft id and published version from list_drafts. Returns the requested version. Repeating keeps the same request. This does not publish a draft or guarantee a listing.',
-    z.strictObject({ id: versionShape.id, version: versionShape.revision }),
+    'Use when a signed-in author approves catalog review of an already published course. Do not use when publishing a draft. Use publish_course. Pass the draft id and published version from list_drafts. Returns the requested version. Repeating keeps the same request. This does not publish a draft or guarantee a listing.',
+    z.strictObject({
+      id: versionShape.id,
+      version: versionShape.revision.describe(
+        'Published version from list_drafts, independent of the draft revision.',
+      ),
+    }),
     { ...idempotentUpdate, openWorldHint: true },
     ({ id, version }) => library.submit(id, version),
   );
   tool(
     'delete_draft',
     'Delete a saved draft',
-    'Permanently delete one owned private lesson or course draft by id. Check list_drafts for the title and published version. Deleting a published draft also removes its public releases. Explain the impact and get explicit confirmation for that item first. Returns whether it was deleted or already absent.',
+    'Use when permanently deleting one owned private lesson or course draft. Do not use when inspecting deletion candidates. Use list_drafts. Check list_drafts for the title and published version. Deleting a published draft also removes its public releases. Explain the impact and get explicit confirmation for that item first. Returns whether it was deleted or already absent.',
     z.object({ id: versionShape.id }),
     { ...idempotentUpdate, openWorldHint: true },
     ({ id }) => library.deleteDraft(id),

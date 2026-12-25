@@ -17,7 +17,7 @@ afterAll(async () => {
   await db.$client.end();
 });
 
-test('choose_active_course and start_course tell the client to call next_activity', async () => {
+test('choose_active_course and start_course tell the client to call get_next_activity', async () => {
   const app = await server();
   const learner = await connect(app);
   const client = await learner.open();
@@ -25,7 +25,7 @@ test('choose_active_course and start_course tell the client to call next_activit
     const chosen = await data(client, 'choose_active_course', { courseId: 'ml-foundations' });
     expect(chosen).toMatchObject({
       courseId: 'ml-foundations',
-      nextStep: expect.stringContaining('next_activity'),
+      nextStep: expect.stringContaining('get_next_activity'),
     });
     const missingChoice = await call(client, 'choose_active_course', {
       courseId: 'missing-course',
@@ -39,7 +39,7 @@ test('choose_active_course and start_course tell the client to call next_activit
     expect(started).toMatchObject({
       courseId: 'ml-foundations',
       method: 'beginning',
-      nextStep: expect.stringContaining('next_activity'),
+      nextStep: expect.stringContaining('get_next_activity'),
     });
     const missingStart = await call(client, 'start_course', { courseId: 'missing-course' });
     expect(missingStart.isError).toBe(true);
@@ -67,10 +67,10 @@ test('choose_active_course and start_course tell the client to call next_activit
       .from(users)
       .where(eq(users.id, learner.userId));
     expect(row?.activeCourseId).toBe('ml-foundations');
-    const next = await data(client, 'next_activity', { lessonMode: 'check' });
+    const next = await data(client, 'get_next_activity', { lessonMode: 'check' });
     expect(next.conceptId).toBeTruthy();
     expect(next.webOption).toContain('http://localhost/courses/ml-foundations');
-    expect(await data(client, 'next_activity')).not.toHaveProperty('webOption');
+    expect(await data(client, 'get_next_activity')).not.toHaveProperty('webOption');
   } finally {
     await client.close();
   }

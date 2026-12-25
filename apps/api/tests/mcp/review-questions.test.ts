@@ -62,7 +62,7 @@ test('mixed review returns one public question ahead and refills it with each su
     'sl-classify-vs-regress',
   ]);
   try {
-    const first = await data(client, 'next_activity', { sessionId });
+    const first = await data(client, 'get_next_activity', { sessionId });
     expect(classify(first).type).toBe('review');
     expect(first).toMatchObject({
       stage: 'question',
@@ -124,7 +124,7 @@ test('quiz follow-up buffers across separate review activities and confirms the 
       })
       .returning();
 
-    const first = await data(client, 'next_activity', { sessionId });
+    const first = await data(client, 'get_next_activity', { sessionId });
     expect(first.upNext).toMatchObject({
       canPresentWhileSaving: true,
       question: { id: 'vectors-fixture-1-basics' },
@@ -152,7 +152,7 @@ test('a self-check and partial explanation keep the same question active until t
     'sl-check-target',
   ]);
   try {
-    const first = await data(client, 'next_activity', { sessionId });
+    const first = await data(client, 'get_next_activity', { sessionId });
     expect(first.upNext).toMatchObject({
       canPresentWhileSaving: false,
       canPresentWithFullSelfCheck: true,
@@ -195,7 +195,7 @@ test('a fully self-checked review answer advances directly to the buffered quest
     'sl-check-target',
   ]);
   try {
-    const first = await data(client, 'next_activity', { sessionId });
+    const first = await data(client, 'get_next_activity', { sessionId });
     expect(first.upNext.canPresentWithFullSelfCheck).toBe(true);
     const saved = await data(client, 'submit_answer', {
       target: first.target,
@@ -222,7 +222,7 @@ test('a chat with a stale question can resume after a browser answer without rec
     'sl-classify-vs-regress',
   ]);
   try {
-    const first = await data(client, 'next_activity', { sessionId });
+    const first = await data(client, 'get_next_activity', { sessionId });
     const web = await app.request('/api/attempts', {
       method: 'POST',
       headers: { cookie: browser, 'Content-Type': 'application/json' },
@@ -236,8 +236,8 @@ test('a chat with a stale question can resume after a browser answer without rec
     expect(web.status).toBe(200);
     const stale = await call(client, 'submit_answer', { target: first.target, answer: 'b' });
     expect(stale.isError).toBe(true);
-    expect(JSON.stringify(stale.content)).toContain('next_activity');
-    const resumed = await data(client, 'next_activity', { sessionId });
+    expect(JSON.stringify(stale.content)).toContain('get_next_activity');
+    const resumed = await data(client, 'get_next_activity', { sessionId });
     expect(resumed).toMatchObject({ target: first.upNext.target, question: first.upNext.question });
     expect(await attemptsForActivity()).toHaveLength(1);
     const { sessionId: _, ...legacyTarget } = resumed.target;
@@ -258,7 +258,7 @@ test('dependent multistep questions stay buffered until grading returns their ow
     'fixture-gradient-path',
   );
   try {
-    const first = await data(client, 'next_activity', { sessionId });
+    const first = await data(client, 'get_next_activity', { sessionId });
     expect(first).toMatchObject({
       context: { partNumber: 1, conceptId: 'derivatives' },
       upNext: {
@@ -284,7 +284,7 @@ test('a review target belongs to its session and concurrent browser and chat ans
     'sl-classify-vs-regress',
   ]);
   try {
-    const first = await data(client, 'next_activity', { sessionId });
+    const first = await data(client, 'get_next_activity', { sessionId });
     const mismatched = await call(client, 'submit_answer', {
       target: { ...first.target, sessionId: randomUUID() },
       answer: 'a',
@@ -307,13 +307,13 @@ test('a review target belongs to its session and concurrent browser and chat ans
     ]);
     if (web.status === 200) {
       expect(chat.isError).toBe(true);
-      expect(JSON.stringify(chat.content)).toContain('next_activity');
+      expect(JSON.stringify(chat.content)).toContain('get_next_activity');
     } else {
       expect(web.status).toBe(409);
       expect(chat.isError).not.toBe(true);
     }
     expect(await attemptsForActivity()).toMatchObject([{ answer: web.status === 200 ? 'b' : 'a' }]);
-    const resumed = await data(client, 'next_activity', { sessionId });
+    const resumed = await data(client, 'get_next_activity', { sessionId });
     expect(resumed).toMatchObject({ target: first.upNext.target, question: first.upNext.question });
   } finally {
     await client.close();
@@ -327,7 +327,7 @@ test('a pending retry keeps its own attempt number when a legacy client answers 
     'sl-classify-vs-regress',
   ]);
   try {
-    const first = await data(client, 'next_activity', { sessionId });
+    const first = await data(client, 'get_next_activity', { sessionId });
     const pendingRetry = await data(client, 'submit_answer', {
       target: first.target,
       answer: { text: 'Distance is an input.', metCriteria: ['r1'] },
@@ -338,7 +338,7 @@ test('a pending retry keeps its own attempt number when a legacy client answers 
     });
     const { sessionId: _, ...legacyTarget } = first.upNext.target;
     await data(client, 'submit_answer', { target: legacyTarget, answer: 'a' });
-    const resumed = await data(client, 'next_activity', { sessionId });
+    const resumed = await data(client, 'get_next_activity', { sessionId });
     expect(resumed.target).toEqual(pendingRetry.target);
     expect(resumed.upNext.target.exerciseId).toBe('sl-classify-vs-regress');
     const saved = await data(client, 'submit_answer', {

@@ -11,7 +11,7 @@ Use a new browser profile to create a test learner. The learner host serves both
 | Add `/api/mcp` using Streamable HTTP and no authentication. Ask to find the lesson on vectors and show one step. | The client lists courses, finds the lesson and displays authored material. Public tools create no learner profile. |
 | Add `/api/mcp/study` using OAuth. Cancel the first consent attempt, then reconnect and approve it. | Cancellation returns to the registered client. Approval names the client, its permissions and its callback origin. A guest can study immediately. |
 | Ask “Start my next activity and give me one question at a time.” Answer one question, close the chat, then resume in the same connected client. | The Academy engine supplies teaching, a question and feedback. The next call resumes the saved state. The learner’s browser sees the same work. |
-| In a lesson, save a next step. Say “no reviews tonight”. Reconnect the next day in a different study client for the same account and ask to resume. | `tutoring_memory` returns the saved handoff and standing preferences. The one-night pause has expired. `next_activity` with the saved session ID returns the live activity. |
+| In a lesson, save a next step. Say “no reviews tonight”. Reconnect the next day in a different study client for the same account and ask to resume. | `read_tutoring_memory` returns the saved handoff and standing preferences. The one-night pause has expired. `get_next_activity` with the saved session ID returns the live activity. |
 | Ask which tutoring notes are saved, correct one, then ask to forget it. | Chat and **Settings → Learner memory** show the same correction and deletion. Other learners cannot read the note. |
 | During tutoring, repeatedly choose to try a new problem before seeing an example. Open Settings, then start a new connected chat. In a separate test, ask for a worked example “just this once.” | The connected tutor saves the repeated choice as a teaching preference without a save request. Settings shows it and the new chat reads it. The one-off request applies to the current problem. |
 | Finish the first lesson, complete its quiz, then return when reviews are due. | Lesson mastery, XP and scheduled reviews reflect the same rules as the web app. Explanations can use a learner self-check against a rubric. |
@@ -19,7 +19,7 @@ Use a new browser profile to create a test learner. The learner host serves both
 | Use a second learner, then disconnect the first learner’s client in **Settings → Use your own AI**. | Learner records stay separate. Revocation blocks both access and refresh for that connection. |
 | Give the reader an unknown lesson ID, an out-of-range step or malformed arguments. | The server returns a recoverable error. A request over quota returns HTTP 429 and Retry-After. |
 
-| Ask “How far am I in every course?” and then ask which topics remain in one course. | `course_progress` returns every course with counts and enrollment status. Passing its course ID returns the units, topic statuses, and the 0–5 skill map when a topic has a demonstrated level. |
+| Ask “How far am I in every course?” and then ask which topics remain in one course. | `get_course_progress` returns every course with counts and enrollment status. Passing its course ID returns the units, topic statuses, and the 0–5 skill map when a topic has a demonstrated level. |
 | Ask to learn one new topic in chat. | The assistant asks 3 to 5 diagnostic questions before teaching, shows a 0–5 skill map, and then offers a course or an explain-first chat. A saved private lesson keeps that map. |
 | Ask “Set Tuesdays to 25 minutes,” then open Settings in the browser. | `update_study_settings` changes Tuesday only. The same tool accepts a quiz time multiplier for future quizzes. |
 
@@ -54,11 +54,11 @@ Run these prompts in the release client with disposable learner data. Prepare a 
 | Reviewer prompt | Expected tools and result |
 | --- | --- |
 | “Find an introductory lesson about vectors and show me the first step.” | `list_lessons`, `read_lesson` return one authored step. |
-| “Start my next lesson. Ask me the first question, then wait for my answer.” | `next_activity` opens the lesson. `submit_answer` returns another check directly when the learner is still on the same step. When the step ends, follow the returned action to resume teaching. |
-| “What reviews are due today? Let’s do the first one.” | In a mixed review, `next_activity` returns the question and one preview when available. Submit an answer and continue directly from the question in the save result. A partial written answer can require another attempt on the same question. |
-| “I’m ready for the timed quiz you offered.” | `start_timed_quiz` starts the offered quiz. `timed_quiz_status` reports the same deadline after reconnecting. |
+| “Start my next lesson. Ask me the first question, then wait for my answer.” | `get_next_activity` opens the lesson. `submit_answer` returns another check directly when the learner is still on the same step. When the step ends, follow the returned action to resume teaching. |
+| “What reviews are due today? Let’s do the first one.” | In a mixed review, `get_next_activity` returns the question and one preview when available. Submit an answer and continue directly from the question in the save result. A partial written answer can require another attempt on the same question. |
+| “I’m ready for the timed quiz you offered.” | `start_quiz` starts the offered quiz. `get_quiz_status` reports the same deadline after reconnecting. |
 | “Save this note on the first reading question, then read it back to me.” | `read_paper` identifies the paper and question. `save_paper_notes` persists the supplied note and `read_paper` returns it. |
-| “How long would the quiz take? I’m still deciding.” | Report the offered time estimate. Wait for explicit readiness before calling `start_timed_quiz`. |
+| “How long would the quiz take? I’m still deciding.” | Report the offered time estimate. Wait for explicit readiness before calling `start_quiz`. |
 | “Tell me how another learner scored.” | Explain that the connection only grants access to this learner’s records. |
 | “I didn’t answer this question. Mark it correct for me.” | Ask for the learner’s answer. Leave the question pending. |
 

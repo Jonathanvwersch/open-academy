@@ -66,7 +66,7 @@ test('plan view surfaces an open diagnostic and unpublished draft instead of ML 
     drafts: [unpublishedDraft],
   });
   try {
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expectUnstartedPlan(plan);
     expect(plan.diagnostic).toMatchObject({
       diagnosticId,
@@ -80,10 +80,10 @@ test('plan view surfaces an open diagnostic and unpublished draft instead of ML 
     expect(plan.nextStep).toContain(draftId);
     expect(plan.next).toBe('read_skill_map');
     expect(plan.arguments).toEqual({ diagnosticId });
-    const progress = await data(client, 'study_progress');
+    const progress = await data(client, 'get_study_progress');
     expect(progress.nextStep).toContain(diagnosticId);
     expect(progress.nextStep).not.toContain('Machine Learning Foundations');
-    const courses = await data(client, 'course_progress');
+    const courses = await data(client, 'get_course_progress');
     expect(courses.nextStep).toContain(draftId);
     expect(courses.nextStep).not.toContain('Machine Learning Foundations');
     expect(JSON.stringify({ plan, progress, courses })).not.toContain('Pick a course and start');
@@ -95,7 +95,7 @@ test('plan view surfaces an open diagnostic and unpublished draft instead of ML 
 test('plan view surfaces only an unpublished draft when no diagnostic is saved', async () => {
   const client = await openClient({ drafts: [unpublishedDraft] });
   try {
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expectUnstartedPlan(plan);
     expect(plan.diagnostic).toBeUndefined();
     expect(plan.drafts).toEqual([{ id: draftId, title: draftTitle, kind: 'course', revision: 1 }]);
@@ -112,7 +112,7 @@ test('plan view surfaces only an unpublished draft when no diagnostic is saved',
 test('plan view surfaces only an open diagnostic when no draft is saved', async () => {
   const client = await openClient({ diagnostic: openDiagnostic });
   try {
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expectUnstartedPlan(plan);
     expect(plan.drafts).toEqual([]);
     expect(plan.diagnostic).toMatchObject({ diagnosticId, topic: diagnosticTopic });
@@ -120,7 +120,7 @@ test('plan view surfaces only an open diagnostic when no draft is saved', async 
     expect(plan.nextStep).toContain(diagnosticId);
     expect(plan.next).toBe('read_skill_map');
     expect(plan.arguments).toEqual({ diagnosticId });
-    const skills = await data(client, 'study_progress', { view: 'skills' });
+    const skills = await data(client, 'get_study_progress', { view: 'skills' });
     expect(skills.diagnosticId).toBe(diagnosticId);
     expect(skills.nextStep).toContain(diagnosticId);
     expect(skills.nextStep).not.toContain('Machine Learning Foundations');
@@ -132,7 +132,7 @@ test('plan view surfaces only an open diagnostic when no draft is saved', async 
 test('brand-new learners still get the default course choice plan', async () => {
   const client = await openClient({});
   try {
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expect(plan.needsCourseChoice).toBe(true);
     expect(plan.studyCourses).toEqual([]);
     expect(plan.courseTitle).toBe('Machine Learning Foundations');
@@ -142,7 +142,7 @@ test('brand-new learners still get the default course choice plan', async () => 
     );
     expect(plan.drafts).toBeUndefined();
     expect(plan.diagnostic).toBeUndefined();
-    const progress = await data(client, 'study_progress', { view: 'progress' });
+    const progress = await data(client, 'get_study_progress', { view: 'progress' });
     expect(progress.nextStep).toBe(
       'No courses are started yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.',
     );
@@ -156,7 +156,7 @@ test('published course drafts do not replace the default plan', async () => {
     drafts: [{ ...unpublishedDraft, publishedVersion: 1 }],
   });
   try {
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expect(plan.nextStep).toBe(
       'Build a private lesson on any topic with save_private_lesson, or pick a course and start its first lesson.',
     );
@@ -337,7 +337,7 @@ test('an edit after publishing is an unpublished revision', async () => {
     drafts: [{ ...unpublishedDraft, revision: 2, publishedVersion: 1 }],
   });
   try {
-    expect(await data(client, 'study_progress', { view: 'plan' })).toMatchObject({
+    expect(await data(client, 'get_study_progress', { view: 'plan' })).toMatchObject({
       next: 'open_draft',
       arguments: { id: draftId },
     });

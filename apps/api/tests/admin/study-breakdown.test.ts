@@ -167,7 +167,7 @@ test('the MCP and web handlers assign the channel inside learner transactions', 
   const learner = await connect(app);
   const client = await learner.open();
   try {
-    const activity = await data(client, 'next_activity', { lessonMode: 'check' });
+    const activity = await data(client, 'get_next_activity', { lessonMode: 'check' });
     const [row] = await db
       .select()
       .from(studySessions)

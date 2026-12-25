@@ -85,7 +85,7 @@ avoid: []   # optional prose replacements
 ```
 The loader requires `notation.yaml` whenever the pack has concepts. Each term has an `id`, `label`, `match` regexes, and `introduced_by` topic IDs. A course that does not use maths notation can keep `terms: []`.
 
-## content/lessons/<concept-id>.yaml  (required iff status: authored)
+## content/lessons/<concept-id>.yaml  (required for authored concepts)
 
 Authored lessons must use `version: 3` and `knowledge_points`. A `version: 1` lesson with `blocks` fails validation with `authored lessons must use knowledge_points`.
 
@@ -148,10 +148,11 @@ exercises:
 
 Each authored dimension needs at least 5 review questions with role `review`, `core`, `practice`, `transfer`, or `basics`. `lesson_only` questions and templates do not count. Multiple-choice options must write negative numbers in maths, such as `$-1$`. Inline code and fenced code are ignored by that check.
 
-Type-specific fields:
-- `mc`: `options: [{ id, text, correct: bool, feedback?, category? }]`, `multi?: bool` (default single).
-- `numeric`: `answer: number`, `tolerance: { abs?: number, rel?: number }` (default abs 1e-6), `common_wrong?: [{ answer, tolerance?, category, feedback }]`.
-- Numeric practice exercises may be parameterised. A template has parameter ranges, optional constraints, and an `answer_expr` instead of `answer`:
+### Type-specific fields
+
+- `mc` uses `options: [{ id, text, correct: bool, feedback?, category? }]`, `multi?: bool` (default single).
+- `numeric` uses `answer: number`, `tolerance: { abs?: number, rel?: number }` (default abs 1e-6), `common_wrong?: [{ answer, tolerance?, category, feedback }]`.
+- Numeric practice exercises may be parameterised. A template has parameter ranges, optional constraints, and an `answer_expr` instead of `answer`.
   ```yaml
   params:
     w: { min: 1, max: 5, step: 1 } # step defaults to 1
@@ -162,17 +163,17 @@ Type-specific fields:
     - { answer_expr: "w * x", category: math_error, feedback: "..." }
   ```
   Exactly one of `answer` and `answer_expr` is required; `answer_expr` requires `params`. Text fields may use `{{= expression }}` to show a sampled calculation. Templates must have role `practice` and be referenced by one knowledge point.
-- `expression`: `answer: "2*w*x - 2*x*y"` (mathjs syntax), `variables: { w: [-3, 3], x: [-3, 3] }` (sample ranges), `common_wrong?: [{ answer, category, feedback }]`. Learner may type `^`, `*`, implicit multiplication is allowed by mathjs.
-- `text`: `accept: ["..."]` (compared case/whitespace-normalized), `regex?: "..."`. Use `exact_match: true` for literal tokens and tool calls whose case, punctuation or internal spaces matter. The grader trims surrounding whitespace and checks the regex with case sensitivity.
-- `code_read`: `code: "..."` (Python), plus either numeric fields (`answer`, `tolerance`) or text fields (`accept`, optional `regex` and `exact_match`).
-- `code_complete`: `code: "... ____ ..."` (one blank), `accept: ["..."]` (whitespace-insensitive, `'`≡`"`).
-- `debug`: `code: "..."`, `buggy_line: 3` (1-based), `fix_options: [{ id, text, correct, feedback? }]`. Full credit = line and fix correct; line only = 0.5.
-- `explain`: `rubric: [{ id, criterion, weight, required?: bool }]`, `exemplar: "..."`.
+- `expression` uses `answer: "2*w*x - 2*x*y"` (mathjs syntax), `variables: { w: [-3, 3], x: [-3, 3] }` (sample ranges), `common_wrong?: [{ answer, category, feedback }]`. Learner may type `^`, `*`, implicit multiplication is allowed by mathjs.
+- `text` uses `accept: ["..."]` (compared case/whitespace-normalized), `regex?: "..."`. Use `exact_match: true` for literal tokens and tool calls whose case, punctuation or internal spaces matter. The grader trims surrounding whitespace and checks the regex with case sensitivity.
+- `code_read` uses `code: "..."` (Python), plus either numeric fields (`answer`, `tolerance`) or text fields (`accept`, optional `regex` and `exact_match`).
+- `code_complete` uses `code: "... ____ ..."` (one blank), `accept: ["..."]` (whitespace-insensitive, `'`≡`"`).
+- `debug` uses `code: "..."`, `buggy_line: 3` (1-based), `fix_options: [{ id, text, correct, feedback? }]`. A correct line and fix earn full credit. The line alone earns 0.5.
+- `explain` uses `rubric: [{ id, criterion, weight, required?: bool }]`, `exemplar: "..."`.
 
-`category` / mistake categories: missing_prerequisite | misunderstood_definition | math_error | incorrect_reasoning | implementation_error | misapplied_technique | recall_failure | incomplete_explanation.
+Choose a mistake `category` from missing_prerequisite | misunderstood_definition | math_error | incorrect_reasoning | implementation_error | misapplied_technique | recall_failure | incomplete_explanation.
 
 Knowledge-point lessons require a `final` exercise ID. It is the "Explain it" self-check before
-the quiz: the learner sees the model answer and marks their own work, so it is not part of the
+the quiz. The learner sees the model answer and marks their own work, so it is not part of the
 quiz score. It must identify a core `explain` exercise for the same concept and must not appear
 in any knowledge point's `problems`. The loader adds this exercise as the final check block,
 after the knowledge points and before the summary. See the
@@ -183,7 +184,7 @@ must be well-formed XML with an `<svg>` root, a `viewBox`, and a non-empty `aria
 Scripts, `foreignObject`, event-handler attributes, and external `href` references are
 forbidden; colors must be literal hexadecimal values.
 
-A lesson may opt an existing SVG into a trusted interactive visual with exact fence metadata:
+A lesson may opt an existing SVG into a trusted interactive visual with the following fence metadata.
 
 ````markdown
 ```svg academy-visual=eigen-directions
@@ -198,7 +199,7 @@ It is shown when reduced motion is preferred and remains available from the inte
 visual's static-diagram control. Unsupported metadata is rejected by `content:check`;
 the renderer falls back to the SVG instead of interpreting unrecognized instructions.
 
-Motion belongs at a specific teaching moment: following an arrow through a transformation,
+Use motion for a specific teaching moment, such as following an arrow through a transformation,
 watching a curve change, or comparing successive steps. It should answer something a still
 picture makes hard to follow. Keep explanatory prose, formulas, and an accurate static
 diagram; never make playback necessary to answer a question. Use explicit play, pause,
@@ -238,7 +239,7 @@ follow_up: ["..."]
 Metrics use strict `above` or `below` comparisons by default. Set `inclusive: true` on a
 metric when equality should pass, for example an accuracy requirement of at least 90%.
 
-Lab code lives in `labs/<project-id>/` (starter/, tests/, README.md); `labs/verify.py <project-id>` writes `labs/<project-id>/work/results.json`:
+Lab code lives in `labs/<project-id>/` (starter/, tests/, README.md). `labs/verify.py <project-id>` writes `labs/<project-id>/work/results.json` in this format.
 `{ "project": id, "version": 1, "tests": [{ "id", "passed", "message" }], "metrics": { id: number }, "generated_at": iso }`.
 
 ## content/multisteps/<id>.yaml

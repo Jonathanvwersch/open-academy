@@ -21,16 +21,19 @@ const saved = {
 const feedbackOutput = z.object({ recorded: z.boolean(), message: z.string() });
 const feedbackSentences = [
   'Save feedback the learner asked to pass on about Open Academy.',
-  'Use only when the learner asks to send a report, suggestion or other feedback to the Open Academy team. Check recorded before saying it was saved.',
+  'Use when the learner asks to send a report, suggestion or other feedback to the Open Academy team. Returns recorded and a confirmation or failure message. Check recorded before saying it was saved.',
   'Set source to explicit.',
   'Include a short summary of the learner’s feedback. You may include a brief quote the learner asked you to pass on.',
   "Report each issue once and then carry on with the learner's task.",
   "Do not report the learner's ordinary wrong answers, and do not include passwords, tokens, or personal details.",
 ];
 const tutoringMemoryNote =
-  'This is separate from tutoring_memory, which stores teaching preferences.';
+  'Do not use when saving teaching preferences. Use update_tutoring_memory.';
 const description = [...feedbackSentences, tutoringMemoryNote].join(' ');
-const guestDescription = feedbackSentences.join(' ');
+const guestDescription = [
+  ...feedbackSentences,
+  'Do not use when the learner needs onboarding. Use get_started.',
+].join(' ');
 
 function feedbackResult(data: { recorded: boolean; message: string }) {
   return {
@@ -95,15 +98,17 @@ export function registerFeedbackTool(
       title: 'Send feedback',
       description: endpoint === 'study' ? description : guestDescription,
       inputSchema: z.strictObject({
-        kind: z.enum([
-          'bug',
-          'friction',
-          'feature_request',
-          'confusion',
-          'content_issue',
-          'praise',
-          'other',
-        ]),
+        kind: z
+          .enum([
+            'bug',
+            'friction',
+            'feature_request',
+            'confusion',
+            'content_issue',
+            'praise',
+            'other',
+          ])
+          .describe('Choose the closest feedback category or other if none fits.'),
         source: z
           .enum(['explicit', 'observed_friction'])
           .describe('Use explicit when the learner asked to send this feedback.'),
@@ -119,10 +124,28 @@ export function registerFeedbackTool(
           .max(2000)
           .optional()
           .describe('Optional extra detail the learner asked to include.'),
-        severity: z.enum(['minor', 'major', 'blocking']).optional(),
-        tool_name: z.string().trim().max(100).optional(),
-        lesson_id: z.string().trim().max(160).optional(),
-        course_id: z.string().trim().max(160).optional(),
+        severity: z
+          .enum(['minor', 'major', 'blocking'])
+          .optional()
+          .describe('Omit if the impact is unknown.'),
+        tool_name: z
+          .string()
+          .trim()
+          .max(100)
+          .optional()
+          .describe('Exact affected tool name if known.'),
+        lesson_id: z
+          .string()
+          .trim()
+          .max(160)
+          .optional()
+          .describe('Affected lessonId from list_lessons if known.'),
+        course_id: z
+          .string()
+          .trim()
+          .max(160)
+          .optional()
+          .describe('Affected courseId from list_courses if known.'),
         user_quote: z
           .string()
           .trim()

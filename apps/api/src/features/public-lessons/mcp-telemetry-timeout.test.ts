@@ -149,7 +149,7 @@ test('an aborted request signal settles promptly without hanging', async () => {
           jsonrpc: '2.0',
           id: 5,
           method: 'tools/call',
-          params: { name: 'next_activity' },
+          params: { name: 'get_next_activity' },
         },
         controller.signal,
       ),
@@ -169,7 +169,7 @@ test('an aborted request signal settles promptly without hanging', async () => {
       error: { code: -32000, message: mcpRequestCancelledMessage },
     });
     expect(inserted[0]?.[0]).toMatchObject({
-      toolName: 'next_activity',
+      toolName: 'get_next_activity',
       isError: false,
       errorMessage: null,
     });
@@ -179,7 +179,7 @@ test('an aborted request signal settles promptly without hanging', async () => {
       expect.objectContaining({
         endpoint: 'study',
         rpcMethod: 'tools/call',
-        toolName: 'next_activity',
+        toolName: 'get_next_activity',
       }),
     );
   } finally {

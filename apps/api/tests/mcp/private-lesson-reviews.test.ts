@@ -86,11 +86,11 @@ test('missed private lesson answers stay on the question and are due the next mo
     expect(recovered).toMatchObject({ correct: true, passComplete: true });
     expect(new Date(recovered.dueAt).getTime()).toBeGreaterThan(now.getTime());
 
-    const sameEvening = await data(client, 'study_progress', { view: 'plan' });
+    const sameEvening = await data(client, 'get_study_progress', { view: 'plan' });
     expect(sameEvening.privateLessons ?? []).toEqual([]);
 
     now = new Date('2026-06-01T23:20:00Z');
-    const nextMorning = await data(client, 'study_progress', { view: 'plan' });
+    const nextMorning = await data(client, 'get_study_progress', { view: 'plan' });
     expect(nextMorning.privateLessons).toEqual([
       expect.objectContaining({ id: saved.id, title: 'Episode 1', next: 'open_draft' }),
     ]);
@@ -106,7 +106,7 @@ test('missed private lesson answers stay on the question and are due the next mo
         })
       ).isError,
     ).toBe(true);
-    const strangerPlan = await data(stranger, 'study_progress', { view: 'plan' });
+    const strangerPlan = await data(stranger, 'get_study_progress', { view: 'plan' });
     expect(strangerPlan.privateLessons ?? []).toEqual([]);
   } finally {
     await client.close();

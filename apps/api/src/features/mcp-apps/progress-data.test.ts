@@ -19,7 +19,7 @@ const plan = {
   studyCourses: [course],
   dueReviews: 0,
   nextLesson: { title },
-  next: 'next_activity',
+  next: 'get_next_activity',
 };
 
 test('progress keeps course titles verbatim and summarizes mastery and streaks', () => {

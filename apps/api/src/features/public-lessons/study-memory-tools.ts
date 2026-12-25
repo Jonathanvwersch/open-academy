@@ -13,9 +13,9 @@ export const standingPreferenceGuidance =
 export function registerTutoringMemoryTools(server: McpServer, access: StudyAccess) {
   const tool = studyTool(server, access);
   tool(
-    'tutoring_memory',
+    'read_tutoring_memory',
     'Read tutoring memory',
-    'Recall teaching preferences, active review pauses and saved notes before resuming tutoring. Use study_progress for due work or update_tutoring_memory to change memory. Pass the topic title, conceptId and courseId when known. courseId includes notes for that course and notes with no course. sessionId applies live session preferences. sourceSessionId filters notes by origin. Search with query when the topic wording differs. Use nextCursor for additional notes. To explain a suggested approach, look up a supporting memory by id from approachEvidence.',
+    'Use when resuming tutoring. Returns teaching preferences, active pauses, suggested approaches and saved notes. Do not use when checking due work or editing preferences. Use get_study_progress for due work or update_tutoring_memory to change memory. Pass the topic title, conceptId and courseId when known. courseId includes notes for that course and notes with no course. sessionId applies live session preferences. sourceSessionId filters notes by origin. Search with query when the topic wording differs. Use nextCursor for additional notes. To explain a suggested approach, look up a supporting memory by id from approachEvidence.',
     tutoringMemoryRequest,
     read,
     (learner, query) => learner.tutoringMemory({ query }),
@@ -24,10 +24,15 @@ export function registerTutoringMemoryTools(server: McpServer, access: StudyAcce
     'update_tutoring_memory',
     'Update tutoring memory',
     [
+      'Use when changing preferences, review pauses or saved notes. Returns the changed preferences, override, pause, note or deletion confirmation. Do not use when retrieving notes. Use read_tutoring_memory.',
       standingPreferenceGuidance,
       'Set change.action to set_override for temporary or session preferences, pause_reviews to pause reviews or resume_reviews to restart them on request. Remove preferences, forget notes, or clear memory only at the learner’s request. Set change.action to forget_memory for one note. Confirm the scope before setting change.action to clear_memory. This permanently removes all tutoring notes, teaching preferences, overrides and review pauses. Null removes a standing preference. Only save concise study notes with the learner’s agreement. For new notes reuse creationId if retrying. For edits and ratings use id and pass the displayed note’s updatedAt as expectedUpdatedAt. If a rating conflicts, show the revised note before asking for feedback again. Notes from a course can include courseId and sessionId.',
     ].join(' '),
-    z.strictObject({ change: tutoringMemoryUpdate }),
+    z.strictObject({
+      change: tutoringMemoryUpdate.describe(
+        'Choose one action. Use IDs from read_tutoring_memory for edits or removal. Confirm scope before clearing.',
+      ),
+    }),
     update,
     (learner, { change }) => learner.updateTutoringMemory({ body: change, source: 'mcp' }),
   );

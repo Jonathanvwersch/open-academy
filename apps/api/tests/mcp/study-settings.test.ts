@@ -21,7 +21,7 @@ test('course progress, partial settings and saved lessons follow the authorized 
   const x = await a.open(),
     y = await b.open();
   try {
-    const catalog = await data(x, 'course_progress');
+    const catalog = await data(x, 'get_course_progress');
     const courses = catalog.subjects.flatMap(
       (subject: { courses: Record<string, unknown>[] }) => subject.courses,
     );
@@ -32,18 +32,18 @@ test('course progress, partial settings and saved lessons follow the authorized 
       topicsDone: expect.any(Number),
       topicsTotal: expect.any(Number),
     });
-    const detail = await data(x, 'course_progress', { courseId: courses[0].id });
+    const detail = await data(x, 'get_course_progress', { courseId: courses[0].id });
     expect(detail.units[0].topics.length).toBeGreaterThan(0);
     const topic = (await content).courses.at(-1)?.units[0].concepts[0];
     const selected = await data(x, 'study_topic', { topicId: topic, lessonMode: 'check' });
     expect(selected.conceptId).toBe(topic);
     expect(
-      (await data(x, 'next_activity', { sessionId: selected.sessionId, lessonMode: 'check' }))
+      (await data(x, 'get_next_activity', { sessionId: selected.sessionId, lessonMode: 'check' }))
         .target,
     ).toEqual(selected.target);
-    const before = await data(x, 'study_progress', { view: 'settings' });
+    const before = await data(x, 'get_study_progress', { view: 'settings' });
     const { nextStep: _nextStep, ...savedSettings } = before;
-    const other = await data(y, 'study_progress', { view: 'settings' });
+    const other = await data(y, 'get_study_progress', { view: 'settings' });
     await Promise.all([
       data(x, 'update_study_settings', { dailyMinutes: { monday: 17 } }),
       data(x, 'update_study_settings', { quizTimeMultiplier: 3, dailyMinutes: { tuesday: 29 } }),
@@ -56,7 +56,7 @@ test('course progress, partial settings and saved lessons follow the authorized 
       quizTimeMultiplier: 3,
       dailyMinutes: { ...savedSettings.dailyMinutes, monday: 17, tuesday: 29 },
     });
-    expect(await data(y, 'study_progress', { view: 'settings' })).toEqual(other);
+    expect(await data(y, 'get_study_progress', { view: 'settings' })).toEqual(other);
     expect((await call(x, 'update_study_settings', {})).isError).toBe(true);
     expect((await call(x, 'update_study_settings', { dailyMinutes: { monday: 0 } })).isError).toBe(
       true,
@@ -156,10 +156,10 @@ test('placement answers and unknowns return the adaptive next question', async (
   const learner = await connect(await server());
   const client = await learner.open();
   try {
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expect(plan.activeSessionId).toBeNull();
     const { id: placementId } = await data(client, 'start_placement', { courseId: 'maths-for-ml' });
-    const question = await data(client, 'placement_question', { placementId });
+    const question = await data(client, 'get_placement_question', { placementId });
     expect(question.exercise.prompt).toBeTruthy();
     expect(question.tutoring.mode).toBe('placement');
     const nextPlacement = await data(client, 'submit_answer', {
@@ -169,13 +169,14 @@ test('placement answers and unknowns return the adaptive next question', async (
     expect(nextPlacement.questionNumber).toBe(2);
     expect(nextPlacement.exercise.id).not.toBe(question.exercise.id);
     expect(nextPlacement.exercise.answer).toBeUndefined();
-    expect(nextPlacement).toEqual(await data(client, 'placement_question', { placementId }));
+    expect(nextPlacement).toEqual(await data(client, 'get_placement_question', { placementId }));
     const afterUnknown = await data(client, 'placement_unknown', {
       placementId,
       exerciseId: nextPlacement.exercise.id,
     });
     if (afterUnknown.complete) expect(afterUnknown.exercise).toBeUndefined();
-    else expect(afterUnknown).toEqual(await data(client, 'placement_question', { placementId }));
+    else
+      expect(afterUnknown).toEqual(await data(client, 'get_placement_question', { placementId }));
   } finally {
     await client.close();
   }

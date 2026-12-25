@@ -28,12 +28,33 @@ test('uses only the confirmed lesson quiz target and rejects invalid turns', () 
   ]) {
     expect(quizData.safeParse(invalid).success).toBe(false);
   }
-  expect(
-    quizData.parse({ ...lesson, stage: 'lesson_quiz_finished', next: 'finish_lesson_quiz' }).stage,
-  ).toBe('lesson_quiz_finished');
+  const finished = { ...lesson, stage: 'lesson_quiz_finished' };
+  for (const next of ['finish_quiz', 'finish_lesson_quiz']) {
+    const parsed = quizData.parse({ ...finished, next });
+    if (parsed.stage !== 'lesson_quiz_finished') throw new Error('Expected a grading handoff');
+    expect(parsed.finishCall).toEqual({
+      name: next,
+      arguments: next === 'finish_quiz' ? { quiz: { kind: 'lesson', ...lesson } } : lesson,
+    });
+  }
+  expect(quizData.safeParse({ ...finished, next: 'finish_timed_quiz' }).success).toBe(false);
   const last = { passed: true, score: 1, correctCount: 2, total: 2, attemptId: 'attempt' };
   expect(
-    quizData.parse({ run: { quiz: { last } }, nextLesson: { title: 'Geometry' } }),
+    quizData.parse({
+      run: { quiz: { last } },
+      activityCompleted: false,
+      nextLesson: { title: 'Geometry' },
+    }),
+  ).toMatchObject({
+    nextLesson: undefined,
+    nextStep: expect.stringContaining('Resume the original lesson'),
+  });
+  expect(
+    quizData.parse({
+      run: { quiz: { last } },
+      activityCompleted: true,
+      nextLesson: { title: 'Geometry' },
+    }),
   ).toMatchObject({
     stage: 'summary',
     nextLesson: { title: 'Geometry' },
@@ -63,5 +84,20 @@ test('explanations can be submitted without checking criteria', () => {
     const answer = answerFor({ type: 'explain', prompt: 'Why?', rubric }, [], 'Because');
     expect(answer).toEqual({ text: 'Because', metCriteria: [] });
     expect(emptyAnswerMessage('explain', answer)).toBeNull();
+  }
+});
+
+test('timed quizzes stay in chat even when ready to grade', () => {
+  const quiz = { deadline: '2026-01-08T12:05:00Z', expired: false, unanswered: 2, result: null };
+  for (const [state, phrase] of [
+    [quiz, 'timer is running'],
+    [{ ...quiz, expired: true }, 'Time is up'],
+    [{ ...quiz, unanswered: 0 }, 'All answers are saved'],
+    [{ ...quiz, result: { score: 1 } }, 'graded'],
+  ] as const) {
+    expect(quizData.parse(state)).toMatchObject({
+      stage: 'timed',
+      message: expect.stringContaining(phrase),
+    });
   }
 });

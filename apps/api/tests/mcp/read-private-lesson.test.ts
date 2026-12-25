@@ -126,6 +126,9 @@ test('study guests discover field limits and can build from a full lesson', asyn
         },
         diagnosticId: limit(200),
         skillMap: {
+          description: expect.stringMatching(
+            /Provide diagnosticId.*generates skillMap from the stored diagnostic/,
+          ),
           properties: { map: limit(8000), skills: { items: { properties: { label: limit(80) } } } },
         },
       },

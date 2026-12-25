@@ -24,12 +24,12 @@ test('an owner can delete a course draft or private lesson and sees save validat
   const owner = await (await connect(app, 'allow', ownerCookie)).open();
   const other = await (await connect(app, 'allow', otherCookie)).open();
   try {
-    const guideResult = await call(owner, 'course_authoring_guide', {});
+    const guideResult = await call(owner, 'read_course_authoring_guide', {});
     expect(guideResult.isError).not.toBe(true);
     const guide = guideResult.structuredContent as { uri: string; markdown: string };
     expect(guide.uri).toBe('academy://guides/build-a-course');
     expect(guide.markdown).toContain('what they already know');
-    expect(guide.markdown).toContain('course_authoring_guide');
+    expect(guide.markdown).toContain('read_course_authoring_guide');
     expect(guide.markdown).toContain('delete_draft');
     expect((guideResult.content as { text: string }[])[0]?.text).toContain(
       'what they already know',

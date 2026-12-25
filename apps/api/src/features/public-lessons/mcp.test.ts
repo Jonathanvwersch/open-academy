@@ -78,10 +78,10 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       );
       const { tools } = await client.listTools();
       expect(tools.map((tool) => tool.name).sort()).toEqual([
-        'course_authoring_guide',
         'get_started',
         'list_courses',
         'list_lessons',
+        'read_course_authoring_guide',
         'read_lesson',
         'send_feedback',
         'sign_up',
@@ -106,7 +106,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(guide.contents[0]).toMatchObject({
         text: expect.stringContaining('Extend an existing course through MCP'),
       });
-      const guideTool = await client.callTool({ name: 'course_authoring_guide', arguments: {} });
+      const guideTool = await client.callTool({
+        name: 'read_course_authoring_guide',
+        arguments: {},
+      });
+      expect(await client.callTool({ name: 'course_authoring_guide', arguments: {} })).toEqual(
+        guideTool,
+      );
       expect(guideTool.isError).not.toBe(true);
       expect(JSON.stringify(guideTool.structuredContent)).toContain(
         'academy://guides/build-a-course',
@@ -115,7 +121,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(JSON.stringify(guideTool.content)).toContain(
         'related` is an array of concept ID strings (`string[]`)',
       );
-      expect(client.getInstructions()).toContain('course_authoring_guide');
+      expect(client.getInstructions()).toContain('read_course_authoring_guide');
       const signup = await client.callTool({ name: 'sign_up', arguments: {} });
       const links = JSON.parse((signup.content as { text: string }[])[0]?.text ?? '{}') as {
         studyUrl: string;
@@ -151,9 +157,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(tools.find((tool) => tool.name === 'list_lessons')?.description).toContain(
         'learn a topic',
       );
-      expect(tools.find((tool) => tool.name === 'course_authoring_guide')?.description).toContain(
-        'turn notes, a video, or a codebase into a course',
-      );
+      expect(
+        tools.find((tool) => tool.name === 'read_course_authoring_guide')?.description,
+      ).toContain('turn notes, a video, or a codebase into a course');
       const matches = await client.callTool({
         name: 'list_lessons',
         arguments: { query: 'VECT', courseId: 'fixture-course' },

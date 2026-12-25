@@ -294,14 +294,14 @@ test('a signed-in author can build via MCP and publish from the browser preview'
     const studyClient = await learner.open();
     try {
       const ref = { id: release.id, version: release.version };
-      const shared = await data(studyClient, 'published_course_outline', ref);
+      const shared = await data(studyClient, 'get_published_course_outline', ref);
       expect(shared.courses[0].entrySkills).toEqual(course.entrySkills);
       const enrolled = await data(studyClient, 'enroll_published_course', {
         ...ref,
         courseId: course.id,
       });
       expect(enrolled.courseId).not.toBe(course.id);
-      expect(enrolled.nextStep).toContain('next_activity');
+      expect(enrolled.nextStep).toContain('get_next_activity');
       const [enrolledLearner] = await db
         .select({ activeCourseId: users.activeCourseId })
         .from(users)
@@ -311,7 +311,9 @@ test('a signed-in author can build via MCP and publish from the browser preview'
         (await call(studyClient, 'enroll_published_course', { ...ref, courseId: 'missing-course' }))
           .isError,
       ).toBe(true);
-      const details = await data(studyClient, 'course_progress', { courseId: enrolled.courseId });
+      const details = await data(studyClient, 'get_course_progress', {
+        courseId: enrolled.courseId,
+      });
       const topicId = details.units[0].topics[0].conceptId;
       const browser = { cookie: learner.browser };
       const releasePage = await (await app.request(release.path)).text();
@@ -350,13 +352,13 @@ test('a signed-in author can build via MCP and publish from the browser preview'
       const resumed = await learner.open();
       try {
         const { sessionId, activityId } = started;
-        let next = await data(resumed, 'next_activity', { sessionId, lessonMode: 'check' });
+        let next = await data(resumed, 'get_next_activity', { sessionId, lessonMode: 'check' });
         expect(next).toMatchObject({ sessionId, conceptId: topicId });
         expect(next.target).not.toEqual(started.target);
         const quiz = { conceptId: topicId, activityId };
         let retaking = false;
         for (let turn = 0; turn < 30; turn++) {
-          if (retaking && next.next === 'finish_lesson_quiz') break;
+          if (retaking && next.next === 'finish_quiz') break;
           switch (next.next) {
             case 'submit_answer': {
               let answer = originalAnswer(next.question.id);
@@ -385,8 +387,8 @@ test('a signed-in author can build via MCP and publish from the browser preview'
                 action: next.action,
               });
               break;
-            case 'finish_lesson_quiz':
-              await data(resumed, 'finish_lesson_quiz', quiz);
+            case 'finish_quiz':
+              await data(resumed, 'finish_quiz', { quiz: { kind: 'lesson', ...quiz } });
               retaking = true;
               break;
             case 'practice_lesson_step': {
@@ -395,23 +397,23 @@ test('a signed-in author can build via MCP and publish from the browser preview'
               await data(resumed, 'practice_lesson_step', { ...quiz, pointId });
               break;
             }
-            case 'start_lesson_quiz':
-              await data(resumed, 'start_lesson_quiz', quiz);
+            case 'start_quiz':
+              await data(resumed, 'start_quiz', { quiz: { kind: 'lesson', ...quiz } });
               break;
             default:
               throw new Error('Unexpected course step: ' + next.next);
           }
-          next = await data(resumed, 'next_activity', { sessionId, lessonMode: 'check' });
+          next = await data(resumed, 'get_next_activity', { sessionId, lessonMode: 'check' });
         }
-        expect(next.next).toBe('finish_lesson_quiz');
-        const completed = await data(resumed, 'finish_lesson_quiz', quiz);
+        expect(next.next).toBe('finish_quiz');
+        const completed = await data(resumed, 'finish_quiz', { quiz: { kind: 'lesson', ...quiz } });
         expect(completed.run.quiz.last.attemptNo).toBe(2);
         expect(completed.run.quiz.last.attemptId).toBeTruthy();
         expect(completed.activityCompleted).toBe(true);
         for (const view of ['plan', 'progress']) {
-          const summary = await data(resumed, 'study_progress', { view });
+          const summary = await data(resumed, 'get_study_progress', { view });
           expect(summary.nextStep).toContain('You finished');
-          expect(summary.nextStep).toContain('course_progress');
+          expect(summary.nextStep).toContain('get_course_progress');
         }
         const [activity] = await db
           .select()
@@ -435,11 +437,11 @@ test('a signed-in author can build via MCP and publish from the browser preview'
             },
           })
           .where(eq(sessionActivities.id, activityId));
-        expect(await data(resumed, 'next_activity', { sessionId })).toMatchObject({
+        expect(await data(resumed, 'get_next_activity', { sessionId })).toMatchObject({
           stage: 'lesson_completed',
           activityCompleted: true,
         });
-        const replayed = await data(resumed, 'finish_lesson_quiz', quiz);
+        const replayed = await data(resumed, 'finish_quiz', { quiz: { kind: 'lesson', ...quiz } });
         expect(replayed).toMatchObject({ xpAwarded: 0, activityCompleted: true });
         const browserProgress = await (
           await app.request('/api' + enrolled.path, { headers: browser })
@@ -466,11 +468,11 @@ test('a signed-in author can build via MCP and publish from the browser preview'
         courseId: course.id,
       });
       expect(newerEnrollment.courseId).not.toBe(enrolled.courseId);
-      const newProgress = await data(studyClient, 'course_progress', {
+      const newProgress = await data(studyClient, 'get_course_progress', {
         courseId: newerEnrollment.courseId,
       });
       expect(newProgress.units[0].topics[0]).toMatchObject({ status: 'not_started' });
-      const oldProgress = await data(studyClient, 'course_progress', {
+      const oldProgress = await data(studyClient, 'get_course_progress', {
         courseId: enrolled.courseId,
       });
       expect(oldProgress.units[0].topics[0]).toMatchObject({ status: 'complete' });

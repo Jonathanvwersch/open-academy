@@ -77,7 +77,7 @@ test('a guest can draft a course and keep it after a first sign-in', async () =>
   const stranger = await otherGuest.open();
   const subject = randomUUID();
   try {
-    const guideResult = await call(guest, 'course_authoring_guide', {});
+    const guideResult = await call(guest, 'read_course_authoring_guide', {});
     expect(guideResult.isError).not.toBe(true);
     const guide = guideResult.structuredContent as { markdown: string };
     expect(guide.markdown).toContain(

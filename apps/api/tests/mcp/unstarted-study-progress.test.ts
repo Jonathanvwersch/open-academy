@@ -25,10 +25,10 @@ const skills = [
 const diagnosticTopic = '2027年CPA专业阶段《会计》基础摸底';
 const draftTitle = '2027年CPA专业阶段《会计》私人备考（2026考纲暂用·待摸底完善）';
 
-test('study_progress plan keeps the default onboarding for a brand-new learner', async () => {
+test('get_study_progress plan keeps the default onboarding for a brand-new learner', async () => {
   const { client, close } = await signedInClient();
   try {
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expect(plan.needsCourseChoice).toBe(true);
     expect(plan.studyCourses).toEqual([]);
     expect(plan.courseTitle).toBe('Machine Learning Foundations');
@@ -38,12 +38,12 @@ test('study_progress plan keeps the default onboarding for a brand-new learner',
     );
     expect(plan.drafts).toBeUndefined();
     expect(plan.diagnostic).toBeUndefined();
-    const progress = await data(client, 'study_progress', { view: 'progress' });
+    const progress = await data(client, 'get_study_progress', { view: 'progress' });
     expect(progress.nextStep).toContain('No courses are started yet');
-    const week = await data(client, 'study_progress', { view: 'week' });
+    const week = await data(client, 'get_study_progress', { view: 'week' });
     expect(week.units).toEqual([]);
     expect(week.nextStep).toContain('list_courses');
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(reviews.dueNow).toBe(0);
     expect(reviews.nextStep).toContain('list_courses');
   } finally {
@@ -51,11 +51,11 @@ test('study_progress plan keeps the default onboarding for a brand-new learner',
   }
 });
 
-test('study_progress surfaces an unpublished draft when no course is enrolled', async () => {
+test('get_study_progress surfaces an unpublished draft when no course is enrolled', async () => {
   const { client, close } = await signedInClient();
   try {
     const draft = await data(client, 'save_course_draft', { title: draftTitle, files: {} });
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expectUnstartedPlan(plan);
     expect(plan.drafts).toEqual([
       expect.objectContaining({ id: draft.id, title: draftTitle, kind: 'course' }),
@@ -64,7 +64,7 @@ test('study_progress surfaces an unpublished draft when no course is enrolled', 
     expect(plan.nextStep).toContain(draft.id);
     expect(plan.next).toBe('open_draft');
     expect(plan.arguments).toEqual({ id: draft.id });
-    const progress = await data(client, 'study_progress');
+    const progress = await data(client, 'get_study_progress');
     expect(progress.nextStep).toContain(draft.id);
     expect(progress.nextStep).not.toContain('Machine Learning Foundations');
   } finally {
@@ -72,7 +72,7 @@ test('study_progress surfaces an unpublished draft when no course is enrolled', 
   }
 });
 
-test('study_progress surfaces an open diagnostic when no course is enrolled', async () => {
+test('get_study_progress surfaces an open diagnostic when no course is enrolled', async () => {
   const { client, close } = await signedInClient();
   try {
     const diagnostic = await data(client, 'save_skill_diagnostic', {
@@ -80,7 +80,7 @@ test('study_progress surfaces an open diagnostic when no course is enrolled', as
       skills,
     });
     expect(diagnostic.complete).toBe(false);
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expectUnstartedPlan(plan);
     expect(plan.diagnostic).toMatchObject({
       diagnosticId: diagnostic.diagnosticId,
@@ -91,7 +91,7 @@ test('study_progress surfaces an open diagnostic when no course is enrolled', as
     expect(plan.nextStep).toContain(diagnostic.diagnosticId);
     expect(plan.next).toBe('read_skill_map');
     expect(plan.arguments).toEqual({ diagnosticId: diagnostic.diagnosticId });
-    const skillsView = await data(client, 'study_progress', { view: 'skills' });
+    const skillsView = await data(client, 'get_study_progress', { view: 'skills' });
     expect(skillsView.diagnosticId).toBe(diagnostic.diagnosticId);
     expect(skillsView.nextStep).toContain(diagnostic.diagnosticId);
   } finally {
@@ -99,7 +99,7 @@ test('study_progress surfaces an open diagnostic when no course is enrolled', as
   }
 });
 
-test('study_progress surfaces both an open diagnostic and unpublished draft', async () => {
+test('get_study_progress surfaces both an open diagnostic and unpublished draft', async () => {
   const { client, close } = await signedInClient();
   try {
     const draft = await data(client, 'save_course_draft', { title: draftTitle, files: {} });
@@ -107,7 +107,7 @@ test('study_progress surfaces both an open diagnostic and unpublished draft', as
       topic: diagnosticTopic,
       skills,
     });
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expectUnstartedPlan(plan);
     expect(plan.diagnostic).toMatchObject({
       diagnosticId: diagnostic.diagnosticId,
@@ -121,7 +121,7 @@ test('study_progress surfaces both an open diagnostic and unpublished draft', as
     expect(plan.nextStep).not.toContain('Pick a course and start its first lesson.');
     expect(JSON.stringify(plan)).not.toContain('Machine Learning Foundations');
     expect(JSON.stringify(plan)).not.toContain('ML fundamentals');
-    const courses = await data(client, 'course_progress');
+    const courses = await data(client, 'get_course_progress');
     expect(courses.nextStep).toContain(diagnostic.diagnosticId);
     expect(courses.nextStep).not.toContain('Machine Learning Foundations is a good place');
   } finally {
@@ -165,7 +165,7 @@ function expectUnstartedPlan(plan: {
 test('a fresh account can follow the enrollment handoff and switch courses', async () => {
   const { client, close } = await signedInClient();
   try {
-    const catalog = await data(client, 'course_progress');
+    const catalog = await data(client, 'get_course_progress');
     expect(catalog.next).toBe('start_course');
     for (const courseId of ['ml-foundations', 'maths-for-ml']) {
       const choice = await data(client, 'choose_active_course', { courseId });
@@ -189,7 +189,7 @@ test('an unfinished diagnostic can resume from the returned probes', async () =>
       skills,
       probes: [probe],
     });
-    expect(await data(client, 'next_activity')).toMatchObject({
+    expect(await data(client, 'get_next_activity')).toMatchObject({
       next: 'read_skill_map',
       arguments: { diagnosticId },
     });

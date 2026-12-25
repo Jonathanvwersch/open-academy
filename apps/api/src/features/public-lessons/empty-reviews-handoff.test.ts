@@ -11,7 +11,7 @@ const ok = (body: unknown) => ({ status: 200 as const, body });
 test('empty reviews resume a paused course before continuing its next lesson', async () => {
   const client = await openClient(pausedLearner());
   try {
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(reviews.dueNow).toBe(0);
     expect(reviews.nextLesson).toEqual({
       conceptId: 'vectors',
@@ -25,22 +25,22 @@ test('empty reviews resume a paused course before continuing its next lesson', a
     expect(reviews.nextStep).toContain('set_course_enrollment');
     expect(reviews.nextStep).toContain('ml-foundations');
     expect(reviews.nextStep).toContain('choose_active_course');
-    expect(reviews.nextStep).toContain('next_activity');
+    expect(reviews.nextStep).toContain('get_next_activity');
     expect(reviews.nextStep).not.toMatch(/[:—–]/);
   } finally {
     await client.close();
   }
 });
 
-test('empty reviews resume a paused current course before next_activity', async () => {
+test('empty reviews resume a paused current course before get_next_activity', async () => {
   const client = await openClient(pausedLearner({ current: true }));
   try {
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(reviews.next).toBe('set_course_enrollment');
     expect(reviews.arguments).toEqual({ courseId: 'ml-foundations', status: 'active' });
-    expect(reviews.followWith).toBe('next_activity');
+    expect(reviews.followWith).toBe('get_next_activity');
     expect(reviews.nextStep).toContain('set_course_enrollment');
-    expect(reviews.nextStep).toContain('next_activity');
+    expect(reviews.nextStep).toContain('get_next_activity');
     expect(reviews.nextStep).not.toContain('choose_active_course');
     expect(reviews.nextStep).not.toMatch(/[:—–]/);
   } finally {
@@ -51,14 +51,14 @@ test('empty reviews resume a paused current course before next_activity', async 
 test('empty reviews keep the planned lesson on its own course', async () => {
   const client = await openClient(multiCourseLearner());
   try {
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(reviews.dueNow).toBe(0);
     expect(reviews.nextLesson).toEqual({
       conceptId: 'vectors',
       title: 'Dot product and cosine similarity',
       courseId: 'ml-foundations',
     });
-    expect(reviews.next).toBe('next_activity');
+    expect(reviews.next).toBe('get_next_activity');
     expect(reviews.nextStep).toContain('Dot product and cosine similarity');
     expect(reviews.nextStep).toContain('Machine Learning Foundations');
     expect(reviews.nextStep).not.toContain('Backpropagation');
@@ -73,9 +73,9 @@ test('empty reviews keep standalone session lessons on the enrolled course', asy
   const sessionId = '11111111-1111-4111-8111-111111111111';
   const client = await openClient(multiCourseLearner({ activeSessionId: sessionId }));
   try {
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(reviews.dueNow).toBe(0);
-    expect(reviews.next).toBe('next_activity');
+    expect(reviews.next).toBe('get_next_activity');
     expect(reviews.arguments).toEqual({ sessionId });
     expect(reviews.nextLesson).toBeUndefined();
     expect(reviews.waitingLesson).toEqual({
@@ -83,7 +83,7 @@ test('empty reviews keep standalone session lessons on the enrolled course', asy
       title: 'Dot product and cosine similarity',
       courseId: 'ml-foundations',
     });
-    expect(reviews.nextStep).toContain('next_activity');
+    expect(reviews.nextStep).toContain('get_next_activity');
     expect(reviews.nextStep).toContain(sessionId);
     expect(reviews.nextStep).toContain('already in progress');
     expect(reviews.nextStep).not.toContain('Backpropagation');

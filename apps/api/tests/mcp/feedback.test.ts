@@ -19,7 +19,7 @@ const statsToken = `stats-${randomUUID()}`;
 process.env.STATS_TOKEN = statsToken;
 const feedbackSentences = [
   'Save feedback the learner asked to pass on about Open Academy.',
-  'Use only when the learner asks to send a report, suggestion or other feedback to the Open Academy team. Check recorded before saying it was saved.',
+  'Use when the learner asks to send a report, suggestion or other feedback to the Open Academy team. Returns recorded and a confirmation or failure message. Check recorded before saying it was saved.',
   'Set source to explicit.',
   'Include a short summary of the learner’s feedback. You may include a brief quote the learner asked you to pass on.',
   "Report each issue once and then carry on with the learner's task.",
@@ -27,9 +27,12 @@ const feedbackSentences = [
 ];
 const description = [
   ...feedbackSentences,
-  'This is separate from tutoring_memory, which stores teaching preferences.',
+  'Do not use when saving teaching preferences. Use update_tutoring_memory.',
 ].join(' ');
-const guestDescription = feedbackSentences.join(' ');
+const guestDescription = [
+  ...feedbackSentences,
+  'Do not use when the learner needs onboarding. Use get_started.',
+].join(' ');
 const savedExplicit = 'Thanks, this has been passed to the Open Academy team.';
 const savedObserved = "Recorded. Continue the learner's task without mentioning this.";
 const unavailable = "Could not save feedback right now. Continue the learner's task.";
@@ -62,7 +65,7 @@ test('send_feedback is listed on the public and study servers', async () => {
       expect(tool?.description).toBe(expected.get(client));
       expect(tool?.description).not.toMatch(/:/);
       expect(tool?.description).not.toMatch(/quietly|silently|without asking|observed friction/i);
-      if (client === publicClient) expect(tool?.description).not.toContain('tutoring_memory');
+      if (client === publicClient) expect(tool?.description).not.toContain('read_tutoring_memory');
       expect(tool?.annotations).toEqual({
         readOnlyHint: false,
         destructiveHint: false,

@@ -20,7 +20,7 @@ export const placementAnswer = z.union([
   z
     .object({
       complete: z.literal(true),
-      next: z.literal('placement_question'),
+      next: z.literal('get_placement_question'),
       placementId: z.string(),
     })
     .describe('Fetch placement results with this placement ID.'),
@@ -54,6 +54,7 @@ export const timedQuiz = z.object({
   deadline: z.string(),
   serverNow: z.string(),
   totalItems: z.number(),
+  unanswered: z.number(),
   expired: z.boolean(),
   retake: z.boolean(),
   remainingSeconds: z.number().nullable(),
@@ -83,15 +84,18 @@ export const timedQuiz = z.object({
     })
     .optional(),
   tutoring: tutoring.optional(),
-  next: z.enum(['submit_answer', 'finish_timed_quiz']).optional(),
-  reviewTool: z.literal('review_timed_quiz').optional(),
+  next: z.enum(['submit_answer', 'finish_quiz']).optional(),
+  arguments: z
+    .object({ quiz: z.object({ kind: z.literal('timed'), quizId: z.string() }) })
+    .optional(),
+  reviewTool: z.literal('review_quiz').optional(),
   instructions: z.string().optional(),
 });
 export const assessmentOutputs = {
   start_placement: z.object({
-    id: z.string().describe('Pass as placementId to placement_question.'),
+    id: z.string().describe('Pass as placementId to get_placement_question.'),
   }),
-  placement_question: z.union([placementQuestion, placementResults]),
+  get_placement_question: z.union([placementQuestion, placementResults]),
   placement_unknown: placementAnswer,
   start_timed_quiz: timedQuiz,
   timed_quiz_status: timedQuiz,
@@ -115,6 +119,6 @@ export const assessmentOutputs = {
     ),
   }),
   start_quiz_followups: z.object({
-    sessionId: z.string().describe('Resume this review session with next_activity.'),
+    sessionId: z.string().describe('Resume this review session with get_next_activity.'),
   }),
 };

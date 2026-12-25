@@ -17,28 +17,51 @@ import { DraftError } from './library.js';
 
 const kind = courseExtensionDraftKind;
 const id = z.string().min(1).max(256);
-const topicIds = z.array(id).min(1).max(10);
+const topicIds = z
+  .array(id)
+  .min(1)
+  .max(10)
+  .describe('New concept IDs in teaching order, prerequisites first.');
 const savedExtension = z.strictObject({
-  courseId: id,
+  courseId: id.describe(
+    'Course ID from get_course_progress. Case and surrounding spaces are ignored.',
+  ),
   placements: z
     .array(
       z.union([
-        z.strictObject({ beforeTopicId: id, topicIds }),
-        z.strictObject({ afterTopicId: id, topicIds }),
         z.strictObject({
-          unitNumber: z.int().min(1),
-          position: z.enum(['start', 'end']),
+          beforeTopicId: id.describe(
+            'Insert before this exact existing or earlier added topic ID.',
+          ),
+          topicIds,
+        }),
+        z.strictObject({
+          afterTopicId: id.describe('Insert after this exact existing or earlier added topic ID.'),
+          topicIds,
+        }),
+        z.strictObject({
+          unitNumber: z
+            .int()
+            .min(1)
+            .describe('One-based unit number from get_course_extension_context.'),
+          position: z.enum(['start', 'end']).describe('Boundary of the selected unit.'),
           topicIds,
         }),
       ]),
     )
     .min(1)
-    .max(10),
-  files: z.record(z.string().max(200), z.string().max(30000)),
+    .max(10)
+    .describe('Ordered topic groups placed relative to a topic or at a numbered unit boundary.'),
+  files: z
+    .record(z.string().max(200), z.string().max(30000))
+    .describe('New YAML sources keyed by relative content path.'),
 });
 
 export const courseExtensionInput = savedExtension.extend({
-  courseVersion: z.string().regex(/^[0-9a-f]{64}$/),
+  courseVersion: z
+    .string()
+    .regex(/^[0-9a-f]{64}$/)
+    .describe('Copy from get_course_extension_context. Refresh the plan if stale.'),
 });
 
 export function resolveCourse(content: ContentIndex, courseId: string) {
@@ -128,7 +151,7 @@ export async function extendCourse(
     }
     if (courseExtensionVersion(content, extension.courseId) !== courseVersion) {
       throw new DraftError(
-        'The course changed since you read it. Read course_extension_context again and compare the placement and prerequisites with the agreed plan. Ask the learner to approve any material changes before retrying.',
+        'The course changed since you read it. Read get_course_extension_context again and compare the placement and prerequisites with the agreed plan. Ask the learner to approve any material changes before retrying.',
       );
     }
     if (rows.length >= 100) throw new DraftError('Course extension limit reached.');

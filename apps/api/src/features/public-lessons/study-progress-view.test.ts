@@ -225,15 +225,15 @@ test('plan and reviews share one due count and unstarted courses get a next step
   try {
     const names = (await client.listTools()).tools.map((tool) => tool.name);
     expect(names).toEqual(
-      expect.arrayContaining(['get_started', 'send_feedback', 'study_progress']),
+      expect.arrayContaining(['get_started', 'send_feedback', 'get_study_progress']),
     );
-    const plan = await data(client, 'study_progress', { view: 'plan' });
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(plan.dueReviews).toBe(16);
     expect(reviews.dueNow).toBe(16);
     expect(plan.nextStep).toContain('16');
     expect(reviews.nextStep).toContain('16');
-    const catalog = await data(client, 'course_progress');
+    const catalog = await data(client, 'get_course_progress');
     const courses = catalog.subjects.flatMap(
       (subject: { courses: Array<Record<string, unknown>> }) => subject.courses,
     );
@@ -257,7 +257,7 @@ test('plan and reviews share one due count and unstarted courses get a next step
     expect(catalog.suggestedNext).toEqual([expect.objectContaining({ id: 'ml-foundations' })]);
     expect(catalog.nextStep).toContain('Machine Learning Foundations');
     expect(catalog.nextStep).toContain('not started');
-    const detail = await data(client, 'course_progress', { courseId: 'ml-foundations' });
+    const detail = await data(client, 'get_course_progress', { courseId: 'ml-foundations' });
     expect(detail.status).toBe('enrolled');
     expect(detail.current).toBe(true);
     expect(detail.courses).toContainEqual(
@@ -279,7 +279,7 @@ test('plan and reviews share one due count and unstarted courses get a next step
     expect(detail.nextStep).toBe(
       'Start Machine Learning Foundations with Dot product and cosine similarity.',
     );
-    const activeDetail = await data(client, 'course_progress', { courseId: 'deep-learning' });
+    const activeDetail = await data(client, 'get_course_progress', { courseId: 'deep-learning' });
     expect(activeDetail.status).toBe('active');
     expect(activeDetail.current).toBe(false);
     expect(activeDetail.courses).toEqual([
@@ -306,10 +306,10 @@ test('plan and reviews share one due count and unstarted courses get a next step
       }),
     ]);
     expect(activeDetail.nextStep).toBe('Continue Deep Learning. Next is Backpropagation.');
-    const paddedDeep = await data(client, 'course_progress', { courseId: ' DEEP-LEARNING ' });
+    const paddedDeep = await data(client, 'get_course_progress', { courseId: ' DEEP-LEARNING ' });
     expect(paddedDeep.status).toBe('active');
     expect(paddedDeep.nextStep).toContain('Backpropagation');
-    const paddedFoundations = await data(client, 'course_progress', {
+    const paddedFoundations = await data(client, 'get_course_progress', {
       courseId: ' ML-Foundations ',
     });
     expect(paddedFoundations.status).toBe('enrolled');
@@ -370,8 +370,8 @@ test('plan and reviews include duePrivateLessons in shared count and nextStep', 
     }),
   );
   try {
-    const plan = await data(client, 'study_progress', { view: 'plan' });
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(plan.dueReviews).toBe(1);
     expect(reviews.dueNow).toBe(1);
     expect(plan.privateLessons).toEqual(duePrivate);
@@ -382,8 +382,8 @@ test('plan and reviews include duePrivateLessons in shared count and nextStep', 
     expect(`${plan.nextStep} ${reviews.nextStep}`).not.toMatch(/[:—–]/);
 
     courseDue = 2;
-    const combinedPlan = await data(client, 'study_progress', { view: 'plan' });
-    const combinedReviews = await data(client, 'study_progress', { view: 'reviews' });
+    const combinedPlan = await data(client, 'get_study_progress', { view: 'plan' });
+    const combinedReviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(combinedPlan.dueReviews).toBe(3);
     expect(combinedReviews.dueNow).toBe(3);
     expect(combinedPlan.nextStep).toContain('3');

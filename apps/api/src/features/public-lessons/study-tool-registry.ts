@@ -14,6 +14,10 @@ import type { StudyAccess } from './study-activity.js';
 import { guidedResult } from './tutoring.js';
 
 const outputs = {
+  start_quiz: z.union([lessonOutputs.start_lesson_quiz, assessmentOutputs.start_timed_quiz]),
+  get_quiz_status: z.union([lessonOutputs.start_lesson_quiz, assessmentOutputs.timed_quiz_status]),
+  finish_quiz: z.union([lessonOutputs.finish_lesson_quiz, assessmentOutputs.finish_timed_quiz]),
+  review_quiz: z.union([lessonOutputs.review_lesson_quiz, assessmentOutputs.review_timed_quiz]),
   ...activityOutputs,
   ...assessmentOutputs,
   ...courseworkOutputs,
@@ -76,11 +80,11 @@ export function studyTool(server: McpServer, access: StudyAccess) {
         outputSchema: z.object({ data: outputs[name] }) as z.ZodObject,
         annotations,
         _meta:
-          name === 'start_lesson_quiz'
+          name === 'start_quiz' || name === 'start_lesson_quiz'
             ? withAppUi(meta, 'ui://open-academy/quiz.html')
-            : name === 'next_activity'
+            : name === 'get_next_activity'
               ? withAppUi(meta, 'ui://open-academy/review.html')
-              : name === 'study_progress'
+              : name === 'get_study_progress'
                 ? withAppUi(meta, 'ui://open-academy/progress.html')
                 : meta,
       },

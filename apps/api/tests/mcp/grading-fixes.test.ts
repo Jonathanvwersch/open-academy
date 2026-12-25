@@ -125,7 +125,7 @@ test('submit_answer rejects a display label and grades the option id', async () 
     .returning();
   const client = await learner.open();
   try {
-    const review = await data(client, 'next_activity', { sessionId: session.id });
+    const review = await data(client, 'get_next_activity', { sessionId: session.id });
     const label = await call(client, 'submit_answer', { target: review.target, answer: 'A' });
     expect(label.isError).toBe(true);
     expect(textOf(label)).toContain('Valid option ids:');
@@ -223,7 +223,7 @@ test('private lessons accept letters, keep review progress, and show due reviews
       revision: revised.revision,
     });
 
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(reviews.privateLessons).toEqual([
       expect.objectContaining({
         id: saved.id,
@@ -235,7 +235,7 @@ test('private lessons accept letters, keep review progress, and show due reviews
     expect(reviews.nextStep).not.toContain('Nothing is due for review');
     expect(reviews.nextStep).toContain('open_draft');
     now = new Date('2026-06-01T23:20:00Z');
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expect(plan.privateLessons).toEqual([
       expect.objectContaining({ id: saved.id, overdue: true, next: 'open_draft' }),
     ]);
@@ -247,7 +247,7 @@ test('private lessons accept letters, keep review progress, and show due reviews
     });
     const held = await data(client, 'answer_private_lesson', { ...later, attempt: 1, option: 'A' });
     expect(held.correct).toBe(true);
-    const still = await data(client, 'study_progress', { view: 'reviews' });
+    const still = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(still.privateLessons.map((lesson: { id: string }) => lesson.id)).toEqual([saved.id]);
   } finally {
     await client.close();

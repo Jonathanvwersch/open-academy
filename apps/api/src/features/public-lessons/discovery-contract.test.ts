@@ -1,10 +1,13 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { AjvJsonSchemaValidator } from '@modelcontextprotocol/client/validators/ajv';
+import { McpServer } from '@modelcontextprotocol/server';
 import type { EngineLearner } from '@open-academy/engine';
 import { beforeEach, expect, test, vi } from 'vitest';
 import { pinFilteredDiscovery } from '../../../tests/mcp/filtered-discovery.fixture.js';
 import {
   guestToolNames,
+  legacyPublicToolNames,
+  legacyStudyToolNames,
   publicToolNames,
   signedInToolNames,
   studyToolNames,
@@ -62,60 +65,75 @@ async function unfiltered(access: 'guest' | 'signed-in', mode?: Parameters<typeo
   }
 }
 
+test.each(['public', 'guest', 'signed-in'] as const)(
+  '%s registers every canonical and historical tool',
+  async (access) => {
+    const register = vi.spyOn(McpServer.prototype, 'registerTool');
+    try {
+      await discover(access);
+      const registered = new Set(register.mock.calls.map(([name]) => name));
+      const expected =
+        access === 'public'
+          ? [...publicToolNames, ...legacyPublicToolNames]
+          : [...studyToolNames, ...legacyStudyToolNames];
+      expect(registered).toEqual(new Set(expected));
+      expect(registered.size).toBe(access === 'public' ? 8 : 78);
+    } finally {
+      register.mockRestore();
+    }
+  },
+);
+
 const coreTools = new Set([
-  'current_lesson',
+  'get_current_lesson',
   'get_started',
-  'next_activity',
+  'get_next_activity',
   'read_skill_map',
   'save_skill_diagnostic',
-  'study_progress',
+  'get_study_progress',
   'submit_answer',
-  'tutoring_memory',
+  'read_tutoring_memory',
   'update_skill_evidence',
 ]);
 
 const widgets = new Map([
-  ['start_lesson_quiz', 'ui://open-academy/quiz.html'],
-  ['next_activity', 'ui://open-academy/review.html'],
-  ['study_progress', 'ui://open-academy/progress.html'],
+  ['start_quiz', 'ui://open-academy/quiz.html'],
+  ['get_next_activity', 'ui://open-academy/review.html'],
+  ['get_study_progress', 'ui://open-academy/progress.html'],
 ]);
 
 // Keep the expected effects independent of the annotations used at registration.
 const reads = new Set([
   ...publicToolNames.filter((name) => name !== 'send_feedback'),
-  'review_lesson_quiz',
-  'review_timed_quiz',
+  'review_quiz',
   'read_project',
   'read_skill_map',
-  'tutoring_memory',
-  'published_course_outline',
+  'read_tutoring_memory',
+  'get_published_course_outline',
   'list_drafts',
   'open_draft',
-  'course_extension_context',
+  'get_course_extension_context',
   'preview_course',
   'export_course',
 ]);
 const writes = new Set(['send_feedback', 'get_practice_hint', 'start_quiz_followups']);
 const repeatableWrites = new Set([
   'hold_lesson_answer',
-  'placement_question',
+  'get_placement_question',
   'read_paper',
   'publish_course',
   'read_paper_page',
 ]);
 const repeatableUpdates = new Set([
   'choose_active_course',
-  'course_progress',
+  'get_course_progress',
   'update_study_settings',
   'set_course_enrollment',
   'course_readiness',
-  'study_progress',
-  'current_lesson',
-  'start_lesson_quiz',
-  'start_timed_quiz',
-  'timed_quiz_status',
-  'finish_timed_quiz',
-  'retake_timed_quiz',
+  'get_study_progress',
+  'get_current_lesson',
+  'start_quiz',
+  'get_quiz_status',
   'set_quiz_time',
   'end_session',
   'start_course',
@@ -169,7 +187,30 @@ function checkDiscovery(
     study ? 9 : 1,
   );
   let envelopes = 0;
-  for (const { name, title, description, annotations, _meta, outputSchema } of list.tools) {
+  for (const {
+    name,
+    title,
+    description,
+    annotations,
+    _meta,
+    inputSchema,
+    outputSchema,
+  } of list.tools) {
+    if (!study || signedInToolNames.some((visible) => visible === name)) {
+      expect(name).toMatch(
+        /^(advance|answer|build|choose|delete|end|enroll|explain|export|extend|finish|get|hold|list|open|practice|preview|publish|read|replan|review|save|send|set|sign|start|study|submit|update)(_[a-z]+)+$/,
+      );
+      for (const token of ['Use when', 'Do not use when', 'Returns'])
+        expect(description, name).toContain(token);
+      for (const [key, field] of Object.entries(inputSchema.properties ?? {})) {
+        expect(
+          (field as { description?: string }).description?.trim(),
+          `${name}.${key}`,
+        ).toBeTruthy();
+      }
+      for (const [, copy] of JSON.stringify(inputSchema).matchAll(/"description":"([^"]*)"/g))
+        expect(copy, name).not.toMatch(/[:—–]/);
+    }
     expect(annotations, name).toEqual(expectedAnnotations(name));
     expect(outputSchema, name).toMatchObject({ type: 'object', properties: expect.any(Object) });
     const properties = outputSchema?.properties as Record<string, unknown>;
@@ -205,27 +246,27 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
   '/api/mcp keeps all seven public tools and hints only get_started (%j)',
   async (mode) => {
     expect(checkDiscovery(await discover('public', mode), publicToolNames, false)).toEqual({
-      result: mode === 'legacy' ? 10_810 : 10_955,
-      tools: 10_800,
-      instructions: 2_269,
+      result: mode === 'legacy' ? 12_158 : 12_303,
+      tools: 12_148,
+      instructions: 2_274,
     });
   },
 );
 
 test.each(['legacy', { pin: '2026-07-28' }] as const)(
-  '/api/mcp/study filters SDK descriptors and supports full rollback (%j)',
+  '/api/mcp/study filters SDK descriptors and keeps aliases hidden during discovery rollback (%j)',
   async (mode) => {
     const full = await unfiltered('guest', mode);
     expect(await unfiltered('signed-in', mode)).toEqual(full);
-    expect(full.list.tools).toHaveLength(65);
+    expect(full.list.tools).toHaveLength(61);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 322_796 : 322_941,
-      tools: 322_786,
-      instructions: 5_988,
+      result: mode === 'legacy' ? 356_944 : 357_089,
+      tools: 356_934,
+      instructions: 5_984,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 53, 289_740],
-      ['signed-in', signedInToolNames, 56, 296_458],
+      ['guest', guestToolNames, 49, 322_520],
+      ['signed-in', signedInToolNames, 52, 330_466],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
@@ -236,7 +277,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true)).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_988,
+        instructions: 5_984,
       });
     }
   },
@@ -276,7 +317,9 @@ test('the SDK validates hidden tool inputs and rejects malformed learner output'
     const name = 'set_quiz_time';
     expect((await client.listTools()).tools.some((tool) => tool.name === name)).toBe(false);
     const call = (multiplier: number) => client.callTool({ name, arguments: { multiplier } });
-    expect(await call(6)).toMatchObject({
+    const invalid = await call(6);
+    expect(invalid.content).toMatchObject([{ text: expect.not.stringMatching(/[:—]/) }]);
+    expect(invalid).toMatchObject({
       isError: true,
       content: [{ text: expect.stringContaining('Invalid arguments for tool set_quiz_time') }],
     });
@@ -298,7 +341,7 @@ test.each(['guest', 'signed-in'] as const)(
   async (access) => {
     const { list, instructions } = await discover(access);
     const visible = new Set<string>(access === 'guest' ? guestToolNames : signedInToolNames);
-    const hidden = studyToolNames.filter((name) => !visible.has(name));
+    const hidden = legacyStudyToolNames.filter((name) => !visible.has(name));
     const references = new RegExp(`\\b(${hidden.join('|')})\\b`);
     expect(instructions).not.toMatch(references);
     for (const tool of list.tools) {
@@ -310,7 +353,7 @@ test.each(['guest', 'signed-in'] as const)(
 test('study discovery explains assessment and evidence requirements', async () => {
   const { list } = await discover('signed-in');
   const tools = new Map(list.tools.map((tool) => [tool.name, tool]));
-  for (const name of ['start_timed_quiz', 'retake_timed_quiz']) {
+  for (const name of ['start_quiz']) {
     expect(tools.get(name)?.description, name).toContain('confirmed');
     expect(tools.get(name)?.description, name).toContain('explicitly says they are ready');
   }
@@ -318,10 +361,16 @@ test('study discovery explains assessment and evidence requirements', async () =
   expect(tools.get('update_study_settings')?.description).toContain(
     'running quiz deadlines stay unchanged',
   );
-  expect(tools.get('course_progress')?.description).toMatch(/course.entrySkills.*demonstrated/);
-  expect(tools.get('study_progress')?.description).toMatch(/course_progress.*read_skill_map/);
+  expect(tools.get('get_course_progress')?.description).toMatch(/course.entrySkills.*demonstrated/);
+  expect(tools.get('get_study_progress')?.description).toMatch(
+    /get_course_progress.*read_skill_map/,
+  );
   expect(tools.get('update_skill_evidence')?.description).toContain('at that level or higher');
-  expect(tools.get('finish_timed_quiz')?.description).toContain(
+  expect(tools.get('get_quiz_status')?.description).toContain('quizAttemptId');
+  expect(tools.get('finish_quiz')?.description).toMatch(
+    /latest lesson attempt.*activityCompleted.*original activity/,
+  );
+  expect(tools.get('finish_quiz')?.description).toContain(
     'Before expiry, unanswered questions block finishing',
   );
 });

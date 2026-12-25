@@ -35,9 +35,12 @@ test('skills view returns an empty map and a start next step when nothing is sav
 
   const client = await openSkillsClient(learner, 'skills-empty-test');
   try {
-    const result = await client.callTool({ name: 'study_progress', arguments: { view: 'skills' } });
+    const result = await client.callTool({
+      name: 'get_study_progress',
+      arguments: { view: 'skills' },
+    });
     expect(result.isError).not.toBe(true);
-    const skills = await data(client, 'study_progress', { view: 'skills' });
+    const skills = await data(client, 'get_study_progress', { view: 'skills' });
     expect(skills).toMatchObject({
       kind: 'empty',
       skills: [],
@@ -86,7 +89,7 @@ test('skills view returns the latest standalone diagnostic when no course is act
 
   const client = await openSkillsClient(learner, 'skills-diagnostic-test');
   try {
-    const skills = await data(client, 'study_progress', { view: 'skills' });
+    const skills = await data(client, 'get_study_progress', { view: 'skills' });
     expect(skills).toMatchObject({
       kind: 'diagnostic',
       diagnosticId: diagnostic.diagnosticId,

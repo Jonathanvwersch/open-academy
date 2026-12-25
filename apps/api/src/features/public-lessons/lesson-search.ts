@@ -121,7 +121,7 @@ function searchHint(
   if (elsewhere) {
     return `No lessons matched ${topic}${inCourse}.${elsewhere} Close matches in ${courseId} are ${names}. ${offer}`;
   }
-  return `No lessons matched ${topic}${inCourse}. Close matches: ${names}. ${offer}`;
+  return `No lessons matched ${topic}${inCourse}. Close matches include ${names}. ${offer}`;
 }
 
 function joinList(items: readonly string[]) {

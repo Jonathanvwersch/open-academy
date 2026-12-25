@@ -112,7 +112,7 @@ test('passing a catalog lesson quiz names the next uncompleted lesson', async ()
   const client = await learner.open();
   try {
     await data(client, 'start_course', { courseId: 'fixture-course' });
-    let next = await data(client, 'next_activity', { lessonMode: 'check' });
+    let next = await data(client, 'get_next_activity', { lessonMode: 'check' });
     const { sessionId, activityId, conceptId } = next;
     expect(conceptId).toBe('vectors');
     const answerForStep = async (step: {
@@ -128,7 +128,7 @@ test('passing a catalog lesson quiz names the next uncompleted lesson', async ()
       }
       return answerFor(pack, step.question.id);
     };
-    for (let turn = 0; turn < 80 && next.next !== 'finish_lesson_quiz'; turn++) {
+    for (let turn = 0; turn < 80 && next.next !== 'finish_quiz'; turn++) {
       if (next.next === 'submit_answer') {
         const answer = await answerForStep(next);
         const result = await data(client, 'submit_answer', { target: next.target, answer });
@@ -157,16 +157,20 @@ test('passing a catalog lesson quiz names the next uncompleted lesson', async ()
           activityId,
           action: next.action,
         });
-      } else if (next.next === 'start_lesson_quiz') {
-        next = await data(client, 'start_lesson_quiz', { conceptId, activityId });
+      } else if (next.next === 'start_quiz') {
+        next = await data(client, 'start_quiz', {
+          quiz: { kind: 'lesson', conceptId, activityId },
+        });
         continue;
       } else {
         throw new Error(`Unexpected lesson step ${next.next}`);
       }
-      next = await data(client, 'next_activity', { sessionId, lessonMode: 'check' });
+      next = await data(client, 'get_next_activity', { sessionId, lessonMode: 'check' });
     }
-    expect(next.next).toBe('finish_lesson_quiz');
-    const completed = await data(client, 'finish_lesson_quiz', { conceptId, activityId });
+    expect(next.next).toBe('finish_quiz');
+    const completed = await data(client, 'finish_quiz', {
+      quiz: { kind: 'lesson', conceptId, activityId },
+    });
     expect(completed.activityCompleted).toBe(true);
     expect(completed.nextLesson).toMatchObject({
       conceptId: 'derivatives',
@@ -174,7 +178,7 @@ test('passing a catalog lesson quiz names the next uncompleted lesson', async ()
     });
     expect(completed.nextLesson.title).toBeTruthy();
     expect(completed.nextStep).toContain(completed.nextLesson.title);
-    expect(completed.next).toBe('next_activity');
+    expect(completed.next).toBe('get_next_activity');
     expect(completed.nextStep).not.toMatch(/[:—–]/);
     expect((await call(client, 'finish_lesson_quiz', { conceptId, activityId })).isError).not.toBe(
       true,

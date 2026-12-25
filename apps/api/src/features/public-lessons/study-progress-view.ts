@@ -415,7 +415,7 @@ function progressNextStep(result: EngineResult) {
     return 'No courses are started yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.';
   }
   if (topicsTotal && numberField(result.body, 'topicsDone') === topicsTotal) {
-    return 'You finished all your topics. Call course_progress to choose what to study next.';
+    return 'You finished all your topics. Call get_course_progress to choose what to study next.';
   }
   return genericNextStep.progress;
 }

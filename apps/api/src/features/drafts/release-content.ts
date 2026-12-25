@@ -11,8 +11,13 @@ import { courseEnrollments, courseReleases, users } from '../../db/schema.js';
 import { DraftError } from './library.js';
 
 export const releaseReference = z.object({
-  id: z.uuid(),
-  version: z.coerce.number().int().positive().max(2147483647),
+  id: z.uuid().describe('Release ID from the shared course link.'),
+  version: z.coerce
+    .number()
+    .int()
+    .positive()
+    .max(2147483647)
+    .describe('Published version from the same link.'),
 });
 
 const releaseCoursePrefix = /^published-([0-9a-f-]{36})-([0-9]+)--/;

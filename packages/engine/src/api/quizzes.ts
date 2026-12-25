@@ -13,6 +13,7 @@ export interface QuizPayload {
   deadline: string;
   serverNow: string;
   totalItems: number;
+  unanswered: number;
   expired: boolean;
   retake: boolean;
   question: { position: number; number: number; exercise: ClientExercise } | null;

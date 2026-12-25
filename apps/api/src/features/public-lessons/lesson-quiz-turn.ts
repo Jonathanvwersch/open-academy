@@ -20,6 +20,7 @@ export function lessonQuizTurn(quiz: LessonQuiz, ref: LessonQuizRef) {
     ...ref,
     quizAttemptId: quiz.attemptId,
     totalQuestions: quiz.items.length,
+    unanswered: items.filter(({ item }) => !item.answered).length,
     answersEditable: true,
     savedAnswers: items
       .filter(({ item }) => item.answered && !item.locked)
@@ -43,7 +44,8 @@ export function lessonQuizTurn(quiz: LessonQuiz, ref: LessonQuizRef) {
         ...summary,
         stage: 'lesson_quiz_finished' as const,
         upNext: null,
-        next: 'finish_lesson_quiz' as const,
+        next: 'finish_quiz' as const,
+        arguments: { quiz: { kind: 'lesson' as const, ...ref } },
       };
 }
 

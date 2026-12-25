@@ -240,13 +240,13 @@ const map = z.object({
 export const progressOutputs = {
   choose_active_course: selection,
   start_course: selection.extend({ method: z.literal('beginning') }),
-  course_progress: z.union([catalog, detail.extend(continuation)]),
+  get_course_progress: z.union([catalog, detail.extend(continuation)]),
   course_readiness: detail,
   update_study_settings: settings,
   set_quiz_time: settings,
   set_course_enrollment: z.object({ id: z.string(), status: z.enum(['active', 'paused']) }),
   set_study_focus: z.object({ focusSubjectId: z.string().nullable() }),
-  study_progress: z.union([
+  get_study_progress: z.union([
     catalog,
     ...[plan, reviews, progress, week, map, settings, skillMap].map((view) =>
       view.extend({ ...savedWork, nextStep, next: next.optional(), arguments: args.optional() }),

@@ -33,7 +33,7 @@ function renderCourse(
    }
    ${pack.courses.map(
      (course) => html`<section><h2>${course.title}</h2><p>${course.description}</p>
-     ${course.entrySkills?.length ? html`<p>Before you start, you should be able to:</p><ul>${course.entrySkills.map((skill) => html`<li>${skill.skill}</li>`)}</ul>` : ''}
+     ${course.entrySkills?.length ? html`<p>Check these skills before you start.</p><ul>${course.entrySkills.map((skill) => html`<li>${skill.skill}</li>`)}</ul>` : ''}
      ${releaseId ? html`<form method="post" action="/api/course-releases/${releaseId}/${revision}/enroll/${course.id}"><button type="submit">Take this course</button></form>` : ''}
      ${course.units.map(
        (unit) => html`<h2>${unit.title}</h2>

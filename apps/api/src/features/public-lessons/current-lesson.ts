@@ -64,7 +64,7 @@ export async function currentLesson(
   }
 
   const ref = { sessionId, activityId, conceptId, title };
-  if (run?.quiz.current) return ok({ ...ref, stage: 'lesson_quiz', next: 'next_activity' });
+  if (run?.quiz.current) return ok({ ...ref, stage: 'lesson_quiz', next: 'get_next_activity' });
 
   const activeIndex = points.findIndex(({ id }) => id === run?.currentPointId);
   const currentStep = activeIndex >= 0 ? activeIndex + 1 : run ? null : 1;

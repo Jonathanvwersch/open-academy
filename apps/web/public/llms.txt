@@ -11,7 +11,7 @@ Reading public lessons without an account uses https://app.openacademy.dev/api/m
 ## Course authoring
 
 - [Create a course pack](/docs/first-course.md) with Markdown instructions for planning prerequisites, writing lessons and practice questions, validating the pack, and previewing it locally.
-- [Build a course with a connected AI](/docs#build) through a guest or signed-in study connection. A guest can save course drafts. Publishing needs a signed-in account, and a first sign-in keeps those drafts. Read the connector resource `academy://guides/build-a-course`, or call the `course_authoring_guide` tool when your client cannot read MCP resources. Call `delete_draft` to permanently delete a private lesson or course draft you no longer need.
+- [Build a course with a connected AI](/docs#build) through a guest or signed-in study connection. A guest can save course drafts. Publishing needs a signed-in account, and a first sign-in keeps those drafts. Read the connector resource `academy://guides/build-a-course`, or call the `read_course_authoring_guide` tool when your client cannot read MCP resources. Call `delete_draft` to permanently delete a private lesson or course draft you no longer need.
 
 ## Study
 
