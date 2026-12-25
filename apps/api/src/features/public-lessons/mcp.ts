@@ -1,6 +1,7 @@
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import type { ContentIndex } from '@open-academy/engine';
 import { z } from 'zod';
+import { env } from '../../config.js';
 import { unknownPublicCourseMessage } from '../../content/messages.js';
 import type { Database } from '../../db/client.js';
 import { registerAppResources } from '../mcp-apps/resources.js';
@@ -21,6 +22,7 @@ import { readPublicLesson } from './read-public-lesson.js';
 import { registerSignUpTool } from './sign-up.js';
 import { registerSkillTools } from './skill-tools.js';
 import type { StudyAccess } from './study-activity.js';
+import { filterStudyDiscovery } from './study-discovery.js';
 import { registerTutoringMemoryTools } from './study-memory-tools.js';
 import { registerStudyTools } from './study-tools.js';
 import { enrichUnknownToolResponse } from './tool-not-found.js';
@@ -113,6 +115,7 @@ export function createPublicLessonsMcp(
   const toolNames: string[] = [];
   const handler = createMcpHandler(
     () => {
+      const filtered = study && env.ACADEMY_MCP_FILTERED_DISCOVERY;
       const server = new McpServer(
         {
           name: 'open-academy',
@@ -132,13 +135,14 @@ export function createPublicLessonsMcp(
           instructions: study ? studyServerInstructions : guestServerInstructions,
           // With no push notifications, the SDK acknowledges an empty filter and closes the stream.
           capabilities: {
-            tools: { listChanged: false },
+            tools: filtered ? undefined : { listChanged: false },
             resources: { listChanged: false, subscribe: false },
             prompts: { listChanged: false },
           },
         },
       );
-      configureToolDiscovery(server, toolNames);
+      const discovery = filtered ? filterStudyDiscovery(server, signedIn) : undefined;
+      configureToolDiscovery(server, toolNames, discovery?.visible);
       const security = {
         securitySchemes: study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
       };
@@ -365,6 +369,7 @@ export function createPublicLessonsMcp(
         registerSkillTools(server, study);
         registerTutoringMemoryTools(server, study);
       }
+      discovery?.install();
       return server;
     },
     {
@@ -397,11 +402,15 @@ const alwaysLoad = new Set([
   'submit_answer',
 ]);
 
-function configureToolDiscovery(server: McpServer, names: string[]) {
+function configureToolDiscovery(
+  server: McpServer,
+  names: string[],
+  visible?: (name: string) => boolean,
+) {
   const register = server.registerTool.bind(server);
   server.registerTool = ((...args: Parameters<McpServer['registerTool']>) => {
     const name = args[0];
-    if (typeof name === 'string' && !names.includes(name)) names.push(name);
+    if (!names.includes(name) && (!visible || visible(name))) names.push(name);
     if (alwaysLoad.has(name)) {
       const config = args[1];
       args[1] = { ...config, _meta: { ...config._meta, 'anthropic/alwaysLoad': true } };

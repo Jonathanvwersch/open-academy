@@ -129,10 +129,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
       idempotentHint: false,
       openWorldHint: false,
     });
-    expect(tools.find((tool) => tool.name === 'placement_unknown')?.annotations).toMatchObject({
-      readOnlyHint: false,
-      destructiveHint: true,
-    });
+    expect(tools.some((tool) => tool.name === 'placement_unknown')).toBe(false);
     expect(tools.find((tool) => tool.name === 'update_skill_evidence')?.annotations).toEqual({
       readOnlyHint: false,
       destructiveHint: true,
@@ -149,10 +146,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
         destructiveHint: true,
       },
     );
-    expect(tools.find((tool) => tool.name === 'submit_project')?.annotations).toMatchObject({
-      readOnlyHint: false,
-      destructiveHint: true,
-    });
+    expect(tools.some((tool) => tool.name === 'submit_project')).toBe(false);
     expect(tools.find((tool) => tool.name === 'save_skill_diagnostic')?.annotations).toMatchObject({
       readOnlyHint: false,
       destructiveHint: true,

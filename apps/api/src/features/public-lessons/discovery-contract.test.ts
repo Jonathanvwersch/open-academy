@@ -1,11 +1,19 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { AjvJsonSchemaValidator } from '@modelcontextprotocol/client/validators/ajv';
+import type { EngineLearner } from '@open-academy/engine';
 import { expect, test, vi } from 'vitest';
-import { publicToolNames, studyToolNames } from '../../../tests/mcp/tool-names.fixture.js';
+import {
+  guestToolNames,
+  publicToolNames,
+  signedInToolNames,
+  studyToolNames,
+} from '../../../tests/mcp/tool-names.fixture.js';
 import { toolSelectionEvals } from '../../../tests/mcp/tool-selection-evals.fixture.js';
 import { createApp } from '../../app.js';
+import { env, envSchema } from '../../config.js';
 import type { Database } from '../../db/client.js';
 import * as authorization from './authorization.js';
+import { createPublicLessonsMcp } from './mcp.js';
 
 async function discover(
   access: 'public' | 'guest' | 'signed-in',
@@ -38,6 +46,16 @@ async function discover(
   } finally {
     identity.mockRestore();
     await client.close();
+  }
+}
+
+async function unfiltered(access: 'guest' | 'signed-in', mode?: Parameters<typeof discover>[1]) {
+  const previous = env.ACADEMY_MCP_FILTERED_DISCOVERY;
+  try {
+    env.ACADEMY_MCP_FILTERED_DISCOVERY = envSchema.shape.ACADEMY_MCP_FILTERED_DISCOVERY.parse('0');
+    return await discover(access, mode);
+  } finally {
+    env.ACADEMY_MCP_FILTERED_DISCOVERY = previous;
   }
 }
 
@@ -143,7 +161,7 @@ function checkDiscovery(
   expect(instructions).toContain('Start quick Socratic tutoring');
   expect(instructions).not.toMatch(/[:—–]/);
   expect(list.tools.map(({ name }) => name).sort()).toEqual(names);
-  expect(list.tools).toHaveLength(study ? 65 : 7);
+  expect(list.tools).toHaveLength(names.length);
   expect(list.tools.filter((tool) => tool._meta?.['anthropic/alwaysLoad'])).toHaveLength(
     study ? 9 : 1,
   );
@@ -170,7 +188,7 @@ function checkDiscovery(
     expect(_meta?.ui, name).toEqual(uri ? { resourceUri: uri } : undefined);
     expect(_meta?.['ui/resourceUri'], name).toBe(uri);
   }
-  expect(envelopes).toBe(study ? 58 : 0);
+  expect(envelopes).toBe(names.length - publicToolNames.length);
   // UTF-8 bytes of the compact tools/list result (excluding JSON-RPC framing),
   // the tools array alone for comparison with audit dumps, and the raw instructions.
   return {
@@ -192,18 +210,85 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
 );
 
 test.each(['legacy', { pin: '2026-07-28' }] as const)(
-  '/api/mcp/study preserves all 65 tools, OAuth and widgets with nine preload hints (%j)',
+  '/api/mcp/study filters SDK descriptors and supports full rollback (%j)',
   async (mode) => {
-    const guest = await discover('guest', mode);
-    const account = await discover('signed-in', mode);
-    expect(account).toEqual(guest);
-    expect(checkDiscovery(guest, studyToolNames, true)).toEqual({
+    const full = await unfiltered('guest', mode);
+    expect(await unfiltered('signed-in', mode)).toEqual(full);
+    expect(full.list.tools).toHaveLength(65);
+    expect(checkDiscovery(full, studyToolNames, true)).toEqual({
       result: mode === 'legacy' ? 322_683 : 322_828,
       tools: 322_673,
       instructions: 5_940,
     });
+    for (const [access, names, count, bytes] of [
+      ['guest', guestToolNames, 53, 289_627],
+      ['signed-in', signedInToolNames, 56, 296_345],
+    ] as const) {
+      const filtered = await discover(access, mode);
+      expect(filtered.list.tools).toHaveLength(count);
+      const visible = new Set<string>(names);
+      expect(filtered.list.tools).toStrictEqual(
+        full.list.tools.filter(({ name }) => visible.has(name)),
+      );
+      expect(checkDiscovery(filtered, names, true)).toEqual({
+        result: bytes + (mode === 'legacy' ? 10 : 155),
+        tools: bytes,
+        instructions: 5_940,
+      });
+    }
   },
 );
+
+test('study filtering defaults on and accepts only the documented switch values', () => {
+  const flag = envSchema.shape.ACADEMY_MCP_FILTERED_DISCOVERY;
+  expect(flag.parse(undefined)).toBe(true);
+  expect(flag.parse('1')).toBe(true);
+  expect(flag.parse('0')).toBe(false);
+  expect(flag.safeParse('false').success).toBe(false);
+});
+
+test('the SDK validates hidden tool inputs and rejects malformed learner output', async () => {
+  const saveSettings = vi.fn(async () => ({ status: 200, body: { unrelated: true } }));
+  const server = createPublicLessonsMcp(
+    async () => {
+      throw new Error('Unexpected library lookup');
+    },
+    {
+      study: {
+        learner: () => ({ saveSettings }) as unknown as EngineLearner,
+        activeQuiz: async () => undefined,
+        readPaperPage: async () => {
+          throw new Error('Unexpected paper lookup');
+        },
+      },
+    },
+  );
+  const client = new Client({ name: 'validation-test', version: '1.0' });
+  try {
+    await client.connect(
+      new StreamableHTTPClientTransport(new URL('http://localhost/api/mcp/study'), {
+        fetch: (input, init) => server.fetch(new Request(input, init)),
+      }),
+    );
+    const name = 'set_quiz_time';
+    expect((await client.listTools()).tools.some((tool) => tool.name === name)).toBe(false);
+    const call = (multiplier: number) => client.callTool({ name, arguments: { multiplier } });
+    expect(await call(6)).toMatchObject({
+      isError: true,
+      content: [{ text: expect.stringContaining('Invalid arguments for tool set_quiz_time') }],
+    });
+    expect(saveSettings).not.toHaveBeenCalled();
+    expect(await call(2)).toMatchObject({
+      isError: true,
+      content: [
+        { text: expect.stringContaining('Invalid structured content for tool set_quiz_time') },
+      ],
+    });
+    expect(saveSettings).toHaveBeenCalledOnce();
+  } finally {
+    await client.close();
+  }
+});
 
 test('study discovery explains assessment and evidence requirements', async () => {
   const { list } = await discover('signed-in');
@@ -228,7 +313,7 @@ test('study discovery explains assessment and evidence requirements', async () =
 });
 
 test('offline routing cases reference only tools in the study registry', async () => {
-  const { list } = await discover('signed-in');
+  const { list } = await unfiltered('signed-in');
   const names = new Set(list.tools.map(({ name }) => name));
   const ids = new Set<string>();
   expect(toolSelectionEvals.length).toBeGreaterThan(0);
@@ -245,7 +330,7 @@ test('offline routing cases reference only tools in the study registry', async (
 });
 
 test('study contracts reject unrelated payloads and accept nullable grading evidence', async () => {
-  const { list } = await discover('guest');
+  const { list } = await unfiltered('guest');
   const validator = new AjvJsonSchemaValidator();
   for (const { name, outputSchema } of list.tools) {
     if (!outputSchema) throw new Error(name);

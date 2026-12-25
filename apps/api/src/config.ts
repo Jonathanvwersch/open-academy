@@ -46,6 +46,10 @@ export const envSchema = z.object({
     .url()
     .default('postgres://academy:academy@localhost:5433/academy_test'),
   PORT: z.coerce.number().int().positive().default(3001),
+  ACADEMY_MCP_FILTERED_DISCOVERY: z
+    .enum(['0', '1'])
+    .default('1')
+    .transform((value) => value === '1'),
   ACADEMY_MCP_ORIGIN: z
     .url()
     .refine((value) => {

@@ -60,19 +60,18 @@ test('course readiness normalizes a course id and points unknown courses to list
     expect(diagnostic).toContain(
       'skillIds, topicId, and courseId are lowercase kebab-case, such as activation-functions.',
     );
-    const readiness = tools.find((tool) => tool.name === 'course_readiness')?.description ?? '';
+    expect(tools.some((tool) => tool.name === 'course_readiness')).toBe(false);
     const courseProgress = tools.find((tool) => tool.name === 'course_progress')?.description ?? '';
     const studyProgress = tools.find((tool) => tool.name === 'study_progress')?.description ?? '';
-    for (const description of [readiness, courseProgress, studyProgress]) {
+    for (const description of [courseProgress, studyProgress]) {
       expect(description).toContain('An enrollment with no work started appears as enrolled.');
       expect(description).toContain('initialize enrollments');
     }
-    expect(readiness).toContain('entry skills');
     expect(courseProgress).toContain('recommended next lesson');
     expect(studyProgress).toContain('reviews for due work');
-    expect(
-      `${evidence} ${readiness} ${courseProgress} ${studyProgress} ${unknownCourseMessage}`,
-    ).not.toMatch(/[:—–]/);
+    expect(`${evidence} ${courseProgress} ${studyProgress} ${unknownCourseMessage}`).not.toMatch(
+      /[:—–]/,
+    );
 
     for (const courseId of ['LLM-Inference', ' llm-inference', 'llm-inference ']) {
       const ready = await data(client, 'course_readiness', { courseId });

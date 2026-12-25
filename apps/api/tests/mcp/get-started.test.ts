@@ -55,9 +55,7 @@ test('the study route returns get_started from tools/list, prompts/list and prom
         destructiveHint: true,
       },
     );
-    expect(tools.find((tool) => tool.name === 'submit_project')?.annotations).toMatchObject({
-      destructiveHint: true,
-    });
+    expect(tools.some((tool) => tool.name === 'submit_project')).toBe(false);
     expect(tools.find((tool) => tool.name === 'save_skill_diagnostic')?.annotations).toMatchObject({
       destructiveHint: true,
     });
