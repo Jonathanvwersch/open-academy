@@ -326,6 +326,7 @@ export async function readSkillMap(
   content: ContentIndex,
   body: unknown,
   activeCourseId?: string | null,
+  emptyOnMissing = false,
 ): Promise<SkillMapPayload> {
   const input = readSkillMapInput.safeParse(normalizeCourseIdInput(body ?? {}));
   if (!input.success)
@@ -337,10 +338,16 @@ export async function readSkillMap(
   }
   if (input.data.topic) {
     const match = await findTopicDiagnostic(store, userId, input.data.topic);
+    if (!match && emptyOnMissing) return emptySkillMap(input.data.topic);
     if (!match) throw new SkillDiagnosticError('No skill diagnostic for that topic.');
     return view(match.id, match.state);
   }
   const courseId = input.data.courseId ?? activeCourseId ?? undefined;
+  if (courseId && emptyOnMissing && input.data.courseId) {
+    const course = content.coursesById.get(courseId);
+    const map = course && (await courseSkillMap(store, userId, content, courseId));
+    return map?.skills.length ? map : { ...emptySkillMap(course?.title ?? courseId), courseId };
+  }
   if (courseId) return courseSkillMap(store, userId, content, courseId);
   const latest = await latestSkillDiagnostic(store, userId);
   return latest ? view(latest.id, latest.state) : emptySkillMap();
@@ -410,10 +417,10 @@ async function skillDiagnostics(store: PlacementReviewStore, userId: string) {
   });
 }
 
-function emptySkillMap(): SkillMapPayload {
+function emptySkillMap(topic = 'No skill map yet'): SkillMapPayload {
   return {
     kind: 'empty',
-    topic: 'No skill map yet',
+    topic,
     map: '',
     skills: [],
     teachFirst: [],

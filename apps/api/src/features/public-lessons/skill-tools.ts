@@ -85,7 +85,7 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
   tool(
     'read_skill_map',
     'Read a skill map',
-    'Use when checking prior knowledge without testing. Returns a course, diagnostic or empty skill map. Pass diagnosticId for a saved quick session, topic for a matching diagnostic or courseId for a course skill map. Omit every argument to read the active course, or the latest saved diagnostic when no course is active. An empty map is returned when nothing is saved yet. Use the same scale as a quick session. 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, 5 can teach it or handle an edge case. Course IDs ignore case and surrounding spaces. Do not use when checking course completion. Use get_course_progress.',
+    'Use when checking prior knowledge without testing. Returns a course, diagnostic or empty skill map. Pass diagnosticId for a saved quick session, topic for a matching diagnostic or courseId for a course skill map. Omit every argument to read the active course, or the latest saved diagnostic when no course is active. An empty map is returned when nothing is saved yet for a topic or course. An unknown diagnosticId returns an error. Use the same scale as a quick session. 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, 5 can teach it or handle an edge case. Course IDs ignore case and surrounding spaces. Do not use when checking course completion. Use get_course_progress.',
     z.strictObject({
       diagnosticId: z
         .uuid()
@@ -111,9 +111,11 @@ export function registerSkillTools(server: McpServer, access: StudyAccess) {
     read,
     async (learner, query) =>
       presentSkillMapResult(
-        await learner.readSkillMap(
-          query.courseId ? { ...query, courseId: query.courseId.trim().toLowerCase() } : query,
-        ),
+        await learner.readSkillMap({
+          ...query,
+          courseId: query.courseId?.trim().toLowerCase(),
+          emptyOnMissing: true,
+        }),
       ),
   );
 }

@@ -227,7 +227,7 @@ export function createApp(deps: {
                 duePrivateLessons: () =>
                   draftLibrary({ ...drafts, origin }).dueLessons(identity.timeZone),
                 readPrivateLesson: (id) => draftLibrary(drafts).readLesson(id),
-                listDrafts: () => draftLibrary({ ...drafts, origin }).list(),
+                listDrafts: (seriesId) => draftLibrary({ ...drafts, origin }).list(seriesId),
                 openPrivateLessons: () => draftLibrary({ ...drafts, origin }).openLessons(),
               },
               extend: (server) => registerDraftTools(server, drafts, origin, studyBase),

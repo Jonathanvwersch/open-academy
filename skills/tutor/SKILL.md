@@ -22,7 +22,7 @@ If they asked a one-off question such as `what is X`, `explain X`, or `how do I 
 2. If they pasted a `save state` block or said `resume from`, import that block before any new diagnostic.
 3. If they asked to study their notes, use those notes as the source. After the map is saved, keep the lesson with `save_private_lesson` so it can come back for review.
 4. For a named topic, call `read_skill_map` with `topic` set to the topic name. Resume any saved map using its `diagnosticId`.
-5. Start a fresh diagnostic only if the lookup reports “No skill diagnostic for that topic.”
+5. Start a fresh diagnostic only if the lookup returns an empty map.
 
 Use `read_skill_map` for saved skills and `get_course_progress` to compare courses. Pass `courseId` to `get_course_progress` for prerequisites and evidence.
 

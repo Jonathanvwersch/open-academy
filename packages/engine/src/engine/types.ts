@@ -66,6 +66,7 @@ export type EngineOperation =
   | { kind: 'updateSkillEvidence'; body: unknown }
   | {
       kind: 'readSkillMap';
+      emptyOnMissing?: boolean;
       diagnosticId?: string;
       courseId?: string;
       topic?: string;

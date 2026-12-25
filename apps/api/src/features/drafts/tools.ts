@@ -12,6 +12,7 @@ import {
   learnerCourseExtensions,
   resolveCourse,
 } from './course-extensions.js';
+import { draftFilters, draftPage, pageFields } from './draft-list.js';
 import { guestAuthoringMessage, guestPublishMessage } from './guest-access.js';
 import { type DraftAccess, DraftError, draftLibrary } from './library.js';
 import {
@@ -27,6 +28,7 @@ class DraftResponse {
   constructor(
     readonly data: unknown,
     readonly option: { webOption?: string } = {},
+    readonly metadata?: ReturnType<typeof draftPage>['metadata'],
   ) {}
 }
 
@@ -64,21 +66,25 @@ export function registerDraftTools(
         title,
         description,
         inputSchema: schema as z.ZodObject,
-        outputSchema: z.object({ data: draftOutputs[name] }) as z.ZodObject,
+        outputSchema: z.object({
+          data: draftOutputs[name],
+          ...(name === 'list_drafts' ? pageFields : {}),
+        }) as z.ZodObject,
         annotations,
         _meta: { securitySchemes: [{ type: 'oauth2', scopes: ['study'] }] },
       },
       async (args) => {
         try {
           const result = await run(args as z.output<T>);
-          const { data, option } =
+          const { data, option, metadata } =
             result instanceof DraftResponse ? result : new DraftResponse(result);
           return {
             content: [
               { type: 'text' as const, text: JSON.stringify(data) },
+              ...(metadata ? [{ type: 'text' as const, text: JSON.stringify(metadata) }] : []),
               ...(option.webOption ? [{ type: 'text' as const, text: option.webOption }] : []),
             ],
-            structuredContent: { data },
+            structuredContent: { data, ...metadata },
           };
         } catch (error) {
           return {
@@ -135,10 +141,13 @@ export function registerDraftTools(
   tool(
     'list_drafts',
     'List saved work',
-    'Use when finding saved private lessons and course drafts. Returns titles, kinds, IDs and revisions. Do not use when reading source files. Use open_draft. Check lesson review dates, series and published course versions. Use preview_course for a rendered course outline.',
-    z.strictObject({}),
+    'Use when finding saved private lessons and course drafts. Returns up to 40 drafts by default with IDs, revisions, total, hasMore and nextOffset. Pass nextOffset as offset. Omit filters for series counts or pass seriesId for ordered lessons. Do not use when reading source files. Use open_draft.',
+    draftFilters,
     read,
-    () => library.list(),
+    async (filters) => {
+      const { data, metadata } = draftPage(await library.list(filters.seriesId), filters);
+      return new DraftResponse(data, {}, metadata);
+    },
   );
   tool(
     'open_draft',

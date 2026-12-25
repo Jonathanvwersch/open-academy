@@ -1,12 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { localDateKey, relinkSkillDiagnostic } from '@open-academy/engine';
 import { parseCourses } from '@open-academy/engine/node';
-import { and, asc, eq, inArray, max, sql } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
 import { boundGeneratedFile, courseFromLesson, courseFromLessons } from './course-from-lesson.js';
 import { courseDraftIssues, courseDraftNextStep, formatValidationIssues } from './course-issues.js';
+import { checkPosition, DraftError, seriesForBuild } from './draft-conflicts.js';
+import { listDrafts } from './draft-list.js';
 import { guestPublishMessage } from './guest-access.js';
 import { refreshSeriesSkills, skillDiagnostics, snapshot } from './lesson-diagnostics.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
@@ -24,7 +26,7 @@ import {
   privateLesson,
 } from './schemas.js';
 
-export class DraftError extends Error {}
+export { DraftError } from './draft-conflicts.js';
 
 function checkPackSize(files: Record<string, string>) {
   if (Object.keys(files).length > 300 || JSON.stringify(files).length > 1_000_000)
@@ -84,10 +86,11 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
     document: unknown,
     id?: string,
     revision?: number,
+    writer: Pick<Database, 'insert' | 'update'> = db,
   ) {
     const fields = { kind, title: name, document };
     const rows = id
-      ? await db
+      ? await writer
           .update(courseDrafts)
           .set({
             ...fields,
@@ -98,7 +101,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
             and(own(id), eq(courseDrafts.kind, kind), eq(courseDrafts.revision, revision ?? 0)),
           )
           .returning({ id: courseDrafts.id, revision: courseDrafts.revision })
-      : await db
+      : await writer
           .insert(courseDrafts)
           .values({ ...fields, userId })
           .returning({ id: courseDrafts.id, revision: courseDrafts.revision });
@@ -165,28 +168,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
     if (issues.length) throw new DraftError(formatValidationIssues(issues));
   }
   return {
-    list: () =>
-      db
-        .select({
-          id: courseDrafts.id,
-          title: courseDrafts.title,
-          kind: courseDrafts.kind,
-          revision: courseDrafts.revision,
-          createdAt: courseDrafts.createdAt,
-          dueAt: courseDrafts.dueAt,
-          objective: sql<string | null>`${courseDrafts.document}->>'objective'`,
-          series: sql<
-            z.infer<typeof privateLesson>['series'] | null
-          >`${courseDrafts.document}->'series'`,
-          publishedVersion: max(courseReleases.version),
-        })
-        .from(courseDrafts)
-        .leftJoin(courseReleases, eq(courseReleases.draftId, courseDrafts.id))
-        .where(
-          and(eq(courseDrafts.userId, userId), inArray(courseDrafts.kind, ['lesson', 'course'])),
-        )
-        .groupBy(courseDrafts.id)
-        .orderBy(asc(courseDrafts.title)),
+    list: (series?: string) => listDrafts(db, userId, series),
     async dueLessons(timeZone: string) {
       const today = localDateKey(now(), timeZone);
       const rows = await db
@@ -269,7 +251,12 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
         const { skillMap: _skillMap, ...withoutMap } = lesson;
         lesson = withoutMap;
       }
-      return save('lesson', lesson.title, lesson, id, revision);
+      const series = lesson.series;
+      if (!series) return save('lesson', lesson.title, lesson, id, revision);
+      return db.transaction(async (tx) => {
+        await checkPosition(tx, userId, series, id);
+        return save('lesson', lesson.title, lesson, id, revision, tx);
+      });
     },
     async answer(id: string, revision: number, attempt: number, option: number | string) {
       const draft = await get(id);
@@ -331,25 +318,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
       };
     },
     async fromSeries(seriesId: string) {
-      const rows = await db
-        .select({ id: courseDrafts.id, document: courseDrafts.document })
-        .from(courseDrafts)
-        .where(
-          and(
-            eq(courseDrafts.userId, userId),
-            eq(courseDrafts.kind, 'lesson'),
-            sql`${courseDrafts.document}->'series'->>'id' = ${seriesId}`,
-          ),
-        )
-        .orderBy(
-          sql`(${courseDrafts.document}->'series'->>'position')::bigint`,
-          courseDrafts.createdAt,
-          courseDrafts.id,
-        );
-      const lessons = rows.map(({ id, document }) => ({
-        id,
-        lesson: privateLesson.parse(document),
-      }));
+      const lessons = await seriesForBuild(db, userId, seriesId);
       const title = lessons[0]?.lesson.series?.title;
       if (!title) throw new DraftError('No private lessons found for this series.');
       await refreshSeriesSkills(db, userId, lessons);
