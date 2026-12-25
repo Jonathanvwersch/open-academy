@@ -9,6 +9,15 @@ function courseOrder(content: ContentIndex) {
   return content.curriculum?.courses ?? content.courses.map(({ id }) => id);
 }
 
+export function selectedStudyCourse(
+  studyCourseIds: readonly string[],
+  activeCourseId: string | null,
+) {
+  return activeCourseId && studyCourseIds.includes(activeCourseId)
+    ? activeCourseId
+    : (studyCourseIds[0] ?? activeCourseId);
+}
+
 export function activeStudyCourseIds(content: ContentIndex, enrollments: readonly Enrollment[]) {
   const active = new Set(
     enrollments.filter(({ status }) => status === 'active').map(({ courseId }) => courseId),

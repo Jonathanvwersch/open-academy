@@ -39,7 +39,7 @@ export type EngineOperation =
   | { kind: 'setFocus'; body: unknown }
   | { kind: 'restartTopic'; conceptId: string }
   | { kind: 'setEnrollment'; courseId: string; body: unknown }
-  | { kind: 'startCourse'; courseId?: string; body: unknown }
+  | { kind: 'startCourse'; courseId?: string; body: unknown; makeActive?: boolean }
   | { kind: 'createSession'; body: unknown; resume?: boolean }
   | { kind: 'session'; sessionId: string }
   | { kind: 'replanSession'; sessionId: string; body?: Record<string, unknown> }

@@ -46,6 +46,23 @@ async function createSessionRequest(request: EngineRequest, input: unknown) {
     const review = await existingReview(request, body.data.reviewFromSessionId);
     if (review) return review;
   }
+  const user = await repo.user();
+  const prefs = user?.prefs ?? {};
+  const { nextStudyCourseId, ...remainingPrefs } = prefs;
+  const useSelection =
+    typeof nextStudyCourseId === 'string' &&
+    !body.data.requestedReviews &&
+    !body.data.focusConceptId;
+  // The request may have loaded its releases before enrollment acquired the learner lock.
+  if (
+    useSelection &&
+    nextStudyCourseId === user?.activeCourseId &&
+    !request.content.coursesById.has(nextStudyCourseId)
+  )
+    return respond(
+      { error: 'Your course selection changed. Try starting the session again.' },
+      409,
+    );
   const outcome = await createSession(
     store,
     userId,
@@ -55,10 +72,12 @@ async function createSessionRequest(request: EngineRequest, input: unknown) {
     body.data,
     {
       schedulerState: (date, course) => repo.schedulerState(date, course),
-      preferences: async () => ((await repo.user())?.prefs ?? {}) as SessionPreferences,
+      preferences: async () => prefs as SessionPreferences,
       initialProgress: (activity, lesson) => initialLearnProgress(store, userId, activity, lesson),
     },
   );
+  if (useSelection && outcome.kind === 'created')
+    await store.patchSettings(userId, { prefs: remainingPrefs });
   return outcome.kind === 'created'
     ? respond(outcome.session, 201)
     : respond({ error: outcome.error }, outcome.kind === 'not_found' ? 404 : 409);

@@ -50,8 +50,10 @@ async function verifyActivity(
 ) {
   if (!activityId) return { activity: undefined, session: undefined };
   const [activityRow] = await request.store.listActivities(request.userId, { ids: [activityId] });
-  const session = activityRow ? await request.repo.session(activityRow.sessionId) : undefined;
-  const activity = session?.activities.find((item) => item.id === activityId);
+  const session = activityRow
+    ? await request.store.lockSession(request.userId, activityRow.sessionId)
+    : undefined;
+  const activity = session && activityRow;
   if (activity?.kind !== 'learn' || activity.conceptId !== conceptId) return undefined;
   return { activity, session };
 }
@@ -122,6 +124,23 @@ export async function lessonOperation(
     return respond({ error: errors[kind] }, 400);
   }
   const body = parsed.data as LessonBody;
+  if (!body.activityId) return applyLessonOperation(request, kind, conceptId, body);
+  return request.store.transaction(async (tx) =>
+    applyLessonOperation(
+      { ...request, store: tx, repo: request.freshRepo(tx, true) },
+      kind,
+      conceptId,
+      body,
+    ),
+  );
+}
+
+async function applyLessonOperation(
+  request: EngineRequest,
+  kind: Parameters<typeof lessonOperation>[1],
+  conceptId: string,
+  body: LessonBody,
+): Promise<EngineResult> {
   const { store, userId, timeZone } = request;
   const index = request.content;
   const lesson = index.lessonsByConcept.get(conceptId);
@@ -137,7 +156,25 @@ export async function lessonOperation(
     return run ? await lessonRunState(request, lesson, index, run) : null;
   };
   const course = () => lessonCourse(request, conceptId, body.activityId);
-  const sessionId = activity.activity ? activity.session?.id : undefined;
+  const sessionId = activity.session?.id;
+  if (activity.session?.status === 'completed' || activity.session?.status === 'abandoned') {
+    if (kind === 'submitLessonQuiz') {
+      const run = await store.getLessonRun(userId, { conceptId });
+      if (run && (await store.readLessonQuiz(userId, run.id)).quizAttempts.at(-1)?.submittedAt)
+        return respond({
+          run: await state(run.id),
+          course: await course(),
+          xpAwarded: 0,
+          ...(body.completeActivity
+            ? {
+                activityCompleted: activity.activity?.status === 'completed',
+                next: 'get_next_activity',
+              }
+            : {}),
+        });
+    }
+    return respond({ error: 'This study session has ended' }, 409);
+  }
   const grade: LessonGrader = async (exercise, answer, { random, requireAnswer }) => {
     const feedback = requireAnswer ? emptyAnswerMessage(exercise.type, answer) : null;
     return feedback

@@ -254,7 +254,9 @@ export async function runEngineOperation(
         );
         return start ? respond(start) : respond({ error: 'No active course' }, 404);
       }
-      return respond(await startCourseFromBeginning(store, input, operation.courseId));
+      return respond(
+        await startCourseFromBeginning(store, input, operation.courseId, operation.makeActive),
+      );
     }
     case 'createSession':
       return createSessionOperation(request, operation.body, operation.resume);

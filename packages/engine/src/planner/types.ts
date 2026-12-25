@@ -49,6 +49,7 @@ export interface SchedulerState {
   reviewsPaused?: boolean;
   timezone?: string;
   activeCourseId: string | null;
+  nextStudyCourseId?: string;
   studyCourseIds: string[];
   focusSubjectId?: string;
   recentLearnMinutesByConcept: Record<string, number>;

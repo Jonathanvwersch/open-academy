@@ -114,27 +114,34 @@ export function registerDraftTools(
   tool(
     'enroll_published_course',
     'Enroll in a published course',
-    'Use when the learner chooses a shared course. Returns its courseId, path, URL and next step. Do not use when joining a catalog course. Use start_course. Pass the release id and version from the link and courseId from get_published_course_outline. This enrolls them and selects the course as active. Repeating preserves progress. Use the returned courseId for get_course_progress or call get_next_activity to begin.',
+    'Use when the learner chooses a shared course. Returns courseId, activeCourseId, path, URL and next step. Do not use when joining a catalog course. Use start_course. Pass the release id and version from the link and courseId from get_published_course_outline. By default this selects the course and closes the previous study session. Saved progress is preserved. Set makeActive to false to enroll without switching. Use the returned courseId for get_course_progress or call get_next_activity to begin.',
     releaseReference.extend({
+      makeActive: z
+        .boolean()
+        .optional()
+        .describe('Select this course for the next study session. Defaults to true.'),
       courseId: z
         .string()
         .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
         .describe('Exact lowercase course ID from get_published_course_outline.'),
     }),
-    idempotentUpdate,
-    async ({ id, version, courseId }) => {
+    update,
+    async ({ id, version, courseId, makeActive }) => {
       const enrollment = await enrollPublishedCourse(
         access.db,
         access.userId,
         { id, version },
         courseId,
         access.now(),
+        makeActive,
       );
       return {
         ...enrollment,
         url: new URL(enrollment.path, origin).href,
         nextStep:
-          'Enrolled and set as your active course. Call get_next_activity now to start the first lesson, or get_course_progress with this courseId to view the syllabus.',
+          makeActive === false
+            ? 'Enrolled without changing your active course or session. Call get_course_progress with this courseId to view the syllabus.'
+            : 'Enrolled and set as your active course. Call get_next_activity without a sessionId to study or get_course_progress with this courseId to view the syllabus.',
       };
     },
   );

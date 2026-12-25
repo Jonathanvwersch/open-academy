@@ -19,6 +19,7 @@ import {
 import { buildCoursePayload } from './course-payload-build.js';
 import { CourseReader, type CourseReadInput } from './course-reader.js';
 import { completedTopicIds, countCourseTopics } from './course-topic-counts.js';
+import { enrollFromBeginning, startCatalogCourseForStudy } from './enroll.js';
 import { subjectForCourse } from './index.js';
 
 export async function getCourseCatalog(
@@ -180,6 +181,7 @@ export async function startCourseFromBeginning(
   store: CourseStore,
   input: CourseReadInput,
   courseId: string,
+  makeActive = false,
 ) {
   const now = input.now();
   const runs = await activePlacementRuns(store, input.userId);
@@ -188,6 +190,8 @@ export async function startCourseFromBeginning(
       .filter((run) => run.courseId === courseId)
       .map((run) => store.patchDiagnosticRun(input.userId, run.id, { status: 'abandoned' })),
   );
+  if (makeActive)
+    return startCatalogCourseForStudy(store, input.userId, courseId, now, input.content);
   return enrollFromBeginning(store, input.userId, courseId, now);
 }
 
@@ -205,25 +209,6 @@ export async function startActiveCourseFromBeginning(
   const course = activeCourseFor(content, courseId);
   if (!course) return;
   return enrollFromBeginning(store, userId, course.id, input.now());
-}
-
-async function enrollFromBeginning(
-  store: CourseStore,
-  userId: string,
-  courseId: string,
-  now: Date,
-) {
-  await store.writeEnrollments(userId, {
-    kind: 'start',
-    row: {
-      courseId,
-      status: 'active',
-      startMethod: 'beginning',
-      startedAt: now,
-      completedAt: null,
-    },
-  });
-  return { courseId, method: 'beginning' as const };
 }
 
 async function loadCourseSnapshot(reader: CourseReader, alwaysReadFlags: boolean) {

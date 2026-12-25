@@ -51,6 +51,7 @@ export const draftOutputs = {
     ),
   }),
   enroll_published_course: z.object({
+    activeCourseId: z.string().nullable(),
     courseId: z.string(),
     path: z.string(),
     url: z.string(),

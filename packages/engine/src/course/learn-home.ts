@@ -36,6 +36,7 @@ import { CourseReader, type CourseReadInput } from './course-reader.js';
 import { subjectForCourse } from './index.js';
 import { getLearnHomeActivities } from './learn-home-activities.js';
 import { activeLearnTopics, buildProjectionCourses } from './learn-home-projections.js';
+import { selectedStudyCourse } from './study-set.js';
 
 export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
   const { userId, content: index, timeZone } = input;
@@ -115,7 +116,7 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
   const placementCourseId = placementRuns
     .map((run) => (run.state as { courseId?: unknown }).courseId)
     .find((id): id is string => typeof id === 'string' && index.coursesById.has(id));
-  const currentCourseId = placementCourseId ?? studyCourseIds[0] ?? activeCourseId;
+  const currentCourseId = placementCourseId ?? selectedStudyCourse(studyCourseIds, activeCourseId);
   const startState = buildCourseStartState({
     content: index,
     activeCourseId: currentCourseId,

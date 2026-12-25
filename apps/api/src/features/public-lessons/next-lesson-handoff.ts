@@ -139,6 +139,18 @@ export async function courseSelectionResult(
   nextStep: string,
 ): Promise<EngineResult> {
   if (result.status >= 400 || !isRecord(result.body)) return result;
+  if (result.body.completed === true)
+    return {
+      ...result,
+      body: {
+        courseId,
+        method: result.body.method,
+        next: 'get_course_progress',
+        arguments: { courseId },
+        nextStep:
+          'This course is complete. Call get_course_progress to review it or choose another course.',
+      },
+    };
   const active = await learner.activeSession();
   if (active.body && active.status < 400) {
     const lesson = await loadCourseNextLesson(learner, courseId);

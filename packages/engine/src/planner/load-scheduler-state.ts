@@ -86,6 +86,10 @@ export async function loadSchedulerState(
       speedEvidence.map((record) => [record.conceptId, topicSpeed(record)]),
     ),
     activeCourseId: settings?.activeCourseId ?? null,
+    nextStudyCourseId:
+      typeof settings?.prefs.nextStudyCourseId === 'string'
+        ? settings.prefs.nextStudyCourseId
+        : undefined,
     studyCourseIds,
     focusSubjectId: focusSubjectId ?? undefined,
     recentLearnMinutesByConcept,

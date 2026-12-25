@@ -8,7 +8,7 @@ import {
   recommendedCatalogCourse,
 } from './next-lesson-handoff.js';
 import type { OpenPrivateLesson, StudyAccess } from './study-activity.js';
-import { readCatalog } from './study-progress-view.js';
+import { currentCourseId, readCatalog } from './study-progress-view.js';
 
 type CatalogCourse = CourseCatalogPayload['subjects'][number]['courses'][number];
 type CourseHandoff = NextLessonHandoff & {
@@ -235,11 +235,6 @@ async function readToday(learner: Pick<EngineLearner, 'today'>) {
   } catch {
     return undefined;
   }
-}
-
-function currentCourseId(today: TodayPayload | undefined) {
-  if (!today?.courseTitle) return;
-  return today.studyCourses.find((course) => course.title === today.courseTitle)?.id;
 }
 
 function numberField(body: object, key: string) {

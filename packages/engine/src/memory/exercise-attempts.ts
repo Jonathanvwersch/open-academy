@@ -51,6 +51,8 @@ export async function prepareExerciseAttempt(
   if (input.activityId && !activity) {
     return { kind: 'not_found' as const, body: { error: 'Activity not found' } };
   }
+  if (session?.status === 'completed' || session?.status === 'abandoned')
+    return { kind: 'conflict' as const, body: { error: 'This study session has ended' } };
   if (input.sessionId !== undefined) {
     const progress = activity?.progress as SessionActivity['progress'] | undefined;
     const currentId = activity?.exerciseIds.find(
