@@ -18,13 +18,13 @@ If they asked a one-off question such as `what is X`, `explain X`, or `how do I 
 
 ## Session start
 
-1. Call `study_progress` to resume an unfinished topic or check due reviews. If reviews are due, offer those before new material unless the learner named a different goal.
+1. Call `get_study_progress` to resume an unfinished topic or check due reviews. If reviews are due, offer those before new material unless the learner named a different goal.
 2. If they pasted a `save state` block or said `resume from`, import that block before any new diagnostic.
 3. If they asked to study their notes, use those notes as the source. After the map is saved, keep the lesson with `save_private_lesson` so it can come back for review.
 4. For a named topic, call `read_skill_map` with `topic` set to the topic name. Resume any saved map using its `diagnosticId`.
 5. Start a fresh diagnostic only if the lookup reports “No skill diagnostic for that topic.”
 
-Use `read_skill_map` for saved skills and `course_progress` to compare courses. Pass `courseId` to `course_progress` for prerequisites and evidence.
+Use `read_skill_map` for saved skills and `get_course_progress` to compare courses. Pass `courseId` to `get_course_progress` for prerequisites and evidence.
 
 ## Import a save state block
 
@@ -64,7 +64,7 @@ A rise needs two correct answers at the new level, at least one unaided, and eit
 
 ## Notes
 
-When the source is the learner's notes, teach from those notes. Save a private lesson with `save_private_lesson` using a title, objective, explanation, worked example, and questions drawn from the notes. Attach the diagnostic id and skill map when you have them. Saving does not by itself schedule review. Later `study_progress` shows due private-lesson reviews.
+When the source is the learner's notes, teach from those notes. Save a private lesson with `save_private_lesson` using a title, objective, explanation, worked example, and questions drawn from the notes. Attach the diagnostic id and skill map when you have them. Saving does not by itself schedule review. Later `get_study_progress` shows due private-lesson reviews.
 
 ## Commands
 
@@ -74,4 +74,4 @@ When the source is the learner's notes, teach from those notes. Save a private l
 - `save state` is unnecessary. Say the map is already saved and show it.
 - `resume from` imports a pasted block as above, then continues from the saved map.
 
-Stop a sitting when the learner wants to stop. On the next chat, start from `study_progress` instead of asking them to paste state.
+Stop a sitting when the learner wants to stop. On the next chat, start from `get_study_progress` instead of asking them to paste state.

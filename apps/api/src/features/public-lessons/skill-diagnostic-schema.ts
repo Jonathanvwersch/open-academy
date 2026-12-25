@@ -19,25 +19,49 @@ const diagnosticProbe = z.strictObject({
     .min(1)
     .max(10)
     .describe('Lowercase kebab-case ids from this diagnostic, such as activation-functions.'),
-  demonstrates: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
-  result: z.enum(['correct', 'incorrect', 'unknown']),
+  demonstrates: z
+    .union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)])
+    .describe('Difficulty demonstrated by this question, from 1 to 5.'),
+  result: z
+    .enum(['correct', 'incorrect', 'unknown'])
+    .describe('Observed response. Use unknown for an explicit lack of knowledge.'),
   help,
 });
 const skill = z.strictObject({
   id: skillId,
-  label: z.string().trim().min(1).max(80),
+  label: z.string().trim().min(1).max(80).describe('Short learner-facing skill name.'),
   topicId: skillId
     .optional()
     .describe('Lowercase kebab-case published topic id, when this sub-skill is one.'),
 });
 
 export const saveSkillDiagnosticSchema = z.strictObject({
-  topic: z.string().trim().min(1).max(160),
-  diagnosticId: z.uuid().optional(),
-  skills: z.array(skill).min(4).max(10).optional(),
-  probes: z.array(diagnosticProbe).max(5).optional(),
-  complete: z.boolean().optional(),
-  courseId: skillId.nullable().optional(),
+  topic: z.string().trim().min(1).max(160).describe('Name of the topic being assessed.'),
+  diagnosticId: z
+    .uuid()
+    .optional()
+    .describe('Omit for a new diagnostic. Reuse the returned ID to append answers.'),
+  skills: z
+    .array(skill)
+    .min(4)
+    .max(10)
+    .optional()
+    .describe('Supply the initial sub-skills for a new diagnostic. Preserve their IDs on updates.'),
+  probes: z
+    .array(diagnosticProbe)
+    .max(5)
+    .optional()
+    .describe(
+      'All answers so far in order. Append new unaided answers without changing prior probes.',
+    ),
+  complete: z
+    .boolean()
+    .optional()
+    .describe('Set true to finish. An initial miss can complete the diagnostic automatically.'),
+  courseId: skillId
+    .nullable()
+    .optional()
+    .describe('Optional lowercase ID from list_courses. Use null for no linked course.'),
 });
 
 export function saveSkillDiagnosticInputSchema() {

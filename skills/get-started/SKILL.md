@@ -17,8 +17,8 @@ Ask what they want to learn. Offer these ways to start and wait for one answer.
 1. Start a quick 10-minute session on any topic.
 2. Build a private lesson or series on any topic with `save_private_lesson`.
 3. Browse and pick a ready-made course with `list_courses`.
-4. Build a custom course from a topic, textbook, or notes. Read `academy://guides/build-a-course`, or call `course_authoring_guide` if you cannot read that resource, before drafting.
+4. Build a custom course from a topic, textbook, or notes. Read `academy://guides/build-a-course`, or call `read_course_authoring_guide` if you cannot read that resource, before drafting.
 
-If this connection is the study server and they want to resume, call `study_progress` before starting something new.
+If this connection is the study server and they want to resume, call `get_study_progress` before starting something new.
 
 Do not draft a course or start teaching until they pick a path.

@@ -8,7 +8,7 @@ export function presentPlacement(result: EngineResult, placementId: string): Eng
   return {
     ...result,
     body: turn.complete
-      ? { ...turn, next: 'placement_question', placementId }
+      ? { ...turn, next: 'get_placement_question', placementId }
       : {
           ...turn,
           target: { kind: 'placement', placementId, exerciseId: turn.exercise.id },

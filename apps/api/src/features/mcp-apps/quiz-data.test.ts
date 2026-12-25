@@ -29,7 +29,7 @@ test('uses only the confirmed lesson quiz target and rejects invalid turns', () 
     expect(quizData.safeParse(invalid).success).toBe(false);
   }
   expect(
-    quizData.parse({ ...lesson, stage: 'lesson_quiz_finished', next: 'finish_lesson_quiz' }).stage,
+    quizData.parse({ ...lesson, stage: 'lesson_quiz_finished', next: 'finish_quiz' }).stage,
   ).toBe('lesson_quiz_finished');
   const last = { passed: true, score: 1, correctCount: 2, total: 2, attemptId: 'attempt' };
   expect(
@@ -63,5 +63,20 @@ test('explanations can be submitted without checking criteria', () => {
     const answer = answerFor({ type: 'explain', prompt: 'Why?', rubric }, [], 'Because');
     expect(answer).toEqual({ text: 'Because', metCriteria: [] });
     expect(emptyAnswerMessage('explain', answer)).toBeNull();
+  }
+});
+
+test('timed quizzes stay in chat even when ready to grade', () => {
+  const quiz = { deadline: '2026-01-08T12:05:00Z', expired: false, unanswered: 2, result: null };
+  for (const [state, phrase] of [
+    [quiz, 'timer is running'],
+    [{ ...quiz, expired: true }, 'Time is up'],
+    [{ ...quiz, unanswered: 0 }, 'All answers are saved'],
+    [{ ...quiz, result: { score: 1 } }, 'graded'],
+  ] as const) {
+    expect(quizData.parse(state)).toMatchObject({
+      stage: 'timed',
+      message: expect.stringContaining(phrase),
+    });
   }
 });

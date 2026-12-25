@@ -128,7 +128,7 @@ test('a second OAuth app resumes a browser handoff the next day after a one-nigh
       memories: [{ ...handoff, id, createdVia: 'web' }],
     });
     setTime('2026-03-09T07:00:00Z');
-    const tomorrow = await data(resumed, 'tutoring_memory', {
+    const tomorrow = await data(resumed, 'read_tutoring_memory', {
       query: 'quadratic example',
       topic: topic.toUpperCase(),
     });
@@ -139,14 +139,14 @@ test('a second OAuth app resumes a browser handoff the next day after a one-nigh
       memories: [{ ...handoff, id, createdVia: 'web' }],
     });
     expect(
-      await data(resumed, 'next_activity', {
+      await data(resumed, 'get_next_activity', {
         sessionId: tomorrow.memories[0].sessionId,
         lessonMode: 'check',
       }),
     ).toMatchObject({ target: question.target });
-    expect((await data(resumed, 'tutoring_memory', { topic: 'Macroeconomics' })).memories).toEqual(
-      [],
-    );
+    expect(
+      (await data(resumed, 'read_tutoring_memory', { topic: 'Macroeconomics' })).memories,
+    ).toEqual([]);
   } finally {
     await chat.close();
     await resumed.close();
@@ -167,7 +167,9 @@ test('a learner can correct or forget their memory while other learners cannot r
     const { memory: first } = await data(chat, 'update_tutoring_memory', {
       change: { action: 'save_memory', memory },
     });
-    expect((await data(other, 'tutoring_memory', { query: 'eigenvalues' })).memories).toEqual([]);
+    expect((await data(other, 'read_tutoring_memory', { query: 'eigenvalues' })).memories).toEqual(
+      [],
+    );
     const rejected = await browser(outsider.browser, memoryPath, 'PUT', {
       action: 'save_memory',
       id: first.id,
@@ -199,13 +201,15 @@ test('a learner can correct or forget their memory while other learners cannot r
       memory: corrected,
     });
     expect(edit.status).toBe(200);
-    expect((await data(chat, 'tutoring_memory', { query: 'eigenvalues' })).memories).toEqual([]);
-    const updated = await data(chat, 'tutoring_memory', { query: 'symmetric diagonal' });
+    expect((await data(chat, 'read_tutoring_memory', { query: 'eigenvalues' })).memories).toEqual(
+      [],
+    );
+    const updated = await data(chat, 'read_tutoring_memory', { query: 'symmetric diagonal' });
     expect(updated.memories).toMatchObject([{ ...corrected, id: first.id, createdVia: 'mcp' }]);
     await data(chat, 'update_tutoring_memory', {
       change: { action: 'forget_memory', id: first.id },
     });
-    expect((await data(chat, 'tutoring_memory')).memories).toEqual([]);
+    expect((await data(chat, 'read_tutoring_memory')).memories).toEqual([]);
     await data(chat, 'update_tutoring_memory', { change: { action: 'save_memory', memory } });
     await data(other, 'update_tutoring_memory', {
       change: { action: 'save_memory', memory: corrected },
@@ -215,15 +219,15 @@ test('a learner can correct or forget their memory while other learners cannot r
     });
     const clear = await browser(owner.browser, memoryPath, 'PUT', { action: 'clear_memory' });
     expect(clear.status).toBe(200);
-    expect(await data(chat, 'tutoring_memory')).toMatchObject({
+    expect(await data(chat, 'read_tutoring_memory')).toMatchObject({
       preferences: {},
       reviewsPaused: false,
       memories: [],
     });
-    expect(await data(chat, 'study_progress', { view: 'settings' })).toMatchObject({
+    expect(await data(chat, 'get_study_progress', { view: 'settings' })).toMatchObject({
       quizTimeMultiplier: 3,
     });
-    expect((await data(other, 'tutoring_memory')).memories).toMatchObject([corrected]);
+    expect((await data(other, 'read_tutoring_memory')).memories).toMatchObject([corrected]);
     expect((await browser(owner.browser, `/api/sessions/${sessionId}`, 'GET')).status).toBe(200);
   } finally {
     await chat.close();
@@ -254,10 +258,10 @@ test('approach suggestions require feedback on distinct local days and respect c
     };
     await record('A worked example helped with eigenvalues.');
     await record('A second example helped with signs.');
-    expect((await data(chat, 'tutoring_memory', { topic })).suggestedApproaches).toEqual([]);
+    expect((await data(chat, 'read_tutoring_memory', { topic })).suggestedApproaches).toEqual([]);
     setTime('2026-03-09T07:01:00Z');
     const third = await record('Another example clarified the quadratic form.');
-    const suggested = await data(chat, 'tutoring_memory', { topic });
+    const suggested = await data(chat, 'read_tutoring_memory', { topic });
     expect(suggested.suggestedApproaches).toEqual(['worked_example']);
     expect(suggested.approachEvidence).toMatchObject([
       { approach: 'worked_example', helpfulDays: 2, memoryIds: expect.arrayContaining([third.id]) },
@@ -275,7 +279,7 @@ test('approach suggestions require feedback on distinct local days and respect c
     expect(expiredEvidence.suggestedApproaches).toEqual([]);
     expect(expiredEvidence.memories).toHaveLength(3);
     expect(
-      (await data(chat, 'tutoring_memory', { topic: 'Macroeconomics' })).suggestedApproaches,
+      (await data(chat, 'read_tutoring_memory', { topic: 'Macroeconomics' })).suggestedApproaches,
     ).toEqual([]);
     await data(chat, 'update_tutoring_memory', {
       change: {
@@ -285,11 +289,11 @@ test('approach suggestions require feedback on distinct local days and respect c
         feedback: 'unhelpful',
       },
     });
-    expect((await data(chat, 'tutoring_memory', { topic })).suggestedApproaches).toEqual([]);
+    expect((await data(chat, 'read_tutoring_memory', { topic })).suggestedApproaches).toEqual([]);
     await data(chat, 'update_tutoring_memory', {
       change: { action: 'forget_memory', id: third.id },
     });
-    expect((await data(chat, 'tutoring_memory', { topic })).suggestedApproaches).toEqual([]);
+    expect((await data(chat, 'read_tutoring_memory', { topic })).suggestedApproaches).toEqual([]);
   } finally {
     await chat.close();
   }
@@ -314,7 +318,7 @@ test('a teaching request for this session takes precedence only while that sessi
     const first = await data(chat, 'update_tutoring_memory', { change: scoped });
     const retry = await browser(owner.browser, memoryPath, 'PUT', scoped);
     expect((await retry.json()).override.id).toBe(first.override.id);
-    expect(await data(chat, 'tutoring_memory', { sessionId })).toMatchObject({
+    expect(await data(chat, 'read_tutoring_memory', { sessionId })).toMatchObject({
       preferences: { hintStyle: 'one_nudge' },
       effectivePreferences: {
         hintStyle: 'worked_steps',
@@ -370,11 +374,14 @@ test('a quiet queue waits for an explicit review request through MCP', async () 
     await data(chat, 'update_tutoring_memory', {
       change: { action: 'pause_reviews', until: 'tonight' },
     });
-    expect(await data(chat, 'next_activity', { sessionId: session.id })).toMatchObject({
+    expect(await data(chat, 'get_next_activity', { sessionId: session.id })).toMatchObject({
       stage: 'reviews_paused',
       sessionId: session.id,
     });
-    const manual = await data(chat, 'next_activity', { sessionId: session.id, reviewNow: true });
+    const manual = await data(chat, 'get_next_activity', {
+      sessionId: session.id,
+      reviewNow: true,
+    });
     expect(manual).toMatchObject({
       stage: 'question',
       activityId: queued.id,
@@ -409,7 +416,7 @@ test('a handoff from a closed session points to live lesson progress without reo
       },
     });
     const handoff = async () =>
-      (await data(client, 'tutoring_memory', { kind: 'handoff' })).memories[0];
+      (await data(client, 'read_tutoring_memory', { kind: 'handoff' })).memories[0];
     expect((await handoff()).sessionResumable).toBe(true);
     await data(client, 'end_session', { sessionId });
     expect((await handoff()).sessionResumable).toBe(false);
@@ -417,13 +424,13 @@ test('a handoff from a closed session points to live lesson progress without reo
       (await browser(owner.browser, `/api/sessions/${sessionId}`, 'GET')).json();
     const before = await browserSession();
     expect(before).toMatchObject({ status: 'completed', resumeTopicId: topicId });
-    const advice = await data(client, 'current_lesson', { sessionId });
+    const advice = await data(client, 'get_current_lesson', { sessionId });
     expect(advice).toMatchObject({
       stage: 'session_ended',
       next: 'study_topic',
       arguments: { topicId },
     });
-    expect(await data(client, 'next_activity', { sessionId })).toEqual(advice);
+    expect(await data(client, 'get_next_activity', { sessionId })).toEqual(advice);
     const sessions = () =>
       db
         .select({ id: studySessions.id })
@@ -439,11 +446,11 @@ test('a handoff from a closed session points to live lesson progress without reo
       .update(lessonRuns)
       .set({ status: 'completed' })
       .where(and(eq(lessonRuns.userId, owner.userId), eq(lessonRuns.conceptId, topicId)));
-    const finished = await data(client, 'next_activity', { sessionId });
+    const finished = await data(client, 'get_next_activity', { sessionId });
     expect(finished).toMatchObject({
       stage: 'session_ended',
       status: 'completed',
-      next: 'next_activity',
+      next: 'get_next_activity',
       arguments: {},
     });
     expect((await browserSession()).resumeTopicId).toBeUndefined();
@@ -475,12 +482,12 @@ test('the lesson overview recalls preferences and only relevant notes without re
     for (const memory of writes) {
       await data(chat, 'update_tutoring_memory', { change: { action: 'save_memory', memory } });
     }
-    const overview = await data(chat, 'current_lesson', { sessionId });
+    const overview = await data(chat, 'get_current_lesson', { sessionId });
     expect(overview.learnerContext).toMatchObject({
       preferences: { hintStyle: 'one_nudge' },
       notes: [{ summary: handoff.summary, nextStep: handoff.nextStep }],
     });
-    const check = await data(chat, 'next_activity', { sessionId, lessonMode: 'check' });
+    const check = await data(chat, 'get_next_activity', { sessionId, lessonMode: 'check' });
     expect(check).not.toHaveProperty('learnerContext');
   } finally {
     await chat.close();

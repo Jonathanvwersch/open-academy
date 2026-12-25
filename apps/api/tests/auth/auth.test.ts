@@ -300,7 +300,7 @@ test('signing in keeps the guest learner and requires new study consent', async 
   try {
     const tools = await client.listTools();
     expect(tools.tools.some(({ name }) => name === 'restart_topic')).toBe(false);
-    expect(tools.tools.some(({ name }) => name === 'study_progress')).toBe(true);
+    expect(tools.tools.some(({ name }) => name === 'get_study_progress')).toBe(true);
   } finally {
     await client.close();
   }

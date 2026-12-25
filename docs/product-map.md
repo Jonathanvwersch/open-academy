@@ -91,6 +91,6 @@ Course packs hold the material and assessments. Each learner host holds its own 
 
 ## Programmatic access
 
-Use `course_progress` to see every course, including paused and unstarted courses. Pass a course ID for unit and topic progress, including the 0–5 skill map when a topic has a demonstrated level. `study_progress` exposes the study plan, week, map, reviews, settings, and the skill map. `read_skill_map` reads a saved diagnostic or a course. The browser and MCP both save through the learning engine. A change to one day’s study minutes leaves the other six days intact. A learner can adjust future quiz allowances, pause or resume a course and change study focus in chat.
+Use `get_course_progress` to see every course, including paused and unstarted courses. Pass a course ID for unit and topic progress, including the 0–5 skill map when a topic has a demonstrated level. `get_study_progress` exposes the study plan, week, map, reviews, settings, and the skill map. `read_skill_map` reads a saved diagnostic or a course. The browser and MCP both save through the learning engine. A change to one day’s study minutes leaves the other six days intact. A learner can adjust future quiz allowances, pause or resume a course and change study focus in chat.
 
 The learner gives account and connection permissions in their browser. Author permission is separate for each connected app. Public Google sign-in and remote cloud clients require the deployment's client ID and HTTPS learner origin.

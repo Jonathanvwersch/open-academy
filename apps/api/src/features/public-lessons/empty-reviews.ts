@@ -43,7 +43,7 @@ export async function applyEmptyReviewsGuidance(
   if (today?.activeSessionId) {
     return withGuidance(result, {
       nextStep: activeSessionStep(today.activeSessionId, nextPrivate),
-      next: 'next_activity',
+      next: 'get_next_activity',
       arguments: { sessionId: today.activeSessionId },
       ...(nextCourse ? { waitingLesson: nextCourse.lesson } : {}),
       ...(nextPrivate ? { waitingPrivateLesson: privateLessonRef(nextPrivate) } : {}),
@@ -73,8 +73,8 @@ export async function applyEmptyReviewsGuidance(
   if (enrolled.length > 0 && enrolled.every(courseComplete)) {
     return withGuidance(result, {
       nextStep:
-        'Nothing is due for review. Call next_activity for early practice on completed lessons, or start a new course or topic.',
-      next: 'next_activity',
+        'Nothing is due for review. Call get_next_activity for early practice on completed lessons, or start a new course or topic.',
+      next: 'get_next_activity',
       arguments: {},
     });
   }
@@ -140,11 +140,11 @@ function courseHandoff(
       nextLesson,
       next: 'set_course_enrollment',
       arguments: { courseId: nextLesson.courseId, status: 'active' },
-      followWith: course.current ? 'next_activity' : 'choose_active_course',
+      followWith: course.current ? 'get_next_activity' : 'choose_active_course',
       ...(course.current ? {} : { followWithArguments: { courseId: nextLesson.courseId } }),
     };
   }
-  if (course.current) return { nextLesson, next: 'next_activity', arguments: {} };
+  if (course.current) return { nextLesson, next: 'get_next_activity', arguments: {} };
   return courseStudyHandoff(nextLesson, course.current, course.startNeeded);
 }
 
@@ -189,22 +189,22 @@ function courseAction(next: CourseGuidance) {
   const named = `${next.lesson.title} in ${next.courseTitle}`;
   const courseId = next.lesson.courseId;
   if (next.paused && next.current) {
-    return `Call set_course_enrollment with courseId ${courseId} and status active, then next_activity for ${named}`;
+    return `Call set_course_enrollment with courseId ${courseId} and status active, then get_next_activity for ${named}`;
   }
   if (next.paused) {
-    return `Call set_course_enrollment with courseId ${courseId} and status active, then choose_active_course, then next_activity for ${named}`;
+    return `Call set_course_enrollment with courseId ${courseId} and status active, then choose_active_course, then get_next_activity for ${named}`;
   }
   if (next.startNeeded) {
-    return `Call start_course with courseId ${courseId}, then next_activity for ${named}`;
+    return `Call start_course with courseId ${courseId}, then get_next_activity for ${named}`;
   }
   if (!next.current) {
-    return `Call choose_active_course with courseId ${courseId}, then next_activity for ${named}`;
+    return `Call choose_active_course with courseId ${courseId}, then get_next_activity for ${named}`;
   }
-  return `Call next_activity to continue ${named}`;
+  return `Call get_next_activity to continue ${named}`;
 }
 
 function activeSessionStep(sessionId: string, privateLesson: OpenPrivateLesson | undefined) {
-  const resume = `Nothing is due for review. A lesson is already in progress. Call next_activity with sessionId ${sessionId} to continue.`;
+  const resume = `Nothing is due for review. A lesson is already in progress. Call get_next_activity with sessionId ${sessionId} to continue.`;
   if (!privateLesson) return resume;
   return `${resume} ${privateLesson.title} is also waiting. Call open_draft with id ${privateLesson.id}.`;
 }

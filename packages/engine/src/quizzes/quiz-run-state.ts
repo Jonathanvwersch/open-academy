@@ -122,6 +122,7 @@ export async function quizPayload(
     deadline: run.deadline.toISOString(),
     serverNow: now.toISOString(),
     totalItems: items.length,
+    unanswered: items.filter((item) => !item.answeredAt).length,
     expired: quizAnswerIsLate(now, run.deadline),
     retake: run.retakeOf !== null,
     question:

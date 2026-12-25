@@ -39,7 +39,7 @@ export async function applyUnstartedStudy(
     ) {
       const body = {
         ...result.body,
-        nextStep: 'You finished a course. Call course_progress to choose what to study next.',
+        nextStep: 'You finished a course. Call get_course_progress to choose what to study next.',
       };
       return { ...result, body };
     }

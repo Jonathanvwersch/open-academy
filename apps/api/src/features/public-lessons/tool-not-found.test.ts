@@ -8,7 +8,7 @@ import {
 
 const guestTools = [
   'get_started',
-  'course_authoring_guide',
+  'read_course_authoring_guide',
   'list_courses',
   'list_lessons',
   'read_lesson',
@@ -19,15 +19,19 @@ const guestTools = [
 test('an unknown tool name points at the closest real tool', () => {
   expect(closestToolNames('list_course', guestTools)).toEqual(['list_courses']);
   expect(
-    closestToolNames('study_progres', ['study_progress', 'study_topic', 'course_progress']),
-  ).toEqual(['study_progress']);
+    closestToolNames('get_study_progres', [
+      'get_study_progress',
+      'study_topic',
+      'get_course_progress',
+    ]),
+  ).toEqual(['get_study_progress']);
   expect(toolNotFoundHint('list_course', guestTools)).toBe('Closest matches are list_courses.');
 });
 
 test('a name with no close match lists the tools a guest can call', () => {
   expect(closestToolNames('save_skill_diagnostic', guestTools)).toEqual([]);
   expect(toolNotFoundHint('save_skill_diagnostic', guestTools)).toBe(
-    'Available tools include get_started, course_authoring_guide, list_courses, list_lessons, read_lesson, sign_up and send_feedback.',
+    'Available tools include get_started, read_course_authoring_guide, list_courses, list_lessons, read_lesson, sign_up and send_feedback.',
   );
   const body = JSON.stringify({
     jsonrpc: '2.0',

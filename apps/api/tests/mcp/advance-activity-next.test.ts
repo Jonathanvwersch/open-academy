@@ -14,13 +14,13 @@ afterAll(async () => {
   await db.$client.end();
 });
 
-test('advance_activity tells the client to call next_activity after a lesson stage', async () => {
+test('advance_activity tells the client to call get_next_activity after a lesson stage', async () => {
   const pack = await content;
   const app = createApp({ db, content: pack, demo: { ttlHours: 24 }, tutorProvider: null });
   const learner = await connect(app);
   const client = await learner.open();
   try {
-    let activity = await data(client, 'next_activity', { lessonMode: 'check' });
+    let activity = await data(client, 'get_next_activity', { lessonMode: 'check' });
     const sessionId = activity.sessionId;
     for (let turn = 0; turn < 40 && activity.stage !== 'explain_it_ready'; turn++) {
       if (activity.next === 'submit_answer') {
@@ -43,11 +43,11 @@ test('advance_activity tells the client to call next_activity after a lesson sta
           activityId: activity.activityId,
           action: activity.action,
         });
-        expect(advanced.next).toBe('next_activity');
-      } else if (activity.next !== 'next_activity') {
+        expect(advanced.next).toBe('get_next_activity');
+      } else if (activity.next !== 'get_next_activity') {
         throw new Error(`Unexpected lesson stage ${activity.stage}`);
       }
-      activity = await data(client, 'next_activity', { sessionId, lessonMode: 'check' });
+      activity = await data(client, 'get_next_activity', { sessionId, lessonMode: 'check' });
     }
     expect(activity).toMatchObject({
       stage: 'explain_it_ready',
@@ -60,7 +60,7 @@ test('advance_activity tells the client to call next_activity after a lesson sta
       action: activity.action,
     });
     expect(advanced.status).toBe('in_progress');
-    expect(advanced.next).toBe('next_activity');
+    expect(advanced.next).toBe('get_next_activity');
   } finally {
     await client.close();
   }

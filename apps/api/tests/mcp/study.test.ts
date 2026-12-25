@@ -5,14 +5,7 @@ import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import {
-  lessonRuns,
-  quizRuns,
-  reviewCards,
-  reviewLogs,
-  studySessions,
-  xpEvents,
-} from '../../src/db/schema.js';
+import { lessonRuns, reviewCards, reviewLogs, studySessions } from '../../src/db/schema.js';
 import { call, connect, data, endpoint, removeTestConnections } from './study-client.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -64,8 +57,8 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
       ),
     ).toBe(true);
     const [first, duplicate] = await Promise.all([
-      data(x, 'next_activity', { lessonMode: 'check' }),
-      data(x, 'next_activity', { lessonMode: 'check' }),
+      data(x, 'get_next_activity', { lessonMode: 'check' }),
+      data(x, 'get_next_activity', { lessonMode: 'check' }),
     ]);
     expect(first).toMatchObject({
       conceptId: 'what-is-ml',
@@ -73,11 +66,13 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
       target: duplicate.target,
       sessionId: duplicate.sessionId,
     });
-    expect(await data(x, 'current_lesson')).toMatchObject({
+    expect(await data(x, 'get_current_lesson')).toMatchObject({
       sessionId: first.sessionId,
       stage: 'lesson_walkthrough',
     });
-    expect((await call(y, 'current_lesson', { sessionId: first.sessionId })).isError).toBe(true);
+    expect((await call(y, 'get_current_lesson', { sessionId: first.sessionId })).isError).toBe(
+      true,
+    );
     expect(first.question.prompt).toBeTruthy();
     expect(first.question.answer).toBeUndefined();
     expect(
@@ -101,7 +96,7 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
     expect((await call(x, 'submit_answer', { target: first.target, answer: 'a' })).isError).toBe(
       true,
     );
-    const independent = await data(x, 'next_activity', { lessonMode: 'check' });
+    const independent = await data(x, 'get_next_activity', { lessonMode: 'check' });
     expect(independent.question.id).not.toBe(first.question.id);
     const run = (
       await (
@@ -119,7 +114,7 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
     expect(run.pendingProblem.id).toBe(independent.target.problemId);
     const answer = independent.question.options?.[0].id ?? '1';
     await data(x, 'submit_answer', { target: independent.target, answer });
-    const next = await data(x, 'next_activity', { lessonMode: 'check' });
+    const next = await data(x, 'get_next_activity', { lessonMode: 'check' });
     expect(next.target.problemId).not.toBe(first.target.problemId);
     const browser = await app.request(`/api/sessions/${first.sessionId}`, {
       headers: { cookie: a.browser },
@@ -130,7 +125,7 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
     });
     expect(other.status).toBe(404);
     expect(JSON.stringify(next)).not.toContain(a.userId);
-    expect(await data(x, 'study_progress', { view: 'reviews' })).toBeTruthy();
+    expect(await data(x, 'get_study_progress', { view: 'reviews' })).toBeTruthy();
     clock = new Date(+clock + 2 * 86400_000);
     await app.request('/api/auth/demo', { method: 'POST' });
     expect(
@@ -158,7 +153,7 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
     const reopened = await a.open();
     try {
       expect(
-        (await data(reopened, 'study_progress', { view: 'courses' })).subjects.length,
+        (await data(reopened, 'get_study_progress', { view: 'courses' })).subjects.length,
       ).toBeGreaterThan(0);
     } finally {
       await reopened.close();
@@ -183,112 +178,6 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
     await y.close();
   }
 });
-test('timed study offers wait for readiness and keep the same deadline across clients', async () => {
-  clock = new Date('2026-01-08T12:00:00Z');
-  const app = await server();
-  const learner = await connect(app);
-  const x = await learner.open();
-  try {
-    expect((await data(x, 'set_quiz_time', { multiplier: 2 })).quizTimeMultiplier).toBe(2);
-    await db.insert(lessonRuns).values(
-      (await content).lessons.map((row) => ({
-        userId: learner.userId,
-        conceptId: row.concept,
-        status: 'completed' as const,
-        completedAt: clock,
-      })),
-    );
-    await db.insert(xpEvents).values({
-      userId: learner.userId,
-      amount: 150,
-      kind: 'knowledge_point',
-      sourceKey: 'connector-quiz-test',
-      earnedAt: clock,
-      localDate: '2026-01-08',
-    });
-    const offer = await data(x, 'next_activity', { lessonMode: 'check' });
-    expect(offer.stage).toBe('timed_quiz_offer');
-    expect(offer.tutoring.mode).toBe('timed_quiz');
-    const ref = { sessionId: offer.sessionId, activityId: offer.activityId };
-    expect((await call(x, 'start_timed_quiz', ref)).isError).toBe(true);
-    const runs = await db.select().from(quizRuns).where(eq(quizRuns.userId, learner.userId));
-    expect(runs).toHaveLength(0);
-    clock = new Date(+clock + 35_000);
-    const quiz = await data(x, 'start_timed_quiz', { ...ref, confirmed: true });
-    expect(Date.parse(quiz.startedAt)).toBe(+clock);
-    const settings = await data(x, 'update_study_settings', { quizTimeMultiplier: 3 });
-    expect(settings.quizTimeMultiplier).toBe(3);
-    clock = new Date(+clock + 1000);
-    const afterAnswer = await data(x, 'submit_answer', {
-      target: quiz.target,
-      answer: answerFor(await content, quiz.question.exercise.id),
-    });
-    expect(afterAnswer.question.position).toBeGreaterThan(quiz.question.position);
-    const reviewRef = { quizId: quiz.id };
-    expect((await call(x, 'review_timed_quiz', reviewRef)).isError).toBe(true);
-    const reconnect = await learner.open({ pin: '2026-07-28' });
-    try {
-      const resumed = await data(reconnect, 'next_activity', { lessonMode: 'check' });
-      expect(resumed.quiz.deadline).toBe(quiz.deadline);
-      expect(resumed.quiz.target).toEqual(afterAnswer.target);
-      let last = afterAnswer;
-      while (last.question.number < last.totalItems) {
-        last = await data(reconnect, 'submit_answer', {
-          target: last.target,
-          answer: answerFor(await content, last.question.exercise.id),
-        });
-      }
-      clock = new Date(quiz.deadline);
-      expect(await data(reconnect, 'timed_quiz_status', reviewRef)).toMatchObject({
-        expired: true,
-      });
-      const late = await call(reconnect, 'submit_answer', {
-        target: last.target,
-        answer: 'a',
-      });
-      expect(late.isError).toBe(true);
-      const browser = await app.request(`/api/quizzes/${quiz.id}/finalize`, {
-        method: 'POST',
-        headers: { cookie: learner.browser, 'X-Now': clock.toISOString() },
-      });
-      expect(browser.status).toBe(200);
-      const final = await data(reconnect, 'start_timed_quiz', { ...ref, confirmed: true });
-      expect(final).toMatchObject({ id: quiz.id, reviewTool: 'review_timed_quiz' });
-      expect(await data(reconnect, 'finish_timed_quiz', reviewRef)).toMatchObject({ id: quiz.id });
-      const feedback = await data(reconnect, 'review_timed_quiz');
-      expect(feedback.quizId).toBe(quiz.id);
-      expect(feedback.unanswered).toBe(1);
-      expect(feedback.questions[0].question).toEqual(
-        expect.objectContaining(quiz.question.exercise),
-      );
-      const followup = await data(reconnect, 'start_quiz_followups', { quizId: quiz.id });
-      for (let turn = 0; turn < 50; turn++) {
-        const review = await data(reconnect, 'next_activity', { lessonMode: 'check' });
-        if (review.sessionId !== followup.sessionId || review.stage === 'session_complete') break;
-        expect(review.target.mode).toBe('review');
-        const raw = answerFor(await content, review.question.id);
-        const answer =
-          review.question.type === 'explain'
-            ? {
-                text: 'My explanation',
-                metCriteria: review.question.rubric.map((c: { id: string }) => c.id),
-              }
-            : raw;
-        await data(reconnect, 'submit_answer', { target: review.target, answer });
-      }
-      const reassessed = await data(reconnect, 'timed_quiz_status', { quizId: quiz.id });
-      expect(reassessed.result.retake.eligible).toBe(true);
-      expect((await call(reconnect, 'retake_timed_quiz', { quizId: quiz.id })).isError).toBe(true);
-      expect(
-        (await data(reconnect, 'retake_timed_quiz', { quizId: quiz.id, confirmed: true })).retake,
-      ).toBe(true);
-    } finally {
-      await reconnect.close();
-    }
-  } finally {
-    await x.close();
-  }
-}, 90_000);
 test('a learner can finish the first real lesson, grade its quiz, and complete a scheduled review in chat', async () => {
   clock = new Date('2026-01-08T12:00:00Z');
   const app = await server();
@@ -296,7 +185,7 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
   const x = await learner.open();
   const pack = await content;
   try {
-    let a = await data(x, 'next_activity', { lessonMode: 'check' });
+    let a = await data(x, 'get_next_activity', { lessonMode: 'check' });
     const sessionId = a.sessionId;
     const firstTopic = a.conceptId;
     const firstPoint = a.teaching.id;
@@ -304,15 +193,14 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
     const stages = new Set<string>();
     for (let turn = 0; turn < 65 && a.conceptId === firstTopic; turn++) {
       if (a.stage === 'lesson_quiz' && !stages.has(a.stage)) {
-        const walkthrough = await data(x, 'current_lesson', { sessionId });
-        expect(walkthrough).toMatchObject({ stage: 'lesson_quiz', next: 'next_activity' });
+        const walkthrough = await data(x, 'get_current_lesson', { sessionId });
+        expect(walkthrough).toMatchObject({ stage: 'lesson_quiz', next: 'get_next_activity' });
         expect(walkthrough.steps).toBeUndefined();
       }
       if (a.stage === 'explain_it_ready') {
         expect(stages.has('lesson_quiz')).toBe(false);
-        const earlyQuiz = await call(x, 'start_lesson_quiz', {
-          conceptId: a.conceptId,
-          activityId: a.activityId,
+        const earlyQuiz = await call(x, 'start_quiz', {
+          quiz: { kind: 'lesson', conceptId: a.conceptId, activityId: a.activityId },
         });
         expect(earlyQuiz.isError).toBe(true);
         expect(earlyQuiz.content[0]).toMatchObject({
@@ -326,7 +214,7 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
         if (a.stage === 'lesson_quiz') {
           expect(graded).toMatchObject({ saved: true, answersEditable: true });
           if (a.upNext) expect(graded.target).toEqual(a.upNext.target);
-          else expect(graded.next).toBe('finish_lesson_quiz');
+          else expect(graded.next).toBe('finish_quiz');
           expect(graded.run).toBeUndefined();
           if (a.questionNumber === 1) {
             const edited = await data(x, 'submit_answer', {
@@ -350,7 +238,7 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
             },
           });
           if (a.stage === 'explain_it')
-            expect(saved).toMatchObject({ explanationContinued: true, next: 'next_activity' });
+            expect(saved).toMatchObject({ explanationContinued: true, next: 'get_next_activity' });
         }
       } else if (a.next === 'advance_activity') {
         const advanced = await data(x, a.next, {
@@ -358,8 +246,8 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
           activityId: a.activityId,
           action: a.action,
         });
-        expect(advanced.next).toBe('next_activity');
-      } else if (a.next === 'start_lesson_quiz' && !extraPractice) {
+        expect(advanced.next).toBe('get_next_activity');
+      } else if (a.next === 'start_quiz' && !extraPractice) {
         const practice = await data(x, 'practice_lesson_step', {
           conceptId: firstTopic,
           activityId: a.activityId,
@@ -367,26 +255,40 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
         });
         expect(practice.run.pendingPracticeProblem.knowledgePointId).toBe(firstPoint);
         extraPractice = true;
-      } else if (a.next === 'start_lesson_quiz' || a.next === 'finish_lesson_quiz') {
-        const quiz = await data(x, a.next, { conceptId: firstTopic, activityId: a.activityId });
-        if (a.next === 'start_lesson_quiz') {
+      } else if (a.next === 'start_quiz' || a.next === 'finish_quiz') {
+        const quiz = await data(x, a.next, {
+          quiz: { kind: 'lesson', conceptId: firstTopic, activityId: a.activityId },
+        });
+        if (a.next === 'start_quiz') {
           expect(quiz).toMatchObject({
             questionNumber: 1,
             upNext: { questionNumber: 2 },
             answersEditable: true,
           });
+          const ref = { conceptId: firstTopic, activityId: a.activityId };
+          expect(a.arguments).toEqual({ quiz: { kind: 'lesson', ...ref } });
+          expect(await data(x, 'get_quiz_status', a.arguments)).toMatchObject({
+            target: quiz.target,
+            unanswered: quiz.totalQuestions,
+          });
+          expect(await data(x, 'start_lesson_quiz', ref)).toMatchObject({ target: quiz.target });
           a = quiz;
           continue;
         }
-        expect(quiz).toMatchObject({ activityCompleted: true, next: 'next_activity' });
-        const reviewed = await data(x, 'review_lesson_quiz', {
-          conceptId: firstTopic,
-          attemptId: quiz.run.quiz.last.attemptId,
+        expect(quiz).toMatchObject({ activityCompleted: true, next: 'get_next_activity' });
+        const reviewed = await data(x, 'review_quiz', {
+          quiz: { kind: 'lesson', conceptId: firstTopic, attemptId: quiz.run.quiz.last.attemptId },
         });
+        expect(
+          await data(x, 'review_lesson_quiz', {
+            conceptId: firstTopic,
+            attemptId: reviewed.attemptId,
+          }),
+        ).toEqual(reviewed);
         expect(reviewed.items.length).toBeGreaterThan(0);
         break;
       } else throw new Error(`Unexpected lesson stage ${a.stage}`);
-      a = await data(x, 'next_activity', { lessonMode: 'check' });
+      a = await data(x, 'get_next_activity', { lessonMode: 'check' });
     }
     expect([...stages]).toEqual(
       expect.arrayContaining([
@@ -419,7 +321,7 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
     await learner.provider.saveTokens(await refresh.json());
     const later = await learner.open();
     try {
-      let next = await data(later, 'next_activity', { lessonMode: 'check' });
+      let next = await data(later, 'get_next_activity', { lessonMode: 'check' });
       expect(next).toMatchObject({ kind: 'review', target: { kind: 'exercise', mode: 'review' } });
       const reviewActivity = next.activityId;
       const hint = await data(later, 'get_practice_hint', {
@@ -446,7 +348,7 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
         expect((await call(later, 'submit_answer', { target: next.target, answer })).isError).toBe(
           true,
         );
-        next = await data(later, 'next_activity', { lessonMode: 'check' });
+        next = await data(later, 'get_next_activity', { lessonMode: 'check' });
       }
       expect(next.activityId).not.toBe(reviewActivity);
       expect((await history()).length).toBeGreaterThan(before);

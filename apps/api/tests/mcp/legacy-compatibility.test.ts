@@ -14,7 +14,7 @@ import { repositoryPath } from '../../src/paths.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { pinFilteredDiscovery } from './filtered-discovery.fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
-import { guestToolNames, signedInToolNames, studyToolNames } from './tool-names.fixture.js';
+import { guestToolNames, legacyStudyToolNames, signedInToolNames } from './tool-names.fixture.js';
 
 beforeEach(pinFilteredDiscovery);
 
@@ -43,13 +43,13 @@ async function openGuest(pack?: Awaited<typeof content>) {
   return client;
 }
 
-test('guests discover 53 tools and all 65 original study names resolve through tools/call', async () => {
+test('guests discover 49 tools and all 65 original study names resolve through tools/call', async () => {
   const client = await openGuest();
   const { tools } = await client.listTools();
-  expect(tools).toHaveLength(53);
+  expect(tools).toHaveLength(49);
   expect(tools.map(({ name }) => name).sort()).toEqual(guestToolNames);
 
-  type StudyTool = (typeof studyToolNames)[number];
+  type StudyTool = (typeof legacyStudyToolNames)[number];
   const validInputs: Partial<Record<StudyTool, Record<string, unknown>>> = {
     course_authoring_guide: {},
     course_extension_context: { courseId },
@@ -78,7 +78,7 @@ test('guests discover 53 tools and all 65 original study names resolve through t
     review_timed_quiz: 'Quiz not found',
   };
   // Invoke the historical names even if a later registry hides some of them.
-  for (const name of studyToolNames) {
+  for (const name of legacyStudyToolNames) {
     const args = validInputs[name];
     const result = await call(client, name, args);
     if (args) {
@@ -86,7 +86,7 @@ test('guests discover 53 tools and all 65 original study names resolve through t
       expect(result.structuredContent, name).toBeDefined();
     } else {
       // Require the tool's own validation or domain error, never a generic failure.
-      const error = domainErrors[name] ?? `Invalid arguments for tool ${name}:`;
+      const error = domainErrors[name] ?? `Invalid arguments for tool ${name}.`;
       expect(result.isError, name).toBe(true);
       expect(result.content[0], name).toMatchObject({ text: expect.stringContaining(error) });
     }
@@ -96,7 +96,7 @@ test('guests discover 53 tools and all 65 original study names resolve through t
 test('discovered output contracts accept empty, active and ended study results', async () => {
   const client = await openGuest();
   expect(await data(client, 'list_drafts')).toEqual([]);
-  expect(await data(client, 'current_lesson')).toEqual({ stage: 'no_current_lesson' });
+  expect(await data(client, 'get_current_lesson')).toEqual({ stage: 'no_current_lesson' });
   expect(await data(client, 'read_skill_map')).toMatchObject({ kind: 'empty', skills: [] });
   const missing = await call(client, 'open_draft', { id: randomUUID() });
   expect(missing.isError).toBe(true);
@@ -113,7 +113,7 @@ test('discovered output contracts accept empty, active and ended study results',
     'settings',
     'skills',
   ]) {
-    const result = await call(client, 'study_progress', { view });
+    const result = await call(client, 'get_study_progress', { view });
     expect(result.isError, view).not.toBe(true);
     expect(result.structuredContent).toEqual({
       data: JSON.parse((result.content[0] as { text: string }).text),
@@ -133,7 +133,7 @@ test('discovered output contracts accept empty, active and ended study results',
     await data(client, 'replan_session', { sessionId, remainingBudgetMinutes: 10 }),
   ).toMatchObject({ activities: expect.any(Array) });
   await data(client, 'end_session', { sessionId });
-  expect(await data(client, 'current_lesson', { sessionId })).toMatchObject({
+  expect(await data(client, 'get_current_lesson', { sessionId })).toMatchObject({
     stage: 'session_ended',
   });
 });
@@ -141,21 +141,21 @@ test('discovered output contracts accept empty, active and ended study results',
 test('set_quiz_time persists the same multiplier as update_study_settings', async () => {
   const client = await openGuest();
   const canonical = await data(client, 'update_study_settings', { quizTimeMultiplier: 2 });
-  expect(await data(client, 'study_progress', { view: 'settings' })).toMatchObject(canonical);
+  expect(await data(client, 'get_study_progress', { view: 'settings' })).toMatchObject(canonical);
   await data(client, 'update_study_settings', { quizTimeMultiplier: 1 });
   const legacy = await data(client, 'set_quiz_time', { multiplier: 2 });
   expect(legacy.quizTimeMultiplier).toBe(2);
-  expect(await data(client, 'study_progress', { view: 'settings' })).toMatchObject({
+  expect(await data(client, 'get_study_progress', { view: 'settings' })).toMatchObject({
     quizTimeMultiplier: 2,
   });
   expect(canonical).toEqual(legacy);
 });
 
-test('course_readiness retains the course and prerequisite evidence exposed by course_progress', async () => {
+test('course_readiness retains the course and prerequisite evidence exposed by get_course_progress', async () => {
   const client = await openGuest();
   await data(client, 'start_course', { courseId });
   const readiness = await data(client, 'course_readiness', { courseId });
-  const progress = await data(client, 'course_progress', { courseId });
+  const progress = await data(client, 'get_course_progress', { courseId });
   expect(readiness.course.id).toBe(courseId);
   expect(readiness.units.length).toBeGreaterThan(0);
   expect(readiness).toMatchObject({
@@ -180,7 +180,7 @@ test.each([
   const { id: placementId } = await data(client, 'start_placement', {
     courseId: 'fixture-third-course',
   });
-  const { target, tutoring } = await data(client, 'placement_question', { placementId });
+  const { target, tutoring } = await data(client, 'get_placement_question', { placementId });
   expect(tutoring.guidance).toMatch(/submit_answer.*answer.dontKnow/);
   const { exerciseId } = target;
   const args =
@@ -191,7 +191,7 @@ test.each([
           answer: level === 0 ? { dontKnow: true } : wrongAnswerFor(await content, exerciseId),
         };
   expect(await data(client, name, args)).toMatchObject({ complete: true });
-  const result = await data(client, 'placement_question', { placementId });
+  const result = await data(client, 'get_placement_question', { placementId });
   expect(result.skills).toEqual([expect.objectContaining({ id: 'switching-topic', level })]);
 });
 
@@ -209,9 +209,9 @@ test('a placement unknown cannot consume a lesson check', async () => {
   expect(JSON.parse((result.content[0] as { text: string }).text)).toEqual({
     error: 'Use dontKnow only for placement questions.',
   });
-  expect((await data(client, 'next_activity', { sessionId, lessonMode: 'check' })).target).toEqual(
-    target,
-  );
+  expect(
+    (await data(client, 'get_next_activity', { sessionId, lessonMode: 'check' })).target,
+  ).toEqual(target);
 });
 
 test('paper tools read a local page and retain notes and the completed summary', async () => {
@@ -304,7 +304,7 @@ test('guests can draft but only signed-in authors can extend, publish and reques
   onTestFinished(() => guest.close());
   const draft = { title: 'Vector studies', files: await courseFiles() };
   const { id, revision } = await data(guest, 'save_course_draft', draft);
-  const { courseVersion } = await data(guest, 'course_extension_context', { courseId });
+  const { courseVersion } = await data(guest, 'get_course_extension_context', { courseId });
   const extension = vectorExtension(draft.files, courseVersion);
   for (const [name, args] of [
     ['extend_course', extension],
@@ -333,7 +333,7 @@ test('guests can draft but only signed-in authors can extend, publish and reques
     courseId,
     topicIds: ['extra-vectors'],
   });
-  const { units }: Pick<CourseDetailPayload, 'units'> = await data(author, 'course_progress', {
+  const { units }: Pick<CourseDetailPayload, 'units'> = await data(author, 'get_course_progress', {
     courseId,
   });
   expect(units.flatMap((unit) => unit.topics)).toContainEqual(

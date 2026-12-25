@@ -36,7 +36,7 @@ const entrySkills = z.array(
 const grade = { ...version, correct: z.boolean(), feedback: z.string(), dueAt: timestamp };
 const nextStep = z.string().describe('How to continue from this result.');
 export const draftOutputs = {
-  published_course_outline: z.object({
+  get_published_course_outline: z.object({
     id: z.string(),
     version: z.number(),
     title: z.string(),
@@ -122,7 +122,7 @@ export const draftOutputs = {
     lessonCount: z.number().optional(),
     startingKnowledge: z.string().optional(),
   }),
-  course_extension_context: z.object({
+  get_course_extension_context: z.object({
     courseId: z.string(),
     courseVersion: z
       .string()

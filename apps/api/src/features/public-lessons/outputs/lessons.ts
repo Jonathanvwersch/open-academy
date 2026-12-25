@@ -111,6 +111,7 @@ const summary = {
   ...lesson,
   quizAttemptId: z.string(),
   totalQuestions: z.number(),
+  unanswered: z.number(),
   answersEditable: z.boolean(),
   savedAnswers: z.array(z.object(quizItem)),
   saved: z.boolean().optional(),
@@ -128,7 +129,8 @@ export const lessonQuiz = z.union([
     ...summary,
     stage: z.literal('lesson_quiz_finished'),
     upNext: z.null(),
-    next: z.literal('finish_lesson_quiz'),
+    next: z.literal('finish_quiz'),
+    arguments: z.object({ quiz: z.object({ kind: z.literal('lesson'), ...lesson }) }),
   }),
 ]);
 export const teaching = { teaching: titled.optional(), stepProgress: point.optional() };
@@ -152,7 +154,7 @@ const grade = {
 };
 export const lessonAnswer = z.union([
   z.object({ ...grade, ...lessonCheck }),
-  z.object({ ...grade, next: z.literal('next_activity') }),
+  z.object({ ...grade, next: z.literal('get_next_activity') }),
 ]);
 export const ended = z.object({
   stage: z.literal('session_ended'),
@@ -180,10 +182,10 @@ const walkthrough = z.object({
     .optional(),
 });
 export const lessonOutputs = {
-  current_lesson: z.union([
+  get_current_lesson: z.union([
     z.object({ stage: z.literal('no_current_lesson') }),
     ended,
-    z.object({ ...ref, stage: z.literal('lesson_quiz'), next: z.literal('next_activity') }),
+    z.object({ ...ref, stage: z.literal('lesson_quiz'), next: z.literal('get_next_activity') }),
     walkthrough,
   ]),
   practice_lesson_step: lessonRun,

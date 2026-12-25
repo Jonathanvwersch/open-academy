@@ -78,8 +78,8 @@ function summaryCard(data: Summary) {
       () =>
         app.callServerTool(
           {
-            name: 'review_lesson_quiz',
-            arguments: { conceptId, attemptId: last.attemptId },
+            name: 'review_quiz',
+            arguments: { quiz: { kind: 'lesson', conceptId, attemptId: last.attemptId } },
           },
           options,
         ),
@@ -121,6 +121,11 @@ function receive(result: Result) {
     return;
   }
   const data = parsed.data;
+  if (data.stage === 'timed') {
+    card.replaceChildren(element('p', data.message));
+    status.textContent = '';
+    return;
+  }
   if (data.stage === 'summary') return summaryCard(data);
   conceptId = data.conceptId;
   if (data.stage === 'lesson_quiz') return questionCard(data);
@@ -130,8 +135,10 @@ function receive(result: Result) {
       () =>
         app.callServerTool(
           {
-            name: 'finish_lesson_quiz',
-            arguments: { conceptId: data.conceptId, activityId: data.activityId },
+            name: 'finish_quiz',
+            arguments: {
+              quiz: { kind: 'lesson', conceptId: data.conceptId, activityId: data.activityId },
+            },
           },
           options,
         ),

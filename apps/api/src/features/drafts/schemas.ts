@@ -13,8 +13,16 @@ export const skillMapSnapshot = z.strictObject({
       z.strictObject({
         id: limitedText(80),
         label: limitedText(80),
-        level: z.number().int().min(0).max(5).nullable(),
-        topicId: limitedText(80).optional(),
+        level: z
+          .number()
+          .int()
+          .min(0)
+          .max(5)
+          .nullable()
+          .describe('Saved mastery from 0 to 5 or null for an unassessed skill.'),
+        topicId: limitedText(80)
+          .optional()
+          .describe('Published topic ID for a linked skill if available.'),
       }),
     )
     .max(10)
@@ -30,9 +38,13 @@ export const privateLesson = z.strictObject({
     .strictObject({
       id: seriesId.describe('Up to 160 characters using lowercase letters, digits and hyphens.'),
       title,
-      position: z.int().positive(),
+      position: z
+        .int()
+        .positive()
+        .describe('One-based order in this series. Put the final assessment last.'),
     })
-    .optional(),
+    .optional()
+    .describe('Omit for a standalone lesson. Reuse the same ID and title across the series.'),
   objective: line,
   explanation: limitedText(24000),
   workedExample: limitedText(6000),
@@ -54,8 +66,12 @@ export const privateLesson = z.strictObject({
     .min(1)
     .max(20)
     .describe('1 to 20 questions.'),
-  diagnosticId: limitedText(200).optional(),
-  skillMap: skillMapSnapshot.optional(),
+  diagnosticId: limitedText(200)
+    .optional()
+    .describe('ID from save_skill_diagnostic. Max 200 characters.'),
+  skillMap: skillMapSnapshot
+    .optional()
+    .describe('Optional starting knowledge copied from read_skill_map.'),
 });
 const filenamePattern =
   /^(?:(?:curriculum|notation)|sources\/index|(?:courses|concepts|lessons|exercises|projects|papers|multisteps)\/[a-z0-9][a-z0-9-]{0,100})\.yaml$/;

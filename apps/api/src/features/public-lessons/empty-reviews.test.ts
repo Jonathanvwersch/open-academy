@@ -25,7 +25,7 @@ test('empty reviews point to an unanswered private lesson', async () => {
     ],
   });
   try {
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(reviews.dueNow).toBe(0);
     expect(reviews.nextLesson).toMatchObject({
       id: 'ep-3',
@@ -38,7 +38,7 @@ test('empty reviews point to an unanswered private lesson', async () => {
     expect(reviews.nextStep).toContain('Episode 3');
     expect(reviews.nextStep).toContain('ep-3');
     expect(reviews.nextStep).toContain('open_draft');
-    expect(reviews.nextStep).toContain('next_activity');
+    expect(reviews.nextStep).toContain('get_next_activity');
     expect(reviews.nextStep).not.toContain('Continue the current course.');
     expect(reviews.nextStep).not.toMatch(/[:—–]/);
   } finally {
@@ -56,7 +56,7 @@ test('empty reviews point to an unanswered private lesson when no course is enro
     ],
   });
   try {
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(reviews.dueNow).toBe(0);
     expect(reviews.nextLesson).toMatchObject({ id: 'ep-3', title: 'Episode 3' });
     expect(reviews.next).toBe('open_draft');
@@ -71,23 +71,23 @@ test('empty reviews point to an unanswered private lesson when no course is enro
   }
 });
 
-test('empty reviews point to the next course lesson and next_activity', async () => {
+test('empty reviews point to the next course lesson and get_next_activity', async () => {
   const client = await openClient({
     learner: enrolledLearner({ dueNow: 0, topicsDone: 0, topicsTotal: 12 }),
   });
   try {
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(reviews.dueNow).toBe(0);
     expect(reviews.nextLesson).toEqual({
       conceptId: 'vectors',
       title: 'Dot product and cosine similarity',
       courseId: 'ml-foundations',
     });
-    expect(reviews.next).toBe('next_activity');
+    expect(reviews.next).toBe('get_next_activity');
     expect(reviews.arguments).toEqual({});
     expect(reviews.nextStep).toContain('Dot product and cosine similarity');
     expect(reviews.nextStep).toContain('Machine Learning Foundations');
-    expect(reviews.nextStep).toContain('next_activity');
+    expect(reviews.nextStep).toContain('get_next_activity');
     expect(reviews.nextStep).not.toContain('Continue the current course.');
     expect(reviews.nextStep).not.toMatch(/[:—–]/);
   } finally {
@@ -106,12 +106,12 @@ test('empty reviews suggest early practice when enrolled lessons are complete', 
     }),
   });
   try {
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(reviews.dueNow).toBe(0);
-    expect(reviews.next).toBe('next_activity');
+    expect(reviews.next).toBe('get_next_activity');
     expect(reviews.arguments).toEqual({});
     expect(reviews.nextLesson).toBeUndefined();
-    expect(reviews.nextStep).toContain('next_activity');
+    expect(reviews.nextStep).toContain('get_next_activity');
     expect(reviews.nextStep).toContain('early practice');
     expect(reviews.nextStep).toContain('new course or topic');
     expect(reviews.nextStep).not.toMatch(/[:—–]/);
@@ -126,7 +126,7 @@ test('due reviews keep the existing next step', async () => {
     openPrivateLessons: async () => [episode3],
   });
   try {
-    const reviews = await data(client, 'study_progress', { view: 'reviews' });
+    const reviews = await data(client, 'get_study_progress', { view: 'reviews' });
     expect(reviews.dueNow).toBe(4);
     expect(reviews.nextStep).toBe('You have 4 reviews due. Start with the first one.');
     expect(reviews.next).toBeUndefined();

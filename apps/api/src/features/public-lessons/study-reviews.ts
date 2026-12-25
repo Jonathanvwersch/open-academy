@@ -51,7 +51,7 @@ export function planNextStep(plan: TodayPayload, privateCount = 0) {
     plan.studyCourses.find((item) => item.title === plan.courseTitle) ?? plan.studyCourses[0];
   const title = plan.courseTitle || course?.title;
   if (course && course.topicsTotal > 0 && course.topicsDone >= course.topicsTotal) {
-    return `You finished ${course.title}. Call course_progress to choose what to study next.`;
+    return `You finished ${course.title}. Call get_course_progress to choose what to study next.`;
   }
   if (course && course.topicsDone === 0 && title) {
     return `Start ${title}. It is enrolled and not started yet.`;

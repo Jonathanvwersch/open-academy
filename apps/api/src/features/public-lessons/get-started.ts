@@ -11,7 +11,7 @@ const directExplanation =
   'If the learner explicitly wants only a direct explanation, like “just explain X in two sentences”, answer immediately without tools, a diagnostic or a quiz. Offer practice or a saved private lesson only when helpful.';
 
 const studyStart =
-  'For quick tutoring, call tutoring_memory with the topic, then read_skill_map by topic. Resume the saved map if present. Treat “No skill diagnostic for that topic” as a normal new topic and start a short diagnostic.';
+  'For quick tutoring, call read_tutoring_memory with the topic, then read_skill_map by topic. Resume the saved map if present. Treat “No skill diagnostic for that topic” as a normal new topic and start a short diagnostic.';
 
 const guestStart =
   'Teach in chat using what the learner has shared. This public connection cannot save answers or progress. Never claim anything was saved.';
@@ -29,7 +29,7 @@ function learningRoutes(connected: boolean) {
         ' Save only actual diagnostic answers with save_skill_diagnostic before asking another question. For subsequent quick practice or review answers, send only new evidence to update_skill_evidence.'
       : guestStart,
     connected
-      ? 'When returning without a new goal, asking what to study today or resuming, call study_progress first. Check due reviews and open drafts or private lessons. Prefer course_progress with courseId for course prerequisites and evidence, and read_skill_map for skills. Resume unfinished work from saved state.'
+      ? 'When returning without a new goal, asking what to study today or resuming, call get_study_progress first. Check due reviews and open drafts or private lessons. Prefer get_course_progress with courseId for course prerequisites and evidence, and read_skill_map for skills. Resume unfinished work from saved state.'
       : '',
   ]
     .filter(Boolean)
@@ -52,8 +52,8 @@ export function getStartedScript(connected: boolean) {
     '1. Try a quick 10-minute tutoring session on any subject.',
     '2. Create or study courses and lessons. Browse with list_courses. The study connection supports reviews, timed quizzes and placement tests.',
     connected
-      ? 'Use save_private_lesson for a requested private lesson or series. For a custom course, call course_authoring_guide and ask for missing details before drafting.'
-      : 'Use course_authoring_guide to plan a course. Call sign_up to get the study connection for saved lessons or courses. A guest study connection can save course drafts. Publishing requires sign-in.',
+      ? 'Use save_private_lesson for a requested private lesson or series. For a custom course, call read_course_authoring_guide and ask for missing details before drafting.'
+      : 'Use read_course_authoring_guide to plan a course. Call sign_up to get the study connection for saved lessons or courses. A guest study connection can save course drafts. Publishing requires sign-in.',
   ].join('\n');
 }
 
@@ -106,7 +106,7 @@ export function registerGetStarted(
     { description: 'Plan a custom course on a topic.', argsSchema },
     ({ topic }) =>
       userPrompt(
-        `Build a course on ${topic}. ${connected ? 'Call course_authoring_guide.' : 'Call course_authoring_guide and use sign_up to connect for drafting.'} Skip the menu and ask only for missing details before drafting. Ask before publishing.`,
+        `Build a course on ${topic}. ${connected ? 'Call read_course_authoring_guide.' : 'Call read_course_authoring_guide and use sign_up to connect for drafting.'} Skip the menu and ask only for missing details before drafting. Ask before publishing.`,
       ),
   );
   const optionalTopic = z.object({ topic: z.string().trim().min(1).optional() });
@@ -138,7 +138,7 @@ export function registerGetStarted(
     userPrompt(
       [
         connected
-          ? 'Call study_progress immediately. Use course_progress for course details and read_skill_map for saved skills.'
+          ? 'Call get_study_progress immediately. Use get_course_progress for course details and read_skill_map for saved skills.'
           : 'Call sign_up immediately and share the study connection link. Once connected, check my progress.',
         'Skip the menu and resume my last unfinished activity. If nothing is open, start a due review or ask what I want to study.',
       ].join(' '),
@@ -151,8 +151,10 @@ export function registerGetStarted(
       description: [
         learningTrigger,
         directExplanation,
-        'Get guidance for quick Socratic tutoring or creating and studying courses and lessons. Use for general onboarding. Skip the menu for a known topic. This tool saves no progress.',
-        connected ? 'Use study_progress to resume work.' : 'Teach in chat without saving progress.',
+        'Use when the learner needs general onboarding. Returns a script for quick Socratic tutoring or creating and studying courses and lessons. Skip the menu for a known topic. This tool saves no progress.',
+        connected
+          ? 'Do not use when resuming work. Use get_study_progress.'
+          : 'Do not use when browsing courses. Use list_courses. Teach in chat without saving progress.',
       ].join(' '),
       inputSchema: z.strictObject({}),
       outputSchema: output,

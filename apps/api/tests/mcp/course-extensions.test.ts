@@ -141,14 +141,14 @@ test('MCP extends one learner’s existing course with validated teaching conten
     expect(tools.find(({ name }) => name === 'extend_course')?.description).toContain(
       'wait for their approval of the resulting plan',
     );
-    const context = await data(client, 'course_extension_context', { courseId });
+    const context = await data(client, 'get_course_extension_context', { courseId });
     expect(
-      await data(client, 'course_extension_context', { courseId: 'Fixture-Course' }),
+      await data(client, 'get_course_extension_context', { courseId: 'Fixture-Course' }),
     ).toMatchObject({
       courseId,
       courseVersion: context.courseVersion,
     });
-    const missingCourse = await call(client, 'course_extension_context', {
+    const missingCourse = await call(client, 'get_course_extension_context', {
       courseId: 'missing-course',
     });
     expect(missingCourse.isError).toBe(true);
@@ -238,7 +238,7 @@ test('MCP extends one learner’s existing course with validated teaching conten
       }),
     ]);
     expect(
-      await data(client, 'next_activity', { sessionId: active.sessionId, lessonMode: 'check' }),
+      await data(client, 'get_next_activity', { sessionId: active.sessionId, lessonMode: 'check' }),
     ).toMatchObject({
       conceptId: 'derivatives',
       sessionId: active.sessionId,
@@ -255,7 +255,7 @@ test('MCP extends one learner’s existing course with validated teaching conten
     expect(updated[updated.indexOf('vectors') + 1]).toBe(topicId);
     expect(updated.filter((id: string) => id !== topicId)).toEqual(original);
     expect(await courseTopics(other.browser)).toEqual(original);
-    const graph = await data(client, 'course_extension_context', { courseId });
+    const graph = await data(client, 'get_course_extension_context', { courseId });
     expect(graph.courseVersion).not.toBe(context.courseVersion);
     expect(graph.units.map(({ unitNumber }: { unitNumber: number }) => unitNumber)).toEqual([1, 2]);
     expect(graph.units[0].topics).toContainEqual(

@@ -104,11 +104,11 @@ describe('public discovery files', () => {
     expect(guide).toContain('/docs/first-course.md');
     expect(guide).toContain(tutorSkillPath);
     expect(guide).toContain('academy://guides/build-a-course');
-    expect(guide).toContain('course_authoring_guide');
+    expect(guide).toContain('read_course_authoring_guide');
     expect(guide).toContain('delete_draft');
     const firstCourse = readFileSync(new URL('docs/first-course.md', root), 'utf8');
     expect(firstCourse).toContain('academy://guides/build-a-course');
-    expect(firstCourse).toContain('course_authoring_guide');
+    expect(firstCourse).toContain('read_course_authoring_guide');
     expect(firstCourse).toContain('delete_draft');
     expect(firstCourse).toContain('MCP course pack YAML reference');
     expect(firstCourse).toContain('terms: []');
@@ -192,7 +192,7 @@ describe('tutor skill', () => {
       'resume from',
       'what is X',
       'save state',
-      'study_progress',
+      'get_study_progress',
       'save_skill_diagnostic',
       'update_skill_evidence',
       'read_skill_map',

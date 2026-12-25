@@ -62,7 +62,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
     expect(instructions).toContain(phrase);
     expect(startedTool?.description).toContain(phrase);
   }
-  expect(startedTool?.description?.includes('study_progress')).toBe(connected);
+  expect(startedTool?.description?.includes('get_study_progress')).toBe(connected);
   expect(startedTool?.description).not.toMatch(/[:—–]/);
   expect(tools.map((tool) => tool.name)).toEqual(
     expect.arrayContaining(['get_started', 'send_feedback']),
@@ -90,7 +90,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
     expect(copy).toContain('Start quick Socratic tutoring');
     expect(copy).not.toMatch(/[:—–]|obvious first step/);
     if (connected) {
-      expect(copy).toContain('tutoring_memory with the topic, then read_skill_map by topic');
+      expect(copy).toContain('read_tutoring_memory with the topic, then read_skill_map by topic');
       expect(copy).toContain('Resume the saved map');
       expect(copy).toContain('withhold coaching and solutions even if asked directly');
       expect(copy).toContain('“No skill diagnostic for that topic” as a normal new topic');
@@ -99,7 +99,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
     } else {
       expect(copy).toContain('cannot save answers or progress');
       expect(copy).not.toMatch(
-        /tutoring_memory|read_skill_map|save_skill_diagnostic|update_skill_evidence|save_private_lesson/,
+        /read_tutoring_memory|read_skill_map|save_skill_diagnostic|update_skill_evidence|save_private_lesson/,
       );
     }
   }
@@ -109,20 +109,22 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(script).toContain('quick 10-minute tutoring session');
   expect(script).toContain('list_courses');
   expect(script).toContain('reviews, timed quizzes and placement tests');
-  expect(script).toContain('course_authoring_guide');
+  expect(script).toContain('read_course_authoring_guide');
   expect(script.includes('Call sign_up to get the study connection')).toBe(!connected);
   expect(script.includes('guest study connection can save course drafts')).toBe(!connected);
-  expect(script.includes('study_progress')).toBe(connected);
-  expect(instructions.includes('call study_progress')).toBe(connected);
+  expect(script.includes('get_study_progress')).toBe(connected);
+  expect(instructions.includes('call get_study_progress')).toBe(connected);
   if (connected) {
-    expect(script).toContain('call study_progress first');
+    expect(script).toContain('call get_study_progress first');
     expect(script).toContain('due reviews and open drafts or private lessons');
-    expect(script).toContain('course_progress with courseId for course prerequisites and evidence');
+    expect(script).toContain(
+      'get_course_progress with courseId for course prerequisites and evidence',
+    );
     expect(instructions).toContain('answer.dontKnow');
     expect(instructions).not.toMatch(/placement_unknown|set_quiz_time|course_readiness/);
     expect(script).toContain('save_private_lesson');
     expect(instructions).toContain('save_private_lesson');
-    const studyProgress = tools.find((tool) => tool.name === 'study_progress');
+    const studyProgress = tools.find((tool) => tool.name === 'get_study_progress');
     expect(studyProgress?.description).toContain('look for saved private lessons or drafts');
     expect(instructions).not.toContain('record every answer so far');
     expect(instructions).not.toContain('After every learner answer, call update_skill_evidence');
@@ -188,7 +190,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
     expect(content.text, name).not.toMatch(/[:—–]/);
     if (!connected) {
       expect(content.text, name).not.toMatch(
-        /study_progress|tutoring_memory|read_skill_map|save_private_lesson/,
+        /get_study_progress|read_tutoring_memory|read_skill_map|save_private_lesson/,
       );
     }
   }
@@ -211,7 +213,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
   for (const [name, action] of [
     ['teach_me', 'Adapt to my answers'],
     ['quiz_me', 'Wait for my answer'],
-    ['build_course', 'course_authoring_guide'],
+    ['build_course', 'read_course_authoring_guide'],
   ] as const) {
     expect(prompts.find((p) => p.name === name)?.arguments).toMatchObject([
       { name: 'topic', required: true },
@@ -226,9 +228,9 @@ async function expectOnboarding(client: Client, connected: boolean) {
       action,
       'Skip the menu',
       name === 'build_course'
-        ? 'course_authoring_guide'
+        ? 'read_course_authoring_guide'
         : connected
-          ? 'tutoring_memory'
+          ? 'read_tutoring_memory'
           : 'cannot save answers or progress',
     ]) {
       expect(message.text).toContain(part);
@@ -243,7 +245,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(resume.messages[0]?.content).toMatchObject({
     text: expect.stringMatching(
       connected
-        ? /^Call study_progress.*course_progress.*read_skill_map.*resume my last/
+        ? /^Call get_study_progress.*get_course_progress.*read_skill_map.*resume my last/
         : /^Call sign_up.*check my progress.*resume my last/,
     ),
   });

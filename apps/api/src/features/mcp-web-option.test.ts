@@ -85,7 +85,7 @@ test('save_private_lesson and publish_course give one direct link and preserve r
   expect(await activityOption(access, origin, 'activity')).toEqual({});
 });
 
-test('first next_activity includes the course URL once per learner across requests', async () => {
+test('first get_next_activity includes the course URL once per learner across requests', async () => {
   const access = storage();
   const learner = {
     createSession: async () => ({ status: 201, body: { id } }),

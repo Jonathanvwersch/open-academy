@@ -51,17 +51,17 @@ export function courseStudyHandoff(
       next: 'start_course',
       arguments: { courseId: nextLesson.courseId },
     };
-  if (current) return { nextLesson, next: 'next_activity', arguments: {} };
+  if (current) return { nextLesson, next: 'get_next_activity', arguments: {} };
   return {
     nextLesson,
     next: 'choose_active_course',
     arguments: { courseId: nextLesson.courseId },
-    followWith: 'next_activity',
+    followWith: 'get_next_activity',
   };
 }
 
 export function planStudyHandoff(nextLesson: NextLesson): NextLessonHandoff {
-  return { nextLesson, next: 'next_activity', arguments: {} };
+  return { nextLesson, next: 'get_next_activity', arguments: {} };
 }
 
 export function listLessonsHandoff(
@@ -151,11 +151,14 @@ export async function courseSelectionResult(
           next: 'study_topic',
           arguments: { topicId: lesson.conceptId, returnCourse: courseId },
           nextStep:
-            'Call study_topic for the selected lesson. Use its sessionId with next_activity to stay in that lesson.',
+            'Call study_topic for the selected lesson. Use its sessionId with get_next_activity to stay in that lesson.',
         },
       };
   }
-  return { ...result, body: { ...result.body, nextStep, next: 'next_activity', arguments: {} } };
+  return {
+    ...result,
+    body: { ...result.body, nextStep, next: 'get_next_activity', arguments: {} },
+  };
 }
 
 export async function chooseActiveCourse(
@@ -188,6 +191,6 @@ export async function chooseActiveCourse(
     l,
     body.courseId,
     result,
-    'Call next_activity now to start or resume studying this course.',
+    'Call get_next_activity now to start or resume studying this course.',
   );
 }

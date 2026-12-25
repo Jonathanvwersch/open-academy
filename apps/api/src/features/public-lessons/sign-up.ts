@@ -72,8 +72,8 @@ export function registerSignUpTool(
     {
       title: account ? 'Sign up or confirm your account' : 'Sign up to save progress',
       description: account
-        ? 'Check whether this study connection is signed in with Google. Guests get a browser link to sign in or create an account. A first sign-in keeps guest progress and drafts. Ask the learner to reconnect afterward. This call alone leaves the account unchanged.'
-        : 'Get the study connection, Cursor and VS Code install links and web sign-up page when the learner wants to save progress, resume later or create a course. This returns links only. The learner can connect as a guest or sign in through the browser.',
+        ? 'Use when checking Google sign-in or connecting an account. Returns sign-in status and instructions. Do not use when resuming study. Use get_study_progress. Guests get a browser link to sign in or create an account. A first sign-in keeps guest progress and drafts. Ask the learner to reconnect afterward. This call alone leaves the account unchanged.'
+        : 'Returns the study connection, Cursor and VS Code install links and web sign-up page. Use when the learner wants to save progress, resume later or create a course. Do not use when browsing public lessons. Use list_lessons. The learner can connect as a guest or sign in through the browser.',
       inputSchema: z.strictObject({}),
       outputSchema: signUpOutput,
       annotations,

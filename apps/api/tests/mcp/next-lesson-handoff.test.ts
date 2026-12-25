@@ -19,23 +19,29 @@ test('browsing tools return an exact next-lesson handoff that starts study', asy
   const learner = await connect(app);
   const client = await learner.open();
   try {
-    const catalog = await data(client, 'course_progress');
+    const catalog = await data(client, 'get_course_progress');
     expect(catalog.nextLesson).toMatchObject({
       conceptId: expect.any(String),
       title: expect.any(String),
       courseId: expect.any(String),
     });
-    expect(catalog.next === 'next_activity' || catalog.next === 'choose_active_course').toBe(true);
+    expect(catalog.next === 'get_next_activity' || catalog.next === 'choose_active_course').toBe(
+      true,
+    );
     if (catalog.next === 'choose_active_course') {
       expect(catalog.arguments).toEqual({ courseId: catalog.nextLesson.courseId });
-      expect(catalog.followWith).toBe('next_activity');
+      expect(catalog.followWith).toBe('get_next_activity');
     } else {
       expect(catalog.arguments).toEqual({});
     }
 
-    const detail = await data(client, 'course_progress', { courseId: catalog.nextLesson.courseId });
+    const detail = await data(client, 'get_course_progress', {
+      courseId: catalog.nextLesson.courseId,
+    });
     expect(detail.nextLesson).toEqual(catalog.nextLesson);
-    expect(detail.next === 'next_activity' || detail.next === 'choose_active_course').toBe(true);
+    expect(detail.next === 'get_next_activity' || detail.next === 'choose_active_course').toBe(
+      true,
+    );
 
     const listed = await client.callTool({
       name: 'list_lessons',
@@ -58,19 +64,19 @@ test('browsing tools return an exact next-lesson handoff that starts study', asy
     expect(page.next).toBe('study_topic');
     expect(page.arguments).toEqual({ topicId: page.lessons[0]?.lessonId });
 
-    const plan = await data(client, 'study_progress', { view: 'plan' });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expect(plan.nextLesson).toMatchObject({
       conceptId: expect.any(String),
       title: expect.any(String),
       courseId: expect.any(String),
     });
-    expect(plan.next).toBe('next_activity');
+    expect(plan.next).toBe('get_next_activity');
     expect(plan.arguments).toEqual({});
 
     if (catalog.next === 'choose_active_course') {
       await data(client, 'choose_active_course', catalog.arguments);
     }
-    const started = await data(client, 'next_activity', { lessonMode: 'teach' });
+    const started = await data(client, 'get_next_activity', { lessonMode: 'teach' });
     expect(started.conceptId).toBe(plan.nextLesson.conceptId);
     expect(started.sessionId).toBeTruthy();
 

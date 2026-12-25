@@ -22,7 +22,7 @@ import { readPublicLesson } from './read-public-lesson.js';
 import { registerSignUpTool } from './sign-up.js';
 import { registerSkillTools } from './skill-tools.js';
 import type { StudyAccess } from './study-activity.js';
-import { filterStudyDiscovery } from './study-discovery.js';
+import { filterStudyDiscovery, legacyNames } from './study-discovery.js';
 import { registerTutoringMemoryTools } from './study-memory-tools.js';
 import { registerStudyTools } from './study-tools.js';
 import { enrichUnknownToolResponse } from './tool-not-found.js';
@@ -115,7 +115,7 @@ export function createPublicLessonsMcp(
   const toolNames: string[] = [];
   const handler = createMcpHandler(
     () => {
-      const filtered = study && env.ACADEMY_MCP_FILTERED_DISCOVERY;
+      const filtered = Boolean(study) && env.ACADEMY_MCP_FILTERED_DISCOVERY;
       const server = new McpServer(
         {
           name: 'open-academy',
@@ -135,14 +135,13 @@ export function createPublicLessonsMcp(
           instructions: study ? studyServerInstructions : guestServerInstructions,
           // With no push notifications, the SDK acknowledges an empty filter and closes the stream.
           capabilities: {
-            tools: filtered ? undefined : { listChanged: false },
             resources: { listChanged: false, subscribe: false },
             prompts: { listChanged: false },
           },
         },
       );
-      const discovery = filtered ? filterStudyDiscovery(server, signedIn) : undefined;
-      configureToolDiscovery(server, toolNames, discovery?.visible);
+      const discovery = filterStudyDiscovery(server, signedIn, filtered);
+      configureToolDiscovery(server, toolNames, discovery.visible);
       const security = {
         securitySchemes: study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
       };
@@ -153,7 +152,7 @@ export function createPublicLessonsMcp(
         {
           title: 'Build a course',
           description:
-            'The Markdown guide for creating and checking an Open Academy course. Call course_authoring_guide when resources/read is unavailable.',
+            'The Markdown guide for creating and checking an Open Academy course. Call read_course_authoring_guide when resources/read is unavailable.',
           mimeType: 'text/markdown',
         },
         async (uri) => ({
@@ -167,13 +166,13 @@ export function createPublicLessonsMcp(
         }),
       );
       server.registerTool(
-        'course_authoring_guide',
+        'read_course_authoring_guide',
         {
           title: 'Read the course authoring guide',
           outputSchema: z.object({ uri: z.string(), markdown: z.string() }),
           _meta: security,
           description:
-            'Read the Markdown guide and its resource URI before creating or extending a course. Use this when the client cannot read MCP resources or the learner wants to turn notes, a video, or a codebase into a course. Reading the guide creates no draft.',
+            'Returns the Markdown authoring guide and resource URI. Use when the client cannot read MCP resources or the learner wants to turn notes, a video, or a codebase into a course. Reading the guide creates no draft. Do not use when choosing existing material. Use list_courses.',
           inputSchema: z.strictObject({}),
           annotations,
         },
@@ -190,7 +189,7 @@ export function createPublicLessonsMcp(
           outputSchema: courseOutput,
           _meta: security,
           description:
-            'Browse the public catalog in suggested study order when the learner wants to learn a topic from a ready-made course. Compare entry skills, outcomes and lesson counts. Pass a courseId to list_lessons or a firstLessonId to read_lesson.',
+            'Browse the public catalog in suggested study order. Use when the learner wants to learn a topic from a ready-made course. Returns ordered course IDs, entry skills, outcomes, lesson counts and firstLessonId. Do not use when looking for individual lessons. Use list_lessons.',
           inputSchema: z.strictObject({}),
           annotations,
         },
@@ -206,12 +205,29 @@ export function createPublicLessonsMcp(
           outputSchema: lessonsOutput,
           _meta: security,
           description:
-            'Find a published lesson when the learner wants to learn a topic. Search by title, description, unit or ID, or pass a case-insensitive courseId to browse in unit order. Pass nextOffset as offset for more results. Check hint if nothing matches. Use read_lesson for text.' +
+            'Find a published lesson. Use when the learner wants to learn a topic. Search by title, description, unit or ID, or pass a case-insensitive courseId to browse in unit order. Pass nextOffset as offset for more results. Check hint if nothing matches. Returns lesson IDs, titles, units and nextOffset. Do not use when fetching text. Use read_lesson.' +
             (study ? ' To start practice, use the returned study_topic arguments.' : ''),
           inputSchema: z.strictObject({
-            courseId: id.optional(),
-            query: z.string().trim().min(1).max(160).optional(),
-            offset: z.number().int().nonnegative().optional(),
+            courseId: id
+              .optional()
+              .describe(
+                'Case-insensitive ID from list_courses. Omit to search all public courses.',
+              ),
+            query: z
+              .string()
+              .trim()
+              .min(1)
+              .max(160)
+              .optional()
+              .describe('Case-insensitive search text. Omit to browse in order.'),
+            offset: z
+              .number()
+              .int()
+              .nonnegative()
+              .optional()
+              .describe(
+                'Zero-based nextOffset from the previous page. Defaults to zero. Pages contain up to 40 lessons.',
+              ),
           }),
           annotations,
         },
@@ -252,15 +268,28 @@ export function createPublicLessonsMcp(
           outputSchema: lessonOutput,
           _meta: security,
           description:
-            'Read published Markdown without starting a session or saving progress. Pass a lessonId from list_lessons and optionally courseId to select a copy. IDs ignore case. Omit step for the whole lesson or pass a one-based step and follow nextStep. Check nextLessonId for the following lesson.' +
+            'Use when the learner wants text by ID without starting a session or saving progress. Returns Markdown, title, step counts and navigation IDs. Do not use when searching by topic. Use list_lessons. Pass a lessonId from list_lessons and optionally courseId to select a copy. IDs ignore case. Omit step for the whole lesson or pass a one-based step and follow nextStep. Check nextLessonId for the following lesson.' +
             (study
-              ? ' For a private lesson, use its id from list_drafts as lessonId and omit courseId. Use open_draft to practise, study_topic to start a published topic or current_lesson for the active session.'
+              ? ' For a private lesson, use its id from list_drafts as lessonId and omit courseId. Use open_draft to practise, study_topic to start a published topic or get_current_lesson for the active session.'
               : ''),
           inputSchema: z.strictObject({
-            lessonId: lessonIdInput,
+            lessonId: lessonIdInput.describe(
+              study
+                ? 'Case-insensitive lessonId from list_lessons or private lesson UUID from list_drafts. Required unless id is supplied.'
+                : 'Case-insensitive lessonId from list_lessons. Required unless id is supplied.',
+            ),
             id: lessonIdInput.describe('Fallback when lessonId is missing or blank.'),
-            courseId: id.optional(),
-            step: z.number().int().positive().optional(),
+            courseId: id
+              .optional()
+              .describe(
+                'Case-insensitive courseId from list_lessons to select a copy. Omit for the first match.',
+              ),
+            step: z
+              .number()
+              .int()
+              .positive()
+              .optional()
+              .describe('One-based step or nextStep. Omit for the complete lesson.'),
           }),
           annotations,
         },
@@ -369,7 +398,7 @@ export function createPublicLessonsMcp(
         registerSkillTools(server, study);
         registerTutoringMemoryTools(server, study);
       }
-      discovery?.install();
+      discovery.install();
       return server;
     },
     {
@@ -392,13 +421,13 @@ export function createPublicLessonsMcp(
 
 const alwaysLoad = new Set([
   'get_started',
-  'tutoring_memory',
+  'read_tutoring_memory',
   'read_skill_map',
   'save_skill_diagnostic',
   'update_skill_evidence',
-  'study_progress',
-  'current_lesson',
-  'next_activity',
+  'get_study_progress',
+  'get_current_lesson',
+  'get_next_activity',
   'submit_answer',
 ]);
 
@@ -411,6 +440,8 @@ function configureToolDiscovery(
   server.registerTool = ((...args: Parameters<McpServer['registerTool']>) => {
     const name = args[0];
     if (!names.includes(name) && (!visible || visible(name))) names.push(name);
+    const alias = legacyNames.get(name);
+    if (alias) register(alias, args[1], args[2]);
     if (alwaysLoad.has(name)) {
       const config = args[1];
       args[1] = { ...config, _meta: { ...config._meta, 'anthropic/alwaysLoad': true } };

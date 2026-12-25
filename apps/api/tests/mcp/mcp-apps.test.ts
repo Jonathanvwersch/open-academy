@@ -28,14 +28,14 @@ test('only the activity, quiz and progress tools advertise their self-contained 
     const { tools } = await client.listTools();
     const bound = tools.filter(({ _meta }) => _meta?.['ui/resourceUri'] || _meta?.ui);
     expect(bound.map(({ name }) => name).sort()).toEqual([
-      'next_activity',
-      'start_lesson_quiz',
-      'study_progress',
+      'get_next_activity',
+      'get_study_progress',
+      'start_quiz',
     ]);
     for (const [name, resourceUri] of [
-      ['next_activity', review],
-      ['start_lesson_quiz', quiz],
-      ['study_progress', uri],
+      ['get_next_activity', review],
+      ['start_quiz', quiz],
+      ['get_study_progress', uri],
     ]) {
       expect(bound.find((tool) => tool.name === name)?._meta).toMatchObject({
         securitySchemes,

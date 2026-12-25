@@ -62,7 +62,7 @@ test('handoff helpers pick the next authored lesson and the matching tool call',
     nextLesson: { conceptId: 'backprop', title: 'Backpropagation', courseId: 'deep-learning' },
     next: 'choose_active_course',
     arguments: { courseId: 'deep-learning' },
-    followWith: 'next_activity',
+    followWith: 'get_next_activity',
   });
   expect(
     listLessonsHandoff({ lessonId: 'vectors', title: 'Vectors', courseId: 'fixture-course' }, true),
@@ -94,7 +94,7 @@ test('handoff helpers pick the next authored lesson and the matching tool call',
   });
 });
 
-test('course_progress and study_progress plan return an exact next-lesson handoff', async () => {
+test('get_course_progress and get_study_progress plan return an exact next-lesson handoff', async () => {
   const learner = progressLearner();
   const catalog = body(await presentCourseProgress(learner));
   expect(catalog.nextLesson).toEqual({
@@ -102,7 +102,7 @@ test('course_progress and study_progress plan return an exact next-lesson handof
     title: 'Dot product and cosine similarity',
     courseId: 'ml-foundations',
   });
-  expect(catalog.next).toBe('next_activity');
+  expect(catalog.next).toBe('get_next_activity');
   expect(catalog.arguments).toEqual({});
   expect(catalog.followWith).toBeUndefined();
 
@@ -112,7 +112,7 @@ test('course_progress and study_progress plan return an exact next-lesson handof
     title: 'Dot product and cosine similarity',
     courseId: 'ml-foundations',
   });
-  expect(current.next).toBe('next_activity');
+  expect(current.next).toBe('get_next_activity');
   expect(current.nextStep).toBe(
     'Start Machine Learning Foundations with Dot product and cosine similarity.',
   );
@@ -125,7 +125,7 @@ test('course_progress and study_progress plan return an exact next-lesson handof
   });
   expect(other.next).toBe('choose_active_course');
   expect(other.arguments).toEqual({ courseId: 'deep-learning' });
-  expect(other.followWith).toBe('next_activity');
+  expect(other.followWith).toBe('get_next_activity');
   expect(other.nextStep).toBe('Continue Deep Learning. Next is Backpropagation.');
 
   const plan = body(await presentStudyProgress(learner, 'plan'));
@@ -134,7 +134,7 @@ test('course_progress and study_progress plan return an exact next-lesson handof
     title: 'Dot product and cosine similarity',
     courseId: 'ml-foundations',
   });
-  expect(plan.next).toBe('next_activity');
+  expect(plan.next).toBe('get_next_activity');
   expect(plan.arguments).toEqual({});
   expect(
     `${catalog.next} ${current.next} ${other.next} ${other.followWith} ${plan.next}`,
@@ -211,15 +211,15 @@ test('list_lessons names the first match and the tool that starts it', async () 
     expect(studyListed.next).toBe('study_topic');
     expect(studyListed.arguments).toEqual({ topicId: 'vectors' });
 
-    const catalog = await data(studyClient, 'course_progress');
+    const catalog = await data(studyClient, 'get_course_progress');
     expect(catalog.nextLesson).toEqual({
       conceptId: 'vectors',
       title: 'Dot product and cosine similarity',
       courseId: 'ml-foundations',
     });
-    expect(catalog.next).toBe('next_activity');
-    const plan = await data(studyClient, 'study_progress', { view: 'plan' });
-    expect(plan.next).toBe('next_activity');
+    expect(catalog.next).toBe('get_next_activity');
+    const plan = await data(studyClient, 'get_study_progress', { view: 'plan' });
+    expect(plan.next).toBe('get_next_activity');
     expect(plan.nextLesson).toMatchObject({ conceptId: 'vectors', courseId: 'ml-foundations' });
   } finally {
     await publicClient.close();

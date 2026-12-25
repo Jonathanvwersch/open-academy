@@ -6,7 +6,7 @@ description: Guide a learner who wants a custom Open Academy course from a topic
 
 # Create a course
 
-Read `academy://guides/build-a-course`, or call `course_authoring_guide` if you cannot read that resource, and follow it. Ask only for details they have not already given.
+Read `academy://guides/build-a-course`, or call `read_course_authoring_guide` if you cannot read that resource, and follow it. Ask only for details they have not already given.
 
 Ask, one question at a time, for their goal, what they already know, how much time they can spend, when they want to finish, and whether they want spaced reviews. If `save_skill_diagnostic` or `read_skill_map` already has a map for this topic, use it and do not ask again. Go light on sub-skills at 4 or 5 and teach the weaker ones.
 
@@ -19,6 +19,6 @@ Then use the course authoring tools.
 - `export_course` checks the draft. Fix what it reports.
 - `preview_course` walks through a worked example and practice with the learner.
 - Ask before publishing. For signed-in authors, `publish_course` returns a browser preview. The learner still confirms the release in the browser.
-- To extend a course they already have, read `course_extension_context`, show the proposed additions, and wait for approval. Call `extend_course` only when the learner is signed in.
+- To extend a course they already have, read `get_course_extension_context`, show the proposed additions, and wait for approval. Call `extend_course` only when the learner is signed in.
 
 A one-off session without reviews stays in chat. Do not enroll them in a saved course unless they ask.

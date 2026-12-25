@@ -48,7 +48,7 @@ test('continues from the saved turn or refreshed retry target and never from a p
     gradedReview({ ...turn, target: retry, outcome: 'incorrect', retryAllowed: true }),
   ).toMatchObject({ retryAllowed: true, nextReview: { target: retry } });
   expect(
-    gradedReview({ ...receipt, upNext: turn, next: 'next_activity' })?.nextReview,
+    gradedReview({ ...receipt, upNext: turn, next: 'get_next_activity' })?.nextReview,
   ).toBeUndefined();
 });
 

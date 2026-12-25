@@ -93,7 +93,7 @@ test('lesson search ignores interior substrings and explains an empty result', (
   expect(ids('algebr').has('vectors')).toBe(true);
   const typo = searchLessons(catalog, 'algeba');
   expect(typo.matches).toEqual([]);
-  expect(typo.hint).toMatch(/Close matches:.*Linear algebra/);
+  expect(typo.hint).toMatch(/Close matches include.*Linear algebra/);
   expect(typo.hint).toMatch(/10-minute Socratic session/);
 });
 

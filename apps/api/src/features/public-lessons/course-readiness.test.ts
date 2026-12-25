@@ -64,8 +64,10 @@ test('course readiness normalizes a course id and points unknown courses to list
       'skillIds, topicId, and courseId are lowercase kebab-case, such as activation-functions.',
     );
     expect(tools.some((tool) => tool.name === 'course_readiness')).toBe(false);
-    const courseProgress = tools.find((tool) => tool.name === 'course_progress')?.description ?? '';
-    const studyProgress = tools.find((tool) => tool.name === 'study_progress')?.description ?? '';
+    const courseProgress =
+      tools.find((tool) => tool.name === 'get_course_progress')?.description ?? '';
+    const studyProgress =
+      tools.find((tool) => tool.name === 'get_study_progress')?.description ?? '';
     for (const description of [courseProgress, studyProgress]) {
       expect(description).toContain('An enrollment with no work started appears as enrolled.');
       expect(description).toContain('initialize enrollments');
@@ -84,7 +86,7 @@ test('course readiness normalizes a course id and points unknown courses to list
       await errorBody(client, 'course_readiness', { courseId: 'nonexistent-course-xyz' }),
     ).toEqual({ error: unknownCourseMessage });
     expect(
-      await errorBody(client, 'course_progress', { courseId: 'nonexistent-course-xyz' }),
+      await errorBody(client, 'get_course_progress', { courseId: 'nonexistent-course-xyz' }),
     ).toEqual({ error: unknownCourseMessage });
     expect(lookups).toEqual([
       'llm-inference',

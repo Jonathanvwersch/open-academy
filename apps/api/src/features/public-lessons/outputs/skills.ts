@@ -81,7 +81,7 @@ export const skillOutputs = {
   save_skill_diagnostic: diagnostic,
   update_skill_evidence: diagnostic,
   read_skill_map: skillMap,
-  tutoring_memory: pause.extend({
+  read_tutoring_memory: pause.extend({
     preferences,
     effectivePreferences: preferences,
     overrides: z.array(override),

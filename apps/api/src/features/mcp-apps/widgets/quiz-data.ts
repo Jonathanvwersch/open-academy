@@ -28,7 +28,7 @@ const turn = z
 const finished = z.object({
   ...lesson,
   stage: z.literal('lesson_quiz_finished'),
-  next: z.literal('finish_lesson_quiz'),
+  next: z.literal('finish_quiz'),
 });
 const summary = z
   .object({
@@ -50,7 +50,25 @@ const summary = z
     nextStep: z.string().optional(),
   })
   .transform((data) => ({ ...data, stage: 'summary' as const }));
-export const quizData = z.union([turn, finished, summary]);
+// Timed answers stay in chat. Never run the lesson widget's automatic finish on a timed attempt.
+const timed = z
+  .object({
+    deadline: z.string(),
+    expired: z.boolean(),
+    unanswered: z.int().nonnegative(),
+    result: z.object({ score: z.number().nullable() }).nullable(),
+  })
+  .transform(({ expired, unanswered, result }) => ({
+    stage: 'timed' as const,
+    message: result
+      ? 'This timed quiz has been graded. Review your answers in chat.'
+      : expired
+        ? 'Time is up. Finish the quiz in chat.'
+        : unanswered
+          ? 'The timer is running. Answer the current question in chat.'
+          : 'All answers are saved. Finish the timed quiz in chat.',
+  }));
+export const quizData = z.union([turn, finished, summary, timed]);
 export type Turn = z.infer<typeof turn>;
 export type Summary = z.infer<typeof summary>;
 

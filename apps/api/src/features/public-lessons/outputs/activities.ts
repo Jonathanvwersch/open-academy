@@ -91,7 +91,13 @@ const turn = z.union([
     steps: reviewSteps,
     points: z.array(point),
   }),
-  activity.extend({ stage: z.literal('lesson_quiz_ready'), questions: z.number() }),
+  activity.extend({
+    stage: z.literal('lesson_quiz_ready'),
+    questions: z.number(),
+    arguments: z.object({
+      quiz: z.object({ kind: z.literal('lesson'), conceptId: z.string(), activityId: z.string() }),
+    }),
+  }),
   activity.extend({
     stage: z.enum(['explain_it_ready', 'lesson_step_finished']),
     result: quizResult.optional(),
@@ -189,7 +195,7 @@ const storedActivity = z.looseObject({
   completedAt: z.string().nullable(),
 });
 export const activityOutputs = {
-  next_activity: turn,
+  get_next_activity: turn,
   study_topic: turn,
   submit_answer: z.union([
     attempt,

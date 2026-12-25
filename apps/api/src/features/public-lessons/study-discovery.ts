@@ -1,9 +1,34 @@
 import type {
+  CallToolRequest,
+  CallToolResult,
   ListToolsRequest,
   ListToolsResult,
   McpServer,
   ServerContext,
 } from '@modelcontextprotocol/server';
+
+export const legacyNames = new Map([
+  ['read_course_authoring_guide', 'course_authoring_guide'],
+  ['get_course_extension_context', 'course_extension_context'],
+  ['get_course_progress', 'course_progress'],
+  ['get_current_lesson', 'current_lesson'],
+  ['get_next_activity', 'next_activity'],
+  ['get_placement_question', 'placement_question'],
+  ['get_published_course_outline', 'published_course_outline'],
+  ['get_study_progress', 'study_progress'],
+  ['read_tutoring_memory', 'tutoring_memory'],
+]);
+const aliases = new Set([
+  ...legacyNames.values(),
+  'start_lesson_quiz',
+  'finish_lesson_quiz',
+  'review_lesson_quiz',
+  'start_timed_quiz',
+  'timed_quiz_status',
+  'finish_timed_quiz',
+  'review_timed_quiz',
+  'retake_timed_quiz',
+]);
 
 const hidden = new Set([
   'read_paper',
@@ -19,8 +44,10 @@ const hidden = new Set([
 
 const signedInOnly = new Set(['extend_course', 'publish_course', 'submit_course_to_catalog']);
 
-export function filterStudyDiscovery(server: McpServer, signedIn: boolean) {
-  const visible = (name: string) => !hidden.has(name) && (signedIn || !signedInOnly.has(name));
+export function filterStudyDiscovery(server: McpServer, signedIn: boolean, filtered: boolean) {
+  const visible = (name: string) =>
+    !aliases.has(name) &&
+    (!filtered || (!hidden.has(name) && (signedIn || !signedInOnly.has(name))));
 
   // Defer tool capabilities until after construction to avoid eager handler installation.
   server.server.registerCapabilities({ tools: { listChanged: false } });
@@ -31,10 +58,31 @@ export function filterStudyDiscovery(server: McpServer, signedIn: boolean) {
     request: ListToolsRequest,
     context: ServerContext,
   ) => ListToolsResult | Promise<ListToolsResult>;
+  type CallHandler = (request: CallToolRequest, context: ServerContext) => Promise<CallToolResult>;
   let list: ListHandler | undefined;
   server.server.setRequestHandler = new Proxy(setHandler, {
     apply(target, receiver, args) {
       if (args[0] === 'tools/list') list = args[1];
+      if (args[0] === 'tools/call') {
+        // Format SDK validation prose before transport encoding. Leave JSON and tool data intact.
+        const call: CallHandler = args[1];
+        args[1] = async (request: CallToolRequest, context: ServerContext) => {
+          const result = await call(request, context);
+          if (result.isError) {
+            for (const block of result.content) {
+              if (
+                block.type === 'text' &&
+                /^(Input validation error|Output validation error|Invalid arguments for tool)/.test(
+                  block.text,
+                )
+              ) {
+                block.text = block.text.replace(/:(?!\/\/)\s*|—/g, '. ');
+              }
+            }
+          }
+          return result;
+        };
+      }
       return Reflect.apply(target, receiver, args);
     },
   });

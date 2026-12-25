@@ -66,13 +66,13 @@ test('the study route returns get_started from tools/list, prompts/list and prom
     expect(started.isError).not.toBe(true);
     const script = (started.structuredContent as { script?: string } | undefined)?.script ?? '';
     expect(script).toContain('list_courses');
-    expect(script).toContain('study_progress');
+    expect(script).toContain('get_study_progress');
     expect(script).toContain('skip the starter menu');
     expect(script).toContain('Start quick Socratic tutoring');
-    expect(script).toContain('call study_progress first');
-    expect(script).toContain('course_authoring_guide');
+    expect(script).toContain('call get_study_progress first');
+    expect(script).toContain('read_course_authoring_guide');
     expect(script).not.toMatch(/[:—–]/);
-    const studyProgress = tools.find((tool) => tool.name === 'study_progress');
+    const studyProgress = tools.find((tool) => tool.name === 'get_study_progress');
     expect(studyProgress?.description).toContain('returning learner starts a study chat');
     expect(studyProgress?.description).toContain('pick up where they left off');
     expect(studyProgress?.description).toContain('saved private lessons or drafts');

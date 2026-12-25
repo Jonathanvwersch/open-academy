@@ -29,14 +29,14 @@ const skills = [
   { id: 'edge', label: 'Edge cases' },
 ];
 
-test('study_progress skills returns an empty map or the latest diagnostic when no course is active', async () => {
+test('get_study_progress skills returns an empty map or the latest diagnostic when no course is active', async () => {
   const app = await server();
   const learner = await connect(app);
   const client = await learner.open();
   try {
-    const empty = await call(client, 'study_progress', { view: 'skills' });
+    const empty = await call(client, 'get_study_progress', { view: 'skills' });
     expect(empty.isError).not.toBe(true);
-    expect(await data(client, 'study_progress', { view: 'skills' })).toMatchObject({
+    expect(await data(client, 'get_study_progress', { view: 'skills' })).toMatchObject({
       kind: 'empty',
       skills: [],
       nextStep:
@@ -58,7 +58,7 @@ test('study_progress skills returns an empty map or the latest diagnostic when n
       ],
       complete: true,
     });
-    const mapped = await data(client, 'study_progress', { view: 'skills' });
+    const mapped = await data(client, 'get_study_progress', { view: 'skills' });
     expect(mapped).toMatchObject({
       kind: 'diagnostic',
       diagnosticId: saved.diagnosticId,
@@ -105,7 +105,7 @@ test('skill answers contribute local days and follow-up reviews only for their l
   const learner = await connect(app);
   const client = await learner.open();
   const other = await (await connect(app)).open();
-  const progress = (view: string) => data(client, 'study_progress', { view });
+  const progress = (view: string) => data(client, 'get_study_progress', { view });
   const today = localDateKey(new Date(), 'Europe/London');
   function day(offset: number) {
     return new Date(Date.parse(today) + offset * 86400000).toISOString().slice(0, 10);
@@ -142,10 +142,10 @@ test('skill answers contribute local days and follow-up reviews only for their l
         queue: [{ diagnosticId, skillId: 'name', dueOn: today, due: true }],
       },
     });
-    expect(await data(other, 'study_progress', { view: 'progress' })).toMatchObject({
+    expect(await data(other, 'get_study_progress', { view: 'progress' })).toMatchObject({
       streakDays: 0,
     });
-    const isolated = await data(other, 'study_progress', { view: 'reviews' });
+    const isolated = await data(other, 'get_study_progress', { view: 'reviews' });
     expect(isolated.dueNow).toBe(0);
     expect(isolated.skillReviews).toBeUndefined();
 

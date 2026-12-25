@@ -58,11 +58,11 @@ export function endedSession(sessionId: string, session: SessionPayload): Engine
     stage: 'session_ended',
     sessionId,
     status: session.status,
-    next: topicId ? 'study_topic' : 'next_activity',
+    next: topicId ? 'study_topic' : 'get_next_activity',
     arguments: topicId ? { topicId } : {},
     instructions: topicId
       ? 'When the learner wants to resume this lesson, call study_topic with the returned arguments. It opens the topic at its saved progress.'
-      : 'The source session has ended. When the learner wants to keep studying, call next_activity without a session ID for their current work.',
+      : 'The source session has ended. When the learner wants to keep studying, call get_next_activity without a session ID for their current work.',
   });
 }
 
@@ -117,11 +117,11 @@ export async function presentQuiz(operation: Promise<EngineResult>): Promise<Eng
         }
       : quiz.result
         ? {
-            reviewTool: 'review_timed_quiz',
+            reviewTool: 'review_quiz',
             instructions:
-              'This quiz is already graded. If the learner wants to discuss their answers, use review_timed_quiz with this quiz ID.',
+              'This quiz is already graded. If the learner wants to discuss their answers, use review_quiz with quiz.kind timed and this ID as quizId.',
           }
-        : { next: 'finish_timed_quiz' }),
+        : { next: 'finish_quiz', arguments: { quiz: { kind: 'timed', quizId: quiz.id } } }),
   });
 }
 
@@ -192,7 +192,7 @@ export async function sessionTurn(
     return ok({
       stage: 'reviews_paused',
       sessionId,
-      next: 'next_activity',
+      next: 'get_next_activity',
       instructions:
         'The remaining reviews are paused. Offer to study another topic or stop here. Set reviewNow only if the learner asks to review now.',
     });
@@ -210,7 +210,7 @@ export async function sessionTurn(
           session.current.completedFinalId === activity.id ||
           (!activity.progress.lessonViewed && !activity.progress.lessonRunnerContinued))))
   ) {
-    return ok({ sessionId, next: 'next_activity', arguments: { sessionId } });
+    return ok({ sessionId, next: 'get_next_activity', arguments: { sessionId } });
   }
   const activityId = activity.id;
   const conceptId = activity.conceptId;
@@ -229,7 +229,12 @@ export async function sessionTurn(
     });
     return result.status >= 400
       ? result
-      : ok({ ...ref, stage: 'lesson_completed', activityCompleted: true, next: 'next_activity' });
+      : ok({
+          ...ref,
+          stage: 'lesson_completed',
+          activityCompleted: true,
+          next: 'get_next_activity',
+        });
   }
   if (activity.kind === 'mixed_quiz') {
     return ok({
@@ -237,9 +242,9 @@ export async function sessionTurn(
       stage: 'timed_quiz_offer',
       tutoring: tutoring('timed_quiz'),
       plannedMinutes: activity.plannedMinutes,
-      next: 'start_timed_quiz',
+      next: 'start_quiz',
       instructions:
-        'Tell the learner the time allowance and wait for them to say they are ready. The timer has not started.',
+        'Tell the learner the time allowance and wait for them to say they are ready. The timer has not started. Only then call start_quiz with quiz.kind timed, sessionId, activityId and confirmed set to true.',
     });
   }
   if (conceptId && activity.lessonRunner) {
@@ -260,7 +265,7 @@ export async function sessionTurn(
           stage: 'lesson_walkthrough',
           teaching: check.teaching,
           stepProgress: check.stepProgress,
-          next: 'current_lesson',
+          next: 'get_current_lesson',
         });
       return ok({ ...ref, ...check });
     }
@@ -289,7 +294,8 @@ export async function sessionTurn(
         ...ref,
         stage: 'lesson_quiz_ready',
         questions: run.quiz.questionCount,
-        next: 'start_lesson_quiz',
+        next: 'start_quiz',
+        arguments: { quiz: { kind: 'lesson', conceptId, activityId } },
       });
     return ok({
       ...ref,
