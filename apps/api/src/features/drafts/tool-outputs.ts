@@ -124,7 +124,9 @@ export const draftOutputs = {
   }),
   course_extension_context: z.object({
     courseId: z.string(),
-    courseVersion: z.string().describe('Pass this version to extend_course after plan approval.'),
+    courseVersion: z
+      .string()
+      .describe('Version required to save approved additions after sign-in.'),
     title: z.string(),
     description: z.string().optional(),
     units: z.array(

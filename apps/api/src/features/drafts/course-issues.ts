@@ -22,10 +22,13 @@ export function courseDraftIssues(files: Record<string, string>) {
   }
 }
 
-export function courseDraftNextStep(issues: readonly string[]) {
-  return issues.length
-    ? 'Call save_course_draft again with existing set to the returned id and revision, then fix the listed issues before previewing or publishing.'
-    : 'This draft is ready for preview_course, export_course, or publish_course using the returned id and revision.';
+export function courseDraftNextStep(issues: readonly string[], author: boolean) {
+  if (issues.length) {
+    return 'Call save_course_draft again with existing set to the returned id and revision, then fix the listed issues before previewing or publishing.';
+  }
+  return author
+    ? 'This draft is ready for preview_course, export_course, or publish_course using the returned id and revision.'
+    : 'Use preview_course or export_course with the returned id and revision. Publishing requires sign-in. Call sign_up if the learner wants to publish.';
 }
 
 export function formatValidationIssues(issues: readonly string[], limit = 12) {

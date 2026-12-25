@@ -200,7 +200,7 @@ export function registerDraftTools(
   tool(
     'course_extension_context',
     'Inspect a course for extension',
-    'Inspect an existing course before proposing new lessons. Use its courseId from the conversation or course_progress. IDs ignore case and surrounding spaces. Returns courseVersion, numbered units, topics, prerequisites and source IDs. Read course_authoring_guide and obtain approval for the plan before calling extend_course with that version.',
+    'Inspect an existing course before proposing new lessons. Use its courseId from the conversation or course_progress. IDs ignore case and surrounding spaces. Returns courseVersion, numbered units, topics, prerequisites and source IDs. Read course_authoring_guide and get approval for the plan. Saving additions requires sign-in and the returned courseVersion.',
     z.strictObject({ courseId: courseExtensionInput.shape.courseId }),
     read,
     async ({ courseId }) => {
@@ -277,7 +277,7 @@ export function registerDraftTools(
   tool(
     'export_course',
     'Check and export a course',
-    'Validate a saved course draft using its id and exact current revision. Returns the title and YAML files keyed by path under content/. Reopen a stale revision with open_draft. Use preview_course to inspect lessons or publish_course to request approval for sharing.',
+    'Validate a saved course draft using its id and exact current revision. Returns the title and YAML files keyed by path under content/. Reopen a stale revision with open_draft. Use preview_course to inspect lessons. Publishing requires sign-in and browser approval.',
     version,
     read,
     ({ id, revision }) => library.checked(id, revision),
