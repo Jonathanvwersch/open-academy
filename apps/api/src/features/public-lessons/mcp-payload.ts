@@ -1,3 +1,5 @@
+import { redactMcpText, sanitizeMcpText } from './mcp-text.js';
+
 const stringCap = 8_000;
 const payloadCap = 32 * 1024;
 const maxDepth = 32;
@@ -36,7 +38,7 @@ function boundPayload(value: unknown): unknown {
   }
   if (encodedSize(sanitized) <= payloadCap) return sanitized;
   const encoded = JSON.stringify(sanitized) ?? '';
-  return `${encoded.slice(0, Math.max(0, payloadCap - truncated.length))}${truncated}`;
+  return capString(encoded, payloadCap - truncated.length);
 }
 
 function encodedSize(value: unknown) {
@@ -46,7 +48,7 @@ function encodedSize(value: unknown) {
 
 function sanitizeValue(value: unknown, cap: number, depth: number): unknown {
   if (depth > maxDepth) return truncated;
-  if (typeof value === 'string') return capString(redactString(value), cap);
+  if (typeof value === 'string') return capString(redactMcpText(value, redactString), cap);
   if (value === null || typeof value === 'number' || typeof value === 'boolean') return value;
   if (typeof value === 'bigint') return capString(value.toString(), cap);
   if (Array.isArray(value)) {
@@ -58,7 +60,12 @@ function sanitizeValue(value: unknown, cap: number, depth: number): unknown {
 
 function sanitizeObject(value: object, cap: number, depth: number) {
   const output: Record<string, unknown> = {};
-  for (const [key, item] of Object.entries(value)) {
+  for (const [rawKey, item] of Object.entries(value)) {
+    const key = sanitizeMcpText(rawKey);
+    if (Object.hasOwn(output, key)) {
+      output[key] = '[key collision]';
+      continue;
+    }
     Object.defineProperty(output, key, {
       value: sensitiveKey(key) ? redacted : sanitizeValue(item, cap, depth + 1),
       enumerable: true,
@@ -97,5 +104,5 @@ function redactString(value: string) {
 
 function capString(value: string, cap: number) {
   if (value.length <= cap) return value;
-  return `${value.slice(0, cap)}${truncated}`;
+  return `${sanitizeMcpText(value.slice(0, cap))}${truncated}`;
 }

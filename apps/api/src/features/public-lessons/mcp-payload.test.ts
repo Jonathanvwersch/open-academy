@@ -176,3 +176,80 @@ test('reads a JSON-RPC frame out of a server-sent event response', async () => {
   );
   expect(inserted[0]?.[0]?.responseBody).toEqual(payload);
 });
+
+test('cleans nested JSON keys and values before redaction and preserves ordinary Unicode', () => {
+  const unsafe = '\0\u0001\u000b\u001f\u007f\u0085\u009f\u202a\u202e\u2066\u2069\ud800';
+  expect(
+    sanitizeMcpPayload({
+      [`arg${unsafe}`]: [
+        { [`pass${unsafe}word`]: 'hidden', note: 'Be\0arer token' },
+        `${unsafe}你好 🌱\t\r\n\udfff`,
+        null,
+        42,
+      ],
+    }),
+  ).toEqual({
+    arg: [{ password: '[redacted]', note: 'bearer [redacted]' }, '你好 🌱\t\r\n', null, 42],
+  });
+});
+
+test('truncation cannot introduce a lone surrogate in a value or the fallback preview', () => {
+  const prefix = 'x'.repeat(7999);
+  expect(sanitizeMcpPayload(`${prefix}🌱`)).toBe(`${prefix}[truncated]`);
+  const key = 'x'.repeat(32768 - '[truncated]'.length - 3) + '🌱'.repeat(100);
+  const preview = sanitizeMcpPayload({ [key]: true });
+  expect(typeof preview).toBe('string');
+  expect(preview).not.toMatch(/\p{Cs}/u);
+});
+
+test('cleans telemetry columns and both JSON payloads without changing the RPC response', async () => {
+  const { db, inserted } = recordingDb();
+  const dirty = 'fuzz \0\u202e\ud800 unicode 843557';
+  const clean = 'fuzz  unicode 843557';
+  const error = { id: 1, error: { message: dirty, data: [{ [dirty]: dirty }] } };
+  const response = await trackMcpRequest(
+    db,
+    request([
+      {
+        id: 1,
+        method: 'tools/call',
+        params: { name: 'send_feedback', arguments: { summary: dirty } },
+      },
+      { id: 2, method: 'initialize', params: { clientInfo: { name: dirty } } },
+      { id: 3, method: dirty },
+      { id: 4, method: 'tools/call', params: { name: dirty } },
+    ]),
+    'public',
+    async () => ({ response: Response.json(error) }),
+  );
+  expect(await response.json()).toEqual(error);
+  expect(inserted[0]).toMatchObject([
+    {
+      errorMessage: 'fuzz unicode 843557',
+      requestParams: { arguments: { summary: clean } },
+      responseBody: { error: { message: clean, data: [{ [clean]: clean }] } },
+    },
+    { clientName: clean },
+    { rpcMethod: clean },
+    { toolName: clean },
+  ]);
+});
+
+test('redacts bearer separators and marks cleaned key collisions in requests and responses', async () => {
+  const { db, inserted } = recordingDb();
+  const message = 'Bearer\vopaque-example-credential Bearer\fother Be\0arer token';
+  const data = [{ a: 1, 'a\u202e': 2, 'a\0': 3, ok: message }];
+  await trackMcpRequest(
+    db,
+    request({ id: 1, method: 'tools/call', params: { arguments: { data } } }),
+    'public',
+    async () => ({ response: Response.json({ id: 1, error: { message, data } }) }),
+  );
+  const masked = 'bearer [redacted] bearer [redacted] bearer [redacted]';
+  const cleaned = [{ a: '[key collision]', ok: masked }];
+  expect(inserted[0]?.[0]).toMatchObject({
+    requestParams: { arguments: { data: cleaned } },
+    responseBody: { error: { message: masked, data: cleaned } },
+    errorMessage: masked,
+  });
+});
