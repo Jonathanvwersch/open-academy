@@ -20,7 +20,10 @@ import {
 import { createDemoLearnerResolver } from './features/demo/learner.js';
 import { learnerCourseExtensions } from './features/drafts/course-extensions.js';
 import { draftLibrary } from './features/drafts/library.js';
-import { learnerReleaseContent } from './features/drafts/release-content.js';
+import {
+  learnerReleaseContent,
+  resolvePublishedSelection,
+} from './features/drafts/release-content.js';
 import { registerReleaseRoutes } from './features/drafts/routes.js';
 import { registerDraftTools } from './features/drafts/tools.js';
 import { activityOption } from './features/mcp-web-option.js';
@@ -203,6 +206,15 @@ export function createApp(deps: {
               grantId: identity.grant,
               clientName: identity.clientName,
               study: {
+                resolveCourse: async (id) =>
+                  (await content()).coursesById.has(id)
+                    ? { courseId: id }
+                    : resolvePublishedSelection(
+                        deps.db,
+                        identity.id,
+                        identity.publishedCourseIds,
+                        id,
+                      ),
                 activityOption: (id) => activityOption(drafts, origin, id),
                 readPaperPage: async (paperId, page) =>
                   readPaperPage(

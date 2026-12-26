@@ -56,7 +56,7 @@ test('handoff helpers pick the next authored lesson and the matching tool call',
   expect(
     courseStudyHandoff(
       { conceptId: 'backprop', title: 'Backpropagation', courseId: 'deep-learning' },
-      false,
+      { id: 'deep-learning', current: false },
     ),
   ).toEqual({
     nextLesson: { conceptId: 'backprop', title: 'Backpropagation', courseId: 'deep-learning' },
@@ -400,3 +400,26 @@ async function data(client: Client, name: string, args: Record<string, unknown> 
     unknown
   >;
 }
+
+test('locked units defer to an available foundation with its own course ID', () => {
+  const locked = {
+    conceptId: 'perceptron',
+    title: 'Perceptron',
+    status: 'locked',
+    needs: [{ id: 'dot-product' }],
+  };
+  const units = [{ topics: [locked] }];
+  const foundation = { conceptId: 'dot-product', title: 'Dot product', courseId: 'maths-for-ml' };
+  expect(nextAuthoredLesson({ units })).toBeUndefined();
+  expect(
+    nextAuthoredLesson({ units, foundations: [{ ...foundation, status: 'locked' }] }),
+  ).toBeUndefined();
+  const unrelated = { ...foundation, conceptId: 'determinants', title: 'Determinants' };
+  expect(nextAuthoredLesson({ units, foundations: [unrelated, foundation] })).toEqual(foundation);
+  expect(
+    courseStudyHandoff(foundation, { id: 'deep-learning', current: false, startNeeded: true }),
+  ).toMatchObject({
+    nextLesson: foundation,
+    arguments: { courseId: 'deep-learning' },
+  });
+});

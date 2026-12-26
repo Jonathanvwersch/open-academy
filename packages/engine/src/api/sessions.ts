@@ -27,6 +27,7 @@ export interface TodayPayload {
     activities: Array<{
       kind: string;
       conceptId?: string | null;
+      courseId?: string;
       conceptTitle?: string | null;
       reviewTopics?: Array<{ conceptId: string; title: string }>;
       allReviewTopics?: Array<{ conceptId: string; title: string }>;

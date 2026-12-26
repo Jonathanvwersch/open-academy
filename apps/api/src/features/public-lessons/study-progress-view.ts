@@ -2,6 +2,7 @@ import type { EngineLearner, EngineResult } from '@open-academy/engine';
 import type {
   CourseCatalogPayload,
   CourseDetailPayload,
+  ProgressPayload,
   TodayPayload,
 } from '@open-academy/engine/api';
 import { unknownCourseMessage } from '../../content/messages.js';
@@ -87,12 +88,26 @@ export async function presentCourseProgress(
   const today = await readToday(learner);
   const catalog = await learner.courseCatalog();
   if (catalog.status >= 400 || !isRecord(catalog.body)) return catalog;
-  const currentId = currentCourseId(today);
-  const subjects = (catalog.body as unknown as CourseCatalogPayload).subjects.map((subject) => ({
+  const payload = catalog.body as unknown as CourseCatalogPayload;
+  const currentId = payload.activeCourseId ?? currentCourseId(today);
+  const subjects = payload.subjects.map((subject) => ({
     ...subject,
     courses: subject.courses.map((course) => presentCatalogCourse(course, currentId)),
   }));
   const courses = subjects.flatMap((subject) => subject.courses);
+  const finished = courses.find((course) => course.current && course.status === 'completed');
+  if (finished) {
+    return {
+      ...catalog,
+      body: {
+        subjects,
+        suggestedNext: [],
+        nextStep: finishedStep(finished.title),
+        next: 'get_course_progress',
+        arguments: { courseId: finished.id },
+      },
+    };
+  }
   const recommended = recommendedCatalogCourse(courses);
   const nextLesson = recommended ? await loadCourseNextLesson(learner, recommended.id) : undefined;
   return {
@@ -101,9 +116,7 @@ export async function presentCourseProgress(
       subjects,
       suggestedNext: catalogSuggestions(courses),
       nextStep: catalogNextStep(courses),
-      ...(nextLesson
-        ? courseStudyHandoff(nextLesson, recommended?.current === true, recommended?.startNeeded)
-        : {}),
+      ...(nextLesson && recommended ? courseStudyHandoff(nextLesson, recommended) : {}),
     },
   };
 }
@@ -207,7 +220,7 @@ async function presentCourseDetail(
   const suggestedNext =
     status === 'completed' ? detail.suggestedNext : lesson ? [lesson] : detail.suggestedNext;
   const nextLesson = authored
-    ? { conceptId: authored.conceptId, title: authored.title, courseId: detail.course.id }
+    ? { ...authored, courseId: authored.courseId ?? detail.course.id }
     : undefined;
   return {
     ...explained,
@@ -219,7 +232,11 @@ async function presentCourseDetail(
       suggestedNext,
       nextStep: courseNextStep(detail.course.title, status, lesson, suggestedNext[0]),
       ...(nextLesson && status !== 'completed'
-        ? courseStudyHandoff(nextLesson, current, loaded.startNeeded)
+        ? courseStudyHandoff(nextLesson, {
+            id: detail.course.id,
+            current,
+            startNeeded: loaded.startNeeded,
+          })
         : {}),
     },
   };
@@ -283,7 +300,7 @@ async function loadPresentedCourse(
   }
   const detail = explained.body as unknown as CourseDetailPayload;
   if (!Array.isArray(detail.courses)) return { explained };
-  const currentId = currentCourseId(today);
+  const currentId = catalog?.activeCourseId ?? currentCourseId(today);
   const current = courseId === currentId;
   const courses = presentDetailCourses(detail.courses, courseId, detail.status, catalog, currentId);
   const status =
@@ -321,6 +338,11 @@ function presentCatalogCourse(
 }
 
 function catalogSuggestions(courses: readonly PresentedCourse[]) {
+  const current = courses.find((course) => course.current);
+  if (current?.status === 'active') {
+    return [{ id: current.id, title: current.title, reason: 'Continue your current course' }];
+  }
+  if (current?.suggestedNext) return current.suggestedNext;
   const enrolled = courses.filter((course) => course.status === 'enrolled');
   const source = enrolled.length
     ? enrolled
@@ -410,12 +432,24 @@ function explainUnknownCourse(result: EngineResult): EngineResult {
   return { ...result, body: { ...result.body, error: unknownCourseMessage } };
 }
 
+function finishedStep(title: string) {
+  return `You finished ${title}. Call get_course_progress to review it or choose another course.`;
+}
+
 function progressNextStep(result: EngineResult) {
   if (result.status >= 400 || !isRecord(result.body)) return genericNextStep.progress;
   const subjects = result.body.subjects;
   const topicsTotal = numberField(result.body, 'topicsTotal');
   if ((Array.isArray(subjects) && subjects.length === 0) || topicsTotal === 0) {
     return 'No courses are started yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.';
+  }
+  const current = (result.body as unknown as ProgressPayload).subjects
+    ?.flatMap((subject) => subject.courses)
+    .find((course) => course.current);
+  if (current) {
+    return current.topicsDone === current.topicsTotal
+      ? finishedStep(current.title)
+      : `Continue ${current.title}.`;
   }
   if (topicsTotal && numberField(result.body, 'topicsDone') === topicsTotal) {
     return 'You finished all your topics. Call get_course_progress to choose what to study next.';

@@ -94,7 +94,14 @@ export async function getCourseCatalog(
     { courses: catalogSubjects.flatMap(({ courses }) => courses) },
     now,
   );
-  return { subjects: catalogSubjects };
+  const selected = await reader.activeCourseId();
+  const enrollment = selected ? enrollmentByCourse.get(selected) : undefined;
+  return {
+    subjects: catalogSubjects,
+    ...(enrollment && enrollment.status !== 'paused'
+      ? { activeCourseId: enrollment.courseId }
+      : {}),
+  };
 }
 
 export async function getCourseDetail(

@@ -180,10 +180,10 @@ export function buildCoursePayload(
   const allFoundations = activeCourse ? courseFoundations(index, resolvedCourseId) : [];
   const foundations = allFoundations
     .filter((concept) => topicState(concept).status !== 'complete')
-    .map((concept, indexInFoundations) => {
+    .map((concept, indexInFoundations): CourseTopic => {
       const source = foundationSourceCourse(index, concept.id);
       return source
-        ? buildTopic(concept.id, source, `F${indexInFoundations + 1}`)
+        ? { ...buildTopic(concept.id, source, `F${indexInFoundations + 1}`), courseId: source.id }
         : {
             number: `F${indexInFoundations + 1}`,
             conceptId: concept.id,

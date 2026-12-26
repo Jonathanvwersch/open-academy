@@ -35,6 +35,12 @@ export async function presentLessonQuizPass(
   const detail = await loadCourseDetail(learner, course.id);
   if (!detail) return result;
   const next = nextAuthoredLesson(detail);
+  if (
+    !next &&
+    detail.units?.some((unit) => unit.topics?.some((topic) => topic.status === 'locked'))
+  ) {
+    return result;
+  }
   if (!next) {
     return {
       ...result,
@@ -48,7 +54,11 @@ export async function presentLessonQuizPass(
     ...result,
     body: {
       ...result.body,
-      nextLesson: { conceptId: next.conceptId, title: next.title, courseId: course.id },
+      nextLesson: {
+        conceptId: next.conceptId,
+        title: next.title,
+        courseId: next.courseId ?? course.id,
+      },
       next: 'get_next_activity',
       arguments: {},
       nextStep: `You passed this quiz. Next is ${next.title}. Call get_next_activity to continue.`,

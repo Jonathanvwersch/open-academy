@@ -138,3 +138,137 @@ test('opt-out keeps the current session and browser enrollment switches it', asy
     await client.close();
   }
 });
+
+test('completed published selection stays current in both progress views', async () => {
+  const pack = await content;
+  const app = createApp({ db, content: pack, demo: { ttlHours: 24 }, tutorProvider: null });
+  const learner = await connect(app);
+  const client = await learner.open();
+  try {
+    await data(client, 'start_course', { courseId: 'ml-foundations' });
+    const baseline = await data(client, 'get_study_progress');
+    const builtin = await data(client, 'get_course_progress');
+    const ml = pack.coursesById.get('ml-foundations');
+    expect(builtin.nextLesson.courseId).toBe(ml?.id);
+    expect(ml?.units.flatMap((unit) => unit.concepts)).toContain(builtin.nextLesson.conceptId);
+    const ref = await release(learner.userId);
+    const courseId = 'fixture-third-course';
+    const enrolled = await data(client, 'enroll_published_course', { ...ref, courseId });
+    const conceptId = `published-${ref.id}-1--switching-topic`;
+    expect((await data(client, 'get_course_progress')).nextLesson).toMatchObject({
+      courseId: enrolled.courseId,
+      conceptId,
+    });
+    await db.insert(lessonRuns).values({ userId: learner.userId, conceptId, status: 'completed' });
+    // The catalog read retires completed enrollments from the daily plan.
+    await data(client, 'get_course_progress');
+    const catalog = await data(client, 'get_course_progress');
+    expect(catalog).toMatchObject({
+      nextStep: expect.stringContaining('You finished Fixture third course'),
+      suggestedNext: [],
+      next: 'get_course_progress',
+      arguments: { courseId: enrolled.courseId },
+    });
+    expect(catalog.nextLesson).toBeUndefined();
+    const progress = await data(client, 'get_study_progress');
+    expect(progress.subjects[0].courses[0]).toMatchObject({
+      id: enrolled.courseId,
+      current: true,
+      topicsDone: 1,
+      topicsTotal: 1,
+    });
+    expect(progress.topicsDone).toBe(1);
+    expect(progress.topicsTotal).toBe(baseline.topicsTotal + 1);
+    expect(await data(client, 'choose_active_course', { courseId })).toMatchObject({
+      next: 'get_course_progress',
+      arguments: { courseId: enrolled.courseId },
+    });
+    expect(progress.nextStep).toBe(catalog.nextStep);
+  } finally {
+    await client.close();
+  }
+});
+
+test('selection resolves only owned or enrolled releases and lists ambiguous IDs', async () => {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const learner = await connect(app);
+  const other = await connect(app);
+  const client = await learner.open();
+  try {
+    const shared = await release(other.userId);
+    const hidden = await release(other.userId);
+    const args = { courseId: shared.courseId };
+    const choose = (courseId: string) => call(client, 'choose_active_course', { courseId });
+    expect((await choose(shared.courseId)).isError).toBe(true);
+    const enrolled = await data(client, 'enroll_published_course', shared);
+    expect(await data(client, 'choose_active_course', args)).toMatchObject({
+      courseId: enrolled.courseId,
+    });
+    expect((await choose('fixture-third-course')).isError).toBe(true);
+    expect((await choose(`published-${shared.id}-1--fixture-third-course`)).isError).toBe(true);
+    const owned = await release(learner.userId);
+    const full = `published-${owned.id}-1--fixture-course`;
+    const ambiguous = await choose(shared.courseId);
+    expect(ambiguous.isError).toBe(true);
+    const message = (ambiguous.content as { text: string }[])[0]?.text;
+    expect(message).toContain(full);
+    expect(message).toContain(enrolled.courseId);
+    expect(message).not.toContain(hidden.id);
+    expect(await data(client, 'choose_active_course', { courseId: full })).toMatchObject({
+      courseId: full,
+      next: 'enroll_published_course',
+    });
+    expect(
+      await data(client, 'choose_active_course', { courseId: 'fixture-third-course' }),
+    ).toMatchObject({
+      courseId: `published-${owned.id}-1--fixture-third-course`,
+    });
+    expect(
+      await data(client, 'choose_active_course', { courseId: enrolled.courseId }),
+    ).toMatchObject({ courseId: enrolled.courseId });
+  } finally {
+    await client.close();
+  }
+});
+
+test('owned course handoff preserves the pending selection until activation', async () => {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const learner = await connect(app);
+  const client = await learner.open();
+  try {
+    await data(client, 'start_course', { courseId: 'ml-foundations' });
+    const selection = async () =>
+      (
+        await db
+          .select({ active: users.activeCourseId, prefs: users.prefs })
+          .from(users)
+          .where(eq(users.id, learner.userId))
+      )[0];
+    const before = await selection();
+    expect(before).toMatchObject({
+      active: 'ml-foundations',
+      prefs: { nextStudyCourseId: 'ml-foundations' },
+    });
+    const ref = await release(learner.userId);
+    const handoff = await data(client, 'choose_active_course', { courseId: ref.courseId });
+    expect(handoff).toMatchObject({ next: 'enroll_published_course', arguments: ref });
+    expect(await selection()).toEqual(before);
+    await data(client, handoff.next, { ...handoff.arguments, makeActive: false });
+    expect(await selection()).toEqual(before);
+    const chosen = await data(client, 'choose_active_course', { courseId: ref.courseId });
+    expect(chosen.courseId).toBe(handoff.courseId);
+    expect((await selection())?.active).toBe(chosen.courseId);
+  } finally {
+    await client.close();
+  }
+});

@@ -25,6 +25,7 @@ export interface StudyMapPayload {
 }
 
 export interface CourseCatalogPayload {
+  activeCourseId?: string;
   subjects: Array<{
     id: string;
     title: string;
@@ -180,6 +181,7 @@ export type CourseDetailPayload = CoursePayload & {
 };
 
 export interface CourseTopic {
+  courseId?: string;
   number: string;
   conceptId: string;
   title: string;

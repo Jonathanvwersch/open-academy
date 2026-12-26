@@ -33,6 +33,7 @@ export type OpenPrivateLesson = {
 };
 
 export type StudyAccess = {
+  resolveCourse?: (id: string) => Promise<{ courseId: string } | EngineResult>;
   activityOption?: (id: string) => Promise<{ webOption?: string }>;
   learner: () => EngineLearner;
   activeQuiz: () => Promise<string | undefined>;
