@@ -84,7 +84,7 @@ export function studyTool(server: McpServer, access: StudyAccess) {
     if (resourceUri) {
       const fallback =
         name === 'get_study_progress'
-          ? 'Without a card, summarize the requested progress and next step.'
+          ? 'If the card omits the requested stats or is absent, summarize the requested progress and next step.'
           : chatChoices;
       description = `${description} ${cardReply} ${fallback}`;
     }

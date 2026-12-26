@@ -2,15 +2,17 @@ import type { EngineResult } from '@open-academy/engine';
 import type { LessonRunPayload } from '@open-academy/engine/api';
 
 export const cardReply =
-  'When an Open Academy card renders, say nothing or add at most one short sentence. Skip the question, choices, stats, progress numbers, timing and instructions for clicking or replying.';
+  'Only if the card shows the full question and choices or requested stats, say nothing or add at most one short sentence. Skip the question, choices, stats, progress numbers, timing and instructions for clicking or replying.';
 
-export const chatChoices =
-  'Without a card, show the current question as written and any A/B/C/D choices once in order. Only if the learner asks for clarification in chat and the card scrolls out of view, ask which letter they choose in chat, map it to the option ID and call submit_answer for the current target. Never ask the learner to scroll back.';
+const chatQuestion =
+  'show the full current question in chat with all A/B/C/D choices once in order.';
+
+export const chatChoices = `For timed quizzes, chat-only stages, placeholders or no card, ${chatQuestion} Only if the learner asks for clarification in chat and the card scrolls out of view, ask which letter they choose in chat, map it to the option ID and call submit_answer for the current target. Never ask the learner to scroll back.`;
 
 const choicePresentationGuidance = [
   cardReply,
   chatChoices,
-  'Without a card, use built-in choice controls if available, otherwise plain text. Never duplicate option prefixes.',
+  'For chat questions, use built-in choice controls if available, otherwise plain text. Never duplicate option prefixes.',
   'For private lessons use answer_private_lesson with the chosen letter.',
 ].join(' ');
 
@@ -25,23 +27,24 @@ export const lessonWalkthroughGuidance = [
 
 const guidance = {
   lesson:
-    'This is a saved lesson question. If the learner wants teaching, use get_current_lesson before presenting this question. Without a card, name the question type and ask it without giving away the answer. Wait for an answer clearly meant for that question. Clarify an ambiguous reply before submitting. Use explain_lesson_problem if they ask for this exact solution, then get a fresh check.',
+    'This is a saved lesson question. If the learner wants teaching, use get_current_lesson before presenting this question. For chat questions, name the question type and ask it without giving away the answer. Wait for an answer clearly meant for that question. Clarify an ambiguous reply before submitting. Use explain_lesson_problem if they ask for this exact solution, then get a fresh check.',
   practice:
     'Wait for the learner’s reasoning. Use get_practice_hint before giving question-specific help. If they ask for the solution, request revealSolution. Only submit answers the learner gives.',
   review:
-    'Start with unaided recall. If they cannot remember, give one small non-spoiling nudge if they have not tried. If still stuck, submit dontRemember without answer and show the answer and explanation before moving on. Submit a clear answer on receipt, even if it comes with a separate follow-up question. Honor requests to hold an answer. Skip standalone submission updates. Without a card, preview upNext while saving only if canPresentWhileSaving is true or canPresentWithFullSelfCheck is true and the learner’s self-check meets every scored criterion. Otherwise wait for the save. Use the returned target for the next answer. If the target differs from the preview, tell the learner which question is now active. Stay on the current question for a retry or an outstanding self-check. If the learner is stuck, use get_practice_hint. If no text comes back, write a small nudge and send it back as fallbackHint so Academy records the help. Discuss their reasoning after their attempt.',
+    'Start with unaided recall. If they cannot remember, give one small non-spoiling nudge if they have not tried. If still stuck, submit dontRemember without answer and show the answer and explanation before moving on. Submit a clear answer on receipt, even if it comes with a separate follow-up question. Honor requests to hold an answer. Skip standalone submission updates. For chat questions, preview upNext while saving only if canPresentWhileSaving is true or canPresentWithFullSelfCheck is true and the learner’s self-check meets every scored criterion. Otherwise wait for the save. Use the returned target for the next answer. If the target differs from the preview, tell the learner which question is now active. Stay on the current question for a retry or an outstanding self-check. If the learner is stuck, use get_practice_hint. If no text comes back, write a small nudge and send it back as fallbackHint so Academy records the help. Discuss their reasoning after their attempt.',
   explain_it:
     'This is Explain it, the learner’s written response before the quiz. Wait for their own words. Submit only what they choose to save. If they want teaching, work a separate example and let them return to their own answer. After the response is recorded, follow the returned action. Academy advances the saved explanation in chat. Refresh get_next_activity before offering the quiz.',
   assessment:
     'Wait for the learner’s answer. Save explanations and hints until the assessment ends.',
   lesson_quiz:
-    'Without a card, you can show upNext for the active answer while saving if canPresentWhileSaving is true. When revising an earlier answer, wait for the save. Use the returned question and target directly. Only treat an answer as saved after Academy confirms it. Answers remain editable until the quiz is finished. Give feedback after the quiz.',
-  timed_quiz: 'During the quiz, give no coaching and send the learner’s answer immediately.',
+    'For chat questions, you can show upNext for the active answer while saving if canPresentWhileSaving is true. When revising an earlier answer, wait for the save. Use the returned question and target directly. Only treat an answer as saved after Academy confirms it. Answers remain editable until the quiz is finished. Give feedback after the quiz.',
+  timed_quiz: `The timer card is a placeholder. During the quiz, ${chatQuestion} Give no coaching and send the learner’s answer immediately.`,
   placement:
     'Give no coaching. Use submit_answer with the current target. Set answer.dontKnow to true only if the learner explicitly says they do not know.',
 } as const;
 
 export function tutoring(mode: keyof typeof guidance) {
+  if (mode === 'timed_quiz') return { mode, guidance: guidance[mode] };
   return { mode, guidance: `${choicePresentationGuidance} ${guidance[mode]}` };
 }
 

@@ -72,6 +72,14 @@ test('timed study offers wait for readiness and keep the same deadline across cl
       target: quiz.target,
       answer: answerFor(await content, quiz.question.exercise.id),
     });
+    for (const turn of [quiz, afterAnswer]) {
+      expect(turn.question.exercise.prompt).toBeTruthy();
+      expect(turn.tutoring.guidance).toContain('timer card is a placeholder');
+      expect(turn.tutoring.guidance).toContain(
+        'full current question in chat with all A/B/C/D choices',
+      );
+      expect(turn.tutoring.guidance).not.toContain('at most one short sentence');
+    }
     expect(afterAnswer.question.position).toBeGreaterThan(quiz.question.position);
     const reviewRef = { quiz: { kind: 'timed', quizId: quiz.id } };
     expect((await call(x, 'finish_quiz', reviewRef)).isError).toBe(true);
@@ -83,6 +91,7 @@ test('timed study offers wait for readiness and keep the same deadline across cl
     const reconnect = await learner.open({ pin: '2026-07-28' });
     try {
       const resumed = await data(reconnect, 'get_next_activity', { lessonMode: 'check' });
+      expect(resumed.quiz.tutoring.guidance).toBe(quiz.tutoring.guidance);
       expect(resumed.quiz.deadline).toBe(quiz.deadline);
       expect(resumed.quiz.target).toEqual(afterAnswer.target);
       let last = afterAnswer;

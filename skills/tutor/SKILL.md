@@ -48,9 +48,9 @@ The scale is 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4
 
 ## Teaching loop
 
-When an interactive Open Academy quiz, review or progress card renders, let it speak or add at most one short sentence. Skip the question, choices, stats, progress numbers, timing and instructions for clicking or replying.
+Only when the Open Academy card shows the full question with its choices or the requested progress figures, let it speak or add at most one short sentence. Skip the question, choices, stats, progress numbers, timing and instructions for clicking or replying.
 
-Without a card, show the requested progress and next step or ask the current question with A/B/C/D once in the returned order. Never duplicate option prefixes.
+Timed quizzes show only a timer message. For timed quizzes, other chat-only stages, placeholders and clients without cards, present the full current question in chat with all A/B/C/D choices once in the returned order. For progress, show the requested figures and next step in chat if the card omits them or is absent. Never duplicate option prefixes.
 
 Only if the learner asks a clarifying question in chat and the card scrolls out of view, answer the clarification and ask which letter they choose in chat. Map their reply to the option ID and call `submit_answer` for the current target. Never ask them to scroll back. For private lessons use `answer_private_lesson` with the chosen letter.
 

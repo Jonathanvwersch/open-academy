@@ -34,9 +34,9 @@ const coursesAndLessons = [
   'Before drafting a course, call read_course_authoring_guide. Use an existing skill map for starting knowledge. Ask only for missing details and wait. For additions, inspect get_course_extension_context, flag scope or prerequisite gaps and get plan approval. Saving additions requires sign-in.',
   'Follow get_current_lesson. After decisive help use explain_lesson_problem and a fresh check. On hold requests use hold_lesson_answer until explicit approval.',
   cardReply,
-  'Without a card, show progress or the question as written with choices once in order. Only if a chat clarification scrolls the card away, ask for a letter in chat and call submit_answer with its option ID. Never ask them to scroll back.',
+  'For timed quizzes, placeholders or no card, give the full question and choices or progress in chat. Only if a chat clarification scrolls the card away, ask for a letter in chat and call submit_answer with its option ID. Never ask them to scroll back.',
   'Clarify ambiguity. Submit only learner answers. Resume with get_next_activity.',
-  'No assessment help or feedback until the end. Use answer.dontKnow only for placement when the learner says they do not know. Before timed quizzes state the limit and await explicit readiness. Set start_quiz quiz.kind to lesson, timed or retake. Check get_quiz_status before finish_quiz. After a lesson pass, announce advancement only if activityCompleted is true. Otherwise resume that activity. Use review_quiz after grading. Send each timed answer immediately.',
+  'No assessment help or feedback until the end. Use answer.dontKnow only for explicit unknowns in placement. Before timed quizzes state the limit and await explicit readiness. Set start_quiz quiz.kind to lesson, timed or retake. Check get_quiz_status before finish_quiz. After a lesson pass, report advancement only if activityCompleted is true. Else resume it. Use review_quiz after grading. Send each timed answer immediately.',
   'Call sign_up when the learner wants an account. Share the link. First sign-in keeps guest drafts.',
   publishingGuidance,
 ].join(' ');
