@@ -5,9 +5,8 @@ export function privateLessonDueAt(input: { correct: boolean; now: Date; timeZon
   return startOfNextCalendarDay(input.now, input.timeZone);
 }
 
-export function missedPrivateLessonFeedback(authored: string): string {
-  const guidance =
-    'That option is not correct. Stay with this question, use the feedback, and try again.';
-  const trimmed = authored.trim();
-  return trimmed ? `${trimmed} ${guidance}` : guidance;
+export function privateLessonFeedback(correct: boolean, authored: string): string {
+  return correct
+    ? authored
+    : 'That option is not correct. Review the worked example and try again.';
 }

@@ -69,7 +69,21 @@ concepts:
     status: authored
 ```
 
+On a concept, `prereqs` is an optional array of objects and defaults to `[]`. Each object requires `id`, a concept ID string in kebab-case. The optional `strength` string must be `hard` or `soft` and defaults to `hard`. No other fields are allowed. A bare ID string is invalid.
+
 On a concept, `related` is an array of concept ID strings (`string[]`). Use `[other-concept-id]` for one link or `[]` for none. Objects are invalid.
+
+For example, a topic on reassignment could require variables and recommend expressions. Both prerequisites and the related topic must exist in the pack.
+
+```yaml
+prereqs:
+  - id: csharp-variables
+  - id: csharp-expressions
+    strength: soft
+related: [csharp-constants]
+```
+
+**A knowledge-point title must not contain `$`.** Use plain text such as `Exponential growth` for `knowledge_points[].title`. Put formulas in `explain` or `worked`.
 
 A lesson needs `objective`, `where_this_fits` with 30 to 130 words, 1 to 4 `knowledge_points`, a `final` explain exercise, and a `summary` that contains a line starting with `**Next:**`. Each knowledge point needs `title`, `explain`, a `worked` example, and at least 3 `problems`. The first problem must be a conceptual multiple-choice question with `role: basics`.
 

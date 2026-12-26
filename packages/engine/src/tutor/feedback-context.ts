@@ -1,5 +1,6 @@
 import type { IndexedExercise } from '../course/types.js';
 import { answerDisplay } from '../lessons/answer-display.js';
+import { attemptFeedback } from '../memory/retry.js';
 
 export function graderVerdictFor(correct: number | null | undefined): string {
   if (correct === null || correct === undefined) return '';
@@ -8,11 +9,19 @@ export function graderVerdictFor(correct: number | null | undefined): string {
   return 'partly correct';
 }
 
-export function formatGraderFeedback(feedback: unknown, retrying: boolean): string {
+export function formatGraderFeedback(
+  feedback: unknown,
+  retrying: boolean,
+  type: IndexedExercise['type'] | undefined,
+): string {
   const value =
     feedback && typeof feedback === 'object' ? (feedback as Record<string, unknown>) : {};
-  const lines: string[] = [];
-  if (typeof value.message === 'string') lines.push(value.message);
+  const message = attemptFeedback(
+    retrying,
+    type,
+    typeof value.message === 'string' ? value.message : '',
+  );
+  const lines = message ? [message] : [];
   if (Array.isArray(value.rubric)) {
     for (const entry of value.rubric) {
       if (!entry || typeof entry !== 'object') continue;

@@ -20,7 +20,11 @@ afterAll(async () => {
   await db.$client.end();
 });
 
-async function startReview(exerciseIds: string[], multistepId?: string) {
+async function startReview(
+  exerciseIds: string[],
+  multistepId?: string,
+  kind: 'practice' | 'review' = 'review',
+) {
   const app = createApp({
     db,
     content: await content,
@@ -36,7 +40,7 @@ async function startReview(exerciseIds: string[], multistepId?: string) {
     .insert(sessionActivities)
     .values({
       ...activityRow(0, {
-        kind: multistepId ? 'multistep' : 'review',
+        kind: multistepId ? 'multistep' : kind,
         reason: multistepId ? { multistepId } : {},
         conceptId: null,
         status: 'in_progress',
@@ -354,3 +358,40 @@ test('a pending retry keeps its own attempt number when a legacy client answers 
     await client.close();
   }
 });
+
+test.each(['a', 'b'])(
+  'practice reveals the solution only after the final answer %s',
+  async (answer) => {
+    const id = 'sl-check-target';
+    const solution = (await content).exercisesById.get(id)?.solution;
+    if (!solution) throw new Error('Missing practice solution');
+    const { client, sessionId, attemptsForActivity } = await startReview(
+      [id],
+      undefined,
+      'practice',
+    );
+    try {
+      const first = await data(client, 'get_next_activity', { sessionId });
+      const result = await call(client, 'submit_answer', { target: first.target, answer: 'b' });
+      const retry = JSON.parse((result.content as { text: string }[])[0].text);
+      expect(retry).toMatchObject({
+        correct: 0,
+        retryAllowed: true,
+        target: { expectedAttempt: 2 },
+      });
+      expect(JSON.stringify(result)).not.toContain('That is an input feature.');
+      expect(JSON.stringify(result)).not.toContain(solution);
+      expect(retry.answerOptions).toEqual({ selected: ['b'] });
+      expect((await attemptsForActivity())[0].feedback).toMatchObject({ message: retry.feedback });
+      const final = await data(client, 'submit_answer', { target: retry.target, answer });
+      expect(final).toMatchObject({
+        correct: answer === 'a' ? 1 : 0,
+        retryAllowed: false,
+        solution,
+      });
+      if (answer === 'b') expect(final.feedback).toBe('That is an input feature.');
+    } finally {
+      await client.close();
+    }
+  },
+);

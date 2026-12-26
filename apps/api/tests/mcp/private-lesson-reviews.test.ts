@@ -47,16 +47,19 @@ test('missed private lesson answers stay on the question and are due the next mo
   const stranger = await other.open();
   try {
     const saved = await data(client, 'save_private_lesson', { lesson: lessonBody });
-    const firstMiss = await data(client, 'answer_private_lesson', {
+    const result = await call(client, 'answer_private_lesson', {
       ...saved,
       attempt: 1,
       option: 'B',
     });
+    const explanation = lessonBody.questions[0].feedback;
+    expect(JSON.stringify(result)).not.toContain(explanation);
+    expect(JSON.stringify(result)).not.toContain('correctIndex');
+    const firstMiss = JSON.parse(textOf(result));
     expect(firstMiss).toMatchObject({
       correct: false,
       retry: true,
       attempt: 1,
-      feedback: expect.stringContaining('Multiply the map distance by 100.'),
     });
     expect(firstMiss.feedback).toContain('try again');
     expect(firstMiss.question.prompt).toBe(lessonBody.questions[0].prompt);
@@ -67,6 +70,7 @@ test('missed private lesson answers stay on the question and are due the next mo
       attempt: 1,
       option: 'C',
     });
+    expect(JSON.stringify(secondMiss)).not.toContain(explanation);
     expect(secondMiss).toMatchObject({ correct: false, retry: true, attempt: 1 });
 
     now = new Date('2026-06-01T22:40:10Z');
@@ -75,6 +79,7 @@ test('missed private lesson answers stay on the question and are due the next mo
       attempt: 1,
       option: 'D',
     });
+    expect(JSON.stringify(thirdMiss)).not.toContain(explanation);
     expect(thirdMiss).toMatchObject({ correct: false, retry: true, attempt: 1 });
 
     now = new Date('2026-06-01T22:40:15Z');
@@ -83,7 +88,7 @@ test('missed private lesson answers stay on the question and are due the next mo
       attempt: 1,
       option: 'A',
     });
-    expect(recovered).toMatchObject({ correct: true, passComplete: true });
+    expect(recovered).toMatchObject({ correct: true, passComplete: true, feedback: explanation });
     expect(new Date(recovered.dueAt).getTime()).toBeGreaterThan(now.getTime());
 
     const sameEvening = await data(client, 'get_study_progress', { view: 'plan' });

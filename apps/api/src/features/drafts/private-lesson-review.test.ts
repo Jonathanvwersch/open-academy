@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { missedPrivateLessonFeedback, privateLessonDueAt } from './private-lesson-review.js';
+import { privateLessonDueAt, privateLessonFeedback } from './private-lesson-review.js';
 
 test('a missed private lesson is due immediately and a later correct answer is due the next morning', () => {
   const now = new Date('2026-06-01T22:40:00Z');
@@ -20,8 +20,10 @@ test('next-morning scheduling follows the learner calendar day', () => {
 });
 
 test('missed private lesson feedback tells the learner to retry the same question', () => {
-  const feedback = missedPrivateLessonFeedback('Multiply the map distance by 100.');
-  expect(feedback).toContain('Multiply the map distance by 100.');
+  const explanation = 'The answer is 2 m because the scale is 1 to 100.';
+  const feedback = privateLessonFeedback(false, explanation);
+  expect(feedback).not.toContain('2 m');
+  expect(privateLessonFeedback(true, explanation)).toBe(explanation);
   expect(feedback).toContain('not correct');
   expect(feedback).toContain('try again');
   expect(feedback).not.toMatch(/[:—–]/);
