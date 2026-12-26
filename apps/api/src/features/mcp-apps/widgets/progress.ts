@@ -3,12 +3,20 @@ import { element, meta, ui } from './exercise-copy.js';
 import { copy, type Summary, summary } from './progress-data.js';
 import { app } from './shell.js';
 
-function render({ heading, metrics, courses, lesson, action: primary }: Summary) {
-  const totals = courses?.reduce(
+function render({ heading, metrics, courses = [], streakDays, lesson, action: primary }: Summary) {
+  const [done, total] = courses.reduce(
     ([done, total], course) => [done + course.done, total + course.total] as const,
     [0, 0] as readonly [number, number],
   );
-  card.replaceChildren(meta('Progress', totals?.[0], totals?.[1]), element('h2', heading));
+  const single = courses.length === 1;
+  const scope = single ? courses[0].title : copy.all;
+  const header = meta(courses.length ? `${copy.progress} · ${scope}` : copy.progress, done, total);
+  // The course bar already exposes the single-course value to assistive technology.
+  if (single || !total) header.querySelector('progress')?.setAttribute('aria-hidden', 'true');
+  const overview = element('div');
+  overview.append(element('h2', heading));
+  if (streakDays !== undefined) overview.append(element('small', `${streakDays}-${copy.streak}`));
+  card.replaceChildren(header, overview);
   if (metrics) {
     const list = element('dl');
     for (const [label, value] of metrics) {
@@ -18,11 +26,13 @@ function render({ heading, metrics, courses, lesson, action: primary }: Summary)
     }
     card.append(list);
   }
-  for (const { title, done, total, mastery } of courses ?? []) {
+  for (const { title, done, total, mastery } of courses) {
     const row = element('section');
-    const line = element('div');
-    line.append(element('strong', title), element('span', `${done} / ${total}`));
-    row.append(line);
+    if (!single) {
+      const line = element('div');
+      line.append(element('strong', title), element('small', `${done} / ${total}`));
+      row.append(line);
+    }
     if (total) {
       const bar = element('progress');
       bar.setAttribute('aria-label', title);

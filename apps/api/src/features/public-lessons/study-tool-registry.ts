@@ -11,7 +11,7 @@ import { lessonOutputs } from './outputs/lessons.js';
 import { progressOutputs } from './outputs/progress.js';
 import { skillOutputs } from './outputs/skills.js';
 import type { StudyAccess } from './study-activity.js';
-import { guidedResult } from './tutoring.js';
+import { cardReply, chatChoices, guidedResult } from './tutoring.js';
 
 const outputs = {
   start_quiz: z.union([lessonOutputs.start_lesson_quiz, assessmentOutputs.start_timed_quiz]),
@@ -73,6 +73,21 @@ export function studyTool(server: McpServer, access: StudyAccess) {
     run: (learner: EngineLearner, args: z.output<T>) => Promise<EngineResult>,
   ) {
     const meta = { securitySchemes: [{ type: 'oauth2', scopes: ['study'] }] };
+    const resourceUri =
+      name === 'start_quiz' || name === 'start_lesson_quiz'
+        ? 'ui://open-academy/quiz.html'
+        : name === 'get_next_activity' || name === 'submit_answer'
+          ? 'ui://open-academy/review.html'
+          : name === 'get_study_progress'
+            ? 'ui://open-academy/progress.html'
+            : undefined;
+    if (resourceUri) {
+      const fallback =
+        name === 'get_study_progress'
+          ? 'If the card omits the requested stats or is absent, summarize the requested progress and next step.'
+          : chatChoices;
+      description = `${description} ${cardReply} ${fallback}`;
+    }
     server.registerTool(
       name,
       {
@@ -81,14 +96,7 @@ export function studyTool(server: McpServer, access: StudyAccess) {
         inputSchema: schema as z.ZodObject,
         outputSchema: z.object({ data: outputs[name] }) as z.ZodObject,
         annotations,
-        _meta:
-          name === 'start_quiz' || name === 'start_lesson_quiz'
-            ? withAppUi(meta, 'ui://open-academy/quiz.html')
-            : name === 'get_next_activity' || name === 'submit_answer'
-              ? withAppUi(meta, 'ui://open-academy/review.html')
-              : name === 'get_study_progress'
-                ? withAppUi(meta, 'ui://open-academy/progress.html')
-                : meta,
+        _meta: resourceUri ? withAppUi(meta, resourceUri) : meta,
       },
       async (args) => {
         try {

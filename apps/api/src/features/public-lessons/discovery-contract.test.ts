@@ -265,13 +265,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(await unfiltered('signed-in', mode)).toEqual(full);
     expect(full.list.tools).toHaveLength(61);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 364_007 : 364_152,
-      tools: 363_997,
-      instructions: 5_989,
+      result: mode === 'legacy' ? 365_310 : 365_455,
+      tools: 365_300,
+      instructions: 5_986,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 49, 327_410],
-      ['signed-in', signedInToolNames, 52, 337_529],
+      ['guest', guestToolNames, 49, 328_713],
+      ['signed-in', signedInToolNames, 52, 338_832],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
@@ -282,7 +282,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true)).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_989,
+        instructions: 5_986,
       });
     }
   },
@@ -362,17 +362,30 @@ test.each(['guest', 'signed-in'] as const)(
 );
 
 test('study discovery explains assessment and evidence requirements', async () => {
-  const { list } = await discover('signed-in');
+  const { list, instructions } = await discover('signed-in');
+  expect(instructions).toContain('at most one short sentence');
+  expect(instructions).toContain('For timed quizzes, placeholders or no card');
+  expect(instructions).toContain('Only if a chat clarification scrolls the card away');
   const tools = new Map(list.tools.map((tool) => [tool.name, tool]));
   for (const name of ['start_quiz']) {
     expect(tools.get(name)?.description, name).toContain('confirmed');
     expect(tools.get(name)?.description, name).toContain('explicitly says they are ready');
   }
   expect(tools.get('submit_answer')?.description).toContain('answer.dontKnow');
-  for (const name of ['get_next_activity', 'submit_answer']) {
+  for (const name of widgets.keys()) {
     const description = tools.get(name)?.description;
-    expect(description).toContain('A/B/C/D');
-    expect(description).toContain('never ask the learner to scroll back');
+    expect(description, name).toContain('at most one short sentence');
+    expect(description, name).toContain('question, choices, stats, progress numbers, timing');
+    expect(description, name).toContain('instructions for clicking or replying');
+    expect(description, name).toContain(
+      'Only if the card shows the full question and choices or requested stats',
+    );
+  }
+  for (const name of ['get_next_activity', 'submit_answer', 'start_quiz']) {
+    const description = tools.get(name)?.description;
+    expect(description).toContain('timed quizzes, chat-only stages, placeholders or no card');
+    expect(description).toContain('full current question in chat with all A/B/C/D choices');
+    expect(description).toContain('Never ask the learner to scroll back');
     expect(description).toContain('call submit_answer for the current target');
   }
   expect(tools.get('update_study_settings')?.description).toContain(

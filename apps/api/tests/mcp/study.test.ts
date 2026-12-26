@@ -1,4 +1,4 @@
-import { answerFor } from '@open-academy/engine/internal/simulator/support';
+import { answerFor, exerciseFor } from '@open-academy/engine/internal/simulator/support';
 import { and, eq, inArray } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
@@ -6,7 +6,18 @@ import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { lessonRuns, reviewCards, reviewLogs, studySessions } from '../../src/db/schema.js';
+import { payload } from '../../src/features/mcp-apps/widgets/payload.js';
+import { classify } from '../../src/features/mcp-apps/widgets/review-data.js';
 import { call, connect, data, endpoint, removeTestConnections } from './study-client.js';
+
+async function cardData(...args: Parameters<typeof call>) {
+  const result = await call(...args);
+  expect(result.isError).not.toBe(true);
+  const text = JSON.parse((result.content as { text: string }[])[0].text);
+  expect(result.structuredContent).toEqual({ data: text });
+  expect(payload({ content: result.content })).toEqual(text);
+  return text;
+}
 
 const db = createDb(env.TEST_DATABASE_URL);
 const content = loadContent('content');
@@ -57,7 +68,7 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
       ),
     ).toBe(true);
     const [first, duplicate] = await Promise.all([
-      data(x, 'get_next_activity', { lessonMode: 'check' }),
+      cardData(x, 'get_next_activity', { lessonMode: 'check' }),
       data(x, 'get_next_activity', { lessonMode: 'check' }),
     ]);
     expect(first).toMatchObject({
@@ -74,6 +85,13 @@ test('OAuth discovery, consent and PKCE connect an isolated durable learner and 
       true,
     );
     expect(first.question.prompt).toBeTruthy();
+    expect(first.tutoring.guidance).toContain('at most one short sentence');
+    expect(first.tutoring.guidance).toContain('Only if the learner asks for clarification in chat');
+    expect(await cardData(x, 'get_study_progress')).toMatchObject({
+      topicsDone: expect.any(Number),
+      topicsTotal: expect.any(Number),
+      streakDays: expect.any(Number),
+    });
     expect(first.question.answer).toBeUndefined();
     expect(
       await db.select().from(studySessions).where(eq(studySessions.userId, a.userId)),
@@ -197,7 +215,17 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
         expect(walkthrough).toMatchObject({ stage: 'lesson_quiz', next: 'get_next_activity' });
         expect(walkthrough.steps).toBeUndefined();
       }
+      if (a.stage === 'explain_it') {
+        expect(classify(a).type).toBe('chat');
+        expect(a.question.prompt).toBeTruthy();
+        expect(a.target.kind).toBe('explain_it');
+        expect(a.tutoring.guidance).toContain('Present question.prompt as written in chat');
+        expect(a.tutoring.guidance).not.toMatch(/A\/B\/C\/D|at most one short sentence/);
+      }
       if (a.stage === 'explain_it_ready') {
+        expect(classify(a).type).toBe('chat');
+        expect(a.question).toBeUndefined();
+        expect(a).toMatchObject({ next: 'advance_activity', action: 'continue' });
         expect(stages.has('lesson_quiz')).toBe(false);
         const earlyQuiz = await call(x, 'start_quiz', {
           quiz: { kind: 'lesson', conceptId: a.conceptId, activityId: a.activityId },
@@ -209,12 +237,22 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
       }
       stages.add(a.stage);
       if (a.next === 'submit_answer') {
+        const exercise = exerciseFor(pack, a.question.id);
+        if (exercise.type === 'mc') {
+          expect(a.question.options).toMatchObject(
+            exercise.options.map((_, index) => ({ label: 'ABCD'[index] })),
+          );
+          for (const { id, text } of exercise.options)
+            expect(a.question.options).toContainEqual(expect.objectContaining({ id, text }));
+        }
         const answer = answerFor(pack, a.question.id);
-        const graded = await data(x, 'submit_answer', { target: a.target, answer });
+        const graded = await cardData(x, 'submit_answer', { target: a.target, answer });
         if (a.stage === 'lesson_quiz') {
           expect(graded).toMatchObject({ saved: true, answersEditable: true });
-          if (a.upNext) expect(graded.target).toEqual(a.upNext.target);
-          else expect(graded.next).toBe('finish_quiz');
+          if (a.upNext) {
+            expect(graded.target).toEqual(a.upNext.target);
+            expect(graded.tutoring.guidance).toContain('at most one short sentence');
+          } else expect(graded.next).toBe('finish_quiz');
           expect(graded.run).toBeUndefined();
           if (a.questionNumber === 1) {
             const edited = await data(x, 'submit_answer', {
@@ -256,11 +294,13 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
         expect(practice.run.pendingPracticeProblem.knowledgePointId).toBe(firstPoint);
         extraPractice = true;
       } else if (a.next === 'start_quiz' || a.next === 'finish_quiz') {
-        const quiz = await data(x, a.next, {
+        const quiz = await cardData(x, a.next, {
           quiz: { kind: 'lesson', conceptId: firstTopic, activityId: a.activityId },
         });
         if (a.next === 'start_quiz') {
+          expect(quiz.tutoring.guidance).toContain('at most one short sentence');
           expect(quiz).toMatchObject({
+            question: { prompt: expect.any(String) },
             questionNumber: 1,
             upNext: { questionNumber: 2 },
             answersEditable: true,
