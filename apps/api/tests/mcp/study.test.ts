@@ -7,6 +7,7 @@ import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { lessonRuns, reviewCards, reviewLogs, studySessions } from '../../src/db/schema.js';
 import { payload } from '../../src/features/mcp-apps/widgets/payload.js';
+import { classify } from '../../src/features/mcp-apps/widgets/review-data.js';
 import { call, connect, data, endpoint, removeTestConnections } from './study-client.js';
 
 async function cardData(...args: Parameters<typeof call>) {
@@ -214,7 +215,17 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
         expect(walkthrough).toMatchObject({ stage: 'lesson_quiz', next: 'get_next_activity' });
         expect(walkthrough.steps).toBeUndefined();
       }
+      if (a.stage === 'explain_it') {
+        expect(classify(a).type).toBe('chat');
+        expect(a.question.prompt).toBeTruthy();
+        expect(a.target.kind).toBe('explain_it');
+        expect(a.tutoring.guidance).toContain('Present question.prompt as written in chat');
+        expect(a.tutoring.guidance).not.toMatch(/A\/B\/C\/D|at most one short sentence/);
+      }
       if (a.stage === 'explain_it_ready') {
+        expect(classify(a).type).toBe('chat');
+        expect(a.question).toBeUndefined();
+        expect(a).toMatchObject({ next: 'advance_activity', action: 'continue' });
         expect(stages.has('lesson_quiz')).toBe(false);
         const earlyQuiz = await call(x, 'start_quiz', {
           quiz: { kind: 'lesson', conceptId: a.conceptId, activityId: a.activityId },

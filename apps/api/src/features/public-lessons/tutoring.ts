@@ -33,7 +33,7 @@ const guidance = {
   review:
     'Start with unaided recall. If they cannot remember, give one small non-spoiling nudge if they have not tried. If still stuck, submit dontRemember without answer and show the answer and explanation before moving on. Submit a clear answer on receipt, even if it comes with a separate follow-up question. Honor requests to hold an answer. Skip standalone submission updates. For chat questions, preview upNext while saving only if canPresentWhileSaving is true or canPresentWithFullSelfCheck is true and the learner’s self-check meets every scored criterion. Otherwise wait for the save. Use the returned target for the next answer. If the target differs from the preview, tell the learner which question is now active. Stay on the current question for a retry or an outstanding self-check. If the learner is stuck, use get_practice_hint. If no text comes back, write a small nudge and send it back as fallbackHint so Academy records the help. Discuss their reasoning after their attempt.',
   explain_it:
-    'This is Explain it, the learner’s written response before the quiz. Wait for their own words. Submit only what they choose to save. If they want teaching, work a separate example and let them return to their own answer. After the response is recorded, follow the returned action. Academy advances the saved explanation in chat. Refresh get_next_activity before offering the quiz.',
+    'Explain it is a written response before the quiz. The card shows only a chat handoff. Present question.prompt as written in chat and wait for the learner’s own words. Use submit_answer with the returned target only for what they choose to save. If they want teaching, work a separate example and let them return to their own answer. After the response is recorded, follow the returned action. Academy advances the saved explanation in chat. Refresh get_next_activity before offering the quiz.',
   assessment:
     'Wait for the learner’s answer. Save explanations and hints until the assessment ends.',
   lesson_quiz:
@@ -44,7 +44,7 @@ const guidance = {
 } as const;
 
 export function tutoring(mode: keyof typeof guidance) {
-  if (mode === 'timed_quiz') return { mode, guidance: guidance[mode] };
+  if (mode === 'timed_quiz' || mode === 'explain_it') return { mode, guidance: guidance[mode] };
   return { mode, guidance: `${choicePresentationGuidance} ${guidance[mode]}` };
 }
 
