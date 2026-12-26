@@ -148,3 +148,27 @@ button[aria-pressed="true"] .badge {
 [role="status"]:not(:empty) {
   margin-top: 0.75rem;
 }
+.table-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 0.65rem;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+th,
+td {
+  padding: 0.35rem 0.5rem;
+  vertical-align: top;
+}
+td {
+  border-top: 1px solid var(--border);
+}
