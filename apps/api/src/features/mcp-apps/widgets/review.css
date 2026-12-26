@@ -1,8 +1,32 @@
+main:has(.previous) {
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+}
+#card:has(.previous) {
+  gap: 12px;
+}
+.question,
 .previous {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
 }
-.outcome {
+.previous,
+.previous + .question {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+.previous {
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  font-size: 0.94rem;
+}
+.question + .outcome {
   border-top: 1px solid var(--border);
   padding-top: 0.85rem;
 }
