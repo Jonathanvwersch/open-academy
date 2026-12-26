@@ -24,16 +24,17 @@ export function resolvePrivateLessonOption(
     return { error: rejection(choices) };
   }
   const token = option.trim();
-  if (/^[1-9]$/.test(token) && Number(token) <= options.length) return { index: Number(token) - 1 };
   const byLetter = choices.find(
     (choice) => choice.id === token || choice.label.toLowerCase() === token.toLowerCase(),
   );
   if (byLetter) return { index: choices.indexOf(byLetter) };
   const byText = choices.filter((choice) => choice.text === token);
+  if (byText.length > 1) return { error: rejection(choices) };
   if (byText.length === 1) {
     const match = byText[0];
     if (match) return { index: choices.indexOf(match) };
   }
+  if (/^[1-9]$/.test(token) && Number(token) <= options.length) return { index: Number(token) - 1 };
   return { error: rejection(choices) };
 }
 

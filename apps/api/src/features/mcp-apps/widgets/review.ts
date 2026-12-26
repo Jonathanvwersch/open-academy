@@ -41,8 +41,14 @@ function chat(label: string, message: string) {
 type Grade = NonNullable<ReturnType<typeof gradedReview>>;
 let current: Review | undefined;
 let lapse = false;
-let lastAttempt: string | null | undefined;
-let revealed: Grade | undefined;
+const answered = new Set<string>();
+
+function gradeKey(grade: Grade) {
+  if (grade.attemptId) return grade.attemptId;
+  // Lesson targets identify the continuation, not the problem that was graded.
+  const target = grade.nextReview?.target;
+  return JSON.stringify(target?.kind === 'lesson' ? target : grade);
+}
 
 function title(turn: Review) {
   const topic = turn.title || (turn.stage === 'lesson_question' ? turn.teaching?.title : undefined);
@@ -51,7 +57,6 @@ function title(turn: Review) {
 
 function front(turn: Review, append = false) {
   current = turn;
-  revealed = undefined;
   lapse = false;
   const { question, target } = turn;
   if (!append) card.replaceChildren();
@@ -146,8 +151,7 @@ function schedule(grade: Grade) {
 }
 
 function receipt(grade: Grade, turn?: Review, forgot = false) {
-  lastAttempt = grade.attemptId;
-  revealed = grade;
+  answered.add(gradeKey(grade));
   current = undefined;
   const next = grade.nextReview;
   card.querySelector('.previous')?.remove();
@@ -177,8 +181,10 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
   if (turn?.stage === 'question') line.append(element('small', schedule(grade)));
   if (grade.assisted) line.append(element('small', 'Assisted · No credit'));
   card.append(line);
-  const explanation = grade.solution || grade.feedback;
-  if (explanation && explanation !== expected) card.append(rich('p', explanation));
+  const explanations = new Set([grade.feedback?.trim(), grade.solution?.trim()]);
+  for (const text of explanations) {
+    if (text && text !== expected?.trim()) card.append(rich('p', text));
+  }
   if (!turn && next) {
     const previous = element('div');
     previous.className = 'previous';
@@ -235,15 +241,17 @@ listen(
   ui.unavailableReview,
   (result, busy) => {
     const data = payload(result);
-    if (lastAttempt && data?.attemptId === lastAttempt) return true;
     if (result.isError) return false;
-    // Some hosts mirror the direct reply after the widget has already revealed it.
-    if (revealed && !lastAttempt && JSON.stringify(gradedReview(data)) === JSON.stringify(revealed))
-      return true;
+    const grade = gradedReview(data);
+    if (grade) {
+      if (answered.has(gradeKey(grade))) return true;
+      // Lesson notifications have no submitted problem ID. Only the direct RPC
+      // reply is correlated to the pending lesson question.
+      return busy && current?.stage === 'lesson_question';
+    }
     if (!current || !busy) return false;
     if (!data) return true;
-    if (gradedReview(data) || data.status === 'self_check_required' || data.staleTarget)
-      return false;
+    if (data.status === 'self_check_required' || data.staleTarget) return false;
     // A replay of the original card must not invalidate the in-flight answer.
     if (typeof data.stage !== 'string') return true;
     const target = data.target;

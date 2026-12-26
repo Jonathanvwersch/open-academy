@@ -78,7 +78,7 @@ for (const transparent of [false, true]) {
     await expect(second.locator('.badge')).toHaveText('B');
     await button('Submit').click();
     await expect(frame.getByRole('heading', { name: '✓ Correct', exact: true })).toBeVisible();
-    expect(await calls()).toEqual([submission(review.target, { answer: 'opt-37' })]);
+    await expect.poll(calls).toEqual([submission(review.target, { answer: 'opt-37' })]);
   });
 }
 
@@ -126,7 +126,7 @@ for (const format of ['structured', 'wrapped', 'direct']) {
     await expect(frame.getByText(nextQuestion.prompt)).toHaveCount(0);
     await button('Next question').click();
     await expect(frame.getByText(nextQuestion.prompt)).toBeVisible();
-    expect(await calls()).toEqual([submission(review.target, { dontRemember: true })]);
+    await expect.poll(calls).toEqual([submission(review.target, { dontRemember: true })]);
   });
 }
 
@@ -169,10 +169,12 @@ test('Incorrect answers retain both options and support discussion', async ({ pa
   await expect(frame.locator('[data-state=right]')).toHaveText('✓Five');
   await button('Discuss in chat').click();
   await expect(button('Finish')).toBeVisible();
-  expect(await calls()).toEqual([
-    submission(review.target, { answer: 'opt-91' }),
-    chat(`Help me understand this question from Review · Addition. “${question.prompt}”`),
-  ]);
+  await expect
+    .poll(calls)
+    .toEqual([
+      submission(review.target, { answer: 'opt-91' }),
+      chat(`Help me understand this question from Review · Addition. “${question.prompt}”`),
+    ]);
 });
 
 test('Lesson recall uses the assisted path and escapes the expected answer', async ({ page }) => {
@@ -199,9 +201,11 @@ test('Lesson recall uses the assisted path and escapes the expected answer', asy
   await expect(frame.getByText('<img src=x>')).toBeVisible();
   await expect(frame.locator('img')).toHaveCount(0);
   await expect(frame.getByText(solution)).toBeVisible();
-  expect(await calls()).toEqual([
-    { method: 'tools/call', params: { name: 'explain_lesson_problem', arguments: ref } },
-  ]);
+  await expect
+    .poll(calls)
+    .toEqual([
+      { method: 'tools/call', params: { name: 'explain_lesson_problem', arguments: ref } },
+    ]);
 });
 
 test('Review retires an already answered card without resubmitting', async ({ page }) => {
@@ -217,10 +221,9 @@ test('Review retires an already answered card without resubmitting', async ({ pa
   await expect(frame.getByRole('heading')).toHaveCount(0);
   await button('Current question').click();
   await expect(status).toHaveText('Continue in chat');
-  expect(await calls()).toEqual([
-    submission(review.target, { answer: 'opt-91' }),
-    chat('Continue with my reviews.'),
-  ]);
+  await expect
+    .poll(calls)
+    .toEqual([submission(review.target, { answer: 'opt-91' }), chat('Continue with my reviews.')]);
 });
 
 function chat(text: string) {
@@ -247,12 +250,14 @@ for (const widget of ['review', 'quiz'] as const) {
       );
       await expect(status).not.toContainText(/[:—]/);
       await expect(button('Submit')).toHaveCount(0);
-      expect(await calls()).toEqual([
-        ...(tools ? [submission(turn.target, { answer: 'opt-37' })] : []),
-        chat(
-          `Check whether my answer was saved. Submit only for the same current question and attempt (${key}). My answer is\nopt-37`,
-        ),
-      ]);
+      await expect
+        .poll(calls)
+        .toEqual([
+          ...(tools ? [submission(turn.target, { answer: 'opt-37' })] : []),
+          chat(
+            `Check whether my answer was saved. Submit only for the same current question and attempt (${key}). My answer is\nopt-37`,
+          ),
+        ]);
     });
   }
 }
@@ -272,7 +277,7 @@ test('Review renders the grade receipt and next card from a top-level submit_ans
   await frame.getByRole('button', { name: /Four/ }).click();
   await button('Submit').click();
   await expect(frame.getByText('✓ Correct')).toBeVisible();
-  expect(await calls()).toEqual([submission(target, { answer: 'opt-91' })]);
+  await expect.poll(calls).toEqual([submission(target, { answer: 'opt-91' })]);
 });
 
 test('Review keeps the newer card when a pending submission replies late', async ({ page }) => {
@@ -305,7 +310,7 @@ test('Review hands a non-review tool-result notification back to chat', async ({
   await expect(frame.getByRole('button')).toHaveText('Continue in chat');
   await button('Continue in chat').click();
   await expect(frame.getByRole('button')).toHaveCount(0);
-  expect(await calls()).toEqual([chat('Continue with my current study activity in chat.')]);
+  await expect.poll(calls).toEqual([chat('Continue with my current study activity in chat.')]);
 });
 
 test('Quiz advances from start_quiz through both answers and grading', async ({ page }) => {
@@ -331,7 +336,7 @@ test('Quiz advances from start_quiz through both answers and grading', async ({ 
   await button('Submit').click();
   await expect(frame.getByRole('heading')).toHaveText('Quiz passed');
   await expect(frame.getByText('100% · 2 of 2 correct')).toBeVisible();
-  expect(await calls()).toEqual([
+  await expect.poll(calls).toEqual([
     submission(quiz.target, { answer: 'opt-37' }),
     submission(target, { answer: 'opt-91' }),
     {
@@ -362,11 +367,13 @@ test('Progress renders get_study_progress and continues in chat', async ({ page 
   await expect(frame.getByText('2 retained')).toBeVisible();
   await button('Continue studying').click();
   await expect(status).toHaveText('Continue in chat');
-  expect(await calls()).toEqual([
-    chat(
-      'Continue my studies using the recommended next step and any returned arguments from this study result.',
-    ),
-  ]);
+  await expect
+    .poll(calls)
+    .toEqual([
+      chat(
+        'Continue my studies using the recommended next step and any returned arguments from this study result.',
+      ),
+    ]);
 });
 
 test('Review shows the saved schedule and expected free recall answer', async ({ page }) => {
@@ -384,13 +391,15 @@ test('Review shows the saved schedule and expected free recall answer', async ({
   await expect(frame.getByText('Next review in 4 days')).toBeVisible();
   await expect(frame.getByText(solution)).toBeVisible();
   await button('Finish').click();
-  expect(await calls()).toEqual([
-    submission(review.target, { answer: 'Five' }),
-    chat('Continue with my current study activity in chat.'),
-  ]);
+  await expect
+    .poll(calls)
+    .toEqual([
+      submission(review.target, { answer: 'Five' }),
+      chat('Continue with my current study activity in chat.'),
+    ]);
 });
 
-test('Lesson checks show the saved selection and use the fresh problem target', async ({
+test('Delayed lesson grades cannot replace the pending or saved answer on the next problem', async ({
   page,
 }) => {
   const ref = { conceptId: 'addition', activityId: 'activity' };
@@ -412,10 +421,13 @@ test('Lesson checks show the saved selection and use the fresh problem target', 
     answerOptions: { selected: ['opt-37'], correct: ['opt-37'] },
     solution,
   };
-  const { frame, button, calls } = await mount(page, 'review', turn, {
+  const { frame, button, calls, notify, release } = await mount(page, 'review', turn, {
     replies: [
       { result: result(next) },
-      { result: result({ correct: 0, correctAnswer: 'Four', solution }) },
+      {
+        hold: true,
+        result: result({ correct: 0, correctAnswer: 'Four', solution: 'Three plus one is four.' }),
+      },
     ],
   });
   await expect(frame.getByText('Lesson · Sums')).toBeVisible();
@@ -426,9 +438,33 @@ test('Lesson checks show the saved selection and use the fresh problem target', 
   await button('Next question').click();
   await frame.getByRole('button', { name: /Five/ }).click();
   await button('Submit').click();
+  await expect.poll(calls).toHaveLength(2);
+  await notify(next);
+  await notify({ ...next, solution: 'A different old explanation.' });
+  await expect(button('Submit')).toBeDisabled();
+  await release();
+  await expect(frame.getByText('Three plus one is four.')).toBeVisible();
+  await notify(next);
+  await expect(frame.getByText(solution)).toHaveCount(0);
   await expect(frame.getByText('× Incorrect')).toBeVisible();
-  expect(await calls()).toEqual([
-    submission(target, { answer: 'opt-37' }),
-    submission(next.target, { answer: 'opt-37' }),
-  ]);
+  await expect
+    .poll(calls)
+    .toEqual([
+      submission(target, { answer: 'opt-37' }),
+      submission(next.target, { answer: 'opt-37' }),
+    ]);
 });
+
+for (const feedback of ['You counted one step too few.', solution]) {
+  test(`Review shows the solution once with ${feedback === solution ? 'repeated' : 'distinct'} feedback`, async ({
+    page,
+  }) => {
+    const { frame, button } = await mount(page, 'review', review, {
+      replies: [{ result: result({ ...grade, outcome: 'incorrect', feedback }) }],
+    });
+    await frame.getByRole('button', { name: /Four/ }).click();
+    await button('Submit').click();
+    await expect(frame.getByText(feedback, { exact: true })).toBeVisible();
+    await expect(frame.getByText(solution, { exact: true })).toHaveCount(1);
+  });
+}

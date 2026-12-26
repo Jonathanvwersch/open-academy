@@ -41,13 +41,22 @@ export function screenChoices<T extends { id: string }>(
   }));
 }
 
-export function choiceIds(options: readonly { id: string }[], exerciseId: string, answer: unknown) {
+export function choiceIds(
+  options: readonly { id: string; text: string }[],
+  exerciseId: string,
+  answer: unknown,
+) {
   const shown = screenChoices(options, exerciseId);
   function resolve(value: unknown) {
     if (typeof value !== 'string' && typeof value !== 'number') return value;
     const token = String(value).trim();
     // Exact IDs from clients take precedence over ambiguous lowercase aliases.
     if (typeof value === 'string' && shown.some((option) => option.id === token)) return token;
+    if (typeof value === 'string' && /^\d+$/.test(token)) {
+      const matches = shown.filter((option) => option.text === token);
+      if (matches.length > 1) return undefined;
+      if (matches[0]) return matches[0].id;
+    }
     return (
       shown.find(
         (option, index) => option.label === token.toUpperCase() || String(index + 1) === token,

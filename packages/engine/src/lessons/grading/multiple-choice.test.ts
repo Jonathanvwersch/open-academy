@@ -71,3 +71,26 @@ test('removes stacked prefixes without damaging decimals or code', () => {
   );
   expect(options.map((o) => o.text).sort()).toEqual(['1.25', 'A.map()', 'First']);
 });
+
+test('numeric strings match option text before position and reject duplicate matches', () => {
+  const exercise = {
+    ...namedOptions,
+    id: 'digits',
+    options: ['2', '3', '4'].map((text, index) => ({
+      id: `opt-${index}`,
+      text,
+      correct: index === 0,
+    })),
+  };
+  const shown = screenChoices(exercise.options, exercise.id);
+  expect(shown[1]?.text).not.toBe('2');
+  expect(gradeMultipleChoice(exercise, '2')).toMatchObject({ status: 'graded', correct: 1 });
+  expect(gradeMultipleChoice(exercise, '3')).toMatchObject({ status: 'graded', correct: 0 });
+  expect(gradeMultipleChoice(exercise, 2)).toMatchObject({
+    status: 'graded',
+    correct: Number(shown[1]?.correct),
+  });
+  exercise.options[1].text = '2';
+  expect(shown[1]?.text).not.toBe('2');
+  expect(gradeMultipleChoice(exercise, '2')).toMatchObject({ status: 'invalid' });
+});
