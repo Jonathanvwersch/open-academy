@@ -1,34 +1,42 @@
-dl,
-section div {
+header {
+  flex-wrap: nowrap;
+  align-items: baseline;
+}
+header span + span,
+section div small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+header + div,
+section div,
+dl div {
   display: flex;
-  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.25rem 1rem;
-  margin: 0;
 }
-dl {
-  justify-content: flex-start;
-  column-gap: 2rem;
-}
-dt,
-small {
-  font-size: 0.875rem;
-  color: var(--color-text-secondary, inherit);
-}
+dl,
 dd {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 650;
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 section {
-  border-top: 1px solid var(--border);
-  padding-top: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
 }
 strong {
-  white-space: pre-wrap;
+  font-weight: 500;
 }
-progress {
-  display: block;
-  margin: 0.45rem 0;
+section progress {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  overflow: hidden;
 }

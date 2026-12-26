@@ -25,15 +25,14 @@ const plan = {
 test('progress keeps course titles verbatim and summarizes mastery and streaks', () => {
   const result = summary(progress);
   expect(result).toEqual({
-    heading: copy.progress,
-    metrics: [
-      [copy.topics, '3 / 7'],
-      [copy.streak, 4],
+    heading: copy.topics,
+    streakDays: 4,
+    courses: [
+      { title, done: 3, total: 7, mastery: ['2 independent concepts', '1 retained concept'] },
     ],
-    courses: [{ title, done: 3, total: 7, mastery: ['2 independent', '1 retained'] }],
     action: { label: copy.resume, message: copy.continueMessage },
   });
-  expect(summary({ ...progress, streakDays: 0 }).metrics?.[1]).toEqual([copy.streak, 0]);
+  expect(summary({ ...progress, streakDays: 0 }).streakDays).toBe(0);
   expect(summary({ ...progress, topicsDone: 7 }).action?.label).toBe(copy.explore);
 });
 

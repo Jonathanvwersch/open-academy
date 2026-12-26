@@ -1,9 +1,10 @@
 export const copy = {
   loading: 'Loading study progress…',
   unavailable: 'Ask for your study progress again in chat.',
-  progress: 'Study progress',
+  progress: 'Progress',
+  all: 'All courses',
   topics: 'Topics completed',
-  streak: 'Streak in days',
+  streak: 'day streak',
   retained: 'retained',
   independent: 'independent',
   plan: 'Today’s plan',
@@ -37,6 +38,7 @@ type Metric = [string, string | number];
 export type Summary = {
   heading: string;
   metrics?: Metric[];
+  streakDays?: number;
   courses?: Course[];
   lesson?: string;
   action?: { label: string; message: string };
@@ -64,7 +66,7 @@ function course(value: unknown): Course {
   if (record(masteryCounts)) {
     for (const key of ['independent', 'retained'] as const) {
       const n = masteryCounts[key];
-      if (count(n) && n > 0) mastery.push(`${n} ${copy[key]}`);
+      if (count(n) && n > 0) mastery.push(`${n} ${copy[key]} ${n === 1 ? 'concept' : 'concepts'}`);
     }
   }
   return { title, done, total, mastery };
@@ -121,11 +123,9 @@ export function summary(data: unknown): Summary {
     if (!rows.length && !topicsTotal) return empty;
     if (!rows.length) throw new Error();
     const streak = data.streakDays ?? (record(data.streak) ? data.streak.current : undefined);
-    const metrics: Metric[] = [[copy.topics, `${topicsDone} / ${topicsTotal}`]];
-    if (count(streak)) metrics.push([copy.streak, streak]);
     return {
-      heading: copy.progress,
-      metrics,
+      heading: copy.topics,
+      streakDays: count(streak) ? streak : undefined,
       courses: rows.map(course),
       action: topicsDone === topicsTotal ? explore : resume,
     };
