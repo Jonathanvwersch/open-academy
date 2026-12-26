@@ -155,7 +155,9 @@ for (const widget of ['review', 'quiz'] as const) {
   }
 }
 
-test('Review shows a chat grade and submits the next review target', async ({ page }) => {
+test('Review renders the grade receipt and next card from a top-level submit_answer notification', async ({
+  page,
+}) => {
   const { frame, button, notify, calls } = await mount(page, 'review', review, {
     replies: [{ result: result({ outcome: 'correct', correctAnswer: 'Four' }) }],
   });
@@ -171,7 +173,29 @@ test('Review shows a chat grade and submits the next review target', async ({ pa
   expect(await calls()).toEqual([submission(target, { answer: 'opt-91' })]);
 });
 
-test('Review hands a non-review submit_answer result back to chat', async ({ page }) => {
+test('Review keeps the newer card when a pending submission replies late', async ({ page }) => {
+  const { frame, button, notify, calls, release, status } = await mount(page, 'review', review, {
+    replies: [{ hold: true, result: result(grade) }],
+  });
+  await frame.getByRole('button', { name: /Five/ }).click();
+  await button('Submit answer').click();
+  await expect.poll(calls).toEqual([submission(review.target, { answer: 'opt-37' })]);
+  await expect(button('Submit answer')).toBeDisabled();
+
+  const target = { ...review.target, exerciseId: nextQuestion.id, expectedAttempt: 1 };
+  await notify({ ...review, question: nextQuestion, target });
+  await expect(frame.getByRole('heading')).toHaveText(nextQuestion.prompt);
+  const choice = frame.getByRole('button', { name: /Four/ });
+  await choice.click();
+  await release();
+
+  await expect(frame.getByRole('heading')).toHaveText(nextQuestion.prompt);
+  await expect(choice).toHaveAttribute('aria-pressed', 'true');
+  await expect(button('Submit answer')).toBeEnabled();
+  await expect(status).toBeEmpty();
+});
+
+test('Review hands a non-review tool-result notification back to chat', async ({ page }) => {
   const { frame, button, notify, calls } = await mount(page, 'review', review);
   await expect(frame.getByRole('heading')).toHaveText(question.prompt);
   await notify({ ...quiz, saved: true });

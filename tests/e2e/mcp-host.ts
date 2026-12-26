@@ -1,10 +1,15 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 
+type Reply = { hold?: boolean } & (
+  | { result: unknown }
+  | { error: { code: number; message: string } }
+);
+
 type Host = {
   transparent?: boolean;
   tools?: boolean;
-  replies?: ({ result: unknown } | { error: { code: number; message: string } })[];
+  replies?: Reply[];
 };
 
 export function result(data: unknown) {
@@ -25,6 +30,23 @@ export async function mount(
       frame.width = '600';
       frame.height = '800';
       const calls: unknown[] = [];
+      const held: object[] = [];
+      async function release() {
+        const reply = held.shift();
+        if (!reply) throw new Error('No held tool reply');
+        // postMessage preserves order. Wait for the widget to process the reply before asserting.
+        const id = 'after-reply';
+        await new Promise<void>((resolve) => {
+          function onPong(event: MessageEvent) {
+            if (event.source !== frame.contentWindow || event.data?.id !== id) return;
+            window.removeEventListener('message', onPong);
+            resolve();
+          }
+          window.addEventListener('message', onPong);
+          send(reply);
+          send({ method: 'ping', id });
+        });
+      }
       // The sandbox gives srcdoc an opaque origin. Only talk to this frame's window.
       function send(body: object) {
         frame.contentWindow?.postMessage({ jsonrpc: '2.0', ...body }, '*');
@@ -59,13 +81,15 @@ export async function mount(
           else {
             const reply = host.replies?.shift();
             if (!reply) throw new Error('Unexpected tool call');
-            send({ id, ...reply });
+            const { hold, ...body } = reply;
+            if (hold) held.push({ id, ...body });
+            else send({ id, ...body });
           }
         }
       });
       frame.srcdoc = html;
       document.body.append(frame);
-      return { calls, notify };
+      return { calls, notify, release };
     },
     { html, host, initial: result(data) },
   );
@@ -75,6 +99,7 @@ export async function mount(
     button: (name: string) => frame.getByRole('button', { name, exact: true }),
     status: frame.getByRole('status'),
     notify: (data: unknown) => bridge.evaluate((host, params) => host.notify(params), result(data)),
+    release: () => bridge.evaluate((host) => host.release()),
     calls: () => bridge.evaluate((host) => host.calls),
   };
 }
