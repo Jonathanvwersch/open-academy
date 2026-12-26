@@ -23,41 +23,74 @@ const namedOptions = {
   ],
 } as Extract<Exercise, { type: 'mc' }>;
 
-test('screen labels avoid single-letter option ids and keep other ids as letters', () => {
-  const letters = screenChoices(letterOptions.options, letterOptions.id);
-  expect(letters.map((option) => option.label)).toEqual(['1', '2', '3', '4']);
-  expect(new Set(letters.map((option) => option.id))).toEqual(new Set(['a', 'b', 'c', 'd']));
-  expect(
-    screenChoices(namedOptions.options, namedOptions.id).map((option) => option.label),
-  ).toEqual(['A', 'B']);
+test.each([letterOptions, namedOptions])(
+  'grades letters, positions and exact IDs for $id',
+  (exercise) => {
+    const shown = screenChoices(exercise.options, exercise.id);
+    shown.forEach((option, index) => {
+      expect(option.label).toBe('ABCD'[index]);
+      for (const answer of [
+        option.id,
+        option.label,
+        index + 1,
+        String(index + 1),
+        ...(exercise === namedOptions ? [option.label.toLowerCase()] : []),
+      ]) {
+        expect(gradeMultipleChoice(exercise, answer)).toMatchObject({
+          status: 'graded',
+          correct: Number(option.correct),
+        });
+      }
+    });
+    expect(gradeMultipleChoice(exercise, ['A', 'missing'])).toMatchObject({ status: 'invalid' });
+  },
+);
+test('multi-select maps a mix of IDs, letters and positions to the same selection', () => {
+  const exercise = {
+    ...namedOptions,
+    multi: true,
+    options: namedOptions.options.map((option) => ({ ...option, correct: true })),
+  };
+  const shown = screenChoices(exercise.options, exercise.id);
+  for (const answer of [
+    ['a', '2'],
+    ['A', shown[1]?.id],
+    [1, 2],
+  ]) {
+    expect(gradeMultipleChoice(exercise, answer)).toMatchObject({ status: 'graded', correct: 1 });
+  }
+});
+test('removes stacked prefixes without damaging decimals or code', () => {
+  const options = screenChoices(
+    [
+      { id: 'one', text: 'B) 2. First' },
+      { id: 'two', text: '1.25' },
+      { id: 'three', text: 'A.map()' },
+    ],
+    'ex',
+  );
+  expect(options.map((o) => o.text).sort()).toEqual(['1.25', 'A.map()', 'First']);
 });
 
-test('multiple choice rejects a display label and grades a real option id', () => {
-  const shown = screenChoices(letterOptions.options, letterOptions.id);
-  const label = shown[0]?.label ?? '1';
-  const rejected = gradeMultipleChoice(letterOptions, label);
-  expect(rejected).toMatchObject({ status: 'invalid' });
-  if (rejected.status !== 'invalid') return;
-  expect(rejected.feedback).toContain(`display label for option id ${shown[0]?.id}`);
-  expect(rejected.feedback).toContain("Pass each option's id, never its display label.");
-  expect(rejected.feedback).toContain('Valid option ids:');
-  expect(rejected.feedback).toContain('a');
-  expect(gradeMultipleChoice(letterOptions, 'A')).toMatchObject({ status: 'invalid' });
-  expect(gradeMultipleChoice(letterOptions, 'a')).toMatchObject({ status: 'graded', correct: 1 });
-  expect(gradeMultipleChoice(letterOptions, ' a ')).toMatchObject({ status: 'graded', correct: 1 });
-  expect(gradeMultipleChoice({ ...letterOptions, multi: true }, ['a', 'nope'])).toMatchObject({
-    status: 'invalid',
-  });
-
-  const named = screenChoices(namedOptions.options, namedOptions.id);
-  const namedLabel = named.find((option) => option.label === 'A');
-  const namedRejection = gradeMultipleChoice(namedOptions, 'A');
-  expect(namedRejection).toMatchObject({ status: 'invalid' });
-  if (namedRejection.status === 'invalid') {
-    expect(namedRejection.feedback).toContain(namedLabel?.id);
-  }
-  expect(gradeMultipleChoice(namedOptions, 'every-positive')).toMatchObject({
+test('numeric strings match option text before position and reject duplicate matches', () => {
+  const exercise = {
+    ...namedOptions,
+    id: 'digits',
+    options: ['2', '3', '4'].map((text, index) => ({
+      id: `opt-${index}`,
+      text,
+      correct: index === 0,
+    })),
+  };
+  const shown = screenChoices(exercise.options, exercise.id);
+  expect(shown[1]?.text).not.toBe('2');
+  expect(gradeMultipleChoice(exercise, '2')).toMatchObject({ status: 'graded', correct: 1 });
+  expect(gradeMultipleChoice(exercise, '3')).toMatchObject({ status: 'graded', correct: 0 });
+  expect(gradeMultipleChoice(exercise, 2)).toMatchObject({
     status: 'graded',
-    correct: 1,
+    correct: Number(shown[1]?.correct),
   });
+  exercise.options[1].text = '2';
+  expect(shown[1]?.text).not.toBe('2');
+  expect(gradeMultipleChoice(exercise, '2')).toMatchObject({ status: 'invalid' });
 });

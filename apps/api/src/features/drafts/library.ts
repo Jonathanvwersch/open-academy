@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { localDateKey, relinkSkillDiagnostic } from '@open-academy/engine';
+import { screenChoices } from '@open-academy/engine/api';
 import { parseCourses } from '@open-academy/engine/node';
 import { and, eq, inArray } from 'drizzle-orm';
 import type { z } from 'zod';
@@ -53,8 +54,9 @@ function privateLessonTurn(
   const index = (attempt - 1) % lesson.questions.length;
   const present = (offset: number) => {
     const { prompt, options } = lesson.questions[index + offset];
+    const choices = privateLessonChoices(options);
     return {
-      question: { prompt, options, choices: privateLessonChoices(options) },
+      question: { prompt, options: choices.map((choice) => choice.text), choices },
       target: { id, revision, attempt: attempt + offset },
     };
   };
@@ -321,7 +323,10 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
       return {
         ...grade,
         ...(dontRemember
-          ? { retry: false, correctAnswer: question.options[question.correctIndex] }
+          ? {
+              retry: false,
+              correctAnswer: privateLessonChoices(question.options)[question.correctIndex].text,
+            }
           : {}),
         ...(finished
           ? {
@@ -429,7 +434,12 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
             id: q.id,
             prompt: q.prompt,
             ...(q.type === 'mc'
-              ? { options: q.options.map(({ id, text }) => ({ id, text })) }
+              ? {
+                  options: screenChoices(
+                    q.options.map(({ id, text }) => ({ id, text })),
+                    q.id,
+                  ),
+                }
               : {}),
           })),
       };

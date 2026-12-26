@@ -1,3 +1,4 @@
+import { optionText } from '@open-academy/engine/api';
 export interface PrivateLessonChoice {
   id: string;
   label: string;
@@ -8,7 +9,7 @@ export function privateLessonChoices(options: readonly string[]): PrivateLessonC
   return options.map((text, index) => ({
     id: String.fromCharCode(97 + index),
     label: String.fromCharCode(65 + index),
-    text,
+    text: optionText(text),
   }));
 }
 
@@ -28,10 +29,12 @@ export function resolvePrivateLessonOption(
   );
   if (byLetter) return { index: choices.indexOf(byLetter) };
   const byText = choices.filter((choice) => choice.text === token);
+  if (byText.length > 1) return { error: rejection(choices) };
   if (byText.length === 1) {
     const match = byText[0];
     if (match) return { index: choices.indexOf(match) };
   }
+  if (/^[1-9]$/.test(token) && Number(token) <= options.length) return { index: Number(token) - 1 };
   return { error: rejection(choices) };
 }
 

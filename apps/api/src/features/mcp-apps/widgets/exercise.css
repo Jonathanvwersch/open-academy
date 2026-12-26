@@ -1,84 +1,150 @@
 main {
-  --accent: var(--color-background-info, light-dark(#def0ff, #173857));
-  --border: var(--color-border-secondary, color-mix(in srgb, currentColor 25%, transparent));
+  --border: color-mix(in srgb, currentColor 17%, transparent);
+  --muted: color-mix(in srgb, currentColor 73%, transparent);
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--border);
   overflow-wrap: anywhere;
 }
 #card,
 form,
-details[open] {
+details[open],
+.choices {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.8rem;
   grid-template-columns: minmax(0, 1fr);
 }
 h2,
+h3,
 p,
 pre {
   margin: 0;
   white-space: pre-wrap;
 }
 h2 {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+header,
+footer,
+.outcome,
+.receipt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+header,
+small,
+.receipt {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+header {
+  font-variant-numeric: tabular-nums;
 }
 progress {
+  appearance: none;
   width: 100%;
-  height: 0.5rem;
-  accent-color: var(--color-text-info, light-dark(#135c98, #89caff));
+  height: 2px;
+  border: 0;
+  background: var(--border);
+}
+progress::-webkit-progress-bar {
+  background: transparent;
+}
+progress::-webkit-progress-value {
+  background: #5487d9;
+}
+progress::-moz-progress-bar {
+  background: #5487d9;
+}
+header progress {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
 }
 button,
 input,
 textarea,
-select,
-pre {
+pre,
+.choice {
   box-sizing: border-box;
-  width: 100%;
   min-height: 44px;
-  padding: 0.65rem 0.8rem;
+  padding: 0.55rem 0.85rem;
   border: 1px solid var(--border);
-  border-radius: 0.65rem;
-  background: var(--color-background-primary, transparent);
+  border-radius: 0.7rem;
+  background: transparent;
   color: inherit;
   font: inherit;
 }
 pre {
   font-family: var(--font-mono, monospace);
+  overflow: auto;
 }
 textarea {
   field-sizing: content;
   min-height: 6rem;
 }
 button {
-  background: var(--accent);
-  font-weight: 600;
+  justify-self: start;
+  background: #2657a3;
+  color: white;
+  font-size: 0.94rem;
+  font-weight: 550;
+  padding-inline: 1.2rem;
 }
-button[aria-pressed] {
-  text-align: left;
-}
-button[aria-pressed="false"] {
+button.quiet {
   background: transparent;
-  font-weight: normal;
+  color: var(--muted);
+  border: 0;
+  font-weight: 400;
+  padding-inline: 0.15rem;
+}
+button.quiet:hover {
+  text-decoration: underline;
+}
+button[aria-pressed],
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 button:hover {
   border-color: currentColor;
 }
 button:disabled {
-  opacity: 0.6;
+  opacity: 0.65;
   cursor: wait;
-}
-[role="status"]:not(:empty) {
-  margin-top: 0.75rem;
-}
-button[aria-pressed]::before {
-  content: "○";
-  display: inline-block;
-  width: 1.5em;
 }
 button[aria-pressed="true"] {
   background: #12469b;
   color: #fff;
-  border-color: #fff;
-  box-shadow: 0 0 0 2px #12469b;
+  border-color: #12469b;
 }
-button[aria-pressed="true"]::before {
-  content: "✓";
+button[aria-pressed="true"] .badge {
+  background: white;
+  color: #12469b;
+}
+[role="status"]:not(:empty) {
+  margin-top: 0.75rem;
 }

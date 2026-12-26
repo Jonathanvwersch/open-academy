@@ -1,7 +1,11 @@
 export function emptyAnswerMessage(type: string, answer: unknown): string | null {
   if (type === 'mc') {
     const selections = Array.isArray(answer) ? answer : [answer];
-    return selections.some((selection) => typeof selection === 'string' && selection.trim())
+    return selections.some(
+      (selection) =>
+        (typeof selection === 'string' && selection.trim()) ||
+        (typeof selection === 'number' && Number.isInteger(selection) && selection > 0),
+    )
       ? null
       : 'Choose an answer first.';
   }

@@ -1,10 +1,12 @@
 import type { EngineResult } from '@open-academy/engine';
 import type { LessonRunPayload } from '@open-academy/engine/api';
 
+export const chatChoices =
+  'Show A/B/C/D once in the returned order. Never duplicate option prefixes. If clarification in chat moves the card out of view, never ask the learner to scroll back. Ask which letter they choose in chat, map their reply to the option ID, call submit_answer for the current target and let the next card render fresh at the bottom of chat.';
 export const choicePresentationGuidance = [
   'When the chat app offers built-in choice controls, use them for questions with choices and for decisions such as how to study. If unavailable, use a plain text list.',
-  'Keep the choices in the returned order and keep each option’s text paired with its label and underlying id. Use the label shown in the payload (A, B, C in display order), or assign letters by list position if none are provided. Never use raw option IDs as display letters.',
-  'Translate the learner’s selected label or widget value to the original option id for submit_answer. Pass each option’s id, never its display label. For a private lesson, answer_private_lesson accepts the option id (a, b, c), the display letter (A, B, C), or the 0-based index.',
+  chatChoices,
+  'For private lessons use answer_private_lesson with the chosen letter.',
 ].join(' ');
 
 export const lessonWalkthroughGuidance = [
@@ -57,6 +59,7 @@ export function resumeAfterSavedAnswer(result: EngineResult): EngineResult {
     ...result,
     body: {
       error: body?.error,
+      staleTarget: true,
       next: 'get_next_activity',
       guidance:
         'A saved answer already exists. If the learner answered in the browser, acknowledge it and resume the same session with get_next_activity. Never submit the chat answer for a different question.',

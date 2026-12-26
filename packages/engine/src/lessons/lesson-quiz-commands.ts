@@ -1,5 +1,6 @@
 import { Rating } from 'ts-fsrs';
 import type { Dimension } from '../course/schemas.js';
+import { canonicalAnswer } from '../course/serialize.js';
 import type { IndexedExercise } from '../course/types.js';
 import { newReviewCard, reviewActivityRating, scheduleReviewWithDetails } from '../memory/fsrs.js';
 import { calculateCredit } from '../memory/mastery.js';
@@ -199,13 +200,14 @@ export async function answerLessonQuiz(
     const indexed = resolved.index.exercisesById.get(item.exerciseId);
     const exercise = indexed ? resolveLessonExercise(indexed, item.seed) : undefined;
     if (!exercise) return { kind: 'invalid' as const, feedback: 'Invalid answer' };
-    const graded = await grade(exercise, input.answer, {
+    const answer = canonicalAnswer(exercise, userId, input.answer);
+    const graded = await grade(exercise, answer, {
       random: quizRandom(item.id),
       requireAnswer: true,
     });
     if (graded.status !== 'graded') return { kind: 'invalid' as const, feedback: graded.feedback };
     await tx.patchLessonQuizItem(userId, run.id, item.id, {
-      answer: input.answer,
+      answer,
       evidence: lessonQuizEvidence(exercise, graded),
       correct: graded.correct,
       durationMs: input.durationMs ?? null,

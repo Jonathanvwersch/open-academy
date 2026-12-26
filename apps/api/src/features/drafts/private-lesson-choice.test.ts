@@ -15,7 +15,13 @@ test('private lesson answers accept an index, a letter, an id, or the option tex
   expect(resolvePrivateLessonOption(options, 'E')).toEqual({
     error: expect.stringContaining('id (a, b, c)'),
   });
-  expect(resolvePrivateLessonOption(options, '1')).toEqual({
-    error: expect.stringContaining('display letter (A, B, C)'),
-  });
+  expect(resolvePrivateLessonOption(options, '1')).toEqual({ index: 0 });
+});
+
+test('numeric answer text takes precedence over a display position', () => {
+  const digits = ['2', '3', '4'];
+  expect(resolvePrivateLessonOption(digits, '2')).toEqual({ index: 0 });
+  expect(resolvePrivateLessonOption(digits, '3')).toEqual({ index: 1 });
+  expect(resolvePrivateLessonOption(digits, 2)).toEqual({ index: 2 });
+  expect(resolvePrivateLessonOption(['2', '2', '4'], '2')).toHaveProperty('error');
 });

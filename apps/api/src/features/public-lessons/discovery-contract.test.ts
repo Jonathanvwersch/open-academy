@@ -265,13 +265,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(await unfiltered('signed-in', mode)).toEqual(full);
     expect(full.list.tools).toHaveLength(61);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 362_093 : 362_238,
-      tools: 362_083,
-      instructions: 5_934,
+      result: mode === 'legacy' ? 364_007 : 364_152,
+      tools: 363_997,
+      instructions: 5_989,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 49, 325_496],
-      ['signed-in', signedInToolNames, 52, 335_615],
+      ['guest', guestToolNames, 49, 327_410],
+      ['signed-in', signedInToolNames, 52, 337_529],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
@@ -282,7 +282,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true)).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_934,
+        instructions: 5_989,
       });
     }
   },
@@ -369,6 +369,12 @@ test('study discovery explains assessment and evidence requirements', async () =
     expect(tools.get(name)?.description, name).toContain('explicitly says they are ready');
   }
   expect(tools.get('submit_answer')?.description).toContain('answer.dontKnow');
+  for (const name of ['get_next_activity', 'submit_answer']) {
+    const description = tools.get(name)?.description;
+    expect(description).toContain('A/B/C/D');
+    expect(description).toContain('never ask the learner to scroll back');
+    expect(description).toContain('call submit_answer for the current target');
+  }
   expect(tools.get('update_study_settings')?.description).toContain(
     'running quiz deadlines stay unchanged',
   );

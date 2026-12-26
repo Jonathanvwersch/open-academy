@@ -80,6 +80,8 @@ export function lessonCheckTurn(
     activityId,
     conceptId,
     stage: 'lesson_question',
+    questionNumber: run.points.findIndex((row) => row.id === question.knowledgePointId) + 1,
+    totalQuestions: run.points.length,
     questionType:
       run.pendingPracticeProblem?.id === question.id
         ? 'extra_practice'

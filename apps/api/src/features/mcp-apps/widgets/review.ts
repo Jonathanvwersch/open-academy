@@ -1,9 +1,9 @@
-import { toolError } from './answer-error.js';
+import { optionText } from '@open-academy/engine/api';
+import { hostError, toolError } from './answer-error.js';
 import {
   action,
   answerForm,
   card,
-  errorFeedback,
   listen,
   options,
   payload,
@@ -12,7 +12,7 @@ import {
   sendAnswer,
   status,
 } from './exercise-card.js';
-import { element, rich, stageLabel, ui } from './exercise-copy.js';
+import { element, meta, rich, stageLabel, ui } from './exercise-copy.js';
 import { classify, gradedReview, type Review, reviewFeedback } from './review-data.js';
 import { app } from './shell.js';
 
@@ -38,100 +38,227 @@ function chat(label: string, message: string) {
   return button;
 }
 
-function heading(text: string) {
-  const node = element('strong', text);
-  node.className = 'eyebrow';
-  return node;
+type Grade = NonNullable<ReturnType<typeof gradedReview>>;
+let current: Review | undefined;
+let lapse = false;
+const answered = new Set<string>();
+
+function gradeKey(grade: Grade) {
+  if (grade.attemptId) return grade.attemptId;
+  // Lesson targets identify the continuation, not the problem that was graded.
+  const target = grade.nextReview?.target;
+  return JSON.stringify(target?.kind === 'lesson' ? target : grade);
+}
+
+function title(turn: Review) {
+  const topic = turn.title || (turn.stage === 'lesson_question' ? turn.teaching?.title : undefined);
+  return [turn.stage === 'question' ? 'Review' : 'Lesson', topic].filter(Boolean).join(' · ');
 }
 
 function front(turn: Review, append = false) {
-  const { question, target, title } = turn;
+  current = turn;
+  lapse = false;
+  const { question, target } = turn;
   if (!append) card.replaceChildren();
-  card.append(heading(ui.review));
-  if (title) card.append(rich('p', title));
-  card.append(rich('h2', question.prompt));
-  if (question.code) card.append(element('pre', question.code));
-  const lapse = action("I don't remember", () =>
-    sendAnswer({ target, dontRemember: true }, reveal),
+  card.append(
+    meta(title(turn), turn.questionNumber, turn.totalQuestions),
+    rich('h2', question.prompt),
   );
-  lapse.className = 'lapse';
-  card.append(answerForm(question, ui.submit, target, reveal), lapse);
+  if (question.code) card.append(element('pre', question.code));
+  const form = answerForm(question, ui.submit, target, reveal);
+  const forget = action("I don't remember", () => {
+    lapse = true;
+    void sendAnswer({ target, dontRemember: true }, reveal).finally(() => {
+      if (current === turn) lapse = false;
+    });
+  });
+  forget.className = 'quiet';
+  form.querySelector('footer')?.append(forget);
+  card.append(form);
+}
+
+function stale(turn: Review) {
+  const row = element('div');
+  row.className = 'receipt';
+  const jump = chat('Current question', turn.stage === 'question' ? ui.resumeReview : ui.resume);
+  jump.className = 'quiet';
+  row.append(element('span', `✓ ${title(turn)}`), element('span', 'Answered in chat'), jump);
+  card.replaceChildren(row);
+  current = undefined;
 }
 
 function reveal(result: Result) {
   const data = payload(result);
-  if (
-    !result.isError &&
-    data &&
-    typeof data === 'object' &&
-    'status' in data &&
-    data.status === 'self_check_required'
-  ) {
+  if (result.isError || data?.staleTarget) {
+    const error = toolError(result.content, result.structuredContent);
+    if (current && (error.stale || data?.staleTarget === true)) return stale(current);
+    status.textContent = error.message;
+    return;
+  }
+  if (data?.status === 'self_check_required') {
     status.textContent = ui.selfCheck;
     return;
   }
-  const grade = result.isError ? undefined : gradedReview(data);
-  if (!grade) {
-    const error = result.isError ? toolError(result.content) : undefined;
-    status.textContent = error?.message ?? reviewFeedback(data, result.content) ?? ui.retry;
-    if (error?.stale) {
-      card.replaceChildren(chat(ui.continueChat, ui.resumeReview));
-      return;
-    }
-    if (!card.querySelector('.lapse + button')) card.append(chat(ui.continueChat, ui.resumeReview));
-    return;
+  const grade = gradedReview(data);
+  if (grade) return receipt(grade, current, lapse);
+  if (data?.saved === true) {
+    current = undefined;
+    card.replaceChildren(chat(ui.continueChat, ui.resume));
   }
-  receipt(grade, false);
+  const message = reviewFeedback(data, result.content);
+  status.textContent = message ? hostError(message) : ui.retry;
 }
 
-function receipt(grade: NonNullable<ReturnType<typeof gradedReview>>, topLevel: boolean) {
-  const next = grade.nextReview;
-  const outcome = element('h2', grade.outcome === 'correct' ? ui.correct : ui.incorrect);
-  outcome.dataset.outcome = grade.outcome;
-  card.replaceChildren(heading(topLevel ? ui.saved : ui.review), outcome);
-  if (grade.feedback) card.append(rich('p', grade.feedback));
-  if (grade.correctAnswer)
-    card.append(element('strong', ui.correctAnswer), rich('p', grade.correctAnswer));
-  const solution = grade.solution || (!grade.correctAnswer && grade.exemplar);
-  if (solution && solution !== grade.correctAnswer)
-    card.append(element('strong', ui.solution), rich('p', solution));
-  if (next && topLevel) return front(next, true);
-  if (next) {
-    card.append(action(grade.retryAllowed ? ui.retryReview : ui.nextReview, () => front(next)));
-  } else {
-    card.append(
-      chat(
-        grade.retryAllowed ? ui.retryReview : ui.continue,
-        topLevel ? ui.resume : ui.resumeReview,
-      ),
-    );
+function markChoices(turn: Review, grade: Grade) {
+  const form = card.querySelector('form');
+  if (!form) return false;
+  const choices = element('div');
+  choices.className = 'choices';
+  let marked = false;
+  const answers = grade.correctAnswer?.split('\n').map(optionText);
+  for (const button of form.querySelectorAll<HTMLButtonElement>('button[data-id]')) {
+    const id = button.dataset.id ?? '';
+    const selected =
+      !lapse &&
+      !grade.dontRemember &&
+      !grade.assisted &&
+      button.getAttribute('aria-pressed') === 'true';
+    const option = turn.question.options?.find((choice) => choice.id === id);
+    const correct =
+      grade.answerOptions?.correct?.includes(id) ??
+      answers?.includes(optionText(option?.text ?? '')) ??
+      (grade.outcome === 'correct' && selected);
+    const row = element('div');
+    row.className = 'choice';
+    row.dataset.state = correct ? 'right' : selected ? 'wrong' : 'dim';
+    const badge = button.querySelector('.badge');
+    if (badge && (correct || selected)) {
+      badge.textContent = correct ? '✓' : '×';
+      badge.setAttribute('aria-label', correct ? 'Correct option' : 'Incorrect option');
+    }
+    if (correct) marked = true;
+    row.append(...button.childNodes);
+    choices.append(row);
   }
+  form.replaceWith(choices);
+  return marked;
+}
+
+function schedule(grade: Grade) {
+  const days = Math.round((Date.parse(grade.nextReviewAt ?? '') - Date.now()) / 86400000);
+  if (days > 0) return `Next review in ${days} ${days === 1 ? 'day' : 'days'}`;
+  return grade.outcome === 'incorrect' || days <= 0 ? 'Coming back soon' : 'Review saved';
+}
+
+function receipt(grade: Grade, turn?: Review, forgot = false) {
+  answered.add(gradeKey(grade));
+  current = undefined;
+  const next = grade.nextReview;
+  card.querySelector('.previous')?.remove();
+  const marked = turn?.question.type === 'mc' && markChoices(turn, grade);
+  if (!turn) card.replaceChildren(element('span', ui.saved));
+  else if (turn.question.type !== 'mc') card.querySelector('form')?.remove();
+  const expected = grade.correctAnswer || grade.exemplar;
+  if (!marked && expected && !grade.retryAllowed) {
+    const block = element('div');
+    block.className = 'expected';
+    block.append(element('small', 'Expected answer'), rich('p', expected));
+    card.append(block);
+  }
+  const outcome = forgot || grade.dontRemember || grade.assisted ? 'review' : grade.outcome;
+  const line = element('div');
+  line.className = 'outcome';
+  const heading = element(
+    'h3',
+    outcome === 'review'
+      ? '↺ Marked for review'
+      : outcome === 'correct'
+        ? '✓ Correct'
+        : '× Incorrect',
+  );
+  heading.dataset.outcome = outcome;
+  line.append(heading);
+  if (turn?.stage === 'question') line.append(element('small', schedule(grade)));
+  if (grade.assisted) line.append(element('small', 'Assisted · No credit'));
+  card.append(line);
+  const explanations = new Set([grade.feedback?.trim(), grade.solution?.trim()]);
+  for (const text of explanations) {
+    if (text && text !== expected?.trim()) card.append(rich('p', text));
+  }
+  if (!turn && next) {
+    const previous = element('div');
+    previous.className = 'previous';
+    previous.append(...card.childNodes);
+    card.append(previous);
+    return front(next, true);
+  }
+  const footer = element('footer');
+  footer.append(
+    next
+      ? action(grade.retryAllowed ? 'Try again' : 'Next question', () => front(next))
+      : chat('Finish', ui.resume),
+  );
+  if (turn) {
+    const discuss = chat(
+      'Discuss in chat',
+      `Help me understand this question from ${title(turn)}. “${turn.question.prompt.slice(0, 320)}”`,
+    );
+    discuss.className = 'quiet';
+    footer.append(discuss);
+  }
+  card.append(footer);
 }
 
 status.textContent = ui.loadingReview;
-listen((result) => {
-  try {
-    if (result.isError) throw new Error();
-    const data = payload(result);
-    const grade = gradedReview(data);
-    if (grade) return receipt(grade, true);
-    if (
-      data &&
-      typeof data === 'object' &&
-      'status' in data &&
-      data.status === 'self_check_required'
-    ) {
-      card.replaceChildren(element('p', ui.selfCheck), chat(ui.continueChat, ui.resume));
-      return;
+listen(
+  (result, pending) => {
+    try {
+      const data = payload(result);
+      if (result.isError || data?.staleTarget || data?.status === 'self_check_required') {
+        if (current) return reveal(result);
+        card.replaceChildren(chat(ui.continueChat, ui.resume));
+        status.textContent = result.isError
+          ? toolError(result.content, result.structuredContent).message
+          : ui.selfCheck;
+        return;
+      }
+      const grade = gradedReview(data);
+      if (grade) {
+        if (current && pending) return reveal(result);
+        return receipt(grade);
+      }
+      const activity = classify(data);
+      if (activity.type === 'review') return front(activity.turn);
+      current = undefined;
+      card.replaceChildren(element('span', stageLabel(activity.stage)));
+      if (activity.title) card.append(rich('h2', activity.title));
+      card.append(chat(ui.continueChat, ui.resume));
+    } catch {
+      card.replaceChildren(chat(ui.continueChat, ui.resume));
+      status.textContent = ui.unavailableReview;
     }
-    const activity = classify(data);
-    if (activity.type === 'review') return front(activity.turn);
-    const stage = stageLabel(activity.stage);
-    card.replaceChildren(heading(stage));
-    if (activity.title) card.append(rich('h2', activity.title));
-    card.append(chat(ui.continueChat, ui.resume));
-  } catch {
-    card.replaceChildren(chat(ui.continueChat, ui.resume));
-    status.textContent = errorFeedback(result) ?? ui.unavailableReview;
-  }
-}, ui.unavailableReview);
+  },
+  ui.unavailableReview,
+  (result, busy) => {
+    const data = payload(result);
+    if (result.isError) return false;
+    const grade = gradedReview(data);
+    if (grade) {
+      if (answered.has(gradeKey(grade))) return true;
+      // Lesson notifications have no submitted problem ID. Only the direct RPC
+      // reply is correlated to the pending lesson question.
+      return busy && current?.stage === 'lesson_question';
+    }
+    if (!current || !busy) return false;
+    if (!data) return true;
+    if (data.status === 'self_check_required' || data.staleTarget) return false;
+    // A replay of the original card must not invalidate the in-flight answer.
+    if (typeof data.stage !== 'string') return true;
+    const target = data.target;
+    return (
+      !!target &&
+      typeof target === 'object' &&
+      Object.entries(current.target).every(([key, value]) => Reflect.get(target, key) === value)
+    );
+  },
+);

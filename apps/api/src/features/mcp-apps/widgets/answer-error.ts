@@ -1,4 +1,5 @@
 import { ui } from './exercise-copy.js';
+import { payload } from './payload.js';
 
 export function hostError(error: unknown) {
   const message = error instanceof Error ? error.message : error;
@@ -7,22 +8,24 @@ export function hostError(error: unknown) {
     : ui.failed;
 }
 
-export function toolError(content: unknown) {
+export function toolError(content: unknown, structuredContent?: unknown) {
+  const data = payload({ content, structuredContent });
+  if (data?.staleTarget === true) return { message: ui.stale, stale: true };
+  if (typeof data?.error === 'string' || typeof data?.feedback === 'string')
+    return { message: hostError(data.error ?? data.feedback) };
   const text = Array.isArray(content) && content[0]?.text;
   if (typeof text !== 'string') return { message: ui.failed, host: true };
-  try {
-    const data = JSON.parse(text);
-    if (data?.staleTarget === true) return { message: ui.stale, stale: true };
-    if (typeof data?.error === 'string' || typeof data?.feedback === 'string')
-      return { message: hostError(data.error ?? data.feedback) };
-  } catch {
-    // Hosts can return plain text instead of an Academy error.
-  }
   return { message: hostError(text), host: true };
 }
 
 export function chatAnswer(target: Record<string, unknown>, answer: unknown) {
-  const key = [target.exerciseId, target.itemId, target.activityId, target.expectedAttempt]
+  const key = [
+    target.exerciseId,
+    target.itemId,
+    target.problemId,
+    target.activityId,
+    target.expectedAttempt,
+  ]
     .filter((value) => value !== undefined)
     .join(' · ');
   const value =

@@ -6,11 +6,6 @@ export const ui = {
   activity: 'Study activity',
   resume: 'Continue with my current study activity in chat.',
   resumeReview: 'Continue with my reviews.',
-  nextReview: 'Next review',
-  retryReview: 'Try again',
-  continue: 'Continue',
-  incorrect: 'Incorrect',
-  solution: 'Solution',
   selfCheck: 'Check your answer against the criteria and submit again.',
   unavailable: 'Quiz unavailable. Reopen the lesson quiz in chat.',
   stale:
@@ -20,13 +15,11 @@ export const ui = {
   noTools: 'This host does not support direct answer submission.',
   failed: 'The host could not submit your answer.',
   retry: 'Could not confirm the result. Try again or resume in chat.',
-  progress: 'Quiz progress',
   line: 'Line number',
   answer: 'Your answer',
   ideas: 'Select the ideas you included in your answer',
   multi: 'Select all that apply',
-  submitLast: 'Submit and finish',
-  submit: 'Submit answer',
+  submit: 'Submit',
   selectFirst: 'Select an option first.',
   answerFirst: 'Enter your answer first.',
   positiveLine: 'Enter a positive line number.',
@@ -113,4 +106,15 @@ export const stageLabels = new Map([
 
 export function stageLabel(stage?: string) {
   return stageLabels.get(stage ?? '') ?? ui.activity;
+}
+
+export function meta(title: string, current?: number, total?: number) {
+  const row = element('header');
+  const bar = element('progress');
+  bar.max = total || 1;
+  bar.value = current ?? 0;
+  bar.setAttribute('aria-label', title);
+  row.append(bar, element('span', title));
+  if (current !== undefined && total) row.append(element('span', `${current} / ${total}`));
+  return row;
 }

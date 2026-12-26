@@ -1,3 +1,4 @@
+import { canonicalAnswer } from '../course/serialize.js';
 import { keyPrereqsForPoint } from '../graph/prerequisites.js';
 import { startOfNextCalendarDay } from '../memory/fsrs.js';
 import { calculateCredit } from '../memory/mastery.js';
@@ -7,6 +8,8 @@ import { conditionalPrerequisites } from '../placement/grants.js';
 import { LESSON_STEP_XP, localDateKey } from '../progress/xp.js';
 import type { LessonStore } from '../store/lesson-store.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
+import { correctAnswerDisplay } from './answer-display.js';
+import { answerOptionsFor } from './answer-options.js';
 import { resolveLessonExercise } from './lesson-exercises.js';
 import { listProblemsByPoint } from './lesson-queries.js';
 import { isLessonRetryReady } from './lesson-retry.js';
@@ -292,9 +295,15 @@ export async function answerLessonProblem<S extends PlacementReviewStore>(
         correct: null,
         assisted: true,
       });
-      return { kind: 'explained' as const, solution: exercise.solution };
+      return {
+        kind: 'explained' as const,
+        solution: exercise.solution,
+        correctAnswer: correctAnswerDisplay(exercise),
+        answerOptions: answerOptionsFor(exercise, null, true),
+      };
     }
-    const graded = await host.grade(exercise, input.answer, {
+    const answer = canonicalAnswer(exercise, userId, input.answer);
+    const graded = await host.grade(exercise, answer, {
       random: runtime.random,
       requireAnswer: true,
     });
@@ -316,7 +325,7 @@ export async function answerLessonProblem<S extends PlacementReviewStore>(
       conceptId: exercise.concept,
       dimension: exercise.dimension,
       mode: 'practice',
-      answer: input.answer,
+      answer,
       correct: graded.correct,
       credit,
       hintsUsed: 0,

@@ -98,7 +98,7 @@ test('skill evidence accepts on, spaced and phase, and a later local day can rai
   }
 });
 
-test('submit_answer rejects a display label and grades the option id', async () => {
+test('submit_answer grades displayed letters in learner order and rejects unknown choices', async () => {
   const app = createApp({
     db,
     content: await content,
@@ -126,31 +126,24 @@ test('submit_answer rejects a display label and grades the option id', async () 
   const client = await learner.open();
   try {
     const review = await data(client, 'get_next_activity', { sessionId: session.id });
-    const label = await call(client, 'submit_answer', { target: review.target, answer: 'A' });
-    expect(label.isError).toBe(true);
-    expect(textOf(label)).toContain('Valid option ids:');
-    expect(textOf(label)).toContain('Pass each option');
-    const shown = await call(client, 'submit_answer', { target: review.target, answer: '1' });
-    expect(shown.isError).toBe(true);
-    expect(textOf(shown)).toContain('display label');
+    expect(review).toMatchObject({ questionNumber: 1, totalQuestions: 1 });
+    const choices = review.question.options;
+    expect(choices.map((choice: { label: string }) => choice.label)).toEqual(
+      Array.from('ABCD').slice(0, choices.length),
+    );
+    const invalid = await call(client, 'submit_answer', {
+      target: review.target,
+      answer: 'missing',
+    });
+    expect(invalid.isError).toBe(true);
     expect(
       await db.select().from(attempts).where(eq(attempts.activityId, activity.id)),
     ).toHaveLength(0);
-    const graded = await data(client, 'submit_answer', { target: review.target, answer: 'a' });
-    expect(graded.status).toBe('graded');
-
+    const graded = await data(client, 'submit_answer', { target: review.target, answer: 'A' });
+    expect(graded.answerOptions.selected).toEqual([choices[0].id]);
     const lesson = await data(client, 'study_topic', { topicId: 'vectors', lessonMode: 'check' });
-    const lessonLabel = await call(client, 'submit_answer', {
-      target: lesson.target,
-      answer: lesson.question.options[0].label,
-    });
-    expect(lessonLabel.isError).toBe(true);
-    expect(textOf(lessonLabel)).toContain(lesson.question.options[0].id);
-    const lessonId = await data(client, 'submit_answer', {
-      target: lesson.target,
-      answer: lesson.question.options[0].id,
-    });
-    expect(lessonId.correct === 0 || lessonId.correct === 1).toBe(true);
+    const saved = await data(client, 'submit_answer', { target: lesson.target, answer: 1 });
+    expect(saved.answerOptions.selected).toEqual([lesson.question.options[0].id]);
   } finally {
     await client.close();
   }

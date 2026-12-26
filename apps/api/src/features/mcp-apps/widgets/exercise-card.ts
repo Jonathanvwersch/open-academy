@@ -1,7 +1,11 @@
+import { optionText } from '@open-academy/engine/api';
 import { chatAnswer, hostError, toolError } from './answer-error.js';
 import { type Exercise, submission } from './exercise.js';
 import { element, rich, ui } from './exercise-copy.js';
+import type { Result } from './payload.js';
 import { app, ready } from './shell.js';
+
+export { payload, type Result } from './payload.js';
 
 function requiredElement(selector: string) {
   const node = document.querySelector<HTMLElement>(selector);
@@ -85,8 +89,15 @@ export function answerForm(
   const selected = new Set<string>();
   if (multiple && choices?.length)
     form.append(element('p', question.type === 'explain' ? ui.ideas : ui.multi));
-  for (const choice of choices ?? []) {
-    const button = rich('button', choice.label ? `${choice.label} · ${choice.text}` : choice.text);
+  for (const [index, choice] of (choices ?? []).entries()) {
+    const button = element('button');
+    button.dataset.id = choice.id;
+    const badge = element('span', String.fromCharCode(65 + index));
+    badge.className = 'badge';
+    button.append(
+      badge,
+      rich('span', question.type === 'explain' ? choice.text : optionText(choice.text)),
+    );
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
     button.onclick = () => {
@@ -118,17 +129,18 @@ export function answerForm(
     sendAnswer(call.arguments, receive);
   };
   // Sandboxed hosts may block native submission before firing submit.
-  form.append(action(label, submit));
+  const footer = element('footer');
+  footer.append(action(label, submit));
+  form.append(footer);
   form.onsubmit = (event) => {
     event.preventDefault();
     submit();
   };
   return form;
 }
-export type Result = { structuredContent?: unknown; isError?: boolean; content?: unknown };
 
 export function errorFeedback(result: Result) {
-  if (result.isError) return toolError(result.content).message;
+  if (result.isError) return toolError(result.content, result.structuredContent).message;
 }
 
 export function sendAnswer(
@@ -143,11 +155,20 @@ export function sendAnswer(
       try {
         if (!app.getHostCapabilities()?.serverTools) throw new Error(ui.noTools);
         const result = await app.callServerTool(
-          { name: 'submit_answer', arguments: args },
+          args.dontRemember && args.target.kind === 'lesson'
+            ? {
+                name: 'explain_lesson_problem',
+                arguments: {
+                  activityId: args.target.activityId,
+                  conceptId: args.target.conceptId,
+                  problemId: args.target.problemId,
+                },
+              }
+            : { name: 'submit_answer', arguments: args },
           options,
         );
         if (!result.isError) return { result };
-        const error = toolError(result.content);
+        const error = toolError(result.content, result.structuredContent);
         if (!error.host) return { result };
         message = error.message;
       } catch (error) {
@@ -181,22 +202,22 @@ export function sendAnswer(
   );
 }
 
-export function payload({ structuredContent }: Result) {
-  return structuredContent && typeof structuredContent === 'object' && 'data' in structuredContent
-    ? structuredContent.data
-    : undefined;
-}
-
-export function listen(receive: (result: Result) => void, unavailable: string) {
+export function listen(
+  receive: (result: Result, pending: boolean) => void,
+  unavailable: string,
+  ignore?: (result: Result, busy: boolean) => boolean,
+) {
   const waiting = window.setTimeout(() => {
     status.textContent = unavailable;
   }, options.timeout);
   app.ontoolresult = (result) => {
     window.clearTimeout(waiting);
+    if (ignore?.(result, busy)) return;
+    const pending = busy;
     version++;
     lock(false);
     status.textContent = '';
-    receive(result);
+    receive(result, pending);
   };
   ready.catch(() => {
     status.textContent = unavailable;

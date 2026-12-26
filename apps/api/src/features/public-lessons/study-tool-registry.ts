@@ -1,6 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
-import { onScreenOptions, screenChoices } from '@open-academy/engine/api';
+import { onScreenOptions, optionText, screenChoices } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { withAppUi } from '../mcp-apps/resources.js';
 import type { read } from '../mcp-tool-annotations.js';
@@ -35,8 +35,10 @@ function hasOptionId(option: unknown): option is { id: string } {
 function labeledChoices(value: unknown[], exerciseId: string) {
   if (value.every(hasOptionId)) return screenChoices(value, exerciseId);
   return onScreenOptions(value, exerciseId).map((option, index) => ({
+    ...(option && typeof option === 'object'
+      ? option
+      : { text: typeof option === 'string' ? optionText(option) : option }),
     label: String.fromCharCode(65 + index),
-    ...(option && typeof option === 'object' ? option : { text: option }),
   }));
 }
 

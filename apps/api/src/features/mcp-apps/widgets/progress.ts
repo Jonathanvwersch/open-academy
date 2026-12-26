@@ -1,10 +1,14 @@
 import { action, card, listen, options, payload, request, status } from './exercise-card.js';
-import { element, ui } from './exercise-copy.js';
+import { element, meta, ui } from './exercise-copy.js';
 import { copy, type Summary, summary } from './progress-data.js';
 import { app } from './shell.js';
 
 function render({ heading, metrics, courses, lesson, action: primary }: Summary) {
-  card.replaceChildren(element('h2', heading));
+  const totals = courses?.reduce(
+    ([done, total], course) => [done + course.done, total + course.total] as const,
+    [0, 0] as readonly [number, number],
+  );
+  card.replaceChildren(meta('Progress', totals?.[0], totals?.[1]), element('h2', heading));
   if (metrics) {
     const list = element('dl');
     for (const [label, value] of metrics) {

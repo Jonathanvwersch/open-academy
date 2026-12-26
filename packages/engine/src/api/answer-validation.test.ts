@@ -16,6 +16,7 @@ test.each([
 
 test.each([
   ['mc', 'option-a'],
+  ['mc', 1],
   ['numeric', 0],
   ['code_read', 0],
   ['code_complete', 'return x'],

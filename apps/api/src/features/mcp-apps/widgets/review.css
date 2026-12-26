@@ -1,29 +1,38 @@
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  font-size: 0.78rem;
-  color: var(--color-text-secondary, inherit);
+.previous {
+  display: grid;
+  gap: 0.75rem;
 }
-h2 {
-  font-size: 1.25rem;
-  line-height: 1.4;
+.outcome {
+  border-top: 1px solid var(--border);
+  padding-top: 0.85rem;
 }
-[data-outcome="correct"] {
-  color: var(--color-text-success, light-dark(#166641, #81dfb5));
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
 }
-[data-outcome="incorrect"] {
-  color: var(--color-text-warning, light-dark(#904202, #ffc381));
+[data-state="right"] {
+  background: #28af751a;
+  border-color: #28af7599;
 }
-button:not([aria-pressed]) {
-  margin-top: 0.25rem;
-  background: var(--color-text-primary, CanvasText);
-  color: var(--color-background-primary, Canvas);
+[data-state="wrong"] {
+  background: #d74a4a16;
+  border-color: #db555583;
 }
-button.lapse {
-  background: transparent;
-  border: none;
-  color: var(--color-text-secondary, inherit);
-  font-size: 0.9rem;
-  font-weight: normal;
-  text-decoration: underline;
+[data-state="dim"] {
+  opacity: 0.57;
+}
+[data-state="right"] .badge {
+  background: #14744c;
+  color: white;
+}
+[data-state="wrong"] .badge {
+  background: #ac3333;
+  color: white;
+}
+.expected {
+  border-left: 3px solid #28af75;
+  padding-left: 0.8rem;
+}
+.receipt .quiet {
+  font-size: inherit;
 }

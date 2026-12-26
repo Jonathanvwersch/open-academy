@@ -9,6 +9,7 @@ const turn = z
   .object({
     ...lesson,
     stage: z.literal('lesson_quiz'),
+    title: z.string().nullish(),
     next: z.literal('submit_answer'),
     questionNumber: z.int().positive(),
     totalQuestions: z.int().positive(),

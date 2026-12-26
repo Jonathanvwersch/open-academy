@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { submission } from './widgets/exercise.js';
 import { stageLabel, ui } from './widgets/exercise-copy.js';
+import { payload } from './widgets/payload.js';
 import { classify, gradedReview, reviewFeedback } from './widgets/review-data.js';
 
 const ref = { sessionId: 'session', activityId: 'activity' };
@@ -102,4 +103,30 @@ test('labels known activities and hides unknown stage names', () => {
   expect(stageLabel('read')).toBe('Lesson reading');
   expect(stageLabel('internal_step')).toBe(ui.activity);
   expect(stageLabel()).toBe(ui.activity);
+});
+
+test('reads text-only receipts with empty feedback and isolates the next target', () => {
+  const data = {
+    ...turn,
+    outcome: 'incorrect',
+    saved: true,
+    hasSolution: true,
+    feedback: '',
+    correctAnswer: null,
+    solution: receipt.solution,
+    answerOptions: { correct: ['one'] },
+  };
+  for (const value of [data, { data }]) {
+    const content = [{ type: 'text', text: JSON.stringify(value) }];
+    expect(gradedReview(payload({ content }))).toMatchObject({
+      outcome: 'incorrect',
+      solution: receipt.solution,
+      nextReview: turn,
+    });
+    expect(reviewFeedback(undefined, content)).toBeUndefined();
+    expect(payload({ structuredContent: { data: receipt }, content })).toEqual(receipt);
+  }
+  for (const text of ['<script>', 'null', '[]', '"text"', '{"data":false}']) {
+    expect(payload({ content: [{ text }] })).toBeUndefined();
+  }
 });
