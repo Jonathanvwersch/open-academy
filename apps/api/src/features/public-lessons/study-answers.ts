@@ -31,7 +31,12 @@ const practiceMode = z
   .describe('Use the mode returned in the target.');
 export const target = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('lesson'), ...lesson, problemId: rowId }),
-  z.strictObject({ kind: z.literal('lesson_quiz'), ...lesson, itemId: rowId }),
+  z.strictObject({
+    kind: z.literal('lesson_quiz'),
+    ...lesson,
+    itemId: rowId,
+    revise: z.literal(true).optional(),
+  }),
   z.strictObject({
     kind: z.literal('explain_it'),
     sessionId: rowId,
@@ -74,7 +79,7 @@ const answerSchema = z.union([
       .array(id)
       .max(100)
       .optional()
-      .describe('Rubric IDs the learner selected during self-check.'),
+      .describe('Rubric IDs matched by the written explanation or selected during self-check.'),
   }),
   z.strictObject({
     line: z.int().positive().describe('One-based line containing the problem.'),
@@ -123,7 +128,15 @@ export async function submit(
       );
     case 'lesson_quiz':
       return presentLessonQuiz(
-        learner.answerLessonQuiz({ conceptId: to.conceptId, body: { ...to, answer } }),
+        learner.answerLessonQuiz({
+          conceptId: to.conceptId,
+          body: {
+            activityId: to.activityId,
+            itemId: to.itemId,
+            answer,
+            expectedAnswered: to.revise === true,
+          },
+        }),
         { conceptId: to.conceptId, activityId: to.activityId },
       );
     case 'explain_it':

@@ -255,6 +255,8 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
           } else expect(graded.next).toBe('finish_quiz');
           expect(graded.run).toBeUndefined();
           if (a.questionNumber === 1) {
+            const delayed = await call(x, 'submit_answer', { target: a.target, answer });
+            expect(delayed.isError).toBe(true);
             const edited = await data(x, 'submit_answer', {
               answer,
               target: graded.savedAnswers[0].target,

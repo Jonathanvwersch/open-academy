@@ -103,6 +103,7 @@ export async function lessonOperation(
     answerLessonQuiz: z
       .object({
         itemId: z.string(),
+        expectedAnswered: z.boolean().optional(),
         answer: z.unknown(),
         activityId: z.string().optional(),
         durationMs: z.number().int().nonnegative().optional(),

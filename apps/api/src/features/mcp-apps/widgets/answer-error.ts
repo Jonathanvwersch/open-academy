@@ -18,8 +18,8 @@ export function toolError(content: unknown, structuredContent?: unknown) {
   return { message: hostError(text), host: true };
 }
 
-export function chatAnswer(target: Record<string, unknown>, answer: unknown) {
-  const key = [
+export function attemptKey(target: Record<string, unknown>) {
+  return [
     target.exerciseId,
     target.itemId,
     target.problemId,
@@ -28,6 +28,10 @@ export function chatAnswer(target: Record<string, unknown>, answer: unknown) {
   ]
     .filter((value) => value !== undefined)
     .join(' · ');
+}
+
+export function chatAnswer(target: Record<string, unknown>, answer: unknown) {
+  const key = attemptKey(target);
   const value =
     typeof answer === 'object' && answer !== null && !Array.isArray(answer)
       ? Object.entries(answer)

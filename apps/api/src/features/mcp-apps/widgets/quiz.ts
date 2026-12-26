@@ -23,10 +23,45 @@ function questionCard(turn: Turn) {
     rich('h2', question.prompt),
   );
   if (question.code) card.append(element('pre', question.code));
-  card.append(answerForm(question, ui.submit, target, receive));
+  card.append(answerForm(question, ui.submit, target, receive, () => checkProgress(turn)));
 
   if (turn.feedback) card.append(rich('p', turn.feedback));
   if (turn.saved) status.textContent = ui.saved;
+}
+
+// The host may show the tutor's submit_answer result in a separate review frame.
+function checkProgress(turn: Turn) {
+  const { activityId, conceptId, quizAttemptId } = turn;
+  const check = action('Check quiz status', async () => {
+    check.disabled = true;
+    try {
+      const result = await app.callServerTool(
+        { name: 'get_quiz_status', arguments: { quiz: { kind: 'lesson', activityId, conceptId } } },
+        options,
+      );
+      if (!check.isConnected) return;
+      const data = payload(result);
+      const parsed = quizData.safeParse(data).data;
+      if (result.isError || !parsed || parsed.stage === 'timed') throw new Error();
+      const attempt =
+        parsed.stage === 'summary' ? parsed.run.quiz.last.attemptId : data?.quizAttemptId;
+      if (!quizAttemptId || attempt !== quizAttemptId) {
+        status.textContent = 'Reopen your current quiz in chat.';
+        return;
+      }
+      if (parsed.stage === 'lesson_quiz' && parsed.target.itemId === turn.target.itemId) {
+        status.textContent = 'Still waiting for the tutor. Check again in a moment.';
+        return;
+      }
+      handleResult(result);
+    } catch {
+      if (check.isConnected)
+        status.textContent = 'Could not check the quiz. Try again or resume in chat.';
+    } finally {
+      check.disabled = false;
+    }
+  });
+  card.append(check);
 }
 
 function summaryCard(data: Summary) {
@@ -130,4 +165,4 @@ function receive(result: Result) {
   finish();
 }
 
-listen(receive, ui.unavailable);
+const handleResult = listen(receive, ui.unavailable);

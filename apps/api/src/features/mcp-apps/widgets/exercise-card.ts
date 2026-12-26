@@ -1,8 +1,8 @@
 import { optionText } from '@open-academy/engine/api';
-import { chatAnswer, hostError, toolError } from './answer-error.js';
+import { attemptKey, chatAnswer, hostError, toolError } from './answer-error.js';
 import { type Exercise, submission } from './exercise.js';
 import { element, rich, ui } from './exercise-copy.js';
-import type { Result } from './payload.js';
+import { payload, type Result } from './payload.js';
 import { app, ready } from './shell.js';
 
 export { payload, type Result } from './payload.js';
@@ -17,6 +17,7 @@ export const status = requiredElement('[role=status]');
 export const options = { timeout: 30000 };
 let version = 0;
 let busy = false;
+let gradingTarget: Record<string, unknown> | undefined;
 
 export function action(label: string, click: () => void) {
   const button = element('button', label);
@@ -39,6 +40,7 @@ export async function request<T>(
   message: string,
   send: () => Promise<T>,
   show: (result: T) => void,
+  failure: string = ui.retry,
 ) {
   if (busy) return;
   const current = ++version;
@@ -53,7 +55,8 @@ export async function request<T>(
   } catch {
     if (current !== version) return;
     lock(false);
-    status.textContent = ui.retry;
+    gradingTarget = undefined;
+    status.textContent = failure;
   }
 }
 
@@ -62,6 +65,7 @@ export function answerForm(
   label: string,
   target: Record<string, unknown>,
   receive: (result: Result) => void,
+  onSent?: () => void,
 ) {
   const form = element('form');
   const input =
@@ -81,23 +85,17 @@ export function answerForm(
     }
     form.append(input);
   }
-  const multiple = question.multi || question.type === 'explain';
+  const multiple = question.multi;
   const choices =
-    question.type === 'explain'
-      ? question.rubric?.map(({ id, criterion }) => ({ id, text: criterion, label: '' }))
-      : (question.fix_options ?? question.options);
+    question.type === 'explain' ? undefined : (question.fix_options ?? question.options);
   const selected = new Set<string>();
-  if (multiple && choices?.length)
-    form.append(element('p', question.type === 'explain' ? ui.ideas : ui.multi));
+  if (multiple && choices?.length) form.append(element('p', ui.multi));
   for (const [index, choice] of (choices ?? []).entries()) {
     const button = element('button');
     button.dataset.id = choice.id;
     const badge = element('span', String.fromCharCode(65 + index));
     badge.className = 'badge';
-    button.append(
-      badge,
-      rich('span', question.type === 'explain' ? choice.text : optionText(choice.text)),
-    );
+    button.append(badge, rich('span', optionText(choice.text)));
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
     button.onclick = () => {
@@ -123,6 +121,23 @@ export function answerForm(
     }
     if (question.type === 'debug' && !/^[1-9]\d*$/.test(input.value.trim())) {
       status.textContent = ui.positiveLine;
+      return;
+    }
+    if (question.type === 'explain') {
+      if (busy || gradingTarget) return;
+      const text = `Grade my explanation for the same current question and attempt (${attemptKey(target)}). My answer is\n${input.value.trim()}`;
+      gradingTarget = target;
+      void request(
+        ui.sending,
+        () => app.sendMessage({ role: 'user', content: [{ type: 'text', text }] }, options),
+        (result) => {
+          if (result.isError) throw new Error();
+          lock(true);
+          status.textContent = ui.sentToTutor;
+          onSent?.();
+        },
+        ui.tutorFailed,
+      );
       return;
     }
     const call = submission(target, question, [...selected], input.value);
@@ -210,16 +225,29 @@ export function listen(
   const waiting = window.setTimeout(() => {
     status.textContent = unavailable;
   }, options.timeout);
-  app.ontoolresult = (result) => {
+  const handleResult = (result: Result) => {
     window.clearTimeout(waiting);
-    if (ignore?.(result, busy)) return;
-    const pending = busy;
+    // A replay must not reopen an explanation already sent to chat.
+    const target = gradingTarget && payload(result)?.target;
+    if (
+      gradingTarget &&
+      !result.isError &&
+      target &&
+      typeof target === 'object' &&
+      Object.entries(gradingTarget).every(([key, value]) => Reflect.get(target, key) === value)
+    )
+      return;
+    const pending = busy && !gradingTarget;
+    if (ignore?.(result, pending)) return;
+    gradingTarget = undefined;
     version++;
     lock(false);
     status.textContent = '';
     receive(result, pending);
   };
+  app.ontoolresult = handleResult;
   ready.catch(() => {
     status.textContent = unavailable;
   });
+  return handleResult;
 }

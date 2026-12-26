@@ -402,7 +402,7 @@ The session keeps the context above the current part and links to that part's le
 
 The connected AI continues a saved Explain it response and closes the study activity after a passed quiz. When it resumes an older lesson with both saved, it can close the activity without grading again or awarding more XP.
 
-The connected AI gets the current question and one upcoming question for an open lesson quiz. Saving or editing an answer returns the updated pair. The quiz grades the answers when the learner finishes it.
+The connected AI gets the current question and one upcoming question for an open lesson quiz. Use the question target only for the first answer. To change a saved answer, use its target from `savedAnswers`. Saving or editing an answer returns the updated pair. The quiz grades the answers when the learner finishes it.
 
 When a learner asks the connected AI to hold a lesson question, Academy saves the hold on that question without saving an answer. The connected AI needs the learner's explicit permission to submit an answer or record assistance after the hold. The learner can still answer directly in the app.
 

@@ -159,21 +159,22 @@ test('quiz follow-up buffers across separate review activities and confirms the 
 });
 
 test('a self-check and partial explanation keep the same question active until the learner finishes it', async () => {
-  const { client, sessionId, attemptsForActivity } = await startReview([
-    'sl-explain-setup',
-    'sl-check-target',
-  ]);
+  const ids = ['sl-explain-setup', 'sl-check-target'];
+  const { client, sessionId, attemptsForActivity } = await startReview(ids);
   try {
     const first = await data(client, 'get_next_activity', { sessionId });
     expect(first.upNext).toMatchObject({
       canPresentWhileSaving: false,
       canPresentWithFullSelfCheck: true,
     });
+    expect(first.question.rubric[0]).toMatchObject({ id: 'r1', criterion: expect.any(String) });
+    expect(JSON.stringify(first.question)).not.toMatch(/"(exemplar|solution|answer)":/);
     const text = 'Delivery distance is the input and delivery time is the target.';
     const selfCheck = await data(client, 'submit_answer', {
       target: first.target,
       answer: { text },
     });
+    expect(selfCheck.rubric[0]).toMatchObject({ id: 'r1', criterion: expect.any(String) });
     expect(selfCheck.status).toBe('self_check_required');
     expect(selfCheck.question).toBeUndefined();
     expect(await attemptsForActivity()).toHaveLength(0);
@@ -202,10 +203,8 @@ test('a self-check and partial explanation keep the same question active until t
 });
 
 test('a fully self-checked review answer advances directly to the buffered question', async () => {
-  const { client, sessionId, attemptsForActivity } = await startReview([
-    'sl-explain-setup',
-    'sl-check-target',
-  ]);
+  const ids = ['sl-explain-setup', 'sl-check-target'];
+  const { client, sessionId, attemptsForActivity } = await startReview(ids);
   try {
     const first = await data(client, 'get_next_activity', { sessionId });
     expect(first.upNext.canPresentWithFullSelfCheck).toBe(true);

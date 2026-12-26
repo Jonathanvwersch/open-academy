@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { mount, result } from './mcp-host';
+import { explanationTests } from './mcp-explanations';
+import { chat, mount, result, submission } from './mcp-host';
 
 import {
   grade,
@@ -11,15 +12,12 @@ import {
   solution,
 } from './mcp-widget-fixtures';
 
-function submission(target: object, answer: object) {
-  return {
-    method: 'tools/call',
-    params: { name: 'submit_answer', arguments: { target, ...answer } },
-  };
-}
-
 test.afterEach(async ({ page }) => {
   expect(await page.pageErrors()).toEqual([]);
+});
+
+test.describe('Explanation cards', () => {
+  explanationTests();
 });
 
 for (const transparent of [false, true]) {
@@ -181,10 +179,6 @@ test('Review retires an already answered card without resubmitting', async ({ pa
     .poll(calls)
     .toEqual([submission(review.target, { answer: 'opt-91' }), chat('Continue with my reviews.')]);
 });
-
-function chat(text: string) {
-  return { method: 'ui/message', params: { role: 'user', content: [{ type: 'text', text }] } };
-}
 
 for (const widget of ['review', 'quiz'] as const) {
   const turn = widget === 'review' ? review : quiz;
