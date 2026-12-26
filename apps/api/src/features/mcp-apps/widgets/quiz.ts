@@ -132,7 +132,13 @@ function summaryCard(data: Summary) {
 }
 
 function receive(result: Result) {
-  const parsed = quizData.safeParse(payload(result));
+  const response = payload(result);
+  if (!result.isError && response?.status === 'self_check_required') {
+    card.replaceChildren();
+    status.textContent = ui.gradingExplanation;
+    return;
+  }
+  const parsed = quizData.safeParse(response);
   if (result.isError || !parsed.success) {
     const feedback = errorFeedback(result);
     if (feedback) {

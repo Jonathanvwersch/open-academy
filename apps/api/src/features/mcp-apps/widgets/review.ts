@@ -98,7 +98,9 @@ function reveal(result: Result) {
     return;
   }
   if (data?.status === 'self_check_required') {
-    status.textContent = ui.selfCheck;
+    current = undefined;
+    card.replaceChildren();
+    status.textContent = ui.gradingExplanation;
     return;
   }
   const grade = gradedReview(data);
@@ -217,12 +219,13 @@ listen(
   (result, pending) => {
     try {
       const data = payload(result);
-      if (result.isError || data?.staleTarget || data?.status === 'self_check_required') {
+      if (data?.status === 'self_check_required') return reveal(result);
+      if (result.isError || data?.staleTarget) {
         if (current) return reveal(result);
         card.replaceChildren(chat(ui.continueChat, ui.resume));
         status.textContent = result.isError
           ? toolError(result.content, result.structuredContent).message
-          : ui.selfCheck;
+          : ui.stale;
         return;
       }
       const grade = gradedReview(data);

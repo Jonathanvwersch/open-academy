@@ -74,12 +74,17 @@ const answerSchema = z.union([
   z.number(),
   z.array(id).max(100),
   z.strictObject({
-    text: z.string().max(8000).describe('The learner’s explanation.'),
+    text: z
+      .string()
+      .max(8000)
+      .describe('The learner’s original explanation. Include metCriteria on the first call.'),
     metCriteria: z
       .array(id)
       .max(100)
       .optional()
-      .describe('Rubric IDs matched by the written explanation or selected during self-check.'),
+      .describe(
+        'You must grade the explanation against question.rubric yourself. Send matched rubric IDs on the first submit_answer call or [] if none match. Never ask the learner to check off items on a card.',
+      ),
   }),
   z.strictObject({
     line: z.int().positive().describe('One-based line containing the problem.'),
@@ -93,7 +98,7 @@ const submission = z.union([
   }),
 ]);
 export const answer = submission.describe(
-  'Use the option ID mapped from A/B/C/D (or an array of option IDs for multi-select), a number or expression, {line,fixId}, or {text,metCriteria?} for an explanation. Only for placement, send an object with dontKnow set to true when the learner explicitly says they do not know.',
+  'Use the option ID mapped from A/B/C/D (or an array of option IDs for multi-select), a number or expression, {line,fixId}, or {text,metCriteria} for an explanation. Grade it yourself and include matched rubric IDs or [] on the first call. Only for placement, send an object with dontKnow set to true when the learner explicitly says they do not know.',
 );
 export async function submit(
   learner: EngineLearner,
