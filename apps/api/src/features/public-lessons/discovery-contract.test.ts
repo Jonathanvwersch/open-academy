@@ -265,13 +265,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(await unfiltered('signed-in', mode)).toEqual(full);
     expect(full.list.tools).toHaveLength(61);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 366_137 : 366_282,
-      tools: 366_127,
-      instructions: 5_986,
+      result: mode === 'legacy' ? 366_829 : 366_974,
+      tools: 366_819,
+      instructions: 5_992,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 49, 329_540],
-      ['signed-in', signedInToolNames, 52, 339_659],
+      ['guest', guestToolNames, 49, 330_232],
+      ['signed-in', signedInToolNames, 52, 340_351],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
@@ -282,7 +282,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true)).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_986,
+        instructions: 5_992,
       });
     }
   },
@@ -372,8 +372,26 @@ test('study discovery explains assessment and evidence requirements', async () =
     expect(tools.get(name)?.description, name).toContain('explicitly says they are ready');
   }
   expect(tools.get('submit_answer')?.description).toContain('answer.dontKnow');
-  expect(tools.get('submit_answer')?.description).toContain('question.rubric');
-  expect(tools.get('submit_answer')?.description).toContain('answer.metCriteria');
+  const submit = tools.get('submit_answer');
+  for (const copy of [
+    instructions,
+    tools.get('get_next_activity')?.description,
+    submit?.description,
+  ]) {
+    expect(copy).toContain('question.rubric');
+    expect(copy).toContain('On the first submit_answer call');
+    expect(copy).toContain('answer.metCriteria or [] if none match');
+    expect(copy).toContain('Never ask the learner to check off rubric items on a card');
+  }
+  const answer = submit?.inputSchema.properties?.answer as {
+    description: string;
+    anyOf: { properties?: { metCriteria?: { description: string } } }[];
+  };
+  expect(answer.description).toContain('{text,metCriteria}');
+  const criteria = answer.anyOf.find((item) => item.properties?.metCriteria);
+  expect(criteria?.properties?.metCriteria?.description).toContain(
+    'Send matched rubric IDs on the first submit_answer call or [] if none match',
+  );
   for (const name of widgets.keys()) {
     const description = tools.get(name)?.description;
     expect(description, name).toContain('at most one short sentence');

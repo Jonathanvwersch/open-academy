@@ -90,7 +90,7 @@ export function lessonCheckTurn(
           ? 'application_check'
           : 'step_check',
     stepProgress: run.points.find(({ id }) => id === question.knowledgePointId),
-    tutoring: tutoring('lesson'),
+    tutoring: tutoring('lesson', question.exercise.type),
     teaching: point && { id: point.id, title: point.title },
     submissionHeld: question.mcpSubmissionHeld ?? false,
     question: question.exercise,
@@ -111,7 +111,7 @@ export async function presentQuiz(operation: Promise<EngineResult>): Promise<Eng
     ),
     ...(quiz.question && !quiz.expired
       ? {
-          tutoring: tutoring('timed_quiz'),
+          tutoring: tutoring('timed_quiz', quiz.question.exercise.type),
           target: {
             kind: 'timed_quiz',
             quizId: quiz.id,

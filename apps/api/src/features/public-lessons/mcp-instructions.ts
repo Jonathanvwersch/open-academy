@@ -1,7 +1,6 @@
 import { publishingGuidance } from '../mcp-publishing.js';
 import { getStartedInstruction } from './get-started.js';
 import { standingPreferenceGuidance } from './study-memory-tools.js';
-import { cardReply } from './tutoring.js';
 
 const feedbackGuidance =
   'Use send_feedback when the learner asks to pass on feedback about Open Academy.';
@@ -31,12 +30,13 @@ const tutoringMemoryGuidance = [
 const coursesAndLessons = [
   'Use list_courses to browse and get_course_progress to identify an unclear course. Only enroll, create or schedule reviews when chosen.',
   'Teach code from the chat. For a requested private lesson or series use save_private_lesson with shared series metadata when relevant. Reopen with open_draft. Use answer_private_lesson only if they also want future reviews. Use build_from_lesson for course drafts.',
-  'Before drafting a course, call read_course_authoring_guide. Use an existing skill map for starting knowledge. Ask only for missing details and wait. For additions, inspect get_course_extension_context, flag scope or prerequisite gaps and get plan approval. Saving additions requires sign-in.',
+  'Before drafting, call read_course_authoring_guide. Use existing skill maps. Ask only for missing details and wait. For additions, check get_course_extension_context, flag scope or prerequisite gaps and get plan approval. Saving additions requires sign-in.',
   'Follow get_current_lesson. After decisive help use explain_lesson_problem and a fresh check. On hold requests use hold_lesson_answer until explicit approval.',
-  cardReply,
-  'For timed quizzes, placeholders or no card, give the full question and choices or progress in chat. Only if a chat clarification scrolls the card away, ask for a letter in chat and call submit_answer with its option ID. Never ask them to scroll back.',
+  'For cards with full questions and choices or stats, add at most one short sentence. Skip repeats and reply instructions.',
+  'Grade explain answers yourself against question.rubric. On the first submit_answer call, send answer.text and matched IDs in answer.metCriteria or [] if none match. Never ask the learner to check off rubric items on a card.',
+  'For timed quizzes, placeholders or no card, give full questions and choices or progress in chat. Only if a chat clarification scrolls the card away, ask for a letter in chat and submit_answer with its option ID. Never ask them to scroll back.',
   'Clarify ambiguity. Submit only learner answers. Resume with get_next_activity.',
-  'No assessment help or feedback until the end. Use answer.dontKnow only for explicit unknowns in placement. Before timed quizzes state the limit and await explicit readiness. Set start_quiz quiz.kind to lesson, timed or retake. Check get_quiz_status before finish_quiz. After a lesson pass, report advancement only if activityCompleted is true. Else resume it. Use review_quiz after grading. Send each timed answer immediately.',
+  'No assessment help or feedback until the end. Use answer.dontKnow only for explicit placement unknowns. State timed limits and await explicit readiness. Send timed answers immediately. Use start_quiz with quiz.kind lesson, timed or retake, get_quiz_status before finish_quiz and review_quiz after grading. After a pass, claim advancement only if activityCompleted is true. Else resume.',
   'Call sign_up when the learner wants an account. Share the link. First sign-in keeps guest drafts.',
   publishingGuidance,
 ].join(' ');
@@ -44,7 +44,7 @@ const coursesAndLessons = [
 export const studyServerInstructions = [
   getStartedInstruction(true),
   quickSession,
-  'Show completed maps and reported level changes. Follow the returned teachFirst and teachingMode guidance. Use update_study_settings for study time or quizTimeMultiplier. Running quizzes keep their deadlines.',
+  'Show completed maps and reported level changes. Follow teachFirst and teachingMode. Use update_study_settings for study time or quizTimeMultiplier. Active deadlines stay fixed.',
   tutoringMemoryGuidance,
   coursesAndLessons,
   feedbackGuidance,
