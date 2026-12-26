@@ -12,7 +12,7 @@ import { listDrafts } from './draft-list.js';
 import { guestPublishMessage } from './guest-access.js';
 import { refreshSeriesSkills, skillDiagnostics, snapshot } from './lesson-diagnostics.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
-import { missedPrivateLessonFeedback, privateLessonDueAt } from './private-lesson-review.js';
+import { privateLessonDueAt, privateLessonFeedback } from './private-lesson-review.js';
 import {
   loadOpenPrivateLessons,
   loadSeriesLessons,
@@ -281,12 +281,13 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
         )
         .returning({ id: courseDrafts.id });
       if (!changed.length) throw new DraftError('The question has changed. Reopen this lesson.');
+      const feedback = privateLessonFeedback(correct, question.feedback);
       if (!correct) {
         return {
           id,
           revision,
           correct,
-          feedback: missedPrivateLessonFeedback(question.feedback),
+          feedback,
           dueAt,
           retry: true,
           ...privateLessonTurn(lesson, id, revision, attempt),
@@ -304,7 +305,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
         id,
         revision,
         correct,
-        feedback: question.feedback,
+        feedback,
         dueAt,
         ...(finished
           ? {

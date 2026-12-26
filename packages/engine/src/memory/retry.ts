@@ -11,3 +11,11 @@ export function attemptAllowsRetry(attempt: {
     ((attempt.mode === 'practice' || attempt.mode === 'review') && feedback?.followUp === true)
   );
 }
+
+export function attemptFeedback(retryAllowed: boolean, type: string | undefined, feedback: string) {
+  // Authored option and common-wrong feedback can contain the entire solution.
+  // Explanation graders give individual coaching alongside the self-check rubric.
+  return retryAllowed && type !== 'explain'
+    ? 'Review the question and try again. Ask for a hint if you need one.'
+    : feedback;
+}

@@ -7,7 +7,7 @@ import { answerDisplay } from '../lessons/answer-display.js';
 import { answerOptionsFor } from '../lessons/answer-options.js';
 import { initialLearnProgress } from '../lessons/initial-learn-progress.js';
 import { readLessonReviewStatus } from '../lessons/run-state.js';
-import { attemptAllowsRetry } from '../memory/retry.js';
+import { attemptAllowsRetry, attemptFeedback } from '../memory/retry.js';
 import { withReviewTopics } from '../planner/home-plan.js';
 import { attemptedExerciseIdsByActivity } from '../planner/review-topics.js';
 import type { SessionPreferences } from '../planner/session-budget.js';
@@ -148,7 +148,11 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
           ...(typeof feedback.xpAwarded === 'number' ? { xpAwarded: feedback.xpAwarded } : {}),
           ...(followUp ? { followUp: true } : {}),
           ...(answerOptions ? { answerOptions } : {}),
-          feedback: (feedback.message ?? '') as string,
+          feedback: attemptFeedback(
+            retryAllowed,
+            exercise?.type,
+            (feedback.message ?? '') as string,
+          ),
           rubric: feedback.rubric as NonNullable<SessionActivity['lastAttempt']>['rubric'],
           ...(!answerWithheld
             ? {

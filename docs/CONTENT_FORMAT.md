@@ -66,6 +66,8 @@ concepts:
     status: authored | stub       # stub = graph node with placement probes only; no lesson or practice
 ```
 
+On a concept, `prereqs` is an optional array of objects and defaults to `[]`. Each object requires `id`, a concept ID string in kebab-case. The optional `strength` string must be `hard` or `soft` and defaults to `hard`. No other fields are allowed. A bare ID string is invalid.
+
 On a concept, `related` is an array of concept ID strings (`string[]`). Use `[other-concept-id]` for one link or `[]` for none. Objects are invalid.
 
 Concepts are core unless they set `supplemental: true`. A supplemental topic cannot be a direct or transitive hard prerequisite of a core topic; the content checker reports the core topic, supplemental ancestor and prerequisite chain. Soft prerequisites do not count.
@@ -86,6 +88,8 @@ avoid: []   # optional prose replacements
 The loader requires `notation.yaml` whenever the pack has concepts. Each term has an `id`, `label`, `match` regexes, and `introduced_by` topic IDs. A course that does not use maths notation can keep `terms: []`.
 
 ## content/lessons/<concept-id>.yaml  (required for authored concepts)
+
+**A knowledge-point title must not contain `$`.** Use plain text such as `Exponential growth` for `knowledge_points[].title`. Put formulas in `explain` or `worked`.
 
 Authored lessons must use `version: 3` and `knowledge_points`. A `version: 1` lesson with `blocks` fails validation with `authored lessons must use knowledge_points`.
 

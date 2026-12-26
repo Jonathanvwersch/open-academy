@@ -15,7 +15,7 @@ import type { Activity, Session as StoredSession } from '../store/session-store.
 import { hintsSincePreviousAttempt } from './hint-evidence.js';
 import { calculateCredit } from './mastery.js';
 import { applyMastery } from './mastery-service.js';
-import { attemptAllowsRetry } from './retry.js';
+import { attemptAllowsRetry, attemptFeedback } from './retry.js';
 import {
   completeReviewActivity,
   type ReviewScheduler,
@@ -230,6 +230,7 @@ async function recordGradedExerciseAttempt(
     ((input.mode === 'practice' && grade.correct === 0) ||
       ((input.mode === 'practice' || input.mode === 'review') && followUp));
   const answerWithheld = retryAllowed;
+  const feedback = attemptFeedback(retryAllowed, exercise.type, grade.feedback);
   const now = runtime.now();
   const attemptId = runtime.newId();
   const gradedBy = grade.gradedBy ?? 'deterministic';
@@ -270,7 +271,7 @@ async function recordGradedExerciseAttempt(
     attemptNo,
     gradedBy,
     feedback: {
-      message: grade.feedback,
+      message: feedback,
       status: 'graded',
       ...explanationAward,
       ...(grade.yourAnswer !== undefined ? { yourAnswer: grade.yourAnswer } : {}),
@@ -458,6 +459,7 @@ async function recordGradedExerciseAttempt(
       : {}),
     mastery: masteryResult,
     retryAllowed,
+    feedback,
     activityCompleted,
     step,
     followUp,
