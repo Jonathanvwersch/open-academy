@@ -245,6 +245,7 @@ export function buildProgressSubjects(
 }
 
 type ProgressRead = {
+  activeCourseId?: string | null;
   userId: string;
   content: ContentIndex;
   timeZone: string;
@@ -276,7 +277,19 @@ async function progressInputs(store: CourseStore, input: ProgressRead) {
 }
 
 export async function readProgressSummary(store: CourseStore, input: ProgressRead) {
-  return buildProgressSummary(await progressInputs(store, input));
+  const summary = buildProgressSummary(await progressInputs(store, input));
+  const selected = input.activeCourseId;
+  if (selected) {
+    for (const subject of summary.subjects) {
+      const current = subject.courses.find((course) => course.id === selected);
+      if (!current) continue;
+      current.current = true;
+      subject.courses.sort((a, b) => Number(b === current) - Number(a === current));
+      summary.subjects.sort((a, b) => Number(b === subject) - Number(a === subject));
+      break;
+    }
+  }
+  return summary;
 }
 
 export async function readProgress(store: CourseStore, input: ProgressRead) {

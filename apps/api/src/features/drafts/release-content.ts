@@ -5,11 +5,11 @@ import {
   scopePublishedContent,
 } from '@open-academy/engine/node';
 import { enrollForStudy } from '@open-academy/engine/store';
-import { and, eq, or } from 'drizzle-orm';
+import { and, eq, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { drizzleLearnerStore } from '../../db/learner-store.js';
-import { courseReleases } from '../../db/schema.js';
+import { courseDrafts, courseReleases } from '../../db/schema.js';
 import { DraftError } from './library.js';
 
 export const releaseReference = z.object({
@@ -109,4 +109,63 @@ export async function enrollPublishedCourse(
     scopePublishedContent(index, releasePrefix(ref)),
   );
   return { ...selection, courseId: enrolledId, path: `/courses/${enrolledId}` };
+}
+
+// Scope aliases to actual enrollments, not every sibling course loaded with a release.
+export async function resolvePublishedSelection(
+  db: Database,
+  userId: string,
+  enrolled: string[],
+  requested: string,
+) {
+  if (enrolled.includes(requested)) return { courseId: requested };
+  const matches = new Set(
+    enrolled.filter((id) => id.replace(releaseCoursePrefix, '') === requested),
+  );
+  const owned = await db
+    .select({
+      id: courseReleases.draftId,
+      version: courseReleases.version,
+      // Only course manifests are needed, even for authors with many versions.
+      files: sql<Record<string, string>>`(
+        select jsonb_object_agg(key, value) from jsonb_each(${courseReleases.files})
+        where key = 'curriculum.yaml' or key like 'courses/%.yaml'
+      )`.mapWith(courseReleases.files),
+    })
+    .from(courseReleases)
+    .innerJoin(courseDrafts, eq(courseDrafts.id, courseReleases.draftId))
+    .where(eq(courseDrafts.userId, userId));
+  for (const release of owned) {
+    const prefix = releasePrefix(release);
+    // Releases were validated on publication. Their lesson files are omitted here.
+    for (const course of parseCourses(release.files ?? {}, { validate: false }).courses) {
+      const id = prefix + course.id;
+      if (id === requested || course.id === requested) matches.add(id);
+    }
+  }
+  if (!matches.has(requested) && matches.size > 1) {
+    return {
+      status: 400 as const,
+      body: {
+        error: `Several courses match. Choose a full courseId from ${[...matches].sort().join(', ')}.`,
+      },
+    };
+  }
+  const courseId = matches.has(requested) ? requested : [...matches][0];
+  if (!courseId) return { status: 404 as const, body: { error: 'Unknown course' } };
+  if (enrolled.includes(courseId)) return { courseId };
+
+  // Choosing a preference must not enroll the author without an explicit request.
+  const ref = releaseCoursePrefix.exec(courseId);
+  if (!ref) return { status: 404 as const, body: { error: 'Unknown course' } };
+  await drizzleLearnerStore(db).patchSettings(userId, { activeCourseId: courseId });
+  return {
+    status: 200 as const,
+    body: {
+      courseId,
+      next: 'enroll_published_course',
+      arguments: { id: ref[1], version: Number(ref[2]), courseId: courseId.slice(ref[0].length) },
+      nextStep: 'Call enroll_published_course to start studying this course.',
+    },
+  };
 }

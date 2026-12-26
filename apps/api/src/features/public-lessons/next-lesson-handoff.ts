@@ -28,10 +28,8 @@ export function nextAuthoredLesson(detail: {
   foundations?: Topic[];
   units?: Array<{ topics?: Topic[] }>;
 }): { conceptId: string; title: string } | undefined {
-  const topics = [
-    ...(detail.foundations ?? []),
-    ...(detail.units ?? []).flatMap((unit) => unit.topics ?? []),
-  ];
+  // Foundations are prerequisites from other courses. Only units belong to this course.
+  const topics = (detail.units ?? []).flatMap((unit) => unit.topics ?? []);
   const next = topics.find(
     (topic) =>
       topic.conceptId && topic.title && topic.hasLesson !== false && topic.status !== 'complete',
@@ -183,11 +181,10 @@ export async function chooseActiveCourse(
   await l.today();
   const catalog = await l.courseCatalog();
   const subjects = (catalog.body as CourseCatalogPayload)?.subjects;
-  if (
-    subjects?.some((subject) =>
-      subject.courses.some((course) => course.id === body.courseId && course.startNeeded),
-    )
-  ) {
+  const selected = subjects
+    ?.flatMap((subject) => subject.courses)
+    .find((course) => course.id === body.courseId);
+  if (selected?.startNeeded) {
     return {
       ...result,
       body: {
@@ -202,7 +199,7 @@ export async function chooseActiveCourse(
   return courseSelectionResult(
     l,
     body.courseId,
-    result,
+    selected?.status === 'completed' ? { ...result, body: { ...body, completed: true } } : result,
     'Call get_next_activity now to start or resume studying this course.',
   );
 }

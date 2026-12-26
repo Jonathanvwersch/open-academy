@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, lte, type SQL, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, gte, lt, lte, type SQL, sql } from 'drizzle-orm';
 import type { Context, Hono } from 'hono';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
@@ -16,16 +16,38 @@ export function registerAdminEvents(app: Hono<ApiEnv>, db: Database) {
 async function adminEvents(context: Context<ApiEnv>, db: Database) {
   const denied = statsDenied(context);
   if (denied) return denied;
-  const window = statsWindow(
-    context.req.query('since'),
-    context.req.query('until'),
-    context.req.query('hours'),
-  );
+  const { before, after, since: lower, until: upper, cursor } = context.req.query();
+  if (
+    (before !== undefined && upper !== undefined) ||
+    (after !== undefined && lower !== undefined)
+  ) {
+    return context.json({ error: 'Use only one lower and one upper time bound.' }, 400);
+  }
+  for (const bound of [before, after]) {
+    if (bound !== undefined && !z.iso.datetime({ offset: true }).safeParse(bound).success)
+      return context.json({ error: 'Use an ISO timestamp for before or after.' }, 400);
+  }
+  const window = statsWindow(lower ?? after, upper ?? before, context.req.query('hours'));
   if ('error' in window) return context.json({ error: window.error }, 400);
   const filters = eventFilters(context);
   if ('error' in filters) return context.json({ error: filters.error }, 400);
   const { since, until } = window;
-  const conditions: SQL[] = [gte(mcpEvents.createdAt, since), lte(mcpEvents.createdAt, until)];
+  const conditions: SQL[] = [
+    after ? gt(mcpEvents.createdAt, since) : gte(mcpEvents.createdAt, since),
+    before ? lt(mcpEvents.createdAt, until) : lte(mcpEvents.createdAt, until),
+  ];
+  if (cursor !== undefined) {
+    const parsed = z
+      .tuple([z.iso.datetime({ precision: 6 }), z.uuid()])
+      .safeParse(cursor.split('~'));
+    if (!parsed.success || parsed.data[0].startsWith('0000-'))
+      return context.json({ error: 'Invalid event cursor.' }, 400);
+    const [timestamp, id] = parsed.data;
+    const comparison = filters.order === 'asc' ? sql`>` : sql`<`;
+    conditions.push(
+      sql`(${mcpEvents.createdAt}, ${mcpEvents.id}) ${comparison} (${timestamp}::timestamptz, ${id}::uuid)`,
+    );
+  }
   if (filters.userId) conditions.push(eq(mcpEvents.userId, filters.userId));
   if (filters.toolName) conditions.push(eq(mcpEvents.toolName, filters.toolName));
   if (filters.endpoint) conditions.push(eq(mcpEvents.endpoint, filters.endpoint));
@@ -39,6 +61,8 @@ async function adminEvents(context: Context<ApiEnv>, db: Database) {
     .select({
       id: mcpEvents.id,
       createdAt: mcpEvents.createdAt,
+      // Preserve Postgres microseconds across page boundaries.
+      cursorTime: sql<string>`to_char(${mcpEvents.createdAt} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
       endpoint: mcpEvents.endpoint,
       method: mcpEvents.method,
       rpcMethod: mcpEvents.rpcMethod,
@@ -64,8 +88,9 @@ async function adminEvents(context: Context<ApiEnv>, db: Database) {
     .leftJoin(users, eq(users.id, mcpEvents.userId))
     .where(and(...conditions))
     .orderBy(direction(mcpEvents.createdAt), direction(mcpEvents.id))
-    .limit(filters.limit);
-  const events = rows.map((row) => ({
+    .limit(filters.limit + 1);
+  const last = rows.length > filters.limit ? rows[filters.limit - 1] : undefined;
+  const events = rows.slice(0, filters.limit).map((row) => ({
     id: row.id,
     createdAt: iso(row.createdAt),
     endpoint: row.endpoint,
@@ -88,6 +113,7 @@ async function adminEvents(context: Context<ApiEnv>, db: Database) {
   return context.json({
     window: { since: since.toISOString(), until: until.toISOString() },
     count: events.length,
+    ...(last ? { nextCursor: `${last.cursorTime}~${last.id}` } : {}),
     events,
   });
 }

@@ -98,7 +98,15 @@ export async function runEngineOperation(
           content,
           timeZone: request.timeZone,
           now: request.now,
-          studyCourseIds: () => repo.studyCourseIds(content),
+          studyCourseIds: async () => {
+            const active = await repo.studyCourseIds(content);
+            if (operation.kind === 'progress') return active;
+            // The planner retires completed courses, but their work still counts.
+            return (await repo.courseEnrollments())
+              .filter(({ status }) => status !== 'paused')
+              .map(({ courseId }) => courseId);
+          },
+          activeCourseId: operation.kind === 'progressSummary' ? await repo.activeCourseId() : null,
         }),
       );
     }

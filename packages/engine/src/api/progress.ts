@@ -15,6 +15,7 @@ export type ProgressMasteryState =
   | 'retained';
 
 export interface ProgressCoursePayload {
+  current?: boolean;
   id: string;
   title: string;
   topicsDone: number;

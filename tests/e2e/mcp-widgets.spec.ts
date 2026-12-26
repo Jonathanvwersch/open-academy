@@ -394,11 +394,13 @@ test('Progress shows one total and gives mastery counts context', async ({ page 
   await expect(frame.getByText('0 / 37', { exact: true })).toHaveCount(1);
   await expect(frame.getByText('1 independent concept', { exact: true })).toBeVisible();
   await expect(frame.getByRole('progressbar')).toHaveAttribute('value', '0');
-  const second = { title: 'Geometry', topicsDone: 4, topicsTotal: 8 };
-  await notify({ subjects: [{ courses: [course, second] }], topicsDone: 4, topicsTotal: 45 });
-  await expect(frame.locator('header span')).toHaveText(['Progress · All courses', '4 / 45']);
-  await expect(frame.getByText('4 / 45', { exact: true })).toHaveCount(1);
-  await expect(frame.getByRole('progressbar', { name: 'Geometry' })).toHaveAttribute('value', '4');
+  const id = 'published-12345678-1234-4123-a123-123456789abc-2--geometry';
+  const second = { id, title: 'Geometry', topicsDone: 8, topicsTotal: 8 };
+  await notify({ subjects: [{ courses: [course, second] }], topicsDone: 8, topicsTotal: 45 });
+  await expect(frame.locator('header span')).toHaveText(['Progress · All courses', '8 / 45']);
+  await expect(frame.getByText('8 / 45', { exact: true })).toHaveCount(1);
+  await expect(frame.getByRole('progressbar', { name: 'Geometry' })).toHaveAttribute('value', '8');
+  await expect(frame.getByText(id)).toHaveCount(0);
 });
 
 test('Review shows the saved schedule and expected free recall answer', async ({ page }) => {

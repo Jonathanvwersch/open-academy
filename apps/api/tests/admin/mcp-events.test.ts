@@ -356,3 +356,52 @@ function row(
     ...extra,
   };
 }
+
+test('events page through tied timestamps and respect inclusive and exclusive bounds', async () => {
+  const app = createApp({ db, tutorProvider: null });
+  const toolName = 'page_test';
+  const middle = new Date(+since + 5000);
+  await db
+    .insert(mcpEvents)
+    .values(
+      [since, middle, middle, until].map((at) =>
+        row(null, 'study', 'tools/call', toolName, 200, false, at),
+      ),
+    );
+  const request = (query: string) =>
+    app.request(`/api/admin/stats/events?toolName=${toolName}&${query}`, { headers });
+  const page = async (query: string) => {
+    const response = await request(query);
+    expect(response.status).toBe(200);
+    return (await response.json()) as {
+      events: { id: string; createdAt: string }[];
+      nextCursor?: string;
+    };
+  };
+  const bounds = `after=${since.toISOString()}&before=${until.toISOString()}`;
+  for (const order of ['asc', 'desc']) {
+    const query = `${bounds}&order=${order}&limit=1`;
+    const first = await page(query);
+    expect(first.nextCursor).toBeTruthy();
+    const second = await page(`${query}&cursor=${first.nextCursor}`);
+    expect(second.nextCursor).toBeUndefined();
+    expect(second.events[0]?.id).not.toBe(first.events[0]?.id);
+    expect([...first.events, ...second.events].map((event) => event.createdAt)).toEqual([
+      middle.toISOString(),
+      middle.toISOString(),
+    ]);
+  }
+  expect(
+    (await page(`since=${since.toISOString()}&until=${middle.toISOString()}`)).events,
+  ).toHaveLength(3);
+  for (const query of [
+    'cursor=bad',
+    'before=bad',
+    'after=bad',
+    'limit=501',
+    `before=${since.toISOString()}&after=${until.toISOString()}`,
+    `${bounds}&until=bad`,
+  ]) {
+    expect((await request(query)).status).toBe(400);
+  }
+});

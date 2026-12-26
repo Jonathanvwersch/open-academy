@@ -47,7 +47,10 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     'Use when switching the preferred course. Returns the selection and next action. This can also refresh enrollment and completion status. Follow the returned next action when ready to study. Do not use when enrolling for the first time. Use start_course to enroll from the beginning or set_course_enrollment to pause or resume.',
     z.strictObject({ courseId }),
     idempotentUpdate,
-    chooseActiveCourse,
+    async (learner, body) => {
+      const resolved = (await access.resolveCourse?.(body.courseId)) ?? body;
+      return 'status' in resolved ? resolved : chooseActiveCourse(learner, resolved);
+    },
   );
   tool(
     'replan_session',
