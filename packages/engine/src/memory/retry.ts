@@ -1,3 +1,13 @@
+export function isDontRemember(answer: unknown) {
+  return (
+    typeof answer === 'object' &&
+    answer !== null &&
+    Object.keys(answer).length === 1 &&
+    'dontRemember' in answer &&
+    answer.dontRemember === true
+  );
+}
+
 export function attemptAllowsRetry(attempt: {
   mode: string;
   attemptNo: number;

@@ -164,16 +164,17 @@ export function registerDraftTools(
     read,
     async ({ id }) => {
       const draft = await library.preview(id);
-      return draft.kind === 'lesson'
-        ? {
-            ...draft,
-            tutoring: {
-              mode: 'practice',
-              guidance:
-                'Explain the worked example, then ask one question and wait. If the learner wants a direct explanation, give it. Show options in order using the chat app’s built-in choice controls if available or a plain A, B, C list. For answer_private_lesson, pass the option id (a, b, c), the display letter (A, B, C), or the 0-based index. Never pass a 1-based position. Only record answers the learner supplied independently. Keep upNext in reserve until the learner answers. You can present it while saving, then confirm its target against the save result before recording another answer.',
-            },
-          }
-        : draft;
+      if (!('reviewing' in draft)) return draft;
+      const { reviewing, ...lesson } = draft;
+      return {
+        ...lesson,
+        tutoring: {
+          mode: reviewing ? 'review' : 'practice',
+          guidance: reviewing
+            ? 'Ask for unaided recall. If the learner cannot remember and has not tried, give one brief nudge without revealing the answer. If still stuck, use answer_private_lesson with dontRemember set to true and omit option. Show the answer and explanation before continuing.'
+            : 'Explain the worked example, then ask one question and wait. If the learner wants a direct explanation, give it. Show options in order using the chat app’s built-in choice controls if available or a plain A, B, C list. For answer_private_lesson, pass the option id (a, b, c), the display letter (A, B, C), or the 0-based index. Never pass a 1-based position. Only record answers the learner supplied independently. Keep upNext in reserve until the learner answers. You can present it while saving, then confirm its target against the save result before recording another answer.',
+        },
+      };
     },
   );
   tool(
@@ -195,16 +196,22 @@ export function registerDraftTools(
   tool(
     'answer_private_lesson',
     'Answer a private lesson question',
-    'Use when grading an independent private lesson answer with learner consent to review. Returns correctness, feedback, due date and the next question or completion. Use the id, revision and attempt from open_draft or the latest question target. Pass an option ID, display letter or zero-based index. This schedules review. A miss returns feedback and keeps the same question. Follow the returned target until passComplete, then check nextLesson for a series. Reopen on conflict. Do not use when grading course lessons. Use submit_answer.',
+    'Use when grading an independent private lesson answer with learner consent to review. Returns correctness, feedback, due date and the next question or completion. Use the id, revision and attempt from open_draft or the latest question target. Pass an option ID, display letter or zero-based index. This schedules review. A wrong option keeps the same question. On repeat passes only, if the learner cannot remember, give one non-spoiling nudge if untried, then use dontRemember without option to reveal and advance. Follow the returned target until passComplete, then check nextLesson for a series. Reopen on conflict. Do not use when grading course lessons. Use submit_answer.',
     z.strictObject({
       ...versionShape,
       attempt: z.int().positive().describe('Attempt from the current open_draft target.'),
       option: z
         .union([z.int().nonnegative(), z.string().trim().min(1).max(2000)])
+        .optional()
         .describe('Option ID, display letter or zero-based index from the current question.'),
+      dontRemember: z
+        .boolean()
+        .optional()
+        .describe('On repeat passes only, record a miss and show the answer. Omit option.'),
     }),
     update,
-    ({ id, revision, attempt, option }) => library.answer(id, revision, attempt, option),
+    ({ id, revision, attempt, option, dontRemember }) =>
+      library.answer(id, revision, attempt, option, dontRemember),
   );
   tool(
     'build_from_lesson',

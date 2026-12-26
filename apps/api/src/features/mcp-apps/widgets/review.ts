@@ -48,7 +48,19 @@ function front(turn: Review) {
   if (title) card.append(rich('p', title));
   card.append(rich('h2', question.prompt));
   if (question.code) card.append(element('pre', question.code));
-  card.append(answerForm(question, ui.submit, target, reveal));
+  const lapse = action("I don't remember", () =>
+    request(
+      ui.saving,
+      () =>
+        app.callServerTool(
+          { name: 'submit_answer', arguments: { target, dontRemember: true } },
+          options,
+        ),
+      reveal,
+    ),
+  );
+  lapse.className = 'lapse';
+  card.append(answerForm(question, ui.submit, target, reveal), lapse);
 }
 
 function reveal(result: Result) {
@@ -66,7 +78,7 @@ function reveal(result: Result) {
   const grade = result.isError ? undefined : gradedReview(data);
   if (!grade) {
     status.textContent = reviewFeedback(data, result.content) ?? errorFeedback(result) ?? ui.retry;
-    if (!card.querySelector('form + button')) card.append(chat(ui.continueChat, ui.resumeReview));
+    if (!card.querySelector('.lapse + button')) card.append(chat(ui.continueChat, ui.resumeReview));
     return;
   }
   const next = grade.nextReview;
@@ -74,8 +86,11 @@ function reveal(result: Result) {
   outcome.dataset.outcome = grade.outcome;
   card.replaceChildren(heading(ui.review), outcome);
   if (grade.feedback) card.append(rich('p', grade.feedback));
-  const solution = grade.solution || grade.exemplar;
-  if (solution) card.append(element('strong', ui.solution), rich('p', solution));
+  if (grade.correctAnswer)
+    card.append(element('strong', ui.correctAnswer), rich('p', grade.correctAnswer));
+  const solution = grade.solution || (!grade.correctAnswer && grade.exemplar);
+  if (solution && solution !== grade.correctAnswer)
+    card.append(element('strong', ui.solution), rich('p', solution));
   if (next) {
     card.append(action(grade.retryAllowed ? ui.retryReview : ui.nextReview, () => front(next)));
   } else {

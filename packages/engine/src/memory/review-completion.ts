@@ -18,6 +18,7 @@ import type { PlacementReviewStore } from '../store/placement-review-store.js';
 import type { Activity } from '../store/session-store.js';
 import { isDueToday, reviewActivityRating, scheduleReviewWithDetails } from './fsrs.js';
 import { applyImplicitRepetitions, getTopicSpeed } from './mastery-service.js';
+import { isDontRemember } from './retry.js';
 
 export type ReviewContext = {
   index: ContentIndex;
@@ -92,8 +93,9 @@ export async function recordReviewRating(
   });
   if (existingLogs.length > 0) return activity;
 
-  const rating =
-    activity.kind === 'multistep'
+  const rating = attempts.some((attempt) => isDontRemember(attempt.answer))
+    ? Rating.Again
+    : activity.kind === 'multistep'
       ? exerciseAttempts.some((items) => (items[0]?.correct ?? 0) < 1)
         ? Rating.Again
         : Rating.Good

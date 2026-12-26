@@ -107,7 +107,6 @@ export function SessionActivityView({
     progressError,
     markLessonViewed,
     markingLessonViewed,
-    submitAnswer,
     handleHint,
     hintButton,
     continueNext,
@@ -375,7 +374,8 @@ export function SessionActivityView({
               <ExerciseForm
                 key={`${activity.id}:${exerciseId}`}
                 exercise={exerciseQuery.data}
-                onSubmit={submitAnswer}
+                onSubmit={actions.submitAnswer}
+                onDontRemember={mode === 'review' ? actions.dontRemember : undefined}
                 timerResetKey={Number(currentResult?.attemptNo ?? 0)}
                 restartTimerOnInteraction={currentResult?.retryAllowed === true}
                 autoFocus={currentResult?.retryAllowed !== true}
@@ -389,7 +389,7 @@ export function SessionActivityView({
                 }
                 submittedAnswer={currentResult?.yourAnswer}
                 answerOptions={currentResult?.answerOptions as AnswerOptions | undefined}
-                locked={!canSubmitAnswer && currentResult?.status !== 'invalid'}
+                locked={!canSubmitAnswer}
                 submitLabel={submitLabel}
                 primaryAction={
                   !canSubmitAnswer
@@ -414,7 +414,7 @@ export function SessionActivityView({
                 <FeedbackPanel
                   result={currentResult}
                   slowTargetSeconds={
-                    (activity.kind === 'review' || activity.kind === 'multistep') &&
+                    mode === 'review' &&
                     typeof currentResult.durationMs === 'number' &&
                     typeof exerciseQuery.data.target_seconds === 'number' &&
                     currentResult.durationMs > exerciseQuery.data.target_seconds * 1000

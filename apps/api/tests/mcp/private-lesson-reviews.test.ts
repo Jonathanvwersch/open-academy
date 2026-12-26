@@ -151,3 +151,46 @@ test('save_skill_diagnostic returns field-level errors for invalid input', async
     await client.close();
   }
 });
+
+test('private review lapses reveal feedback once, stay due and advance without a retry', async () => {
+  const now = new Date('2026-06-02T12:00:00Z');
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+    authClock: () => now,
+  });
+  const client = await (await connect(app)).open();
+  try {
+    const saved = await data(client, 'save_private_lesson', { lesson: lessonBody });
+    const answer = (input: Record<string, unknown>) =>
+      call(client, 'answer_private_lesson', { ...saved, ...input });
+    expect((await answer({ attempt: 1, dontRemember: true })).isError).toBe(true);
+    await data(client, 'answer_private_lesson', { ...saved, attempt: 1, option: 'A' });
+    const review = await data(client, 'open_draft', { id: saved.id });
+    expect(review.tutoring).toMatchObject({
+      mode: 'review',
+      guidance: expect.stringContaining('dontRemember'),
+    });
+    expect((await answer({ attempt: 2 })).isError).toBe(true);
+    expect((await answer({ attempt: 2, option: 0, dontRemember: true })).isError).toBe(true);
+    const result = await data(client, 'answer_private_lesson', {
+      ...saved,
+      attempt: 2,
+      dontRemember: true,
+    });
+    expect(result).toMatchObject({
+      correct: false,
+      retry: false,
+      passComplete: true,
+      question: null,
+      correctAnswer: '2 m',
+      feedback: lessonBody.questions[0].feedback,
+      dueAt: now.toISOString(),
+    });
+    expect((await answer({ attempt: 2, dontRemember: true })).isError).toBe(true);
+  } finally {
+    await client.close();
+  }
+});

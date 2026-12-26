@@ -19,3 +19,11 @@ button:not([aria-pressed]) {
   background: var(--color-text-primary, CanvasText);
   color: var(--color-background-primary, Canvas);
 }
+button.lapse {
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary, inherit);
+  font-size: 0.9rem;
+  font-weight: normal;
+  text-decoration: underline;
+}

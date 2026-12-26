@@ -93,9 +93,16 @@ export const answer = submission.describe(
 export async function submit(
   learner: EngineLearner,
   to: z.infer<typeof target>,
-  answer: z.infer<typeof submission>,
+  answer: z.infer<typeof submission> | undefined,
   confirmed?: true,
+  dontRemember?: boolean,
 ): Promise<EngineResult> {
+  if (dontRemember) {
+    if (to.kind !== 'exercise' || to.mode !== 'review' || answer !== undefined || confirmed)
+      return { status: 400, body: { error: 'Use dontRemember alone with a review target.' } };
+    return submitExercise(learner, to, { dontRemember: true });
+  }
+  if (answer === undefined) return { status: 400, body: { error: 'Provide an answer.' } };
   if (typeof answer === 'object' && 'dontKnow' in answer) {
     if (to.kind !== 'placement') {
       return { status: 400, body: { error: 'Use dontKnow only for placement questions.' } };
@@ -122,7 +129,7 @@ export async function submit(
     case 'explain_it':
       return submitExplanation(learner, to, answer);
     case 'exercise':
-      return submitExercise(learner, to, answer);
+      return submitExercise(learner, to, { answer });
     case 'timed_quiz':
       return presentQuiz(
         learner.answerTimedQuiz({
@@ -138,9 +145,9 @@ export async function submit(
 async function submitExercise(
   learner: EngineLearner,
   question: Extract<z.infer<typeof target>, { kind: 'exercise' }>,
-  answer: z.infer<typeof answerSchema>,
+  input: { answer: z.infer<typeof answerSchema> } | { dontRemember: true },
 ): Promise<EngineResult> {
-  const result = await learner.exerciseAttempt({ body: { ...question, answer } });
+  const result = await learner.exerciseAttempt({ body: { ...question, ...input } });
   const { sessionId, activityId } = question;
   if (!sessionId) return result;
   const feedback = result.body as AttemptResponse;

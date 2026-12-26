@@ -42,6 +42,7 @@ export interface AttemptResponse extends Record<string, unknown> {
   exemplar?: string;
   solution?: string;
   status?: string;
+  correctAnswer?: string;
   yourAnswer?: string;
 }
 

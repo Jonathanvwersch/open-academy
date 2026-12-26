@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { newReviewCard } from '@open-academy/engine/internal/memory/fsrs';
 import {
   activityRow,
   sessionRow,
@@ -9,7 +10,13 @@ import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { attempts, sessionActivities, studySessions } from '../../src/db/schema.js';
+import {
+  attempts,
+  reviewCards,
+  reviewLogs,
+  sessionActivities,
+  studySessions,
+} from '../../src/db/schema.js';
 import { classify, gradedReview } from '../../src/features/mcp-apps/widgets/review-data.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
@@ -51,6 +58,7 @@ async function startReview(
     .returning();
   return {
     app,
+    userId: learner.userId,
     browser: learner.browser,
     client: await learner.open(),
     sessionId: session.id,
@@ -395,3 +403,95 @@ test.each(['a', 'b'])(
     }
   },
 );
+
+test('a forgotten review answer is final and forces Again even with two correct answers', async () => {
+  const { client, userId, sessionId, app, browser, attemptsForActivity } = await startReview([
+    'sl-check-target',
+    'dx-ml-1',
+    'sl-classify-vs-regress',
+  ]);
+  const stranger = await (await connect(app)).open();
+  try {
+    const [card] = await db
+      .insert(reviewCards)
+      .values({
+        userId,
+        conceptId: 'supervised-learning',
+        dimension: 'conceptual',
+        fsrs: newReviewCard(new Date()),
+        dueAt: new Date(),
+      })
+      .returning();
+    const schema = (await client.listTools()).tools.find(
+      (tool) => tool.name === 'submit_answer',
+    )?.inputSchema;
+    expect(schema?.required).not.toContain('answer');
+    expect(schema?.properties?.dontRemember).toMatchObject({ type: 'boolean' });
+    const { target, upNext } = await data(client, 'get_next_activity', { sessionId });
+    const lapse = { target, dontRemember: true };
+    expect((await call(stranger, 'submit_answer', lapse)).isError).toBe(true);
+    for (const input of [
+      { target },
+      { ...lapse, answer: 'a' },
+      { ...lapse, target: { ...target, mode: 'practice' } },
+      { ...lapse, target: upNext.target },
+    ])
+      expect((await call(client, 'submit_answer', input)).isError).toBe(true);
+    expect(await attemptsForActivity()).toHaveLength(0);
+    const saved = await data(client, 'submit_answer', lapse);
+    expect(saved).toMatchObject({
+      correct: 0,
+      credit: 0,
+      outcome: 'incorrect',
+      retryAllowed: false,
+      correctAnswer: "Tomorrow's demand in MW",
+      solution: (await content).exercisesById.get('sl-check-target')?.solution,
+      answerOptions: { selected: [], correct: ['a'] },
+      target: upNext.target,
+    });
+    expect(gradedReview(saved)?.correctAnswer).toBe(saved.correctAnswer);
+    const reload = await app.request(`/api/sessions/${sessionId}`, {
+      headers: { cookie: browser },
+    });
+    expect((await reload.json()).activities[0].lastAttempt).toMatchObject({
+      correctAnswer: saved.correctAnswer,
+      solution: saved.solution,
+      retryAllowed: false,
+    });
+    expect((await call(client, 'submit_answer', lapse)).isError).toBe(true);
+    expect(await attemptsForActivity()).toMatchObject([
+      { correct: 0, credit: 0, answer: { dontRemember: true } },
+    ]);
+    const second = await data(client, 'submit_answer', { target: saved.target, answer: 'a' });
+    const third = await data(client, 'submit_answer', {
+      target: second.target,
+      answer: ['a', 'c'],
+    });
+    expect([second.correct, third.correct]).toEqual([1, 1]);
+    expect(await db.select().from(reviewLogs).where(eq(reviewLogs.cardId, card.id))).toMatchObject([
+      { rating: '1' },
+    ]);
+  } finally {
+    await client.close();
+    await stranger.close();
+  }
+});
+
+test('forgotten written recall bypasses the self-check and reveals the exemplar', async () => {
+  const { client, sessionId } = await startReview(['sl-explain-setup', 'sl-check-target']);
+  try {
+    const { target, upNext } = await data(client, 'get_next_activity', { sessionId });
+    const saved = await data(client, 'submit_answer', { target, dontRemember: true });
+    expect(saved).toMatchObject({
+      status: 'graded',
+      correct: 0,
+      credit: 0,
+      retryAllowed: false,
+      exemplar: expect.stringContaining('Predict delivery time'),
+      target: upNext.target,
+    });
+    expect(saved.followUp).not.toBe(true);
+  } finally {
+    await client.close();
+  }
+});

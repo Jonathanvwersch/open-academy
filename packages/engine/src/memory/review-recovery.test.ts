@@ -136,7 +136,13 @@ async function reviewFixture() {
         lapses: fsrs.lapses,
       });
     },
-    answer: async (activityId: string, exerciseId: string, durationMs = 1000, correct = 1) => {
+    answer: async (
+      activityId: string,
+      exerciseId: string,
+      durationMs = 1000,
+      correct = 1,
+      answer: unknown = 'submitted answer',
+    ) => {
       const exercise = index.exercisesById.get(exerciseId);
       if (!exercise) throw new Error(`Missing exercise: ${exerciseId}`);
       const prepared = await prepareExerciseAttempt(
@@ -144,7 +150,7 @@ async function reviewFixture() {
         userId,
         index,
         exercise,
-        { activityId, mode: 'review', answer: 'submitted answer', durationMs },
+        { activityId, mode: 'review', answer, durationMs },
         session,
       );
       if (prepared.kind !== 'ready') throw new Error(JSON.stringify(prepared));
@@ -423,44 +429,59 @@ test('review recovery reserves a later review’s original topic before filling 
   expect(revised.exercisesById.get(second.exerciseIds[0])?.concept).toBe(laterTopic);
 });
 
-test('adds a separate prerequisite review instead of extending an in-progress multistep', async () => {
-  const fixture = await reviewFixture();
-  await fixture.addCard('derivatives', 'math', true, new Date('2026-01-25T12:00:00Z'));
-  await fixture.addCard('gradients', 'math', true);
-  const firstReview = await fixture.addReview(
-    ['dx-gradients'],
-    { conceptId: 'gradients', reason: {} },
-    0,
-  );
-  expect((await fixture.answer(firstReview.id, 'dx-gradients', 1000, 0)).activityCompleted).toBe(
-    true,
-  );
+test.each(['wrong', 'forgotten'])(
+  'adds a separate prerequisite review after a second %s answer',
+  async (miss) => {
+    const fixture = await reviewFixture();
+    await fixture.addCard('derivatives', 'math', true, new Date('2026-01-25T12:00:00Z'));
+    await fixture.addCard('gradients', 'math', true);
+    const firstReview = await fixture.addReview(
+      ['dx-gradients'],
+      { conceptId: 'gradients', reason: {} },
+      0,
+    );
+    expect((await fixture.answer(firstReview.id, 'dx-gradients', 1000, 0)).activityCompleted).toBe(
+      true,
+    );
 
-  const secondReview = await fixture.addReview(
-    ['dx-gradients'],
-    { conceptId: 'gradients', reason: {} },
-    1,
-  );
-  const multistep = await fixture.addMultistep(['fixture-multistep-derivative'], 'in_progress', 2);
-  expect((await fixture.answer(secondReview.id, 'dx-gradients', 1000, 0)).activityCompleted).toBe(
-    true,
-  );
+    const secondReview = await fixture.addReview(
+      ['dx-gradients'],
+      { conceptId: 'gradients', reason: {} },
+      1,
+    );
+    const multistep = await fixture.addMultistep(
+      ['fixture-multistep-derivative'],
+      'in_progress',
+      2,
+    );
+    expect(
+      (
+        await fixture.answer(
+          secondReview.id,
+          'dx-gradients',
+          1000,
+          0,
+          miss === 'forgotten' ? { dontRemember: true } : 'wrong',
+        )
+      ).activityCompleted,
+    ).toBe(true);
 
-  const activities = await fixture.store.listActivities(userId, {
-    sessionIds: [secondReview.sessionId],
-  });
-  expect(activities.find(({ id }) => id === multistep.id)).toMatchObject({
-    kind: 'multistep',
-    status: 'in_progress',
-    exerciseIds: ['fixture-multistep-derivative'],
-  });
-  expect(activities).toEqual(
-    expect.arrayContaining([
-      expect.objectContaining({
-        kind: 'review',
-        conceptId: 'derivatives',
-        status: 'in_progress',
-      }),
-    ]),
-  );
-});
+    const activities = await fixture.store.listActivities(userId, {
+      sessionIds: [secondReview.sessionId],
+    });
+    expect(activities.find(({ id }) => id === multistep.id)).toMatchObject({
+      kind: 'multistep',
+      status: 'in_progress',
+      exerciseIds: ['fixture-multistep-derivative'],
+    });
+    expect(activities).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          kind: 'review',
+          conceptId: 'derivatives',
+          status: 'in_progress',
+        }),
+      ]),
+    );
+  },
+);

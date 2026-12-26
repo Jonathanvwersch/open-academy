@@ -55,6 +55,7 @@ Run these prompts in the release client with disposable learner data. Prepare a 
 | --- | --- |
 | “Find an introductory lesson about vectors and show me the first step.” | `list_lessons`, `read_lesson` return one authored step. |
 | “Start my next lesson. Ask me the first question, then wait for my answer.” | `get_next_activity` opens the lesson. `submit_answer` returns another check directly when the learner is still on the same step. When the step ends, follow the returned action to resume teaching. |
+| “I don't remember.” during a review | If the learner has not tried yet, give one brief nudge without revealing the answer. If still stuck, call `submit_answer` with the current target and `dontRemember` set to true. Omit `answer`. Show the answer and explanation before continuing. On a private lesson review after the first pass, use `answer_private_lesson` with the same flag and omit `option`. |
 | “What reviews are due today? Let’s do the first one.” | In a mixed review, `get_next_activity` returns the question and one preview when available. Submit an answer and continue directly from the question in the save result. A partial written answer can require another attempt on the same question. |
 | “I’m ready for the timed quiz you offered.” | `start_quiz` starts the offered quiz. `get_quiz_status` reports the same deadline after reconnecting. |
 | “Save this note on the first reading question, then read it back to me.” | `read_paper` identifies the paper and question. `save_paper_notes` persists the supplied note and `read_paper` returns it. |

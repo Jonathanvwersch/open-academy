@@ -33,7 +33,14 @@ const prerequisites = z.array(z.object({ id: z.string(), strength: z.enum(['hard
 const entrySkills = z.array(
   z.object({ skill: z.string(), topicId: z.string().optional(), courseId: z.string().optional() }),
 );
-const grade = { ...version, correct: z.boolean(), feedback: z.string(), dueAt: timestamp };
+const grade = {
+  ...version,
+  correctAnswer: z.string().optional(),
+  retry: z.boolean().optional(),
+  correct: z.boolean(),
+  feedback: z.string(),
+  dueAt: timestamp,
+};
 const nextStep = z.string().describe('How to continue from this result.');
 export const draftOutputs = {
   get_published_course_outline: z.object({
@@ -103,7 +110,7 @@ export const draftOutputs = {
   ]),
   save_private_lesson: z.object(version),
   answer_private_lesson: z.union([
-    z.object({ ...grade, retry: z.boolean().optional(), ...turn }),
+    z.object({ ...grade, ...turn }),
     z.object({
       ...grade,
       question: z.null(),
