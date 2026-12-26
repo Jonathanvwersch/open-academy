@@ -29,7 +29,11 @@ describe('SelfCheckExplanationGrader', () => {
       metCriteria: requiredIds.slice(0, 1),
     });
 
-    expect(result).toMatchObject({ status: 'graded', correct: 0.5 });
+    expect(result).toMatchObject({
+      status: 'graded',
+      correct: 0.5,
+      feedback: 'Covered 1 of 2 key ideas.',
+    });
   });
 
   it('scores all required criteria without optional criteria affecting the result', async () => {
@@ -42,12 +46,20 @@ describe('SelfCheckExplanationGrader', () => {
       metCriteria: requiredIds,
     });
 
-    expect(result).toMatchObject({ status: 'graded', correct: 1 });
+    expect(result).toMatchObject({
+      status: 'graded',
+      correct: 1,
+      feedback: 'Covered every key idea.',
+    });
   });
 
   it('gives no credit when no criteria are selected', async () => {
     const result = await new SelfCheckExplanationGrader().grade(exercise, { metCriteria: [] });
 
-    expect(result).toMatchObject({ status: 'graded', correct: 0 });
+    expect(result).toMatchObject({
+      status: 'graded',
+      correct: 0,
+      feedback: 'Covered 0 of 2 key ideas.',
+    });
   });
 });

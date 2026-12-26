@@ -1,4 +1,5 @@
 import katex from 'katex';
+import { renderTable, tableBlocks } from './markdown-table.js';
 
 export const ui = {
   loadingReview: 'Loading review…',
@@ -55,7 +56,37 @@ export function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = ''
   return node;
 }
 
-export function rich<K extends keyof HTMLElementTagNameMap>(tag: K, text: string) {
+function renderMath(formula: string, displayMode = false) {
+  const span = element('span');
+  try {
+    // Native MathML needs neither a stylesheet nor downloaded fonts.
+    katex.render(formula, span, {
+      displayMode,
+      output: 'mathml',
+      trust: false,
+      maxSize: 10,
+    });
+    return span;
+  } catch {
+    const delimiter = displayMode ? '$$' : '$';
+    return delimiter + formula + delimiter;
+  }
+}
+
+export function rich(tag: 'p' | 'h2' | 'span', text: string) {
+  const blocks = tableBlocks(text);
+  if (blocks.length === 1 && typeof blocks[0] === 'string') return prose(tag, text);
+  const container = element('div');
+  container.className = 'table-content';
+  for (const block of blocks) {
+    container.append(
+      typeof block === 'string' ? prose(tag, block) : renderTable(block, renderMath),
+    );
+  }
+  return container;
+}
+
+function prose(tag: 'p' | 'h2' | 'span', text: string) {
   const node = element(tag);
   for (const part of text.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g)) {
     if (!part.startsWith('$') || !part.endsWith('$') || part.length < 3) {
@@ -64,19 +95,7 @@ export function rich<K extends keyof HTMLElementTagNameMap>(tag: K, text: string
     }
     const displayMode = part.startsWith('$$');
     const width = displayMode ? 2 : 1;
-    const span = element('span');
-    try {
-      // Native MathML needs neither a stylesheet nor downloaded fonts.
-      katex.render(part.slice(width, -width), span, {
-        displayMode,
-        output: 'mathml',
-        trust: false,
-        maxSize: 10,
-      });
-      node.append(span);
-    } catch {
-      node.append(part);
-    }
+    node.append(renderMath(part.slice(width, -width), displayMode));
   }
   return node;
 }

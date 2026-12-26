@@ -25,15 +25,15 @@ export class SelfCheckExplanationGrader implements ExplanationGrader {
     const scoringCriteria = hasRequiredCriteria
       ? exercise.rubric.filter(({ required }) => required)
       : exercise.rubric;
-    const everyScoredCriterionSelected =
-      scoringCriteria.length > 0 && scoringCriteria.every(({ id }) => selected.has(id));
+    const covered = scoringCriteria.filter(({ id }) => selected.has(id)).length;
+    const total = scoringCriteria.length;
     const anyCriterionSelected = exercise.rubric.some(({ id }) => selected.has(id));
-    const correctness = everyScoredCriterionSelected ? 1 : anyCriterionSelected ? 0.5 : 0;
+    const correctness = total > 0 && covered === total ? 1 : anyCriterionSelected ? 0.5 : 0;
     return graded(
       correctness,
       correctness === 1
-        ? 'Your self-check selected every scored criterion.'
-        : 'Compare your explanation with the criteria you did not select.',
+        ? 'Covered every key idea.'
+        : `Covered ${covered} of ${total} key ${total === 1 ? 'idea' : 'ideas'}.`,
       {
         graded_by: 'self',
         credit: Math.min(0.5, correctness),

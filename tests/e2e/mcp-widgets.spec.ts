@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { explanationTests } from './mcp-explanations';
 import { chat, mount, result, submission } from './mcp-host';
+import { progressTests } from './mcp-progress';
 
 import {
   grade,
@@ -159,6 +160,9 @@ test('Lesson recall uses the assisted path and escapes the expected answer', asy
   await expect(frame.getByText('Lesson · Addition')).toBeVisible();
   await button("I don't remember").click();
   await expect(frame.getByText('Expected answer')).toBeVisible();
+  const expected = frame.locator('.expected');
+  await expect(expected).toHaveCSS('border-left-width', '0px');
+  await expect(expected).toHaveCSS('border-top-width', '1px');
   await expect(frame.getByText('<img src=x>')).toBeVisible();
   await expect(frame.locator('img')).toHaveCount(0);
   await expect(frame.getByText(solution)).toBeVisible();
@@ -345,63 +349,48 @@ test('Quiz advances from start_quiz through both answers and grading', async ({ 
   ]);
 });
 
-test('Progress renders get_study_progress and continues in chat', async ({ page }) => {
-  const course = {
-    title: 'Arithmetic',
-    topicsDone: 3,
-    topicsTotal: 8,
-    masteryCounts: { retained: 2 },
-  };
-  const { frame, button, status, calls } = await mount(page, 'progress', {
-    subjects: [{ courses: [course] }],
-    topicsDone: 3,
-    topicsTotal: 8,
-    streakDays: 7,
-  });
-  await expect(frame.locator('header span')).toHaveText(['Progress · Arithmetic', '3 / 8']);
-  await expect(frame.getByRole('heading')).toHaveText('Topics completed');
-  await expect(frame.getByText('7-day streak')).toBeVisible();
-  await expect(frame.locator('header progress')).toHaveCSS('height', '2px');
-  await expect(frame.locator('header progress')).toHaveAttribute('value', '3');
-  const bar = frame.getByRole('progressbar', { name: 'Arithmetic' });
-  await expect(bar).toHaveAttribute('value', '3');
-  await expect(bar).toHaveAttribute('max', '8');
-  await expect(bar).toHaveCSS('height', '8px');
-  await expect(frame.getByText('2 retained concepts')).toBeVisible();
-  await button('Continue studying').click();
-  await expect(status).toHaveText('Continue in chat');
-  await expect
-    .poll(calls)
-    .toEqual([
-      chat(
-        'Continue my studies using the recommended next step and any returned arguments from this study result.',
-      ),
-    ]);
+test.describe('Progress cards', () => {
+  progressTests();
 });
 
-test('Progress shows one total and gives mastery counts context', async ({ page }) => {
-  const course = {
-    title: 'Algebra',
-    topicsDone: 0,
-    topicsTotal: 37,
-    masteryCounts: { independent: 1 },
-  };
-  const { frame, notify } = await mount(page, 'progress', {
-    subjects: [{ courses: [course] }],
-    topicsDone: 0,
-    topicsTotal: 37,
-  });
-  await expect(frame.locator('header span')).toHaveText(['Progress · Algebra', '0 / 37']);
-  await expect(frame.getByText('0 / 37', { exact: true })).toHaveCount(1);
-  await expect(frame.getByText('1 independent concept', { exact: true })).toBeVisible();
-  await expect(frame.getByRole('progressbar')).toHaveAttribute('value', '0');
-  const id = 'published-12345678-1234-4123-a123-123456789abc-2--geometry';
-  const second = { id, title: 'Geometry', topicsDone: 8, topicsTotal: 8 };
-  await notify({ subjects: [{ courses: [course, second] }], topicsDone: 8, topicsTotal: 45 });
-  await expect(frame.locator('header span')).toHaveText(['Progress · All courses', '8 / 45']);
-  await expect(frame.getByText('8 / 45', { exact: true })).toHaveCount(1);
-  await expect(frame.getByRole('progressbar', { name: 'Geometry' })).toHaveAttribute('value', '8');
-  await expect(frame.getByText(id)).toHaveCount(0);
+test('Review renders aligned GFM tables in prompts and explanations safely', async ({ page }) => {
+  const table = [
+    '| Inputs | Validation error | Test error |',
+    '| :--- | ---: | :---: |',
+    '| **Size** \\| bedrooms | $x^2$ | `480` |',
+    '| <img src=x onerror=alert(1)> | 510 | *not run* |',
+  ].join('\n');
+  const prompt = `Compare the models.\n\n${table}\n\nWhich version should you select?`;
+  const { frame, button } = await mount(
+    page,
+    'review',
+    { ...review, question: { ...question, prompt } },
+    { replies: [{ result: result({ ...grade, solution: table }) }] },
+  );
+  await page.locator('iframe').evaluate((node) => node.setAttribute('width', '240'));
+  const tables = frame.getByRole('table');
+  const scroller = frame.locator('.table-scroll');
+  await expect(scroller).toHaveCSS('overflow-x', 'auto');
+  expect(await scroller.evaluate((node) => node.scrollWidth > node.clientWidth)).toBe(true);
+  await expect(tables).toHaveCount(1);
+  await expect(frame.getByText('Which version should you select?')).toBeVisible();
+  await frame.getByRole('button', { name: /Five/ }).click();
+  await button('Submit').click();
+  await expect(tables).toHaveCount(2);
+  for (const rendered of await tables.all()) {
+    await expect(rendered.locator('th')).toHaveText(['Inputs', 'Validation error', 'Test error']);
+    for (const [i, align] of ['left', 'right', 'center'].entries()) {
+      await expect(rendered.locator('th').nth(i)).toHaveCSS('text-align', align);
+      await expect(rendered.locator('td').nth(i)).toHaveCSS('text-align', align);
+    }
+    await expect(rendered.locator('strong')).toHaveText('Size');
+    await expect(rendered.locator('td').first()).toHaveText('Size | bedrooms');
+    await expect(rendered.locator('math msup')).toHaveCount(1);
+    await expect(rendered.locator('code')).toHaveText('480');
+    await expect(rendered.locator('em')).toHaveText('not run');
+    await expect(rendered.locator('img')).toHaveCount(0);
+    await expect(rendered.getByText('<img src=x onerror=alert(1)>')).toBeVisible();
+  }
 });
 
 test('Review shows the saved schedule and expected free recall answer', async ({ page }) => {

@@ -1,0 +1,93 @@
+import { fromMarkdown } from 'mdast-util-from-markdown';
+import { gfmFromMarkdown } from 'mdast-util-gfm';
+import { mathFromMarkdown } from 'mdast-util-math';
+import { gfm } from 'micromark-extension-gfm';
+import { math } from 'micromark-extension-math';
+
+type Block = ReturnType<typeof fromMarkdown>['children'][number];
+type Table = Extract<Block, { type: 'table' }>;
+type Cell = Table['children'][number]['children'][number];
+
+export function tableBlocks(source: string): (string | Table)[] {
+  if (!source.includes('|') || !source.includes('\n')) return [source];
+  const root = fromMarkdown(source, {
+    extensions: [gfm(), math()],
+    mdastExtensions: [gfmFromMarkdown(), mathFromMarkdown()],
+  });
+  const blocks: (string | Table)[] = [];
+  let offset = 0;
+  for (const node of root.children) {
+    if (node.type !== 'table') continue;
+    const start = node.position?.start.offset;
+    const end = node.position?.end.offset;
+    if (start === undefined || end === undefined) continue;
+    const before = source.slice(offset, start).trimEnd();
+    if (before) blocks.push(before);
+    blocks.push(node);
+    offset = end;
+  }
+  if (!blocks.length) return [source];
+  const after = source.slice(offset).trimStart();
+  if (after) blocks.push(after);
+  return blocks;
+}
+
+type RenderMath = (formula: string) => Node | string;
+
+function appendInline(parent: HTMLElement, nodes: Cell['children'], renderMath: RenderMath) {
+  for (const node of nodes) {
+    // Only create known formatting elements. Keep HTML literal and discard link targets.
+    switch (node.type) {
+      case 'strong':
+      case 'emphasis':
+      case 'delete': {
+        const tag = node.type === 'strong' ? 'strong' : node.type === 'emphasis' ? 'em' : 'del';
+        const child = document.createElement(tag);
+        appendInline(child, node.children, renderMath);
+        parent.append(child);
+        break;
+      }
+      case 'inlineCode': {
+        const code = document.createElement('code');
+        code.textContent = node.value;
+        parent.append(code);
+        break;
+      }
+      case 'inlineMath':
+        parent.append(renderMath(node.value));
+        break;
+      case 'link':
+      case 'linkReference':
+        appendInline(parent, node.children, renderMath);
+        break;
+      case 'image':
+      case 'imageReference':
+        parent.append(node.alt ?? '');
+        break;
+      case 'html':
+      case 'text':
+        parent.append(node.value);
+        break;
+    }
+  }
+}
+
+export function renderTable(block: Table, renderMath: RenderMath) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'table-scroll';
+  const table = document.createElement('table');
+  const head = table.createTHead();
+  const body = table.createTBody();
+  const columns = block.children[0]?.children.length ?? 0;
+  for (const [index, row] of block.children.entries()) {
+    const tr = (index === 0 ? head : body).insertRow();
+    for (let column = 0; column < columns; column++) {
+      const cell = document.createElement(index === 0 ? 'th' : 'td');
+      cell.style.textAlign = block.align?.[column] ?? 'left';
+      appendInline(cell, row.children[column]?.children ?? [], renderMath);
+      tr.append(cell);
+    }
+  }
+  wrapper.append(table);
+  return wrapper;
+}
