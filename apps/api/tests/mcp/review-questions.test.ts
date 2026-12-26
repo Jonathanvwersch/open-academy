@@ -163,19 +163,21 @@ test('a self-check and partial explanation keep the same question active until t
   const { client, sessionId, attemptsForActivity } = await startReview(ids);
   try {
     const first = await data(client, 'get_next_activity', { sessionId });
-    expect(first.upNext).toMatchObject({
-      canPresentWhileSaving: false,
-      canPresentWithFullSelfCheck: true,
-    });
+    expect(first.upNext.canPresentWhileSaving).toBe(false);
+    expect(first.upNext.canPresentWithFullSelfCheck).toBe(true);
+    expect(first.tutoring.guidance).toContain('On the first submit_answer call');
     expect(first.question.rubric[0]).toMatchObject({ id: 'r1', criterion: expect.any(String) });
     expect(JSON.stringify(first.question)).not.toMatch(/"(exemplar|solution|answer)":/);
     const text = 'Delivery distance is the input and delivery time is the target.';
-    const selfCheck = await data(client, 'submit_answer', {
-      target: first.target,
-      answer: { text },
-    });
+    const { target } = first;
+    const selfCheck = await data(client, 'submit_answer', { target, answer: { text } });
     expect(selfCheck.rubric[0]).toMatchObject({ id: 'r1', criterion: expect.any(String) });
     expect(selfCheck.status).toBe('self_check_required');
+    expect(selfCheck.feedback).toContain('Grade the learner’s original text yourself');
+    expect(selfCheck.feedback).toContain('Immediately call submit_answer again');
+    expect(selfCheck.feedback).toContain('answer.metCriteria or [] if none match');
+    expect(selfCheck.feedback).toContain('Do not ask the learner to check off rubric items');
+    expect(selfCheck.feedback).not.toMatch(/[:—]/);
     expect(selfCheck.question).toBeUndefined();
     expect(await attemptsForActivity()).toHaveLength(0);
     const retry = await data(client, 'submit_answer', {

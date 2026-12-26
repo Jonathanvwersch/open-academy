@@ -6,7 +6,7 @@ export const ui = {
   activity: 'Study activity',
   resume: 'Continue with my current study activity in chat.',
   resumeReview: 'Continue with my reviews.',
-  selfCheck: 'Check your answer against the criteria and submit again.',
+  gradingExplanation: 'Grading your explanation in chat…',
   unavailable: 'Quiz unavailable. Reopen the lesson quiz in chat.',
   stale:
     'This question was already answered or is no longer current. Continue in chat for the current question.',

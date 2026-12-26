@@ -18,6 +18,13 @@ test.afterEach(async ({ page }) => {
 
 test.describe('Explanation cards', () => {
   explanationTests();
+  for (const widget of ['review', 'quiz'] as const) {
+    test(`${widget} shows grading while the tutor retries`, async ({ page }) => {
+      const { frame, status } = await mount(page, widget, { status: 'self_check_required' });
+      await expect(status).toHaveText('Grading your explanation in chat…');
+      await expect(frame.getByText('Continue in chat')).toHaveCount(0);
+    });
+  }
 });
 
 for (const transparent of [false, true]) {

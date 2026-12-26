@@ -58,7 +58,7 @@ export async function sessionQuestionTurn(
         : {}),
       kind,
       stage: explainIt ? 'explain_it' : 'question',
-      tutoring: tutoring(explainIt ? 'explain_it' : mode),
+      tutoring: tutoring(explainIt ? 'explain_it' : mode, question.type),
       context: activity.multistep,
       question,
       target: target(activity, exerciseId),
