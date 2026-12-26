@@ -1,4 +1,3 @@
-import { emptyAnswerMessage } from '@open-academy/engine/api';
 import { expect, test } from 'vitest';
 import { answerFor } from './widgets/exercise.js';
 import { quizData } from './widgets/quiz-data.js';
@@ -66,10 +65,6 @@ test('formats selections, numbers and written answers for submit_answer', () => 
   expect(answerFor({ ...question, multi: true }, ['blue', 'green'], '')).toEqual(['blue', 'green']);
   expect(answerFor({ ...question, type: 'numeric' }, [], '-1.5')).toBe(-1.5);
   expect(answerFor({ ...question, type: 'text' }, [], '  blue ')).toBe('blue');
-  expect(answerFor({ ...question, type: 'explain' }, ['idea'], 'Because')).toEqual({
-    text: 'Because',
-    metCriteria: ['idea'],
-  });
 });
 
 test('keeps negative numbers, fractions and expressions available to the grader', () => {
@@ -79,12 +74,13 @@ test('keeps negative numbers, fractions and expressions available to the grader'
   expect(answerFor(numeric, [], 'sqrt(2)')).toBe('sqrt(2)');
 });
 
-test('explanations can be submitted without checking criteria', () => {
-  for (const rubric of [[], [{ id: 'idea', criterion: 'Explain why' }]]) {
-    const answer = answerFor({ type: 'explain', prompt: 'Why?', rubric }, [], 'Because');
-    expect(answer).toEqual({ text: 'Because', metCriteria: [] });
-    expect(emptyAnswerMessage('explain', answer)).toBeNull();
-  }
+test('the card discards grading data from the tutor question', () => {
+  const prompt = { type: 'explain', prompt: 'Why?' };
+  const rubric = [{ id: 'idea', criterion: 'Explain why' }];
+  const question = { ...prompt, rubric, solution: 'Hidden', exemplar: 'Hidden' };
+  const parsed = quizData.parse({ ...turn, question });
+  if (parsed.stage !== 'lesson_quiz') throw new Error('Expected a quiz question');
+  expect(parsed.question).toEqual(prompt);
 });
 
 test('timed quizzes stay in chat even when ready to grade', () => {

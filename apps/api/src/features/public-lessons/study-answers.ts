@@ -74,7 +74,7 @@ const answerSchema = z.union([
       .array(id)
       .max(100)
       .optional()
-      .describe('Rubric IDs the learner selected during self-check.'),
+      .describe('Rubric IDs matched by the written explanation or selected during self-check.'),
   }),
   z.strictObject({
     line: z.int().positive().describe('One-based line containing the problem.'),

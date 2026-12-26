@@ -8,7 +8,6 @@ export const exercise = z.object({
   code: z.string().optional(),
   options: z.array(option).optional(),
   multi: z.boolean().optional(),
-  rubric: z.array(z.object({ id, criterion: id })).optional(),
   fix_options: z.array(option).optional(),
 });
 export type Exercise = z.infer<typeof exercise>;
@@ -19,8 +18,6 @@ export function answerFor(question: Exercise, selected: string[], input: string)
       return question.multi ? selected : selected[0];
     case 'debug':
       return { line: Number(value), fixId: selected[0] };
-    case 'explain':
-      return { text: value, metCriteria: selected };
     case 'numeric':
       return Number.isFinite(Number(value)) ? Number(value) : value;
     default:

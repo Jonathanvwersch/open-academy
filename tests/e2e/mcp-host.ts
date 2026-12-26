@@ -10,6 +10,7 @@ type Host = {
   transparent?: boolean;
   tools?: boolean;
   replies?: Reply[];
+  messages?: Reply[];
 };
 
 export function result(data: unknown) {
@@ -77,14 +78,14 @@ export async function mount(
         } else if (method === 'tools/call' || method === 'ui/message') {
           const { _meta, ...payload } = params;
           calls.push({ method, params: payload });
-          if (method === 'ui/message') send({ id, result: {} });
-          else {
-            const reply = host.replies?.shift();
-            if (!reply) throw new Error('Unexpected tool call');
-            const { hold, ...body } = reply;
-            if (hold) held.push({ id, ...body });
-            else send({ id, ...body });
-          }
+          const reply =
+            method === 'ui/message'
+              ? (host.messages?.shift() ?? { result: {} })
+              : host.replies?.shift();
+          if (!reply) throw new Error('Unexpected tool call');
+          const { hold, ...body } = reply;
+          if (hold) held.push({ id, ...body });
+          else send({ id, ...body });
         }
       });
       frame.srcdoc = html;
@@ -101,5 +102,16 @@ export async function mount(
     notify: (data: unknown) => bridge.evaluate((host, params) => host.notify(params), result(data)),
     release: () => bridge.evaluate((host) => host.release()),
     calls: () => bridge.evaluate((host) => host.calls),
+  };
+}
+
+export function chat(text: string) {
+  return { method: 'ui/message', params: { role: 'user', content: [{ type: 'text', text }] } };
+}
+
+export function submission(target: object, answer: object) {
+  return {
+    method: 'tools/call',
+    params: { name: 'submit_answer', arguments: { target, ...answer } },
   };
 }
