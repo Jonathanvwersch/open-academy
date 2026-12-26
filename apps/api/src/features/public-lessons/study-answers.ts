@@ -158,6 +158,7 @@ async function submitExercise(
       body: {
         ...feedback,
         ...resume,
+        staleTarget: true,
         guidance:
           'Discard the cached question and resume this session. Never apply the submitted answer to a different question.',
       },

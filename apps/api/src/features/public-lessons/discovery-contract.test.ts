@@ -100,6 +100,7 @@ const coreTools = new Set([
 const widgets = new Map([
   ['start_quiz', 'ui://open-academy/quiz.html'],
   ['get_next_activity', 'ui://open-academy/review.html'],
+  ['submit_answer', 'ui://open-academy/review.html'],
   ['get_study_progress', 'ui://open-academy/progress.html'],
 ]);
 
@@ -264,13 +265,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(await unfiltered('signed-in', mode)).toEqual(full);
     expect(full.list.tools).toHaveLength(61);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 361_991 : 362_136,
-      tools: 361_981,
+      result: mode === 'legacy' ? 362_093 : 362_238,
+      tools: 362_083,
       instructions: 5_934,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 49, 325_394],
-      ['signed-in', signedInToolNames, 52, 335_513],
+      ['guest', guestToolNames, 49, 325_496],
+      ['signed-in', signedInToolNames, 52, 335_615],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
