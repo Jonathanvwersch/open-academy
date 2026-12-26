@@ -3,11 +3,11 @@ import type { SessionActivity } from '../api/sessions.js';
 import { replanSessionActivities as replanCourseSession } from '../course/progress-commands.js';
 import { sessionActivityIsInContent } from '../graph/content-filters.js';
 import { labActivityReady, masteryKey } from '../graph/prerequisites.js';
-import { answerDisplay } from '../lessons/answer-display.js';
+import { answerDisplay, correctAnswerDisplay } from '../lessons/answer-display.js';
 import { answerOptionsFor } from '../lessons/answer-options.js';
 import { initialLearnProgress } from '../lessons/initial-learn-progress.js';
 import { readLessonReviewStatus } from '../lessons/run-state.js';
-import { attemptAllowsRetry, attemptFeedback } from '../memory/retry.js';
+import { attemptAllowsRetry, attemptFeedback, isDontRemember } from '../memory/retry.js';
 import { withReviewTopics } from '../planner/home-plan.js';
 import { attemptedExerciseIdsByActivity } from '../planner/review-topics.js';
 import type { SessionPreferences } from '../planner/session-budget.js';
@@ -164,17 +164,21 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
                 >['solution'],
               }
             : {}),
-          yourAnswer:
-            (typeof feedback.yourAnswer === 'string' && feedback.yourAnswer) ||
-            (typeof answer === 'object' &&
-            answer !== null &&
-            !Array.isArray(answer) &&
-            'text' in answer &&
-            typeof answer.text === 'string'
-              ? answer.text
-              : exercise
-                ? answerDisplay(exercise, answer)
-                : undefined),
+          ...(exercise && !answerWithheld && attempt.mode === 'review' && isDontRemember(answer)
+            ? { correctAnswer: correctAnswerDisplay(exercise), solution: exercise.solution }
+            : {
+                yourAnswer:
+                  (typeof feedback.yourAnswer === 'string' && feedback.yourAnswer) ||
+                  (typeof answer === 'object' &&
+                  answer !== null &&
+                  !Array.isArray(answer) &&
+                  'text' in answer &&
+                  typeof answer.text === 'string'
+                    ? answer.text
+                    : exercise
+                      ? answerDisplay(exercise, answer)
+                      : undefined),
+              }),
         };
       })[0],
   }));

@@ -3,6 +3,7 @@ import { emptyAnswerMessage } from '../api/answer-validation.js';
 import { serializeExercise } from '../course/serialize.js';
 import { isTemplate } from '../course/templates.js';
 import type { IndexedExercise } from '../course/types.js';
+import { correctAnswerDisplay } from '../lessons/answer-display.js';
 import { answerOptionsFor } from '../lessons/answer-options.js';
 import {
   rubricFeedbackWithScoredFlags,
@@ -22,17 +23,22 @@ export async function exerciseAttempt(
       exerciseId: z.string(),
       activityId: z.string().optional(),
       sessionId: z.string().optional(),
-      answer: z.unknown(),
+      answer: z.unknown().optional(),
+      dontRemember: z.boolean().optional(),
       mode: z.enum(['practice', 'assessment', 'diagnostic', 'review']).default('practice'),
       durationMs: z.number().int().nonnegative().optional(),
       expectedAttempt: z.number().int().positive().optional(),
     })
     .safeParse(input);
   if (!body.success) return respond({ error: 'Invalid attempt' }, 400);
-  const submission = body.data;
+  const { dontRemember, answer, ...fields } = body.data;
+  if (dontRemember && (fields.mode !== 'review' || answer !== undefined))
+    return respond({ error: 'Use dontRemember only for a review without an answer.' }, 400);
+  if (!dontRemember && answer === undefined) return respond({ error: 'Invalid attempt' }, 400);
+  const submission = { ...fields, answer: dontRemember ? { dontRemember: true } : answer };
   const exercise = request.content.exercisesById.get(submission.exerciseId);
   if (!exercise) return respond({ error: 'Exercise not found' }, 404);
-  const emptyMessage = emptyAnswerMessage(exercise.type, submission.answer);
+  const emptyMessage = !dontRemember && emptyAnswerMessage(exercise.type, submission.answer);
   if (emptyMessage) return respond({ error: emptyMessage }, 422);
   if (isTemplate(exercise)) {
     return respond({ error: 'Template exercises must be answered through a lesson run.' }, 400);
@@ -63,7 +69,7 @@ export async function exerciseAttempt(
 
   const needsLock = submission.activityId !== undefined || submission.expectedAttempt !== undefined;
   let pregraded: { attemptNo: number; grade: EngineGradeResult } | undefined;
-  if (needsLock && request.judgeExplanation && exercise.type === 'explain') {
+  if (!dontRemember && needsLock && request.judgeExplanation && exercise.type === 'explain') {
     // The browser grader takes its own learner lock to account for tutor usage.
     // Check eligibility before invoking it, then verify the same attempt under the write lock.
     const attempt = await prepare(request, submission.expectedAttempt);
@@ -76,6 +82,16 @@ export async function exerciseAttempt(
   const save = async (context: EngineRequest) => {
     const attempt = await prepare(context, pregraded?.attemptNo ?? submission.expectedAttempt);
     if ('status' in attempt) return attempt;
+    if (dontRemember) {
+      return finishExerciseAttempt(context, attempt, {
+        status: 'graded',
+        correct: 0,
+        credit: 0,
+        graded_by: 'deterministic',
+        feedback: '',
+        correctAnswer: correctAnswerDisplay(exercise),
+      });
+    }
     const grade = pregraded?.grade ?? (await gradeAttempt(context, exercise, submission.answer));
     return finishExerciseAttempt(context, attempt, grade);
   };
@@ -89,7 +105,7 @@ export async function exerciseAttempt(
 async function finishExerciseAttempt(
   request: EngineRequest,
   prepared: Extract<Awaited<ReturnType<typeof prepareExerciseAttempt>>, { kind: 'ready' }>,
-  result: EngineGradeResult,
+  result: EngineGradeResult & { correctAnswer?: string },
 ): Promise<EngineResult> {
   const { exercise, input } = prepared;
   const { store, repo } = request;

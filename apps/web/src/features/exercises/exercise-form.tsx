@@ -33,6 +33,7 @@ const isTextEntryField = (element: Element | null) =>
 export function ExerciseForm({
   exercise,
   onSubmit,
+  onDontRemember,
   timerResetKey,
   restartTimerOnInteraction = false,
   disabled = false,
@@ -50,6 +51,7 @@ export function ExerciseForm({
   autoFocus = true,
 }: {
   exercise: ClientExercise;
+  onDontRemember?: (durationMs: number) => void;
   onSubmit: (answer: unknown, durationMs: number) => void;
   timerResetKey?: number | string;
   restartTimerOnInteraction?: boolean;
@@ -192,6 +194,7 @@ export function ExerciseForm({
       if (prefilled.value !== undefined) setValue(prefilled.value);
     }
   }, [answerOptions, exercise.type, submittedAnswer]);
+  const elapsed = () => Math.max(0, Math.round(performance.now() - answerStartedAt.current));
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (inputsLocked) return;
@@ -220,7 +223,7 @@ export function ExerciseForm({
     }
     setAnswerError('');
     startTimerAfterFeedback();
-    onSubmit(answer, Math.max(0, Math.round(performance.now() - answerStartedAt.current)));
+    onSubmit(answer, elapsed());
   };
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLFormElement>) => {
     if (event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -354,6 +357,20 @@ export function ExerciseForm({
         </Button>
         {actions}
       </div>
+      {onDontRemember && !locked && explainStep !== 'self-check' ? (
+        <Button
+          type="button"
+          variant="link"
+          className="px-0 font-normal text-muted-foreground"
+          disabled={inputsLocked}
+          onClick={() => {
+            setAnswerError('');
+            onDontRemember(elapsed());
+          }}
+        >
+          I don't remember
+        </Button>
+      ) : null}
       {exercise.type === 'explain' && explainStep === 'self-check' ? (
         <fieldset className="space-y-2">
           <legend className="text-base font-medium">Which of these did your answer include?</legend>

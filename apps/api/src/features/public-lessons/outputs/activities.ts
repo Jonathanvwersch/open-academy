@@ -137,6 +137,7 @@ const feedback = {
   feedback: z.string(),
   graded_by: z.string(),
   rubric: rubric.optional(),
+  correctAnswer: z.string().optional(),
   yourAnswer: z.string().optional(),
   exemplar: z.string().optional(),
   solution: z.string().optional(),

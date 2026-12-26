@@ -136,7 +136,10 @@ export function useSessionActions({
     }
   };
 
-  const submitAnswer = async (answer: unknown, durationMs: number) => {
+  const submitAttempt = async (
+    input: { answer: unknown } | { dontRemember: true },
+    durationMs: number,
+  ) => {
     if (!exerciseId || !activity) return;
     setSubmittingAnswer(true);
     setSubmitError('');
@@ -150,7 +153,7 @@ export function useSessionActions({
       const response = await apiFetch('/api/attempts', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ exerciseId, activityId: activity.id, answer, mode, durationMs }),
+        body: JSON.stringify({ exerciseId, activityId: activity.id, ...input, mode, durationMs }),
       });
       const data = (await response.json().catch(() => ({}))) as AttemptResponse;
       const { activityCompleted, ...attemptResult } = data;
@@ -355,7 +358,8 @@ export function useSessionActions({
   return {
     markLessonViewed,
     completeActivity,
-    submitAnswer,
+    submitAnswer: (answer: unknown, durationMs: number) => submitAttempt({ answer }, durationMs),
+    dontRemember: (durationMs: number) => submitAttempt({ dontRemember: true }, durationMs),
     handleHint,
     hintButton,
     continueNext,

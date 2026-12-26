@@ -77,6 +77,7 @@ export interface SessionActivity {
     rubric?: RubricFeedbackItem[];
     exemplar?: string;
     solution?: string;
+    correctAnswer?: string;
     yourAnswer?: string;
     answerOptions?: AnswerOptions;
   } | null;

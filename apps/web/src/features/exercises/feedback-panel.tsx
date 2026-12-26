@@ -80,17 +80,19 @@ export function FeedbackPanel({
   const correct = Number(result.correct) >= 1;
   const partial = Number(result.correct) > 0 && !correct;
   const writtenAnswer = typeof result.exemplar === 'string';
+  const reveal = typeof result.correctAnswer === 'string' && result.yourAnswer === undefined;
   const showAnswers = typeof result.yourAnswer === 'string' && (writtenAnswer || !correct);
   const solution =
     typeof result.solution === 'string' && result.solution.trim() ? result.solution : '';
   const showFeedback = Boolean(feedback);
   const showSolution =
     result.followUp !== true &&
-    !writtenAnswer &&
+    (!writtenAnswer || reveal) &&
     Boolean(solution) &&
     !(correct && showFeedback) &&
-    !(showAnswers && solution.trim() === String(result.correctAnswer ?? '').trim());
-  const solutionHasDivider = showFeedback || showAnswers || rubric.some((item) => item.judgement);
+    !((showAnswers || reveal) && solution.trim() === String(result.correctAnswer ?? '').trim());
+  const solutionHasDivider =
+    showFeedback || showAnswers || reveal || rubric.some((item) => item.judgement);
   const statusClass =
     result.status === 'self_check_required'
       ? 'border-amber-300 bg-amber-50 text-amber-950'
@@ -164,6 +166,12 @@ export function FeedbackPanel({
               </li>
             ))}
           </ul>
+        </div>
+      ) : null}
+      {reveal && !writtenAnswer ? (
+        <div className="mt-3">
+          <p className="font-medium">Correct answer</p>
+          <Markdown>{String(result.correctAnswer)}</Markdown>
         </div>
       ) : null}
       {showAnswers && !hideAnswerLines ? (

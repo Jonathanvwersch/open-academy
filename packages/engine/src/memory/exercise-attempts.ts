@@ -15,7 +15,7 @@ import type { Activity, Session as StoredSession } from '../store/session-store.
 import { hintsSincePreviousAttempt } from './hint-evidence.js';
 import { calculateCredit } from './mastery.js';
 import { applyMastery } from './mastery-service.js';
-import { attemptAllowsRetry, attemptFeedback } from './retry.js';
+import { attemptAllowsRetry, attemptFeedback, isDontRemember } from './retry.js';
 import {
   completeReviewActivity,
   type ReviewScheduler,
@@ -53,7 +53,7 @@ export async function prepareExerciseAttempt(
   }
   if (session?.status === 'completed' || session?.status === 'abandoned')
     return { kind: 'conflict' as const, body: { error: 'This study session has ended' } };
-  if (input.sessionId !== undefined) {
+  if (input.sessionId !== undefined || isDontRemember(input.answer)) {
     const progress = activity?.progress as SessionActivity['progress'] | undefined;
     const currentId = activity?.exerciseIds.find(
       (id) => !progress?.completedExerciseIds?.includes(id),
@@ -64,7 +64,8 @@ export async function prepareExerciseAttempt(
       (session?.plan as { quizFollowUp?: string } | undefined)?.quizFollowUp &&
       session?.activities.some((row) => row.status === 'in_progress');
     if (
-      session?.id !== input.sessionId ||
+      !session ||
+      (input.sessionId !== undefined && session.id !== input.sessionId) ||
       session.status !== 'active' ||
       (activity?.status !== 'planned' && activity?.status !== 'in_progress') ||
       currentId !== exercise.id ||

@@ -242,19 +242,23 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'submit_answer',
     'Submit an answer',
-    'Use when recording the learner’s own answer with the exact current target. Returns feedback, a self-check request or the updated turn. Do not use when answering a private lesson. Use answer_private_lesson. Grading can change mastery, progress and reviews. Submit clear answers immediately unless the learner asks to hold. Timed quiz and placement answers are final. Send timed answers before the server deadline. Only for placement, set answer.dontKnow to true if the learner explicitly says they do not know. Lesson quiz answers stay editable until finish_quiz. Use a savedAnswers target to revise one on request. For multiple choice use option IDs, never display labels. Call hold_lesson_answer for a held lesson check and set confirmed only with explicit approval to submit. Record decisive help with explain_lesson_problem. When upNext.canPresentWhileSaving is true, present the preview while saving and confirm its target against the result before submitting. Use the returned question directly or follow the next action at a boundary or conflict.',
+    'Use when recording the learner’s own answer with the exact current target. Returns feedback, a self-check request or the updated turn. Do not use when answering a private lesson. Use answer_private_lesson. Grading can change mastery, progress and reviews. Submit clear answers immediately unless the learner asks to hold. For forgotten review answers, give one small non-spoiling nudge if untried, then use dontRemember without answer if still stuck. Timed quiz and placement answers are final. Send timed answers before the server deadline. Only for placement, set answer.dontKnow to true if the learner explicitly says they do not know. Lesson quiz answers stay editable until finish_quiz. Use a savedAnswers target to revise one on request. For multiple choice use option IDs, never display labels. Call hold_lesson_answer for a held lesson check and set confirmed only with explicit approval to submit. Record decisive help with explain_lesson_problem. When upNext.canPresentWhileSaving is true, present the preview while saving and confirm its target against the result before submitting. Use the returned question directly or follow the next action at a boundary or conflict.',
     z.strictObject({
       target: target.describe(
         'Copy the exact target from the question or savedAnswers. Never construct IDs.',
       ),
-      answer,
+      answer: answer.optional(),
+      dontRemember: z
+        .boolean()
+        .optional()
+        .describe('Only for a review lapse. Omit answer to reveal the solution and record a miss.'),
       confirmed: z
         .literal(true)
         .optional()
         .describe('Only after explicit approval to act on a held lesson check.'),
     }),
     update,
-    (l, a) => submit(l, a.target, a.answer, a.confirmed),
+    (l, a) => submit(l, a.target, a.answer, a.confirmed, a.dontRemember),
   );
   tool(
     'advance_activity',

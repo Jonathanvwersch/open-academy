@@ -151,3 +151,100 @@ test('save_skill_diagnostic returns field-level errors for invalid input', async
     await client.close();
   }
 });
+
+test('private review lapses reveal feedback once, stay due and advance without a retry', async () => {
+  const now = new Date('2026-06-02T12:00:00Z');
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+    authClock: () => now,
+  });
+  const client = await (await connect(app)).open();
+  try {
+    const saved = await data(client, 'save_private_lesson', { lesson: lessonBody });
+    const answer = (input: Record<string, unknown>) =>
+      call(client, 'answer_private_lesson', { ...saved, ...input });
+    expect((await answer({ attempt: 1, dontRemember: true })).isError).toBe(true);
+    await data(client, 'answer_private_lesson', { ...saved, attempt: 1, option: 'A' });
+    const review = await data(client, 'open_draft', { id: saved.id });
+    expect(review.tutoring).toMatchObject({
+      mode: 'review',
+      guidance: expect.stringContaining('dontRemember'),
+    });
+    expect((await answer({ attempt: 2 })).isError).toBe(true);
+    expect((await answer({ attempt: 2, option: 0, dontRemember: true })).isError).toBe(true);
+    const result = await data(client, 'answer_private_lesson', {
+      ...saved,
+      attempt: 2,
+      dontRemember: true,
+    });
+    expect(result).toMatchObject({
+      correct: false,
+      retry: false,
+      passComplete: true,
+      question: null,
+      correctAnswer: '2 m',
+      feedback: lessonBody.questions[0].feedback,
+      dueAt: now.toISOString(),
+    });
+    expect((await answer({ attempt: 2, dontRemember: true })).isError).toBe(true);
+  } finally {
+    await client.close();
+  }
+});
+
+test('a later correct answer keeps a forgotten question due until a clean review pass', async () => {
+  let now = new Date('2026-06-02T12:00:00Z');
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+    authClock: () => now,
+  });
+  const learner = await connect(app);
+  const client = await learner.open();
+  try {
+    const saved = await data(client, 'save_private_lesson', {
+      lesson: {
+        ...lessonBody,
+        questions: [
+          ...lessonBody.questions,
+          {
+            prompt: 'How many metres does 3 cm represent at the same scale?',
+            options: ['3 m', '30 m'],
+            correctIndex: 0,
+            feedback: 'Three centimetres represent three metres.',
+          },
+        ],
+      },
+    });
+    const answer = (attempt: number, input: { option: string } | { dontRemember: true }) =>
+      data(client, 'answer_private_lesson', { ...saved, attempt, ...input });
+    await answer(1, { option: 'A' });
+    await answer(2, { option: 'A' });
+    const lapse = await answer(3, { dontRemember: true });
+    expect(lapse).toMatchObject({
+      correct: false,
+      retry: false,
+      target: { attempt: 4 },
+      dueAt: now.toISOString(),
+    });
+    now = new Date('2026-06-02T12:05:00Z');
+    const resumed = await data(client, 'open_draft', { id: saved.id });
+    const result = await answer(resumed.attempt, { option: 'A' });
+    expect(result).toMatchObject({ correct: true, passComplete: true, dueAt: lapse.dueAt });
+    const plan = await data(client, 'get_study_progress', { view: 'plan' });
+    expect(plan.privateLessons).toContainEqual(expect.objectContaining({ id: saved.id }));
+    await answer(5, { option: 'A' });
+    const clean = await answer(6, { option: 'A' });
+    expect(new Date(clean.dueAt).getTime()).toBeGreaterThan(now.getTime());
+    expect(
+      (await data(client, 'get_study_progress', { view: 'plan' })).privateLessons ?? [],
+    ).toEqual([]);
+  } finally {
+    await client.close();
+  }
+});

@@ -43,6 +43,7 @@ export function classify(data: unknown) {
 const receipt = z.object({
   outcome: z.enum(['correct', 'incorrect']),
   feedback: z.string().nullish(),
+  correctAnswer: z.string().optional(),
   solution: z.string().nullish(),
   exemplar: z.string().nullish(),
   retryAllowed: z.boolean().optional(),

@@ -150,6 +150,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
       explanation: lesson.explanation,
       workedExample: lesson.workedExample,
       dueAt: draft.dueAt,
+      reviewing: draft.attempts >= lesson.questions.length,
       ...privateLessonTurn(lesson, id, draft.revision, draft.attempts + 1),
     };
   }
@@ -258,22 +259,39 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
         return save('lesson', lesson.title, lesson, id, revision, tx);
       });
     },
-    async answer(id: string, revision: number, attempt: number, option: number | string) {
+    async answer(
+      id: string,
+      revision: number,
+      attempt: number,
+      option: number | string | undefined,
+      dontRemember = false,
+    ) {
+      if (dontRemember ? option !== undefined : option === undefined)
+        throw new DraftError('Provide either an option or dontRemember.');
       const draft = await get(id);
       if (draft.kind !== 'lesson' || draft.revision !== revision || draft.attempts + 1 !== attempt)
         throw new DraftError('Reopen this lesson before answering.');
       const lesson = privateLesson.parse(draft.document);
       const question = lesson.questions[draft.attempts % lesson.questions.length];
-      const selected = resolvePrivateLessonOption(question.options, option);
-      if ('error' in selected) throw new DraftError(selected.error);
-      const correct = selected.index === question.correctIndex;
-      const answeredAt = now();
-      const dueAt = privateLessonDueAt({ correct, now: answeredAt, timeZone });
-      const finished = correct && attempt % lesson.questions.length === 0;
+      if (dontRemember && draft.attempts < lesson.questions.length)
+        throw new DraftError('Use dontRemember only when reviewing a completed private lesson.');
+      const selected =
+        option === undefined ? undefined : resolvePrivateLessonOption(question.options, option);
+      if (selected && 'error' in selected) throw new DraftError(selected.error);
+      const correct = selected?.index === question.correctIndex;
+      const advances = correct || dontRemember;
+      const finished = advances && attempt % lesson.questions.length === 0;
+      // A retry can recover a wrong option. A forgotten answer advances without recovery.
+      const passHadLapse = draft.passHadLapse || dontRemember;
+      const dueAt =
+        draft.passHadLapse && draft.dueAt
+          ? draft.dueAt
+          : privateLessonDueAt({ correct, now: now(), timeZone });
       const changed = await db
         .update(courseDrafts)
         .set({
-          attempts: correct ? attempt : draft.attempts,
+          attempts: advances ? attempt : draft.attempts,
+          passHadLapse: !finished && passHadLapse,
           dueAt,
         })
         .where(
@@ -281,32 +299,30 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
         )
         .returning({ id: courseDrafts.id });
       if (!changed.length) throw new DraftError('The question has changed. Reopen this lesson.');
-      const feedback = privateLessonFeedback(correct, question.feedback);
-      if (!correct) {
-        return {
-          id,
-          revision,
-          correct,
-          feedback,
-          dueAt,
-          retry: true,
-          ...privateLessonTurn(lesson, id, revision, attempt),
-        };
+      const grade = {
+        id,
+        revision,
+        correct,
+        feedback: privateLessonFeedback(advances, question.feedback),
+        dueAt,
+      };
+      if (!advances) {
+        return { ...grade, retry: true, ...privateLessonTurn(lesson, id, revision, attempt) };
       }
       const seriesGuidance =
         finished && lesson.series
           ? seriesPassGuidance({
+              passHadLapse,
               currentId: id,
               series: lesson.series,
               lessons: await loadSeriesLessons(db, userId, lesson.series.id),
             })
           : undefined;
       return {
-        id,
-        revision,
-        correct,
-        feedback,
-        dueAt,
+        ...grade,
+        ...(dontRemember
+          ? { retry: false, correctAnswer: question.options[question.correctIndex] }
+          : {}),
         ...(finished
           ? {
               question: null,
