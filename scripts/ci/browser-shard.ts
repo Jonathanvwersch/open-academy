@@ -31,6 +31,11 @@ for (const line of lines) {
   groups.set(path, group);
 }
 
+// The fixture job lists the full suite on every PR, including the sandboxed MCP apps.
+if (suite === 'fixture' && !lines.some((line) => line.includes(' › mcp-widgets.spec.ts:'))) {
+  throw new Error('Playwright did not discover the MCP widget tests.');
+}
+
 const shard = balancedShard([...groups.values()], Number(index), Number(count)).flat();
 if (shard.length === 0) throw new Error('Expected at least one Playwright test in the shard.');
 process.stdout.write(`${shard.join('\n')}\n`);
