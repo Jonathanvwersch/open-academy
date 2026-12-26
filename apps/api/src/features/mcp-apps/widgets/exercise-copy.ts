@@ -13,6 +13,12 @@ export const ui = {
   solution: 'Solution',
   selfCheck: 'Check your answer against the criteria and submit again.',
   unavailable: 'Quiz unavailable. Reopen the lesson quiz in chat.',
+  stale:
+    'This question was already answered or is no longer current. Continue in chat for the current question.',
+  sent: 'Your answer was sent to chat for confirmation.',
+  unsent: 'Chat could not receive your answer. Copy it into chat.',
+  noTools: 'This host does not support direct answer submission.',
+  failed: 'The host could not submit your answer.',
   retry: 'Could not confirm the result. Try again or resume in chat.',
   progress: 'Quiz progress',
   line: 'Line number',

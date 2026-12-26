@@ -82,7 +82,7 @@ export function studyTool(server: McpServer, access: StudyAccess) {
         _meta:
           name === 'start_quiz' || name === 'start_lesson_quiz'
             ? withAppUi(meta, 'ui://open-academy/quiz.html')
-            : name === 'get_next_activity'
+            : name === 'get_next_activity' || name === 'submit_answer'
               ? withAppUi(meta, 'ui://open-academy/review.html')
               : name === 'get_study_progress'
                 ? withAppUi(meta, 'ui://open-academy/progress.html')

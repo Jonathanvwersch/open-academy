@@ -9,7 +9,7 @@ const quiz = 'ui://open-academy/quiz.html';
 const review = 'ui://open-academy/review.html';
 const mimeType = 'text/html;profile=mcp-app';
 
-test('only the activity, quiz and progress tools advertise their self-contained widgets', async () => {
+test('only the activity, answer, quiz and progress tools advertise their self-contained widgets', async () => {
   const securitySchemes = [{ type: 'oauth2', scopes: ['study'] }];
   const server = createPublicLessonsMcp(
     async () => {
@@ -31,9 +31,11 @@ test('only the activity, quiz and progress tools advertise their self-contained 
       'get_next_activity',
       'get_study_progress',
       'start_quiz',
+      'submit_answer',
     ]);
     for (const [name, resourceUri] of [
       ['get_next_activity', review],
+      ['submit_answer', review],
       ['start_quiz', quiz],
       ['get_study_progress', uri],
     ]) {

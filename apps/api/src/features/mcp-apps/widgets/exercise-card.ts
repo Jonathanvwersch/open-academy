@@ -1,3 +1,4 @@
+import { chatAnswer, hostError, toolError } from './answer-error.js';
 import { type Exercise, submission } from './exercise.js';
 import { element, rich, ui } from './exercise-copy.js';
 import { app, ready } from './shell.js';
@@ -100,9 +101,7 @@ export function answerForm(
     };
     form.append(button);
   }
-  form.append(element('button', label));
-  form.onsubmit = (event) => {
-    event.preventDefault();
+  const submit = () => {
     if ((question.type === 'mc' || question.type === 'debug') && !selected.size) {
       status.textContent = ui.selectFirst;
       return;
@@ -116,23 +115,72 @@ export function answerForm(
       return;
     }
     const call = submission(target, question, [...selected], input.value);
-    request(ui.saving, () => app.callServerTool(call, options), receive);
+    sendAnswer(call.arguments, receive);
+  };
+  // Sandboxed hosts may block native submission before firing submit.
+  form.append(action(label, submit));
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    submit();
   };
   return form;
 }
 export type Result = { structuredContent?: unknown; isError?: boolean; content?: unknown };
 
 export function errorFeedback(result: Result) {
-  if (!result.isError || !Array.isArray(result.content)) return;
-  const text = result.content[0]?.text;
-  if (typeof text !== 'string') return;
-  try {
-    const feedback = JSON.parse(text)?.error;
-    if (typeof feedback === 'string') return feedback;
-  } catch {
-    // Non-JSON host errors have no learner-facing feedback.
-  }
+  if (result.isError) return toolError(result.content).message;
 }
+
+export function sendAnswer(
+  args: { target: Record<string, unknown>; answer?: unknown; dontRemember?: true },
+  receive: (result: Result) => void,
+) {
+  return request(
+    ui.saving,
+    async () => {
+      const current = version;
+      let message: string;
+      try {
+        if (!app.getHostCapabilities()?.serverTools) throw new Error(ui.noTools);
+        const result = await app.callServerTool(
+          { name: 'submit_answer', arguments: args },
+          options,
+        );
+        if (!result.isError) return { result };
+        const error = toolError(result.content);
+        if (!error.host) return { result };
+        message = error.message;
+      } catch (error) {
+        message = hostError(error);
+      }
+      if (current !== version) return;
+      const text = chatAnswer(args.target, args.dontRemember ? "I don't remember" : args.answer);
+      status.textContent = message;
+      try {
+        const response = await app.sendMessage(
+          { role: 'user', content: [{ type: 'text', text }] },
+          options,
+        );
+        if (!response.isError) return { message, sent: true };
+      } catch {
+        // A host can lack both tools and chat support.
+      }
+      return { message, sent: false, text };
+    },
+    (response) => {
+      if (!response) return;
+      if (response.result) {
+        receive(response.result);
+        return;
+      }
+      if (response.sent) card.replaceChildren();
+      status.textContent = [response.message, response.sent ? ui.sent : ui.unsent, response.text]
+        .join(' ')
+        .trim();
+    },
+  );
+}
+
 export function payload({ structuredContent }: Result) {
   return structuredContent && typeof structuredContent === 'object' && 'data' in structuredContent
     ? structuredContent.data

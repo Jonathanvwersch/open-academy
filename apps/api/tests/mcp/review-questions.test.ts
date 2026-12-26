@@ -249,6 +249,7 @@ test('a chat with a stale question can resume after a browser answer without rec
     const stale = await call(client, 'submit_answer', { target: first.target, answer: 'b' });
     expect(stale.isError).toBe(true);
     expect(JSON.stringify(stale.content)).toContain('get_next_activity');
+    expect(stale.content[0]).toMatchObject({ text: expect.stringContaining('"staleTarget":true') });
     const resumed = await data(client, 'get_next_activity', { sessionId });
     expect(resumed).toMatchObject({ target: first.upNext.target, question: first.upNext.question });
     expect(await attemptsForActivity()).toHaveLength(1);

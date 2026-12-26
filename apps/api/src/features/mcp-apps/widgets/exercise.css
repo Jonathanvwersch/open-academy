@@ -58,7 +58,6 @@ button[aria-pressed="false"] {
   background: transparent;
   font-weight: normal;
 }
-button[aria-pressed="true"],
 button:hover {
   border-color: currentColor;
 }
@@ -68,4 +67,18 @@ button:disabled {
 }
 [role="status"]:not(:empty) {
   margin-top: 0.75rem;
+}
+button[aria-pressed]::before {
+  content: "○";
+  display: inline-block;
+  width: 1.5em;
+}
+button[aria-pressed="true"] {
+  background: #12469b;
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #12469b;
+}
+button[aria-pressed="true"]::before {
+  content: "✓";
 }
