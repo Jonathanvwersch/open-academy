@@ -55,16 +55,18 @@ function title(turn: Review) {
   return [turn.stage === 'question' ? 'Review' : 'Lesson', topic].filter(Boolean).join(' · ');
 }
 
-function front(turn: Review, append = false) {
+function front(turn: Review, previous?: HTMLElement) {
   current = turn;
   lapse = false;
   const { question, target } = turn;
-  if (!append) card.replaceChildren();
-  card.append(
+  const active = element('section');
+  active.className = 'question';
+  card.replaceChildren(...(previous ? [previous, active] : [active]));
+  active.append(
     meta(title(turn), turn.questionNumber, turn.totalQuestions),
     rich('h2', question.prompt),
   );
-  if (question.code) card.append(element('pre', question.code));
+  if (question.code) active.append(element('pre', question.code));
   const form = answerForm(question, ui.submit, target, reveal);
   const forget = action("I don't remember", () => {
     lapse = true;
@@ -74,7 +76,7 @@ function front(turn: Review, append = false) {
   });
   forget.className = 'quiet';
   form.querySelector('footer')?.append(forget);
-  card.append(form);
+  active.append(form);
 }
 
 function stale(turn: Review) {
@@ -156,15 +158,9 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
   const next = grade.nextReview;
   card.querySelector('.previous')?.remove();
   const marked = turn?.question.type === 'mc' && markChoices(turn, grade);
-  if (!turn) card.replaceChildren(element('span', ui.saved));
+  if (!turn) card.replaceChildren();
   else if (turn.question.type !== 'mc') card.querySelector('form')?.remove();
   const expected = grade.correctAnswer || grade.exemplar;
-  if (!marked && expected && !grade.retryAllowed) {
-    const block = element('div');
-    block.className = 'expected';
-    block.append(element('small', 'Expected answer'), rich('p', expected));
-    card.append(block);
-  }
   const outcome = forgot || grade.dontRemember || grade.assisted ? 'review' : grade.outcome;
   const line = element('div');
   line.className = 'outcome';
@@ -178,19 +174,26 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
   );
   heading.dataset.outcome = outcome;
   line.append(heading);
-  if (turn?.stage === 'question') line.append(element('small', schedule(grade)));
+  if (turn?.stage === 'question' || (!turn && (grade.nextReviewAt || next?.stage === 'question'))) {
+    line.append(element('small', schedule(grade)));
+  }
   if (grade.assisted) line.append(element('small', 'Assisted · No credit'));
   card.append(line);
   const explanations = new Set([grade.feedback?.trim(), grade.solution?.trim()]);
   for (const text of explanations) {
     if (text && text !== expected?.trim()) card.append(rich('p', text));
   }
+  if (!marked && expected && !grade.retryAllowed) {
+    const block = element('div');
+    block.className = 'expected';
+    block.append(element('small', 'Expected answer'), rich('p', expected));
+    card.append(block);
+  }
   if (!turn && next) {
-    const previous = element('div');
+    const previous = element('section');
     previous.className = 'previous';
     previous.append(...card.childNodes);
-    card.append(previous);
-    return front(next, true);
+    return front(next, previous);
   }
   const footer = element('footer');
   footer.append(

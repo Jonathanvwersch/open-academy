@@ -1,47 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { mount, result } from './mcp-host';
 
-const question = {
-  id: 'sum',
-  type: 'mc',
-  prompt: 'What is two plus three?',
-  options: [
-    { id: 'opt-91', text: 'Four' },
-    { id: 'opt-37', text: 'Five' },
-  ],
-};
-const review = {
-  title: 'Addition',
-  questionNumber: 1,
-  totalQuestions: 3,
-  stage: 'question',
-  kind: 'review',
-  next: 'submit_answer',
-  sessionId: 'session',
-  activityId: 'activity',
+import {
+  grade,
+  lapseResult,
+  nextQuestion,
   question,
-  target: {
-    kind: 'exercise',
-    mode: 'review',
-    sessionId: 'session',
-    activityId: 'activity',
-    exerciseId: question.id,
-    expectedAttempt: 2,
-  },
-};
-const quiz = {
-  stage: 'lesson_quiz',
-  next: 'submit_answer',
-  conceptId: 'addition',
-  activityId: 'quiz',
-  questionNumber: 1,
-  totalQuestions: 2,
-  question,
-  target: { kind: 'lesson_quiz', conceptId: 'addition', activityId: 'quiz', itemId: 'item' },
-};
-const solution = 'Start with two. Count three more steps to reach five.';
-const grade = { outcome: 'correct', correctAnswer: 'Five', solution };
-const nextQuestion = { ...question, id: 'second', prompt: 'What is three plus one?' };
+  quiz,
+  review,
+  solution,
+} from './mcp-widget-fixtures';
 
 function submission(target: object, answer: object) {
   return {
@@ -82,18 +50,6 @@ for (const transparent of [false, true]) {
   });
 }
 
-const lapseResult = {
-  ...review,
-  ...grade,
-  question: nextQuestion,
-  questionNumber: 2,
-  target: { ...review.target, exerciseId: nextQuestion.id },
-  outcome: 'incorrect',
-  saved: true,
-  hasSolution: true,
-  feedback: '',
-  answerOptions: { selected: [], correct: ['opt-37'] },
-};
 for (const format of ['structured', 'wrapped', 'direct']) {
   test(`Review reveals a lapse immediately with ${format} content`, async ({ page }) => {
     const reply =
@@ -262,22 +218,64 @@ for (const widget of ['review', 'quiz'] as const) {
   }
 }
 
-test('Review renders the grade receipt and next card from a top-level submit_answer notification', async ({
-  page,
-}) => {
-  const { frame, button, notify, calls } = await mount(page, 'review', review, {
-    replies: [{ result: result({ outcome: 'correct', correctAnswer: 'Four' }) }],
+for (const width of [600, 320]) {
+  test(`Review separates a submit_answer receipt and active question at ${width}px`, async ({
+    page,
+  }) => {
+    const forgot = width === 320;
+    const { frame, button, notify, calls } = await mount(page, 'review', review, {
+      replies: [
+        { result: result({ outcome: forgot ? 'incorrect' : 'correct', correctAnswer: 'Four' }) },
+      ],
+    });
+    await page
+      .locator('iframe')
+      .evaluate((node, size) => node.setAttribute('width', String(size)), width);
+    await expect(frame.getByRole('heading')).toHaveText(question.prompt);
+    await expect(frame.locator('main')).toHaveCSS('border-top-width', '1px');
+    const target = { ...review.target, exerciseId: nextQuestion.id, expectedAttempt: 1 };
+    await notify({ ...review, ...grade, question: nextQuestion, questionNumber: 2, target });
+    const previous = frame.locator('.previous');
+    const active = frame.locator('.question');
+    await expect(previous.locator('h3, p')).toHaveText(['✓ Correct', solution, 'Five']);
+    await expect(previous.getByText('Expected answer')).toBeVisible();
+    await expect(frame.getByText('Answer saved')).toHaveCount(0);
+    await expect(active.getByRole('heading')).toHaveText(nextQuestion.prompt);
+    for (const panel of [previous, active]) {
+      await expect(panel).toHaveCSS('border-top-width', '1px');
+    }
+    const bar = active.getByRole('progressbar');
+    await expect(bar).toHaveCSS('height', '2px');
+    await expect(bar).toHaveAttribute('value', '2');
+    const top = await previous.boundingBox();
+    const bottom = await active.boundingBox();
+    const line = await bar.boundingBox();
+    if (!top || !bottom || !line) throw new Error('Missing review layout');
+    expect(bottom.y - top.y - top.height).toBeCloseTo(12, 0);
+    expect(line.y - bottom.y).toBeCloseTo(1, 0);
+    expect(bottom.width).toBe(width);
+    if (forgot) {
+      await button("I don't remember").click();
+    } else {
+      await active.getByRole('button', { name: /Four/ }).click();
+      await button('Submit').click();
+    }
+    await expect(previous).toHaveCount(0);
+    await expect(frame.getByText(forgot ? '↺ Marked for review' : '✓ Correct')).toBeVisible();
+    await expect
+      .poll(calls)
+      .toEqual([submission(target, forgot ? { dontRemember: true } : { answer: 'opt-91' })]);
   });
-  await expect(frame.getByRole('heading')).toHaveText(question.prompt);
-  const target = { ...review.target, exerciseId: nextQuestion.id, expectedAttempt: 1 };
-  await notify({ ...review, ...grade, question: nextQuestion, target });
-  await expect(frame.getByText('Answer saved')).toBeVisible();
-  await expect(frame.getByRole('heading')).toHaveText(['✓ Correct', nextQuestion.prompt]);
-  await expect(frame.getByText(solution)).toBeVisible();
-  await frame.getByRole('button', { name: /Four/ }).click();
-  await button('Submit').click();
-  await expect(frame.getByText('✓ Correct')).toBeVisible();
-  await expect.poll(calls).toEqual([submission(target, { answer: 'opt-91' })]);
+}
+
+test('Standalone receipt starts with the outcome and schedule', async ({ page }) => {
+  const nextReviewAt = new Date(Date.now() + 4 * 86400000).toISOString();
+  const { frame } = await mount(page, 'review', { ...grade, nextReviewAt });
+  await expect(frame.locator('main')).toHaveCSS('border-top-width', '1px');
+  await expect(frame.locator('#card > :first-child')).toHaveText('✓ CorrectNext review in 4 days');
+  await expect(frame.locator('p')).toHaveText([solution, 'Five']);
+  await expect(frame.getByText('Answer saved')).toHaveCount(0);
+  await expect(frame.getByRole('progressbar')).toHaveCount(0);
 });
 
 test('Review keeps the newer card when a pending submission replies late', async ({ page }) => {
