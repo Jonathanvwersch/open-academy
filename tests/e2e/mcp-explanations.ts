@@ -51,6 +51,42 @@ export function explanationTests() {
     await expect.poll(calls).toEqual([submission(review.target, { dontRemember: true })]);
   });
 
+  test('quiz can finish after the host sends the tutor result elsewhere', async ({ page }) => {
+    const ref = { activityId: quiz.activityId, conceptId: quiz.conceptId };
+    const quizAttemptId = 'current';
+    const turn = { ...quiz, quizAttemptId, question: explanation, questionNumber: 2 };
+    const finished = { ...ref, quizAttemptId, stage: 'lesson_quiz_finished', next: 'finish_quiz' };
+    const last = { attemptId: quizAttemptId, passed: true, score: 1, correctCount: 2, total: 2 };
+    const { frame, button, status, calls } = await mount(page, 'quiz', turn, {
+      replies: [
+        { result: result(turn) },
+        { result: result({ ...finished, quizAttemptId: 'other' }) },
+        { result: result(finished) },
+        { result: result({ run: { quiz: { last } }, activityCompleted: true }) },
+      ],
+    });
+    await frame.getByRole('textbox').fill('I counted.');
+    await button('Submit').click();
+    const check = button('Check quiz status');
+    await check.click();
+    await expect(status).toContainText('Still waiting');
+    await expect(button('Submit')).toBeDisabled();
+    await check.click();
+    await expect(status).toContainText('Reopen');
+    await check.click();
+    await expect(frame.getByRole('heading')).toHaveText('Quiz passed');
+    const tool = (name: string) => ({
+      method: 'tools/call',
+      params: { name, arguments: { quiz: { kind: 'lesson', ...ref } } },
+    });
+    expect((await calls()).slice(1)).toEqual([
+      tool('get_quiz_status'),
+      tool('get_quiz_status'),
+      tool('get_quiz_status'),
+      tool('finish_quiz'),
+    ]);
+  });
+
   for (const widget of ['review', 'quiz'] as const) {
     const turn = widget === 'review' ? review : quiz;
     const key = widget === 'review' ? 'sum · activity · 2' : 'item · quiz';
@@ -93,6 +129,8 @@ export function explanationTests() {
         target: widget === 'review' ? lapseResult.target : { ...quiz.target, itemId: 'next' },
       });
       await expect(frame.getByText(nextQuestion.prompt)).toBeVisible();
+      await expect(frame.getByRole('button', { name: /Four/ })).toBeEnabled();
+      await expect(button('Submit')).toBeEnabled();
       if (widget === 'review') await expect(frame.locator('.previous')).toContainText(solution);
       else await expect(status).toHaveText('Answer saved');
     });

@@ -24,7 +24,10 @@ export function lessonQuizTurn(quiz: LessonQuiz, ref: LessonQuizRef) {
     answersEditable: true,
     savedAnswers: items
       .filter(({ item }) => item.answered && !item.locked)
-      .map(({ item, questionNumber }) => ({ questionNumber, target: target(item.id) })),
+      .map(({ item, questionNumber }) => ({
+        questionNumber,
+        target: { ...target(item.id), revise: true as const },
+      })),
   };
   return current
     ? {

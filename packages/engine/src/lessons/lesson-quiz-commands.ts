@@ -181,6 +181,8 @@ export async function answerLessonQuiz(
     const item = quizItems.find((row) => row.id === input.itemId);
     if (!item) return { kind: 'not_found' as const };
     if (
+      (input.expectedAnswered !== undefined &&
+        input.expectedAnswered !== (item.answeredAt !== null)) ||
       item.attemptId ||
       quizAttempts.find((attempt) => attempt.id === item.quizAttemptId)?.submittedAt
     ) {

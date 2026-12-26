@@ -17,7 +17,12 @@ export type ProblemAnswer = Attachment & {
   answer: unknown;
   durationMs?: number;
 };
-export type QuizAnswer = { itemId: string; answer: unknown; durationMs?: number };
+export type QuizAnswer = {
+  itemId: string;
+  expectedAnswered?: boolean;
+  answer: unknown;
+  durationMs?: number;
+};
 type MasteryHost = { applyMastery: typeof applyMastery };
 export type LessonGrader = (
   exercise: IndexedExercise,

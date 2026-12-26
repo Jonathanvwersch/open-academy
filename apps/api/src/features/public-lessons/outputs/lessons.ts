@@ -113,7 +113,9 @@ const summary = {
   totalQuestions: z.number(),
   unanswered: z.number(),
   answersEditable: z.boolean(),
-  savedAnswers: z.array(z.object(quizItem)),
+  savedAnswers: z.array(
+    z.object({ ...quizItem, target: quizTarget.extend({ revise: z.literal(true) }) }),
+  ),
   saved: z.boolean().optional(),
 };
 export const lessonQuiz = z.union([

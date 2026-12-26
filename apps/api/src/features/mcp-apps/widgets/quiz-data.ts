@@ -8,6 +8,7 @@ const target = z.strictObject({ ...lesson, kind: z.literal('lesson_quiz'), itemI
 const turn = z
   .object({
     ...lesson,
+    quizAttemptId: id.optional(),
     stage: z.literal('lesson_quiz'),
     title: z.string().nullish(),
     next: z.literal('submit_answer'),

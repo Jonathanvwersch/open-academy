@@ -65,6 +65,7 @@ export function answerForm(
   label: string,
   target: Record<string, unknown>,
   receive: (result: Result) => void,
+  onSent?: () => void,
 ) {
   const form = element('form');
   const input =
@@ -133,6 +134,7 @@ export function answerForm(
           if (result.isError) throw new Error();
           lock(true);
           status.textContent = ui.sentToTutor;
+          onSent?.();
         },
         ui.tutorFailed,
       );
@@ -223,7 +225,7 @@ export function listen(
   const waiting = window.setTimeout(() => {
     status.textContent = unavailable;
   }, options.timeout);
-  app.ontoolresult = (result) => {
+  const handleResult = (result: Result) => {
     window.clearTimeout(waiting);
     // A replay must not reopen an explanation already sent to chat.
     const target = gradingTarget && payload(result)?.target;
@@ -243,7 +245,9 @@ export function listen(
     status.textContent = '';
     receive(result, pending);
   };
+  app.ontoolresult = handleResult;
   ready.catch(() => {
     status.textContent = unavailable;
   });
+  return handleResult;
 }
