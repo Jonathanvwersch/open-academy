@@ -1,7 +1,7 @@
 import { publishingGuidance } from '../mcp-publishing.js';
 import { getStartedInstruction } from './get-started.js';
 import { standingPreferenceGuidance } from './study-memory-tools.js';
-import { chatChoices } from './tutoring.js';
+import { cardReply } from './tutoring.js';
 
 const feedbackGuidance =
   'Use send_feedback when the learner asks to pass on feedback about Open Academy.';
@@ -33,9 +33,10 @@ const coursesAndLessons = [
   'Teach code from the chat. For a requested private lesson or series use save_private_lesson with shared series metadata when relevant. Reopen with open_draft. Use answer_private_lesson only if they also want future reviews. Use build_from_lesson for course drafts.',
   'Before drafting a course, call read_course_authoring_guide. Use an existing skill map for starting knowledge. Ask only for missing details and wait. For additions, inspect get_course_extension_context, flag scope or prerequisite gaps and get plan approval. Saving additions requires sign-in.',
   'Follow get_current_lesson. After decisive help use explain_lesson_problem and a fresh check. On hold requests use hold_lesson_answer until explicit approval.',
-  chatChoices,
-  'Use built-in choice controls. Clarify ambiguity. Submit only learner answers. Resume with get_next_activity.',
-  'Present assessment questions as written without help. Defer feedback until the end. Only for placement, use submit_answer with answer.dontKnow set to true for an explicit unknown. State the time limit and wait for explicit readiness before a timed quiz. For start_quiz set quiz.kind to lesson, timed or retake. Check get_quiz_status before finish_quiz. After a lesson pass, only announce advancement if activityCompleted is true. Otherwise resume the original activity. Use review_quiz after grading. Send each timed answer immediately.',
+  cardReply,
+  'Without a card, show progress or the question as written with choices once in order. Only if a chat clarification scrolls the card away, ask for a letter in chat and call submit_answer with its option ID. Never ask them to scroll back.',
+  'Clarify ambiguity. Submit only learner answers. Resume with get_next_activity.',
+  'No assessment help or feedback until the end. Use answer.dontKnow only for placement when the learner says they do not know. Before timed quizzes state the limit and await explicit readiness. Set start_quiz quiz.kind to lesson, timed or retake. Check get_quiz_status before finish_quiz. After a lesson pass, announce advancement only if activityCompleted is true. Otherwise resume that activity. Use review_quiz after grading. Send each timed answer immediately.',
   'Call sign_up when the learner wants an account. Share the link. First sign-in keeps guest drafts.',
   publishingGuidance,
 ].join(' ');

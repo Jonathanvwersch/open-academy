@@ -18,7 +18,6 @@ import {
   presentStudyProgress,
 } from './study-progress-view.js';
 import { studyTool } from './study-tool-registry.js';
-import { chatChoices } from './tutoring.js';
 import { applyUnstartedStudy } from './unstarted-study.js';
 
 const id = z.string().min(1).max(256);
@@ -209,8 +208,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'get_next_activity',
     'Continue studying',
-    'Use when starting planned study or resuming a session. Returns the current stage, question or next action. Do not use when opening a standalone topic or private lesson. Use study_topic or open_draft. This can open a lesson, replace stale questions or close a passed activity. Set reviewNow only on an explicit request to review during a pause. Teach with get_current_lesson first. Set lessonMode to check only when the learner is ready or asks to skip ahead. Follow the returned stage and next action. Use advance_activity for a finished stage and submit_answer for a response. If a question was already returned, present it directly. ' +
-      chatChoices,
+    'Use when starting planned study or resuming a session. Returns the current stage, question or next action. Do not use when opening a standalone topic or private lesson. Use study_topic or open_draft. This can open a lesson, replace stale questions or close a passed activity. Set reviewNow only on an explicit request to review during a pause. Teach with get_current_lesson first. Set lessonMode to check only when the learner is ready or asks to skip ahead. Follow the returned stage and next action. Use advance_activity for a finished stage and submit_answer for a response.',
     z.strictObject({
       sessionId: rowId
         .optional()
@@ -244,8 +242,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'submit_answer',
     'Submit an answer',
-    'Use when recording the learner’s own answer with the exact current target. Returns feedback, a self-check request or the updated turn. Do not use when answering a private lesson. Use answer_private_lesson. Grading can change mastery, progress and reviews. Submit clear answers immediately unless the learner asks to hold. For forgotten review answers, give one small non-spoiling nudge if untried, then use dontRemember without answer if still stuck. Timed quiz and placement answers are final. Send timed answers before the server deadline. Only for placement, set answer.dontKnow to true if the learner explicitly says they do not know. Lesson quiz answers stay editable until finish_quiz. Use a savedAnswers target to revise one on request. Call hold_lesson_answer for a held lesson check and set confirmed only with explicit approval to submit. Record decisive help with explain_lesson_problem. When upNext.canPresentWhileSaving is true, present the preview while saving and confirm its target against the result before submitting. Use the returned question directly or follow the next action at a boundary or conflict. ' +
-      chatChoices,
+    'Use when recording the learner’s own answer with the exact current target. Returns feedback, a self-check request or the updated turn. Do not use when answering a private lesson. Use answer_private_lesson. Grading can change mastery, progress and reviews. Submit clear answers immediately unless the learner asks to hold. For forgotten review answers, give one small non-spoiling nudge if untried, then use dontRemember without answer if still stuck. Timed quiz and placement answers are final. Send timed answers before the server deadline. Only for placement, set answer.dontKnow to true if the learner explicitly says they do not know. Lesson quiz answers stay editable until finish_quiz. Use a savedAnswers target to revise one on request. Call hold_lesson_answer for a held lesson check and set confirmed only with explicit approval to submit. Record decisive help with explain_lesson_problem. Without a card, preview only when upNext.canPresentWhileSaving is true. Verify its target against the result before submitting. Follow the next action at a boundary or conflict.',
     z.strictObject({
       target: target.describe(
         'Copy the exact target from the question or savedAnswers. Never construct IDs.',

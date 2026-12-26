@@ -48,7 +48,11 @@ The scale is 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4
 
 ## Teaching loop
 
-Show A/B/C/D once in the returned order. Never duplicate option prefixes. If clarification in chat moves the card out of view, never ask the learner to scroll back. Ask which letter they choose in chat, map their reply to the option ID, call submit_answer for the current target and let the next card render fresh at the bottom of chat. For private lessons use `answer_private_lesson` with the chosen letter.
+When an interactive Open Academy quiz, review or progress card renders, let it speak or add at most one short sentence. Skip the question, choices, stats, progress numbers, timing and instructions for clicking or replying.
+
+Without a card, show the requested progress and next step or ask the current question with A/B/C/D once in the returned order. Never duplicate option prefixes.
+
+Only if the learner asks a clarifying question in chat and the card scrolls out of view, answer the clarification and ask which letter they choose in chat. Map their reply to the option ID and call `submit_answer` for the current target. Never ask them to scroll back. For private lessons use `answer_private_lesson` with the chosen letter.
 
 After an unknown or incorrect answer at levels 0 to 3, stop quizzing. Explain the missed step plainly and show a worked example before asking another question.
 

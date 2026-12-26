@@ -72,7 +72,7 @@ export function registerQuizTools(tool: ReturnType<typeof studyTool>) {
   tool(
     'start_quiz',
     'Start or resume a quiz',
-    'Use when get_next_activity offers lesson_quiz_ready or timed_quiz_offer, or a graded timed result has retake.eligible. For timed starts and retakes explain the allowance and set confirmed only after the learner explicitly says they are ready. The clock starts immediately. Reopening preserves the deadline. Returns the active question and target, lesson state or saved timed result. Present only the active question. Do not use when checking an existing attempt. Use get_quiz_status.',
+    'Use when get_next_activity offers lesson_quiz_ready or timed_quiz_offer, or a graded timed result has retake.eligible. For timed starts and retakes explain the allowance and set confirmed only after the learner explicitly says they are ready. The clock starts immediately. Reopening preserves the deadline. Returns the active question and target, lesson state or saved timed result. Do not use when checking an existing attempt. Use get_quiz_status.',
     z.strictObject({
       quiz: z
         .discriminatedUnion('kind', [
