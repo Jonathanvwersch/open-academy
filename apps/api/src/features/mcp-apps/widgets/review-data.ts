@@ -1,11 +1,14 @@
 import { z } from 'zod';
 import { exercise } from './exercise.js';
+import { payload } from './payload.js';
 
 const id = z.string().min(1);
 const activity = z.object({
   stage: id.optional(),
   title: z.string().nullish(),
   next: id.optional(),
+  questionNumber: z.int().positive().optional().catch(undefined),
+  totalQuestions: z.int().positive().optional().catch(undefined),
 });
 const review = activity
   .extend({
@@ -32,40 +35,76 @@ const review = activity
       (question.type !== 'mc' || question.options?.length) &&
       (question.type !== 'debug' || question.fix_options?.length),
   );
-export type Review = z.infer<typeof review>;
+const lesson = activity
+  .extend({
+    stage: z.literal('lesson_question'),
+    next: z.literal('submit_answer'),
+    teaching: z.object({ title: id }).nullish(),
+    activityId: id,
+    conceptId: id,
+    submissionHeld: z.literal(false).optional(),
+    question: exercise,
+    target: z.strictObject({
+      kind: z.literal('lesson'),
+      activityId: id,
+      conceptId: id,
+      problemId: id,
+    }),
+  })
+  .refine(
+    ({ target, activityId, conceptId, question }) =>
+      target.activityId === activityId &&
+      target.conceptId === conceptId &&
+      (question.type !== 'mc' || question.options?.length) &&
+      (question.type !== 'debug' || question.fix_options?.length),
+  );
+const playable = z.union([review, lesson]);
+export type Review = z.infer<typeof playable>;
 
 export function classify(data: unknown) {
-  const turn = review.safeParse(data);
+  const turn = playable.safeParse(data);
   if (turn.success) return { type: 'review', turn: turn.data } as const;
   return { type: 'chat', ...activity.parse(data) } as const;
 }
 
+const text = z.string().nullish().catch(undefined);
 const receipt = z.object({
-  outcome: z.enum(['correct', 'incorrect']),
-  feedback: z.string().nullish(),
-  correctAnswer: z.string().optional(),
-  solution: z.string().nullish(),
-  exemplar: z.string().nullish(),
-  retryAllowed: z.boolean().optional(),
+  outcome: z.enum(['correct', 'incorrect']).optional(),
+  correct: z.number().optional().catch(undefined),
+  assisted: z.boolean().optional().catch(undefined),
+  dontRemember: z.boolean().optional().catch(undefined),
+  attemptId: text,
+  feedback: text,
+  correctAnswer: text,
+  solution: text,
+  exemplar: text,
+  nextReviewAt: text,
+  answerOptions: z
+    .object({ correct: z.array(id).optional(), selected: z.array(id).optional() })
+    .optional()
+    .catch(undefined),
+  retryAllowed: z.boolean().optional().catch(undefined),
 });
-
 export function gradedReview(data: unknown) {
-  const grade = receipt.safeParse(data);
-  if (!grade.success) return undefined;
-  return { ...grade.data, nextReview: review.safeParse(data).data };
+  const grade = receipt.safeParse(data).data;
+  if (!grade) return;
+  const outcome =
+    grade.outcome ??
+    (grade.assisted
+      ? 'incorrect'
+      : grade.correct === undefined
+        ? undefined
+        : grade.correct > 0
+          ? 'correct'
+          : 'incorrect');
+  if (!outcome) return;
+  return { ...grade, outcome, nextReview: playable.safeParse(data).data };
 }
 
-const feedback = z.object({ feedback: z.string().min(1) });
-
+const feedback = z.object({ feedback: z.string().trim().min(1) });
 export function reviewFeedback(data: unknown, content?: unknown) {
-  const message = feedback.safeParse(data).data?.feedback;
-  if (message || !Array.isArray(content)) return message;
-  const text = content[0]?.text;
-  if (typeof text !== 'string') return;
-  try {
-    return feedback.safeParse(JSON.parse(text)).data?.feedback;
-  } catch {
-    // Only display explicit feedback from the tool's JSON response.
-    return undefined;
-  }
+  return (
+    feedback.safeParse(data).data?.feedback ??
+    feedback.safeParse(payload({ content })).data?.feedback
+  );
 }

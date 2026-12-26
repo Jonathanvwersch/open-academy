@@ -1,5 +1,6 @@
 import { Rating } from 'ts-fsrs';
 import { emptyAnswerMessage } from '../api/answer-validation.js';
+import { canonicalAnswer } from '../course/serialize.js';
 import { studyCourseIds } from '../course/study-set.js';
 import type { ContentIndex } from '../course/types.js';
 import { gradeExercise } from '../lessons/grading/index.js';
@@ -205,7 +206,8 @@ export function answerQuiz(
     }
     const emptyMessage = emptyAnswerMessage(current.question.exercise.type, input.answer);
     if (emptyMessage) return rejected('invalid', emptyMessage);
-    const grade = await gradeExerciseAnswer(current.question.exercise, input.answer, { random });
+    const answer = canonicalAnswer(current.question.exercise, learnerId, input.answer);
+    const grade = await gradeExerciseAnswer(current.question.exercise, answer, { random });
     if (grade.status !== 'graded') return rejected('invalid', grade.feedback);
     const shownAt = items[items.indexOf(current) - 1]?.answeredAt ?? run.startedAt;
     await tx.patchTimedQuizItem(learnerId, run.id, current.position, {
@@ -213,7 +215,7 @@ export function answerQuiz(
       latencyMs: Math.max(0, now.getTime() - shownAt.getTime()),
       correct: grade.correct >= 1,
       submission: {
-        answer: input.answer,
+        answer,
         correct: grade.correct,
         gradedBy: grade.graded_by ?? 'deterministic',
       },

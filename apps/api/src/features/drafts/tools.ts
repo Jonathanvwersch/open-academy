@@ -171,8 +171,8 @@ export function registerDraftTools(
         tutoring: {
           mode: reviewing ? 'review' : 'practice',
           guidance: reviewing
-            ? 'Ask for unaided recall. If the learner cannot remember and has not tried, give one brief nudge without revealing the answer. If still stuck, use answer_private_lesson with dontRemember set to true and omit option. Show the answer and explanation before continuing.'
-            : 'Explain the worked example, then ask one question and wait. If the learner wants a direct explanation, give it. Show options in order using the chat app’s built-in choice controls if available or a plain A, B, C list. For answer_private_lesson, pass the option id (a, b, c), the display letter (A, B, C), or the 0-based index. Never pass a 1-based position. Only record answers the learner supplied independently. Keep upNext in reserve until the learner answers. You can present it while saving, then confirm its target against the save result before recording another answer.',
+            ? 'Show each A/B/C/D label once. Ask for unaided recall. If the learner cannot remember and has not tried, give one brief nudge without revealing the answer. If still stuck, use answer_private_lesson with dontRemember set to true and omit option. Show the answer and explanation before continuing.'
+            : 'Explain the worked example, then ask one question and wait. If the learner wants a direct explanation, give it. Show options in order using the chat app’s built-in choice controls if available or a plain A/B/C/D list. Never duplicate prefixes. Pass the chosen letter to answer_private_lesson. Only record answers the learner supplied independently. Keep upNext in reserve until the learner answers. You can present it while saving, then confirm its target against the save result before recording another answer.',
         },
       };
     },
@@ -196,7 +196,7 @@ export function registerDraftTools(
   tool(
     'answer_private_lesson',
     'Answer a private lesson question',
-    'Use when grading an independent private lesson answer with learner consent to review. Returns correctness, feedback, due date and the next question or completion. Use the id, revision and attempt from open_draft or the latest question target. Pass an option ID, display letter or zero-based index. This schedules review. A wrong option keeps the same question. On repeat passes only, if the learner cannot remember, give one non-spoiling nudge if untried, then use dontRemember without option to reveal and advance. Follow the returned target until passComplete, then check nextLesson for a series. Reopen on conflict. Do not use when grading course lessons. Use submit_answer.',
+    'Use when grading an independent private lesson answer with learner consent to review. Returns correctness, feedback, due date and the next question or completion. Use the id, revision and attempt from open_draft or the latest question target. Show A/B/C/D once without duplicate prefixes. Pass the chosen letter or option ID. This schedules review. A wrong option keeps the same question. On repeat passes only, if the learner cannot remember, give one non-spoiling nudge if untried, then use dontRemember without option to reveal and advance. Follow the returned target until passComplete, then check nextLesson for a series. Reopen on conflict. Do not use when grading course lessons. Use submit_answer.',
     z.strictObject({
       ...versionShape,
       attempt: z.int().positive().describe('Attempt from the current open_draft target.'),

@@ -1,4 +1,4 @@
-export { onScreenOptions, screenChoices } from '../course/option-order.js';
+export { onScreenOptions, optionText, screenChoices } from '../course/option-order.js';
 export { emptyAnswerMessage } from './answer-validation.js';
 export type { AuthPayload } from './auth.js';
 export type {

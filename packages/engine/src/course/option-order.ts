@@ -24,17 +24,35 @@ export function onScreenOptions<T>(options: readonly T[], exerciseId: string): T
   return seededOrder(options, exerciseId);
 }
 
-const letterOptionId = /^[a-z]$/;
+export function optionText(text: string) {
+  return text.replace(/^\s*(?:(?:\(?[A-D1-4][.)]|[A-D1-4] ·)\s+)+(?=\S)/i, '');
+}
 
-/** Screen order plus a label that does not collide with a single-letter option id. */
 export function screenChoices<T extends { id: string }>(
   options: readonly T[],
   exerciseId: string,
 ): Array<T & { label: string }> {
-  const ordered = onScreenOptions(options, exerciseId);
-  const numericLabels = ordered.some((option) => letterOptionId.test(option.id));
-  return ordered.map((option, index) => ({
+  return onScreenOptions(options, exerciseId).map((option, index) => ({
     ...option,
-    label: numericLabels ? String(index + 1) : String.fromCharCode(65 + index),
+    label: String.fromCharCode(65 + index),
+    ...('text' in option && typeof option.text === 'string'
+      ? { text: optionText(option.text) }
+      : {}),
   }));
+}
+
+export function choiceIds(options: readonly { id: string }[], exerciseId: string, answer: unknown) {
+  const shown = screenChoices(options, exerciseId);
+  function resolve(value: unknown) {
+    if (typeof value !== 'string' && typeof value !== 'number') return value;
+    const token = String(value).trim();
+    // Exact IDs from clients take precedence over ambiguous lowercase aliases.
+    if (typeof value === 'string' && shown.some((option) => option.id === token)) return token;
+    return (
+      shown.find(
+        (option, index) => option.label === token.toUpperCase() || String(index + 1) === token,
+      )?.id ?? value
+    );
+  }
+  return Array.isArray(answer) ? answer.map(resolve) : resolve(answer);
 }

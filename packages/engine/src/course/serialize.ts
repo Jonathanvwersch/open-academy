@@ -1,3 +1,4 @@
+import { choiceIds } from './option-order.js';
 import type { IndexedConcept, IndexedExercise, IndexedLesson } from './types.js';
 
 const privateFields = new Set([
@@ -43,6 +44,13 @@ export function serializedOptionOrder<T>(
   return [...options].sort(
     (left, right) => seededOrder(userId, exerciseId, left) - seededOrder(userId, exerciseId, right),
   );
+}
+
+// Resolve aliases before both persistence and grading, using the learner's displayed order.
+export function canonicalAnswer(exercise: IndexedExercise, userId: string, answer: unknown) {
+  return exercise.type === 'mc'
+    ? choiceIds(serializedOptionOrder(exercise.options, userId, exercise.id), exercise.id, answer)
+    : answer;
 }
 
 export function serializeExercise(exercise: IndexedExercise, userId = ''): Record<string, unknown> {

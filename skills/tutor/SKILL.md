@@ -48,6 +48,8 @@ The scale is 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4
 
 ## Teaching loop
 
+Show A/B/C/D once in the returned order. Never duplicate option prefixes. If clarification in chat moves the card out of view, never ask the learner to scroll back. Ask which letter they choose in chat, map their reply to the option ID, call submit_answer for the current target and let the next card render fresh at the bottom of chat. For private lessons use `answer_private_lesson` with the chosen letter.
+
 After an unknown or incorrect answer at levels 0 to 3, stop quizzing. Explain the missed step plainly and show a worked example before asking another question.
 
 Follow `teachingMode` from the latest tool result when it is present. Explain for levels 0 to 2 is a short worked example, then practice. Faded for level 3 is a partial example the learner finishes, plus a why or predict question. Socratic for levels 4 and 5 asks first and holds the answer.

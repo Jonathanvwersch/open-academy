@@ -15,7 +15,5 @@ test('private lesson answers accept an index, a letter, an id, or the option tex
   expect(resolvePrivateLessonOption(options, 'E')).toEqual({
     error: expect.stringContaining('id (a, b, c)'),
   });
-  expect(resolvePrivateLessonOption(options, '1')).toEqual({
-    error: expect.stringContaining('display letter (A, B, C)'),
-  });
+  expect(resolvePrivateLessonOption(options, '1')).toEqual({ index: 0 });
 });

@@ -10,7 +10,7 @@ import {
   request,
   status,
 } from './exercise-card.js';
-import { element, rich, ui } from './exercise-copy.js';
+import { element, meta, rich, ui } from './exercise-copy.js';
 import { quizData, review, type Summary, type Turn } from './quiz-data.js';
 import { app } from './shell.js';
 
@@ -18,25 +18,12 @@ let conceptId = '';
 
 function questionCard(turn: Turn) {
   const { question, questionNumber, totalQuestions, target } = turn;
-  const progress = element('progress');
-  progress.max = totalQuestions;
-  progress.value = questionNumber;
-  progress.setAttribute('aria-label', ui.progress);
-
   card.replaceChildren(
-    element('strong', `${ui.question} ${questionNumber} ${ui.of} ${totalQuestions}`),
-    progress,
+    meta(turn.title ? `Quiz · ${turn.title}` : 'Quiz', questionNumber, totalQuestions),
     rich('h2', question.prompt),
   );
   if (question.code) card.append(element('pre', question.code));
-  card.append(
-    answerForm(
-      question,
-      questionNumber === totalQuestions ? ui.submitLast : ui.submit,
-      target,
-      receive,
-    ),
-  );
+  card.append(answerForm(question, ui.submit, target, receive));
 
   if (turn.feedback) card.append(rich('p', turn.feedback));
   if (turn.saved) status.textContent = ui.saved;

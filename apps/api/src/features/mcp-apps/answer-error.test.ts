@@ -4,6 +4,13 @@ import { ui } from './widgets/exercise-copy.js';
 
 test('distinguishes host failures from rejected or stale answers', () => {
   expect(hostError(new Error('Host: unavailable — retry'))).toBe('Host unavailable retry');
+  expect(toolError([], { data: { staleTarget: true } })).toEqual({
+    message: ui.stale,
+    stale: true,
+  });
+  expect(toolError([{ text: JSON.stringify({ data: { error: 'Bad: answer — retry' } }) }])).toEqual(
+    { message: 'Bad answer retry' },
+  );
   expect(toolError([{ text: 'Method not supported' }])).toEqual({
     message: 'Method not supported',
     host: true,

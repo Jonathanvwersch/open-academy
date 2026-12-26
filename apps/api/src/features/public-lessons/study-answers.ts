@@ -88,7 +88,7 @@ const submission = z.union([
   }),
 ]);
 export const answer = submission.describe(
-  'Use the option ID (or an array of option IDs for multi-select), a number or expression, {line,fixId}, or {text,metCriteria?} for an explanation. Only for placement, send an object with dontKnow set to true when the learner explicitly says they do not know.',
+  'Use the option ID mapped from A/B/C/D (or an array of option IDs for multi-select), a number or expression, {line,fixId}, or {text,metCriteria?} for an explanation. Only for placement, send an object with dontKnow set to true when the learner explicitly says they do not know.',
 );
 export async function submit(
   learner: EngineLearner,
@@ -173,6 +173,7 @@ async function submitExercise(
     body: {
       ...feedback,
       saved: true,
+      ...('dontRemember' in input ? { dontRemember: true } : {}),
       upNext: null,
       ...(next && next.status < 400 ? (next.body as Record<string, unknown>) : resume),
     },
@@ -231,6 +232,9 @@ function savedLessonAnswer(
     ...result,
     body: {
       ...feedback,
+      ...(last?.id === target.problemId
+        ? { correctAnswer: last.result.correctAnswer, answerOptions: last.result.answerOptions }
+        : {}),
       progress: state && { points: state.points, xpEarned: state.xpEarned },
       ...(sameStep ? lessonCheckTurn(state, question, target) : { next: 'get_next_activity' }),
     },

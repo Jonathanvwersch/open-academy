@@ -50,6 +50,12 @@ export async function sessionQuestionTurn(
       activityId,
       conceptId: activity.conceptId,
       title: activity.conceptTitle,
+      ...(kind === 'review'
+        ? {
+            questionNumber: activity.exerciseIds.indexOf(exerciseId) + 1,
+            totalQuestions: activity.exerciseIds.length,
+          }
+        : {}),
       kind,
       stage: explainIt ? 'explain_it' : 'question',
       tutoring: tutoring(explainIt ? 'explain_it' : mode),

@@ -245,7 +245,13 @@ async function applyLessonOperation(
           409,
         );
       if (result.kind === 'explained')
-        return respond({ solution: result.solution, assisted: true, credit: 0 });
+        return respond({
+          solution: result.solution,
+          correctAnswer: result.correctAnswer,
+          answerOptions: result.answerOptions,
+          assisted: true,
+          credit: 0,
+        });
       if (result.kind === 'invalid') return respond({ error: result.feedback }, 422);
       if (result.kind === 'conflict') {
         return respond(

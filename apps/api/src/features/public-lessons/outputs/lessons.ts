@@ -135,6 +135,8 @@ export const lessonQuiz = z.union([
 ]);
 export const teaching = { teaching: titled.optional(), stepProgress: point.optional() };
 export const lessonCheck = {
+  questionNumber: z.number().optional(),
+  totalQuestions: z.number().optional(),
   ...lesson,
   ...teaching,
   stage: z.literal('lesson_question'),
@@ -146,6 +148,8 @@ export const lessonCheck = {
   next: z.literal('submit_answer'),
 };
 const grade = {
+  correctAnswer: z.string().optional(),
+  answerOptions: answerOptions.optional(),
   correct: z.number(),
   feedback: z.string(),
   solution: z.string().optional(),
@@ -214,6 +218,8 @@ export const lessonOutputs = {
   }),
   hold_lesson_answer: z.object({ submissionHeld: z.literal(true) }),
   explain_lesson_problem: z.object({
+    correctAnswer: z.string().optional(),
+    answerOptions: answerOptions.optional(),
     assisted: z.literal(true),
     credit: z.literal(0),
     solution: z.string().optional(),

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { emptyAnswerMessage } from '../api/answer-validation.js';
-import { serializeExercise } from '../course/serialize.js';
+import { canonicalAnswer, serializeExercise } from '../course/serialize.js';
 import { isTemplate } from '../course/templates.js';
 import type { IndexedExercise } from '../course/types.js';
 import { correctAnswerDisplay } from '../lessons/answer-display.js';
@@ -44,6 +44,7 @@ export async function exerciseAttempt(
     return respond({ error: 'Template exercises must be answered through a lesson run.' }, 400);
   }
 
+  submission.answer = canonicalAnswer(exercise, request.userId, submission.answer);
   const prepare = async (context: EngineRequest, expected: number | undefined) => {
     const attempt = await prepareExerciseAttempt(
       context.store,
@@ -154,6 +155,11 @@ async function finishExerciseAttempt(
     request.timeZone,
   );
   const answerWithheld = attempt.retryAllowed;
+  const review = prepared.activity?.kind === 'review' && !answerWithheld;
+  const card =
+    review && attempt.activityCompleted
+      ? await store.getReviewCard(request.userId, exercise.concept, exercise.dimension)
+      : undefined;
   const answerOptions = answerOptionsFor(exercise, input.answer, !answerWithheld);
   const resultForResponse: Record<string, unknown> = { ...result };
   if (answerWithheld) {
@@ -163,6 +169,8 @@ async function finishExerciseAttempt(
   return respond({
     ...resultForResponse,
     ...attempt,
+    ...(review ? { correctAnswer: correctAnswerDisplay(exercise) } : {}),
+    ...(card ? { nextReviewAt: card.dueAt.toISOString() } : {}),
     ...(step ? { step } : {}),
     ...(followUp ? { followUp: true } : {}),
     ...(answerOptions ? { answerOptions } : {}),
@@ -271,6 +279,7 @@ export async function placementAnswer(
     if ('answer' in answer) {
       const emptyMessage = emptyAnswerMessage(exercise.type, answer.answer);
       if (emptyMessage) return respond({ error: emptyMessage }, 422);
+      answer.answer = canonicalAnswer(exercise, request.userId, answer.answer);
       grade = (await request.grade(exercise, answer.answer, {
         random: request.random,
       })) as GradeResult;

@@ -10,11 +10,11 @@ const version = {
   revision: z.number().describe('Use this revision for the next edit or export.'),
 };
 const series = z.object({ id: z.string(), title: z.string(), position: z.number() });
-const choice = z.object({ id: z.string(), text: z.string() });
+const choice = z.object({ id: z.string(), text: z.string(), label: z.string() });
 const question = z.object({
   prompt: z.string(),
   options: z.array(z.string()),
-  choices: z.array(choice.extend({ label: z.string() })),
+  choices: z.array(choice),
 });
 const target = z
   .object({ ...version, attempt: z.number() })
