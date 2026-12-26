@@ -208,7 +208,7 @@ export async function tutorContextOperation(
     graderVerdict: status === 'retrying' || status === 'answered' ? graderVerdictFor(correct) : '',
     graderFeedback:
       (status === 'retrying' || status === 'answered') && currentAttempt
-        ? formatGraderFeedback(currentAttempt.feedback, status === 'retrying')
+        ? formatGraderFeedback(currentAttempt.feedback, status === 'retrying', exercise?.type)
         : '',
     hintLevel: 0,
     authoredHints: status === 'unanswered' || status === 'retrying' ? (exercise?.hints ?? []) : [],

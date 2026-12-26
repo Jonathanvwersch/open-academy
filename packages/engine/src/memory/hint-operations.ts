@@ -128,7 +128,9 @@ export async function hintOperation(request: EngineRequest, input: unknown): Pro
       answerKey: tutorAnswerKeyFor(exercise, optionTexts),
       learnerAnswer: priorAttempt ? tutorAnswerFor(exercise, priorAttempt.answer) : '',
       graderVerdict: priorAttempt ? graderVerdictFor(priorAttempt.correct) : 'No prior answer.',
-      graderFeedback: priorAttempt ? formatGraderFeedback(priorAttempt.feedback, retrying) : '',
+      graderFeedback: priorAttempt
+        ? formatGraderFeedback(priorAttempt.feedback, retrying, exercise.type)
+        : '',
       hintLevel: level,
       authoredHints,
       solution: problemStatus === 'answered' ? tutorSolutionFor(exercise) : '',
