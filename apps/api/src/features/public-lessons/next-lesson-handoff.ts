@@ -15,7 +15,14 @@ export type NextLessonHandoff = {
   followWith?: string;
 };
 
-type Topic = { conceptId?: string; title?: string; hasLesson?: boolean; status?: string };
+type Topic = {
+  courseId?: string;
+  conceptId?: string;
+  title?: string;
+  hasLesson?: boolean;
+  status?: string;
+  needs?: Array<{ id: string }>;
+};
 type CatalogCourse = {
   id: string;
   current: boolean;
@@ -27,33 +34,39 @@ type CatalogCourse = {
 export function nextAuthoredLesson(detail: {
   foundations?: Topic[];
   units?: Array<{ topics?: Topic[] }>;
-}): { conceptId: string; title: string } | undefined {
-  // Foundations are prerequisites from other courses. Only units belong to this course.
-  const topics = (detail.units ?? []).flatMap((unit) => unit.topics ?? []);
-  const next = topics.find(
-    (topic) =>
-      topic.conceptId && topic.title && topic.hasLesson !== false && topic.status !== 'complete',
-  );
+}) {
+  const unfinished = (topic: Topic) =>
+    topic.conceptId && topic.title && topic.hasLesson !== false && topic.status !== 'complete';
+  const unit = detail.units?.flatMap((unit) => unit.topics ?? []).find(unfinished);
+  const next =
+    unit?.status === 'locked'
+      ? detail.foundations?.find(
+          (topic) =>
+            topic.courseId &&
+            topic.status !== 'locked' &&
+            unfinished(topic) &&
+            (!unit.needs || unit.needs.some((need) => need.id === topic.conceptId)),
+        )
+      : unit;
   if (!next?.conceptId || !next.title) return;
-  return { conceptId: next.conceptId, title: next.title };
+  return { conceptId: next.conceptId, title: next.title, courseId: next.courseId };
 }
 
 export function courseStudyHandoff(
   nextLesson: NextLesson,
-  current: boolean,
-  needsStart = false,
+  { id: courseId, current, startNeeded }: { id: string; current: boolean; startNeeded?: boolean },
 ): NextLessonHandoff {
-  if (needsStart)
+  if (startNeeded)
     return {
       nextLesson,
       next: 'start_course',
-      arguments: { courseId: nextLesson.courseId },
+      arguments: { courseId },
     };
   if (current) return { nextLesson, next: 'get_next_activity', arguments: {} };
   return {
     nextLesson,
     next: 'choose_active_course',
-    arguments: { courseId: nextLesson.courseId },
+    arguments: { courseId },
     followWith: 'get_next_activity',
   };
 }
@@ -100,10 +113,10 @@ export function planActivityLesson(
   plan: TodayPayload,
   courseId: string | undefined,
 ): NextLesson | undefined {
-  if (!courseId) return;
   const activity = plan.plan?.activities?.find((item) => item.conceptId && item.conceptTitle);
-  if (!activity?.conceptId || !activity.conceptTitle) return;
-  return { conceptId: activity.conceptId, title: activity.conceptTitle, courseId };
+  const owner = activity?.courseId ?? courseId;
+  if (!owner || !activity?.conceptId || !activity.conceptTitle) return;
+  return { conceptId: activity.conceptId, title: activity.conceptTitle, courseId: owner };
 }
 
 export async function loadCourseNextLesson(
@@ -120,7 +133,7 @@ export async function loadCourseNextLesson(
     };
     const lesson = nextAuthoredLesson(detail);
     if (!lesson) return;
-    return { ...lesson, courseId: detail.course?.id ?? courseId };
+    return { ...lesson, courseId: lesson.courseId ?? detail.course?.id ?? courseId };
   } catch {
     return;
   }

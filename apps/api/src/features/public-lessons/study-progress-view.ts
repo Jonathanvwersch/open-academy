@@ -116,9 +116,7 @@ export async function presentCourseProgress(
       subjects,
       suggestedNext: catalogSuggestions(courses),
       nextStep: catalogNextStep(courses),
-      ...(nextLesson
-        ? courseStudyHandoff(nextLesson, recommended?.current === true, recommended?.startNeeded)
-        : {}),
+      ...(nextLesson && recommended ? courseStudyHandoff(nextLesson, recommended) : {}),
     },
   };
 }
@@ -222,7 +220,7 @@ async function presentCourseDetail(
   const suggestedNext =
     status === 'completed' ? detail.suggestedNext : lesson ? [lesson] : detail.suggestedNext;
   const nextLesson = authored
-    ? { conceptId: authored.conceptId, title: authored.title, courseId: detail.course.id }
+    ? { ...authored, courseId: authored.courseId ?? detail.course.id }
     : undefined;
   return {
     ...explained,
@@ -234,7 +232,11 @@ async function presentCourseDetail(
       suggestedNext,
       nextStep: courseNextStep(detail.course.title, status, lesson, suggestedNext[0]),
       ...(nextLesson && status !== 'completed'
-        ? courseStudyHandoff(nextLesson, current, loaded.startNeeded)
+        ? courseStudyHandoff(nextLesson, {
+            id: detail.course.id,
+            current,
+            startNeeded: loaded.startNeeded,
+          })
         : {}),
     },
   };

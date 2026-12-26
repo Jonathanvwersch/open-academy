@@ -181,6 +181,7 @@ export type CourseDetailPayload = CoursePayload & {
 };
 
 export interface CourseTopic {
+  courseId?: string;
   number: string;
   conceptId: string;
   title: string;

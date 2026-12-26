@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { and, eq, gte, inArray, lte } from 'drizzle-orm';
-import { afterAll, expect, test } from 'vitest';
+import { and, eq, gte, inArray, lte, sql } from 'drizzle-orm';
+import { afterAll, expect, test, vi } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
@@ -403,5 +403,62 @@ test('events page through tied timestamps and respect inclusive and exclusive bo
     `${bounds}&until=bad`,
   ]) {
     expect((await request(query)).status).toBe(400);
+  }
+});
+
+test('exclusive event bounds keep microseconds and reject inverted fractions', async () => {
+  const app = createApp({ db, tutorProvider: null });
+  const tool = 'fractional_events';
+  const at = (fraction: string) => `2035-09-02T13:00:00.123${fraction}Z`;
+  for (const fraction of ['100', '200', '300']) {
+    await db.insert(mcpEvents).values({
+      ...row(null, 'study', 'tools/call', tool, 200, false, since),
+      createdAt: sql`${at(fraction)}::timestamptz`,
+      clientName: fraction,
+    });
+  }
+  const page = (a: string, b: string) =>
+    app.request(`/api/admin/stats/events?toolName=${tool}&after=${at(a)}&before=${at(b)}`, {
+      headers,
+    });
+  const response = await page('100', '300');
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({
+    window: { since: at('100'), until: at('300') },
+    count: 1,
+    events: [{ clientName: '200' }],
+  });
+  expect((await page('300', '100')).status).toBe(400);
+});
+
+test('a cursor alone keeps the initial default window as the clock advances', async () => {
+  const app = createApp({ db, tutorProvider: null });
+  const tool = 'window_events';
+  await db
+    .insert(mcpEvents)
+    .values([since, until].map((at) => row(null, 'study', 'tools/call', tool, 200, false, at)));
+  const request = (query = '') =>
+    app.request(`/api/admin/stats/events?limit=1&toolName=${tool}${query}`, { headers });
+  try {
+    vi.setSystemTime(until);
+    const first = (await (await request()).json()) as { nextCursor: string; window: unknown };
+    expect(first.nextCursor).toBeTruthy();
+    vi.setSystemTime(new Date(+since + 25 * 3600000));
+    const query = `&cursor=${first.nextCursor}`;
+    expect(await (await request(query)).json()).toMatchObject({
+      window: first.window,
+      count: 1,
+      events: [{ createdAt: since.toISOString() }],
+    });
+    for (const conflict of [
+      'hours=1',
+      'order=asc',
+      `after=${since.toISOString()}`,
+      `until=${since.toISOString()}`,
+    ]) {
+      expect((await request(`${query}&${conflict}`)).status).toBe(400);
+    }
+  } finally {
+    vi.useRealTimers();
   }
 });

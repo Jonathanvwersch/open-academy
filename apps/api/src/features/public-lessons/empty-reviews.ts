@@ -16,6 +16,7 @@ type CourseHandoff = NextLessonHandoff & {
 };
 type CourseGuidance = {
   lesson: NextLesson;
+  courseId: string;
   courseTitle: string;
   startNeeded: boolean;
   current: boolean;
@@ -123,29 +124,35 @@ async function loadNextCourseLesson(
   const current = recommended.id === currentId;
   return {
     lesson,
+    courseId: recommended.id,
     courseTitle: recommended.title,
     startNeeded: recommended.startNeeded,
     current,
     paused,
-    handoff: courseHandoff(lesson, { current, paused, startNeeded: recommended.startNeeded }),
+    handoff: courseHandoff(lesson, {
+      id: recommended.id,
+      current,
+      paused,
+      startNeeded: recommended.startNeeded,
+    }),
   };
 }
 
 function courseHandoff(
   nextLesson: NextLesson,
-  course: { current: boolean; paused: boolean; startNeeded: boolean },
+  course: { id: string; current: boolean; paused: boolean; startNeeded: boolean },
 ): CourseHandoff {
   if (course.paused) {
     return {
       nextLesson,
       next: 'set_course_enrollment',
-      arguments: { courseId: nextLesson.courseId, status: 'active' },
+      arguments: { courseId: course.id, status: 'active' },
       followWith: course.current ? 'get_next_activity' : 'choose_active_course',
-      ...(course.current ? {} : { followWithArguments: { courseId: nextLesson.courseId } }),
+      ...(course.current ? {} : { followWithArguments: { courseId: course.id } }),
     };
   }
   if (course.current) return { nextLesson, next: 'get_next_activity', arguments: {} };
-  return courseStudyHandoff(nextLesson, course.current, course.startNeeded);
+  return courseStudyHandoff(nextLesson, course);
 }
 
 function nextOpenPrivateLesson(lessons: readonly OpenPrivateLesson[]) {
@@ -181,13 +188,19 @@ function privateLessonStep(lesson: OpenPrivateLesson, nextCourse: CourseGuidance
   return `${start} You can also ${uncapitalize(courseAction(nextCourse))}.`;
 }
 
+function lessonName(next: CourseGuidance) {
+  return next.lesson.courseId === next.courseId
+    ? `${next.lesson.title} in ${next.courseTitle}`
+    : `${next.lesson.title} as a prerequisite for ${next.courseTitle}`;
+}
+
 function courseLessonStep(next: CourseGuidance) {
-  return `Nothing is due for review. Next is ${next.lesson.title} in ${next.courseTitle}. ${courseAction(next)}.`;
+  return `Nothing is due for review. Next is ${lessonName(next)}. ${courseAction(next)}.`;
 }
 
 function courseAction(next: CourseGuidance) {
-  const named = `${next.lesson.title} in ${next.courseTitle}`;
-  const courseId = next.lesson.courseId;
+  const named = lessonName(next);
+  const courseId = next.courseId;
   if (next.paused && next.current) {
     return `Call set_course_enrollment with courseId ${courseId} and status active, then get_next_activity for ${named}`;
   }

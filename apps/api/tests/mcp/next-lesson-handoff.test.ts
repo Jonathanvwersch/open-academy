@@ -86,3 +86,35 @@ test('browsing tools return an exact next-lesson handoff that starts study', asy
     await client.close();
   }
 }, 60_000);
+
+test('switching during a session hands off an unlocked foundation with its owning course', async () => {
+  const pack = await content;
+  const app = createApp({ db, content: pack, demo: { ttlHours: 24 }, tutorProvider: null });
+  const learner = await connect(app);
+  const client = await learner.open();
+  try {
+    const courseId = 'deep-learning';
+    await data(client, 'start_course', { courseId });
+    await data(client, 'start_course', { courseId: 'ml-foundations' });
+    await data(client, 'get_next_activity');
+    const chosen = await data(client, 'choose_active_course', { courseId });
+    const detail = await data(client, 'get_course_progress', { courseId });
+    expect(detail.units[0].topics[0]).toMatchObject({ conceptId: 'perceptron', status: 'locked' });
+    expect(chosen.next).toBe('study_topic');
+    expect(chosen.nextLesson).toEqual(detail.nextLesson);
+    const lesson = chosen.nextLesson;
+    expect(lesson.courseId).not.toBe(courseId);
+    expect(detail.units[0].topics[0].needs).toContainEqual(
+      expect.objectContaining({ id: lesson.conceptId }),
+    );
+    expect(pack.coursesById.get(lesson.courseId)?.units.flatMap((unit) => unit.concepts)).toContain(
+      lesson.conceptId,
+    );
+    expect(detail.foundations).toContainEqual(
+      expect.objectContaining({ ...lesson, status: expect.not.stringMatching(/locked|complete/) }),
+    );
+    expect(chosen.arguments).toEqual({ topicId: lesson.conceptId, returnCourse: courseId });
+  } finally {
+    await client.close();
+  }
+});

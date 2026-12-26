@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gt, gte, lt, lte, type SQL, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, type SQL, sql } from 'drizzle-orm';
 import type { Context, Hono } from 'hono';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
@@ -16,7 +16,24 @@ export function registerAdminEvents(app: Hono<ApiEnv>, db: Database) {
 async function adminEvents(context: Context<ApiEnv>, db: Database) {
   const denied = statsDenied(context);
   if (denied) return denied;
-  const { before, after, since: lower, until: upper, cursor } = context.req.query();
+  const query = context.req.query();
+  const cursor = readCursor(query.cursor);
+  if (cursor === null) return context.json({ error: 'Invalid event cursor.' }, 400);
+  const pinned = cursor?.window;
+  if (
+    pinned &&
+    Object.entries(pinned).some(([key, value]) => query[key] !== undefined && query[key] !== value)
+  ) {
+    return context.json({ error: 'Use the same time bounds and order as the first page.' }, 400);
+  }
+  const {
+    before,
+    after,
+    since: lower,
+    until: upper,
+    hours,
+    order = 'desc',
+  } = { ...query, ...pinned };
   if (
     (before !== undefined && upper !== undefined) ||
     (after !== undefined && lower !== undefined)
@@ -24,28 +41,25 @@ async function adminEvents(context: Context<ApiEnv>, db: Database) {
     return context.json({ error: 'Use only one lower and one upper time bound.' }, 400);
   }
   for (const bound of [before, after]) {
-    if (bound !== undefined && !z.iso.datetime({ offset: true }).safeParse(bound).success)
+    if (bound !== undefined && !timestamp.safeParse(bound).success)
       return context.json({ error: 'Use an ISO timestamp for before or after.' }, 400);
   }
-  const window = statsWindow(lower ?? after, upper ?? before, context.req.query('hours'));
+  const window = statsWindow(lower ?? after, upper ?? before, hours);
   if ('error' in window) return context.json({ error: window.error }, 400);
   const filters = eventFilters(context);
   if ('error' in filters) return context.json({ error: filters.error }, 400);
-  const { since, until } = window;
+  const since = preciseIso(window.since, lower ?? after ?? upper ?? before);
+  const until = preciseIso(window.until, upper ?? before);
+  if (micros(since) > micros(until))
+    return context.json({ error: 'The lower bound must precede the upper bound.' }, 400);
   const conditions: SQL[] = [
-    after ? gt(mcpEvents.createdAt, since) : gte(mcpEvents.createdAt, since),
-    before ? lt(mcpEvents.createdAt, until) : lte(mcpEvents.createdAt, until),
+    sql`${mcpEvents.createdAt} ${after ? sql`>` : sql`>=`} ${since}::timestamptz`,
+    sql`${mcpEvents.createdAt} ${before ? sql`<` : sql`<=`} ${until}::timestamptz`,
   ];
-  if (cursor !== undefined) {
-    const parsed = z
-      .tuple([z.iso.datetime({ precision: 6 }), z.uuid()])
-      .safeParse(cursor.split('~'));
-    if (!parsed.success || parsed.data[0].startsWith('0000-'))
-      return context.json({ error: 'Invalid event cursor.' }, 400);
-    const [timestamp, id] = parsed.data;
-    const comparison = filters.order === 'asc' ? sql`>` : sql`<`;
+  if (cursor) {
+    const comparison = order === 'asc' ? sql`>` : sql`<`;
     conditions.push(
-      sql`(${mcpEvents.createdAt}, ${mcpEvents.id}) ${comparison} (${timestamp}::timestamptz, ${id}::uuid)`,
+      sql`(${mcpEvents.createdAt}, ${mcpEvents.id}) ${comparison} (${cursor.at}::timestamptz, ${cursor.id}::uuid)`,
     );
   }
   if (filters.userId) conditions.push(eq(mcpEvents.userId, filters.userId));
@@ -56,7 +70,7 @@ async function adminEvents(context: Context<ApiEnv>, db: Database) {
       sql`not (${mcpEvents.status} in (401, 405, 499) or (${mcpEvents.status} = 403 and ${mcpEvents.method} = 'OPTIONS'))`,
     );
   }
-  const direction = filters.order === 'asc' ? asc : desc;
+  const direction = order === 'asc' ? asc : desc;
   const rows = await db
     .select({
       id: mcpEvents.id,
@@ -110,10 +124,22 @@ async function adminEvents(context: Context<ApiEnv>, db: Database) {
     requestParams: row.requestParams ?? null,
     responseBody: row.responseBody ?? null,
   }));
+  const bounds = {
+    ...(after ? { after } : { since: lower ?? since }),
+    ...(before ? { before } : { until: upper ?? until }),
+    hours: hours ?? '24',
+    order,
+  };
   return context.json({
-    window: { since: since.toISOString(), until: until.toISOString() },
+    window: { since, until },
     count: events.length,
-    ...(last ? { nextCursor: `${last.cursorTime}~${last.id}` } : {}),
+    ...(last
+      ? {
+          nextCursor: Buffer.from(
+            JSON.stringify({ at: last.cursorTime, id: last.id, window: bounds }),
+          ).toString('base64url'),
+        }
+      : {}),
     events,
   });
 }
@@ -150,7 +176,6 @@ function eventFilters(context: Context<ApiEnv>) {
     endpoint,
     includeNoise: includeNoise === 'true',
     limit: limit ?? 100,
-    order: order === 'asc' ? ('asc' as const) : ('desc' as const),
   };
 }
 
@@ -164,4 +189,47 @@ function parseLimit(value: string | undefined) {
   const limit = Number(value);
   if (!Number.isSafeInteger(limit) || limit > maxLimit) return null;
   return limit;
+}
+
+const timestamp = z.iso.datetime({ offset: true }).refine((value) => !value.startsWith('0000-'));
+const bound = z.union([timestamp, z.iso.date()]);
+const position = z.iso.datetime({ precision: 6 }).refine((value) => !value.startsWith('0000-'));
+const continuation = z.strictObject({
+  at: position,
+  id: z.uuid(),
+  window: z
+    .strictObject({
+      since: bound.optional(),
+      after: timestamp.optional(),
+      until: bound.optional(),
+      before: timestamp.optional(),
+      hours: z.string(),
+      order: z.enum(['asc', 'desc']),
+    })
+    .refine((w) => (w.since || w.after) && (w.until || w.before)),
+});
+
+function readCursor(value: string | undefined) {
+  if (value === undefined) return;
+  // Accept position-only cursors issued before windows were pinned.
+  if (value.includes('~')) {
+    const legacy = z.tuple([position, z.uuid()]).safeParse(value.split('~'));
+    return legacy.success ? { at: legacy.data[0], id: legacy.data[1], window: undefined } : null;
+  }
+  if (!/^[a-zA-Z0-9_-]{1,1024}$/.test(value)) return null;
+  try {
+    return continuation.parse(JSON.parse(Buffer.from(value, 'base64url').toString()));
+  } catch {
+    return null;
+  }
+}
+
+// statsWindow supplies validated UTC milliseconds. Retain the remaining Postgres digits.
+function preciseIso(date: Date, source?: string) {
+  const extra = source?.match(/\.\d{3}(\d{1,3})/)?.[1] ?? '';
+  return date.toISOString().replace('Z', `${extra}Z`);
+}
+
+function micros(value: string) {
+  return value.slice(0, -1).padEnd(26, '0');
 }

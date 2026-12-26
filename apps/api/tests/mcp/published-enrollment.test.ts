@@ -235,3 +235,40 @@ test('selection resolves only owned or enrolled releases and lists ambiguous IDs
     await client.close();
   }
 });
+
+test('owned course handoff preserves the pending selection until activation', async () => {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const learner = await connect(app);
+  const client = await learner.open();
+  try {
+    await data(client, 'start_course', { courseId: 'ml-foundations' });
+    const selection = async () =>
+      (
+        await db
+          .select({ active: users.activeCourseId, prefs: users.prefs })
+          .from(users)
+          .where(eq(users.id, learner.userId))
+      )[0];
+    const before = await selection();
+    expect(before).toMatchObject({
+      active: 'ml-foundations',
+      prefs: { nextStudyCourseId: 'ml-foundations' },
+    });
+    const ref = await release(learner.userId);
+    const handoff = await data(client, 'choose_active_course', { courseId: ref.courseId });
+    expect(handoff).toMatchObject({ next: 'enroll_published_course', arguments: ref });
+    expect(await selection()).toEqual(before);
+    await data(client, handoff.next, { ...handoff.arguments, makeActive: false });
+    expect(await selection()).toEqual(before);
+    const chosen = await data(client, 'choose_active_course', { courseId: ref.courseId });
+    expect(chosen.courseId).toBe(handoff.courseId);
+    expect((await selection())?.active).toBe(chosen.courseId);
+  } finally {
+    await client.close();
+  }
+});

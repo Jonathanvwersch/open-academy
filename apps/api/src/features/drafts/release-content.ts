@@ -158,7 +158,6 @@ export async function resolvePublishedSelection(
   // Choosing a preference must not enroll the author without an explicit request.
   const ref = releaseCoursePrefix.exec(courseId);
   if (!ref) return { status: 404 as const, body: { error: 'Unknown course' } };
-  await drizzleLearnerStore(db).patchSettings(userId, { activeCourseId: courseId });
   return {
     status: 200 as const,
     body: {

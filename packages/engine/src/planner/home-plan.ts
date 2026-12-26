@@ -1,3 +1,4 @@
+import { foundationSourceCourse } from '../course/course-payload.js';
 import { selectedStudyCourse } from '../course/study-set.js';
 import type { ContentIndex } from '../course/types.js';
 import {
@@ -225,9 +226,15 @@ export async function loadHomePlan(
       activities: plan.activities.map((activity, activityIndex) => {
         const activeActivity =
           activeSessionId && activeSession ? activeActivities[activityIndex] : undefined;
+        const conceptId = activity.conceptId;
+        const owner =
+          conceptId && !course?.units.some((unit) => unit.concepts.includes(conceptId))
+            ? foundationSourceCourse(index, conceptId)
+            : course;
         return withReviewTopics(
           {
             ...activity,
+            ...(conceptId && owner ? { courseId: owner.id } : {}),
             conceptTitle: activity.conceptId
               ? index.conceptsById.get(activity.conceptId)?.title
               : undefined,
