@@ -54,3 +54,13 @@ test('finishing every series lesson keeps graduation guidance', () => {
   });
   expect(guidance.nextStep).not.toMatch(/[:—–]/);
 });
+
+test('a lapsed review at the end of the series keeps the review reminder', () => {
+  const guidance = seriesPassGuidance({
+    currentId: 'ep-1',
+    series,
+    lessons: [],
+    passHadLapse: true,
+  });
+  expect(guidance).toEqual({ next: null, nextStep: 'This lesson is still due for review.' });
+});

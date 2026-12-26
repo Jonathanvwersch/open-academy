@@ -187,3 +187,42 @@ test('passing a catalog lesson quiz names the next uncompleted lesson', async ()
     await client.close();
   }
 });
+
+test('a forgotten final answer still hands off to the next unfinished private lesson', async () => {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const client = await (await connect(app)).open();
+  try {
+    const first = await data(client, 'save_private_lesson', {
+      lesson: privateLesson('Episode 1', 1),
+    });
+    const second = await data(client, 'save_private_lesson', {
+      lesson: privateLesson('Episode 2', 2),
+    });
+    await completePrivatePass(client, first.id);
+    const result = await data(client, 'answer_private_lesson', {
+      ...first,
+      attempt: 2,
+      dontRemember: true,
+    });
+    expect(result).toMatchObject({
+      correct: false,
+      retry: false,
+      passComplete: true,
+      question: null,
+      correctAnswer: 'The matching choice',
+      feedback: 'The first option is correct.',
+      next: 'open_draft',
+      arguments: { id: second.id },
+      nextLesson: { id: second.id, title: 'Episode 2', seriesId: series.id, position: 2 },
+    });
+    expect(result.nextStep).toContain('Episode 2');
+    expect(result.nextStep).not.toMatch(/pass|[:—–]/i);
+  } finally {
+    await client.close();
+  }
+});

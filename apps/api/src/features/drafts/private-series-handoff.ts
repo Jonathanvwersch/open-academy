@@ -26,17 +26,20 @@ export function nextUnfinishedSeriesLesson(
 }
 
 export function seriesPassGuidance(input: {
+  passHadLapse?: boolean;
   currentId: string;
   series: { id: string; title: string };
   lessons: readonly SeriesLesson[];
 }) {
   const next = nextUnfinishedSeriesLesson(input.lessons, input.currentId);
+  const reminder = input.passHadLapse ? 'This lesson is still due for review.' : undefined;
   if (!next) {
     return {
       next: null,
-      nextStep: `You finished ${input.series.title}.`,
+      nextStep: reminder ?? `You finished ${input.series.title}.`,
     };
   }
+  const outcome = reminder ?? 'You passed this quiz.';
   return {
     next: 'open_draft' as const,
     arguments: { id: next.id },
@@ -46,7 +49,7 @@ export function seriesPassGuidance(input: {
       seriesId: input.series.id,
       position: next.position,
     },
-    nextStep: `You passed this quiz. Next is ${next.title}. Call open_draft with id ${next.id}.`,
+    nextStep: `${outcome} Next is ${next.title}. Call open_draft with id ${next.id}.`,
   };
 }
 

@@ -5,8 +5,6 @@ export function privateLessonDueAt(input: { correct: boolean; now: Date; timeZon
   return startOfNextCalendarDay(input.now, input.timeZone);
 }
 
-export function privateLessonFeedback(correct: boolean, authored: string): string {
-  return correct
-    ? authored
-    : 'That option is not correct. Review the worked example and try again.';
+export function privateLessonFeedback(reveal: boolean, authored: string): string {
+  return reveal ? authored : 'That option is not correct. Review the worked example and try again.';
 }

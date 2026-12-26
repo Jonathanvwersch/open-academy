@@ -279,13 +279,19 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
         option === undefined ? undefined : resolvePrivateLessonOption(question.options, option);
       if (selected && 'error' in selected) throw new DraftError(selected.error);
       const correct = selected?.index === question.correctIndex;
-      const answeredAt = now();
-      const dueAt = privateLessonDueAt({ correct, now: answeredAt, timeZone });
-      const finished = attempt % lesson.questions.length === 0;
+      const advances = correct || dontRemember;
+      const finished = advances && attempt % lesson.questions.length === 0;
+      // A retry can recover a wrong option. A forgotten answer advances without recovery.
+      const passHadLapse = draft.passHadLapse || dontRemember;
+      const dueAt =
+        draft.passHadLapse && draft.dueAt
+          ? draft.dueAt
+          : privateLessonDueAt({ correct, now: now(), timeZone });
       const changed = await db
         .update(courseDrafts)
         .set({
-          attempts: correct || dontRemember ? attempt : draft.attempts,
+          attempts: advances ? attempt : draft.attempts,
+          passHadLapse: !finished && passHadLapse,
           dueAt,
         })
         .where(
@@ -293,46 +299,30 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
         )
         .returning({ id: courseDrafts.id });
       if (!changed.length) throw new DraftError('The question has changed. Reopen this lesson.');
-      if (dontRemember) {
-        return {
-          id,
-          revision,
-          correct,
-          dueAt,
-          retry: false,
-          feedback: question.feedback,
-          correctAnswer: question.options[question.correctIndex],
-          ...(finished
-            ? { question: null, upNext: null, next: null, passComplete: true }
-            : privateLessonTurn(lesson, id, revision, attempt + 1)),
-        };
-      }
-      const feedback = privateLessonFeedback(correct, question.feedback);
-      if (!correct) {
-        return {
-          id,
-          revision,
-          correct,
-          feedback,
-          dueAt,
-          retry: true,
-          ...privateLessonTurn(lesson, id, revision, attempt),
-        };
+      const grade = {
+        id,
+        revision,
+        correct,
+        feedback: privateLessonFeedback(advances, question.feedback),
+        dueAt,
+      };
+      if (!advances) {
+        return { ...grade, retry: true, ...privateLessonTurn(lesson, id, revision, attempt) };
       }
       const seriesGuidance =
         finished && lesson.series
           ? seriesPassGuidance({
+              passHadLapse,
               currentId: id,
               series: lesson.series,
               lessons: await loadSeriesLessons(db, userId, lesson.series.id),
             })
           : undefined;
       return {
-        id,
-        revision,
-        correct,
-        feedback,
-        dueAt,
+        ...grade,
+        ...(dontRemember
+          ? { retry: false, correctAnswer: question.options[question.correctIndex] }
+          : {}),
         ...(finished
           ? {
               question: null,
