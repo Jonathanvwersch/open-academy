@@ -3,6 +3,36 @@ import { mount, result } from './mcp-host';
 import { grade, question, quiz, review } from './mcp-widget-fixtures';
 
 export function renderingTests() {
+  for (const [heading, feedback, explanation] of [
+    ['✓ Correct', '  cOrReCt.  ', ''],
+    ['× Incorrect', 'INCORRECT!', ''],
+    ['↺ Marked for review', 'marked for REVIEW...', ''],
+    ['✓ Correct', 'Correct.\nReal explanation', 'Real explanation'],
+    ['✓ Correct', 'Correct. You counted three steps.', 'You counted three steps.'],
+    ['✓ Correct', 'Correct reasoning starts with two.', 'Correct reasoning starts with two.'],
+    ['× Incorrect', 'Correct. The first step works.', 'Correct. The first step works.'],
+  ] as const) {
+    test(`Review preserves only explanatory feedback for ${heading} with ${feedback.trim()}`, async ({
+      page,
+    }) => {
+      const receipt = {
+        outcome: heading === '✓ Correct' ? 'correct' : 'incorrect',
+        dontRemember: heading === '↺ Marked for review',
+        feedback,
+        solution: grade.solution,
+      };
+      const { frame, button } = await mount(page, 'review', review, {
+        replies: [{ result: result(receipt) }],
+      });
+      await frame.getByRole('button', { name: /Five/ }).click();
+      await button('Submit').click();
+      await expect(frame.locator('.outcome h3')).toHaveText(heading);
+      await expect(frame.locator('.outcome ~ p')).toHaveText(
+        [explanation, grade.solution].filter(Boolean),
+      );
+    });
+  }
+
   test('Review renders aligned GFM tables in prompts and explanations safely', async ({ page }) => {
     const table = [
       '| Inputs | Validation error | Test error |',

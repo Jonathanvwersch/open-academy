@@ -192,11 +192,11 @@ export function reviewRemountTests() {
     ['the host lacks server tools', undefined],
   ] as const) {
     test(`a fresh review shows the question when ${reason}`, async ({ page }) => {
-      const { frame, button, checks, calls } = await mount(
+      const { frame, button, checks, calls, remount } = await mount(
         page,
         'review',
         initial,
-        reply ? { checks: [reply] } : { tools: false },
+        reply ? { checks: [reply, reply] } : { tools: false },
       );
       await expect(frame.locator('header')).toContainText('Review: Addition');
       await expect(frame.getByRole('heading')).toHaveText(question.prompt);
@@ -206,6 +206,11 @@ export function reviewRemountTests() {
       await expect(button('Submit')).toBeEnabled();
       await expect(button('Current question')).toHaveCount(0);
       expect(await checks()).toEqual(reply ? [check] : []);
+      await remount();
+      await expect(frame.getByRole('heading')).toHaveText(question.prompt);
+      await expect(button('Submit')).toBeEnabled();
+      await expect(button('Current question')).toHaveCount(0);
+      expect(await checks()).toEqual(reply ? [check, check] : []);
       expect(await calls()).toEqual([]);
     });
   }
