@@ -197,7 +197,15 @@ function renderGrade(grade: Grade, turn?: Review, forgot = false) {
   }
   if (grade.assisted) line.append(element('small', 'Assisted · No credit'));
   card.append(line);
-  const explanations = new Set([grade.feedback?.trim(), grade.solution?.trim()]);
+  const feedback = grade.feedback?.trim();
+  const prefix = feedback?.match(
+    /^(correct|incorrect|marked for review)(?:\p{P}*[ \t]*(?=\r?\n|$)|[.!?…]+(?=\s))/iu,
+  );
+  const label = outcome === 'review' ? 'marked for review' : outcome;
+  const explanation =
+    prefix?.[1].toLowerCase() === label ? feedback?.slice(prefix[0].length).trim() : feedback;
+  const solution = grade.solution?.trim();
+  const explanations = new Set([explanation, solution === feedback ? undefined : solution]);
   for (const text of explanations) {
     if (text && text !== expected?.trim()) card.append(rich('p', text));
   }
