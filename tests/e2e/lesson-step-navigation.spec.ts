@@ -698,13 +698,14 @@ test('warm-up feedback stays visible after answering the question', async ({ pag
   await page.goto(`/session/${sessionId}`);
   await expect(page.getByTestId('lesson-quiz-results')).toBeVisible();
   await page.getByRole('button', { name: 'Retry', exact: true }).click();
-  await expect(page.getByTestId('lesson-quiz-warmup')).toBeVisible();
-
-  const answer = page.getByLabel('Your answer');
-  if (await answer.count()) {
+  const warmup = page.getByTestId('lesson-quiz-warmup');
+  const answer = warmup.getByLabel('Your answer');
+  const choice = warmup.getByRole('radio').first();
+  await expect(answer.or(choice)).toBeVisible();
+  if (await answer.isVisible()) {
     await answer.fill('0');
   } else {
-    await page.getByRole('radio').first().click();
+    await choice.click();
   }
   const answerResponsePromise = page.waitForResponse(
     (response) => response.request().method() === 'POST' && response.url().includes('/run/answer'),
@@ -716,7 +717,6 @@ test('warm-up feedback stays visible after answering the question', async ({ pag
     'Review the coordinates',
   );
 
-  const warmup = page.getByTestId('lesson-quiz-warmup');
   await expect(warmup).toBeVisible();
   await expect(warmup.getByRole('status')).toContainText('Not quite');
   await expect(warmup.getByRole('button', { name: 'Start the retake', exact: true })).toBeVisible();
