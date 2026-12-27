@@ -3,6 +3,30 @@ import { mount, result } from './mcp-host';
 import { grade, question, quiz, review } from './mcp-widget-fixtures';
 
 export function renderingTests() {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`Incorrect review shows the expected answer in ${theme} mode`, async ({ page }) => {
+      const { frame } = await mount(page, 'review', { ...grade, outcome: 'incorrect' }, { theme });
+      await expect(frame.locator('.outcome h3')).toHaveText('× Incorrect');
+      await expect(frame.getByText('Expected answer')).toBeVisible();
+      await expect(frame.locator('.expected p')).toHaveText('Five');
+      await expect(frame.locator('.expected')).toHaveCSS(
+        'border-top-color',
+        rgb(theme === 'dark' ? '2a2a27' : 'eceae2'),
+      );
+    });
+  }
+
+  for (const flag of ['dontRemember', 'assisted']) {
+    test(`Review shows the expected answer when ${flag} overrides a correct grade`, async ({
+      page,
+    }) => {
+      const { frame } = await mount(page, 'review', { ...grade, [flag]: true });
+      await expect(frame.locator('.outcome h3')).toHaveText('↺ Marked for review');
+      await expect(frame.getByText('Expected answer')).toBeVisible();
+      await expect(frame.locator('.expected p')).toHaveText('Five');
+    });
+  }
+
   for (const [heading, feedback, explanation] of [
     ['✓ Correct', '  cOrReCt.  ', ''],
     ['× Incorrect', 'INCORRECT!', ''],
@@ -232,10 +256,7 @@ export function renderingTests() {
               'color',
               color('4c524e', 'c6c5be'),
             );
-            await expect(frame.locator('.expected')).toHaveCSS(
-              'border-top-color',
-              color('eceae2', '2a2a27'),
-            );
+            await expect(frame.locator('.expected')).toHaveCount(0);
           }
         }
         const next = dark ? 'light' : 'dark';
