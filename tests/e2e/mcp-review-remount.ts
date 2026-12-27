@@ -375,6 +375,36 @@ export function reviewRemountTests() {
     });
   }
 
+  test('an unfinished standalone grade keeps a retry after failed chat handoffs', async ({
+    page,
+  }) => {
+    await page.clock.install();
+    const { frame, button, status, calls } = await mount(
+      page,
+      'review',
+      { ...grade, saved: true, activityCompleted: false, next: 'get_next_activity' },
+      { messages: [{ result: { isError: true } }, { result: {}, hold: true }, { result: {} }] },
+    );
+    const retry = button('Continue in chat');
+    await button('Finish').click();
+    await expect(frame.getByText('✓ Answer saved')).toBeVisible();
+    await expect(retry).toBeEnabled();
+    await retry.click();
+    await expect.poll(calls).toHaveLength(2);
+    await page.clock.fastForward(31000);
+    await expect(retry).toBeEnabled();
+    await expect(frame.getByText('✓ Answer saved')).toHaveCount(1);
+    await expect(frame.getByText('✓ Correct')).toBeVisible();
+    await expect(status).toBeEmpty();
+    await retry.click();
+    await expect(retry).toHaveCount(0);
+    await expect(frame.getByText('✓ Answer saved')).toBeVisible();
+    await expect(frame.getByText(grade.solution)).toBeVisible();
+    expect(await calls()).toEqual(
+      Array(3).fill(chat('Continue with my current study activity in chat.')),
+    );
+  });
+
   test('Finish handles a standalone completed review without server tools', async ({ page }) => {
     const { frame, button, status, checks } = await mount(
       page,

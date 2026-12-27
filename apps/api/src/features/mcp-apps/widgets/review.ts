@@ -38,15 +38,19 @@ async function sendChat(message: string) {
   }
 }
 
-function chat(label: string, message: string, fallback?: string) {
+function chat(label: string, message: string, fallback?: 'saved' | 'complete') {
+  const savedLabel = fallback === 'saved' ? element('span', answerSaved) : undefined;
   const button = action(label, () =>
     request(
       ui.sending,
       () => sendChat(message),
       (sent) => {
         if (sent) button.remove();
-        else if (fallback) button.replaceWith(element('span', fallback));
-        else status.textContent = ui.retry;
+        else if (fallback === 'complete') button.replaceWith(element('span', reviewComplete));
+        else if (savedLabel) {
+          button.before(savedLabel);
+          button.textContent = ui.continueChat;
+        } else status.textContent = ui.retry;
       },
     ),
   );
@@ -167,12 +171,8 @@ function finish(grade: Grade, turn?: Review) {
   // A saved answer can lack a continuation even when the activity is unfinished.
   const last = turn?.questionNumber !== undefined && turn.questionNumber === turn.totalQuestions;
   const completed = grade.activityCompleted ?? (grade.saved && last && !grade.retryAllowed);
-  if (completed && (turn || grade.reviewTitle)) return chat('Finish', ui.resume, reviewComplete);
-  return chat(
-    'Finish',
-    ui.resume,
-    grade.saved || grade.activityCompleted ? answerSaved : undefined,
-  );
+  if (completed) return chat('Finish', ui.resume, 'complete');
+  return chat('Finish', ui.resume, grade.saved ? 'saved' : undefined);
 }
 
 function receipt(grade: Grade, turn?: Review, forgot = false) {
