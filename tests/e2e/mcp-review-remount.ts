@@ -69,20 +69,44 @@ export function reviewRemountTests() {
     });
   }
 
-  test('a saved receipt survives a failed check without sending a message', async ({ page }) => {
-    const { frame, button, remount, calls } = await mount(page, 'review', initial, {
-      storage: true,
+  test('a replay stays closed after grading with blocked storage and a failed check', async ({
+    page,
+  }) => {
+    const { frame, button, notify, calls } = await mount(page, 'review', initial, {
+      storage: false,
       checks: [checked(initial), { error: { code: -32000, message: 'Offline' } }],
       replies: [{ result: result(saved) }],
     });
-    await button("I don't remember").click();
-    await button('Next question').click();
-    await remount();
+    await frame.getByRole('button', { name: /Five/ }).click();
+    await button('Submit').click();
+    await expect(button('Next question')).toBeVisible();
+    await notify(initial);
     await expect(frame.getByText('✓ Answer saved')).toBeVisible();
-    await expect(frame.locator('header')).toHaveText('Review: Addition');
+    await expect(button('Current question')).toBeVisible();
     await expect(button('Submit')).toHaveCount(0);
-    expect(await calls()).toHaveLength(1);
+    expect(await calls()).toEqual([submission(initial.target, { answer: 'opt-37' })]);
   });
+
+  for (const [reason, reply] of [
+    ['the check fails', { error: { code: -32000, message: 'Offline' } }],
+    ['status repeats the answered question', checked(initial)],
+  ] as const) {
+    test(`a saved receipt stays closed when ${reason}`, async ({ page }) => {
+      const { frame, button, remount, calls } = await mount(page, 'review', initial, {
+        storage: true,
+        checks: [checked(initial), reply],
+        replies: [{ result: result(saved) }],
+      });
+      await button("I don't remember").click();
+      await button('Next question').click();
+      await remount();
+      await expect(frame.getByText('✓ Answer saved')).toBeVisible();
+      await expect(frame.locator('header')).toHaveText('Review: Addition');
+      await expect(button('Submit')).toHaveCount(0);
+      await expect(button('Current question')).toBeVisible();
+      expect(await calls()).toHaveLength(1);
+    });
+  }
 
   for (const terminal of [true, false]) {
     test(`a chat explanation keeps a saved receipt after remount with ${terminal ? 'no continuation' : 'a continuation'}`, async ({
@@ -118,9 +142,9 @@ export function reviewRemountTests() {
       await expect(button('Submit')).toHaveCount(0);
       await button('Current question').click();
       await expect.poll(calls).toHaveLength(2);
-      expect((await calls())[1]).toEqual(
-        chat(`Resume my review in study session ${turn.sessionId} and show the current question.`),
-      );
+      const handoff = (await calls())[1];
+      expect(handoff).toEqual(chat('Show my current review question.'));
+      expect(JSON.stringify(handoff)).not.toContain(turn.sessionId);
     });
   }
 
@@ -161,12 +185,30 @@ export function reviewRemountTests() {
     expect(await calls()).toEqual([]);
   });
 
-  test('without server tools an unverified review offers a chat handoff only', async ({ page }) => {
-    const { button, calls } = await mount(page, 'review', initial, { tools: false });
-    await expect(button('Current question')).toBeVisible();
-    await expect(button('Submit')).toHaveCount(0);
-    expect(await calls()).toEqual([]);
-  });
+  for (const [reason, reply] of [
+    ['the status call rejects', { error: { code: -32000, message: 'Offline' } }],
+    ['the status tool reports an error', { result: { ...result({}), isError: true } }],
+    ['status is unavailable', checked('unavailable')],
+    ['the host lacks server tools', undefined],
+  ] as const) {
+    test(`a fresh review shows the question when ${reason}`, async ({ page }) => {
+      const { frame, button, checks, calls } = await mount(
+        page,
+        'review',
+        initial,
+        reply ? { checks: [reply] } : { tools: false },
+      );
+      await expect(frame.locator('header')).toContainText('Review: Addition');
+      await expect(frame.getByRole('heading')).toHaveText(question.prompt);
+      for (const option of question.options) {
+        await expect(frame.getByRole('button', { name: new RegExp(option.text) })).toBeVisible();
+      }
+      await expect(button('Submit')).toBeEnabled();
+      await expect(button('Current question')).toHaveCount(0);
+      expect(await checks()).toEqual(reply ? [check] : []);
+      expect(await calls()).toEqual([]);
+    });
+  }
 
   for (const theme of ['light', 'dark'] as const) {
     test(`clears chat status across review views in ${theme} mode`, async ({ page }) => {
@@ -192,7 +234,7 @@ export function reviewRemountTests() {
       await expect(status).toBeEmpty();
       await button('Submit').click();
       await notify({ staleTarget: true });
-      await expect(frame.getByText('Answered in chat')).toBeVisible();
+      await expect(frame.getByText('This question is no longer current.')).toBeVisible();
       await expect(status).toBeEmpty();
       await button('Current question').click();
       await expect(button('Current question')).toHaveCount(0);

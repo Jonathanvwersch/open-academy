@@ -10,32 +10,37 @@ const checkpoint = z.object({
   answered: z.string(),
 });
 
-type Snapshot =
-  | { turn: Question }
-  | { title?: Question['title']; complete: boolean; answered?: string };
+type Snapshot = { turn: Question } | { title?: Question['title']; complete: boolean };
 
 // Keep writing to the original message target across local Next question clicks.
 let key: string;
+const remembered = new Map<string, z.infer<typeof checkpoint>>();
+
+function storageKey(turn: Question) {
+  return `academy.review.${JSON.stringify(turn.target)}`;
+}
 
 export function remember(turn: Review, next?: Review) {
   if (turn.stage !== 'question' || !key) return;
+  const progress = {
+    activityId: next?.activityId ?? turn.activityId,
+    title: turn.title,
+    answered: JSON.stringify(turn.target),
+  };
+  remembered.set(key, progress);
+  remembered.set(storageKey(turn), progress);
   try {
-    sessionStorage.setItem(
-      key,
-      JSON.stringify({
-        activityId: next?.activityId ?? turn.activityId,
-        title: turn.title,
-        answered: JSON.stringify(turn.target),
-      }),
-    );
+    sessionStorage.setItem(key, JSON.stringify(progress));
   } catch {
     // Opaque sandbox origins and storage quotas can prevent writes.
   }
 }
 
 function saved(turn: Question, continuing: boolean) {
-  const targetKey = `academy.review.${JSON.stringify(turn.target)}`;
+  const targetKey = storageKey(turn);
   if (!continuing) key = targetKey;
+  const local = remembered.get(targetKey);
+  if (local) return local;
   try {
     return checkpoint.safeParse(JSON.parse(sessionStorage.getItem(targetKey) ?? 'null')).data;
   } catch {
@@ -45,11 +50,9 @@ function saved(turn: Question, continuing: boolean) {
 
 export async function checkReview(turn: Question, continuing: boolean): Promise<Snapshot> {
   const progress = saved(turn, continuing);
-  const fallback = {
-    complete: false,
-    title: progress?.title ?? turn.title,
-    answered: progress?.answered,
-  };
+  const fallback: Snapshot = progress
+    ? { complete: false, title: progress.title ?? turn.title }
+    : { turn };
   const { sessionId } = turn;
   const activityId = progress?.activityId ?? turn.activityId;
   if (app.getHostCapabilities()?.serverTools) {
@@ -72,7 +75,7 @@ export async function checkReview(turn: Question, continuing: boolean): Promise<
       )
         return { turn: activity.turn };
     } catch {
-      // Never make an unverified replay submittable or send a chat message on mount.
+      // Only a saved checkpoint can confirm an answer when the host check fails.
     }
   }
   return fallback;
