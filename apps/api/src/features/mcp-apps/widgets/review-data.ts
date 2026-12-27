@@ -78,12 +78,8 @@ const receipt = z.object({
   feedback: text,
   correctAnswer: text,
   solution: text,
+  explanation: text,
   exemplar: text,
-  nextReviewAt: text,
-  answerOptions: z
-    .object({ correct: z.array(id).optional(), selected: z.array(id).optional() })
-    .optional()
-    .catch(undefined),
   retryAllowed: z.boolean().optional().catch(undefined),
 });
 export function gradedReview(data: unknown) {
@@ -102,10 +98,22 @@ export function gradedReview(data: unknown) {
   return { ...grade, outcome, nextReview: playable.safeParse(data).data };
 }
 
+function substantive(value?: string | null) {
+  return value
+    ?.replace(
+      /^[ \t]*(?:(?:covered every key idea|missed a key idea|marked for review|correct|incorrect)(?:[.!?…]+(?=\s|$)|(?=[ \t]*$))[ \t]*)+/gim,
+      '',
+    )
+    .trim();
+}
+
 export function reviewDisplay(grade: NonNullable<ReturnType<typeof gradedReview>>, forgot = false) {
-  const expected = grade.correctAnswer || grade.exemplar;
   const outcome = forgot || grade.dontRemember || grade.assisted ? 'review' : grade.outcome;
-  return { outcome, expected, showExpected: outcome !== 'correct' && !grade.retryAllowed };
+  const answer = grade.correctAnswer?.trim() || grade.exemplar?.trim();
+  const explanation = [grade.solution, grade.explanation, grade.feedback]
+    .map(substantive)
+    .find((text) => text && text !== answer);
+  return { outcome, explanation: explanation || (grade.retryAllowed ? undefined : answer) };
 }
 
 const feedback = z.object({ feedback: z.string().trim().min(1) });

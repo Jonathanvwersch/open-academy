@@ -4,46 +4,50 @@ import { grade, question, quiz, review } from './mcp-widget-fixtures';
 
 export function renderingTests() {
   for (const theme of ['light', 'dark'] as const) {
-    test(`Incorrect review shows the expected answer in ${theme} mode`, async ({ page }) => {
-      const { frame } = await mount(page, 'review', { ...grade, outcome: 'incorrect' }, { theme });
-      await expect(frame.locator('.outcome h3')).toHaveText('× Incorrect');
-      await expect(frame.getByText('Expected answer')).toBeVisible();
-      await expect(frame.locator('.expected p')).toHaveText('Five');
-      await expect(frame.locator('.expected')).toHaveCSS(
-        'border-top-color',
-        rgb(theme === 'dark' ? '2a2a27' : 'eceae2'),
-      );
-    });
-  }
-
-  for (const flag of ['dontRemember', 'assisted']) {
-    test(`Review shows the expected answer when ${flag} overrides a correct grade`, async ({
-      page,
-    }) => {
-      const { frame } = await mount(page, 'review', { ...grade, [flag]: true });
-      await expect(frame.locator('.outcome h3')).toHaveText('↺ Marked for review');
-      await expect(frame.getByText('Expected answer')).toBeVisible();
-      await expect(frame.locator('.expected p')).toHaveText('Five');
-    });
+    for (const [outcome, dontRemember, heading, feedback] of [
+      ['correct', false, '✓ Correct', 'Covered every key idea.'],
+      ['incorrect', false, '✕ Incorrect', 'Missed a key idea.'],
+      ['incorrect', true, "Marked as I don't remember", 'Marked for review.'],
+    ] as const) {
+      test(`Review shows one explanation for ${heading} in ${theme} mode`, async ({ page }) => {
+        const { frame } = await mount(
+          page,
+          'review',
+          {
+            ...grade,
+            outcome,
+            dontRemember,
+            feedback,
+            reviewTitle: 'Addition',
+            nextReviewAt: '2035-01-01',
+          },
+          { theme },
+        );
+        const card = frame.locator('#card');
+        await expect(card.locator(':scope > *')).toHaveText([heading, grade.solution, 'Finish']);
+        await expect(card.locator('header, small, hr, .expected')).toHaveCount(0);
+        await expect(card.locator('.outcome + p')).toHaveCSS('border-top-width', '0px');
+      });
+    }
   }
 
   for (const [heading, feedback, explanation] of [
     ['✓ Correct', '  cOrReCt.  ', ''],
-    ['× Incorrect', 'INCORRECT!', ''],
-    ['↺ Marked for review', 'marked for REVIEW...', ''],
+    ['✕ Incorrect', 'INCORRECT!', ''],
+    ["Marked as I don't remember", 'marked for REVIEW...', ''],
     ['✓ Correct', 'Correct.\nReal explanation', 'Real explanation'],
     ['✓ Correct', 'Correct. You counted three steps.', 'You counted three steps.'],
     ['✓ Correct', 'Correct reasoning starts with two.', 'Correct reasoning starts with two.'],
-    ['× Incorrect', 'Correct. The first step works.', 'Correct. The first step works.'],
+    ['✕ Incorrect', 'Correct. The first step works.', 'The first step works.'],
   ] as const) {
     test(`Review preserves only explanatory feedback for ${heading} with ${JSON.stringify(feedback.trim())}`, async ({
       page,
     }) => {
       const receipt = {
         outcome: heading === '✓ Correct' ? 'correct' : 'incorrect',
-        dontRemember: heading === '↺ Marked for review',
+        dontRemember: heading === "Marked as I don't remember",
         feedback,
-        solution: grade.solution,
+        correctAnswer: 'Five',
       };
       const { frame, button } = await mount(page, 'review', review, {
         replies: [{ result: result(receipt) }],
@@ -51,9 +55,7 @@ export function renderingTests() {
       await frame.getByRole('button', { name: /Five/ }).click();
       await button('Submit').click();
       await expect(frame.locator('.outcome h3')).toHaveText(heading);
-      await expect(frame.locator('.outcome ~ p')).toHaveText(
-        [explanation, grade.solution].filter(Boolean),
-      );
+      await expect(frame.locator('.outcome ~ p')).toHaveText([explanation || 'Five']);
     });
   }
 
@@ -90,7 +92,8 @@ export function renderingTests() {
     await expect(frame.getByText('Which version should you select?')).toBeVisible();
     await frame.getByRole('button', { name: /Five/ }).click();
     await button('Submit').click();
-    await expect(tables).toHaveCount(2);
+    await expect(frame.locator('.outcome + .table-content')).toBeVisible();
+    await expect(tables).toHaveCount(1);
     await expect(tables.last()).toHaveCSS('color', rgb('4c524e'));
     for (const rendered of await tables.all()) {
       await expect(rendered.locator('th')).toHaveText(['Inputs', 'Validation error', 'Test error']);

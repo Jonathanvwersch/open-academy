@@ -132,7 +132,7 @@ export function reviewRemountTests() {
         activityCompleted: terminal,
         feedback: 'Personal feedback',
       });
-      await expect(frame.getByText('Personal feedback')).toBeVisible();
+      await expect(frame.locator('.outcome + p')).toHaveText(grade.solution);
       const stored = await frame.locator('body').evaluate(() => JSON.stringify(sessionStorage));
       expect(stored).not.toMatch(/private explanation|Personal feedback|Five|solution/);
       await remount();
@@ -208,6 +208,9 @@ export function reviewRemountTests() {
               frame.getByRole('button', { name: new RegExp(option.text) }),
             ).toBeVisible();
           }
+          if (tool === 'submit_answer') {
+            await expect(frame.locator('.previous > *')).toHaveText(['✓ Correct', grade.solution]);
+          }
           await expect(button('Submit')).toBeEnabled();
           await expect(button('Current question')).toHaveCount(0);
           expect(await checks()).toEqual(reply ? (replay ? [check, check] : [check]) : []);
@@ -229,6 +232,13 @@ export function reviewRemountTests() {
         await expect(button('Current question')).toBeVisible();
         await expect(button('Submit')).toHaveCount(0);
         await expect(frame.getByText(data.question.prompt)).toHaveCount(0);
+        if (tool === 'submit_answer') {
+          await expect(frame.locator('#card > *')).toHaveText([
+            '✓ Correct',
+            grade.solution,
+            'Current question',
+          ]);
+        }
         expect(await calls()).toEqual([submission(data.target, { dontRemember: true })]);
       });
     }

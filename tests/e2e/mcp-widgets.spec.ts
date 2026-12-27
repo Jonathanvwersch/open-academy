@@ -88,12 +88,10 @@ for (const format of ['structured', 'wrapped', 'direct']) {
     await expect(frame.getByRole('progressbar')).toHaveCSS('height', '2px');
     await expect(frame.getByText(solution)).toHaveCount(0);
     await button("I don't remember").click();
-    await expect(frame.getByText('↺ Marked for review')).toBeVisible();
-    await expect(frame.getByText(question.prompt)).toBeVisible();
-    await expect(frame.locator('[data-state=right]')).toHaveText('✓Five');
-    await expect(frame.locator('[data-state=dim]')).toHaveText('AFour');
-    await expect(frame.getByText(solution)).toBeVisible();
-    await expect(frame.getByText('Coming back soon')).toBeVisible();
+    await expect(frame.getByText("Marked as I don't remember")).toBeVisible();
+    await expect(frame.locator('.question, header, .expected')).toHaveCount(0);
+    await expect(frame.locator('.outcome + p')).toHaveText(solution);
+    await expect(frame.getByText('Coming back soon')).toHaveCount(0);
     await notify(lapseResult);
     await expect(button("I don't remember")).toHaveCount(0);
     await expect(frame.getByText(nextQuestion.prompt)).toHaveCount(0);
@@ -112,13 +110,13 @@ test('A mirrored host result reveals once while the direct answer is pending', a
   await notify(review);
   await expect(button('Submit')).toBeDisabled();
   await notify(lapseResult);
-  await expect(frame.getByText('↺ Marked for review')).toBeVisible();
+  await expect(frame.getByText("Marked as I don't remember")).toBeVisible();
   await release();
   await expect(frame.getByText(solution)).toHaveCount(1);
   await expect(button('Next question')).toBeEnabled();
 });
 
-test('Incorrect answers retain both options and support discussion', async ({ page }) => {
+test('Incorrect answers show the solution and support discussion', async ({ page }) => {
   const { frame, button, calls } = await mount(
     page,
     'review',
@@ -137,9 +135,8 @@ test('Incorrect answers retain both options and support discussion', async ({ pa
   await expect(frame.locator('button[aria-pressed]')).toHaveText(['AFour', 'BFive']);
   await frame.getByRole('button', { name: /Four/ }).click();
   await button('Submit').click();
-  await expect(frame.getByText('× Incorrect')).toBeVisible();
-  await expect(frame.locator('[data-state=wrong]')).toHaveText('×Four');
-  await expect(frame.locator('[data-state=right]')).toHaveText('✓Five');
+  await expect(frame.getByText('✕ Incorrect')).toBeVisible();
+  await expect(frame.locator('#card > p')).toHaveText([solution]);
   await button('Discuss in chat').click();
   await expect(button('Finish')).toBeVisible();
   await expect
@@ -148,6 +145,31 @@ test('Incorrect answers retain both options and support discussion', async ({ pa
       submission(review.target, { answer: 'opt-91' }),
       chat(`Help me understand this question from Review · Addition. “${question.prompt}”`),
     ]);
+});
+
+test('Review retries show coaching and return to the active question', async ({ page }) => {
+  const retry = {
+    ...review,
+    target: { ...review.target, expectedAttempt: 3 },
+    outcome: 'incorrect',
+    retryAllowed: true,
+    feedback: 'Incorrect. Count one more step.',
+    correctAnswer: 'Five',
+  };
+  const { frame, button } = await mount(page, 'review', review, {
+    replies: [{ result: result(retry) }],
+  });
+  await frame.getByRole('button', { name: /Four/ }).click();
+  await button('Submit').click();
+  await expect(frame.locator('#card > *')).toHaveText([
+    '✕ Incorrect',
+    'Count one more step.',
+    'Try againDiscuss in chat',
+  ]);
+  await button('Try again').click();
+  await expect(frame.locator('header span')).toHaveText(['Review: Addition', '1 / 3']);
+  await expect(frame.getByRole('heading')).toHaveText(question.prompt);
+  await expect(button('Submit')).toBeEnabled();
 });
 
 test('Lesson recall uses the assisted path and escapes the expected answer', async ({ page }) => {
@@ -163,20 +185,14 @@ test('Lesson recall uses the assisted path and escapes the expected answer', asy
       question: { ...question, type: 'text', options: undefined },
     },
     {
-      replies: [
-        { result: result({ assisted: true, credit: 0, correctAnswer: '<img src=x>', solution }) },
-      ],
+      replies: [{ result: result({ assisted: true, credit: 0, correctAnswer: '<img src=x>' }) }],
     },
   );
   await expect(frame.getByText('Lesson · Addition')).toBeVisible();
   await button("I don't remember").click();
-  await expect(frame.getByText('Expected answer')).toBeVisible();
-  const expected = frame.locator('.expected');
-  await expect(expected).toHaveCSS('border-left-width', '0px');
-  await expect(expected).toHaveCSS('border-top-width', '1px');
-  await expect(frame.getByText('<img src=x>')).toBeVisible();
-  await expect(frame.locator('img')).toHaveCount(0);
-  await expect(frame.getByText(solution)).toBeVisible();
+  await expect(frame.getByText('Assisted · No credit')).toBeVisible();
+  await expect(frame.locator('.outcome + p')).toHaveText('<img src=x>');
+  await expect(frame.locator('img, .expected')).toHaveCount(0);
   await expect
     .poll(calls)
     .toEqual([
@@ -266,8 +282,8 @@ for (const width of [600, 320]) {
     });
     const previous = frame.locator('.previous');
     const active = frame.locator('.question');
-    await expect(previous.locator('header')).toHaveText('Review: Addition');
-    await expect(active.locator('header span').first()).toHaveText('Review: Arithmetic');
+    await expect(previous.locator('header, small, hr, .expected')).toHaveCount(0);
+    await expect(active.locator('header span')).toHaveText(['Review: Arithmetic', '2 / 3']);
     await expect(previous.locator('h3, p')).toHaveText(['✓ Correct', solution]);
     await expect(previous.getByText('Expected answer')).toHaveCount(0);
     await expect(frame.getByText('Answer saved')).toHaveCount(0);
@@ -292,18 +308,20 @@ for (const width of [600, 320]) {
       await button('Submit').click();
     }
     await expect(previous).toHaveCount(0);
-    await expect(frame.getByText(forgot ? '↺ Marked for review' : '✓ Correct')).toBeVisible();
+    await expect(
+      frame.getByText(forgot ? "Marked as I don't remember" : '✓ Correct'),
+    ).toBeVisible();
     await expect
       .poll(calls)
       .toEqual([submission(target, forgot ? { dontRemember: true } : { answer: 'opt-91' })]);
   });
 }
 
-test('Standalone receipt starts with the outcome and schedule', async ({ page }) => {
+test('Standalone receipt starts with the outcome without a schedule', async ({ page }) => {
   const nextReviewAt = new Date(Date.now() + 4 * 86400000).toISOString();
   const { frame } = await mount(page, 'review', { ...grade, nextReviewAt });
   await expect(frame.locator('main')).toHaveCSS('border-top-width', '1px');
-  await expect(frame.locator('#card > :first-child')).toHaveText('✓ CorrectNext review in 4 days');
+  await expect(frame.locator('#card > :first-child')).toHaveText('✓ Correct');
   await expect(frame.locator('p')).toHaveText([solution]);
   await expect(frame.locator('.expected')).toHaveCount(0);
   await expect(frame.getByText('Answer saved')).toHaveCount(0);
@@ -380,9 +398,7 @@ test.describe('Progress cards', () => {
   progressTests();
 });
 
-test('Review shows the saved schedule without repeating a correct free recall answer', async ({
-  page,
-}) => {
+test('Review omits the schedule and answer label for correct free recall', async ({ page }) => {
   const nextReviewAt = new Date(Date.now() + 4 * 86400000).toISOString();
   const { frame, button, calls } = await mount(
     page,
@@ -394,7 +410,7 @@ test('Review shows the saved schedule without repeating a correct free recall an
   await button('Submit').click();
   await expect(frame.getByText('✓ Correct')).toBeVisible();
   await expect(frame.locator('.expected')).toHaveCount(0);
-  await expect(frame.getByText('Next review in 4 days')).toBeVisible();
+  await expect(frame.locator('header, small, hr')).toHaveCount(0);
   await expect(frame.getByText(solution)).toBeVisible();
   await button('Finish').click();
   await expect
@@ -439,7 +455,6 @@ test('Delayed lesson grades cannot replace the pending or saved answer on the ne
   await expect(frame.getByText('Lesson · Sums')).toBeVisible();
   await frame.getByRole('button', { name: /Five/ }).click();
   await button('Submit').click();
-  await expect(frame.locator('[data-state=right]')).toHaveText('✓Five');
   await expect(frame.getByText(solution)).toBeVisible();
   await button('Next question').click();
   await frame.getByRole('button', { name: /Five/ }).click();
@@ -452,7 +467,7 @@ test('Delayed lesson grades cannot replace the pending or saved answer on the ne
   await expect(frame.getByText('Three plus one is four.')).toBeVisible();
   await notify(next);
   await expect(frame.getByText(solution)).toHaveCount(0);
-  await expect(frame.getByText('× Incorrect')).toBeVisible();
+  await expect(frame.getByText('✕ Incorrect')).toBeVisible();
   await expect
     .poll(calls)
     .toEqual([
@@ -470,7 +485,7 @@ for (const feedback of ['You counted one step too few.', solution]) {
     });
     await frame.getByRole('button', { name: /Four/ }).click();
     await button('Submit').click();
-    await expect(frame.getByText(feedback, { exact: true })).toBeVisible();
+    await expect(frame.locator('#card > p')).toHaveText([solution]);
     await expect(frame.getByText(solution, { exact: true })).toHaveCount(1);
   });
 }
