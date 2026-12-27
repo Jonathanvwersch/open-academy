@@ -49,8 +49,7 @@ export function proseNodes(source: string) {
       if (start === undefined || end === undefined) return;
       let span: Inline = node;
       if (node.type !== 'inlineCode' && source.startsWith('$$', start)) {
-        // Flow math puts the opening line in meta and accepts EOF as a closing fence.
-        // Only consume paired delimiters, taking the entire formula from the source.
+        // Flow math accepts EOF as a closing fence. Keep unmatched delimiters literal.
         const raw = source.slice(start, end).trimEnd();
         const fence = raw.match(/^\$+/)?.[0];
         if (
@@ -60,7 +59,16 @@ export function proseNodes(source: string) {
           raw.at(-fence.length - 1) === '$'
         )
           return;
-        span = { type: 'math', value: raw.slice(fence.length, -fence.length).trim() };
+        // The parser strips quote and list prefixes from the body. Restore only the
+        // opening line from source since flow metadata also unescapes LaTeX.
+        let value = node.value;
+        if (node.type === 'math') {
+          const opening = raw.slice(fence.length).match(/^[^\r\n]*(?:\r\n?|\n)/)?.[0] ?? '';
+          // A closing delimiter on the last formula line remains in the parsed body.
+          if (value.trimEnd().endsWith(fence)) value = value.trimEnd().slice(0, -fence.length);
+          value = opening + value;
+        }
+        span = { type: 'math', value: value.trim() };
       }
       if (start > offset) nodes.push({ type: 'text', value: source.slice(offset, start) });
       nodes.push(span);

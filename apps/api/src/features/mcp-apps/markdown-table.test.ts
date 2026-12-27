@@ -57,6 +57,7 @@ test('preserves escaped and unmatched backticks, HTML and line breaks around dis
 
 test.each([
   ['$$x^2\n$$', 'x^2'],
+  ['$$x^2\n+ y^2$$', 'x^2\n+ y^2'],
   ['$$x^2\r\n+ y^2\r\n$$', 'x^2\r\n+ y^2'],
   ['$$\n\\frac{1}{2}\n$$', '\\frac{1}{2}'],
 ])('preserves the full display formula in %s', (source, value) => {
@@ -88,5 +89,18 @@ test('GFM cells parse paired dollars as inline math and leave unmatched dollars 
         },
       ],
     },
+  ]);
+});
+
+test.each([
+  ['> $$\n> x^2\n> $$', '> ', 'x^2'],
+  ['> $$x^2\n> + y^2\n> $$', '> ', 'x^2\n+ y^2'],
+  ['- $$x^2\n  + y^2\n  $$', '- ', 'x^2\n+ y^2'],
+  ['> $$\\{x\\}\n> > 0\n> $$', '> ', '\\{x\\}\n> 0'],
+  ['> Given $$x +\n> y$$', '> Given ', 'x +\ny'],
+])('excludes Markdown container prefixes from display math in %s', (source, prefix, value) => {
+  expect(proseNodes(source)).toEqual([
+    { type: 'text', value: prefix },
+    { type: 'math', value },
   ]);
 });
