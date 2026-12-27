@@ -288,6 +288,79 @@ export function reviewRemountTests() {
     }
   }
 
+  for (const [reason, reply] of [
+    ['rejects', { error: { code: -32000, message: 'Offline' } }],
+    ['reports an error', { result: { isError: true } }],
+    ['is unsupported', { error: { code: -32601, message: 'Method not found' } }],
+    ['times out', { result: {}, hold: true }],
+  ] as const) {
+    test(`Finish keeps the completed review when chat ${reason}`, async ({ page }) => {
+      const timeout = 'hold' in reply && reply.hold;
+      if (timeout) await page.clock.install();
+      const last = { ...initial, questionNumber: 9 };
+      const { frame, button, status, calls, checks } = await mount(page, 'review', last, {
+        replies: [{ result: result({ ...grade, saved: true, activityCompleted: true }) }],
+        messages: [reply],
+      });
+      await frame.getByRole('button', { name: /Five/ }).click();
+      await button('Submit').click();
+      await expect(frame.getByText('✓ Correct')).toBeVisible();
+      await button('Finish').click();
+      await expect
+        .poll(calls)
+        .toEqual([
+          submission(last.target, { answer: 'opt-37' }),
+          chat('Continue with my current study activity in chat.'),
+        ]);
+      if (timeout) await page.clock.fastForward(31000);
+      await expect(button('Finish')).toHaveCount(0);
+      await expect(frame.getByText('✓ Review complete')).toBeVisible();
+      await expect(frame.getByText('✓ Correct')).toBeVisible();
+      await expect(status).toBeEmpty();
+      await expect(
+        frame.getByText('Could not confirm the result. Try again or resume in chat.'),
+      ).toHaveCount(0);
+      expect(await checks()).toEqual([check]);
+    });
+  }
+
+  test('Finish handles a standalone completed review without server tools', async ({ page }) => {
+    const { frame, button, status, checks } = await mount(
+      page,
+      'review',
+      { ...grade, reviewTitle: initial.title, activityCompleted: true },
+      { tools: false, messages: [{ error: { code: -32601, message: 'Method not found' } }] },
+    );
+    await button('Finish').click();
+    await expect(frame.getByText('✓ Review complete')).toBeVisible();
+    await expect(status).toBeEmpty();
+    expect(await checks()).toEqual([]);
+  });
+
+  for (const [questionNumber, summary] of [
+    [9, '✓ Review complete'],
+    [6, '✓ Answer saved'],
+  ] as const) {
+    test(`Finish preserves a saved Q${questionNumber} without continuation data`, async ({
+      page,
+    }) => {
+      const { frame, button, status } = await mount(
+        page,
+        'review',
+        { ...initial, questionNumber },
+        {
+          replies: [{ result: result({ ...grade, saved: true }) }],
+          messages: [{ result: { isError: true } }],
+        },
+      );
+      await frame.getByRole('button', { name: /Five/ }).click();
+      await button('Submit').click();
+      await button('Finish').click();
+      await expect(frame.getByText(summary)).toBeVisible();
+      await expect(status).toBeEmpty();
+    });
+  }
+
   for (const theme of ['light', 'dark'] as const) {
     test(`clears chat status across review views in ${theme} mode`, async ({ page }) => {
       const { frame, status, button, notify } = await mount(page, 'review', initial, {

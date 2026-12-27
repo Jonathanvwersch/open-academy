@@ -23,22 +23,30 @@ import {
 import { checkReview, preview, remember, saved } from './review-progress.js';
 import { app } from './shell.js';
 
-function chat(label: string, message: string) {
+const reviewComplete = '✓ Review complete';
+const answerSaved = '✓ Answer saved';
+
+async function sendChat(message: string) {
+  try {
+    const result = await app.sendMessage(
+      { role: 'user', content: [{ type: 'text', text: message }] },
+      options,
+    );
+    return !result.isError;
+  } catch {
+    return false;
+  }
+}
+
+function chat(label: string, message: string, fallback?: string) {
   const button = action(label, () =>
     request(
       ui.sending,
-      () =>
-        app.sendMessage(
-          {
-            role: 'user',
-            content: [{ type: 'text', text: message }],
-          },
-          options,
-        ),
-      (result) => {
-        if (result.isError) throw new Error();
-        button.remove();
-        status.textContent = '';
+      () => sendChat(message),
+      (sent) => {
+        if (sent) button.remove();
+        else if (fallback) button.replaceWith(element('span', fallback));
+        else status.textContent = ui.retry;
       },
     ),
   );
@@ -154,6 +162,19 @@ function renderGrade(grade: Grade, turn?: Review, forgot = false) {
   if (explanation) card.append(rich('p', explanation));
 }
 
+function finish(grade: Grade, turn?: Review) {
+  if (turn?.stage === 'lesson_question') return chat('Finish', ui.resume);
+  // A saved answer can lack a continuation even when the activity is unfinished.
+  const last = turn?.questionNumber !== undefined && turn.questionNumber === turn.totalQuestions;
+  const completed = grade.activityCompleted ?? (grade.saved && last && !grade.retryAllowed);
+  if (completed && (turn || grade.reviewTitle)) return chat('Finish', ui.resume, reviewComplete);
+  return chat(
+    'Finish',
+    ui.resume,
+    grade.saved || grade.activityCompleted ? answerSaved : undefined,
+  );
+}
+
 function receipt(grade: Grade, turn?: Review, forgot = false) {
   renderGrade(grade, turn, forgot);
   const next = grade.nextReview;
@@ -167,7 +188,7 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
   footer.append(
     next
       ? action(grade.retryAllowed ? 'Try again' : 'Next question', () => front(next))
-      : chat('Finish', ui.resume),
+      : finish(grade, turn),
   );
   if (turn) {
     const discuss = chat(
@@ -209,8 +230,8 @@ function restore(turn: Review, grade?: Grade, continuing = false) {
       }
       status.textContent = '';
       card.replaceChildren(element('header', reviewHeader(live.title)));
-      if (live.complete) card.append(element('span', '✓ Review complete'));
-      else card.append(element('span', '✓ Answer saved'), currentQuestion(turn));
+      if (live.complete) card.append(element('span', reviewComplete));
+      else card.append(element('span', answerSaved), currentQuestion(turn));
     },
     ui.unavailableReview,
   );
