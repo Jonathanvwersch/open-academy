@@ -14,26 +14,33 @@ type Snapshot = { turn: Question } | { title?: Question['title']; complete: bool
 
 // Keep writing to the original message target across local Next question clicks.
 let key: string;
+const remembered = new Map<string, z.infer<typeof checkpoint>>();
+
+function storageKey(turn: Question) {
+  return `academy.review.${JSON.stringify(turn.target)}`;
+}
 
 export function remember(turn: Review, next?: Review) {
   if (turn.stage !== 'question' || !key) return;
+  const progress = {
+    activityId: next?.activityId ?? turn.activityId,
+    title: turn.title,
+    answered: JSON.stringify(turn.target),
+  };
+  remembered.set(key, progress);
+  remembered.set(storageKey(turn), progress);
   try {
-    sessionStorage.setItem(
-      key,
-      JSON.stringify({
-        activityId: next?.activityId ?? turn.activityId,
-        title: turn.title,
-        answered: JSON.stringify(turn.target),
-      }),
-    );
+    sessionStorage.setItem(key, JSON.stringify(progress));
   } catch {
     // Opaque sandbox origins and storage quotas can prevent writes.
   }
 }
 
 function saved(turn: Question, continuing: boolean) {
-  const targetKey = `academy.review.${JSON.stringify(turn.target)}`;
+  const targetKey = storageKey(turn);
   if (!continuing) key = targetKey;
+  const local = remembered.get(targetKey);
+  if (local) return local;
   try {
     return checkpoint.safeParse(JSON.parse(sessionStorage.getItem(targetKey) ?? 'null')).data;
   } catch {

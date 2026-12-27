@@ -97,7 +97,11 @@ function stale(turn: Review) {
   row.className = 'receipt';
   const jump = currentQuestion(turn);
   jump.className = 'quiet';
-  row.append(element('span', `✓ ${title(turn)}`), element('span', 'Answered in chat'), jump);
+  row.append(
+    element('span', title(turn)),
+    element('span', 'This question is no longer current.'),
+    jump,
+  );
   card.replaceChildren(row);
   current = undefined;
 }

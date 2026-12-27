@@ -69,6 +69,24 @@ export function reviewRemountTests() {
     });
   }
 
+  test('a replay stays closed after grading with blocked storage and a failed check', async ({
+    page,
+  }) => {
+    const { frame, button, notify, calls } = await mount(page, 'review', initial, {
+      storage: false,
+      checks: [checked(initial), { error: { code: -32000, message: 'Offline' } }],
+      replies: [{ result: result(saved) }],
+    });
+    await frame.getByRole('button', { name: /Five/ }).click();
+    await button('Submit').click();
+    await expect(button('Next question')).toBeVisible();
+    await notify(initial);
+    await expect(frame.getByText('✓ Answer saved')).toBeVisible();
+    await expect(button('Current question')).toBeVisible();
+    await expect(button('Submit')).toHaveCount(0);
+    expect(await calls()).toEqual([submission(initial.target, { answer: 'opt-37' })]);
+  });
+
   for (const [reason, reply] of [
     ['the check fails', { error: { code: -32000, message: 'Offline' } }],
     ['status repeats the answered question', checked(initial)],
@@ -216,7 +234,7 @@ export function reviewRemountTests() {
       await expect(status).toBeEmpty();
       await button('Submit').click();
       await notify({ staleTarget: true });
-      await expect(frame.getByText('Answered in chat')).toBeVisible();
+      await expect(frame.getByText('This question is no longer current.')).toBeVisible();
       await expect(status).toBeEmpty();
       await button('Current question').click();
       await expect(button('Current question')).toHaveCount(0);

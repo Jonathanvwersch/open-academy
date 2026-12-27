@@ -184,16 +184,18 @@ test('Lesson recall uses the assisted path and escapes the expected answer', asy
     ]);
 });
 
-test('Review retires an already answered card without resubmitting', async ({ page }) => {
-  const error = { staleTarget: true, error: 'Expired attempt' };
+test('Review retires a stale question without claiming the answer was saved', async ({ page }) => {
+  const error = { staleTarget: true, error: 'Session ended' };
   const { frame, button, status, calls } = await mount(page, 'review', review, {
+    checks: [{ result: result({ reviewStatus: 'unavailable' }) }],
     replies: [
       { result: { isError: true, content: [{ type: 'text', text: JSON.stringify(error) }] } },
     ],
   });
   await frame.getByRole('button', { name: /Four/ }).click();
   await button('Submit').click();
-  await expect(frame.getByText('Answered in chat')).toBeVisible();
+  await expect(frame.getByText('This question is no longer current.')).toBeVisible();
+  await expect(frame.getByText(/✓|Answered in chat|Answer saved/)).toHaveCount(0);
   await expect(frame.getByRole('heading')).toHaveCount(0);
   await button('Current question').click();
   await expect(status).toBeEmpty();
