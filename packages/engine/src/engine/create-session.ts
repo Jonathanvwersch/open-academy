@@ -3,10 +3,12 @@ import type { SessionPayload } from '../api/sessions.js';
 import { isPublishedCourse } from '../course/enroll.js';
 import { courseUnitPositions } from '../graph/prerequisites.js';
 import { initialLearnProgress } from '../lessons/initial-learn-progress.js';
+import { scheduledStudySession } from '../planner/scheduled-study.js';
 import type { SessionPreferences } from '../planner/session-budget.js';
 import { createSession } from '../planner/session-commands.js';
+import { localDateKey } from '../progress/xp.js';
 import { isScheduledReview } from '../tutor/review-preferences.js';
-import { publishedStudyState, separateStudyPlan } from './published-study.js';
+import { publishedStudyState } from './published-study.js';
 import { activeSession, sessionById } from './sessions.js';
 import { standaloneSession } from './standalone-session.js';
 import { type EngineRequest, type EngineResult, respond } from './types.js';
@@ -45,40 +47,51 @@ async function resumePublishedCourse(
 ) {
   const { repo, content } = request;
   const now = request.now();
-  const active = await repo.activeSession(now);
+  const active = await scheduledStudySession(request.store, request.userId, {
+    date: localDateKey(now, request.timeZone),
+    timeZone: request.timeZone,
+  });
+  const prefs = (await repo.user())?.prefs;
+  const pending = prefs?.nextStudyCourseId === courseId ? prefs.nextStudyFromSessionId : undefined;
   if (selectedId && selectedId !== active?.id) {
     const [selected] = await request.store.listSessions(request.userId, { ids: [selectedId] });
     if (!selected) return respond({ error: 'Session not found' }, 404);
-    if (selected.status !== 'abandoned') return respond({ id: selectedId });
+    const predecessor = active
+      ? (active.plan as { replacesSessionId?: string })?.replacesSessionId
+      : pending;
+    if (selected.status !== 'abandoned' || predecessor !== selectedId)
+      return respond({ id: selectedId });
   }
   if (active) {
-    const resume = respond({ id: active.id });
-    if (separateStudyPlan(active)) return resume;
     const result = await sessionById(request, active.id);
     if (result.status >= 400) return result;
     const session = result.body as SessionPayload;
     const current = session.activities.find((row) => row.id === session.current.activityId);
-    if (current) {
-      if (
-        current.kind !== 'learn' ||
-        !current.conceptId ||
-        courseUnitPositions(content, courseId).has(current.conceptId)
-      )
-        return resume;
-    } else if (
-      session.current.deferredReviewId ||
-      !session.activities.some((row) => row.progress.quizContinued)
-    ) {
-      return resume;
-    }
+    if (
+      current?.kind !== 'learn' ||
+      !current.conceptId ||
+      courseUnitPositions(content, courseId).has(current.conceptId)
+    )
+      return respond({ id: active.id });
+    await request.store.patchSessions(
+      request.userId,
+      { ids: [active.id], status: 'active' },
+      { status: 'abandoned', endedAt: now },
+    );
   }
-  return createSessionRequest(request, {}, courseId);
+  return createSessionRequest(
+    request,
+    {},
+    courseId,
+    active?.id ?? (typeof pending === 'string' ? pending : undefined),
+  );
 }
 
 async function createSessionRequest(
   request: EngineRequest,
   input: unknown,
   selectedCourseId?: string,
+  replacesSessionId?: string,
 ) {
   const body = z
     .object({
@@ -103,7 +116,7 @@ async function createSessionRequest(
   }
   const user = await repo.user();
   const prefs = user?.prefs ?? {};
-  const { nextStudyCourseId, ...remainingPrefs } = prefs;
+  const { nextStudyCourseId, nextStudyFromSessionId: _from, ...remainingPrefs } = prefs;
   const useSelection =
     typeof nextStudyCourseId === 'string' &&
     !body.data.requestedReviews &&
@@ -124,7 +137,7 @@ async function createSessionRequest(
     request.content,
     request.now(),
     request.timeZone,
-    body.data,
+    selectedCourseId ? { ...body.data, publishedStudy: { replacesSessionId } } : body.data,
     {
       schedulerState: async (date, course) => {
         const state = await repo.schedulerState(date, course);

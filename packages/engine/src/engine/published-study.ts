@@ -2,6 +2,7 @@ import { isPublishedCourse } from '../course/enroll.js';
 import { replanSessionActivities } from '../course/progress-commands.js';
 import { courseUnitPositions } from '../graph/prerequisites.js';
 import { advanceActivity } from '../planner/activity-advance.js';
+import { separateStudyPlan } from '../planner/scheduled-study.js';
 import type { SchedulerState } from '../planner/types.js';
 import type { Session } from '../store/session-store.js';
 import type { EngineRequest } from './types.js';
@@ -46,19 +47,13 @@ export async function replanPublishedLesson(
     session: { ...session, activities },
     schedulerState: publishedStudyState(state, courseId),
     skipActivityIds: activities
-      .filter((row) => row.status === 'in_progress' && plannedActivityIds.has(row.id))
+      .filter(
+        (row) =>
+          row.kind === 'learn' && row.status === 'in_progress' && plannedActivityIds.has(row.id),
+      )
       .map((row) => row.id),
   });
   const replanned = await store.listActivities(userId, { sessionIds: [session.id] });
   if (!replanned.some((row) => row.status === 'in_progress'))
     await advanceActivity(store, userId, { activities: replanned }, now);
-}
-
-export function separateStudyPlan(session: Session) {
-  const plan = session.plan as {
-    standaloneTopic?: string;
-    requestedReviews?: boolean;
-    quizFollowUp?: string;
-  };
-  return Boolean(plan?.standaloneTopic || plan?.requestedReviews || plan?.quizFollowUp);
 }

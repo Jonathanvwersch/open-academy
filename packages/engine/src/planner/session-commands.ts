@@ -72,6 +72,7 @@ export async function createSession(
     budgetMinutes?: number;
     focusConceptId?: Id;
     requestedReviews?: true;
+    publishedStudy?: { replacesSessionId?: string };
   },
   reads: {
     schedulerState(now: Date, content: ContentIndex): Promise<SchedulerState>;
@@ -190,7 +191,7 @@ export async function createSession(
     plan = planSession({ ...state, reviewsPaused: false }, index, now, budgetMinutes, sessionKind);
   if (input.requestedReviews && !plan.activities.length)
     return { kind: 'conflict' as const, error: 'There are no eligible review questions due now.' };
-  if (!input.requestedReviews) {
+  if (!input.requestedReviews && !input.publishedStudy) {
     await store.patchSessions(
       learnerId,
       { status: 'active' },
@@ -207,6 +208,7 @@ export async function createSession(
       activities: plan.activities,
       reasons: plan.reasons,
       schedulerVersion: '1',
+      ...input.publishedStudy,
       ...(input.requestedReviews ? { requestedReviews: true } : {}),
     },
     activeSeconds: 0,

@@ -281,3 +281,20 @@ test.each([true, false])(
     expect((await next()).body).toMatchObject({ id: (resumed.body as { id: string }).id });
   },
 );
+
+test('a published plan stays exhausted after the last activity and a continued quiz', async () => {
+  const prefix = 'published-11111111-2222-4333-8444-555555555555-1--';
+  const { store, learner, next } = await setup(prefix);
+  await enrollForStudy(store, id, prefix + original, now);
+  const sessionId = ((await next()).body as { id: string }).id;
+  await store.patchActivities(
+    id,
+    { sessionIds: [sessionId] },
+    { status: 'completed', progress: { quizContinued: true } },
+  );
+  expect((await next()).body).toMatchObject({ id: sessionId });
+  expect((await learner().createSession({ body: {}, resume: { sessionId } })).body).toMatchObject({
+    id: sessionId,
+  });
+  expect(await store.listSessions(id, {})).toHaveLength(1);
+});

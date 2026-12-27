@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { scopePublishedContent } from '@open-academy/engine/node';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
@@ -345,6 +345,19 @@ test('choosing an enrolled release replaces an off-course walkthrough even with 
     });
     const old = await data(client, 'get_next_activity');
     expect(old.conceptId).toBe('what-is-ml');
+    const [web] = await db
+      .insert(studySessions)
+      .values({
+        userId: learner.userId,
+        channel: 'web',
+        status: 'active',
+        plannedMinutes: 20,
+        startedAt: new Date(),
+      })
+      .returning();
+    if (!web) throw new Error('Missing web session');
+    const standalone = await data(client, 'study_topic', { topicId: 'what-is-ml' });
+    expect(standalone.conceptId).toBe('what-is-ml');
     await data(client, 'choose_active_course', { courseId });
     const next = await data(client, 'get_next_activity', { sessionId: old.sessionId });
     expect(next.conceptId).toBe(`published-${ref.id}-1--vectors`);
@@ -352,12 +365,83 @@ test('choosing an enrolled release replaces an off-course walkthrough even with 
       sessionId: next.sessionId,
       conceptId: next.conceptId,
     });
-    const standalone = await data(client, 'study_topic', { topicId: 'what-is-ml' });
-    expect(standalone.conceptId).toBe('what-is-ml');
     await data(client, 'choose_active_course', { courseId });
+    expect(await data(client, 'get_next_activity')).toMatchObject({
+      sessionId: next.sessionId,
+      conceptId: next.conceptId,
+    });
     expect(
       await data(client, 'get_next_activity', { sessionId: standalone.sessionId }),
-    ).toMatchObject({ conceptId: next.conceptId });
+    ).toMatchObject({ conceptId: 'what-is-ml', sessionId: standalone.sessionId });
+    expect(await db.select().from(studySessions).where(eq(studySessions.id, web.id))).toMatchObject(
+      [{ status: 'active' }],
+    );
+    await db
+      .update(studySessions)
+      .set({ status: 'abandoned', endedAt: new Date() })
+      .where(eq(studySessions.id, standalone.sessionId));
+    expect(
+      await data(client, 'get_next_activity', { sessionId: standalone.sessionId }),
+    ).toMatchObject({
+      stage: 'session_ended',
+      sessionId: standalone.sessionId,
+      next: 'study_topic',
+      arguments: { topicId: 'what-is-ml' },
+    });
+    await db
+      .update(studySessions)
+      .set({ status: 'completed' })
+      .where(eq(studySessions.id, next.sessionId));
+    expect(await data(client, 'get_next_activity', { sessionId: old.sessionId })).toMatchObject({
+      stage: 'session_ended',
+      sessionId: old.sessionId,
+    });
+    expect(
+      await db
+        .select()
+        .from(studySessions)
+        .where(and(eq(studySessions.userId, learner.userId), eq(studySessions.status, 'active'))),
+    ).toMatchObject([{ id: web.id }]);
+  } finally {
+    await client.close();
+  }
+});
+
+test('passing a published quiz preserves a review promoted before the replan', async () => {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const learner = await connect(app);
+  const client = await learner.open();
+  try {
+    const ref = await release(learner.userId);
+    const prefix = `published-${ref.id}-1--`;
+    const pack = scopePublishedContent(await loadContent('tests/fixtures/content'), prefix);
+    await data(client, 'enroll_published_course', ref);
+    const first = await data(client, 'get_next_activity', { lessonMode: 'check' });
+    const [review] = await db
+      .update(sessionActivities)
+      .set({
+        kind: 'review',
+        conceptId: first.conceptId,
+        exerciseIds: [`${prefix}vectors-fixture-1-basics`],
+        plannedMinutes: 3,
+      })
+      .where(and(eq(sessionActivities.sessionId, first.sessionId), eq(sessionActivities.idx, 1)))
+      .returning();
+    if (!review) throw new Error('Missing planned review slot');
+    const passed = await passLessonQuiz(db, client, pack, first);
+    expect(passed.activityCompleted).toBe(true);
+    expect(
+      await db.select().from(sessionActivities).where(eq(sessionActivities.id, review.id)),
+    ).toMatchObject([{ status: 'in_progress', exerciseIds: review.exerciseIds }]);
+    expect(await data(client, 'get_next_activity')).toMatchObject({
+      activityId: review.id,
+      kind: 'review',
+    });
   } finally {
     await client.close();
   }
