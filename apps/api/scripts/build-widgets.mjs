@@ -8,6 +8,14 @@ const root = fileURLToPath(new URL('../src/features/mcp-apps/widgets/', import.m
 const output = resolve(root, '../generated');
 const check = process.argv.includes('--check');
 
+// Keep the embedded fonts' license notices with each standalone document.
+const notices = [];
+for (const font of ['newsreader', 'source-sans-3']) {
+  const license = new URL(import.meta.resolve(`@fontsource-variable/${font}/LICENSE`));
+  const text = (await readFile(license, 'utf8')).replace(/^-+$/gm, '').replace(/\s+/g, ' ');
+  notices.push(`<!-- ${font} ${text} -->`);
+}
+
 const entries = (await readdir(root)).filter((file) => file.endsWith('.html')).sort();
 if (!entries.length) throw new Error('No widget entries found');
 if (!check) await mkdir(output, { recursive: true });
@@ -31,8 +39,9 @@ for (const name of entries) {
       rolldownOptions: { input: resolve(root, name) },
     },
   });
-  const html = result.output.find((file) => file.fileName === name)?.source;
-  if (typeof html !== 'string') throw new Error(`Missing widget ${name}`);
+  const source = result.output.find((file) => file.fileName === name)?.source;
+  if (typeof source !== 'string') throw new Error(`Missing widget ${name}`);
+  const html = [source, ...notices].join('\n');
   const path = resolve(output, name);
   if (check) {
     if (html !== (await readFile(path, 'utf8'))) {

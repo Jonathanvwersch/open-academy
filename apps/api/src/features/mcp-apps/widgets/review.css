@@ -1,4 +1,5 @@
 main:has(.previous) {
+  background: transparent;
   border: 0;
   padding: 0;
   border-radius: 0;
@@ -17,13 +18,13 @@ main:has(.previous) {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
+  background: var(--card);
   padding: 1rem;
 }
 .previous {
   gap: 0.5rem;
   padding-block: 0.75rem;
-  background: color-mix(in srgb, currentColor 4%, transparent);
   font-size: 0.94rem;
 }
 .question + .outcome {
@@ -35,19 +36,19 @@ h3 {
   font-weight: 600;
 }
 [data-state="right"] {
-  background: #28af751a;
-  border-color: #28af7599;
+  background: var(--secondary);
+  border-color: var(--ring);
 }
 [data-state="wrong"] {
   background: #d74a4a16;
   border-color: #db555583;
 }
 [data-state="dim"] {
-  opacity: 0.57;
+  color: var(--muted-foreground);
 }
 [data-state="right"] .badge {
-  background: #14744c;
-  color: white;
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 [data-state="wrong"] .badge {
   background: #ac3333;

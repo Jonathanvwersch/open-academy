@@ -1,6 +1,4 @@
 main {
-  --border: color-mix(in srgb, currentColor 17%, transparent);
-  --muted: color-mix(in srgb, currentColor 73%, transparent);
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -22,8 +20,8 @@ pre {
   white-space: pre-wrap;
 }
 h2 {
-  font-size: 1.1rem;
-  line-height: 1.45;
+  font-size: 1.25rem;
+  line-height: 1.3;
   font-weight: 500;
 }
 header,
@@ -40,13 +38,14 @@ header,
 small,
 .receipt {
   font-size: 0.875rem;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 header {
   font-variant-numeric: tabular-nums;
 }
 progress {
   appearance: none;
+  color: var(--primary);
   width: 100%;
   height: 2px;
   border: 0;
@@ -56,10 +55,10 @@ progress::-webkit-progress-bar {
   background: transparent;
 }
 progress::-webkit-progress-value {
-  background: #5487d9;
+  background: currentColor;
 }
 progress::-moz-progress-bar {
-  background: #5487d9;
+  background: currentColor;
 }
 header progress {
   position: absolute;
@@ -75,7 +74,7 @@ pre,
   min-height: 44px;
   padding: 0.55rem 0.85rem;
   border: 1px solid var(--border);
-  border-radius: 0.7rem;
+  border-radius: var(--radius);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -90,15 +89,16 @@ textarea {
 }
 button {
   justify-self: start;
-  background: #2657a3;
-  color: white;
-  font-size: 0.94rem;
-  font-weight: 550;
+  background: var(--primary);
+  border-color: transparent;
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
   padding-inline: 1.2rem;
 }
 button.quiet {
   background: transparent;
-  color: var(--muted);
+  color: var(--muted-foreground);
   border: 0;
   font-weight: 400;
   padding-inline: 0.15rem;
@@ -115,6 +115,7 @@ button[aria-pressed],
   width: 100%;
   padding: 0.55rem 0.75rem;
   font: inherit;
+  border-color: var(--border);
   background: transparent;
   color: inherit;
 }
@@ -125,25 +126,28 @@ button[aria-pressed],
   width: 1.7rem;
   height: 1.7rem;
   border: 1px solid var(--border);
-  border-radius: 0.45rem;
+  border-radius: calc(var(--radius) * 0.8);
   font-size: 0.85rem;
   font-weight: 600;
 }
-button:hover {
-  border-color: currentColor;
+button[aria-pressed]:hover {
+  border-color: var(--ring);
+}
+button:not([aria-pressed], .quiet):hover {
+  background: color-mix(in srgb, var(--primary) 80%, transparent);
 }
 button:disabled {
   opacity: 0.65;
   cursor: wait;
 }
 button[aria-pressed="true"] {
-  background: #12469b;
-  color: #fff;
-  border-color: #12469b;
+  background: var(--secondary);
+  border-color: var(--primary);
 }
 button[aria-pressed="true"] .badge {
-  background: white;
-  color: #12469b;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: transparent;
 }
 [role="status"]:not(:empty) {
   margin-top: 0.75rem;
@@ -171,4 +175,25 @@ td {
 }
 td {
   border-top: 1px solid var(--border);
+}
+
+input,
+textarea {
+  border-color: var(--input);
+  min-width: 0;
+}
+::placeholder {
+  color: var(--muted-foreground);
+}
+code {
+  font:
+    0.875em / 1.4 ui-monospace,
+    monospace;
+  padding: 0.1em 0.3em;
+  border-radius: 0.25rem;
+  background: var(--muted);
+}
+.math-with-punctuation {
+  display: inline-block;
+  white-space: nowrap;
 }

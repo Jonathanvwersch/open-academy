@@ -8,12 +8,18 @@ type Block = ReturnType<typeof fromMarkdown>['children'][number];
 type Table = Extract<Block, { type: 'table' }>;
 type Cell = Table['children'][number]['children'][number];
 
-export function tableBlocks(source: string): (string | Table)[] {
-  if (!source.includes('|') || !source.includes('\n')) return [source];
-  const root = fromMarkdown(source, {
+type Inline = Cell['children'][number] | Extract<Block, { type: 'math' }>;
+
+function parse(source: string) {
+  return fromMarkdown(source, {
     extensions: [gfm(), math()],
     mdastExtensions: [gfmFromMarkdown(), mathFromMarkdown()],
   });
+}
+
+export function tableBlocks(source: string): (string | Table)[] {
+  if (!source.includes('|') || !source.includes('\n')) return [source];
+  const root = parse(source);
   const blocks: (string | Table)[] = [];
   let offset = 0;
   for (const node of root.children) {
@@ -32,10 +38,34 @@ export function tableBlocks(source: string): (string | Table)[] {
   return blocks;
 }
 
-type RenderMath = (formula: string) => Node | string;
+// Preserve literal prose, including HTML and whitespace, around the supported spans.
+export function proseNodes(source: string) {
+  const nodes: Inline[] = [];
+  let offset = 0;
+  function visit(node: Block | Inline) {
+    if (node.type === 'inlineCode' || node.type === 'inlineMath' || node.type === 'math') {
+      const start = node.position?.start.offset;
+      const end = node.position?.end.offset;
+      if (start === undefined || end === undefined) return;
+      if (start > offset) nodes.push({ type: 'text', value: source.slice(offset, start) });
+      if (node.type === 'inlineMath' && source.startsWith('$$', start)) {
+        nodes.push({ type: 'math', value: node.value });
+      } else nodes.push(node);
+      offset = end;
+    } else if ('children' in node) {
+      node.children.forEach(visit);
+    }
+  }
+  if (/[`$]/.test(source)) parse(source).children.forEach(visit);
+  if (offset < source.length) nodes.push({ type: 'text', value: source.slice(offset) });
+  return nodes;
+}
 
-function appendInline(parent: HTMLElement, nodes: Cell['children'], renderMath: RenderMath) {
-  for (const node of nodes) {
+type RenderMath = (formula: string, displayMode?: boolean) => Node | string;
+
+export function appendInline(parent: HTMLElement, nodes: Inline[], renderMath: RenderMath) {
+  let consumed = 0;
+  for (const [index, node] of nodes.entries()) {
     // Only create known formatting elements. Keep HTML literal and discard link targets.
     switch (node.type) {
       case 'strong':
@@ -53,9 +83,22 @@ function appendInline(parent: HTMLElement, nodes: Cell['children'], renderMath: 
         parent.append(code);
         break;
       }
-      case 'inlineMath':
-        parent.append(renderMath(node.value));
+      case 'math':
+        parent.append(renderMath(node.value, true));
         break;
+      case 'inlineMath': {
+        const math = renderMath(node.value);
+        const next = nodes[index + 1];
+        const suffix = next?.type === 'text' && next.value.match(/^[,.;:?!)]+/)?.[0];
+        if (suffix && typeof math !== 'string') {
+          const group = document.createElement('span');
+          group.className = 'math-with-punctuation';
+          group.append(math, suffix);
+          parent.append(group);
+          consumed = suffix.length;
+        } else parent.append(math);
+        break;
+      }
       case 'link':
       case 'linkReference':
         appendInline(parent, node.children, renderMath);
@@ -66,7 +109,8 @@ function appendInline(parent: HTMLElement, nodes: Cell['children'], renderMath: 
         break;
       case 'html':
       case 'text':
-        parent.append(node.value);
+        parent.append(node.value.slice(consumed));
+        consumed = 0;
         break;
     }
   }
