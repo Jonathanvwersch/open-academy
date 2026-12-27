@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mount, result, submission } from './mcp-host';
+import { chat, mount, result, submission } from './mcp-host';
 import { grade, nextQuestion, question, review } from './mcp-widget-fixtures';
 
 const initial = { ...review, questionNumber: 2, totalQuestions: 9 };
@@ -82,6 +82,71 @@ export function reviewRemountTests() {
     await expect(frame.locator('header')).toHaveText('Review: Addition');
     await expect(button('Submit')).toHaveCount(0);
     expect(await calls()).toHaveLength(1);
+  });
+
+  for (const terminal of [true, false]) {
+    test(`a chat explanation keeps a saved receipt after remount with ${terminal ? 'no continuation' : 'a continuation'}`, async ({
+      page,
+    }) => {
+      const turn = {
+        ...initial,
+        question: { ...question, type: 'explain', prompt: 'Explain your sum.' },
+      };
+      const offline = { error: { code: -32000, message: 'Offline' } };
+      const { frame, button, status, notify, remount, calls } = await mount(page, 'review', turn, {
+        storage: true,
+        checks: [checked(turn), ...(terminal ? [] : [checked(next)]), offline],
+      });
+      await frame.getByRole('textbox').fill('My private explanation');
+      await button('Submit').click();
+      await expect(status).toHaveText('Sent to tutor for grading');
+      await notify({
+        ...(terminal ? {} : next),
+        ...grade,
+        attemptId: 'explanation',
+        reviewTitle: initial.title,
+        activityCompleted: terminal,
+        feedback: 'Personal feedback',
+      });
+      await expect(frame.getByText('Personal feedback')).toBeVisible();
+      const stored = await frame.locator('body').evaluate(() => JSON.stringify(sessionStorage));
+      expect(stored).not.toMatch(/private explanation|Personal feedback|Five|solution/);
+      await remount();
+      await expect(frame.getByText('✓ Answer saved')).toBeVisible();
+      await expect(frame.locator('header')).toHaveText('Review: Addition');
+      await expect(frame.getByText('✓ Review complete')).toHaveCount(0);
+      await expect(button('Submit')).toHaveCount(0);
+      await button('Current question').click();
+      await expect.poll(calls).toHaveLength(2);
+      expect((await calls())[1]).toEqual(
+        chat(`Resume my review in study session ${turn.sessionId} and show the current question.`),
+      );
+    });
+  }
+
+  test('an activity completion without a verified continuation keeps a recovery action', async ({
+    page,
+  }) => {
+    const { frame, button, remount } = await mount(page, 'review', initial, {
+      storage: true,
+      checks: [checked(initial), checked('unavailable')],
+      replies: [
+        {
+          result: result({
+            ...grade,
+            activityCompleted: true,
+            saved: true,
+            next: 'get_next_activity',
+          }),
+        },
+      ],
+    });
+    await button("I don't remember").click();
+    await expect(button('Finish')).toBeVisible();
+    await remount();
+    await expect(frame.getByText('✓ Answer saved')).toBeVisible();
+    await expect(button('Current question')).toBeVisible();
+    await expect(button('Submit')).toHaveCount(0);
   });
 
   test('a replayed grade cannot reopen its continuation after another device finished', async ({

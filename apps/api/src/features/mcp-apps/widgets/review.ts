@@ -86,11 +86,19 @@ function front(turn: Review, previous?: HTMLElement) {
   active.append(form);
 }
 
+function currentQuestion(turn: Review) {
+  const message =
+    turn.stage === 'question'
+      ? `Resume my review in study session ${turn.sessionId} and show the current question.`
+      : ui.resume;
+  return chat('Current question', message);
+}
+
 function stale(turn: Review) {
   status.textContent = '';
   const row = element('div');
   row.className = 'receipt';
-  const jump = chat('Current question', turn.stage === 'question' ? ui.resumeReview : ui.resume);
+  const jump = currentQuestion(turn);
   jump.className = 'quiet';
   row.append(element('span', `✓ ${title(turn)}`), element('span', 'Answered in chat'), jump);
   card.replaceChildren(row);
@@ -164,7 +172,7 @@ function schedule(grade: Grade) {
 
 function renderGrade(grade: Grade, turn?: Review, forgot = false) {
   status.textContent = '';
-  if (turn) remember(turn, grade.nextReview, grade.activityCompleted);
+  if (turn) remember(turn, grade.nextReview);
   answered.add(gradeKey(grade));
   current = undefined;
   const next = grade.nextReview;
@@ -226,13 +234,13 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
   card.append(footer);
 }
 
-function restore(turn: Review, grade?: Grade) {
+function restore(turn: Review, grade?: Grade, continuing = false) {
   if (turn.stage !== 'question') return grade ? receipt(grade) : front(turn);
   current = undefined;
   card.replaceChildren();
   void request(
     ui.loadingReview,
-    () => checkReview(turn),
+    () => checkReview(turn, continuing),
     (live) => {
       if ('turn' in live) {
         if (grade && JSON.stringify(turn.target) === JSON.stringify(live.turn.target)) {
@@ -242,7 +250,7 @@ function restore(turn: Review, grade?: Grade) {
       }
       if (grade && !live.complete) {
         renderGrade(grade);
-        card.append(chat('Current question', ui.resumeReview));
+        card.append(currentQuestion(turn));
         return;
       }
       status.textContent = '';
@@ -250,7 +258,7 @@ function restore(turn: Review, grade?: Grade) {
       if (live.complete) card.append(element('span', '✓ Review complete'));
       else {
         if (live.answered) card.append(element('span', '✓ Answer saved'));
-        card.append(chat('Current question', ui.resumeReview));
+        card.append(currentQuestion(turn));
       }
     },
     ui.unavailableReview,
@@ -259,7 +267,7 @@ function restore(turn: Review, grade?: Grade) {
 
 status.textContent = ui.loadingReview;
 listen(
-  (result, pending) => {
+  (result, pending, grading) => {
     status.textContent = '';
     try {
       const data = payload(result);
@@ -275,7 +283,15 @@ listen(
       const grade = gradedReview(data);
       if (grade) {
         if (current && pending) return reveal(result);
-        return grade.nextReview ? restore(grade.nextReview, grade) : receipt(grade);
+        const turn = current;
+        const explanation =
+          grading &&
+          turn?.stage === 'question' &&
+          (!grade.nextReview ||
+            (grade.nextReview.stage === 'question' &&
+              grade.nextReview.sessionId === turn.sessionId));
+        if (explanation) remember(turn, grade.nextReview);
+        return grade.nextReview ? restore(grade.nextReview, grade, explanation) : receipt(grade);
       }
       const activity = classify(data);
       if (activity.type === 'review') return restore(activity.turn);

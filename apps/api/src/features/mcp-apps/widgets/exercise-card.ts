@@ -218,7 +218,7 @@ export function sendAnswer(
 }
 
 export function listen(
-  receive: (result: Result, pending: boolean) => void,
+  receive: (result: Result, pending: boolean, grading: boolean) => void,
   unavailable: string,
   ignore?: (result: Result, busy: boolean) => boolean,
 ) {
@@ -237,13 +237,14 @@ export function listen(
       Object.entries(gradingTarget).every(([key, value]) => Reflect.get(target, key) === value)
     )
       return;
-    const pending = busy && !gradingTarget;
+    const grading = !!gradingTarget;
+    const pending = busy && !grading;
     if (ignore?.(result, pending)) return;
     gradingTarget = undefined;
     version++;
     lock(false);
     status.textContent = '';
-    receive(result, pending);
+    receive(result, pending, grading);
   };
   app.ontoolresult = handleResult;
   ready.catch(() => {

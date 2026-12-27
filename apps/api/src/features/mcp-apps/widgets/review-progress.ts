@@ -7,7 +7,6 @@ type Question = Extract<Review, { stage: 'question' }>;
 const checkpoint = z.object({
   activityId: z.string(),
   title: z.string().nullish(),
-  complete: z.boolean(),
   answered: z.string(),
 });
 
@@ -18,7 +17,7 @@ type Snapshot =
 // Keep writing to the original message target across local Next question clicks.
 let key: string;
 
-export function remember(turn: Review, next?: Review, completed = false) {
+export function remember(turn: Review, next?: Review) {
   if (turn.stage !== 'question' || !key) return;
   try {
     sessionStorage.setItem(
@@ -26,7 +25,6 @@ export function remember(turn: Review, next?: Review, completed = false) {
       JSON.stringify({
         activityId: next?.activityId ?? turn.activityId,
         title: turn.title,
-        complete: completed && !next,
         answered: JSON.stringify(turn.target),
       }),
     );
@@ -35,18 +33,23 @@ export function remember(turn: Review, next?: Review, completed = false) {
   }
 }
 
-function saved(turn: Question) {
-  key = `academy.review.${JSON.stringify(turn.target)}`;
+function saved(turn: Question, continuing: boolean) {
+  const targetKey = `academy.review.${JSON.stringify(turn.target)}`;
+  if (!continuing) key = targetKey;
   try {
-    return checkpoint.safeParse(JSON.parse(sessionStorage.getItem(key) ?? 'null')).data;
+    return checkpoint.safeParse(JSON.parse(sessionStorage.getItem(targetKey) ?? 'null')).data;
   } catch {
     return undefined;
   }
 }
 
-export async function checkReview(turn: Question): Promise<Snapshot> {
-  const progress = saved(turn);
-  const fallback = progress ?? { complete: false, title: turn.title };
+export async function checkReview(turn: Question, continuing: boolean): Promise<Snapshot> {
+  const progress = saved(turn, continuing);
+  const fallback = {
+    complete: false,
+    title: progress?.title ?? turn.title,
+    answered: progress?.answered,
+  };
   const { sessionId } = turn;
   const activityId = progress?.activityId ?? turn.activityId;
   if (app.getHostCapabilities()?.serverTools) {

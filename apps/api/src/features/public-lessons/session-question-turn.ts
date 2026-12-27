@@ -93,11 +93,12 @@ export async function reviewStatus(
   learner: EngineLearner,
   { sessionId, activityId }: { sessionId: string; activityId: string },
 ): Promise<EngineResult> {
-  const state = await learner.session({ sessionId });
+  const state = await learner.session({ sessionId, snapshot: true });
   if (state.status >= 400) return state;
   const session = state.body as SessionPayload;
   const original = session.activities.find((row) => row.id === activityId && row.kind === 'review');
-  if (!original) return { status: 404, body: { error: 'Review unavailable.' } };
+  // The snapshot omits activities with missing content until an explicit resume repairs them.
+  if (!original) return { status: 200, body: { reviewStatus: 'unavailable' } };
   const activity =
     original.status === 'completed'
       ? session.activities.find(

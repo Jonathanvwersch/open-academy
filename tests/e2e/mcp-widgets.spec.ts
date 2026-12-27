@@ -199,7 +199,10 @@ test('Review retires an already answered card without resubmitting', async ({ pa
   await expect(status).toBeEmpty();
   await expect
     .poll(calls)
-    .toEqual([submission(review.target, { answer: 'opt-91' }), chat('Continue with my reviews.')]);
+    .toEqual([
+      submission(review.target, { answer: 'opt-91' }),
+      chat(`Resume my review in study session ${review.sessionId} and show the current question.`),
+    ]);
 });
 
 for (const widget of ['review', 'quiz'] as const) {
