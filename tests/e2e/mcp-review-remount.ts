@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { chat, mount, result, submission } from './mcp-host';
+import { reviewStorageTests } from './mcp-review-storage';
 import { grade, nextQuestion, question, review } from './mcp-widget-fixtures';
 
 const initial = { ...review, questionNumber: 2, totalQuestions: 9 };
@@ -18,6 +19,7 @@ const check = {
 };
 
 export function reviewRemountTests() {
+  reviewStorageTests();
   for (const tools of [false, 'disabled'] as const) {
     test(`a mobile remount without storage reconciles Q6 to Q7 with serverTools ${tools ? 'false' : 'absent'}`, async ({
       page,

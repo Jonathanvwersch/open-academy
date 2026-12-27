@@ -8,7 +8,7 @@ const prefix = 'academy.review.';
 const maxEntries = 32;
 const lifetime = 24 * 60 * 60 * 1000;
 const checkpoint = z.object({
-  savedAt: z.number(),
+  savedAt: z.number().default(() => Date.now()),
   activityId: z.string(),
   title: z.string().nullish(),
   answered: z.string(),
@@ -33,8 +33,19 @@ function read(store: Storage, name: string) {
   const raw = store.getItem(name);
   if (raw === null) return;
   try {
-    const progress = checkpoint.safeParse(JSON.parse(raw)).data;
-    if (progress && progress.savedAt > Date.now() - lifetime) return progress;
+    const data = JSON.parse(raw);
+    const progress = checkpoint.safeParse(data).data;
+    if (progress && progress.savedAt > Date.now() - lifetime) {
+      // Start the lifetime once for receipts from before timestamps were added.
+      if (data.savedAt === undefined) {
+        try {
+          store.setItem(name, JSON.stringify(progress));
+        } catch {
+          // A read-only store can still confirm that the question was answered.
+        }
+      }
+      return progress;
+    }
   } catch {
     // Drop corrupt entries without disturbing the other checkpoints.
   }
@@ -65,7 +76,15 @@ function write(store: Storage, entries: Map<string, Progress>) {
 }
 
 function persist(entries: Map<string, Progress>) {
-  for (const [name, progress] of entries) remembered.set(name, progress);
+  // Refresh insertion order when the original card advances to another question.
+  for (const [name, progress] of entries) {
+    remembered.delete(name);
+    remembered.set(name, progress);
+  }
+  for (const name of remembered.keys()) {
+    if (remembered.size <= maxEntries) break;
+    remembered.delete(name);
+  }
   for (const store of stores) {
     try {
       write(window[store], entries);
@@ -102,16 +121,20 @@ export function clearPreview(turn: Question, progress?: Progress) {
 export function saved(turn: Question, continuing: boolean) {
   const targetKey = storageKey(turn);
   if (!continuing) key = targetKey;
-  const local = remembered.get(targetKey);
-  if (local && local.savedAt > Date.now() - lifetime) return local;
+  let latest = remembered.get(targetKey);
+  if (latest && latest.savedAt <= Date.now() - lifetime) {
+    remembered.delete(targetKey);
+    latest = undefined;
+  }
   for (const store of stores) {
     try {
       const progress = read(window[store], targetKey);
-      if (progress) return progress;
+      if (progress && (!latest || progress.savedAt > latest.savedAt)) latest = progress;
     } catch {
       // Try the other store if access is blocked.
     }
   }
+  return latest;
 }
 
 function playable(turn: Question, next: Question, progress?: Progress) {
