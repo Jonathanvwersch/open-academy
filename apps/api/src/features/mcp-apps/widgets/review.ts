@@ -12,7 +12,7 @@ import {
   sendAnswer,
   status,
 } from './exercise-card.js';
-import { element, meta, rich, stageLabel, ui } from './exercise-copy.js';
+import { element, meta, questionPrompt, rich, stageLabel, ui } from './exercise-copy.js';
 import { classify, gradedReview, type Review, reviewFeedback } from './review-data.js';
 import { app } from './shell.js';
 
@@ -64,7 +64,7 @@ function front(turn: Review, previous?: HTMLElement) {
   card.replaceChildren(...(previous ? [previous, active] : [active]));
   active.append(
     meta(title(turn), turn.questionNumber, turn.totalQuestions),
-    rich('h2', question.prompt),
+    questionPrompt(question.prompt),
   );
   if (question.code) active.append(element('pre', question.code));
   const form = answerForm(question, ui.submit, target, reveal);

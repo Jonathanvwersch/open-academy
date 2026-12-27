@@ -10,7 +10,7 @@ import {
   request,
   status,
 } from './exercise-card.js';
-import { element, meta, rich, ui } from './exercise-copy.js';
+import { element, meta, questionPrompt, rich, ui } from './exercise-copy.js';
 import { quizData, review, type Summary, type Turn } from './quiz-data.js';
 import { app } from './shell.js';
 
@@ -20,7 +20,7 @@ function questionCard(turn: Turn) {
   const { question, questionNumber, totalQuestions, target } = turn;
   card.replaceChildren(
     meta(turn.title ? `Quiz · ${turn.title}` : 'Quiz', questionNumber, totalQuestions),
-    rich('h2', question.prompt),
+    questionPrompt(question.prompt),
   );
   if (question.code) card.append(element('pre', question.code));
   card.append(answerForm(question, ui.submit, target, receive, () => checkProgress(turn)));

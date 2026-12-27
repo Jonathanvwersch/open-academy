@@ -73,6 +73,12 @@ function renderMath(formula: string, displayMode = false) {
   }
 }
 
+export function questionPrompt(text: string) {
+  const prompt = rich('h2', text);
+  prompt.classList.add('prompt');
+  return prompt;
+}
+
 export function rich(tag: 'p' | 'h2' | 'span', text: string) {
   const blocks = tableBlocks(text);
   if (blocks.length === 1 && typeof blocks[0] === 'string') return prose(tag, text);

@@ -78,32 +78,28 @@ export function renderingTests() {
     await expect(frame.locator('img')).toHaveCount(0);
   });
 
-  for (const [theme, card, foreground, primary, label, ring] of [
-    [
-      'light',
-      'rgb(254, 253, 251)',
-      'rgb(40, 46, 40)',
-      'rgb(60, 73, 57)',
-      'rgb(250, 251, 246)',
-      'rgb(123, 137, 110)',
-    ],
-    [
-      'dark',
-      'rgb(36, 43, 37)',
-      'rgb(238, 239, 232)',
-      'rgb(211, 221, 197)',
-      'rgb(38, 49, 36)',
-      'rgb(164, 181, 145)',
-    ],
-  ] as const) {
-    test(`Host ${theme} theme uses the web card, CTA and progress colors`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme: theme === 'light' ? 'dark' : 'light' });
+  for (const theme of ['light', 'dark'] as const) {
+    test(`Host ${theme} theme keeps the light web palette and prompt typography`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme: theme });
       const { frame, button } = await mount(page, 'review', review, { theme });
+      const root = frame.locator('html');
+      if (theme === 'dark') {
+        await root.evaluate((node) => {
+          node.dataset.theme = 'dark';
+          node.style.setProperty('--color-background-primary', '#242b25');
+          node.style.setProperty('--color-text-primary', '#eeefe8');
+        });
+      }
+      await expect(root).toHaveCSS('color-scheme', 'light');
+      await expect(root).toHaveCSS('background-color', 'rgb(245, 244, 239)');
+      const primary = 'rgb(60, 73, 57)';
       const submit = button('Submit');
       await expect(submit).toHaveCSS('background-color', primary);
-      await expect(submit).toHaveCSS('color', label);
-      await expect(frame.locator('main')).toHaveCSS('background-color', card);
-      await expect(frame.locator('main')).toHaveCSS('color', foreground);
+      await expect(submit).toHaveCSS('color', 'rgb(250, 251, 246)');
+      await expect(frame.locator('main')).toHaveCSS('background-color', 'rgb(254, 253, 251)');
+      await expect(frame.locator('main')).toHaveCSS('color', 'rgb(40, 46, 40)');
       // The native fill is a browser pseudo-element. Sample inside the filled third.
       const bar = await frame.locator('progress').screenshot();
       const fill = await page.evaluate(async (png) => {
@@ -117,9 +113,13 @@ export function renderingTests() {
         return `rgb(${r}, ${g}, ${b})`;
       }, bar.toString('base64'));
       expect(fill).toBe(primary);
-      await expect(frame.locator('h2')).toHaveCSS('font-family', /Newsreader/);
+      const prompt = frame.getByRole('heading', { level: 2 });
+      await expect(prompt).toHaveCSS('font-family', /Source Sans 3/);
+      await expect(prompt).toHaveCSS('font-size', '16px');
+      await expect(prompt).toHaveCSS('line-height', '28px');
+      await expect(prompt).toHaveCSS('font-weight', '400');
       await submit.focus();
-      await expect(submit).toHaveCSS('outline-color', ring);
+      await expect(submit).toHaveCSS('outline-color', 'rgb(123, 137, 110)');
       await frame.locator('button[aria-pressed]').first().click();
       await expect(frame.locator('[aria-pressed=true] .badge')).toHaveCSS(
         'background-color',
