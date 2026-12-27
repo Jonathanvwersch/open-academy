@@ -208,7 +208,7 @@ test('Review retires an already answered card without resubmitting', async ({ pa
 for (const widget of ['review', 'quiz'] as const) {
   const turn = widget === 'review' ? review : quiz;
   const key = widget === 'review' ? 'sum · activity · 2' : 'item · quiz';
-  for (const tools of widget === 'review' ? [true] : [true, false]) {
+  for (const tools of [true, false]) {
     test(`${widget} reports ${tools ? 'failed' : 'unsupported'} submission and sends the selected answer to chat`, async ({
       page,
     }) => {
