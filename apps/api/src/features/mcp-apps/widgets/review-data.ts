@@ -102,6 +102,12 @@ export function gradedReview(data: unknown) {
   return { ...grade, outcome, nextReview: playable.safeParse(data).data };
 }
 
+export function reviewDisplay(grade: NonNullable<ReturnType<typeof gradedReview>>, forgot = false) {
+  const expected = grade.correctAnswer || grade.exemplar;
+  const outcome = forgot || grade.dontRemember || grade.assisted ? 'review' : grade.outcome;
+  return { outcome, expected, showExpected: outcome !== 'correct' && !grade.retryAllowed };
+}
+
 const feedback = z.object({ feedback: z.string().trim().min(1) });
 export function reviewFeedback(data: unknown, content?: unknown) {
   return (

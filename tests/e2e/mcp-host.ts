@@ -114,7 +114,8 @@ export async function mount(
       function setTheme(theme: 'dark' | 'light') {
         send({ method: 'ui/notifications/host-context-changed', params: { theme } });
       }
-      function remount() {
+      function remount(tools = host.tools) {
+        host.tools = tools;
         frame.remove();
         document.body.append(frame);
       }
@@ -130,7 +131,7 @@ export async function mount(
     notify: (data: unknown) => bridge.evaluate((host, params) => host.notify(params), result(data)),
     setTheme: (theme: 'light' | 'dark') =>
       bridge.evaluate((host, value) => host.setTheme(value), theme),
-    remount: () => bridge.evaluate((host) => host.remount()),
+    remount: (tools?: boolean) => bridge.evaluate((host, enabled) => host.remount(enabled), tools),
     checks: () => bridge.evaluate((host) => host.checks),
     release: () => bridge.evaluate((host) => host.release()),
     calls: () => bridge.evaluate((host) => host.calls),

@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { submission } from './widgets/exercise.js';
 import { stageLabel, ui } from './widgets/exercise-copy.js';
 import { payload } from './widgets/payload.js';
-import { classify, gradedReview, reviewFeedback } from './widgets/review-data.js';
+import { classify, gradedReview, reviewDisplay, reviewFeedback } from './widgets/review-data.js';
 
 const ref = { sessionId: 'session', activityId: 'activity' };
 const target = {
@@ -25,6 +25,22 @@ const receipt = {
   feedback: 'Yes: 1 — exactly',
   solution: 'Answer: $1$ — <tag>',
 };
+
+test.each([
+  [{ outcome: 'correct' }, false, 'correct', false],
+  [{ outcome: 'incorrect' }, false, 'incorrect', true],
+  [{ outcome: 'incorrect', retryAllowed: true }, false, 'incorrect', false],
+  [{ outcome: 'correct' }, true, 'review', true],
+  [{ outcome: 'correct', dontRemember: true }, false, 'review', true],
+  [{ outcome: 'correct', assisted: true }, false, 'review', true],
+] as const)(
+  'expected answer visibility for %j with forgot=%s',
+  (data, forgot, outcome, showExpected) => {
+    const grade = gradedReview({ ...data, exemplar: 'Five' });
+    if (!grade) throw new Error('Missing grade');
+    expect(reviewDisplay(grade, forgot)).toEqual({ outcome, expected: 'Five', showExpected });
+  },
+);
 
 test('submits the confirmed review target and option ids without changing authored content', () => {
   const activity = classify({ ...turn, upNext: { target: { ...target, exerciseId: 'later' } } });

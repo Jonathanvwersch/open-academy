@@ -191,28 +191,47 @@ export function reviewRemountTests() {
     ['status is unavailable', checked('unavailable')],
     ['the host lacks server tools', undefined],
   ] as const) {
-    test(`a fresh review shows the question when ${reason}`, async ({ page }) => {
-      const { frame, button, checks, calls, remount } = await mount(
+    for (const [tool, data] of [
+      ['get_next_activity', initial],
+      ['submit_answer', saved],
+    ] as const) {
+      test(`${tool} preserves the unanswered question when ${reason}`, async ({ page }) => {
+        const { frame, button, checks, calls, remount } = await mount(page, 'review', data, {
+          ...(reply ? { checks: [reply, reply] } : { tools: false }),
+        });
+        for (const replay of [false, true]) {
+          if (replay) await remount();
+          await expect(frame.locator('.question header')).toContainText(`Review: ${data.title}`);
+          await expect(frame.getByRole('heading', { name: data.question.prompt })).toBeVisible();
+          for (const option of data.question.options) {
+            await expect(
+              frame.getByRole('button', { name: new RegExp(option.text) }),
+            ).toBeVisible();
+          }
+          await expect(button('Submit')).toBeEnabled();
+          await expect(button('Current question')).toHaveCount(0);
+          expect(await checks()).toEqual(reply ? (replay ? [check, check] : [check]) : []);
+          expect(await calls()).toEqual([]);
+        }
+      });
+
+      test(`${tool} keeps an answered question closed on replay when ${reason}`, async ({
         page,
-        'review',
-        initial,
-        reply ? { checks: [reply, reply] } : { tools: false },
-      );
-      await expect(frame.locator('header')).toContainText('Review: Addition');
-      await expect(frame.getByRole('heading')).toHaveText(question.prompt);
-      for (const option of question.options) {
-        await expect(frame.getByRole('button', { name: new RegExp(option.text) })).toBeVisible();
-      }
-      await expect(button('Submit')).toBeEnabled();
-      await expect(button('Current question')).toHaveCount(0);
-      expect(await checks()).toEqual(reply ? [check] : []);
-      await remount();
-      await expect(frame.getByRole('heading')).toHaveText(question.prompt);
-      await expect(button('Submit')).toBeEnabled();
-      await expect(button('Current question')).toHaveCount(0);
-      expect(await checks()).toEqual(reply ? [check, check] : []);
-      expect(await calls()).toEqual([]);
-    });
+      }) => {
+        const { frame, button, calls, remount } = await mount(page, 'review', data, {
+          storage: true,
+          checks: [checked(data), ...(reply ? [reply] : [])],
+          replies: [{ result: result({ outcome: 'incorrect', dontRemember: true }) }],
+        });
+        await button("I don't remember").click();
+        await expect(button('Finish')).toBeVisible();
+        await remount(!!reply);
+        await expect(button('Current question')).toBeVisible();
+        await expect(button('Submit')).toHaveCount(0);
+        await expect(frame.getByText(data.question.prompt)).toHaveCount(0);
+        expect(await calls()).toEqual([submission(data.target, { dontRemember: true })]);
+      });
+    }
   }
 
   for (const theme of ['light', 'dark'] as const) {

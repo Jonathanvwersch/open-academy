@@ -13,7 +13,13 @@ import {
   status,
 } from './exercise-card.js';
 import { element, meta, questionPrompt, rich, stageLabel, ui } from './exercise-copy.js';
-import { classify, gradedReview, type Review, reviewFeedback } from './review-data.js';
+import {
+  classify,
+  gradedReview,
+  type Review,
+  reviewDisplay,
+  reviewFeedback,
+} from './review-data.js';
 import { checkReview, remember } from './review-progress.js';
 import { app } from './shell.js';
 
@@ -183,8 +189,7 @@ function renderGrade(grade: Grade, turn?: Review, forgot = false) {
     card.replaceChildren();
     if (grade.reviewTitle) card.append(element('header', reviewHeader(grade.reviewTitle)));
   } else if (turn.question.type !== 'mc') card.querySelector('form')?.remove();
-  const expected = grade.correctAnswer || grade.exemplar;
-  const outcome = forgot || grade.dontRemember || grade.assisted ? 'review' : grade.outcome;
+  const { outcome, expected, showExpected } = reviewDisplay(grade, forgot);
   const line = element('div');
   line.className = 'outcome';
   const heading = element('h3');
@@ -209,7 +214,7 @@ function renderGrade(grade: Grade, turn?: Review, forgot = false) {
   for (const text of explanations) {
     if (text && text !== expected?.trim()) card.append(rich('p', text));
   }
-  if (!marked && expected && !grade.retryAllowed) {
+  if (!marked && expected && showExpected) {
     const block = element('div');
     block.className = 'expected';
     block.append(element('small', 'Expected answer'), rich('p', expected));

@@ -29,6 +29,7 @@ export function explanationTests() {
       reviewTitle: review.title,
       title: 'Arithmetic',
       attemptId: 'graded',
+      exemplar: 'Five',
       outcome: 'correct',
       feedback,
       solution,
@@ -38,6 +39,7 @@ export function explanationTests() {
     await expect(frame.locator('.previous header')).toHaveText('Review: Addition');
     await expect(frame.locator('.question header')).toContainText('Review: Arithmetic');
     await expect(frame.getByText('✓ Correct')).toBeVisible();
+    await expect(frame.locator('.expected')).toHaveCount(0);
     await expect(frame.getByText(feedback)).toBeVisible();
     await expect(frame.getByText(solution)).toBeVisible();
     await expect(frame.getByText(nextQuestion.prompt)).toBeVisible();
@@ -78,7 +80,7 @@ export function explanationTests() {
       'review',
       { ...review, question: explanation },
       {
-        replies: [{ result: result({ outcome: 'incorrect', exemplar: 'Five', solution }) }],
+        replies: [{ result: result({ outcome: 'correct', exemplar: 'Five', solution }) }],
       },
     );
     await button("I don't remember").click();

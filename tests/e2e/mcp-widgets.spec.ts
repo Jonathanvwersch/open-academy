@@ -268,8 +268,8 @@ for (const width of [600, 320]) {
     const active = frame.locator('.question');
     await expect(previous.locator('header')).toHaveText('Review: Addition');
     await expect(active.locator('header span').first()).toHaveText('Review: Arithmetic');
-    await expect(previous.locator('h3, p')).toHaveText(['✓ Correct', solution, 'Five']);
-    await expect(previous.getByText('Expected answer')).toBeVisible();
+    await expect(previous.locator('h3, p')).toHaveText(['✓ Correct', solution]);
+    await expect(previous.getByText('Expected answer')).toHaveCount(0);
     await expect(frame.getByText('Answer saved')).toHaveCount(0);
     await expect(active.getByRole('heading')).toHaveText(nextQuestion.prompt);
     for (const panel of [previous, active]) {
@@ -304,7 +304,8 @@ test('Standalone receipt starts with the outcome and schedule', async ({ page })
   const { frame } = await mount(page, 'review', { ...grade, nextReviewAt });
   await expect(frame.locator('main')).toHaveCSS('border-top-width', '1px');
   await expect(frame.locator('#card > :first-child')).toHaveText('✓ CorrectNext review in 4 days');
-  await expect(frame.locator('p')).toHaveText([solution, 'Five']);
+  await expect(frame.locator('p')).toHaveText([solution]);
+  await expect(frame.locator('.expected')).toHaveCount(0);
   await expect(frame.getByText('Answer saved')).toHaveCount(0);
   await expect(frame.getByRole('progressbar')).toHaveCount(0);
 });
@@ -379,7 +380,9 @@ test.describe('Progress cards', () => {
   progressTests();
 });
 
-test('Review shows the saved schedule and expected free recall answer', async ({ page }) => {
+test('Review shows the saved schedule without repeating a correct free recall answer', async ({
+  page,
+}) => {
   const nextReviewAt = new Date(Date.now() + 4 * 86400000).toISOString();
   const { frame, button, calls } = await mount(
     page,
@@ -389,8 +392,8 @@ test('Review shows the saved schedule and expected free recall answer', async ({
   );
   await frame.getByRole('textbox').fill('Five');
   await button('Submit').click();
-  await expect(frame.getByText('Expected answer')).toBeVisible();
-  await expect(frame.getByText('Five', { exact: true })).toBeVisible();
+  await expect(frame.getByText('✓ Correct')).toBeVisible();
+  await expect(frame.locator('.expected')).toHaveCount(0);
   await expect(frame.getByText('Next review in 4 days')).toBeVisible();
   await expect(frame.getByText(solution)).toBeVisible();
   await button('Finish').click();
