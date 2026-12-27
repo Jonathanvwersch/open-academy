@@ -47,10 +47,23 @@ export function proseNodes(source: string) {
       const start = node.position?.start.offset;
       const end = node.position?.end.offset;
       if (start === undefined || end === undefined) return;
+      let span: Inline = node;
+      if (node.type !== 'inlineCode' && source.startsWith('$$', start)) {
+        // Flow math puts the opening line in meta and accepts EOF as a closing fence.
+        // Only consume paired delimiters, taking the entire formula from the source.
+        const raw = source.slice(start, end).trimEnd();
+        const fence = raw.match(/^\$+/)?.[0];
+        if (
+          !fence ||
+          raw.length < 2 * fence.length ||
+          !raw.endsWith(fence) ||
+          raw.at(-fence.length - 1) === '$'
+        )
+          return;
+        span = { type: 'math', value: raw.slice(fence.length, -fence.length).trim() };
+      }
       if (start > offset) nodes.push({ type: 'text', value: source.slice(offset, start) });
-      if (node.type === 'inlineMath' && source.startsWith('$$', start)) {
-        nodes.push({ type: 'math', value: node.value });
-      } else nodes.push(node);
+      nodes.push(span);
       offset = end;
     } else if ('children' in node) {
       node.children.forEach(visit);

@@ -54,3 +54,39 @@ test('preserves escaped and unmatched backticks, HTML and line breaks around dis
     { type: 'text', value: '\n\nend `' },
   ]);
 });
+
+test.each([
+  ['$$x^2\n$$', 'x^2'],
+  ['$$x^2\r\n+ y^2\r\n$$', 'x^2\r\n+ y^2'],
+  ['$$\n\\frac{1}{2}\n$$', '\\frac{1}{2}'],
+])('preserves the full display formula in %s', (source, value) => {
+  expect(proseNodes(source)).toEqual([{ type: 'math', value }]);
+});
+
+test.each(['$$x^2\n\nThen Solve for y.', '$$x^2\n$', '$$x^2\n$$$', '$$'])(
+  'keeps unmatched display delimiters literal in %s',
+  (source) => {
+    expect(proseNodes(source)).toEqual([{ type: 'text', value: source }]);
+  },
+);
+
+test('keeps display delimiters inside inline code literal', () => {
+  expect(proseNodes('`$$x^2$$`')).toMatchObject([{ type: 'inlineCode', value: '$$x^2$$' }]);
+});
+
+test('GFM cells parse paired dollars as inline math and leave unmatched dollars literal', () => {
+  expect(tableBlocks('A | B\n--- | ---\n$$x$$ | $$y')).toMatchObject([
+    {
+      type: 'table',
+      children: [
+        { type: 'tableRow' },
+        {
+          children: [
+            { children: [{ type: 'inlineMath', value: 'x' }] },
+            { children: [{ type: 'text', value: '$$y' }] },
+          ],
+        },
+      ],
+    },
+  ]);
+});
