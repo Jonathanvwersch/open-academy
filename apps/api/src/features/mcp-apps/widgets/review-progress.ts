@@ -4,7 +4,11 @@ import { type Review, review } from './review-data.js';
 import { app } from './shell.js';
 
 type Question = Extract<Review, { stage: 'question' }>;
+const prefix = 'academy.review.';
+const maxEntries = 32;
+const lifetime = 24 * 60 * 60 * 1000;
 const checkpoint = z.object({
+  savedAt: z.number(),
   activityId: z.string(),
   title: z.string().nullish(),
   answered: z.string(),
@@ -22,43 +26,90 @@ const remembered = new Map<string, Progress>();
 
 function storageKey(turn: Question) {
   // The target includes sessionId and activityId and distinguishes fresh attempts.
-  return `academy.review.${JSON.stringify(turn.target)}`;
+  return `${prefix}${JSON.stringify(turn.target)}`;
+}
+
+function read(store: Storage, name: string) {
+  const raw = store.getItem(name);
+  if (raw === null) return;
+  try {
+    const progress = checkpoint.safeParse(JSON.parse(raw)).data;
+    if (progress && progress.savedAt > Date.now() - lifetime) return progress;
+  } catch {
+    // Drop corrupt entries without disturbing the other checkpoints.
+  }
+  store.removeItem(name);
+}
+
+function write(store: Storage, entries: Map<string, Progress>) {
+  const older: { name: string; savedAt: number }[] = [];
+  for (const name of Object.keys(store)) {
+    if (!name.startsWith(prefix) || entries.has(name)) continue;
+    const progress = read(store, name);
+    if (progress) older.push({ name, savedAt: progress.savedAt });
+  }
+  older.sort((a, b) => b.savedAt - a.savedAt);
+  for (const entry of older.splice(maxEntries - entries.size)) store.removeItem(entry.name);
+  for (const [name, progress] of entries) {
+    const value = JSON.stringify(progress);
+    try {
+      store.setItem(name, value);
+    } catch (error) {
+      // A large question can hit the origin quota before the entry limit.
+      if (!(error instanceof DOMException && error.name === 'QuotaExceededError')) throw error;
+      // Prefer a small receipt to leaving a stale preview in place.
+      if (!progress.next) throw error;
+      store.setItem(name, JSON.stringify({ ...progress, next: undefined }));
+    }
+  }
+}
+
+function persist(entries: Map<string, Progress>) {
+  for (const [name, progress] of entries) remembered.set(name, progress);
+  for (const store of stores) {
+    try {
+      write(window[store], entries);
+    } catch {
+      // Sandbox restrictions and quotas can differ between stores.
+    }
+  }
 }
 
 export function remember(turn: Review, next?: Review) {
   if (turn.stage !== 'question' || !key) return;
-  const progress = {
+  const receipt = {
+    savedAt: Date.now(),
     activityId: next?.activityId ?? turn.activityId,
     title: turn.title,
     answered: JSON.stringify(turn.target),
-    // Only the parsed question belongs in storage, never the grade or learner input.
-    next: next?.stage === 'question' && next.sessionId === turn.sessionId ? next : undefined,
   };
-  const serialized = JSON.stringify(progress);
-  for (const targetKey of new Set([key, storageKey(turn)])) {
-    remembered.set(targetKey, progress);
-    for (const store of stores) {
-      try {
-        window[store].setItem(targetKey, serialized);
-      } catch {
-        // Sandbox restrictions and quotas can differ between stores.
-      }
-    }
-  }
+  // Only the original card needs a preview. Intermediate targets stay closed
+  // on replay without retaining another copy of each question.
+  const entries = new Map<string, Progress>();
+  entries.set(key, {
+    ...receipt,
+    next: next?.stage === 'question' && next.sessionId === turn.sessionId ? next : undefined,
+  });
+  const currentKey = storageKey(turn);
+  if (currentKey !== key) entries.set(currentKey, receipt);
+  persist(entries);
+}
+
+export function clearPreview(turn: Question, progress?: Progress) {
+  if (progress?.next) persist(new Map([[storageKey(turn), { ...progress, next: undefined }]]));
 }
 
 export function saved(turn: Question, continuing: boolean) {
   const targetKey = storageKey(turn);
   if (!continuing) key = targetKey;
   const local = remembered.get(targetKey);
-  if (local) return local;
+  if (local && local.savedAt > Date.now() - lifetime) return local;
   for (const store of stores) {
     try {
-      const raw = window[store].getItem(targetKey);
-      const progress = raw && checkpoint.safeParse(JSON.parse(raw)).data;
+      const progress = read(window[store], targetKey);
       if (progress) return progress;
     } catch {
-      // Try the other store if access is blocked or the entry is corrupt.
+      // Try the other store if access is blocked.
     }
   }
 }

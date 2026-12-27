@@ -20,7 +20,7 @@ import {
   reviewDisplay,
   reviewFeedback,
 } from './review-data.js';
-import { checkReview, preview, remember, saved } from './review-progress.js';
+import { checkReview, clearPreview, preview, remember, saved } from './review-progress.js';
 import { app } from './shell.js';
 
 const reviewComplete = '✓ Review complete';
@@ -230,8 +230,10 @@ function restore(turn: Review, grade?: Grade, continuing = false) {
       }
       status.textContent = '';
       card.replaceChildren(element('header', reviewHeader(live.title)));
-      if (live.complete) card.append(element('span', reviewComplete));
-      else card.append(element('span', answerSaved), currentQuestion(turn));
+      if (live.complete) {
+        clearPreview(turn, progress);
+        card.append(element('span', reviewComplete));
+      } else card.append(element('span', answerSaved), currentQuestion(turn));
     },
     ui.unavailableReview,
   );

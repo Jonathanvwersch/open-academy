@@ -104,6 +104,57 @@ export function reviewRemountTests() {
     });
   }
 
+  test('review storage expires and evicts old checkpoints while retaining the latest preview', async ({
+    page,
+  }) => {
+    const fourth = {
+      ...next,
+      questionNumber: 4,
+      question: { ...nextQuestion, id: 'fourth', prompt: 'What is two plus two?' },
+      target: { ...next.target, exerciseId: 'fourth' },
+    };
+    const { frame, button, remount } = await mount(page, 'review', initial, {
+      storage: true,
+      checks: [checked(initial), checked('complete')],
+      replies: [{ result: result(saved) }, { result: result({ ...fourth, ...grade }) }],
+    });
+    await expect(button('Submit')).toBeEnabled();
+    await page.evaluate(() => {
+      for (const store of [sessionStorage, localStorage]) {
+        store.setItem('unrelated', 'keep');
+        store.setItem('academy.review.corrupt', '{');
+        for (let i = 0; i <= 32; i++) {
+          const savedAt = i === 0 ? 1 : Date.now() - 60000 + i;
+          store.setItem(
+            `academy.review.${i}`,
+            JSON.stringify({ savedAt, activityId: 'old', answered: 'old' }),
+          );
+        }
+      }
+    });
+    for (const number of [3, 4]) {
+      await frame.getByRole('button', { name: /Five/ }).click();
+      await button('Submit').click();
+      await button('Next question').click();
+      await expect(frame.locator('header')).toContainText(`${number} / 9`);
+    }
+    const stores = () =>
+      page.evaluate(() => [Object.entries(sessionStorage), Object.entries(localStorage)]);
+    for (const entries of await stores()) {
+      expect(entries).toContainEqual(['unrelated', 'keep']);
+      const reviews = entries.filter(([name]) => name.startsWith('academy.review.'));
+      expect(reviews).toHaveLength(32);
+      expect(reviews.map(([name]) => name)).not.toContain('academy.review.1');
+      expect(reviews.map(([name]) => name)).not.toContain('academy.review.0');
+      expect(reviews.map(([, raw]) => JSON.parse(raw).next).filter(Boolean)).toEqual([fourth]);
+    }
+    await remount();
+    await expect(frame.getByText('✓ Review complete')).toBeVisible();
+    for (const entries of await stores()) {
+      expect(JSON.stringify(entries)).not.toContain(fourth.question.prompt);
+    }
+  });
+
   test('a replay stays closed after grading with blocked storage and a failed check', async ({
     page,
   }) => {
