@@ -1,0 +1,140 @@
+import { expect, test } from '@playwright/test';
+import { mount, result, submission } from './mcp-host';
+import { grade, nextQuestion, question, review } from './mcp-widget-fixtures';
+
+const initial = { ...review, questionNumber: 2, totalQuestions: 9 };
+const next = {
+  ...initial,
+  questionNumber: 3,
+  title: 'Arithmetic',
+  question: nextQuestion,
+  target: { ...review.target, exerciseId: nextQuestion.id, expectedAttempt: 1 },
+};
+const checked = (reviewStatus: unknown) => ({ result: result({ reviewStatus }) });
+const saved = { ...next, ...grade, reviewTitle: initial.title, attemptId: 'attempt' };
+const check = {
+  name: 'get_review_status',
+  arguments: { sessionId: initial.sessionId, activityId: initial.activityId },
+};
+
+export function reviewRemountTests() {
+  for (const storage of [true, false]) {
+    test(`replays question 2 after advancing to 3 with storage ${storage ? 'available' : 'blocked'}`, async ({
+      page,
+    }) => {
+      const { frame, button, checks, calls, remount, release, status } = await mount(
+        page,
+        'review',
+        initial,
+        {
+          storage,
+          checks: [checked(initial), { ...checked(next), hold: true }, checked('complete')],
+          replies: [{ result: result(saved) }],
+        },
+      );
+      await expect(frame.locator('header')).toContainText('2 / 9');
+      await frame.getByRole('button', { name: /Five/ }).click();
+      await button('Submit').click();
+      await button('Next question').click();
+      await expect(frame.locator('header')).toContainText('3 / 9');
+      const stored = await frame.locator('body').evaluate(() => {
+        try {
+          return Object.entries(sessionStorage);
+        } catch {
+          return null;
+        }
+      });
+      if (storage) {
+        expect(stored).toHaveLength(1);
+        expect(stored?.[0][0]).toContain(JSON.stringify(initial.target));
+        expect(stored?.[0][1]).not.toMatch(/Five|opt-37|prompt|solution/);
+      } else expect(stored).toBeNull();
+
+      await remount();
+      await expect.poll(checks).toEqual([check, check]);
+      await expect(button('Submit')).toHaveCount(0);
+      await expect(frame.getByText(question.prompt)).toHaveCount(0);
+      await release();
+      await expect(frame.getByRole('heading')).toHaveText(nextQuestion.prompt);
+      await expect(frame.locator('header')).toContainText('Review: Arithmetic');
+      await expect(frame.locator('header')).toContainText('3 / 9');
+      await expect(button('Submit')).toBeEnabled();
+      await expect(status).toBeEmpty();
+
+      await remount();
+      await expect(frame.getByText('✓ Review complete')).toBeVisible();
+      await expect(frame.locator('header')).toHaveText('Review: Addition');
+      await expect(button('Submit')).toHaveCount(0);
+      expect(await calls()).toEqual([submission(initial.target, { answer: 'opt-37' })]);
+    });
+  }
+
+  test('a saved receipt survives a failed check without sending a message', async ({ page }) => {
+    const { frame, button, remount, calls } = await mount(page, 'review', initial, {
+      storage: true,
+      checks: [checked(initial), { error: { code: -32000, message: 'Offline' } }],
+      replies: [{ result: result(saved) }],
+    });
+    await button("I don't remember").click();
+    await button('Next question').click();
+    await remount();
+    await expect(frame.getByText('✓ Answer saved')).toBeVisible();
+    await expect(frame.locator('header')).toHaveText('Review: Addition');
+    await expect(button('Submit')).toHaveCount(0);
+    expect(await calls()).toHaveLength(1);
+  });
+
+  test('a replayed grade cannot reopen its continuation after another device finished', async ({
+    page,
+  }) => {
+    const { frame, button, calls } = await mount(page, 'review', saved, {
+      checks: [checked('complete')],
+    });
+    await expect(frame.getByText('✓ Review complete')).toBeVisible();
+    await expect(frame.locator('header')).toHaveText('Review: Arithmetic');
+    await expect(button('Submit')).toHaveCount(0);
+    expect(await calls()).toEqual([]);
+  });
+
+  test('without server tools an unverified review offers a chat handoff only', async ({ page }) => {
+    const { button, calls } = await mount(page, 'review', initial, { tools: false });
+    await expect(button('Current question')).toBeVisible();
+    await expect(button('Submit')).toHaveCount(0);
+    expect(await calls()).toEqual([]);
+  });
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`clears chat status across review views in ${theme} mode`, async ({ page }) => {
+      const { frame, status, button, notify } = await mount(page, 'review', initial, {
+        theme,
+        replies: [{ result: result(saved) }],
+      });
+      await button('Submit').click();
+      await expect(status).toHaveText('Select an option first.');
+      await expect(status).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(status).toHaveCSS(
+        'color',
+        theme === 'dark' ? 'rgb(146, 145, 139)' : 'rgb(115, 120, 115)',
+      );
+      await button("I don't remember").click();
+      await expect(button('Next question')).toBeVisible();
+      await expect(status).toBeEmpty();
+      await button('Discuss in chat').click();
+      await expect(button('Discuss in chat')).toHaveCount(0);
+      await expect(status).toBeEmpty();
+      await button('Next question').click();
+      await expect(button('Submit')).toBeEnabled();
+      await expect(status).toBeEmpty();
+      await button('Submit').click();
+      await notify({ staleTarget: true });
+      await expect(frame.getByText('Answered in chat')).toBeVisible();
+      await expect(status).toBeEmpty();
+      await button('Current question').click();
+      await expect(button('Current question')).toHaveCount(0);
+      await expect(status).toBeEmpty();
+      await notify(next);
+      await expect(button('Submit')).toBeEnabled();
+      await expect(status).toBeEmpty();
+    });
+  }
+}

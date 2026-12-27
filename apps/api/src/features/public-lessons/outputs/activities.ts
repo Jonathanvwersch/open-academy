@@ -52,6 +52,16 @@ const activityRef = {
 };
 const activity = z.object({ ...activityRef, next });
 const error = z.object({ error: z.string() });
+const questionTurn = activity.extend({
+  stage: z.enum(['question', 'explain_it']),
+  questionNumber: z.number().optional(),
+  totalQuestions: z.number().optional(),
+  tutoring,
+  context: context.optional(),
+  question: exercise,
+  target,
+  upNext: preview,
+});
 const turn = z.union([
   ended,
   z.object({
@@ -118,16 +128,7 @@ const turn = z.union([
       blocks: z.array(z.looseObject({ kind: z.string(), md: z.string().optional() })),
     }),
   }),
-  activity.extend({
-    stage: z.enum(['question', 'explain_it']),
-    questionNumber: z.number().optional(),
-    totalQuestions: z.number().optional(),
-    tutoring,
-    context: context.optional(),
-    question: exercise,
-    target,
-    upNext: preview,
-  }),
+  questionTurn,
   activity.extend({ stage: z.literal('paper'), papers: z.union([papers, error]) }),
   activity.extend({
     stage: z.literal('lab'),
@@ -206,6 +207,9 @@ const storedActivity = z.looseObject({
 });
 export const activityOutputs = {
   get_next_activity: turn,
+  get_review_status: z.object({
+    reviewStatus: z.union([questionTurn, z.enum(['complete', 'unavailable'])]),
+  }),
   study_topic: turn,
   submit_answer: z.union([
     attempt,

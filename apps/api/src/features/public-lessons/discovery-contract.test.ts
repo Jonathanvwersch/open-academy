@@ -78,7 +78,7 @@ test.each(['public', 'guest', 'signed-in'] as const)(
           ? [...publicToolNames, ...legacyPublicToolNames]
           : [...studyToolNames, ...legacyStudyToolNames];
       expect(registered).toEqual(new Set(expected));
-      expect(registered.size).toBe(access === 'public' ? 8 : 78);
+      expect(registered.size).toBe(access === 'public' ? 8 : 79);
     } finally {
       register.mockRestore();
     }
@@ -107,6 +107,7 @@ const widgets = new Map([
 // Keep the expected effects independent of the annotations used at registration.
 const reads = new Set([
   ...publicToolNames.filter((name) => name !== 'send_feedback'),
+  'get_review_status',
   'review_quiz',
   'read_project',
   'read_skill_map',
@@ -234,7 +235,13 @@ function checkDiscovery(
       study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
     );
     const uri = widgets.get(name);
-    expect(_meta?.ui, name).toEqual(uri ? { resourceUri: uri } : undefined);
+    expect(_meta?.ui, name).toEqual(
+      name === 'get_review_status'
+        ? { visibility: ['app'] }
+        : uri
+          ? { resourceUri: uri }
+          : undefined,
+    );
     expect(_meta?.['ui/resourceUri'], name).toBe(uri);
   }
   expect(envelopes).toBe(names.length - publicToolNames.length);
@@ -263,15 +270,15 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
   async (mode) => {
     const full = await unfiltered('guest', mode);
     expect(await unfiltered('signed-in', mode)).toEqual(full);
-    expect(full.list.tools).toHaveLength(61);
+    expect(full.list.tools).toHaveLength(62);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 367_712 : 367_857,
-      tools: 367_702,
+      result: mode === 'legacy' ? 373_294 : 373_439,
+      tools: 373_284,
       instructions: 5_992,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 49, 331_115],
-      ['signed-in', signedInToolNames, 52, 341_234],
+      ['guest', guestToolNames, 50, 336_697],
+      ['signed-in', signedInToolNames, 53, 346_816],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);

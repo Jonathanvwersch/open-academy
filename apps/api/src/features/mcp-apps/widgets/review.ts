@@ -14,6 +14,7 @@ import {
 } from './exercise-card.js';
 import { element, meta, questionPrompt, rich, stageLabel, ui } from './exercise-copy.js';
 import { classify, gradedReview, type Review, reviewFeedback } from './review-data.js';
+import { checkReview, remember } from './review-progress.js';
 import { app } from './shell.js';
 
 function chat(label: string, message: string) {
@@ -31,7 +32,7 @@ function chat(label: string, message: string) {
       (result) => {
         if (result.isError) throw new Error();
         button.remove();
-        status.textContent = ui.continueChat;
+        status.textContent = '';
       },
     ),
   );
@@ -61,6 +62,7 @@ function title(turn: Review, inChat = false) {
 }
 
 function front(turn: Review, previous?: HTMLElement) {
+  status.textContent = '';
   current = turn;
   lapse = false;
   const { question, target } = turn;
@@ -85,6 +87,7 @@ function front(turn: Review, previous?: HTMLElement) {
 }
 
 function stale(turn: Review) {
+  status.textContent = '';
   const row = element('div');
   row.className = 'receipt';
   const jump = chat('Current question', turn.stage === 'question' ? ui.resumeReview : ui.resume);
@@ -160,6 +163,8 @@ function schedule(grade: Grade) {
 }
 
 function receipt(grade: Grade, turn?: Review, forgot = false) {
+  status.textContent = '';
+  if (turn) remember(turn, grade.nextReview, grade.activityCompleted);
   answered.add(gradeKey(grade));
   current = undefined;
   const next = grade.nextReview;
@@ -216,9 +221,36 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
   card.append(footer);
 }
 
+function restore(turn: Review, grade?: Grade) {
+  if (turn.stage !== 'question') return grade ? receipt(grade) : front(turn);
+  current = undefined;
+  card.replaceChildren();
+  void request(
+    ui.loadingReview,
+    () => checkReview(turn),
+    (live) => {
+      if ('turn' in live) {
+        if (grade && JSON.stringify(turn.target) === JSON.stringify(live.turn.target)) {
+          return receipt({ ...grade, nextReview: live.turn });
+        }
+        return front(live.turn);
+      }
+      status.textContent = '';
+      card.replaceChildren(element('header', reviewHeader(live.title)));
+      if (live.complete) card.append(element('span', '✓ Review complete'));
+      else {
+        if (live.answered) card.append(element('span', '✓ Answer saved'));
+        card.append(chat('Current question', ui.resumeReview));
+      }
+    },
+    ui.unavailableReview,
+  );
+}
+
 status.textContent = ui.loadingReview;
 listen(
   (result, pending) => {
+    status.textContent = '';
     try {
       const data = payload(result);
       if (data?.status === 'self_check_required') return reveal(result);
@@ -233,10 +265,10 @@ listen(
       const grade = gradedReview(data);
       if (grade) {
         if (current && pending) return reveal(result);
-        return receipt(grade);
+        return grade.nextReview ? restore(grade.nextReview, grade) : receipt(grade);
       }
       const activity = classify(data);
-      if (activity.type === 'review') return front(activity.turn);
+      if (activity.type === 'review') return restore(activity.turn);
       current = undefined;
       card.replaceChildren(element('span', stageLabel(activity.stage)));
       if (activity.title) card.append(rich('h2', activity.title));
@@ -249,6 +281,7 @@ listen(
   ui.unavailableReview,
   (result, busy) => {
     const data = payload(result);
+    if (data?.reviewStatus !== undefined) return true;
     if (result.isError) return false;
     const grade = gradedReview(data);
     if (grade) {

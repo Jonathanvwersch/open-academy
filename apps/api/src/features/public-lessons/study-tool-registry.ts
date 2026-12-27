@@ -72,7 +72,10 @@ export function studyTool(server: McpServer, access: StudyAccess) {
     annotations: typeof read,
     run: (learner: EngineLearner, args: z.output<T>) => Promise<EngineResult>,
   ) {
-    const meta = { securitySchemes: [{ type: 'oauth2', scopes: ['study'] }] };
+    const meta = {
+      ...(name === 'get_review_status' ? { ui: { visibility: ['app'] } } : {}),
+      securitySchemes: [{ type: 'oauth2', scopes: ['study'] }],
+    };
     const resourceUri =
       name === 'start_quiz' || name === 'start_lesson_quiz'
         ? 'ui://open-academy/quiz.html'

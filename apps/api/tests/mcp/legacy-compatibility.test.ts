@@ -43,10 +43,10 @@ async function openGuest(pack?: Awaited<typeof content>) {
   return client;
 }
 
-test('guests discover 49 tools and all 65 original study names resolve through tools/call', async () => {
+test('guests discover 50 tools and all 65 original study names resolve through tools/call', async () => {
   const client = await openGuest();
   const { tools } = await client.listTools();
-  expect(tools).toHaveLength(49);
+  expect(tools).toHaveLength(50);
   expect(tools.map(({ name }) => name).sort()).toEqual(guestToolNames);
 
   type StudyTool = (typeof legacyStudyToolNames)[number];
