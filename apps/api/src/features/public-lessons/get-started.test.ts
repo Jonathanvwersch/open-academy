@@ -87,6 +87,16 @@ async function expectOnboarding(client: Client, connected: boolean) {
   for (const phrase of triggers) expect(script).toContain(phrase);
   for (const copy of [instructions, script]) {
     expect(copy).toContain('Start quick Socratic tutoring');
+    expect(copy).toContain(
+      'Only for huge umbrella disciplines like math or computer science, ask one question to narrow the goal.',
+    );
+    expect(copy).toContain(
+      'For tools, libraries or specific topics like MuJoCo or backpropagation, go straight to the diagnostic.',
+    );
+    expect(copy).toContain(
+      'For a new diagnostic, say “I’ll ask a few quick questions, one at a time, to see what you already know.” Then ask a Level 1 conceptual question without API jargon.',
+    );
+    expect(copy).not.toContain('For a broad subject, narrow the goal in one question.');
     expect(copy).not.toMatch(/[:—–]|obvious first step/);
     if (connected) {
       expect(copy).toContain('read_tutoring_memory with the topic, then read_skill_map by topic');
