@@ -173,22 +173,22 @@ export async function createSession(
               await store.listAttempts(learnerId, { activityIds: mixedIds }),
             )
           : undefined;
-      if (
-        open.some(
-          (row) =>
-            !input.reviewTopicId ||
-            row.conceptId === input.reviewTopicId ||
-            (row.kind === 'review' &&
-              !row.conceptId &&
-              reviewTopicsForActivity(row, index, attempted?.get(row.id)).some(
-                (topic) => topic.conceptId === input.reviewTopicId,
-              )),
-        )
-      )
+      const matched = open.find(
+        (row) =>
+          !input.reviewTopicId ||
+          row.conceptId === input.reviewTopicId ||
+          (row.kind === 'review' &&
+            !row.conceptId &&
+            reviewTopicsForActivity(row, index, attempted?.get(row.id)).some(
+              (topic) => topic.conceptId === input.reviewTopicId,
+            )),
+      );
+      if (matched)
         return {
           kind: 'created' as const,
           session: {
             ...session,
+            ...(input.reviewTopicId ? { reviewActivityId: matched.id } : {}),
             userId: learnerId,
             activities: activities.map((row) =>
               sessionActivityPayload(withReviewTopics(row, index)),

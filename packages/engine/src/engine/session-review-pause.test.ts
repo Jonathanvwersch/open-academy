@@ -237,3 +237,31 @@ it('reuses a mixed review in the requested review queue by topic', async () => {
   expect(result.body).toMatchObject({ id: mixed.id, activities: [{ kind: 'review' }] });
   expect(await store.listSessions(userId, { status: 'active' })).toHaveLength(2);
 });
+
+it('targets a queued prerequisite in an older requested session while its original review is active', async () => {
+  const { learner, store, userId } = await fixture();
+  const older = await store.insertSession(userId, {
+    ...sessionRow(new Date('2026-03-08T05:29:00Z')),
+    plan: { requestedReviews: true },
+  });
+  const [original, prerequisite] = await store.insertActivities(userId, older.id, [
+    activityRow(0, {
+      kind: 'review',
+      conceptId: 'gradients',
+      exerciseIds: ['gradients-fixture-pool-conceptual-1'],
+      status: 'in_progress',
+    }),
+    activityRow(1, {
+      kind: 'review',
+      conceptId: 'derivatives',
+      exerciseIds: ['derivatives-fixture-pool-conceptual-1'],
+      status: 'planned',
+    }),
+  ]);
+  const session = await learner().session({ sessionId: older.id });
+  expect(session.body).toMatchObject({ current: { activityId: original.id } });
+  const result = await learner().createSession({
+    body: { requestedReviews: true, reviewTopicId: 'derivatives' },
+  });
+  expect(result.body).toMatchObject({ id: older.id, reviewActivityId: prerequisite.id });
+});
