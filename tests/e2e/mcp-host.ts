@@ -94,7 +94,10 @@ export async function mount(
       });
       frame.srcdoc = html;
       document.body.append(frame);
-      return { calls, notify, release };
+      function setTheme(theme: 'dark' | 'light') {
+        send({ method: 'ui/notifications/host-context-changed', params: { theme } });
+      }
+      return { calls, notify, release, setTheme };
     },
     { html, host, initial: result(data) },
   );
@@ -104,6 +107,8 @@ export async function mount(
     button: (name: string) => frame.getByRole('button', { name, exact: true }),
     status: frame.getByRole('status'),
     notify: (data: unknown) => bridge.evaluate((host, params) => host.notify(params), result(data)),
+    setTheme: (theme: 'light' | 'dark') =>
+      bridge.evaluate((host, value) => host.setTheme(value), theme),
     release: () => bridge.evaluate((host) => host.release()),
     calls: () => bridge.evaluate((host) => host.calls),
   };

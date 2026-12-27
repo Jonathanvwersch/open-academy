@@ -50,9 +50,10 @@ for (const transparent of [false, true]) {
     await expect(first).toHaveAttribute('aria-pressed', 'false');
     await expect(second).toHaveAttribute('aria-pressed', 'true');
     await expect(second).toHaveCSS('background-color', 'rgb(233, 236, 227)');
-    await expect(second).toHaveCSS('color', 'rgb(40, 46, 40)');
+    await expect(second).toHaveCSS('color', 'rgb(31, 36, 33)');
     await expect(first).not.toHaveCSS('background-color', 'rgb(233, 236, 227)');
     await expect(second.locator('.badge')).toHaveText('B');
+    await expect(second.locator('.badge')).toHaveCSS('background-color', 'rgb(60, 73, 57)');
     await button('Submit').click();
     await expect(frame.getByRole('heading', { name: '✓ Correct', exact: true })).toBeVisible();
     await expect.poll(calls).toEqual([submission(review.target, { answer: 'opt-37' })]);
