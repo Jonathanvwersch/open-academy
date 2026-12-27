@@ -19,10 +19,12 @@ import type { EngineLearnerRepository } from './repository.js';
 import { closedSessionTopic, currentActivity } from './session-current-activity.js';
 import { type EngineRequest, type EngineResult, respond } from './types.js';
 
-export async function sessionById(request: EngineRequest, sessionId: string) {
+export async function sessionById(request: EngineRequest, sessionId: string, snapshot = false) {
   const { store, userId, repo } = request;
   const index = request.content;
-  const session = await repo.session(sessionId);
+  // A snapshot must not repair or replace saved review exercises on read.
+  const source = snapshot ? request.freshRepo(store, false) : repo;
+  const session = await source.session(sessionId);
   const [masteryRows, runRows] = await Promise.all([
     store.listMastery(userId),
     store.listLessonRuns(userId),
@@ -195,6 +197,11 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
     },
   );
   const sessionActivities = currentActivity(serializedActivities, runStatuses, index, deferred);
+  if (snapshot) {
+    // Explicit resume can open deferred rows. Passive checks cannot.
+    const { current } = sessionActivities;
+    current.openableIds = current.openableIds.filter((id) => !deferred.has(id));
+  }
   const byId = new Map(sessionActivities.activities.map((activity) => [activity.id, activity]));
   for (const { activityId, exerciseId } of activityAttempts) {
     const activity = activityId ? byId.get(activityId) : undefined;

@@ -1,9 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { newReviewCard } from '@open-academy/engine/internal/memory/fsrs';
-import {
-  activityRow,
-  sessionRow,
-} from '@open-academy/engine/internal/store/learner-store.contract';
+import * as rows from '@open-academy/engine/internal/store/learner-store.contract';
 import { eq } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
@@ -35,21 +32,21 @@ async function startReview(
   const demo = { ttlHours: 24 };
   const app = createApp({ db, content: await content, demo, tutorProvider: null });
   const learner = await connect(app);
-  const [session] = await db
+  const [{ id: sessionId }] = await db
     .insert(studySessions)
-    .values({ ...sessionRow(new Date()), userId: learner.userId })
+    .values({ ...rows.sessionRow(new Date()), userId: learner.userId })
     .returning();
-  const [activity] = await db
+  const [{ id: activityId }] = await db
     .insert(sessionActivities)
     .values({
-      ...activityRow(0, {
+      ...rows.activityRow(0, {
         kind: multistepId ? 'multistep' : kind,
         reason: multistepId ? { multistepId } : {},
         conceptId: null,
         status: 'in_progress',
         exerciseIds,
       }),
-      sessionId: session.id,
+      sessionId,
     })
     .returning();
   return {
@@ -57,18 +54,20 @@ async function startReview(
     userId: learner.userId,
     browser: learner.browser,
     client: await learner.open(),
-    sessionId: session.id,
+    sessionId,
+    activityId,
     attemptsForActivity: () =>
-      db.select().from(attempts).where(eq(attempts.activityId, activity.id)),
+      db.select().from(attempts).where(eq(attempts.activityId, activityId)),
   };
 }
 
 test('mixed review returns one public question ahead and refills it with each submitted answer', async () => {
   const ids = ['sl-check-target', 'vectors-fixture-1-basics', 'sl-classify-vs-regress'];
-  const { client, sessionId, attemptsForActivity } = await startReview(ids);
+  const { client, sessionId, activityId, attemptsForActivity } = await startReview(ids);
   try {
     const first = await data(client, 'get_next_activity', { sessionId });
-    expect(classify(first).type).toBe('review');
+    const status = () => data(client, 'get_review_status', { sessionId, activityId });
+    expect(classify((await status()).reviewStatus).type).toBe('review');
     expect(first).toMatchObject({
       stage: 'question',
       title: 'Supervised learning',
@@ -85,8 +84,8 @@ test('mixed review returns one public question ahead and refills it with each su
     const early = await call(client, 'submit_answer', { target: first.upNext.target, answer: 'a' });
     expect(early.isError).toBe(true);
     expect(await attemptsForActivity()).toHaveLength(0);
-
     const second = await data(client, 'submit_answer', { target: first.target, answer: 'a' });
+    expect((await status()).reviewStatus.target).toEqual(second.target);
     expect(gradedReview(second)?.nextReview?.target).toEqual(second.target);
     expect(second).toMatchObject({
       saved: true,
@@ -109,6 +108,7 @@ test('mixed review returns one public question ahead and refills it with each su
     const final = await data(client, 'submit_answer', { target: third.target, answer: ['a', 'c'] });
     expect(final).toMatchObject({ title: first.title, reviewTitle: first.title });
     expect(final).toMatchObject({ status: 'graded', activityCompleted: true });
+    expect(await status()).toEqual({ reviewStatus: 'complete' });
     expect(final.question).toBeUndefined();
     expect(await attemptsForActivity()).toHaveLength(3);
   } finally {
@@ -126,7 +126,7 @@ test('quiz follow-up buffers across separate review activities and confirms the 
     const [nextActivity] = await db
       .insert(sessionActivities)
       .values({
-        ...activityRow(1, {
+        ...rows.activityRow(1, {
           kind: 'review',
           conceptId: null,
           status: 'planned',

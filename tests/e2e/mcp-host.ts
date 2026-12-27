@@ -10,6 +10,8 @@ type Host = {
   theme?: 'light' | 'dark';
   transparent?: boolean;
   tools?: boolean;
+  storage?: boolean;
+  checks?: Reply[];
   replies?: Reply[];
   messages?: Reply[];
 };
@@ -24,13 +26,22 @@ export async function mount(
   data: unknown,
   host: Host = {},
 ) {
+  if (host.storage) {
+    await page.route('https://widget.test/', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<body></body>' }),
+    );
+    await page.goto('https://widget.test/');
+  }
   const html = readFileSync(`apps/api/src/features/mcp-apps/generated/${widget}.html`, 'utf8');
   const bridge = await page.evaluateHandle(
     ({ html, host, initial }) => {
       const frame = document.createElement('iframe');
       frame.sandbox.add('allow-scripts');
+      if (host.storage) frame.sandbox.add('allow-same-origin');
       frame.width = '600';
       frame.height = '800';
+      const checks: unknown[] = [];
+      let latest: unknown;
       const calls: unknown[] = [];
       const held: object[] = [];
       async function release() {
@@ -53,7 +64,8 @@ export async function mount(
       function send(body: object) {
         frame.contentWindow?.postMessage({ jsonrpc: '2.0', ...body }, '*');
       }
-      function notify(params: unknown) {
+      function notify(params: typeof initial) {
+        latest = params.structuredContent.data;
         send({ method: 'ui/notifications/tool-result', params });
       }
       window.addEventListener('message', (event) => {
@@ -81,9 +93,14 @@ export async function mount(
           notify(initial);
         } else if (method === 'tools/call' || method === 'ui/message') {
           const { _meta, ...payload } = params;
-          calls.push({ method, params: payload });
-          const reply =
-            method === 'ui/message'
+          const checking = method === 'tools/call' && params.name === 'get_review_status';
+          if (checking) checks.push(payload);
+          else calls.push({ method, params: payload });
+          const reply = checking
+            ? (host.checks?.shift() ?? {
+                result: { content: [], structuredContent: { data: { reviewStatus: latest } } },
+              })
+            : method === 'ui/message'
               ? (host.messages?.shift() ?? { result: {} })
               : host.replies?.shift();
           if (!reply) throw new Error('Unexpected tool call');
@@ -97,7 +114,11 @@ export async function mount(
       function setTheme(theme: 'dark' | 'light') {
         send({ method: 'ui/notifications/host-context-changed', params: { theme } });
       }
-      return { calls, notify, release, setTheme };
+      function remount() {
+        frame.remove();
+        document.body.append(frame);
+      }
+      return { calls, checks, notify, release, setTheme, remount };
     },
     { html, host, initial: result(data) },
   );
@@ -109,6 +130,8 @@ export async function mount(
     notify: (data: unknown) => bridge.evaluate((host, params) => host.notify(params), result(data)),
     setTheme: (theme: 'light' | 'dark') =>
       bridge.evaluate((host, value) => host.setTheme(value), theme),
+    remount: () => bridge.evaluate((host) => host.remount()),
+    checks: () => bridge.evaluate((host) => host.checks),
     release: () => bridge.evaluate((host) => host.release()),
     calls: () => bridge.evaluate((host) => host.calls),
   };

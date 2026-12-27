@@ -108,6 +108,7 @@ export const studyToolNames = [
   'get_practice_hint',
   'get_published_course_outline',
   'get_quiz_status',
+  'get_review_status',
   'get_started',
   'get_study_progress',
   'hold_lesson_answer',

@@ -2,13 +2,14 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineResult } from '@open-academy/engine';
 import { studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
-import { idempotentUpdate, idempotentWrite, update, write } from '../mcp-tool-annotations.js';
+import { idempotentUpdate, idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
 import { registerCourseworkTools } from './coursework-tools.js';
 import { currentLesson } from './current-lesson.js';
 import { applyEmptyReviewsGuidance } from './empty-reviews.js';
 import { chooseActiveCourse, courseSelectionResult } from './next-lesson-handoff.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
 import { registerQuizTools } from './quiz-tools.js';
+import { reviewStatus } from './session-question-turn.js';
 import { presentSkillMapResult } from './skill-map-mcp.js';
 import { nextActivity, type StudyAccess } from './study-activity.js';
 import { answer, lessonProblem, submit, target, updateLessonAnswer } from './study-answers.js';
@@ -248,6 +249,14 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
       }
       return turn;
     },
+  );
+  tool(
+    'get_review_status',
+    'Check a saved review',
+    'Use when refreshing a review card. Returns the current question or review status. Do not use when starting a session.',
+    z.strictObject(activity),
+    read,
+    reviewStatus,
   );
   tool(
     'submit_answer',

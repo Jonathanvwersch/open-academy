@@ -1,5 +1,5 @@
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
-import type { ClientExercise, SessionActivity } from '@open-academy/engine/api';
+import type { ClientExercise, SessionActivity, SessionPayload } from '@open-academy/engine/api';
 import { tutoring } from './tutoring.js';
 
 export async function sessionQuestionTurn(
@@ -85,5 +85,38 @@ export async function sessionQuestionTurn(
           : null,
       next: 'submit_answer',
     },
+  };
+}
+
+// Read only the saved review. Resuming a session can start or advance other activities.
+export async function reviewStatus(
+  learner: EngineLearner,
+  { sessionId, activityId }: { sessionId: string; activityId: string },
+): Promise<EngineResult> {
+  const state = await learner.session({ sessionId, snapshot: true });
+  if (state.status >= 400) return state;
+  const session = state.body as SessionPayload;
+  const original = session.activities.find((row) => row.id === activityId && row.kind === 'review');
+  // The snapshot omits activities with missing content until an explicit resume repairs them.
+  if (!original) return { status: 200, body: { reviewStatus: 'unavailable' } };
+  const activity =
+    original.status === 'completed'
+      ? session.activities.find(
+          (row) => row.id === session.current.activityId && row.kind === 'review',
+        )
+      : original;
+  if (
+    session.status === 'active' &&
+    activity?.exerciseId &&
+    (activity.status === 'planned' || activity.status === 'in_progress') &&
+    (session.current.activityId === activity.id ||
+      session.current.openableIds.includes(activity.id))
+  ) {
+    const turn = await sessionQuestionTurn(learner, sessionId, activity, activity.exerciseId);
+    return turn.status >= 400 ? turn : { status: 200, body: { reviewStatus: turn.body } };
+  }
+  return {
+    status: 200,
+    body: { reviewStatus: original.status === 'completed' ? 'complete' : 'unavailable' },
   };
 }

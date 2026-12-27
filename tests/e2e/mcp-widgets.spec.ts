@@ -3,6 +3,7 @@ import { explanationTests } from './mcp-explanations';
 import { chat, mount, result, submission } from './mcp-host';
 import { progressTests } from './mcp-progress';
 import { renderingTests } from './mcp-rendering';
+import { reviewRemountTests } from './mcp-review-remount';
 
 import {
   grade,
@@ -19,6 +20,7 @@ test.afterEach(async ({ page }) => {
 });
 
 test.describe('Widget rendering', () => renderingTests());
+test.describe('Review remounts', () => reviewRemountTests());
 
 test.describe('Explanation cards', () => {
   explanationTests();
@@ -194,16 +196,19 @@ test('Review retires an already answered card without resubmitting', async ({ pa
   await expect(frame.getByText('Answered in chat')).toBeVisible();
   await expect(frame.getByRole('heading')).toHaveCount(0);
   await button('Current question').click();
-  await expect(status).toHaveText('Continue in chat');
+  await expect(status).toBeEmpty();
   await expect
     .poll(calls)
-    .toEqual([submission(review.target, { answer: 'opt-91' }), chat('Continue with my reviews.')]);
+    .toEqual([
+      submission(review.target, { answer: 'opt-91' }),
+      chat(`Resume my review in study session ${review.sessionId} and show the current question.`),
+    ]);
 });
 
 for (const widget of ['review', 'quiz'] as const) {
   const turn = widget === 'review' ? review : quiz;
   const key = widget === 'review' ? 'sum · activity · 2' : 'item · quiz';
-  for (const tools of [true, false]) {
+  for (const tools of widget === 'review' ? [true] : [true, false]) {
     test(`${widget} reports ${tools ? 'failed' : 'unsupported'} submission and sends the selected answer to chat`, async ({
       page,
     }) => {

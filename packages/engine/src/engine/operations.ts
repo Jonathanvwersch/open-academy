@@ -269,7 +269,7 @@ export async function runEngineOperation(
     case 'createSession':
       return createSessionOperation(request, operation.body, operation.resume);
     case 'session':
-      return sessionById(request, operation.sessionId);
+      return sessionById(request, operation.sessionId, operation.snapshot);
     case 'activityProgress':
       return activityProgressOperation(
         request,

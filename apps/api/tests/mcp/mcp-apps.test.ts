@@ -26,7 +26,14 @@ test('only the activity, answer, quiz and progress tools advertise their self-co
   try {
     await client.connect(transport);
     const { tools } = await client.listTools();
-    const bound = tools.filter(({ _meta }) => _meta?.['ui/resourceUri'] || _meta?.ui);
+    const status = tools.find(({ name }) => name === 'get_review_status');
+    expect(status?._meta).toEqual({ securitySchemes, ui: { visibility: ['app'] } });
+    expect(status?.annotations?.readOnlyHint).toBe(true);
+    const bound = tools.filter(
+      ({ _meta }) =>
+        _meta?.['ui/resourceUri'] ||
+        (_meta?.ui && typeof _meta.ui === 'object' && 'resourceUri' in _meta.ui),
+    );
     expect(bound.map(({ name }) => name).sort()).toEqual([
       'get_next_activity',
       'get_study_progress',
