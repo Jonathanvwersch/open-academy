@@ -10,6 +10,42 @@ export function explanationTests() {
     rubric: [{ id: 'r1', criterion: 'Counts three steps' }],
   };
 
+  test('a failed review check keeps explanation feedback without opening the next question', async ({
+    page,
+  }) => {
+    const turn = { ...review, question: explanation };
+    const { frame, button, status, notify, calls } = await mount(page, 'review', turn, {
+      checks: [
+        { result: result({ reviewStatus: turn }) },
+        { error: { code: -32000, message: 'Offline' } },
+      ],
+    });
+    await frame.getByRole('textbox').fill('I counted up three.');
+    await button('Submit').click();
+    await expect(status).toHaveText('Sent to tutor for grading');
+    const feedback = 'You counted the three steps correctly.';
+    await notify({
+      ...review,
+      reviewTitle: review.title,
+      title: 'Arithmetic',
+      attemptId: 'graded',
+      outcome: 'correct',
+      feedback,
+      solution,
+      question: nextQuestion,
+      target: lapseResult.target,
+    });
+    await expect(button('Current question')).toBeVisible();
+    await expect(frame.locator('header')).toHaveText('Review: Addition');
+    await expect(frame.getByText('✓ Correct')).toBeVisible();
+    await expect(frame.getByText(feedback)).toBeVisible();
+    await expect(frame.getByText(solution)).toBeVisible();
+    await expect(frame.getByText(nextQuestion.prompt)).toHaveCount(0);
+    await expect(frame.getByRole('button')).toHaveCount(1);
+    await expect(status).toBeEmpty();
+    expect(await calls()).toHaveLength(1);
+  });
+
   test('a failed tutor message keeps the explanation editable', async ({ page }) => {
     const { frame, button, status } = await mount(
       page,

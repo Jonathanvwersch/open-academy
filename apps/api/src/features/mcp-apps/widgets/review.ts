@@ -162,7 +162,7 @@ function schedule(grade: Grade) {
   return grade.outcome === 'incorrect' || days <= 0 ? 'Coming back soon' : 'Review saved';
 }
 
-function receipt(grade: Grade, turn?: Review, forgot = false) {
+function renderGrade(grade: Grade, turn?: Review, forgot = false) {
   status.textContent = '';
   if (turn) remember(turn, grade.nextReview, grade.activityCompleted);
   answered.add(gradeKey(grade));
@@ -198,6 +198,11 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
     block.append(element('small', 'Expected answer'), rich('p', expected));
     card.append(block);
   }
+}
+
+function receipt(grade: Grade, turn?: Review, forgot = false) {
+  renderGrade(grade, turn, forgot);
+  const next = grade.nextReview;
   if (!turn && next) {
     const previous = element('section');
     previous.className = 'previous';
@@ -234,6 +239,11 @@ function restore(turn: Review, grade?: Grade) {
           return receipt({ ...grade, nextReview: live.turn });
         }
         return front(live.turn);
+      }
+      if (grade && !live.complete) {
+        renderGrade(grade);
+        card.append(chat('Current question', ui.resumeReview));
+        return;
       }
       status.textContent = '';
       card.replaceChildren(element('header', reviewHeader(live.title)));
