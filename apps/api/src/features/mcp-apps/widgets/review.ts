@@ -87,10 +87,7 @@ function front(turn: Review, previous?: HTMLElement) {
 }
 
 function currentQuestion(turn: Review) {
-  const message =
-    turn.stage === 'question'
-      ? `Resume my review in study session ${turn.sessionId} and show the current question.`
-      : ui.resume;
+  const message = turn.stage === 'question' ? 'Show my current review question.' : ui.resume;
   return chat('Current question', message);
 }
 
@@ -256,10 +253,7 @@ function restore(turn: Review, grade?: Grade, continuing = false) {
       status.textContent = '';
       card.replaceChildren(element('header', reviewHeader(live.title)));
       if (live.complete) card.append(element('span', '✓ Review complete'));
-      else {
-        if (live.answered) card.append(element('span', '✓ Answer saved'));
-        card.append(currentQuestion(turn));
-      }
+      else card.append(element('span', '✓ Answer saved'), currentQuestion(turn));
     },
     ui.unavailableReview,
   );

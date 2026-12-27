@@ -201,7 +201,7 @@ test('Review retires an already answered card without resubmitting', async ({ pa
     .poll(calls)
     .toEqual([
       submission(review.target, { answer: 'opt-91' }),
-      chat(`Resume my review in study session ${review.sessionId} and show the current question.`),
+      chat('Show my current review question.'),
     ]);
 });
 

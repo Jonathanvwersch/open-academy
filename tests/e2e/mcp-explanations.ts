@@ -10,7 +10,7 @@ export function explanationTests() {
     rubric: [{ id: 'r1', criterion: 'Counts three steps' }],
   };
 
-  test('a failed review check keeps explanation feedback without opening the next question', async ({
+  test('a failed review check keeps explanation feedback alongside the unanswered next question', async ({
     page,
   }) => {
     const turn = { ...review, question: explanation };
@@ -35,13 +35,14 @@ export function explanationTests() {
       question: nextQuestion,
       target: lapseResult.target,
     });
-    await expect(button('Current question')).toBeVisible();
-    await expect(frame.locator('header')).toHaveText('Review: Addition');
+    await expect(frame.locator('.previous header')).toHaveText('Review: Addition');
+    await expect(frame.locator('.question header')).toContainText('Review: Arithmetic');
     await expect(frame.getByText('✓ Correct')).toBeVisible();
     await expect(frame.getByText(feedback)).toBeVisible();
     await expect(frame.getByText(solution)).toBeVisible();
-    await expect(frame.getByText(nextQuestion.prompt)).toHaveCount(0);
-    await expect(frame.getByRole('button')).toHaveCount(1);
+    await expect(frame.getByText(nextQuestion.prompt)).toBeVisible();
+    await expect(button('Submit')).toBeEnabled();
+    await expect(button('Current question')).toHaveCount(0);
     await expect(status).toBeEmpty();
     expect(await calls()).toHaveLength(1);
   });

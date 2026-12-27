@@ -10,9 +10,7 @@ const checkpoint = z.object({
   answered: z.string(),
 });
 
-type Snapshot =
-  | { turn: Question }
-  | { title?: Question['title']; complete: boolean; answered?: string };
+type Snapshot = { turn: Question } | { title?: Question['title']; complete: boolean };
 
 // Keep writing to the original message target across local Next question clicks.
 let key: string;
@@ -45,11 +43,9 @@ function saved(turn: Question, continuing: boolean) {
 
 export async function checkReview(turn: Question, continuing: boolean): Promise<Snapshot> {
   const progress = saved(turn, continuing);
-  const fallback = {
-    complete: false,
-    title: progress?.title ?? turn.title,
-    answered: progress?.answered,
-  };
+  const fallback: Snapshot = progress
+    ? { complete: false, title: progress.title ?? turn.title }
+    : { turn };
   const { sessionId } = turn;
   const activityId = progress?.activityId ?? turn.activityId;
   if (app.getHostCapabilities()?.serverTools) {
@@ -72,7 +68,7 @@ export async function checkReview(turn: Question, continuing: boolean): Promise<
       )
         return { turn: activity.turn };
     } catch {
-      // Never make an unverified replay submittable or send a chat message on mount.
+      // Only a saved checkpoint can confirm an answer when the host check fails.
     }
   }
   return fallback;
