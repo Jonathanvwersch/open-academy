@@ -446,3 +446,51 @@ test('passing a published quiz preserves a review promoted before the replan', a
     await client.close();
   }
 });
+
+test('a new local day closes yesterday’s scheduled MCP plan but keeps independent work', async () => {
+  let now = new Date('2026-01-05T22:59:00Z');
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+    authClock: () => now,
+  });
+  const learner = await connect(app);
+  const { userId } = learner;
+  const client = await learner.open();
+  try {
+    await db.update(users).set({ timezone: 'Europe/Amsterdam' }).where(eq(users.id, userId));
+    await data(client, 'enroll_published_course', await release(userId));
+    const yesterday = await data(client, 'get_next_activity');
+    const standalone = await data(client, 'study_topic', { topicId: 'what-is-ml' });
+    const [web] = await db
+      .insert(studySessions)
+      .values({ userId, channel: 'web', status: 'active', plannedMinutes: 20, startedAt: now })
+      .returning();
+    if (!web) throw new Error('Missing web session');
+    expect(await data(client, 'get_next_activity')).toMatchObject({
+      sessionId: yesterday.sessionId,
+    });
+    now = new Date('2026-01-05T23:00:00Z');
+    const today = await data(client, 'get_next_activity');
+    expect(today.sessionId).not.toBe(yesterday.sessionId);
+    expect(today.conceptId).toBe(yesterday.conceptId);
+    expect(
+      await data(client, 'get_next_activity', { sessionId: yesterday.sessionId }),
+    ).toMatchObject({
+      sessionId: yesterday.sessionId,
+      stage: 'session_ended',
+      status: 'abandoned',
+    });
+    const active = await db
+      .select()
+      .from(studySessions)
+      .where(and(eq(studySessions.userId, userId), eq(studySessions.status, 'active')));
+    expect(active.map((row) => row.id).sort()).toEqual(
+      [today.sessionId, standalone.sessionId, web.id].sort(),
+    );
+  } finally {
+    await client.close();
+  }
+});

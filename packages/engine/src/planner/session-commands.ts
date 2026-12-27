@@ -13,6 +13,7 @@ import type { FlowStore } from '../store/flow-store.js';
 import type { Activity, Session, SessionStore } from '../store/session-store.js';
 import { withReviewTopics } from './home-plan.js';
 import { buildReviewActivityForConcept, collectDueReviewCards } from './review-candidates.js';
+import { separateStudyPlan } from './scheduled-study.js';
 import { planSession, replan } from './scheduler.js';
 import { type SessionPreferences, sessionBudget } from './session-budget.js';
 import type { PlannedActivity, SchedulerState } from './types.js';
@@ -191,7 +192,23 @@ export async function createSession(
     plan = planSession({ ...state, reviewsPaused: false }, index, now, budgetMinutes, sessionKind);
   if (input.requestedReviews && !plan.activities.length)
     return { kind: 'conflict' as const, error: 'There are no eligible review questions due now.' };
-  if (!input.requestedReviews && !input.publishedStudy) {
+  if (input.publishedStudy) {
+    const today = localDateKey(now, timeZone);
+    const active = await store.listSessions(learnerId, { status: 'active', mcpOnly: true });
+    const ids = active
+      .filter(
+        (row) =>
+          row.startedAt && localDateKey(row.startedAt, timeZone) < today && !separateStudyPlan(row),
+      )
+      .map((row) => row.id);
+    if (ids.length) {
+      await store.patchSessions(
+        learnerId,
+        { ids, status: 'active' },
+        { status: 'abandoned', endedAt: now },
+      );
+    }
+  } else if (!input.requestedReviews) {
     await store.patchSessions(
       learnerId,
       { status: 'active' },

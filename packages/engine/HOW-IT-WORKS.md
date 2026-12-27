@@ -156,7 +156,7 @@ Creating a regular session uses the enrollment preference once, even if no activ
 
 Home and the daily plan show a course with an active placement test first. Otherwise, they show the selected course if it is in the active study set. If it is outside that set, they show the first active course in curriculum order. If the set is empty, they use the saved selection when available. **[Ours]**
 
-When MCP creates a scheduled session for an active published course in the study plan, it gives that course priority again. It plans study for that course and its required foundations. It ignores the subject preference for this plan. The learner keeps other enrollments and the saved subject preference. An exhausted session stays open for the normal stop prompt. **[Ours]**
+When MCP creates a scheduled session for an active published course in the study plan, it gives that course priority again. It plans study for that course and its required foundations. It ignores the subject preference for this plan. The learner keeps other enrollments and the saved subject preference. An exhausted session stays open for the normal stop prompt. When MCP creates a new published course plan, it closes scheduled MCP sessions from earlier local days. Their IDs return the ended session and its recovery instructions. **[Ours]**
 
 After a published lesson quiz pass completes the activity, the planner checks for newly available lessons. It replans the remaining time with the same course priority. Grading and continuation can start a planned activity automatically. The planner marks such a lesson slot as skipped and can replace it. It keeps automatically started reviews available to answer. **[Ours]**
 
