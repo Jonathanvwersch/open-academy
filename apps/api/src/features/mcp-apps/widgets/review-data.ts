@@ -78,34 +78,33 @@ const receipt = z.object({
   feedback: text,
   correctAnswer: text,
   solution: text,
+  explanation: text,
   exemplar: text,
-  nextReviewAt: text,
-  answerOptions: z
-    .object({ correct: z.array(id).optional(), selected: z.array(id).optional() })
-    .optional()
-    .catch(undefined),
   retryAllowed: z.boolean().optional().catch(undefined),
 });
 export function gradedReview(data: unknown) {
   const grade = receipt.safeParse(data).data;
-  if (!grade) return;
-  const outcome =
-    grade.outcome ??
-    (grade.assisted
-      ? 'incorrect'
-      : grade.correct === undefined
-        ? undefined
-        : grade.correct > 0
-          ? 'correct'
-          : 'incorrect');
-  if (!outcome) return;
+  if (!grade || (!grade.outcome && grade.correct === undefined && !grade.assisted)) return;
+  const outcome = grade.outcome ?? ((grade.correct ?? 0) > 0 ? 'correct' : 'incorrect');
   return { ...grade, outcome, nextReview: playable.safeParse(data).data };
 }
 
+function substantive(value?: string | null) {
+  return value
+    ?.replace(
+      /^[ \t]*(?:(?:covered every key idea|missed a key idea|marked for review|correct|incorrect)(?:[.!?…]+(?=\s|$)|(?=[ \t]*$))[ \t]*)+/gim,
+      '',
+    )
+    .trim();
+}
+
 export function reviewDisplay(grade: NonNullable<ReturnType<typeof gradedReview>>, forgot = false) {
-  const expected = grade.correctAnswer || grade.exemplar;
-  const outcome = forgot || grade.dontRemember || grade.assisted ? 'review' : grade.outcome;
-  return { outcome, expected, showExpected: outcome !== 'correct' && !grade.retryAllowed };
+  const outcome = forgot || grade.dontRemember ? 'review' : grade.outcome;
+  const answer = grade.correctAnswer?.trim() || grade.exemplar?.trim();
+  const explanation = [grade.solution, grade.explanation, grade.feedback]
+    .map(substantive)
+    .find((text) => text && text !== answer);
+  return { outcome, explanation: explanation || (grade.retryAllowed ? undefined : answer) };
 }
 
 const feedback = z.object({ feedback: z.string().trim().min(1) });

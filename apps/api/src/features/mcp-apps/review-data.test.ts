@@ -27,20 +27,35 @@ const receipt = {
 };
 
 test.each([
-  [{ outcome: 'correct' }, false, 'correct', false],
-  [{ outcome: 'incorrect' }, false, 'incorrect', true],
-  [{ outcome: 'incorrect', retryAllowed: true }, false, 'incorrect', false],
-  [{ outcome: 'correct' }, true, 'review', true],
-  [{ outcome: 'correct', dontRemember: true }, false, 'review', true],
-  [{ outcome: 'correct', assisted: true }, false, 'review', true],
-] as const)(
-  'expected answer visibility for %j with forgot=%s',
-  (data, forgot, outcome, showExpected) => {
-    const grade = gradedReview({ ...data, exemplar: 'Five' });
-    if (!grade) throw new Error('Missing grade');
-    expect(reviewDisplay(grade, forgot)).toEqual({ outcome, expected: 'Five', showExpected });
-  },
-);
+  [{ outcome: 'correct' }, false, 'correct', 'Five'],
+  [{ outcome: 'incorrect' }, false, 'incorrect', 'Five'],
+  [{ outcome: 'incorrect', retryAllowed: true }, false, 'incorrect', undefined],
+  [{ outcome: 'correct' }, true, 'review', 'Five'],
+  [{ outcome: 'correct', dontRemember: true }, false, 'review', 'Five'],
+  [{ outcome: 'correct', assisted: true }, false, 'correct', 'Five'],
+  [{ outcome: 'incorrect', assisted: true }, false, 'incorrect', 'Five'],
+  [{ correct: 1, assisted: true }, false, 'correct', 'Five'],
+  [{ correct: 0, assisted: true }, false, 'incorrect', 'Five'],
+  [{ assisted: true }, false, 'incorrect', 'Five'],
+  [{ assisted: true, dontRemember: true }, false, 'review', 'Five'],
+] as const)('receipt fallback for %j with forgot=%s', (data, forgot, outcome, explanation) => {
+  const grade = gradedReview({ ...data, exemplar: 'Five' });
+  if (!grade) throw new Error('Missing grade');
+  expect(reviewDisplay(grade, forgot)).toEqual({ outcome, explanation });
+});
+
+test.each([
+  [{ solution: 'Count three steps.', feedback: 'Try counting.' }, 'Count three steps.'],
+  [{ solution: 'Five', explanation: 'Two plus three is five.' }, 'Two plus three is five.'],
+  [{ feedback: 'Missed a key idea.\nCount again.\nINCORRECT.' }, 'Count again.'],
+  [{ feedback: 'Correct. Covered every key idea.' }, 'Five'],
+  [{ feedback: 'Marked for review.' }, 'Five'],
+  [{ retryAllowed: true, feedback: 'Incorrect. Try counting.' }, 'Try counting.'],
+] as const)('chooses one substantive explanation for %j', (data, explanation) => {
+  const grade = gradedReview({ outcome: 'incorrect', correctAnswer: 'Five', ...data });
+  if (!grade) throw new Error('Missing grade');
+  expect(reviewDisplay(grade).explanation).toBe(explanation);
+});
 
 test('submits the confirmed review target and option ids without changing authored content', () => {
   const activity = classify({ ...turn, upNext: { target: { ...target, exerciseId: 'later' } } });

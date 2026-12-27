@@ -27,10 +27,6 @@ main:has(.previous) {
   padding-block: 0.75rem;
   font-size: 0.94rem;
 }
-.question + .outcome {
-  border-top: 1px solid var(--divider);
-  padding-top: 0.85rem;
-}
 h3 {
   font-size: 1rem;
   font-weight: 600;
@@ -41,32 +37,6 @@ h3 {
 .outcome ~ p,
 .outcome ~ .table-content {
   color: var(--secondary-foreground);
-}
-[data-state="right"] {
-  background: var(--secondary);
-  border-color: var(--ring);
-}
-[data-state="wrong"] {
-  background: #d74a4a16;
-  border-color: #db555583;
-}
-[data-state="dim"] {
-  color: var(--muted-foreground);
-}
-[data-state="right"] .badge {
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
-[data-state="wrong"] .badge {
-  background: #ac3333;
-  color: white;
-}
-.expected {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.25rem;
-  border-top: 1px solid var(--divider);
-  padding-top: 0.75rem;
 }
 .receipt .quiet {
   font-size: inherit;

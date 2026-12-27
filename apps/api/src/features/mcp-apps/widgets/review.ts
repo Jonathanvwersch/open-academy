@@ -1,4 +1,3 @@
-import { optionText } from '@open-academy/engine/api';
 import { hostError, toolError } from './answer-error.js';
 import {
   action,
@@ -136,90 +135,22 @@ function reveal(result: Result) {
   status.textContent = message ? hostError(message) : ui.retry;
 }
 
-function markChoices(turn: Review, grade: Grade) {
-  const form = card.querySelector('form');
-  if (!form) return false;
-  const choices = element('div');
-  choices.className = 'choices';
-  let marked = false;
-  const answers = grade.correctAnswer?.split('\n').map(optionText);
-  for (const button of form.querySelectorAll<HTMLButtonElement>('button[data-id]')) {
-    const id = button.dataset.id ?? '';
-    const selected =
-      !lapse &&
-      !grade.dontRemember &&
-      !grade.assisted &&
-      button.getAttribute('aria-pressed') === 'true';
-    const option = turn.question.options?.find((choice) => choice.id === id);
-    const correct =
-      grade.answerOptions?.correct?.includes(id) ??
-      answers?.includes(optionText(option?.text ?? '')) ??
-      (grade.outcome === 'correct' && selected);
-    const row = element('div');
-    row.className = 'choice';
-    row.dataset.state = correct ? 'right' : selected ? 'wrong' : 'dim';
-    const badge = button.querySelector('.badge');
-    if (badge && (correct || selected)) {
-      badge.textContent = correct ? '✓' : '×';
-      badge.setAttribute('aria-label', correct ? 'Correct option' : 'Incorrect option');
-    }
-    if (correct) marked = true;
-    row.append(...button.childNodes);
-    choices.append(row);
-  }
-  form.replaceWith(choices);
-  return marked;
-}
-
-function schedule(grade: Grade) {
-  const days = Math.round((Date.parse(grade.nextReviewAt ?? '') - Date.now()) / 86400000);
-  if (days > 0) return `Next review in ${days} ${days === 1 ? 'day' : 'days'}`;
-  return grade.outcome === 'incorrect' || days <= 0 ? 'Coming back soon' : 'Review saved';
-}
-
 function renderGrade(grade: Grade, turn?: Review, forgot = false) {
   status.textContent = '';
   if (turn) remember(turn, grade.nextReview);
   answered.add(gradeKey(grade));
   current = undefined;
-  const next = grade.nextReview;
-  card.querySelector('.previous')?.remove();
-  const marked = turn?.question.type === 'mc' && markChoices(turn, grade);
-  if (!turn) {
-    card.replaceChildren();
-    if (grade.reviewTitle) card.append(element('header', reviewHeader(grade.reviewTitle)));
-  } else if (turn.question.type !== 'mc') card.querySelector('form')?.remove();
-  const { outcome, expected, showExpected } = reviewDisplay(grade, forgot);
+  const { outcome, explanation } = reviewDisplay(grade, forgot);
   const line = element('div');
   line.className = 'outcome';
   const heading = element('h3');
   if (outcome === 'correct') heading.append(element('span', '✓'), ' Correct');
-  else heading.textContent = outcome === 'review' ? '↺ Marked for review' : '× Incorrect';
+  else heading.textContent = outcome === 'review' ? "Marked as I don't remember" : '✕ Incorrect';
   heading.dataset.outcome = outcome;
   line.append(heading);
-  if (turn?.stage === 'question' || (!turn && (grade.nextReviewAt || next?.stage === 'question'))) {
-    line.append(element('small', schedule(grade)));
-  }
   if (grade.assisted) line.append(element('small', 'Assisted · No credit'));
-  card.append(line);
-  const feedback = grade.feedback?.trim();
-  const prefix = feedback?.match(
-    /^(correct|incorrect|marked for review)(?:\p{P}*[ \t]*(?=\r?\n|$)|[.!?…]+(?=\s))/iu,
-  );
-  const label = outcome === 'review' ? 'marked for review' : outcome;
-  const explanation =
-    prefix?.[1].toLowerCase() === label ? feedback?.slice(prefix[0].length).trim() : feedback;
-  const solution = grade.solution?.trim();
-  const explanations = new Set([explanation, solution === feedback ? undefined : solution]);
-  for (const text of explanations) {
-    if (text && text !== expected?.trim()) card.append(rich('p', text));
-  }
-  if (!marked && expected && showExpected) {
-    const block = element('div');
-    block.className = 'expected';
-    block.append(element('small', 'Expected answer'), rich('p', expected));
-    card.append(block);
-  }
+  card.replaceChildren(line);
+  if (explanation) card.append(rich('p', explanation));
 }
 
 function receipt(grade: Grade, turn?: Review, forgot = false) {

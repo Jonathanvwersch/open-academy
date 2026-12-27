@@ -10,7 +10,7 @@ export function explanationTests() {
     rubric: [{ id: 'r1', criterion: 'Counts three steps' }],
   };
 
-  test('a failed review check keeps explanation feedback alongside the unanswered next question', async ({
+  test('a failed review check keeps the explanation receipt alongside the unanswered next question', async ({
     page,
   }) => {
     const turn = { ...review, question: explanation };
@@ -36,11 +36,11 @@ export function explanationTests() {
       question: nextQuestion,
       target: lapseResult.target,
     });
-    await expect(frame.locator('.previous header')).toHaveText('Review: Addition');
+    await expect(frame.locator('.previous header')).toHaveCount(0);
     await expect(frame.locator('.question header')).toContainText('Review: Arithmetic');
     await expect(frame.getByText('✓ Correct')).toBeVisible();
     await expect(frame.locator('.expected')).toHaveCount(0);
-    await expect(frame.getByText(feedback)).toBeVisible();
+    await expect(frame.getByText(feedback)).toHaveCount(0);
     await expect(frame.getByText(solution)).toBeVisible();
     await expect(frame.getByText(nextQuestion.prompt)).toBeVisible();
     await expect(button('Submit')).toBeEnabled();
@@ -74,7 +74,7 @@ export function explanationTests() {
     await expect(button("I don't remember")).toBeDisabled();
   });
 
-  test('forgotten explanations reveal the exemplar and solution in place', async ({ page }) => {
+  test('forgotten explanations prefer the solution over the exemplar', async ({ page }) => {
     const { frame, button, calls } = await mount(
       page,
       'review',
@@ -84,8 +84,8 @@ export function explanationTests() {
       },
     );
     await button("I don't remember").click();
-    await expect(frame.getByText('↺ Marked for review')).toBeVisible();
-    await expect(frame.locator('.expected')).toContainText('Five');
+    await expect(frame.getByText("Marked as I don't remember")).toBeVisible();
+    await expect(frame.locator('.expected')).toHaveCount(0);
     await expect(frame.getByText(solution)).toBeVisible();
     await expect.poll(calls).toEqual([submission(review.target, { dontRemember: true })]);
   });
