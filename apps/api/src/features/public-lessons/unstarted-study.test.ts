@@ -285,11 +285,14 @@ function enrolledLearner() {
 async function openClient({
   diagnostic,
   drafts = [],
+  duePrivateLessons,
+  learner = unstartedLearner(diagnostic),
 }: {
   diagnostic?: typeof openDiagnostic;
   drafts?: ListedStudyDraft[];
+  duePrivateLessons?: StudyAccess['duePrivateLessons'];
+  learner?: EngineLearner;
 }) {
-  const learner = unstartedLearner(diagnostic);
   const access = {
     learner: () => learner,
     activeQuiz: async () => undefined,
@@ -297,6 +300,7 @@ async function openClient({
       throw new Error('unused');
     },
     listDrafts: async () => drafts,
+    duePrivateLessons,
   } satisfies StudyAccess;
   const server = createPublicLessonsMcp(() => fixture, {
     origin: 'https://academy.example',
@@ -341,6 +345,55 @@ test('an edit after publishing is an unpublished revision', async () => {
       next: 'open_draft',
       arguments: { id: draftId },
     });
+  } finally {
+    await client.close();
+  }
+});
+
+test('reviews keep the oldest due handoff when an unstarted learner has a saved draft', async () => {
+  const learner = unstartedLearner();
+  const id = '33333333-3333-4333-8333-333333333333';
+  const topic = {
+    conceptId: 'vectors',
+    title: 'Vector basics',
+    due: true,
+    dueInDays: -1,
+    kinds: ['conceptual'],
+    dueAt: '2026-06-02T12:00:00Z',
+  };
+  learner.reviews = async () => ok({ dueNow: 1, topics: [topic], upcoming: [] });
+  learner.dueReviewCount = async () => ok({ dueNow: 1 });
+  const client = await openClient({
+    learner,
+    drafts: [unpublishedDraft],
+    duePrivateLessons: async () => [
+      {
+        id,
+        title: 'Scale maps',
+        revision: 1,
+        dueAt: '2026-06-01T12:00:00Z',
+        overdue: true,
+        next: 'open_draft',
+        arguments: { id },
+      },
+    ],
+  });
+  try {
+    const reviews = () => data(client, 'get_study_progress', { view: 'reviews' });
+    const lesson = await reviews();
+    expect(lesson.drafts).toContainEqual(expect.objectContaining({ id: draftId }));
+    expect(lesson).toMatchObject({ next: 'open_draft', arguments: { id } });
+    expect(lesson.nextStep).toContain('Scale maps');
+    expect(lesson.nextStep).toContain('open_draft');
+    expect(lesson.nextStep).toContain(id);
+    expect(lesson.nextStep).not.toContain(draftId);
+
+    topic.dueAt = '2026-05-31T12:00:00Z';
+    const course = await reviews();
+    expect(course).toMatchObject({ next: 'study_topic', arguments: { topicId: 'vectors' } });
+    expect(course.nextStep).toContain(topic.title);
+    expect(course.nextStep).toContain('study_topic');
+    expect(course.nextStep).not.toContain(draftId);
   } finally {
     await client.close();
   }

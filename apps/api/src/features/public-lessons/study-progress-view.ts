@@ -6,6 +6,7 @@ import type {
   TodayPayload,
 } from '@open-academy/engine/api';
 import { unknownCourseMessage } from '../../content/messages.js';
+import { earliestReview, skillReviewFields } from '../mcp-review-handoff.js';
 import {
   courseStudyHandoff,
   loadCourseNextLesson,
@@ -15,7 +16,7 @@ import {
   recommendedCatalogCourse,
 } from './next-lesson-handoff.js';
 import type { StudyAccess } from './study-activity.js';
-import { planNextStep, reviewsNextStep, skillReviewFields } from './study-reviews.js';
+import { planNextStep, reviewsNextStep } from './study-reviews.js';
 
 export type ProgressStatus = 'not_started' | 'enrolled' | 'active' | 'paused' | 'completed';
 type Suggestion = { id: string; title: string; reason: string };
@@ -124,11 +125,11 @@ export async function presentCourseProgress(
 export async function presentStudyProgress(
   learner: EngineLearner,
   view: StudyView,
-  duePrivateLessons?: StudyAccess['duePrivateLessons'],
+  access: Pick<StudyAccess, 'duePrivateLessons' | 'timeZone'> = {},
 ): Promise<EngineResult> {
   if (view === 'courses') return presentCourseProgress(learner);
   if (view === 'plan' || view === 'reviews') {
-    return presentReviewCount(learner, view, duePrivateLessons);
+    return presentReviewCount(learner, view, access);
   }
   const result = await {
     week: () => learner.planWeek(),
@@ -158,12 +159,12 @@ const genericNextStep = {
 async function presentReviewCount(
   learner: Pick<EngineLearner, 'today' | 'reviews' | 'dueReviewCount' | 'course'>,
   view: 'plan' | 'reviews',
-  loadPrivateLessons?: StudyAccess['duePrivateLessons'],
+  { duePrivateLessons, timeZone }: Pick<StudyAccess, 'duePrivateLessons' | 'timeZone'>,
 ) {
   const [result, due, privateLessons] = await Promise.all([
     view === 'plan' ? learner.today() : learner.reviews(),
     learner.dueReviewCount().catch(() => undefined),
-    loadPrivateLessons ? loadPrivateLessons() : Promise.resolve(undefined),
+    duePrivateLessons?.(),
   ]);
   if (result.status >= 400 || !isRecord(result.body)) return result;
   const count = due ? dueNow(due) : undefined;
@@ -193,6 +194,7 @@ async function presentReviewCount(
     };
   }
   const dueCount = (count ?? numberField(result.body, 'dueNow') ?? 0) + privateCount + skills.count;
+  const review = earliestReview(result.body, privateLessons, skills, timeZone);
   return {
     ...result,
     body: {
@@ -200,8 +202,8 @@ async function presentReviewCount(
       dueNow: dueCount,
       ...privateField,
       ...skills.fields,
-      nextStep: reviewsNextStep(dueCount, privateCount),
-      ...skills.handoff,
+      ...review,
+      nextStep: reviewsNextStep(dueCount, review?.nextStep),
     },
   };
 }

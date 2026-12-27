@@ -196,7 +196,7 @@ export function registerDraftTools(
   tool(
     'answer_private_lesson',
     'Answer a private lesson question',
-    'Use when grading an independent private lesson answer with learner consent to review. Returns correctness, feedback, due date and the next question or completion. Use the id, revision and attempt from open_draft or the latest question target. Show A/B/C/D once without duplicate prefixes. Pass the chosen letter or option ID. This schedules review. A wrong option keeps the same question. On repeat passes only, if the learner cannot remember, give one non-spoiling nudge if untried, then use dontRemember without option to reveal and advance. Follow the returned target until passComplete, then check nextLesson for a series. Reopen on conflict. Do not use when grading course lessons. Use submit_answer.',
+    'Use when grading an independent private lesson answer with learner consent to review. Returns correctness, feedback, due date and the next question or completion. Use the id, revision and attempt from open_draft or the latest question target. Show A/B/C/D once without duplicate prefixes. Pass the chosen letter or option ID. This schedules review. A wrong option keeps the same question. On repeat passes only, if the learner cannot remember, give one non-spoiling nudge if untried, then use dontRemember without option to reveal and advance. Follow the returned target until passComplete, then follow next for a due review or the next series lesson. Reopen on conflict. Do not use when grading course lessons. Use submit_answer.',
     z.strictObject({
       ...versionShape,
       attempt: z.int().positive().describe('Attempt from the current open_draft target.'),

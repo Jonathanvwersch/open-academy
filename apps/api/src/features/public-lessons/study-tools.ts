@@ -177,7 +177,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     }),
     idempotentUpdate,
     async (l, { view }) => {
-      const result = await presentStudyProgress(l, view, access.duePrivateLessons);
+      const result = await presentStudyProgress(l, view, access);
       const presented = view === 'skills' ? presentSkillMapResult(result) : result;
       const unstarted = await applyUnstartedStudy(l, view, presented, access.listDrafts);
       return view === 'reviews'

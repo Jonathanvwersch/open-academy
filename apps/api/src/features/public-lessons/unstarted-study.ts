@@ -187,18 +187,20 @@ function presentUnstartedBody(
   work: UnstartedWork,
 ): Record<string, unknown> {
   const due = dueCount(body);
-  const nextStep =
-    due > 0
-      ? `You have ${due} ${due === 1 ? 'review' : 'reviews'} due. ${unstartedNextStep(work)}`
-      : unstartedNextStep(work);
   const presented: Record<string, unknown> = {
     ...body,
     drafts: work.drafts,
     ...(work.diagnostic ? { diagnostic: work.diagnostic } : {}),
-    ...(isRecord(body.skillReviews) && dueCount(body.skillReviews) > 0
-      ? {}
-      : { nextStep, ...unstartedHandoff(work) }),
   };
+  const keepReview =
+    (view === 'reviews' && due > 0) ||
+    (isRecord(body.skillReviews) && dueCount(body.skillReviews) > 0);
+  if (!keepReview) {
+    const step = unstartedNextStep(work);
+    presented.nextStep =
+      due > 0 ? `You have ${due} ${due === 1 ? 'review' : 'reviews'} due. ${step}` : step;
+    Object.assign(presented, unstartedHandoff(work));
+  }
   if (view === 'plan') {
     presented.courseTitle = '';
     presented.unitTitle = '';
