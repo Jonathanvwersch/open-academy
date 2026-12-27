@@ -74,6 +74,7 @@ const receipt = z.object({
   assisted: z.boolean().optional().catch(undefined),
   dontRemember: z.boolean().optional().catch(undefined),
   attemptId: text,
+  reviewTitle: text,
   feedback: text,
   correctAnswer: text,
   solution: text,

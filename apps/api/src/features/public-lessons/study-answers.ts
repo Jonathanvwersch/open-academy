@@ -190,6 +190,8 @@ async function submitExercise(
     ...result,
     body: {
       ...feedback,
+      // A continuation supplies its own title, while reviewTitle stays with the receipt.
+      ...(feedback.reviewTitle ? { title: feedback.reviewTitle } : {}),
       saved: true,
       ...('dontRemember' in input ? { dontRemember: true } : {}),
       upNext: null,

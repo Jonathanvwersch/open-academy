@@ -44,6 +44,12 @@ test('submits the confirmed review target and option ids without changing author
 
 test('continues from the saved turn or refreshed retry target and never from a preview', () => {
   expect(gradedReview({ ...receipt, ...turn })).toEqual({ ...receipt, nextReview: turn });
+  expect(
+    gradedReview({ ...receipt, ...turn, reviewTitle: 'Vectors', title: 'Addition' }),
+  ).toMatchObject({
+    reviewTitle: 'Vectors',
+    nextReview: { title: 'Addition' },
+  });
   const retry = { ...target, expectedAttempt: 2 };
   expect(
     gradedReview({ ...turn, target: retry, outcome: 'incorrect', retryAllowed: true }),

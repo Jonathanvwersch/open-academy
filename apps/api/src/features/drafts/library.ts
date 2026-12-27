@@ -62,6 +62,7 @@ function privateLessonTurn(
     const { prompt, options } = lesson.questions[index + offset];
     const choices = privateLessonChoices(options);
     return {
+      title: lesson.title,
       question: { prompt, options: choices.map((choice) => choice.text), choices },
       target: { id, revision, attempt: attempt + offset },
     };
@@ -157,7 +158,6 @@ export function draftLibrary({
       id,
       revision: draft.revision,
       kind: draft.kind,
-      title: lesson.title,
       objective: lesson.objective,
       series: lesson.series,
       diagnosticId: lesson.diagnosticId,
@@ -289,6 +289,7 @@ export function draftLibrary({
         .returning({ id: courseDrafts.id });
       if (!changed.length) throw new DraftError('The question has changed. Reopen this lesson.');
       const grade = {
+        title: lesson.title,
         id,
         revision,
         correct,

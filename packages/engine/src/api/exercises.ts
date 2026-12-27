@@ -1,6 +1,7 @@
 export interface ClientExercise {
   id: string;
   concept: string;
+  conceptTitle?: string;
   type: string;
   multi?: boolean;
   lesson_only?: boolean;
@@ -28,6 +29,7 @@ export interface RubricFeedbackItem {
 
 export interface AttemptResponse extends Record<string, unknown> {
   activityCompleted?: boolean;
+  reviewTitle?: string;
   answerOptions?: AnswerOptions;
   attemptId?: string;
   attemptNo?: number;

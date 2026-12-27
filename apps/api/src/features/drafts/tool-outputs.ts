@@ -23,7 +23,9 @@ const turn = {
   attempt: z.number(),
   question,
   target,
-  upNext: z.object({ question, target, canPresentWhileSaving: z.boolean() }).nullable(),
+  upNext: z
+    .object({ title: z.string(), question, target, canPresentWhileSaving: z.boolean() })
+    .nullable(),
   next: z.literal('answer_private_lesson'),
 };
 const files = z
@@ -34,6 +36,7 @@ const entrySkills = z.array(
   z.object({ skill: z.string(), topicId: z.string().optional(), courseId: z.string().optional() }),
 );
 const grade = {
+  title: z.string(),
   ...version,
   correctAnswer: z.string().optional(),
   retry: z.boolean().optional(),

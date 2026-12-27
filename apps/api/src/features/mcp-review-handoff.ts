@@ -3,7 +3,7 @@ import type { ReviewsPayload } from '@open-academy/engine/api';
 
 type SkillReviews = {
   dueNow: number;
-  queue: Array<{ dueOn: string; diagnosticId: string; skillId: string }>;
+  queue: Array<{ label: string; dueOn: string; diagnosticId: string; skillId: string }>;
 };
 
 export function skillReviewFields(result: EngineResult | undefined, body: Record<string, unknown>) {
@@ -20,7 +20,13 @@ export function skillReviewFields(result: EngineResult | undefined, body: Record
   return {
     count: skillReviews.dueNow,
     dueOn: first?.dueOn,
-    fields: { skillReviews, ...(upcoming ? { upcoming } : {}) },
+    fields: {
+      skillReviews: {
+        ...skillReviews,
+        queue: skillReviews.queue.map((item) => ({ ...item, title: item.label })),
+      },
+      ...(upcoming ? { upcoming } : {}),
+    },
     handoff: first
       ? {
           next: 'read_skill_map',

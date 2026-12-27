@@ -60,6 +60,11 @@ for (const transparent of [false, true]) {
   });
 }
 
+test('Review falls back to the stage when the topic is unavailable', async ({ page }) => {
+  const { frame } = await mount(page, 'review', { ...review, title: null });
+  await expect(frame.locator('header span').first()).toHaveText('Review');
+});
+
 for (const format of ['structured', 'wrapped', 'direct']) {
   test(`Review reveals a lapse immediately with ${format} content`, async ({ page }) => {
     const reply =
@@ -76,7 +81,7 @@ for (const format of ['structured', 'wrapped', 'direct']) {
     const { frame, button, calls, notify } = await mount(page, 'review', review, {
       replies: [{ result: reply }],
     });
-    await expect(frame.locator('header')).toContainText('Review · Addition');
+    await expect(frame.locator('header')).toContainText('Review: Addition');
     await expect(frame.locator('header')).toContainText('1 / 3');
     await expect(frame.getByRole('progressbar')).toHaveCSS('height', '2px');
     await expect(frame.getByText(solution)).toHaveCount(0);
@@ -243,9 +248,19 @@ for (const width of [600, 320]) {
     await expect(frame.getByRole('heading')).toHaveText(question.prompt);
     await expect(frame.locator('main')).toHaveCSS('border-top-width', '1px');
     const target = { ...review.target, exerciseId: nextQuestion.id, expectedAttempt: 1 };
-    await notify({ ...review, ...grade, question: nextQuestion, questionNumber: 2, target });
+    await notify({
+      ...review,
+      ...grade,
+      reviewTitle: 'Addition',
+      title: 'Arithmetic',
+      question: nextQuestion,
+      questionNumber: 2,
+      target,
+    });
     const previous = frame.locator('.previous');
     const active = frame.locator('.question');
+    await expect(previous.locator('header')).toHaveText('Review: Addition');
+    await expect(active.locator('header span').first()).toHaveText('Review: Arithmetic');
     await expect(previous.locator('h3, p')).toHaveText(['✓ Correct', solution, 'Five']);
     await expect(previous.getByText('Expected answer')).toBeVisible();
     await expect(frame.getByText('Answer saved')).toHaveCount(0);

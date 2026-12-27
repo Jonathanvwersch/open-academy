@@ -33,6 +33,9 @@ export async function sessionQuestionTurn(
   const question = current.body as ClientExercise;
   const explainIt =
     kind === 'learn' && progress.lessonRunnerContinued && question.type === 'explain';
+  function reviewTitle(row: SessionActivity, exercise: ClientExercise) {
+    return exercise.conceptTitle?.trim() || row.conceptTitle;
+  }
   function target(row: SessionActivity, id: string) {
     return {
       kind: explainIt ? 'explain_it' : 'exercise',
@@ -49,7 +52,7 @@ export async function sessionQuestionTurn(
       sessionId,
       activityId,
       conceptId: activity.conceptId,
-      title: activity.conceptTitle,
+      title: kind === 'review' ? reviewTitle(activity, question) : activity.conceptTitle,
       ...(kind === 'review'
         ? {
             questionNumber: activity.exerciseIds.indexOf(exerciseId) + 1,
@@ -65,6 +68,11 @@ export async function sessionQuestionTurn(
       upNext:
         upcoming && upcoming.status < 400 && upcomingId && upcomingActivity
           ? {
+              ...(kind === 'review'
+                ? {
+                    title: reviewTitle(upcomingActivity, upcoming.body as ClientExercise),
+                  }
+                : {}),
               question: upcoming.body,
               target: target(upcomingActivity, upcomingId),
               canPresentWhileSaving:

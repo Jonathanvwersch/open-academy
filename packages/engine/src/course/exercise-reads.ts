@@ -9,6 +9,9 @@ export function readExercise(request: EngineRequest, id: string): EngineResult {
     return respond({ error: 'Template exercises are only available through a lesson run.' }, 400);
   }
   return exercise
-    ? respond(serializeExercise(exercise, request.userId))
+    ? respond({
+        ...serializeExercise(exercise, request.userId),
+        conceptTitle: request.content.conceptsById.get(exercise.concept)?.title,
+      })
     : respond({ error: 'Exercise not found' }, 404);
 }

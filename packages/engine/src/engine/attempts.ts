@@ -169,6 +169,9 @@ async function finishExerciseAttempt(
   return respond({
     ...resultForResponse,
     ...attempt,
+    ...(prepared.activity?.kind === 'review'
+      ? { reviewTitle: request.content.conceptsById.get(exercise.concept)?.title }
+      : {}),
     ...(review ? { correctAnswer: correctAnswerDisplay(exercise) } : {}),
     ...(card ? { nextReviewAt: card.dueAt.toISOString() } : {}),
     ...(step ? { step } : {}),
