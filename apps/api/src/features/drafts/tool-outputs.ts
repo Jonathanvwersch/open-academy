@@ -116,12 +116,12 @@ export const draftOutputs = {
       question: z.null(),
       upNext: z.null(),
       passComplete: z.literal(true),
-      next: z.enum(['open_draft', 'study_topic', 'read_skill_map']).nullable(),
+      next: z.enum(['open_draft', 'get_next_activity', 'read_skill_map']).nullable(),
       nextStep: nextStep.optional(),
       arguments: z
         .union([
           z.object({ id: z.string() }),
-          z.object({ topicId: z.string() }),
+          z.object({ reviewNow: z.literal(true), reviewTopicId: z.string() }),
           z.object({ diagnosticId: z.string() }),
         ])
         .optional(),

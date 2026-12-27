@@ -73,6 +73,7 @@ export async function createSession(
     budgetMinutes?: number;
     focusConceptId?: Id;
     requestedReviews?: true;
+    reviewTopicId?: string;
     publishedStudy?: { replacesSessionId?: string };
   },
   reads: {
@@ -159,7 +160,13 @@ export async function createSession(
     for (const session of existing) {
       if (!(session.plan as { requestedReviews?: boolean } | null)?.requestedReviews) continue;
       const activities = await store.listActivities(learnerId, { sessionIds: [session.id] });
-      if (activities.some((row) => row.status === 'planned' || row.status === 'in_progress'))
+      if (
+        activities.some(
+          (row) =>
+            (!input.reviewTopicId || row.conceptId === input.reviewTopicId) &&
+            (row.status === 'planned' || row.status === 'in_progress'),
+        )
+      )
         return {
           kind: 'created' as const,
           session: {
@@ -173,7 +180,7 @@ export async function createSession(
     }
   }
   let plan = input.requestedReviews
-    ? requestedReviewPlan(state, index, now)
+    ? requestedReviewPlan(state, index, now, input.reviewTopicId)
     : planSession(state, index, now, budgetMinutes, sessionKind, undefined, undefined, {
         focusConceptId: input.focusConceptId,
       });
@@ -247,7 +254,12 @@ export async function createSession(
   return { kind: 'created' as const, session: { ...session, userId: learnerId, activities } };
 }
 
-function requestedReviewPlan(state: SchedulerState, content: ContentIndex, now: Date) {
+function requestedReviewPlan(
+  state: SchedulerState,
+  content: ContentIndex,
+  now: Date,
+  topicId?: string,
+) {
   const reviewState = { ...state, focusSubjectId: undefined };
   const due = collectDueReviewCards(reviewState, content, now, undefined, new Set());
   const byDueDate = [...due.entries()].sort(
@@ -257,6 +269,7 @@ function requestedReviewPlan(state: SchedulerState, content: ContentIndex, now: 
       left[0].localeCompare(right[0]),
   );
   for (const [conceptId, cards] of byDueDate) {
+    if (topicId && conceptId !== topicId) continue;
     const activity = buildReviewActivityForConcept(reviewState, content, now, conceptId, cards);
     if (activity) return { activities: [activity], reasons: [activity.reason] };
   }

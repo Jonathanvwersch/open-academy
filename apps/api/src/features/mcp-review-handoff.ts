@@ -62,8 +62,8 @@ export function earliestReview(
     };
   }
   return {
-    next: 'study_topic',
-    arguments: { topicId: first.conceptId },
-    nextStep: `Review ${title} with study_topic using topicId ${first.conceptId}.`,
+    next: 'get_next_activity',
+    arguments: { reviewNow: true, reviewTopicId: first.conceptId },
+    nextStep: `Review ${title} with get_next_activity using reviewNow and reviewTopicId ${first.conceptId}. If reviews are paused, ask before starting.`,
   };
 }

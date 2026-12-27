@@ -180,3 +180,28 @@ it('resumes an attempted review ahead of another queued review during quiet hour
     body: { id: session.id, reviewActivityId: attemptedReview.id },
   });
 });
+
+it('targets a due topic without resuming an unrelated open review', async () => {
+  const { learner, store, userId, session } = await fixture();
+  const due = new Date('2026-03-07T15:00:00Z');
+  await store.insertReviewCard(userId, {
+    conceptId: 'supervised-learning',
+    dimension: 'conceptual',
+    fsrs: newReviewCard(due),
+    dueAt: due,
+    lastReviewAt: null,
+    reps: 0,
+    lapses: 0,
+  });
+  const start = (reviewTopicId: string) =>
+    learner().createSession({ body: { requestedReviews: true, reviewTopicId } });
+  const requested = await start('supervised-learning');
+  expect(requested.status).toBe(201);
+  const { id } = requested.body as { id: string };
+  expect(id).not.toBe(session.id);
+  expect(await store.listActivities(userId, { sessionIds: [id] })).toMatchObject([
+    { kind: 'review', conceptId: 'supervised-learning' },
+  ]);
+  expect((await start('supervised-learning')).body).toMatchObject({ id });
+  expect((await start('derivatives')).status).toBe(409);
+});

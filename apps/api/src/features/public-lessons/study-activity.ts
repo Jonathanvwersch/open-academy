@@ -136,6 +136,7 @@ export async function nextActivity(
   selectedSessionId?: string,
   lessonMode: 'teach' | 'check' = 'teach',
   reviewNow = false,
+  reviewTopicId?: string,
 ): Promise<EngineResult> {
   const learner = access.learner();
   const quizId = await access.activeQuiz();
@@ -145,7 +146,7 @@ export async function nextActivity(
   }
   const started = reviewNow
     ? await learner.createSession({
-        body: { requestedReviews: true, reviewFromSessionId: selectedSessionId },
+        body: { requestedReviews: true, reviewFromSessionId: selectedSessionId, reviewTopicId },
       })
     : await learner.createSession({
         body: {},

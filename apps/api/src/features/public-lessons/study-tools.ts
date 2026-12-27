@@ -212,7 +212,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'get_next_activity',
     'Continue studying',
-    `Use when starting planned study or resuming a session. Returns the current stage, question or next action. Do not use when opening a standalone topic or private lesson. Use study_topic or open_draft. This can open a lesson, replace stale questions or close a passed activity. Set reviewNow only on an explicit request to review during a pause. Teach with get_current_lesson first. Set lessonMode to check only when the learner is ready or asks to skip ahead. Follow the returned stage and next action. Use advance_activity for a finished stage and submit_answer for a response. ${explainGuidance}`,
+    `Use when starting planned study or resuming a session. Returns the current stage, question or next action. Do not use when opening a standalone topic or private lesson. Use study_topic or open_draft. This can open a lesson, replace stale questions or close a passed activity. Use reviewNow for due reviews. During a pause, wait for an explicit request. Teach with get_current_lesson first. Set lessonMode to check only when the learner is ready or asks to skip ahead. Follow the returned stage and next action. Use advance_activity for a finished stage and submit_answer for a response. ${explainGuidance}`,
     z.strictObject({
       sessionId: rowId
         .optional()
@@ -223,15 +223,21 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
       reviewNow: z
         .literal(true)
         .optional()
-        .describe('Only when the learner explicitly asks to review now despite a pause.'),
+        .describe('Start a due review. During a pause, ask first.'),
+      reviewTopicId: id
+        .optional()
+        .describe('With reviewNow, open this due topic from the review handoff.'),
     }),
     update,
-    async (l, { sessionId, lessonMode, reviewNow }) => {
+    async (l, { sessionId, lessonMode, reviewNow, reviewTopicId }) => {
+      if (reviewTopicId && !reviewNow)
+        return { status: 400, body: { error: 'Set reviewNow to review a specific topic.' } };
       const turn = await nextActivity(
         { ...access, learner: () => l },
         sessionId,
         lessonMode,
         reviewNow,
+        reviewTopicId,
       );
       if (
         !sessionId &&

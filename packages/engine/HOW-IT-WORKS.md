@@ -176,6 +176,7 @@ Rules that apply to the whole plan:
 
 - **Lessons replace reviews.** A planned lesson can practise a due topic enough to move its due date past today. Then the planner does not add a separate review for that topic. **[MA]**
 - A learner can pause automatic reviews until a time or during recurring local quiet hours. The planner defers regular and multistep reviews. Review cards keep their due dates. A learner can continue a review they already answered in, or choose to review during a pause. **[Ours]**
+- A learner can request a review for one due topic. The planner resumes an open review for that topic or selects eligible questions for it. If none are available, it reports that no questions are due. **[Ours]**
 - **Early reviews.** The planner can add a review that is not yet due, but only if it covers 2 or more due topics that nothing else covers. **[MA]** (the number 2 is ours)
 - **Mixed reviews.** The planner puts reviews into groups of up to 3 topics, taken in turn from each course. **[MA]** (the number 3 is ours)
 - **Size.** A session has at most 6 activities. **[Ours]**

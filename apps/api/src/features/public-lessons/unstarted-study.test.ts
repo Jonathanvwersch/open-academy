@@ -390,9 +390,12 @@ test('reviews keep the oldest due handoff when an unstarted learner has a saved 
 
     topic.dueAt = '2026-05-31T12:00:00Z';
     const course = await reviews();
-    expect(course).toMatchObject({ next: 'study_topic', arguments: { topicId: 'vectors' } });
+    expect(course).toMatchObject({
+      next: 'get_next_activity',
+      arguments: { reviewNow: true, reviewTopicId: 'vectors' },
+    });
     expect(course.nextStep).toContain(topic.title);
-    expect(course.nextStep).toContain('study_topic');
+    expect(course.nextStep).toContain('get_next_activity');
     expect(course.nextStep).not.toContain(draftId);
   } finally {
     await client.close();

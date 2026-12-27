@@ -214,10 +214,16 @@ test('private passes choose the oldest due work ahead of saved series lessons', 
     const topicReview = await completePrivatePass(client, third.id);
     expect(topicReview).toMatchObject({
       passComplete: true,
-      next: 'study_topic',
-      arguments: { topicId: 'vectors' },
+      next: 'get_next_activity',
+      arguments: { reviewNow: true, reviewTopicId: 'vectors' },
     });
-    expect(topicReview.nextStep).toContain('study_topic');
+    expect(topicReview.nextStep).toContain('get_next_activity');
+    const turn = await data(client, topicReview.next, topicReview.arguments);
+    expect(turn).toMatchObject({
+      stage: 'question',
+      conceptId: 'vectors',
+      target: { mode: 'review' },
+    });
     expect(topicReview.nextStep).not.toContain(saved.id);
     expect(topicReview.nextStep).not.toMatch(/[:—]/);
   } finally {

@@ -98,6 +98,7 @@ async function createSessionRequest(
       kind: z.enum(['weekday', 'saturday', 'sunday', 'custom']).optional(),
       requestedReviews: z.literal(true).optional(),
       reviewFromSessionId: z.uuid().optional(),
+      reviewTopicId: z.string().min(1).optional(),
       budgetMinutes: z.number().int().positive().max(600).optional(),
       focusConceptId: z.string().optional(),
       standaloneTopic: z.string().min(1).optional(),
@@ -111,7 +112,11 @@ async function createSessionRequest(
   if (body.data.standaloneTopic)
     return standaloneSession(request, body.data.standaloneTopic, body.data.returnCourse);
   if (body.data.requestedReviews) {
-    const review = await existingReview(request, body.data.reviewFromSessionId);
+    const review = await existingReview(
+      request,
+      body.data.reviewFromSessionId,
+      body.data.reviewTopicId,
+    );
     if (review) return review;
   }
   const user = await repo.user();
@@ -154,7 +159,7 @@ async function createSessionRequest(
     : respond({ error: outcome.error }, outcome.kind === 'not_found' ? 404 : 409);
 }
 
-async function existingReview(request: EngineRequest, selectedId?: string) {
+async function existingReview(request: EngineRequest, selectedId?: string, topicId?: string) {
   const sessionId = selectedId ?? (await request.repo.activeSession(request.now()))?.id;
   if (!sessionId) return;
   const result = await sessionById(request, sessionId);
@@ -164,6 +169,7 @@ async function existingReview(request: EngineRequest, selectedId?: string) {
   const openReviews = session.activities.filter(
     (row) =>
       isScheduledReview(row) &&
+      (!topicId || row.conceptId === topicId) &&
       (row.status === 'in_progress' || row.status === 'planned') &&
       (row.id === session.current.activityId || session.current.openableIds.includes(row.id)),
   );
