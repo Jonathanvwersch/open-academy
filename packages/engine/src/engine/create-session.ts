@@ -169,7 +169,9 @@ async function existingReview(request: EngineRequest, selectedId?: string, topic
   const openReviews = session.activities.filter(
     (row) =>
       isScheduledReview(row) &&
-      (!topicId || row.conceptId === topicId) &&
+      (!topicId ||
+        row.conceptId === topicId ||
+        row.reviewTopics?.some((topic) => topic.conceptId === topicId)) &&
       (row.status === 'in_progress' || row.status === 'planned') &&
       (row.id === session.current.activityId || session.current.openableIds.includes(row.id)),
   );

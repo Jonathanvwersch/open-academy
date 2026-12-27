@@ -3,7 +3,7 @@ import type { ReviewsPayload } from '@open-academy/engine/api';
 
 type SkillReviews = {
   dueNow: number;
-  queue: Array<{ dueOn: string; diagnosticId: string }>;
+  queue: Array<{ dueOn: string; diagnosticId: string; skillId: string }>;
 };
 
 export function skillReviewFields(result: EngineResult | undefined, body: Record<string, unknown>) {
@@ -25,8 +25,7 @@ export function skillReviewFields(result: EngineResult | undefined, body: Record
       ? {
           next: 'read_skill_map',
           arguments: { diagnosticId: first.diagnosticId },
-          nextStep:
-            'Open the first due skill with read_skill_map. Ask a review question and save the answer with update_skill_evidence using phase review.',
+          nextStep: `Open the map with read_skill_map. Ask a review question for skill ${first.skillId} and save the answer with update_skill_evidence using phase review.`,
         }
       : undefined,
   };

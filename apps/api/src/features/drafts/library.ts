@@ -310,21 +310,26 @@ export function draftLibrary({
       if (!finished)
         return { ...answered, ...privateLessonTurn(lesson, id, revision, attempt + 1) };
 
+      // The pass is saved. A failed suggestion read must not make the answer look retryable.
       const study = learner?.();
       const [lessons, reviews, due] = await Promise.all([
-        duePrivateLessons(db, userId, now(), timeZone),
+        duePrivateLessons(db, userId, now(), timeZone).catch(() => []),
         study?.reviews().catch(() => undefined),
         study?.dueReviewCount().catch(() => undefined),
       ]);
       const review = earliestReview(reviews?.body, lessons, skillReviewFields(due, {}), timeZone);
+      const seriesLessons =
+        !review && lesson.series
+          ? await loadSeriesLessons(db, userId, lesson.series.id).catch(() => undefined)
+          : undefined;
       const guidance =
         review ??
-        (lesson.series
+        (lesson.series && seriesLessons
           ? seriesPassGuidance({
               passHadLapse,
               currentId: id,
               series: lesson.series,
-              lessons: await loadSeriesLessons(db, userId, lesson.series.id),
+              lessons: seriesLessons,
             })
           : { next: null });
       return { ...answered, question: null, upNext: null, passComplete: true, ...guidance };

@@ -13,6 +13,7 @@ import type { FlowStore } from '../store/flow-store.js';
 import type { Activity, Session, SessionStore } from '../store/session-store.js';
 import { withReviewTopics } from './home-plan.js';
 import { buildReviewActivityForConcept, collectDueReviewCards } from './review-candidates.js';
+import { attemptedExerciseIdsByActivity, reviewTopicsForActivity } from './review-topics.js';
 import { separateStudyPlan } from './scheduled-study.js';
 import { planSession, replan } from './scheduler.js';
 import { type SessionPreferences, sessionBudget } from './session-budget.js';
@@ -160,11 +161,28 @@ export async function createSession(
     for (const session of existing) {
       if (!(session.plan as { requestedReviews?: boolean } | null)?.requestedReviews) continue;
       const activities = await store.listActivities(learnerId, { sessionIds: [session.id] });
+      const open = activities.filter(
+        (row) => row.status === 'planned' || row.status === 'in_progress',
+      );
+      const mixedIds = open
+        .filter((row) => row.kind === 'review' && !row.conceptId && row.status === 'in_progress')
+        .map((row) => row.id);
+      const attempted =
+        input.reviewTopicId && mixedIds.length
+          ? attemptedExerciseIdsByActivity(
+              await store.listAttempts(learnerId, { activityIds: mixedIds }),
+            )
+          : undefined;
       if (
-        activities.some(
+        open.some(
           (row) =>
-            (!input.reviewTopicId || row.conceptId === input.reviewTopicId) &&
-            (row.status === 'planned' || row.status === 'in_progress'),
+            !input.reviewTopicId ||
+            row.conceptId === input.reviewTopicId ||
+            (row.kind === 'review' &&
+              !row.conceptId &&
+              reviewTopicsForActivity(row, index, attempted?.get(row.id)).some(
+                (topic) => topic.conceptId === input.reviewTopicId,
+              )),
         )
       )
         return {

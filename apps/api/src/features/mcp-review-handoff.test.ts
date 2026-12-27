@@ -4,7 +4,7 @@ import { earliestReview, skillReviewFields } from './mcp-review-handoff.js';
 test('skill reviews use the learner’s local day and lose to earlier private reviews', () => {
   const skillReviews = {
     dueNow: 1,
-    queue: [{ dueOn: '2026-06-02', diagnosticId: 'map' }],
+    queue: [{ dueOn: '2026-06-02', diagnosticId: 'map', skillId: 'read-scale' }],
   };
   const skills = skillReviewFields({ status: 200, body: { skillReviews } }, {});
   const lessons = [
@@ -15,6 +15,7 @@ test('skill reviews use the learner’s local day and lose to earlier private re
   expect(earliestReview(body, lessons, skills, 'Europe/Amsterdam')).toMatchObject({
     next: 'read_skill_map',
     arguments: { diagnosticId: 'map' },
+    nextStep: expect.stringContaining('skill read-scale'),
   });
   expect(earliestReview(body, lessons, skills, 'UTC')).toMatchObject({
     next: 'open_draft',
