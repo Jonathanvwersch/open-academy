@@ -25,9 +25,10 @@ export async function sessionQuestionTurn(
           .find((id) => !progress?.completedExerciseIds?.includes(id));
   const upcomingActivity = sameActivityExerciseId ? activity : nextReview;
   const upcomingId = sameActivityExerciseId ?? nextReview?.exerciseId;
+  const load = (id: string) => learner.exercise({ id, includeConceptTitle: kind === 'review' });
   const [current, upcoming] = await Promise.all([
-    learner.exercise({ id: exerciseId }),
-    upcomingId && learner.exercise({ id: upcomingId }).catch(() => undefined),
+    load(exerciseId),
+    upcomingId && load(upcomingId).catch(() => undefined),
   ]);
   if (current.status >= 400) return current;
   const question = current.body as ClientExercise;

@@ -93,6 +93,7 @@ test('course progress, partial settings and saved lessons follow the authorized 
     const preview = await data(x, 'open_draft', { id: saved.id });
     expect(preview.question.correctIndex).toBeUndefined();
     expect(preview.upNext).toEqual({
+      title: 'Drawing a scale map',
       target: { ...saved, attempt: 2 },
       question: {
         prompt: 'At 1:100, how far does 3 cm represent?',
