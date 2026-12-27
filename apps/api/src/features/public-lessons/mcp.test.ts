@@ -57,7 +57,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       await client.connect(transport);
       expect(client.getInstructions()).toContain('answer immediately without tools');
       expect(client.getInstructions()).toContain(
-        'Only for huge umbrella disciplines like math or computer science, ask one question to narrow the goal.',
+        'Narrow only huge fields like math or computer science with one question.',
       );
       expect(client.getInstructions()).toContain('Keep quick sessions in chat by default');
       expect(client.getInstructions()).toContain('guest study connection can save course drafts');

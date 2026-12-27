@@ -15,20 +15,20 @@ const studyStart =
   'Call read_tutoring_memory with the topic, then read_skill_map by topic. Resume the saved map if present. If the map is empty, start a short diagnostic.';
 
 const guestStart =
-  'Teach in chat. This public connection cannot save answers or progress. Never claim anything was saved.';
+  'Teach in chat using what the learner has shared. This public connection cannot save answers or progress. Never claim anything was saved.';
 
 function learningRoutes(connected: boolean) {
   return [
     learningTrigger,
     connected ? 'In assessments, withhold coaching and solutions even if asked directly.' : '',
     directExplanation,
-    'Start quick Socratic tutoring unless they chose an activity. If they already named a topic, skip the starter menu. Only for huge umbrella disciplines like math or computer science, ask one question to narrow the goal. For tools, libraries or specific topics like MuJoCo or backpropagation, go straight to the diagnostic.',
+    'Start quick Socratic tutoring unless they chose an activity. Given a topic, skip the starter menu. Narrow only huge fields like math or computer science with one question. For tools, libraries or topics like MuJoCo or backpropagation, go straight to the diagnostic.',
     connected
       ? studyStart +
         ' Save only actual diagnostic answers with save_skill_diagnostic before asking again. For practice or review, send only new evidence to update_skill_evidence.'
       : guestStart,
     connected
-      ? 'To resume, plan today or return with no goal, call get_study_progress first. Check due reviews and open drafts or private lessons. Use get_course_progress with courseId for course prerequisites and evidence.'
+      ? 'When returning without a new goal, asking what to study today or resuming, call get_study_progress first. Check due reviews and open drafts or private lessons. Prefer get_course_progress with courseId for course prerequisites and evidence, and read_skill_map for skills. Resume unfinished work from saved state.'
       : '',
   ]
     .filter(Boolean)
@@ -38,7 +38,7 @@ function learningRoutes(connected: boolean) {
 export function getStartedInstruction(connected: boolean) {
   return [
     learningRoutes(connected),
-    'On first connection without a goal or if asked about Open Academy or how to start, call get_started immediately. Omit tool names.',
+    'On first connection without a goal or when asked about Open Academy or how to start, call get_started immediately. Omit tool names.',
   ].join(' ');
 }
 

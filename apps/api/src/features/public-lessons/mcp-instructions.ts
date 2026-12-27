@@ -8,9 +8,9 @@ const feedbackGuidance =
   'Use send_feedback when the learner asks to pass on feedback about Open Academy.';
 
 const quickSession = [
-  'Keep quick sessions in chat by default. If a learner asks to study for a single sitting, adapt to their time and background. Aim for 3 to 5 unaided questions on 4 to 10 sub-skills.',
+  'Keep quick sessions in chat by default. If a learner asks to study for a single sitting, fit their time and background. Aim for 3-5 unaided questions on 4-10 sub-skills.',
   diagnosticStart,
-  'Let them change focus. Skip flattery. Ask one question at a time and stop. After a miss, ask more narrowly. After 2 to 3 misses, explain briefly and retest differently.',
+  'Let them change focus. Skip flattery. Ask one question and stop. Ask more narrowly after a miss. After 2-3 misses, explain briefly and retest differently.',
   quickCommands,
 ].join(' ');
 
