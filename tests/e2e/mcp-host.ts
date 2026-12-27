@@ -7,6 +7,7 @@ type Reply = { hold?: boolean } & (
 );
 
 type Host = {
+  theme?: 'light' | 'dark';
   transparent?: boolean;
   tools?: boolean;
   replies?: Reply[];
@@ -68,9 +69,12 @@ export async function mount(
                 message: { text: {} },
                 ...(host.tools === false ? {} : { serverTools: {} }),
               },
-              hostContext: host.transparent
-                ? { styles: { variables: { '--color-background-info': 'transparent' } } }
-                : {},
+              hostContext: {
+                theme: host.theme,
+                styles: host.transparent
+                  ? { variables: { '--color-background-info': 'transparent' } }
+                  : undefined,
+              },
             },
           });
         } else if (method === 'ui/notifications/initialized') {

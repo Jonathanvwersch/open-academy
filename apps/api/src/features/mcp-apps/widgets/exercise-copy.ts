@@ -1,5 +1,5 @@
 import katex from 'katex';
-import { renderTable, tableBlocks } from './markdown-table.js';
+import { appendInline, proseNodes, renderTable, tableBlocks } from './markdown-table.js';
 
 export const ui = {
   loadingReview: 'Loading review…',
@@ -88,15 +88,7 @@ export function rich(tag: 'p' | 'h2' | 'span', text: string) {
 
 function prose(tag: 'p' | 'h2' | 'span', text: string) {
   const node = element(tag);
-  for (const part of text.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g)) {
-    if (!part.startsWith('$') || !part.endsWith('$') || part.length < 3) {
-      node.append(part);
-      continue;
-    }
-    const displayMode = part.startsWith('$$');
-    const width = displayMode ? 2 : 1;
-    node.append(renderMath(part.slice(width, -width), displayMode));
-  }
+  appendInline(node, proseNodes(text), renderMath);
   return node;
 }
 

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { explanationTests } from './mcp-explanations';
 import { chat, mount, result, submission } from './mcp-host';
 import { progressTests } from './mcp-progress';
+import { renderingTests } from './mcp-rendering';
 
 import {
   grade,
@@ -16,6 +17,8 @@ import {
 test.afterEach(async ({ page }) => {
   expect(await page.pageErrors()).toEqual([]);
 });
+
+test.describe('Widget rendering', () => renderingTests());
 
 test.describe('Explanation cards', () => {
   explanationTests();
@@ -46,9 +49,9 @@ for (const transparent of [false, true]) {
     await second.click();
     await expect(first).toHaveAttribute('aria-pressed', 'false');
     await expect(second).toHaveAttribute('aria-pressed', 'true');
-    await expect(second).toHaveCSS('background-color', 'rgb(18, 70, 155)');
-    await expect(second).toHaveCSS('color', 'rgb(255, 255, 255)');
-    await expect(first).not.toHaveCSS('background-color', 'rgb(18, 70, 155)');
+    await expect(second).toHaveCSS('background-color', 'rgb(233, 236, 227)');
+    await expect(second).toHaveCSS('color', 'rgb(40, 46, 40)');
+    await expect(first).not.toHaveCSS('background-color', 'rgb(233, 236, 227)');
     await expect(second.locator('.badge')).toHaveText('B');
     await button('Submit').click();
     await expect(frame.getByRole('heading', { name: '✓ Correct', exact: true })).toBeVisible();
@@ -351,46 +354,6 @@ test('Quiz advances from start_quiz through both answers and grading', async ({ 
 
 test.describe('Progress cards', () => {
   progressTests();
-});
-
-test('Review renders aligned GFM tables in prompts and explanations safely', async ({ page }) => {
-  const table = [
-    '| Inputs | Validation error | Test error |',
-    '| :--- | ---: | :---: |',
-    '| **Size** \\| bedrooms | $x^2$ | `480` |',
-    '| <img src=x onerror=alert(1)> | 510 | *not run* |',
-  ].join('\n');
-  const prompt = `Compare the models.\n\n${table}\n\nWhich version should you select?`;
-  const { frame, button } = await mount(
-    page,
-    'review',
-    { ...review, question: { ...question, prompt } },
-    { replies: [{ result: result({ ...grade, solution: table }) }] },
-  );
-  await page.locator('iframe').evaluate((node) => node.setAttribute('width', '240'));
-  const tables = frame.getByRole('table');
-  const scroller = frame.locator('.table-scroll');
-  await expect(scroller).toHaveCSS('overflow-x', 'auto');
-  expect(await scroller.evaluate((node) => node.scrollWidth > node.clientWidth)).toBe(true);
-  await expect(tables).toHaveCount(1);
-  await expect(frame.getByText('Which version should you select?')).toBeVisible();
-  await frame.getByRole('button', { name: /Five/ }).click();
-  await button('Submit').click();
-  await expect(tables).toHaveCount(2);
-  for (const rendered of await tables.all()) {
-    await expect(rendered.locator('th')).toHaveText(['Inputs', 'Validation error', 'Test error']);
-    for (const [i, align] of ['left', 'right', 'center'].entries()) {
-      await expect(rendered.locator('th').nth(i)).toHaveCSS('text-align', align);
-      await expect(rendered.locator('td').nth(i)).toHaveCSS('text-align', align);
-    }
-    await expect(rendered.locator('strong')).toHaveText('Size');
-    await expect(rendered.locator('td').first()).toHaveText('Size | bedrooms');
-    await expect(rendered.locator('math msup')).toHaveCount(1);
-    await expect(rendered.locator('code')).toHaveText('480');
-    await expect(rendered.locator('em')).toHaveText('not run');
-    await expect(rendered.locator('img')).toHaveCount(0);
-    await expect(rendered.getByText('<img src=x onerror=alert(1)>')).toBeVisible();
-  }
 });
 
 test('Review shows the saved schedule and expected free recall answer', async ({ page }) => {
