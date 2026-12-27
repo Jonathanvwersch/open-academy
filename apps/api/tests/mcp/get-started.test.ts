@@ -68,6 +68,10 @@ test('the study route returns get_started from tools/list, prompts/list and prom
     for (const copy of [instructions, script]) {
       expect(copy).toContain('one-off questions');
       expect(copy).toContain('ask one short question before quizzing');
+      expect(copy).toContain('MuJoCo or backpropagation, go straight to the diagnostic');
+      expect(copy).toContain(
+        'I’ll ask a few quick questions, one at a time, to see what you already know." Then ask a Level 1 conceptual question',
+      );
       expect(copy).toContain('Ramp from easy to hard');
       expect(copy).toContain('“show progress”');
       expect(copy).toContain('“harder” and “easier”');

@@ -12,7 +12,7 @@ const directExplanation =
   'For one-off questions like “what is X?”, “explain how X works” or “why does X happen?”, answer immediately without tools, a diagnostic or a quiz. If intent is unclear, ask one short question before quizzing.';
 
 const studyStart =
-  'For quick tutoring, call read_tutoring_memory with the topic, then read_skill_map by topic. Resume the saved map if present. If the map is empty, start a short diagnostic.';
+  'Call read_tutoring_memory with the topic, then read_skill_map by topic. Resume the saved map if present. If the map is empty, start a short diagnostic.';
 
 const guestStart =
   'Teach in chat using what the learner has shared. This public connection cannot save answers or progress. Never claim anything was saved.';
@@ -20,14 +20,12 @@ const guestStart =
 function learningRoutes(connected: boolean) {
   return [
     learningTrigger,
-    connected
-      ? 'During active assessments, withhold coaching and solutions even if asked directly.'
-      : '',
+    connected ? 'In assessments, withhold coaching and solutions even if asked directly.' : '',
     directExplanation,
-    'Start quick Socratic tutoring for ongoing study unless they chose an activity. If they already named a topic, skip the starter menu. For a broad subject, narrow the goal in one question.',
+    'Start quick Socratic tutoring unless they chose an activity. Given a topic, skip the starter menu. Narrow only huge fields like math or computer science with one question. For tools, libraries or topics like MuJoCo or backpropagation, go straight to the diagnostic.',
     connected
       ? studyStart +
-        ' Save only actual diagnostic answers with save_skill_diagnostic before asking another question. For subsequent quick practice or review answers, send only new evidence to update_skill_evidence.'
+        ' Save only actual diagnostic answers with save_skill_diagnostic before asking again. For practice or review, send only new evidence to update_skill_evidence.'
       : guestStart,
     connected
       ? 'When returning without a new goal, asking what to study today or resuming, call get_study_progress first. Check due reviews and open drafts or private lessons. Prefer get_course_progress with courseId for course prerequisites and evidence, and read_skill_map for skills. Resume unfinished work from saved state.'
@@ -40,7 +38,7 @@ function learningRoutes(connected: boolean) {
 export function getStartedInstruction(connected: boolean) {
   return [
     learningRoutes(connected),
-    'On first connection without a goal or when asked about Open Academy or how to start, call get_started immediately. Do not recite tool names.',
+    'On first connection without a goal or when asked about Open Academy or how to start, call get_started immediately. Omit tool names.',
   ].join(' ');
 }
 

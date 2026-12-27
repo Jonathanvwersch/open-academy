@@ -33,9 +33,7 @@ async function openClient(
 async function expectOnboarding(client: Client, connected: boolean) {
   const instructions = client.getInstructions() ?? '';
   expect(instructions).toContain('call get_started immediately');
-  expect(instructions).toContain(
-    'If the first answer is unknown or incorrect, stop the diagnostic',
-  );
+  expect(instructions).toContain('If Q1 is wrong or unknown, stop the diagnostic');
   expect(instructions).toContain('Level 1 conceptual question without API jargon');
   expect(instructions).not.toMatch(/[:—–]/);
   const { tools } = await client.listTools();
@@ -87,8 +85,21 @@ async function expectOnboarding(client: Client, connected: boolean) {
   for (const phrase of triggers) expect(script).toContain(phrase);
   for (const copy of [instructions, script]) {
     expect(copy).toContain('Start quick Socratic tutoring');
+    expect(copy).toContain(
+      'Narrow only huge fields like math or computer science with one question.',
+    );
+    expect(copy).toContain(
+      'For tools, libraries or topics like MuJoCo or backpropagation, go straight to the diagnostic.',
+    );
+    expect(copy).toContain(
+      'Open diagnostics with "I’ll ask a few quick questions, one at a time, to see what you already know." Then ask a Level 1 conceptual question without API jargon.',
+    );
+    expect(copy).not.toContain('For a broad subject, narrow the goal in one question.');
     expect(copy).not.toMatch(/[:—–]|obvious first step/);
     if (connected) {
+      expect(copy).toContain(
+        'When returning without a new goal, asking what to study today or resuming, call get_study_progress first. Check due reviews and open drafts or private lessons. Prefer get_course_progress with courseId for course prerequisites and evidence, and read_skill_map for skills. Resume unfinished work from saved state.',
+      );
       expect(copy).toContain('read_tutoring_memory with the topic, then read_skill_map by topic');
       expect(copy).toContain('Resume the saved map');
       expect(copy).toContain('withhold coaching and solutions even if asked directly');
@@ -102,7 +113,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
       );
     }
   }
-  expect(script).toContain('already named a topic');
+  expect(script).toContain('Given a topic, skip the starter menu');
   expect(script).toContain('explain a codebase');
   expect(script).toContain('turn notes or a video into a lesson');
   expect(script).toContain('quick 10-minute tutoring session');
@@ -114,11 +125,6 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(script.includes('get_study_progress')).toBe(connected);
   expect(instructions.includes('call get_study_progress')).toBe(connected);
   if (connected) {
-    expect(script).toContain('call get_study_progress first');
-    expect(script).toContain('due reviews and open drafts or private lessons');
-    expect(script).toContain(
-      'get_course_progress with courseId for course prerequisites and evidence',
-    );
     expect(instructions).toContain('answer.dontKnow');
     expect(instructions).not.toMatch(/placement_unknown|set_quiz_time|course_readiness/);
     expect(script).toContain('save_private_lesson');

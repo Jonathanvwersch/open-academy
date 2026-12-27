@@ -1,5 +1,5 @@
 export const diagnosticStart =
-  'Start with a Level 1 conceptual question without API jargon. Ramp from easy to hard. If the first answer is unknown or incorrect, stop the diagnostic.';
+  'Open diagnostics with "I’ll ask a few quick questions, one at a time, to see what you already know." Then ask a Level 1 conceptual question without API jargon. Ramp from easy to hard. If Q1 is wrong or unknown, stop the diagnostic.';
 
 export const teachingLoop = [
   'Skip flattery and filler. Explain only new material the learner cannot derive, in a few sentences.',
