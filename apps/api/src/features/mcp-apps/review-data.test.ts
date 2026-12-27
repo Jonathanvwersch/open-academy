@@ -32,7 +32,12 @@ test.each([
   [{ outcome: 'incorrect', retryAllowed: true }, false, 'incorrect', undefined],
   [{ outcome: 'correct' }, true, 'review', 'Five'],
   [{ outcome: 'correct', dontRemember: true }, false, 'review', 'Five'],
-  [{ outcome: 'correct', assisted: true }, false, 'review', 'Five'],
+  [{ outcome: 'correct', assisted: true }, false, 'correct', 'Five'],
+  [{ outcome: 'incorrect', assisted: true }, false, 'incorrect', 'Five'],
+  [{ correct: 1, assisted: true }, false, 'correct', 'Five'],
+  [{ correct: 0, assisted: true }, false, 'incorrect', 'Five'],
+  [{ assisted: true }, false, 'incorrect', 'Five'],
+  [{ assisted: true, dontRemember: true }, false, 'review', 'Five'],
 ] as const)('receipt fallback for %j with forgot=%s', (data, forgot, outcome, explanation) => {
   const grade = gradedReview({ ...data, exemplar: 'Five' });
   if (!grade) throw new Error('Missing grade');

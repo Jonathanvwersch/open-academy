@@ -31,6 +31,27 @@ export function renderingTests() {
     }
   }
 
+  for (const [outcome, heading] of [
+    ['correct', '✓ Correct'],
+    ['incorrect', '✕ Incorrect'],
+  ] as const) {
+    test(`Assisted lesson keeps the ${heading} heading and explains credit`, async ({ page }) => {
+      const { frame } = await mount(page, 'review', {
+        ...grade,
+        outcome,
+        assisted: true,
+        credit: 0,
+        reviewTitle: 'Addition',
+        nextReviewAt: '2035-01-01',
+      });
+      const card = frame.locator('#card');
+      await expect(card.getByRole('heading')).toHaveText(heading);
+      await expect(card.locator('small')).toHaveText(['Assisted · No credit']);
+      await expect(card.locator('.outcome + p')).toHaveText([grade.solution]);
+      await expect(card.locator('header, hr, .expected')).toHaveCount(0);
+    });
+  }
+
   for (const [heading, feedback, explanation] of [
     ['✓ Correct', '  cOrReCt.  ', ''],
     ['✕ Incorrect', 'INCORRECT!', ''],

@@ -190,6 +190,7 @@ test('Lesson recall uses the assisted path and escapes the expected answer', asy
   );
   await expect(frame.getByText('Lesson · Addition')).toBeVisible();
   await button("I don't remember").click();
+  await expect(frame.getByRole('heading')).toHaveText("Marked as I don't remember");
   await expect(frame.getByText('Assisted · No credit')).toBeVisible();
   await expect(frame.locator('.outcome + p')).toHaveText('<img src=x>');
   await expect(frame.locator('img, .expected')).toHaveCount(0);

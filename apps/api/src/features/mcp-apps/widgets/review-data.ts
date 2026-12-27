@@ -84,17 +84,8 @@ const receipt = z.object({
 });
 export function gradedReview(data: unknown) {
   const grade = receipt.safeParse(data).data;
-  if (!grade) return;
-  const outcome =
-    grade.outcome ??
-    (grade.assisted
-      ? 'incorrect'
-      : grade.correct === undefined
-        ? undefined
-        : grade.correct > 0
-          ? 'correct'
-          : 'incorrect');
-  if (!outcome) return;
+  if (!grade || (!grade.outcome && grade.correct === undefined && !grade.assisted)) return;
+  const outcome = grade.outcome ?? ((grade.correct ?? 0) > 0 ? 'correct' : 'incorrect');
   return { ...grade, outcome, nextReview: playable.safeParse(data).data };
 }
 
@@ -108,7 +99,7 @@ function substantive(value?: string | null) {
 }
 
 export function reviewDisplay(grade: NonNullable<ReturnType<typeof gradedReview>>, forgot = false) {
-  const outcome = forgot || grade.dontRemember || grade.assisted ? 'review' : grade.outcome;
+  const outcome = forgot || grade.dontRemember ? 'review' : grade.outcome;
   const answer = grade.correctAnswer?.trim() || grade.exemplar?.trim();
   const explanation = [grade.solution, grade.explanation, grade.feedback]
     .map(substantive)
