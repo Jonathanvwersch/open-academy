@@ -2,7 +2,17 @@ import { expect, type Locator, test } from '@playwright/test';
 import { mount, result } from './mcp-host';
 import { grade, question, quiz, review } from './mcp-widget-fixtures';
 
+async function expectReviewFont(heading: Locator) {
+  await expect(heading).toHaveCSS('font-family', /Source Sans 3 Variable/);
+  await expect(heading).not.toHaveCSS('font-family', /Newsreader|Georgia|(?:^|,\s*)serif(?:,|$)/i);
+}
+
 export function renderingTests() {
+  test('Review activity titles use the card font', async ({ page }) => {
+    const { frame } = await mount(page, 'review', { stage: 'lesson', title: 'Addition' });
+    await expectReviewFont(frame.getByRole('heading', { level: 2, name: 'Addition' }));
+  });
+
   for (const theme of ['light', 'dark'] as const) {
     for (const [outcome, dontRemember, heading, feedback] of [
       ['correct', false, '✓ Correct', 'Covered every key idea.'],
@@ -25,6 +35,7 @@ export function renderingTests() {
         );
         const card = frame.locator('#card');
         await expect(card.locator(':scope > *')).toHaveText([heading, grade.solution, 'Finish']);
+        await expectReviewFont(card.locator('.outcome h3'));
         await expect(card.locator('header, small, hr, .expected')).toHaveCount(0);
         await expect(card.locator('.outcome + p')).toHaveCSS('border-top-width', '0px');
       });

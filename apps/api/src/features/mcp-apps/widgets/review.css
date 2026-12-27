@@ -27,6 +27,10 @@ main:has(.previous) {
   padding-block: 0.75rem;
   font-size: 0.94rem;
 }
+h2,
+h3 {
+  font-family: inherit;
+}
 h3 {
   font-size: 1rem;
   font-weight: 600;
