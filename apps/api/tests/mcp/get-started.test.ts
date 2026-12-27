@@ -65,6 +65,14 @@ test('the study route returns get_started from tools/list, prompts/list and prom
     const started = await client.callTool({ name: 'get_started', arguments: {} });
     expect(started.isError).not.toBe(true);
     const script = (started.structuredContent as { script?: string } | undefined)?.script ?? '';
+    for (const copy of [instructions, script]) {
+      expect(copy).toContain('one-off questions');
+      expect(copy).toContain('ask one short question before quizzing');
+      expect(copy).toContain('Ramp from easy to hard');
+      expect(copy).toContain('“show progress”');
+      expect(copy).toContain('“harder” and “easier”');
+      expect(copy).toContain('“just tell me” gives the answer for this question only');
+    }
     expect(script).toContain('list_courses');
     expect(script).toContain('get_study_progress');
     expect(script).toContain('skip the starter menu');

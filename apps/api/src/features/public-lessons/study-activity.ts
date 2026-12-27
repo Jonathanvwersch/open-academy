@@ -1,7 +1,13 @@
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
-import type { LessonRunPayload, QuizPayload, SessionPayload } from '@open-academy/engine/api';
+import type {
+  LessonRunPayload,
+  QuizPayload,
+  SessionPayload,
+  TeachingMode,
+} from '@open-academy/engine/api';
 import { lessonQuizTurn } from './lesson-quiz-turn.js';
 import { sessionQuestionTurn } from './session-question-turn.js';
+import { teachingGuidance } from './skill-map-mcp.js';
 import { tutoring } from './tutoring.js';
 
 export type DuePrivateLesson = {
@@ -393,8 +399,7 @@ async function topicTeaching(learner: EngineLearner, conceptId: string) {
           id: string;
           topicId?: string;
           level: number | null;
-          teachingMode?: string;
-          teachingGuidance?: string;
+          teachingMode?: TeachingMode;
         }>;
       }
     ).skills;
@@ -403,7 +408,7 @@ async function topicTeaching(learner: EngineLearner, conceptId: string) {
     return {
       skillLevel: skill.level,
       teachingMode: skill.teachingMode,
-      teachingGuidance: skill.teachingGuidance,
+      teachingGuidance: teachingGuidance[skill.teachingMode],
     };
   } catch {
     return {};

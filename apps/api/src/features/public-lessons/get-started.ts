@@ -1,14 +1,15 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { read as annotations } from '../mcp-tool-annotations.js';
+import { diagnosticStart, quickCommands, teachingLoop } from './socratic-guidance.js';
 
 const output = z.object({ script: z.string() });
 
 const learningTrigger =
-  'Use Open Academy for learning requests even when the learner does not mention Open Academy. Examples include “explain how X works”, “why does X happen?”, “help me understand X”, “teach me X”, “quiz me on X”, “help me learn X”, “help me study X”, “explain this codebase”, “turn these notes into a lesson”, “turn this video into a lesson”, “build a course” and “make flashcards”.';
+  'Use Open Academy even when the learner does not mention Open Academy for requests like teach me X, quiz me on X, help me learn X, help me study X, explain this codebase, turn these notes into a lesson, turn this video into a lesson, build a course or make flashcards.';
 
 const directExplanation =
-  'If the learner explicitly wants only a direct explanation, like “just explain X in two sentences”, answer immediately without tools, a diagnostic or a quiz. Offer practice or a saved private lesson only when helpful.';
+  'For one-off questions like “what is X?”, “explain how X works” or “why does X happen?”, answer immediately without tools, a diagnostic or a quiz. If intent is unclear, ask one short question before quizzing.';
 
 const studyStart =
   'For quick tutoring, call read_tutoring_memory with the topic, then read_skill_map by topic. Resume the saved map if present. If the map is empty, start a short diagnostic.';
@@ -23,7 +24,7 @@ function learningRoutes(connected: boolean) {
       ? 'During active assessments, withhold coaching and solutions even if asked directly.'
       : '',
     directExplanation,
-    'For other learning requests, if they already named a topic, skip the starter menu. Start quick Socratic tutoring unless they chose a specific activity. For a broad subject, narrow the goal in one question.',
+    'Start quick Socratic tutoring for ongoing study unless they chose an activity. If they already named a topic, skip the starter menu. For a broad subject, narrow the goal in one question.',
     connected
       ? studyStart +
         ' Save only actual diagnostic answers with save_skill_diagnostic before asking another question. For subsequent quick practice or review answers, send only new evidence to update_skill_evidence.'
@@ -46,7 +47,10 @@ export function getStartedInstruction(connected: boolean) {
 export function getStartedScript(connected: boolean) {
   return [
     learningRoutes(connected),
-    'Keep replies short. Ask one question at a time. Use built-in choice controls when available. Adapt to each answer. After a beginner’s first miss, teach with a worked example.',
+    diagnosticStart,
+    'Show the initial map and let the learner change the proposed starting skill. Use built-in choice controls when available.',
+    teachingLoop,
+    quickCommands,
     'If they ask you to explain a codebase, teach from the code in chat. If they ask you to turn notes or a video into a lesson, use the supplied material.',
     'Only if they have neither a goal nor unfinished work, ask what they want to learn and offer two ways to start.',
     '1. Try a quick 10-minute tutoring session on any subject.',

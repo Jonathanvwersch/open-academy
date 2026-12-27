@@ -31,9 +31,14 @@ test('a finished diagnostic preserves the engine teaching mode', () => {
   expect(presented.guidance).not.toContain('ask whether the learner wants a full course');
   expect(presented.skills[0]).toMatchObject({
     teachingMode: 'explain',
-    teachingGuidance: expect.stringContaining('Explain first'),
+    teachingGuidance: expect.stringContaining('a few sentences'),
   });
-  expect(presented.skills[0]?.teachingGuidance).toContain('worked example');
+  expect(presented.skills[0]?.teachingGuidance).toContain('ask one question and wait');
+  expect(presented.guidance).toContain('Let the learner choose another starting skill');
+  expect(presented.guidance).toContain('End the message immediately after the question');
+  expect(presented.guidance).toContain('No hints, example answers or further teaching');
+  expect(presented.guidance).toContain('challenge a correct answer');
+  expect(presented.guidance).toContain('edge case and a clear teach-back');
   expect(`${presented.guidance} ${presented.skills[0]?.teachingGuidance}`).not.toMatch(/[:—–]/);
 });
 
@@ -129,4 +134,31 @@ test('fully banked maps offer a stopping point after practice and on reopen', ()
       guidance: expect.stringContaining('wrap up'),
     });
   }
+});
+
+test('the chat map wraps the legend and distinguishes focus, independence and unchecked skills', () => {
+  const view = presentSkillMapForMcp({
+    kind: 'diagnostic',
+    complete: true,
+    topic: 'Locks',
+    map: 'old map',
+    teachFirst: [{ id: 'locks' }],
+    skills: [
+      explainSkill,
+      { id: 'read', label: 'Read', level: 4 },
+      { id: 'write', label: 'Write', level: 5 },
+      { id: 'retry', label: 'Retry', level: null },
+    ],
+  });
+  expect(view).toMatchObject({
+    map: [
+      'Topic · Locks',
+      '0 unaware · 1 heard of it · 2 can follow along · 3 can do with help',
+      '4 can do independently · 5 can teach it / handle edge cases',
+      'Locks [██░░░░░░░░]  1/5  <- current focus',
+      'Read  [████████░░]  4/5  * independent',
+      'Write [██████████]  5/5  * independent',
+      'Retry [░░░░░░░░░░]  not checked',
+    ].join('\n'),
+  });
 });

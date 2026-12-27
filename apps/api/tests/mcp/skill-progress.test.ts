@@ -65,7 +65,16 @@ test('get_study_progress skills returns an empty map or the latest diagnostic wh
       topic: 'Vectors',
       complete: true,
     });
-    expect(mapped.nextStep).toContain('Stop quizzing');
+    expect(mapped.nextStep).toContain('choose another starting skill');
+    expect(mapped.nextStep).not.toContain('worked example');
+    expect(mapped.map).toEqual(saved.map);
+    expect(saved.map).toContain(
+      '0 unaware · 1 heard of it · 2 can follow along · 3 can do with help\n4 can do independently · 5 can teach it / handle edge cases',
+    );
+    expect(saved.map).toMatch(/Edge cases.*<- current focus/);
+    expect(saved.map).toMatch(/Apply it.*not checked/);
+    expect(saved.guidance).toContain('choose another starting skill');
+    expect(saved.guidance).not.toMatch(/worked example|[:—]/);
     const mappedHttp = await app.request('/api/skills/map', {
       headers: { cookie: learner.browser },
     });

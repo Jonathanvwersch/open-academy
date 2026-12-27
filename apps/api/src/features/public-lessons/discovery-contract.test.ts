@@ -258,9 +258,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
   '/api/mcp keeps all seven public tools and hints only get_started (%j)',
   async (mode) => {
     expect(checkDiscovery(await discover('public', mode), publicToolNames, false)).toEqual({
-      result: mode === 'legacy' ? 12_320 : 12_465,
-      tools: 12_310,
-      instructions: 2_436,
+      result: mode === 'legacy' ? 12_161 : 12_306,
+      tools: 12_151,
+      instructions: 2_323,
     });
   },
 );
@@ -272,13 +272,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(await unfiltered('signed-in', mode)).toEqual(full);
     expect(full.list.tools).toHaveLength(62);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 373_294 : 373_439,
-      tools: 373_284,
-      instructions: 5_992,
+      result: mode === 'legacy' ? 373_346 : 373_491,
+      tools: 373_336,
+      instructions: 5_976,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 50, 336_697],
-      ['signed-in', signedInToolNames, 53, 346_816],
+      ['guest', guestToolNames, 50, 336_749],
+      ['signed-in', signedInToolNames, 53, 346_868],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
@@ -289,7 +289,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true)).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_992,
+        instructions: 5_976,
       });
     }
   },
@@ -402,10 +402,10 @@ test('study discovery explains assessment and evidence requirements', async () =
   for (const name of widgets.keys()) {
     const description = tools.get(name)?.description;
     expect(description, name).toContain('at most one short sentence');
-    expect(description, name).toContain('question, choices, stats, progress numbers, timing');
+    expect(description, name).toContain('Skip stats, timing');
     expect(description, name).toContain('instructions for clicking or replying');
     expect(description, name).toContain(
-      'Only if the card shows the full question and choices or requested stats',
+      'When an interactive card is shown, never repeat the question prompt, choices, feedback, or progress in chat.',
     );
   }
   for (const name of ['get_next_activity', 'submit_answer', 'start_quiz']) {

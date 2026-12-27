@@ -1,29 +1,38 @@
 import type { EngineResult } from '@open-academy/engine';
+import { type SkillLevel, skillBar } from '@open-academy/engine/api';
+import {
+  diagnosticStart,
+  quickCommands,
+  startingSkill,
+  teachingLoop,
+} from './socratic-guidance.js';
 
-const teachingGuidance = {
-  explain: 'Explain first. Give a worked example before practice.',
-  faded:
-    'Ask the learner to finish a partial example and to say why or what happens next. If they are stuck or ask to be told, explain the missing part.',
-  socratic:
-    'Ask first and hold the answer. After a wrong answer, ask a sharper follow-up. If the learner is stuck or asks to be told, explain with a worked example.',
+export const teachingGuidance = {
+  explain:
+    'Introduce only genuinely new material in a few sentences, then ask one question and wait.',
+  faded: 'Leave one step unfinished. Ask the learner to predict that step and wait.',
+  socratic: 'Ask for a prediction or a reason and wait without giving away the answer.',
 } as const;
 
-const diagnosticGuidance =
-  'Ask one unaided question at a time, starting easy. Stop probing and teach immediately if all answers are unknown or incorrect. Append the answer to the returned probes and call save_skill_diagnostic with the same diagnosticId, topic and full probes list.';
+const diagnosticGuidance = `${diagnosticStart} Ask one unaided question at a time and wait without teaching. Append the answer to the returned probes and call save_skill_diagnostic with the same diagnosticId, topic and full probes list.`;
 
-const teachingStartGuidance =
-  'Show this skill map, then start with the top teachFirst skill using its teachingMode. Use the 0 to 5 scale. A rise needs two correct answers at that level or higher, including one unaided answer on a later day or in spaced review. Do not pause for another menu. For practice or review answers, call update_skill_evidence with this diagnosticId so the practice is saved to their skill map. A level rises only when this result says it changed.';
+const evidenceGuidance =
+  'A rise needs two correct answers at that level or higher on independent checks, including one unaided answer on a later day or in spaced review. Require an edge case and a clear teach-back for Level 5.';
+
+const teachingStartGuidance = `${startingSkill} Keep untested skills marked not checked. ${evidenceGuidance}`;
 
 const practiceGuidance =
-  'Briefly acknowledge the answer, note any level change this result reports, and continue with the top teachFirst skill using its teachingMode. For practice or review answers, call update_skill_evidence with this diagnosticId. Do not pause for another menu. A level rises only when this result says it changed.';
+  'Briefly acknowledge the answer and show the map after any level change. Continue with the chosen skill or the top teachFirst skill using its teachingMode. Do not pause for another menu.';
 
 const bankedPracticeGuidance =
-  'Briefly acknowledge the answer. Same-day practice is saved and waiting on a later-day or spaced review check to raise the level. Let the learner know their progress is banked, then move straight to the top teachFirst skill. For practice or review answers, call update_skill_evidence with this diagnosticId. Do not pause for another menu. A level rises only when this result says it changed.';
+  'Tell the learner their progress is banked until a later-day or spaced review check. Move to the top teachFirst skill using its teachingMode.';
 
-const courseGuidance =
-  'Show this skill map and any level change. Follow each skill teachingMode, and if the learner wants Socratic tutoring ask first. If they are stuck or ask to be told, explain with a worked example. A level rises only after two demonstrated answers, including one unaided answer on a later day or in review. A poor review lowers a level by one.';
+const courseGuidance = `${startingSkill} ${teachingLoop} ${quickCommands} ${evidenceGuidance} A poor review lowers a level by one.`;
 
 type SkillRow = {
+  id: string;
+  label: string;
+  level: SkillLevel | null;
   teachingMode?: string;
   teachingGuidance?: string;
   pendingLevel?: number;
@@ -32,6 +41,9 @@ type SkillRow = {
 
 type SkillMapBody = {
   kind?: string;
+  topic?: string;
+  map?: string;
+  teachFirst?: { id: string }[];
   complete?: boolean;
   teachNowSkillId?: string;
   phase?: string;
@@ -46,11 +58,35 @@ export function presentSkillMapForMcp(
   moment: 'save' | 'practice' | 'read' = 'read',
 ): unknown {
   if (!isSkillMap(body)) return body;
+  const guidance = mcpGuidance(body, moment);
   return {
     ...body,
+    ...(body.map &&
+      body.topic &&
+      body.skills?.length && {
+        map: renderMap(body.topic, body.skills, body.teachNowSkillId ?? body.teachFirst?.[0]?.id),
+      }),
+    ...(body.teachNowSkillId &&
+      'nextStep' in body && {
+        nextStep: body.complete ? startingSkill : guidance,
+      }),
     skills: body.skills?.map(presentSkill),
-    guidance: mcpGuidance(body, moment),
+    guidance,
   };
+}
+
+function renderMap(topic: string, skills: SkillRow[], focus?: string) {
+  const width = Math.max(...skills.map((skill) => skill.label.length));
+  return [
+    `Topic · ${topic}`,
+    '0 unaware · 1 heard of it · 2 can follow along · 3 can do with help',
+    '4 can do independently · 5 can teach it / handle edge cases',
+    ...skills.map(({ id, label, level }) => {
+      const current = id === focus ? '  <- current focus' : '';
+      const independent = level !== null && level >= 4 ? '  * independent' : '';
+      return `${label.padEnd(width)} [${skillBar(level)}]  ${score(level)}${current}${independent}`;
+    }),
+  ].join('\n');
 }
 
 export function presentSkillMapResult(
@@ -72,9 +108,15 @@ function mcpGuidance(body: SkillMapBody, moment: 'save' | 'practice' | 'read') {
     return 'No skill map is saved yet. Ask what the learner wants to study, then start a skill diagnostic with save_skill_diagnostic or use save_private_lesson if they ask to save a lesson.';
   }
   if (body.kind === 'course') return courseGuidance;
-  if (body.teachNowSkillId && body.guidance) return body.guidance;
+  if (body.teachNowSkillId && !body.complete) {
+    return 'Stop the diagnostic. Call save_skill_diagnostic with this diagnosticId, topic and complete set to true without another probe.';
+  }
   if (body.complete !== true) return diagnosticGuidance;
-  if (body.skills?.length && body.skills.every((skill) => typeof skill.pendingLevel === 'number')) {
+  if (
+    !body.teachNowSkillId &&
+    body.skills?.length &&
+    body.skills.every((skill) => typeof skill.pendingLevel === 'number')
+  ) {
     return 'Practice is banked for every skill. If this is the same session, wrap up and suggest coming back another day. On a later day or at a spaced review, ask one unaided question at the pending level and save the answer with update_skill_evidence.';
   }
   const start = moment === 'practice' ? practiceGuidance : teachingStartGuidance;
@@ -82,9 +124,17 @@ function mcpGuidance(body: SkillMapBody, moment: 'save' | 'practice' | 'read') {
     if (!change.label) return [];
     return [`${change.label} went from ${score(change.from)} to ${score(change.to)}`];
   });
-  if (changes.length > 0) return `${start} Level changes. ${changes.join('. ')}.`;
-  if (moment === 'practice' && hasBankedPractice(body)) return bankedPracticeGuidance;
-  return start;
+  const banked =
+    moment === 'practice' && !body.teachNowSkillId && !changes.length && hasBankedPractice(body);
+  return [
+    banked ? bankedPracticeGuidance : start,
+    changes.length ? `Level changes. ${changes.join('. ')}.` : '',
+    teachingLoop,
+    quickCommands,
+    'Save new practice and review answers with update_skill_evidence using this diagnosticId. Report only level changes returned by Academy.',
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
 function hasBankedPractice(body: SkillMapBody) {
@@ -92,7 +142,7 @@ function hasBankedPractice(body: SkillMapBody) {
 }
 
 function score(value: number | null | undefined) {
-  return value === null || value === undefined ? 'unchecked' : `${value}/5`;
+  return value === null || value === undefined ? 'not checked' : `${value}/5`;
 }
 
 function isSkillMap(value: unknown): value is SkillMapBody {
