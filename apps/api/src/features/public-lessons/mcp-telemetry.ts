@@ -157,7 +157,12 @@ function rows(
   body: string,
   userAgent: string | null,
   actor: McpRequestActor | undefined,
-  response: { status: number; body: string | null; contentType: string },
+  response: {
+    status: number;
+    body: string | null;
+    contentType: string;
+    omission?: { omitted: string; maxBytes?: number };
+  },
   durationMs: number,
   httpMethod: string,
 ): McpEventInsert[] {
@@ -183,7 +188,9 @@ function rows(
       method: clip(httpMethod.toUpperCase(), limits.httpMethod),
       durationMs,
       requestParams: keepPayloads ? sanitizeMcpPayload(call.params) : null,
-      responseBody: keepPayloads ? sanitizeMcpPayload(responseFor(call, messages)) : null,
+      responseBody: keepPayloads
+        ? sanitizeMcpPayload(response.omission ?? responseFor(call, messages))
+        : null,
     };
   });
 }

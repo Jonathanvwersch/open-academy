@@ -12,7 +12,8 @@ export async function captureBody(request: Request, response: Response) {
   try {
     const cloned = response.clone();
     const body = await readCappedText(cloned, mcpCaptureTimeoutMs, mcpCaptureByteCap);
-    if (body === null) return { response, body: null, contentType, status: response.status };
+    if (typeof body !== 'string')
+      return { response, body: null, omission: body, contentType, status: response.status };
     if (streaming) return { response, body, contentType, status: response.status };
     const headers = new Headers(response.headers);
     headers.delete('content-length');
@@ -28,6 +29,12 @@ export async function captureBody(request: Request, response: Response) {
       }),
     };
   } catch {
-    return { response, body: null, contentType, status: response.status };
+    return {
+      response,
+      body: null,
+      omission: { omitted: 'read_error' },
+      contentType,
+      status: response.status,
+    };
   }
 }

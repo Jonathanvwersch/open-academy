@@ -91,6 +91,7 @@ export function drizzleSessionStore(
         .where(
           and(
             sessionWhere(learnerId, query),
+            query.mcpOnly ? eq(studySessions.channel, 'mcp') : undefined,
             query.localDay
               ? sql`(${studySessions.startedAt} at time zone ${query.localDay.timeZone})::date = ${query.localDay.date}::date`
               : undefined,

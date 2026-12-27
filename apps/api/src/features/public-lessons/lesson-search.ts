@@ -107,9 +107,12 @@ function searchHint(
   guest = false,
 ) {
   const topic = `“${query}”`;
+  const guide = 'For a custom course, call read_course_authoring_guide with no arguments.';
   const offer = guest
-    ? 'Call sign_up to connect the study server and save progress. A guest study connection can save a custom course draft. You can also start a 10-minute Socratic session on this topic.'
-    : 'You can start a 10-minute Socratic session or build a custom course on this topic.';
+    ? 'For a 10-minute Socratic session, call get_started with no arguments and teach this topic in chat. ' +
+      guide +
+      ' Call sign_up to connect and save a draft.'
+    : `For a 10-minute Socratic session, call read_tutoring_memory with topic ${topic}, then read_skill_map with topic ${topic}. ${guide} After agreeing on the plan, call save_course_draft with title ${topic} and files containing the course YAML.`;
   const inCourse = courseId ? ` in ${courseId}` : '';
   const elsewhere = otherCourses.length
     ? ` Matching lessons appear in ${joinList(otherCourses)}.`

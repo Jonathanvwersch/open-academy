@@ -146,9 +146,10 @@ export async function nextActivity(
     ? await learner.createSession({
         body: { requestedReviews: true, reviewFromSessionId: selectedSessionId },
       })
-    : selectedSessionId
-      ? ok({ id: selectedSessionId })
-      : await learner.createSession({ body: {}, resume: true });
+    : await learner.createSession({
+        body: {},
+        resume: selectedSessionId ? { sessionId: selectedSessionId } : true,
+      });
   if (started.status >= 400) return started;
   const { id: sessionId, reviewActivityId } = started.body as {
     id: string;

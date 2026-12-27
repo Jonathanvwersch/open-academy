@@ -1,6 +1,10 @@
 import { expect, test, vi } from 'vitest';
 import type { Database } from '../../db/client.js';
-import { mcpRequestCancelledMessage, mcpRequestTimedOutMessage } from './mcp-deadline.js';
+import {
+  mcpCaptureByteCap,
+  mcpRequestCancelledMessage,
+  mcpRequestTimedOutMessage,
+} from './mcp-deadline.js';
 import { trackMcpRequest } from './mcp-telemetry.js';
 
 function recordingDb() {
@@ -86,7 +90,11 @@ test('a text/event-stream response returns without blocking on captureBody', asy
 
   expect(Date.now() - started).toBeLessThan(1_000);
   expect(response.headers.get('content-type')).toContain('text/event-stream');
-  expect(inserted[0]?.[0]).toMatchObject({ rpcMethod: 'tools/list', status: 200 });
+  expect(inserted[0]?.[0]).toMatchObject({
+    rpcMethod: 'tools/list',
+    status: 200,
+    responseBody: { omitted: 'timeout' },
+  });
   void response.body?.cancel();
 });
 
@@ -217,3 +225,44 @@ test('disconnecting a study GET stream is informational', async () => {
     error.mockRestore();
   }
 });
+
+test.each(['application/json', 'text/event-stream'])(
+  'oversized export reaches the client intact and logs only the capture limit for %s',
+  async (contentType) => {
+    const { db, inserted } = recordingDb();
+    const data = {
+      title: 'Course',
+      files: { 'courses/example.yaml': 'x'.repeat(mcpCaptureByteCap / 2) },
+    };
+    const json = JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      result: {
+        content: [{ type: 'text', text: JSON.stringify(data) }],
+        structuredContent: { data },
+      },
+    });
+    const body = contentType === 'application/json' ? json : `event: message\ndata: ${json}\n\n`;
+    const response = await trackMcpRequest(
+      db,
+      request({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: { name: 'export_course', arguments: { id: crypto.randomUUID(), revision: 1 } },
+      }),
+      'study',
+      async () => ({ response: new Response(body, { headers: { 'content-type': contentType } }) }),
+    );
+    expect(await response.text()).toBe(body);
+    expect(inserted[0]?.[0]).toMatchObject({
+      toolName: 'export_course',
+      status: 200,
+      isError: false,
+    });
+    expect(inserted[0]?.[0]?.responseBody).toEqual({
+      omitted: 'size_limit',
+      maxBytes: mcpCaptureByteCap,
+    });
+  },
+);
