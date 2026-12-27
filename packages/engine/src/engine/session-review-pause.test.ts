@@ -12,7 +12,7 @@ const content = loadContentFromDirectory(
 );
 const timeZone = 'America/Los_Angeles';
 
-async function fixture() {
+async function fixture(mixed = false) {
   const index = await content;
   const userId = 'calendar-learner';
   let now = new Date('2026-03-08T05:30:00Z'); // 21:30 in Los Angeles.
@@ -36,7 +36,10 @@ async function fixture() {
   const [review, lesson] = await store.insertActivities(userId, session.id, [
     activityRow(0, {
       kind: 'review',
-      exerciseIds: ['vectors-fixture-1-basics'],
+      conceptId: mixed ? null : 'vectors',
+      exerciseIds: mixed
+        ? ['vectors-fixture-1-basics', 'sl-check-target']
+        : ['vectors-fixture-1-basics'],
       status: 'in_progress',
     }),
     activityRow(1, { exerciseIds: [], status: 'planned' }),
@@ -179,4 +182,86 @@ it('resumes an attempted review ahead of another queued review during quiet hour
     status: 200,
     body: { id: session.id, reviewActivityId: attemptedReview.id },
   });
+});
+
+it('targets a due topic without resuming an unrelated open review', async () => {
+  const { learner, store, userId, session } = await fixture();
+  const due = new Date('2026-03-07T15:00:00Z');
+  await store.insertReviewCard(userId, {
+    conceptId: 'supervised-learning',
+    dimension: 'conceptual',
+    fsrs: newReviewCard(due),
+    dueAt: due,
+    lastReviewAt: null,
+    reps: 0,
+    lapses: 0,
+  });
+  const start = (reviewTopicId: string) =>
+    learner().createSession({ body: { requestedReviews: true, reviewTopicId } });
+  const requested = await start('supervised-learning');
+  expect(requested.status).toBe(201);
+  const { id } = requested.body as { id: string };
+  expect(id).not.toBe(session.id);
+  expect(await store.listActivities(userId, { sessionIds: [id] })).toMatchObject([
+    { kind: 'review', conceptId: 'supervised-learning' },
+  ]);
+  expect((await start('supervised-learning')).body).toMatchObject({ id });
+  expect((await start('derivatives')).status).toBe(409);
+});
+
+const targetedReview = { requestedReviews: true, reviewTopicId: 'supervised-learning' };
+
+it('reuses a mixed review in the active session by topic', async () => {
+  const { learner, session, review } = await fixture(true);
+  expect(await learner().createSession({ body: targetedReview })).toMatchObject({
+    status: 200,
+    body: { id: session.id, reviewActivityId: review.id },
+  });
+});
+
+it('reuses a mixed review in the requested review queue by topic', async () => {
+  const { learner, store, userId } = await fixture();
+  const mixed = await store.insertSession(userId, {
+    ...sessionRow(new Date('2026-03-08T05:29:00Z')),
+    plan: { requestedReviews: true },
+  });
+  await store.insertActivities(userId, mixed.id, [
+    activityRow(0, {
+      kind: 'review',
+      conceptId: null,
+      exerciseIds: ['vectors-fixture-1-basics', 'sl-check-target'],
+      status: 'in_progress',
+    }),
+  ]);
+  const result = await learner().createSession({ body: targetedReview });
+  expect(result.body).toMatchObject({ id: mixed.id, activities: [{ kind: 'review' }] });
+  expect(await store.listSessions(userId, { status: 'active' })).toHaveLength(2);
+});
+
+it('targets a queued prerequisite in an older requested session while its original review is active', async () => {
+  const { learner, store, userId } = await fixture();
+  const older = await store.insertSession(userId, {
+    ...sessionRow(new Date('2026-03-08T05:29:00Z')),
+    plan: { requestedReviews: true },
+  });
+  const [original, prerequisite] = await store.insertActivities(userId, older.id, [
+    activityRow(0, {
+      kind: 'review',
+      conceptId: 'gradients',
+      exerciseIds: ['gradients-fixture-pool-conceptual-1'],
+      status: 'in_progress',
+    }),
+    activityRow(1, {
+      kind: 'review',
+      conceptId: 'derivatives',
+      exerciseIds: ['derivatives-fixture-pool-conceptual-1'],
+      status: 'planned',
+    }),
+  ]);
+  const session = await learner().session({ sessionId: older.id });
+  expect(session.body).toMatchObject({ current: { activityId: original.id } });
+  const result = await learner().createSession({
+    body: { requestedReviews: true, reviewTopicId: 'derivatives' },
+  });
+  expect(result.body).toMatchObject({ id: older.id, reviewActivityId: prerequisite.id });
 });

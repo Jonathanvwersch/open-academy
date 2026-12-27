@@ -363,7 +363,13 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
     await learner.provider.saveTokens(await refresh.json());
     const later = await learner.open();
     try {
-      let next = await data(later, 'get_next_activity', { lessonMode: 'check' });
+      const handoff = await data(later, 'get_study_progress', { view: 'reviews' });
+      expect(handoff).toMatchObject({
+        next: 'get_next_activity',
+        arguments: { reviewNow: true, reviewTopicId: firstTopic },
+      });
+      let next = await data(later, handoff.next, handoff.arguments);
+      expect(next).toMatchObject({ stage: 'question', conceptId: firstTopic });
       expect(next).toMatchObject({ kind: 'review', target: { kind: 'exercise', mode: 'review' } });
       const reviewActivity = next.activityId;
       const hint = await data(later, 'get_practice_hint', {
@@ -373,7 +379,7 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
         stuck: true,
       });
       expect(hint.level).toBe(1);
-      const cardIds = cards.map((card) => card.id);
+      const cardIds = cards.filter((card) => card.conceptId === firstTopic).map((card) => card.id);
       const history = () => db.select().from(reviewLogs).where(inArray(reviewLogs.cardId, cardIds));
       const before = (await history()).length;
       for (let i = 0; i < 32 && next.activityId === reviewActivity; i++) {
@@ -390,10 +396,12 @@ test('a learner can finish the first real lesson, grade its quiz, and complete a
         expect((await call(later, 'submit_answer', { target: next.target, answer })).isError).toBe(
           true,
         );
-        next = await data(later, 'get_next_activity', { lessonMode: 'check' });
+        next = await data(later, 'get_next_activity', { sessionId: next.sessionId });
       }
       expect(next.activityId).not.toBe(reviewActivity);
       expect((await history()).length).toBeGreaterThan(before);
+      const updated = await db.select().from(reviewCards).where(inArray(reviewCards.id, cardIds));
+      expect(updated.some((card) => card.lastReviewAt?.getTime() === clock.getTime())).toBe(true);
     } finally {
       await later.close();
     }

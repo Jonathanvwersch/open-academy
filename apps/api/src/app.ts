@@ -189,7 +189,15 @@ export function createApp(deps: {
               content: studyContent,
               tutorEnabled: false,
             });
+            const learner = () =>
+              studyEngine.learner({
+                id: identity.id,
+                timeZone: identity.timeZone,
+                now: clock,
+                random: Math.random,
+              });
             const drafts = {
+              learner,
               db: deps.db,
               userId: identity.id,
               author: identity.author,
@@ -223,13 +231,8 @@ export function createApp(deps: {
                     (await studyContent()).papersById.get(paperId),
                     page,
                   ),
-                learner: () =>
-                  studyEngine.learner({
-                    id: identity.id,
-                    timeZone: identity.timeZone,
-                    now: clock,
-                    random: Math.random,
-                  }),
+                learner,
+                timeZone: identity.timeZone,
                 activeQuiz: async () =>
                   (
                     await drizzleLearnerStore(deps.db).listTimedQuizRuns(identity.id, {

@@ -145,6 +145,7 @@ test('skill answers contribute local days and follow-up reviews only for their l
       dueNow: 1,
       next: 'read_skill_map',
       arguments: { diagnosticId },
+      nextStep: expect.stringContaining('skill name'),
       skillReviews: {
         practiced: 2,
         completed: 1,

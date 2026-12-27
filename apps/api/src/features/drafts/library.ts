@@ -1,11 +1,12 @@
 import { randomUUID } from 'node:crypto';
-import { localDateKey, relinkSkillDiagnostic } from '@open-academy/engine';
+import { type EngineLearner, relinkSkillDiagnostic } from '@open-academy/engine';
 import { screenChoices } from '@open-academy/engine/api';
 import { parseCourses } from '@open-academy/engine/node';
 import { and, eq, inArray } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
+import { earliestReview, skillReviewFields } from '../mcp-review-handoff.js';
 import { boundGeneratedFile, courseFromLesson, courseFromLessons } from './course-from-lesson.js';
 import { courseDraftIssues, courseDraftNextStep, formatValidationIssues } from './course-issues.js';
 import { checkPosition, DraftError, seriesForBuild } from './draft-conflicts.js';
@@ -13,7 +14,11 @@ import { listDrafts } from './draft-list.js';
 import { guestPublishMessage } from './guest-access.js';
 import { refreshSeriesSkills, skillDiagnostics, snapshot } from './lesson-diagnostics.js';
 import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
-import { privateLessonDueAt, privateLessonFeedback } from './private-lesson-review.js';
+import {
+  duePrivateLessons,
+  privateLessonDueAt,
+  privateLessonFeedback,
+} from './private-lesson-review.js';
 import {
   loadOpenPrivateLessons,
   loadSeriesLessons,
@@ -42,6 +47,7 @@ export type DraftAccess = {
   author: boolean;
   now: () => Date;
   timeZone?: string;
+  learner?: () => EngineLearner;
   origin?: string;
 };
 
@@ -69,7 +75,15 @@ function privateLessonTurn(
   };
 }
 
-export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC' }: DraftAccess) {
+export function draftLibrary({
+  db,
+  userId,
+  author,
+  now,
+  origin,
+  learner,
+  timeZone = 'UTC',
+}: DraftAccess) {
   const own = (id: string) => and(eq(courseDrafts.id, id), eq(courseDrafts.userId, userId));
   const writeAuthor = () => {
     if (!author) throw new DraftError(guestPublishMessage(origin));
@@ -172,34 +186,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
   }
   return {
     list: (series?: string) => listDrafts(db, userId, series),
-    async dueLessons(timeZone: string) {
-      const today = localDateKey(now(), timeZone);
-      const rows = await db
-        .select({
-          id: courseDrafts.id,
-          title: courseDrafts.title,
-          revision: courseDrafts.revision,
-          dueAt: courseDrafts.dueAt,
-        })
-        .from(courseDrafts)
-        .where(and(eq(courseDrafts.userId, userId), eq(courseDrafts.kind, 'lesson')));
-      return rows.flatMap((row) => {
-        if (!row.dueAt) return [];
-        const dueOn = localDateKey(row.dueAt, timeZone);
-        if (dueOn > today) return [];
-        return [
-          {
-            id: row.id,
-            title: row.title,
-            revision: row.revision,
-            dueAt: row.dueAt.toISOString(),
-            overdue: dueOn < today,
-            next: 'open_draft' as const,
-            arguments: { id: row.id },
-          },
-        ];
-      });
-    },
+    dueLessons: (zone: string) => duePrivateLessons(db, userId, now(), zone),
     openLessons: () => loadOpenPrivateLessons(db, userId),
     preview,
     async readLesson(id: string) {
@@ -311,16 +298,7 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
       if (!advances) {
         return { ...grade, retry: true, ...privateLessonTurn(lesson, id, revision, attempt) };
       }
-      const seriesGuidance =
-        finished && lesson.series
-          ? seriesPassGuidance({
-              passHadLapse,
-              currentId: id,
-              series: lesson.series,
-              lessons: await loadSeriesLessons(db, userId, lesson.series.id),
-            })
-          : undefined;
-      return {
+      const answered = {
         ...grade,
         ...(dontRemember
           ? {
@@ -328,16 +306,33 @@ export function draftLibrary({ db, userId, author, now, origin, timeZone = 'UTC'
               correctAnswer: privateLessonChoices(question.options)[question.correctIndex].text,
             }
           : {}),
-        ...(finished
-          ? {
-              question: null,
-              upNext: null,
-              next: seriesGuidance?.next ?? null,
-              passComplete: true,
-              ...(seriesGuidance ?? {}),
-            }
-          : privateLessonTurn(lesson, id, revision, attempt + 1)),
       };
+      if (!finished)
+        return { ...answered, ...privateLessonTurn(lesson, id, revision, attempt + 1) };
+
+      // The pass is saved. A failed suggestion read must not make the answer look retryable.
+      const study = learner?.();
+      const [lessons, reviews, due] = await Promise.all([
+        duePrivateLessons(db, userId, now(), timeZone).catch(() => []),
+        study?.reviews().catch(() => undefined),
+        study?.dueReviewCount().catch(() => undefined),
+      ]);
+      const review = earliestReview(reviews?.body, lessons, skillReviewFields(due, {}), timeZone);
+      const seriesLessons =
+        !review && lesson.series
+          ? await loadSeriesLessons(db, userId, lesson.series.id).catch(() => undefined)
+          : undefined;
+      const guidance =
+        review ??
+        (lesson.series && seriesLessons
+          ? seriesPassGuidance({
+              passHadLapse,
+              currentId: id,
+              series: lesson.series,
+              lessons: seriesLessons,
+            })
+          : { next: null });
+      return { ...answered, question: null, upNext: null, passComplete: true, ...guidance };
     },
     async fromSeries(seriesId: string) {
       const lessons = await seriesForBuild(db, userId, seriesId);

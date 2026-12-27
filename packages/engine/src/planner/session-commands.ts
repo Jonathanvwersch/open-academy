@@ -13,6 +13,7 @@ import type { FlowStore } from '../store/flow-store.js';
 import type { Activity, Session, SessionStore } from '../store/session-store.js';
 import { withReviewTopics } from './home-plan.js';
 import { buildReviewActivityForConcept, collectDueReviewCards } from './review-candidates.js';
+import { attemptedExerciseIdsByActivity, reviewTopicsForActivity } from './review-topics.js';
 import { separateStudyPlan } from './scheduled-study.js';
 import { planSession, replan } from './scheduler.js';
 import { type SessionPreferences, sessionBudget } from './session-budget.js';
@@ -73,6 +74,7 @@ export async function createSession(
     budgetMinutes?: number;
     focusConceptId?: Id;
     requestedReviews?: true;
+    reviewTopicId?: string;
     publishedStudy?: { replacesSessionId?: string };
   },
   reads: {
@@ -159,11 +161,34 @@ export async function createSession(
     for (const session of existing) {
       if (!(session.plan as { requestedReviews?: boolean } | null)?.requestedReviews) continue;
       const activities = await store.listActivities(learnerId, { sessionIds: [session.id] });
-      if (activities.some((row) => row.status === 'planned' || row.status === 'in_progress'))
+      const open = activities.filter(
+        (row) => row.status === 'planned' || row.status === 'in_progress',
+      );
+      const mixedIds = open
+        .filter((row) => row.kind === 'review' && !row.conceptId && row.status === 'in_progress')
+        .map((row) => row.id);
+      const attempted =
+        input.reviewTopicId && mixedIds.length
+          ? attemptedExerciseIdsByActivity(
+              await store.listAttempts(learnerId, { activityIds: mixedIds }),
+            )
+          : undefined;
+      const matched = open.find(
+        (row) =>
+          !input.reviewTopicId ||
+          row.conceptId === input.reviewTopicId ||
+          (row.kind === 'review' &&
+            !row.conceptId &&
+            reviewTopicsForActivity(row, index, attempted?.get(row.id)).some(
+              (topic) => topic.conceptId === input.reviewTopicId,
+            )),
+      );
+      if (matched)
         return {
           kind: 'created' as const,
           session: {
             ...session,
+            ...(input.reviewTopicId ? { reviewActivityId: matched.id } : {}),
             userId: learnerId,
             activities: activities.map((row) =>
               sessionActivityPayload(withReviewTopics(row, index)),
@@ -173,7 +198,7 @@ export async function createSession(
     }
   }
   let plan = input.requestedReviews
-    ? requestedReviewPlan(state, index, now)
+    ? requestedReviewPlan(state, index, now, input.reviewTopicId)
     : planSession(state, index, now, budgetMinutes, sessionKind, undefined, undefined, {
         focusConceptId: input.focusConceptId,
       });
@@ -247,7 +272,12 @@ export async function createSession(
   return { kind: 'created' as const, session: { ...session, userId: learnerId, activities } };
 }
 
-function requestedReviewPlan(state: SchedulerState, content: ContentIndex, now: Date) {
+function requestedReviewPlan(
+  state: SchedulerState,
+  content: ContentIndex,
+  now: Date,
+  topicId?: string,
+) {
   const reviewState = { ...state, focusSubjectId: undefined };
   const due = collectDueReviewCards(reviewState, content, now, undefined, new Set());
   const byDueDate = [...due.entries()].sort(
@@ -257,6 +287,7 @@ function requestedReviewPlan(state: SchedulerState, content: ContentIndex, now: 
       left[0].localeCompare(right[0]),
   );
   for (const [conceptId, cards] of byDueDate) {
+    if (topicId && conceptId !== topicId) continue;
     const activity = buildReviewActivityForConcept(reviewState, content, now, conceptId, cards);
     if (activity) return { activities: [activity], reasons: [activity.reason] };
   }
