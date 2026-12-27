@@ -27,6 +27,7 @@ export function renderingTests() {
     await frame.getByRole('button', { name: /Five/ }).click();
     await button('Submit').click();
     await expect(tables).toHaveCount(2);
+    await expect(tables.last()).toHaveCSS('color', rgb('4c524e'));
     for (const rendered of await tables.all()) {
       await expect(rendered.locator('th')).toHaveText(['Inputs', 'Validation error', 'Test error']);
       for (const [i, align] of ['left', 'right', 'center'].entries()) {
@@ -77,6 +78,27 @@ export function renderingTests() {
     await expect(frame.locator('p math msup')).toHaveCount(1);
     await expect(frame.locator('img')).toHaveCount(0);
   });
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`Increased contrast strengthens ${theme} hints and metadata`, async ({ page }) => {
+      await page.emulateMedia({ contrast: 'more' });
+      const { frame } = await mount(
+        page,
+        'review',
+        {
+          ...review,
+          question: { ...question, type: 'numeric', options: undefined },
+        },
+        { theme },
+      );
+      const secondary = rgb(theme === 'light' ? '4c524e' : 'c6c5be');
+      await expect(frame.locator('header')).toHaveCSS('color', secondary);
+      const input = frame.getByRole('textbox');
+      expect(await input.evaluate((node) => getComputedStyle(node, '::placeholder').color)).toBe(
+        secondary,
+      );
+    });
+  }
 
   for (const widget of ['review', 'quiz', 'progress'] as const) {
     for (const [os, theme] of [

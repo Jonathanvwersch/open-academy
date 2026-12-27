@@ -38,7 +38,8 @@ h3 {
 [data-outcome="correct"] span {
   color: var(--correct);
 }
-.outcome ~ p {
+.outcome ~ p,
+.outcome ~ .table-content {
   color: var(--secondary-foreground);
 }
 [data-state="right"] {

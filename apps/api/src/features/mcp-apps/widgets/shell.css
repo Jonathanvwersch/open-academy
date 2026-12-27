@@ -58,6 +58,13 @@
   color-scheme: dark;
 }
 
+@media (prefers-contrast: more) {
+  :root {
+    --placeholder: var(--secondary-foreground);
+    --muted-foreground: var(--secondary-foreground);
+  }
+}
+
 body {
   margin: 0;
 }
