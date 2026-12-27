@@ -36,19 +36,18 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(instructions).toContain(
     'If the first answer is unknown or incorrect, stop the diagnostic',
   );
-  expect(instructions).toContain('worked example');
+  expect(instructions).toContain('Level 1 conceptual question without API jargon');
   expect(instructions).not.toMatch(/[:—–]/);
   const { tools } = await client.listTools();
   const startedTool = tools.find((tool) => tool.name === 'get_started');
   const triggers = [
     'explain how X works',
     'why does X happen?',
-    'help me understand X',
+    'what is X?',
     'teach me X',
     'quiz me on X',
-    'just explain X in two sentences',
+    'If intent is unclear, ask one short question before quizzing',
     'answer immediately without tools, a diagnostic or a quiz',
-    'Offer practice or a saved private lesson only when helpful',
     'help me learn X',
     'help me study X',
     'explain this codebase',

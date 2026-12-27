@@ -17,6 +17,9 @@ import {
 import { classify, gradedReview } from '../../src/features/mcp-apps/widgets/review-data.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
+const cardReply =
+  'When an interactive card is shown, never repeat the question prompt, choices, feedback, or progress in chat.';
+const choiceIds = ['sl-check-target', 'sl-classify-vs-regress'];
 const db = createDb(env.TEST_DATABASE_URL);
 const content = loadContent('tests/fixtures/content');
 afterAll(async () => {
@@ -165,6 +168,7 @@ test('a self-check and partial explanation keep the same question active until t
     const first = await data(client, 'get_next_activity', { sessionId });
     expect(first.upNext.canPresentWhileSaving).toBe(false);
     expect(first.upNext.canPresentWithFullSelfCheck).toBe(true);
+    expect(first.tutoring.guidance).toContain(cardReply);
     expect(first.tutoring.guidance).toContain('On the first submit_answer call');
     expect(first.question.rubric[0]).toMatchObject({ id: 'r1', criterion: expect.any(String) });
     expect(JSON.stringify(first.question)).not.toMatch(/"(exemplar|solution|answer)":/);
@@ -184,6 +188,7 @@ test('a self-check and partial explanation keep the same question active until t
       target: first.target,
       answer: { text, metCriteria: ['r1'] },
     });
+    expect(retry.tutoring.guidance).toContain(cardReply);
     expect(retry).toMatchObject({
       followUp: true,
       retryAllowed: true,
@@ -230,10 +235,7 @@ test('a fully self-checked review answer advances directly to the buffered quest
 });
 
 test('a chat with a stale question can resume after a browser answer without recording it twice', async () => {
-  const { app, browser, client, sessionId, attemptsForActivity } = await startReview([
-    'sl-check-target',
-    'sl-classify-vs-regress',
-  ]);
+  const { app, browser, client, sessionId, attemptsForActivity } = await startReview(choiceIds);
   try {
     const first = await data(client, 'get_next_activity', { sessionId });
     const web = await app.request('/api/attempts', {
@@ -293,10 +295,7 @@ test('dependent multistep questions stay buffered until grading returns their ow
 });
 
 test('a review target belongs to its session and concurrent browser and chat answers save once', async () => {
-  const { app, browser, client, sessionId, attemptsForActivity } = await startReview([
-    'sl-check-target',
-    'sl-classify-vs-regress',
-  ]);
+  const { app, browser, client, sessionId, attemptsForActivity } = await startReview(choiceIds);
   try {
     const first = await data(client, 'get_next_activity', { sessionId });
     const mismatched = await call(client, 'submit_answer', {

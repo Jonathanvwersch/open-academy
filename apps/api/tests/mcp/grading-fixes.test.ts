@@ -92,6 +92,7 @@ test('skill evidence accepts on, spaced and phase, and a later local day can rai
         },
       ],
     });
+    expect(raised.map).toMatch(/Edge cases.*4\/5 +\* independent/);
     expect(raised.skills.find((skill: { id: string }) => skill.id === 'edge').level).toBe(4);
   } finally {
     await client.close();

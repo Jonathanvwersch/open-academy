@@ -33,7 +33,7 @@ const engineMap = {
 };
 
 test.each(['unknown', 'incorrect'])(
-  'teach immediately after %s in diagnosis and practice',
+  'end diagnosis after %s and probe more narrowly in practice',
   async (result) => {
     const store = memoryStore();
     const now = new Date();
@@ -73,7 +73,9 @@ test.each(['unknown', 'incorrect'])(
       const evidence =
         tools.find((tool) => tool.name === 'update_skill_evidence')?.description ?? '';
       expect(diagnostic).toContain('stop the diagnostic');
-      expect(evidence).toContain('stop quizzing');
+      expect(diagnostic).toContain('Level 1 conceptual question without API jargon');
+      expect(evidence).toContain('2 to 3 failed attempts');
+      expect(evidence).toContain('an edge case and a clear teach-back');
       expect(diagnostic).toContain('update_skill_evidence');
       expect(evidence).toContain('mastery levels and spaced-review schedule');
       expect(evidence).toContain(
@@ -114,12 +116,12 @@ test.each(['unknown', 'incorrect'])(
         probes: [{ skillIds: ['locks'], demonstrates: 1, result, help: 'none' }],
       });
       expect(saved).toMatchObject({ complete: true, phase: 'teaching', questionsAsked: 1 });
-      expect(saved.guidance).toContain('Stop quizzing');
+      expect(saved.guidance).toContain('choose another starting skill');
       expect(saved.guidance).toContain('update_skill_evidence');
       expect(saved.guidance).not.toContain('ask whether the learner wants a full course');
       expect(saved.skills[0]).toMatchObject({
         teachingMode: 'explain',
-        teachingGuidance: expect.stringContaining('worked example'),
+        teachingGuidance: expect.stringContaining('a few sentences'),
       });
       expect(saved.guidance).not.toMatch(/[:—–]/);
 
@@ -129,8 +131,9 @@ test.each(['unknown', 'incorrect'])(
           diagnosticId: saved.diagnosticId,
           probes,
         });
-        expect(practiced.guidance).toContain('Stop quizzing');
-        expect(practiced.guidance).toContain('worked example');
+        expect(practiced.guidance).toContain('a narrower question that exposes the contradiction');
+        expect(practiced.guidance).toContain('retest from a different angle');
+        expect(practiced.guidance).not.toContain('worked example');
         expect(practiced.guidance).not.toMatch(/[:—–]|next practice question/);
         expect(practiced.teachFirst[0]?.id).toBe('threads');
         expect(practiced.skills[1]?.teachingMode).toBe('explain');
