@@ -10,7 +10,7 @@ const activity = z.object({
   questionNumber: z.int().positive().optional().catch(undefined),
   totalQuestions: z.int().positive().optional().catch(undefined),
 });
-const review = activity
+export const review = activity
   .extend({
     stage: z.literal('question'),
     kind: z.literal('review'),

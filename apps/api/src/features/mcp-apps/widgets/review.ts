@@ -1,3 +1,4 @@
+import './review-host.js';
 import { hostError, toolError } from './answer-error.js';
 import {
   action,
@@ -19,7 +20,7 @@ import {
   reviewDisplay,
   reviewFeedback,
 } from './review-data.js';
-import { checkReview, remember } from './review-progress.js';
+import { checkReview, preview, remember, saved } from './review-progress.js';
 import { app } from './shell.js';
 
 function chat(label: string, message: string) {
@@ -181,13 +182,21 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
 
 function restore(turn: Review, grade?: Grade, continuing = false) {
   if (turn.stage !== 'question') return grade ? receipt(grade) : front(turn);
+  const progress = saved(turn, continuing);
+  const cached = preview(turn, progress);
+  if (cached) front(cached);
+  else card.replaceChildren();
+  // request locks the preview until the host confirms the active question.
   current = undefined;
-  card.replaceChildren();
   void request(
-    ui.loadingReview,
-    () => checkReview(turn, continuing),
+    cached ? '' : ui.loadingReview,
+    () => checkReview(turn, progress),
     (live) => {
       if ('turn' in live) {
+        if (cached && JSON.stringify(cached) === JSON.stringify(live.turn)) {
+          current = cached;
+          return;
+        }
         if (grade && JSON.stringify(turn.target) === JSON.stringify(live.turn.target)) {
           return receipt({ ...grade, nextReview: live.turn });
         }

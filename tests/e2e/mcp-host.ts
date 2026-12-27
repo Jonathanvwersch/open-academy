@@ -9,7 +9,7 @@ type Reply = { hold?: boolean } & (
 type Host = {
   theme?: 'light' | 'dark';
   transparent?: boolean;
-  tools?: boolean;
+  tools?: boolean | 'disabled';
   storage?: boolean;
   checks?: Reply[];
   replies?: Reply[];
@@ -79,7 +79,9 @@ export async function mount(
               hostInfo: { name: 'Playwright', version: '1.0.0' },
               hostCapabilities: {
                 message: { text: {} },
-                ...(host.tools === false ? {} : { serverTools: {} }),
+                ...(host.tools === false
+                  ? {}
+                  : { serverTools: host.tools === 'disabled' ? false : {} }),
               },
               hostContext: {
                 theme: host.theme,
@@ -131,7 +133,8 @@ export async function mount(
     notify: (data: unknown) => bridge.evaluate((host, params) => host.notify(params), result(data)),
     setTheme: (theme: 'light' | 'dark') =>
       bridge.evaluate((host, value) => host.setTheme(value), theme),
-    remount: (tools?: boolean) => bridge.evaluate((host, enabled) => host.remount(enabled), tools),
+    remount: (tools?: Host['tools']) =>
+      bridge.evaluate((host, enabled) => host.remount(enabled), tools),
     checks: () => bridge.evaluate((host) => host.checks),
     release: () => bridge.evaluate((host) => host.release()),
     calls: () => bridge.evaluate((host) => host.calls),
