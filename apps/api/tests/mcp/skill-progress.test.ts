@@ -150,7 +150,7 @@ test('skill answers contribute local days and follow-up reviews only for their l
         practiced: 2,
         completed: 1,
         dueNow: 1,
-        queue: [{ diagnosticId, skillId: 'name', dueOn: today, due: true }],
+        queue: [{ diagnosticId, skillId: 'name', title: 'Name the idea', dueOn: today, due: true }],
       },
     });
     expect(await data(other, 'get_study_progress', { view: 'progress' })).toMatchObject({

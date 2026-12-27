@@ -13,6 +13,7 @@ const target = { ...ref, kind: 'exercise', mode: 'review', exerciseId: 'q1', exp
 const turn = {
   ...ref,
   stage: 'question',
+  title: 'Data Leakage',
   kind: 'review',
   next: 'submit_answer',
   target,
@@ -72,15 +73,16 @@ test('sandboxed math choices visibly select and submit the original option id', 
   const { frame, calls } = await openReview(t, turn, {
     result: { content: [], structuredContent: { data: { outcome: 'correct' } } },
   });
+  await expect(frame.locator('header')).toHaveText('Review: Data Leakage');
   const choices = frame.locator('[aria-pressed]');
   await choices.first().click();
   const third = choices.nth(2);
-  await third.locator('math').click();
+  await third.locator('.katex').click();
   await expect(choices.first()).toHaveAttribute('aria-pressed', 'false');
   await expect(third).toHaveAttribute('aria-pressed', 'true');
-  await expect(third).toHaveCSS('background-color', 'rgb(18, 70, 155)');
-  assert.match(await third.evaluate((node) => getComputedStyle(node, '::before').content), /✓/);
-  await frame.getByText('Submit answer').click();
+  await expect(third).toHaveCSS('background-color', 'rgb(233, 236, 227)');
+  await expect(third.locator('.badge')).toHaveText('C');
+  await frame.getByText('Submit').click();
   await expect(frame.getByText('Correct')).toBeVisible();
   const [call] = await calls();
   assert.equal(call.method, 'tools/call');
@@ -95,6 +97,7 @@ test('a chat grade shows the receipt and an actionable explanation with lapse su
     {
       ...turn,
       status: 'graded',
+      reviewTitle: 'Vectors',
       outcome: 'correct',
       feedback: 'Well done',
       question: { id: 'q2', type: 'explain', prompt: 'Explain why' },
@@ -102,12 +105,13 @@ test('a chat grade shows the receipt and an actionable explanation with lapse su
     },
     { result: { isError: true, content: [{ type: 'text', text: '{"staleTarget":true}' }] } },
   );
+  await expect(frame.locator('header')).toHaveText(['Review: Vectors', 'Review: Data Leakage']);
   await expect(frame.getByText('Well done')).toBeVisible();
   await expect(frame.getByText('Explain why')).toBeVisible();
   await expect(frame.getByRole('textbox')).toBeVisible();
   await frame.getByText("I don't remember").click();
-  await expect(frame.getByRole('status')).toContainText('already answered');
-  await expect(frame.getByText('Submit answer')).toHaveCount(0);
+  await expect(frame.getByText('✓ Review: Data Leakage')).toBeVisible();
+  await expect(frame.getByText('Submit')).toHaveCount(0);
   const sent = await calls();
   assert.equal(sent.length, 1);
   assert.deepEqual(sent[0].params.arguments, { target: next, dontRemember: true });
@@ -125,7 +129,7 @@ test('failed tool requests show the host error and send the selected answer to c
     error: { code: -32601, message: 'Unavailable: tools — disabled' },
   });
   await frame.locator('[aria-pressed]').nth(2).click();
-  await frame.getByText('Submit answer').click();
+  await frame.getByText('Submit').click();
   const status = frame.getByRole('status');
   await expect(status).toContainText('sent to chat');
   await expect(status).toContainText('Unavailable tools disabled');
@@ -145,8 +149,8 @@ test('chat-only hosts receive the explanation without waiting for a tool timeout
     null,
   );
   await frame.getByRole('textbox').fill('My explanation');
-  await frame.getByText('Submit answer').click();
-  await expect(frame.getByRole('status')).toContainText('sent to chat');
+  await frame.getByText('Submit').click();
+  await expect(frame.getByRole('status')).toHaveText('Sent to tutor for grading');
   const sent = await calls();
   assert.equal(sent.length, 1);
   assert.equal(sent[0].method, 'ui/message');

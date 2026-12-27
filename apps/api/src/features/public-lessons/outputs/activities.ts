@@ -28,6 +28,7 @@ const target = z
   .describe('Copy this target unchanged when submitting the learner’s answer.');
 const preview = z
   .object({
+    title: z.string().nullish(),
     question: exercise,
     target,
     canPresentWhileSaving: z.boolean(),
@@ -146,6 +147,8 @@ const feedback = {
 };
 const attempt = z.looseObject({
   ...feedback,
+  reviewTitle: z.string().optional(),
+  title: z.string().nullish(),
   status: z.literal('graded'),
   correct: z.number(),
   credit: z.number(),

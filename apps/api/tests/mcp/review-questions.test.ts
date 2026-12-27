@@ -32,12 +32,8 @@ async function startReview(
   multistepId?: string,
   kind: 'practice' | 'review' = 'review',
 ) {
-  const app = createApp({
-    db,
-    content: await content,
-    demo: { ttlHours: 24 },
-    tutorProvider: null,
-  });
+  const demo = { ttlHours: 24 };
+  const app = createApp({ db, content: await content, demo, tutorProvider: null });
   const learner = await connect(app);
   const [session] = await db
     .insert(studySessions)
@@ -68,18 +64,17 @@ async function startReview(
 }
 
 test('mixed review returns one public question ahead and refills it with each submitted answer', async () => {
-  const { client, sessionId, attemptsForActivity } = await startReview([
-    'sl-check-target',
-    'vectors-fixture-1-basics',
-    'sl-classify-vs-regress',
-  ]);
+  const ids = ['sl-check-target', 'vectors-fixture-1-basics', 'sl-classify-vs-regress'];
+  const { client, sessionId, attemptsForActivity } = await startReview(ids);
   try {
     const first = await data(client, 'get_next_activity', { sessionId });
     expect(classify(first).type).toBe('review');
     expect(first).toMatchObject({
       stage: 'question',
+      title: 'Supervised learning',
       question: { id: 'sl-check-target' },
       upNext: {
+        title: 'Vectors',
         canPresentWhileSaving: true,
         question: { id: 'vectors-fixture-1-basics', prompt: expect.any(String) },
         target: { exerciseId: 'vectors-fixture-1-basics', expectedAttempt: 1 },
@@ -95,19 +90,24 @@ test('mixed review returns one public question ahead and refills it with each su
     expect(gradedReview(second)?.nextReview?.target).toEqual(second.target);
     expect(second).toMatchObject({
       saved: true,
+      reviewTitle: 'Supervised learning',
+      title: 'Vectors',
       status: 'graded',
       attemptId: expect.any(String),
       question: first.upNext.question,
       target: first.upNext.target,
-      upNext: { question: { id: 'sl-classify-vs-regress' } },
+      upNext: { title: 'Supervised learning', question: { id: 'sl-classify-vs-regress' } },
     });
     const third = await data(client, 'submit_answer', { target: second.target, answer: 'a' });
     expect(third).toMatchObject({
+      reviewTitle: 'Vectors',
+      title: 'Supervised learning',
       question: second.upNext.question,
       target: second.upNext.target,
       upNext: null,
     });
     const final = await data(client, 'submit_answer', { target: third.target, answer: ['a', 'c'] });
+    expect(final).toMatchObject({ title: first.title, reviewTitle: first.title });
     expect(final).toMatchObject({ status: 'graded', activityCompleted: true });
     expect(final.question).toBeUndefined();
     expect(await attemptsForActivity()).toHaveLength(3);

@@ -50,7 +50,12 @@ function gradeKey(grade: Grade) {
   return JSON.stringify(target?.kind === 'lesson' ? target : grade);
 }
 
-function title(turn: Review) {
+function reviewHeader(topic?: string | null) {
+  return topic?.trim() ? `Review: ${topic.trim()}` : 'Review';
+}
+
+function title(turn: Review, inChat = false) {
+  if (turn.stage === 'question' && !inChat) return reviewHeader(turn.title);
   const topic = turn.title || (turn.stage === 'lesson_question' ? turn.teaching?.title : undefined);
   return [turn.stage === 'question' ? 'Review' : 'Lesson', topic].filter(Boolean).join(' · ');
 }
@@ -160,8 +165,10 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
   const next = grade.nextReview;
   card.querySelector('.previous')?.remove();
   const marked = turn?.question.type === 'mc' && markChoices(turn, grade);
-  if (!turn) card.replaceChildren();
-  else if (turn.question.type !== 'mc') card.querySelector('form')?.remove();
+  if (!turn) {
+    card.replaceChildren();
+    if (grade.reviewTitle) card.append(element('header', reviewHeader(grade.reviewTitle)));
+  } else if (turn.question.type !== 'mc') card.querySelector('form')?.remove();
   const expected = grade.correctAnswer || grade.exemplar;
   const outcome = forgot || grade.dontRemember || grade.assisted ? 'review' : grade.outcome;
   const line = element('div');
@@ -201,7 +208,7 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
   if (turn) {
     const discuss = chat(
       'Discuss in chat',
-      `Help me understand this question from ${title(turn)}. “${turn.question.prompt.slice(0, 320)}”`,
+      `Help me understand this question from ${title(turn, true)}. “${turn.question.prompt.slice(0, 320)}”`,
     );
     discuss.className = 'quiet';
     footer.append(discuss);

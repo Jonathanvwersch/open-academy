@@ -151,7 +151,7 @@ export async function runEngineOperation(
     case 'lessonReview':
       return readLessonReview(request, operation.conceptId);
     case 'exercise':
-      return readExercise(request, operation.id);
+      return readExercise(request, operation.id, operation.includeConceptTitle);
     case 'hint':
       return hintOperation(request, operation.body);
     case 'tutorContext':

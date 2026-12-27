@@ -22,7 +22,7 @@ export type EngineOperation =
   | { kind: 'planWeek' }
   | { kind: 'lesson'; conceptId: string }
   | { kind: 'lessonReview'; conceptId: string }
-  | { kind: 'exercise'; id: string }
+  | { kind: 'exercise'; id: string; includeConceptTitle?: boolean }
   | { kind: 'hint'; body: unknown }
   | ({ kind: 'tutorContext' } & TutorContextInput)
   | { kind: 'activeSession' }

@@ -128,6 +128,7 @@ const reviewFields = {
           dueOn: z.string(),
           diagnosticId: z.string(),
           skillId: z.string(),
+          title: z.string(),
           label: z.string(),
           due: z.boolean(),
         }),

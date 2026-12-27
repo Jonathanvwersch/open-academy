@@ -57,6 +57,7 @@ test('missed private lesson answers stay on the question and are due the next mo
     expect(JSON.stringify(result)).not.toContain('correctIndex');
     const firstMiss = JSON.parse(textOf(result));
     expect(firstMiss).toMatchObject({
+      title: lessonBody.title,
       correct: false,
       retry: true,
       attempt: 1,
@@ -88,7 +89,12 @@ test('missed private lesson answers stay on the question and are due the next mo
       attempt: 1,
       option: 'A',
     });
-    expect(recovered).toMatchObject({ correct: true, passComplete: true, feedback: explanation });
+    expect(recovered).toMatchObject({
+      title: lessonBody.title,
+      correct: true,
+      passComplete: true,
+      feedback: explanation,
+    });
     expect(new Date(recovered.dueAt).getTime()).toBeGreaterThan(now.getTime());
 
     const sameEvening = await data(client, 'get_study_progress', { view: 'plan' });
@@ -225,8 +231,11 @@ test('a later correct answer keeps a forgotten question due until a clean review
       data(client, 'answer_private_lesson', { ...saved, attempt, ...input });
     await answer(1, { option: 'A' });
     await answer(2, { option: 'A' });
+    const review = await data(client, 'open_draft', { id: saved.id });
+    expect(review).toMatchObject({ title: lessonBody.title, upNext: { title: lessonBody.title } });
     const lapse = await answer(3, { dontRemember: true });
     expect(lapse).toMatchObject({
+      title: lessonBody.title,
       correct: false,
       retry: false,
       target: { attempt: 4 },
