@@ -15,23 +15,24 @@
     format("woff2");
 }
 
-/* Mirror apps/web/src/app/styles.css. The host can override the system scheme. */
+/* Keep the web app's light palette in every host. */
 :root {
-  color-scheme: light dark;
-  --foreground: light-dark(#282e28, #eeefe8);
-  --card: light-dark(#fefdfb, #242b25);
-  --primary: light-dark(#3c4939, #d3ddc5);
-  --primary-foreground: light-dark(#fafbf6, #263124);
-  --secondary: light-dark(#e9ece3, #303b30);
-  --muted: light-dark(#efefe8, #2c342d);
-  --muted-foreground: light-dark(#636a60, #b0b7a9);
-  --border: light-dark(#dcdfd4, #3e493e);
-  --input: light-dark(#d1d6c8, #4a5649);
-  --ring: light-dark(#7b896e, #a4b591);
+  color-scheme: light;
+  --background: #f5f4ef;
+  --foreground: #282e28;
+  --card: #fefdfb;
+  --primary: #3c4939;
+  --primary-foreground: #fafbf6;
+  --secondary: #e9ece3;
+  --muted: #efefe8;
+  --muted-foreground: #636a60;
+  --border: #dcdfd4;
+  --input: #d1d6c8;
+  --ring: #7b896e;
   --radius: 0.625rem;
   --radius-xl: calc(var(--radius) * 1.4);
   color: var(--foreground);
-  background: transparent;
+  background: var(--background);
   font:
     1rem / 1.5 "Source Sans 3 Variable",
     ui-sans-serif,
@@ -40,14 +41,6 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
 }
 
 body {

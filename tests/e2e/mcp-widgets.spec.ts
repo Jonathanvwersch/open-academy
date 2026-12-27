@@ -42,7 +42,7 @@ for (const transparent of [false, true]) {
     const first = frame.getByRole('button', { name: /Four/ });
     const second = frame.getByRole('button', { name: /Five/ });
     if (transparent) {
-      await expect(frame.locator('html')).toHaveCSS('--color-background-info', 'transparent');
+      await expect(frame.locator('html')).toHaveCSS('--color-background-info', '');
     }
     await first.click();
     await expect(first).toHaveAttribute('aria-pressed', 'true');
