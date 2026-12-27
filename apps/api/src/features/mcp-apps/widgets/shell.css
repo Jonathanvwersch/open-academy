@@ -15,20 +15,27 @@
     format("woff2");
 }
 
-/* Keep the web app's light palette in every host. */
 :root {
-  color-scheme: light;
-  --background: #f5f4ef;
-  --foreground: #282e28;
-  --card: #fefdfb;
-  --primary: #3c4939;
-  --primary-foreground: #fafbf6;
-  --secondary: #e9ece3;
-  --muted: #efefe8;
-  --muted-foreground: #636a60;
-  --border: #dcdfd4;
-  --input: #d1d6c8;
-  --ring: #7b896e;
+  color-scheme: light dark;
+  --background: light-dark(#f5f4ef, #181817);
+  --foreground: light-dark(#1f2421, #f2f1ec);
+  --secondary-foreground: light-dark(#4c524e, #c6c5be);
+  --muted-foreground: light-dark(#737873, #92918b);
+  --card: light-dark(#fefdfb, #20201e);
+  --border: light-dark(#e4e2da, #2e2e2b);
+  --divider: light-dark(#eceae2, #2a2a27);
+  --input: light-dark(#f8f7f2, #262624);
+  --input-border: light-dark(#dddad0, #363632);
+  --placeholder: light-dark(#8a8e88, #7c7b75);
+  --primary: light-dark(#3c4939, #3a6b4c);
+  --primary-foreground: #fff;
+  --secondary: light-dark(#e9ece3, #26382c);
+  --ring: light-dark(#7b896e, #4d8a62);
+  --track: light-dark(#e6e4dc, #2e2e2b);
+  --fill: light-dark(#3c4939, #4d8a62);
+  --correct: light-dark(#1f5e3b, #5cb882);
+  --code: light-dark(#efece4, #2b2b28);
+  --code-foreground: light-dark(#232924, #e8e7e1);
   --radius: 0.625rem;
   --radius-xl: calc(var(--radius) * 1.4);
   color: var(--foreground);
@@ -41,6 +48,21 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --placeholder: var(--secondary-foreground);
+    --muted-foreground: var(--secondary-foreground);
+  }
 }
 
 body {

@@ -28,12 +28,19 @@ main:has(.previous) {
   font-size: 0.94rem;
 }
 .question + .outcome {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--divider);
   padding-top: 0.85rem;
 }
 h3 {
   font-size: 1rem;
   font-weight: 600;
+}
+[data-outcome="correct"] span {
+  color: var(--correct);
+}
+.outcome ~ p,
+.outcome ~ .table-content {
+  color: var(--secondary-foreground);
 }
 [data-state="right"] {
   background: var(--secondary);
@@ -58,7 +65,7 @@ h3 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--divider);
   padding-top: 0.75rem;
 }
 .receipt .quiet {

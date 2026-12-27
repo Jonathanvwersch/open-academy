@@ -166,14 +166,9 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
   const outcome = forgot || grade.dontRemember || grade.assisted ? 'review' : grade.outcome;
   const line = element('div');
   line.className = 'outcome';
-  const heading = element(
-    'h3',
-    outcome === 'review'
-      ? '↺ Marked for review'
-      : outcome === 'correct'
-        ? '✓ Correct'
-        : '× Incorrect',
-  );
+  const heading = element('h3');
+  if (outcome === 'correct') heading.append(element('span', '✓'), ' Correct');
+  else heading.textContent = outcome === 'review' ? '↺ Marked for review' : '× Incorrect';
   heading.dataset.outcome = outcome;
   line.append(heading);
   if (turn?.stage === 'question' || (!turn && (grade.nextReviewAt || next?.stage === 'question'))) {

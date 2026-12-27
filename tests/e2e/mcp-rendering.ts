@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Locator, test } from '@playwright/test';
 import { mount, result } from './mcp-host';
-import { grade, question, review } from './mcp-widget-fixtures';
+import { grade, question, quiz, review } from './mcp-widget-fixtures';
 
 export function renderingTests() {
   test('Review renders aligned GFM tables in prompts and explanations safely', async ({ page }) => {
@@ -27,6 +27,7 @@ export function renderingTests() {
     await frame.getByRole('button', { name: /Five/ }).click();
     await button('Submit').click();
     await expect(tables).toHaveCount(2);
+    await expect(tables.last()).toHaveCSS('color', rgb('4c524e'));
     for (const rendered of await tables.all()) {
       await expect(rendered.locator('th')).toHaveText(['Inputs', 'Validation error', 'Test error']);
       for (const [i, align] of ['left', 'right', 'center'].entries()) {
@@ -79,52 +80,149 @@ export function renderingTests() {
   });
 
   for (const theme of ['light', 'dark'] as const) {
-    test(`Host ${theme} theme keeps the light web palette and prompt typography`, async ({
-      page,
-    }) => {
-      await page.emulateMedia({ colorScheme: theme });
-      const { frame, button } = await mount(page, 'review', review, { theme });
-      const root = frame.locator('html');
-      if (theme === 'dark') {
-        await root.evaluate((node) => {
-          node.dataset.theme = 'dark';
-          node.style.setProperty('--color-background-primary', '#242b25');
-          node.style.setProperty('--color-text-primary', '#eeefe8');
-        });
-      }
-      await expect(root).toHaveCSS('color-scheme', 'light');
-      await expect(root).toHaveCSS('background-color', 'rgb(245, 244, 239)');
-      const primary = 'rgb(60, 73, 57)';
-      const submit = button('Submit');
-      await expect(submit).toHaveCSS('background-color', primary);
-      await expect(submit).toHaveCSS('color', 'rgb(250, 251, 246)');
-      await expect(frame.locator('main')).toHaveCSS('background-color', 'rgb(254, 253, 251)');
-      await expect(frame.locator('main')).toHaveCSS('color', 'rgb(40, 46, 40)');
-      // The native fill is a browser pseudo-element. Sample inside the filled third.
-      const bar = await frame.locator('progress').screenshot();
-      const fill = await page.evaluate(async (png) => {
-        const image = new Image();
-        image.src = `data:image/png;base64,${png}`;
-        await image.decode();
-        const context = document.createElement('canvas').getContext('2d');
-        if (!context) throw new Error('Canvas unavailable');
-        context.drawImage(image, 0, 0);
-        const [r, g, b] = context.getImageData(32, 1, 1, 1).data;
-        return `rgb(${r}, ${g}, ${b})`;
-      }, bar.toString('base64'));
-      expect(fill).toBe(primary);
-      const prompt = frame.getByRole('heading', { level: 2 });
-      await expect(prompt).toHaveCSS('font-family', /Source Sans 3/);
-      await expect(prompt).toHaveCSS('font-size', '16px');
-      await expect(prompt).toHaveCSS('line-height', '28px');
-      await expect(prompt).toHaveCSS('font-weight', '400');
-      await submit.focus();
-      await expect(submit).toHaveCSS('outline-color', 'rgb(123, 137, 110)');
-      await frame.locator('button[aria-pressed]').first().click();
-      await expect(frame.locator('[aria-pressed=true] .badge')).toHaveCSS(
-        'background-color',
-        primary,
+    test(`Increased contrast strengthens ${theme} hints and metadata`, async ({ page }) => {
+      await page.emulateMedia({ contrast: 'more' });
+      const { frame } = await mount(
+        page,
+        'review',
+        {
+          ...review,
+          question: { ...question, type: 'numeric', options: undefined },
+        },
+        { theme },
+      );
+      const secondary = rgb(theme === 'light' ? '4c524e' : 'c6c5be');
+      await expect(frame.locator('header')).toHaveCSS('color', secondary);
+      const input = frame.getByRole('textbox');
+      expect(await input.evaluate((node) => getComputedStyle(node, '::placeholder').color)).toBe(
+        secondary,
       );
     });
   }
+
+  for (const widget of ['review', 'quiz', 'progress'] as const) {
+    for (const [os, theme] of [
+      ['light', undefined],
+      ['dark', undefined],
+      ['light', 'dark'],
+      ['dark', 'light'],
+    ] as const) {
+      test(`${widget} with ${os} OS and ${theme ?? 'unset'} host theme`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme: os });
+        const dark = (theme ?? os) === 'dark';
+        const course = { title: 'Addition', topicsDone: 4, topicsTotal: 7 };
+        const data =
+          widget === 'progress'
+            ? { ...course, subjects: [{ courses: [course] }], streakDays: 7 }
+            : {
+                ...(widget === 'review' ? review : quiz),
+                questionNumber: 4,
+                totalQuestions: 7,
+                question: {
+                  id: question.id,
+                  type: 'numeric',
+                  prompt: 'What does `2 + 3` evaluate to?',
+                },
+              };
+        const { frame, button, setTheme } = await mount(page, widget, data, {
+          theme,
+          replies: [{ result: result({ ...grade, correctAnswer: '`5`' }) }],
+        });
+        const root = frame.locator('html');
+        if (theme) await expect(root).toHaveAttribute('data-theme', theme);
+        else await expect(root).not.toHaveAttribute('data-theme');
+        await root.evaluate((node) => {
+          node.style.setProperty('--color-background-primary', '#242b25');
+          node.style.setProperty('--color-background-secondary', '#243425');
+          node.style.setProperty('--color-background-info', '#f5f4ef');
+          node.style.setProperty('--color-text-primary', '#eeefe8');
+        });
+        await expect(root).toHaveCSS('color-scheme', theme ?? 'light dark');
+        const color = (light: string, charcoal: string) => rgb(dark ? charcoal : light);
+        const card = frame.locator('main');
+        const primary = color('3c4939', '3a6b4c');
+        const text = color('1f2421', 'f2f1ec');
+        const muted = color('737873', '92918b');
+        await expect(root).toHaveCSS('background-color', color('f5f4ef', '181817'));
+        await expect(card).toHaveCSS('background-color', color('fefdfb', '20201e'));
+        await expect(card).toHaveCSS('border-top-color', color('e4e2da', '2e2e2b'));
+        await expect(card).toHaveCSS('color', text);
+        await expect(frame.locator('header')).toHaveCSS('color', muted);
+        const submit = button(widget === 'progress' ? 'Continue studying' : 'Submit');
+        await expect(submit).toHaveCSS('background-color', primary);
+        await expect(submit).toHaveCSS('color', 'rgb(255, 255, 255)');
+        await expect(frame.locator('header progress')).toHaveCSS(
+          'background-color',
+          color('e6e4dc', '2e2e2b'),
+        );
+        expect(await progressFill(frame.locator('header progress'))).toBe(
+          color('3c4939', '4d8a62'),
+        );
+        if (widget !== 'progress') {
+          const prompt = frame.getByRole('heading', { level: 2 });
+          await expect(prompt).toHaveCSS('font-family', /Source Sans 3/);
+          await expect(prompt).toHaveCSS('font-size', '16px');
+          await expect(prompt).toHaveCSS('line-height', '28px');
+          await expect(prompt).toHaveCSS('font-weight', '400');
+          await expect(prompt).toHaveCSS('color', text);
+          const code = prompt.locator('code');
+          await expect(code).toHaveCSS('background-color', color('efece4', '2b2b28'));
+          await expect(code).toHaveCSS('color', color('232924', 'e8e7e1'));
+          const input = frame.getByRole('textbox');
+          await expect(input).toHaveCSS('background-color', color('f8f7f2', '262624'));
+          await expect(input).toHaveCSS('border-top-color', color('dddad0', '363632'));
+          expect(
+            await input.evaluate((node) => getComputedStyle(node, '::placeholder').color),
+          ).toBe(color('8a8e88', '7c7b75'));
+          await submit.focus();
+          await expect(submit).toHaveCSS('outline-color', color('7b896e', '4d8a62'));
+          if (widget === 'review') {
+            await expect(button("I don't remember")).toHaveCSS('color', muted);
+            await input.fill('5');
+            await submit.click();
+            await expect(frame.locator('.outcome h3')).toHaveCSS('color', text);
+            await expect(frame.locator('.outcome h3 span')).toHaveCSS(
+              'color',
+              color('1f5e3b', '5cb882'),
+            );
+            await expect(frame.locator('.outcome ~ p')).toHaveCSS(
+              'color',
+              color('4c524e', 'c6c5be'),
+            );
+            await expect(frame.locator('.expected')).toHaveCSS(
+              'border-top-color',
+              color('eceae2', '2a2a27'),
+            );
+          }
+        }
+        const next = dark ? 'light' : 'dark';
+        await setTheme(next);
+        await expect(root).toHaveAttribute('data-theme', next);
+        await expect(card).toHaveCSS(
+          'background-color',
+          next === 'light' ? rgb('fefdfb') : rgb('20201e'),
+        );
+      });
+    }
+  }
+}
+
+function rgb(hex: string) {
+  const channels = [0, 2, 4].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+  return `rgb(${channels.join(', ')})`;
+}
+
+async function progressFill(progress: Locator) {
+  // The native fill is a browser pseudo-element. Sample inside the filled portion.
+  const bar = await progress.screenshot();
+  return progress.page().evaluate(async (png) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${png}`;
+    await image.decode();
+    const context = document.createElement('canvas').getContext('2d');
+    if (!context) throw new Error('Canvas unavailable');
+    context.drawImage(image, 0, 0);
+    const [r, g, b] = context.getImageData(32, 1, 1, 1).data;
+    return `rgb(${r}, ${g}, ${b})`;
+  }, bar.toString('base64'));
 }
