@@ -435,6 +435,7 @@ export async function submitLessonQuiz(
       : [];
     const attachedActivityId =
       input.activityId ?? quizAnswerAttempts.find((answer) => answer.activityId)?.activityId;
+    const plannedActivityIds = new Set<string>();
     if (attachedActivityId) {
       const [activityRow] = await tx.listActivities(userId, { ids: [attachedActivityId] });
       const sessionRow = activityRow
@@ -449,6 +450,9 @@ export async function submitLessonQuiz(
           : undefined;
       const sessionActivity = session?.activities.find((item) => item.id === attachedActivityId);
       if (sessionActivity?.kind === 'learn' && sessionActivity.conceptId === conceptId && session) {
+        for (const row of session.activities) {
+          if (row.status === 'planned') plannedActivityIds.add(row.id);
+        }
         await updateActivityAndAdvance(tx, {
           userId,
           activityId: sessionActivity.id,
@@ -461,6 +465,6 @@ export async function submitLessonQuiz(
         });
       }
     }
-    return { kind: 'submitted' as const, runId: run.id, xpAwarded };
+    return { kind: 'submitted' as const, runId: run.id, xpAwarded, plannedActivityIds };
   });
 }

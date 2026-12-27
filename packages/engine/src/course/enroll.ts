@@ -78,6 +78,30 @@ export async function startCatalogCourseForStudy(
   });
 }
 
+export function isPublishedCourse(courseId: string) {
+  return courseId.startsWith('published-') && courseId.includes('--');
+}
+
+export async function setActiveCourse(
+  store: CourseStore,
+  { userId, content, now }: { userId: string; content: ContentIndex; now: () => Date },
+  courseId: string,
+) {
+  if (!isPublishedCourse(courseId)) {
+    await store.patchSettings(userId, { activeCourseId: courseId });
+    return { courseId };
+  }
+  return store.transaction(async (tx) => {
+    await tx.lockLearner(userId, 'no_key_update');
+    const enrollment = (await tx.listEnrollments(userId)).find((row) => row.courseId === courseId);
+    // Choosing an existing course must not enroll the learner or resume a paused enrollment.
+    if (enrollment?.status === 'active')
+      await selectForStudy(tx, userId, courseId, now(), await tx.getSettings(userId), content);
+    else await tx.patchSettings(userId, { activeCourseId: courseId });
+    return { courseId };
+  });
+}
+
 async function selectForStudy(
   store: CourseStore,
   userId: string,

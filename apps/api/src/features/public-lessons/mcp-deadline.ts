@@ -78,7 +78,9 @@ export async function readCappedText(
   response: Response,
   timeoutMs: number,
   maxBytes: number,
-): Promise<string | null> {
+): Promise<
+  string | { omitted: 'timeout' | 'read_error' } | { omitted: 'size_limit'; maxBytes: number }
+> {
   if (!response.body) return '';
   const reader = response.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -89,7 +91,7 @@ export async function readCappedText(
       const remaining = deadline - Date.now();
       if (remaining <= 0) {
         void reader.cancel().catch(() => {});
-        return null;
+        return { omitted: 'timeout' };
       }
       let timer: ReturnType<typeof setTimeout> | undefined;
       let chunk: ReadableStreamReadResult<Uint8Array> | 'timeout';
@@ -105,13 +107,13 @@ export async function readCappedText(
       }
       if (chunk === 'timeout') {
         void reader.cancel().catch(() => {});
-        return null;
+        return { omitted: 'timeout' };
       }
       if (chunk.done) break;
       size += chunk.value.byteLength;
       if (size > maxBytes) {
         void reader.cancel().catch(() => {});
-        return null;
+        return { omitted: 'size_limit', maxBytes };
       }
       chunks.push(chunk.value);
     }
@@ -124,7 +126,7 @@ export async function readCappedText(
     return new TextDecoder().decode(bytes);
   } catch {
     void reader.cancel().catch(() => {});
-    return null;
+    return { omitted: 'read_error' };
   }
 }
 

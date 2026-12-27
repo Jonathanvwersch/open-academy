@@ -17,6 +17,7 @@ import {
 import type { LessonRuntime } from '../lessons/run-recovery.js';
 import type { LessonGrader } from '../lessons/run-types.js';
 import { applyMastery } from '../memory/mastery-service.js';
+import { replanPublishedLesson } from './published-study.js';
 import { continueActivityOperation } from './sessions.js';
 import { type EngineRequest, type EngineResult, respond } from './types.js';
 
@@ -342,6 +343,14 @@ async function applyLessonOperation(
             })
           ).status === 200,
       );
+      if (activityCompleted && activity.session && result.kind === 'submitted') {
+        await replanPublishedLesson(
+          request,
+          activity.session,
+          conceptId,
+          result.plannedActivityIds,
+        );
+      }
       return respond({
         run,
         course: await course(),

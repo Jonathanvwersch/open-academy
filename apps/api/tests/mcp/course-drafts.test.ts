@@ -3,13 +3,13 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { parseCourses } from '@open-academy/engine/node';
 import { answerFor } from '@open-academy/engine/simulator';
-import { eq, inArray } from 'drizzle-orm';
+import { eq, inArray, sql } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { sessionActivities, studySessions, users } from '../../src/db/schema.js';
+import { mcpEvents, sessionActivities, studySessions, users } from '../../src/db/schema.js';
 import { repositoryPath } from '../../src/paths.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
@@ -117,6 +117,10 @@ test('an author can revise, preview and export private course drafts', async () 
     ).toBe(true);
     expect((await call(y, 'open_draft', { id: saved.id })).isError).toBe(true);
     expect((await data(x, 'export_course', saved)).files).toEqual(files);
+    const draftId = sql`${mcpEvents.requestParams}->'arguments'->>'id'`;
+    const exported = sql`${mcpEvents.toolName} = 'export_course' and ${draftId} = ${saved.id} and not ${mcpEvents.isError}`;
+    const [event] = await db.select().from(mcpEvents).where(exported);
+    expect(event?.responseBody).toEqual({ omitted: 'size_limit', maxBytes: 256 * 1024 });
     expect(
       (await data(x, 'preview_course', { ...saved, topicId: 'vectors' })).questions.length,
     ).toBeGreaterThan(0);

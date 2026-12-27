@@ -14,11 +14,11 @@ const id = 'learner';
 const original = 'fixture-course';
 const published = 'shared-fixture-course';
 
-async function setup() {
+async function setup(prefix = 'shared-') {
   const base = await loadContentFromDirectory(
     fileURLToPath(new URL('../../../../tests/fixtures/content', import.meta.url)),
   );
-  const content = mergePublishedContent(base, scopePublishedContent(base, 'shared-'));
+  const content = mergePublishedContent(base, scopePublishedContent(base, prefix));
   const store = memoryStore({
     settings: new Map([
       [
@@ -256,5 +256,28 @@ test.each([true, false])(
       expect((await next()).body).toMatchObject({
         activities: { 0: { conceptId: 'shared-vectors' } },
       });
+  },
+);
+
+test.each([true, false])(
+  'resume repairs a pre-existing mixed published plan with explicit id %s',
+  async (explicit) => {
+    const prefix = 'published-11111111-2222-4333-8444-555555555555-1--';
+    const { store, learner, next } = await setup(prefix);
+    const old = await next();
+    const sessionId = (old.body as { id: string }).id;
+    const courseId = prefix + original;
+    await enrollForStudy(store, id, courseId, now, false);
+    // Model an existing selection whose one-shot priority has already been consumed.
+    await store.patchSettings(id, { activeCourseId: courseId });
+    const resumed = await learner().createSession({
+      body: {},
+      resume: explicit ? { sessionId } : true,
+    });
+    expect(resumed.body).toMatchObject({ activities: { 0: { conceptId: `${prefix}vectors` } } });
+    expect(await store.listSessions(id, { ids: [sessionId] })).toMatchObject([
+      { status: 'abandoned' },
+    ]);
+    expect((await next()).body).toMatchObject({ id: (resumed.body as { id: string }).id });
   },
 );

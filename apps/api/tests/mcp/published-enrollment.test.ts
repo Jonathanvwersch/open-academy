@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { scopePublishedContent } from '@open-academy/engine/node';
 import { eq } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
@@ -16,6 +17,7 @@ import {
   users,
 } from '../../src/db/schema.js';
 import { repositoryPath } from '../../src/paths.js';
+import { passLessonQuiz } from './pass-lesson-quiz.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -65,6 +67,13 @@ test('published enrollment replaces stale study and keeps saved work and other l
     expect(enrolled.activeCourseId).toBe(enrolled.courseId);
     expect(next.conceptId).toBe(`published-${ref.id}-1--vectors`);
     expect(next.sessionId).not.toBe(old.sessionId);
+    expect(
+      (await call(client, 'get_next_activity', { sessionId: untouched.sessionId })).isError,
+    ).toBe(true);
+    expect(await data(client, 'get_next_activity', { sessionId: old.sessionId })).toMatchObject({
+      sessionId: next.sessionId,
+      conceptId: next.conceptId,
+    });
     expect(await data(client, 'get_course_progress')).toMatchObject({
       nextLesson: { courseId: enrolled.courseId },
       next: 'get_next_activity',
@@ -268,6 +277,87 @@ test('owned course handoff preserves the pending selection until activation', as
     const chosen = await data(client, 'choose_active_course', { courseId: ref.courseId });
     expect(chosen.courseId).toBe(handoff.courseId);
     expect((await selection())?.active).toBe(chosen.courseId);
+  } finally {
+    await client.close();
+  }
+});
+
+test('a passed published quiz continues the selected course over an unfinished ML walkthrough', async () => {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const learner = await connect(app);
+  const client = await learner.open();
+  try {
+    const ref = await release(learner.userId);
+    const prefix = `published-${ref.id}-1--`;
+    const pack = scopePublishedContent(await loadContent('tests/fixtures/content'), prefix);
+    await data(client, 'start_course', { courseId: 'ml-foundations' });
+    const ml = await data(client, 'get_next_activity');
+    expect(ml.conceptId).toBe('what-is-ml');
+    const { courseId } = await data(client, 'enroll_published_course', {
+      ...ref,
+      makeActive: true,
+    });
+    const first = await data(client, 'get_next_activity', { lessonMode: 'check' });
+    expect(first.conceptId).toBe(`${prefix}vectors`);
+    const passed = await passLessonQuiz(db, client, pack, first);
+    const conceptId = `${prefix}derivatives`;
+    expect(passed.nextLesson).toMatchObject({ courseId, conceptId });
+    const next = await data(client, 'get_next_activity');
+    expect(next).toMatchObject({ conceptId, sessionId: first.sessionId });
+    expect(await data(client, 'get_next_activity', { sessionId: first.sessionId })).toMatchObject({
+      conceptId,
+      sessionId: next.sessionId,
+    });
+    await data(client, 'choose_active_course', { courseId });
+    expect(await data(client, 'get_next_activity')).toMatchObject({
+      conceptId,
+      sessionId: next.sessionId,
+    });
+    expect(await data(client, 'get_next_activity', { sessionId: ml.sessionId })).toMatchObject({
+      conceptId,
+      sessionId: next.sessionId,
+    });
+  } finally {
+    await client.close();
+  }
+});
+
+test('choosing an enrolled release replaces an off-course walkthrough even with the old session id', async () => {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const learner = await connect(app);
+  const client = await learner.open();
+  try {
+    await data(client, 'start_course', { courseId: 'ml-foundations' });
+    const ref = await release(learner.userId);
+    const { courseId } = await data(client, 'enroll_published_course', {
+      ...ref,
+      makeActive: false,
+    });
+    const old = await data(client, 'get_next_activity');
+    expect(old.conceptId).toBe('what-is-ml');
+    await data(client, 'choose_active_course', { courseId });
+    const next = await data(client, 'get_next_activity', { sessionId: old.sessionId });
+    expect(next.conceptId).toBe(`published-${ref.id}-1--vectors`);
+    expect(await data(client, 'get_next_activity')).toMatchObject({
+      sessionId: next.sessionId,
+      conceptId: next.conceptId,
+    });
+    const standalone = await data(client, 'study_topic', { topicId: 'what-is-ml' });
+    expect(standalone.conceptId).toBe('what-is-ml');
+    await data(client, 'choose_active_course', { courseId });
+    expect(
+      await data(client, 'get_next_activity', { sessionId: standalone.sessionId }),
+    ).toMatchObject({ conceptId: next.conceptId });
   } finally {
     await client.close();
   }

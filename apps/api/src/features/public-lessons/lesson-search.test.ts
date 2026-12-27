@@ -129,3 +129,14 @@ function lesson(lessonId: string, title: string, description: string): PublicLes
     description,
   };
 }
+
+test('empty study search gives callable tutoring and authoring steps for an unpublished topic', () => {
+  const { matches, hint } = searchLessons(catalog, 'Swahili');
+  expect(matches).toEqual([]);
+  expect(hint).toContain(
+    'read_tutoring_memory with topic “Swahili”, then read_skill_map with topic “Swahili”',
+  );
+  expect(hint).toContain('read_course_authoring_guide with no arguments');
+  expect(hint).toContain('save_course_draft with title “Swahili” and files');
+  expect(hint).not.toMatch(/[:—]|study_topic/);
+});

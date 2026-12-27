@@ -3,10 +3,10 @@ import {
   getCourse,
   getCourseCatalog,
   getCourseDetail,
-  setActiveCourse,
   startActiveCourseFromBeginning,
   startCourseFromBeginning,
 } from '../course/course-reads.js';
+import { setActiveCourse } from '../course/enroll.js';
 import { readExercise } from '../course/exercise-reads.js';
 import { getLearnHome } from '../course/learn-home.js';
 import { conceptDetail, planWeek, studyMap } from '../course/learning-reads.js';
@@ -189,7 +189,7 @@ export async function runEngineOperation(
       const courseId = body.success ? body.data.courseId : undefined;
       if (typeof courseId !== 'string') return respond({ error: 'Invalid courseId' }, 400);
       if (!content.coursesById.has(courseId)) return respond({ error: 'Unknown course' }, 404);
-      return respond(await setActiveCourse(store, userId, courseId));
+      return respond(await setActiveCourse(store, request, courseId));
     }
     case 'setFocus': {
       const body = z

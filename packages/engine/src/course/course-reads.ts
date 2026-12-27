@@ -179,11 +179,6 @@ export async function getCourse(
   return payload;
 }
 
-export async function setActiveCourse(store: CourseStore, userId: string, courseId: string) {
-  await store.patchSettings(userId, { activeCourseId: courseId });
-  return { courseId };
-}
-
 export async function startCourseFromBeginning(
   store: CourseStore,
   input: CourseReadInput,
