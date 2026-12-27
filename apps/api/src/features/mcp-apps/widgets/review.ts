@@ -204,7 +204,8 @@ function renderGrade(grade: Grade, turn?: Review, forgot = false) {
   const label = outcome === 'review' ? 'marked for review' : outcome;
   const explanation =
     prefix?.[1].toLowerCase() === label ? feedback?.slice(prefix[0].length).trim() : feedback;
-  const explanations = new Set([explanation, grade.solution?.trim()]);
+  const solution = grade.solution?.trim();
+  const explanations = new Set([explanation, solution === feedback ? undefined : solution]);
   for (const text of explanations) {
     if (text && text !== expected?.trim()) card.append(rich('p', text));
   }
