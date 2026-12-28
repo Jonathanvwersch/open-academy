@@ -29,11 +29,13 @@ export const authorizePath = `${base}/authorize`;
 export const metadataPath = '/.well-known/oauth-protected-resource/api/mcp/study';
 type Dependencies = { db: Database; origin?: string; now: () => Date; ip: (c: Context) => string };
 
-export function logRegistrationRejection(reason: 'invalid_json' | z.ZodIssue['code']) {
-  console.warn('mcp oauth registration rejected', {
-    reason,
-    invalidJson: reason === 'invalid_json',
-  });
+export function createRegistrationLogger(now: () => Date) {
+  const warningLimit = rateLimit(10, 60_000);
+  return (reason: 'invalid_json' | z.ZodIssue['code']) => {
+    const invalidJson = reason === 'invalid_json';
+    if (invalidJson && !warningLimit(registrationPath, +now())) return;
+    console.warn('mcp oauth registration rejected', { reason, invalidJson });
+  };
 }
 
 export function connectorOrigin(c: Context, configured?: string) {
@@ -59,7 +61,10 @@ export function rateLimit(max: number, interval: number) {
   };
 }
 
-export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies) {
+export function registerConnectorDiscovery(
+  app: Hono<ApiEnv>,
+  deps: Dependencies & { logRegistrationRejection: ReturnType<typeof createRegistrationLogger> },
+) {
   const registrationLimit = rateLimit(30, 3600_000);
   const tokenLimit = rateLimit(120, 60_000);
   const resourceMetadata = (c: Context) => {
@@ -130,7 +135,7 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
       })
       .safeParse(body);
     if (!registration.success) {
-      logRegistrationRejection(
+      deps.logRegistrationRejection(
         body === undefined
           ? 'invalid_json'
           : (registration.error.issues[0]?.code ?? 'invalid_type'),

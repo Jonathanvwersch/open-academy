@@ -225,3 +225,38 @@ test('limits malformed JSON warnings without changing responses or using the reg
     warn.mockRestore();
   }
 });
+
+test('empty bodies share the malformed JSON warning limit and still count toward registration quota', async () => {
+  const limited = createApp({ db, demo: { ttlHours: 24 } });
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const post = (body: string) =>
+    limited.request('/api/mcp/oauth/register', { method: 'POST', body });
+  try {
+    await post('{');
+    for (let i = 0; i < 30; i++) {
+      const response = await post('');
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'invalid_client_metadata' });
+    }
+    expect(warn).toHaveBeenCalledTimes(10);
+    expect((await post('')).status).toBe(429);
+  } finally {
+    warn.mockRestore();
+  }
+});
+
+test('malformed JSON does not log a registration rejection when the connector is disabled', async () => {
+  const disabled = createApp({ db, demo: null });
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  try {
+    const response = await disabled.request('/api/mcp/oauth/register', {
+      method: 'POST',
+      body: '{',
+    });
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'Invalid JSON request body.' });
+    expect(warn).not.toHaveBeenCalled();
+  } finally {
+    warn.mockRestore();
+  }
+});

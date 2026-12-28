@@ -164,3 +164,11 @@ test('Python guidance applies only when training loops are the sole match', () =
   ).toBeUndefined();
   expect(searchLessons(catalog, 'pytorch-basics').hint).toBeUndefined();
 });
+
+test('capped synonym expansion still requires every trailing query token', () => {
+  const partial = lesson('partial', 'LLM attention optimizer', '');
+  const complete = lesson('complete', 'LLM attention Adam Python', '');
+  expect(searchLessons([partial, complete], 'LLM attention optimizer Python').matches).toEqual([
+    complete,
+  ]);
+});

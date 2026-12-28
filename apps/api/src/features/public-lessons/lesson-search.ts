@@ -254,11 +254,13 @@ function near(left: string, right: string) {
   );
 }
 
+const maxSequences = 32;
+
 function querySequences(query: string) {
   const normalized = normalizeText(query);
   const sequences = new Map<string, string[]>();
   const add = (tokens: string[]) => {
-    if (!tokens.length || sequences.size >= 32) return;
+    if (!tokens.length || sequences.size >= maxSequences) return;
     sequences.set(tokens.join('\0'), tokens);
   };
   add(tokenize(normalized));
@@ -282,8 +284,9 @@ function cartesian(choices: string[][][]) {
     for (const combo of combos) {
       for (const option of choice) {
         next.push([...combo, ...option]);
-        if (next.length >= 32) return next;
+        if (next.length >= maxSequences) break;
       }
+      if (next.length >= maxSequences) break;
     }
     combos = next;
   }
