@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, expect, test } from 'vitest';
+import { stringify } from 'yaml';
 import { repositoryPath } from '../paths.js';
 import { loadDecks } from './decks.js';
 
@@ -44,7 +45,6 @@ test.each([
   ['a1', 'cloze', 'writing'],
   ['a1', 'cloze', 'production'],
   ['a1', 'frequencyRank: 3', 'frequencyRank: 0'],
-  ['a1', 'Where is stop A1 number 3?', 'Word'],
   ['a1', 'Where is stop A1 number 3?', '" "'],
   ['a1', 'answer: Here', 'answer: ""'],
   ['a1', 'Point to the stop.', '""'],
@@ -69,4 +69,146 @@ test('rejects missing declared files and duplicate languages', () => {
   expect(() => loadDecks(root)).toThrow(/duplicate example/);
   rmSync(join(original, 'b1.yaml'));
   expect(() => loadDecks(root)).toThrow(/b1.yaml/);
+});
+
+const windowCard = {
+  id: 'window',
+  level: 'A1',
+  frequencyRank: 1,
+  situation: 'daily-routine',
+  cardType: 'production',
+  prompt: 'window',
+  answer: 'a janela',
+  explanation: 'Use the feminine article.',
+};
+function loadExample(cards: Record<string, unknown>[], meta: Record<string, unknown> = {}) {
+  const root = temp();
+  const dir = join(root, 'decks', 'example');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    join(dir, 'deck.yaml'),
+    stringify({
+      id: 'example',
+      title: 'Example',
+      language: 'pt',
+      sourceLanguage: 'en',
+      levels: ['A1'],
+      description: 'Everyday words',
+      ...meta,
+    }),
+  );
+  writeFileSync(join(dir, 'a1.yaml'), stringify(cards));
+  return loadDecks(root)[0];
+}
+
+test('single words, small files and recognition-heavy levels pass', () => {
+  expect(loadExample([{ ...windowCard, prompt: ' window ' }]).cards[0].prompt).toBe('window');
+  const recognition = Array.from({ length: 8 }, (_, i) => ({
+    ...windowCard,
+    id: `word-${i}`,
+    prompt: `word ${i}`,
+    cardType: 'recognition',
+  }));
+  expect(loadExample(recognition.slice(0, 2)).cards).toHaveLength(2);
+  expect(() => loadExample(recognition)).toThrow(/production/);
+  expect(
+    loadExample([
+      ...recognition,
+      windowCard,
+      { ...windowCard, id: 'fill', prompt: 'Abra ___ por favor.', cardType: 'cloze' },
+    ]).cards,
+  ).toHaveLength(10);
+});
+test('all optional fields survive loading and lemmas may repeat across types', () => {
+  const extras = {
+    lemma: 'janela',
+    target: 'a janela',
+    sentence: 'Abra a janela agora.',
+    sentenceTranslation: 'Open the window now.',
+    acceptedAnswers: ['janela'],
+    hint: '(noun)',
+    reading: 'ja-ne-la',
+    grammarTags: ['feminine', 'singular'],
+  };
+  const first = { ...windowCard, ...extras };
+  const second = { ...first, id: 'fill', cardType: 'cloze', prompt: 'Abra ___ agora.' };
+  expect(loadExample([first, second], { variant: 'pt-BR' })).toMatchObject({
+    variant: 'pt-BR',
+    cards: [first, second],
+  });
+  expect(() =>
+    loadExample([first, { ...first, id: 'other', prompt: 'another', lemma: ' JANELA ' }]),
+  ).toThrow(/duplicate/);
+});
+test.each([
+  { lemma: ' ' },
+  { target: '' },
+  { hint: ' ' },
+  { reading: 42 },
+  { acceptedAnswers: [''] },
+  { acceptedAnswers: 'word' },
+  { grammarTags: [2] },
+  { grammarTags: 'noun' },
+  { sentenceTranslation: ' ' },
+  { sentence: 'A short phrase.' },
+  { sentence: 'one two three four five six seven eight nine ten eleven twelve thirteen' },
+  { sentence: 'one two\nthree four' },
+  { sentence: 'one two ___ three four' },
+  { sentance: 'one two three four' },
+])('rejects invalid details %j', (details) => {
+  expect(() => loadExample([{ ...windowCard, ...details }])).toThrow(/a1.yaml/);
+});
+test('variant must be nonempty and correctly spelled', () => {
+  for (const meta of [{ variant: ' ' }, { varient: 'pt-BR' }])
+    expect(() => loadExample([windowCard], meta)).toThrow(/deck.yaml/);
+});
+test.each(['No blank', '___ and ___', '____', '__', '______'])(
+  'rejects malformed cloze %s',
+  (prompt) => {
+    expect(() => loadExample([{ ...windowCard, prompt, cardType: 'cloze' }])).toThrow(/one ___/);
+  },
+);
+test.each([
+  { prompt: 'Translate “A JANELA” please.' },
+  { prompt: 'A   janela' },
+  { hint: '(a janela)' },
+  { prompt: 'window', acceptedAnswers: ['Window'] },
+  { prompt: '打开窗户。', answer: '窗户' },
+  { prompt: 'What is (a+b)?', answer: '(a+b)' },
+])('rejects answer leaks %j', (overrides) => {
+  expect(() => loadExample([{ ...windowCard, ...overrides }])).toThrow(/reveals/);
+});
+test.each(['ja', 'ko-KR', 'zh-CN', 'ar', 'ru', 'hi-IN'])('requires reading for %s', (language) => {
+  expect(() => loadExample([windowCard], { language })).toThrow(/requires reading/);
+  expect(loadExample([{ ...windowCard, reading: 'sound' }], { language }).cards[0].reading).toBe(
+    'sound',
+  );
+});
+test.each([
+  'comboio',
+  'AUTOCARRO',
+  'telemóvel',
+  'pequeno-almoço',
+  'estou a',
+  'Estou a estudar',
+  'Estou a pôr',
+  'Estou a...',
+  'estou a comer',
+  'estou a dormir',
+])('flags %s only in pt-BR', (answer) => {
+  const cards = [{ ...windowCard, answer }];
+  expect(() => loadExample(cards, { variant: 'pt-BR' })).toThrow(/European Portuguese/);
+  expect(loadExample(cards, { variant: 'pt-PT' }).cards[0].answer).toBe(answer);
+});
+test('Brazilian usage of estou a is allowed and sentence vocabulary is checked', () => {
+  const deck = { variant: 'pt-BR' };
+  expect(
+    loadExample([{ ...windowCard, sentence: 'Estou a caminho de casa.' }], deck).cards,
+  ).toHaveLength(1);
+  for (const sentence of ['Estou a favor de mudanças.', 'Estou a par de tudo.']) {
+    expect(loadExample([{ ...windowCard, sentence }], deck).cards).toHaveLength(1);
+  }
+  expect(() =>
+    loadExample([{ ...windowCard, sentence: 'Vou de comboio para casa.' }], deck),
+  ).toThrow(/comboio/);
 });

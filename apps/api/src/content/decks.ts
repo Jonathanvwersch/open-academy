@@ -23,24 +23,38 @@ const metadata = z.strictObject({
   id: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).refine((id) => !z.uuid().safeParse(id).success),
   title: text.max(200),
   language: text,
+  variant: text.optional(),
   sourceLanguage: text,
   levels: z.array(level).min(1),
   description: text,
 });
+const words = new Intl.Segmenter('und', { granularity: 'word' });
+export const cardDetails = {
+  lemma: text.max(1000).optional(),
+  target: text.max(1000).optional(),
+  sentence: text
+    .max(2000)
+    .refine((value) => {
+      const count = Array.from(words.segment(value)).filter((part) => part.isWordLike).length;
+      return count >= 4 && count <= 12 && !/[\r\n\t]|___/u.test(value);
+    }, 'Use a complete sentence of 4 to 12 words on one line.')
+    .optional(),
+  sentenceTranslation: text.max(2000).optional(),
+  acceptedAnswers: z.array(text.max(1000)).optional(),
+  hint: text.max(1000).optional(),
+  reading: text.max(1000).optional(),
+  grammarTags: z.array(text.max(1000)).optional(),
+};
 const card = z.strictObject({
   id: text,
   level,
   frequencyRank: z.int().positive(),
   situation,
   cardType,
-  prompt: text
-    .max(1000)
-    .refine(
-      (value) => /\p{L}/u.test(value) && /\s|[.!?。！？]/u.test(value),
-      'Include sentence context',
-    ),
+  prompt: text.max(1000),
   answer: text.max(1000),
   explanation: text.max(2000),
+  ...cardDetails,
 });
 export type CatalogDeck = z.infer<typeof metadata> & { cards: z.infer<typeof card>[] };
 function read<T>(path: string, schema: z.ZodType<T>): T {
@@ -57,6 +71,55 @@ function unique(seen: Set<string>, value: string, file: string) {
   if (seen.has(value)) throw new Error(`${file} has duplicate ${value}`);
   seen.add(value);
 }
+export function hasOneBlank(prompt: string) {
+  const blanks = prompt.match(/_{2,}/g);
+  return blanks?.length === 1 && blanks[0] === '___';
+}
+
+function leaks(prompt: string, answer: string) {
+  const value = key(answer);
+  const stem = key(prompt);
+  if (!stem.includes(value)) return false;
+  // A short answer such as "he" must not match inside "where".
+  if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(value)) return true;
+  const escaped = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escaped}(?![\\p{L}\\p{M}\\p{N}])`, 'u').test(stem);
+}
+
+const portugueseForms =
+  /(?<!\p{L})(?:comboio|autocarro|telemóvel|pequeno-almoço|estou a(?: (?!(?:par|favor)(?!\p{L}))\p{L}+(?:ar|er|ir|or|ôr)|(?=[.!?…]*$)))(?!\p{L})/u;
+function validateCard(item: z.infer<typeof card>, deck: z.infer<typeof metadata>, file: string) {
+  const label = `${file} card ${item.id}`;
+  if (item.cardType === 'cloze' && !hasOneBlank(item.prompt))
+    throw new Error(`${label} needs exactly one ___ blank`);
+  const displayedPrompt = [item.prompt, item.hint].filter(Boolean).join(' ');
+  if (
+    [item.answer, ...(item.acceptedAnswers ?? [])].some((answer) => leaks(displayedPrompt, answer))
+  )
+    throw new Error(`${label} reveals an answer in its prompt`);
+  if (/^(ja|ko|zh|ar|ru|hi)(?:-|$)/i.test(deck.language) && !item.reading)
+    throw new Error(`${label} requires reading`);
+  if (deck.variant?.toLowerCase() === 'pt-br') {
+    const fields = [
+      item.prompt,
+      item.answer,
+      item.target,
+      item.lemma,
+      item.sentence,
+      item.hint,
+      item.explanation,
+      item.sentenceTranslation,
+      item.reading,
+      ...(item.acceptedAnswers ?? []),
+    ];
+    for (const field of fields) {
+      if (!field) continue;
+      const match = key(field).match(portugueseForms);
+      if (match) throw new Error(`${label} uses a European Portuguese form "${match[0]}"`);
+    }
+  }
+}
+
 export function loadDecks(directory?: string): CatalogDeck[] {
   const root = join(resolveContentDirectory(directory), 'decks');
   if (!existsSync(root)) return [];
@@ -77,16 +140,16 @@ export function loadDecks(directory?: string): CatalogDeck[] {
         const file = join(dir, name);
         if (!files.delete(name)) throw new Error(`${file} missing or repeated level`);
         const batch = read(file, z.array(card).min(1));
+        const lemmas = new Set<string>();
         for (const item of batch) {
+          validateCard(item, info, file);
+          if (item.lemma) unique(lemmas, JSON.stringify([key(item.lemma), item.cardType]), file);
           if (item.level !== expected) throw new Error(`${file} has wrong level for ${item.id}`);
           unique(ids, item.id, file);
           unique(stems, key(item.prompt), file);
         }
-        const counts = cardType.options.map(
-          (type) => batch.filter((c) => c.cardType === type).length,
-        );
-        if (Math.max(...counts) - Math.min(...counts) > Math.max(1, batch.length / 5))
-          throw new Error(`${file} needs balanced card types`);
+        if (batch.length >= 3 && new Set(batch.map((item) => item.cardType)).size < 3)
+          throw new Error(`${file} needs recognition, cloze and production cards`);
         return batch.sort((a, b) => a.frequencyRank - b.frequencyRank);
       });
       if (files.size) throw new Error(`${dir} contains undeclared files ${[...files].join(', ')}`);

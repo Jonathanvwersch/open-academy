@@ -1,11 +1,12 @@
-import { inArray } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadDecks } from '../../src/content/decks.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { users } from '../../src/db/schema.js';
+import { reviewItems } from '../../src/db/review-item-schema.js';
+import { reviewCards, users } from '../../src/db/schema.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
@@ -58,7 +59,7 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
   const other = await signed(app);
   try {
     const list = async () => (await data(client, 'list_decks')).decks;
-    expect(await list()).toMatchObject([{ deckId, total: 18, started: false }]);
+    expect(await list()).toMatchObject([{ deckId, variant: 'en-US', total: 18, started: false }]);
     const start = () =>
       data(client, 'start_deck', { deckId, startLevel: 'A2', situation: 'travel' });
     const [first, retry] = await Promise.all([start(), start()]);
@@ -82,14 +83,38 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
     await data(client, 'save_review_items', { deckId, items });
     const exported = await data(client, 'export_deck_anki', { deckId });
     expect(exported.cardCount).toBe(14);
-    expect(exported.tsv).toContain('B1 travel');
+    expect(exported.tsv.split('\n').slice(0, 4)).toEqual([
+      '#separator:tab',
+      '#html:false',
+      '#tags column:8',
+      '#columns:Front\tBack\tExplanation\tHint\tReading\tSentence\tSentenceTranslation\tTags',
+    ]);
+    expect(exported.tsv).toContain('level::B1 situation::travel type::cloze source::catalog');
+    expect(exported.tsv).toContain('{{c1::Here}} Where is stop B1 number 2?');
+    expect(exported.tsv).toContain(
+      [
+        '"{{c1::Here::(place)}} Where is stop A2 number 2?"',
+        '"Here"',
+        '"Point to the stop."',
+        '"(place)"',
+        '"heer"',
+        '"Here is the right stop."',
+        '"This is the right stop."',
+        'level::A2 situation::travel type::cloze source::catalog',
+      ].join('\t'),
+    );
     expect(exported.tsv).not.toMatch(/A1|greetings/);
-    expect(exported.tsv).toContain('"Say ""hi"" now"\t"Hello there"\tcustom');
+    expect(exported.tsv).toContain('"Say ""hi"" now"\t"Hello there"\t\t\t\t\t\tsource::custom');
     for (let i = 0; i < 10; i++) {
       const turn = await next({ deckId, level: 'A2', situation: 'travel' });
       expect(turn.question.prompt).toContain('A2');
       if (i === 9) expect(await list()).toMatchObject([{ unlocked: 11, mastered: 9 }]);
-      const grade = await data(client, 'submit_answer', { target: turn.target, answer: 'Here' });
+      const alternative = turn.question.prompt.includes('(place)');
+      if (alternative) expect(JSON.stringify(turn)).not.toContain('Right here');
+      const grade = await data(client, 'submit_answer', {
+        target: turn.target,
+        answer: alternative ? ' RIGHT   here ' : 'Here',
+      });
       expect(grade.correct).toBe(1);
     }
     expect(await list()).toMatchObject([
@@ -125,10 +150,60 @@ test('custom decks reuse titles, isolate receipts and export only owned cards', 
     const result = await data(client, 'export_deck_anki', ref);
     expect(result).toMatchObject({ title: 'My phrases', cardCount: 2 });
     expect(result.tsv.split('\n').slice(4)).toEqual(
-      Array(2).fill('"Say ""hi"" now"\t"Hello there"\tcustom'),
+      Array(2).fill('"Say ""hi"" now"\t"Hello there"\t\t\t\t\t\tsource::custom'),
     );
   } finally {
     await client.close();
     await other.close();
+  }
+});
+
+test('custom cards persist details for grading and safe eight-column export', async () => {
+  const client = await signed(server([]));
+  try {
+    const card = {
+      prompt: 'Open ___',
+      answer: 'the window',
+      cardType: 'cloze',
+      level: 'A1',
+      situation: 'daily-routine',
+      lemma: 'window',
+      target: 'the window',
+      acceptedAnswers: ['a window'],
+      grammarTags: ['noun'],
+      hint: '(noun)',
+      reading: 'win\tdow',
+      sentence: 'Please open the window.',
+      sentenceTranslation: 'Abra a janela,\npor favor.',
+      explanation: 'Use "the"\r\nhere.',
+    };
+    const { deckId } = await data(client, 'save_review_items', {
+      deckTitle: 'Practice',
+      items: [card],
+    });
+    const [saved] = await db.select().from(reviewItems).where(eq(reviewItems.deckId, deckId));
+    expect(saved).toMatchObject(card);
+    const result = await data(client, 'export_deck_anki', { deckId });
+    expect(result.tsv.split('\n').slice(4)).toEqual([
+      [
+        '"Open {{c1::the window::(noun)}}"',
+        '"the window"',
+        '"Use ""the"" here."',
+        '"(noun)"',
+        '"win dow"',
+        '"Please open the window."',
+        '"Abra a janela, por favor."',
+        'level::A1 situation::daily-routine type::cloze source::custom',
+      ].join('\t'),
+    ]);
+    await db.update(reviewCards).set({ dueAt: new Date() }).where(eq(reviewCards.id, saved.cardId));
+    const turn = await data(client, 'get_next_activity', { deckId });
+    expect(turn.question.prompt).toBe('Open ___ (noun)');
+    expect(JSON.stringify(turn)).not.toContain('window');
+    expect(
+      await data(client, 'submit_answer', { target: turn.target, answer: 'A WINDOW' }),
+    ).toMatchObject({ correct: 1, correctAnswer: 'the window' });
+  } finally {
+    await client.close();
   }
 });

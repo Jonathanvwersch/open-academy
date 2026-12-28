@@ -25,7 +25,7 @@ export function registerDeckTools(tool: ReturnType<typeof studyTool>, access: St
   tool(
     'export_deck_anki',
     'Export a deck for Anki',
-    'Use when a signed-in learner requests an Anki export. Returns the title, card count and tab-separated text including locked cards in the selected levels and situation. Do not use when reviewing cards.',
+    'Use when a signed-in learner requests an Anki export. Returns the title, card count and tab-separated text with cloze markup, explanations, hints, readings, sentences, translations and nested tags. Includes locked cards in the selected levels and situation. Do not use when reviewing cards.',
     z.strictObject({ deckId }),
     read,
     async (_, { deckId }) => decks?.exportAnki(deckId) ?? unavailable,

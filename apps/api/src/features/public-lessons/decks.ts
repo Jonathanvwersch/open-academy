@@ -28,6 +28,7 @@ export const deckOutputs = {
         source: z.enum(['custom', 'catalog']),
         started: z.boolean(),
         language: z.string().optional(),
+        variant: z.string().optional(),
         sourceLanguage: z.string().optional(),
         description: z.string().optional(),
         levels: z.array(level).optional(),
@@ -97,22 +98,53 @@ function locked(deck: Deck, catalog: CatalogDeck | undefined, ids: (string | nul
 
 function anki(title: string, items: Item[]) {
   // Anki file directives keep column names out of the first note.
-  const field = (s: string) => `"${s.replace(/[\t\r\n]+/g, ' ').replaceAll('"', '""')}"`;
-  const lines = items.map((item) =>
-    [
-      field(item.prompt),
+  const field = (s?: string | null) =>
+    s ? `"${s.replace(/[\t\r\n]+/g, ' ').replaceAll('"', '""')}"` : '';
+  const columns = [
+    'Front',
+    'Back',
+    'Explanation',
+    'Hint',
+    'Reading',
+    'Sentence',
+    'SentenceTranslation',
+    'Tags',
+  ];
+  const lines = items.map((item) => {
+    const tags = [
+      item.level && `level::${item.level}`,
+      item.situation && `situation::${item.situation}`,
+      item.cardType && `type::${item.cardType}`,
+      item.source && `source::${item.source}`,
+    ]
+      .filter(Boolean)
+      .join(' ');
+    const front =
+      item.cardType === 'cloze'
+        ? item.prompt.replace(
+            '___',
+            () => `{{c1::${item.answer}${item.hint ? `::${item.hint}` : ''}}}`,
+          )
+        : item.prompt;
+    return [
+      field(front),
       field(item.answer),
-      [item.level, item.situation, item.cardType, item.source].filter(Boolean).join(' '),
-    ].join('\t'),
-  );
+      field(item.explanation),
+      field(item.hint),
+      field(item.reading),
+      field(item.sentence),
+      field(item.sentenceTranslation),
+      tags,
+    ].join('\t');
+  });
   return ok({
     title,
     cardCount: lines.length,
     tsv: [
       '#separator:tab',
       '#html:false',
-      '#tags column:3',
-      '#columns:Front\tBack\tTags',
+      `#tags column:${columns.length}`,
+      `#columns:${columns.join('\t')}`,
       ...lines,
     ].join('\n'),
   });
@@ -232,6 +264,7 @@ export function learnerDecks(
         started: true,
         source: deck.catalogId ? 'catalog' : 'custom',
         language: info?.language,
+        variant: info?.variant,
         sourceLanguage: info?.sourceLanguage,
         description: info?.description,
         levels: info?.levels,
