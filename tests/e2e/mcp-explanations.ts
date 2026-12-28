@@ -10,6 +10,25 @@ export function explanationTests() {
     rubric: [{ id: 'r1', criterion: 'Counts three steps' }],
   };
 
+  for (const tools of [false, 'disabled', true] as const) {
+    const capability = tools === false ? 'absent' : tools === 'disabled' ? 'false' : 'present';
+    test(`a silent status check with serverTools ${capability} promptly allows an explanation`, async ({
+      page,
+    }) => {
+      const { frame, checks } = await mount(
+        page,
+        'review',
+        { ...review, question: explanation },
+        {
+          tools,
+          checks: [{ hold: true, result: result({ reviewStatus: 'unavailable' }) }],
+        },
+      );
+      await expect(frame.getByRole('textbox')).toBeEditable({ timeout: 3500 });
+      expect(await checks()).toHaveLength(1);
+    });
+  }
+
   test('a failed review check keeps the explanation receipt alongside the unanswered next question', async ({
     page,
   }) => {
