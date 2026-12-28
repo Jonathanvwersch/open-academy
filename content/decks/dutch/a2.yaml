@@ -1,0 +1,6840 @@
+- id: dutch-a2-001
+  level: A2
+  frequencyRank: 1
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ik wacht al een uur ___ jou.
+  answer: op
+  explanation: English for becomes a different word here. Learn wachten op as one unit.
+  lemma: op
+  target: op
+  sentence: Ik wacht al een uur op jou.
+  sentenceTranslation: I have been waiting for you for an hour.
+  hint: (preposition after wait)
+  grammarTags:
+    - preposition
+- id: dutch-a2-002
+  level: A2
+  frequencyRank: 2
+  situation: connectors
+  cardType: cloze
+  prompt: Wat ___ werk doe je?
+  answer: voor
+  explanation: Wat voor means what kind of.
+  lemma: wat voor
+  target: voor
+  sentence: Wat voor werk doe je?
+  sentenceTranslation: What kind of work do you do?
+  hint: (part of what kind of)
+  grammarTags:
+    - question-word
+- id: dutch-a2-003
+  level: A2
+  frequencyRank: 3
+  situation: greetings
+  cardType: cloze
+  prompt: Kom ___ binnen.
+  answer: maar
+  explanation: Makes a command sound like an invitation.
+  lemma: maar (particle)
+  target: maar
+  sentence: Kom maar binnen, de deur is open.
+  sentenceTranslation: Do come in, the door is open.
+  acceptedAnswers:
+    - even
+  hint: (friendly particle)
+  grammarTags:
+    - modal-particle
+- id: dutch-a2-004
+  level: A2
+  frequencyRank: 4
+  situation: opinions
+  cardType: production
+  prompt: I think so
+  answer: Ik denk het wel
+  explanation: The opposite is ik denk het niet.
+  lemma: ik denk het wel
+  target: Ik denk het wel
+  sentence: Komt hij ook? Ik denk het wel.
+  sentenceTranslation: Is he coming too? I think so.
+  acceptedAnswers:
+    - Ik denk van wel
+    - Ik geloof het wel
+  grammarTags:
+    - phrase
+- id: dutch-a2-005
+  level: A2
+  frequencyRank: 5
+  situation: connectors
+  cardType: cloze
+  prompt: Heb je kinderen? Ja, ik heb ___ twee.
+  answer: er
+  explanation: With a number and no noun, Dutch needs this little word.
+  lemma: er
+  target: er
+  sentence: Heb je kinderen? Ja, ik heb er twee.
+  sentenceTranslation: Do you have children? Yes, I have two.
+  hint: (of them)
+  grammarTags:
+    - pronoun
+- id: dutch-a2-006
+  level: A2
+  frequencyRank: 6
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ik sta elke dag om zeven uur ___.
+  answer: op
+  explanation: Opstaan splits in a main clause and op goes to the end.
+  lemma: opstaan
+  target: op
+  sentence: Ik sta elke dag om zeven uur op.
+  sentenceTranslation: I get up at seven every day.
+  hint: (the split-off part of the verb for getting out of bed)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: dutch-a2-007
+  level: A2
+  frequencyRank: 7
+  situation: opinions
+  cardType: cloze
+  prompt: Je ___ eens met haar moeten praten.
+  answer: zou
+  explanation: Zou moeten together means should.
+  lemma: zullen
+  target: zou
+  sentence: Je zou eens met haar moeten praten.
+  sentenceTranslation: You should talk to her sometime.
+  hint: (would)
+  grammarTags:
+    - verb
+    - conditional
+- id: dutch-a2-008
+  level: A2
+  frequencyRank: 8
+  situation: connectors
+  cardType: recognition
+  prompt: als
+  answer: if, when
+  explanation: Covers both if and when for present or future. The verb goes to the end.
+  lemma: als
+  target: als
+  sentence: Als je tijd hebt, bel me dan.
+  sentenceTranslation: If you have time, call me.
+  acceptedAnswers:
+    - if
+    - when
+    - as
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-009
+  level: A2
+  frequencyRank: 9
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ik voel ___ niet lekker.
+  answer: me
+  explanation: Reflexive pronoun for ik. Zich voelen always needs one.
+  lemma: me
+  target: me
+  sentence: Ik voel me vandaag niet lekker.
+  sentenceTranslation: I don't feel well today.
+  hint: (myself)
+  grammarTags:
+    - pronoun
+- id: dutch-a2-010
+  level: A2
+  frequencyRank: 10
+  situation: work-study
+  cardType: cloze
+  prompt: Ik probeer elke dag ___ oefenen.
+  answer: te
+  explanation: Proberen, beginnen and vergeten need it. Modals do not.
+  lemma: te
+  target: te
+  sentence: Ik probeer elke dag te oefenen.
+  sentenceTranslation: I try to practise every day.
+  hint: (small word before an infinitive)
+  grammarTags:
+    - preposition
+- id: dutch-a2-011
+  level: A2
+  frequencyRank: 11
+  situation: connectors
+  cardType: cloze
+  prompt: Ik weet niet ___ hij komt.
+  answer: of
+  explanation: Use it for indirect yes or no questions. Als is wrong here.
+  lemma: of
+  target: of
+  sentence: Ik weet niet of hij komt.
+  sentenceTranslation: I don't know whether he is coming.
+  hint: (whether)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-012
+  level: A2
+  frequencyRank: 12
+  situation: shopping
+  cardType: production
+  prompt: I'm just looking
+  answer: Ik kijk alleen even
+  explanation: A handy reply when shop staff offer help.
+  lemma: ik kijk alleen even
+  target: Ik kijk alleen even
+  sentence: Nee, dank u, ik kijk alleen even.
+  sentenceTranslation: No, thank you, I'm just looking.
+  acceptedAnswers:
+    - Ik kijk even rond
+    - Ik kijk alleen
+    - Ik ben alleen aan het kijken
+    - Ik kijk gewoon even
+  grammarTags:
+    - phrase
+- id: dutch-a2-013
+  level: A2
+  frequencyRank: 13
+  situation: daily-routine
+  cardType: cloze
+  prompt: Toen ik kind ___, had ik een hond.
+  answer: was
+  explanation: Past tense of zijn. The plural is waren.
+  lemma: zijn
+  target: was
+  sentence: Toen ik kind was, had ik een hond.
+  sentenceTranslation: When I was a child, I had a dog.
+  hint: (past of the verb to be)
+  grammarTags:
+    - verb
+    - past
+- id: dutch-a2-014
+  level: A2
+  frequencyRank: 14
+  situation: connectors
+  cardType: cloze
+  prompt: Ik denk ___ het gaat sneeuwen.
+  answer: dat
+  explanation: Unlike in English you cannot leave it out.
+  lemma: dat
+  target: dat
+  sentence: Ik denk dat het gaat sneeuwen.
+  sentenceTranslation: I think that it is going to snow.
+  hint: (linking word after think)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-015
+  level: A2
+  frequencyRank: 15
+  situation: work-study
+  cardType: cloze
+  prompt: Ik ben een boek ___ lezen.
+  answer: aan het
+  explanation: Zijn plus aan het plus infinitive is the Dutch continuous.
+  lemma: aan het
+  target: aan het
+  sentence: Ik ben een boek aan het lezen.
+  sentenceTranslation: I am reading a book.
+  hint: (marks an action in progress)
+  grammarTags:
+    - phrase
+- id: dutch-a2-016
+  level: A2
+  frequencyRank: 16
+  situation: daily-routine
+  cardType: recognition
+  prompt: anders
+  answer: different, otherwise
+  explanation: Iets anders means something else.
+  lemma: anders
+  target: anders
+  sentence: Dat moet je anders doen.
+  sentenceTranslation: You have to do that differently.
+  acceptedAnswers:
+    - different
+    - otherwise
+    - differently
+    - else
+  grammarTags:
+    - adverb
+- id: dutch-a2-017
+  level: A2
+  frequencyRank: 17
+  situation: connectors
+  cardType: cloze
+  prompt: Hij belt ___ een vraag te stellen.
+  answer: om
+  explanation: Om ... te means in order to.
+  lemma: om
+  target: om
+  sentence: Hij belt om een vraag te stellen.
+  sentenceTranslation: He is calling to ask a question.
+  hint: (in order, with te)
+  grammarTags:
+    - preposition
+- id: dutch-a2-018
+  level: A2
+  frequencyRank: 18
+  situation: work-study
+  cardType: cloze
+  prompt: We praten ___ het plan.
+  answer: over
+  explanation: Praten over is to talk about.
+  lemma: over
+  target: over
+  sentence: We praten morgen over het plan.
+  sentenceTranslation: We'll talk about the plan tomorrow.
+  hint: (about)
+  grammarTags:
+    - preposition
+- id: dutch-a2-019
+  level: A2
+  frequencyRank: 19
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wij kijken elke avond ___ het nieuws.
+  answer: naar
+  explanation: Kijken naar is a fixed combination.
+  lemma: naar
+  target: naar
+  sentence: Wij kijken elke avond naar het nieuws.
+  sentenceTranslation: We watch the news every evening.
+  hint: (preposition after watch)
+  grammarTags:
+    - preposition
+- id: dutch-a2-020
+  level: A2
+  frequencyRank: 20
+  situation: health-help
+  cardType: recognition
+  prompt: Het spijt me
+  answer: I'm sorry
+  explanation: Stronger and more sincere than sorry.
+  lemma: het spijt me
+  target: Het spijt me
+  sentence: Het spijt me dat ik te laat ben.
+  sentenceTranslation: I'm sorry that I am late.
+  acceptedAnswers:
+    - I am sorry
+    - I apologise
+    - I apologize
+  grammarTags:
+    - phrase
+- id: dutch-a2-021
+  level: A2
+  frequencyRank: 21
+  situation: connectors
+  cardType: cloze
+  prompt: Hij is net zo groot ___ zijn vader.
+  answer: als
+  explanation: Net zo ... als means just as ... as.
+  lemma: als
+  target: als
+  sentence: Hij is net zo groot als zijn vader.
+  sentenceTranslation: He is just as tall as his father.
+  hint: (as)
+  grammarTags:
+    - conjunction
+- id: dutch-a2-022
+  level: A2
+  frequencyRank: 22
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ik denk vaak ___ mijn oma.
+  answer: aan
+  explanation: Denken aan is to have in mind. Denken over is to have an opinion or consider.
+  lemma: aan
+  target: aan
+  sentence: Ik denk vaak aan mijn oma.
+  sentenceTranslation: I often think of my grandma.
+  hint: (preposition after think)
+  grammarTags:
+    - preposition
+- id: dutch-a2-023
+  level: A2
+  frequencyRank: 23
+  situation: travel
+  cardType: cloze
+  prompt: De trein komt om negen uur ___.
+  answer: aan
+  explanation: From aankomen.
+  lemma: aankomen
+  target: aan
+  sentence: De trein komt om negen uur aan.
+  sentenceTranslation: The train arrives at nine.
+  hint: (particle of the verb to arrive)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: dutch-a2-024
+  level: A2
+  frequencyRank: 24
+  situation: greetings
+  cardType: production
+  prompt: What do you do for work?
+  answer: Wat voor werk doe je?
+  explanation: Wat voor means what kind of.
+  lemma: wat voor werk doe je
+  target: Wat voor werk doe je?
+  sentence: En jij, wat voor werk doe je?
+  sentenceTranslation: And you, what do you do for work?
+  acceptedAnswers:
+    - Wat doe je voor werk?
+    - Wat voor werk doet u?
+    - Wat doet u voor werk?
+  hint: (informal)
+  grammarTags:
+    - phrase
+- id: dutch-a2-025
+  level: A2
+  frequencyRank: 25
+  situation: daily-routine
+  cardType: cloze
+  prompt: Doe het licht ___, het is donker.
+  answer: aan
+  explanation: Aandoen and uitdoen are switch on and off. They also work for clothes.
+  lemma: aandoen
+  target: aan
+  sentence: Doe het licht aan, het is donker.
+  sentenceTranslation: Turn on the light, it is dark.
+  hint: (on, as a switch)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: dutch-a2-026
+  level: A2
+  frequencyRank: 26
+  situation: work-study
+  cardType: cloze
+  prompt: Vul dit formulier ___, alstublieft.
+  answer: in
+  explanation: From invullen. Imperative splits the verb too.
+  lemma: invullen
+  target: in
+  sentence: Vul dit formulier in, alstublieft.
+  sentenceTranslation: Fill in this form, please.
+  hint: (particle of the verb to complete a form)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: dutch-a2-027
+  level: A2
+  frequencyRank: 27
+  situation: connectors
+  cardType: cloze
+  prompt: Bedankt ___ de uitnodiging!
+  answer: voor
+  explanation: Bedankt and dank je both take the same preposition.
+  lemma: voor
+  target: voor
+  sentence: Bedankt voor de leuke uitnodiging!
+  sentenceTranslation: Thanks for the lovely invitation!
+  hint: (in return for)
+  grammarTags:
+    - preposition
+- id: dutch-a2-028
+  level: A2
+  frequencyRank: 28
+  situation: daily-routine
+  cardType: recognition
+  prompt: iedereen
+  answer: everyone
+  explanation: Takes a singular verb.
+  lemma: iedereen
+  target: iedereen
+  sentence: Iedereen was op tijd.
+  sentenceTranslation: Everyone was on time.
+  acceptedAnswers:
+    - everybody
+  grammarTags:
+    - pronoun
+- id: dutch-a2-029
+  level: A2
+  frequencyRank: 29
+  situation: time-numbers
+  cardType: cloze
+  prompt: Het is kwart ___ negen.
+  answer: voor
+  explanation: Kwart voor is quarter to and kwart over is quarter past.
+  lemma: kwart voor
+  target: voor
+  sentence: Het is nu kwart voor negen.
+  sentenceTranslation: It is now a quarter to nine.
+  hint: (to, in clock times)
+  grammarTags:
+    - preposition
+- id: dutch-a2-030
+  level: A2
+  frequencyRank: 30
+  situation: connectors
+  cardType: cloze
+  prompt: Zij is ouder ___ haar broer.
+  answer: dan
+  explanation: Standard Dutch uses dan after a comparative. Als is heard but seen as an error.
+  lemma: dan
+  target: dan
+  sentence: Zij is ouder dan haar broer.
+  sentenceTranslation: She is older than her brother.
+  hint: (than)
+  grammarTags:
+    - conjunction
+- id: dutch-a2-031
+  level: A2
+  frequencyRank: 31
+  situation: health-help
+  cardType: cloze
+  prompt: Er is ___ aan de hand.
+  answer: niets
+  explanation: In speech usually niks.
+  lemma: niets
+  target: niets
+  sentence: Er is niets aan de hand.
+  sentenceTranslation: Nothing is wrong.
+  acceptedAnswers:
+    - niks
+  hint: (not anything)
+  grammarTags:
+    - pronoun
+- id: dutch-a2-032
+  level: A2
+  frequencyRank: 32
+  situation: daily-routine
+  cardType: recognition
+  prompt: blijven
+  answer: to stay
+  explanation: Blijven plus an infinitive means to keep doing.
+  lemma: blijven
+  target: blijven
+  sentence: Kun je nog even blijven?
+  sentenceTranslation: Can you stay a little longer?
+  acceptedAnswers:
+    - to remain
+    - stay
+    - remain
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-033
+  level: A2
+  frequencyRank: 33
+  situation: greetings
+  cardType: cloze
+  prompt: Ik nodig je ___ voor mijn feestje.
+  answer: uit
+  explanation: From uitnodigen. The noun is de uitnodiging.
+  lemma: uitnodigen
+  target: uit
+  sentence: Ik nodig je uit voor mijn feestje.
+  sentenceTranslation: I am inviting you to my party.
+  hint: (particle of the verb to invite)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: dutch-a2-034
+  level: A2
+  frequencyRank: 34
+  situation: health-help
+  cardType: cloze
+  prompt: Je ziet er moe ___.
+  answer: uit
+  explanation: Eruitzien is to look or appear. Er is always there.
+  lemma: eruitzien
+  target: uit
+  sentence: Je ziet er vandaag moe uit.
+  sentenceTranslation: You look tired today.
+  hint: (particle of the verb for looking a certain way)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: dutch-a2-035
+  level: A2
+  frequencyRank: 35
+  situation: daily-routine
+  cardType: cloze
+  prompt: Vroeger ___ hij lang haar.
+  answer: had
+  explanation: Past of hebben. The plural is hadden.
+  lemma: hebben
+  target: had
+  sentence: Vroeger had hij lang haar.
+  sentenceTranslation: He used to have long hair.
+  acceptedAnswers:
+    - droeg
+  hint: (possessed, past)
+  grammarTags:
+    - verb
+    - past
+- id: dutch-a2-036
+  level: A2
+  frequencyRank: 36
+  situation: opinions
+  cardType: production
+  prompt: beautiful weather
+  answer: mooi weer
+  explanation: Weer is a het-word, so mooi gets no e.
+  lemma: mooi weer
+  target: mooi weer
+  sentence: Het is vandaag mooi weer.
+  sentenceTranslation: The weather is beautiful today.
+  acceptedAnswers:
+    - prachtig weer
+    - lekker weer
+  grammarTags:
+    - phrase
+- id: dutch-a2-037
+  level: A2
+  frequencyRank: 37
+  situation: connectors
+  cardType: cloze
+  prompt: Het is oud, ___ werkt het goed.
+  answer: toch
+  explanation: At the end of a sentence it asks for agreement, like right.
+  lemma: toch
+  target: toch
+  sentence: Het is oud, toch werkt het goed.
+  sentenceTranslation: It is old, yet it works well.
+  hint: (yet, still)
+  grammarTags:
+    - adverb
+- id: dutch-a2-038
+  level: A2
+  frequencyRank: 38
+  situation: daily-routine
+  cardType: cloze
+  prompt: Doe je schoenen ___ bij de deur.
+  answer: uit
+  explanation: Uitdoen for clothes and lights, aandoen for the opposite.
+  lemma: uitdoen
+  target: uit
+  sentence: Doe je schoenen uit bij de deur.
+  sentenceTranslation: Take off your shoes at the door.
+  hint: (off, for clothes)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: dutch-a2-039
+  level: A2
+  frequencyRank: 39
+  situation: opinions
+  cardType: cloze
+  prompt: Welke film is volgens ___ het best?
+  answer: jou
+  explanation: After a preposition use mij, jou, hem, haar.
+  lemma: jou
+  target: jou
+  sentence: Welke film is volgens jou het best?
+  sentenceTranslation: Which film is best in your opinion?
+  hint: (stressed you, as object)
+  grammarTags:
+    - pronoun
+- id: dutch-a2-040
+  level: A2
+  frequencyRank: 40
+  situation: health-help
+  cardType: recognition
+  prompt: Maakt niet uit
+  answer: It doesn't matter
+  explanation: Short for het maakt niet uit, from uitmaken.
+  lemma: maakt niet uit
+  target: Maakt niet uit
+  sentence: Maakt niet uit, we hebben genoeg tijd.
+  sentenceTranslation: It doesn't matter, we have enough time.
+  acceptedAnswers:
+    - Doesn't matter
+    - Never mind
+    - No matter
+  grammarTags:
+    - phrase
+- id: dutch-a2-041
+  level: A2
+  frequencyRank: 41
+  situation: daily-routine
+  cardType: cloze
+  prompt: Hij ___ dat hij later kwam.
+  answer: zei
+  explanation: Irregular past of zeggen. The plural is zeiden.
+  lemma: zeggen
+  target: zei
+  sentence: Hij zei dat hij later kwam.
+  sentenceTranslation: He said he would come later.
+  hint: (said)
+  grammarTags:
+    - verb
+    - past
+- id: dutch-a2-042
+  level: A2
+  frequencyRank: 42
+  situation: connectors
+  cardType: cloze
+  prompt: ___ het mooi weer is, gaan we fietsen.
+  answer: Als
+  explanation: The main clause then starts with its verb.
+  lemma: als (if)
+  target: Als
+  sentence: Als het mooi weer is, gaan we fietsen.
+  sentenceTranslation: If the weather is nice, we'll go cycling.
+  acceptedAnswers:
+    - Wanneer
+    - Indien
+  hint: (if)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-043
+  level: A2
+  frequencyRank: 43
+  situation: greetings
+  cardType: cloze
+  prompt: Wacht ___, ik kom eraan.
+  answer: even
+  explanation: Makes a request short and light. One of the most common spoken particles.
+  lemma: even
+  target: even
+  sentence: Wacht even, ik kom eraan.
+  sentenceTranslation: Wait a moment, I'm coming.
+  acceptedAnswers:
+    - eventjes
+  hint: (just, for a moment)
+  grammarTags:
+    - modal-particle
+- id: dutch-a2-044
+  level: A2
+  frequencyRank: 44
+  situation: time-numbers
+  cardType: recognition
+  prompt: geleden
+  answer: ago
+  explanation: Follows the time, just like English.
+  lemma: geleden
+  target: geleden
+  sentence: Dat was twee jaar geleden.
+  sentenceTranslation: That was two years ago.
+  grammarTags:
+    - adverb
+- id: dutch-a2-045
+  level: A2
+  frequencyRank: 45
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wat heb je vandaag ___?
+  answer: gedaan
+  explanation: Irregular participle of doen.
+  lemma: doen
+  target: gedaan
+  sentence: Wat heb je vandaag gedaan?
+  sentenceTranslation: What did you do today?
+  hint: (done)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-046
+  level: A2
+  frequencyRank: 46
+  situation: greetings
+  cardType: cloze
+  prompt: Ik bel je straks ___.
+  answer: terug
+  explanation: From terugbellen.
+  lemma: terugbellen
+  target: terug
+  sentence: Ik bel je straks terug.
+  sentenceTranslation: I'll call you back later.
+  hint: (back)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: dutch-a2-047
+  level: A2
+  frequencyRank: 47
+  situation: food-dining
+  cardType: cloze
+  prompt: Ik drink ___ thee dan koffie.
+  answer: meer
+  explanation: Veel, meer, meest is irregular.
+  lemma: veel
+  target: meer
+  sentence: Ik drink meer thee dan koffie.
+  sentenceTranslation: I drink more tea than coffee.
+  hint: (comparative of veel)
+  grammarTags:
+    - adjective
+    - comparative
+- id: dutch-a2-048
+  level: A2
+  frequencyRank: 48
+  situation: daily-routine
+  cardType: recognition
+  prompt: niemand
+  answer: nobody
+  explanation: Takes a singular verb and no extra niet.
+  lemma: niemand
+  target: niemand
+  sentence: Niemand wist het antwoord.
+  sentenceTranslation: Nobody knew the answer.
+  acceptedAnswers:
+    - no one
+  grammarTags:
+    - pronoun
+- id: dutch-a2-049
+  level: A2
+  frequencyRank: 49
+  situation: opinions
+  cardType: cloze
+  prompt: Dat is een goed ___!
+  answer: idee
+  explanation: A het-word. Geen idee means no clue.
+  lemma: idee
+  target: idee
+  sentence: Dat is echt een goed idee!
+  sentenceTranslation: That's a really good idea!
+  hint: (a plan that comes to mind)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-050
+  level: A2
+  frequencyRank: 50
+  situation: travel
+  cardType: cloze
+  prompt: We rijden ___ het bos.
+  answer: door
+  explanation: It also means by in passive sentences.
+  lemma: door
+  target: door
+  sentence: We rijden langzaam door het bos.
+  sentenceTranslation: We drive slowly through the forest.
+  hint: (through)
+  grammarTags:
+    - preposition
+- id: dutch-a2-051
+  level: A2
+  frequencyRank: 51
+  situation: daily-routine
+  cardType: cloze
+  prompt: Zij ___ niet mee.
+  answer: wilde
+  explanation: In speech wou is just as common.
+  lemma: willen
+  target: wilde
+  sentence: Zij wilde gisteren niet mee.
+  sentenceTranslation: She didn't want to come along yesterday.
+  acceptedAnswers:
+    - wou
+  hint: (wanted)
+  grammarTags:
+    - verb
+    - past
+- id: dutch-a2-052
+  level: A2
+  frequencyRank: 52
+  situation: connectors
+  cardType: recognition
+  prompt: toen
+  answer: when (in the past), then
+  explanation: Use it for one moment or period in the past, never for the future.
+  lemma: toen
+  target: toen
+  sentence: Toen ik klein was, woonde ik hier.
+  sentenceTranslation: When I was little, I lived here.
+  acceptedAnswers:
+    - when
+    - then
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-053
+  level: A2
+  frequencyRank: 53
+  situation: opinions
+  cardType: cloze
+  prompt: Ik ___ dat je ziek was.
+  answer: dacht
+  explanation: Past of denken. The plural is dachten.
+  lemma: denken
+  target: dacht
+  sentence: Ik dacht dat je ziek was.
+  sentenceTranslation: I thought you were ill.
+  hint: (thought)
+  grammarTags:
+    - verb
+    - past
+- id: dutch-a2-054
+  level: A2
+  frequencyRank: 54
+  situation: health-help
+  cardType: cloze
+  prompt: Hij ___ gisteren niet slapen.
+  answer: kon
+  explanation: Past of kunnen. The plural is konden.
+  lemma: kunnen
+  target: kon
+  sentence: Hij kon gisteren niet slapen.
+  sentenceTranslation: He couldn't sleep yesterday.
+  hint: (was able to)
+  grammarTags:
+    - verb
+    - past
+- id: dutch-a2-055
+  level: A2
+  frequencyRank: 55
+  situation: connectors
+  cardType: cloze
+  prompt: Ik ga niet mee, ___ ik moe ben.
+  answer: omdat
+  explanation: The verb moves to the end after it. With want it would be want ik ben moe.
+  lemma: omdat
+  target: omdat
+  sentence: Ik ga niet mee, omdat ik moe ben.
+  sentenceTranslation: I'm not coming because I'm tired.
+  hint: (because, verb goes last)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-056
+  level: A2
+  frequencyRank: 56
+  situation: daily-routine
+  cardType: recognition
+  prompt: elkaar
+  answer: each other
+  explanation: With a preposition it fuses in met elkaar and bij elkaar, written as two words.
+  lemma: elkaar
+  target: elkaar
+  sentence: Wij kennen elkaar van school.
+  sentenceTranslation: We know each other from school.
+  acceptedAnswers:
+    - one another
+  grammarTags:
+    - pronoun
+- id: dutch-a2-057
+  level: A2
+  frequencyRank: 57
+  situation: opinions
+  cardType: cloze
+  prompt: Ik ___ je niet.
+  answer: geloof
+  explanation: Ik geloof het wel means I think so.
+  lemma: geloven
+  target: geloof
+  sentence: Sorry, maar ik geloof je niet.
+  sentenceTranslation: Sorry, but I don't believe you.
+  hint: (believe)
+  grammarTags:
+    - verb
+    - present
+- id: dutch-a2-058
+  level: A2
+  frequencyRank: 58
+  situation: time-numbers
+  cardType: cloze
+  prompt: Ik heb het twee ___ gelezen.
+  answer: keer
+  explanation: Stays singular after a number.
+  lemma: keer
+  target: keer
+  sentence: Ik heb het twee keer gelezen.
+  sentenceTranslation: I've read it twice.
+  acceptedAnswers:
+    - maal
+  hint: (times)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-059
+  level: A2
+  frequencyRank: 59
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ik heb gisteren een film ___.
+  answer: gezien
+  explanation: Past events usually take hebben or zijn plus a participle at the end.
+  lemma: zien
+  target: gezien
+  sentence: Ik heb gisteren een film gezien.
+  sentenceTranslation: I saw a film yesterday.
+  acceptedAnswers:
+    - gekeken
+  hint: (seen)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-060
+  level: A2
+  frequencyRank: 60
+  situation: opinions
+  cardType: production
+  prompt: better
+  answer: beter
+  explanation: Irregular comparative of goed.
+  lemma: goed
+  target: beter
+  sentence: Jouw idee is beter dan dat van mij.
+  sentenceTranslation: Your idea is better than mine.
+  grammarTags:
+    - adjective
+    - comparative
+- id: dutch-a2-061
+  level: A2
+  frequencyRank: 61
+  situation: work-study
+  cardType: cloze
+  prompt: Ik ___ gisteren lang werken.
+  answer: moest
+  explanation: Past of moeten. The plural is moesten.
+  lemma: moeten
+  target: moest
+  sentence: Ik moest gisteren lang werken.
+  sentenceTranslation: I had to work long hours yesterday.
+  hint: (had to)
+  grammarTags:
+    - verb
+    - past
+- id: dutch-a2-062
+  level: A2
+  frequencyRank: 62
+  situation: daily-routine
+  cardType: recognition
+  prompt: bijna
+  answer: almost
+  explanation: Literally close to after.
+  lemma: bijna
+  target: bijna
+  sentence: We zijn er bijna.
+  sentenceTranslation: We are almost there.
+  acceptedAnswers:
+    - nearly
+  grammarTags:
+    - adverb
+- id: dutch-a2-063
+  level: A2
+  frequencyRank: 63
+  situation: opinions
+  cardType: recognition
+  prompt: volgens mij
+  answer: I think, in my view
+  explanation: Literally according to me. The verb comes straight after it.
+  lemma: volgens mij
+  target: volgens mij
+  sentence: Volgens mij is hij al weg.
+  sentenceTranslation: I think he has already left.
+  acceptedAnswers:
+    - I think
+    - in my view
+    - in my opinion
+    - according to me
+  grammarTags:
+    - phrase
+- id: dutch-a2-064
+  level: A2
+  frequencyRank: 64
+  situation: shopping
+  cardType: cloze
+  prompt: De jurk ___ je heel goed.
+  answer: staat
+  explanation: Clothes stand someone well in Dutch.
+  lemma: staan
+  target: staat
+  sentence: De jurk staat je heel goed.
+  sentenceTranslation: The dress suits you very well.
+  hint: (suits)
+  grammarTags:
+    - verb
+    - present
+- id: dutch-a2-065
+  level: A2
+  frequencyRank: 65
+  situation: daily-routine
+  cardType: recognition
+  prompt: houden
+  answer: to keep, to hold
+  explanation: Houden van is to love.
+  lemma: houden
+  target: houden
+  sentence: Je mag het boek houden.
+  sentenceTranslation: You may keep the book.
+  acceptedAnswers:
+    - to keep
+    - to hold
+    - keep
+    - hold
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-066
+  level: A2
+  frequencyRank: 66
+  situation: work-study
+  cardType: recognition
+  prompt: vrij
+  answer: free, off work
+  explanation: For something that costs nothing use gratis.
+  lemma: vrij
+  target: vrij
+  sentence: Morgen heb ik vrij.
+  sentenceTranslation: Tomorrow I have the day off.
+  acceptedAnswers:
+    - free
+    - "off"
+    - off work
+  grammarTags:
+    - adjective
+- id: dutch-a2-067
+  level: A2
+  frequencyRank: 67
+  situation: health-help
+  cardType: production
+  prompt: to call the doctor
+  answer: de dokter bellen
+  explanation: Bellen takes a direct object.
+  lemma: de dokter bellen
+  target: de dokter bellen
+  sentence: Je moet morgen de dokter bellen.
+  sentenceTranslation: You need to call the doctor tomorrow.
+  acceptedAnswers:
+    - de huisarts bellen
+  grammarTags:
+    - phrase
+- id: dutch-a2-068
+  level: A2
+  frequencyRank: 68
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wij vermaken ___ prima hier.
+  answer: ons
+  explanation: Reflexive pronoun for wij. The verb is zich vermaken.
+  lemma: ons
+  target: ons
+  sentence: Wij vermaken ons prima hier.
+  sentenceTranslation: We are having a great time here.
+  hint: (ourselves)
+  grammarTags:
+    - pronoun
+- id: dutch-a2-069
+  level: A2
+  frequencyRank: 69
+  situation: work-study
+  cardType: cloze
+  prompt: Ik heb een ___ over de les.
+  answer: vraag
+  explanation: A de-word. To ask one is een vraag stellen.
+  lemma: vraag
+  target: vraag
+  sentence: Ik heb een vraag over de les.
+  sentenceTranslation: I have a question about the lesson.
+  hint: (something you ask)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-070
+  level: A2
+  frequencyRank: 70
+  situation: connectors
+  cardType: recognition
+  prompt: omdat
+  answer: because
+  explanation: Sends the verb to the end of its clause. Want does not.
+  lemma: omdat
+  target: omdat
+  sentence: Ik blijf binnen omdat het regent.
+  sentenceTranslation: I'm staying in because it is raining.
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-071
+  level: A2
+  frequencyRank: 71
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wij ___ te laat voor de trein.
+  answer: waren
+  explanation: Plural past of zijn. Singular is was.
+  lemma: waren (zijn)
+  target: waren
+  sentence: Wij waren te laat voor de trein.
+  sentenceTranslation: We were too late for the train.
+  hint: (were)
+  grammarTags:
+    - verb
+    - past
+- id: dutch-a2-072
+  level: A2
+  frequencyRank: 72
+  situation: work-study
+  cardType: recognition
+  prompt: druk
+  answer: busy
+  explanation: People have it busy, ik heb het druk. Places are busy, het is druk.
+  lemma: druk
+  target: druk
+  sentence: Ik heb het deze week heel druk.
+  sentenceTranslation: I am very busy this week.
+  acceptedAnswers:
+    - crowded
+  grammarTags:
+    - adjective
+- id: dutch-a2-073
+  level: A2
+  frequencyRank: 73
+  situation: opinions
+  cardType: cloze
+  prompt: Wat vind je ___?
+  answer: ervan
+  explanation: Van plus het becomes ervan.
+  lemma: ervan
+  target: ervan
+  sentence: En, wat vind je ervan?
+  sentenceTranslation: So, what do you think of it?
+  hint: (of it)
+  grammarTags:
+    - pronominal-adverb
+- id: dutch-a2-074
+  level: A2
+  frequencyRank: 74
+  situation: daily-routine
+  cardType: recognition
+  prompt: brengen
+  answer: to bring, to take
+  explanation: Past tense is bracht and the participle is gebracht.
+  lemma: brengen
+  target: brengen
+  sentence: Ik kan je naar huis brengen.
+  sentenceTranslation: I can take you home.
+  acceptedAnswers:
+    - to bring
+    - to take
+    - bring
+    - take
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-075
+  level: A2
+  frequencyRank: 75
+  situation: time-numbers
+  cardType: cloze
+  prompt: De winkel is ___ dag open.
+  answer: elke
+  explanation: Use elk for het-words, as in elk jaar.
+  lemma: elke
+  target: elke
+  sentence: De winkel is elke dag open.
+  sentenceTranslation: The shop is open every day.
+  acceptedAnswers:
+    - iedere
+  hint: (every)
+  grammarTags:
+    - determiner
+- id: dutch-a2-076
+  level: A2
+  frequencyRank: 76
+  situation: connectors
+  cardType: cloze
+  prompt: ___ ik thuiskwam, was iedereen weg.
+  answer: Toen
+  explanation: Use it for a single event in the past.
+  lemma: toen
+  target: Toen
+  sentence: Toen ik thuiskwam, was iedereen weg.
+  sentenceTranslation: When I got home, everyone was gone.
+  hint: (when, one past moment)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-077
+  level: A2
+  frequencyRank: 77
+  situation: daily-routine
+  cardType: recognition
+  prompt: eigenlijk
+  answer: actually
+  explanation: Softens an honest remark or shows something is different from expected.
+  lemma: eigenlijk
+  target: eigenlijk
+  sentence: Eigenlijk heb ik geen zin.
+  sentenceTranslation: Actually I don't feel like it.
+  acceptedAnswers:
+    - really
+  grammarTags:
+    - adverb
+- id: dutch-a2-078
+  level: A2
+  frequencyRank: 78
+  situation: food-dining
+  cardType: recognition
+  prompt: vol
+  answer: full
+  explanation: After a meal say ik zit vol. Ik ben vol is not idiomatic.
+  lemma: vol
+  target: vol
+  sentence: Ik zit helemaal vol.
+  sentenceTranslation: I am completely full.
+  grammarTags:
+    - adjective
+- id: dutch-a2-079
+  level: A2
+  frequencyRank: 79
+  situation: connectors
+  cardType: recognition
+  prompt: daarom
+  answer: that's why
+  explanation: The verb follows directly after it.
+  lemma: daarom
+  target: daarom
+  sentence: Ik was ziek, daarom bleef ik thuis.
+  sentenceTranslation: I was ill, that's why I stayed home.
+  acceptedAnswers:
+    - therefore
+    - that is why
+  grammarTags:
+    - adverb
+- id: dutch-a2-080
+  level: A2
+  frequencyRank: 80
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ik ___ elke zomer naar mijn opa.
+  answer: ging
+  explanation: Simple past works well for habits and stories.
+  lemma: gaan
+  target: ging
+  sentence: Ik ging elke zomer naar mijn opa.
+  sentenceTranslation: I went to my grandpa's every summer.
+  hint: (went)
+  grammarTags:
+    - verb
+    - past
+- id: dutch-a2-081
+  level: A2
+  frequencyRank: 81
+  situation: health-help
+  cardType: recognition
+  prompt: bang
+  answer: afraid
+  explanation: Bang voor means afraid of.
+  lemma: bang
+  target: bang
+  sentence: Mijn dochter is bang voor honden.
+  sentenceTranslation: My daughter is afraid of dogs.
+  acceptedAnswers:
+    - scared
+  grammarTags:
+    - adjective
+- id: dutch-a2-082
+  level: A2
+  frequencyRank: 82
+  situation: connectors
+  cardType: recognition
+  prompt: voordat
+  answer: before
+  explanation: Before a noun use voor, before a clause use voordat.
+  lemma: voordat
+  target: voordat
+  sentence: Was je handen voordat je eet.
+  sentenceTranslation: Wash your hands before you eat.
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-083
+  level: A2
+  frequencyRank: 83
+  situation: daily-routine
+  cardType: recognition
+  prompt: proberen
+  answer: to try
+  explanation: Followed by te plus an infinitive.
+  lemma: proberen
+  target: proberen
+  sentence: Je moet het gewoon proberen.
+  sentenceTranslation: You should just try it.
+  acceptedAnswers:
+    - try
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-084
+  level: A2
+  frequencyRank: 84
+  situation: opinions
+  cardType: production
+  prompt: honest
+  answer: eerlijk
+  explanation: It also means fair.
+  lemma: eerlijk
+  target: eerlijk
+  sentence: Je moet eerlijk tegen me zijn.
+  sentenceTranslation: You have to be honest with me.
+  acceptedAnswers:
+    - oprecht
+  grammarTags:
+    - adjective
+- id: dutch-a2-085
+  level: A2
+  frequencyRank: 85
+  situation: greetings
+  cardType: cloze
+  prompt: Hoe is hij aan die baan ___?
+  answer: gekomen
+  explanation: Komen takes zijn in the perfect. Aan iets komen is to get hold of something.
+  lemma: komen
+  target: gekomen
+  sentence: Hoe is hij aan die baan gekomen?
+  sentenceTranslation: How did he get that job?
+  hint: (got, came by)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-086
+  level: A2
+  frequencyRank: 86
+  situation: daily-routine
+  cardType: recognition
+  prompt: genoeg
+  answer: enough
+  explanation: Follows adjectives, as in groot genoeg.
+  lemma: genoeg
+  target: genoeg
+  sentence: Heb je genoeg gegeten?
+  sentenceTranslation: Have you eaten enough?
+  grammarTags:
+    - adverb
+- id: dutch-a2-087
+  level: A2
+  frequencyRank: 87
+  situation: food-dining
+  cardType: cloze
+  prompt: Zou ik nog wat water ___?
+  answer: mogen
+  explanation: Zou ik mogen is a very polite request.
+  lemma: mogen
+  target: mogen
+  sentence: Zou ik nog wat water mogen?
+  sentenceTranslation: May I have some more water?
+  hint: (modal for permission)
+  grammarTags:
+    - verb
+    - modal
+- id: dutch-a2-088
+  level: A2
+  frequencyRank: 88
+  situation: time-numbers
+  cardType: recognition
+  prompt: meteen
+  answer: immediately
+  explanation: Direct and gelijk are used the same way in speech.
+  lemma: meteen
+  target: meteen
+  sentence: Ik kom meteen naar je toe.
+  sentenceTranslation: I'm coming to you immediately.
+  acceptedAnswers:
+    - right away
+    - straight away
+    - at once
+  grammarTags:
+    - adverb
+- id: dutch-a2-089
+  level: A2
+  frequencyRank: 89
+  situation: daily-routine
+  cardType: recognition
+  prompt: beginnen
+  answer: to begin
+  explanation: The perfect uses zijn, so ik ben begonnen.
+  lemma: beginnen
+  target: beginnen
+  sentence: Zullen we dan maar beginnen?
+  sentenceTranslation: Shall we begin, then?
+  acceptedAnswers:
+    - to start
+    - start
+    - begin
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-090
+  level: A2
+  frequencyRank: 90
+  situation: health-help
+  cardType: cloze
+  prompt: Ga even ___, dan voel je je beter.
+  answer: liggen
+  explanation: Gaan liggen is to lie down and gaan zitten is to sit down.
+  lemma: liggen
+  target: liggen
+  sentence: Ga even liggen, dan voel je je beter.
+  sentenceTranslation: Lie down for a bit, then you'll feel better.
+  hint: (to lie down)
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-091
+  level: A2
+  frequencyRank: 91
+  situation: work-study
+  cardType: cloze
+  prompt: Zij leert Frans ___ boek.
+  answer: zonder
+  explanation: Zonder te plus an infinitive means without doing.
+  lemma: zonder
+  target: zonder
+  sentence: Zij leert Frans zonder boek.
+  sentenceTranslation: She learns French without a book.
+  hint: (not having)
+  grammarTags:
+    - preposition
+- id: dutch-a2-092
+  level: A2
+  frequencyRank: 92
+  situation: daily-routine
+  cardType: cloze
+  prompt: De kat ligt ___ de tafel.
+  answer: onder
+  explanation: The opposite is boven or op.
+  lemma: onder
+  target: onder
+  sentence: De kat ligt onder de tafel.
+  sentenceTranslation: The cat is lying under the table.
+  hint: (beneath)
+  grammarTags:
+    - preposition
+- id: dutch-a2-093
+  level: A2
+  frequencyRank: 93
+  situation: health-help
+  cardType: production
+  prompt: the mouth
+  answer: de mond
+  explanation: In medical contexts body parts sometimes take de or het where English uses your.
+  lemma: mond
+  target: de mond
+  sentence: Doe de mond maar even open.
+  sentenceTranslation: Open your mouth for a moment.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-094
+  level: A2
+  frequencyRank: 94
+  situation: greetings
+  cardType: cloze
+  prompt: Kom je vanavond ___?
+  answer: langs
+  explanation: Langskomen is to drop by.
+  lemma: langskomen
+  target: langs
+  sentence: Kom je vanavond even langs?
+  sentenceTranslation: Are you dropping by tonight?
+  hint: (for a short visit)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: dutch-a2-095
+  level: A2
+  frequencyRank: 95
+  situation: daily-routine
+  cardType: recognition
+  prompt: vertellen
+  answer: to tell
+  explanation: Use it for stories and news. Zeggen is simply to say.
+  lemma: vertellen
+  target: vertellen
+  sentence: Zij kan goed verhalen vertellen.
+  sentenceTranslation: She is good at telling stories.
+  acceptedAnswers:
+    - tell
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-096
+  level: A2
+  frequencyRank: 96
+  situation: work-study
+  cardType: recognition
+  prompt: de fout
+  answer: the mistake
+  explanation: As an adjective, fout means wrong.
+  lemma: fout
+  target: de fout
+  sentence: De fout zat in de eerste zin.
+  sentenceTranslation: The mistake was in the first sentence.
+  acceptedAnswers:
+    - the error
+    - mistake
+    - error
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-097
+  level: A2
+  frequencyRank: 97
+  situation: opinions
+  cardType: cloze
+  prompt: Je hebt ___, het is te duur.
+  answer: gelijk
+  explanation: You have right in Dutch, gelijk hebben.
+  lemma: gelijk
+  target: gelijk
+  sentence: Je hebt gelijk, het is te duur.
+  sentenceTranslation: You're right, it's too expensive.
+  hint: (being right)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-098
+  level: A2
+  frequencyRank: 98
+  situation: daily-routine
+  cardType: cloze
+  prompt: Mijn wekker ___ om half zeven.
+  answer: gaat
+  explanation: A wekker gaat or gaat af.
+  lemma: afgaan
+  target: gaat
+  sentence: Mijn wekker gaat om half zeven.
+  sentenceTranslation: My alarm goes off at half past six.
+  acceptedAnswers:
+    - gaat af
+  hint: (goes off)
+  grammarTags:
+    - verb
+    - present
+- id: dutch-a2-099
+  level: A2
+  frequencyRank: 99
+  situation: time-numbers
+  cardType: cloze
+  prompt: We gaan ___ week op vakantie.
+  answer: volgende
+  explanation: Last week is vorige week.
+  lemma: volgende
+  target: volgende
+  sentence: We gaan volgende week op vakantie.
+  sentenceTranslation: We're going on holiday next week.
+  hint: (next)
+  grammarTags:
+    - adjective
+- id: dutch-a2-100
+  level: A2
+  frequencyRank: 100
+  situation: opinions
+  cardType: production
+  prompt: I would rather stay home
+  answer: Ik blijf liever thuis
+  explanation: Liever does the work of would rather.
+  lemma: ik blijf liever thuis
+  target: Ik blijf liever thuis
+  sentence: Ga jij maar, ik blijf liever thuis.
+  sentenceTranslation: You go ahead, I would rather stay home.
+  acceptedAnswers:
+    - Ik wil liever thuisblijven
+    - Ik zou liever thuisblijven
+  grammarTags:
+    - phrase
+- id: dutch-a2-101
+  level: A2
+  frequencyRank: 101
+  situation: daily-routine
+  cardType: recognition
+  prompt: gebeuren
+  answer: to happen
+  explanation: Wat is er gebeurd means what happened.
+  lemma: gebeuren
+  target: gebeuren
+  sentence: Dat kan iedereen gebeuren.
+  sentenceTranslation: That can happen to anyone.
+  acceptedAnswers:
+    - happen
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-102
+  level: A2
+  frequencyRank: 102
+  situation: connectors
+  cardType: cloze
+  prompt: ___ trein moeten we nemen?
+  answer: Welke
+  explanation: Use welk with het-words, as in welk boek.
+  lemma: welke
+  target: Welke
+  sentence: Welke trein moeten we nemen?
+  sentenceTranslation: Which train do we have to take?
+  hint: (which, with a de-word)
+  grammarTags:
+    - question-word
+- id: dutch-a2-103
+  level: A2
+  frequencyRank: 103
+  situation: greetings
+  cardType: cloze
+  prompt: Ben je ooit in Japan ___?
+  answer: geweest
+  explanation: The participle of zijn, always combined with zijn itself.
+  lemma: geweest (zijn)
+  target: geweest
+  sentence: Ben je ooit in Japan geweest?
+  sentenceTranslation: Have you ever been to Japan?
+  hint: (been)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-104
+  level: A2
+  frequencyRank: 104
+  situation: daily-routine
+  cardType: production
+  prompt: to wake up
+  answer: wakker worden
+  explanation: Literally to become awake. The perfect is ik ben wakker geworden.
+  lemma: wakker worden
+  target: wakker worden
+  sentence: Ik wil graag vroeg wakker worden.
+  sentenceTranslation: I'd like to wake up early.
+  acceptedAnswers:
+    - ontwaken
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-105
+  level: A2
+  frequencyRank: 105
+  situation: work-study
+  cardType: production
+  prompt: the sentence
+  answer: de zin
+  explanation: The same word also means desire.
+  lemma: zin
+  target: de zin
+  sentence: De zin is veel te lang.
+  sentenceTranslation: The sentence is far too long.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-106
+  level: A2
+  frequencyRank: 106
+  situation: connectors
+  cardType: recognition
+  prompt: eerst
+  answer: first
+  explanation: Often paired with dan or daarna.
+  lemma: eerst
+  target: eerst
+  sentence: Eerst gaan we eten, daarna wandelen.
+  sentenceTranslation: First we'll eat, then go for a walk.
+  grammarTags:
+    - adverb
+- id: dutch-a2-107
+  level: A2
+  frequencyRank: 107
+  situation: daily-routine
+  cardType: recognition
+  prompt: vallen
+  answer: to fall
+  explanation: Past tense is viel. The perfect uses zijn.
+  lemma: vallen
+  target: vallen
+  sentence: Pas op dat je niet gaat vallen.
+  sentenceTranslation: Be careful you don't fall.
+  acceptedAnswers:
+    - fall
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-108
+  level: A2
+  frequencyRank: 108
+  situation: work-study
+  cardType: recognition
+  prompt: de baas
+  answer: the boss
+  explanation: This is where English got the word boss.
+  lemma: baas
+  target: de baas
+  sentence: De baas is vandaag op reis.
+  sentenceTranslation: The boss is travelling today.
+  acceptedAnswers:
+    - boss
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-109
+  level: A2
+  frequencyRank: 109
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ de film viel hij in slaap.
+  answer: Tijdens
+  explanation: Followed by a noun. Before a clause use terwijl.
+  lemma: tijdens
+  target: Tijdens
+  sentence: Tijdens de film viel hij in slaap.
+  sentenceTranslation: He fell asleep during the film.
+  hint: (during)
+  grammarTags:
+    - preposition
+- id: dutch-a2-110
+  level: A2
+  frequencyRank: 110
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wij wonen in een ___ huis.
+  answer: klein
+  explanation: With een plus a het-word there is no e on the adjective.
+  lemma: klein
+  target: klein
+  sentence: Wij wonen in een klein huis.
+  sentenceTranslation: We live in a small house.
+  hint: (small)
+  grammarTags:
+    - adjective
+- id: dutch-a2-111
+  level: A2
+  frequencyRank: 111
+  situation: health-help
+  cardType: recognition
+  prompt: boos
+  answer: angry
+  explanation: Use boos op for people and boos over for things.
+  lemma: boos
+  target: boos
+  sentence: Ben je boos op mij?
+  sentenceTranslation: Are you angry with me?
+  acceptedAnswers:
+    - mad
+  grammarTags:
+    - adjective
+- id: dutch-a2-112
+  level: A2
+  frequencyRank: 112
+  situation: work-study
+  cardType: recognition
+  prompt: belangrijk
+  answer: important
+  explanation: Stress is on lang.
+  lemma: belangrijk
+  target: belangrijk
+  sentence: Dit gesprek is belangrijk voor mij.
+  sentenceTranslation: This conversation is important to me.
+  grammarTags:
+    - adjective
+- id: dutch-a2-113
+  level: A2
+  frequencyRank: 113
+  situation: daily-routine
+  cardType: production
+  prompt: to meet (for the first time)
+  answer: ontmoeten
+  explanation: For a planned meetup with friends use afspreken.
+  lemma: ontmoeten
+  target: ontmoeten
+  sentence: Ik wil je ouders graag ontmoeten.
+  sentenceTranslation: I'd like to meet your parents.
+  acceptedAnswers:
+    - leren kennen
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-114
+  level: A2
+  frequencyRank: 114
+  situation: travel
+  cardType: production
+  prompt: to drive
+  answer: rijden
+  explanation: The d is often silent in speech, so ik rij.
+  lemma: rijden
+  target: rijden
+  sentence: Kun jij vanavond naar huis rijden?
+  sentenceTranslation: Can you drive home tonight?
+  acceptedAnswers:
+    - autorijden
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-115
+  level: A2
+  frequencyRank: 115
+  situation: health-help
+  cardType: cloze
+  prompt: Je moet ___ ademen.
+  answer: rustig
+  explanation: Rustig aan means take it easy.
+  lemma: rustig
+  target: rustig
+  sentence: Je moet nu rustig ademen.
+  sentenceTranslation: You need to breathe calmly now.
+  acceptedAnswers:
+    - kalm
+  hint: (calmly)
+  grammarTags:
+    - adverb
+- id: dutch-a2-116
+  level: A2
+  frequencyRank: 116
+  situation: daily-routine
+  cardType: recognition
+  prompt: halen
+  answer: to fetch, to get
+  explanation: Also means to pass an exam or catch a train.
+  lemma: halen
+  target: halen
+  sentence: Ik ga even brood halen.
+  sentenceTranslation: I'm just going to get some bread.
+  acceptedAnswers:
+    - to fetch
+    - to get
+    - to pick up
+    - fetch
+    - get
+    - pick up
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-117
+  level: A2
+  frequencyRank: 117
+  situation: travel
+  cardType: recognition
+  prompt: tussen
+  answer: between
+  explanation: A tussendoortje is a snack between meals.
+  lemma: tussen
+  target: tussen
+  sentence: De bank staat tussen twee bomen.
+  sentenceTranslation: The bench is between two trees.
+  grammarTags:
+    - preposition
+- id: dutch-a2-118
+  level: A2
+  frequencyRank: 118
+  situation: health-help
+  cardType: recognition
+  prompt: zich voelen
+  answer: to feel
+  explanation: Reflexive verb, so ik voel me ziek.
+  lemma: zich voelen
+  target: voelen
+  sentence: Hij gaat zich snel beter voelen.
+  sentenceTranslation: He will soon feel better.
+  acceptedAnswers:
+    - feel
+  grammarTags:
+    - verb
+    - reflexive
+- id: dutch-a2-119
+  level: A2
+  frequencyRank: 119
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ eten we bij Kim.
+  answer: Vanavond
+  explanation: One word, from van plus avond.
+  lemma: vanavond
+  target: Vanavond
+  sentence: Vanavond eten we bij Kim.
+  sentenceTranslation: Tonight we're eating at Kim's.
+  hint: (this evening)
+  grammarTags:
+    - adverb
+- id: dutch-a2-120
+  level: A2
+  frequencyRank: 120
+  situation: daily-routine
+  cardType: recognition
+  prompt: vergeten
+  answer: to forget, forgotten
+  explanation: The infinitive and the participle look the same.
+  lemma: vergeten
+  target: vergeten
+  sentence: Ik ben mijn sleutels vergeten.
+  sentenceTranslation: I forgot my keys.
+  acceptedAnswers:
+    - to forget
+    - forgotten
+    - forget
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-121
+  level: A2
+  frequencyRank: 121
+  situation: work-study
+  cardType: cloze
+  prompt: Zij zoekt een nieuwe ___.
+  answer: baan
+  explanation: A de-word. Werk is work in general.
+  lemma: baan
+  target: baan
+  sentence: Zij zoekt een nieuwe baan.
+  sentenceTranslation: She is looking for a new job.
+  hint: (paid position)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-122
+  level: A2
+  frequencyRank: 122
+  situation: health-help
+  cardType: production
+  prompt: What's wrong?
+  answer: Wat is er aan de hand?
+  explanation: Often just wat is er.
+  lemma: wat is er aan de hand
+  target: Wat is er aan de hand?
+  sentence: Waarom huil je, wat is er aan de hand?
+  sentenceTranslation: Why are you crying, what's wrong?
+  acceptedAnswers:
+    - Wat is er?
+    - Wat is er mis?
+  grammarTags:
+    - phrase
+- id: dutch-a2-123
+  level: A2
+  frequencyRank: 123
+  situation: daily-routine
+  cardType: cloze
+  prompt: Er ___ drie appels in de tas.
+  answer: zitten
+  explanation: Things inside something else sit in Dutch.
+  lemma: zitten
+  target: zitten
+  sentence: Er zitten drie appels in de tas.
+  sentenceTranslation: There are three apples in the bag.
+  acceptedAnswers:
+    - zijn
+  hint: (are, inside something)
+  grammarTags:
+    - verb
+    - present
+- id: dutch-a2-124
+  level: A2
+  frequencyRank: 124
+  situation: opinions
+  cardType: recognition
+  prompt: grappig
+  answer: funny
+  explanation: Een grap is a joke.
+  lemma: grappig
+  target: grappig
+  sentence: Mijn oom is heel grappig.
+  sentenceTranslation: My uncle is very funny.
+  grammarTags:
+    - adjective
+- id: dutch-a2-125
+  level: A2
+  frequencyRank: 125
+  situation: work-study
+  cardType: production
+  prompt: to understand
+  answer: begrijpen
+  explanation: Snappen is the informal version.
+  lemma: begrijpen
+  target: begrijpen
+  sentence: Ik kan haar goed begrijpen.
+  sentenceTranslation: I can understand her well.
+  acceptedAnswers:
+    - snappen
+    - verstaan
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-126
+  level: A2
+  frequencyRank: 126
+  situation: daily-routine
+  cardType: recognition
+  prompt: zoeken
+  answer: to look for
+  explanation: Used with or without naar, so both ik zoek mijn bril and ik zoek naar mijn bril work.
+  lemma: zoeken
+  target: zoeken
+  sentence: Ik help je zoeken naar je bril.
+  sentenceTranslation: I'll help you look for your glasses.
+  acceptedAnswers:
+    - to search
+    - to seek
+    - to search for
+    - look for
+    - search
+    - seek
+    - search for
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-127
+  level: A2
+  frequencyRank: 127
+  situation: travel
+  cardType: recognition
+  prompt: achter
+  answer: behind
+  explanation: The opposite is voor.
+  lemma: achter
+  target: achter
+  sentence: De fietsen staan achter het huis.
+  sentenceTranslation: The bikes are behind the house.
+  grammarTags:
+    - preposition
+- id: dutch-a2-128
+  level: A2
+  frequencyRank: 128
+  situation: time-numbers
+  cardType: production
+  prompt: It is half past nine
+  answer: Het is half tien
+  explanation: Half counts towards the coming hour.
+  lemma: het is half tien
+  target: Het is half tien
+  sentence: Kom, het is al half tien!
+  sentenceTranslation: Come on, it's half past nine already!
+  acceptedAnswers:
+    - Het is halftien
+  grammarTags:
+    - phrase
+- id: dutch-a2-129
+  level: A2
+  frequencyRank: 129
+  situation: daily-routine
+  cardType: cloze
+  prompt: Hij wast ___ met koud water.
+  answer: zich
+  explanation: Used for hij, zij, u and plural zij.
+  lemma: zich
+  target: zich
+  sentence: Hij wast zich met koud water.
+  sentenceTranslation: He washes with cold water.
+  hint: (himself)
+  grammarTags:
+    - pronoun
+- id: dutch-a2-130
+  level: A2
+  frequencyRank: 130
+  situation: travel
+  cardType: cloze
+  prompt: Neem ___ straat links.
+  answer: de tweede
+  explanation: Ordinals up to nineteen mostly end in de, except eerste and achtste.
+  lemma: de tweede
+  target: de tweede
+  sentence: Neem de tweede straat links.
+  sentenceTranslation: Take the second street on the left.
+  hint: (2nd)
+  grammarTags:
+    - number
+- id: dutch-a2-131
+  level: A2
+  frequencyRank: 131
+  situation: connectors
+  cardType: cloze
+  prompt: Ik bel je ___ ik thuis ben.
+  answer: zodra
+  explanation: The verb goes to the end of the clause.
+  lemma: zodra
+  target: zodra
+  sentence: Ik bel je zodra ik thuis ben.
+  sentenceTranslation: I'll call you as soon as I'm home.
+  acceptedAnswers:
+    - wanneer
+    - als
+  hint: (as soon as)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-132
+  level: A2
+  frequencyRank: 132
+  situation: daily-routine
+  cardType: recognition
+  prompt: stoppen
+  answer: to stop
+  explanation: Stoppen met means to quit doing something.
+  lemma: stoppen
+  target: stoppen
+  sentence: Hij wil stoppen met roken.
+  sentenceTranslation: He wants to stop smoking.
+  acceptedAnswers:
+    - to quit
+    - quit
+    - stop
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-133
+  level: A2
+  frequencyRank: 133
+  situation: health-help
+  cardType: recognition
+  prompt: voorzichtig
+  answer: careful
+  explanation: Literally looking ahead. It also means carefully.
+  lemma: voorzichtig
+  target: voorzichtig
+  sentence: Wees voorzichtig met dat mes.
+  sentenceTranslation: Be careful with that knife.
+  acceptedAnswers:
+    - carefully
+    - cautious
+  grammarTags:
+    - adjective
+- id: dutch-a2-134
+  level: A2
+  frequencyRank: 134
+  situation: greetings
+  cardType: cloze
+  prompt: Veel ___ met je nieuwe baan!
+  answer: succes
+  explanation: Wish luck with an effort. For pure chance say veel geluk.
+  lemma: succes
+  target: succes
+  sentence: Veel succes met je nieuwe baan!
+  sentenceTranslation: Good luck with your new job!
+  acceptedAnswers:
+    - geluk
+  hint: (good luck)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-135
+  level: A2
+  frequencyRank: 135
+  situation: daily-routine
+  cardType: recognition
+  prompt: verliezen
+  answer: to lose
+  explanation: The opposite is winnen. The participle is verloren.
+  lemma: verliezen
+  target: verliezen
+  sentence: We mogen niet verliezen.
+  sentenceTranslation: We must not lose.
+  acceptedAnswers:
+    - lose
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-136
+  level: A2
+  frequencyRank: 136
+  situation: travel
+  cardType: recognition
+  prompt: vertrekken
+  answer: to leave, to depart
+  explanation: The perfect uses zijn, so de trein is vertrokken.
+  lemma: vertrekken
+  target: vertrekken
+  sentence: Hoe laat wil je vertrekken?
+  sentenceTranslation: What time do you want to leave?
+  acceptedAnswers:
+    - to leave
+    - to depart
+    - leave
+    - depart
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-137
+  level: A2
+  frequencyRank: 137
+  situation: time-numbers
+  cardType: recognition
+  prompt: vroeger
+  answer: in the past, formerly
+  explanation: Often translates as used to. It also means earlier.
+  lemma: vroeger
+  target: vroeger
+  sentence: Vroeger stond hier een kerk.
+  sentenceTranslation: There used to be a church here.
+  acceptedAnswers:
+    - in the past
+    - formerly
+    - used to
+    - earlier
+  grammarTags:
+    - adverb
+- id: dutch-a2-138
+  level: A2
+  frequencyRank: 138
+  situation: daily-routine
+  cardType: production
+  prompt: the light
+  answer: het licht
+  explanation: As an adjective, licht means light or bright.
+  lemma: licht
+  target: het licht
+  sentence: Het licht in de gang is kapot.
+  sentenceTranslation: The light in the hallway is broken.
+  acceptedAnswers:
+    - de lamp
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-139
+  level: A2
+  frequencyRank: 139
+  situation: greetings
+  cardType: cloze
+  prompt: Heeft Mark nog ___?
+  answer: gebeld
+  explanation: You call someone without a preposition, so ik bel je.
+  lemma: bellen
+  target: gebeld
+  sentence: Heeft Mark gisteren nog gebeld?
+  sentenceTranslation: Did Mark call yesterday?
+  acceptedAnswers:
+    - opgebeld
+  hint: (phoned)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-140
+  level: A2
+  frequencyRank: 140
+  situation: connectors
+  cardType: cloze
+  prompt: Wacht hier ___ ik terug ben.
+  answer: totdat
+  explanation: In speech simply tot is also common.
+  lemma: totdat
+  target: totdat
+  sentence: Wacht hier totdat ik terug ben.
+  sentenceTranslation: Wait here until I'm back.
+  acceptedAnswers:
+    - tot
+  hint: (until)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-141
+  level: A2
+  frequencyRank: 141
+  situation: daily-routine
+  cardType: recognition
+  prompt: ergens
+  answer: somewhere
+  explanation: The opposite is nergens, nowhere.
+  lemma: ergens
+  target: ergens
+  sentence: Mijn bril ligt hier ergens.
+  sentenceTranslation: My glasses are here somewhere.
+  acceptedAnswers:
+    - anywhere
+  grammarTags:
+    - adverb
+- id: dutch-a2-142
+  level: A2
+  frequencyRank: 142
+  situation: time-numbers
+  cardType: production
+  prompt: last night (evening)
+  answer: gisteravond
+  explanation: One word, gisteren loses its ending.
+  lemma: gisteravond
+  target: gisteravond
+  sentence: Ik heb je gisteravond gebeld.
+  sentenceTranslation: I called you last night.
+  acceptedAnswers:
+    - gisterenavond
+  grammarTags:
+    - adverb
+- id: dutch-a2-143
+  level: A2
+  frequencyRank: 143
+  situation: shopping
+  cardType: production
+  prompt: to sell
+  answer: verkopen
+  explanation: Kopen with ver. The participle is verkocht.
+  lemma: verkopen
+  target: verkopen
+  sentence: Ze willen hun huis verkopen.
+  sentenceTranslation: They want to sell their house.
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-144
+  level: A2
+  frequencyRank: 144
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ik ___ morgen niet te werken.
+  answer: hoef
+  explanation: Not having to is niet hoeven te. Niet moeten sounds like must not.
+  lemma: hoeven
+  target: hoef
+  sentence: Ik hoef morgen niet te werken.
+  sentenceTranslation: I don't have to work tomorrow.
+  hint: (need to, with a negative)
+  grammarTags:
+    - verb
+    - modal
+- id: dutch-a2-145
+  level: A2
+  frequencyRank: 145
+  situation: opinions
+  cardType: cloze
+  prompt: Zij spreekt ___ Nederlands dan ik.
+  answer: beter
+  explanation: Goed, beter, best is irregular.
+  lemma: goed
+  target: beter
+  sentence: Zij spreekt beter Nederlands dan ik.
+  sentenceTranslation: She speaks better Dutch than I do.
+  hint: (comparative of goed)
+  grammarTags:
+    - adjective
+    - comparative
+- id: dutch-a2-146
+  level: A2
+  frequencyRank: 146
+  situation: work-study
+  cardType: recognition
+  prompt: het bedrijf
+  answer: the company
+  explanation: Plural is bedrijven, with v.
+  lemma: bedrijf
+  target: het bedrijf
+  sentence: Het bedrijf zoekt nieuwe mensen.
+  sentenceTranslation: The company is looking for new people.
+  acceptedAnswers:
+    - the business
+    - company
+    - business
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-147
+  level: A2
+  frequencyRank: 147
+  situation: daily-routine
+  cardType: recognition
+  prompt: gebruiken
+  answer: to use
+  explanation: The participle is just gebruikt, without extra ge.
+  lemma: gebruiken
+  target: gebruiken
+  sentence: Mag ik je pen gebruiken?
+  sentenceTranslation: May I use your pen?
+  acceptedAnswers:
+    - use
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-148
+  level: A2
+  frequencyRank: 148
+  situation: opinions
+  cardType: recognition
+  prompt: vreemd
+  answer: strange
+  explanation: Raar is a very common synonym in speech.
+  lemma: vreemd
+  target: vreemd
+  sentence: Ik hoor een vreemd geluid.
+  sentenceTranslation: I hear a strange noise.
+  acceptedAnswers:
+    - weird
+    - odd
+  grammarTags:
+    - adjective
+- id: dutch-a2-149
+  level: A2
+  frequencyRank: 149
+  situation: greetings
+  cardType: cloze
+  prompt: Mag ik je ___ aan mijn vrouw?
+  answer: voorstellen
+  explanation: It also means to suggest or imagine.
+  lemma: voorstellen
+  target: voorstellen
+  sentence: Mag ik je voorstellen aan mijn vrouw?
+  sentenceTranslation: May I introduce you to my wife?
+  hint: (to introduce)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-150
+  level: A2
+  frequencyRank: 150
+  situation: daily-routine
+  cardType: recognition
+  prompt: krijgen
+  answer: to get, to receive
+  explanation: Ik krijg, ik kreeg, ik heb gekregen.
+  lemma: krijgen
+  target: krijgen
+  sentence: Kan ik een tasje krijgen?
+  sentenceTranslation: Can I get a bag?
+  acceptedAnswers:
+    - to get
+    - to receive
+    - get
+    - receive
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-151
+  level: A2
+  frequencyRank: 151
+  situation: opinions
+  cardType: recognition
+  prompt: Wat jammer!
+  answer: What a pity!
+  explanation: Jammer alone also works as a short reaction.
+  lemma: wat jammer
+  target: Wat jammer!
+  sentence: Wat jammer! Volgende keer beter.
+  sentenceTranslation: What a pity! Better luck next time.
+  acceptedAnswers:
+    - What a shame!
+    - Too bad!
+    - What a pity
+  grammarTags:
+    - phrase
+- id: dutch-a2-152
+  level: A2
+  frequencyRank: 152
+  situation: travel
+  cardType: recognition
+  prompt: het land
+  answer: the country
+  explanation: It also means land. Plural is landen.
+  lemma: land
+  target: het land
+  sentence: Het land is klein en plat.
+  sentenceTranslation: The country is small and flat.
+  acceptedAnswers:
+    - the land
+    - country
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-153
+  level: A2
+  frequencyRank: 153
+  situation: health-help
+  cardType: production
+  prompt: strong
+  answer: sterk
+  explanation: The opposite is zwak.
+  lemma: sterk
+  target: sterk
+  sentence: Mijn opa is nog heel sterk.
+  sentenceTranslation: My grandpa is still very strong.
+  grammarTags:
+    - adjective
+- id: dutch-a2-154
+  level: A2
+  frequencyRank: 154
+  situation: opinions
+  cardType: cloze
+  prompt: Ik heb geen ___ om te koken.
+  answer: zin
+  explanation: Zin hebben om te plus infinitive. Zin also means sentence.
+  lemma: zin
+  target: zin
+  sentence: Ik heb geen zin om te koken.
+  sentenceTranslation: I don't feel like cooking.
+  hint: (desire)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-155
+  level: A2
+  frequencyRank: 155
+  situation: time-numbers
+  cardType: recognition
+  prompt: eindelijk
+  answer: finally
+  explanation: Shows relief after waiting.
+  lemma: eindelijk
+  target: eindelijk
+  sentence: De zon schijnt eindelijk weer.
+  sentenceTranslation: The sun is finally shining again.
+  acceptedAnswers:
+    - at last
+  grammarTags:
+    - adverb
+- id: dutch-a2-156
+  level: A2
+  frequencyRank: 156
+  situation: health-help
+  cardType: recognition
+  prompt: zich herinneren
+  answer: to remember
+  explanation: Reflexive. Onthouden is to keep something in memory.
+  lemma: zich herinneren
+  target: herinneren
+  sentence: Kun jij je zijn naam herinneren?
+  sentenceTranslation: Can you remember his name?
+  acceptedAnswers:
+    - remember
+  grammarTags:
+    - verb
+    - reflexive
+- id: dutch-a2-157
+  level: A2
+  frequencyRank: 157
+  situation: connectors
+  cardType: recognition
+  prompt: nadat
+  answer: after
+  explanation: Usually followed by a perfect tense. Before a noun use na.
+  lemma: nadat
+  target: nadat
+  sentence: We gingen weg nadat we gegeten hadden.
+  sentenceTranslation: We left after we had eaten.
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-158
+  level: A2
+  frequencyRank: 158
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ maand was ik in Londen.
+  answer: Vorige
+  explanation: Afgelopen is similar and used for the time just past.
+  lemma: vorige
+  target: Vorige
+  sentence: Vorige maand was ik in Londen.
+  sentenceTranslation: I was in London last month.
+  acceptedAnswers:
+    - Afgelopen
+  hint: (last, the one before)
+  grammarTags:
+    - adjective
+- id: dutch-a2-159
+  level: A2
+  frequencyRank: 159
+  situation: greetings
+  cardType: recognition
+  prompt: Lang niet gezien!
+  answer: Long time no see!
+  explanation: Literally long not seen, with the participle gezien.
+  lemma: lang niet gezien
+  target: Lang niet gezien!
+  sentence: Hé Karin, lang niet gezien!
+  sentenceTranslation: Hey Karin, long time no see!
+  acceptedAnswers:
+    - Haven't seen you in ages!
+    - Long time no see
+  grammarTags:
+    - phrase
+- id: dutch-a2-160
+  level: A2
+  frequencyRank: 160
+  situation: health-help
+  cardType: production
+  prompt: the accident
+  answer: het ongeluk
+  explanation: Per ongeluk means by accident. Geluk is luck.
+  lemma: ongeluk
+  target: het ongeluk
+  sentence: Het ongeluk gebeurde bij de brug.
+  sentenceTranslation: The accident happened near the bridge.
+  acceptedAnswers:
+    - het ongeval
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-161
+  level: A2
+  frequencyRank: 161
+  situation: daily-routine
+  cardType: production
+  prompt: to laugh
+  answer: lachen
+  explanation: Lachen om is to laugh at something.
+  lemma: lachen
+  target: lachen
+  sentence: We moesten allemaal hard lachen.
+  sentenceTranslation: We all had to laugh out loud.
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-162
+  level: A2
+  frequencyRank: 162
+  situation: time-numbers
+  cardType: cloze
+  prompt: Ik woon hier ___ januari.
+  answer: sinds
+  explanation: Dutch uses the present tense here.
+  lemma: sinds
+  target: sinds
+  sentence: Ik woon hier sinds januari.
+  sentenceTranslation: I have lived here since January.
+  hint: (starting then and still going)
+  grammarTags:
+    - preposition
+- id: dutch-a2-163
+  level: A2
+  frequencyRank: 163
+  situation: health-help
+  cardType: recognition
+  prompt: de rug
+  answer: the back
+  explanation: End with the throaty g, not a hard English g.
+  lemma: rug
+  target: de rug
+  sentence: De rug van de patiënt doet pijn.
+  sentenceTranslation: The patient's back hurts.
+  acceptedAnswers:
+    - back
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-164
+  level: A2
+  frequencyRank: 164
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wij zijn naar de markt ___.
+  answer: gegaan
+  explanation: Verbs of movement towards a goal take zijn in the perfect.
+  lemma: gegaan (gaan)
+  target: gegaan
+  sentence: Wij zijn naar de markt gegaan.
+  sentenceTranslation: We went to the market.
+  hint: (gone)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-165
+  level: A2
+  frequencyRank: 165
+  situation: shopping
+  cardType: recognition
+  prompt: de maat
+  answer: the size
+  explanation: Used for clothes and shoes. Welke maat heeft u asks for your size.
+  lemma: maat
+  target: de maat
+  sentence: De maat is precies goed.
+  sentenceTranslation: The size is exactly right.
+  acceptedAnswers:
+    - size
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-166
+  level: A2
+  frequencyRank: 166
+  situation: health-help
+  cardType: cloze
+  prompt: Zij heeft haar arm ___.
+  answer: gebroken
+  explanation: From breken. Dutch uses the possessive here just like English.
+  lemma: breken
+  target: gebroken
+  sentence: Zij heeft haar arm gebroken.
+  sentenceTranslation: She broke her arm.
+  hint: (broken)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-167
+  level: A2
+  frequencyRank: 167
+  situation: food-dining
+  cardType: cloze
+  prompt: Je moet ___ suiker eten.
+  answer: minder
+  explanation: Weinig, minder, minst is irregular.
+  lemma: weinig
+  target: minder
+  sentence: Je moet minder suiker eten.
+  sentenceTranslation: You should eat less sugar.
+  hint: (comparative of weinig)
+  grammarTags:
+    - adjective
+    - comparative
+- id: dutch-a2-168
+  level: A2
+  frequencyRank: 168
+  situation: daily-routine
+  cardType: recognition
+  prompt: dragen
+  answer: to carry, to wear
+  explanation: Used for clothes and for heavy things.
+  lemma: dragen
+  target: dragen
+  sentence: Kun jij deze doos dragen?
+  sentenceTranslation: Can you carry this box?
+  acceptedAnswers:
+    - to carry
+    - to wear
+    - carry
+    - wear
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-169
+  level: A2
+  frequencyRank: 169
+  situation: travel
+  cardType: production
+  prompt: the sea
+  answer: de zee
+  explanation: Aan zee means at the seaside.
+  lemma: zee
+  target: de zee
+  sentence: De zee is nu te koud.
+  sentenceTranslation: The sea is too cold now.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-170
+  level: A2
+  frequencyRank: 170
+  situation: opinions
+  cardType: production
+  prompt: interesting
+  answer: interessant
+  explanation: The stress is on the last syllable.
+  lemma: interessant
+  target: interessant
+  sentence: Het was een interessant gesprek.
+  sentenceTranslation: It was an interesting conversation.
+  acceptedAnswers:
+    - boeiend
+  grammarTags:
+    - adjective
+- id: dutch-a2-171
+  level: A2
+  frequencyRank: 171
+  situation: daily-routine
+  cardType: production
+  prompt: to choose
+  answer: kiezen
+  explanation: Past tense is koos and the participle is gekozen.
+  lemma: kiezen
+  target: kiezen
+  sentence: Je mag zelf een film kiezen.
+  sentenceTranslation: You may choose a film yourself.
+  acceptedAnswers:
+    - uitkiezen
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-172
+  level: A2
+  frequencyRank: 172
+  situation: work-study
+  cardType: cloze
+  prompt: Mijn ___ doet het niet.
+  answer: computer
+  explanation: Iets doet het means it works.
+  lemma: computer
+  target: computer
+  sentence: Mijn computer doet het niet meer.
+  sentenceTranslation: My computer has stopped working.
+  acceptedAnswers:
+    - laptop
+  hint: (machine with a keyboard)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-173
+  level: A2
+  frequencyRank: 173
+  situation: health-help
+  cardType: production
+  prompt: the nose
+  answer: de neus
+  explanation: To blow your nose is je neus snuiten.
+  lemma: neus
+  target: de neus
+  sentence: De neus van de baby is koud.
+  sentenceTranslation: The baby's nose is cold.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-174
+  level: A2
+  frequencyRank: 174
+  situation: daily-routine
+  cardType: recognition
+  prompt: sluiten
+  answer: to close
+  explanation: Slightly more formal than dichtdoen.
+  lemma: sluiten
+  target: sluiten
+  sentence: Wilt u de deur sluiten?
+  sentenceTranslation: Would you close the door?
+  acceptedAnswers:
+    - to shut
+    - close
+    - shut
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-175
+  level: A2
+  frequencyRank: 175
+  situation: work-study
+  cardType: recognition
+  prompt: uitleggen
+  answer: to explain
+  explanation: Separable verb, so ik leg het uit.
+  lemma: uitleggen
+  target: uitleggen
+  sentence: Kun je dit nog eens uitleggen?
+  sentenceTranslation: Can you explain this once more?
+  acceptedAnswers:
+    - explain
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-176
+  level: A2
+  frequencyRank: 176
+  situation: health-help
+  cardType: production
+  prompt: dangerous
+  answer: gevaarlijk
+  explanation: From gevaar, danger.
+  lemma: gevaarlijk
+  target: gevaarlijk
+  sentence: Zwemmen in de rivier is gevaarlijk.
+  sentenceTranslation: Swimming in the river is dangerous.
+  grammarTags:
+    - adjective
+- id: dutch-a2-177
+  level: A2
+  frequencyRank: 177
+  situation: daily-routine
+  cardType: recognition
+  prompt: het feest
+  answer: the party
+  explanation: A small party is a feestje, the more common word.
+  lemma: feest
+  target: het feest
+  sentence: Het feest duurde tot drie uur.
+  sentenceTranslation: The party went on until three.
+  acceptedAnswers:
+    - party
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-178
+  level: A2
+  frequencyRank: 178
+  situation: work-study
+  cardType: cloze
+  prompt: Hij ___ les op een basisschool.
+  answer: geeft
+  explanation: Lesgeven is to teach, literally to give lesson.
+  lemma: lesgeven
+  target: geeft
+  sentence: Hij geeft les op een basisschool.
+  sentenceTranslation: He teaches at a primary school.
+  hint: (part of to teach)
+  grammarTags:
+    - verb
+    - present
+- id: dutch-a2-179
+  level: A2
+  frequencyRank: 179
+  situation: shopping
+  cardType: recognition
+  prompt: de broek
+  answer: the trousers
+  explanation: Singular in Dutch, plural in English.
+  lemma: broek
+  target: de broek
+  sentence: De broek is iets te lang.
+  sentenceTranslation: The trousers are a bit too long.
+  acceptedAnswers:
+    - the pants
+    - trousers
+    - pants
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-180
+  level: A2
+  frequencyRank: 180
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wij ___ de hele avond buiten.
+  answer: zaten
+  explanation: Past plural of zitten. Singular is zat.
+  lemma: zaten (zitten)
+  target: zaten
+  sentence: Wij zaten de hele avond buiten.
+  sentenceTranslation: We sat outside all evening.
+  hint: (sat)
+  grammarTags:
+    - verb
+    - past
+- id: dutch-a2-181
+  level: A2
+  frequencyRank: 181
+  situation: work-study
+  cardType: recognition
+  prompt: verdienen
+  answer: to earn
+  explanation: It also means to deserve.
+  lemma: verdienen
+  target: verdienen
+  sentence: Hij wil meer geld verdienen.
+  sentenceTranslation: He wants to earn more money.
+  acceptedAnswers:
+    - to deserve
+    - earn
+    - deserve
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-182
+  level: A2
+  frequencyRank: 182
+  situation: opinions
+  cardType: recognition
+  prompt: waarschijnlijk
+  answer: probably
+  explanation: Stress is on schijn.
+  lemma: waarschijnlijk
+  target: waarschijnlijk
+  sentence: Het gaat waarschijnlijk regenen.
+  sentenceTranslation: It is probably going to rain.
+  acceptedAnswers:
+    - likely
+  grammarTags:
+    - adverb
+- id: dutch-a2-183
+  level: A2
+  frequencyRank: 183
+  situation: daily-routine
+  cardType: production
+  prompt: to dream
+  answer: dromen
+  explanation: Droom lekker means sweet dreams.
+  lemma: dromen
+  target: dromen
+  sentence: Kinderen dromen vaak over dieren.
+  sentenceTranslation: Children often dream about animals.
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-184
+  level: A2
+  frequencyRank: 184
+  situation: shopping
+  cardType: cloze
+  prompt: Zij heeft een jurk ___.
+  answer: gekocht
+  explanation: Irregular participle of kopen, with the ch sound.
+  lemma: kopen
+  target: gekocht
+  sentence: Zij heeft een jurk gekocht.
+  sentenceTranslation: She bought a dress.
+  acceptedAnswers:
+    - gehaald
+  hint: (bought)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-185
+  level: A2
+  frequencyRank: 185
+  situation: opinions
+  cardType: recognition
+  prompt: Dat hangt ervan af
+  answer: That depends
+  explanation: From afhangen van, to depend on.
+  lemma: dat hangt ervan af
+  target: Dat hangt ervan af
+  sentence: Dat hangt ervan af hoe laat het is.
+  sentenceTranslation: That depends on how late it is.
+  acceptedAnswers:
+    - It depends
+  grammarTags:
+    - phrase
+- id: dutch-a2-186
+  level: A2
+  frequencyRank: 186
+  situation: daily-routine
+  cardType: production
+  prompt: the daughter
+  answer: de dochter
+  explanation: Son is zoon.
+  lemma: dochter
+  target: de dochter
+  sentence: De dochter van mijn buren studeert.
+  sentenceTranslation: My neighbours' daughter is a student.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-187
+  level: A2
+  frequencyRank: 187
+  situation: connectors
+  cardType: recognition
+  prompt: terwijl
+  answer: while
+  explanation: Can also mean whereas when contrasting two facts.
+  lemma: terwijl
+  target: terwijl
+  sentence: Hij belt terwijl hij kookt.
+  sentenceTranslation: He makes phone calls while he is cooking.
+  acceptedAnswers:
+    - whereas
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-188
+  level: A2
+  frequencyRank: 188
+  situation: opinions
+  cardType: production
+  prompt: I don't care
+  answer: Het kan me niet schelen
+  explanation: Quite direct. Het maakt me niet uit is milder.
+  lemma: het kan me niet schelen
+  target: Het kan me niet schelen
+  sentence: Rood of blauw, het kan me niet schelen.
+  sentenceTranslation: Red or blue, I don't care.
+  acceptedAnswers:
+    - Het maakt me niet uit
+    - Maakt me niet uit
+    - Het interesseert me niet
+  grammarTags:
+    - phrase
+- id: dutch-a2-189
+  level: A2
+  frequencyRank: 189
+  situation: daily-routine
+  cardType: cloze
+  prompt: Mijn fiets is ___.
+  answer: gestolen
+  explanation: From stelen. A common sentence in Dutch cities.
+  lemma: stelen
+  target: gestolen
+  sentence: Mijn nieuwe fiets is gisteren gestolen.
+  sentenceTranslation: My new bike was stolen yesterday.
+  acceptedAnswers:
+    - gejat
+  hint: (taken by a thief)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-190
+  level: A2
+  frequencyRank: 190
+  situation: connectors
+  cardType: production
+  prompt: because of
+  answer: vanwege
+  explanation: Followed by a noun. Before a clause use omdat.
+  lemma: vanwege
+  target: vanwege
+  sentence: De wedstrijd gaat niet door vanwege de regen.
+  sentenceTranslation: The match is off because of the rain.
+  acceptedAnswers:
+    - door
+    - wegens
+  grammarTags:
+    - preposition
+- id: dutch-a2-191
+  level: A2
+  frequencyRank: 191
+  situation: travel
+  cardType: production
+  prompt: to fly
+  answer: vliegen
+  explanation: The perfect can use hebben or zijn. Movement to a goal takes zijn.
+  lemma: vliegen
+  target: vliegen
+  sentence: Ik vind vliegen een beetje eng.
+  sentenceTranslation: I find flying a bit scary.
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-192
+  level: A2
+  frequencyRank: 192
+  situation: daily-routine
+  cardType: production
+  prompt: the son
+  answer: de zoon
+  explanation: Plural is zonen or zoons.
+  lemma: zoon
+  target: de zoon
+  sentence: De zoon van Karin is achttien.
+  sentenceTranslation: Karin's son is eighteen.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-193
+  level: A2
+  frequencyRank: 193
+  situation: opinions
+  cardType: recognition
+  prompt: zin hebben in
+  answer: to feel like
+  explanation: Ik heb zin in koffie means I feel like coffee.
+  lemma: zin hebben in
+  target: zin hebben in
+  sentence: Zou jij zin hebben in een ijsje?
+  sentenceTranslation: Would you feel like an ice cream?
+  acceptedAnswers:
+    - to fancy
+    - to be in the mood for
+    - to look forward to
+    - feel like
+    - fancy
+    - be in the mood for
+    - look forward to
+  grammarTags:
+    - phrase
+- id: dutch-a2-194
+  level: A2
+  frequencyRank: 194
+  situation: travel
+  cardType: recognition
+  prompt: de vlucht
+  answer: the flight
+  explanation: Related to vliegen, to fly.
+  lemma: vlucht
+  target: de vlucht
+  sentence: De vlucht naar Rome is vol.
+  sentenceTranslation: The flight to Rome is full.
+  acceptedAnswers:
+    - flight
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-195
+  level: A2
+  frequencyRank: 195
+  situation: food-dining
+  cardType: production
+  prompt: delicious
+  answer: heerlijk
+  explanation: Stronger than lekker.
+  lemma: heerlijk
+  target: heerlijk
+  sentence: Wat ruikt het hier heerlijk!
+  sentenceTranslation: It smells delicious here!
+  acceptedAnswers:
+    - verrukkelijk
+    - lekker
+  grammarTags:
+    - adjective
+- id: dutch-a2-196
+  level: A2
+  frequencyRank: 196
+  situation: daily-routine
+  cardType: production
+  prompt: to cry
+  answer: huilen
+  explanation: The neutral word for shedding tears. It is related to English howl.
+  lemma: huilen
+  target: huilen
+  sentence: De baby begon te huilen.
+  sentenceTranslation: The baby started to cry.
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-197
+  level: A2
+  frequencyRank: 197
+  situation: travel
+  cardType: recognition
+  prompt: langs
+  answer: along, past
+  explanation: Langskomen is to drop by.
+  lemma: langs
+  target: langs
+  sentence: We fietsen langs het water.
+  sentenceTranslation: We cycle along the water.
+  acceptedAnswers:
+    - along
+    - past
+    - by
+  grammarTags:
+    - preposition
+- id: dutch-a2-198
+  level: A2
+  frequencyRank: 198
+  situation: greetings
+  cardType: production
+  prompt: Have a nice day!
+  answer: Fijne dag!
+  explanation: The standard goodbye in shops.
+  lemma: fijne dag
+  target: Fijne dag!
+  sentence: Dank je wel en fijne dag!
+  sentenceTranslation: Thank you and have a nice day!
+  acceptedAnswers:
+    - Een fijne dag!
+    - Prettige dag!
+    - Fijne dag nog!
+  grammarTags:
+    - phrase
+- id: dutch-a2-199
+  level: A2
+  frequencyRank: 199
+  situation: shopping
+  cardType: recognition
+  prompt: passen
+  answer: to fit, to try on
+  explanation: Het past means it fits.
+  lemma: passen
+  target: passen
+  sentence: Mag ik deze jurk even passen?
+  sentenceTranslation: May I try on this dress?
+  acceptedAnswers:
+    - to fit
+    - to try on
+    - fit
+    - try on
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-200
+  level: A2
+  frequencyRank: 200
+  situation: travel
+  cardType: production
+  prompt: on foot
+  answer: te voet
+  explanation: Lopend is more common in everyday speech.
+  lemma: te voet
+  target: te voet
+  sentence: Het is tien minuten te voet.
+  sentenceTranslation: It is ten minutes on foot.
+  acceptedAnswers:
+    - lopend
+  grammarTags:
+    - phrase
+- id: dutch-a2-201
+  level: A2
+  frequencyRank: 201
+  situation: food-dining
+  cardType: production
+  prompt: the wine
+  answer: de wijn
+  explanation: A glass of wine is een glas wijn, without a word for of.
+  lemma: wijn
+  target: de wijn
+  sentence: De wijn komt uit Frankrijk.
+  sentenceTranslation: The wine comes from France.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-202
+  level: A2
+  frequencyRank: 202
+  situation: greetings
+  cardType: cloze
+  prompt: ___ vakantie en geniet ervan!
+  answer: Fijne
+  explanation: Pattern fijne plus noun, as in fijne avond and fijne dag.
+  lemma: fijne
+  target: Fijne
+  sentence: Fijne vakantie en geniet ervan!
+  sentenceTranslation: Have a nice holiday and enjoy it!
+  acceptedAnswers:
+    - Prettige
+    - Goede
+    - Leuke
+  hint: (nice)
+  grammarTags:
+    - adjective
+- id: dutch-a2-203
+  level: A2
+  frequencyRank: 203
+  situation: shopping
+  cardType: recognition
+  prompt: allebei
+  answer: both
+  explanation: Beide is the more formal option before nouns.
+  lemma: allebei
+  target: allebei
+  sentence: We willen allebei een ijsje.
+  sentenceTranslation: We both want an ice cream.
+  grammarTags:
+    - pronoun
+- id: dutch-a2-204
+  level: A2
+  frequencyRank: 204
+  situation: health-help
+  cardType: cloze
+  prompt: Sporten is goed voor ___.
+  answer: het lichaam
+  explanation: Plural is lichamen.
+  lemma: lichaam
+  target: het lichaam
+  sentence: Sporten is goed voor het lichaam.
+  sentenceTranslation: Exercise is good for the body.
+  acceptedAnswers:
+    - het lijf
+  hint: (all of you from head to toe)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-205
+  level: A2
+  frequencyRank: 205
+  situation: connectors
+  cardType: recognition
+  prompt: daarna
+  answer: after that
+  explanation: The verb comes right after it when it opens a clause.
+  lemma: daarna
+  target: daarna
+  sentence: We gingen winkelen en daarna aten we ijs.
+  sentenceTranslation: We went shopping and after that we had ice cream.
+  acceptedAnswers:
+    - afterwards
+    - then
+    - after this
+  grammarTags:
+    - adverb
+- id: dutch-a2-206
+  level: A2
+  frequencyRank: 206
+  situation: travel
+  cardType: recognition
+  prompt: het dorp
+  answer: the village
+  explanation: Plural is dorpen. In the village is in het dorp.
+  lemma: dorp
+  target: het dorp
+  sentence: Het dorp heeft maar één winkel.
+  sentenceTranslation: The village has only one shop.
+  acceptedAnswers:
+    - village
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-207
+  level: A2
+  frequencyRank: 207
+  situation: work-study
+  cardType: recognition
+  prompt: de afspraak
+  answer: the appointment
+  explanation: Also an agreement. The verb is afspreken.
+  lemma: afspraak
+  target: de afspraak
+  sentence: De afspraak is om kwart over tien.
+  sentenceTranslation: The appointment is at a quarter past ten.
+  acceptedAnswers:
+    - the agreement
+    - appointment
+    - agreement
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-208
+  level: A2
+  frequencyRank: 208
+  situation: health-help
+  cardType: cloze
+  prompt: Mijn oma ___ voor de kinderen.
+  answer: zorgt
+  explanation: Zorgen voor is to take care of.
+  lemma: zorgen
+  target: zorgt
+  sentence: Mijn oma zorgt voor de kinderen.
+  sentenceTranslation: My grandma looks after the children.
+  hint: (takes care)
+  grammarTags:
+    - verb
+    - present
+- id: dutch-a2-209
+  level: A2
+  frequencyRank: 209
+  situation: travel
+  cardType: production
+  prompt: the map
+  answer: de kaart
+  explanation: The word also means card and menu.
+  lemma: kaart
+  target: de kaart
+  sentence: Volgens de kaart is het vlakbij.
+  sentenceTranslation: According to the map it's close by.
+  acceptedAnswers:
+    - de plattegrond
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-210
+  level: A2
+  frequencyRank: 210
+  situation: work-study
+  cardType: production
+  prompt: to answer
+  answer: antwoorden
+  explanation: With an object you say op een vraag antwoorden or een vraag beantwoorden.
+  lemma: antwoorden
+  target: antwoorden
+  sentence: Hij wilde eerst niet antwoorden.
+  sentenceTranslation: At first he didn't want to answer.
+  acceptedAnswers:
+    - beantwoorden
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-211
+  level: A2
+  frequencyRank: 211
+  situation: daily-routine
+  cardType: production
+  prompt: the parents
+  answer: de ouders
+  explanation: Grandparents are grootouders or opa en oma.
+  lemma: ouder
+  target: de ouders
+  sentence: De ouders van Ali wonen in Turkije.
+  sentenceTranslation: Ali's parents live in Turkey.
+  grammarTags:
+    - noun
+    - plural
+- id: dutch-a2-212
+  level: A2
+  frequencyRank: 212
+  situation: travel
+  cardType: cloze
+  prompt: ___ naar Italië was fantastisch.
+  answer: De reis
+  explanation: Op reis means travelling.
+  lemma: reis
+  target: De reis
+  sentence: De reis naar Italië was fantastisch.
+  sentenceTranslation: The trip to Italy was fantastic.
+  hint: (travelling there and back)
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-213
+  level: A2
+  frequencyRank: 213
+  situation: greetings
+  cardType: production
+  prompt: How long have you lived here?
+  answer: Hoelang woon je hier al?
+  explanation: Present tense plus al, because you still live here.
+  lemma: hoelang woon je hier al
+  target: Hoelang woon je hier al?
+  sentence: Leuk huis, hoelang woon je hier al?
+  sentenceTranslation: Nice house, how long have you lived here?
+  acceptedAnswers:
+    - Hoe lang woon je hier al?
+    - Hoelang woont u hier al?
+    - Hoe lang woont u hier al?
+    - Hoelang woon je hier?
+    - Hoe lang woon je hier?
+  hint: (informal)
+  grammarTags:
+    - phrase
+- id: dutch-a2-214
+  level: A2
+  frequencyRank: 214
+  situation: health-help
+  cardType: production
+  prompt: the foot
+  answer: de voet
+  explanation: Plural is voeten.
+  lemma: voet
+  target: de voet
+  sentence: De voet is een beetje dik.
+  sentenceTranslation: The foot is a bit swollen.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-215
+  level: A2
+  frequencyRank: 215
+  situation: daily-routine
+  cardType: recognition
+  prompt: de verjaardag
+  answer: the birthday
+  explanation: Guests usually sit in a circle and have coffee and cake.
+  lemma: verjaardag
+  target: de verjaardag
+  sentence: De verjaardag van oma is zondag.
+  sentenceTranslation: Grandma's birthday is on Sunday.
+  acceptedAnswers:
+    - birthday
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-216
+  level: A2
+  frequencyRank: 216
+  situation: food-dining
+  cardType: cloze
+  prompt: Wil je nog een ___ taart?
+  answer: stukje
+  explanation: The diminutive makes offers friendlier.
+  lemma: stukje
+  target: stukje
+  sentence: Wil je nog een stukje taart?
+  sentenceTranslation: Would you like another piece of cake?
+  acceptedAnswers:
+    - stuk
+    - plakje
+  hint: (small piece)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-217
+  level: A2
+  frequencyRank: 217
+  situation: travel
+  cardType: recognition
+  prompt: de brug
+  answer: the bridge
+  explanation: In the Netherlands an open bridge means that boats pass and you wait.
+  lemma: brug
+  target: de brug
+  sentence: De brug staat weer open.
+  sentenceTranslation: The bridge is open again.
+  acceptedAnswers:
+    - bridge
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-218
+  level: A2
+  frequencyRank: 218
+  situation: daily-routine
+  cardType: production
+  prompt: to hope
+  answer: hopen
+  explanation: Hopelijk means hopefully.
+  lemma: hopen
+  target: hopen
+  sentence: We hopen op mooi weer.
+  sentenceTranslation: We are hoping for nice weather.
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-219
+  level: A2
+  frequencyRank: 219
+  situation: work-study
+  cardType: cloze
+  prompt: Ik heb tien jaar in Berlijn ___.
+  answer: gewerkt
+  explanation: Stems ending in the consonants of 't kofschip take t.
+  lemma: werken
+  target: gewerkt
+  sentence: Ik heb tien jaar in Berlijn gewerkt.
+  sentenceTranslation: I worked in Berlin for ten years.
+  hint: (worked)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-220
+  level: A2
+  frequencyRank: 220
+  situation: food-dining
+  cardType: cloze
+  prompt: Heb je al ___?
+  answer: gegeten
+  explanation: Irregular participle, with an extra g after ge.
+  lemma: eten
+  target: gegeten
+  sentence: Heb je vanavond al gegeten?
+  sentenceTranslation: Have you eaten yet tonight?
+  hint: (eaten)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-221
+  level: A2
+  frequencyRank: 221
+  situation: daily-routine
+  cardType: production
+  prompt: to open
+  answer: openen
+  explanation: Opendoen and openmaken are more common in speech.
+  lemma: openen
+  target: openen
+  sentence: Kun je het pakje voor me openen?
+  sentenceTranslation: Can you open the parcel for me?
+  acceptedAnswers:
+    - opendoen
+    - openmaken
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-222
+  level: A2
+  frequencyRank: 222
+  situation: time-numbers
+  cardType: recognition
+  prompt: binnenkort
+  answer: soon
+  explanation: Refers to the near future in days or weeks, not minutes.
+  lemma: binnenkort
+  target: binnenkort
+  sentence: Binnenkort gaan we verhuizen.
+  sentenceTranslation: We are going to move house soon.
+  acceptedAnswers:
+    - shortly
+  grammarTags:
+    - adverb
+- id: dutch-a2-223
+  level: A2
+  frequencyRank: 223
+  situation: food-dining
+  cardType: recognition
+  prompt: het mes
+  answer: the knife
+  explanation: Plural is messen.
+  lemma: mes
+  target: het mes
+  sentence: Het mes is heel scherp.
+  sentenceTranslation: The knife is very sharp.
+  acceptedAnswers:
+    - knife
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-224
+  level: A2
+  frequencyRank: 224
+  situation: daily-routine
+  cardType: recognition
+  prompt: schoon
+  answer: clean
+  explanation: The verb is schoonmaken, to clean.
+  lemma: schoon
+  target: schoon
+  sentence: De badkamer is weer schoon.
+  sentenceTranslation: The bathroom is clean again.
+  grammarTags:
+    - adjective
+- id: dutch-a2-225
+  level: A2
+  frequencyRank: 225
+  situation: shopping
+  cardType: cloze
+  prompt: Hij stond een kwartier in ___.
+  answer: de rij
+  explanation: In de rij staan is to queue.
+  lemma: rij
+  target: de rij
+  sentence: Hij stond een kwartier in de rij.
+  sentenceTranslation: He stood in the queue for fifteen minutes.
+  hint: (people waiting one behind another)
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-226
+  level: A2
+  frequencyRank: 226
+  situation: opinions
+  cardType: production
+  prompt: my favourite
+  answer: mijn favoriete
+  explanation: Another way is the prefix lievelings, as in lievelingseten, favourite food.
+  lemma: mijn favoriete
+  target: favoriete
+  sentence: Blauw is mijn favoriete kleur.
+  sentenceTranslation: Blue is my favourite colour.
+  acceptedAnswers:
+    - mijn favoriet
+  grammarTags:
+    - adjective
+- id: dutch-a2-227
+  level: A2
+  frequencyRank: 227
+  situation: travel
+  cardType: cloze
+  prompt: We zijn verdwaald in ___.
+  answer: het bos
+  explanation: Plural is bossen. Verdwalen is to lose your way.
+  lemma: bos
+  target: het bos
+  sentence: We zijn verdwaald in het bos.
+  sentenceTranslation: We got lost in the forest.
+  hint: (many trees together)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-228
+  level: A2
+  frequencyRank: 228
+  situation: shopping
+  cardType: cloze
+  prompt: Hebt u deze broek ook in een andere ___?
+  answer: kleur
+  explanation: A de-word, plural kleuren.
+  lemma: kleur
+  target: kleur
+  sentence: Hebt u deze broek ook in een andere kleur?
+  sentenceTranslation: Do you have these trousers in another colour too?
+  hint: (red, green or blue)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-229
+  level: A2
+  frequencyRank: 229
+  situation: time-numbers
+  cardType: recognition
+  prompt: ongeveer
+  answer: about, approximately
+  explanation: Goes before numbers and amounts.
+  lemma: ongeveer
+  target: ongeveer
+  sentence: Het duurt ongeveer een halfuur.
+  sentenceTranslation: It takes about half an hour.
+  acceptedAnswers:
+    - about
+    - approximately
+    - roughly
+    - around
+  grammarTags:
+    - adverb
+- id: dutch-a2-230
+  level: A2
+  frequencyRank: 230
+  situation: opinions
+  cardType: production
+  prompt: friendly
+  answer: vriendelijk
+  explanation: From vriend, friend.
+  lemma: vriendelijk
+  target: vriendelijk
+  sentence: De mensen in dit dorp zijn vriendelijk.
+  sentenceTranslation: The people in this village are friendly.
+  acceptedAnswers:
+    - aardig
+  grammarTags:
+    - adjective
+- id: dutch-a2-231
+  level: A2
+  frequencyRank: 231
+  situation: shopping
+  cardType: recognition
+  prompt: gratis
+  answer: free of charge
+  explanation: Never use vrij for this meaning.
+  lemma: gratis
+  target: gratis
+  sentence: Het museum is vandaag gratis.
+  sentenceTranslation: The museum is free today.
+  acceptedAnswers:
+    - free
+  grammarTags:
+    - adjective
+- id: dutch-a2-232
+  level: A2
+  frequencyRank: 232
+  situation: work-study
+  cardType: recognition
+  prompt: betekenen
+  answer: to mean
+  explanation: Use it for words and signs. When people mean something use bedoelen.
+  lemma: betekenen
+  target: betekenen
+  sentence: Wat zou dat bord betekenen?
+  sentenceTranslation: What could that sign mean?
+  acceptedAnswers:
+    - mean
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-233
+  level: A2
+  frequencyRank: 233
+  situation: connectors
+  cardType: production
+  prompt: for example
+  answer: bijvoorbeeld
+  explanation: Abbreviated as bijv. or bv.
+  lemma: bijvoorbeeld
+  target: bijvoorbeeld
+  sentence: Je kunt bijvoorbeeld met de trein gaan.
+  sentenceTranslation: You can go by train, for example.
+  grammarTags:
+    - adverb
+- id: dutch-a2-234
+  level: A2
+  frequencyRank: 234
+  situation: opinions
+  cardType: recognition
+  prompt: saai
+  answer: boring
+  explanation: The opposite is boeiend or spannend.
+  lemma: saai
+  target: saai
+  sentence: De film was lang en saai.
+  sentenceTranslation: The film was long and boring.
+  acceptedAnswers:
+    - dull
+  grammarTags:
+    - adjective
+- id: dutch-a2-235
+  level: A2
+  frequencyRank: 235
+  situation: work-study
+  cardType: recognition
+  prompt: de vergadering
+  answer: the meeting
+  explanation: Nouns ending in ing are de-words.
+  lemma: vergadering
+  target: de vergadering
+  sentence: De vergadering duurde veel te lang.
+  sentenceTranslation: The meeting lasted far too long.
+  acceptedAnswers:
+    - meeting
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-236
+  level: A2
+  frequencyRank: 236
+  situation: travel
+  cardType: recognition
+  prompt: het strand
+  answer: the beach
+  explanation: On the beach is op het strand.
+  lemma: strand
+  target: het strand
+  sentence: Het strand is leeg in de winter.
+  sentenceTranslation: The beach is empty in winter.
+  acceptedAnswers:
+    - beach
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-237
+  level: A2
+  frequencyRank: 237
+  situation: opinions
+  cardType: cloze
+  prompt: Dat is de ___ stad van het land.
+  answer: mooiste
+  explanation: Superlatives take st, plus e before a noun.
+  lemma: mooi
+  target: mooiste
+  sentence: Dat is de mooiste stad van het land.
+  sentenceTranslation: That is the most beautiful city in the country.
+  acceptedAnswers:
+    - leukste
+  hint: (most beautiful)
+  grammarTags:
+    - adjective
+    - superlative
+- id: dutch-a2-238
+  level: A2
+  frequencyRank: 238
+  situation: daily-routine
+  cardType: production
+  prompt: the neighbours
+  answer: de buren
+  explanation: One of them is de buurman or de buurvrouw.
+  lemma: buur
+  target: de buren
+  sentence: De buren zijn op vakantie.
+  sentenceTranslation: The neighbours are on holiday.
+  grammarTags:
+    - noun
+    - plural
+- id: dutch-a2-239
+  level: A2
+  frequencyRank: 239
+  situation: travel
+  cardType: cloze
+  prompt: De bakker zit ___ de bank.
+  answer: naast
+  explanation: Businesses sit in Dutch, so de winkel zit daar.
+  lemma: naast
+  target: naast
+  sentence: De bakker zit naast de bank.
+  sentenceTranslation: The bakery is next to the bank.
+  hint: (next to)
+  grammarTags:
+    - preposition
+- id: dutch-a2-240
+  level: A2
+  frequencyRank: 240
+  situation: work-study
+  cardType: production
+  prompt: the break
+  answer: de pauze
+  explanation: Au sounds like ow in cow.
+  lemma: pauze
+  target: de pauze
+  sentence: In de pauze drinken we koffie.
+  sentenceTranslation: During the break we drink coffee.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-241
+  level: A2
+  frequencyRank: 241
+  situation: shopping
+  cardType: recognition
+  prompt: de kleur
+  answer: the colour
+  explanation: Iets staat je goed means it looks good on you.
+  lemma: kleur
+  target: de kleur
+  sentence: De kleur staat je goed.
+  sentenceTranslation: The colour suits you.
+  acceptedAnswers:
+    - the color
+    - colour
+    - color
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-242
+  level: A2
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: cloze
+  prompt: Mijn dochter kan al ___.
+  answer: zwemmen
+  explanation: Dutch children take diplomas for this.
+  lemma: zwemmen
+  target: zwemmen
+  sentence: Mijn dochter kan al zwemmen.
+  sentenceTranslation: My daughter can already swim.
+  hint: (to move through water)
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-243
+  level: A2
+  frequencyRank: 243
+  situation: work-study
+  cardType: cloze
+  prompt: Ik heb hem een mail ___.
+  answer: gestuurd
+  explanation: From sturen. For parcels verstuurd is also common.
+  lemma: sturen
+  target: gestuurd
+  sentence: Ik heb hem een mail gestuurd.
+  sentenceTranslation: I sent him an email.
+  hint: (sent)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-244
+  level: A2
+  frequencyRank: 244
+  situation: travel
+  cardType: production
+  prompt: How do I get to the station?
+  answer: Hoe kom ik bij het station?
+  explanation: Use komen bij for reaching a place.
+  lemma: hoe kom ik bij het station
+  target: Hoe kom ik bij het station?
+  sentence: Pardon, hoe kom ik bij het station?
+  sentenceTranslation: Excuse me, how do I get to the station?
+  acceptedAnswers:
+    - Hoe kom ik op het station?
+    - Hoe kom ik naar het station?
+  grammarTags:
+    - phrase
+- id: dutch-a2-245
+  level: A2
+  frequencyRank: 245
+  situation: health-help
+  cardType: cloze
+  prompt: ___ was er binnen vijf minuten.
+  answer: De ambulance
+  explanation: Pronounced with stress on lan.
+  lemma: ambulance
+  target: De ambulance
+  sentence: De ambulance was er binnen vijf minuten.
+  sentenceTranslation: The ambulance was there within five minutes.
+  acceptedAnswers:
+    - De ziekenwagen
+  hint: (it takes patients to hospital)
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-246
+  level: A2
+  frequencyRank: 246
+  situation: work-study
+  cardType: production
+  prompt: the language
+  answer: de taal
+  explanation: Plural is talen. Mother tongue is moedertaal.
+  lemma: taal
+  target: de taal
+  sentence: De taal is moeilijk maar mooi.
+  sentenceTranslation: The language is difficult but beautiful.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-247
+  level: A2
+  frequencyRank: 247
+  situation: travel
+  cardType: recognition
+  prompt: de vakantie
+  answer: the holiday
+  explanation: Op vakantie gaan is to go on holiday.
+  lemma: vakantie
+  target: de vakantie
+  sentence: De vakantie begint in juli.
+  sentenceTranslation: The holiday starts in July.
+  acceptedAnswers:
+    - the vacation
+    - holiday
+    - vacation
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-248
+  level: A2
+  frequencyRank: 248
+  situation: health-help
+  cardType: recognition
+  prompt: de keel
+  answer: the throat
+  explanation: A sore throat is keelpijn.
+  lemma: keel
+  target: de keel
+  sentence: De keel is een beetje rood.
+  sentenceTranslation: The throat is a bit red.
+  acceptedAnswers:
+    - throat
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-249
+  level: A2
+  frequencyRank: 249
+  situation: daily-routine
+  cardType: production
+  prompt: the bathroom
+  answer: de badkamer
+  explanation: The toilet is often in a separate room.
+  lemma: badkamer
+  target: de badkamer
+  sentence: De badkamer is boven, naast de slaapkamer.
+  sentenceTranslation: The bathroom is upstairs, next to the bedroom.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-250
+  level: A2
+  frequencyRank: 250
+  situation: travel
+  cardType: recognition
+  prompt: aankomen
+  answer: to arrive
+  explanation: Separable, so de trein komt om vijf uur aan.
+  lemma: aankomen
+  target: aankomen
+  sentence: We zullen rond vijf uur aankomen.
+  sentenceTranslation: We will arrive around five.
+  acceptedAnswers:
+    - to gain weight
+    - arrive
+    - gain weight
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-251
+  level: A2
+  frequencyRank: 251
+  situation: health-help
+  cardType: recognition
+  prompt: de buik
+  answer: the belly
+  explanation: Stomach ache is buikpijn.
+  lemma: buik
+  target: de buik
+  sentence: De baby slaapt op de buik.
+  sentenceTranslation: The baby sleeps on its belly.
+  acceptedAnswers:
+    - the stomach
+    - the tummy
+    - belly
+    - stomach
+    - tummy
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-252
+  level: A2
+  frequencyRank: 252
+  situation: work-study
+  cardType: recognition
+  prompt: studeren
+  answer: to study (at university)
+  explanation: For learning lessons or words use leren.
+  lemma: studeren
+  target: studeren
+  sentence: Zij gaat in Leiden studeren.
+  sentenceTranslation: She is going to study in Leiden.
+  acceptedAnswers:
+    - to study
+    - study
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-253
+  level: A2
+  frequencyRank: 253
+  situation: travel
+  cardType: production
+  prompt: the driver
+  answer: de chauffeur
+  explanation: For a private driver you say bestuurder.
+  lemma: chauffeur
+  target: de chauffeur
+  sentence: De chauffeur van de bus was vriendelijk.
+  sentenceTranslation: The bus driver was friendly.
+  acceptedAnswers:
+    - de bestuurder
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-254
+  level: A2
+  frequencyRank: 254
+  situation: daily-routine
+  cardType: recognition
+  prompt: de verdieping
+  answer: the floor (storey)
+  explanation: The ground floor is de begane grond.
+  lemma: verdieping
+  target: de verdieping
+  sentence: De verdieping boven ons is leeg.
+  sentenceTranslation: The floor above us is empty.
+  acceptedAnswers:
+    - the floor
+    - the storey
+    - the story
+    - floor
+    - storey
+    - story
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-255
+  level: A2
+  frequencyRank: 255
+  situation: work-study
+  cardType: recognition
+  prompt: het verslag
+  answer: the report
+  explanation: Used at school and work for a written account.
+  lemma: verslag
+  target: het verslag
+  sentence: Het verslag moet vrijdag klaar zijn.
+  sentenceTranslation: The report has to be ready on Friday.
+  acceptedAnswers:
+    - report
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-256
+  level: A2
+  frequencyRank: 256
+  situation: travel
+  cardType: recognition
+  prompt: tegenover
+  answer: opposite
+  explanation: No extra word is needed, unlike across from.
+  lemma: tegenover
+  target: tegenover
+  sentence: Het café is tegenover de kerk.
+  sentenceTranslation: The café is opposite the church.
+  acceptedAnswers:
+    - across from
+  grammarTags:
+    - preposition
+- id: dutch-a2-257
+  level: A2
+  frequencyRank: 257
+  situation: daily-routine
+  cardType: production
+  prompt: the bedroom
+  answer: de slaapkamer
+  explanation: Slaap plus kamer.
+  lemma: slaapkamer
+  target: de slaapkamer
+  sentence: De slaapkamer is aan de achterkant.
+  sentenceTranslation: The bedroom is at the back.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-258
+  level: A2
+  frequencyRank: 258
+  situation: work-study
+  cardType: recognition
+  prompt: het voorbeeld
+  answer: the example
+  explanation: Bijvoorbeeld means for example.
+  lemma: voorbeeld
+  target: het voorbeeld
+  sentence: Het voorbeeld in het boek is duidelijk.
+  sentenceTranslation: The example in the book is clear.
+  acceptedAnswers:
+    - example
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-259
+  level: A2
+  frequencyRank: 259
+  situation: travel
+  cardType: production
+  prompt: the church
+  answer: de kerk
+  explanation: Plural is kerken.
+  lemma: kerk
+  target: de kerk
+  sentence: De kerk is vijfhonderd jaar oud.
+  sentenceTranslation: The church is five hundred years old.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-260
+  level: A2
+  frequencyRank: 260
+  situation: food-dining
+  cardType: recognition
+  prompt: het bord
+  answer: the plate, the sign
+  explanation: Also a sign on the street or a board at school.
+  lemma: bord
+  target: het bord
+  sentence: Het bord is nog vies.
+  sentenceTranslation: The plate is still dirty.
+  acceptedAnswers:
+    - the plate
+    - the sign
+    - the board
+    - plate
+    - sign
+    - board
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-261
+  level: A2
+  frequencyRank: 261
+  situation: work-study
+  cardType: production
+  prompt: to practise
+  answer: oefenen
+  explanation: An exercise is een oefening.
+  lemma: oefenen
+  target: oefenen
+  sentence: Je moet elke dag even oefenen.
+  sentenceTranslation: You should practise a little every day.
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-262
+  level: A2
+  frequencyRank: 262
+  situation: greetings
+  cardType: recognition
+  prompt: Doe de groeten aan ...
+  answer: Say hello to ...
+  explanation: Short forms like de groeten also work as an informal goodbye.
+  lemma: doe de groeten aan
+  target: Doe de groeten aan
+  sentence: Doe de groeten aan je ouders!
+  sentenceTranslation: Say hello to your parents!
+  acceptedAnswers:
+    - Give my regards to ...
+    - Say hi to ...
+  grammarTags:
+    - phrase
+- id: dutch-a2-263
+  level: A2
+  frequencyRank: 263
+  situation: daily-routine
+  cardType: recognition
+  prompt: wassen
+  answer: to wash
+  explanation: De was doen means to do the laundry.
+  lemma: wassen
+  target: wassen
+  sentence: Ik moet mijn haar wassen.
+  sentenceTranslation: I have to wash my hair.
+  acceptedAnswers:
+    - wash
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-264
+  level: A2
+  frequencyRank: 264
+  situation: opinions
+  cardType: recognition
+  prompt: gezellig
+  answer: cosy, sociable
+  explanation: Describes a warm social atmosphere, for a place, an evening or company.
+  lemma: gezellig
+  target: gezellig
+  sentence: Het was erg gezellig bij jullie.
+  sentenceTranslation: It was really cosy at your place.
+  acceptedAnswers:
+    - cosy
+    - cozy
+    - sociable
+    - pleasant
+    - fun
+  grammarTags:
+    - adjective
+- id: dutch-a2-265
+  level: A2
+  frequencyRank: 265
+  situation: shopping
+  cardType: production
+  prompt: the glasses (for your eyes)
+  answer: de bril
+  explanation: Singular in Dutch. Drinking glasses are glazen.
+  lemma: bril
+  target: de bril
+  sentence: De bril ligt op mijn bureau.
+  sentenceTranslation: The glasses are on my desk.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-266
+  level: A2
+  frequencyRank: 266
+  situation: daily-routine
+  cardType: production
+  prompt: the roof
+  answer: het dak
+  explanation: Plural is daken, with a long a.
+  lemma: dak
+  target: het dak
+  sentence: Het dak lekt als het regent.
+  sentenceTranslation: The roof leaks when it rains.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-267
+  level: A2
+  frequencyRank: 267
+  situation: work-study
+  cardType: cloze
+  prompt: Heb je je ___ al gemaakt?
+  answer: huiswerk
+  explanation: You make homework in Dutch.
+  lemma: huiswerk
+  target: huiswerk
+  sentence: Heb je je huiswerk al gemaakt?
+  sentenceTranslation: Have you done your homework yet?
+  hint: (school tasks for the evening)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-268
+  level: A2
+  frequencyRank: 268
+  situation: travel
+  cardType: recognition
+  prompt: de hoek
+  answer: the corner
+  explanation: Om de hoek is around the corner.
+  lemma: hoek
+  target: de hoek
+  sentence: De bakker zit om de hoek.
+  sentenceTranslation: The bakery is around the corner.
+  acceptedAnswers:
+    - corner
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-269
+  level: A2
+  frequencyRank: 269
+  situation: opinions
+  cardType: production
+  prompt: ugly
+  answer: lelijk
+  explanation: The opposite is mooi.
+  lemma: lelijk
+  target: lelijk
+  sentence: Ik vind dat gebouw lelijk.
+  sentenceTranslation: I think that building is ugly.
+  grammarTags:
+    - adjective
+- id: dutch-a2-270
+  level: A2
+  frequencyRank: 270
+  situation: shopping
+  cardType: production
+  prompt: the dress
+  answer: de jurk
+  explanation: A skirt is een rok.
+  lemma: jurk
+  target: de jurk
+  sentence: De jurk was in de aanbieding.
+  sentenceTranslation: The dress was on sale.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-271
+  level: A2
+  frequencyRank: 271
+  situation: greetings
+  cardType: recognition
+  prompt: Gefeliciteerd!
+  answer: Congratulations!
+  explanation: On birthdays the Dutch also congratulate the family and friends of the person.
+  lemma: gefeliciteerd
+  target: Gefeliciteerd!
+  sentence: Gefeliciteerd met je verjaardag, Sofie!
+  sentenceTranslation: Happy birthday, Sofie!
+  acceptedAnswers:
+    - Happy birthday!
+    - Congratulations
+  grammarTags:
+    - interjection
+- id: dutch-a2-272
+  level: A2
+  frequencyRank: 272
+  situation: time-numbers
+  cardType: production
+  prompt: this morning
+  answer: vanmorgen
+  explanation: Vanochtend means exactly the same.
+  lemma: vanmorgen
+  target: vanmorgen
+  sentence: Ik heb vanmorgen niet ontbeten.
+  sentenceTranslation: I didn't have breakfast this morning.
+  acceptedAnswers:
+    - vanochtend
+  grammarTags:
+    - adverb
+- id: dutch-a2-273
+  level: A2
+  frequencyRank: 273
+  situation: health-help
+  cardType: recognition
+  prompt: het been
+  answer: the leg
+  explanation: Plural benen means legs. The word also means bone.
+  lemma: been
+  target: het been
+  sentence: Het been zit in het gips.
+  sentenceTranslation: The leg is in plaster.
+  acceptedAnswers:
+    - the bone
+    - leg
+    - bone
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-274
+  level: A2
+  frequencyRank: 274
+  situation: travel
+  cardType: cloze
+  prompt: Ik ___ elke dag tien kilometer.
+  answer: fiets
+  explanation: The verb and the noun look the same with ik.
+  lemma: fietsen
+  target: fiets
+  sentence: Ik fiets elke dag tien kilometer.
+  sentenceTranslation: I cycle ten kilometres every day.
+  hint: (ride my bike)
+  grammarTags:
+    - verb
+    - present
+- id: dutch-a2-275
+  level: A2
+  frequencyRank: 275
+  situation: daily-routine
+  cardType: recognition
+  prompt: opruimen
+  answer: to tidy up
+  explanation: Separable verb, so ik ruim mijn kamer op.
+  lemma: opruimen
+  target: opruimen
+  sentence: Je moet je kamer opruimen.
+  sentenceTranslation: You have to tidy up your room.
+  acceptedAnswers:
+    - to clean up
+    - tidy up
+    - clean up
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-276
+  level: A2
+  frequencyRank: 276
+  situation: food-dining
+  cardType: recognition
+  prompt: de kip
+  answer: the chicken
+  explanation: Both the animal and the meat.
+  lemma: kip
+  target: de kip
+  sentence: De kip met rijst is heerlijk.
+  sentenceTranslation: The chicken with rice is delicious.
+  acceptedAnswers:
+    - chicken
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-277
+  level: A2
+  frequencyRank: 277
+  situation: work-study
+  cardType: production
+  prompt: the student (at university)
+  answer: de student
+  explanation: At school a pupil is a leerling.
+  lemma: student
+  target: de student
+  sentence: De student zoekt een kamer.
+  sentenceTranslation: The student is looking for a room.
+  acceptedAnswers:
+    - de studente
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-278
+  level: A2
+  frequencyRank: 278
+  situation: health-help
+  cardType: recognition
+  prompt: verdrietig
+  answer: sad
+  explanation: The noun is het verdriet, sorrow.
+  lemma: verdrietig
+  target: verdrietig
+  sentence: Zij was verdrietig na het nieuws.
+  sentenceTranslation: She was sad after the news.
+  grammarTags:
+    - adjective
+- id: dutch-a2-279
+  level: A2
+  frequencyRank: 279
+  situation: travel
+  cardType: cloze
+  prompt: We logeren bij vrienden aan ___.
+  answer: de kust
+  explanation: Logeren is to stay overnight as a guest.
+  lemma: kust
+  target: de kust
+  sentence: We logeren bij vrienden aan de kust.
+  sentenceTranslation: We're staying with friends on the coast.
+  hint: (where land meets sea)
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-280
+  level: A2
+  frequencyRank: 280
+  situation: greetings
+  cardType: recognition
+  prompt: Hoe was je weekend?
+  answer: How was your weekend?
+  explanation: A normal opener on Monday morning at work.
+  lemma: hoe was je weekend
+  target: Hoe was je weekend?
+  sentence: Hoi Bas, hoe was je weekend?
+  sentenceTranslation: Hi Bas, how was your weekend?
+  acceptedAnswers:
+    - How was your weekend
+  grammarTags:
+    - phrase
+- id: dutch-a2-281
+  level: A2
+  frequencyRank: 281
+  situation: food-dining
+  cardType: production
+  prompt: the sugar
+  answer: de suiker
+  explanation: A lump of sugar is a suikerklontje.
+  lemma: suiker
+  target: de suiker
+  sentence: De suiker staat naast de thee.
+  sentenceTranslation: The sugar is next to the tea.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-282
+  level: A2
+  frequencyRank: 282
+  situation: shopping
+  cardType: production
+  prompt: the gift
+  answer: het cadeau
+  explanation: A small gift is a cadeautje.
+  lemma: cadeau
+  target: het cadeau
+  sentence: Het cadeau is nog niet ingepakt.
+  sentenceTranslation: The gift hasn't been wrapped yet.
+  acceptedAnswers:
+    - het cadeautje
+    - het geschenk
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-283
+  level: A2
+  frequencyRank: 283
+  situation: daily-routine
+  cardType: recognition
+  prompt: vies
+  answer: dirty
+  explanation: Also used for food that tastes bad.
+  lemma: vies
+  target: vies
+  sentence: Je handen zijn heel vies.
+  sentenceTranslation: Your hands are very dirty.
+  acceptedAnswers:
+    - disgusting
+    - gross
+  grammarTags:
+    - adjective
+- id: dutch-a2-284
+  level: A2
+  frequencyRank: 284
+  situation: time-numbers
+  cardType: production
+  prompt: the summer
+  answer: de zomer
+  explanation: In de zomer or 's zomers.
+  lemma: zomer
+  target: de zomer
+  sentence: De zomer in Nederland is kort.
+  sentenceTranslation: Summer in the Netherlands is short.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-285
+  level: A2
+  frequencyRank: 285
+  situation: work-study
+  cardType: recognition
+  prompt: de opleiding
+  answer: the training, the course of study
+  explanation: Covers any longer education programme for a profession.
+  lemma: opleiding
+  target: de opleiding
+  sentence: De opleiding duurt vier jaar.
+  sentenceTranslation: The programme takes four years.
+  acceptedAnswers:
+    - the training
+    - the education
+    - the programme
+    - the program
+    - the course
+    - the course of study
+    - training
+    - education
+    - programme
+    - program
+    - course
+    - course of study
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-286
+  level: A2
+  frequencyRank: 286
+  situation: connectors
+  cardType: production
+  prompt: although
+  answer: hoewel
+  explanation: The verb goes to the end of its clause.
+  lemma: hoewel
+  target: hoewel
+  sentence: Hoewel het regende, gingen we fietsen.
+  sentenceTranslation: Although it was raining, we went cycling.
+  acceptedAnswers:
+    - ofschoon
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: dutch-a2-287
+  level: A2
+  frequencyRank: 287
+  situation: daily-routine
+  cardType: production
+  prompt: the aunt
+  answer: de tante
+  explanation: Uncle is oom.
+  lemma: tante
+  target: de tante
+  sentence: De tante van Lies woont in Canada.
+  sentenceTranslation: Lies's aunt lives in Canada.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-288
+  level: A2
+  frequencyRank: 288
+  situation: food-dining
+  cardType: cloze
+  prompt: Dit brood is niet ___ meer.
+  answer: vers
+  explanation: Niet meer means no longer.
+  lemma: vers
+  target: vers
+  sentence: Dit brood is niet vers meer.
+  sentenceTranslation: This bread is no longer fresh.
+  hint: (recently made)
+  grammarTags:
+    - adjective
+- id: dutch-a2-289
+  level: A2
+  frequencyRank: 289
+  situation: travel
+  cardType: recognition
+  prompt: de koffer
+  answer: the suitcase
+  explanation: Your koffer inpakken is to pack your suitcase.
+  lemma: koffer
+  target: de koffer
+  sentence: De koffer weegt twintig kilo.
+  sentenceTranslation: The suitcase weighs twenty kilos.
+  acceptedAnswers:
+    - suitcase
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-290
+  level: A2
+  frequencyRank: 290
+  situation: daily-routine
+  cardType: production
+  prompt: the newspaper
+  answer: de krant
+  explanation: It is in the paper is het staat in de krant.
+  lemma: krant
+  target: de krant
+  sentence: Mijn vader leest de krant op zijn tablet.
+  sentenceTranslation: My father reads the newspaper on his tablet.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-291
+  level: A2
+  frequencyRank: 291
+  situation: food-dining
+  cardType: cloze
+  prompt: De taart ___ heerlijk.
+  answer: smaakt
+  explanation: Food smaakt, people proeven.
+  lemma: smaken
+  target: smaakt
+  sentence: De taart van oma smaakt heerlijk.
+  sentenceTranslation: Grandma's cake tastes delicious.
+  hint: (has a flavour)
+  grammarTags:
+    - verb
+    - present
+- id: dutch-a2-292
+  level: A2
+  frequencyRank: 292
+  situation: shopping
+  cardType: recognition
+  prompt: bestellen
+  answer: to order
+  explanation: Works for restaurants and online shops.
+  lemma: bestellen
+  target: bestellen
+  sentence: Zullen we een pizza bestellen?
+  sentenceTranslation: Shall we order a pizza?
+  acceptedAnswers:
+    - order
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-293
+  level: A2
+  frequencyRank: 293
+  situation: health-help
+  cardType: production
+  prompt: I have a headache
+  answer: Ik heb hoofdpijn
+  explanation: No article with pains and fever.
+  lemma: ik heb hoofdpijn
+  target: Ik heb hoofdpijn
+  sentence: Ik heb hoofdpijn en een beetje koorts.
+  sentenceTranslation: I have a headache and a slight fever.
+  grammarTags:
+    - phrase
+- id: dutch-a2-294
+  level: A2
+  frequencyRank: 294
+  situation: food-dining
+  cardType: cloze
+  prompt: Ik neem ___ van de dag.
+  answer: de soep
+  explanation: To order you say ik neem or voor mij.
+  lemma: soep
+  target: de soep
+  sentence: Ik neem de soep van de dag.
+  sentenceTranslation: I'll have the soup of the day.
+  hint: (eaten with a spoon from a bowl)
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-295
+  level: A2
+  frequencyRank: 295
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ik moet nog ___ doen.
+  answer: boodschappen
+  explanation: Boodschappen doen is for food. Winkelen is for fun.
+  lemma: boodschap
+  target: boodschappen
+  sentence: Ik moet nog boodschappen doen.
+  sentenceTranslation: I still have to do the shopping.
+  hint: (groceries)
+  grammarTags:
+    - noun
+    - plural
+    - no-article
+- id: dutch-a2-296
+  level: A2
+  frequencyRank: 296
+  situation: travel
+  cardType: production
+  prompt: to travel
+  answer: reizen
+  explanation: Ik reis with s, wij reizen with z.
+  lemma: reizen
+  target: reizen
+  sentence: We willen door Azië reizen.
+  sentenceTranslation: We want to travel through Asia.
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-297
+  level: A2
+  frequencyRank: 297
+  situation: food-dining
+  cardType: production
+  prompt: We would like to order
+  answer: We willen graag bestellen
+  explanation: Graag makes it friendly.
+  lemma: we willen graag bestellen
+  target: We willen graag bestellen
+  sentence: Pardon, we willen graag bestellen.
+  sentenceTranslation: Excuse me, we would like to order.
+  acceptedAnswers:
+    - Wij willen graag bestellen
+    - We willen bestellen
+    - We zouden graag willen bestellen
+  grammarTags:
+    - phrase
+- id: dutch-a2-298
+  level: A2
+  frequencyRank: 298
+  situation: health-help
+  cardType: recognition
+  prompt: gezond
+  answer: healthy
+  explanation: The noun is gezondheid, also said after a sneeze.
+  lemma: gezond
+  target: gezond
+  sentence: Veel groente eten is gezond.
+  sentenceTranslation: Eating a lot of vegetables is healthy.
+  grammarTags:
+    - adjective
+- id: dutch-a2-299
+  level: A2
+  frequencyRank: 299
+  situation: daily-routine
+  cardType: cloze
+  prompt: Zet je fiets in ___.
+  answer: de schuur
+  explanation: Dutch houses often have one at the back.
+  lemma: schuur
+  target: de schuur
+  sentence: Zet je fiets maar in de schuur.
+  sentenceTranslation: Put your bike in the shed.
+  acceptedAnswers:
+    - de garage
+  hint: (small building in the garden)
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-300
+  level: A2
+  frequencyRank: 300
+  situation: food-dining
+  cardType: recognition
+  prompt: proeven
+  answer: to taste
+  explanation: You taste something with proeven. Food itself smaakt goed.
+  lemma: proeven
+  target: proeven
+  sentence: Mag ik je soep even proeven?
+  sentenceTranslation: May I taste your soup?
+  acceptedAnswers:
+    - to try
+    - taste
+    - try
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-301
+  level: A2
+  frequencyRank: 301
+  situation: shopping
+  cardType: recognition
+  prompt: ruilen
+  answer: to exchange
+  explanation: Used in shops and for swapping things between people.
+  lemma: ruilen
+  target: ruilen
+  sentence: Kan ik deze broek ruilen?
+  sentenceTranslation: Can I exchange these trousers?
+  acceptedAnswers:
+    - to swap
+    - to trade
+    - exchange
+    - swap
+    - trade
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-302
+  level: A2
+  frequencyRank: 302
+  situation: opinions
+  cardType: recognition
+  prompt: mooier
+  answer: more beautiful
+  explanation: Dutch nearly always uses er, not a separate word for more.
+  lemma: mooi
+  target: mooier
+  sentence: Dit schilderij is mooier dan dat.
+  sentenceTranslation: This painting is more beautiful than that one.
+  acceptedAnswers:
+    - prettier
+    - nicer
+  grammarTags:
+    - adjective
+    - comparative
+- id: dutch-a2-303
+  level: A2
+  frequencyRank: 303
+  situation: health-help
+  cardType: cloze
+  prompt: Neem ___ twee keer per dag.
+  answer: het medicijn
+  explanation: Plural is medicijnen.
+  lemma: medicijn
+  target: het medicijn
+  sentence: Neem het medicijn twee keer per dag.
+  sentenceTranslation: Take the medicine twice a day.
+  hint: (what a doctor prescribes)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-304
+  level: A2
+  frequencyRank: 304
+  situation: travel
+  cardType: cloze
+  prompt: Hij heeft zijn ___ eindelijk gehaald.
+  answer: rijbewijs
+  explanation: A het-word. Halen here means to obtain.
+  lemma: rijbewijs
+  target: rijbewijs
+  sentence: Hij heeft zijn rijbewijs eindelijk gehaald.
+  sentenceTranslation: He finally got his driving licence.
+  hint: (you need it to drive a car)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-305
+  level: A2
+  frequencyRank: 305
+  situation: food-dining
+  cardType: cloze
+  prompt: Zet de melk terug in ___.
+  answer: de koelkast
+  explanation: Literally cool cupboard. A freezer is a vriezer.
+  lemma: koelkast
+  target: de koelkast
+  sentence: Zet de melk terug in de koelkast.
+  sentenceTranslation: Put the milk back in the fridge.
+  acceptedAnswers:
+    - de ijskast
+  hint: (it keeps food cold)
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-306
+  level: A2
+  frequencyRank: 306
+  situation: work-study
+  cardType: production
+  prompt: the experience
+  answer: de ervaring
+  explanation: Used for both work experience and events.
+  lemma: ervaring
+  target: de ervaring
+  sentence: De ervaring was heel leerzaam.
+  sentenceTranslation: The experience was very instructive.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-307
+  level: A2
+  frequencyRank: 307
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ik ben aan het ___.
+  answer: schoonmaken
+  explanation: It stays one word after aan het.
+  lemma: schoonmaken
+  target: schoonmaken
+  sentence: Ik ben de badkamer aan het schoonmaken.
+  sentenceTranslation: I am cleaning the bathroom.
+  acceptedAnswers:
+    - poetsen
+  hint: (making the house free of dirt)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-308
+  level: A2
+  frequencyRank: 308
+  situation: food-dining
+  cardType: production
+  prompt: the salt
+  answer: het zout
+  explanation: Pepper is peper.
+  lemma: zout
+  target: het zout
+  sentence: Mag ik het zout even?
+  sentenceTranslation: May I have the salt?
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-309
+  level: A2
+  frequencyRank: 309
+  situation: shopping
+  cardType: production
+  prompt: cash
+  answer: contant
+  explanation: Many Dutch shops now accept cards only.
+  lemma: contant
+  target: contant
+  sentence: U kunt hier alleen contant betalen.
+  sentenceTranslation: You can only pay cash here.
+  grammarTags:
+    - adverb
+- id: dutch-a2-310
+  level: A2
+  frequencyRank: 310
+  situation: daily-routine
+  cardType: recognition
+  prompt: de trap
+  answer: the stairs
+  explanation: Singular in Dutch. Dutch stairs are famously steep.
+  lemma: trap
+  target: de trap
+  sentence: De trap is erg steil.
+  sentenceTranslation: The stairs are very steep.
+  acceptedAnswers:
+    - the staircase
+    - stairs
+    - staircase
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-311
+  level: A2
+  frequencyRank: 311
+  situation: health-help
+  cardType: recognition
+  prompt: zenuwachtig
+  answer: nervous
+  explanation: From zenuw, nerve.
+  lemma: zenuwachtig
+  target: zenuwachtig
+  sentence: Ik ben zenuwachtig voor het examen.
+  sentenceTranslation: I am nervous about the exam.
+  grammarTags:
+    - adjective
+- id: dutch-a2-312
+  level: A2
+  frequencyRank: 312
+  situation: travel
+  cardType: recognition
+  prompt: het verkeer
+  answer: the traffic
+  explanation: A traffic jam is a file, pronounced fee-luh.
+  lemma: verkeer
+  target: het verkeer
+  sentence: Het verkeer stond een uur stil.
+  sentenceTranslation: The traffic stood still for an hour.
+  acceptedAnswers:
+    - traffic
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-313
+  level: A2
+  frequencyRank: 313
+  situation: shopping
+  cardType: cloze
+  prompt: Kunt u het als cadeau ___?
+  answer: inpakken
+  explanation: Shops often do this for free. It also means to pack.
+  lemma: inpakken
+  target: inpakken
+  sentence: Kunt u het als cadeau inpakken?
+  sentenceTranslation: Can you gift-wrap it?
+  hint: (to wrap)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-314
+  level: A2
+  frequencyRank: 314
+  situation: food-dining
+  cardType: recognition
+  prompt: het recept
+  answer: the recipe, the prescription
+  explanation: A doctor's recept is a prescription.
+  lemma: recept
+  target: het recept
+  sentence: Het recept is van mijn oma.
+  sentenceTranslation: The recipe is my grandma's.
+  acceptedAnswers:
+    - the recipe
+    - the prescription
+    - recipe
+    - prescription
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-315
+  level: A2
+  frequencyRank: 315
+  situation: daily-routine
+  cardType: cloze
+  prompt: Zullen we om acht uur ___?
+  answer: afspreken
+  explanation: Use it for planning to meet. Ontmoeten is to meet by chance or for the first time.
+  lemma: afspreken
+  target: afspreken
+  sentence: Zullen we om acht uur afspreken?
+  sentenceTranslation: Shall we meet at eight?
+  hint: (to arrange to meet)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-316
+  level: A2
+  frequencyRank: 316
+  situation: shopping
+  cardType: cloze
+  prompt: Mag ik dit ___ als het niet past?
+  answer: terugbrengen
+  explanation: You usually need the receipt, de bon.
+  lemma: terugbrengen
+  target: terugbrengen
+  sentence: Mag ik dit terugbrengen als het niet past?
+  sentenceTranslation: May I return this if it doesn't fit?
+  acceptedAnswers:
+    - ruilen
+    - retourneren
+  hint: (to take back to the shop)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-317
+  level: A2
+  frequencyRank: 317
+  situation: work-study
+  cardType: cloze
+  prompt: Zij is ___ voor haar examen.
+  answer: geslaagd
+  explanation: Slagen takes zijn. Failing is zakken.
+  lemma: slagen
+  target: geslaagd
+  sentence: Zij is geslaagd voor haar examen.
+  sentenceTranslation: She passed her exam.
+  hint: (passed)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-318
+  level: A2
+  frequencyRank: 318
+  situation: food-dining
+  cardType: production
+  prompt: a cheese sandwich
+  answer: een broodje kaas
+  explanation: No word for with is needed, just broodje plus filling.
+  lemma: een broodje kaas
+  target: een broodje kaas
+  sentence: Ik wil graag een broodje kaas.
+  sentenceTranslation: I'd like a cheese sandwich.
+  acceptedAnswers:
+    - een boterham met kaas
+    - broodje kaas
+  grammarTags:
+    - phrase
+- id: dutch-a2-319
+  level: A2
+  frequencyRank: 319
+  situation: daily-routine
+  cardType: recognition
+  prompt: de buurman
+  answer: the neighbour (man)
+  explanation: A woman is de buurvrouw. Together they are de buren.
+  lemma: buurman
+  target: de buurman
+  sentence: De buurman past op onze kat.
+  sentenceTranslation: The neighbour looks after our cat.
+  acceptedAnswers:
+    - the neighbour
+    - the neighbor
+    - the male neighbour
+    - the neighbor (man)
+    - neighbour
+    - neighbor
+    - male neighbour
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-320
+  level: A2
+  frequencyRank: 320
+  situation: travel
+  cardType: production
+  prompt: the island
+  answer: het eiland
+  explanation: The ei sounds the same as ij.
+  lemma: eiland
+  target: het eiland
+  sentence: Het eiland heeft geen auto's.
+  sentenceTranslation: The island has no cars.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-321
+  level: A2
+  frequencyRank: 321
+  situation: time-numbers
+  cardType: production
+  prompt: the quarter of an hour
+  answer: het kwartier
+  explanation: Een kwartier is the usual way to say fifteen minutes.
+  lemma: kwartier
+  target: het kwartier
+  sentence: Het kwartier pauze was te kort.
+  sentenceTranslation: The fifteen-minute break was too short.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-322
+  level: A2
+  frequencyRank: 322
+  situation: work-study
+  cardType: production
+  prompt: strict
+  answer: streng
+  explanation: Een strenge winter is a harsh winter.
+  lemma: streng
+  target: streng
+  sentence: Onze leraar was vroeger heel streng.
+  sentenceTranslation: Our teacher used to be very strict.
+  grammarTags:
+    - adjective
+- id: dutch-a2-323
+  level: A2
+  frequencyRank: 323
+  situation: food-dining
+  cardType: cloze
+  prompt: Wat eet je het ___?
+  answer: liefst
+  explanation: Graag, liever, liefst is the full series.
+  lemma: graag
+  target: liefst
+  sentence: Wat eet je het liefst?
+  sentenceTranslation: What do you most like to eat?
+  acceptedAnswers:
+    - meest
+  hint: (most gladly)
+  grammarTags:
+    - adjective
+    - superlative
+- id: dutch-a2-324
+  level: A2
+  frequencyRank: 324
+  situation: health-help
+  cardType: recognition
+  prompt: de koorts
+  answer: the fever
+  explanation: Ik heb koorts, without an article, is I have a fever.
+  lemma: koorts
+  target: de koorts
+  sentence: De koorts is gelukkig gezakt.
+  sentenceTranslation: The fever has luckily gone down.
+  acceptedAnswers:
+    - fever
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-325
+  level: A2
+  frequencyRank: 325
+  situation: work-study
+  cardType: production
+  prompt: the salary
+  answer: het salaris
+  explanation: Net is netto and gross is bruto.
+  lemma: salaris
+  target: het salaris
+  sentence: Het salaris is niet zo hoog.
+  sentenceTranslation: The salary isn't that high.
+  acceptedAnswers:
+    - het loon
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-326
+  level: A2
+  frequencyRank: 326
+  situation: travel
+  cardType: recognition
+  prompt: huren
+  answer: to rent
+  explanation: You huren as the user. The owner verhuurt.
+  lemma: huren
+  target: huren
+  sentence: We willen twee fietsen huren.
+  sentenceTranslation: We want to rent two bikes.
+  acceptedAnswers:
+    - to hire
+    - rent
+    - hire
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-327
+  level: A2
+  frequencyRank: 327
+  situation: daily-routine
+  cardType: recognition
+  prompt: de tuin
+  answer: the garden
+  explanation: Related to English town, but it means garden.
+  lemma: tuin
+  target: de tuin
+  sentence: De tuin is in mei op zijn mooist.
+  sentenceTranslation: The garden is at its best in May.
+  acceptedAnswers:
+    - the yard
+    - garden
+    - yard
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-328
+  level: A2
+  frequencyRank: 328
+  situation: health-help
+  cardType: production
+  prompt: the ear
+  answer: het oor
+  explanation: Earache is oorpijn.
+  lemma: oor
+  target: het oor
+  sentence: Het oor van de hond is ontstoken.
+  sentenceTranslation: The dog's ear is infected.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-329
+  level: A2
+  frequencyRank: 329
+  situation: travel
+  cardType: production
+  prompt: the other side (of a street)
+  answer: de overkant
+  explanation: Always with aan for location.
+  lemma: overkant
+  target: de overkant
+  sentence: De apotheek is aan de overkant.
+  sentenceTranslation: The pharmacy is across the street.
+  acceptedAnswers:
+    - de andere kant
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-330
+  level: A2
+  frequencyRank: 330
+  situation: food-dining
+  cardType: production
+  prompt: the cake
+  answer: de taart
+  explanation: Also means pie, as in appeltaart.
+  lemma: taart
+  target: de taart
+  sentence: De taart is voor de verjaardag van Lotte.
+  sentenceTranslation: The cake is for Lotte's birthday.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-331
+  level: A2
+  frequencyRank: 331
+  situation: work-study
+  cardType: recognition
+  prompt: het examen
+  answer: the exam
+  explanation: Slagen voor een examen is to pass an exam.
+  lemma: examen
+  target: het examen
+  sentence: Het examen was makkelijker dan ik dacht.
+  sentenceTranslation: The exam was easier than I thought.
+  acceptedAnswers:
+    - exam
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-332
+  level: A2
+  frequencyRank: 332
+  situation: travel
+  cardType: recognition
+  prompt: uitstappen
+  answer: to get off
+  explanation: The opposite is instappen. Remember to check out with your card.
+  lemma: uitstappen
+  target: uitstappen
+  sentence: We moeten hier uitstappen.
+  sentenceTranslation: We have to get off here.
+  acceptedAnswers:
+    - to get out
+    - get off
+    - get out
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-333
+  level: A2
+  frequencyRank: 333
+  situation: food-dining
+  cardType: recognition
+  prompt: de boter
+  answer: the butter
+  explanation: Peanut butter is pindakaas, literally peanut cheese.
+  lemma: boter
+  target: de boter
+  sentence: De boter ligt in de koelkast.
+  sentenceTranslation: The butter is in the fridge.
+  acceptedAnswers:
+    - butter
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-334
+  level: A2
+  frequencyRank: 334
+  situation: daily-routine
+  cardType: cloze
+  prompt: Hij heeft in Parijs ___.
+  answer: gewoond
+  explanation: Stems outside 't kofschip take d, here woon plus d.
+  lemma: wonen
+  target: gewoond
+  sentence: Hij heeft in Parijs gewoond.
+  sentenceTranslation: He has lived in Paris.
+  acceptedAnswers:
+    - geleefd
+  hint: (lived)
+  grammarTags:
+    - verb
+    - past-participle
+- id: dutch-a2-335
+  level: A2
+  frequencyRank: 335
+  situation: travel
+  cardType: recognition
+  prompt: het buitenland
+  answer: abroad
+  explanation: Literally outside land. Always with the article.
+  lemma: buitenland
+  target: het buitenland
+  sentence: Zij werkt in het buitenland.
+  sentenceTranslation: She works abroad.
+  acceptedAnswers:
+    - foreign countries
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-336
+  level: A2
+  frequencyRank: 336
+  situation: health-help
+  cardType: production
+  prompt: the tooth
+  answer: de tand
+  explanation: Molars are kiezen.
+  lemma: tand
+  target: de tand
+  sentence: De tand moet er vandaag uit.
+  sentenceTranslation: The tooth has to come out today.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-337
+  level: A2
+  frequencyRank: 337
+  situation: daily-routine
+  cardType: recognition
+  prompt: de woonkamer
+  answer: the living room
+  explanation: Wonen plus kamer.
+  lemma: woonkamer
+  target: de woonkamer
+  sentence: De woonkamer is op de eerste verdieping.
+  sentenceTranslation: The living room is on the first floor.
+  acceptedAnswers:
+    - the lounge
+    - living room
+    - lounge
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-338
+  level: A2
+  frequencyRank: 338
+  situation: travel
+  cardType: recognition
+  prompt: de luchthaven
+  answer: the airport
+  explanation: Vliegveld means the same and is common in speech.
+  lemma: luchthaven
+  target: de luchthaven
+  sentence: De luchthaven ligt buiten de stad.
+  sentenceTranslation: The airport is outside the city.
+  acceptedAnswers:
+    - airport
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-339
+  level: A2
+  frequencyRank: 339
+  situation: health-help
+  cardType: recognition
+  prompt: de tandarts
+  answer: the dentist
+  explanation: Literally tooth doctor.
+  lemma: tandarts
+  target: de tandarts
+  sentence: De tandarts controleert je tanden.
+  sentenceTranslation: The dentist checks your teeth.
+  acceptedAnswers:
+    - dentist
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-340
+  level: A2
+  frequencyRank: 340
+  situation: daily-routine
+  cardType: production
+  prompt: to change clothes
+  answer: zich omkleden
+  explanation: Reflexive, so ik kleed me om.
+  lemma: zich omkleden
+  target: omkleden
+  sentence: Ik ga me even omkleden.
+  sentenceTranslation: I'm just going to change clothes.
+  acceptedAnswers:
+    - omkleden
+  grammarTags:
+    - verb
+    - reflexive
+- id: dutch-a2-341
+  level: A2
+  frequencyRank: 341
+  situation: travel
+  cardType: cloze
+  prompt: Je moet bij het station ___.
+  answer: instappen
+  explanation: The opposite is uitstappen.
+  lemma: instappen
+  target: instappen
+  sentence: Je moet bij het station instappen.
+  sentenceTranslation: You have to get on at the station.
+  hint: (to board)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-342
+  level: A2
+  frequencyRank: 342
+  situation: shopping
+  cardType: recognition
+  prompt: de bon
+  answer: the receipt
+  explanation: You need it for returning items, ruilen or terugbrengen.
+  lemma: bon
+  target: de bon
+  sentence: Wilt u de bon erbij?
+  sentenceTranslation: Would you like the receipt with it?
+  acceptedAnswers:
+    - receipt
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-343
+  level: A2
+  frequencyRank: 343
+  situation: daily-routine
+  cardType: production
+  prompt: to cook dinner
+  answer: het avondeten maken
+  explanation: Koken alone also covers it.
+  lemma: het avondeten maken
+  target: het avondeten maken
+  sentence: Vandaag moet jij het avondeten maken.
+  sentenceTranslation: You have to cook dinner today.
+  acceptedAnswers:
+    - avondeten koken
+    - het avondeten koken
+    - koken
+    - avondeten maken
+  grammarTags:
+    - phrase
+- id: dutch-a2-344
+  level: A2
+  frequencyRank: 344
+  situation: travel
+  cardType: recognition
+  prompt: het paspoort
+  answer: the passport
+  explanation: Plural is paspoorten.
+  lemma: paspoort
+  target: het paspoort
+  sentence: Het paspoort is niet meer geldig.
+  sentenceTranslation: The passport is no longer valid.
+  acceptedAnswers:
+    - passport
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-345
+  level: A2
+  frequencyRank: 345
+  situation: food-dining
+  cardType: recognition
+  prompt: zoet
+  answer: sweet
+  explanation: The opposites are zuur, sour, and zout, salty.
+  lemma: zoet
+  target: zoet
+  sentence: Deze taart is mij te zoet.
+  sentenceTranslation: This cake is too sweet for me.
+  grammarTags:
+    - adjective
+- id: dutch-a2-346
+  level: A2
+  frequencyRank: 346
+  situation: daily-routine
+  cardType: recognition
+  prompt: de vuilnis
+  answer: the rubbish
+  explanation: In speech afval is also common.
+  lemma: vuilnis
+  target: de vuilnis
+  sentence: De vuilnis wordt op dinsdag opgehaald.
+  sentenceTranslation: The rubbish is collected on Tuesday.
+  acceptedAnswers:
+    - the garbage
+    - the trash
+    - rubbish
+    - garbage
+    - trash
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-347
+  level: A2
+  frequencyRank: 347
+  situation: travel
+  cardType: cloze
+  prompt: Waar kan ik mijn auto ___?
+  answer: parkeren
+  explanation: A car park is a parkeergarage or parkeerplaats.
+  lemma: parkeren
+  target: parkeren
+  sentence: Waar kan ik mijn auto parkeren?
+  sentenceTranslation: Where can I park my car?
+  acceptedAnswers:
+    - neerzetten
+  hint: (to leave a vehicle)
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-348
+  level: A2
+  frequencyRank: 348
+  situation: health-help
+  cardType: cloze
+  prompt: Ik ben ___ voor noten.
+  answer: allergisch
+  explanation: Allergisch voor means allergic to. Useful in restaurants.
+  lemma: allergisch
+  target: allergisch
+  sentence: Ik ben erg allergisch voor noten.
+  sentenceTranslation: I am very allergic to nuts.
+  hint: (reacting badly to something)
+  grammarTags:
+    - adjective
+- id: dutch-a2-349
+  level: A2
+  frequencyRank: 349
+  situation: daily-routine
+  cardType: cloze
+  prompt: Zet de televisie wat ___.
+  answer: zachter
+  explanation: Harder zetten is to turn up.
+  lemma: zacht
+  target: zachter
+  sentence: Zet de televisie wat zachter.
+  sentenceTranslation: Turn the television down a bit.
+  hint: (at a lower volume)
+  grammarTags:
+    - adjective
+    - comparative
+- id: dutch-a2-350
+  level: A2
+  frequencyRank: 350
+  situation: food-dining
+  cardType: production
+  prompt: the waiter
+  answer: de ober
+  explanation: A waitress is a serveerster.
+  lemma: ober
+  target: de ober
+  sentence: De ober bracht ons het verkeerde eten.
+  sentenceTranslation: The waiter brought us the wrong food.
+  acceptedAnswers:
+    - de kelner
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-351
+  level: A2
+  frequencyRank: 351
+  situation: travel
+  cardType: production
+  prompt: the city centre
+  answer: het centrum
+  explanation: In het centrum means downtown.
+  lemma: centrum
+  target: het centrum
+  sentence: Het centrum van Gent is autovrij.
+  sentenceTranslation: The city centre of Ghent is car-free.
+  acceptedAnswers:
+    - de binnenstad
+    - het stadscentrum
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-352
+  level: A2
+  frequencyRank: 352
+  situation: daily-routine
+  cardType: production
+  prompt: to get dressed
+  answer: zich aankleden
+  explanation: Reflexive and separable, so ik kleed me aan.
+  lemma: zich aankleden
+  target: aankleden
+  sentence: Hij moet zich snel aankleden.
+  sentenceTranslation: He has to get dressed quickly.
+  acceptedAnswers:
+    - aankleden
+  grammarTags:
+    - verb
+    - reflexive
+- id: dutch-a2-353
+  level: A2
+  frequencyRank: 353
+  situation: food-dining
+  cardType: cloze
+  prompt: De ober vergat onze ___.
+  answer: bestelling
+  explanation: A de-word. The verb is bestellen.
+  lemma: bestelling
+  target: bestelling
+  sentence: De ober vergat onze bestelling.
+  sentenceTranslation: The waiter forgot our order.
+  hint: (what you asked for in a restaurant)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-354
+  level: A2
+  frequencyRank: 354
+  situation: travel
+  cardType: recognition
+  prompt: de vertraging
+  answer: the delay
+  explanation: You will hear it in every station announcement.
+  lemma: vertraging
+  target: de vertraging
+  sentence: De vertraging is tien minuten.
+  sentenceTranslation: The delay is ten minutes.
+  acceptedAnswers:
+    - delay
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-355
+  level: A2
+  frequencyRank: 355
+  situation: shopping
+  cardType: recognition
+  prompt: de sokken
+  answer: the socks
+  explanation: Singular is de sok.
+  lemma: sok
+  target: de sokken
+  sentence: De sokken zitten in de wasmachine.
+  sentenceTranslation: The socks are in the washing machine.
+  acceptedAnswers:
+    - socks
+  grammarTags:
+    - noun
+    - plural
+- id: dutch-a2-356
+  level: A2
+  frequencyRank: 356
+  situation: daily-routine
+  cardType: recognition
+  prompt: zich haasten
+  answer: to hurry
+  explanation: In speech opschieten is more common.
+  lemma: zich haasten
+  target: haasten
+  sentence: We hoeven ons niet te haasten.
+  sentenceTranslation: We don't need to hurry.
+  acceptedAnswers:
+    - hurry
+  grammarTags:
+    - verb
+    - reflexive
+- id: dutch-a2-357
+  level: A2
+  frequencyRank: 357
+  situation: work-study
+  cardType: cloze
+  prompt: Kun je dit woord ___?
+  answer: spellen
+  explanation: Practise the Dutch letters for phone calls.
+  lemma: spellen
+  target: spellen
+  sentence: Kun je dit woord even spellen?
+  sentenceTranslation: Can you spell this word?
+  hint: (to say letter by letter)
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-358
+  level: A2
+  frequencyRank: 358
+  situation: shopping
+  cardType: production
+  prompt: the sweater
+  answer: de trui
+  explanation: Good practice for the ui sound.
+  lemma: trui
+  target: de trui
+  sentence: De trui is van zachte wol.
+  sentenceTranslation: The sweater is made of soft wool.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-359
+  level: A2
+  frequencyRank: 359
+  situation: food-dining
+  cardType: recognition
+  prompt: het ijsje
+  answer: the ice cream
+  explanation: IJs is ice or ice cream. The diminutive is one portion.
+  lemma: ijsje
+  target: het ijsje
+  sentence: Het ijsje smelt in de zon.
+  sentenceTranslation: The ice cream is melting in the sun.
+  acceptedAnswers:
+    - ice cream
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-360
+  level: A2
+  frequencyRank: 360
+  situation: time-numbers
+  cardType: production
+  prompt: the autumn
+  answer: de herfst
+  explanation: Het najaar is a common alternative.
+  lemma: herfst
+  target: de herfst
+  sentence: In de herfst waait het hard.
+  sentenceTranslation: In autumn it is very windy.
+  acceptedAnswers:
+    - het najaar
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-361
+  level: A2
+  frequencyRank: 361
+  situation: shopping
+  cardType: recognition
+  prompt: de korting
+  answer: the discount
+  explanation: Look for korting on sale signs.
+  lemma: korting
+  target: de korting
+  sentence: De korting geldt alleen vandaag.
+  sentenceTranslation: The discount is valid only today.
+  acceptedAnswers:
+    - discount
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-362
+  level: A2
+  frequencyRank: 362
+  situation: health-help
+  cardType: cloze
+  prompt: Ik heb ___, mag ik een paracetamol?
+  answer: hoofdpijn
+  explanation: No article in Dutch, just ik heb hoofdpijn.
+  lemma: hoofdpijn
+  target: hoofdpijn
+  sentence: Ik heb hoofdpijn, mag ik een paracetamol?
+  sentenceTranslation: I have a headache, may I have a paracetamol?
+  hint: (ache above your neck)
+  grammarTags:
+    - noun
+    - no-article
+- id: dutch-a2-363
+  level: A2
+  frequencyRank: 363
+  situation: food-dining
+  cardType: recognition
+  prompt: de lepel
+  answer: the spoon
+  explanation: A teaspoon is a theelepel.
+  lemma: lepel
+  target: de lepel
+  sentence: De lepel ligt naast je kom.
+  sentenceTranslation: The spoon is next to your bowl.
+  acceptedAnswers:
+    - spoon
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-364
+  level: A2
+  frequencyRank: 364
+  situation: shopping
+  cardType: recognition
+  prompt: de kassa
+  answer: the checkout
+  explanation: A self checkout is a zelfscankassa.
+  lemma: kassa
+  target: de kassa
+  sentence: U kunt betalen bij de kassa.
+  sentenceTranslation: You can pay at the checkout.
+  acceptedAnswers:
+    - the till
+    - the cash register
+    - checkout
+    - till
+    - cash register
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-365
+  level: A2
+  frequencyRank: 365
+  situation: time-numbers
+  cardType: production
+  prompt: the spring
+  answer: de lente
+  explanation: Het voorjaar is an equally common word.
+  lemma: lente
+  target: de lente
+  sentence: In de lente bloeien de tulpen.
+  sentenceTranslation: In spring the tulips bloom.
+  acceptedAnswers:
+    - het voorjaar
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-366
+  level: A2
+  frequencyRank: 366
+  situation: food-dining
+  cardType: recognition
+  prompt: de vork
+  answer: the fork
+  explanation: Knife and spoon are mes and lepel.
+  lemma: vork
+  target: de vork
+  sentence: De vork ligt links van het bord.
+  sentenceTranslation: The fork is to the left of the plate.
+  acceptedAnswers:
+    - fork
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-367
+  level: A2
+  frequencyRank: 367
+  situation: shopping
+  cardType: recognition
+  prompt: goedkoper
+  answer: cheaper
+  explanation: Add er for comparisons and dan for than.
+  lemma: goedkoop
+  target: goedkoper
+  sentence: Online is het vaak goedkoper.
+  sentenceTranslation: It is often cheaper online.
+  grammarTags:
+    - adjective
+    - comparative
+- id: dutch-a2-368
+  level: A2
+  frequencyRank: 368
+  situation: health-help
+  cardType: production
+  prompt: to rest
+  answer: uitrusten
+  explanation: Separable, so ik rust uit. The participle is uitgerust.
+  lemma: uitrusten
+  target: uitrusten
+  sentence: Na het werk wil ik even uitrusten.
+  sentenceTranslation: After work I want to rest for a bit.
+  acceptedAnswers:
+    - rusten
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-369
+  level: A2
+  frequencyRank: 369
+  situation: time-numbers
+  cardType: cloze
+  prompt: Hij komt ___ terug.
+  answer: overmorgen
+  explanation: The day before yesterday is eergisteren.
+  lemma: overmorgen
+  target: overmorgen
+  sentence: Hij komt overmorgen terug uit Spanje.
+  sentenceTranslation: He is coming back from Spain the day after tomorrow.
+  hint: (in two days)
+  grammarTags:
+    - adverb
+- id: dutch-a2-370
+  level: A2
+  frequencyRank: 370
+  situation: food-dining
+  cardType: recognition
+  prompt: de aardappelen
+  answer: the potatoes
+  explanation: Literally earth apples. In speech often aardappels.
+  lemma: aardappel
+  target: de aardappelen
+  sentence: De aardappelen moeten twintig minuten koken.
+  sentenceTranslation: The potatoes have to boil for twenty minutes.
+  acceptedAnswers:
+    - potatoes
+  grammarTags:
+    - noun
+    - plural
+- id: dutch-a2-371
+  level: A2
+  frequencyRank: 371
+  situation: travel
+  cardType: cloze
+  prompt: ___ is aan de overkant.
+  answer: De halte
+  explanation: For trains you say station.
+  lemma: halte
+  target: De halte
+  sentence: De halte is aan de overkant.
+  sentenceTranslation: The stop is on the other side.
+  acceptedAnswers:
+    - De bushalte
+    - De tramhalte
+  hint: (where buses and trams pick you up)
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-372
+  level: A2
+  frequencyRank: 372
+  situation: health-help
+  cardType: recognition
+  prompt: verkouden
+  answer: having a cold
+  explanation: You are verkouden in Dutch. The noun is verkoudheid.
+  lemma: verkouden
+  target: verkouden
+  sentence: Ik ben al een week verkouden.
+  sentenceTranslation: I have had a cold for a week.
+  acceptedAnswers:
+    - to have a cold
+    - have a cold
+  grammarTags:
+    - adjective
+- id: dutch-a2-373
+  level: A2
+  frequencyRank: 373
+  situation: food-dining
+  cardType: production
+  prompt: the juice
+  answer: het sap
+  explanation: Orange juice is sinaasappelsap or jus d'orange.
+  lemma: sap
+  target: het sap
+  sentence: Het sap is van verse sinaasappels.
+  sentenceTranslation: The juice is made from fresh oranges.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-374
+  level: A2
+  frequencyRank: 374
+  situation: travel
+  cardType: recognition
+  prompt: de file
+  answer: the traffic jam
+  explanation: Pronounced fee-luh. It is not the English word file.
+  lemma: file
+  target: de file
+  sentence: De file was tien kilometer lang.
+  sentenceTranslation: The traffic jam was ten kilometres long.
+  acceptedAnswers:
+    - traffic jam
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-375
+  level: A2
+  frequencyRank: 375
+  situation: shopping
+  cardType: recognition
+  prompt: de aanbieding
+  answer: the special offer
+  explanation: In de aanbieding means on sale.
+  lemma: aanbieding
+  target: de aanbieding
+  sentence: De aanbieding is tot zondag geldig.
+  sentenceTranslation: The offer is valid until Sunday.
+  acceptedAnswers:
+    - the offer
+    - the deal
+    - special offer
+    - offer
+    - deal
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-376
+  level: A2
+  frequencyRank: 376
+  situation: food-dining
+  cardType: cloze
+  prompt: Vergeet niet ___ te doen.
+  answer: de afwas
+  explanation: The verb is afwassen. A dishwasher is een vaatwasser.
+  lemma: afwas
+  target: de afwas
+  sentence: Vergeet niet de afwas te doen.
+  sentenceTranslation: Don't forget to do the dishes.
+  acceptedAnswers:
+    - de vaat
+  hint: (washing plates by hand)
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-377
+  level: A2
+  frequencyRank: 377
+  situation: daily-routine
+  cardType: production
+  prompt: the washing machine
+  answer: de wasmachine
+  explanation: A dryer is een droger.
+  lemma: wasmachine
+  target: de wasmachine
+  sentence: De wasmachine maakt veel lawaai.
+  sentenceTranslation: The washing machine makes a lot of noise.
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-378
+  level: A2
+  frequencyRank: 378
+  situation: shopping
+  cardType: recognition
+  prompt: het overhemd
+  answer: the shirt
+  explanation: For button-up shirts. A T-shirt is just T-shirt.
+  lemma: overhemd
+  target: het overhemd
+  sentence: Het overhemd moet gestreken worden.
+  sentenceTranslation: The shirt needs ironing.
+  acceptedAnswers:
+    - the dress shirt
+    - shirt
+    - dress shirt
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-379
+  level: A2
+  frequencyRank: 379
+  situation: food-dining
+  cardType: recognition
+  prompt: het gerecht
+  answer: the dish
+  explanation: Main course is hoofdgerecht and starter is voorgerecht.
+  lemma: gerecht
+  target: het gerecht
+  sentence: Het gerecht komt uit Suriname.
+  sentenceTranslation: The dish comes from Suriname.
+  acceptedAnswers:
+    - dish
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-380
+  level: A2
+  frequencyRank: 380
+  situation: health-help
+  cardType: recognition
+  prompt: hoesten
+  answer: to cough
+  explanation: A cough is de hoest.
+  lemma: hoesten
+  target: hoesten
+  sentence: Door de rook moet ik hoesten.
+  sentenceTranslation: The smoke makes me cough.
+  acceptedAnswers:
+    - cough
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-381
+  level: A2
+  frequencyRank: 381
+  situation: shopping
+  cardType: cloze
+  prompt: Ik koop bijna al mijn kleren ___.
+  answer: tweedehands
+  explanation: A second-hand shop is a kringloopwinkel.
+  lemma: tweedehands
+  target: tweedehands
+  sentence: Ik koop bijna al mijn kleren tweedehands.
+  sentenceTranslation: I buy almost all my clothes second-hand.
+  hint: (used by someone before)
+  grammarTags:
+    - adverb
+- id: dutch-a2-382
+  level: A2
+  frequencyRank: 382
+  situation: food-dining
+  cardType: recognition
+  prompt: het toetje
+  answer: the dessert
+  explanation: A diminutive. On menus you see nagerecht.
+  lemma: toetje
+  target: het toetje
+  sentence: Het toetje was het lekkerst.
+  sentenceTranslation: The dessert was the tastiest.
+  acceptedAnswers:
+    - dessert
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-383
+  level: A2
+  frequencyRank: 383
+  situation: work-study
+  cardType: production
+  prompt: the job interview
+  answer: het sollicitatiegesprek
+  explanation: Gesprek is conversation and is a het-word.
+  lemma: sollicitatiegesprek
+  target: het sollicitatiegesprek
+  sentence: Het sollicitatiegesprek ging heel goed.
+  sentenceTranslation: The job interview went very well.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-384
+  level: A2
+  frequencyRank: 384
+  situation: shopping
+  cardType: cloze
+  prompt: Deze jas is ___ dan die blauwe.
+  answer: duurder
+  explanation: Adjectives ending in r add der.
+  lemma: duur
+  target: duurder
+  sentence: Deze jas is duurder dan die blauwe.
+  sentenceTranslation: This coat is more expensive than the blue one.
+  hint: (more expensive)
+  grammarTags:
+    - adjective
+    - comparative
+- id: dutch-a2-385
+  level: A2
+  frequencyRank: 385
+  situation: food-dining
+  cardType: recognition
+  prompt: pittig
+  answer: spicy
+  explanation: Heet is about temperature. Pittig is about chilli.
+  lemma: pittig
+  target: pittig
+  sentence: Is de curry erg pittig?
+  sentenceTranslation: Is the curry very spicy?
+  acceptedAnswers:
+    - hot
+  grammarTags:
+    - adjective
+- id: dutch-a2-386
+  level: A2
+  frequencyRank: 386
+  situation: work-study
+  cardType: recognition
+  prompt: solliciteren
+  answer: to apply for a job
+  explanation: The interview is a sollicitatiegesprek.
+  lemma: solliciteren
+  target: solliciteren
+  sentence: Ik ga bij een bank solliciteren.
+  sentenceTranslation: I am going to apply for a job at a bank.
+  acceptedAnswers:
+    - apply for a job
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-387
+  level: A2
+  frequencyRank: 387
+  situation: travel
+  cardType: recognition
+  prompt: het perron
+  answer: the platform
+  explanation: The track number is het spoor.
+  lemma: perron
+  target: het perron
+  sentence: Het perron was vol met reizigers.
+  sentenceTranslation: The platform was full of travellers.
+  acceptedAnswers:
+    - platform
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-388
+  level: A2
+  frequencyRank: 388
+  situation: food-dining
+  cardType: cloze
+  prompt: We willen graag een tafel ___.
+  answer: reserveren
+  explanation: Boeken is used more for trips.
+  lemma: reserveren
+  target: reserveren
+  sentence: We willen graag een tafel reserveren.
+  sentenceTranslation: We would like to reserve a table.
+  acceptedAnswers:
+    - boeken
+  hint: (to book in advance)
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-389
+  level: A2
+  frequencyRank: 389
+  situation: health-help
+  cardType: recognition
+  prompt: de huisarts
+  answer: the family doctor
+  explanation: Your first stop for health issues. You need a referral for a specialist.
+  lemma: huisarts
+  target: de huisarts
+  sentence: De huisarts heeft vandaag geen plek.
+  sentenceTranslation: The family doctor has no slot today.
+  acceptedAnswers:
+    - the GP
+    - the general practitioner
+    - the doctor
+    - family doctor
+    - GP
+    - general practitioner
+    - doctor
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-390
+  level: A2
+  frequencyRank: 390
+  situation: time-numbers
+  cardType: production
+  prompt: the birthday party
+  answer: het verjaardagsfeest
+  explanation: The s joins the two words.
+  lemma: verjaardagsfeest
+  target: het verjaardagsfeest
+  sentence: Het verjaardagsfeest begint om drie uur.
+  sentenceTranslation: The birthday party starts at three.
+  acceptedAnswers:
+    - het verjaardagsfeestje
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-391
+  level: A2
+  frequencyRank: 391
+  situation: food-dining
+  cardType: recognition
+  prompt: de ui
+  answer: the onion
+  explanation: Good practice for the ui sound. Plural is uien.
+  lemma: ui
+  target: de ui
+  sentence: Snijd de ui in kleine stukjes.
+  sentenceTranslation: Cut the onion into small pieces.
+  acceptedAnswers:
+    - onion
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-392
+  level: A2
+  frequencyRank: 392
+  situation: shopping
+  cardType: production
+  prompt: to pay by card
+  answer: pinnen
+  explanation: From PIN, the code. It also means to withdraw cash.
+  lemma: pinnen
+  target: pinnen
+  sentence: Kan ik hier ook pinnen?
+  sentenceTranslation: Can I pay by card here too?
+  acceptedAnswers:
+    - met de kaart betalen
+    - met pin betalen
+  grammarTags:
+    - verb
+    - infinitive
+- id: dutch-a2-393
+  level: A2
+  frequencyRank: 393
+  situation: travel
+  cardType: production
+  prompt: the airplane ticket
+  answer: het vliegticket
+  explanation: Vlieg plus ticket.
+  lemma: vliegticket
+  target: het vliegticket
+  sentence: Het vliegticket was verrassend goedkoop.
+  sentenceTranslation: The plane ticket was surprisingly cheap.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-394
+  level: A2
+  frequencyRank: 394
+  situation: health-help
+  cardType: recognition
+  prompt: Beterschap!
+  answer: Get well soon!
+  explanation: From beter, better. You can also write it on a card.
+  lemma: beterschap
+  target: Beterschap!
+  sentence: Beterschap! Ik hoop je snel te zien.
+  sentenceTranslation: Get well soon! I hope to see you soon.
+  acceptedAnswers:
+    - Get well soon
+  grammarTags:
+    - interjection
+- id: dutch-a2-395
+  level: A2
+  frequencyRank: 395
+  situation: opinions
+  cardType: cloze
+  prompt: Ik vind blauw het ___.
+  answer: leukst
+  explanation: With het and no noun, the short form is standard, though het leukste is also common.
+  lemma: leuk
+  target: leukst
+  sentence: Ik vind blauw het leukst.
+  sentenceTranslation: I like blue best.
+  acceptedAnswers:
+    - mooist
+    - leukste
+    - mooiste
+  hint: (nicest)
+  grammarTags:
+    - adjective
+    - superlative
+- id: dutch-a2-396
+  level: A2
+  frequencyRank: 396
+  situation: travel
+  cardType: recognition
+  prompt: het stoplicht
+  answer: the traffic light
+  explanation: Verkeerslicht is the official word.
+  lemma: stoplicht
+  target: het stoplicht
+  sentence: Bij het stoplicht moet je linksaf.
+  sentenceTranslation: At the traffic light you have to turn left.
+  acceptedAnswers:
+    - traffic light
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: dutch-a2-397
+  level: A2
+  frequencyRank: 397
+  situation: food-dining
+  cardType: cloze
+  prompt: Kunt u ons ___ brengen?
+  answer: de menukaart
+  explanation: Often shortened to de kaart.
+  lemma: menukaart
+  target: de menukaart
+  sentence: Kunt u ons de menukaart brengen?
+  sentenceTranslation: Can you bring us the menu?
+  acceptedAnswers:
+    - de kaart
+    - het menu
+  hint: (list of dishes and prices)
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-398
+  level: A2
+  frequencyRank: 398
+  situation: shopping
+  cardType: production
+  prompt: the clothes shop
+  answer: de kledingwinkel
+  explanation: The last part, winkel, decides the article.
+  lemma: kledingwinkel
+  target: de kledingwinkel
+  sentence: De kledingwinkel sluit om zes uur.
+  sentenceTranslation: The clothes shop closes at six.
+  acceptedAnswers:
+    - de kledingzaak
+  grammarTags:
+    - noun
+    - common
+    - singular
+- id: dutch-a2-399
+  level: A2
+  frequencyRank: 399
+  situation: travel
+  cardType: cloze
+  prompt: Je moet bij het poortje ___.
+  answer: inchecken
+  explanation: You also uitchecken at the end or you pay too much.
+  lemma: inchecken
+  target: inchecken
+  sentence: Je moet bij het poortje inchecken.
+  sentenceTranslation: You have to check in at the gate.
+  hint: (start a train trip with your card)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: dutch-a2-400
+  level: A2
+  frequencyRank: 400
+  situation: travel
+  cardType: recognition
+  prompt: overstappen
+  answer: to change (trains)
+  explanation: Separable, so ik stap over in Zwolle.
+  lemma: overstappen
+  target: overstappen
+  sentence: U moet in Zwolle overstappen.
+  sentenceTranslation: You have to change in Zwolle.
+  acceptedAnswers:
+    - to change
+    - to transfer
+    - to change trains
+    - change
+    - transfer
+    - change trains
+  grammarTags:
+    - verb
+    - separable
+    - infinitive

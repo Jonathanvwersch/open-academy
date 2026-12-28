@@ -1,0 +1,5049 @@
+- id: german-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: Guten Tag
+  answer: hello
+  explanation: A polite daytime greeting for strangers, shops and offices.
+  lemma: Guten Tag
+  target: Guten Tag
+  sentence: Guten Tag, mein Name ist Weber.
+  sentenceTranslation: Hello, my name is Weber.
+  acceptedAnswers:
+    - good day
+    - good afternoon
+  grammarTags:
+    - phrase
+    - formal
+- id: german-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: greetings
+  cardType: recognition
+  prompt: Hallo
+  answer: hello
+  explanation: The all-purpose greeting. It works with almost everyone.
+  lemma: Hallo
+  target: Hallo
+  sentence: Hallo Anna, wie geht's dir?
+  sentenceTranslation: Hi Anna, how are you?
+  acceptedAnswers:
+    - hi
+  grammarTags:
+    - phrase
+- id: german-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: health-help
+  cardType: cloze
+  prompt: ___, wo ist hier die Toilette?
+  answer: Entschuldigung
+  explanation: Use it to get attention or to apologize for something small.
+  lemma: Entschuldigung
+  target: Entschuldigung
+  sentence: Entschuldigung, wo ist hier die Toilette?
+  sentenceTranslation: Excuse me, where is the restroom here?
+  acceptedAnswers:
+    - Entschuldigen Sie
+    - Verzeihung
+  hint: (excuse me, sorry)
+  grammarTags:
+    - phrase
+- id: german-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: food-dining
+  cardType: recognition
+  prompt: bitte
+  answer: please
+  explanation: Bitte also answers Danke, where it means you're welcome.
+  lemma: bitte
+  target: bitte
+  sentence: Einen Kaffee mit Milch, bitte.
+  sentenceTranslation: A coffee with milk, please.
+  acceptedAnswers:
+    - you're welcome
+    - here you go
+  grammarTags:
+    - phrase
+- id: german-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: production
+  prompt: thank you
+  answer: danke
+  explanation: Use danke für plus accusative to say what you are thankful for.
+  lemma: danke
+  target: danke
+  sentence: Danke für deine Hilfe!
+  sentenceTranslation: Thank you for your help!
+  acceptedAnswers:
+    - danke schön
+    - danke sehr
+    - vielen Dank
+    - ich danke dir
+    - ich danke Ihnen
+  grammarTags:
+    - phrase
+- id: german-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: travel
+  cardType: cloze
+  prompt: Entschuldigung, wie komme ich ___?
+  answer: zum Bahnhof
+  explanation: Zum is short for zu dem. The noun is der Bahnhof.
+  lemma: Bahnhof
+  target: zum Bahnhof
+  sentence: Entschuldigung, wie komme ich zum Bahnhof?
+  sentenceTranslation: Excuse me, how do I get to the train station?
+  hint: (to the train station)
+  grammarTags:
+    - noun
+    - masculine
+    - dative
+- id: german-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: health-help
+  cardType: recognition
+  prompt: Ich verstehe nicht
+  answer: I don't understand
+  explanation: Nicht comes at the end here. Add Sie or dich to say I don't understand you.
+  lemma: Ich verstehe nicht
+  target: Ich verstehe nicht
+  sentence: Tut mir leid, ich verstehe nicht.
+  sentenceTranslation: I'm sorry, I don't understand.
+  grammarTags:
+    - phrase
+    - negation
+- id: german-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: greetings
+  cardType: production
+  prompt: bye
+  answer: tschüss
+  explanation: The everyday goodbye. It is fine in shops too.
+  lemma: tschüss
+  target: tschüss
+  sentence: Tschüss, bis morgen in der Schule!
+  sentenceTranslation: Bye, see you tomorrow at school!
+  acceptedAnswers:
+    - ciao
+    - tschau
+    - tschüs
+  hint: (informal)
+  grammarTags:
+    - phrase
+    - informal
+- id: german-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: shopping
+  cardType: recognition
+  prompt: Was kostet das?
+  answer: How much does that cost?
+  explanation: Kosten is the verb to cost. For plural things say Was kosten die.
+  lemma: Was kostet das?
+  target: Was kostet das?
+  sentence: Was kostet das Brot hier?
+  sentenceTranslation: How much does the bread here cost?
+  acceptedAnswers:
+    - How much is that?
+    - What does that cost?
+  grammarTags:
+    - phrase
+    - question
+- id: german-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: greetings
+  cardType: cloze
+  prompt: Hallo, ich ___ Lukas und komme aus Bonn.
+  answer: heiße
+  explanation: Heißen means to be called, so ich heiße is the usual way to give your name.
+  lemma: heißen
+  target: heiße
+  sentence: Hallo, ich heiße Lukas und komme aus Bonn.
+  sentenceTranslation: Hi, my name is Lukas and I come from Bonn.
+  hint: (to be called)
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: health-help
+  cardType: recognition
+  prompt: Können Sie mir helfen?
+  answer: Can you help me?
+  explanation: Helfen takes the dative, so it is mir and not mich.
+  lemma: Können Sie mir helfen?
+  target: Können Sie mir helfen?
+  sentence: Entschuldigung, können Sie mir helfen?
+  sentenceTranslation: Excuse me, can you help me?
+  acceptedAnswers:
+    - Could you help me?
+  hint: (formal)
+  grammarTags:
+    - phrase
+    - formal
+    - dative
+- id: german-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: food-dining
+  cardType: recognition
+  prompt: Ich hätte gern
+  answer: I would like
+  explanation: The standard polite way to order. The thing you want is in the accusative.
+  lemma: Ich hätte gern
+  target: Ich hätte gern
+  sentence: Ich hätte gern einen Tee, bitte.
+  sentenceTranslation: I would like a tea, please.
+  acceptedAnswers:
+    - I'd like
+  grammarTags:
+    - phrase
+    - polite
+- id: german-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: production
+  prompt: good morning
+  answer: Guten Morgen
+  explanation: Used until about ten or eleven. Guten is accusative because you wish someone the morning.
+  lemma: Guten Morgen
+  target: Guten Morgen
+  sentence: Guten Morgen, Frau Schmidt!
+  sentenceTranslation: Good morning, Mrs. Schmidt!
+  acceptedAnswers:
+    - Morgen
+  grammarTags:
+    - phrase
+- id: german-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: travel
+  cardType: recognition
+  prompt: Wo ist die Toilette?
+  answer: Where is the restroom?
+  explanation: Die Toilette is the normal, polite word in public places. At home people often say das Klo.
+  lemma: Wo ist die Toilette?
+  target: Wo ist die Toilette?
+  sentence: Entschuldigung, wo ist die Toilette?
+  sentenceTranslation: Excuse me, where is the restroom?
+  acceptedAnswers:
+    - Where is the toilet?
+    - Where is the bathroom?
+  grammarTags:
+    - phrase
+    - question
+- id: german-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: health-help
+  cardType: cloze
+  prompt: Können Sie bitte etwas ___ sprechen?
+  answer: langsamer
+  explanation: The ending -er makes the comparative, just like slow and slower.
+  lemma: langsam
+  target: langsamer
+  sentence: Können Sie bitte etwas langsamer sprechen?
+  sentenceTranslation: Could you please speak a bit more slowly?
+  hint: (more slowly)
+  grammarTags:
+    - adverb
+    - comparative
+- id: german-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: greetings
+  cardType: recognition
+  prompt: Wie geht es Ihnen?
+  answer: How are you?
+  explanation: Literally how goes it to you. With friends say Wie geht's or Wie geht es dir.
+  lemma: Wie geht es Ihnen?
+  target: Wie geht es Ihnen?
+  sentence: Guten Tag, Herr Klein, wie geht es Ihnen?
+  sentenceTranslation: Hello, Mr. Klein, how are you?
+  acceptedAnswers:
+    - How are you doing?
+  hint: (formal)
+  grammarTags:
+    - phrase
+    - formal
+    - dative
+- id: german-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: shopping
+  cardType: recognition
+  prompt: Kann ich mit Karte zahlen?
+  answer: Can I pay by card?
+  explanation: Ask first, because some small shops and cafes in Germany still prefer cash.
+  lemma: Kann ich mit Karte zahlen?
+  target: Kann ich mit Karte zahlen?
+  sentence: Kann ich hier mit Karte zahlen?
+  sentenceTranslation: Can I pay by card here?
+  acceptedAnswers:
+    - Can I pay with a card?
+  grammarTags:
+    - phrase
+    - question
+- id: german-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: health-help
+  cardType: production
+  prompt: I don't speak German
+  answer: Ich spreche kein Deutsch
+  explanation: Kein negates a noun. For only a little say Ich spreche nur ein bisschen Deutsch.
+  lemma: Ich spreche kein Deutsch
+  target: Ich spreche kein Deutsch
+  sentence: Tut mir leid, ich spreche kein Deutsch.
+  sentenceTranslation: I'm sorry, I don't speak German.
+  acceptedAnswers:
+    - Ich kann kein Deutsch
+  grammarTags:
+    - phrase
+    - negation
+- id: german-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: greetings
+  cardType: cloze
+  prompt: Woher ___ du denn, Maria?
+  answer: kommst
+  explanation: Woher asks for origin. The du form of regular verbs ends in -st.
+  lemma: kommen
+  target: kommst
+  sentence: Woher kommst du denn, Maria?
+  sentenceTranslation: Where do you come from, Maria?
+  hint: (to come)
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: health-help
+  cardType: recognition
+  prompt: Tut mir leid
+  answer: I'm sorry
+  explanation: Stronger and more personal than Entschuldigung. The full form is Es tut mir leid.
+  lemma: Tut mir leid
+  target: Tut mir leid
+  sentence: Tut mir leid, ich habe keine Zeit.
+  sentenceTranslation: I'm sorry, I don't have time.
+  acceptedAnswers:
+    - sorry
+  grammarTags:
+    - phrase
+- id: german-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: food-dining
+  cardType: recognition
+  prompt: Die Rechnung, bitte
+  answer: The bill, please
+  explanation: You can also just say Zahlen, bitte to the server.
+  lemma: Die Rechnung, bitte
+  target: Die Rechnung, bitte
+  sentence: Die Rechnung, bitte, wir möchten zahlen.
+  sentenceTranslation: The bill, please, we would like to pay.
+  acceptedAnswers:
+    - The check, please
+  grammarTags:
+    - phrase
+- id: german-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: greetings
+  cardType: production
+  prompt: goodbye
+  answer: auf Wiedersehen
+  explanation: Literally until seeing again. On the phone people say auf Wiederhören.
+  lemma: auf Wiedersehen
+  target: auf Wiedersehen
+  sentence: Vielen Dank und auf Wiedersehen!
+  sentenceTranslation: Thank you very much and goodbye!
+  acceptedAnswers:
+    - Wiedersehen
+  hint: (formal)
+  grammarTags:
+    - phrase
+    - formal
+- id: german-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: time-numbers
+  cardType: recognition
+  prompt: Wie spät ist es?
+  answer: What time is it?
+  explanation: Literally how late is it. Wie viel Uhr ist es means the same.
+  lemma: Wie spät ist es?
+  target: Wie spät ist es?
+  sentence: Entschuldigung, wie spät ist es jetzt?
+  sentenceTranslation: Excuse me, what time is it now?
+  acceptedAnswers:
+    - What's the time?
+  grammarTags:
+    - phrase
+    - question
+- id: german-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: health-help
+  cardType: cloze
+  prompt: Ich brauche schnell ___, bitte!
+  answer: Hilfe
+  explanation: In an emergency shout Hilfe on its own. The emergency number is 112.
+  lemma: Hilfe
+  target: Hilfe
+  sentence: Ich brauche schnell Hilfe, bitte!
+  sentenceTranslation: I need help quickly, please!
+  hint: (help)
+  grammarTags:
+    - noun
+    - feminine
+- id: german-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: greetings
+  cardType: recognition
+  prompt: Freut mich
+  answer: Nice to meet you
+  explanation: Short for Es freut mich, literally it pleases me.
+  lemma: Freut mich
+  target: Freut mich
+  sentence: Hallo, ich bin Tom. Freut mich!
+  sentenceTranslation: Hi, I'm Tom. Nice to meet you!
+  acceptedAnswers:
+    - Pleased to meet you
+  grammarTags:
+    - phrase
+- id: german-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: travel
+  cardType: recognition
+  prompt: Ich möchte nach Berlin
+  answer: I would like to go to Berlin
+  explanation: Use nach for cities and most countries. The verb fahren is often left out.
+  lemma: Ich möchte nach Berlin
+  target: Ich möchte nach Berlin
+  sentence: Ich möchte nach Berlin fahren.
+  sentenceTranslation: I would like to go to Berlin.
+  acceptedAnswers:
+    - I want to go to Berlin
+  grammarTags:
+    - phrase
+    - modal
+- id: german-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: production
+  prompt: see you later
+  answer: bis später
+  explanation: Bis means until. Swap in bis morgen or bis bald as needed.
+  lemma: bis später
+  target: bis später
+  sentence: Ich gehe jetzt, bis später!
+  sentenceTranslation: I'm going now, see you later!
+  acceptedAnswers:
+    - bis nachher
+    - bis dann
+  grammarTags:
+    - phrase
+    - informal
+- id: german-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: health-help
+  cardType: recognition
+  prompt: Wie bitte?
+  answer: Pardon?
+  explanation: The polite way to ask someone to repeat. A bare Was sounds rude.
+  lemma: Wie bitte?
+  target: Wie bitte?
+  sentence: Wie bitte? Ich höre Sie nicht.
+  sentenceTranslation: Pardon? I can't hear you.
+  acceptedAnswers:
+    - Sorry?
+    - What did you say?
+    - Excuse me?
+  grammarTags:
+    - phrase
+- id: german-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: shopping
+  cardType: cloze
+  prompt: Guten Tag, ich ___ eine warme Jacke.
+  answer: suche
+  explanation: Suchen takes a direct object, with no word for for.
+  lemma: suchen
+  target: suche
+  sentence: Guten Tag, ich suche eine warme Jacke.
+  sentenceTranslation: Hello, I'm looking for a warm jacket.
+  hint: (to look for)
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: greetings
+  cardType: recognition
+  prompt: Gute Nacht
+  answer: good night
+  explanation: Only said at bedtime. Use Guten Abend when you arrive in the evening.
+  lemma: Gute Nacht
+  target: Gute Nacht
+  sentence: Gute Nacht, schlaf gut!
+  sentenceTranslation: Good night, sleep well!
+  grammarTags:
+    - phrase
+- id: german-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: food-dining
+  cardType: recognition
+  prompt: Guten Appetit
+  answer: enjoy your meal
+  explanation: Said before eating. The usual reply is Danke, gleichfalls.
+  lemma: Guten Appetit
+  target: Guten Appetit
+  sentence: Das Essen ist da, guten Appetit!
+  sentenceTranslation: The food is here, enjoy your meal!
+  acceptedAnswers:
+    - bon appetit
+  grammarTags:
+    - phrase
+- id: german-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: health-help
+  cardType: production
+  prompt: I need a doctor
+  answer: Ich brauche einen Arzt
+  explanation: Brauchen takes the accusative, so ein becomes einen.
+  lemma: Ich brauche einen Arzt
+  target: Ich brauche einen Arzt
+  sentence: Bitte helfen Sie mir, ich brauche einen Arzt!
+  sentenceTranslation: Please help me, I need a doctor!
+  acceptedAnswers:
+    - Ich brauche eine Ärztin
+  grammarTags:
+    - phrase
+    - accusative
+- id: german-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: work-study
+  cardType: recognition
+  prompt: Was bedeutet das?
+  answer: What does that mean?
+  explanation: Handy for learning. Was heißt das is just as common.
+  lemma: Was bedeutet das?
+  target: Was bedeutet das?
+  sentence: Was bedeutet das Wort auf Englisch?
+  sentenceTranslation: What does the word mean in English?
+  acceptedAnswers:
+    - What does this mean?
+  grammarTags:
+    - phrase
+    - question
+- id: german-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: greetings
+  cardType: cloze
+  prompt: Ich ___ jetzt in Deutschland.
+  answer: lebe
+  explanation: Leben is about life in general. For an address wohnen is more usual.
+  lemma: leben
+  target: lebe
+  sentence: Ich lebe jetzt in Deutschland.
+  sentenceTranslation: I live in Germany now.
+  acceptedAnswers:
+    - wohne
+  hint: (to live)
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: health-help
+  cardType: recognition
+  prompt: Kein Problem
+  answer: no problem
+  explanation: A relaxed answer to thanks or an apology.
+  lemma: Kein Problem
+  target: Kein Problem
+  sentence: Kein Problem, ich habe Zeit.
+  sentenceTranslation: No problem, I have time.
+  acceptedAnswers:
+    - no worries
+  grammarTags:
+    - phrase
+    - negation
+- id: german-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: travel
+  cardType: recognition
+  prompt: Ist hier frei?
+  answer: Is this seat free?
+  explanation: Ask this before you sit down on a train or at a shared table.
+  lemma: Ist hier frei?
+  target: Ist hier frei?
+  sentence: Entschuldigung, ist hier noch frei?
+  sentenceTranslation: Excuse me, is this seat still free?
+  acceptedAnswers:
+    - Is this place free?
+    - Is it free here?
+  grammarTags:
+    - phrase
+    - question
+- id: german-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: greetings
+  cardType: production
+  prompt: good evening
+  answer: Guten Abend
+  explanation: Used from about six in the evening when arriving, not when leaving.
+  lemma: Guten Abend
+  target: Guten Abend
+  sentence: Guten Abend, wir haben einen Tisch reserviert.
+  sentenceTranslation: Good evening, we have reserved a table.
+  grammarTags:
+    - phrase
+- id: german-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: opinions
+  cardType: recognition
+  prompt: genau
+  answer: exactly
+  explanation: Germans say this constantly to agree with someone.
+  lemma: genau
+  target: genau
+  sentence: Genau, das ist meine Tasche.
+  sentenceTranslation: Exactly, that is my bag.
+  acceptedAnswers:
+    - right
+    - that's right
+  grammarTags:
+    - adverb
+- id: german-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: work-study
+  cardType: cloze
+  prompt: ___ Sie auch Englisch?
+  answer: Sprechen
+  explanation: In yes or no questions the verb comes first.
+  lemma: sprechen
+  target: Sprechen
+  sentence: Sprechen Sie auch Englisch?
+  sentenceTranslation: Do you also speak English?
+  hint: (to speak)
+  grammarTags:
+    - verb
+    - present
+    - formal
+- id: german-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: greetings
+  cardType: recognition
+  prompt: Alles klar
+  answer: all right
+  explanation: Confirms that you understood. As a question it means is everything okay.
+  lemma: Alles klar
+  target: Alles klar
+  sentence: Alles klar, wir sehen uns morgen.
+  sentenceTranslation: All right, see you tomorrow.
+  acceptedAnswers:
+    - got it
+    - okay
+  grammarTags:
+    - phrase
+    - informal
+- id: german-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: daily-routine
+  cardType: production
+  prompt: I
+  answer: ich
+  explanation: Only capitalized at the start of a sentence, unlike English I.
+  lemma: ich
+  target: ich
+  sentence: Ich bin heute zu Hause.
+  sentenceTranslation: I am at home today.
+  grammarTags:
+    - pronoun
+    - nominative
+- id: german-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: connectors
+  cardType: recognition
+  prompt: und
+  answer: and
+  explanation: Und does not change the word order of the clause after it.
+  lemma: und
+  target: und
+  sentence: Mein Bruder und ich spielen Fußball.
+  sentenceTranslation: My brother and I play soccer.
+  grammarTags:
+    - conjunction
+- id: german-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wir ___ heute sehr müde.
+  answer: sind
+  explanation: The present forms are ich bin, du bist, er ist, wir sind, ihr seid, sie sind.
+  lemma: sein
+  target: sind
+  sentence: Wir sind heute sehr müde.
+  sentenceTranslation: We are very tired today.
+  hint: (to be)
+  grammarTags:
+    - verb
+    - irregular
+    - present
+- id: german-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: shopping
+  cardType: production
+  prompt: to have
+  answer: haben
+  explanation: Du hast and er hat lose the b. The object is in the accusative.
+  lemma: haben
+  target: haben
+  sentence: Wir haben ein kleines Auto.
+  sentenceTranslation: We have a small car.
+  grammarTags:
+    - verb
+    - irregular
+- id: german-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: daily-routine
+  cardType: recognition
+  prompt: nicht
+  answer: not
+  explanation: Nicht negates verbs, adjectives and specific nouns. Use kein for ein nouns.
+  lemma: nicht
+  target: nicht
+  sentence: Das ist nicht mein Schlüssel.
+  sentenceTranslation: That is not my key.
+  grammarTags:
+    - negation
+- id: german-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: daily-routine
+  cardType: cloze
+  prompt: Meine Eltern haben ein ___ mit Garten.
+  answer: Haus
+  explanation: The noun is das Haus and the plural is die Häuser.
+  lemma: Haus
+  target: Haus
+  sentence: Meine Eltern haben ein Haus mit Garten.
+  sentenceTranslation: My parents have a house with a garden.
+  hint: (house)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: work-study
+  cardType: recognition
+  prompt: du
+  answer: you
+  explanation: For friends, family, children and most fellow students.
+  lemma: du
+  target: du
+  sentence: Bist du neu in der Klasse?
+  sentenceTranslation: Are you new in the class?
+  hint: (one person)
+  grammarTags:
+    - pronoun
+    - informal
+- id: german-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: food-dining
+  cardType: recognition
+  prompt: das Wasser
+  answer: water
+  explanation: In restaurants you will be asked if you want it mit or ohne Kohlensäure.
+  lemma: Wasser
+  target: das Wasser
+  sentence: Das Wasser ist sehr kalt.
+  sentenceTranslation: The water is very cold.
+  acceptedAnswers:
+    - the water
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: time-numbers
+  cardType: production
+  prompt: today
+  answer: heute
+  explanation: When heute opens the sentence, the verb still comes second.
+  lemma: heute
+  target: heute
+  sentence: Heute habe ich keinen Kurs.
+  sentenceTranslation: I don't have a class today.
+  grammarTags:
+    - adverb
+- id: german-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: connectors
+  cardType: cloze
+  prompt: Die Wohnung ist klein, ___ schön.
+  answer: aber
+  explanation: Put a comma before aber. The word order stays normal.
+  lemma: aber
+  target: aber
+  sentence: Die Wohnung ist klein, aber schön.
+  sentenceTranslation: The apartment is small but nice.
+  hint: (but)
+  grammarTags:
+    - conjunction
+- id: german-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: daily-routine
+  cardType: recognition
+  prompt: gehen
+  answer: to go
+  explanation: Gehen usually implies going on foot. Use fahren for vehicles.
+  lemma: gehen
+  target: gehen
+  sentence: Wir gehen heute in den Park.
+  sentenceTranslation: We are going to the park today.
+  acceptedAnswers:
+    - to walk
+    - go
+    - walk
+  grammarTags:
+    - verb
+- id: german-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: opinions
+  cardType: recognition
+  prompt: gut
+  answer: good
+  explanation: It is both good and well, so du kochst gut is correct.
+  lemma: gut
+  target: gut
+  sentence: Der Kaffee hier ist gut.
+  sentenceTranslation: The coffee here is good.
+  acceptedAnswers:
+    - well
+  grammarTags:
+    - adjective
+- id: german-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: food-dining
+  cardType: cloze
+  prompt: Mein Sohn ___ gern Nudeln.
+  answer: isst
+  explanation: The vowel changes from e to i in du isst and er isst.
+  lemma: essen
+  target: isst
+  sentence: Mein Sohn isst gern Nudeln.
+  sentenceTranslation: My son likes eating pasta.
+  hint: (to eat)
+  grammarTags:
+    - verb
+    - stem-change
+    - present
+- id: german-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: travel
+  cardType: recognition
+  prompt: hier
+  answer: here
+  explanation: The opposite is dort or da.
+  lemma: hier
+  target: hier
+  sentence: Wir bleiben zwei Tage hier.
+  sentenceTranslation: We are staying here for two days.
+  grammarTags:
+    - adverb
+- id: german-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: work-study
+  cardType: production
+  prompt: the question
+  answer: die Frage
+  explanation: Ask a question is eine Frage stellen. The plural is die Fragen.
+  lemma: Frage
+  target: die Frage
+  sentence: Die Frage ist sehr einfach.
+  sentenceTranslation: The question is very easy.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: time-numbers
+  cardType: recognition
+  prompt: jetzt
+  answer: now
+  explanation: Placed after the verb, or first with the verb right behind it.
+  lemma: jetzt
+  target: jetzt
+  sentence: Ich muss jetzt zur Arbeit.
+  sentenceTranslation: I have to go to work now.
+  grammarTags:
+    - adverb
+- id: german-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: daily-routine
+  cardType: recognition
+  prompt: die Frau
+  answer: woman
+  explanation: Meine Frau means my wife. Before a surname Frau is Ms. or Mrs.
+  lemma: Frau
+  target: die Frau
+  sentence: Die Frau wartet auf den Bus.
+  sentenceTranslation: The woman is waiting for the bus.
+  acceptedAnswers:
+    - wife
+    - the woman
+    - the wife
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: opinions
+  cardType: recognition
+  prompt: sehr
+  answer: very
+  explanation: With verbs it means very much, as in Danke sehr.
+  lemma: sehr
+  target: sehr
+  sentence: Dein Deutsch ist sehr gut.
+  sentenceTranslation: Your German is very good.
+  grammarTags:
+    - adverb
+- id: german-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: daily-routine
+  cardType: cloze
+  prompt: Was ___ du heute Abend?
+  answer: machst
+  explanation: Machen covers both to do and to make.
+  lemma: machen
+  target: machst
+  sentence: Was machst du heute Abend?
+  sentenceTranslation: What are you doing this evening?
+  hint: (to do)
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: shopping
+  cardType: cloze
+  prompt: Meine Tochter ___ ein neues Handy.
+  answer: will
+  explanation: A false friend. Will is from wollen and is not the English future.
+  lemma: wollen
+  target: will
+  sentence: Meine Tochter will ein neues Handy.
+  sentenceTranslation: My daughter wants a new phone.
+  hint: (to want)
+  grammarTags:
+    - verb
+    - modal
+    - present
+- id: german-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: daily-routine
+  cardType: production
+  prompt: the man, husband
+  answer: der Mann
+  explanation: Mein Mann means my husband. The plural is die Männer.
+  lemma: Mann
+  target: der Mann
+  sentence: Der Mann dort ist mein Lehrer.
+  sentenceTranslation: The man there is my teacher.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: time-numbers
+  cardType: recognition
+  prompt: der Tag
+  answer: day
+  explanation: The plural is die Tage. All the weekdays are masculine too.
+  lemma: Tag
+  target: der Tag
+  sentence: Der Tag hat vierundzwanzig Stunden.
+  sentenceTranslation: The day has twenty-four hours.
+  acceptedAnswers:
+    - the day
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: daily-routine
+  cardType: production
+  prompt: the child
+  answer: das Kind
+  explanation: Neuter for boys and girls alike. The plural is die Kinder.
+  lemma: Kind
+  target: das Kind
+  sentence: Das Kind spielt im Garten.
+  sentenceTranslation: The child is playing in the garden.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: connectors
+  cardType: recognition
+  prompt: oder
+  answer: or
+  explanation: At the end of a sentence oder works like right as a tag question.
+  lemma: oder
+  target: oder
+  sentence: Möchtest du Tee oder Kaffee?
+  sentenceTranslation: Would you like tea or coffee?
+  grammarTags:
+    - conjunction
+- id: german-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: travel
+  cardType: production
+  prompt: the car
+  answer: das Auto
+  explanation: The plural is die Autos. Many borrowed words add -s.
+  lemma: Auto
+  target: das Auto
+  sentence: Das Auto steht vor dem Haus.
+  sentenceTranslation: The car is in front of the house.
+  acceptedAnswers:
+    - der Wagen
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: health-help
+  cardType: cloze
+  prompt: ___ du mir bitte helfen?
+  answer: Kannst
+  explanation: The singular forms have a, as in ich kann, du kannst and er kann.
+  lemma: können
+  target: Kannst
+  sentence: Kannst du mir bitte helfen?
+  sentenceTranslation: Can you please help me?
+  hint: (can)
+  grammarTags:
+    - verb
+    - modal
+    - present
+- id: german-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: greetings
+  cardType: recognition
+  prompt: der Freund
+  answer: friend
+  explanation: Mein Freund often means boyfriend. Ein Freund von mir is clearly just a friend.
+  lemma: Freund
+  target: der Freund
+  sentence: Der Freund von Lisa heißt Max.
+  sentenceTranslation: Lisa's boyfriend is called Max.
+  acceptedAnswers:
+    - boyfriend
+    - the friend
+    - the boyfriend
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: shopping
+  cardType: recognition
+  prompt: kaufen
+  answer: to buy
+  explanation: After möchte the infinitive goes to the end.
+  lemma: kaufen
+  target: kaufen
+  sentence: Ich möchte einen Apfel kaufen.
+  sentenceTranslation: I would like to buy an apple.
+  acceptedAnswers:
+    - buy
+  grammarTags:
+    - verb
+- id: german-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: time-numbers
+  cardType: cloze
+  prompt: Der Kurs beginnt um neun ___.
+  answer: Uhr
+  explanation: Uhr stays singular when telling time. Die Uhr is also a clock or watch.
+  lemma: Uhr
+  target: Uhr
+  sentence: Der Kurs beginnt um neun Uhr.
+  sentenceTranslation: The class starts at nine o'clock.
+  hint: (o'clock)
+  grammarTags:
+    - noun
+    - feminine
+    - time
+- id: german-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: daily-routine
+  cardType: recognition
+  prompt: wohnen
+  answer: to live
+  explanation: Use it for your home address. Leben is living in a wider sense.
+  lemma: wohnen
+  target: wohnen
+  sentence: Wir wohnen in einer kleinen Stadt.
+  sentenceTranslation: We live in a small town.
+  acceptedAnswers:
+    - to reside
+    - live
+    - reside
+  grammarTags:
+    - verb
+- id: german-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: food-dining
+  cardType: production
+  prompt: to drink
+  answer: trinken
+  explanation: Regular in the present, so er trinkt.
+  lemma: trinken
+  target: trinken
+  sentence: Ich möchte etwas trinken.
+  sentenceTranslation: I would like to drink something.
+  grammarTags:
+    - verb
+- id: german-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: work-study
+  cardType: recognition
+  prompt: die Arbeit
+  answer: work
+  explanation: Zur Arbeit gehen is going to work, bei der Arbeit is being at work.
+  lemma: Arbeit
+  target: die Arbeit
+  sentence: Die Arbeit macht mir Spaß.
+  sentenceTranslation: I enjoy my work.
+  acceptedAnswers:
+    - job
+    - the work
+    - the job
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: travel
+  cardType: cloze
+  prompt: Mein Vater ___ mit dem Bus.
+  answer: fährt
+  explanation: A becomes ä in du fährst and er fährt. Use mit for the vehicle.
+  lemma: fahren
+  target: fährt
+  sentence: Mein Vater fährt mit dem Bus.
+  sentenceTranslation: My father goes by bus.
+  hint: (to go by vehicle)
+  grammarTags:
+    - verb
+    - stem-change
+    - present
+- id: german-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: health-help
+  cardType: recognition
+  prompt: krank
+  answer: sick
+  explanation: The opposite is gesund.
+  lemma: krank
+  target: krank
+  sentence: Mein Kollege ist heute krank.
+  sentenceTranslation: My colleague is sick today.
+  acceptedAnswers:
+    - ill
+  grammarTags:
+    - adjective
+- id: german-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: opinions
+  cardType: recognition
+  prompt: schön
+  answer: beautiful
+  explanation: Do not confuse it with schon, which means already.
+  lemma: schön
+  target: schön
+  sentence: Das Wetter ist heute schön.
+  sentenceTranslation: The weather is nice today.
+  acceptedAnswers:
+    - nice
+    - lovely
+  grammarTags:
+    - adjective
+- id: german-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: daily-routine
+  cardType: production
+  prompt: the mother
+  answer: die Mutter
+  explanation: The plural is die Mütter. Children say Mama.
+  lemma: Mutter
+  target: die Mutter
+  sentence: Die Mutter liest ein Buch.
+  sentenceTranslation: The mother is reading a book.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: connectors
+  cardType: cloze
+  prompt: Ich wohne ___ zwei Freunden zusammen.
+  answer: mit
+  explanation: Mit always takes the dative, so Freunde becomes Freunden.
+  lemma: mit
+  target: mit
+  sentence: Ich wohne mit zwei Freunden zusammen.
+  sentenceTranslation: I live together with two friends.
+  hint: (with)
+  grammarTags:
+    - preposition
+    - dative
+- id: german-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: daily-routine
+  cardType: recognition
+  prompt: der Vater
+  answer: father
+  explanation: The plural is die Väter. Children say Papa.
+  lemma: Vater
+  target: der Vater
+  sentence: Der Vater kocht heute Abend.
+  sentenceTranslation: The father is cooking tonight.
+  acceptedAnswers:
+    - the father
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: food-dining
+  cardType: recognition
+  prompt: das Brot
+  answer: bread
+  explanation: Ein Brot can be a loaf or an open sandwich.
+  lemma: Brot
+  target: das Brot
+  sentence: Das Brot ist noch warm.
+  sentenceTranslation: The bread is still warm.
+  acceptedAnswers:
+    - the bread
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: work-study
+  cardType: recognition
+  prompt: arbeiten
+  answer: to work
+  explanation: Stems ending in t add an extra e, so er arbeitet.
+  lemma: arbeiten
+  target: arbeiten
+  sentence: Meine Schwester arbeitet in einem Hotel.
+  sentenceTranslation: My sister works in a hotel.
+  acceptedAnswers:
+    - work
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: travel
+  cardType: production
+  prompt: the city, town
+  answer: die Stadt
+  explanation: The plural is die Städte. In die Stadt gehen means going into town.
+  lemma: Stadt
+  target: die Stadt
+  sentence: Die Stadt ist alt und schön.
+  sentenceTranslation: The city is old and beautiful.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: time-numbers
+  cardType: recognition
+  prompt: morgen
+  answer: tomorrow
+  explanation: Lowercase morgen is tomorrow. Capital Morgen is morning.
+  lemma: morgen
+  target: morgen
+  sentence: Morgen fahren wir nach Hamburg.
+  sentenceTranslation: Tomorrow we are going to Hamburg.
+  hint: (lowercase)
+  grammarTags:
+    - adverb
+- id: german-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: shopping
+  cardType: recognition
+  prompt: das Geld
+  answer: money
+  explanation: Kein Geld haben means to have no money.
+  lemma: Geld
+  target: das Geld
+  sentence: Das Geld ist in meiner Tasche.
+  sentenceTranslation: The money is in my bag.
+  acceptedAnswers:
+    - the money
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: food-dining
+  cardType: cloze
+  prompt: Wir ___ bitte einen Tisch am Fenster.
+  answer: möchten
+  explanation: More polite than wollen when asking for something.
+  lemma: möchten
+  target: möchten
+  sentence: Wir möchten bitte einen Tisch am Fenster.
+  sentenceTranslation: We would like a table by the window, please.
+  acceptedAnswers:
+    - hätten gern
+  hint: (would like)
+  grammarTags:
+    - verb
+    - modal
+    - polite
+- id: german-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: daily-routine
+  cardType: recognition
+  prompt: sie
+  answer: she
+  explanation: The verb tells you which one. Sie kommt is she, sie kommen is they.
+  lemma: sie
+  target: sie
+  sentence: Sie kommt aus Spanien.
+  sentenceTranslation: She comes from Spain.
+  acceptedAnswers:
+    - they
+  grammarTags:
+    - pronoun
+- id: german-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: health-help
+  cardType: recognition
+  prompt: müde
+  answer: tired
+  explanation: Add sehr or zu to make it stronger.
+  lemma: müde
+  target: müde
+  sentence: Ich bin müde und gehe ins Bett.
+  sentenceTranslation: I am tired and going to bed.
+  grammarTags:
+    - adjective
+- id: german-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: connectors
+  cardType: production
+  prompt: only
+  answer: nur
+  explanation: Nur limits an amount. For only in time, as in only at eight, use erst.
+  lemma: nur
+  target: nur
+  sentence: Ich habe nur fünf Euro.
+  sentenceTranslation: I only have five euros.
+  acceptedAnswers:
+    - bloß
+  grammarTags:
+    - adverb
+- id: german-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: daily-routine
+  cardType: cloze
+  prompt: Das Baby ___ noch.
+  answer: schläft
+  explanation: A becomes ä in du schläfst and er schläft.
+  lemma: schlafen
+  target: schläft
+  sentence: Das Baby schläft noch.
+  sentenceTranslation: The baby is still sleeping.
+  hint: (to sleep)
+  grammarTags:
+    - verb
+    - stem-change
+    - present
+- id: german-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: work-study
+  cardType: recognition
+  prompt: lernen
+  answer: to learn
+  explanation: Lernen is studying for a class. Studieren is being at university.
+  lemma: lernen
+  target: lernen
+  sentence: Wir lernen jeden Tag Deutsch.
+  sentenceTranslation: We study German every day.
+  acceptedAnswers:
+    - to study
+    - learn
+    - study
+  grammarTags:
+    - verb
+- id: german-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: travel
+  cardType: recognition
+  prompt: die Straße
+  answer: street
+  explanation: In addresses it is often shortened to Str.
+  lemma: Straße
+  target: die Straße
+  sentence: Die Straße ist sehr lang.
+  sentenceTranslation: The street is very long.
+  acceptedAnswers:
+    - road
+    - the street
+    - the road
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: time-numbers
+  cardType: cloze
+  prompt: Ich habe ___ Kinder, Mia und Ben.
+  answer: zwei
+  explanation: On the phone people say zwo so it is not confused with drei.
+  lemma: zwei
+  target: zwei
+  sentence: Ich habe zwei Kinder, Mia und Ben.
+  sentenceTranslation: I have two children, Mia and Ben.
+  hint: (two)
+  grammarTags:
+    - number
+- id: german-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: opinions
+  cardType: recognition
+  prompt: ja
+  answer: "yes"
+  explanation: To contradict a negative question say doch instead.
+  lemma: ja
+  target: ja
+  sentence: Ja, das ist richtig.
+  sentenceTranslation: Yes, that is right.
+  grammarTags:
+    - particle
+- id: german-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: shopping
+  cardType: production
+  prompt: big, tall
+  answer: groß
+  explanation: Used for size and for a person's height.
+  lemma: groß
+  target: groß
+  sentence: Die Schuhe sind zu groß.
+  sentenceTranslation: The shoes are too big.
+  grammarTags:
+    - adjective
+- id: german-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: daily-routine
+  cardType: recognition
+  prompt: er
+  answer: he
+  explanation: Er also stands for any masculine noun, so it can mean it.
+  lemma: er
+  target: er
+  sentence: Er wohnt in Köln.
+  sentenceTranslation: He lives in Cologne.
+  grammarTags:
+    - pronoun
+    - nominative
+- id: german-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: food-dining
+  cardType: recognition
+  prompt: der Kaffee
+  answer: coffee
+  explanation: To order one say einen Kaffee, bitte.
+  lemma: Kaffee
+  target: der Kaffee
+  sentence: Der Kaffee ist sehr heiß.
+  sentenceTranslation: The coffee is very hot.
+  acceptedAnswers:
+    - the coffee
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: daily-routine
+  cardType: cloze
+  prompt: Die Kinder spielen ___ Garten.
+  answer: im
+  explanation: Im is short for in dem. Location with in takes the dative.
+  lemma: in
+  target: im
+  sentence: Die Kinder spielen im Garten.
+  sentenceTranslation: The children are playing in the garden.
+  hint: (in the)
+  grammarTags:
+    - preposition
+    - dative
+- id: german-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: travel
+  cardType: recognition
+  prompt: klein
+  answer: small
+  explanation: The opposite of groß. It is also used for short people.
+  lemma: klein
+  target: klein
+  sentence: Das Zimmer ist klein, aber sauber.
+  sentenceTranslation: The room is small but clean.
+  acceptedAnswers:
+    - short
+  grammarTags:
+    - adjective
+- id: german-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: work-study
+  cardType: cloze
+  prompt: Ich ___ die Antwort nicht.
+  answer: weiß
+  explanation: Wissen is knowing a fact. Kennen is being familiar with someone or something.
+  lemma: wissen
+  target: weiß
+  sentence: Ich weiß die Antwort nicht.
+  sentenceTranslation: I don't know the answer.
+  hint: (to know a fact)
+  grammarTags:
+    - verb
+    - irregular
+    - present
+- id: german-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: connectors
+  cardType: cloze
+  prompt: Ich bleibe zu Hause, ___ ich bin krank.
+  answer: denn
+  explanation: After denn the verb stays in second place. After weil it goes to the end.
+  lemma: denn
+  target: denn
+  sentence: Ich bleibe zu Hause, denn ich bin krank.
+  sentenceTranslation: I'm staying home because I am sick.
+  hint: (because)
+  grammarTags:
+    - conjunction
+- id: german-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: work-study
+  cardType: recognition
+  prompt: die Schule
+  answer: school
+  explanation: Zur Schule gehen is going to school. The plural is die Schulen.
+  lemma: Schule
+  target: die Schule
+  sentence: Die Schule beginnt um acht Uhr.
+  sentenceTranslation: School starts at eight o'clock.
+  acceptedAnswers:
+    - the school
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: time-numbers
+  cardType: production
+  prompt: yesterday
+  answer: gestern
+  explanation: Often used with war or hatte for simple past statements.
+  lemma: gestern
+  target: gestern
+  sentence: Gestern war ich im Kino.
+  sentenceTranslation: Yesterday I was at the movies.
+  grammarTags:
+    - adverb
+- id: german-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: food-dining
+  cardType: recognition
+  prompt: das Essen
+  answer: food
+  explanation: A noun made from the verb essen, so it is neuter.
+  lemma: Essen
+  target: das Essen
+  sentence: Das Essen schmeckt sehr gut.
+  sentenceTranslation: The food tastes very good.
+  acceptedAnswers:
+    - meal
+    - the food
+    - the meal
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: travel
+  cardType: cloze
+  prompt: Er ___ heute den Bus.
+  answer: nimmt
+  explanation: The spelling changes too. Ich nehme, du nimmst, er nimmt.
+  lemma: nehmen
+  target: nimmt
+  sentence: Er nimmt heute den Bus.
+  sentenceTranslation: He is taking the bus today.
+  hint: (to take)
+  grammarTags:
+    - verb
+    - stem-change
+    - present
+- id: german-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: daily-routine
+  cardType: recognition
+  prompt: wir
+  answer: we
+  explanation: The wir form of the verb looks just like the infinitive.
+  lemma: wir
+  target: wir
+  sentence: Wir kochen am Sonntag zusammen.
+  sentenceTranslation: We cook together on Sunday.
+  grammarTags:
+    - pronoun
+    - nominative
+- id: german-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: shopping
+  cardType: recognition
+  prompt: teuer
+  answer: expensive
+  explanation: With an ending the e drops, as in ein teures Auto.
+  lemma: teuer
+  target: teuer
+  sentence: Die Jacke ist mir zu teuer.
+  sentenceTranslation: The jacket is too expensive for me.
+  grammarTags:
+    - adjective
+- id: german-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: health-help
+  cardType: recognition
+  prompt: der Arzt
+  answer: doctor
+  explanation: A female doctor is die Ärztin. Zum Arzt gehen is going to the doctor.
+  lemma: Arzt
+  target: der Arzt
+  sentence: Der Arzt hat heute keine Zeit.
+  sentenceTranslation: The doctor has no time today.
+  acceptedAnswers:
+    - physician
+    - the doctor
+    - the physician
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: opinions
+  cardType: cloze
+  prompt: Ich lese ___ am Abend.
+  answer: gern
+  explanation: Verb plus gern means you like doing something.
+  lemma: gern
+  target: gern
+  sentence: Ich lese gern am Abend.
+  sentenceTranslation: I like reading in the evening.
+  acceptedAnswers:
+    - gerne
+  hint: (shows that you like doing it)
+  grammarTags:
+    - adverb
+- id: german-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: time-numbers
+  cardType: recognition
+  prompt: die Zeit
+  answer: time
+  explanation: Hast du Zeit means are you free. For counting times use Mal.
+  lemma: Zeit
+  target: die Zeit
+  sentence: Die Zeit ist leider zu kurz.
+  sentenceTranslation: The time is unfortunately too short.
+  acceptedAnswers:
+    - the time
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: greetings
+  cardType: cloze
+  prompt: Wie ist ___, bitte?
+  answer: Ihr Name
+  explanation: Ihr with a capital is the formal your.
+  lemma: Name
+  target: Ihr Name
+  sentence: Wie ist Ihr Name, bitte?
+  sentenceTranslation: What is your name, please?
+  hint: (your name, formal)
+  grammarTags:
+    - noun
+    - masculine
+    - possessive
+- id: german-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: daily-routine
+  cardType: recognition
+  prompt: die Wohnung
+  answer: apartment
+  explanation: Related to wohnen. The plural is die Wohnungen.
+  lemma: Wohnung
+  target: die Wohnung
+  sentence: Die Wohnung hat drei Zimmer.
+  sentenceTranslation: The apartment has three rooms.
+  acceptedAnswers:
+    - flat
+    - the apartment
+    - the flat
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: work-study
+  cardType: production
+  prompt: the book
+  answer: das Buch
+  explanation: The plural is die Bücher.
+  lemma: Buch
+  target: das Buch
+  sentence: Das Buch liegt auf dem Tisch.
+  sentenceTranslation: The book is lying on the table.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: connectors
+  cardType: recognition
+  prompt: auch
+  answer: also
+  explanation: It usually comes right after the verb, not at the end as in English.
+  lemma: auch
+  target: auch
+  sentence: Ich komme auch aus Italien.
+  sentenceTranslation: I also come from Italy.
+  acceptedAnswers:
+    - too
+    - as well
+  grammarTags:
+    - adverb
+- id: german-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: food-dining
+  cardType: cloze
+  prompt: Ich esse jeden Tag ___.
+  answer: einen Apfel
+  explanation: Masculine ein becomes einen in the accusative. The plural is die Äpfel.
+  lemma: Apfel
+  target: einen Apfel
+  sentence: Ich esse jeden Tag einen Apfel.
+  sentenceTranslation: I eat an apple every day.
+  hint: (an apple)
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+- id: german-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: travel
+  cardType: recognition
+  prompt: links
+  answer: left
+  explanation: Nach links means to the left with movement.
+  lemma: links
+  target: links
+  sentence: Die Post ist gleich links.
+  sentenceTranslation: The post office is just on the left.
+  acceptedAnswers:
+    - on the left
+    - to the left
+    - the left
+  grammarTags:
+    - adverb
+- id: german-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: time-numbers
+  cardType: cloze
+  prompt: Ich habe ___ frei.
+  answer: am Montag
+  explanation: Days take am, which is short for an dem.
+  lemma: Montag
+  target: am Montag
+  sentence: Ich habe am Montag frei.
+  sentenceTranslation: I have Monday off.
+  hint: (on Monday)
+  grammarTags:
+    - noun
+    - masculine
+    - dative
+- id: german-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: daily-routine
+  cardType: recognition
+  prompt: kochen
+  answer: to cook
+  explanation: It also means to boil, as in das Wasser kocht.
+  lemma: kochen
+  target: kochen
+  sentence: Wir kochen heute Suppe.
+  sentenceTranslation: We are cooking soup today.
+  acceptedAnswers:
+    - cook
+  grammarTags:
+    - verb
+- id: german-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: shopping
+  cardType: production
+  prompt: cheap
+  answer: billig
+  explanation: It can hint at poor quality. Günstig sounds more positive.
+  lemma: billig
+  target: billig
+  sentence: Das Brot hier ist billig.
+  sentenceTranslation: The bread here is cheap.
+  acceptedAnswers:
+    - günstig
+    - preiswert
+  grammarTags:
+    - adjective
+- id: german-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: work-study
+  cardType: recognition
+  prompt: lesen
+  answer: to read
+  explanation: E becomes ie in du liest and er liest.
+  lemma: lesen
+  target: lesen
+  sentence: Mein Bruder liest die Zeitung.
+  sentenceTranslation: My brother is reading the newspaper.
+  acceptedAnswers:
+    - read
+  grammarTags:
+    - verb
+    - stem-change
+    - present
+- id: german-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: opinions
+  cardType: recognition
+  prompt: schlecht
+  answer: bad
+  explanation: Mir ist schlecht means I feel nauseous.
+  lemma: schlecht
+  target: schlecht
+  sentence: Das Wetter ist heute schlecht.
+  sentenceTranslation: The weather is bad today.
+  grammarTags:
+    - adjective
+- id: german-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: health-help
+  cardType: recognition
+  prompt: der Kopf
+  answer: head
+  explanation: Headache is Kopfschmerzen, which is always plural.
+  lemma: Kopf
+  target: der Kopf
+  sentence: Der Kopf tut mir weh.
+  sentenceTranslation: My head hurts.
+  acceptedAnswers:
+    - the head
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: travel
+  cardType: cloze
+  prompt: Wann fährt ___ nach München?
+  answer: der Zug
+  explanation: The plural is die Züge.
+  lemma: Zug
+  target: der Zug
+  sentence: Wann fährt der Zug nach München?
+  sentenceTranslation: When does the train to Munich leave?
+  hint: (the train)
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+- id: german-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: food-dining
+  cardType: production
+  prompt: the milk
+  answer: die Milch
+  explanation: A mass noun with no plural in daily use.
+  lemma: Milch
+  target: die Milch
+  sentence: Die Milch ist im Kühlschrank.
+  sentenceTranslation: The milk is in the refrigerator.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: connectors
+  cardType: recognition
+  prompt: dann
+  answer: then
+  explanation: After dann the verb comes next and the subject follows it.
+  lemma: dann
+  target: dann
+  sentence: Zuerst essen wir, dann gehen wir.
+  sentenceTranslation: First we eat, then we go.
+  grammarTags:
+    - adverb
+- id: german-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ich stehe jeden Tag um sechs ___.
+  answer: auf
+  explanation: The prefix auf splits off and goes to the end of the sentence.
+  lemma: aufstehen
+  target: auf
+  sentence: Ich stehe jeden Tag um sechs auf.
+  sentenceTranslation: I get up at six every day.
+  hint: (completes the verb for getting up)
+  grammarTags:
+    - verb
+    - separable
+- id: german-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: greetings
+  cardType: recognition
+  prompt: die Freundin
+  answer: friend
+  explanation: The ending -in marks a female person. The plural is die Freundinnen.
+  lemma: Freundin
+  target: die Freundin
+  sentence: Die Freundin von Paul ist nett.
+  sentenceTranslation: Paul's girlfriend is nice.
+  acceptedAnswers:
+    - girlfriend
+    - the friend
+    - the girlfriend
+  hint: (female)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: shopping
+  cardType: recognition
+  prompt: der Supermarkt
+  answer: the supermarket
+  explanation: Most shops in Germany are closed on Sundays.
+  lemma: Supermarkt
+  target: der Supermarkt
+  sentence: Der Supermarkt ist bis zehn offen.
+  sentenceTranslation: The supermarket is open until ten.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+  acceptedAnswers:
+    - supermarket
+- id: german-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ beginnt der Film?
+  answer: Wann
+  explanation: Wann is only for questions about time. In stories when is als or wenn.
+  lemma: wann
+  target: Wann
+  sentence: Wann beginnt der Film?
+  sentenceTranslation: When does the movie start?
+  acceptedAnswers:
+    - um wie viel Uhr
+    - um wieviel Uhr
+  hint: (when)
+  grammarTags:
+    - question word
+- id: german-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: daily-routine
+  cardType: production
+  prompt: the room
+  answer: das Zimmer
+  explanation: The plural is the same, die Zimmer.
+  lemma: Zimmer
+  target: das Zimmer
+  sentence: Das Zimmer hat ein großes Fenster.
+  sentenceTranslation: The room has a big window.
+  acceptedAnswers:
+    - der Raum
+  hint: (in a home or hotel)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: opinions
+  cardType: recognition
+  prompt: glauben
+  answer: to believe
+  explanation: Ich glaube often just means I think.
+  lemma: glauben
+  target: glauben
+  sentence: Ich glaube, er kommt heute nicht.
+  sentenceTranslation: I think he is not coming today.
+  acceptedAnswers:
+    - to think
+    - believe
+    - think
+  grammarTags:
+    - verb
+- id: german-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: connectors
+  cardType: cloze
+  prompt: Ich lerne Deutsch, ___ ich hier arbeite.
+  answer: weil
+  explanation: Weil sends the verb to the end of its clause.
+  lemma: weil
+  target: weil
+  sentence: Ich lerne Deutsch, weil ich hier arbeite.
+  sentenceTranslation: I am learning German because I work here.
+  acceptedAnswers:
+    - da
+  hint: (because)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: german-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: food-dining
+  cardType: cloze
+  prompt: Nach dem Sport habe ich immer ___.
+  answer: Hunger
+  explanation: German says I have hunger instead of I am hungry.
+  lemma: Hunger
+  target: Hunger
+  sentence: Nach dem Sport habe ich immer Hunger.
+  sentenceTranslation: After sports I am always hungry.
+  hint: (the need to eat)
+  grammarTags:
+    - noun
+    - masculine
+- id: german-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: work-study
+  cardType: cloze
+  prompt: ___ erklärt uns die Aufgabe.
+  answer: Der Lehrer
+  explanation: A female teacher is die Lehrerin.
+  lemma: Lehrer
+  target: Der Lehrer
+  sentence: Der Lehrer erklärt uns die Aufgabe.
+  sentenceTranslation: The teacher explains the exercise to us.
+  hint: (the male teacher)
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+- id: german-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: travel
+  cardType: recognition
+  prompt: das Hotel
+  answer: the hotel
+  explanation: Stress the second syllable. The plural is die Hotels.
+  lemma: Hotel
+  target: das Hotel
+  sentence: Das Hotel liegt direkt am Meer.
+  sentenceTranslation: The hotel is right by the sea.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: time-numbers
+  cardType: production
+  prompt: the year
+  answer: das Jahr
+  explanation: The plural is die Jahre. Ich bin zwanzig Jahre alt gives your age.
+  lemma: Jahr
+  target: das Jahr
+  sentence: Das Jahr hat zwölf Monate.
+  sentenceTranslation: The year has twelve months.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: shopping
+  cardType: recognition
+  prompt: bezahlen
+  answer: to pay
+  explanation: Zahlen and bezahlen are both fine in a restaurant.
+  lemma: bezahlen
+  target: bezahlen
+  sentence: Ich möchte bitte bezahlen.
+  sentenceTranslation: I would like to pay, please.
+  acceptedAnswers:
+    - pay
+  grammarTags:
+    - verb
+- id: german-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: daily-routine
+  cardType: cloze
+  prompt: Am Sonntag bleiben wir ___.
+  answer: zu Hause
+  explanation: Zu Hause is being at home. Nach Hause is going home.
+  lemma: zu Hause
+  target: zu Hause
+  sentence: Am Sonntag bleiben wir zu Hause.
+  sentenceTranslation: On Sunday we stay at home.
+  acceptedAnswers:
+    - zuhause
+    - daheim
+  hint: (at home)
+  grammarTags:
+    - phrase
+- id: german-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: health-help
+  cardType: recognition
+  prompt: die Apotheke
+  answer: pharmacy
+  explanation: Medicine is sold here, not in a Drogerie, which sells toiletries.
+  lemma: Apotheke
+  target: die Apotheke
+  sentence: Die Apotheke ist neben der Bank.
+  sentenceTranslation: The pharmacy is next to the bank.
+  acceptedAnswers:
+    - drugstore
+    - the pharmacy
+    - the drugstore
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: opinions
+  cardType: cloze
+  prompt: Wie ___ du meine neue Jacke?
+  answer: findest
+  explanation: Finden is a common way to ask for or give an opinion.
+  lemma: finden
+  target: findest
+  sentence: Wie findest du meine neue Jacke?
+  sentenceTranslation: What do you think of my new jacket?
+  hint: (to have an opinion of)
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: food-dining
+  cardType: production
+  prompt: the egg
+  answer: das Ei
+  explanation: The plural is die Eier.
+  lemma: Ei
+  target: das Ei
+  sentence: Das Ei ist noch zu weich.
+  sentenceTranslation: The egg is still too soft.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: travel
+  cardType: recognition
+  prompt: rechts
+  answer: right
+  explanation: Do not mix it up with richtig, which means correct.
+  lemma: rechts
+  target: rechts
+  sentence: Gehen Sie hier bitte rechts.
+  sentenceTranslation: Please go right here.
+  acceptedAnswers:
+    - on the right
+    - to the right
+    - the right
+  hint: (direction)
+  grammarTags:
+    - adverb
+- id: german-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: time-numbers
+  cardType: recognition
+  prompt: die Woche
+  answer: week
+  explanation: Nächste Woche is next week. The plural is die Wochen.
+  lemma: Woche
+  target: die Woche
+  sentence: Die Woche hat sieben Tage.
+  sentenceTranslation: The week has seven days.
+  acceptedAnswers:
+    - the week
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: daily-routine
+  cardType: recognition
+  prompt: sehen
+  answer: to see
+  explanation: E becomes ie in du siehst and er sieht.
+  lemma: sehen
+  target: sehen
+  sentence: Siehst du den Hund dort?
+  sentenceTranslation: Do you see the dog there?
+  acceptedAnswers:
+    - see
+  grammarTags:
+    - verb
+    - stem-change
+    - present
+- id: german-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: shopping
+  cardType: production
+  prompt: the store
+  answer: der Laden
+  explanation: The plural is die Läden. A formal word is das Geschäft.
+  lemma: Laden
+  target: der Laden
+  sentence: Der Laden macht um acht zu.
+  sentenceTranslation: The store closes at eight.
+  acceptedAnswers:
+    - das Geschäft
+  hint: (small, everyday word)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: connectors
+  cardType: recognition
+  prompt: wo
+  answer: where
+  explanation: Wo is location. Wohin is where to and woher is where from.
+  lemma: wo
+  target: wo
+  sentence: Wo ist mein Schlüssel?
+  sentenceTranslation: Where is my key?
+  grammarTags:
+    - question word
+- id: german-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: food-dining
+  cardType: cloze
+  prompt: Hast du etwas Wasser? Ich habe ___.
+  answer: Durst
+  explanation: German has thirst instead of being thirsty.
+  lemma: Durst
+  target: Durst
+  sentence: Hast du etwas Wasser? Ich habe Durst.
+  sentenceTranslation: Do you have some water? I am thirsty.
+  hint: (thirst)
+  grammarTags:
+    - noun
+    - masculine
+- id: german-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: greetings
+  cardType: recognition
+  prompt: die Familie
+  answer: family
+  explanation: The plural is die Familien.
+  lemma: Familie
+  target: die Familie
+  sentence: Die Familie Müller wohnt nebenan.
+  sentenceTranslation: The Müller family lives next door.
+  acceptedAnswers:
+    - the family
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: health-help
+  cardType: recognition
+  prompt: gesund
+  answer: healthy
+  explanation: Gesundheit is health, and also what you say when someone sneezes.
+  lemma: gesund
+  target: gesund
+  sentence: Obst und Gemüse sind gesund.
+  sentenceTranslation: Fruit and vegetables are healthy.
+  acceptedAnswers:
+    - well
+  grammarTags:
+    - adjective
+- id: german-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: work-study
+  cardType: recognition
+  prompt: schreiben
+  answer: to write
+  explanation: The person who receives it is in the dative, here meiner Oma.
+  lemma: schreiben
+  target: schreiben
+  sentence: Ich schreibe meiner Oma eine Karte.
+  sentenceTranslation: I am writing my grandma a card.
+  acceptedAnswers:
+    - write
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: time-numbers
+  cardType: cloze
+  prompt: Was machst du ___?
+  answer: am Abend
+  explanation: Parts of the day take am, except in der Nacht.
+  lemma: Abend
+  target: am Abend
+  sentence: Was machst du am Abend?
+  sentenceTranslation: What do you do in the evening?
+  hint: (in the evening)
+  grammarTags:
+    - noun
+    - masculine
+    - dative
+- id: german-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: daily-routine
+  cardType: recognition
+  prompt: der Tisch
+  answer: table
+  explanation: The plural is die Tische.
+  lemma: Tisch
+  target: der Tisch
+  sentence: Der Tisch steht in der Küche.
+  sentenceTranslation: The table is in the kitchen.
+  acceptedAnswers:
+    - the table
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: travel
+  cardType: production
+  prompt: the airport
+  answer: der Flughafen
+  explanation: Made of Flug, flight, and Hafen, harbor.
+  lemma: Flughafen
+  target: der Flughafen
+  sentence: Der Flughafen ist weit weg.
+  sentenceTranslation: The airport is far away.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: opinions
+  cardType: recognition
+  prompt: richtig
+  answer: right
+  explanation: The opposite is falsch.
+  lemma: richtig
+  target: richtig
+  sentence: Deine Antwort ist richtig.
+  sentenceTranslation: Your answer is correct.
+  acceptedAnswers:
+    - correct
+    - "true"
+  grammarTags:
+    - adjective
+- id: german-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: connectors
+  cardType: cloze
+  prompt: Das Geschenk ist ___ meine Mutter.
+  answer: für
+  explanation: Für always takes the accusative.
+  lemma: für
+  target: für
+  sentence: Das Geschenk ist für meine Mutter.
+  sentenceTranslation: The present is for my mother.
+  hint: (for)
+  grammarTags:
+    - preposition
+    - accusative
+- id: german-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: food-dining
+  cardType: recognition
+  prompt: das Fleisch
+  answer: meat
+  explanation: Ich esse kein Fleisch tells people you do not eat meat.
+  lemma: Fleisch
+  target: das Fleisch
+  sentence: Das Fleisch ist nicht ganz durch.
+  sentenceTranslation: The meat is not quite done.
+  acceptedAnswers:
+    - the meat
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: shopping
+  cardType: recognition
+  prompt: brauchen
+  answer: to need
+  explanation: Brauchen takes a direct object in the accusative.
+  lemma: brauchen
+  target: brauchen
+  sentence: Wir brauchen noch Brot und Käse.
+  sentenceTranslation: We still need bread and cheese.
+  acceptedAnswers:
+    - need
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: daily-routine
+  cardType: recognition
+  prompt: das Bett
+  answer: bed
+  explanation: Ins Bett gehen is going to bed. The plural is die Betten.
+  lemma: Bett
+  target: das Bett
+  sentence: Das Bett ist sehr bequem.
+  sentenceTranslation: The bed is very comfortable.
+  acceptedAnswers:
+    - the bed
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: connectors
+  cardType: production
+  prompt: my
+  answer: mein
+  explanation: It takes the same endings as ein, so it is meine Schwester.
+  lemma: mein
+  target: mein
+  sentence: Das ist mein Bruder Jonas.
+  sentenceTranslation: That is my brother Jonas.
+  acceptedAnswers:
+    - meine
+    - meinen
+  grammarTags:
+    - possessive
+- id: german-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: travel
+  cardType: recognition
+  prompt: weit
+  answer: far
+  explanation: The opposite is nah. It also means wide for clothes.
+  lemma: weit
+  target: weit
+  sentence: Ist es weit bis zum Zentrum?
+  sentenceTranslation: Is it far to the center?
+  grammarTags:
+    - adjective
+- id: german-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: health-help
+  cardType: cloze
+  prompt: Mein Bein ___ sehr weh.
+  answer: tut
+  explanation: Weh goes to the end. For plural parts use tun weh.
+  lemma: wehtun
+  target: tut
+  sentence: Mein Bein tut sehr weh.
+  sentenceTranslation: My leg hurts a lot.
+  hint: (to hurt)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: german-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: time-numbers
+  cardType: recognition
+  prompt: die Stunde
+  answer: hour
+  explanation: It is a length of time. For clock time use Uhr.
+  lemma: Stunde
+  target: die Stunde
+  sentence: Die Stunde ist schon vorbei.
+  sentenceTranslation: The hour is already over.
+  acceptedAnswers:
+    - lesson
+    - the hour
+    - the lesson
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: work-study
+  cardType: recognition
+  prompt: das Wort
+  answer: word
+  explanation: The plural is die Wörter for single words.
+  lemma: Wort
+  target: das Wort
+  sentence: Das Wort ist neu für mich.
+  sentenceTranslation: The word is new to me.
+  acceptedAnswers:
+    - the word
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: daily-routine
+  cardType: cloze
+  prompt: Morgen ___ ich früh aufstehen.
+  answer: muss
+  explanation: Ich and er share the same form of a modal verb.
+  lemma: müssen
+  target: muss
+  sentence: Morgen muss ich früh aufstehen.
+  sentenceTranslation: Tomorrow I have to get up early.
+  hint: (to have to)
+  grammarTags:
+    - verb
+    - modal
+    - present
+- id: german-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: food-dining
+  cardType: production
+  prompt: the vegetables
+  answer: das Gemüse
+  explanation: Singular in German, so the verb is singular too.
+  lemma: Gemüse
+  target: das Gemüse
+  sentence: Das Gemüse kommt vom Markt.
+  sentenceTranslation: The vegetables come from the market.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: opinions
+  cardType: recognition
+  prompt: vielleicht
+  answer: maybe
+  explanation: If it comes first, the verb follows immediately.
+  lemma: vielleicht
+  target: vielleicht
+  sentence: Vielleicht regnet es morgen.
+  sentenceTranslation: Maybe it will rain tomorrow.
+  acceptedAnswers:
+    - perhaps
+  grammarTags:
+    - adverb
+- id: german-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: connectors
+  cardType: cloze
+  prompt: Ich trinke Kaffee immer ___ Zucker.
+  answer: ohne
+  explanation: Ohne takes the accusative and often needs no article.
+  lemma: ohne
+  target: ohne
+  sentence: Ich trinke Kaffee immer ohne Zucker.
+  sentenceTranslation: I always drink coffee without sugar.
+  hint: (without)
+  grammarTags:
+    - preposition
+    - accusative
+- id: german-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: shopping
+  cardType: recognition
+  prompt: die Tasche
+  answer: bag
+  explanation: It means bag, purse or pocket. The plural is die Taschen.
+  lemma: Tasche
+  target: die Tasche
+  sentence: Die Tasche ist aus Leder.
+  sentenceTranslation: The bag is made of leather.
+  acceptedAnswers:
+    - pocket
+    - the bag
+    - the pocket
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: travel
+  cardType: cloze
+  prompt: Ich brauche ___ nach Köln.
+  answer: eine Fahrkarte
+  explanation: For trains and buses. Das Ticket is also very common.
+  lemma: Fahrkarte
+  target: eine Fahrkarte
+  sentence: Ich brauche eine Fahrkarte nach Köln.
+  sentenceTranslation: I need a ticket to Cologne.
+  acceptedAnswers:
+    - ein Ticket
+    - einen Fahrschein
+  hint: (a train ticket)
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+- id: german-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: time-numbers
+  cardType: production
+  prompt: the month
+  answer: der Monat
+  explanation: The plural is die Monate. Months take im, as in im Mai.
+  lemma: Monat
+  target: der Monat
+  sentence: Der Monat hat dreißig Tage.
+  sentenceTranslation: The month has thirty days.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: daily-routine
+  cardType: recognition
+  prompt: der Bruder
+  answer: brother
+  explanation: The plural is die Brüder.
+  lemma: Bruder
+  target: der Bruder
+  sentence: Der Bruder von Nina studiert.
+  sentenceTranslation: Nina's brother is at university.
+  acceptedAnswers:
+    - the brother
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: greetings
+  cardType: cloze
+  prompt: ___ du meinen Freund Emil?
+  answer: Kennst
+  explanation: Kennen is for people and places you are familiar with.
+  lemma: kennen
+  target: Kennst
+  sentence: Kennst du meinen Freund Emil?
+  sentenceTranslation: Do you know my friend Emil?
+  hint: (to know a person)
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: work-study
+  cardType: recognition
+  prompt: das Büro
+  answer: office
+  explanation: Im Büro is at the office. The plural is die Büros.
+  lemma: Büro
+  target: das Büro
+  sentence: Das Büro ist im zweiten Stock.
+  sentenceTranslation: The office is on the second floor.
+  acceptedAnswers:
+    - the office
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: health-help
+  cardType: recognition
+  prompt: das Krankenhaus
+  answer: hospital
+  explanation: Literally sick house. The plural is die Krankenhäuser.
+  lemma: Krankenhaus
+  target: das Krankenhaus
+  sentence: Das Krankenhaus ist gleich um die Ecke.
+  sentenceTranslation: The hospital is just around the corner.
+  acceptedAnswers:
+    - the hospital
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ich habe heute ___ Zeit.
+  answer: keine
+  explanation: Zeit is feminine, so kein gets the ending -e.
+  lemma: kein
+  target: keine
+  sentence: Ich habe heute keine Zeit.
+  sentenceTranslation: I have no time today.
+  hint: (no, not any)
+  grammarTags:
+    - negation
+    - determiner
+- id: german-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: food-dining
+  cardType: recognition
+  prompt: der Käse
+  answer: cheese
+  explanation: Masculine even though it ends in -e.
+  lemma: Käse
+  target: der Käse
+  sentence: Der Käse kommt aus der Schweiz.
+  sentenceTranslation: The cheese comes from Switzerland.
+  acceptedAnswers:
+    - the cheese
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: daily-routine
+  cardType: production
+  prompt: the sister
+  answer: die Schwester
+  explanation: The plural is die Schwestern. Siblings together are Geschwister.
+  lemma: Schwester
+  target: die Schwester
+  sentence: Die Schwester von Ali ist Ärztin.
+  sentenceTranslation: Ali's sister is a doctor.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: opinions
+  cardType: cloze
+  prompt: Die Stadt ___ mir sehr.
+  answer: gefällt
+  explanation: The thing you like is the subject and the person is dative.
+  lemma: gefallen
+  target: gefällt
+  sentence: Die Stadt gefällt mir sehr.
+  sentenceTranslation: I like the city a lot.
+  hint: (to be pleasing to)
+  grammarTags:
+    - verb
+    - dative
+    - present
+- id: german-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: connectors
+  cardType: recognition
+  prompt: warum
+  answer: why
+  explanation: Answer with weil and put the verb at the end.
+  lemma: warum
+  target: warum
+  sentence: Warum lernst du Deutsch?
+  sentenceTranslation: Why are you learning German?
+  grammarTags:
+    - question word
+- id: german-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: shopping
+  cardType: recognition
+  prompt: die Hose
+  answer: pants
+  explanation: Singular in German. One pair is eine Hose.
+  lemma: Hose
+  target: die Hose
+  sentence: Die Hose ist mir zu lang.
+  sentenceTranslation: The pants are too long for me.
+  acceptedAnswers:
+    - trousers
+    - the pants
+    - the trousers
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: time-numbers
+  cardType: cloze
+  prompt: Der Unterricht beginnt um ___ neun.
+  answer: halb
+  explanation: Halb neun is half an hour before nine, so eight thirty.
+  lemma: halb
+  target: halb
+  sentence: Der Unterricht beginnt um halb neun.
+  sentenceTranslation: The lesson starts at half past eight.
+  hint: (half)
+  grammarTags:
+    - time
+- id: german-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: travel
+  cardType: recognition
+  prompt: der Bus
+  answer: the bus
+  explanation: The plural is die Busse.
+  lemma: Bus
+  target: der Bus
+  sentence: Der Bus kommt in fünf Minuten.
+  sentenceTranslation: The bus is coming in five minutes.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: opinions
+  cardType: recognition
+  prompt: nett
+  answer: nice
+  explanation: Mostly for people. For things and weather use schön.
+  lemma: nett
+  target: nett
+  sentence: Deine Eltern sind sehr nett.
+  sentenceTranslation: Your parents are very nice.
+  grammarTags:
+    - adjective
+- id: german-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: work-study
+  cardType: cloze
+  prompt: Darf ich dich etwas ___?
+  answer: fragen
+  explanation: Fragen takes the accusative, so it is dich and not dir.
+  lemma: fragen
+  target: fragen
+  sentence: Darf ich dich etwas fragen?
+  sentenceTranslation: May I ask you something?
+  hint: (to ask)
+  grammarTags:
+    - verb
+    - infinitive
+- id: german-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: daily-routine
+  cardType: recognition
+  prompt: die Küche
+  answer: kitchen
+  explanation: It also means cuisine, as in die deutsche Küche.
+  lemma: Küche
+  target: die Küche
+  sentence: Die Küche ist klein, aber hell.
+  sentenceTranslation: The kitchen is small but bright.
+  acceptedAnswers:
+    - the kitchen
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: health-help
+  cardType: recognition
+  prompt: die Hand
+  answer: the hand
+  explanation: The plural is die Hände. Body parts often take the article, not my.
+  lemma: Hand
+  target: die Hand
+  sentence: Die Hand tut mir weh.
+  sentenceTranslation: My hand hurts.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: food-dining
+  cardType: cloze
+  prompt: Die Suppe ___ mir gut.
+  answer: schmeckt
+  explanation: Mir is dative. A common question is Schmeckt es dir.
+  lemma: schmecken
+  target: schmeckt
+  sentence: Die Suppe schmeckt mir gut.
+  sentenceTranslation: I like the taste of the soup.
+  hint: (to taste)
+  grammarTags:
+    - verb
+    - dative
+    - present
+- id: german-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: connectors
+  cardType: recognition
+  prompt: von
+  answer: from
+  explanation: Von takes the dative. Von dem becomes vom.
+  lemma: von
+  target: von
+  sentence: Das ist ein Brief von meiner Tante.
+  sentenceTranslation: That is a letter from my aunt.
+  acceptedAnswers:
+    - of
+  grammarTags:
+    - preposition
+    - dative
+- id: german-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: daily-routine
+  cardType: production
+  prompt: the window
+  answer: das Fenster
+  explanation: The plural is the same, die Fenster.
+  lemma: Fenster
+  target: das Fenster
+  sentence: Das Fenster ist offen.
+  sentenceTranslation: The window is open.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: time-numbers
+  cardType: recognition
+  prompt: immer
+  answer: always
+  explanation: The opposite is nie, never.
+  lemma: immer
+  target: immer
+  sentence: Sie kommt immer zu spät.
+  sentenceTranslation: She always comes too late.
+  grammarTags:
+    - adverb
+- id: german-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: daily-routine
+  cardType: cloze
+  prompt: Machst du bitte ___ zu?
+  answer: die Tür
+  explanation: Zumachen is to close. The plural is die Türen.
+  lemma: Tür
+  target: die Tür
+  sentence: Machst du bitte die Tür zu?
+  sentenceTranslation: Can you close the door, please?
+  hint: (the door)
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+- id: german-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: work-study
+  cardType: recognition
+  prompt: einfach
+  answer: easy
+  explanation: It also means a one-way ticket and just, as in komm einfach.
+  lemma: einfach
+  target: einfach
+  sentence: Die Aufgabe ist ganz einfach.
+  sentenceTranslation: The exercise is quite easy.
+  acceptedAnswers:
+    - simple
+    - simply
+  grammarTags:
+    - adjective
+- id: german-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: travel
+  cardType: cloze
+  prompt: Im Sommer fliegen wir ___ Spanien.
+  answer: nach
+  explanation: Use nach for countries without an article. With an article use in, as in in die Türkei.
+  lemma: nach
+  target: nach
+  sentence: Im Sommer fliegen wir nach Spanien.
+  sentenceTranslation: In the summer we are flying to Spain.
+  hint: (to)
+  grammarTags:
+    - preposition
+    - dative
+- id: german-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: shopping
+  cardType: production
+  prompt: new
+  answer: neu
+  explanation: The opposite is alt.
+  lemma: neu
+  target: neu
+  sentence: Mein Handy ist ganz neu.
+  sentenceTranslation: My phone is brand new.
+  grammarTags:
+    - adjective
+- id: german-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: greetings
+  cardType: recognition
+  prompt: der Mensch
+  answer: human being
+  explanation: The plural is die Menschen, people. It adds -en in every case but the nominative.
+  lemma: Mensch
+  target: der Mensch
+  sentence: Der Mensch braucht Wasser und Schlaf.
+  sentenceTranslation: Humans need water and sleep.
+  acceptedAnswers:
+    - person
+    - human
+    - the human being
+    - the person
+    - the human
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - n-declension
+- id: german-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ich rufe dich morgen ___.
+  answer: an
+  explanation: The verb is anrufen. The person you call is in the accusative.
+  lemma: anrufen
+  target: an
+  sentence: Ich rufe dich morgen an.
+  sentenceTranslation: I will call you tomorrow.
+  hint: (completes the verb for phoning)
+  grammarTags:
+    - verb
+    - separable
+- id: german-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: connectors
+  cardType: cloze
+  prompt: Heute Nachmittag gehe ich ___ Arzt.
+  answer: zum
+  explanation: Zum is short for zu dem. Use zu for people and many places.
+  lemma: zu
+  target: zum
+  sentence: Heute Nachmittag gehe ich zum Arzt.
+  sentenceTranslation: This afternoon I'm going to the doctor.
+  acceptedAnswers:
+    - zu dem
+  hint: (to the)
+  grammarTags:
+    - preposition
+    - dative
+- id: german-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: daily-routine
+  cardType: production
+  prompt: the dog
+  answer: der Hund
+  explanation: The plural is die Hunde.
+  lemma: Hund
+  target: der Hund
+  sentence: Der Hund schläft unter dem Tisch.
+  sentenceTranslation: The dog is sleeping under the table.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: food-dining
+  cardType: recognition
+  prompt: das Obst
+  answer: fruit
+  explanation: Always singular. A single fruit is eine Frucht or ein Stück Obst.
+  lemma: Obst
+  target: das Obst
+  sentence: Das Obst ist frisch und süß.
+  sentenceTranslation: The fruit is fresh and sweet.
+  acceptedAnswers:
+    - the fruit
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: time-numbers
+  cardType: recognition
+  prompt: dauern
+  answer: to last
+  explanation: Used for how long something takes.
+  lemma: dauern
+  target: dauern
+  sentence: Der Flug dauert drei Stunden.
+  sentenceTranslation: The flight takes three hours.
+  acceptedAnswers:
+    - last
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: health-help
+  cardType: production
+  prompt: the foot
+  answer: der Fuß
+  explanation: The plural is die Füße. Zu Fuß means on foot.
+  lemma: Fuß
+  target: der Fuß
+  sentence: Der Fuß tut mir weh.
+  sentenceTranslation: My foot hurts.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: shopping
+  cardType: cloze
+  prompt: ___ es hier einen Supermarkt?
+  answer: Gibt
+  explanation: Es gibt means there is or there are and takes the accusative.
+  lemma: geben
+  target: Gibt
+  sentence: Gibt es hier einen Supermarkt?
+  sentenceTranslation: Is there a supermarket here?
+  hint: (asks if there is one)
+  grammarTags:
+    - verb
+    - stem-change
+    - present
+- id: german-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: opinions
+  cardType: recognition
+  prompt: toll
+  answer: great
+  explanation: A warm everyday word of praise.
+  lemma: toll
+  target: toll
+  sentence: Das ist eine tolle Idee!
+  sentenceTranslation: That is a great idea!
+  acceptedAnswers:
+    - awesome
+  grammarTags:
+    - adjective
+    - informal
+- id: german-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: time-numbers
+  cardType: production
+  prompt: late
+  answer: spät
+  explanation: Zu spät kommen means to be late.
+  lemma: spät
+  target: spät
+  sentence: Es ist schon spät.
+  sentenceTranslation: It is already late.
+  grammarTags:
+    - adjective
+- id: german-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: work-study
+  cardType: cloze
+  prompt: Ich kaufe mir ___.
+  answer: einen Computer
+  explanation: Pronounced as in English. The plural is die Computer.
+  lemma: Computer
+  target: einen Computer
+  sentence: Ich kaufe mir einen Computer.
+  sentenceTranslation: I am buying myself a computer.
+  acceptedAnswers:
+    - einen Rechner
+  hint: (a desktop machine for work or games)
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+- id: german-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: travel
+  cardType: recognition
+  prompt: der Urlaub
+  answer: vacation
+  explanation: Im Urlaub is on vacation. School holidays are die Ferien.
+  lemma: Urlaub
+  target: der Urlaub
+  sentence: Der Urlaub war viel zu kurz.
+  sentenceTranslation: The vacation was much too short.
+  acceptedAnswers:
+    - holiday
+    - the vacation
+    - the holiday
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: greetings
+  cardType: recognition
+  prompt: treffen
+  answer: to meet
+  explanation: Sich treffen is to meet up with each other.
+  lemma: treffen
+  target: treffen
+  sentence: Wir treffen uns um sieben am Kino.
+  sentenceTranslation: We are meeting at seven at the movie theater.
+  acceptedAnswers:
+    - meet
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+- id: german-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: food-dining
+  cardType: production
+  prompt: the sugar
+  answer: der Zucker
+  explanation: A mass noun with no plural in daily use.
+  lemma: Zucker
+  target: der Zucker
+  sentence: Der Zucker steht neben dem Salz.
+  sentenceTranslation: The sugar is next to the salt.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: daily-routine
+  cardType: cloze
+  prompt: Meine Katze ___ keinen Fisch.
+  answer: mag
+  explanation: Mögen is for liking people and things. For activities use gern.
+  lemma: mögen
+  target: mag
+  sentence: Meine Katze mag keinen Fisch.
+  sentenceTranslation: My cat doesn't like fish.
+  hint: (to like)
+  grammarTags:
+    - verb
+    - modal
+    - present
+- id: german-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: shopping
+  cardType: recognition
+  prompt: die Farbe
+  answer: color
+  explanation: Welche Farbe hat es asks what color something is.
+  lemma: Farbe
+  target: die Farbe
+  sentence: Die Farbe gefällt mir gut.
+  sentenceTranslation: I like the color a lot.
+  acceptedAnswers:
+    - colour
+    - paint
+    - the color
+    - the colour
+    - the paint
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: connectors
+  cardType: cloze
+  prompt: Meine Nachbarn kommen ___ der Türkei.
+  answer: aus
+  explanation: Use aus for your origin, von for where you have just been.
+  lemma: aus
+  target: aus
+  sentence: Meine Nachbarn kommen aus der Türkei.
+  sentenceTranslation: My neighbors come from Turkey.
+  hint: (from)
+  grammarTags:
+    - preposition
+    - dative
+- id: german-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: daily-routine
+  cardType: production
+  prompt: fast
+  answer: schnell
+  explanation: It is both quick and quickly.
+  lemma: schnell
+  target: schnell
+  sentence: Mein Fahrrad ist sehr schnell.
+  sentenceTranslation: My bicycle is very fast.
+  grammarTags:
+    - adjective
+- id: german-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: work-study
+  cardType: recognition
+  prompt: die Prüfung
+  answer: exam
+  explanation: Eine Prüfung machen is to take an exam. Bestehen is to pass it.
+  lemma: Prüfung
+  target: die Prüfung
+  sentence: Die Prüfung ist nächste Woche.
+  sentenceTranslation: The exam is next week.
+  acceptedAnswers:
+    - test
+    - the exam
+    - the test
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: shopping
+  cardType: recognition
+  prompt: kosten
+  answer: to cost
+  explanation: Euro stays singular after numbers.
+  lemma: kosten
+  target: kosten
+  sentence: Die Eier kosten drei Euro.
+  sentenceTranslation: The eggs cost three euros.
+  acceptedAnswers:
+    - cost
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: travel
+  cardType: production
+  prompt: the bicycle
+  answer: das Fahrrad
+  explanation: In casual speech just das Rad. In Switzerland it is das Velo.
+  lemma: Fahrrad
+  target: das Fahrrad
+  sentence: Das Fahrrad ist kaputt.
+  sentenceTranslation: The bicycle is broken.
+  acceptedAnswers:
+    - das Rad
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: health-help
+  cardType: cloze
+  prompt: Mein Sohn hat ___ und Husten.
+  answer: Fieber
+  explanation: No article is needed after haben for most symptoms.
+  lemma: Fieber
+  target: Fieber
+  sentence: Mein Sohn hat Fieber und Husten.
+  sentenceTranslation: My son has a high temperature and a cough.
+  hint: (high body temperature)
+  grammarTags:
+    - noun
+    - neuter
+- id: german-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: daily-routine
+  cardType: recognition
+  prompt: spielen
+  answer: to play
+  explanation: Used for games, sports and instruments, with no article.
+  lemma: spielen
+  target: spielen
+  sentence: Die Kinder spielen draußen im Garten.
+  sentenceTranslation: The children are playing outside in the garden.
+  acceptedAnswers:
+    - play
+  grammarTags:
+    - verb
+- id: german-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: opinions
+  cardType: production
+  prompt: important
+  answer: wichtig
+  explanation: The person is in the dative, as in es ist mir wichtig.
+  lemma: wichtig
+  target: wichtig
+  sentence: Die Familie ist mir wichtig.
+  sentenceTranslation: Family is important to me.
+  grammarTags:
+    - adjective
+- id: german-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: food-dining
+  cardType: recognition
+  prompt: bestellen
+  answer: to order
+  explanation: After möchten the infinitive goes to the end.
+  lemma: bestellen
+  target: bestellen
+  sentence: Wir möchten jetzt bitte bestellen.
+  sentenceTranslation: We would like to order now, please.
+  acceptedAnswers:
+    - order
+  grammarTags:
+    - verb
+    - infinitive
+- id: german-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: connectors
+  cardType: recognition
+  prompt: oft
+  answer: often
+  explanation: Ask Wie oft for how often.
+  lemma: oft
+  target: oft
+  sentence: Wir essen oft im Restaurant.
+  sentenceTranslation: We often eat at a restaurant.
+  grammarTags:
+    - adverb
+- id: german-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ich wohne noch ___ meinen Eltern.
+  answer: bei
+  explanation: Bei means at someone's place, so it is not mit here.
+  lemma: bei
+  target: bei
+  sentence: Ich wohne noch bei meinen Eltern.
+  sentenceTranslation: I still live with my parents.
+  hint: (at the home of)
+  grammarTags:
+    - preposition
+    - dative
+- id: german-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: shopping
+  cardType: production
+  prompt: the shirt
+  answer: das Hemd
+  explanation: A shirt with buttons. A T-shirt is das T-Shirt.
+  lemma: Hemd
+  target: das Hemd
+  sentence: Das Hemd ist weiß.
+  sentenceTranslation: The shirt is white.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: daily-routine
+  cardType: recognition
+  prompt: warten
+  answer: to wait
+  explanation: To wait for someone is warten auf plus accusative.
+  lemma: warten
+  target: warten
+  sentence: Er wartet vor der Tür.
+  sentenceTranslation: He is waiting outside the door.
+  acceptedAnswers:
+    - wait
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: time-numbers
+  cardType: recognition
+  prompt: früh
+  answer: early
+  explanation: Morgen früh means tomorrow morning.
+  lemma: früh
+  target: früh
+  sentence: Am Montag stehe ich früh auf.
+  sentenceTranslation: On Monday I get up early.
+  grammarTags:
+    - adverb
+- id: german-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: work-study
+  cardType: production
+  prompt: difficult
+  answer: schwer
+  explanation: Schwer also means heavy.
+  lemma: schwer
+  target: schwer
+  sentence: Deutsch ist nicht so schwer.
+  sentenceTranslation: German is not that difficult.
+  acceptedAnswers:
+    - schwierig
+  grammarTags:
+    - adjective
+- id: german-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: greetings
+  cardType: cloze
+  prompt: Herzlich ___ in unserem Haus!
+  answer: willkommen
+  explanation: Said to arriving guests. It is not the answer to thank you, which is bitte.
+  lemma: willkommen
+  target: willkommen
+  sentence: Herzlich willkommen in unserem Haus!
+  sentenceTranslation: A warm welcome to our house!
+  hint: (welcome)
+  grammarTags:
+    - adjective
+- id: german-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: health-help
+  cardType: recognition
+  prompt: die Polizei
+  answer: the police
+  explanation: Singular in German. The number to call is 110.
+  lemma: Polizei
+  target: die Polizei
+  sentence: Die Polizei kommt sofort.
+  sentenceTranslation: The police are coming right away.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+  acceptedAnswers:
+    - police
+- id: german-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: daily-routine
+  cardType: cloze
+  prompt: Sie trägt heute ___.
+  answer: ein Kleid
+  explanation: The plural die Kleider can also mean clothes.
+  lemma: Kleid
+  target: ein Kleid
+  sentence: Sie trägt heute ein Kleid.
+  sentenceTranslation: She is wearing a dress today.
+  hint: (a dress)
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+- id: german-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: food-dining
+  cardType: production
+  prompt: the beer
+  answer: das Bier
+  explanation: To order two, say zwei Bier with no plural ending.
+  lemma: Bier
+  target: das Bier
+  sentence: Das Bier ist schön kalt.
+  sentenceTranslation: The beer is nice and cold.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: connectors
+  cardType: cloze
+  prompt: Komm doch mit, ___ du Zeit hast.
+  answer: wenn
+  explanation: The verb goes to the end after wenn. It can also mean whenever.
+  lemma: wenn
+  target: wenn
+  sentence: Komm doch mit, wenn du Zeit hast.
+  sentenceTranslation: Come along if you have time.
+  acceptedAnswers:
+    - falls
+  hint: (if)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: german-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: travel
+  cardType: recognition
+  prompt: die Reise
+  answer: trip
+  explanation: Gute Reise means have a good trip.
+  lemma: Reise
+  target: die Reise
+  sentence: Die Reise dauert zwei Wochen.
+  sentenceTranslation: The trip takes two weeks.
+  acceptedAnswers:
+    - journey
+    - the trip
+    - the journey
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: opinions
+  cardType: cloze
+  prompt: Ich finde ___ langweilig.
+  answer: den Film
+  explanation: Masculine der becomes den in the accusative.
+  lemma: Film
+  target: den Film
+  sentence: Ich finde den Film langweilig.
+  sentenceTranslation: I think the movie is boring.
+  hint: (the movie)
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+- id: german-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: daily-routine
+  cardType: production
+  prompt: the cat
+  answer: die Katze
+  explanation: The general word for the animal. A male cat is der Kater.
+  lemma: Katze
+  target: die Katze
+  sentence: Die Katze sitzt am Fenster.
+  sentenceTranslation: The cat is sitting by the window.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: time-numbers
+  cardType: recognition
+  prompt: der Sonntag
+  answer: Sunday
+  explanation: On Sundays the shops are closed and quiet is expected.
+  lemma: Sonntag
+  target: der Sonntag
+  sentence: Der Sonntag ist mein freier Tag.
+  sentenceTranslation: Sunday is my day off.
+  acceptedAnswers:
+    - the Sunday
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: health-help
+  cardType: cloze
+  prompt: Mein Kind hat ___.
+  answer: Bauchschmerzen
+  explanation: Bauch plus Schmerzen, pains. Kopfschmerzen works the same way.
+  lemma: Bauch
+  target: Bauchschmerzen
+  sentence: Mein Kind hat Bauchschmerzen.
+  sentenceTranslation: My child has a stomachache.
+  acceptedAnswers:
+    - Bauchweh
+  hint: (pain in the belly)
+  grammarTags:
+    - noun
+    - plural
+- id: german-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: shopping
+  cardType: production
+  prompt: the shoe
+  answer: der Schuh
+  explanation: The plural is die Schuhe.
+  lemma: Schuh
+  target: der Schuh
+  sentence: Der Schuh ist mir zu klein.
+  sentenceTranslation: The shoe is too small for me.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: work-study
+  cardType: recognition
+  prompt: verstehen
+  answer: to understand
+  explanation: The prefix ver- never splits off.
+  lemma: verstehen
+  target: verstehen
+  sentence: Verstehst du diesen Satz?
+  sentenceTranslation: Do you understand this sentence?
+  acceptedAnswers:
+    - understand
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: daily-routine
+  cardType: recognition
+  prompt: das Handy
+  answer: cell phone
+  explanation: It looks English, but English speakers do not use it for a phone.
+  lemma: Handy
+  target: das Handy
+  sentence: Das Handy liegt noch im Auto.
+  sentenceTranslation: The phone is still in the car.
+  acceptedAnswers:
+    - mobile phone
+    - phone
+    - cellphone
+    - the cell phone
+    - the mobile phone
+    - the phone
+    - the cellphone
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: food-dining
+  cardType: cloze
+  prompt: Für die Suppe brauche ich ___.
+  answer: einen Löffel
+  explanation: Knife is das Messer and fork is die Gabel.
+  lemma: Löffel
+  target: einen Löffel
+  sentence: Für die Suppe brauche ich einen Löffel.
+  sentenceTranslation: I need a spoon for the soup.
+  hint: (a spoon)
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+- id: german-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: travel
+  cardType: recognition
+  prompt: der Koffer
+  answer: suitcase
+  explanation: The plural is the same, die Koffer.
+  lemma: Koffer
+  target: der Koffer
+  sentence: Der Koffer ist zu schwer.
+  sentenceTranslation: The suitcase is too heavy.
+  acceptedAnswers:
+    - the suitcase
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: connectors
+  cardType: cloze
+  prompt: Wir essen immer ___ sieben Uhr.
+  answer: um
+  explanation: Clock times take um. Days take am and months take im.
+  lemma: um
+  target: um
+  sentence: Wir essen immer um sieben Uhr.
+  sentenceTranslation: We always eat at seven o'clock.
+  acceptedAnswers:
+    - gegen
+  hint: (at)
+  grammarTags:
+    - preposition
+    - accusative
+- id: german-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: greetings
+  cardType: recognition
+  prompt: die Leute
+  answer: people
+  explanation: This noun only exists in the plural.
+  lemma: Leute
+  target: die Leute
+  sentence: Die Leute hier sind sehr freundlich.
+  sentenceTranslation: The people here are very friendly.
+  acceptedAnswers:
+    - the people
+  grammarTags:
+    - noun
+    - plural
+- id: german-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: time-numbers
+  cardType: cloze
+  prompt: Zehn plus zehn ist ___.
+  answer: zwanzig
+  explanation: From here on units come first, as in einundzwanzig.
+  lemma: zwanzig
+  target: zwanzig
+  sentence: Zehn plus zehn ist zwanzig.
+  sentenceTranslation: Ten plus ten is twenty.
+  hint: (twenty)
+  grammarTags:
+    - number
+- id: german-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: opinions
+  cardType: recognition
+  prompt: langweilig
+  answer: boring
+  explanation: Literally long-while-ish. Mir ist langweilig is I am bored.
+  lemma: langweilig
+  target: langweilig
+  sentence: Der Film war langweilig.
+  sentenceTranslation: The movie was boring.
+  grammarTags:
+    - adjective
+- id: german-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ich ___ immer am Morgen.
+  answer: dusche
+  explanation: Often reflexive too, as in ich dusche mich.
+  lemma: duschen
+  target: dusche
+  sentence: Ich dusche immer am Morgen.
+  sentenceTranslation: I always shower in the morning.
+  hint: (to shower)
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: food-dining
+  cardType: recognition
+  prompt: das Restaurant
+  answer: the restaurant
+  explanation: The final t is silent, as in French.
+  lemma: Restaurant
+  target: das Restaurant
+  sentence: Das Restaurant hat heute geschlossen.
+  sentenceTranslation: The restaurant is closed today.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: shopping
+  cardType: cloze
+  prompt: Ich ___ meiner Mutter beim Einkaufen.
+  answer: helfe
+  explanation: Helfen takes the dative, so it is meiner Mutter.
+  lemma: helfen
+  target: helfe
+  sentence: Ich helfe meiner Mutter beim Einkaufen.
+  sentenceTranslation: I help my mother with the shopping.
+  hint: (to help)
+  grammarTags:
+    - verb
+    - dative
+    - present
+- id: german-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: health-help
+  cardType: production
+  prompt: the eye
+  answer: das Auge
+  explanation: The plural is die Augen.
+  lemma: Auge
+  target: das Auge
+  sentence: Das Auge ist ganz rot.
+  sentenceTranslation: The eye is all red.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: travel
+  cardType: cloze
+  prompt: Wie lange ___ Sie in Berlin?
+  answer: bleiben
+  explanation: The formal Sie takes the same verb form as wir.
+  lemma: bleiben
+  target: bleiben
+  sentence: Wie lange bleiben Sie in Berlin?
+  sentenceTranslation: How long are you staying in Berlin?
+  hint: (to stay)
+  grammarTags:
+    - verb
+    - present
+    - formal
+- id: german-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: connectors
+  cardType: recognition
+  prompt: noch
+  answer: still
+  explanation: Noch nicht is not yet and noch ein is one more.
+  lemma: noch
+  target: noch
+  sentence: Er schläft noch im Zimmer.
+  sentenceTranslation: He is still sleeping in the room.
+  acceptedAnswers:
+    - yet
+  grammarTags:
+    - adverb
+- id: german-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ich finde ___ nicht.
+  answer: meinen Schlüssel
+  explanation: Mein becomes meinen before a masculine direct object.
+  lemma: Schlüssel
+  target: meinen Schlüssel
+  sentence: Ich finde meinen Schlüssel nicht.
+  sentenceTranslation: I can't find my key.
+  hint: (my key)
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+- id: german-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: time-numbers
+  cardType: production
+  prompt: the night
+  answer: die Nacht
+  explanation: The plural is die Nächte. At night is in der Nacht.
+  lemma: Nacht
+  target: die Nacht
+  sentence: Die Nacht ist kalt und dunkel.
+  sentenceTranslation: The night is cold and dark.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: work-study
+  cardType: cloze
+  prompt: Unser ___ ist am Dienstagabend.
+  answer: Deutschkurs
+  explanation: In a compound noun the last part decides the gender, so it is der.
+  lemma: Kurs
+  target: Deutschkurs
+  sentence: Unser Deutschkurs ist am Dienstagabend.
+  sentenceTranslation: Our German course is on Tuesday evening.
+  hint: (German language class)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+  acceptedAnswers:
+    - Deutschunterricht
+- id: german-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: daily-routine
+  cardType: recognition
+  prompt: das Wetter
+  answer: weather
+  explanation: Always singular. Ask Wie ist das Wetter.
+  lemma: Wetter
+  target: das Wetter
+  sentence: Das Wetter wird morgen besser.
+  sentenceTranslation: The weather will be better tomorrow.
+  acceptedAnswers:
+    - the weather
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ ich hier sitzen?
+  answer: Darf
+  explanation: Dürfen asks for permission and is more polite than kann.
+  lemma: dürfen
+  target: Darf
+  sentence: Darf ich hier sitzen?
+  sentenceTranslation: May I sit here?
+  hint: (to be allowed to)
+  grammarTags:
+    - verb
+    - modal
+    - present
+- id: german-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: travel
+  cardType: production
+  prompt: the ride
+  answer: die Fahrt
+  explanation: From fahren. The plural is die Fahrten.
+  lemma: Fahrt
+  target: die Fahrt
+  sentence: Die Fahrt dauert eine Stunde.
+  sentenceTranslation: The ride takes an hour.
+  hint: (trip by car, bus or train)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: opinions
+  cardType: cloze
+  prompt: Ich ___ oft an dich.
+  answer: denke
+  explanation: To think of someone is denken an plus accusative.
+  lemma: denken
+  target: denke
+  sentence: Ich denke oft an dich.
+  sentenceTranslation: I often think of you.
+  hint: (to think)
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: greetings
+  cardType: production
+  prompt: the parents
+  answer: die Eltern
+  explanation: Only used in the plural. One parent is ein Elternteil.
+  lemma: Eltern
+  target: die Eltern
+  sentence: Die Eltern wohnen in Bremen.
+  sentenceTranslation: The parents live in Bremen.
+  grammarTags:
+    - noun
+    - plural
+- id: german-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: shopping
+  cardType: recognition
+  prompt: tragen
+  answer: to wear
+  explanation: Tragen means both to wear and to carry.
+  lemma: tragen
+  target: tragen
+  sentence: Er trägt heute eine rote Mütze.
+  sentenceTranslation: He is wearing a red hat today.
+  acceptedAnswers:
+    - wear
+    - to carry
+    - carry
+  grammarTags:
+    - verb
+    - stem-change
+    - present
+- id: german-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: connectors
+  cardType: recognition
+  prompt: hinter
+  answer: behind
+  explanation: Dative for location, accusative for movement.
+  lemma: hinter
+  target: hinter
+  sentence: Der Garten ist hinter dem Haus.
+  sentenceTranslation: The garden is behind the house.
+  grammarTags:
+    - preposition
+    - dative
+- id: german-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wem ___ dieser Schirm?
+  answer: gehört
+  explanation: The owner is in the dative. Wem is the dative of wer.
+  lemma: gehören
+  target: gehört
+  sentence: Wem gehört dieser Schirm?
+  sentenceTranslation: Who does this umbrella belong to?
+  hint: (to belong)
+  grammarTags:
+    - verb
+    - dative
+    - present
+- id: german-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: time-numbers
+  cardType: cloze
+  prompt: Ich habe morgen ___.
+  answer: Geburtstag
+  explanation: German says I have birthday. The wish is Alles Gute zum Geburtstag.
+  lemma: Geburtstag
+  target: Geburtstag
+  sentence: Ich habe morgen Geburtstag.
+  sentenceTranslation: It is my birthday tomorrow.
+  hint: (birthday)
+  grammarTags:
+    - noun
+    - masculine
+- id: german-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: daily-routine
+  cardType: production
+  prompt: the girl
+  answer: das Mädchen
+  explanation: All words ending in -chen are neuter.
+  lemma: Mädchen
+  target: das Mädchen
+  sentence: Das Mädchen spielt Gitarre.
+  sentenceTranslation: The girl is playing the guitar.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: travel
+  cardType: cloze
+  prompt: ___ ist direkt vor dem Haus.
+  answer: Die Haltestelle
+  explanation: Used for buses and trams.
+  lemma: Haltestelle
+  target: Die Haltestelle
+  sentence: Die Haltestelle ist direkt vor dem Haus.
+  sentenceTranslation: The bus stop is right in front of the house.
+  acceptedAnswers:
+    - Die Bushaltestelle
+  hint: (the place where the bus stops)
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+- id: german-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: food-dining
+  cardType: production
+  prompt: the breakfast
+  answer: das Frühstück
+  explanation: From früh, early, and Stück, piece.
+  lemma: Frühstück
+  target: das Frühstück
+  sentence: Das Frühstück ist fertig.
+  sentenceTranslation: Breakfast is ready.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: daily-routine
+  cardType: recognition
+  prompt: der Junge
+  answer: boy
+  explanation: It adds -n outside the nominative, so ich sehe den Jungen.
+  lemma: Junge
+  target: der Junge
+  sentence: Der Junge ist zehn Jahre alt.
+  sentenceTranslation: The boy is ten years old.
+  acceptedAnswers:
+    - the boy
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - n-declension
+- id: german-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: health-help
+  cardType: cloze
+  prompt: Hat ___ Nebenwirkungen?
+  answer: das Medikament
+  explanation: The plural is die Medikamente.
+  lemma: Medikament
+  target: das Medikament
+  sentence: Hat das Medikament Nebenwirkungen?
+  sentenceTranslation: Does the medicine have side effects?
+  hint: (the medicine)
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+- id: german-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: connectors
+  cardType: production
+  prompt: together
+  answer: zusammen
+  explanation: Waiters ask Zusammen oder getrennt, one bill or separate ones.
+  lemma: zusammen
+  target: zusammen
+  sentence: Wir lernen heute zusammen Deutsch.
+  sentenceTranslation: We are studying German together today.
+  acceptedAnswers:
+    - gemeinsam
+  grammarTags:
+    - adverb
+- id: german-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: greetings
+  cardType: cloze
+  prompt: Darf ich mich kurz ___?
+  answer: vorstellen
+  explanation: With another verb the separable verb stays in one piece at the end.
+  lemma: vorstellen
+  target: vorstellen
+  sentence: Darf ich mich kurz vorstellen?
+  sentenceTranslation: May I briefly introduce myself?
+  hint: (to introduce)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: german-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: work-study
+  cardType: recognition
+  prompt: der Kollege
+  answer: colleague
+  explanation: A female colleague is die Kollegin.
+  lemma: Kollege
+  target: der Kollege
+  sentence: Der Kollege hat heute frei.
+  sentenceTranslation: The coworker is off today.
+  acceptedAnswers:
+    - coworker
+    - co-worker
+    - the colleague
+    - the coworker
+    - the co-worker
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - n-declension
+- id: german-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: time-numbers
+  cardType: production
+  prompt: one hundred
+  answer: hundert
+  explanation: Two hundred is zweihundert, written as one word.
+  lemma: hundert
+  target: hundert
+  sentence: Meine Oma wird bald hundert.
+  sentenceTranslation: My grandma will soon be one hundred.
+  acceptedAnswers:
+    - einhundert
+  grammarTags:
+    - number
+- id: german-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ist ___ noch frei?
+  answer: dieser Stuhl
+  explanation: Dieser takes the same endings as der. The plural is die Stühle.
+  lemma: Stuhl
+  target: dieser Stuhl
+  sentence: Ist dieser Stuhl noch frei?
+  sentenceTranslation: Is this chair still free?
+  hint: (this chair)
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+- id: german-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: shopping
+  cardType: recognition
+  prompt: geschlossen
+  answer: closed
+  explanation: Seen on doors. The opposite sign is geöffnet.
+  lemma: geschlossen
+  target: geschlossen
+  sentence: Am Sonntag sind die Läden geschlossen.
+  sentenceTranslation: On Sunday the stores are closed.
+  grammarTags:
+    - adjective
+- id: german-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: travel
+  cardType: production
+  prompt: the airplane
+  answer: das Flugzeug
+  explanation: The plural is die Flugzeuge. Casually people say der Flieger.
+  lemma: Flugzeug
+  target: das Flugzeug
+  sentence: Das Flugzeug landet um neun.
+  sentenceTranslation: The airplane lands at nine.
+  acceptedAnswers:
+    - der Flieger
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: opinions
+  cardType: recognition
+  prompt: sagen
+  answer: to say
+  explanation: Dazu refers back to the topic, about it.
+  lemma: sagen
+  target: sagen
+  sentence: Was sagt dein Chef dazu?
+  sentenceTranslation: What does your boss say about it?
+  acceptedAnswers:
+    - say
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: food-dining
+  cardType: recognition
+  prompt: kalt
+  answer: cold
+  explanation: Mir ist kalt means I feel cold.
+  lemma: kalt
+  target: kalt
+  sentence: Das Essen ist schon kalt.
+  sentenceTranslation: The food is already cold.
+  grammarTags:
+    - adjective
+- id: german-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: connectors
+  cardType: recognition
+  prompt: schon
+  answer: already
+  explanation: One dot pair away from schön, beautiful. The vowel is a plain long o.
+  lemma: schon
+  target: schon
+  sentence: Ich bin schon fertig.
+  sentenceTranslation: I am already done.
+  grammarTags:
+    - adverb
+- id: german-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: daily-routine
+  cardType: cloze
+  prompt: Kannst du bitte ___ ausmachen?
+  answer: den Fernseher
+  explanation: The verb for watching TV is fernsehen.
+  lemma: Fernseher
+  target: den Fernseher
+  sentence: Kannst du bitte den Fernseher ausmachen?
+  sentenceTranslation: Can you turn off the TV, please?
+  hint: (the TV)
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+- id: german-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: work-study
+  cardType: recognition
+  prompt: die Hausaufgabe
+  answer: homework
+  explanation: Usually plural, as in Hausaufgaben machen.
+  lemma: Hausaufgabe
+  target: die Hausaufgabe
+  sentence: Die Hausaufgabe ist für morgen.
+  sentenceTranslation: The homework is for tomorrow.
+  acceptedAnswers:
+    - homework assignment
+    - the homework
+    - the homework assignment
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: daily-routine
+  cardType: production
+  prompt: pleasantly hot, not cold
+  answer: warm
+  explanation: For high heat use heiß.
+  lemma: warm
+  target: warm
+  sentence: Im Mai ist es warm.
+  sentenceTranslation: In May it is warm.
+  hint: (one step below heiß)
+  grammarTags:
+    - adjective
+- id: german-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: health-help
+  cardType: cloze
+  prompt: Nächste Woche muss ich ___.
+  answer: zum Zahnarzt
+  explanation: The verb gehen is often dropped after müssen.
+  lemma: Zahnarzt
+  target: zum Zahnarzt
+  sentence: Nächste Woche muss ich zum Zahnarzt.
+  sentenceTranslation: Next week I have to go to the dentist.
+  hint: (to the dentist)
+  grammarTags:
+    - noun
+    - masculine
+    - dative
+  acceptedAnswers:
+    - zur Zahnärztin
+- id: german-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: time-numbers
+  cardType: cloze
+  prompt: Wann ___ das Konzert?
+  answer: beginnt
+  explanation: Anfangen means the same and is separable.
+  lemma: beginnen
+  target: beginnt
+  sentence: Wann beginnt das Konzert?
+  sentenceTranslation: When does the concert start?
+  hint: (to begin)
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: shopping
+  cardType: production
+  prompt: black
+  answer: schwarz
+  explanation: Schwarzfahren is riding without a ticket.
+  lemma: schwarz
+  target: schwarz
+  sentence: Der Kaffee ist schwarz.
+  sentenceTranslation: The coffee is black.
+  grammarTags:
+    - adjective
+- id: german-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: travel
+  cardType: cloze
+  prompt: Der Kiosk ist gleich um ___.
+  answer: die Ecke
+  explanation: Um takes the accusative. The plural is die Ecken.
+  lemma: Ecke
+  target: die Ecke
+  sentence: Der Kiosk ist gleich um die Ecke.
+  sentenceTranslation: The kiosk is just around the corner.
+  hint: (the corner)
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+- id: german-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: daily-routine
+  cardType: recognition
+  prompt: lachen
+  answer: to laugh
+  explanation: To laugh about something is lachen über plus accusative.
+  lemma: lachen
+  target: lachen
+  sentence: Die Kinder lachen laut.
+  sentenceTranslation: The children are laughing loudly.
+  acceptedAnswers:
+    - laugh
+  grammarTags:
+    - verb
+- id: german-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: food-dining
+  cardType: production
+  prompt: the aquatic animal with fins that people eat
+  answer: der Fisch
+  explanation: The plural is die Fische. Many places serve it on Fridays.
+  lemma: Fisch
+  target: der Fisch
+  sentence: Der Fisch ist ganz frisch.
+  sentenceTranslation: The fish is very fresh.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ich ___ am Samstag das Bad.
+  answer: putze
+  explanation: Zähne putzen is to brush your teeth.
+  lemma: putzen
+  target: putze
+  sentence: Ich putze am Samstag das Bad.
+  sentenceTranslation: I clean the bathroom on Saturday.
+  acceptedAnswers:
+    - reinige
+  hint: (to clean)
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: connectors
+  cardType: cloze
+  prompt: Wasch dir ___ dem Essen die Hände.
+  answer: vor
+  explanation: In a time sense vor takes the dative.
+  lemma: vor
+  target: vor
+  sentence: Wasch dir vor dem Essen die Hände.
+  sentenceTranslation: Wash your hands before eating.
+  hint: (before)
+  grammarTags:
+    - preposition
+    - dative
+- id: german-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: health-help
+  cardType: production
+  prompt: the upper limb between shoulder and hand
+  answer: der Arm
+  explanation: The plural is die Arme.
+  lemma: Arm
+  target: der Arm
+  sentence: Der Arm ist gebrochen.
+  sentenceTranslation: The arm is broken.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: greetings
+  cardType: cloze
+  prompt: Haben Sie schon ___?
+  answer: Kinder
+  explanation: The singular is das Kind.
+  lemma: Kinder
+  target: Kinder
+  sentence: Haben Sie schon Kinder?
+  sentenceTranslation: Do you have children yet?
+  hint: (sons or daughters)
+  grammarTags:
+    - noun
+    - plural
+- id: german-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ schwimmen wir oft im See.
+  answer: Im Sommer
+  explanation: All four seasons are masculine and take im.
+  lemma: Sommer
+  target: Im Sommer
+  sentence: Im Sommer schwimmen wir oft im See.
+  sentenceTranslation: In the summer we often swim in the lake.
+  hint: (in the warmest season)
+  grammarTags:
+    - noun
+    - masculine
+    - dative
+- id: german-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: opinions
+  cardType: recognition
+  prompt: lieben
+  answer: to love
+  explanation: Stronger than mögen. For people it means romantic or family love.
+  lemma: lieben
+  target: lieben
+  sentence: Meine Kinder lieben Schokolade.
+  sentenceTranslation: My children love chocolate.
+  acceptedAnswers:
+    - love
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: travel
+  cardType: recognition
+  prompt: besuchen
+  answer: to visit
+  explanation: For people and places. Eine Schule besuchen is to attend a school.
+  lemma: besuchen
+  target: besuchen
+  sentence: Am Wochenende besuchen wir unsere Großeltern.
+  sentenceTranslation: On the weekend we are visiting our grandparents.
+  acceptedAnswers:
+    - visit
+  grammarTags:
+    - verb
+    - present
+- id: german-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: daily-routine
+  cardType: recognition
+  prompt: schwimmen
+  answer: to swim
+  explanation: Schwimmen gehen is to go swimming.
+  lemma: schwimmen
+  target: schwimmen
+  sentence: Meine Tochter lernt gerade schwimmen.
+  sentenceTranslation: My daughter is learning to swim.
+  acceptedAnswers:
+    - swim
+  grammarTags:
+    - verb
+- id: german-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: food-dining
+  cardType: recognition
+  prompt: der Kuchen
+  answer: cake
+  explanation: Kaffee und Kuchen is a classic afternoon break.
+  lemma: Kuchen
+  target: der Kuchen
+  sentence: Der Kuchen ist mit Äpfeln.
+  sentenceTranslation: The cake has apples in it.
+  acceptedAnswers:
+    - the cake
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: travel
+  cardType: recognition
+  prompt: die Brücke
+  answer: bridge
+  explanation: The plural is die Brücken.
+  lemma: Brücke
+  target: die Brücke
+  sentence: Die Brücke geht über den Rhein.
+  sentenceTranslation: The bridge goes across the Rhine.
+  acceptedAnswers:
+    - the bridge
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: time-numbers
+  cardType: recognition
+  prompt: manchmal
+  answer: sometimes
+  explanation: Between oft, often, and selten, rarely.
+  lemma: manchmal
+  target: manchmal
+  sentence: Manchmal arbeite ich am Samstag.
+  sentenceTranslation: Sometimes I work on Saturdays.
+  grammarTags:
+    - adverb
+- id: german-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: shopping
+  cardType: recognition
+  prompt: das Geschenk
+  answer: present
+  explanation: A false friend. Das Gift is poison.
+  lemma: Geschenk
+  target: das Geschenk
+  sentence: Das Geschenk ist für dich.
+  sentenceTranslation: The present is for you.
+  acceptedAnswers:
+    - gift
+    - the present
+    - the gift
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: health-help
+  cardType: recognition
+  prompt: die Zahnbürste
+  answer: toothbrush
+  explanation: Zahn is tooth and Bürste is brush.
+  lemma: Zahnbürste
+  target: die Zahnbürste
+  sentence: Die Zahnbürste ist im Bad.
+  sentenceTranslation: The toothbrush is in the bathroom.
+  acceptedAnswers:
+    - the toothbrush
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: connectors
+  cardType: recognition
+  prompt: zwischen
+  answer: between
+  explanation: Dative for location, accusative for movement.
+  lemma: zwischen
+  target: zwischen
+  sentence: Das Café ist zwischen Bank und Post.
+  sentenceTranslation: The cafe is between the bank and the post office.
+  grammarTags:
+    - preposition
+    - dative
+- id: german-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: opinions
+  cardType: recognition
+  prompt: leider
+  answer: unfortunately
+  explanation: A polite way to soften a no.
+  lemma: leider
+  target: leider
+  sentence: Leider habe ich morgen keine Zeit.
+  sentenceTranslation: Unfortunately I have no time tomorrow.
+  grammarTags:
+    - adverb
+- id: german-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: work-study
+  cardType: recognition
+  prompt: die Pause
+  answer: break
+  explanation: Pause machen is to take a break.
+  lemma: Pause
+  target: die Pause
+  sentence: Die Pause dauert zehn Minuten.
+  sentenceTranslation: The break lasts ten minutes.
+  acceptedAnswers:
+    - the break
+  grammarTags:
+    - noun
+    - feminine
+    - singular

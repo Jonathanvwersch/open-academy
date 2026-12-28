@@ -1,0 +1,5244 @@
+- id: spanish-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: hola
+  answer: hello
+  explanation: The everyday greeting for anyone at any time of day.
+  lemma: hola
+  target: hola
+  sentence: Hola, me llamo Ana.
+  sentenceTranslation: Hello, my name is Ana.
+  acceptedAnswers:
+    - hi
+  grammarTags:
+    - interjection
+- id: spanish-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: greetings
+  cardType: cloze
+  prompt: ___, señora López.
+  answer: buenos días
+  explanation: Used until about noon. Días is masculine even though it ends in a.
+  lemma: buenos días
+  target: buenos días
+  sentence: Buenos días, señora López.
+  sentenceTranslation: Good morning, Mrs. López.
+  hint: (good morning)
+  grammarTags:
+    - phrase
+- id: spanish-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: health-help
+  cardType: recognition
+  prompt: ayuda
+  answer: help
+  explanation: Shout ¡Ayuda! in an emergency, or use it politely with necesito.
+  lemma: ayuda
+  target: ayuda
+  sentence: Necesito ayuda, por favor.
+  sentenceTranslation: I need help, please.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: greetings
+  cardType: production
+  prompt: thank you
+  answer: gracias
+  explanation: Add muchas before it to say thank you very much.
+  lemma: gracias
+  target: gracias
+  sentence: Muchas gracias por la comida.
+  sentenceTranslation: Thank you very much for the food.
+  acceptedAnswers:
+    - muchas gracias
+  grammarTags:
+    - interjection
+- id: spanish-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: food-dining
+  cardType: recognition
+  prompt: por favor
+  answer: please
+  explanation: It can go at the start or the end of a request.
+  lemma: por favor
+  target: por favor
+  sentence: Un café, por favor.
+  sentenceTranslation: A coffee, please.
+  grammarTags:
+    - phrase
+- id: spanish-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: greetings
+  cardType: cloze
+  prompt: Soy Carlos, ___.
+  answer: mucho gusto
+  explanation: Said when you meet someone for the first time.
+  lemma: mucho gusto
+  target: mucho gusto
+  sentence: Soy Carlos, mucho gusto.
+  sentenceTranslation: I'm Carlos, nice to meet you.
+  acceptedAnswers:
+    - encantado
+    - encantada
+  hint: (nice to meet you)
+  grammarTags:
+    - phrase
+- id: spanish-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: health-help
+  cardType: recognition
+  prompt: no entiendo
+  answer: I don't understand
+  explanation: Put no directly before the verb to make it negative.
+  lemma: no entender
+  target: no entiendo
+  sentence: Perdón, no entiendo la pregunta.
+  sentenceTranslation: Sorry, I don't understand the question.
+  acceptedAnswers:
+    - I do not understand
+  grammarTags:
+    - phrase
+    - verb
+    - present
+- id: spanish-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: greetings
+  cardType: production
+  prompt: you're welcome
+  answer: de nada
+  explanation: Literally of nothing. In Mexico you also hear por nada.
+  lemma: de nada
+  target: de nada
+  sentence: De nada, señor, buen viaje.
+  sentenceTranslation: You're welcome, sir, have a good trip.
+  acceptedAnswers:
+    - por nada
+    - no hay de qué
+  grammarTags:
+    - phrase
+- id: spanish-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: greetings
+  cardType: recognition
+  prompt: adiós
+  answer: goodbye
+  explanation: A general goodbye. Nos vemos is a more casual option.
+  lemma: adiós
+  target: adiós
+  sentence: Adiós, nos vemos el lunes.
+  sentenceTranslation: Goodbye, see you on Monday.
+  acceptedAnswers:
+    - bye
+  grammarTags:
+    - interjection
+- id: spanish-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: travel
+  cardType: cloze
+  prompt: Perdón, ¿___ el baño?
+  answer: dónde está
+  explanation: Use estar, not ser, to ask for a location.
+  lemma: dónde estar
+  target: dónde está
+  sentence: Perdón, ¿dónde está el baño?
+  sentenceTranslation: Excuse me, where is the bathroom?
+  hint: (where is)
+  grammarTags:
+    - question
+    - verb
+    - present
+- id: spanish-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: health-help
+  cardType: recognition
+  prompt: perdón
+  answer: excuse me
+  explanation: Works both for apologizing and for getting attention.
+  lemma: perdón
+  target: perdón
+  sentence: Perdón, ¿habla usted inglés?
+  sentenceTranslation: Excuse me, do you speak English?
+  acceptedAnswers:
+    - sorry
+    - pardon
+  grammarTags:
+    - interjection
+- id: spanish-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: shopping
+  cardType: production
+  prompt: how much does it cost?
+  answer: ¿cuánto cuesta?
+  explanation: Use cuestan when you ask about more than one thing.
+  lemma: cuánto costar
+  target: ¿cuánto cuesta?
+  sentence: Disculpe, señor, ¿cuánto cuesta?
+  sentenceTranslation: Excuse me, sir, how much does it cost?
+  acceptedAnswers:
+    - cuánto cuesta
+    - ¿cuánto vale?
+    - ¿cuánto es?
+  grammarTags:
+    - question
+    - verb
+    - present
+- id: spanish-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: recognition
+  prompt: ¿cómo estás?
+  answer: how are you?
+  explanation: Informal, for friends and family. Use ¿cómo está? with usted.
+  lemma: cómo estar
+  target: ¿cómo estás?
+  sentence: Hola, María, ¿cómo estás?
+  sentenceTranslation: Hi, María, how are you?
+  acceptedAnswers:
+    - how are you doing?
+  grammarTags:
+    - question
+    - verb
+    - present
+- id: spanish-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: greetings
+  cardType: cloze
+  prompt: Buenas tardes, ___ Diego.
+  answer: me llamo
+  explanation: Literally I call myself. Mi nombre es is also correct.
+  lemma: llamarse
+  target: me llamo
+  sentence: Buenas tardes, me llamo Diego.
+  sentenceTranslation: Good afternoon, my name is Diego.
+  acceptedAnswers:
+    - mi nombre es
+  hint: (my name is)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+    - first-person-singular
+- id: spanish-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: food-dining
+  cardType: recognition
+  prompt: la cuenta
+  answer: the bill
+  explanation: In restaurants you ask for it. It rarely comes on its own.
+  lemma: cuenta
+  target: la cuenta
+  sentence: La cuenta, por favor.
+  sentenceTranslation: The bill, please.
+  acceptedAnswers:
+    - the check
+    - bill
+    - check
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: health-help
+  cardType: production
+  prompt: I don't know
+  answer: no sé
+  explanation: The accent separates sé (I know) from the pronoun se.
+  lemma: no saber
+  target: no sé
+  sentence: No sé dónde está Pedro.
+  sentenceTranslation: I don't know where Pedro is.
+  acceptedAnswers:
+    - yo no sé
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: greetings
+  cardType: recognition
+  prompt: ¿cómo te llamas?
+  answer: what's your name?
+  explanation: Informal. Use ¿cómo se llama? with someone you address as usted.
+  lemma: cómo llamarse
+  target: ¿cómo te llamas?
+  sentence: Hola, ¿cómo te llamas?
+  sentenceTranslation: Hi, what's your name?
+  acceptedAnswers:
+    - what is your name?
+  grammarTags:
+    - question
+    - verb
+    - reflexive
+    - present
+- id: spanish-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ un café con leche.
+  answer: quiero
+  explanation: From querer. The e changes to ie in most present forms.
+  lemma: querer
+  target: quiero
+  sentence: Quiero un café con leche.
+  sentenceTranslation: I want a coffee with milk.
+  acceptedAnswers:
+    - yo quiero
+  hint: (I want)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: health-help
+  cardType: recognition
+  prompt: más despacio
+  answer: more slowly
+  explanation: A key phrase when someone talks too fast.
+  lemma: más despacio
+  target: más despacio
+  sentence: ¿Puede hablar más despacio, por favor?
+  sentenceTranslation: Can you speak more slowly, please?
+  acceptedAnswers:
+    - slower
+  grammarTags:
+    - adverb
+    - phrase
+- id: spanish-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: greetings
+  cardType: production
+  prompt: see you later
+  answer: hasta luego
+  explanation: Hasta means until. It is polite in shops and with strangers.
+  lemma: hasta luego
+  target: hasta luego
+  sentence: Gracias por todo, hasta luego.
+  sentenceTranslation: Thanks for everything, see you later.
+  acceptedAnswers:
+    - nos vemos luego
+    - nos vemos
+  grammarTags:
+    - phrase
+- id: spanish-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: recognition
+  prompt: buenas noches
+  answer: good evening / good night
+  explanation: Used both to greet people after dark and to say good night.
+  lemma: buenas noches
+  target: buenas noches
+  sentence: Buenas noches, mesa para dos.
+  sentenceTranslation: Good evening, table for two.
+  acceptedAnswers:
+    - good night
+    - good evening
+  grammarTags:
+    - phrase
+- id: spanish-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ para dos, por favor.
+  answer: una mesa
+  explanation: Say this when you arrive at a restaurant.
+  lemma: mesa
+  target: una mesa
+  sentence: Una mesa para dos, por favor.
+  sentenceTranslation: A table for two, please.
+  hint: (a table)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: health-help
+  cardType: recognition
+  prompt: el baño
+  answer: the bathroom
+  explanation: The normal word in Mexico for a restroom anywhere.
+  lemma: baño
+  target: el baño
+  sentence: El baño está al fondo.
+  sentenceTranslation: The bathroom is at the back.
+  acceptedAnswers:
+    - the restroom
+    - the toilet
+    - bathroom
+    - restroom
+    - toilet
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: health-help
+  cardType: cloze
+  prompt: ___ un doctor ahora mismo.
+  answer: necesito
+  explanation: A regular ar verb, followed by a noun or an infinitive.
+  lemma: necesitar
+  target: necesito
+  sentence: Necesito un doctor ahora mismo.
+  sentenceTranslation: I need a doctor right now.
+  acceptedAnswers:
+    - yo necesito
+  hint: (I need)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: greetings
+  cardType: recognition
+  prompt: con permiso
+  answer: excuse me (to get past)
+  explanation: Said when you need to pass someone or leave the table.
+  lemma: con permiso
+  target: con permiso
+  sentence: Con permiso, voy a pasar.
+  sentenceTranslation: Excuse me, I'm going to come through.
+  acceptedAnswers:
+    - excuse me
+  grammarTags:
+    - phrase
+- id: spanish-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: time-numbers
+  cardType: cloze
+  prompt: ¿___ abre el banco?
+  answer: a qué hora
+  explanation: Spanish keeps the preposition a at the start of the question.
+  lemma: a qué hora
+  target: a qué hora
+  sentence: ¿A qué hora abre el banco?
+  sentenceTranslation: What time does the bank open?
+  hint: (at what time)
+  grammarTags:
+    - question
+    - phrase
+- id: spanish-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: recognition
+  prompt: buenas tardes
+  answer: good afternoon
+  explanation: Used from noon until it gets dark.
+  lemma: buenas tardes
+  target: buenas tardes
+  sentence: Buenas tardes, ¿en qué le ayudo?
+  sentenceTranslation: Good afternoon, how can I help you?
+  grammarTags:
+    - phrase
+- id: spanish-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: health-help
+  cardType: production
+  prompt: do you speak English?
+  answer: ¿habla inglés?
+  explanation: The usted form is the polite choice with strangers.
+  lemma: hablar inglés
+  target: ¿habla inglés?
+  sentence: Disculpe, señor, ¿habla inglés?
+  sentenceTranslation: Excuse me, sir, do you speak English?
+  acceptedAnswers:
+    - ¿habla usted inglés?
+    - habla inglés
+  hint: (formal)
+  grammarTags:
+    - question
+    - verb
+    - present
+- id: spanish-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: greetings
+  cardType: recognition
+  prompt: muy bien
+  answer: very well
+  explanation: The standard answer to ¿cómo estás?
+  lemma: muy bien
+  target: muy bien
+  sentence: Estoy muy bien, gracias.
+  sentenceTranslation: I'm very well, thank you.
+  acceptedAnswers:
+    - very good
+  grammarTags:
+    - phrase
+    - adverb
+- id: spanish-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: travel
+  cardType: cloze
+  prompt: Quiero ___ para Puebla.
+  answer: un boleto
+  explanation: Boleto is the Latin American word. Spain uses billete.
+  lemma: boleto
+  target: un boleto
+  sentence: Quiero un boleto para Puebla.
+  sentenceTranslation: I want a ticket to Puebla.
+  hint: (a ticket)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: greetings
+  cardType: recognition
+  prompt: lo siento
+  answer: I'm sorry
+  explanation: A sincere apology, stronger than perdón.
+  lemma: sentirlo
+  target: lo siento
+  sentence: Lo siento, no hay mesas.
+  sentenceTranslation: I'm sorry, there are no tables.
+  acceptedAnswers:
+    - sorry
+    - I am sorry
+  grammarTags:
+    - phrase
+    - verb
+    - present
+- id: spanish-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: opinions
+  cardType: production
+  prompt: it's okay
+  answer: está bien
+  explanation: Also used to agree, like all right.
+  lemma: estar bien
+  target: está bien
+  sentence: Está bien, no hay problema.
+  sentenceTranslation: It's okay, there's no problem.
+  acceptedAnswers:
+    - está bueno
+    - ok
+  grammarTags:
+    - phrase
+    - verb
+    - present
+- id: spanish-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: travel
+  cardType: recognition
+  prompt: a la derecha
+  answer: to the right
+  explanation: Do not confuse it with derecho, which means straight ahead.
+  lemma: a la derecha
+  target: a la derecha
+  sentence: El hotel está a la derecha.
+  sentenceTranslation: The hotel is to the right.
+  acceptedAnswers:
+    - on the right
+  grammarTags:
+    - phrase
+- id: spanish-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: travel
+  cardType: cloze
+  prompt: El banco está ___.
+  answer: a la izquierda
+  explanation: The opposite is a la derecha.
+  lemma: a la izquierda
+  target: a la izquierda
+  sentence: El banco está a la izquierda.
+  sentenceTranslation: The bank is to the left.
+  hint: (to the left)
+  grammarTags:
+    - phrase
+- id: spanish-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: greetings
+  cardType: recognition
+  prompt: ¿de dónde eres?
+  answer: where are you from?
+  explanation: Origin uses ser. The preposition de comes first.
+  lemma: de dónde ser
+  target: ¿de dónde eres?
+  sentence: Hola, Carlos, ¿de dónde eres?
+  sentenceTranslation: Hi, Carlos, where are you from?
+  grammarTags:
+    - question
+    - verb
+    - present
+- id: spanish-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: travel
+  cardType: cloze
+  prompt: Yo ___ Canadá.
+  answer: soy de
+  explanation: Use soy de plus a city or country to give your origin.
+  lemma: ser de
+  target: soy de
+  sentence: Yo soy de Canadá.
+  sentenceTranslation: I'm from Canada.
+  acceptedAnswers:
+    - vengo de
+  hint: (I'm from)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: greetings
+  cardType: recognition
+  prompt: yo
+  answer: I
+  explanation: Usually dropped because the verb ending already shows the subject.
+  lemma: yo
+  target: yo
+  sentence: Yo soy de México.
+  sentenceTranslation: I'm from Mexico.
+  grammarTags:
+    - pronoun
+- id: spanish-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: opinions
+  cardType: production
+  prompt: "yes"
+  answer: sí
+  explanation: With an accent it means yes. Without it, si means if.
+  lemma: sí
+  target: sí
+  sentence: Sí, claro, no hay problema.
+  sentenceTranslation: Yes, of course, no problem.
+  grammarTags:
+    - adverb
+- id: spanish-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: connectors
+  cardType: recognition
+  prompt: y
+  answer: and
+  explanation: Changes to e before a word starting with an i sound.
+  lemma: y
+  target: y
+  sentence: Quiero pan y café.
+  sentenceTranslation: I want bread and coffee.
+  grammarTags:
+    - conjunction
+- id: spanish-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: connectors
+  cardType: cloze
+  prompt: Es caro, ___ es bueno.
+  answer: pero
+  explanation: One r. Perro with rr means dog.
+  lemma: pero
+  target: pero
+  sentence: Es caro, pero es bueno.
+  sentenceTranslation: It's expensive, but it's good.
+  hint: (but)
+  grammarTags:
+    - conjunction
+- id: spanish-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: greetings
+  cardType: recognition
+  prompt: soy
+  answer: I am (identity)
+  explanation: From ser, used for identity, origin and profession.
+  lemma: ser
+  target: soy
+  sentence: Soy estudiante de español.
+  sentenceTranslation: I'm a Spanish student.
+  acceptedAnswers:
+    - I am
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: daily-routine
+  cardType: production
+  prompt: I am
+  answer: estoy
+  explanation: Estar covers location and how you feel at the moment.
+  lemma: estar
+  target: estoy
+  sentence: Estoy en casa con mi familia.
+  sentenceTranslation: I'm at home with my family.
+  acceptedAnswers:
+    - yo estoy
+  hint: (location or state)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: daily-routine
+  cardType: recognition
+  prompt: la casa
+  answer: the house
+  explanation: En casa without the article means at home.
+  lemma: casa
+  target: la casa
+  sentence: La casa es muy grande.
+  sentenceTranslation: The house is very big.
+  acceptedAnswers:
+    - the home
+    - house
+    - home
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: food-dining
+  cardType: production
+  prompt: the water
+  answer: el agua
+  explanation: Feminine, but takes el because it starts with a stressed a.
+  lemma: agua
+  target: el agua
+  sentence: El agua está muy fría.
+  sentenceTranslation: The water is very cold.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: greetings
+  cardType: recognition
+  prompt: tú
+  answer: you (informal)
+  explanation: For friends, family and children. Tu without an accent means your.
+  lemma: tú
+  target: tú
+  sentence: Tú eres mi mejor amigo.
+  sentenceTranslation: You are my best friend.
+  acceptedAnswers:
+    - you
+  grammarTags:
+    - pronoun
+- id: spanish-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ dos hermanos y una hermana.
+  answer: tengo
+  explanation: An irregular yo form from tener.
+  lemma: tener
+  target: tengo
+  sentence: Tengo dos hermanos y una hermana.
+  sentenceTranslation: I have two brothers and one sister.
+  acceptedAnswers:
+    - yo tengo
+  hint: (I have)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: shopping
+  cardType: recognition
+  prompt: hay
+  answer: there is / there are
+  explanation: One form for both singular and plural.
+  lemma: haber
+  target: hay
+  sentence: Hay una tienda en la esquina.
+  sentenceTranslation: There's a store on the corner.
+  acceptedAnswers:
+    - there is
+    - there are
+  grammarTags:
+    - verb
+    - present
+- id: spanish-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: travel
+  cardType: production
+  prompt: I go
+  answer: voy
+  explanation: From ir. Voy a plus an infinitive talks about the near future.
+  lemma: ir
+  target: voy
+  sentence: Voy al trabajo en metro.
+  sentenceTranslation: I go to work by subway.
+  acceptedAnswers:
+    - yo voy
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: time-numbers
+  cardType: recognition
+  prompt: hoy
+  answer: today
+  explanation: The h is silent, as always in Spanish.
+  lemma: hoy
+  target: hoy
+  sentence: Hoy es viernes por fin.
+  sentenceTranslation: Today is Friday at last.
+  grammarTags:
+    - adverb
+- id: spanish-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: greetings
+  cardType: cloze
+  prompt: ___ Luis vive en Guadalajara.
+  answer: mi amigo
+  explanation: Use amiga for a female friend.
+  lemma: amigo
+  target: mi amigo
+  sentence: Mi amigo Luis vive en Guadalajara.
+  sentenceTranslation: My friend Luis lives in Guadalajara.
+  hint: (my friend)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: greetings
+  cardType: recognition
+  prompt: él
+  answer: he
+  explanation: With an accent it means he. Without it, el means the.
+  lemma: él
+  target: él
+  sentence: Él trabaja en un banco.
+  sentenceTranslation: He works in a bank.
+  grammarTags:
+    - pronoun
+- id: spanish-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: connectors
+  cardType: cloze
+  prompt: Mi hermana ___ habla francés.
+  answer: también
+  explanation: Usually placed before the verb or at the end.
+  lemma: también
+  target: también
+  sentence: Mi hermana también habla francés.
+  sentenceTranslation: My sister also speaks French.
+  hint: (also)
+  grammarTags:
+    - adverb
+- id: spanish-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: greetings
+  cardType: recognition
+  prompt: ella
+  answer: she
+  explanation: The ll sounds like the English y.
+  lemma: ella
+  target: ella
+  sentence: Ella es mi profesora de español.
+  sentenceTranslation: She is my Spanish teacher.
+  grammarTags:
+    - pronoun
+- id: spanish-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: daily-routine
+  cardType: production
+  prompt: the family
+  answer: la familia
+  explanation: A singular noun, so it takes a singular verb.
+  lemma: familia
+  target: la familia
+  sentence: La familia come junta los domingos.
+  sentenceTranslation: The family eats together on Sundays.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: daily-routine
+  cardType: recognition
+  prompt: aquí
+  answer: here
+  explanation: You will also hear acá in Mexico.
+  lemma: aquí
+  target: aquí
+  sentence: Vivo aquí con mis padres.
+  sentenceTranslation: I live here with my parents.
+  grammarTags:
+    - adverb
+- id: spanish-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: work-study
+  cardType: cloze
+  prompt: Yo ___ en una oficina.
+  answer: trabajo
+  explanation: The same word is also the noun meaning job.
+  lemma: trabajar
+  target: trabajo
+  sentence: Yo trabajo en una oficina.
+  sentenceTranslation: I work in an office.
+  acceptedAnswers:
+    - laboro
+  hint: (I work)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: opinions
+  cardType: recognition
+  prompt: bueno
+  answer: good
+  explanation: Becomes buen before a masculine singular noun, as in buen día.
+  lemma: bueno
+  target: bueno
+  sentence: El café de aquí es bueno.
+  sentenceTranslation: The coffee here is good.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ cocina muy bien.
+  answer: mi mamá
+  explanation: Mamá is more common in speech than madre, especially in Mexico.
+  lemma: mamá
+  target: mi mamá
+  sentence: Mi mamá cocina muy bien.
+  sentenceTranslation: My mom cooks very well.
+  acceptedAnswers:
+    - mi madre
+  hint: (my mom)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: time-numbers
+  cardType: recognition
+  prompt: ahora
+  answer: now
+  explanation: Ahorita is a very common Mexican form that can mean soon.
+  lemma: ahora
+  target: ahora
+  sentence: Ahora no tengo tiempo.
+  sentenceTranslation: I don't have time now.
+  acceptedAnswers:
+    - right now
+  grammarTags:
+    - adverb
+- id: spanish-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: food-dining
+  cardType: production
+  prompt: I eat
+  answer: como
+  explanation: A regular er verb. It looks the same as como meaning like.
+  lemma: comer
+  target: como
+  sentence: Como arroz casi todos los días.
+  sentenceTranslation: I eat rice almost every day.
+  acceptedAnswers:
+    - yo como
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: greetings
+  cardType: recognition
+  prompt: usted
+  answer: you (formal)
+  explanation: Takes the same verb form as él and ella.
+  lemma: usted
+  target: usted
+  sentence: ¿Usted vive en esta calle?
+  sentenceTranslation: Do you live on this street?
+  acceptedAnswers:
+    - you
+  grammarTags:
+    - pronoun
+- id: spanish-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ voy a la playa.
+  answer: mañana
+  explanation: La mañana with the article means the morning.
+  lemma: mañana
+  target: mañana
+  sentence: Mañana voy a la playa.
+  sentenceTranslation: Tomorrow I'm going to the beach.
+  hint: (tomorrow)
+  grammarTags:
+    - adverb
+- id: spanish-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: opinions
+  cardType: recognition
+  prompt: me gusta
+  answer: I like
+  explanation: Literally it pleases me. Use me gustan with plural things.
+  lemma: gustar
+  target: me gusta
+  sentence: Me gusta la música mexicana.
+  sentenceTranslation: I like Mexican music.
+  acceptedAnswers:
+    - I like it
+  grammarTags:
+    - verb
+    - present
+- id: spanish-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: food-dining
+  cardType: production
+  prompt: the bread
+  answer: el pan
+  explanation: Pan dulce is the sweet bread sold in Mexican bakeries.
+  lemma: pan
+  target: el pan
+  sentence: El pan está sobre la mesa.
+  sentenceTranslation: The bread is on the table.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: daily-routine
+  cardType: recognition
+  prompt: vivo
+  answer: I live
+  explanation: A regular ir verb.
+  lemma: vivir
+  target: vivo
+  sentence: Vivo en un departamento pequeño.
+  sentenceTranslation: I live in a small apartment.
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: shopping
+  cardType: recognition
+  prompt: quieres
+  answer: you want
+  explanation: The tú form of querer, with the change from e to ie.
+  lemma: querer
+  target: quieres
+  sentence: ¿Quieres esta camisa o la otra?
+  sentenceTranslation: Do you want this shirt or the other one?
+  grammarTags:
+    - verb
+    - present
+    - second-person-singular
+- id: spanish-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: greetings
+  cardType: recognition
+  prompt: nosotros
+  answer: we
+  explanation: Use nosotras for an all-female group.
+  lemma: nosotros
+  target: nosotros
+  sentence: Nosotros vivimos cerca del parque.
+  sentenceTranslation: We live near the park.
+  acceptedAnswers:
+    - us
+  grammarTags:
+    - pronoun
+- id: spanish-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: travel
+  cardType: cloze
+  prompt: ___ está en la calle.
+  answer: el carro
+  explanation: Coche is also very common in central Mexico.
+  lemma: carro
+  target: el carro
+  sentence: El carro está en la calle.
+  sentenceTranslation: The car is in the street.
+  acceptedAnswers:
+    - el coche
+    - el auto
+  hint: (the car)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: connectors
+  cardType: recognition
+  prompt: con
+  answer: with
+  explanation: Con plus mí becomes conmigo.
+  lemma: con
+  target: con
+  sentence: Vivo con mi hermana.
+  sentenceTranslation: I live with my sister.
+  grammarTags:
+    - preposition
+- id: spanish-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: time-numbers
+  cardType: production
+  prompt: one
+  answer: uno
+  explanation: Shortens to un before a masculine noun, as in un libro.
+  lemma: uno
+  target: uno
+  sentence: Tengo uno en mi casa.
+  sentenceTranslation: I have one at my house.
+  hint: (number)
+  grammarTags:
+    - number
+- id: spanish-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: connectors
+  cardType: recognition
+  prompt: porque
+  answer: because
+  explanation: One word. ¿Por qué? as two words means why.
+  lemma: porque
+  target: porque
+  sentence: Estudio porque quiero viajar.
+  sentenceTranslation: I study because I want to travel.
+  grammarTags:
+    - conjunction
+- id: spanish-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ trabaja los sábados.
+  answer: mi papá
+  explanation: Without the accent, papa means potato.
+  lemma: papá
+  target: mi papá
+  sentence: Mi papá trabaja los sábados.
+  sentenceTranslation: My dad works on Saturdays.
+  acceptedAnswers:
+    - mi padre
+  hint: (my dad)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: daily-routine
+  cardType: recognition
+  prompt: el perro
+  answer: the dog
+  explanation: Roll the rr so it does not sound like pero.
+  lemma: perro
+  target: el perro
+  sentence: El perro duerme en la cocina.
+  sentenceTranslation: The dog sleeps in the kitchen.
+  acceptedAnswers:
+    - dog
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: time-numbers
+  cardType: cloze
+  prompt: Un café y ___ tacos, por favor.
+  answer: dos
+  explanation: Numbers from two up do not change for gender, except hundreds.
+  lemma: dos
+  target: dos
+  sentence: Un café y dos tacos, por favor.
+  sentenceTranslation: One coffee and two tacos, please.
+  hint: (two)
+  grammarTags:
+    - number
+- id: spanish-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: work-study
+  cardType: recognition
+  prompt: hablo
+  answer: I speak
+  explanation: A regular ar verb. The h is silent.
+  lemma: hablar
+  target: hablo
+  sentence: Hablo un poco de español.
+  sentenceTranslation: I speak a little Spanish.
+  acceptedAnswers:
+    - I talk
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: greetings
+  cardType: cloze
+  prompt: Sí, ___, pase por favor.
+  answer: señor
+  explanation: Use señora for a married or older woman.
+  lemma: señor
+  target: señor
+  sentence: Sí, señor, pase por favor.
+  sentenceTranslation: Yes, sir, please come in.
+  acceptedAnswers:
+    - caballero
+  hint: (sir)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: travel
+  cardType: recognition
+  prompt: la calle
+  answer: the street
+  explanation: A noun ending in e whose gender you must memorize.
+  lemma: calle
+  target: la calle
+  sentence: La calle es muy tranquila.
+  sentenceTranslation: The street is very quiet.
+  acceptedAnswers:
+    - street
+    - road
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: food-dining
+  cardType: production
+  prompt: the food
+  answer: la comida
+  explanation: In Mexico it is also the main midday meal.
+  lemma: comida
+  target: la comida
+  sentence: La comida mexicana es deliciosa.
+  sentenceTranslation: Mexican food is delicious.
+  acceptedAnswers:
+    - los alimentos
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: time-numbers
+  cardType: recognition
+  prompt: tres
+  answer: three
+  explanation: Spanish uses tener for age, literally has three years.
+  lemma: tres
+  target: tres
+  sentence: Mi hija tiene tres años.
+  sentenceTranslation: My daughter is three years old.
+  grammarTags:
+    - number
+- id: spanish-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: health-help
+  cardType: production
+  prompt: I can
+  answer: puedo
+  explanation: From poder, with o changing to ue. Followed by an infinitive.
+  lemma: poder
+  target: puedo
+  sentence: Hoy no puedo ir al trabajo.
+  sentenceTranslation: I can't go to work today.
+  acceptedAnswers:
+    - yo puedo
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: connectors
+  cardType: recognition
+  prompt: muy
+  answer: very
+  explanation: Goes before adjectives and adverbs. Use mucho with nouns and verbs.
+  lemma: muy
+  target: muy
+  sentence: Estoy muy contento hoy.
+  sentenceTranslation: I'm very happy today.
+  grammarTags:
+    - adverb
+- id: spanish-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: work-study
+  cardType: cloze
+  prompt: Yo ___ español por la noche.
+  answer: estudio
+  explanation: A regular ar verb.
+  lemma: estudiar
+  target: estudio
+  sentence: Yo estudio español por la noche.
+  sentenceTranslation: I study Spanish at night.
+  hint: (I study)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: opinions
+  cardType: cloze
+  prompt: Mi mamá ___ doctora.
+  answer: es
+  explanation: The él, ella and usted form of ser.
+  lemma: ser
+  target: es
+  sentence: Mi mamá es doctora.
+  sentenceTranslation: My mom is a doctor.
+  hint: (is)
+  grammarTags:
+    - verb
+    - present
+    - third-person-singular
+- id: spanish-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ tiene un gato negro.
+  answer: mi hermano
+  explanation: Hermana means sister.
+  lemma: hermano
+  target: mi hermano
+  sentence: Mi hermano tiene un gato negro.
+  sentenceTranslation: My brother has a black cat.
+  hint: (my brother)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: travel
+  cardType: recognition
+  prompt: está
+  answer: is (location or state)
+  explanation: The accent separates it from esta, meaning this.
+  lemma: estar
+  target: está
+  sentence: El baño está ocupado.
+  sentenceTranslation: The bathroom is occupied.
+  acceptedAnswers:
+    - is
+    - he is
+    - she is
+    - it is
+  grammarTags:
+    - verb
+    - present
+    - third-person-singular
+- id: spanish-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: shopping
+  cardType: production
+  prompt: the store
+  answer: la tienda
+  explanation: The small corner shop is often called la tiendita in Mexico.
+  lemma: tienda
+  target: la tienda
+  sentence: La tienda cierra a las nueve.
+  sentenceTranslation: The store closes at nine.
+  acceptedAnswers:
+    - el negocio
+    - el comercio
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: time-numbers
+  cardType: recognition
+  prompt: el día
+  answer: the day
+  explanation: A masculine noun despite ending in a.
+  lemma: día
+  target: el día
+  sentence: El día está muy bonito.
+  sentenceTranslation: It's a very nice day.
+  acceptedAnswers:
+    - day
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: greetings
+  cardType: cloze
+  prompt: ¿___ es la señora de rojo?
+  answer: quién
+  explanation: The plural is quiénes.
+  lemma: quién
+  target: quién
+  sentence: ¿Quién es la señora de rojo?
+  sentenceTranslation: Who is the woman in red?
+  hint: (who)
+  grammarTags:
+    - question
+    - pronoun
+- id: spanish-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: connectors
+  cardType: recognition
+  prompt: o
+  answer: or
+  explanation: Changes to u before a word starting with an o sound.
+  lemma: o
+  target: o
+  sentence: ¿Quieres té o café?
+  sentenceTranslation: Do you want tea or coffee?
+  grammarTags:
+    - conjunction
+- id: spanish-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: shopping
+  cardType: production
+  prompt: big
+  answer: grande
+  explanation: Same form for masculine and feminine.
+  lemma: grande
+  target: grande
+  sentence: Es una ciudad muy grande.
+  sentenceTranslation: It's a very big city.
+  acceptedAnswers:
+    - gran
+  grammarTags:
+    - adjective
+    - singular
+- id: spanish-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: food-dining
+  cardType: recognition
+  prompt: el café
+  answer: the coffee
+  explanation: Also the word for a coffee shop.
+  lemma: café
+  target: el café
+  sentence: El café está muy caliente.
+  sentenceTranslation: The coffee is very hot.
+  acceptedAnswers:
+    - coffee
+    - the café
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ tiene cinco años.
+  answer: mi hijo
+  explanation: Hija is daughter, and hijos means children.
+  lemma: hijo
+  target: mi hijo
+  sentence: Mi hijo tiene cinco años.
+  sentenceTranslation: My son is five years old.
+  hint: (my son)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: work-study
+  cardType: recognition
+  prompt: la escuela
+  answer: the school
+  explanation: Used mainly for primary and secondary education.
+  lemma: escuela
+  target: la escuela
+  sentence: La escuela está cerca del parque.
+  sentenceTranslation: The school is near the park.
+  acceptedAnswers:
+    - school
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: time-numbers
+  cardType: cloze
+  prompt: ¿___ llega tu vuelo?
+  answer: cuándo
+  explanation: Question words carry a written accent.
+  lemma: cuándo
+  target: cuándo
+  sentence: ¿Cuándo llega tu vuelo?
+  sentenceTranslation: When does your flight arrive?
+  hint: (when)
+  grammarTags:
+    - question
+    - adverb
+- id: spanish-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: travel
+  cardType: recognition
+  prompt: el camión
+  answer: the bus
+  explanation: In Mexico this means bus as well as truck. Elsewhere bus is autobús.
+  lemma: camión
+  target: el camión
+  sentence: El camión pasa a las ocho.
+  sentenceTranslation: The bus comes by at eight.
+  acceptedAnswers:
+    - the truck
+    - bus
+    - truck
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: greetings
+  cardType: production
+  prompt: the people
+  answer: la gente
+  explanation: Singular in Spanish, so the verb is singular too.
+  lemma: gente
+  target: la gente
+  sentence: La gente de aquí es amable.
+  sentenceTranslation: The people here are kind.
+  acceptedAnswers:
+    - las personas
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: opinions
+  cardType: recognition
+  prompt: quiero ir
+  answer: I want to go
+  explanation: After querer the second verb stays in the infinitive.
+  lemma: querer ir
+  target: quiero ir
+  sentence: Quiero ir a la playa contigo.
+  sentenceTranslation: I want to go to the beach with you.
+  grammarTags:
+    - verb
+    - present
+    - infinitive
+- id: spanish-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: shopping
+  cardType: cloze
+  prompt: Me gusta mucho ___ bolsa.
+  answer: esta
+  explanation: Matches a feminine noun. The masculine form is este.
+  lemma: este
+  target: esta
+  sentence: Me gusta mucho esta bolsa.
+  sentenceTranslation: I really like this bag.
+  hint: (this)
+  grammarTags:
+    - determiner
+    - feminine
+    - singular
+- id: spanish-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: daily-routine
+  cardType: recognition
+  prompt: la puerta
+  answer: the door
+  explanation: Tocar la puerta means to knock.
+  lemma: puerta
+  target: la puerta
+  sentence: La puerta está abierta.
+  sentenceTranslation: The door is open.
+  acceptedAnswers:
+    - door
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: food-dining
+  cardType: production
+  prompt: the milk
+  answer: la leche
+  explanation: Feminine, although it ends in e.
+  lemma: leche
+  target: la leche
+  sentence: La leche está en el refrigerador.
+  sentenceTranslation: The milk is in the refrigerator.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: health-help
+  cardType: recognition
+  prompt: ¿qué pasa?
+  answer: what's going on?
+  explanation: Asks about a problem or simply greets a friend.
+  lemma: qué pasar
+  target: ¿qué pasa?
+  sentence: Oye, Pedro, ¿qué pasa?
+  sentenceTranslation: Hey, Pedro, what's going on?
+  acceptedAnswers:
+    - what's happening?
+    - what's up?
+  grammarTags:
+    - question
+    - verb
+    - present
+- id: spanish-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: time-numbers
+  cardType: cloze
+  prompt: El tren sale en ___ minutos.
+  answer: cinco
+  explanation: Also useful for telling time, as in las tres y cinco.
+  lemma: cinco
+  target: cinco
+  sentence: El tren sale en cinco minutos.
+  sentenceTranslation: The train leaves in five minutes.
+  hint: (five)
+  grammarTags:
+    - number
+- id: spanish-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: travel
+  cardType: recognition
+  prompt: cerca
+  answer: near
+  explanation: Add de before the place you are close to.
+  lemma: cerca
+  target: cerca
+  sentence: Mi casa está cerca de aquí.
+  sentenceTranslation: My house is near here.
+  acceptedAnswers:
+    - close
+    - nearby
+  grammarTags:
+    - adverb
+- id: spanish-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: work-study
+  cardType: cloze
+  prompt: ___ está en la mesa.
+  answer: el libro
+  explanation: Librería means bookstore, not library.
+  lemma: libro
+  target: el libro
+  sentence: El libro está en la mesa.
+  sentenceTranslation: The book is on the table.
+  hint: (the book)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: daily-routine
+  cardType: recognition
+  prompt: tiene
+  answer: he/she has
+  explanation: Also used with usted.
+  lemma: tener
+  target: tiene
+  sentence: Ella tiene el pelo largo.
+  sentenceTranslation: She has long hair.
+  acceptedAnswers:
+    - has
+    - she has
+    - he has
+    - it has
+  grammarTags:
+    - verb
+    - present
+    - third-person-singular
+- id: spanish-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: food-dining
+  cardType: production
+  prompt: I'm hungry
+  answer: tengo hambre
+  explanation: Spanish says I have hunger, using tener.
+  lemma: tener hambre
+  target: tengo hambre
+  sentence: Tengo hambre, vamos a comer.
+  sentenceTranslation: I'm hungry, let's go eat.
+  acceptedAnswers:
+    - yo tengo hambre
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: shopping
+  cardType: recognition
+  prompt: el dinero
+  answer: the money
+  explanation: Mexicans often say la lana in casual speech.
+  lemma: dinero
+  target: el dinero
+  sentence: El dinero está en mi bolsa.
+  sentenceTranslation: The money is in my bag.
+  acceptedAnswers:
+    - money
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: greetings
+  cardType: cloze
+  prompt: Ya es tarde, ___ a casa.
+  answer: vamos
+  explanation: Also means we go. It is the nosotros form of ir.
+  lemma: ir
+  target: vamos
+  sentence: Ya es tarde, vamos a casa.
+  sentenceTranslation: It's late now, let's go home.
+  acceptedAnswers:
+    - vámonos
+  hint: (let's go)
+  grammarTags:
+    - verb
+    - present
+    - first-person-plural
+- id: spanish-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: time-numbers
+  cardType: recognition
+  prompt: la hora
+  answer: the time / the hour
+  explanation: ¿Qué hora es? is how you ask for the time.
+  lemma: hora
+  target: la hora
+  sentence: ¿Sabes la hora de la clase?
+  sentenceTranslation: Do you know the time of the class?
+  acceptedAnswers:
+    - the hour
+    - the time
+    - hour
+    - time
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: shopping
+  cardType: production
+  prompt: cheap
+  answer: barato
+  explanation: Changes to barata with feminine nouns.
+  lemma: barato
+  target: barato
+  sentence: Este hotel es barato y limpio.
+  sentenceTranslation: This hotel is cheap and clean.
+  acceptedAnswers:
+    - barata
+    - económico
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: work-study
+  cardType: recognition
+  prompt: el trabajo
+  answer: the job / the work
+  explanation: Mexicans also say la chamba informally.
+  lemma: trabajo
+  target: el trabajo
+  sentence: El trabajo empieza a las nueve.
+  sentenceTranslation: Work starts at nine.
+  acceptedAnswers:
+    - the job
+    - the work
+    - work
+    - job
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: daily-routine
+  cardType: cloze
+  prompt: El gato duerme en ___.
+  answer: la cama
+  explanation: Hacer la cama means to make the bed.
+  lemma: cama
+  target: la cama
+  sentence: El gato duerme en la cama.
+  sentenceTranslation: The cat sleeps on the bed.
+  hint: (the bed)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: food-dining
+  cardType: recognition
+  prompt: el pollo
+  answer: the chicken
+  explanation: Refers to the food. A live hen is una gallina.
+  lemma: pollo
+  target: el pollo
+  sentence: El pollo con arroz es rico.
+  sentenceTranslation: The chicken with rice is tasty.
+  acceptedAnswers:
+    - chicken
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: health-help
+  cardType: cloze
+  prompt: ___ la cabeza hoy.
+  answer: me duele
+  explanation: Works like gustar. Use the article, not my, with body parts.
+  lemma: doler
+  target: me duele
+  sentence: Me duele la cabeza hoy.
+  sentenceTranslation: My head hurts today.
+  hint: (hurts me)
+  grammarTags:
+    - verb
+    - present
+- id: spanish-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: travel
+  cardType: recognition
+  prompt: lejos
+  answer: far
+  explanation: Add de before the place, as in lejos de aquí.
+  lemma: lejos
+  target: lejos
+  sentence: El aeropuerto está lejos del centro.
+  sentenceTranslation: The airport is far from downtown.
+  acceptedAnswers:
+    - far away
+  grammarTags:
+    - adverb
+- id: spanish-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: opinions
+  cardType: production
+  prompt: pretty
+  answer: bonito
+  explanation: Lindo is a common synonym across Latin America.
+  lemma: bonito
+  target: bonito
+  sentence: Qué bonito es este pueblo.
+  sentenceTranslation: How pretty this town is.
+  acceptedAnswers:
+    - bonita
+    - lindo
+    - linda
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: time-numbers
+  cardType: recognition
+  prompt: la noche
+  answer: the night
+  explanation: Por la noche or en la noche means at night.
+  lemma: noche
+  target: la noche
+  sentence: La noche está fresca.
+  sentenceTranslation: The night is cool.
+  acceptedAnswers:
+    - night
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: connectors
+  cardType: cloze
+  prompt: Este regalo es ___ ti.
+  answer: para
+  explanation: Used for recipients, goals and destinations.
+  lemma: para
+  target: para
+  sentence: Este regalo es para ti.
+  sentenceTranslation: This gift is for you.
+  hint: (for)
+  grammarTags:
+    - preposition
+- id: spanish-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: work-study
+  cardType: recognition
+  prompt: la computadora
+  answer: the computer
+  explanation: The Latin American word. Spain says ordenador.
+  lemma: computadora
+  target: la computadora
+  sentence: La computadora es nueva.
+  sentenceTranslation: The computer is new.
+  acceptedAnswers:
+    - computer
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ habla tres idiomas.
+  answer: mi esposa
+  explanation: Esposo means husband.
+  lemma: esposa
+  target: mi esposa
+  sentence: Mi esposa habla tres idiomas.
+  sentenceTranslation: My wife speaks three languages.
+  acceptedAnswers:
+    - mi mujer
+  hint: (my wife)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: food-dining
+  cardType: recognition
+  prompt: tomo
+  answer: I drink / I take
+  explanation: Tomar covers drinking and taking, including the bus.
+  lemma: tomar
+  target: tomo
+  sentence: Tomo café por la mañana.
+  sentenceTranslation: I drink coffee in the morning.
+  acceptedAnswers:
+    - I drink
+    - I take
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: greetings
+  cardType: cloze
+  prompt: ___ de azul es mi primo.
+  answer: el chico
+  explanation: Muchacho is just as common. In Mexico chico also means small.
+  lemma: chico
+  target: el chico
+  sentence: El chico de azul es mi primo.
+  sentenceTranslation: The boy in blue is my cousin.
+  acceptedAnswers:
+    - el muchacho
+    - el niño
+  hint: (the boy)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: time-numbers
+  cardType: recognition
+  prompt: el tiempo
+  answer: the time / the weather
+  explanation: Also means weather. For clock time use la hora.
+  lemma: tiempo
+  target: el tiempo
+  sentence: El tiempo pasa muy rápido.
+  sentenceTranslation: Time goes by very fast.
+  acceptedAnswers:
+    - the time
+    - the weather
+    - time
+    - weather
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: health-help
+  cardType: production
+  prompt: the hospital
+  answer: el hospital
+  explanation: The h is silent and the stress falls on the last syllable.
+  lemma: hospital
+  target: el hospital
+  sentence: El hospital está en esta avenida.
+  sentenceTranslation: The hospital is on this avenue.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: opinions
+  cardType: recognition
+  prompt: qué bueno
+  answer: how good / great
+  explanation: Qué plus an adjective makes an exclamation.
+  lemma: qué bueno
+  target: qué bueno
+  sentence: Qué bueno que estás aquí.
+  sentenceTranslation: It's great that you're here.
+  acceptedAnswers:
+    - great
+    - how good
+    - that's great
+  grammarTags:
+    - phrase
+    - interjection
+- id: spanish-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: shopping
+  cardType: production
+  prompt: small
+  answer: pequeño
+  explanation: Chico and chiquito are very common in Mexico.
+  lemma: pequeño
+  target: pequeño
+  sentence: Mi cuarto es pequeño pero cómodo.
+  sentenceTranslation: My room is small but comfortable.
+  acceptedAnswers:
+    - pequeña
+    - chico
+    - chica
+    - chiquito
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: daily-routine
+  cardType: recognition
+  prompt: la mesa
+  answer: the table
+  explanation: Poner la mesa means to set the table.
+  lemma: mesa
+  target: la mesa
+  sentence: La mesa es de madera.
+  sentenceTranslation: The table is made of wood.
+  acceptedAnswers:
+    - table
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: time-numbers
+  cardType: cloze
+  prompt: La clase empieza a las ___.
+  answer: ocho
+  explanation: Use a las with every hour except one.
+  lemma: ocho
+  target: ocho
+  sentence: La clase empieza a las ocho.
+  sentenceTranslation: The class starts at eight.
+  hint: (eight)
+  grammarTags:
+    - number
+- id: spanish-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: travel
+  cardType: recognition
+  prompt: la ciudad
+  answer: the city
+  explanation: All nouns ending in dad are feminine.
+  lemma: ciudad
+  target: la ciudad
+  sentence: La ciudad tiene muchos museos.
+  sentenceTranslation: The city has many museums.
+  acceptedAnswers:
+    - city
+    - town
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: food-dining
+  cardType: production
+  prompt: breakfast
+  answer: el desayuno
+  explanation: Meals take the article in Spanish.
+  lemma: desayuno
+  target: el desayuno
+  sentence: El desayuno está listo.
+  sentenceTranslation: Breakfast is ready.
+  hint: (with article)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: work-study
+  cardType: recognition
+  prompt: no puedo
+  answer: I can't
+  explanation: Poder is followed directly by an infinitive.
+  lemma: no poder
+  target: no puedo
+  sentence: No puedo hablar en este momento.
+  sentenceTranslation: I can't talk at the moment.
+  acceptedAnswers:
+    - I cannot
+    - I am not able to
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: connectors
+  cardType: cloze
+  prompt: No hay camión, ___ voy a pie.
+  answer: entonces
+  explanation: A very frequent spoken connector for a result.
+  lemma: entonces
+  target: entonces
+  sentence: No hay camión, entonces voy a pie.
+  sentenceTranslation: There's no bus, so I'm walking.
+  acceptedAnswers:
+    - así que
+  hint: (so, then)
+  grammarTags:
+    - adverb
+    - conjunction
+- id: spanish-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: greetings
+  cardType: recognition
+  prompt: todos
+  answer: everyone / all
+  explanation: Todos los días means every day.
+  lemma: todo
+  target: todos
+  sentence: Todos hablan español en mi casa.
+  sentenceTranslation: Everyone speaks Spanish at my house.
+  acceptedAnswers:
+    - everyone
+    - all
+    - everybody
+  grammarTags:
+    - pronoun
+    - masculine
+    - plural
+- id: spanish-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: shopping
+  cardType: production
+  prompt: expensive
+  answer: caro
+  explanation: One r. Carro with rr means car.
+  lemma: caro
+  target: caro
+  sentence: Este celular es muy caro.
+  sentenceTranslation: This cell phone is very expensive.
+  acceptedAnswers:
+    - cara
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: health-help
+  cardType: recognition
+  prompt: enfermo
+  answer: sick
+  explanation: Use estar because illness is a state. Feminine is enferma.
+  lemma: enfermo
+  target: enfermo
+  sentence: Mi hijo está enfermo hoy.
+  sentenceTranslation: My son is sick today.
+  acceptedAnswers:
+    - ill
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: daily-routine
+  cardType: production
+  prompt: the cat
+  answer: el gato
+  explanation: Use gata for a female cat.
+  lemma: gato
+  target: el gato
+  sentence: El gato toma leche.
+  sentenceTranslation: The cat drinks milk.
+  acceptedAnswers:
+    - la gata
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: time-numbers
+  cardType: recognition
+  prompt: la semana
+  answer: the week
+  explanation: Fin de semana means weekend.
+  lemma: semana
+  target: la semana
+  sentence: La semana tiene siete días.
+  sentenceTranslation: The week has seven days.
+  acceptedAnswers:
+    - week
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: opinions
+  cardType: cloze
+  prompt: ___ es una buena idea.
+  answer: creo que
+  explanation: The word que cannot be dropped as in English.
+  lemma: creer que
+  target: creo que
+  sentence: Creo que es una buena idea.
+  sentenceTranslation: I think it's a good idea.
+  acceptedAnswers:
+    - pienso que
+  hint: (I think that)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: travel
+  cardType: recognition
+  prompt: el avión
+  answer: the plane
+  explanation: Use en avión to say by plane.
+  lemma: avión
+  target: el avión
+  sentence: El avión sale a las diez.
+  sentenceTranslation: The plane leaves at ten.
+  acceptedAnswers:
+    - the airplane
+    - plane
+    - airplane
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: daily-routine
+  cardType: production
+  prompt: the window
+  answer: la ventana
+  explanation: A shop window is un aparador in Mexico.
+  lemma: ventana
+  target: la ventana
+  sentence: Abre la ventana, por favor.
+  sentenceTranslation: Open the window, please.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: food-dining
+  cardType: recognition
+  prompt: la carne
+  answer: the meat
+  explanation: Often means beef specifically. Carne asada is grilled beef.
+  lemma: carne
+  target: la carne
+  sentence: La carne está muy suave.
+  sentenceTranslation: The meat is very tender.
+  acceptedAnswers:
+    - meat
+    - beef
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: time-numbers
+  cardType: cloze
+  prompt: Mi papá ___ llega temprano.
+  answer: siempre
+  explanation: The opposite is nunca.
+  lemma: siempre
+  target: siempre
+  sentence: Mi papá siempre llega temprano.
+  sentenceTranslation: My dad always arrives early.
+  hint: (always)
+  grammarTags:
+    - adverb
+- id: spanish-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: work-study
+  cardType: recognition
+  prompt: la clase
+  answer: the class
+  explanation: Tomar clases means to take lessons.
+  lemma: clase
+  target: la clase
+  sentence: La clase de español es divertida.
+  sentenceTranslation: The Spanish class is fun.
+  acceptedAnswers:
+    - class
+    - the lesson
+    - lesson
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: shopping
+  cardType: cloze
+  prompt: Me gustan ___ negros.
+  answer: los zapatos
+  explanation: Gustan is plural because shoes are plural.
+  lemma: zapato
+  target: los zapatos
+  sentence: Me gustan los zapatos negros.
+  sentenceTranslation: I like the black shoes.
+  hint: (the shoes)
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: spanish-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: health-help
+  cardType: recognition
+  prompt: la cabeza
+  answer: the head
+  explanation: Use the article instead of my with body parts.
+  lemma: cabeza
+  target: la cabeza
+  sentence: La cabeza me duele mucho.
+  sentenceTranslation: My head hurts a lot.
+  acceptedAnswers:
+    - head
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: travel
+  cardType: production
+  prompt: the hotel
+  answer: el hotel
+  explanation: Stress falls on the last syllable.
+  lemma: hotel
+  target: el hotel
+  sentence: El hotel tiene alberca.
+  sentenceTranslation: The hotel has a pool.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: greetings
+  cardType: recognition
+  prompt: mi
+  answer: my
+  explanation: No accent. The plural is mis, as in mis amigos.
+  lemma: mi
+  target: mi
+  sentence: Mi nombre es Laura.
+  sentenceTranslation: My name is Laura.
+  grammarTags:
+    - determiner
+- id: spanish-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: time-numbers
+  cardType: cloze
+  prompt: Vuelvo en ___ minutos.
+  answer: diez
+  explanation: A handy number for prices and times.
+  lemma: diez
+  target: diez
+  sentence: Vuelvo en diez minutos.
+  sentenceTranslation: I'll be back in ten minutes.
+  hint: (ten)
+  grammarTags:
+    - number
+- id: spanish-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: food-dining
+  cardType: recognition
+  prompt: la fruta
+  answer: the fruit
+  explanation: Usually singular when you talk about fruit in general.
+  lemma: fruta
+  target: la fruta
+  sentence: La fruta del mercado es fresca.
+  sentenceTranslation: The fruit from the market is fresh.
+  acceptedAnswers:
+    - fruit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: connectors
+  cardType: production
+  prompt: sometimes
+  answer: a veces
+  explanation: Can go first or last in the sentence.
+  lemma: a veces
+  target: a veces
+  sentence: A veces como en la oficina.
+  sentenceTranslation: Sometimes I eat at the office.
+  acceptedAnswers:
+    - algunas veces
+    - de vez en cuando
+  grammarTags:
+    - adverb
+    - phrase
+- id: spanish-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: daily-routine
+  cardType: recognition
+  prompt: duermo
+  answer: I sleep
+  explanation: From dormir, with o changing to ue.
+  lemma: dormir
+  target: duermo
+  sentence: Duermo ocho horas cada noche.
+  sentenceTranslation: I sleep eight hours every night.
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: travel
+  cardType: cloze
+  prompt: Vamos a ___ este domingo.
+  answer: la playa
+  explanation: Mexico has famous beaches on two coasts and the Caribbean.
+  lemma: playa
+  target: la playa
+  sentence: Vamos a la playa este domingo.
+  sentenceTranslation: We're going to the beach this Sunday.
+  hint: (the beach)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: work-study
+  cardType: recognition
+  prompt: el maestro
+  answer: the teacher
+  explanation: Maestra is the feminine form. Profesor is also common.
+  lemma: maestro
+  target: el maestro
+  sentence: El maestro explica muy bien.
+  sentenceTranslation: The teacher explains very well.
+  acceptedAnswers:
+    - teacher
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: shopping
+  cardType: cloze
+  prompt: ___ blanca es de algodón.
+  answer: la camisa
+  explanation: A T-shirt is una playera in Mexico.
+  lemma: camisa
+  target: la camisa
+  sentence: La camisa blanca es de algodón.
+  sentenceTranslation: The white shirt is cotton.
+  hint: (the shirt)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: health-help
+  cardType: recognition
+  prompt: el doctor
+  answer: the doctor
+  explanation: Doctora is the feminine form. Médico is more formal.
+  lemma: doctor
+  target: el doctor
+  sentence: El doctor llega en media hora.
+  sentenceTranslation: The doctor arrives in half an hour.
+  acceptedAnswers:
+    - the physician
+    - physician
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: time-numbers
+  cardType: production
+  prompt: never
+  answer: nunca
+  explanation: After the verb you need no first, as in no tomo nunca.
+  lemma: nunca
+  target: nunca
+  sentence: Nunca tomo café en la noche.
+  sentenceTranslation: I never drink coffee at night.
+  acceptedAnswers:
+    - jamás
+  grammarTags:
+    - adverb
+- id: spanish-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: opinions
+  cardType: recognition
+  prompt: feliz
+  answer: happy
+  explanation: The plural is felices, with z changing to c.
+  lemma: feliz
+  target: feliz
+  sentence: Estoy feliz de verte.
+  sentenceTranslation: I'm happy to see you.
+  grammarTags:
+    - adjective
+    - singular
+- id: spanish-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ a las seis.
+  answer: me levanto
+  explanation: A reflexive verb, so me is needed.
+  lemma: levantarse
+  target: me levanto
+  sentence: Me levanto a las seis.
+  sentenceTranslation: I get up at six.
+  hint: (I get up)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+    - first-person-singular
+- id: spanish-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: travel
+  cardType: recognition
+  prompt: el parque
+  answer: the park
+  explanation: Parque de diversiones means amusement park.
+  lemma: parque
+  target: el parque
+  sentence: El parque está lleno de niños.
+  sentenceTranslation: The park is full of children.
+  acceptedAnswers:
+    - park
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: food-dining
+  cardType: cloze
+  prompt: ___, ¿hay agua fría?
+  answer: tengo sed
+  explanation: Uses tener, literally I have thirst.
+  lemma: tener sed
+  target: tengo sed
+  sentence: Tengo sed, ¿hay agua fría?
+  sentenceTranslation: I'm thirsty, is there cold water?
+  hint: (I'm thirsty)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: greetings
+  cardType: recognition
+  prompt: la mujer
+  answer: the woman
+  explanation: Mi mujer can also mean my wife in some places.
+  lemma: mujer
+  target: la mujer
+  sentence: La mujer del vestido azul canta.
+  sentenceTranslation: The woman in the blue dress is singing.
+  acceptedAnswers:
+    - woman
+    - the wife
+    - wife
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: time-numbers
+  cardType: cloze
+  prompt: Los lunes me levanto ___.
+  answer: temprano
+  explanation: The opposite is tarde.
+  lemma: temprano
+  target: temprano
+  sentence: Los lunes me levanto temprano.
+  sentenceTranslation: On Mondays I get up early.
+  hint: (early)
+  grammarTags:
+    - adverb
+- id: spanish-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: shopping
+  cardType: recognition
+  prompt: el mercado
+  answer: the market
+  explanation: Mexican markets sell fresh food, flowers and prepared meals.
+  lemma: mercado
+  target: el mercado
+  sentence: El mercado abre muy temprano.
+  sentenceTranslation: The market opens very early.
+  acceptedAnswers:
+    - market
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: daily-routine
+  cardType: production
+  prompt: the kitchen
+  answer: la cocina
+  explanation: Also means cooking or cuisine.
+  lemma: cocina
+  target: la cocina
+  sentence: Mi mamá está en la cocina.
+  sentenceTranslation: My mom is in the kitchen.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: greetings
+  cardType: recognition
+  prompt: el hombre
+  answer: the man
+  explanation: Also used in general statements about people.
+  lemma: hombre
+  target: el hombre
+  sentence: El hombre de la tienda es amable.
+  sentenceTranslation: The man at the store is kind.
+  acceptedAnswers:
+    - man
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: health-help
+  cardType: production
+  prompt: tired
+  answer: cansado
+  explanation: A woman says cansada. Always use it with estar for how you feel.
+  lemma: cansado
+  target: cansado
+  sentence: Estoy cansado después del trabajo.
+  sentenceTranslation: I'm tired after work.
+  acceptedAnswers:
+    - cansada
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: travel
+  cardType: recognition
+  prompt: el tren
+  answer: the train
+  explanation: En tren means by train.
+  lemma: tren
+  target: el tren
+  sentence: El tren llega a tiempo.
+  sentenceTranslation: The train arrives on time.
+  acceptedAnswers:
+    - train
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: work-study
+  cardType: cloze
+  prompt: Trabajo en ___ hasta las seis.
+  answer: la oficina
+  explanation: Used for a workplace. A doctor's office is un consultorio.
+  lemma: oficina
+  target: la oficina
+  sentence: Trabajo en la oficina hasta las seis.
+  sentenceTranslation: I work at the office until six.
+  hint: (the office)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: connectors
+  cardType: recognition
+  prompt: sin
+  answer: without
+  explanation: The opposite of con.
+  lemma: sin
+  target: sin
+  sentence: Un café sin azúcar, por favor.
+  sentenceTranslation: A coffee without sugar, please.
+  grammarTags:
+    - preposition
+- id: spanish-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: shopping
+  cardType: production
+  prompt: I want to buy
+  answer: quiero comprar
+  explanation: The second verb stays in the infinitive.
+  lemma: querer comprar
+  target: quiero comprar
+  sentence: Quiero comprar un regalo para mi mamá.
+  sentenceTranslation: I want to buy a gift for my mom.
+  acceptedAnswers:
+    - yo quiero comprar
+  grammarTags:
+    - verb
+    - present
+    - infinitive
+- id: spanish-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: time-numbers
+  cardType: recognition
+  prompt: el año
+  answer: the year
+  explanation: Pronounce the ñ carefully because ano is a different word.
+  lemma: año
+  target: el año
+  sentence: El año tiene doce meses.
+  sentenceTranslation: The year has twelve months.
+  acceptedAnswers:
+    - year
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ con pollo es delicioso.
+  answer: el arroz
+  explanation: Always singular in Spanish.
+  lemma: arroz
+  target: el arroz
+  sentence: El arroz con pollo es delicioso.
+  sentenceTranslation: Rice with chicken is delicious.
+  hint: (the rice)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: opinions
+  cardType: recognition
+  prompt: difícil
+  answer: difficult
+  explanation: Same form for masculine and feminine. Plural is difíciles.
+  lemma: difícil
+  target: difícil
+  sentence: El examen es muy difícil.
+  sentenceTranslation: The exam is very difficult.
+  acceptedAnswers:
+    - hard
+  grammarTags:
+    - adjective
+    - singular
+- id: spanish-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: greetings
+  cardType: cloze
+  prompt: ¿Cómo se llama ___?
+  answer: tu hermana
+  explanation: Tu without an accent means your.
+  lemma: hermana
+  target: tu hermana
+  sentence: ¿Cómo se llama tu hermana?
+  sentenceTranslation: What's your sister's name?
+  hint: (your sister)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: travel
+  cardType: recognition
+  prompt: la maleta
+  answer: the suitcase
+  explanation: Hacer la maleta means to pack.
+  lemma: maleta
+  target: la maleta
+  sentence: La maleta pesa veinte kilos.
+  sentenceTranslation: The suitcase weighs twenty kilos.
+  acceptedAnswers:
+    - suitcase
+    - the bag
+    - bag
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: daily-routine
+  cardType: production
+  prompt: the clothes
+  answer: la ropa
+  explanation: Singular in Spanish even though clothes is plural in English.
+  lemma: ropa
+  target: la ropa
+  sentence: La ropa limpia está en la cama.
+  sentenceTranslation: The clean clothes are on the bed.
+  acceptedAnswers:
+    - las prendas
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: work-study
+  cardType: cloze
+  prompt: ___ un libro cada mes.
+  answer: leo
+  explanation: A regular er verb.
+  lemma: leer
+  target: leo
+  sentence: Leo un libro cada mes.
+  sentenceTranslation: I read a book every month.
+  hint: (I read)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: time-numbers
+  cardType: cloze
+  prompt: Tengo una cita ___.
+  answer: el lunes
+  explanation: Days take el, never en. They are not capitalized.
+  lemma: lunes
+  target: el lunes
+  sentence: Tengo una cita el lunes.
+  sentenceTranslation: I have an appointment on Monday.
+  hint: (on Monday)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: shopping
+  cardType: recognition
+  prompt: abierto
+  answer: open
+  explanation: Cerrado is the opposite.
+  lemma: abierto
+  target: abierto
+  sentence: El banco está abierto hoy.
+  sentenceTranslation: The bank is open today.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: health-help
+  cardType: production
+  prompt: the pharmacy
+  answer: la farmacia
+  explanation: Many Mexican pharmacies have a doctor next door.
+  lemma: farmacia
+  target: la farmacia
+  sentence: La farmacia está abierta toda la noche.
+  sentenceTranslation: The pharmacy is open all night.
+  acceptedAnswers:
+    - la botica
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: food-dining
+  cardType: recognition
+  prompt: la cerveza
+  answer: the beer
+  explanation: Mexicans often say una chela in casual speech.
+  lemma: cerveza
+  target: la cerveza
+  sentence: La cerveza está bien fría.
+  sentenceTranslation: The beer is nice and cold.
+  acceptedAnswers:
+    - beer
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ antes de desayunar.
+  answer: me baño
+  explanation: In Mexico bañarse covers showering as well as bathing.
+  lemma: bañarse
+  target: me baño
+  sentence: Me baño antes de desayunar.
+  sentenceTranslation: I take a shower before having breakfast.
+  acceptedAnswers:
+    - me ducho
+  hint: (I take a shower)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+    - first-person-singular
+- id: spanish-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: travel
+  cardType: recognition
+  prompt: el mapa
+  answer: the map
+  explanation: A masculine noun ending in a, from Greek.
+  lemma: mapa
+  target: el mapa
+  sentence: El mapa está en mi celular.
+  sentenceTranslation: The map is on my cell phone.
+  acceptedAnswers:
+    - map
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: connectors
+  cardType: cloze
+  prompt: Primero comemos y ___ caminamos.
+  answer: después
+  explanation: Después de goes before a noun or infinitive.
+  lemma: después
+  target: después
+  sentence: Primero comemos y después caminamos.
+  sentenceTranslation: First we eat and afterwards we walk.
+  acceptedAnswers:
+    - luego
+  hint: (afterwards)
+  grammarTags:
+    - adverb
+- id: spanish-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: greetings
+  cardType: recognition
+  prompt: el niño
+  answer: the child / the boy
+  explanation: Niña means girl, and niños means children.
+  lemma: niño
+  target: el niño
+  sentence: El niño juega en el parque.
+  sentenceTranslation: The boy plays in the park.
+  acceptedAnswers:
+    - the boy
+    - the child
+    - boy
+    - child
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: shopping
+  cardType: production
+  prompt: the bag
+  answer: la bolsa
+  explanation: In Mexico it also means a woman's purse.
+  lemma: bolsa
+  target: la bolsa
+  sentence: La bolsa es de plástico.
+  sentenceTranslation: The bag is made of plastic.
+  hint: (shopping)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: opinions
+  cardType: recognition
+  prompt: fácil
+  answer: easy
+  explanation: The opposite is difícil.
+  lemma: fácil
+  target: fácil
+  sentence: Esta receta es muy fácil.
+  sentenceTranslation: This recipe is very easy.
+  grammarTags:
+    - adjective
+    - singular
+- id: spanish-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ de tortilla está rica.
+  answer: la sopa
+  explanation: Use estar to comment on how food tastes now.
+  lemma: sopa
+  target: la sopa
+  sentence: La sopa de tortilla está rica.
+  sentenceTranslation: The tortilla soup is delicious.
+  hint: (the soup)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: health-help
+  cardType: recognition
+  prompt: cuidado
+  answer: careful
+  explanation: Tener cuidado means to be careful.
+  lemma: cuidado
+  target: cuidado
+  sentence: Cuidado, el piso está mojado.
+  sentenceTranslation: Careful, the floor is wet.
+  acceptedAnswers:
+    - watch out
+    - be careful
+  grammarTags:
+    - interjection
+- id: spanish-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: travel
+  cardType: cloze
+  prompt: Necesito ___ para viajar.
+  answer: el pasaporte
+  explanation: Ends in e and is masculine.
+  lemma: pasaporte
+  target: el pasaporte
+  sentence: Necesito el pasaporte para viajar.
+  sentenceTranslation: I need the passport to travel.
+  hint: (the passport)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: work-study
+  cardType: recognition
+  prompt: escribo
+  answer: I write
+  explanation: A regular ir verb.
+  lemma: escribir
+  target: escribo
+  sentence: Escribo correos todo el día.
+  sentenceTranslation: I write emails all day.
+  acceptedAnswers:
+    - I'm writing
+    - I am writing
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: time-numbers
+  cardType: production
+  prompt: late
+  answer: tarde
+  explanation: La tarde with the article means the afternoon.
+  lemma: tarde
+  target: tarde
+  sentence: Siempre llegas tarde a clase.
+  sentenceTranslation: You always arrive late to class.
+  grammarTags:
+    - adverb
+- id: spanish-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: daily-routine
+  cardType: recognition
+  prompt: la silla
+  answer: the chair
+  explanation: Silla de ruedas means wheelchair.
+  lemma: silla
+  target: la silla
+  sentence: La silla de la cocina está rota.
+  sentenceTranslation: The kitchen chair is broken.
+  acceptedAnswers:
+    - chair
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ de naranja es natural.
+  answer: el jugo
+  explanation: Latin American word. Spain says zumo.
+  lemma: jugo
+  target: el jugo
+  sentence: El jugo de naranja es natural.
+  sentenceTranslation: The orange juice is fresh.
+  hint: (the juice)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: greetings
+  cardType: recognition
+  prompt: nos vemos
+  answer: see you
+  explanation: Literally we see each other. A friendly way to say goodbye.
+  lemma: verse
+  target: nos vemos
+  sentence: Nos vemos mañana en la escuela.
+  sentenceTranslation: See you tomorrow at school.
+  acceptedAnswers:
+    - see you later
+    - we'll see each other
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+    - first-person-plural
+- id: spanish-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: time-numbers
+  cardType: production
+  prompt: yesterday
+  answer: ayer
+  explanation: Often signals that a past tense verb is coming.
+  lemma: ayer
+  target: ayer
+  sentence: Ayer fue un día muy largo.
+  sentenceTranslation: Yesterday was a very long day.
+  grammarTags:
+    - adverb
+- id: spanish-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: travel
+  cardType: recognition
+  prompt: el aeropuerto
+  answer: the airport
+  explanation: Quedar is often used for where places are.
+  lemma: aeropuerto
+  target: el aeropuerto
+  sentence: El aeropuerto queda a una hora.
+  sentenceTranslation: The airport is an hour away.
+  acceptedAnswers:
+    - airport
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: food-dining
+  cardType: cloze
+  prompt: ¿___ tacos quiere usted?
+  answer: cuántos
+  explanation: Agrees with the noun. Use cuántas for feminine nouns.
+  lemma: cuánto
+  target: cuántos
+  sentence: ¿Cuántos tacos quiere usted?
+  sentenceTranslation: How many tacos do you want?
+  hint: (how many)
+  grammarTags:
+    - question
+    - determiner
+    - masculine
+    - plural
+- id: spanish-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: work-study
+  cardType: recognition
+  prompt: aprendo
+  answer: I learn
+  explanation: A regular er verb. Aprender a means to learn how to.
+  lemma: aprender
+  target: aprendo
+  sentence: Aprendo palabras nuevas cada día.
+  sentenceTranslation: I learn new words every day.
+  acceptedAnswers:
+    - I'm learning
+    - I am learning
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: food-dining
+  cardType: cloze
+  prompt: Me gusta ___.
+  answer: el agua fría
+  explanation: El is used for sound only, so the adjective stays feminine.
+  lemma: agua fría
+  target: el agua fría
+  sentence: Me gusta el agua fría.
+  sentenceTranslation: I like cold water.
+  hint: (the cold water)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: opinions
+  cardType: recognition
+  prompt: mejor
+  answer: better
+  explanation: Irregular comparative of bueno. Never say más bueno for quality.
+  lemma: mejor
+  target: mejor
+  sentence: Este café es mejor que el otro.
+  sentenceTranslation: This coffee is better than the other one.
+  acceptedAnswers:
+    - best
+  grammarTags:
+    - adjective
+    - singular
+- id: spanish-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: daily-routine
+  cardType: production
+  prompt: the key
+  answer: la llave
+  explanation: Also means faucet in Mexico.
+  lemma: llave
+  target: la llave
+  sentence: La llave está en la mesa.
+  sentenceTranslation: The key is on the table.
+  hint: (for a door)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: time-numbers
+  cardType: recognition
+  prompt: la mañana
+  answer: the morning
+  explanation: Without the article, mañana usually means tomorrow.
+  lemma: mañana
+  target: la mañana
+  sentence: La mañana está nublada.
+  sentenceTranslation: The morning is cloudy.
+  acceptedAnswers:
+    - morning
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ abre a la una.
+  answer: el restaurante
+  explanation: Pronounce every vowel, including the final e.
+  lemma: restaurante
+  target: el restaurante
+  sentence: El restaurante abre a la una.
+  sentenceTranslation: The restaurant opens at one.
+  hint: (the restaurant)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: greetings
+  cardType: recognition
+  prompt: ¿y tú?
+  answer: and you?
+  explanation: Returns a question informally. The formal version is ¿y usted?
+  lemma: y tú
+  target: ¿y tú?
+  sentence: Yo estoy bien, ¿y tú?
+  sentenceTranslation: I'm fine, and you?
+  acceptedAnswers:
+    - how about you?
+    - and yourself?
+  grammarTags:
+    - question
+    - phrase
+- id: spanish-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: travel
+  cardType: recognition
+  prompt: vas
+  answer: you go
+  explanation: The tú form of ir.
+  lemma: ir
+  target: vas
+  sentence: ¿Vas al centro en metro?
+  sentenceTranslation: Do you go downtown by subway?
+  acceptedAnswers:
+    - you're going
+  grammarTags:
+    - verb
+    - present
+    - second-person-singular
+- id: spanish-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: shopping
+  cardType: recognition
+  prompt: el precio
+  answer: the price
+  explanation: ¿Qué precio tiene? is another way to ask how much.
+  lemma: precio
+  target: el precio
+  sentence: El precio incluye el desayuno.
+  sentenceTranslation: The price includes breakfast.
+  acceptedAnswers:
+    - price
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: health-help
+  cardType: cloze
+  prompt: Hoy no ___ bien.
+  answer: me siento
+  explanation: From sentirse, with e changing to ie.
+  lemma: sentirse
+  target: me siento
+  sentence: Hoy no me siento bien.
+  sentenceTranslation: I don't feel well today.
+  hint: (I feel)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+    - first-person-singular
+- id: spanish-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: daily-routine
+  cardType: recognition
+  prompt: limpio
+  answer: clean
+  explanation: Also means I clean, from limpiar.
+  lemma: limpio
+  target: limpio
+  sentence: El baño está limpio.
+  sentenceTranslation: The bathroom is clean.
+  acceptedAnswers:
+    - I clean
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: connectors
+  cardType: cloze
+  prompt: Escucho música ___ cocino.
+  answer: cuando
+  explanation: No accent here because it is not a question.
+  lemma: cuando
+  target: cuando
+  sentence: Escucho música cuando cocino.
+  sentenceTranslation: I listen to music when I cook.
+  hint: (when)
+  grammarTags:
+    - conjunction
+- id: spanish-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: work-study
+  cardType: recognition
+  prompt: la palabra
+  answer: the word
+  explanation: ¿Qué significa esta palabra? asks what a word means.
+  lemma: palabra
+  target: la palabra
+  sentence: La palabra tiene cinco letras.
+  sentenceTranslation: The word has five letters.
+  acceptedAnswers:
+    - word
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: opinions
+  cardType: production
+  prompt: important
+  answer: importante
+  explanation: Same form for masculine and feminine.
+  lemma: importante
+  target: importante
+  sentence: La familia es muy importante para mí.
+  sentenceTranslation: Family is very important to me.
+  grammarTags:
+    - adjective
+    - singular
+- id: spanish-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: time-numbers
+  cardType: recognition
+  prompt: el mes
+  answer: the month
+  explanation: The plural is meses.
+  lemma: mes
+  target: el mes
+  sentence: El mes de mayo es caluroso.
+  sentenceTranslation: The month of May is hot.
+  acceptedAnswers:
+    - month
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: travel
+  cardType: cloze
+  prompt: ___ de metro está cerca.
+  answer: la estación
+  explanation: Also means season of the year.
+  lemma: estación
+  target: la estación
+  sentence: La estación de metro está cerca.
+  sentenceTranslation: The subway station is nearby.
+  hint: (the station)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: food-dining
+  cardType: recognition
+  prompt: la cena
+  answer: the dinner
+  explanation: In Mexico dinner is often light because lunch is the main meal.
+  lemma: cena
+  target: la cena
+  sentence: La cena es a las ocho.
+  sentenceTranslation: Dinner is at eight.
+  acceptedAnswers:
+    - dinner
+    - supper
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ de Ana estudia medicina.
+  answer: la hija
+  explanation: Spanish shows possession with de, never with an apostrophe.
+  lemma: hija
+  target: la hija
+  sentence: La hija de Ana estudia medicina.
+  sentenceTranslation: Ana's daughter studies medicine.
+  hint: (the daughter)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: greetings
+  cardType: recognition
+  prompt: contento
+  answer: happy, pleased
+  explanation: Used with estar for a current mood.
+  lemma: contento
+  target: contento
+  sentence: Mi jefe está contento con el trabajo.
+  sentenceTranslation: My boss is happy with the work.
+  acceptedAnswers:
+    - happy
+    - pleased
+    - glad
+    - content
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: shopping
+  cardType: cloze
+  prompt: ¿Puedo pagar con ___?
+  answer: la tarjeta
+  explanation: Tarjeta de crédito is a credit card.
+  lemma: tarjeta
+  target: la tarjeta
+  sentence: ¿Puedo pagar con la tarjeta?
+  sentenceTranslation: Can I pay with the card?
+  hint: (the card)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: health-help
+  cardType: recognition
+  prompt: la mano
+  answer: the hand
+  explanation: A feminine noun ending in o.
+  lemma: mano
+  target: la mano
+  sentence: La mano derecha me duele.
+  sentenceTranslation: My right hand hurts.
+  acceptedAnswers:
+    - hand
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: time-numbers
+  cardType: cloze
+  prompt: Comemos a ___ en punto.
+  answer: la una
+  explanation: The only singular hour. All others use las.
+  lemma: la una
+  target: la una
+  sentence: Comemos a la una en punto.
+  sentenceTranslation: We eat at one o'clock sharp.
+  hint: (one o'clock)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: travel
+  cardType: recognition
+  prompt: la derecha
+  answer: the right (side)
+  explanation: Compare with derecho, which means straight ahead in Mexico.
+  lemma: derecha
+  target: la derecha
+  sentence: La derecha es el lado de la salida.
+  sentenceTranslation: The right is the exit side.
+  acceptedAnswers:
+    - the right
+    - right
+    - right (side)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: work-study
+  cardType: production
+  prompt: the pencil
+  answer: el lápiz
+  explanation: The plural is lápices, with z changing to c.
+  lemma: lápiz
+  target: el lápiz
+  sentence: El lápiz no tiene punta.
+  sentenceTranslation: The pencil has no point.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: food-dining
+  cardType: recognition
+  prompt: el huevo
+  answer: the egg
+  explanation: Huevos rancheros is a classic Mexican breakfast.
+  lemma: huevo
+  target: el huevo
+  sentence: El huevo con frijoles es mi desayuno.
+  sentenceTranslation: Egg with beans is my breakfast.
+  acceptedAnswers:
+    - egg
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: daily-routine
+  cardType: production
+  prompt: she works
+  answer: trabaja
+  explanation: The él, ella and usted form of ar verbs ends in a.
+  lemma: trabajar
+  target: trabaja
+  sentence: Mi hermana trabaja en un hospital.
+  sentenceTranslation: My sister works in a hospital.
+  acceptedAnswers:
+    - ella trabaja
+  grammarTags:
+    - verb
+    - present
+    - third-person-singular
+- id: spanish-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: connectors
+  cardType: recognition
+  prompt: solo
+  answer: only
+  explanation: As an adjective it means alone.
+  lemma: solo
+  target: solo
+  sentence: Solo tengo cien pesos.
+  sentenceTranslation: I only have one hundred pesos.
+  acceptedAnswers:
+    - just
+    - alone
+  grammarTags:
+    - adverb
+- id: spanish-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: greetings
+  cardType: cloze
+  prompt: ___ de lentes es mi prima.
+  answer: la chica
+  explanation: Muchacha is just as common.
+  lemma: chica
+  target: la chica
+  sentence: La chica de lentes es mi prima.
+  sentenceTranslation: The girl with glasses is my cousin.
+  acceptedAnswers:
+    - la muchacha
+    - la niña
+    - la joven
+  hint: (the girl)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: shopping
+  cardType: recognition
+  prompt: el supermercado
+  answer: the supermarket
+  explanation: Mexicans usually shorten it to el súper.
+  lemma: supermercado
+  target: el supermercado
+  sentence: El supermercado cierra a las once.
+  sentenceTranslation: The supermarket closes at eleven.
+  acceptedAnswers:
+    - supermarket
+    - the grocery store
+    - grocery store
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: travel
+  cardType: cloze
+  prompt: Esperamos ___ en la puerta.
+  answer: el taxi
+  explanation: A masculine noun with the regular plural taxis.
+  lemma: taxi
+  target: el taxi
+  sentence: Esperamos el taxi en la puerta.
+  sentenceTranslation: We wait for the taxi at the door.
+  hint: (the taxi)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: health-help
+  cardType: recognition
+  prompt: la medicina
+  answer: the medicine
+  explanation: Also the field of study.
+  lemma: medicina
+  target: la medicina
+  sentence: La medicina es para la tos.
+  sentenceTranslation: The medicine is for the cough.
+  acceptedAnswers:
+    - medicine
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: time-numbers
+  cardType: cloze
+  prompt: Mi hermano tiene ___ años.
+  answer: treinta
+  explanation: From thirty one on, write three words, as in treinta y uno.
+  lemma: treinta
+  target: treinta
+  sentence: Mi hermano tiene treinta años.
+  sentenceTranslation: My brother is thirty years old.
+  hint: (thirty)
+  grammarTags:
+    - number
+- id: spanish-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: opinions
+  cardType: recognition
+  prompt: rico
+  answer: delicious / rich
+  explanation: With estar it describes tasty food. With ser it can mean wealthy.
+  lemma: rico
+  target: rico
+  sentence: El mole está muy rico.
+  sentenceTranslation: The mole is very delicious.
+  acceptedAnswers:
+    - delicious
+    - tasty
+    - rich
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: food-dining
+  cardType: production
+  prompt: the apple
+  answer: la manzana
+  explanation: Also means a city block.
+  lemma: manzana
+  target: la manzana
+  sentence: La manzana roja es dulce.
+  sentenceTranslation: The red apple is sweet.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: daily-routine
+  cardType: recognition
+  prompt: la calle principal
+  answer: the main street
+  explanation: Most adjectives follow the noun in Spanish.
+  lemma: calle principal
+  target: la calle principal
+  sentence: La calle principal tiene muchas tiendas.
+  sentenceTranslation: The main street has many stores.
+  acceptedAnswers:
+    - main street
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: work-study
+  cardType: cloze
+  prompt: No entiendo ___ del maestro.
+  answer: la pregunta
+  explanation: Hacer una pregunta means to ask a question.
+  lemma: pregunta
+  target: la pregunta
+  sentence: No entiendo la pregunta del maestro.
+  sentenceTranslation: I don't understand the teacher's question.
+  hint: (the question)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: greetings
+  cardType: recognition
+  prompt: bienvenido
+  answer: welcome
+  explanation: Agrees with the person. Use bienvenida for a woman.
+  lemma: bienvenido
+  target: bienvenido
+  sentence: Bienvenido a nuestra casa, Luis.
+  sentenceTranslation: Welcome to our home, Luis.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: shopping
+  cardType: cloze
+  prompt: Me gusta el vestido ___.
+  answer: rojo
+  explanation: Colors go after the noun and agree with it.
+  lemma: rojo
+  target: rojo
+  sentence: Me gusta el vestido rojo.
+  sentenceTranslation: I like the red dress.
+  hint: (red)
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: travel
+  cardType: recognition
+  prompt: derecho
+  answer: straight ahead
+  explanation: Mexican directions often use it. The opposite of turning.
+  lemma: derecho
+  target: derecho
+  sentence: Siga derecho dos cuadras.
+  sentenceTranslation: Go straight ahead two blocks.
+  acceptedAnswers:
+    - straight
+  grammarTags:
+    - adverb
+- id: spanish-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: health-help
+  cardType: production
+  prompt: the pain
+  answer: el dolor
+  explanation: Tengo dolor de plus a body part describes an ache.
+  lemma: dolor
+  target: el dolor
+  sentence: El dolor de espalda es horrible.
+  sentenceTranslation: The back pain is horrible.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: time-numbers
+  cardType: recognition
+  prompt: el domingo
+  answer: Sunday / on Sunday
+  explanation: Los domingos means every Sunday.
+  lemma: domingo
+  target: el domingo
+  sentence: El domingo visito a mis abuelos.
+  sentenceTranslation: On Sunday I visit my grandparents.
+  acceptedAnswers:
+    - Sunday
+    - on Sunday
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ de Oaxaca es famoso.
+  answer: el queso
+  explanation: Quesadilla comes from this word.
+  lemma: queso
+  target: el queso
+  sentence: El queso de Oaxaca es famoso.
+  sentenceTranslation: Cheese from Oaxaca is famous.
+  hint: (the cheese)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: connectors
+  cardType: recognition
+  prompt: allí
+  answer: there
+  explanation: Ahí and allá are also common in speech.
+  lemma: allí
+  target: allí
+  sentence: El baño está allí, a la izquierda.
+  sentenceTranslation: The bathroom is there, on the left.
+  acceptedAnswers:
+    - over there
+  grammarTags:
+    - adverb
+- id: spanish-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: cloze
+  prompt: Los sábados ___ la limpieza.
+  answer: hago
+  explanation: An irregular yo form from hacer, which means do and make.
+  lemma: hacer
+  target: hago
+  sentence: Los sábados hago la limpieza.
+  sentenceTranslation: On Saturdays I do the cleaning.
+  hint: (I do)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: opinions
+  cardType: recognition
+  prompt: interesante
+  answer: interesting
+  explanation: Same form for both genders.
+  lemma: interesante
+  target: interesante
+  sentence: El museo es muy interesante.
+  sentenceTranslation: The museum is very interesting.
+  grammarTags:
+    - adjective
+    - singular
+- id: spanish-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: work-study
+  cardType: production
+  prompt: the exam
+  answer: el examen
+  explanation: The plural exámenes gains a written accent.
+  lemma: examen
+  target: el examen
+  sentence: El examen de español es mañana.
+  sentenceTranslation: The Spanish exam is tomorrow.
+  acceptedAnswers:
+    - la prueba
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: travel
+  cardType: recognition
+  prompt: la salida
+  answer: the exit
+  explanation: Entrada means entrance.
+  lemma: salida
+  target: la salida
+  sentence: La salida está a la derecha.
+  sentenceTranslation: The exit is on the right.
+  acceptedAnswers:
+    - exit
+    - the departure
+    - departure
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: greetings
+  cardType: cloze
+  prompt: ___ viven en Monterrey.
+  answer: mis padres
+  explanation: Parientes means relatives, not parents.
+  lemma: padres
+  target: mis padres
+  sentence: Mis padres viven en Monterrey.
+  sentenceTranslation: My parents live in Monterrey.
+  acceptedAnswers:
+    - mis papás
+  hint: (my parents)
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: spanish-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: shopping
+  cardType: recognition
+  prompt: la playera
+  answer: the T-shirt
+  explanation: A Mexican word. Other countries say camiseta or polera.
+  lemma: playera
+  target: la playera
+  sentence: La playera azul cuesta poco.
+  sentenceTranslation: The blue T-shirt doesn't cost much.
+  acceptedAnswers:
+    - T-shirt
+    - tee shirt
+    - tee
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: health-help
+  cardType: cloze
+  prompt: Por favor, ___ a la policía.
+  answer: llame
+  explanation: Polite command form of llamar with usted.
+  lemma: llamar
+  target: llame
+  sentence: Por favor, llame a la policía.
+  sentenceTranslation: Please call the police.
+  acceptedAnswers:
+    - llama
+  hint: (call)
+  grammarTags:
+    - verb
+    - imperative
+- id: spanish-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: time-numbers
+  cardType: recognition
+  prompt: el cumpleaños
+  answer: the birthday
+  explanation: Ends in s even in the singular.
+  lemma: cumpleaños
+  target: el cumpleaños
+  sentence: El cumpleaños de Sofía es hoy.
+  sentenceTranslation: Sofía's birthday is today.
+  acceptedAnswers:
+    - birthday
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ está junto al plato.
+  answer: la cuchara
+  explanation: Tenedor is fork and cuchillo is knife.
+  lemma: cuchara
+  target: la cuchara
+  sentence: La cuchara está junto al plato.
+  sentenceTranslation: The spoon is next to the plate.
+  hint: (the spoon)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: daily-routine
+  cardType: recognition
+  prompt: veo
+  answer: I see / I watch
+  explanation: From ver, which covers both see and watch.
+  lemma: ver
+  target: veo
+  sentence: Veo la televisión después de cenar.
+  sentenceTranslation: I watch television after dinner.
+  acceptedAnswers:
+    - I see
+    - I watch
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: opinions
+  cardType: production
+  prompt: I like
+  answer: me gustan
+  explanation: Use gustan when the thing you like is plural.
+  lemma: gustar
+  target: me gustan
+  sentence: Me gustan los gatos y los perros.
+  sentenceTranslation: I like cats and dogs.
+  acceptedAnswers:
+    - a mí me gustan
+  hint: (plural things)
+  grammarTags:
+    - verb
+    - present
+- id: spanish-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: work-study
+  cardType: recognition
+  prompt: la tarea
+  answer: the homework
+  explanation: Also means a task in general.
+  lemma: tarea
+  target: la tarea
+  sentence: La tarea es para el jueves.
+  sentenceTranslation: The homework is for Thursday.
+  acceptedAnswers:
+    - homework
+    - the task
+    - task
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: travel
+  cardType: cloze
+  prompt: Hay una farmacia en ___.
+  answer: la esquina
+  explanation: An outside corner. An inside corner is un rincón.
+  lemma: esquina
+  target: la esquina
+  sentence: Hay una farmacia en la esquina.
+  sentenceTranslation: There's a pharmacy on the corner.
+  hint: (the corner)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: greetings
+  cardType: recognition
+  prompt: joven
+  answer: young
+  explanation: Also used to call a waiter or young man in Mexico.
+  lemma: joven
+  target: joven
+  sentence: Mi maestra es muy joven.
+  sentenceTranslation: My teacher is very young.
+  acceptedAnswers:
+    - young person
+  grammarTags:
+    - adjective
+    - singular
+- id: spanish-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: time-numbers
+  cardType: cloze
+  prompt: El boleto cuesta ___ pesos.
+  answer: noventa
+  explanation: Do not confuse it with nueve, which is nine.
+  lemma: noventa
+  target: noventa
+  sentence: El boleto cuesta noventa pesos.
+  sentenceTranslation: The ticket costs ninety pesos.
+  hint: (ninety)
+  grammarTags:
+    - number
+- id: spanish-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: food-dining
+  cardType: recognition
+  prompt: la carta
+  answer: the menu
+  explanation: Menú is also common. Carta also means letter.
+  lemma: carta
+  target: la carta
+  sentence: La carta tiene fotos de los platos.
+  sentenceTranslation: The menu has photos of the dishes.
+  acceptedAnswers:
+    - menu
+    - the letter
+    - letter
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: health-help
+  cardType: cloze
+  prompt: Cierra la puerta, ___.
+  answer: tengo frío
+  explanation: Uses tener for body temperature. Hace frío describes the weather.
+  lemma: tener frío
+  target: tengo frío
+  sentence: Cierra la puerta, tengo frío.
+  sentenceTranslation: Close the door, I'm cold.
+  hint: (I'm cold)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: daily-routine
+  cardType: recognition
+  prompt: viejo
+  answer: old
+  explanation: For people, mayor is more polite.
+  lemma: viejo
+  target: viejo
+  sentence: Mi carro es viejo pero funciona.
+  sentenceTranslation: My car is old but it works.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: shopping
+  cardType: cloze
+  prompt: Mi hermana tiene una bolsa ___.
+  answer: azul
+  explanation: Same form for both genders. Plural is azules.
+  lemma: azul
+  target: azul
+  sentence: Mi hermana tiene una bolsa azul.
+  sentenceTranslation: My sister has a blue bag.
+  hint: (blue)
+  grammarTags:
+    - adjective
+    - singular
+- id: spanish-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: connectors
+  cardType: recognition
+  prompt: antes
+  answer: before
+  explanation: Use antes de before a noun or an infinitive.
+  lemma: antes
+  target: antes
+  sentence: Antes vivía en otra ciudad.
+  sentenceTranslation: Before, I lived in another city.
+  acceptedAnswers:
+    - earlier
+    - beforehand
+  grammarTags:
+    - adverb
+- id: spanish-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: travel
+  cardType: production
+  prompt: downtown
+  answer: el centro
+  explanation: Literally the center.
+  lemma: centro
+  target: el centro
+  sentence: El centro tiene edificios muy antiguos.
+  sentenceTranslation: Downtown has very old buildings.
+  acceptedAnswers:
+    - centro
+    - el centro de la ciudad
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: work-study
+  cardType: recognition
+  prompt: sé
+  answer: I know (facts)
+  explanation: Saber plus infinitive means to know how to.
+  lemma: saber
+  target: sé
+  sentence: Sé cocinar comida italiana.
+  sentenceTranslation: I know how to cook Italian food.
+  acceptedAnswers:
+    - I know
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ son buenas para la salud.
+  answer: las verduras
+  explanation: Use the article to talk about things in general.
+  lemma: verdura
+  target: las verduras
+  sentence: Las verduras son buenas para la salud.
+  sentenceTranslation: Vegetables are good for your health.
+  acceptedAnswers:
+    - los vegetales
+  hint: (the vegetables)
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+- id: spanish-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: greetings
+  cardType: recognition
+  prompt: mi novio
+  answer: my boyfriend
+  explanation: Novia means girlfriend.
+  lemma: novio
+  target: mi novio
+  sentence: Mi novio vive en Puebla.
+  sentenceTranslation: My boyfriend lives in Puebla.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: time-numbers
+  cardType: cloze
+  prompt: Estudio en ___, después de comer.
+  answer: la tarde
+  explanation: Both en la tarde and por la tarde are correct.
+  lemma: tarde
+  target: la tarde
+  sentence: Estudio en la tarde, después de comer.
+  sentenceTranslation: I study in the afternoon, after eating.
+  hint: (the afternoon)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: shopping
+  cardType: recognition
+  prompt: cerrado
+  answer: closed
+  explanation: Use it with estar.
+  lemma: cerrado
+  target: cerrado
+  sentence: El museo está cerrado los lunes.
+  sentenceTranslation: The museum is closed on Mondays.
+  acceptedAnswers:
+    - shut
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: daily-routine
+  cardType: production
+  prompt: the room
+  answer: el cuarto
+  explanation: Used for bedroom in Mexico. As a number it means fourth or quarter.
+  lemma: cuarto
+  target: el cuarto
+  sentence: El cuarto tiene dos camas.
+  sentenceTranslation: The room has two beds.
+  acceptedAnswers:
+    - la habitación
+    - la recámara
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: health-help
+  cardType: recognition
+  prompt: bien
+  answer: well / fine
+  explanation: An adverb, so it goes with verbs. Bueno goes with nouns.
+  lemma: bien
+  target: bien
+  sentence: No duermo bien con ruido.
+  sentenceTranslation: I don't sleep well with noise.
+  acceptedAnswers:
+    - well
+    - fine
+    - good
+  grammarTags:
+    - adverb
+- id: spanish-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: travel
+  cardType: cloze
+  prompt: Voy a la escuela ___.
+  answer: a pie
+  explanation: Other transport uses en, as in en carro.
+  lemma: a pie
+  target: a pie
+  sentence: Voy a la escuela a pie.
+  sentenceTranslation: I go to school on foot.
+  acceptedAnswers:
+    - caminando
+    - andando
+  hint: (on foot)
+  grammarTags:
+    - adverb
+    - phrase
+- id: spanish-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: opinions
+  cardType: recognition
+  prompt: mucho
+  answer: a lot
+  explanation: Before a noun it agrees, as in mucha gente.
+  lemma: mucho
+  target: mucho
+  sentence: Me gusta mucho tu casa.
+  sentenceTranslation: I like your house a lot.
+  acceptedAnswers:
+    - much
+    - very much
+  grammarTags:
+    - adverb
+- id: spanish-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: work-study
+  cardType: cloze
+  prompt: ___ casi todo en la clase.
+  answer: entiendo
+  explanation: From entender, with e changing to ie.
+  lemma: entender
+  target: entiendo
+  sentence: Entiendo casi todo en la clase.
+  sentenceTranslation: I understand almost everything in class.
+  acceptedAnswers:
+    - comprendo
+  hint: (I understand)
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: food-dining
+  cardType: recognition
+  prompt: el azúcar
+  answer: the sugar
+  explanation: Usually masculine in Mexico with the article el.
+  lemma: azúcar
+  target: el azúcar
+  sentence: El azúcar está en la cocina.
+  sentenceTranslation: The sugar is in the kitchen.
+  acceptedAnswers:
+    - sugar
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: time-numbers
+  cardType: production
+  prompt: the date
+  answer: la fecha
+  explanation: A calendar date. A romantic date is una cita.
+  lemma: fecha
+  target: la fecha
+  sentence: La fecha de la boda es en junio.
+  sentenceTranslation: The date of the wedding is in June.
+  hint: (calendar)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: daily-routine
+  cardType: recognition
+  prompt: la televisión
+  answer: the television
+  explanation: Often shortened to la tele.
+  lemma: televisión
+  target: la televisión
+  sentence: La televisión está en la sala.
+  sentenceTranslation: The television is in the living room.
+  acceptedAnswers:
+    - television
+    - the TV
+    - TV
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: shopping
+  cardType: cloze
+  prompt: ___ negro es muy elegante.
+  answer: el vestido
+  explanation: Adjectives of color follow the noun.
+  lemma: vestido
+  target: el vestido
+  sentence: El vestido negro es muy elegante.
+  sentenceTranslation: The black dress is very elegant.
+  hint: (the dress)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: greetings
+  cardType: recognition
+  prompt: amable
+  answer: kind
+  explanation: Es usted muy amable is a polite way to thank someone.
+  lemma: amable
+  target: amable
+  sentence: Tu mamá es muy amable.
+  sentenceTranslation: Your mom is very kind.
+  acceptedAnswers:
+    - nice
+    - friendly
+  grammarTags:
+    - adjective
+    - singular
+- id: spanish-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: connectors
+  cardType: cloze
+  prompt: ___ desayuno y luego trabajo.
+  answer: primero
+  explanation: Shortens to primer before a masculine noun.
+  lemma: primero
+  target: primero
+  sentence: Primero desayuno y luego trabajo.
+  sentenceTranslation: First I have breakfast and then I work.
+  acceptedAnswers:
+    - en primer lugar
+  hint: (first)
+  grammarTags:
+    - adverb
+- id: spanish-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: health-help
+  cardType: recognition
+  prompt: la policía
+  answer: the police
+  explanation: Singular in Spanish when it means the force.
+  lemma: policía
+  target: la policía
+  sentence: La policía llega muy rápido.
+  sentenceTranslation: The police arrive very fast.
+  acceptedAnswers:
+    - police
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ está sucio, ¿me trae otro?
+  answer: el tenedor
+  explanation: From tener, because it holds food.
+  lemma: tenedor
+  target: el tenedor
+  sentence: El tenedor está sucio, ¿me trae otro?
+  sentenceTranslation: The fork is dirty, can you bring me another?
+  hint: (the fork)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: travel
+  cardType: recognition
+  prompt: viajo
+  answer: I travel
+  explanation: A regular ar verb.
+  lemma: viajar
+  target: viajo
+  sentence: Viajo a Colombia cada año.
+  sentenceTranslation: I travel to Colombia every year.
+  acceptedAnswers:
+    - I'm traveling
+    - I am traveling
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: work-study
+  cardType: production
+  prompt: the answer
+  answer: la respuesta
+  explanation: From responder, to answer.
+  lemma: respuesta
+  target: la respuesta
+  sentence: La respuesta correcta es la primera.
+  sentenceTranslation: The correct answer is the first one.
+  acceptedAnswers:
+    - la contestación
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: time-numbers
+  cardType: recognition
+  prompt: ¿qué hora es?
+  answer: what time is it?
+  explanation: Answer with es la una or son las plus the number.
+  lemma: qué hora ser
+  target: ¿qué hora es?
+  sentence: Oye, Laura, ¿qué hora es?
+  sentenceTranslation: Hey, Laura, what time is it?
+  acceptedAnswers:
+    - what's the time?
+  grammarTags:
+    - question
+    - verb
+    - present
+- id: spanish-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ prepara tamales en diciembre.
+  answer: la abuela
+  explanation: Abuelita is the affectionate form.
+  lemma: abuela
+  target: la abuela
+  sentence: La abuela prepara tamales en diciembre.
+  sentenceTranslation: Grandma makes tamales in December.
+  acceptedAnswers:
+    - la abuelita
+  hint: (the grandmother)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: shopping
+  cardType: recognition
+  prompt: busco
+  answer: I'm looking for
+  explanation: Buscar includes the for, so do not add para or por.
+  lemma: buscar
+  target: busco
+  sentence: Busco un regalo para mi novia.
+  sentenceTranslation: I'm looking for a gift for my girlfriend.
+  acceptedAnswers:
+    - I look for
+    - I search for
+    - I am looking for
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: greetings
+  cardType: cloze
+  prompt: Quiero hablar ___ un momento.
+  answer: contigo
+  explanation: Never con ti. The matching form is conmigo.
+  lemma: contigo
+  target: contigo
+  sentence: Quiero hablar contigo un momento.
+  sentenceTranslation: I want to talk with you for a moment.
+  acceptedAnswers:
+    - con usted
+    - con ustedes
+  hint: (with you)
+  grammarTags:
+    - pronoun
+- id: spanish-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: opinions
+  cardType: recognition
+  prompt: malo
+  answer: bad
+  explanation: Shortens to mal before a masculine noun.
+  lemma: malo
+  target: malo
+  sentence: El servicio aquí es malo.
+  sentenceTranslation: The service here is bad.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: travel
+  cardType: production
+  prompt: the subway
+  answer: el metro
+  explanation: Mexico City has one of the largest subway systems in the world.
+  lemma: metro
+  target: el metro
+  sentence: El metro de la ciudad es barato.
+  sentenceTranslation: The city's subway is cheap.
+  acceptedAnswers:
+    - el subterráneo
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: time-numbers
+  cardType: recognition
+  prompt: esta noche
+  answer: tonight
+  explanation: Literally this night.
+  lemma: esta noche
+  target: esta noche
+  sentence: Esta noche cenamos en mi casa.
+  sentenceTranslation: Tonight we're having dinner at my house.
+  acceptedAnswers:
+    - this evening
+  grammarTags:
+    - adverb
+    - phrase
+- id: spanish-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: work-study
+  cardType: production
+  prompt: the paper
+  answer: el papel
+  explanation: Papel de baño is toilet paper in Mexico.
+  lemma: papel
+  target: el papel
+  sentence: El papel está en la impresora.
+  sentenceTranslation: The paper is in the printer.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: daily-routine
+  cardType: recognition
+  prompt: la luz
+  answer: the light
+  explanation: In Mexico la luz also means the electricity. Plural is luces.
+  lemma: luz
+  target: la luz
+  sentence: La luz del cuarto no funciona.
+  sentenceTranslation: The light in the room doesn't work.
+  acceptedAnswers:
+    - light
+    - the electricity
+    - electricity
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: food-dining
+  cardType: production
+  prompt: the fish
+  answer: el pescado
+  explanation: Pescado is fish as food. A live fish is un pez.
+  lemma: pescado
+  target: el pescado
+  sentence: El pescado frito viene con limón.
+  sentenceTranslation: The fried fish comes with lime.
+  hint: (as food)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: spanish-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: health-help
+  cardType: recognition
+  prompt: el agua embotellada
+  answer: the bottled water
+  explanation: Useful for travelers who avoid drinking tap water.
+  lemma: agua embotellada
+  target: el agua embotellada
+  sentence: El agua embotellada cuesta quince pesos.
+  sentenceTranslation: The bottled water costs fifteen pesos.
+  acceptedAnswers:
+    - bottled water
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: opinions
+  cardType: production
+  prompt: perfect
+  answer: perfecto
+  explanation: Often said alone to agree with a plan.
+  lemma: perfecto
+  target: perfecto
+  sentence: El clima de hoy es perfecto.
+  sentenceTranslation: Today's weather is perfect.
+  acceptedAnswers:
+    - perfecta
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: spanish-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: shopping
+  cardType: recognition
+  prompt: algo más
+  answer: anything else / something else
+  explanation: Shop and restaurant staff ask this before they give you the total.
+  lemma: algo más
+  target: algo más
+  sentence: ¿Quiere algo más, señorita?
+  sentenceTranslation: Would you like anything else, miss?
+  acceptedAnswers:
+    - something more
+    - anything more
+    - anything else
+    - something else
+  grammarTags:
+    - pronoun
+    - phrase
+- id: spanish-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: travel
+  cardType: production
+  prompt: the currency exchange
+  answer: la casa de cambio
+  explanation: The place to change dollars into pesos.
+  lemma: casa de cambio
+  target: la casa de cambio
+  sentence: La casa de cambio abre a las diez.
+  sentenceTranslation: The currency exchange opens at ten.
+  acceptedAnswers:
+    - el centro cambiario
+  hint: (place to change money)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: greetings
+  cardType: recognition
+  prompt: la señora
+  answer: the lady
+  explanation: Used with a last name it means Mrs.
+  lemma: señora
+  target: la señora
+  sentence: La señora de la tienda es muy simpática.
+  sentenceTranslation: The lady at the store is very nice.
+  acceptedAnswers:
+    - the woman
+    - lady
+    - woman
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: daily-routine
+  cardType: production
+  prompt: I cook
+  answer: cocino
+  explanation: A regular ar verb.
+  lemma: cocinar
+  target: cocino
+  sentence: Cocino para mi familia los domingos.
+  sentenceTranslation: I cook for my family on Sundays.
+  acceptedAnswers:
+    - yo cocino
+  grammarTags:
+    - verb
+    - present
+    - first-person-singular
+- id: spanish-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: time-numbers
+  cardType: recognition
+  prompt: la media hora
+  answer: the half hour
+  explanation: Y media means half past when telling time.
+  lemma: media hora
+  target: la media hora
+  sentence: La media hora de descanso pasa rápido.
+  sentenceTranslation: The half-hour break goes by quickly.
+  acceptedAnswers:
+    - half hour
+    - half an hour
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: spanish-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: connectors
+  cardType: production
+  prompt: more
+  answer: más
+  explanation: With an accent it means more. It also builds comparisons.
+  lemma: más
+  target: más
+  sentence: Quiero más agua, por favor.
+  sentenceTranslation: I want more water, please.
+  grammarTags:
+    - adverb

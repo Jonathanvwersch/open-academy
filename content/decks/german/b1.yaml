@@ -1,0 +1,7228 @@
+- id: german-b1-001
+  level: B1
+  frequencyRank: 1
+  situation: opinions
+  cardType: recognition
+  prompt: ehrlich gesagt
+  answer: to be honest
+  explanation: The verb follows directly after this opener.
+  lemma: ehrlich gesagt
+  target: ehrlich gesagt
+  sentence: Ehrlich gesagt gefällt mir das Bild nicht.
+  sentenceTranslation: To be honest, I don't like the picture.
+  acceptedAnswers:
+    - honestly
+    - frankly
+    - be honest
+  grammarTags:
+    - phrase
+- id: german-b1-002
+  level: B1
+  frequencyRank: 2
+  situation: connectors
+  cardType: cloze
+  prompt: Ruf mich an, ___ du Hilfe brauchst.
+  answer: falls
+  explanation: Falls is only conditional, while wenn can also mean when.
+  lemma: falls
+  target: falls
+  sentence: Ruf mich an, falls du Hilfe brauchst.
+  sentenceTranslation: Call me in case you need help.
+  acceptedAnswers:
+    - wenn
+    - sobald
+  hint: (in case)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: german-b1-003
+  level: B1
+  frequencyRank: 3
+  situation: work-study
+  cardType: production
+  prompt: the résumé
+  answer: der Lebenslauf
+  explanation: Literally the course of life. It goes with every Bewerbung.
+  lemma: Lebenslauf
+  target: der Lebenslauf
+  sentence: Der Lebenslauf sollte nicht zu lang sein.
+  sentenceTranslation: The résumé should not be too long.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-004
+  level: B1
+  frequencyRank: 4
+  situation: daily-routine
+  cardType: cloze
+  prompt: Das Haus ___ gerade renoviert.
+  answer: wird
+  explanation: Werden plus participle forms the passive.
+  lemma: werden
+  target: wird
+  sentence: Das Haus wird gerade renoviert.
+  sentenceTranslation: The house is being renovated right now.
+  hint: (passive helper verb)
+  grammarTags:
+    - verb
+    - auxiliary
+    - passive
+- id: german-b1-005
+  level: B1
+  frequencyRank: 5
+  situation: greetings
+  cardType: recognition
+  prompt: Lange nicht gesehen
+  answer: long time no see
+  explanation: Short for wir haben uns lange nicht gesehen.
+  lemma: Lange nicht gesehen
+  target: Lange nicht gesehen
+  sentence: Hallo Jana, lange nicht gesehen!
+  sentenceTranslation: Hi Jana, long time no see!
+  acceptedAnswers:
+    - haven't seen you in ages
+    - it's been a while
+  grammarTags:
+    - phrase
+    - informal
+- id: german-b1-006
+  level: B1
+  frequencyRank: 6
+  situation: opinions
+  cardType: production
+  prompt: It depends
+  answer: Es kommt darauf an
+  explanation: Ankommen auf is the pattern. Je nachdem is a short alternative.
+  lemma: Es kommt darauf an
+  target: Es kommt darauf an
+  sentence: Es kommt darauf an, wie teuer es ist.
+  sentenceTranslation: It depends on how expensive it is.
+  acceptedAnswers:
+    - Kommt darauf an
+    - Kommt drauf an
+    - Es kommt drauf an
+    - Das kommt darauf an
+    - Das hängt davon ab
+    - Es hängt davon ab
+    - je nachdem
+  grammarTags:
+    - phrase
+- id: german-b1-007
+  level: B1
+  frequencyRank: 7
+  situation: travel
+  cardType: recognition
+  prompt: sich verlaufen
+  answer: to get lost
+  explanation: For walking. By car it is sich verfahren.
+  lemma: sich verlaufen
+  target: sich verlaufen
+  sentence: In der Altstadt kann man sich leicht verlaufen.
+  sentenceTranslation: It's easy to get lost in the old town.
+  acceptedAnswers:
+    - get lost
+  hint: (on foot)
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-008
+  level: B1
+  frequencyRank: 8
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ ich klein war, hatten wir keinen Fernseher.
+  answer: Als
+  explanation: Als is for one period or event in the past.
+  lemma: als
+  target: Als
+  sentence: Als ich klein war, hatten wir keinen Fernseher.
+  sentenceTranslation: When I was little, we didn't have a TV.
+  hint: (when)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: german-b1-009
+  level: B1
+  frequencyRank: 9
+  situation: health-help
+  cardType: production
+  prompt: the side effect
+  answer: die Nebenwirkung
+  explanation: Usually plural, die Nebenwirkungen.
+  lemma: Nebenwirkung
+  target: die Nebenwirkung
+  sentence: Die Nebenwirkung ist zum Glück selten.
+  sentenceTranslation: The side effect is fortunately rare.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-010
+  level: B1
+  frequencyRank: 10
+  situation: shopping
+  cardType: recognition
+  prompt: sich leisten
+  answer: to afford
+  explanation: The pronoun is dative, so ich leiste mir etwas.
+  lemma: sich leisten
+  target: sich leisten
+  sentence: Ein neues Auto kann ich mir nicht leisten.
+  sentenceTranslation: I can't afford a new car.
+  acceptedAnswers:
+    - afford
+  grammarTags:
+    - verb
+    - reflexive
+    - dative
+- id: german-b1-011
+  level: B1
+  frequencyRank: 11
+  situation: work-study
+  cardType: cloze
+  prompt: Frau Yilmaz ist für die Rechnungen ___.
+  answer: zuständig
+  explanation: Zuständig für means it is someone's area at work.
+  lemma: zuständig
+  target: zuständig
+  sentence: Frau Yilmaz ist für die Rechnungen zuständig.
+  sentenceTranslation: Mrs. Yilmaz is in charge of the invoices.
+  acceptedAnswers:
+    - verantwortlich
+  hint: (responsible)
+  grammarTags:
+    - adjective
+- id: german-b1-012
+  level: B1
+  frequencyRank: 12
+  situation: daily-routine
+  cardType: production
+  prompt: to oversleep
+  answer: verschlafen
+  explanation: The perfect is ich habe verschlafen.
+  lemma: verschlafen
+  target: verschlafen
+  sentence: Morgen darf ich wirklich nicht verschlafen.
+  sentenceTranslation: I really must not oversleep tomorrow.
+  grammarTags:
+    - verb
+- id: german-b1-013
+  level: B1
+  frequencyRank: 13
+  situation: food-dining
+  cardType: cloze
+  prompt: Der Teig ___ nur aus Mehl und Wasser.
+  answer: besteht
+  explanation: Bestehen aus is to consist of. Eine Prüfung bestehen is to pass an exam.
+  lemma: bestehen
+  target: besteht
+  sentence: Der Teig besteht nur aus Mehl und Wasser.
+  sentenceTranslation: The dough consists only of flour and water.
+  hint: (to consist)
+  grammarTags:
+    - verb
+    - present
+- id: german-b1-014
+  level: B1
+  frequencyRank: 14
+  situation: connectors
+  cardType: recognition
+  prompt: einerseits
+  answer: on the one hand
+  explanation: It pairs with andererseits, on the other hand.
+  lemma: einerseits
+  target: einerseits
+  sentence: Einerseits möchte ich umziehen, andererseits ist es teuer.
+  sentenceTranslation: On the one hand I want to move, on the other it's expensive.
+  grammarTags:
+    - adverb
+    - connector
+- id: german-b1-015
+  level: B1
+  frequencyRank: 15
+  situation: opinions
+  cardType: production
+  prompt: to be right
+  answer: recht haben
+  explanation: People have right in German. Things are richtig.
+  lemma: recht haben
+  target: recht haben
+  sentence: Du könntest wirklich recht haben.
+  sentenceTranslation: You could really be right.
+  grammarTags:
+    - verb
+- id: german-b1-016
+  level: B1
+  frequencyRank: 16
+  situation: travel
+  cardType: recognition
+  prompt: die Rückfahrt
+  answer: return trip
+  explanation: Hin und zurück is a round trip.
+  lemma: Rückfahrt
+  target: die Rückfahrt
+  sentence: Die Rückfahrt dauerte doppelt so lang.
+  sentenceTranslation: The return trip took twice as long.
+  acceptedAnswers:
+    - return journey
+    - trip back
+    - way back
+    - the return trip
+    - the return journey
+    - the trip back
+    - the way back
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-017
+  level: B1
+  frequencyRank: 17
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ich muss mein Fahrrad reparieren ___.
+  answer: lassen
+  explanation: Lassen plus infinitive means having something done.
+  lemma: lassen
+  target: lassen
+  sentence: Ich muss mein Fahrrad reparieren lassen.
+  sentenceTranslation: I have to get my bike repaired.
+  hint: (to have something done by someone)
+  grammarTags:
+    - verb
+    - infinitive
+- id: german-b1-018
+  level: B1
+  frequencyRank: 18
+  situation: opinions
+  cardType: cloze
+  prompt: Was genau ___ du damit?
+  answer: meinst
+  explanation: People meinen something. Words bedeuten something.
+  lemma: meinen
+  target: meinst
+  sentence: Was genau meinst du damit?
+  sentenceTranslation: What exactly do you mean by that?
+  hint: (to mean)
+  grammarTags:
+    - verb
+    - present
+- id: german-b1-019
+  level: B1
+  frequencyRank: 19
+  situation: work-study
+  cardType: production
+  prompt: the hour of overtime
+  answer: die Überstunde
+  explanation: Mostly plural, Überstunden machen.
+  lemma: Überstunde
+  target: die Überstunde
+  sentence: Die letzte Überstunde war unbezahlt.
+  sentenceTranslation: The last hour of overtime was unpaid.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-020
+  level: B1
+  frequencyRank: 20
+  situation: health-help
+  cardType: recognition
+  prompt: der Kreislauf
+  answer: circulation
+  explanation: Germans often blame dizziness on the Kreislauf.
+  lemma: Kreislauf
+  target: der Kreislauf
+  sentence: Mein Kreislauf ist heute im Keller.
+  sentenceTranslation: My circulation is really weak today.
+  acceptedAnswers:
+    - blood circulation
+    - the circulation
+    - the blood circulation
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-021
+  level: B1
+  frequencyRank: 21
+  situation: connectors
+  cardType: recognition
+  prompt: doch
+  answer: yes, on the contrary
+  explanation: It contradicts a negative statement or question.
+  lemma: doch
+  target: doch
+  sentence: Du kommst nicht mit? Doch, natürlich!
+  sentenceTranslation: You're not coming along? Yes, of course I am!
+  acceptedAnswers:
+    - yes it is
+    - yes I do
+    - on the contrary
+    - after all
+  hint: (as an answer to a negative)
+  grammarTags:
+    - particle
+- id: german-b1-022
+  level: B1
+  frequencyRank: 22
+  situation: travel
+  cardType: cloze
+  prompt: ___ des schlechten Wetters sind wir gewandert.
+  answer: Trotz
+  explanation: Trotz goes with a noun. Obwohl goes with a clause.
+  lemma: trotz
+  target: Trotz
+  sentence: Trotz des schlechten Wetters sind wir gewandert.
+  sentenceTranslation: Despite the bad weather we went hiking.
+  hint: (despite)
+  grammarTags:
+    - preposition
+    - genitive
+- id: german-b1-023
+  level: B1
+  frequencyRank: 23
+  situation: daily-routine
+  cardType: production
+  prompt: to get used to
+  answer: sich gewöhnen an
+  explanation: Used to is gewöhnt an or gewohnt without a preposition.
+  lemma: sich gewöhnen an
+  target: sich gewöhnen an
+  sentence: Ich muss mich noch an den Lärm gewöhnen.
+  sentenceTranslation: I still have to get used to the noise.
+  acceptedAnswers:
+    - sich an etwas gewöhnen
+  grammarTags:
+    - verb
+    - reflexive
+    - accusative
+- id: german-b1-024
+  level: B1
+  frequencyRank: 24
+  situation: opinions
+  cardType: cloze
+  prompt: Der Film ___ sich wirklich.
+  answer: lohnt
+  explanation: Es lohnt sich is a handy phrase for recommendations.
+  lemma: lohnen
+  target: lohnt
+  sentence: Der Film lohnt sich wirklich.
+  sentenceTranslation: The movie is really worth it.
+  hint: (to be worth it)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+- id: german-b1-025
+  level: B1
+  frequencyRank: 25
+  situation: shopping
+  cardType: recognition
+  prompt: der Rabatt
+  answer: discount
+  explanation: Rabatt auf plus accusative is a discount on something.
+  lemma: Rabatt
+  target: der Rabatt
+  sentence: Gibt es Rabatt für Studenten?
+  sentenceTranslation: Is there a discount for students?
+  acceptedAnswers:
+    - the discount
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-026
+  level: B1
+  frequencyRank: 26
+  situation: work-study
+  cardType: production
+  prompt: the contract
+  answer: der Vertrag
+  explanation: A work contract is der Arbeitsvertrag.
+  lemma: Vertrag
+  target: der Vertrag
+  sentence: Der Vertrag läuft noch zwei Jahre.
+  sentenceTranslation: The contract runs for another two years.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-027
+  level: B1
+  frequencyRank: 27
+  situation: greetings
+  cardType: recognition
+  prompt: sich gut verstehen
+  answer: to get along well
+  explanation: Add mit plus dative for the other person.
+  lemma: sich gut verstehen
+  target: sich gut verstehen
+  sentence: Ich hoffe, dass wir uns gut verstehen.
+  sentenceTranslation: I hope we get along well.
+  acceptedAnswers:
+    - to get on well
+    - to get along
+    - get along well
+    - get on well
+    - get along
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-028
+  level: B1
+  frequencyRank: 28
+  situation: health-help
+  cardType: cloze
+  prompt: Mein Arzt sagt, ich soll fünf Kilo ___.
+  answer: abnehmen
+  explanation: The opposite is zunehmen.
+  lemma: abnehmen
+  target: abnehmen
+  sentence: Mein Arzt sagt, ich soll fünf Kilo abnehmen.
+  sentenceTranslation: My doctor says I should lose five kilos.
+  hint: (to lose weight)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: german-b1-029
+  level: B1
+  frequencyRank: 29
+  situation: connectors
+  cardType: production
+  prompt: still not
+  answer: trotzdem nicht
+  explanation: Trotzdem comes before nicht. Noch nicht means not yet.
+  lemma: trotzdem nicht
+  target: trotzdem nicht
+  sentence: Ich habe geübt, kann es aber trotzdem nicht.
+  sentenceTranslation: I practiced, but I still can't do it.
+  acceptedAnswers:
+    - dennoch nicht
+  hint: (even so)
+  grammarTags:
+    - phrase
+    - negation
+- id: german-b1-030
+  level: B1
+  frequencyRank: 30
+  situation: time-numbers
+  cardType: recognition
+  prompt: neulich
+  answer: the other day
+  explanation: For one recent event. Kürzlich is similar.
+  lemma: neulich
+  target: neulich
+  sentence: Neulich habe ich deinen Bruder getroffen.
+  sentenceTranslation: I ran into your brother the other day.
+  acceptedAnswers:
+    - recently
+  grammarTags:
+    - adverb
+- id: german-b1-031
+  level: B1
+  frequencyRank: 31
+  situation: food-dining
+  cardType: cloze
+  prompt: Wenn ich mehr Zeit ___, würde ich öfter kochen.
+  answer: hätte
+  explanation: The pattern is wenn plus hätte, then würde plus infinitive.
+  lemma: haben
+  target: hätte
+  sentence: Wenn ich mehr Zeit hätte, würde ich öfter kochen.
+  sentenceTranslation: If I had more time, I would cook more often.
+  hint: (unreal condition, had)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: german-b1-032
+  level: B1
+  frequencyRank: 32
+  situation: opinions
+  cardType: production
+  prompt: the impression
+  answer: der Eindruck
+  explanation: Ich habe den Eindruck, dass means I get the impression that.
+  lemma: Eindruck
+  target: der Eindruck
+  sentence: Der erste Eindruck ist oft wichtig.
+  sentenceTranslation: The first impression is often important.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-033
+  level: B1
+  frequencyRank: 33
+  situation: connectors
+  cardType: cloze
+  prompt: Sie spart Geld, ___ eine Weltreise zu machen.
+  answer: um
+  explanation: Um zu works when both parts have the same subject.
+  lemma: um
+  target: um
+  sentence: Sie spart Geld, um eine Weltreise zu machen.
+  sentenceTranslation: She is saving money in order to go on a trip around the world.
+  hint: (in order)
+  grammarTags:
+    - conjunction
+    - infinitive
+- id: german-b1-034
+  level: B1
+  frequencyRank: 34
+  situation: daily-routine
+  cardType: recognition
+  prompt: der Haushalt
+  answer: household
+  explanation: Im Haushalt helfen is to help with the chores.
+  lemma: Haushalt
+  target: der Haushalt
+  sentence: Den Haushalt machen wir gemeinsam.
+  sentenceTranslation: We do the housework together.
+  acceptedAnswers:
+    - housework
+    - household chores
+    - the household
+    - the housework
+    - the household chores
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-035
+  level: B1
+  frequencyRank: 35
+  situation: travel
+  cardType: production
+  prompt: on the way
+  answer: unterwegs
+  explanation: It also means out and about.
+  lemma: unterwegs
+  target: unterwegs
+  sentence: Wir sind schon unterwegs zu dir.
+  sentenceTranslation: We are already on the way to your place.
+  acceptedAnswers:
+    - auf dem Weg
+  grammarTags:
+    - adverb
+- id: german-b1-036
+  level: B1
+  frequencyRank: 36
+  situation: work-study
+  cardType: recognition
+  prompt: sich weiterbilden
+  answer: to continue one's education
+  explanation: The noun is die Weiterbildung.
+  lemma: sich weiterbilden
+  target: sich weiterbilden
+  sentence: Viele Kollegen wollen sich weiterbilden.
+  sentenceTranslation: Many colleagues want to do further training.
+  acceptedAnswers:
+    - to do further training
+    - to get further training
+    - continue one's education
+    - do further training
+    - get further training
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-037
+  level: B1
+  frequencyRank: 37
+  situation: opinions
+  cardType: cloze
+  prompt: Die Mehrheit war dafür, nur Tom war ___.
+  answer: dagegen
+  explanation: Dafür is for it and dagegen is against it.
+  lemma: dagegen
+  target: dagegen
+  sentence: Die Mehrheit war dafür, nur Tom war dagegen.
+  sentenceTranslation: The majority was in favor, only Tom was against it.
+  hint: (against it)
+  grammarTags:
+    - adverb
+    - pronominal
+- id: german-b1-038
+  level: B1
+  frequencyRank: 38
+  situation: shopping
+  cardType: cloze
+  prompt: Der Kunde hat sich über den Service ___.
+  answer: beschwert
+  explanation: Sich beschweren über for the issue and bei for the person.
+  lemma: sich beschweren
+  target: beschwert
+  sentence: Der Kunde hat sich über den Service beschwert.
+  sentenceTranslation: The customer complained about the service.
+  acceptedAnswers:
+    - beklagt
+  hint: (to complain)
+  grammarTags:
+    - verb
+    - reflexive
+    - participle
+- id: german-b1-039
+  level: B1
+  frequencyRank: 39
+  situation: daily-routine
+  cardType: production
+  prompt: to argue
+  answer: sich streiten
+  explanation: Sich streiten um is to fight over something.
+  lemma: sich streiten
+  target: sich streiten
+  sentence: Meine Kinder streiten sich ständig.
+  sentenceTranslation: My children argue constantly.
+  acceptedAnswers:
+    - streiten
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-040
+  level: B1
+  frequencyRank: 40
+  situation: health-help
+  cardType: recognition
+  prompt: die Überweisung
+  answer: referral
+  explanation: At the doctor it is a referral. At the bank it is a transfer.
+  lemma: Überweisung
+  target: die Überweisung
+  sentence: Für den Facharzt brauchen Sie eine Überweisung.
+  sentenceTranslation: For the specialist you need a referral.
+  acceptedAnswers:
+    - bank transfer
+    - transfer
+    - wire transfer
+    - the referral
+    - the bank transfer
+    - the transfer
+    - the wire transfer
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-041
+  level: B1
+  frequencyRank: 41
+  situation: opinions
+  cardType: recognition
+  prompt: halt
+  answer: just
+  explanation: A modal particle showing something cannot be changed. Eben is the same.
+  lemma: halt
+  target: halt
+  sentence: Das ist halt so.
+  sentenceTranslation: That's just the way it is.
+  acceptedAnswers:
+    - simply
+  hint: (casual filler particle)
+  grammarTags:
+    - particle
+    - informal
+- id: german-b1-042
+  level: B1
+  frequencyRank: 42
+  situation: work-study
+  cardType: cloze
+  prompt: Die ___ für die Anmeldung endet am Freitag.
+  answer: Frist
+  explanation: A Frist is a period that runs out. The date itself is der Termin.
+  lemma: Frist
+  target: Frist
+  sentence: Die Frist für die Anmeldung endet am Freitag.
+  sentenceTranslation: The deadline for registration ends on Friday.
+  acceptedAnswers:
+    - Deadline
+  hint: (last possible date)
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+- id: german-b1-043
+  level: B1
+  frequencyRank: 43
+  situation: connectors
+  cardType: production
+  prompt: instead
+  answer: stattdessen
+  explanation: Stattdessen stands alone. Statt needs a noun after it.
+  lemma: stattdessen
+  target: stattdessen
+  sentence: Wir gehen nicht essen, sondern kochen stattdessen selbst.
+  sentenceTranslation: We are not eating out but cooking for ourselves instead.
+  grammarTags:
+    - adverb
+    - connector
+- id: german-b1-044
+  level: B1
+  frequencyRank: 44
+  situation: time-numbers
+  cardType: cloze
+  prompt: Sie bekommen ___ von zwei Wochen eine Antwort.
+  answer: innerhalb
+  explanation: Innerhalb von plus dative or innerhalb plus genitive.
+  lemma: innerhalb
+  target: innerhalb
+  sentence: Sie bekommen innerhalb von zwei Wochen eine Antwort.
+  sentenceTranslation: You will get an answer within two weeks.
+  acceptedAnswers:
+    - binnen
+  hint: (within)
+  grammarTags:
+    - preposition
+- id: german-b1-045
+  level: B1
+  frequencyRank: 45
+  situation: travel
+  cardType: recognition
+  prompt: die Umgebung
+  answer: surroundings
+  explanation: Umwelt is the natural environment.
+  lemma: Umgebung
+  target: die Umgebung
+  sentence: Die Umgebung ist ideal zum Wandern.
+  sentenceTranslation: The surrounding area is ideal for hiking.
+  acceptedAnswers:
+    - surrounding area
+    - area
+    - environment
+    - the surroundings
+    - the surrounding area
+    - the area
+    - the environment
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-046
+  level: B1
+  frequencyRank: 46
+  situation: food-dining
+  cardType: production
+  prompt: to get full
+  answer: satt werden
+  explanation: Etwas satthaben means to be fed up with something.
+  lemma: satt werden
+  target: satt werden
+  sentence: Von Salat kann ich nicht satt werden.
+  sentenceTranslation: I can't get full on salad.
+  hint: (from eating)
+  grammarTags:
+    - verb
+- id: german-b1-047
+  level: B1
+  frequencyRank: 47
+  situation: daily-routine
+  cardType: recognition
+  prompt: sich trennen
+  answer: to split up
+  explanation: Müll trennen is sorting the trash.
+  lemma: sich trennen
+  target: sich trennen
+  sentence: Meine Eltern wollen sich trennen.
+  sentenceTranslation: My parents want to split up.
+  acceptedAnswers:
+    - to break up
+    - to separate
+    - split up
+    - break up
+    - separate
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-048
+  level: B1
+  frequencyRank: 48
+  situation: opinions
+  cardType: cloze
+  prompt: Kannst du dir ___, im Ausland zu leben?
+  answer: vorstellen
+  explanation: With dative it means imagine. With accusative it means introduce oneself.
+  lemma: sich vorstellen
+  target: vorstellen
+  sentence: Kannst du dir vorstellen, im Ausland zu leben?
+  sentenceTranslation: Can you imagine living abroad?
+  hint: (to imagine)
+  grammarTags:
+    - verb
+    - reflexive
+    - dative
+- id: german-b1-049
+  level: B1
+  frequencyRank: 49
+  situation: greetings
+  cardType: production
+  prompt: to arrange to meet
+  answer: sich verabreden
+  explanation: The noun is die Verabredung, a date or plan with someone.
+  lemma: sich verabreden
+  target: sich verabreden
+  sentence: Wollen wir uns für Samstag verabreden?
+  sentenceTranslation: Shall we arrange to meet on Saturday?
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-050
+  level: B1
+  frequencyRank: 50
+  situation: health-help
+  cardType: recognition
+  prompt: die Untersuchungsergebnisse
+  answer: test results
+  explanation: Untersuchung plus Ergebnisse, linked with an s.
+  lemma: Untersuchungsergebnisse
+  target: die Untersuchungsergebnisse
+  sentence: Die Untersuchungsergebnisse kommen morgen.
+  sentenceTranslation: The test results are coming tomorrow.
+  acceptedAnswers:
+    - medical test results
+    - examination results
+    - the test results
+    - the medical test results
+    - the examination results
+  grammarTags:
+    - noun
+    - plural
+- id: german-b1-051
+  level: B1
+  frequencyRank: 51
+  situation: connectors
+  cardType: cloze
+  prompt: Sie spricht ___ Spanisch als auch Italienisch.
+  answer: sowohl
+  explanation: The pair is sowohl als auch.
+  lemma: sowohl
+  target: sowohl
+  sentence: Sie spricht sowohl Spanisch als auch Italienisch.
+  sentenceTranslation: She speaks both Spanish and Italian.
+  hint: (first part of both and)
+  grammarTags:
+    - conjunction
+- id: german-b1-052
+  level: B1
+  frequencyRank: 52
+  situation: shopping
+  cardType: production
+  prompt: the bargain
+  answer: das Schnäppchen
+  explanation: From schnappen, to snatch.
+  lemma: Schnäppchen
+  target: das Schnäppchen
+  sentence: Das Schnäppchen habe ich auf dem Flohmarkt gefunden.
+  sentenceTranslation: I found the bargain at the flea market.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-b1-053
+  level: B1
+  frequencyRank: 53
+  situation: daily-routine
+  cardType: cloze
+  prompt: Was ist denn gestern Abend ___?
+  answer: passiert
+  explanation: Passieren takes sein and the participle has no ge-.
+  lemma: passieren
+  target: passiert
+  sentence: Was ist denn gestern Abend passiert?
+  sentenceTranslation: What happened yesterday evening?
+  acceptedAnswers:
+    - geschehen
+  hint: (to happen)
+  grammarTags:
+    - verb
+    - participle
+- id: german-b1-054
+  level: B1
+  frequencyRank: 54
+  situation: work-study
+  cardType: recognition
+  prompt: die Verantwortung
+  answer: responsibility
+  explanation: Verantwortung übernehmen is to take responsibility.
+  lemma: Verantwortung
+  target: die Verantwortung
+  sentence: Die Verantwortung liegt beim Chef.
+  sentenceTranslation: The responsibility lies with the boss.
+  acceptedAnswers:
+    - the responsibility
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-055
+  level: B1
+  frequencyRank: 55
+  situation: opinions
+  cardType: production
+  prompt: as far as I'm concerned, fine
+  answer: meinetwegen
+  explanation: It gives permission without much enthusiasm.
+  lemma: meinetwegen
+  target: meinetwegen
+  sentence: Meinetwegen können wir jetzt gehen.
+  sentenceTranslation: As far as I'm concerned we can go now.
+  acceptedAnswers:
+    - von mir aus
+  hint: (one word)
+  grammarTags:
+    - adverb
+- id: german-b1-056
+  level: B1
+  frequencyRank: 56
+  situation: travel
+  cardType: recognition
+  prompt: der Umweg
+  answer: detour
+  explanation: Um means around and Weg means way. An official one is die Umleitung.
+  lemma: Umweg
+  target: der Umweg
+  sentence: Der Umweg hat sich wirklich gelohnt.
+  sentenceTranslation: The detour was really worth it.
+  acceptedAnswers:
+    - long way round
+    - roundabout way
+    - the detour
+    - the long way round
+    - the roundabout way
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-057
+  level: B1
+  frequencyRank: 57
+  situation: health-help
+  cardType: cloze
+  prompt: Seit dem Unfall leidet sie unter starken ___.
+  answer: Schmerzen
+  explanation: Leiden unter takes the dative.
+  lemma: Schmerzen
+  target: Schmerzen
+  sentence: Seit dem Unfall leidet sie unter starken Schmerzen.
+  sentenceTranslation: Since the accident she has been suffering from severe pain.
+  hint: (pain)
+  grammarTags:
+    - noun
+    - plural
+    - dative
+- id: german-b1-058
+  level: B1
+  frequencyRank: 58
+  situation: connectors
+  cardType: cloze
+  prompt: Man lernt eine Sprache, ___ man viel spricht.
+  answer: indem
+  explanation: Indem explains the method. English uses by plus -ing.
+  lemma: indem
+  target: indem
+  sentence: Man lernt eine Sprache, indem man viel spricht.
+  sentenceTranslation: You learn a language by speaking a lot.
+  hint: (by)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: german-b1-059
+  level: B1
+  frequencyRank: 59
+  situation: time-numbers
+  cardType: production
+  prompt: all of a sudden
+  answer: auf einmal
+  explanation: It can also mean all at once, in one go.
+  lemma: auf einmal
+  target: auf einmal
+  sentence: Auf einmal war es ganz still.
+  sentenceTranslation: All of a sudden it was completely quiet.
+  acceptedAnswers:
+    - plötzlich
+  grammarTags:
+    - phrase
+- id: german-b1-060
+  level: B1
+  frequencyRank: 60
+  situation: food-dining
+  cardType: recognition
+  prompt: die Zutat
+  answer: ingredient
+  explanation: The plural is die Zutaten, found at the top of a recipe.
+  lemma: Zutat
+  target: die Zutat
+  sentence: Die wichtigste Zutat ist frischer Knoblauch.
+  sentenceTranslation: The most important ingredient is fresh garlic.
+  acceptedAnswers:
+    - the ingredient
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-061
+  level: B1
+  frequencyRank: 61
+  situation: daily-routine
+  cardType: recognition
+  prompt: sich ärgern
+  answer: to be annoyed
+  explanation: Sich ärgern über takes the accusative.
+  lemma: sich ärgern
+  target: sich ärgern
+  sentence: Es bringt nichts, sich zu ärgern.
+  sentenceTranslation: There is no point in getting annoyed.
+  acceptedAnswers:
+    - to get annoyed
+    - to get angry
+    - be annoyed
+    - get annoyed
+    - get angry
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-062
+  level: B1
+  frequencyRank: 62
+  situation: opinions
+  cardType: cloze
+  prompt: Es ___ schön, wenn du mitkommen könntest.
+  answer: wäre
+  explanation: Wäre is the would be form of sein.
+  lemma: sein
+  target: wäre
+  sentence: Es wäre schön, wenn du mitkommen könntest.
+  sentenceTranslation: It would be nice if you could come along.
+  hint: (would be)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: german-b1-063
+  level: B1
+  frequencyRank: 63
+  situation: work-study
+  cardType: production
+  prompt: to concentrate
+  answer: sich konzentrieren
+  explanation: Sich konzentrieren auf plus accusative.
+  lemma: sich konzentrieren
+  target: sich konzentrieren
+  sentence: Bei dem Lärm kann ich mich nicht konzentrieren.
+  sentenceTranslation: I can't concentrate with that noise.
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-064
+  level: B1
+  frequencyRank: 64
+  situation: travel
+  cardType: cloze
+  prompt: Soll ich dich vom Flughafen ___?
+  answer: abholen
+  explanation: For people and parcels.
+  lemma: abholen
+  target: abholen
+  sentence: Soll ich dich vom Flughafen abholen?
+  sentenceTranslation: Should I pick you up from the airport?
+  hint: (to pick up)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: german-b1-065
+  level: B1
+  frequencyRank: 65
+  situation: connectors
+  cardType: recognition
+  prompt: je nachdem
+  answer: depending
+  explanation: It is followed by a question word like wie, wann or ob.
+  lemma: je nachdem
+  target: je nachdem
+  sentence: Je nachdem, wie das Wetter wird, grillen wir.
+  sentenceTranslation: Depending on how the weather turns out, we'll have a barbecue.
+  acceptedAnswers:
+    - depending on
+    - it depends
+  grammarTags:
+    - phrase
+- id: german-b1-066
+  level: B1
+  frequencyRank: 66
+  situation: health-help
+  cardType: production
+  prompt: the pregnancy
+  answer: die Schwangerschaft
+  explanation: Nouns ending in -schaft are always feminine.
+  lemma: Schwangerschaft
+  target: die Schwangerschaft
+  sentence: Die Schwangerschaft verläuft ohne Probleme.
+  sentenceTranslation: The pregnancy is going without problems.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-067
+  level: B1
+  frequencyRank: 67
+  situation: shopping
+  cardType: recognition
+  prompt: die Bestellung
+  answer: order
+  explanation: Eine Bestellung aufgeben is to place an order.
+  lemma: Bestellung
+  target: die Bestellung
+  sentence: Die Bestellung ist gestern angekommen.
+  sentenceTranslation: The order arrived yesterday.
+  acceptedAnswers:
+    - the order
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-068
+  level: B1
+  frequencyRank: 68
+  situation: daily-routine
+  cardType: cloze
+  prompt: Du hast dich überhaupt nicht ___!
+  answer: verändert
+  explanation: Sich ändern is for behavior or facts, sich verändern for people and places.
+  lemma: sich verändern
+  target: verändert
+  sentence: Du hast dich überhaupt nicht verändert!
+  sentenceTranslation: You haven't changed at all!
+  acceptedAnswers:
+    - geändert
+  hint: (to change)
+  grammarTags:
+    - verb
+    - reflexive
+    - participle
+- id: german-b1-069
+  level: B1
+  frequencyRank: 69
+  situation: opinions
+  cardType: production
+  prompt: to exaggerate
+  answer: übertreiben
+  explanation: The participle is übertrieben, also used as an adjective.
+  lemma: übertreiben
+  target: übertreiben
+  sentence: Du musst nicht immer so übertreiben!
+  sentenceTranslation: You don't always have to exaggerate like that!
+  grammarTags:
+    - verb
+- id: german-b1-070
+  level: B1
+  frequencyRank: 70
+  situation: greetings
+  cardType: recognition
+  prompt: sich bedanken
+  answer: to thank
+  explanation: Bei for the person and für for the reason.
+  lemma: sich bedanken
+  target: sich bedanken
+  sentence: Ich möchte mich herzlich bei Ihnen bedanken.
+  sentenceTranslation: I would like to thank you warmly.
+  acceptedAnswers:
+    - to say thank you
+    - to express one's thanks
+    - thank
+    - say thank you
+    - express one's thanks
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-071
+  level: B1
+  frequencyRank: 71
+  situation: work-study
+  cardType: cloze
+  prompt: Ich muss heute noch viel ___.
+  answer: erledigen
+  explanation: Used for tasks and errands.
+  lemma: erledigen
+  target: erledigen
+  sentence: Ich muss heute noch viel erledigen.
+  sentenceTranslation: I still have to get a lot done today.
+  acceptedAnswers:
+    - machen
+    - tun
+    - schaffen
+  hint: (to take care of)
+  grammarTags:
+    - verb
+    - infinitive
+- id: german-b1-072
+  level: B1
+  frequencyRank: 72
+  situation: connectors
+  cardType: production
+  prompt: under no circumstances
+  answer: auf keinen Fall
+  explanation: The opposite is auf jeden Fall, definitely.
+  lemma: auf keinen Fall
+  target: auf keinen Fall
+  sentence: Du darfst das auf keinen Fall vergessen.
+  sentenceTranslation: You must not forget that under any circumstances.
+  acceptedAnswers:
+    - unter keinen Umständen
+    - keinesfalls
+  grammarTags:
+    - phrase
+    - negation
+- id: german-b1-073
+  level: B1
+  frequencyRank: 73
+  situation: time-numbers
+  cardType: cloze
+  prompt: Das Projekt kostet ___ zwei Millionen Euro.
+  answer: rund
+  explanation: Rund before a number means roughly. It also means round.
+  lemma: rund
+  target: rund
+  sentence: Das Projekt kostet rund zwei Millionen Euro.
+  sentenceTranslation: The project costs around two million euros.
+  acceptedAnswers:
+    - ungefähr
+    - etwa
+    - circa
+    - zirka
+  hint: (around)
+  grammarTags:
+    - adverb
+- id: german-b1-074
+  level: B1
+  frequencyRank: 74
+  situation: travel
+  cardType: recognition
+  prompt: die Verbindung
+  answer: connection
+  explanation: For trains, phone lines and relationships.
+  lemma: Verbindung
+  target: die Verbindung
+  sentence: Die Verbindung nach Prag ist sehr gut.
+  sentenceTranslation: The connection to Prague is very good.
+  acceptedAnswers:
+    - the connection
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-075
+  level: B1
+  frequencyRank: 75
+  situation: daily-routine
+  cardType: production
+  prompt: the move to a new home
+  answer: der Umzug
+  explanation: It also means a parade. The verb is umziehen.
+  lemma: Umzug
+  target: der Umzug
+  sentence: Der Umzug war ziemlich stressig.
+  sentenceTranslation: The move was quite stressful.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-076
+  level: B1
+  frequencyRank: 76
+  situation: opinions
+  cardType: recognition
+  prompt: das kommt nicht in Frage
+  answer: that's out of the question
+  explanation: Also written infrage. A firm refusal.
+  lemma: das kommt nicht in Frage
+  target: das kommt nicht in Frage
+  sentence: Allein im Dunkeln? Das kommt nicht in Frage!
+  sentenceTranslation: Alone in the dark? That's out of the question!
+  acceptedAnswers:
+    - out of the question
+    - no way
+  grammarTags:
+    - phrase
+    - negation
+- id: german-b1-077
+  level: B1
+  frequencyRank: 77
+  situation: health-help
+  cardType: cloze
+  prompt: Wir haben unsere Kinder gegen Masern ___ lassen.
+  answer: impfen
+  explanation: Lassen in the perfect uses the double infinitive.
+  lemma: impfen
+  target: impfen
+  sentence: Wir haben unsere Kinder gegen Masern impfen lassen.
+  sentenceTranslation: We had our children vaccinated against measles.
+  hint: (to vaccinate)
+  grammarTags:
+    - verb
+    - infinitive
+- id: german-b1-078
+  level: B1
+  frequencyRank: 78
+  situation: food-dining
+  cardType: production
+  prompt: moldy
+  answer: verschimmelt
+  explanation: From der Schimmel, which also means a white horse.
+  lemma: verschimmelt
+  target: verschimmelt
+  sentence: Das Brot ist leider schon verschimmelt.
+  sentenceTranslation: Unfortunately the bread is already moldy.
+  acceptedAnswers:
+    - schimmelig
+    - schimmlig
+  grammarTags:
+    - adjective
+- id: german-b1-079
+  level: B1
+  frequencyRank: 79
+  situation: opinions
+  cardType: recognition
+  prompt: der Standpunkt
+  answer: point of view
+  explanation: Auf dem Standpunkt stehen, dass means to take the view that.
+  lemma: Standpunkt
+  target: der Standpunkt
+  sentence: Ich kann deinen Standpunkt gut verstehen.
+  sentenceTranslation: I can understand your point of view well.
+  acceptedAnswers:
+    - standpoint
+    - position
+    - the point of view
+    - the standpoint
+    - the position
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-080
+  level: B1
+  frequencyRank: 80
+  situation: connectors
+  cardType: cloze
+  prompt: Der Zug fiel aus, ___ kam ich zu spät.
+  answer: dadurch
+  explanation: Dadurch names the means or cause of what follows.
+  lemma: dadurch
+  target: dadurch
+  sentence: Der Zug fiel aus, dadurch kam ich zu spät.
+  sentenceTranslation: The train was cancelled, and as a result I was late.
+  acceptedAnswers:
+    - deshalb
+    - deswegen
+    - daher
+    - darum
+    - also
+  hint: (as a result)
+  grammarTags:
+    - adverb
+    - connector
+- id: german-b1-081
+  level: B1
+  frequencyRank: 81
+  situation: work-study
+  cardType: production
+  prompt: to start one's own business
+  answer: sich selbstständig machen
+  explanation: Selbstständig is self-employed or independent.
+  lemma: sich selbstständig machen
+  target: sich selbstständig machen
+  sentence: Sie möchte sich nächstes Jahr selbstständig machen.
+  sentenceTranslation: She wants to start her own business next year.
+  acceptedAnswers:
+    - sich selbständig machen
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-082
+  level: B1
+  frequencyRank: 82
+  situation: daily-routine
+  cardType: cloze
+  prompt: Auf meine Schwester kann ich mich immer ___.
+  answer: verlassen
+  explanation: Without sich verlassen means to leave.
+  lemma: sich verlassen
+  target: verlassen
+  sentence: Auf meine Schwester kann ich mich immer verlassen.
+  sentenceTranslation: I can always rely on my sister.
+  hint: (to rely)
+  grammarTags:
+    - verb
+    - reflexive
+    - infinitive
+- id: german-b1-083
+  level: B1
+  frequencyRank: 83
+  situation: travel
+  cardType: recognition
+  prompt: sich auskennen
+  answer: to know one's way around
+  explanation: With mit it means to know a lot about a subject.
+  lemma: sich auskennen
+  target: sich auskennen
+  sentence: Kennen Sie sich hier aus?
+  sentenceTranslation: Do you know your way around here?
+  acceptedAnswers:
+    - to know the area
+    - to know a lot about
+    - know the area
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-084
+  level: B1
+  frequencyRank: 84
+  situation: opinions
+  cardType: production
+  prompt: to be of the opinion
+  answer: der Meinung sein
+  explanation: An old genitive. Say ich bin der Meinung, dass.
+  lemma: der Meinung sein
+  target: der Meinung sein
+  sentence: Man kann der Meinung sein, dass das falsch ist.
+  sentenceTranslation: One can be of the opinion that this is wrong.
+  acceptedAnswers:
+    - der Ansicht sein
+  grammarTags:
+    - phrase
+    - genitive
+- id: german-b1-085
+  level: B1
+  frequencyRank: 85
+  situation: connectors
+  cardType: recognition
+  prompt: sowieso
+  answer: anyway
+  explanation: Eh is the casual version in the south and Austria.
+  lemma: sowieso
+  target: sowieso
+  sentence: Ich gehe sowieso einkaufen, brauchst du etwas?
+  sentenceTranslation: I'm going shopping anyway, do you need anything?
+  acceptedAnswers:
+    - in any case
+  grammarTags:
+    - adverb
+- id: german-b1-086
+  level: B1
+  frequencyRank: 86
+  situation: time-numbers
+  cardType: cloze
+  prompt: Der Bericht muss ___ am Montag fertig sein.
+  answer: spätestens
+  explanation: The opposite is frühestens, at the earliest.
+  lemma: spätestens
+  target: spätestens
+  sentence: Der Bericht muss spätestens am Montag fertig sein.
+  sentenceTranslation: The report must be finished on Monday at the latest.
+  hint: (at the latest)
+  grammarTags:
+    - adverb
+- id: german-b1-087
+  level: B1
+  frequencyRank: 87
+  situation: health-help
+  cardType: production
+  prompt: the medical treatment
+  answer: die Behandlung
+  explanation: The verb is behandeln. In Behandlung sein is to be under a doctor's care.
+  lemma: Behandlung
+  target: die Behandlung
+  sentence: Die Behandlung hat gut geholfen.
+  sentenceTranslation: The treatment helped a lot.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-088
+  level: B1
+  frequencyRank: 88
+  situation: food-dining
+  cardType: recognition
+  prompt: die Geschmackssache
+  answer: a matter of taste
+  explanation: The noun is die Geschmackssache, normally used without an article.
+  lemma: Geschmackssache
+  target: die Geschmackssache
+  sentence: Ob mit oder ohne Ananas ist Geschmackssache.
+  sentenceTranslation: With or without pineapple is a matter of taste.
+  acceptedAnswers:
+    - matter of taste
+    - the matter of taste
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-089
+  level: B1
+  frequencyRank: 89
+  situation: opinions
+  cardType: cloze
+  prompt: Das ___ ganz vom Wetter ab.
+  answer: hängt
+  explanation: Abhängen von takes the dative. In slang it means to chill.
+  lemma: abhängen
+  target: hängt
+  sentence: Das hängt ganz vom Wetter ab.
+  sentenceTranslation: That depends entirely on the weather.
+  hint: (to depend)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: german-b1-090
+  level: B1
+  frequencyRank: 90
+  situation: daily-routine
+  cardType: production
+  prompt: to worry
+  answer: sich Sorgen machen
+  explanation: Um for the person or thing you worry about.
+  lemma: sich Sorgen machen
+  target: sich Sorgen machen
+  sentence: Du musst dir keine Sorgen machen.
+  sentenceTranslation: You don't have to worry.
+  acceptedAnswers:
+    - sich sorgen
+  grammarTags:
+    - verb
+    - reflexive
+    - dative
+- id: german-b1-091
+  level: B1
+  frequencyRank: 91
+  situation: shopping
+  cardType: cloze
+  prompt: Die ___ ist nur mit Kassenbon möglich.
+  answer: Rückgabe
+  explanation: From zurückgeben, to give back.
+  lemma: Rückgabe
+  target: Rückgabe
+  sentence: Die Rückgabe ist nur mit Kassenbon möglich.
+  sentenceTranslation: Returns are only possible with a receipt.
+  hint: (return)
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+- id: german-b1-092
+  level: B1
+  frequencyRank: 92
+  situation: work-study
+  cardType: recognition
+  prompt: der Betrieb
+  answer: company
+  explanation: Außer Betrieb on a sign means out of order.
+  lemma: Betrieb
+  target: der Betrieb
+  sentence: Der Betrieb hat fünfzig Angestellte.
+  sentenceTranslation: The company has fifty employees.
+  acceptedAnswers:
+    - business
+    - operation
+    - the company
+    - the business
+    - the operation
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-093
+  level: B1
+  frequencyRank: 93
+  situation: greetings
+  cardType: production
+  prompt: nice to see you
+  answer: Schön, dich zu sehen
+  explanation: Formally it is Schön, Sie zu sehen.
+  lemma: Schön, dich zu sehen
+  target: Schön, dich zu sehen
+  sentence: Hallo Mia, schön, dich zu sehen!
+  sentenceTranslation: Hi Mia, nice to see you!
+  acceptedAnswers:
+    - Schön dich zu sehen
+    - Es ist schön, dich zu sehen
+  hint: (informal, one person)
+  grammarTags:
+    - phrase
+    - informal
+- id: german-b1-094
+  level: B1
+  frequencyRank: 94
+  situation: opinions
+  cardType: recognition
+  prompt: anscheinend
+  answer: apparently
+  explanation: Anscheinend is a real impression. Scheinbar hints that it is not true.
+  lemma: anscheinend
+  target: anscheinend
+  sentence: Er hat anscheinend keine Lust.
+  sentenceTranslation: He apparently doesn't feel like it.
+  acceptedAnswers:
+    - seemingly
+  grammarTags:
+    - adverb
+- id: german-b1-095
+  level: B1
+  frequencyRank: 95
+  situation: connectors
+  cardType: cloze
+  prompt: Das ist ein Autor, ___ Bücher ich gern lese.
+  answer: dessen
+  explanation: Dessen for masculine and neuter owners, deren for feminine and plural.
+  lemma: dessen
+  target: dessen
+  sentence: Das ist ein Autor, dessen Bücher ich gern lese.
+  sentenceTranslation: That is an author whose books I like to read.
+  hint: (whose)
+  grammarTags:
+    - pronoun
+    - relative
+    - genitive
+- id: german-b1-096
+  level: B1
+  frequencyRank: 96
+  situation: daily-routine
+  cardType: cloze
+  prompt: Entschuldige, ich habe mich leider ___.
+  answer: verspätet
+  explanation: Zu spät kommen means the same and is more casual.
+  lemma: sich verspäten
+  target: verspätet
+  sentence: Entschuldige, ich habe mich leider verspätet.
+  sentenceTranslation: Sorry, I'm afraid I'm late.
+  hint: (to be late)
+  grammarTags:
+    - verb
+    - reflexive
+    - participle
+- id: german-b1-097
+  level: B1
+  frequencyRank: 97
+  situation: travel
+  cardType: production
+  prompt: to take a wrong turn while driving
+  answer: sich verfahren
+  explanation: On foot it is sich verlaufen.
+  lemma: sich verfahren
+  target: sich verfahren
+  sentence: Ohne Navi würde ich mich ständig verfahren.
+  sentenceTranslation: Without a GPS I would constantly get lost.
+  hint: (end up lost in a car)
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-098
+  level: B1
+  frequencyRank: 98
+  situation: health-help
+  cardType: recognition
+  prompt: ansteckend
+  answer: contagious
+  explanation: Sich anstecken is to catch something from someone.
+  lemma: ansteckend
+  target: ansteckend
+  sentence: Ist die Krankheit noch ansteckend?
+  sentenceTranslation: Is the illness still contagious?
+  acceptedAnswers:
+    - infectious
+    - catching
+  grammarTags:
+    - adjective
+- id: german-b1-099
+  level: B1
+  frequencyRank: 99
+  situation: connectors
+  cardType: recognition
+  prompt: übrigens
+  answer: by the way
+  explanation: A natural way to change the topic.
+  lemma: übrigens
+  target: übrigens
+  sentence: Übrigens, Lena hat ein Baby bekommen.
+  sentenceTranslation: By the way, Lena has had a baby.
+  acceptedAnswers:
+    - incidentally
+  grammarTags:
+    - adverb
+- id: german-b1-100
+  level: B1
+  frequencyRank: 100
+  situation: work-study
+  cardType: cloze
+  prompt: Am Ende haben wir uns auf einen Preis ___.
+  answer: geeinigt
+  explanation: Sich einigen auf is reaching a deal. Sharing a view is zustimmen.
+  lemma: sich einigen
+  target: geeinigt
+  sentence: Am Ende haben wir uns auf einen Preis geeinigt.
+  sentenceTranslation: In the end we agreed on a price.
+  hint: (to agree)
+  grammarTags:
+    - verb
+    - reflexive
+    - participle
+- id: german-b1-101
+  level: B1
+  frequencyRank: 101
+  situation: opinions
+  cardType: production
+  prompt: to agree with someone
+  answer: zustimmen
+  explanation: The person is in the dative with no preposition.
+  lemma: zustimmen
+  target: zustimmen
+  sentence: In diesem Punkt muss ich dir zustimmen.
+  sentenceTranslation: On this point I have to agree with you.
+  grammarTags:
+    - verb
+    - separable
+    - dative
+- id: german-b1-102
+  level: B1
+  frequencyRank: 102
+  situation: food-dining
+  cardType: cloze
+  prompt: Die Suppe ist leider total ___.
+  answer: versalzen
+  explanation: Ver- can signal that something went wrong.
+  lemma: versalzen
+  target: versalzen
+  sentence: Die Suppe ist leider total versalzen.
+  sentenceTranslation: Unfortunately the soup is far too salty.
+  hint: (oversalted)
+  grammarTags:
+    - adjective
+- id: german-b1-103
+  level: B1
+  frequencyRank: 103
+  situation: time-numbers
+  cardType: recognition
+  prompt: der Zeitpunkt
+  answer: point in time
+  explanation: One exact moment. A longer stretch is der Zeitraum.
+  lemma: Zeitpunkt
+  target: der Zeitpunkt
+  sentence: Das ist kein guter Zeitpunkt.
+  sentenceTranslation: This is not a good time.
+  acceptedAnswers:
+    - moment
+    - time
+    - the point in time
+    - the moment
+    - the time
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-104
+  level: B1
+  frequencyRank: 104
+  situation: daily-routine
+  cardType: production
+  prompt: to make oneself comfortable
+  answer: sich gemütlich machen
+  explanation: The full pattern has es, ich mache es mir gemütlich.
+  lemma: sich gemütlich machen
+  target: sich gemütlich machen
+  sentence: Heute Abend wollen wir es uns gemütlich machen.
+  sentenceTranslation: Tonight we want to get cosy.
+  acceptedAnswers:
+    - es sich gemütlich machen
+    - es sich bequem machen
+    - sich bequem machen
+  grammarTags:
+    - verb
+    - reflexive
+    - dative
+- id: german-b1-105
+  level: B1
+  frequencyRank: 105
+  situation: travel
+  cardType: cloze
+  prompt: Der Bus ___ auch am Bahnhof vorbei.
+  answer: kommt
+  explanation: Vorbei an plus dative. For visiting it means to drop by.
+  lemma: vorbeikommen
+  target: kommt
+  sentence: Der Bus kommt auch am Bahnhof vorbei.
+  sentenceTranslation: The bus goes past the train station too.
+  acceptedAnswers:
+    - fährt
+  hint: (to come by)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: german-b1-106
+  level: B1
+  frequencyRank: 106
+  situation: opinions
+  cardType: recognition
+  prompt: nachvollziehen
+  answer: to understand
+  explanation: Shows that you follow someone's reasoning or feelings.
+  lemma: nachvollziehen
+  target: nachvollziehen
+  sentence: Das kann ich gut nachvollziehen.
+  sentenceTranslation: I can well understand that.
+  acceptedAnswers:
+    - to comprehend
+    - to relate to
+    - understand
+    - comprehend
+    - relate to
+  grammarTags:
+    - verb
+    - separable
+- id: german-b1-107
+  level: B1
+  frequencyRank: 107
+  situation: connectors
+  cardType: production
+  prompt: on the contrary
+  answer: im Gegenteil
+  explanation: The noun das Gegenteil means the opposite.
+  lemma: im Gegenteil
+  target: im Gegenteil
+  sentence: Ich bin nicht böse, im Gegenteil!
+  sentenceTranslation: I'm not angry, on the contrary!
+  acceptedAnswers:
+    - ganz im Gegenteil
+  grammarTags:
+    - phrase
+- id: german-b1-108
+  level: B1
+  frequencyRank: 108
+  situation: health-help
+  cardType: cloze
+  prompt: Du solltest mehr auf deine Ernährung ___.
+  answer: achten
+  explanation: Achten auf plus accusative.
+  lemma: achten
+  target: achten
+  sentence: Du solltest mehr auf deine Ernährung achten.
+  sentenceTranslation: You should pay more attention to your diet.
+  acceptedAnswers:
+    - aufpassen
+  hint: (to pay attention)
+  grammarTags:
+    - verb
+    - infinitive
+- id: german-b1-109
+  level: B1
+  frequencyRank: 109
+  situation: work-study
+  cardType: recognition
+  prompt: die Fortbildung
+  answer: further training
+  explanation: Common in job ads and among teachers.
+  lemma: Fortbildung
+  target: die Fortbildung
+  sentence: Die Fortbildung findet online statt.
+  sentenceTranslation: The training course takes place online.
+  acceptedAnswers:
+    - training course
+    - professional development
+    - the further training
+    - the training course
+    - the professional development
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-110
+  level: B1
+  frequencyRank: 110
+  situation: shopping
+  cardType: production
+  prompt: the sales revenue
+  answer: der Umsatz
+  explanation: The money taken in. Profit is der Gewinn.
+  lemma: Umsatz
+  target: der Umsatz
+  sentence: Der Umsatz ist letztes Jahr gestiegen.
+  sentenceTranslation: Revenue rose last year.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-111
+  level: B1
+  frequencyRank: 111
+  situation: daily-routine
+  cardType: recognition
+  prompt: verabredet
+  answer: having plans to meet
+  explanation: Used with sein and mit plus dative. It covers friends as well as dates.
+  lemma: verabredet
+  target: verabredet
+  sentence: Heute Abend bin ich mit Julia verabredet.
+  sentenceTranslation: I have plans to meet Julia tonight.
+  acceptedAnswers:
+    - having arranged to meet
+    - having a date
+  grammarTags:
+    - adjective
+- id: german-b1-112
+  level: B1
+  frequencyRank: 112
+  situation: opinions
+  cardType: cloze
+  prompt: Ich habe große ___ an diesem Plan.
+  answer: Zweifel
+  explanation: Zweifel an takes the dative. Kein Zweifel is no doubt.
+  lemma: Zweifel
+  target: Zweifel
+  sentence: Ich habe große Zweifel an diesem Plan.
+  sentenceTranslation: I have serious doubts about this plan.
+  acceptedAnswers:
+    - Bedenken
+  hint: (doubt)
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: german-b1-113
+  level: B1
+  frequencyRank: 113
+  situation: connectors
+  cardType: cloze
+  prompt: Mit ___ Leuten möchte ich nichts zu tun haben.
+  answer: solchen
+  explanation: It takes the same endings as dieser.
+  lemma: solcher
+  target: solchen
+  sentence: Mit solchen Leuten möchte ich nichts zu tun haben.
+  sentenceTranslation: I don't want anything to do with people like that.
+  hint: (such)
+  grammarTags:
+    - determiner
+    - dative
+    - plural
+- id: german-b1-114
+  level: B1
+  frequencyRank: 114
+  situation: travel
+  cardType: production
+  prompt: the interruption
+  answer: die Unterbrechung
+  explanation: From unterbrechen. Ohne Unterbrechung is without a break.
+  lemma: Unterbrechung
+  target: die Unterbrechung
+  sentence: Die Unterbrechung dauerte nur kurz.
+  sentenceTranslation: The interruption was only short.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-115
+  level: B1
+  frequencyRank: 115
+  situation: greetings
+  cardType: recognition
+  prompt: sich duzen
+  answer: to be on first-name terms
+  explanation: The formal version is sich siezen.
+  lemma: sich duzen
+  target: sich duzen
+  sentence: Bei uns im Büro duzen sich alle.
+  sentenceTranslation: Everyone is on first-name terms in our office.
+  acceptedAnswers:
+    - to call each other du
+    - to use du
+    - to say du to each other
+    - use du
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-116
+  level: B1
+  frequencyRank: 116
+  situation: work-study
+  cardType: production
+  prompt: the negotiation
+  answer: die Verhandlung
+  explanation: The verb is verhandeln. In court it means a hearing.
+  lemma: Verhandlung
+  target: die Verhandlung
+  sentence: Die Verhandlung war lang und schwierig.
+  sentenceTranslation: The negotiation was long and difficult.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-117
+  level: B1
+  frequencyRank: 117
+  situation: daily-routine
+  cardType: cloze
+  prompt: Hast du meine Nachricht ___?
+  answer: gekriegt
+  explanation: Kriegen is the casual twin of bekommen.
+  lemma: kriegen
+  target: gekriegt
+  sentence: Hast du meine Nachricht gekriegt?
+  sentenceTranslation: Did you get my message?
+  acceptedAnswers:
+    - bekommen
+    - erhalten
+  hint: (to get)
+  grammarTags:
+    - verb
+    - participle
+    - informal
+- id: german-b1-118
+  level: B1
+  frequencyRank: 118
+  situation: opinions
+  cardType: recognition
+  prompt: es ist mir wurst
+  answer: I don't care
+  explanation: Literally it is sausage to me. Often pronounced wurscht.
+  lemma: es ist mir wurst
+  target: es ist mir wurst
+  sentence: Es ist mir wurst, wer gewinnt.
+  sentenceTranslation: I don't care who wins.
+  acceptedAnswers:
+    - I don't mind
+    - it's all the same to me
+    - I couldn't care less
+  grammarTags:
+    - phrase
+    - idiom
+    - informal
+- id: german-b1-119
+  level: B1
+  frequencyRank: 119
+  situation: time-numbers
+  cardType: production
+  prompt: nowadays
+  answer: heutzutage
+  explanation: Used to compare the present with the past.
+  lemma: heutzutage
+  target: heutzutage
+  sentence: Heutzutage hat fast jeder ein Handy.
+  sentenceTranslation: Nowadays almost everyone has a cell phone.
+  grammarTags:
+    - adverb
+- id: german-b1-120
+  level: B1
+  frequencyRank: 120
+  situation: connectors
+  cardType: cloze
+  prompt: Wir grillen morgen, ___ es nicht regnet.
+  answer: sofern
+  explanation: A slightly formal alternative to wenn.
+  lemma: sofern
+  target: sofern
+  sentence: Wir grillen morgen, sofern es nicht regnet.
+  sentenceTranslation: We're having a barbecue tomorrow, provided it doesn't rain.
+  acceptedAnswers:
+    - wenn
+    - falls
+    - solange
+  hint: (provided that)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: german-b1-121
+  level: B1
+  frequencyRank: 121
+  situation: health-help
+  cardType: recognition
+  prompt: sich erholen
+  answer: to recover
+  explanation: Sich erholen von plus dative. The noun is die Erholung.
+  lemma: sich erholen
+  target: sich erholen
+  sentence: Nach der Grippe musst du dich erholen.
+  sentenceTranslation: After the flu you need to recover.
+  acceptedAnswers:
+    - to relax
+    - to get better
+    - recover
+    - relax
+    - get better
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-122
+  level: B1
+  frequencyRank: 122
+  situation: food-dining
+  cardType: production
+  prompt: the side dish
+  answer: die Beilage
+  explanation: Usually potatoes, rice, dumplings or vegetables.
+  lemma: Beilage
+  target: die Beilage
+  sentence: Die Beilage können Sie frei wählen.
+  sentenceTranslation: You can choose the side dish freely.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-123
+  level: B1
+  frequencyRank: 123
+  situation: work-study
+  cardType: cloze
+  prompt: Können wir die Besprechung auf morgen ___?
+  answer: verschieben
+  explanation: Verschieben auf plus accusative. The basic meaning is to push aside.
+  lemma: verschieben
+  target: verschieben
+  sentence: Können wir die Besprechung auf morgen verschieben?
+  sentenceTranslation: Can we postpone the meeting until tomorrow?
+  acceptedAnswers:
+    - verlegen
+  hint: (to postpone)
+  grammarTags:
+    - verb
+    - infinitive
+- id: german-b1-124
+  level: B1
+  frequencyRank: 124
+  situation: travel
+  cardType: recognition
+  prompt: ausfallen
+  answer: to be cancelled
+  explanation: For trains, classes and events. The perfect takes sein.
+  lemma: ausfallen
+  target: ausfallen
+  sentence: Der Zug wird heute leider ausfallen.
+  sentenceTranslation: The train will unfortunately be cancelled today.
+  acceptedAnswers:
+    - to be canceled
+    - to fall out
+    - be cancelled
+    - be canceled
+    - fall out
+  grammarTags:
+    - verb
+    - separable
+- id: german-b1-125
+  level: B1
+  frequencyRank: 125
+  situation: opinions
+  cardType: cloze
+  prompt: Ich habe gar nicht ___, dass du weg warst.
+  answer: gemerkt
+  explanation: Sich etwas merken is to memorize something.
+  lemma: merken
+  target: gemerkt
+  sentence: Ich habe gar nicht gemerkt, dass du weg warst.
+  sentenceTranslation: I didn't even notice that you were gone.
+  acceptedAnswers:
+    - bemerkt
+  hint: (to notice)
+  grammarTags:
+    - verb
+    - participle
+- id: german-b1-126
+  level: B1
+  frequencyRank: 126
+  situation: daily-routine
+  cardType: production
+  prompt: the habit
+  answer: die Gewohnheit
+  explanation: Aus Gewohnheit is out of habit. The adjective is gewöhnlich.
+  lemma: Gewohnheit
+  target: die Gewohnheit
+  sentence: Die Gewohnheit wird man schwer los.
+  sentenceTranslation: It is hard to get rid of the habit.
+  acceptedAnswers:
+    - die Angewohnheit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-127
+  level: B1
+  frequencyRank: 127
+  situation: shopping
+  cardType: cloze
+  prompt: Ich kann mich einfach nicht ___.
+  answer: entscheiden
+  explanation: Sich entscheiden für is to choose something.
+  lemma: sich entscheiden
+  target: entscheiden
+  sentence: Ich kann mich einfach nicht entscheiden.
+  sentenceTranslation: I just can't decide.
+  hint: (to decide)
+  grammarTags:
+    - verb
+    - reflexive
+    - infinitive
+- id: german-b1-128
+  level: B1
+  frequencyRank: 128
+  situation: connectors
+  cardType: recognition
+  prompt: beziehungsweise
+  answer: or rather
+  explanation: Shortened to bzw. in writing.
+  lemma: beziehungsweise
+  target: beziehungsweise
+  sentence: Wir treffen uns morgen beziehungsweise übermorgen.
+  sentenceTranslation: We're meeting tomorrow, or rather the day after.
+  acceptedAnswers:
+    - or
+    - respectively
+    - and respectively
+  grammarTags:
+    - conjunction
+- id: german-b1-129
+  level: B1
+  frequencyRank: 129
+  situation: opinions
+  cardType: production
+  prompt: the prejudice
+  answer: das Vorurteil
+  explanation: Literally a judgment made before.
+  lemma: Vorurteil
+  target: das Vorurteil
+  sentence: Das Vorurteil ist leider weit verbreitet.
+  sentenceTranslation: The prejudice is unfortunately widespread.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-b1-130
+  level: B1
+  frequencyRank: 130
+  situation: daily-routine
+  cardType: recognition
+  prompt: erschöpft
+  answer: exhausted
+  explanation: Stronger than müde. Fix und fertig is a casual equivalent.
+  lemma: erschöpft
+  target: erschöpft
+  sentence: Nach dem Umzug waren wir völlig erschöpft.
+  sentenceTranslation: After the move we were completely exhausted.
+  acceptedAnswers:
+    - worn out
+  grammarTags:
+    - adjective
+- id: german-b1-131
+  level: B1
+  frequencyRank: 131
+  situation: health-help
+  cardType: cloze
+  prompt: Sie sollten damit ___ gehen.
+  answer: zum Facharzt
+  explanation: You usually need a referral, eine Überweisung.
+  lemma: Facharzt
+  target: zum Facharzt
+  sentence: Sie sollten damit zum Facharzt gehen.
+  sentenceTranslation: You should see a specialist about that.
+  hint: (to a medical specialist)
+  grammarTags:
+    - noun
+    - masculine
+    - dative
+  acceptedAnswers:
+    - zur Fachärztin
+- id: german-b1-132
+  level: B1
+  frequencyRank: 132
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ nächster Woche arbeite ich von zu Hause.
+  answer: Ab
+  explanation: Ab marks a starting point in time or place.
+  lemma: ab
+  target: Ab
+  sentence: Ab nächster Woche arbeite ich von zu Hause.
+  sentenceTranslation: From next week I'll be working from home.
+  hint: (from)
+  grammarTags:
+    - preposition
+    - dative
+- id: german-b1-133
+  level: B1
+  frequencyRank: 133
+  situation: travel
+  cardType: production
+  prompt: the requirement, precondition
+  answer: die Voraussetzung
+  explanation: Unter der Voraussetzung, dass means on condition that.
+  lemma: Voraussetzung
+  target: die Voraussetzung
+  sentence: Die Voraussetzung ist ein gültiges Visum.
+  sentenceTranslation: The requirement is a valid visa.
+  acceptedAnswers:
+    - die Bedingung
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-134
+  level: B1
+  frequencyRank: 134
+  situation: work-study
+  cardType: recognition
+  prompt: die Teilzeit
+  answer: part-time work
+  explanation: The opposite is Vollzeit. Both take in.
+  lemma: Teilzeit
+  target: die Teilzeit
+  sentence: Seit der Geburt arbeitet sie in Teilzeit.
+  sentenceTranslation: Since the birth she has been working part-time.
+  acceptedAnswers:
+    - part-time
+    - part time
+    - the part-time work
+    - the part-time
+    - the part time
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-135
+  level: B1
+  frequencyRank: 135
+  situation: greetings
+  cardType: cloze
+  prompt: Der Chef ___ jeden Morgen alle Mitarbeiter.
+  answer: begrüßt
+  explanation: More formal than grüßen. It also means to welcome.
+  lemma: begrüßen
+  target: begrüßt
+  sentence: Der Chef begrüßt jeden Morgen alle Mitarbeiter.
+  sentenceTranslation: The boss greets all employees every morning.
+  acceptedAnswers:
+    - grüßt
+  hint: (to greet)
+  grammarTags:
+    - verb
+    - present
+- id: german-b1-136
+  level: B1
+  frequencyRank: 136
+  situation: connectors
+  cardType: production
+  prompt: above all
+  answer: vor allem
+  explanation: Two words. Besonders and hauptsächlich are close.
+  lemma: vor allem
+  target: vor allem
+  sentence: Ich mag Musik, vor allem Jazz.
+  sentenceTranslation: I like music, above all jazz.
+  acceptedAnswers:
+    - vor allen Dingen
+  grammarTags:
+    - phrase
+- id: german-b1-137
+  level: B1
+  frequencyRank: 137
+  situation: opinions
+  cardType: recognition
+  prompt: das bringt nichts
+  answer: there's no point
+  explanation: Literally that brings nothing.
+  lemma: das bringt nichts
+  target: das bringt nichts
+  sentence: Lass es, das bringt nichts.
+  sentenceTranslation: Leave it, there's no point.
+  acceptedAnswers:
+    - it's no use
+    - that's pointless
+    - that won't help
+  grammarTags:
+    - phrase
+    - negation
+- id: german-b1-138
+  level: B1
+  frequencyRank: 138
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wenn ich mich nicht ___, wohnt er hier.
+  answer: irre
+  explanation: Sich täuschen means the same.
+  lemma: sich irren
+  target: irre
+  sentence: Wenn ich mich nicht irre, wohnt er hier.
+  sentenceTranslation: If I'm not mistaken, he lives here.
+  acceptedAnswers:
+    - täusche
+  hint: (to be mistaken)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+- id: german-b1-139
+  level: B1
+  frequencyRank: 139
+  situation: food-dining
+  cardType: production
+  prompt: the supply kept in store
+  answer: der Vorrat
+  explanation: Solange der Vorrat reicht means while supplies last.
+  lemma: Vorrat
+  target: der Vorrat
+  sentence: Der Vorrat reicht für eine Woche.
+  sentenceTranslation: The supply is enough for a week.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-140
+  level: B1
+  frequencyRank: 140
+  situation: health-help
+  cardType: recognition
+  prompt: die Beschwerden
+  answer: symptoms
+  explanation: At the doctor it means symptoms. Elsewhere it is complaints.
+  lemma: Beschwerden
+  target: die Beschwerden
+  sentence: Seit wann haben Sie diese Beschwerden?
+  sentenceTranslation: How long have you had these symptoms?
+  acceptedAnswers:
+    - complaints
+    - health problems
+    - the symptoms
+    - the complaints
+    - the health problems
+  grammarTags:
+    - noun
+    - plural
+- id: german-b1-141
+  level: B1
+  frequencyRank: 141
+  situation: connectors
+  cardType: cloze
+  prompt: Es liegt nicht ___ am Geld.
+  answer: allein
+  explanation: Nicht allein is a more formal nicht nur. Liegen an names the cause.
+  lemma: allein
+  target: allein
+  sentence: Es liegt nicht allein am Geld.
+  sentenceTranslation: It isn't only about the money.
+  acceptedAnswers:
+    - nur
+  hint: (not solely)
+  grammarTags:
+    - adverb
+- id: german-b1-142
+  level: B1
+  frequencyRank: 142
+  situation: work-study
+  cardType: production
+  prompt: to participate actively
+  answer: sich beteiligen
+  explanation: Sich beteiligen an takes the dative.
+  lemma: sich beteiligen
+  target: sich beteiligen
+  sentence: Alle sollen sich an der Diskussion beteiligen.
+  sentenceTranslation: Everyone should participate in the discussion.
+  acceptedAnswers:
+    - teilnehmen
+    - mitmachen
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-143
+  level: B1
+  frequencyRank: 143
+  situation: opinions
+  cardType: cloze
+  prompt: Der arme Hund ___ mir so leid.
+  answer: tut
+  explanation: The one you pity is the subject. You are in the dative.
+  lemma: leidtun
+  target: tut
+  sentence: Der arme Hund tut mir so leid.
+  sentenceTranslation: I feel so sorry for the poor dog.
+  hint: (to feel sorry)
+  grammarTags:
+    - verb
+    - separable
+    - dative
+- id: german-b1-144
+  level: B1
+  frequencyRank: 144
+  situation: shopping
+  cardType: recognition
+  prompt: der Verbraucher
+  answer: consumer
+  explanation: Verbrauchen is to use up. Often heard in the news.
+  lemma: Verbraucher
+  target: der Verbraucher
+  sentence: Der Verbraucher zahlt am Ende mehr.
+  sentenceTranslation: In the end the consumer pays more.
+  acceptedAnswers:
+    - the consumer
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-145
+  level: B1
+  frequencyRank: 145
+  situation: connectors
+  cardType: recognition
+  prompt: hingegen
+  answer: on the other hand
+  explanation: It usually follows the word it contrasts. Dagegen works too.
+  lemma: hingegen
+  target: hingegen
+  sentence: Mein Bruder hingegen mag keinen Sport.
+  sentenceTranslation: My brother, on the other hand, doesn't like sports.
+  acceptedAnswers:
+    - however
+    - by contrast
+    - whereas
+  grammarTags:
+    - adverb
+    - connector
+- id: german-b1-146
+  level: B1
+  frequencyRank: 146
+  situation: travel
+  cardType: cloze
+  prompt: Der Zug ___ sich langsam dem Bahnhof.
+  answer: nähert
+  explanation: What you approach is in the dative. Nah means near.
+  lemma: sich nähern
+  target: nähert
+  sentence: Der Zug nähert sich langsam dem Bahnhof.
+  sentenceTranslation: The train is slowly approaching the station.
+  hint: (to approach)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+- id: german-b1-147
+  level: B1
+  frequencyRank: 147
+  situation: daily-routine
+  cardType: production
+  prompt: to take turns
+  answer: sich abwechseln
+  explanation: Abwechslung is variety or a change.
+  lemma: sich abwechseln
+  target: sich abwechseln
+  sentence: Beim Kochen wollen wir uns abwechseln.
+  sentenceTranslation: We want to take turns cooking.
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-148
+  level: B1
+  frequencyRank: 148
+  situation: work-study
+  cardType: cloze
+  prompt: Sie müssen das Visum rechtzeitig ___.
+  answer: beantragen
+  explanation: For official documents. For jobs use sich bewerben.
+  lemma: beantragen
+  target: beantragen
+  sentence: Sie müssen das Visum rechtzeitig beantragen.
+  sentenceTranslation: You have to apply for the visa in good time.
+  hint: (to apply for)
+  grammarTags:
+    - verb
+    - infinitive
+- id: german-b1-149
+  level: B1
+  frequencyRank: 149
+  situation: opinions
+  cardType: recognition
+  prompt: im Großen und Ganzen
+  answer: on the whole
+  explanation: Both words are capitalized as nouns.
+  lemma: im Großen und Ganzen
+  target: im Großen und Ganzen
+  sentence: Im Großen und Ganzen bin ich zufrieden.
+  sentenceTranslation: On the whole I am satisfied.
+  acceptedAnswers:
+    - by and large
+    - all in all
+  grammarTags:
+    - phrase
+- id: german-b1-150
+  level: B1
+  frequencyRank: 150
+  situation: health-help
+  cardType: production
+  prompt: the nurse or caregiver, any gender
+  answer: die Pflegekraft
+  explanation: A neutral term for people who work in nursing.
+  lemma: Pflegekraft
+  target: die Pflegekraft
+  sentence: Die Pflegekraft kommt zweimal am Tag.
+  sentenceTranslation: The caregiver comes twice a day.
+  hint: (neutral job title)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-151
+  level: B1
+  frequencyRank: 151
+  situation: time-numbers
+  cardType: recognition
+  prompt: vorübergehend
+  answer: temporary
+  explanation: Often on signs. The opposite is dauerhaft.
+  lemma: vorübergehend
+  target: vorübergehend
+  sentence: Der Laden ist vorübergehend geschlossen.
+  sentenceTranslation: The store is temporarily closed.
+  acceptedAnswers:
+    - temporarily
+  grammarTags:
+    - adjective
+- id: german-b1-152
+  level: B1
+  frequencyRank: 152
+  situation: connectors
+  cardType: cloze
+  prompt: ___ gab es noch kein Internet.
+  answer: Damals
+  explanation: Refers to a past time both speakers know about.
+  lemma: damals
+  target: Damals
+  sentence: Damals gab es noch kein Internet.
+  sentenceTranslation: Back then there was no internet yet.
+  acceptedAnswers:
+    - Früher
+  hint: (back then)
+  grammarTags:
+    - adverb
+- id: german-b1-153
+  level: B1
+  frequencyRank: 153
+  situation: opinions
+  cardType: production
+  prompt: sensible
+  answer: vernünftig
+  explanation: From die Vernunft, reason. Sensibel is a false friend meaning sensitive.
+  lemma: vernünftig
+  target: vernünftig
+  sentence: Das klingt nach einem vernünftigen Plan.
+  sentenceTranslation: That sounds like a sensible plan.
+  grammarTags:
+    - adjective
+- id: german-b1-154
+  level: B1
+  frequencyRank: 154
+  situation: food-dining
+  cardType: cloze
+  prompt: Ich ___ seit einem Jahr auf Zucker.
+  answer: verzichte
+  explanation: Verzichten auf takes the accusative.
+  lemma: verzichten
+  target: verzichte
+  sentence: Ich verzichte seit einem Jahr auf Zucker.
+  sentenceTranslation: I have been doing without sugar for a year.
+  hint: (to do without)
+  grammarTags:
+    - verb
+    - present
+- id: german-b1-155
+  level: B1
+  frequencyRank: 155
+  situation: daily-routine
+  cardType: recognition
+  prompt: die Wohngemeinschaft
+  answer: shared apartment
+  explanation: Nearly always called WG in speech.
+  lemma: Wohngemeinschaft
+  target: die Wohngemeinschaft
+  sentence: Unsere Wohngemeinschaft sucht einen neuen Mitbewohner.
+  sentenceTranslation: Our shared apartment is looking for a new roommate.
+  acceptedAnswers:
+    - shared flat
+    - flat share
+    - shared house
+    - the shared apartment
+    - the shared flat
+    - the flat share
+    - the shared house
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-156
+  level: B1
+  frequencyRank: 156
+  situation: work-study
+  cardType: production
+  prompt: the full-time work
+  answer: die Vollzeit
+  explanation: Used with in and no article.
+  lemma: Vollzeit
+  target: die Vollzeit
+  sentence: Sie arbeitet jetzt wieder in Vollzeit.
+  sentenceTranslation: She is working full-time again now.
+  acceptedAnswers:
+    - Vollzeit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-157
+  level: B1
+  frequencyRank: 157
+  situation: travel
+  cardType: cloze
+  prompt: Wir haben uns am Schalter nach dem Zug ___.
+  answer: erkundigt
+  explanation: Sich erkundigen nach takes the dative.
+  lemma: sich erkundigen
+  target: erkundigt
+  sentence: Wir haben uns am Schalter nach dem Zug erkundigt.
+  sentenceTranslation: We asked about the train at the counter.
+  hint: (to inquire)
+  grammarTags:
+    - verb
+    - reflexive
+    - participle
+- id: german-b1-158
+  level: B1
+  frequencyRank: 158
+  situation: greetings
+  cardType: recognition
+  prompt: Mach's gut
+  answer: take care
+  explanation: Short for mach es gut. Friendly and informal.
+  lemma: Mach's gut
+  target: Mach's gut
+  sentence: Mach's gut und grüß deine Eltern!
+  sentenceTranslation: Take care and say hi to your parents!
+  acceptedAnswers:
+    - bye
+  grammarTags:
+    - phrase
+    - informal
+- id: german-b1-159
+  level: B1
+  frequencyRank: 159
+  situation: connectors
+  cardType: production
+  prompt: at least, anyway
+  answer: zumindest
+  explanation: For numbers use mindestens.
+  lemma: zumindest
+  target: zumindest
+  sentence: Er hat es zumindest versucht.
+  sentenceTranslation: He at least tried.
+  acceptedAnswers:
+    - wenigstens
+    - immerhin
+  hint: (not for amounts)
+  grammarTags:
+    - adverb
+- id: german-b1-160
+  level: B1
+  frequencyRank: 160
+  situation: opinions
+  cardType: cloze
+  prompt: Ich ___ auf eine bessere Lösung.
+  answer: hoffe
+  explanation: Hoffen auf takes the accusative.
+  lemma: hoffen
+  target: hoffe
+  sentence: Ich hoffe auf eine bessere Lösung.
+  sentenceTranslation: I am hoping for a better solution.
+  hint: (to hope)
+  grammarTags:
+    - verb
+    - present
+- id: german-b1-161
+  level: B1
+  frequencyRank: 161
+  situation: health-help
+  cardType: recognition
+  prompt: schwindelig
+  answer: dizzy
+  explanation: Used with the dative. Schwindlig is an equally correct spelling.
+  lemma: schwindelig
+  target: schwindelig
+  sentence: Mir ist ein bisschen schwindelig.
+  sentenceTranslation: I feel a bit dizzy.
+  grammarTags:
+    - adjective
+- id: german-b1-162
+  level: B1
+  frequencyRank: 162
+  situation: shopping
+  cardType: cloze
+  prompt: Sie haben Ihr ___ vergessen!
+  answer: Wechselgeld
+  explanation: Wechseln is to change. Coins are das Kleingeld.
+  lemma: Wechselgeld
+  target: Wechselgeld
+  sentence: Sie haben Ihr Wechselgeld vergessen!
+  sentenceTranslation: You forgot your change!
+  acceptedAnswers:
+    - Rückgeld
+  hint: (money you get back)
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+- id: german-b1-163
+  level: B1
+  frequencyRank: 163
+  situation: daily-routine
+  cardType: production
+  prompt: to be bored
+  answer: sich langweilen
+  explanation: Mir ist langweilig is just as common.
+  lemma: sich langweilen
+  target: sich langweilen
+  sentence: Ohne Internet würde ich mich langweilen.
+  sentenceTranslation: Without the internet I would be bored.
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-164
+  level: B1
+  frequencyRank: 164
+  situation: work-study
+  cardType: recognition
+  prompt: die Leistung
+  answer: performance
+  explanation: Also the benefits paid by an insurer.
+  lemma: Leistung
+  target: die Leistung
+  sentence: Der Chef lobt ihre Leistung.
+  sentenceTranslation: The boss praises her performance.
+  acceptedAnswers:
+    - achievement
+    - accomplishment
+    - service
+    - benefit
+    - the performance
+    - the achievement
+    - the accomplishment
+    - the service
+    - the benefit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-165
+  level: B1
+  frequencyRank: 165
+  situation: connectors
+  cardType: cloze
+  prompt: Es schneite stark, ___ viele Straßen gesperrt waren.
+  answer: wodurch
+  explanation: It refers back to the whole previous clause.
+  lemma: wodurch
+  target: wodurch
+  sentence: Es schneite stark, wodurch viele Straßen gesperrt waren.
+  sentenceTranslation: It snowed heavily, as a result of which many roads were closed.
+  acceptedAnswers:
+    - weshalb
+    - weswegen
+  hint: (as a result of which)
+  grammarTags:
+    - adverb
+    - relative
+- id: german-b1-166
+  level: B1
+  frequencyRank: 166
+  situation: opinions
+  cardType: production
+  prompt: controversial
+  answer: umstritten
+  explanation: From streiten, to argue.
+  lemma: umstritten
+  target: umstritten
+  sentence: Das neue Gesetz ist sehr umstritten.
+  sentenceTranslation: The new law is very controversial.
+  acceptedAnswers:
+    - kontrovers
+  grammarTags:
+    - adjective
+- id: german-b1-167
+  level: B1
+  frequencyRank: 167
+  situation: travel
+  cardType: recognition
+  prompt: der Aufenthalt
+  answer: stay
+  explanation: On trains it is a stop. The residence permit is der Aufenthaltstitel.
+  lemma: Aufenthalt
+  target: der Aufenthalt
+  sentence: Wie war Ihr Aufenthalt bei uns?
+  sentenceTranslation: How was your stay with us?
+  acceptedAnswers:
+    - stop
+    - layover
+    - the stay
+    - the stop
+    - the layover
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-168
+  level: B1
+  frequencyRank: 168
+  situation: time-numbers
+  cardType: cloze
+  prompt: Ich melde mich im ___ der Woche.
+  answer: Laufe
+  explanation: An old dative -e survives in this fixed phrase.
+  lemma: Lauf
+  target: Laufe
+  sentence: Ich melde mich im Laufe der Woche.
+  sentenceTranslation: I'll be in touch in the course of the week.
+  acceptedAnswers:
+    - Verlauf
+  hint: (course)
+  grammarTags:
+    - noun
+    - masculine
+    - dative
+- id: german-b1-169
+  level: B1
+  frequencyRank: 169
+  situation: opinions
+  cardType: recognition
+  prompt: die Umwelt
+  answer: environment
+  explanation: Umweltschutz is environmental protection.
+  lemma: Umwelt
+  target: die Umwelt
+  sentence: Die Umwelt geht uns alle an.
+  sentenceTranslation: The environment concerns us all.
+  acceptedAnswers:
+    - the environment
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-170
+  level: B1
+  frequencyRank: 170
+  situation: connectors
+  cardType: cloze
+  prompt: ___ hast du den Fleck wegbekommen?
+  answer: Womit
+  explanation: Wo plus mit for things. For people say mit wem.
+  lemma: womit
+  target: Womit
+  sentence: Womit hast du den Fleck wegbekommen?
+  sentenceTranslation: What did you get the stain out with?
+  acceptedAnswers:
+    - Mit was
+  hint: (with what)
+  grammarTags:
+    - question word
+- id: german-b1-171
+  level: B1
+  frequencyRank: 171
+  situation: work-study
+  cardType: production
+  prompt: the contact person
+  answer: der Ansprechpartner
+  explanation: From ansprechen, to speak to someone.
+  lemma: Ansprechpartner
+  target: der Ansprechpartner
+  sentence: Der Ansprechpartner steht unten im Brief.
+  sentenceTranslation: The contact person is listed at the bottom of the letter.
+  acceptedAnswers:
+    - die Ansprechpartnerin
+    - die Kontaktperson
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-172
+  level: B1
+  frequencyRank: 172
+  situation: daily-routine
+  cardType: cloze
+  prompt: Hast du die Tür ___?
+  answer: abgeschlossen
+  explanation: Also to complete a course or sign a contract.
+  lemma: abschließen
+  target: abgeschlossen
+  sentence: Hast du die Tür abgeschlossen?
+  sentenceTranslation: Did you lock the door?
+  acceptedAnswers:
+    - zugeschlossen
+    - zugesperrt
+    - abgesperrt
+  hint: (to lock)
+  grammarTags:
+    - verb
+    - separable
+    - participle
+- id: german-b1-173
+  level: B1
+  frequencyRank: 173
+  situation: opinions
+  cardType: recognition
+  prompt: das ist mir zu viel
+  answer: that's too much for me
+  explanation: Dative plus zu says something is excessive for you.
+  lemma: das ist mir zu viel
+  target: das ist mir zu viel
+  sentence: Zwei Kurse gleichzeitig, das ist mir zu viel.
+  sentenceTranslation: Two courses at once, that's too much for me.
+  acceptedAnswers:
+    - it's too much for me
+  grammarTags:
+    - phrase
+    - dative
+- id: german-b1-174
+  level: B1
+  frequencyRank: 174
+  situation: health-help
+  cardType: recognition
+  prompt: die Vorsorge
+  answer: preventive care
+  explanation: Vorsorgeuntersuchung is a routine check-up.
+  lemma: Vorsorge
+  target: die Vorsorge
+  sentence: Vorsorge ist besser als Nachsorge.
+  sentenceTranslation: Prevention is better than cure.
+  acceptedAnswers:
+    - prevention
+    - preventive healthcare
+    - the preventive care
+    - the prevention
+    - the preventive healthcare
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-175
+  level: B1
+  frequencyRank: 175
+  situation: opinions
+  cardType: production
+  prompt: the solution
+  answer: die Lösung
+  explanation: The verb is lösen. Eine Lösung für is a solution to.
+  lemma: Lösung
+  target: die Lösung
+  sentence: Die Lösung war einfacher als gedacht.
+  sentenceTranslation: The solution was simpler than expected.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-176
+  level: B1
+  frequencyRank: 176
+  situation: connectors
+  cardType: cloze
+  prompt: Meine Nachbarin, ___ Sohn Arzt ist, hat mir geholfen.
+  answer: deren
+  explanation: Deren for feminine and plural owners, dessen for the others.
+  lemma: deren
+  target: deren
+  sentence: Meine Nachbarin, deren Sohn Arzt ist, hat mir geholfen.
+  sentenceTranslation: My neighbor, whose son is a doctor, helped me.
+  hint: (whose)
+  grammarTags:
+    - pronoun
+    - relative
+    - genitive
+- id: german-b1-177
+  level: B1
+  frequencyRank: 177
+  situation: travel
+  cardType: production
+  prompt: to look around
+  answer: sich umsehen
+  explanation: In a store say Ich möchte mich nur umsehen.
+  lemma: sich umsehen
+  target: sich umsehen
+  sentence: Wir wollen uns noch ein bisschen umsehen.
+  sentenceTranslation: We want to look around a bit more.
+  acceptedAnswers:
+    - sich umschauen
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-178
+  level: B1
+  frequencyRank: 178
+  situation: daily-routine
+  cardType: recognition
+  prompt: sich überlegen
+  answer: to think about
+  explanation: A polite way to avoid deciding right away.
+  lemma: sich überlegen
+  target: sich überlegen
+  sentence: Das muss ich mir noch überlegen.
+  sentenceTranslation: I still have to think about that.
+  acceptedAnswers:
+    - to think over
+    - to consider
+    - to think it over
+    - think about
+    - think over
+    - consider
+    - think it over
+  grammarTags:
+    - verb
+    - reflexive
+    - dative
+- id: german-b1-179
+  level: B1
+  frequencyRank: 179
+  situation: work-study
+  cardType: cloze
+  prompt: Der Direktor hat ___ gehalten.
+  answer: eine Rede
+  explanation: Eine Rede halten is a fixed combination.
+  lemma: Rede
+  target: eine Rede
+  sentence: Der Direktor hat eine Rede gehalten.
+  sentenceTranslation: The director gave a speech.
+  acceptedAnswers:
+    - eine Ansprache
+  hint: (a speech)
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+- id: german-b1-180
+  level: B1
+  frequencyRank: 180
+  situation: shopping
+  cardType: production
+  prompt: the customers as a group
+  answer: die Kundschaft
+  explanation: A collective noun, so the verb is singular.
+  lemma: Kundschaft
+  target: die Kundschaft
+  sentence: Die Kundschaft ist hier eher jung.
+  sentenceTranslation: The customers here are rather young.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-181
+  level: B1
+  frequencyRank: 181
+  situation: opinions
+  cardType: cloze
+  prompt: Mein Freund hat mir ___, das Angebot anzunehmen.
+  answer: geraten
+  explanation: Raten also means to guess. Abraten is to advise against.
+  lemma: raten
+  target: geraten
+  sentence: Mein Freund hat mir geraten, das Angebot anzunehmen.
+  sentenceTranslation: My friend advised me to accept the offer.
+  acceptedAnswers:
+    - empfohlen
+  hint: (to advise)
+  grammarTags:
+    - verb
+    - participle
+    - dative
+- id: german-b1-182
+  level: B1
+  frequencyRank: 182
+  situation: time-numbers
+  cardType: recognition
+  prompt: der Stichtag
+  answer: cutoff date
+  explanation: Common in official letters and contracts.
+  lemma: Stichtag
+  target: der Stichtag
+  sentence: Der Stichtag ist der erste März.
+  sentenceTranslation: The cutoff date is the first of March.
+  acceptedAnswers:
+    - cut-off date
+    - effective date
+    - deadline
+    - the cutoff date
+    - the cut-off date
+    - the effective date
+    - the deadline
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-183
+  level: B1
+  frequencyRank: 183
+  situation: connectors
+  cardType: production
+  prompt: mainly
+  answer: hauptsächlich
+  explanation: From Hauptsache, the main thing.
+  lemma: hauptsächlich
+  target: hauptsächlich
+  sentence: Ich arbeite hauptsächlich am Computer.
+  sentenceTranslation: I mainly work on the computer.
+  acceptedAnswers:
+    - vor allem
+    - vorwiegend
+    - überwiegend
+  grammarTags:
+    - adverb
+- id: german-b1-184
+  level: B1
+  frequencyRank: 184
+  situation: greetings
+  cardType: recognition
+  prompt: gut drauf sein
+  answer: to be in a good mood
+  explanation: The formal version is gute Laune haben.
+  lemma: gut drauf sein
+  target: gut drauf sein
+  sentence: Heute scheint er gut drauf zu sein.
+  sentenceTranslation: He seems to be in a good mood today.
+  grammarTags:
+    - phrase
+    - idiom
+    - informal
+  acceptedAnswers:
+    - be in a good mood
+- id: german-b1-185
+  level: B1
+  frequencyRank: 185
+  situation: food-dining
+  cardType: cloze
+  prompt: Dieses Gericht lässt sich schnell ___.
+  answer: zubereiten
+  explanation: Lässt sich plus infinitive means can be done.
+  lemma: zubereiten
+  target: zubereiten
+  sentence: Dieses Gericht lässt sich schnell zubereiten.
+  sentenceTranslation: This dish can be prepared quickly.
+  acceptedAnswers:
+    - kochen
+    - machen
+  hint: (to prepare)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: german-b1-186
+  level: B1
+  frequencyRank: 186
+  situation: health-help
+  cardType: recognition
+  prompt: die Beratung
+  answer: advice
+  explanation: From beraten, to advise. Also used for sales advice.
+  lemma: Beratung
+  target: die Beratung
+  sentence: Die Beratung ist kostenlos und anonym.
+  sentenceTranslation: The advice is free and anonymous.
+  acceptedAnswers:
+    - counseling
+    - consultation
+    - counselling
+    - the advice
+    - the counseling
+    - the consultation
+    - the counselling
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-187
+  level: B1
+  frequencyRank: 187
+  situation: daily-routine
+  cardType: production
+  prompt: to tense up
+  answer: sich verspannen
+  explanation: Verspannt describes stiff neck and shoulder muscles.
+  lemma: sich verspannen
+  target: sich verspannen
+  sentence: Beim Sitzen kann man sich leicht verspannen.
+  sentenceTranslation: It is easy to tense up when sitting.
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-188
+  level: B1
+  frequencyRank: 188
+  situation: opinions
+  cardType: cloze
+  prompt: Das ___ nach einer guten Idee.
+  answer: klingt
+  explanation: Klingen nach plus dative is to sound like.
+  lemma: klingen
+  target: klingt
+  sentence: Das klingt nach einer guten Idee.
+  sentenceTranslation: That sounds like a good idea.
+  hint: (to sound)
+  grammarTags:
+    - verb
+    - present
+- id: german-b1-189
+  level: B1
+  frequencyRank: 189
+  situation: connectors
+  cardType: recognition
+  prompt: solange
+  answer: as long as
+  explanation: The verb goes to the end of the solange clause.
+  lemma: solange
+  target: solange
+  sentence: Solange du hier wohnst, hilfst du mit.
+  sentenceTranslation: As long as you live here, you help out.
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: german-b1-190
+  level: B1
+  frequencyRank: 190
+  situation: work-study
+  cardType: cloze
+  prompt: Mit Computern ___ er sich gut aus.
+  answer: kennt
+  explanation: Sich auskennen mit takes the dative.
+  lemma: sich auskennen
+  target: kennt
+  sentence: Mit Computern kennt er sich gut aus.
+  sentenceTranslation: He knows a lot about computers.
+  hint: (to be knowledgeable)
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-191
+  level: B1
+  frequencyRank: 191
+  situation: opinions
+  cardType: production
+  prompt: to doubt
+  answer: zweifeln
+  explanation: Zweifeln an takes the dative. Doubting that something is true is bezweifeln.
+  lemma: zweifeln
+  target: zweifeln
+  sentence: Daran sollte man nicht zweifeln.
+  sentenceTranslation: One should not doubt that.
+  grammarTags:
+    - verb
+- id: german-b1-192
+  level: B1
+  frequencyRank: 192
+  situation: travel
+  cardType: recognition
+  prompt: die Anreise
+  answer: journey there
+  explanation: Hotels pair it with die Abreise, departure.
+  lemma: Anreise
+  target: die Anreise
+  sentence: Die Anreise ist ab fünfzehn Uhr möglich.
+  sentenceTranslation: Arrival is possible from three p.m.
+  acceptedAnswers:
+    - arrival
+    - trip there
+    - travel there
+    - the journey there
+    - the arrival
+    - the trip there
+    - the travel there
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-193
+  level: B1
+  frequencyRank: 193
+  situation: daily-routine
+  cardType: cloze
+  prompt: Es hat endlich ___ zu regnen.
+  answer: aufgehört
+  explanation: Aufhören is followed by zu plus infinitive or mit plus noun.
+  lemma: aufhören
+  target: aufgehört
+  sentence: Es hat endlich aufgehört zu regnen.
+  sentenceTranslation: It has finally stopped raining.
+  hint: (to stop)
+  grammarTags:
+    - verb
+    - separable
+    - participle
+- id: german-b1-194
+  level: B1
+  frequencyRank: 194
+  situation: health-help
+  cardType: production
+  prompt: the prevention of illness
+  answer: die Vorbeugung
+  explanation: Vorbeugen plus dative is to prevent.
+  lemma: Vorbeugung
+  target: die Vorbeugung
+  sentence: Zur Vorbeugung sollte man viel trinken.
+  sentenceTranslation: As prevention you should drink a lot.
+  acceptedAnswers:
+    - die Prävention
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-195
+  level: B1
+  frequencyRank: 195
+  situation: shopping
+  cardType: recognition
+  prompt: der Schadenersatz
+  answer: compensation
+  explanation: Schaden is damage and Ersatz is replacement.
+  lemma: Schadenersatz
+  target: der Schadenersatz
+  sentence: Sie verlangt Schadenersatz von der Firma.
+  sentenceTranslation: She is demanding compensation from the company.
+  acceptedAnswers:
+    - damages
+    - the compensation
+    - the damages
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-196
+  level: B1
+  frequencyRank: 196
+  situation: connectors
+  cardType: cloze
+  prompt: Er tut so, als ___ er nichts wüsste.
+  answer: ob
+  explanation: Als ob is typically followed by the subjunctive.
+  lemma: als ob
+  target: ob
+  sentence: Er tut so, als ob er nichts wüsste.
+  sentenceTranslation: He acts as if he knew nothing.
+  acceptedAnswers:
+    - wenn
+  hint: (as if)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: german-b1-197
+  level: B1
+  frequencyRank: 197
+  situation: opinions
+  cardType: recognition
+  prompt: der Zusammenhang
+  answer: connection
+  explanation: In diesem Zusammenhang means in this context.
+  lemma: Zusammenhang
+  target: der Zusammenhang
+  sentence: Ich sehe hier keinen Zusammenhang.
+  sentenceTranslation: I see no connection here.
+  acceptedAnswers:
+    - context
+    - correlation
+    - the connection
+    - the context
+    - the correlation
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-198
+  level: B1
+  frequencyRank: 198
+  situation: work-study
+  cardType: production
+  prompt: the internship
+  answer: das Praktikum
+  explanation: The intern is der Praktikant or die Praktikantin.
+  lemma: Praktikum
+  target: das Praktikum
+  sentence: Das Praktikum dauert sechs Wochen.
+  sentenceTranslation: The internship lasts six weeks.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-b1-199
+  level: B1
+  frequencyRank: 199
+  situation: time-numbers
+  cardType: cloze
+  prompt: Mein Handy klingelt heute ___.
+  answer: dauernd
+  explanation: Often a little annoyed in tone. From dauern, to last.
+  lemma: dauernd
+  target: dauernd
+  sentence: Mein Handy klingelt heute dauernd.
+  sentenceTranslation: My phone keeps ringing today.
+  acceptedAnswers:
+    - ständig
+    - andauernd
+    - die ganze Zeit
+  hint: (constantly)
+  grammarTags:
+    - adverb
+- id: german-b1-200
+  level: B1
+  frequencyRank: 200
+  situation: daily-routine
+  cardType: recognition
+  prompt: der Hausmeister
+  answer: caretaker
+  explanation: Many apartment buildings have one for repairs.
+  lemma: Hausmeister
+  target: der Hausmeister
+  sentence: Der Hausmeister repariert das Licht morgen.
+  sentenceTranslation: The caretaker is fixing the light tomorrow.
+  acceptedAnswers:
+    - janitor
+    - building superintendent
+    - super
+    - the caretaker
+    - the janitor
+    - the building superintendent
+    - the super
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-201
+  level: B1
+  frequencyRank: 201
+  situation: connectors
+  cardType: production
+  prompt: the more
+  answer: je mehr
+  explanation: The second half starts with desto or umso.
+  lemma: je mehr
+  target: je mehr
+  sentence: Je mehr man liest, desto mehr lernt man.
+  sentenceTranslation: The more you read, the more you learn.
+  hint: (first half of a pair)
+  grammarTags:
+    - phrase
+    - comparative
+- id: german-b1-202
+  level: B1
+  frequencyRank: 202
+  situation: opinions
+  cardType: cloze
+  prompt: Sie ___ sich für den Umweltschutz ein.
+  answer: setzt
+  explanation: Sich einsetzen für takes the accusative.
+  lemma: sich einsetzen
+  target: setzt
+  sentence: Sie setzt sich für den Umweltschutz ein.
+  sentenceTranslation: She campaigns for environmental protection.
+  hint: (to campaign for a cause)
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-203
+  level: B1
+  frequencyRank: 203
+  situation: health-help
+  cardType: recognition
+  prompt: sich etwas brechen
+  answer: to break a bone
+  explanation: Ich habe mir den Arm gebrochen uses the dative pronoun.
+  lemma: sich etwas brechen
+  target: sich etwas brechen
+  sentence: Beim Skifahren kann man sich etwas brechen.
+  sentenceTranslation: You can break something when skiing.
+  acceptedAnswers:
+    - to break something
+    - break a bone
+    - break something
+  grammarTags:
+    - verb
+    - reflexive
+    - dative
+- id: german-b1-204
+  level: B1
+  frequencyRank: 204
+  situation: travel
+  cardType: cloze
+  prompt: Wir haben nicht ___, lange zu bleiben.
+  answer: die Absicht
+  explanation: Mit Absicht or absichtlich means on purpose.
+  lemma: Absicht
+  target: die Absicht
+  sentence: Wir haben nicht die Absicht, lange zu bleiben.
+  sentenceTranslation: We don't intend to stay long.
+  hint: (the intention)
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+- id: german-b1-205
+  level: B1
+  frequencyRank: 205
+  situation: food-dining
+  cardType: production
+  prompt: the gourmet
+  answer: der Feinschmecker
+  explanation: Fein is fine and schmecken is to taste.
+  lemma: Feinschmecker
+  target: der Feinschmecker
+  sentence: Mein Onkel ist ein richtiger Feinschmecker.
+  sentenceTranslation: My uncle is a real gourmet.
+  acceptedAnswers:
+    - der Gourmet
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-206
+  level: B1
+  frequencyRank: 206
+  situation: connectors
+  cardType: cloze
+  prompt: Er hat ___ am Sonntag gearbeitet.
+  answer: sogar
+  explanation: Sogar adds something surprising. Not even is nicht einmal.
+  lemma: sogar
+  target: sogar
+  sentence: Er hat sogar am Sonntag gearbeitet.
+  sentenceTranslation: He even worked on Sunday.
+  acceptedAnswers:
+    - selbst
+  hint: (even)
+  grammarTags:
+    - adverb
+- id: german-b1-207
+  level: B1
+  frequencyRank: 207
+  situation: work-study
+  cardType: recognition
+  prompt: die Rücksprache
+  answer: consultation
+  explanation: Common in office emails.
+  lemma: Rücksprache
+  target: die Rücksprache
+  sentence: Nach Rücksprache mit dem Chef ist alles klar.
+  sentenceTranslation: After consultation with the boss everything is clear.
+  acceptedAnswers:
+    - discussion
+    - the consultation
+    - the discussion
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-208
+  level: B1
+  frequencyRank: 208
+  situation: opinions
+  cardType: production
+  prompt: the agreement where both sides give in
+  answer: der Kompromiss
+  explanation: Einen Kompromiss schließen is to reach one.
+  lemma: Kompromiss
+  target: der Kompromiss
+  sentence: Der Kompromiss ist für beide Seiten fair.
+  sentenceTranslation: The compromise is fair for both sides.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-209
+  level: B1
+  frequencyRank: 209
+  situation: travel
+  cardType: recognition
+  prompt: gesperrt
+  answer: closed
+  explanation: For roads, accounts and phone cards. Shops are geschlossen.
+  lemma: gesperrt
+  target: gesperrt
+  sentence: Die Straße ist wegen Bauarbeiten gesperrt.
+  sentenceTranslation: The road is closed because of construction work.
+  acceptedAnswers:
+    - blocked
+    - closed off
+  grammarTags:
+    - adjective
+- id: german-b1-210
+  level: B1
+  frequencyRank: 210
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ich ___ mich, dass er noch nicht hier ist.
+  answer: wundere
+  explanation: Sich wundern über takes the accusative.
+  lemma: sich wundern
+  target: wundere
+  sentence: Ich wundere mich, dass er noch nicht hier ist.
+  sentenceTranslation: I'm surprised that he isn't here yet.
+  hint: (to be surprised)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+- id: german-b1-211
+  level: B1
+  frequencyRank: 211
+  situation: opinions
+  cardType: cloze
+  prompt: Geld spielt für mich ___.
+  answer: keine Rolle
+  explanation: Literally plays no role. A very common phrase.
+  lemma: Rolle
+  target: keine Rolle
+  sentence: Geld spielt für mich keine Rolle.
+  sentenceTranslation: Money doesn't matter to me.
+  hint: (completes the idiom for not mattering)
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+- id: german-b1-212
+  level: B1
+  frequencyRank: 212
+  situation: greetings
+  cardType: production
+  prompt: Say hi to your family for me
+  answer: Grüß deine Familie von mir
+  explanation: You can also say Schöne Grüße an deine Familie.
+  lemma: Grüß deine Familie von mir
+  target: Grüß deine Familie von mir
+  sentence: Tschüss und grüß deine Familie von mir!
+  sentenceTranslation: Bye and say hi to your family for me!
+  acceptedAnswers:
+    - Schöne Grüße an deine Familie
+    - Liebe Grüße an deine Familie
+    - Viele Grüße an deine Familie
+  hint: (informal, one person)
+  grammarTags:
+    - phrase
+    - informal
+    - imperative
+- id: german-b1-213
+  level: B1
+  frequencyRank: 213
+  situation: connectors
+  cardType: recognition
+  prompt: insgesamt
+  answer: in total
+  explanation: Alles in allem is the phrase for all things considered.
+  lemma: insgesamt
+  target: insgesamt
+  sentence: Insgesamt waren vierzig Leute da.
+  sentenceTranslation: In total there were forty people.
+  acceptedAnswers:
+    - altogether
+    - overall
+  grammarTags:
+    - adverb
+- id: german-b1-214
+  level: B1
+  frequencyRank: 214
+  situation: health-help
+  cardType: cloze
+  prompt: Viele Menschen ___ an Schlafproblemen.
+  answer: leiden
+  explanation: Leiden an is for illnesses. Leiden unter is for circumstances.
+  lemma: leiden
+  target: leiden
+  sentence: Viele Menschen leiden an Schlafproblemen.
+  sentenceTranslation: Many people suffer from sleep problems.
+  hint: (to suffer)
+  grammarTags:
+    - verb
+    - present
+- id: german-b1-215
+  level: B1
+  frequencyRank: 215
+  situation: daily-routine
+  cardType: production
+  prompt: the peace and quiet
+  answer: die Ruhe
+  explanation: Lass mich in Ruhe means leave me alone.
+  lemma: Ruhe
+  target: die Ruhe
+  sentence: Die Ruhe tut mir richtig gut.
+  sentenceTranslation: The peace and quiet is really good for me.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-216
+  level: B1
+  frequencyRank: 216
+  situation: opinions
+  cardType: recognition
+  prompt: sich herausstellen
+  answer: to turn out
+  explanation: Es hat sich herausgestellt, dass is it turned out that.
+  lemma: sich herausstellen
+  target: sich herausstellen
+  sentence: Das muss sich erst noch herausstellen.
+  sentenceTranslation: That remains to be seen.
+  acceptedAnswers:
+    - to emerge
+    - turn out
+    - emerge
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-217
+  level: B1
+  frequencyRank: 217
+  situation: shopping
+  cardType: cloze
+  prompt: Reduzierte Ware ist vom ___ ausgeschlossen.
+  answer: Umtausch
+  explanation: A standard sign in stores during sales.
+  lemma: Umtausch
+  target: Umtausch
+  sentence: Reduzierte Ware ist vom Umtausch ausgeschlossen.
+  sentenceTranslation: Sale items cannot be exchanged.
+  hint: (exchange)
+  grammarTags:
+    - noun
+    - masculine
+    - dative
+- id: german-b1-218
+  level: B1
+  frequencyRank: 218
+  situation: work-study
+  cardType: production
+  prompt: the specialist knowledge
+  answer: das Fachwissen
+  explanation: Fach is a field and Wissen is knowledge.
+  lemma: Fachwissen
+  target: das Fachwissen
+  sentence: Das Fachwissen kommt mit der Zeit.
+  sentenceTranslation: Specialist knowledge comes with time.
+  acceptedAnswers:
+    - die Fachkenntnisse
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-b1-219
+  level: B1
+  frequencyRank: 219
+  situation: time-numbers
+  cardType: recognition
+  prompt: von Anfang an
+  answer: from the start
+  explanation: Von plus an frames a starting point.
+  lemma: von Anfang an
+  target: von Anfang an
+  sentence: Ich war von Anfang an dagegen.
+  sentenceTranslation: I was against it from the start.
+  acceptedAnswers:
+    - from the beginning
+    - right from the start
+  grammarTags:
+    - phrase
+- id: german-b1-220
+  level: B1
+  frequencyRank: 220
+  situation: connectors
+  cardType: cloze
+  prompt: ___ was du sagst, ich fahre trotzdem.
+  answer: Egal
+  explanation: Egal plus a question word means no matter what, who or how.
+  lemma: egal
+  target: Egal
+  sentence: Egal was du sagst, ich fahre trotzdem.
+  sentenceTranslation: No matter what you say, I'm going anyway.
+  acceptedAnswers:
+    - Gleich
+  hint: (no matter)
+  grammarTags:
+    - adjective
+- id: german-b1-221
+  level: B1
+  frequencyRank: 221
+  situation: opinions
+  cardType: production
+  prompt: to be left over
+  answer: übrig bleiben
+  explanation: Mir bleibt nichts anderes übrig means I have no choice.
+  lemma: übrig bleiben
+  target: übrig bleiben
+  sentence: Es sollte nichts übrig bleiben.
+  sentenceTranslation: Nothing should be left over.
+  acceptedAnswers:
+    - übrigbleiben
+  grammarTags:
+    - verb
+- id: german-b1-222
+  level: B1
+  frequencyRank: 222
+  situation: food-dining
+  cardType: recognition
+  prompt: ausgewogen
+  answer: balanced
+  explanation: Used for diets, reports and opinions.
+  lemma: ausgewogen
+  target: ausgewogen
+  sentence: Eine ausgewogene Ernährung ist wichtig.
+  sentenceTranslation: A balanced diet is important.
+  acceptedAnswers:
+    - well-balanced
+  grammarTags:
+    - adjective
+- id: german-b1-223
+  level: B1
+  frequencyRank: 223
+  situation: daily-routine
+  cardType: cloze
+  prompt: Das Fenster ___ sich nicht öffnen.
+  answer: lässt
+  explanation: Sich lassen plus infinitive replaces a passive with can.
+  lemma: sich lassen
+  target: lässt
+  sentence: Das Fenster lässt sich nicht öffnen.
+  sentenceTranslation: The window can't be opened.
+  hint: (literally lets itself)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+- id: german-b1-224
+  level: B1
+  frequencyRank: 224
+  situation: travel
+  cardType: production
+  prompt: the stopover
+  answer: der Zwischenstopp
+  explanation: Zwischen means between.
+  lemma: Zwischenstopp
+  target: der Zwischenstopp
+  sentence: Der Zwischenstopp in Dubai dauert vier Stunden.
+  sentenceTranslation: The stopover in Dubai lasts four hours.
+  acceptedAnswers:
+    - die Zwischenlandung
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-225
+  level: B1
+  frequencyRank: 225
+  situation: work-study
+  cardType: recognition
+  prompt: befristet
+  answer: temporary
+  explanation: The opposite is unbefristet, permanent. From die Frist.
+  lemma: befristet
+  target: befristet
+  sentence: Mein Vertrag ist auf ein Jahr befristet.
+  sentenceTranslation: My contract is limited to one year.
+  acceptedAnswers:
+    - fixed-term
+    - limited
+  grammarTags:
+    - adjective
+- id: german-b1-226
+  level: B1
+  frequencyRank: 226
+  situation: opinions
+  cardType: cloze
+  prompt: Er macht immer genau ___.
+  answer: das Gegenteil
+  explanation: Im Gegenteil means on the contrary.
+  lemma: Gegenteil
+  target: das Gegenteil
+  sentence: Er macht immer genau das Gegenteil.
+  sentenceTranslation: He always does exactly the opposite.
+  hint: (the opposite)
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+- id: german-b1-227
+  level: B1
+  frequencyRank: 227
+  situation: connectors
+  cardType: production
+  prompt: compared to
+  answer: im Vergleich zu
+  explanation: Zu takes the dative. Vergleichen mit is to compare with.
+  lemma: im Vergleich zu
+  target: im Vergleich zu
+  sentence: Im Vergleich zu früher ist es ruhig.
+  sentenceTranslation: Compared to the past it is quiet.
+  acceptedAnswers:
+    - verglichen mit
+    - im Vergleich mit
+  grammarTags:
+    - phrase
+    - dative
+- id: german-b1-228
+  level: B1
+  frequencyRank: 228
+  situation: daily-routine
+  cardType: recognition
+  prompt: das Verhältnis
+  answer: relationship
+  explanation: Verhältnis zu plus dative. It can also mean an affair.
+  lemma: Verhältnis
+  target: das Verhältnis
+  sentence: Das Verhältnis zu meinem Vater ist gut.
+  sentenceTranslation: My relationship with my father is good.
+  acceptedAnswers:
+    - ratio
+    - relation
+    - proportion
+    - the relationship
+    - the ratio
+    - the relation
+    - the proportion
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-b1-229
+  level: B1
+  frequencyRank: 229
+  situation: health-help
+  cardType: cloze
+  prompt: Die Feuerwehr hat drei Personen aus dem Haus ___.
+  answer: gerettet
+  explanation: The noun is die Rettung. Saving money is sparen.
+  lemma: retten
+  target: gerettet
+  sentence: Die Feuerwehr hat drei Personen aus dem Haus gerettet.
+  sentenceTranslation: The fire department rescued three people from the house.
+  hint: (to rescue)
+  grammarTags:
+    - verb
+    - participle
+- id: german-b1-230
+  level: B1
+  frequencyRank: 230
+  situation: opinions
+  cardType: recognition
+  prompt: die Hauptsache
+  answer: main thing
+  explanation: At the start of a sentence it needs no article.
+  lemma: Hauptsache
+  target: die Hauptsache
+  sentence: Hauptsache, du bist gesund.
+  sentenceTranslation: The main thing is that you're healthy.
+  acceptedAnswers:
+    - most important thing
+    - the main thing
+    - the most important thing
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-231
+  level: B1
+  frequencyRank: 231
+  situation: work-study
+  cardType: cloze
+  prompt: Wir müssen bald ___ treffen.
+  answer: eine Entscheidung
+  explanation: Germans treffen a decision, they never machen one.
+  lemma: Entscheidung
+  target: eine Entscheidung
+  sentence: Wir müssen bald eine Entscheidung treffen.
+  sentenceTranslation: We have to make a decision soon.
+  acceptedAnswers:
+    - die Entscheidung
+  hint: (a decision)
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+- id: german-b1-232
+  level: B1
+  frequencyRank: 232
+  situation: shopping
+  cardType: production
+  prompt: the sale of goods
+  answer: der Verkauf
+  explanation: The opposite is der Kauf, a purchase. Reduced prices are ein Sonderangebot.
+  lemma: Verkauf
+  target: der Verkauf
+  sentence: Der Verkauf beginnt um neun Uhr.
+  sentenceTranslation: The sale starts at nine o'clock.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-233
+  level: B1
+  frequencyRank: 233
+  situation: travel
+  cardType: recognition
+  prompt: die Vorfreude
+  answer: excitement
+  explanation: Joy before an event. A proverb says Vorfreude ist die schönste Freude.
+  lemma: Vorfreude
+  target: die Vorfreude
+  sentence: Die Vorfreude auf den Urlaub ist groß.
+  sentenceTranslation: There is great excitement about the vacation.
+  acceptedAnswers:
+    - anticipation
+    - joyful anticipation
+    - the excitement
+    - the anticipation
+    - the joyful anticipation
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-234
+  level: B1
+  frequencyRank: 234
+  situation: connectors
+  cardType: cloze
+  prompt: Ich habe eine Frage ___ Ihrer Rechnung.
+  answer: bezüglich
+  explanation: Formal and typical of emails. In speech use zu or wegen.
+  lemma: bezüglich
+  target: bezüglich
+  sentence: Ich habe eine Frage bezüglich Ihrer Rechnung.
+  sentenceTranslation: I have a question regarding your invoice.
+  acceptedAnswers:
+    - hinsichtlich
+    - betreffs
+  hint: (regarding)
+  grammarTags:
+    - preposition
+    - genitive
+- id: german-b1-235
+  level: B1
+  frequencyRank: 235
+  situation: daily-routine
+  cardType: production
+  prompt: to change over time
+  answer: sich verändern
+  explanation: Verändern without sich is to change something.
+  lemma: sich verändern
+  target: sich verändern
+  sentence: Die Stadt wird sich noch stark verändern.
+  sentenceTranslation: The city will change a lot more.
+  acceptedAnswers:
+    - sich ändern
+    - sich wandeln
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-236
+  level: B1
+  frequencyRank: 236
+  situation: greetings
+  cardType: cloze
+  prompt: Meine beiden Katzen ___ sich leider gar nicht.
+  answer: vertragen
+  explanation: It also means to make up after a fight.
+  lemma: sich vertragen
+  target: vertragen
+  sentence: Meine beiden Katzen vertragen sich leider gar nicht.
+  sentenceTranslation: Unfortunately my two cats don't get along at all.
+  acceptedAnswers:
+    - verstehen
+  hint: (to get along)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+- id: german-b1-237
+  level: B1
+  frequencyRank: 237
+  situation: opinions
+  cardType: recognition
+  prompt: sich blamieren
+  answer: to embarrass oneself
+  explanation: A false friend. To blame is die Schuld geben.
+  lemma: sich blamieren
+  target: sich blamieren
+  sentence: Ich will mich nicht vor allen blamieren.
+  sentenceTranslation: I don't want to embarrass myself in front of everyone.
+  acceptedAnswers:
+    - to make a fool of oneself
+    - embarrass oneself
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-238
+  level: B1
+  frequencyRank: 238
+  situation: time-numbers
+  cardType: production
+  prompt: at the moment
+  answer: zurzeit
+  explanation: Spelled as one word, zurzeit, when it means at present.
+  lemma: zurzeit
+  target: zurzeit
+  sentence: Zurzeit habe ich viel zu tun.
+  sentenceTranslation: At the moment I have a lot to do.
+  acceptedAnswers:
+    - im Moment
+    - momentan
+    - gerade
+    - im Augenblick
+    - derzeit
+  grammarTags:
+    - adverb
+- id: german-b1-239
+  level: B1
+  frequencyRank: 239
+  situation: health-help
+  cardType: recognition
+  prompt: die Nerven
+  answer: nerves
+  explanation: Auf die Nerven gehen takes the dative person.
+  lemma: Nerven
+  target: die Nerven
+  sentence: Du gehst mir auf die Nerven!
+  sentenceTranslation: You are getting on my nerves!
+  acceptedAnswers:
+    - the nerves
+  grammarTags:
+    - noun
+    - plural
+- id: german-b1-240
+  level: B1
+  frequencyRank: 240
+  situation: connectors
+  cardType: cloze
+  prompt: Je länger ich warte, ___ nervöser werde ich.
+  answer: desto
+  explanation: Je goes with the first clause and desto with the second.
+  lemma: desto
+  target: desto
+  sentence: Je länger ich warte, desto nervöser werde ich.
+  sentenceTranslation: The longer I wait, the more nervous I get.
+  acceptedAnswers:
+    - umso
+  hint: (second half of the pair with je)
+  grammarTags:
+    - conjunction
+    - comparative
+- id: german-b1-241
+  level: B1
+  frequencyRank: 241
+  situation: food-dining
+  cardType: production
+  prompt: to season to taste
+  answer: abschmecken
+  explanation: You see mit Salz und Pfeffer abschmecken in recipes.
+  lemma: abschmecken
+  target: abschmecken
+  sentence: Die Soße musst du noch abschmecken.
+  sentenceTranslation: You still have to season the sauce to taste.
+  grammarTags:
+    - verb
+    - separable
+- id: german-b1-242
+  level: B1
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: cloze
+  prompt: Der Stoff ___ sich ganz weich an.
+  answer: fühlt
+  explanation: For how things feel to the touch. People fühlen sich without an.
+  lemma: sich anfühlen
+  target: fühlt
+  sentence: Der Stoff fühlt sich ganz weich an.
+  sentenceTranslation: The fabric feels very soft.
+  hint: (to feel)
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-243
+  level: B1
+  frequencyRank: 243
+  situation: work-study
+  cardType: recognition
+  prompt: die Forschung
+  answer: research
+  explanation: Forschen is to research. A researcher is der Forscher.
+  lemma: Forschung
+  target: die Forschung
+  sentence: Die Forschung macht große Fortschritte.
+  sentenceTranslation: Research is making great progress.
+  acceptedAnswers:
+    - the research
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-244
+  level: B1
+  frequencyRank: 244
+  situation: opinions
+  cardType: cloze
+  prompt: Er ___, dass er nichts gewusst hat.
+  answer: behauptet
+  explanation: It suggests that the speaker is not convinced.
+  lemma: behaupten
+  target: behauptet
+  sentence: Er behauptet, dass er nichts gewusst hat.
+  sentenceTranslation: He claims that he knew nothing.
+  acceptedAnswers:
+    - sagt
+  hint: (to claim)
+  grammarTags:
+    - verb
+    - present
+- id: german-b1-245
+  level: B1
+  frequencyRank: 245
+  situation: travel
+  cardType: production
+  prompt: the travel expenses
+  answer: die Reisekosten
+  explanation: Kosten exists only in the plural.
+  lemma: Reisekosten
+  target: die Reisekosten
+  sentence: Die Reisekosten bezahlt die Firma.
+  sentenceTranslation: The company pays the travel expenses.
+  grammarTags:
+    - noun
+    - plural
+- id: german-b1-246
+  level: B1
+  frequencyRank: 246
+  situation: connectors
+  cardType: recognition
+  prompt: soweit ich weiß
+  answer: as far as I know
+  explanation: Meines Wissens is a more formal equivalent.
+  lemma: soweit ich weiß
+  target: soweit ich weiß
+  sentence: Soweit ich weiß, ist er verheiratet.
+  sentenceTranslation: As far as I know he is married.
+  grammarTags:
+    - phrase
+- id: german-b1-247
+  level: B1
+  frequencyRank: 247
+  situation: shopping
+  cardType: cloze
+  prompt: Die Ware kann auch online ___ werden.
+  answer: bestellt
+  explanation: Modal plus participle plus werden is the passive with can.
+  lemma: bestellen
+  target: bestellt
+  sentence: Die Ware kann auch online bestellt werden.
+  sentenceTranslation: The goods can also be ordered online.
+  acceptedAnswers:
+    - gekauft
+  hint: (to order)
+  grammarTags:
+    - verb
+    - participle
+    - passive
+- id: german-b1-248
+  level: B1
+  frequencyRank: 248
+  situation: opinions
+  cardType: recognition
+  prompt: gerecht
+  answer: fair
+  explanation: Justice is die Gerechtigkeit.
+  lemma: gerecht
+  target: gerecht
+  sentence: Ich finde diese Regel nicht gerecht.
+  sentenceTranslation: I don't think this rule is fair.
+  acceptedAnswers:
+    - just
+  grammarTags:
+    - adjective
+- id: german-b1-249
+  level: B1
+  frequencyRank: 249
+  situation: health-help
+  cardType: production
+  prompt: unconscious
+  answer: bewusstlos
+  explanation: Bewusst is conscious and -los means without.
+  lemma: bewusstlos
+  target: bewusstlos
+  sentence: Der Mann war kurz bewusstlos.
+  sentenceTranslation: The man was unconscious for a short time.
+  acceptedAnswers:
+    - ohnmächtig
+  grammarTags:
+    - adjective
+- id: german-b1-250
+  level: B1
+  frequencyRank: 250
+  situation: daily-routine
+  cardType: cloze
+  prompt: Er kann nicht gut mit Geld ___.
+  answer: umgehen
+  explanation: Umgehen mit takes the dative.
+  lemma: umgehen
+  target: umgehen
+  sentence: Er kann nicht gut mit Geld umgehen.
+  sentenceTranslation: He is not good at handling money.
+  hint: (to handle)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: german-b1-251
+  level: B1
+  frequencyRank: 251
+  situation: greetings
+  cardType: recognition
+  prompt: der Umgangston
+  answer: tone
+  explanation: From umgehen, to deal with, and Ton, tone.
+  lemma: Umgangston
+  target: der Umgangston
+  sentence: Bei uns ist der Umgangston sehr locker.
+  sentenceTranslation: The tone among us is very relaxed.
+  acceptedAnswers:
+    - way people talk to each other
+    - tone of conversation
+    - the tone
+    - the way people talk to each other
+    - the tone of conversation
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-252
+  level: B1
+  frequencyRank: 252
+  situation: opinions
+  cardType: production
+  prompt: impressive
+  answer: beeindruckend
+  explanation: The verb is beeindrucken and the noun is der Eindruck.
+  lemma: beeindruckend
+  target: beeindruckend
+  sentence: Die Leistung war wirklich beeindruckend.
+  sentenceTranslation: The performance was truly impressive.
+  acceptedAnswers:
+    - eindrucksvoll
+    - imposant
+  grammarTags:
+    - adjective
+- id: german-b1-253
+  level: B1
+  frequencyRank: 253
+  situation: connectors
+  cardType: cloze
+  prompt: ___ zu lernen, spielt er am Computer.
+  answer: Anstatt
+  explanation: Anstatt zu plus infinitive works like ohne zu and um zu.
+  lemma: anstatt
+  target: Anstatt
+  sentence: Anstatt zu lernen, spielt er am Computer.
+  sentenceTranslation: Instead of studying he plays on the computer.
+  acceptedAnswers:
+    - Statt
+  hint: (instead of)
+  grammarTags:
+    - conjunction
+    - infinitive
+- id: german-b1-254
+  level: B1
+  frequencyRank: 254
+  situation: work-study
+  cardType: production
+  prompt: the labor union
+  answer: die Gewerkschaft
+  explanation: The plural is die Gewerkschaften. A strike is der Streik.
+  lemma: Gewerkschaft
+  target: die Gewerkschaft
+  sentence: Die Gewerkschaft fordert höhere Löhne.
+  sentenceTranslation: The labor union is demanding higher wages.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-255
+  level: B1
+  frequencyRank: 255
+  situation: travel
+  cardType: recognition
+  prompt: die Verkehrsmittel
+  answer: means of transport
+  explanation: Öffentliche Verkehrsmittel is shortened to die Öffis in speech.
+  lemma: Verkehrsmittel
+  target: die Verkehrsmittel
+  sentence: Öffentliche Verkehrsmittel sind hier sehr zuverlässig.
+  sentenceTranslation: Public transport is very reliable here.
+  acceptedAnswers:
+    - means of transportation
+    - transportation
+    - transport
+    - the means of transport
+    - the means of transportation
+    - the transportation
+    - the transport
+  grammarTags:
+    - noun
+    - plural
+- id: german-b1-256
+  level: B1
+  frequencyRank: 256
+  situation: time-numbers
+  cardType: cloze
+  prompt: Mein Visum ___ im Dezember ab.
+  answer: läuft
+  explanation: Expired is abgelaufen, also said of food.
+  lemma: ablaufen
+  target: läuft
+  sentence: Mein Visum läuft im Dezember ab.
+  sentenceTranslation: My visa expires in December.
+  hint: (to expire)
+  grammarTags:
+    - verb
+    - separable
+    - present
+- id: german-b1-257
+  level: B1
+  frequencyRank: 257
+  situation: shopping
+  cardType: recognition
+  prompt: die Mehrwertsteuer
+  answer: value-added tax
+  explanation: Shortened to MwSt. on receipts. Prices on tags already include it.
+  lemma: Mehrwertsteuer
+  target: die Mehrwertsteuer
+  sentence: Die Mehrwertsteuer ist im Preis enthalten.
+  sentenceTranslation: The value-added tax is included in the price.
+  acceptedAnswers:
+    - VAT
+    - sales tax
+    - the value-added tax
+    - the VAT
+    - the sales tax
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-258
+  level: B1
+  frequencyRank: 258
+  situation: food-dining
+  cardType: cloze
+  prompt: Soll ich dir die Suppe noch mal ___?
+  answer: aufwärmen
+  explanation: With sich it means to warm up before sports.
+  lemma: aufwärmen
+  target: aufwärmen
+  sentence: Soll ich dir die Suppe noch mal aufwärmen?
+  sentenceTranslation: Shall I warm up the soup for you again?
+  acceptedAnswers:
+    - warm machen
+    - erhitzen
+  hint: (to warm up)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: german-b1-259
+  level: B1
+  frequencyRank: 259
+  situation: time-numbers
+  cardType: production
+  prompt: the time pressure
+  answer: der Zeitdruck
+  explanation: Unter Zeitdruck stehen is to be under time pressure.
+  lemma: Zeitdruck
+  target: der Zeitdruck
+  sentence: Der Zeitdruck macht mich krank.
+  sentenceTranslation: The time pressure is making me ill.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-260
+  level: B1
+  frequencyRank: 260
+  situation: greetings
+  cardType: recognition
+  prompt: Schönen Feierabend
+  answer: have a nice evening after work
+  explanation: Said to coworkers when leaving. Accusative, because you wish it.
+  lemma: Schönen Feierabend
+  target: Schönen Feierabend
+  sentence: Ich gehe jetzt, schönen Feierabend euch allen!
+  sentenceTranslation: I'm leaving now, have a nice evening everyone!
+  acceptedAnswers:
+    - enjoy your evening
+    - have a good evening
+  grammarTags:
+    - phrase
+- id: german-b1-261
+  level: B1
+  frequencyRank: 261
+  situation: health-help
+  cardType: cloze
+  prompt: Der Arzt hat mir Antibiotika ___.
+  answer: verschrieben
+  explanation: Sich verschreiben means to make a writing slip.
+  lemma: verschreiben
+  target: verschrieben
+  sentence: Der Arzt hat mir Antibiotika verschrieben.
+  sentenceTranslation: The doctor prescribed me antibiotics.
+  acceptedAnswers:
+    - verordnet
+  hint: (to prescribe)
+  grammarTags:
+    - verb
+    - participle
+- id: german-b1-262
+  level: B1
+  frequencyRank: 262
+  situation: connectors
+  cardType: recognition
+  prompt: sozusagen
+  answer: so to speak
+  explanation: Use it when a word is not meant quite literally.
+  lemma: sozusagen
+  target: sozusagen
+  sentence: Er ist sozusagen mein zweiter Vater.
+  sentenceTranslation: He is my second father, so to speak.
+  acceptedAnswers:
+    - as it were
+    - in a manner of speaking
+  grammarTags:
+    - adverb
+- id: german-b1-263
+  level: B1
+  frequencyRank: 263
+  situation: opinions
+  cardType: production
+  prompt: the poor excuse
+  answer: die Ausrede
+  explanation: Faul means lazy or rotten. A real apology is die Entschuldigung.
+  lemma: Ausrede
+  target: die Ausrede
+  sentence: Das ist doch nur eine faule Ausrede!
+  sentenceTranslation: That's just a lame excuse!
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-264
+  level: B1
+  frequencyRank: 264
+  situation: daily-routine
+  cardType: cloze
+  prompt: Vielleicht ___ sich morgen eine Gelegenheit.
+  answer: ergibt
+  explanation: It also means to surrender. Das ergibt Sinn is that makes sense.
+  lemma: sich ergeben
+  target: ergibt
+  sentence: Vielleicht ergibt sich morgen eine Gelegenheit.
+  sentenceTranslation: Maybe an opportunity will come up tomorrow.
+  acceptedAnswers:
+    - bietet
+  hint: (to arise)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+- id: german-b1-265
+  level: B1
+  frequencyRank: 265
+  situation: shopping
+  cardType: production
+  prompt: the formal complaint about a product
+  answer: die Reklamation
+  explanation: A false friend. Advertising is die Werbung.
+  lemma: Reklamation
+  target: die Reklamation
+  sentence: Die Reklamation hat zum Glück geklappt.
+  sentenceTranslation: Luckily the complaint about the product worked out.
+  acceptedAnswers:
+    - die Beschwerde
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-266
+  level: B1
+  frequencyRank: 266
+  situation: work-study
+  cardType: recognition
+  prompt: die Schicht
+  answer: shift
+  explanation: It also means a layer, as in eine Schicht Käse.
+  lemma: Schicht
+  target: die Schicht
+  sentence: Diese Woche habe ich die späte Schicht.
+  sentenceTranslation: This week I have the late shift.
+  acceptedAnswers:
+    - layer
+    - the shift
+    - the layer
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-267
+  level: B1
+  frequencyRank: 267
+  situation: travel
+  cardType: cloze
+  prompt: Wir hatten auf der Autobahn ___.
+  answer: eine Panne
+  explanation: Also used for any mishap.
+  lemma: Panne
+  target: eine Panne
+  sentence: Wir hatten auf der Autobahn eine Panne.
+  sentenceTranslation: We had a breakdown on the highway.
+  hint: (a breakdown)
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+- id: german-b1-268
+  level: B1
+  frequencyRank: 268
+  situation: food-dining
+  cardType: recognition
+  prompt: haltbar
+  answer: long-lasting
+  explanation: Mindestens haltbar bis is the best before label.
+  lemma: haltbar
+  target: haltbar
+  sentence: Die Milch ist noch drei Tage haltbar.
+  sentenceTranslation: The milk will keep for another three days.
+  acceptedAnswers:
+    - durable
+    - non-perishable
+    - keeps well
+    - keeps
+  grammarTags:
+    - adjective
+- id: german-b1-269
+  level: B1
+  frequencyRank: 269
+  situation: health-help
+  cardType: production
+  prompt: the inflammation
+  answer: die Entzündung
+  explanation: Many illnesses end in it, like Lungenentzündung, pneumonia.
+  lemma: Entzündung
+  target: die Entzündung
+  sentence: Die Entzündung ist fast weg.
+  sentenceTranslation: The inflammation is almost gone.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-270
+  level: B1
+  frequencyRank: 270
+  situation: opinions
+  cardType: cloze
+  prompt: Ich habe ___, wo er steckt.
+  answer: keine Ahnung
+  explanation: Keine Ahnung alone is a casual I don't know.
+  lemma: Ahnung
+  target: keine Ahnung
+  sentence: Ich habe keine Ahnung, wo er steckt.
+  sentenceTranslation: I have no idea where he is.
+  hint: (no idea)
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+- id: german-b1-271
+  level: B1
+  frequencyRank: 271
+  situation: time-numbers
+  cardType: recognition
+  prompt: längst
+  answer: long ago
+  explanation: Längst nicht means not nearly.
+  lemma: längst
+  target: längst
+  sentence: Das weiß ich doch schon längst.
+  sentenceTranslation: I've known that for a long time.
+  acceptedAnswers:
+    - long since
+    - for a long time
+  grammarTags:
+    - adverb
+- id: german-b1-272
+  level: B1
+  frequencyRank: 272
+  situation: connectors
+  cardType: production
+  prompt: apart from that
+  answer: abgesehen davon
+  explanation: With a noun it is abgesehen von plus dative.
+  lemma: abgesehen davon
+  target: abgesehen davon
+  sentence: Abgesehen davon ist alles in Ordnung.
+  sentenceTranslation: Apart from that everything is fine.
+  acceptedAnswers:
+    - davon abgesehen
+    - ansonsten
+  grammarTags:
+    - phrase
+- id: german-b1-273
+  level: B1
+  frequencyRank: 273
+  situation: daily-routine
+  cardType: cloze
+  prompt: Sag mir bitte ___, wenn du fertig bist.
+  answer: Bescheid
+  explanation: Bescheid sagen or geben is to let someone know.
+  lemma: Bescheid
+  target: Bescheid
+  sentence: Sag mir bitte Bescheid, wenn du fertig bist.
+  sentenceTranslation: Please let me know when you're ready.
+  hint: (completes the phrase for letting someone know)
+  grammarTags:
+    - noun
+    - masculine
+- id: german-b1-274
+  level: B1
+  frequencyRank: 274
+  situation: shopping
+  cardType: recognition
+  prompt: ausverkauft
+  answer: sold out
+  explanation: Der Ausverkauf is a clearance sale.
+  lemma: ausverkauft
+  target: ausverkauft
+  sentence: Die Karten waren sofort ausverkauft.
+  sentenceTranslation: The tickets were sold out immediately.
+  grammarTags:
+    - adjective
+- id: german-b1-275
+  level: B1
+  frequencyRank: 275
+  situation: greetings
+  cardType: cloze
+  prompt: Im Büro ___ wir uns immer noch.
+  answer: siezen
+  explanation: Wait for the older person to offer the du.
+  lemma: sich siezen
+  target: siezen
+  sentence: Im Büro siezen wir uns immer noch.
+  sentenceTranslation: At the office we still call each other Sie.
+  hint: (to use the formal form of address)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+- id: german-b1-276
+  level: B1
+  frequencyRank: 276
+  situation: food-dining
+  cardType: production
+  prompt: the meal of the day
+  answer: die Mahlzeit
+  explanation: Mahlzeit is also a lunchtime greeting among coworkers.
+  lemma: Mahlzeit
+  target: die Mahlzeit
+  sentence: Die wichtigste Mahlzeit ist das Frühstück.
+  sentenceTranslation: The most important meal is breakfast.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-277
+  level: B1
+  frequencyRank: 277
+  situation: opinions
+  cardType: recognition
+  prompt: sich einbilden
+  answer: to imagine something untrue
+  explanation: For things that are not real. Picturing something is sich vorstellen.
+  lemma: sich einbilden
+  target: sich einbilden
+  sentence: Das darfst du dir nicht einbilden.
+  sentenceTranslation: You mustn't imagine that.
+  acceptedAnswers:
+    - to imagine
+    - to imagine things
+    - imagine something untrue
+    - imagine
+    - imagine things
+  grammarTags:
+    - verb
+    - reflexive
+    - dative
+- id: german-b1-278
+  level: B1
+  frequencyRank: 278
+  situation: connectors
+  cardType: cloze
+  prompt: ___ habt ihr so lange gesprochen?
+  answer: Worüber
+  explanation: Wo plus r plus über, from sprechen über.
+  lemma: worüber
+  target: Worüber
+  sentence: Worüber habt ihr so lange gesprochen?
+  sentenceTranslation: What were you talking about for so long?
+  acceptedAnswers:
+    - Über was
+    - Wovon
+  hint: (about what)
+  grammarTags:
+    - question word
+- id: german-b1-279
+  level: B1
+  frequencyRank: 279
+  situation: health-help
+  cardType: production
+  prompt: the sick note
+  answer: die Krankschreibung
+  explanation: Many employers want one from the fourth day of illness.
+  lemma: Krankschreibung
+  target: die Krankschreibung
+  sentence: Die Krankschreibung geht direkt an die Kasse.
+  sentenceTranslation: The sick note goes straight to the insurer.
+  acceptedAnswers:
+    - das Attest
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-280
+  level: B1
+  frequencyRank: 280
+  situation: travel
+  cardType: recognition
+  prompt: die Gegend
+  answer: area
+  explanation: In der Gegend means around here.
+  lemma: Gegend
+  target: die Gegend
+  sentence: Die Gegend ist nachts sehr ruhig.
+  sentenceTranslation: The area is very quiet at night.
+  acceptedAnswers:
+    - region
+    - neighborhood
+    - the area
+    - the region
+    - the neighborhood
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-281
+  level: B1
+  frequencyRank: 281
+  situation: work-study
+  cardType: cloze
+  prompt: Wer kann mich nächste Woche ___?
+  answer: vertreten
+  explanation: It also means to represent. The noun is die Vertretung.
+  lemma: vertreten
+  target: vertreten
+  sentence: Wer kann mich nächste Woche vertreten?
+  sentenceTranslation: Who can stand in for me next week?
+  acceptedAnswers:
+    - ersetzen
+  hint: (to stand in for)
+  grammarTags:
+    - verb
+    - infinitive
+- id: german-b1-282
+  level: B1
+  frequencyRank: 282
+  situation: connectors
+  cardType: recognition
+  prompt: umso
+  answer: all the more
+  explanation: It is followed by a comparative.
+  lemma: umso
+  target: umso
+  sentence: Wenn du mitkommst, umso besser!
+  sentenceTranslation: If you come along, all the better!
+  acceptedAnswers:
+    - the more
+  grammarTags:
+    - adverb
+    - comparative
+- id: german-b1-283
+  level: B1
+  frequencyRank: 283
+  situation: time-numbers
+  cardType: production
+  prompt: the decade
+  answer: das Jahrzehnt
+  explanation: Jahr plus zehn. A century is das Jahrhundert.
+  lemma: Jahrzehnt
+  target: das Jahrzehnt
+  sentence: Das letzte Jahrzehnt verging sehr schnell.
+  sentenceTranslation: The last decade passed very quickly.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-b1-284
+  level: B1
+  frequencyRank: 284
+  situation: shopping
+  cardType: cloze
+  prompt: Vor dem Kauf sollte man die Preise ___.
+  answer: vergleichen
+  explanation: The participle is verglichen.
+  lemma: vergleichen
+  target: vergleichen
+  sentence: Vor dem Kauf sollte man die Preise vergleichen.
+  sentenceTranslation: You should compare prices before buying.
+  hint: (to compare)
+  grammarTags:
+    - verb
+    - infinitive
+- id: german-b1-285
+  level: B1
+  frequencyRank: 285
+  situation: daily-routine
+  cardType: production
+  prompt: to pull oneself together
+  answer: sich zusammenreißen
+  explanation: Informal and rather direct.
+  lemma: sich zusammenreißen
+  target: sich zusammenreißen
+  sentence: Du musst dich jetzt wirklich zusammenreißen.
+  sentenceTranslation: You really have to pull yourself together now.
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-286
+  level: B1
+  frequencyRank: 286
+  situation: greetings
+  cardType: recognition
+  prompt: der Smalltalk
+  answer: light conversation
+  explanation: Schwerfallen means to be hard for someone, with the dative.
+  lemma: Smalltalk
+  target: der Smalltalk
+  sentence: Smalltalk fällt mir auf Deutsch schwer.
+  sentenceTranslation: I find light conversation hard in German.
+  acceptedAnswers:
+    - small talk
+    - chitchat
+    - casual conversation
+    - the light conversation
+    - the chitchat
+    - the casual conversation
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-287
+  level: B1
+  frequencyRank: 287
+  situation: food-dining
+  cardType: cloze
+  prompt: Du musst die Soße ständig ___.
+  answer: umrühren
+  explanation: The simple verb rühren also means to stir.
+  lemma: umrühren
+  target: umrühren
+  sentence: Du musst die Soße ständig umrühren.
+  sentenceTranslation: You have to stir the sauce constantly.
+  acceptedAnswers:
+    - rühren
+  hint: (to stir)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: german-b1-288
+  level: B1
+  frequencyRank: 288
+  situation: opinions
+  cardType: production
+  prompt: the reproach
+  answer: der Vorwurf
+  explanation: Jemandem etwas vorwerfen is to blame someone for something.
+  lemma: Vorwurf
+  target: der Vorwurf
+  sentence: Das sollte kein Vorwurf sein.
+  sentenceTranslation: That wasn't meant as a reproach.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-289
+  level: B1
+  frequencyRank: 289
+  situation: health-help
+  cardType: recognition
+  prompt: nüchtern
+  answer: sober
+  explanation: Before a medical test it means without having eaten.
+  lemma: nüchtern
+  target: nüchtern
+  sentence: Kommen Sie bitte nüchtern zur Blutabnahme.
+  sentenceTranslation: Please come to the blood test on an empty stomach.
+  acceptedAnswers:
+    - on an empty stomach
+    - fasting
+  grammarTags:
+    - adjective
+- id: german-b1-290
+  level: B1
+  frequencyRank: 290
+  situation: time-numbers
+  cardType: cloze
+  prompt: Im ___ habe ich viel Stress.
+  answer: Moment
+  explanation: Im Moment is right now. Moment mal means wait a second.
+  lemma: Moment
+  target: Moment
+  sentence: Im Moment habe ich viel Stress.
+  sentenceTranslation: At the moment I have a lot of stress.
+  acceptedAnswers:
+    - Augenblick
+  hint: (right now, as a phrase with im)
+  grammarTags:
+    - noun
+    - masculine
+    - dative
+- id: german-b1-291
+  level: B1
+  frequencyRank: 291
+  situation: daily-routine
+  cardType: recognition
+  prompt: der Dauerauftrag
+  answer: standing order
+  explanation: Dauer is duration and Auftrag is an order.
+  lemma: Dauerauftrag
+  target: der Dauerauftrag
+  sentence: Für die Miete habe ich einen Dauerauftrag.
+  sentenceTranslation: I have a standing order for the rent.
+  acceptedAnswers:
+    - recurring transfer
+    - automatic payment
+    - the standing order
+    - the recurring transfer
+    - the automatic payment
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-292
+  level: B1
+  frequencyRank: 292
+  situation: connectors
+  cardType: production
+  prompt: definitely, in any case
+  answer: auf jeden Fall
+  explanation: The opposite is auf keinen Fall, under no circumstances.
+  lemma: auf jeden Fall
+  target: auf jeden Fall
+  sentence: Ich komme auf jeden Fall mit.
+  sentenceTranslation: I'm definitely coming along.
+  acceptedAnswers:
+    - auf alle Fälle
+    - definitiv
+    - in jedem Fall
+  grammarTags:
+    - phrase
+- id: german-b1-293
+  level: B1
+  frequencyRank: 293
+  situation: work-study
+  cardType: cloze
+  prompt: Der Firma ging es schlecht, also wurde ihm ___.
+  answer: gekündigt
+  explanation: The person losing the job is in the dative.
+  lemma: kündigen
+  target: gekündigt
+  sentence: Der Firma ging es schlecht, also wurde ihm gekündigt.
+  sentenceTranslation: The company was doing badly, so he was laid off.
+  hint: (laid off)
+  grammarTags:
+    - verb
+    - participle
+    - passive
+- id: german-b1-294
+  level: B1
+  frequencyRank: 294
+  situation: shopping
+  cardType: recognition
+  prompt: der Gutschein
+  answer: voucher
+  explanation: Einen Gutschein einlösen is to redeem a voucher.
+  lemma: Gutschein
+  target: der Gutschein
+  sentence: Der Gutschein ist drei Jahre gültig.
+  sentenceTranslation: The voucher is valid for three years.
+  acceptedAnswers:
+    - gift card
+    - gift certificate
+    - coupon
+    - the voucher
+    - the gift card
+    - the gift certificate
+    - the coupon
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-295
+  level: B1
+  frequencyRank: 295
+  situation: travel
+  cardType: production
+  prompt: to complain officially
+  answer: sich beschweren
+  explanation: Moaning in general is jammern or meckern.
+  lemma: sich beschweren
+  target: sich beschweren
+  sentence: Ich möchte mich über das Zimmer beschweren.
+  sentenceTranslation: I would like to complain about the room.
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-296
+  level: B1
+  frequencyRank: 296
+  situation: opinions
+  cardType: cloze
+  prompt: Ich lege großen ___ auf Pünktlichkeit.
+  answer: Wert
+  explanation: Wert legen auf takes the accusative.
+  lemma: Wert
+  target: Wert
+  sentence: Ich lege großen Wert auf Pünktlichkeit.
+  sentenceTranslation: I attach great importance to punctuality.
+  hint: (value)
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+- id: german-b1-297
+  level: B1
+  frequencyRank: 297
+  situation: food-dining
+  cardType: recognition
+  prompt: der Imbiss
+  answer: snack bar
+  explanation: The place for a quick Currywurst or Döner.
+  lemma: Imbiss
+  target: der Imbiss
+  sentence: Der Imbiss an der Ecke ist gut.
+  sentenceTranslation: The snack bar on the corner is good.
+  acceptedAnswers:
+    - snack
+    - food stand
+    - takeaway
+    - the snack bar
+    - the snack
+    - the food stand
+    - the takeaway
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-298
+  level: B1
+  frequencyRank: 298
+  situation: connectors
+  cardType: cloze
+  prompt: Ich habe gekocht und mir ___ in den Finger geschnitten.
+  answer: dabei
+  explanation: Dabei sein means to be there or take part.
+  lemma: dabei
+  target: dabei
+  sentence: Ich habe gekocht und mir dabei in den Finger geschnitten.
+  sentenceTranslation: I was cooking and cut my finger in the process.
+  hint: (in the process)
+  grammarTags:
+    - adverb
+    - pronominal
+- id: german-b1-299
+  level: B1
+  frequencyRank: 299
+  situation: health-help
+  cardType: production
+  prompt: the bandage around a wound
+  answer: der Verband
+  explanation: It also means an association. A small one is das Pflaster.
+  lemma: Verband
+  target: der Verband
+  sentence: Der Verband muss täglich gewechselt werden.
+  sentenceTranslation: The bandage has to be changed daily.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-300
+  level: B1
+  frequencyRank: 300
+  situation: time-numbers
+  cardType: recognition
+  prompt: demnächst
+  answer: soon
+  explanation: A little less definite than bald.
+  lemma: demnächst
+  target: demnächst
+  sentence: Demnächst eröffnet hier ein neues Café.
+  sentenceTranslation: A new cafe is opening here soon.
+  acceptedAnswers:
+    - shortly
+    - before long
+  grammarTags:
+    - adverb
+- id: german-b1-301
+  level: B1
+  frequencyRank: 301
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ich habe heute keinen ___ auf Sport.
+  answer: Bock
+  explanation: Bock haben auf is slang. Lust is the neutral word.
+  lemma: Bock
+  target: Bock
+  sentence: Ich habe heute keinen Bock auf Sport.
+  sentenceTranslation: I'm not in the mood for sports today.
+  hint: (slang for being in the mood)
+  grammarTags:
+    - noun
+    - masculine
+    - informal
+- id: german-b1-302
+  level: B1
+  frequencyRank: 302
+  situation: opinions
+  cardType: recognition
+  prompt: der Blödsinn
+  answer: nonsense
+  explanation: Unsinn is the more neutral word.
+  lemma: Blödsinn
+  target: der Blödsinn
+  sentence: Erzähl doch keinen solchen Blödsinn!
+  sentenceTranslation: Don't talk such nonsense!
+  acceptedAnswers:
+    - rubbish
+    - silliness
+    - the nonsense
+    - the rubbish
+    - the silliness
+  grammarTags:
+    - noun
+    - masculine
+    - informal
+- id: german-b1-303
+  level: B1
+  frequencyRank: 303
+  situation: greetings
+  cardType: production
+  prompt: the circle of acquaintances
+  answer: der Bekanntenkreis
+  explanation: Kreis means circle. Closer friends form der Freundeskreis.
+  lemma: Bekanntenkreis
+  target: der Bekanntenkreis
+  sentence: Mein Bekanntenkreis ist ziemlich groß.
+  sentenceTranslation: My circle of acquaintances is quite large.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-304
+  level: B1
+  frequencyRank: 304
+  situation: shopping
+  cardType: cloze
+  prompt: Der Laden hat ___ an Käse.
+  answer: eine große Auswahl
+  explanation: Auswahl an takes the dative.
+  lemma: Auswahl
+  target: eine große Auswahl
+  sentence: Der Laden hat eine große Auswahl an Käse.
+  sentenceTranslation: The store has a large selection of cheese.
+  acceptedAnswers:
+    - ein großes Angebot
+  hint: (a wide selection)
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+- id: german-b1-305
+  level: B1
+  frequencyRank: 305
+  situation: work-study
+  cardType: recognition
+  prompt: sich krankmelden
+  answer: to call in sick
+  explanation: Do it before your work day starts.
+  lemma: sich krankmelden
+  target: sich krankmelden
+  sentence: Bei Fieber sollte man sich krankmelden.
+  sentenceTranslation: With a fever you should call in sick.
+  acceptedAnswers:
+    - to report sick
+    - call in sick
+    - report sick
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-306
+  level: B1
+  frequencyRank: 306
+  situation: connectors
+  cardType: production
+  prompt: nonetheless
+  answer: dennoch
+  explanation: A slightly more formal trotzdem.
+  lemma: dennoch
+  target: dennoch
+  sentence: Es war teuer, dennoch hat es sich gelohnt.
+  sentenceTranslation: It was expensive, nonetheless it was worth it.
+  acceptedAnswers:
+    - trotzdem
+  grammarTags:
+    - adverb
+    - connector
+- id: german-b1-307
+  level: B1
+  frequencyRank: 307
+  situation: health-help
+  cardType: recognition
+  prompt: die Wunde
+  answer: wound
+  explanation: Wund as an adjective means sore.
+  lemma: Wunde
+  target: die Wunde
+  sentence: Die Wunde muss sofort gereinigt werden.
+  sentenceTranslation: The wound has to be cleaned immediately.
+  acceptedAnswers:
+    - the wound
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-308
+  level: B1
+  frequencyRank: 308
+  situation: food-dining
+  cardType: cloze
+  prompt: Ohne Zucker ist mir der Kaffee zu ___.
+  answer: bitter
+  explanation: The basic tastes are süß, sauer, salzig and bitter.
+  lemma: bitter
+  target: bitter
+  sentence: Ohne Zucker ist mir der Kaffee zu bitter.
+  sentenceTranslation: Without sugar the coffee is too bitter for me.
+  hint: (tastes like dark chocolate)
+  grammarTags:
+    - adjective
+- id: german-b1-309
+  level: B1
+  frequencyRank: 309
+  situation: time-numbers
+  cardType: production
+  prompt: at the same time
+  answer: gleichzeitig
+  explanation: Zur gleichen Zeit is a longer equivalent.
+  lemma: gleichzeitig
+  target: gleichzeitig
+  sentence: Ich kann nicht alles gleichzeitig machen.
+  sentenceTranslation: I can't do everything at the same time.
+  acceptedAnswers:
+    - zur gleichen Zeit
+    - zur selben Zeit
+    - zugleich
+  grammarTags:
+    - adverb
+- id: german-b1-310
+  level: B1
+  frequencyRank: 310
+  situation: travel
+  cardType: recognition
+  prompt: der Fahrgast
+  answer: passenger
+  explanation: For buses and trains. On planes it is der Passagier.
+  lemma: Fahrgast
+  target: der Fahrgast
+  sentence: Jeder Fahrgast braucht ein gültiges Ticket.
+  sentenceTranslation: Every passenger needs a valid ticket.
+  acceptedAnswers:
+    - the passenger
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-311
+  level: B1
+  frequencyRank: 311
+  situation: opinions
+  cardType: cloze
+  prompt: Da habe ich mich wohl ___.
+  answer: getäuscht
+  explanation: Wohl adds the sense of I suppose.
+  lemma: sich täuschen
+  target: getäuscht
+  sentence: Da habe ich mich wohl getäuscht.
+  sentenceTranslation: I guess I was wrong about that.
+  acceptedAnswers:
+    - geirrt
+    - vertan
+  hint: (to be wrong)
+  grammarTags:
+    - verb
+    - reflexive
+    - participle
+- id: german-b1-312
+  level: B1
+  frequencyRank: 312
+  situation: daily-routine
+  cardType: production
+  prompt: the roommate
+  answer: der Mitbewohner
+  explanation: A female roommate is die Mitbewohnerin.
+  lemma: Mitbewohner
+  target: der Mitbewohner
+  sentence: Mein Mitbewohner spielt jeden Abend Gitarre.
+  sentenceTranslation: My roommate plays the guitar every evening.
+  acceptedAnswers:
+    - die Mitbewohnerin
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-313
+  level: B1
+  frequencyRank: 313
+  situation: shopping
+  cardType: recognition
+  prompt: die Rate
+  answer: installment
+  explanation: In Raten zahlen is to pay in installments.
+  lemma: Rate
+  target: die Rate
+  sentence: Ich zahle das Sofa in Raten.
+  sentenceTranslation: I'm paying for the sofa in installments.
+  acceptedAnswers:
+    - instalment
+    - the installment
+    - the instalment
+  grammarTags:
+    - noun
+    - feminine
+- id: german-b1-314
+  level: B1
+  frequencyRank: 314
+  situation: health-help
+  cardType: cloze
+  prompt: Die Verletzung ist gut ___.
+  answer: verheilt
+  explanation: Verheilen is for wounds closing up. It takes sein.
+  lemma: verheilen
+  target: verheilt
+  sentence: Die Verletzung ist gut verheilt.
+  sentenceTranslation: The injury has healed well.
+  acceptedAnswers:
+    - geheilt
+  hint: (to heal)
+  grammarTags:
+    - verb
+    - participle
+- id: german-b1-315
+  level: B1
+  frequencyRank: 315
+  situation: connectors
+  cardType: recognition
+  prompt: mittlerweile
+  answer: by now
+  explanation: Interchangeable with inzwischen.
+  lemma: mittlerweile
+  target: mittlerweile
+  sentence: Mittlerweile kenne ich die Stadt ganz gut.
+  sentenceTranslation: By now I know the city quite well.
+  acceptedAnswers:
+    - meanwhile
+    - in the meantime
+  grammarTags:
+    - adverb
+- id: german-b1-316
+  level: B1
+  frequencyRank: 316
+  situation: food-dining
+  cardType: production
+  prompt: appetizing
+  answer: appetitlich
+  explanation: To say you feel like eating something use Appetit auf plus accusative.
+  lemma: appetitlich
+  target: appetitlich
+  sentence: Das sieht wirklich appetitlich aus!
+  sentenceTranslation: That looks really appetizing!
+  acceptedAnswers:
+    - lecker
+    - köstlich
+  grammarTags:
+    - adjective
+- id: german-b1-317
+  level: B1
+  frequencyRank: 317
+  situation: time-numbers
+  cardType: cloze
+  prompt: Zum ___ möchte ich allen herzlich danken.
+  answer: Schluss
+  explanation: Schluss machen means to break up or to call it a day.
+  lemma: Schluss
+  target: Schluss
+  sentence: Zum Schluss möchte ich allen herzlich danken.
+  sentenceTranslation: Finally I would like to warmly thank everyone.
+  acceptedAnswers:
+    - Abschluss
+  hint: (end)
+  grammarTags:
+    - noun
+    - masculine
+    - dative
+- id: german-b1-318
+  level: B1
+  frequencyRank: 318
+  situation: opinions
+  cardType: recognition
+  prompt: das ist nicht mein Ding
+  answer: it's not my thing
+  explanation: A relaxed way to say you do not enjoy something.
+  lemma: das ist nicht mein Ding
+  target: das ist nicht mein Ding
+  sentence: Camping? Das ist nicht mein Ding.
+  sentenceTranslation: Camping? It's not my thing.
+  acceptedAnswers:
+    - that's not my thing
+    - not my cup of tea
+  grammarTags:
+    - phrase
+    - idiom
+    - informal
+- id: german-b1-319
+  level: B1
+  frequencyRank: 319
+  situation: shopping
+  cardType: production
+  prompt: to waste
+  answer: verschwenden
+  explanation: For money, time and food. The noun is die Verschwendung.
+  lemma: verschwenden
+  target: verschwenden
+  sentence: Man sollte kein Geld verschwenden.
+  sentenceTranslation: One should not waste money.
+  grammarTags:
+    - verb
+- id: german-b1-320
+  level: B1
+  frequencyRank: 320
+  situation: work-study
+  cardType: cloze
+  prompt: Er ist leider durch die Prüfung ___.
+  answer: gefallen
+  explanation: Durchfallen is to fail. Passing is bestehen.
+  lemma: durchfallen
+  target: gefallen
+  sentence: Er ist leider durch die Prüfung gefallen.
+  sentenceTranslation: Unfortunately he failed the exam.
+  hint: (literally fell)
+  grammarTags:
+    - verb
+    - participle
+    - irregular
+- id: german-b1-321
+  level: B1
+  frequencyRank: 321
+  situation: greetings
+  cardType: recognition
+  prompt: sich versöhnen
+  answer: to make up
+  explanation: Sich vertragen is the more casual word.
+  lemma: sich versöhnen
+  target: sich versöhnen
+  sentence: Nach dem Streit wollten sie sich versöhnen.
+  sentenceTranslation: After the argument they wanted to make up.
+  acceptedAnswers:
+    - to reconcile
+    - make up
+    - reconcile
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-322
+  level: B1
+  frequencyRank: 322
+  situation: travel
+  cardType: production
+  prompt: wheelchair-accessible
+  answer: barrierefrei
+  explanation: Literally free of barriers.
+  lemma: barrierefrei
+  target: barrierefrei
+  sentence: Der Eingang ist leider nicht barrierefrei.
+  sentenceTranslation: The entrance is unfortunately not wheelchair-accessible.
+  acceptedAnswers:
+    - rollstuhlgerecht
+  grammarTags:
+    - adjective
+- id: german-b1-323
+  level: B1
+  frequencyRank: 323
+  situation: connectors
+  cardType: cloze
+  prompt: Bis ___ haben wir noch viel Zeit.
+  answer: dahin
+  explanation: Bis dahin works for time and for distance.
+  lemma: dahin
+  target: dahin
+  sentence: Bis dahin haben wir noch viel Zeit.
+  sentenceTranslation: We still have plenty of time until then.
+  hint: (with bis, until then)
+  grammarTags:
+    - adverb
+- id: german-b1-324
+  level: B1
+  frequencyRank: 324
+  situation: health-help
+  cardType: recognition
+  prompt: die Schweigepflicht
+  answer: duty of confidentiality
+  explanation: Schweigen is to be silent and Pflicht is duty.
+  lemma: Schweigepflicht
+  target: die Schweigepflicht
+  sentence: Alle Ärzte haben Schweigepflicht.
+  sentenceTranslation: All doctors have a duty of confidentiality.
+  acceptedAnswers:
+    - confidentiality
+    - medical confidentiality
+    - the duty of confidentiality
+    - the confidentiality
+    - the medical confidentiality
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-325
+  level: B1
+  frequencyRank: 325
+  situation: daily-routine
+  cardType: cloze
+  prompt: Einmal im Jahr ___ wir uns ein Wellnesswochenende.
+  answer: gönnen
+  explanation: Sich etwas gönnen means to allow yourself something nice.
+  lemma: sich gönnen
+  target: gönnen
+  sentence: Einmal im Jahr gönnen wir uns ein Wellnesswochenende.
+  sentenceTranslation: Once a year we treat ourselves to a spa weekend.
+  acceptedAnswers:
+    - leisten
+  hint: (to treat ourselves to)
+  grammarTags:
+    - verb
+    - reflexive
+    - dative
+- id: german-b1-326
+  level: B1
+  frequencyRank: 326
+  situation: opinions
+  cardType: production
+  prompt: as a matter of course
+  answer: selbstverständlich
+  explanation: Stronger and more formal than natürlich.
+  lemma: selbstverständlich
+  target: selbstverständlich
+  sentence: Selbstverständlich helfe ich dir.
+  sentenceTranslation: Of course I'll help you.
+  acceptedAnswers:
+    - natürlich
+  hint: (formal of course)
+  grammarTags:
+    - adverb
+- id: german-b1-327
+  level: B1
+  frequencyRank: 327
+  situation: food-dining
+  cardType: recognition
+  prompt: verderben
+  answer: to spoil
+  explanation: The participle is verdorben. Jemandem den Appetit verderben is to spoil an appetite.
+  lemma: verderben
+  target: verderben
+  sentence: Im Sommer kann Fleisch schnell verderben.
+  sentenceTranslation: In summer meat can spoil quickly.
+  acceptedAnswers:
+    - to go bad
+    - to ruin
+    - spoil
+    - go bad
+    - ruin
+  grammarTags:
+    - verb
+- id: german-b1-328
+  level: B1
+  frequencyRank: 328
+  situation: time-numbers
+  cardType: cloze
+  prompt: Der Laden öffnet ___ um zehn, wir sind zu früh.
+  answer: erst
+  explanation: Erst with time means later than expected. Nur is for quantities.
+  lemma: erst
+  target: erst
+  sentence: Der Laden öffnet erst um zehn, wir sind zu früh.
+  sentenceTranslation: The store doesn't open until ten, we are too early.
+  hint: (not until)
+  grammarTags:
+    - adverb
+- id: german-b1-329
+  level: B1
+  frequencyRank: 329
+  situation: work-study
+  cardType: recognition
+  prompt: die Elternzeit
+  answer: parental leave
+  explanation: Parents can take up to three years per child.
+  lemma: Elternzeit
+  target: die Elternzeit
+  sentence: Mein Kollege ist gerade in Elternzeit.
+  sentenceTranslation: My colleague is currently on parental leave.
+  acceptedAnswers:
+    - maternity leave
+    - paternity leave
+    - the parental leave
+    - the maternity leave
+    - the paternity leave
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-330
+  level: B1
+  frequencyRank: 330
+  situation: shopping
+  cardType: production
+  prompt: to give back
+  answer: zurückgeben
+  explanation: Bringing an item back to the shop is also zurückbringen.
+  lemma: zurückgeben
+  target: zurückgeben
+  sentence: Ich muss die Schuhe leider zurückgeben.
+  sentenceTranslation: Unfortunately I have to return the shoes.
+  acceptedAnswers:
+    - wiedergeben
+  grammarTags:
+    - verb
+    - separable
+- id: german-b1-331
+  level: B1
+  frequencyRank: 331
+  situation: greetings
+  cardType: cloze
+  prompt: Kann ich ihm etwas ___?
+  answer: ausrichten
+  explanation: The classic phone phrase when someone is not there.
+  lemma: ausrichten
+  target: ausrichten
+  sentence: Kann ich ihm etwas ausrichten?
+  sentenceTranslation: Can I give him a message?
+  acceptedAnswers:
+    - sagen
+  hint: (to pass on)
+  grammarTags:
+    - verb
+    - separable
+    - infinitive
+- id: german-b1-332
+  level: B1
+  frequencyRank: 332
+  situation: connectors
+  cardType: recognition
+  prompt: soviel ich weiß
+  answer: to my knowledge
+  explanation: Soviel is one word as a conjunction and sends the verb to the end.
+  lemma: soviel ich weiß
+  target: soviel ich weiß
+  sentence: Soviel ich weiß, kommt sie später.
+  sentenceTranslation: To my knowledge she is coming later.
+  acceptedAnswers:
+    - as far as I know
+  grammarTags:
+    - phrase
+- id: german-b1-333
+  level: B1
+  frequencyRank: 333
+  situation: health-help
+  cardType: production
+  prompt: the recovery from illness
+  answer: die Genesung
+  explanation: Formal, good for cards. Gute Besserung is the everyday wish.
+  lemma: Genesung
+  target: die Genesung
+  sentence: Ich wünsche Ihnen eine schnelle Genesung.
+  sentenceTranslation: I wish you a speedy recovery.
+  acceptedAnswers:
+    - die Erholung
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-334
+  level: B1
+  frequencyRank: 334
+  situation: travel
+  cardType: cloze
+  prompt: Bitte ___ Sie sich jetzt an.
+  answer: schnallen
+  explanation: The seat belt is der Gurt.
+  lemma: sich anschnallen
+  target: schnallen
+  sentence: Bitte schnallen Sie sich jetzt an.
+  sentenceTranslation: Please fasten your seat belt now.
+  hint: (to buckle up)
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+    - imperative
+- id: german-b1-335
+  level: B1
+  frequencyRank: 335
+  situation: opinions
+  cardType: recognition
+  prompt: der Zufall
+  answer: coincidence
+  explanation: Zufällig means by chance.
+  lemma: Zufall
+  target: der Zufall
+  sentence: Das war bestimmt kein Zufall.
+  sentenceTranslation: That was certainly no coincidence.
+  acceptedAnswers:
+    - chance
+    - the coincidence
+    - the chance
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-336
+  level: B1
+  frequencyRank: 336
+  situation: time-numbers
+  cardType: production
+  prompt: permanent
+  answer: dauerhaft
+  explanation: The opposite is vorübergehend, temporary.
+  lemma: dauerhaft
+  target: dauerhaft
+  sentence: Wir suchen eine dauerhafte Lösung.
+  sentenceTranslation: We are looking for a permanent solution.
+  acceptedAnswers:
+    - bleibend
+  grammarTags:
+    - adjective
+- id: german-b1-337
+  level: B1
+  frequencyRank: 337
+  situation: food-dining
+  cardType: cloze
+  prompt: Fettiges Essen ___ mir nicht gut.
+  answer: bekommt
+  explanation: With a dative person bekommen means to agree with one's stomach.
+  lemma: bekommen
+  target: bekommt
+  sentence: Fettiges Essen bekommt mir nicht gut.
+  sentenceTranslation: Greasy food doesn't agree with me.
+  acceptedAnswers:
+    - tut
+  hint: (to sit well with the stomach)
+  grammarTags:
+    - verb
+    - dative
+    - present
+- id: german-b1-338
+  level: B1
+  frequencyRank: 338
+  situation: daily-routine
+  cardType: recognition
+  prompt: sich aufregen
+  answer: to get upset
+  explanation: Sich aufregen über takes the accusative. Aufgeregt is nervous or excited.
+  lemma: sich aufregen
+  target: sich aufregen
+  sentence: Es lohnt sich nicht, sich darüber aufzuregen.
+  sentenceTranslation: It's not worth getting upset about it.
+  acceptedAnswers:
+    - to get worked up
+    - to get excited
+    - get upset
+    - get worked up
+    - get excited
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-339
+  level: B1
+  frequencyRank: 339
+  situation: shopping
+  cardType: production
+  prompt: the sales slip
+  answer: der Kassenbon
+  explanation: Cashiers ask Brauchen Sie den Bon.
+  lemma: Kassenbon
+  target: der Kassenbon
+  sentence: Der Kassenbon liegt noch in der Tasche.
+  sentenceTranslation: The sales slip is still in the bag.
+  acceptedAnswers:
+    - der Bon
+    - der Kassenzettel
+    - die Quittung
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-340
+  level: B1
+  frequencyRank: 340
+  situation: connectors
+  cardType: cloze
+  prompt: Wir haben ___ Schule besucht.
+  answer: dieselbe
+  explanation: Both parts change, derselbe, dieselbe, dasselbe.
+  lemma: derselbe
+  target: dieselbe
+  sentence: Wir haben dieselbe Schule besucht.
+  sentenceTranslation: We went to the same school.
+  acceptedAnswers:
+    - die gleiche
+  hint: (the same)
+  grammarTags:
+    - determiner
+    - feminine
+    - accusative
+- id: german-b1-341
+  level: B1
+  frequencyRank: 341
+  situation: health-help
+  cardType: recognition
+  prompt: die Selbsthilfegruppe
+  answer: support group
+  explanation: Selbst, Hilfe and Gruppe in one compound noun.
+  lemma: Selbsthilfegruppe
+  target: die Selbsthilfegruppe
+  sentence: Die Selbsthilfegruppe trifft sich jeden Mittwoch.
+  sentenceTranslation: The support group meets every Wednesday.
+  acceptedAnswers:
+    - self-help group
+    - the support group
+    - the self-help group
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-342
+  level: B1
+  frequencyRank: 342
+  situation: opinions
+  cardType: production
+  prompt: the exception
+  answer: die Ausnahme
+  explanation: Ausnahmsweise means just this once.
+  lemma: Ausnahme
+  target: die Ausnahme
+  sentence: Die Ausnahme bestätigt die Regel.
+  sentenceTranslation: The exception proves the rule.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-343
+  level: B1
+  frequencyRank: 343
+  situation: work-study
+  cardType: cloze
+  prompt: Kommst du mit dem neuen Programm ___?
+  answer: zurecht
+  explanation: Zurechtkommen mit takes the dative.
+  lemma: zurechtkommen
+  target: zurecht
+  sentence: Kommst du mit dem neuen Programm zurecht?
+  sentenceTranslation: Are you managing with the new program?
+  acceptedAnswers:
+    - klar
+  hint: (completes the verb for coping)
+  grammarTags:
+    - verb
+    - separable
+- id: german-b1-344
+  level: B1
+  frequencyRank: 344
+  situation: time-numbers
+  cardType: recognition
+  prompt: auf Dauer
+  answer: in the long run
+  explanation: From die Dauer, duration.
+  lemma: auf Dauer
+  target: auf Dauer
+  sentence: Das ist auf Dauer zu anstrengend.
+  sentenceTranslation: That is too tiring in the long run.
+  acceptedAnswers:
+    - long-term
+    - permanently
+  grammarTags:
+    - phrase
+- id: german-b1-345
+  level: B1
+  frequencyRank: 345
+  situation: daily-routine
+  cardType: production
+  prompt: the rental deposit
+  answer: die Kaution
+  explanation: A deposit on bottles is das Pfand. It also means bail.
+  lemma: Kaution
+  target: die Kaution
+  sentence: Die Kaution beträgt drei Monatsmieten.
+  sentenceTranslation: The deposit is three months' rent.
+  acceptedAnswers:
+    - die Mietkaution
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-346
+  level: B1
+  frequencyRank: 346
+  situation: food-dining
+  cardType: cloze
+  prompt: Auf dieser Flasche sind ___ Pfand.
+  answer: fünfundzwanzig Cent
+  explanation: You return bottles at a machine in the supermarket.
+  lemma: fünfundzwanzig Cent
+  target: fünfundzwanzig Cent
+  sentence: Auf dieser Flasche sind fünfundzwanzig Cent Pfand.
+  sentenceTranslation: There is a deposit of twenty-five cents on this bottle.
+  hint: (the amount, 25 euro cents)
+  grammarTags:
+    - number
+  acceptedAnswers:
+    - 25 Cent
+- id: german-b1-347
+  level: B1
+  frequencyRank: 347
+  situation: travel
+  cardType: recognition
+  prompt: die Pauschalreise
+  answer: package tour
+  explanation: Flight and hotel are booked together.
+  lemma: Pauschalreise
+  target: die Pauschalreise
+  sentence: Die Pauschalreise war günstiger als gedacht.
+  sentenceTranslation: The package tour was cheaper than expected.
+  acceptedAnswers:
+    - package holiday
+    - package vacation
+    - package trip
+    - the package tour
+    - the package holiday
+    - the package vacation
+    - the package trip
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-348
+  level: B1
+  frequencyRank: 348
+  situation: greetings
+  cardType: production
+  prompt: the misunderstanding
+  answer: das Missverständnis
+  explanation: From missverstehen. The plural is die Missverständnisse.
+  lemma: Missverständnis
+  target: das Missverständnis
+  sentence: Das Missverständnis tut mir sehr leid.
+  sentenceTranslation: I'm very sorry about the misunderstanding.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: german-b1-349
+  level: B1
+  frequencyRank: 349
+  situation: connectors
+  cardType: cloze
+  prompt: ___ ich mich erinnere, war das im Mai.
+  answer: Soweit
+  explanation: One word as a conjunction, with the verb at the end.
+  lemma: soweit
+  target: Soweit
+  sentence: Soweit ich mich erinnere, war das im Mai.
+  sentenceTranslation: As far as I remember, that was in May.
+  acceptedAnswers:
+    - Soviel
+  hint: (as far as)
+  grammarTags:
+    - conjunction
+    - subordinating
+- id: german-b1-350
+  level: B1
+  frequencyRank: 350
+  situation: opinions
+  cardType: recognition
+  prompt: es satthaben
+  answer: to be fed up
+  explanation: Usually with es or an accusative object.
+  lemma: es satthaben
+  target: es satthaben
+  sentence: Ich habe es satt, immer zu warten.
+  sentenceTranslation: I'm fed up with always waiting.
+  acceptedAnswers:
+    - to be sick of it
+    - to be fed up with it
+    - to have had enough
+    - be fed up
+    - have had enough
+  grammarTags:
+    - phrase
+    - idiom
+    - informal
+- id: german-b1-351
+  level: B1
+  frequencyRank: 351
+  situation: work-study
+  cardType: production
+  prompt: the job requirement
+  answer: die Anforderung
+  explanation: Usually plural, die Anforderungen, in job ads.
+  lemma: Anforderung
+  target: die Anforderung
+  sentence: Die Anforderung ist mir zu hoch.
+  sentenceTranslation: The requirement is too high for me.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-352
+  level: B1
+  frequencyRank: 352
+  situation: shopping
+  cardType: cloze
+  prompt: Die Erdbeeren sind heute im ___.
+  answer: Sonderangebot
+  explanation: Sonder- means special. Im Angebot says the same.
+  lemma: Sonderangebot
+  target: Sonderangebot
+  sentence: Die Erdbeeren sind heute im Sonderangebot.
+  sentenceTranslation: The strawberries are on special offer today.
+  acceptedAnswers:
+    - Angebot
+  hint: (special offer)
+  grammarTags:
+    - noun
+    - neuter
+    - dative
+- id: german-b1-353
+  level: B1
+  frequencyRank: 353
+  situation: daily-routine
+  cardType: recognition
+  prompt: der Nachwuchs
+  answer: offspring
+  explanation: Used for babies and for young people in a profession.
+  lemma: Nachwuchs
+  target: der Nachwuchs
+  sentence: Unsere Nachbarn haben Nachwuchs bekommen.
+  sentenceTranslation: Our neighbors have had a baby.
+  acceptedAnswers:
+    - new generation
+    - young talent
+    - young people
+    - the offspring
+    - the new generation
+    - the young talent
+    - the young people
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-354
+  level: B1
+  frequencyRank: 354
+  situation: food-dining
+  cardType: production
+  prompt: the food poisoning
+  answer: die Lebensmittelvergiftung
+  explanation: Gift means poison in German.
+  lemma: Lebensmittelvergiftung
+  target: die Lebensmittelvergiftung
+  sentence: Eine Lebensmittelvergiftung ist sehr unangenehm.
+  sentenceTranslation: Food poisoning is very unpleasant.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-355
+  level: B1
+  frequencyRank: 355
+  situation: time-numbers
+  cardType: cloze
+  prompt: Zum ersten ___ seit Jahren hat es geschneit.
+  answer: Mal
+  explanation: Zum ersten Mal is for the first time.
+  lemma: Mal
+  target: Mal
+  sentence: Zum ersten Mal seit Jahren hat es geschneit.
+  sentenceTranslation: For the first time in years it snowed.
+  hint: (time)
+  grammarTags:
+    - noun
+    - neuter
+    - dative
+- id: german-b1-356
+  level: B1
+  frequencyRank: 356
+  situation: connectors
+  cardType: recognition
+  prompt: geschweige denn
+  answer: let alone
+  explanation: It always follows a negative statement.
+  lemma: geschweige denn
+  target: geschweige denn
+  sentence: Er kann nicht schwimmen, geschweige denn tauchen.
+  sentenceTranslation: He can't swim, let alone dive.
+  acceptedAnswers:
+    - never mind
+  grammarTags:
+    - phrase
+    - conjunction
+- id: german-b1-357
+  level: B1
+  frequencyRank: 357
+  situation: health-help
+  cardType: production
+  prompt: the addiction
+  answer: die Sucht
+  explanation: Süchtig nach plus dative is addicted to.
+  lemma: Sucht
+  target: die Sucht
+  sentence: Die Sucht hat sein Leben zerstört.
+  sentenceTranslation: Addiction destroyed his life.
+  acceptedAnswers:
+    - die Abhängigkeit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-358
+  level: B1
+  frequencyRank: 358
+  situation: greetings
+  cardType: recognition
+  prompt: auf dem Laufenden bleiben
+  answer: to stay up to date
+  explanation: Jemanden auf dem Laufenden halten is to keep someone posted.
+  lemma: auf dem Laufenden bleiben
+  target: auf dem Laufenden bleiben
+  sentence: So bleiben wir auf dem Laufenden.
+  sentenceTranslation: That way we stay up to date.
+  acceptedAnswers:
+    - to keep in the loop
+    - to stay informed
+    - stay informed
+    - stay up to date
+  grammarTags:
+    - phrase
+    - idiom
+- id: german-b1-359
+  level: B1
+  frequencyRank: 359
+  situation: opinions
+  cardType: cloze
+  prompt: Ich ___ dir für morgen die Daumen!
+  answer: drücke
+  explanation: Germans press their thumbs for luck instead of crossing fingers.
+  lemma: drücken
+  target: drücke
+  sentence: Ich drücke dir für morgen die Daumen!
+  sentenceTranslation: I'll keep my fingers crossed for you tomorrow!
+  hint: (to press)
+  grammarTags:
+    - verb
+    - idiom
+    - present
+- id: german-b1-360
+  level: B1
+  frequencyRank: 360
+  situation: travel
+  cardType: production
+  prompt: the hiking trail
+  answer: der Wanderweg
+  explanation: Wandern is to hike. Trails are marked with colored signs.
+  lemma: Wanderweg
+  target: der Wanderweg
+  sentence: Der Wanderweg führt um den ganzen See.
+  sentenceTranslation: The hiking trail goes around the whole lake.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-361
+  level: B1
+  frequencyRank: 361
+  situation: work-study
+  cardType: recognition
+  prompt: sich durchsetzen
+  answer: to assert oneself
+  explanation: Ideas and products can sich durchsetzen too, catching on.
+  lemma: sich durchsetzen
+  target: sich durchsetzen
+  sentence: Als Chefin muss sie sich durchsetzen können.
+  sentenceTranslation: As the boss she has to be able to assert herself.
+  acceptedAnswers:
+    - to prevail
+    - to get one's way
+    - assert oneself
+    - prevail
+    - get one's way
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-362
+  level: B1
+  frequencyRank: 362
+  situation: daily-routine
+  cardType: cloze
+  prompt: Hat alles mit dem Umzug ___?
+  answer: geklappt
+  explanation: Es klappt means it works out as planned.
+  lemma: klappen
+  target: geklappt
+  sentence: Hat alles mit dem Umzug geklappt?
+  sentenceTranslation: Did everything work out with the move?
+  acceptedAnswers:
+    - funktioniert
+  hint: (to work out)
+  grammarTags:
+    - verb
+    - participle
+    - informal
+- id: german-b1-363
+  level: B1
+  frequencyRank: 363
+  situation: shopping
+  cardType: production
+  prompt: second-hand
+  answer: gebraucht
+  explanation: Ein Gebrauchtwagen is a used car.
+  lemma: gebraucht
+  target: gebraucht
+  sentence: Ich habe das Fahrrad gebraucht gekauft.
+  sentenceTranslation: I bought the bicycle second-hand.
+  acceptedAnswers:
+    - aus zweiter Hand
+    - secondhand
+  grammarTags:
+    - adjective
+- id: german-b1-364
+  level: B1
+  frequencyRank: 364
+  situation: food-dining
+  cardType: recognition
+  prompt: der Heißhunger
+  answer: sudden craving
+  explanation: Heißhunger auf takes the accusative.
+  lemma: Heißhunger
+  target: der Heißhunger
+  sentence: Abends bekomme ich oft Heißhunger auf Schokolade.
+  sentenceTranslation: In the evening I often get a craving for chocolate.
+  acceptedAnswers:
+    - craving
+    - ravenous hunger
+    - the sudden craving
+    - the craving
+    - the ravenous hunger
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-365
+  level: B1
+  frequencyRank: 365
+  situation: connectors
+  cardType: cloze
+  prompt: Er hat weder angerufen ___ geschrieben.
+  answer: noch
+  explanation: Weder comes first and noch introduces the second item.
+  lemma: weder noch
+  target: noch
+  sentence: Er hat weder angerufen noch geschrieben.
+  sentenceTranslation: He neither called nor wrote.
+  hint: (nor)
+  grammarTags:
+    - conjunction
+- id: german-b1-366
+  level: B1
+  frequencyRank: 366
+  situation: time-numbers
+  cardType: recognition
+  prompt: die Gelegenheit
+  answer: opportunity
+  explanation: Bei Gelegenheit means some time when it suits.
+  lemma: Gelegenheit
+  target: die Gelegenheit
+  sentence: Bei Gelegenheit zeige ich dir die Fotos.
+  sentenceTranslation: I'll show you the photos when I get a chance.
+  acceptedAnswers:
+    - occasion
+    - chance
+    - the opportunity
+    - the occasion
+    - the chance
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-367
+  level: B1
+  frequencyRank: 367
+  situation: opinions
+  cardType: production
+  prompt: to reflect, to think something over
+  answer: nachdenken
+  explanation: Nachdenken über takes the accusative.
+  lemma: nachdenken
+  target: nachdenken
+  sentence: Darüber muss ich erst nachdenken.
+  sentenceTranslation: I have to think about that first.
+  acceptedAnswers:
+    - überlegen
+  grammarTags:
+    - verb
+    - separable
+- id: german-b1-368
+  level: B1
+  frequencyRank: 368
+  situation: health-help
+  cardType: cloze
+  prompt: Sie sollten in den nächsten Tagen Stress ___.
+  answer: vermeiden
+  explanation: Vermeiden is for things. Avoiding people is meiden.
+  lemma: vermeiden
+  target: vermeiden
+  sentence: Sie sollten in den nächsten Tagen Stress vermeiden.
+  sentenceTranslation: You should avoid stress over the next few days.
+  acceptedAnswers:
+    - meiden
+  hint: (to avoid)
+  grammarTags:
+    - verb
+    - infinitive
+- id: german-b1-369
+  level: B1
+  frequencyRank: 369
+  situation: travel
+  cardType: recognition
+  prompt: die Rücksicht
+  answer: consideration
+  explanation: Rücksicht nehmen auf takes the accusative.
+  lemma: Rücksicht
+  target: die Rücksicht
+  sentence: Bitte nehmen Sie Rücksicht auf andere Fahrgäste.
+  sentenceTranslation: Please show consideration for other passengers.
+  acceptedAnswers:
+    - regard
+    - thoughtfulness
+    - the consideration
+    - the regard
+    - the thoughtfulness
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-370
+  level: B1
+  frequencyRank: 370
+  situation: work-study
+  cardType: cloze
+  prompt: Es ___ sich um ein Missverständnis.
+  answer: handelt
+  explanation: Sich handeln um is formal and always has es as subject.
+  lemma: sich handeln
+  target: handelt
+  sentence: Es handelt sich um ein Missverständnis.
+  sentenceTranslation: It is a misunderstanding.
+  hint: (to be about)
+  grammarTags:
+    - verb
+    - reflexive
+    - present
+- id: german-b1-371
+  level: B1
+  frequencyRank: 371
+  situation: food-dining
+  cardType: recognition
+  prompt: der Feinkostladen
+  answer: delicatessen
+  explanation: Fein is fine, Kost is food and Laden is a store.
+  lemma: Feinkostladen
+  target: der Feinkostladen
+  sentence: Der Feinkostladen verkauft italienischen Schinken.
+  sentenceTranslation: The delicatessen sells Italian ham.
+  acceptedAnswers:
+    - deli
+    - gourmet store
+    - the delicatessen
+    - the deli
+    - the gourmet store
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-372
+  level: B1
+  frequencyRank: 372
+  situation: shopping
+  cardType: cloze
+  prompt: Danke, ich möchte mich nur ___.
+  answer: umschauen
+  explanation: The perfect reply when a shop assistant offers help.
+  lemma: sich umschauen
+  target: umschauen
+  sentence: Danke, ich möchte mich nur umschauen.
+  sentenceTranslation: Thanks, I'm just looking around.
+  acceptedAnswers:
+    - umsehen
+    - umgucken
+  hint: (to look around)
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+    - infinitive
+- id: german-b1-373
+  level: B1
+  frequencyRank: 373
+  situation: greetings
+  cardType: production
+  prompt: to talk things out
+  answer: sich aussprechen
+  explanation: Without sich aussprechen means to pronounce.
+  lemma: sich aussprechen
+  target: sich aussprechen
+  sentence: Nach dem Streit sollten wir uns aussprechen.
+  sentenceTranslation: After the argument we should talk things out.
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+- id: german-b1-374
+  level: B1
+  frequencyRank: 374
+  situation: health-help
+  cardType: recognition
+  prompt: die Krankengymnastik
+  answer: physical therapy
+  explanation: Physiotherapie is the official term today.
+  lemma: Krankengymnastik
+  target: die Krankengymnastik
+  sentence: Die Krankengymnastik hilft meinem Knie.
+  sentenceTranslation: The physical therapy is helping my knee.
+  acceptedAnswers:
+    - physiotherapy
+    - the physical therapy
+    - the physiotherapy
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-375
+  level: B1
+  frequencyRank: 375
+  situation: time-numbers
+  cardType: cloze
+  prompt: Es wird ___ dunkel draußen.
+  answer: allmählich
+  explanation: Describes a slow change. Its opposite is plötzlich.
+  lemma: allmählich
+  target: allmählich
+  sentence: Es wird allmählich dunkel draußen.
+  sentenceTranslation: It's gradually getting dark outside.
+  acceptedAnswers:
+    - langsam
+  hint: (gradually)
+  grammarTags:
+    - adverb
+- id: german-b1-376
+  level: B1
+  frequencyRank: 376
+  situation: connectors
+  cardType: recognition
+  prompt: insofern
+  answer: in this respect
+  explanation: Insofern als is a formal way to say in so far as.
+  lemma: insofern
+  target: insofern
+  sentence: Sie hat Erfahrung und ist insofern besser geeignet.
+  sentenceTranslation: She has experience and is in this respect better suited.
+  acceptedAnswers:
+    - to that extent
+    - in that respect
+    - in that sense
+  grammarTags:
+    - adverb
+    - connector
+- id: german-b1-377
+  level: B1
+  frequencyRank: 377
+  situation: daily-routine
+  cardType: production
+  prompt: the neighborhood
+  answer: die Nachbarschaft
+  explanation: It means the area and the people who live there.
+  lemma: Nachbarschaft
+  target: die Nachbarschaft
+  sentence: Die Nachbarschaft ist sehr hilfsbereit.
+  sentenceTranslation: The neighborhood is very helpful.
+  hint: (the local community)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-378
+  level: B1
+  frequencyRank: 378
+  situation: work-study
+  cardType: cloze
+  prompt: Sprachen zu lernen ___ mir leicht.
+  answer: fällt
+  explanation: Leichtfallen and schwerfallen take a dative person.
+  lemma: leichtfallen
+  target: fällt
+  sentence: Sprachen zu lernen fällt mir leicht.
+  sentenceTranslation: I find learning languages easy.
+  hint: (to come easily to someone)
+  grammarTags:
+    - verb
+    - separable
+    - dative
+- id: german-b1-379
+  level: B1
+  frequencyRank: 379
+  situation: travel
+  cardType: recognition
+  prompt: der Anschluss
+  answer: connection
+  explanation: Anschluss finden also means to make friends in a new place.
+  lemma: Anschluss
+  target: der Anschluss
+  sentence: Wir haben unseren Anschluss in Frankfurt verpasst.
+  sentenceTranslation: We missed our connection in Frankfurt.
+  acceptedAnswers:
+    - connecting train
+    - connecting flight
+    - the connection
+    - the connecting train
+    - the connecting flight
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-380
+  level: B1
+  frequencyRank: 380
+  situation: time-numbers
+  cardType: production
+  prompt: the length of time
+  answer: die Dauer
+  explanation: Related to dauern. It has no everyday plural.
+  lemma: Dauer
+  target: die Dauer
+  sentence: Die Dauer hängt vom Verkehr ab.
+  sentenceTranslation: The length of time depends on the traffic.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-381
+  level: B1
+  frequencyRank: 381
+  situation: opinions
+  cardType: recognition
+  prompt: von etwas ausgehen
+  answer: to assume
+  explanation: Ich gehe davon aus, dass is I assume that.
+  lemma: von etwas ausgehen
+  target: von etwas ausgehen
+  sentence: Davon können wir leider nicht ausgehen.
+  sentenceTranslation: Unfortunately we can't assume that.
+  acceptedAnswers:
+    - to assume something
+    - to presume
+    - assume
+    - assume something
+    - presume
+  grammarTags:
+    - verb
+    - separable
+    - dative
+- id: german-b1-382
+  level: B1
+  frequencyRank: 382
+  situation: food-dining
+  cardType: cloze
+  prompt: Danke, das ___ mir, ich bin satt.
+  answer: reicht
+  explanation: It also means to pass, as in reich mir bitte das Salz.
+  lemma: reichen
+  target: reicht
+  sentence: Danke, das reicht mir, ich bin satt.
+  sentenceTranslation: Thanks, that's enough for me, I'm full.
+  acceptedAnswers:
+    - genügt
+  hint: (to be enough)
+  grammarTags:
+    - verb
+    - present
+- id: german-b1-383
+  level: B1
+  frequencyRank: 383
+  situation: shopping
+  cardType: production
+  prompt: the shipping costs
+  answer: die Versandkosten
+  explanation: Versandkostenfrei means free shipping.
+  lemma: Versandkosten
+  target: die Versandkosten
+  sentence: Die Versandkosten übernimmt der Verkäufer.
+  sentenceTranslation: The seller covers the shipping costs.
+  grammarTags:
+    - noun
+    - plural
+- id: german-b1-384
+  level: B1
+  frequencyRank: 384
+  situation: daily-routine
+  cardType: recognition
+  prompt: der Stromausfall
+  answer: power outage
+  explanation: Strom is electricity and Ausfall is a failure.
+  lemma: Stromausfall
+  target: der Stromausfall
+  sentence: Gestern gab es einen kurzen Stromausfall.
+  sentenceTranslation: There was a short power outage yesterday.
+  acceptedAnswers:
+    - power cut
+    - blackout
+    - power failure
+    - the power outage
+    - the power cut
+    - the blackout
+    - the power failure
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: german-b1-385
+  level: B1
+  frequencyRank: 385
+  situation: greetings
+  cardType: cloze
+  prompt: Unsere Kinder haben sich schnell ___.
+  answer: angefreundet
+  explanation: Sich anfreunden mit takes the dative.
+  lemma: sich anfreunden
+  target: angefreundet
+  sentence: Unsere Kinder haben sich schnell angefreundet.
+  sentenceTranslation: Our children quickly became friends.
+  hint: (to make friends)
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+    - participle
+- id: german-b1-386
+  level: B1
+  frequencyRank: 386
+  situation: health-help
+  cardType: production
+  prompt: the diet, the way you eat
+  answer: die Ernährung
+  explanation: Slimming down on purpose is eine Diät.
+  lemma: Ernährung
+  target: die Ernährung
+  sentence: Eine gesunde Ernährung ist nicht teuer.
+  sentenceTranslation: A healthy diet is not expensive.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-387
+  level: B1
+  frequencyRank: 387
+  situation: time-numbers
+  cardType: recognition
+  prompt: im Voraus
+  answer: in advance
+  explanation: A typical closing line in emails.
+  lemma: im Voraus
+  target: im Voraus
+  sentence: Vielen Dank im Voraus für Ihre Mühe.
+  sentenceTranslation: Thank you in advance for your trouble.
+  acceptedAnswers:
+    - ahead of time
+    - beforehand
+  grammarTags:
+    - phrase
+- id: german-b1-388
+  level: B1
+  frequencyRank: 388
+  situation: connectors
+  cardType: cloze
+  prompt: Die Wohnung ist ___ teuer, aber sehr schön.
+  answer: zwar
+  explanation: Zwar announces that an aber is coming.
+  lemma: zwar
+  target: zwar
+  sentence: Die Wohnung ist zwar teuer, aber sehr schön.
+  sentenceTranslation: The apartment is admittedly expensive, but very nice.
+  hint: (admittedly)
+  grammarTags:
+    - adverb
+    - connector
+- id: german-b1-389
+  level: B1
+  frequencyRank: 389
+  situation: shopping
+  cardType: recognition
+  prompt: die Kleinanzeige
+  answer: classified ad
+  explanation: Many Germans sell used things online this way.
+  lemma: Kleinanzeige
+  target: die Kleinanzeige
+  sentence: Das Sofa habe ich über eine Kleinanzeige gefunden.
+  sentenceTranslation: I found the sofa through a classified ad.
+  acceptedAnswers:
+    - small ad
+    - classified advertisement
+    - the classified ad
+    - the small ad
+    - the classified advertisement
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-390
+  level: B1
+  frequencyRank: 390
+  situation: food-dining
+  cardType: production
+  prompt: to eat, to have a certain diet
+  answer: sich ernähren
+  explanation: Describes eating habits, not a single meal.
+  lemma: sich ernähren
+  target: sich ernähren
+  sentence: Viele junge Leute wollen sich vegan ernähren.
+  sentenceTranslation: Many young people want to eat a vegan diet.
+  grammarTags:
+    - verb
+    - reflexive
+- id: german-b1-391
+  level: B1
+  frequencyRank: 391
+  situation: health-help
+  cardType: cloze
+  prompt: Ich habe mich bei meinem Sohn ___.
+  answer: angesteckt
+  explanation: Bei plus dative names the person you caught it from.
+  lemma: sich anstecken
+  target: angesteckt
+  sentence: Ich habe mich bei meinem Sohn angesteckt.
+  sentenceTranslation: I caught it from my son.
+  acceptedAnswers:
+    - infiziert
+  hint: (to catch an infection)
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+    - participle
+- id: german-b1-392
+  level: B1
+  frequencyRank: 392
+  situation: greetings
+  cardType: recognition
+  prompt: der Kumpel
+  answer: buddy
+  explanation: Casual and usually male. Miners also call each other this.
+  lemma: Kumpel
+  target: der Kumpel
+  sentence: Mein Kumpel hilft mir beim Umzug.
+  sentenceTranslation: My buddy is helping me with the move.
+  acceptedAnswers:
+    - mate
+    - pal
+    - friend
+    - the buddy
+    - the mate
+    - the pal
+    - the friend
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - informal
+- id: german-b1-393
+  level: B1
+  frequencyRank: 393
+  situation: connectors
+  cardType: production
+  prompt: consequently
+  answer: infolgedessen
+  explanation: Formal. In speech deshalb is much more natural.
+  lemma: infolgedessen
+  target: infolgedessen
+  sentence: Es regnete tagelang, infolgedessen stieg der Fluss.
+  sentenceTranslation: It rained for days, consequently the river rose.
+  acceptedAnswers:
+    - folglich
+    - demzufolge
+    - demnach
+  hint: (formal)
+  grammarTags:
+    - adverb
+    - connector
+- id: german-b1-394
+  level: B1
+  frequencyRank: 394
+  situation: work-study
+  cardType: recognition
+  prompt: die Vereinbarung
+  answer: agreement
+  explanation: Termine nach Vereinbarung means by appointment.
+  lemma: Vereinbarung
+  target: die Vereinbarung
+  sentence: Laut Vereinbarung arbeite ich freitags zu Hause.
+  sentenceTranslation: According to the agreement I work from home on Fridays.
+  acceptedAnswers:
+    - arrangement
+    - the agreement
+    - the arrangement
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-395
+  level: B1
+  frequencyRank: 395
+  situation: opinions
+  cardType: cloze
+  prompt: Ich will mich nicht ___, aber das ist gefährlich.
+  answer: einmischen
+  explanation: Sich einmischen in takes the accusative.
+  lemma: sich einmischen
+  target: einmischen
+  sentence: Ich will mich nicht einmischen, aber das ist gefährlich.
+  sentenceTranslation: I don't want to interfere, but that is dangerous.
+  hint: (to interfere)
+  grammarTags:
+    - verb
+    - reflexive
+    - separable
+    - infinitive
+- id: german-b1-396
+  level: B1
+  frequencyRank: 396
+  situation: travel
+  cardType: production
+  prompt: the documents, paperwork
+  answer: die Unterlagen
+  explanation: Personal papers are also called die Papiere.
+  lemma: Unterlagen
+  target: die Unterlagen
+  sentence: Die Unterlagen liegen schon im Koffer.
+  sentenceTranslation: The documents are already in the suitcase.
+  acceptedAnswers:
+    - die Dokumente
+    - die Papiere
+  grammarTags:
+    - noun
+    - plural
+- id: german-b1-397
+  level: B1
+  frequencyRank: 397
+  situation: daily-routine
+  cardType: recognition
+  prompt: auskommen
+  answer: to get by
+  explanation: With people it means to get along, as in gut miteinander auskommen.
+  lemma: auskommen
+  target: auskommen
+  sentence: Mit dem Geld kann ich gut auskommen.
+  sentenceTranslation: I can get by well on that money.
+  acceptedAnswers:
+    - to manage
+    - to get along
+    - to make do
+    - get by
+    - manage
+    - get along
+    - make do
+  grammarTags:
+    - verb
+    - separable
+- id: german-b1-398
+  level: B1
+  frequencyRank: 398
+  situation: time-numbers
+  cardType: cloze
+  prompt: Der Kurs findet ___ am Dienstag statt.
+  answer: jeweils
+  explanation: It signals that the same applies each time or to each one.
+  lemma: jeweils
+  target: jeweils
+  sentence: Der Kurs findet jeweils am Dienstag statt.
+  sentenceTranslation: The course takes place every Tuesday.
+  acceptedAnswers:
+    - immer
+  hint: (each time)
+  grammarTags:
+    - adverb
+- id: german-b1-399
+  level: B1
+  frequencyRank: 399
+  situation: food-dining
+  cardType: production
+  prompt: the starter
+  answer: die Vorspeise
+  explanation: Then come die Hauptspeise and die Nachspeise.
+  lemma: Vorspeise
+  target: die Vorspeise
+  sentence: Als Vorspeise nehme ich die Tomatensuppe.
+  sentenceTranslation: As a starter I'll have the tomato soup.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: german-b1-400
+  level: B1
+  frequencyRank: 400
+  situation: opinions
+  cardType: recognition
+  prompt: das leuchtet mir ein
+  answer: that makes sense to me
+  explanation: From einleuchten, to be clear or plausible.
+  lemma: das leuchtet mir ein
+  target: das leuchtet mir ein
+  sentence: Stimmt, das leuchtet mir ein.
+  sentenceTranslation: True, that makes sense to me.
+  acceptedAnswers:
+    - that makes sense
+    - I can see that
+  grammarTags:
+    - phrase
+    - dative
