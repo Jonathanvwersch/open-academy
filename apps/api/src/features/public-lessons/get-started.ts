@@ -45,6 +45,11 @@ export function getStartedInstruction(connected: boolean) {
 export function getStartedScript(connected: boolean) {
   return [
     learningRoutes(connected),
+    ...(connected
+      ? [
+          'Use save_review_items for concrete phrases, vocabulary, formulas or facts instead of handoff notes.',
+        ]
+      : []),
     diagnosticStart,
     'Show the initial map and let the learner change the proposed starting skill. Use built-in choice controls when available.',
     teachingLoop,

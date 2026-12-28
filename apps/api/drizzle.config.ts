@@ -5,6 +5,7 @@ export default defineConfig({
   schema: [
     repositoryPath('apps/api/src/db/schema.ts'),
     repositoryPath('apps/api/src/db/request-budget-schema.ts'),
+    repositoryPath('apps/api/src/db/review-item-schema.ts'),
   ],
   out: './drizzle',
   dialect: 'postgresql',

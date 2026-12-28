@@ -9,6 +9,7 @@ import { applyEmptyReviewsGuidance } from './empty-reviews.js';
 import { chooseActiveCourse, courseSelectionResult } from './next-lesson-handoff.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
 import { registerQuizTools } from './quiz-tools.js';
+import { isReviewItem, saveReviewItems } from './review-items.js';
 import { reviewStatus } from './session-question-turn.js';
 import { presentSkillMapResult } from './skill-map-mcp.js';
 import { nextActivity, type StudyAccess } from './study-activity.js';
@@ -43,6 +44,18 @@ function withAdvanceNext(result: EngineResult): EngineResult {
 export function registerStudyTools(server: McpServer, access: StudyAccess) {
   const tool = studyTool(server, access);
   registerQuizTools(tool);
+  tool(
+    'save_review_items',
+    'Save review items',
+    'Use when saving phrases, vocabulary, formulas or facts for spaced review. Returns the number saved and first due date tomorrow. Do not use when saving tutoring notes.',
+    saveReviewItems,
+    write,
+    async (_, args) =>
+      access.reviewItems?.save(args) ?? {
+        status: 409,
+        body: { error: 'Review storage is unavailable.' },
+      },
+  );
   tool(
     'choose_active_course',
     'Choose the active course',
@@ -256,7 +269,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     'Use when refreshing a review card. Returns the current question or review status. Do not use when starting a session.',
     z.strictObject(activity),
     read,
-    reviewStatus,
+    async (l, args) => (await access.reviewItems?.status(args)) ?? reviewStatus(l, args),
   );
   tool(
     'submit_answer',
@@ -277,7 +290,10 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
         .describe('Only after explicit approval to act on a held lesson check.'),
     }),
     update,
-    (l, a) => submit(l, a.target, a.answer, a.confirmed, a.dontRemember),
+    (l, a) =>
+      access.reviewItems && a.target.kind === 'exercise' && isReviewItem(a.target.exerciseId)
+        ? access.reviewItems.submit(a.target, a.answer, a.dontRemember)
+        : submit(l, a.target, a.answer, a.confirmed, a.dontRemember),
   );
   tool(
     'advance_activity',

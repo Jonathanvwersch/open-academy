@@ -39,6 +39,15 @@ export function skillReviewFields(result: EngineResult | undefined, body: Record
 
 type DueLesson = { id: string; title: string; dueAt: string };
 
+export function savedReviewHandoff(conceptId: string) {
+  return {
+    next: 'get_next_activity',
+    arguments: { reviewNow: true, reviewTopicId: conceptId },
+    nextStep:
+      'Use get_next_activity with the returned arguments for a saved review. During a pause, wait for an explicit request.',
+  };
+}
+
 export function earliestReview(
   body: unknown,
   lessons: DueLesson[] = [],
@@ -58,6 +67,8 @@ export function earliestReview(
   if (!first || (skills.dueOn && skills.dueOn <= localDateKey(new Date(first.dueAt), timeZone))) {
     return skills.handoff;
   }
+  if ('conceptId' in first && first.kinds?.includes('recall'))
+    return savedReviewHandoff(first.conceptId);
   const title = first.title.replace(/[:—]/g, ' ');
   if ('id' in first) {
     return {

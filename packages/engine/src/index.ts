@@ -41,7 +41,7 @@ export type {
 } from './engine/create-engine.js';
 export { createEngine } from './engine/create-engine.js';
 export { gradeExercise } from './lessons/grading/index.js';
-export { ACTIVITY_XP_SCALE, localDateKey } from './progress/xp.js';
+export { ACTIVITY_XP_SCALE, localDateDifference, localDateKey } from './progress/xp.js';
 export { presentSkillDiagnostic, relinkSkillDiagnostic } from './skills/commands.js';
 export { memoryStore } from './store/memory-store.js';
 export { sanitizePageContent } from './tutor/page-context.js';

@@ -16,7 +16,7 @@ import {
   recommendedCatalogCourse,
 } from './next-lesson-handoff.js';
 import type { StudyAccess } from './study-activity.js';
-import { planNextStep, reviewsNextStep } from './study-reviews.js';
+import { mergeReviewItems, planNextStep, reviewsNextStep } from './study-reviews.js';
 
 export type ProgressStatus = 'not_started' | 'enrolled' | 'active' | 'paused' | 'completed';
 type Suggestion = { id: string; title: string; reason: string };
@@ -122,10 +122,11 @@ export async function presentCourseProgress(
   };
 }
 
+type ReviewAccess = Pick<StudyAccess, 'duePrivateLessons' | 'timeZone' | 'reviewItems'>;
 export async function presentStudyProgress(
   learner: EngineLearner,
   view: StudyView,
-  access: Pick<StudyAccess, 'duePrivateLessons' | 'timeZone'> = {},
+  access: ReviewAccess = {},
 ): Promise<EngineResult> {
   if (view === 'courses') return presentCourseProgress(learner);
   if (view === 'plan' || view === 'reviews') {
@@ -159,21 +160,24 @@ const genericNextStep = {
 async function presentReviewCount(
   learner: Pick<EngineLearner, 'today' | 'reviews' | 'dueReviewCount' | 'course'>,
   view: 'plan' | 'reviews',
-  { duePrivateLessons, timeZone }: Pick<StudyAccess, 'duePrivateLessons' | 'timeZone'>,
+  { duePrivateLessons, timeZone, reviewItems }: ReviewAccess,
 ) {
-  const [result, due, privateLessons] = await Promise.all([
+  const [result, due, privateLessons, items] = await Promise.all([
     view === 'plan' ? learner.today() : learner.reviews(),
     learner.dueReviewCount().catch(() => undefined),
     duePrivateLessons?.(),
+    reviewItems?.topics(),
   ]);
   if (result.status >= 400 || !isRecord(result.body)) return result;
-  const count = due ? dueNow(due) : undefined;
-  const skills = skillReviewFields(due, result.body);
+  const saved = mergeReviewItems(result.body, items);
+  const count =
+    due && due.status < 400 && isRecord(due.body) ? numberField(due.body, 'dueNow') : undefined;
+  const skills = skillReviewFields(due, saved.body);
   const privateCount = privateLessons?.length ?? 0;
+  const extra = privateCount + skills.count + saved.count;
   const privateField = privateLessons ? { privateLessons } : {};
   if (view === 'plan') {
-    const dueReviews =
-      (count ?? numberField(result.body, 'dueReviews') ?? 0) + privateCount + skills.count;
+    const dueReviews = (count ?? numberField(result.body, 'dueReviews') ?? 0) + extra;
     const body = { ...result.body, dueReviews, ...privateField, ...skills.fields };
     const plan = body as unknown as TodayPayload;
     const courseId = currentCourseId(plan) ?? plan.studyCourses?.[0]?.id;
@@ -185,20 +189,20 @@ async function presentReviewCount(
       body: {
         ...body,
         nextStep: planNextStep(plan, privateCount),
-        ...(!plan.activeSessionId && skills.handoff
-          ? skills.handoff
+        ...(!plan.activeSessionId && (saved.handoff || skills.handoff)
+          ? (saved.handoff ?? skills.handoff)
           : nextLesson
             ? planStudyHandoff(nextLesson)
             : {}),
       },
     };
   }
-  const dueCount = (count ?? numberField(result.body, 'dueNow') ?? 0) + privateCount + skills.count;
-  const review = earliestReview(result.body, privateLessons, skills, timeZone);
+  const dueCount = (count ?? numberField(result.body, 'dueNow') ?? 0) + extra;
+  const review = earliestReview(saved.body, privateLessons, skills, timeZone);
   return {
     ...result,
     body: {
-      ...result.body,
+      ...saved.body,
       dueNow: dueCount,
       ...privateField,
       ...skills.fields,
@@ -481,12 +485,6 @@ function skillsNextStep(result: EngineResult) {
 function withNextStep(result: EngineResult, nextStep: string): EngineResult {
   if (result.status >= 400 || !isRecord(result.body)) return result;
   return { ...result, body: { ...result.body, nextStep } };
-}
-
-function dueNow(result: EngineResult) {
-  return result.status < 400 && isRecord(result.body)
-    ? numberField(result.body, 'dueNow')
-    : undefined;
 }
 
 function numberField(body: object, key: string) {
