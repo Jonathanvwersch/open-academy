@@ -111,6 +111,11 @@ test('batch validation and skill links are scoped to the learner', async () => {
       probes: [{ skillIds: ['greet'], demonstrates: 1, result: 'unknown', help: 'none' }],
     });
     const linked = { ...phrase, topic, diagnosticId, skillId: 'greet' };
+    const missingMap = await call(client, 'save_review_items', {
+      items: [phrase, { ...phrase, topic, skillId: 'greet' }],
+    });
+    expect(missingMap.isError).toBe(true);
+    expect(JSON.stringify(missingMap.content)).toContain('diagnosticId');
     expect((await call(other, 'save_review_items', { items: [linked] })).isError).toBe(true);
     expect(
       (

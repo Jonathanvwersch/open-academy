@@ -14,20 +14,25 @@ import { diagnosticRuns, reviewCards, reviewLogs } from '../../db/schema.js';
 import { cardReply } from './tutoring.js';
 
 const field = (max: number) => z.string().trim().min(1).max(max);
-const item = z.strictObject({
-  prompt: field(1000),
-  answer: field(1000),
-  explanation: field(2000).optional(),
-  topic: field(200).optional(),
-  diagnosticId: z.uuid().optional(),
-  skillId: field(256).optional(),
-});
+const item = z
+  .strictObject({
+    prompt: field(1000),
+    answer: field(1000),
+    explanation: field(2000).optional(),
+    topic: field(200).optional(),
+    diagnosticId: z.uuid().optional(),
+    skillId: field(256).optional(),
+  })
+  .refine(({ skillId, diagnosticId }) => !skillId || !!diagnosticId, {
+    path: ['diagnosticId'],
+    message: 'Include diagnosticId when linking a skill.',
+  });
 export const saveReviewItems = z.strictObject({
   items: z
     .array(item)
     .min(1)
     .max(10)
-    .describe('One to ten short prompts with exact answers and optional skill links.'),
+    .describe('One to ten prompts with exact answers. Include diagnosticId with skillId.'),
 });
 
 // The course planner only schedules known curriculum concepts. A unique ID keeps
