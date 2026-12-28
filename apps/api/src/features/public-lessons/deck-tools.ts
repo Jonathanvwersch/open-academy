@@ -17,7 +17,7 @@ export function registerDeckTools(tool: ReturnType<typeof studyTool>, access: St
   tool(
     'start_deck',
     'Start a flashcard deck',
-    'Use when a signed-in learner chooses a catalog deck. Returns the current level and unlocked count. Do not use when creating a custom deck. Use save_review_items with deckTitle.',
+    'Use when a signed-in learner chooses a catalog deck. Returns the saved starting level and situation, current level and unlocked count. A different selection returns a conflict with the saved settings. Do not use when creating a custom deck. Use save_review_items with deckTitle.',
     startDeck,
     idempotentWrite,
     async (_, args) => decks?.start(args) ?? unavailable,
@@ -25,7 +25,7 @@ export function registerDeckTools(tool: ReturnType<typeof studyTool>, access: St
   tool(
     'export_deck_anki',
     'Export a deck for Anki',
-    'Use when a signed-in learner requests an Anki export. Returns the title, card count and tab-separated text with cloze markup, explanations, hints, readings, sentences, translations and nested tags. Includes locked cards in the selected levels and situation. Do not use when reviewing cards.',
+    'Use when a signed-in learner requests an Anki export. Returns the title, card count and tab-separated text with Basic and Cloze note types, cloze markup, explanations, hints, readings, sentences, translations and nested tags. Includes locked cards in the selected levels and situation. Do not use when reviewing cards.',
     z.strictObject({ deckId }),
     read,
     async (_, { deckId }) => decks?.exportAnki(deckId) ?? unavailable,

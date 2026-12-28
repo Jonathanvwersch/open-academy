@@ -62,7 +62,13 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
     const start = () =>
       data(client, 'start_deck', { deckId, startLevel: 'A2', situation: 'travel' });
     const [first, retry] = await Promise.all([start(), start()]);
-    expect(first).toEqual({ deckId, unlocked: 10, currentLevel: 'A2' });
+    expect(first).toEqual({
+      deckId,
+      unlocked: 10,
+      currentLevel: 'A2',
+      startLevel: 'A2',
+      situation: 'travel',
+    });
     expect(retry).toEqual(first);
     expect(await list()).toMatchObject([
       { started: true, unlocked: 10, total: 13, due: 10, mastered: 0 },
@@ -82,11 +88,12 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
     await data(client, 'save_review_items', { deckId, items });
     const exported = await data(client, 'export_deck_anki', { deckId });
     expect(exported.cardCount).toBe(14);
-    expect(exported.tsv.split('\n').slice(0, 4)).toEqual([
+    expect(exported.tsv.split('\n').slice(0, 5)).toEqual([
       '#separator:tab',
       '#html:false',
       '#tags column:8',
-      '#columns:Front\tBack\tExplanation\tHint\tReading\tSentence\tSentenceTranslation\tTags',
+      '#notetype column:9',
+      '#columns:Front\tBack\tExplanation\tHint\tReading\tSentence\tSentenceTranslation\tTags\tNoteType',
     ]);
     expect(exported.tsv).toContain('level::B1 situation::travel type::cloze source::catalog');
     expect(exported.tsv).toContain('{{c1::Here}} Where is stop B1 number 2?');
@@ -100,10 +107,13 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
         '"Here is the right stop."',
         '"This is the right stop."',
         'level::A2 situation::travel type::cloze source::catalog',
+        'Cloze',
       ].join('\t'),
     );
     expect(exported.tsv).not.toMatch(/A1|greetings/);
-    expect(exported.tsv).toContain('"Say ""hi"" now"\t"Hello there"\t\t\t\t\t\tsource::custom');
+    expect(exported.tsv).toContain(
+      '"Say ""hi"" now"\t"Hello there"\t\t\t\t\t\tsource::custom\tBasic',
+    );
     for (let i = 0; i < 10; i++) {
       const turn = await next({ deckId, level: 'A2', situation: 'travel' });
       expect(turn.question.prompt).toContain('A2');
@@ -148,8 +158,8 @@ test('custom decks reuse titles, isolate receipts and export only owned cards', 
     expect((await call(other, 'save_review_items', { ...ref, items })).isError).toBe(true);
     const result = await data(client, 'export_deck_anki', ref);
     expect(result).toMatchObject({ title: 'My phrases', cardCount: 2 });
-    expect(result.tsv.split('\n').slice(4)).toEqual(
-      Array(2).fill('"Say ""hi"" now"\t"Hello there"\t\t\t\t\t\tsource::custom'),
+    expect(result.tsv.split('\n').slice(5)).toEqual(
+      Array(2).fill('"Say ""hi"" now"\t"Hello there"\t\t\t\t\t\tsource::custom\tBasic'),
     );
   } finally {
     await client.close();
@@ -157,7 +167,7 @@ test('custom decks reuse titles, isolate receipts and export only owned cards', 
   }
 });
 
-test('custom cards persist details for grading and safe eight-column export', async () => {
+test('custom cards persist details for grading and safe Anki export', async () => {
   const client = await signed(server([]));
   try {
     const card = {
@@ -183,7 +193,7 @@ test('custom cards persist details for grading and safe eight-column export', as
     const [saved] = await db.select().from(reviewItems).where(eq(reviewItems.deckId, deckId));
     expect(saved).toMatchObject(card);
     const result = await data(client, 'export_deck_anki', { deckId });
-    expect(result.tsv.split('\n').slice(4)).toEqual([
+    expect(result.tsv.split('\n').slice(5)).toEqual([
       [
         '"Open {{c1::the window::(noun)}}"',
         '"the window"',
@@ -193,6 +203,7 @@ test('custom cards persist details for grading and safe eight-column export', as
         '"Please open the window."',
         '"Abra a janela, por favor."',
         'level::A1 situation::daily-routine type::cloze source::custom',
+        'Cloze',
       ].join('\t'),
     ]);
     await db.update(reviewCards).set({ dueAt: new Date() }).where(eq(reviewCards.id, saved.cardId));
@@ -251,6 +262,78 @@ test('explicit review filters leave an active timed quiz available for unfiltere
       quizId: run.id,
       quiz: { deadline: run.deadline.toISOString() },
     });
+  } finally {
+    await client.close();
+  }
+});
+
+test('mixed exports assign the matching Anki note type to every row', async () => {
+  const client = await signed(server());
+  try {
+    await data(client, 'start_deck', { deckId });
+    const { tsv, cardCount } = await data(client, 'export_deck_anki', { deckId });
+    const rows = (tsv as string).split('\n').slice(5);
+    expect(rows).toHaveLength(cardCount);
+    const types = new Set<string>();
+    for (const row of rows) {
+      const cells = row.split('\t');
+      expect(cells).toHaveLength(9);
+      const type = cells[7].match(/type::(\w+)/)?.[1];
+      if (!type) throw new Error('Missing card type');
+      types.add(type);
+      expect(cells[8]).toBe(type === 'cloze' ? 'Cloze' : 'Basic');
+      expect(cells[0].includes('{{c1::')).toBe(type === 'cloze');
+    }
+    expect(types).toEqual(new Set(['cloze', 'recognition', 'production']));
+  } finally {
+    await client.close();
+  }
+});
+
+test('missing catalog prevents exporting only the unlocked subset', async () => {
+  const catalog = [...decks];
+  const client = await signed(server(catalog));
+  try {
+    expect((await data(client, 'start_deck', { deckId })).unlocked).toBe(10);
+    catalog.length = 0;
+    const result = await call(client, 'export_deck_anki', { deckId });
+    expect(result.isError).toBe(true);
+    expect(JSON.stringify(result.content)).toContain('catalog deck is unavailable');
+    expect(JSON.stringify(result.content)).not.toContain('tsv');
+  } finally {
+    await client.close();
+  }
+});
+
+test('racing selections report the winner and reject conflicting retries', async () => {
+  const client = await signed(server());
+  try {
+    const selections = [
+      { deckId, startLevel: 'A2', situation: 'travel' },
+      { deckId, startLevel: 'B1' },
+    ];
+    const results = await Promise.all(selections.map((args) => call(client, 'start_deck', args)));
+    expect(results.filter((result) => result.isError)).toHaveLength(1);
+    const winner = results.findIndex((result) => !result.isError);
+    const args = selections[winner];
+    const effective = { ...args, situation: args.situation ?? null };
+    const saved = await data(client, 'start_deck', args);
+    expect(saved).toMatchObject(effective);
+    expect(results[winner].structuredContent).toEqual({ data: saved });
+    const conflict = results[1 - winner];
+    expect(JSON.parse((conflict.content as { text: string }[])[0].text)).toMatchObject({
+      ...effective,
+      error: expect.stringContaining('different selection'),
+    });
+    for (const change of [
+      { startLevel: 'A1' },
+      { situation: args.situation ? undefined : 'travel' },
+    ]) {
+      expect((await call(client, 'start_deck', { ...args, ...change })).isError).toBe(true);
+    }
+    expect((await data(client, 'list_decks')).decks).toMatchObject([
+      { ...effective, unlocked: saved.unlocked },
+    ]);
   } finally {
     await client.close();
   }

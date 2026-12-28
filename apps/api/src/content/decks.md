@@ -84,8 +84,27 @@ and export. Ten catalog cards become due immediately. Reviewing every active car
 unlocks the next batch. A card counts toward mastery when its latest answer was correct.
 Custom additions are due the next day and never block the next catalog batch.
 
-Anki TSV columns are `Front`, `Back`, `Explanation`, `Hint`, `Reading`, `Sentence`,
+Starting a deck returns the effective `startLevel` and `situation` alongside the current
+level and unlocked count. Omission selects the first declared level and all situations
+(`null`). The first saved selection wins. Repeating it succeeds. A conflicting request
+returns an error with the saved selection and leaves the subscription unchanged.
+If the catalog deck is unavailable, export fails because unlocked cards alone may be incomplete.
+
+### Import into Anki
+
+Save the returned TSV as UTF-8 text and choose File > Import in Anki. Keep the header
+lines and select the destination deck. Use an importer that supports the
+[Anki note type column](https://docs.ankiweb.net/importing/text-files.html#notetype-column).
+Ensure your collection has note types named `Basic` and `Cloze`. If your names differ,
+replace those names in column nine before importing.
+
+The first eight TSV columns are `Front`, `Back`, `Explanation`, `Hint`, `Reading`, `Sentence`,
 `SentenceTranslation` and `Tags`. Missing values leave empty cells. Column eight contains
 tags such as `level::A1 situation::daily-routine type::cloze source::catalog`.
 Cloze fronts replace the blank with `{{c1::answer::hint}}` or `{{c1::answer}}`.
-Map cloze fronts to the Text field of a Cloze note type when importing into Anki.
+The `#notetype column:9` directive uses the final `NoteType` column to import cloze
+rows as `Cloze` and all other rows as `Basic` in the same file. Check both types in
+the preview. Anki maps regular fields by position. Front becomes Front or Text,
+and Back becomes Back or Back Extra. To retain columns three through seven in Anki,
+add those five fields in order to both note types before importing. Include them
+in your templates if you want to display them during review.

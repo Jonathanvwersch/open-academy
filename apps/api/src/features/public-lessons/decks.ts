@@ -42,7 +42,13 @@ export const deckOutputs = {
       }),
     ),
   }),
-  start_deck: z.object({ deckId: z.string(), unlocked: z.number(), currentLevel: level }),
+  start_deck: z.object({
+    deckId: z.string(),
+    startLevel: level,
+    situation: situation.nullable(),
+    unlocked: z.number(),
+    currentLevel: level,
+  }),
   export_deck_anki: z.object({ title: z.string(), cardCount: z.number(), tsv: z.string() }),
 };
 export const signIn = {
@@ -109,6 +115,7 @@ function anki(title: string, items: Item[]) {
     'Sentence',
     'SentenceTranslation',
     'Tags',
+    'NoteType',
   ];
   const lines = items.map((item) => {
     const tags = [
@@ -135,6 +142,7 @@ function anki(title: string, items: Item[]) {
       field(item.sentence),
       field(item.sentenceTranslation),
       tags,
+      item.cardType === 'cloze' ? 'Cloze' : 'Basic',
     ].join('\t');
   });
   return ok({
@@ -143,7 +151,8 @@ function anki(title: string, items: Item[]) {
     tsv: [
       '#separator:tab',
       '#html:false',
-      `#tags column:${columns.length}`,
+      '#tags column:8',
+      '#notetype column:9',
       `#columns:${columns.join('\t')}`,
       ...lines,
     ].join('\n'),
@@ -302,33 +311,52 @@ export function learnerDecks(
     const info = find(deckId);
     if (!info) return missingDeck;
     const initial = startLevel ?? info.levels[0];
+    const requested = { startLevel: initial, situation: situation ?? null };
+    if (!info.levels.includes(initial) || !selected(requested, info).length)
+      return {
+        status: 400 as const,
+        body: { error: 'Choose a level and situation with available cards.' },
+      };
     return db.transaction(async (tx) => {
-      let deck = await lookup(tx, deckId);
-      if (!deck) {
-        const values = {
+      // The unique learner and catalog pair decides which concurrent selection wins.
+      const [created] = await tx
+        .insert(userDecks)
+        .values({
           userId,
           catalogId: deckId,
           title: info.title,
-          startLevel: initial,
           currentLevel: initial,
-          situation: situation ?? null,
+          ...requested,
+        })
+        .onConflictDoNothing()
+        .returning();
+      const deck = created ?? (await lookup(tx, deckId));
+      const effective = { deckId, startLevel: deck.startLevel, situation: deck.situation };
+      if (deck.startLevel !== initial || deck.situation !== requested.situation)
+        return {
+          status: 409 as const,
+          body: {
+            error:
+              'This deck already uses a different selection. Your saved settings are unchanged.',
+            ...effective,
+          },
         };
-        if (!info.levels.includes(initial) || !selected(values, info).length)
-          return {
-            status: 400 as const,
-            body: { error: 'Choose a level and situation with available cards.' },
-          };
-        await tx.insert(userDecks).values(values).onConflictDoNothing();
-        deck = await lookup(tx, deckId);
-      }
       const updated = await advance(tx, deck.id, clock());
-      return ok({ deckId, unlocked: updated?.unlocked, currentLevel: updated?.currentLevel });
+      return ok({ ...effective, unlocked: updated?.unlocked, currentLevel: updated?.currentLevel });
     });
   }
   async function exportAnki(id: string) {
     if (!signedIn) return signIn;
     const deck = await lookup(db, id);
     if (!deck) return missingDeck;
+    const info = deck.catalogId ? find(deck.catalogId) : undefined;
+    if (deck.catalogId && !info)
+      return {
+        status: 409 as const,
+        body: {
+          error: 'The catalog deck is unavailable. A complete Anki export cannot be created.',
+        },
+      };
     const saved = await db
       .select({ item: reviewItems })
       .from(reviewItems)
@@ -336,10 +364,10 @@ export function learnerDecks(
       .where(and(eq(reviewItems.deckId, deck.id), eq(reviewCards.userId, userId)))
       .orderBy(reviewItems.cardId);
     const items: Item[] = saved.map((row) => row.item);
-    if (deck.catalogId) {
+    if (info) {
       const remaining = locked(
         deck,
-        find(deck.catalogId),
+        info,
         saved.map((row) => row.item.catalogCardId),
       );
       for (const card of remaining) items.push({ ...card, source: 'catalog' });
