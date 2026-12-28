@@ -264,8 +264,8 @@ export function LoginPage() {
             >
               <div
                 ref={button}
-                inert={busy}
-                style={{ visibility: busy ? 'hidden' : undefined }}
+                inert={busy || !googleReady}
+                style={{ visibility: busy || !googleReady ? 'hidden' : undefined }}
                 hidden={!auth?.googleSignIn || isError || Boolean(error)}
                 className="col-start-1 row-start-1"
               />
