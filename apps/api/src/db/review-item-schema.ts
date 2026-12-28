@@ -1,5 +1,5 @@
-import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
-import { diagnosticRuns, reviewCards } from './schema.js';
+import { pgTable, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { diagnosticRuns, reviewCards, users } from './schema.js';
 
 export const reviewItems = pgTable('review_items', {
   cardId: uuid('card_id')
@@ -13,3 +13,16 @@ export const reviewItems = pgTable('review_items', {
   diagnosticId: uuid('diagnostic_id').references(() => diagnosticRuns.id, { onDelete: 'set null' }),
   skillId: text('skill_id'),
 });
+
+export const reviewItemReceipts = pgTable(
+  'review_item_receipts',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    creationId: uuid('creation_id').notNull(),
+    digest: text('digest').notNull(),
+    dueAt: timestamp('due_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.creationId] })],
+);

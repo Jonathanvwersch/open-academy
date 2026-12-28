@@ -153,7 +153,7 @@ export async function nextActivity(
     return quiz.status >= 400 ? quiz : ok({ stage: 'timed_quiz', quizId, quiz: quiz.body });
   }
   if (reviewNow || selectedSessionId) {
-    const saved = await access.reviewItems?.next(selectedSessionId, reviewTopicId);
+    const saved = await access.reviewItems?.next(selectedSessionId, reviewTopicId, reviewNow);
     if (saved) return saved;
   }
   const started = reviewNow

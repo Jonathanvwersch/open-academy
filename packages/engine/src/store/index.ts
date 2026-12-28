@@ -12,6 +12,7 @@ export type { MasteryRecord, MasteryState } from '../memory/types.js';
 export { initialMastery } from '../memory/types.js';
 export { MULTISTEP_REPEAT_DAYS } from '../planner/config.js';
 export type { QuizQuestion } from '../quizzes/mixed-quiz.js';
+export { reviewScheduleStatus } from '../tutor/review-preferences.js';
 export type {
   Attempt,
   AttemptQuery,

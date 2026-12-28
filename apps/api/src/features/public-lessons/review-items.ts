@@ -1,6 +1,8 @@
+import { createHash } from 'node:crypto';
 import { type EngineResult, localDateDifference, localDateKey } from '@open-academy/engine';
 import {
   newReviewCard,
+  reviewScheduleStatus,
   scheduleReviewWithDetails,
   startOfNextCalendarDay,
 } from '@open-academy/engine/store';
@@ -9,7 +11,8 @@ import type { Card } from 'ts-fsrs';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import type { DrizzleConnection } from '../../db/learner-core-store.js';
-import { reviewItems } from '../../db/review-item-schema.js';
+import { drizzleLearnerStore } from '../../db/learner-store.js';
+import { reviewItemReceipts, reviewItems } from '../../db/review-item-schema.js';
 import { diagnosticRuns, reviewCards, reviewLogs } from '../../db/schema.js';
 import { cardReply } from './tutoring.js';
 
@@ -28,6 +31,7 @@ const item = z
     message: 'Include diagnosticId when linking a skill.',
   });
 export const saveReviewItems = z.strictObject({
+  creationId: z.uuid().optional().describe('Reuse this UUID when retrying the same batch.'),
   items: z
     .array(item)
     .min(1)
@@ -37,7 +41,8 @@ export const saveReviewItems = z.strictObject({
 
 // The course planner only schedules known curriculum concepts. A unique ID keeps
 // each saved card independent even when several prompts share a topic.
-const prefix = 'recall-';
+// The slash cannot appear in an authored concept or exercise ID.
+const prefix = 'recall/';
 type ExerciseTarget = {
   sessionId?: string;
   activityId: string;
@@ -91,6 +96,14 @@ export function learnerReviewItems(
 ) {
   const owned = and(eq(reviewCards.userId, userId), isNull(reviewCards.suspendedAt));
   const due = (now: Date) => lt(reviewCards.dueAt, startOfNextCalendarDay(now, timeZone));
+  async function paused(connection: DrizzleConnection, now: Date) {
+    const store = drizzleLearnerStore(connection);
+    const [settings, until] = await Promise.all([
+      store.getSettings(userId),
+      store.readReviewPause(userId, now),
+    ]);
+    return reviewScheduleStatus(settings?.prefs, until, now, timeZone);
+  }
   function rows(connection: DrizzleConnection) {
     return connection
       .select({ card: reviewCards, item: reviewItems })
@@ -118,7 +131,7 @@ export function learnerReviewItems(
   }
 
   return {
-    async save({ items }: z.infer<typeof saveReviewItems>): Promise<EngineResult> {
+    async save({ items, creationId }: z.infer<typeof saveReviewItems>): Promise<EngineResult> {
       const ids = items.flatMap((i) => (i.diagnosticId ? [i.diagnosticId] : []));
       if (ids.length) {
         const maps = await db
@@ -159,11 +172,36 @@ export function learnerReviewItems(
           },
         };
       });
-      await db.transaction(async (tx) => {
+      return db.transaction(async (tx): Promise<EngineResult> => {
+        if (creationId) {
+          const digest = createHash('sha256').update(JSON.stringify(items)).digest('hex');
+          const [inserted] = await tx
+            .insert(reviewItemReceipts)
+            .values({ userId, creationId, digest, dueAt })
+            .onConflictDoNothing()
+            .returning();
+          if (!inserted) {
+            const [receipt] = await tx
+              .select()
+              .from(reviewItemReceipts)
+              .where(
+                and(
+                  eq(reviewItemReceipts.userId, userId),
+                  eq(reviewItemReceipts.creationId, creationId),
+                ),
+              );
+            if (receipt?.digest !== digest)
+              return {
+                status: 409,
+                body: { error: 'Use a new creationId for a different batch.' },
+              };
+            return ok({ saved: items.length, dueAt: receipt.dueAt.toISOString() });
+          }
+        }
         await tx.insert(reviewCards).values(saved.map((row) => row.card));
         await tx.insert(reviewItems).values(saved.map((row) => row.content));
+        return ok({ saved: items.length, dueAt: dueAt.toISOString() });
       });
-      return ok({ saved: items.length, dueAt: dueAt.toISOString() });
     },
 
     async topics() {
@@ -194,24 +232,36 @@ export function learnerReviewItems(
       });
     },
 
-    async next(sessionId?: string, topicId?: string): Promise<EngineResult | undefined> {
+    async next(
+      sessionId?: string,
+      topicId?: string,
+      explicit = false,
+    ): Promise<EngineResult | undefined> {
       if (topicId && !isReviewItem(topicId)) return;
-      const row = await first(db, clock(), sessionId, topicId);
+      const now = clock();
+      const row = await first(db, now, sessionId, topicId);
+      if (row && !explicit && (await paused(db, now)))
+        return ok({
+          stage: 'reviews_paused',
+          sessionId,
+          next: 'get_next_activity',
+          instructions: 'Wait for an explicit request before using reviewNow.',
+        });
       if (row) return ok(turn(row));
       if (topicId) return stale;
     },
 
     async status({ sessionId, activityId }: { sessionId: string; activityId: string }) {
-      const [row] = await rows(db).where(
-        and(owned, eq(reviewItems.sessionId, sessionId), eq(reviewCards.id, activityId)),
-      );
+      const [row] = await rows(db).where(and(owned, eq(reviewCards.id, activityId)));
       if (!row) return;
       const now = clock();
-      const current =
-        row.card.dueAt < startOfNextCalendarDay(now, timeZone)
-          ? row
-          : await first(db, now, sessionId);
-      return ok({ reviewStatus: current ? turn(current) : 'complete' });
+      if (
+        row.item.sessionId !== sessionId ||
+        row.card.dueAt >= startOfNextCalendarDay(now, timeZone)
+      )
+        return ok({ reviewStatus: 'complete' });
+      if (await paused(db, now)) return ok({ reviewStatus: 'unavailable' });
+      return ok({ reviewStatus: turn(row) });
     },
 
     async submit(target: ExerciseTarget, answer: unknown, forgot = false): Promise<EngineResult> {
@@ -270,7 +320,12 @@ export function learnerReviewItems(
           rawDueAt: scheduled.rawDueAt,
           createdAt: now,
         });
-        const following = await first(tx, now, sessionId);
+        // Retire this widget handle so replaying it cannot open a future repetition.
+        await tx
+          .update(reviewItems)
+          .set({ sessionId: crypto.randomUUID() })
+          .where(eq(reviewItems.cardId, card.id));
+        const following = (await paused(tx, now)) ? undefined : await first(tx, now, sessionId);
         return ok({
           status: 'graded',
           correct: Number(correct),

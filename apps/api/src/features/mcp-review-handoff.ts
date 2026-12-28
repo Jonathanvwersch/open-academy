@@ -43,7 +43,8 @@ export function savedReviewHandoff(conceptId: string) {
   return {
     next: 'get_next_activity',
     arguments: { reviewNow: true, reviewTopicId: conceptId },
-    nextStep: 'Start a saved review with get_next_activity using the returned arguments.',
+    nextStep:
+      'Use get_next_activity with the returned arguments for a saved review. During a pause, wait for an explicit request.',
   };
 }
 

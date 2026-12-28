@@ -194,6 +194,11 @@ function presentUnstartedBody(
   };
   const keepReview =
     (view === 'reviews' && due > 0) ||
+    (view === 'plan' &&
+      due > 0 &&
+      body.next === 'get_next_activity' &&
+      isRecord(body.arguments) &&
+      body.arguments.reviewNow === true) ||
     (isRecord(body.skillReviews) && dueCount(body.skillReviews) > 0);
   if (!keepReview) {
     const step = unstartedNextStep(work);
