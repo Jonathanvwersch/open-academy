@@ -65,7 +65,7 @@ test('lesson search ignores interior substrings and explains an empty result', (
 
   const missing = searchLessons(catalog, 'underwater basket weaving');
   expect(missing.matches).toEqual([]);
-  expect(missing.hint).toMatch(/10-minute Socratic session/);
+  expect(missing.hint).toMatch(/quick Socratic chat/);
   expect(missing.hint).toMatch(/custom course/);
   expect(missing.hint).not.toMatch(/Close matches/);
   expect(missing.hint).not.toMatch(/sign_up/);
@@ -94,7 +94,7 @@ test('lesson search ignores interior substrings and explains an empty result', (
   const typo = searchLessons(catalog, 'algeba');
   expect(typo.matches).toEqual([]);
   expect(typo.hint).toMatch(/Close matches include.*Linear algebra/);
-  expect(typo.hint).toMatch(/10-minute Socratic session/);
+  expect(typo.hint).toMatch(/quick Socratic chat/);
 });
 
 test('search normalization stays on word boundaries for a small catalog', () => {
@@ -130,14 +130,12 @@ function lesson(lessonId: string, title: string, description: string): PublicLes
   };
 }
 
-test('empty study search gives callable tutoring and authoring steps for an unpublished topic', () => {
+test('empty study search offers three ways to learn an unpublished topic', () => {
   const { matches, hint } = searchLessons(catalog, 'Swahili');
   expect(matches).toEqual([]);
-  expect(hint).toContain(
-    'read_tutoring_memory with topic “Swahili”, then read_skill_map with topic “Swahili”',
+  expect(hint).toMatch(
+    /no ready-made course[^.]*quick Socratic chat[^.]*custom course[^.]*flashcards[^.]*save_review_items/,
   );
-  expect(hint).toContain('read_course_authoring_guide with no arguments');
-  expect(hint).toContain('save_course_draft with title “Swahili” and files');
   expect(hint).not.toMatch(/[:—]|study_topic/);
 });
 

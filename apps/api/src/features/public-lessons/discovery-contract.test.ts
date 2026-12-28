@@ -150,11 +150,13 @@ const repeatableUpdates = new Set([
   'delete_draft',
 ]);
 
-function expectedAnnotations(name: string) {
-  const readOnlyHint = reads.has(name);
+function expectedAnnotations(name: string, signedIn: boolean) {
+  const savesInterest = signedIn && name === 'list_lessons';
+  const readOnlyHint = reads.has(name) && !savesInterest;
   return {
     readOnlyHint,
-    destructiveHint: !readOnlyHint && !writes.has(name) && !repeatableWrites.has(name),
+    destructiveHint:
+      !readOnlyHint && !savesInterest && !writes.has(name) && !repeatableWrites.has(name),
     idempotentHint: readOnlyHint || repeatableWrites.has(name) || repeatableUpdates.has(name),
     openWorldHint: [
       'read_paper_page',
@@ -188,6 +190,7 @@ function checkDiscovery(
   { list, instructions }: Awaited<ReturnType<typeof discover>>,
   names: readonly string[],
   study: boolean,
+  signedIn = false,
 ) {
   expect(Buffer.byteLength(instructions)).toBeLessThanOrEqual(study ? 6_000 : 2_500);
   expect(instructions).toContain('Start quick Socratic tutoring');
@@ -222,7 +225,7 @@ function checkDiscovery(
       for (const [, copy] of JSON.stringify(inputSchema).matchAll(/"description":"([^"]*)"/g))
         expect(copy, name).not.toMatch(/[:—–]/);
     }
-    expect(annotations, name).toEqual(expectedAnnotations(name));
+    expect(annotations, name).toEqual(expectedAnnotations(name, signedIn));
     expect(outputSchema, name).toMatchObject({ type: 'object', properties: expect.any(Object) });
     const properties = outputSchema?.properties as Record<string, unknown>;
     expect(Object.keys(properties).length, name).toBeGreaterThan(0);
@@ -274,7 +277,11 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
   '/api/mcp/study filters SDK descriptors and keeps aliases hidden during discovery rollback (%j)',
   async (mode) => {
     const full = await unfiltered('guest', mode);
-    expect(await unfiltered('signed-in', mode)).toEqual(full);
+    const signedIn = await unfiltered('signed-in', mode);
+    const withoutSearch = (registry: typeof full) =>
+      registry.list.tools.filter((tool) => tool.name !== 'list_lessons');
+    expect(withoutSearch(signedIn)).toEqual(withoutSearch(full));
+    expect(signedIn.instructions).toEqual(full.instructions);
     expect(full.list.tools).toHaveLength(63);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
       result: mode === 'legacy' ? 375_354 : 375_499,
@@ -283,15 +290,17 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     });
     for (const [access, names, count, bytes] of [
       ['guest', guestToolNames, 51, 338_757],
-      ['signed-in', signedInToolNames, 54, 348_876],
+      ['signed-in', signedInToolNames, 54, 348_927],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
       const visible = new Set<string>(names);
       expect(filtered.list.tools).toStrictEqual(
-        full.list.tools.filter(({ name }) => visible.has(name)),
+        (access === 'signed-in' ? signedIn : full).list.tools.filter(({ name }) =>
+          visible.has(name),
+        ),
       );
-      expect(checkDiscovery(filtered, names, true)).toEqual({
+      expect(checkDiscovery(filtered, names, true, access === 'signed-in')).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
         instructions: 5_999,

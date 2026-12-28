@@ -97,7 +97,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     idempotentUpdate,
     async (l, { courseId }) => {
       const result = await presentCourseProgress(l, courseId);
-      return courseId ? result : applyUnstartedStudy(l, 'courses', result, access.listDrafts);
+      return courseId ? result : applyUnstartedStudy(l, 'courses', result, access);
     },
   );
   tool(
@@ -193,7 +193,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     async (l, { view }) => {
       const result = await presentStudyProgress(l, view, access);
       const presented = view === 'skills' ? presentSkillMapResult(result) : result;
-      const unstarted = await applyUnstartedStudy(l, view, presented, access.listDrafts);
+      const unstarted = await applyUnstartedStudy(l, view, presented, access);
       return view === 'reviews'
         ? applyEmptyReviewsGuidance(l, unstarted, access.openPrivateLessons)
         : unstarted;
@@ -258,7 +258,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
         !reviewNow &&
         (turn.body as { stage?: string })?.stage === 'session_complete'
       ) {
-        return applyUnstartedStudy(l, 'activity', turn, access.listDrafts);
+        return applyUnstartedStudy(l, 'activity', turn, access);
       }
       return turn;
     },

@@ -483,6 +483,7 @@ export const paperProgress = pgTable(
 );
 export {
   studyMemories,
+  topicInterests,
   tutoringOverrides,
   tutoringReviewPauses,
 } from './tutoring-memory-schema.js';

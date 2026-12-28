@@ -9,6 +9,7 @@ import { lessonQuizTurn } from './lesson-quiz-turn.js';
 import type { learnerReviewItems } from './review-items.js';
 import { sessionQuestionTurn } from './session-question-turn.js';
 import { teachingGuidance } from './skill-map-mcp.js';
+import type { learnerTopicInterests } from './topic-interests.js';
 import { tutoring } from './tutoring.js';
 
 export type DuePrivateLesson = {
@@ -46,6 +47,7 @@ export type StudyAccess = {
   learner: () => EngineLearner;
   activeQuiz: () => Promise<string | undefined>;
   readPaperPage: (paperId: string, page: number) => Promise<EngineResult>;
+  interests?: ReturnType<typeof learnerTopicInterests>;
   reviewItems?: ReturnType<typeof learnerReviewItems>;
   duePrivateLessons?: () => Promise<DuePrivateLesson[]>;
   readPrivateLesson?: (id: string) => Promise<

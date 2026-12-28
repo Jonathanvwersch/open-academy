@@ -77,3 +77,16 @@ export const studyMemories = pgTable(
     check('study_memories_feedback_valid', sql`${table.feedback} in ('helpful', 'unhelpful')`),
   ],
 );
+
+export const topicInterests = pgTable(
+  'topic_interests',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    topicKey: text('topic_key').notNull(),
+    topic: text('topic').notNull(),
+    searchedAt: timestamp('searched_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.topicKey] })],
+);
