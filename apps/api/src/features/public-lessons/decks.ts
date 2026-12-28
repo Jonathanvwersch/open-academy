@@ -1,0 +1,326 @@
+import type { EngineResult } from '@open-academy/engine';
+import { newReviewCard, startOfNextCalendarDay } from '@open-academy/engine/store';
+import { and, eq, inArray } from 'drizzle-orm';
+import { z } from 'zod';
+import { type CatalogDeck, level, situation } from '../../content/decks.js';
+import type { Database } from '../../db/client.js';
+import type { DrizzleConnection } from '../../db/learner-core-store.js';
+import { reviewItems, userDecks } from '../../db/review-item-schema.js';
+import { reviewCards } from '../../db/schema.js';
+
+export const deckId = z.string().trim().min(1).describe('Deck ID from list_decks.');
+export const filters = {
+  deckId: deckId.optional().describe('Only due cards in this deck from list_decks.'),
+  level: level.optional().describe('Only due cards at this level.'),
+  situation: situation.optional().describe('Only due cards in this situation.'),
+};
+export const startDeck = z.strictObject({
+  deckId,
+  startLevel: level.optional().describe('Skip earlier levels.'),
+  situation: filters.situation,
+});
+export const deckOutputs = {
+  list_decks: z.object({
+    decks: z.array(
+      z.object({
+        deckId: z.string(),
+        title: z.string(),
+        source: z.enum(['custom', 'catalog']),
+        started: z.boolean(),
+        language: z.string().optional(),
+        sourceLanguage: z.string().optional(),
+        description: z.string().optional(),
+        levels: z.array(level).optional(),
+        startLevel: level.nullish(),
+        currentLevel: level.nullish(),
+        situation: situation.nullish(),
+        unlocked: z.number(),
+        due: z.number(),
+        mastered: z.number(),
+        total: z.number(),
+      }),
+    ),
+  }),
+  start_deck: z.object({ deckId: z.string(), unlocked: z.number(), currentLevel: level }),
+  export_deck_anki: z.object({ title: z.string(), cardCount: z.number(), tsv: z.string() }),
+};
+export const signIn = {
+  status: 403 as const,
+  body: { error: 'Sign in to save or export a deck.' },
+};
+export const missingDeck = {
+  status: 404 as const,
+  body: { error: 'Choose a deck from list_decks.' },
+};
+const ok = (body: unknown): EngineResult => ({ status: 200, body });
+type Deck = typeof userDecks.$inferSelect;
+type Item = Omit<typeof reviewItems.$inferInsert, 'sessionId' | 'cardId'>;
+export async function enqueue(tx: DrizzleConnection, userId: string, dueAt: Date, items: Item[]) {
+  // A widget can advance within a session without receiving the original filters.
+  const sessions = new Map<string, string>();
+  const rows = items.map((item) => {
+    const id = crypto.randomUUID();
+    const group = JSON.stringify([item.level, item.situation]);
+    const sessionId = sessions.get(group) ?? crypto.randomUUID();
+    sessions.set(group, sessionId);
+    return {
+      content: { ...item, cardId: id, sessionId },
+      card: {
+        id,
+        userId,
+        conceptId: `recall/${id}`,
+        dimension: 'conceptual',
+        fsrs: newReviewCard(dueAt),
+        dueAt,
+      },
+    };
+  });
+  await tx.insert(reviewCards).values(rows.map((row) => row.card));
+  await tx.insert(reviewItems).values(rows.map((row) => row.content));
+}
+
+function selected(deck: Pick<Deck, 'startLevel' | 'situation'>, catalog?: CatalogDeck) {
+  return (
+    catalog?.cards.filter(
+      (card) =>
+        (!deck.startLevel || card.level >= deck.startLevel) &&
+        (!deck.situation || card.situation === deck.situation),
+    ) ?? []
+  );
+}
+
+// Match stable IDs so later additions or rank edits never duplicate an unlocked card.
+function locked(deck: Deck, catalog: CatalogDeck | undefined, ids: (string | null)[]) {
+  const seen = new Set(ids);
+  return selected(deck, catalog).filter((card) => !seen.has(card.id));
+}
+
+function anki(title: string, items: Item[]) {
+  // Anki file directives keep column names out of the first note.
+  const field = (s: string) => `"${s.replace(/[\t\r\n]+/g, ' ').replaceAll('"', '""')}"`;
+  const lines = items.map((item) =>
+    [
+      field(item.prompt),
+      field(item.answer),
+      [item.level, item.situation, item.cardType, item.source].filter(Boolean).join(' '),
+    ].join('\t'),
+  );
+  return ok({
+    title,
+    cardCount: lines.length,
+    tsv: [
+      '#separator:tab',
+      '#html:false',
+      '#tags column:3',
+      '#columns:Front\tBack\tTags',
+      ...lines,
+    ].join('\n'),
+  });
+}
+
+export function learnerDecks(
+  db: Database,
+  userId: string,
+  clock: () => Date,
+  timeZone: string,
+  catalog: CatalogDeck[],
+  signedIn: boolean,
+) {
+  const owner = eq(userDecks.userId, userId);
+  const find = (id: string) => catalog.find((d) => d.id === id);
+  async function lookup(tx: DrizzleConnection, id: string) {
+    const [deck] = await tx
+      .select()
+      .from(userDecks)
+      .where(
+        and(
+          owner,
+          z.uuid().safeParse(id).success ? eq(userDecks.id, id) : eq(userDecks.catalogId, id),
+        ),
+      );
+    return deck;
+  }
+  async function advance(tx: DrizzleConnection, id: string, now: Date) {
+    // Serialize concurrent last answers before checking for unseen cards.
+    const [deck] = await tx
+      .select()
+      .from(userDecks)
+      .where(and(owner, eq(userDecks.id, id)))
+      .for('update');
+    if (!deck?.catalogId) return;
+    const existing = await tx
+      .select({
+        id: reviewItems.catalogCardId,
+        reps: reviewCards.reps,
+        suspended: reviewCards.suspendedAt,
+      })
+      .from(reviewItems)
+      .innerJoin(reviewCards, eq(reviewItems.cardId, reviewCards.id))
+      .where(
+        and(
+          eq(reviewItems.deckId, id),
+          eq(reviewItems.source, 'catalog'),
+          eq(reviewCards.userId, userId),
+        ),
+      );
+    if (existing.some((row) => !row.suspended && !row.reps)) return deck;
+    const batch = locked(
+      deck,
+      find(deck.catalogId),
+      existing.map((row) => row.id),
+    ).slice(0, 10);
+    if (!batch.length) return deck;
+    await enqueue(
+      tx,
+      userId,
+      now,
+      batch.map(({ id: catalogCardId, frequencyRank: _, ...item }) => ({
+        ...item,
+        catalogCardId,
+        deckId: id,
+        topic: deck.title,
+        source: 'catalog',
+      })),
+    );
+    const [updated] = await tx
+      .update(userDecks)
+      .set({
+        unlocked: existing.length + batch.length,
+        currentLevel: batch[batch.length - 1].level,
+      })
+      .where(eq(userDecks.id, id))
+      .returning();
+    return updated;
+  }
+  async function list() {
+    const owned = await db.select().from(userDecks).where(owner);
+    const end = startOfNextCalendarDay(clock(), timeZone);
+    const rows = owned.length
+      ? await db
+          .select({
+            id: reviewItems.deckId,
+            mastered: reviewItems.mastered,
+            dueAt: reviewCards.dueAt,
+            catalogCardId: reviewItems.catalogCardId,
+            suspended: reviewCards.suspendedAt,
+          })
+          .from(reviewItems)
+          .innerJoin(reviewCards, eq(reviewItems.cardId, reviewCards.id))
+          .where(
+            and(
+              eq(reviewCards.userId, userId),
+              inArray(
+                reviewItems.deckId,
+                owned.map((d) => d.id),
+              ),
+            ),
+          )
+      : [];
+    const byDeck = new Map<string, typeof rows>();
+    for (const row of rows) {
+      if (!row.id) continue;
+      const group = byDeck.get(row.id);
+      if (group) group.push(row);
+      else byDeck.set(row.id, [row]);
+    }
+    const decks = owned.map((deck) => {
+      const info = catalog.find((c) => c.id === deck.catalogId);
+      const cards = byDeck.get(deck.id) ?? [];
+      return {
+        deckId: deck.catalogId ?? deck.id,
+        title: deck.title,
+        started: true,
+        source: deck.catalogId ? 'catalog' : 'custom',
+        language: info?.language,
+        sourceLanguage: info?.sourceLanguage,
+        description: info?.description,
+        levels: info?.levels,
+        startLevel: deck.startLevel,
+        currentLevel: deck.currentLevel,
+        situation: deck.situation,
+        unlocked: cards.length,
+        total:
+          cards.length +
+          locked(
+            deck,
+            info,
+            cards.map((c) => c.catalogCardId),
+          ).length,
+        due: cards.filter((c) => !c.suspended && c.dueAt < end).length,
+        mastered: cards.filter((c) => c.mastered).length,
+      };
+    });
+    const available = catalog
+      .filter((c) => !owned.some((d) => d.catalogId === c.id))
+      .map(({ cards, id, ...meta }) => ({
+        ...meta,
+        deckId: id,
+        source: 'catalog',
+        started: false,
+        total: cards.length,
+        unlocked: 0,
+        due: 0,
+        mastered: 0,
+      }));
+    return ok({ decks: [...decks, ...available] });
+  }
+  async function start({ deckId, startLevel, situation }: z.infer<typeof startDeck>) {
+    if (!signedIn) return signIn;
+    const info = find(deckId);
+    if (!info) return missingDeck;
+    const initial = startLevel ?? info.levels[0];
+    return db.transaction(async (tx) => {
+      let deck = await lookup(tx, deckId);
+      if (!deck) {
+        const values = {
+          userId,
+          catalogId: deckId,
+          title: info.title,
+          startLevel: initial,
+          currentLevel: initial,
+          situation: situation ?? null,
+        };
+        if (!info.levels.includes(initial) || !selected(values, info).length)
+          return {
+            status: 400 as const,
+            body: { error: 'Choose a level and situation with available cards.' },
+          };
+        await tx.insert(userDecks).values(values).onConflictDoNothing();
+        deck = await lookup(tx, deckId);
+      }
+      const updated = await advance(tx, deck.id, clock());
+      return ok({ deckId, unlocked: updated?.unlocked, currentLevel: updated?.currentLevel });
+    });
+  }
+  async function exportAnki(id: string) {
+    if (!signedIn) return signIn;
+    const deck = await lookup(db, id);
+    if (!deck) return missingDeck;
+    const saved = await db
+      .select({ item: reviewItems })
+      .from(reviewItems)
+      .innerJoin(reviewCards, eq(reviewCards.id, reviewItems.cardId))
+      .where(and(eq(reviewItems.deckId, deck.id), eq(reviewCards.userId, userId)))
+      .orderBy(reviewItems.cardId);
+    const items: Item[] = saved.map((row) => row.item);
+    if (deck.catalogId) {
+      const remaining = locked(
+        deck,
+        find(deck.catalogId),
+        saved.map((row) => row.item.catalogCardId),
+      );
+      for (const card of remaining) items.push({ ...card, source: 'catalog' });
+    }
+    return anki(deck.title, items);
+  }
+  async function custom(tx: DrizzleConnection, title: string) {
+    const customKey = title.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ');
+    await tx.insert(userDecks).values({ userId, title, customKey }).onConflictDoNothing();
+    const [deck] = await tx
+      .select()
+      .from(userDecks)
+      .where(and(owner, eq(userDecks.customKey, customKey)));
+    return deck;
+  }
+  return { start, list, exportAnki, advance, lookup, custom };
+}

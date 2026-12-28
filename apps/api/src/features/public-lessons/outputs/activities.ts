@@ -63,6 +63,7 @@ const questionTurn = activity.extend({
   upNext: preview,
 });
 const turn = z.union([
+  z.object({ stage: z.literal('no_due_cards'), next: z.literal('list_decks') }),
   ended,
   z.object({
     stage: z.literal('reviews_paused'),

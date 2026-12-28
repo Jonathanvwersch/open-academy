@@ -42,7 +42,13 @@ const hidden = new Set([
   'placement_unknown',
 ]);
 
-const signedInOnly = new Set(['extend_course', 'publish_course', 'submit_course_to_catalog']);
+const signedInOnly = new Set([
+  'start_deck',
+  'export_deck_anki',
+  'extend_course',
+  'publish_course',
+  'submit_course_to_catalog',
+]);
 
 export function filterStudyDiscovery(server: McpServer, signedIn: boolean, filtered: boolean) {
   const visible = (name: string) =>
