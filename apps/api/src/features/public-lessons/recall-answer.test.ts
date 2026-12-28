@@ -46,6 +46,12 @@ test.each([
   ['were', "we're"],
   ['!', '?'],
   ['-2', '2'],
+  ['.5', '5'],
+  ['-.5', '.5'],
+  ['-.5', '5'],
+  ['-$5', '$5'],
+  ['- 5', '5'],
+  ['-,5', ',5'],
   ['1.5', '15'],
   ['1/2', '1 2'],
 ])('recall distinguishes %s from %s', (left, right) => {
@@ -58,6 +64,7 @@ test('reading clues omit example sentences, solutions and accepted variants', ()
     sessionId: 'session',
     cardType: 'recognition',
     prompt: 'ありがとうございます',
+    target: 'ありがとうございます',
     answer: 'thank you',
     acceptedAnswers: ['thanks'],
     sentence: 'どうもありがとうございます。',
@@ -78,7 +85,7 @@ test('reading clues omit example sentences, solutions and accepted variants', ()
   expect(clues({ ...item, answer: 'he', hint: 'Where is it?' }).hint).toBe('Where is it?');
 });
 
-test.each(['production', 'cloze', undefined])(
+test.each(['production', 'cloze', 'recognition', undefined])(
   'withholds transliterations for %s cards',
   (cardType) => {
     const item = {

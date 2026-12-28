@@ -473,3 +473,25 @@ test('a public MCP POST closes the response body instead of leaving a stream ope
   expect(response.status).toBe(200);
   expect(body.length).toBeGreaterThan(0);
 });
+
+test('public catalog failures never disclose file paths or card text', async () => {
+  const server = createPublicLessonsMcp(() => fixture, {
+    decks: () => {
+      throw new Error('/private/decks/a1.yaml has duplicate secret prompt');
+    },
+  });
+  const client = new Client({ name: 'catalog-test', version: '1.0' });
+  try {
+    await client.connect(
+      new StreamableHTTPClientTransport(endpoint, {
+        fetch: (input, init) => server.fetch(new Request(input, init)),
+      }),
+    );
+    const result = await client.callTool({ name: 'list_decks', arguments: {} });
+    expect(result.isError).toBe(true);
+    expect(JSON.stringify(result)).toContain('temporarily unavailable');
+    expect(JSON.stringify(result)).not.toMatch(/private|yaml|secret prompt/);
+  } finally {
+    await client.close();
+  }
+});

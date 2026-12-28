@@ -388,6 +388,8 @@ test('recall grades variants and withholds answers and example readings from clu
       ['لَا', 'لا', 1],
       ['help', 'helped', 0],
       ['が', 'か', 0],
+      ['.5', '5', 0],
+      ['-.5', '.5', 0],
       ['お願いします', 'onegai shimasu', 1],
     ] as const;
     for (const [answer, submitted, correct] of cases) {
@@ -432,18 +434,19 @@ test('Korean readings appear before grading only for recognition prompts', async
   const client = await signed(server([]));
   try {
     const reading = 'joesonghamnida';
-    for (const cardType of ['recognition', 'production', 'cloze']) {
-      const recognition = cardType === 'recognition';
+    for (const kind of ['recognition', 'production', 'cloze', 'missing-target']) {
+      const cardType = kind === 'missing-target' ? 'recognition' : kind;
+      const recognition = kind === 'recognition';
       const card = {
         cardType,
         reading,
-        target: '죄송합니다',
+        target: kind === 'missing-target' ? undefined : '죄송합니다',
         prompt: recognition ? '죄송합니다' : cardType === 'cloze' ? '정말 ___.' : 'I am sorry',
         answer: recognition ? 'I am sorry' : '죄송합니다',
         hint: '(formal)',
       };
       const { deckId } = await data(client, 'save_review_items', {
-        deckTitle: cardType,
+        deckTitle: kind,
         items: [card],
       });
       const turn = await data(client, 'get_next_activity', { deckId });

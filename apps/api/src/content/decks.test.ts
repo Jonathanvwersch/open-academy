@@ -1,7 +1,7 @@
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { stringify } from 'yaml';
 import { repositoryPath } from '../paths.js';
 import { lazyDecks, loadDecks } from './decks.js';
@@ -222,4 +222,24 @@ test('the catalog is loaded once on first access, including an empty catalog', (
   expect(calls).toBe(0);
   expect(catalog()).toBe(catalog());
   expect(calls).toBe(1);
+});
+
+test('catalog failures back off before retrying and caching a recovered load', () => {
+  const now = vi.spyOn(Date, 'now').mockReturnValue(1000);
+  try {
+    const load = vi
+      .fn(() => [])
+      .mockImplementationOnce(() => {
+        throw new Error('Invalid catalog');
+      });
+    const read = lazyDecks(load);
+    expect(read).toThrow('Invalid catalog');
+    expect(read).toThrow('unavailable');
+    expect(load).toHaveBeenCalledTimes(1);
+    now.mockReturnValue(61000);
+    expect(read()).toBe(read());
+    expect(load).toHaveBeenCalledTimes(2);
+  } finally {
+    now.mockRestore();
+  }
 });

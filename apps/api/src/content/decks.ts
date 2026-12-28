@@ -159,7 +159,19 @@ export function loadDecks(directory?: string): CatalogDeck[] {
 
 export function lazyDecks(load: () => CatalogDeck[] = loadDecks) {
   let catalog: CatalogDeck[] | undefined;
-  return () => (catalog ??= load());
+  let retryAfter = 0;
+  return () => {
+    if (catalog) return catalog;
+    // A broken catalog must not trigger a full synchronous parse on every request.
+    if (Date.now() < retryAfter) throw new Error('Flashcard catalog unavailable');
+    try {
+      catalog = load();
+      return catalog;
+    } catch (error) {
+      retryAfter = Date.now() + 60_000;
+      throw error;
+    }
+  };
 }
 
 export const defaultDecks = lazyDecks();

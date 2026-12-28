@@ -47,11 +47,23 @@ export function registerPublicDecks(server: McpServer, catalog: () => CatalogDec
       _meta: { securitySchemes: [{ type: 'noauth' }] },
     },
     async () => {
-      const result = { decks: catalogListing(catalog()) };
-      return {
-        content: [{ type: 'text', text: JSON.stringify(result) }],
-        structuredContent: result,
-      };
+      try {
+        const result = { decks: catalogListing(catalog()) };
+        return {
+          content: [{ type: 'text', text: JSON.stringify(result) }],
+          structuredContent: result,
+        };
+      } catch {
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: 'The flashcard catalog is temporarily unavailable. Try again later.',
+            },
+          ],
+        };
+      }
     },
   );
 }

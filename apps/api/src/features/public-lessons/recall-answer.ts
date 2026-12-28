@@ -44,7 +44,7 @@ export function recallKey(value: string) {
     .replace(/\b(i|you|he|she|it|we|they)'d\b/g, '$1 would')
     // Keep signs, fractions and decimal separators in numeric answers.
     .replace(
-      /(-(?=\p{N})|(?<=\p{N})[.,/:%-](?=\p{N})|(?<=\p{N})%)|\p{P}/gu,
+      /(-(?=\s*(?:\p{Sc}\s*)?[.,]?\p{N})|[.,](?=\p{N})|(?<=\p{N})[/:](?=\p{N})|(?<=\p{N})%)|\p{P}/gu,
       (_, numeric) => numeric ?? ' ',
     )
     .replace(/\s+/gu, ' ')
@@ -67,7 +67,7 @@ export function clues(item: typeof reviewItems.$inferInsert) {
   // A transliteration can spell out a missing answer without matching its script.
   // Only recognition prompts show the word being read. Omit the example after |.
   const readsPrompt =
-    item.cardType === 'recognition' && (!item.target || leaks(item.prompt, item.target));
+    item.cardType === 'recognition' && !!item.target && leaks(item.prompt, item.target);
   return {
     hint: safe(item.hint),
     reading: readsPrompt ? safe(item.reading?.split('|', 1)[0].trim()) : undefined,
