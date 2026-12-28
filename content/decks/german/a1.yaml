@@ -1582,6 +1582,8 @@
   target: er
   sentence: Er wohnt in Köln.
   sentenceTranslation: He lives in Cologne.
+  acceptedAnswers:
+    - it
   grammarTags:
     - pronoun
     - nominative
@@ -1743,7 +1745,7 @@
   cardType: recognition
   prompt: wir
   answer: we
-  explanation: The wir form of the verb looks just like the infinitive.
+  explanation: Most present-tense wir forms match the infinitive. One exception is sein, which becomes wir sind.
   lemma: wir
   target: wir
   sentence: Wir kochen am Sonntag zusammen.
@@ -1956,6 +1958,8 @@
   sentenceTranslation: We are cooking soup today.
   acceptedAnswers:
     - cook
+    - to boil
+    - boil
   grammarTags:
     - verb
 - id: german-a1-117
@@ -2672,6 +2676,8 @@
   target: weit
   sentence: Ist es weit bis zum Zentrum?
   sentenceTranslation: Is it far to the center?
+  acceptedAnswers:
+    - wide
   grammarTags:
     - adjective
 - id: german-a1-159

@@ -114,6 +114,9 @@
   target: der Chef
   sentence: Der Chef ist heute nicht da.
   sentenceTranslation: The boss is not here today.
+  acceptedAnswers:
+    - die Chefin
+    - Chefin
   grammarTags:
     - noun
     - masculine
@@ -1050,10 +1053,8 @@
   sentenceTranslation: We want to move in the summer.
   acceptedAnswers:
     - to move house
-    - to change clothes
     - move
     - move house
-    - change clothes
   hint: (change of address)
   grammarTags:
     - verb
@@ -2386,7 +2387,6 @@
   acceptedAnswers:
     - right away
     - soon
-    - same
   hint: (time)
   grammarTags:
     - adverb
@@ -5431,9 +5431,6 @@
   target: je
   sentence: Je mehr ich übe, desto besser werde ich.
   sentenceTranslation: The more I practice, the better I get.
-  acceptedAnswers:
-    - ever
-    - each
   hint: (pairs with desto)
   grammarTags:
     - conjunction
