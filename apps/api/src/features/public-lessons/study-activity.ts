@@ -6,6 +6,7 @@ import type {
   TeachingMode,
 } from '@open-academy/engine/api';
 import { lessonQuizTurn } from './lesson-quiz-turn.js';
+import type { learnerReviewItems } from './review-items.js';
 import { sessionQuestionTurn } from './session-question-turn.js';
 import { teachingGuidance } from './skill-map-mcp.js';
 import { tutoring } from './tutoring.js';
@@ -45,6 +46,7 @@ export type StudyAccess = {
   learner: () => EngineLearner;
   activeQuiz: () => Promise<string | undefined>;
   readPaperPage: (paperId: string, page: number) => Promise<EngineResult>;
+  reviewItems?: ReturnType<typeof learnerReviewItems>;
   duePrivateLessons?: () => Promise<DuePrivateLesson[]>;
   readPrivateLesson?: (id: string) => Promise<
     | {
@@ -149,6 +151,10 @@ export async function nextActivity(
   if (quizId && !selectedSessionId) {
     const quiz = await presentQuiz(learner.timedQuiz({ quizId }));
     return quiz.status >= 400 ? quiz : ok({ stage: 'timed_quiz', quizId, quiz: quiz.body });
+  }
+  if (reviewNow || selectedSessionId) {
+    const saved = await access.reviewItems?.next(selectedSessionId, reviewTopicId);
+    if (saved) return saved;
   }
   const started = reviewNow
     ? await learner.createSession({

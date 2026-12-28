@@ -47,6 +47,7 @@ import {
   registerConnectorDiscovery,
   registrationPath,
 } from './features/public-lessons/oauth-routes.js';
+import { learnerReviewItems } from './features/public-lessons/review-items.js';
 import type { TutorProvider } from './features/tutor/provider.js';
 import type { ApiEnv } from './http/context.js';
 import { createApiEngine } from './http/engine.js';
@@ -236,6 +237,7 @@ export function createApp(deps: {
                   ),
                 learner,
                 timeZone: identity.timeZone,
+                reviewItems: learnerReviewItems(deps.db, identity.id, clock, identity.timeZone),
                 activeQuiz: async () =>
                   (
                     await drizzleLearnerStore(deps.db).listTimedQuizRuns(identity.id, {

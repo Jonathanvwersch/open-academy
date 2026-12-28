@@ -78,7 +78,7 @@ test.each(['public', 'guest', 'signed-in'] as const)(
           ? [...publicToolNames, ...legacyPublicToolNames]
           : [...studyToolNames, ...legacyStudyToolNames];
       expect(registered).toEqual(new Set(expected));
-      expect(registered.size).toBe(access === 'public' ? 8 : 79);
+      expect(registered.size).toBe(access === 'public' ? 8 : 80);
     } finally {
       register.mockRestore();
     }
@@ -119,7 +119,12 @@ const reads = new Set([
   'preview_course',
   'export_course',
 ]);
-const writes = new Set(['send_feedback', 'get_practice_hint', 'start_quiz_followups']);
+const writes = new Set([
+  'save_review_items',
+  'send_feedback',
+  'get_practice_hint',
+  'start_quiz_followups',
+]);
 const repeatableWrites = new Set([
   'hold_lesson_answer',
   'get_placement_question',
@@ -270,15 +275,15 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
   async (mode) => {
     const full = await unfiltered('guest', mode);
     expect(await unfiltered('signed-in', mode)).toEqual(full);
-    expect(full.list.tools).toHaveLength(62);
+    expect(full.list.tools).toHaveLength(63);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 373_431 : 373_576,
-      tools: 373_421,
+      result: mode === 'legacy' ? 375_062 : 375_207,
+      tools: 375_052,
       instructions: 5_999,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 50, 336_834],
-      ['signed-in', signedInToolNames, 53, 346_953],
+      ['guest', guestToolNames, 51, 338_465],
+      ['signed-in', signedInToolNames, 54, 348_584],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);

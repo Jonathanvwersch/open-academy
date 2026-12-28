@@ -132,6 +132,7 @@ export const studyToolNames = [
   'save_course_draft',
   'save_paper_notes',
   'save_private_lesson',
+  'save_review_items',
   'save_skill_diagnostic',
   'send_feedback',
   'set_course_enrollment',

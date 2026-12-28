@@ -2,7 +2,11 @@ export { enrollForStudy } from '../course/enroll.js';
 export type { Dimension } from '../course/schemas.js';
 export type { EngineUser } from '../engine/repository.js';
 export { EngineLearnerRepository } from '../engine/repository.js';
-export { startOfNextCalendarDay } from '../memory/fsrs.js';
+export {
+  newReviewCard,
+  scheduleReviewWithDetails,
+  startOfNextCalendarDay,
+} from '../memory/fsrs.js';
 export { TOPIC_SPEED_DECAY, TOPIC_SPEED_POLICY } from '../memory/speed.js';
 export type { MasteryRecord, MasteryState } from '../memory/types.js';
 export { initialMastery } from '../memory/types.js';

@@ -14,6 +14,7 @@ import type { StudyAccess } from './study-activity.js';
 import { cardReply, chatChoices, guidedResult } from './tutoring.js';
 
 const outputs = {
+  save_review_items: z.object({ saved: z.number(), dueAt: z.string() }),
   start_quiz: z.union([lessonOutputs.start_lesson_quiz, assessmentOutputs.start_timed_quiz]),
   get_quiz_status: z.union([lessonOutputs.start_lesson_quiz, assessmentOutputs.timed_quiz_status]),
   finish_quiz: z.union([lessonOutputs.finish_lesson_quiz, assessmentOutputs.finish_timed_quiz]),
