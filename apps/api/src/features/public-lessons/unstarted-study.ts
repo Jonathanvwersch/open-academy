@@ -1,6 +1,6 @@
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
 import type { ListedStudyDraft, StudyAccess } from './study-activity.js';
-import { readCatalog } from './study-progress-view.js';
+import { presentStudyProgress, readCatalog } from './study-progress-view.js';
 
 export type UnstartedDraft = {
   id: string;
@@ -25,12 +25,34 @@ export async function applyUnstartedStudy(
   learner: EngineLearner,
   view: string,
   result: EngineResult,
-  listDrafts?: StudyAccess['listDrafts'],
-  interests?: StudyAccess['interests'],
+  access: Pick<
+    StudyAccess,
+    'listDrafts' | 'interests' | 'reviewItems' | 'duePrivateLessons' | 'timeZone'
+  > = {},
 ): Promise<EngineResult> {
   if (result.status >= 400 || !isRecord(result.body)) return result;
-  if (await hasEnrolledStudy(learner, view, result.body)) return result;
-  const work = await loadUnstartedWork(learner, listDrafts);
+  const summary =
+    view === 'progress' && Array.isArray(result.body.subjects) && !result.body.subjects.length;
+  const remembered = summary ? await access.interests?.suggestion() : undefined;
+  if (remembered) {
+    // The summary omits active sessions and reviews. Use the same queue as today's plan.
+    const plan = await presentStudyProgress(learner, 'plan', access);
+    if (plan.status >= 400 || !isRecord(plan.body)) return result;
+    const { studyCourses, activeSessionId, nextStep, next, arguments: args } = plan.body;
+    if (!Array.isArray(studyCourses) || studyCourses.length) return result;
+    if (activeSessionId || dueCount(plan.body) > 0) {
+      const review = next === 'read_skill_map' || (isRecord(args) && args.reviewNow === true);
+      return {
+        ...result,
+        body: {
+          ...result.body,
+          nextStep,
+          ...(review ? { next, arguments: args } : {}),
+        },
+      };
+    }
+  } else if (await hasEnrolledStudy(learner, view, result.body)) return result;
+  const work = await loadUnstartedWork(learner, access.listDrafts);
   if (!work) {
     // Reading today's plan retires completed courses from the active study set.
     if (
@@ -38,7 +60,7 @@ export async function applyUnstartedStudy(
       !result.body.activeSessionId &&
       dueCount(result.body) === 0
     ) {
-      const suggestion = await interests?.suggestion();
+      const suggestion = view === 'plan' ? await access.interests?.suggestion() : remembered;
       if (suggestion) {
         const body = presentUnstartedBody(view, result.body, { drafts: [], suggestion });
         return { ...result, body };

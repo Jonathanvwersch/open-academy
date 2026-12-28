@@ -166,6 +166,21 @@ test('published course drafts do not replace the default plan', async () => {
   }
 });
 
+test('default progress resumes a standalone session before suggesting a missing topic', async () => {
+  const learner = unstartedLearner();
+  const activeSessionId = '33333333-3333-4333-8333-333333333333';
+  const presented = await applyUnstartedStudy(
+    { ...learner, today: async () => ok({ ...emptyToday(), activeSessionId }) },
+    'progress',
+    await learner.progressSummary(),
+    { interests: { remember: async () => {}, suggestion: async () => 'Try Swahili' } },
+  );
+  expect(presented.body).toMatchObject({
+    nextStep: 'Resume the lesson already in progress.',
+    subjects: [],
+  });
+});
+
 test('enrolled learners keep the course plan even when a draft exists', async () => {
   const presented = await applyUnstartedStudy(
     enrolledLearner(),
@@ -177,7 +192,7 @@ test('enrolled learners keep the course plan even when a draft exists', async ()
       studyCourses: [{ id: 'deep-learning', title: 'Deep Learning' }],
       nextStep: 'Continue Deep Learning. The next work is in Neural networks.',
     }),
-    async () => [unpublishedDraft],
+    { listDrafts: async () => [unpublishedDraft] },
   );
   expect(presented.body).toMatchObject({
     courseTitle: 'Deep Learning',

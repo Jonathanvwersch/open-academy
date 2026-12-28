@@ -6,7 +6,7 @@ import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { topicInterests, users } from '../../src/db/schema.js';
+import { reviewCards, topicInterests, users } from '../../src/db/schema.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
@@ -106,6 +106,36 @@ test('a connected guest can search without saving interests', async () => {
     await data(client, 'list_lessons', { query: 'Swahili' });
     expect(await interests(guest.userId)).toEqual([]);
     expect(await script(client)).not.toContain('Swahili');
+  } finally {
+    await client.close();
+  }
+});
+
+test('default progress prioritizes due flashcards over a missing topic', async () => {
+  const learner = await connection();
+  const client = await learner.open();
+  try {
+    await data(client, 'list_lessons', { query: 'Swahili' });
+    const card = {
+      prompt: 'How do you say thank you?',
+      answer: 'Asante',
+      explanation: 'A polite expression of thanks.',
+    };
+    await data(client, 'save_review_items', { items: [card] });
+    expect((await data(client, 'get_study_progress')).nextStep).toContain('Swahili');
+    await db
+      .update(reviewCards)
+      .set({ dueAt: new Date(0) })
+      .where(eq(reviewCards.userId, learner.userId));
+    const progress = await data(client, 'get_study_progress');
+    expect(progress.nextStep).not.toContain('Swahili');
+    expect(progress).toMatchObject({
+      nextStep: expect.stringContaining('saved review'),
+      next: 'get_next_activity',
+      arguments: { reviewNow: true, reviewTopicId: expect.any(String) },
+    });
+    const turn = await data(client, progress.next, progress.arguments);
+    expect(turn.question.prompt).toBe(card.prompt);
   } finally {
     await client.close();
   }
