@@ -1,0 +1,5174 @@
+- id: norwegian-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: hei
+  answer: hi
+  lemma: hei
+  target: hei
+  sentence: Hei, jeg heter Anna.
+  sentenceTranslation: Hi, my name is Anna.
+  acceptedAnswers:
+    - hello
+    - hey
+  grammarTags:
+    - phrase
+  explanation: The everyday greeting for anyone, at any time of day.
+- id: norwegian-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: greetings
+  cardType: recognition
+  prompt: takk
+  answer: thank you
+  lemma: takk
+  target: takk
+  sentence: Ja takk, det vil jeg gjerne.
+  sentenceTranslation: Yes please, I would like that.
+  acceptedAnswers:
+    - thanks
+  grammarTags:
+    - phrase
+  explanation: Ja takk accepts an offer and nei takk declines it.
+- id: norwegian-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: production
+  prompt: goodbye
+  answer: ha det
+  lemma: ha det
+  target: ha det
+  sentence: Ha det, vi ses i morgen!
+  sentenceTranslation: Bye, see you tomorrow!
+  acceptedAnswers:
+    - ha det bra
+    - hadet
+    - adjø
+    - farvel
+  hint: (short everyday form)
+  grammarTags:
+    - phrase
+  explanation: Short for ha det bra, literally have it good.
+- id: norwegian-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: greetings
+  cardType: cloze
+  prompt: ___, hvor er toalettet?
+  answer: Unnskyld
+  lemma: unnskyld
+  target: Unnskyld
+  sentence: Unnskyld, hvor er toalettet?
+  sentenceTranslation: Excuse me, where is the toilet?
+  acceptedAnswers:
+    - beklager
+  hint: (excuse me)
+  grammarTags:
+    - phrase
+  explanation: Use it to get attention or to say sorry.
+- id: norwegian-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: connectors
+  cardType: recognition
+  prompt: ja
+  answer: "yes"
+  lemma: ja
+  target: ja
+  sentence: Ja, jeg kommer fra Norge.
+  sentenceTranslation: Yes, I come from Norway.
+  acceptedAnswers:
+    - yeah
+  grammarTags:
+    - phrase
+  explanation: Answer a negative question with jo instead of ja.
+- id: norwegian-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: connectors
+  cardType: recognition
+  prompt: nei
+  answer: "no"
+  lemma: nei
+  target: nei
+  sentence: Nei, jeg har ikke tid.
+  sentenceTranslation: No, I do not have time.
+  acceptedAnswers:
+    - nope
+  grammarTags:
+    - phrase
+  explanation: Often softened to nei takk when declining.
+- id: norwegian-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: greetings
+  cardType: recognition
+  prompt: god morgen
+  answer: good morning
+  lemma: god morgen
+  target: god morgen
+  sentence: God morgen, har du sovet godt?
+  sentenceTranslation: Good morning, did you sleep well?
+  grammarTags:
+    - phrase
+  explanation: Used until around ten in the morning.
+- id: norwegian-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: greetings
+  cardType: cloze
+  prompt: Hei, ___ å møte deg!
+  answer: hyggelig
+  lemma: hyggelig
+  target: hyggelig
+  sentence: Hei, hyggelig å møte deg!
+  sentenceTranslation: Hi, nice to meet you!
+  acceptedAnswers:
+    - koselig
+    - fint
+    - godt
+  hint: (nice)
+  grammarTags:
+    - adjective
+  explanation: Hyggelig alone also works as a reply when introduced.
+- id: norwegian-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: health-help
+  cardType: recognition
+  prompt: jeg forstår ikke
+  answer: I don't understand
+  lemma: jeg forstår ikke
+  target: jeg forstår ikke
+  sentence: Beklager, jeg forstår ikke norsk.
+  sentenceTranslation: Sorry, I do not understand Norwegian.
+  acceptedAnswers:
+    - I do not understand
+  grammarTags:
+    - phrase
+  explanation: Ikke comes after the verb in a main clause.
+- id: norwegian-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: health-help
+  cardType: production
+  prompt: can you help me
+  answer: kan du hjelpe meg
+  lemma: kan du hjelpe meg
+  target: kan du hjelpe meg
+  sentence: Unnskyld, kan du hjelpe meg litt?
+  sentenceTranslation: Excuse me, can you help me a little?
+  acceptedAnswers:
+    - kan du hjelpe meg?
+    - kunne du hjelpe meg
+  grammarTags:
+    - phrase
+  explanation: Norwegian has no direct word for please here.
+- id: norwegian-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: work-study
+  cardType: cloze
+  prompt: Unnskyld, ___ du engelsk?
+  answer: snakker
+  lemma: snakke
+  target: snakker
+  sentence: Unnskyld, snakker du engelsk?
+  sentenceTranslation: Excuse me, do you speak English?
+  acceptedAnswers:
+    - prater
+  hint: (speak)
+  grammarTags:
+    - verb
+    - present
+  explanation: Questions put the verb first, with no word for do.
+- id: norwegian-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: work-study
+  cardType: recognition
+  prompt: litt norsk
+  answer: a little Norwegian
+  lemma: litt norsk
+  target: litt norsk
+  sentence: Jeg snakker bare litt norsk.
+  sentenceTranslation: I only speak a little Norwegian.
+  acceptedAnswers:
+    - a bit of Norwegian
+    - some Norwegian
+  grammarTags:
+    - phrase
+  explanation: Litt means a little and never changes form.
+- id: norwegian-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: recognition
+  prompt: hvordan går det
+  answer: how are you
+  lemma: hvordan går det
+  target: hvordan går det
+  sentence: Hei, hvordan går det med deg?
+  sentenceTranslation: Hi, how are you?
+  acceptedAnswers:
+    - how is it going
+    - how's it going
+    - how are things
+  grammarTags:
+    - phrase
+  explanation: Literally how goes it.
+- id: norwegian-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: greetings
+  cardType: production
+  prompt: just fine
+  answer: bare bra
+  lemma: bare bra
+  target: bare bra
+  sentence: Det går bare bra, takk.
+  sentenceTranslation: I am just fine, thanks.
+  acceptedAnswers:
+    - helt fint
+    - bare fint
+  hint: (reply to how are you)
+  grammarTags:
+    - phrase
+  explanation: The most common reply to hvordan går det.
+- id: norwegian-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: cloze
+  prompt: Jeg ___ Maria, og du?
+  answer: heter
+  lemma: hete
+  target: heter
+  sentence: Jeg heter Maria, og du?
+  sentenceTranslation: My name is Maria, and you?
+  hint: (am called)
+  grammarTags:
+    - verb
+    - present
+  explanation: Heter means is called, so no word for name is needed.
+- id: norwegian-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: health-help
+  cardType: recognition
+  prompt: beklager
+  answer: sorry
+  lemma: beklager
+  target: beklager
+  sentence: Beklager, jeg er litt sen.
+  sentenceTranslation: Sorry, I am a little late.
+  acceptedAnswers:
+    - I'm sorry
+    - I am sorry
+  grammarTags:
+    - phrase
+  explanation: A polite apology, slightly more formal than unnskyld.
+- id: norwegian-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: health-help
+  cardType: cloze
+  prompt: Kan du ___ det, er du snill?
+  answer: gjenta
+  lemma: gjenta
+  target: gjenta
+  sentence: Kan du gjenta det, er du snill?
+  sentenceTranslation: Can you repeat that, please?
+  acceptedAnswers:
+    - repetere
+  hint: (repeat)
+  grammarTags:
+    - verb
+    - infinitive
+  explanation: After modal verbs like kan the infinitive has no å.
+- id: norwegian-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: food-dining
+  cardType: recognition
+  prompt: jeg vil gjerne ha
+  answer: I would like
+  lemma: jeg vil gjerne ha
+  target: jeg vil gjerne ha
+  sentence: Jeg vil gjerne ha en kaffe.
+  sentenceTranslation: I would like a coffee.
+  acceptedAnswers:
+    - I'd like
+    - I would like to have
+  grammarTags:
+    - phrase
+  explanation: A polite and safe way to order anything.
+- id: norwegian-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: food-dining
+  cardType: cloze
+  prompt: Her er kaffen, ___!
+  answer: vær så god
+  lemma: vær så god
+  target: vær så god
+  sentence: Her er kaffen, vær så god!
+  sentenceTranslation: Here is the coffee, here you go!
+  acceptedAnswers:
+    - værsågod
+    - versågod
+  hint: (here you go)
+  grammarTags:
+    - phrase
+  explanation: Said when handing something over or inviting people to eat.
+- id: norwegian-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: food-dining
+  cardType: production
+  prompt: the bill, please
+  answer: regningen, takk
+  lemma: regningen, takk
+  target: regningen, takk
+  sentence: Kan vi få regningen, takk?
+  sentenceTranslation: Can we have the bill, please?
+  acceptedAnswers:
+    - regninga, takk
+    - regningen takk
+  grammarTags:
+    - phrase
+  explanation: Takk does the job of please in short requests.
+- id: norwegian-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: travel
+  cardType: recognition
+  prompt: hvor er
+  answer: where is
+  lemma: hvor er
+  target: hvor er
+  sentence: Hvor er toalettet, er du snill?
+  sentenceTranslation: Where is the toilet, please?
+  acceptedAnswers:
+    - where are
+  grammarTags:
+    - phrase
+  explanation: Add any place in the definite form after it.
+- id: norwegian-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: travel
+  cardType: cloze
+  prompt: Ta ___ ved banken.
+  answer: til høyre
+  lemma: til høyre
+  target: til høyre
+  sentence: Ta til høyre ved banken.
+  sentenceTranslation: Turn right at the bank.
+  hint: (to the right)
+  grammarTags:
+    - phrase
+  explanation: The opposite is til venstre.
+- id: norwegian-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: travel
+  cardType: production
+  prompt: to the left
+  answer: til venstre
+  lemma: til venstre
+  target: til venstre
+  sentence: Hotellet ligger til venstre her.
+  sentenceTranslation: The hotel is on the left here.
+  acceptedAnswers:
+    - på venstre side
+  hint: (direction)
+  grammarTags:
+    - phrase
+  explanation: The opposite is til høyre.
+- id: norwegian-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: travel
+  cardType: recognition
+  prompt: jeg har gått meg bort
+  answer: I am lost
+  lemma: jeg har gått meg bort
+  target: jeg har gått meg bort
+  sentence: Hjelp, jeg har gått meg bort!
+  sentenceTranslation: Help, I am lost!
+  acceptedAnswers:
+    - I'm lost
+    - I have got lost
+    - I've gotten lost
+  grammarTags:
+    - phrase
+  explanation: Used when lost on foot.
+- id: norwegian-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: shopping
+  cardType: recognition
+  prompt: hva koster det
+  answer: how much does it cost
+  lemma: hva koster det
+  target: hva koster det
+  sentence: Unnskyld, hva koster det her?
+  sentenceTranslation: Excuse me, how much does this cost?
+  acceptedAnswers:
+    - what does it cost
+    - how much is it
+  grammarTags:
+    - phrase
+  explanation: Norwegian asks what it costs, not how much.
+- id: norwegian-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: shopping
+  cardType: cloze
+  prompt: Kan jeg betale ___?
+  answer: med kort
+  lemma: kort
+  target: med kort
+  sentence: Kan jeg betale med kort?
+  sentenceTranslation: Can I pay by card?
+  hint: (by card)
+  grammarTags:
+    - phrase
+  explanation: Cards are accepted almost everywhere in Norway.
+- id: norwegian-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: shopping
+  cardType: production
+  prompt: I'm just looking
+  answer: jeg bare ser
+  lemma: jeg bare ser
+  target: jeg bare ser
+  sentence: Nei takk, jeg bare ser litt.
+  sentenceTranslation: No thanks, I am just looking around.
+  acceptedAnswers:
+    - jeg bare kikker
+    - jeg ser bare
+    - jeg kikker bare
+  hint: (in a shop)
+  grammarTags:
+    - phrase
+  explanation: A friendly reply to shop staff.
+- id: norwegian-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: time-numbers
+  cardType: recognition
+  prompt: hva er klokka
+  answer: what time is it
+  lemma: hva er klokka
+  target: hva er klokka
+  sentence: Unnskyld, hva er klokka nå?
+  sentenceTranslation: Excuse me, what time is it now?
+  acceptedAnswers:
+    - what's the time
+    - what is the time
+  grammarTags:
+    - phrase
+  explanation: Literally what is the clock.
+- id: norwegian-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: time-numbers
+  cardType: cloze
+  prompt: Hvilken dag er det ___?
+  answer: i dag
+  lemma: i dag
+  target: i dag
+  sentence: Hvilken dag er det i dag?
+  sentenceTranslation: What day is it today?
+  hint: (today)
+  grammarTags:
+    - adverb
+  explanation: Always written as two words.
+- id: norwegian-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: time-numbers
+  cardType: recognition
+  prompt: i morgen
+  answer: tomorrow
+  lemma: i morgen
+  target: i morgen
+  sentence: Vi reiser til Bergen i morgen.
+  sentenceTranslation: We are going to Bergen tomorrow.
+  grammarTags:
+    - adverb
+  explanation: Two words, while morgen alone means morning.
+- id: norwegian-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: health-help
+  cardType: recognition
+  prompt: hjelp
+  answer: help
+  lemma: hjelp
+  target: hjelp
+  sentence: Hjelp, ring en ambulanse nå!
+  sentenceTranslation: Help, call an ambulance now!
+  grammarTags:
+    - phrase
+  explanation: The medical emergency number in Norway is 113.
+- id: norwegian-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: health-help
+  cardType: production
+  prompt: I need a doctor
+  answer: jeg trenger en lege
+  lemma: jeg trenger en lege
+  target: jeg trenger en lege
+  sentence: Unnskyld, jeg trenger en lege.
+  sentenceTranslation: Excuse me, I need a doctor.
+  acceptedAnswers:
+    - jeg må ha en lege
+    - jeg behøver en lege
+  grammarTags:
+    - phrase
+  explanation: Trenger takes a direct object, just like need.
+- id: norwegian-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: greetings
+  cardType: recognition
+  prompt: takk for maten
+  answer: thanks for the food
+  lemma: takk for maten
+  target: takk for maten
+  sentence: Takk for maten, det smakte godt!
+  sentenceTranslation: Thanks for the food, it tasted good!
+  acceptedAnswers:
+    - thank you for the food
+    - thanks for the meal
+  grammarTags:
+    - phrase
+  explanation: Norwegians say this after every shared meal.
+- id: norwegian-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: greetings
+  cardType: cloze
+  prompt: Ha det bra, ___!
+  answer: vi ses
+  lemma: sees
+  target: vi ses
+  sentence: Ha det bra, vi ses!
+  sentenceTranslation: Goodbye, see you!
+  acceptedAnswers:
+    - vi sees
+    - vi snakkes
+  hint: (see you)
+  grammarTags:
+    - phrase
+  explanation: Often followed by a time, as in vi ses i morgen.
+- id: norwegian-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: greetings
+  cardType: recognition
+  prompt: tusen takk
+  answer: thank you very much
+  lemma: tusen takk
+  target: tusen takk
+  sentence: Tusen takk for all hjelpen!
+  sentenceTranslation: Thank you very much for all the help!
+  acceptedAnswers:
+    - thanks a lot
+    - many thanks
+    - a thousand thanks
+  grammarTags:
+    - phrase
+  explanation: Literally a thousand thanks.
+- id: norwegian-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: opinions
+  cardType: cloze
+  prompt: Beklager, ___ svaret.
+  answer: jeg vet ikke
+  lemma: vite
+  target: jeg vet ikke
+  sentence: Beklager, jeg vet ikke svaret.
+  sentenceTranslation: Sorry, I do not know the answer.
+  hint: (I don't know)
+  grammarTags:
+    - phrase
+  explanation: Vet is the present tense of å vite.
+- id: norwegian-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: opinions
+  cardType: recognition
+  prompt: det er greit
+  answer: that's okay
+  lemma: det er greit
+  target: det er greit
+  sentence: Ja, det er greit for meg.
+  sentenceTranslation: Yes, that is okay with me.
+  acceptedAnswers:
+    - it's okay
+    - that's fine
+    - it is fine
+    - that is okay
+  grammarTags:
+    - phrase
+  explanation: Agrees to a plan or accepts an apology.
+- id: norwegian-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: travel
+  cardType: cloze
+  prompt: Takk for i kveld, ___ hjem nå.
+  answer: jeg drar
+  lemma: dra
+  target: jeg drar
+  sentence: Takk for i kveld, jeg drar hjem nå.
+  sentenceTranslation: Thanks for tonight, I am leaving for home now.
+  acceptedAnswers:
+    - jeg reiser
+    - jeg går
+  hint: (I'm leaving)
+  grammarTags:
+    - verb
+    - present
+  explanation: Dra means to leave or to go somewhere.
+- id: norwegian-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: greetings
+  cardType: production
+  prompt: good night
+  answer: god natt
+  lemma: god natt
+  target: god natt
+  sentence: God natt, sov godt!
+  sentenceTranslation: Good night, sleep well!
+  acceptedAnswers:
+    - natta
+  hint: (at bedtime)
+  grammarTags:
+    - phrase
+  explanation: Only said at bedtime, not when arriving.
+- id: norwegian-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: greetings
+  cardType: cloze
+  prompt: Hei og ___ til Norge!
+  answer: velkommen
+  lemma: velkommen
+  target: velkommen
+  sentence: Hei og velkommen til Norge!
+  sentenceTranslation: Hi and welcome to Norway!
+  hint: (welcome)
+  grammarTags:
+    - adjective
+  explanation: The plural form is velkomne.
+- id: norwegian-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: connectors
+  cardType: recognition
+  prompt: og
+  answer: and
+  lemma: og
+  target: og
+  sentence: Jeg har en hund og en katt.
+  sentenceTranslation: I have a dog and a cat.
+  grammarTags:
+    - conjunction
+  explanation: The g is silent in most speech.
+- id: norwegian-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: time-numbers
+  cardType: recognition
+  prompt: en
+  answer: one
+  lemma: en
+  target: en
+  sentence: Jeg har en bror.
+  sentenceTranslation: I have one brother.
+  acceptedAnswers:
+    - a
+    - an
+  grammarTags:
+    - number
+  explanation: One is en, ei or ett, depending on gender.
+- id: norwegian-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: greetings
+  cardType: cloze
+  prompt: Jeg ___ ny i byen.
+  answer: er
+  lemma: være
+  target: er
+  sentence: Jeg er ny i byen.
+  sentenceTranslation: I am new in town.
+  hint: (am)
+  grammarTags:
+    - verb
+    - present
+  explanation: Er covers am, is and are.
+- id: norwegian-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: connectors
+  cardType: recognition
+  prompt: på
+  answer: "on"
+  lemma: på
+  target: på
+  sentence: Boka ligger på bordet.
+  sentenceTranslation: The book is on the table.
+  acceptedAnswers:
+    - at
+    - in
+  grammarTags:
+    - preposition
+  explanation: Also used in fixed phrases where English has at or in.
+- id: norwegian-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: daily-routine
+  cardType: recognition
+  prompt: jeg har
+  answer: I have
+  lemma: ha
+  target: jeg har
+  sentence: Jeg har to søsken.
+  sentenceTranslation: I have two siblings.
+  acceptedAnswers:
+    - I've
+  grammarTags:
+    - verb
+    - present
+  explanation: The past tense is hadde.
+- id: norwegian-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: greetings
+  cardType: recognition
+  prompt: jeg
+  answer: I
+  lemma: jeg
+  target: jeg
+  sentence: I dag er jeg veldig glad.
+  sentenceTranslation: Today I am very happy.
+  grammarTags:
+    - pronoun
+  explanation: Written with a small letter unless it starts a sentence.
+- id: norwegian-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: connectors
+  cardType: cloze
+  prompt: Jeg vil ___ ha kaffe.
+  answer: også
+  lemma: også
+  target: også
+  sentence: Jeg vil også ha kaffe.
+  sentenceTranslation: I also want coffee.
+  acceptedAnswers:
+    - òg
+  hint: (also)
+  grammarTags:
+    - adverb
+  explanation: Usually placed right after the verb.
+- id: norwegian-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: time-numbers
+  cardType: recognition
+  prompt: nå
+  answer: now
+  lemma: nå
+  target: nå
+  sentence: Hva skal vi gjøre nå?
+  sentenceTranslation: What shall we do now?
+  grammarTags:
+    - adverb
+  explanation: Å nå is a verb meaning to reach.
+- id: norwegian-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: greetings
+  cardType: production
+  prompt: they
+  answer: de
+  lemma: de
+  target: de
+  sentence: Bor de i Norge nå?
+  sentenceTranslation: Do they live in Norway now?
+  grammarTags:
+    - pronoun
+  explanation: Pronounced like di. The object form is dem.
+- id: norwegian-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: connectors
+  cardType: recognition
+  prompt: til
+  answer: to
+  lemma: til
+  target: til
+  sentence: Vi reiser til Oslo.
+  sentenceTranslation: We are travelling to Oslo.
+  acceptedAnswers:
+    - for
+    - until
+  grammarTags:
+    - preposition
+  explanation: Til also shows possession, as in boka til Per.
+- id: norwegian-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: travel
+  cardType: recognition
+  prompt: her
+  answer: here
+  lemma: her
+  target: her
+  sentence: Kan du stoppe her?
+  sentenceTranslation: Can you stop here?
+  grammarTags:
+    - adverb
+  explanation: Hit is used for movement towards here.
+- id: norwegian-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: greetings
+  cardType: recognition
+  prompt: du
+  answer: you
+  lemma: du
+  target: du
+  sentence: Hvor bor du nå, Per?
+  sentenceTranslation: Where do you live now, Per?
+  grammarTags:
+    - pronoun
+  explanation: Used with everyone, since formal De is almost gone.
+- id: norwegian-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: connectors
+  cardType: cloze
+  prompt: Vi går hjem ___ filmen.
+  answer: etter
+  lemma: etter
+  target: etter
+  sentence: Vi går hjem etter filmen.
+  sentenceTranslation: We are going home after the film.
+  hint: (after)
+  grammarTags:
+    - preposition
+  explanation: The opposite is før.
+- id: norwegian-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: daily-routine
+  cardType: recognition
+  prompt: gjør
+  answer: do
+  lemma: gjøre
+  target: gjør
+  sentence: Hva gjør du i kveld?
+  sentenceTranslation: What are you doing tonight?
+  acceptedAnswers:
+    - does
+    - is doing
+    - are doing
+    - doing
+  grammarTags:
+    - verb
+    - present
+  explanation: The r is pronounced, but the g is silent.
+- id: norwegian-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: greetings
+  cardType: production
+  prompt: we
+  answer: vi
+  lemma: vi
+  target: vi
+  sentence: I kveld lager vi mat.
+  sentenceTranslation: Tonight we are making food.
+  grammarTags:
+    - pronoun
+  explanation: The object form is oss.
+- id: norwegian-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: connectors
+  cardType: recognition
+  prompt: for
+  answer: on account of
+  lemma: for
+  target: for
+  sentence: Takk for hjelpen i dag.
+  sentenceTranslation: Thanks for the help today.
+  acceptedAnswers:
+    - too
+  grammarTags:
+    - preposition
+  explanation: For also means too, as in for stor.
+- id: norwegian-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: shopping
+  cardType: recognition
+  prompt: denne
+  answer: this one
+  lemma: denne
+  target: denne
+  sentence: Jeg tar denne, takk.
+  sentenceTranslation: I will take this one, thanks.
+  acceptedAnswers:
+    - this
+  grammarTags:
+    - pronoun
+  explanation: Use dette for neuter nouns.
+- id: norwegian-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: greetings
+  cardType: recognition
+  prompt: han
+  answer: he
+  lemma: han
+  target: han
+  sentence: Han kommer fra Trondheim.
+  sentenceTranslation: He comes from Trondheim.
+  acceptedAnswers:
+    - him
+  grammarTags:
+    - pronoun
+  explanation: The object form is ham or han.
+- id: norwegian-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: connectors
+  cardType: cloze
+  prompt: Vet du ___ bussen kommer?
+  answer: når
+  lemma: når
+  target: når
+  sentence: Vet du når bussen kommer?
+  sentenceTranslation: Do you know when the bus is coming?
+  hint: (when)
+  grammarTags:
+    - question-word
+  explanation: In a direct question the verb would come second.
+- id: norwegian-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: time-numbers
+  cardType: recognition
+  prompt: året
+  answer: the year
+  lemma: år
+  target: året
+  sentence: Året har tolv måneder.
+  sentenceTranslation: The year has twelve months.
+  acceptedAnswers:
+    - year
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et år in the indefinite. Tre år gammel means three years old.
+- id: norwegian-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: greetings
+  cardType: recognition
+  prompt: hun
+  answer: she
+  lemma: hun
+  target: hun
+  sentence: Hun er en god venn.
+  sentenceTranslation: She is a good friend.
+  grammarTags:
+    - pronoun
+  explanation: The object form is henne.
+- id: norwegian-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: connectors
+  cardType: recognition
+  prompt: ikke
+  answer: not
+  lemma: ikke
+  target: ikke
+  sentence: Jeg liker ikke kaffe.
+  sentenceTranslation: I do not like coffee.
+  grammarTags:
+    - adverb
+  explanation: In main clauses ikke follows the verb.
+- id: norwegian-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: daily-routine
+  cardType: cloze
+  prompt: Barna ___ på TV nå.
+  answer: ser
+  lemma: se
+  target: ser
+  sentence: Barna ser på TV nå.
+  sentenceTranslation: The children are watching TV now.
+  acceptedAnswers:
+    - titter
+  hint: (watching)
+  grammarTags:
+    - verb
+    - present
+  explanation: Se på means to watch or look at.
+- id: norwegian-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: travel
+  cardType: recognition
+  prompt: der
+  answer: there
+  lemma: der
+  target: der
+  sentence: Holdeplassen er der borte.
+  sentenceTranslation: The stop is over there.
+  grammarTags:
+    - adverb
+  explanation: Dit is used for movement towards there.
+- id: norwegian-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: connectors
+  cardType: recognition
+  prompt: med
+  answer: with
+  lemma: med
+  target: med
+  sentence: Hun bor med familien sin.
+  sentenceTranslation: She lives with her family.
+  acceptedAnswers:
+    - by
+  grammarTags:
+    - preposition
+  explanation: Also means by, as in med buss.
+- id: norwegian-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: greetings
+  cardType: cloze
+  prompt: Jeg ___ fra Spania.
+  answer: kommer
+  lemma: komme
+  target: kommer
+  sentence: Jeg kommer fra Spania.
+  sentenceTranslation: I come from Spain.
+  acceptedAnswers:
+    - er
+  hint: (come)
+  grammarTags:
+    - verb
+    - present
+  explanation: The same present form is used for all persons.
+- id: norwegian-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: time-numbers
+  cardType: recognition
+  prompt: to
+  answer: two
+  lemma: to
+  target: to
+  sentence: Vi har to barn.
+  sentenceTranslation: We have two children.
+  grammarTags:
+    - number
+  explanation: Pronounced with a long o sound, close to too.
+- id: norwegian-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: connectors
+  cardType: recognition
+  prompt: om
+  answer: about
+  lemma: om
+  target: om
+  sentence: Boka handler om Norge.
+  sentenceTranslation: The book is about Norway.
+  acceptedAnswers:
+    - if
+    - in
+  grammarTags:
+    - preposition
+  explanation: Om en time means in an hour.
+- id: norwegian-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: work-study
+  cardType: cloze
+  prompt: Hun snakker godt ___.
+  answer: norsk
+  lemma: norsk
+  target: norsk
+  sentence: Hun snakker godt norsk.
+  sentenceTranslation: She speaks good Norwegian.
+  hint: (Norwegian)
+  grammarTags:
+    - noun
+    - masculine
+    - indefinite
+  explanation: Languages are written with a small letter.
+- id: norwegian-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: opinions
+  cardType: recognition
+  prompt: god
+  answer: good (of food or quality)
+  lemma: god
+  target: god
+  sentence: Suppa er varm og god.
+  sentenceTranslation: The soup is hot and good.
+  acceptedAnswers:
+    - good
+    - tasty
+    - nice
+  grammarTags:
+    - adjective
+  explanation: Forms are god, godt and gode.
+- id: norwegian-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: connectors
+  cardType: recognition
+  prompt: fra
+  answer: from
+  lemma: fra
+  target: fra
+  sentence: Hvor kommer du fra?
+  sentenceTranslation: Where do you come from?
+  grammarTags:
+    - preposition
+  explanation: The preposition can end the question, as in English.
+- id: norwegian-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: health-help
+  cardType: recognition
+  prompt: bra
+  answer: good
+  lemma: bra
+  target: bra
+  sentence: Alt er bra nå.
+  sentenceTranslation: Everything is good now.
+  acceptedAnswers:
+    - well
+    - fine
+  grammarTags:
+    - adjective
+  explanation: Bra never changes form.
+- id: norwegian-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: travel
+  cardType: cloze
+  prompt: Når ___ neste buss?
+  answer: går
+  lemma: gå
+  target: går
+  sentence: Når går neste buss?
+  sentenceTranslation: When does the next bus leave?
+  acceptedAnswers:
+    - kjører
+    - drar
+  hint: (leaves)
+  grammarTags:
+    - verb
+    - present
+  explanation: Går also means walk or go.
+- id: norwegian-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: connectors
+  cardType: recognition
+  prompt: men
+  answer: but
+  lemma: men
+  target: men
+  sentence: Jeg er trøtt, men glad.
+  sentenceTranslation: I am sleepy but happy.
+  grammarTags:
+    - conjunction
+  explanation: A comma normally comes before men.
+- id: norwegian-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: opinions
+  cardType: recognition
+  prompt: kanskje
+  answer: maybe
+  lemma: kanskje
+  target: kanskje
+  sentence: Kanskje det blir regn.
+  sentenceTranslation: Maybe there will be rain.
+  acceptedAnswers:
+    - perhaps
+  grammarTags:
+    - adverb
+  explanation: Pronounced with a sh sound in the middle.
+- id: norwegian-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: time-numbers
+  cardType: recognition
+  prompt: i går
+  answer: yesterday
+  lemma: i går
+  target: i går
+  sentence: Vi kom hjem i går.
+  sentenceTranslation: We came home yesterday.
+  grammarTags:
+    - adverb
+  explanation: Always two words.
+- id: norwegian-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: connectors
+  cardType: production
+  prompt: before
+  answer: før
+  lemma: før
+  target: før
+  sentence: Vask hendene før du spiser.
+  sentenceTranslation: Wash your hands before you eat.
+  acceptedAnswers:
+    - innen
+  grammarTags:
+    - preposition
+  explanation: The opposite is etter.
+- id: norwegian-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: shopping
+  cardType: production
+  prompt: something else
+  answer: noe annet
+  lemma: noe annet
+  target: noe annet
+  sentence: Vil du ha noe annet?
+  sentenceTranslation: Do you want something else?
+  acceptedAnswers:
+    - noe mer
+  grammarTags:
+    - pronoun
+  explanation: Shop staff often ask Var det noe annet.
+- id: norwegian-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: health-help
+  cardType: recognition
+  prompt: trenger
+  answer: need
+  lemma: trenge
+  target: trenger
+  sentence: Jeg trenger litt hvile.
+  sentenceTranslation: I need some rest.
+  acceptedAnswers:
+    - needs
+  grammarTags:
+    - verb
+    - present
+  explanation: Trenger ikke å means do not need to.
+- id: norwegian-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: connectors
+  cardType: recognition
+  prompt: hva
+  answer: what
+  lemma: hva
+  target: hva
+  sentence: Hva vil du spise?
+  sentenceTranslation: What do you want to eat?
+  grammarTags:
+    - question-word
+  explanation: The h is silent in all hv words.
+- id: norwegian-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: time-numbers
+  cardType: recognition
+  prompt: dagen
+  answer: the day
+  lemma: dag
+  target: dagen
+  sentence: Dagen er lang om sommeren.
+  sentenceTranslation: The day is long in summer.
+  acceptedAnswers:
+    - day
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en dag in the indefinite. The g is often silent in i dag.
+- id: norwegian-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: work-study
+  cardType: production
+  prompt: I use
+  answer: jeg bruker
+  lemma: bruke
+  target: jeg bruker
+  sentence: Jeg bruker appen hver dag.
+  sentenceTranslation: I use the app every day.
+  acceptedAnswers:
+    - jeg benytter
+  grammarTags:
+    - verb
+    - present
+  explanation: Bruke also means to spend money or time.
+- id: norwegian-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: connectors
+  cardType: recognition
+  prompt: eller
+  answer: or
+  lemma: eller
+  target: eller
+  sentence: Vil du ha te eller kaffe?
+  sentenceTranslation: Do you want tea or coffee?
+  grammarTags:
+    - conjunction
+  explanation: Enten eller means either or.
+- id: norwegian-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: opinions
+  cardType: recognition
+  prompt: jeg tror
+  answer: I think (believe)
+  lemma: tro
+  target: jeg tror
+  sentence: Jeg tror han er hjemme.
+  sentenceTranslation: I think he is at home.
+  acceptedAnswers:
+    - I think
+    - I believe
+  grammarTags:
+    - verb
+    - present
+  explanation: Tror is for what you believe to be true.
+- id: norwegian-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: time-numbers
+  cardType: cloze
+  prompt: Unnskyld, ___ er dere?
+  answer: hvor mange
+  lemma: hvor mange
+  target: hvor mange
+  sentence: Unnskyld, hvor mange er dere?
+  sentenceTranslation: Excuse me, how many are you?
+  hint: (how many)
+  grammarTags:
+    - question-word
+  explanation: Mange counts things, mye measures amounts.
+- id: norwegian-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: connectors
+  cardType: recognition
+  prompt: hvor
+  answer: where
+  lemma: hvor
+  target: hvor
+  sentence: Hvor bor foreldrene dine?
+  sentenceTranslation: Where do your parents live?
+  acceptedAnswers:
+    - how
+  grammarTags:
+    - question-word
+  explanation: Before an adjective it means how, as in hvor stor.
+- id: norwegian-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: opinions
+  cardType: recognition
+  prompt: veldig
+  answer: very
+  lemma: veldig
+  target: veldig
+  sentence: Hun er veldig snill.
+  sentenceTranslation: She is very kind.
+  grammarTags:
+    - adverb
+  explanation: The final g is silent.
+- id: norwegian-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: shopping
+  cardType: recognition
+  prompt: stor
+  answer: big
+  lemma: stor
+  target: stor
+  sentence: Har du en stor pose?
+  sentenceTranslation: Do you have a big bag?
+  acceptedAnswers:
+    - large
+  grammarTags:
+    - adjective
+  explanation: Forms are stor, stort and store.
+- id: norwegian-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: connectors
+  cardType: production
+  prompt: how
+  answer: hvordan
+  lemma: hvordan
+  target: hvordan
+  sentence: Vet du hvordan man gjør det?
+  sentenceTranslation: Do you know how to do it?
+  acceptedAnswers:
+    - åssen
+  hint: (in what way)
+  grammarTags:
+    - question-word
+  explanation: Used for how in the sense of in what way.
+- id: norwegian-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: time-numbers
+  cardType: recognition
+  prompt: tre
+  answer: three
+  lemma: tre
+  target: tre
+  sentence: Det er tre personer her.
+  sentenceTranslation: There are three people here.
+  acceptedAnswers:
+    - tree
+  grammarTags:
+    - number
+  explanation: Et tre as a noun means a tree.
+- id: norwegian-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: opinions
+  cardType: recognition
+  prompt: jeg liker
+  answer: I like
+  lemma: like
+  target: jeg liker
+  sentence: Jeg liker norsk mat.
+  sentenceTranslation: I like Norwegian food.
+  grammarTags:
+    - verb
+    - present
+  explanation: Add å before a verb, as in jeg liker å lese.
+- id: norwegian-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: connectors
+  cardType: production
+  prompt: without
+  answer: uten
+  lemma: uten
+  target: uten
+  sentence: Jeg drikker kaffe uten melk.
+  sentenceTranslation: I drink coffee without milk.
+  grammarTags:
+    - preposition
+  explanation: The opposite is med.
+- id: norwegian-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: daily-routine
+  cardType: cloze
+  prompt: Vi ___ opp klokka sju.
+  answer: står
+  lemma: stå
+  target: står
+  sentence: Vi står opp klokka sju.
+  sentenceTranslation: We get up at seven.
+  hint: (get)
+  grammarTags:
+    - verb
+    - present
+  explanation: Stå opp is a verb plus particle meaning get out of bed.
+- id: norwegian-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: shopping
+  cardType: recognition
+  prompt: ny
+  answer: new
+  lemma: ny
+  target: ny
+  sentence: Jeg trenger en ny telefon.
+  sentenceTranslation: I need a new phone.
+  grammarTags:
+    - adjective
+  explanation: Forms are ny, nytt and nye.
+- id: norwegian-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: connectors
+  cardType: cloze
+  prompt: Katten sover ___ bordet.
+  answer: under
+  lemma: under
+  target: under
+  sentence: Katten sover under bordet.
+  sentenceTranslation: The cat is sleeping under the table.
+  hint: (below)
+  grammarTags:
+    - preposition
+  explanation: The opposite is over or på.
+- id: norwegian-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: work-study
+  cardType: recognition
+  prompt: jobben
+  answer: the job
+  lemma: jobb
+  target: jobben
+  sentence: Jeg liker jobben min.
+  sentenceTranslation: I like my job.
+  acceptedAnswers:
+    - the work
+    - job
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en jobb in the indefinite. På jobb means at work.
+- id: norwegian-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: greetings
+  cardType: recognition
+  prompt: barna
+  answer: the children
+  lemma: barn
+  target: barna
+  sentence: Barna leker ute i dag.
+  sentenceTranslation: The children are playing outside today.
+  acceptedAnswers:
+    - the kids
+    - children
+  grammarTags:
+    - noun
+    - neuter
+    - plural
+    - definite
+  explanation: Et barn, to barn, and barna for the children.
+- id: norwegian-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: connectors
+  cardType: production
+  prompt: between
+  answer: mellom
+  lemma: mellom
+  target: mellom
+  sentence: Skolen ligger mellom banken og parken.
+  sentenceTranslation: The school is between the bank and the park.
+  acceptedAnswers:
+    - imellom
+  grammarTags:
+    - preposition
+  explanation: Imellom is a longer form with the same meaning.
+- id: norwegian-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: food-dining
+  cardType: recognition
+  prompt: maten
+  answer: the food
+  lemma: mat
+  target: maten
+  sentence: Maten er klar nå!
+  sentenceTranslation: The food is ready now!
+  acceptedAnswers:
+    - food
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine uncountable noun, mat in the indefinite, with no plural.
+- id: norwegian-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: travel
+  cardType: cloze
+  prompt: Er det ___ herfra?
+  answer: langt
+  lemma: langt
+  target: langt
+  sentence: Er det langt herfra?
+  sentenceTranslation: Is it far from here?
+  hint: (far)
+  grammarTags:
+    - adverb
+  explanation: The opposite is nær or ikke langt.
+- id: norwegian-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: connectors
+  cardType: cloze
+  prompt: Sønnen min spør alltid ___.
+  answer: hvorfor
+  lemma: hvorfor
+  target: hvorfor
+  sentence: Sønnen min spør alltid hvorfor.
+  sentenceTranslation: My son always asks why.
+  hint: (why)
+  grammarTags:
+    - question-word
+  explanation: The h is silent.
+- id: norwegian-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: work-study
+  cardType: production
+  prompt: at work
+  answer: på jobb
+  lemma: på jobb
+  target: på jobb
+  sentence: Jeg er på jobb til fire.
+  sentenceTranslation: I am at work until four.
+  acceptedAnswers:
+    - på jobben
+    - på arbeid
+  grammarTags:
+    - phrase
+  explanation: No article is used in this fixed phrase.
+- id: norwegian-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: health-help
+  cardType: cloze
+  prompt: Jeg ___ meg mye bedre.
+  answer: føler
+  lemma: føle
+  target: føler
+  sentence: Jeg føler meg mye bedre.
+  sentenceTranslation: I feel much better.
+  acceptedAnswers:
+    - kjenner
+  hint: (feel)
+  grammarTags:
+    - verb
+    - reflexive
+  explanation: The verb is reflexive, so add meg, deg or seg.
+- id: norwegian-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: connectors
+  cardType: cloze
+  prompt: Jeg spiser ___ jeg er sulten.
+  answer: fordi
+  lemma: fordi
+  target: fordi
+  sentence: Jeg spiser fordi jeg er sulten.
+  sentenceTranslation: I eat because I am hungry.
+  acceptedAnswers:
+    - siden
+    - ettersom
+  hint: (because)
+  grammarTags:
+    - subordinating-conjunction
+  explanation: Answers the question hvorfor, why.
+- id: norwegian-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: opinions
+  cardType: production
+  prompt: wrong
+  answer: feil
+  lemma: feil
+  target: feil
+  sentence: Svaret ditt er feil.
+  sentenceTranslation: Your answer is wrong.
+  acceptedAnswers:
+    - galt
+    - gal
+    - uriktig
+  grammarTags:
+    - adjective
+  explanation: Feil does not change form as an adjective.
+- id: norwegian-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: shopping
+  cardType: recognition
+  prompt: penger
+  answer: money
+  lemma: penger
+  target: penger
+  sentence: Har du nok penger med?
+  sentenceTranslation: Do you have enough money with you?
+  grammarTags:
+    - noun
+    - plural
+  explanation: Always plural in Norwegian.
+- id: norwegian-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: connectors
+  cardType: cloze
+  prompt: Banken ligger ___ skolen.
+  answer: ved siden av
+  lemma: ved
+  target: ved siden av
+  sentence: Banken ligger ved siden av skolen.
+  sentenceTranslation: The bank is next to the school.
+  hint: (next to)
+  grammarTags:
+    - preposition
+  explanation: Literally by the side of.
+- id: norwegian-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: daily-routine
+  cardType: recognition
+  prompt: hver dag
+  answer: every day
+  lemma: hver
+  target: hver dag
+  sentence: Jeg går tur hver dag.
+  sentenceTranslation: I go for a walk every day.
+  acceptedAnswers:
+    - each day
+  grammarTags:
+    - adverb
+  explanation: Hver becomes hvert before neuter nouns.
+- id: norwegian-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: work-study
+  cardType: cloze
+  prompt: Hva ___ dette ordet?
+  answer: betyr
+  lemma: bety
+  target: betyr
+  sentence: Hva betyr dette ordet?
+  sentenceTranslation: What does this word mean?
+  hint: (mean)
+  grammarTags:
+    - verb
+    - present
+  explanation: A key question for every learner.
+- id: norwegian-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: opinions
+  cardType: recognition
+  prompt: viktig
+  answer: important
+  lemma: viktig
+  target: viktig
+  sentence: Dette er viktig for meg.
+  sentenceTranslation: This is important to me.
+  grammarTags:
+    - adjective
+  explanation: The final g is silent.
+- id: norwegian-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: travel
+  cardType: recognition
+  prompt: veien
+  answer: the road
+  lemma: vei
+  target: veien
+  sentence: Er dette veien til byen?
+  sentenceTranslation: Is this the way to town?
+  acceptedAnswers:
+    - the way
+    - road
+    - way
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en vei in the indefinite. Also means the way, as in directions.
+- id: norwegian-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: connectors
+  cardType: recognition
+  prompt: hvem
+  answer: who
+  lemma: hvem
+  target: hvem
+  sentence: Hvem er den mannen?
+  sentenceTranslation: Who is that man?
+  acceptedAnswers:
+    - whom
+  grammarTags:
+    - question-word
+  explanation: Used for both who and whom.
+- id: norwegian-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: greetings
+  cardType: cloze
+  prompt: Hun kom med ___ sin.
+  answer: mannen
+  lemma: mann
+  target: mannen
+  sentence: Hun kom med mannen sin.
+  sentenceTranslation: She came with her husband.
+  hint: (husband)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en mann in the indefinite. Mann means both man and husband. The plural is menn.
+- id: norwegian-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: shopping
+  cardType: cloze
+  prompt: Jeg skal ___ melk og brød.
+  answer: kjøpe
+  lemma: kjøpe
+  target: kjøpe
+  sentence: Jeg skal kjøpe melk og brød.
+  sentenceTranslation: I am going to buy milk and bread.
+  acceptedAnswers:
+    - handle
+  hint: (buy)
+  grammarTags:
+    - verb
+    - infinitive
+  explanation: The past tense is kjøpte.
+- id: norwegian-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: opinions
+  cardType: cloze
+  prompt: Jeg blir ___ med på tur.
+  answer: gjerne
+  lemma: gjerne
+  target: gjerne
+  sentence: Jeg blir gjerne med på tur.
+  sentenceTranslation: I would gladly join the walk.
+  hint: (gladly)
+  grammarTags:
+    - adverb
+  explanation: Shows that you are happy to do something.
+- id: norwegian-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: greetings
+  cardType: recognition
+  prompt: jeg kjenner
+  answer: I know (a person)
+  lemma: kjenne
+  target: jeg kjenner
+  sentence: Jeg kjenner mannen til Kari.
+  sentenceTranslation: I know Kari's husband.
+  acceptedAnswers:
+    - I know
+    - I feel
+  grammarTags:
+    - verb
+    - present
+  explanation: Use kjenner for people and vet for facts.
+- id: norwegian-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: shopping
+  cardType: recognition
+  prompt: liten
+  answer: small
+  lemma: liten
+  target: liten
+  sentence: Skjorta er litt for liten.
+  sentenceTranslation: The shirt is a bit too small.
+  acceptedAnswers:
+    - little
+  grammarTags:
+    - adjective
+  explanation: Irregular forms are liten, lita, lite and små.
+- id: norwegian-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: work-study
+  cardType: cloze
+  prompt: ___ du hva jeg mener?
+  answer: Skjønner
+  lemma: skjønne
+  target: Skjønner
+  sentence: Skjønner du hva jeg mener?
+  sentenceTranslation: Do you understand what I mean?
+  acceptedAnswers:
+    - forstår
+    - fatter
+  hint: (understand)
+  grammarTags:
+    - verb
+    - present
+  explanation: Skjønner is more casual than forstår.
+- id: norwegian-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: food-dining
+  cardType: recognition
+  prompt: vannet
+  answer: the water
+  lemma: vann
+  target: vannet
+  sentence: Vannet fra springen er godt.
+  sentenceTranslation: The tap water is good.
+  acceptedAnswers:
+    - water
+    - the lake
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et vann in the indefinite. Tap water is free and safe in Norway.
+- id: norwegian-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: opinions
+  cardType: recognition
+  prompt: vanskelig
+  answer: difficult
+  lemma: vanskelig
+  target: vanskelig
+  sentence: Uttalen er litt vanskelig.
+  sentenceTranslation: The pronunciation is a bit difficult.
+  acceptedAnswers:
+    - hard
+  grammarTags:
+    - adjective
+  explanation: The final g is silent.
+- id: norwegian-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: time-numbers
+  cardType: cloze
+  prompt: Skal du ut ___?
+  answer: i kveld
+  lemma: kveld
+  target: i kveld
+  sentence: Skal du ut i kveld?
+  sentenceTranslation: Are you going out tonight?
+  hint: (tonight)
+  grammarTags:
+    - adverb
+  explanation: Kveld is evening, while natt is the time you sleep.
+- id: norwegian-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: daily-routine
+  cardType: cloze
+  prompt: Jeg ___ fra åtte til fire.
+  answer: jobber
+  lemma: jobbe
+  target: jobber
+  sentence: Jeg jobber fra åtte til fire.
+  sentenceTranslation: I work from eight to four.
+  acceptedAnswers:
+    - arbeider
+  hint: (work)
+  grammarTags:
+    - verb
+    - present
+  explanation: Arbeide is a more formal alternative.
+- id: norwegian-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: opinions
+  cardType: cloze
+  prompt: Hva ___ du om maten?
+  answer: synes
+  lemma: synes
+  target: synes
+  sentence: Hva synes du om maten?
+  sentenceTranslation: What do you think of the food?
+  acceptedAnswers:
+    - syns
+    - mener
+  hint: (think)
+  grammarTags:
+    - verb
+    - present
+  explanation: Synes gives an opinion based on experience.
+- id: norwegian-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: work-study
+  cardType: recognition
+  prompt: spørsmålet
+  answer: the question
+  lemma: spørsmål
+  target: spørsmålet
+  sentence: Jeg forstår ikke spørsmålet.
+  sentenceTranslation: I do not understand the question.
+  acceptedAnswers:
+    - question
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et spørsmål in the indefinite. Stille et spørsmål means to ask a question.
+- id: norwegian-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: food-dining
+  cardType: cloze
+  prompt: Vi ___ middag klokka fem.
+  answer: spiser
+  lemma: spise
+  target: spiser
+  sentence: Vi spiser middag klokka fem.
+  sentenceTranslation: We eat dinner at five.
+  hint: (eat)
+  grammarTags:
+    - verb
+    - present
+  explanation: The past tense is spiste.
+- id: norwegian-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: opinions
+  cardType: recognition
+  prompt: dårlig
+  answer: bad
+  lemma: dårlig
+  target: dårlig
+  sentence: Været er dårlig i dag.
+  sentenceTranslation: The weather is bad today.
+  acceptedAnswers:
+    - poor
+    - unwell
+  grammarTags:
+    - adjective
+  explanation: Also means unwell when used about people.
+- id: norwegian-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: travel
+  cardType: cloze
+  prompt: Vi går tur i ___.
+  answer: byen
+  lemma: by
+  target: byen
+  sentence: Vi går tur i byen.
+  sentenceTranslation: We are taking a walk in the city.
+  hint: (the city)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en by in the indefinite. By covers both town and city. The plural is byer.
+- id: norwegian-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: connectors
+  cardType: production
+  prompt: behind
+  answer: bak
+  lemma: bak
+  target: bak
+  sentence: Hunden sitter bak døra.
+  sentenceTranslation: The dog is sitting behind the door.
+  grammarTags:
+    - preposition
+  explanation: The opposite is foran.
+- id: norwegian-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: health-help
+  cardType: recognition
+  prompt: hodet
+  answer: the head
+  lemma: hode
+  target: hodet
+  sentence: Jeg har vondt i hodet.
+  sentenceTranslation: I have a headache.
+  acceptedAnswers:
+    - head
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et hode in the indefinite. The d is silent in speech.
+- id: norwegian-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: daily-routine
+  cardType: cloze
+  prompt: Pappa ___ middag i dag.
+  answer: lager
+  lemma: lage
+  target: lager
+  sentence: Pappa lager middag i dag.
+  sentenceTranslation: Dad is making dinner today.
+  hint: (making)
+  grammarTags:
+    - verb
+    - present
+  explanation: Lager covers both make and is making.
+- id: norwegian-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: opinions
+  cardType: cloze
+  prompt: Ja, det er helt ___.
+  answer: riktig
+  lemma: riktig
+  target: riktig
+  sentence: Ja, det er helt riktig.
+  sentenceTranslation: Yes, that is quite right.
+  acceptedAnswers:
+    - rett
+    - korrekt
+  hint: (right)
+  grammarTags:
+    - adjective
+  explanation: The opposite is feil.
+- id: norwegian-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: greetings
+  cardType: recognition
+  prompt: navnet
+  answer: the name
+  lemma: navn
+  target: navnet
+  sentence: Hva er navnet ditt?
+  sentenceTranslation: What is your name?
+  acceptedAnswers:
+    - name
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et navn in the indefinite. Hva heter du is more common in casual talk.
+- id: norwegian-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: shopping
+  cardType: cloze
+  prompt: Kan jeg få ___ denne buksa?
+  answer: prøve
+  lemma: prøve
+  target: prøve
+  sentence: Kan jeg få prøve denne buksa?
+  sentenceTranslation: May I try on these trousers?
+  acceptedAnswers:
+    - teste
+  hint: (try on)
+  grammarTags:
+    - verb
+    - infinitive
+  explanation: Clothes are tried with prøve or prøve på seg.
+- id: norwegian-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: work-study
+  cardType: recognition
+  prompt: begynner
+  answer: begin
+  lemma: begynne
+  target: begynner
+  sentence: Kurset begynner i morgen.
+  sentenceTranslation: The course begins tomorrow.
+  acceptedAnswers:
+    - begins
+    - start
+    - starts
+  grammarTags:
+    - verb
+    - present
+  explanation: Starter is a common synonym.
+- id: norwegian-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: daily-routine
+  cardType: cloze
+  prompt: Jeg ___ avisen på nettet.
+  answer: leser
+  lemma: lese
+  target: leser
+  sentence: Jeg leser avisen på nettet.
+  sentenceTranslation: I read the newspaper online.
+  hint: (read)
+  grammarTags:
+    - verb
+    - present
+  explanation: The past tense is leste.
+- id: norwegian-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: health-help
+  cardType: cloze
+  prompt: Du må drikke ___.
+  answer: mye vann
+  lemma: vann
+  target: mye vann
+  sentence: Du må drikke mye vann.
+  sentenceTranslation: You must drink a lot of water.
+  acceptedAnswers:
+    - masse vann
+  hint: (a lot of water)
+  grammarTags:
+    - phrase
+  explanation: Mye goes with things you cannot count.
+- id: norwegian-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: opinions
+  cardType: recognition
+  prompt: lett
+  answer: easy
+  lemma: lett
+  target: lett
+  sentence: Norsk er ganske lett.
+  sentenceTranslation: Norwegian is quite easy.
+  acceptedAnswers:
+    - light
+  grammarTags:
+    - adjective
+  explanation: Lett also means light in weight.
+- id: norwegian-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: food-dining
+  cardType: cloze
+  prompt: Jeg ___ te om morgenen.
+  answer: drikker
+  lemma: drikke
+  target: drikker
+  sentence: Jeg drikker te om morgenen.
+  sentenceTranslation: I drink tea in the morning.
+  hint: (drink)
+  grammarTags:
+    - verb
+    - present
+  explanation: The past tense is drakk.
+- id: norwegian-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: time-numbers
+  cardType: cloze
+  prompt: En hånd har ___ fingre.
+  answer: fem
+  lemma: fem
+  target: fem
+  sentence: En hånd har fem fingre.
+  sentenceTranslation: A hand has five fingers.
+  hint: (five)
+  grammarTags:
+    - number
+  explanation: Fifteen is femten and fifty is femti.
+- id: norwegian-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: travel
+  cardType: recognition
+  prompt: bilen
+  answer: the car
+  lemma: bil
+  target: bilen
+  sentence: Bilen står utenfor huset.
+  sentenceTranslation: The car is parked outside the house.
+  acceptedAnswers:
+    - car
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en bil in the indefinite. Kjøre bil means to drive a car.
+- id: norwegian-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: work-study
+  cardType: recognition
+  prompt: ordet
+  answer: the word
+  lemma: ord
+  target: ordet
+  sentence: Hva betyr ordet på engelsk?
+  sentenceTranslation: What does the word mean in English?
+  acceptedAnswers:
+    - word
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et ord in the indefinite. Et ord, to ord.
+- id: norwegian-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: opinions
+  cardType: cloze
+  prompt: Hvilken film liker du ___?
+  answer: best
+  lemma: best
+  target: best
+  sentence: Hvilken film liker du best?
+  sentenceTranslation: Which film do you like best?
+  hint: (better than all others)
+  grammarTags:
+    - adjective
+  explanation: The forms go god, bedre, best.
+- id: norwegian-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: daily-routine
+  cardType: recognition
+  prompt: hjemme
+  answer: at home
+  lemma: hjemme
+  target: hjemme
+  sentence: Er du hjemme i kveld?
+  sentenceTranslation: Are you at home tonight?
+  acceptedAnswers:
+    - home
+  grammarTags:
+    - adverb
+  explanation: Hjemme is a location, hjem is movement towards home.
+- id: norwegian-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: work-study
+  cardType: recognition
+  prompt: møtet
+  answer: the meeting
+  lemma: møte
+  target: møtet
+  sentence: Møtet varer en time.
+  sentenceTranslation: The meeting lasts one hour.
+  acceptedAnswers:
+    - meeting
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et møte in the indefinite. Å møte is the verb to meet.
+- id: norwegian-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: opinions
+  cardType: cloze
+  prompt: Barna ___ is og sjokolade.
+  answer: elsker
+  lemma: elske
+  target: elsker
+  sentence: Barna elsker is og sjokolade.
+  sentenceTranslation: The children love ice cream and chocolate.
+  hint: (love)
+  grammarTags:
+    - verb
+    - present
+  explanation: Stronger than liker, for both people and things.
+- id: norwegian-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: travel
+  cardType: recognition
+  prompt: rett fram
+  answer: straight ahead
+  lemma: rett fram
+  target: rett fram
+  sentence: Gå rett fram til kirken.
+  sentenceTranslation: Go straight ahead to the church.
+  acceptedAnswers:
+    - straight on
+    - straight forward
+  grammarTags:
+    - adverb
+  explanation: Rett frem is an equally correct spelling.
+- id: norwegian-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: greetings
+  cardType: recognition
+  prompt: god kveld
+  answer: good evening
+  lemma: god kveld
+  target: god kveld
+  sentence: God kveld, og velkommen hit!
+  sentenceTranslation: Good evening, and welcome here!
+  grammarTags:
+    - phrase
+  explanation: A polite evening greeting.
+- id: norwegian-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: opinions
+  cardType: recognition
+  prompt: jeg er glad i
+  answer: I am fond of
+  lemma: glad
+  target: jeg er glad i
+  sentence: Jeg er glad i fisk.
+  sentenceTranslation: I am fond of fish.
+  acceptedAnswers:
+    - I like
+    - I love
+  grammarTags:
+    - phrase
+  explanation: Jeg er glad i deg is a warm way to say I love you.
+- id: norwegian-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: shopping
+  cardType: cloze
+  prompt: Den koster femti ___.
+  answer: kroner
+  lemma: krone
+  target: kroner
+  sentence: Den koster femti kroner.
+  sentenceTranslation: It costs fifty kroner.
+  hint: (the currency)
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+    - indefinite
+  explanation: The Norwegian currency, written kr or NOK.
+- id: norwegian-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: work-study
+  cardType: recognition
+  prompt: skolen
+  answer: the school
+  lemma: skole
+  target: skolen
+  sentence: Skolen starter i august.
+  sentenceTranslation: School starts in August.
+  acceptedAnswers:
+    - school
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en skole in the indefinite. På skolen means at school.
+- id: norwegian-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: opinions
+  cardType: production
+  prompt: of course
+  answer: selvfølgelig
+  lemma: selvfølgelig
+  target: selvfølgelig
+  sentence: Ja, selvfølgelig kan du komme.
+  sentenceTranslation: Yes, of course you can come.
+  acceptedAnswers:
+    - så klart
+    - selvsagt
+    - naturligvis
+    - såklart
+  grammarTags:
+    - adverb
+  explanation: The final g is silent.
+- id: norwegian-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: health-help
+  cardType: recognition
+  prompt: det gjør vondt
+  answer: it hurts
+  lemma: vondt
+  target: det gjør vondt
+  sentence: Au, det gjør vondt her!
+  sentenceTranslation: Ouch, it hurts here!
+  acceptedAnswers:
+    - that hurts
+  grammarTags:
+    - phrase
+  explanation: Literally it does painfully.
+- id: norwegian-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: work-study
+  cardType: recognition
+  prompt: skriver
+  answer: write
+  lemma: skrive
+  target: skriver
+  sentence: Hun skriver en e-post.
+  sentenceTranslation: She is writing an email.
+  acceptedAnswers:
+    - writes
+    - is writing
+    - writing
+  grammarTags:
+    - verb
+    - present
+  explanation: The past tense is skrev.
+- id: norwegian-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: food-dining
+  cardType: cloze
+  prompt: Er ___ kaldt nok?
+  answer: ølet
+  lemma: øl
+  target: ølet
+  sentence: Er ølet kaldt nok?
+  sentenceTranslation: Is the beer cold enough?
+  hint: (the beer)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et øl in the indefinite. En øl means one glass or bottle of beer.
+- id: norwegian-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: greetings
+  cardType: recognition
+  prompt: familien
+  answer: the family
+  lemma: familie
+  target: familien
+  sentence: Familien min kommer fra India.
+  sentenceTranslation: My family comes from India.
+  acceptedAnswers:
+    - family
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en familie in the indefinite. Possessives usually follow the noun in the definite form.
+- id: norwegian-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: work-study
+  cardType: recognition
+  prompt: jeg lærer
+  answer: I am learning
+  lemma: lære
+  target: jeg lærer
+  sentence: Jeg lærer norsk på nettet.
+  sentenceTranslation: I am learning Norwegian online.
+  acceptedAnswers:
+    - I learn
+    - I teach
+    - I'm learning
+  grammarTags:
+    - verb
+    - present
+  explanation: Lære covers both learn and teach.
+- id: norwegian-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: opinions
+  cardType: recognition
+  prompt: gammel
+  answer: old
+  lemma: gammel
+  target: gammel
+  sentence: Kirken er veldig gammel.
+  sentenceTranslation: The church is very old.
+  grammarTags:
+    - adjective
+  explanation: The plural is gamle.
+- id: norwegian-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: travel
+  cardType: cloze
+  prompt: Jeg liker å ___ med tog.
+  answer: reise
+  lemma: reise
+  target: reise
+  sentence: Jeg liker å reise med tog.
+  sentenceTranslation: I like to travel by train.
+  acceptedAnswers:
+    - dra
+  hint: (travel)
+  grammarTags:
+    - verb
+    - infinitive
+  explanation: Med tog means by train.
+- id: norwegian-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: work-study
+  cardType: recognition
+  prompt: ferdig
+  answer: finished
+  lemma: ferdig
+  target: ferdig
+  sentence: Er du ferdig med oppgaven?
+  sentenceTranslation: Are you finished with the assignment?
+  acceptedAnswers:
+    - done
+    - ready
+    - completed
+  grammarTags:
+    - adjective
+  explanation: Ferdig med means done with.
+- id: norwegian-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: shopping
+  cardType: recognition
+  prompt: prisen
+  answer: the price
+  lemma: pris
+  target: prisen
+  sentence: Hva er prisen på jakka?
+  sentenceTranslation: What is the price of the jacket?
+  acceptedAnswers:
+    - price
+    - the prize
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en pris in the indefinite. Pris also means prize or award.
+- id: norwegian-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: time-numbers
+  cardType: recognition
+  prompt: ti
+  answer: ten
+  lemma: ti
+  target: ti
+  sentence: Møtet starter klokka ti.
+  sentenceTranslation: The meeting starts at ten.
+  grammarTags:
+    - number
+  explanation: Pronounced like tea.
+- id: norwegian-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: connectors
+  cardType: cloze
+  prompt: Bilen står ___ huset.
+  answer: foran
+  lemma: foran
+  target: foran
+  sentence: Bilen står foran huset.
+  sentenceTranslation: The car is in front of the house.
+  hint: (in front of)
+  grammarTags:
+    - preposition
+  explanation: The opposite is bak.
+- id: norwegian-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: work-study
+  cardType: production
+  prompt: the answer
+  answer: svaret
+  lemma: svar
+  target: svaret
+  sentence: Svaret er på neste side.
+  sentenceTranslation: The answer is on the next page.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et svar in the indefinite. The verb is å svare.
+- id: norwegian-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: time-numbers
+  cardType: recognition
+  prompt: uka
+  answer: the week
+  lemma: uke
+  target: uka
+  sentence: Uka har sju dager.
+  sentenceTranslation: The week has seven days.
+  acceptedAnswers:
+    - week
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei uke or en uke in the indefinite. Norwegians often refer to week numbers.
+- id: norwegian-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: opinions
+  cardType: recognition
+  prompt: fin
+  answer: nice
+  lemma: fin
+  target: fin
+  sentence: For en fin dag!
+  sentenceTranslation: What a nice day!
+  acceptedAnswers:
+    - fine
+    - pretty
+    - lovely
+  grammarTags:
+    - adjective
+  explanation: Forms are fin, fint and fine.
+- id: norwegian-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: work-study
+  cardType: production
+  prompt: I ask
+  answer: jeg spør
+  lemma: spørre
+  target: jeg spør
+  sentence: Jeg spør læreren om hjelp.
+  sentenceTranslation: I ask the teacher for help.
+  grammarTags:
+    - verb
+    - present
+  explanation: The past tense is spurte.
+- id: norwegian-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: greetings
+  cardType: production
+  prompt: the girl
+  answer: jenta
+  lemma: jente
+  target: jenta
+  sentence: Jenta heter Nora og er fem.
+  sentenceTranslation: The girl is called Nora and is five.
+  acceptedAnswers:
+    - jenten
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei jente or en jente in the indefinite. The plural is jenter.
+- id: norwegian-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: health-help
+  cardType: recognition
+  prompt: syk
+  answer: ill
+  lemma: syk
+  target: syk
+  sentence: Jeg er syk i dag.
+  sentenceTranslation: I am ill today.
+  acceptedAnswers:
+    - sick
+    - unwell
+  grammarTags:
+    - adjective
+  explanation: The neuter form is sykt.
+- id: norwegian-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: time-numbers
+  cardType: cloze
+  prompt: Det er stille om ___.
+  answer: natta
+  lemma: natt
+  target: natta
+  sentence: Det er stille om natta.
+  sentenceTranslation: It is quiet at night.
+  acceptedAnswers:
+    - natten
+  hint: (the night)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei natt or en natt in the indefinite. The plural is netter.
+- id: norwegian-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: greetings
+  cardType: recognition
+  prompt: jeg bor
+  answer: I live
+  lemma: bo
+  target: jeg bor
+  sentence: Jeg bor sammen med en venn.
+  sentenceTranslation: I live together with a friend.
+  acceptedAnswers:
+    - I am living
+  grammarTags:
+    - verb
+    - present
+  explanation: Bo is about where you live, leve is about being alive.
+- id: norwegian-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: travel
+  cardType: cloze
+  prompt: Er ___ klart nå?
+  answer: rommet
+  lemma: rom
+  target: rommet
+  sentence: Er rommet klart nå?
+  sentenceTranslation: Is the room ready now?
+  acceptedAnswers:
+    - værelset
+  hint: (the room)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et rom in the indefinite. The plural is rom, and rommene for the rooms.
+- id: norwegian-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: daily-routine
+  cardType: recognition
+  prompt: huset
+  answer: the house
+  lemma: hus
+  target: huset
+  sentence: Huset er gammelt og rødt.
+  sentenceTranslation: The house is old and red.
+  acceptedAnswers:
+    - house
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et hus in the indefinite. Et hus, to hus.
+- id: norwegian-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: food-dining
+  cardType: recognition
+  prompt: kaffen
+  answer: the coffee
+  lemma: kaffe
+  target: kaffen
+  sentence: Kaffen er for varm.
+  sentenceTranslation: The coffee is too hot.
+  acceptedAnswers:
+    - coffee
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en kaffe in the indefinite. En kaffe means one cup of coffee.
+- id: norwegian-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: opinions
+  cardType: production
+  prompt: exciting
+  answer: spennende
+  lemma: spennende
+  target: spennende
+  sentence: Boka er veldig spennende.
+  sentenceTranslation: The book is very exciting.
+  grammarTags:
+    - adjective
+  explanation: Words ending in -ende never change form.
+- id: norwegian-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: shopping
+  cardType: cloze
+  prompt: Hvor kan jeg ___?
+  answer: betale
+  lemma: betale
+  target: betale
+  sentence: Hvor kan jeg betale?
+  sentenceTranslation: Where can I pay?
+  hint: (pay)
+  grammarTags:
+    - verb
+    - infinitive
+  explanation: The past tense is betalte.
+- id: norwegian-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: health-help
+  cardType: recognition
+  prompt: sykehuset
+  answer: the hospital
+  lemma: sykehus
+  target: sykehuset
+  sentence: Sykehuset ligger utenfor byen.
+  sentenceTranslation: The hospital is outside the city.
+  acceptedAnswers:
+    - hospital
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et sykehus in the indefinite. Built from syk, ill, and hus, house.
+- id: norwegian-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: greetings
+  cardType: recognition
+  prompt: faren
+  answer: the father
+  lemma: far
+  target: faren
+  sentence: Faren min bor i Oslo.
+  sentenceTranslation: My father lives in Oslo.
+  acceptedAnswers:
+    - father
+    - the danger
+    - dad
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en far in the indefinite. The plural is fedre. Do not confuse it with fare, danger.
+- id: norwegian-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: travel
+  cardType: production
+  prompt: near
+  answer: nær
+  lemma: nær
+  target: nær
+  sentence: Vi bor nær en stor park.
+  sentenceTranslation: We live near a big park.
+  acceptedAnswers:
+    - i nærheten av
+    - ved
+    - nært
+  grammarTags:
+    - preposition
+  explanation: I nærheten av means in the vicinity of.
+- id: norwegian-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: food-dining
+  cardType: recognition
+  prompt: middagen
+  answer: the dinner
+  lemma: middag
+  target: middagen
+  sentence: Middagen er ferdig klokka fem.
+  sentenceTranslation: Dinner is ready at five o'clock.
+  acceptedAnswers:
+    - dinner
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en middag in the indefinite. Norwegians often eat dinner between four and six.
+- id: norwegian-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: time-numbers
+  cardType: recognition
+  prompt: timen
+  answer: the hour
+  lemma: time
+  target: timen
+  sentence: Hva koster det i timen?
+  sentenceTranslation: What does it cost per hour?
+  acceptedAnswers:
+    - the lesson
+    - the appointment
+    - the class
+    - hour
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en time in the indefinite. En time also means a lesson or an appointment.
+- id: norwegian-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: work-study
+  cardType: recognition
+  prompt: læreren
+  answer: the teacher
+  lemma: lærer
+  target: læreren
+  sentence: Læreren snakker sakte og tydelig.
+  sentenceTranslation: The teacher speaks slowly and clearly.
+  acceptedAnswers:
+    - teacher
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en lærer in the indefinite. No article is used in hun er lærer.
+- id: norwegian-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: daily-routine
+  cardType: cloze
+  prompt: Kan du slå av ___?
+  answer: lyset
+  lemma: lys
+  target: lyset
+  sentence: Kan du slå av lyset?
+  sentenceTranslation: Can you turn off the light?
+  hint: (the light)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et lys in the indefinite. Slå på means turn on, slå av means turn off.
+- id: norwegian-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: health-help
+  cardType: recognition
+  prompt: hånda
+  answer: the hand
+  lemma: hånd
+  target: hånda
+  sentence: Hun holder barnet i hånda.
+  sentenceTranslation: She is holding the child by the hand.
+  acceptedAnswers:
+    - hand
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei hånd or en hånd in the indefinite. The plural is hender.
+- id: norwegian-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: food-dining
+  cardType: production
+  prompt: the meat
+  answer: kjøttet
+  lemma: kjøtt
+  target: kjøttet
+  sentence: Kjøttet er ikke ferdig.
+  sentenceTranslation: The meat is not done.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter uncountable noun, kjøtt in the indefinite. The kj sound is like a soft h in huge.
+- id: norwegian-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: shopping
+  cardType: recognition
+  prompt: dyr
+  answer: expensive
+  lemma: dyr
+  target: dyr
+  sentence: Jakka er altfor dyr.
+  sentenceTranslation: The jacket is far too expensive.
+  acceptedAnswers:
+    - animal
+  grammarTags:
+    - adjective
+  explanation: Et dyr as a noun means an animal.
+- id: norwegian-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: travel
+  cardType: recognition
+  prompt: flyet
+  answer: the plane
+  lemma: fly
+  target: flyet
+  sentence: Flyet lander om en time.
+  sentenceTranslation: The plane lands in an hour.
+  acceptedAnswers:
+    - the airplane
+    - the aeroplane
+    - plane
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et fly in the indefinite. The verb å fly means to fly.
+- id: norwegian-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: food-dining
+  cardType: recognition
+  prompt: fisken
+  answer: the fish
+  lemma: fisk
+  target: fisken
+  sentence: Fisken er fra Nord-Norge.
+  sentenceTranslation: The fish is from Northern Norway.
+  acceptedAnswers:
+    - fish
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en fisk in the indefinite. Fish is a staple of Norwegian dinners.
+- id: norwegian-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: time-numbers
+  cardType: production
+  prompt: the summer
+  answer: sommeren
+  lemma: sommer
+  target: sommeren
+  sentence: Sommeren er kort i nord.
+  sentenceTranslation: The summer is short in the north.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en sommer in the indefinite. Om sommeren means in the summer.
+- id: norwegian-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: greetings
+  cardType: recognition
+  prompt: moren
+  answer: the mother
+  lemma: mor
+  target: moren
+  sentence: Moren til Emma er lærer.
+  sentenceTranslation: Emma's mother is a teacher.
+  acceptedAnswers:
+    - mother
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei mor or en mor in the indefinite. The plural is mødre. You will also hear mora.
+- id: norwegian-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: daily-routine
+  cardType: production
+  prompt: the clothes
+  answer: klærne
+  lemma: klær
+  target: klærne
+  sentence: Klærne ligger på gulvet.
+  sentenceTranslation: The clothes are lying on the floor.
+  grammarTags:
+    - noun
+    - plural
+  explanation: Klær only exists in the plural.
+- id: norwegian-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: health-help
+  cardType: recognition
+  prompt: legen
+  answer: the doctor
+  lemma: lege
+  target: legen
+  sentence: Legen kommer om fem minutter.
+  sentenceTranslation: The doctor will be here in five minutes.
+  acceptedAnswers:
+    - doctor
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en lege in the indefinite. You register with a regular doctor called fastlege.
+- id: norwegian-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: opinions
+  cardType: cloze
+  prompt: Jeg ___ å stå i kø.
+  answer: hater
+  lemma: hate
+  target: hater
+  sentence: Jeg hater å stå i kø.
+  sentenceTranslation: I hate standing in line.
+  hint: (strongly dislike)
+  grammarTags:
+    - verb
+    - present
+  explanation: Use å plus infinitive after it.
+- id: norwegian-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: shopping
+  cardType: recognition
+  prompt: boka
+  answer: the book
+  lemma: bok
+  target: boka
+  sentence: Boka koster to hundre kroner.
+  sentenceTranslation: The book costs two hundred kroner.
+  acceptedAnswers:
+    - book
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei bok or en bok in the indefinite. The plural is bøker.
+- id: norwegian-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: health-help
+  cardType: production
+  prompt: the back
+  answer: ryggen
+  lemma: rygg
+  target: ryggen
+  sentence: Jeg har vondt i ryggen.
+  sentenceTranslation: My back hurts.
+  hint: (body part)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en rygg in the indefinite. The y is a tight sound with rounded lips.
+- id: norwegian-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: greetings
+  cardType: recognition
+  prompt: vennen
+  answer: the friend
+  lemma: venn
+  target: vennen
+  sentence: Dette er vennen min, Lars.
+  sentenceTranslation: This is my friend, Lars.
+  acceptedAnswers:
+    - friend
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en venn in the indefinite. The plural is venner.
+- id: norwegian-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: shopping
+  cardType: cloze
+  prompt: Er butikken ___ på søndag?
+  answer: åpen
+  lemma: åpen
+  target: åpen
+  sentence: Er butikken åpen på søndag?
+  sentenceTranslation: Is the shop open on Sunday?
+  hint: (open)
+  grammarTags:
+    - adjective
+  explanation: The neuter form is åpent.
+- id: norwegian-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: daily-routine
+  cardType: recognition
+  prompt: døra
+  answer: the door
+  lemma: dør
+  target: døra
+  sentence: Kan du lukke døra?
+  sentenceTranslation: Can you close the door?
+  acceptedAnswers:
+    - door
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei dør or en dør in the indefinite. The plural is dører.
+- id: norwegian-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: food-dining
+  cardType: cloze
+  prompt: Vi sitter ved ___ der.
+  answer: bordet
+  lemma: bord
+  target: bordet
+  sentence: Vi sitter ved bordet der.
+  sentenceTranslation: We are sitting at the table there.
+  hint: (the table)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et bord in the indefinite. Bestille bord means to book a table.
+- id: norwegian-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: greetings
+  cardType: cloze
+  prompt: Er du ___ eller singel?
+  answer: gift
+  lemma: gift
+  target: gift
+  sentence: Er du gift eller singel?
+  sentenceTranslation: Are you married or single?
+  hint: (married)
+  grammarTags:
+    - adjective
+  explanation: Gift as a noun means poison.
+- id: norwegian-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: time-numbers
+  cardType: production
+  prompt: Saturday
+  answer: lørdag
+  lemma: lørdag
+  target: lørdag
+  sentence: Vi sover lenge på lørdag.
+  sentenceTranslation: We sleep in on Saturday.
+  grammarTags:
+    - noun
+    - masculine
+    - indefinite
+  explanation: Lørdagsgodt is the Saturday sweets tradition.
+- id: norwegian-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: daily-routine
+  cardType: recognition
+  prompt: jeg sover
+  answer: I sleep
+  lemma: sove
+  target: jeg sover
+  sentence: Jeg sover åtte timer.
+  sentenceTranslation: I sleep eight hours.
+  acceptedAnswers:
+    - I am sleeping
+  grammarTags:
+    - verb
+    - present
+  explanation: The past tense is sov.
+- id: norwegian-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: greetings
+  cardType: production
+  prompt: the boy
+  answer: gutten
+  lemma: gutt
+  target: gutten
+  sentence: Gutten leker med en ball.
+  sentenceTranslation: The boy is playing with a ball.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en gutt in the indefinite. The plural is gutter.
+- id: norwegian-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: travel
+  cardType: production
+  prompt: the street
+  answer: gata
+  lemma: gate
+  target: gata
+  sentence: Butikken ligger i gata her.
+  sentenceTranslation: The shop is on this street.
+  acceptedAnswers:
+    - gaten
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei gate or en gate in the indefinite. Street names often end in -gata or -gate.
+- id: norwegian-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: health-help
+  cardType: production
+  prompt: healthy
+  answer: frisk
+  lemma: frisk
+  target: frisk
+  sentence: Er du frisk igjen?
+  sentenceTranslation: Are you well again?
+  hint: (not ill)
+  grammarTags:
+    - adjective
+  explanation: Frisk is the opposite of syk.
+- id: norwegian-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: greetings
+  cardType: cloze
+  prompt: Hvem er ___ i rødt?
+  answer: damen
+  lemma: dame
+  target: damen
+  sentence: Hvem er damen i rødt?
+  sentenceTranslation: Who is the lady in red?
+  acceptedAnswers:
+    - dama
+    - kvinnen
+    - kvinna
+  hint: (the lady)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei dame or en dame in the indefinite. Kvinne is more neutral, dame is common in speech.
+- id: norwegian-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: food-dining
+  cardType: recognition
+  prompt: egget
+  answer: the egg
+  lemma: egg
+  target: egget
+  sentence: Egget er ikke kokt ennå.
+  sentenceTranslation: The egg is not boiled yet.
+  acceptedAnswers:
+    - egg
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et egg in the indefinite. Et egg, to egg, no plural ending.
+- id: norwegian-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: shopping
+  cardType: recognition
+  prompt: billig
+  answer: cheap
+  lemma: billig
+  target: billig
+  sentence: Denne genseren er ganske billig.
+  sentenceTranslation: This sweater is quite cheap.
+  acceptedAnswers:
+    - inexpensive
+  grammarTags:
+    - adjective
+  explanation: The neuter form is also billig, with no extra t.
+- id: norwegian-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: health-help
+  cardType: recognition
+  prompt: medisinen
+  answer: the medicine
+  lemma: medisin
+  target: medisinen
+  sentence: Ta medisinen etter maten.
+  sentenceTranslation: Take the medicine after food.
+  acceptedAnswers:
+    - medicine
+    - the medication
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en medisin in the indefinite. Stress falls on the last syllable of medisin.
+- id: norwegian-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: time-numbers
+  cardType: cloze
+  prompt: På ___ spiser vi taco.
+  answer: fredag
+  lemma: fredag
+  target: fredag
+  sentence: På fredag spiser vi taco.
+  sentenceTranslation: On Friday we eat tacos.
+  hint: (Friday)
+  grammarTags:
+    - noun
+    - masculine
+    - indefinite
+  explanation: Friday tacos are a real Norwegian habit.
+- id: norwegian-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: shopping
+  cardType: recognition
+  prompt: butikken
+  answer: the shop
+  lemma: butikk
+  target: butikken
+  sentence: Butikken stenger klokka ni.
+  sentenceTranslation: The shop closes at nine.
+  acceptedAnswers:
+    - the store
+    - shop
+    - store
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en butikk in the indefinite. Most shops are closed on Sundays in Norway.
+- id: norwegian-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: travel
+  cardType: production
+  prompt: the boat
+  answer: båten
+  lemma: båt
+  target: båten
+  sentence: Båten går til øya.
+  sentenceTranslation: The boat goes to the island.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en båt in the indefinite. The plural is båter.
+- id: norwegian-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: time-numbers
+  cardType: production
+  prompt: hundred
+  answer: hundre
+  lemma: hundre
+  target: hundre
+  sentence: Det bor hundre mennesker her.
+  sentenceTranslation: A hundred people live here.
+  acceptedAnswers:
+    - ett hundre
+    - et hundre
+  grammarTags:
+    - number
+  explanation: En or ett is often dropped before hundre.
+- id: norwegian-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: opinions
+  cardType: production
+  prompt: kind
+  answer: snill
+  lemma: snill
+  target: snill
+  sentence: Bestemoren min er veldig snill.
+  sentenceTranslation: My grandmother is very kind.
+  acceptedAnswers:
+    - hyggelig
+    - vennlig
+  hint: (good-hearted)
+  grammarTags:
+    - adjective
+  explanation: Er du snill at the end of a request means please.
+- id: norwegian-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: daily-routine
+  cardType: recognition
+  prompt: telefonen
+  answer: the phone
+  lemma: telefon
+  target: telefonen
+  sentence: Telefonen ligger på bordet.
+  sentenceTranslation: The phone is on the table.
+  acceptedAnswers:
+    - the telephone
+    - phone
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en telefon in the indefinite. Mobil is the usual word for a mobile phone.
+- id: norwegian-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: health-help
+  cardType: cloze
+  prompt: Du må ___ legen nå.
+  answer: ringe
+  lemma: ringe
+  target: ringe
+  sentence: Du må ringe legen nå.
+  sentenceTranslation: You must call the doctor now.
+  acceptedAnswers:
+    - kontakte
+  hint: (call)
+  grammarTags:
+    - verb
+    - infinitive
+  explanation: No preposition is needed before the person called.
+- id: norwegian-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: time-numbers
+  cardType: recognition
+  prompt: måneden
+  answer: the month
+  lemma: måned
+  target: måneden
+  sentence: Måneden etter mars er april.
+  sentenceTranslation: The month after March is April.
+  acceptedAnswers:
+    - month
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en måned in the indefinite. Month names take a small first letter.
+- id: norwegian-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: work-study
+  cardType: cloze
+  prompt: Jeg må snakke med ___.
+  answer: sjefen
+  lemma: sjef
+  target: sjefen
+  sentence: Jeg må snakke med sjefen.
+  sentenceTranslation: I need to talk to the boss.
+  hint: (the boss)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en sjef in the indefinite. Norwegians normally use first names with the boss.
+- id: norwegian-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: greetings
+  cardType: cloze
+  prompt: ___ min heter Jonas.
+  answer: Broren
+  lemma: bror
+  target: Broren
+  sentence: Broren min heter Jonas.
+  sentenceTranslation: My brother is called Jonas.
+  hint: (brother)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en bror in the indefinite. The plural is brødre.
+- id: norwegian-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: travel
+  cardType: recognition
+  prompt: passet
+  answer: the passport
+  lemma: pass
+  target: passet
+  sentence: Husk å ta med passet.
+  sentenceTranslation: Remember to bring the passport.
+  acceptedAnswers:
+    - passport
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et pass in the indefinite. Å passe is a verb with several unrelated meanings.
+- id: norwegian-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: food-dining
+  cardType: recognition
+  prompt: det smaker godt
+  answer: it tastes good
+  lemma: smake
+  target: det smaker godt
+  sentence: Mmm, det smaker godt!
+  sentenceTranslation: Mmm, it tastes good!
+  acceptedAnswers:
+    - that tastes good
+  grammarTags:
+    - phrase
+  explanation: Godt has a -t because it describes how it tastes.
+- id: norwegian-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: time-numbers
+  cardType: recognition
+  prompt: mandag
+  answer: Monday
+  lemma: mandag
+  target: mandag
+  sentence: Kurset begynner på mandag.
+  sentenceTranslation: The course starts on Monday.
+  grammarTags:
+    - noun
+    - masculine
+    - indefinite
+  explanation: Weekdays are written with a small letter.
+- id: norwegian-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: daily-routine
+  cardType: production
+  prompt: the dog
+  answer: hunden
+  lemma: hund
+  target: hunden
+  sentence: Hunden vil ut nå.
+  sentenceTranslation: The dog wants to go out now.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en hund in the indefinite. After vil, the verb for go can be left out.
+- id: norwegian-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: food-dining
+  cardType: cloze
+  prompt: Kan du sende meg ___?
+  answer: saltet
+  lemma: salt
+  target: saltet
+  sentence: Kan du sende meg saltet?
+  sentenceTranslation: Can you pass me the salt?
+  hint: (the salt)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter uncountable noun, salt in the indefinite. Sende means both send and pass.
+- id: norwegian-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: time-numbers
+  cardType: recognition
+  prompt: halv
+  answer: half
+  lemma: halv
+  target: halv
+  sentence: Klokka er halv åtte.
+  sentenceTranslation: It is half past seven.
+  grammarTags:
+    - adjective
+  explanation: Halv åtte means half to eight, so 7.30 and not 8.30.
+- id: norwegian-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: travel
+  cardType: recognition
+  prompt: bussen
+  answer: the bus
+  lemma: buss
+  target: bussen
+  sentence: Bussen er ti minutter forsinket.
+  sentenceTranslation: The bus is ten minutes late.
+  acceptedAnswers:
+    - bus
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en buss in the indefinite. Ta bussen means to take the bus.
+- id: norwegian-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: greetings
+  cardType: production
+  prompt: the wife
+  answer: kona
+  lemma: kone
+  target: kona
+  sentence: Kona til Per er lege.
+  sentenceTranslation: Per's wife is a doctor.
+  acceptedAnswers:
+    - konen
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei kone or en kone in the indefinite. The form kona is by far the most common in speech.
+- id: norwegian-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: time-numbers
+  cardType: cloze
+  prompt: Det er ___ dager i en uke.
+  answer: sju
+  lemma: sju
+  target: sju
+  sentence: Det er sju dager i en uke.
+  sentenceTranslation: There are seven days in a week.
+  acceptedAnswers:
+    - syv
+  hint: (seven)
+  grammarTags:
+    - number
+  explanation: Syv is an older form still used by many.
+- id: norwegian-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: opinions
+  cardType: cloze
+  prompt: Boka er lang og ___.
+  answer: kjedelig
+  lemma: kjedelig
+  target: kjedelig
+  sentence: Boka er lang og kjedelig.
+  sentenceTranslation: The book is long and boring.
+  hint: (boring)
+  grammarTags:
+    - adjective
+  explanation: Starts with the soft kj sound.
+- id: norwegian-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: work-study
+  cardType: cloze
+  prompt: Jeg er ferdig med ___.
+  answer: oppgaven
+  lemma: oppgave
+  target: oppgaven
+  sentence: Jeg er ferdig med oppgaven.
+  sentenceTranslation: I am finished with the task.
+  acceptedAnswers:
+    - oppgava
+  hint: (the task)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en oppgave in the indefinite. Also means assignment or exercise.
+- id: norwegian-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: daily-routine
+  cardType: recognition
+  prompt: badet
+  answer: the bathroom
+  lemma: bad
+  target: badet
+  sentence: Badet er til høyre.
+  sentenceTranslation: The bathroom is on the right.
+  acceptedAnswers:
+    - the bath
+    - bathroom
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et bad in the indefinite. Å bade means to swim or bathe for fun.
+- id: norwegian-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: shopping
+  cardType: recognition
+  prompt: skoene
+  answer: the shoes
+  lemma: sko
+  target: skoene
+  sentence: Skoene er for små.
+  sentenceTranslation: The shoes are too small.
+  acceptedAnswers:
+    - shoes
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+    - definite
+  explanation: En sko, to sko, and skoene for the shoes.
+- id: norwegian-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: food-dining
+  cardType: recognition
+  prompt: melka
+  answer: the milk
+  lemma: melk
+  target: melka
+  sentence: Melka står i kjøleskapet.
+  sentenceTranslation: The milk is in the fridge.
+  acceptedAnswers:
+    - milk
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei melk or en melk in the indefinite. Things in a fridge stand (står) or lie (ligger).
+- id: norwegian-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: opinions
+  cardType: cloze
+  prompt: Filmen var veldig ___.
+  answer: morsom
+  lemma: morsom
+  target: morsom
+  sentence: Filmen var veldig morsom.
+  sentenceTranslation: The film was very funny.
+  acceptedAnswers:
+    - gøyal
+    - artig
+  hint: (funny)
+  grammarTags:
+    - adjective
+  explanation: The plural is morsomme.
+- id: norwegian-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: travel
+  cardType: recognition
+  prompt: toget
+  answer: the train
+  lemma: tog
+  target: toget
+  sentence: Toget går klokka åtte.
+  sentenceTranslation: The train leaves at eight.
+  acceptedAnswers:
+    - train
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et tog in the indefinite. Trains, buses and boats go (går) when they depart.
+- id: norwegian-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: health-help
+  cardType: recognition
+  prompt: magen
+  answer: the stomach
+  lemma: mage
+  target: magen
+  sentence: Jeg har vondt i magen.
+  sentenceTranslation: I have a stomach ache.
+  acceptedAnswers:
+    - the belly
+    - the tummy
+    - stomach
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en mage in the indefinite. Ha vondt i works with any body part.
+- id: norwegian-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: shopping
+  cardType: cloze
+  prompt: Er ___ riktig for deg?
+  answer: størrelsen
+  lemma: størrelse
+  target: størrelsen
+  sentence: Er størrelsen riktig for deg?
+  sentenceTranslation: Is the size right for you?
+  hint: (the size)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en størrelse in the indefinite. Nouns ending in -else are masculine in common use.
+- id: norwegian-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: food-dining
+  cardType: recognition
+  prompt: sulten
+  answer: hungry
+  lemma: sulten
+  target: sulten
+  sentence: Jeg er sulten, skal vi spise?
+  sentenceTranslation: I am hungry, shall we eat?
+  grammarTags:
+    - adjective
+  explanation: Norwegian says I am hungry, just like English.
+- id: norwegian-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: time-numbers
+  cardType: production
+  prompt: the winter
+  answer: vinteren
+  lemma: vinter
+  target: vinteren
+  sentence: Vinteren er kald og mørk.
+  sentenceTranslation: The winter is cold and dark.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en vinter in the indefinite. Om vinteren means in the winter.
+- id: norwegian-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: shopping
+  cardType: production
+  prompt: the gift
+  answer: gaven
+  lemma: gave
+  target: gaven
+  sentence: Gaven er til moren min.
+  sentenceTranslation: The gift is for my mother.
+  acceptedAnswers:
+    - gava
+    - presangen
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en gave in the indefinite. Bursdagsgave means birthday present.
+- id: norwegian-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: travel
+  cardType: recognition
+  prompt: hotellet
+  answer: the hotel
+  lemma: hotell
+  target: hotellet
+  sentence: Hotellet ligger nær sjøen.
+  sentenceTranslation: The hotel is near the sea.
+  acceptedAnswers:
+    - hotel
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et hotell in the indefinite. Buildings lie (ligger) somewhere in Norwegian.
+- id: norwegian-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: health-help
+  cardType: cloze
+  prompt: Jeg har vondt i ___.
+  answer: halsen
+  lemma: hals
+  target: halsen
+  sentence: Jeg har vondt i halsen.
+  sentenceTranslation: I have a sore throat.
+  hint: (throat)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en hals in the indefinite. Hals means both neck and throat.
+- id: norwegian-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: food-dining
+  cardType: recognition
+  prompt: frokosten
+  answer: the breakfast
+  lemma: frokost
+  target: frokosten
+  sentence: Når er frokosten på hotellet?
+  sentenceTranslation: When is breakfast at the hotel?
+  acceptedAnswers:
+    - breakfast
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en frokost in the indefinite. Spise frokost means to have breakfast.
+- id: norwegian-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: daily-routine
+  cardType: cloze
+  prompt: Er ___ stor nok?
+  answer: leiligheten
+  lemma: leilighet
+  target: leiligheten
+  sentence: Er leiligheten stor nok?
+  sentenceTranslation: Is the flat big enough?
+  acceptedAnswers:
+    - leiligheta
+  hint: (the flat)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en leilighet in the indefinite. Words ending in -het are usually masculine in practice.
+- id: norwegian-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: travel
+  cardType: cloze
+  prompt: Hvor langt er det til ___?
+  answer: stasjonen
+  lemma: stasjon
+  target: stasjonen
+  sentence: Hvor langt er det til stasjonen?
+  sentenceTranslation: How far is it to the station?
+  hint: (the station)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en stasjon in the indefinite. The stress is on the last syllable, stasjon.
+- id: norwegian-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: shopping
+  cardType: cloze
+  prompt: Apoteket er ___ i dag.
+  answer: stengt
+  lemma: stengt
+  target: stengt
+  sentence: Apoteket er stengt i dag.
+  sentenceTranslation: The pharmacy is closed today.
+  acceptedAnswers:
+    - lukket
+  hint: (closed)
+  grammarTags:
+    - adjective
+  explanation: Stengt is for shops and roads, lukket for doors.
+- id: norwegian-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: health-help
+  cardType: recognition
+  prompt: foten
+  answer: the foot
+  lemma: fot
+  target: foten
+  sentence: Foten min er hoven.
+  sentenceTranslation: My foot is swollen.
+  acceptedAnswers:
+    - foot
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en fot in the indefinite. The plural is føtter.
+- id: norwegian-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: work-study
+  cardType: recognition
+  prompt: studenten
+  answer: the student
+  lemma: student
+  target: studenten
+  sentence: Studenten bor på hybel.
+  sentenceTranslation: The student lives in a bedsit.
+  acceptedAnswers:
+    - student
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en student in the indefinite. Student is for university, elev for school pupils.
+- id: norwegian-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: food-dining
+  cardType: production
+  prompt: the restaurant
+  answer: restauranten
+  lemma: restaurant
+  target: restauranten
+  sentence: Restauranten åpner klokka seks.
+  sentenceTranslation: The restaurant opens at six.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en restaurant in the indefinite. The ending -ant sounds like ang in the indefinite form.
+- id: norwegian-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: travel
+  cardType: recognition
+  prompt: kartet
+  answer: the map
+  lemma: kart
+  target: kartet
+  sentence: Kan du vise meg på kartet?
+  sentenceTranslation: Can you show me on the map?
+  acceptedAnswers:
+    - map
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et kart in the indefinite. Et kart, to kart.
+- id: norwegian-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: time-numbers
+  cardType: cloze
+  prompt: De siste ___ er viktige.
+  answer: minuttene
+  lemma: minutt
+  target: minuttene
+  sentence: De siste minuttene er viktige.
+  sentenceTranslation: The last minutes are important.
+  acceptedAnswers:
+    - minutta
+  hint: (the minutes)
+  grammarTags:
+    - noun
+    - neuter
+    - plural
+    - definite
+  explanation: Et minutt, fem minutter.
+- id: norwegian-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: work-study
+  cardType: cloze
+  prompt: Jeg ___ medisin i Bergen.
+  answer: studerer
+  lemma: studere
+  target: studerer
+  sentence: Jeg studerer medisin i Bergen.
+  sentenceTranslation: I study medicine in Bergen.
+  acceptedAnswers:
+    - leser
+  hint: (study)
+  grammarTags:
+    - verb
+    - present
+  explanation: Studere is for university level study.
+- id: norwegian-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: health-help
+  cardType: production
+  prompt: the eye
+  answer: øyet
+  lemma: øye
+  target: øyet
+  sentence: Jeg har noe i øyet.
+  sentenceTranslation: I have something in my eye.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et øye in the indefinite. The plural is øyne.
+- id: norwegian-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: food-dining
+  cardType: recognition
+  prompt: brødet
+  answer: the bread
+  lemma: brød
+  target: brødet
+  sentence: Brødet er helt ferskt.
+  sentenceTranslation: The bread is completely fresh.
+  acceptedAnswers:
+    - bread
+    - the loaf
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et brød in the indefinite. Et brød can mean a whole loaf.
+- id: norwegian-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: daily-routine
+  cardType: recognition
+  prompt: kjøkkenet
+  answer: the kitchen
+  lemma: kjøkken
+  target: kjøkkenet
+  sentence: Vi spiser på kjøkkenet.
+  sentenceTranslation: We eat in the kitchen.
+  acceptedAnswers:
+    - kitchen
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et kjøkken in the indefinite. Rooms often take i, but kjøkkenet takes på.
+- id: norwegian-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: opinions
+  cardType: production
+  prompt: warm
+  answer: varm
+  lemma: varm
+  target: varm
+  sentence: Suppa er fortsatt varm.
+  sentenceTranslation: The soup is still warm.
+  acceptedAnswers:
+    - lun
+  grammarTags:
+    - adjective
+  explanation: Forms are varm, varmt and varme.
+- id: norwegian-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: greetings
+  cardType: cloze
+  prompt: Dette er ___ min, Ida.
+  answer: søsteren
+  lemma: søster
+  target: søsteren
+  sentence: Dette er søsteren min, Ida.
+  sentenceTranslation: This is my sister, Ida.
+  hint: (sister)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei søster or en søster in the indefinite. The plural is søstre.
+- id: norwegian-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: health-help
+  cardType: cloze
+  prompt: Jeg er ___ etter jobb.
+  answer: sliten
+  lemma: sliten
+  target: sliten
+  sentence: Jeg er sliten etter jobb.
+  sentenceTranslation: I am tired after work.
+  acceptedAnswers:
+    - trett
+    - trøtt
+  hint: (tired)
+  grammarTags:
+    - adjective
+  explanation: The plural is slitne.
+- id: norwegian-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: food-dining
+  cardType: recognition
+  prompt: osten
+  answer: the cheese
+  lemma: ost
+  target: osten
+  sentence: Osten smaker veldig godt.
+  sentenceTranslation: The cheese tastes very good.
+  acceptedAnswers:
+    - cheese
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en ost in the indefinite. Brown cheese is called brunost.
+- id: norwegian-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: work-study
+  cardType: cloze
+  prompt: Vi snakker sammen etter ___.
+  answer: lunsjen
+  lemma: lunsj
+  target: lunsjen
+  sentence: Vi snakker sammen etter lunsjen.
+  sentenceTranslation: We will talk after lunch.
+  hint: (the lunch)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en lunsj in the indefinite. Lunch is often a simple packed meal called matpakke.
+- id: norwegian-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: daily-routine
+  cardType: cloze
+  prompt: Kan du åpne ___?
+  answer: vinduet
+  lemma: vindu
+  target: vinduet
+  sentence: Kan du åpne vinduet?
+  sentenceTranslation: Can you open the window?
+  hint: (the window)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et vindu in the indefinite. The plural is vinduer.
+- id: norwegian-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: opinions
+  cardType: recognition
+  prompt: vakker
+  answer: beautiful
+  lemma: vakker
+  target: vakker
+  sentence: Norge er et land med vakker natur.
+  sentenceTranslation: Norway is a country with beautiful nature.
+  acceptedAnswers:
+    - gorgeous
+  grammarTags:
+    - adjective
+  explanation: The plural is vakre.
+- id: norwegian-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: travel
+  cardType: recognition
+  prompt: flyplassen
+  answer: the airport
+  lemma: flyplass
+  target: flyplassen
+  sentence: Hvordan kommer jeg til flyplassen?
+  sentenceTranslation: How do I get to the airport?
+  acceptedAnswers:
+    - airport
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en flyplass in the indefinite. Lufthavn is the formal word on signs.
+- id: norwegian-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: work-study
+  cardType: recognition
+  prompt: kontoret
+  answer: the office
+  lemma: kontor
+  target: kontoret
+  sentence: Kontoret er i tredje etasje.
+  sentenceTranslation: The office is on the third floor.
+  acceptedAnswers:
+    - office
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et kontor in the indefinite. The ground floor counts as første etasje.
+- id: norwegian-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: food-dining
+  cardType: cloze
+  prompt: Er ___ ferdig stekt?
+  answer: kyllingen
+  lemma: kylling
+  target: kyllingen
+  sentence: Er kyllingen ferdig stekt?
+  sentenceTranslation: Is the chicken done?
+  hint: (the chicken)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en kylling in the indefinite. Kylling is the meat, høne is the live hen.
+- id: norwegian-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: travel
+  cardType: production
+  prompt: the bike
+  answer: sykkelen
+  lemma: sykkel
+  target: sykkelen
+  sentence: Sykkelen min er blå.
+  sentenceTranslation: My bike is blue.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en sykkel in the indefinite. The plural is sykler.
+- id: norwegian-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: health-help
+  cardType: recognition
+  prompt: kald
+  answer: cold
+  lemma: kald
+  target: kald
+  sentence: Jeg er kald på føttene.
+  sentenceTranslation: My feet are cold.
+  grammarTags:
+    - adjective
+  explanation: Jeg fryser also means I am cold.
+- id: norwegian-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: daily-routine
+  cardType: recognition
+  prompt: jeg våkner
+  answer: I wake up
+  lemma: våkne
+  target: jeg våkner
+  sentence: Jeg våkner tidlig om sommeren.
+  sentenceTranslation: I wake up early in the summer.
+  acceptedAnswers:
+    - I am waking up
+  grammarTags:
+    - verb
+    - present
+  explanation: Våkne is to wake up yourself, vekke is to wake someone.
+- id: norwegian-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: work-study
+  cardType: recognition
+  prompt: kollegaen
+  answer: the colleague
+  lemma: kollega
+  target: kollegaen
+  sentence: Kollegaen min er fra Sverige.
+  sentenceTranslation: My colleague is from Sweden.
+  acceptedAnswers:
+    - colleague
+    - the coworker
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en kollega in the indefinite. The plural is kolleger or kollegaer.
+- id: norwegian-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: greetings
+  cardType: cloze
+  prompt: Du må ___ til Kari!
+  answer: hilse
+  lemma: hilse
+  target: hilse
+  sentence: Du må hilse til Kari!
+  sentenceTranslation: Say hello to Kari!
+  hint: (say hello)
+  grammarTags:
+    - verb
+    - infinitive
+  explanation: Hilse til someone means pass on greetings.
+- id: norwegian-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: daily-routine
+  cardType: recognition
+  prompt: senga
+  answer: the bed
+  lemma: seng
+  target: senga
+  sentence: Katten sover i senga.
+  sentenceTranslation: The cat is sleeping in the bed.
+  acceptedAnswers:
+    - bed
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei seng or en seng in the indefinite. Gå og legge seg means to go to bed.
+- id: norwegian-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: shopping
+  cardType: recognition
+  prompt: posen
+  answer: the bag
+  lemma: pose
+  target: posen
+  sentence: Trenger du posen til varene?
+  sentenceTranslation: Do you need the bag for the items?
+  acceptedAnswers:
+    - the carrier bag
+    - bag
+    - the shopping bag
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en pose in the indefinite. Pose is a plastic or paper bag, veske is a handbag.
+- id: norwegian-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: travel
+  cardType: recognition
+  prompt: billetten
+  answer: the ticket
+  lemma: billett
+  target: billetten
+  sentence: Jeg har billetten på telefonen.
+  sentenceTranslation: I have the ticket on my phone.
+  acceptedAnswers:
+    - ticket
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en billett in the indefinite. Stress falls on the last syllable of billett.
+- id: norwegian-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: daily-routine
+  cardType: production
+  prompt: sleepy
+  answer: trøtt
+  lemma: trøtt
+  target: trøtt
+  sentence: Jeg er trøtt i dag.
+  sentenceTranslation: I am sleepy today.
+  acceptedAnswers:
+    - søvnig
+  hint: (wants to go to bed)
+  grammarTags:
+    - adjective
+  explanation: Sliten means tired from effort, trøtt means sleepy.
+- id: norwegian-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: food-dining
+  cardType: production
+  prompt: the butter
+  answer: smøret
+  lemma: smør
+  target: smøret
+  sentence: Hvor er smøret, mamma?
+  sentenceTranslation: Where is the butter, mum?
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter uncountable noun, smør in the indefinite. Å smøre means to spread butter.
+- id: norwegian-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: health-help
+  cardType: cloze
+  prompt: Barnet har høy ___.
+  answer: feber
+  lemma: feber
+  target: feber
+  sentence: Barnet har høy feber.
+  sentenceTranslation: The child has a high fever.
+  hint: (a fever)
+  grammarTags:
+    - noun
+    - masculine
+    - indefinite
+  explanation: No article is used after har in Norwegian.
+- id: norwegian-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: daily-routine
+  cardType: production
+  prompt: the cat
+  answer: katten
+  lemma: katt
+  target: katten
+  sentence: Katten ligger på sofaen.
+  sentenceTranslation: The cat is lying on the sofa.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en katt in the indefinite. The plural is katter.
+- id: norwegian-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: travel
+  cardType: production
+  prompt: the key
+  answer: nøkkelen
+  lemma: nøkkel
+  target: nøkkelen
+  sentence: Her er nøkkelen til rommet.
+  sentenceTranslation: Here is the key to the room.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en nøkkel in the indefinite. The plural is nøkler.
+- id: norwegian-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: time-numbers
+  cardType: production
+  prompt: twenty
+  answer: tjue
+  lemma: tjue
+  target: tjue
+  sentence: Hun er tjue år gammel.
+  sentenceTranslation: She is twenty years old.
+  acceptedAnswers:
+    - tyve
+  grammarTags:
+    - number
+  explanation: Pronounced with the soft kj sound.
+- id: norwegian-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: work-study
+  cardType: cloze
+  prompt: Kan du slå på ___?
+  answer: datamaskinen
+  lemma: datamaskin
+  target: datamaskinen
+  sentence: Kan du slå på datamaskinen?
+  sentenceTranslation: Can you turn on the computer?
+  acceptedAnswers:
+    - datamaskina
+    - PC-en
+    - dataen
+  hint: (the computer)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en datamaskin in the indefinite. PC is used just as often in speech.
+- id: norwegian-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: daily-routine
+  cardType: production
+  prompt: the chair
+  answer: stolen
+  lemma: stol
+  target: stolen
+  sentence: Stolen er ikke ledig.
+  sentenceTranslation: The chair is not free.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en stol in the indefinite. The plural is stoler.
+- id: norwegian-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: food-dining
+  cardType: cloze
+  prompt: Kan vi få se ___?
+  answer: menyen
+  lemma: meny
+  target: menyen
+  sentence: Kan vi få se menyen?
+  sentenceTranslation: Can we see the menu?
+  hint: (the menu)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en meny in the indefinite. Få se means get to see.
+- id: norwegian-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: shopping
+  cardType: production
+  prompt: the trousers
+  answer: buksa
+  lemma: bukse
+  target: buksa
+  sentence: Buksa er for lang.
+  sentenceTranslation: The trousers are too long.
+  acceptedAnswers:
+    - buksen
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei bukse or en bukse in the indefinite. Singular in Norwegian, so buksa er and not are.
+- id: norwegian-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: health-help
+  cardType: cloze
+  prompt: Jeg har time hos ___.
+  answer: tannlegen
+  lemma: tannlege
+  target: tannlegen
+  sentence: Jeg har time hos tannlegen.
+  sentenceTranslation: I have an appointment with the dentist.
+  hint: (the dentist)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en tannlege in the indefinite. Hos means at someone's place or practice.
+- id: norwegian-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: food-dining
+  cardType: production
+  prompt: a cup of tea
+  answer: en kopp te
+  lemma: kopp
+  target: en kopp te
+  sentence: Vil du ha en kopp te?
+  sentenceTranslation: Would you like a cup of tea?
+  grammarTags:
+    - phrase
+  explanation: There is no word for of between kopp and te.
+- id: norwegian-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: work-study
+  cardType: production
+  prompt: the pen
+  answer: pennen
+  lemma: penn
+  target: pennen
+  sentence: Kan jeg låne pennen din?
+  sentenceTranslation: Can I borrow your pen?
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en penn in the indefinite. Å låne means both borrow and lend.
+- id: norwegian-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: shopping
+  cardType: recognition
+  prompt: jakka
+  answer: the jacket
+  lemma: jakke
+  target: jakka
+  sentence: Jakka er varm og god.
+  sentenceTranslation: The jacket is nice and warm.
+  acceptedAnswers:
+    - jacket
+    - the coat
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei jakke or en jakke in the indefinite. The plural is jakker.
+- id: norwegian-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: daily-routine
+  cardType: recognition
+  prompt: jeg dusjer
+  answer: I shower
+  lemma: dusje
+  target: jeg dusjer
+  sentence: Jeg dusjer om morgenen.
+  sentenceTranslation: I shower in the morning.
+  acceptedAnswers:
+    - I take a shower
+    - I am showering
+    - I have a shower
+  grammarTags:
+    - verb
+    - present
+  explanation: Å dusje does not need a reflexive pronoun.
+- id: norwegian-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: health-help
+  cardType: production
+  prompt: the tooth
+  answer: tanna
+  lemma: tann
+  target: tanna
+  sentence: Tanna gjør veldig vondt.
+  sentenceTranslation: The tooth hurts a lot.
+  acceptedAnswers:
+    - tannen
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei tann or en tann in the indefinite. The plural is tenner.
+- id: norwegian-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: shopping
+  cardType: production
+  prompt: the sweater
+  answer: genseren
+  lemma: genser
+  target: genseren
+  sentence: Genseren er laget av ull.
+  sentenceTranslation: The sweater is made of wool.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en genser in the indefinite. The plural is gensere.
+- id: norwegian-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: time-numbers
+  cardType: cloze
+  prompt: Klokka er ___ over to.
+  answer: kvart
+  lemma: kvart
+  target: kvart
+  sentence: Klokka er kvart over to.
+  sentenceTranslation: It is a quarter past two.
+  hint: (quarter)
+  grammarTags:
+    - number
+  explanation: Kvart på means quarter to, kvart over means quarter past.
+- id: norwegian-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: travel
+  cardType: cloze
+  prompt: Vi tar ___ over fjorden.
+  answer: ferga
+  lemma: ferge
+  target: ferga
+  sentence: Vi tar ferga over fjorden.
+  sentenceTranslation: We take the ferry across the fjord.
+  acceptedAnswers:
+    - fergen
+    - ferja
+    - ferjen
+  hint: (the ferry)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - definite
+  explanation: Feminine noun, ei ferge or en ferge in the indefinite. Car ferries are common in western Norway.
+- id: norwegian-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: food-dining
+  cardType: production
+  prompt: the apple
+  answer: eplet
+  lemma: eple
+  target: eplet
+  sentence: Eplet er rødt og søtt.
+  sentenceTranslation: The apple is red and sweet.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et eple in the indefinite. The plural is epler.
+- id: norwegian-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: health-help
+  cardType: cloze
+  prompt: Er det langt til ___?
+  answer: apoteket
+  lemma: apotek
+  target: apoteket
+  sentence: Er det langt til apoteket?
+  sentenceTranslation: Is it far to the pharmacy?
+  hint: (the pharmacy)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et apotek in the indefinite. Simple painkillers are also sold in food shops.
+- id: norwegian-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: shopping
+  cardType: cloze
+  prompt: Vil du ha ___?
+  answer: kvitteringen
+  lemma: kvittering
+  target: kvitteringen
+  sentence: Vil du ha kvitteringen?
+  sentenceTranslation: Do you want the receipt?
+  acceptedAnswers:
+    - kvitteringa
+  hint: (the receipt)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en kvittering in the indefinite. You need it for returns and exchanges.
+- id: norwegian-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: food-dining
+  cardType: cloze
+  prompt: Du kan koke ___ nå.
+  answer: potetene
+  lemma: potet
+  target: potetene
+  sentence: Du kan koke potetene nå.
+  sentenceTranslation: You can boil the potatoes now.
+  hint: (the potatoes)
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+    - definite
+  explanation: Potatoes are part of many traditional dinners.
+- id: norwegian-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: health-help
+  cardType: production
+  prompt: I am allergic
+  answer: jeg er allergisk
+  lemma: allergisk
+  target: jeg er allergisk
+  sentence: Jeg er allergisk mot nøtter.
+  sentenceTranslation: I am allergic to nuts.
+  grammarTags:
+    - phrase
+  explanation: Use mot for the thing you react to.
+- id: norwegian-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: travel
+  cardType: cloze
+  prompt: Hvor er ___ min?
+  answer: kofferten
+  lemma: koffert
+  target: kofferten
+  sentence: Hvor er kofferten min?
+  sentenceTranslation: Where is my suitcase?
+  hint: (the suitcase)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - definite
+  explanation: Masculine noun, en koffert in the indefinite. The plural is kofferter.
+- id: norwegian-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: food-dining
+  cardType: recognition
+  prompt: tørst
+  answer: thirsty
+  lemma: tørst
+  target: tørst
+  sentence: Er du tørst etter turen?
+  sentenceTranslation: Are you thirsty after the walk?
+  grammarTags:
+    - adjective
+  explanation: The noun thirst is also tørst.
+- id: norwegian-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: health-help
+  cardType: recognition
+  prompt: forkjølet
+  answer: having a cold
+  lemma: forkjølet
+  target: forkjølet
+  sentence: Hun er forkjølet og hoster.
+  sentenceTranslation: She has a cold and is coughing.
+  acceptedAnswers:
+    - has a cold
+    - have a cold
+    - with a cold
+  grammarTags:
+    - adjective
+  explanation: Used with er, so you are colded in Norwegian.
+- id: norwegian-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: shopping
+  cardType: production
+  prompt: the supermarket
+  answer: supermarkedet
+  lemma: supermarked
+  target: supermarkedet
+  sentence: Supermarkedet ligger rett ved siden av.
+  sentenceTranslation: The supermarket is right next door.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+  explanation: Neuter noun, et supermarked in the indefinite. Matbutikk is the everyday word for a food shop.

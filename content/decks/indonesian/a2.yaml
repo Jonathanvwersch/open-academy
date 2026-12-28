@@ -1,0 +1,6404 @@
+- id: indonesian-a2-001
+  level: A2
+  frequencyRank: 1
+  situation: connectors
+  cardType: recognition
+  prompt: sedang
+  answer: in the middle of doing
+  explanation: Marks an action in progress. Lagi is the casual version.
+  lemma: sedang
+  target: sedang
+  sentence: Ibu sedang menelepon nenek.
+  sentenceTranslation: Mother is calling grandmother.
+  acceptedAnswers:
+    - currently
+  grammarTags:
+    - adverb
+    - aspect
+- id: indonesian-a2-002
+  level: A2
+  frequencyRank: 2
+  situation: connectors
+  cardType: cloze
+  prompt: Pesawatnya ___ berangkat jam tiga.
+  answer: akan
+  explanation: Marks the future. Bakal is the spoken alternative.
+  lemma: akan
+  target: akan
+  sentence: Pesawatnya akan berangkat jam tiga.
+  sentenceTranslation: The plane will leave at three.
+  acceptedAnswers:
+    - bakal
+  hint: (will)
+  grammarTags:
+    - adverb
+    - aspect
+- id: indonesian-a2-003
+  level: A2
+  frequencyRank: 3
+  situation: daily-routine
+  cardType: recognition
+  prompt: pernah
+  answer: ever
+  explanation: Marks experience at some point in the past.
+  lemma: pernah
+  target: pernah
+  sentence: Kamu pernah ke Lombok?
+  sentenceTranslation: Have you ever been to Lombok?
+  acceptedAnswers:
+    - once
+    - have ever
+  grammarTags:
+    - adverb
+    - aspect
+- id: indonesian-a2-004
+  level: A2
+  frequencyRank: 4
+  situation: daily-routine
+  cardType: production
+  prompt: we
+  answer: kami
+  explanation: Kita would include the person you are talking to.
+  lemma: kami
+  target: Kami
+  sentence: Kami tidak bisa ikut besok.
+  sentenceTranslation: We can't come along tomorrow.
+  hint: (not including the listener)
+  grammarTags:
+    - pronoun
+- id: indonesian-a2-005
+  level: A2
+  frequencyRank: 5
+  situation: opinions
+  cardType: cloze
+  prompt: Ini restoran yang ___ enak.
+  answer: paling
+  explanation: Goes before an adjective to form the superlative.
+  lemma: paling
+  target: paling
+  sentence: Ini restoran yang paling enak.
+  sentenceTranslation: This is the most delicious restaurant.
+  hint: (most)
+  grammarTags:
+    - adverb
+    - superlative
+- id: indonesian-a2-006
+  level: A2
+  frequencyRank: 6
+  situation: travel
+  cardType: recognition
+  prompt: pindah
+  answer: to move
+  explanation: Used for changing home, seat, school or job.
+  lemma: pindah
+  target: pindah
+  sentence: Mereka pindah ke Semarang tahun lalu.
+  sentenceTranslation: They moved to Semarang last year.
+  acceptedAnswers:
+    - move
+  grammarTags:
+    - verb
+- id: indonesian-a2-007
+  level: A2
+  frequencyRank: 7
+  situation: connectors
+  cardType: cloze
+  prompt: Bicara pelan ___ saya mengerti.
+  answer: supaya
+  explanation: Introduces a goal. Biar is the casual version.
+  lemma: supaya
+  target: supaya
+  sentence: Bicara pelan supaya saya mengerti.
+  sentenceTranslation: Speak slowly so that I understand.
+  acceptedAnswers:
+    - agar
+    - biar
+  hint: (so that)
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-008
+  level: A2
+  frequencyRank: 8
+  situation: health-help
+  cardType: production
+  prompt: to recover
+  answer: sembuh
+  explanation: Cepat sembuh is the usual get well wish.
+  lemma: sembuh
+  target: sembuh
+  sentence: Semoga kamu cepat sembuh.
+  sentenceTranslation: I hope you recover soon.
+  hint: (from illness)
+  grammarTags:
+    - verb
+- id: indonesian-a2-009
+  level: A2
+  frequencyRank: 9
+  situation: work-study
+  cardType: recognition
+  prompt: rapat
+  answer: meeting
+  explanation: Used for work meetings. As an adjective it means tight.
+  lemma: rapat
+  target: Rapat
+  sentence: Rapat hari ini selesai jam dua.
+  sentenceTranslation: Today's meeting finishes at two.
+  grammarTags:
+    - noun
+- id: indonesian-a2-010
+  level: A2
+  frequencyRank: 10
+  situation: shopping
+  cardType: cloze
+  prompt: Ada ___ lima puluh persen hari ini.
+  answer: diskon
+  explanation: Potongan harga is the native Indonesian phrase.
+  lemma: diskon
+  target: diskon
+  sentence: Ada diskon lima puluh persen hari ini.
+  sentenceTranslation: There is a fifty percent discount today.
+  acceptedAnswers:
+    - potongan
+  hint: (price reduction)
+  grammarTags:
+    - noun
+- id: indonesian-a2-011
+  level: A2
+  frequencyRank: 11
+  situation: daily-routine
+  cardType: recognition
+  prompt: biasanya
+  answer: usually
+  explanation: Built from biasa, usual, plus -nya.
+  lemma: biasanya
+  target: Biasanya
+  sentence: Biasanya saya bangun jam enam.
+  sentenceTranslation: I usually wake up at six.
+  grammarTags:
+    - adverb
+    - frequency
+- id: indonesian-a2-012
+  level: A2
+  frequencyRank: 12
+  situation: food-dining
+  cardType: production
+  prompt: to order
+  answer: pesan
+  explanation: As a noun pesan means message.
+  lemma: pesan
+  target: pesan
+  sentence: Kami mau pesan dua nasi goreng.
+  sentenceTranslation: We want to order two fried rice.
+  acceptedAnswers:
+    - memesan
+    - pesen
+  hint: (food)
+  grammarTags:
+    - verb
+- id: indonesian-a2-013
+  level: A2
+  frequencyRank: 13
+  situation: time-numbers
+  cardType: cloze
+  prompt: Dia menelepon kamu ___ pagi.
+  answer: tadi
+  explanation: Refers to a point earlier on the same day.
+  lemma: tadi
+  target: tadi
+  sentence: Dia menelepon kamu tadi pagi.
+  sentenceTranslation: He called you earlier this morning.
+  hint: (earlier today)
+  grammarTags:
+    - adverb
+    - time
+- id: indonesian-a2-014
+  level: A2
+  frequencyRank: 14
+  situation: greetings
+  cardType: recognition
+  prompt: kenalkan
+  answer: let me introduce
+  explanation: Built from kenal, to know a person.
+  lemma: kenalkan
+  target: Kenalkan
+  sentence: Kenalkan, ini adik saya, Rina.
+  sentenceTranslation: Let me introduce my younger sister, Rina.
+  acceptedAnswers:
+    - meet
+  grammarTags:
+    - phrase
+- id: indonesian-a2-015
+  level: A2
+  frequencyRank: 15
+  situation: travel
+  cardType: cloze
+  prompt: Kami ___ di rumah paman.
+  answer: menginap
+  explanation: Penginapan, lodging, has the same root.
+  lemma: menginap
+  target: menginap
+  sentence: Kami menginap di rumah paman.
+  sentenceTranslation: We stayed overnight at uncle's house.
+  acceptedAnswers:
+    - nginap
+  hint: (to stay overnight)
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-016
+  level: A2
+  frequencyRank: 16
+  situation: opinions
+  cardType: production
+  prompt: to believe
+  answer: percaya
+  explanation: Add pada or sama before a person you trust.
+  lemma: percaya
+  target: percaya
+  sentence: Saya tidak percaya cerita itu.
+  sentenceTranslation: I don't believe that story.
+  grammarTags:
+    - verb
+- id: indonesian-a2-017
+  level: A2
+  frequencyRank: 17
+  situation: daily-routine
+  cardType: recognition
+  prompt: bersama
+  answer: together
+  explanation: More formal than sama or bareng.
+  lemma: bersama
+  target: bersama
+  sentence: Kami makan malam bersama setiap Jumat.
+  sentenceTranslation: We have dinner together every Friday.
+  acceptedAnswers:
+    - together with
+  grammarTags:
+    - adverb
+- id: indonesian-a2-018
+  level: A2
+  frequencyRank: 18
+  situation: health-help
+  cardType: cloze
+  prompt: Anak saya ___ sejak tadi malam.
+  answer: demam
+  explanation: Used as a noun or an adjective.
+  lemma: demam
+  target: demam
+  sentence: Anak saya demam sejak tadi malam.
+  sentenceTranslation: My child has had a fever since last night.
+  hint: (fever)
+  grammarTags:
+    - noun
+- id: indonesian-a2-019
+  level: A2
+  frequencyRank: 19
+  situation: connectors
+  cardType: recognition
+  prompt: kecuali
+  answer: except
+  explanation: Goes right before the excluded item.
+  lemma: kecuali
+  target: kecuali
+  sentence: Toko buka setiap hari kecuali Senin.
+  sentenceTranslation: The shop is open every day except Monday.
+  grammarTags:
+    - preposition
+- id: indonesian-a2-020
+  level: A2
+  frequencyRank: 20
+  situation: work-study
+  cardType: production
+  prompt: exam
+  answer: ujian
+  explanation: Built from uji, to test, plus -an.
+  lemma: ujian
+  target: ujian
+  sentence: Besok saya ada ujian bahasa.
+  sentenceTranslation: Tomorrow I have a language exam.
+  grammarTags:
+    - noun
+    - -an
+- id: indonesian-a2-021
+  level: A2
+  frequencyRank: 21
+  situation: daily-routine
+  cardType: recognition
+  prompt: bangunan
+  answer: building
+  explanation: Built from bangun plus -an. An office tower is gedung.
+  lemma: bangunan
+  target: Bangunan
+  sentence: Bangunan tua itu sangat terkenal.
+  sentenceTranslation: That old building is very famous.
+  grammarTags:
+    - noun
+    - -an
+- id: indonesian-a2-022
+  level: A2
+  frequencyRank: 22
+  situation: connectors
+  cardType: cloze
+  prompt: Saya tidur ___ kamu datang.
+  answer: waktu
+  explanation: Introduces a past moment in a statement, unlike kapan.
+  lemma: waktu
+  target: waktu
+  sentence: Saya tidur waktu kamu datang.
+  sentenceTranslation: I was asleep when you came.
+  acceptedAnswers:
+    - ketika
+    - saat
+  hint: (when)
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-023
+  level: A2
+  frequencyRank: 23
+  situation: shopping
+  cardType: recognition
+  prompt: kembalian
+  answer: change
+  explanation: Built from kembali, to return.
+  lemma: kembalian
+  target: kembalian
+  sentence: Ini kembalian Ibu, sepuluh ribu.
+  sentenceTranslation: Here is your change, ma'am, ten thousand.
+  acceptedAnswers:
+    - change from payment
+  grammarTags:
+    - noun
+    - -an
+- id: indonesian-a2-024
+  level: A2
+  frequencyRank: 24
+  situation: travel
+  cardType: production
+  prompt: to depart
+  answer: berangkat
+  explanation: More specific than pergi for setting off.
+  lemma: berangkat
+  target: berangkat
+  sentence: Kereta kami berangkat jam lima.
+  sentenceTranslation: Our train departs at five.
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-025
+  level: A2
+  frequencyRank: 25
+  situation: food-dining
+  cardType: cloze
+  prompt: Bagaimana ___ soto ini?
+  answer: rasa
+  explanation: Also means feeling in other contexts.
+  lemma: rasa
+  target: rasa
+  sentence: Bagaimana rasa soto ini?
+  sentenceTranslation: How does this soto taste?
+  acceptedAnswers:
+    - rasanya
+  hint: (taste)
+  grammarTags:
+    - noun
+- id: indonesian-a2-026
+  level: A2
+  frequencyRank: 26
+  situation: opinions
+  cardType: recognition
+  prompt: setuju
+  answer: to agree
+  explanation: Follow it with dengan or sama.
+  lemma: setuju
+  target: setuju
+  sentence: Saya setuju dengan ide kamu.
+  sentenceTranslation: I agree with your idea.
+  acceptedAnswers:
+    - agree
+  grammarTags:
+    - verb
+- id: indonesian-a2-027
+  level: A2
+  frequencyRank: 27
+  situation: daily-routine
+  cardType: cloze
+  prompt: Bus ini tidak ___ di sini.
+  answer: berhenti
+  explanation: Berhenti kerja means to quit a job.
+  lemma: berhenti
+  target: berhenti
+  sentence: Bus ini tidak berhenti di sini.
+  sentenceTranslation: This bus doesn't stop here.
+  hint: (to stop)
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-028
+  level: A2
+  frequencyRank: 28
+  situation: health-help
+  cardType: production
+  prompt: to cough
+  answer: batuk
+  explanation: Works as a noun and a verb.
+  lemma: batuk
+  target: batuk
+  sentence: Dia batuk terus sejak kemarin.
+  sentenceTranslation: He has been coughing since yesterday.
+  grammarTags:
+    - verb
+- id: indonesian-a2-029
+  level: A2
+  frequencyRank: 29
+  situation: time-numbers
+  cardType: recognition
+  prompt: minggu depan
+  answer: next week
+  explanation: Depan means front, so next week is the week ahead.
+  lemma: minggu depan
+  target: minggu depan
+  sentence: Ujian mulai minggu depan.
+  sentenceTranslation: The exams start next week.
+  grammarTags:
+    - adverb
+    - time
+- id: indonesian-a2-030
+  level: A2
+  frequencyRank: 30
+  situation: work-study
+  cardType: cloze
+  prompt: ___ saya dibayar setiap bulan.
+  answer: Gaji
+  explanation: Naik gaji means to get a raise.
+  lemma: gaji
+  target: Gaji
+  sentence: Gaji saya dibayar setiap bulan.
+  sentenceTranslation: My salary is paid every month.
+  acceptedAnswers:
+    - upah
+  hint: (salary)
+  grammarTags:
+    - noun
+- id: indonesian-a2-031
+  level: A2
+  frequencyRank: 31
+  situation: daily-routine
+  cardType: recognition
+  prompt: cerita
+  answer: story
+  explanation: In speech it is also a verb meaning tell.
+  lemma: cerita
+  target: cerita
+  sentence: Kakek punya cerita yang lucu.
+  sentenceTranslation: Grandfather has a funny story.
+  acceptedAnswers:
+    - to tell a story
+    - tell a story
+  grammarTags:
+    - noun
+- id: indonesian-a2-032
+  level: A2
+  frequencyRank: 32
+  situation: connectors
+  cardType: production
+  prompt: in that case
+  answer: kalau begitu
+  explanation: Reacts to what the other person just said.
+  lemma: kalau begitu
+  target: Kalau begitu
+  sentence: Kalau begitu, kita pergi besok.
+  sentenceTranslation: In that case, we'll go tomorrow.
+  grammarTags:
+    - phrase
+- id: indonesian-a2-033
+  level: A2
+  frequencyRank: 33
+  situation: travel
+  cardType: cloze
+  prompt: Jalan ke kantor selalu ___.
+  answer: macet
+  explanation: Also used for a machine that is stuck.
+  lemma: macet
+  target: macet
+  sentence: Jalan ke kantor selalu macet.
+  sentenceTranslation: The road to the office is always jammed.
+  hint: (jammed with traffic)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-034
+  level: A2
+  frequencyRank: 34
+  situation: greetings
+  cardType: recognition
+  prompt: Lama tidak bertemu
+  answer: long time no see
+  explanation: The casual version is lama nggak ketemu.
+  lemma: lama tidak bertemu
+  target: Lama tidak bertemu
+  sentence: Lama tidak bertemu, apa kabar?
+  sentenceTranslation: Long time no see, how are you?
+  grammarTags:
+    - phrase
+- id: indonesian-a2-035
+  level: A2
+  frequencyRank: 35
+  situation: food-dining
+  cardType: cloze
+  prompt: Saya tidak bisa makan ikan ___.
+  answer: mentah
+  explanation: The opposite is matang.
+  lemma: mentah
+  target: mentah
+  sentence: Saya tidak bisa makan ikan mentah.
+  sentenceTranslation: I can't eat raw fish.
+  hint: (raw)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-036
+  level: A2
+  frequencyRank: 36
+  situation: opinions
+  cardType: production
+  prompt: to hate
+  answer: benci
+  explanation: A strong word. Tidak suka is milder.
+  lemma: benci
+  target: benci
+  sentence: Dia benci suara nyamuk.
+  sentenceTranslation: He hates the sound of mosquitoes.
+  acceptedAnswers:
+    - membenci
+  grammarTags:
+    - verb
+- id: indonesian-a2-037
+  level: A2
+  frequencyRank: 37
+  situation: shopping
+  cardType: recognition
+  prompt: kasir
+  answer: cashier
+  explanation: Names both the person and the counter.
+  lemma: kasir
+  target: kasir
+  sentence: Bayar di kasir sebelah sana.
+  sentenceTranslation: Pay at the cashier over there.
+  acceptedAnswers:
+    - checkout
+  grammarTags:
+    - noun
+- id: indonesian-a2-038
+  level: A2
+  frequencyRank: 38
+  situation: health-help
+  cardType: cloze
+  prompt: ___ di tangannya belum sembuh.
+  answer: Luka
+  explanation: Terluka means wounded.
+  lemma: luka
+  target: Luka
+  sentence: Luka di tangannya belum sembuh.
+  sentenceTranslation: The wound on his hand hasn't healed yet.
+  hint: (wound)
+  grammarTags:
+    - noun
+- id: indonesian-a2-039
+  level: A2
+  frequencyRank: 39
+  situation: daily-routine
+  cardType: recognition
+  prompt: tetangga
+  answer: neighbor
+  explanation: Usually refers to people next door or nearby.
+  lemma: tetangga
+  target: Tetangga
+  sentence: Tetangga kami sangat ramah.
+  sentenceTranslation: Our neighbors are very friendly.
+  acceptedAnswers:
+    - neighbour
+  grammarTags:
+    - noun
+- id: indonesian-a2-040
+  level: A2
+  frequencyRank: 40
+  situation: time-numbers
+  cardType: production
+  prompt: weekend
+  answer: akhir pekan
+  explanation: Literally end of the week.
+  lemma: akhir pekan
+  target: akhir pekan
+  sentence: Kamu ke mana akhir pekan ini?
+  sentenceTranslation: Where are you going this weekend?
+  grammarTags:
+    - noun
+    - time
+- id: indonesian-a2-041
+  level: A2
+  frequencyRank: 41
+  situation: daily-routine
+  cardType: recognition
+  prompt: mencari
+  answer: to look for
+  explanation: Full form of cari with the meN- prefix.
+  lemma: mencari
+  target: mencari
+  sentence: Polisi sedang mencari orang itu.
+  sentenceTranslation: The police are looking for that person.
+  acceptedAnswers:
+    - look for
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-042
+  level: A2
+  frequencyRank: 42
+  situation: time-numbers
+  cardType: cloze
+  prompt: Minggu ___ saya sakit.
+  answer: lalu
+  explanation: Follows the time word, as in bulan lalu.
+  lemma: lalu
+  target: lalu
+  sentence: Minggu lalu saya sakit.
+  sentenceTranslation: Last week I was sick.
+  acceptedAnswers:
+    - kemarin
+  hint: (last)
+  grammarTags:
+    - adjective
+    - time
+- id: indonesian-a2-043
+  level: A2
+  frequencyRank: 43
+  situation: travel
+  cardType: recognition
+  prompt: penumpang
+  answer: passenger
+  explanation: The peN- prefix marks the person who does something.
+  lemma: penumpang
+  target: penumpang
+  sentence: Semua penumpang harus duduk.
+  sentenceTranslation: All passengers must sit down.
+  grammarTags:
+    - noun
+    - peN-
+- id: indonesian-a2-044
+  level: A2
+  frequencyRank: 44
+  situation: connectors
+  cardType: production
+  prompt: so
+  answer: jadi
+  explanation: As a verb jadi means become.
+  lemma: jadi
+  target: jadi
+  sentence: Hujan deras, jadi saya tidak pergi.
+  sentenceTranslation: It rained hard, so I didn't go.
+  acceptedAnswers:
+    - makanya
+    - maka
+  hint: (therefore)
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-045
+  level: A2
+  frequencyRank: 45
+  situation: daily-routine
+  cardType: cloze
+  prompt: Kami ___ makan di warung itu.
+  answer: sering
+  explanation: The opposite is jarang.
+  lemma: sering
+  target: sering
+  sentence: Kami sering makan di warung itu.
+  sentenceTranslation: We often eat at that food stall.
+  hint: (often)
+  grammarTags:
+    - adverb
+    - frequency
+- id: indonesian-a2-046
+  level: A2
+  frequencyRank: 46
+  situation: health-help
+  cardType: recognition
+  prompt: kedokteran
+  answer: medical science
+  explanation: Built from dokter with ke- -an.
+  lemma: kedokteran
+  target: kedokteran
+  sentence: Kakak saya kuliah kedokteran di Surabaya.
+  sentenceTranslation: My brother studies medicine in Surabaya.
+  acceptedAnswers:
+    - medicine
+    - medicine as a field
+  grammarTags:
+    - noun
+    - ke-an
+- id: indonesian-a2-047
+  level: A2
+  frequencyRank: 47
+  situation: shopping
+  cardType: cloze
+  prompt: Boleh saya ___ baju ini?
+  answer: coba
+  explanation: Before another verb it means try to do.
+  lemma: coba
+  target: coba
+  sentence: Boleh saya coba baju ini?
+  sentenceTranslation: May I try on this shirt?
+  acceptedAnswers:
+    - mencoba
+  hint: (to try)
+  grammarTags:
+    - verb
+- id: indonesian-a2-048
+  level: A2
+  frequencyRank: 48
+  situation: food-dining
+  cardType: production
+  prompt: kitchen
+  answer: dapur
+  explanation: Dapur umum is a public kitchen.
+  lemma: dapur
+  target: dapur
+  sentence: Ada makanan di dapur.
+  sentenceTranslation: There is food in the kitchen.
+  grammarTags:
+    - noun
+- id: indonesian-a2-049
+  level: A2
+  frequencyRank: 49
+  situation: work-study
+  cardType: recognition
+  prompt: bekerja
+  answer: to work
+  explanation: Standard form of kerja, good for formal settings.
+  lemma: bekerja
+  target: bekerja
+  sentence: Dia bekerja di perusahaan asing.
+  sentenceTranslation: She works at a foreign company.
+  acceptedAnswers:
+    - work
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-050
+  level: A2
+  frequencyRank: 50
+  situation: opinions
+  cardType: cloze
+  prompt: Saya ___ harus pilih yang mana.
+  answer: bingung
+  explanation: Membingungkan means confusing.
+  lemma: bingung
+  target: bingung
+  sentence: Saya bingung harus pilih yang mana.
+  sentenceTranslation: I'm confused about which one to choose.
+  hint: (confused)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-051
+  level: A2
+  frequencyRank: 51
+  situation: greetings
+  cardType: recognition
+  prompt: Selamat ulang tahun
+  answer: happy birthday
+  explanation: Ulang tahun literally means repeat year.
+  lemma: selamat ulang tahun
+  target: Selamat ulang tahun
+  sentence: Selamat ulang tahun, semoga panjang umur!
+  sentenceTranslation: Happy birthday, may you live long!
+  grammarTags:
+    - phrase
+- id: indonesian-a2-052
+  level: A2
+  frequencyRank: 52
+  situation: travel
+  cardType: production
+  prompt: to arrive
+  answer: sampai
+  explanation: Also means until. Tiba is more formal.
+  lemma: sampai
+  target: sampai
+  sentence: Kami sampai di Solo jam sembilan.
+  sentenceTranslation: We arrived in Solo at nine.
+  acceptedAnswers:
+    - tiba
+    - datang
+  grammarTags:
+    - verb
+- id: indonesian-a2-053
+  level: A2
+  frequencyRank: 53
+  situation: connectors
+  cardType: cloze
+  prompt: Dia belajar ___ mendengarkan musik.
+  answer: sambil
+  explanation: One person doing two actions at the same time.
+  lemma: sambil
+  target: sambil
+  sentence: Dia belajar sambil mendengarkan musik.
+  sentenceTranslation: She studies while listening to music.
+  hint: (while)
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-054
+  level: A2
+  frequencyRank: 54
+  situation: daily-routine
+  cardType: recognition
+  prompt: lantai
+  answer: floor
+  explanation: Used for both the surface and the storey.
+  lemma: lantai
+  target: lantai
+  sentence: Kantor kami di lantai tiga.
+  sentenceTranslation: Our office is on the third floor.
+  grammarTags:
+    - noun
+- id: indonesian-a2-055
+  level: A2
+  frequencyRank: 55
+  situation: time-numbers
+  cardType: cloze
+  prompt: Hari ini ___ berapa?
+  answer: tanggal
+  explanation: Answered with the day number, then the month.
+  lemma: tanggal
+  target: tanggal
+  sentence: Hari ini tanggal berapa?
+  sentenceTranslation: What is today's date?
+  hint: (date)
+  grammarTags:
+    - noun
+- id: indonesian-a2-056
+  level: A2
+  frequencyRank: 56
+  situation: shopping
+  cardType: production
+  prompt: long trousers
+  answer: celana panjang
+  explanation: Panjang means long in size.
+  lemma: celana panjang
+  target: celana panjang
+  sentence: Pakai celana panjang ke kantor.
+  sentenceTranslation: Wear long trousers to the office.
+  grammarTags:
+    - noun
+- id: indonesian-a2-057
+  level: A2
+  frequencyRank: 57
+  situation: opinions
+  cardType: recognition
+  prompt: marah
+  answer: angry
+  explanation: Marah sama means angry at someone.
+  lemma: marah
+  target: marah
+  sentence: Ibu marah karena saya terlambat.
+  sentenceTranslation: Mother is angry because I was late.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-058
+  level: A2
+  frequencyRank: 58
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tolong ___ halaman depan.
+  answer: sapu
+  explanation: As a noun it means broom.
+  lemma: sapu
+  target: sapu
+  sentence: Tolong sapu halaman depan.
+  sentenceTranslation: Please sweep the front yard.
+  acceptedAnswers:
+    - menyapu
+  hint: (to sweep)
+  grammarTags:
+    - verb
+- id: indonesian-a2-059
+  level: A2
+  frequencyRank: 59
+  situation: health-help
+  cardType: recognition
+  prompt: kecelakaan
+  answer: accident
+  explanation: Celaka is misfortune. The frame ke- -an makes it a noun.
+  lemma: kecelakaan
+  target: kecelakaan
+  sentence: Ada kecelakaan di jalan tol.
+  sentenceTranslation: There is an accident on the toll road.
+  grammarTags:
+    - noun
+    - ke-an
+- id: indonesian-a2-060
+  level: A2
+  frequencyRank: 60
+  situation: food-dining
+  cardType: production
+  prompt: ripe or fully cooked
+  answer: matang
+  explanation: The opposite is mentah.
+  lemma: matang
+  target: matang
+  sentence: Pisang ini sudah matang.
+  sentenceTranslation: This banana is ripe.
+  acceptedAnswers:
+    - mateng
+  grammarTags:
+    - adjective
+- id: indonesian-a2-061
+  level: A2
+  frequencyRank: 61
+  situation: daily-routine
+  cardType: recognition
+  prompt: membuat
+  answer: to make
+  explanation: The short form buat is common in speech.
+  lemma: membuat
+  target: membuat
+  sentence: Nenek membuat kue untuk kami.
+  sentenceTranslation: Grandmother makes cakes for us.
+  acceptedAnswers:
+    - make
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-062
+  level: A2
+  frequencyRank: 62
+  situation: connectors
+  cardType: cloze
+  prompt: Dia tetap datang ___ sakit.
+  answer: walaupun
+  explanation: Meskipun means exactly the same.
+  lemma: walaupun
+  target: walaupun
+  sentence: Dia tetap datang walaupun sakit.
+  sentenceTranslation: He still came although he was sick.
+  acceptedAnswers:
+    - meskipun
+    - walau
+    - meski
+  hint: (although)
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-063
+  level: A2
+  frequencyRank: 63
+  situation: time-numbers
+  cardType: recognition
+  prompt: sebulan
+  answer: a month
+  explanation: Se- replaces satu before a time unit.
+  lemma: sebulan
+  target: sebulan
+  sentence: Saya di sana selama sebulan.
+  sentenceTranslation: I was there for a month.
+  acceptedAnswers:
+    - one month
+  grammarTags:
+    - noun
+    - se-
+- id: indonesian-a2-064
+  level: A2
+  frequencyRank: 64
+  situation: work-study
+  cardType: production
+  prompt: university student
+  answer: mahasiswa
+  explanation: A female student can be called mahasiswi.
+  lemma: mahasiswa
+  target: mahasiswa
+  sentence: Kakak saya mahasiswa hukum.
+  sentenceTranslation: My brother is a law student.
+  grammarTags:
+    - noun
+- id: indonesian-a2-065
+  level: A2
+  frequencyRank: 65
+  situation: travel
+  cardType: cloze
+  prompt: Lihat ___ ini supaya tidak tersesat.
+  answer: peta
+  explanation: Many people simply say Google Maps nowadays.
+  lemma: peta
+  target: peta
+  sentence: Lihat peta ini supaya tidak tersesat.
+  sentenceTranslation: Look at this map so you don't get lost.
+  hint: (map)
+  grammarTags:
+    - noun
+- id: indonesian-a2-066
+  level: A2
+  frequencyRank: 66
+  situation: opinions
+  cardType: recognition
+  prompt: sulit
+  answer: difficult
+  explanation: A little more formal than susah.
+  lemma: sulit
+  target: sulit
+  sentence: Bahasa ini tidak sulit.
+  sentenceTranslation: This language isn't difficult.
+  acceptedAnswers:
+    - hard
+  grammarTags:
+    - adjective
+- id: indonesian-a2-067
+  level: A2
+  frequencyRank: 67
+  situation: daily-routine
+  cardType: cloze
+  prompt: Boleh saya ___ payung kamu?
+  answer: pinjam
+  explanation: Meminjamkan means to lend.
+  lemma: pinjam
+  target: pinjam
+  sentence: Boleh saya pinjam payung kamu?
+  sentenceTranslation: May I borrow your umbrella?
+  acceptedAnswers:
+    - meminjam
+  hint: (to borrow)
+  grammarTags:
+    - verb
+- id: indonesian-a2-068
+  level: A2
+  frequencyRank: 68
+  situation: health-help
+  cardType: production
+  prompt: to rest
+  answer: istirahat
+  explanation: Also the noun for a break at school or work.
+  lemma: istirahat
+  target: istirahat
+  sentence: Kamu harus istirahat di rumah.
+  sentenceTranslation: You must rest at home.
+  acceptedAnswers:
+    - beristirahat
+  grammarTags:
+    - verb
+- id: indonesian-a2-069
+  level: A2
+  frequencyRank: 69
+  situation: shopping
+  cardType: recognition
+  prompt: pas
+  answer: just right
+  explanation: Uang pas means exact money.
+  lemma: pas
+  target: pas
+  sentence: Sepatu ini pas di kaki saya.
+  sentenceTranslation: These shoes fit my feet just right.
+  acceptedAnswers:
+    - exact
+    - fitting
+  grammarTags:
+    - adjective
+- id: indonesian-a2-070
+  level: A2
+  frequencyRank: 70
+  situation: food-dining
+  cardType: cloze
+  prompt: Orang Indonesia makan dengan ___ dan garpu.
+  answer: sendok
+  explanation: The spoon goes in the right hand.
+  lemma: sendok
+  target: sendok
+  sentence: Orang Indonesia makan dengan sendok dan garpu.
+  sentenceTranslation: Indonesians eat with a spoon and fork.
+  hint: (spoon)
+  grammarTags:
+    - noun
+- id: indonesian-a2-071
+  level: A2
+  frequencyRank: 71
+  situation: greetings
+  cardType: recognition
+  prompt: Salam untuk keluarga
+  answer: greetings to your family
+  explanation: A warm way to end a conversation.
+  lemma: salam untuk keluarga
+  target: Salam untuk keluarga
+  sentence: Salam untuk keluarga di rumah, ya.
+  sentenceTranslation: Say hello to the family at home.
+  acceptedAnswers:
+    - say hello to your family
+  grammarTags:
+    - phrase
+- id: indonesian-a2-072
+  level: A2
+  frequencyRank: 72
+  situation: connectors
+  cardType: production
+  prompt: during
+  answer: selama
+  explanation: Before a length of time it means for.
+  lemma: selama
+  target: selama
+  sentence: Jangan bicara selama film.
+  sentenceTranslation: Don't talk during the film.
+  grammarTags:
+    - preposition
+- id: indonesian-a2-073
+  level: A2
+  frequencyRank: 73
+  situation: time-numbers
+  cardType: cloze
+  prompt: Ini hari ___ saya di Bali.
+  answer: terakhir
+  explanation: Built from ter- plus akhir, end.
+  lemma: terakhir
+  target: terakhir
+  sentence: Ini hari terakhir saya di Bali.
+  sentenceTranslation: This is my last day in Bali.
+  hint: (last)
+  grammarTags:
+    - adjective
+    - ter-
+- id: indonesian-a2-074
+  level: A2
+  frequencyRank: 74
+  situation: daily-routine
+  cardType: recognition
+  prompt: menikah
+  answer: to get married
+  explanation: Nikah or kawin is heard in casual talk.
+  lemma: menikah
+  target: menikah
+  sentence: Mereka menikah tahun depan.
+  sentenceTranslation: They are getting married next year.
+  acceptedAnswers:
+    - marry
+    - to marry
+    - get married
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-075
+  level: A2
+  frequencyRank: 75
+  situation: travel
+  cardType: cloze
+  prompt: Dia sering pergi ke ___.
+  answer: luar negeri
+  explanation: Literally outside the country.
+  lemma: luar negeri
+  target: luar negeri
+  sentence: Dia sering pergi ke luar negeri.
+  sentenceTranslation: She often goes abroad.
+  hint: (abroad)
+  grammarTags:
+    - noun
+- id: indonesian-a2-076
+  level: A2
+  frequencyRank: 76
+  situation: opinions
+  cardType: production
+  prompt: sad
+  answer: sedih
+  explanation: Menyedihkan means saddening.
+  lemma: sedih
+  target: sedih
+  sentence: Saya sedih kamu harus pergi.
+  sentenceTranslation: I'm sad you have to go.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-077
+  level: A2
+  frequencyRank: 77
+  situation: work-study
+  cardType: recognition
+  prompt: tugas
+  answer: assignment
+  explanation: Used for homework, work tasks and duties.
+  lemma: tugas
+  target: tugas
+  sentence: Saya punya banyak tugas minggu ini.
+  sentenceTranslation: I have many assignments this week.
+  acceptedAnswers:
+    - task
+    - duty
+  grammarTags:
+    - noun
+- id: indonesian-a2-078
+  level: A2
+  frequencyRank: 78
+  situation: health-help
+  cardType: cloze
+  prompt: Obat ini harus pakai ___ dokter.
+  answer: resep
+  explanation: The same word also means recipe.
+  lemma: resep
+  target: resep
+  sentence: Obat ini harus pakai resep dokter.
+  sentenceTranslation: This medicine requires a doctor's prescription.
+  hint: (doctor's note for medicine)
+  grammarTags:
+    - noun
+- id: indonesian-a2-079
+  level: A2
+  frequencyRank: 79
+  situation: daily-routine
+  cardType: recognition
+  prompt: halaman
+  answer: yard
+  explanation: Means a yard at home and a page in a book.
+  lemma: halaman
+  target: halaman
+  sentence: Anak-anak bermain di halaman.
+  sentenceTranslation: The children are playing in the yard.
+  acceptedAnswers:
+    - page
+  grammarTags:
+    - noun
+- id: indonesian-a2-080
+  level: A2
+  frequencyRank: 80
+  situation: shopping
+  cardType: production
+  prompt: to bargain
+  answer: tawar
+  explanation: Fixed price shops do not allow this.
+  lemma: tawar
+  target: tawar
+  sentence: Kamu bisa tawar harga di pasar.
+  sentenceTranslation: You can bargain over prices at the market.
+  acceptedAnswers:
+    - menawar
+  grammarTags:
+    - verb
+- id: indonesian-a2-081
+  level: A2
+  frequencyRank: 81
+  situation: daily-routine
+  cardType: recognition
+  prompt: memakai
+  answer: to wear
+  explanation: Full form of pakai. The p drops after mem-.
+  lemma: memakai
+  target: memakai
+  sentence: Dia selalu memakai helm.
+  sentenceTranslation: He always wears a helmet.
+  acceptedAnswers:
+    - to use
+    - wear
+    - use
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-082
+  level: A2
+  frequencyRank: 82
+  situation: connectors
+  cardType: cloze
+  prompt: Kopi lebih enak ___ teh.
+  answer: daripada
+  explanation: Used with lebih to compare two things.
+  lemma: daripada
+  target: daripada
+  sentence: Kopi lebih enak daripada teh.
+  sentenceTranslation: Coffee is tastier than tea.
+  acceptedAnswers:
+    - dari
+  hint: (than)
+  grammarTags:
+    - preposition
+    - comparative
+- id: indonesian-a2-083
+  level: A2
+  frequencyRank: 83
+  situation: travel
+  cardType: recognition
+  prompt: jalan tol
+  answer: toll road
+  explanation: Paid with an electronic card.
+  lemma: jalan tol
+  target: jalan tol
+  sentence: Kita lewat jalan tol saja.
+  sentenceTranslation: Let's just take the toll road.
+  acceptedAnswers:
+    - highway
+  grammarTags:
+    - noun
+- id: indonesian-a2-084
+  level: A2
+  frequencyRank: 84
+  situation: time-numbers
+  cardType: production
+  prompt: two days ago
+  answer: dua hari yang lalu
+  explanation: Time length plus yang lalu means ago.
+  lemma: dua hari yang lalu
+  target: dua hari yang lalu
+  sentence: Saya tiba dua hari yang lalu.
+  sentenceTranslation: I arrived two days ago.
+  acceptedAnswers:
+    - dua hari lalu
+  grammarTags:
+    - phrase
+    - time
+- id: indonesian-a2-085
+  level: A2
+  frequencyRank: 85
+  situation: health-help
+  cardType: cloze
+  prompt: Jangan lupa ___ obat ini.
+  answer: minum
+  explanation: The verb for drinks is used even for pills.
+  lemma: minum
+  target: minum
+  sentence: Jangan lupa minum obat ini.
+  sentenceTranslation: Don't forget to take this medicine.
+  acceptedAnswers:
+    - meminum
+  hint: (to take)
+  grammarTags:
+    - verb
+- id: indonesian-a2-086
+  level: A2
+  frequencyRank: 86
+  situation: opinions
+  cardType: recognition
+  prompt: ramah
+  answer: friendly
+  explanation: Describes a warm manner toward others.
+  lemma: ramah
+  target: ramah
+  sentence: Pelayan di kafe itu ramah.
+  sentenceTranslation: The waiter at that cafe is friendly.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-087
+  level: A2
+  frequencyRank: 87
+  situation: daily-routine
+  cardType: cloze
+  prompt: Kami ___ rumah kecil di Depok.
+  answer: sewa
+  explanation: Rumah sewa is a rented house.
+  lemma: sewa
+  target: sewa
+  sentence: Kami sewa rumah kecil di Depok.
+  sentenceTranslation: We rent a small house in Depok.
+  acceptedAnswers:
+    - menyewa
+  hint: (to rent)
+  grammarTags:
+    - verb
+- id: indonesian-a2-088
+  level: A2
+  frequencyRank: 88
+  situation: food-dining
+  cardType: production
+  prompt: waiter
+  answer: pelayan
+  explanation: Address one as Mas or Mbak, not with this word.
+  lemma: pelayan
+  target: Pelayan
+  sentence: Pelayan itu membawa menu.
+  sentenceTranslation: The waiter brought the menu.
+  grammarTags:
+    - noun
+- id: indonesian-a2-089
+  level: A2
+  frequencyRank: 89
+  situation: work-study
+  cardType: recognition
+  prompt: lulus
+  answer: to graduate
+  explanation: Covers passing a test and graduating.
+  lemma: lulus
+  target: lulus
+  sentence: Dia lulus ujian bulan lalu.
+  sentenceTranslation: He passed the exam last month.
+  acceptedAnswers:
+    - to pass
+    - graduate
+    - pass
+  grammarTags:
+    - verb
+- id: indonesian-a2-090
+  level: A2
+  frequencyRank: 90
+  situation: shopping
+  cardType: cloze
+  prompt: ___ di toko ini murah semua.
+  answer: Barang
+  explanation: General word for things or belongings.
+  lemma: barang
+  target: Barang
+  sentence: Barang di toko ini murah semua.
+  sentenceTranslation: The goods in this shop are all cheap.
+  hint: (goods)
+  grammarTags:
+    - noun
+- id: indonesian-a2-091
+  level: A2
+  frequencyRank: 91
+  situation: greetings
+  cardType: recognition
+  prompt: Semoga berhasil
+  answer: good luck
+  explanation: Semoga means hopefully and berhasil means succeed.
+  lemma: semoga berhasil
+  target: Semoga berhasil
+  sentence: Semoga berhasil dengan ujianmu!
+  sentenceTranslation: Good luck with your exam!
+  acceptedAnswers:
+    - hope you succeed
+  grammarTags:
+    - phrase
+- id: indonesian-a2-092
+  level: A2
+  frequencyRank: 92
+  situation: daily-routine
+  cardType: production
+  prompt: to speak
+  answer: berbicara
+  explanation: The standard form with the ber- prefix.
+  lemma: berbicara
+  target: berbicara
+  sentence: Guru itu berbicara dengan orang tua saya.
+  sentenceTranslation: That teacher spoke with my parents.
+  acceptedAnswers:
+    - bicara
+  hint: (formal)
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-093
+  level: A2
+  frequencyRank: 93
+  situation: travel
+  cardType: cloze
+  prompt: ___ ini sudah sangat tua.
+  answer: Jembatan
+  explanation: Jembatan penyeberangan is a pedestrian overpass.
+  lemma: jembatan
+  target: Jembatan
+  sentence: Jembatan ini sudah sangat tua.
+  sentenceTranslation: This bridge is very old.
+  hint: (bridge)
+  grammarTags:
+    - noun
+- id: indonesian-a2-094
+  level: A2
+  frequencyRank: 94
+  situation: connectors
+  cardType: recognition
+  prompt: hampir
+  answer: almost
+  explanation: Hampir tidak pernah means almost never.
+  lemma: hampir
+  target: hampir
+  sentence: Saya hampir lupa ulang tahunmu.
+  sentenceTranslation: I almost forgot your birthday.
+  acceptedAnswers:
+    - nearly
+  grammarTags:
+    - adverb
+- id: indonesian-a2-095
+  level: A2
+  frequencyRank: 95
+  situation: opinions
+  cardType: cloze
+  prompt: Resep ini ___ sekali.
+  answer: gampang
+  explanation: Everyday equivalent of mudah.
+  lemma: gampang
+  target: gampang
+  sentence: Resep ini gampang sekali.
+  sentenceTranslation: This recipe is really easy.
+  acceptedAnswers:
+    - mudah
+  hint: (easy)
+  grammarTags:
+    - adjective
+    - informal
+- id: indonesian-a2-096
+  level: A2
+  frequencyRank: 96
+  situation: health-help
+  cardType: production
+  prompt: allergic
+  answer: alergi
+  explanation: The allergen can follow directly.
+  lemma: alergi
+  target: alergi
+  sentence: Saya alergi kacang dan udang.
+  sentenceTranslation: I am allergic to peanuts and shrimp.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-097
+  level: A2
+  frequencyRank: 97
+  situation: time-numbers
+  cardType: recognition
+  prompt: zaman dulu
+  answer: the old days
+  explanation: Zaman means era.
+  lemma: zaman dulu
+  target: Zaman dulu
+  sentence: Zaman dulu tidak ada internet.
+  sentenceTranslation: In the old days there was no internet.
+  acceptedAnswers:
+    - in the old days
+    - long ago
+  grammarTags:
+    - noun
+    - time
+- id: indonesian-a2-098
+  level: A2
+  frequencyRank: 98
+  situation: daily-routine
+  cardType: cloze
+  prompt: Kucing itu ___ lewat jendela.
+  answer: keluar
+  explanation: The opposite is masuk.
+  lemma: keluar
+  target: keluar
+  sentence: Kucing itu keluar lewat jendela.
+  sentenceTranslation: The cat went out through the window.
+  hint: (to go out)
+  grammarTags:
+    - verb
+- id: indonesian-a2-099
+  level: A2
+  frequencyRank: 99
+  situation: food-dining
+  cardType: recognition
+  prompt: sepotong
+  answer: a piece
+  explanation: Se- plus potong, the counter for cut pieces.
+  lemma: sepotong
+  target: sepotong
+  sentence: Boleh minta sepotong kue?
+  sentenceTranslation: May I have a piece of cake?
+  acceptedAnswers:
+    - a slice
+    - one piece
+  grammarTags:
+    - classifier
+    - se-
+- id: indonesian-a2-100
+  level: A2
+  frequencyRank: 100
+  situation: work-study
+  cardType: production
+  prompt: employee
+  answer: karyawan
+  explanation: Pegawai negeri is a civil servant.
+  lemma: karyawan
+  target: karyawan
+  sentence: Perusahaan itu punya seratus karyawan.
+  sentenceTranslation: That company has a hundred employees.
+  acceptedAnswers:
+    - pegawai
+  grammarTags:
+    - noun
+- id: indonesian-a2-101
+  level: A2
+  frequencyRank: 101
+  situation: daily-routine
+  cardType: recognition
+  prompt: mendengarkan
+  answer: to listen
+  explanation: The -kan form shows paying attention on purpose.
+  lemma: mendengarkan
+  target: mendengarkan
+  sentence: Saya suka mendengarkan radio di mobil.
+  sentenceTranslation: I like listening to the radio in the car.
+  acceptedAnswers:
+    - to listen to
+    - listen to
+    - listen
+  grammarTags:
+    - verb
+    - meN-kan
+- id: indonesian-a2-102
+  level: A2
+  frequencyRank: 102
+  situation: connectors
+  cardType: cloze
+  prompt: Dia pergi ___ bilang apa-apa.
+  answer: tanpa
+  explanation: Works before nouns and verbs.
+  lemma: tanpa
+  target: tanpa
+  sentence: Dia pergi tanpa bilang apa-apa.
+  sentenceTranslation: He left without saying anything.
+  hint: (without)
+  grammarTags:
+    - preposition
+- id: indonesian-a2-103
+  level: A2
+  frequencyRank: 103
+  situation: time-numbers
+  cardType: recognition
+  prompt: akhirnya
+  answer: finally
+  explanation: Akhir is end, and -nya makes it an adverb.
+  lemma: akhirnya
+  target: Akhirnya
+  sentence: Akhirnya kita sampai juga.
+  sentenceTranslation: We've finally arrived.
+  acceptedAnswers:
+    - in the end
+  grammarTags:
+    - adverb
+- id: indonesian-a2-104
+  level: A2
+  frequencyRank: 104
+  situation: travel
+  cardType: production
+  prompt: to turn
+  answer: belok
+  explanation: Used in directions with kiri or kanan.
+  lemma: belok
+  target: belok
+  sentence: Mobil itu belok ke kanan.
+  sentenceTranslation: The car turned right.
+  acceptedAnswers:
+    - berbelok
+  hint: (at a corner)
+  grammarTags:
+    - verb
+- id: indonesian-a2-105
+  level: A2
+  frequencyRank: 105
+  situation: daily-routine
+  cardType: cloze
+  prompt: Sepatu kamu ___ sekali.
+  answer: kotor
+  explanation: The opposite is bersih.
+  lemma: kotor
+  target: kotor
+  sentence: Sepatu kamu kotor sekali.
+  sentenceTranslation: Your shoes are very dirty.
+  hint: (dirty)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-106
+  level: A2
+  frequencyRank: 106
+  situation: health-help
+  cardType: recognition
+  prompt: gigit
+  answer: to bite
+  explanation: The full form is menggigit.
+  lemma: gigit
+  target: gigit
+  sentence: Anjing itu tidak gigit, kok.
+  sentenceTranslation: That dog doesn't bite, really.
+  acceptedAnswers:
+    - bite
+  grammarTags:
+    - verb
+- id: indonesian-a2-107
+  level: A2
+  frequencyRank: 107
+  situation: work-study
+  cardType: cloze
+  prompt: ___ ini membuat mobil listrik.
+  answer: Perusahaan
+  explanation: Built from usaha, effort or business.
+  lemma: perusahaan
+  target: Perusahaan
+  sentence: Perusahaan ini membuat mobil listrik.
+  sentenceTranslation: This company makes electric cars.
+  hint: (company)
+  grammarTags:
+    - noun
+    - per-an
+- id: indonesian-a2-108
+  level: A2
+  frequencyRank: 108
+  situation: food-dining
+  cardType: production
+  prompt: glass
+  answer: gelas
+  explanation: The material is called kaca.
+  lemma: gelas
+  target: gelas
+  sentence: Tolong ambil gelas di meja.
+  sentenceTranslation: Please get the glass on the table.
+  hint: (for drinking)
+  grammarTags:
+    - noun
+- id: indonesian-a2-109
+  level: A2
+  frequencyRank: 109
+  situation: shopping
+  cardType: recognition
+  prompt: gratis
+  answer: free
+  explanation: Only about price. Free time is waktu luang.
+  lemma: gratis
+  target: gratis
+  sentence: Air minum di sini gratis.
+  sentenceTranslation: Drinking water is free here.
+  acceptedAnswers:
+    - free of charge
+  grammarTags:
+    - adjective
+- id: indonesian-a2-110
+  level: A2
+  frequencyRank: 110
+  situation: opinions
+  cardType: cloze
+  prompt: Dia ___ bicara di depan kelas.
+  answer: malu
+  explanation: Covers shy, embarrassed and ashamed.
+  lemma: malu
+  target: malu
+  sentence: Dia malu bicara di depan kelas.
+  sentenceTranslation: She is shy to speak in front of the class.
+  hint: (embarrassed)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-111
+  level: A2
+  frequencyRank: 111
+  situation: greetings
+  cardType: recognition
+  prompt: Sampai ketemu lagi
+  answer: see you again
+  explanation: Ketemu is the casual form of bertemu.
+  lemma: sampai ketemu lagi
+  target: Sampai ketemu lagi
+  sentence: Sampai ketemu lagi minggu depan!
+  sentenceTranslation: See you again next week!
+  grammarTags:
+    - phrase
+    - informal
+- id: indonesian-a2-112
+  level: A2
+  frequencyRank: 112
+  situation: connectors
+  cardType: production
+  prompt: sometimes
+  answer: kadang-kadang
+  explanation: Often cut to kadang in speech.
+  lemma: kadang-kadang
+  target: Kadang-kadang
+  sentence: Kadang-kadang saya pulang malam.
+  sentenceTranslation: Sometimes I get home late at night.
+  acceptedAnswers:
+    - kadang
+    - terkadang
+  grammarTags:
+    - adverb
+    - frequency
+- id: indonesian-a2-113
+  level: A2
+  frequencyRank: 113
+  situation: travel
+  cardType: cloze
+  prompt: Bus ini sudah ___ penumpang.
+  answer: penuh
+  explanation: Not used for a full stomach, which is kenyang.
+  lemma: penuh
+  target: penuh
+  sentence: Bus ini sudah penuh penumpang.
+  sentenceTranslation: This bus is already full of passengers.
+  hint: (full)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-114
+  level: A2
+  frequencyRank: 114
+  situation: daily-routine
+  cardType: recognition
+  prompt: berjalan
+  answer: to walk
+  explanation: Also means proceed, as in a plan that runs well.
+  lemma: berjalan
+  target: berjalan
+  sentence: Mereka berjalan di pantai.
+  sentenceTranslation: They are walking on the beach.
+  acceptedAnswers:
+    - to go
+    - walk
+    - go
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-115
+  level: A2
+  frequencyRank: 115
+  situation: time-numbers
+  cardType: cloze
+  prompt: Dia berolahraga ___ pagi.
+  answer: setiap
+  explanation: The short form tiap is common in speech.
+  lemma: setiap
+  target: setiap
+  sentence: Dia berolahraga setiap pagi.
+  sentenceTranslation: He exercises every morning.
+  acceptedAnswers:
+    - tiap
+  hint: (every)
+  grammarTags:
+    - quantifier
+- id: indonesian-a2-116
+  level: A2
+  frequencyRank: 116
+  situation: health-help
+  cardType: production
+  prompt: healthy
+  answer: sehat
+  explanation: Kesehatan means health.
+  lemma: sehat
+  target: sehat
+  sentence: Semoga keluargamu selalu sehat.
+  sentenceTranslation: I hope your family is always healthy.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-117
+  level: A2
+  frequencyRank: 117
+  situation: daily-routine
+  cardType: recognition
+  prompt: tamu
+  answer: guest
+  explanation: Ruang tamu is a living room.
+  lemma: tamu
+  target: tamu
+  sentence: Ada tamu di ruang depan.
+  sentenceTranslation: There is a guest in the front room.
+  grammarTags:
+    - noun
+- id: indonesian-a2-118
+  level: A2
+  frequencyRank: 118
+  situation: food-dining
+  cardType: cloze
+  prompt: Kuah bakso ini terlalu ___.
+  answer: asin
+  explanation: Built around the taste of garam, salt.
+  lemma: asin
+  target: asin
+  sentence: Kuah bakso ini terlalu asin.
+  sentenceTranslation: This meatball broth is too salty.
+  hint: (salty)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-119
+  level: A2
+  frequencyRank: 119
+  situation: work-study
+  cardType: recognition
+  prompt: berhasil
+  answer: to succeed
+  explanation: The noun hasil means result.
+  lemma: berhasil
+  target: berhasil
+  sentence: Dia berhasil masuk universitas negeri.
+  sentenceTranslation: She succeeded in getting into a state university.
+  acceptedAnswers:
+    - succeed
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-120
+  level: A2
+  frequencyRank: 120
+  situation: shopping
+  cardType: production
+  prompt: to exchange
+  answer: tukar
+  explanation: Penukaran uang is a money changer.
+  lemma: tukar
+  target: tukar
+  sentence: Saya mau tukar uang di bank.
+  sentenceTranslation: I want to exchange money at the bank.
+  acceptedAnswers:
+    - menukar
+  grammarTags:
+    - verb
+- id: indonesian-a2-121
+  level: A2
+  frequencyRank: 121
+  situation: daily-routine
+  cardType: recognition
+  prompt: memberi
+  answer: to give
+  explanation: More formal than kasih.
+  lemma: memberi
+  target: memberi
+  sentence: Dia memberi saya hadiah.
+  sentenceTranslation: She gave me a present.
+  acceptedAnswers:
+    - give
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-122
+  level: A2
+  frequencyRank: 122
+  situation: travel
+  cardType: cloze
+  prompt: Kita ke sana ___ jalan kecil.
+  answer: lewat
+  explanation: Also means past, as in telling the time.
+  lemma: lewat
+  target: lewat
+  sentence: Kita ke sana lewat jalan kecil.
+  sentenceTranslation: We go there via a small road.
+  acceptedAnswers:
+    - melewati
+  hint: (via)
+  grammarTags:
+    - preposition
+- id: indonesian-a2-123
+  level: A2
+  frequencyRank: 123
+  situation: connectors
+  cardType: recognition
+  prompt: soalnya
+  answer: because
+  explanation: Casual way to give a reason.
+  lemma: soalnya
+  target: soalnya
+  sentence: Saya tidak ikut, soalnya capek.
+  sentenceTranslation: I'm not coming because I'm tired.
+  acceptedAnswers:
+    - the thing is
+  grammarTags:
+    - conjunction
+    - informal
+- id: indonesian-a2-124
+  level: A2
+  frequencyRank: 124
+  situation: daily-routine
+  cardType: production
+  prompt: to wait for
+  answer: menunggu
+  explanation: Tunggu loses its t after meN-.
+  lemma: menunggu
+  target: menunggu
+  sentence: Kami menunggu bus selama satu jam.
+  sentenceTranslation: We waited for the bus for one hour.
+  acceptedAnswers:
+    - tunggu
+  hint: (formal)
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-125
+  level: A2
+  frequencyRank: 125
+  situation: time-numbers
+  cardType: cloze
+  prompt: Candi ini dibangun pada ___ kesembilan.
+  answer: abad
+  explanation: Ordinal numbers use the prefix ke-.
+  lemma: abad
+  target: abad
+  sentence: Candi ini dibangun pada abad kesembilan.
+  sentenceTranslation: This temple was built in the ninth century.
+  hint: (century)
+  grammarTags:
+    - noun
+- id: indonesian-a2-126
+  level: A2
+  frequencyRank: 126
+  situation: opinions
+  cardType: recognition
+  prompt: kecewa
+  answer: disappointed
+  explanation: Mengecewakan means disappointing.
+  lemma: kecewa
+  target: kecewa
+  sentence: Kami kecewa dengan hotel itu.
+  sentenceTranslation: We were disappointed with that hotel.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-127
+  level: A2
+  frequencyRank: 127
+  situation: health-help
+  cardType: cloze
+  prompt: Kepala saya ___ karena kurang tidur.
+  answer: pusing
+  explanation: Also said when a problem gives you a headache.
+  lemma: pusing
+  target: pusing
+  sentence: Kepala saya pusing karena kurang tidur.
+  sentenceTranslation: I'm dizzy from lack of sleep.
+  hint: (dizzy)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-128
+  level: A2
+  frequencyRank: 128
+  situation: food-dining
+  cardType: production
+  prompt: plate
+  answer: piring
+  explanation: Piring kotor are dirty dishes.
+  lemma: piring
+  target: piring
+  sentence: Taruh piring itu di meja.
+  sentenceTranslation: Put that plate on the table.
+  grammarTags:
+    - noun
+- id: indonesian-a2-129
+  level: A2
+  frequencyRank: 129
+  situation: work-study
+  cardType: recognition
+  prompt: pelajaran
+  answer: lesson
+  explanation: Built from the root ajar, teach.
+  lemma: pelajaran
+  target: Pelajaran
+  sentence: Pelajaran hari ini tentang hewan.
+  sentenceTranslation: Today's lesson is about animals.
+  acceptedAnswers:
+    - subject
+  grammarTags:
+    - noun
+    - peN-an
+- id: indonesian-a2-130
+  level: A2
+  frequencyRank: 130
+  situation: shopping
+  cardType: cloze
+  prompt: Kamu boleh ___ warna apa saja.
+  answer: pilih
+  explanation: Pilihan means choice.
+  lemma: pilih
+  target: pilih
+  sentence: Kamu boleh pilih warna apa saja.
+  sentenceTranslation: You may choose any color.
+  acceptedAnswers:
+    - memilih
+  hint: (to choose)
+  grammarTags:
+    - verb
+- id: indonesian-a2-131
+  level: A2
+  frequencyRank: 131
+  situation: greetings
+  cardType: recognition
+  prompt: Turut berduka cita
+  answer: my condolences
+  explanation: The set phrase when someone has died.
+  lemma: turut berduka cita
+  target: Turut berduka cita
+  sentence: Turut berduka cita atas kepergian ayahmu.
+  sentenceTranslation: My condolences on your father's passing.
+  acceptedAnswers:
+    - my deepest condolences
+  grammarTags:
+    - phrase
+    - formal
+- id: indonesian-a2-132
+  level: A2
+  frequencyRank: 132
+  situation: daily-routine
+  cardType: production
+  prompt: boyfriend or girlfriend
+  answer: pacar
+  explanation: The word does not show gender.
+  lemma: pacar
+  target: Pacar
+  sentence: Pacar saya tinggal di Malang.
+  sentenceTranslation: My girlfriend lives in Malang.
+  grammarTags:
+    - noun
+- id: indonesian-a2-133
+  level: A2
+  frequencyRank: 133
+  situation: travel
+  cardType: cloze
+  prompt: ___ taksi itu tahu jalannya.
+  answer: Sopir
+  explanation: Supir is a common spelling variant.
+  lemma: sopir
+  target: Sopir
+  sentence: Sopir taksi itu tahu jalannya.
+  sentenceTranslation: The taxi driver knows the way.
+  acceptedAnswers:
+    - supir
+  hint: (driver)
+  grammarTags:
+    - noun
+- id: indonesian-a2-134
+  level: A2
+  frequencyRank: 134
+  situation: connectors
+  cardType: recognition
+  prompt: mungkin
+  answer: maybe
+  explanation: Can start a sentence or go before the verb.
+  lemma: mungkin
+  target: Mungkin
+  sentence: Mungkin dia sudah pulang.
+  sentenceTranslation: Maybe he has already gone home.
+  acceptedAnswers:
+    - perhaps
+    - possible
+  grammarTags:
+    - adverb
+- id: indonesian-a2-135
+  level: A2
+  frequencyRank: 135
+  situation: food-dining
+  cardType: cloze
+  prompt: Mas, tolong ___ dua nasi goreng.
+  answer: bungkus
+  explanation: This is how you order takeaway.
+  lemma: bungkus
+  target: bungkus
+  sentence: Mas, tolong bungkus dua nasi goreng.
+  sentenceTranslation: Please wrap up two fried rice to go.
+  acceptedAnswers:
+    - membungkus
+  hint: (to wrap to go)
+  grammarTags:
+    - verb
+- id: indonesian-a2-136
+  level: A2
+  frequencyRank: 136
+  situation: opinions
+  cardType: production
+  prompt: interesting
+  answer: menarik
+  explanation: Literally pulling, from tarik.
+  lemma: menarik
+  target: menarik
+  sentence: Museum itu sangat menarik.
+  sentenceTranslation: That museum is very interesting.
+  grammarTags:
+    - adjective
+    - meN-
+- id: indonesian-a2-137
+  level: A2
+  frequencyRank: 137
+  situation: daily-routine
+  cardType: recognition
+  prompt: selimut
+  answer: blanket
+  explanation: Berselimut means wrapped in a blanket.
+  lemma: selimut
+  target: selimut
+  sentence: Saya butuh selimut yang tebal.
+  sentenceTranslation: I need a thick blanket.
+  grammarTags:
+    - noun
+- id: indonesian-a2-138
+  level: A2
+  frequencyRank: 138
+  situation: time-numbers
+  cardType: cloze
+  prompt: Dia pergi selama ___.
+  answer: seminggu
+  explanation: Se- stands for one.
+  lemma: seminggu
+  target: seminggu
+  sentence: Dia pergi selama seminggu.
+  sentenceTranslation: She was away for a week.
+  acceptedAnswers:
+    - satu minggu
+  hint: (a week)
+  grammarTags:
+    - noun
+    - se-
+- id: indonesian-a2-139
+  level: A2
+  frequencyRank: 139
+  situation: health-help
+  cardType: recognition
+  prompt: darah
+  answer: blood
+  explanation: Golongan darah means blood type.
+  lemma: darah
+  target: darah
+  sentence: Dokter mengambil darah saya.
+  sentenceTranslation: The doctor took my blood.
+  grammarTags:
+    - noun
+- id: indonesian-a2-140
+  level: A2
+  frequencyRank: 140
+  situation: work-study
+  cardType: production
+  prompt: experience
+  answer: pengalaman
+  explanation: Built from alami, to undergo.
+  lemma: pengalaman
+  target: pengalaman
+  sentence: Saya belum punya pengalaman kerja.
+  sentenceTranslation: I don't have work experience yet.
+  grammarTags:
+    - noun
+    - peN-an
+- id: indonesian-a2-141
+  level: A2
+  frequencyRank: 141
+  situation: daily-routine
+  cardType: recognition
+  prompt: kehilangan
+  answer: to lose
+  explanation: Ke- -an here marks something bad that happened to you.
+  lemma: kehilangan
+  target: kehilangan
+  sentence: Saya kehilangan dompet di bus.
+  sentenceTranslation: I lost my wallet on the bus.
+  acceptedAnswers:
+    - lose
+  grammarTags:
+    - verb
+    - ke-an
+- id: indonesian-a2-142
+  level: A2
+  frequencyRank: 142
+  situation: connectors
+  cardType: cloze
+  prompt: Rumahnya besar ___ istana.
+  answer: seperti
+  explanation: Kayak is the casual version.
+  lemma: seperti
+  target: seperti
+  sentence: Rumahnya besar seperti istana.
+  sentenceTranslation: His house is big like a palace.
+  acceptedAnswers:
+    - kayak
+  hint: (like)
+  grammarTags:
+    - preposition
+- id: indonesian-a2-143
+  level: A2
+  frequencyRank: 143
+  situation: shopping
+  cardType: recognition
+  prompt: ukurannya
+  answer: its size
+  explanation: The suffix -nya works like its or the.
+  lemma: ukurannya
+  target: Ukurannya
+  sentence: Ukurannya terlalu kecil untuk saya.
+  sentenceTranslation: The size is too small for me.
+  acceptedAnswers:
+    - the size
+  grammarTags:
+    - noun
+    - -nya
+- id: indonesian-a2-144
+  level: A2
+  frequencyRank: 144
+  situation: travel
+  cardType: production
+  prompt: ship
+  answer: kapal
+  explanation: A small boat is perahu.
+  lemma: kapal
+  target: kapal
+  sentence: Kami naik kapal ke pulau itu.
+  sentenceTranslation: We took a ship to that island.
+  grammarTags:
+    - noun
+- id: indonesian-a2-145
+  level: A2
+  frequencyRank: 145
+  situation: time-numbers
+  cardType: cloze
+  prompt: Ini kali ___ saya ke Jepang.
+  answer: kedua
+  explanation: Ke- plus a number gives its rank.
+  lemma: kedua
+  target: kedua
+  sentence: Ini kali kedua saya ke Jepang.
+  sentenceTranslation: This is my second time in Japan.
+  hint: (second)
+  grammarTags:
+    - number
+    - ordinal
+- id: indonesian-a2-146
+  level: A2
+  frequencyRank: 146
+  situation: daily-routine
+  cardType: recognition
+  prompt: orang tua
+  answer: parents
+  explanation: Literally old person. Context shows the meaning.
+  lemma: orang tua
+  target: Orang tua
+  sentence: Orang tua saya tinggal di desa.
+  sentenceTranslation: My parents live in a village.
+  acceptedAnswers:
+    - parent
+  grammarTags:
+    - noun
+- id: indonesian-a2-147
+  level: A2
+  frequencyRank: 147
+  situation: opinions
+  cardType: cloze
+  prompt: Cuaca di Bandung ___, tidak panas.
+  answer: enak
+  explanation: It describes comfort as well as taste.
+  lemma: enak
+  target: enak
+  sentence: Cuaca di Bandung enak, tidak panas.
+  sentenceTranslation: The weather in Bandung is pleasant, not hot.
+  hint: (pleasant)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-148
+  level: A2
+  frequencyRank: 148
+  situation: health-help
+  cardType: production
+  prompt: overweight
+  answer: gemuk
+  explanation: Neutral word for fat. Gendut is more casual.
+  lemma: gemuk
+  target: gemuk
+  sentence: Kucing kami terlalu gemuk.
+  sentenceTranslation: Our cat is too overweight.
+  acceptedAnswers:
+    - gendut
+  grammarTags:
+    - adjective
+- id: indonesian-a2-149
+  level: A2
+  frequencyRank: 149
+  situation: food-dining
+  cardType: recognition
+  prompt: lauk
+  answer: side dish
+  explanation: Anything eaten with rice, such as fish or tempeh.
+  lemma: lauk
+  target: lauk
+  sentence: Kamu mau lauk apa?
+  sentenceTranslation: What side dish do you want?
+  acceptedAnswers:
+    - dish eaten with rice
+  grammarTags:
+    - noun
+- id: indonesian-a2-150
+  level: A2
+  frequencyRank: 150
+  situation: work-study
+  cardType: cloze
+  prompt: Dia mau ___ pekerjaan tahun ini.
+  answer: ganti
+  explanation: Used for swapping one thing for another.
+  lemma: ganti
+  target: ganti
+  sentence: Dia mau ganti pekerjaan tahun ini.
+  sentenceTranslation: He wants to change jobs this year.
+  acceptedAnswers:
+    - mengganti
+    - berganti
+    - pindah
+  hint: (to change)
+  grammarTags:
+    - verb
+- id: indonesian-a2-151
+  level: A2
+  frequencyRank: 151
+  situation: greetings
+  cardType: recognition
+  prompt: Selamat, ya
+  answer: congratulations
+  explanation: Selamat alone also means safe.
+  lemma: selamat, ya
+  target: Selamat, ya
+  sentence: Selamat, ya, kamu lulus!
+  sentenceTranslation: Congratulations, you passed!
+  grammarTags:
+    - phrase
+- id: indonesian-a2-152
+  level: A2
+  frequencyRank: 152
+  situation: connectors
+  cardType: production
+  prompt: suddenly
+  answer: tiba-tiba
+  explanation: A reduplicated form of tiba, arrive.
+  lemma: tiba-tiba
+  target: Tiba-tiba
+  sentence: Tiba-tiba semua lampu mati.
+  sentenceTranslation: Suddenly all the lights went out.
+  grammarTags:
+    - adverb
+- id: indonesian-a2-153
+  level: A2
+  frequencyRank: 153
+  situation: daily-routine
+  cardType: cloze
+  prompt: Buang ___ di sini, ya.
+  answer: sampah
+  explanation: Tempat sampah is a bin.
+  lemma: sampah
+  target: sampah
+  sentence: Buang sampah di sini, ya.
+  sentenceTranslation: Throw the garbage here, okay.
+  hint: (garbage)
+  grammarTags:
+    - noun
+- id: indonesian-a2-154
+  level: A2
+  frequencyRank: 154
+  situation: travel
+  cardType: recognition
+  prompt: wisatawan
+  answer: tourist
+  explanation: The suffix -wan marks a person.
+  lemma: wisatawan
+  target: wisatawan
+  sentence: Banyak wisatawan datang ke Ubud.
+  sentenceTranslation: Many tourists come to Ubud.
+  acceptedAnswers:
+    - traveler
+  grammarTags:
+    - noun
+    - -wan
+- id: indonesian-a2-155
+  level: A2
+  frequencyRank: 155
+  situation: health-help
+  cardType: cloze
+  prompt: Kulit saya ___ karena nyamuk.
+  answer: gatal
+  explanation: Gatal-gatal suggests itching all over.
+  lemma: gatal
+  target: gatal
+  sentence: Kulit saya gatal karena nyamuk.
+  sentenceTranslation: My skin is itchy because of mosquitoes.
+  hint: (itchy)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-156
+  level: A2
+  frequencyRank: 156
+  situation: time-numbers
+  cardType: production
+  prompt: midday
+  answer: siang
+  explanation: Runs from late morning until about three.
+  lemma: siang
+  target: siang
+  sentence: Kita bertemu besok siang.
+  sentenceTranslation: We'll meet tomorrow at midday.
+  grammarTags:
+    - noun
+    - time
+- id: indonesian-a2-157
+  level: A2
+  frequencyRank: 157
+  situation: daily-routine
+  cardType: recognition
+  prompt: memasak
+  answer: to cook
+  explanation: Full form of masak.
+  lemma: memasak
+  target: memasak
+  sentence: Ayah pandai memasak rendang.
+  sentenceTranslation: Father is good at cooking rendang.
+  acceptedAnswers:
+    - cook
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-158
+  level: A2
+  frequencyRank: 158
+  situation: shopping
+  cardType: cloze
+  prompt: ___ saya ketinggalan di rumah.
+  answer: Dompet
+  explanation: Used for wallets and purses.
+  lemma: dompet
+  target: Dompet
+  sentence: Dompet saya ketinggalan di rumah.
+  sentenceTranslation: I left my wallet at home.
+  hint: (wallet)
+  grammarTags:
+    - noun
+- id: indonesian-a2-159
+  level: A2
+  frequencyRank: 159
+  situation: opinions
+  cardType: recognition
+  prompt: yakin
+  answer: sure
+  explanation: Keyakinan means conviction.
+  lemma: yakin
+  target: yakin
+  sentence: Kamu yakin ini jalannya?
+  sentenceTranslation: Are you sure this is the way?
+  acceptedAnswers:
+    - certain
+  grammarTags:
+    - adjective
+- id: indonesian-a2-160
+  level: A2
+  frequencyRank: 160
+  situation: food-dining
+  cardType: production
+  prompt: bowl
+  answer: mangkuk
+  explanation: Mangkok is a common spelling.
+  lemma: mangkuk
+  target: mangkuk
+  sentence: Dia makan satu mangkuk mi.
+  sentenceTranslation: He ate a bowl of noodles.
+  acceptedAnswers:
+    - mangkok
+  grammarTags:
+    - noun
+- id: indonesian-a2-161
+  level: A2
+  frequencyRank: 161
+  situation: daily-routine
+  cardType: recognition
+  prompt: tertidur
+  answer: to fall asleep
+  explanation: Ter- shows it happened without intention.
+  lemma: tertidur
+  target: tertidur
+  sentence: Saya tertidur di depan televisi.
+  sentenceTranslation: I fell asleep in front of the television.
+  acceptedAnswers:
+    - fall asleep
+    - fell asleep
+  grammarTags:
+    - verb
+    - ter-
+- id: indonesian-a2-162
+  level: A2
+  frequencyRank: 162
+  situation: connectors
+  cardType: cloze
+  prompt: Saya kenal dia ___ kecil.
+  answer: sejak
+  explanation: Marks the starting point in time.
+  lemma: sejak
+  target: sejak
+  sentence: Saya kenal dia sejak kecil.
+  sentenceTranslation: I have known her since childhood.
+  acceptedAnswers:
+    - dari
+  hint: (since)
+  grammarTags:
+    - preposition
+- id: indonesian-a2-163
+  level: A2
+  frequencyRank: 163
+  situation: travel
+  cardType: recognition
+  prompt: terminal
+  answer: bus station
+  explanation: Used for buses. Trains use stasiun.
+  lemma: terminal
+  target: terminal
+  sentence: Bus itu berhenti di terminal.
+  sentenceTranslation: That bus stops at the bus station.
+  acceptedAnswers:
+    - bus terminal
+  grammarTags:
+    - noun
+- id: indonesian-a2-164
+  level: A2
+  frequencyRank: 164
+  situation: work-study
+  cardType: production
+  prompt: to study together
+  answer: belajar bersama
+  explanation: Bareng can replace bersama in casual speech.
+  lemma: belajar bersama
+  target: belajar bersama
+  sentence: Kami belajar bersama di perpustakaan.
+  sentenceTranslation: We study together at the library.
+  acceptedAnswers:
+    - belajar bareng
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-165
+  level: A2
+  frequencyRank: 165
+  situation: shopping
+  cardType: cloze
+  prompt: Saya ___ tas yang lebih besar.
+  answer: butuh
+  explanation: Mostly followed by a noun.
+  lemma: butuh
+  target: butuh
+  sentence: Saya butuh tas yang lebih besar.
+  sentenceTranslation: I need a bigger bag.
+  acceptedAnswers:
+    - perlu
+    - membutuhkan
+  hint: (to need)
+  grammarTags:
+    - verb
+- id: indonesian-a2-166
+  level: A2
+  frequencyRank: 166
+  situation: opinions
+  cardType: recognition
+  prompt: sombong
+  answer: arrogant
+  explanation: Jokingly said to a friend who never calls.
+  lemma: sombong
+  target: sombong
+  sentence: Dia kaya, tapi tidak sombong.
+  sentenceTranslation: He is rich but not arrogant.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-167
+  level: A2
+  frequencyRank: 167
+  situation: time-numbers
+  cardType: cloze
+  prompt: Saya mulai kerja di ___ bulan.
+  answer: awal
+  explanation: The opposite is akhir.
+  lemma: awal
+  target: awal
+  sentence: Saya mulai kerja di awal bulan.
+  sentenceTranslation: I start work at the beginning of the month.
+  hint: (beginning)
+  grammarTags:
+    - noun
+- id: indonesian-a2-168
+  level: A2
+  frequencyRank: 168
+  situation: health-help
+  cardType: production
+  prompt: to faint
+  answer: pingsan
+  explanation: No prefix is needed.
+  lemma: pingsan
+  target: pingsan
+  sentence: Dia pingsan karena kepanasan.
+  sentenceTranslation: She fainted because of the heat.
+  grammarTags:
+    - verb
+- id: indonesian-a2-169
+  level: A2
+  frequencyRank: 169
+  situation: daily-routine
+  cardType: recognition
+  prompt: bertemu
+  answer: to meet
+  explanation: Casual speech uses ketemu.
+  lemma: bertemu
+  target: bertemu
+  sentence: Kami bertemu di stasiun.
+  sentenceTranslation: We met at the station.
+  acceptedAnswers:
+    - meet
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-170
+  level: A2
+  frequencyRank: 170
+  situation: food-dining
+  cardType: cloze
+  prompt: Pisang ___ enak dimakan sore hari.
+  answer: goreng
+  explanation: It follows the food name.
+  lemma: goreng
+  target: goreng
+  sentence: Pisang goreng enak dimakan sore hari.
+  sentenceTranslation: Fried bananas are nice to eat in the afternoon.
+  hint: (fried)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-171
+  level: A2
+  frequencyRank: 171
+  situation: greetings
+  cardType: recognition
+  prompt: Titip salam
+  answer: give my regards
+  explanation: Titip means entrust something to someone.
+  lemma: titip salam
+  target: Titip salam
+  sentence: Titip salam untuk ibumu, ya.
+  sentenceTranslation: Give my regards to your mother.
+  acceptedAnswers:
+    - send my regards
+  grammarTags:
+    - phrase
+- id: indonesian-a2-172
+  level: A2
+  frequencyRank: 172
+  situation: daily-routine
+  cardType: production
+  prompt: garden
+  answer: kebun
+  explanation: Kebun binatang is a zoo.
+  lemma: kebun
+  target: kebun
+  sentence: Nenek bekerja di kebun.
+  sentenceTranslation: Grandmother works in the garden.
+  grammarTags:
+    - noun
+- id: indonesian-a2-173
+  level: A2
+  frequencyRank: 173
+  situation: connectors
+  cardType: cloze
+  prompt: ___ saya yang bayar.
+  answer: Biar
+  explanation: Used to offer to do something yourself.
+  lemma: biar
+  target: Biar
+  sentence: Biar saya yang bayar.
+  sentenceTranslation: Let me pay.
+  hint: (let)
+  grammarTags:
+    - conjunction
+    - informal
+- id: indonesian-a2-174
+  level: A2
+  frequencyRank: 174
+  situation: travel
+  cardType: recognition
+  prompt: tujuan
+  answer: destination
+  explanation: Covers a travel destination and an aim.
+  lemma: tujuan
+  target: tujuan
+  sentence: Apa tujuan perjalanan Anda?
+  sentenceTranslation: What is the purpose of your trip?
+  acceptedAnswers:
+    - goal
+    - purpose
+  grammarTags:
+    - noun
+    - -an
+- id: indonesian-a2-175
+  level: A2
+  frequencyRank: 175
+  situation: health-help
+  cardType: cloze
+  prompt: Kakek punya sakit ___.
+  answer: jantung
+  explanation: The physical organ. Feelings live in the hati, liver.
+  lemma: jantung
+  target: jantung
+  sentence: Kakek punya sakit jantung.
+  sentenceTranslation: Grandfather has heart disease.
+  hint: (heart)
+  grammarTags:
+    - noun
+- id: indonesian-a2-176
+  level: A2
+  frequencyRank: 176
+  situation: opinions
+  cardType: production
+  prompt: different
+  answer: beda
+  explanation: Berbeda is the formal form.
+  lemma: beda
+  target: beda
+  sentence: Rasanya beda dari biasanya.
+  sentenceTranslation: The taste is different from usual.
+  acceptedAnswers:
+    - berbeda
+  grammarTags:
+    - adjective
+- id: indonesian-a2-177
+  level: A2
+  frequencyRank: 177
+  situation: time-numbers
+  cardType: recognition
+  prompt: lama
+  answer: long
+  explanation: For time, not size. Of things it means old.
+  lemma: lama
+  target: lama
+  sentence: Kami sudah lama tinggal di sini.
+  sentenceTranslation: We have lived here for a long time.
+  acceptedAnswers:
+    - old
+    - long time
+  grammarTags:
+    - adjective
+- id: indonesian-a2-178
+  level: A2
+  frequencyRank: 178
+  situation: work-study
+  cardType: cloze
+  prompt: Guru menyiapkan ___ untuk kelas.
+  answer: bahan
+  explanation: In cooking it means ingredients.
+  lemma: bahan
+  target: bahan
+  sentence: Guru menyiapkan bahan untuk kelas.
+  sentenceTranslation: The teacher prepares material for the class.
+  acceptedAnswers:
+    - materi
+  hint: (material)
+  grammarTags:
+    - noun
+- id: indonesian-a2-179
+  level: A2
+  frequencyRank: 179
+  situation: daily-routine
+  cardType: recognition
+  prompt: menjadi
+  answer: to become
+  explanation: The short form jadi is common in speech.
+  lemma: menjadi
+  target: menjadi
+  sentence: Dia ingin menjadi penulis.
+  sentenceTranslation: She wants to become a writer.
+  acceptedAnswers:
+    - become
+    - to be
+    - be
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-180
+  level: A2
+  frequencyRank: 180
+  situation: shopping
+  cardType: production
+  prompt: button-up shirt
+  answer: kemeja
+  explanation: From Portuguese camisa.
+  lemma: kemeja
+  target: kemeja
+  sentence: Dia pakai kemeja biru.
+  sentenceTranslation: He is wearing a blue button-up shirt.
+  grammarTags:
+    - noun
+- id: indonesian-a2-181
+  level: A2
+  frequencyRank: 181
+  situation: daily-routine
+  cardType: recognition
+  prompt: berdiri
+  answer: to stand
+  explanation: The opposite is duduk.
+  lemma: berdiri
+  target: berdiri
+  sentence: Kami berdiri selama satu jam.
+  sentenceTranslation: We stood for one hour.
+  acceptedAnswers:
+    - stand
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-182
+  level: A2
+  frequencyRank: 182
+  situation: daily-routine
+  cardType: cloze
+  prompt: Kue ini ___ oleh ibu saya.
+  answer: dibuat
+  explanation: Di- joined to a verb forms the passive.
+  lemma: dibuat
+  target: dibuat
+  sentence: Kue ini dibuat oleh ibu saya.
+  sentenceTranslation: This cake was made by my mother.
+  hint: (made)
+  grammarTags:
+    - verb
+    - passive
+    - di-
+- id: indonesian-a2-183
+  level: A2
+  frequencyRank: 183
+  situation: connectors
+  cardType: recognition
+  prompt: padahal
+  answer: even though
+  explanation: Shows that a fact clashes with expectation.
+  lemma: padahal
+  target: padahal
+  sentence: Dia lapar, padahal baru makan.
+  sentenceTranslation: He is hungry even though he just ate.
+  acceptedAnswers:
+    - whereas
+    - when in fact
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-184
+  level: A2
+  frequencyRank: 184
+  situation: travel
+  cardType: production
+  prompt: schedule
+  answer: jadwal
+  explanation: Terjadwal means scheduled.
+  lemma: jadwal
+  target: jadwal
+  sentence: Di mana jadwal kereta?
+  sentenceTranslation: Where is the train schedule?
+  grammarTags:
+    - noun
+- id: indonesian-a2-185
+  level: A2
+  frequencyRank: 185
+  situation: time-numbers
+  cardType: cloze
+  prompt: Indonesia merdeka pada tujuh belas ___.
+  answer: Agustus
+  explanation: Independence Day is widely known as 17-an.
+  lemma: Agustus
+  target: Agustus
+  sentence: Indonesia merdeka pada tujuh belas Agustus.
+  sentenceTranslation: Indonesia became independent on the seventeenth of August.
+  hint: (the eighth month)
+  grammarTags:
+    - noun
+    - month
+- id: indonesian-a2-186
+  level: A2
+  frequencyRank: 186
+  situation: opinions
+  cardType: recognition
+  prompt: aneh
+  answer: strange
+  explanation: Can describe people, things and events.
+  lemma: aneh
+  target: aneh
+  sentence: Ada suara aneh di luar.
+  sentenceTranslation: There is a strange sound outside.
+  acceptedAnswers:
+    - weird
+  grammarTags:
+    - adjective
+- id: indonesian-a2-187
+  level: A2
+  frequencyRank: 187
+  situation: food-dining
+  cardType: cloze
+  prompt: Saya suka jagung ___.
+  answer: rebus
+  explanation: Goreng is fried and bakar is grilled.
+  lemma: rebus
+  target: rebus
+  sentence: Saya suka jagung rebus.
+  sentenceTranslation: I like boiled corn.
+  hint: (boiled)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-188
+  level: A2
+  frequencyRank: 188
+  situation: health-help
+  cardType: production
+  prompt: nurse
+  answer: perawat
+  explanation: From rawat, to care for. Address one as Suster.
+  lemma: perawat
+  target: Perawat
+  sentence: Perawat itu sangat baik.
+  sentenceTranslation: That nurse is very kind.
+  acceptedAnswers:
+    - suster
+  grammarTags:
+    - noun
+- id: indonesian-a2-189
+  level: A2
+  frequencyRank: 189
+  situation: work-study
+  cardType: recognition
+  prompt: ijazah
+  answer: diploma
+  explanation: Job applications often require one.
+  lemma: ijazah
+  target: ijazah
+  sentence: Jangan lupa bawa fotokopi ijazah.
+  sentenceTranslation: Don't forget to bring a copy of your diploma.
+  acceptedAnswers:
+    - certificate
+  grammarTags:
+    - noun
+- id: indonesian-a2-190
+  level: A2
+  frequencyRank: 190
+  situation: shopping
+  cardType: cloze
+  prompt: Boleh ___ sedikit harganya, Bu?
+  answer: kurang
+  explanation: A standard line when bargaining.
+  lemma: kurang
+  target: kurang
+  sentence: Boleh kurang sedikit harganya, Bu?
+  sentenceTranslation: Could the price be a little less, ma'am?
+  acceptedAnswers:
+    - dikurangi
+  hint: (less)
+  grammarTags:
+    - adverb
+- id: indonesian-a2-191
+  level: A2
+  frequencyRank: 191
+  situation: greetings
+  cardType: recognition
+  prompt: Silakan masuk
+  answer: please come in
+  explanation: Hosts say this at the door.
+  lemma: silakan masuk
+  target: Silakan masuk
+  sentence: Silakan masuk, jangan malu-malu.
+  sentenceTranslation: Please come in, don't be shy.
+  acceptedAnswers:
+    - come in
+  grammarTags:
+    - phrase
+- id: indonesian-a2-192
+  level: A2
+  frequencyRank: 192
+  situation: daily-routine
+  cardType: production
+  prompt: to play
+  answer: bermain
+  explanation: Standard form with ber-.
+  lemma: bermain
+  target: bermain
+  sentence: Mereka bermain di taman.
+  sentenceTranslation: They are playing in the park.
+  acceptedAnswers:
+    - main
+  hint: (formal)
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-193
+  level: A2
+  frequencyRank: 193
+  situation: travel
+  cardType: cloze
+  prompt: Indonesia punya ribuan ___.
+  answer: pulau
+  explanation: It goes before the name, as in Pulau Jawa.
+  lemma: pulau
+  target: pulau
+  sentence: Indonesia punya ribuan pulau.
+  sentenceTranslation: Indonesia has thousands of islands.
+  hint: (island)
+  grammarTags:
+    - noun
+- id: indonesian-a2-194
+  level: A2
+  frequencyRank: 194
+  situation: daily-routine
+  cardType: recognition
+  prompt: menyimpan
+  answer: to keep
+  explanation: From simpan. The s turns into ny.
+  lemma: menyimpan
+  target: menyimpan
+  sentence: Ibu menyimpan uang di lemari.
+  sentenceTranslation: Mother keeps money in the cupboard.
+  acceptedAnswers:
+    - to store
+    - to save
+    - keep
+    - store
+    - save
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-195
+  level: A2
+  frequencyRank: 195
+  situation: connectors
+  cardType: cloze
+  prompt: Kamu boleh ikut ___ tidak ribut.
+  answer: asal
+  explanation: Sets a condition. As a noun it means origin.
+  lemma: asal
+  target: asal
+  sentence: Kamu boleh ikut asal tidak ribut.
+  sentenceTranslation: You can come as long as you're not noisy.
+  acceptedAnswers:
+    - asalkan
+  hint: (as long as)
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-196
+  level: A2
+  frequencyRank: 196
+  situation: opinions
+  cardType: production
+  prompt: brave
+  answer: berani
+  explanation: Before a verb it means dare to.
+  lemma: berani
+  target: berani
+  sentence: Anak itu berani sekali.
+  sentenceTranslation: That child is very brave.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-197
+  level: A2
+  frequencyRank: 197
+  situation: health-help
+  cardType: recognition
+  prompt: tulang
+  answer: bone
+  explanation: Tulang belakang is the spine.
+  lemma: tulang
+  target: Tulang
+  sentence: Tulang kaki dia patah.
+  sentenceTranslation: The bone in his leg is broken.
+  grammarTags:
+    - noun
+- id: indonesian-a2-198
+  level: A2
+  frequencyRank: 198
+  situation: time-numbers
+  cardType: cloze
+  prompt: Waktu berjalan sangat ___.
+  answer: cepat
+  explanation: Cepat-cepat means in a hurry.
+  lemma: cepat
+  target: cepat
+  sentence: Waktu berjalan sangat cepat.
+  sentenceTranslation: Time goes by very fast.
+  hint: (fast)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-199
+  level: A2
+  frequencyRank: 199
+  situation: daily-routine
+  cardType: recognition
+  prompt: lemari
+  answer: cupboard
+  explanation: Lemari es is an old term for fridge.
+  lemma: lemari
+  target: lemari
+  sentence: Bajumu ada di lemari.
+  sentenceTranslation: Your clothes are in the wardrobe.
+  acceptedAnswers:
+    - wardrobe
+    - closet
+  grammarTags:
+    - noun
+- id: indonesian-a2-200
+  level: A2
+  frequencyRank: 200
+  situation: food-dining
+  cardType: production
+  prompt: a drink
+  answer: minuman
+  explanation: Verb minum plus -an.
+  lemma: minuman
+  target: Minuman
+  sentence: Minuman ini terlalu manis.
+  sentenceTranslation: This drink is too sweet.
+  grammarTags:
+    - noun
+    - -an
+- id: indonesian-a2-201
+  level: A2
+  frequencyRank: 201
+  situation: daily-routine
+  cardType: recognition
+  prompt: seekor
+  answer: one (animal)
+  explanation: Ekor, tail, is the counter for animals.
+  lemma: seekor
+  target: seekor
+  sentence: Paman punya seekor kuda.
+  sentenceTranslation: Uncle has a horse.
+  acceptedAnswers:
+    - a
+  grammarTags:
+    - classifier
+    - se-
+- id: indonesian-a2-202
+  level: A2
+  frequencyRank: 202
+  situation: time-numbers
+  cardType: cloze
+  prompt: Dia membeli ___ rumah di desa.
+  answer: sebuah
+  explanation: Buah is the general counter for objects.
+  lemma: sebuah
+  target: sebuah
+  sentence: Dia membeli sebuah rumah di desa.
+  sentenceTranslation: He bought a house in the village.
+  hint: (one, with object counter)
+  grammarTags:
+    - classifier
+    - se-
+- id: indonesian-a2-203
+  level: A2
+  frequencyRank: 203
+  situation: travel
+  cardType: recognition
+  prompt: kapal terbang
+  answer: airplane
+  explanation: An older term. Pesawat is more usual today.
+  lemma: kapal terbang
+  target: kapal terbang
+  sentence: Anak itu suka gambar kapal terbang.
+  sentenceTranslation: That child likes pictures of airplanes.
+  acceptedAnswers:
+    - aeroplane
+  grammarTags:
+    - noun
+- id: indonesian-a2-204
+  level: A2
+  frequencyRank: 204
+  situation: daily-routine
+  cardType: production
+  prompt: to meet
+  answer: ketemu
+  explanation: Also means found, after searching.
+  lemma: ketemu
+  target: ketemu
+  sentence: Yuk, kita ketemu di kafe.
+  sentenceTranslation: Let's meet at the cafe.
+  acceptedAnswers:
+    - bertemu
+  hint: (informal)
+  grammarTags:
+    - verb
+    - informal
+- id: indonesian-a2-205
+  level: A2
+  frequencyRank: 205
+  situation: work-study
+  cardType: cloze
+  prompt: Boleh pinjam ___, Bu?
+  answer: pulpen
+  explanation: Bolpoin and pena are alternatives.
+  lemma: pulpen
+  target: pulpen
+  sentence: Boleh pinjam pulpen, Bu?
+  sentenceTranslation: May I borrow a pen, ma'am?
+  acceptedAnswers:
+    - pena
+    - bolpoin
+  hint: (writing tool with ink)
+  grammarTags:
+    - noun
+- id: indonesian-a2-206
+  level: A2
+  frequencyRank: 206
+  situation: connectors
+  cardType: recognition
+  prompt: ternyata
+  answer: it turns out
+  explanation: Signals a discovery or surprise.
+  lemma: ternyata
+  target: Ternyata
+  sentence: Ternyata dia adik guru saya.
+  sentenceTranslation: It turns out she is my teacher's sister.
+  acceptedAnswers:
+    - apparently
+  grammarTags:
+    - adverb
+    - ter-
+- id: indonesian-a2-207
+  level: A2
+  frequencyRank: 207
+  situation: health-help
+  cardType: cloze
+  prompt: Dokter akan ___ mata Anda.
+  answer: periksa
+  explanation: Memeriksa is the full form.
+  lemma: periksa
+  target: periksa
+  sentence: Dokter akan periksa mata Anda.
+  sentenceTranslation: The doctor will examine your eyes.
+  acceptedAnswers:
+    - cek
+    - memeriksa
+  hint: (to examine)
+  grammarTags:
+    - verb
+- id: indonesian-a2-208
+  level: A2
+  frequencyRank: 208
+  situation: opinions
+  cardType: production
+  prompt: patient
+  answer: sabar
+  explanation: A sick patient is pasien.
+  lemma: sabar
+  target: sabar
+  sentence: Kamu harus sabar dengan anak-anak.
+  sentenceTranslation: You must be patient with children.
+  hint: (able to wait)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-209
+  level: A2
+  frequencyRank: 209
+  situation: shopping
+  cardType: recognition
+  prompt: kosong
+  answer: empty
+  explanation: Also used for zero when reading numbers aloud.
+  lemma: kosong
+  target: kosong
+  sentence: Rak di toko itu kosong.
+  sentenceTranslation: The shelf in that shop is empty.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-210
+  level: A2
+  frequencyRank: 210
+  situation: daily-routine
+  cardType: cloze
+  prompt: Saya tidur dengan dua ___.
+  answer: bantal
+  explanation: The long hugging version is called guling.
+  lemma: bantal
+  target: bantal
+  sentence: Saya tidur dengan dua bantal.
+  sentenceTranslation: I sleep with two pillows.
+  hint: (pillow)
+  grammarTags:
+    - noun
+- id: indonesian-a2-211
+  level: A2
+  frequencyRank: 211
+  situation: greetings
+  cardType: recognition
+  prompt: Mari
+  answer: let's
+  explanation: Also a polite way to say goodbye when leaving.
+  lemma: mari
+  target: Mari
+  sentence: Mari kita mulai rapatnya.
+  sentenceTranslation: Let's start the meeting.
+  acceptedAnswers:
+    - come on
+    - goodbye
+  grammarTags:
+    - phrase
+- id: indonesian-a2-212
+  level: A2
+  frequencyRank: 212
+  situation: food-dining
+  cardType: production
+  prompt: cake
+  answer: kue
+  explanation: Covers cakes, cookies and many sweet snacks.
+  lemma: kue
+  target: kue
+  sentence: Ibu membeli kue cokelat.
+  sentenceTranslation: Mother bought a chocolate cake.
+  grammarTags:
+    - noun
+- id: indonesian-a2-213
+  level: A2
+  frequencyRank: 213
+  situation: travel
+  cardType: cloze
+  prompt: Tolong antar saya ke ___.
+  answer: stasiun
+  explanation: Only for trains. Buses use terminal.
+  lemma: stasiun
+  target: stasiun
+  sentence: Tolong antar saya ke stasiun.
+  sentenceTranslation: Please take me to the train station.
+  hint: (train station)
+  grammarTags:
+    - noun
+- id: indonesian-a2-214
+  level: A2
+  frequencyRank: 214
+  situation: daily-routine
+  cardType: recognition
+  prompt: membersihkan
+  answer: to clean
+  explanation: The suffix -kan means make it bersih.
+  lemma: membersihkan
+  target: membersihkan
+  sentence: Kami membersihkan rumah setiap Sabtu.
+  sentenceTranslation: We clean the house every Saturday.
+  acceptedAnswers:
+    - clean
+  grammarTags:
+    - verb
+    - meN-kan
+- id: indonesian-a2-215
+  level: A2
+  frequencyRank: 215
+  situation: connectors
+  cardType: cloze
+  prompt: Saya tidur ___ jam sepuluh.
+  answer: sampai
+  explanation: Works for both time and place limits.
+  lemma: sampai
+  target: sampai
+  sentence: Saya tidur sampai jam sepuluh.
+  sentenceTranslation: I slept until ten o'clock.
+  acceptedAnswers:
+    - hingga
+  hint: (until)
+  grammarTags:
+    - preposition
+- id: indonesian-a2-216
+  level: A2
+  frequencyRank: 216
+  situation: time-numbers
+  cardType: production
+  prompt: rarely
+  answer: jarang
+  explanation: The opposite is sering.
+  lemma: jarang
+  target: jarang
+  sentence: Dia jarang makan malam di rumah.
+  sentenceTranslation: He rarely has dinner at home.
+  grammarTags:
+    - adverb
+    - frequency
+- id: indonesian-a2-217
+  level: A2
+  frequencyRank: 217
+  situation: opinions
+  cardType: recognition
+  prompt: khawatir
+  answer: worried
+  explanation: Say jangan khawatir for don't worry.
+  lemma: khawatir
+  target: khawatir
+  sentence: Ibu khawatir karena kamu belum pulang.
+  sentenceTranslation: Mother is worried because you aren't home yet.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-218
+  level: A2
+  frequencyRank: 218
+  situation: work-study
+  cardType: cloze
+  prompt: ___ matematika saya bagus.
+  answer: Nilai
+  explanation: Also means value.
+  lemma: nilai
+  target: Nilai
+  sentence: Nilai matematika saya bagus.
+  sentenceTranslation: My math grade is good.
+  hint: (grade)
+  grammarTags:
+    - noun
+- id: indonesian-a2-219
+  level: A2
+  frequencyRank: 219
+  situation: health-help
+  cardType: recognition
+  prompt: kuat
+  answer: strong
+  explanation: Tidak kuat can mean cannot stand something.
+  lemma: kuat
+  target: kuat
+  sentence: Kakek masih kuat berjalan jauh.
+  sentenceTranslation: Grandfather is still strong enough to walk far.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-220
+  level: A2
+  frequencyRank: 220
+  situation: daily-routine
+  cardType: production
+  prompt: refrigerator
+  answer: kulkas
+  explanation: From Dutch koelkast.
+  lemma: kulkas
+  target: kulkas
+  sentence: Taruh susu di kulkas.
+  sentenceTranslation: Put the milk in the refrigerator.
+  grammarTags:
+    - noun
+- id: indonesian-a2-221
+  level: A2
+  frequencyRank: 221
+  situation: daily-routine
+  cardType: recognition
+  prompt: menonton
+  answer: to watch
+  explanation: Casual speech says nonton.
+  lemma: menonton
+  target: menonton
+  sentence: Mereka menonton sepak bola di televisi.
+  sentenceTranslation: They are watching football on television.
+  acceptedAnswers:
+    - watch
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-222
+  level: A2
+  frequencyRank: 222
+  situation: travel
+  cardType: cloze
+  prompt: Anak saya belum bisa ___.
+  answer: berenang
+  explanation: Kolam renang is a swimming pool.
+  lemma: berenang
+  target: berenang
+  sentence: Anak saya belum bisa berenang.
+  sentenceTranslation: My child can't swim yet.
+  acceptedAnswers:
+    - renang
+  hint: (to swim)
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-223
+  level: A2
+  frequencyRank: 223
+  situation: time-numbers
+  cardType: recognition
+  prompt: sejam
+  answer: an hour
+  explanation: Se- plus jam.
+  lemma: sejam
+  target: sejam
+  sentence: Perjalanan ini cuma sejam.
+  sentenceTranslation: This trip is only an hour.
+  acceptedAnswers:
+    - one hour
+  grammarTags:
+    - noun
+    - se-
+- id: indonesian-a2-224
+  level: A2
+  frequencyRank: 224
+  situation: connectors
+  cardType: production
+  prompt: only
+  answer: hanya
+  explanation: Cuma is the casual version.
+  lemma: hanya
+  target: hanya
+  sentence: Saya hanya punya sepuluh ribu.
+  sentenceTranslation: I only have ten thousand.
+  acceptedAnswers:
+    - cuma
+  grammarTags:
+    - adverb
+- id: indonesian-a2-225
+  level: A2
+  frequencyRank: 225
+  situation: shopping
+  cardType: cloze
+  prompt: Mau pakai ___ plastik?
+  answer: kantong
+  explanation: Also means pocket.
+  lemma: kantong
+  target: kantong
+  sentence: Mau pakai kantong plastik?
+  sentenceTranslation: Do you want a plastic bag?
+  acceptedAnswers:
+    - kantung
+  hint: (bag)
+  grammarTags:
+    - noun
+- id: indonesian-a2-226
+  level: A2
+  frequencyRank: 226
+  situation: work-study
+  cardType: recognition
+  prompt: sibuk
+  answer: busy
+  explanation: Describes people. A busy street is ramai.
+  lemma: sibuk
+  target: sibuk
+  sentence: Saya sibuk sampai hari Kamis.
+  sentenceTranslation: I'm busy until Thursday.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-227
+  level: A2
+  frequencyRank: 227
+  situation: opinions
+  cardType: cloze
+  prompt: Kami ___ kamu bisa datang.
+  answer: berharap
+  explanation: Harapan is the noun hope.
+  lemma: berharap
+  target: berharap
+  sentence: Kami berharap kamu bisa datang.
+  sentenceTranslation: We hope you can come.
+  hint: (to hope)
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-228
+  level: A2
+  frequencyRank: 228
+  situation: health-help
+  cardType: production
+  prompt: to tremble
+  answer: gemetar
+  explanation: Used for shaking from cold, fear or illness.
+  lemma: gemetar
+  target: gemetar
+  sentence: Tangannya gemetar karena takut.
+  sentenceTranslation: Her hands trembled with fear.
+  grammarTags:
+    - verb
+- id: indonesian-a2-229
+  level: A2
+  frequencyRank: 229
+  situation: food-dining
+  cardType: recognition
+  prompt: bumbu
+  answer: spice
+  explanation: Covers all seasonings in a dish.
+  lemma: bumbu
+  target: Bumbu
+  sentence: Bumbu rendang sangat banyak.
+  sentenceTranslation: Rendang has a lot of spices.
+  acceptedAnswers:
+    - seasoning
+    - spices
+  grammarTags:
+    - noun
+- id: indonesian-a2-230
+  level: A2
+  frequencyRank: 230
+  situation: daily-routine
+  cardType: cloze
+  prompt: Saya ___ baju setiap malam.
+  answer: setrika
+  explanation: From Dutch strijken, also the noun for the tool.
+  lemma: setrika
+  target: setrika
+  sentence: Saya setrika baju setiap malam.
+  sentenceTranslation: I iron clothes every night.
+  acceptedAnswers:
+    - menyetrika
+  hint: (to iron)
+  grammarTags:
+    - verb
+- id: indonesian-a2-231
+  level: A2
+  frequencyRank: 231
+  situation: greetings
+  cardType: recognition
+  prompt: Hati-hati di jalan
+  answer: take care on the way
+  explanation: Said to someone about to travel home.
+  lemma: hati-hati di jalan
+  target: Hati-hati di jalan
+  sentence: Hati-hati di jalan, sudah malam.
+  sentenceTranslation: Take care on the way, it's late.
+  acceptedAnswers:
+    - drive safely
+  grammarTags:
+    - phrase
+- id: indonesian-a2-232
+  level: A2
+  frequencyRank: 232
+  situation: travel
+  cardType: production
+  prompt: travel document for crossing borders
+  answer: paspor
+  explanation: You need it to clear imigrasi.
+  lemma: paspor
+  target: paspor
+  sentence: Tolong tunjukkan paspor Anda.
+  sentenceTranslation: Please show your passport.
+  grammarTags:
+    - noun
+- id: indonesian-a2-233
+  level: A2
+  frequencyRank: 233
+  situation: connectors
+  cardType: cloze
+  prompt: Dia sakit, ___ tidak masuk.
+  answer: makanya
+  explanation: Casual link from a cause to its result.
+  lemma: makanya
+  target: makanya
+  sentence: Dia sakit, makanya tidak masuk.
+  sentenceTranslation: He is sick, that's why he's absent.
+  acceptedAnswers:
+    - jadi
+  hint: (that's why)
+  grammarTags:
+    - conjunction
+    - informal
+- id: indonesian-a2-234
+  level: A2
+  frequencyRank: 234
+  situation: daily-routine
+  cardType: recognition
+  prompt: bertanya
+  answer: to ask
+  explanation: Use kepada before the person in formal style.
+  lemma: bertanya
+  target: bertanya
+  sentence: Murid itu bertanya kepada guru.
+  sentenceTranslation: The pupil asked the teacher.
+  acceptedAnswers:
+    - ask
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-235
+  level: A2
+  frequencyRank: 235
+  situation: time-numbers
+  cardType: cloze
+  prompt: Maaf, bus saya ___ sepuluh menit.
+  answer: terlambat
+  explanation: Telat is the casual form.
+  lemma: terlambat
+  target: terlambat
+  sentence: Maaf, bus saya terlambat sepuluh menit.
+  sentenceTranslation: Sorry, my bus was ten minutes late.
+  acceptedAnswers:
+    - telat
+  hint: (late)
+  grammarTags:
+    - adjective
+    - ter-
+- id: indonesian-a2-236
+  level: A2
+  frequencyRank: 236
+  situation: food-dining
+  cardType: production
+  prompt: sour
+  answer: asam
+  explanation: Also the noun for tamarind and acid.
+  lemma: asam
+  target: asam
+  sentence: Mangga muda rasanya asam.
+  sentenceTranslation: Young mango tastes sour.
+  acceptedAnswers:
+    - asem
+  grammarTags:
+    - adjective
+- id: indonesian-a2-237
+  level: A2
+  frequencyRank: 237
+  situation: opinions
+  cardType: recognition
+  prompt: penasaran
+  answer: curious
+  explanation: A strong wish to find out.
+  lemma: penasaran
+  target: penasaran
+  sentence: Saya penasaran isi kotak itu.
+  sentenceTranslation: I'm curious what's in that box.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-238
+  level: A2
+  frequencyRank: 238
+  situation: health-help
+  cardType: cloze
+  prompt: Kakek akan menjalani ___ besok.
+  answer: operasi
+  explanation: Dioperasi means to be operated on.
+  lemma: operasi
+  target: operasi
+  sentence: Kakek akan menjalani operasi besok.
+  sentenceTranslation: Grandfather will have surgery tomorrow.
+  hint: (surgery)
+  grammarTags:
+    - noun
+- id: indonesian-a2-239
+  level: A2
+  frequencyRank: 239
+  situation: daily-routine
+  cardType: recognition
+  prompt: tangga
+  answer: stairs
+  explanation: Rumah tangga means household.
+  lemma: tangga
+  target: tangga
+  sentence: Dia jatuh di tangga.
+  sentenceTranslation: He fell on the stairs.
+  acceptedAnswers:
+    - ladder
+  grammarTags:
+    - noun
+- id: indonesian-a2-240
+  level: A2
+  frequencyRank: 240
+  situation: work-study
+  cardType: production
+  prompt: school student
+  answer: pelajar
+  explanation: Not used for university students.
+  lemma: pelajar
+  target: Pelajar
+  sentence: Pelajar itu naik bus gratis.
+  sentenceTranslation: That school student rides the bus free.
+  acceptedAnswers:
+    - murid
+    - siswa
+  grammarTags:
+    - noun
+    - peN-
+- id: indonesian-a2-241
+  level: A2
+  frequencyRank: 241
+  situation: daily-routine
+  cardType: recognition
+  prompt: merokok
+  answer: to smoke
+  explanation: From rokok, cigarette.
+  lemma: merokok
+  target: merokok
+  sentence: Dilarang merokok di ruangan ini.
+  sentenceTranslation: Smoking is forbidden in this room.
+  acceptedAnswers:
+    - smoke
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-242
+  level: A2
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: cloze
+  prompt: Baju kotor harus ___ hari ini.
+  answer: dicuci
+  explanation: Passive with di-. The agent can be left out.
+  lemma: dicuci
+  target: dicuci
+  sentence: Baju kotor harus dicuci hari ini.
+  sentenceTranslation: The dirty clothes must be washed today.
+  hint: (washed)
+  grammarTags:
+    - verb
+    - passive
+    - di-
+- id: indonesian-a2-243
+  level: A2
+  frequencyRank: 243
+  situation: connectors
+  cardType: recognition
+  prompt: apalagi
+  answer: especially
+  explanation: After a negative it means let alone.
+  lemma: apalagi
+  target: apalagi
+  sentence: Saya suka buah, apalagi mangga.
+  sentenceTranslation: I like fruit, especially mango.
+  acceptedAnswers:
+    - let alone
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-244
+  level: A2
+  frequencyRank: 244
+  situation: travel
+  cardType: production
+  prompt: journey
+  answer: perjalanan
+  explanation: Built from jalan with per- -an.
+  lemma: perjalanan
+  target: Perjalanan
+  sentence: Perjalanan ke Bromo sangat melelahkan.
+  sentenceTranslation: The journey to Bromo was very tiring.
+  grammarTags:
+    - noun
+    - per-an
+- id: indonesian-a2-245
+  level: A2
+  frequencyRank: 245
+  situation: opinions
+  cardType: cloze
+  prompt: ___ kita pulang sekarang.
+  answer: Lebih baik
+  explanation: At the start of a sentence it gives advice.
+  lemma: lebih baik
+  target: Lebih baik
+  sentence: Lebih baik kita pulang sekarang.
+  sentenceTranslation: We had better go home now.
+  acceptedAnswers:
+    - mendingan
+  hint: (better)
+  grammarTags:
+    - phrase
+    - comparative
+- id: indonesian-a2-246
+  level: A2
+  frequencyRank: 246
+  situation: time-numbers
+  cardType: recognition
+  prompt: sore
+  answer: late afternoon
+  explanation: About three until sunset.
+  lemma: sore
+  target: sore
+  sentence: Kami minum teh setiap sore.
+  sentenceTranslation: We drink tea every afternoon.
+  acceptedAnswers:
+    - afternoon
+  grammarTags:
+    - noun
+    - time
+- id: indonesian-a2-247
+  level: A2
+  frequencyRank: 247
+  situation: food-dining
+  cardType: cloze
+  prompt: Hati-hati, ___ ini tajam.
+  answer: pisau
+  explanation: Rarely set on the table at meals.
+  lemma: pisau
+  target: pisau
+  sentence: Hati-hati, pisau ini tajam.
+  sentenceTranslation: Careful, this knife is sharp.
+  hint: (knife)
+  grammarTags:
+    - noun
+- id: indonesian-a2-248
+  level: A2
+  frequencyRank: 248
+  situation: shopping
+  cardType: production
+  prompt: socks
+  answer: kaus kaki
+  explanation: Literally shirt for feet.
+  lemma: kaus kaki
+  target: kaus kaki
+  sentence: Saya beli tiga pasang kaus kaki.
+  sentenceTranslation: I bought three pairs of socks.
+  acceptedAnswers:
+    - kaos kaki
+  grammarTags:
+    - noun
+- id: indonesian-a2-249
+  level: A2
+  frequencyRank: 249
+  situation: health-help
+  cardType: recognition
+  prompt: napas
+  answer: breath
+  explanation: Bernapas is the verb to breathe.
+  lemma: napas
+  target: napas
+  sentence: Tarik napas dulu pelan-pelan.
+  sentenceTranslation: First take a breath slowly.
+  acceptedAnswers:
+    - breathing
+  grammarTags:
+    - noun
+- id: indonesian-a2-250
+  level: A2
+  frequencyRank: 250
+  situation: work-study
+  cardType: cloze
+  prompt: ___ saya jarang marah.
+  answer: Bos
+  explanation: Atasan is the formal word.
+  lemma: bos
+  target: Bos
+  sentence: Bos saya jarang marah.
+  sentenceTranslation: My boss is rarely angry.
+  acceptedAnswers:
+    - atasan
+  hint: (head person at work)
+  grammarTags:
+    - noun
+- id: indonesian-a2-251
+  level: A2
+  frequencyRank: 251
+  situation: greetings
+  cardType: recognition
+  prompt: Mohon maaf lahir dan batin
+  answer: please forgive me for everything
+  explanation: The set phrase exchanged at Eid.
+  lemma: mohon maaf lahir dan batin
+  target: mohon maaf lahir dan batin
+  sentence: Selamat Lebaran, mohon maaf lahir dan batin.
+  sentenceTranslation: Happy Eid, please forgive all my wrongs.
+  acceptedAnswers:
+    - forgive me body and soul
+  grammarTags:
+    - phrase
+- id: indonesian-a2-252
+  level: A2
+  frequencyRank: 252
+  situation: daily-routine
+  cardType: production
+  prompt: electric fan
+  answer: kipas angin
+  explanation: Kipas is a fan and angin is wind.
+  lemma: kipas angin
+  target: kipas angin
+  sentence: Tolong nyalakan kipas angin.
+  sentenceTranslation: Please turn on the electric fan.
+  grammarTags:
+    - noun
+- id: indonesian-a2-253
+  level: A2
+  frequencyRank: 253
+  situation: travel
+  cardType: cloze
+  prompt: Mereka naik ___ waktu liburan.
+  answer: gunung
+  explanation: Gunung berapi is a volcano.
+  lemma: gunung
+  target: gunung
+  sentence: Mereka naik gunung waktu liburan.
+  sentenceTranslation: They climbed a mountain on their vacation.
+  hint: (mountain)
+  grammarTags:
+    - noun
+- id: indonesian-a2-254
+  level: A2
+  frequencyRank: 254
+  situation: connectors
+  cardType: recognition
+  prompt: bahkan
+  answer: even
+  explanation: Adds emphasis to a surprising fact.
+  lemma: bahkan
+  target: bahkan
+  sentence: Dia bahkan tidak tahu nama saya.
+  sentenceTranslation: He doesn't even know my name.
+  grammarTags:
+    - adverb
+- id: indonesian-a2-255
+  level: A2
+  frequencyRank: 255
+  situation: daily-routine
+  cardType: cloze
+  prompt: Kamu ___ orang itu?
+  answer: kenal
+  explanation: For people. Facts use tahu.
+  lemma: kenal
+  target: kenal
+  sentence: Kamu kenal orang itu?
+  sentenceTranslation: Do you know that person?
+  acceptedAnswers:
+    - mengenal
+  hint: (to know)
+  grammarTags:
+    - verb
+- id: indonesian-a2-256
+  level: A2
+  frequencyRank: 256
+  situation: time-numbers
+  cardType: production
+  prompt: all day long
+  answer: sepanjang hari
+  explanation: Seharian is the everyday alternative.
+  lemma: sepanjang hari
+  target: sepanjang hari
+  sentence: Hujan turun sepanjang hari.
+  sentenceTranslation: Rain fell all day long.
+  acceptedAnswers:
+    - seharian
+  grammarTags:
+    - phrase
+    - time
+- id: indonesian-a2-257
+  level: A2
+  frequencyRank: 257
+  situation: opinions
+  cardType: recognition
+  prompt: serius
+  answer: serious
+  explanation: Also used alone as a question for really.
+  lemma: serius
+  target: serius
+  sentence: Kamu serius mau berhenti kerja?
+  sentenceTranslation: Are you serious about quitting your job?
+  grammarTags:
+    - adjective
+- id: indonesian-a2-258
+  level: A2
+  frequencyRank: 258
+  situation: food-dining
+  cardType: cloze
+  prompt: Makan ___ setiap hari itu sehat.
+  answer: sayuran
+  explanation: The -an ending covers the whole group.
+  lemma: sayuran
+  target: sayuran
+  sentence: Makan sayuran setiap hari itu sehat.
+  sentenceTranslation: Eating vegetables every day is healthy.
+  acceptedAnswers:
+    - sayur
+  hint: (vegetables)
+  grammarTags:
+    - noun
+    - -an
+- id: indonesian-a2-259
+  level: A2
+  frequencyRank: 259
+  situation: health-help
+  cardType: recognition
+  prompt: punggung
+  answer: back
+  explanation: The body part, not the direction.
+  lemma: punggung
+  target: Punggung
+  sentence: Punggung ayah sering sakit.
+  sentenceTranslation: Father's back often hurts.
+  acceptedAnswers:
+    - the back
+  grammarTags:
+    - noun
+- id: indonesian-a2-260
+  level: A2
+  frequencyRank: 260
+  situation: work-study
+  cardType: production
+  prompt: homework
+  answer: pekerjaan rumah
+  explanation: Students call it PR, said pe-er.
+  lemma: pekerjaan rumah
+  target: pekerjaan rumah
+  sentence: Anak saya mengerjakan pekerjaan rumah.
+  sentenceTranslation: My child is doing homework.
+  acceptedAnswers:
+    - PR
+  grammarTags:
+    - noun
+- id: indonesian-a2-261
+  level: A2
+  frequencyRank: 261
+  situation: daily-routine
+  cardType: recognition
+  prompt: terjadi
+  answer: to happen
+  explanation: The person affected follows dengan or pada.
+  lemma: terjadi
+  target: terjadi
+  sentence: Apa yang terjadi tadi malam?
+  sentenceTranslation: What happened last night?
+  acceptedAnswers:
+    - happen
+  grammarTags:
+    - verb
+    - ter-
+- id: indonesian-a2-262
+  level: A2
+  frequencyRank: 262
+  situation: travel
+  cardType: cloze
+  prompt: Kami ___ lewat pintu belakang.
+  answer: masuk
+  explanation: Also means go in to work or school.
+  lemma: masuk
+  target: masuk
+  sentence: Kami masuk lewat pintu belakang.
+  sentenceTranslation: We entered through the back door.
+  hint: (to enter)
+  grammarTags:
+    - verb
+- id: indonesian-a2-263
+  level: A2
+  frequencyRank: 263
+  situation: shopping
+  cardType: recognition
+  prompt: struk
+  answer: receipt
+  explanation: The printed slip from a till.
+  lemma: struk
+  target: struk
+  sentence: Simpan struk ini, ya, Pak.
+  sentenceTranslation: Keep this receipt, sir.
+  grammarTags:
+    - noun
+- id: indonesian-a2-264
+  level: A2
+  frequencyRank: 264
+  situation: connectors
+  cardType: production
+  prompt: for example
+  answer: misalnya
+  explanation: From misal, example.
+  lemma: misalnya
+  target: misalnya
+  sentence: Saya suka olahraga, misalnya renang.
+  sentenceTranslation: I like sports, for example swimming.
+  acceptedAnswers:
+    - contohnya
+  grammarTags:
+    - adverb
+- id: indonesian-a2-265
+  level: A2
+  frequencyRank: 265
+  situation: health-help
+  cardType: cloze
+  prompt: Dia ___ setelah naik kapal.
+  answer: muntah
+  explanation: Mual is the feeling of nausea.
+  lemma: muntah
+  target: muntah
+  sentence: Dia muntah setelah naik kapal.
+  sentenceTranslation: He vomited after taking the ship.
+  hint: (to vomit)
+  grammarTags:
+    - verb
+- id: indonesian-a2-266
+  level: A2
+  frequencyRank: 266
+  situation: daily-routine
+  cardType: recognition
+  prompt: seprai
+  answer: bed sheet
+  explanation: Sprei is a frequent spelling variant.
+  lemma: seprai
+  target: seprai
+  sentence: Ibu mengganti seprai setiap minggu.
+  sentenceTranslation: Mother changes the bed sheets every week.
+  acceptedAnswers:
+    - sheet
+  grammarTags:
+    - noun
+- id: indonesian-a2-267
+  level: A2
+  frequencyRank: 267
+  situation: opinions
+  cardType: cloze
+  prompt: Aku ___ masakan ibu.
+  answer: kangen
+  explanation: Rindu is more poetic.
+  lemma: kangen
+  target: kangen
+  sentence: Aku kangen masakan ibu.
+  sentenceTranslation: I miss mom's cooking.
+  acceptedAnswers:
+    - rindu
+  hint: (to miss)
+  grammarTags:
+    - verb
+    - informal
+- id: indonesian-a2-268
+  level: A2
+  frequencyRank: 268
+  situation: food-dining
+  cardType: production
+  prompt: garlic
+  answer: bawang putih
+  explanation: Literally white onion. Bawang merah is shallot.
+  lemma: bawang putih
+  target: bawang putih
+  sentence: Masukkan bawang putih ke dalam minyak.
+  sentenceTranslation: Put the garlic into the oil.
+  grammarTags:
+    - noun
+- id: indonesian-a2-269
+  level: A2
+  frequencyRank: 269
+  situation: work-study
+  cardType: recognition
+  prompt: jurusan
+  answer: major
+  explanation: On buses it means the route or direction.
+  lemma: jurusan
+  target: jurusan
+  sentence: Kamu ambil jurusan apa?
+  sentenceTranslation: What is your major?
+  acceptedAnswers:
+    - field of study
+    - direction
+  grammarTags:
+    - noun
+    - -an
+- id: indonesian-a2-270
+  level: A2
+  frequencyRank: 270
+  situation: time-numbers
+  cardType: cloze
+  prompt: Saya ___ sampai di rumah.
+  answer: baru
+  explanation: Before a verb it marks a very recent action.
+  lemma: baru
+  target: baru
+  sentence: Saya baru sampai di rumah.
+  sentenceTranslation: I just arrived home.
+  hint: (just now)
+  grammarTags:
+    - adverb
+    - aspect
+- id: indonesian-a2-271
+  level: A2
+  frequencyRank: 271
+  situation: greetings
+  cardType: recognition
+  prompt: Selamat makan
+  answer: enjoy your meal
+  explanation: Said by the host or the waiter.
+  lemma: selamat makan
+  target: Selamat makan
+  sentence: Selamat makan, semoga suka.
+  sentenceTranslation: Enjoy your meal, I hope you like it.
+  acceptedAnswers:
+    - bon appetit
+  grammarTags:
+    - phrase
+- id: indonesian-a2-272
+  level: A2
+  frequencyRank: 272
+  situation: daily-routine
+  cardType: production
+  prompt: park
+  answer: taman
+  explanation: Taman kanak-kanak is kindergarten.
+  lemma: taman
+  target: taman
+  sentence: Kami lari pagi di taman.
+  sentenceTranslation: We go jogging in the park.
+  grammarTags:
+    - noun
+- id: indonesian-a2-273
+  level: A2
+  frequencyRank: 273
+  situation: travel
+  cardType: cloze
+  prompt: ___ dari sini cuma satu kilometer.
+  answer: Jarak
+  explanation: Jarak jauh means long distance.
+  lemma: jarak
+  target: Jarak
+  sentence: Jarak dari sini cuma satu kilometer.
+  sentenceTranslation: The distance from here is only one kilometer.
+  hint: (distance)
+  grammarTags:
+    - noun
+- id: indonesian-a2-274
+  level: A2
+  frequencyRank: 274
+  situation: connectors
+  cardType: recognition
+  prompt: lagipula
+  answer: besides
+  explanation: Adds one more supporting reason.
+  lemma: lagipula
+  target: lagipula
+  sentence: Sudah malam, lagipula hujan.
+  sentenceTranslation: It's late, and besides, it's raining.
+  acceptedAnswers:
+    - moreover
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-275
+  level: A2
+  frequencyRank: 275
+  situation: daily-routine
+  cardType: cloze
+  prompt: Jangan ___ tas di lantai.
+  answer: taruh
+  explanation: Meletakkan is more formal.
+  lemma: taruh
+  target: taruh
+  sentence: Jangan taruh tas di lantai.
+  sentenceTranslation: Don't put the bag on the floor.
+  acceptedAnswers:
+    - letakkan
+    - menaruh
+    - simpan
+  hint: (to put)
+  grammarTags:
+    - verb
+- id: indonesian-a2-276
+  level: A2
+  frequencyRank: 276
+  situation: health-help
+  cardType: production
+  prompt: sleepy
+  answer: mengantuk
+  explanation: Casual speech says ngantuk.
+  lemma: mengantuk
+  target: mengantuk
+  sentence: Saya mengantuk setelah makan siang.
+  sentenceTranslation: I'm sleepy after lunch.
+  acceptedAnswers:
+    - ngantuk
+  grammarTags:
+    - adjective
+    - meN-
+- id: indonesian-a2-277
+  level: A2
+  frequencyRank: 277
+  situation: opinions
+  cardType: recognition
+  prompt: adil
+  answer: fair
+  explanation: Keadilan means justice.
+  lemma: adil
+  target: adil
+  sentence: Guru kami sangat adil.
+  sentenceTranslation: Our teacher is very fair.
+  acceptedAnswers:
+    - just
+  grammarTags:
+    - adjective
+- id: indonesian-a2-278
+  level: A2
+  frequencyRank: 278
+  situation: shopping
+  cardType: cloze
+  prompt: Saya beli kamus di ___.
+  answer: toko buku
+  explanation: Toko plus a product names any kind of shop.
+  lemma: toko buku
+  target: toko buku
+  sentence: Saya beli kamus di toko buku.
+  sentenceTranslation: I bought a dictionary at the bookshop.
+  hint: (bookshop)
+  grammarTags:
+    - noun
+- id: indonesian-a2-279
+  level: A2
+  frequencyRank: 279
+  situation: daily-routine
+  cardType: recognition
+  prompt: berpakaian
+  answer: to dress
+  explanation: Ber- plus pakaian, clothing.
+  lemma: berpakaian
+  target: berpakaian
+  sentence: Dia berpakaian rapi ke kantor.
+  sentenceTranslation: He dresses neatly for the office.
+  acceptedAnswers:
+    - to get dressed
+    - dress
+    - get dressed
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-280
+  level: A2
+  frequencyRank: 280
+  situation: time-numbers
+  cardType: production
+  prompt: the day after tomorrow
+  answer: besok lusa
+  explanation: Often shortened to lusa.
+  lemma: besok lusa
+  target: Besok lusa
+  sentence: Besok lusa kami terbang ke Makassar.
+  sentenceTranslation: The day after tomorrow we fly to Makassar.
+  acceptedAnswers:
+    - lusa
+  grammarTags:
+    - adverb
+    - time
+- id: indonesian-a2-281
+  level: A2
+  frequencyRank: 281
+  situation: daily-routine
+  cardType: recognition
+  prompt: mengajar
+  answer: to teach
+  explanation: Shares its root ajar with belajar.
+  lemma: mengajar
+  target: mengajar
+  sentence: Dia mengajar di sekolah dasar.
+  sentenceTranslation: She teaches at an elementary school.
+  acceptedAnswers:
+    - teach
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-282
+  level: A2
+  frequencyRank: 282
+  situation: connectors
+  cardType: cloze
+  prompt: Dia tidak minum kopi ___ teh.
+  answer: ataupun
+  explanation: A stronger form of atau after a negative.
+  lemma: ataupun
+  target: ataupun
+  sentence: Dia tidak minum kopi ataupun teh.
+  sentenceTranslation: He doesn't drink coffee or tea.
+  acceptedAnswers:
+    - atau
+    - maupun
+  hint: (or)
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-283
+  level: A2
+  frequencyRank: 283
+  situation: daily-routine
+  cardType: recognition
+  prompt: kebiasaan
+  answer: habit
+  explanation: Ke- -an turns biasa into a noun.
+  lemma: kebiasaan
+  target: Kebiasaan
+  sentence: Kebiasaan itu tidak sehat.
+  sentenceTranslation: That habit isn't healthy.
+  grammarTags:
+    - noun
+    - ke-an
+- id: indonesian-a2-284
+  level: A2
+  frequencyRank: 284
+  situation: travel
+  cardType: production
+  prompt: to go on vacation
+  answer: berlibur
+  explanation: Casual speech uses liburan as a verb.
+  lemma: berlibur
+  target: berlibur
+  sentence: Kami akan berlibur ke Lombok.
+  sentenceTranslation: We're going on vacation to Lombok.
+  acceptedAnswers:
+    - liburan
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-285
+  level: A2
+  frequencyRank: 285
+  situation: shopping
+  cardType: cloze
+  prompt: Paman membuka ___ di dekat stasiun.
+  answer: toko
+  explanation: Warung is a smaller family stall.
+  lemma: toko
+  target: toko
+  sentence: Paman membuka toko di dekat stasiun.
+  sentenceTranslation: Uncle opened a shop near the station.
+  acceptedAnswers:
+    - kedai
+  hint: (shop)
+  grammarTags:
+    - noun
+- id: indonesian-a2-286
+  level: A2
+  frequencyRank: 286
+  situation: opinions
+  cardType: recognition
+  prompt: jujur
+  answer: honest
+  explanation: Jujur saja at the start means to be honest.
+  lemma: jujur
+  target: jujur
+  sentence: Dia orang yang jujur.
+  sentenceTranslation: He is an honest person.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-287
+  level: A2
+  frequencyRank: 287
+  situation: health-help
+  cardType: cloze
+  prompt: Dada saya terasa ___.
+  answer: sesak
+  explanation: Sesak napas is shortness of breath.
+  lemma: sesak
+  target: sesak
+  sentence: Dada saya terasa sesak.
+  sentenceTranslation: My chest feels tight.
+  hint: (short of breath)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-288
+  level: A2
+  frequencyRank: 288
+  situation: time-numbers
+  cardType: production
+  prompt: immediately
+  answer: segera
+  explanation: More formal than cepat.
+  lemma: segera
+  target: segera
+  sentence: Tolong segera hubungi saya.
+  sentenceTranslation: Please contact me immediately.
+  grammarTags:
+    - adverb
+- id: indonesian-a2-289
+  level: A2
+  frequencyRank: 289
+  situation: food-dining
+  cardType: recognition
+  prompt: nasi putih
+  answer: plain rice
+  explanation: Literally white rice, to tell it from fried rice.
+  lemma: nasi putih
+  target: nasi putih
+  sentence: Saya pesan satu nasi putih.
+  sentenceTranslation: I'll order one plain rice.
+  acceptedAnswers:
+    - steamed rice
+    - white rice
+  grammarTags:
+    - noun
+- id: indonesian-a2-290
+  level: A2
+  frequencyRank: 290
+  situation: work-study
+  cardType: cloze
+  prompt: Dia menulis ___ untuk ibunya.
+  answer: surat
+  explanation: Surat kabar is a newspaper.
+  lemma: surat
+  target: surat
+  sentence: Dia menulis surat untuk ibunya.
+  sentenceTranslation: He wrote a letter to his mother.
+  hint: (letter)
+  grammarTags:
+    - noun
+- id: indonesian-a2-291
+  level: A2
+  frequencyRank: 291
+  situation: greetings
+  cardType: recognition
+  prompt: Assalamualaikum
+  answer: peace be upon you
+  explanation: Muslim greeting answered with waalaikumsalam.
+  lemma: Assalamualaikum
+  target: Assalamualaikum
+  sentence: Assalamualaikum, ada orang di rumah?
+  sentenceTranslation: Peace be upon you, is anyone home?
+  grammarTags:
+    - phrase
+- id: indonesian-a2-292
+  level: A2
+  frequencyRank: 292
+  situation: daily-routine
+  cardType: production
+  prompt: roof
+  answer: atap
+  explanation: The ceiling inside is langit-langit.
+  lemma: atap
+  target: atap
+  sentence: Kucing itu tidur di atap.
+  sentenceTranslation: That cat is sleeping on the roof.
+  grammarTags:
+    - noun
+- id: indonesian-a2-293
+  level: A2
+  frequencyRank: 293
+  situation: travel
+  cardType: cloze
+  prompt: Ayah ___ saya ke stasiun.
+  answer: antar
+  explanation: To go with someone to a place. Jemput is to pick up.
+  lemma: antar
+  target: antar
+  sentence: Ayah antar saya ke stasiun.
+  sentenceTranslation: Father takes me to the station.
+  acceptedAnswers:
+    - mengantar
+    - anter
+  hint: (to take)
+  grammarTags:
+    - verb
+- id: indonesian-a2-294
+  level: A2
+  frequencyRank: 294
+  situation: connectors
+  cardType: recognition
+  prompt: pertama
+  answer: first
+  explanation: An exception to the ke- pattern of ordinals.
+  lemma: pertama
+  target: pertama
+  sentence: Ini hari pertama saya di kantor.
+  sentenceTranslation: This is my first day at the office.
+  grammarTags:
+    - number
+    - ordinal
+- id: indonesian-a2-295
+  level: A2
+  frequencyRank: 295
+  situation: daily-routine
+  cardType: cloze
+  prompt: Saya ___ anak jam dua.
+  answer: jemput
+  explanation: The full verb is menjemput.
+  lemma: jemput
+  target: jemput
+  sentence: Saya jemput anak jam dua.
+  sentenceTranslation: I pick up my child at two.
+  acceptedAnswers:
+    - menjemput
+  hint: (to pick up)
+  grammarTags:
+    - verb
+- id: indonesian-a2-296
+  level: A2
+  frequencyRank: 296
+  situation: opinions
+  cardType: production
+  prompt: boring
+  answer: membosankan
+  explanation: The cause is membosankan, the person is bosan.
+  lemma: membosankan
+  target: membosankan
+  sentence: Film itu membosankan sekali.
+  sentenceTranslation: That film was so boring.
+  grammarTags:
+    - adjective
+    - meN-kan
+- id: indonesian-a2-297
+  level: A2
+  frequencyRank: 297
+  situation: health-help
+  cardType: recognition
+  prompt: gejala
+  answer: symptom
+  explanation: Used in medical talk and the news.
+  lemma: gejala
+  target: gejala
+  sentence: Apa gejala penyakit ini?
+  sentenceTranslation: What are the symptoms of this disease?
+  grammarTags:
+    - noun
+- id: indonesian-a2-298
+  level: A2
+  frequencyRank: 298
+  situation: food-dining
+  cardType: cloze
+  prompt: Rendang dibuat dari ___ sapi.
+  answer: daging
+  explanation: Sapi is cow, so together it is beef.
+  lemma: daging
+  target: daging
+  sentence: Rendang dibuat dari daging sapi.
+  sentenceTranslation: Rendang is made from beef.
+  hint: (meat)
+  grammarTags:
+    - noun
+- id: indonesian-a2-299
+  level: A2
+  frequencyRank: 299
+  situation: time-numbers
+  cardType: recognition
+  prompt: menit
+  answer: minute
+  explanation: A second is detik.
+  lemma: menit
+  target: menit
+  sentence: Tunggu lima menit lagi.
+  sentenceTranslation: Wait another five minutes.
+  grammarTags:
+    - noun
+- id: indonesian-a2-300
+  level: A2
+  frequencyRank: 300
+  situation: work-study
+  cardType: production
+  prompt: library
+  answer: perpustakaan
+  explanation: From pustaka, book.
+  lemma: perpustakaan
+  target: perpustakaan
+  sentence: Saya belajar di perpustakaan kota.
+  sentenceTranslation: I study at the city library.
+  grammarTags:
+    - noun
+    - per-an
+- id: indonesian-a2-301
+  level: A2
+  frequencyRank: 301
+  situation: daily-routine
+  cardType: recognition
+  prompt: memperbaiki
+  answer: to repair
+  explanation: Built from baik with memper- and -i.
+  lemma: memperbaiki
+  target: memperbaiki
+  sentence: Ayah memperbaiki sepeda saya.
+  sentenceTranslation: Father repaired my bicycle.
+  acceptedAnswers:
+    - to fix
+    - to improve
+    - repair
+    - fix
+    - improve
+  grammarTags:
+    - verb
+    - memper-i
+- id: indonesian-a2-302
+  level: A2
+  frequencyRank: 302
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tas saya ___ di taksi.
+  answer: tertinggal
+  explanation: Ter- shows it was not on purpose.
+  lemma: tertinggal
+  target: tertinggal
+  sentence: Tas saya tertinggal di taksi.
+  sentenceTranslation: My bag was left behind in the taxi.
+  acceptedAnswers:
+    - ketinggalan
+  hint: (left behind)
+  grammarTags:
+    - verb
+    - ter-
+- id: indonesian-a2-303
+  level: A2
+  frequencyRank: 303
+  situation: connectors
+  cardType: recognition
+  prompt: begitu
+  answer: like that
+  explanation: Begini means like this.
+  lemma: begitu
+  target: begitu
+  sentence: Jangan bicara begitu kepada ibumu.
+  sentenceTranslation: Don't talk like that to your mother.
+  acceptedAnswers:
+    - so
+    - as soon as
+  grammarTags:
+    - adverb
+- id: indonesian-a2-304
+  level: A2
+  frequencyRank: 304
+  situation: travel
+  cardType: production
+  prompt: gasoline
+  answer: bensin
+  explanation: From Dutch benzine.
+  lemma: bensin
+  target: bensin
+  sentence: Motor saya kehabisan bensin.
+  sentenceTranslation: My motorcycle ran out of gasoline.
+  grammarTags:
+    - noun
+- id: indonesian-a2-305
+  level: A2
+  frequencyRank: 305
+  situation: time-numbers
+  cardType: cloze
+  prompt: Harga permen ini ___ rupiah.
+  answer: seribu
+  explanation: Se- replaces satu before ribu.
+  lemma: seribu
+  target: seribu
+  sentence: Harga permen ini seribu rupiah.
+  sentenceTranslation: This candy costs one thousand rupiah.
+  hint: (one thousand)
+  grammarTags:
+    - number
+    - se-
+- id: indonesian-a2-306
+  level: A2
+  frequencyRank: 306
+  situation: work-study
+  cardType: recognition
+  prompt: wawancara
+  answer: interview
+  explanation: Mewawancarai is to interview someone.
+  lemma: wawancara
+  target: wawancara
+  sentence: Besok saya ada wawancara kerja.
+  sentenceTranslation: Tomorrow I have a job interview.
+  grammarTags:
+    - noun
+- id: indonesian-a2-307
+  level: A2
+  frequencyRank: 307
+  situation: opinions
+  cardType: cloze
+  prompt: Nenek saya sangat ___.
+  answer: baik hati
+  explanation: Literally good liver, the seat of feelings.
+  lemma: baik hati
+  target: baik hati
+  sentence: Nenek saya sangat baik hati.
+  sentenceTranslation: My grandmother is very kind-hearted.
+  hint: (kind-hearted)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-308
+  level: A2
+  frequencyRank: 308
+  situation: shopping
+  cardType: production
+  prompt: bakery
+  answer: toko roti
+  explanation: Literally bread shop.
+  lemma: toko roti
+  target: toko roti
+  sentence: Ada toko roti di ujung jalan.
+  sentenceTranslation: There is a bakery at the end of the street.
+  grammarTags:
+    - noun
+- id: indonesian-a2-309
+  level: A2
+  frequencyRank: 309
+  situation: health-help
+  cardType: recognition
+  prompt: sakit kepala
+  answer: headache
+  explanation: Sakit plus a body part names the ache.
+  lemma: sakit kepala
+  target: sakit kepala
+  sentence: Saya sakit kepala sejak pagi.
+  sentenceTranslation: I've had a headache since morning.
+  acceptedAnswers:
+    - to have a headache
+    - have a headache
+  grammarTags:
+    - noun
+- id: indonesian-a2-310
+  level: A2
+  frequencyRank: 310
+  situation: food-dining
+  cardType: cloze
+  prompt: Jangan pakai terlalu banyak ___.
+  answer: minyak
+  explanation: Minyak goreng is cooking oil.
+  lemma: minyak
+  target: minyak
+  sentence: Jangan pakai terlalu banyak minyak.
+  sentenceTranslation: Don't use too much oil.
+  hint: (oil)
+  grammarTags:
+    - noun
+- id: indonesian-a2-311
+  level: A2
+  frequencyRank: 311
+  situation: greetings
+  cardType: recognition
+  prompt: Ayo
+  answer: come on
+  explanation: Yuk is softer and more casual.
+  lemma: ayo
+  target: Ayo
+  sentence: Ayo, nanti kita terlambat!
+  sentenceTranslation: Come on, we'll be late!
+  acceptedAnswers:
+    - let's go
+  grammarTags:
+    - phrase
+- id: indonesian-a2-312
+  level: A2
+  frequencyRank: 312
+  situation: daily-routine
+  cardType: production
+  prompt: mirror
+  answer: cermin
+  explanation: Kaca is the casual word and also means glass.
+  lemma: cermin
+  target: cermin
+  sentence: Dia melihat wajahnya di cermin.
+  sentenceTranslation: She looks at her face in the mirror.
+  acceptedAnswers:
+    - kaca
+  grammarTags:
+    - noun
+- id: indonesian-a2-313
+  level: A2
+  frequencyRank: 313
+  situation: travel
+  cardType: cloze
+  prompt: Ini ___ yang bagus untuk foto.
+  answer: tempat
+  explanation: Tempat tidur means bed.
+  lemma: tempat
+  target: tempat
+  sentence: Ini tempat yang bagus untuk foto.
+  sentenceTranslation: This is a good place for photos.
+  hint: (place)
+  grammarTags:
+    - noun
+- id: indonesian-a2-314
+  level: A2
+  frequencyRank: 314
+  situation: daily-routine
+  cardType: recognition
+  prompt: mencuci
+  answer: to wash
+  explanation: Full form of cuci.
+  lemma: mencuci
+  target: mencuci
+  sentence: Dia mencuci mobil setiap Minggu.
+  sentenceTranslation: He washes the car every Sunday.
+  acceptedAnswers:
+    - wash
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-315
+  level: A2
+  frequencyRank: 315
+  situation: connectors
+  cardType: cloze
+  prompt: ___ bahasa Inggris, dia bisa Prancis.
+  answer: Selain
+  explanation: Selain itu means in addition.
+  lemma: selain
+  target: Selain
+  sentence: Selain bahasa Inggris, dia bisa Prancis.
+  sentenceTranslation: Besides English, she can speak French.
+  hint: (besides)
+  grammarTags:
+    - preposition
+- id: indonesian-a2-316
+  level: A2
+  frequencyRank: 316
+  situation: opinions
+  cardType: production
+  prompt: lazy
+  answer: malas
+  explanation: Before a verb it means not in the mood to.
+  lemma: malas
+  target: malas
+  sentence: Saya malas keluar hari ini.
+  sentenceTranslation: I feel too lazy to go out today.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-317
+  level: A2
+  frequencyRank: 317
+  situation: health-help
+  cardType: recognition
+  prompt: menangis
+  answer: to cry
+  explanation: Casual speech uses nangis.
+  lemma: menangis
+  target: menangis
+  sentence: Bayi itu menangis semalaman.
+  sentenceTranslation: The baby cried all night.
+  acceptedAnswers:
+    - cry
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-318
+  level: A2
+  frequencyRank: 318
+  situation: time-numbers
+  cardType: cloze
+  prompt: Angka itu terlalu ___ untuk saya.
+  answer: besar
+  explanation: Used for amounts as well as size.
+  lemma: besar
+  target: besar
+  sentence: Angka itu terlalu besar untuk saya.
+  sentenceTranslation: That number is too large for me.
+  hint: (large)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-319
+  level: A2
+  frequencyRank: 319
+  situation: daily-routine
+  cardType: recognition
+  prompt: alat
+  answer: tool
+  explanation: Alat tulis means stationery.
+  lemma: alat
+  target: Alat
+  sentence: Alat ini untuk membuka botol.
+  sentenceTranslation: This tool is for opening bottles.
+  acceptedAnswers:
+    - device
+  grammarTags:
+    - noun
+- id: indonesian-a2-320
+  level: A2
+  frequencyRank: 320
+  situation: food-dining
+  cardType: production
+  prompt: very hungry
+  answer: lapar sekali
+  explanation: Sekali follows the adjective.
+  lemma: lapar sekali
+  target: lapar sekali
+  sentence: Saya lapar sekali pagi ini.
+  sentenceTranslation: I'm very hungry this morning.
+  acceptedAnswers:
+    - sangat lapar
+    - lapar banget
+  grammarTags:
+    - phrase
+- id: indonesian-a2-321
+  level: A2
+  frequencyRank: 321
+  situation: daily-routine
+  cardType: recognition
+  prompt: tersenyum
+  answer: to smile
+  explanation: Casual speech uses senyum.
+  lemma: tersenyum
+  target: tersenyum
+  sentence: Bayi itu tersenyum kepada saya.
+  sentenceTranslation: The baby smiled at me.
+  acceptedAnswers:
+    - smile
+  grammarTags:
+    - verb
+    - ter-
+- id: indonesian-a2-322
+  level: A2
+  frequencyRank: 322
+  situation: daily-routine
+  cardType: cloze
+  prompt: Kamu tidak ___ sama sekali.
+  answer: berubah
+  explanation: To change something is mengubah.
+  lemma: berubah
+  target: berubah
+  sentence: Kamu tidak berubah sama sekali.
+  sentenceTranslation: You haven't changed at all.
+  hint: (to change)
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-323
+  level: A2
+  frequencyRank: 323
+  situation: travel
+  cardType: recognition
+  prompt: penginapan
+  answer: lodging
+  explanation: From inap, to stay overnight.
+  lemma: penginapan
+  target: penginapan
+  sentence: Kami cari penginapan yang murah.
+  sentenceTranslation: We're looking for cheap lodging.
+  acceptedAnswers:
+    - accommodation
+    - guest house
+  grammarTags:
+    - noun
+    - peN-an
+- id: indonesian-a2-324
+  level: A2
+  frequencyRank: 324
+  situation: connectors
+  cardType: production
+  prompt: then
+  answer: lalu
+  explanation: Kemudian is formal and terus is casual.
+  lemma: lalu
+  target: lalu
+  sentence: Saya mandi, lalu tidur.
+  sentenceTranslation: I showered, then slept.
+  acceptedAnswers:
+    - kemudian
+    - terus
+  hint: (after that)
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-325
+  level: A2
+  frequencyRank: 325
+  situation: work-study
+  cardType: cloze
+  prompt: Dia minta ___ pulang cepat.
+  answer: izin
+  explanation: Ijin is a common but nonstandard spelling.
+  lemma: izin
+  target: izin
+  sentence: Dia minta izin pulang cepat.
+  sentenceTranslation: She asked permission to go home early.
+  acceptedAnswers:
+    - ijin
+  hint: (permission)
+  grammarTags:
+    - noun
+- id: indonesian-a2-326
+  level: A2
+  frequencyRank: 326
+  situation: shopping
+  cardType: recognition
+  prompt: penjual
+  answer: seller
+  explanation: From jual, to sell. The buyer is pembeli.
+  lemma: penjual
+  target: Penjual
+  sentence: Penjual itu memberi saya diskon.
+  sentenceTranslation: The seller gave me a discount.
+  acceptedAnswers:
+    - vendor
+  grammarTags:
+    - noun
+    - peN-
+- id: indonesian-a2-327
+  level: A2
+  frequencyRank: 327
+  situation: opinions
+  cardType: cloze
+  prompt: Permainan kamu ___ sekali tadi.
+  answer: hebat
+  explanation: Praises skill or achievement.
+  lemma: hebat
+  target: hebat
+  sentence: Permainan kamu hebat sekali tadi.
+  sentenceTranslation: Your game was really great just now.
+  hint: (great)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-328
+  level: A2
+  frequencyRank: 328
+  situation: health-help
+  cardType: production
+  prompt: thin
+  answer: kurus
+  explanation: Tipis is thin for objects.
+  lemma: kurus
+  target: kurus
+  sentence: Kamu lebih kurus sekarang.
+  sentenceTranslation: You are thinner now.
+  hint: (body)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-329
+  level: A2
+  frequencyRank: 329
+  situation: time-numbers
+  cardType: recognition
+  prompt: tengah malam
+  answer: midnight
+  explanation: Tengah means middle.
+  lemma: tengah malam
+  target: tengah malam
+  sentence: Dia pulang tengah malam.
+  sentenceTranslation: He came home at midnight.
+  acceptedAnswers:
+    - middle of the night
+  grammarTags:
+    - noun
+    - time
+- id: indonesian-a2-330
+  level: A2
+  frequencyRank: 330
+  situation: food-dining
+  cardType: cloze
+  prompt: Tolong ___ bawang ini.
+  answer: potong
+  explanation: Memotong is the full form.
+  lemma: potong
+  target: potong
+  sentence: Tolong potong bawang ini.
+  sentenceTranslation: Please cut this onion.
+  acceptedAnswers:
+    - memotong
+  hint: (to cut)
+  grammarTags:
+    - verb
+- id: indonesian-a2-331
+  level: A2
+  frequencyRank: 331
+  situation: greetings
+  cardType: recognition
+  prompt: Boleh kenalan?
+  answer: can we get to know each other?
+  explanation: A friendly and sometimes flirty opener.
+  lemma: boleh kenalan
+  target: boleh kenalan
+  sentence: Halo, boleh kenalan sama kamu?
+  sentenceTranslation: Hi, can I get to know you?
+  acceptedAnswers:
+    - may I get to know you?
+  grammarTags:
+    - phrase
+    - informal
+- id: indonesian-a2-332
+  level: A2
+  frequencyRank: 332
+  situation: daily-routine
+  cardType: production
+  prompt: wall
+  answer: dinding
+  explanation: Tembok is usually brick or outdoors.
+  lemma: dinding
+  target: dinding
+  sentence: Ada foto keluarga di dinding.
+  sentenceTranslation: There is a family photo on the wall.
+  acceptedAnswers:
+    - tembok
+  grammarTags:
+    - noun
+- id: indonesian-a2-333
+  level: A2
+  frequencyRank: 333
+  situation: travel
+  cardType: cloze
+  prompt: Orangutan hidup di ___.
+  answer: hutan
+  explanation: Orangutan itself means person of the forest.
+  lemma: hutan
+  target: hutan
+  sentence: Orangutan hidup di hutan.
+  sentenceTranslation: Orangutans live in the forest.
+  hint: (forest)
+  grammarTags:
+    - noun
+- id: indonesian-a2-334
+  level: A2
+  frequencyRank: 334
+  situation: connectors
+  cardType: recognition
+  prompt: sebenarnya
+  answer: actually
+  explanation: Sebetulnya means the same.
+  lemma: sebenarnya
+  target: Sebenarnya
+  sentence: Sebenarnya saya tidak suka durian.
+  sentenceTranslation: Actually, I don't like durian.
+  acceptedAnswers:
+    - in fact
+  grammarTags:
+    - adverb
+- id: indonesian-a2-335
+  level: A2
+  frequencyRank: 335
+  situation: daily-routine
+  cardType: cloze
+  prompt: Saya belum ___ pertanyaan itu.
+  answer: mengerti
+  explanation: Paham is a close synonym.
+  lemma: mengerti
+  target: mengerti
+  sentence: Saya belum mengerti pertanyaan itu.
+  sentenceTranslation: I don't understand that question yet.
+  acceptedAnswers:
+    - paham
+  hint: (to understand)
+  grammarTags:
+    - verb
+- id: indonesian-a2-336
+  level: A2
+  frequencyRank: 336
+  situation: work-study
+  cardType: production
+  prompt: school principal
+  answer: kepala sekolah
+  explanation: Literally head of the school.
+  lemma: kepala sekolah
+  target: Kepala sekolah
+  sentence: Kepala sekolah kami sangat ramah.
+  sentenceTranslation: Our school principal is very friendly.
+  grammarTags:
+    - noun
+- id: indonesian-a2-337
+  level: A2
+  frequencyRank: 337
+  situation: opinions
+  cardType: recognition
+  prompt: berbahaya
+  answer: dangerous
+  explanation: Ber- plus bahaya means having danger.
+  lemma: berbahaya
+  target: berbahaya
+  sentence: Berenang di sana berbahaya.
+  sentenceTranslation: Swimming there is dangerous.
+  grammarTags:
+    - adjective
+    - ber-
+- id: indonesian-a2-338
+  level: A2
+  frequencyRank: 338
+  situation: health-help
+  cardType: cloze
+  prompt: ___ saya sakit karena air.
+  answer: Telinga
+  explanation: Kuping is the casual word.
+  lemma: telinga
+  target: Telinga
+  sentence: Telinga saya sakit karena air.
+  sentenceTranslation: My ear hurts because of water.
+  acceptedAnswers:
+    - kuping
+  hint: (ear)
+  grammarTags:
+    - noun
+- id: indonesian-a2-339
+  level: A2
+  frequencyRank: 339
+  situation: daily-routine
+  cardType: recognition
+  prompt: payung
+  answer: umbrella
+  explanation: Berpayung means using an umbrella.
+  lemma: payung
+  target: payung
+  sentence: Bawa payung, nanti hujan.
+  sentenceTranslation: Bring an umbrella, it will rain later.
+  grammarTags:
+    - noun
+- id: indonesian-a2-340
+  level: A2
+  frequencyRank: 340
+  situation: shopping
+  cardType: production
+  prompt: broken
+  answer: rusak
+  explanation: For broken bones or sticks use patah.
+  lemma: rusak
+  target: rusak
+  sentence: HP saya rusak lagi.
+  sentenceTranslation: My phone is broken again.
+  hint: (not working)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-341
+  level: A2
+  frequencyRank: 341
+  situation: daily-routine
+  cardType: recognition
+  prompt: tergantung
+  answer: to depend
+  explanation: Used alone it means it depends.
+  lemma: tergantung
+  target: tergantung
+  sentence: Itu tergantung cuaca besok.
+  sentenceTranslation: That depends on tomorrow's weather.
+  acceptedAnswers:
+    - it depends
+    - depend
+  grammarTags:
+    - verb
+    - ter-
+- id: indonesian-a2-342
+  level: A2
+  frequencyRank: 342
+  situation: connectors
+  cardType: cloze
+  prompt: Kami belum pernah bertemu ___.
+  answer: sebelumnya
+  explanation: Sebelum plus -nya refers back to an earlier time.
+  lemma: sebelumnya
+  target: sebelumnya
+  sentence: Kami belum pernah bertemu sebelumnya.
+  sentenceTranslation: We have never met before.
+  hint: (beforehand)
+  grammarTags:
+    - adverb
+- id: indonesian-a2-343
+  level: A2
+  frequencyRank: 343
+  situation: travel
+  cardType: recognition
+  prompt: berbelanja
+  answer: to shop
+  explanation: Casual speech says belanja.
+  lemma: berbelanja
+  target: berbelanja
+  sentence: Ibu suka berbelanja di pasar.
+  sentenceTranslation: Mother likes shopping at the market.
+  acceptedAnswers:
+    - to go shopping
+    - shop
+    - go shopping
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-344
+  level: A2
+  frequencyRank: 344
+  situation: opinions
+  cardType: production
+  prompt: cool
+  answer: keren
+  explanation: Informal praise for looks or skill.
+  lemma: keren
+  target: keren
+  sentence: Motor kamu keren sekali.
+  sentenceTranslation: Your motorcycle is really cool.
+  hint: (stylish)
+  grammarTags:
+    - adjective
+    - informal
+- id: indonesian-a2-345
+  level: A2
+  frequencyRank: 345
+  situation: work-study
+  cardType: cloze
+  prompt: Tulis ___ kamu di sini.
+  answer: jawaban
+  explanation: From jawab, to reply.
+  lemma: jawaban
+  target: jawaban
+  sentence: Tulis jawaban kamu di sini.
+  sentenceTranslation: Write your answer here.
+  hint: (answer)
+  grammarTags:
+    - noun
+    - -an
+- id: indonesian-a2-346
+  level: A2
+  frequencyRank: 346
+  situation: health-help
+  cardType: recognition
+  prompt: berat badan
+  answer: body weight
+  explanation: Berat is heavy and badan is body.
+  lemma: berat badan
+  target: Berat badan
+  sentence: Berat badan saya naik lagi.
+  sentenceTranslation: My weight has gone up again.
+  acceptedAnswers:
+    - weight
+  grammarTags:
+    - noun
+- id: indonesian-a2-347
+  level: A2
+  frequencyRank: 347
+  situation: time-numbers
+  cardType: cloze
+  prompt: Saya tidak bisa tidur ___.
+  answer: semalam
+  explanation: It can also mean one night.
+  lemma: semalam
+  target: semalam
+  sentence: Saya tidak bisa tidur semalam.
+  sentenceTranslation: I couldn't sleep last night.
+  acceptedAnswers:
+    - tadi malam
+  hint: (last night)
+  grammarTags:
+    - adverb
+    - time
+- id: indonesian-a2-348
+  level: A2
+  frequencyRank: 348
+  situation: food-dining
+  cardType: production
+  prompt: leftovers
+  answer: sisa
+  explanation: Also means what remains of money or time.
+  lemma: sisa
+  target: sisa
+  sentence: Masih ada sisa nasi di dapur.
+  sentenceTranslation: There is still leftover rice in the kitchen.
+  acceptedAnswers:
+    - sisa makanan
+  grammarTags:
+    - noun
+- id: indonesian-a2-349
+  level: A2
+  frequencyRank: 349
+  situation: daily-routine
+  cardType: recognition
+  prompt: pesta
+  answer: party
+  explanation: From Portuguese festa.
+  lemma: pesta
+  target: pesta
+  sentence: Kami membuat pesta kecil di rumah.
+  sentenceTranslation: We held a small party at home.
+  grammarTags:
+    - noun
+- id: indonesian-a2-350
+  level: A2
+  frequencyRank: 350
+  situation: shopping
+  cardType: cloze
+  prompt: Boleh bayar pakai ___?
+  answer: kartu
+  explanation: Kartu kredit is a credit card.
+  lemma: kartu
+  target: kartu
+  sentence: Boleh bayar pakai kartu?
+  sentenceTranslation: Can I pay by card?
+  hint: (card)
+  grammarTags:
+    - noun
+- id: indonesian-a2-351
+  level: A2
+  frequencyRank: 351
+  situation: greetings
+  cardType: recognition
+  prompt: Apa kabarnya?
+  answer: how is he?
+  explanation: The -nya points to the person being discussed.
+  lemma: apa kabarnya
+  target: apa kabarnya
+  sentence: Ibumu apa kabarnya sekarang?
+  sentenceTranslation: How is your mother now?
+  acceptedAnswers:
+    - how is she?
+    - how are they?
+  grammarTags:
+    - phrase
+    - question
+- id: indonesian-a2-352
+  level: A2
+  frequencyRank: 352
+  situation: travel
+  cardType: production
+  prompt: river
+  answer: sungai
+  explanation: Kali is a regional word in Java.
+  lemma: sungai
+  target: sungai
+  sentence: Anak-anak mandi di sungai.
+  sentenceTranslation: The children bathe in the river.
+  acceptedAnswers:
+    - kali
+  grammarTags:
+    - noun
+- id: indonesian-a2-353
+  level: A2
+  frequencyRank: 353
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tolong ___ lampu di dapur.
+  answer: nyalakan
+  explanation: The opposite is matikan.
+  lemma: nyalakan
+  target: nyalakan
+  sentence: Tolong nyalakan lampu di dapur.
+  sentenceTranslation: Please turn on the kitchen light.
+  acceptedAnswers:
+    - hidupkan
+    - menyalakan
+  hint: (to turn on)
+  grammarTags:
+    - verb
+    - -kan
+- id: indonesian-a2-354
+  level: A2
+  frequencyRank: 354
+  situation: connectors
+  cardType: recognition
+  prompt: supaya
+  answer: so that
+  explanation: Agar is slightly more formal.
+  lemma: supaya
+  target: supaya
+  sentence: Belajarlah supaya kamu lulus.
+  sentenceTranslation: Study so that you pass.
+  acceptedAnswers:
+    - in order that
+  grammarTags:
+    - conjunction
+- id: indonesian-a2-355
+  level: A2
+  frequencyRank: 355
+  situation: opinions
+  cardType: cloze
+  prompt: Dia ___ karena rumah kami besar.
+  answer: iri
+  explanation: Envy of things. Romantic jealousy is cemburu.
+  lemma: iri
+  target: iri
+  sentence: Dia iri karena rumah kami besar.
+  sentenceTranslation: He is jealous because our house is big.
+  hint: (jealous)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-356
+  level: A2
+  frequencyRank: 356
+  situation: work-study
+  cardType: production
+  prompt: dictionary
+  answer: kamus
+  explanation: From Arabic.
+  lemma: kamus
+  target: kamus
+  sentence: Saya cari kata itu di kamus.
+  sentenceTranslation: I looked up that word in the dictionary.
+  grammarTags:
+    - noun
+- id: indonesian-a2-357
+  level: A2
+  frequencyRank: 357
+  situation: health-help
+  cardType: recognition
+  prompt: lengan
+  answer: arm
+  explanation: Also means sleeve on clothing.
+  lemma: lengan
+  target: Lengan
+  sentence: Lengan kanan saya sakit.
+  sentenceTranslation: My right arm hurts.
+  acceptedAnswers:
+    - sleeve
+  grammarTags:
+    - noun
+- id: indonesian-a2-358
+  level: A2
+  frequencyRank: 358
+  situation: food-dining
+  cardType: cloze
+  prompt: Kami ___ di restoran Padang.
+  answer: makan malam
+  explanation: Literally eat night.
+  lemma: makan malam
+  target: makan malam
+  sentence: Kami makan malam di restoran Padang.
+  sentenceTranslation: We had dinner at a Padang restaurant.
+  hint: (dinner)
+  grammarTags:
+    - verb
+- id: indonesian-a2-359
+  level: A2
+  frequencyRank: 359
+  situation: daily-routine
+  cardType: recognition
+  prompt: pembantu
+  answer: household helper
+  explanation: Asisten rumah tangga is more respectful.
+  lemma: pembantu
+  target: Pembantu
+  sentence: Pembantu kami pulang kampung.
+  sentenceTranslation: Our household helper went back to her village.
+  acceptedAnswers:
+    - maid
+  grammarTags:
+    - noun
+    - peN-
+- id: indonesian-a2-360
+  level: A2
+  frequencyRank: 360
+  situation: time-numbers
+  cardType: production
+  prompt: this time
+  answer: kali ini
+  explanation: Lain kali means another time.
+  lemma: kali ini
+  target: Kali ini
+  sentence: Kali ini saya yang bayar.
+  sentenceTranslation: This time I'm paying.
+  grammarTags:
+    - phrase
+    - time
+- id: indonesian-a2-361
+  level: A2
+  frequencyRank: 361
+  situation: daily-routine
+  cardType: recognition
+  prompt: mengingat
+  answer: to remember
+  explanation: Mengingatkan means to remind.
+  lemma: mengingat
+  target: mengingat
+  sentence: Dia sulit mengingat nomor telepon.
+  sentenceTranslation: He finds it hard to remember phone numbers.
+  acceptedAnswers:
+    - to recall
+    - remember
+    - recall
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-362
+  level: A2
+  frequencyRank: 362
+  situation: connectors
+  cardType: cloze
+  prompt: Dia mengirim uang ___ orang tuanya.
+  answer: kepada
+  explanation: Used for people as receivers.
+  lemma: kepada
+  target: kepada
+  sentence: Dia mengirim uang kepada orang tuanya.
+  sentenceTranslation: He sends money to his parents.
+  acceptedAnswers:
+    - ke
+    - pada
+  hint: (to)
+  grammarTags:
+    - preposition
+- id: indonesian-a2-363
+  level: A2
+  frequencyRank: 363
+  situation: travel
+  cardType: recognition
+  prompt: pemandangan
+  answer: view
+  explanation: From pandang, to gaze.
+  lemma: pemandangan
+  target: Pemandangan
+  sentence: Pemandangan dari gunung ini indah.
+  sentenceTranslation: The view from this mountain is beautiful.
+  acceptedAnswers:
+    - scenery
+  grammarTags:
+    - noun
+    - peN-an
+- id: indonesian-a2-364
+  level: A2
+  frequencyRank: 364
+  situation: shopping
+  cardType: production
+  prompt: shipping cost
+  answer: ongkos kirim
+  explanation: Online shops shorten it to ongkir.
+  lemma: ongkos kirim
+  target: ongkos kirim
+  sentence: Berapa ongkos kirim ke Medan?
+  sentenceTranslation: How much is the shipping cost to Medan?
+  acceptedAnswers:
+    - ongkir
+  grammarTags:
+    - noun
+- id: indonesian-a2-365
+  level: A2
+  frequencyRank: 365
+  situation: health-help
+  cardType: cloze
+  prompt: ___ darah ibu saya tinggi.
+  answer: Tekanan
+  explanation: From tekan, to press.
+  lemma: tekanan
+  target: Tekanan
+  sentence: Tekanan darah ibu saya tinggi.
+  sentenceTranslation: My mother's blood pressure is high.
+  hint: (pressure)
+  grammarTags:
+    - noun
+    - -an
+- id: indonesian-a2-366
+  level: A2
+  frequencyRank: 366
+  situation: opinions
+  cardType: recognition
+  prompt: enggan
+  answer: reluctant
+  explanation: More formal than malas or tidak mau.
+  lemma: enggan
+  target: enggan
+  sentence: Dia enggan bicara soal itu.
+  sentenceTranslation: He is reluctant to talk about that.
+  acceptedAnswers:
+    - unwilling
+  grammarTags:
+    - adjective
+- id: indonesian-a2-367
+  level: A2
+  frequencyRank: 367
+  situation: daily-routine
+  cardType: cloze
+  prompt: Saya ___ fotonya nanti malam.
+  answer: kirim
+  explanation: The full verb is mengirim.
+  lemma: kirim
+  target: kirim
+  sentence: Saya kirim fotonya nanti malam.
+  sentenceTranslation: I'll send the photo tonight.
+  acceptedAnswers:
+    - mengirim
+  hint: (to send)
+  grammarTags:
+    - verb
+- id: indonesian-a2-368
+  level: A2
+  frequencyRank: 368
+  situation: work-study
+  cardType: production
+  prompt: to fail
+  answer: gagal
+  explanation: The opposite is lulus or berhasil.
+  lemma: gagal
+  target: gagal
+  sentence: Dia gagal ujian dua kali.
+  sentenceTranslation: He failed the exam twice.
+  grammarTags:
+    - verb
+- id: indonesian-a2-369
+  level: A2
+  frequencyRank: 369
+  situation: time-numbers
+  cardType: recognition
+  prompt: sekitar
+  answer: around
+  explanation: Used for estimates and for nearby places.
+  lemma: sekitar
+  target: sekitar
+  sentence: Ada sekitar lima puluh orang di sana.
+  sentenceTranslation: There were about fifty people there.
+  acceptedAnswers:
+    - about
+  grammarTags:
+    - adverb
+- id: indonesian-a2-370
+  level: A2
+  frequencyRank: 370
+  situation: food-dining
+  cardType: cloze
+  prompt: Kami ___ minuman gratis dari kafe.
+  answer: dapat
+  explanation: Before a verb it means can.
+  lemma: dapat
+  target: dapat
+  sentence: Kami dapat minuman gratis dari kafe.
+  sentenceTranslation: We got free drinks from the cafe.
+  acceptedAnswers:
+    - dapet
+    - mendapat
+  hint: (to get)
+  grammarTags:
+    - verb
+- id: indonesian-a2-371
+  level: A2
+  frequencyRank: 371
+  situation: greetings
+  cardType: recognition
+  prompt: Sudah makan?
+  answer: have you eaten?
+  explanation: A caring way to greet, not always an invitation.
+  lemma: sudah makan
+  target: sudah makan
+  sentence: Hai, sudah makan siang belum?
+  sentenceTranslation: Hi, have you had lunch yet?
+  grammarTags:
+    - phrase
+    - question
+- id: indonesian-a2-372
+  level: A2
+  frequencyRank: 372
+  situation: daily-routine
+  cardType: production
+  prompt: soap
+  answer: sabun
+  explanation: Sabun cuci is detergent and sabun mandi is bath soap.
+  lemma: sabun
+  target: sabun
+  sentence: Cuci tangan pakai sabun.
+  sentenceTranslation: Wash your hands with soap.
+  grammarTags:
+    - noun
+- id: indonesian-a2-373
+  level: A2
+  frequencyRank: 373
+  situation: travel
+  cardType: cloze
+  prompt: Nenek tinggal di ___ kecil.
+  answer: desa
+  explanation: Kampung also means one's home town.
+  lemma: desa
+  target: desa
+  sentence: Nenek tinggal di desa kecil.
+  sentenceTranslation: Grandmother lives in a small village.
+  acceptedAnswers:
+    - kampung
+  hint: (village)
+  grammarTags:
+    - noun
+- id: indonesian-a2-374
+  level: A2
+  frequencyRank: 374
+  situation: connectors
+  cardType: recognition
+  prompt: justru
+  answer: precisely
+  explanation: Points out something contrary to expectation.
+  lemma: justru
+  target: justru
+  sentence: Itu justru yang saya cari.
+  sentenceTranslation: That is precisely what I'm looking for.
+  acceptedAnswers:
+    - on the contrary
+  grammarTags:
+    - adverb
+- id: indonesian-a2-375
+  level: A2
+  frequencyRank: 375
+  situation: daily-routine
+  cardType: cloze
+  prompt: Jangan lupa ___ gigi dulu.
+  answer: gosok
+  explanation: Literally to rub.
+  lemma: gosok
+  target: gosok
+  sentence: Jangan lupa gosok gigi dulu.
+  sentenceTranslation: Don't forget to brush your teeth first.
+  acceptedAnswers:
+    - menggosok
+    - sikat
+  hint: (to brush)
+  grammarTags:
+    - verb
+- id: indonesian-a2-376
+  level: A2
+  frequencyRank: 376
+  situation: opinions
+  cardType: production
+  prompt: loyal
+  answer: setia
+  explanation: Used for friends, partners and customers.
+  lemma: setia
+  target: setia
+  sentence: Anjing itu sangat setia.
+  sentenceTranslation: That dog is very loyal.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-377
+  level: A2
+  frequencyRank: 377
+  situation: health-help
+  cardType: recognition
+  prompt: buta
+  answer: blind
+  explanation: Buta warna means color blind.
+  lemma: buta
+  target: buta
+  sentence: Kakek itu buta sejak lahir.
+  sentenceTranslation: That old man has been blind since birth.
+  grammarTags:
+    - adjective
+- id: indonesian-a2-378
+  level: A2
+  frequencyRank: 378
+  situation: time-numbers
+  cardType: cloze
+  prompt: Kapan ___ kamu?
+  answer: ulang tahun
+  explanation: Literally repeat year.
+  lemma: ulang tahun
+  target: ulang tahun
+  sentence: Kapan ulang tahun kamu?
+  sentenceTranslation: When is your birthday?
+  hint: (birthday)
+  grammarTags:
+    - noun
+- id: indonesian-a2-379
+  level: A2
+  frequencyRank: 379
+  situation: work-study
+  cardType: recognition
+  prompt: mengirim
+  answer: to send
+  explanation: From kirim, with k dropping after meng-.
+  lemma: mengirim
+  target: mengirim
+  sentence: Saya lupa mengirim email itu.
+  sentenceTranslation: I forgot to send that email.
+  acceptedAnswers:
+    - send
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-380
+  level: A2
+  frequencyRank: 380
+  situation: food-dining
+  cardType: production
+  prompt: peanut
+  answer: kacang
+  explanation: Also a general word for beans and nuts.
+  lemma: kacang
+  target: kacang
+  sentence: Saus sate dibuat dari kacang.
+  sentenceTranslation: Satay sauce is made from peanuts.
+  grammarTags:
+    - noun
+- id: indonesian-a2-381
+  level: A2
+  frequencyRank: 381
+  situation: daily-routine
+  cardType: recognition
+  prompt: mengobrol
+  answer: to chat
+  explanation: Casual speech says ngobrol.
+  lemma: mengobrol
+  target: mengobrol
+  sentence: Mereka mengobrol sampai malam.
+  sentenceTranslation: They chatted until night.
+  acceptedAnswers:
+    - chat
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-382
+  level: A2
+  frequencyRank: 382
+  situation: connectors
+  cardType: cloze
+  prompt: Dia kaya, ___ tidak bahagia.
+  answer: namun
+  explanation: Mostly in writing and formal speech.
+  lemma: namun
+  target: namun
+  sentence: Dia kaya, namun tidak bahagia.
+  sentenceTranslation: He is rich, however he is not happy.
+  acceptedAnswers:
+    - tetapi
+    - tapi
+  hint: (however)
+  grammarTags:
+    - conjunction
+    - formal
+- id: indonesian-a2-383
+  level: A2
+  frequencyRank: 383
+  situation: travel
+  cardType: recognition
+  prompt: kecepatan
+  answer: speed
+  explanation: Ke- -an turns cepat into a noun.
+  lemma: kecepatan
+  target: Kecepatan
+  sentence: Kecepatan mobil itu terlalu tinggi.
+  sentenceTranslation: That car's speed is too high.
+  grammarTags:
+    - noun
+    - ke-an
+- id: indonesian-a2-384
+  level: A2
+  frequencyRank: 384
+  situation: health-help
+  cardType: production
+  prompt: health
+  answer: kesehatan
+  explanation: Ke- -an around sehat.
+  lemma: kesehatan
+  target: kesehatan
+  sentence: Merokok itu merusak kesehatan.
+  sentenceTranslation: Smoking damages your health.
+  grammarTags:
+    - noun
+    - ke-an
+- id: indonesian-a2-385
+  level: A2
+  frequencyRank: 385
+  situation: shopping
+  cardType: cloze
+  prompt: Kue ini paling ___ di toko kami.
+  answer: laku
+  explanation: Said of goods that sell easily.
+  lemma: laku
+  target: laku
+  sentence: Kue ini paling laku di toko kami.
+  sentenceTranslation: This cake sells best in our shop.
+  acceptedAnswers:
+    - laris
+  hint: (selling well)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-386
+  level: A2
+  frequencyRank: 386
+  situation: opinions
+  cardType: recognition
+  prompt: terkenal
+  answer: famous
+  explanation: From kenal, to know. Beken is slang.
+  lemma: terkenal
+  target: terkenal
+  sentence: Penyanyi itu terkenal di Asia.
+  sentenceTranslation: That singer is famous in Asia.
+  acceptedAnswers:
+    - well-known
+  grammarTags:
+    - adjective
+    - ter-
+- id: indonesian-a2-387
+  level: A2
+  frequencyRank: 387
+  situation: work-study
+  cardType: cloze
+  prompt: ___ kami terdiri dari enam orang.
+  answer: Tim
+  explanation: A loanword adapted to Indonesian spelling.
+  lemma: tim
+  target: Tim
+  sentence: Tim kami terdiri dari enam orang.
+  sentenceTranslation: Our team consists of six people.
+  hint: (group working together)
+  grammarTags:
+    - noun
+- id: indonesian-a2-388
+  level: A2
+  frequencyRank: 388
+  situation: time-numbers
+  cardType: production
+  prompt: for life
+  answer: seumur hidup
+  explanation: Se- plus umur plus hidup, one life span.
+  lemma: seumur hidup
+  target: seumur hidup
+  sentence: Mereka berteman seumur hidup.
+  sentenceTranslation: They have been friends for life.
+  hint: (one's whole lifetime)
+  grammarTags:
+    - phrase
+    - time
+- id: indonesian-a2-389
+  level: A2
+  frequencyRank: 389
+  situation: daily-routine
+  cardType: recognition
+  prompt: kabar
+  answer: news
+  explanation: Berita is news in the media.
+  lemma: kabar
+  target: kabar
+  sentence: Ada kabar baik dari kakak.
+  sentenceTranslation: There is good news from my older brother.
+  grammarTags:
+    - noun
+- id: indonesian-a2-390
+  level: A2
+  frequencyRank: 390
+  situation: food-dining
+  cardType: cloze
+  prompt: Daging ini banyak ___.
+  answer: lemak
+  explanation: Describes fat in food, not a person's build.
+  lemma: lemak
+  target: lemak
+  sentence: Daging ini banyak lemak.
+  sentenceTranslation: This meat has a lot of fat.
+  hint: (fat)
+  grammarTags:
+    - noun
+- id: indonesian-a2-391
+  level: A2
+  frequencyRank: 391
+  situation: greetings
+  cardType: recognition
+  prompt: Senang mendengarnya
+  answer: glad to hear it
+  explanation: The -nya refers to the news just heard.
+  lemma: senang mendengarnya
+  target: Senang mendengarnya
+  sentence: Kamu sembuh? Senang mendengarnya!
+  sentenceTranslation: You've recovered? Glad to hear it!
+  acceptedAnswers:
+    - happy to hear that
+  grammarTags:
+    - phrase
+- id: indonesian-a2-392
+  level: A2
+  frequencyRank: 392
+  situation: daily-routine
+  cardType: production
+  prompt: still
+  answer: tetap
+  explanation: Signals that something does not change despite events.
+  lemma: tetap
+  target: tetap
+  sentence: Dia tetap tinggal di Bandung.
+  sentenceTranslation: She still lives in Bandung.
+  hint: (unchanged)
+  grammarTags:
+    - adverb
+- id: indonesian-a2-393
+  level: A2
+  frequencyRank: 393
+  situation: travel
+  cardType: cloze
+  prompt: Banyak orang ___ tinggal di Bali.
+  answer: asing
+  explanation: Orang asing also means stranger.
+  lemma: asing
+  target: asing
+  sentence: Banyak orang asing tinggal di Bali.
+  sentenceTranslation: Many foreign people live in Bali.
+  hint: (foreign)
+  grammarTags:
+    - adjective
+- id: indonesian-a2-394
+  level: A2
+  frequencyRank: 394
+  situation: daily-routine
+  cardType: recognition
+  prompt: berbohong
+  answer: to lie
+  explanation: Casual speech uses bohong.
+  lemma: berbohong
+  target: berbohong
+  sentence: Jangan berbohong kepada orang tuamu.
+  sentenceTranslation: Don't lie to your parents.
+  acceptedAnswers:
+    - lie
+  grammarTags:
+    - verb
+    - ber-
+- id: indonesian-a2-395
+  level: A2
+  frequencyRank: 395
+  situation: connectors
+  cardType: cloze
+  prompt: ___ saja kamu boleh ikut.
+  answer: Tentu
+  explanation: Followed by saja in the common set phrase.
+  lemma: tentu
+  target: Tentu
+  sentence: Tentu saja kamu boleh ikut.
+  sentenceTranslation: Of course you can come along.
+  hint: (of course)
+  grammarTags:
+    - adverb
+- id: indonesian-a2-396
+  level: A2
+  frequencyRank: 396
+  situation: opinions
+  cardType: production
+  prompt: suggestion
+  answer: usul
+  explanation: Saran is closer to advice and works here too.
+  lemma: usul
+  target: usul
+  sentence: Saya punya usul untuk rapat besok.
+  sentenceTranslation: I have a suggestion for tomorrow's meeting.
+  acceptedAnswers:
+    - saran
+  grammarTags:
+    - noun
+- id: indonesian-a2-397
+  level: A2
+  frequencyRank: 397
+  situation: health-help
+  cardType: recognition
+  prompt: menolong
+  answer: to help
+  explanation: From tolong. Stronger than membantu in emergencies.
+  lemma: menolong
+  target: menolong
+  sentence: Dia suka menolong orang lain.
+  sentenceTranslation: She likes helping other people.
+  acceptedAnswers:
+    - help
+  grammarTags:
+    - verb
+    - meN-
+- id: indonesian-a2-398
+  level: A2
+  frequencyRank: 398
+  situation: time-numbers
+  cardType: cloze
+  prompt: Kami ke gereja setiap ___.
+  answer: hari Minggu
+  explanation: From Portuguese domingo.
+  lemma: hari minggu
+  target: hari Minggu
+  sentence: Kami ke gereja setiap hari Minggu.
+  sentenceTranslation: We go to church every Sunday.
+  acceptedAnswers:
+    - Minggu
+  hint: (Sunday)
+  grammarTags:
+    - noun
+    - day
+- id: indonesian-a2-399
+  level: A2
+  frequencyRank: 399
+  situation: work-study
+  cardType: recognition
+  prompt: peraturan
+  answer: rule
+  explanation: From atur, to arrange.
+  lemma: peraturan
+  target: Peraturan
+  sentence: Peraturan sekolah kami ketat.
+  sentenceTranslation: Our school rules are strict.
+  acceptedAnswers:
+    - regulation
+  grammarTags:
+    - noun
+    - per-an
+- id: indonesian-a2-400
+  level: A2
+  frequencyRank: 400
+  situation: food-dining
+  cardType: production
+  prompt: fork
+  answer: garpu
+  explanation: Held in the left hand to push food.
+  lemma: garpu
+  target: garpu
+  sentence: Saya butuh sendok dan garpu.
+  sentenceTranslation: I need a spoon and fork.
+  grammarTags:
+    - noun

@@ -1,0 +1,5373 @@
+- id: greek-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: Γεια σου
+  answer: hello
+  explanation: Used for both hello and goodbye with one person you know well.
+  lemma: Γεια σου
+  target: Γεια σου
+  sentence: Γεια σου, Μαρία, τι κάνεις;
+  sentenceTranslation: Hi Maria, how are you?
+  acceptedAnswers:
+    - hi
+    - bye
+  hint: (informal)
+  reading: Ya su
+  grammarTags:
+    - phrase
+- id: greek-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: connectors
+  cardType: recognition
+  prompt: Ναι
+  answer: "yes"
+  explanation: Sounds like no to English ears but it means yes.
+  lemma: Ναι
+  target: Ναι
+  sentence: Ναι, θέλω λίγο νερό.
+  sentenceTranslation: Yes, I want a little water.
+  reading: Ne
+  grammarTags:
+    - particle
+- id: greek-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: cloze
+  prompt: ___, κύριε Νίκο, τι κάνετε;
+  answer: Καλημέρα
+  explanation: Used from waking until about noon.
+  lemma: καλημέρα
+  target: Καλημέρα
+  sentence: Καλημέρα, κύριε Νίκο, τι κάνετε;
+  sentenceTranslation: Good morning, Mr Nikos, how are you?
+  hint: (good morning)
+  reading: Kaliméra, kírie Níko, ti kánete?
+  grammarTags:
+    - phrase
+- id: greek-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: connectors
+  cardType: cloze
+  prompt: ___, ευχαριστώ, δεν θέλω άλλο.
+  answer: Όχι
+  explanation: Stand-alone no. To negate a verb use δεν instead.
+  lemma: όχι
+  target: Όχι
+  sentence: Όχι, ευχαριστώ, δεν θέλω άλλο.
+  sentenceTranslation: No, thank you, I don't want any more.
+  hint: (no, opposite of yes)
+  reading: Óhi, efharistó, dhen thélo álo.
+  grammarTags:
+    - particle
+- id: greek-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: recognition
+  prompt: Ευχαριστώ
+  answer: thank you
+  explanation: Literally a verb meaning I thank. Add πολύ for very much.
+  lemma: Ευχαριστώ
+  target: Ευχαριστώ
+  sentence: Ευχαριστώ πολύ για τον καφέ.
+  sentenceTranslation: Thank you very much for the coffee.
+  acceptedAnswers:
+    - thanks
+  reading: Efharistó
+  grammarTags:
+    - phrase
+- id: greek-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: health-help
+  cardType: production
+  prompt: Help!
+  answer: Βοήθεια!
+  explanation: Shout this in an emergency. It is also the noun for help.
+  lemma: βοήθεια
+  target: Βοήθεια!
+  sentence: Βοήθεια! Κάποιος πήρε την τσάντα μου.
+  sentenceTranslation: Help! Someone took my bag.
+  reading: Voíthia!
+  grammarTags:
+    - phrase
+  acceptedAnswers:
+    - Βοήθεια
+- id: greek-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: greetings
+  cardType: production
+  prompt: please
+  answer: Παρακαλώ
+  explanation: The same word also means you are welcome.
+  lemma: Παρακαλώ
+  target: Παρακαλώ
+  sentence: Έναν καφέ, παρακαλώ, χωρίς ζάχαρη.
+  sentenceTranslation: A coffee, please, without sugar.
+  hint: (also means you're welcome)
+  reading: Parakaló
+  grammarTags:
+    - phrase
+- id: greek-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: health-help
+  cardType: recognition
+  prompt: Δεν καταλαβαίνω
+  answer: I don't understand
+  explanation: Δεν goes directly before the verb to make it negative.
+  lemma: Δεν καταλαβαίνω
+  target: Δεν καταλαβαίνω
+  sentence: Συγγνώμη, δεν καταλαβαίνω τι λέτε.
+  sentenceTranslation: Sorry, I don't understand what you are saying.
+  reading: Dhen katalavéno
+  grammarTags:
+    - phrase
+- id: greek-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: greetings
+  cardType: recognition
+  prompt: Συγγνώμη
+  answer: sorry
+  explanation: Works both to apologise and to get attention.
+  lemma: Συγγνώμη
+  target: Συγγνώμη
+  sentence: Συγγνώμη, πού είναι η τράπεζα;
+  sentenceTranslation: Excuse me, where is the bank?
+  acceptedAnswers:
+    - excuse me
+  reading: Singnómi
+  grammarTags:
+    - phrase
+- id: greek-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: health-help
+  cardType: cloze
+  prompt: Συγγνώμη, ___ αγγλικά ή γαλλικά;
+  answer: μιλάτε
+  explanation: The ending -άτε is the polite or plural you form.
+  lemma: μιλάω
+  target: μιλάτε
+  sentence: Συγγνώμη, μιλάτε αγγλικά ή γαλλικά;
+  sentenceTranslation: Excuse me, do you speak English or French?
+  hint: (do you speak, formal)
+  reading: Singnómi, miláte angliká í ghaliká?
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: greetings
+  cardType: recognition
+  prompt: Τι κάνεις;
+  answer: how are you?
+  explanation: Literally what are you doing. Use τι κάνετε to be polite.
+  lemma: Τι κάνεις
+  target: Τι κάνεις;
+  sentence: Γεια σου, Νίκο, τι κάνεις;
+  sentenceTranslation: Hi Nikos, how are you?
+  acceptedAnswers:
+    - how are you
+    - what are you doing?
+  hint: (informal)
+  reading: Ti kánis?
+  grammarTags:
+    - phrase
+- id: greek-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: travel
+  cardType: cloze
+  prompt: Συγγνώμη, ___ είναι το μετρό;
+  answer: πού
+  explanation: Question πού keeps its accent. Unaccented που means that or who.
+  lemma: πού
+  target: πού
+  sentence: Συγγνώμη, πού είναι το μετρό;
+  sentenceTranslation: Excuse me, where is the metro?
+  hint: (where)
+  reading: Singnómi, pú íne to metró?
+  grammarTags:
+    - adverb
+- id: greek-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: cloze
+  prompt: Είμαι πολύ ___, εσύ τι κάνεις;
+  answer: καλά
+  explanation: Adverb used with είμαι to say you are well.
+  lemma: καλά
+  target: καλά
+  sentence: Είμαι πολύ καλά, εσύ τι κάνεις;
+  sentenceTranslation: I am very well, how are you?
+  hint: (well/fine)
+  reading: Íme polí kalá, esí ti kánis?
+  grammarTags:
+    - adverb
+- id: greek-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: shopping
+  cardType: recognition
+  prompt: Πόσο κάνει;
+  answer: how much is it?
+  explanation: Κάνω here means to cost. Use πόσο κάνουν for several items.
+  lemma: Πόσο κάνει
+  target: Πόσο κάνει;
+  sentence: Πόσο κάνει αυτή η μπλούζα;
+  sentenceTranslation: How much is this blouse?
+  acceptedAnswers:
+    - how much does it cost?
+    - how much
+  reading: Póso káni?
+  grammarTags:
+    - phrase
+- id: greek-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: recognition
+  prompt: Με λένε Άννα
+  answer: my name is Anna
+  explanation: Literally they call me Anna. The usual way to give your name.
+  lemma: με λένε
+  target: Με λένε Άννα
+  sentence: Γεια σας, με λένε Άννα.
+  sentenceTranslation: Hello, my name is Anna.
+  acceptedAnswers:
+    - I'm called Anna
+  reading: Me léne Ána
+  grammarTags:
+    - phrase
+- id: greek-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: food-dining
+  cardType: production
+  prompt: The bill, please
+  answer: Τον λογαριασμό, παρακαλώ
+  explanation: Accusative because the verb I want is understood.
+  lemma: ο λογαριασμός, παρακαλώ
+  target: Τον λογαριασμό, παρακαλώ
+  sentence: Συγγνώμη, τον λογαριασμό, παρακαλώ.
+  sentenceTranslation: Excuse me, the bill, please.
+  reading: Ton loghariazmó, parakaló
+  grammarTags:
+    - phrase
+  acceptedAnswers:
+    - Τον λογαριασμό παρακαλώ
+    - Το λογαριασμό, παρακαλώ
+- id: greek-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: greetings
+  cardType: production
+  prompt: What's your name?
+  answer: Πώς σε λένε;
+  explanation: Literally how do they call you. The polite form is πώς σας λένε.
+  lemma: Πώς σε λένε
+  target: Πώς σε λένε;
+  sentence: Γεια! Εσένα πώς σε λένε;
+  sentenceTranslation: Hi! What's your name?
+  acceptedAnswers:
+    - Πώς σε λένε
+    - Πώς λέγεσαι;
+  hint: (informal)
+  reading: Pós se léne?
+  grammarTags:
+    - phrase
+- id: greek-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: food-dining
+  cardType: recognition
+  prompt: Θα ήθελα
+  answer: I would like
+  explanation: More polite than θέλω when ordering.
+  lemma: Θα ήθελα
+  target: Θα ήθελα
+  sentence: Θα ήθελα ένα ποτήρι νερό.
+  sentenceTranslation: I would like a glass of water.
+  acceptedAnswers:
+    - I'd like
+  reading: Tha íthela
+  grammarTags:
+    - phrase
+- id: greek-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: greetings
+  cardType: recognition
+  prompt: Χαίρω πολύ
+  answer: nice to meet you
+  explanation: A fixed phrase for first meetings.
+  lemma: Χαίρω πολύ
+  target: Χαίρω πολύ
+  sentence: Χαίρω πολύ, κυρία Ελένη.
+  sentenceTranslation: Pleased to meet you, Mrs Eleni.
+  acceptedAnswers:
+    - pleased to meet you
+  reading: Héro polí
+  grammarTags:
+    - phrase
+- id: greek-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ έναν καφέ με γάλα.
+  answer: Θέλω
+  explanation: Verbs in -ω show the subject I, so εγώ is not needed.
+  lemma: θέλω
+  target: Θέλω
+  sentence: Θέλω έναν καφέ με γάλα.
+  sentenceTranslation: I want a coffee with milk.
+  hint: (I want)
+  reading: Thélo énan kafé me ghála.
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: recognition
+  prompt: Καλησπέρα
+  answer: good evening
+  explanation: A greeting for the afternoon and evening on arrival.
+  lemma: Καλησπέρα
+  target: Καλησπέρα
+  sentence: Καλησπέρα σας, έχετε ένα τραπέζι;
+  sentenceTranslation: Good evening, do you have a table?
+  acceptedAnswers:
+    - good afternoon
+  reading: Kalispéra
+  grammarTags:
+    - phrase
+- id: greek-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: connectors
+  cardType: recognition
+  prompt: Εντάξει
+  answer: okay
+  explanation: Shows agreement or that all is well.
+  lemma: Εντάξει
+  target: Εντάξει
+  sentence: Εντάξει, πάμε στο σπίτι.
+  sentenceTranslation: OK, let's go home.
+  acceptedAnswers:
+    - OK
+    - all right
+  reading: Endáxi
+  grammarTags:
+    - phrase
+- id: greek-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: greetings
+  cardType: cloze
+  prompt: ___, παιδιά, τα λέμε αύριο.
+  answer: Καληνύχτα
+  explanation: Only said when leaving or going to bed.
+  lemma: καληνύχτα
+  target: Καληνύχτα
+  sentence: Καληνύχτα, παιδιά, τα λέμε αύριο.
+  sentenceTranslation: Good night, guys, talk tomorrow.
+  hint: (good night)
+  reading: Kaliníhta, pedhyá, ta léme ávrio.
+  grammarTags:
+    - phrase
+- id: greek-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: health-help
+  cardType: cloze
+  prompt: Συγγνώμη, ___ πού είναι.
+  answer: δεν ξέρω
+  explanation: Δεν plus ξέρω. A very frequent spoken chunk.
+  lemma: δεν ξέρω
+  target: δεν ξέρω
+  sentence: Συγγνώμη, δεν ξέρω πού είναι.
+  sentenceTranslation: Sorry, I don't know where it is.
+  hint: (I don't know, two words)
+  reading: Singnómi, dhen xéro pú íne.
+  grammarTags:
+    - phrase
+- id: greek-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: greetings
+  cardType: recognition
+  prompt: Αντίο
+  answer: goodbye
+  explanation: More final than γεια. Friends usually just say γεια.
+  lemma: Αντίο
+  target: Αντίο
+  sentence: Αντίο, Ελένη, και καλό ταξίδι.
+  sentenceTranslation: Goodbye, Eleni, and have a good trip.
+  acceptedAnswers:
+    - bye
+  reading: Adío
+  grammarTags:
+    - phrase
+- id: greek-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: health-help
+  cardType: recognition
+  prompt: Μπορείτε να με βοηθήσετε;
+  answer: can you help me?
+  explanation: Με comes before the verb after να.
+  lemma: Μπορείτε να με βοηθήσετε
+  target: Μπορείτε να με βοηθήσετε;
+  sentence: Συγγνώμη, μπορείτε να με βοηθήσετε;
+  sentenceTranslation: Excuse me, can you help me?
+  acceptedAnswers:
+    - could you help me?
+  hint: (formal)
+  reading: Boríte na me voithísete?
+  grammarTags:
+    - phrase
+- id: greek-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: production
+  prompt: See you / talk to you later
+  answer: Τα λέμε
+  explanation: Literally we say them. A very common casual goodbye.
+  lemma: Τα λέμε
+  target: Τα λέμε
+  sentence: Εντάξει, Νίκο, τα λέμε αύριο.
+  sentenceTranslation: OK, Nikos, see you tomorrow.
+  acceptedAnswers:
+    - Τα λέμε αργότερα
+  hint: (casual)
+  reading: Ta léme
+  grammarTags:
+    - phrase
+- id: greek-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: health-help
+  cardType: production
+  prompt: More slowly, please
+  answer: Πιο αργά, παρακαλώ
+  explanation: Πιο before an adverb makes the comparative.
+  lemma: Πιο αργά, παρακαλώ
+  target: Πιο αργά, παρακαλώ
+  sentence: Μιλάτε πιο αργά, παρακαλώ;
+  sentenceTranslation: Could you speak more slowly, please?
+  reading: Pyo arghá, parakaló
+  grammarTags:
+    - phrase
+- id: greek-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: travel
+  cardType: recognition
+  prompt: Πού είναι η τουαλέτα;
+  answer: where is the toilet?
+  explanation: Swap in any place after είναι to ask for directions.
+  lemma: Πού είναι η τουαλέτα
+  target: Πού είναι η τουαλέτα;
+  sentence: Συγγνώμη, πού είναι η τουαλέτα;
+  sentenceTranslation: Excuse me, where is the toilet?
+  acceptedAnswers:
+    - where is the bathroom?
+    - where's the restroom?
+  reading: Pú íne i tualéta?
+  grammarTags:
+    - phrase
+- id: greek-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: time-numbers
+  cardType: cloze
+  prompt: Συγγνώμη, ___ είναι τώρα;
+  answer: τι ώρα
+  explanation: Literally what hour.
+  lemma: τι ώρα
+  target: τι ώρα
+  sentence: Συγγνώμη, τι ώρα είναι τώρα;
+  sentenceTranslation: Excuse me, what time is it now?
+  hint: (what time, two words)
+  reading: Singnómi, ti óra íne tóra?
+  grammarTags:
+    - phrase
+- id: greek-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: travel
+  cardType: recognition
+  prompt: Είμαι από την Αγγλία
+  answer: I am from England
+  explanation: Από takes the accusative, so η Αγγλία becomes την Αγγλία.
+  lemma: Είμαι από την Αγγλία
+  target: Είμαι από την Αγγλία
+  sentence: Με λένε Τομ, είμαι από την Αγγλία.
+  sentenceTranslation: My name is Tom, I am from England.
+  acceptedAnswers:
+    - I'm from England
+  reading: Íme apó tin Anglía
+  grammarTags:
+    - phrase
+- id: greek-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: greetings
+  cardType: recognition
+  prompt: Δεν πειράζει
+  answer: it doesn't matter
+  explanation: A friendly reply to συγγνώμη.
+  lemma: Δεν πειράζει
+  target: Δεν πειράζει
+  sentence: Δεν πειράζει, έχουμε χρόνο.
+  sentenceTranslation: It doesn't matter, we have time.
+  acceptedAnswers:
+    - never mind
+    - it's okay
+  reading: Dhen pirázi
+  grammarTags:
+    - phrase
+- id: greek-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: travel
+  cardType: cloze
+  prompt: Εσείς ___ είστε, κυρία Άννα;
+  answer: από πού
+  explanation: Από comes first in the question.
+  lemma: από πού
+  target: από πού
+  sentence: Εσείς από πού είστε, κυρία Άννα;
+  sentenceTranslation: Where are you from, Mrs Anna?
+  hint: (where from, two words)
+  reading: Esís apó pú íste, kiría Ána?
+  grammarTags:
+    - phrase
+- id: greek-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: greetings
+  cardType: production
+  prompt: Cheers!
+  answer: Στην υγειά μας!
+  explanation: Literally to our health. Γεια μας is the short form.
+  lemma: Στην υγειά μας
+  target: Στην υγειά μας!
+  sentence: Στην υγειά μας, και χρόνια πολλά!
+  sentenceTranslation: Cheers, and many happy returns!
+  acceptedAnswers:
+    - Στην υγειά μας
+    - Γεια μας!
+    - Γεια μας
+    - Στην υγειά σας
+  hint: (toast, to our health)
+  reading: Stin iyá mas!
+  grammarTags:
+    - phrase
+- id: greek-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: travel
+  cardType: production
+  prompt: Let's go!
+  answer: Πάμε!
+  explanation: Also means we go. Tone makes it a suggestion.
+  lemma: πηγαίνω
+  target: Πάμε!
+  sentence: Είμαι έτοιμη, πάμε στην παραλία!
+  sentenceTranslation: I'm ready, let's go to the beach!
+  acceptedAnswers:
+    - Πάμε
+  reading: Páme!
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: greetings
+  cardType: recognition
+  prompt: Χρόνια πολλά
+  answer: happy birthday
+  explanation: Said on birthdays, name days and holidays. Literally many years.
+  lemma: Χρόνια πολλά
+  target: Χρόνια πολλά
+  sentence: Χρόνια πολλά, Γιώργο, για τη γιορτή σου!
+  sentenceTranslation: Best wishes for your name day, Giorgos!
+  acceptedAnswers:
+    - many happy returns
+    - best wishes
+  reading: Hrónia polá
+  grammarTags:
+    - phrase
+- id: greek-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: opinions
+  cardType: recognition
+  prompt: Μου αρέσει
+  answer: I like it
+  explanation: Literally it pleases me. The thing liked is the subject.
+  lemma: Μου αρέσει
+  target: Μου αρέσει
+  sentence: Μου αρέσει πολύ η Ελλάδα.
+  sentenceTranslation: I like Greece very much.
+  acceptedAnswers:
+    - I like
+  reading: Mu arési
+  grammarTags:
+    - phrase
+- id: greek-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: greetings
+  cardType: cloze
+  prompt: ___ στο σπίτι μας, Άννα.
+  answer: Καλώς ήρθες
+  explanation: The usual reply is καλώς σας βρήκα.
+  lemma: καλώς ήρθες
+  target: Καλώς ήρθες
+  sentence: Καλώς ήρθες στο σπίτι μας, Άννα.
+  sentenceTranslation: Welcome to our home, Anna.
+  acceptedAnswers:
+    - Καλώς όρισες
+  hint: (welcome, to one friend)
+  reading: Kalós írthes sto spíti mas, Ána.
+  grammarTags:
+    - phrase
+- id: greek-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: opinions
+  cardType: cloze
+  prompt: ___, μπορείς να έρθεις μαζί μας.
+  answer: Βέβαια
+  explanation: A warm way to say yes.
+  lemma: βέβαια
+  target: Βέβαια
+  sentence: Βέβαια, μπορείς να έρθεις μαζί μας.
+  sentenceTranslation: Of course, you can come with us.
+  acceptedAnswers:
+    - Φυσικά
+    - Βεβαίως
+  hint: (of course)
+  reading: Vévea, borís na érthis mazí mas.
+  grammarTags:
+    - adverb
+- id: greek-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: greetings
+  cardType: recognition
+  prompt: Καλή όρεξη
+  answer: enjoy your meal
+  explanation: Said before people start eating. Literally good appetite.
+  lemma: Καλή όρεξη
+  target: Καλή όρεξη
+  sentence: Καλή όρεξη σε όλη την παρέα!
+  sentenceTranslation: Enjoy your meal, everyone!
+  acceptedAnswers:
+    - bon appetit
+  reading: Kalí órexi
+  grammarTags:
+    - phrase
+- id: greek-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: connectors
+  cardType: recognition
+  prompt: και
+  answer: and
+  explanation: Often becomes κι before a vowel.
+  lemma: και
+  target: και
+  sentence: Θέλω ψωμί και τυρί.
+  sentenceTranslation: I want bread and cheese.
+  reading: ke
+  grammarTags:
+    - conjunction
+- id: greek-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: daily-routine
+  cardType: cloze
+  prompt: Σήμερα ___ στο σπίτι.
+  answer: είμαι
+  explanation: The verb to be is irregular. Learn είμαι, είσαι, είναι.
+  lemma: είμαι
+  target: είμαι
+  sentence: Σήμερα είμαι στο σπίτι.
+  sentenceTranslation: Today I am at home.
+  hint: (I am)
+  reading: Símera íme sto spíti.
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: food-dining
+  cardType: recognition
+  prompt: το νερό
+  answer: the water
+  explanation: Tap water is usually brought free in tavernas.
+  lemma: νερό
+  target: το νερό
+  sentence: Το νερό είναι πολύ κρύο.
+  sentenceTranslation: The water is very cold.
+  acceptedAnswers:
+    - water
+  reading: to neró
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: daily-routine
+  cardType: recognition
+  prompt: έχω
+  answer: I have
+  explanation: Also used for age and appointments.
+  lemma: έχω
+  target: έχω
+  sentence: Έχω δύο αδέρφια στην Αθήνα.
+  sentenceTranslation: I have two siblings in Athens.
+  reading: ého
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: connectors
+  cardType: cloze
+  prompt: Θέλω να έρθω, ___ δεν μπορώ.
+  answer: αλλά
+  explanation: Joins two contrasting ideas.
+  lemma: αλλά
+  target: αλλά
+  sentence: Θέλω να έρθω, αλλά δεν μπορώ.
+  sentenceTranslation: I want to come, but I can't.
+  acceptedAnswers:
+    - όμως
+    - μα
+  hint: (but)
+  reading: Thélo na értho, alá dhen boró.
+  grammarTags:
+    - conjunction
+- id: greek-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: daily-routine
+  cardType: production
+  prompt: the house / home
+  answer: το σπίτι
+  explanation: Στο σπίτι means at home.
+  lemma: σπίτι
+  target: το σπίτι
+  sentence: Το σπίτι μας είναι μικρό.
+  sentenceTranslation: Our house is small.
+  acceptedAnswers:
+    - σπίτι
+  reading: to spíti
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: time-numbers
+  cardType: recognition
+  prompt: σήμερα
+  answer: today
+  explanation: Often starts the sentence. Tomorrow is αύριο.
+  lemma: σήμερα
+  target: σήμερα
+  sentence: Σήμερα δεν έχω δουλειά.
+  sentenceTranslation: Today I don't have work.
+  reading: símera
+  grammarTags:
+    - adverb
+- id: greek-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: daily-routine
+  cardType: recognition
+  prompt: ο άνθρωπος
+  answer: the person
+  explanation: Masculine in grammar even when it means people in general.
+  lemma: άνθρωπος
+  target: ο άνθρωπος
+  sentence: Ο άνθρωπος αυτός είναι γιατρός.
+  sentenceTranslation: This person is a doctor.
+  acceptedAnswers:
+    - the human
+    - the man
+    - person
+    - human
+    - man
+  reading: o ánthropos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: travel
+  cardType: recognition
+  prompt: εδώ
+  answer: here
+  explanation: The opposite is εκεί.
+  lemma: εδώ
+  target: εδώ
+  sentence: Μένω εδώ με τη γυναίκα μου.
+  sentenceTranslation: I live here with my wife.
+  reading: edhó
+  grammarTags:
+    - adverb
+- id: greek-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: daily-routine
+  cardType: production
+  prompt: I do / I make
+  answer: κάνω
+  explanation: One verb covers both do and make.
+  lemma: κάνω
+  target: κάνω
+  sentence: Τι κάνω τώρα; Διαβάζω ένα βιβλίο.
+  sentenceTranslation: What am I doing now? I'm reading a book.
+  acceptedAnswers:
+    - φτιάχνω
+  reading: káno
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: travel
+  cardType: cloze
+  prompt: Το ξενοδοχείο είναι ___, στη γωνία.
+  answer: εκεί
+  explanation: The opposite is εδώ.
+  lemma: εκεί
+  target: εκεί
+  sentence: Το ξενοδοχείο είναι εκεί, στη γωνία.
+  sentenceTranslation: The hotel is there, on the corner.
+  hint: (there, opposite of here)
+  reading: To xenodhohío íne ekí, sti ghonía.
+  grammarTags:
+    - adverb
+- id: greek-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: daily-routine
+  cardType: cloze
+  prompt: Κάθε πρωί ___ στη δουλειά.
+  answer: πηγαίνω
+  explanation: The short form πάω is equally common in speech.
+  lemma: πηγαίνω
+  target: πηγαίνω
+  sentence: Κάθε πρωί πηγαίνω στη δουλειά.
+  sentenceTranslation: Every morning I go to work.
+  acceptedAnswers:
+    - πάω
+  hint: (I go / I am going)
+  reading: Káthe proí piyéno sti dhulyá.
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: opinions
+  cardType: recognition
+  prompt: καλός
+  answer: good
+  explanation: Changes with gender. Καλός, καλή, καλό.
+  lemma: καλός
+  target: καλός
+  sentence: Ο Νίκος είναι καλός φίλος.
+  sentenceTranslation: Nikos is a good friend.
+  hint: (masculine)
+  reading: kalós
+  grammarTags:
+    - adjective
+- id: greek-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: connectors
+  cardType: recognition
+  prompt: τι
+  answer: what
+  explanation: Never takes an accent, even as a question word.
+  lemma: τι
+  target: τι
+  sentence: Τι θέλεις να φας;
+  sentenceTranslation: What do you want to eat?
+  reading: ti
+  grammarTags:
+    - pronoun
+- id: greek-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: opinions
+  cardType: production
+  prompt: big
+  answer: μεγάλος
+  explanation: Also means old when talking about people.
+  lemma: μεγάλος
+  target: μεγάλος
+  sentence: Αυτός ο δρόμος είναι πολύ μεγάλος.
+  sentenceTranslation: This road is very big.
+  hint: (masculine form)
+  reading: meghálos
+  grammarTags:
+    - adjective
+- id: greek-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: time-numbers
+  cardType: cloze
+  prompt: Θα ήθελα ___ καφέδες, παρακαλώ.
+  answer: δύο
+  explanation: Δύο never changes for gender. You may also hear δυο.
+  lemma: δύο
+  target: δύο
+  sentence: Θα ήθελα δύο καφέδες, παρακαλώ.
+  sentenceTranslation: I would like two coffees, please.
+  acceptedAnswers:
+    - δυο
+  hint: (two)
+  reading: Tha íthela dhío kafédhes, parakaló.
+  grammarTags:
+    - numeral
+- id: greek-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: daily-routine
+  cardType: recognition
+  prompt: η μητέρα
+  answer: the mother
+  explanation: Μαμά is the everyday word for mum.
+  lemma: μητέρα
+  target: η μητέρα
+  sentence: Η μητέρα μου μένει στην Πάτρα.
+  sentenceTranslation: My mother lives in Patra.
+  acceptedAnswers:
+    - mother
+  reading: i mitéra
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: work-study
+  cardType: cloze
+  prompt: Η ___ μου είναι εύκολη.
+  answer: δουλειά
+  explanation: Everyday word for work. Εργασία is more formal.
+  lemma: δουλειά
+  target: δουλειά
+  sentence: Η δουλειά μου είναι εύκολη.
+  sentenceTranslation: My job is easy.
+  acceptedAnswers:
+    - εργασία
+  hint: (work / job)
+  reading: I dhulyá mu íne éfkoli.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: daily-routine
+  cardType: production
+  prompt: the father
+  answer: ο πατέρας
+  explanation: Μπαμπάς is the everyday word for dad.
+  lemma: πατέρας
+  target: ο πατέρας
+  sentence: Ο πατέρας μου είναι δάσκαλος.
+  sentenceTranslation: My father is a teacher.
+  acceptedAnswers:
+    - πατέρας
+  reading: o patéras
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: connectors
+  cardType: recognition
+  prompt: πολύ
+  answer: very
+  explanation: Never changes when it means very.
+  lemma: πολύ
+  target: πολύ
+  sentence: Σήμερα κάνει πολύ κρύο.
+  sentenceTranslation: It's very cold today.
+  acceptedAnswers:
+    - a lot
+    - much
+  reading: polí
+  grammarTags:
+    - adverb
+- id: greek-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: daily-routine
+  cardType: recognition
+  prompt: το παιδί
+  answer: the child
+  explanation: Neuter even for a boy or a girl. The plural is τα παιδιά.
+  lemma: παιδί
+  target: το παιδί
+  sentence: Το παιδί παίζει στον κήπο.
+  sentenceTranslation: The child is playing in the garden.
+  acceptedAnswers:
+    - the kid
+    - child
+    - kid
+  reading: to pedhí
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: time-numbers
+  cardType: cloze
+  prompt: Δεν μπορώ ___, έχω μάθημα.
+  answer: τώρα
+  explanation: Time words can move freely in the sentence.
+  lemma: τώρα
+  target: τώρα
+  sentence: Δεν μπορώ τώρα, έχω μάθημα.
+  sentenceTranslation: I can't now, I have a lesson.
+  hint: (now)
+  reading: Dhen boró tóra, ého máthima.
+  grammarTags:
+    - adverb
+- id: greek-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: greetings
+  cardType: recognition
+  prompt: ο φίλος
+  answer: the friend
+  explanation: A female friend is η φίλη.
+  lemma: φίλος
+  target: ο φίλος
+  sentence: Ο φίλος μου μιλάει ελληνικά.
+  sentenceTranslation: My friend speaks Greek.
+  acceptedAnswers:
+    - the boyfriend
+    - friend
+    - boyfriend
+  hint: (male)
+  reading: o fílos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: travel
+  cardType: production
+  prompt: the road / street
+  answer: ο δρόμος
+  explanation: Accusative is τον δρόμο.
+  lemma: δρόμος
+  target: ο δρόμος
+  sentence: Ο δρόμος για τη θάλασσα είναι εδώ.
+  sentenceTranslation: The road to the sea is here.
+  acceptedAnswers:
+    - δρόμος
+  reading: o dhrómos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: connectors
+  cardType: cloze
+  prompt: Πίνω τον καφέ ___ γάλα.
+  answer: με
+  explanation: Followed by the accusative.
+  lemma: με
+  target: με
+  sentence: Πίνω τον καφέ με γάλα.
+  sentenceTranslation: I drink coffee with milk.
+  hint: (with)
+  reading: Píno ton kafé me ghála.
+  grammarTags:
+    - preposition
+- id: greek-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: travel
+  cardType: recognition
+  prompt: η θάλασσα
+  answer: the sea
+  explanation: Feminine nouns in -α add -ς in the genitive.
+  lemma: θάλασσα
+  target: η θάλασσα
+  sentence: Η θάλασσα είναι ζεστή το καλοκαίρι.
+  sentenceTranslation: The sea is warm in summer.
+  acceptedAnswers:
+    - sea
+  reading: i thálasa
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: connectors
+  cardType: recognition
+  prompt: χωρίς
+  answer: without
+  explanation: The opposite of με. Takes the accusative.
+  lemma: χωρίς
+  target: χωρίς
+  sentence: Πίνω τον καφέ χωρίς ζάχαρη.
+  sentenceTranslation: I drink coffee without sugar.
+  reading: horís
+  grammarTags:
+    - preposition
+- id: greek-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: food-dining
+  cardType: production
+  prompt: the bread
+  answer: το ψωμί
+  explanation: Bakeries are called φούρνος.
+  lemma: ψωμί
+  target: το ψωμί
+  sentence: Το ψωμί είναι στο τραπέζι.
+  sentenceTranslation: The bread is on the table.
+  acceptedAnswers:
+    - ψωμί
+  reading: to psomí
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: daily-routine
+  cardType: recognition
+  prompt: λέω
+  answer: I say
+  explanation: Irregular in the present. Λέω, λες, λέει.
+  lemma: λέω
+  target: λέω
+  sentence: Δεν λέω τίποτα σε κανέναν.
+  sentenceTranslation: I don't say anything to anyone.
+  acceptedAnswers:
+    - I tell
+  reading: léo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: food-dining
+  cardType: cloze
+  prompt: Το πρωί ___ ψωμί με μέλι.
+  answer: τρώω
+  explanation: Irregular in the present. Τρώω, τρως, τρώει.
+  lemma: τρώω
+  target: τρώω
+  sentence: Το πρωί τρώω ψωμί με μέλι.
+  sentenceTranslation: In the morning I eat bread with honey.
+  hint: (I eat / I am eating)
+  reading: To proí tróo psomí me méli.
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: time-numbers
+  cardType: cloze
+  prompt: Έχω μόνο ___ εισιτήριο.
+  answer: ένα
+  explanation: Changes with gender. Ένας, μία, ένα.
+  lemma: ένας
+  target: ένα
+  sentence: Έχω μόνο ένα εισιτήριο.
+  sentenceTranslation: I have only one ticket.
+  hint: (one, neuter)
+  reading: Ého móno éna isitírio.
+  grammarTags:
+    - numeral
+- id: greek-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: food-dining
+  cardType: recognition
+  prompt: πίνω
+  answer: I drink
+  explanation: The past is ήπια.
+  lemma: πίνω
+  target: πίνω
+  sentence: Πίνω δύο καφέδες την ημέρα.
+  sentenceTranslation: I drink two coffees a day.
+  reading: píno
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: time-numbers
+  cardType: recognition
+  prompt: τρία
+  answer: three
+  explanation: Use τρεις with masculine and feminine nouns.
+  lemma: τρία
+  target: τρία
+  sentence: Έχω τρία παιδιά και έναν σκύλο.
+  sentenceTranslation: I have three children and a dog.
+  hint: (neuter)
+  reading: tría
+  grammarTags:
+    - numeral
+- id: greek-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: daily-routine
+  cardType: recognition
+  prompt: η γυναίκα
+  answer: the woman
+  explanation: With a possessive it usually means wife.
+  lemma: γυναίκα
+  target: η γυναίκα
+  sentence: Η γυναίκα του είναι από την Κρήτη.
+  sentenceTranslation: His wife is from Crete.
+  acceptedAnswers:
+    - the wife
+    - woman
+    - wife
+  reading: i yinéka
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: time-numbers
+  cardType: production
+  prompt: five
+  answer: πέντε
+  explanation: Same form for every gender.
+  lemma: πέντε
+  target: πέντε
+  sentence: Το λεωφορείο φεύγει σε πέντε λεπτά.
+  sentenceTranslation: The bus leaves in five minutes.
+  reading: pénde
+  grammarTags:
+    - numeral
+- id: greek-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: daily-routine
+  cardType: production
+  prompt: the man / husband
+  answer: ο άντρας
+  explanation: The spelling άνδρας is more formal.
+  lemma: άντρας
+  target: ο άντρας
+  sentence: Ο άντρας της δουλεύει στην τράπεζα.
+  sentenceTranslation: Her husband works at the bank.
+  acceptedAnswers:
+    - ο άνδρας
+    - άντρας
+  reading: o ándras
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: time-numbers
+  cardType: recognition
+  prompt: δέκα
+  answer: ten
+  explanation: The base for numbers from thirteen to nineteen.
+  lemma: δέκα
+  target: δέκα
+  sentence: Η μπλούζα κάνει δέκα ευρώ.
+  sentenceTranslation: The blouse costs ten euros.
+  reading: dhéka
+  grammarTags:
+    - numeral
+- id: greek-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: daily-routine
+  cardType: recognition
+  prompt: μένω
+  answer: I live
+  explanation: Used for living at an address and for staying in a hotel.
+  lemma: μένω
+  target: μένω
+  sentence: Μένω σε ένα μικρό διαμέρισμα.
+  sentenceTranslation: I live in a small flat.
+  acceptedAnswers:
+    - I stay
+  reading: méno
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: time-numbers
+  cardType: cloze
+  prompt: Θα σε δω ___ το πρωί.
+  answer: αύριο
+  explanation: Αυ sounds like av before a voiced sound.
+  lemma: αύριο
+  target: αύριο
+  sentence: Θα σε δω αύριο το πρωί.
+  sentenceTranslation: I'll see you tomorrow morning.
+  hint: (tomorrow)
+  reading: Tha se dho ávrio to proí.
+  grammarTags:
+    - adverb
+- id: greek-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: daily-routine
+  cardType: cloze
+  prompt: Το βράδυ ___ στις έντεκα.
+  answer: κοιμάμαι
+  explanation: Ends in -μαι like many verbs of personal state.
+  lemma: κοιμάμαι
+  target: κοιμάμαι
+  sentence: Το βράδυ κοιμάμαι στις έντεκα.
+  sentenceTranslation: At night I sleep at eleven.
+  acceptedAnswers:
+    - κοιμούμαι
+  hint: (I sleep)
+  reading: To vrádhi kimáme stis éndeka.
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: opinions
+  cardType: recognition
+  prompt: μικρός
+  answer: small
+  explanation: The opposite is μεγάλος.
+  lemma: μικρός
+  target: μικρός
+  sentence: Ο αδερφός μου είναι ακόμα μικρός.
+  sentenceTranslation: My brother is still young.
+  acceptedAnswers:
+    - little
+    - young
+  hint: (masculine)
+  reading: mikrós
+  grammarTags:
+    - adjective
+- id: greek-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: food-dining
+  cardType: cloze
+  prompt: Πού πίνεις ___ σου;
+  answer: τον καφέ
+  explanation: Masculine nouns drop the final -ς in the accusative.
+  lemma: καφές
+  target: τον καφέ
+  sentence: Πού πίνεις τον καφέ σου;
+  sentenceTranslation: Where do you drink your coffee?
+  hint: (the coffee, object form)
+  reading: Pú pínis ton kafé su?
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+- id: greek-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: shopping
+  cardType: production
+  prompt: money
+  answer: τα λεφτά
+  explanation: Everyday plural word. Χρήματα is more formal.
+  lemma: λεφτά
+  target: τα λεφτά
+  sentence: Δεν έχω λεφτά μαζί μου.
+  sentenceTranslation: I don't have money with me.
+  acceptedAnswers:
+    - τα χρήματα
+    - χρήματα
+    - λεφτά
+  hint: (plural, everyday word)
+  reading: ta leftá
+  grammarTags:
+    - noun
+    - neuter
+    - plural
+- id: greek-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: food-dining
+  cardType: recognition
+  prompt: το φαγητό
+  answer: the food
+  explanation: Also used for a meal in general.
+  lemma: φαγητό
+  target: το φαγητό
+  sentence: Το φαγητό εδώ είναι πολύ καλό.
+  sentenceTranslation: The food here is very good.
+  acceptedAnswers:
+    - the meal
+    - food
+    - meal
+  reading: to fayitó
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: shopping
+  cardType: recognition
+  prompt: το μαγαζί
+  answer: the shop
+  explanation: Everyday word. Κατάστημα is used on signs.
+  lemma: μαγαζί
+  target: το μαγαζί
+  sentence: Το μαγαζί κλείνει στις εννέα.
+  sentenceTranslation: The shop closes at nine.
+  acceptedAnswers:
+    - the store
+    - shop
+    - store
+  reading: to maghazí
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: travel
+  cardType: production
+  prompt: the airport
+  answer: το αεροδρόμιο
+  explanation: Built from αέρας, air, and δρόμος, road.
+  lemma: αεροδρόμιο
+  target: το αεροδρόμιο
+  sentence: Το αεροδρόμιο είναι μακριά από εδώ.
+  sentenceTranslation: The airport is far from here.
+  acceptedAnswers:
+    - αεροδρόμιο
+  reading: to aerodhrómio
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: shopping
+  cardType: cloze
+  prompt: Το φαρμακείο είναι ___ τώρα;
+  answer: ανοιχτό
+  explanation: Neuter to match το φαρμακείο.
+  lemma: ανοιχτός
+  target: ανοιχτό
+  sentence: Το φαρμακείο είναι ανοιχτό τώρα;
+  sentenceTranslation: Is the pharmacy open now?
+  acceptedAnswers:
+    - ανοικτό
+  hint: (open, neuter)
+  reading: To farmakío íne anihtó tóra?
+  grammarTags:
+    - adjective
+- id: greek-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: travel
+  cardType: recognition
+  prompt: το λεωφορείο
+  answer: the bus
+  explanation: City buses are blue in Athens. Long distance ones are ΚΤΕΛ.
+  lemma: λεωφορείο
+  target: το λεωφορείο
+  sentence: Το λεωφορείο για το κέντρο φεύγει τώρα.
+  sentenceTranslation: The bus to the centre is leaving now.
+  acceptedAnswers:
+    - bus
+  reading: to leoforío
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: shopping
+  cardType: recognition
+  prompt: κλειστό
+  answer: closed
+  explanation: A word to look for on shop doors.
+  lemma: κλειστός
+  target: κλειστό
+  sentence: Το μουσείο είναι κλειστό τη Δευτέρα.
+  sentenceTranslation: The museum is closed on Monday.
+  acceptedAnswers:
+    - shut
+  hint: (neuter)
+  reading: klistó
+  grammarTags:
+    - adjective
+- id: greek-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: travel
+  cardType: cloze
+  prompt: Θέλω ένα ___ για τον Πειραιά.
+  answer: εισιτήριο
+  explanation: Για introduces the destination.
+  lemma: εισιτήριο
+  target: εισιτήριο
+  sentence: Θέλω ένα εισιτήριο για τον Πειραιά.
+  sentenceTranslation: I want a ticket to Piraeus.
+  hint: (ticket)
+  reading: Thélo éna isitírio ya ton Pireá.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: health-help
+  cardType: recognition
+  prompt: ο γιατρός
+  answer: the doctor
+  explanation: Used for men and women. For a woman say η γιατρός.
+  lemma: γιατρός
+  target: ο γιατρός
+  sentence: Ο γιατρός έρχεται σε λίγο.
+  sentenceTranslation: The doctor is coming shortly.
+  acceptedAnswers:
+    - doctor
+  reading: o yatrós
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: travel
+  cardType: recognition
+  prompt: αριστερά
+  answer: left
+  explanation: The opposite is δεξιά.
+  lemma: αριστερά
+  target: αριστερά
+  sentence: Στο φανάρι πηγαίνετε αριστερά.
+  sentenceTranslation: At the traffic light go left.
+  acceptedAnswers:
+    - on the left
+    - to the left
+  reading: aristerá
+  grammarTags:
+    - adverb
+- id: greek-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: health-help
+  cardType: production
+  prompt: I hurt / I am in pain
+  answer: πονάω
+  explanation: You can also say με πονάει plus the body part.
+  lemma: πονάω
+  target: πονάω
+  sentence: Πονάω εδώ, γιατρέ, από χθες.
+  sentenceTranslation: It hurts here, doctor, since yesterday.
+  acceptedAnswers:
+    - πονώ
+  reading: ponáo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: travel
+  cardType: cloze
+  prompt: Η τράπεζα είναι ___, μετά το φανάρι.
+  answer: δεξιά
+  explanation: The opposite is αριστερά.
+  lemma: δεξιά
+  target: δεξιά
+  sentence: Η τράπεζα είναι δεξιά, μετά το φανάρι.
+  sentenceTranslation: The bank is on the right, after the traffic light.
+  hint: (right, direction)
+  reading: I trápeza íne dhexyá, metá to fanári.
+  grammarTags:
+    - adverb
+- id: greek-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: connectors
+  cardType: recognition
+  prompt: γιατί
+  answer: why
+  explanation: The same word asks why and answers because.
+  lemma: γιατί
+  target: γιατί
+  sentence: Γιατί δεν τρως το φαγητό σου;
+  sentenceTranslation: Why aren't you eating your food?
+  acceptedAnswers:
+    - because
+  reading: yatí
+  grammarTags:
+    - adverb
+- id: greek-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: work-study
+  cardType: recognition
+  prompt: ξέρω
+  answer: I know
+  explanation: Used for facts and skills.
+  lemma: ξέρω
+  target: ξέρω
+  sentence: Ξέρω ήδη λίγα ελληνικά.
+  sentenceTranslation: I already know a little Greek.
+  reading: xéro
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: connectors
+  cardType: cloze
+  prompt: Θέλεις τσάι ___ καφέ;
+  answer: ή
+  explanation: The accent separates it from the article η.
+  lemma: ή
+  target: ή
+  sentence: Θέλεις τσάι ή καφέ;
+  sentenceTranslation: Do you want tea or coffee?
+  hint: (or)
+  reading: Thélis tsái í kafé?
+  grammarTags:
+    - conjunction
+- id: greek-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: work-study
+  cardType: production
+  prompt: I read / I study
+  answer: διαβάζω
+  explanation: Also the normal word for studying at home.
+  lemma: διαβάζω
+  target: διαβάζω
+  sentence: Διαβάζω ελληνικά κάθε βράδυ.
+  sentenceTranslation: I study Greek every evening.
+  reading: dhiavázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: connectors
+  cardType: recognition
+  prompt: πότε
+  answer: when
+  explanation: Accent on the first syllable. Ποτέ means never.
+  lemma: πότε
+  target: πότε
+  sentence: Πότε φεύγει το πλοίο;
+  sentenceTranslation: When does the ship leave?
+  reading: póte
+  grammarTags:
+    - adverb
+- id: greek-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: work-study
+  cardType: recognition
+  prompt: το βιβλίο
+  answer: the book
+  explanation: The plural is τα βιβλία.
+  lemma: βιβλίο
+  target: το βιβλίο
+  sentence: Το βιβλίο είναι πάνω στο γραφείο.
+  sentenceTranslation: The book is on the desk.
+  acceptedAnswers:
+    - book
+  reading: to vivlío
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: connectors
+  cardType: cloze
+  prompt: ___ είναι αυτός ο κύριος;
+  answer: Ποιος
+  explanation: Changes with gender. Ποιος, ποια, ποιο.
+  lemma: ποιος
+  target: Ποιος
+  sentence: Ποιος είναι αυτός ο κύριος;
+  sentenceTranslation: Who is this gentleman?
+  hint: (who, masculine)
+  reading: Pyos íne aftós o kírios?
+  grammarTags:
+    - pronoun
+- id: greek-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: work-study
+  cardType: cloze
+  prompt: Τα παιδιά είναι στο ___ μέχρι τη μία.
+  answer: σχολείο
+  explanation: Στο is σε plus το.
+  lemma: σχολείο
+  target: σχολείο
+  sentence: Τα παιδιά είναι στο σχολείο μέχρι τη μία.
+  sentenceTranslation: The children are at school until one.
+  hint: (school)
+  reading: Ta pedhyá íne sto sholío méhri ti mía.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: time-numbers
+  cardType: recognition
+  prompt: χθες
+  answer: yesterday
+  explanation: The form χτες is just as common.
+  lemma: χθες
+  target: χθες
+  sentence: Χθες ήμουν όλη μέρα στο σπίτι.
+  sentenceTranslation: Yesterday I was home all day.
+  reading: hthes
+  grammarTags:
+    - adverb
+- id: greek-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: food-dining
+  cardType: cloze
+  prompt: Βάζω λίγο ___ στον καφέ μου.
+  answer: γάλα
+  explanation: Neuter with the unusual plural γάλατα.
+  lemma: γάλα
+  target: γάλα
+  sentence: Βάζω λίγο γάλα στον καφέ μου.
+  sentenceTranslation: I put a little milk in my coffee.
+  hint: (milk)
+  reading: Vázo lígho ghála ston kafé mu.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: daily-routine
+  cardType: recognition
+  prompt: η οικογένεια
+  answer: the family
+  explanation: A second accent appears before μου, σου and similar words.
+  lemma: οικογένεια
+  target: η οικογένεια
+  sentence: Η οικογένειά μου είναι μεγάλη.
+  sentenceTranslation: My family is big.
+  acceptedAnswers:
+    - family
+  reading: i ikoyénia
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: food-dining
+  cardType: production
+  prompt: the cheese
+  answer: το τυρί
+  explanation: The famous white cheese is η φέτα.
+  lemma: τυρί
+  target: το τυρί
+  sentence: Το τυρί αυτό είναι από την Κρήτη.
+  sentenceTranslation: This cheese is from Crete.
+  acceptedAnswers:
+    - τυρί
+  reading: to tirí
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: travel
+  cardType: recognition
+  prompt: το ξενοδοχείο
+  answer: the hotel
+  explanation: From ξένος, stranger or guest, and δέχομαι, I receive.
+  lemma: ξενοδοχείο
+  target: το ξενοδοχείο
+  sentence: Το ξενοδοχείο είναι κοντά στην παραλία.
+  sentenceTranslation: The hotel is near the beach.
+  acceptedAnswers:
+    - hotel
+  reading: to xenodhohío
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: daily-routine
+  cardType: cloze
+  prompt: Το ___ μου είναι δίπλα στο παράθυρο.
+  answer: κρεβάτι
+  explanation: The plural is κρεβάτια.
+  lemma: κρεβάτι
+  target: κρεβάτι
+  sentence: Το κρεβάτι μου είναι δίπλα στο παράθυρο.
+  sentenceTranslation: My bed is next to the window.
+  hint: (bed)
+  reading: To kreváti mu íne dhípla sto paráthiro.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: shopping
+  cardType: recognition
+  prompt: αγοράζω
+  answer: I buy
+  explanation: Related to αγορά, market.
+  lemma: αγοράζω
+  target: αγοράζω
+  sentence: Αγοράζω φρούτα από την αγορά.
+  sentenceTranslation: I buy fruit from the market.
+  reading: aghorázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: daily-routine
+  cardType: production
+  prompt: the door
+  answer: η πόρτα
+  explanation: Accusative is την πόρτα.
+  lemma: πόρτα
+  target: η πόρτα
+  sentence: Η πόρτα είναι ανοιχτή.
+  sentenceTranslation: The door is open.
+  acceptedAnswers:
+    - πόρτα
+  reading: i pórta
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: opinions
+  cardType: recognition
+  prompt: ωραίος
+  answer: nice
+  explanation: Ωραία on its own means great.
+  lemma: ωραίος
+  target: ωραίος
+  sentence: Ο καιρός είναι ωραίος σήμερα.
+  sentenceTranslation: The weather is nice today.
+  acceptedAnswers:
+    - beautiful
+    - lovely
+  hint: (masculine)
+  reading: oréos
+  grammarTags:
+    - adjective
+- id: greek-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: time-numbers
+  cardType: cloze
+  prompt: Κάθε ___ περπατάω μία ώρα.
+  answer: μέρα
+  explanation: Ημέρα is the slightly more formal form.
+  lemma: μέρα
+  target: μέρα
+  sentence: Κάθε μέρα περπατάω μία ώρα.
+  sentenceTranslation: Every day I walk for one hour.
+  acceptedAnswers:
+    - ημέρα
+  hint: (day)
+  reading: Káthe méra perpatáo mía óra.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: work-study
+  cardType: production
+  prompt: I work
+  answer: δουλεύω
+  explanation: Also used for machines that work.
+  lemma: δουλεύω
+  target: δουλεύω
+  sentence: Δουλεύω σε ένα εστιατόριο.
+  sentenceTranslation: I work in a restaurant.
+  acceptedAnswers:
+    - εργάζομαι
+  reading: dhulévo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: time-numbers
+  cardType: recognition
+  prompt: η νύχτα
+  answer: the night
+  explanation: Compare the greeting καληνύχτα.
+  lemma: νύχτα
+  target: η νύχτα
+  sentence: Η νύχτα είναι ήσυχη εδώ.
+  sentenceTranslation: The night is quiet here.
+  acceptedAnswers:
+    - night
+  reading: i níhta
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: daily-routine
+  cardType: recognition
+  prompt: το αυτοκίνητο
+  answer: the car
+  explanation: Speakers often say αμάξι.
+  lemma: αυτοκίνητο
+  target: το αυτοκίνητο
+  sentence: Το αυτοκίνητό μου είναι παλιό.
+  sentenceTranslation: My car is old.
+  acceptedAnswers:
+    - car
+  reading: to aftokínito
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: time-numbers
+  cardType: cloze
+  prompt: Αυτή την ___ δουλεύω πολύ.
+  answer: εβδομάδα
+  explanation: In casual speech you also hear βδομάδα.
+  lemma: εβδομάδα
+  target: εβδομάδα
+  sentence: Αυτή την εβδομάδα δουλεύω πολύ.
+  sentenceTranslation: This week I am working a lot.
+  acceptedAnswers:
+    - βδομάδα
+  hint: (week)
+  reading: Aftí tin evdhomádha dhulévo polí.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: travel
+  cardType: cloze
+  prompt: Ο ___ του τρένου είναι κοντά.
+  answer: σταθμός
+  explanation: Bus stops are called στάση.
+  lemma: σταθμός
+  target: σταθμός
+  sentence: Ο σταθμός του τρένου είναι κοντά.
+  sentenceTranslation: The train station is near.
+  hint: (station)
+  reading: O stathmós tu trénu íne kondá.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: time-numbers
+  cardType: recognition
+  prompt: ο χρόνος
+  answer: the time
+  explanation: Means both time in general and a year.
+  lemma: χρόνος
+  target: ο χρόνος
+  sentence: Δεν έχω πολύ χρόνο σήμερα.
+  sentenceTranslation: I don't have much time today.
+  acceptedAnswers:
+    - the year
+    - time
+    - year
+  reading: o hrónos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: connectors
+  cardType: recognition
+  prompt: για
+  answer: for
+  explanation: One syllable, sounds like ya. Takes the accusative.
+  lemma: για
+  target: για
+  sentence: Αυτό το δώρο είναι για σένα.
+  sentenceTranslation: This gift is for you.
+  acceptedAnswers:
+    - about
+  reading: ya
+  grammarTags:
+    - preposition
+- id: greek-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: daily-routine
+  cardType: recognition
+  prompt: βλέπω
+  answer: I see
+  explanation: Covers both see and watch. The past is είδα.
+  lemma: βλέπω
+  target: βλέπω
+  sentence: Βλέπω τηλεόραση το βράδυ.
+  sentenceTranslation: I watch television in the evening.
+  acceptedAnswers:
+    - I watch
+  reading: vlépo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: connectors
+  cardType: production
+  prompt: from
+  answer: από
+  explanation: Takes the accusative. Before τ it is often said as απ'.
+  lemma: από
+  target: από
+  sentence: Το τρένο έρχεται από τη Θεσσαλονίκη.
+  sentenceTranslation: The train is coming from Thessaloniki.
+  reading: apó
+  grammarTags:
+    - preposition
+- id: greek-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ μουσική στο λεωφορείο.
+  answer: Ακούω
+  explanation: Covers both listen and hear, with no preposition.
+  lemma: ακούω
+  target: Ακούω
+  sentence: Ακούω μουσική στο λεωφορείο.
+  sentenceTranslation: I listen to music on the bus.
+  hint: (I listen to / I hear)
+  reading: Akúo musikí sto leoforío.
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: opinions
+  cardType: recognition
+  prompt: θέλει
+  answer: he wants
+  explanation: The ending -ει marks he, she or it.
+  lemma: θέλω
+  target: θέλει
+  sentence: Η Μαρία θέλει να μάθει ελληνικά.
+  sentenceTranslation: Maria wants to learn Greek.
+  acceptedAnswers:
+    - she wants
+    - wants
+    - it wants
+  reading: théli
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: health-help
+  cardType: cloze
+  prompt: Δεν ___ να κοιμηθώ καλά.
+  answer: μπορώ
+  explanation: Followed by να plus a verb.
+  lemma: μπορώ
+  target: μπορώ
+  sentence: Δεν μπορώ να κοιμηθώ καλά.
+  sentenceTranslation: I can't sleep well.
+  hint: (I can)
+  reading: Dhen boró na kimithó kalá.
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: travel
+  cardType: production
+  prompt: the beach
+  answer: η παραλία
+  explanation: Also used for a seafront promenade.
+  lemma: παραλία
+  target: η παραλία
+  sentence: Η παραλία είναι πολύ ωραία.
+  sentenceTranslation: The beach is very nice.
+  acceptedAnswers:
+    - παραλία
+  reading: i paralía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: health-help
+  cardType: recognition
+  prompt: πρέπει
+  answer: must
+  explanation: Never changes form. The person shows on the verb after να.
+  lemma: πρέπει
+  target: πρέπει
+  sentence: Πρέπει να πάω στον γιατρό.
+  sentenceTranslation: I have to go to the doctor.
+  acceptedAnswers:
+    - have to
+    - it is necessary
+  reading: prépi
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: travel
+  cardType: recognition
+  prompt: το πλοίο
+  answer: the ship
+  explanation: Οι is pronounced i, so the word sounds like plío.
+  lemma: πλοίο
+  target: το πλοίο
+  sentence: Το πλοίο φεύγει από τον Πειραιά.
+  sentenceTranslation: The ship leaves from Piraeus.
+  acceptedAnswers:
+    - the boat
+    - the ferry
+    - ship
+    - boat
+    - ferry
+  reading: to plío
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: food-dining
+  cardType: recognition
+  prompt: το κρασί
+  answer: the wine
+  explanation: Order by colour with λευκό or κόκκινο.
+  lemma: κρασί
+  target: το κρασί
+  sentence: Το κρασί είναι από το χωριό μας.
+  sentenceTranslation: The wine is from our village.
+  acceptedAnswers:
+    - wine
+  reading: to krasí
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: travel
+  cardType: cloze
+  prompt: Πηγαίνουμε στο ___ κάθε καλοκαίρι.
+  answer: νησί
+  explanation: The plural is νησιά.
+  lemma: νησί
+  target: νησί
+  sentence: Πηγαίνουμε στο νησί κάθε καλοκαίρι.
+  sentenceTranslation: We go to the island every summer.
+  hint: (island)
+  reading: Piyénume sto nisí káthe kalokéri.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: food-dining
+  cardType: production
+  prompt: the beer
+  answer: η μπίρα
+  explanation: Μπ at the start of a word sounds like b.
+  lemma: μπίρα
+  target: η μπίρα
+  sentence: Η μπίρα είναι κρύα.
+  sentenceTranslation: The beer is cold.
+  acceptedAnswers:
+    - η μπύρα
+    - μπύρα
+    - μπίρα
+  reading: i bíra
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: daily-routine
+  cardType: recognition
+  prompt: το δωμάτιο
+  answer: the room
+  explanation: Also the word for a hotel room.
+  lemma: δωμάτιο
+  target: το δωμάτιο
+  sentence: Το δωμάτιο έχει δύο κρεβάτια.
+  sentenceTranslation: The room has two beds.
+  acceptedAnswers:
+    - room
+  reading: to dhomátio
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: food-dining
+  cardType: recognition
+  prompt: το κρέας
+  answer: the meat
+  explanation: Neuter although it ends in -ας.
+  lemma: κρέας
+  target: το κρέας
+  sentence: Δεν τρώω κρέας την Παρασκευή.
+  sentenceTranslation: I don't eat meat on Friday.
+  acceptedAnswers:
+    - meat
+  reading: to kréas
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: daily-routine
+  cardType: cloze
+  prompt: Πού είναι το ___ του σπιτιού;
+  answer: κλειδί
+  explanation: The plural is κλειδιά.
+  lemma: κλειδί
+  target: κλειδί
+  sentence: Πού είναι το κλειδί του σπιτιού;
+  sentenceTranslation: Where is the house key?
+  hint: (key)
+  reading: Pú íne to klidhí tu spityú?
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: food-dining
+  cardType: cloze
+  prompt: Το ___ εδώ είναι πάντα φρέσκο.
+  answer: ψάρι
+  explanation: The plural is ψάρια.
+  lemma: ψάρι
+  target: ψάρι
+  sentence: Το ψάρι εδώ είναι πάντα φρέσκο.
+  sentenceTranslation: The fish here is always fresh.
+  hint: (fish)
+  reading: To psári edhó íne pánda frésko.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: work-study
+  cardType: recognition
+  prompt: γράφω
+  answer: I write
+  explanation: The root is the same as in graph.
+  lemma: γράφω
+  target: γράφω
+  sentence: Γράφω ένα γράμμα στη γιαγιά μου.
+  sentenceTranslation: I am writing a letter to my grandmother.
+  reading: ghráfo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: health-help
+  cardType: recognition
+  prompt: το φαρμακείο
+  answer: the pharmacy
+  explanation: Look for the green cross sign.
+  lemma: φαρμακείο
+  target: το φαρμακείο
+  sentence: Το φαρμακείο είναι δίπλα στην τράπεζα.
+  sentenceTranslation: The pharmacy is next to the bank.
+  acceptedAnswers:
+    - the drugstore
+    - pharmacy
+    - drugstore
+  reading: to farmakío
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: work-study
+  cardType: production
+  prompt: I learn
+  answer: μαθαίνω
+  explanation: Also means to find out news.
+  lemma: μαθαίνω
+  target: μαθαίνω
+  sentence: Μαθαίνω ελληνικά στο ίντερνετ.
+  sentenceTranslation: I am learning Greek on the internet.
+  reading: mathéno
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: health-help
+  cardType: production
+  prompt: the hospital
+  answer: το νοσοκομείο
+  explanation: From νόσος, disease, and κομώ, care for.
+  lemma: νοσοκομείο
+  target: το νοσοκομείο
+  sentence: Το νοσοκομείο είναι στο κέντρο.
+  sentenceTranslation: The hospital is in the centre.
+  acceptedAnswers:
+    - νοσοκομείο
+  reading: to nosokomío
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: work-study
+  cardType: recognition
+  prompt: ο δάσκαλος
+  answer: the teacher
+  explanation: A female teacher is η δασκάλα.
+  lemma: δάσκαλος
+  target: ο δάσκαλος
+  sentence: Ο δάσκαλος μιλάει αργά.
+  sentenceTranslation: The teacher speaks slowly.
+  acceptedAnswers:
+    - teacher
+  hint: (male)
+  reading: o dháskalos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: health-help
+  cardType: recognition
+  prompt: άρρωστος
+  answer: ill
+  explanation: The feminine is άρρωστη.
+  lemma: άρρωστος
+  target: άρρωστος
+  sentence: Ο Πέτρος είναι άρρωστος σήμερα.
+  sentenceTranslation: Petros is ill today.
+  acceptedAnswers:
+    - sick
+  hint: (masculine)
+  reading: árostos
+  grammarTags:
+    - adjective
+- id: greek-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: work-study
+  cardType: cloze
+  prompt: Το ___ αρχίζει στις έξι.
+  answer: μάθημα
+  explanation: From the same root as μαθαίνω.
+  lemma: μάθημα
+  target: μάθημα
+  sentence: Το μάθημα αρχίζει στις έξι.
+  sentenceTranslation: The lesson starts at six.
+  hint: (lesson)
+  reading: To máthima arhízi stis éxi.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: health-help
+  cardType: cloze
+  prompt: Με πονάει το ___ μου.
+  answer: κεφάλι
+  explanation: Με πονάει plus the body part is the usual pattern.
+  lemma: κεφάλι
+  target: κεφάλι
+  sentence: Με πονάει το κεφάλι μου.
+  sentenceTranslation: My head hurts.
+  hint: (head)
+  reading: Me ponái to kefáli mu.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: connectors
+  cardType: recognition
+  prompt: μετά
+  answer: after
+  explanation: Works alone or before a noun in the accusative.
+  lemma: μετά
+  target: μετά
+  sentence: Μετά τη δουλειά πάω για καφέ.
+  sentenceTranslation: After work I go for coffee.
+  acceptedAnswers:
+    - afterwards
+    - then
+    - later
+  reading: metá
+  grammarTags:
+    - adverb
+- id: greek-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: time-numbers
+  cardType: recognition
+  prompt: το πρωί
+  answer: the morning
+  explanation: With το it also means in the morning.
+  lemma: πρωί
+  target: το πρωί
+  sentence: Το πρωί πίνω πάντα καφέ.
+  sentenceTranslation: In the morning I always drink coffee.
+  acceptedAnswers:
+    - in the morning
+    - morning
+  reading: to proí
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: connectors
+  cardType: cloze
+  prompt: Πλένω τα χέρια μου ___ από το φαγητό.
+  answer: πριν
+  explanation: Often followed by από and a noun.
+  lemma: πριν
+  target: πριν
+  sentence: Πλένω τα χέρια μου πριν από το φαγητό.
+  sentenceTranslation: I wash my hands before the meal.
+  hint: (before)
+  reading: Pléno ta héria mu prin apó to fayitó.
+  grammarTags:
+    - adverb
+- id: greek-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: time-numbers
+  cardType: production
+  prompt: the evening / in the evening
+  answer: το βράδυ
+  explanation: Covers evening and early night.
+  lemma: βράδυ
+  target: το βράδυ
+  sentence: Το βράδυ τρώμε όλοι μαζί.
+  sentenceTranslation: In the evening we all eat together.
+  acceptedAnswers:
+    - βράδυ
+  reading: to vrádhi
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: shopping
+  cardType: recognition
+  prompt: ακριβό
+  answer: expensive
+  explanation: The opposite is φτηνό.
+  lemma: ακριβός
+  target: ακριβό
+  sentence: Αυτό το ρολόι είναι πολύ ακριβό.
+  sentenceTranslation: This watch is very expensive.
+  hint: (neuter)
+  reading: akrivó
+  grammarTags:
+    - adjective
+- id: greek-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: time-numbers
+  cardType: recognition
+  prompt: το μεσημέρι
+  answer: noon
+  explanation: From μέση, middle, and ημέρα, day.
+  lemma: μεσημέρι
+  target: το μεσημέρι
+  sentence: Το μεσημέρι κάνει πολλή ζέστη.
+  sentenceTranslation: It's very hot at midday.
+  acceptedAnswers:
+    - midday
+    - at noon
+  reading: to mesiméri
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: shopping
+  cardType: cloze
+  prompt: Το λεωφορείο είναι πιο ___ από το ταξί.
+  answer: φτηνό
+  explanation: Πιο makes the comparative.
+  lemma: φτηνός
+  target: φτηνό
+  sentence: Το λεωφορείο είναι πιο φτηνό από το ταξί.
+  sentenceTranslation: The bus is cheaper than the taxi.
+  acceptedAnswers:
+    - φθηνό
+  hint: (cheap, neuter)
+  reading: To leoforío íne pyo ftinó apó to taxí.
+  grammarTags:
+    - adjective
+- id: greek-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: time-numbers
+  cardType: cloze
+  prompt: Το ταξίδι κρατάει μία ___.
+  answer: ώρα
+  explanation: Also used to tell the time.
+  lemma: ώρα
+  target: ώρα
+  sentence: Το ταξίδι κρατάει μία ώρα.
+  sentenceTranslation: The trip lasts one hour.
+  hint: (hour)
+  reading: To taxídhi kratái mía óra.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: shopping
+  cardType: recognition
+  prompt: η τσάντα
+  answer: the bag
+  explanation: Used for handbags and school bags.
+  lemma: τσάντα
+  target: η τσάντα
+  sentence: Η τσάντα μου είναι μαύρη.
+  sentenceTranslation: My bag is black.
+  acceptedAnswers:
+    - the handbag
+    - bag
+    - handbag
+  reading: i tsánda
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: time-numbers
+  cardType: recognition
+  prompt: τέσσερα
+  answer: four
+  explanation: Use τέσσερις with masculine and feminine nouns.
+  lemma: τέσσερα
+  target: τέσσερα
+  sentence: Το σπίτι έχει τέσσερα δωμάτια.
+  sentenceTranslation: The house has four rooms.
+  hint: (neuter)
+  reading: tésera
+  grammarTags:
+    - numeral
+- id: greek-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: shopping
+  cardType: production
+  prompt: the shoe
+  answer: το παπούτσι
+  explanation: The plural is παπούτσια.
+  lemma: παπούτσι
+  target: το παπούτσι
+  sentence: Αυτό το παπούτσι είναι μικρό για μένα.
+  sentenceTranslation: This shoe is small for me.
+  acceptedAnswers:
+    - παπούτσι
+  reading: to papútsi
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: time-numbers
+  cardType: production
+  prompt: six
+  answer: έξι
+  explanation: Same form for every gender.
+  lemma: έξι
+  target: έξι
+  sentence: Ξυπνάω στις έξι το πρωί.
+  sentenceTranslation: I wake up at six in the morning.
+  reading: éxi
+  grammarTags:
+    - numeral
+- id: greek-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: shopping
+  cardType: recognition
+  prompt: πληρώνω
+  answer: I pay
+  explanation: The past is πλήρωσα.
+  lemma: πληρώνω
+  target: πληρώνω
+  sentence: Πληρώνω με κάρτα ή με μετρητά;
+  sentenceTranslation: Do I pay by card or in cash?
+  reading: pliróno
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: time-numbers
+  cardType: recognition
+  prompt: είκοσι
+  answer: twenty
+  explanation: Age is είμαι, the number, then χρονών.
+  lemma: είκοσι
+  target: είκοσι
+  sentence: Η αδερφή μου είναι είκοσι χρονών.
+  sentenceTranslation: My sister is twenty years old.
+  reading: íkosi
+  grammarTags:
+    - numeral
+- id: greek-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: shopping
+  cardType: cloze
+  prompt: Μπορώ να πληρώσω με ___;
+  answer: κάρτα
+  explanation: Με plus accusative gives the means of payment.
+  lemma: κάρτα
+  target: κάρτα
+  sentence: Μπορώ να πληρώσω με κάρτα;
+  sentenceTranslation: Can I pay by card?
+  hint: (card)
+  reading: Boró na pliróso me kárta?
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: time-numbers
+  cardType: cloze
+  prompt: Το δωμάτιο κάνει ___ ευρώ τη βραδιά.
+  answer: εκατό
+  explanation: Becomes εκατόν before another number.
+  lemma: εκατό
+  target: εκατό
+  sentence: Το δωμάτιο κάνει εκατό ευρώ τη βραδιά.
+  sentenceTranslation: The room costs a hundred euros a night.
+  hint: (hundred)
+  reading: To dhomátio káni ekató evró ti vradhyá.
+  grammarTags:
+    - numeral
+- id: greek-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: connectors
+  cardType: recognition
+  prompt: αυτό
+  answer: this
+  explanation: Αυτός is masculine and αυτή is feminine.
+  lemma: αυτός
+  target: αυτό
+  sentence: Αυτό είναι το σπίτι μου.
+  sentenceTranslation: This is my house.
+  acceptedAnswers:
+    - that
+    - it
+  hint: (neuter)
+  reading: aftó
+  grammarTags:
+    - pronoun
+- id: greek-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: daily-routine
+  cardType: recognition
+  prompt: ο αδερφός
+  answer: the brother
+  explanation: The spelling αδελφός is also correct.
+  lemma: αδερφός
+  target: ο αδερφός
+  sentence: Ο αδερφός μου είναι φοιτητής.
+  sentenceTranslation: My brother is a student.
+  acceptedAnswers:
+    - brother
+  reading: o adherfós
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: connectors
+  cardType: production
+  prompt: everything / all
+  answer: όλα
+  explanation: Takes a plural verb in Greek.
+  lemma: όλος
+  target: όλα
+  sentence: Όλα είναι έτοιμα για το ταξίδι.
+  sentenceTranslation: Everything is ready for the trip.
+  hint: (neuter plural)
+  reading: óla
+  grammarTags:
+    - pronoun
+- id: greek-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: daily-routine
+  cardType: cloze
+  prompt: Η ___ μου μένει στο Λονδίνο.
+  answer: αδερφή
+  explanation: The spelling αδελφή is also correct.
+  lemma: αδερφή
+  target: αδερφή
+  sentence: Η αδερφή μου μένει στο Λονδίνο.
+  sentenceTranslation: My sister lives in London.
+  acceptedAnswers:
+    - αδελφή
+  hint: (sister)
+  reading: I adherfí mu méni sto Londhíno.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: connectors
+  cardType: recognition
+  prompt: εγώ
+  answer: I
+  explanation: Only needed for emphasis or contrast.
+  lemma: εγώ
+  target: εγώ
+  sentence: Εγώ είμαι από τον Καναδά.
+  sentenceTranslation: I am from Canada.
+  acceptedAnswers:
+    - me
+  reading: eghó
+  grammarTags:
+    - pronoun
+- id: greek-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: daily-routine
+  cardType: recognition
+  prompt: ο σκύλος
+  answer: the dog
+  explanation: The neuter σκυλί is also common.
+  lemma: σκύλος
+  target: ο σκύλος
+  sentence: Ο σκύλος κοιμάται στον κήπο.
+  sentenceTranslation: The dog sleeps in the garden.
+  acceptedAnswers:
+    - dog
+  reading: o skílos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: connectors
+  cardType: cloze
+  prompt: Εγώ πίνω τσάι, ___ τι θέλεις;
+  answer: εσύ
+  explanation: Said with contrast. Normally the verb ending is enough.
+  lemma: εσύ
+  target: εσύ
+  sentence: Εγώ πίνω τσάι, εσύ τι θέλεις;
+  sentenceTranslation: I drink tea, what do you want?
+  hint: (you, informal, emphatic)
+  reading: Eghó píno tsái, esí ti thélis?
+  grammarTags:
+    - pronoun
+- id: greek-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: daily-routine
+  cardType: production
+  prompt: the cat
+  answer: η γάτα
+  explanation: Feminine in general use.
+  lemma: γάτα
+  target: η γάτα
+  sentence: Η γάτα είναι κάτω από το τραπέζι.
+  sentenceTranslation: The cat is under the table.
+  acceptedAnswers:
+    - γάτα
+  reading: i gháta
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: opinions
+  cardType: recognition
+  prompt: πιστεύω
+  answer: I believe
+  explanation: Followed by ότι for that.
+  lemma: πιστεύω
+  target: πιστεύω
+  sentence: Πιστεύω ότι έχεις δίκιο.
+  sentenceTranslation: I believe you are right.
+  acceptedAnswers:
+    - I think
+  reading: pistévo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: daily-routine
+  cardType: recognition
+  prompt: το τραπέζι
+  answer: the table
+  explanation: Κάνω το τραπέζι means to host a meal.
+  lemma: τραπέζι
+  target: το τραπέζι
+  sentence: Το τραπέζι είναι στην κουζίνα.
+  sentenceTranslation: The table is in the kitchen.
+  acceptedAnswers:
+    - table
+  reading: to trapézi
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: opinions
+  cardType: cloze
+  prompt: ___ πολύ την οικογένειά μου.
+  answer: Αγαπάω
+  explanation: Σ' αγαπώ is the usual way to say I love you.
+  lemma: αγαπάω
+  target: Αγαπάω
+  sentence: Αγαπάω πολύ την οικογένειά μου.
+  sentenceTranslation: I love my family very much.
+  acceptedAnswers:
+    - Αγαπώ
+  hint: (I love)
+  reading: Aghapáo polí tin ikoyényá mu.
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: daily-routine
+  cardType: cloze
+  prompt: Αυτή η ___ δεν είναι καλή.
+  answer: καρέκλα
+  explanation: The plural is καρέκλες.
+  lemma: καρέκλα
+  target: καρέκλα
+  sentence: Αυτή η καρέκλα δεν είναι καλή.
+  sentenceTranslation: This chair is not good.
+  hint: (chair)
+  reading: Aftí i karékla dhen íne kalí.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: opinions
+  cardType: recognition
+  prompt: καινούριος
+  answer: new
+  explanation: The spelling καινούργιος is also accepted.
+  lemma: καινούριος
+  target: καινούριος
+  sentence: Ο υπολογιστής μου είναι καινούριος.
+  sentenceTranslation: My computer is new.
+  hint: (masculine)
+  reading: kenúrios
+  grammarTags:
+    - adjective
+- id: greek-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: daily-routine
+  cardType: recognition
+  prompt: η κουζίνα
+  answer: the kitchen
+  explanation: Also means cuisine and the cooker itself.
+  lemma: κουζίνα
+  target: η κουζίνα
+  sentence: Η κουζίνα μας είναι μικρή.
+  sentenceTranslation: Our kitchen is small.
+  acceptedAnswers:
+    - the cooker
+    - the cuisine
+    - kitchen
+    - cooker
+    - cuisine
+  reading: i kuzína
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: opinions
+  cardType: production
+  prompt: old
+  answer: παλιός
+  explanation: For people use μεγάλος or ηλικιωμένος.
+  lemma: παλιός
+  target: παλιός
+  sentence: Ο χάρτης είναι πολύ παλιός.
+  sentenceTranslation: The map is very old.
+  hint: (of things, masculine)
+  reading: palyós
+  grammarTags:
+    - adjective
+- id: greek-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: daily-routine
+  cardType: production
+  prompt: the window
+  answer: το παράθυρο
+  explanation: From παρά, beside, and θύρα, door.
+  lemma: παράθυρο
+  target: το παράθυρο
+  sentence: Το παράθυρο είναι κλειστό.
+  sentenceTranslation: The window is closed.
+  acceptedAnswers:
+    - παράθυρο
+  reading: to paráthiro
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: opinions
+  cardType: recognition
+  prompt: εύκολο
+  answer: easy
+  explanation: The opposite is δύσκολο.
+  lemma: εύκολος
+  target: εύκολο
+  sentence: Το μάθημα ήταν εύκολο.
+  sentenceTranslation: The lesson was easy.
+  hint: (neuter)
+  reading: éfkolo
+  grammarTags:
+    - adjective
+- id: greek-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: daily-routine
+  cardType: recognition
+  prompt: το μπάνιο
+  answer: the bathroom
+  explanation: Κάνω μπάνιο means to bathe or to swim.
+  lemma: μπάνιο
+  target: το μπάνιο
+  sentence: Το μπάνιο είναι δίπλα στο δωμάτιο.
+  sentenceTranslation: The bathroom is next to the room.
+  acceptedAnswers:
+    - the bath
+    - the swim
+    - bathroom
+    - bath
+    - swim
+  reading: to bánio
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: opinions
+  cardType: cloze
+  prompt: Τα ελληνικά δεν είναι ___.
+  answer: δύσκολα
+  explanation: Language names are neuter plural in Greek.
+  lemma: δύσκολος
+  target: δύσκολα
+  sentence: Τα ελληνικά δεν είναι δύσκολα.
+  sentenceTranslation: Greek is not difficult.
+  hint: (difficult / hard, neuter plural)
+  reading: Ta eliniká dhen íne dhískola.
+  grammarTags:
+    - adjective
+- id: greek-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: daily-routine
+  cardType: cloze
+  prompt: Το ___ είναι στην τσάντα.
+  answer: τηλέφωνο
+  explanation: From τηλε-, far, and φωνή, voice.
+  lemma: τηλέφωνο
+  target: τηλέφωνο
+  sentence: Το τηλέφωνο είναι στην τσάντα.
+  sentenceTranslation: The phone is in the bag.
+  acceptedAnswers:
+    - κινητό
+  hint: (telephone / phone)
+  reading: To tiléfono íne stin tsánda.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: travel
+  cardType: production
+  prompt: the city / town
+  answer: η πόλη
+  explanation: The plural is πόλεις.
+  lemma: πόλη
+  target: η πόλη
+  sentence: Η πόλη έχει πολλά πάρκα.
+  sentenceTranslation: The city has many parks.
+  acceptedAnswers:
+    - πόλη
+  reading: i póli
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: daily-routine
+  cardType: recognition
+  prompt: η ζωή
+  answer: life
+  explanation: Greek uses the article with general ideas.
+  lemma: ζωή
+  target: η ζωή
+  sentence: Η ζωή στο νησί είναι ήρεμη.
+  sentenceTranslation: Life on the island is calm.
+  acceptedAnswers:
+    - the life
+  reading: i zoí
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: travel
+  cardType: recognition
+  prompt: το χωριό
+  answer: the village
+  explanation: Many Greeks have a family village they visit.
+  lemma: χωριό
+  target: το χωριό
+  sentence: Το χωριό έχει μόνο ένα καφενείο.
+  sentenceTranslation: The village has only one café.
+  acceptedAnswers:
+    - village
+  reading: to horió
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: food-dining
+  cardType: recognition
+  prompt: η σαλάτα
+  answer: the salad
+  explanation: Χωριάτικη is the classic village salad.
+  lemma: σαλάτα
+  target: η σαλάτα
+  sentence: Η σαλάτα έχει ντομάτα και αγγούρι.
+  sentenceTranslation: The salad has tomato and cucumber.
+  acceptedAnswers:
+    - salad
+  reading: i saláta
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: travel
+  cardType: cloze
+  prompt: Μένουμε στο ___ της Αθήνας.
+  answer: κέντρο
+  explanation: Followed by the genitive for of.
+  lemma: κέντρο
+  target: κέντρο
+  sentence: Μένουμε στο κέντρο της Αθήνας.
+  sentenceTranslation: We live in the centre of Athens.
+  hint: (centre)
+  reading: Ménume sto kéndro tis Athínas.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: food-dining
+  cardType: production
+  prompt: the tomato
+  answer: η ντομάτα
+  explanation: Ντ at the start of a word sounds like d.
+  lemma: ντομάτα
+  target: η ντομάτα
+  sentence: Η ντομάτα είναι κόκκινη.
+  sentenceTranslation: The tomato is red.
+  acceptedAnswers:
+    - ντομάτα
+  reading: i domáta
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: travel
+  cardType: recognition
+  prompt: η χώρα
+  answer: the country
+  explanation: On islands Χώρα is also the main town.
+  lemma: χώρα
+  target: η χώρα
+  sentence: Η Ελλάδα είναι μικρή χώρα.
+  sentenceTranslation: Greece is a small country.
+  acceptedAnswers:
+    - country
+  reading: i hóra
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: food-dining
+  cardType: recognition
+  prompt: το αυγό
+  answer: the egg
+  explanation: The newer spelling αβγό is also seen.
+  lemma: αυγό
+  target: το αυγό
+  sentence: Το αυγό είναι φρέσκο.
+  sentenceTranslation: The egg is fresh.
+  acceptedAnswers:
+    - egg
+  reading: to avghó
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: travel
+  cardType: cloze
+  prompt: Το μουσείο είναι ___ στο πάρκο.
+  answer: κοντά
+  explanation: Followed by σε, here στο.
+  lemma: κοντά
+  target: κοντά
+  sentence: Το μουσείο είναι κοντά στο πάρκο.
+  sentenceTranslation: The museum is near the park.
+  hint: (near / close)
+  reading: To musío íne kondá sto párko.
+  grammarTags:
+    - adverb
+- id: greek-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ πολύ, πάμε να φάμε.
+  answer: Πεινάω
+  explanation: Greek uses a verb here, not an adjective.
+  lemma: πεινάω
+  target: Πεινάω
+  sentence: Πεινάω πολύ, πάμε να φάμε.
+  sentenceTranslation: I'm very hungry, let's go eat.
+  acceptedAnswers:
+    - Πεινώ
+  hint: (I am hungry)
+  reading: Pináo polí, páme na fáme.
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: travel
+  cardType: recognition
+  prompt: μακριά
+  answer: far
+  explanation: Followed by από to say far from.
+  lemma: μακριά
+  target: μακριά
+  sentence: Είναι μακριά το αεροδρόμιο;
+  sentenceTranslation: Is the airport far?
+  acceptedAnswers:
+    - far away
+  reading: makriá
+  grammarTags:
+    - adverb
+- id: greek-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: food-dining
+  cardType: recognition
+  prompt: διψάω
+  answer: I am thirsty
+  explanation: A verb in Greek, like πεινάω.
+  lemma: διψάω
+  target: διψάω
+  sentence: Διψάω, έχεις λίγο νερό;
+  sentenceTranslation: I'm thirsty, do you have some water?
+  acceptedAnswers:
+    - I'm thirsty
+  reading: dhipsáo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: travel
+  cardType: production
+  prompt: the taxi
+  answer: το ταξί
+  explanation: Does not change in the plural except for the article.
+  lemma: ταξί
+  target: το ταξί
+  sentence: Το ταξί περιμένει έξω.
+  sentenceTranslation: The taxi is waiting outside.
+  acceptedAnswers:
+    - ταξί
+  reading: to taxí
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: food-dining
+  cardType: cloze
+  prompt: Το ___ ανοίγει στις επτά.
+  answer: εστιατόριο
+  explanation: A traditional casual one is called ταβέρνα.
+  lemma: εστιατόριο
+  target: εστιατόριο
+  sentence: Το εστιατόριο ανοίγει στις επτά.
+  sentenceTranslation: The restaurant opens at seven.
+  hint: (restaurant)
+  reading: To estiatório aníyi stis eptá.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: travel
+  cardType: recognition
+  prompt: έρχομαι
+  answer: I come
+  explanation: The past is ήρθα.
+  lemma: έρχομαι
+  target: έρχομαι
+  sentence: Έρχομαι σε πέντε λεπτά.
+  sentenceTranslation: I'm coming in five minutes.
+  acceptedAnswers:
+    - I'm coming
+  reading: érhome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: connectors
+  cardType: recognition
+  prompt: πάντα
+  answer: always
+  explanation: The opposite is ποτέ.
+  lemma: πάντα
+  target: πάντα
+  sentence: Ο Κώστας είναι πάντα χαρούμενος.
+  sentenceTranslation: Kostas is always happy.
+  reading: pánda
+  grammarTags:
+    - adverb
+- id: greek-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: travel
+  cardType: cloze
+  prompt: Τι ώρα ___ το τρένο;
+  answer: φεύγει
+  explanation: The subject often follows the verb in questions.
+  lemma: φεύγω
+  target: φεύγει
+  sentence: Τι ώρα φεύγει το τρένο;
+  sentenceTranslation: What time does the train leave?
+  hint: (leaves, it, departs)
+  reading: Ti óra févyi to tréno?
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: connectors
+  cardType: production
+  prompt: never
+  answer: ποτέ
+  explanation: Used together with δεν. The accent separates it from πότε.
+  lemma: ποτέ
+  target: ποτέ
+  sentence: Δεν πίνω ποτέ μπίρα.
+  sentenceTranslation: I never drink beer.
+  reading: poté
+  grammarTags:
+    - adverb
+- id: greek-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: daily-routine
+  cardType: recognition
+  prompt: το κορίτσι
+  answer: the girl
+  explanation: Neuter in grammar although it means a girl.
+  lemma: κορίτσι
+  target: το κορίτσι
+  sentence: Το κορίτσι διαβάζει ένα βιβλίο.
+  sentenceTranslation: The girl is reading a book.
+  acceptedAnswers:
+    - girl
+  reading: to korítsi
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: connectors
+  cardType: recognition
+  prompt: λίγο
+  answer: a little
+  explanation: Λίγο also softens requests, as in έλα λίγο.
+  lemma: λίγο
+  target: λίγο
+  sentence: Θέλω λίγο γάλα στον καφέ.
+  sentenceTranslation: I want a little milk in the coffee.
+  acceptedAnswers:
+    - a bit
+  reading: lígho
+  grammarTags:
+    - adverb
+- id: greek-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: daily-routine
+  cardType: production
+  prompt: the boy
+  answer: το αγόρι
+  explanation: Neuter in grammar although it means a boy.
+  lemma: αγόρι
+  target: το αγόρι
+  sentence: Το αγόρι παίζει με την μπάλα.
+  sentenceTranslation: The boy is playing with the ball.
+  acceptedAnswers:
+    - αγόρι
+  reading: to aghóri
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: connectors
+  cardType: cloze
+  prompt: Η Αθήνα είναι ___ μεγάλη από την Πάτρα.
+  answer: πιο
+  explanation: Unaccented πιο is one syllable.
+  lemma: πιο
+  target: πιο
+  sentence: Η Αθήνα είναι πιο μεγάλη από την Πάτρα.
+  sentenceTranslation: Athens is bigger than Patra.
+  hint: (more, before an adjective)
+  reading: I Athína íne pyo megháli apó tin Pátra.
+  grammarTags:
+    - adverb
+- id: greek-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: time-numbers
+  cardType: recognition
+  prompt: η Δευτέρα
+  answer: Monday
+  explanation: Literally second. Sunday counts as the first day.
+  lemma: Δευτέρα
+  target: η Δευτέρα
+  sentence: Η Δευτέρα είναι δύσκολη μέρα.
+  sentenceTranslation: Monday is a difficult day.
+  reading: i Dheftéra
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: connectors
+  cardType: recognition
+  prompt: μαζί
+  answer: together
+  explanation: Μαζί μου means with me.
+  lemma: μαζί
+  target: μαζί
+  sentence: Τρώμε μαζί κάθε Κυριακή.
+  sentenceTranslation: We eat together every Sunday.
+  reading: mazí
+  grammarTags:
+    - adverb
+- id: greek-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: time-numbers
+  cardType: cloze
+  prompt: Το ___ δεν δουλεύω.
+  answer: Σάββατο
+  explanation: The only neuter day of the week.
+  lemma: Σάββατο
+  target: Σάββατο
+  sentence: Το Σάββατο δεν δουλεύω.
+  sentenceTranslation: On Saturday I don't work.
+  hint: (Saturday)
+  reading: To Sávato dhen dhulévo.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: connectors
+  cardType: cloze
+  prompt: Έχω ___ δέκα ευρώ.
+  answer: μόνο
+  explanation: Placed before the word it limits.
+  lemma: μόνο
+  target: μόνο
+  sentence: Έχω μόνο δέκα ευρώ.
+  sentenceTranslation: I have only ten euros.
+  acceptedAnswers:
+    - μονάχα
+  hint: (only)
+  reading: Ého móno dhéka evró.
+  grammarTags:
+    - adverb
+- id: greek-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: time-numbers
+  cardType: recognition
+  prompt: η Κυριακή
+  answer: Sunday
+  explanation: From Κύριος, Lord.
+  lemma: Κυριακή
+  target: η Κυριακή
+  sentence: Η Κυριακή είναι ήσυχη.
+  sentenceTranslation: Sunday is quiet.
+  reading: i Kiriakí
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: daily-routine
+  cardType: recognition
+  prompt: ξυπνάω
+  answer: I wake up
+  explanation: Also means to wake someone else.
+  lemma: ξυπνάω
+  target: ξυπνάω
+  sentence: Ξυπνάω νωρίς κάθε μέρα.
+  sentenceTranslation: I wake up early every day.
+  reading: xipnáo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: time-numbers
+  cardType: production
+  prompt: Friday
+  answer: η Παρασκευή
+  explanation: Originally means preparation, before the Sabbath.
+  lemma: Παρασκευή
+  target: η Παρασκευή
+  sentence: Η Παρασκευή είναι η αγαπημένη μου μέρα.
+  sentenceTranslation: Friday is my favourite day.
+  acceptedAnswers:
+    - Παρασκευή
+  reading: i Paraskeví
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: daily-routine
+  cardType: production
+  prompt: I cook
+  answer: μαγειρεύω
+  explanation: Related to μάγειρας, cook.
+  lemma: μαγειρεύω
+  target: μαγειρεύω
+  sentence: Μαγειρεύω για όλη την οικογένεια.
+  sentenceTranslation: I cook for the whole family.
+  reading: mayirévo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: time-numbers
+  cardType: recognition
+  prompt: ο μήνας
+  answer: the month
+  explanation: The plural is οι μήνες.
+  lemma: μήνας
+  target: ο μήνας
+  sentence: Αυτός ο μήνας έχει τριάντα μέρες.
+  sentenceTranslation: This month has thirty days.
+  acceptedAnswers:
+    - month
+  reading: o mínas
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: daily-routine
+  cardType: recognition
+  prompt: παίζω
+  answer: I play
+  explanation: Used for games, sport and instruments.
+  lemma: παίζω
+  target: παίζω
+  sentence: Παίζω μπάλα με τα παιδιά.
+  sentenceTranslation: I play ball with the kids.
+  reading: pézo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: time-numbers
+  cardType: cloze
+  prompt: Αυτόν τον ___ μαθαίνω ελληνικά.
+  answer: χρόνο
+  explanation: Χρόνος means both time and year.
+  lemma: χρόνος
+  target: χρόνο
+  sentence: Αυτόν τον χρόνο μαθαίνω ελληνικά.
+  sentenceTranslation: This year I am learning Greek.
+  hint: (year)
+  reading: Aftón ton hróno mathéno eliniká.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+- id: greek-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ τα πιάτα μετά το φαγητό.
+  answer: Πλένω
+  explanation: To wash yourself use πλένομαι.
+  lemma: πλένω
+  target: Πλένω
+  sentence: Πλένω τα πιάτα μετά το φαγητό.
+  sentenceTranslation: I wash the dishes after the meal.
+  hint: (wash, I)
+  reading: Pléno ta pyáta metá to fayitó.
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: time-numbers
+  cardType: cloze
+  prompt: Σήμερα πρέπει να φύγω ___.
+  answer: νωρίς
+  explanation: The opposite is αργά.
+  lemma: νωρίς
+  target: νωρίς
+  sentence: Σήμερα πρέπει να φύγω νωρίς.
+  sentenceTranslation: Today I have to leave early.
+  hint: (early)
+  reading: Símera prépi na fígho norís.
+  grammarTags:
+    - adverb
+- id: greek-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: daily-routine
+  cardType: recognition
+  prompt: περπατάω
+  answer: I walk
+  explanation: Περπατώ is the shorter form.
+  lemma: περπατάω
+  target: περπατάω
+  sentence: Περπατάω στο πάρκο με τον σκύλο.
+  sentenceTranslation: I walk in the park with the dog.
+  reading: perpatáo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: time-numbers
+  cardType: recognition
+  prompt: αργά
+  answer: late
+  explanation: Means both late and slowly.
+  lemma: αργά
+  target: αργά
+  sentence: Τρώμε αργά το βράδυ.
+  sentenceTranslation: We eat late in the evening.
+  acceptedAnswers:
+    - slowly
+  reading: arghá
+  grammarTags:
+    - adverb
+- id: greek-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: daily-routine
+  cardType: production
+  prompt: the hand / arm
+  answer: το χέρι
+  explanation: Covers both hand and arm.
+  lemma: χέρι
+  target: το χέρι
+  sentence: Το χέρι μου είναι κρύο.
+  sentenceTranslation: My hand is cold.
+  acceptedAnswers:
+    - χέρι
+  reading: to héri
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: health-help
+  cardType: recognition
+  prompt: το πόδι
+  answer: the foot
+  explanation: Covers both foot and leg.
+  lemma: πόδι
+  target: το πόδι
+  sentence: Με πονάει το πόδι μου.
+  sentenceTranslation: My leg hurts.
+  acceptedAnswers:
+    - the leg
+    - foot
+    - leg
+  reading: to pódhi
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: work-study
+  cardType: recognition
+  prompt: το γραφείο
+  answer: the office
+  explanation: Means both the office and the desk.
+  lemma: γραφείο
+  target: το γραφείο
+  sentence: Το γραφείο μου είναι στον δεύτερο όροφο.
+  sentenceTranslation: My office is on the second floor.
+  acceptedAnswers:
+    - the desk
+    - office
+    - desk
+  reading: to ghrafío
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: health-help
+  cardType: cloze
+  prompt: Παίρνω ένα ___ για τον πόνο.
+  answer: φάρμακο
+  explanation: The root of the word pharmacy.
+  lemma: φάρμακο
+  target: φάρμακο
+  sentence: Παίρνω ένα φάρμακο για τον πόνο.
+  sentenceTranslation: I take a medicine for the pain.
+  hint: (medicine, object)
+  reading: Pérno éna fármako ya ton póno.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: work-study
+  cardType: cloze
+  prompt: Είμαι ___ στο πανεπιστήμιο.
+  answer: φοιτητής
+  explanation: A female student is φοιτήτρια. School pupils are μαθητές.
+  lemma: φοιτητής
+  target: φοιτητής
+  sentence: Είμαι φοιτητής στο πανεπιστήμιο.
+  sentenceTranslation: I am a student at the university.
+  hint: (student, male, university)
+  reading: Íme fititís sto panepistímio.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: health-help
+  cardType: recognition
+  prompt: η αστυνομία
+  answer: the police
+  explanation: Singular in Greek. The number to call is 100.
+  lemma: αστυνομία
+  target: η αστυνομία
+  sentence: Η αστυνομία έρχεται αμέσως.
+  sentenceTranslation: The police are coming right away.
+  acceptedAnswers:
+    - police
+  reading: i astinomía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: work-study
+  cardType: recognition
+  prompt: ο υπολογιστής
+  answer: the computer
+  explanation: Literally the calculator.
+  lemma: υπολογιστής
+  target: ο υπολογιστής
+  sentence: Ο υπολογιστής δεν δουλεύει.
+  sentenceTranslation: The computer isn't working.
+  acceptedAnswers:
+    - computer
+  reading: o ipoloyistís
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: health-help
+  cardType: cloze
+  prompt: Έχει μεγάλα πράσινα ___.
+  answer: μάτια
+  explanation: The singular is το μάτι.
+  lemma: μάτι
+  target: μάτια
+  sentence: Έχει μεγάλα πράσινα μάτια.
+  sentenceTranslation: She has big green eyes.
+  hint: (eyes)
+  reading: Éhi meghála prásina mátia.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - plural
+- id: greek-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: work-study
+  cardType: production
+  prompt: the question
+  answer: η ερώτηση
+  explanation: The plural is ερωτήσεις.
+  lemma: ερώτηση
+  target: η ερώτηση
+  sentence: Η ερώτηση είναι πολύ δύσκολη.
+  sentenceTranslation: The question is very difficult.
+  acceptedAnswers:
+    - ερώτηση
+  reading: i erótisi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: health-help
+  cardType: recognition
+  prompt: κουρασμένος
+  answer: tired
+  explanation: A woman says κουρασμένη.
+  lemma: κουρασμένος
+  target: κουρασμένος
+  sentence: Είμαι πολύ κουρασμένος σήμερα.
+  sentenceTranslation: I'm very tired today.
+  hint: (masculine)
+  reading: kurazménos
+  grammarTags:
+    - adjective
+- id: greek-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: work-study
+  cardType: recognition
+  prompt: η απάντηση
+  answer: the answer
+  explanation: The opposite is ερώτηση.
+  lemma: απάντηση
+  target: η απάντηση
+  sentence: Η απάντηση είναι σωστή.
+  sentenceTranslation: The answer is correct.
+  acceptedAnswers:
+    - answer
+  reading: i apándisi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: health-help
+  cardType: production
+  prompt: better
+  answer: καλύτερα
+  explanation: Irregular comparative of καλά.
+  lemma: καλά
+  target: καλύτερα
+  sentence: Σήμερα νιώθω πολύ καλύτερα.
+  sentenceTranslation: Today I feel much better.
+  acceptedAnswers:
+    - πιο καλά
+  hint: (adverb)
+  reading: kalítera
+  grammarTags:
+    - adverb
+- id: greek-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: work-study
+  cardType: cloze
+  prompt: Τι σημαίνει αυτή η ___;
+  answer: λέξη
+  explanation: The plural is λέξεις.
+  lemma: λέξη
+  target: λέξη
+  sentence: Τι σημαίνει αυτή η λέξη;
+  sentenceTranslation: What does this word mean?
+  hint: (word)
+  reading: Ti siméni aftí i léxi?
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: shopping
+  cardType: recognition
+  prompt: η αγορά
+  answer: the market
+  explanation: A street market is called λαϊκή.
+  lemma: αγορά
+  target: η αγορά
+  sentence: Η αγορά είναι ανοιχτή το πρωί.
+  sentenceTranslation: The market is open in the morning.
+  acceptedAnswers:
+    - the purchase
+    - market
+    - purchase
+  reading: i aghorá
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: food-dining
+  cardType: cloze
+  prompt: Βάζεις ___ στο τσάι;
+  answer: ζάχαρη
+  explanation: A medium sweet Greek coffee is called μέτριος.
+  lemma: ζάχαρη
+  target: ζάχαρη
+  sentence: Βάζεις ζάχαρη στο τσάι;
+  sentenceTranslation: Do you put sugar in tea?
+  hint: (sugar)
+  reading: Vázis záhari sto tsái?
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: shopping
+  cardType: cloze
+  prompt: Αγοράζω ___ για το ταξίδι.
+  answer: ρούχα
+  explanation: Usually plural. One item is ένα ρούχο.
+  lemma: ρούχο
+  target: ρούχα
+  sentence: Αγοράζω ρούχα για το ταξίδι.
+  sentenceTranslation: I'm buying clothes for the trip.
+  hint: (clothes)
+  reading: Aghorázo rúha ya to taxídhi.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - plural
+- id: greek-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: food-dining
+  cardType: recognition
+  prompt: το αλάτι
+  answer: the salt
+  explanation: Pepper is το πιπέρι.
+  lemma: αλάτι
+  target: το αλάτι
+  sentence: Το φαγητό θέλει λίγο αλάτι.
+  sentenceTranslation: The food needs a little salt.
+  acceptedAnswers:
+    - salt
+  reading: to aláti
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: shopping
+  cardType: recognition
+  prompt: η τιμή
+  answer: the price
+  explanation: Also means honour.
+  lemma: τιμή
+  target: η τιμή
+  sentence: Η τιμή είναι πολύ καλή.
+  sentenceTranslation: The price is very good.
+  acceptedAnswers:
+    - price
+  reading: i timí
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: food-dining
+  cardType: cloze
+  prompt: Έχουμε κλείσει ένα ___ για τέσσερα άτομα.
+  answer: τραπέζι
+  explanation: Κλείνω means to book as well as to close.
+  lemma: τραπέζι
+  target: τραπέζι
+  sentence: Έχουμε κλείσει ένα τραπέζι για τέσσερα άτομα.
+  sentenceTranslation: We have reserved a table for four people.
+  hint: (table)
+  reading: Éhume klísi éna trapézi ya tésera átoma.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: shopping
+  cardType: production
+  prompt: the shirt
+  answer: το πουκάμισο
+  explanation: A T-shirt is μπλουζάκι.
+  lemma: πουκάμισο
+  target: το πουκάμισο
+  sentence: Το πουκάμισο είναι άσπρο.
+  sentenceTranslation: The shirt is white.
+  acceptedAnswers:
+    - πουκάμισο
+  reading: to pukámiso
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: food-dining
+  cardType: recognition
+  prompt: το πρωινό
+  answer: breakfast
+  explanation: From πρωί, morning.
+  lemma: πρωινό
+  target: το πρωινό
+  sentence: Το πρωινό είναι στις οκτώ.
+  sentenceTranslation: Breakfast is at eight.
+  acceptedAnswers:
+    - the breakfast
+  reading: to proinó
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: shopping
+  cardType: recognition
+  prompt: ψάχνω
+  answer: I look for
+  explanation: Takes a direct object with no preposition.
+  lemma: ψάχνω
+  target: ψάχνω
+  sentence: Ψάχνω ένα δώρο για τη μαμά.
+  sentenceTranslation: I'm looking for a gift for mum.
+  acceptedAnswers:
+    - I'm looking for
+    - I search
+  reading: psáhno
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: food-dining
+  cardType: production
+  prompt: the apple
+  answer: το μήλο
+  explanation: Fruit names are often neuter.
+  lemma: μήλο
+  target: το μήλο
+  sentence: Τρώω ένα μήλο κάθε μέρα.
+  sentenceTranslation: I eat an apple every day.
+  acceptedAnswers:
+    - μήλο
+  reading: to mílo
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: shopping
+  cardType: cloze
+  prompt: Θέλω ένα ___ παντελόνι.
+  answer: μαύρο
+  explanation: Colours agree with the noun.
+  lemma: μαύρος
+  target: μαύρο
+  sentence: Θέλω ένα μαύρο παντελόνι.
+  sentenceTranslation: I want black trousers.
+  hint: (black, neuter)
+  reading: Thélo éna mávro pandelóni.
+  grammarTags:
+    - adjective
+- id: greek-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: food-dining
+  cardType: recognition
+  prompt: το πορτοκάλι
+  answer: the orange
+  explanation: The colour orange is πορτοκαλί.
+  lemma: πορτοκάλι
+  target: το πορτοκάλι
+  sentence: Το πορτοκάλι είναι πολύ γλυκό.
+  sentenceTranslation: The orange is very sweet.
+  acceptedAnswers:
+    - orange
+  reading: to portokáli
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: shopping
+  cardType: recognition
+  prompt: κόκκινο
+  answer: red
+  explanation: Red wine is κόκκινο κρασί.
+  lemma: κόκκινος
+  target: κόκκινο
+  sentence: Το κόκκινο φόρεμα είναι όμορφο.
+  sentenceTranslation: The red dress is beautiful.
+  hint: (neuter)
+  reading: kókino
+  grammarTags:
+    - adjective
+- id: greek-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: food-dining
+  cardType: cloze
+  prompt: Θέλω ένα ___ κρασί, παρακαλώ.
+  answer: ποτήρι
+  explanation: No word for of is needed after ποτήρι.
+  lemma: ποτήρι
+  target: ποτήρι
+  sentence: Θέλω ένα ποτήρι κρασί, παρακαλώ.
+  sentenceTranslation: I want a glass of wine, please.
+  hint: (glass)
+  reading: Thélo éna potíri krasí, parakaló.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: shopping
+  cardType: production
+  prompt: white
+  answer: άσπρο
+  explanation: Λευκό is a bit more formal and is used for wine.
+  lemma: άσπρος
+  target: άσπρο
+  sentence: Θέλω το άσπρο πουκάμισο.
+  sentenceTranslation: I want the white shirt.
+  acceptedAnswers:
+    - λευκό
+  hint: (neuter)
+  reading: áspro
+  grammarTags:
+    - adjective
+- id: greek-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: food-dining
+  cardType: recognition
+  prompt: νόστιμο
+  answer: tasty
+  explanation: A good compliment to give the cook.
+  lemma: νόστιμος
+  target: νόστιμο
+  sentence: Το ψάρι είναι πολύ νόστιμο.
+  sentenceTranslation: The fish is very tasty.
+  acceptedAnswers:
+    - delicious
+  hint: (neuter)
+  reading: nóstimo
+  grammarTags:
+    - adjective
+- id: greek-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: shopping
+  cardType: recognition
+  prompt: μπλε
+  answer: blue
+  explanation: Never changes form.
+  lemma: μπλε
+  target: μπλε
+  sentence: Η πόρτα του σπιτιού είναι μπλε.
+  sentenceTranslation: The door of the house is blue.
+  reading: ble
+  grammarTags:
+    - adjective
+- id: greek-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: food-dining
+  cardType: production
+  prompt: the chicken
+  answer: το κοτόπουλο
+  explanation: The live hen is κότα.
+  lemma: κοτόπουλο
+  target: το κοτόπουλο
+  sentence: Το κοτόπουλο είναι στον φούρνο.
+  sentenceTranslation: The chicken is in the oven.
+  acceptedAnswers:
+    - κοτόπουλο
+  reading: to kotópulo
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: greetings
+  cardType: recognition
+  prompt: ο κύριος
+  answer: the gentleman
+  explanation: When calling someone use κύριε.
+  lemma: κύριος
+  target: ο κύριος
+  sentence: Ο κύριος Παπάς είναι στο γραφείο.
+  sentenceTranslation: Mr Papas is in the office.
+  acceptedAnswers:
+    - Mr
+    - sir
+    - gentleman
+  reading: o kírios
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: food-dining
+  cardType: recognition
+  prompt: το παγωτό
+  answer: the ice cream
+  explanation: From παγώνω, I freeze.
+  lemma: παγωτό
+  target: το παγωτό
+  sentence: Το παγωτό είναι για τα παιδιά.
+  sentenceTranslation: The ice cream is for the children.
+  acceptedAnswers:
+    - ice cream
+  reading: to paghotó
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: greetings
+  cardType: cloze
+  prompt: Καλημέρα σας, ___ Μαρία!
+  answer: κυρία
+  explanation: Often used with the first name to be polite but warm.
+  lemma: κυρία
+  target: κυρία
+  sentence: Καλημέρα σας, κυρία Μαρία!
+  sentenceTranslation: Good morning, Mrs Maria!
+  hint: (Mrs / madam)
+  reading: Kaliméra sas, kiría María!
+  grammarTags:
+    - noun
+    - feminine
+    - vocative
+    - singular
+- id: greek-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: food-dining
+  cardType: cloze
+  prompt: Μπορούμε να δούμε τον ___;
+  answer: κατάλογο
+  explanation: Μενού is also widely understood.
+  lemma: κατάλογος
+  target: κατάλογο
+  sentence: Μπορούμε να δούμε τον κατάλογο;
+  sentenceTranslation: Can we see the menu?
+  hint: (menu / catalogue)
+  reading: Borúme na dhúme ton katálogho?
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+- id: greek-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: greetings
+  cardType: recognition
+  prompt: Καλό ταξίδι
+  answer: have a good trip
+  explanation: Καλό plus a neuter noun makes many wishes.
+  lemma: Καλό ταξίδι
+  target: Καλό ταξίδι
+  sentence: Καλό ταξίδι και καλή διασκέδαση!
+  sentenceTranslation: Have a good trip and have fun!
+  acceptedAnswers:
+    - bon voyage
+    - safe travels
+  reading: Kaló taxídhi
+  grammarTags:
+    - phrase
+- id: greek-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: travel
+  cardType: recognition
+  prompt: το διαβατήριο
+  answer: the passport
+  explanation: From διαβαίνω, I pass through.
+  lemma: διαβατήριο
+  target: το διαβατήριο
+  sentence: Το διαβατήριό μου είναι στην τσάντα.
+  sentenceTranslation: My passport is in the bag.
+  acceptedAnswers:
+    - passport
+  reading: to dhiavatírio
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: greetings
+  cardType: production
+  prompt: Good luck
+  answer: Καλή τύχη
+  explanation: Καλή επιτυχία is common for exams.
+  lemma: Καλή τύχη
+  target: Καλή τύχη
+  sentence: Καλή τύχη στις εξετάσεις σου!
+  sentenceTranslation: Good luck in your exams!
+  acceptedAnswers:
+    - Καλή επιτυχία
+  reading: Kalí tíhi
+  grammarTags:
+    - phrase
+- id: greek-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: travel
+  cardType: cloze
+  prompt: Το ___ φτάνει στις οκτώ.
+  answer: τρένο
+  explanation: The older spelling is τραίνο.
+  lemma: τρένο
+  target: τρένο
+  sentence: Το τρένο φτάνει στις οκτώ.
+  sentenceTranslation: The train arrives at eight.
+  hint: (train)
+  reading: To tréno ftáni stis októ.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: greetings
+  cardType: recognition
+  prompt: Κι εγώ
+  answer: me too
+  explanation: Κι replaces και before a vowel.
+  lemma: Κι εγώ
+  target: Κι εγώ
+  sentence: Κι εγώ θέλω έναν καφέ.
+  sentenceTranslation: I want a coffee too.
+  acceptedAnswers:
+    - so do I
+    - I do too
+    - and I
+  reading: Ki eghó
+  grammarTags:
+    - phrase
+- id: greek-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: travel
+  cardType: recognition
+  prompt: ο χάρτης
+  answer: the map
+  explanation: Masculine. The accusative is τον χάρτη.
+  lemma: χάρτης
+  target: ο χάρτης
+  sentence: Ο χάρτης είναι στο αυτοκίνητο.
+  sentenceTranslation: The map is in the car.
+  acceptedAnswers:
+    - map
+  reading: o hártis
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: greetings
+  cardType: cloze
+  prompt: Ευχαριστώ πολύ, ___, καλό βράδυ!
+  answer: επίσης
+  explanation: The standard reply when someone wishes you well.
+  lemma: επίσης
+  target: επίσης
+  sentence: Ευχαριστώ πολύ, επίσης, καλό βράδυ!
+  sentenceTranslation: Thank you very much, you too, have a nice evening!
+  hint: (you too, reply to a wish)
+  reading: Efharistó polí, epísis, kaló vrádhi!
+  grammarTags:
+    - adverb
+- id: greek-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: travel
+  cardType: cloze
+  prompt: Πηγαίνετε ___ και μετά αριστερά.
+  answer: ευθεία
+  explanation: Ευ sounds like ef before θ.
+  lemma: ευθεία
+  target: ευθεία
+  sentence: Πηγαίνετε ευθεία και μετά αριστερά.
+  sentenceTranslation: Go straight and then left.
+  acceptedAnswers:
+    - ίσια
+  hint: (straight ahead)
+  reading: Piyénete efthía ke metá aristerá.
+  grammarTags:
+    - adverb
+- id: greek-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: greetings
+  cardType: recognition
+  prompt: η παρέα
+  answer: the company
+  explanation: Κάνω παρέα means to hang out with someone.
+  lemma: παρέα
+  target: η παρέα
+  sentence: Η παρέα μας είναι πολύ καλή.
+  sentenceTranslation: Our group of friends is very nice.
+  acceptedAnswers:
+    - the group of friends
+    - company
+    - group of friends
+  reading: i paréa
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: travel
+  cardType: recognition
+  prompt: η βαλίτσα
+  answer: the suitcase
+  explanation: The plural is βαλίτσες.
+  lemma: βαλίτσα
+  target: η βαλίτσα
+  sentence: Η βαλίτσα είναι πολύ βαριά.
+  sentenceTranslation: The suitcase is very heavy.
+  acceptedAnswers:
+    - suitcase
+  reading: i valítsa
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: greetings
+  cardType: production
+  prompt: the name
+  answer: το όνομα
+  explanation: The surname is το επώνυμο.
+  lemma: όνομα
+  target: το όνομα
+  sentence: Το όνομά μου είναι Σοφία.
+  sentenceTranslation: My name is Sofia.
+  acceptedAnswers:
+    - όνομα
+  reading: to ónoma
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: travel
+  cardType: production
+  prompt: the (bus) stop
+  answer: η στάση
+  explanation: Also means attitude or posture.
+  lemma: στάση
+  target: η στάση
+  sentence: Η στάση είναι μπροστά στο σχολείο.
+  sentenceTranslation: The stop is in front of the school.
+  acceptedAnswers:
+    - στάση
+  reading: i stási
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: daily-routine
+  cardType: cloze
+  prompt: Τα βιβλία είναι ___ στο ράφι.
+  answer: πάνω
+  explanation: Followed by σε for contact. The opposite is κάτω.
+  lemma: πάνω
+  target: πάνω
+  sentence: Τα βιβλία είναι πάνω στο ράφι.
+  sentenceTranslation: The books are on the shelf.
+  acceptedAnswers:
+    - επάνω
+  hint: (on / on top of)
+  reading: Ta vivlía íne páno sto ráfi.
+  grammarTags:
+    - adverb
+- id: greek-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: travel
+  cardType: recognition
+  prompt: πάω
+  answer: I go
+  explanation: Short everyday form of πηγαίνω.
+  lemma: πάω
+  target: πάω
+  sentence: Πάω στην τράπεζα και γυρίζω.
+  sentenceTranslation: I'm going to the bank and coming back.
+  acceptedAnswers:
+    - I'm going
+  reading: páo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: daily-routine
+  cardType: recognition
+  prompt: κάτω
+  answer: down
+  explanation: Κάτω από means under.
+  lemma: κάτω
+  target: κάτω
+  sentence: Η γάτα κοιμάται κάτω από το κρεβάτι.
+  sentenceTranslation: The cat sleeps under the bed.
+  acceptedAnswers:
+    - below
+    - under
+  reading: káto
+  grammarTags:
+    - adverb
+- id: greek-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: travel
+  cardType: cloze
+  prompt: Κάθομαι ___ στο παράθυρο.
+  answer: δίπλα
+  explanation: Followed by σε, here στο.
+  lemma: δίπλα
+  target: δίπλα
+  sentence: Κάθομαι δίπλα στο παράθυρο.
+  sentenceTranslation: I sit next to the window.
+  hint: (next to)
+  reading: Káthome dhípla sto paráthiro.
+  grammarTags:
+    - adverb
+- id: greek-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: daily-routine
+  cardType: production
+  prompt: I open
+  answer: ανοίγω
+  explanation: Also used to turn on lights and devices.
+  lemma: ανοίγω
+  target: ανοίγω
+  sentence: Ανοίγω το παράθυρο το πρωί.
+  sentenceTranslation: I open the window in the morning.
+  reading: anígho
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: travel
+  cardType: recognition
+  prompt: μπροστά
+  answer: in front
+  explanation: The opposite is πίσω.
+  lemma: μπροστά
+  target: μπροστά
+  sentence: Το ταξί είναι μπροστά στο ξενοδοχείο.
+  sentenceTranslation: The taxi is in front of the hotel.
+  acceptedAnswers:
+    - ahead
+  reading: brostá
+  grammarTags:
+    - adverb
+- id: greek-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: daily-routine
+  cardType: recognition
+  prompt: κλείνω
+  answer: I close
+  explanation: Also means to switch off and to reserve.
+  lemma: κλείνω
+  target: κλείνω
+  sentence: Κλείνω την πόρτα και φεύγω.
+  sentenceTranslation: I close the door and leave.
+  acceptedAnswers:
+    - I turn off
+    - I book
+  reading: klíno
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: travel
+  cardType: production
+  prompt: behind / back
+  answer: πίσω
+  explanation: Followed by από before a noun.
+  lemma: πίσω
+  target: πίσω
+  sentence: Ο κήπος είναι πίσω από το σπίτι.
+  sentenceTranslation: The garden is behind the house.
+  reading: píso
+  grammarTags:
+    - adverb
+- id: greek-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ στην καρέκλα και διαβάζω.
+  answer: Κάθομαι
+  explanation: Ends in -μαι. The past is κάθισα.
+  lemma: κάθομαι
+  target: Κάθομαι
+  sentence: Κάθομαι στην καρέκλα και διαβάζω.
+  sentenceTranslation: I sit on the chair and read.
+  hint: (I sit)
+  reading: Káthome stin karékla ke dhiavázo.
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: travel
+  cardType: recognition
+  prompt: το εισιτήριό μου
+  answer: my ticket
+  explanation: Words stressed on the third last syllable gain a second accent before μου.
+  lemma: εισιτήριό μου
+  target: το εισιτήριό μου
+  sentence: Δεν βρίσκω το εισιτήριό μου.
+  sentenceTranslation: I can't find my ticket.
+  reading: to isitírió mu
+  grammarTags:
+    - phrase
+- id: greek-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: daily-routine
+  cardType: recognition
+  prompt: περιμένω
+  answer: I wait
+  explanation: Takes a direct object with no word for for.
+  lemma: περιμένω
+  target: περιμένω
+  sentence: Περιμένω το λεωφορείο εδώ.
+  sentenceTranslation: I'm waiting for the bus here.
+  acceptedAnswers:
+    - I'm waiting
+    - I expect
+  reading: periméno
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: travel
+  cardType: cloze
+  prompt: Τα κλειδιά είναι ___ στην τσάντα.
+  answer: μέσα
+  explanation: Followed by σε before a noun. The opposite is έξω.
+  lemma: μέσα
+  target: μέσα
+  sentence: Τα κλειδιά είναι μέσα στην τσάντα.
+  sentenceTranslation: The keys are inside the bag.
+  hint: (inside)
+  reading: Ta klidhyá íne mésa stin tsánda.
+  grammarTags:
+    - adverb
+- id: greek-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: daily-routine
+  cardType: production
+  prompt: I take / I get
+  answer: παίρνω
+  explanation: Παίρνω τηλέφωνο means to phone.
+  lemma: παίρνω
+  target: παίρνω
+  sentence: Παίρνω το μετρό κάθε πρωί.
+  sentenceTranslation: I take the metro every morning.
+  reading: pérno
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: travel
+  cardType: recognition
+  prompt: έξω
+  answer: outside
+  explanation: Πάμε έξω means let's go out.
+  lemma: έξω
+  target: έξω
+  sentence: Τα παιδιά παίζουν έξω.
+  sentenceTranslation: The children are playing outside.
+  acceptedAnswers:
+    - out
+  reading: éxo
+  grammarTags:
+    - adverb
+- id: greek-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: daily-routine
+  cardType: recognition
+  prompt: δίνω
+  answer: I give
+  explanation: Σε plus accusative marks the receiver.
+  lemma: δίνω
+  target: δίνω
+  sentence: Δίνω το βιβλίο στη Μαρία.
+  sentenceTranslation: I give the book to Maria.
+  reading: dhíno
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: daily-routine
+  cardType: cloze
+  prompt: Εμείς ___ σε ένα μικρό νησί.
+  answer: ζούμε
+  explanation: The ending -ούμε marks we.
+  lemma: ζω
+  target: ζούμε
+  sentence: Εμείς ζούμε σε ένα μικρό νησί.
+  sentenceTranslation: We live on a small island.
+  acceptedAnswers:
+    - μένουμε
+  hint: (we live)
+  reading: Emís zúme se éna mikró nisí.
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: daily-routine
+  cardType: cloze
+  prompt: Δεν ___ τα γυαλιά μου.
+  answer: βρίσκω
+  explanation: The past is βρήκα.
+  lemma: βρίσκω
+  target: βρίσκω
+  sentence: Δεν βρίσκω τα γυαλιά μου.
+  sentenceTranslation: I can't find my glasses.
+  hint: (I find / can find)
+  reading: Dhen vrísko ta yalyá mu.
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: work-study
+  cardType: recognition
+  prompt: αρχίζω
+  answer: I start
+  explanation: Ξεκινάω is a close synonym.
+  lemma: αρχίζω
+  target: αρχίζω
+  sentence: Αρχίζω δουλειά στις εννέα.
+  sentenceTranslation: I start work at nine.
+  acceptedAnswers:
+    - I begin
+  reading: arhízo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: daily-routine
+  cardType: recognition
+  prompt: βάζω
+  answer: I put
+  explanation: Also used for putting on clothes.
+  lemma: βάζω
+  target: βάζω
+  sentence: Βάζω τα ρούχα στη βαλίτσα.
+  sentenceTranslation: I put the clothes in the suitcase.
+  reading: vázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: work-study
+  cardType: production
+  prompt: I finish
+  answer: τελειώνω
+  explanation: The past is τελείωσα.
+  lemma: τελειώνω
+  target: τελειώνω
+  sentence: Τελειώνω τη δουλειά στις πέντε.
+  sentenceTranslation: I finish work at five.
+  reading: telyóno
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: opinions
+  cardType: cloze
+  prompt: Το σπίτι σου είναι ___ από το δικό μου.
+  answer: καλύτερο
+  explanation: Irregular comparative of καλός.
+  lemma: καλός
+  target: καλύτερο
+  sentence: Το σπίτι σου είναι καλύτερο από το δικό μου.
+  sentenceTranslation: Your house is better than mine.
+  hint: (better, neuter adjective)
+  reading: To spíti su íne kalítero apó to dhikó mu.
+  grammarTags:
+    - adjective
+  acceptedAnswers:
+    - πιο καλό
+- id: greek-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: work-study
+  cardType: recognition
+  prompt: εξηγώ
+  answer: I explain
+  explanation: Stressed on the last syllable, like μπορώ.
+  lemma: εξηγώ
+  target: εξηγώ
+  sentence: Εξηγώ το μάθημα στην αδερφή μου.
+  sentenceTranslation: I explain the lesson to my sister.
+  reading: exighó
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: opinions
+  cardType: recognition
+  prompt: όμορφη
+  answer: beautiful
+  explanation: The masculine is όμορφος.
+  lemma: όμορφος
+  target: όμορφη
+  sentence: Η Σαντορίνη είναι πολύ όμορφη.
+  sentenceTranslation: Santorini is very beautiful.
+  acceptedAnswers:
+    - pretty
+  hint: (feminine)
+  reading: ómorfi
+  grammarTags:
+    - adjective
+- id: greek-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: connectors
+  cardType: recognition
+  prompt: επίσης
+  answer: also
+  explanation: Also the reply to a good wish, meaning you too.
+  lemma: επίσης
+  target: επίσης
+  sentence: Μιλάω επίσης λίγα γαλλικά.
+  sentenceTranslation: I also speak a little French.
+  acceptedAnswers:
+    - too
+    - as well
+  reading: epísis
+  grammarTags:
+    - adverb
+- id: greek-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: opinions
+  cardType: production
+  prompt: I think
+  answer: νομίζω
+  explanation: For an impression or opinion. Often followed by ότι.
+  lemma: νομίζω
+  target: νομίζω
+  sentence: Νομίζω ότι θα βρέξει.
+  sentenceTranslation: I think it will rain.
+  acceptedAnswers:
+    - πιστεύω
+    - θεωρώ
+  hint: (believe)
+  reading: nomízo
+  grammarTags:
+    - verb
+    - present
+- id: greek-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: connectors
+  cardType: cloze
+  prompt: ___ πάω στο αεροδρόμιο;
+  answer: Πώς
+  explanation: Question πώς keeps its accent.
+  lemma: πώς
+  target: Πώς
+  sentence: Πώς πάω στο αεροδρόμιο;
+  sentenceTranslation: How do I get to the airport?
+  hint: (how)
+  reading: Pós páo sto aerodhrómio?
+  grammarTags:
+    - adverb
+- id: greek-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: opinions
+  cardType: recognition
+  prompt: σωστό
+  answer: correct
+  explanation: The opposite is λάθος.
+  lemma: σωστός
+  target: σωστό
+  sentence: Αυτό που λες είναι σωστό.
+  sentenceTranslation: What you say is correct.
+  acceptedAnswers:
+    - right
+  hint: (neuter)
+  reading: sostó
+  grammarTags:
+    - adjective
+- id: greek-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: connectors
+  cardType: recognition
+  prompt: κάτι
+  answer: something
+  explanation: Τίποτα is nothing or anything.
+  lemma: κάτι
+  target: κάτι
+  sentence: Θέλεις κάτι να πιεις;
+  sentenceTranslation: Do you want something to drink?
+  reading: káti
+  grammarTags:
+    - pronoun
+- id: greek-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: opinions
+  cardType: cloze
+  prompt: Συγγνώμη, έκανα ένα ___.
+  answer: λάθος
+  explanation: A neuter noun. The plural is λάθη.
+  lemma: λάθος
+  target: λάθος
+  sentence: Συγγνώμη, έκανα ένα λάθος.
+  sentenceTranslation: Sorry, I made a mistake.
+  hint: (mistake / wrong)
+  reading: Singnómi, ékana éna láthos.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: connectors
+  cardType: production
+  prompt: nothing
+  answer: τίποτα
+  explanation: Used with δεν. Also a casual reply to thank you.
+  lemma: τίποτα
+  target: τίποτα
+  sentence: Δεν έχω τίποτα στην τσάντα μου.
+  sentenceTranslation: I have nothing in my bag.
+  reading: típota
+  grammarTags:
+    - pronoun
+- id: greek-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: time-numbers
+  cardType: cloze
+  prompt: Το μάθημα αρχίζει στις οκτώ και ___.
+  answer: μισή
+  explanation: Literally eight and half.
+  lemma: μισός
+  target: μισή
+  sentence: Το μάθημα αρχίζει στις οκτώ και μισή.
+  sentenceTranslation: The lesson starts at half past eight.
+  hint: (half past)
+  reading: To máthima arhízi stis októ ke misí.
+  grammarTags:
+    - adjective
+- id: greek-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: time-numbers
+  cardType: recognition
+  prompt: πού και πού
+  answer: now and then
+  explanation: Literally where and where.
+  lemma: πού και πού
+  target: πού και πού
+  sentence: Πού και πού τρώμε έξω.
+  sentenceTranslation: Every now and then we eat out.
+  acceptedAnswers:
+    - occasionally
+    - every now and then
+  reading: pú ke pú
+  grammarTags:
+    - phrase
+- id: greek-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: time-numbers
+  cardType: recognition
+  prompt: τώρα αμέσως
+  answer: right now
+  explanation: Αμέσως alone means immediately.
+  lemma: τώρα αμέσως
+  target: τώρα αμέσως
+  sentence: Πρέπει να φύγουμε τώρα αμέσως.
+  sentenceTranslation: We have to leave right now.
+  acceptedAnswers:
+    - right away
+    - immediately
+  reading: tóra amésos
+  grammarTags:
+    - phrase
+- id: greek-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: health-help
+  cardType: production
+  prompt: the mouth
+  answer: το στόμα
+  explanation: The plural is στόματα.
+  lemma: στόμα
+  target: το στόμα
+  sentence: Το στόμα μου είναι ξερό.
+  sentenceTranslation: My mouth is dry.
+  acceptedAnswers:
+    - στόμα
+  reading: to stóma
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: time-numbers
+  cardType: production
+  prompt: seven
+  answer: επτά
+  explanation: Εφτά is the everyday spoken form.
+  lemma: επτά
+  target: επτά
+  sentence: Το δείπνο είναι στις επτά.
+  sentenceTranslation: Dinner is at seven.
+  acceptedAnswers:
+    - εφτά
+  reading: eptá
+  grammarTags:
+    - numeral
+- id: greek-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: work-study
+  cardType: recognition
+  prompt: το μολύβι
+  answer: the pencil
+  explanation: A pen is το στυλό.
+  lemma: μολύβι
+  target: το μολύβι
+  sentence: Το μολύβι είναι πάνω στο τραπέζι.
+  sentenceTranslation: The pencil is on the table.
+  acceptedAnswers:
+    - pencil
+  reading: to molívi
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: time-numbers
+  cardType: recognition
+  prompt: οκτώ
+  answer: eight
+  explanation: Οχτώ is the everyday spoken form.
+  lemma: οκτώ
+  target: οκτώ
+  sentence: Το σχολείο αρχίζει στις οκτώ.
+  sentenceTranslation: School starts at eight.
+  reading: októ
+  grammarTags:
+    - numeral
+- id: greek-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: time-numbers
+  cardType: cloze
+  prompt: Το μαγαζί ανοίγει στις ___ το πρωί.
+  answer: εννέα
+  explanation: Εννιά is the everyday spoken form.
+  lemma: εννέα
+  target: εννέα
+  sentence: Το μαγαζί ανοίγει στις εννέα το πρωί.
+  sentenceTranslation: The shop opens at nine in the morning.
+  acceptedAnswers:
+    - εννιά
+  hint: (nine)
+  reading: To maghazí aníyi stis enéa to proí.
+  grammarTags:
+    - numeral

@@ -1,0 +1,5218 @@
+- id: hebrew-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: שלום
+  answer: hello
+  explanation: Set expression. Also means peace and can be used when leaving. Example reads shalom, ani daniel mi-tel aviv.
+  lemma: שלום
+  target: שלום
+  sentence: שלום, אני דניאל מתל אביב
+  sentenceTranslation: Hello, I am Daniel from Tel Aviv
+  acceptedAnswers:
+    - hi
+    - peace
+    - goodbye
+  hint: (neutral greeting, any time of day)
+  reading: shalom
+  grammarTags:
+    - expression
+- id: hebrew-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: greetings
+  cardType: cloze
+  prompt: ___ על הקפה, דנה
+  answer: תודה
+  explanation: Set expression. Say toda raba for many thanks. Example reads toda al ha-kafe, dana.
+  lemma: תודה
+  target: תודה
+  sentence: תודה על הקפה, דנה
+  sentenceTranslation: Thanks for the coffee, Dana
+  hint: (thank you)
+  reading: toda
+  grammarTags:
+    - expression
+- id: hebrew-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: health-help
+  cardType: recognition
+  prompt: אני לא מבין
+  answer: I don't understand
+  explanation: Fixed phrase. A woman says ani lo mevina. Example reads ani lo mevin et ha-she'ela.
+  lemma: אני לא מבין
+  target: אני לא מבין
+  sentence: אני לא מבין את השאלה
+  sentenceTranslation: I don't understand the question
+  hint: (male speaker)
+  reading: ani lo mevin
+  grammarTags:
+    - phrase
+- id: hebrew-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: greetings
+  cardType: production
+  prompt: please
+  answer: בבקשה
+  explanation: Set expression. Also used for you are welcome and here you go. Example reads kos mayim akhat, bevakasha.
+  lemma: בבקשה
+  target: בבקשה
+  sentence: כוס מים אחת, בבקשה
+  sentenceTranslation: One glass of water, please
+  hint: (polite request word)
+  reading: bevakasha
+  grammarTags:
+    - expression
+- id: hebrew-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: recognition
+  prompt: סליחה
+  answer: excuse me
+  explanation: Set expression. Works both to get attention and to apologize. Example reads slikha, eyfo ha-takhana ha-merkazit?
+  lemma: סליחה
+  target: סליחה
+  sentence: סליחה, איפה התחנה המרכזית?
+  sentenceTranslation: Excuse me, where is the central station?
+  acceptedAnswers:
+    - sorry
+  hint: (to get someone's attention)
+  reading: slikha
+  grammarTags:
+    - expression
+- id: hebrew-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: health-help
+  cardType: cloze
+  prompt: סליחה, ___?
+  answer: אתה מדבר אנגלית
+  explanation: Fixed phrase. To a woman say at medaberet anglit. Example reads slikha, ata medaber anglit?
+  lemma: אתה מדבר אנגלית
+  target: אתה מדבר אנגלית
+  sentence: סליחה, אתה מדבר אנגלית?
+  sentenceTranslation: Excuse me, do you speak English?
+  acceptedAnswers:
+    - את מדברת אנגלית
+  hint: (do you speak English, to a man)
+  reading: ata medaber anglit
+  grammarTags:
+    - phrase
+- id: hebrew-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: greetings
+  cardType: recognition
+  prompt: כן
+  answer: "yes"
+  explanation: Set expression. Example reads ken, ani gar po.
+  lemma: כן
+  target: כן
+  sentence: כן, אני גר פה
+  sentenceTranslation: Yes, I live here
+  reading: ken
+  grammarTags:
+    - expression
+- id: hebrew-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: greetings
+  cardType: cloze
+  prompt: ___, אני גר בחיפה
+  answer: לא
+  explanation: Set expression. The same word means both no and not. Example reads lo, ani gar be-kheyfa.
+  lemma: לא
+  target: לא
+  sentence: לא, אני גר בחיפה
+  sentenceTranslation: No, I live in Haifa
+  hint: (no, opposite of yes)
+  reading: lo
+  grammarTags:
+    - expression
+- id: hebrew-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: travel
+  cardType: recognition
+  prompt: איפה השירותים
+  answer: where is the bathroom
+  explanation: Fixed phrase. The word sherutim is always plural. Example reads slikha, eyfo ha-sherutim bevakasha?
+  lemma: איפה השירותים
+  target: איפה השירותים
+  sentence: סליחה, איפה השירותים בבקשה?
+  sentenceTranslation: Excuse me, where is the bathroom please?
+  acceptedAnswers:
+    - where is the toilet
+    - where are the restrooms
+  reading: eyfo ha-sherutim
+  grammarTags:
+    - phrase
+- id: hebrew-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: greetings
+  cardType: production
+  prompt: good morning
+  answer: בוקר טוב
+  explanation: Fixed phrase. A common reply is boker or, literally morning of light. Example reads boker tov, eykh yashanta?
+  lemma: בוקר טוב
+  target: בוקר טוב
+  sentence: בוקר טוב, איך ישנת?
+  sentenceTranslation: Good morning, how did you sleep?
+  reading: boker tov
+  grammarTags:
+    - phrase
+- id: hebrew-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: greetings
+  cardType: recognition
+  prompt: מה שלומך
+  answer: how are you
+  explanation: Fixed phrase. Said to a man. To a woman the same spelling is read ma shlomekh. Example reads hay yosi, ma shlomkha hayom?
+  lemma: מה שלומך
+  target: מה שלומך
+  sentence: היי יוסי, מה שלומך היום?
+  sentenceTranslation: Hi Yossi, how are you today?
+  acceptedAnswers:
+    - how are you?
+  hint: (to one person)
+  reading: ma shlomkha
+  grammarTags:
+    - phrase
+- id: hebrew-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: shopping
+  cardType: cloze
+  prompt: סליחה, ___ בדולרים?
+  answer: כמה זה עולה
+  explanation: Fixed phrase. The short form kama ze is very common. Example reads slikha, kama ze ole be-dolarim?
+  lemma: כמה זה עולה
+  target: כמה זה עולה
+  sentence: סליחה, כמה זה עולה בדולרים?
+  sentenceTranslation: Excuse me, how much does it cost in dollars?
+  acceptedAnswers:
+    - כמה זה
+  hint: (how much does it cost)
+  reading: kama ze ole
+  grammarTags:
+    - phrase
+- id: hebrew-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: recognition
+  prompt: נעים מאוד
+  answer: nice to meet you
+  explanation: Fixed phrase. Literally very pleasant. Example reads ani ruti, na'im me'od.
+  lemma: נעים מאוד
+  target: נעים מאוד
+  sentence: אני רותי, נעים מאוד
+  sentenceTranslation: I am Ruti, nice to meet you
+  acceptedAnswers:
+    - pleased to meet you
+  reading: na'im me'od
+  grammarTags:
+    - phrase
+- id: hebrew-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: greetings
+  cardType: production
+  prompt: see you
+  answer: להתראות
+  explanation: Set expression. Literally to see each other. Example reads toda al ha-kol, lehitra'ot!
+  lemma: להתראות
+  target: להתראות
+  sentence: תודה על הכול, להתראות!
+  sentenceTranslation: Thanks for everything, see you!
+  acceptedAnswers:
+    - ביי
+  hint: (goodbye, until we meet again)
+  reading: lehitra'ot
+  grammarTags:
+    - expression
+- id: hebrew-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: food-dining
+  cardType: recognition
+  prompt: אני רוצה
+  answer: I want
+  explanation: Fixed phrase. A woman uses the same spelling but says ani rotsa. Example reads ani rotse kafe im khalav.
+  lemma: אני רוצה
+  target: אני רוצה
+  sentence: אני רוצה קפה עם חלב
+  sentenceTranslation: I want coffee with milk
+  reading: ani rotse
+  grammarTags:
+    - phrase
+- id: hebrew-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: food-dining
+  cardType: cloze
+  prompt: סליחה, ___ בבקשה?
+  answer: אפשר חשבון
+  explanation: Fixed phrase. Israelis start many requests with efshar, meaning is it possible. Example reads slikha, efshar kheshbon bevakasha?
+  lemma: אפשר חשבון
+  target: אפשר חשבון
+  sentence: סליחה, אפשר חשבון בבקשה?
+  sentenceTranslation: Excuse me, can I have the bill please?
+  hint: (can I have the bill, use the word for possible)
+  reading: efshar kheshbon
+  grammarTags:
+    - phrase
+- id: hebrew-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: health-help
+  cardType: recognition
+  prompt: אני צריך עזרה
+  answer: I need help
+  explanation: Fixed phrase. A woman says ani tsrikha ezra. Example reads slikha, ani tsarikh ezra.
+  lemma: אני צריך עזרה
+  target: אני צריך עזרה
+  sentence: סליחה, אני צריך עזרה
+  sentenceTranslation: Excuse me, I need help
+  hint: (male speaker)
+  reading: ani tsarikh ezra
+  grammarTags:
+    - phrase
+- id: hebrew-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: greetings
+  cardType: cloze
+  prompt: ___, אני בא עכשיו
+  answer: אין בעיה
+  explanation: Fixed phrase. Literally there is no problem. Example reads eyn be'aya, ani ba akhshav.
+  lemma: אין בעיה
+  target: אין בעיה
+  sentence: אין בעיה, אני בא עכשיו
+  sentenceTranslation: No problem, I'm coming now
+  hint: (no problem)
+  reading: eyn be'aya
+  grammarTags:
+    - phrase
+- id: hebrew-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: greetings
+  cardType: recognition
+  prompt: איך קוראים לך
+  answer: what is your name
+  explanation: Fixed phrase. To a woman the last word is read lakh. Literally how do they call you. Example reads hay, eykh kor'im lekha?
+  lemma: איך קוראים לך
+  target: איך קוראים לך
+  sentence: היי, איך קוראים לך?
+  sentenceTranslation: Hi, what is your name?
+  acceptedAnswers:
+    - what's your name
+  hint: (literally how do they call you)
+  reading: eykh kor'im lekha
+  grammarTags:
+    - phrase
+- id: hebrew-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: health-help
+  cardType: production
+  prompt: slowly
+  answer: לאט
+  explanation: Adverb. Yoter le'at means more slowly. Example reads efshar ledaber yoter le'at?
+  lemma: לאט
+  target: לאט
+  sentence: אפשר לדבר יותר לאט?
+  sentenceTranslation: Can you speak more slowly?
+  reading: le'at
+  grammarTags:
+    - adverb
+- id: hebrew-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: recognition
+  prompt: קוראים לי
+  answer: my name is
+  explanation: Fixed phrase. Literally they call me. Example reads kor'im li maya ve-ani mi-london.
+  lemma: קוראים לי
+  target: קוראים לי
+  sentence: קוראים לי מאיה ואני מלונדון
+  sentenceTranslation: My name is Maya and I'm from London
+  acceptedAnswers:
+    - I'm called
+  hint: (literally they call me)
+  reading: kor'im li
+  grammarTags:
+    - phrase
+- id: hebrew-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: health-help
+  cardType: cloze
+  prompt: אפשר ___, בבקשה?
+  answer: עוד פעם
+  explanation: Fixed phrase. Literally another time. Example reads efshar od pa'am, bevakasha?
+  lemma: עוד פעם
+  target: עוד פעם
+  sentence: אפשר עוד פעם, בבקשה?
+  sentenceTranslation: Can you say that again, please?
+  acceptedAnswers:
+    - שוב
+  hint: (again, two words, literally another time)
+  reading: od pa'am
+  grammarTags:
+    - phrase
+- id: hebrew-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: health-help
+  cardType: recognition
+  prompt: אני לא יודע
+  answer: I don't know
+  explanation: Fixed phrase. A woman says ani lo yoda'at. Example reads ani lo yode'a eyfo hu.
+  lemma: אני לא יודע
+  target: אני לא יודע
+  sentence: אני לא יודע איפה הוא
+  sentenceTranslation: I don't know where he is
+  hint: (male speaker)
+  reading: ani lo yode'a
+  grammarTags:
+    - phrase
+- id: hebrew-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: greetings
+  cardType: production
+  prompt: everything is fine
+  answer: הכול בסדר
+  explanation: Fixed phrase. Also works as a question when said with rising tone. Example reads al tid'ag, hakol beseder.
+  lemma: הכול בסדר
+  target: הכול בסדר
+  sentence: אל תדאג, הכול בסדר
+  sentenceTranslation: Don't worry, everything is fine
+  acceptedAnswers:
+    - הכל בסדר
+  reading: hakol beseder
+  grammarTags:
+    - phrase
+- id: hebrew-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: greetings
+  cardType: recognition
+  prompt: ערב טוב
+  answer: good evening
+  explanation: Fixed phrase. Used from sunset onward. Example reads erev tov, yesh lanu hazmana.
+  lemma: ערב טוב
+  target: ערב טוב
+  sentence: ערב טוב, יש לנו הזמנה
+  sentenceTranslation: Good evening, we have a reservation
+  reading: erev tov
+  grammarTags:
+    - phrase
+- id: hebrew-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: travel
+  cardType: cloze
+  prompt: נעים מאוד, ___אנגליה
+  answer: אני מ
+  explanation: Fixed phrase. The preposition attaches to the place name and is read mi or me. Example reads na'im me'od, ani me-angliya.
+  lemma: אני מ
+  target: אני מ
+  sentence: נעים מאוד, אני מאנגליה
+  sentenceTranslation: Nice to meet you, I'm from England
+  acceptedAnswers:
+    - אני מ-
+  hint: (I am from, before a place name)
+  reading: ani mi
+  grammarTags:
+    - phrase
+- id: hebrew-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: recognition
+  prompt: לילה טוב
+  answer: good night
+  explanation: Fixed phrase. Used when parting for the night. Example reads layla tov, nedaber makhar.
+  lemma: לילה טוב
+  target: לילה טוב
+  sentence: לילה טוב, נדבר מחר
+  sentenceTranslation: Good night, we'll talk tomorrow
+  reading: layla tov
+  grammarTags:
+    - phrase
+- id: hebrew-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: health-help
+  cardType: cloze
+  prompt: סליחה, ___ הדבר הזה?
+  answer: מה זה
+  explanation: Fixed phrase. Short and useful for pointing at anything. Example reads slikha, ma ze ha-davar ha-ze?
+  lemma: מה זה
+  target: מה זה
+  sentence: סליחה, מה זה הדבר הזה?
+  sentenceTranslation: Excuse me, what is this thing?
+  hint: (what is this)
+  reading: ma ze
+  grammarTags:
+    - phrase
+- id: hebrew-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: health-help
+  cardType: recognition
+  prompt: איך אומרים
+  answer: how do you say
+  explanation: Fixed phrase. Literally how do they say. Example reads eykh omrim et ze be-ivrit?
+  lemma: איך אומרים
+  target: איך אומרים
+  sentence: איך אומרים את זה בעברית?
+  sentenceTranslation: How do you say this in Hebrew?
+  reading: eykh omrim
+  grammarTags:
+    - phrase
+- id: hebrew-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: greetings
+  cardType: production
+  prompt: congratulations
+  answer: מזל טוב
+  explanation: Fixed phrase. Used for birthdays, weddings and any good news. Example reads mazal tov le-yom ha-huledet shelkha!
+  lemma: מזל טוב
+  target: מזל טוב
+  sentence: מזל טוב ליום ההולדת שלך!
+  sentenceTranslation: Congratulations on your birthday!
+  reading: mazal tov
+  grammarTags:
+    - phrase
+- id: hebrew-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: food-dining
+  cardType: recognition
+  prompt: בתיאבון
+  answer: enjoy your meal
+  explanation: Set expression. Literally with appetite. Example reads ha-okhel mukhan, bete'avon le-khulam!
+  lemma: בתיאבון
+  target: בתיאבון
+  sentence: האוכל מוכן, בתיאבון לכולם!
+  sentenceTranslation: The food is ready, enjoy your meal everyone!
+  acceptedAnswers:
+    - bon appetit
+  reading: bete'avon
+  grammarTags:
+    - expression
+- id: hebrew-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: food-dining
+  cardType: cloze
+  prompt: ___, חברים, ושנה טובה!
+  answer: לחיים
+  explanation: Set expression. Literally to life. Example reads lekhayim, khaverim, ve-shana tova!
+  lemma: לחיים
+  target: לחיים
+  sentence: לחיים, חברים, ושנה טובה!
+  sentenceTranslation: Cheers, friends, and happy new year!
+  hint: (cheers, toast when drinking)
+  reading: lekhayim
+  grammarTags:
+    - expression
+- id: hebrew-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: greetings
+  cardType: recognition
+  prompt: שבת שלום
+  answer: have a peaceful Sabbath
+  explanation: Fixed phrase. Said from Thursday through Saturday as a weekend greeting. Example reads shabat shalom le-khol ha-mishpakha.
+  lemma: שבת שלום
+  target: שבת שלום
+  sentence: שבת שלום לכל המשפחה
+  sentenceTranslation: A peaceful Sabbath to the whole family
+  acceptedAnswers:
+    - good Sabbath
+  hint: (weekend greeting)
+  reading: shabat shalom
+  grammarTags:
+    - phrase
+- id: hebrew-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: health-help
+  cardType: production
+  prompt: help me
+  answer: תעזור לי
+  explanation: Fixed phrase. To a woman say ta'azri li. Example reads ta'azor li bevakasha im ha-mizvada.
+  lemma: תעזור לי
+  target: תעזור לי
+  sentence: תעזור לי בבקשה עם המזוודה
+  sentenceTranslation: Help me with the suitcase please
+  acceptedAnswers:
+    - תעזרי לי
+    - תעזרו לי
+  hint: (to a man)
+  reading: ta'azor li
+  grammarTags:
+    - phrase
+- id: hebrew-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: greetings
+  cardType: cloze
+  prompt: ___ לישראל, דוד!
+  answer: ברוך הבא
+  explanation: Fixed phrase. To a woman say brukha ha-ba'a and to a group brukhim ha-ba'im. Example reads barukh ha-ba le-yisra'el, david!
+  lemma: ברוך הבא
+  target: ברוך הבא
+  sentence: ברוך הבא לישראל, דוד!
+  sentenceTranslation: Welcome to Israel, David!
+  hint: (welcome, to a man)
+  reading: barukh ha-ba
+  grammarTags:
+    - phrase
+- id: hebrew-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: greetings
+  cardType: cloze
+  prompt: תודה רבה ו___
+  answer: יום טוב
+  explanation: Fixed phrase. Also means a Jewish holiday. Example reads toda raba ve-yom tov.
+  lemma: יום טוב
+  target: יום טוב
+  sentence: תודה רבה ויום טוב
+  sentenceTranslation: Thank you very much and have a good day
+  hint: (have a good day, said when parting)
+  reading: yom tov
+  grammarTags:
+    - phrase
+- id: hebrew-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: daily-routine
+  cardType: recognition
+  prompt: אני
+  answer: I
+  explanation: Pronoun. Hebrew has no word for am, so ani also means I am. Example reads ani gar be-dira ktana.
+  lemma: אני
+  target: אני
+  sentence: אני גר בדירה קטנה
+  sentenceTranslation: I live in a small apartment
+  acceptedAnswers:
+    - I am
+  reading: ani
+  grammarTags:
+    - pronoun
+- id: hebrew-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: daily-routine
+  cardType: recognition
+  prompt: אתה
+  answer: you
+  explanation: Pronoun. Example reads david, eyfo ata akhshav?
+  lemma: אתה
+  target: אתה
+  sentence: דויד, איפה אתה עכשיו?
+  sentenceTranslation: David, where are you now?
+  acceptedAnswers:
+    - you are
+  hint: (one man)
+  reading: ata
+  grammarTags:
+    - pronoun
+- id: hebrew-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: work-study
+  cardType: recognition
+  prompt: הוא
+  answer: he
+  explanation: Pronoun. Sounds like who but means he. Example reads hu oved be-misrad gadol.
+  lemma: הוא
+  target: הוא
+  sentence: הוא עובד במשרד גדול
+  sentenceTranslation: He works in a big office
+  acceptedAnswers:
+    - he is
+    - it
+  reading: hu
+  grammarTags:
+    - pronoun
+- id: hebrew-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: daily-routine
+  cardType: production
+  prompt: you
+  answer: את
+  explanation: Pronoun. The same letters read et mark a definite object. Example reads no'a, at ba'a ha-erev?
+  lemma: את
+  target: את
+  sentence: נועה, את באה הערב?
+  sentenceTranslation: Noa, are you coming tonight?
+  hint: (one woman)
+  reading: at
+  grammarTags:
+    - pronoun
+- id: hebrew-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: work-study
+  cardType: recognition
+  prompt: היא
+  answer: she
+  explanation: Pronoun. Sounds like he but means she. Example reads hi lomedet ivrit kol yom.
+  lemma: היא
+  target: היא
+  sentence: היא לומדת עברית כל יום
+  sentenceTranslation: She studies Hebrew every day
+  acceptedAnswers:
+    - she is
+    - it
+  reading: hi
+  grammarTags:
+    - pronoun
+- id: hebrew-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: daily-routine
+  cardType: production
+  prompt: we
+  answer: אנחנו
+  explanation: Pronoun. Example reads anakhnu garim leyad ha-yam.
+  lemma: אנחנו
+  target: אנחנו
+  sentence: אנחנו גרים ליד הים
+  sentenceTranslation: We live near the sea
+  reading: anakhnu
+  grammarTags:
+    - pronoun
+- id: hebrew-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: daily-routine
+  cardType: recognition
+  prompt: הם
+  answer: they
+  explanation: Pronoun. Used for men or mixed groups. Example reads hem adayin lo ba-bayit.
+  lemma: הם
+  target: הם
+  sentence: הם עדיין לא בבית
+  sentenceTranslation: They are not home yet
+  acceptedAnswers:
+    - they are
+  hint: (men or a mixed group)
+  reading: hem
+  grammarTags:
+    - pronoun
+- id: hebrew-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: shopping
+  cardType: cloze
+  prompt: ___ חלב במקרר היום
+  answer: אין
+  explanation: Fixed phrase. The negative of yesh. Example reads eyn khalav ba-mekarer hayom.
+  lemma: אין
+  target: אין
+  sentence: אין חלב במקרר היום
+  sentenceTranslation: There is no milk in the fridge today
+  hint: (there isn't, opposite of there is)
+  reading: eyn
+  grammarTags:
+    - phrase
+- id: hebrew-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: daily-routine
+  cardType: recognition
+  prompt: זה
+  answer: this
+  explanation: Pronoun. The feminine is zot. Example reads ze ha-bayit shel savta.
+  lemma: זה
+  target: זה
+  sentence: זה הבית של סבתא
+  sentenceTranslation: This is grandma's house
+  acceptedAnswers:
+    - it
+    - that
+  hint: (masculine)
+  reading: ze
+  grammarTags:
+    - pronoun
+- id: hebrew-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ הרבה אנשים ברחוב
+  answer: יש
+  explanation: Fixed phrase. Never changes for number or gender. Example reads yesh harbe anashim ba-rekhov.
+  lemma: יש
+  target: יש
+  sentence: יש הרבה אנשים ברחוב
+  sentenceTranslation: There are many people in the street
+  hint: (there is)
+  reading: yesh
+  grammarTags:
+    - phrase
+- id: hebrew-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: health-help
+  cardType: recognition
+  prompt: מה
+  answer: what
+  explanation: Question word. Example reads ma atem osim ha-erev?
+  lemma: מה
+  target: מה
+  sentence: מה אתם עושים הערב?
+  sentenceTranslation: What are you doing tonight?
+  reading: ma
+  grammarTags:
+    - interrogative
+- id: hebrew-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ אח ושתי אחיות
+  answer: יש לי
+  explanation: Fixed phrase. Hebrew has no verb to have. Literally there is to me. Example reads yesh li akh u-shtey akhayot.
+  lemma: יש לי
+  target: יש לי
+  sentence: יש לי אח ושתי אחיות
+  sentenceTranslation: I have a brother and two sisters
+  hint: (I have)
+  reading: yesh li
+  grammarTags:
+    - phrase
+- id: hebrew-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: greetings
+  cardType: recognition
+  prompt: מי
+  answer: who
+  explanation: Question word. Sounds like me but means who. Example reads mi ha-ish ha-ze leyad ha-delet?
+  lemma: מי
+  target: מי
+  sentence: מי האיש הזה ליד הדלת?
+  sentenceTranslation: Who is that man by the door?
+  reading: mi
+  grammarTags:
+    - interrogative
+- id: hebrew-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: travel
+  cardType: production
+  prompt: where
+  answer: איפה
+  explanation: Question word. Use le'an for where to. Example reads eyfo yesh po bank?
+  lemma: איפה
+  target: איפה
+  sentence: איפה יש פה בנק?
+  sentenceTranslation: Where is there a bank here?
+  hint: (at what place)
+  reading: eyfo
+  grammarTags:
+    - interrogative
+- id: hebrew-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: time-numbers
+  cardType: recognition
+  prompt: מתי
+  answer: when
+  explanation: Question word. Example reads matay ha-rakevet lirushalayim yotset?
+  lemma: מתי
+  target: מתי
+  sentence: מתי הרכבת לירושלים יוצאת?
+  sentenceTranslation: When does the train to Jerusalem leave?
+  reading: matay
+  grammarTags:
+    - interrogative
+- id: hebrew-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: opinions
+  cardType: cloze
+  prompt: ___ אתה לא אוכל?
+  answer: למה
+  explanation: Question word. Example reads lama ata lo okhel?
+  lemma: למה
+  target: למה
+  sentence: למה אתה לא אוכל?
+  sentenceTranslation: Why aren't you eating?
+  acceptedAnswers:
+    - מדוע
+  hint: (why)
+  reading: lama
+  grammarTags:
+    - interrogative
+- id: hebrew-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: travel
+  cardType: recognition
+  prompt: איך
+  answer: how
+  explanation: Question word. Example reads eykh megi'im le-takhanat ha-rakevet?
+  lemma: איך
+  target: איך
+  sentence: איך מגיעים לתחנת הרכבת?
+  sentenceTranslation: How do you get to the train station?
+  reading: eykh
+  grammarTags:
+    - interrogative
+- id: hebrew-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: shopping
+  cardType: production
+  prompt: how much
+  answer: כמה
+  explanation: Question word. Covers both how much and how many. Example reads kama anashim yesh ba-mishpakha?
+  lemma: כמה
+  target: כמה
+  sentence: כמה אנשים יש במשפחה?
+  sentenceTranslation: How many people are in the family?
+  reading: kama
+  grammarTags:
+    - interrogative
+- id: hebrew-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: connectors
+  cardType: recognition
+  prompt: ו
+  answer: and
+  explanation: Connector. Always attached to the next word. Sometimes read u or va. Example reads ani rotse lekhem ve-khem'a.
+  lemma: ו
+  target: ו
+  sentence: אני רוצה לחם וחמאה
+  sentenceTranslation: I want bread and butter
+  hint: (one attached letter)
+  reading: ve
+  grammarTags:
+    - conjunction
+- id: hebrew-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: connectors
+  cardType: cloze
+  prompt: הדירה קטנה ___ יפה
+  answer: אבל
+  explanation: Connector. Example reads ha-dira ktana aval yafa.
+  lemma: אבל
+  target: אבל
+  sentence: הדירה קטנה אבל יפה
+  sentenceTranslation: The apartment is small but nice
+  hint: (but)
+  reading: aval
+  grammarTags:
+    - conjunction
+- id: hebrew-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: food-dining
+  cardType: recognition
+  prompt: מים
+  answer: water
+  explanation: Masculine plural noun. Always plural in Hebrew, so cold water is mayim karim. Example reads ani shote harbe mayim ba-kayits.
+  lemma: מים
+  target: מים
+  sentence: אני שותה הרבה מים בקיץ
+  sentenceTranslation: I drink a lot of water in summer
+  reading: mayim
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: hebrew-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: connectors
+  cardType: cloze
+  prompt: אתה רוצה תה ___ קפה?
+  answer: או
+  explanation: Connector. Example reads ata rotse te o kafe?
+  lemma: או
+  target: או
+  sentence: אתה רוצה תה או קפה?
+  sentenceTranslation: Do you want tea or coffee?
+  hint: (or)
+  reading: o
+  grammarTags:
+    - conjunction
+- id: hebrew-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: connectors
+  cardType: recognition
+  prompt: כי
+  answer: because
+  explanation: Connector. The most common spoken word for because. Example reads ani ayef ki avadti harbe.
+  lemma: כי
+  target: כי
+  sentence: אני עייף כי עבדתי הרבה
+  sentenceTranslation: I'm tired because I worked a lot
+  reading: ki
+  grammarTags:
+    - conjunction
+- id: hebrew-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: daily-routine
+  cardType: production
+  prompt: house
+  answer: בית
+  explanation: Masculine noun, plural batim. Example reads hem garim be-vayit im gina.
+  lemma: בית
+  target: בית
+  sentence: הם גרים בבית עם גינה
+  sentenceTranslation: They live in a house with a garden
+  reading: bayit
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: connectors
+  cardType: recognition
+  prompt: עם
+  answer: with
+  explanation: Preposition. With pronouns it becomes iti, itkha and so on. Example reads ani holekhet la-yam im khavera.
+  lemma: עם
+  target: עם
+  sentence: אני הולכת לים עם חברה
+  sentenceTranslation: I'm going to the beach with a friend
+  reading: im
+  grammarTags:
+    - preposition
+- id: hebrew-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: connectors
+  cardType: cloze
+  prompt: זה הספר ___ המורה
+  answer: של
+  explanation: Preposition. Shows possession. Mine is sheli. Example reads ze ha-sefer shel ha-more.
+  lemma: של
+  target: של
+  sentence: זה הספר של המורה
+  sentenceTranslation: This is the teacher's book
+  hint: (of, shows possession)
+  reading: shel
+  grammarTags:
+    - preposition
+- id: hebrew-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: shopping
+  cardType: recognition
+  prompt: רוצה
+  answer: want
+  explanation: Present tense, masculine singular, from lirtsot. The feminine rotsa is spelled the same. Example reads hu rotse liknot na'alayim khadashot.
+  lemma: לרצות
+  target: רוצה
+  sentence: הוא רוצה לקנות נעליים חדשות
+  sentenceTranslation: He wants to buy new shoes
+  acceptedAnswers:
+    - wants
+  reading: rotse
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: travel
+  cardType: production
+  prompt: go
+  answer: הולך
+  explanation: Present tense, masculine singular, from lalekhet. Covers both going and walking. Example reads ani holekh la-avoda ba-regel.
+  lemma: ללכת
+  target: הולך
+  sentence: אני הולך לעבודה ברגל
+  sentenceTranslation: I walk to work
+  hint: (present, masculine singular)
+  reading: holekh
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: time-numbers
+  cardType: recognition
+  prompt: היום
+  answer: today
+  explanation: Adverb. Literally the day. Example reads hayom yom sheni ve-hakol patu'akh.
+  lemma: היום
+  target: היום
+  sentence: היום יום שני והכול פתוח
+  sentenceTranslation: Today is Monday and everything is open
+  reading: hayom
+  grammarTags:
+    - adverb
+- id: hebrew-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: food-dining
+  cardType: cloze
+  prompt: אני שותה ___ בלי סוכר
+  answer: קפה
+  explanation: Masculine noun. A café is beyt kafe. Example reads ani shota kafe bli sukar.
+  lemma: קפה
+  target: קפה
+  sentence: אני שותה קפה בלי סוכר
+  sentenceTranslation: I drink coffee without sugar
+  hint: (coffee)
+  reading: kafe
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: opinions
+  cardType: recognition
+  prompt: טוב
+  answer: good
+  explanation: Adjective, feminine tova. Alone it also means okay. Example reads ze ra'ayon tov me'od.
+  lemma: טוב
+  target: טוב
+  sentence: זה רעיון טוב מאוד
+  sentenceTranslation: That's a very good idea
+  acceptedAnswers:
+    - well
+  reading: tov
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: work-study
+  cardType: cloze
+  prompt: אבא שלי ___ בבית חולים
+  answer: עובד
+  explanation: Present tense, masculine singular, from la'avod. Also a noun meaning worker. Example reads aba sheli oved be-veyt kholim.
+  lemma: לעבוד
+  target: עובד
+  sentence: אבא שלי עובד בבית חולים
+  sentenceTranslation: My dad works in a hospital
+  hint: (work, present, masculine singular)
+  reading: oved
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: time-numbers
+  cardType: recognition
+  prompt: עכשיו
+  answer: now
+  explanation: Adverb. Example reads ani lo yakhol ledaber akhshav.
+  lemma: עכשיו
+  target: עכשיו
+  sentence: אני לא יכול לדבר עכשיו
+  sentenceTranslation: I can't talk now
+  reading: akhshav
+  grammarTags:
+    - adverb
+- id: hebrew-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: food-dining
+  cardType: production
+  prompt: bread
+  answer: לחם
+  explanation: Masculine noun, plural lekhamim. Example reads anakhnu konim lekhem kol boker.
+  lemma: לחם
+  target: לחם
+  sentence: אנחנו קונים לחם כל בוקר
+  sentenceTranslation: We buy bread every morning
+  reading: lekhem
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: opinions
+  cardType: recognition
+  prompt: מאוד
+  answer: very
+  explanation: Adverb. Usually comes after the adjective. Example reads ha-seret ha-ze tov me'od.
+  lemma: מאוד
+  target: מאוד
+  sentence: הסרט הזה טוב מאוד
+  sentenceTranslation: This movie is very good
+  reading: me'od
+  grammarTags:
+    - adverb
+- id: hebrew-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ שלי מבשלת ביום שישי
+  answer: אמא
+  explanation: Feminine noun. The formal word for mother is em. Example reads ima sheli mevashelet be-yom shishi.
+  lemma: אמא
+  target: אמא
+  sentence: אמא שלי מבשלת ביום שישי
+  sentenceTranslation: My mom cooks on Friday
+  hint: (mom, informal)
+  reading: ima
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: travel
+  cardType: recognition
+  prompt: פה
+  answer: here
+  explanation: Adverb. Kan means the same. Example reads efshar lashevet po, bevakasha?
+  lemma: פה
+  target: פה
+  sentence: אפשר לשבת פה, בבקשה?
+  sentenceTranslation: Can I sit here, please?
+  reading: po
+  grammarTags:
+    - adverb
+- id: hebrew-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: food-dining
+  cardType: production
+  prompt: food
+  answer: אוכל
+  explanation: Masculine noun. The same letters read okhel also mean eats. Example reads yesh harbe okhel ba-mekarer.
+  lemma: אוכל
+  target: אוכל
+  sentence: יש הרבה אוכל במקרר
+  sentenceTranslation: There is a lot of food in the fridge
+  reading: okhel
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: daily-routine
+  cardType: recognition
+  prompt: אבא
+  answer: dad
+  explanation: Masculine noun. The formal word for father is av. Example reads aba sheli kore iton ba-boker.
+  lemma: אבא
+  target: אבא
+  sentence: אבא שלי קורא עיתון בבוקר
+  sentenceTranslation: My dad reads a newspaper in the morning
+  acceptedAnswers:
+    - father
+  hint: (informal)
+  reading: aba
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: travel
+  cardType: cloze
+  prompt: המסעדה ___, ליד הבנק
+  answer: שם
+  explanation: Adverb. The same letters read shem mean name. Example reads ha-mis'ada sham, leyad ha-bank.
+  lemma: שם
+  target: שם
+  sentence: המסעדה שם, ליד הבנק
+  sentenceTranslation: The restaurant is there, next to the bank
+  hint: (there, opposite of here)
+  reading: sham
+  grammarTags:
+    - adverb
+- id: hebrew-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: shopping
+  cardType: recognition
+  prompt: כסף
+  answer: money
+  explanation: Masculine noun. Also means silver. Example reads eyn li kesef bi-mezuman.
+  lemma: כסף
+  target: כסף
+  sentence: אין לי כסף במזומן
+  sentenceTranslation: I don't have cash
+  reading: kesef
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: time-numbers
+  cardType: cloze
+  prompt: יש לי רק ילד ___
+  answer: אחד
+  explanation: Number. Follows the noun, unlike other numbers. Feminine is akhat. Example reads yesh li rak yeled ekhad.
+  lemma: אחד
+  target: אחד
+  sentence: יש לי רק ילד אחד
+  sentenceTranslation: I have only one child
+  hint: (one, with a masculine noun)
+  reading: ekhad
+  grammarTags:
+    - numeral
+- id: hebrew-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: time-numbers
+  cardType: recognition
+  prompt: שתיים
+  answer: two
+  explanation: Number. The feminine forms are used for counting and telling time. Example reads ha-sha'a akhshav shtayim ba-tsohorayim.
+  lemma: שתיים
+  target: שתיים
+  sentence: השעה עכשיו שתיים בצהריים
+  sentenceTranslation: It's now two in the afternoon
+  hint: (for counting and telling time)
+  reading: shtayim
+  grammarTags:
+    - numeral
+- id: hebrew-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: greetings
+  cardType: production
+  prompt: friend
+  answer: חבר
+  explanation: Masculine noun, plural khaverim. Depending on context it also means boyfriend. Example reads yosi hu khaver tov sheli.
+  lemma: חבר
+  target: חבר
+  sentence: יוסי הוא חבר טוב שלי
+  sentenceTranslation: Yossi is a good friend of mine
+  hint: (male)
+  reading: khaver
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: time-numbers
+  cardType: recognition
+  prompt: שלוש
+  answer: three
+  explanation: Number. With masculine nouns use shlosha. Example reads yesh li shalosh banot.
+  lemma: שלוש
+  target: שלוש
+  sentence: יש לי שלוש בנות
+  sentenceTranslation: I have three daughters
+  hint: (with a feminine noun)
+  reading: shalosh
+  grammarTags:
+    - numeral
+- id: hebrew-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: daily-routine
+  cardType: cloze
+  prompt: אח שלי ___ בתל אביב
+  answer: גר
+  explanation: Present tense, masculine singular, from lagur. Used for residing. To be alive is likhyot. Example reads akh sheli gar be-tel aviv.
+  lemma: לגור
+  target: גר
+  sentence: אח שלי גר בתל אביב
+  sentenceTranslation: My brother lives in Tel Aviv
+  hint: (live, present, masculine singular, reside)
+  reading: gar
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: food-dining
+  cardType: recognition
+  prompt: אוהב
+  answer: love
+  explanation: Present tense, masculine singular, from le'ehov. One verb covers both like and love. Example reads hu ohev le'ekhol falafel.
+  lemma: לאהוב
+  target: אוהב
+  sentence: הוא אוהב לאכול פלאפל
+  sentenceTranslation: He loves to eat falafel
+  acceptedAnswers:
+    - like
+    - likes
+    - loves
+  reading: ohev
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: daily-routine
+  cardType: production
+  prompt: boy
+  answer: ילד
+  explanation: Masculine noun, plural yeladim. A girl is yalda. Example reads ha-yeled mesakhek be-khadur ba-gan.
+  lemma: ילד
+  target: ילד
+  sentence: הילד משחק בכדור בגן
+  sentenceTranslation: The boy is playing with a ball in the park
+  reading: yeled
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: work-study
+  cardType: recognition
+  prompt: ספר
+  answer: book
+  explanation: Masculine noun, plural sfarim. Example reads ani koret sefer me'anyen.
+  lemma: ספר
+  target: ספר
+  sentence: אני קוראת ספר מעניין
+  sentenceTranslation: I'm reading an interesting book
+  reading: sefer
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: opinions
+  cardType: cloze
+  prompt: יש להם כלב ___ ושחור
+  answer: גדול
+  explanation: Adjective, feminine gdola. Example reads yesh lahem kelev gadol ve-shakhor.
+  lemma: גדול
+  target: גדול
+  sentence: יש להם כלב גדול ושחור
+  sentenceTranslation: They have a big black dog
+  hint: (big, masculine singular)
+  reading: gadol
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: opinions
+  cardType: recognition
+  prompt: קטן
+  answer: small
+  explanation: Adjective, feminine ktana. Example reads hu gar bi-khfar katan ba-tsafon.
+  lemma: קטן
+  target: קטן
+  sentence: הוא גר בכפר קטן בצפון
+  sentenceTranslation: He lives in a small village in the north
+  acceptedAnswers:
+    - little
+  reading: katan
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: travel
+  cardType: cloze
+  prompt: ה___ לחיפה מגיע עכשיו
+  answer: אוטובוס
+  explanation: Masculine noun, plural otobusim. Example reads ha-otobus le-kheyfa magi'a akhshav.
+  lemma: אוטובוס
+  target: אוטובוס
+  sentence: האוטובוס לחיפה מגיע עכשיו
+  sentenceTranslation: The bus to Haifa is arriving now
+  hint: (bus)
+  reading: otobus
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: time-numbers
+  cardType: recognition
+  prompt: מחר
+  answer: tomorrow
+  explanation: Adverb. Example reads makhar ani lo ovedet.
+  lemma: מחר
+  target: מחר
+  sentence: מחר אני לא עובדת
+  sentenceTranslation: Tomorrow I'm not working
+  reading: makhar
+  grammarTags:
+    - adverb
+- id: hebrew-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: health-help
+  cardType: production
+  prompt: doctor
+  answer: רופא
+  explanation: Masculine noun, plural rof'im. A female doctor is rof'a. Example reads ha-yeled khole ve-tsarikh rofe.
+  lemma: רופא
+  target: רופא
+  sentence: הילד חולה וצריך רופא
+  sentenceTranslation: The boy is sick and needs a doctor
+  hint: (male)
+  reading: rofe
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: daily-routine
+  cardType: recognition
+  prompt: יודע
+  answer: know
+  explanation: Present tense, masculine singular, from lada'at. Used for facts and skills, not for knowing people. Example reads hu lo yode'a liskhot.
+  lemma: לדעת
+  target: יודע
+  sentence: הוא לא יודע לשחות
+  sentenceTranslation: He doesn't know how to swim
+  acceptedAnswers:
+    - knows
+  hint: (a fact or skill)
+  reading: yode'a
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: food-dining
+  cardType: recognition
+  prompt: תה
+  answer: tea
+  explanation: Masculine noun. Example reads savta shota te im nana.
+  lemma: תה
+  target: תה
+  sentence: סבתא שותה תה עם נענע
+  sentenceTranslation: Grandma drinks tea with mint
+  reading: te
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: shopping
+  cardType: cloze
+  prompt: ה___ הזאת סגורה בשבת
+  answer: חנות
+  explanation: Feminine noun, plural khanuyot. Example reads ha-khanut ha-zot sgura be-shabat.
+  lemma: חנות
+  target: חנות
+  sentence: החנות הזאת סגורה בשבת
+  sentenceTranslation: This shop is closed on Saturday
+  hint: (shop)
+  reading: khanut
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: work-study
+  cardType: production
+  prompt: work
+  answer: עבודה
+  explanation: Feminine noun, plural avodot. Example reads hi mekhapeset avoda khadasha.
+  lemma: עבודה
+  target: עבודה
+  sentence: היא מחפשת עבודה חדשה
+  sentenceTranslation: She is looking for a new job
+  hint: (noun)
+  reading: avoda
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: connectors
+  cardType: recognition
+  prompt: גם
+  answer: also
+  explanation: Adverb. Usually comes before the word it adds. Example reads akhoti gam lomedet ivrit.
+  lemma: גם
+  target: גם
+  sentence: אחותי גם לומדת עברית
+  sentenceTranslation: My sister also studies Hebrew
+  acceptedAnswers:
+    - too
+  reading: gam
+  grammarTags:
+    - adverb
+- id: hebrew-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: daily-routine
+  cardType: cloze
+  prompt: ה___ שלי בן עשרים
+  answer: אח
+  explanation: Masculine noun, plural akhim. Example reads ha-akh sheli ben esrim.
+  lemma: אח
+  target: אח
+  sentence: האח שלי בן עשרים
+  sentenceTranslation: My brother is twenty years old
+  hint: (brother)
+  reading: akh
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: daily-routine
+  cardType: recognition
+  prompt: אחות
+  answer: sister
+  explanation: Feminine noun, plural akhayot. Also means nurse. Example reads ha-akhot ha-gdola sheli nesu'a.
+  lemma: אחות
+  target: אחות
+  sentence: האחות הגדולה שלי נשואה
+  sentenceTranslation: My older sister is married
+  acceptedAnswers:
+    - nurse
+  reading: akhot
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ אכלנו במסעדה איטלקית
+  answer: אתמול
+  explanation: Adverb. Example reads etmol akhalnu be-mis'ada italkit.
+  lemma: אתמול
+  target: אתמול
+  sentence: אתמול אכלנו במסעדה איטלקית
+  sentenceTranslation: Yesterday we ate at an Italian restaurant
+  hint: (yesterday)
+  reading: etmol
+  grammarTags:
+    - adverb
+- id: hebrew-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: food-dining
+  cardType: recognition
+  prompt: חלב
+  answer: milk
+  explanation: Masculine noun. Example reads eyn khalav ba-kafe sheli.
+  lemma: חלב
+  target: חלב
+  sentence: אין חלב בקפה שלי
+  sentenceTranslation: There's no milk in my coffee
+  reading: khalav
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: travel
+  cardType: production
+  prompt: train
+  answer: רכבת
+  explanation: Feminine noun, plural rakavot. Example reads ha-rakevet le-tel aviv me'akheret.
+  lemma: רכבת
+  target: רכבת
+  sentence: הרכבת לתל אביב מאחרת
+  sentenceTranslation: The train to Tel Aviv is late
+  reading: rakevet
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: daily-routine
+  cardType: recognition
+  prompt: ילדה
+  answer: girl
+  explanation: Feminine noun, plural yeladot. A boy is yeled. Example reads ha-yalda ohevet letsayer khatulim.
+  lemma: ילדה
+  target: ילדה
+  sentence: הילדה אוהבת לצייר חתולים
+  sentenceTranslation: The girl loves to draw cats
+  reading: yalda
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: shopping
+  cardType: cloze
+  prompt: הוא ___ פירות בשוק
+  answer: קונה
+  explanation: Present tense, masculine singular, from liknot. As a noun it means customer. Example reads hu kone perot ba-shuk.
+  lemma: לקנות
+  target: קונה
+  sentence: הוא קונה פירות בשוק
+  sentenceTranslation: He buys fruit at the market
+  hint: (buy, present, masculine singular)
+  reading: kone
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: opinions
+  cardType: recognition
+  prompt: יפה
+  answer: beautiful
+  explanation: Adjective, feminine yafa. The feminine is spelled the same. Example reads eyze yom yafe hayom!
+  lemma: יפה
+  target: יפה
+  sentence: איזה יום יפה היום!
+  sentenceTranslation: What a beautiful day today!
+  acceptedAnswers:
+    - pretty
+    - nice
+  reading: yafe
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: time-numbers
+  cardType: production
+  prompt: hour
+  answer: שעה
+  explanation: Feminine noun, plural sha'ot. Ma ha-sha'a means what time is it. Example reads ha-seret matkhil be'od sha'a.
+  lemma: שעה
+  target: שעה
+  sentence: הסרט מתחיל בעוד שעה
+  sentenceTranslation: The movie starts in an hour
+  reading: sha'a
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: food-dining
+  cardType: recognition
+  prompt: אוכלת
+  answer: eat
+  explanation: Present tense, feminine singular, from le'ekhol. Example reads hi lo okhelet basar.
+  lemma: לאכול
+  target: אוכלת
+  sentence: היא לא אוכלת בשר
+  sentenceTranslation: She doesn't eat meat
+  acceptedAnswers:
+    - eats
+  reading: okhelet
+  grammarTags:
+    - verb
+    - present
+    - feminine
+    - singular
+- id: hebrew-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: connectors
+  cardType: cloze
+  prompt: אין אוטובוס, ___ נלך ברגל
+  answer: אז
+  explanation: Connector. Very common at the start of spoken sentences. Example reads eyn otobus, az nelekh ba-regel.
+  lemma: אז
+  target: אז
+  sentence: אין אוטובוס, אז נלך ברגל
+  sentenceTranslation: There's no bus, so we'll walk
+  hint: (so)
+  reading: az
+  grammarTags:
+    - conjunction
+- id: hebrew-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: work-study
+  cardType: recognition
+  prompt: מורה
+  answer: teacher
+  explanation: Feminine noun, plural morot. A male teacher is more, spelled the same. Example reads ha-mora shelanu masbira tov.
+  lemma: מורה
+  target: מורה
+  sentence: המורה שלנו מסבירה טוב
+  sentenceTranslation: Our teacher explains well
+  hint: (female)
+  reading: mora
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: travel
+  cardType: cloze
+  prompt: הבנק נמצא ב___ הראשי
+  answer: רחוב
+  explanation: Masculine noun, plural rekhovot. Example reads ha-bank nimtsa ba-rekhov ha-rashi.
+  lemma: רחוב
+  target: רחוב
+  sentence: הבנק נמצא ברחוב הראשי
+  sentenceTranslation: The bank is on the main street
+  hint: (street)
+  reading: rekhov
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: health-help
+  cardType: recognition
+  prompt: חולה
+  answer: sick
+  explanation: Adjective, feminine khola. As a noun it means patient. Example reads hu khole ve-nish'ar ba-bayit.
+  lemma: חולה
+  target: חולה
+  sentence: הוא חולה ונשאר בבית
+  sentenceTranslation: He is sick and staying home
+  acceptedAnswers:
+    - ill
+  reading: khole
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: daily-routine
+  cardType: production
+  prompt: last name
+  answer: שם משפחה
+  explanation: Masculine noun, plural shemot mishpakha. Literally family name. The word shem alone means name. Example reads tikhtov po shem mishpakha, bevakasha.
+  lemma: שם משפחה
+  target: שם משפחה
+  sentence: תכתוב פה שם משפחה, בבקשה
+  sentenceTranslation: Write your last name here, please
+  reading: shem mishpakha
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: food-dining
+  cardType: recognition
+  prompt: תפוח
+  answer: apple
+  explanation: Masculine noun, plural tapukhim. Example reads ani okhelet tapu'akh kol yom.
+  lemma: תפוח
+  target: תפוח
+  sentence: אני אוכלת תפוח כל יום
+  sentenceTranslation: I eat an apple every day
+  reading: tapu'akh
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: time-numbers
+  cardType: cloze
+  prompt: אין לי ___ בלי קפה
+  answer: יום
+  explanation: Masculine noun, plural yamim. Example reads eyn li yom bli kafe.
+  lemma: יום
+  target: יום
+  sentence: אין לי יום בלי קפה
+  sentenceTranslation: I don't have a day without coffee
+  hint: (day)
+  reading: yom
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: shopping
+  cardType: recognition
+  prompt: יקר
+  answer: expensive
+  explanation: Adjective, feminine yekara. Also means dear. Example reads ha-me'il ha-ze yoter miday yakar.
+  lemma: יקר
+  target: יקר
+  sentence: המעיל הזה יותר מדי יקר
+  sentenceTranslation: This coat is too expensive
+  reading: yakar
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: food-dining
+  cardType: production
+  prompt: cold water
+  answer: מים קרים
+  explanation: Fixed phrase. Water is plural so the adjective is plural too. Example reads efshar bakbuk mayim karim?
+  lemma: מים קרים
+  target: מים קרים
+  sentence: אפשר בקבוק מים קרים?
+  sentenceTranslation: Can I have a bottle of cold water?
+  reading: mayim karim
+  grammarTags:
+    - phrase
+- id: hebrew-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: work-study
+  cardType: recognition
+  prompt: לומד
+  answer: study
+  explanation: Present tense, masculine singular, from lilmod. Example reads akhi lomed refu'a bi-yerushalayim.
+  lemma: ללמוד
+  target: לומד
+  sentence: אחי לומד רפואה בירושלים
+  sentenceTranslation: My brother studies medicine in Jerusalem
+  acceptedAnswers:
+    - studies
+    - learn
+    - learns
+  reading: lomed
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: travel
+  cardType: cloze
+  prompt: ה___ החדשה שלהם אדומה
+  answer: מכונית
+  explanation: Feminine noun, plural mekhoniyot. In speech many people say oto. Example reads ha-mekhonit ha-khadasha shelahem aduma.
+  lemma: מכונית
+  target: מכונית
+  sentence: המכונית החדשה שלהם אדומה
+  sentenceTranslation: Their new car is red
+  hint: (car, feminine)
+  reading: mekhonit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: opinions
+  cardType: recognition
+  prompt: חדש
+  answer: new
+  explanation: Adjective, feminine khadasha. Example reads yesh li telefon khadash.
+  lemma: חדש
+  target: חדש
+  sentence: יש לי טלפון חדש
+  sentenceTranslation: I have a new phone
+  reading: khadash
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: connectors
+  cardType: cloze
+  prompt: ___ יש זמן, נשתה קפה
+  answer: אם
+  explanation: Connector. Sounds like the word for with but starts with alef. Example reads im yesh zman, nishte kafe.
+  lemma: אם
+  target: אם
+  sentence: אם יש זמן, נשתה קפה
+  sentenceTranslation: If there's time, we'll have coffee
+  hint: (if)
+  reading: im
+  grammarTags:
+    - conjunction
+- id: hebrew-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: time-numbers
+  cardType: recognition
+  prompt: זמן
+  answer: time
+  explanation: Masculine noun, plural zmanim. Example reads eyn li zman le-ze hayom.
+  lemma: זמן
+  target: זמן
+  sentence: אין לי זמן לזה היום
+  sentenceTranslation: I don't have time for this today
+  hint: (duration, not a clock hour)
+  reading: zman
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: daily-routine
+  cardType: production
+  prompt: woman
+  answer: אישה
+  explanation: Feminine noun, irregular plural nashim. Example reads ha-isha ha-zot hi rof'a.
+  lemma: אישה
+  target: אישה
+  sentence: האישה הזאת היא רופאה
+  sentenceTranslation: This woman is a doctor
+  reading: isha
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: daily-routine
+  cardType: recognition
+  prompt: איש
+  answer: man
+  explanation: Masculine noun, plural anashim. The plural anashim means people. Example reads ha-ish ha-zaken yoshev ba-park.
+  lemma: איש
+  target: איש
+  sentence: האיש הזקן יושב בפארק
+  sentenceTranslation: The old man is sitting in the park
+  acceptedAnswers:
+    - person
+  reading: ish
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: food-dining
+  cardType: cloze
+  prompt: אני אוכל ___ בבוקר
+  answer: ביצה
+  explanation: Feminine noun, plural beytsim. Feminine even though the plural ends in im. Example reads ani okhel beytsa ba-boker.
+  lemma: ביצה
+  target: ביצה
+  sentence: אני אוכל ביצה בבוקר
+  sentenceTranslation: I eat an egg in the morning
+  hint: (egg)
+  reading: beytsa
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: travel
+  cardType: recognition
+  prompt: שדה תעופה
+  answer: airport
+  explanation: Masculine noun, plural sdot te'ufa. Literally flight field. Example reads anakhnu nos'im li-sde te'ufa katan.
+  lemma: שדה תעופה
+  target: שדה תעופה
+  sentence: אנחנו נוסעים לשדה תעופה קטן
+  sentenceTranslation: We are going to a small airport
+  reading: sde te'ufa
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: daily-routine
+  cardType: production
+  prompt: sleep
+  answer: ישן
+  explanation: Present tense, masculine singular, from lishon. Example reads ha-tinok yashen ba-kheder shelo.
+  lemma: לישון
+  target: ישן
+  sentence: התינוק ישן בחדר שלו
+  sentenceTranslation: The baby is sleeping in his room
+  hint: (present, masculine singular)
+  reading: yashen
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: opinions
+  cardType: recognition
+  prompt: אולי
+  answer: maybe
+  explanation: Adverb. Example reads ulay nelekh la-yam makhar?
+  lemma: אולי
+  target: אולי
+  sentence: אולי נלך לים מחר?
+  sentenceTranslation: Maybe we'll go to the beach tomorrow?
+  acceptedAnswers:
+    - perhaps
+  reading: ulay
+  grammarTags:
+    - adverb
+- id: hebrew-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: shopping
+  cardType: cloze
+  prompt: השוק הזה מאוד ___
+  answer: זול
+  explanation: Adjective, feminine zola. Example reads ha-shuk ha-ze me'od zol.
+  lemma: זול
+  target: זול
+  sentence: השוק הזה מאוד זול
+  sentenceTranslation: This market is very cheap
+  hint: (cheap, masculine singular)
+  reading: zol
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: time-numbers
+  cardType: recognition
+  prompt: עשר
+  answer: ten
+  explanation: Number. With masculine nouns use asara. Example reads ha-shi'ur matkhil be-sha'a eser.
+  lemma: עשר
+  target: עשר
+  sentence: השיעור מתחיל בשעה עשר
+  sentenceTranslation: The lesson starts at ten o'clock
+  hint: (for counting and telling time)
+  reading: eser
+  grammarTags:
+    - numeral
+- id: hebrew-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: health-help
+  cardType: cloze
+  prompt: ___ הראש מהבוקר
+  answer: כואב לי
+  explanation: Fixed phrase. Literally it is painful to me. Say ko'evet li with feminine nouns. Example reads ko'ev li ha-rosh me-ha-boker.
+  lemma: כואב לי
+  target: כואב לי
+  sentence: כואב לי הראש מהבוקר
+  sentenceTranslation: My head has been hurting since the morning
+  hint: (my ... hurts, two words)
+  reading: ko'ev li
+  grammarTags:
+    - phrase
+- id: hebrew-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: food-dining
+  cardType: recognition
+  prompt: חם
+  answer: hot
+  explanation: Adjective, feminine khama. Example reads hizaher, ha-marak adayin kham.
+  lemma: חם
+  target: חם
+  sentence: היזהר, המרק עדיין חם
+  sentenceTranslation: Careful, the soup is still hot
+  reading: kham
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: daily-routine
+  cardType: production
+  prompt: cold
+  answer: קר
+  explanation: Adjective, feminine kara. To say I'm cold use kar li. Example reads ba-khuts me'od kar ha-layla.
+  lemma: קר
+  target: קר
+  sentence: בחוץ מאוד קר הלילה
+  sentenceTranslation: It's very cold outside tonight
+  hint: (masculine singular)
+  reading: kar
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: work-study
+  cardType: recognition
+  prompt: תלמיד
+  answer: pupil
+  explanation: Masculine noun, plural talmidim. A university student is student. Example reads kol talmid tsarikh makhberet khadasha.
+  lemma: תלמיד
+  target: תלמיד
+  sentence: כל תלמיד צריך מחברת חדשה
+  sentenceTranslation: Every pupil needs a new notebook
+  acceptedAnswers:
+    - student
+  hint: (school, male)
+  reading: talmid
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: daily-routine
+  cardType: cloze
+  prompt: ה___ שלי קטן ונעים
+  answer: חדר
+  explanation: Masculine noun, plural khadarim. Example reads ha-kheder sheli katan ve-na'im.
+  lemma: חדר
+  target: חדר
+  sentence: החדר שלי קטן ונעים
+  sentenceTranslation: My room is small and pleasant
+  hint: (room)
+  reading: kheder
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: travel
+  cardType: recognition
+  prompt: נוסעת
+  answer: travel
+  explanation: Present tense, feminine singular, from linso'a. Used for going by vehicle. Example reads hi nosa'at le-eylat im khaverot.
+  lemma: לנסוע
+  target: נוסעת
+  sentence: היא נוסעת לאילת עם חברות
+  sentenceTranslation: She is traveling to Eilat with friends
+  acceptedAnswers:
+    - travels
+    - is traveling
+  reading: nosa'at
+  grammarTags:
+    - verb
+    - present
+    - feminine
+    - singular
+- id: hebrew-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: connectors
+  cardType: production
+  prompt: only
+  answer: רק
+  explanation: Adverb. Example reads yesh li rak khamesh dakot.
+  lemma: רק
+  target: רק
+  sentence: יש לי רק חמש דקות
+  sentenceTranslation: I only have five minutes
+  reading: rak
+  grammarTags:
+    - adverb
+- id: hebrew-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: food-dining
+  cardType: recognition
+  prompt: סוכר
+  answer: sugar
+  explanation: Masculine noun. Example reads ani shote te bli sukar.
+  lemma: סוכר
+  target: סוכר
+  sentence: אני שותה תה בלי סוכר
+  sentenceTranslation: I drink tea without sugar
+  reading: sukar
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: time-numbers
+  cardType: cloze
+  prompt: הבת שלי בת ___
+  answer: חמש
+  explanation: Number. With masculine nouns use khamisha. Example reads ha-bat sheli bat khamesh.
+  lemma: חמש
+  target: חמש
+  sentence: הבת שלי בת חמש
+  sentenceTranslation: My daughter is five years old
+  hint: (five, for counting and telling time)
+  reading: khamesh
+  grammarTags:
+    - numeral
+- id: hebrew-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: opinions
+  cardType: recognition
+  prompt: יותר
+  answer: more
+  explanation: Adverb. Put it before or after an adjective to compare. Example reads ha-tik ha-ze yoter yafe.
+  lemma: יותר
+  target: יותר
+  sentence: התיק הזה יותר יפה
+  sentenceTranslation: This bag is nicer
+  reading: yoter
+  grammarTags:
+    - adverb
+- id: hebrew-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: daily-routine
+  cardType: cloze
+  prompt: הם מחפשים ___ במרכז
+  answer: דירה
+  explanation: Feminine noun, plural dirot. Example reads hem mekhapsim dira ba-merkaz.
+  lemma: דירה
+  target: דירה
+  sentence: הם מחפשים דירה במרכז
+  sentenceTranslation: They're looking for an apartment in the center
+  hint: (apartment)
+  reading: dira
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: greetings
+  cardType: recognition
+  prompt: משפחה
+  answer: family
+  explanation: Feminine noun, plural mishpakhot. Example reads ha-mishpakha sheli gara be-tsarfat.
+  lemma: משפחה
+  target: משפחה
+  sentence: המשפחה שלי גרה בצרפת
+  sentenceTranslation: My family lives in France
+  reading: mishpakha
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: daily-routine
+  cardType: production
+  prompt: drink
+  answer: שותה
+  explanation: Present tense, masculine singular, from lishtot. Feminine shota is spelled the same. Example reads hu shote mits tapuzim.
+  lemma: לשתות
+  target: שותה
+  sentence: הוא שותה מיץ תפוזים
+  sentenceTranslation: He drinks orange juice
+  hint: (present, masculine singular)
+  reading: shote
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: shopping
+  cardType: recognition
+  prompt: כרטיס
+  answer: ticket
+  explanation: Masculine noun, plural kartisim. Kartis ashray is a credit card. Example reads ani tsrikha kartis la-rakevet.
+  lemma: כרטיס
+  target: כרטיס
+  sentence: אני צריכה כרטיס לרכבת
+  sentenceTranslation: I need a ticket for the train
+  acceptedAnswers:
+    - card
+  reading: kartis
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: opinions
+  cardType: cloze
+  prompt: יש לה ___ ספרים בבית
+  answer: הרבה
+  explanation: Adverb. Goes before the noun and never changes. Example reads yesh la harbe sfarim ba-bayit.
+  lemma: הרבה
+  target: הרבה
+  sentence: יש לה הרבה ספרים בבית
+  sentenceTranslation: She has a lot of books at home
+  hint: (a lot of)
+  reading: harbe
+  grammarTags:
+    - adverb
+- id: hebrew-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: health-help
+  cardType: recognition
+  prompt: בית מרקחת
+  answer: pharmacy
+  explanation: Masculine noun, plural batey merkakhat. Example reads yesh beyt merkakhat leyad ha-malon?
+  lemma: בית מרקחת
+  target: בית מרקחת
+  sentence: יש בית מרקחת ליד המלון?
+  sentenceTranslation: Is there a pharmacy near the hotel?
+  acceptedAnswers:
+    - drugstore
+  reading: beyt merkakhat
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: time-numbers
+  cardType: production
+  prompt: week
+  answer: שבוע
+  explanation: Masculine noun, plural shavu'ot. Example reads anakhnu nish'arim po shavu'a.
+  lemma: שבוע
+  target: שבוע
+  sentence: אנחנו נשארים פה שבוע
+  sentenceTranslation: We are staying here for a week
+  reading: shavu'a
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: food-dining
+  cardType: recognition
+  prompt: בשר
+  answer: meat
+  explanation: Masculine noun. Example reads hem lo okhlim basar bikhlal.
+  lemma: בשר
+  target: בשר
+  sentence: הם לא אוכלים בשר בכלל
+  sentenceTranslation: They don't eat meat at all
+  reading: basar
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: work-study
+  cardType: cloze
+  prompt: הוא ___ מייל לבוס שלו
+  answer: כותב
+  explanation: Present tense, masculine singular, from likhtov. Example reads hu kotev meyl la-bos shelo.
+  lemma: לכתוב
+  target: כותב
+  sentence: הוא כותב מייל לבוס שלו
+  sentenceTranslation: He is writing an email to his boss
+  hint: (write, present, masculine singular)
+  reading: kotev
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: connectors
+  cardType: recognition
+  prompt: בלי
+  answer: without
+  explanation: Preposition. Example reads pitsa akhat bli zeytim, bevakasha.
+  lemma: בלי
+  target: בלי
+  sentence: פיצה אחת בלי זיתים, בבקשה
+  sentenceTranslation: One pizza without olives, please
+  reading: bli
+  grammarTags:
+    - preposition
+- id: hebrew-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: travel
+  cardType: cloze
+  prompt: ה___ שלנו קרוב לים
+  answer: מלון
+  explanation: Masculine noun, plural melonot. Example reads ha-malon shelanu karov la-yam.
+  lemma: מלון
+  target: מלון
+  sentence: המלון שלנו קרוב לים
+  sentenceTranslation: Our hotel is close to the sea
+  hint: (hotel)
+  reading: malon
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: daily-routine
+  cardType: recognition
+  prompt: דלת
+  answer: door
+  explanation: Feminine noun, plural dlatot. Example reads tisgor et ha-delet, bevakasha.
+  lemma: דלת
+  target: דלת
+  sentence: תסגור את הדלת, בבקשה
+  sentenceTranslation: Close the door, please
+  reading: delet
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: greetings
+  cardType: production
+  prompt: me
+  answer: אותי
+  explanation: Pronoun. Built from the object marker et plus a pronoun ending. Example reads ata zokher oti me-ha-universita?
+  lemma: אותי
+  target: אותי
+  sentence: אתה זוכר אותי מהאוניברסיטה?
+  sentenceTranslation: Do you remember me from the university?
+  hint: (direct object)
+  reading: oti
+  grammarTags:
+    - pronoun
+- id: hebrew-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: opinions
+  cardType: recognition
+  prompt: רע
+  answer: bad
+  explanation: Adjective, feminine ra'a. Example reads ze lo ra'ayon ra.
+  lemma: רע
+  target: רע
+  sentence: זה לא רעיון רע
+  sentenceTranslation: That's not a bad idea
+  reading: ra
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: time-numbers
+  cardType: cloze
+  prompt: כל ___ אני רצה בפארק
+  answer: בוקר
+  explanation: Masculine noun, plural bkarim. Example reads kol boker ani ratsa ba-park.
+  lemma: בוקר
+  target: בוקר
+  sentence: כל בוקר אני רצה בפארק
+  sentenceTranslation: Every morning I run in the park
+  hint: (morning)
+  reading: boker
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: food-dining
+  cardType: recognition
+  prompt: מסעדה
+  answer: restaurant
+  explanation: Feminine noun, plural mis'adot. Example reads ha-mis'ada ha-zot ptukha be-shabat.
+  lemma: מסעדה
+  target: מסעדה
+  sentence: המסעדה הזאת פתוחה בשבת
+  sentenceTranslation: This restaurant is open on Saturday
+  reading: mis'ada
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: greetings
+  cardType: production
+  prompt: female friend
+  answer: חברה
+  explanation: Feminine noun, plural khaverot. Read khevra the same letters mean company or society. Example reads ha-khavera sheli gara be-berlin.
+  lemma: חברה
+  target: חברה
+  sentence: החברה שלי גרה בברלין
+  sentenceTranslation: My friend lives in Berlin
+  hint: (female)
+  reading: khavera
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: travel
+  cardType: recognition
+  prompt: ימינה
+  answer: to the right
+  explanation: Adverb. Example reads tifne yamina ba-ramzor ha-ba.
+  lemma: ימינה
+  target: ימינה
+  sentence: תפנה ימינה ברמזור הבא
+  sentenceTranslation: Turn right at the next traffic light
+  acceptedAnswers:
+    - right
+  hint: (direction)
+  reading: yamina
+  grammarTags:
+    - adverb
+- id: hebrew-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: travel
+  cardType: cloze
+  prompt: אחרי הבנק תפנה ___
+  answer: שמאלה
+  explanation: Adverb. Example reads akharey ha-bank tifne smola.
+  lemma: שמאלה
+  target: שמאלה
+  sentence: אחרי הבנק תפנה שמאלה
+  sentenceTranslation: After the bank turn left
+  hint: (to the left, direction)
+  reading: smola
+  grammarTags:
+    - adverb
+- id: hebrew-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: daily-routine
+  cardType: recognition
+  prompt: רואה
+  answer: see
+  explanation: Present tense, masculine singular, from lir'ot. Feminine ro'a is spelled the same. Example reads ani lo ro'e et ha-shelet.
+  lemma: לראות
+  target: רואה
+  sentence: אני לא רואה את השלט
+  sentenceTranslation: I don't see the sign
+  acceptedAnswers:
+    - sees
+  reading: ro'e
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: food-dining
+  cardType: cloze
+  prompt: אני רוצה כריך עם ___
+  answer: גבינה
+  explanation: Feminine noun, plural gvinot. Example reads ani rotse karikh im gvina.
+  lemma: גבינה
+  target: גבינה
+  sentence: אני רוצה כריך עם גבינה
+  sentenceTranslation: I want a sandwich with cheese
+  hint: (cheese)
+  reading: gvina
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: work-study
+  cardType: recognition
+  prompt: שאלה
+  answer: question
+  explanation: Feminine noun, plural she'elot. Example reads yesh li she'ela al ha-shi'ur.
+  lemma: שאלה
+  target: שאלה
+  sentence: יש לי שאלה על השיעור
+  sentenceTranslation: I have a question about the lesson
+  reading: she'ela
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: health-help
+  cardType: production
+  prompt: head
+  answer: ראש
+  explanation: Masculine noun, plural rashim. Example reads nafalti ve-yesh li maka ba-rosh.
+  lemma: ראש
+  target: ראש
+  sentence: נפלתי ויש לי מכה בראש
+  sentenceTranslation: I fell and I have a bump on my head
+  reading: rosh
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: time-numbers
+  cardType: recognition
+  prompt: ערב
+  answer: evening
+  explanation: Masculine noun, plural aravim. Example reads ba-erev anakhnu ro'im televizya.
+  lemma: ערב
+  target: ערב
+  sentence: בערב אנחנו רואים טלוויזיה
+  sentenceTranslation: In the evening we watch TV
+  reading: erev
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: shopping
+  cardType: cloze
+  prompt: הקפה עולה רק ___ אחד
+  answer: שקל
+  explanation: Masculine noun, plural shkalim. The Israeli currency. In speech the plural is often shekel too. Example reads ha-kafe ole rak shekel ekhad.
+  lemma: שקל
+  target: שקל
+  sentence: הקפה עולה רק שקל אחד
+  sentenceTranslation: The coffee costs only one shekel
+  hint: (shekel, Israeli currency)
+  reading: shekel
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: connectors
+  cardType: recognition
+  prompt: אחרי
+  answer: after
+  explanation: Preposition. Example reads akharey ha-avoda ani holekhet ha-bayta.
+  lemma: אחרי
+  target: אחרי
+  sentence: אחרי העבודה אני הולכת הביתה
+  sentenceTranslation: After work I go home
+  reading: akharey
+  grammarTags:
+    - preposition
+- id: hebrew-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: connectors
+  cardType: production
+  prompt: before
+  answer: לפני
+  explanation: Preposition. With a time span it means ago. Example reads ani shotef yadayim lifney ha-okhel.
+  lemma: לפני
+  target: לפני
+  sentence: אני שוטף ידיים לפני האוכל
+  sentenceTranslation: I wash my hands before the meal
+  hint: (in time)
+  reading: lifney
+  grammarTags:
+    - preposition
+- id: hebrew-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: daily-routine
+  cardType: recognition
+  prompt: יושבת
+  answer: sit
+  explanation: Present tense, feminine singular, from lashevet. Example reads savta yoshevet leyad ha-khalon.
+  lemma: לשבת
+  target: יושבת
+  sentence: סבתא יושבת ליד החלון
+  sentenceTranslation: Grandma is sitting by the window
+  acceptedAnswers:
+    - sits
+    - is sitting
+  reading: yoshevet
+  grammarTags:
+    - verb
+    - present
+    - feminine
+    - singular
+- id: hebrew-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: food-dining
+  cardType: cloze
+  prompt: אני רוצה ___ בלי בצל
+  answer: סלט
+  explanation: Masculine noun, plural salatim. Example reads ani rotsa salat bli batsal.
+  lemma: סלט
+  target: סלט
+  sentence: אני רוצה סלט בלי בצל
+  sentenceTranslation: I want a salad without onion
+  hint: (salad)
+  reading: salat
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: opinions
+  cardType: recognition
+  prompt: בסדר
+  answer: okay
+  explanation: Adverb. Literally in order. Example reads beseder, nipagesh sham bi-shmone.
+  lemma: בסדר
+  target: בסדר
+  sentence: בסדר, ניפגש שם בשמונה
+  sentenceTranslation: Okay, we'll meet there at eight
+  acceptedAnswers:
+    - OK
+    - all right
+    - fine
+  reading: beseder
+  grammarTags:
+    - adverb
+- id: hebrew-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: travel
+  cardType: cloze
+  prompt: ה___ הבאה היא שלנו
+  answer: תחנה
+  explanation: Feminine noun, plural takhanot. Used for bus stops and train stations. Example reads ha-takhana ha-ba'a hi shelanu.
+  lemma: תחנה
+  target: תחנה
+  sentence: התחנה הבאה היא שלנו
+  sentenceTranslation: The next stop is ours
+  hint: (station)
+  reading: takhana
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: daily-routine
+  cardType: recognition
+  prompt: כלב
+  answer: dog
+  explanation: Masculine noun, plural klavim. Example reads ha-kelev shelahem nove'akh ba-layla.
+  lemma: כלב
+  target: כלב
+  sentence: הכלב שלהם נובח בלילה
+  sentenceTranslation: Their dog barks at night
+  reading: kelev
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: time-numbers
+  cardType: production
+  prompt: night
+  answer: לילה
+  explanation: Masculine noun, plural leylot. Masculine in spite of the final a sound. Example reads hi ovedet kol ha-layla.
+  lemma: לילה
+  target: לילה
+  sentence: היא עובדת כל הלילה
+  sentenceTranslation: She works all night
+  reading: layla
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: work-study
+  cardType: recognition
+  prompt: מדברת
+  answer: speak
+  explanation: Present tense, feminine singular, from ledaber. Example reads akhoti medaberet shalosh safot.
+  lemma: לדבר
+  target: מדברת
+  sentence: אחותי מדברת שלוש שפות
+  sentenceTranslation: My sister speaks three languages
+  acceptedAnswers:
+    - speaks
+    - talks
+  reading: medaberet
+  grammarTags:
+    - verb
+    - present
+    - feminine
+    - singular
+- id: hebrew-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: shopping
+  cardType: cloze
+  prompt: ב___ יש ירקות טריים
+  answer: שוק
+  explanation: Masculine noun, plural shvakim. Example reads ba-shuk yesh yerakot triyim.
+  lemma: שוק
+  target: שוק
+  sentence: בשוק יש ירקות טריים
+  sentenceTranslation: There are fresh vegetables at the market
+  hint: (market)
+  reading: shuk
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: food-dining
+  cardType: recognition
+  prompt: טעים
+  answer: tasty
+  explanation: Adjective, feminine te'ima. Example reads ha-khumus po mamash ta'im.
+  lemma: טעים
+  target: טעים
+  sentence: החומוס פה ממש טעים
+  sentenceTranslation: The hummus here is really tasty
+  acceptedAnswers:
+    - delicious
+  reading: ta'im
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: opinions
+  cardType: production
+  prompt: love
+  answer: אוהבת
+  explanation: Present tense, feminine singular, from le'ehov. Example reads hi ohevet muzika yisra'elit.
+  lemma: לאהוב
+  target: אוהבת
+  sentence: היא אוהבת מוזיקה ישראלית
+  sentenceTranslation: She loves Israeli music
+  hint: (present, feminine singular)
+  reading: ohevet
+  grammarTags:
+    - verb
+    - present
+    - feminine
+    - singular
+- id: hebrew-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: health-help
+  cardType: recognition
+  prompt: משטרה
+  answer: police
+  explanation: Feminine noun. In Israel the emergency number is 100. Example reads bevakasha titkashru la-mishtara akhshav!
+  lemma: משטרה
+  target: משטרה
+  sentence: בבקשה תתקשרו למשטרה עכשיו!
+  sentenceTranslation: Please call the police now!
+  reading: mishtara
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: daily-routine
+  cardType: cloze
+  prompt: ה___ ישן על הספה
+  answer: חתול
+  explanation: Masculine noun, plural khatulim. Example reads ha-khatul yashen al ha-sapa.
+  lemma: חתול
+  target: חתול
+  sentence: החתול ישן על הספה
+  sentenceTranslation: The cat is sleeping on the sofa
+  hint: (cat)
+  reading: khatul
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: travel
+  cardType: recognition
+  prompt: דרך
+  answer: way
+  explanation: Feminine noun, plural drakhim. Usually treated as feminine. Example reads ma ha-derekh ha-ktsara la-yam?
+  lemma: דרך
+  target: דרך
+  sentence: מה הדרך הקצרה לים?
+  sentenceTranslation: What is the short way to the sea?
+  acceptedAnswers:
+    - road
+  reading: derekh
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: time-numbers
+  cardType: cloze
+  prompt: אני לומדת עברית כבר ___
+  answer: שנה
+  explanation: Feminine noun, plural shanim. Feminine although the plural ends in im. Example reads ani lomedet ivrit kvar shana.
+  lemma: שנה
+  target: שנה
+  sentence: אני לומדת עברית כבר שנה
+  sentenceTranslation: I've been learning Hebrew for a year already
+  hint: (year)
+  reading: shana
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: shopping
+  cardType: recognition
+  prompt: גדולה
+  answer: big
+  explanation: Adjective in the feminine singular, from gadol. Example reads ani tsrikha mida gdola yoter.
+  lemma: גדול
+  target: גדולה
+  sentence: אני צריכה מידה גדולה יותר
+  sentenceTranslation: I need a bigger size
+  acceptedAnswers:
+    - large
+  reading: gdola
+  grammarTags:
+    - adjective
+    - feminine
+    - singular
+- id: hebrew-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: connectors
+  cardType: production
+  prompt: "on"
+  answer: על
+  explanation: Preposition. Also means about, as in to talk about something. Example reads ha-telefon shelkha al ha-shulkhan.
+  lemma: על
+  target: על
+  sentence: הטלפון שלך על השולחן
+  sentenceTranslation: Your phone is on the table
+  hint: (on top of)
+  reading: al
+  grammarTags:
+    - preposition
+- id: hebrew-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: connectors
+  cardType: recognition
+  prompt: ליד
+  answer: next to
+  explanation: Preposition. Example reads beyt ha-sefer leyad ha-bayit shelanu.
+  lemma: ליד
+  target: ליד
+  sentence: בית הספר ליד הבית שלנו
+  sentenceTranslation: The school is next to our house
+  acceptedAnswers:
+    - near
+    - beside
+  reading: leyad
+  grammarTags:
+    - preposition
+- id: hebrew-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: food-dining
+  cardType: cloze
+  prompt: אמא הכינה ___ ליום ההולדת
+  answer: עוגה
+  explanation: Feminine noun, plural ugot. Example reads ima hekhina uga le-yom ha-huledet.
+  lemma: עוגה
+  target: עוגה
+  sentence: אמא הכינה עוגה ליום ההולדת
+  sentenceTranslation: Mom made a cake for the birthday
+  hint: (cake)
+  reading: uga
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: work-study
+  cardType: recognition
+  prompt: מחשב
+  answer: computer
+  explanation: Masculine noun, plural makhshevim. Example reads ha-makhshev sheli yashan ve-iti.
+  lemma: מחשב
+  target: מחשב
+  sentence: המחשב שלי ישן ואיטי
+  sentenceTranslation: My computer is old and slow
+  reading: makhshev
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: daily-routine
+  cardType: production
+  prompt: table
+  answer: שולחן
+  explanation: Masculine noun, plural shulkhanot. Masculine although the plural ends in ot. Example reads yesh prakhim al ha-shulkhan.
+  lemma: שולחן
+  target: שולחן
+  sentence: יש פרחים על השולחן
+  sentenceTranslation: There are flowers on the table
+  reading: shulkhan
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: opinions
+  cardType: recognition
+  prompt: נכון
+  answer: right
+  explanation: Adjective, feminine nekhona. Added to a sentence it works as right?. Example reads ze nakhon, hi tsodeket.
+  lemma: נכון
+  target: נכון
+  sentence: זה נכון, היא צודקת
+  sentenceTranslation: That's right, she is right
+  acceptedAnswers:
+    - correct
+    - "true"
+  reading: nakhon
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: health-help
+  cardType: cloze
+  prompt: אני ___ ורוצה לישון
+  answer: עייף
+  explanation: Adjective, feminine ayefa. Example reads ani ayef ve-rotse lishon.
+  lemma: עייף
+  target: עייף
+  sentence: אני עייף ורוצה לישון
+  sentenceTranslation: I'm tired and want to sleep
+  hint: (tired, masculine singular)
+  reading: ayef
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: travel
+  cardType: recognition
+  prompt: ים
+  answer: sea
+  explanation: Masculine noun, plural yamim. Used in speech for going to the beach. Example reads ba-kayits anakhnu holkhim la-yam.
+  lemma: ים
+  target: ים
+  sentence: בקיץ אנחנו הולכים לים
+  sentenceTranslation: In summer we go to the beach
+  acceptedAnswers:
+    - beach
+  reading: yam
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: time-numbers
+  cardType: cloze
+  prompt: אני קם בשעה ___ בבוקר
+  answer: שש
+  explanation: Number. With masculine nouns use shisha. Example reads ani kam be-sha'a shesh ba-boker.
+  lemma: שש
+  target: שש
+  sentence: אני קם בשעה שש בבוקר
+  sentenceTranslation: I get up at six in the morning
+  hint: (six, for counting and telling time)
+  reading: shesh
+  grammarTags:
+    - numeral
+- id: hebrew-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: time-numbers
+  cardType: recognition
+  prompt: שבע
+  answer: seven
+  explanation: Number. With masculine nouns use shiv'a. Example reads arukhat ha-erev be-sha'a sheva.
+  lemma: שבע
+  target: שבע
+  sentence: ארוחת הערב בשעה שבע
+  sentenceTranslation: Dinner is at seven o'clock
+  hint: (for counting and telling time)
+  reading: sheva
+  grammarTags:
+    - numeral
+- id: hebrew-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: shopping
+  cardType: production
+  prompt: shirt
+  answer: חולצה
+  explanation: Feminine noun, plural khultsot. Example reads ha-khultsa ha-levana yafa aleykha.
+  lemma: חולצה
+  target: חולצה
+  sentence: החולצה הלבנה יפה עליך
+  sentenceTranslation: The white shirt looks good on you
+  reading: khultsa
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: daily-routine
+  cardType: recognition
+  prompt: הביתה
+  answer: home
+  explanation: Adverb. Shows movement toward home. Example reads ani rotse lalekhet ha-bayta.
+  lemma: הביתה
+  target: הביתה
+  sentence: אני רוצה ללכת הביתה
+  sentenceTranslation: I want to go home
+  acceptedAnswers:
+    - homeward
+  hint: (toward one's house)
+  reading: ha-bayta
+  grammarTags:
+    - adverb
+- id: hebrew-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: food-dining
+  cardType: cloze
+  prompt: הילד ___ ורוצה ארוחת צהריים
+  answer: רעב
+  explanation: Adjective, feminine re'eva. Example reads ha-yeled ra'ev ve-rotse arukhat tsohorayim.
+  lemma: רעב
+  target: רעב
+  sentence: הילד רעב ורוצה ארוחת צהריים
+  sentenceTranslation: The boy is hungry and wants lunch
+  hint: (hungry, masculine singular)
+  reading: ra'ev
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: food-dining
+  cardType: recognition
+  prompt: דג
+  answer: fish
+  explanation: Masculine noun, plural dagim. Example reads ani mazmina dag im orez.
+  lemma: דג
+  target: דג
+  sentence: אני מזמינה דג עם אורז
+  sentenceTranslation: I'm ordering fish with rice
+  reading: dag
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: work-study
+  cardType: production
+  prompt: school
+  answer: בית ספר
+  explanation: Masculine noun, plural batey sefer. Literally house of book. Example reads ha-ben sheli holekh le-veyt sefer khadash.
+  lemma: בית ספר
+  target: בית ספר
+  sentence: הבן שלי הולך לבית ספר חדש
+  sentenceTranslation: My son goes to a new school
+  reading: beyt sefer
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: travel
+  cardType: recognition
+  prompt: קרוב
+  answer: close
+  explanation: Adjective, feminine krova. As a noun it means a relative. Example reads ha-muze'on karov la-malon shelkha.
+  lemma: קרוב
+  target: קרוב
+  sentence: המוזיאון קרוב למלון שלך
+  sentenceTranslation: The museum is close to your hotel
+  acceptedAnswers:
+    - near
+  reading: karov
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: travel
+  cardType: cloze
+  prompt: המלון לא ___ מפה
+  answer: רחוק
+  explanation: Adjective, feminine rekhoka. Example reads ha-malon lo rakhok mi-po.
+  lemma: רחוק
+  target: רחוק
+  sentence: המלון לא רחוק מפה
+  sentenceTranslation: The hotel is not far from here
+  hint: (far, masculine singular)
+  reading: rakhok
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: daily-routine
+  cardType: recognition
+  prompt: בן
+  answer: son
+  explanation: Masculine noun, plural banim. Also used to state a man's age. Example reads ha-ben shelahem mesharet akhshav ba-tsava.
+  lemma: בן
+  target: בן
+  sentence: הבן שלהם משרת עכשיו בצבא
+  sentenceTranslation: Their son is serving in the army now
+  acceptedAnswers:
+    - boy
+  reading: ben
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: daily-routine
+  cardType: cloze
+  prompt: יש להם ___ קטנה וחמודה
+  answer: בת
+  explanation: Feminine noun, plural banot. Also used to state a woman's age. Example reads yesh lahem bat ktana ve-khamuda.
+  lemma: בת
+  target: בת
+  sentence: יש להם בת קטנה וחמודה
+  sentenceTranslation: They have a cute little daughter
+  hint: (daughter)
+  reading: bat
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: connectors
+  cardType: recognition
+  prompt: אצל
+  answer: at someone's place
+  explanation: Preposition. Like chez in French. Example reads anakhnu okhlim etsel savta be-shabat.
+  lemma: אצל
+  target: אצל
+  sentence: אנחנו אוכלים אצל סבתא בשבת
+  sentenceTranslation: We eat at grandma's on Saturday
+  acceptedAnswers:
+    - at the home of
+  reading: etsel
+  grammarTags:
+    - preposition
+- id: hebrew-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: food-dining
+  cardType: production
+  prompt: fruit
+  answer: פרי
+  explanation: Masculine noun, plural perot. Example reads tapuz hu pri matok.
+  lemma: פרי
+  target: פרי
+  sentence: תפוז הוא פרי מתוק
+  sentenceTranslation: An orange is a sweet fruit
+  hint: (singular)
+  reading: pri
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: food-dining
+  cardType: recognition
+  prompt: ירקות
+  answer: vegetables
+  explanation: Masculine plural noun. The singular is yerek. Example reads ani kone yerakot ba-shuk.
+  lemma: ירקות
+  target: ירקות
+  sentence: אני קונה ירקות בשוק
+  sentenceTranslation: I buy vegetables at the market
+  reading: yerakot
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: hebrew-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: time-numbers
+  cardType: cloze
+  prompt: החנות נפתחת ב___ בבוקר
+  answer: שמונה
+  explanation: Number. With masculine nouns use shmona, spelled the same. Example reads ha-khanut niftakhat bi-shmone ba-boker.
+  lemma: שמונה
+  target: שמונה
+  sentence: החנות נפתחת בשמונה בבוקר
+  sentenceTranslation: The shop opens at eight in the morning
+  hint: (eight, for counting and telling time)
+  reading: shmone
+  grammarTags:
+    - numeral
+- id: hebrew-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: time-numbers
+  cardType: recognition
+  prompt: תשע
+  answer: nine
+  explanation: Number. With masculine nouns use tish'a. Example reads ha-seret matkhil be-tesha ba-erev.
+  lemma: תשע
+  target: תשע
+  sentence: הסרט מתחיל בתשע בערב
+  sentenceTranslation: The movie starts at nine in the evening
+  hint: (for counting and telling time)
+  reading: tesha
+  grammarTags:
+    - numeral
+- id: hebrew-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: work-study
+  cardType: production
+  prompt: office
+  answer: משרד
+  explanation: Masculine noun, plural misradim. Also a government ministry. Example reads ha-misrad shelanu be-koma shalosh.
+  lemma: משרד
+  target: משרד
+  sentence: המשרד שלנו בקומה שלוש
+  sentenceTranslation: Our office is on the third floor
+  reading: misrad
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: time-numbers
+  cardType: recognition
+  prompt: ארבע
+  answer: four
+  explanation: Number. With masculine nouns use arba'a. Example reads yesh ba-bayit arba dlatot.
+  lemma: ארבע
+  target: ארבע
+  sentence: יש בבית ארבע דלתות
+  sentenceTranslation: There are four doors in the house
+  hint: (with a feminine noun)
+  reading: arba
+  grammarTags:
+    - numeral
+- id: hebrew-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: work-study
+  cardType: cloze
+  prompt: היא ___ ספר לפני השינה
+  answer: קוראת
+  explanation: Present tense, feminine singular, from likro. Example reads hi koret sefer lifney ha-shena.
+  lemma: לקרוא
+  target: קוראת
+  sentence: היא קוראת ספר לפני השינה
+  sentenceTranslation: She reads a book before bed
+  hint: (read, present, feminine singular)
+  reading: koret
+  grammarTags:
+    - verb
+    - present
+    - feminine
+    - singular
+- id: hebrew-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: shopping
+  cardType: recognition
+  prompt: תיק
+  answer: bag
+  explanation: Masculine noun, plural tikim. Also a file or a legal case. Example reads ha-tik sheli kaved me'od.
+  lemma: תיק
+  target: תיק
+  sentence: התיק שלי כבד מאוד
+  sentenceTranslation: My bag is very heavy
+  reading: tik
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: travel
+  cardType: cloze
+  prompt: יש לך ___ של העיר?
+  answer: מפה
+  explanation: Feminine noun, plural mapot. Also means tablecloth. Example reads yesh lekha mapa shel ha-ir?
+  lemma: מפה
+  target: מפה
+  sentence: יש לך מפה של העיר?
+  sentenceTranslation: Do you have a map of the city?
+  hint: (map)
+  reading: mapa
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: travel
+  cardType: recognition
+  prompt: עיר
+  answer: city
+  explanation: Feminine noun, plural arim. Feminine with an irregular plural. Example reads tel aviv hi ir yekara.
+  lemma: עיר
+  target: עיר
+  sentence: תל אביב היא עיר יקרה
+  sentenceTranslation: Tel Aviv is an expensive city
+  reading: ir
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: time-numbers
+  cardType: production
+  prompt: minute
+  answer: דקה
+  explanation: Feminine noun, plural dakot. Example reads khake daka, ani kvar ba.
+  lemma: דקה
+  target: דקה
+  sentence: חכה דקה, אני כבר בא
+  sentenceTranslation: Wait a minute, I'm coming
+  reading: daka
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: daily-routine
+  cardType: recognition
+  prompt: קם
+  answer: get up
+  explanation: Present tense, masculine singular, from lakum. Example reads hu kam mukdam kol yom.
+  lemma: לקום
+  target: קם
+  sentence: הוא קם מוקדם כל יום
+  sentenceTranslation: He gets up early every day
+  acceptedAnswers:
+    - gets up
+  reading: kam
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: health-help
+  cardType: cloze
+  prompt: כואבת לי ה___ הימנית
+  answer: יד
+  explanation: Feminine noun, plural yadayim. Body parts that come in pairs are feminine. Example reads ko'evet li ha-yad ha-yemanit.
+  lemma: יד
+  target: יד
+  sentence: כואבת לי היד הימנית
+  sentenceTranslation: My right hand hurts
+  hint: (hand)
+  reading: yad
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: health-help
+  cardType: recognition
+  prompt: בית חולים
+  answer: hospital
+  explanation: Masculine noun, plural batey kholim. Literally house of sick people. Example reads eyfo yesh po beyt kholim?
+  lemma: בית חולים
+  target: בית חולים
+  sentence: איפה יש פה בית חולים?
+  sentenceTranslation: Where is there a hospital here?
+  reading: beyt kholim
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: opinions
+  cardType: production
+  prompt: easy
+  answer: קל
+  explanation: Adjective, feminine kala. Also light in weight. Example reads ha-targil ha-ze kal me'od.
+  lemma: קל
+  target: קל
+  sentence: התרגיל הזה קל מאוד
+  sentenceTranslation: This exercise is very easy
+  hint: (masculine singular)
+  reading: kal
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: opinions
+  cardType: recognition
+  prompt: קשה
+  answer: hard
+  explanation: Adjective, feminine kasha. Masculine kashe and feminine kasha are spelled the same. Example reads ze mivkhan kashe me'od.
+  lemma: קשה
+  target: קשה
+  sentence: זה מבחן קשה מאוד
+  sentenceTranslation: This is a very hard test
+  acceptedAnswers:
+    - difficult
+  reading: kashe
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: daily-routine
+  cardType: cloze
+  prompt: מה הוא ___ בסוף השבוע?
+  answer: עושה
+  explanation: Present tense, masculine singular, from la'asot. Feminine osa is spelled the same. Example reads ma hu ose be-sof ha-shavu'a?
+  lemma: לעשות
+  target: עושה
+  sentence: מה הוא עושה בסוף השבוע?
+  sentenceTranslation: What is he doing on the weekend?
+  hint: (do, present, masculine singular)
+  reading: ose
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: food-dining
+  cardType: recognition
+  prompt: יין
+  answer: wine
+  explanation: Masculine noun, plural yeynot. Example reads bakbuk yayin adom, bevakasha.
+  lemma: יין
+  target: יין
+  sentence: בקבוק יין אדום, בבקשה
+  sentenceTranslation: A bottle of red wine, please
+  reading: yayin
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: food-dining
+  cardType: cloze
+  prompt: אפשר ___ קרה, בבקשה?
+  answer: בירה
+  explanation: Feminine noun, plural birot. Also means capital city. Example reads efshar bira kara, bevakasha?
+  lemma: בירה
+  target: בירה
+  sentence: אפשר בירה קרה, בבקשה?
+  sentenceTranslation: Can I have a cold beer, please?
+  hint: (beer)
+  reading: bira
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: daily-routine
+  cardType: recognition
+  prompt: חלון
+  answer: window
+  explanation: Masculine noun, plural khalonot. Example reads ha-khalon ba-salon patu'akh akhshav.
+  lemma: חלון
+  target: חלון
+  sentence: החלון בסלון פתוח עכשיו
+  sentenceTranslation: The living room window is open now
+  reading: khalon
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: daily-routine
+  cardType: production
+  prompt: bed
+  answer: מיטה
+  explanation: Feminine noun, plural mitot. Example reads ha-mita ba-malon hayta nokha.
+  lemma: מיטה
+  target: מיטה
+  sentence: המיטה במלון הייתה נוחה
+  sentenceTranslation: The bed at the hotel was comfortable
+  reading: mita
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: shopping
+  cardType: recognition
+  prompt: נעליים
+  answer: shoes
+  explanation: Feminine plural noun. Dual form. One shoe is na'al. Example reads ha-na'alayim ha-ele ktanot alay.
+  lemma: נעליים
+  target: נעליים
+  sentence: הנעליים האלה קטנות עליי
+  sentenceTranslation: These shoes are too small for me
+  reading: na'alayim
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+- id: hebrew-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: travel
+  cardType: cloze
+  prompt: ה___ שלנו יוצאת בצהריים
+  answer: טיסה
+  explanation: Feminine noun, plural tisot. Example reads ha-tisa shelanu yotset ba-tsohorayim.
+  lemma: טיסה
+  target: טיסה
+  sentence: הטיסה שלנו יוצאת בצהריים
+  sentenceTranslation: Our flight leaves at noon
+  hint: (flight)
+  reading: tisa
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: travel
+  cardType: recognition
+  prompt: דרכון
+  answer: passport
+  explanation: Masculine noun, plural darkonim. Example reads ha-darkon sheli nimtsa ba-tik.
+  lemma: דרכון
+  target: דרכון
+  sentence: הדרכון שלי נמצא בתיק
+  sentenceTranslation: My passport is in the bag
+  reading: darkon
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: connectors
+  cardType: production
+  prompt: inside
+  answer: בתוך
+  explanation: Preposition. Example reads ha-maftekhot betokh ha-tik ha-shakhor.
+  lemma: בתוך
+  target: בתוך
+  sentence: המפתחות בתוך התיק השחור
+  sentenceTranslation: The keys are inside the black bag
+  reading: betokh
+  grammarTags:
+    - preposition
+  hint: (preposition, inside something)
+- id: hebrew-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: daily-routine
+  cardType: recognition
+  prompt: סבתא
+  answer: grandma
+  explanation: Feminine noun, plural savtot. Example reads savta sheli mevashelet metsuyan.
+  lemma: סבתא
+  target: סבתא
+  sentence: סבתא שלי מבשלת מצוין
+  sentenceTranslation: My grandma cooks excellently
+  acceptedAnswers:
+    - grandmother
+  reading: savta
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ שלי נולד בפולין
+  answer: סבא
+  explanation: Masculine noun, plural sabim. Example reads saba sheli nolad be-polin.
+  lemma: סבא
+  target: סבא
+  sentence: סבא שלי נולד בפולין
+  sentenceTranslation: My grandpa was born in Poland
+  hint: (grandpa)
+  reading: saba
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: opinions
+  cardType: recognition
+  prompt: אדום
+  answer: red
+  explanation: Adjective, feminine aduma. Example reads hi loveshet me'il adom.
+  lemma: אדום
+  target: אדום
+  sentence: היא לובשת מעיל אדום
+  sentenceTranslation: She is wearing a red coat
+  reading: adom
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: opinions
+  cardType: cloze
+  prompt: אני אוהבת את התיק ה___
+  answer: כחול
+  explanation: Adjective, feminine khula. The adjective takes ha when the noun is definite. Example reads ani ohevet et ha-tik ha-kakhol.
+  lemma: כחול
+  target: כחול
+  sentence: אני אוהבת את התיק הכחול
+  sentenceTranslation: I like the blue bag
+  hint: (blue, masculine singular)
+  reading: kakhol
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: time-numbers
+  cardType: recognition
+  prompt: ראשון
+  answer: first
+  explanation: Adjective, feminine rishona. Yom rishon is Sunday, the first day of the week. Example reads hayom hu ha-yom ha-rishon ba-avoda.
+  lemma: ראשון
+  target: ראשון
+  sentence: היום הוא היום הראשון בעבודה
+  sentenceTranslation: Today is the first day at work
+  acceptedAnswers:
+    - Sunday
+  reading: rishon
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: opinions
+  cardType: production
+  prompt: white
+  answer: לבן
+  explanation: Adjective, feminine levana. Example reads yesh lanu khatul lavan gadol.
+  lemma: לבן
+  target: לבן
+  sentence: יש לנו חתול לבן גדול
+  sentenceTranslation: We have a big white cat
+  hint: (masculine singular)
+  reading: lavan
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: opinions
+  cardType: recognition
+  prompt: שחור
+  answer: black
+  explanation: Adjective, feminine shkhora. Kafe shakhor is also Turkish style coffee. Example reads hu shote kafe shakhor.
+  lemma: שחור
+  target: שחור
+  sentence: הוא שותה קפה שחור
+  sentenceTranslation: He drinks black coffee
+  reading: shakhor
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: time-numbers
+  cardType: cloze
+  prompt: ב___ אין אוטובוסים בירושלים
+  answer: שבת
+  explanation: Feminine noun, plural shabatot. Runs from Friday evening to Saturday evening. Example reads be-shabat eyn otobusim bi-yerushalayim.
+  lemma: שבת
+  target: שבת
+  sentence: בשבת אין אוטובוסים בירושלים
+  sentenceTranslation: There are no buses in Jerusalem on Saturday
+  hint: (Saturday)
+  reading: shabat
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: opinions
+  cardType: recognition
+  prompt: ירוק
+  answer: green
+  explanation: Adjective, feminine yeruka. Example reads ani shota te yarok ba-boker.
+  lemma: ירוק
+  target: ירוק
+  sentence: אני שותה תה ירוק בבוקר
+  sentenceTranslation: I drink green tea in the morning
+  reading: yarok
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: health-help
+  cardType: production
+  prompt: medicine
+  answer: תרופה
+  explanation: Feminine noun, plural trufot. Example reads ani tsarikh trufa neged ke'evim.
+  lemma: תרופה
+  target: תרופה
+  sentence: אני צריך תרופה נגד כאבים
+  sentenceTranslation: I need medicine for pain
+  reading: trufa
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: work-study
+  cardType: recognition
+  prompt: עברית
+  answer: Hebrew
+  explanation: Feminine noun. Language names are feminine. Example reads ani lomed ivrit ba-internet.
+  lemma: עברית
+  target: עברית
+  sentence: אני לומד עברית באינטרנט
+  sentenceTranslation: I'm learning Hebrew online
+  hint: (language)
+  reading: ivrit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: work-study
+  cardType: cloze
+  prompt: המורה מדברת ___ טובה
+  answer: אנגלית
+  explanation: Feminine noun. Example reads ha-mora medaberet anglit tova.
+  lemma: אנגלית
+  target: אנגלית
+  sentence: המורה מדברת אנגלית טובה
+  sentenceTranslation: The teacher speaks good English
+  hint: (English, language)
+  reading: anglit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: connectors
+  cardType: recognition
+  prompt: כל
+  answer: every
+  explanation: Fixed phrase. Before a definite noun it means all. Example reads hi ratsa kol boker ba-park.
+  lemma: כל
+  target: כל
+  sentence: היא רצה כל בוקר בפארק
+  sentenceTranslation: She runs every morning in the park
+  acceptedAnswers:
+    - all
+  reading: kol
+  grammarTags:
+    - phrase
+- id: hebrew-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: connectors
+  cardType: cloze
+  prompt: אכלתי ___ ארוחת צהריים, תודה
+  answer: כבר
+  explanation: Adverb. Example reads akhalti kvar arukhat tsohorayim, toda.
+  lemma: כבר
+  target: כבר
+  sentence: אכלתי כבר ארוחת צהריים, תודה
+  sentenceTranslation: I already ate lunch, thanks
+  hint: (already)
+  reading: kvar
+  grammarTags:
+    - adverb
+- id: hebrew-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: daily-routine
+  cardType: recognition
+  prompt: צריכה
+  answer: need
+  explanation: Present tense, feminine singular, from lehitstarekh. Followed by an infinitive or a noun. Example reads hi tsrikha liknot khalav.
+  lemma: להצטרך
+  target: צריכה
+  sentence: היא צריכה לקנות חלב
+  sentenceTranslation: She needs to buy milk
+  acceptedAnswers:
+    - needs
+  reading: tsrikha
+  grammarTags:
+    - verb
+    - present
+    - feminine
+    - singular
+- id: hebrew-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: connectors
+  cardType: production
+  prompt: more
+  answer: עוד
+  explanation: Adverb. Od lo means not yet. Example reads ata rotse od kafe?
+  lemma: עוד
+  target: עוד
+  sentence: אתה רוצה עוד קפה?
+  sentenceTranslation: Do you want more coffee?
+  reading: od
+  grammarTags:
+    - adverb
+  hint: (additional, more of something)
+- id: hebrew-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: daily-routine
+  cardType: recognition
+  prompt: יכול
+  answer: can
+  explanation: Present tense, masculine singular. Has no infinitive. Formal Hebrew uses lihyot mesugal. Example reads ani lo yakhol lavo hayom.
+  lemma: יכול
+  target: יכול
+  sentence: אני לא יכול לבוא היום
+  sentenceTranslation: I can't come today
+  acceptedAnswers:
+    - able to
+  reading: yakhol
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: cloze
+  prompt: אתמול ___ כל היום בבית
+  answer: הייתי
+  explanation: Past tense, first person singular, from lihyot. The verb to be appears only in past and future. Example reads etmol hayiti kol ha-yom ba-bayit.
+  lemma: להיות
+  target: הייתי
+  sentence: אתמול הייתי כל היום בבית
+  sentenceTranslation: Yesterday I was home all day
+  hint: (I was, past, first person singular)
+  reading: hayiti
+  grammarTags:
+    - verb
+    - past
+    - first-person
+    - singular
+- id: hebrew-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: food-dining
+  cardType: recognition
+  prompt: ארוחת בוקר
+  answer: breakfast
+  explanation: Feminine noun, plural arukhot boker. Literally morning meal. Example reads ba-malon yesh arukhat boker gdola.
+  lemma: ארוחת בוקר
+  target: ארוחת בוקר
+  sentence: במלון יש ארוחת בוקר גדולה
+  sentenceTranslation: At the hotel there is a big breakfast
+  reading: arukhat boker
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: food-dining
+  cardType: production
+  prompt: dinner
+  answer: ארוחת ערב
+  explanation: Feminine noun, plural arukhot erev. Literally evening meal. Example reads ma yesh le-arukhat erev hayom?
+  lemma: ארוחת ערב
+  target: ארוחת ערב
+  sentence: מה יש לארוחת ערב היום?
+  sentenceTranslation: What's for dinner today?
+  reading: arukhat erev
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: shopping
+  cardType: recognition
+  prompt: פתוח
+  answer: open
+  explanation: Adjective, feminine ptukha. Example reads ha-super patu'akh ad khatsot.
+  lemma: פתוח
+  target: פתוח
+  sentence: הסופר פתוח עד חצות
+  sentenceTranslation: The supermarket is open until midnight
+  reading: patu'akh
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: shopping
+  cardType: cloze
+  prompt: הבנק ___ ביום שישי
+  answer: סגור
+  explanation: Adjective, feminine sgura. Example reads ha-bank sagur be-yom shishi.
+  lemma: סגור
+  target: סגור
+  sentence: הבנק סגור ביום שישי
+  sentenceTranslation: The bank is closed on Friday
+  hint: (closed, masculine singular)
+  reading: sagur
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: greetings
+  cardType: recognition
+  prompt: אורח
+  answer: guest
+  explanation: Masculine noun, plural orkhim. Example reads yesh lanu ore'akh meyukhad ha-erev.
+  lemma: אורח
+  target: אורח
+  sentence: יש לנו אורח מיוחד הערב
+  sentenceTranslation: We have a special guest tonight
+  hint: (male)
+  reading: ore'akh
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: opinions
+  cardType: cloze
+  prompt: אני ___ לראות אותך
+  answer: שמח
+  explanation: Adjective, feminine smekha. Example reads ani same'akh lir'ot otakh.
+  lemma: שמח
+  target: שמח
+  sentence: אני שמח לראות אותך
+  sentenceTranslation: I'm happy to see you
+  hint: (happy, masculine singular)
+  reading: same'akh
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: opinions
+  cardType: recognition
+  prompt: עצוב
+  answer: sad
+  explanation: Adjective, feminine atsuva. Example reads lama ha-yeled kol kakh atsuv?
+  lemma: עצוב
+  target: עצוב
+  sentence: למה הילד כל כך עצוב?
+  sentenceTranslation: Why is the boy so sad?
+  reading: atsuv
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: daily-routine
+  cardType: production
+  prompt: phone
+  answer: טלפון
+  explanation: Masculine noun, plural telefonim. Example reads ha-telefon sheli bli solela.
+  lemma: טלפון
+  target: טלפון
+  sentence: הטלפון שלי בלי סוללה
+  sentenceTranslation: My phone is out of battery
+  reading: telefon
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: daily-routine
+  cardType: recognition
+  prompt: מפתח
+  answer: key
+  explanation: Masculine noun, plural maftekhot. Masculine although the plural ends in ot. Example reads eyfo ha-mafte'akh shel ha-dira?
+  lemma: מפתח
+  target: מפתח
+  sentence: איפה המפתח של הדירה?
+  sentenceTranslation: Where is the key to the apartment?
+  reading: mafte'akh
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: travel
+  cardType: cloze
+  prompt: אפשר להזמין ___ לשעה שש?
+  answer: מונית
+  explanation: Feminine noun, plural moniyot. Example reads efshar lehazmin monit le-sha'a shesh?
+  lemma: מונית
+  target: מונית
+  sentence: אפשר להזמין מונית לשעה שש?
+  sentenceTranslation: Can I order a taxi for six o'clock?
+  hint: (taxi)
+  reading: monit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: time-numbers
+  cardType: recognition
+  prompt: אחר כך
+  answer: afterwards
+  explanation: Adverb. In informal speech also akharey ze. Example reads kodem nokhal, akhar kakh nedaber.
+  lemma: אחר כך
+  target: אחר כך
+  sentence: קודם נאכל, אחר כך נדבר
+  sentenceTranslation: First we'll eat, afterwards we'll talk
+  acceptedAnswers:
+    - later
+    - after that
+  reading: akhar kakh
+  grammarTags:
+    - adverb
+- id: hebrew-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: opinions
+  cardType: production
+  prompt: why not
+  answer: למה לא
+  explanation: Fixed phrase. Example reads kafe akhshav? ken, lama lo.
+  lemma: למה לא
+  target: למה לא
+  sentence: קפה עכשיו? כן, למה לא
+  sentenceTranslation: Coffee now? Yes, why not
+  reading: lama lo
+  grammarTags:
+    - phrase
+- id: hebrew-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: food-dining
+  cardType: recognition
+  prompt: מלח
+  answer: salt
+  explanation: Masculine noun. Example reads khaser ktsat melakh ba-marak.
+  lemma: מלח
+  target: מלח
+  sentence: חסר קצת מלח במרק
+  sentenceTranslation: The soup is missing a little salt
+  reading: melakh
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: opinions
+  cardType: cloze
+  prompt: אני מדבר ___ עברית
+  answer: קצת
+  explanation: Adverb. Example reads ani medaber ktsat ivrit.
+  lemma: קצת
+  target: קצת
+  sentence: אני מדבר קצת עברית
+  sentenceTranslation: I speak a little Hebrew
+  hint: (a little)
+  reading: ktsat
+  grammarTags:
+    - adverb
+- id: hebrew-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: health-help
+  cardType: recognition
+  prompt: זהירות
+  answer: careful
+  explanation: Set expression. Also seen on warning signs. Example reads zehirut, ha-madregot retuvot me'od!
+  lemma: זהירות
+  target: זהירות
+  sentence: זהירות, המדרגות רטובות מאוד!
+  sentenceTranslation: Careful, the stairs are very wet!
+  acceptedAnswers:
+    - caution
+    - watch out
+  hint: (warning)
+  reading: zehirut
+  grammarTags:
+    - expression
+- id: hebrew-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: health-help
+  cardType: cloze
+  prompt: אני מצחצח ___ פעמיים ביום
+  answer: שיניים
+  explanation: Feminine plural noun. The singular is shen. Example reads ani metsakhtse'akh shinayim pa'amayim ba-yom.
+  lemma: שיניים
+  target: שיניים
+  sentence: אני מצחצח שיניים פעמיים ביום
+  sentenceTranslation: I brush my teeth twice a day
+  hint: (teeth)
+  reading: shinayim
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+- id: hebrew-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: daily-routine
+  cardType: recognition
+  prompt: מקלחת
+  answer: shower
+  explanation: Feminine noun, plural miklakhot. Example reads ha-miklakhat leyad khadar ha-shena.
+  lemma: מקלחת
+  target: מקלחת
+  sentence: המקלחת ליד חדר השינה
+  sentenceTranslation: The shower is next to the bedroom
+  reading: miklakhat
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: shopping
+  cardType: production
+  prompt: gift
+  answer: מתנה
+  explanation: Feminine noun, plural matanot. Example reads kaniti lakh matana le-yom huledet.
+  lemma: מתנה
+  target: מתנה
+  sentence: קניתי לך מתנה ליום הולדת
+  sentenceTranslation: I bought you a birthday gift
+  reading: matana
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: time-numbers
+  cardType: recognition
+  prompt: חודש
+  answer: month
+  explanation: Masculine noun, plural khodashim. Example reads ha-kurs matkhil be'od khodesh.
+  lemma: חודש
+  target: חודש
+  sentence: הקורס מתחיל בעוד חודש
+  sentenceTranslation: The course starts in a month
+  reading: khodesh
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: connectors
+  cardType: cloze
+  prompt: את רוצה ללכת ___ לסרט?
+  answer: איתי
+  explanation: Fixed phrase. The word im becomes it before pronoun endings. Example reads at rotsa lalekhet iti le-seret?
+  lemma: איתי
+  target: איתי
+  sentence: את רוצה ללכת איתי לסרט?
+  sentenceTranslation: Do you want to go to a movie with me?
+  hint: (with me)
+  reading: iti
+  grammarTags:
+    - phrase
+- id: hebrew-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: connectors
+  cardType: recognition
+  prompt: שלי
+  answer: my
+  explanation: Fixed phrase. Follows the noun, which usually takes ha. Example reads ha-telefon sheli lo oved.
+  lemma: שלי
+  target: שלי
+  sentence: הטלפון שלי לא עובד
+  sentenceTranslation: My phone isn't working
+  acceptedAnswers:
+    - mine
+  reading: sheli
+  grammarTags:
+    - phrase
+- id: hebrew-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: work-study
+  cardType: production
+  prompt: university student
+  answer: סטודנטית
+  explanation: Feminine noun, plural studentiyot. A male student is student. Example reads ani studentit be-universitat kheyfa.
+  lemma: סטודנטית
+  target: סטודנטית
+  sentence: אני סטודנטית באוניברסיטת חיפה
+  sentenceTranslation: I'm a student at the University of Haifa
+  hint: (female, at university)
+  reading: studentit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: work-study
+  cardType: recognition
+  prompt: מתחיל
+  answer: start
+  explanation: Present tense, masculine singular, from lehatkhil. As a noun it means beginner. Example reads ha-shi'ur matkhil od me'at.
+  lemma: להתחיל
+  target: מתחיל
+  sentence: השיעור מתחיל עוד מעט
+  sentenceTranslation: The lesson starts soon
+  acceptedAnswers:
+    - starts
+    - begin
+    - begins
+  reading: matkhil
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: daily-routine
+  cardType: cloze
+  prompt: הדוד שלי ___ לבקר מחר
+  answer: בא
+  explanation: Present tense, masculine singular, from lavo. Example reads ha-dod sheli ba levaker makhar.
+  lemma: לבוא
+  target: בא
+  sentence: הדוד שלי בא לבקר מחר
+  sentenceTranslation: My uncle is coming to visit tomorrow
+  hint: (come, present, masculine singular)
+  reading: ba
+  grammarTags:
+    - verb
+    - present
+    - masculine
+    - singular
+- id: hebrew-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: travel
+  cardType: recognition
+  prompt: ישר
+  answer: straight
+  explanation: Adverb. Also means honest. Example reads tamshikh yashar ad ha-kikar.
+  lemma: ישר
+  target: ישר
+  sentence: תמשיך ישר עד הכיכר
+  sentenceTranslation: Continue straight to the roundabout
+  acceptedAnswers:
+    - straight ahead
+  reading: yashar
+  grammarTags:
+    - adverb
+- id: hebrew-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: food-dining
+  cardType: cloze
+  prompt: אני אוכל ___ עם שמנת
+  answer: תפוח אדמה
+  explanation: Masculine noun, plural tapukhey adama. Literally earth apple. Example reads ani okhel tapu'akh adama im shamenet.
+  lemma: תפוח אדמה
+  target: תפוח אדמה
+  sentence: אני אוכל תפוח אדמה עם שמנת
+  sentenceTranslation: I eat a potato with sour cream
+  hint: (potato)
+  reading: tapu'akh adama
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: food-dining
+  cardType: recognition
+  prompt: עגבנייה
+  answer: tomato
+  explanation: Feminine noun, plural agvaniyot. Example reads sim agvaniya akhat ba-salat.
+  lemma: עגבנייה
+  target: עגבנייה
+  sentence: שים עגבנייה אחת בסלט
+  sentenceTranslation: Put one tomato in the salad
+  reading: agvaniya
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: shopping
+  cardType: production
+  prompt: size
+  answer: מידה
+  explanation: Feminine noun, plural midot. Used for clothes and shoes. Example reads yesh lekha mida yoter ktana?
+  lemma: מידה
+  target: מידה
+  sentence: יש לך מידה יותר קטנה?
+  sentenceTranslation: Do you have a smaller size?
+  reading: mida
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: food-dining
+  cardType: recognition
+  prompt: אורז
+  answer: rice
+  explanation: Masculine noun. Example reads ha-orez mukhan be'od eser dakot.
+  lemma: אורז
+  target: אורז
+  sentence: האורז מוכן בעוד עשר דקות
+  sentenceTranslation: The rice is ready in ten minutes
+  reading: orez
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: food-dining
+  cardType: cloze
+  prompt: בחורף אני אוהבת ___ חם
+  answer: מרק
+  explanation: Masculine noun, plural merakim. Example reads ba-khoref ani ohevet marak kham.
+  lemma: מרק
+  target: מרק
+  sentence: בחורף אני אוהבת מרק חם
+  sentenceTranslation: In winter I love hot soup
+  hint: (soup)
+  reading: marak
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: travel
+  cardType: recognition
+  prompt: מזוודה
+  answer: suitcase
+  explanation: Feminine noun, plural mizvadot. Example reads ha-mizvada sheli adayin lo higi'a.
+  lemma: מזוודה
+  target: מזוודה
+  sentence: המזוודה שלי עדיין לא הגיעה
+  sentenceTranslation: My suitcase hasn't arrived yet
+  reading: mizvada
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: food-dining
+  cardType: production
+  prompt: chicken
+  answer: עוף
+  explanation: Masculine noun, plural ofot. Used for the meat. The live bird is tarnegolet. Example reads yesh lanu of im orez.
+  lemma: עוף
+  target: עוף
+  sentence: יש לנו עוף עם אורז
+  sentenceTranslation: We have chicken with rice
+  hint: (as food)
+  reading: of
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: travel
+  cardType: recognition
+  prompt: גשר
+  answer: bridge
+  explanation: Masculine noun, plural gsharim. Example reads yesh gesher yafe me'al ha-nahar.
+  lemma: גשר
+  target: גשר
+  sentence: יש גשר יפה מעל הנהר
+  sentenceTranslation: There is a beautiful bridge over the river
+  reading: gesher
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: daily-routine
+  cardType: cloze
+  prompt: ה___ הזה לא נוח
+  answer: כיסא
+  explanation: Masculine noun, plural kisa'ot. Masculine although the plural ends in ot. Example reads ha-kise ha-ze lo no'akh.
+  lemma: כיסא
+  target: כיסא
+  sentence: הכיסא הזה לא נוח
+  sentenceTranslation: This chair is not comfortable
+  hint: (chair)
+  reading: kise
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: daily-routine
+  cardType: recognition
+  prompt: מטבח
+  answer: kitchen
+  explanation: Masculine noun, plural mitbakhim. Example reads aba mevashel ba-mitbakh akhshav.
+  lemma: מטבח
+  target: מטבח
+  sentence: אבא מבשל במטבח עכשיו
+  sentenceTranslation: Dad is cooking in the kitchen now
+  reading: mitbakh
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: time-numbers
+  cardType: cloze
+  prompt: ה___ בישראל חם מאוד
+  answer: קיץ
+  explanation: Masculine noun. Example reads ha-kayits be-yisra'el kham me'od.
+  lemma: קיץ
+  target: קיץ
+  sentence: הקיץ בישראל חם מאוד
+  sentenceTranslation: Summer in Israel is very hot
+  hint: (summer)
+  reading: kayits
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: time-numbers
+  cardType: recognition
+  prompt: חורף
+  answer: winter
+  explanation: Masculine noun. Example reads ba-khoref yored geshem ba-galil.
+  lemma: חורף
+  target: חורף
+  sentence: בחורף יורד גשם בגליל
+  sentenceTranslation: In winter it rains in the Galilee
+  reading: khoref
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: daily-routine
+  cardType: production
+  prompt: neighbor
+  answer: שכן
+  explanation: Masculine noun, plural shkhenim. Example reads ha-shakhen shelanu menagen be-gitara.
+  lemma: שכן
+  target: שכן
+  sentence: השכן שלנו מנגן בגיטרה
+  sentenceTranslation: Our neighbor plays the guitar
+  hint: (male)
+  reading: shakhen
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: daily-routine
+  cardType: recognition
+  prompt: גשם
+  answer: rain
+  explanation: Masculine noun, plural gshamim. Rain goes down in Hebrew, yored geshem. Example reads yored geshem, kakh mitriya.
+  lemma: גשם
+  target: גשם
+  sentence: יורד גשם, קח מטרייה
+  sentenceTranslation: It's raining, take an umbrella
+  reading: geshem
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: daily-routine
+  cardType: cloze
+  prompt: ה___ חזקה מאוד בצהריים
+  answer: שמש
+  explanation: Feminine noun. Example reads ha-shemesh khazaka me'od ba-tsohorayim.
+  lemma: שמש
+  target: שמש
+  sentence: השמש חזקה מאוד בצהריים
+  sentenceTranslation: The sun is very strong at noon
+  hint: (sun)
+  reading: shemesh
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: daily-routine
+  cardType: recognition
+  prompt: נשוי
+  answer: married
+  explanation: Adjective, feminine nesu'a. Example reads akh sheli nasuy ve-av li-shnayim.
+  lemma: נשוי
+  target: נשוי
+  sentence: אח שלי נשוי ואב לשניים
+  sentenceTranslation: My brother is married and a father of two
+  reading: nasuy
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: work-study
+  cardType: production
+  prompt: pen
+  answer: עט
+  explanation: Masculine noun, plural etim. Example reads yesh lakh et kakhol ba-tik?
+  lemma: עט
+  target: עט
+  sentence: יש לך עט כחול בתיק?
+  sentenceTranslation: Do you have a blue pen in your bag?
+  reading: et
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: work-study
+  cardType: recognition
+  prompt: שיעור
+  answer: lesson
+  explanation: Masculine noun, plural shi'urim. Shi'urey bayit means homework. Example reads yesh li shi'ur ivrit ba-erev.
+  lemma: שיעור
+  target: שיעור
+  sentence: יש לי שיעור עברית בערב
+  sentenceTranslation: I have a Hebrew lesson in the evening
+  acceptedAnswers:
+    - class
+  reading: shi'ur
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: health-help
+  cardType: cloze
+  prompt: כואבת לי ה___ אחרי האוכל
+  answer: בטן
+  explanation: Feminine noun. Example reads ko'evet li ha-beten akharey ha-okhel.
+  lemma: בטן
+  target: בטן
+  sentence: כואבת לי הבטן אחרי האוכל
+  sentenceTranslation: My stomach hurts after the meal
+  hint: (stomach)
+  reading: beten
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: work-study
+  cardType: recognition
+  prompt: מילה
+  answer: word
+  explanation: Feminine noun, plural milim. Feminine although the plural ends in im. Example reads ani lo makira et ha-mila ha-zot.
+  lemma: מילה
+  target: מילה
+  sentence: אני לא מכירה את המילה הזאת
+  sentenceTranslation: I don't know this word
+  reading: mila
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: health-help
+  cardType: cloze
+  prompt: נכנס לי משהו ל___
+  answer: עין
+  explanation: Feminine noun, plural eynayim. Also the name of the letter ayin. Example reads nikhnas li mashehu la-ayin.
+  lemma: עין
+  target: עין
+  sentence: נכנס לי משהו לעין
+  sentenceTranslation: Something got into my eye
+  hint: (eye)
+  reading: ayin
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: daily-routine
+  cardType: recognition
+  prompt: סרט
+  answer: movie
+  explanation: Masculine noun, plural sratim. Example reads ra'inu seret matskhik etmol.
+  lemma: סרט
+  target: סרט
+  sentence: ראינו סרט מצחיק אתמול
+  sentenceTranslation: We watched a funny movie yesterday
+  acceptedAnswers:
+    - film
+  reading: seret
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: daily-routine
+  cardType: production
+  prompt: music
+  answer: מוזיקה
+  explanation: Feminine noun. Example reads ani shoma'at muzika ba-otobus.
+  lemma: מוזיקה
+  target: מוזיקה
+  sentence: אני שומעת מוזיקה באוטובוס
+  sentenceTranslation: I listen to music on the bus
+  reading: muzika
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: shopping
+  cardType: recognition
+  prompt: סופר
+  answer: supermarket
+  explanation: Masculine noun. Short for supermarket. Read sofer it means author. Example reads ani holekh la-super, ma liknot?
+  lemma: סופר
+  target: סופר
+  sentence: אני הולך לסופר, מה לקנות?
+  sentenceTranslation: I'm going to the supermarket, what should I buy?
+  hint: (everyday short form)
+  reading: super
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: shopping
+  cardType: recognition
+  prompt: כלום
+  answer: nothing
+  explanation: Pronoun. Used together with lo or eyn. Example reads lo kaniti klum ba-khanut ha-zot.
+  lemma: כלום
+  target: כלום
+  sentence: לא קניתי כלום בחנות הזאת
+  sentenceTranslation: I didn't buy anything in this shop
+  acceptedAnswers:
+    - anything
+  reading: klum
+  grammarTags:
+    - pronoun
+- id: hebrew-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: food-dining
+  cardType: cloze
+  prompt: פלאפל ב___ עם טחינה, בבקשה
+  answer: פיתה
+  explanation: Feminine noun, plural pitot. Example reads falafel be-pita im tkhina, bevakasha.
+  lemma: פיתה
+  target: פיתה
+  sentence: פלאפל בפיתה עם טחינה, בבקשה
+  sentenceTranslation: Falafel in a pita with tahini, please
+  hint: (pita)
+  reading: pita
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: food-dining
+  cardType: production
+  prompt: chocolate
+  answer: שוקולד
+  explanation: Masculine noun, plural shokoladim. Example reads ha-bat sheli ohevet shokolad kham.
+  lemma: שוקולד
+  target: שוקולד
+  sentence: הבת שלי אוהבת שוקולד חם
+  sentenceTranslation: My daughter loves hot chocolate
+  reading: shokolad
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: hebrew-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: greetings
+  cardType: recognition
+  prompt: תודה רבה
+  answer: thank you very much
+  explanation: Set expression. Literally many thanks. Example reads toda raba al ha-ezra shelkha.
+  lemma: תודה רבה
+  target: תודה רבה
+  sentence: תודה רבה על העזרה שלך
+  sentenceTranslation: Thank you very much for your help
+  acceptedAnswers:
+    - thanks a lot
+    - many thanks
+  reading: toda raba
+  grammarTags:
+    - expression
+- id: hebrew-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ נמשכת הנסיעה?
+  answer: כמה זמן
+  explanation: Fixed phrase. Literally how much time. Example reads kama zman nimshekhet ha-nesi'a?
+  lemma: כמה זמן
+  target: כמה זמן
+  sentence: כמה זמן נמשכת הנסיעה?
+  sentenceTranslation: How long does the trip take?
+  hint: (how long)
+  reading: kama zman
+  grammarTags:
+    - phrase
+- id: hebrew-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: opinions
+  cardType: recognition
+  prompt: מה דעתך
+  answer: what do you think
+  explanation: Fixed phrase. Literally what is your opinion. To a woman the ending is read da'atekh. Example reads ma da'atkha al ha-dira ha-khadasha?
+  lemma: מה דעתך
+  target: מה דעתך
+  sentence: מה דעתך על הדירה החדשה?
+  sentenceTranslation: What do you think of the new apartment?
+  acceptedAnswers:
+    - what is your opinion
+  hint: (asking one person)
+  reading: ma da'atkha
+  grammarTags:
+    - phrase
+- id: hebrew-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: work-study
+  cardType: cloze
+  prompt: ה___ שלי מדברת צרפתית
+  answer: מנהלת
+  explanation: Feminine noun, plural menahalot. A male manager is menahel. Example reads ha-menahelet sheli medaberet tsarfatit.
+  lemma: מנהלת
+  target: מנהלת
+  sentence: המנהלת שלי מדברת צרפתית
+  sentenceTranslation: My manager speaks French
+  hint: (manager, female)
+  reading: menahelet
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: hebrew-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: health-help
+  cardType: recognition
+  prompt: בריא
+  answer: healthy
+  explanation: Adjective, feminine bri'a. Livri'ut is said after a sneeze. Example reads saba sheli zaken aval bari.
+  lemma: בריא
+  target: בריא
+  sentence: סבא שלי זקן אבל בריא
+  sentenceTranslation: My grandpa is old but healthy
+  reading: bari
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: hebrew-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: connectors
+  cardType: production
+  prompt: for
+  answer: בשביל
+  explanation: Preposition. Used for the person who benefits. Example reads kaniti prakhim bishvil ima.
+  lemma: בשביל
+  target: בשביל
+  sentence: קניתי פרחים בשביל אמא
+  sentenceTranslation: I bought flowers for mom
+  acceptedAnswers:
+    - עבור
+  hint: (for the benefit of)
+  reading: bishvil
+  grammarTags:
+    - preposition

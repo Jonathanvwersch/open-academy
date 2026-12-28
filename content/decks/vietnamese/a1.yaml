@@ -1,0 +1,4584 @@
+- id: vietnamese-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: xin chào
+  answer: hello
+  explanation: A polite, neutral greeting that is safe with strangers of any age.
+  lemma: xin chào
+  target: Xin chào
+  sentence: Xin chào, tôi là Nam.
+  sentenceTranslation: Hello, I'm Nam.
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: health-help
+  cardType: recognition
+  prompt: tôi không hiểu
+  answer: I don't understand
+  explanation: Put không before a verb to make it negative.
+  lemma: tôi không hiểu
+  target: tôi không hiểu
+  sentence: Xin lỗi, tôi không hiểu câu này.
+  sentenceTranslation: Sorry, I don't understand this sentence.
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: recognition
+  prompt: cảm ơn
+  answer: thank you
+  explanation: Add a pronoun such as anh or chị after it to sound warmer.
+  lemma: cảm ơn
+  target: Cảm ơn
+  sentence: Cảm ơn anh rất nhiều.
+  sentenceTranslation: Thank you very much.
+  acceptedAnswers:
+    - thanks
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: shopping
+  cardType: recognition
+  prompt: bao nhiêu tiền
+  answer: how much money
+  explanation: The question phrase stays at the end, where the price would go.
+  lemma: bao nhiêu tiền
+  target: bao nhiêu tiền
+  sentence: Cái này bao nhiêu tiền?
+  sentenceTranslation: How much is this?
+  acceptedAnswers:
+    - how much does it cost
+    - how much
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: cloze
+  prompt: ___, tôi đến muộn.
+  answer: xin lỗi
+  explanation: Works both as an apology and to get someone's attention.
+  lemma: xin lỗi
+  target: Xin lỗi
+  sentence: Xin lỗi, tôi đến muộn.
+  sentenceTranslation: Sorry, I'm late.
+  hint: (sorry, excuse me)
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: travel
+  cardType: production
+  prompt: where (at what place)
+  answer: ở đâu
+  explanation: Vietnamese puts ở đâu at the end of the question.
+  lemma: ở đâu
+  target: ở đâu
+  sentence: Nhà vệ sinh ở đâu?
+  sentenceTranslation: Where is the toilet?
+  acceptedAnswers:
+    - đâu
+  grammarTags:
+    - question-word
+- id: vietnamese-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ một ly cà phê sữa.
+  answer: cho tôi
+  explanation: The normal way to order and not rude in Vietnamese.
+  lemma: cho tôi
+  target: Cho tôi
+  sentence: Cho tôi một ly cà phê sữa.
+  sentenceTranslation: I'd like a coffee with milk.
+  acceptedAnswers:
+    - cho mình
+    - cho em
+  hint: (give me, I'd like, when ordering)
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: health-help
+  cardType: cloze
+  prompt: Chị ___ một chút được không?
+  answer: nói chậm
+  explanation: The adverb chậm follows the verb nói.
+  lemma: nói chậm
+  target: nói chậm
+  sentence: Chị nói chậm một chút được không?
+  sentenceTranslation: Could you speak a little slowly?
+  acceptedAnswers:
+    - nói chậm lại
+  hint: (speak slowly)
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: greetings
+  cardType: production
+  prompt: goodbye
+  answer: tạm biệt
+  explanation: Fairly formal. Friends often just say chào or bye.
+  lemma: tạm biệt
+  target: Tạm biệt
+  sentence: Tạm biệt, hẹn gặp lại chị.
+  sentenceTranslation: Goodbye, see you again.
+  acceptedAnswers:
+    - chào tạm biệt
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: work-study
+  cardType: recognition
+  prompt: tiếng Việt
+  answer: Vietnamese
+  explanation: Combine tiếng with a country name to name a language.
+  lemma: tiếng Việt
+  target: tiếng Việt
+  sentence: Tôi đang học tiếng Việt.
+  sentenceTranslation: I am learning Vietnamese.
+  acceptedAnswers:
+    - the Vietnamese language
+  grammarTags:
+    - noun
+- id: vietnamese-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: greetings
+  cardType: recognition
+  prompt: không sao
+  answer: no problem
+  explanation: A common reply to an apology.
+  lemma: không sao
+  target: Không sao
+  sentence: Không sao, tôi hiểu mà.
+  sentenceTranslation: It's okay, I understand.
+  acceptedAnswers:
+    - it's okay
+    - never mind
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: health-help
+  cardType: recognition
+  prompt: giúp tôi với
+  answer: help me
+  explanation: Final với makes this an urgent or friendly appeal.
+  lemma: giúp tôi với
+  target: giúp tôi với
+  sentence: Anh ơi, giúp tôi với!
+  sentenceTranslation: Excuse me, please help me!
+  acceptedAnswers:
+    - please help me
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: cloze
+  prompt: Tôi ___ anh.
+  answer: rất vui được gặp
+  explanation: Said when meeting someone for the first time.
+  lemma: rất vui được gặp
+  target: rất vui được gặp
+  sentence: Tôi rất vui được gặp anh.
+  sentenceTranslation: I'm very pleased to meet you.
+  hint: (very pleased to meet)
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: health-help
+  cardType: recognition
+  prompt: tôi bị lạc
+  answer: I am lost
+  explanation: The word bị marks something unpleasant that happens to you.
+  lemma: tôi bị lạc
+  target: tôi bị lạc
+  sentence: Chị ơi, tôi bị lạc rồi.
+  sentenceTranslation: Excuse me, I'm lost.
+  acceptedAnswers:
+    - I'm lost
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: recognition
+  prompt: bạn tên là gì
+  answer: what is your name
+  explanation: Literally you name is what. Replace bạn with anh, chị or em to fit the person's age.
+  lemma: bạn tên là gì
+  target: bạn tên là gì
+  sentence: Chào bạn, bạn tên là gì?
+  sentenceTranslation: Hi, what's your name?
+  acceptedAnswers:
+    - what's your name
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: travel
+  cardType: recognition
+  prompt: nhà vệ sinh
+  answer: toilet
+  explanation: The usual word on signs and in polite speech.
+  lemma: nhà vệ sinh
+  target: Nhà vệ sinh
+  sentence: Nhà vệ sinh ở bên kia.
+  sentenceTranslation: The toilet is over there.
+  acceptedAnswers:
+    - restroom
+    - bathroom
+  grammarTags:
+    - noun
+- id: vietnamese-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: greetings
+  cardType: cloze
+  prompt: Em gái tôi ___ Lan.
+  answer: tên là
+  explanation: No separate verb for to call is needed.
+  lemma: tên là
+  target: tên là
+  sentence: Em gái tôi tên là Lan.
+  sentenceTranslation: My younger sister is named Lan.
+  hint: (to be named, name + is)
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: food-dining
+  cardType: recognition
+  prompt: tính tiền
+  answer: to get the bill
+  explanation: Used everywhere, especially in the South. Northerners also say thanh toán.
+  lemma: tính tiền
+  target: tính tiền
+  sentence: Em ơi, tính tiền cho anh.
+  sentenceTranslation: Excuse me, the bill please.
+  acceptedAnswers:
+    - the bill, please
+    - to pay the bill
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: greetings
+  cardType: recognition
+  prompt: bạn có khỏe không
+  answer: how are you
+  explanation: Literally asks whether you are well. The frame có ... không makes a yes or no question.
+  lemma: bạn có khỏe không
+  target: bạn có khỏe không
+  sentence: Lâu rồi không gặp, bạn có khỏe không?
+  sentenceTranslation: Long time no see, how are you?
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: shopping
+  cardType: cloze
+  prompt: Cái áo này ___!
+  answer: đắt quá
+  explanation: Place quá after an adjective to express too or so.
+  lemma: đắt quá
+  target: đắt quá
+  sentence: Cái áo này đắt quá!
+  sentenceTranslation: This shirt is too expensive!
+  acceptedAnswers:
+    - mắc quá
+  hint: (too expensive)
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: production
+  prompt: I'm fine, I'm well
+  answer: tôi khỏe
+  explanation: The adjective khỏe works as a verb, so là is not used.
+  lemma: tôi khỏe
+  target: tôi khỏe
+  sentence: Cảm ơn anh, tôi khỏe.
+  sentenceTranslation: Thank you, I'm fine.
+  acceptedAnswers:
+    - tôi khoẻ
+    - mình khỏe
+    - mình khoẻ
+    - tôi ổn
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: health-help
+  cardType: production
+  prompt: I don't know
+  answer: tôi không biết
+  explanation: Say biết for facts and skills, and quen for people you know.
+  lemma: tôi không biết
+  target: tôi không biết
+  sentence: Xin lỗi, tôi không biết đường.
+  sentenceTranslation: Sorry, I don't know the way.
+  acceptedAnswers:
+    - mình không biết
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: greetings
+  cardType: cloze
+  prompt: ___ anh ngày mai.
+  answer: hẹn gặp lại
+  explanation: Often followed by a time such as ngày mai.
+  lemma: hẹn gặp lại
+  target: Hẹn gặp lại
+  sentence: Hẹn gặp lại anh ngày mai.
+  sentenceTranslation: See you again tomorrow.
+  hint: (see you again)
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: health-help
+  cardType: recognition
+  prompt: nói lại
+  answer: to say again
+  explanation: Here lại after a verb means again.
+  lemma: nói lại
+  target: nói lại
+  sentence: Anh nói lại được không?
+  sentenceTranslation: Can you say that again?
+  acceptedAnswers:
+    - to repeat
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: greetings
+  cardType: production
+  prompt: you're welcome
+  answer: không có gì
+  explanation: Literally there is nothing. It also means it's nothing.
+  lemma: không có gì
+  target: Không có gì
+  sentence: Không có gì, em đừng lo.
+  sentenceTranslation: You're welcome, don't worry.
+  acceptedAnswers:
+    - không có chi
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: work-study
+  cardType: production
+  prompt: English (language)
+  answer: tiếng Anh
+  explanation: The word Anh here refers to England.
+  lemma: tiếng Anh
+  target: tiếng Anh
+  sentence: Bạn có nói tiếng Anh không?
+  sentenceTranslation: Do you speak English?
+  grammarTags:
+    - noun
+- id: vietnamese-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: recognition
+  prompt: chúc mừng năm mới
+  answer: happy new year
+  explanation: Heard most at Tết, the lunar new year.
+  lemma: chúc mừng năm mới
+  target: Chúc mừng năm mới
+  sentence: Chúc mừng năm mới cả gia đình!
+  sentenceTranslation: Happy New Year to the whole family!
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: health-help
+  cardType: production
+  prompt: to call a doctor
+  answer: gọi bác sĩ
+  explanation: The verb gọi also covers phoning someone.
+  lemma: gọi bác sĩ
+  target: gọi bác sĩ
+  sentence: Làm ơn gọi bác sĩ cho tôi.
+  sentenceTranslation: Please call a doctor for me.
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: greetings
+  cardType: cloze
+  prompt: Muộn rồi, ___ nhé.
+  answer: chúc ngủ ngon
+  explanation: Said only when someone is going to bed.
+  lemma: chúc ngủ ngon
+  target: chúc ngủ ngon
+  sentence: Muộn rồi, chúc ngủ ngon nhé.
+  sentenceTranslation: It's late, good night.
+  hint: (good night, wish to sleep well)
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: food-dining
+  cardType: recognition
+  prompt: chúc ngon miệng
+  answer: enjoy your meal
+  explanation: Polite before a meal. At home people more often say mời plus a pronoun.
+  lemma: chúc ngon miệng
+  target: chúc ngon miệng
+  sentence: Mời cả nhà, chúc ngon miệng!
+  sentenceTranslation: Please eat everyone, enjoy your meal!
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: shopping
+  cardType: recognition
+  prompt: bớt được không
+  answer: can you lower the price
+  explanation: Normal at markets, but not in shops with fixed prices.
+  lemma: bớt được không
+  target: bớt được không
+  sentence: Chị ơi, bớt được không?
+  sentenceTranslation: Can you lower the price?
+  acceptedAnswers:
+    - can you give a discount
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: travel
+  cardType: recognition
+  prompt: dừng ở đây
+  answer: stop here
+  explanation: Useful with taxi and motorbike drivers.
+  lemma: dừng ở đây
+  target: dừng ở đây
+  sentence: Anh dừng ở đây nhé.
+  sentenceTranslation: Please stop here.
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: greetings
+  cardType: recognition
+  prompt: vâng
+  answer: "yes"
+  explanation: Northern polite yes. In the South people say dạ.
+  lemma: vâng
+  target: Vâng
+  sentence: Vâng, em hiểu rồi ạ.
+  sentenceTranslation: Yes, I understand.
+  grammarTags:
+    - particle
+- id: vietnamese-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: health-help
+  cardType: recognition
+  prompt: làm ơn
+  answer: please
+  explanation: Goes at the start of a request.
+  lemma: làm ơn
+  target: Làm ơn
+  sentence: Làm ơn cho tôi hỏi đường.
+  sentenceTranslation: Please let me ask the way.
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: greetings
+  cardType: recognition
+  prompt: dạ
+  answer: "yes"
+  explanation: Opens a respectful reply and does not always mean agreement.
+  lemma: dạ
+  target: Dạ
+  sentence: Dạ, em cảm ơn chị.
+  sentenceTranslation: Yes, thank you.
+  acceptedAnswers:
+    - polite yes
+  grammarTags:
+    - particle
+- id: vietnamese-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: greetings
+  cardType: production
+  prompt: I, me (neutral)
+  answer: tôi
+  explanation: Neutral and slightly distant. With friends and family, kinship words are used instead.
+  lemma: tôi
+  target: Tôi
+  sentence: Tôi sống ở Hà Nội.
+  sentenceTranslation: I live in Hanoi.
+  acceptedAnswers:
+    - mình
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tôi ___ hai con mèo.
+  answer: có
+  explanation: Also means yes when answering a có ... không question.
+  lemma: có
+  target: có
+  sentence: Tôi có hai con mèo.
+  sentenceTranslation: I have two cats.
+  hint: (to have, yes, there is)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: time-numbers
+  cardType: recognition
+  prompt: một
+  answer: one
+  explanation: Changes to mốt after twenty, as in hai mươi mốt.
+  lemma: một
+  target: một
+  sentence: Tôi chỉ có một con.
+  sentenceTranslation: I only have one child.
+  grammarTags:
+    - number
+- id: vietnamese-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: travel
+  cardType: recognition
+  prompt: ở
+  answer: at
+  explanation: Works alone as a verb of location, so là is not needed.
+  lemma: ở
+  target: ở
+  sentence: Mẹ tôi ở nhà.
+  sentenceTranslation: My mother is at home.
+  acceptedAnswers:
+    - in
+    - to be located
+  grammarTags:
+    - preposition
+- id: vietnamese-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: food-dining
+  cardType: cloze
+  prompt: Bạn muốn ___ gì?
+  answer: ăn
+  explanation: Vietnamese verbs never change form.
+  lemma: ăn
+  target: ăn
+  sentence: Bạn muốn ăn gì?
+  sentenceTranslation: What do you want to eat?
+  hint: (to eat)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: shopping
+  cardType: recognition
+  prompt: cái này
+  answer: this one
+  explanation: The classifier cái comes first and này follows the noun.
+  lemma: cái này
+  target: cái này
+  sentence: Tôi muốn mua cái này.
+  sentenceTranslation: I want to buy this one.
+  acceptedAnswers:
+    - this
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: connectors
+  cardType: recognition
+  prompt: là
+  answer: to be
+  explanation: Links two nouns. Do not use it before an adjective.
+  lemma: là
+  target: là
+  sentence: Đây là bạn tôi.
+  sentenceTranslation: This is my friend.
+  acceptedAnswers:
+    - is
+    - am
+    - are
+  grammarTags:
+    - verb
+- id: vietnamese-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: greetings
+  cardType: recognition
+  prompt: bạn
+  answer: you
+  explanation: Means friend, and serves as you for people around your own age.
+  lemma: bạn
+  target: Bạn
+  sentence: Bạn là người Việt à?
+  sentenceTranslation: Are you Vietnamese?
+  acceptedAnswers:
+    - friend
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: opinions
+  cardType: cloze
+  prompt: Con tôi ___ ngủ rồi.
+  answer: muốn
+  explanation: Followed directly by another verb.
+  lemma: muốn
+  target: muốn
+  sentence: Con tôi muốn ngủ rồi.
+  sentenceTranslation: My child wants to sleep now.
+  hint: (to want)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: work-study
+  cardType: cloze
+  prompt: Em tôi ___ rất chăm.
+  answer: học
+  explanation: Đi học means to go to school.
+  lemma: học
+  target: học
+  sentence: Em tôi học rất chăm.
+  sentenceTranslation: My younger sibling studies hard.
+  hint: (to study, to learn)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: health-help
+  cardType: recognition
+  prompt: đau
+  answer: to hurt
+  explanation: Put it before a body part to name an ache, as in đau đầu.
+  lemma: đau
+  target: đau
+  sentence: Chân tôi đau quá.
+  sentenceTranslation: My leg hurts so much.
+  acceptedAnswers:
+    - painful
+    - pain
+    - ache
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: daily-routine
+  cardType: recognition
+  prompt: làm
+  answer: to do
+  explanation: Combines with nouns for many activities, as in làm việc.
+  lemma: làm
+  target: làm
+  sentence: Bạn đang làm gì đấy?
+  sentenceTranslation: What are you doing?
+  acceptedAnswers:
+    - to make
+    - to work
+  grammarTags:
+    - verb
+- id: vietnamese-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: time-numbers
+  cardType: production
+  prompt: two
+  answer: hai
+  explanation: A classifier or measure word follows the number.
+  lemma: hai
+  target: hai
+  sentence: Cho tôi hai bát phở.
+  sentenceTranslation: Two bowls of pho, please.
+  grammarTags:
+    - number
+- id: vietnamese-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: travel
+  cardType: production
+  prompt: to go
+  answer: đi
+  explanation: No preposition is needed before the place.
+  lemma: đi
+  target: đi
+  sentence: Tôi đi chợ với mẹ.
+  sentenceTranslation: I go to the market with my mother.
+  grammarTags:
+    - verb
+- id: vietnamese-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: food-dining
+  cardType: cloze
+  prompt: Tôi ___ trà mỗi sáng.
+  answer: uống
+  explanation: Also used for taking medicine.
+  lemma: uống
+  target: uống
+  sentence: Tôi uống trà mỗi sáng.
+  sentenceTranslation: I drink tea every morning.
+  hint: (to drink)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: shopping
+  cardType: cloze
+  prompt: Tôi ___ rau ở chợ.
+  answer: mua
+  explanation: It shares its flat tone with mưa, rain, but the vowel is different.
+  lemma: mua
+  target: mua
+  sentence: Tôi mua rau ở chợ.
+  sentenceTranslation: I buy vegetables at the market.
+  hint: (to buy)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: connectors
+  cardType: recognition
+  prompt: không
+  answer: "no"
+  explanation: Goes before a verb for not, and at the end of a sentence for a yes or no question.
+  lemma: không
+  target: không
+  sentence: Tôi không uống cà phê.
+  sentenceTranslation: I don't drink coffee.
+  acceptedAnswers:
+    - not
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: greetings
+  cardType: recognition
+  prompt: anh
+  answer: older brother
+  explanation: Also serves as you for a man a little older than you.
+  lemma: anh
+  target: Anh
+  sentence: Anh ấy là bác sĩ.
+  sentenceTranslation: He is a doctor.
+  acceptedAnswers:
+    - you
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tối nay tôi về ___ sớm.
+  answer: nhà
+  explanation: The classifiers are ngôi and căn.
+  lemma: nhà
+  target: nhà
+  sentence: Tối nay tôi về nhà sớm.
+  sentenceTranslation: Tonight I'm going home early.
+  hint: (house, home)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: opinions
+  cardType: production
+  prompt: to like
+  answer: thích
+  explanation: Followed directly by a noun or verb.
+  lemma: thích
+  target: thích
+  sentence: Tôi thích món này lắm.
+  sentenceTranslation: I like this dish a lot.
+  grammarTags:
+    - verb
+- id: vietnamese-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: work-study
+  cardType: recognition
+  prompt: làm việc
+  answer: to work
+  explanation: Names the activity. Công việc is the noun.
+  lemma: làm việc
+  target: làm việc
+  sentence: Anh làm việc ở đâu?
+  sentenceTranslation: Where do you work?
+  grammarTags:
+    - verb
+- id: vietnamese-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: time-numbers
+  cardType: recognition
+  prompt: ba
+  answer: three
+  explanation: In the South ba also means dad.
+  lemma: ba
+  target: ba
+  sentence: Nhà tôi có ba phòng.
+  sentenceTranslation: My house has three rooms.
+  grammarTags:
+    - number
+- id: vietnamese-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: food-dining
+  cardType: cloze
+  prompt: Cho em một chai ___ nhé.
+  answer: nước
+  explanation: Also means country in other contexts.
+  lemma: nước
+  target: nước
+  sentence: Cho em một chai nước nhé.
+  sentenceTranslation: Please give me a bottle of water.
+  hint: (water)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: travel
+  cardType: recognition
+  prompt: đến
+  answer: to come
+  explanation: Also means to or until before a place or time.
+  lemma: đến
+  target: đến
+  sentence: Mấy giờ xe buýt đến?
+  sentenceTranslation: What time does the bus arrive?
+  acceptedAnswers:
+    - to arrive
+  grammarTags:
+    - verb
+- id: vietnamese-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: shopping
+  cardType: production
+  prompt: to sell
+  answer: bán
+  explanation: Rising tone. Compare bạn, friend, with a heavy tone.
+  lemma: bán
+  target: bán
+  sentence: Bà ấy bán hoa quả.
+  sentenceTranslation: She sells fruit.
+  grammarTags:
+    - verb
+- id: vietnamese-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: connectors
+  cardType: cloze
+  prompt: Tôi có một anh ___ một em.
+  answer: và
+  explanation: Joins words and phrases.
+  lemma: và
+  target: và
+  sentence: Tôi có một anh và một em.
+  sentenceTranslation: I have one older and one younger sibling.
+  hint: (and)
+  grammarTags:
+    - conjunction
+- id: vietnamese-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: daily-routine
+  cardType: recognition
+  prompt: ngủ
+  answer: to sleep
+  explanation: Đi ngủ means to go to bed.
+  lemma: ngủ
+  target: ngủ
+  sentence: Em bé đang ngủ.
+  sentenceTranslation: The baby is sleeping.
+  grammarTags:
+    - verb
+- id: vietnamese-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: health-help
+  cardType: recognition
+  prompt: bác sĩ
+  answer: doctor
+  explanation: Also used as a title when addressing a doctor.
+  lemma: bác sĩ
+  target: Bác sĩ
+  sentence: Bác sĩ nói tôi khỏe.
+  sentenceTranslation: The doctor says I'm healthy.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: time-numbers
+  cardType: cloze
+  prompt: Tôi học ___ ngày một tuần.
+  answer: bốn
+  explanation: Thứ Tư, not thứ bốn, is the word for Wednesday.
+  lemma: bốn
+  target: bốn
+  sentence: Tôi học bốn ngày một tuần.
+  sentenceTranslation: I study four days a week.
+  hint: (four)
+  grammarTags:
+    - number
+- id: vietnamese-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: greetings
+  cardType: production
+  prompt: older sister
+  answer: chị
+  explanation: Also serves as you for a woman a little older than you.
+  lemma: chị
+  target: Chị
+  sentence: Chị tôi làm ở ngân hàng.
+  sentenceTranslation: My older sister works at a bank.
+  acceptedAnswers:
+    - chị gái
+  grammarTags:
+    - noun
+- id: vietnamese-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: work-study
+  cardType: production
+  prompt: to know
+  answer: biết
+  explanation: Before a verb it means to know how to.
+  lemma: biết
+  target: biết
+  sentence: Em có biết bơi không?
+  sentenceTranslation: Do you know how to swim?
+  grammarTags:
+    - verb
+- id: vietnamese-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: opinions
+  cardType: recognition
+  prompt: tốt
+  answer: good
+  explanation: For good food say ngon instead.
+  lemma: tốt
+  target: tốt
+  sentence: Cô ấy là người tốt.
+  sentenceTranslation: She is a good person.
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: shopping
+  cardType: recognition
+  prompt: tiền
+  answer: money
+  explanation: The currency itself is đồng.
+  lemma: tiền
+  target: tiền
+  sentence: Tôi không có tiền.
+  sentenceTranslation: I don't have any money.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: food-dining
+  cardType: cloze
+  prompt: Món phở này ___ lắm.
+  answer: ngon
+  explanation: Also describes good sleep in ngủ ngon.
+  lemma: ngon
+  target: ngon
+  sentence: Món phở này ngon lắm.
+  sentenceTranslation: This pho is delicious.
+  hint: (delicious, tasty)
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: travel
+  cardType: recognition
+  prompt: đường
+  answer: road
+  explanation: The same word also means sugar.
+  lemma: đường
+  target: Đường
+  sentence: Đường này rất đông xe.
+  sentenceTranslation: This road has a lot of traffic.
+  acceptedAnswers:
+    - street
+    - way
+  grammarTags:
+    - noun
+- id: vietnamese-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: daily-routine
+  cardType: recognition
+  prompt: về
+  answer: to go back
+  explanation: Used for returning to a place where you belong.
+  lemma: về
+  target: về
+  sentence: Anh ấy về quê rồi.
+  sentenceTranslation: He has gone back to his hometown.
+  acceptedAnswers:
+    - to return
+  grammarTags:
+    - verb
+- id: vietnamese-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: connectors
+  cardType: cloze
+  prompt: Đây là cái ___?
+  answer: gì
+  explanation: Stays where the answer would go, usually at the end.
+  lemma: gì
+  target: gì
+  sentence: Đây là cái gì?
+  sentenceTranslation: What is this?
+  hint: (what)
+  grammarTags:
+    - question-word
+- id: vietnamese-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: time-numbers
+  cardType: production
+  prompt: five
+  answer: năm
+  explanation: Becomes lăm after ten, as in mười lăm.
+  lemma: năm
+  target: năm
+  sentence: Một tuần tôi làm năm ngày.
+  sentenceTranslation: I work five days a week.
+  hint: (number)
+  grammarTags:
+    - number
+- id: vietnamese-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: greetings
+  cardType: recognition
+  prompt: em
+  answer: younger sibling
+  explanation: Speakers also use em for I when talking to someone older.
+  lemma: em
+  target: Em
+  sentence: Em học lớp mấy?
+  sentenceTranslation: What grade are you in?
+  acceptedAnswers:
+    - you
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: daily-routine
+  cardType: recognition
+  prompt: sáng
+  answer: morning
+  explanation: Buổi sáng is the fuller form.
+  lemma: sáng
+  target: Sáng
+  sentence: Sáng mai tôi bận.
+  sentenceTranslation: I'm busy tomorrow morning.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: food-dining
+  cardType: recognition
+  prompt: phở
+  answer: pho
+  explanation: Dipping tone. Usually a breakfast dish.
+  lemma: phở
+  target: phở
+  sentence: Sáng nay tôi ăn phở bò.
+  sentenceTranslation: This morning I ate beef pho.
+  acceptedAnswers:
+    - noodle soup
+  grammarTags:
+    - noun
+- id: vietnamese-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: travel
+  cardType: cloze
+  prompt: Tôi đi làm bằng ___.
+  answer: xe máy
+  explanation: Vehicles take the classifier chiếc or cái.
+  lemma: xe máy
+  target: xe máy
+  sentence: Tôi đi làm bằng xe máy.
+  sentenceTranslation: I go to work by motorbike.
+  hint: (motorbike)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: shopping
+  cardType: cloze
+  prompt: Sáng nào mẹ cũng đi ___.
+  answer: chợ
+  explanation: Traditional markets open very early.
+  lemma: chợ
+  target: chợ
+  sentence: Sáng nào mẹ cũng đi chợ.
+  sentenceTranslation: Mum goes to the market every morning.
+  hint: (market)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: time-numbers
+  cardType: recognition
+  prompt: sáu
+  answer: six
+  explanation: Rising tone, the voice goes up.
+  lemma: sáu
+  target: sáu
+  sentence: Em bé mới sáu tháng.
+  sentenceTranslation: The baby is only six months old.
+  grammarTags:
+    - number
+- id: vietnamese-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: opinions
+  cardType: production
+  prompt: beautiful
+  answer: đẹp
+  explanation: Describes people, things and weather.
+  lemma: đẹp
+  target: đẹp
+  sentence: Hà Nội mùa thu rất đẹp.
+  sentenceTranslation: Hanoi is very beautiful in autumn.
+  acceptedAnswers:
+    - xinh đẹp
+    - xinh
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: connectors
+  cardType: recognition
+  prompt: của
+  answer: of
+  explanation: Links the thing to its owner, in that order.
+  lemma: của
+  target: của
+  sentence: Đây là xe của tôi.
+  sentenceTranslation: This is my vehicle.
+  acceptedAnswers:
+    - belonging to
+  grammarTags:
+    - preposition
+- id: vietnamese-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: health-help
+  cardType: cloze
+  prompt: ___ có ở gần đây không?
+  answer: bệnh viện
+  explanation: Bệnh means illness. The South also says nhà thương.
+  lemma: bệnh viện
+  target: Bệnh viện
+  sentence: Bệnh viện có ở gần đây không?
+  sentenceTranslation: Is the hospital near here?
+  acceptedAnswers:
+    - nhà thương
+  hint: (hospital)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: work-study
+  cardType: recognition
+  prompt: trường
+  answer: school
+  explanation: Trường học is the fuller form.
+  lemma: trường
+  target: Trường
+  sentence: Trường tôi có nhiều cây.
+  sentenceTranslation: My school has many trees.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: daily-routine
+  cardType: production
+  prompt: evening
+  answer: buổi tối
+  explanation: Runs from about six until bedtime.
+  lemma: buổi tối
+  target: Buổi tối
+  sentence: Buổi tối tôi thường đọc sách.
+  sentenceTranslation: In the evening I usually read.
+  acceptedAnswers:
+    - tối
+  grammarTags:
+    - noun
+- id: vietnamese-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: food-dining
+  cardType: production
+  prompt: coffee
+  answer: cà phê
+  explanation: Cà phê sữa đá is iced coffee with condensed milk.
+  lemma: cà phê
+  target: cà phê
+  sentence: Bạn uống cà phê không?
+  sentenceTranslation: Do you want some coffee?
+  acceptedAnswers:
+    - cafe
+  grammarTags:
+    - noun
+- id: vietnamese-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: travel
+  cardType: production
+  prompt: bicycle
+  answer: xe đạp
+  explanation: Đạp means to pedal or kick.
+  lemma: xe đạp
+  target: xe đạp
+  sentence: Em đi học bằng xe đạp.
+  sentenceTranslation: I go to school by bicycle.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: shopping
+  cardType: recognition
+  prompt: cửa hàng
+  answer: shop
+  explanation: Southerners also say tiệm.
+  lemma: cửa hàng
+  target: Cửa hàng
+  sentence: Cửa hàng này bán giày.
+  sentenceTranslation: This shop sells shoes.
+  acceptedAnswers:
+    - store
+  grammarTags:
+    - noun
+- id: vietnamese-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: time-numbers
+  cardType: recognition
+  prompt: bảy
+  answer: seven
+  explanation: Often said bẩy in the North.
+  lemma: bảy
+  target: bảy
+  sentence: Tôi dậy lúc bảy giờ.
+  sentenceTranslation: I get up at seven o'clock.
+  grammarTags:
+    - number
+- id: vietnamese-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: greetings
+  cardType: recognition
+  prompt: ai
+  answer: who
+  explanation: No word order change is needed in questions.
+  lemma: ai
+  target: ai
+  sentence: Người kia là ai?
+  sentenceTranslation: Who is that person?
+  grammarTags:
+    - question-word
+- id: vietnamese-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: connectors
+  cardType: cloze
+  prompt: Bạn đi ___ ai?
+  answer: với
+  explanation: At the end of a request it means please let me join or help.
+  lemma: với
+  target: với
+  sentence: Bạn đi với ai?
+  sentenceTranslation: Who are you going with?
+  hint: (with)
+  grammarTags:
+    - preposition
+- id: vietnamese-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: daily-routine
+  cardType: recognition
+  prompt: buổi chiều
+  answer: afternoon
+  explanation: Runs from about one until six.
+  lemma: buổi chiều
+  target: Buổi chiều
+  sentence: Buổi chiều tôi đi bơi.
+  sentenceTranslation: In the afternoon I go swimming.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: opinions
+  cardType: recognition
+  prompt: rất
+  answer: very
+  explanation: Goes before the adjective, unlike lắm and quá.
+  lemma: rất
+  target: rất
+  sentence: Hôm nay trời rất nóng.
+  sentenceTranslation: It is very hot today.
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: work-study
+  cardType: production
+  prompt: teacher
+  answer: giáo viên
+  explanation: Students address teachers as thầy for men or cô for women.
+  lemma: giáo viên
+  target: giáo viên
+  sentence: Chị tôi là giáo viên.
+  sentenceTranslation: My older sister is a teacher.
+  acceptedAnswers:
+    - thầy giáo
+    - cô giáo
+  grammarTags:
+    - noun
+- id: vietnamese-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: time-numbers
+  cardType: cloze
+  prompt: Lớp học bắt đầu lúc ___ giờ.
+  answer: tám
+  explanation: Clock times put giờ after the number.
+  lemma: tám
+  target: tám
+  sentence: Lớp học bắt đầu lúc tám giờ.
+  sentenceTranslation: Class starts at eight o'clock.
+  hint: (eight)
+  grammarTags:
+    - number
+- id: vietnamese-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: food-dining
+  cardType: recognition
+  prompt: cơm
+  answer: cooked rice
+  explanation: Ăn cơm can mean simply to have a meal.
+  lemma: cơm
+  target: cơm
+  sentence: Trưa nay chúng ta ăn cơm nhé.
+  sentenceTranslation: Let's have rice for lunch today.
+  acceptedAnswers:
+    - rice
+  grammarTags:
+    - noun
+- id: vietnamese-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: travel
+  cardType: recognition
+  prompt: xe buýt
+  answer: bus
+  explanation: From the French autobus.
+  lemma: xe buýt
+  target: Xe buýt
+  sentence: Xe buýt số mấy đi sân bay?
+  sentenceTranslation: Which bus number goes to the airport?
+  grammarTags:
+    - noun
+- id: vietnamese-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: shopping
+  cardType: production
+  prompt: supermarket
+  answer: siêu thị
+  explanation: Prices are fixed here, so no bargaining.
+  lemma: siêu thị
+  target: Siêu thị
+  sentence: Siêu thị mở đến mười giờ tối.
+  sentenceTranslation: The supermarket is open until 10 p.m.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: health-help
+  cardType: production
+  prompt: medicine
+  answer: thuốc
+  explanation: Take medicine is uống thuốc, literally drink medicine.
+  lemma: thuốc
+  target: thuốc
+  sentence: Bạn uống thuốc chưa?
+  sentenceTranslation: Have you taken your medicine yet?
+  grammarTags:
+    - noun
+- id: vietnamese-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: daily-routine
+  cardType: cloze
+  prompt: Mấy giờ bạn ___?
+  answer: dậy
+  explanation: Ngủ dậy and thức dậy are fuller forms.
+  lemma: dậy
+  target: dậy
+  sentence: Mấy giờ bạn dậy?
+  sentenceTranslation: What time do you get up?
+  acceptedAnswers:
+    - thức dậy
+    - ngủ dậy
+  hint: (to get up, to wake up)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: greetings
+  cardType: recognition
+  prompt: người
+  answer: person
+  explanation: Also the classifier for people.
+  lemma: người
+  target: người
+  sentence: Nhà tôi có bốn người.
+  sentenceTranslation: There are four people in my family.
+  acceptedAnswers:
+    - people
+  grammarTags:
+    - noun
+- id: vietnamese-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: connectors
+  cardType: recognition
+  prompt: nhưng
+  answer: but
+  explanation: Goes between the two contrasting parts.
+  lemma: nhưng
+  target: nhưng
+  sentence: Nhà nhỏ nhưng đẹp.
+  sentenceTranslation: The house is small but pretty.
+  grammarTags:
+    - conjunction
+- id: vietnamese-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: time-numbers
+  cardType: recognition
+  prompt: chín
+  answer: nine
+  explanation: The same word also means ripe or cooked.
+  lemma: chín
+  target: chín
+  sentence: Cửa hàng mở lúc chín giờ.
+  sentenceTranslation: The shop opens at nine.
+  grammarTags:
+    - number
+- id: vietnamese-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: food-dining
+  cardType: recognition
+  prompt: bánh mì
+  answer: bread
+  explanation: The classifier for a loaf is ổ or cái.
+  lemma: bánh mì
+  target: Bánh mì
+  sentence: Bánh mì ở đây rất rẻ.
+  sentenceTranslation: The bread here is very cheap.
+  acceptedAnswers:
+    - Vietnamese sandwich
+  grammarTags:
+    - noun
+- id: vietnamese-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: travel
+  cardType: cloze
+  prompt: ___ cách đây ba mươi cây số.
+  answer: sân bay
+  explanation: Literally flying yard.
+  lemma: sân bay
+  target: Sân bay
+  sentence: Sân bay cách đây ba mươi cây số.
+  sentenceTranslation: The airport is thirty kilometres from here.
+  hint: (airport)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: shopping
+  cardType: recognition
+  prompt: rẻ
+  answer: cheap
+  explanation: The opposite is đắt, or mắc in the South.
+  lemma: rẻ
+  target: rẻ
+  sentence: Rau ở chợ rẻ hơn.
+  sentenceTranslation: Vegetables are cheaper at the market.
+  acceptedAnswers:
+    - inexpensive
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: work-study
+  cardType: cloze
+  prompt: Tôi là ___ năm nhất.
+  answer: sinh viên
+  explanation: Only for higher education. School pupils are học sinh.
+  lemma: sinh viên
+  target: sinh viên
+  sentence: Tôi là sinh viên năm nhất.
+  sentenceTranslation: I'm a first-year university student.
+  hint: (university student)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: opinions
+  cardType: recognition
+  prompt: vui
+  answer: happy
+  explanation: For a mood or an event that is fun.
+  lemma: vui
+  target: vui
+  sentence: Hôm nay tôi rất vui.
+  sentenceTranslation: I'm very happy today.
+  acceptedAnswers:
+    - fun
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: daily-routine
+  cardType: recognition
+  prompt: tắm
+  answer: to bathe
+  explanation: Covers both shower and bath.
+  lemma: tắm
+  target: tắm
+  sentence: Tôi tắm trước khi đi ngủ.
+  sentenceTranslation: I shower before going to bed.
+  acceptedAnswers:
+    - to take a shower
+    - to take a bath
+  grammarTags:
+    - verb
+- id: vietnamese-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: connectors
+  cardType: production
+  prompt: or (in statements)
+  answer: hoặc
+  explanation: In questions that offer a choice use hay.
+  lemma: hoặc
+  target: hoặc
+  sentence: Bạn gọi hoặc nhắn tin nhé.
+  sentenceTranslation: Call or send a text.
+  acceptedAnswers:
+    - hay
+  grammarTags:
+    - conjunction
+- id: vietnamese-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: time-numbers
+  cardType: production
+  prompt: ten
+  answer: mười
+  explanation: Changes to mươi in twenty and above.
+  lemma: mười
+  target: mười
+  sentence: Tôi cần mười quả trứng.
+  sentenceTranslation: I need ten eggs.
+  grammarTags:
+    - number
+- id: vietnamese-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: greetings
+  cardType: recognition
+  prompt: mẹ
+  answer: mother
+  explanation: Southerners often say má.
+  lemma: mẹ
+  target: Mẹ
+  sentence: Mẹ tôi nấu ăn rất ngon.
+  sentenceTranslation: My mother cooks very well.
+  acceptedAnswers:
+    - mom
+  grammarTags:
+    - noun
+- id: vietnamese-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: daily-routine
+  cardType: production
+  prompt: to cook
+  answer: nấu ăn
+  explanation: Nấu alone takes a dish as object.
+  lemma: nấu ăn
+  target: nấu ăn
+  sentence: Chồng tôi nấu ăn rất giỏi.
+  sentenceTranslation: My husband cooks very well.
+  acceptedAnswers:
+    - nấu
+    - nấu cơm
+  grammarTags:
+    - verb
+- id: vietnamese-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: food-dining
+  cardType: cloze
+  prompt: Mời bác uống ___ ạ.
+  answer: trà
+  explanation: Northerners also say chè, which in the South is a sweet dessert.
+  lemma: trà
+  target: trà
+  sentence: Mời bác uống trà ạ.
+  sentenceTranslation: Please have some tea.
+  acceptedAnswers:
+    - chè
+  hint: (tea)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: travel
+  cardType: recognition
+  prompt: khách sạn
+  answer: hotel
+  explanation: A smaller family-run place is a nhà nghỉ.
+  lemma: khách sạn
+  target: Khách sạn
+  sentence: Khách sạn này có bể bơi.
+  sentenceTranslation: This hotel has a swimming pool.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: shopping
+  cardType: production
+  prompt: shirt, top
+  answer: áo
+  explanation: Covers any garment for the upper body.
+  lemma: áo
+  target: áo
+  sentence: Tôi thích cái áo xanh.
+  sentenceTranslation: I like the blue shirt.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: health-help
+  cardType: recognition
+  prompt: đau đầu
+  answer: headache
+  explanation: Southerners say nhức đầu.
+  lemma: đau đầu
+  target: đau đầu
+  sentence: Hôm nay tôi bị đau đầu.
+  sentenceTranslation: I have a headache today.
+  acceptedAnswers:
+    - to have a headache
+  grammarTags:
+    - verb
+- id: vietnamese-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ là thứ mấy?
+  answer: hôm nay
+  explanation: Usually opens the sentence.
+  lemma: hôm nay
+  target: Hôm nay
+  sentence: Hôm nay là thứ mấy?
+  sentenceTranslation: What day is it today?
+  hint: (today)
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: work-study
+  cardType: recognition
+  prompt: học sinh
+  answer: pupil
+  explanation: For primary to high school.
+  lemma: học sinh
+  target: học sinh
+  sentence: Lớp này có ba mươi học sinh.
+  sentenceTranslation: This class has thirty pupils.
+  acceptedAnswers:
+    - student
+    - school student
+  grammarTags:
+    - noun
+- id: vietnamese-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: opinions
+  cardType: cloze
+  prompt: Đừng ___ nữa nhé.
+  answer: buồn
+  explanation: Buồn ngủ means sleepy.
+  lemma: buồn
+  target: buồn
+  sentence: Đừng buồn nữa nhé.
+  sentenceTranslation: Don't be sad any more.
+  hint: (sad)
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: connectors
+  cardType: recognition
+  prompt: hay
+  answer: or
+  explanation: Before a verb it means often, and as an adjective it means interesting.
+  lemma: hay
+  target: hay
+  sentence: Bạn uống trà hay cà phê?
+  sentenceTranslation: Would you like tea or coffee?
+  acceptedAnswers:
+    - interesting
+    - often
+  grammarTags:
+    - conjunction
+- id: vietnamese-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: daily-routine
+  cardType: recognition
+  prompt: xem
+  answer: to watch
+  explanation: For television, films and shows.
+  lemma: xem
+  target: xem
+  sentence: Tối nay chúng ta xem phim nhé.
+  sentenceTranslation: Let's watch a film tonight.
+  acceptedAnswers:
+    - to look at
+  grammarTags:
+    - verb
+- id: vietnamese-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: greetings
+  cardType: production
+  prompt: father, dad
+  answer: bố
+  explanation: Northern word. The South says ba.
+  lemma: bố
+  target: Bố
+  sentence: Bố tôi thích xem bóng đá.
+  sentenceTranslation: My father likes watching football.
+  acceptedAnswers:
+    - ba
+    - cha
+  grammarTags:
+    - noun
+- id: vietnamese-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: travel
+  cardType: production
+  prompt: airplane
+  answer: máy bay
+  explanation: Literally flying machine.
+  lemma: máy bay
+  target: Máy bay
+  sentence: Máy bay đến lúc sáu giờ.
+  sentenceTranslation: The plane arrives at six.
+  acceptedAnswers:
+    - phi cơ
+  grammarTags:
+    - noun
+- id: vietnamese-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: shopping
+  cardType: cloze
+  prompt: Cái ___ này hơi dài.
+  answer: quần
+  explanation: A pair counts as one item with cái.
+  lemma: quần
+  target: quần
+  sentence: Cái quần này hơi dài.
+  sentenceTranslation: These trousers are a bit long.
+  hint: (trousers, pants)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: food-dining
+  cardType: recognition
+  prompt: thịt bò
+  answer: beef
+  explanation: Meat names put thịt before the animal.
+  lemma: thịt bò
+  target: thịt bò
+  sentence: Tôi không ăn thịt bò.
+  sentenceTranslation: I don't eat beef.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: time-numbers
+  cardType: production
+  prompt: tomorrow
+  answer: ngày mai
+  explanation: A time word can replace the future marker sẽ.
+  lemma: ngày mai
+  target: Ngày mai
+  sentence: Ngày mai tôi đi Huế.
+  sentenceTranslation: Tomorrow I'm going to Hue.
+  acceptedAnswers:
+    - mai
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tôi thích ___ nhạc Việt.
+  answer: nghe
+  explanation: Also used for answering the phone.
+  lemma: nghe
+  target: nghe
+  sentence: Tôi thích nghe nhạc Việt.
+  sentenceTranslation: I like listening to Vietnamese music.
+  hint: (to listen, to hear)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: connectors
+  cardType: cloze
+  prompt: Tôi mệt ___ làm nhiều.
+  answer: vì
+  explanation: Can open the sentence too. Bởi vì is a fuller form.
+  lemma: vì
+  target: vì
+  sentence: Tôi mệt vì làm nhiều.
+  sentenceTranslation: I'm tired because I work a lot.
+  acceptedAnswers:
+    - bởi vì
+    - tại vì
+  hint: (because)
+  grammarTags:
+    - conjunction
+- id: vietnamese-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: work-study
+  cardType: production
+  prompt: book
+  answer: sách
+  explanation: Counted with quyển in the North and cuốn in the South.
+  lemma: sách
+  target: sách
+  sentence: Quyển sách này rất hay.
+  sentenceTranslation: This book is very interesting.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: opinions
+  cardType: production
+  prompt: to love
+  answer: yêu
+  explanation: For romantic love and close family. The South also says thương.
+  lemma: yêu
+  target: yêu
+  sentence: Anh yêu em nhiều lắm.
+  sentenceTranslation: I love you so much.
+  acceptedAnswers:
+    - thương
+  grammarTags:
+    - verb
+- id: vietnamese-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: travel
+  cardType: recognition
+  prompt: vé
+  answer: ticket
+  explanation: Rising tone. Compare vẽ, to draw.
+  lemma: vé
+  target: vé
+  sentence: Tôi cần mua hai vé.
+  sentenceTranslation: I need to buy two tickets.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: shopping
+  cardType: recognition
+  prompt: giày
+  answer: shoes
+  explanation: Đôi is the measure word for a pair.
+  lemma: giày
+  target: giày
+  sentence: Tôi cần một đôi giày mới.
+  sentenceTranslation: I need a new pair of shoes.
+  acceptedAnswers:
+    - shoe
+  grammarTags:
+    - noun
+- id: vietnamese-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: food-dining
+  cardType: production
+  prompt: chicken (meat)
+  answer: thịt gà
+  explanation: The live bird is con gà.
+  lemma: thịt gà
+  target: Thịt gà
+  sentence: Thịt gà ở đây rất tươi.
+  sentenceTranslation: The chicken here is very fresh.
+  acceptedAnswers:
+    - gà
+  grammarTags:
+    - noun
+- id: vietnamese-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: health-help
+  cardType: recognition
+  prompt: mệt
+  answer: tired
+  explanation: Can also mean unwell.
+  lemma: mệt
+  target: mệt
+  sentence: Tôi mệt, tôi đi ngủ đây.
+  sentenceTranslation: I'm tired, I'm going to bed.
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ trời mưa to.
+  answer: hôm qua
+  explanation: With a time word, the past marker đã is optional.
+  lemma: hôm qua
+  target: Hôm qua
+  sentence: Hôm qua trời mưa to.
+  sentenceTranslation: It rained heavily yesterday.
+  hint: (yesterday)
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: greetings
+  cardType: recognition
+  prompt: gia đình
+  answer: family
+  explanation: In speech people often say nhà tôi for my family.
+  lemma: gia đình
+  target: Gia đình
+  sentence: Gia đình tôi sống ở Huế.
+  sentenceTranslation: My family lives in Hue.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: daily-routine
+  cardType: cloze
+  prompt: Bà ___ báo mỗi sáng.
+  answer: đọc
+  explanation: Heavy tone, short and low.
+  lemma: đọc
+  target: đọc
+  sentence: Bà đọc báo mỗi sáng.
+  sentenceTranslation: Grandma reads the paper every morning.
+  hint: (to read)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: connectors
+  cardType: recognition
+  prompt: rồi
+  answer: already
+  explanation: At the end of a sentence it marks something as done.
+  lemma: rồi
+  target: rồi
+  sentence: Tôi ăn sáng rồi.
+  sentenceTranslation: I've already had breakfast.
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: travel
+  cardType: cloze
+  prompt: Ngân hàng ở ___.
+  answer: bên trái
+  explanation: Bên means side.
+  lemma: bên trái
+  target: bên trái
+  sentence: Ngân hàng ở bên trái.
+  sentenceTranslation: The bank is on the left.
+  hint: (on the left, left side)
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: shopping
+  cardType: recognition
+  prompt: to
+  answer: big
+  explanation: Everyday Northern word. Lớn is common in the South.
+  lemma: to
+  target: to
+  sentence: Con chó nhà bạn to quá!
+  sentenceTranslation: Your dog is so big!
+  acceptedAnswers:
+    - large
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: food-dining
+  cardType: cloze
+  prompt: Chúng tôi ăn ___ mỗi tuần.
+  answer: cá
+  explanation: The live animal takes the classifier con.
+  lemma: cá
+  target: cá
+  sentence: Chúng tôi ăn cá mỗi tuần.
+  sentenceTranslation: We eat fish every week.
+  hint: (fish)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: time-numbers
+  cardType: recognition
+  prompt: bây giờ
+  answer: now
+  explanation: In speech often shortened to giờ.
+  lemma: bây giờ
+  target: Bây giờ
+  sentence: Bây giờ là ba giờ.
+  sentenceTranslation: It is three o'clock now.
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: daily-routine
+  cardType: production
+  prompt: to write
+  answer: viết
+  explanation: A pen is bút.
+  lemma: viết
+  target: viết
+  sentence: Em viết tên vào đây nhé.
+  sentenceTranslation: Write your name here.
+  grammarTags:
+    - verb
+- id: vietnamese-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: work-study
+  cardType: recognition
+  prompt: bút
+  answer: pen
+  explanation: Southerners say viết or cây viết.
+  lemma: bút
+  target: bút
+  sentence: Cho tôi mượn cái bút.
+  sentenceTranslation: Lend me a pen.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: opinions
+  cardType: recognition
+  prompt: nóng
+  answer: hot
+  explanation: For temperature only. Spicy is cay.
+  lemma: nóng
+  target: nóng
+  sentence: Mùa hè ở đây rất nóng.
+  sentenceTranslation: Summer here is very hot.
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: greetings
+  cardType: production
+  prompt: younger sister
+  answer: em gái
+  explanation: Gái marks female.
+  lemma: em gái
+  target: Em gái
+  sentence: Em gái tôi mười tuổi.
+  sentenceTranslation: My younger sister is ten.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: connectors
+  cardType: cloze
+  prompt: Tôi ___ là sinh viên.
+  answer: cũng
+  explanation: Always goes before the verb.
+  lemma: cũng
+  target: cũng
+  sentence: Tôi cũng là sinh viên.
+  sentenceTranslation: I am a student too.
+  hint: (also, too)
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: time-numbers
+  cardType: recognition
+  prompt: giờ
+  answer: hour
+  explanation: For a length of time tiếng is also common.
+  lemma: giờ
+  target: giờ
+  sentence: Tôi ngủ tám giờ mỗi đêm.
+  sentenceTranslation: I sleep eight hours every night.
+  acceptedAnswers:
+    - o'clock
+  grammarTags:
+    - noun
+- id: vietnamese-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: daily-routine
+  cardType: recognition
+  prompt: điện thoại
+  answer: telephone
+  explanation: Số điện thoại is a phone number.
+  lemma: điện thoại
+  target: Điện thoại
+  sentence: Điện thoại của tôi hết pin.
+  sentenceTranslation: My phone is out of battery.
+  acceptedAnswers:
+    - phone
+  grammarTags:
+    - noun
+- id: vietnamese-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: travel
+  cardType: recognition
+  prompt: bên phải
+  answer: on the right
+  explanation: Phải alone can also mean must or correct.
+  lemma: bên phải
+  target: bên phải
+  sentence: Khách sạn ở bên phải.
+  sentenceTranslation: The hotel is on the right.
+  acceptedAnswers:
+    - right side
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: shopping
+  cardType: production
+  prompt: small
+  answer: nhỏ
+  explanation: Northerners also say bé.
+  lemma: nhỏ
+  target: nhỏ
+  sentence: Phòng tôi nhỏ nhưng sạch.
+  sentenceTranslation: My room is small but clean.
+  acceptedAnswers:
+    - bé
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: food-dining
+  cardType: recognition
+  prompt: rau
+  answer: vegetables
+  explanation: Often a plate of fresh herbs comes with a meal.
+  lemma: rau
+  target: rau
+  sentence: Bạn nên ăn nhiều rau.
+  sentenceTranslation: You should eat lots of vegetables.
+  acceptedAnswers:
+    - greens
+  grammarTags:
+    - noun
+- id: vietnamese-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: health-help
+  cardType: cloze
+  prompt: Con tôi bị ___ từ hôm qua.
+  answer: ốm
+  explanation: In the South ốm means thin, and sick is bệnh.
+  lemma: ốm
+  target: ốm
+  sentence: Con tôi bị ốm từ hôm qua.
+  sentenceTranslation: My child has been sick since yesterday.
+  acceptedAnswers:
+    - bệnh
+  hint: (sick, ill)
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: work-study
+  cardType: cloze
+  prompt: ___ ở tầng năm.
+  answer: văn phòng
+  explanation: Phòng means room.
+  lemma: văn phòng
+  target: Văn phòng
+  sentence: Văn phòng ở tầng năm.
+  sentenceTranslation: The office is on the fifth floor.
+  hint: (office)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: opinions
+  cardType: production
+  prompt: cold
+  answer: lạnh
+  explanation: For weather, drinks and objects.
+  lemma: lạnh
+  target: lạnh
+  sentence: Nước này lạnh quá!
+  sentenceTranslation: This water is so cold!
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: time-numbers
+  cardType: production
+  prompt: day
+  answer: ngày
+  explanation: No classifier is needed after a number.
+  lemma: ngày
+  target: ngày
+  sentence: Một ngày có hai mươi bốn giờ.
+  sentenceTranslation: A day has twenty-four hours.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: greetings
+  cardType: cloze
+  prompt: Tôi có một ___.
+  answer: em trai
+  explanation: Trai marks male.
+  lemma: em trai
+  target: em trai
+  sentence: Tôi có một em trai.
+  sentenceTranslation: I have one younger brother.
+  hint: (younger brother)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: daily-routine
+  cardType: recognition
+  prompt: phòng
+  answer: room
+  explanation: Phòng ngủ is a bedroom.
+  lemma: phòng
+  target: Phòng
+  sentence: Phòng này có hai giường.
+  sentenceTranslation: This room has two beds.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: connectors
+  cardType: cloze
+  prompt: Mẹ ___ nấu cơm.
+  answer: đang
+  explanation: Goes before the verb for an action in progress.
+  lemma: đang
+  target: đang
+  sentence: Mẹ đang nấu cơm.
+  sentenceTranslation: Mum is cooking.
+  hint: (be doing, happening now)
+  grammarTags:
+    - particle
+- id: vietnamese-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: travel
+  cardType: cloze
+  prompt: Anh ___ rồi rẽ trái.
+  answer: đi thẳng
+  explanation: Thẳng means straight.
+  lemma: đi thẳng
+  target: đi thẳng
+  sentence: Anh đi thẳng rồi rẽ trái.
+  sentenceTranslation: Go straight and then turn left.
+  acceptedAnswers:
+    - chạy thẳng
+  hint: (to go straight)
+  grammarTags:
+    - phrase
+- id: vietnamese-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: shopping
+  cardType: recognition
+  prompt: mới
+  answer: new
+  explanation: Before a verb it means just or only recently.
+  lemma: mới
+  target: mới
+  sentence: Anh ấy vừa mua xe mới.
+  sentenceTranslation: He just bought a new vehicle.
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: food-dining
+  cardType: cloze
+  prompt: Sáng nay tôi ăn hai quả ___.
+  answer: trứng
+  explanation: Counted with quả in the North and trái in the South.
+  lemma: trứng
+  target: trứng
+  sentence: Sáng nay tôi ăn hai quả trứng.
+  sentenceTranslation: This morning I ate two eggs.
+  hint: (egg)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: time-numbers
+  cardType: recognition
+  prompt: mấy giờ
+  answer: what time
+  explanation: Mấy asks for a small number.
+  lemma: mấy giờ
+  target: mấy giờ
+  sentence: Bây giờ là mấy giờ?
+  sentenceTranslation: What time is it now?
+  grammarTags:
+    - question-word
+- id: vietnamese-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: daily-routine
+  cardType: cloze
+  prompt: Em đóng ___ giúp anh.
+  answer: cửa
+  explanation: Cửa sổ is a window.
+  lemma: cửa
+  target: cửa
+  sentence: Em đóng cửa giúp anh.
+  sentenceTranslation: Close the door for me.
+  hint: (door)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: travel
+  cardType: production
+  prompt: near
+  answer: gần
+  explanation: No preposition is needed after it.
+  lemma: gần
+  target: gần
+  sentence: Nhà tôi gần trường học.
+  sentenceTranslation: My house is near the school.
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: shopping
+  cardType: cloze
+  prompt: Tôi có một cái điện thoại ___.
+  answer: cũ
+  explanation: Only for things. For people say già.
+  lemma: cũ
+  target: cũ
+  sentence: Tôi có một cái điện thoại cũ.
+  sentenceTranslation: I have an old phone.
+  hint: (old, of things)
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: food-dining
+  cardType: recognition
+  prompt: hoa quả
+  answer: fruit
+  explanation: Northern word. The South says trái cây.
+  lemma: hoa quả
+  target: hoa quả
+  sentence: Mẹ mua hoa quả cho cả nhà.
+  sentenceTranslation: Mum buys fruit for the whole family.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: connectors
+  cardType: recognition
+  prompt: sẽ
+  answer: will
+  explanation: Often dropped when a time word shows the future.
+  lemma: sẽ
+  target: sẽ
+  sentence: Tôi sẽ gọi cho bạn.
+  sentenceTranslation: I will call you.
+  grammarTags:
+    - particle
+- id: vietnamese-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: health-help
+  cardType: cloze
+  prompt: ___ mở cửa cả đêm.
+  answer: nhà thuốc
+  explanation: Also called hiệu thuốc.
+  lemma: nhà thuốc
+  target: Nhà thuốc
+  sentence: Nhà thuốc mở cửa cả đêm.
+  sentenceTranslation: The pharmacy is open all night.
+  acceptedAnswers:
+    - hiệu thuốc
+    - tiệm thuốc
+  hint: (pharmacy, drugstore)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: work-study
+  cardType: recognition
+  prompt: công ty
+  answer: company
+  explanation: Used for any business firm.
+  lemma: công ty
+  target: Công ty
+  sentence: Công ty tôi có nhiều người trẻ.
+  sentenceTranslation: My company has many young people.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: greetings
+  cardType: recognition
+  prompt: con
+  answer: child
+  explanation: Also the classifier for animals.
+  lemma: con
+  target: con
+  sentence: Anh chị có mấy con?
+  sentenceTranslation: How many children do you have?
+  grammarTags:
+    - noun
+- id: vietnamese-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: opinions
+  cardType: cloze
+  prompt: Thời tiết hôm nay ___ quá.
+  answer: xấu
+  explanation: The opposite of both đẹp and tốt.
+  lemma: xấu
+  target: xấu
+  sentence: Thời tiết hôm nay xấu quá.
+  sentenceTranslation: The weather is so bad today.
+  acceptedAnswers:
+    - tệ
+  hint: (bad, ugly)
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: daily-routine
+  cardType: production
+  prompt: window
+  answer: cửa sổ
+  explanation: Built from cửa, door.
+  lemma: cửa sổ
+  target: cửa sổ
+  sentence: Tôi ngồi gần cửa sổ.
+  sentenceTranslation: I sit near the window.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: time-numbers
+  cardType: cloze
+  prompt: Tôi ở đây một ___.
+  answer: tuần
+  explanation: Tuần sau is next week and tuần trước is last week.
+  lemma: tuần
+  target: tuần
+  sentence: Tôi ở đây một tuần.
+  sentenceTranslation: I'm staying here for a week.
+  hint: (week)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: travel
+  cardType: recognition
+  prompt: xa
+  answer: far
+  explanation: The opposite is gần.
+  lemma: xa
+  target: xa
+  sentence: Chợ có xa không?
+  sentenceTranslation: Is the market far?
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: shopping
+  cardType: recognition
+  prompt: màu
+  answer: colour
+  explanation: Goes before the colour name, as in màu đỏ.
+  lemma: màu
+  target: màu
+  sentence: Bạn thích màu gì?
+  sentenceTranslation: What colour do you like?
+  acceptedAnswers:
+    - color
+  grammarTags:
+    - noun
+- id: vietnamese-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: food-dining
+  cardType: production
+  prompt: banana
+  answer: chuối
+  explanation: One banana is một quả chuối.
+  lemma: chuối
+  target: chuối
+  sentence: Con khỉ thích ăn chuối.
+  sentenceTranslation: The monkey likes eating bananas.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: connectors
+  cardType: cloze
+  prompt: Tôi ___ đến Đà Nẵng.
+  answer: đã
+  explanation: Optional when context already shows the past.
+  lemma: đã
+  target: đã
+  sentence: Tôi đã đến Đà Nẵng.
+  sentenceTranslation: I went to Da Nang.
+  hint: (already did, past tense marker)
+  grammarTags:
+    - particle
+- id: vietnamese-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: daily-routine
+  cardType: recognition
+  prompt: bàn
+  answer: table
+  explanation: A falling tone. Compare bán, to sell.
+  lemma: bàn
+  target: bàn
+  sentence: Sách ở trên bàn.
+  sentenceTranslation: The book is on the table.
+  acceptedAnswers:
+    - desk
+  grammarTags:
+    - noun
+- id: vietnamese-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: greetings
+  cardType: production
+  prompt: wife
+  answer: vợ
+  explanation: Heavy tone, cut short.
+  lemma: vợ
+  target: Vợ
+  sentence: Vợ tôi là y tá.
+  sentenceTranslation: My wife is a nurse.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ này tôi rất bận.
+  answer: tháng
+  explanation: Months are numbered, so tháng một is January.
+  lemma: tháng
+  target: Tháng
+  sentence: Tháng này tôi rất bận.
+  sentenceTranslation: I'm very busy this month.
+  hint: (month)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: work-study
+  cardType: recognition
+  prompt: bài tập
+  answer: exercise
+  explanation: Bài is a classifier for lessons and texts.
+  lemma: bài tập
+  target: bài tập
+  sentence: Em làm bài tập chưa?
+  sentenceTranslation: Have you done your homework yet?
+  acceptedAnswers:
+    - homework
+  grammarTags:
+    - noun
+- id: vietnamese-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: opinions
+  cardType: recognition
+  prompt: khó
+  answer: difficult
+  explanation: The opposite is dễ.
+  lemma: khó
+  target: khó
+  sentence: Tiếng Việt có khó không?
+  sentenceTranslation: Is Vietnamese difficult?
+  acceptedAnswers:
+    - hard
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: health-help
+  cardType: production
+  prompt: head
+  answer: đầu
+  explanation: Also means beginning.
+  lemma: đầu
+  target: đầu
+  sentence: Mũ này nhỏ hơn đầu tôi.
+  sentenceTranslation: This hat is smaller than my head.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: travel
+  cardType: cloze
+  prompt: ___ là chồng tôi.
+  answer: đây
+  explanation: Introduces a person or thing close to the speaker.
+  lemma: đây
+  target: Đây
+  sentence: Đây là chồng tôi.
+  sentenceTranslation: This is my husband.
+  hint: (here, this)
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: shopping
+  cardType: production
+  prompt: red (colour)
+  answer: màu đỏ
+  explanation: Red stands for luck at Tết and weddings.
+  lemma: màu đỏ
+  target: màu đỏ
+  sentence: Cô ấy mặc áo màu đỏ.
+  sentenceTranslation: She is wearing a red shirt.
+  acceptedAnswers:
+    - đỏ
+  grammarTags:
+    - noun
+- id: vietnamese-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: food-dining
+  cardType: recognition
+  prompt: cay
+  answer: spicy
+  explanation: Say không cay to ask for a mild dish.
+  lemma: cay
+  target: cay
+  sentence: Món này có cay không?
+  sentenceTranslation: Is this dish spicy?
+  acceptedAnswers:
+    - hot
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: daily-routine
+  cardType: cloze
+  prompt: Phòng này thiếu một cái ___.
+  answer: ghế
+  explanation: Counted with cái.
+  lemma: ghế
+  target: ghế
+  sentence: Phòng này thiếu một cái ghế.
+  sentenceTranslation: This room is short one chair.
+  hint: (chair)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: time-numbers
+  cardType: recognition
+  prompt: tuổi
+  answer: age
+  explanation: No verb to be is needed when giving your age.
+  lemma: tuổi
+  target: tuổi
+  sentence: Bạn bao nhiêu tuổi?
+  sentenceTranslation: How old are you?
+  acceptedAnswers:
+    - years old
+  grammarTags:
+    - noun
+- id: vietnamese-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: connectors
+  cardType: recognition
+  prompt: chưa
+  answer: not yet
+  explanation: At the end of a question it asks yet, as in ăn chưa.
+  lemma: chưa
+  target: chưa
+  sentence: Tôi chưa ăn sáng.
+  sentenceTranslation: I haven't had breakfast yet.
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: greetings
+  cardType: recognition
+  prompt: chồng
+  answer: husband
+  explanation: Vợ chồng means married couple.
+  lemma: chồng
+  target: Chồng
+  sentence: Chồng chị làm nghề gì?
+  sentenceTranslation: What does your husband do?
+  grammarTags:
+    - noun
+- id: vietnamese-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: work-study
+  cardType: production
+  prompt: computer
+  answer: máy tính
+  explanation: A laptop is máy tính xách tay. The South also says máy vi tính.
+  lemma: máy tính
+  target: Máy tính
+  sentence: Máy tính của tôi rất chậm.
+  sentenceTranslation: My computer is very slow.
+  acceptedAnswers:
+    - máy vi tính
+  grammarTags:
+    - noun
+- id: vietnamese-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: opinions
+  cardType: production
+  prompt: easy
+  answer: dễ
+  explanation: Before a verb it means easy to do.
+  lemma: dễ
+  target: dễ
+  sentence: Bài này dễ lắm.
+  sentenceTranslation: This lesson is very easy.
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: daily-routine
+  cardType: production
+  prompt: bed
+  answer: giường
+  explanation: Counted with cái or chiếc.
+  lemma: giường
+  target: giường
+  sentence: Con mèo ngủ trên giường.
+  sentenceTranslation: The cat sleeps on the bed.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: time-numbers
+  cardType: production
+  prompt: minute
+  answer: phút
+  explanation: A second is giây.
+  lemma: phút
+  target: phút
+  sentence: Đợi tôi năm phút nhé.
+  sentenceTranslation: Wait five minutes for me.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: travel
+  cardType: recognition
+  prompt: kia
+  answer: that
+  explanation: Follows the noun, as này does.
+  lemma: kia
+  target: kia
+  sentence: Ngôi nhà kia rất cũ.
+  sentenceTranslation: That house over there is very old.
+  acceptedAnswers:
+    - over there
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: shopping
+  cardType: recognition
+  prompt: màu xanh
+  answer: blue
+  explanation: Xanh covers both blue and green. Add lá for leaf green or dương for ocean blue.
+  lemma: màu xanh
+  target: màu xanh
+  sentence: Trời hôm nay màu xanh.
+  sentenceTranslation: The sky is blue today.
+  acceptedAnswers:
+    - green
+    - blue or green
+  grammarTags:
+    - noun
+- id: vietnamese-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: food-dining
+  cardType: cloze
+  prompt: Bố tôi uống một chai ___.
+  answer: bia
+  explanation: Bia hơi is cheap fresh draught beer.
+  lemma: bia
+  target: bia
+  sentence: Bố tôi uống một chai bia.
+  sentenceTranslation: My father drinks a bottle of beer.
+  hint: (beer)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: connectors
+  cardType: cloze
+  prompt: Tôi nói ___ một chút.
+  answer: được
+  explanation: Follows the main verb to show ability or permission.
+  lemma: được
+  target: được
+  sentence: Tôi nói được một chút.
+  sentenceTranslation: I can speak a little.
+  hint: (can, be able to)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: daily-routine
+  cardType: recognition
+  prompt: chó
+  answer: dog
+  explanation: All animals take the classifier con.
+  lemma: chó
+  target: chó
+  sentence: Nhà tôi nuôi một con chó.
+  sentenceTranslation: My family keeps a dog.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: greetings
+  cardType: recognition
+  prompt: ông
+  answer: grandfather
+  explanation: Also a respectful you for an old man.
+  lemma: ông
+  target: Ông
+  sentence: Ông tôi tám mươi tuổi.
+  sentenceTranslation: My grandfather is eighty.
+  acceptedAnswers:
+    - Mr
+  grammarTags:
+    - noun
+- id: vietnamese-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ tôi rất bận.
+  answer: thứ Hai
+  explanation: Literally second day, since Sunday counts as the first.
+  lemma: thứ Hai
+  target: Thứ Hai
+  sentence: Thứ Hai tôi rất bận.
+  sentenceTranslation: I'm very busy on Mondays.
+  hint: (Monday)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: health-help
+  cardType: recognition
+  prompt: tay
+  answer: hand
+  explanation: Covers both hand and arm.
+  lemma: tay
+  target: tay
+  sentence: Con rửa tay chưa?
+  sentenceTranslation: Have you washed your hands yet?
+  acceptedAnswers:
+    - arm
+  grammarTags:
+    - noun
+- id: vietnamese-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: shopping
+  cardType: cloze
+  prompt: Nhà tôi có tường ___.
+  answer: màu trắng
+  explanation: Màu may be dropped after a noun, as in áo trắng.
+  lemma: màu trắng
+  target: màu trắng
+  sentence: Nhà tôi có tường màu trắng.
+  sentenceTranslation: My house has white walls.
+  acceptedAnswers:
+    - trắng
+  hint: (white, colour)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: food-dining
+  cardType: recognition
+  prompt: sữa
+  answer: milk
+  explanation: In coffee it usually means condensed milk.
+  lemma: sữa
+  target: sữa
+  sentence: Em bé uống sữa rồi.
+  sentenceTranslation: The baby has had milk.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: travel
+  cardType: cloze
+  prompt: ___ này rất đông người.
+  answer: thành phố
+  explanation: Placed before the name, as in thành phố Huế.
+  lemma: thành phố
+  target: Thành phố
+  sentence: Thành phố này rất đông người.
+  sentenceTranslation: This city is very crowded.
+  hint: (city)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: work-study
+  cardType: recognition
+  prompt: hỏi
+  answer: to ask
+  explanation: A question is câu hỏi.
+  lemma: hỏi
+  target: hỏi
+  sentence: Em muốn hỏi một câu.
+  sentenceTranslation: I want to ask a question.
+  grammarTags:
+    - verb
+- id: vietnamese-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: opinions
+  cardType: cloze
+  prompt: Câu này ___ hay sai?
+  answer: đúng
+  explanation: Đúng rồi means that's right.
+  lemma: đúng
+  target: đúng
+  sentence: Câu này đúng hay sai?
+  sentenceTranslation: Is this sentence right or wrong?
+  hint: (correct, right)
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: connectors
+  cardType: recognition
+  prompt: cho
+  answer: for
+  explanation: A verb meaning give that also works as for.
+  lemma: cho
+  target: cho
+  sentence: Tôi mua hoa cho mẹ.
+  sentenceTranslation: I bought flowers for my mother.
+  acceptedAnswers:
+    - to give
+  grammarTags:
+    - verb
+- id: vietnamese-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: daily-routine
+  cardType: recognition
+  prompt: mèo
+  answer: cat
+  explanation: In Vietnam the zodiac has the cat in place of the rabbit.
+  lemma: mèo
+  target: mèo
+  sentence: Con mèo này rất lười.
+  sentenceTranslation: This cat is very lazy.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ tôi không đi làm.
+  answer: thứ Bảy
+  explanation: Literally seventh day.
+  lemma: thứ Bảy
+  target: Thứ Bảy
+  sentence: Thứ Bảy tôi không đi làm.
+  sentenceTranslation: I don't go to work on Saturday.
+  hint: (Saturday)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: shopping
+  cardType: recognition
+  prompt: màu đen
+  answer: black
+  explanation: Cà phê đen is black coffee.
+  lemma: màu đen
+  target: màu đen
+  sentence: Tôi muốn đôi giày màu đen.
+  sentenceTranslation: I want the black shoes.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: food-dining
+  cardType: production
+  prompt: ice
+  answer: đá
+  explanation: Also means stone, or to kick.
+  lemma: đá
+  target: đá
+  sentence: Cho tôi trà không đá.
+  sentenceTranslation: Tea without ice, please.
+  hint: (for drinks)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: travel
+  cardType: production
+  prompt: sea, beach
+  answer: biển
+  explanation: Đi biển means a trip to the seaside.
+  lemma: biển
+  target: biển
+  sentence: Mùa hè chúng tôi đi biển.
+  sentenceTranslation: In summer we go to the beach.
+  acceptedAnswers:
+    - bãi biển
+  grammarTags:
+    - noun
+- id: vietnamese-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: greetings
+  cardType: cloze
+  prompt: Tôi về quê thăm ___.
+  answer: bà
+  explanation: Also a respectful you for an old woman.
+  lemma: bà
+  target: bà
+  sentence: Tôi về quê thăm bà.
+  sentenceTranslation: I go home to visit my grandmother.
+  hint: (grandmother, Mrs)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: daily-routine
+  cardType: recognition
+  prompt: đợi
+  answer: to wait
+  explanation: Chờ means the same.
+  lemma: đợi
+  target: đợi
+  sentence: Tôi đang đợi xe buýt.
+  sentenceTranslation: I'm waiting for the bus.
+  grammarTags:
+    - verb
+- id: vietnamese-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: connectors
+  cardType: recognition
+  prompt: từ
+  answer: from
+  explanation: Pairs with đến for from ... to.
+  lemma: từ
+  target: từ
+  sentence: Tôi đến từ nước Pháp.
+  sentenceTranslation: I come from France.
+  grammarTags:
+    - preposition
+- id: vietnamese-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: work-study
+  cardType: cloze
+  prompt: Anh ấy không ___ điện thoại.
+  answer: trả lời
+  explanation: The noun is câu trả lời.
+  lemma: trả lời
+  target: trả lời
+  sentence: Anh ấy không trả lời điện thoại.
+  sentenceTranslation: He isn't answering the phone.
+  hint: (to answer, to reply)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: opinions
+  cardType: recognition
+  prompt: sai
+  answer: wrong
+  explanation: After a verb it means doing it incorrectly.
+  lemma: sai
+  target: sai
+  sentence: Tôi viết sai tên bạn.
+  sentenceTranslation: I wrote your name wrong.
+  acceptedAnswers:
+    - incorrect
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: time-numbers
+  cardType: production
+  prompt: Sunday
+  answer: Chủ nhật
+  explanation: The only weekday name without a number.
+  lemma: Chủ nhật
+  target: Chủ nhật
+  sentence: Chủ nhật cả nhà đi chơi.
+  sentenceTranslation: On Sunday the whole family goes out.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: health-help
+  cardType: cloze
+  prompt: Anh ấy bị đau ___.
+  answer: chân
+  explanation: Covers both leg and foot.
+  lemma: chân
+  target: chân
+  sentence: Anh ấy bị đau chân.
+  sentenceTranslation: His leg hurts.
+  hint: (leg, foot)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: food-dining
+  cardType: recognition
+  prompt: nhà hàng
+  answer: restaurant
+  explanation: More formal than quán ăn.
+  lemma: nhà hàng
+  target: Nhà hàng
+  sentence: Nhà hàng này rất nổi tiếng.
+  sentenceTranslation: This restaurant is very famous.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: travel
+  cardType: recognition
+  prompt: núi
+  answer: mountain
+  explanation: Counted with ngọn.
+  lemma: núi
+  target: núi
+  sentence: Từ đây có thể thấy núi.
+  sentenceTranslation: You can see the mountains from here.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: shopping
+  cardType: recognition
+  prompt: túi
+  answer: bag
+  explanation: Covers handbags, plastic bags and pockets.
+  lemma: túi
+  target: túi
+  sentence: Cái túi này của ai?
+  sentenceTranslation: Whose bag is this?
+  acceptedAnswers:
+    - pocket
+  grammarTags:
+    - noun
+- id: vietnamese-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: daily-routine
+  cardType: cloze
+  prompt: Bọn trẻ ___ ở ngoài sân.
+  answer: chơi
+  explanation: Đi chơi means to go out for fun.
+  lemma: chơi
+  target: chơi
+  sentence: Bọn trẻ chơi ở ngoài sân.
+  sentenceTranslation: The kids play in the yard.
+  hint: (to play)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: greetings
+  cardType: recognition
+  prompt: cô
+  answer: aunt
+  explanation: Add ấy to turn it into she.
+  lemma: cô
+  target: Cô
+  sentence: Cô ấy là giáo viên của tôi.
+  sentenceTranslation: She is my teacher.
+  acceptedAnswers:
+    - Miss
+    - female teacher
+  grammarTags:
+    - noun
+- id: vietnamese-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: time-numbers
+  cardType: recognition
+  prompt: cuối tuần
+  answer: weekend
+  explanation: Cuối means end.
+  lemma: cuối tuần
+  target: Cuối tuần
+  sentence: Cuối tuần bạn làm gì?
+  sentenceTranslation: What do you do at the weekend?
+  grammarTags:
+    - noun
+- id: vietnamese-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: connectors
+  cardType: production
+  prompt: if
+  answer: nếu
+  explanation: Often paired with thì before the result.
+  lemma: nếu
+  target: Nếu
+  sentence: Nếu mưa, tôi ở nhà.
+  sentenceTranslation: If it rains, I stay home.
+  grammarTags:
+    - conjunction
+- id: vietnamese-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: daily-routine
+  cardType: cloze
+  prompt: Con chó ___ rất nhanh.
+  answer: chạy
+  explanation: Also said of vehicles and machines.
+  lemma: chạy
+  target: chạy
+  sentence: Con chó chạy rất nhanh.
+  sentenceTranslation: The dog runs very fast.
+  hint: (to run)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: work-study
+  cardType: recognition
+  prompt: hiểu
+  answer: to understand
+  explanation: Followed directly by its object.
+  lemma: hiểu
+  target: hiểu
+  sentence: Bạn có hiểu bài không?
+  sentenceTranslation: Do you understand the lesson?
+  grammarTags:
+    - verb
+- id: vietnamese-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: opinions
+  cardType: recognition
+  prompt: nghĩ
+  answer: to think
+  explanation: Followed by là or rằng before an opinion.
+  lemma: nghĩ
+  target: nghĩ
+  sentence: Bạn nghĩ gì về món này?
+  sentenceTranslation: What do you think of this dish?
+  grammarTags:
+    - verb
+- id: vietnamese-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: food-dining
+  cardType: recognition
+  prompt: quán
+  answer: small eatery
+  explanation: Add ăn, cà phê or nhậu to say what kind.
+  lemma: quán
+  target: Quán
+  sentence: Quán này có bún chả ngon.
+  sentenceTranslation: This place has good bun cha.
+  acceptedAnswers:
+    - cafe
+    - small shop
+  grammarTags:
+    - noun
+- id: vietnamese-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: travel
+  cardType: cloze
+  prompt: Anh trai tôi sống ở ___.
+  answer: nước ngoài
+  explanation: Người nước ngoài means foreigner.
+  lemma: nước ngoài
+  target: nước ngoài
+  sentence: Anh trai tôi sống ở nước ngoài.
+  sentenceTranslation: My older brother lives abroad.
+  hint: (abroad, foreign country)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: shopping
+  cardType: production
+  prompt: hat
+  answer: mũ
+  explanation: Northern word. The South says nón.
+  lemma: mũ
+  target: mũ
+  sentence: Trời nắng, bạn đội mũ nhé.
+  sentenceTranslation: It's sunny, wear a hat.
+  acceptedAnswers:
+    - nón
+  grammarTags:
+    - noun
+- id: vietnamese-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: time-numbers
+  cardType: cloze
+  prompt: Bà ngoại sống đến ___ tuổi.
+  answer: một trăm
+  explanation: A hundred always needs một before it.
+  lemma: một trăm
+  target: một trăm
+  sentence: Bà ngoại sống đến một trăm tuổi.
+  sentenceTranslation: My grandmother lived to one hundred.
+  hint: (one hundred)
+  grammarTags:
+    - number
+- id: vietnamese-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: connectors
+  cardType: recognition
+  prompt: trong
+  answer: in
+  explanation: Often follows ở.
+  lemma: trong
+  target: trong
+  sentence: Tiền ở trong túi.
+  sentenceTranslation: The money is in the bag.
+  acceptedAnswers:
+    - inside
+  grammarTags:
+    - preposition
+- id: vietnamese-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: greetings
+  cardType: recognition
+  prompt: chúng tôi
+  answer: we
+  explanation: Leaves the listener out. Use chúng ta to include them.
+  lemma: chúng tôi
+  target: Chúng tôi
+  sentence: Chúng tôi đến từ Úc.
+  sentenceTranslation: We come from Australia.
+  acceptedAnswers:
+    - us
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: daily-routine
+  cardType: production
+  prompt: to open
+  answer: mở
+  explanation: Also means to turn on a device.
+  lemma: mở
+  target: mở
+  sentence: Em mở cửa sổ nhé.
+  sentenceTranslation: I'll open the window.
+  grammarTags:
+    - verb
+- id: vietnamese-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: health-help
+  cardType: production
+  prompt: eye
+  answer: mắt
+  explanation: Đôi mắt is the pair of eyes.
+  lemma: mắt
+  target: mắt
+  sentence: Cô ấy có đôi mắt to.
+  sentenceTranslation: She has big eyes.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: food-dining
+  cardType: cloze
+  prompt: Tôi ___ quá, đi ăn thôi!
+  answer: đói
+  explanation: Adjectives need no verb to be.
+  lemma: đói
+  target: đói
+  sentence: Tôi đói quá, đi ăn thôi!
+  sentenceTranslation: I'm so hungry, let's go eat!
+  acceptedAnswers:
+    - đói bụng
+  hint: (hungry)
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: travel
+  cardType: recognition
+  prompt: hộ chiếu
+  answer: passport
+  explanation: Also called passport in casual speech.
+  lemma: hộ chiếu
+  target: hộ chiếu
+  sentence: Cho tôi xem hộ chiếu.
+  sentenceTranslation: Let me see your passport.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: shopping
+  cardType: cloze
+  prompt: Để tôi ___ nhé.
+  answer: trả tiền
+  explanation: Trả alone means to give back.
+  lemma: trả tiền
+  target: trả tiền
+  sentence: Để tôi trả tiền nhé.
+  sentenceTranslation: Let me pay.
+  acceptedAnswers:
+    - thanh toán
+  hint: (to pay)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: time-numbers
+  cardType: recognition
+  prompt: nghìn
+  answer: thousand
+  explanation: Northern form. The South says ngàn.
+  lemma: nghìn
+  target: nghìn
+  sentence: Một cốc trà năm nghìn đồng.
+  sentenceTranslation: A glass of tea is five thousand dong.
+  grammarTags:
+    - number
+- id: vietnamese-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: work-study
+  cardType: recognition
+  prompt: nói
+  answer: to speak
+  explanation: Nói chuyện means to chat.
+  lemma: nói
+  target: nói
+  sentence: Cô ấy nói rất nhanh.
+  sentenceTranslation: She speaks very fast.
+  acceptedAnswers:
+    - to say
+  grammarTags:
+    - verb
+- id: vietnamese-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: opinions
+  cardType: cloze
+  prompt: Ở đây vui ___.
+  answer: lắm
+  explanation: Comes after the adjective, unlike rất.
+  lemma: lắm
+  target: lắm
+  sentence: Ở đây vui lắm.
+  sentenceTranslation: It's a lot of fun here.
+  acceptedAnswers:
+    - quá
+  hint: (very, a lot, after the word)
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: daily-routine
+  cardType: recognition
+  prompt: đóng
+  answer: to close
+  explanation: Turning off a device is tắt.
+  lemma: đóng
+  target: đóng
+  sentence: Ngân hàng đóng cửa lúc năm giờ.
+  sentenceTranslation: The bank closes at five.
+  acceptedAnswers:
+    - to shut
+  grammarTags:
+    - verb
+- id: vietnamese-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: connectors
+  cardType: cloze
+  prompt: Chìa khóa ở ___ tủ.
+  answer: trên
+  explanation: The opposite is dưới.
+  lemma: trên
+  target: trên
+  sentence: Chìa khóa ở trên tủ.
+  sentenceTranslation: The key is on the cabinet.
+  hint: (on, above)
+  grammarTags:
+    - preposition
+- id: vietnamese-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: greetings
+  cardType: production
+  prompt: we (including you)
+  answer: chúng ta
+  explanation: Includes the listener, unlike chúng tôi.
+  lemma: chúng ta
+  target: Chúng ta
+  sentence: Chúng ta đi thôi!
+  sentenceTranslation: Let's go!
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: time-numbers
+  cardType: cloze
+  prompt: Tiền nhà là năm ___ một tháng.
+  answer: triệu
+  explanation: Prices in the millions are normal in đồng.
+  lemma: triệu
+  target: triệu
+  sentence: Tiền nhà là năm triệu một tháng.
+  sentenceTranslation: Rent is five million a month.
+  hint: (million)
+  grammarTags:
+    - number
+- id: vietnamese-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: food-dining
+  cardType: recognition
+  prompt: khát
+  answer: thirsty
+  explanation: Often paired with nước.
+  lemma: khát
+  target: khát
+  sentence: Tôi khát nước quá.
+  sentenceTranslation: I'm so thirsty.
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: travel
+  cardType: cloze
+  prompt: Chúng ta gọi ___ nhé.
+  answer: taxi
+  explanation: Pronounced tắc xi, and sometimes spelled that way.
+  lemma: taxi
+  target: taxi
+  sentence: Chúng ta gọi taxi nhé.
+  sentenceTranslation: Let's call a taxi.
+  acceptedAnswers:
+    - tắc xi
+    - xe taxi
+  hint: (cab)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: shopping
+  cardType: recognition
+  prompt: tiền mặt
+  answer: cash
+  explanation: Many small stalls also take bank QR transfers.
+  lemma: tiền mặt
+  target: tiền mặt
+  sentence: Ở đây chỉ nhận tiền mặt.
+  sentenceTranslation: They only take cash here.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: daily-routine
+  cardType: cloze
+  prompt: Mời anh ___ đây.
+  answer: ngồi
+  explanation: Ngồi xuống means to sit down.
+  lemma: ngồi
+  target: ngồi
+  sentence: Mời anh ngồi đây.
+  sentenceTranslation: Please sit here.
+  hint: (to sit)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: connectors
+  cardType: production
+  prompt: under, below
+  answer: dưới
+  explanation: The opposite is trên.
+  lemma: dưới
+  target: dưới
+  sentence: Con chó nằm dưới bàn.
+  sentenceTranslation: The dog lies under the table.
+  acceptedAnswers:
+    - ở dưới
+  grammarTags:
+    - preposition
+- id: vietnamese-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: health-help
+  cardType: recognition
+  prompt: răng
+  answer: tooth
+  explanation: Đánh răng means to brush teeth.
+  lemma: răng
+  target: răng
+  sentence: Tôi đánh răng hai lần một ngày.
+  sentenceTranslation: I brush my teeth twice a day.
+  acceptedAnswers:
+    - teeth
+  grammarTags:
+    - noun
+- id: vietnamese-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tôi ___ mẹ rửa bát.
+  answer: giúp
+  explanation: After another verb it means as a favour for someone.
+  lemma: giúp
+  target: giúp
+  sentence: Tôi giúp mẹ rửa bát.
+  sentenceTranslation: I help Mum wash the dishes.
+  acceptedAnswers:
+    - giúp đỡ
+  hint: (to help)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: opinions
+  cardType: recognition
+  prompt: quá
+  answer: too
+  explanation: After an adjective it is an exclamation, before one it means excessively.
+  lemma: quá
+  target: quá
+  sentence: Hôm nay lạnh quá!
+  sentenceTranslation: It's so cold today!
+  acceptedAnswers:
+    - so
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: time-numbers
+  cardType: recognition
+  prompt: mấy
+  answer: how many
+  explanation: Expects a number of about ten or fewer.
+  lemma: mấy
+  target: mấy
+  sentence: Bạn có mấy anh chị em?
+  sentenceTranslation: How many siblings do you have?
+  acceptedAnswers:
+    - a few
+  grammarTags:
+    - question-word
+- id: vietnamese-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: food-dining
+  cardType: production
+  prompt: full (after eating)
+  answer: "no"
+  explanation: A polite way to refuse more food.
+  lemma: "no"
+  target: "no"
+  sentence: Cảm ơn, tôi no rồi.
+  sentenceTranslation: Thanks, I'm full.
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: travel
+  cardType: recognition
+  prompt: ga
+  answer: station
+  explanation: From French gare. Buses leave from a bến xe.
+  lemma: ga
+  target: Ga
+  sentence: Ga Hà Nội ở đâu?
+  sentenceTranslation: Where is Hanoi station?
+  acceptedAnswers:
+    - train station
+  grammarTags:
+    - noun
+- id: vietnamese-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: shopping
+  cardType: production
+  prompt: Vietnamese dong (currency)
+  answer: đồng
+  explanation: Written with the symbol đ after the number.
+  lemma: đồng
+  target: đồng
+  sentence: Vé giá hai trăm nghìn đồng.
+  sentenceTranslation: The ticket costs two hundred thousand dong.
+  acceptedAnswers:
+    - việt nam đồng
+  grammarTags:
+    - noun
+- id: vietnamese-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: daily-routine
+  cardType: production
+  prompt: to stand
+  answer: đứng
+  explanation: Đứng dậy means to stand up.
+  lemma: đứng
+  target: đứng
+  sentence: Ai đứng cạnh cửa thế?
+  sentenceTranslation: Who is standing by the door?
+  grammarTags:
+    - verb
+- id: vietnamese-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: greetings
+  cardType: cloze
+  prompt: ___ là bạn của tôi.
+  answer: họ
+  explanation: Only for people. It also means family name.
+  lemma: họ
+  target: Họ
+  sentence: Họ là bạn của tôi.
+  sentenceTranslation: They are my friends.
+  hint: (they)
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: time-numbers
+  cardType: production
+  prompt: how much, how many
+  answer: bao nhiêu
+  explanation: For numbers above ten or amounts you cannot guess.
+  lemma: bao nhiêu
+  target: bao nhiêu
+  sentence: Lớp có bao nhiêu người?
+  sentenceTranslation: How many people are in the class?
+  grammarTags:
+    - question-word
+- id: vietnamese-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: connectors
+  cardType: recognition
+  prompt: thì
+  answer: then
+  explanation: Links a condition or topic to what follows.
+  lemma: thì
+  target: thì
+  sentence: Nếu mệt thì nghỉ đi.
+  sentenceTranslation: If you're tired, then rest.
+  acceptedAnswers:
+    - in that case
+  grammarTags:
+    - conjunction
+- id: vietnamese-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: daily-routine
+  cardType: recognition
+  prompt: gặp
+  answer: to meet
+  explanation: Used for both planned and chance meetings.
+  lemma: gặp
+  target: gặp
+  sentence: Tôi gặp cô ấy ở trường.
+  sentenceTranslation: I met her at school.
+  acceptedAnswers:
+    - to see
+  grammarTags:
+    - verb
+- id: vietnamese-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: food-dining
+  cardType: recognition
+  prompt: đũa
+  answer: chopsticks
+  explanation: A pair is một đôi đũa.
+  lemma: đũa
+  target: đũa
+  sentence: Bạn biết dùng đũa không?
+  sentenceTranslation: Do you know how to use chopsticks?
+  grammarTags:
+    - noun
+- id: vietnamese-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: travel
+  cardType: cloze
+  prompt: ___ đi Huế chạy lúc mấy giờ?
+  answer: tàu
+  explanation: Can also mean ship. Tàu hỏa is clearly a train.
+  lemma: tàu
+  target: Tàu
+  sentence: Tàu đi Huế chạy lúc mấy giờ?
+  sentenceTranslation: What time does the train to Hue leave?
+  acceptedAnswers:
+    - tàu hỏa
+    - xe lửa
+  hint: (train)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: shopping
+  cardType: recognition
+  prompt: cần
+  answer: to need
+  explanation: Followed directly by a noun or verb.
+  lemma: cần
+  target: cần
+  sentence: Bạn cần gì không?
+  sentenceTranslation: Do you need anything?
+  grammarTags:
+    - verb
+- id: vietnamese-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: opinions
+  cardType: cloze
+  prompt: Ở đây có ___ cây.
+  answer: nhiều
+  explanation: Goes before a noun but after a verb.
+  lemma: nhiều
+  target: nhiều
+  sentence: Ở đây có nhiều cây.
+  sentenceTranslation: There are many trees here.
+  hint: (many, much, a lot)
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: work-study
+  cardType: recognition
+  prompt: bận
+  answer: busy
+  explanation: The opposite is rảnh or rỗi.
+  lemma: bận
+  target: bận
+  sentence: Tuần này tôi bận lắm.
+  sentenceTranslation: I'm very busy this week.
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: greetings
+  cardType: cloze
+  prompt: ___ cao và gầy.
+  answer: anh ấy
+  explanation: Ấy turns a kinship word into the third person.
+  lemma: anh ấy
+  target: Anh ấy
+  sentence: Anh ấy cao và gầy.
+  sentenceTranslation: He is tall and thin.
+  acceptedAnswers:
+    - ông ấy
+    - cậu ấy
+    - ảnh
+  hint: (he, him)
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: time-numbers
+  cardType: recognition
+  prompt: khi nào
+  answer: when
+  explanation: At the start it asks about the future, at the end about the past.
+  lemma: khi nào
+  target: Khi nào
+  sentence: Khi nào bạn về nước?
+  sentenceTranslation: When are you going back home?
+  grammarTags:
+    - question-word
+- id: vietnamese-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: health-help
+  cardType: cloze
+  prompt: Đường trơn, đi ___ nhé!
+  answer: cẩn thận
+  explanation: Also said on its own as a warning.
+  lemma: cẩn thận
+  target: cẩn thận
+  sentence: Đường trơn, đi cẩn thận nhé!
+  sentenceTranslation: The road is slippery, go carefully!
+  hint: (careful, to be careful)
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: daily-routine
+  cardType: recognition
+  prompt: sống
+  answer: to live
+  explanation: Also means raw when describing food.
+  lemma: sống
+  target: sống
+  sentence: Bạn sống ở thành phố nào?
+  sentenceTranslation: Which city do you live in?
+  grammarTags:
+    - verb
+- id: vietnamese-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: connectors
+  cardType: cloze
+  prompt: ___ bạn học tiếng Việt?
+  answer: tại sao
+  explanation: Comes at the start. Sao is the short form.
+  lemma: tại sao
+  target: Tại sao
+  sentence: Tại sao bạn học tiếng Việt?
+  sentenceTranslation: Why are you learning Vietnamese?
+  acceptedAnswers:
+    - vì sao
+    - sao
+  hint: (why)
+  grammarTags:
+    - question-word
+- id: vietnamese-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: food-dining
+  cardType: recognition
+  prompt: bát
+  answer: bowl
+  explanation: Northern word. The South says chén or tô.
+  lemma: bát
+  target: bát
+  sentence: Tôi ăn hai bát cơm.
+  sentenceTranslation: I eat two bowls of rice.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: travel
+  cardType: recognition
+  prompt: đi bộ
+  answer: to walk
+  explanation: Bộ here means on foot.
+  lemma: đi bộ
+  target: đi bộ
+  sentence: Tôi đi bộ đến trường.
+  sentenceTranslation: I walk to school.
+  acceptedAnswers:
+    - to go on foot
+  grammarTags:
+    - verb
+- id: vietnamese-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: shopping
+  cardType: cloze
+  prompt: Tôi ___ cái áo này được không?
+  answer: thử
+  explanation: Also follows a verb, as in ăn thử, to taste.
+  lemma: thử
+  target: thử
+  sentence: Tôi thử cái áo này được không?
+  sentenceTranslation: Can I try this shirt on?
+  acceptedAnswers:
+    - mặc thử
+  hint: (to try, to try on)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: time-numbers
+  cardType: cloze
+  prompt: Sao ___ đến?
+  answer: bây giờ mới
+  explanation: Mới stresses that something is later than expected.
+  lemma: bây giờ mới
+  target: bây giờ mới
+  sentence: Sao bây giờ mới đến?
+  sentenceTranslation: Why are you only arriving now?
+  acceptedAnswers:
+    - giờ mới
+  hint: (only now)
+  grammarTags:
+    - adverb
+- id: vietnamese-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: opinions
+  cardType: cloze
+  prompt: Tôi có ___ thời gian.
+  answer: ít
+  explanation: The opposite is nhiều.
+  lemma: ít
+  target: ít
+  sentence: Tôi có ít thời gian.
+  sentenceTranslation: I have little time.
+  hint: (few, little)
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: greetings
+  cardType: cloze
+  prompt: Tôi quên ___ anh ấy.
+  answer: tên
+  explanation: Given names come last in Vietnamese full names.
+  lemma: tên
+  target: tên
+  sentence: Tôi quên tên anh ấy.
+  sentenceTranslation: I forgot his name.
+  hint: (name)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: daily-routine
+  cardType: cloze
+  prompt: Hôm nay cô ___ áo dài.
+  answer: mặc
+  explanation: For clothes on the body. Shoes and hats use đi and đội in the North.
+  lemma: mặc
+  target: mặc
+  sentence: Hôm nay cô mặc áo dài.
+  sentenceTranslation: Today the teacher is wearing an ao dai.
+  hint: (to wear, clothes)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: greetings
+  cardType: cloze
+  prompt: ___ hát rất hay.
+  answer: cô ấy
+  explanation: For a woman around your age. Use chị ấy if she is a bit older.
+  lemma: cô ấy
+  target: Cô ấy
+  sentence: Cô ấy hát rất hay.
+  sentenceTranslation: She sings very well.
+  acceptedAnswers:
+    - chị ấy
+    - bà ấy
+  hint: (she)
+  grammarTags:
+    - pronoun
+- id: vietnamese-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: connectors
+  cardType: recognition
+  prompt: thế nào
+  answer: how
+  explanation: The South says như thế nào or làm sao.
+  lemma: thế nào
+  target: thế nào
+  sentence: Món này nấu thế nào?
+  sentenceTranslation: How do you cook this dish?
+  acceptedAnswers:
+    - what is it like
+  grammarTags:
+    - question-word
+- id: vietnamese-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: food-dining
+  cardType: cloze
+  prompt: Bạn muốn gọi ___ nào?
+  answer: món
+  explanation: Also the classifier for dishes.
+  lemma: món
+  target: món
+  sentence: Bạn muốn gọi món nào?
+  sentenceTranslation: Which dish do you want to order?
+  hint: (dish, food item)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: travel
+  cardType: recognition
+  prompt: rẽ
+  answer: to turn
+  explanation: Northern word. The South says quẹo.
+  lemma: rẽ
+  target: rẽ
+  sentence: Đến ngã tư thì rẽ phải.
+  sentenceTranslation: Turn right at the crossroads.
+  grammarTags:
+    - verb
+- id: vietnamese-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: shopping
+  cardType: recognition
+  prompt: hết
+  answer: to run out
+  explanation: Common in shops and restaurants.
+  lemma: hết
+  target: hết
+  sentence: Xin lỗi, hết phở rồi.
+  sentenceTranslation: Sorry, we're out of pho.
+  acceptedAnswers:
+    - all gone
+    - finished
+  grammarTags:
+    - verb
+- id: vietnamese-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: time-numbers
+  cardType: cloze
+  prompt: Tôi đợi ___ tiếng rồi.
+  answer: nửa
+  explanation: For half past, say rưỡi, as in ba giờ rưỡi.
+  lemma: nửa
+  target: nửa
+  sentence: Tôi đợi nửa tiếng rồi.
+  sentenceTranslation: I've been waiting half an hour.
+  hint: (half)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: daily-routine
+  cardType: cloze
+  prompt: Con ___ mặt đi.
+  answer: rửa
+  explanation: For washing clothes say giặt.
+  lemma: rửa
+  target: rửa
+  sentence: Con rửa mặt đi.
+  sentenceTranslation: Go wash your face.
+  hint: (to wash, face, hands, dishes)
+  grammarTags:
+    - verb
+- id: vietnamese-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: health-help
+  cardType: recognition
+  prompt: nghỉ
+  answer: to rest
+  explanation: Nghỉ học means to miss school and nghỉ việc means to quit a job.
+  lemma: nghỉ
+  target: nghỉ
+  sentence: Bạn mệt thì nghỉ đi.
+  sentenceTranslation: If you're tired, take a rest.
+  acceptedAnswers:
+    - to take a break
+    - to take time off
+  grammarTags:
+    - verb
+- id: vietnamese-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: work-study
+  cardType: recognition
+  prompt: từ điển
+  answer: dictionary
+  explanation: The verb for looking something up is tra.
+  lemma: từ điển
+  target: từ điển
+  sentence: Tôi tra từ này trong từ điển.
+  sentenceTranslation: I look this word up in the dictionary.
+  grammarTags:
+    - noun
+- id: vietnamese-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: opinions
+  cardType: recognition
+  prompt: giỏi
+  answer: good at
+  explanation: Praises ability, while tốt describes quality.
+  lemma: giỏi
+  target: giỏi
+  sentence: Bạn nói tiếng Việt giỏi quá!
+  sentenceTranslation: You speak Vietnamese so well!
+  acceptedAnswers:
+    - skilled
+  grammarTags:
+    - adjective
+- id: vietnamese-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: greetings
+  cardType: recognition
+  prompt: trẻ em
+  answer: children
+  explanation: A general term, not for your own children.
+  lemma: trẻ em
+  target: Trẻ em
+  sentence: Trẻ em thích kẹo.
+  sentenceTranslation: Children like sweets.
+  acceptedAnswers:
+    - kids
+  grammarTags:
+    - noun
+- id: vietnamese-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: connectors
+  cardType: cloze
+  prompt: Bạn thích màu ___?
+  answer: nào
+  explanation: Follows the noun it asks about.
+  lemma: nào
+  target: nào
+  sentence: Bạn thích màu nào?
+  sentenceTranslation: Which colour do you like?
+  hint: (which)
+  grammarTags:
+    - question-word
+- id: vietnamese-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: travel
+  cardType: cloze
+  prompt: Tôi xem ___ trên điện thoại.
+  answer: bản đồ
+  explanation: Counted with tấm or cái.
+  lemma: bản đồ
+  target: bản đồ
+  sentence: Tôi xem bản đồ trên điện thoại.
+  sentenceTranslation: I look at the map on my phone.
+  hint: (map)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: food-dining
+  cardType: cloze
+  prompt: Cà phê này không có ___.
+  answer: đường
+  explanation: The same spelling also means road.
+  lemma: đường
+  target: đường
+  sentence: Cà phê này không có đường.
+  sentenceTranslation: This coffee has no sugar.
+  hint: (sugar)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: shopping
+  cardType: cloze
+  prompt: Tôi mua ___ tặng mẹ.
+  answer: hoa
+  explanation: Southerners often say bông.
+  lemma: hoa
+  target: hoa
+  sentence: Tôi mua hoa tặng mẹ.
+  sentenceTranslation: I bought flowers for Mum.
+  acceptedAnswers:
+    - bông
+  hint: (flower)
+  grammarTags:
+    - noun
+- id: vietnamese-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: time-numbers
+  cardType: cloze
+  prompt: Bây giờ là hai giờ ___.
+  answer: rưỡi
+  explanation: Comes after the unit.
+  lemma: rưỡi
+  target: rưỡi
+  sentence: Bây giờ là hai giờ rưỡi.
+  sentenceTranslation: It's half past two now.
+  hint: (half past, and a half)
+  grammarTags:
+    - number
+- id: vietnamese-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: daily-routine
+  cardType: recognition
+  prompt: ti vi
+  answer: television
+  explanation: Also written tivi or TV.
+  lemma: ti vi
+  target: ti vi
+  sentence: Ông tôi thích xem ti vi.
+  sentenceTranslation: My grandfather likes watching TV.
+  acceptedAnswers:
+    - TV
+  grammarTags:
+    - noun

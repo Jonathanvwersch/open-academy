@@ -1,0 +1,6922 @@
+- id: polish-a2-001
+  level: A2
+  frequencyRank: 1
+  situation: connectors
+  cardType: recognition
+  prompt: dlatego
+  answer: that's why
+  explanation: Introduces a result. Dlatego że means because.
+  lemma: dlatego
+  target: dlatego
+  sentence: Padało, dlatego zostaliśmy w domu.
+  sentenceTranslation: It was raining, that's why we stayed home.
+  acceptedAnswers:
+    - therefore
+    - so
+  grammarTags:
+    - adverb
+- id: polish-a2-002
+  level: A2
+  frequencyRank: 2
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wczoraj ___ u fryzjera, mówi Ewa.
+  answer: byłam
+  explanation: Past forms show gender. A man says byłem.
+  lemma: być
+  target: byłam
+  sentence: Wczoraj byłam u fryzjera, mówi Ewa.
+  sentenceTranslation: Yesterday I was at the hairdresser's, says Ewa.
+  hint: (I was, female speaker)
+  grammarTags:
+    - verb
+    - imperfective
+    - past
+    - first-person
+    - feminine
+- id: polish-a2-003
+  level: A2
+  frequencyRank: 3
+  situation: work-study
+  cardType: production
+  prompt: meeting
+  answer: spotkanie
+  explanation: At a meeting is na spotkaniu.
+  lemma: spotkanie
+  target: spotkanie
+  sentence: To spotkanie trwa już dwie godziny.
+  sentenceTranslation: This meeting has been going on for two hours.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-004
+  level: A2
+  frequencyRank: 4
+  situation: travel
+  cardType: recognition
+  prompt: wycieczka
+  answer: trip
+  explanation: A short organised or leisure trip. To go on one is jechać na wycieczkę.
+  lemma: wycieczka
+  target: wycieczka
+  sentence: Ta wycieczka trwa cały dzień.
+  sentenceTranslation: This trip lasts all day.
+  acceptedAnswers:
+    - excursion
+    - tour
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-005
+  level: A2
+  frequencyRank: 5
+  situation: health-help
+  cardType: cloze
+  prompt: Nie dostanę tego leku bez ___.
+  answer: recepty
+  explanation: Bez takes the genitive, so recepta becomes recepty.
+  lemma: recepta
+  target: recepty
+  sentence: Nie dostanę tego leku bez recepty.
+  sentenceTranslation: I can't get this medicine without a prescription.
+  hint: (prescription)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - genitive
+- id: polish-a2-006
+  level: A2
+  frequencyRank: 6
+  situation: food-dining
+  cardType: recognition
+  prompt: łyżka
+  answer: spoon
+  explanation: A teaspoon is łyżeczka.
+  lemma: łyżka
+  target: łyżka
+  sentence: Potrzebna mi jest jeszcze jedna łyżka.
+  sentenceTranslation: I need one more spoon.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-007
+  level: A2
+  frequencyRank: 7
+  situation: shopping
+  cardType: production
+  prompt: receipt
+  answer: paragon
+  explanation: You need it for returns. A company invoice is faktura.
+  lemma: paragon
+  target: paragon
+  sentence: Proszę, oto pani paragon.
+  sentenceTranslation: Here is your receipt, ma'am.
+  hint: (from a shop till)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-008
+  level: A2
+  frequencyRank: 8
+  situation: time-numbers
+  cardType: cloze
+  prompt: Jutro muszę wstać ___ niż zwykle.
+  answer: wcześniej
+  explanation: Comparative of wcześnie. The opposite is później.
+  lemma: wcześnie
+  target: wcześniej
+  sentence: Jutro muszę wstać wcześniej niż zwykle.
+  sentenceTranslation: Tomorrow I have to get up earlier than usual.
+  hint: (earlier)
+  grammarTags:
+    - adverb
+    - comparative
+- id: polish-a2-009
+  level: A2
+  frequencyRank: 9
+  situation: opinions
+  cardType: recognition
+  prompt: moim zdaniem
+  answer: in my opinion
+  explanation: Instrumental phrase used to open an opinion.
+  lemma: moim zdaniem
+  target: moim zdaniem
+  sentence: Moim zdaniem to dobry plan.
+  sentenceTranslation: In my opinion it's a good plan.
+  grammarTags:
+    - phrase
+- id: polish-a2-010
+  level: A2
+  frequencyRank: 10
+  situation: daily-routine
+  cardType: cloze
+  prompt: Nie lubię ___ łazienki.
+  answer: sprzątać
+  explanation: Imperfective, for the activity in general. The perfective is posprzątać.
+  lemma: sprzątać
+  target: sprzątać
+  sentence: Nie lubię sprzątać łazienki.
+  sentenceTranslation: I don't like cleaning the bathroom.
+  acceptedAnswers:
+    - myć
+  hint: (clean)
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a2-011
+  level: A2
+  frequencyRank: 11
+  situation: greetings
+  cardType: recognition
+  prompt: dawno się nie widzieliśmy
+  answer: long time no see
+  explanation: Women only talking to each other say widziałyśmy.
+  lemma: dawno się nie widzieliśmy
+  target: dawno się nie widzieliśmy
+  sentence: Cześć, dawno się nie widzieliśmy!
+  sentenceTranslation: Hi, long time no see!
+  acceptedAnswers:
+    - we haven't seen each other for a long time
+  grammarTags:
+    - phrase
+- id: polish-a2-012
+  level: A2
+  frequencyRank: 12
+  situation: travel
+  cardType: production
+  prompt: suitcase
+  answer: walizka
+  explanation: To pack a suitcase is pakować walizkę.
+  lemma: walizka
+  target: walizka
+  sentence: Moja walizka jest za ciężka.
+  sentenceTranslation: My suitcase is too heavy.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-013
+  level: A2
+  frequencyRank: 13
+  situation: food-dining
+  cardType: cloze
+  prompt: Przepraszam, nie mam noża ani ___.
+  answer: widelca
+  explanation: Nie mam takes the genitive, so widelec becomes widelca.
+  lemma: widelec
+  target: widelca
+  sentence: Przepraszam, nie mam noża ani widelca.
+  sentenceTranslation: Excuse me, I have no knife or fork.
+  hint: (fork)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - genitive
+- id: polish-a2-014
+  level: A2
+  frequencyRank: 14
+  situation: daily-routine
+  cardType: recognition
+  prompt: zwykle
+  answer: usually
+  explanation: Zazwyczaj means the same.
+  lemma: zwykle
+  target: zwykle
+  sentence: Zwykle jem obiad w pracy.
+  sentenceTranslation: I usually eat lunch at work.
+  grammarTags:
+    - adverb
+- id: polish-a2-015
+  level: A2
+  frequencyRank: 15
+  situation: connectors
+  cardType: cloze
+  prompt: Poszedł do pracy, ___ był chory.
+  answer: chociaż
+  explanation: Choć is a shorter version. A comma comes before it.
+  lemma: chociaż
+  target: chociaż
+  sentence: Poszedł do pracy, chociaż był chory.
+  sentenceTranslation: He went to work although he was ill.
+  acceptedAnswers:
+    - choć
+    - mimo że
+  hint: (although)
+  grammarTags:
+    - conjunction
+- id: polish-a2-016
+  level: A2
+  frequencyRank: 16
+  situation: work-study
+  cardType: recognition
+  prompt: umowa
+  answer: contract
+  explanation: To sign a contract is podpisać umowę.
+  lemma: umowa
+  target: umowa
+  sentence: Umowa jest ważna przez rok.
+  sentenceTranslation: The contract is valid for a year.
+  acceptedAnswers:
+    - agreement
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-017
+  level: A2
+  frequencyRank: 17
+  situation: health-help
+  cardType: production
+  prompt: throat
+  answer: gardło
+  explanation: A sore throat is ból gardła.
+  lemma: gardło
+  target: gardło
+  sentence: Boli mnie gardło i głowa.
+  sentenceTranslation: My throat and head hurt.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-018
+  level: A2
+  frequencyRank: 18
+  situation: shopping
+  cardType: cloze
+  prompt: Czy mogę ___ tę sukienkę?
+  answer: przymierzyć
+  explanation: Used in clothes shops. The fitting room is przymierzalnia.
+  lemma: przymierzyć
+  target: przymierzyć
+  sentence: Czy mogę przymierzyć tę sukienkę?
+  sentenceTranslation: Can I try on this dress?
+  acceptedAnswers:
+    - zmierzyć
+  hint: (try on)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-019
+  level: A2
+  frequencyRank: 19
+  situation: time-numbers
+  cardType: recognition
+  prompt: wiosna
+  answer: spring
+  explanation: In spring is wiosną, without a preposition.
+  lemma: wiosna
+  target: wiosna
+  sentence: Wiosna to moja ulubiona pora roku.
+  sentenceTranslation: Spring is my favourite season.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-020
+  level: A2
+  frequencyRank: 20
+  situation: opinions
+  cardType: production
+  prompt: boring
+  answer: nudny
+  explanation: I'm bored is nudzę się, not the adjective.
+  lemma: nudny
+  target: nudny
+  sentence: Ten serial jest strasznie nudny.
+  sentenceTranslation: This series is terribly boring.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-021
+  level: A2
+  frequencyRank: 21
+  situation: daily-routine
+  cardType: recognition
+  prompt: wstawać
+  answer: to get up
+  explanation: I get up is wstaję. The perfective is wstać.
+  lemma: wstawać
+  target: wstawać
+  sentence: Nie lubię wstawać przed szóstą.
+  sentenceTranslation: I don't like getting up before six.
+  acceptedAnswers:
+    - to stand up
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a2-022
+  level: A2
+  frequencyRank: 22
+  situation: travel
+  cardType: cloze
+  prompt: Do Gdańska najlepiej jechać ___.
+  answer: pociągiem
+  explanation: Instrumental without a preposition gives the vehicle.
+  lemma: pociąg
+  target: pociągiem
+  sentence: Do Gdańska najlepiej jechać pociągiem.
+  sentenceTranslation: It's best to go to Gdańsk by train.
+  hint: (by train)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - instrumental
+- id: polish-a2-023
+  level: A2
+  frequencyRank: 23
+  situation: food-dining
+  cardType: production
+  prompt: vegetables
+  answer: warzywa
+  explanation: One vegetable is warzywo.
+  lemma: warzywo
+  target: warzywa
+  sentence: Świeże warzywa są bardzo zdrowe.
+  sentenceTranslation: Fresh vegetables are very healthy.
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a2-024
+  level: A2
+  frequencyRank: 24
+  situation: work-study
+  cardType: recognition
+  prompt: kierownik
+  answer: manager
+  explanation: Heads a team or department. A woman is kierowniczka.
+  lemma: kierownik
+  target: kierownik
+  sentence: Nasz kierownik jest dziś chory.
+  sentenceTranslation: Our manager is ill today.
+  acceptedAnswers:
+    - head
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-025
+  level: A2
+  frequencyRank: 25
+  situation: health-help
+  cardType: cloze
+  prompt: Proszę szybko wezwać ___!
+  answer: pogotowie
+  explanation: The emergency medical service. The vehicle itself is karetka.
+  lemma: pogotowie
+  target: pogotowie
+  sentence: Proszę szybko wezwać pogotowie!
+  sentenceTranslation: Please call an ambulance quickly!
+  acceptedAnswers:
+    - karetkę
+  hint: (ambulance)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - accusative
+- id: polish-a2-026
+  level: A2
+  frequencyRank: 26
+  situation: connectors
+  cardType: recognition
+  prompt: najpierw
+  answer: first
+  explanation: Pairs well with potem, meaning then.
+  lemma: najpierw
+  target: najpierw
+  sentence: Najpierw zjedz obiad, potem deser.
+  sentenceTranslation: Eat your lunch first, then dessert.
+  acceptedAnswers:
+    - at first
+    - first of all
+  grammarTags:
+    - adverb
+- id: polish-a2-027
+  level: A2
+  frequencyRank: 27
+  situation: shopping
+  cardType: production
+  prompt: cash
+  answer: gotówka
+  explanation: In cash is gotówką. An ATM is bankomat.
+  lemma: gotówka
+  target: gotówka
+  sentence: Potrzebna jest gotówka, karta nie działa.
+  sentenceTranslation: Cash is needed, the card isn't working.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-028
+  level: A2
+  frequencyRank: 28
+  situation: daily-routine
+  cardType: cloze
+  prompt: W zeszłym roku ___ małego psa.
+  answer: mieliśmy
+  explanation: Past of mieć for a group with a man. Women say miałyśmy.
+  lemma: mieć
+  target: mieliśmy
+  sentence: W zeszłym roku mieliśmy małego psa.
+  sentenceTranslation: Last year we had a small dog.
+  acceptedAnswers:
+    - miałyśmy
+  hint: (we had)
+  grammarTags:
+    - verb
+    - imperfective
+    - past
+    - first-person
+    - plural
+- id: polish-a2-029
+  level: A2
+  frequencyRank: 29
+  situation: time-numbers
+  cardType: recognition
+  prompt: za tydzień
+  answer: in a week
+  explanation: Za plus accusative means after that much time from now.
+  lemma: za tydzień
+  target: za tydzień
+  sentence: Za tydzień jedziemy w góry.
+  sentenceTranslation: In a week we're going to the mountains.
+  acceptedAnswers:
+    - a week from now
+  grammarTags:
+    - phrase
+- id: polish-a2-030
+  level: A2
+  frequencyRank: 30
+  situation: opinions
+  cardType: cloze
+  prompt: Lubię kawę, ale ___ herbatę.
+  answer: wolę
+  explanation: Woleć compares using od or niż, as in wolę kawę niż herbatę.
+  lemma: woleć
+  target: wolę
+  sentence: Lubię kawę, ale wolę herbatę.
+  sentenceTranslation: I like coffee but I prefer tea.
+  hint: (prefer)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a2-031
+  level: A2
+  frequencyRank: 31
+  situation: travel
+  cardType: recognition
+  prompt: peron
+  answer: platform
+  explanation: Each peron has one or more tracks, called tor.
+  lemma: peron
+  target: peron
+  sentence: Nasz peron jest po drugiej stronie.
+  sentenceTranslation: Our platform is on the other side.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-032
+  level: A2
+  frequencyRank: 32
+  situation: greetings
+  cardType: production
+  prompt: invitation
+  answer: zaproszenie
+  explanation: To invite is zapraszać or zaprosić.
+  lemma: zaproszenie
+  target: zaproszenie
+  sentence: Dziękuję za miłe zaproszenie.
+  sentenceTranslation: Thank you for the kind invitation.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-033
+  level: A2
+  frequencyRank: 33
+  situation: food-dining
+  cardType: cloze
+  prompt: Zapytaj ___ o zupę dnia.
+  answer: kelnera
+  explanation: Masculine person, so the accusative equals the genitive.
+  lemma: kelner
+  target: kelnera
+  sentence: Zapytaj kelnera o zupę dnia.
+  sentenceTranslation: Ask the waiter about the soup of the day.
+  hint: (waiter)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - accusative
+- id: polish-a2-034
+  level: A2
+  frequencyRank: 34
+  situation: daily-routine
+  cardType: recognition
+  prompt: sąsiad
+  answer: neighbour
+  explanation: A woman is sąsiadka. The plural is sąsiedzi.
+  lemma: sąsiad
+  target: sąsiad
+  sentence: Nasz sąsiad gra na trąbce.
+  sentenceTranslation: Our neighbour plays the trumpet.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-035
+  level: A2
+  frequencyRank: 35
+  situation: work-study
+  cardType: cloze
+  prompt: Muszę dziś ___ ważny raport.
+  answer: napisać
+  explanation: Perfective, so the report will be finished. Pisać is the process.
+  lemma: napisać
+  target: napisać
+  sentence: Muszę dziś napisać ważny raport.
+  sentenceTranslation: I have to write an important report today.
+  hint: (write)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-036
+  level: A2
+  frequencyRank: 36
+  situation: shopping
+  cardType: recognition
+  prompt: promocja
+  answer: special offer
+  explanation: On offer is w promocji. A seasonal sale is wyprzedaż.
+  lemma: promocja
+  target: promocja
+  sentence: Ta promocja kończy się jutro.
+  sentenceTranslation: This offer ends tomorrow.
+  acceptedAnswers:
+    - promotion
+    - sale
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-037
+  level: A2
+  frequencyRank: 37
+  situation: health-help
+  cardType: production
+  prompt: healthy
+  answer: zdrowy
+  explanation: A woman is zdrowa. The opposite is chory.
+  lemma: zdrowy
+  target: zdrowy
+  sentence: Dziadek jest zdrowy i silny.
+  sentenceTranslation: Grandpa is healthy and strong.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-038
+  level: A2
+  frequencyRank: 38
+  situation: connectors
+  cardType: cloze
+  prompt: Umyj ręce, ___ zjesz kolację.
+  answer: zanim
+  explanation: Joins two clauses. Before a noun use przed.
+  lemma: zanim
+  target: zanim
+  sentence: Umyj ręce, zanim zjesz kolację.
+  sentenceTranslation: Wash your hands before you eat supper.
+  hint: (before)
+  grammarTags:
+    - conjunction
+- id: polish-a2-039
+  level: A2
+  frequencyRank: 39
+  situation: travel
+  cardType: recognition
+  prompt: zepsuty
+  answer: broken
+  explanation: For machines and also food that went off.
+  lemma: zepsuty
+  target: zepsuty
+  sentence: Automat z biletami jest zepsuty.
+  sentenceTranslation: The ticket machine is broken.
+  acceptedAnswers:
+    - out of order
+    - spoiled
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-040
+  level: A2
+  frequencyRank: 40
+  situation: time-numbers
+  cardType: production
+  prompt: midnight
+  answer: północ
+  explanation: Also means north. At midnight is o północy.
+  lemma: północ
+  target: północ
+  sentence: Jest prawie północ, idź spać.
+  sentenceTranslation: It's almost midnight, go to sleep.
+  hint: (also a compass direction)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-041
+  level: A2
+  frequencyRank: 41
+  situation: daily-routine
+  cardType: recognition
+  prompt: prać
+  answer: to do laundry
+  explanation: Only for clothes. Washing yourself or dishes is myć.
+  lemma: prać
+  target: prać
+  sentence: Muszę dziś prać i sprzątać.
+  sentenceTranslation: I have to do laundry and clean today.
+  acceptedAnswers:
+    - to wash clothes
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a2-042
+  level: A2
+  frequencyRank: 42
+  situation: travel
+  cardType: cloze
+  prompt: Chciałbym ___ pokój na dwie noce.
+  answer: zarezerwować
+  explanation: Na plus accusative gives the planned length of stay.
+  lemma: zarezerwować
+  target: zarezerwować
+  sentence: Chciałbym zarezerwować pokój na dwie noce.
+  sentenceTranslation: I'd like to book a room for two nights.
+  hint: (book)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-043
+  level: A2
+  frequencyRank: 43
+  situation: food-dining
+  cardType: production
+  prompt: dessert
+  answer: deser
+  explanation: For dessert is na deser.
+  lemma: deser
+  target: deser
+  sentence: Jaki deser pan poleca?
+  sentenceTranslation: What dessert do you recommend, sir?
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-044
+  level: A2
+  frequencyRank: 44
+  situation: opinions
+  cardType: recognition
+  prompt: przyjemny
+  answer: pleasant
+  explanation: Used for experiences, places and feelings.
+  lemma: przyjemny
+  target: przyjemny
+  sentence: To był naprawdę przyjemny wieczór.
+  sentenceTranslation: It was a really pleasant evening.
+  acceptedAnswers:
+    - nice
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-045
+  level: A2
+  frequencyRank: 45
+  situation: work-study
+  cardType: cloze
+  prompt: Za miesiąc zdaję ważny ___.
+  answer: egzamin
+  explanation: Zdawać is to take and zdać is to pass.
+  lemma: egzamin
+  target: egzamin
+  sentence: Za miesiąc zdaję ważny egzamin.
+  sentenceTranslation: In a month I'm taking an important exam.
+  hint: (exam)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - accusative
+- id: polish-a2-046
+  level: A2
+  frequencyRank: 46
+  situation: health-help
+  cardType: recognition
+  prompt: kaszel
+  answer: cough
+  explanation: The e drops in other forms, as in bez kaszlu.
+  lemma: kaszel
+  target: kaszel
+  sentence: Ten kaszel trwa już tydzień.
+  sentenceTranslation: This cough has lasted a week.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-047
+  level: A2
+  frequencyRank: 47
+  situation: daily-routine
+  cardType: production
+  prompt: bathroom
+  answer: łazienka
+  explanation: The room with a bath or shower. A public toilet is toaleta.
+  lemma: łazienka
+  target: łazienka
+  sentence: Nasza łazienka jest na górze.
+  sentenceTranslation: Our bathroom is upstairs.
+  hint: (with a bath or shower)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-048
+  level: A2
+  frequencyRank: 48
+  situation: time-numbers
+  cardType: cloze
+  prompt: Zadzwonię do ciebie trochę ___.
+  answer: później
+  explanation: Comparative of późno. Potem means afterwards.
+  lemma: późno
+  target: później
+  sentence: Zadzwonię do ciebie trochę później.
+  sentenceTranslation: I'll call you a bit later.
+  acceptedAnswers:
+    - potem
+  hint: (later)
+  grammarTags:
+    - adverb
+    - comparative
+- id: polish-a2-049
+  level: A2
+  frequencyRank: 49
+  situation: connectors
+  cardType: recognition
+  prompt: oprócz
+  answer: apart from
+  explanation: Takes the genitive. Poza plus instrumental is similar.
+  lemma: oprócz
+  target: oprócz
+  sentence: Oprócz mleka kup też masło.
+  sentenceTranslation: Apart from milk, buy butter too.
+  acceptedAnswers:
+    - besides
+    - except
+  grammarTags:
+    - preposition
+    - genitive
+- id: polish-a2-050
+  level: A2
+  frequencyRank: 50
+  situation: shopping
+  cardType: cloze
+  prompt: Chciałabym ___ te spodnie.
+  answer: zwrócić
+  explanation: Used for taking goods back to a shop.
+  lemma: zwrócić
+  target: zwrócić
+  sentence: Chciałabym zwrócić te spodnie.
+  sentenceTranslation: I'd like to return these trousers.
+  acceptedAnswers:
+    - oddać
+  hint: (return)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-051
+  level: A2
+  frequencyRank: 51
+  situation: travel
+  cardType: recognition
+  prompt: granica
+  answer: border
+  explanation: Abroad is za granicą, literally beyond the border.
+  lemma: granica
+  target: granica
+  sentence: Granica jest dwadzieścia kilometrów stąd.
+  sentenceTranslation: The border is twenty kilometres from here.
+  acceptedAnswers:
+    - limit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-052
+  level: A2
+  frequencyRank: 52
+  situation: daily-routine
+  cardType: production
+  prompt: blanket
+  answer: koc
+  explanation: A duvet is kołdra.
+  lemma: koc
+  target: koc
+  sentence: Weź koc, bo jest chłodno.
+  sentenceTranslation: Take a blanket because it's chilly.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-053
+  level: A2
+  frequencyRank: 53
+  situation: greetings
+  cardType: cloze
+  prompt: Bardzo mi miło panią ___.
+  answer: poznać
+  explanation: Poznać is meeting someone for the first time.
+  lemma: poznać
+  target: poznać
+  sentence: Bardzo mi miło panią poznać.
+  sentenceTranslation: It's very nice to meet you, ma'am.
+  hint: (meet)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-054
+  level: A2
+  frequencyRank: 54
+  situation: food-dining
+  cardType: recognition
+  prompt: przepis
+  answer: recipe
+  explanation: Recipe for is przepis na plus accusative. It also means a rule.
+  lemma: przepis
+  target: przepis
+  sentence: To stary przepis mojej babci.
+  sentenceTranslation: This is my grandma's old recipe.
+  acceptedAnswers:
+    - regulation
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-055
+  level: A2
+  frequencyRank: 55
+  situation: daily-routine
+  cardType: cloze
+  prompt: Przepraszam, ___ o twoich urodzinach.
+  answer: zapomniałem
+  explanation: A woman says zapomniałam. Zapomnieć o takes the locative.
+  lemma: zapomnieć
+  target: zapomniałem
+  sentence: Przepraszam, zapomniałem o twoich urodzinach.
+  sentenceTranslation: Sorry, I forgot about your birthday.
+  acceptedAnswers:
+    - zapomniałam
+  hint: (forgot)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - first-person
+    - masculine
+- id: polish-a2-056
+  level: A2
+  frequencyRank: 56
+  situation: work-study
+  cardType: recognition
+  prompt: przerwa
+  answer: break
+  explanation: On a break is na przerwie.
+  lemma: przerwa
+  target: przerwa
+  sentence: Przerwa trwa piętnaście minut.
+  sentenceTranslation: The break lasts fifteen minutes.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-057
+  level: A2
+  frequencyRank: 57
+  situation: opinions
+  cardType: production
+  prompt: funny
+  answer: śmieszny
+  explanation: Zabawny is a slightly milder synonym.
+  lemma: śmieszny
+  target: śmieszny
+  sentence: Ten żart jest naprawdę śmieszny.
+  sentenceTranslation: This joke is really funny.
+  acceptedAnswers:
+    - zabawny
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-058
+  level: A2
+  frequencyRank: 58
+  situation: health-help
+  cardType: cloze
+  prompt: Zostaję w domu, bo jestem ___.
+  answer: przeziębiony
+  explanation: A woman says przeziębiona. The noun is przeziębienie.
+  lemma: przeziębiony
+  target: przeziębiony
+  sentence: Zostaję w domu, bo jestem przeziębiony.
+  sentenceTranslation: I'm staying home because I have a cold.
+  acceptedAnswers:
+    - przeziębiona
+  hint: (have a cold)
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-059
+  level: A2
+  frequencyRank: 59
+  situation: time-numbers
+  cardType: recognition
+  prompt: codziennie
+  answer: every day
+  explanation: An adverb, the same as każdego dnia.
+  lemma: codziennie
+  target: codziennie
+  sentence: Codziennie biegam przed pracą.
+  sentenceTranslation: I run every day before work.
+  acceptedAnswers:
+    - daily
+  grammarTags:
+    - adverb
+- id: polish-a2-060
+  level: A2
+  frequencyRank: 60
+  situation: shopping
+  cardType: production
+  prompt: shirt
+  answer: koszula
+  explanation: With buttons and a collar. A T-shirt is koszulka.
+  lemma: koszula
+  target: koszula
+  sentence: Ta koszula jest za duża.
+  sentenceTranslation: This shirt is too big.
+  hint: (with buttons)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-061
+  level: A2
+  frequencyRank: 61
+  situation: daily-routine
+  cardType: recognition
+  prompt: lodówka
+  answer: fridge
+  explanation: In the fridge is w lodówce. Related to lód, ice.
+  lemma: lodówka
+  target: lodówka
+  sentence: Lodówka jest prawie pusta.
+  sentenceTranslation: The fridge is almost empty.
+  acceptedAnswers:
+    - refrigerator
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-062
+  level: A2
+  frequencyRank: 62
+  situation: connectors
+  cardType: cloze
+  prompt: Uczę się polskiego, ___ rozmawiać z rodziną.
+  answer: żeby
+  explanation: Żeby plus infinitive shows purpose when the subject is the same.
+  lemma: żeby
+  target: żeby
+  sentence: Uczę się polskiego, żeby rozmawiać z rodziną.
+  sentenceTranslation: I'm learning Polish to talk with my family.
+  acceptedAnswers:
+    - aby
+    - by
+  hint: (in order)
+  grammarTags:
+    - conjunction
+- id: polish-a2-063
+  level: A2
+  frequencyRank: 63
+  situation: travel
+  cardType: production
+  prompt: car
+  answer: samochód
+  explanation: Auto is a common shorter word.
+  lemma: samochód
+  target: samochód
+  sentence: Mój samochód stoi przed domem.
+  sentenceTranslation: My car is parked in front of the house.
+  acceptedAnswers:
+    - auto
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-064
+  level: A2
+  frequencyRank: 64
+  situation: health-help
+  cardType: recognition
+  prompt: wypadek
+  answer: accident
+  explanation: To have an accident is mieć wypadek.
+  lemma: wypadek
+  target: wypadek
+  sentence: Na autostradzie był wypadek.
+  sentenceTranslation: There was an accident on the motorway.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-065
+  level: A2
+  frequencyRank: 65
+  situation: food-dining
+  cardType: cloze
+  prompt: Ten tort jest dla mnie za ___.
+  answer: słodki
+  explanation: The opposite tastes are kwaśny, sour, and gorzki, bitter.
+  lemma: słodki
+  target: słodki
+  sentence: Ten tort jest dla mnie za słodki.
+  sentenceTranslation: This cake is too sweet for me.
+  hint: (sweet)
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-066
+  level: A2
+  frequencyRank: 66
+  situation: work-study
+  cardType: recognition
+  prompt: rozmowa
+  answer: conversation
+  explanation: A job interview is rozmowa o pracę.
+  lemma: rozmowa
+  target: rozmowa
+  sentence: To była długa i ważna rozmowa.
+  sentenceTranslation: It was a long and important conversation.
+  acceptedAnswers:
+    - talk
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-067
+  level: A2
+  frequencyRank: 67
+  situation: time-numbers
+  cardType: production
+  prompt: summer
+  answer: lato
+  explanation: In summer is latem.
+  lemma: lato
+  target: lato
+  sentence: To lato było bardzo gorące.
+  sentenceTranslation: This summer was very hot.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-068
+  level: A2
+  frequencyRank: 68
+  situation: daily-routine
+  cardType: cloze
+  prompt: Szybko, ___, bo wychodzimy!
+  answer: ubierz się
+  explanation: Imperative of ubrać się, to one person informally.
+  lemma: ubrać się
+  target: ubierz się
+  sentence: Szybko, ubierz się, bo wychodzimy!
+  sentenceTranslation: Quick, get dressed, we're leaving!
+  hint: (get dressed)
+  grammarTags:
+    - verb
+    - perfective
+    - reflexive
+    - imperative
+    - second-person
+- id: polish-a2-069
+  level: A2
+  frequencyRank: 69
+  situation: opinions
+  cardType: recognition
+  prompt: zgadzam się
+  answer: I agree
+  explanation: Z plus instrumental names who you agree with.
+  lemma: zgadzać się
+  target: zgadzam się
+  sentence: Zgadzam się z tobą w stu procentach.
+  sentenceTranslation: I agree with you one hundred percent.
+  grammarTags:
+    - verb
+    - imperfective
+    - reflexive
+    - present
+    - first-person
+- id: polish-a2-070
+  level: A2
+  frequencyRank: 70
+  situation: shopping
+  cardType: cloze
+  prompt: W sklepie była bardzo długa ___.
+  answer: kolejka
+  explanation: To stand in a queue is stać w kolejce.
+  lemma: kolejka
+  target: kolejka
+  sentence: W sklepie była bardzo długa kolejka.
+  sentenceTranslation: There was a very long queue in the shop.
+  hint: (queue)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-071
+  level: A2
+  frequencyRank: 71
+  situation: travel
+  cardType: recognition
+  prompt: zwiedziliśmy
+  answer: we visited
+  explanation: Perfective past of zwiedzić, for places only.
+  lemma: zwiedzić
+  target: zwiedziliśmy
+  sentence: Wczoraj zwiedziliśmy zamek i dwa muzea.
+  sentenceTranslation: Yesterday we visited the castle and two museums.
+  acceptedAnswers:
+    - we toured
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - first-person
+    - plural
+- id: polish-a2-072
+  level: A2
+  frequencyRank: 72
+  situation: food-dining
+  cardType: production
+  prompt: cream
+  answer: śmietana
+  explanation: Usually means sour cream. For whipping it is śmietanka.
+  lemma: śmietana
+  target: śmietana
+  sentence: Do tej zupy pasuje śmietana.
+  sentenceTranslation: Cream goes well with this soup.
+  hint: (the sour kind, for soups)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-073
+  level: A2
+  frequencyRank: 73
+  situation: greetings
+  cardType: cloze
+  prompt: Zdałaś egzamin? Serdecznie ci ___!
+  answer: gratuluję
+  explanation: A verb, literally I congratulate. The person is in the dative.
+  lemma: gratulować
+  target: gratuluję
+  sentence: Zdałaś egzamin? Serdecznie ci gratuluję!
+  sentenceTranslation: You passed the exam? Warmest congratulations!
+  hint: (congratulations)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a2-074
+  level: A2
+  frequencyRank: 74
+  situation: daily-routine
+  cardType: recognition
+  prompt: spóźnić się
+  answer: to be late
+  explanation: Late for a train is spóźnić się na pociąg.
+  lemma: spóźnić się
+  target: spóźnić się
+  sentence: Nie chcę spóźnić się do pracy.
+  sentenceTranslation: I don't want to be late for work.
+  grammarTags:
+    - verb
+    - perfective
+    - reflexive
+    - infinitive
+- id: polish-a2-075
+  level: A2
+  frequencyRank: 75
+  situation: work-study
+  cardType: cloze
+  prompt: Od miesiąca ___ nowej pracy.
+  answer: szukam
+  explanation: Szukać takes the genitive.
+  lemma: szukać
+  target: szukam
+  sentence: Od miesiąca szukam nowej pracy.
+  sentenceTranslation: I've been looking for a new job for a month.
+  hint: (I'm looking for)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a2-076
+  level: A2
+  frequencyRank: 76
+  situation: connectors
+  cardType: recognition
+  prompt: jednak
+  answer: however
+  explanation: Signals contrast or a change of mind.
+  lemma: jednak
+  target: jednak
+  sentence: Jednak nie pójdę na ten koncert.
+  sentenceTranslation: I won't go to that concert after all.
+  acceptedAnswers:
+    - after all
+    - though
+  grammarTags:
+    - adverb
+- id: polish-a2-077
+  level: A2
+  frequencyRank: 77
+  situation: health-help
+  cardType: production
+  prompt: back
+  answer: plecy
+  explanation: Always plural in Polish, so the verb is bolą.
+  lemma: plecy
+  target: plecy
+  sentence: Od wczoraj bolą mnie plecy.
+  sentenceTranslation: My back has been hurting since yesterday.
+  hint: (body part)
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a2-078
+  level: A2
+  frequencyRank: 78
+  situation: time-numbers
+  cardType: cloze
+  prompt: Kupiliśmy ten dom w ___ roku.
+  answer: zeszłym
+  explanation: Locative of zeszły. Ubiegłym is a formal synonym.
+  lemma: zeszły
+  target: zeszłym
+  sentence: Kupiliśmy ten dom w zeszłym roku.
+  sentenceTranslation: We bought this house last year.
+  acceptedAnswers:
+    - ubiegłym
+  hint: (last)
+  grammarTags:
+    - adjective
+    - locative
+    - masculine
+- id: polish-a2-079
+  level: A2
+  frequencyRank: 79
+  situation: shopping
+  cardType: recognition
+  prompt: torba
+  answer: bag
+  explanation: A small handbag is torebka and a carrier bag is reklamówka.
+  lemma: torba
+  target: torba
+  sentence: Ta torba jest zrobiona ze skóry.
+  sentenceTranslation: This bag is made of leather.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-080
+  level: A2
+  frequencyRank: 80
+  situation: opinions
+  cardType: production
+  prompt: strange
+  answer: dziwny
+  explanation: Weird or odd. It is strange that is dziwne, że.
+  lemma: dziwny
+  target: dziwny
+  sentence: Słyszę jakiś dziwny dźwięk.
+  sentenceTranslation: I hear some strange sound.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-081
+  level: A2
+  frequencyRank: 81
+  situation: food-dining
+  cardType: recognition
+  prompt: zamówić
+  answer: to order
+  explanation: Perfective. The imperfective is zamawiać.
+  lemma: zamówić
+  target: zamówić
+  sentence: Chcielibyśmy już zamówić obiad.
+  sentenceTranslation: We would like to order lunch now.
+  acceptedAnswers:
+    - order
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-082
+  level: A2
+  frequencyRank: 82
+  situation: travel
+  cardType: cloze
+  prompt: Musi pan ___ na następnym przystanku.
+  answer: wysiąść
+  explanation: The opposite is wsiąść, to get on.
+  lemma: wysiąść
+  target: wysiąść
+  sentence: Musi pan wysiąść na następnym przystanku.
+  sentenceTranslation: You have to get off at the next stop, sir.
+  hint: (get off)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-083
+  level: A2
+  frequencyRank: 83
+  situation: daily-routine
+  cardType: production
+  prompt: mirror
+  answer: lustro
+  explanation: In the mirror is w lustrze.
+  lemma: lustro
+  target: lustro
+  sentence: W łazience wisi duże lustro.
+  sentenceTranslation: A big mirror hangs in the bathroom.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-084
+  level: A2
+  frequencyRank: 84
+  situation: work-study
+  cardType: recognition
+  prompt: szef
+  answer: boss
+  explanation: A female boss is szefowa.
+  lemma: szef
+  target: szef
+  sentence: Mój szef jest dość wymagający.
+  sentenceTranslation: My boss is quite demanding.
+  acceptedAnswers:
+    - chief
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-085
+  level: A2
+  frequencyRank: 85
+  situation: health-help
+  cardType: cloze
+  prompt: Lekarz mówi, że to ___ ucha.
+  answer: zapalenie
+  explanation: Pneumonia is zapalenie płuc.
+  lemma: zapalenie
+  target: zapalenie
+  sentence: Lekarz mówi, że to zapalenie ucha.
+  sentenceTranslation: The doctor says it's an ear infection.
+  acceptedAnswers:
+    - infekcja
+  hint: (inflammation)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-086
+  level: A2
+  frequencyRank: 86
+  situation: time-numbers
+  cardType: recognition
+  prompt: pół godziny
+  answer: half an hour
+  explanation: Pół does not change and takes the genitive.
+  lemma: pół godziny
+  target: pół godziny
+  sentence: Czekam tu już pół godziny.
+  sentenceTranslation: I've been waiting here for half an hour.
+  grammarTags:
+    - phrase
+- id: polish-a2-087
+  level: A2
+  frequencyRank: 87
+  situation: connectors
+  cardType: production
+  prompt: then
+  answer: potem
+  explanation: Means afterwards. Then at that moment is wtedy.
+  lemma: potem
+  target: potem
+  sentence: Najpierw kino, a potem kolacja.
+  sentenceTranslation: First the cinema and then supper.
+  acceptedAnswers:
+    - później
+    - następnie
+  hint: (afterwards)
+  grammarTags:
+    - adverb
+- id: polish-a2-088
+  level: A2
+  frequencyRank: 88
+  situation: shopping
+  cardType: cloze
+  prompt: Te niebieskie ___ są za długie.
+  answer: spodnie
+  explanation: Always plural. One pair is jedna para spodni.
+  lemma: spodnie
+  target: spodnie
+  sentence: Te niebieskie spodnie są za długie.
+  sentenceTranslation: These blue trousers are too long.
+  hint: (trousers)
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a2-089
+  level: A2
+  frequencyRank: 89
+  situation: daily-routine
+  cardType: recognition
+  prompt: budzik
+  answer: alarm clock
+  explanation: To set the alarm is nastawić budzik.
+  lemma: budzik
+  target: budzik
+  sentence: Mój budzik dzwoni o szóstej.
+  sentenceTranslation: My alarm clock rings at six.
+  acceptedAnswers:
+    - alarm
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-090
+  level: A2
+  frequencyRank: 90
+  situation: opinions
+  cardType: cloze
+  prompt: Wielka ___, że nie możesz przyjść.
+  answer: szkoda
+  explanation: Szkoda, że is what a shame that. It also means damage.
+  lemma: szkoda
+  target: szkoda
+  sentence: Wielka szkoda, że nie możesz przyjść.
+  sentenceTranslation: It's a great pity that you can't come.
+  hint: (pity)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-091
+  level: A2
+  frequencyRank: 91
+  situation: travel
+  cardType: recognition
+  prompt: bagaż
+  answer: luggage
+  explanation: Hand luggage is bagaż podręczny.
+  lemma: bagaż
+  target: bagaż
+  sentence: Pana bagaż jest za ciężki.
+  sentenceTranslation: Your luggage is too heavy, sir.
+  acceptedAnswers:
+    - baggage
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-092
+  level: A2
+  frequencyRank: 92
+  situation: food-dining
+  cardType: production
+  prompt: salt
+  answer: sól
+  explanation: Feminine although it ends in a consonant. Ó becomes o in soli.
+  lemma: sól
+  target: sól
+  sentence: Sól stoi obok pieprzu.
+  sentenceTranslation: The salt is next to the pepper.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-093
+  level: A2
+  frequencyRank: 93
+  situation: greetings
+  cardType: cloze
+  prompt: Koniecznie ___ ode mnie swoich rodziców.
+  answer: pozdrów
+  explanation: Imperative of pozdrowić, literally greet.
+  lemma: pozdrowić
+  target: pozdrów
+  sentence: Koniecznie pozdrów ode mnie swoich rodziców.
+  sentenceTranslation: Be sure to say hi to your parents from me.
+  acceptedAnswers:
+    - pozdrawiaj
+  hint: (say hi to)
+  grammarTags:
+    - verb
+    - perfective
+    - imperative
+    - second-person
+- id: polish-a2-094
+  level: A2
+  frequencyRank: 94
+  situation: daily-routine
+  cardType: recognition
+  prompt: zmywarka
+  answer: dishwasher
+  explanation: To wash up by hand is zmywać naczynia.
+  lemma: zmywarka
+  target: zmywarka
+  sentence: Nasza zmywarka znowu nie działa.
+  sentenceTranslation: Our dishwasher isn't working again.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-095
+  level: A2
+  frequencyRank: 95
+  situation: work-study
+  cardType: cloze
+  prompt: Moja kuzynka ___ prawo w Poznaniu.
+  answer: studiuje
+  explanation: Studiować is only for university. General learning is uczyć się.
+  lemma: studiować
+  target: studiuje
+  sentence: Moja kuzynka studiuje prawo w Poznaniu.
+  sentenceTranslation: My cousin studies law in Poznań.
+  hint: (studies)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+- id: polish-a2-096
+  level: A2
+  frequencyRank: 96
+  situation: connectors
+  cardType: recognition
+  prompt: ponieważ
+  answer: because
+  explanation: More formal than bo and common in writing.
+  lemma: ponieważ
+  target: ponieważ
+  sentence: Zostałam w domu, ponieważ źle się czułam.
+  sentenceTranslation: I stayed home because I felt unwell.
+  acceptedAnswers:
+    - since
+  grammarTags:
+    - conjunction
+- id: polish-a2-097
+  level: A2
+  frequencyRank: 97
+  situation: health-help
+  cardType: production
+  prompt: eye
+  answer: oko
+  explanation: The plural is irregular, oczy.
+  lemma: oko
+  target: oko
+  sentence: Coś wpadło mi w oko.
+  sentenceTranslation: Something got into my eye.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-098
+  level: A2
+  frequencyRank: 98
+  situation: time-numbers
+  cardType: cloze
+  prompt: Gdzie spędzacie letnie ___ w tym roku?
+  answer: wakacje
+  explanation: Always plural. Paid leave from work is urlop.
+  lemma: wakacje
+  target: wakacje
+  sentence: Gdzie spędzacie letnie wakacje w tym roku?
+  sentenceTranslation: Where are you spending the summer holidays this year?
+  hint: (holidays)
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a2-099
+  level: A2
+  frequencyRank: 99
+  situation: shopping
+  cardType: recognition
+  prompt: oszczędzać
+  answer: to save
+  explanation: About money, time or energy. To save a life is ratować.
+  lemma: oszczędzać
+  target: oszczędzać
+  sentence: Musimy oszczędzać na nowe mieszkanie.
+  sentenceTranslation: We have to save for a new flat.
+  acceptedAnswers:
+    - save money
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a2-100
+  level: A2
+  frequencyRank: 100
+  situation: travel
+  cardType: production
+  prompt: mountains
+  answer: góry
+  explanation: To the mountains is w góry and in them is w górach.
+  lemma: góra
+  target: góry
+  sentence: Kocham góry bardziej niż morze.
+  sentenceTranslation: I love the mountains more than the sea.
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a2-101
+  level: A2
+  frequencyRank: 101
+  situation: travel
+  cardType: recognition
+  prompt: przesiadka
+  answer: change
+  explanation: Changing trains or buses. The verb is przesiadać się.
+  lemma: przesiadka
+  target: przesiadka
+  sentence: Czeka nas jedna przesiadka w Poznaniu.
+  sentenceTranslation: We have one change in Poznań.
+  acceptedAnswers:
+    - transfer
+    - connection
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-102
+  level: A2
+  frequencyRank: 102
+  situation: daily-routine
+  cardType: cloze
+  prompt: Dziś ___ przed budzikiem.
+  answer: obudziłem się
+  explanation: A woman says obudziłam się. The infinitive is obudzić się.
+  lemma: obudzić się
+  target: obudziłem się
+  sentence: Dziś obudziłem się przed budzikiem.
+  sentenceTranslation: Today I woke up before the alarm.
+  acceptedAnswers:
+    - obudziłam się
+  hint: (I woke up)
+  grammarTags:
+    - verb
+    - perfective
+    - reflexive
+    - past
+    - first-person
+    - masculine
+- id: polish-a2-103
+  level: A2
+  frequencyRank: 103
+  situation: food-dining
+  cardType: production
+  prompt: wine glass
+  answer: kieliszek
+  explanation: A glass with a stem, or a shot glass. A tumbler is szklanka.
+  lemma: kieliszek
+  target: kieliszek
+  sentence: Ten kieliszek jest pęknięty.
+  sentenceTranslation: This wine glass is cracked.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-104
+  level: A2
+  frequencyRank: 104
+  situation: opinions
+  cardType: recognition
+  prompt: wydaje mi się
+  answer: it seems to me
+  explanation: Softer than myślę. The person is in the dative.
+  lemma: wydaje mi się
+  target: wydaje mi się
+  sentence: Wydaje mi się, że ona kłamie.
+  sentenceTranslation: It seems to me that she's lying.
+  acceptedAnswers:
+    - I think
+  grammarTags:
+    - phrase
+- id: polish-a2-105
+  level: A2
+  frequencyRank: 105
+  situation: work-study
+  cardType: cloze
+  prompt: Mam duże ___ w tej branży.
+  answer: doświadczenie
+  explanation: Work or life experience. It also means a scientific experiment.
+  lemma: doświadczenie
+  target: doświadczenie
+  sentence: Mam duże doświadczenie w tej branży.
+  sentenceTranslation: I have a lot of experience in this industry.
+  hint: (experience)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - accusative
+- id: polish-a2-106
+  level: A2
+  frequencyRank: 106
+  situation: health-help
+  cardType: recognition
+  prompt: zastrzyk
+  answer: injection
+  explanation: To give an injection is zrobić zastrzyk.
+  lemma: zastrzyk
+  target: zastrzyk
+  sentence: Ten zastrzyk nic nie boli.
+  sentenceTranslation: This injection doesn't hurt at all.
+  acceptedAnswers:
+    - shot
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-107
+  level: A2
+  frequencyRank: 107
+  situation: shopping
+  cardType: production
+  prompt: shop assistant
+  answer: sprzedawca
+  explanation: Masculine although it ends in a. A woman is sprzedawczyni.
+  lemma: sprzedawca
+  target: sprzedawca
+  sentence: Ten sprzedawca jest bardzo pomocny.
+  sentenceTranslation: This shop assistant is very helpful.
+  acceptedAnswers:
+    - ekspedient
+  hint: (male)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-108
+  level: A2
+  frequencyRank: 108
+  situation: time-numbers
+  cardType: cloze
+  prompt: Wracamy z wakacji pod koniec ___.
+  answer: tygodnia
+  explanation: Genitive of tydzień, with an irregular stem.
+  lemma: tydzień
+  target: tygodnia
+  sentence: Wracamy z wakacji pod koniec tygodnia.
+  sentenceTranslation: We're coming back from holiday at the end of the week.
+  hint: (week)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - genitive
+- id: polish-a2-109
+  level: A2
+  frequencyRank: 109
+  situation: connectors
+  cardType: recognition
+  prompt: zamiast
+  answer: instead of
+  explanation: Takes the genitive or an infinitive.
+  lemma: zamiast
+  target: zamiast
+  sentence: Zamiast mięsa jem dużo ryb.
+  sentenceTranslation: Instead of meat I eat a lot of fish.
+  grammarTags:
+    - preposition
+    - genitive
+- id: polish-a2-110
+  level: A2
+  frequencyRank: 110
+  situation: daily-routine
+  cardType: cloze
+  prompt: Jest ciemno, ___ światło.
+  answer: włącz
+  explanation: Imperative of włączyć. Turn off is wyłącz.
+  lemma: włączyć
+  target: włącz
+  sentence: Jest ciemno, włącz światło.
+  sentenceTranslation: It's dark, turn on the light.
+  acceptedAnswers:
+    - zapal
+  hint: (turn on)
+  grammarTags:
+    - verb
+    - perfective
+    - imperative
+    - second-person
+- id: polish-a2-111
+  level: A2
+  frequencyRank: 111
+  situation: daily-routine
+  cardType: recognition
+  prompt: śmieci
+  answer: rubbish
+  explanation: Plural noun. Poland sorts rubbish into coloured bins.
+  lemma: śmieci
+  target: śmieci
+  sentence: Kto dzisiaj wyniesie śmieci?
+  sentenceTranslation: Who will take out the rubbish today?
+  acceptedAnswers:
+    - trash
+    - garbage
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a2-112
+  level: A2
+  frequencyRank: 112
+  situation: travel
+  cardType: production
+  prompt: driver
+  answer: kierowca
+  explanation: Ends in a but takes masculine adjectives.
+  lemma: kierowca
+  target: kierowca
+  sentence: Nasz kierowca zna dobrze drogę.
+  sentenceTranslation: Our driver knows the way well.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-113
+  level: A2
+  frequencyRank: 113
+  situation: food-dining
+  cardType: cloze
+  prompt: Nie mogę jeść, to jest zbyt ___.
+  answer: ostre
+  explanation: Ostry also means sharp, for example about a knife.
+  lemma: ostry
+  target: ostre
+  sentence: Nie mogę jeść, to jest zbyt ostre.
+  sentenceTranslation: I can't eat it, it's too spicy.
+  acceptedAnswers:
+    - pikantne
+  hint: (spicy)
+  grammarTags:
+    - adjective
+    - neuter
+- id: polish-a2-114
+  level: A2
+  frequencyRank: 114
+  situation: greetings
+  cardType: recognition
+  prompt: wszystkiego najlepszego
+  answer: all the best
+  explanation: Said for birthdays, name days and other celebrations.
+  lemma: wszystkiego najlepszego
+  target: wszystkiego najlepszego
+  sentence: Wszystkiego najlepszego z okazji urodzin!
+  sentenceTranslation: All the best on your birthday!
+  acceptedAnswers:
+    - happy birthday
+    - best wishes
+  grammarTags:
+    - phrase
+- id: polish-a2-115
+  level: A2
+  frequencyRank: 115
+  situation: opinions
+  cardType: cloze
+  prompt: Szczerze ___ wczesnego wstawania.
+  answer: nienawidzę
+  explanation: Nienawidzić takes the genitive.
+  lemma: nienawidzić
+  target: nienawidzę
+  sentence: Szczerze nienawidzę wczesnego wstawania.
+  sentenceTranslation: I honestly hate getting up early.
+  acceptedAnswers:
+    - nie znoszę
+  hint: (I hate)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a2-116
+  level: A2
+  frequencyRank: 116
+  situation: work-study
+  cardType: recognition
+  prompt: podpisać
+  answer: to sign
+  explanation: Perfective. A signature is podpis.
+  lemma: podpisać
+  target: podpisać
+  sentence: Proszę podpisać ten dokument na dole.
+  sentenceTranslation: Please sign this document at the bottom.
+  acceptedAnswers:
+    - sign
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-117
+  level: A2
+  frequencyRank: 117
+  situation: time-numbers
+  cardType: production
+  prompt: winter
+  answer: zima
+  explanation: In winter is zimą.
+  lemma: zima
+  target: zima
+  sentence: Zima w górach jest bardzo śnieżna.
+  sentenceTranslation: Winter in the mountains is very snowy.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-118
+  level: A2
+  frequencyRank: 118
+  situation: health-help
+  cardType: cloze
+  prompt: W razie problemów proszę ___ do lekarza.
+  answer: zadzwonić
+  explanation: To call a person is zadzwonić do plus genitive.
+  lemma: zadzwonić
+  target: zadzwonić
+  sentence: W razie problemów proszę zadzwonić do lekarza.
+  sentenceTranslation: In case of problems please call the doctor.
+  acceptedAnswers:
+    - zatelefonować
+  hint: (call)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-119
+  level: A2
+  frequencyRank: 119
+  situation: shopping
+  cardType: recognition
+  prompt: gwarancja
+  answer: guarantee
+  explanation: Guarantee for is gwarancja na plus accusative.
+  lemma: gwarancja
+  target: gwarancja
+  sentence: Gwarancja na pralkę trwa dwa lata.
+  sentenceTranslation: The guarantee on the washing machine lasts two years.
+  acceptedAnswers:
+    - warranty
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-120
+  level: A2
+  frequencyRank: 120
+  situation: daily-routine
+  cardType: production
+  prompt: washing machine
+  answer: pralka
+  explanation: From prać, to wash clothes.
+  lemma: pralka
+  target: pralka
+  sentence: Nasza pralka jest bardzo głośna.
+  sentenceTranslation: Our washing machine is very noisy.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-121
+  level: A2
+  frequencyRank: 121
+  situation: connectors
+  cardType: recognition
+  prompt: poza tym
+  answer: besides
+  explanation: Adds another argument in speech.
+  lemma: poza tym
+  target: poza tym
+  sentence: Jestem zmęczony, a poza tym pada.
+  sentenceTranslation: I'm tired, and besides, it's raining.
+  acceptedAnswers:
+    - apart from that
+  grammarTags:
+    - phrase
+- id: polish-a2-122
+  level: A2
+  frequencyRank: 122
+  situation: travel
+  cardType: cloze
+  prompt: Musimy ___, zanim wjedziemy na autostradę.
+  answer: zatankować
+  explanation: To fill the tank with fuel. The imperfective is tankować.
+  lemma: zatankować
+  target: zatankować
+  sentence: Musimy zatankować, zanim wjedziemy na autostradę.
+  sentenceTranslation: We have to fill up before we get on the motorway.
+  hint: (fill up with fuel)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-123
+  level: A2
+  frequencyRank: 123
+  situation: food-dining
+  cardType: production
+  prompt: sandwich
+  answer: kanapka
+  explanation: Traditionally one open slice with toppings.
+  lemma: kanapka
+  target: kanapka
+  sentence: Ta kanapka jest z szynką.
+  sentenceTranslation: This is a ham sandwich.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-124
+  level: A2
+  frequencyRank: 124
+  situation: work-study
+  cardType: recognition
+  prompt: wykształcenie
+  answer: education
+  explanation: Higher education is wykształcenie wyższe.
+  lemma: wykształcenie
+  target: wykształcenie
+  sentence: Moje wykształcenie jest techniczne.
+  sentenceTranslation: My education is technical.
+  acceptedAnswers:
+    - educational background
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-125
+  level: A2
+  frequencyRank: 125
+  situation: health-help
+  cardType: cloze
+  prompt: Lekarz mówi, że muszę ___.
+  answer: schudnąć
+  explanation: The opposite is przytyć, to gain weight.
+  lemma: schudnąć
+  target: schudnąć
+  sentence: Lekarz mówi, że muszę schudnąć.
+  sentenceTranslation: The doctor says I have to lose weight.
+  hint: (lose weight)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-126
+  level: A2
+  frequencyRank: 126
+  situation: time-numbers
+  cardType: recognition
+  prompt: od czasu do czasu
+  answer: from time to time
+  explanation: Literally from time to time, as in English.
+  lemma: od czasu do czasu
+  target: od czasu do czasu
+  sentence: Od czasu do czasu gramy w szachy.
+  sentenceTranslation: From time to time we play chess.
+  acceptedAnswers:
+    - now and then
+  grammarTags:
+    - phrase
+- id: polish-a2-127
+  level: A2
+  frequencyRank: 127
+  situation: daily-routine
+  cardType: production
+  prompt: bedroom
+  answer: sypialnia
+  explanation: From spać, to sleep. The living room is salon.
+  lemma: sypialnia
+  target: sypialnia
+  sentence: Ich sypialnia ma duży balkon.
+  sentenceTranslation: Their bedroom has a big balcony.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-128
+  level: A2
+  frequencyRank: 128
+  situation: shopping
+  cardType: cloze
+  prompt: Dziękuję, ___ nie trzeba.
+  answer: reszty
+  explanation: A fixed phrase when tipping. Literally the rest is not needed.
+  lemma: reszta
+  target: reszty
+  sentence: Dziękuję, reszty nie trzeba.
+  sentenceTranslation: Thanks, keep the change.
+  hint: (change)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - genitive
+- id: polish-a2-129
+  level: A2
+  frequencyRank: 129
+  situation: opinions
+  cardType: recognition
+  prompt: poważny
+  answer: serious
+  explanation: About people, problems and illness.
+  lemma: poważny
+  target: poważny
+  sentence: To jest naprawdę poważny problem.
+  sentenceTranslation: This is a really serious problem.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-130
+  level: A2
+  frequencyRank: 130
+  situation: daily-routine
+  cardType: cloze
+  prompt: W niedzielę tylko śpię i ___.
+  answer: odpoczywam
+  explanation: First person of odpoczywać. The perfective is odpocząć.
+  lemma: odpoczywać
+  target: odpoczywam
+  sentence: W niedzielę tylko śpię i odpoczywam.
+  sentenceTranslation: On Sunday I just sleep and rest.
+  acceptedAnswers:
+    - relaksuję się
+  hint: (rest)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a2-131
+  level: A2
+  frequencyRank: 131
+  situation: travel
+  cardType: recognition
+  prompt: bilet powrotny
+  answer: return ticket
+  explanation: One way is bilet w jedną stronę.
+  lemma: bilet powrotny
+  target: bilet powrotny
+  sentence: Ile kosztuje bilet powrotny do Łodzi?
+  sentenceTranslation: How much is a return ticket to Łódź?
+  acceptedAnswers:
+    - round-trip ticket
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-132
+  level: A2
+  frequencyRank: 132
+  situation: greetings
+  cardType: production
+  prompt: guest
+  answer: gość
+  explanation: The plural is goście. In slang gość also means guy.
+  lemma: gość
+  target: gość
+  sentence: Nasz gość przyjechał wczoraj wieczorem.
+  sentenceTranslation: Our guest arrived yesterday evening.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-133
+  level: A2
+  frequencyRank: 133
+  situation: food-dining
+  cardType: cloze
+  prompt: Czy mogę ci ___ jeszcze wina?
+  answer: nalać
+  explanation: Partitive objects take the genitive, here wina.
+  lemma: nalać
+  target: nalać
+  sentence: Czy mogę ci nalać jeszcze wina?
+  sentenceTranslation: Can I pour you some more wine?
+  acceptedAnswers:
+    - dolać
+  hint: (pour)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-134
+  level: A2
+  frequencyRank: 134
+  situation: daily-routine
+  cardType: recognition
+  prompt: przeprowadzka
+  answer: move
+  explanation: Changing home. The verb is przeprowadzać się.
+  lemma: przeprowadzka
+  target: przeprowadzka
+  sentence: Nasza przeprowadzka jest za miesiąc.
+  sentenceTranslation: Our move is in a month.
+  acceptedAnswers:
+    - moving house
+    - removal
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-135
+  level: A2
+  frequencyRank: 135
+  situation: work-study
+  cardType: cloze
+  prompt: Mam grypę i dostałem ___ lekarskie.
+  answer: zwolnienie
+  explanation: Zwolnienie lekarskie is a doctor's note. Zwolnienie also means dismissal.
+  lemma: zwolnienie
+  target: zwolnienie
+  sentence: Mam grypę i dostałem zwolnienie lekarskie.
+  sentenceTranslation: I have the flu and I got sick leave.
+  hint: (sick leave)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - accusative
+- id: polish-a2-136
+  level: A2
+  frequencyRank: 136
+  situation: connectors
+  cardType: recognition
+  prompt: właśnie
+  answer: just
+  explanation: Stresses the next word, or means just now with verbs.
+  lemma: właśnie
+  target: właśnie
+  sentence: Właśnie o tym chciałem porozmawiać.
+  sentenceTranslation: That's exactly what I wanted to talk about.
+  acceptedAnswers:
+    - exactly
+    - precisely
+  grammarTags:
+    - particle
+- id: polish-a2-137
+  level: A2
+  frequencyRank: 137
+  situation: health-help
+  cardType: production
+  prompt: front desk
+  answer: recepcja
+  explanation: In a hotel or a clinic. The person is recepcjonista.
+  lemma: recepcja
+  target: recepcja
+  sentence: Recepcja jest czynna całą dobę.
+  sentenceTranslation: The front desk is open round the clock.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-138
+  level: A2
+  frequencyRank: 138
+  situation: time-numbers
+  cardType: cloze
+  prompt: Spotkajmy się za ___ przed kinem.
+  answer: kwadrans
+  explanation: Fifteen minutes. In clock time people say piętnaście po or za piętnaście.
+  lemma: kwadrans
+  target: kwadrans
+  sentence: Spotkajmy się za kwadrans przed kinem.
+  sentenceTranslation: Let's meet in a quarter of an hour in front of the cinema.
+  hint: (quarter of an hour)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - accusative
+- id: polish-a2-139
+  level: A2
+  frequencyRank: 139
+  situation: shopping
+  cardType: recognition
+  prompt: sukienka
+  answer: dress
+  explanation: A skirt is spódnica.
+  lemma: sukienka
+  target: sukienka
+  sentence: Ta sukienka pasuje do butów.
+  sentenceTranslation: This dress matches the shoes.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-140
+  level: A2
+  frequencyRank: 140
+  situation: opinions
+  cardType: production
+  prompt: awful
+  answer: okropny
+  explanation: Strong negative word, stronger than zły.
+  lemma: okropny
+  target: okropny
+  sentence: Wczoraj był okropny upał.
+  sentenceTranslation: Yesterday there was awful heat.
+  acceptedAnswers:
+    - straszny
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-141
+  level: A2
+  frequencyRank: 141
+  situation: daily-routine
+  cardType: recognition
+  prompt: umyć
+  answer: to wash
+  explanation: Perfective. Washing yourself is umyć się.
+  lemma: umyć
+  target: umyć
+  sentence: Muszę umyć okna przed świętami.
+  sentenceTranslation: I have to wash the windows before the holidays.
+  acceptedAnswers:
+    - wash
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-142
+  level: A2
+  frequencyRank: 142
+  situation: travel
+  cardType: cloze
+  prompt: Nasz lot jest ___ o godzinę.
+  answer: opóźniony
+  explanation: The amount of delay takes o plus accusative.
+  lemma: opóźniony
+  target: opóźniony
+  sentence: Nasz lot jest opóźniony o godzinę.
+  sentenceTranslation: Our flight is delayed by an hour.
+  acceptedAnswers:
+    - spóźniony
+  hint: (delayed)
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-143
+  level: A2
+  frequencyRank: 143
+  situation: food-dining
+  cardType: production
+  prompt: cabbage
+  answer: kapusta
+  explanation: Kiszona kapusta is sauerkraut, a Polish staple.
+  lemma: kapusta
+  target: kapusta
+  sentence: Ta kapusta jest kiszona.
+  sentenceTranslation: This cabbage is pickled.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-144
+  level: A2
+  frequencyRank: 144
+  situation: health-help
+  cardType: recognition
+  prompt: uczulenie
+  answer: allergy
+  explanation: Allergy to is uczulenie na plus accusative. Alergia means the same.
+  lemma: uczulenie
+  target: uczulenie
+  sentence: Mam uczulenie na orzechy i mleko.
+  sentenceTranslation: I have an allergy to nuts and milk.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-145
+  level: A2
+  frequencyRank: 145
+  situation: work-study
+  cardType: cloze
+  prompt: Moja siostra ___ więcej ode mnie.
+  answer: zarabia
+  explanation: Third person of zarabiać. Pay is zarobki or pensja.
+  lemma: zarabiać
+  target: zarabia
+  sentence: Moja siostra zarabia więcej ode mnie.
+  sentenceTranslation: My sister earns more than me.
+  hint: (earns)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+- id: polish-a2-146
+  level: A2
+  frequencyRank: 146
+  situation: connectors
+  cardType: recognition
+  prompt: zarówno
+  answer: both
+  explanation: Used in the pair zarówno, jak i.
+  lemma: zarówno
+  target: zarówno
+  sentence: Mówię zarówno po polsku, jak i po czesku.
+  sentenceTranslation: I speak both Polish and Czech.
+  grammarTags:
+    - conjunction
+- id: polish-a2-147
+  level: A2
+  frequencyRank: 147
+  situation: daily-routine
+  cardType: production
+  prompt: light
+  answer: światło
+  explanation: The plural is światła, also used for traffic lights.
+  lemma: światło
+  target: światło
+  sentence: To światło jest za mocne.
+  sentenceTranslation: This light is too strong.
+  hint: (from a lamp)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-148
+  level: A2
+  frequencyRank: 148
+  situation: opinions
+  cardType: cloze
+  prompt: Zrobiłeś na nich dobre ___.
+  answer: wrażenie
+  explanation: To make an impression on someone is zrobić na kimś wrażenie.
+  lemma: wrażenie
+  target: wrażenie
+  sentence: Zrobiłeś na nich dobre wrażenie.
+  sentenceTranslation: You made a good impression on them.
+  hint: (impression)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - accusative
+- id: polish-a2-149
+  level: A2
+  frequencyRank: 149
+  situation: time-numbers
+  cardType: recognition
+  prompt: przyszłość
+  answer: future
+  explanation: In the future is w przyszłości.
+  lemma: przyszłość
+  target: przyszłość
+  sentence: Jaka przyszłość czeka nasze miasto?
+  sentenceTranslation: What future awaits our city?
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-150
+  level: A2
+  frequencyRank: 150
+  situation: shopping
+  cardType: cloze
+  prompt: Chcemy ___ stary rower.
+  answer: sprzedać
+  explanation: Perfective. The imperfective is sprzedawać.
+  lemma: sprzedać
+  target: sprzedać
+  sentence: Chcemy sprzedać stary rower.
+  sentenceTranslation: We want to sell the old bike.
+  hint: (sell)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-151
+  level: A2
+  frequencyRank: 151
+  situation: travel
+  cardType: recognition
+  prompt: skrzyżowanie
+  answer: crossroads
+  explanation: At the crossroads is na skrzyżowaniu. A roundabout is rondo.
+  lemma: skrzyżowanie
+  target: skrzyżowanie
+  sentence: Za kościołem jest duże skrzyżowanie.
+  sentenceTranslation: Behind the church there is a big crossroads.
+  acceptedAnswers:
+    - intersection
+    - junction
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-152
+  level: A2
+  frequencyRank: 152
+  situation: daily-routine
+  cardType: production
+  prompt: bedding
+  answer: pościel
+  explanation: Feminine noun covering sheets and covers together.
+  lemma: pościel
+  target: pościel
+  sentence: Czysta pościel leży w szafie.
+  sentenceTranslation: The clean bedding is in the wardrobe.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-153
+  level: A2
+  frequencyRank: 153
+  situation: greetings
+  cardType: cloze
+  prompt: Chciałbym ci ___ moją narzeczoną.
+  answer: przedstawić
+  explanation: The person you tell is in the dative, the new person in the accusative.
+  lemma: przedstawić
+  target: przedstawić
+  sentence: Chciałbym ci przedstawić moją narzeczoną.
+  sentenceTranslation: I'd like to introduce my fiancée to you.
+  hint: (introduce)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-154
+  level: A2
+  frequencyRank: 154
+  situation: food-dining
+  cardType: recognition
+  prompt: surowy
+  answer: raw
+  explanation: About food it means uncooked. About people it means strict.
+  lemma: surowy
+  target: surowy
+  sentence: Łosoś w sushi jest surowy.
+  sentenceTranslation: The salmon in sushi is raw.
+  acceptedAnswers:
+    - strict
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-155
+  level: A2
+  frequencyRank: 155
+  situation: work-study
+  cardType: cloze
+  prompt: Mam w pracy duże ___.
+  answer: kłopoty
+  explanation: Plural of kłopot. It often sounds more personal than problemy.
+  lemma: kłopot
+  target: kłopoty
+  sentence: Mam w pracy duże kłopoty.
+  sentenceTranslation: I'm in big trouble at work.
+  acceptedAnswers:
+    - problemy
+  hint: (trouble)
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+    - accusative
+- id: polish-a2-156
+  level: A2
+  frequencyRank: 156
+  situation: daily-routine
+  cardType: recognition
+  prompt: ciąża
+  answer: pregnancy
+  explanation: To be pregnant is być w ciąży.
+  lemma: ciąża
+  target: ciąża
+  sentence: To jej druga ciąża.
+  sentenceTranslation: This is her second pregnancy.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-157
+  level: A2
+  frequencyRank: 157
+  situation: opinions
+  cardType: production
+  prompt: wise
+  answer: mądry
+  explanation: Clever or wise, about people and decisions.
+  lemma: mądry
+  target: mądry
+  sentence: Twój dziadek to mądry człowiek.
+  sentenceTranslation: Your grandfather is a wise man.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-158
+  level: A2
+  frequencyRank: 158
+  situation: health-help
+  cardType: cloze
+  prompt: W kościele było duszno i babcia ___.
+  answer: zemdlała
+  explanation: Third person feminine past of zemdleć.
+  lemma: zemdleć
+  target: zemdlała
+  sentence: W kościele było duszno i babcia zemdlała.
+  sentenceTranslation: It was stuffy in the church and grandma fainted.
+  hint: (fainted)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - third-person
+    - feminine
+- id: polish-a2-159
+  level: A2
+  frequencyRank: 159
+  situation: time-numbers
+  cardType: recognition
+  prompt: nagle
+  answer: suddenly
+  explanation: Used in stories to mark an unexpected event.
+  lemma: nagle
+  target: nagle
+  sentence: Nagle zgasło światło w całym domu.
+  sentenceTranslation: Suddenly the light went out in the whole house.
+  grammarTags:
+    - adverb
+- id: polish-a2-160
+  level: A2
+  frequencyRank: 160
+  situation: shopping
+  cardType: production
+  prompt: gift
+  answer: prezent
+  explanation: To give as a present is dać w prezencie.
+  lemma: prezent
+  target: prezent
+  sentence: Ten prezent jest dla ciebie.
+  sentenceTranslation: This gift is for you.
+  acceptedAnswers:
+    - podarunek
+    - upominek
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-161
+  level: A2
+  frequencyRank: 161
+  situation: daily-routine
+  cardType: recognition
+  prompt: zgubić
+  answer: to lose
+  explanation: For misplacing things. Losing a match is przegrać.
+  lemma: zgubić
+  target: zgubić
+  sentence: Łatwo zgubić klucze w piasku.
+  sentenceTranslation: It's easy to lose keys in the sand.
+  acceptedAnswers:
+    - lose
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-162
+  level: A2
+  frequencyRank: 162
+  situation: travel
+  cardType: cloze
+  prompt: Nie ma autobusu, idziemy na ___.
+  answer: piechotę
+  explanation: Fixed phrase na piechotę. Pieszo means the same.
+  lemma: piechota
+  target: piechotę
+  sentence: Nie ma autobusu, idziemy na piechotę.
+  sentenceTranslation: There's no bus, we're going on foot.
+  hint: (on foot)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - accusative
+- id: polish-a2-163
+  level: A2
+  frequencyRank: 163
+  situation: food-dining
+  cardType: production
+  prompt: egg
+  answer: jajko
+  explanation: The plural is jajka and the genitive plural is jajek.
+  lemma: jajko
+  target: jajko
+  sentence: To jajko jest na twardo.
+  sentenceTranslation: This egg is hard boiled.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-164
+  level: A2
+  frequencyRank: 164
+  situation: work-study
+  cardType: recognition
+  prompt: zespół
+  answer: team
+  explanation: A work team or a music band. In other forms ó becomes o.
+  lemma: zespół
+  target: zespół
+  sentence: Nasz zespół ma nowego szefa.
+  sentenceTranslation: Our team has a new boss.
+  acceptedAnswers:
+    - band
+    - group
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-165
+  level: A2
+  frequencyRank: 165
+  situation: connectors
+  cardType: cloze
+  prompt: Byłoby miło, ___ przyszła Ania.
+  answer: gdyby
+  explanation: Introduces unreal conditions and takes a past form.
+  lemma: gdyby
+  target: gdyby
+  sentence: Byłoby miło, gdyby przyszła Ania.
+  sentenceTranslation: It would be nice if Ania came.
+  acceptedAnswers:
+    - jakby
+    - jeśliby
+  hint: (if)
+  grammarTags:
+    - conjunction
+- id: polish-a2-166
+  level: A2
+  frequencyRank: 166
+  situation: health-help
+  cardType: recognition
+  prompt: skaleczyć się
+  answer: to cut oneself
+  explanation: For small cuts. The tool is in the instrumental.
+  lemma: skaleczyć się
+  target: skaleczyć się
+  sentence: Uważaj, łatwo skaleczyć się tym nożem.
+  sentenceTranslation: Careful, it's easy to cut yourself with this knife.
+  acceptedAnswers:
+    - to cut yourself
+  grammarTags:
+    - verb
+    - perfective
+    - reflexive
+    - infinitive
+- id: polish-a2-167
+  level: A2
+  frequencyRank: 167
+  situation: shopping
+  cardType: production
+  prompt: shopping
+  answer: zakupy
+  explanation: Plural noun. To do the shopping is robić zakupy.
+  lemma: zakupy
+  target: zakupy
+  sentence: Zakupy zajęły nam dwie godziny.
+  sentenceTranslation: The shopping took us two hours.
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a2-168
+  level: A2
+  frequencyRank: 168
+  situation: daily-routine
+  cardType: cloze
+  prompt: Chyba ___ telefon w taksówce.
+  answer: zostawiłem
+  explanation: A woman says zostawiłam. Leaving a place is wyjść or wyjechać.
+  lemma: zostawić
+  target: zostawiłem
+  sentence: Chyba zostawiłem telefon w taksówce.
+  sentenceTranslation: I think I left my phone in the taxi.
+  acceptedAnswers:
+    - zostawiłam
+  hint: (I left)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - first-person
+    - masculine
+- id: polish-a2-169
+  level: A2
+  frequencyRank: 169
+  situation: time-numbers
+  cardType: recognition
+  prompt: co najmniej
+  answer: at least
+  explanation: Used with numbers and amounts. At most is najwyżej.
+  lemma: co najmniej
+  target: co najmniej
+  sentence: To potrwa co najmniej godzinę.
+  sentenceTranslation: It will take at least an hour.
+  grammarTags:
+    - phrase
+- id: polish-a2-170
+  level: A2
+  frequencyRank: 170
+  situation: opinions
+  cardType: cloze
+  prompt: Nie mam nic ___ twoim planom.
+  answer: przeciwko
+  explanation: Takes the dative. Nie mam nic przeciwko means I don't mind.
+  lemma: przeciwko
+  target: przeciwko
+  sentence: Nie mam nic przeciwko twoim planom.
+  sentenceTranslation: I have nothing against your plans.
+  hint: (against)
+  grammarTags:
+    - preposition
+    - dative
+- id: polish-a2-171
+  level: A2
+  frequencyRank: 171
+  situation: travel
+  cardType: recognition
+  prompt: wyspa
+  answer: island
+  explanation: On an island is na wyspie.
+  lemma: wyspa
+  target: wyspa
+  sentence: Ta wyspa jest prawie bezludna.
+  sentenceTranslation: This island is almost uninhabited.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-172
+  level: A2
+  frequencyRank: 172
+  situation: daily-routine
+  cardType: production
+  prompt: grandson
+  answer: wnuk
+  explanation: A granddaughter is wnuczka.
+  lemma: wnuk
+  target: wnuk
+  sentence: Mój wnuk ma już pięć lat.
+  sentenceTranslation: My grandson is already five.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-173
+  level: A2
+  frequencyRank: 173
+  situation: greetings
+  cardType: cloze
+  prompt: Witamy bardzo ___ wszystkich gości.
+  answer: serdecznie
+  explanation: From serce, heart. Common in greetings and thanks.
+  lemma: serdecznie
+  target: serdecznie
+  sentence: Witamy bardzo serdecznie wszystkich gości.
+  sentenceTranslation: We welcome all our guests very warmly.
+  acceptedAnswers:
+    - ciepło
+    - gorąco
+  hint: (warmly)
+  grammarTags:
+    - adverb
+- id: polish-a2-174
+  level: A2
+  frequencyRank: 174
+  situation: food-dining
+  cardType: recognition
+  prompt: przyprawa
+  answer: spice
+  explanation: The plural przyprawy is more common.
+  lemma: przyprawa
+  target: przyprawa
+  sentence: Jaka przyprawa jest w tym sosie?
+  sentenceTranslation: What spice is in this sauce?
+  acceptedAnswers:
+    - seasoning
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-175
+  level: A2
+  frequencyRank: 175
+  situation: work-study
+  cardType: cloze
+  prompt: Codziennie sprawdzam ___ pracy w internecie.
+  answer: oferty
+  explanation: Accusative plural of oferta.
+  lemma: oferta
+  target: oferty
+  sentence: Codziennie sprawdzam oferty pracy w internecie.
+  sentenceTranslation: I check job offers online every day.
+  acceptedAnswers:
+    - ogłoszenia
+  hint: (offers)
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+    - accusative
+- id: polish-a2-176
+  level: A2
+  frequencyRank: 176
+  situation: connectors
+  cardType: recognition
+  prompt: przynajmniej
+  answer: at least
+  explanation: Often adds a tone of minimum expectation or comfort.
+  lemma: przynajmniej
+  target: przynajmniej
+  sentence: Zadzwoń przynajmniej raz w tygodniu.
+  sentenceTranslation: Call at least once a week.
+  grammarTags:
+    - adverb
+- id: polish-a2-177
+  level: A2
+  frequencyRank: 177
+  situation: health-help
+  cardType: production
+  prompt: blood
+  answer: krew
+  explanation: Feminine. The genitive is krwi, as in badanie krwi.
+  lemma: krew
+  target: krew
+  sentence: Na podłodze była krew.
+  sentenceTranslation: There was blood on the floor.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-178
+  level: A2
+  frequencyRank: 178
+  situation: time-numbers
+  cardType: cloze
+  prompt: Pospiesz się, bo nie ___ na pociąg.
+  answer: zdążymy
+  explanation: Zdążyć means to be in time for something.
+  lemma: zdążyć
+  target: zdążymy
+  sentence: Pospiesz się, bo nie zdążymy na pociąg.
+  sentenceTranslation: Hurry up or we won't make it to the train.
+  hint: (we'll make it)
+  grammarTags:
+    - verb
+    - perfective
+    - future
+    - first-person
+    - plural
+- id: polish-a2-179
+  level: A2
+  frequencyRank: 179
+  situation: shopping
+  cardType: recognition
+  prompt: wystawa
+  answer: exhibition
+  explanation: Also the display in a shop window.
+  lemma: wystawa
+  target: wystawa
+  sentence: Ta wystawa jest otwarta do niedzieli.
+  sentenceTranslation: This exhibition is open until Sunday.
+  acceptedAnswers:
+    - shop window display
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-180
+  level: A2
+  frequencyRank: 180
+  situation: opinions
+  cardType: production
+  prompt: lazy
+  answer: leniwy
+  explanation: The opposite is pracowity, hard-working.
+  lemma: leniwy
+  target: leniwy
+  sentence: Mój kot jest strasznie leniwy.
+  sentenceTranslation: My cat is terribly lazy.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-181
+  level: A2
+  frequencyRank: 181
+  situation: daily-routine
+  cardType: recognition
+  prompt: dywan
+  answer: carpet
+  explanation: A small rug is dywanik.
+  lemma: dywan
+  target: dywan
+  sentence: Ten dywan jest z wełny.
+  sentenceTranslation: This carpet is made of wool.
+  acceptedAnswers:
+    - rug
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-182
+  level: A2
+  frequencyRank: 182
+  situation: travel
+  cardType: cloze
+  prompt: Trudno tu ___ w weekend.
+  answer: zaparkować
+  explanation: Perfective. A car park is parking.
+  lemma: zaparkować
+  target: zaparkować
+  sentence: Trudno tu zaparkować w weekend.
+  sentenceTranslation: It's hard to park here at the weekend.
+  hint: (park)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-183
+  level: A2
+  frequencyRank: 183
+  situation: food-dining
+  cardType: production
+  prompt: tablecloth
+  answer: obrus
+  explanation: A napkin is serwetka.
+  lemma: obrus
+  target: obrus
+  sentence: Biały obrus jest już brudny.
+  sentenceTranslation: The white tablecloth is already dirty.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-184
+  level: A2
+  frequencyRank: 184
+  situation: work-study
+  cardType: recognition
+  prompt: zawód
+  answer: profession
+  explanation: By profession is z zawodu. It also means disappointment.
+  lemma: zawód
+  target: zawód
+  sentence: Jaki zawód ma twoja żona?
+  sentenceTranslation: What is your wife's profession?
+  acceptedAnswers:
+    - occupation
+    - disappointment
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-185
+  level: A2
+  frequencyRank: 185
+  situation: health-help
+  cardType: cloze
+  prompt: Jutro rano mam ___ krwi.
+  answer: badanie
+  explanation: A medical examination or a research study.
+  lemma: badanie
+  target: badanie
+  sentence: Jutro rano mam badanie krwi.
+  sentenceTranslation: Tomorrow morning I have a blood test.
+  hint: (test)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - accusative
+- id: polish-a2-186
+  level: A2
+  frequencyRank: 186
+  situation: time-numbers
+  cardType: recognition
+  prompt: na początku
+  answer: at the beginning
+  explanation: In the end is na końcu or w końcu.
+  lemma: na początku
+  target: na początku
+  sentence: Na początku nic nie rozumiałem.
+  sentenceTranslation: At the beginning I didn't understand anything.
+  acceptedAnswers:
+    - at first
+  grammarTags:
+    - phrase
+- id: polish-a2-187
+  level: A2
+  frequencyRank: 187
+  situation: connectors
+  cardType: production
+  prompt: as long as
+  answer: dopóki
+  explanation: Dopóki nie plus verb means until.
+  lemma: dopóki
+  target: dopóki
+  sentence: Dopóki pada, zostajemy w domu.
+  sentenceTranslation: As long as it's raining, we're staying home.
+  acceptedAnswers:
+    - póki
+  grammarTags:
+    - conjunction
+- id: polish-a2-188
+  level: A2
+  frequencyRank: 188
+  situation: shopping
+  cardType: cloze
+  prompt: Chcę ___ euro na złotówki.
+  answer: wymienić
+  explanation: To exchange for is wymienić na plus accusative.
+  lemma: wymienić
+  target: wymienić
+  sentence: Chcę wymienić euro na złotówki.
+  sentenceTranslation: I want to exchange euros for zlotys.
+  acceptedAnswers:
+    - zamienić
+  hint: (exchange)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-189
+  level: A2
+  frequencyRank: 189
+  situation: daily-routine
+  cardType: recognition
+  prompt: kłótnia
+  answer: argument
+  explanation: The verb is kłócić się.
+  lemma: kłótnia
+  target: kłótnia
+  sentence: Ta kłótnia nie ma sensu.
+  sentenceTranslation: This argument makes no sense.
+  acceptedAnswers:
+    - quarrel
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-190
+  level: A2
+  frequencyRank: 190
+  situation: opinions
+  cardType: cloze
+  prompt: Szczerze mówiąc, ___ to za błąd.
+  answer: uważam
+  explanation: Uważać za plus accusative is to consider something as.
+  lemma: uważać
+  target: uważam
+  sentence: Szczerze mówiąc, uważam to za błąd.
+  sentenceTranslation: To be honest, I consider it a mistake.
+  hint: (I consider)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a2-191
+  level: A2
+  frequencyRank: 191
+  situation: travel
+  cardType: recognition
+  prompt: wyjazd
+  answer: trip
+  explanation: Leaving by vehicle, or a trip away.
+  lemma: wyjazd
+  target: wyjazd
+  sentence: Nasz wyjazd jest w piątek rano.
+  sentenceTranslation: Our departure is on Friday morning.
+  acceptedAnswers:
+    - departure
+    - going away
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-192
+  level: A2
+  frequencyRank: 192
+  situation: daily-routine
+  cardType: production
+  prompt: surprise
+  answer: niespodzianka
+  explanation: To give a surprise is zrobić niespodziankę.
+  lemma: niespodzianka
+  target: niespodzianka
+  sentence: To dla mnie wielka niespodzianka.
+  sentenceTranslation: It's a big surprise for me.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-193
+  level: A2
+  frequencyRank: 193
+  situation: greetings
+  cardType: cloze
+  prompt: Mam urodziny i serdecznie cię ___.
+  answer: zapraszam
+  explanation: First person of zapraszać. Alone it means come in, welcome.
+  lemma: zapraszać
+  target: zapraszam
+  sentence: Mam urodziny i serdecznie cię zapraszam.
+  sentenceTranslation: It's my birthday and I warmly invite you.
+  hint: (invite)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a2-194
+  level: A2
+  frequencyRank: 194
+  situation: food-dining
+  cardType: recognition
+  prompt: napój
+  answer: drink
+  explanation: The plural is napoje. Usually a cold or soft drink.
+  lemma: napój
+  target: napój
+  sentence: Ten napój ma za dużo cukru.
+  sentenceTranslation: This drink has too much sugar.
+  acceptedAnswers:
+    - beverage
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-195
+  level: A2
+  frequencyRank: 195
+  situation: daily-routine
+  cardType: cloze
+  prompt: Twoja zupa wspaniale ___.
+  answer: pachnie
+  explanation: For nice smells. Śmierdzi is stinks.
+  lemma: pachnieć
+  target: pachnie
+  sentence: Twoja zupa wspaniale pachnie.
+  sentenceTranslation: Your soup smells wonderful.
+  hint: (smells)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+- id: polish-a2-196
+  level: A2
+  frequencyRank: 196
+  situation: work-study
+  cardType: recognition
+  prompt: kształcić się
+  answer: to get an education
+  explanation: More formal than uczyć się.
+  lemma: kształcić się
+  target: kształcić się
+  sentence: Warto kształcić się przez całe życie.
+  sentenceTranslation: It's worth educating yourself your whole life.
+  acceptedAnswers:
+    - to train
+  grammarTags:
+    - verb
+    - imperfective
+    - reflexive
+    - infinitive
+- id: polish-a2-197
+  level: A2
+  frequencyRank: 197
+  situation: health-help
+  cardType: production
+  prompt: pain
+  answer: ból
+  explanation: Headache is ból głowy and toothache is ból zęba.
+  lemma: ból
+  target: ból
+  sentence: Ten ból jest coraz gorszy.
+  sentenceTranslation: This pain is getting worse and worse.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-198
+  level: A2
+  frequencyRank: 198
+  situation: time-numbers
+  cardType: cloze
+  prompt: Mam na imię Ewa, ___ w maju.
+  answer: urodziłam się
+  explanation: A man says urodziłem się. Birthday is urodziny.
+  lemma: urodzić się
+  target: urodziłam się
+  sentence: Mam na imię Ewa, urodziłam się w maju.
+  sentenceTranslation: My name is Ewa, I was born in May.
+  hint: (I was born)
+  grammarTags:
+    - verb
+    - perfective
+    - reflexive
+    - past
+    - first-person
+    - feminine
+- id: polish-a2-199
+  level: A2
+  frequencyRank: 199
+  situation: connectors
+  cardType: recognition
+  prompt: w końcu
+  answer: finally
+  explanation: Often expresses relief after waiting.
+  lemma: w końcu
+  target: w końcu
+  sentence: W końcu znaleźliśmy wolne miejsce.
+  sentenceTranslation: We finally found a free seat.
+  acceptedAnswers:
+    - in the end
+    - at last
+  grammarTags:
+    - phrase
+- id: polish-a2-200
+  level: A2
+  frequencyRank: 200
+  situation: shopping
+  cardType: production
+  prompt: jumper
+  answer: sweter
+  explanation: A hooded sweatshirt is bluza.
+  lemma: sweter
+  target: sweter
+  sentence: Ten sweter jest bardzo ciepły.
+  sentenceTranslation: This jumper is very warm.
+  acceptedAnswers:
+    - pulower
+  hint: (knitted, for cold days)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-201
+  level: A2
+  frequencyRank: 201
+  situation: daily-routine
+  cardType: recognition
+  prompt: zazwyczaj
+  answer: usually
+  explanation: Slightly more formal than zwykle.
+  lemma: zazwyczaj
+  target: zazwyczaj
+  sentence: W soboty zazwyczaj śpimy do dziesiątej.
+  sentenceTranslation: On Saturdays we usually sleep until ten.
+  acceptedAnswers:
+    - normally
+  grammarTags:
+    - adverb
+- id: polish-a2-202
+  level: A2
+  frequencyRank: 202
+  situation: travel
+  cardType: cloze
+  prompt: W sierpniu ___ na Kretę.
+  answer: lecimy
+  explanation: First person plural of lecieć. Islands take na, not do.
+  lemma: lecieć
+  target: lecimy
+  sentence: W sierpniu lecimy na Kretę.
+  sentenceTranslation: In August we're flying to Crete.
+  hint: (we are flying)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - plural
+- id: polish-a2-203
+  level: A2
+  frequencyRank: 203
+  situation: food-dining
+  cardType: production
+  prompt: garlic
+  answer: czosnek
+  explanation: The e drops in other forms, as in bez czosnku.
+  lemma: czosnek
+  target: czosnek
+  sentence: Czosnek jest dobry na przeziębienie.
+  sentenceTranslation: Garlic is good for a cold.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-204
+  level: A2
+  frequencyRank: 204
+  situation: health-help
+  cardType: recognition
+  prompt: opatrunek
+  answer: dressing
+  explanation: A sticking plaster is plaster.
+  lemma: opatrunek
+  target: opatrunek
+  sentence: Ten opatrunek trzeba zmienić jutro.
+  sentenceTranslation: This dressing needs changing tomorrow.
+  acceptedAnswers:
+    - bandage
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-205
+  level: A2
+  frequencyRank: 205
+  situation: work-study
+  cardType: cloze
+  prompt: Pracuję w tej ___ od trzech lat.
+  answer: firmie
+  explanation: Locative after w. The present tense is used with od.
+  lemma: firma
+  target: firmie
+  sentence: Pracuję w tej firmie od trzech lat.
+  sentenceTranslation: I have worked at this company for three years.
+  hint: (company)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - locative
+- id: polish-a2-206
+  level: A2
+  frequencyRank: 206
+  situation: connectors
+  cardType: recognition
+  prompt: w każdym razie
+  answer: anyway
+  explanation: Useful for closing a topic or returning to the point.
+  lemma: w każdym razie
+  target: w każdym razie
+  sentence: W każdym razie zadzwonię do ciebie jutro.
+  sentenceTranslation: Anyway, I'll call you tomorrow.
+  acceptedAnswers:
+    - in any case
+  grammarTags:
+    - phrase
+- id: polish-a2-207
+  level: A2
+  frequencyRank: 207
+  situation: shopping
+  cardType: production
+  prompt: wallet
+  answer: portfel
+  explanation: A purse for coins is portmonetka.
+  lemma: portfel
+  target: portfel
+  sentence: Mój portfel został w domu.
+  sentenceTranslation: My wallet stayed at home.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-208
+  level: A2
+  frequencyRank: 208
+  situation: opinions
+  cardType: cloze
+  prompt: Bardzo ___, że cię widzę.
+  answer: cieszę się
+  explanation: Cieszyć się z plus genitive means be glad about something.
+  lemma: cieszyć się
+  target: cieszę się
+  sentence: Bardzo cieszę się, że cię widzę.
+  sentenceTranslation: I am very glad to see you.
+  hint: (am glad)
+  grammarTags:
+    - verb
+    - imperfective
+    - reflexive
+    - present
+    - first-person
+- id: polish-a2-209
+  level: A2
+  frequencyRank: 209
+  situation: time-numbers
+  cardType: recognition
+  prompt: przedwczoraj
+  answer: the day before yesterday
+  explanation: Built from przed and wczoraj, before yesterday.
+  lemma: przedwczoraj
+  target: przedwczoraj
+  sentence: Wróciłem z Berlina przedwczoraj.
+  sentenceTranslation: I came back from Berlin the day before yesterday.
+  grammarTags:
+    - adverb
+- id: polish-a2-210
+  level: A2
+  frequencyRank: 210
+  situation: daily-routine
+  cardType: cloze
+  prompt: Nie zapomnij ___ kwiatów w salonie.
+  answer: podlać
+  explanation: Perfective. The imperfective is podlewać.
+  lemma: podlać
+  target: podlać
+  sentence: Nie zapomnij podlać kwiatów w salonie.
+  sentenceTranslation: Don't forget to water the flowers in the living room.
+  hint: (water)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-211
+  level: A2
+  frequencyRank: 211
+  situation: travel
+  cardType: recognition
+  prompt: cudzoziemiec
+  answer: foreigner
+  explanation: A woman is cudzoziemka. Obcokrajowiec means the same.
+  lemma: cudzoziemiec
+  target: cudzoziemiec
+  sentence: Czy ten cudzoziemiec mówi po polsku?
+  sentenceTranslation: Does this foreigner speak Polish?
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-212
+  level: A2
+  frequencyRank: 212
+  situation: food-dining
+  cardType: production
+  prompt: pot
+  answer: garnek
+  explanation: A frying pan is patelnia.
+  lemma: garnek
+  target: garnek
+  sentence: Ten garnek jest za mały na zupę.
+  sentenceTranslation: This pot is too small for the soup.
+  hint: (for cooking)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-213
+  level: A2
+  frequencyRank: 213
+  situation: greetings
+  cardType: cloze
+  prompt: Do poniedziałku i ___ weekendu!
+  answer: udanego
+  explanation: Short for życzę, I wish, so the phrase is in the genitive.
+  lemma: udany
+  target: udanego
+  sentence: Do poniedziałku i udanego weekendu!
+  sentenceTranslation: See you on Monday and have a good weekend!
+  acceptedAnswers:
+    - miłego
+    - dobrego
+  hint: (have a good)
+  grammarTags:
+    - adjective
+    - genitive
+    - masculine
+- id: polish-a2-214
+  level: A2
+  frequencyRank: 214
+  situation: health-help
+  cardType: recognition
+  prompt: dentysta
+  answer: dentist
+  explanation: To the dentist is do dentysty. A woman is dentystka.
+  lemma: dentysta
+  target: dentysta
+  sentence: Mój dentysta przyjmuje tylko rano.
+  sentenceTranslation: My dentist only sees patients in the morning.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-215
+  level: A2
+  frequencyRank: 215
+  situation: connectors
+  cardType: cloze
+  prompt: Mieszkam sam, ___ skończyłem studia.
+  answer: odkąd
+  explanation: Joins clauses. Before a noun use od.
+  lemma: odkąd
+  target: odkąd
+  sentence: Mieszkam sam, odkąd skończyłem studia.
+  sentenceTranslation: I have lived alone since I finished university.
+  acceptedAnswers:
+    - od kiedy
+  hint: (since)
+  grammarTags:
+    - conjunction
+- id: polish-a2-216
+  level: A2
+  frequencyRank: 216
+  situation: work-study
+  cardType: recognition
+  prompt: pensja
+  answer: salary
+  explanation: Wypłata is the everyday word for the payment itself.
+  lemma: pensja
+  target: pensja
+  sentence: Moja pensja przychodzi dziesiątego.
+  sentenceTranslation: My salary arrives on the tenth.
+  acceptedAnswers:
+    - wages
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-217
+  level: A2
+  frequencyRank: 217
+  situation: daily-routine
+  cardType: production
+  prompt: pillow
+  answer: poduszka
+  explanation: Also a cushion on a sofa.
+  lemma: poduszka
+  target: poduszka
+  sentence: Ta poduszka jest dla mnie za twarda.
+  sentenceTranslation: This pillow is too hard for me.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-218
+  level: A2
+  frequencyRank: 218
+  situation: shopping
+  cardType: cloze
+  prompt: Na targu można kupić owoce ___.
+  answer: taniej
+  explanation: Comparative adverb of tanio.
+  lemma: tanio
+  target: taniej
+  sentence: Na targu można kupić owoce taniej.
+  sentenceTranslation: You can buy fruit more cheaply at the market.
+  hint: (cheaper)
+  grammarTags:
+    - adverb
+    - comparative
+- id: polish-a2-219
+  level: A2
+  frequencyRank: 219
+  situation: time-numbers
+  cardType: recognition
+  prompt: wiek
+  answer: century
+  explanation: Also means a person's age. In the century is w wieku.
+  lemma: wiek
+  target: wiek
+  sentence: Dwudziesty wiek był pełen wojen.
+  sentenceTranslation: The twentieth century was full of wars.
+  acceptedAnswers:
+    - age
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-220
+  level: A2
+  frequencyRank: 220
+  situation: opinions
+  cardType: production
+  prompt: honest
+  answer: uczciwy
+  explanation: About people and deals. Szczery is honest in what one says.
+  lemma: uczciwy
+  target: uczciwy
+  sentence: To uczciwy człowiek, możesz mu ufać.
+  sentenceTranslation: He's an honest man, you can trust him.
+  hint: (fair, does not cheat)
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-221
+  level: A2
+  frequencyRank: 221
+  situation: daily-routine
+  cardType: recognition
+  prompt: kran
+  answer: tap
+  explanation: Tap water is woda z kranu or kranówka.
+  lemma: kran
+  target: kran
+  sentence: Kran w kuchni znowu cieknie.
+  sentenceTranslation: The kitchen tap is dripping again.
+  acceptedAnswers:
+    - faucet
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-222
+  level: A2
+  frequencyRank: 222
+  situation: travel
+  cardType: cloze
+  prompt: Chcemy ___ samochód na weekend.
+  answer: wynająć
+  explanation: For flats and cars. Smaller things are often wypożyczyć.
+  lemma: wynająć
+  target: wynająć
+  sentence: Chcemy wynająć samochód na weekend.
+  sentenceTranslation: We want to rent a car for the weekend.
+  acceptedAnswers:
+    - wypożyczyć
+  hint: (rent)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-223
+  level: A2
+  frequencyRank: 223
+  situation: food-dining
+  cardType: production
+  prompt: potato
+  answer: ziemniak
+  explanation: The plural is ziemniaki. Regional words are kartofel and pyra.
+  lemma: ziemniak
+  target: ziemniak
+  sentence: Ten ziemniak jest jeszcze twardy.
+  sentenceTranslation: This potato is still hard.
+  acceptedAnswers:
+    - kartofel
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-224
+  level: A2
+  frequencyRank: 224
+  situation: connectors
+  cardType: recognition
+  prompt: a propos
+  answer: by the way
+  explanation: Borrowed from French and pronounced a pro po.
+  lemma: a propos
+  target: a propos
+  sentence: A propos, dostałeś mój list?
+  sentenceTranslation: By the way, did you get my letter?
+  acceptedAnswers:
+    - speaking of which
+  grammarTags:
+    - phrase
+- id: polish-a2-225
+  level: A2
+  frequencyRank: 225
+  situation: health-help
+  cardType: cloze
+  prompt: Mam katar i nie mogę ___ nosem.
+  answer: oddychać
+  explanation: The noun is oddech.
+  lemma: oddychać
+  target: oddychać
+  sentence: Mam katar i nie mogę oddychać nosem.
+  sentenceTranslation: I have a runny nose and can't breathe through my nose.
+  hint: (breathe)
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a2-226
+  level: A2
+  frequencyRank: 226
+  situation: work-study
+  cardType: recognition
+  prompt: podręcznik
+  answer: textbook
+  explanation: A workbook is zeszyt ćwiczeń.
+  lemma: podręcznik
+  target: podręcznik
+  sentence: Ten podręcznik jest dla początkujących.
+  sentenceTranslation: This textbook is for beginners.
+  acceptedAnswers:
+    - coursebook
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-227
+  level: A2
+  frequencyRank: 227
+  situation: shopping
+  cardType: production
+  prompt: bike
+  answer: rower
+  explanation: To cycle is jeździć na rowerze.
+  lemma: rower
+  target: rower
+  sentence: Ten rower ma nowe koła.
+  sentenceTranslation: This bike has new wheels.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-228
+  level: A2
+  frequencyRank: 228
+  situation: time-numbers
+  cardType: cloze
+  prompt: Pracuję z domu ___ dzień.
+  answer: co drugi
+  explanation: Co plus ordinal expresses regular intervals.
+  lemma: co drugi
+  target: co drugi
+  sentence: Pracuję z domu co drugi dzień.
+  sentenceTranslation: I work from home every other day.
+  hint: (every other)
+  grammarTags:
+    - phrase
+- id: polish-a2-229
+  level: A2
+  frequencyRank: 229
+  situation: opinions
+  cardType: recognition
+  prompt: zadowolony
+  answer: pleased
+  explanation: Pleased with is zadowolony z plus genitive.
+  lemma: zadowolony
+  target: zadowolony
+  sentence: Szef jest zadowolony z wyników.
+  sentenceTranslation: The boss is pleased with the results.
+  acceptedAnswers:
+    - satisfied
+    - content
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-230
+  level: A2
+  frequencyRank: 230
+  situation: daily-routine
+  cardType: cloze
+  prompt: Mąż próbuje ___ cieknący kran.
+  answer: naprawić
+  explanation: Perfective. The imperfective is naprawiać.
+  lemma: naprawić
+  target: naprawić
+  sentence: Mąż próbuje naprawić cieknący kran.
+  sentenceTranslation: My husband is trying to fix the leaking tap.
+  acceptedAnswers:
+    - zreperować
+  hint: (fix)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-231
+  level: A2
+  frequencyRank: 231
+  situation: travel
+  cardType: recognition
+  prompt: przewodnik
+  answer: guide
+  explanation: Both a person and a book. A female guide is przewodniczka.
+  lemma: przewodnik
+  target: przewodnik
+  sentence: Nasz przewodnik mówi w trzech językach.
+  sentenceTranslation: Our guide speaks three languages.
+  acceptedAnswers:
+    - guidebook
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-232
+  level: A2
+  frequencyRank: 232
+  situation: daily-routine
+  cardType: production
+  prompt: grandpa
+  answer: dziadek
+  explanation: Grandparents together are dziadkowie.
+  lemma: dziadek
+  target: dziadek
+  sentence: Mój dziadek hoduje pszczoły.
+  sentenceTranslation: My grandpa keeps bees.
+  acceptedAnswers:
+    - dziadziuś
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-233
+  level: A2
+  frequencyRank: 233
+  situation: food-dining
+  cardType: cloze
+  prompt: Wypij codziennie ___ ciepłej wody.
+  answer: szklankę
+  explanation: A drinking glass without a stem, here in the accusative.
+  lemma: szklanka
+  target: szklankę
+  sentence: Wypij codziennie szklankę ciepłej wody.
+  sentenceTranslation: Drink a glass of warm water every day.
+  hint: (glass)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - accusative
+- id: polish-a2-234
+  level: A2
+  frequencyRank: 234
+  situation: connectors
+  cardType: recognition
+  prompt: z powodu
+  answer: because of
+  explanation: Takes the genitive and usually names a negative cause.
+  lemma: z powodu
+  target: z powodu
+  sentence: Lot odwołano z powodu mgły.
+  sentenceTranslation: The flight was cancelled because of fog.
+  acceptedAnswers:
+    - due to
+  grammarTags:
+    - preposition
+    - genitive
+- id: polish-a2-235
+  level: A2
+  frequencyRank: 235
+  situation: work-study
+  cardType: cloze
+  prompt: Chcę ___ grać na pianinie.
+  answer: nauczyć się
+  explanation: Perfective, so the skill will be mastered. Followed by an infinitive or the genitive.
+  lemma: nauczyć się
+  target: nauczyć się
+  sentence: Chcę nauczyć się grać na pianinie.
+  sentenceTranslation: I want to learn to play the piano.
+  hint: (learn)
+  grammarTags:
+    - verb
+    - perfective
+    - reflexive
+    - infinitive
+- id: polish-a2-236
+  level: A2
+  frequencyRank: 236
+  situation: health-help
+  cardType: recognition
+  prompt: zdrowieć
+  answer: to recover
+  explanation: The perfective is wyzdrowieć.
+  lemma: zdrowieć
+  target: zdrowieć
+  sentence: Pacjent zaczyna powoli zdrowieć.
+  sentenceTranslation: The patient is slowly starting to recover.
+  acceptedAnswers:
+    - to get well
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a2-237
+  level: A2
+  frequencyRank: 237
+  situation: opinions
+  cardType: production
+  prompt: handsome
+  answer: przystojny
+  explanation: Used mainly for men. Women are ładna or piękna.
+  lemma: przystojny
+  target: przystojny
+  sentence: Twój brat jest bardzo przystojny.
+  sentenceTranslation: Your brother is very handsome.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-238
+  level: A2
+  frequencyRank: 238
+  situation: shopping
+  cardType: cloze
+  prompt: Listonosz przyniósł dla ciebie ___.
+  answer: paczkę
+  explanation: Many Poles collect parcels from machines called paczkomat.
+  lemma: paczka
+  target: paczkę
+  sentence: Listonosz przyniósł dla ciebie paczkę.
+  sentenceTranslation: The postman brought a parcel for you.
+  acceptedAnswers:
+    - przesyłkę
+  hint: (parcel)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - accusative
+- id: polish-a2-239
+  level: A2
+  frequencyRank: 239
+  situation: time-numbers
+  cardType: recognition
+  prompt: w samą porę
+  answer: just in time
+  explanation: Literally at the very moment.
+  lemma: w samą porę
+  target: w samą porę
+  sentence: Przyszedłeś w samą porę, obiad gotowy.
+  sentenceTranslation: You came just in time, lunch is ready.
+  acceptedAnswers:
+    - right on time
+  grammarTags:
+    - phrase
+- id: polish-a2-240
+  level: A2
+  frequencyRank: 240
+  situation: travel
+  cardType: production
+  prompt: church
+  answer: kościół
+  explanation: In or at church is w kościele.
+  lemma: kościół
+  target: kościół
+  sentence: Ten kościół ma piękną wieżę.
+  sentenceTranslation: This church has a beautiful tower.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-241
+  level: A2
+  frequencyRank: 241
+  situation: daily-routine
+  cardType: recognition
+  prompt: suszarka
+  answer: hair dryer
+  explanation: The same word is used for a laundry rack.
+  lemma: suszarka
+  target: suszarka
+  sentence: Czy w pokoju jest suszarka?
+  sentenceTranslation: Is there a hair dryer in the room?
+  acceptedAnswers:
+    - drying rack
+    - dryer
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-242
+  level: A2
+  frequencyRank: 242
+  situation: greetings
+  cardType: cloze
+  prompt: Dobranoc, ___ ci słodkich snów.
+  answer: życzę
+  explanation: The thing wished is in the genitive, the person in the dative.
+  lemma: życzyć
+  target: życzę
+  sentence: Dobranoc, życzę ci słodkich snów.
+  sentenceTranslation: Good night, I wish you sweet dreams.
+  hint: (I wish)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a2-243
+  level: A2
+  frequencyRank: 243
+  situation: food-dining
+  cardType: production
+  prompt: nut
+  answer: orzech
+  explanation: The plural is orzechy. A walnut is orzech włoski.
+  lemma: orzech
+  target: orzech
+  sentence: To jest orzech laskowy.
+  sentenceTranslation: This is a hazelnut.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-244
+  level: A2
+  frequencyRank: 244
+  situation: work-study
+  cardType: recognition
+  prompt: zaliczka
+  answer: advance payment
+  explanation: Often asked for when booking. Kaucja is a refundable deposit.
+  lemma: zaliczka
+  target: zaliczka
+  sentence: Zaliczka wynosi pięćset złotych.
+  sentenceTranslation: The advance payment is five hundred zlotys.
+  acceptedAnswers:
+    - down payment
+    - deposit
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-245
+  level: A2
+  frequencyRank: 245
+  situation: health-help
+  cardType: cloze
+  prompt: Na nartach ___ sobie kostkę.
+  answer: skręciłam
+  explanation: A man says skręciłem. The same verb means to turn a corner.
+  lemma: skręcić
+  target: skręciłam
+  sentence: Na nartach skręciłam sobie kostkę.
+  sentenceTranslation: I sprained my ankle skiing.
+  acceptedAnswers:
+    - skręciłem
+  hint: (I sprained)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - first-person
+    - feminine
+- id: polish-a2-246
+  level: A2
+  frequencyRank: 246
+  situation: connectors
+  cardType: recognition
+  prompt: natomiast
+  answer: whereas
+  explanation: More formal than a. It contrasts two people or facts.
+  lemma: natomiast
+  target: natomiast
+  sentence: Ja lubię zimę, brat natomiast lato.
+  sentenceTranslation: I like winter, whereas my brother likes summer.
+  acceptedAnswers:
+    - on the other hand
+    - while
+  grammarTags:
+    - conjunction
+- id: polish-a2-247
+  level: A2
+  frequencyRank: 247
+  situation: shopping
+  cardType: production
+  prompt: necklace
+  answer: łańcuszek
+  explanation: A thin chain. A larger necklace is naszyjnik.
+  lemma: łańcuszek
+  target: łańcuszek
+  sentence: Złoty łańcuszek to prezent od męża.
+  sentenceTranslation: The gold necklace is a gift from my husband.
+  acceptedAnswers:
+    - naszyjnik
+  hint: (thin chain)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-248
+  level: A2
+  frequencyRank: 248
+  situation: opinions
+  cardType: cloze
+  prompt: Nie wiem jeszcze, to ___ od pogody.
+  answer: zależy
+  explanation: Zależeć od takes the genitive.
+  lemma: zależeć
+  target: zależy
+  sentence: Nie wiem jeszcze, to zależy od pogody.
+  sentenceTranslation: I don't know yet, it depends on the weather.
+  hint: (depends)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+- id: polish-a2-249
+  level: A2
+  frequencyRank: 249
+  situation: time-numbers
+  cardType: recognition
+  prompt: wkrótce
+  answer: soon
+  explanation: Niedługo is a more casual synonym.
+  lemma: wkrótce
+  target: wkrótce
+  sentence: Wkrótce otworzą tu nową restaurację.
+  sentenceTranslation: They will soon open a new restaurant here.
+  acceptedAnswers:
+    - shortly
+  grammarTags:
+    - adverb
+- id: polish-a2-250
+  level: A2
+  frequencyRank: 250
+  situation: daily-routine
+  cardType: cloze
+  prompt: Musimy ___ te stare gazety.
+  answer: wyrzucić
+  explanation: Perfective. It also means to throw someone out.
+  lemma: wyrzucić
+  target: wyrzucić
+  sentence: Musimy wyrzucić te stare gazety.
+  sentenceTranslation: We have to throw away these old newspapers.
+  hint: (throw away)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-251
+  level: A2
+  frequencyRank: 251
+  situation: travel
+  cardType: recognition
+  prompt: prom
+  answer: ferry
+  explanation: By ferry is promem.
+  lemma: prom
+  target: prom
+  sentence: Nasz prom odpływa wieczorem do Szwecji.
+  sentenceTranslation: Our ferry leaves for Sweden in the evening.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-252
+  level: A2
+  frequencyRank: 252
+  situation: food-dining
+  cardType: production
+  prompt: frying pan
+  answer: patelnia
+  explanation: To fry is smażyć.
+  lemma: patelnia
+  target: patelnia
+  sentence: Ta patelnia jest jeszcze gorąca.
+  sentenceTranslation: This frying pan is still hot.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-253
+  level: A2
+  frequencyRank: 253
+  situation: health-help
+  cardType: cloze
+  prompt: Jesteś bardzo ___, usiądź na chwilę.
+  answer: blada
+  explanation: Feminine form, so the speaker addresses a woman.
+  lemma: blady
+  target: blada
+  sentence: Jesteś bardzo blada, usiądź na chwilę.
+  sentenceTranslation: You're very pale, sit down for a moment.
+  acceptedAnswers:
+    - blady
+  hint: (pale)
+  grammarTags:
+    - adjective
+    - feminine
+- id: polish-a2-254
+  level: A2
+  frequencyRank: 254
+  situation: daily-routine
+  cardType: recognition
+  prompt: ślub
+  answer: wedding
+  explanation: Ślub is the ceremony and wesele is the party afterwards.
+  lemma: ślub
+  target: ślub
+  sentence: Ich ślub będzie w czerwcu.
+  sentenceTranslation: Their wedding will be in June.
+  acceptedAnswers:
+    - wedding ceremony
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-255
+  level: A2
+  frequencyRank: 255
+  situation: work-study
+  cardType: cloze
+  prompt: Nowy kolega jest zdolny i bardzo ___.
+  answer: pracowity
+  explanation: From praca, work. The opposite is leniwy.
+  lemma: pracowity
+  target: pracowity
+  sentence: Nowy kolega jest zdolny i bardzo pracowity.
+  sentenceTranslation: The new colleague is talented and very hard-working.
+  hint: (hard-working)
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-256
+  level: A2
+  frequencyRank: 256
+  situation: connectors
+  cardType: recognition
+  prompt: mimo to
+  answer: even so
+  explanation: Mimo alone takes the genitive, as in mimo deszczu.
+  lemma: mimo to
+  target: mimo to
+  sentence: Padało, ale mimo to poszliśmy na spacer.
+  sentenceTranslation: It was raining, but even so we went for a walk.
+  acceptedAnswers:
+    - nevertheless
+    - despite that
+  grammarTags:
+    - phrase
+- id: polish-a2-257
+  level: A2
+  frequencyRank: 257
+  situation: time-numbers
+  cardType: production
+  prompt: the past
+  answer: przeszłość
+  explanation: In the past is w przeszłości.
+  lemma: przeszłość
+  target: przeszłość
+  sentence: Dla niej przeszłość nie ma znaczenia.
+  sentenceTranslation: The past doesn't matter to her.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-258
+  level: A2
+  frequencyRank: 258
+  situation: opinions
+  cardType: cloze
+  prompt: Od dziecka ___ o podróży do Japonii.
+  answer: marzę
+  explanation: Marzyć o plus locative is for wishes. Night dreams use śnić.
+  lemma: marzyć
+  target: marzę
+  sentence: Od dziecka marzę o podróży do Japonii.
+  sentenceTranslation: I've dreamed of a trip to Japan since childhood.
+  hint: (I dream)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a2-259
+  level: A2
+  frequencyRank: 259
+  situation: shopping
+  cardType: recognition
+  prompt: zniżka
+  answer: discount
+  explanation: Rabat is a common synonym in shops.
+  lemma: zniżka
+  target: zniżka
+  sentence: Dla studentów jest zniżka dziesięć procent.
+  sentenceTranslation: There is a ten percent discount for students.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-260
+  level: A2
+  frequencyRank: 260
+  situation: travel
+  cardType: production
+  prompt: pavement
+  answer: chodnik
+  explanation: American English says sidewalk. A bike path is ścieżka rowerowa.
+  lemma: chodnik
+  target: chodnik
+  sentence: Chodnik jest śliski, uważaj.
+  sentenceTranslation: The pavement is slippery, watch out.
+  hint: (for pedestrians)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-261
+  level: A2
+  frequencyRank: 261
+  situation: daily-routine
+  cardType: recognition
+  prompt: pilnować
+  answer: to look after
+  explanation: Takes the genitive.
+  lemma: pilnować
+  target: pilnować
+  sentence: Kto będzie pilnować dzieci?
+  sentenceTranslation: Who will look after the children?
+  acceptedAnswers:
+    - to watch over
+    - to keep an eye on
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a2-262
+  level: A2
+  frequencyRank: 262
+  situation: food-dining
+  cardType: cloze
+  prompt: Na twoje urodziny ___ tort czekoladowy.
+  answer: upiekłam
+  explanation: A man says upiekłem. The infinitive is upiec.
+  lemma: upiec
+  target: upiekłam
+  sentence: Na twoje urodziny upiekłam tort czekoladowy.
+  sentenceTranslation: I baked a chocolate cake for your birthday.
+  acceptedAnswers:
+    - upiekłem
+  hint: (I baked)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - first-person
+    - feminine
+- id: polish-a2-263
+  level: A2
+  frequencyRank: 263
+  situation: daily-routine
+  cardType: production
+  prompt: flower
+  answer: kwiat
+  explanation: The plural is kwiaty. Give an odd number in a bouquet.
+  lemma: kwiat
+  target: kwiat
+  sentence: Ten kwiat pięknie pachnie.
+  sentenceTranslation: This flower smells lovely.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-264
+  level: A2
+  frequencyRank: 264
+  situation: opinions
+  cardType: recognition
+  prompt: mam nadzieję
+  answer: I hope
+  explanation: Literally I have hope. Followed by że and a clause.
+  lemma: mam nadzieję
+  target: mam nadzieję
+  sentence: Mam nadzieję, że jutro nie będzie padać.
+  sentenceTranslation: I hope it won't rain tomorrow.
+  grammarTags:
+    - phrase
+- id: polish-a2-265
+  level: A2
+  frequencyRank: 265
+  situation: time-numbers
+  cardType: cloze
+  prompt: Razem ___ cały tydzień nad jeziorem.
+  answer: spędziliśmy
+  explanation: Spędzić is for time. Money uses wydać.
+  lemma: spędzić
+  target: spędziliśmy
+  sentence: Razem spędziliśmy cały tydzień nad jeziorem.
+  sentenceTranslation: We spent the whole week at the lake together.
+  acceptedAnswers:
+    - spędziłyśmy
+  hint: (we spent)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - first-person
+    - plural
+- id: polish-a2-266
+  level: A2
+  frequencyRank: 266
+  situation: work-study
+  cardType: recognition
+  prompt: kariera
+  answer: career
+  explanation: To make a career is zrobić karierę.
+  lemma: kariera
+  target: kariera
+  sentence: Kariera nie jest dla mnie najważniejsza.
+  sentenceTranslation: Career is not the most important thing for me.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-267
+  level: A2
+  frequencyRank: 267
+  situation: health-help
+  cardType: production
+  prompt: heart
+  answer: serce
+  explanation: To take something to heart is brać coś do serca.
+  lemma: serce
+  target: serce
+  sentence: Dziadek ma chore serce.
+  sentenceTranslation: Grandpa has a bad heart.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-268
+  level: A2
+  frequencyRank: 268
+  situation: travel
+  cardType: cloze
+  prompt: Proszę, ___, tu bawią się dzieci!
+  answer: zwolnij
+  explanation: Imperative of zwolnić, which also means to fire someone.
+  lemma: zwolnić
+  target: zwolnij
+  sentence: Proszę, zwolnij, tu bawią się dzieci!
+  sentenceTranslation: Please slow down, children are playing here!
+  hint: (slow down)
+  grammarTags:
+    - verb
+    - perfective
+    - imperative
+    - second-person
+- id: polish-a2-269
+  level: A2
+  frequencyRank: 269
+  situation: shopping
+  cardType: recognition
+  prompt: skarpetki
+  answer: socks
+  explanation: One sock is skarpetka. Tights are rajstopy.
+  lemma: skarpetki
+  target: skarpetki
+  sentence: Te skarpetki mają dziury.
+  sentenceTranslation: These socks have holes.
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a2-270
+  level: A2
+  frequencyRank: 270
+  situation: connectors
+  cardType: production
+  prompt: especially
+  answer: zwłaszcza
+  explanation: Szczególnie means the same.
+  lemma: zwłaszcza
+  target: zwłaszcza
+  sentence: Lubię owoce, zwłaszcza truskawki.
+  sentenceTranslation: I like fruit, especially strawberries.
+  acceptedAnswers:
+    - szczególnie
+  grammarTags:
+    - adverb
+- id: polish-a2-271
+  level: A2
+  frequencyRank: 271
+  situation: travel
+  cardType: recognition
+  prompt: po drodze
+  answer: on the way
+  explanation: Literally along the road.
+  lemma: po drodze
+  target: po drodze
+  sentence: Po drodze kupimy coś do picia.
+  sentenceTranslation: On the way we'll buy something to drink.
+  acceptedAnswers:
+    - along the way
+  grammarTags:
+    - phrase
+- id: polish-a2-272
+  level: A2
+  frequencyRank: 272
+  situation: daily-routine
+  cardType: cloze
+  prompt: Trzeba ___ pokój dla gości.
+  answer: przygotować
+  explanation: Perfective. The imperfective is przygotowywać.
+  lemma: przygotować
+  target: przygotować
+  sentence: Trzeba przygotować pokój dla gości.
+  sentenceTranslation: We need to prepare a room for the guests.
+  acceptedAnswers:
+    - uszykować
+  hint: (prepare)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-273
+  level: A2
+  frequencyRank: 273
+  situation: food-dining
+  cardType: production
+  prompt: strawberry
+  answer: truskawka
+  explanation: The plural is truskawki. The season is June.
+  lemma: truskawka
+  target: truskawka
+  sentence: Ta truskawka jest jeszcze zielona.
+  sentenceTranslation: This strawberry is still green.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-274
+  level: A2
+  frequencyRank: 274
+  situation: health-help
+  cardType: recognition
+  prompt: skutek uboczny
+  answer: side effect
+  explanation: The plural is skutki uboczne.
+  lemma: skutek uboczny
+  target: skutek uboczny
+  sentence: Czy ten lek ma jakiś skutek uboczny?
+  sentenceTranslation: Does this medicine have any side effect?
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-275
+  level: A2
+  frequencyRank: 275
+  situation: work-study
+  cardType: cloze
+  prompt: Firma chce ___ dwóch programistów.
+  answer: zatrudnić
+  explanation: The opposite is zwolnić, to dismiss.
+  lemma: zatrudnić
+  target: zatrudnić
+  sentence: Firma chce zatrudnić dwóch programistów.
+  sentenceTranslation: The company wants to hire two programmers.
+  hint: (hire)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-276
+  level: A2
+  frequencyRank: 276
+  situation: greetings
+  cardType: recognition
+  prompt: proszę wejść
+  answer: please come in
+  explanation: Formal and polite. To a friend say wejdź.
+  lemma: proszę wejść
+  target: proszę wejść
+  sentence: Proszę wejść, drzwi są otwarte.
+  sentenceTranslation: Please come in, the door is open.
+  grammarTags:
+    - phrase
+- id: polish-a2-277
+  level: A2
+  frequencyRank: 277
+  situation: shopping
+  cardType: production
+  prompt: ring
+  answer: pierścionek
+  explanation: A wedding ring is obrączka.
+  lemma: pierścionek
+  target: pierścionek
+  sentence: Ten pierścionek należał do babci.
+  sentenceTranslation: This ring belonged to grandma.
+  hint: (jewellery with a stone)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-278
+  level: A2
+  frequencyRank: 278
+  situation: opinions
+  cardType: cloze
+  prompt: Przepraszam, ale czuję się dzisiaj ___.
+  answer: okropnie
+  explanation: Adverb of okropny. Feelings use adverbs after czuć się.
+  lemma: okropnie
+  target: okropnie
+  sentence: Przepraszam, ale czuję się dzisiaj okropnie.
+  sentenceTranslation: Sorry, but I feel terrible today.
+  acceptedAnswers:
+    - strasznie
+    - fatalnie
+  hint: (terribly)
+  grammarTags:
+    - adverb
+- id: polish-a2-279
+  level: A2
+  frequencyRank: 279
+  situation: time-numbers
+  cardType: recognition
+  prompt: dopiero
+  answer: only
+  explanation: Signals something is earlier or later than expected.
+  lemma: dopiero
+  target: dopiero
+  sentence: Jest dopiero szósta, śpij dalej.
+  sentenceTranslation: It's only six, keep sleeping.
+  acceptedAnswers:
+    - not until
+    - just
+  grammarTags:
+    - adverb
+- id: polish-a2-280
+  level: A2
+  frequencyRank: 280
+  situation: connectors
+  cardType: cloze
+  prompt: Sklep jest zamknięty, ___ wracamy do domu.
+  answer: zatem
+  explanation: Slightly formal synonym of więc.
+  lemma: zatem
+  target: zatem
+  sentence: Sklep jest zamknięty, zatem wracamy do domu.
+  sentenceTranslation: The shop is closed, therefore we're going home.
+  acceptedAnswers:
+    - więc
+    - dlatego
+  hint: (therefore)
+  grammarTags:
+    - conjunction
+- id: polish-a2-281
+  level: A2
+  frequencyRank: 281
+  situation: daily-routine
+  cardType: recognition
+  prompt: bałagan
+  answer: mess
+  explanation: To make a mess is robić bałagan or nabałaganić.
+  lemma: bałagan
+  target: bałagan
+  sentence: W twoim pokoju jest straszny bałagan.
+  sentenceTranslation: There is a terrible mess in your room.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-282
+  level: A2
+  frequencyRank: 282
+  situation: travel
+  cardType: production
+  prompt: lake
+  answer: jezioro
+  explanation: At the lake is nad jeziorem.
+  lemma: jezioro
+  target: jezioro
+  sentence: To jezioro jest głębokie i czyste.
+  sentenceTranslation: This lake is deep and clean.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-283
+  level: A2
+  frequencyRank: 283
+  situation: food-dining
+  cardType: cloze
+  prompt: Musisz ___ tych pierogów z serem.
+  answer: spróbować
+  explanation: About tasting it takes the genitive.
+  lemma: spróbować
+  target: spróbować
+  sentence: Musisz spróbować tych pierogów z serem.
+  sentenceTranslation: You must try these pierogi with cheese.
+  acceptedAnswers:
+    - skosztować
+  hint: (try)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-284
+  level: A2
+  frequencyRank: 284
+  situation: health-help
+  cardType: recognition
+  prompt: pielęgniarka
+  answer: nurse
+  explanation: A male nurse is pielęgniarz.
+  lemma: pielęgniarka
+  target: pielęgniarka
+  sentence: Pielęgniarka zmierzyła mi temperaturę.
+  sentenceTranslation: The nurse took my temperature.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-285
+  level: A2
+  frequencyRank: 285
+  situation: work-study
+  cardType: cloze
+  prompt: Mamo, ___ egzamin na prawo jazdy!
+  answer: zdałem
+  explanation: A woman says zdałam. Zdawać is only taking the exam.
+  lemma: zdać
+  target: zdałem
+  sentence: Mamo, zdałem egzamin na prawo jazdy!
+  sentenceTranslation: Mum, I passed my driving test!
+  acceptedAnswers:
+    - zdałam
+  hint: (I passed)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - first-person
+    - masculine
+- id: polish-a2-286
+  level: A2
+  frequencyRank: 286
+  situation: connectors
+  cardType: recognition
+  prompt: to znaczy
+  answer: that is
+  explanation: Used for clarifying. In writing it is shortened to tzn.
+  lemma: to znaczy
+  target: to znaczy
+  sentence: Wracam w środę, to znaczy jutro.
+  sentenceTranslation: I'm back on Wednesday, that is, tomorrow.
+  acceptedAnswers:
+    - I mean
+    - that means
+  grammarTags:
+    - phrase
+- id: polish-a2-287
+  level: A2
+  frequencyRank: 287
+  situation: daily-routine
+  cardType: production
+  prompt: clock
+  answer: zegar
+  explanation: A wrist watch is zegarek.
+  lemma: zegar
+  target: zegar
+  sentence: Stary zegar w salonie stoi.
+  sentenceTranslation: The old clock in the living room has stopped.
+  hint: (on a wall or tower)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-288
+  level: A2
+  frequencyRank: 288
+  situation: shopping
+  cardType: cloze
+  prompt: Ta szafa nie może ___ w pokoju.
+  answer: zmieścić się
+  explanation: About physical space. Clothes that suit you use pasować.
+  lemma: zmieścić się
+  target: zmieścić się
+  sentence: Ta szafa nie może zmieścić się w pokoju.
+  sentenceTranslation: This wardrobe can't fit in the room.
+  hint: (fit)
+  grammarTags:
+    - verb
+    - perfective
+    - reflexive
+    - infinitive
+- id: polish-a2-289
+  level: A2
+  frequencyRank: 289
+  situation: time-numbers
+  cardType: recognition
+  prompt: pod koniec
+  answer: towards the end
+  explanation: Takes the genitive.
+  lemma: pod koniec
+  target: pod koniec
+  sentence: Pod koniec filmu wszyscy płakali.
+  sentenceTranslation: Towards the end of the film everyone was crying.
+  acceptedAnswers:
+    - at the end
+  grammarTags:
+    - preposition
+    - genitive
+- id: polish-a2-290
+  level: A2
+  frequencyRank: 290
+  situation: opinions
+  cardType: production
+  prompt: stupid
+  answer: głupi
+  explanation: Rude about people, common about ideas and mistakes.
+  lemma: głupi
+  target: głupi
+  sentence: To był bardzo głupi błąd.
+  sentenceTranslation: That was a very stupid mistake.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-291
+  level: A2
+  frequencyRank: 291
+  situation: travel
+  cardType: recognition
+  prompt: wsiąść
+  answer: to get on
+  explanation: Do plus genitive for the vehicle.
+  lemma: wsiąść
+  target: wsiąść
+  sentence: Proszę szybko wsiąść do autobusu.
+  sentenceTranslation: Please get on the bus quickly.
+  acceptedAnswers:
+    - to get in
+    - to board
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-292
+  level: A2
+  frequencyRank: 292
+  situation: daily-routine
+  cardType: cloze
+  prompt: Kochanie, ___ drzwi na klucz?
+  answer: zamknąłeś
+  explanation: A woman is asked zamknęłaś. Zamknąć is to close.
+  lemma: zamknąć
+  target: zamknąłeś
+  sentence: Kochanie, zamknąłeś drzwi na klucz?
+  sentenceTranslation: Darling, did you lock the door?
+  acceptedAnswers:
+    - zamknęłaś
+  hint: (did you lock)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - second-person
+    - masculine
+- id: polish-a2-293
+  level: A2
+  frequencyRank: 293
+  situation: food-dining
+  cardType: production
+  prompt: cucumber
+  answer: ogórek
+  explanation: Pickled ones are ogórki kiszone.
+  lemma: ogórek
+  target: ogórek
+  sentence: Do sałatki potrzebny jest ogórek.
+  sentenceTranslation: A cucumber is needed for the salad.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-294
+  level: A2
+  frequencyRank: 294
+  situation: health-help
+  cardType: recognition
+  prompt: choroba
+  answer: illness
+  explanation: From chory, ill.
+  lemma: choroba
+  target: choroba
+  sentence: To rzadka, ale lekka choroba.
+  sentenceTranslation: It's a rare but mild illness.
+  acceptedAnswers:
+    - disease
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-295
+  level: A2
+  frequencyRank: 295
+  situation: opinions
+  cardType: cloze
+  prompt: Wrócę przed północą, ___ ci.
+  answer: obiecuję
+  explanation: First person of obiecywać. The person is in the dative.
+  lemma: obiecywać
+  target: obiecuję
+  sentence: Wrócę przed północą, obiecuję ci.
+  sentenceTranslation: I'll be back before midnight, I promise you.
+  acceptedAnswers:
+    - przyrzekam
+  hint: (I promise)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a2-296
+  level: A2
+  frequencyRank: 296
+  situation: work-study
+  cardType: recognition
+  prompt: urlop
+  answer: leave
+  explanation: Paid time off from a job. On leave is na urlopie.
+  lemma: urlop
+  target: urlop
+  sentence: Mój urlop zaczyna się w poniedziałek.
+  sentenceTranslation: My leave starts on Monday.
+  acceptedAnswers:
+    - holiday
+    - vacation
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-297
+  level: A2
+  frequencyRank: 297
+  situation: daily-routine
+  cardType: production
+  prompt: wardrobe
+  answer: szafa
+  explanation: A small cupboard is szafka.
+  lemma: szafa
+  target: szafa
+  sentence: Nasza szafa jest pełna ubrań.
+  sentenceTranslation: Our wardrobe is full of clothes.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-298
+  level: A2
+  frequencyRank: 298
+  situation: time-numbers
+  cardType: cloze
+  prompt: Znamy się ___, jeszcze ze szkoły.
+  answer: od dawna
+  explanation: Used with the present tense for ongoing situations.
+  lemma: od dawna
+  target: od dawna
+  sentence: Znamy się od dawna, jeszcze ze szkoły.
+  sentenceTranslation: We've known each other for a long time, since school.
+  acceptedAnswers:
+    - od lat
+  hint: (for a long time)
+  grammarTags:
+    - phrase
+- id: polish-a2-299
+  level: A2
+  frequencyRank: 299
+  situation: connectors
+  cardType: recognition
+  prompt: prawie
+  answer: almost
+  explanation: Placed before the word it modifies.
+  lemma: prawie
+  target: prawie
+  sentence: Prawie wszyscy już poszli do domu.
+  sentenceTranslation: Almost everyone has already gone home.
+  acceptedAnswers:
+    - nearly
+  grammarTags:
+    - adverb
+- id: polish-a2-300
+  level: A2
+  frequencyRank: 300
+  situation: shopping
+  cardType: cloze
+  prompt: Kupiliśmy telewizor ___.
+  answer: na raty
+  explanation: Rata is one instalment. The opposite is paying za gotówkę.
+  lemma: na raty
+  target: na raty
+  sentence: Kupiliśmy telewizor na raty.
+  sentenceTranslation: We bought the TV in instalments.
+  hint: (in instalments)
+  grammarTags:
+    - phrase
+- id: polish-a2-301
+  level: A2
+  frequencyRank: 301
+  situation: travel
+  cardType: recognition
+  prompt: bagażnik
+  answer: boot
+  explanation: From bagaż. The bonnet of a car is maska.
+  lemma: bagażnik
+  target: bagażnik
+  sentence: Bagażnik jest już całkiem pełny.
+  sentenceTranslation: The boot is already completely full.
+  acceptedAnswers:
+    - trunk
+    - luggage rack
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-302
+  level: A2
+  frequencyRank: 302
+  situation: daily-routine
+  cardType: production
+  prompt: dream
+  answer: sen
+  explanation: Also means sleep. The plural is sny.
+  lemma: sen
+  target: sen
+  sentence: To był tylko zły sen.
+  sentenceTranslation: It was only a bad dream.
+  hint: (at night)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-303
+  level: A2
+  frequencyRank: 303
+  situation: food-dining
+  cardType: cloze
+  prompt: Możesz ___ chleb na kolację?
+  answer: pokroić
+  explanation: Perfective. The imperfective is kroić.
+  lemma: pokroić
+  target: pokroić
+  sentence: Możesz pokroić chleb na kolację?
+  sentenceTranslation: Can you slice the bread for supper?
+  acceptedAnswers:
+    - ukroić
+  hint: (slice)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-304
+  level: A2
+  frequencyRank: 304
+  situation: greetings
+  cardType: recognition
+  prompt: tęsknię za tobą
+  answer: I miss you
+  explanation: Tęsknić za takes the instrumental.
+  lemma: tęsknię za tobą
+  target: tęsknię za tobą
+  sentence: Wracaj szybko, bardzo tęsknię za tobą.
+  sentenceTranslation: Come back soon, I miss you very much.
+  grammarTags:
+    - phrase
+- id: polish-a2-305
+  level: A2
+  frequencyRank: 305
+  situation: health-help
+  cardType: cloze
+  prompt: Mój syn ___ rękę na boisku.
+  answer: złamał
+  explanation: Used for bones, sticks and rules. Machines use zepsuć.
+  lemma: złamać
+  target: złamał
+  sentence: Mój syn złamał rękę na boisku.
+  sentenceTranslation: My son broke his arm on the playing field.
+  hint: (broke)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - third-person
+    - masculine
+- id: polish-a2-306
+  level: A2
+  frequencyRank: 306
+  situation: work-study
+  cardType: recognition
+  prompt: ogłoszenie
+  answer: advertisement
+  explanation: A small notice. A commercial is reklama.
+  lemma: ogłoszenie
+  target: ogłoszenie
+  sentence: Ogłoszenie o pracę jest w internecie.
+  sentenceTranslation: The job advertisement is online.
+  acceptedAnswers:
+    - notice
+    - announcement
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-307
+  level: A2
+  frequencyRank: 307
+  situation: opinions
+  cardType: production
+  prompt: sincere
+  answer: szczery
+  explanation: Says what one really thinks.
+  lemma: szczery
+  target: szczery
+  sentence: On jest zawsze szczery ze mną.
+  sentenceTranslation: He is always sincere with me.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-308
+  level: A2
+  frequencyRank: 308
+  situation: shopping
+  cardType: cloze
+  prompt: Nasza stara pralka znowu ___ wczoraj.
+  answer: zepsuła się
+  explanation: Feminine past agreeing with pralka. The infinitive is zepsuć się.
+  lemma: zepsuć się
+  target: zepsuła się
+  sentence: Nasza stara pralka znowu zepsuła się wczoraj.
+  sentenceTranslation: Our old washing machine broke down again yesterday.
+  hint: (broke down)
+  grammarTags:
+    - verb
+    - perfective
+    - reflexive
+    - past
+    - third-person
+    - feminine
+- id: polish-a2-309
+  level: A2
+  frequencyRank: 309
+  situation: time-numbers
+  cardType: recognition
+  prompt: na zawsze
+  answer: forever
+  explanation: Zawsze is always and na zawsze is for all time.
+  lemma: na zawsze
+  target: na zawsze
+  sentence: Chcę zostać tutaj na zawsze.
+  sentenceTranslation: I want to stay here forever.
+  acceptedAnswers:
+    - for good
+  grammarTags:
+    - phrase
+- id: polish-a2-310
+  level: A2
+  frequencyRank: 310
+  situation: travel
+  cardType: production
+  prompt: safe
+  answer: bezpieczny
+  explanation: The opposite is niebezpieczny.
+  lemma: bezpieczny
+  target: bezpieczny
+  sentence: Czy ten teren jest bezpieczny?
+  sentenceTranslation: Is this area safe?
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-311
+  level: A2
+  frequencyRank: 311
+  situation: daily-routine
+  cardType: recognition
+  prompt: gasić
+  answer: to turn off
+  explanation: For lights and fires. The perfective is zgasić.
+  lemma: gasić
+  target: gasić
+  sentence: Nie musisz gasić światła w korytarzu.
+  sentenceTranslation: You don't have to turn off the light in the hall.
+  acceptedAnswers:
+    - to put out
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a2-312
+  level: A2
+  frequencyRank: 312
+  situation: connectors
+  cardType: cloze
+  prompt: ___ obiadu nie rozmawiamy przez telefon.
+  answer: Podczas
+  explanation: Takes the genitive. W czasie means the same.
+  lemma: podczas
+  target: Podczas
+  sentence: Podczas obiadu nie rozmawiamy przez telefon.
+  sentenceTranslation: During lunch we don't talk on the phone.
+  acceptedAnswers:
+    - w czasie
+    - w trakcie
+  hint: (during)
+  grammarTags:
+    - preposition
+    - genitive
+- id: polish-a2-313
+  level: A2
+  frequencyRank: 313
+  situation: food-dining
+  cardType: production
+  prompt: starter
+  answer: przystawka
+  explanation: The first small dish of a meal.
+  lemma: przystawka
+  target: przystawka
+  sentence: Ta przystawka jest dla dwóch osób.
+  sentenceTranslation: This starter is for two people.
+  hint: (first course)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-314
+  level: A2
+  frequencyRank: 314
+  situation: health-help
+  cardType: recognition
+  prompt: plaster
+  answer: band-aid
+  explanation: Adhesive bandage for small cuts. Also a slice, as in plaster szynki.
+  lemma: plaster
+  target: plaster
+  sentence: Masz może jakiś plaster?
+  sentenceTranslation: Do you have a band-aid by any chance?
+  acceptedAnswers:
+    - adhesive bandage
+    - slice
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-315
+  level: A2
+  frequencyRank: 315
+  situation: daily-routine
+  cardType: cloze
+  prompt: Dźwięk dzwonka ___ nam rozmowę.
+  answer: przerwał
+  explanation: Perfective past of przerwać. The person affected is in the dative.
+  lemma: przerwać
+  target: przerwał
+  sentence: Dźwięk dzwonka przerwał nam rozmowę.
+  sentenceTranslation: The sound of the doorbell interrupted our conversation.
+  hint: (interrupted)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - third-person
+    - masculine
+- id: polish-a2-316
+  level: A2
+  frequencyRank: 316
+  situation: work-study
+  cardType: recognition
+  prompt: umiejętność
+  answer: skill
+  explanation: From umieć. The plural is umiejętności.
+  lemma: umiejętność
+  target: umiejętność
+  sentence: To bardzo przydatna umiejętność.
+  sentenceTranslation: This is a very useful skill.
+  acceptedAnswers:
+    - ability
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-317
+  level: A2
+  frequencyRank: 317
+  situation: shopping
+  cardType: production
+  prompt: pocket
+  answer: kieszeń
+  explanation: Feminine although it ends in a consonant.
+  lemma: kieszeń
+  target: kieszeń
+  sentence: Ta kieszeń jest dziurawa.
+  sentenceTranslation: This pocket has a hole in it.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-318
+  level: A2
+  frequencyRank: 318
+  situation: travel
+  cardType: cloze
+  prompt: W tym lesie łatwo ___.
+  answer: zabłądzić
+  explanation: To lose one's way. Zgubić się means the same.
+  lemma: zabłądzić
+  target: zabłądzić
+  sentence: W tym lesie łatwo zabłądzić.
+  sentenceTranslation: It's easy to get lost in this forest.
+  acceptedAnswers:
+    - się zgubić
+  hint: (get lost)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-319
+  level: A2
+  frequencyRank: 319
+  situation: opinions
+  cardType: recognition
+  prompt: zdanie
+  answer: opinion
+  explanation: Zmienić zdanie is change one's mind. It also means a sentence.
+  lemma: zdanie
+  target: zdanie
+  sentence: Zmieniłam zdanie, jednak idę z wami.
+  sentenceTranslation: I changed my mind, I'm coming with you after all.
+  acceptedAnswers:
+    - sentence
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-320
+  level: A2
+  frequencyRank: 320
+  situation: time-numbers
+  cardType: production
+  prompt: public holiday
+  answer: święto
+  explanation: The plural święta often means Christmas or Easter.
+  lemma: święto
+  target: święto
+  sentence: Jutro jest święto, nie pracujemy.
+  sentenceTranslation: Tomorrow is a public holiday, we're not working.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-321
+  level: A2
+  frequencyRank: 321
+  situation: daily-routine
+  cardType: recognition
+  prompt: zasnąć
+  answer: to fall asleep
+  explanation: I fell asleep is zasnąłem or zasnęłam.
+  lemma: zasnąć
+  target: zasnąć
+  sentence: Dziecko nie może zasnąć bez misia.
+  sentenceTranslation: The child can't fall asleep without his teddy bear.
+  acceptedAnswers:
+    - fall asleep
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-322
+  level: A2
+  frequencyRank: 322
+  situation: food-dining
+  cardType: cloze
+  prompt: Zostawmy kelnerce duży ___.
+  answer: napiwek
+  explanation: About ten percent is common in Polish restaurants.
+  lemma: napiwek
+  target: napiwek
+  sentence: Zostawmy kelnerce duży napiwek.
+  sentenceTranslation: Let's leave the waitress a big tip.
+  hint: (tip)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - accusative
+- id: polish-a2-323
+  level: A2
+  frequencyRank: 323
+  situation: travel
+  cardType: production
+  prompt: forest
+  answer: las
+  explanation: In the forest is w lesie.
+  lemma: las
+  target: las
+  sentence: Za wsią zaczyna się las.
+  sentenceTranslation: The forest begins beyond the village.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-324
+  level: A2
+  frequencyRank: 324
+  situation: connectors
+  cardType: recognition
+  prompt: według
+  answer: according to
+  explanation: Takes the genitive. Według mnie means in my view.
+  lemma: według
+  target: według
+  sentence: Według mapy jesteśmy już blisko.
+  sentenceTranslation: According to the map we're close now.
+  grammarTags:
+    - preposition
+    - genitive
+- id: polish-a2-325
+  level: A2
+  frequencyRank: 325
+  situation: health-help
+  cardType: cloze
+  prompt: Chcę ___ dziecko przeciwko grypie.
+  answer: zaszczepić
+  explanation: A vaccine is szczepionka.
+  lemma: zaszczepić
+  target: zaszczepić
+  sentence: Chcę zaszczepić dziecko przeciwko grypie.
+  sentenceTranslation: I want to vaccinate my child against flu.
+  hint: (vaccinate)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-326
+  level: A2
+  frequencyRank: 326
+  situation: work-study
+  cardType: recognition
+  prompt: narada
+  answer: staff meeting
+  explanation: A working meeting. Zebranie is a wider synonym.
+  lemma: narada
+  target: narada
+  sentence: Dzisiejsza narada była krótka.
+  sentenceTranslation: Today's staff meeting was short.
+  acceptedAnswers:
+    - meeting
+    - briefing
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-327
+  level: A2
+  frequencyRank: 327
+  situation: daily-routine
+  cardType: production
+  prompt: knife
+  answer: nóż
+  explanation: The plural is noże.
+  lemma: nóż
+  target: nóż
+  sentence: Ten nóż jest bardzo ostry.
+  sentenceTranslation: This knife is very sharp.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-328
+  level: A2
+  frequencyRank: 328
+  situation: greetings
+  cardType: cloze
+  prompt: Chciałabym się ___ z nową sąsiadką.
+  answer: zaprzyjaźnić
+  explanation: Reflexive verb. Z plus instrumental names the new friend.
+  lemma: zaprzyjaźnić się
+  target: zaprzyjaźnić
+  sentence: Chciałabym się zaprzyjaźnić z nową sąsiadką.
+  sentenceTranslation: I'd like to make friends with the new neighbour.
+  hint: (make friends)
+  grammarTags:
+    - verb
+    - perfective
+    - reflexive
+    - infinitive
+- id: polish-a2-329
+  level: A2
+  frequencyRank: 329
+  situation: shopping
+  cardType: recognition
+  prompt: używany
+  answer: used
+  explanation: The opposite is nowy.
+  lemma: używany
+  target: używany
+  sentence: Kupiłem używany samochód od sąsiada.
+  sentenceTranslation: I bought a used car from a neighbour.
+  acceptedAnswers:
+    - second-hand
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-330
+  level: A2
+  frequencyRank: 330
+  situation: opinions
+  cardType: production
+  prompt: incredible
+  answer: niesamowity
+  explanation: Very common in speech for strong praise.
+  lemma: niesamowity
+  target: niesamowity
+  sentence: Widok z góry był niesamowity.
+  sentenceTranslation: The view from the top was incredible.
+  acceptedAnswers:
+    - niewiarygodny
+    - nieprawdopodobny
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-331
+  level: A2
+  frequencyRank: 331
+  situation: travel
+  cardType: recognition
+  prompt: objazd
+  answer: detour
+  explanation: Often seen on yellow road signs.
+  lemma: objazd
+  target: objazd
+  sentence: Droga zamknięta, objazd przez las.
+  sentenceTranslation: Road closed, detour through the forest.
+  acceptedAnswers:
+    - diversion
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-332
+  level: A2
+  frequencyRank: 332
+  situation: daily-routine
+  cardType: cloze
+  prompt: W przyszłym miesiącu ___ do Wrocławia.
+  answer: przeprowadzamy się
+  explanation: The present can express a planned future.
+  lemma: przeprowadzać się
+  target: przeprowadzamy się
+  sentence: W przyszłym miesiącu przeprowadzamy się do Wrocławia.
+  sentenceTranslation: Next month we are moving to Wrocław.
+  hint: (we are moving)
+  grammarTags:
+    - verb
+    - imperfective
+    - reflexive
+    - present
+    - first-person
+    - plural
+- id: polish-a2-333
+  level: A2
+  frequencyRank: 333
+  situation: food-dining
+  cardType: production
+  prompt: pork
+  answer: wieprzowina
+  explanation: Beef is wołowina.
+  lemma: wieprzowina
+  target: wieprzowina
+  sentence: Czy to jest wieprzowina czy kurczak?
+  sentenceTranslation: Is this pork or chicken?
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-334
+  level: A2
+  frequencyRank: 334
+  situation: health-help
+  cardType: recognition
+  prompt: maść
+  answer: ointment
+  explanation: A cosmetic cream is krem.
+  lemma: maść
+  target: maść
+  sentence: Ta maść pomaga na ból pleców.
+  sentenceTranslation: This ointment helps with back pain.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-335
+  level: A2
+  frequencyRank: 335
+  situation: time-numbers
+  cardType: cloze
+  prompt: Co ___ czytałeś ciekawego?
+  answer: ostatnio
+  explanation: Means lately, or the last time.
+  lemma: ostatnio
+  target: ostatnio
+  sentence: Co ostatnio czytałeś ciekawego?
+  sentenceTranslation: What have you read recently that was interesting?
+  acceptedAnswers:
+    - niedawno
+  hint: (recently)
+  grammarTags:
+    - adverb
+- id: polish-a2-336
+  level: A2
+  frequencyRank: 336
+  situation: connectors
+  cardType: recognition
+  prompt: na wszelki wypadek
+  answer: just in case
+  explanation: Literally for every accident.
+  lemma: na wszelki wypadek
+  target: na wszelki wypadek
+  sentence: Weź parasol na wszelki wypadek.
+  sentenceTranslation: Take an umbrella just in case.
+  grammarTags:
+    - phrase
+- id: polish-a2-337
+  level: A2
+  frequencyRank: 337
+  situation: work-study
+  cardType: production
+  prompt: judge
+  answer: sędzia
+  explanation: Also a sports referee. Masculine although it ends in a.
+  lemma: sędzia
+  target: sędzia
+  sentence: Sędzia zadał świadkowi trzy pytania.
+  sentenceTranslation: The judge asked the witness three questions.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-338
+  level: A2
+  frequencyRank: 338
+  situation: shopping
+  cardType: cloze
+  prompt: Chcesz ___ swój plecak na mój?
+  answer: zamienić
+  explanation: Zamienić na plus accusative means swap for.
+  lemma: zamienić
+  target: zamienić
+  sentence: Chcesz zamienić swój plecak na mój?
+  sentenceTranslation: Do you want to swap your backpack for mine?
+  acceptedAnswers:
+    - wymienić
+  hint: (swap)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-339
+  level: A2
+  frequencyRank: 339
+  situation: opinions
+  cardType: recognition
+  prompt: przesadzać
+  answer: to exaggerate
+  explanation: Nie przesadzaj is a common reply meaning come on.
+  lemma: przesadzać
+  target: przesadzać
+  sentence: Nie musisz tak przesadzać, to drobiazg.
+  sentenceTranslation: You don't need to exaggerate like that, it's a trifle.
+  acceptedAnswers:
+    - to overdo it
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a2-340
+  level: A2
+  frequencyRank: 340
+  situation: daily-routine
+  cardType: cloze
+  prompt: Muszę ___ dzieci z przedszkola.
+  answer: odebrać
+  explanation: Also to answer a phone call.
+  lemma: odebrać
+  target: odebrać
+  sentence: Muszę odebrać dzieci z przedszkola.
+  sentenceTranslation: I have to pick up the children from nursery.
+  hint: (pick up)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-341
+  level: A2
+  frequencyRank: 341
+  situation: travel
+  cardType: recognition
+  prompt: wieś
+  answer: village
+  explanation: In the countryside is na wsi.
+  lemma: wieś
+  target: wieś
+  sentence: Ta wieś ma tylko stu mieszkańców.
+  sentenceTranslation: This village has only a hundred inhabitants.
+  acceptedAnswers:
+    - countryside
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-342
+  level: A2
+  frequencyRank: 342
+  situation: health-help
+  cardType: production
+  prompt: knee
+  answer: kolano
+  explanation: The plural is kolana.
+  lemma: kolano
+  target: kolano
+  sentence: Po bieganiu boli mnie kolano.
+  sentenceTranslation: My knee hurts after running.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-343
+  level: A2
+  frequencyRank: 343
+  situation: food-dining
+  cardType: cloze
+  prompt: Dziękuję, ___ i nie chcę deseru.
+  answer: najadłem się
+  explanation: Literally I have eaten my fill. A woman says najadłam się.
+  lemma: najeść się
+  target: najadłem się
+  sentence: Dziękuję, najadłem się i nie chcę deseru.
+  sentenceTranslation: Thank you, I am full and don't want dessert.
+  acceptedAnswers:
+    - najadłam się
+  hint: (am full)
+  grammarTags:
+    - verb
+    - perfective
+    - reflexive
+    - past
+    - first-person
+    - masculine
+- id: polish-a2-344
+  level: A2
+  frequencyRank: 344
+  situation: work-study
+  cardType: recognition
+  prompt: zebranie
+  answer: meeting
+  explanation: A formal group meeting at school or work.
+  lemma: zebranie
+  target: zebranie
+  sentence: Zebranie rodziców jest w czwartek.
+  sentenceTranslation: The parents' meeting is on Thursday.
+  acceptedAnswers:
+    - assembly
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-345
+  level: A2
+  frequencyRank: 345
+  situation: opinions
+  cardType: cloze
+  prompt: Ta gra już mnie ___.
+  answer: nudzi
+  explanation: The bored person is in the accusative.
+  lemma: nudzić
+  target: nudzi
+  sentence: Ta gra już mnie nudzi.
+  sentenceTranslation: This game bores me now.
+  hint: (bores)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+- id: polish-a2-346
+  level: A2
+  frequencyRank: 346
+  situation: daily-routine
+  cardType: recognition
+  prompt: wieszak
+  answer: hanger
+  explanation: Both a clothes hanger and a hook or stand.
+  lemma: wieszak
+  target: wieszak
+  sentence: Potrzebny mi wieszak na płaszcz.
+  sentenceTranslation: I need a hanger for my coat.
+  acceptedAnswers:
+    - coat hook
+    - coat rack
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-347
+  level: A2
+  frequencyRank: 347
+  situation: time-numbers
+  cardType: production
+  prompt: moment
+  answer: chwila
+  explanation: Chwileczkę means just a moment.
+  lemma: chwila
+  target: chwila
+  sentence: To była piękna chwila.
+  sentenceTranslation: It was a beautiful moment.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-348
+  level: A2
+  frequencyRank: 348
+  situation: connectors
+  cardType: cloze
+  prompt: Pójdziemy na plażę, ___ będzie padać.
+  answer: chyba że
+  explanation: Introduces an exception to the plan.
+  lemma: chyba że
+  target: chyba że
+  sentence: Pójdziemy na plażę, chyba że będzie padać.
+  sentenceTranslation: We'll go to the beach unless it rains.
+  hint: (unless)
+  grammarTags:
+    - conjunction
+- id: polish-a2-349
+  level: A2
+  frequencyRank: 349
+  situation: shopping
+  cardType: recognition
+  prompt: wyprzedaż
+  answer: sale
+  explanation: Feminine noun. On sale is na wyprzedaży.
+  lemma: wyprzedaż
+  target: wyprzedaż
+  sentence: Zimowa wyprzedaż zaczyna się w styczniu.
+  sentenceTranslation: The winter sale starts in January.
+  acceptedAnswers:
+    - clearance sale
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-350
+  level: A2
+  frequencyRank: 350
+  situation: travel
+  cardType: production
+  prompt: passport
+  answer: paszport
+  explanation: EU citizens can enter Poland with an identity card.
+  lemma: paszport
+  target: paszport
+  sentence: Mój paszport jest ważny do maja.
+  sentenceTranslation: My passport is valid until May.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-351
+  level: A2
+  frequencyRank: 351
+  situation: daily-routine
+  cardType: recognition
+  prompt: przedpokój
+  answer: hall
+  explanation: Guests usually take off their shoes here.
+  lemma: przedpokój
+  target: przedpokój
+  sentence: Nasz przedpokój jest wąski i ciemny.
+  sentenceTranslation: Our hall is narrow and dark.
+  acceptedAnswers:
+    - hallway
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-352
+  level: A2
+  frequencyRank: 352
+  situation: health-help
+  cardType: cloze
+  prompt: Muszę ___ ten lek dwa razy dziennie.
+  answer: zażywać
+  explanation: For medicine. In speech brać is also common.
+  lemma: zażywać
+  target: zażywać
+  sentence: Muszę zażywać ten lek dwa razy dziennie.
+  sentenceTranslation: I have to take this medicine twice a day.
+  acceptedAnswers:
+    - brać
+    - przyjmować
+  hint: (take)
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a2-353
+  level: A2
+  frequencyRank: 353
+  situation: food-dining
+  cardType: recognition
+  prompt: pyszny
+  answer: delicious
+  explanation: Stronger than smaczny. Feminine is pyszna.
+  lemma: pyszny
+  target: pyszny
+  sentence: Ten sernik jest po prostu pyszny.
+  sentenceTranslation: This cheesecake is simply delicious.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-354
+  level: A2
+  frequencyRank: 354
+  situation: connectors
+  cardType: cloze
+  prompt: Zdałam egzamin tylko ___ tobie.
+  answer: dzięki
+  explanation: Takes the dative. Alone dzięki is a casual thank you.
+  lemma: dzięki
+  target: dzięki
+  sentence: Zdałam egzamin tylko dzięki tobie.
+  sentenceTranslation: I passed the exam only thanks to you.
+  hint: (thanks to)
+  grammarTags:
+    - preposition
+    - dative
+- id: polish-a2-355
+  level: A2
+  frequencyRank: 355
+  situation: travel
+  cardType: production
+  prompt: view
+  answer: widok
+  explanation: View of is widok na plus accusative.
+  lemma: widok
+  target: widok
+  sentence: Z balkonu jest piękny widok na morze.
+  sentenceTranslation: There's a beautiful view of the sea from the balcony.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-356
+  level: A2
+  frequencyRank: 356
+  situation: time-numbers
+  cardType: recognition
+  prompt: w ciągu
+  answer: within
+  explanation: Takes the genitive.
+  lemma: w ciągu
+  target: w ciągu
+  sentence: Odpowiemy w ciągu dwóch dni.
+  sentenceTranslation: We will reply within two days.
+  acceptedAnswers:
+    - during
+    - in the course of
+  grammarTags:
+    - preposition
+    - genitive
+- id: polish-a2-357
+  level: A2
+  frequencyRank: 357
+  situation: work-study
+  cardType: cloze
+  prompt: Moja siostra ___ politechnikę w Gdańsku.
+  answer: ukończyła
+  explanation: Third person feminine past. In speech skończyła is common.
+  lemma: ukończyć
+  target: ukończyła
+  sentence: Moja siostra ukończyła politechnikę w Gdańsku.
+  sentenceTranslation: My sister graduated from the technical university in Gdańsk.
+  acceptedAnswers:
+    - skończyła
+  hint: (graduated from)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - third-person
+    - feminine
+- id: polish-a2-358
+  level: A2
+  frequencyRank: 358
+  situation: shopping
+  cardType: recognition
+  prompt: kasa
+  answer: checkout
+  explanation: For shops, stations and cinemas. In slang it also means money.
+  lemma: kasa
+  target: kasa
+  sentence: Przepraszam, która kasa jest otwarta?
+  sentenceTranslation: Excuse me, which checkout is open?
+  acceptedAnswers:
+    - cash desk
+    - ticket office
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-359
+  level: A2
+  frequencyRank: 359
+  situation: opinions
+  cardType: cloze
+  prompt: Miałem ___ poznać jej rodziców.
+  answer: okazję
+  explanation: To have a chance to is mieć okazję plus infinitive.
+  lemma: okazja
+  target: okazję
+  sentence: Miałem okazję poznać jej rodziców.
+  sentenceTranslation: I had a chance to meet her parents.
+  acceptedAnswers:
+    - szansę
+  hint: (chance)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - accusative
+- id: polish-a2-360
+  level: A2
+  frequencyRank: 360
+  situation: daily-routine
+  cardType: production
+  prompt: floor
+  answer: piętro
+  explanation: A storey above ground. The ground floor is parter.
+  lemma: piętro
+  target: piętro
+  sentence: Drugie piętro jest jeszcze puste.
+  sentenceTranslation: The second floor is still empty.
+  hint: (storey)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-361
+  level: A2
+  frequencyRank: 361
+  situation: greetings
+  cardType: recognition
+  prompt: bawcie się dobrze
+  answer: have fun
+  explanation: Said to a group. To one person say baw się dobrze.
+  lemma: bawcie się dobrze
+  target: bawcie się dobrze
+  sentence: Bawcie się dobrze na weselu!
+  sentenceTranslation: Have fun at the wedding party!
+  acceptedAnswers:
+    - have a good time
+    - enjoy yourselves
+  grammarTags:
+    - phrase
+- id: polish-a2-362
+  level: A2
+  frequencyRank: 362
+  situation: travel
+  cardType: cloze
+  prompt: Samolot z Londynu ___ o północy.
+  answer: przyleci
+  explanation: Perfective verb for arriving by air. By road use przyjedzie.
+  lemma: przylecieć
+  target: przyleci
+  sentence: Samolot z Londynu przyleci o północy.
+  sentenceTranslation: The plane from London will arrive at midnight.
+  acceptedAnswers:
+    - wyląduje
+  hint: (will arrive)
+  grammarTags:
+    - verb
+    - perfective
+    - future
+    - third-person
+- id: polish-a2-363
+  level: A2
+  frequencyRank: 363
+  situation: health-help
+  cardType: production
+  prompt: finger
+  answer: palec
+  explanation: Also toe, which is palec u nogi. The plural is palce.
+  lemma: palec
+  target: palec
+  sentence: Skaleczyłem się w palec nożem.
+  sentenceTranslation: I cut my finger with a knife.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-364
+  level: A2
+  frequencyRank: 364
+  situation: connectors
+  cardType: recognition
+  prompt: w przeciwnym razie
+  answer: otherwise
+  explanation: Slightly formal. In speech people say bo inaczej.
+  lemma: w przeciwnym razie
+  target: w przeciwnym razie
+  sentence: Musimy wyjść, w przeciwnym razie się spóźnimy.
+  sentenceTranslation: We must leave, otherwise we'll be late.
+  grammarTags:
+    - phrase
+- id: polish-a2-365
+  level: A2
+  frequencyRank: 365
+  situation: food-dining
+  cardType: cloze
+  prompt: Na śniadanie ___ ci dwa jajka.
+  answer: usmażę
+  explanation: Perfective future of usmażyć. The present form has future meaning.
+  lemma: usmażyć
+  target: usmażę
+  sentence: Na śniadanie usmażę ci dwa jajka.
+  sentenceTranslation: I'll fry you two eggs for breakfast.
+  hint: (I will fry)
+  grammarTags:
+    - verb
+    - perfective
+    - future
+    - first-person
+- id: polish-a2-366
+  level: A2
+  frequencyRank: 366
+  situation: work-study
+  cardType: recognition
+  prompt: kserokopia
+  answer: photocopy
+  explanation: In speech people simply say ksero.
+  lemma: kserokopia
+  target: kserokopia
+  sentence: Potrzebna jest kserokopia pana dowodu.
+  sentenceTranslation: A photocopy of your identity card is needed, sir.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-367
+  level: A2
+  frequencyRank: 367
+  situation: opinions
+  cardType: production
+  prompt: brave
+  answer: odważny
+  explanation: From odwaga, courage. The opposite is tchórzliwy.
+  lemma: odważny
+  target: odważny
+  sentence: Dobry strażak musi być odważny.
+  sentenceTranslation: A good firefighter must be brave.
+  acceptedAnswers:
+    - dzielny
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-368
+  level: A2
+  frequencyRank: 368
+  situation: shopping
+  cardType: cloze
+  prompt: Takie okulary są teraz bardzo ___.
+  answer: modne
+  explanation: Plural form agreeing with okulary.
+  lemma: modny
+  target: modne
+  sentence: Takie okulary są teraz bardzo modne.
+  sentenceTranslation: Glasses like these are very fashionable now.
+  hint: (fashionable)
+  grammarTags:
+    - adjective
+    - plural
+- id: polish-a2-369
+  level: A2
+  frequencyRank: 369
+  situation: daily-routine
+  cardType: recognition
+  prompt: przytulny
+  answer: cosy
+  explanation: From przytulić, to hug.
+  lemma: przytulny
+  target: przytulny
+  sentence: Masz mały, ale przytulny salon.
+  sentenceTranslation: You have a small but cosy living room.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-370
+  level: A2
+  frequencyRank: 370
+  situation: time-numbers
+  cardType: cloze
+  prompt: Spotykamy się jutro ___ pod pomnikiem.
+  answer: w południe
+  explanation: Południe also means south.
+  lemma: południe
+  target: w południe
+  sentence: Spotykamy się jutro w południe pod pomnikiem.
+  sentenceTranslation: We're meeting tomorrow at noon by the monument.
+  hint: (at noon)
+  grammarTags:
+    - phrase
+- id: polish-a2-371
+  level: A2
+  frequencyRank: 371
+  situation: travel
+  cardType: recognition
+  prompt: pas
+  answer: lane
+  explanation: A seat belt is pas bezpieczeństwa.
+  lemma: pas
+  target: pas
+  sentence: Lewy pas jest dziś zamknięty.
+  sentenceTranslation: The left lane is closed today.
+  acceptedAnswers:
+    - belt
+    - strip
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-372
+  level: A2
+  frequencyRank: 372
+  situation: daily-routine
+  cardType: cloze
+  prompt: Proszę nie ___ zwierząt w zoo.
+  answer: karmić
+  explanation: Imperfective, typical for bans on signs.
+  lemma: karmić
+  target: karmić
+  sentence: Proszę nie karmić zwierząt w zoo.
+  sentenceTranslation: Please do not feed the animals in the zoo.
+  acceptedAnswers:
+    - dokarmiać
+  hint: (feed)
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a2-373
+  level: A2
+  frequencyRank: 373
+  situation: shopping
+  cardType: production
+  prompt: glasses
+  answer: okulary
+  explanation: Always plural. Sunglasses are okulary przeciwsłoneczne.
+  lemma: okulary
+  target: okulary
+  sentence: Gdzie położyłem moje okulary?
+  sentenceTranslation: Where did I put my glasses?
+  hint: (for the eyes)
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a2-374
+  level: A2
+  frequencyRank: 374
+  situation: health-help
+  cardType: recognition
+  prompt: osłabiony
+  answer: weak
+  explanation: Temporary weakness from illness. A woman says osłabiona.
+  lemma: osłabiony
+  target: osłabiony
+  sentence: Po grypie jestem bardzo osłabiony.
+  sentenceTranslation: After the flu I'm very weak.
+  acceptedAnswers:
+    - weakened
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a2-375
+  level: A2
+  frequencyRank: 375
+  situation: connectors
+  cardType: cloze
+  prompt: Latem pracowałem ___ ratownik na plaży.
+  answer: jako
+  explanation: Introduces a role or job, followed by the nominative.
+  lemma: jako
+  target: jako
+  sentence: Latem pracowałem jako ratownik na plaży.
+  sentenceTranslation: In the summer I worked as a lifeguard on the beach.
+  hint: (as)
+  grammarTags:
+    - conjunction
+- id: polish-a2-376
+  level: A2
+  frequencyRank: 376
+  situation: opinions
+  cardType: recognition
+  prompt: interesować się
+  answer: to be interested in
+  explanation: Takes the instrumental without a preposition.
+  lemma: interesować się
+  target: interesować się
+  sentence: Zaczęła interesować się polityką.
+  sentenceTranslation: She has started to be interested in politics.
+  grammarTags:
+    - verb
+    - imperfective
+    - reflexive
+    - infinitive
+- id: polish-a2-377
+  level: A2
+  frequencyRank: 377
+  situation: food-dining
+  cardType: production
+  prompt: butter
+  answer: masło
+  explanation: Neuter noun. Peanut butter is masło orzechowe.
+  lemma: masło
+  target: masło
+  sentence: To masło jest za twarde.
+  sentenceTranslation: This butter is too hard.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-378
+  level: A2
+  frequencyRank: 378
+  situation: work-study
+  cardType: cloze
+  prompt: Nikt nie umiał ___ na to pytanie.
+  answer: odpowiedzieć
+  explanation: To answer something takes na plus accusative.
+  lemma: odpowiedzieć
+  target: odpowiedzieć
+  sentence: Nikt nie umiał odpowiedzieć na to pytanie.
+  sentenceTranslation: Nobody was able to answer that question.
+  acceptedAnswers:
+    - odpowiadać
+  hint: (answer)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a2-379
+  level: A2
+  frequencyRank: 379
+  situation: time-numbers
+  cardType: recognition
+  prompt: jak najszybciej
+  answer: as soon as possible
+  explanation: Jak naj plus an adverb means as much as possible.
+  lemma: jak najszybciej
+  target: jak najszybciej
+  sentence: Proszę odpisać jak najszybciej.
+  sentenceTranslation: Please write back as soon as possible.
+  acceptedAnswers:
+    - as fast as possible
+  grammarTags:
+    - phrase
+- id: polish-a2-380
+  level: A2
+  frequencyRank: 380
+  situation: travel
+  cardType: cloze
+  prompt: Po całym dniu ___ bolą nas nogi.
+  answer: zwiedzania
+  explanation: Verbal noun in the genitive.
+  lemma: zwiedzanie
+  target: zwiedzania
+  sentence: Po całym dniu zwiedzania bolą nas nogi.
+  sentenceTranslation: After a whole day of sightseeing our legs hurt.
+  hint: (sightseeing)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - verbal-noun
+    - genitive
+- id: polish-a2-381
+  level: A2
+  frequencyRank: 381
+  situation: daily-routine
+  cardType: production
+  prompt: toy
+  answer: zabawka
+  explanation: The plural is zabawki.
+  lemma: zabawka
+  target: zabawka
+  sentence: Ta zabawka jest dla małych dzieci.
+  sentenceTranslation: This toy is for small children.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-382
+  level: A2
+  frequencyRank: 382
+  situation: greetings
+  cardType: recognition
+  prompt: proszę się nie martwić
+  answer: please don't worry
+  explanation: Formal. To a friend say nie martw się.
+  lemma: proszę się nie martwić
+  target: proszę się nie martwić
+  sentence: Proszę się nie martwić, pomożemy panu.
+  sentenceTranslation: Please don't worry, we'll help you, sir.
+  grammarTags:
+    - phrase
+- id: polish-a2-383
+  level: A2
+  frequencyRank: 383
+  situation: health-help
+  cardType: cloze
+  prompt: Oj, ___ gorącą herbatą!
+  answer: oparzyłam się
+  explanation: A man says oparzyłem się. The cause is in the instrumental.
+  lemma: oparzyć się
+  target: oparzyłam się
+  sentence: Oj, oparzyłam się gorącą herbatą!
+  sentenceTranslation: Ouch, I burned myself with hot tea!
+  acceptedAnswers:
+    - oparzyłem się
+    - poparzyłam się
+    - poparzyłem się
+  hint: (I burned myself)
+  grammarTags:
+    - verb
+    - perfective
+    - reflexive
+    - past
+    - first-person
+    - feminine
+- id: polish-a2-384
+  level: A2
+  frequencyRank: 384
+  situation: shopping
+  cardType: recognition
+  prompt: wymiana
+  answer: exchange
+  explanation: The verb is wymienić.
+  lemma: wymiana
+  target: wymiana
+  sentence: Wymiana towaru jest możliwa z paragonem.
+  sentenceTranslation: Exchange of goods is possible with a receipt.
+  acceptedAnswers:
+    - replacement
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-385
+  level: A2
+  frequencyRank: 385
+  situation: opinions
+  cardType: cloze
+  prompt: Naprawdę ___ zobaczyć ten film.
+  answer: warto
+  explanation: Does not change for person and is followed by an infinitive.
+  lemma: warto
+  target: warto
+  sentence: Naprawdę warto zobaczyć ten film.
+  sentenceTranslation: This film is really worth seeing.
+  hint: (worth)
+  grammarTags:
+    - verb
+    - impersonal
+- id: polish-a2-386
+  level: A2
+  frequencyRank: 386
+  situation: daily-routine
+  cardType: recognition
+  prompt: cisza
+  answer: silence
+  explanation: Night-time quiet hours are cisza nocna.
+  lemma: cisza
+  target: cisza
+  sentence: Po burzy zapadła zupełna cisza.
+  sentenceTranslation: After the storm there was complete silence.
+  acceptedAnswers:
+    - quiet
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a2-387
+  level: A2
+  frequencyRank: 387
+  situation: travel
+  cardType: production
+  prompt: entrance
+  answer: wejście
+  explanation: The exit is wyjście.
+  lemma: wejście
+  target: wejście
+  sentence: Główne wejście jest od ulicy.
+  sentenceTranslation: The main entrance is from the street.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-388
+  level: A2
+  frequencyRank: 388
+  situation: work-study
+  cardType: cloze
+  prompt: Pani córka jest pracowita i bardzo ___.
+  answer: zdolna
+  explanation: Feminine form. Utalentowana is a close synonym.
+  lemma: zdolny
+  target: zdolna
+  sentence: Pani córka jest pracowita i bardzo zdolna.
+  sentenceTranslation: Your daughter is hard-working and very talented.
+  acceptedAnswers:
+    - utalentowana
+  hint: (talented)
+  grammarTags:
+    - adjective
+    - feminine
+- id: polish-a2-389
+  level: A2
+  frequencyRank: 389
+  situation: connectors
+  cardType: recognition
+  prompt: poza
+  answer: outside
+  explanation: Takes the instrumental.
+  lemma: poza
+  target: poza
+  sentence: Mieszkamy poza miastem, w spokojnej wsi.
+  sentenceTranslation: We live outside the city, in a quiet village.
+  acceptedAnswers:
+    - apart from
+    - beyond
+  grammarTags:
+    - preposition
+    - instrumental
+- id: polish-a2-390
+  level: A2
+  frequencyRank: 390
+  situation: food-dining
+  cardType: cloze
+  prompt: Babcia pierwszy raz w życiu ___ zupę.
+  answer: przypaliła
+  explanation: About food left too long on the heat.
+  lemma: przypalić
+  target: przypaliła
+  sentence: Babcia pierwszy raz w życiu przypaliła zupę.
+  sentenceTranslation: Grandma burned the soup for the first time in her life.
+  hint: (burned)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - third-person
+    - feminine
+- id: polish-a2-391
+  level: A2
+  frequencyRank: 391
+  situation: time-numbers
+  cardType: recognition
+  prompt: raz
+  answer: once
+  explanation: Twice is dwa razy and five times is pięć razy.
+  lemma: raz
+  target: raz
+  sentence: Byłem tam tylko raz w życiu.
+  sentenceTranslation: I've been there only once in my life.
+  acceptedAnswers:
+    - time
+    - one time
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-392
+  level: A2
+  frequencyRank: 392
+  situation: health-help
+  cardType: production
+  prompt: eye doctor
+  answer: okulista
+  explanation: From the Latin word for eye. A female eye doctor is okulistka.
+  lemma: okulista
+  target: okulista
+  sentence: Mój okulista zalecił mi nowe okulary.
+  sentenceTranslation: My eye doctor recommended new glasses for me.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-393
+  level: A2
+  frequencyRank: 393
+  situation: shopping
+  cardType: cloze
+  prompt: Wczoraj ___ za dużo pieniędzy na książki.
+  answer: wydałem
+  explanation: A woman says wydałam. Time uses spędzić.
+  lemma: wydać
+  target: wydałem
+  sentence: Wczoraj wydałem za dużo pieniędzy na książki.
+  sentenceTranslation: Yesterday I spent too much money on books.
+  acceptedAnswers:
+    - wydałam
+  hint: (I spent)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - first-person
+    - masculine
+- id: polish-a2-394
+  level: A2
+  frequencyRank: 394
+  situation: travel
+  cardType: recognition
+  prompt: brzeg
+  answer: shore
+  explanation: On the shore is na brzegu.
+  lemma: brzeg
+  target: brzeg
+  sentence: Drugi brzeg rzeki jest dziki.
+  sentenceTranslation: The other bank of the river is wild.
+  acceptedAnswers:
+    - bank
+    - edge
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a2-395
+  level: A2
+  frequencyRank: 395
+  situation: daily-routine
+  cardType: cloze
+  prompt: Zobacz, ___ cały pokój!
+  answer: posprzątałam
+  explanation: A man says posprzątałem.
+  lemma: posprzątać
+  target: posprzątałam
+  sentence: Zobacz, posprzątałam cały pokój!
+  sentenceTranslation: Look, I've tidied the whole room!
+  acceptedAnswers:
+    - posprzątałem
+    - wysprzątałam
+    - wysprzątałem
+  hint: (I tidied)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - first-person
+    - feminine
+- id: polish-a2-396
+  level: A2
+  frequencyRank: 396
+  situation: opinions
+  cardType: recognition
+  prompt: na szczęście
+  answer: fortunately
+  explanation: The opposite is niestety.
+  lemma: na szczęście
+  target: na szczęście
+  sentence: Na szczęście nikomu nic się nie stało.
+  sentenceTranslation: Fortunately nobody was hurt.
+  acceptedAnswers:
+    - luckily
+  grammarTags:
+    - phrase
+- id: polish-a2-397
+  level: A2
+  frequencyRank: 397
+  situation: work-study
+  cardType: production
+  prompt: desk
+  answer: biurko
+  explanation: From biuro, office.
+  lemma: biurko
+  target: biurko
+  sentence: Moje biurko stoi przy oknie.
+  sentenceTranslation: My desk is by the window.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a2-398
+  level: A2
+  frequencyRank: 398
+  situation: connectors
+  cardType: cloze
+  prompt: Bardzo mi przykro, ale ___ nie mogę przyjść.
+  answer: niestety
+  explanation: Softens bad news. The opposite is na szczęście.
+  lemma: niestety
+  target: niestety
+  sentence: Bardzo mi przykro, ale niestety nie mogę przyjść.
+  sentenceTranslation: I'm very sorry, but unfortunately I can't come.
+  hint: (unfortunately)
+  grammarTags:
+    - adverb
+- id: polish-a2-399
+  level: A2
+  frequencyRank: 399
+  situation: food-dining
+  cardType: recognition
+  prompt: na wynos
+  answer: to take away
+  explanation: The opposite is na miejscu, to eat in.
+  lemma: na wynos
+  target: na wynos
+  sentence: Poproszę dwie kawy na wynos.
+  sentenceTranslation: Two coffees to take away, please.
+  acceptedAnswers:
+    - takeaway
+    - to go
+  grammarTags:
+    - phrase
+- id: polish-a2-400
+  level: A2
+  frequencyRank: 400
+  situation: time-numbers
+  cardType: production
+  prompt: calendar
+  answer: kalendarz
+  explanation: Also a diary or planner for appointments.
+  lemma: kalendarz
+  target: kalendarz
+  sentence: Na ścianie wisi stary kalendarz.
+  sentenceTranslation: An old calendar is hanging on the wall.
+  grammarTags:
+    - noun
+    - masculine
+    - singular

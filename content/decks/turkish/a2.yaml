@@ -1,0 +1,6331 @@
+- id: turkish-a2-001
+  level: A2
+  frequencyRank: 1
+  situation: time-numbers
+  cardType: recognition
+  prompt: "hava durumu"
+  answer: "weather forecast"
+  lemma: "hava durumu"
+  target: "hava durumu"
+  sentence: "Hava durumu yarın için kar gösteriyor."
+  sentenceTranslation: "The forecast shows snow for tomorrow."
+  acceptedAnswers:
+    - "weather"
+  explanation: "A noun pair where the second noun takes -u."
+  grammarTags:
+    - noun
+- id: turkish-a2-002
+  level: A2
+  frequencyRank: 2
+  situation: travel
+  cardType: cloze
+  prompt: "Gelecek ay iş için Berlin'e ___."
+  answer: "gideceğim"
+  lemma: "gitmek"
+  target: "gideceğim"
+  sentence: "Gelecek ay iş için Berlin'e gideceğim."
+  sentenceTranslation: "Next month I will go to Berlin for work."
+  hint: "(I will go)"
+  explanation: "Future ending -ecek plus -im. The k softens to ğ."
+  grammarTags:
+    - verb
+    - future
+- id: turkish-a2-003
+  level: A2
+  frequencyRank: 3
+  situation: food-dining
+  cardType: production
+  prompt: "to order"
+  answer: "sipariş vermek"
+  lemma: "sipariş vermek"
+  target: "sipariş vermek"
+  sentence: "Garson geldi, sipariş vermek istiyoruz."
+  sentenceTranslation: "The waiter is here, we want to order."
+  acceptedAnswers:
+    - "ısmarlamak"
+  hint: "(food)"
+  explanation: 'Literally "to give an order".'
+  grammarTags:
+    - verb
+- id: turkish-a2-004
+  level: A2
+  frequencyRank: 4
+  situation: work-study
+  cardType: recognition
+  prompt: "sınav"
+  answer: "exam"
+  lemma: "sınav"
+  target: "sınav"
+  sentence: "Cuma günü zor bir sınav var."
+  sentenceTranslation: "There is a difficult exam on Friday."
+  acceptedAnswers:
+    - "test"
+  explanation: '"Sınava girmek" means to sit an exam.'
+  grammarTags:
+    - noun
+- id: turkish-a2-005
+  level: A2
+  frequencyRank: 5
+  situation: connectors
+  cardType: cloze
+  prompt: "Çok yağmur yağdı, ___ geç kaldık."
+  answer: "bu yüzden"
+  lemma: "bu yüzden"
+  target: "bu yüzden"
+  sentence: "Çok yağmur yağdı, bu yüzden geç kaldık."
+  sentenceTranslation: "It rained a lot, that is why we were late."
+  acceptedAnswers:
+    - "bu nedenle"
+    - "onun için"
+    - "o yüzden"
+  hint: "(that is why)"
+  explanation: "Links a cause to its result."
+  grammarTags:
+    - conjunction
+- id: turkish-a2-006
+  level: A2
+  frequencyRank: 6
+  situation: daily-routine
+  cardType: recognition
+  prompt: "komşu"
+  answer: "neighbour"
+  lemma: "komşu"
+  target: "komşu"
+  sentence: "Komşumuz bize sık sık yemek getirir."
+  sentenceTranslation: "Our neighbour often brings us food."
+  acceptedAnswers:
+    - "neighbor"
+  explanation: '"Komşuluk" is the relationship between neighbours.'
+  grammarTags:
+    - noun
+- id: turkish-a2-007
+  level: A2
+  frequencyRank: 7
+  situation: health-help
+  cardType: cloze
+  prompt: "Boğazın ağrıyor, sıcak bir şeyler ___."
+  answer: "içmelisin"
+  lemma: "içmek"
+  target: "içmelisin"
+  sentence: "Boğazın ağrıyor, sıcak bir şeyler içmelisin."
+  sentenceTranslation: "Your throat hurts, you should drink something hot."
+  hint: "(you should drink)"
+  explanation: "The ending -meli or -malı expresses advice or duty."
+  grammarTags:
+    - verb
+    - necessity
+- id: turkish-a2-008
+  level: A2
+  frequencyRank: 8
+  situation: shopping
+  cardType: production
+  prompt: "discount"
+  answer: "indirim"
+  lemma: "indirim"
+  target: "indirim"
+  sentence: "Bu hafta ayakkabılarda büyük indirim var."
+  sentenceTranslation: "There is a big discount on shoes this week."
+  acceptedAnswers:
+    - "ıskonto"
+    - "iskonto"
+  explanation: '"İndirimli" means on sale.'
+  grammarTags:
+    - noun
+- id: turkish-a2-009
+  level: A2
+  frequencyRank: 9
+  situation: opinions
+  cardType: recognition
+  prompt: "ilginç"
+  answer: "interesting"
+  lemma: "ilginç"
+  target: "ilginç"
+  sentence: "Müzedeki eski haritalar çok ilginç."
+  sentenceTranslation: "The old maps in the museum are very interesting."
+  explanation: '"İlgi" means interest or attention.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-010
+  level: A2
+  frequencyRank: 10
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Bulaşıkları genelde akşamları ben ___."
+  answer: "yıkarım"
+  lemma: "yıkamak"
+  target: "yıkarım"
+  sentence: "Bulaşıkları genelde akşamları ben yıkarım."
+  sentenceTranslation: "I usually wash the dishes in the evenings."
+  hint: "(I wash)"
+  explanation: "The -ar ending states a general habit."
+  grammarTags:
+    - verb
+    - aorist
+- id: turkish-a2-011
+  level: A2
+  frequencyRank: 11
+  situation: time-numbers
+  cardType: recognition
+  prompt: "genellikle"
+  answer: "usually"
+  lemma: "genellikle"
+  target: "genellikle"
+  sentence: "Genellikle saat yedide akşam yemeği yeriz."
+  sentenceTranslation: "We usually have dinner at seven."
+  acceptedAnswers:
+    - "generally"
+  explanation: '"Genelde" is a shorter spoken version.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-012
+  level: A2
+  frequencyRank: 12
+  situation: travel
+  cardType: production
+  prompt: "suitcase"
+  answer: "bavul"
+  lemma: "bavul"
+  target: "bavul"
+  sentence: "Bavulum çok ağır, yardım eder misin?"
+  sentenceTranslation: "My suitcase is very heavy, will you help?"
+  acceptedAnswers:
+    - "valiz"
+  explanation: '"Valiz" is just as common.'
+  grammarTags:
+    - noun
+- id: turkish-a2-013
+  level: A2
+  frequencyRank: 13
+  situation: greetings
+  cardType: cloze
+  prompt: "Eşimle on yıl önce İzmir'de ___."
+  answer: "evlendik"
+  lemma: "evlenmek"
+  target: "evlendik"
+  sentence: "Eşimle on yıl önce İzmir'de evlendik."
+  sentenceTranslation: "My spouse and I got married in Izmir ten years ago."
+  hint: "(we got married)"
+  explanation: 'From "ev" (house) plus -len. The person takes "ile" or -le.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-014
+  level: A2
+  frequencyRank: 14
+  situation: food-dining
+  cardType: recognition
+  prompt: "lezzetli"
+  answer: "delicious"
+  lemma: "lezzetli"
+  target: "lezzetli"
+  sentence: "Annenin yaptığı börek çok lezzetli."
+  sentenceTranslation: "The börek your mother made is delicious."
+  acceptedAnswers:
+    - "tasty"
+  explanation: '"Lezzet" is flavour and -li means with.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-015
+  level: A2
+  frequencyRank: 15
+  situation: work-study
+  cardType: cloze
+  prompt: "Öğleden sonra müdürle bir ___ var."
+  answer: "toplantım"
+  lemma: "toplantı"
+  target: "toplantım"
+  sentence: "Öğleden sonra müdürle bir toplantım var."
+  sentenceTranslation: "I have a meeting with the manager this afternoon."
+  hint: "(my meeting)"
+  explanation: 'From "toplanmak" (to gather).'
+  grammarTags:
+    - noun
+    - possessive
+- id: turkish-a2-016
+  level: A2
+  frequencyRank: 16
+  situation: health-help
+  cardType: recognition
+  prompt: "ateş"
+  answer: "fever"
+  lemma: "ateş"
+  target: "ateş"
+  sentence: "Çocuğun ateşi var, doktoru arayalım."
+  sentenceTranslation: "The child has a fever, let's call the doctor."
+  acceptedAnswers:
+    - "fire"
+  explanation: '"Ateşi var" means he or she has a fever.'
+  grammarTags:
+    - noun
+- id: turkish-a2-017
+  level: A2
+  frequencyRank: 17
+  situation: connectors
+  cardType: production
+  prompt: "for example"
+  answer: "mesela"
+  lemma: "mesela"
+  target: "mesela"
+  sentence: "Meyve severim, mesela üzüm ve karpuz."
+  sentenceTranslation: "I like fruit, for example grapes and watermelon."
+  acceptedAnswers:
+    - "örneğin"
+  explanation: '"Örneğin" is slightly more formal.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-018
+  level: A2
+  frequencyRank: 18
+  situation: shopping
+  cardType: cloze
+  prompt: "Bu pazar, süpermarketten çok ___."
+  answer: "daha ucuz"
+  lemma: "ucuz"
+  target: "daha ucuz"
+  sentence: "Bu pazar, süpermarketten çok daha ucuz."
+  sentenceTranslation: "This market is much cheaper than the supermarket."
+  hint: "(cheaper)"
+  explanation: '"Daha" makes the comparative. The other item takes -den or -dan.'
+  grammarTags:
+    - adjective
+    - comparative
+- id: turkish-a2-019
+  level: A2
+  frequencyRank: 19
+  situation: travel
+  cardType: recognition
+  prompt: "trafik"
+  answer: "traffic"
+  lemma: "trafik"
+  target: "trafik"
+  sentence: "Sabahları köprüde çok trafik oluyor."
+  sentenceTranslation: "There is a lot of traffic on the bridge in the mornings."
+  explanation: '"Trafiğe takılmak" means to get stuck in traffic.'
+  grammarTags:
+    - noun
+- id: turkish-a2-020
+  level: A2
+  frequencyRank: 20
+  situation: daily-routine
+  cardType: production
+  prompt: "fridge"
+  answer: "buzdolabı"
+  lemma: "buzdolabı"
+  target: "buzdolabı"
+  sentence: "Buzdolabı boş, markete gitmemiz lazım."
+  sentenceTranslation: "The fridge is empty, we need to go to the shop."
+  acceptedAnswers:
+    - "dolap"
+  explanation: 'Literally "ice cupboard".'
+  grammarTags:
+    - noun
+- id: turkish-a2-021
+  level: A2
+  frequencyRank: 21
+  situation: opinions
+  cardType: recognition
+  prompt: "düşünmek"
+  answer: "to think"
+  lemma: "düşünmek"
+  target: "düşünmek"
+  sentence: "Bu konuda biraz düşünmek istiyorum."
+  sentenceTranslation: "I want to think about this a little."
+  explanation: 'To think about something is "bir şeyi düşünmek".'
+  grammarTags:
+    - verb
+- id: turkish-a2-022
+  level: A2
+  frequencyRank: 22
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Pazartesiden ___ seni arıyorum."
+  answer: "beri"
+  lemma: "beri"
+  target: "beri"
+  sentence: "Pazartesiden beri seni arıyorum."
+  sentenceTranslation: "I have been calling you since Monday."
+  hint: "(since)"
+  explanation: "The noun before it takes -den or -dan."
+  grammarTags:
+    - postposition
+- id: turkish-a2-023
+  level: A2
+  frequencyRank: 23
+  situation: food-dining
+  cardType: production
+  prompt: "salty"
+  answer: "tuzlu"
+  lemma: "tuzlu"
+  target: "tuzlu"
+  sentence: "Bu peynir benim için fazla tuzlu."
+  sentenceTranslation: "This cheese is too salty for me."
+  explanation: '"Tuz" plus -lu (with).'
+  grammarTags:
+    - adjective
+- id: turkish-a2-024
+  level: A2
+  frequencyRank: 24
+  situation: health-help
+  cardType: recognition
+  prompt: "randevu"
+  answer: "appointment"
+  lemma: "randevu"
+  target: "randevu"
+  sentence: "Dişçiden salı gününe randevu aldım."
+  sentenceTranslation: "I got a dentist appointment for Tuesday."
+  explanation: '"Randevu almak" means to make an appointment.'
+  grammarTags:
+    - noun
+- id: turkish-a2-025
+  level: A2
+  frequencyRank: 25
+  situation: greetings
+  cardType: cloze
+  prompt: 'Mektubun sonuna "___, Selin" yazdım.'
+  answer: "Görüşmek üzere"
+  lemma: "görüşmek üzere"
+  target: "Görüşmek üzere"
+  sentence: 'Mektubun sonuna "Görüşmek üzere, Selin" yazdım.'
+  sentenceTranslation: 'I wrote "Until we meet again, Selin" at the end of the letter.'
+  hint: "(until we meet again)"
+  explanation: "A warm and slightly formal closing."
+  grammarTags:
+    - phrase
+- id: turkish-a2-026
+  level: A2
+  frequencyRank: 26
+  situation: work-study
+  cardType: recognition
+  prompt: "maaş"
+  answer: "salary"
+  lemma: "maaş"
+  target: "maaş"
+  sentence: "Maaşım her ayın birinde yatıyor."
+  sentenceTranslation: "My salary is paid on the first of each month."
+  acceptedAnswers:
+    - "pay"
+  explanation: '"Maaş yatmak" means the salary is deposited.'
+  grammarTags:
+    - noun
+- id: turkish-a2-027
+  level: A2
+  frequencyRank: 27
+  situation: travel
+  cardType: cloze
+  prompt: "Geç uyandım ve treni ___."
+  answer: "kaçırdım"
+  lemma: "kaçırmak"
+  target: "kaçırdım"
+  sentence: "Geç uyandım ve treni kaçırdım."
+  sentenceTranslation: "I woke up late and missed the train."
+  hint: "(I missed, a vehicle)"
+  explanation: 'Use "kaçırmak" for transport or a chance, not for missing a person.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-028
+  level: A2
+  frequencyRank: 28
+  situation: daily-routine
+  cardType: production
+  prompt: "washing machine"
+  answer: "çamaşır makinesi"
+  lemma: "çamaşır makinesi"
+  target: "çamaşır makinesi"
+  sentence: "Çamaşır makinesi bozuldu, servisi aradım."
+  sentenceTranslation: "The washing machine broke, I called the repair service."
+  explanation: '"Bulaşık makinesi" is a dishwasher.'
+  grammarTags:
+    - noun
+- id: turkish-a2-029
+  level: A2
+  frequencyRank: 29
+  situation: shopping
+  cardType: recognition
+  prompt: "fiyat"
+  answer: "price"
+  lemma: "fiyat"
+  target: "fiyat"
+  sentence: "Bu fiyat bence biraz yüksek."
+  sentenceTranslation: "This price is a bit high in my opinion."
+  explanation: '"Fiyatı ne kadar?" asks for the price.'
+  grammarTags:
+    - noun
+- id: turkish-a2-030
+  level: A2
+  frequencyRank: 30
+  situation: connectors
+  cardType: cloze
+  prompt: "Yarın ___ cuma günü buluşabiliriz."
+  answer: "ya da"
+  lemma: "ya da"
+  target: "ya da"
+  sentence: "Yarın ya da cuma günü buluşabiliriz."
+  sentenceTranslation: "We can meet tomorrow or on Friday."
+  acceptedAnswers:
+    - "veya"
+  hint: "(or)"
+  explanation: 'Written as two words. It means the same as "veya".'
+  grammarTags:
+    - conjunction
+- id: turkish-a2-031
+  level: A2
+  frequencyRank: 31
+  situation: opinions
+  cardType: recognition
+  prompt: "önemli"
+  answer: "important"
+  lemma: "önemli"
+  target: "önemli"
+  sentence: "Kahvaltı günün en önemli öğünü."
+  sentenceTranslation: "Breakfast is the most important meal of the day."
+  explanation: '"Önemli değil" means it does not matter.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-032
+  level: A2
+  frequencyRank: 32
+  situation: time-numbers
+  cardType: production
+  prompt: "season"
+  answer: "mevsim"
+  lemma: "mevsim"
+  target: "mevsim"
+  sentence: "En sevdiğim mevsim sonbahar."
+  sentenceTranslation: "My favourite season is autumn."
+  explanation: 'The four are "ilkbahar", "yaz", "sonbahar" and "kış".'
+  grammarTags:
+    - noun
+- id: turkish-a2-033
+  level: A2
+  frequencyRank: 33
+  situation: food-dining
+  cardType: cloze
+  prompt: "Ben vejetaryenim, hiç et ___."
+  answer: "yemem"
+  lemma: "yemek"
+  target: "yemem"
+  sentence: "Ben vejetaryenim, hiç et yemem."
+  sentenceTranslation: "I am a vegetarian, I never eat meat."
+  acceptedAnswers:
+    - "yemiyorum"
+  hint: "(I don't eat)"
+  explanation: 'Negative habit. The "I" form ends in -mem or -mam.'
+  grammarTags:
+    - verb
+    - aorist
+    - negative
+- id: turkish-a2-034
+  level: A2
+  frequencyRank: 34
+  situation: health-help
+  cardType: recognition
+  prompt: "öksürmek"
+  answer: "to cough"
+  lemma: "öksürmek"
+  target: "öksürmek"
+  sentence: "Kardeşim bütün gece öksürdü."
+  sentenceTranslation: "My brother coughed all night."
+  explanation: 'A cough is "öksürük".'
+  grammarTags:
+    - verb
+- id: turkish-a2-035
+  level: A2
+  frequencyRank: 35
+  situation: travel
+  cardType: cloze
+  prompt: "Vapura ___ için iskeleye yürüdük."
+  answer: "binmek"
+  lemma: "binmek"
+  target: "binmek"
+  sentence: "Vapura binmek için iskeleye yürüdük."
+  sentenceTranslation: "We walked to the pier to get on the ferry."
+  hint: "(to get on)"
+  explanation: 'The vehicle takes the dative. The opposite is "inmek".'
+  grammarTags:
+    - verb
+- id: turkish-a2-036
+  level: A2
+  frequencyRank: 36
+  situation: daily-routine
+  cardType: recognition
+  prompt: "temizlemek"
+  answer: "to clean"
+  lemma: "temizlemek"
+  target: "temizlemek"
+  sentence: "Cumartesi günleri evi temizleriz."
+  sentenceTranslation: "We clean the house on Saturdays."
+  explanation: "The object takes the accusative."
+  grammarTags:
+    - verb
+- id: turkish-a2-037
+  level: A2
+  frequencyRank: 37
+  situation: work-study
+  cardType: production
+  prompt: "company"
+  answer: "şirket"
+  lemma: "şirket"
+  target: "şirket"
+  sentence: "Bu şirket yeni mühendisler arıyor."
+  sentenceTranslation: "This company is looking for new engineers."
+  acceptedAnswers:
+    - "firma"
+  explanation: 'A company owner is "şirket sahibi".'
+  grammarTags:
+    - noun
+- id: turkish-a2-038
+  level: A2
+  frequencyRank: 38
+  situation: greetings
+  cardType: cloze
+  prompt: "Bizi cumartesi akşamı düğüne ___."
+  answer: "davet ettiler"
+  lemma: "davet etmek"
+  target: "davet ettiler"
+  sentence: "Bizi cumartesi akşamı düğüne davet ettiler."
+  sentenceTranslation: "They invited us to the wedding on Saturday evening."
+  acceptedAnswers:
+    - "çağırdılar"
+  hint: "(they invited)"
+  explanation: "You invite someone (accusative) to an event (dative)."
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-039
+  level: A2
+  frequencyRank: 39
+  situation: connectors
+  cardType: recognition
+  prompt: "ayrıca"
+  answer: "also"
+  lemma: "ayrıca"
+  target: "ayrıca"
+  sentence: "Otel ucuz, ayrıca denize de yakın."
+  sentenceTranslation: "The hotel is cheap, and it is also near the sea."
+  acceptedAnswers:
+    - "in addition"
+    - "besides"
+  explanation: "Adds a further point to an argument."
+  grammarTags:
+    - conjunction
+- id: turkish-a2-040
+  level: A2
+  frequencyRank: 40
+  situation: shopping
+  cardType: production
+  prompt: "shirt"
+  answer: "gömlek"
+  lemma: "gömlek"
+  target: "gömlek"
+  sentence: "Bu gömlek ütü istemiyor."
+  sentenceTranslation: "This shirt does not need ironing."
+  explanation: '"Gömleği" shows k softening to ğ.'
+  grammarTags:
+    - noun
+- id: turkish-a2-041
+  level: A2
+  frequencyRank: 41
+  situation: travel
+  cardType: recognition
+  prompt: "biniş kartı"
+  answer: "boarding pass"
+  lemma: "biniş kartı"
+  target: "biniş kartı"
+  sentence: "Biniş kartınızı ve pasaportunuzu görebilir miyim?"
+  sentenceTranslation: "May I see your boarding pass and passport?"
+  explanation: 'From "binmek" (to board).'
+  grammarTags:
+    - noun
+- id: turkish-a2-042
+  level: A2
+  frequencyRank: 42
+  situation: health-help
+  cardType: cloze
+  prompt: "Yüzün çok solgun, biraz ___."
+  answer: "yatmalısın"
+  lemma: "yatmak"
+  target: "yatmalısın"
+  sentence: "Yüzün çok solgun, biraz yatmalısın."
+  sentenceTranslation: "Your face is very pale, you should lie down a little."
+  acceptedAnswers:
+    - "uzanmalısın"
+  hint: "(you should lie down)"
+  explanation: "The ending -malı follows back vowels like a."
+  grammarTags:
+    - verb
+    - necessity
+- id: turkish-a2-043
+  level: A2
+  frequencyRank: 43
+  situation: time-numbers
+  cardType: production
+  prompt: "noon"
+  answer: "öğle"
+  lemma: "öğle"
+  target: "öğle"
+  sentence: "Yarın öğle vakti müsait misin?"
+  sentenceTranslation: "Are you free around noon tomorrow?"
+  acceptedAnswers:
+    - "öğlen"
+  explanation: '"Öğle yemeği" is lunch.'
+  grammarTags:
+    - noun
+- id: turkish-a2-044
+  level: A2
+  frequencyRank: 44
+  situation: food-dining
+  cardType: recognition
+  prompt: "acı"
+  answer: "spicy"
+  lemma: "acı"
+  target: "acı"
+  sentence: "Adana kebabı biraz acı olur."
+  sentenceTranslation: "Adana kebab is a little spicy."
+  acceptedAnswers:
+    - "hot"
+    - "bitter"
+    - "pain"
+  explanation: "As a noun it means pain."
+  grammarTags:
+    - adjective
+- id: turkish-a2-045
+  level: A2
+  frequencyRank: 45
+  situation: work-study
+  cardType: cloze
+  prompt: "Raporu dün gece ___ ve gönderdim."
+  answer: "bitirdim"
+  lemma: "bitirmek"
+  target: "bitirdim"
+  sentence: "Raporu dün gece bitirdim ve gönderdim."
+  sentenceTranslation: "I finished the report last night and sent it."
+  acceptedAnswers:
+    - "tamamladım"
+  hint: "(I finished)"
+  explanation: '"Bitirmek" needs an object. "Bitmek" is for things that end.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-046
+  level: A2
+  frequencyRank: 46
+  situation: opinions
+  cardType: recognition
+  prompt: "sıkıcı"
+  answer: "boring"
+  lemma: "sıkıcı"
+  target: "sıkıcı"
+  sentence: "Konuşma o kadar sıkıcıydı ki uyudum."
+  sentenceTranslation: "The talk was so boring that I fell asleep."
+  explanation: '"Sıkılmak" means to be bored.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-047
+  level: A2
+  frequencyRank: 47
+  situation: connectors
+  cardType: cloze
+  prompt: "Hava kötü, ___ dışarı çıkıyoruz."
+  answer: "yine de"
+  lemma: "yine de"
+  target: "yine de"
+  sentence: "Hava kötü, yine de dışarı çıkıyoruz."
+  sentenceTranslation: "The weather is bad, even so we are going out."
+  acceptedAnswers:
+    - "gene de"
+  hint: "(still, even so)"
+  explanation: "Introduces a result that goes against expectation."
+  grammarTags:
+    - conjunction
+- id: turkish-a2-048
+  level: A2
+  frequencyRank: 48
+  situation: daily-routine
+  cardType: production
+  prompt: "stairs"
+  answer: "merdiven"
+  lemma: "merdiven"
+  target: "merdiven"
+  sentence: "Asansör bozuk, merdiven kullanıyoruz."
+  sentenceTranslation: "The lift is broken, we are using the stairs."
+  acceptedAnswers:
+    - "merdivenler"
+  explanation: "Usually singular in Turkish. It also means ladder."
+  grammarTags:
+    - noun
+- id: turkish-a2-049
+  level: A2
+  frequencyRank: 49
+  situation: shopping
+  cardType: recognition
+  prompt: "kasa"
+  answer: "cash desk"
+  lemma: "kasa"
+  target: "kasa"
+  sentence: "Kasa orada, mağazanın sonunda."
+  sentenceTranslation: "The checkout is over there, at the end of the store."
+  acceptedAnswers:
+    - "checkout"
+    - "till"
+  explanation: 'A cashier is "kasiyer".'
+  grammarTags:
+    - noun
+- id: turkish-a2-050
+  level: A2
+  frequencyRank: 50
+  situation: travel
+  cardType: cloze
+  prompt: "İstanbul'dan Ankara'ya yol beş saat ___."
+  answer: "sürüyor"
+  lemma: "sürmek"
+  target: "sürüyor"
+  sentence: "İstanbul'dan Ankara'ya yol beş saat sürüyor."
+  sentenceTranslation: "The trip from Istanbul to Ankara takes five hours."
+  acceptedAnswers:
+    - "sürer"
+  hint: "(takes, time)"
+  explanation: '"Sürmek" is to last. It also means to drive.'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-051
+  level: A2
+  frequencyRank: 51
+  situation: greetings
+  cardType: recognition
+  prompt: "düğün"
+  answer: "wedding"
+  lemma: "düğün"
+  target: "düğün"
+  sentence: "Kuzenimin düğünü ağustosta olacak."
+  sentenceTranslation: "My cousin's wedding will be in August."
+  explanation: "Guests often pin gold coins on the couple."
+  grammarTags:
+    - noun
+- id: turkish-a2-052
+  level: A2
+  frequencyRank: 52
+  situation: health-help
+  cardType: production
+  prompt: "throat"
+  answer: "boğaz"
+  lemma: "boğaz"
+  target: "boğaz"
+  sentence: "Boğazım çok kuru, su verir misin?"
+  sentenceTranslation: "My throat is very dry, can you give me water?"
+  explanation: 'With a capital letter "Boğaz" is the Bosphorus.'
+  grammarTags:
+    - noun
+- id: turkish-a2-053
+  level: A2
+  frequencyRank: 53
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Annem ___ erken uyanır."
+  answer: "her zaman"
+  lemma: "her zaman"
+  target: "her zaman"
+  sentence: "Annem her zaman erken uyanır."
+  sentenceTranslation: "My mother always wakes up early."
+  acceptedAnswers:
+    - "hep"
+    - "daima"
+  hint: "(always)"
+  explanation: '"Hep" is the shorter spoken version.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-054
+  level: A2
+  frequencyRank: 54
+  situation: daily-routine
+  cardType: recognition
+  prompt: "kirli"
+  answer: "dirty"
+  lemma: "kirli"
+  target: "kirli"
+  sentence: "Kirli çamaşırları sepete koy."
+  sentenceTranslation: "Put the dirty laundry in the basket."
+  explanation: '"Kir" is dirt. Opposite of "temiz".'
+  grammarTags:
+    - adjective
+- id: turkish-a2-055
+  level: A2
+  frequencyRank: 55
+  situation: food-dining
+  cardType: cloze
+  prompt: "Babam mutfakta bizim için makarna ___."
+  answer: "pişiriyor"
+  lemma: "pişirmek"
+  target: "pişiriyor"
+  sentence: "Babam mutfakta bizim için makarna pişiriyor."
+  sentenceTranslation: "My father is cooking pasta for us in the kitchen."
+  acceptedAnswers:
+    - "yapıyor"
+  hint: "(is cooking)"
+  explanation: '"Pişirmek" needs an object. Food itself "pişer".'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-056
+  level: A2
+  frequencyRank: 56
+  situation: work-study
+  cardType: recognition
+  prompt: "ödev"
+  answer: "homework"
+  lemma: "ödev"
+  target: "ödev"
+  sentence: "Bu akşam bitirmem gereken ödev var."
+  sentenceTranslation: "I have homework that I need to finish tonight."
+  acceptedAnswers:
+    - "assignment"
+  explanation: '"Ödev yapmak" means to do homework.'
+  grammarTags:
+    - noun
+- id: turkish-a2-057
+  level: A2
+  frequencyRank: 57
+  situation: opinions
+  cardType: production
+  prompt: "comfortable"
+  answer: "rahat"
+  lemma: "rahat"
+  target: "rahat"
+  sentence: "Yeni koltuk çok rahat, dene."
+  sentenceTranslation: "The new armchair is very comfortable, try it."
+  acceptedAnswers:
+    - "konforlu"
+  explanation: '"Rahat ol" means relax.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-058
+  level: A2
+  frequencyRank: 58
+  situation: connectors
+  cardType: cloze
+  prompt: "Ne çay ___ kahve içerim."
+  answer: "ne de"
+  lemma: "ne de"
+  target: "ne de"
+  sentence: "Ne çay ne de kahve içerim."
+  sentenceTranslation: "I drink neither tea nor coffee."
+  hint: "(nor)"
+  explanation: 'With "ne ... ne de" the verb stays positive.'
+  grammarTags:
+    - conjunction
+- id: turkish-a2-059
+  level: A2
+  frequencyRank: 59
+  situation: travel
+  cardType: recognition
+  prompt: "kalkmak"
+  answer: "to depart"
+  lemma: "kalkmak"
+  target: "kalkmak"
+  sentence: "Uçak tam zamanında kalkıyor."
+  sentenceTranslation: "The plane departs exactly on time."
+  acceptedAnswers:
+    - "to get up"
+    - "to stand up"
+  explanation: "For vehicles it means to depart. For people it means to get up."
+  grammarTags:
+    - verb
+- id: turkish-a2-060
+  level: A2
+  frequencyRank: 60
+  situation: shopping
+  cardType: production
+  prompt: "cash"
+  answer: "nakit"
+  lemma: "nakit"
+  target: "nakit"
+  sentence: "Burada sadece nakit geçiyor."
+  sentenceTranslation: "Only cash is accepted here."
+  acceptedAnswers:
+    - "peşin"
+  explanation: '"Nakit mi, kart mı?" is the usual question at the till.'
+  grammarTags:
+    - noun
+- id: turkish-a2-061
+  level: A2
+  frequencyRank: 61
+  situation: health-help
+  cardType: recognition
+  prompt: "baş ağrısı"
+  answer: "headache"
+  lemma: "baş ağrısı"
+  target: "baş ağrısı"
+  sentence: "Baş ağrısı için bir ilaç var mı?"
+  sentenceTranslation: "Is there a medicine for a headache?"
+  explanation: 'Swap "baş" for "karın" to get a stomach ache.'
+  grammarTags:
+    - noun
+- id: turkish-a2-062
+  level: A2
+  frequencyRank: 62
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Sabah ___ ilk önce su içerim."
+  answer: "uyanınca"
+  lemma: "uyanmak"
+  target: "uyanınca"
+  sentence: "Sabah uyanınca ilk önce su içerim."
+  sentenceTranslation: "When I wake up in the morning I drink water first."
+  acceptedAnswers:
+    - "uyandığımda"
+    - "uyanır uyanmaz"
+  hint: "(when I wake up)"
+  explanation: "The ending -ınca means when or as soon as."
+  grammarTags:
+    - verb
+    - converb
+- id: turkish-a2-063
+  level: A2
+  frequencyRank: 63
+  situation: work-study
+  cardType: production
+  prompt: "mistake"
+  answer: "hata"
+  lemma: "hata"
+  target: "hata"
+  sentence: "Raporda küçük bir hata buldum."
+  sentenceTranslation: "I found a small mistake in the report."
+  acceptedAnswers:
+    - "yanlış"
+    - "yanlışlık"
+  explanation: '"Hata yapmak" means to make a mistake.'
+  grammarTags:
+    - noun
+- id: turkish-a2-064
+  level: A2
+  frequencyRank: 64
+  situation: time-numbers
+  cardType: recognition
+  prompt: "nadiren"
+  answer: "rarely"
+  lemma: "nadiren"
+  target: "nadiren"
+  sentence: "Nadiren televizyon izlerim, kitabı tercih ederim."
+  sentenceTranslation: "I rarely watch television, I prefer books."
+  acceptedAnswers:
+    - "seldom"
+  explanation: "The verb stays positive."
+  grammarTags:
+    - adverb
+- id: turkish-a2-065
+  level: A2
+  frequencyRank: 65
+  situation: greetings
+  cardType: cloze
+  prompt: "İyi ki doğdun, ___ kutlu olsun!"
+  answer: "doğum günün"
+  lemma: "doğum günü"
+  target: "doğum günün"
+  sentence: "İyi ki doğdun, doğum günün kutlu olsun!"
+  sentenceTranslation: "I'm glad you were born, happy birthday!"
+  hint: "(your birthday)"
+  explanation: '"Kutlu olsun" congratulates someone on a special day.'
+  grammarTags:
+    - noun
+    - possessive
+- id: turkish-a2-066
+  level: A2
+  frequencyRank: 66
+  situation: food-dining
+  cardType: recognition
+  prompt: "bahşiş"
+  answer: "tip"
+  lemma: "bahşiş"
+  target: "bahşiş"
+  sentence: "Garsona biraz bahşiş bıraktık."
+  sentenceTranslation: "We left the waiter a small tip."
+  explanation: "Around ten percent is normal in restaurants."
+  grammarTags:
+    - noun
+- id: turkish-a2-067
+  level: A2
+  frequencyRank: 67
+  situation: travel
+  cardType: cloze
+  prompt: "Bu caddeden ___ gidin, sonra sağa dönün."
+  answer: "dümdüz"
+  lemma: "dümdüz"
+  target: "dümdüz"
+  sentence: "Bu caddeden dümdüz gidin, sonra sağa dönün."
+  sentenceTranslation: "Go straight ahead on this street, then turn right."
+  acceptedAnswers:
+    - "düz"
+    - "doğru"
+  hint: "(straight ahead)"
+  explanation: 'An intensified form of "düz" (straight).'
+  grammarTags:
+    - adverb
+- id: turkish-a2-068
+  level: A2
+  frequencyRank: 68
+  situation: opinions
+  cardType: production
+  prompt: "right"
+  answer: "haklı"
+  lemma: "haklı"
+  target: "haklı"
+  sentence: "Sen haklı çıktın, film çok uzundu."
+  sentenceTranslation: "You turned out right, the film was very long."
+  hint: "(of a person)"
+  explanation: '"Haklısın" means you are right. For facts use "doğru".'
+  grammarTags:
+    - adjective
+- id: turkish-a2-069
+  level: A2
+  frequencyRank: 69
+  situation: daily-routine
+  cardType: recognition
+  prompt: "perde"
+  answer: "curtain"
+  lemma: "perde"
+  target: "perde"
+  sentence: "Güneş geliyor, perdeyi kapatır mısın?"
+  sentenceTranslation: "The sun is coming in, will you close the curtain?"
+  explanation: "It also means an act of a play."
+  grammarTags:
+    - noun
+- id: turkish-a2-070
+  level: A2
+  frequencyRank: 70
+  situation: shopping
+  cardType: cloze
+  prompt: "Bu etek küçük geldi, ___ istiyorum."
+  answer: "değiştirmek"
+  lemma: "değiştirmek"
+  target: "değiştirmek"
+  sentence: "Bu etek küçük geldi, değiştirmek istiyorum."
+  sentenceTranslation: "This skirt was too small, I want to exchange it."
+  hint: "(to exchange)"
+  explanation: 'Keep the "fiş" (receipt) if you may need this.'
+  grammarTags:
+    - verb
+- id: turkish-a2-071
+  level: A2
+  frequencyRank: 71
+  situation: connectors
+  cardType: recognition
+  prompt: "hem"
+  answer: "both"
+  lemma: "hem"
+  target: "hem"
+  sentence: "Hem yorgunum hem de açım."
+  sentenceTranslation: "I am both tired and hungry."
+  acceptedAnswers:
+    - "both ... and"
+  explanation: 'Used in the pair "hem ... hem de".'
+  grammarTags:
+    - conjunction
+- id: turkish-a2-072
+  level: A2
+  frequencyRank: 72
+  situation: health-help
+  cardType: production
+  prompt: "nurse"
+  answer: "hemşire"
+  lemma: "hemşire"
+  target: "hemşire"
+  sentence: "Hemşire kolumdan kan aldı."
+  sentenceTranslation: "The nurse took blood from my arm."
+  explanation: "Used for nurses of any gender."
+  grammarTags:
+    - noun
+- id: turkish-a2-073
+  level: A2
+  frequencyRank: 73
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Cuma geldiler, ___ gün geri döndüler."
+  answer: "ertesi"
+  lemma: "ertesi"
+  target: "ertesi"
+  sentence: "Cuma geldiler, ertesi gün geri döndüler."
+  sentenceTranslation: "They came on Friday and went back the following day."
+  hint: "(the following, day)"
+  explanation: 'Used in stories about the past. For the future use "sonraki".'
+  grammarTags:
+    - adjective
+- id: turkish-a2-074
+  level: A2
+  frequencyRank: 74
+  situation: travel
+  cardType: recognition
+  prompt: "vapur"
+  answer: "ferry"
+  lemma: "vapur"
+  target: "vapur"
+  sentence: "Vapur Kadıköy'den Beşiktaş'a gidiyor."
+  sentenceTranslation: "The ferry goes from Kadıköy to Beşiktaş."
+  acceptedAnswers:
+    - "steamboat"
+  explanation: "A classic way to cross the Bosphorus."
+  grammarTags:
+    - noun
+- id: turkish-a2-075
+  level: A2
+  frequencyRank: 75
+  situation: work-study
+  cardType: cloze
+  prompt: "Üç yıl önce üniversiteden ___."
+  answer: "mezun oldum"
+  lemma: "mezun olmak"
+  target: "mezun oldum"
+  sentence: "Üç yıl önce üniversiteden mezun oldum."
+  sentenceTranslation: "I graduated from university three years ago."
+  hint: "(I graduated)"
+  explanation: "The school takes the ablative -den or -dan."
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-076
+  level: A2
+  frequencyRank: 76
+  situation: food-dining
+  cardType: recognition
+  prompt: "çatal"
+  answer: "fork"
+  lemma: "çatal"
+  target: "çatal"
+  sentence: "Pardon, bir çatal daha alabilir miyiz?"
+  sentenceTranslation: "Excuse me, could we have another fork?"
+  explanation: 'The set is "çatal, bıçak, kaşık".'
+  grammarTags:
+    - noun
+- id: turkish-a2-077
+  level: A2
+  frequencyRank: 77
+  situation: greetings
+  cardType: production
+  prompt: "to chat"
+  answer: "sohbet etmek"
+  lemma: "sohbet etmek"
+  target: "sohbet etmek"
+  sentence: "Komşularla sohbet etmek hoşuma gidiyor."
+  sentenceTranslation: "I enjoy chatting with the neighbours."
+  acceptedAnswers:
+    - "muhabbet etmek"
+    - "konuşmak"
+  explanation: 'A chat is "sohbet".'
+  grammarTags:
+    - verb
+- id: turkish-a2-078
+  level: A2
+  frequencyRank: 78
+  situation: opinions
+  cardType: cloze
+  prompt: "Dünkü filmi ___ mi, nasıldı?"
+  answer: "beğendin"
+  lemma: "beğenmek"
+  target: "beğendin"
+  sentence: "Dünkü filmi beğendin mi, nasıldı?"
+  sentenceTranslation: "Did you like yesterday's film, how was it?"
+  acceptedAnswers:
+    - "sevdin"
+  hint: "(did you like)"
+  explanation: '"Beğenmek" is to like on first impression. "Sevmek" is deeper.'
+  grammarTags:
+    - verb
+    - past
+    - question
+- id: turkish-a2-079
+  level: A2
+  frequencyRank: 79
+  situation: connectors
+  cardType: recognition
+  prompt: "henüz"
+  answer: "yet"
+  lemma: "henüz"
+  target: "henüz"
+  sentence: "Yemek henüz hazır değil."
+  sentenceTranslation: "The food is not ready yet."
+  acceptedAnswers:
+    - "just"
+    - "still"
+  explanation: 'With a negative verb it means "not yet".'
+  grammarTags:
+    - adverb
+- id: turkish-a2-080
+  level: A2
+  frequencyRank: 80
+  situation: daily-routine
+  cardType: production
+  prompt: "rubbish"
+  answer: "çöp"
+  lemma: "çöp"
+  target: "çöp"
+  sentence: "Çöpü akşam dışarı çıkarır mısın?"
+  sentenceTranslation: "Will you take out the rubbish in the evening?"
+  explanation: 'The bin is "çöp kutusu".'
+  grammarTags:
+    - noun
+- id: turkish-a2-081
+  level: A2
+  frequencyRank: 81
+  situation: shopping
+  cardType: recognition
+  prompt: "cüzdan"
+  answer: "wallet"
+  lemma: "cüzdan"
+  target: "cüzdan"
+  sentence: "Cüzdanımı takside unuttum galiba."
+  sentenceTranslation: "I think I forgot my wallet in the taxi."
+  acceptedAnswers:
+    - "purse"
+  explanation: 'Losing one is reported to the "polis".'
+  grammarTags:
+    - noun
+- id: turkish-a2-082
+  level: A2
+  frequencyRank: 82
+  situation: travel
+  cardType: cloze
+  prompt: "İzmir'e bir ___ bilet alacağım."
+  answer: "gidiş dönüş"
+  lemma: "gidiş dönüş"
+  target: "gidiş dönüş"
+  sentence: "İzmir'e bir gidiş dönüş bilet alacağım."
+  sentenceTranslation: "I will buy a return ticket to İzmir."
+  hint: "(return, ticket)"
+  explanation: '"Tek yön" is a one way ticket.'
+  grammarTags:
+    - noun
+- id: turkish-a2-083
+  level: A2
+  frequencyRank: 83
+  situation: health-help
+  cardType: production
+  prompt: "tooth"
+  answer: "diş"
+  lemma: "diş"
+  target: "diş"
+  sentence: "Bu diş soğuk suda ağrıyor."
+  sentenceTranslation: "This tooth hurts with cold water."
+  explanation: 'A dentist is "dişçi" or "diş hekimi".'
+  grammarTags:
+    - noun
+- id: turkish-a2-084
+  level: A2
+  frequencyRank: 84
+  situation: work-study
+  cardType: recognition
+  prompt: "iş arkadaşı"
+  answer: "colleague"
+  lemma: "iş arkadaşı"
+  target: "iş arkadaşı"
+  sentence: "Bir iş arkadaşım Kanada'ya taşındı."
+  sentenceTranslation: "A colleague of mine moved to Canada."
+  acceptedAnswers:
+    - "coworker"
+  explanation: '"Meslektaş" is a person in the same profession.'
+  grammarTags:
+    - noun
+- id: turkish-a2-085
+  level: A2
+  frequencyRank: 85
+  situation: connectors
+  cardType: cloze
+  prompt: "Bekârım, ___ tek başıma yaşıyorum."
+  answer: "yani"
+  lemma: "yani"
+  target: "yani"
+  sentence: "Bekârım, yani tek başıma yaşıyorum."
+  sentenceTranslation: "I am single, in other words I live alone."
+  hint: "(I mean, in other words)"
+  explanation: "Also a very common spoken filler."
+  grammarTags:
+    - conjunction
+- id: turkish-a2-086
+  level: A2
+  frequencyRank: 86
+  situation: time-numbers
+  cardType: recognition
+  prompt: "mevsimlik"
+  answer: "seasonal"
+  lemma: "mevsimlik"
+  target: "mevsimlik"
+  sentence: "Pazardan mevsimlik meyve alırız."
+  sentenceTranslation: "We buy seasonal fruit from the market."
+  explanation: '"Mevsim" plus -lik.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-087
+  level: A2
+  frequencyRank: 87
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Spordan sonra hemen ___."
+  answer: "duş alırım"
+  lemma: "duş almak"
+  target: "duş alırım"
+  sentence: "Spordan sonra hemen duş alırım."
+  sentenceTranslation: "I take a shower right after sport."
+  acceptedAnswers:
+    - "duş yaparım"
+  hint: "(I take a shower)"
+  explanation: '"Duş almak" is literally to take a shower.'
+  grammarTags:
+    - verb
+    - aorist
+- id: turkish-a2-088
+  level: A2
+  frequencyRank: 88
+  situation: food-dining
+  cardType: production
+  prompt: "chicken"
+  answer: "tavuk"
+  lemma: "tavuk"
+  target: "tavuk"
+  sentence: "Izgara tavuk ve salata istiyorum."
+  sentenceTranslation: "I would like grilled chicken and salad."
+  acceptedAnswers:
+    - "piliç"
+  explanation: "Also the living bird, a hen."
+  grammarTags:
+    - noun
+- id: turkish-a2-089
+  level: A2
+  frequencyRank: 89
+  situation: opinions
+  cardType: recognition
+  prompt: "tehlikeli"
+  answer: "dangerous"
+  lemma: "tehlikeli"
+  target: "tehlikeli"
+  sentence: "Bu yolda gece araba kullanmak tehlikeli."
+  sentenceTranslation: "Driving on this road at night is dangerous."
+  explanation: '"Tehlike" is danger.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-090
+  level: A2
+  frequencyRank: 90
+  situation: greetings
+  cardType: cloze
+  prompt: "Yeni işin için seni ___!"
+  answer: "kutlarım"
+  lemma: "kutlamak"
+  target: "kutlarım"
+  sentence: "Yeni işin için seni kutlarım!"
+  sentenceTranslation: "I congratulate you on your new job!"
+  acceptedAnswers:
+    - "tebrik ederim"
+  hint: "(I congratulate)"
+  explanation: '"Tebrikler" is the quick way to say congratulations.'
+  grammarTags:
+    - verb
+    - aorist
+- id: turkish-a2-091
+  level: A2
+  frequencyRank: 91
+  situation: travel
+  cardType: recognition
+  prompt: "köprü"
+  answer: "bridge"
+  lemma: "köprü"
+  target: "köprü"
+  sentence: "Köprüden bütün şehir görünüyor."
+  sentenceTranslation: "You can see the whole city from the bridge."
+  explanation: "Istanbul has three bridges over the Bosphorus."
+  grammarTags:
+    - noun
+- id: turkish-a2-092
+  level: A2
+  frequencyRank: 92
+  situation: shopping
+  cardType: production
+  prompt: "skirt"
+  answer: "etek"
+  lemma: "etek"
+  target: "etek"
+  sentence: "Bu etek mavi bluzla güzel durur."
+  sentenceTranslation: "This skirt goes nicely with the blue blouse."
+  explanation: '"Eteği" shows k softening to ğ.'
+  grammarTags:
+    - noun
+- id: turkish-a2-093
+  level: A2
+  frequencyRank: 93
+  situation: health-help
+  cardType: cloze
+  prompt: "Dedem ameliyattan sonra çabuk ___."
+  answer: "iyileşti"
+  lemma: "iyileşmek"
+  target: "iyileşti"
+  sentence: "Dedem ameliyattan sonra çabuk iyileşti."
+  sentenceTranslation: "My grandfather got better quickly after the operation."
+  acceptedAnswers:
+    - "düzeldi"
+  hint: "(got better)"
+  explanation: '"İyi" plus -leş gives "to become good".'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-094
+  level: A2
+  frequencyRank: 94
+  situation: daily-routine
+  cardType: recognition
+  prompt: "taşınmak"
+  answer: "to move"
+  lemma: "taşınmak"
+  target: "taşınmak"
+  sentence: "Gelecek ay yeni bir eve taşınıyoruz."
+  sentenceTranslation: "We are moving to a new house next month."
+  acceptedAnswers:
+    - "to move house"
+  explanation: 'Moving house only. To move an object is "taşımak".'
+  grammarTags:
+    - verb
+- id: turkish-a2-095
+  level: A2
+  frequencyRank: 95
+  situation: time-numbers
+  cardType: production
+  prompt: "weekend"
+  answer: "hafta sonu"
+  lemma: "hafta sonu"
+  target: "hafta sonu"
+  sentence: "Bu hafta sonu dağa gidiyoruz."
+  sentenceTranslation: "We are going to the mountains this weekend."
+  explanation: '"Hafta içi" is a weekday.'
+  grammarTags:
+    - noun
+- id: turkish-a2-096
+  level: A2
+  frequencyRank: 96
+  situation: connectors
+  cardType: recognition
+  prompt: "artık"
+  answer: "any more"
+  lemma: "artık"
+  target: "artık"
+  sentence: "Artık sigara içmiyorum, bıraktım."
+  sentenceTranslation: "I don't smoke any more, I quit."
+  acceptedAnswers:
+    - "from now on"
+    - "now"
+  explanation: 'Marks a change. With a negative verb it means "no longer".'
+  grammarTags:
+    - adverb
+- id: turkish-a2-097
+  level: A2
+  frequencyRank: 97
+  situation: work-study
+  cardType: cloze
+  prompt: "Ben ___ genelde müzik dinlerim."
+  answer: "çalışırken"
+  lemma: "çalışmak"
+  target: "çalışırken"
+  sentence: "Ben çalışırken genelde müzik dinlerim."
+  sentenceTranslation: "I usually listen to music while working."
+  hint: "(while working)"
+  explanation: "The ending -ken means while. It never changes its vowel."
+  grammarTags:
+    - verb
+    - converb
+- id: turkish-a2-098
+  level: A2
+  frequencyRank: 98
+  situation: food-dining
+  cardType: production
+  prompt: "knife"
+  answer: "bıçak"
+  lemma: "bıçak"
+  target: "bıçak"
+  sentence: "Bu bıçak hiç kesmiyor."
+  sentenceTranslation: "This knife does not cut at all."
+  explanation: '"Bıçağı" shows k softening to ğ.'
+  grammarTags:
+    - noun
+- id: turkish-a2-099
+  level: A2
+  frequencyRank: 99
+  situation: travel
+  cardType: recognition
+  prompt: "rezervasyon"
+  answer: "reservation"
+  lemma: "rezervasyon"
+  target: "rezervasyon"
+  sentence: "İki kişilik rezervasyon yaptırdık."
+  sentenceTranslation: "We made a reservation for two people."
+  acceptedAnswers:
+    - "booking"
+  explanation: '"İki kişilik" means for two people.'
+  grammarTags:
+    - noun
+- id: turkish-a2-100
+  level: A2
+  frequencyRank: 100
+  situation: opinions
+  cardType: cloze
+  prompt: "___ hangi renk daha güzel duruyor?"
+  answer: "Sence"
+  lemma: "sence"
+  target: "Sence"
+  sentence: "Sence hangi renk daha güzel duruyor?"
+  sentenceTranslation: "In your opinion which colour looks better?"
+  acceptedAnswers:
+    - "sana göre"
+  hint: "(in your opinion)"
+  explanation: '"Sen" plus -ce. The polite form is "sizce".'
+  grammarTags:
+    - adverb
+- id: turkish-a2-101
+  level: A2
+  frequencyRank: 101
+  situation: health-help
+  cardType: recognition
+  prompt: "nezle"
+  answer: "a cold"
+  lemma: "nezle"
+  target: "nezle"
+  sentence: "Nezle oldum, burnum hiç durmuyor."
+  sentenceTranslation: "I caught a cold, my nose won't stop running."
+  acceptedAnswers:
+    - "cold"
+  explanation: 'Milder than "grip" (flu).'
+  grammarTags:
+    - noun
+- id: turkish-a2-102
+  level: A2
+  frequencyRank: 102
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Eşim çocuklar için sandviç ___."
+  answer: "hazırlıyor"
+  lemma: "hazırlamak"
+  target: "hazırlıyor"
+  sentence: "Eşim çocuklar için sandviç hazırlıyor."
+  sentenceTranslation: "My spouse is preparing sandwiches for the children."
+  acceptedAnswers:
+    - "yapıyor"
+  hint: "(is preparing)"
+  explanation: '"Hazır" (ready) plus -la makes the verb.'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-103
+  level: A2
+  frequencyRank: 103
+  situation: greetings
+  cardType: production
+  prompt: "polite"
+  answer: "nazik"
+  lemma: "nazik"
+  target: "nazik"
+  sentence: "Üst kattaki komşumuz çok nazik."
+  sentenceTranslation: "Our neighbour upstairs is very polite."
+  acceptedAnswers:
+    - "kibar"
+  explanation: '"Kibar" is a close synonym. Opposite of "kaba" (rude).'
+  grammarTags:
+    - adjective
+- id: turkish-a2-104
+  level: A2
+  frequencyRank: 104
+  situation: shopping
+  cardType: recognition
+  prompt: "para üstü"
+  answer: "change"
+  lemma: "para üstü"
+  target: "para üstü"
+  sentence: "Para üstünü kasada unutmuşum."
+  sentenceTranslation: "It seems I left my change at the till."
+  explanation: 'Small coins are "bozuk para".'
+  grammarTags:
+    - noun
+- id: turkish-a2-105
+  level: A2
+  frequencyRank: 105
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Haftada ___ yüzmeye gidiyorum."
+  answer: "iki kez"
+  lemma: "iki kez"
+  target: "iki kez"
+  sentence: "Haftada iki kez yüzmeye gidiyorum."
+  sentenceTranslation: "I go swimming twice a week."
+  acceptedAnswers:
+    - "iki kere"
+    - "iki defa"
+  hint: "(twice)"
+  explanation: '"Kez", "kere" and "defa" all mean times.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-106
+  level: A2
+  frequencyRank: 106
+  situation: work-study
+  cardType: recognition
+  prompt: "başlamak"
+  answer: "to start"
+  lemma: "başlamak"
+  target: "başlamak"
+  sentence: "Yeni işime pazartesi başlıyorum."
+  sentenceTranslation: "I am starting my new job on Monday."
+  acceptedAnswers:
+    - "to begin"
+  explanation: "The thing you begin takes the dative."
+  grammarTags:
+    - verb
+- id: turkish-a2-107
+  level: A2
+  frequencyRank: 107
+  situation: travel
+  cardType: production
+  prompt: "bicycle"
+  answer: "bisiklet"
+  lemma: "bisiklet"
+  target: "bisiklet"
+  sentence: "Adada bisiklet kiralamak çok kolay."
+  sentenceTranslation: "It is very easy to rent a bicycle on the island."
+  explanation: '"Bisiklete binmek" means to ride a bicycle.'
+  grammarTags:
+    - noun
+- id: turkish-a2-108
+  level: A2
+  frequencyRank: 108
+  situation: food-dining
+  cardType: cloze
+  prompt: "Çok yürüdük, ben gerçekten ___."
+  answer: "susadım"
+  lemma: "susamak"
+  target: "susadım"
+  sentence: "Çok yürüdük, ben gerçekten susadım."
+  sentenceTranslation: "We walked a lot, I really got thirsty."
+  hint: "(I got thirsty)"
+  explanation: 'Turkish uses the past here, literally "I became thirsty".'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-109
+  level: A2
+  frequencyRank: 109
+  situation: connectors
+  cardType: recognition
+  prompt: "neyse"
+  answer: "anyway"
+  lemma: "neyse"
+  target: "neyse"
+  sentence: "Neyse, bu konuyu sonra konuşuruz."
+  sentenceTranslation: "Anyway, we will talk about this later."
+  acceptedAnswers:
+    - "never mind"
+  explanation: "Used to change the subject or drop it."
+  grammarTags:
+    - interjection
+- id: turkish-a2-110
+  level: A2
+  frequencyRank: 110
+  situation: health-help
+  cardType: cloze
+  prompt: "Futbol oynarken ayağını ___."
+  answer: "kırdı"
+  lemma: "kırmak"
+  target: "kırdı"
+  sentence: "Futbol oynarken ayağını kırdı."
+  sentenceTranslation: "He broke his foot while playing football."
+  hint: "(broke)"
+  explanation: '"Kırmak" needs an object. "Kırılmak" is to get broken.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-111
+  level: A2
+  frequencyRank: 111
+  situation: daily-routine
+  cardType: recognition
+  prompt: "halı"
+  answer: "carpet"
+  lemma: "halı"
+  target: "halı"
+  sentence: "Bu halı el yapımı ve çok eski."
+  sentenceTranslation: "This carpet is handmade and very old."
+  acceptedAnswers:
+    - "rug"
+  explanation: 'A thinner flat woven rug is "kilim".'
+  grammarTags:
+    - noun
+- id: turkish-a2-112
+  level: A2
+  frequencyRank: 112
+  situation: opinions
+  cardType: production
+  prompt: "safe"
+  answer: "güvenli"
+  lemma: "güvenli"
+  target: "güvenli"
+  sentence: "Bu mahalle geceleri de güvenli."
+  sentenceTranslation: "This neighbourhood is safe at night too."
+  acceptedAnswers:
+    - "emniyetli"
+  explanation: '"Güven" is trust.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-113
+  level: A2
+  frequencyRank: 113
+  situation: travel
+  cardType: cloze
+  prompt: "Tatil için küçük bir araba ___."
+  answer: "kiraladık"
+  lemma: "kiralamak"
+  target: "kiraladık"
+  sentence: "Tatil için küçük bir araba kiraladık."
+  sentenceTranslation: "We rented a small car for the holiday."
+  hint: "(we rented)"
+  explanation: 'From "kira" (rent) plus -la.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-114
+  level: A2
+  frequencyRank: 114
+  situation: greetings
+  cardType: recognition
+  prompt: "tebrikler"
+  answer: "congratulations"
+  lemma: "tebrikler"
+  target: "tebrikler"
+  sentence: "Tebrikler, sonunda sınavı geçmişsin!"
+  sentenceTranslation: "Congratulations, I hear you finally passed the exam!"
+  explanation: '"Tebrik ederim" is the full phrase.'
+  grammarTags:
+    - interjection
+- id: turkish-a2-115
+  level: A2
+  frequencyRank: 115
+  situation: work-study
+  cardType: production
+  prompt: "engineer"
+  answer: "mühendis"
+  lemma: "mühendis"
+  target: "mühendis"
+  sentence: "Ablam mühendis, köprü yapıyor."
+  sentenceTranslation: "My older sister is an engineer, she builds bridges."
+  explanation: "No article is used with professions."
+  grammarTags:
+    - noun
+- id: turkish-a2-116
+  level: A2
+  frequencyRank: 116
+  situation: time-numbers
+  cardType: recognition
+  prompt: "geçen"
+  answer: "last"
+  lemma: "geçen"
+  target: "geçen"
+  sentence: "Geçen hafta yeni bir telefon aldım."
+  sentenceTranslation: "I bought a new phone last week."
+  acceptedAnswers:
+    - "past"
+  explanation: '"Geçen gün" means the other day.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-117
+  level: A2
+  frequencyRank: 117
+  situation: connectors
+  cardType: cloze
+  prompt: "Acele etme, tren ___ gecikmeli."
+  answer: "zaten"
+  lemma: "zaten"
+  target: "zaten"
+  sentence: "Acele etme, tren zaten gecikmeli."
+  sentenceTranslation: "Don't hurry, the train is delayed anyway."
+  hint: "(already, anyway)"
+  explanation: "Shows the fact was true regardless."
+  grammarTags:
+    - adverb
+- id: turkish-a2-118
+  level: A2
+  frequencyRank: 118
+  situation: daily-routine
+  cardType: production
+  prompt: "to sweep"
+  answer: "süpürmek"
+  lemma: "süpürmek"
+  target: "süpürmek"
+  sentence: "Her gün mutfağı süpürmek zorundayım."
+  sentenceTranslation: "I have to sweep the kitchen every day."
+  explanation: 'A vacuum cleaner is "elektrikli süpürge".'
+  grammarTags:
+    - verb
+- id: turkish-a2-119
+  level: A2
+  frequencyRank: 119
+  situation: food-dining
+  cardType: recognition
+  prompt: "taze"
+  answer: "fresh"
+  lemma: "taze"
+  target: "taze"
+  sentence: "Bu balık taze, bu sabah tutuldu."
+  sentenceTranslation: "This fish is fresh, it was caught this morning."
+  explanation: 'Stale bread is "bayat".'
+  grammarTags:
+    - adjective
+- id: turkish-a2-120
+  level: A2
+  frequencyRank: 120
+  situation: shopping
+  cardType: cloze
+  prompt: "Düğünde uzun bir elbise ___ istiyorum."
+  answer: "giymek"
+  lemma: "giymek"
+  target: "giymek"
+  sentence: "Düğünde uzun bir elbise giymek istiyorum."
+  sentenceTranslation: "I want to wear a long dress at the wedding."
+  hint: "(to wear)"
+  explanation: 'For glasses, hats and jewellery use "takmak".'
+  grammarTags:
+    - verb
+- id: turkish-a2-121
+  level: A2
+  frequencyRank: 121
+  situation: health-help
+  cardType: recognition
+  prompt: "reçete"
+  answer: "prescription"
+  lemma: "reçete"
+  target: "reçete"
+  sentence: "Bu ilaç için reçete gerekiyor."
+  sentenceTranslation: "This medicine requires a prescription."
+  explanation: 'For cooking use "tarif" instead.'
+  grammarTags:
+    - noun
+- id: turkish-a2-122
+  level: A2
+  frequencyRank: 122
+  situation: travel
+  cardType: cloze
+  prompt: "Akşam yedide Ankara'ya ___."
+  answer: "varıyoruz"
+  lemma: "varmak"
+  target: "varıyoruz"
+  sentence: "Akşam yedide Ankara'ya varıyoruz."
+  sentenceTranslation: "We arrive in Ankara at seven in the evening."
+  acceptedAnswers:
+    - "ulaşıyoruz"
+  hint: "(we arrive)"
+  explanation: '"Varmak" takes the dative of the place.'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-123
+  level: A2
+  frequencyRank: 123
+  situation: opinions
+  cardType: production
+  prompt: "idea"
+  answer: "fikir"
+  lemma: "fikir"
+  target: "fikir"
+  sentence: "Bu çok iyi bir fikir!"
+  sentenceTranslation: "This is a very good idea!"
+  explanation: 'The second i drops, so "fikrim" is my idea.'
+  grammarTags:
+    - noun
+- id: turkish-a2-124
+  level: A2
+  frequencyRank: 124
+  situation: work-study
+  cardType: recognition
+  prompt: "izin"
+  answer: "permission"
+  lemma: "izin"
+  target: "izin"
+  sentence: "Yarın için müdürden izin aldım."
+  sentenceTranslation: "I got the day off from the manager for tomorrow."
+  acceptedAnswers:
+    - "leave"
+    - "day off"
+  explanation: '"İzin almak" means to get permission or leave.'
+  grammarTags:
+    - noun
+- id: turkish-a2-125
+  level: A2
+  frequencyRank: 125
+  situation: connectors
+  cardType: cloze
+  prompt: "Bu lokantaya ___ iki kez geldik."
+  answer: "daha önce"
+  lemma: "daha önce"
+  target: "daha önce"
+  sentence: "Bu lokantaya daha önce iki kez geldik."
+  sentenceTranslation: "We have come to this restaurant twice before."
+  acceptedAnswers:
+    - "önceden"
+  hint: "(previously)"
+  explanation: "Used for experiences up to now."
+  grammarTags:
+    - adverb
+- id: turkish-a2-126
+  level: A2
+  frequencyRank: 126
+  situation: greetings
+  cardType: recognition
+  prompt: "özlemek"
+  answer: "to miss"
+  lemma: "özlemek"
+  target: "özlemek"
+  sentence: "Ailemi çok özlemeye başladım."
+  sentenceTranslation: "I have started to miss my family a lot."
+  explanation: 'For people and places. Missing a bus is "kaçırmak".'
+  grammarTags:
+    - verb
+- id: turkish-a2-127
+  level: A2
+  frequencyRank: 127
+  situation: time-numbers
+  cardType: production
+  prompt: "autumn"
+  answer: "sonbahar"
+  lemma: "sonbahar"
+  target: "sonbahar"
+  sentence: "Sonbahar gelince yapraklar sararır."
+  sentenceTranslation: "When autumn comes the leaves turn yellow."
+  acceptedAnswers:
+    - "güz"
+  explanation: '"Güz" is a more poetic word.'
+  grammarTags:
+    - noun
+- id: turkish-a2-128
+  level: A2
+  frequencyRank: 128
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Şemsiyemi yine otobüste ___."
+  answer: "unuttum"
+  lemma: "unutmak"
+  target: "unuttum"
+  sentence: "Şemsiyemi yine otobüste unuttum."
+  sentenceTranslation: "I forgot my umbrella on the bus again."
+  acceptedAnswers:
+    - "bıraktım"
+  hint: "(I forgot)"
+  explanation: "Also used for leaving something behind."
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-129
+  level: A2
+  frequencyRank: 129
+  situation: travel
+  cardType: recognition
+  prompt: "kalabalık"
+  answer: "crowded"
+  lemma: "kalabalık"
+  target: "kalabalık"
+  sentence: "Metro sabahları çok kalabalık oluyor."
+  sentenceTranslation: "The metro gets very crowded in the mornings."
+  acceptedAnswers:
+    - "crowd"
+  explanation: "Also a noun meaning a crowd."
+  grammarTags:
+    - adjective
+- id: turkish-a2-130
+  level: A2
+  frequencyRank: 130
+  situation: food-dining
+  cardType: cloze
+  prompt: "Teşekkürler, daha fazla yiyemem, ___."
+  answer: "doydum"
+  lemma: "doymak"
+  target: "doydum"
+  sentence: "Teşekkürler, daha fazla yiyemem, doydum."
+  sentenceTranslation: "Thanks, I can't eat any more, I am full."
+  acceptedAnswers:
+    - "tokum"
+  hint: "(I am full)"
+  explanation: 'From "doymak". A polite way to refuse more food.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-131
+  level: A2
+  frequencyRank: 131
+  situation: shopping
+  cardType: recognition
+  prompt: "numara"
+  answer: "number"
+  lemma: "numara"
+  target: "numara"
+  sentence: "Bu ayakkabının otuz sekiz numarası var mı?"
+  sentenceTranslation: "Do you have these shoes in size thirty eight?"
+  acceptedAnswers:
+    - "shoe size"
+  explanation: "Used for shoe sizes and phone numbers."
+  grammarTags:
+    - noun
+- id: turkish-a2-132
+  level: A2
+  frequencyRank: 132
+  situation: health-help
+  cardType: production
+  prompt: "surgery"
+  answer: "ameliyat"
+  lemma: "ameliyat"
+  target: "ameliyat"
+  sentence: "Ameliyat iki saat sürdü ve iyi geçti."
+  sentenceTranslation: "The surgery took two hours and went well."
+  acceptedAnswers:
+    - "operasyon"
+  hint: "(an operation)"
+  explanation: '"Ameliyat olmak" means to have an operation.'
+  grammarTags:
+    - noun
+- id: turkish-a2-133
+  level: A2
+  frequencyRank: 133
+  situation: work-study
+  cardType: cloze
+  prompt: "Kuzenim iki aydır ___, her yere başvuruyor."
+  answer: "işsiz"
+  lemma: "işsiz"
+  target: "işsiz"
+  sentence: "Kuzenim iki aydır işsiz, her yere başvuruyor."
+  sentenceTranslation: "My cousin has been unemployed for two months, he is applying everywhere."
+  hint: "(unemployed)"
+  explanation: '"İş" plus -siz (without).'
+  grammarTags:
+    - adjective
+- id: turkish-a2-134
+  level: A2
+  frequencyRank: 134
+  situation: opinions
+  cardType: recognition
+  prompt: "sanmak"
+  answer: "to think"
+  lemma: "sanmak"
+  target: "sanmak"
+  sentence: "Onun evde olduğunu sanıyorum."
+  sentenceTranslation: "I suppose he is at home."
+  acceptedAnswers:
+    - "to suppose"
+    - "to assume"
+  explanation: '"Sanırım" means I think so.'
+  grammarTags:
+    - verb
+- id: turkish-a2-135
+  level: A2
+  frequencyRank: 135
+  situation: connectors
+  cardType: production
+  prompt: "especially"
+  answer: "özellikle"
+  lemma: "özellikle"
+  target: "özellikle"
+  sentence: "Meyveleri, özellikle kirazı çok severim."
+  sentenceTranslation: "I love fruit, especially cherries."
+  acceptedAnswers:
+    - "bilhassa"
+  explanation: 'From "özel" (special).'
+  grammarTags:
+    - adverb
+- id: turkish-a2-136
+  level: A2
+  frequencyRank: 136
+  situation: daily-routine
+  cardType: recognition
+  prompt: "ütü"
+  answer: "iron"
+  lemma: "ütü"
+  target: "ütü"
+  sentence: "Ütü çok sıcak, dikkatli ol."
+  sentenceTranslation: "The iron is very hot, be careful."
+  acceptedAnswers:
+    - "ironing"
+  explanation: '"Ütü yapmak" means to do the ironing.'
+  grammarTags:
+    - noun
+- id: turkish-a2-137
+  level: A2
+  frequencyRank: 137
+  situation: travel
+  cardType: cloze
+  prompt: "Pazar akşamı eve ___."
+  answer: "döneceğiz"
+  lemma: "dönmek"
+  target: "döneceğiz"
+  sentence: "Pazar akşamı eve döneceğiz."
+  sentenceTranslation: "We will return home on Sunday evening."
+  hint: "(we will return)"
+  explanation: "Future ending -ecek plus -iz, with k softening to ğ."
+  grammarTags:
+    - verb
+    - future
+- id: turkish-a2-138
+  level: A2
+  frequencyRank: 138
+  situation: food-dining
+  cardType: production
+  prompt: "cooked rice"
+  answer: "pilav"
+  lemma: "pilav"
+  target: "pilav"
+  sentence: "Pilav ve kuru fasulye çok iyi gider."
+  sentenceTranslation: "Rice and beans go together very well."
+  acceptedAnswers:
+    - "pirinç pilavı"
+  explanation: 'Uncooked rice is "pirinç".'
+  grammarTags:
+    - noun
+- id: turkish-a2-139
+  level: A2
+  frequencyRank: 139
+  situation: time-numbers
+  cardType: recognition
+  prompt: "asla"
+  answer: "never"
+  lemma: "asla"
+  target: "asla"
+  sentence: "Bu günü asla unutmayacağım."
+  sentenceTranslation: "I will never forget this day."
+  explanation: 'Stronger than "hiç". The verb must be negative.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-140
+  level: A2
+  frequencyRank: 140
+  situation: greetings
+  cardType: cloze
+  prompt: "Annene benden çok ___."
+  answer: "selam söyle"
+  lemma: "selam söylemek"
+  target: "selam söyle"
+  sentence: "Annene benden çok selam söyle."
+  sentenceTranslation: "Say hi to your mother from me."
+  hint: "(say hi, from me)"
+  explanation: "A common way to send greetings through someone."
+  grammarTags:
+    - phrase
+    - imperative
+- id: turkish-a2-141
+  level: A2
+  frequencyRank: 141
+  situation: health-help
+  cardType: recognition
+  prompt: "yara"
+  answer: "wound"
+  lemma: "yara"
+  target: "yara"
+  sentence: "Yarayı temiz suyla yıkadık."
+  sentenceTranslation: "We washed the wound with clean water."
+  acceptedAnswers:
+    - "injury"
+    - "cut"
+  explanation: '"Yaralı" means injured.'
+  grammarTags:
+    - noun
+- id: turkish-a2-142
+  level: A2
+  frequencyRank: 142
+  situation: connectors
+  cardType: cloze
+  prompt: "Bana yardım eder misin? ___ ederim!"
+  answer: "Tabii ki"
+  lemma: "tabii ki"
+  target: "Tabii ki"
+  sentence: "Bana yardım eder misin? Tabii ki ederim!"
+  sentenceTranslation: "Will you help me? Of course I will!"
+  acceptedAnswers:
+    - "elbette"
+    - "tabii"
+  hint: "(of course)"
+  explanation: '"Tabii" alone is also common. "Elbette" is a synonym.'
+  grammarTags:
+    - phrase
+- id: turkish-a2-143
+  level: A2
+  frequencyRank: 143
+  situation: work-study
+  cardType: production
+  prompt: "experience"
+  answer: "deneyim"
+  lemma: "deneyim"
+  target: "deneyim"
+  sentence: "Bu iş için iki yıl deneyim istiyorlar."
+  sentenceTranslation: "They want two years of experience for this job."
+  acceptedAnswers:
+    - "tecrübe"
+  hint: "(work)"
+  explanation: '"Tecrübe" is the older synonym.'
+  grammarTags:
+    - noun
+- id: turkish-a2-144
+  level: A2
+  frequencyRank: 144
+  situation: shopping
+  cardType: recognition
+  prompt: "satıcı"
+  answer: "seller"
+  lemma: "satıcı"
+  target: "satıcı"
+  sentence: "Satıcı bize küçük bir indirim yaptı."
+  sentenceTranslation: "The seller gave us a small discount."
+  acceptedAnswers:
+    - "salesperson"
+    - "vendor"
+  explanation: "The ending -ıcı marks the person who does the action."
+  grammarTags:
+    - noun
+- id: turkish-a2-145
+  level: A2
+  frequencyRank: 145
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Yaz tatilini köyde ___."
+  answer: "geçiriyoruz"
+  lemma: "geçirmek"
+  target: "geçiriyoruz"
+  sentence: "Yaz tatilini köyde geçiriyoruz."
+  sentenceTranslation: "We spend the summer holiday in the village."
+  acceptedAnswers:
+    - "geçiririz"
+  hint: "(we spend, time)"
+  explanation: 'Use "geçirmek" for time and "harcamak" for money.'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-146
+  level: A2
+  frequencyRank: 146
+  situation: travel
+  cardType: recognition
+  prompt: "manzara"
+  answer: "view"
+  lemma: "manzara"
+  target: "manzara"
+  sentence: "Balkondan deniz manzarası harika."
+  sentenceTranslation: "The sea view from the balcony is wonderful."
+  acceptedAnswers:
+    - "scenery"
+  explanation: '"Deniz manzaralı oda" is a room with a sea view.'
+  grammarTags:
+    - noun
+- id: turkish-a2-147
+  level: A2
+  frequencyRank: 147
+  situation: opinions
+  cardType: production
+  prompt: "strange"
+  answer: "garip"
+  lemma: "garip"
+  target: "garip"
+  sentence: "Dün gece garip bir ses duydum."
+  sentenceTranslation: "I heard a strange sound last night."
+  acceptedAnswers:
+    - "tuhaf"
+    - "acayip"
+  explanation: '"Tuhaf" is a close synonym.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-148
+  level: A2
+  frequencyRank: 148
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Saat üçü on ___, geç kaldık."
+  answer: "geçiyor"
+  lemma: "geçmek"
+  target: "geçiyor"
+  sentence: "Saat üçü on geçiyor, geç kaldık."
+  sentenceTranslation: "It is ten past three, we are late."
+  hint: "(it is past, the hour)"
+  explanation: "For minutes past, the hour takes the accusative."
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-149
+  level: A2
+  frequencyRank: 149
+  situation: food-dining
+  cardType: recognition
+  prompt: "ekşi"
+  answer: "sour"
+  lemma: "ekşi"
+  target: "ekşi"
+  sentence: "Limon çok ekşi, biraz şeker ekle."
+  sentenceTranslation: "The lemon is very sour, add some sugar."
+  explanation: '"Ekşi mayalı ekmek" is sourdough bread.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-150
+  level: A2
+  frequencyRank: 150
+  situation: health-help
+  cardType: cloze
+  prompt: "Birden ayağa kalkınca ___."
+  answer: "başım dönüyor"
+  lemma: "başı dönmek"
+  target: "başım dönüyor"
+  sentence: "Birden ayağa kalkınca başım dönüyor."
+  sentenceTranslation: "I feel dizzy when I stand up suddenly."
+  hint: "(I feel dizzy)"
+  explanation: 'Literally "my head is turning".'
+  grammarTags:
+    - phrase
+    - present-continuous
+- id: turkish-a2-151
+  level: A2
+  frequencyRank: 151
+  situation: work-study
+  cardType: recognition
+  prompt: "başvurmak"
+  answer: "to apply"
+  lemma: "başvurmak"
+  target: "başvurmak"
+  sentence: "Üç farklı işe başvurdum."
+  sentenceTranslation: "I applied for three different jobs."
+  explanation: "The job or place takes the dative."
+  grammarTags:
+    - verb
+- id: turkish-a2-152
+  level: A2
+  frequencyRank: 152
+  situation: greetings
+  cardType: production
+  prompt: "gift"
+  answer: "hediye"
+  lemma: "hediye"
+  target: "hediye"
+  sentence: "Doğum günüm için güzel bir hediye aldım."
+  sentenceTranslation: "I got a nice gift for my birthday."
+  acceptedAnswers:
+    - "armağan"
+  explanation: '"Armağan" is a more formal synonym.'
+  grammarTags:
+    - noun
+- id: turkish-a2-153
+  level: A2
+  frequencyRank: 153
+  situation: connectors
+  cardType: cloze
+  prompt: "Işıklar kapalı, ___ evde kimse yok."
+  answer: "galiba"
+  lemma: "galiba"
+  target: "galiba"
+  sentence: "Işıklar kapalı, galiba evde kimse yok."
+  sentenceTranslation: "The lights are off, I think nobody is home."
+  acceptedAnswers:
+    - "herhalde"
+    - "sanırım"
+  hint: "(I think, probably)"
+  explanation: "Shows a guess based on signs."
+  grammarTags:
+    - adverb
+- id: turkish-a2-154
+  level: A2
+  frequencyRank: 154
+  situation: daily-routine
+  cardType: recognition
+  prompt: "balkon"
+  answer: "balcony"
+  lemma: "balkon"
+  target: "balkon"
+  sentence: "Yazın balkonda kahvaltı ederiz."
+  sentenceTranslation: "We have breakfast on the balcony in summer."
+  explanation: '"Balkonlu" means with a balcony.'
+  grammarTags:
+    - noun
+- id: turkish-a2-155
+  level: A2
+  frequencyRank: 155
+  situation: travel
+  cardType: production
+  prompt: "accident"
+  answer: "kaza"
+  lemma: "kaza"
+  target: "kaza"
+  sentence: "Yolda kaza olmuş, trafik durdu."
+  sentenceTranslation: "There was an accident on the road, traffic stopped."
+  explanation: '"Kaza yapmak" means to have a car accident.'
+  grammarTags:
+    - noun
+- id: turkish-a2-156
+  level: A2
+  frequencyRank: 156
+  situation: shopping
+  cardType: recognition
+  prompt: "beğenmek"
+  answer: "to like"
+  lemma: "beğenmek"
+  target: "beğenmek"
+  sentence: "Bu ceketi çok beğendim, alıyorum."
+  sentenceTranslation: "I really like this jacket, I am buying it."
+  explanation: "Used for a judgement on something you see or try."
+  grammarTags:
+    - verb
+- id: turkish-a2-157
+  level: A2
+  frequencyRank: 157
+  situation: opinions
+  cardType: cloze
+  prompt: "___ en iyi mevsim ilkbahar."
+  answer: "Bana göre"
+  lemma: "bana göre"
+  target: "Bana göre"
+  sentence: "Bana göre en iyi mevsim ilkbahar."
+  sentenceTranslation: "In my view the best season is spring."
+  acceptedAnswers:
+    - "bence"
+  hint: "(in my view)"
+  explanation: '"Göre" follows the dative and means according to.'
+  grammarTags:
+    - postposition
+- id: turkish-a2-158
+  level: A2
+  frequencyRank: 158
+  situation: health-help
+  cardType: production
+  prompt: "physical exercise"
+  answer: "egzersiz"
+  lemma: "egzersiz"
+  target: "egzersiz"
+  sentence: "Her sabah on dakika egzersiz yapıyorum."
+  sentenceTranslation: "I do ten minutes of exercise every morning."
+  acceptedAnswers:
+    - "spor"
+  explanation: '"Spor yapmak" is the more common spoken phrase.'
+  grammarTags:
+    - noun
+- id: turkish-a2-159
+  level: A2
+  frequencyRank: 159
+  situation: time-numbers
+  cardType: recognition
+  prompt: "acele"
+  answer: "hurry"
+  lemma: "acele"
+  target: "acele"
+  sentence: "Acele etme, daha çok vaktimiz var."
+  sentenceTranslation: "Don't hurry, we still have plenty of time."
+  acceptedAnswers:
+    - "urgent"
+    - "rush"
+  explanation: '"Acelem var" means I am in a hurry.'
+  grammarTags:
+    - noun
+- id: turkish-a2-160
+  level: A2
+  frequencyRank: 160
+  situation: work-study
+  cardType: cloze
+  prompt: "İyi bir iş ___ kolay değil."
+  answer: "bulmak"
+  lemma: "bulmak"
+  target: "bulmak"
+  sentence: "İyi bir iş bulmak kolay değil."
+  sentenceTranslation: "Finding a good job is not easy."
+  hint: "(to find)"
+  explanation: "The infinitive acts as the subject here."
+  grammarTags:
+    - verb
+- id: turkish-a2-161
+  level: A2
+  frequencyRank: 161
+  situation: food-dining
+  cardType: recognition
+  prompt: "tarif"
+  answer: "recipe"
+  lemma: "tarif"
+  target: "tarif"
+  sentence: "Bu kekin tarifini verir misin?"
+  sentenceTranslation: "Will you give me the recipe for this cake?"
+  acceptedAnswers:
+    - "directions"
+    - "description"
+  explanation: '"Yol tarifi" means directions.'
+  grammarTags:
+    - noun
+- id: turkish-a2-162
+  level: A2
+  frequencyRank: 162
+  situation: travel
+  cardType: cloze
+  prompt: "Karşıya ___ için yeşil ışığı bekle."
+  answer: "geçmek"
+  lemma: "karşıya geçmek"
+  target: "geçmek"
+  sentence: "Karşıya geçmek için yeşil ışığı bekle."
+  sentenceTranslation: "Wait for the green light to cross."
+  hint: "(to cross)"
+  explanation: '"Karşıya geçmek" is to cross to the other side.'
+  grammarTags:
+    - verb
+- id: turkish-a2-163
+  level: A2
+  frequencyRank: 163
+  situation: daily-routine
+  cardType: production
+  prompt: "mirror"
+  answer: "ayna"
+  lemma: "ayna"
+  target: "ayna"
+  sentence: "Banyodaki ayna çok küçük."
+  sentenceTranslation: "The mirror in the bathroom is very small."
+  explanation: '"Aynaya bakmak" means to look in the mirror.'
+  grammarTags:
+    - noun
+- id: turkish-a2-164
+  level: A2
+  frequencyRank: 164
+  situation: connectors
+  cardType: recognition
+  prompt: "hemen"
+  answer: "immediately"
+  lemma: "hemen"
+  target: "hemen"
+  sentence: "Annem hasta, hemen eve gitmeliyim."
+  sentenceTranslation: "My mother is ill, I must go home immediately."
+  acceptedAnswers:
+    - "right away"
+    - "at once"
+  explanation: '"Hemen hemen" doubled means almost.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-165
+  level: A2
+  frequencyRank: 165
+  situation: greetings
+  cardType: cloze
+  prompt: "Yarın saat altıda meydanda ___."
+  answer: "buluşalım"
+  lemma: "buluşmak"
+  target: "buluşalım"
+  sentence: "Yarın saat altıda meydanda buluşalım."
+  sentenceTranslation: "Let's meet in the square at six tomorrow."
+  acceptedAnswers:
+    - "görüşelim"
+  hint: "(let's meet)"
+  explanation: "The ending -alım or -elim means let's."
+  grammarTags:
+    - verb
+    - optative
+- id: turkish-a2-166
+  level: A2
+  frequencyRank: 166
+  situation: opinions
+  cardType: recognition
+  prompt: "kararsız"
+  answer: "undecided"
+  lemma: "kararsız"
+  target: "kararsız"
+  sentence: "Kırmızı mı mavi mi, hâlâ kararsızım."
+  sentenceTranslation: "Red or blue, I am still undecided."
+  acceptedAnswers:
+    - "indecisive"
+  explanation: '"Karar" (decision) plus -sız (without).'
+  grammarTags:
+    - adjective
+- id: turkish-a2-167
+  level: A2
+  frequencyRank: 167
+  situation: shopping
+  cardType: production
+  prompt: "belt"
+  answer: "kemer"
+  lemma: "kemer"
+  target: "kemer"
+  sentence: "Bu pantolon bol, kemer lazım."
+  sentenceTranslation: "These trousers are loose, I need a belt."
+  explanation: '"Emniyet kemeri" is a seat belt.'
+  grammarTags:
+    - noun
+- id: turkish-a2-168
+  level: A2
+  frequencyRank: 168
+  situation: health-help
+  cardType: cloze
+  prompt: "Babam geçen yıl sigarayı ___."
+  answer: "bıraktı"
+  lemma: "bırakmak"
+  target: "bıraktı"
+  sentence: "Babam geçen yıl sigarayı bıraktı."
+  sentenceTranslation: "My father quit smoking last year."
+  hint: "(quit)"
+  explanation: '"Bırakmak" also means to leave or let go.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-169
+  level: A2
+  frequencyRank: 169
+  situation: travel
+  cardType: recognition
+  prompt: "gümrük"
+  answer: "customs"
+  lemma: "gümrük"
+  target: "gümrük"
+  sentence: "Gümrükte bütün çantalarımızı açtılar."
+  sentenceTranslation: "They opened all our bags at customs."
+  explanation: '"Gümrüksüz" means duty free.'
+  grammarTags:
+    - noun
+- id: turkish-a2-170
+  level: A2
+  frequencyRank: 170
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Oğlumun odası her zaman çok ___."
+  answer: "dağınık"
+  lemma: "dağınık"
+  target: "dağınık"
+  sentence: "Oğlumun odası her zaman çok dağınık."
+  sentenceTranslation: "My son's room is always very messy."
+  hint: "(messy)"
+  explanation: 'Opposite of "düzenli" or "toplu".'
+  grammarTags:
+    - adjective
+- id: turkish-a2-171
+  level: A2
+  frequencyRank: 171
+  situation: time-numbers
+  cardType: recognition
+  prompt: "nihayet"
+  answer: "finally"
+  lemma: "nihayet"
+  target: "nihayet"
+  sentence: "Nihayet yaz geldi, denize gidebiliriz."
+  sentenceTranslation: "Summer has finally come, we can go to the sea."
+  acceptedAnswers:
+    - "at last"
+  explanation: "Shows relief after waiting."
+  grammarTags:
+    - adverb
+- id: turkish-a2-172
+  level: A2
+  frequencyRank: 172
+  situation: food-dining
+  cardType: production
+  prompt: "onion"
+  answer: "soğan"
+  lemma: "soğan"
+  target: "soğan"
+  sentence: "Soğan doğrarken gözlerim yaşardı."
+  sentenceTranslation: "My eyes watered while chopping the onion."
+  explanation: '"Yeşil soğan" is spring onion.'
+  grammarTags:
+    - noun
+- id: turkish-a2-173
+  level: A2
+  frequencyRank: 173
+  situation: connectors
+  cardType: cloze
+  prompt: "Bu iş hem kolay ___ eğlenceli."
+  answer: "hem de"
+  lemma: "hem de"
+  target: "hem de"
+  sentence: "Bu iş hem kolay hem de eğlenceli."
+  sentenceTranslation: "This job is both easy and also fun."
+  hint: "(and also)"
+  explanation: 'Completes the pair "hem ... hem de".'
+  grammarTags:
+    - conjunction
+- id: turkish-a2-174
+  level: A2
+  frequencyRank: 174
+  situation: work-study
+  cardType: recognition
+  prompt: "not"
+  answer: "grade"
+  lemma: "not"
+  target: "not"
+  sentence: "Matematikten yüksek bir not aldım."
+  sentenceTranslation: "I got a high grade in maths."
+  acceptedAnswers:
+    - "note"
+    - "mark"
+  explanation: '"Not almak" means to take notes or to get a grade.'
+  grammarTags:
+    - noun
+- id: turkish-a2-175
+  level: A2
+  frequencyRank: 175
+  situation: health-help
+  cardType: production
+  prompt: "ear"
+  answer: "kulak"
+  lemma: "kulak"
+  target: "kulak"
+  sentence: "Sol kulağım iki gündür ağrıyor."
+  sentenceTranslation: "My left ear has been hurting for two days."
+  explanation: '"Kulağım" shows k softening to ğ.'
+  grammarTags:
+    - noun
+- id: turkish-a2-176
+  level: A2
+  frequencyRank: 176
+  situation: opinions
+  cardType: recognition
+  prompt: "memnun"
+  answer: "pleased"
+  lemma: "memnun"
+  target: "memnun"
+  sentence: "Yeni evimizden çok memnunuz."
+  sentenceTranslation: "We are very pleased with our new home."
+  acceptedAnswers:
+    - "satisfied"
+    - "glad"
+  explanation: "The thing you are pleased with takes -den or -dan."
+  grammarTags:
+    - adjective
+- id: turkish-a2-177
+  level: A2
+  frequencyRank: 177
+  situation: travel
+  cardType: cloze
+  prompt: "Eski şehirde haritasız ___."
+  answer: "kayboldum"
+  lemma: "kaybolmak"
+  target: "kayboldum"
+  sentence: "Eski şehirde haritasız kayboldum."
+  sentenceTranslation: "I got lost in the old town without a map."
+  hint: "(I got lost)"
+  explanation: '"Kaybetmek" is to lose something. "Kaybolmak" is to get lost.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-178
+  level: A2
+  frequencyRank: 178
+  situation: greetings
+  cardType: production
+  prompt: "relative"
+  answer: "akraba"
+  lemma: "akraba"
+  target: "akraba"
+  sentence: "Almanya'da birçok akrabam yaşıyor."
+  sentenceTranslation: "Many of my relatives live in Germany."
+  hint: "(family member)"
+  explanation: 'After "birçok" the noun stays singular.'
+  grammarTags:
+    - noun
+- id: turkish-a2-179
+  level: A2
+  frequencyRank: 179
+  situation: daily-routine
+  cardType: recognition
+  prompt: "alışveriş"
+  answer: "shopping"
+  lemma: "alışveriş"
+  target: "alışveriş"
+  sentence: "Cumartesi günleri alışveriş yapıyoruz."
+  sentenceTranslation: "We do the shopping on Saturdays."
+  explanation: 'From "alış" (buying) and "veriş" (giving).'
+  grammarTags:
+    - noun
+- id: turkish-a2-180
+  level: A2
+  frequencyRank: 180
+  situation: shopping
+  cardType: cloze
+  prompt: "Kartla ya da nakit ___."
+  answer: "ödeyebilirsiniz"
+  lemma: "ödemek"
+  target: "ödeyebilirsiniz"
+  sentence: "Kartla ya da nakit ödeyebilirsiniz."
+  sentenceTranslation: "You can pay by card or in cash."
+  hint: "(you can pay, polite)"
+  explanation: "The ending -ebil adds ability or permission."
+  grammarTags:
+    - verb
+    - ability
+- id: turkish-a2-181
+  level: A2
+  frequencyRank: 181
+  situation: time-numbers
+  cardType: recognition
+  prompt: "süre"
+  answer: "period"
+  lemma: "süre"
+  target: "süre"
+  sentence: "Uzun bir süre hiç konuşmadık."
+  sentenceTranslation: "We did not speak at all for a long time."
+  acceptedAnswers:
+    - "duration"
+    - "length of time"
+  explanation: '"Bu süre içinde" means within this period.'
+  grammarTags:
+    - noun
+- id: turkish-a2-182
+  level: A2
+  frequencyRank: 182
+  situation: food-dining
+  cardType: cloze
+  prompt: "Bu çorbanın ___ biraz farklı olmuş."
+  answer: "tadı"
+  lemma: "tat"
+  target: "tadı"
+  sentence: "Bu çorbanın tadı biraz farklı olmuş."
+  sentenceTranslation: "The taste of this soup has turned out a bit different."
+  acceptedAnswers:
+    - "lezzeti"
+  hint: "(its taste)"
+  explanation: 'From "tat". The t softens to d before a vowel.'
+  grammarTags:
+    - noun
+    - possessive
+- id: turkish-a2-183
+  level: A2
+  frequencyRank: 183
+  situation: work-study
+  cardType: production
+  prompt: "meeting"
+  answer: "toplantı"
+  lemma: "toplantı"
+  target: "toplantı"
+  sentence: "Toplantı salonu ikinci katta."
+  sentenceTranslation: "The meeting room is on the second floor."
+  explanation: '"Toplantıda" means in a meeting.'
+  grammarTags:
+    - noun
+- id: turkish-a2-184
+  level: A2
+  frequencyRank: 184
+  situation: health-help
+  cardType: recognition
+  prompt: "sağlıklı"
+  answer: "healthy"
+  lemma: "sağlıklı"
+  target: "sağlıklı"
+  sentence: "Sağlıklı beslenmek pahalı olmak zorunda değil."
+  sentenceTranslation: "Eating healthily does not have to be expensive."
+  explanation: '"Sağlık" (health) plus -lı (with).'
+  grammarTags:
+    - adjective
+- id: turkish-a2-185
+  level: A2
+  frequencyRank: 185
+  situation: connectors
+  cardType: cloze
+  prompt: "Yağmura ___ yürüyüşe çıktık."
+  answer: "rağmen"
+  lemma: "rağmen"
+  target: "rağmen"
+  sentence: "Yağmura rağmen yürüyüşe çıktık."
+  sentenceTranslation: "Despite the rain we went for a walk."
+  acceptedAnswers:
+    - "karşın"
+  hint: "(despite)"
+  explanation: "The noun before it takes the dative."
+  grammarTags:
+    - postposition
+- id: turkish-a2-186
+  level: A2
+  frequencyRank: 186
+  situation: daily-routine
+  cardType: recognition
+  prompt: "anlatmak"
+  answer: "to tell"
+  lemma: "anlatmak"
+  target: "anlatmak"
+  sentence: "Dedem bize eski hikâyeler anlatır."
+  sentenceTranslation: "My grandfather tells us old stories."
+  acceptedAnswers:
+    - "to explain"
+    - "to narrate"
+  explanation: 'Use "söylemek" for short statements and "anlatmak" for longer ones.'
+  grammarTags:
+    - verb
+- id: turkish-a2-187
+  level: A2
+  frequencyRank: 187
+  situation: opinions
+  cardType: production
+  prompt: "definitely"
+  answer: "kesinlikle"
+  lemma: "kesinlikle"
+  target: "kesinlikle"
+  sentence: "Bu filmi kesinlikle izlemelisin."
+  sentenceTranslation: "You should definitely watch this film."
+  acceptedAnswers:
+    - "mutlaka"
+  explanation: 'With a negative verb it means "absolutely not".'
+  grammarTags:
+    - adverb
+- id: turkish-a2-188
+  level: A2
+  frequencyRank: 188
+  situation: travel
+  cardType: cloze
+  prompt: "İki gün boyunca bütün müzeleri ___."
+  answer: "gezdik"
+  lemma: "gezmek"
+  target: "gezdik"
+  sentence: "İki gün boyunca bütün müzeleri gezdik."
+  sentenceTranslation: "We toured all the museums for two days."
+  acceptedAnswers:
+    - "dolaştık"
+  hint: "(we toured)"
+  explanation: '"Gezmek" is to wander or visit places for pleasure.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-189
+  level: A2
+  frequencyRank: 189
+  situation: greetings
+  cardType: recognition
+  prompt: "nişanlı"
+  answer: "engaged"
+  lemma: "nişanlı"
+  target: "nişanlı"
+  sentence: "Ablam nişanlı, yazın evleniyor."
+  sentenceTranslation: "My sister is engaged, she is getting married in summer."
+  acceptedAnswers:
+    - "fiancé"
+    - "fiancée"
+  explanation: "As a noun it means fiancé or fiancée."
+  grammarTags:
+    - adjective
+- id: turkish-a2-190
+  level: A2
+  frequencyRank: 190
+  situation: shopping
+  cardType: production
+  prompt: "receipt"
+  answer: "fiş"
+  lemma: "fiş"
+  target: "fiş"
+  sentence: "Fiş olmadan ürünü değiştiremiyoruz."
+  sentenceTranslation: "We cannot exchange the item without a receipt."
+  acceptedAnswers:
+    - "makbuz"
+  explanation: "It also means an electrical plug."
+  grammarTags:
+    - noun
+- id: turkish-a2-191
+  level: A2
+  frequencyRank: 191
+  situation: daily-routine
+  cardType: recognition
+  prompt: "uyumak"
+  answer: "to sleep"
+  lemma: "uyumak"
+  target: "uyumak"
+  sentence: "Bebekler günde on altı saat uyur."
+  sentenceTranslation: "Babies sleep sixteen hours a day."
+  explanation: '"Uykum var" means I am sleepy.'
+  grammarTags:
+    - verb
+- id: turkish-a2-192
+  level: A2
+  frequencyRank: 192
+  situation: travel
+  cardType: cloze
+  prompt: "Buraya ___ otobüs biletini aldım."
+  answer: "gelmeden önce"
+  lemma: "gelmek"
+  target: "gelmeden önce"
+  sentence: "Buraya gelmeden önce otobüs biletini aldım."
+  sentenceTranslation: "I bought the bus ticket before coming here."
+  hint: "(before coming)"
+  explanation: 'The pattern is verb stem plus -meden or -madan, then "önce".'
+  grammarTags:
+    - verb
+    - converb
+- id: turkish-a2-193
+  level: A2
+  frequencyRank: 193
+  situation: food-dining
+  cardType: production
+  prompt: "spoon"
+  answer: "kaşık"
+  lemma: "kaşık"
+  target: "kaşık"
+  sentence: "Çorba için bir kaşık lazım."
+  sentenceTranslation: "I need a spoon for the soup."
+  explanation: '"Çay kaşığı" is a teaspoon.'
+  grammarTags:
+    - noun
+- id: turkish-a2-194
+  level: A2
+  frequencyRank: 194
+  situation: work-study
+  cardType: recognition
+  prompt: "meslek"
+  answer: "profession"
+  lemma: "meslek"
+  target: "meslek"
+  sentence: "Mesleğiniz ne, nerede çalışıyorsunuz?"
+  sentenceTranslation: "What is your profession, where do you work?"
+  acceptedAnswers:
+    - "occupation"
+  explanation: '"Mesleğim" shows k softening to ğ.'
+  grammarTags:
+    - noun
+- id: turkish-a2-195
+  level: A2
+  frequencyRank: 195
+  situation: health-help
+  cardType: cloze
+  prompt: 'Hastanede "___" yazıyor, dışarı çıkalım.'
+  answer: "Sigara içilmez"
+  lemma: "sigara içmek"
+  target: "Sigara içilmez"
+  sentence: 'Hastanede "Sigara içilmez" yazıyor, dışarı çıkalım.'
+  sentenceTranslation: 'It says "No smoking" in the hospital, let''s go outside.'
+  hint: "(no smoking, sign)"
+  explanation: "The passive aorist is typical on public signs."
+  grammarTags:
+    - phrase
+    - aorist
+    - negative
+- id: turkish-a2-196
+  level: A2
+  frequencyRank: 196
+  situation: opinions
+  cardType: recognition
+  prompt: "inanmak"
+  answer: "to believe"
+  lemma: "inanmak"
+  target: "inanmak"
+  sentence: "Bu habere inanmak çok zor."
+  sentenceTranslation: "It is very hard to believe this news."
+  explanation: "The thing you believe takes the dative."
+  grammarTags:
+    - verb
+- id: turkish-a2-197
+  level: A2
+  frequencyRank: 197
+  situation: shopping
+  cardType: cloze
+  prompt: "Bu pantolon bana ___, büyüğü var mı?"
+  answer: "küçük geldi"
+  lemma: "küçük gelmek"
+  target: "küçük geldi"
+  sentence: "Bu pantolon bana küçük geldi, büyüğü var mı?"
+  sentenceTranslation: "These trousers were too small for me, do you have a bigger pair?"
+  acceptedAnswers:
+    - "dar geldi"
+  hint: "(was too small)"
+  explanation: '"Büyük geldi" means it was too big.'
+  grammarTags:
+    - phrase
+    - past
+- id: turkish-a2-198
+  level: A2
+  frequencyRank: 198
+  situation: time-numbers
+  cardType: production
+  prompt: "last year"
+  answer: "geçen yıl"
+  lemma: "geçen yıl"
+  target: "geçen yıl"
+  sentence: "Geçen yıl ilk kez Türkiye'ye gittim."
+  sentenceTranslation: "I went to Turkey for the first time last year."
+  acceptedAnswers:
+    - "geçen sene"
+  explanation: '"Geçen sene" is just as common.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-199
+  level: A2
+  frequencyRank: 199
+  situation: greetings
+  cardType: recognition
+  prompt: "merak etmek"
+  answer: "to worry"
+  lemma: "merak etmek"
+  target: "merak etmek"
+  sentence: "Merak etmek yok, her şey yolunda."
+  sentenceTranslation: "No worrying, everything is fine."
+  acceptedAnswers:
+    - "to wonder"
+    - "to be curious"
+  explanation: '"Merak etme" means don''t worry.'
+  grammarTags:
+    - verb
+- id: turkish-a2-200
+  level: A2
+  frequencyRank: 200
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Dünkü ___ kuşlara verdik."
+  answer: "ekmeği"
+  lemma: "ekmek"
+  target: "ekmeği"
+  sentence: "Dünkü ekmeği kuşlara verdik."
+  sentenceTranslation: "We gave yesterday's bread to the birds."
+  hint: "(the bread, as object)"
+  explanation: "The accusative marks a specific object. Final k softens to ğ."
+  grammarTags:
+    - noun
+    - accusative
+- id: turkish-a2-201
+  level: A2
+  frequencyRank: 201
+  situation: travel
+  cardType: recognition
+  prompt: "pasaport"
+  answer: "passport"
+  lemma: "pasaport"
+  target: "pasaport"
+  sentence: "Pasaportumun süresi haziranda bitiyor."
+  sentenceTranslation: "My passport expires in June."
+  explanation: '"Pasaport kontrolü" is passport control.'
+  grammarTags:
+    - noun
+- id: turkish-a2-202
+  level: A2
+  frequencyRank: 202
+  situation: connectors
+  cardType: production
+  prompt: "in the end"
+  answer: "sonunda"
+  lemma: "sonunda"
+  target: "sonunda"
+  sentence: "Uzun aradık ve sonunda evi bulduk."
+  sentenceTranslation: "We searched for a long time and in the end we found the house."
+  acceptedAnswers:
+    - "nihayet"
+    - "en sonunda"
+  explanation: "After a noun it means at the end of something."
+  grammarTags:
+    - adverb
+- id: turkish-a2-203
+  level: A2
+  frequencyRank: 203
+  situation: work-study
+  cardType: cloze
+  prompt: "Teyzem lisede matematik ___."
+  answer: "öğretiyor"
+  lemma: "öğretmek"
+  target: "öğretiyor"
+  sentence: "Teyzem lisede matematik öğretiyor."
+  sentenceTranslation: "My aunt teaches maths at a high school."
+  acceptedAnswers:
+    - "öğretir"
+  hint: "(teaches)"
+  explanation: '"Öğrenmek" is to learn and "öğretmek" is to teach.'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-204
+  level: A2
+  frequencyRank: 204
+  situation: food-dining
+  cardType: recognition
+  prompt: "garson"
+  answer: "waiter"
+  lemma: "garson"
+  target: "garson"
+  sentence: "Garson, bize menüyü getirir misiniz?"
+  sentenceTranslation: "Waiter, could you bring us the menu?"
+  acceptedAnswers:
+    - "waitress"
+  explanation: 'People often call out "Bakar mısınız?" instead.'
+  grammarTags:
+    - noun
+- id: turkish-a2-205
+  level: A2
+  frequencyRank: 205
+  situation: health-help
+  cardType: cloze
+  prompt: "Çok ___, biraz otur."
+  answer: "yorulmuşsun"
+  lemma: "yorulmak"
+  target: "yorulmuşsun"
+  sentence: "Çok yorulmuşsun, biraz otur."
+  sentenceTranslation: "You seem to have got very tired, sit down a little."
+  hint: "(you seem to have got tired)"
+  explanation: "The ending -muş shows something you notice or infer."
+  grammarTags:
+    - verb
+    - evidential
+- id: turkish-a2-206
+  level: A2
+  frequencyRank: 206
+  situation: time-numbers
+  cardType: recognition
+  prompt: "gelecek"
+  answer: "future"
+  lemma: "gelecek"
+  target: "gelecek"
+  sentence: "Gelecek yıl üniversiteye başlayacağım."
+  sentenceTranslation: "I will start university next year."
+  acceptedAnswers:
+    - "next"
+    - "coming"
+  explanation: "As a noun it means the future."
+  grammarTags:
+    - adjective
+- id: turkish-a2-207
+  level: A2
+  frequencyRank: 207
+  situation: travel
+  cardType: production
+  prompt: "luggage"
+  answer: "bagaj"
+  lemma: "bagaj"
+  target: "bagaj"
+  sentence: "Bagaj en fazla yirmi kilo olabilir."
+  sentenceTranslation: "Luggage can be twenty kilos at most."
+  acceptedAnswers:
+    - "valizler"
+  explanation: "It also means the boot of a car."
+  grammarTags:
+    - noun
+- id: turkish-a2-208
+  level: A2
+  frequencyRank: 208
+  situation: connectors
+  cardType: cloze
+  prompt: "Bana ___ kızgınmışsın gibi bakıyorsun."
+  answer: "sanki"
+  lemma: "sanki"
+  target: "sanki"
+  sentence: "Bana sanki kızgınmışsın gibi bakıyorsun."
+  sentenceTranslation: "You are looking at me as if you are angry."
+  hint: "(as if)"
+  explanation: 'Often paired with "gibi" at the end.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-209
+  level: A2
+  frequencyRank: 209
+  situation: daily-routine
+  cardType: recognition
+  prompt: "bulaşık"
+  answer: "dirty dishes"
+  lemma: "bulaşık"
+  target: "bulaşık"
+  sentence: "Bulaşık çok, birlikte yıkayalım mı?"
+  sentenceTranslation: "There are a lot of dishes, shall we wash them together?"
+  acceptedAnswers:
+    - "dishes"
+    - "washing-up"
+  explanation: '"Bulaşık yıkamak" means to wash the dishes.'
+  grammarTags:
+    - noun
+- id: turkish-a2-210
+  level: A2
+  frequencyRank: 210
+  situation: opinions
+  cardType: production
+  prompt: "to prefer"
+  answer: "tercih etmek"
+  lemma: "tercih etmek"
+  target: "tercih etmek"
+  sentence: "Ben treni otobüse tercih ediyorum."
+  sentenceTranslation: "I prefer the train to the bus."
+  acceptedAnswers:
+    - "yeğlemek"
+  explanation: "The less liked option takes the dative."
+  grammarTags:
+    - verb
+- id: turkish-a2-211
+  level: A2
+  frequencyRank: 211
+  situation: travel
+  cardType: recognition
+  prompt: "sürücü"
+  answer: "driver"
+  lemma: "sürücü"
+  target: "sürücü"
+  sentence: "Sürücü kemerini takmayı unutmuş."
+  sentenceTranslation: "The driver forgot to put on the seat belt."
+  explanation: 'A professional driver is "şoför".'
+  grammarTags:
+    - noun
+- id: turkish-a2-212
+  level: A2
+  frequencyRank: 212
+  situation: food-dining
+  cardType: cloze
+  prompt: "Yanında salata da ___?"
+  answer: "ister misiniz"
+  lemma: "istemek"
+  target: "ister misiniz"
+  sentence: "Yanında salata da ister misiniz?"
+  sentenceTranslation: "Would you like salad with it too?"
+  acceptedAnswers:
+    - "alır mısınız"
+  hint: "(would you like, polite)"
+  explanation: "The aorist question makes a polite offer."
+  grammarTags:
+    - verb
+    - aorist
+    - question
+- id: turkish-a2-213
+  level: A2
+  frequencyRank: 213
+  situation: shopping
+  cardType: production
+  prompt: "coat"
+  answer: "mont"
+  lemma: "mont"
+  target: "mont"
+  sentence: "Dışarısı eksi beş derece, mont giy."
+  sentenceTranslation: "It is minus five outside, wear a coat."
+  acceptedAnswers:
+    - "kaban"
+    - "palto"
+  hint: "(short winter jacket)"
+  explanation: 'A long coat is "palto".'
+  grammarTags:
+    - noun
+- id: turkish-a2-214
+  level: A2
+  frequencyRank: 214
+  situation: work-study
+  cardType: recognition
+  prompt: "patron"
+  answer: "boss"
+  lemma: "patron"
+  target: "patron"
+  sentence: "Patron bugün çok sinirli görünüyor."
+  sentenceTranslation: "The boss looks very angry today."
+  explanation: '"Müdür" is a manager.'
+  grammarTags:
+    - noun
+- id: turkish-a2-215
+  level: A2
+  frequencyRank: 215
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Saat dokuza ___ var, hazırlan."
+  answer: "çeyrek"
+  lemma: "çeyrek"
+  target: "çeyrek"
+  sentence: "Saat dokuza çeyrek var, hazırlan."
+  sentenceTranslation: "It is a quarter to nine, get ready."
+  hint: "(quarter, of an hour)"
+  explanation: 'For time before the hour use the dative and "var".'
+  grammarTags:
+    - number
+- id: turkish-a2-216
+  level: A2
+  frequencyRank: 216
+  situation: health-help
+  cardType: recognition
+  prompt: "karın"
+  answer: "belly"
+  lemma: "karın"
+  target: "karın"
+  sentence: "Karın ağrısı için nane çayı iyi gelir."
+  sentenceTranslation: "Mint tea is good for stomach ache."
+  acceptedAnswers:
+    - "stomach"
+    - "abdomen"
+  explanation: '"Karnım" drops the second vowel. "Karnım aç" means I am hungry.'
+  grammarTags:
+    - noun
+- id: turkish-a2-217
+  level: A2
+  frequencyRank: 217
+  situation: connectors
+  cardType: cloze
+  prompt: "Burada ___ insan var!"
+  answer: "ne kadar çok"
+  lemma: "ne kadar çok"
+  target: "ne kadar çok"
+  sentence: "Burada ne kadar çok insan var!"
+  sentenceTranslation: "What a lot of people there are here!"
+  acceptedAnswers:
+    - "ne çok"
+  hint: "(how much, so much, exclaiming)"
+  explanation: '"Ne kadar" plus "çok" expresses surprise at quantity.'
+  grammarTags:
+    - phrase
+- id: turkish-a2-218
+  level: A2
+  frequencyRank: 218
+  situation: greetings
+  cardType: production
+  prompt: "to smile"
+  answer: "gülümsemek"
+  lemma: "gülümsemek"
+  target: "gülümsemek"
+  sentence: "Fotoğraf için gülümsemek ister misiniz?"
+  sentenceTranslation: "Would you like to smile for the photo?"
+  explanation: '"Gülmek" is to laugh.'
+  grammarTags:
+    - verb
+- id: turkish-a2-219
+  level: A2
+  frequencyRank: 219
+  situation: daily-routine
+  cardType: recognition
+  prompt: "kira"
+  answer: "rent"
+  lemma: "kira"
+  target: "kira"
+  sentence: "Kira her yıl biraz daha artıyor."
+  sentenceTranslation: "The rent goes up a little more every year."
+  explanation: 'A tenant is "kiracı" and the landlord "ev sahibi".'
+  grammarTags:
+    - noun
+- id: turkish-a2-220
+  level: A2
+  frequencyRank: 220
+  situation: opinions
+  cardType: cloze
+  prompt: "Burası Türkiye'nin ___ plajı."
+  answer: "en güzel"
+  lemma: "güzel"
+  target: "en güzel"
+  sentence: "Burası Türkiye'nin en güzel plajı."
+  sentenceTranslation: "This is the most beautiful beach in Turkey."
+  hint: "(the most beautiful)"
+  explanation: '"En" makes the superlative and the noun gets -ı.'
+  grammarTags:
+    - adjective
+    - superlative
+- id: turkish-a2-221
+  level: A2
+  frequencyRank: 221
+  situation: travel
+  cardType: recognition
+  prompt: "yabancı"
+  answer: "foreigner"
+  lemma: "yabancı"
+  target: "yabancı"
+  sentence: "Bu otelde birçok yabancı kalıyor."
+  sentenceTranslation: "Many foreigners stay at this hotel."
+  acceptedAnswers:
+    - "stranger"
+    - "foreign"
+  explanation: '"Yabancı dil" is a foreign language.'
+  grammarTags:
+    - noun
+- id: turkish-a2-222
+  level: A2
+  frequencyRank: 222
+  situation: work-study
+  cardType: production
+  prompt: "language"
+  answer: "dil"
+  lemma: "dil"
+  target: "dil"
+  sentence: "Sen kaç dil konuşabiliyorsun?"
+  sentenceTranslation: "How many languages can you speak?"
+  explanation: "The same word means tongue."
+  grammarTags:
+    - noun
+- id: turkish-a2-223
+  level: A2
+  frequencyRank: 223
+  situation: health-help
+  cardType: cloze
+  prompt: "Baş ağrım ilaçtan sonra hemen ___."
+  answer: "azaldı"
+  lemma: "azalmak"
+  target: "azaldı"
+  sentence: "Baş ağrım ilaçtan sonra hemen azaldı."
+  sentenceTranslation: "My headache eased right after the medicine."
+  acceptedAnswers:
+    - "hafifledi"
+  hint: "(eased, decreased)"
+  explanation: 'From "azalmak", built on "az" (little). When pain goes away fully say "geçti".'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-224
+  level: A2
+  frequencyRank: 224
+  situation: shopping
+  cardType: recognition
+  prompt: "pazarlık"
+  answer: "bargaining"
+  lemma: "pazarlık"
+  target: "pazarlık"
+  sentence: "Kapalıçarşı'da pazarlık yapmak normaldir."
+  sentenceTranslation: "Bargaining is normal in the Grand Bazaar."
+  acceptedAnswers:
+    - "haggling"
+  explanation: 'Politely ask "Son fiyat ne?" to start.'
+  grammarTags:
+    - noun
+- id: turkish-a2-225
+  level: A2
+  frequencyRank: 225
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Yeni eve geçen ay ___."
+  answer: "yerleştik"
+  lemma: "yerleşmek"
+  target: "yerleştik"
+  sentence: "Yeni eve geçen ay yerleştik."
+  sentenceTranslation: "We settled into the new house last month."
+  acceptedAnswers:
+    - "taşındık"
+  hint: "(we settled in)"
+  explanation: 'From "yer" (place). It takes the dative.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-226
+  level: A2
+  frequencyRank: 226
+  situation: food-dining
+  cardType: production
+  prompt: "lemon"
+  answer: "limon"
+  lemma: "limon"
+  target: "limon"
+  sentence: "Balığın üstüne biraz limon sık."
+  sentenceTranslation: "Squeeze some lemon over the fish."
+  explanation: '"Limonata" is lemonade.'
+  grammarTags:
+    - noun
+- id: turkish-a2-227
+  level: A2
+  frequencyRank: 227
+  situation: connectors
+  cardType: recognition
+  prompt: "aslında"
+  answer: "actually"
+  lemma: "aslında"
+  target: "aslında"
+  sentence: "Aslında ben denizi pek sevmem."
+  sentenceTranslation: "Actually I don't like the sea much."
+  acceptedAnswers:
+    - "in fact"
+  explanation: "A soft way to correct or disagree."
+  grammarTags:
+    - adverb
+- id: turkish-a2-228
+  level: A2
+  frequencyRank: 228
+  situation: travel
+  cardType: cloze
+  prompt: "Yarın öğlen Trabzon'a ___."
+  answer: "uçuyoruz"
+  lemma: "uçmak"
+  target: "uçuyoruz"
+  sentence: "Yarın öğlen Trabzon'a uçuyoruz."
+  sentenceTranslation: "We are flying to Trabzon at noon tomorrow."
+  hint: "(we are flying)"
+  explanation: 'From "uçmak". Related to "uçak" (plane).'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-229
+  level: A2
+  frequencyRank: 229
+  situation: time-numbers
+  cardType: recognition
+  prompt: "tarih"
+  answer: "date"
+  lemma: "tarih"
+  target: "tarih"
+  sentence: "Toplantının tarihi yine değişti."
+  sentenceTranslation: "The date of the meeting has changed again."
+  acceptedAnswers:
+    - "history"
+  explanation: "Means both date and history."
+  grammarTags:
+    - noun
+- id: turkish-a2-230
+  level: A2
+  frequencyRank: 230
+  situation: opinions
+  cardType: production
+  prompt: "perfect"
+  answer: "mükemmel"
+  lemma: "mükemmel"
+  target: "mükemmel"
+  sentence: "Tatil için mükemmel bir yer bulduk."
+  sentenceTranslation: "We found a perfect place for the holiday."
+  acceptedAnswers:
+    - "kusursuz"
+  explanation: '"Kusursuz" means flawless.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-231
+  level: A2
+  frequencyRank: 231
+  situation: greetings
+  cardType: cloze
+  prompt: "Buyurun efendim, size ___?"
+  answer: "yardımcı olabilir miyim"
+  lemma: "yardımcı olmak"
+  target: "yardımcı olabilir miyim"
+  sentence: "Buyurun efendim, size yardımcı olabilir miyim?"
+  sentenceTranslation: "Yes sir, can I help you?"
+  acceptedAnswers:
+    - "yardım edebilir miyim"
+  hint: "(can I help)"
+  explanation: "Common from shop staff and at offices."
+  grammarTags:
+    - phrase
+    - question
+- id: turkish-a2-232
+  level: A2
+  frequencyRank: 232
+  situation: health-help
+  cardType: recognition
+  prompt: "grip"
+  answer: "flu"
+  lemma: "grip"
+  target: "grip"
+  sentence: "Grip oldum, üç gün evde yatacağım."
+  sentenceTranslation: "I have the flu, I will stay in bed at home for three days."
+  acceptedAnswers:
+    - "influenza"
+  explanation: '"Grip olmak" means to catch flu.'
+  grammarTags:
+    - noun
+- id: turkish-a2-233
+  level: A2
+  frequencyRank: 233
+  situation: daily-routine
+  cardType: production
+  prompt: "sleep"
+  answer: "uyku"
+  lemma: "uyku"
+  target: "uyku"
+  sentence: "İyi bir uyku her şeyi düzeltir."
+  sentenceTranslation: "A good sleep fixes everything."
+  hint: "(noun)"
+  explanation: '"Uykusuz" means sleepless.'
+  grammarTags:
+    - noun
+- id: turkish-a2-234
+  level: A2
+  frequencyRank: 234
+  situation: work-study
+  cardType: cloze
+  prompt: "Kurs hakkında biraz ___ alabilir miyim?"
+  answer: "bilgi"
+  lemma: "bilgi"
+  target: "bilgi"
+  sentence: "Kurs hakkında biraz bilgi alabilir miyim?"
+  sentenceTranslation: "Can I get some information about the course?"
+  hint: "(information)"
+  explanation: 'From "bilmek" (to know).'
+  grammarTags:
+    - noun
+- id: turkish-a2-235
+  level: A2
+  frequencyRank: 235
+  situation: connectors
+  cardType: recognition
+  prompt: "hakkında"
+  answer: "about"
+  lemma: "hakkında"
+  target: "hakkında"
+  sentence: "Türk tarihi hakkında bir kitap okuyorum."
+  sentenceTranslation: "I am reading a book about Turkish history."
+  acceptedAnswers:
+    - "concerning"
+  explanation: "Follows the noun with no case ending."
+  grammarTags:
+    - postposition
+- id: turkish-a2-236
+  level: A2
+  frequencyRank: 236
+  situation: food-dining
+  cardType: cloze
+  prompt: "Doktor bana ___ yemek önerdi."
+  answer: "tuzsuz"
+  lemma: "tuzsuz"
+  target: "tuzsuz"
+  sentence: "Doktor bana tuzsuz yemek önerdi."
+  sentenceTranslation: "The doctor advised me to eat food without salt."
+  hint: "(without salt)"
+  explanation: "The ending -siz, -sız, -suz or -süz means without."
+  grammarTags:
+    - adjective
+- id: turkish-a2-237
+  level: A2
+  frequencyRank: 237
+  situation: travel
+  cardType: production
+  prompt: "passenger"
+  answer: "yolcu"
+  lemma: "yolcu"
+  target: "yolcu"
+  sentence: "Son yolcu da uçağa bindi."
+  sentenceTranslation: "The last passenger boarded the plane too."
+  explanation: '"Yol" (road) plus -cu, the person involved.'
+  grammarTags:
+    - noun
+- id: turkish-a2-238
+  level: A2
+  frequencyRank: 238
+  situation: shopping
+  cardType: recognition
+  prompt: "kalite"
+  answer: "quality"
+  lemma: "kalite"
+  target: "kalite"
+  sentence: "Bu markanın kalitesi gerçekten yüksek."
+  sentenceTranslation: "The quality of this brand is really high."
+  explanation: '"Kaliteli" means good quality.'
+  grammarTags:
+    - noun
+- id: turkish-a2-239
+  level: A2
+  frequencyRank: 239
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Yeni metro hattı ___ açılacak."
+  answer: "yakında"
+  lemma: "yakında"
+  target: "yakında"
+  sentence: "Yeni metro hattı yakında açılacak."
+  sentenceTranslation: "The new metro line will open soon."
+  acceptedAnswers:
+    - "kısa süre içinde"
+  hint: "(soon)"
+  explanation: "Also means nearby when used for place."
+  grammarTags:
+    - adverb
+- id: turkish-a2-240
+  level: A2
+  frequencyRank: 240
+  situation: daily-routine
+  cardType: recognition
+  prompt: "asansör"
+  answer: "lift"
+  lemma: "asansör"
+  target: "asansör"
+  sentence: "Asansör bozuk, beşinci kata yürüdük."
+  sentenceTranslation: "The lift is broken, we walked to the fifth floor."
+  acceptedAnswers:
+    - "elevator"
+  explanation: '"Asansörle" means by lift.'
+  grammarTags:
+    - noun
+- id: turkish-a2-241
+  level: A2
+  frequencyRank: 241
+  situation: greetings
+  cardType: production
+  prompt: "to get married"
+  answer: "evlenmek"
+  lemma: "evlenmek"
+  target: "evlenmek"
+  sentence: "Gelecek yaz evlenmek istiyorlar."
+  sentenceTranslation: "They want to get married next summer."
+  explanation: 'The person you marry takes "ile" or -le.'
+  grammarTags:
+    - verb
+- id: turkish-a2-242
+  level: A2
+  frequencyRank: 242
+  situation: opinions
+  cardType: cloze
+  prompt: "Ben yükseklikten çok ___."
+  answer: "korkuyorum"
+  lemma: "korkmak"
+  target: "korkuyorum"
+  sentence: "Ben yükseklikten çok korkuyorum."
+  sentenceTranslation: "I am very afraid of heights."
+  acceptedAnswers:
+    - "korkarım"
+  hint: "(I am afraid)"
+  explanation: "The thing you fear takes the ablative -den or -dan."
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-243
+  level: A2
+  frequencyRank: 243
+  situation: work-study
+  cardType: recognition
+  prompt: "öğle arası"
+  answer: "lunch break"
+  lemma: "öğle arası"
+  target: "öğle arası"
+  sentence: "Öğle arası bir saat sürüyor."
+  sentenceTranslation: "The lunch break lasts one hour."
+  explanation: '"Ara" is a break or a gap.'
+  grammarTags:
+    - noun
+- id: turkish-a2-244
+  level: A2
+  frequencyRank: 244
+  situation: connectors
+  cardType: cloze
+  prompt: "___ yarın hava güzelse yürüyüşe çıkarız."
+  answer: "Eğer"
+  lemma: "eğer"
+  target: "Eğer"
+  sentence: "Eğer yarın hava güzelse yürüyüşe çıkarız."
+  sentenceTranslation: "If the weather is nice tomorrow we will go for a walk."
+  hint: "(if)"
+  explanation: "Optional, since the ending -se already means if."
+  grammarTags:
+    - conjunction
+- id: turkish-a2-245
+  level: A2
+  frequencyRank: 245
+  situation: health-help
+  cardType: production
+  prompt: "back"
+  answer: "sırt"
+  lemma: "sırt"
+  target: "sırt"
+  sentence: "Sırtım ağrıyor, çok oturdum."
+  sentenceTranslation: "My back hurts, I sat too much."
+  hint: "(of the body)"
+  explanation: '"Bel" is the lower back.'
+  grammarTags:
+    - noun
+- id: turkish-a2-246
+  level: A2
+  frequencyRank: 246
+  situation: travel
+  cardType: recognition
+  prompt: "köşe"
+  answer: "corner"
+  lemma: "köşe"
+  target: "köşe"
+  sentence: "Köşede inebilir miyim, lütfen?"
+  sentenceTranslation: "Can I get off at the corner, please?"
+  explanation: '"Köşe başı" is a street corner.'
+  grammarTags:
+    - noun
+- id: turkish-a2-247
+  level: A2
+  frequencyRank: 247
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Sabahları balkondaki çiçekleri ___."
+  answer: "sularım"
+  lemma: "sulamak"
+  target: "sularım"
+  sentence: "Sabahları balkondaki çiçekleri sularım."
+  sentenceTranslation: "I water the flowers on the balcony in the mornings."
+  acceptedAnswers:
+    - "suluyorum"
+  hint: "(I water)"
+  explanation: 'From "su" (water) plus -la.'
+  grammarTags:
+    - verb
+    - aorist
+- id: turkish-a2-248
+  level: A2
+  frequencyRank: 248
+  situation: food-dining
+  cardType: recognition
+  prompt: "içecek"
+  answer: "drink"
+  lemma: "içecek"
+  target: "içecek"
+  sentence: "Soğuk bir içecek alır mısınız?"
+  sentenceTranslation: "Would you like a cold drink?"
+  acceptedAnswers:
+    - "beverage"
+  explanation: 'From "içmek" plus -ecek. "Yiyecek" is food.'
+  grammarTags:
+    - noun
+- id: turkish-a2-249
+  level: A2
+  frequencyRank: 249
+  situation: time-numbers
+  cardType: production
+  prompt: "winter"
+  answer: "kış"
+  lemma: "kış"
+  target: "kış"
+  sentence: "Bu kış çok kar yağdı."
+  sentenceTranslation: "It snowed a lot this winter."
+  explanation: '"Kışın" means in winter.'
+  grammarTags:
+    - noun
+- id: turkish-a2-250
+  level: A2
+  frequencyRank: 250
+  situation: shopping
+  cardType: cloze
+  prompt: "Bu renk sana çok ___, bunu al."
+  answer: "yakıştı"
+  lemma: "yakışmak"
+  target: "yakıştı"
+  sentence: "Bu renk sana çok yakıştı, bunu al."
+  sentenceTranslation: "This colour really suited you, buy this one."
+  hint: "(it suited)"
+  explanation: "The person takes the dative."
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-251
+  level: A2
+  frequencyRank: 251
+  situation: opinions
+  cardType: recognition
+  prompt: "saçma"
+  answer: "nonsense"
+  lemma: "saçma"
+  target: "saçma"
+  sentence: "Bu kural bence çok saçma."
+  sentenceTranslation: "This rule is very silly in my opinion."
+  acceptedAnswers:
+    - "silly"
+    - "absurd"
+  explanation: '"Saçmalama" means don''t talk nonsense.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-252
+  level: A2
+  frequencyRank: 252
+  situation: connectors
+  cardType: production
+  prompt: "together"
+  answer: "birlikte"
+  lemma: "birlikte"
+  target: "birlikte"
+  sentence: "Akşam yemeğini birlikte hazırladık."
+  sentenceTranslation: "We prepared dinner together."
+  acceptedAnswers:
+    - "beraber"
+  explanation: '"Beraber" means the same.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-253
+  level: A2
+  frequencyRank: 253
+  situation: travel
+  cardType: cloze
+  prompt: "Buraya araba ___ yasak."
+  answer: "park etmek"
+  lemma: "park etmek"
+  target: "park etmek"
+  sentence: "Buraya araba park etmek yasak."
+  sentenceTranslation: "Parking a car here is forbidden."
+  hint: "(to park)"
+  explanation: 'Built from a loanword plus "etmek".'
+  grammarTags:
+    - verb
+- id: turkish-a2-254
+  level: A2
+  frequencyRank: 254
+  situation: greetings
+  cardType: recognition
+  prompt: "tanıştırmak"
+  answer: "to introduce"
+  lemma: "tanıştırmak"
+  target: "tanıştırmak"
+  sentence: "Seni ailemle tanıştırmak istiyorum."
+  sentenceTranslation: "I want to introduce you to my family."
+  explanation: 'The -tır makes "tanışmak" causative, to cause to meet.'
+  grammarTags:
+    - verb
+    - causative
+- id: turkish-a2-255
+  level: A2
+  frequencyRank: 255
+  situation: health-help
+  cardType: cloze
+  prompt: "Hemşire tansiyonumu iki kez ___."
+  answer: "ölçtü"
+  lemma: "ölçmek"
+  target: "ölçtü"
+  sentence: "Hemşire tansiyonumu iki kez ölçtü."
+  sentenceTranslation: "The nurse measured my blood pressure twice."
+  hint: "(measured)"
+  explanation: '"Tansiyon" is blood pressure, not mental tension.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-256
+  level: A2
+  frequencyRank: 256
+  situation: work-study
+  cardType: production
+  prompt: "library"
+  answer: "kütüphane"
+  lemma: "kütüphane"
+  target: "kütüphane"
+  sentence: "Kütüphane pazar günleri kapalı."
+  sentenceTranslation: "The library is closed on Sundays."
+  explanation: 'A bookshop is "kitapçı".'
+  grammarTags:
+    - noun
+- id: turkish-a2-257
+  level: A2
+  frequencyRank: 257
+  situation: time-numbers
+  cardType: recognition
+  prompt: "bu aralar"
+  answer: "these days"
+  lemma: "bu aralar"
+  target: "bu aralar"
+  sentence: "Bu aralar işler çok yoğun."
+  sentenceTranslation: "Work is very busy these days."
+  acceptedAnswers:
+    - "lately"
+  explanation: '"Son zamanlarda" is a close synonym.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-258
+  level: A2
+  frequencyRank: 258
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Alarmım her gün altıda ___."
+  answer: "çalar"
+  lemma: "çalmak"
+  target: "çalar"
+  sentence: "Alarmım her gün altıda çalar."
+  sentenceTranslation: "My alarm rings at six every day."
+  acceptedAnswers:
+    - "çalıyor"
+  hint: "(rings)"
+  explanation: '"Çalmak" also means to play an instrument and to steal.'
+  grammarTags:
+    - verb
+    - aorist
+- id: turkish-a2-259
+  level: A2
+  frequencyRank: 259
+  situation: food-dining
+  cardType: recognition
+  prompt: "aşçı"
+  answer: "cook"
+  lemma: "aşçı"
+  target: "aşçı"
+  sentence: "Bu lokantanın aşçısı Gaziantepli."
+  sentenceTranslation: "The chef of this restaurant is from Gaziantep."
+  acceptedAnswers:
+    - "chef"
+  explanation: '"Aş" is an old word for food.'
+  grammarTags:
+    - noun
+- id: turkish-a2-260
+  level: A2
+  frequencyRank: 260
+  situation: shopping
+  cardType: production
+  prompt: "sock"
+  answer: "çorap"
+  lemma: "çorap"
+  target: "çorap"
+  sentence: "Bir çorap makinede kayboldu."
+  sentenceTranslation: "One sock got lost in the machine."
+  explanation: '"Çorabım" shows p softening to b.'
+  grammarTags:
+    - noun
+- id: turkish-a2-261
+  level: A2
+  frequencyRank: 261
+  situation: connectors
+  cardType: cloze
+  prompt: "Hava soğuk mu? ___ ceketimi alayım."
+  answer: "Öyleyse"
+  lemma: "öyleyse"
+  target: "Öyleyse"
+  sentence: "Hava soğuk mu? Öyleyse ceketimi alayım."
+  sentenceTranslation: "Is it cold? In that case let me take my jacket."
+  acceptedAnswers:
+    - "o zaman"
+    - "o halde"
+  hint: "(in that case)"
+  explanation: '"Öyle" (so) plus -yse (if).'
+  grammarTags:
+    - conjunction
+- id: turkish-a2-262
+  level: A2
+  frequencyRank: 262
+  situation: opinions
+  cardType: recognition
+  prompt: "umut"
+  answer: "hope"
+  lemma: "umut"
+  target: "umut"
+  sentence: "Hâlâ biraz umut var bence."
+  sentenceTranslation: "I think there is still some hope."
+  explanation: '"Umarım" means I hope.'
+  grammarTags:
+    - noun
+- id: turkish-a2-263
+  level: A2
+  frequencyRank: 263
+  situation: travel
+  cardType: cloze
+  prompt: "Koştuk ve son vapura ___."
+  answer: "yetiştik"
+  lemma: "yetişmek"
+  target: "yetiştik"
+  sentence: "Koştuk ve son vapura yetiştik."
+  sentenceTranslation: "We ran and made it in time for the last ferry."
+  hint: "(we made it in time)"
+  explanation: '"Yetişmek" with the dative is to catch in time.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-264
+  level: A2
+  frequencyRank: 264
+  situation: daily-routine
+  cardType: production
+  prompt: "towel"
+  answer: "havlu"
+  lemma: "havlu"
+  target: "havlu"
+  sentence: "Temiz havlu dolabın üst rafında."
+  sentenceTranslation: "The clean towel is on the top shelf of the cupboard."
+  explanation: "Bring your own or rent one at a hamam."
+  grammarTags:
+    - noun
+- id: turkish-a2-265
+  level: A2
+  frequencyRank: 265
+  situation: health-help
+  cardType: recognition
+  prompt: "kan"
+  answer: "blood"
+  lemma: "kan"
+  target: "kan"
+  sentence: "Yarın aç karnına kan vereceğim."
+  sentenceTranslation: "I will give blood tomorrow on an empty stomach."
+  explanation: '"Kan tahlili" is a blood test.'
+  grammarTags:
+    - noun
+- id: turkish-a2-266
+  level: A2
+  frequencyRank: 266
+  situation: work-study
+  cardType: cloze
+  prompt: "Çok geç geldiği için işten ___."
+  answer: "kovuldu"
+  lemma: "kovulmak"
+  target: "kovuldu"
+  sentence: "Çok geç geldiği için işten kovuldu."
+  sentenceTranslation: "He was fired from work because he came very late."
+  acceptedAnswers:
+    - "atıldı"
+  hint: "(was fired)"
+  explanation: "The -ul makes the verb passive."
+  grammarTags:
+    - verb
+    - passive
+    - past
+- id: turkish-a2-267
+  level: A2
+  frequencyRank: 267
+  situation: greetings
+  cardType: production
+  prompt: "joke"
+  answer: "şaka"
+  lemma: "şaka"
+  target: "şaka"
+  sentence: "Kızma, bu sadece bir şaka!"
+  sentenceTranslation: "Don't get angry, it is just a joke!"
+  explanation: '"Şaka yapmak" means to joke.'
+  grammarTags:
+    - noun
+- id: turkish-a2-268
+  level: A2
+  frequencyRank: 268
+  situation: time-numbers
+  cardType: recognition
+  prompt: "sonuncu"
+  answer: "last"
+  lemma: "sonuncu"
+  target: "sonuncu"
+  sentence: "Aralık yılın sonuncu ayıdır."
+  sentenceTranslation: "December is the last month of the year."
+  acceptedAnswers:
+    - "the last one"
+  explanation: '"Son" is shorter and more common before nouns.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-269
+  level: A2
+  frequencyRank: 269
+  situation: food-dining
+  cardType: cloze
+  prompt: "Porsiyonlar büyük, bir pizzayı ___."
+  answer: "paylaşalım"
+  lemma: "paylaşmak"
+  target: "paylaşalım"
+  sentence: "Porsiyonlar büyük, bir pizzayı paylaşalım."
+  sentenceTranslation: "The portions are big, let's share a pizza."
+  acceptedAnswers:
+    - "bölüşelim"
+  hint: "(let's share)"
+  explanation: 'From "pay" (a share) plus -laş.'
+  grammarTags:
+    - verb
+    - optative
+- id: turkish-a2-270
+  level: A2
+  frequencyRank: 270
+  situation: travel
+  cardType: recognition
+  prompt: "kalkış"
+  answer: "departure"
+  lemma: "kalkış"
+  target: "kalkış"
+  sentence: "Kalkış saati ekranda yazıyor."
+  sentenceTranslation: "The departure time is on the screen."
+  explanation: 'Its partner is "varış" (arrival).'
+  grammarTags:
+    - noun
+- id: turkish-a2-271
+  level: A2
+  frequencyRank: 271
+  situation: opinions
+  cardType: production
+  prompt: "different"
+  answer: "farklı"
+  lemma: "farklı"
+  target: "farklı"
+  sentence: "İki kardeş birbirinden çok farklı."
+  sentenceTranslation: "The two brothers are very different from each other."
+  acceptedAnswers:
+    - "değişik"
+    - "başka"
+  explanation: "The comparison point takes -den or -dan."
+  grammarTags:
+    - adjective
+- id: turkish-a2-272
+  level: A2
+  frequencyRank: 272
+  situation: connectors
+  cardType: cloze
+  prompt: "Acele et, ___ otobüsü kaçıracağız."
+  answer: "yoksa"
+  lemma: "yoksa"
+  target: "yoksa"
+  sentence: "Acele et, yoksa otobüsü kaçıracağız."
+  sentenceTranslation: "Hurry up, or else we will miss the bus."
+  hint: "(or else)"
+  explanation: 'In questions it means "or" between two choices.'
+  grammarTags:
+    - conjunction
+- id: turkish-a2-273
+  level: A2
+  frequencyRank: 273
+  situation: daily-routine
+  cardType: recognition
+  prompt: "eşya"
+  answer: "belongings"
+  lemma: "eşya"
+  target: "eşya"
+  sentence: "Bütün eşyalarımız kamyonda duruyor."
+  sentenceTranslation: "All our belongings are in the truck."
+  acceptedAnswers:
+    - "things"
+    - "furniture"
+  explanation: '"Ev eşyası" is household furniture.'
+  grammarTags:
+    - noun
+- id: turkish-a2-274
+  level: A2
+  frequencyRank: 274
+  situation: health-help
+  cardType: cloze
+  prompt: "Uzağı göremiyorsun, gözlük ___."
+  answer: "takmalısın"
+  lemma: "takmak"
+  target: "takmalısın"
+  sentence: "Uzağı göremiyorsun, gözlük takmalısın."
+  sentenceTranslation: "You can't see far, you should wear glasses."
+  acceptedAnswers:
+    - "kullanmalısın"
+  hint: "(you should wear, glasses)"
+  explanation: '"Takmak" is for accessories, "giymek" for clothes.'
+  grammarTags:
+    - verb
+    - necessity
+- id: turkish-a2-275
+  level: A2
+  frequencyRank: 275
+  situation: time-numbers
+  cardType: production
+  prompt: "summer holiday"
+  answer: "yaz tatili"
+  lemma: "yaz tatili"
+  target: "yaz tatili"
+  sentence: "Yaz tatili haziranda başlıyor."
+  sentenceTranslation: "The summer holiday starts in June."
+  explanation: '"Sömestr tatili" is the winter school break.'
+  grammarTags:
+    - noun
+- id: turkish-a2-276
+  level: A2
+  frequencyRank: 276
+  situation: shopping
+  cardType: recognition
+  prompt: "bozuk"
+  answer: "broken"
+  lemma: "bozuk"
+  target: "bozuk"
+  sentence: "Bu saat bozuk çıktı, geri vereceğim."
+  sentenceTranslation: "This watch turned out broken, I will return it."
+  acceptedAnswers:
+    - "out of order"
+    - "change"
+  explanation: '"Bozuk para" is small change.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-277
+  level: A2
+  frequencyRank: 277
+  situation: work-study
+  cardType: cloze
+  prompt: "Bu yıl toplantıya herkes ___."
+  answer: "katılıyor"
+  lemma: "katılmak"
+  target: "katılıyor"
+  sentence: "Bu yıl toplantıya herkes katılıyor."
+  sentenceTranslation: "Everyone is taking part in the meeting this year."
+  hint: "(is taking part)"
+  explanation: "The event takes the dative. It also means to agree."
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-278
+  level: A2
+  frequencyRank: 278
+  situation: greetings
+  cardType: recognition
+  prompt: "bayram"
+  answer: "religious or national holiday"
+  lemma: "bayram"
+  target: "bayram"
+  sentence: "Bayram sabahı büyüklerin elini öperiz."
+  sentenceTranslation: "On the morning of the holiday we kiss our elders' hands."
+  acceptedAnswers:
+    - "holiday"
+    - "festival"
+  explanation: 'The greeting is "İyi bayramlar".'
+  grammarTags:
+    - noun
+- id: turkish-a2-279
+  level: A2
+  frequencyRank: 279
+  situation: travel
+  cardType: cloze
+  prompt: "Bu tren otobüsten çok daha ___."
+  answer: "hızlı"
+  lemma: "hızlı"
+  target: "hızlı"
+  sentence: "Bu tren otobüsten çok daha hızlı."
+  sentenceTranslation: "This train is much faster than the bus."
+  acceptedAnswers:
+    - "süratli"
+  hint: "(fast)"
+  explanation: '"Hız" is speed. It also works as an adverb.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-280
+  level: A2
+  frequencyRank: 280
+  situation: food-dining
+  cardType: production
+  prompt: "raw rice"
+  answer: "pirinç"
+  lemma: "pirinç"
+  target: "pirinç"
+  sentence: "Pilav için iki bardak pirinç yeterli."
+  sentenceTranslation: "Two cups of rice are enough for the pilaf."
+  explanation: 'Once cooked it is called "pilav".'
+  grammarTags:
+    - noun
+- id: turkish-a2-281
+  level: A2
+  frequencyRank: 281
+  situation: connectors
+  cardType: recognition
+  prompt: "birden"
+  answer: "suddenly"
+  lemma: "birden"
+  target: "birden"
+  sentence: "Dün gece ışıklar birden söndü."
+  sentenceTranslation: "The lights suddenly went out last night."
+  acceptedAnswers:
+    - "all of a sudden"
+  explanation: '"Birdenbire" is more emphatic.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-282
+  level: A2
+  frequencyRank: 282
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Çabucak ___ evden çıktım."
+  answer: "giyinip"
+  lemma: "giyinmek"
+  target: "giyinip"
+  sentence: "Çabucak giyinip evden çıktım."
+  sentenceTranslation: "I got dressed quickly and left the house."
+  hint: "(getting dressed and)"
+  explanation: "The ending -ip joins two actions by the same person."
+  grammarTags:
+    - verb
+    - converb
+- id: turkish-a2-283
+  level: A2
+  frequencyRank: 283
+  situation: health-help
+  cardType: production
+  prompt: "health"
+  answer: "sağlık"
+  lemma: "sağlık"
+  target: "sağlık"
+  sentence: "Sağlık paradan daha önemli."
+  sentenceTranslation: "Health is more important than money."
+  acceptedAnswers:
+    - "sıhhat"
+  explanation: '"Sağlık olsun" is said to brush off a loss.'
+  grammarTags:
+    - noun
+- id: turkish-a2-284
+  level: A2
+  frequencyRank: 284
+  situation: opinions
+  cardType: recognition
+  prompt: "katılmak"
+  answer: "to agree"
+  lemma: "katılmak"
+  target: "katılmak"
+  sentence: "Sana bu konuda tamamen katılıyorum."
+  sentenceTranslation: "I completely agree with you on this."
+  acceptedAnswers:
+    - "to join"
+    - "to participate"
+  explanation: "With a person in the dative it means to agree."
+  grammarTags:
+    - verb
+- id: turkish-a2-285
+  level: A2
+  frequencyRank: 285
+  situation: shopping
+  cardType: cloze
+  prompt: "Bu telefon için bin lira ___ ödedim."
+  answer: "fazla"
+  lemma: "fazla"
+  target: "fazla"
+  sentence: "Bu telefon için bin lira fazla ödedim."
+  sentenceTranslation: "I paid a thousand lira too much for this phone."
+  hint: "(too much)"
+  explanation: '"Daha fazla" means more.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-286
+  level: A2
+  frequencyRank: 286
+  situation: travel
+  cardType: production
+  prompt: "train station"
+  answer: "tren garı"
+  lemma: "tren garı"
+  target: "tren garı"
+  sentence: "Eski tren garı şimdi müze oldu."
+  sentenceTranslation: "The old train station is now a museum."
+  acceptedAnswers:
+    - "gar"
+    - "istasyon"
+    - "tren istasyonu"
+  hint: "(large)"
+  explanation: '"Gar" is a big main station, "istasyon" any station.'
+  grammarTags:
+    - noun
+- id: turkish-a2-287
+  level: A2
+  frequencyRank: 287
+  situation: time-numbers
+  cardType: recognition
+  prompt: "dakika"
+  answer: "minute"
+  lemma: "dakika"
+  target: "dakika"
+  sentence: "Bir dakika, hemen geliyorum."
+  sentenceTranslation: "One minute, I am coming right away."
+  explanation: '"Dakikada" means per minute.'
+  grammarTags:
+    - noun
+- id: turkish-a2-288
+  level: A2
+  frequencyRank: 288
+  situation: work-study
+  cardType: cloze
+  prompt: "Selin bu romanı İngilizceye ___."
+  answer: "çeviriyor"
+  lemma: "çevirmek"
+  target: "çeviriyor"
+  sentence: "Selin bu romanı İngilizceye çeviriyor."
+  sentenceTranslation: "Selin is translating this novel into English."
+  acceptedAnswers:
+    - "tercüme ediyor"
+  hint: "(is translating)"
+  explanation: '"Çevirmek" also means to turn. A translator is "çevirmen".'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-289
+  level: A2
+  frequencyRank: 289
+  situation: greetings
+  cardType: recognition
+  prompt: "efendim"
+  answer: "pardon?"
+  lemma: "efendim"
+  target: "efendim"
+  sentence: "Efendim, sizi duyamadım, tekrar eder misiniz?"
+  sentenceTranslation: "Pardon, I could not hear you, could you repeat?"
+  acceptedAnswers:
+    - "sir"
+    - "madam"
+    - "yes?"
+  explanation: "Used to answer a call or to ask for repetition."
+  grammarTags:
+    - interjection
+- id: turkish-a2-290
+  level: A2
+  frequencyRank: 290
+  situation: connectors
+  cardType: production
+  prompt: "still"
+  answer: "hâlâ"
+  lemma: "hâlâ"
+  target: "hâlâ"
+  sentence: "Gece yarısı oldu, hâlâ çalışıyor."
+  sentenceTranslation: "It is midnight and he is still working."
+  acceptedAnswers:
+    - "hala"
+    - "halen"
+  hint: "(even now)"
+  explanation: 'Do not confuse it with "hala" (father''s sister).'
+  grammarTags:
+    - adverb
+- id: turkish-a2-291
+  level: A2
+  frequencyRank: 291
+  situation: food-dining
+  cardType: cloze
+  prompt: "Telefonda konuşurken yemek ___."
+  answer: "yandı"
+  lemma: "yanmak"
+  target: "yandı"
+  sentence: "Telefonda konuşurken yemek yandı."
+  sentenceTranslation: "The food got burnt while I was talking on the phone."
+  hint: "(got burnt)"
+  explanation: '"Yakmak" is to burn something.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-292
+  level: A2
+  frequencyRank: 292
+  situation: daily-routine
+  cardType: recognition
+  prompt: "komodin"
+  answer: "bedside table"
+  lemma: "komodin"
+  target: "komodin"
+  sentence: "Telefonum yatağın yanındaki komodinde."
+  sentenceTranslation: "My phone is on the bedside table next to the bed."
+  acceptedAnswers:
+    - "nightstand"
+  explanation: 'A larger chest of drawers is "şifonyer".'
+  grammarTags:
+    - noun
+- id: turkish-a2-293
+  level: A2
+  frequencyRank: 293
+  situation: health-help
+  cardType: cloze
+  prompt: "Alerjim var, yediklerime ___ zorundayım."
+  answer: "dikkat etmek"
+  lemma: "dikkat etmek"
+  target: "dikkat etmek"
+  sentence: "Alerjim var, yediklerime dikkat etmek zorundayım."
+  sentenceTranslation: "I have an allergy, I have to pay attention to what I eat."
+  hint: "(to pay attention)"
+  explanation: 'Takes the dative. "Dikkat!" alone means caution.'
+  grammarTags:
+    - verb
+- id: turkish-a2-294
+  level: A2
+  frequencyRank: 294
+  situation: opinions
+  cardType: production
+  prompt: "cute"
+  answer: "sevimli"
+  lemma: "sevimli"
+  target: "sevimli"
+  sentence: "Komşunun kedisi çok sevimli."
+  sentenceTranslation: "The neighbour's cat is very cute."
+  acceptedAnswers:
+    - "tatlı"
+    - "şirin"
+  explanation: '"Tatlı" and "şirin" are also used.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-295
+  level: A2
+  frequencyRank: 295
+  situation: travel
+  cardType: recognition
+  prompt: "yaya"
+  answer: "pedestrian"
+  lemma: "yaya"
+  target: "yaya"
+  sentence: "Bu cadde sadece yayalara açık."
+  sentenceTranslation: "This street is open only to pedestrians."
+  explanation: '"Yaya geçidi" is a pedestrian crossing.'
+  grammarTags:
+    - noun
+- id: turkish-a2-296
+  level: A2
+  frequencyRank: 296
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Tam çıkıyordum, o ___ telefon çaldı."
+  answer: "sırada"
+  lemma: "sıra"
+  target: "sırada"
+  sentence: "Tam çıkıyordum, o sırada telefon çaldı."
+  sentenceTranslation: "I was just leaving, at that moment the phone rang."
+  acceptedAnswers:
+    - "anda"
+  hint: "(at that moment)"
+  explanation: '"Sıra" is a line or turn. "O sırada" is at that moment.'
+  grammarTags:
+    - noun
+    - locative
+- id: turkish-a2-297
+  level: A2
+  frequencyRank: 297
+  situation: work-study
+  cardType: recognition
+  prompt: "proje"
+  answer: "project"
+  lemma: "proje"
+  target: "proje"
+  sentence: "Proje üç ayda bitmeli."
+  sentenceTranslation: "The project must be finished in three months."
+  explanation: '"Proje üzerinde çalışmak" is to work on a project.'
+  grammarTags:
+    - noun
+- id: turkish-a2-298
+  level: A2
+  frequencyRank: 298
+  situation: shopping
+  cardType: production
+  prompt: "souvenir"
+  answer: "hediyelik eşya"
+  lemma: "hediyelik eşya"
+  target: "hediyelik eşya"
+  sentence: "Çarşıdan birkaç hediyelik eşya aldık."
+  sentenceTranslation: "We bought a few souvenirs from the bazaar."
+  acceptedAnswers:
+    - "hatıra"
+    - "hatıra eşya"
+  explanation: 'Literally "thing suitable as a gift".'
+  grammarTags:
+    - noun
+- id: turkish-a2-299
+  level: A2
+  frequencyRank: 299
+  situation: connectors
+  cardType: cloze
+  prompt: "Habere ___ yarın yollar kapalı olacak."
+  answer: "göre"
+  lemma: "göre"
+  target: "göre"
+  sentence: "Habere göre yarın yollar kapalı olacak."
+  sentenceTranslation: "According to the news the roads will be closed tomorrow."
+  hint: "(according to)"
+  explanation: "The source takes the dative -e or -a."
+  grammarTags:
+    - postposition
+- id: turkish-a2-300
+  level: A2
+  frequencyRank: 300
+  situation: health-help
+  cardType: recognition
+  prompt: "nefes"
+  answer: "breath"
+  lemma: "nefes"
+  target: "nefes"
+  sentence: "Derin bir nefes al ve bekle."
+  sentenceTranslation: "Take a deep breath and wait."
+  explanation: '"Nefes almak" means to breathe.'
+  grammarTags:
+    - noun
+- id: turkish-a2-301
+  level: A2
+  frequencyRank: 301
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Çıkmadan önce odamı ___."
+  answer: "toplarım"
+  lemma: "toplamak"
+  target: "toplarım"
+  sentence: "Çıkmadan önce odamı toplarım."
+  sentenceTranslation: "I tidy up my room before going out."
+  acceptedAnswers:
+    - "düzenlerim"
+    - "temizlerim"
+    - "topluyorum"
+  hint: "(I tidy up)"
+  explanation: '"Toplamak" also means to collect or to add up.'
+  grammarTags:
+    - verb
+    - aorist
+- id: turkish-a2-302
+  level: A2
+  frequencyRank: 302
+  situation: food-dining
+  cardType: production
+  prompt: "spice"
+  answer: "baharat"
+  lemma: "baharat"
+  target: "baharat"
+  sentence: "Bu yemekte çok fazla baharat var."
+  sentenceTranslation: "There is too much spice in this dish."
+  explanation: "Mısır Çarşısı in Istanbul is the famous spice bazaar."
+  grammarTags:
+    - noun
+- id: turkish-a2-303
+  level: A2
+  frequencyRank: 303
+  situation: opinions
+  cardType: recognition
+  prompt: "güven"
+  answer: "trust"
+  lemma: "güven"
+  target: "güven"
+  sentence: "Arkadaşlıkta güven çok önemlidir."
+  sentenceTranslation: "Trust is very important in friendship."
+  acceptedAnswers:
+    - "confidence"
+  explanation: '"Güvenmek" (to trust) takes the dative.'
+  grammarTags:
+    - noun
+- id: turkish-a2-304
+  level: A2
+  frequencyRank: 304
+  situation: travel
+  cardType: cloze
+  prompt: "Trafikte tam iki saat ___."
+  answer: "kaldık"
+  lemma: "kalmak"
+  target: "kaldık"
+  sentence: "Trafikte tam iki saat kaldık."
+  sentenceTranslation: "We were stuck in traffic for two whole hours."
+  acceptedAnswers:
+    - "bekledik"
+  hint: "(we got stuck, stayed)"
+  explanation: '"Kalmak" means to stay or remain.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-305
+  level: A2
+  frequencyRank: 305
+  situation: time-numbers
+  cardType: recognition
+  prompt: "yaş"
+  answer: "age"
+  lemma: "yaş"
+  target: "yaş"
+  sentence: "Kızım altı yaşında okula başladı."
+  sentenceTranslation: "My daughter started school at the age of six."
+  acceptedAnswers:
+    - "wet"
+  explanation: '"Kaç yaşındasın?" asks how old you are.'
+  grammarTags:
+    - noun
+- id: turkish-a2-306
+  level: A2
+  frequencyRank: 306
+  situation: greetings
+  cardType: cloze
+  prompt: "Bayramda köydeki dedemi ___."
+  answer: "ziyaret ettik"
+  lemma: "ziyaret etmek"
+  target: "ziyaret ettik"
+  sentence: "Bayramda köydeki dedemi ziyaret ettik."
+  sentenceTranslation: "We visited my grandfather in the village during the holiday."
+  hint: "(we visited)"
+  explanation: "For people and places. The object takes the accusative."
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-307
+  level: A2
+  frequencyRank: 307
+  situation: work-study
+  cardType: production
+  prompt: "successful"
+  answer: "başarılı"
+  lemma: "başarılı"
+  target: "başarılı"
+  sentence: "Kızınız okulda çok başarılı."
+  sentenceTranslation: "Your daughter is very successful at school."
+  explanation: '"Başarı" is success.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-308
+  level: A2
+  frequencyRank: 308
+  situation: connectors
+  cardType: recognition
+  prompt: "bile"
+  answer: "even"
+  lemma: "bile"
+  target: "bile"
+  sentence: "Bunu çocuklar bile yapabilir."
+  sentenceTranslation: "Even children can do this."
+  explanation: "Comes right after the word it stresses."
+  grammarTags:
+    - adverb
+- id: turkish-a2-309
+  level: A2
+  frequencyRank: 309
+  situation: shopping
+  cardType: cloze
+  prompt: "Teşekkürler, sadece ___ şimdilik."
+  answer: "bakıyorum"
+  lemma: "bakmak"
+  target: "bakıyorum"
+  sentence: "Teşekkürler, sadece bakıyorum şimdilik."
+  sentenceTranslation: "Thanks, I am just looking for now."
+  hint: "(I'm just looking)"
+  explanation: "Useful when shop staff approach you."
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-310
+  level: A2
+  frequencyRank: 310
+  situation: daily-routine
+  cardType: production
+  prompt: "duvet"
+  answer: "yorgan"
+  lemma: "yorgan"
+  target: "yorgan"
+  sentence: "Kışın kalın bir yorgan kullanıyoruz."
+  sentenceTranslation: "We use a thick duvet in winter."
+  explanation: 'A blanket is "battaniye".'
+  grammarTags:
+    - noun
+- id: turkish-a2-311
+  level: A2
+  frequencyRank: 311
+  situation: travel
+  cardType: recognition
+  prompt: "kaldırım"
+  answer: "pavement"
+  lemma: "kaldırım"
+  target: "kaldırım"
+  sentence: "Arabalar kaldırıma park etmiş."
+  sentenceTranslation: "Cars are parked on the pavement."
+  acceptedAnswers:
+    - "sidewalk"
+  explanation: 'From "kaldırmak" (to raise).'
+  grammarTags:
+    - noun
+- id: turkish-a2-312
+  level: A2
+  frequencyRank: 312
+  situation: food-dining
+  cardType: cloze
+  prompt: "Su ___, makarnayı koyabilirsin."
+  answer: "kaynıyor"
+  lemma: "kaynamak"
+  target: "kaynıyor"
+  sentence: "Su kaynıyor, makarnayı koyabilirsin."
+  sentenceTranslation: "The water is boiling, you can put the pasta in."
+  hint: "(is boiling)"
+  explanation: 'From "kaynamak". To boil something is "kaynatmak".'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-313
+  level: A2
+  frequencyRank: 313
+  situation: health-help
+  cardType: recognition
+  prompt: "kilo almak"
+  answer: "to gain weight"
+  lemma: "kilo almak"
+  target: "kilo almak"
+  sentence: "Kışın kilo almak çok kolay."
+  sentenceTranslation: "It is very easy to gain weight in winter."
+  acceptedAnswers:
+    - "to put on weight"
+  explanation: '"Kilo vermek" means to lose weight.'
+  grammarTags:
+    - verb
+- id: turkish-a2-314
+  level: A2
+  frequencyRank: 314
+  situation: opinions
+  cardType: production
+  prompt: "thick"
+  answer: "kalın"
+  lemma: "kalın"
+  target: "kalın"
+  sentence: "Bu kitap çok kalın ama akıcı."
+  sentenceTranslation: "This book is very thick but reads easily."
+  explanation: 'Opposite of "ince".'
+  grammarTags:
+    - adjective
+- id: turkish-a2-315
+  level: A2
+  frequencyRank: 315
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Lütfen yarın sınava ___ gelin."
+  answer: "zamanında"
+  lemma: "zamanında"
+  target: "zamanında"
+  sentence: "Lütfen yarın sınava zamanında gelin."
+  sentenceTranslation: "Please come to the exam on time tomorrow."
+  acceptedAnswers:
+    - "vaktinde"
+  hint: "(on time)"
+  explanation: '"Zaman" plus possessive and locative endings.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-316
+  level: A2
+  frequencyRank: 316
+  situation: greetings
+  cardType: recognition
+  prompt: "selamlaşmak"
+  answer: "to greet each other"
+  lemma: "selamlaşmak"
+  target: "selamlaşmak"
+  sentence: "Komşularla her sabah selamlaşmak güzel."
+  sentenceTranslation: "It is nice to exchange greetings with the neighbours every morning."
+  explanation: "The -laş shows a mutual action."
+  grammarTags:
+    - verb
+- id: turkish-a2-317
+  level: A2
+  frequencyRank: 317
+  situation: work-study
+  cardType: cloze
+  prompt: "İşçiler ağır kutuları içeri ___."
+  answer: "taşıyor"
+  lemma: "taşımak"
+  target: "taşıyor"
+  sentence: "İşçiler ağır kutuları içeri taşıyor."
+  sentenceTranslation: "The workers are carrying the heavy boxes inside."
+  acceptedAnswers:
+    - "taşıyorlar"
+  hint: "(are carrying)"
+  explanation: 'From "taşımak". "Taşınmak" is to move house.'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-318
+  level: A2
+  frequencyRank: 318
+  situation: connectors
+  cardType: production
+  prompt: "some of them"
+  answer: "bazıları"
+  lemma: "bazıları"
+  target: "bazıları"
+  sentence: "Öğrencilerin bazıları bugün gelmedi."
+  sentenceTranslation: "Some of the students did not come today."
+  acceptedAnswers:
+    - "bazısı"
+  explanation: '"Bazı" goes before a noun, "bazıları" stands alone.'
+  grammarTags:
+    - pronoun
+- id: turkish-a2-319
+  level: A2
+  frequencyRank: 319
+  situation: daily-routine
+  cardType: recognition
+  prompt: "gürültü"
+  answer: "noise"
+  lemma: "gürültü"
+  target: "gürültü"
+  sentence: "Dışarıdaki gürültü yüzünden uyuyamadım."
+  sentenceTranslation: "I could not sleep because of the noise outside."
+  explanation: '"Gürültülü" means noisy.'
+  grammarTags:
+    - noun
+- id: turkish-a2-320
+  level: A2
+  frequencyRank: 320
+  situation: travel
+  cardType: cloze
+  prompt: "Pardon, size yolu ___?"
+  answer: "sorabilir miyim"
+  lemma: "sormak"
+  target: "sorabilir miyim"
+  sentence: "Pardon, size yolu sorabilir miyim?"
+  sentenceTranslation: "Excuse me, may I ask you the way?"
+  hint: "(may I ask)"
+  explanation: "The person you ask takes the dative."
+  grammarTags:
+    - verb
+    - question
+- id: turkish-a2-321
+  level: A2
+  frequencyRank: 321
+  situation: food-dining
+  cardType: production
+  prompt: "restaurant"
+  answer: "lokanta"
+  lemma: "lokanta"
+  target: "lokanta"
+  sentence: "Bu lokanta ev yemekleri yapıyor."
+  sentenceTranslation: "This restaurant makes home style food."
+  acceptedAnswers:
+    - "restoran"
+  hint: "(casual, home style food)"
+  explanation: '"Restoran" often suggests somewhere more upmarket.'
+  grammarTags:
+    - noun
+- id: turkish-a2-322
+  level: A2
+  frequencyRank: 322
+  situation: shopping
+  cardType: recognition
+  prompt: "ürün"
+  answer: "product"
+  lemma: "ürün"
+  target: "ürün"
+  sentence: "Bu ürün şu an stokta yok."
+  sentenceTranslation: "This product is not in stock right now."
+  acceptedAnswers:
+    - "item"
+  explanation: "It also means crop or harvest."
+  grammarTags:
+    - noun
+- id: turkish-a2-323
+  level: A2
+  frequencyRank: 323
+  situation: health-help
+  cardType: cloze
+  prompt: "Başım ağrıyor, lütfen ___."
+  answer: "bağırma"
+  lemma: "bağırmak"
+  target: "bağırma"
+  sentence: "Başım ağrıyor, lütfen bağırma."
+  sentenceTranslation: "My head hurts, please don't shout."
+  hint: "(don't shout, informal)"
+  explanation: "The ending -ma or -me makes a negative command."
+  grammarTags:
+    - verb
+    - imperative
+    - negative
+- id: turkish-a2-324
+  level: A2
+  frequencyRank: 324
+  situation: time-numbers
+  cardType: recognition
+  prompt: "önümüzdeki"
+  answer: "next"
+  lemma: "önümüzdeki"
+  target: "önümüzdeki"
+  sentence: "Önümüzdeki hafta çok meşgul olacağım."
+  sentenceTranslation: "I will be very busy next week."
+  acceptedAnswers:
+    - "the coming"
+  explanation: 'Literally "the one in front of us".'
+  grammarTags:
+    - adjective
+- id: turkish-a2-325
+  level: A2
+  frequencyRank: 325
+  situation: opinions
+  cardType: production
+  prompt: "angry"
+  answer: "sinirli"
+  lemma: "sinirli"
+  target: "sinirli"
+  sentence: "Babam bugün neden bu kadar sinirli?"
+  sentenceTranslation: "Why is my father so angry today?"
+  acceptedAnswers:
+    - "kızgın"
+    - "öfkeli"
+  hint: "(mood)"
+  explanation: '"Kızgın" is a close synonym.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-326
+  level: A2
+  frequencyRank: 326
+  situation: connectors
+  cardType: cloze
+  prompt: "Kardan ___ bütün okullar kapandı."
+  answer: "dolayı"
+  lemma: "dolayı"
+  target: "dolayı"
+  sentence: "Kardan dolayı bütün okullar kapandı."
+  sentenceTranslation: "All schools closed because of the snow."
+  acceptedAnswers:
+    - "ötürü"
+  hint: "(because of)"
+  explanation: "The cause takes the ablative -dan or -den."
+  grammarTags:
+    - postposition
+- id: turkish-a2-327
+  level: A2
+  frequencyRank: 327
+  situation: travel
+  cardType: recognition
+  prompt: "ada"
+  answer: "island"
+  lemma: "ada"
+  target: "ada"
+  sentence: "Yazın adaya vapurla gidiyoruz."
+  sentenceTranslation: "We go to the island by ferry in summer."
+  explanation: '"Adalar" are the Princes'' Islands near Istanbul.'
+  grammarTags:
+    - noun
+- id: turkish-a2-328
+  level: A2
+  frequencyRank: 328
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Biz evde ayakkabıları kapıda ___."
+  answer: "çıkarıyoruz"
+  lemma: "çıkarmak"
+  target: "çıkarıyoruz"
+  sentence: "Biz evde ayakkabıları kapıda çıkarıyoruz."
+  sentenceTranslation: "We take off our shoes at the door at home."
+  acceptedAnswers:
+    - "çıkarırız"
+  hint: "(we take off)"
+  explanation: "Taking shoes off indoors is standard in Turkish homes."
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-329
+  level: A2
+  frequencyRank: 329
+  situation: work-study
+  cardType: production
+  prompt: "experienced"
+  answer: "tecrübeli"
+  lemma: "tecrübeli"
+  target: "tecrübeli"
+  sentence: "Tecrübeli bir usta arıyoruz."
+  sentenceTranslation: "We are looking for an experienced craftsman."
+  acceptedAnswers:
+    - "deneyimli"
+  explanation: '"Deneyimli" means the same.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-330
+  level: A2
+  frequencyRank: 330
+  situation: food-dining
+  cardType: recognition
+  prompt: "porsiyon"
+  answer: "portion"
+  lemma: "porsiyon"
+  target: "porsiyon"
+  sentence: "Bir porsiyon döner ve ayran lütfen."
+  sentenceTranslation: "One portion of döner and an ayran please."
+  acceptedAnswers:
+    - "serving"
+  explanation: '"Bir buçuk porsiyon" is a large portion and a normal order.'
+  grammarTags:
+    - noun
+- id: turkish-a2-331
+  level: A2
+  frequencyRank: 331
+  situation: greetings
+  cardType: cloze
+  prompt: "Bu akşam ___ ünlü bir yazar."
+  answer: "konuğumuz"
+  lemma: "konuk"
+  target: "konuğumuz"
+  sentence: "Bu akşam konuğumuz ünlü bir yazar."
+  sentenceTranslation: "Our guest this evening is a famous writer."
+  acceptedAnswers:
+    - "misafirimiz"
+  hint: "(our guest)"
+  explanation: '"Konuk" is a more formal word than "misafir".'
+  grammarTags:
+    - noun
+    - possessive
+- id: turkish-a2-332
+  level: A2
+  frequencyRank: 332
+  situation: opinions
+  cardType: recognition
+  prompt: "üzgün"
+  answer: "sad"
+  lemma: "üzgün"
+  target: "üzgün"
+  sentence: "Neden üzgün görünüyorsun, ne oldu?"
+  sentenceTranslation: "Why do you look sad, what happened?"
+  explanation: '"Üzgünüm" means I am sorry or I am sad.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-333
+  level: A2
+  frequencyRank: 333
+  situation: health-help
+  cardType: production
+  prompt: "itch"
+  answer: "kaşıntı"
+  lemma: "kaşıntı"
+  target: "kaşıntı"
+  sentence: "Kolumda iki gündür kaşıntı var."
+  sentenceTranslation: "I have had an itch on my arm for two days."
+  explanation: '"Kaşınmak" means to feel itchy.'
+  grammarTags:
+    - noun
+- id: turkish-a2-334
+  level: A2
+  frequencyRank: 334
+  situation: travel
+  cardType: cloze
+  prompt: "Önümüzde okul var, lütfen ___."
+  answer: "yavaşlayın"
+  lemma: "yavaşlamak"
+  target: "yavaşlayın"
+  sentence: "Önümüzde okul var, lütfen yavaşlayın."
+  sentenceTranslation: "There is a school ahead of us, please slow down."
+  hint: "(slow down, polite)"
+  explanation: 'From "yavaş" plus -la.'
+  grammarTags:
+    - verb
+    - imperative
+- id: turkish-a2-335
+  level: A2
+  frequencyRank: 335
+  situation: connectors
+  cardType: recognition
+  prompt: "çoğu"
+  answer: "most of"
+  lemma: "çoğu"
+  target: "çoğu"
+  sentence: "Arkadaşlarımın çoğu İzmir'de yaşıyor."
+  sentenceTranslation: "Most of my friends live in Izmir."
+  acceptedAnswers:
+    - "most"
+  explanation: "The group takes the genitive before it."
+  grammarTags:
+    - pronoun
+- id: turkish-a2-336
+  level: A2
+  frequencyRank: 336
+  situation: shopping
+  cardType: cloze
+  prompt: "Bu eski lambayı ___ aldın?"
+  answer: "kaça"
+  lemma: "kaça"
+  target: "kaça"
+  sentence: "Bu eski lambayı kaça aldın?"
+  sentenceTranslation: "How much did you buy this old lamp for?"
+  hint: "(for how much)"
+  explanation: "Prices take the dative when you buy or sell."
+  grammarTags:
+    - question
+    - dative
+- id: turkish-a2-337
+  level: A2
+  frequencyRank: 337
+  situation: time-numbers
+  cardType: production
+  prompt: "half an hour"
+  answer: "yarım saat"
+  lemma: "yarım saat"
+  target: "yarım saat"
+  sentence: "Yarım saat sonra evde olurum."
+  sentenceTranslation: "I will be home in half an hour."
+  explanation: '"Buçuk" follows a number. "Yarım" stands alone.'
+  grammarTags:
+    - noun
+- id: turkish-a2-338
+  level: A2
+  frequencyRank: 338
+  situation: daily-routine
+  cardType: recognition
+  prompt: "tamir etmek"
+  answer: "to repair"
+  lemma: "tamir etmek"
+  target: "tamir etmek"
+  sentence: "Babam eski bisikletimi tamir etti."
+  sentenceTranslation: "My father repaired my old bicycle."
+  acceptedAnswers:
+    - "to fix"
+  explanation: 'A repair person is "tamirci".'
+  grammarTags:
+    - verb
+- id: turkish-a2-339
+  level: A2
+  frequencyRank: 339
+  situation: work-study
+  cardType: cloze
+  prompt: "Banka saat beşte ___, acele edelim."
+  answer: "kapanıyor"
+  lemma: "kapanmak"
+  target: "kapanıyor"
+  sentence: "Banka saat beşte kapanıyor, acele edelim."
+  sentenceTranslation: "The bank closes at five, let's hurry."
+  acceptedAnswers:
+    - "kapanır"
+  hint: "(closes)"
+  explanation: '"Kapatmak" is to close something. "Kapanmak" is to close by itself.'
+  grammarTags:
+    - verb
+    - passive
+    - present-continuous
+- id: turkish-a2-340
+  level: A2
+  frequencyRank: 340
+  situation: travel
+  cardType: recognition
+  prompt: "yön"
+  answer: "direction"
+  lemma: "yön"
+  target: "yön"
+  sentence: "Yanlış yöne gidiyoruz galiba."
+  sentenceTranslation: "I think we are going in the wrong direction."
+  explanation: '"Tek yön" means one way.'
+  grammarTags:
+    - noun
+- id: turkish-a2-341
+  level: A2
+  frequencyRank: 341
+  situation: food-dining
+  cardType: production
+  prompt: "olive oil"
+  answer: "zeytinyağı"
+  lemma: "zeytinyağı"
+  target: "zeytinyağı"
+  sentence: "Salataya biraz zeytinyağı koy."
+  sentenceTranslation: "Put some olive oil on the salad."
+  explanation: '"Zeytin" (olive) plus "yağ" (oil).'
+  grammarTags:
+    - noun
+- id: turkish-a2-342
+  level: A2
+  frequencyRank: 342
+  situation: health-help
+  cardType: cloze
+  prompt: "Geceleri uyurken çok ___."
+  answer: "terliyorum"
+  lemma: "terlemek"
+  target: "terliyorum"
+  sentence: "Geceleri uyurken çok terliyorum."
+  sentenceTranslation: "I sweat a lot at night while sleeping."
+  acceptedAnswers:
+    - "terlerim"
+  hint: "(I sweat)"
+  explanation: 'From "ter" (sweat) plus -le.'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-343
+  level: A2
+  frequencyRank: 343
+  situation: opinions
+  cardType: recognition
+  prompt: "haber"
+  answer: "news"
+  lemma: "haber"
+  target: "haber"
+  sentence: "Sana iyi bir haberim var."
+  sentenceTranslation: "I have good news for you."
+  explanation: '"Haberim yok" means I had no idea.'
+  grammarTags:
+    - noun
+- id: turkish-a2-344
+  level: A2
+  frequencyRank: 344
+  situation: connectors
+  cardType: cloze
+  prompt: "___ on iki ülke gezdim."
+  answer: "Şimdiye kadar"
+  lemma: "şimdiye kadar"
+  target: "Şimdiye kadar"
+  sentence: "Şimdiye kadar on iki ülke gezdim."
+  sentenceTranslation: "I have visited twelve countries so far."
+  acceptedAnswers:
+    - "bugüne kadar"
+  hint: "(so far)"
+  explanation: '"Kadar" with the dative means up to.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-345
+  level: A2
+  frequencyRank: 345
+  situation: greetings
+  cardType: production
+  prompt: "have a good trip"
+  answer: "iyi yolculuklar"
+  lemma: "iyi yolculuklar"
+  target: "iyi yolculuklar"
+  sentence: "Uçağın kalkıyor, iyi yolculuklar!"
+  sentenceTranslation: "Your plane is leaving, have a good trip!"
+  acceptedAnswers:
+    - "hayırlı yolculuklar"
+    - "iyi yolculuklar dilerim"
+  explanation: '"Yolculuk" is a journey.'
+  grammarTags:
+    - phrase
+- id: turkish-a2-346
+  level: A2
+  frequencyRank: 346
+  situation: daily-routine
+  cardType: recognition
+  prompt: "alışmak"
+  answer: "to get used to"
+  lemma: "alışmak"
+  target: "alışmak"
+  sentence: "Erken kalkmaya hâlâ alışamadım."
+  sentenceTranslation: "I still have not got used to getting up early."
+  explanation: "The thing you get used to takes the dative."
+  grammarTags:
+    - verb
+- id: turkish-a2-347
+  level: A2
+  frequencyRank: 347
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Yarın ___ dişçiye gidiyorum."
+  answer: "öğleden sonra"
+  lemma: "öğleden sonra"
+  target: "öğleden sonra"
+  sentence: "Yarın öğleden sonra dişçiye gidiyorum."
+  sentenceTranslation: "I am going to the dentist tomorrow afternoon."
+  hint: "(in the afternoon)"
+  explanation: 'Literally "after noon".'
+  grammarTags:
+    - adverb
+- id: turkish-a2-348
+  level: A2
+  frequencyRank: 348
+  situation: shopping
+  cardType: recognition
+  prompt: "taksit"
+  answer: "instalment"
+  lemma: "taksit"
+  target: "taksit"
+  sentence: "Taksit yapabiliyor musunuz bu telefona?"
+  sentenceTranslation: "Can you do instalments for this phone?"
+  acceptedAnswers:
+    - "installment"
+  explanation: "Card payments in instalments are very common in Turkey."
+  grammarTags:
+    - noun
+- id: turkish-a2-349
+  level: A2
+  frequencyRank: 349
+  situation: work-study
+  cardType: production
+  prompt: "retired"
+  answer: "emekli"
+  lemma: "emekli"
+  target: "emekli"
+  sentence: "Annem öğretmendi, şimdi emekli."
+  sentenceTranslation: "My mother was a teacher, now she is retired."
+  explanation: '"Emekli olmak" means to retire.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-350
+  level: A2
+  frequencyRank: 350
+  situation: travel
+  cardType: cloze
+  prompt: "Tatilde her gün yüz fotoğraf ___."
+  answer: "çekiyorum"
+  lemma: "çekmek"
+  target: "çekiyorum"
+  sentence: "Tatilde her gün yüz fotoğraf çekiyorum."
+  sentenceTranslation: "I take a hundred photos a day on holiday."
+  hint: "(I am taking, photos)"
+  explanation: 'Photos are "pulled" in Turkish.'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-351
+  level: A2
+  frequencyRank: 351
+  situation: health-help
+  cardType: recognition
+  prompt: "bacak"
+  answer: "leg"
+  lemma: "bacak"
+  target: "bacak"
+  sentence: "Koşudan sonra bacaklarım ağrıyor."
+  sentenceTranslation: "My legs hurt after the run."
+  explanation: 'The foot is "ayak".'
+  grammarTags:
+    - noun
+- id: turkish-a2-352
+  level: A2
+  frequencyRank: 352
+  situation: food-dining
+  cardType: cloze
+  prompt: "Marketten iki ___ su alır mısın?"
+  answer: "şişe"
+  lemma: "şişe"
+  target: "şişe"
+  sentence: "Marketten iki şişe su alır mısın?"
+  sentenceTranslation: "Will you buy two bottles of water from the shop?"
+  hint: "(bottle)"
+  explanation: "The noun after a measure stays singular."
+  grammarTags:
+    - noun
+- id: turkish-a2-353
+  level: A2
+  frequencyRank: 353
+  situation: opinions
+  cardType: production
+  prompt: "short"
+  answer: "kısa"
+  lemma: "kısa"
+  target: "kısa"
+  sentence: "Film kısa ama çok etkileyiciydi."
+  sentenceTranslation: "The film was short but very moving."
+  explanation: 'For a person''s height people usually say "kısa boylu".'
+  grammarTags:
+    - adjective
+- id: turkish-a2-354
+  level: A2
+  frequencyRank: 354
+  situation: connectors
+  cardType: recognition
+  prompt: "birkaç"
+  answer: "a few"
+  lemma: "birkaç"
+  target: "birkaç"
+  sentence: "Birkaç gün İzmir'de kalacağız."
+  sentenceTranslation: "We will stay in Izmir for a few days."
+  acceptedAnswers:
+    - "several"
+  explanation: "The noun after it stays singular."
+  grammarTags:
+    - adjective
+- id: turkish-a2-355
+  level: A2
+  frequencyRank: 355
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Her akşam sokaktaki kedileri ___."
+  answer: "besliyoruz"
+  lemma: "beslemek"
+  target: "besliyoruz"
+  sentence: "Her akşam sokaktaki kedileri besliyoruz."
+  sentenceTranslation: "We feed the street cats every evening."
+  acceptedAnswers:
+    - "besleriz"
+  hint: "(we feed)"
+  explanation: 'From "beslemek". Also used for keeping pets.'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-356
+  level: A2
+  frequencyRank: 356
+  situation: travel
+  cardType: production
+  prompt: "beach"
+  answer: "plaj"
+  lemma: "plaj"
+  target: "plaj"
+  sentence: "Plaj sabahları neredeyse boş."
+  sentenceTranslation: "The beach is almost empty in the mornings."
+  acceptedAnswers:
+    - "sahil"
+    - "kumsal"
+  explanation: '"Sahil" is the shore or seafront in general.'
+  grammarTags:
+    - noun
+- id: turkish-a2-357
+  level: A2
+  frequencyRank: 357
+  situation: time-numbers
+  cardType: recognition
+  prompt: "yüzyıl"
+  answer: "century"
+  lemma: "yüzyıl"
+  target: "yüzyıl"
+  sentence: "Bu cami on altıncı yüzyılda yapıldı."
+  sentenceTranslation: "This mosque was built in the sixteenth century."
+  explanation: '"Yüz" (hundred) plus "yıl" (year). "Asır" is a synonym.'
+  grammarTags:
+    - noun
+- id: turkish-a2-358
+  level: A2
+  frequencyRank: 358
+  situation: greetings
+  cardType: cloze
+  prompt: "Yeni insanlarla ___ bana zor geliyor."
+  answer: "tanışmak"
+  lemma: "tanışmak"
+  target: "tanışmak"
+  sentence: "Yeni insanlarla tanışmak bana zor geliyor."
+  sentenceTranslation: "Meeting new people is hard for me."
+  hint: "(to get to know each other)"
+  explanation: 'The other person takes "ile" or -la.'
+  grammarTags:
+    - verb
+- id: turkish-a2-359
+  level: A2
+  frequencyRank: 359
+  situation: work-study
+  cardType: recognition
+  prompt: "imza"
+  answer: "signature"
+  lemma: "imza"
+  target: "imza"
+  sentence: "Buraya bir imza atar mısınız?"
+  sentenceTranslation: "Could you put a signature here?"
+  explanation: '"İmza atmak" or "imzalamak" means to sign.'
+  grammarTags:
+    - noun
+- id: turkish-a2-360
+  level: A2
+  frequencyRank: 360
+  situation: health-help
+  cardType: production
+  prompt: "careful"
+  answer: "dikkatli"
+  lemma: "dikkatli"
+  target: "dikkatli"
+  sentence: "Yollar buzlu, lütfen dikkatli sür."
+  sentenceTranslation: "The roads are icy, please drive carefully."
+  explanation: '"Dikkat" (attention) plus -li.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-361
+  level: A2
+  frequencyRank: 361
+  situation: opinions
+  cardType: cloze
+  prompt: "Türkçe zamanla benim için ___."
+  answer: "kolaylaştı"
+  lemma: "kolaylaşmak"
+  target: "kolaylaştı"
+  sentence: "Türkçe zamanla benim için kolaylaştı."
+  sentenceTranslation: "Turkish became easier for me with time."
+  hint: "(became easier)"
+  explanation: "Adjective plus -laş means to become."
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-362
+  level: A2
+  frequencyRank: 362
+  situation: food-dining
+  cardType: recognition
+  prompt: "içki"
+  answer: "alcoholic drink"
+  lemma: "içki"
+  target: "içki"
+  sentence: "Bu lokantada içki servisi yok."
+  sentenceTranslation: "This restaurant does not serve alcohol."
+  acceptedAnswers:
+    - "alcohol"
+  explanation: 'A drink in general is "içecek".'
+  grammarTags:
+    - noun
+- id: turkish-a2-363
+  level: A2
+  frequencyRank: 363
+  situation: connectors
+  cardType: cloze
+  prompt: "Bu ay ___ yağmur yağdı."
+  answer: "çok az"
+  lemma: "çok az"
+  target: "çok az"
+  sentence: "Bu ay çok az yağmur yağdı."
+  sentenceTranslation: "It rained very little this month."
+  hint: "(very little)"
+  explanation: '"Az" is the opposite of "çok".'
+  grammarTags:
+    - adverb
+- id: turkish-a2-364
+  level: A2
+  frequencyRank: 364
+  situation: shopping
+  cardType: production
+  prompt: "basket"
+  answer: "sepet"
+  lemma: "sepet"
+  target: "sepet"
+  sentence: "Boş sepet kapının yanında."
+  sentenceTranslation: "The empty basket is next to the door."
+  explanation: "Online shops use it for the shopping cart too."
+  grammarTags:
+    - noun
+- id: turkish-a2-365
+  level: A2
+  frequencyRank: 365
+  situation: travel
+  cardType: recognition
+  prompt: "yolculuk"
+  answer: "journey"
+  lemma: "yolculuk"
+  target: "yolculuk"
+  sentence: "Yolculuk uzundu ama çok keyifliydi."
+  sentenceTranslation: "The journey was long but very enjoyable."
+  acceptedAnswers:
+    - "trip"
+  explanation: '"Yolcu" is a passenger.'
+  grammarTags:
+    - noun
+- id: turkish-a2-366
+  level: A2
+  frequencyRank: 366
+  situation: daily-routine
+  cardType: cloze
+  prompt: "Yukarıdan gelen sesi ___?"
+  answer: "duyuyor musun"
+  lemma: "duymak"
+  target: "duyuyor musun"
+  sentence: "Yukarıdan gelen sesi duyuyor musun?"
+  sentenceTranslation: "Do you hear the sound coming from upstairs?"
+  acceptedAnswers:
+    - "işitiyor musun"
+  hint: "(do you hear, informal)"
+  explanation: '"Duymak" is to hear, "dinlemek" is to listen.'
+  grammarTags:
+    - verb
+    - present-continuous
+    - question
+- id: turkish-a2-367
+  level: A2
+  frequencyRank: 367
+  situation: travel
+  cardType: cloze
+  prompt: "Eşim de ben de denizde ___ çok seviyoruz."
+  answer: "yüzmeyi"
+  lemma: "yüzmek"
+  target: "yüzmeyi"
+  sentence: "Eşim de ben de denizde yüzmeyi çok seviyoruz."
+  sentenceTranslation: "Both my spouse and I love swimming in the sea."
+  hint: "(swimming, as object)"
+  explanation: "The -me noun form takes case endings."
+  grammarTags:
+    - verb
+    - verbal-noun
+    - accusative
+- id: turkish-a2-368
+  level: A2
+  frequencyRank: 368
+  situation: work-study
+  cardType: cloze
+  prompt: "Belgeleri size dün akşam ___."
+  answer: "gönderdim"
+  lemma: "göndermek"
+  target: "gönderdim"
+  sentence: "Belgeleri size dün akşam gönderdim."
+  sentenceTranslation: "I sent you the documents yesterday evening."
+  acceptedAnswers:
+    - "yolladım"
+  hint: "(I sent)"
+  explanation: "The receiver takes the dative."
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-369
+  level: A2
+  frequencyRank: 369
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Fırtına yüzünden ___ evden çıkamadık."
+  answer: "günlerce"
+  lemma: "günlerce"
+  target: "günlerce"
+  sentence: "Fırtına yüzünden günlerce evden çıkamadık."
+  sentenceTranslation: "We could not leave the house for days because of the storm."
+  hint: "(for days)"
+  explanation: "The ending -lerce stresses a long duration."
+  grammarTags:
+    - adverb
+- id: turkish-a2-370
+  level: A2
+  frequencyRank: 370
+  situation: opinions
+  cardType: recognition
+  prompt: "gurur duymak"
+  answer: "to be proud"
+  lemma: "gurur duymak"
+  target: "gurur duymak"
+  sentence: "Seninle gurur duymak benim hakkım."
+  sentenceTranslation: "Being proud of you is my right."
+  explanation: 'The person you are proud of takes "ile" or -la.'
+  grammarTags:
+    - verb
+- id: turkish-a2-371
+  level: A2
+  frequencyRank: 371
+  situation: shopping
+  cardType: cloze
+  prompt: "Bozuk çıkan ütüyü mağazaya ___."
+  answer: "iade ettim"
+  lemma: "iade etmek"
+  target: "iade ettim"
+  sentence: "Bozuk çıkan ütüyü mağazaya iade ettim."
+  sentenceTranslation: "I returned the faulty iron to the shop."
+  acceptedAnswers:
+    - "geri verdim"
+  hint: "(I returned, an item)"
+  explanation: '"Para iadesi" is a refund.'
+  grammarTags:
+    - verb
+    - past
+- id: turkish-a2-372
+  level: A2
+  frequencyRank: 372
+  situation: travel
+  cardType: recognition
+  prompt: "kavşak"
+  answer: "junction"
+  lemma: "kavşak"
+  target: "kavşak"
+  sentence: "Kavşakta sağ şeritte kalın."
+  sentenceTranslation: "Stay in the right lane at the junction."
+  acceptedAnswers:
+    - "intersection"
+    - "crossroads"
+  explanation: 'A roundabout is "döner kavşak".'
+  grammarTags:
+    - noun
+- id: turkish-a2-373
+  level: A2
+  frequencyRank: 373
+  situation: health-help
+  cardType: production
+  prompt: "nose"
+  answer: "burun"
+  lemma: "burun"
+  target: "burun"
+  sentence: "Burun damlası almak için eczaneye gittim."
+  sentenceTranslation: "I went to the pharmacy to buy nose drops."
+  explanation: '"Burnum" (my nose) drops the second u.'
+  grammarTags:
+    - noun
+- id: turkish-a2-374
+  level: A2
+  frequencyRank: 374
+  situation: daily-routine
+  cardType: recognition
+  prompt: "bahçe"
+  answer: "garden"
+  lemma: "bahçe"
+  target: "bahçe"
+  sentence: "Bahçede domates ve biber yetiştiriyoruz."
+  sentenceTranslation: "We grow tomatoes and peppers in the garden."
+  acceptedAnswers:
+    - "yard"
+  explanation: '"Hayvanat bahçesi" is a zoo.'
+  grammarTags:
+    - noun
+- id: turkish-a2-375
+  level: A2
+  frequencyRank: 375
+  situation: work-study
+  cardType: recognition
+  prompt: "görev"
+  answer: "duty"
+  lemma: "görev"
+  target: "görev"
+  sentence: "Bu görev bana verildi."
+  sentenceTranslation: "This task was given to me."
+  acceptedAnswers:
+    - "task"
+  explanation: '"Görevli" is the staff member on duty.'
+  grammarTags:
+    - noun
+- id: turkish-a2-376
+  level: A2
+  frequencyRank: 376
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Bu mektubu ___ göndermeliyiz."
+  answer: "bir an önce"
+  lemma: "bir an önce"
+  target: "bir an önce"
+  sentence: "Bu mektubu bir an önce göndermeliyiz."
+  sentenceTranslation: "We must send this letter as soon as possible."
+  acceptedAnswers:
+    - "en kısa zamanda"
+    - "hemen"
+  hint: "(as soon as possible)"
+  explanation: 'Literally "one moment earlier".'
+  grammarTags:
+    - adverb
+- id: turkish-a2-377
+  level: A2
+  frequencyRank: 377
+  situation: food-dining
+  cardType: recognition
+  prompt: "dilim"
+  answer: "slice"
+  lemma: "dilim"
+  target: "dilim"
+  sentence: "Bana ince bir dilim pasta ver."
+  sentenceTranslation: "Give me a thin slice of cake."
+  hint: "(food)"
+  explanation: 'It can also be read as "my tongue" or "my language".'
+  grammarTags:
+    - noun
+- id: turkish-a2-378
+  level: A2
+  frequencyRank: 378
+  situation: greetings
+  cardType: production
+  prompt: "to celebrate"
+  answer: "kutlamak"
+  lemma: "kutlamak"
+  target: "kutlamak"
+  sentence: "Yılbaşını evde kutlamak istiyoruz."
+  sentenceTranslation: "We want to celebrate New Year's Eve at home."
+  explanation: '"Kutlama" is a celebration.'
+  grammarTags:
+    - verb
+- id: turkish-a2-379
+  level: A2
+  frequencyRank: 379
+  situation: connectors
+  cardType: recognition
+  prompt: "üstelik"
+  answer: "what's more"
+  lemma: "üstelik"
+  target: "üstelik"
+  sentence: "Oda küçük, üstelik çok da pahalı."
+  sentenceTranslation: "The room is small and what's more it is very expensive."
+  acceptedAnswers:
+    - "moreover"
+    - "on top of that"
+  explanation: "Adds a stronger second point."
+  grammarTags:
+    - conjunction
+- id: turkish-a2-380
+  level: A2
+  frequencyRank: 380
+  situation: opinions
+  cardType: recognition
+  prompt: "merak"
+  answer: "curiosity"
+  lemma: "merak"
+  target: "merak"
+  sentence: "Çocuklarda merak çok güçlüdür."
+  sentenceTranslation: "Curiosity is very strong in children."
+  acceptedAnswers:
+    - "interest"
+  explanation: '"Meraklı" means curious or nosy.'
+  grammarTags:
+    - noun
+- id: turkish-a2-381
+  level: A2
+  frequencyRank: 381
+  situation: travel
+  cardType: cloze
+  prompt: "Yavaş yavaş limana ___, hazırlanın."
+  answer: "yaklaşıyoruz"
+  lemma: "yaklaşmak"
+  target: "yaklaşıyoruz"
+  sentence: "Yavaş yavaş limana yaklaşıyoruz, hazırlanın."
+  sentenceTranslation: "We are slowly approaching the harbour, get ready."
+  hint: "(we are approaching)"
+  explanation: 'From "yakın" (near). It takes the dative.'
+  grammarTags:
+    - verb
+    - present-continuous
+- id: turkish-a2-382
+  level: A2
+  frequencyRank: 382
+  situation: shopping
+  cardType: production
+  prompt: "good value"
+  answer: "hesaplı"
+  lemma: "hesaplı"
+  target: "hesaplı"
+  sentence: "Bu lokanta hem iyi hem hesaplı."
+  sentenceTranslation: "This restaurant is both good and good value."
+  acceptedAnswers:
+    - "uygun"
+    - "ekonomik"
+  hint: "(for money)"
+  explanation: 'A softer word than "ucuz".'
+  grammarTags:
+    - adjective
+- id: turkish-a2-383
+  level: A2
+  frequencyRank: 383
+  situation: health-help
+  cardType: recognition
+  prompt: "yanık"
+  answer: "burn"
+  lemma: "yanık"
+  target: "yanık"
+  sentence: "Elimdeki yanık hâlâ acıyor."
+  sentenceTranslation: "The burn on my hand still hurts."
+  acceptedAnswers:
+    - "burnt"
+  explanation: '"Güneş yanığı" is sunburn.'
+  grammarTags:
+    - noun
+- id: turkish-a2-384
+  level: A2
+  frequencyRank: 384
+  situation: daily-routine
+  cardType: recognition
+  prompt: "çekmece"
+  answer: "drawer"
+  lemma: "çekmece"
+  target: "çekmece"
+  sentence: "Kaşıklar üst çekmecede duruyor."
+  sentenceTranslation: "The spoons are in the top drawer."
+  explanation: 'From "çekmek" (to pull).'
+  grammarTags:
+    - noun
+- id: turkish-a2-385
+  level: A2
+  frequencyRank: 385
+  situation: work-study
+  cardType: recognition
+  prompt: "sınıf"
+  answer: "classroom"
+  lemma: "sınıf"
+  target: "sınıf"
+  sentence: "Sınıfta yirmi beş öğrenci var."
+  sentenceTranslation: "There are twenty five students in the classroom."
+  acceptedAnswers:
+    - "class"
+    - "grade"
+  explanation: '"Birinci sınıf" is first grade or first class.'
+  grammarTags:
+    - noun
+- id: turkish-a2-386
+  level: A2
+  frequencyRank: 386
+  situation: connectors
+  cardType: cloze
+  prompt: "Pazar günü ___ her gün açığız."
+  answer: "dışında"
+  lemma: "dışında"
+  target: "dışında"
+  sentence: "Pazar günü dışında her gün açığız."
+  sentenceTranslation: "We are open every day apart from Sunday."
+  acceptedAnswers:
+    - "hariç"
+  hint: "(apart from)"
+  explanation: "Also means outside of a place."
+  grammarTags:
+    - postposition
+- id: turkish-a2-387
+  level: A2
+  frequencyRank: 387
+  situation: time-numbers
+  cardType: production
+  prompt: "every day"
+  answer: "her gün"
+  lemma: "her gün"
+  target: "her gün"
+  sentence: "Her gün yarım saat yürüyorum."
+  sentenceTranslation: "I walk for half an hour every day."
+  acceptedAnswers:
+    - "hergün"
+  explanation: '"Günlük" means daily as an adjective.'
+  grammarTags:
+    - adverb
+- id: turkish-a2-388
+  level: A2
+  frequencyRank: 388
+  situation: travel
+  cardType: recognition
+  prompt: "liman"
+  answer: "harbour"
+  lemma: "liman"
+  target: "liman"
+  sentence: "Limanda büyük bir gemi bekliyor."
+  sentenceTranslation: "A big ship is waiting in the harbour."
+  acceptedAnswers:
+    - "harbor"
+    - "port"
+  explanation: '"Havalimanı" (airport) contains this word.'
+  grammarTags:
+    - noun
+- id: turkish-a2-389
+  level: A2
+  frequencyRank: 389
+  situation: food-dining
+  cardType: recognition
+  prompt: "aç"
+  answer: "hungry"
+  lemma: "aç"
+  target: "aç"
+  sentence: "Kedi aç, ona mama ver."
+  sentenceTranslation: "The cat is hungry, give it food."
+  hint: "(adjective)"
+  explanation: 'As a command the same form means "open!".'
+  grammarTags:
+    - adjective
+- id: turkish-a2-390
+  level: A2
+  frequencyRank: 390
+  situation: greetings
+  cardType: cloze
+  prompt: "Seni kırdım, lütfen beni ___."
+  answer: "affet"
+  lemma: "affetmek"
+  target: "affet"
+  sentence: "Seni kırdım, lütfen beni affet."
+  sentenceTranslation: "I hurt you, please forgive me."
+  acceptedAnswers:
+    - "bağışla"
+  hint: "(forgive, informal command)"
+  explanation: '"Affedersiniz" comes from the same verb.'
+  grammarTags:
+    - verb
+    - imperative
+- id: turkish-a2-391
+  level: A2
+  frequencyRank: 391
+  situation: opinions
+  cardType: production
+  prompt: "talented"
+  answer: "yetenekli"
+  lemma: "yetenekli"
+  target: "yetenekli"
+  sentence: "Kardeşin çok yetenekli bir müzisyen."
+  sentenceTranslation: "Your brother is a very talented musician."
+  explanation: '"Yetenek" is talent.'
+  grammarTags:
+    - adjective
+- id: turkish-a2-392
+  level: A2
+  frequencyRank: 392
+  situation: daily-routine
+  cardType: recognition
+  prompt: "terlik"
+  answer: "slippers"
+  lemma: "terlik"
+  target: "terlik"
+  sentence: "Evde terlik giy, yerler soğuk."
+  sentenceTranslation: "Wear slippers at home, the floors are cold."
+  acceptedAnswers:
+    - "slipper"
+  explanation: "Hosts usually offer guests a pair."
+  grammarTags:
+    - noun
+- id: turkish-a2-393
+  level: A2
+  frequencyRank: 393
+  situation: daily-routine
+  cardType: recognition
+  prompt: "priz"
+  answer: "socket"
+  lemma: "priz"
+  target: "priz"
+  sentence: "Telefonumu takacak boş priz yok."
+  sentenceTranslation: "There is no free socket to plug my phone into."
+  acceptedAnswers:
+    - "outlet"
+    - "power outlet"
+  explanation: 'The plug itself is "fiş".'
+  grammarTags:
+    - noun
+- id: turkish-a2-394
+  level: A2
+  frequencyRank: 394
+  situation: work-study
+  cardType: production
+  prompt: "translator"
+  answer: "çevirmen"
+  lemma: "çevirmen"
+  target: "çevirmen"
+  sentence: "Teyzem Almanca çevirmen olarak çalışıyor."
+  sentenceTranslation: "My aunt works as a German translator."
+  acceptedAnswers:
+    - "tercüman"
+  explanation: '"Tercüman" is mainly a spoken interpreter.'
+  grammarTags:
+    - noun
+- id: turkish-a2-395
+  level: A2
+  frequencyRank: 395
+  situation: shopping
+  cardType: recognition
+  prompt: "vitrin"
+  answer: "shop window"
+  lemma: "vitrin"
+  target: "vitrin"
+  sentence: "Vitrindeki mavi elbiseyi deneyebilir miyim?"
+  sentenceTranslation: "Can I try on the blue dress in the shop window?"
+  acceptedAnswers:
+    - "window display"
+  explanation: '"Vitrin gezmek" is window shopping.'
+  grammarTags:
+    - noun
+- id: turkish-a2-396
+  level: A2
+  frequencyRank: 396
+  situation: time-numbers
+  cardType: cloze
+  prompt: "Yaz ___ her akşam dondurma yedik."
+  answer: "boyunca"
+  lemma: "boyunca"
+  target: "boyunca"
+  sentence: "Yaz boyunca her akşam dondurma yedik."
+  sentenceTranslation: "We ate ice cream every evening throughout the summer."
+  hint: "(throughout)"
+  explanation: 'Also means along, as in "sahil boyunca".'
+  grammarTags:
+    - postposition
+- id: turkish-a2-397
+  level: A2
+  frequencyRank: 397
+  situation: travel
+  cardType: recognition
+  prompt: "şemsiye"
+  answer: "umbrella"
+  lemma: "şemsiye"
+  target: "şemsiye"
+  sentence: "Şemsiye almadan çıkma, hava kapalı."
+  sentenceTranslation: "Don't go out without taking an umbrella, it is cloudy."
+  explanation: "On the beach it means a parasol."
+  grammarTags:
+    - noun
+- id: turkish-a2-398
+  level: A2
+  frequencyRank: 398
+  situation: connectors
+  cardType: recognition
+  prompt: "sık sık"
+  answer: "often"
+  lemma: "sık sık"
+  target: "sık sık"
+  sentence: "Onunla sık sık telefonda konuşuruz."
+  sentenceTranslation: "We often talk on the phone with him."
+  acceptedAnswers:
+    - "frequently"
+  explanation: "Doubling the adjective makes an adverb."
+  grammarTags:
+    - adverb
+- id: turkish-a2-399
+  level: A2
+  frequencyRank: 399
+  situation: food-dining
+  cardType: production
+  prompt: "ice cream"
+  answer: "dondurma"
+  lemma: "dondurma"
+  target: "dondurma"
+  sentence: "Maraş usulü dondurma çok meşhur."
+  sentenceTranslation: "Maraş style ice cream is very famous."
+  explanation: 'From "dondurmak" (to freeze something).'
+  grammarTags:
+    - noun
+- id: turkish-a2-400
+  level: A2
+  frequencyRank: 400
+  situation: greetings
+  cardType: recognition
+  prompt: "vedalaşmak"
+  answer: "to say goodbye"
+  lemma: "vedalaşmak"
+  target: "vedalaşmak"
+  sentence: "Arkadaşlarımla vedalaşmak çok zordu."
+  sentenceTranslation: "It was very hard to say goodbye to my friends."
+  explanation: '"Veda" is a farewell.'
+  grammarTags:
+    - verb
