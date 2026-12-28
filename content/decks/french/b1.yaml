@@ -1,0 +1,7104 @@
+- id: french-b1-001
+  level: B1
+  frequencyRank: 1
+  situation: daily-routine
+  cardType: recognition
+  prompt: j'en ai marre
+  answer: I'm fed up
+  explanation: Followed by de. En avoir assez is a more neutral version.
+  lemma: en avoir marre
+  target: j'en ai marre
+  sentence: J'en ai marre de cette pluie.
+  sentenceTranslation: I'm fed up with this rain.
+  acceptedAnswers:
+    - I'm sick of it
+    - I've had enough
+    - I am fed up
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-002
+  level: B1
+  frequencyRank: 2
+  situation: health-help
+  cardType: cloze
+  prompt: Il faut que tu ___ prudent sur la route.
+  answer: sois
+  explanation: Il faut que always triggers the subjunctive.
+  lemma: être prudent
+  target: sois
+  sentence: Il faut que tu sois prudent sur la route.
+  sentenceTranslation: You need to be careful on the road.
+  hint: (be, subjunctive)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-003
+  level: B1
+  frequencyRank: 3
+  situation: work-study
+  cardType: cloze
+  prompt: Mon chef veut que je ___ une présentation.
+  answer: fasse
+  explanation: Vouloir que takes the subjunctive. Faire becomes fasse.
+  lemma: faire
+  target: fasse
+  sentence: Mon chef veut que je fasse une présentation.
+  sentenceTranslation: My boss wants me to give a presentation.
+  hint: (do, subjunctive)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-004
+  level: B1
+  frequencyRank: 4
+  situation: opinions
+  cardType: cloze
+  prompt: Je ___ que c'est une erreur.
+  answer: dirais
+  explanation: The conditional softens an opinion.
+  lemma: dire
+  target: dirais
+  sentence: Je dirais que c'est une erreur.
+  sentenceTranslation: I would say it's a mistake.
+  hint: (would say, je form)
+  grammarTags:
+    - verb
+    - conditional
+- id: french-b1-005
+  level: B1
+  frequencyRank: 5
+  situation: connectors
+  cardType: cloze
+  prompt: ___ soit riche, il vit simplement.
+  answer: Bien qu'il
+  explanation: Bien que is followed by the subjunctive. The blank includes he.
+  lemma: bien que
+  target: Bien qu'il
+  sentence: Bien qu'il soit riche, il vit simplement.
+  sentenceTranslation: Although he is rich, he lives simply.
+  acceptedAnswers:
+    - Quoiqu'il
+  hint: (although he)
+  grammarTags:
+    - conjunction
+    - subjunctive
+- id: french-b1-006
+  level: B1
+  frequencyRank: 6
+  situation: travel
+  cardType: cloze
+  prompt: Si j'___ plus de temps, je voyagerais.
+  answer: avais
+  explanation: Si plus imparfait goes with the conditional in the other half.
+  lemma: avoir
+  target: avais
+  sentence: Si j'avais plus de temps, je voyagerais.
+  sentenceTranslation: If I had more time, I would travel.
+  hint: (had, hypothetical)
+  grammarTags:
+    - verb
+    - imparfait
+- id: french-b1-007
+  level: B1
+  frequencyRank: 7
+  situation: daily-routine
+  cardType: production
+  prompt: too bad
+  answer: tant pis
+  explanation: The opposite is tant mieux, so much the better.
+  lemma: tant pis
+  target: tant pis
+  sentence: Il ne vient pas ? Tant pis pour lui.
+  sentenceTranslation: He's not coming? Too bad for him.
+  acceptedAnswers:
+    - c'est dommage
+    - dommage
+  hint: (resigned tone)
+  grammarTags:
+    - expression
+- id: french-b1-008
+  level: B1
+  frequencyRank: 8
+  situation: connectors
+  cardType: recognition
+  prompt: afin de
+  answer: in order to
+  explanation: A more formal version of pour before an infinitive.
+  lemma: afin de
+  target: afin de
+  sentence: Il économise afin de voyager.
+  sentenceTranslation: He's saving in order to travel.
+  acceptedAnswers:
+    - so as to
+  grammarTags:
+    - preposition
+- id: french-b1-009
+  level: B1
+  frequencyRank: 9
+  situation: opinions
+  cardType: production
+  prompt: I would be surprised
+  answer: ça m'étonnerait
+  explanation: A common way to say I doubt it.
+  lemma: ça m'étonnerait
+  target: ça m'étonnerait
+  sentence: Lui, à l'heure ? Ça m'étonnerait !
+  sentenceTranslation: Him, on time? I would be surprised!
+  acceptedAnswers:
+    - cela m'étonnerait
+    - ça me surprendrait
+    - je serais surpris
+    - je serais étonné
+  grammarTags:
+    - verb
+    - conditional
+- id: french-b1-010
+  level: B1
+  frequencyRank: 10
+  situation: work-study
+  cardType: production
+  prompt: the turnover
+  answer: le chiffre d'affaires
+  explanation: A company's sales. Profit is le bénéfice.
+  lemma: chiffre d'affaires
+  target: le chiffre d'affaires
+  sentence: Le chiffre d'affaires a doublé.
+  sentenceTranslation: Turnover has doubled.
+  acceptedAnswers:
+    - le CA
+  hint: (company revenue)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-011
+  level: B1
+  frequencyRank: 11
+  situation: daily-routine
+  cardType: recognition
+  prompt: elle se débrouille bien
+  answer: she manages well
+  explanation: Se débrouiller means to cope or find a way without help.
+  lemma: se débrouiller
+  target: elle se débrouille bien
+  sentence: Seule à Tokyo, elle se débrouille bien.
+  sentenceTranslation: On her own in Tokyo, she manages well.
+  acceptedAnswers:
+    - she gets by well
+    - she copes well
+    - she's managing well
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-b1-012
+  level: B1
+  frequencyRank: 12
+  situation: connectors
+  cardType: cloze
+  prompt: C'est le film ___ je t'ai parlé.
+  answer: dont
+  explanation: Dont replaces de plus a noun, as in parler de.
+  lemma: dont
+  target: dont
+  sentence: C'est le film dont je t'ai parlé.
+  sentenceTranslation: It's the film I told you about.
+  hint: (about whom, of which)
+  grammarTags:
+    - pronoun
+    - relative
+- id: french-b1-013
+  level: B1
+  frequencyRank: 13
+  situation: opinions
+  cardType: recognition
+  prompt: j'ai l'impression que
+  answer: I get the feeling that
+  explanation: Followed by the indicative.
+  lemma: j'ai l'impression que
+  target: j'ai l'impression que
+  sentence: J'ai l'impression que tu es fâché.
+  sentenceTranslation: I get the feeling that you are angry.
+  acceptedAnswers:
+    - I have the impression that
+    - I have the feeling that
+    - it feels like
+  grammarTags:
+    - expression
+- id: french-b1-014
+  level: B1
+  frequencyRank: 14
+  situation: work-study
+  cardType: production
+  prompt: the trade union
+  answer: le syndicat
+  explanation: A false friend for syndicate.
+  lemma: syndicat
+  target: le syndicat
+  sentence: Le syndicat appelle à la grève.
+  sentenceTranslation: The union is calling for a strike.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-015
+  level: B1
+  frequencyRank: 15
+  situation: health-help
+  cardType: production
+  prompt: I am feeling better
+  answer: ça va mieux
+  explanation: Works for health and for situations.
+  lemma: ça va mieux
+  target: ça va mieux
+  sentence: Merci, ça va mieux depuis hier.
+  sentenceTranslation: Thanks, I am feeling better since yesterday.
+  acceptedAnswers:
+    - je me sens mieux
+    - je vais mieux
+  grammarTags:
+    - expression
+- id: french-b1-016
+  level: B1
+  frequencyRank: 16
+  situation: daily-routine
+  cardType: recognition
+  prompt: je m'y habitue
+  answer: I'm getting used to it
+  explanation: Y replaces à plus the thing you get used to.
+  lemma: s'habituer
+  target: je m'y habitue
+  sentence: Le froid ? Je m'y habitue doucement.
+  sentenceTranslation: The cold? I'm slowly getting used to it.
+  acceptedAnswers:
+    - I am getting used to it
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-b1-017
+  level: B1
+  frequencyRank: 17
+  situation: connectors
+  cardType: cloze
+  prompt: Dis-moi ___ ne va pas.
+  answer: ce qui
+  explanation: Ce qui is the subject of the verb that follows.
+  lemma: ce qui
+  target: ce qui
+  sentence: Dis-moi ce qui ne va pas.
+  sentenceTranslation: Tell me what's wrong.
+  hint: (what, as a subject)
+  grammarTags:
+    - pronoun
+    - relative
+- id: french-b1-018
+  level: B1
+  frequencyRank: 18
+  situation: health-help
+  cardType: production
+  prompt: the scar
+  answer: la cicatrice
+  explanation: The verb is cicatriser, to heal over.
+  lemma: cicatrice
+  target: la cicatrice
+  sentence: La cicatrice est presque invisible.
+  sentenceTranslation: The scar is almost invisible.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-019
+  level: B1
+  frequencyRank: 19
+  situation: opinions
+  cardType: recognition
+  prompt: j'ai du mal à le croire
+  answer: I find it hard to believe
+  explanation: Avoir du mal à plus an infinitive means to struggle to do something.
+  lemma: avoir du mal
+  target: j'ai du mal à le croire
+  sentence: Franchement, j'ai du mal à le croire.
+  sentenceTranslation: Honestly, I find it hard to believe.
+  acceptedAnswers:
+    - I have trouble believing it
+    - I find it hard to believe it
+  grammarTags:
+    - expression
+- id: french-b1-020
+  level: B1
+  frequencyRank: 20
+  situation: work-study
+  cardType: recognition
+  prompt: le poste
+  answer: the position
+  explanation: La poste, in the feminine, is the post office.
+  lemma: poste
+  target: le poste
+  sentence: Elle a obtenu le poste à Genève.
+  sentenceTranslation: She got the position in Geneva.
+  acceptedAnswers:
+    - the job
+    - the post
+    - position
+    - job
+    - post
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-021
+  level: B1
+  frequencyRank: 21
+  situation: connectors
+  cardType: cloze
+  prompt: Je ne comprends pas ___ tu veux.
+  answer: ce que
+  explanation: Ce que is the object of the verb that follows.
+  lemma: ce que
+  target: ce que
+  sentence: Je ne comprends pas ce que tu veux.
+  sentenceTranslation: I don't understand what you want.
+  hint: (what, as an object)
+  grammarTags:
+    - pronoun
+    - relative
+- id: french-b1-022
+  level: B1
+  frequencyRank: 22
+  situation: daily-routine
+  cardType: recognition
+  prompt: je ne l'ai pas fait exprès
+  answer: I didn't do it on purpose
+  explanation: Exprès is pronounced without the s here.
+  lemma: faire exprès
+  target: je ne l'ai pas fait exprès
+  sentence: Pardon, je ne l'ai pas fait exprès.
+  sentenceTranslation: Sorry, I didn't do it on purpose.
+  acceptedAnswers:
+    - I didn't mean to
+    - I did not do it on purpose
+    - it was an accident
+  grammarTags:
+    - expression
+- id: french-b1-023
+  level: B1
+  frequencyRank: 23
+  situation: opinions
+  cardType: recognition
+  prompt: je m'en fiche
+  answer: I don't care
+  explanation: Casual and a bit blunt. Ça m'est égal is neutral.
+  lemma: s'en ficher
+  target: je m'en fiche
+  sentence: Pense ce que tu veux, je m'en fiche.
+  sentenceTranslation: Think what you like, I don't care.
+  acceptedAnswers:
+    - I couldn't care less
+    - I do not care
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-024
+  level: B1
+  frequencyRank: 24
+  situation: health-help
+  cardType: recognition
+  prompt: elle se remet doucement
+  answer: she's slowly recovering
+  explanation: Se remettre de plus a noun says what someone is recovering from.
+  lemma: se remettre
+  target: elle se remet doucement
+  sentence: Après l'opération, elle se remet doucement.
+  sentenceTranslation: After the operation, she's slowly recovering.
+  acceptedAnswers:
+    - she is slowly recovering
+    - she's recovering slowly
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-b1-025
+  level: B1
+  frequencyRank: 25
+  situation: work-study
+  cardType: cloze
+  prompt: J'___ à trois offres d'emploi.
+  answer: ai postulé
+  explanation: A false friend is appliquer, which does not mean to apply for a job.
+  lemma: postuler
+  target: ai postulé
+  sentence: J'ai postulé à trois offres d'emploi.
+  sentenceTranslation: I applied for three job offers.
+  acceptedAnswers:
+    - ai répondu
+  hint: (applied, je form)
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-026
+  level: B1
+  frequencyRank: 26
+  situation: connectors
+  cardType: cloze
+  prompt: Voici l'outil avec ___ je travaille.
+  answer: lequel
+  explanation: After a preposition, use lequel or laquelle for things.
+  lemma: lequel
+  target: lequel
+  sentence: Voici l'outil avec lequel je travaille.
+  sentenceTranslation: Here is the tool I work with.
+  hint: (which, after a preposition)
+  grammarTags:
+    - pronoun
+    - relative
+    - masculine
+- id: french-b1-027
+  level: B1
+  frequencyRank: 27
+  situation: daily-routine
+  cardType: production
+  prompt: I have to go
+  answer: il faut que j'y aille
+  explanation: Aille is the subjunctive of aller. Very common when leaving.
+  lemma: il faut que j'y aille
+  target: il faut que j'y aille
+  sentence: Il est tard, il faut que j'y aille.
+  sentenceTranslation: It's late, I have to go.
+  acceptedAnswers:
+    - je dois y aller
+    - il faut que je parte
+    - je dois partir
+    - faut que j'y aille
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-028
+  level: B1
+  frequencyRank: 28
+  situation: travel
+  cardType: production
+  prompt: the toll
+  answer: le péage
+  explanation: Most French motorways charge one.
+  lemma: péage
+  target: le péage
+  sentence: Le péage coûte douze euros.
+  sentenceTranslation: The toll is twelve euros.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-029
+  level: B1
+  frequencyRank: 29
+  situation: opinions
+  cardType: recognition
+  prompt: il vaut mieux attendre
+  answer: it's better to wait
+  explanation: Il vaut mieux takes an infinitive, or que plus the subjunctive.
+  lemma: valoir mieux
+  target: il vaut mieux attendre
+  sentence: Avec cette neige, il vaut mieux attendre.
+  sentenceTranslation: With this snow, it's better to wait.
+  acceptedAnswers:
+    - it is better to wait
+    - we'd better wait
+    - you'd better wait
+  grammarTags:
+    - expression
+- id: french-b1-030
+  level: B1
+  frequencyRank: 30
+  situation: travel
+  cardType: production
+  prompt: jet lag
+  answer: le décalage horaire
+  explanation: It also means the time difference between two places.
+  lemma: décalage horaire
+  target: le décalage horaire
+  sentence: Le décalage horaire me fatigue.
+  sentenceTranslation: Jet lag makes me tired.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-031
+  level: B1
+  frequencyRank: 31
+  situation: work-study
+  cardType: recognition
+  prompt: les compétences
+  answer: the skills
+  explanation: A key word for CVs and interviews.
+  lemma: compétence
+  target: les compétences
+  sentence: Les compétences comptent plus que le diplôme.
+  sentenceTranslation: Skills count more than the degree.
+  acceptedAnswers:
+    - skills
+    - the competencies
+    - the abilities
+    - competencies
+    - abilities
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+- id: french-b1-032
+  level: B1
+  frequencyRank: 32
+  situation: travel
+  cardType: production
+  prompt: we should have booked
+  answer: on aurait dû réserver
+  explanation: Avoir in the conditional plus dû expresses regret.
+  lemma: on aurait dû réserver
+  target: on aurait dû réserver
+  sentence: C'est complet, on aurait dû réserver.
+  sentenceTranslation: It's full, we should have booked.
+  acceptedAnswers:
+    - nous aurions dû réserver
+  grammarTags:
+    - verb
+    - conditional-past
+- id: french-b1-033
+  level: B1
+  frequencyRank: 33
+  situation: shopping
+  cardType: production
+  prompt: to get a good deal
+  answer: faire une bonne affaire
+  explanation: Une affaire is a bargain here. Les affaires is business.
+  lemma: faire une affaire
+  target: faire une bonne affaire
+  sentence: Au marché aux puces, on peut faire une bonne affaire.
+  sentenceTranslation: At the flea market, you can get a good deal.
+  acceptedAnswers:
+    - faire une affaire
+  grammarTags:
+    - expression
+- id: french-b1-034
+  level: B1
+  frequencyRank: 34
+  situation: connectors
+  cardType: cloze
+  prompt: On est sortis ___ la pluie.
+  answer: malgré
+  explanation: Followed by a noun, never by a clause in careful French.
+  lemma: malgré
+  target: malgré
+  sentence: On est sortis malgré la pluie.
+  sentenceTranslation: We went out in spite of the rain.
+  acceptedAnswers:
+    - en dépit de
+  hint: (in spite of)
+  grammarTags:
+    - preposition
+- id: french-b1-035
+  level: B1
+  frequencyRank: 35
+  situation: shopping
+  cardType: production
+  prompt: the warehouse
+  answer: l'entrepôt
+  explanation: From entreposer, to store. The final t is silent.
+  lemma: entrepôt
+  target: l'entrepôt
+  sentence: L'entrepôt est fermé le dimanche.
+  sentenceTranslation: The warehouse is closed on Sundays.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-036
+  level: B1
+  frequencyRank: 36
+  situation: food-dining
+  cardType: production
+  prompt: the saucepan
+  answer: la casserole
+  explanation: A false friend. An oven casserole is un gratin or un ragoût.
+  lemma: casserole
+  target: la casserole
+  sentence: La casserole est sur le feu.
+  sentenceTranslation: The saucepan is on the hob.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-037
+  level: B1
+  frequencyRank: 37
+  situation: daily-routine
+  cardType: cloze
+  prompt: Elle ___ quand je suis arrivé.
+  answer: était partie
+  explanation: Être in the imparfait plus the participle puts one past event before another.
+  lemma: partir
+  target: était partie
+  sentence: Elle était partie quand je suis arrivé.
+  sentenceTranslation: She had left when I arrived.
+  acceptedAnswers:
+    - était sortie
+  hint: (had left, elle form)
+  grammarTags:
+    - verb
+    - plus-que-parfait
+    - feminine
+- id: french-b1-038
+  level: B1
+  frequencyRank: 38
+  situation: health-help
+  cardType: recognition
+  prompt: il s'est évanoui
+  answer: he fainted
+  explanation: Tomber dans les pommes is the casual idiom for it.
+  lemma: s'évanouir
+  target: il s'est évanoui
+  sentence: Il s'est évanoui à cause de la chaleur.
+  sentenceTranslation: He fainted because of the heat.
+  acceptedAnswers:
+    - he passed out
+    - he has fainted
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive
+- id: french-b1-039
+  level: B1
+  frequencyRank: 39
+  situation: food-dining
+  cardType: production
+  prompt: it is my treat
+  answer: je t'invite
+  explanation: Inviter in a restaurant implies you will pay.
+  lemma: je t'invite
+  target: je t'invite
+  sentence: Range ton argent, je t'invite.
+  sentenceTranslation: Put your money away, it is my treat.
+  acceptedAnswers:
+    - c'est moi qui invite
+    - c'est pour moi
+    - je vous invite
+  hint: (offering to pay)
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-040
+  level: B1
+  frequencyRank: 40
+  situation: time-numbers
+  cardType: production
+  prompt: the day before
+  answer: la veille
+  explanation: The opposite is le lendemain, the next day.
+  lemma: la veille
+  target: la veille
+  sentence: La veille du départ, il était malade.
+  sentenceTranslation: The day before departure, he was ill.
+  acceptedAnswers:
+    - le jour d'avant
+    - le jour précédent
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-041
+  level: B1
+  frequencyRank: 41
+  situation: travel
+  cardType: recognition
+  prompt: le dépaysement
+  answer: the change of scenery
+  explanation: The feeling of being somewhere very different. No exact English match.
+  lemma: dépaysement
+  target: le dépaysement
+  sentence: J'adore le dépaysement quand je voyage.
+  sentenceTranslation: I love the change of scenery when I travel.
+  acceptedAnswers:
+    - a change of scenery
+    - the feeling of being somewhere different
+    - change of scenery
+    - feeling of being somewhere different
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-042
+  level: B1
+  frequencyRank: 42
+  situation: connectors
+  cardType: cloze
+  prompt: On ira à pied, ___ pleuve.
+  answer: à moins qu'il
+  explanation: It takes the subjunctive. The blank includes the subject it.
+  lemma: à moins que
+  target: à moins qu'il
+  sentence: On ira à pied, à moins qu'il pleuve.
+  sentenceTranslation: We'll walk, unless it rains.
+  hint: (unless it)
+  grammarTags:
+    - conjunction
+    - subjunctive
+- id: french-b1-043
+  level: B1
+  frequencyRank: 43
+  situation: time-numbers
+  cardType: production
+  prompt: overnight
+  answer: du jour au lendemain
+  explanation: For sudden change, not for something done during the night.
+  lemma: du jour au lendemain
+  target: du jour au lendemain
+  sentence: Sa vie a changé du jour au lendemain.
+  sentenceTranslation: His life changed overnight.
+  hint: (suddenly)
+  grammarTags:
+    - expression
+- id: french-b1-044
+  level: B1
+  frequencyRank: 44
+  situation: greetings
+  cardType: production
+  prompt: it was nice to see you
+  answer: ça m'a fait plaisir de te voir
+  explanation: Faire plaisir à quelqu'un means to make someone happy.
+  lemma: ça m'a fait plaisir
+  target: ça m'a fait plaisir de te voir
+  sentence: Au revoir, ça m'a fait plaisir de te voir.
+  sentenceTranslation: Goodbye, it was nice to see you.
+  acceptedAnswers:
+    - c'était sympa de te voir
+    - ça fait plaisir de te voir
+    - j'ai été content de te voir
+  hint: (informal)
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-045
+  level: B1
+  frequencyRank: 45
+  situation: work-study
+  cardType: cloze
+  prompt: Je ___ bien avec mes collègues.
+  answer: m'entends
+  explanation: S'entendre avec is about relationships, not hearing.
+  lemma: s'entendre
+  target: m'entends
+  sentence: Je m'entends bien avec mes collègues.
+  sentenceTranslation: I get on well with my colleagues.
+  hint: (get on well)
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-b1-046
+  level: B1
+  frequencyRank: 46
+  situation: opinions
+  cardType: recognition
+  prompt: convaincant
+  answer: convincing
+  explanation: The verb is convaincre and its participle is convaincu.
+  lemma: convaincant
+  target: convaincant
+  sentence: Son argument n'est pas très convaincant.
+  sentenceTranslation: His argument isn't very convincing.
+  acceptedAnswers:
+    - persuasive
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-047
+  level: B1
+  frequencyRank: 47
+  situation: shopping
+  cardType: recognition
+  prompt: une arnaque
+  answer: a rip-off
+  explanation: Also means a scam. The verb is arnaquer.
+  lemma: arnaque
+  target: une arnaque
+  sentence: Cent euros pour ça ? C'est une arnaque !
+  sentenceTranslation: A hundred euros for that? It's a rip-off!
+  acceptedAnswers:
+    - a scam
+    - a con
+    - rip-off
+    - scam
+    - con
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - informal
+- id: french-b1-048
+  level: B1
+  frequencyRank: 48
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je cuisine ___ la radio.
+  answer: en écoutant
+  explanation: En plus the ant form shows two actions by the same person.
+  lemma: écouter
+  target: en écoutant
+  sentence: Je cuisine en écoutant la radio.
+  sentenceTranslation: I cook while listening to the radio.
+  hint: (while listening to)
+  grammarTags:
+    - verb
+    - gerund
+- id: french-b1-049
+  level: B1
+  frequencyRank: 49
+  situation: health-help
+  cardType: recognition
+  prompt: épuisé
+  answer: exhausted
+  explanation: For a product it means sold out.
+  lemma: épuisé
+  target: épuisé
+  sentence: Je suis épuisé après cette semaine.
+  sentenceTranslation: I'm exhausted after this week.
+  acceptedAnswers:
+    - worn out
+    - sold out
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-050
+  level: B1
+  frequencyRank: 50
+  situation: travel
+  cardType: recognition
+  prompt: la randonnée
+  answer: hiking
+  explanation: Faire une randonnée means to go on a hike.
+  lemma: randonnée
+  target: la randonnée
+  sentence: La randonnée est populaire dans les Alpes.
+  sentenceTranslation: Hiking is popular in the Alps.
+  acceptedAnswers:
+    - the hike
+    - hike
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-051
+  level: B1
+  frequencyRank: 51
+  situation: work-study
+  cardType: cloze
+  prompt: Laissez-moi ___ avant de signer.
+  answer: réfléchir
+  explanation: Réfléchir is careful thinking and takes à before a topic.
+  lemma: réfléchir
+  target: réfléchir
+  sentence: Laissez-moi réfléchir avant de signer.
+  sentenceTranslation: Let me think before I sign.
+  hint: (think carefully)
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-b1-052
+  level: B1
+  frequencyRank: 52
+  situation: connectors
+  cardType: recognition
+  prompt: cependant
+  answer: however
+  explanation: Mostly written or formal. In speech mais and par contre are more common.
+  lemma: cependant
+  target: cependant
+  sentence: Le prix est élevé. Cependant, la qualité est bonne.
+  sentenceTranslation: The price is high. However, the quality is good.
+  acceptedAnswers:
+    - nevertheless
+  grammarTags:
+    - adverb
+- id: french-b1-053
+  level: B1
+  frequencyRank: 53
+  situation: opinions
+  cardType: cloze
+  prompt: Je ne crois pas que ce ___ une bonne idée.
+  answer: soit
+  explanation: A negative opinion, like je ne crois pas que, usually takes the subjunctive.
+  lemma: être
+  target: soit
+  sentence: Je ne crois pas que ce soit une bonne idée.
+  sentenceTranslation: I don't think it's a good idea.
+  hint: (is, after je ne crois pas)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-054
+  level: B1
+  frequencyRank: 54
+  situation: daily-routine
+  cardType: cloze
+  prompt: Mon pays me ___ parfois.
+  answer: manque
+  explanation: The thing you miss is the subject of the verb.
+  lemma: manquer
+  target: manque
+  sentence: Mon pays me manque parfois.
+  sentenceTranslation: I miss my country sometimes.
+  hint: (misses, feels the lack)
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-055
+  level: B1
+  frequencyRank: 55
+  situation: food-dining
+  cardType: recognition
+  prompt: on s'est régalés
+  answer: we really enjoyed the food
+  explanation: A warm compliment for the cook.
+  lemma: se régaler
+  target: on s'est régalés
+  sentence: Merci pour ce dîner, on s'est régalés !
+  sentenceTranslation: Thanks for that dinner, we really enjoyed the food!
+  acceptedAnswers:
+    - we loved the food
+    - it was delicious
+    - we had a great meal
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive
+- id: french-b1-056
+  level: B1
+  frequencyRank: 56
+  situation: time-numbers
+  cardType: recognition
+  prompt: au bout d'une heure
+  answer: after an hour
+  explanation: Au bout de marks the end of a period of waiting or effort.
+  lemma: au bout de
+  target: au bout d'une heure
+  sentence: Au bout d'une heure, il est parti.
+  sentenceTranslation: After an hour, he left.
+  acceptedAnswers:
+    - at the end of an hour
+  grammarTags:
+    - expression
+- id: french-b1-057
+  level: B1
+  frequencyRank: 57
+  situation: health-help
+  cardType: cloze
+  prompt: Arrête de ___ et va te reposer.
+  answer: te plaindre
+  explanation: The pronoun matches the person addressed.
+  lemma: se plaindre
+  target: te plaindre
+  sentence: Arrête de te plaindre et va te reposer.
+  sentenceTranslation: Stop complaining and go and rest.
+  acceptedAnswers:
+    - râler
+  hint: (to complain)
+  grammarTags:
+    - verb
+    - infinitive
+    - reflexive
+- id: french-b1-058
+  level: B1
+  frequencyRank: 58
+  situation: connectors
+  cardType: recognition
+  prompt: à condition que
+  answer: provided that
+  explanation: It triggers the subjunctive.
+  lemma: à condition que
+  target: à condition que
+  sentence: Tu peux sortir à condition que tu rentres tôt.
+  sentenceTranslation: You can go out provided that you come home early.
+  acceptedAnswers:
+    - on condition that
+    - as long as
+  grammarTags:
+    - conjunction
+    - subjunctive
+- id: french-b1-059
+  level: B1
+  frequencyRank: 59
+  situation: work-study
+  cardType: cloze
+  prompt: La conférence ___ dans la grande salle.
+  answer: a lieu
+  explanation: Lieu means place. It is invariable here.
+  lemma: avoir lieu
+  target: a lieu
+  sentence: La conférence a lieu dans la grande salle.
+  sentenceTranslation: The conference takes place in the main hall.
+  acceptedAnswers:
+    - se déroule
+  hint: (takes place)
+  grammarTags:
+    - expression
+- id: french-b1-060
+  level: B1
+  frequencyRank: 60
+  situation: opinions
+  cardType: cloze
+  prompt: Il ___ mieux partir tout de suite.
+  answer: vaudrait
+  explanation: A softer version of il vaut mieux.
+  lemma: valoir
+  target: vaudrait
+  sentence: Il vaudrait mieux partir tout de suite.
+  sentenceTranslation: It would be better to leave right away.
+  hint: (would be better)
+  grammarTags:
+    - verb
+    - conditional
+- id: french-b1-061
+  level: B1
+  frequencyRank: 61
+  situation: travel
+  cardType: cloze
+  prompt: Le train ___ en pleine campagne.
+  answer: s'était arrêté
+  explanation: Reflexive verbs use être in the imparfait for this tense.
+  lemma: s'arrêter
+  target: s'était arrêté
+  sentence: Le train s'était arrêté en pleine campagne.
+  sentenceTranslation: The train had stopped in the middle of nowhere.
+  hint: (had stopped)
+  grammarTags:
+    - verb
+    - plus-que-parfait
+    - reflexive
+- id: french-b1-062
+  level: B1
+  frequencyRank: 62
+  situation: daily-routine
+  cardType: production
+  prompt: I will take care of it
+  answer: je m'en occupe
+  explanation: En replaces de plus the task.
+  lemma: je m'en occupe
+  target: je m'en occupe
+  sentence: Ne t'inquiète pas, je m'en occupe.
+  sentenceTranslation: Don't worry, I will take care of it.
+  acceptedAnswers:
+    - je vais m'en occuper
+    - je m'en charge
+  grammarTags:
+    - expression
+- id: french-b1-063
+  level: B1
+  frequencyRank: 63
+  situation: shopping
+  cardType: cloze
+  prompt: Ce tableau ___ une fortune.
+  answer: vaut
+  explanation: The infinitive is valoir. Ça vaut le coup means it's worth it.
+  lemma: valoir (présent)
+  target: vaut
+  sentence: Ce tableau vaut une fortune.
+  sentenceTranslation: This painting is worth a fortune.
+  acceptedAnswers:
+    - coûte
+  hint: (is worth)
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-064
+  level: B1
+  frequencyRank: 64
+  situation: greetings
+  cardType: cloze
+  prompt: On peut ___, si vous voulez.
+  answer: se tutoyer
+  explanation: Vouvoyer is to address someone as vous.
+  lemma: tutoyer
+  target: se tutoyer
+  sentence: On peut se tutoyer, si vous voulez.
+  sentenceTranslation: We can say tu to each other, if you like.
+  acceptedAnswers:
+    - se dire tu
+  hint: (say tu to each other)
+  grammarTags:
+    - verb
+    - infinitive
+    - reflexive
+- id: french-b1-065
+  level: B1
+  frequencyRank: 65
+  situation: connectors
+  cardType: recognition
+  prompt: tandis que
+  answer: whereas
+  explanation: It can also mean while, for two actions at once.
+  lemma: tandis que
+  target: tandis que
+  sentence: Il aime la ville tandis que je préfère la campagne.
+  sentenceTranslation: He likes the city whereas I prefer the countryside.
+  acceptedAnswers:
+    - while
+  grammarTags:
+    - conjunction
+- id: french-b1-066
+  level: B1
+  frequencyRank: 66
+  situation: work-study
+  cardType: recognition
+  prompt: il a démissionné
+  answer: he resigned
+  explanation: To be fired is être licencié, or se faire virer in casual speech.
+  lemma: démissionner
+  target: il a démissionné
+  sentence: Il a démissionné sans prévenir.
+  sentenceTranslation: He resigned without warning.
+  acceptedAnswers:
+    - he quit
+    - he has resigned
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-067
+  level: B1
+  frequencyRank: 67
+  situation: opinions
+  cardType: cloze
+  prompt: Je ___ à vous remercier.
+  answer: tiens
+  explanation: Tenir à also means to be attached to someone or something.
+  lemma: tenir à
+  target: tiens
+  sentence: Je tiens à vous remercier.
+  sentenceTranslation: I'd really like to thank you.
+  hint: (insist on, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-068
+  level: B1
+  frequencyRank: 68
+  situation: daily-routine
+  cardType: production
+  prompt: I wasn't paying attention
+  answer: je n'ai pas fait attention
+  explanation: Faire attention means to pay attention or be careful.
+  lemma: je n'ai pas fait attention
+  target: je n'ai pas fait attention
+  sentence: Pardon, je n'ai pas fait attention.
+  sentenceTranslation: Sorry, I wasn't paying attention.
+  acceptedAnswers:
+    - j'ai pas fait attention
+    - je ne faisais pas attention
+  grammarTags:
+    - expression
+- id: french-b1-069
+  level: B1
+  frequencyRank: 69
+  situation: health-help
+  cardType: cloze
+  prompt: Le bruit m'___ de dormir.
+  answer: empêche
+  explanation: Empêcher quelqu'un de plus an infinitive.
+  lemma: empêcher
+  target: empêche
+  sentence: Le bruit m'empêche de dormir.
+  sentenceTranslation: The noise stops me from sleeping.
+  hint: (prevents)
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-070
+  level: B1
+  frequencyRank: 70
+  situation: travel
+  cardType: recognition
+  prompt: l'hébergement
+  answer: the accommodation
+  explanation: Used on booking sites. The verb is héberger.
+  lemma: hébergement
+  target: l'hébergement
+  sentence: L'hébergement est compris dans le prix.
+  sentenceTranslation: The accommodation is included in the price.
+  acceptedAnswers:
+    - accommodation
+    - the lodging
+    - the accommodations
+    - lodging
+    - accommodations
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-071
+  level: B1
+  frequencyRank: 71
+  situation: connectors
+  cardType: production
+  prompt: on the other hand
+  answer: en revanche
+  explanation: Preferred to par contre in formal writing.
+  lemma: en revanche
+  target: en revanche
+  sentence: Il est lent. En revanche, il est précis.
+  sentenceTranslation: He's slow. On the other hand, he's accurate.
+  acceptedAnswers:
+    - par contre
+  hint: (formal)
+  grammarTags:
+    - expression
+- id: french-b1-072
+  level: B1
+  frequencyRank: 72
+  situation: food-dining
+  cardType: recognition
+  prompt: j'ai un petit creux
+  answer: I'm a bit hungry
+  explanation: Un creux is a hollow, here in the stomach.
+  lemma: avoir un creux
+  target: j'ai un petit creux
+  sentence: Il est cinq heures, j'ai un petit creux.
+  sentenceTranslation: It's five o'clock, I'm a bit hungry.
+  acceptedAnswers:
+    - I'm peckish
+    - I am a bit hungry
+    - I'm a little hungry
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-073
+  level: B1
+  frequencyRank: 73
+  situation: time-numbers
+  cardType: recognition
+  prompt: désormais
+  answer: from now on
+  explanation: Slightly formal. In speech people say maintenant or à partir de maintenant.
+  lemma: désormais
+  target: désormais
+  sentence: Désormais, je paie tout en ligne.
+  sentenceTranslation: From now on, I pay for everything online.
+  acceptedAnswers:
+    - now
+    - henceforth
+  grammarTags:
+    - adverb
+- id: french-b1-074
+  level: B1
+  frequencyRank: 74
+  situation: opinions
+  cardType: production
+  prompt: I am not sure about it
+  answer: je n'en suis pas sûr
+  explanation: En stands for de cela. A woman writes sûre.
+  lemma: je n'en suis pas sûr
+  target: je n'en suis pas sûr
+  sentence: Il va venir ? Je n'en suis pas sûr.
+  sentenceTranslation: Is he going to come? I am not sure about it.
+  acceptedAnswers:
+    - je n'en suis pas sûre
+    - j'en suis pas sûr
+    - j'en suis pas sûre
+  grammarTags:
+    - adjective
+    - masculine
+- id: french-b1-075
+  level: B1
+  frequencyRank: 75
+  situation: work-study
+  cardType: recognition
+  prompt: le délai
+  answer: the deadline
+  explanation: A false friend. A delay is un retard. Un délai is the time allowed.
+  lemma: délai
+  target: le délai
+  sentence: Le délai est trop court.
+  sentenceTranslation: The deadline is too tight.
+  acceptedAnswers:
+    - the time limit
+    - the time allowed
+    - the timeframe
+    - deadline
+    - time limit
+    - time allowed
+    - timeframe
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-076
+  level: B1
+  frequencyRank: 76
+  situation: daily-routine
+  cardType: production
+  prompt: if I were you
+  answer: si j'étais toi
+  explanation: Follow it with a verb in the conditional.
+  lemma: si j'étais toi
+  target: si j'étais toi
+  sentence: Si j'étais toi, je refuserais.
+  sentenceTranslation: If I were you, I would refuse.
+  acceptedAnswers:
+    - à ta place
+  hint: (informal)
+  grammarTags:
+    - verb
+    - imparfait
+- id: french-b1-077
+  level: B1
+  frequencyRank: 77
+  situation: shopping
+  cardType: cloze
+  prompt: Moins cher, je l'___.
+  answer: aurais acheté
+  explanation: Avoir in the conditional plus the participle talks about what did not happen.
+  lemma: acheter
+  target: aurais acheté
+  sentence: Moins cher, je l'aurais acheté.
+  sentenceTranslation: If it had been cheaper, I would have bought it.
+  acceptedAnswers:
+    - aurais pris
+  hint: (would have bought)
+  grammarTags:
+    - verb
+    - conditional-past
+- id: french-b1-078
+  level: B1
+  frequencyRank: 78
+  situation: connectors
+  cardType: production
+  prompt: besides
+  answer: d'ailleurs
+  explanation: Adds an extra supporting point. Par ailleurs changes the topic.
+  lemma: d'ailleurs
+  target: d'ailleurs
+  sentence: Je n'ai pas faim. D'ailleurs, il est tard.
+  sentenceTranslation: I'm not hungry. Besides, it's late.
+  acceptedAnswers:
+    - de plus
+    - en plus
+  grammarTags:
+    - adverb
+- id: french-b1-079
+  level: B1
+  frequencyRank: 79
+  situation: health-help
+  cardType: cloze
+  prompt: Vous devez ___ ce traitement pendant dix jours.
+  answer: suivre
+  explanation: Suivre is also used for courses and series.
+  lemma: suivre
+  target: suivre
+  sentence: Vous devez suivre ce traitement pendant dix jours.
+  sentenceTranslation: You must follow this treatment for ten days.
+  acceptedAnswers:
+    - prendre
+  hint: (follow, a treatment)
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-b1-080
+  level: B1
+  frequencyRank: 80
+  situation: travel
+  cardType: cloze
+  prompt: On va ___ du soleil avant l'hiver.
+  answer: profiter
+  explanation: Profiter de is usually positive. It is not only about money.
+  lemma: profiter
+  target: profiter
+  sentence: On va profiter du soleil avant l'hiver.
+  sentenceTranslation: We're going to make the most of the sun before winter.
+  hint: (make the most of)
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-b1-081
+  level: B1
+  frequencyRank: 81
+  situation: opinions
+  cardType: production
+  prompt: it doesn't bother me
+  answer: ça ne me dérange pas
+  explanation: A polite way to give permission.
+  lemma: ça ne me dérange pas
+  target: ça ne me dérange pas
+  sentence: Tu peux fumer, ça ne me dérange pas.
+  sentenceTranslation: You can smoke, it doesn't bother me.
+  acceptedAnswers:
+    - ça me dérange pas
+    - ça ne me gêne pas
+    - cela ne me dérange pas
+  grammarTags:
+    - verb
+    - present
+    - negation
+- id: french-b1-082
+  level: B1
+  frequencyRank: 82
+  situation: work-study
+  cardType: recognition
+  prompt: en télétravail
+  answer: working from home
+  explanation: Le télétravail is remote work in general.
+  lemma: télétravail
+  target: en télétravail
+  sentence: Je suis en télétravail le vendredi.
+  sentenceTranslation: I work from home on Fridays.
+  acceptedAnswers:
+    - remote working
+    - working remotely
+  grammarTags:
+    - expression
+- id: french-b1-083
+  level: B1
+  frequencyRank: 83
+  situation: daily-routine
+  cardType: recognition
+  prompt: je suis tombé sur un ancien ami
+  answer: I ran into an old friend
+  explanation: Tomber sur is to come across someone or something by chance.
+  lemma: tomber sur
+  target: je suis tombé sur un ancien ami
+  sentence: Hier, je suis tombé sur un ancien ami.
+  sentenceTranslation: Yesterday I ran into an old friend.
+  acceptedAnswers:
+    - I bumped into an old friend
+    - I came across an old friend
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-084
+  level: B1
+  frequencyRank: 84
+  situation: connectors
+  cardType: production
+  prompt: in other words
+  answer: autrement dit
+  explanation: Rephrases what was just said.
+  lemma: autrement dit
+  target: autrement dit
+  sentence: Autrement dit, tout est à refaire.
+  sentenceTranslation: In other words, it all has to be redone.
+  acceptedAnswers:
+    - en d'autres termes
+  grammarTags:
+    - expression
+- id: french-b1-085
+  level: B1
+  frequencyRank: 85
+  situation: greetings
+  cardType: recognition
+  prompt: donne-moi de tes nouvelles
+  answer: let me know how you're doing
+  explanation: Des nouvelles means news about someone's life.
+  lemma: donner des nouvelles
+  target: donne-moi de tes nouvelles
+  sentence: Bon voyage, et donne-moi de tes nouvelles !
+  sentenceTranslation: Have a good trip, and let me know how you're doing!
+  acceptedAnswers:
+    - keep in touch
+    - keep me posted
+    - send me your news
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-086
+  level: B1
+  frequencyRank: 86
+  situation: health-help
+  cardType: recognition
+  prompt: ça soulage
+  answer: it relieves the pain
+  explanation: Je suis soulagé means I am relieved.
+  lemma: soulager
+  target: ça soulage
+  sentence: Mets de la glace, ça soulage.
+  sentenceTranslation: Put some ice on it, it relieves the pain.
+  acceptedAnswers:
+    - it helps
+    - it brings relief
+    - it soothes
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-087
+  level: B1
+  frequencyRank: 87
+  situation: travel
+  cardType: cloze
+  prompt: Je peux te ___ chez toi en voiture.
+  answer: ramener
+  explanation: Ramener is taking a person back to where they live or started.
+  lemma: ramener
+  target: ramener
+  sentence: Je peux te ramener chez toi en voiture.
+  sentenceTranslation: I can drive you home.
+  acceptedAnswers:
+    - raccompagner
+    - reconduire
+  hint: (drive back, bring back)
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-b1-088
+  level: B1
+  frequencyRank: 88
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ mijoter pendant une heure.
+  answer: Laissez
+  explanation: Laisser plus an infinitive means to let something happen.
+  lemma: laisser
+  target: Laissez
+  sentence: Laissez mijoter pendant une heure.
+  sentenceTranslation: Let it simmer for an hour.
+  acceptedAnswers:
+    - Faites
+  hint: (let, vous command)
+  grammarTags:
+    - verb
+    - imperative
+    - formal
+- id: french-b1-089
+  level: B1
+  frequencyRank: 89
+  situation: opinions
+  cardType: production
+  prompt: you did the right thing
+  answer: tu as bien fait
+  explanation: Bien goes before the participle.
+  lemma: tu as bien fait
+  target: tu as bien fait
+  sentence: Tu as refusé ? Tu as bien fait.
+  sentenceTranslation: You said no? You did the right thing.
+  acceptedAnswers:
+    - t'as bien fait
+  hint: (informal)
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-090
+  level: B1
+  frequencyRank: 90
+  situation: work-study
+  cardType: production
+  prompt: on strike
+  answer: en grève
+  explanation: Faire grève means to go on strike.
+  lemma: grève
+  target: en grève
+  sentence: Les conducteurs sont en grève.
+  sentenceTranslation: The drivers are on strike.
+  grammarTags:
+    - expression
+- id: french-b1-091
+  level: B1
+  frequencyRank: 91
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je ___ de mon erreur.
+  answer: me suis rendu compte
+  explanation: Here rendu never agrees. Réaliser is also used in speech.
+  lemma: se rendre compte
+  target: me suis rendu compte
+  sentence: Je me suis rendu compte de mon erreur.
+  sentenceTranslation: I realised my mistake.
+  acceptedAnswers:
+    - me suis aperçu
+  hint: (realised, je form)
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive
+- id: french-b1-092
+  level: B1
+  frequencyRank: 92
+  situation: connectors
+  cardType: production
+  prompt: just in case
+  answer: au cas où
+  explanation: Before a clause it takes the conditional.
+  lemma: au cas où
+  target: au cas où
+  sentence: Prends un pull, au cas où.
+  sentenceTranslation: Take a jumper, just in case.
+  grammarTags:
+    - conjunction
+- id: french-b1-093
+  level: B1
+  frequencyRank: 93
+  situation: time-numbers
+  cardType: cloze
+  prompt: Je te réponds ___ demain soir.
+  answer: d'ici
+  explanation: D'ici marks the latest time for something.
+  lemma: d'ici
+  target: d'ici
+  sentence: Je te réponds d'ici demain soir.
+  sentenceTranslation: I'll reply to you by tomorrow evening.
+  acceptedAnswers:
+    - avant
+  hint: (by, before a deadline)
+  grammarTags:
+    - preposition
+- id: french-b1-094
+  level: B1
+  frequencyRank: 94
+  situation: shopping
+  cardType: recognition
+  prompt: je n'ai pas les moyens
+  answer: I can't afford it
+  explanation: Les moyens are financial means here.
+  lemma: avoir les moyens
+  target: je n'ai pas les moyens
+  sentence: Une voiture neuve ? Je n'ai pas les moyens.
+  sentenceTranslation: A new car? I can't afford it.
+  acceptedAnswers:
+    - I cannot afford it
+    - I don't have the means
+  grammarTags:
+    - expression
+- id: french-b1-095
+  level: B1
+  frequencyRank: 95
+  situation: health-help
+  cardType: production
+  prompt: crutches
+  answer: les béquilles
+  explanation: The bike stand is also une béquille.
+  lemma: béquille
+  target: les béquilles
+  sentence: Les béquilles sont dans le couloir.
+  sentenceTranslation: The crutches are in the corridor.
+  acceptedAnswers:
+    - des béquilles
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+- id: french-b1-096
+  level: B1
+  frequencyRank: 96
+  situation: travel
+  cardType: recognition
+  prompt: faire le plein
+  answer: to fill up the tank
+  explanation: For fuel. Faire le plein de can also mean to stock up on.
+  lemma: faire le plein
+  target: faire le plein
+  sentence: On doit faire le plein avant l'autoroute.
+  sentenceTranslation: We need to fill up before the motorway.
+  acceptedAnswers:
+    - to fill up
+    - to get petrol
+    - to get gas
+    - fill up the tank
+    - fill up
+    - get petrol
+    - get gas
+  grammarTags:
+    - expression
+- id: french-b1-097
+  level: B1
+  frequencyRank: 97
+  situation: work-study
+  cardType: production
+  prompt: I am swamped
+  answer: je suis débordé
+  explanation: From déborder, to overflow. A woman writes débordée.
+  lemma: je suis débordé
+  target: je suis débordé
+  sentence: Pas aujourd'hui, je suis débordé.
+  sentenceTranslation: Not today, I am swamped.
+  acceptedAnswers:
+    - je suis débordée
+    - je croule sous le travail
+  hint: (too much work)
+  grammarTags:
+    - adjective
+    - masculine
+- id: french-b1-098
+  level: B1
+  frequencyRank: 98
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je dois ___ mon vélo.
+  answer: faire réparer
+  explanation: Faire plus an infinitive means someone else does the job.
+  lemma: faire réparer
+  target: faire réparer
+  sentence: Je dois faire réparer mon vélo.
+  sentenceTranslation: I have to get my bike repaired.
+  hint: (have something repaired)
+  grammarTags:
+    - expression
+- id: french-b1-099
+  level: B1
+  frequencyRank: 99
+  situation: opinions
+  cardType: cloze
+  prompt: J'___ essayer, je n'y arrive pas.
+  answer: ai beau
+  explanation: Avoir beau plus an infinitive shows effort with no result.
+  lemma: avoir beau
+  target: ai beau
+  sentence: J'ai beau essayer, je n'y arrive pas.
+  sentenceTranslation: However much I try, I can't do it.
+  hint: (however much, in vain)
+  grammarTags:
+    - expression
+- id: french-b1-100
+  level: B1
+  frequencyRank: 100
+  situation: connectors
+  cardType: recognition
+  prompt: dès que
+  answer: as soon as
+  explanation: For the future, French often uses the future tense after it.
+  lemma: dès que
+  target: dès que
+  sentence: Appelle-moi dès que tu arrives.
+  sentenceTranslation: Call me as soon as you arrive.
+  grammarTags:
+    - conjunction
+- id: french-b1-101
+  level: B1
+  frequencyRank: 101
+  situation: daily-routine
+  cardType: recognition
+  prompt: j'ai la flemme
+  answer: I can't be bothered
+  explanation: Very common in casual speech. La flemme is laziness.
+  lemma: avoir la flemme
+  target: j'ai la flemme
+  sentence: Sortir ce soir ? J'ai la flemme.
+  sentenceTranslation: Go out tonight? I can't be bothered.
+  acceptedAnswers:
+    - I'm feeling lazy
+    - I feel lazy
+    - I cannot be bothered
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-102
+  level: B1
+  frequencyRank: 102
+  situation: connectors
+  cardType: production
+  prompt: that is why I came
+  answer: c'est pour ça que je suis venu
+  explanation: C'est pourquoi is the more formal version.
+  lemma: c'est pour ça que
+  target: c'est pour ça que je suis venu
+  sentence: Je sais, c'est pour ça que je suis venu.
+  sentenceTranslation: I know, that is why I came.
+  acceptedAnswers:
+    - c'est pour ça que je suis venue
+    - c'est pourquoi je suis venu
+    - c'est pour cela que je suis venu
+    - c'est la raison pour laquelle je suis venu
+  grammarTags:
+    - expression
+- id: french-b1-103
+  level: B1
+  frequencyRank: 103
+  situation: opinions
+  cardType: production
+  prompt: I don't believe in it
+  answer: je n'y crois pas
+  explanation: Croire à something becomes y croire.
+  lemma: je n'y crois pas
+  target: je n'y crois pas
+  sentence: Les fantômes ? Je n'y crois pas.
+  sentenceTranslation: Ghosts? I don't believe in it.
+  acceptedAnswers:
+    - j'y crois pas
+  grammarTags:
+    - expression
+- id: french-b1-104
+  level: B1
+  frequencyRank: 104
+  situation: daily-routine
+  cardType: cloze
+  prompt: Parle plus fort pour que je ___ t'entendre.
+  answer: puisse
+  explanation: Pour que takes the subjunctive. Pouvoir becomes puisse.
+  lemma: pouvoir
+  target: puisse
+  sentence: Parle plus fort pour que je puisse t'entendre.
+  sentenceTranslation: Speak louder so that I can hear you.
+  hint: (can, subjunctive)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-105
+  level: B1
+  frequencyRank: 105
+  situation: work-study
+  cardType: production
+  prompt: the intern
+  answer: le stagiaire
+  explanation: Same form for a woman, with la.
+  lemma: stagiaire
+  target: le stagiaire
+  sentence: Le stagiaire apprend très vite.
+  sentenceTranslation: The intern learns very fast.
+  acceptedAnswers:
+    - la stagiaire
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-106
+  level: B1
+  frequencyRank: 106
+  situation: connectors
+  cardType: recognition
+  prompt: puisque
+  answer: since
+  explanation: Gives a reason the listener already knows.
+  lemma: puisque
+  target: puisque
+  sentence: Puisque tu insistes, je viens.
+  sentenceTranslation: Since you insist, I'll come.
+  acceptedAnswers:
+    - as
+    - seeing that
+  grammarTags:
+    - conjunction
+- id: french-b1-107
+  level: B1
+  frequencyRank: 107
+  situation: opinions
+  cardType: recognition
+  prompt: j'ai tendance à exagérer
+  answer: I tend to exaggerate
+  explanation: Avoir tendance à plus an infinitive.
+  lemma: avoir tendance à
+  target: j'ai tendance à exagérer
+  sentence: Je sais, j'ai tendance à exagérer.
+  sentenceTranslation: I know, I tend to exaggerate.
+  acceptedAnswers:
+    - I have a tendency to exaggerate
+  grammarTags:
+    - expression
+- id: french-b1-108
+  level: B1
+  frequencyRank: 108
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je veux que tu ___ la vérité.
+  answer: saches
+  explanation: The stem changes to sach in the subjunctive.
+  lemma: savoir
+  target: saches
+  sentence: Je veux que tu saches la vérité.
+  sentenceTranslation: I want you to know the truth.
+  acceptedAnswers:
+    - connaisses
+  hint: (know, subjunctive)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-109
+  level: B1
+  frequencyRank: 109
+  situation: work-study
+  cardType: production
+  prompt: overtime
+  answer: les heures supplémentaires
+  explanation: People often say les heures sup.
+  lemma: heures supplémentaires
+  target: les heures supplémentaires
+  sentence: Les heures supplémentaires sont mieux payées.
+  sentenceTranslation: Overtime is better paid.
+  acceptedAnswers:
+    - les heures sup
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+- id: french-b1-110
+  level: B1
+  frequencyRank: 110
+  situation: connectors
+  cardType: recognition
+  prompt: d'autant plus que
+  answer: especially since
+  explanation: Adds a reason that makes the first point stronger.
+  lemma: d'autant plus que
+  target: d'autant plus que
+  sentence: C'est cher, d'autant plus que c'est petit.
+  sentenceTranslation: It's expensive, especially since it's small.
+  acceptedAnswers:
+    - all the more so since
+    - all the more because
+    - particularly as
+  grammarTags:
+    - conjunction
+- id: french-b1-111
+  level: B1
+  frequencyRank: 111
+  situation: daily-routine
+  cardType: cloze
+  prompt: J'aimerais que tu ___ avec nous.
+  answer: viennes
+  explanation: A wish about someone else takes que plus the subjunctive.
+  lemma: venir
+  target: viennes
+  sentence: J'aimerais que tu viennes avec nous.
+  sentenceTranslation: I would like you to come with us.
+  hint: (come, subjunctive)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-112
+  level: B1
+  frequencyRank: 112
+  situation: opinions
+  cardType: recognition
+  prompt: ça n'a rien à voir
+  answer: that has nothing to do with it
+  explanation: Add avec to say what it is unrelated to.
+  lemma: ça n'a rien à voir
+  target: ça n'a rien à voir
+  sentence: Son âge ? Ça n'a rien à voir.
+  sentenceTranslation: His age? That has nothing to do with it.
+  acceptedAnswers:
+    - it has nothing to do with it
+    - it's completely different
+    - that's unrelated
+  grammarTags:
+    - expression
+- id: french-b1-113
+  level: B1
+  frequencyRank: 113
+  situation: work-study
+  cardType: recognition
+  prompt: le cadre
+  answer: the executive
+  explanation: A salaried manager in France. It also means frame and setting.
+  lemma: cadre
+  target: le cadre
+  sentence: Le cadre gagne plus que l'ouvrier.
+  sentenceTranslation: The executive earns more than the worker.
+  acceptedAnswers:
+    - the manager
+    - the frame
+    - executive
+    - manager
+    - frame
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-114
+  level: B1
+  frequencyRank: 114
+  situation: daily-routine
+  cardType: cloze
+  prompt: Rentrons ___ fasse nuit.
+  answer: avant qu'il
+  explanation: Avant que takes the subjunctive. The blank includes the subject it.
+  lemma: avant que
+  target: avant qu'il
+  sentence: Rentrons avant qu'il fasse nuit.
+  sentenceTranslation: Let's go home before it gets dark.
+  hint: (before it, plus clause)
+  grammarTags:
+    - conjunction
+    - subjunctive
+- id: french-b1-115
+  level: B1
+  frequencyRank: 115
+  situation: opinions
+  cardType: production
+  prompt: it was worth it
+  answer: ça valait le coup
+  explanation: Valoir le coup is casual. Valoir la peine is neutral.
+  lemma: ça vaut le coup
+  target: ça valait le coup
+  sentence: C'était long, mais ça valait le coup.
+  sentenceTranslation: It was long, but it was worth it.
+  acceptedAnswers:
+    - ça valait la peine
+    - ça en valait la peine
+  grammarTags:
+    - verb
+    - imparfait
+- id: french-b1-116
+  level: B1
+  frequencyRank: 116
+  situation: health-help
+  cardType: production
+  prompt: the injection
+  answer: la piqûre
+  explanation: Also an insect bite or sting. A vaccine is un vaccin.
+  lemma: piqûre
+  target: la piqûre
+  sentence: La piqûre ne fait pas mal.
+  sentenceTranslation: The injection doesn't hurt.
+  acceptedAnswers:
+    - l'injection
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-117
+  level: B1
+  frequencyRank: 117
+  situation: connectors
+  cardType: cloze
+  prompt: Il a ___ mangé qu'il est malade.
+  answer: tellement
+  explanation: Tellement goes before the participle and que introduces the result.
+  lemma: tellement
+  target: tellement
+  sentence: Il a tellement mangé qu'il est malade.
+  sentenceTranslation: He ate so much that he's ill.
+  acceptedAnswers:
+    - tant
+  hint: (so much that)
+  grammarTags:
+    - adverb
+- id: french-b1-118
+  level: B1
+  frequencyRank: 118
+  situation: health-help
+  cardType: production
+  prompt: the plaster cast
+  answer: le plâtre
+  explanation: Avoir la jambe dans le plâtre means to have a leg in a cast.
+  lemma: plâtre
+  target: le plâtre
+  sentence: Le plâtre reste six semaines.
+  sentenceTranslation: The plaster cast stays on for six weeks.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-119
+  level: B1
+  frequencyRank: 119
+  situation: work-study
+  cardType: recognition
+  prompt: le diplôme
+  answer: the degree
+  explanation: Any formal qualification, from school or university.
+  lemma: diplôme
+  target: le diplôme
+  sentence: Le diplôme est exigé pour ce poste.
+  sentenceTranslation: The degree is required for this position.
+  acceptedAnswers:
+    - the diploma
+    - the qualification
+    - degree
+    - diploma
+    - qualification
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-120
+  level: B1
+  frequencyRank: 120
+  situation: daily-routine
+  cardType: cloze
+  prompt: Il n'est pas là, il ___ oublier.
+  answer: a dû
+  explanation: Devoir can express a guess about the past.
+  lemma: devoir
+  target: a dû
+  sentence: Il n'est pas là, il a dû oublier.
+  sentenceTranslation: He's not here, he must have forgotten.
+  hint: (must have, deduction)
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-121
+  level: B1
+  frequencyRank: 121
+  situation: health-help
+  cardType: production
+  prompt: I can't get to sleep
+  answer: je n'arrive pas à dormir
+  explanation: Arriver à plus an infinitive means to manage to do something.
+  lemma: je n'arrive pas à dormir
+  target: je n'arrive pas à dormir
+  sentence: Avec ce bruit, je n'arrive pas à dormir.
+  sentenceTranslation: With this noise, I can't get to sleep.
+  acceptedAnswers:
+    - j'arrive pas à dormir
+    - je ne peux pas dormir
+    - je n'arrive pas à m'endormir
+    - je n'arrive pas à trouver le sommeil
+  grammarTags:
+    - expression
+- id: french-b1-122
+  level: B1
+  frequencyRank: 122
+  situation: travel
+  cardType: production
+  prompt: the youth hostel
+  answer: l'auberge de jeunesse
+  explanation: Une auberge on its own is a country inn.
+  lemma: auberge de jeunesse
+  target: l'auberge de jeunesse
+  sentence: L'auberge de jeunesse est près du port.
+  sentenceTranslation: The youth hostel is near the harbour.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-123
+  level: B1
+  frequencyRank: 123
+  situation: opinions
+  cardType: recognition
+  prompt: inadmissible
+  answer: unacceptable
+  explanation: Stronger than pas normal. Useful in complaints.
+  lemma: inadmissible
+  target: inadmissible
+  sentence: Ce comportement est tout à fait inadmissible.
+  sentenceTranslation: This behaviour is completely unacceptable.
+  grammarTags:
+    - adjective
+    - singular
+- id: french-b1-124
+  level: B1
+  frequencyRank: 124
+  situation: travel
+  cardType: production
+  prompt: the footpath
+  answer: le sentier
+  explanation: GR signs mark long-distance ones in France.
+  lemma: sentier
+  target: le sentier
+  sentence: Le sentier monte jusqu'au lac.
+  sentenceTranslation: The footpath goes up to the lake.
+  acceptedAnswers:
+    - le chemin
+  hint: (for hikers)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-125
+  level: B1
+  frequencyRank: 125
+  situation: connectors
+  cardType: cloze
+  prompt: ___ il est en retard, mais il râle.
+  answer: Non seulement
+  explanation: Followed by mais or mais aussi. No word order change in French.
+  lemma: non seulement
+  target: Non seulement
+  sentence: Non seulement il est en retard, mais il râle.
+  sentenceTranslation: Not only is he late, but he's grumbling.
+  hint: (not only)
+  grammarTags:
+    - expression
+- id: french-b1-126
+  level: B1
+  frequencyRank: 126
+  situation: daily-routine
+  cardType: cloze
+  prompt: J'___ dans un petit village.
+  answer: ai grandi
+  explanation: Grandir takes avoir. For children it also means to get taller.
+  lemma: grandir
+  target: ai grandi
+  sentence: J'ai grandi dans un petit village.
+  sentenceTranslation: I grew up in a small village.
+  hint: (grew up)
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-127
+  level: B1
+  frequencyRank: 127
+  situation: travel
+  cardType: production
+  prompt: what if we went by train?
+  answer: et si on y allait en train ?
+  explanation: Et si plus the imparfait makes a suggestion.
+  lemma: si on y allait en train
+  target: et si on y allait en train ?
+  sentence: C'est loin, et si on y allait en train ?
+  sentenceTranslation: It's far, what if we went by train?
+  acceptedAnswers:
+    - et si on y allait en train
+    - si on y allait en train ?
+    - si on y allait en train
+    - et si nous y allions en train ?
+    - et si nous y allions en train
+    - et si on prenait le train ?
+    - et si on prenait le train
+  grammarTags:
+    - verb
+    - imparfait
+- id: french-b1-128
+  level: B1
+  frequencyRank: 128
+  situation: shopping
+  cardType: production
+  prompt: under warranty
+  answer: sous garantie
+  explanation: No article after sous here.
+  lemma: garantie
+  target: sous garantie
+  sentence: Mon téléphone est encore sous garantie.
+  sentenceTranslation: My phone is still under warranty.
+  grammarTags:
+    - expression
+- id: french-b1-129
+  level: B1
+  frequencyRank: 129
+  situation: work-study
+  cardType: recognition
+  prompt: j'ai échoué
+  answer: I failed
+  explanation: Échouer à plus the exam. In speech people say j'ai raté.
+  lemma: échouer
+  target: j'ai échoué
+  sentence: J'ai échoué à mon premier examen.
+  sentenceTranslation: I failed my first exam.
+  acceptedAnswers:
+    - I have failed
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-130
+  level: B1
+  frequencyRank: 130
+  situation: opinions
+  cardType: cloze
+  prompt: Il ___ partir plus tôt.
+  answer: aurait fallu
+  explanation: The past conditional of il faut expresses regret.
+  lemma: falloir
+  target: aurait fallu
+  sentence: Il aurait fallu partir plus tôt.
+  sentenceTranslation: We should have left earlier.
+  hint: (should have, impersonal)
+  grammarTags:
+    - verb
+    - conditional-past
+- id: french-b1-131
+  level: B1
+  frequencyRank: 131
+  situation: shopping
+  cardType: production
+  prompt: waste
+  answer: le gaspillage
+  explanation: The verb is gaspiller. Rubbish is les déchets.
+  lemma: gaspillage
+  target: le gaspillage
+  sentence: Le gaspillage me met en colère.
+  sentenceTranslation: Waste makes me angry.
+  hint: (using too much)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-132
+  level: B1
+  frequencyRank: 132
+  situation: food-dining
+  cardType: production
+  prompt: the corkscrew
+  answer: le tire-bouchon
+  explanation: From tirer, to pull, and bouchon, cork.
+  lemma: tire-bouchon
+  target: le tire-bouchon
+  sentence: Le tire-bouchon est dans le tiroir.
+  sentenceTranslation: The corkscrew is in the drawer.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-133
+  level: B1
+  frequencyRank: 133
+  situation: daily-routine
+  cardType: recognition
+  prompt: je m'en veux
+  answer: I feel bad about it
+  explanation: En vouloir à quelqu'un means to be angry with someone.
+  lemma: s'en vouloir
+  target: je m'en veux
+  sentence: J'ai crié sur lui et je m'en veux.
+  sentenceTranslation: I shouted at him and I feel bad about it.
+  acceptedAnswers:
+    - I blame myself
+    - I'm angry with myself
+    - I feel guilty
+  grammarTags:
+    - expression
+- id: french-b1-134
+  level: B1
+  frequencyRank: 134
+  situation: health-help
+  cardType: recognition
+  prompt: avoir mal au cœur
+  answer: to feel sick
+  explanation: It is about nausea, not the heart itself.
+  lemma: avoir mal au cœur
+  target: avoir mal au cœur
+  sentence: Je déteste avoir mal au cœur en bateau.
+  sentenceTranslation: I hate feeling sick on boats.
+  acceptedAnswers:
+    - to feel nauseous
+    - to be nauseous
+    - feel sick
+    - feel nauseous
+    - be nauseous
+  grammarTags:
+    - expression
+- id: french-b1-135
+  level: B1
+  frequencyRank: 135
+  situation: food-dining
+  cardType: production
+  prompt: it got burnt
+  answer: ça a brûlé
+  explanation: Brûler can be used with or without an object.
+  lemma: ça a brûlé
+  target: ça a brûlé
+  sentence: Zut, le gâteau, ça a brûlé !
+  sentenceTranslation: Damn, the cake, it got burnt!
+  acceptedAnswers:
+    - c'est brûlé
+    - ça a cramé
+  hint: (food)
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-136
+  level: B1
+  frequencyRank: 136
+  situation: time-numbers
+  cardType: production
+  prompt: every other day
+  answer: un jour sur deux
+  explanation: Sur gives a ratio, so une personne sur dix is one in ten.
+  lemma: un jour sur deux
+  target: un jour sur deux
+  sentence: Je cours un jour sur deux.
+  sentenceTranslation: I run every other day.
+  acceptedAnswers:
+    - tous les deux jours
+  grammarTags:
+    - expression
+- id: french-b1-137
+  level: B1
+  frequencyRank: 137
+  situation: connectors
+  cardType: cloze
+  prompt: Je viendrai, ___ l'heure.
+  answer: quelle que soit
+  explanation: Quel que is two words and agrees with the noun.
+  lemma: quelle que soit
+  target: quelle que soit
+  sentence: Je viendrai, quelle que soit l'heure.
+  sentenceTranslation: I'll come, whatever the time.
+  acceptedAnswers:
+    - peu importe
+  hint: (whatever)
+  grammarTags:
+    - expression
+    - subjunctive
+- id: french-b1-138
+  level: B1
+  frequencyRank: 138
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je ne ___ pas à ça.
+  answer: m'attendais
+  explanation: S'attendre à means to expect. Attendre means to wait.
+  lemma: s'attendre à
+  target: m'attendais
+  sentence: Je ne m'attendais pas à ça.
+  sentenceTranslation: I wasn't expecting that.
+  hint: (expected, je form)
+  grammarTags:
+    - verb
+    - imparfait
+    - reflexive
+- id: french-b1-139
+  level: B1
+  frequencyRank: 139
+  situation: work-study
+  cardType: recognition
+  prompt: la mise à jour
+  answer: the update
+  explanation: The verb is mettre à jour.
+  lemma: mise à jour
+  target: la mise à jour
+  sentence: La mise à jour prend dix minutes.
+  sentenceTranslation: The update takes ten minutes.
+  acceptedAnswers:
+    - update
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-140
+  level: B1
+  frequencyRank: 140
+  situation: opinions
+  cardType: cloze
+  prompt: ___ que ce restaurant est excellent.
+  answer: Il paraît
+  explanation: For hearsay. Il me semble que is for your own impression.
+  lemma: il paraît
+  target: Il paraît
+  sentence: Il paraît que ce restaurant est excellent.
+  sentenceTranslation: Apparently this restaurant is excellent.
+  acceptedAnswers:
+    - On dit
+    - J'ai entendu dire
+  hint: (apparently, people say)
+  grammarTags:
+    - expression
+- id: french-b1-141
+  level: B1
+  frequencyRank: 141
+  situation: travel
+  cardType: recognition
+  prompt: faire demi-tour
+  answer: to turn around
+  explanation: A U-turn when driving.
+  lemma: faire demi-tour
+  target: faire demi-tour
+  sentence: La route est barrée, il faut faire demi-tour.
+  sentenceTranslation: The road is closed, we have to turn around.
+  acceptedAnswers:
+    - to make a U-turn
+    - to do a U-turn
+    - to turn back
+    - turn around
+    - make a U-turn
+    - do a U-turn
+    - turn back
+  grammarTags:
+    - expression
+- id: french-b1-142
+  level: B1
+  frequencyRank: 142
+  situation: greetings
+  cardType: production
+  prompt: say hello to your mother
+  answer: passe le bonjour à ta mère
+  explanation: Passer le bonjour à quelqu'un means to give your regards.
+  lemma: passe le bonjour
+  target: passe le bonjour à ta mère
+  sentence: Au revoir, et passe le bonjour à ta mère !
+  sentenceTranslation: Goodbye, and say hello to your mother!
+  acceptedAnswers:
+    - dis bonjour à ta mère
+    - salue ta mère
+  hint: (informal, passing on greetings)
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-143
+  level: B1
+  frequencyRank: 143
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ma voiture est plus vieille que ___ mon frère.
+  answer: celle de
+  explanation: French has no apostrophe s, so use celui de or celle de.
+  lemma: celui de
+  target: celle de
+  sentence: Ma voiture est plus vieille que celle de mon frère.
+  sentenceTranslation: My car is older than my brother's.
+  hint: (that of, my brother's)
+  grammarTags:
+    - pronoun
+    - demonstrative
+    - feminine
+- id: french-b1-144
+  level: B1
+  frequencyRank: 144
+  situation: connectors
+  cardType: cloze
+  prompt: Je t'aiderai ___ c'est difficile.
+  answer: même si
+  explanation: Followed by the indicative, unlike bien que.
+  lemma: même si
+  target: même si
+  sentence: Je t'aiderai même si c'est difficile.
+  sentenceTranslation: I'll help you even if it's difficult.
+  hint: (even if)
+  grammarTags:
+    - conjunction
+- id: french-b1-145
+  level: B1
+  frequencyRank: 145
+  situation: opinions
+  cardType: cloze
+  prompt: Arrête de dire ___ !
+  answer: n'importe quoi
+  explanation: N'importe plus a question word means any. N'importe qui is anyone.
+  lemma: n'importe quoi
+  target: n'importe quoi
+  sentence: Arrête de dire n'importe quoi !
+  sentenceTranslation: Stop talking nonsense!
+  acceptedAnswers:
+    - des bêtises
+  hint: (nonsense, anything)
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-146
+  level: B1
+  frequencyRank: 146
+  situation: health-help
+  cardType: recognition
+  prompt: je me suis foulé la cheville
+  answer: I sprained my ankle
+  explanation: The body part keeps la, not ma.
+  lemma: se fouler
+  target: je me suis foulé la cheville
+  sentence: En courant, je me suis foulé la cheville.
+  sentenceTranslation: While running, I sprained my ankle.
+  acceptedAnswers:
+    - I've sprained my ankle
+    - I twisted my ankle
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive
+- id: french-b1-147
+  level: B1
+  frequencyRank: 147
+  situation: work-study
+  cardType: cloze
+  prompt: Le projet ___ par la direction.
+  answer: a été annulé
+  explanation: The passive uses être plus a participle that agrees with the subject.
+  lemma: annuler
+  target: a été annulé
+  sentence: Le projet a été annulé par la direction.
+  sentenceTranslation: The project was cancelled by management.
+  hint: (was cancelled, passive)
+  grammarTags:
+    - verb
+    - passive
+- id: french-b1-148
+  level: B1
+  frequencyRank: 148
+  situation: daily-routine
+  cardType: recognition
+  prompt: tiens-moi au courant
+  answer: keep me posted
+  explanation: Être au courant means to know about something.
+  lemma: tenir au courant
+  target: tiens-moi au courant
+  sentence: Tiens-moi au courant pour samedi.
+  sentenceTranslation: Keep me posted about Saturday.
+  acceptedAnswers:
+    - keep me informed
+    - let me know
+    - keep me updated
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-149
+  level: B1
+  frequencyRank: 149
+  situation: travel
+  cardType: recognition
+  prompt: un détour
+  answer: a detour
+  explanation: Valoir le détour is a set phrase for places worth visiting.
+  lemma: détour
+  target: un détour
+  sentence: Ce village vaut vraiment un détour.
+  sentenceTranslation: This village is really worth a detour.
+  acceptedAnswers:
+    - detour
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-150
+  level: B1
+  frequencyRank: 150
+  situation: connectors
+  cardType: cloze
+  prompt: ___ temps, on a annulé.
+  answer: Faute de
+  explanation: Followed by a noun without an article.
+  lemma: faute de
+  target: Faute de
+  sentence: Faute de temps, on a annulé.
+  sentenceTranslation: For lack of time, we cancelled.
+  acceptedAnswers:
+    - Par manque de
+  hint: (for lack of)
+  grammarTags:
+    - preposition
+- id: french-b1-151
+  level: B1
+  frequencyRank: 151
+  situation: opinions
+  cardType: cloze
+  prompt: Elle est ___ de sa fille.
+  answer: fière
+  explanation: The masculine is fier and its r is pronounced.
+  lemma: fier
+  target: fière
+  sentence: Elle est fière de sa fille.
+  sentenceTranslation: She's proud of her daughter.
+  hint: (proud, feminine)
+  grammarTags:
+    - adjective
+    - feminine
+    - singular
+- id: french-b1-152
+  level: B1
+  frequencyRank: 152
+  situation: shopping
+  cardType: recognition
+  prompt: c'est donné
+  answer: it's a steal
+  explanation: Literally it is given.
+  lemma: c'est donné
+  target: c'est donné
+  sentence: Dix euros le pull ? C'est donné !
+  sentenceTranslation: Ten euros for the jumper? It's a steal!
+  acceptedAnswers:
+    - it's dirt cheap
+    - it's a bargain
+    - it's very cheap
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-153
+  level: B1
+  frequencyRank: 153
+  situation: work-study
+  cardType: cloze
+  prompt: Vous devez ___ ce formulaire.
+  answer: remplir
+  explanation: Remplir also means to fill a container.
+  lemma: remplir
+  target: remplir
+  sentence: Vous devez remplir ce formulaire.
+  sentenceTranslation: You must fill in this form.
+  acceptedAnswers:
+    - compléter
+  hint: (to fill in, infinitive)
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-b1-154
+  level: B1
+  frequencyRank: 154
+  situation: daily-routine
+  cardType: recognition
+  prompt: tais-toi
+  answer: be quiet
+  explanation: Quite direct. Ta gueule is vulgar, so avoid it.
+  lemma: se taire
+  target: tais-toi
+  sentence: Tais-toi, j'écoute la radio !
+  sentenceTranslation: Be quiet, I'm listening to the radio!
+  acceptedAnswers:
+    - shut up!
+    - shut up
+    - quiet!
+    - quiet
+  grammarTags:
+    - verb
+    - imperative
+    - informal
+- id: french-b1-155
+  level: B1
+  frequencyRank: 155
+  situation: food-dining
+  cardType: recognition
+  prompt: copieux
+  answer: generous
+  explanation: For meals with large portions. The feminine is copieuse.
+  lemma: copieux
+  target: copieux
+  sentence: Leur petit-déjeuner est vraiment copieux.
+  sentenceTranslation: Their breakfast is really generous.
+  acceptedAnswers:
+    - hearty
+    - filling
+    - substantial
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-156
+  level: B1
+  frequencyRank: 156
+  situation: time-numbers
+  cardType: recognition
+  prompt: le lendemain
+  answer: the next day
+  explanation: Used when telling a story in the past. From today, say demain.
+  lemma: le lendemain
+  target: le lendemain
+  sentence: Le lendemain, tout était fini.
+  sentenceTranslation: The next day, it was all over.
+  acceptedAnswers:
+    - the following day
+    - the day after
+    - next day
+    - following day
+    - day after
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-157
+  level: B1
+  frequencyRank: 157
+  situation: health-help
+  cardType: cloze
+  prompt: Ça fait une semaine ___ je tousse.
+  answer: que
+  explanation: Ça fait, a length of time, then this word and the present tense.
+  lemma: ça fait que
+  target: que
+  sentence: Ça fait une semaine que je tousse.
+  sentenceTranslation: I've been coughing for a week.
+  hint: (links the duration to the action)
+  grammarTags:
+    - conjunction
+- id: french-b1-158
+  level: B1
+  frequencyRank: 158
+  situation: opinions
+  cardType: cloze
+  prompt: On ___ sur le prix.
+  answer: s'est mis d'accord
+  explanation: Se mettre d'accord is to reach agreement. Être d'accord is to agree.
+  lemma: se mettre d'accord
+  target: s'est mis d'accord
+  sentence: On s'est mis d'accord sur le prix.
+  sentenceTranslation: We agreed on the price.
+  hint: (reached an agreement)
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive
+  acceptedAnswers:
+    - est tombé d'accord
+    - est tombés d'accord
+- id: french-b1-159
+  level: B1
+  frequencyRank: 159
+  situation: daily-routine
+  cardType: production
+  prompt: I know about it
+  answer: je suis au courant
+  explanation: For being informed about news or a situation.
+  lemma: je suis au courant
+  target: je suis au courant
+  sentence: Pas besoin d'expliquer, je suis au courant.
+  sentenceTranslation: No need to explain, I know about it.
+  acceptedAnswers:
+    - je le sais
+  hint: (being informed)
+  grammarTags:
+    - expression
+- id: french-b1-160
+  level: B1
+  frequencyRank: 160
+  situation: connectors
+  cardType: recognition
+  prompt: quant à moi
+  answer: as for me
+  explanation: Quant à introduces a new person or topic. It is not quand.
+  lemma: quant à
+  target: quant à moi
+  sentence: Quant à moi, je reste ici.
+  sentenceTranslation: As for me, I'm staying here.
+  grammarTags:
+    - expression
+- id: french-b1-161
+  level: B1
+  frequencyRank: 161
+  situation: work-study
+  cardType: cloze
+  prompt: Je ___ à un cours du soir.
+  answer: me suis inscrit
+  explanation: A woman writes inscrite, and the t is then heard.
+  lemma: s'inscrire
+  target: me suis inscrit
+  sentence: Je me suis inscrit à un cours du soir.
+  sentenceTranslation: I signed up for an evening class.
+  acceptedAnswers:
+    - me suis inscrite
+  hint: (signed up, masculine je form)
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive
+- id: french-b1-162
+  level: B1
+  frequencyRank: 162
+  situation: travel
+  cardType: cloze
+  prompt: J'___ rater mon avion.
+  answer: ai failli
+  explanation: Faillir plus an infinitive says something nearly happened.
+  lemma: faillir
+  target: ai failli
+  sentence: J'ai failli rater mon avion.
+  sentenceTranslation: I almost missed my plane.
+  hint: (almost, je form)
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-163
+  level: B1
+  frequencyRank: 163
+  situation: daily-routine
+  cardType: recognition
+  prompt: tu as de la chance
+  answer: you're lucky
+  explanation: La chance means luck. An opportunity is une occasion.
+  lemma: avoir de la chance
+  target: tu as de la chance
+  sentence: Tu as de la chance d'habiter ici.
+  sentenceTranslation: You're lucky to live here.
+  acceptedAnswers:
+    - you are lucky
+  grammarTags:
+    - expression
+- id: french-b1-164
+  level: B1
+  frequencyRank: 164
+  situation: health-help
+  cardType: cloze
+  prompt: Tu ___ de tomber, fais attention !
+  answer: risques
+  explanation: Risquer de covers any likely bad result.
+  lemma: risquer de
+  target: risques
+  sentence: Tu risques de tomber, fais attention !
+  sentenceTranslation: You might fall, be careful!
+  hint: (might, tu form)
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-165
+  level: B1
+  frequencyRank: 165
+  situation: opinions
+  cardType: recognition
+  prompt: en gros
+  answer: basically
+  explanation: Sums up roughly. In shops it means wholesale.
+  lemma: en gros
+  target: en gros
+  sentence: En gros, tout le monde est content.
+  sentenceTranslation: Basically, everyone is happy.
+  acceptedAnswers:
+    - roughly
+    - broadly speaking
+    - more or less
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-166
+  level: B1
+  frequencyRank: 166
+  situation: connectors
+  cardType: recognition
+  prompt: finalement
+  answer: in the end
+  explanation: Often signals a change of plan. At last is enfin.
+  lemma: finalement
+  target: finalement
+  sentence: Finalement, on a choisi le bleu.
+  sentenceTranslation: In the end, we chose the blue one.
+  acceptedAnswers:
+    - eventually
+    - finally
+  grammarTags:
+    - adverb
+- id: french-b1-167
+  level: B1
+  frequencyRank: 167
+  situation: time-numbers
+  cardType: recognition
+  prompt: en un clin d'œil
+  answer: in the blink of an eye
+  explanation: Un clin d'œil on its own is a wink.
+  lemma: en un clin d'œil
+  target: en un clin d'œil
+  sentence: Il a tout mangé en un clin d'œil.
+  sentenceTranslation: He ate everything in the blink of an eye.
+  acceptedAnswers:
+    - in a flash
+    - in no time
+  grammarTags:
+    - expression
+- id: french-b1-168
+  level: B1
+  frequencyRank: 168
+  situation: daily-routine
+  cardType: production
+  prompt: I made a mistake
+  answer: je me suis trompé
+  explanation: A woman writes trompée.
+  lemma: je me suis trompé
+  target: je me suis trompé
+  sentence: Pardon, je me suis trompé.
+  sentenceTranslation: Sorry, I made a mistake.
+  acceptedAnswers:
+    - je me suis trompée
+    - j'ai fait une erreur
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive
+- id: french-b1-169
+  level: B1
+  frequencyRank: 169
+  situation: work-study
+  cardType: cloze
+  prompt: Je suis ___ à travailler seul.
+  answer: habitué
+  explanation: Être habitué à plus an infinitive or a noun.
+  lemma: habitué
+  target: habitué
+  sentence: Je suis habitué à travailler seul.
+  sentenceTranslation: I'm used to working alone.
+  acceptedAnswers:
+    - habituée
+  hint: (used to, accustomed)
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-170
+  level: B1
+  frequencyRank: 170
+  situation: shopping
+  cardType: recognition
+  prompt: marchander
+  answer: to haggle
+  explanation: Négocier le prix is the neutral version.
+  lemma: marchander
+  target: marchander
+  sentence: Au marché aux puces, on peut marchander.
+  sentenceTranslation: At the flea market, you can haggle.
+  acceptedAnswers:
+    - to bargain
+    - haggle
+    - bargain
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-b1-171
+  level: B1
+  frequencyRank: 171
+  situation: opinions
+  cardType: cloze
+  prompt: C'est ___ cher de vivre ici.
+  answer: de plus en plus
+  explanation: The opposite is de moins en moins.
+  lemma: de plus en plus
+  target: de plus en plus
+  sentence: C'est de plus en plus cher de vivre ici.
+  sentenceTranslation: It's more and more expensive to live here.
+  acceptedAnswers:
+    - toujours plus
+  hint: (more and more)
+  grammarTags:
+    - adverb
+    - comparative
+- id: french-b1-172
+  level: B1
+  frequencyRank: 172
+  situation: travel
+  cardType: cloze
+  prompt: Le village par ___ on est passés est magnifique.
+  answer: lequel
+  explanation: After par and most prepositions, things take lequel.
+  lemma: lequel (après par)
+  target: lequel
+  sentence: Le village par lequel on est passés est magnifique.
+  sentenceTranslation: The village we went through is beautiful.
+  acceptedAnswers:
+    - où
+  hint: (which, after par)
+  grammarTags:
+    - pronoun
+    - relative
+    - masculine
+- id: french-b1-173
+  level: B1
+  frequencyRank: 173
+  situation: daily-routine
+  cardType: production
+  prompt: it is pointless
+  answer: ça ne sert à rien
+  explanation: Servir à means to be used for.
+  lemma: ça ne sert à rien
+  target: ça ne sert à rien
+  sentence: Arrête de crier, ça ne sert à rien.
+  sentenceTranslation: Stop shouting, it is pointless.
+  acceptedAnswers:
+    - ça sert à rien
+    - c'est inutile
+    - cela ne sert à rien
+  grammarTags:
+    - expression
+- id: french-b1-174
+  level: B1
+  frequencyRank: 174
+  situation: food-dining
+  cardType: cloze
+  prompt: Il ne ___ plus de fromage.
+  answer: reste
+  explanation: Il reste is impersonal and means there is some left.
+  lemma: rester
+  target: reste
+  sentence: Il ne reste plus de fromage.
+  sentenceTranslation: There's no cheese left.
+  hint: (is left)
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-175
+  level: B1
+  frequencyRank: 175
+  situation: connectors
+  cardType: production
+  prompt: on the one hand
+  answer: d'un côté
+  explanation: Continue with de l'autre or d'un autre côté.
+  lemma: d'un côté
+  target: d'un côté
+  sentence: D'un côté, c'est cher, mais c'est beau.
+  sentenceTranslation: On the one hand it's expensive, but it's beautiful.
+  acceptedAnswers:
+    - d'une part
+  grammarTags:
+    - expression
+- id: french-b1-176
+  level: B1
+  frequencyRank: 176
+  situation: work-study
+  cardType: recognition
+  prompt: on a bossé dur
+  answer: we worked hard
+  explanation: Bosser is the casual verb for travailler.
+  lemma: bosser
+  target: on a bossé dur
+  sentence: On a bossé dur pour ce projet.
+  sentenceTranslation: We worked hard on this project.
+  acceptedAnswers:
+    - we've worked hard
+  grammarTags:
+    - verb
+    - passé-composé
+    - informal
+- id: french-b1-177
+  level: B1
+  frequencyRank: 177
+  situation: health-help
+  cardType: recognition
+  prompt: le vertige
+  answer: fear of heights
+  explanation: Avoir des vertiges, in the plural, means to have dizzy spells.
+  lemma: vertige
+  target: le vertige
+  sentence: Je n'y monte pas, j'ai le vertige.
+  sentenceTranslation: I'm not going up there, I'm scared of heights.
+  acceptedAnswers:
+    - vertigo
+    - dizziness
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-178
+  level: B1
+  frequencyRank: 178
+  situation: daily-routine
+  cardType: production
+  prompt: the lie
+  answer: le mensonge
+  explanation: The verb is mentir. A liar is un menteur.
+  lemma: mensonge
+  target: le mensonge
+  sentence: Le mensonge ne dure jamais longtemps.
+  sentenceTranslation: A lie never lasts long.
+  hint: (something untrue)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-179
+  level: B1
+  frequencyRank: 179
+  situation: opinions
+  cardType: production
+  prompt: I am against it
+  answer: je suis contre
+  explanation: The opposite is je suis pour. No pronoun is needed.
+  lemma: je suis contre
+  target: je suis contre
+  sentence: Ce projet de loi, je suis contre.
+  sentenceTranslation: This bill, I am against it.
+  acceptedAnswers:
+    - je suis contre ça
+  grammarTags:
+    - expression
+- id: french-b1-180
+  level: B1
+  frequencyRank: 180
+  situation: greetings
+  cardType: recognition
+  prompt: toutes mes condoléances
+  answer: my deepest sympathy
+  explanation: Said or written after a death.
+  lemma: mes condoléances
+  target: toutes mes condoléances
+  sentence: Toutes mes condoléances à votre famille.
+  sentenceTranslation: My deepest sympathy to your family.
+  acceptedAnswers:
+    - my condolences
+    - my sincere condolences
+    - my deepest condolences
+  grammarTags:
+    - expression
+- id: french-b1-181
+  level: B1
+  frequencyRank: 181
+  situation: connectors
+  cardType: production
+  prompt: anyway
+  answer: de toute façon
+  explanation: Means whatever happens. Quand même is closer to all the same.
+  lemma: de toute façon
+  target: de toute façon
+  sentence: De toute façon, c'est trop tard.
+  sentenceTranslation: Anyway, it's too late.
+  acceptedAnswers:
+    - de toute manière
+  hint: (whatever happens)
+  grammarTags:
+    - expression
+- id: french-b1-182
+  level: B1
+  frequencyRank: 182
+  situation: work-study
+  cardType: cloze
+  prompt: Ce travail me ___ fou !
+  answer: rend
+  explanation: Rendre plus an adjective means to make someone feel something.
+  lemma: rendre
+  target: rend
+  sentence: Ce travail me rend fou !
+  sentenceTranslation: This job is driving me crazy!
+  hint: (makes, causes to be)
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-183
+  level: B1
+  frequencyRank: 183
+  situation: daily-routine
+  cardType: production
+  prompt: I trust you
+  answer: je te fais confiance
+  explanation: Faire confiance à takes an indirect object, so te or lui.
+  lemma: je te fais confiance
+  target: je te fais confiance
+  sentence: Choisis, je te fais confiance.
+  sentenceTranslation: You choose, I trust you.
+  acceptedAnswers:
+    - j'ai confiance en toi
+  hint: (informal)
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-184
+  level: B1
+  frequencyRank: 184
+  situation: travel
+  cardType: cloze
+  prompt: On s'est promenés ___ la Seine.
+  answer: le long de
+  explanation: Long takes no agreement in this phrase.
+  lemma: le long de
+  target: le long de
+  sentence: On s'est promenés le long de la Seine.
+  sentenceTranslation: We walked along the Seine.
+  acceptedAnswers:
+    - au bord de
+  hint: (along)
+  grammarTags:
+    - preposition
+- id: french-b1-185
+  level: B1
+  frequencyRank: 185
+  situation: opinions
+  cardType: production
+  prompt: you are exaggerating
+  answer: tu exagères
+  explanation: Also said to someone who goes too far.
+  lemma: tu exagères
+  target: tu exagères
+  sentence: Trois heures ? Tu exagères !
+  sentenceTranslation: Three hours? You are exaggerating!
+  acceptedAnswers:
+    - t'exagères
+  hint: (informal)
+  grammarTags:
+    - verb
+    - present
+    - informal
+- id: french-b1-186
+  level: B1
+  frequencyRank: 186
+  situation: health-help
+  cardType: cloze
+  prompt: Son état ___ pendant la nuit.
+  answer: s'est aggravé
+  explanation: The opposite is s'améliorer.
+  lemma: s'aggraver
+  target: s'est aggravé
+  sentence: Son état s'est aggravé pendant la nuit.
+  sentenceTranslation: His condition got worse during the night.
+  acceptedAnswers:
+    - a empiré
+    - s'est détérioré
+  hint: (got worse)
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive
+- id: french-b1-187
+  level: B1
+  frequencyRank: 187
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ tu es là, je suis tranquille.
+  answer: Tant que
+  explanation: Shows how long something stays true.
+  lemma: tant que
+  target: Tant que
+  sentence: Tant que tu es là, je suis tranquille.
+  sentenceTranslation: As long as you are here, I'm not worried.
+  hint: (as long as)
+  grammarTags:
+    - conjunction
+- id: french-b1-188
+  level: B1
+  frequencyRank: 188
+  situation: daily-routine
+  cardType: recognition
+  prompt: il fait semblant de dormir
+  answer: he's pretending to sleep
+  explanation: Faire semblant de plus an infinitive. Prétendre means to claim.
+  lemma: faire semblant
+  target: il fait semblant de dormir
+  sentence: Chut, il fait semblant de dormir.
+  sentenceTranslation: Shh, he's pretending to sleep.
+  acceptedAnswers:
+    - he is pretending to sleep
+    - he's pretending to be asleep
+    - he pretends to sleep
+  grammarTags:
+    - expression
+- id: french-b1-189
+  level: B1
+  frequencyRank: 189
+  situation: connectors
+  cardType: recognition
+  prompt: à force de répéter
+  answer: by repeating over and over
+  explanation: À force de plus an infinitive means by doing a lot of something.
+  lemma: à force de
+  target: à force de répéter
+  sentence: On apprend à force de répéter.
+  sentenceTranslation: You learn by repeating over and over.
+  acceptedAnswers:
+    - through repetition
+    - by dint of repeating
+    - by repeating
+  grammarTags:
+    - expression
+- id: french-b1-190
+  level: B1
+  frequencyRank: 190
+  situation: work-study
+  cardType: production
+  prompt: I am in a meeting
+  answer: je suis en réunion
+  explanation: No article is used after en.
+  lemma: je suis en réunion
+  target: je suis en réunion
+  sentence: Je te rappelle, je suis en réunion.
+  sentenceTranslation: I'll call you back, I am in a meeting.
+  grammarTags:
+    - expression
+- id: french-b1-191
+  level: B1
+  frequencyRank: 191
+  situation: opinions
+  cardType: recognition
+  prompt: à mon goût
+  answer: for my taste
+  explanation: Often used with trop plus an adjective.
+  lemma: à mon goût
+  target: à mon goût
+  sentence: C'est un peu trop moderne à mon goût.
+  sentenceTranslation: It's a bit too modern for my taste.
+  acceptedAnswers:
+    - to my taste
+    - to my liking
+    - my taste
+    - my liking
+  grammarTags:
+    - expression
+- id: french-b1-192
+  level: B1
+  frequencyRank: 192
+  situation: food-dining
+  cardType: recognition
+  prompt: on trinque ?
+  answer: shall we make a toast?
+  explanation: Trinquer means to clink glasses. Look people in the eye when you do it.
+  lemma: trinquer
+  target: on trinque ?
+  sentence: Tout le monde a un verre ? On trinque ?
+  sentenceTranslation: Does everyone have a glass? Shall we make a toast?
+  acceptedAnswers:
+    - shall we make a toast
+    - shall we clink glasses?
+    - shall we clink glasses
+    - shall we toast?
+    - shall we toast
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-193
+  level: B1
+  frequencyRank: 193
+  situation: shopping
+  cardType: cloze
+  prompt: Je ___ souvent de cette application.
+  answer: me sers
+  explanation: Se servir de is a common alternative to utiliser.
+  lemma: se servir de
+  target: me sers
+  sentence: Je me sers souvent de cette application.
+  sentenceTranslation: I often use this app.
+  hint: (use, je form)
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-b1-194
+  level: B1
+  frequencyRank: 194
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je ne peux pas ___ café.
+  answer: me passer de
+  explanation: Different from se passer, to happen.
+  lemma: se passer de
+  target: me passer de
+  sentence: Je ne peux pas me passer de café.
+  sentenceTranslation: I can't do without coffee.
+  hint: (to do without)
+  grammarTags:
+    - verb
+    - infinitive
+    - reflexive
+- id: french-b1-195
+  level: B1
+  frequencyRank: 195
+  situation: travel
+  cardType: recognition
+  prompt: la dépanneuse
+  answer: the tow truck
+  explanation: Dépanner quelqu'un means to help someone out.
+  lemma: dépanneuse
+  target: la dépanneuse
+  sentence: La dépanneuse arrive dans une heure.
+  sentenceTranslation: The tow truck is coming in an hour.
+  acceptedAnswers:
+    - the breakdown truck
+    - the recovery vehicle
+    - tow truck
+    - breakdown truck
+    - recovery vehicle
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-196
+  level: B1
+  frequencyRank: 196
+  situation: health-help
+  cardType: recognition
+  prompt: la pharmacie de garde
+  answer: the duty pharmacy
+  explanation: The one open at night or on Sundays in rotation.
+  lemma: de garde
+  target: la pharmacie de garde
+  sentence: Où est la pharmacie de garde ce soir ?
+  sentenceTranslation: Where is the duty pharmacy tonight?
+  acceptedAnswers:
+    - the on-call pharmacy
+    - the emergency pharmacy
+    - the late-night pharmacy
+    - duty pharmacy
+    - on-call pharmacy
+    - emergency pharmacy
+    - late-night pharmacy
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-197
+  level: B1
+  frequencyRank: 197
+  situation: connectors
+  cardType: production
+  prompt: hardly
+  answer: à peine
+  explanation: No ne is needed.
+  lemma: à peine
+  target: à peine
+  sentence: Je le connais à peine.
+  sentenceTranslation: I hardly know him.
+  acceptedAnswers:
+    - presque pas
+  grammarTags:
+    - adverb
+- id: french-b1-198
+  level: B1
+  frequencyRank: 198
+  situation: work-study
+  cardType: production
+  prompt: the volunteer
+  answer: le bénévole
+  explanation: For unpaid work. Un volontaire is someone who steps forward.
+  lemma: bénévole
+  target: le bénévole
+  sentence: Le bénévole distribue des repas.
+  sentenceTranslation: The volunteer hands out meals.
+  acceptedAnswers:
+    - la bénévole
+    - le volontaire
+  hint: (unpaid helper)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-199
+  level: B1
+  frequencyRank: 199
+  situation: opinions
+  cardType: production
+  prompt: the prejudice
+  answer: le préjugé
+  explanation: A false friend. Le préjudice means harm in law.
+  lemma: préjugé
+  target: le préjugé
+  sentence: Le préjugé vient souvent de l'ignorance.
+  sentenceTranslation: Prejudice often comes from ignorance.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-200
+  level: B1
+  frequencyRank: 200
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ta veste est noire, ___ est grise.
+  answer: la mienne
+  explanation: It agrees with the object, here la veste.
+  lemma: le mien
+  target: la mienne
+  sentence: Ta veste est noire, la mienne est grise.
+  sentenceTranslation: Your jacket is black, mine is grey.
+  hint: (mine, feminine)
+  grammarTags:
+    - pronoun
+    - possessive
+    - feminine
+- id: french-b1-201
+  level: B1
+  frequencyRank: 201
+  situation: daily-routine
+  cardType: recognition
+  prompt: tu m'en veux ?
+  answer: are you angry with me?
+  explanation: En vouloir à quelqu'un means to hold something against a person.
+  lemma: en vouloir à
+  target: tu m'en veux ?
+  sentence: J'ai oublié ton appel, tu m'en veux ?
+  sentenceTranslation: I forgot your call, are you angry with me?
+  acceptedAnswers:
+    - are you angry with me
+    - are you mad at me?
+    - are you mad at me
+    - do you hold it against me?
+    - do you hold it against me
+    - are you upset with me?
+    - are you upset with me
+  grammarTags:
+    - question
+    - informal
+- id: french-b1-202
+  level: B1
+  frequencyRank: 202
+  situation: connectors
+  cardType: production
+  prompt: as far as the price is concerned
+  answer: en ce qui concerne le prix
+  explanation: A clear way to introduce a topic in discussion.
+  lemma: en ce qui concerne
+  target: en ce qui concerne le prix
+  sentence: En ce qui concerne le prix, rien ne change.
+  sentenceTranslation: As far as the price is concerned, nothing changes.
+  acceptedAnswers:
+    - quant au prix
+    - pour ce qui est du prix
+    - concernant le prix
+  grammarTags:
+    - expression
+- id: french-b1-203
+  level: B1
+  frequencyRank: 203
+  situation: opinions
+  cardType: production
+  prompt: I think it's unfair
+  answer: je trouve ça injuste
+  explanation: Trouver ça plus an adjective gives a direct opinion.
+  lemma: je trouve ça injuste
+  target: je trouve ça injuste
+  sentence: Lui seul est puni, je trouve ça injuste.
+  sentenceTranslation: Only he is punished, I think it's unfair.
+  acceptedAnswers:
+    - je pense que c'est injuste
+    - je trouve que c'est injuste
+  grammarTags:
+    - expression
+- id: french-b1-204
+  level: B1
+  frequencyRank: 204
+  situation: daily-routine
+  cardType: cloze
+  prompt: Il faudrait que tu ___ une décision.
+  answer: prennes
+  explanation: Il faudrait que is a softer il faut que and also takes the subjunctive.
+  lemma: prendre
+  target: prennes
+  sentence: Il faudrait que tu prennes une décision.
+  sentenceTranslation: You ought to make a decision.
+  hint: (take, subjunctive)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-205
+  level: B1
+  frequencyRank: 205
+  situation: work-study
+  cardType: production
+  prompt: the competition
+  answer: la concurrence
+  explanation: Between companies. A contest is un concours.
+  lemma: concurrence
+  target: la concurrence
+  sentence: La concurrence est rude dans ce secteur.
+  sentenceTranslation: The competition is tough in this sector.
+  hint: (between companies)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-206
+  level: B1
+  frequencyRank: 206
+  situation: connectors
+  cardType: recognition
+  prompt: en plus
+  answer: on top of that
+  explanation: Adds a point in conversation. The final s is often pronounced.
+  lemma: en plus
+  target: en plus
+  sentence: Il est en retard et, en plus, il râle.
+  sentenceTranslation: He's late and, on top of that, he's grumbling.
+  acceptedAnswers:
+    - besides
+    - also
+    - in addition
+    - moreover
+  grammarTags:
+    - adverb
+- id: french-b1-207
+  level: B1
+  frequencyRank: 207
+  situation: opinions
+  cardType: recognition
+  prompt: ça m'agace
+  answer: it annoys me
+  explanation: Ça m'énerve is stronger. Exciter is not the word for this.
+  lemma: ça m'agace
+  target: ça m'agace
+  sentence: Il parle tout le temps, ça m'agace.
+  sentenceTranslation: He talks all the time, it annoys me.
+  acceptedAnswers:
+    - it irritates me
+    - that annoys me
+    - it gets on my nerves
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-208
+  level: B1
+  frequencyRank: 208
+  situation: daily-routine
+  cardType: cloze
+  prompt: Elle a peur que j'___ trop loin.
+  answer: aille
+  explanation: Fear plus que takes the subjunctive.
+  lemma: aller
+  target: aille
+  sentence: Elle a peur que j'aille trop loin.
+  sentenceTranslation: She's afraid that I'll go too far.
+  hint: (go, subjunctive)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-209
+  level: B1
+  frequencyRank: 209
+  situation: work-study
+  cardType: production
+  prompt: I will call you back tomorrow
+  answer: je vous rappelle demain
+  explanation: Rappeler means to call back or to remind.
+  lemma: rappeler
+  target: je vous rappelle demain
+  sentence: Merci, je vous rappelle demain.
+  sentenceTranslation: Thank you, I will call you back tomorrow.
+  acceptedAnswers:
+    - je vous rappellerai demain
+    - je vais vous rappeler demain
+  hint: (formal)
+  grammarTags:
+    - verb
+    - present
+    - formal
+- id: french-b1-210
+  level: B1
+  frequencyRank: 210
+  situation: connectors
+  cardType: recognition
+  prompt: autant y aller maintenant
+  answer: we might as well go now
+  explanation: Autant plus an infinitive suggests the most sensible option.
+  lemma: autant
+  target: autant y aller maintenant
+  sentence: On est prêts, autant y aller maintenant.
+  sentenceTranslation: We're ready, we might as well go now.
+  acceptedAnswers:
+    - might as well go now
+    - you might as well go now
+  grammarTags:
+    - expression
+- id: french-b1-211
+  level: B1
+  frequencyRank: 211
+  situation: opinions
+  cardType: recognition
+  prompt: ça se voit
+  answer: you can tell
+  explanation: Se voir here means to be visible.
+  lemma: ça se voit
+  target: ça se voit
+  sentence: Tu es amoureux, ça se voit.
+  sentenceTranslation: You're in love, you can tell.
+  acceptedAnswers:
+    - it shows
+    - it's obvious
+    - you can see it
+  grammarTags:
+    - expression
+- id: french-b1-212
+  level: B1
+  frequencyRank: 212
+  situation: daily-routine
+  cardType: cloze
+  prompt: Si j'___, je ne serais pas venu.
+  answer: avais su
+  explanation: Si plus plus-que-parfait goes with the past conditional.
+  lemma: savoir (plus-que-parfait)
+  target: avais su
+  sentence: Si j'avais su, je ne serais pas venu.
+  sentenceTranslation: If I had known, I wouldn't have come.
+  hint: (had known, je form)
+  grammarTags:
+    - verb
+    - plus-que-parfait
+- id: french-b1-213
+  level: B1
+  frequencyRank: 213
+  situation: work-study
+  cardType: recognition
+  prompt: une augmentation
+  answer: a pay rise
+  explanation: Also any increase, as in une augmentation des prix.
+  lemma: augmentation
+  target: une augmentation
+  sentence: J'ai demandé une augmentation à ma chef.
+  sentenceTranslation: I asked my boss for a pay rise.
+  acceptedAnswers:
+    - a raise
+    - an increase
+    - a pay raise
+    - pay rise
+    - raise
+    - increase
+    - pay raise
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-214
+  level: B1
+  frequencyRank: 214
+  situation: opinions
+  cardType: production
+  prompt: I would rather you stayed
+  answer: je préférerais que tu restes
+  explanation: Préférer que takes the subjunctive.
+  lemma: je préférerais que tu restes
+  target: je préférerais que tu restes
+  sentence: Ne pars pas, je préférerais que tu restes.
+  sentenceTranslation: Don't go, I would rather you stayed.
+  acceptedAnswers:
+    - j'aimerais mieux que tu restes
+  hint: (informal)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-215
+  level: B1
+  frequencyRank: 215
+  situation: health-help
+  cardType: production
+  prompt: the bruise
+  answer: le bleu
+  explanation: Named after its colour. The medical word is une ecchymose.
+  lemma: bleu
+  target: le bleu
+  sentence: Le bleu sur ton bras est énorme.
+  sentenceTranslation: The bruise on your arm is huge.
+  acceptedAnswers:
+    - l'hématome
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-216
+  level: B1
+  frequencyRank: 216
+  situation: daily-routine
+  cardType: cloze
+  prompt: On ___ à Lille quand Tom est né.
+  answer: vivait
+  explanation: The imparfait sets the scene and the passé composé gives the event.
+  lemma: vivre
+  target: vivait
+  sentence: On vivait à Lille quand Tom est né.
+  sentenceTranslation: We were living in Lille when Tom was born.
+  acceptedAnswers:
+    - habitait
+  hint: (were living, on form)
+  grammarTags:
+    - verb
+    - imparfait
+- id: french-b1-217
+  level: B1
+  frequencyRank: 217
+  situation: health-help
+  cardType: production
+  prompt: the blister
+  answer: l'ampoule
+  explanation: The same word means light bulb.
+  lemma: ampoule
+  target: l'ampoule
+  sentence: L'ampoule au pied me gêne pour marcher.
+  sentenceTranslation: The blister on my foot makes it hard to walk.
+  acceptedAnswers:
+    - la cloque
+  hint: (on the foot)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-218
+  level: B1
+  frequencyRank: 218
+  situation: connectors
+  cardType: cloze
+  prompt: Il parle bas ___ réveiller le bébé.
+  answer: de peur de
+  explanation: Followed by an infinitive when the subject is the same.
+  lemma: de peur de
+  target: de peur de
+  sentence: Il parle bas de peur de réveiller le bébé.
+  sentenceTranslation: He speaks quietly for fear of waking the baby.
+  acceptedAnswers:
+    - par peur de
+  hint: (for fear of)
+  grammarTags:
+    - preposition
+- id: french-b1-219
+  level: B1
+  frequencyRank: 219
+  situation: work-study
+  cardType: recognition
+  prompt: le service informatique
+  answer: the IT department
+  explanation: Un service is a department inside a company.
+  lemma: service informatique
+  target: le service informatique
+  sentence: Appelle le service informatique, ça bloque.
+  sentenceTranslation: Call the IT department, it's frozen.
+  acceptedAnswers:
+    - the IT service
+    - IT support
+    - IT department
+    - IT service
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-220
+  level: B1
+  frequencyRank: 220
+  situation: health-help
+  cardType: production
+  prompt: it is nothing serious
+  answer: ce n'est rien de grave
+  explanation: After rien, an adjective needs de.
+  lemma: rien de grave
+  target: ce n'est rien de grave
+  sentence: Rassure-toi, ce n'est rien de grave.
+  sentenceTranslation: Don't worry, it is nothing serious.
+  acceptedAnswers:
+    - c'est rien de grave
+    - ce n'est pas grave
+    - rien de grave
+  grammarTags:
+    - expression
+- id: french-b1-221
+  level: B1
+  frequencyRank: 221
+  situation: travel
+  cardType: production
+  prompt: on a business trip
+  answer: en voyage d'affaires
+  explanation: Also en déplacement in office language.
+  lemma: voyage d'affaires
+  target: en voyage d'affaires
+  sentence: Elle est en voyage d'affaires à Milan.
+  sentenceTranslation: She's on a business trip in Milan.
+  acceptedAnswers:
+    - en déplacement
+  grammarTags:
+    - expression
+- id: french-b1-222
+  level: B1
+  frequencyRank: 222
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tu ___ encore ?
+  answer: y penses
+  explanation: Penser à something becomes y penser. The blank holds the pronoun plus penser.
+  lemma: y
+  target: y penses
+  sentence: Tu y penses encore ?
+  sentenceTranslation: Are you still thinking about it?
+  hint: (think about it, tu form)
+  grammarTags:
+    - pronoun
+- id: french-b1-223
+  level: B1
+  frequencyRank: 223
+  situation: travel
+  cardType: production
+  prompt: the stopover
+  answer: l'escale
+  explanation: A direct flight is un vol sans escale.
+  lemma: escale
+  target: l'escale
+  sentence: L'escale à Dubaï dure trois heures.
+  sentenceTranslation: The stopover in Dubai lasts three hours.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-224
+  level: B1
+  frequencyRank: 224
+  situation: opinions
+  cardType: cloze
+  prompt: Je suis content que tu ___ trouvé.
+  answer: aies
+  explanation: A feeling plus que takes the subjunctive. Here the blank is avoir with tu.
+  lemma: avoir (subjonctif)
+  target: aies
+  sentence: Je suis content que tu aies trouvé.
+  sentenceTranslation: I'm glad you found it.
+  hint: (have, subjunctive)
+  grammarTags:
+    - verb
+    - subjunctive-past
+- id: french-b1-225
+  level: B1
+  frequencyRank: 225
+  situation: connectors
+  cardType: cloze
+  prompt: Le prix change ___ la saison.
+  answer: selon
+  explanation: With a person it means according to.
+  lemma: selon
+  target: selon
+  sentence: Le prix change selon la saison.
+  sentenceTranslation: The price changes depending on the season.
+  acceptedAnswers:
+    - suivant
+  hint: (depending on)
+  grammarTags:
+    - preposition
+- id: french-b1-226
+  level: B1
+  frequencyRank: 226
+  situation: travel
+  cardType: production
+  prompt: we took the wrong road
+  answer: on s'est trompés de route
+  explanation: Se tromper de plus a noun with no article.
+  lemma: on s'est trompés de route
+  target: on s'est trompés de route
+  sentence: Fais demi-tour, on s'est trompés de route.
+  sentenceTranslation: Turn round, we took the wrong road.
+  acceptedAnswers:
+    - nous nous sommes trompés de route
+    - on a pris la mauvaise route
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive
+- id: french-b1-227
+  level: B1
+  frequencyRank: 227
+  situation: shopping
+  cardType: production
+  prompt: the sample
+  answer: l'échantillon
+  explanation: Used in shops and in science.
+  lemma: échantillon
+  target: l'échantillon
+  sentence: L'échantillon de parfum est offert.
+  sentenceTranslation: The perfume sample is free.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-228
+  level: B1
+  frequencyRank: 228
+  situation: daily-routine
+  cardType: recognition
+  prompt: faire la grasse matinée
+  answer: to have a lie-in
+  explanation: Literally to do the fat morning.
+  lemma: faire la grasse matinée
+  target: faire la grasse matinée
+  sentence: Le dimanche, j'aime faire la grasse matinée.
+  sentenceTranslation: On Sundays I like to have a lie-in.
+  acceptedAnswers:
+    - to sleep in
+    - to sleep late
+    - have a lie-in
+    - sleep in
+    - sleep late
+  grammarTags:
+    - expression
+- id: french-b1-229
+  level: B1
+  frequencyRank: 229
+  situation: work-study
+  cardType: recognition
+  prompt: le chercheur
+  answer: the researcher
+  explanation: The feminine is la chercheuse. The field is la recherche.
+  lemma: chercheur
+  target: le chercheur
+  sentence: Le chercheur publie ses résultats.
+  sentenceTranslation: The researcher publishes his results.
+  acceptedAnswers:
+    - researcher
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-230
+  level: B1
+  frequencyRank: 230
+  situation: shopping
+  cardType: production
+  prompt: it is not worth the price
+  answer: ça ne vaut pas le prix
+  explanation: From valoir, to be worth.
+  lemma: ça ne vaut pas le prix
+  target: ça ne vaut pas le prix
+  sentence: Franchement, ça ne vaut pas le prix.
+  sentenceTranslation: Honestly, it is not worth the price.
+  acceptedAnswers:
+    - ça vaut pas le prix
+  grammarTags:
+    - verb
+    - present
+    - negation
+- id: french-b1-231
+  level: B1
+  frequencyRank: 231
+  situation: food-dining
+  cardType: production
+  prompt: the kitchen sink
+  answer: l'évier
+  explanation: A bathroom basin is un lavabo.
+  lemma: évier
+  target: l'évier
+  sentence: L'évier est encore bouché.
+  sentenceTranslation: The kitchen sink is blocked again.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-232
+  level: B1
+  frequencyRank: 232
+  situation: opinions
+  cardType: cloze
+  prompt: ___ qu'on s'est déjà vus.
+  answer: Il me semble
+  explanation: It softens a statement. The indicative usually follows.
+  lemma: il me semble
+  target: Il me semble
+  sentence: Il me semble qu'on s'est déjà vus.
+  sentenceTranslation: It seems to me that we've met before.
+  acceptedAnswers:
+    - J'ai l'impression
+  hint: (it seems, to me)
+  grammarTags:
+    - expression
+- id: french-b1-233
+  level: B1
+  frequencyRank: 233
+  situation: health-help
+  cardType: recognition
+  prompt: j'ai la tête qui tourne
+  answer: I feel dizzy
+  explanation: Literally I have the head that spins. Spoken French loves this pattern.
+  lemma: avoir la tête qui tourne
+  target: j'ai la tête qui tourne
+  sentence: Je dois m'asseoir, j'ai la tête qui tourne.
+  sentenceTranslation: I have to sit down, I feel dizzy.
+  acceptedAnswers:
+    - I'm dizzy
+    - I am dizzy
+    - my head is spinning
+  grammarTags:
+    - expression
+- id: french-b1-234
+  level: B1
+  frequencyRank: 234
+  situation: daily-routine
+  cardType: cloze
+  prompt: Prends la voiture, je n'___ pas besoin.
+  answer: en ai
+  explanation: Avoir besoin de something becomes en avoir besoin. The blank holds the pronoun plus avoir.
+  lemma: en
+  target: en ai
+  sentence: Prends la voiture, je n'en ai pas besoin.
+  sentenceTranslation: Take the car, I don't need it.
+  hint: (need it, pronoun + avoir)
+  grammarTags:
+    - pronoun
+- id: french-b1-235
+  level: B1
+  frequencyRank: 235
+  situation: food-dining
+  cardType: production
+  prompt: I am not hungry any more
+  answer: je n'ai plus faim
+  explanation: Ne plus means no longer, and the s stays silent.
+  lemma: je n'ai plus faim
+  target: je n'ai plus faim
+  sentence: C'était bon, mais je n'ai plus faim.
+  sentenceTranslation: It was good, but I am not hungry any more.
+  acceptedAnswers:
+    - j'ai plus faim
+  grammarTags:
+    - expression
+- id: french-b1-236
+  level: B1
+  frequencyRank: 236
+  situation: time-numbers
+  cardType: production
+  prompt: in the middle of the night
+  answer: en pleine nuit
+  explanation: En plein plus a noun means right in the middle of.
+  lemma: en pleine nuit
+  target: en pleine nuit
+  sentence: Le téléphone a sonné en pleine nuit.
+  sentenceTranslation: The phone rang in the middle of the night.
+  acceptedAnswers:
+    - au milieu de la nuit
+    - au beau milieu de la nuit
+  grammarTags:
+    - expression
+- id: french-b1-237
+  level: B1
+  frequencyRank: 237
+  situation: connectors
+  cardType: cloze
+  prompt: Il travaille ___ traducteur.
+  answer: en tant que
+  explanation: Followed by a role without an article.
+  lemma: en tant que
+  target: en tant que
+  sentence: Il travaille en tant que traducteur.
+  sentenceTranslation: He works as a translator.
+  acceptedAnswers:
+    - comme
+  hint: (as, in the role of)
+  grammarTags:
+    - expression
+- id: french-b1-238
+  level: B1
+  frequencyRank: 238
+  situation: work-study
+  cardType: cloze
+  prompt: D'ici juin, nous ___ les travaux.
+  answer: aurons terminé
+  explanation: Avoir in the future plus the participle means will have done.
+  lemma: terminer
+  target: aurons terminé
+  sentence: D'ici juin, nous aurons terminé les travaux.
+  sentenceTranslation: By June we will have finished the work.
+  acceptedAnswers:
+    - aurons fini
+    - aurons achevé
+  hint: (will have finished, nous form)
+  grammarTags:
+    - verb
+    - futur-antérieur
+- id: french-b1-239
+  level: B1
+  frequencyRank: 239
+  situation: opinions
+  cardType: cloze
+  prompt: ___, c'est qu'il ne s'excuse jamais.
+  answer: Le pire
+  explanation: The opposite is le mieux or le meilleur.
+  lemma: le pire
+  target: Le pire
+  sentence: Le pire, c'est qu'il ne s'excuse jamais.
+  sentenceTranslation: The worst part is that he never apologises.
+  acceptedAnswers:
+    - Le plus grave
+  hint: (the worst)
+  grammarTags:
+    - adjective
+    - superlative
+- id: french-b1-240
+  level: B1
+  frequencyRank: 240
+  situation: daily-routine
+  cardType: recognition
+  prompt: ils se sont fâchés
+  answer: they fell out
+  explanation: Se fâcher means to get angry, or to stop being on good terms.
+  lemma: se fâcher
+  target: ils se sont fâchés
+  sentence: Ils se sont fâchés pour de l'argent.
+  sentenceTranslation: They fell out over money.
+  acceptedAnswers:
+    - they got angry
+    - they had a falling-out
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive
+- id: french-b1-241
+  level: B1
+  frequencyRank: 241
+  situation: greetings
+  cardType: production
+  prompt: until next time
+  answer: à la prochaine
+  explanation: Short for à la prochaine fois.
+  lemma: à la prochaine
+  target: à la prochaine
+  sentence: Allez, salut, à la prochaine !
+  sentenceTranslation: Right, bye, until next time!
+  acceptedAnswers:
+    - à la prochaine fois
+  hint: (casual goodbye)
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-242
+  level: B1
+  frequencyRank: 242
+  situation: connectors
+  cardType: recognition
+  prompt: à part ça
+  answer: apart from that
+  explanation: Useful for moving a chat on to other news.
+  lemma: à part ça
+  target: à part ça
+  sentence: Et à part ça, tout va bien ?
+  sentenceTranslation: And apart from that, is everything all right?
+  acceptedAnswers:
+    - other than that
+    - aside from that
+  grammarTags:
+    - expression
+- id: french-b1-243
+  level: B1
+  frequencyRank: 243
+  situation: travel
+  cardType: recognition
+  prompt: aux alentours
+  answer: in the surrounding area
+  explanation: Aux alentours de also means about, for a time or number.
+  lemma: aux alentours
+  target: aux alentours
+  sentence: Il y a de beaux villages aux alentours.
+  sentenceTranslation: There are lovely villages in the surrounding area.
+  acceptedAnswers:
+    - nearby
+    - in the area
+    - around
+  grammarTags:
+    - expression
+- id: french-b1-244
+  level: B1
+  frequencyRank: 244
+  situation: health-help
+  cardType: recognition
+  prompt: elle a perdu connaissance
+  answer: she lost consciousness
+  explanation: More formal than s'évanouir.
+  lemma: perdre connaissance
+  target: elle a perdu connaissance
+  sentence: Dans le métro, elle a perdu connaissance.
+  sentenceTranslation: She lost consciousness in the metro.
+  acceptedAnswers:
+    - she passed out
+    - she fainted
+  grammarTags:
+    - expression
+- id: french-b1-245
+  level: B1
+  frequencyRank: 245
+  situation: daily-routine
+  cardType: cloze
+  prompt: Son livre ? Je ___ rendrai demain.
+  answer: le lui
+  explanation: With lui and leur, the direct pronoun comes first.
+  lemma: le lui
+  target: le lui
+  sentence: Son livre ? Je le lui rendrai demain.
+  sentenceTranslation: His book? I'll give it back to him tomorrow.
+  hint: (it to him, both pronouns)
+  grammarTags:
+    - pronoun
+    - object
+- id: french-b1-246
+  level: B1
+  frequencyRank: 246
+  situation: opinions
+  cardType: cloze
+  prompt: Elle n'est pas ___ par ce projet.
+  answer: convaincue
+  explanation: From convaincre. The masculine drops the final e.
+  lemma: convaincre
+  target: convaincue
+  sentence: Elle n'est pas convaincue par ce projet.
+  sentenceTranslation: She isn't convinced by this project.
+  hint: (convinced, feminine)
+  grammarTags:
+    - adjective
+    - feminine
+    - singular
+- id: french-b1-247
+  level: B1
+  frequencyRank: 247
+  situation: work-study
+  cardType: cloze
+  prompt: Elle ___ son poste en janvier.
+  answer: a quitté
+  explanation: Quitter always needs an object. Partir never takes one.
+  lemma: quitter
+  target: a quitté
+  sentence: Elle a quitté son poste en janvier.
+  sentenceTranslation: She left her position in January.
+  hint: (quit, elle form)
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-248
+  level: B1
+  frequencyRank: 248
+  situation: travel
+  cardType: recognition
+  prompt: on prend la route
+  answer: we're hitting the road
+  explanation: Used for setting off by car.
+  lemma: prendre la route
+  target: on prend la route
+  sentence: Demain à l'aube, on prend la route.
+  sentenceTranslation: Tomorrow at dawn, we're hitting the road.
+  acceptedAnswers:
+    - we're setting off
+    - we are setting off
+    - we hit the road
+  grammarTags:
+    - expression
+- id: french-b1-249
+  level: B1
+  frequencyRank: 249
+  situation: daily-routine
+  cardType: recognition
+  prompt: bien élevé
+  answer: well brought up
+  explanation: Élever means to raise children or animals. The opposite is mal élevé.
+  lemma: élever
+  target: bien élevé
+  sentence: Cet enfant est poli et bien élevé.
+  sentenceTranslation: This child is polite and well brought up.
+  acceptedAnswers:
+    - well-mannered
+    - well-behaved
+    - polite
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-250
+  level: B1
+  frequencyRank: 250
+  situation: connectors
+  cardType: recognition
+  prompt: contrairement à
+  answer: unlike
+  explanation: Followed by a noun or pronoun, with au and aux when needed.
+  lemma: contrairement à
+  target: contrairement à
+  sentence: Contrairement à son frère, elle est calme.
+  sentenceTranslation: Unlike her brother, she is calm.
+  acceptedAnswers:
+    - contrary to
+  grammarTags:
+    - preposition
+- id: french-b1-251
+  level: B1
+  frequencyRank: 251
+  situation: opinions
+  cardType: recognition
+  prompt: j'en doute
+  answer: I doubt it
+  explanation: Douter de quelque chose becomes en douter.
+  lemma: j'en doute
+  target: j'en doute
+  sentence: Il va s'excuser ? J'en doute.
+  sentenceTranslation: Is he going to apologise? I doubt it.
+  acceptedAnswers:
+    - I have my doubts
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-252
+  level: B1
+  frequencyRank: 252
+  situation: shopping
+  cardType: recognition
+  prompt: en rupture de stock
+  answer: out of stock
+  explanation: Rupture on its own also means a break-up.
+  lemma: rupture de stock
+  target: en rupture de stock
+  sentence: Ce jeu est en rupture de stock partout.
+  sentenceTranslation: This game is out of stock everywhere.
+  acceptedAnswers:
+    - sold out
+  grammarTags:
+    - expression
+- id: french-b1-253
+  level: B1
+  frequencyRank: 253
+  situation: work-study
+  cardType: cloze
+  prompt: Je suis ___ du budget cette année.
+  answer: chargé
+  explanation: Être chargé de is for a task. A responsable is the person in charge.
+  lemma: être chargé de
+  target: chargé
+  sentence: Je suis chargé du budget cette année.
+  sentenceTranslation: I'm in charge of the budget this year.
+  acceptedAnswers:
+    - responsable
+  hint: (in charge of)
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-254
+  level: B1
+  frequencyRank: 254
+  situation: food-dining
+  cardType: recognition
+  prompt: avoir la gueule de bois
+  answer: to have a hangover
+  explanation: Literally to have a wooden mouth. Casual but not offensive here.
+  lemma: avoir la gueule de bois
+  target: avoir la gueule de bois
+  sentence: Bois de l'eau pour ne pas avoir la gueule de bois.
+  sentenceTranslation: Drink water so you don't have a hangover.
+  acceptedAnswers:
+    - to be hungover
+    - to be hung over
+    - have a hangover
+    - be hungover
+    - be hung over
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-255
+  level: B1
+  frequencyRank: 255
+  situation: time-numbers
+  cardType: recognition
+  prompt: la plupart du temps
+  answer: most of the time
+  explanation: With la plupart des gens, the verb is plural.
+  lemma: la plupart du temps
+  target: la plupart du temps
+  sentence: La plupart du temps, je déjeune seul.
+  sentenceTranslation: Most of the time I have lunch alone.
+  acceptedAnswers:
+    - mostly
+  grammarTags:
+    - expression
+- id: french-b1-256
+  level: B1
+  frequencyRank: 256
+  situation: health-help
+  cardType: cloze
+  prompt: Il ___ poids cet hiver.
+  answer: a pris du
+  explanation: The opposite is perdre du poids.
+  lemma: prendre du poids
+  target: a pris du
+  sentence: Il a pris du poids cet hiver.
+  sentenceTranslation: He put on weight this winter.
+  hint: (put on, passé composé + partitive)
+  grammarTags:
+    - expression
+- id: french-b1-257
+  level: B1
+  frequencyRank: 257
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ce film m'___ rire.
+  answer: a fait
+  explanation: Faire plus an infinitive means to make someone do something.
+  lemma: faire rire
+  target: a fait
+  sentence: Ce film m'a fait rire.
+  sentenceTranslation: This film made me laugh.
+  hint: (made, caused to)
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-258
+  level: B1
+  frequencyRank: 258
+  situation: travel
+  cardType: cloze
+  prompt: Il faut ___ sur les visas.
+  answer: se renseigner
+  explanation: Followed by sur. Les renseignements is information.
+  lemma: se renseigner
+  target: se renseigner
+  sentence: Il faut se renseigner sur les visas.
+  sentenceTranslation: You need to find out about visas.
+  acceptedAnswers:
+    - s'informer
+  hint: (to get information)
+  grammarTags:
+    - verb
+    - infinitive
+    - reflexive
+- id: french-b1-259
+  level: B1
+  frequencyRank: 259
+  situation: opinions
+  cardType: cloze
+  prompt: Tu ___ de t'inquiéter.
+  answer: as tort
+  explanation: Avoir tort takes de before an infinitive.
+  lemma: avoir tort de
+  target: as tort
+  sentence: Tu as tort de t'inquiéter.
+  sentenceTranslation: You're wrong to worry.
+  hint: (wrong to, tu form)
+  grammarTags:
+    - expression
+- id: french-b1-260
+  level: B1
+  frequencyRank: 260
+  situation: connectors
+  cardType: cloze
+  prompt: ___ je fasse, il critique.
+  answer: Quoi que
+  explanation: Written in two words, unlike quoique, which means although.
+  lemma: quoi que
+  target: Quoi que
+  sentence: Quoi que je fasse, il critique.
+  sentenceTranslation: Whatever I do, he criticises.
+  hint: (whatever, no matter what)
+  grammarTags:
+    - conjunction
+    - subjunctive
+- id: french-b1-261
+  level: B1
+  frequencyRank: 261
+  situation: work-study
+  cardType: cloze
+  prompt: Le contrat doit être ___ avant lundi.
+  answer: signé
+  explanation: After être, the participle agrees with the subject.
+  lemma: signer
+  target: signé
+  sentence: Le contrat doit être signé avant lundi.
+  sentenceTranslation: The contract must be signed before Monday.
+  hint: (signed, passive)
+  grammarTags:
+    - verb
+    - passive
+- id: french-b1-262
+  level: B1
+  frequencyRank: 262
+  situation: daily-routine
+  cardType: production
+  prompt: I can't take it any more
+  answer: je n'en peux plus
+  explanation: Also said when you are exhausted or very full.
+  lemma: je n'en peux plus
+  target: je n'en peux plus
+  sentence: Ce bruit ! Je n'en peux plus.
+  sentenceTranslation: This noise! I can't take it any more.
+  acceptedAnswers:
+    - j'en peux plus
+    - je n'en peux plus !
+  grammarTags:
+    - expression
+- id: french-b1-263
+  level: B1
+  frequencyRank: 263
+  situation: health-help
+  cardType: cloze
+  prompt: Ne ___ pas, ce n'est pas grave.
+  answer: t'inquiète
+  explanation: In negative commands the pronoun stays before the verb.
+  lemma: s'inquiéter
+  target: t'inquiète
+  sentence: Ne t'inquiète pas, ce n'est pas grave.
+  sentenceTranslation: Don't worry, it's not serious.
+  acceptedAnswers:
+    - t'en fais
+  hint: (worry, negative tu command)
+  grammarTags:
+    - verb
+    - imperative
+    - negation
+- id: french-b1-264
+  level: B1
+  frequencyRank: 264
+  situation: opinions
+  cardType: recognition
+  prompt: décevant
+  answer: disappointing
+  explanation: A false friend. Deceiving is trompeur.
+  lemma: décevant
+  target: décevant
+  sentence: Le résultat est assez décevant.
+  sentenceTranslation: The result is rather disappointing.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-265
+  level: B1
+  frequencyRank: 265
+  situation: travel
+  cardType: cloze
+  prompt: Je t'___ à la gare.
+  answer: emmènerai
+  explanation: Emmener is for people. Emporter is for things.
+  lemma: emmener
+  target: emmènerai
+  sentence: Je t'emmènerai à la gare.
+  sentenceTranslation: I'll take you to the station.
+  acceptedAnswers:
+    - amènerai
+  hint: (will take, a person)
+  grammarTags:
+    - verb
+    - futur-simple
+- id: french-b1-266
+  level: B1
+  frequencyRank: 266
+  situation: daily-routine
+  cardType: production
+  prompt: I should have called you
+  answer: j'aurais dû t'appeler
+  explanation: J'aurais dû expresses regret and j'aurais pu a missed chance.
+  lemma: j'aurais dû t'appeler
+  target: j'aurais dû t'appeler
+  sentence: Désolé, j'aurais dû t'appeler.
+  sentenceTranslation: Sorry, I should have called you.
+  acceptedAnswers:
+    - j'aurais dû te téléphoner
+  hint: (informal)
+  grammarTags:
+    - verb
+    - conditional-past
+- id: french-b1-267
+  level: B1
+  frequencyRank: 267
+  situation: connectors
+  cardType: recognition
+  prompt: car
+  answer: because
+  explanation: A more written version of parce que. It never starts a sentence.
+  lemma: car
+  target: car
+  sentence: Il reste chez lui, car il est malade.
+  sentenceTranslation: He's staying home because he's ill.
+  acceptedAnswers:
+    - as
+    - for
+    - since
+  grammarTags:
+    - conjunction
+- id: french-b1-268
+  level: B1
+  frequencyRank: 268
+  situation: work-study
+  cardType: recognition
+  prompt: le mémoire
+  answer: the dissertation
+  explanation: Masculine for a master's dissertation. La mémoire is memory.
+  lemma: mémoire
+  target: le mémoire
+  sentence: Le mémoire fait quatre-vingts pages.
+  sentenceTranslation: The dissertation is eighty pages long.
+  acceptedAnswers:
+    - the thesis
+    - the master's thesis
+    - dissertation
+    - thesis
+    - master's thesis
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-269
+  level: B1
+  frequencyRank: 269
+  situation: time-numbers
+  cardType: cloze
+  prompt: Il ___ deux heures pour finir.
+  answer: m'a fallu
+  explanation: Il me faut plus a length of time says how long you need.
+  lemma: falloir (durée)
+  target: m'a fallu
+  sentence: Il m'a fallu deux heures pour finir.
+  sentenceTranslation: It took me two hours to finish.
+  hint: (took me, passé composé)
+  grammarTags:
+    - expression
+- id: french-b1-270
+  level: B1
+  frequencyRank: 270
+  situation: shopping
+  cardType: cloze
+  prompt: Je ___ avoir par ce vendeur.
+  answer: me suis fait
+  explanation: Se faire avoir means to be tricked. Here fait never agrees.
+  lemma: se faire avoir
+  target: me suis fait
+  sentence: Je me suis fait avoir par ce vendeur.
+  sentenceTranslation: I got ripped off by that salesman.
+  hint: (got ripped off)
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-271
+  level: B1
+  frequencyRank: 271
+  situation: daily-routine
+  cardType: production
+  prompt: what have you been up to?
+  answer: qu'est-ce que tu deviens ?
+  explanation: Said to someone you have not seen for a long time.
+  lemma: qu'est-ce que tu deviens
+  target: qu'est-ce que tu deviens ?
+  sentence: Salut Anna ! Alors, qu'est-ce que tu deviens ?
+  sentenceTranslation: Hi Anna! So, what have you been up to?
+  acceptedAnswers:
+    - qu'est-ce que tu deviens
+    - tu deviens quoi ?
+    - tu deviens quoi
+    - que deviens-tu ?
+    - que deviens-tu
+  hint: (to an old friend)
+  grammarTags:
+    - question
+    - informal
+- id: french-b1-272
+  level: B1
+  frequencyRank: 272
+  situation: opinions
+  cardType: recognition
+  prompt: c'est dingue !
+  answer: that's crazy!
+  explanation: Expresses surprise, good or bad.
+  lemma: dingue
+  target: c'est dingue !
+  sentence: Il a tout perdu, c'est dingue !
+  sentenceTranslation: He lost everything, that's crazy!
+  acceptedAnswers:
+    - that's crazy
+    - it's crazy!
+    - it's crazy
+    - that's insane!
+    - that's insane
+    - it's mad!
+    - it's mad
+    - that's mad!
+    - that's mad
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-273
+  level: B1
+  frequencyRank: 273
+  situation: food-dining
+  cardType: cloze
+  prompt: Ce gâteau ___ des noix.
+  answer: contient
+  explanation: Contenir is conjugated like tenir. Useful for allergies.
+  lemma: contenir
+  target: contient
+  sentence: Ce gâteau contient des noix.
+  sentenceTranslation: This cake contains nuts.
+  hint: (contains)
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-274
+  level: B1
+  frequencyRank: 274
+  situation: connectors
+  cardType: production
+  prompt: that is to say
+  answer: c'est-à-dire
+  explanation: Often used to ask for clarification, with a rising tone.
+  lemma: c'est-à-dire
+  target: c'est-à-dire
+  sentence: Le lendemain, c'est-à-dire mardi, il a plu.
+  sentenceTranslation: The next day, that is to say Tuesday, it rained.
+  grammarTags:
+    - expression
+- id: french-b1-275
+  level: B1
+  frequencyRank: 275
+  situation: work-study
+  cardType: recognition
+  prompt: à mi-temps
+  answer: part-time
+  explanation: Strictly half-time. Full-time is à plein temps.
+  lemma: mi-temps
+  target: à mi-temps
+  sentence: Depuis la naissance, il travaille à mi-temps.
+  sentenceTranslation: Since the birth, he has been working part-time.
+  acceptedAnswers:
+    - half-time
+  grammarTags:
+    - expression
+- id: french-b1-276
+  level: B1
+  frequencyRank: 276
+  situation: health-help
+  cardType: recognition
+  prompt: contagieux
+  answer: contagious
+  explanation: The feminine is contagieuse.
+  lemma: contagieux
+  target: contagieux
+  sentence: Reste chez toi si tu es contagieux.
+  sentenceTranslation: Stay home if you're contagious.
+  acceptedAnswers:
+    - infectious
+    - catching
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-277
+  level: B1
+  frequencyRank: 277
+  situation: travel
+  cardType: recognition
+  prompt: le gîte
+  answer: the holiday cottage
+  explanation: A self-catering rental in the countryside.
+  lemma: gîte
+  target: le gîte
+  sentence: Le gîte a une vue sur la vallée.
+  sentenceTranslation: The holiday cottage has a view of the valley.
+  acceptedAnswers:
+    - the cottage
+    - the holiday rental
+    - the gite
+    - holiday cottage
+    - cottage
+    - holiday rental
+    - gite
+    - the vacation rental
+    - vacation rental
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-278
+  level: B1
+  frequencyRank: 278
+  situation: daily-routine
+  cardType: production
+  prompt: you get used to it
+  answer: on s'y habitue
+  explanation: Y stands for à plus the thing.
+  lemma: on s'y habitue
+  target: on s'y habitue
+  sentence: Le bruit ? On s'y habitue vite.
+  sentenceTranslation: The noise? You get used to it quickly.
+  acceptedAnswers:
+    - tu t'y habitues
+  hint: (people in general)
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-b1-279
+  level: B1
+  frequencyRank: 279
+  situation: opinions
+  cardType: production
+  prompt: I am tempted
+  answer: ça me tente
+  explanation: The negative ça ne me tente pas is a mild refusal.
+  lemma: ça me tente
+  target: ça me tente
+  sentence: Un week-end à Rome ? Ça me tente !
+  sentenceTranslation: A weekend in Rome? I am tempted!
+  acceptedAnswers:
+    - ça me dit bien
+    - je suis tenté
+    - je suis tentée
+  hint: (by an idea)
+  grammarTags:
+    - expression
+- id: french-b1-280
+  level: B1
+  frequencyRank: 280
+  situation: greetings
+  cardType: recognition
+  prompt: je t'en prie
+  answer: please, go ahead
+  explanation: It invites someone to do something and also answers merci. The formal form is je vous en prie.
+  lemma: je t'en prie
+  target: je t'en prie
+  sentence: Tu veux entrer ? Je t'en prie.
+  sentenceTranslation: Do you want to come in? Please, go ahead.
+  acceptedAnswers:
+    - you're welcome
+    - go ahead
+    - please do
+    - don't mention it
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-281
+  level: B1
+  frequencyRank: 281
+  situation: connectors
+  cardType: production
+  prompt: both at once
+  answer: à la fois
+  explanation: Joins two qualities with et. It also means at the same time.
+  lemma: à la fois
+  target: à la fois
+  sentence: Il est à la fois drôle et sérieux.
+  sentenceTranslation: He is both funny and serious.
+  acceptedAnswers:
+    - en même temps
+  hint: (joining two qualities)
+  grammarTags:
+    - expression
+- id: french-b1-282
+  level: B1
+  frequencyRank: 282
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ doit apporter un plat.
+  answer: Chacun
+  explanation: A pronoun. Chaque must be followed by a noun.
+  lemma: chacun
+  target: Chacun
+  sentence: Chacun doit apporter un plat.
+  sentenceTranslation: Everyone has to bring a dish.
+  acceptedAnswers:
+    - Chaque personne
+  hint: (each person)
+  grammarTags:
+    - pronoun
+- id: french-b1-283
+  level: B1
+  frequencyRank: 283
+  situation: work-study
+  cardType: cloze
+  prompt: Je veux ___ mon accent.
+  answer: améliorer
+  explanation: S'améliorer means to get better by itself.
+  lemma: améliorer
+  target: améliorer
+  sentence: Je veux améliorer mon accent.
+  sentenceTranslation: I want to improve my accent.
+  acceptedAnswers:
+    - perfectionner
+  hint: (improve)
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-b1-284
+  level: B1
+  frequencyRank: 284
+  situation: opinions
+  cardType: production
+  prompt: the proof
+  answer: la preuve
+  explanation: The verb is prouver.
+  lemma: preuve
+  target: la preuve
+  sentence: La preuve est dans cette lettre.
+  sentenceTranslation: The proof is in this letter.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-285
+  level: B1
+  frequencyRank: 285
+  situation: health-help
+  cardType: recognition
+  prompt: la crise cardiaque
+  answer: the heart attack
+  explanation: Une crise is an attack or a crisis.
+  lemma: crise cardiaque
+  target: la crise cardiaque
+  sentence: Il a survécu à la crise cardiaque.
+  sentenceTranslation: He survived the heart attack.
+  acceptedAnswers:
+    - heart attack
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-286
+  level: B1
+  frequencyRank: 286
+  situation: travel
+  cardType: recognition
+  prompt: bondé
+  answer: packed
+  explanation: For places and transport full of people.
+  lemma: bondé
+  target: bondé
+  sentence: Le métro est bondé à cette heure-ci.
+  sentenceTranslation: The metro is packed at this time.
+  acceptedAnswers:
+    - crowded
+    - jam-packed
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-287
+  level: B1
+  frequencyRank: 287
+  situation: daily-routine
+  cardType: production
+  prompt: the neighbourhood
+  answer: le quartier
+  explanation: A quarter of something is un quart.
+  lemma: quartier
+  target: le quartier
+  sentence: Le quartier a beaucoup changé.
+  sentenceTranslation: The neighbourhood has changed a lot.
+  acceptedAnswers:
+    - le voisinage
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-288
+  level: B1
+  frequencyRank: 288
+  situation: time-numbers
+  cardType: cloze
+  prompt: Il est arrivé ___ je partais.
+  answer: au moment où
+  explanation: Où, not quand, follows le moment.
+  lemma: au moment où
+  target: au moment où
+  sentence: Il est arrivé au moment où je partais.
+  sentenceTranslation: He arrived just as I was leaving.
+  acceptedAnswers:
+    - juste quand
+  hint: (just when)
+  grammarTags:
+    - conjunction
+- id: french-b1-289
+  level: B1
+  frequencyRank: 289
+  situation: connectors
+  cardType: production
+  prompt: to sum up
+  answer: pour résumer
+  explanation: Résumer is a false friend. To resume is reprendre.
+  lemma: pour résumer
+  target: pour résumer
+  sentence: Pour résumer, on part lundi à huit heures.
+  sentenceTranslation: To sum up, we're leaving on Monday at eight.
+  acceptedAnswers:
+    - en résumé
+    - en bref
+    - bref
+  grammarTags:
+    - expression
+- id: french-b1-290
+  level: B1
+  frequencyRank: 290
+  situation: work-study
+  cardType: production
+  prompt: the success
+  answer: la réussite
+  explanation: Le succès is a close synonym.
+  lemma: réussite
+  target: la réussite
+  sentence: La réussite demande du temps.
+  sentenceTranslation: Success takes time.
+  acceptedAnswers:
+    - le succès
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-291
+  level: B1
+  frequencyRank: 291
+  situation: shopping
+  cardType: recognition
+  prompt: le devis
+  answer: the quote
+  explanation: A written estimate before work starts. It is usually free in France.
+  lemma: devis
+  target: le devis
+  sentence: Le devis du plombier est trop élevé.
+  sentenceTranslation: The plumber's quote is too high.
+  acceptedAnswers:
+    - the estimate
+    - quote
+    - estimate
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-292
+  level: B1
+  frequencyRank: 292
+  situation: opinions
+  cardType: cloze
+  prompt: Je ne ___ pas l'hypocrisie.
+  answer: supporte
+  explanation: A false friend. To support someone is soutenir.
+  lemma: supporter
+  target: supporte
+  sentence: Je ne supporte pas l'hypocrisie.
+  sentenceTranslation: I can't stand hypocrisy.
+  acceptedAnswers:
+    - tolère
+  hint: (stand, tolerate)
+  grammarTags:
+    - verb
+    - present
+    - negation
+- id: french-b1-293
+  level: B1
+  frequencyRank: 293
+  situation: food-dining
+  cardType: recognition
+  prompt: périmé
+  answer: past its date
+  explanation: For food, medicines and documents.
+  lemma: périmé
+  target: périmé
+  sentence: Attention, ce yaourt est périmé.
+  sentenceTranslation: Careful, this yoghurt is past its date.
+  acceptedAnswers:
+    - expired
+    - out of date
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-294
+  level: B1
+  frequencyRank: 294
+  situation: daily-routine
+  cardType: recognition
+  prompt: le quotidien
+  answer: daily life
+  explanation: Also a daily newspaper, and an adjective meaning daily.
+  lemma: quotidien
+  target: le quotidien
+  sentence: Le quotidien à Paris est fatigant.
+  sentenceTranslation: Daily life in Paris is tiring.
+  acceptedAnswers:
+    - everyday life
+    - the daily routine
+    - the daily newspaper
+    - daily routine
+    - daily newspaper
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-295
+  level: B1
+  frequencyRank: 295
+  situation: health-help
+  cardType: cloze
+  prompt: Elle s'est fait ___ du genou.
+  answer: opérer
+  explanation: Se faire plus an infinitive means having something done to you.
+  lemma: opérer
+  target: opérer
+  sentence: Elle s'est fait opérer du genou.
+  sentenceTranslation: She had knee surgery.
+  hint: (operated on, infinitive)
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-b1-296
+  level: B1
+  frequencyRank: 296
+  situation: travel
+  cardType: cloze
+  prompt: On ___ partir en juin.
+  answer: a l'intention de
+  explanation: Followed by an infinitive. Compter plus infinitive is a common synonym.
+  lemma: avoir l'intention
+  target: a l'intention de
+  sentence: On a l'intention de partir en juin.
+  sentenceTranslation: We intend to leave in June.
+  acceptedAnswers:
+    - prévoit de
+    - compte
+  hint: (intend, on form)
+  grammarTags:
+    - expression
+- id: french-b1-297
+  level: B1
+  frequencyRank: 297
+  situation: work-study
+  cardType: production
+  prompt: team spirit
+  answer: l'esprit d'équipe
+  explanation: Esprit also means mind.
+  lemma: esprit d'équipe
+  target: l'esprit d'équipe
+  sentence: L'esprit d'équipe compte beaucoup ici.
+  sentenceTranslation: Team spirit matters a lot here.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-298
+  level: B1
+  frequencyRank: 298
+  situation: connectors
+  cardType: cloze
+  prompt: Attends ___ je revienne.
+  answer: jusqu'à ce que
+  explanation: It takes the subjunctive.
+  lemma: jusqu'à ce que
+  target: jusqu'à ce que
+  sentence: Attends jusqu'à ce que je revienne.
+  sentenceTranslation: Wait until I come back.
+  hint: (until, plus clause)
+  grammarTags:
+    - conjunction
+    - subjunctive
+- id: french-b1-299
+  level: B1
+  frequencyRank: 299
+  situation: opinions
+  cardType: production
+  prompt: I wonder why
+  answer: je me demande pourquoi
+  explanation: Se demander literally means to ask oneself.
+  lemma: je me demande pourquoi
+  target: je me demande pourquoi
+  sentence: Il est parti, je me demande pourquoi.
+  sentenceTranslation: He left, I wonder why.
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-b1-300
+  level: B1
+  frequencyRank: 300
+  situation: daily-routine
+  cardType: recognition
+  prompt: il suffit de demander
+  answer: you just have to ask
+  explanation: Il suffit de plus an infinitive says that something is enough.
+  lemma: il suffit de
+  target: il suffit de demander
+  sentence: Pour avoir de l'aide, il suffit de demander.
+  sentenceTranslation: To get help, you just have to ask.
+  acceptedAnswers:
+    - all you have to do is ask
+    - you only have to ask
+    - just ask
+  grammarTags:
+    - expression
+- id: french-b1-301
+  level: B1
+  frequencyRank: 301
+  situation: daily-routine
+  cardType: recognition
+  prompt: tu te rends compte ?
+  answer: can you believe it?
+  explanation: Se rendre compte means to realise. As a question it shares amazement.
+  lemma: se rendre compte
+  target: tu te rends compte ?
+  sentence: Dix ans déjà, tu te rends compte ?
+  sentenceTranslation: Ten years already, can you believe it?
+  acceptedAnswers:
+    - can you believe it
+    - do you realise?
+    - do you realise
+    - do you realize?
+    - do you realize
+    - can you imagine?
+    - can you imagine
+  grammarTags:
+    - question
+    - informal
+- id: french-b1-302
+  level: B1
+  frequencyRank: 302
+  situation: connectors
+  cardType: production
+  prompt: to begin with
+  answer: pour commencer
+  explanation: Good for opening a talk or a list of points.
+  lemma: pour commencer
+  target: pour commencer
+  sentence: Pour commencer, je voudrais vous remercier.
+  sentenceTranslation: To begin with, I would like to thank you.
+  acceptedAnswers:
+    - tout d'abord
+    - d'abord
+    - premièrement
+  grammarTags:
+    - expression
+- id: french-b1-303
+  level: B1
+  frequencyRank: 303
+  situation: opinions
+  cardType: production
+  prompt: there is nothing I can do about it
+  answer: je n'y peux rien
+  explanation: Y refers to the situation.
+  lemma: je n'y peux rien
+  target: je n'y peux rien
+  sentence: Le vol est annulé, je n'y peux rien.
+  sentenceTranslation: The flight is cancelled, there is nothing I can do about it.
+  acceptedAnswers:
+    - j'y peux rien
+    - je ne peux rien y faire
+  grammarTags:
+    - expression
+- id: french-b1-304
+  level: B1
+  frequencyRank: 304
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je ne pense pas qu'il ___ un jour.
+  answer: revienne
+  explanation: After je ne pense pas que, the subjunctive is standard.
+  lemma: revenir
+  target: revienne
+  sentence: Je ne pense pas qu'il revienne un jour.
+  sentenceTranslation: I don't think he'll ever come back.
+  hint: (come back, subjunctive)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-305
+  level: B1
+  frequencyRank: 305
+  situation: work-study
+  cardType: production
+  prompt: she was laid off
+  answer: elle s'est fait licencier
+  explanation: Se faire plus an infinitive often replaces the passive in speech.
+  lemma: licencier
+  target: elle s'est fait licencier
+  sentence: En mars, elle s'est fait licencier.
+  sentenceTranslation: In March, she was laid off.
+  acceptedAnswers:
+    - elle a été licenciée
+    - elle s'est fait virer
+  grammarTags:
+    - expression
+- id: french-b1-306
+  level: B1
+  frequencyRank: 306
+  situation: connectors
+  cardType: recognition
+  prompt: par conséquent
+  answer: consequently
+  explanation: Formal. In speech use donc or du coup.
+  lemma: par conséquent
+  target: par conséquent
+  sentence: Il a menti. Par conséquent, il est renvoyé.
+  sentenceTranslation: He lied. Consequently, he is dismissed.
+  acceptedAnswers:
+    - therefore
+    - as a result
+  grammarTags:
+    - adverb
+- id: french-b1-307
+  level: B1
+  frequencyRank: 307
+  situation: opinions
+  cardType: recognition
+  prompt: ça laisse à désirer
+  answer: it leaves something to be desired
+  explanation: A polite but clear criticism.
+  lemma: ça laisse à désirer
+  target: ça laisse à désirer
+  sentence: Le service, franchement, ça laisse à désirer.
+  sentenceTranslation: The service, honestly, leaves something to be desired.
+  acceptedAnswers:
+    - it leaves a lot to be desired
+    - it's not up to standard
+  grammarTags:
+    - expression
+- id: french-b1-308
+  level: B1
+  frequencyRank: 308
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tu ___ me prévenir !
+  answer: aurais pu
+  explanation: A common way to reproach someone.
+  lemma: pouvoir (conditionnel passé)
+  target: aurais pu
+  sentence: Tu aurais pu me prévenir !
+  sentenceTranslation: You could have warned me!
+  hint: (could have, tu form)
+  grammarTags:
+    - verb
+    - conditional-past
+- id: french-b1-309
+  level: B1
+  frequencyRank: 309
+  situation: work-study
+  cardType: production
+  prompt: research
+  answer: la recherche
+  explanation: Faire des recherches means to do some research.
+  lemma: recherche
+  target: la recherche
+  sentence: La recherche coûte très cher.
+  sentenceTranslation: Research is very expensive.
+  acceptedAnswers:
+    - les recherches
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-310
+  level: B1
+  frequencyRank: 310
+  situation: connectors
+  cardType: recognition
+  prompt: histoire de rire
+  answer: just for a laugh
+  explanation: Histoire de plus an infinitive means just to do something.
+  lemma: histoire de
+  target: histoire de rire
+  sentence: Il a dit ça histoire de rire.
+  sentenceTranslation: He said that just for a laugh.
+  acceptedAnswers:
+    - just for fun
+    - for a laugh
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-311
+  level: B1
+  frequencyRank: 311
+  situation: daily-routine
+  cardType: cloze
+  prompt: J'___ de venir, alors je suis venu.
+  answer: avais promis
+  explanation: The participle promis follows mis.
+  lemma: promettre
+  target: avais promis
+  sentence: J'avais promis de venir, alors je suis venu.
+  sentenceTranslation: I had promised to come, so I came.
+  hint: (had promised, je form)
+  grammarTags:
+    - verb
+    - plus-que-parfait
+- id: french-b1-312
+  level: B1
+  frequencyRank: 312
+  situation: opinions
+  cardType: recognition
+  prompt: prendre au sérieux
+  answer: to take seriously
+  explanation: The object can be a person or a thing.
+  lemma: prendre au sérieux
+  target: prendre au sérieux
+  sentence: Il faut prendre au sérieux cette menace.
+  sentenceTranslation: We must take this threat seriously.
+  acceptedAnswers:
+    - take seriously
+  grammarTags:
+    - expression
+- id: french-b1-313
+  level: B1
+  frequencyRank: 313
+  situation: work-study
+  cardType: recognition
+  prompt: faire ses preuves
+  answer: to prove oneself
+  explanation: Ses changes with the person, so je fais mes preuves.
+  lemma: faire ses preuves
+  target: faire ses preuves
+  sentence: Au début, il faut faire ses preuves.
+  sentenceTranslation: At the start, you have to prove yourself.
+  acceptedAnswers:
+    - to prove yourself
+    - prove oneself
+    - prove yourself
+  grammarTags:
+    - expression
+- id: french-b1-314
+  level: B1
+  frequencyRank: 314
+  situation: daily-routine
+  cardType: cloze
+  prompt: Hier, on ___ ta prof au marché.
+  answer: a croisé
+  explanation: Croiser is to pass or meet by chance.
+  lemma: croiser
+  target: a croisé
+  sentence: Hier, on a croisé ta prof au marché.
+  sentenceTranslation: Yesterday we bumped into your teacher at the market.
+  acceptedAnswers:
+    - a rencontré
+    - a vu
+  hint: (bumped into, on form)
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-315
+  level: B1
+  frequencyRank: 315
+  situation: connectors
+  cardType: production
+  prompt: on the contrary
+  answer: au contraire
+  explanation: Contradicts what was just said. For a simple contrast use par contre.
+  lemma: au contraire
+  target: au contraire
+  sentence: Fâché ? Au contraire, je suis ravi.
+  sentenceTranslation: Angry? On the contrary, I'm delighted.
+  acceptedAnswers:
+    - bien au contraire
+  grammarTags:
+    - expression
+- id: french-b1-316
+  level: B1
+  frequencyRank: 316
+  situation: health-help
+  cardType: production
+  prompt: tooth decay
+  answer: la carie
+  explanation: Avoir une carie means to have a cavity.
+  lemma: carie
+  target: la carie
+  sentence: La carie touche beaucoup d'enfants.
+  sentenceTranslation: Tooth decay affects a lot of children.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+  acceptedAnswers:
+    - la carie dentaire
+    - les caries
+- id: french-b1-317
+  level: B1
+  frequencyRank: 317
+  situation: opinions
+  cardType: production
+  prompt: it scares me
+  answer: ça me fait peur
+  explanation: Faire peur à means to frighten.
+  lemma: ça me fait peur
+  target: ça me fait peur
+  sentence: Conduire la nuit, ça me fait peur.
+  sentenceTranslation: Driving at night, it scares me.
+  acceptedAnswers:
+    - cela me fait peur
+    - ça m'effraie
+  grammarTags:
+    - expression
+- id: french-b1-318
+  level: B1
+  frequencyRank: 318
+  situation: health-help
+  cardType: production
+  prompt: get well soon!
+  answer: bon rétablissement !
+  explanation: Written on cards and said to anyone who is ill.
+  lemma: rétablissement
+  target: bon rétablissement !
+  sentence: Repose-toi, et bon rétablissement !
+  sentenceTranslation: Get some rest, and get well soon!
+  acceptedAnswers:
+    - bon rétablissement
+    - remets-toi vite !
+    - remets-toi vite
+    - remettez-vous vite !
+    - remettez-vous vite
+    - prompt rétablissement !
+    - prompt rétablissement
+    - soigne-toi bien !
+    - soigne-toi bien
+  grammarTags:
+    - expression
+- id: french-b1-319
+  level: B1
+  frequencyRank: 319
+  situation: travel
+  cardType: production
+  prompt: the landscape
+  answer: le paysage
+  explanation: Pronounced pay-ee-zazh.
+  lemma: paysage
+  target: le paysage
+  sentence: Le paysage change après chaque virage.
+  sentenceTranslation: The landscape changes after every bend.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-320
+  level: B1
+  frequencyRank: 320
+  situation: daily-routine
+  cardType: cloze
+  prompt: Cette maison ___ à ma tante.
+  answer: appartient
+  explanation: Always followed by à. In speech, être à is more common.
+  lemma: appartenir
+  target: appartient
+  sentence: Cette maison appartient à ma tante.
+  sentenceTranslation: This house belongs to my aunt.
+  acceptedAnswers:
+    - est
+  hint: (belongs)
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-321
+  level: B1
+  frequencyRank: 321
+  situation: travel
+  cardType: production
+  prompt: the boarding pass
+  answer: la carte d'embarquement
+  explanation: Embarquer means to board.
+  lemma: carte d'embarquement
+  target: la carte d'embarquement
+  sentence: La carte d'embarquement est sur mon téléphone.
+  sentenceTranslation: The boarding pass is on my phone.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-322
+  level: B1
+  frequencyRank: 322
+  situation: work-study
+  cardType: recognition
+  prompt: le chef d'entreprise
+  answer: the company director
+  explanation: Chef means head or boss in general, not only a cook.
+  lemma: chef d'entreprise
+  target: le chef d'entreprise
+  sentence: Le chef d'entreprise a refusé l'offre.
+  sentenceTranslation: The company director turned down the offer.
+  acceptedAnswers:
+    - the business owner
+    - the head of the company
+    - the entrepreneur
+    - company director
+    - business owner
+    - head of the company
+    - entrepreneur
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-323
+  level: B1
+  frequencyRank: 323
+  situation: health-help
+  cardType: production
+  prompt: I burnt my hand
+  answer: je me suis brûlé la main
+  explanation: The participle does not agree when a body part follows, even for a woman.
+  lemma: je me suis brûlé la main
+  target: je me suis brûlé la main
+  sentence: Aïe, je me suis brûlé la main !
+  sentenceTranslation: Ouch, I burnt my hand!
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive
+- id: french-b1-324
+  level: B1
+  frequencyRank: 324
+  situation: shopping
+  cardType: production
+  prompt: renting
+  answer: la location
+  explanation: A false friend. A location is un endroit or un lieu.
+  lemma: location
+  target: la location
+  sentence: La location coûte moins cher que l'achat.
+  sentenceTranslation: Renting costs less than buying.
+  hint: (as opposed to buying)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-325
+  level: B1
+  frequencyRank: 325
+  situation: travel
+  cardType: production
+  prompt: I have already been there
+  answer: j'y suis déjà allé
+  explanation: Y replaces the place. A woman writes allée.
+  lemma: j'y suis déjà allé
+  target: j'y suis déjà allé
+  sentence: Rome ? Oui, j'y suis déjà allé.
+  sentenceTranslation: Rome? Yes, I have already been there.
+  acceptedAnswers:
+    - j'y suis déjà allée
+    - j'y ai déjà été
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-326
+  level: B1
+  frequencyRank: 326
+  situation: food-dining
+  cardType: production
+  prompt: the wine list
+  answer: la carte des vins
+  explanation: In a French restaurant la carte is the menu and le menu is a set meal.
+  lemma: la carte des vins
+  target: la carte des vins
+  sentence: Pourriez-vous m'apporter la carte des vins ?
+  sentenceTranslation: Could you bring me the wine list?
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-327
+  level: B1
+  frequencyRank: 327
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___, je veux être seul !
+  answer: Va-t'en
+  explanation: From s'en aller. With vous it is allez-vous-en.
+  lemma: s'en aller
+  target: Va-t'en
+  sentence: Va-t'en, je veux être seul !
+  sentenceTranslation: Go away, I want to be alone!
+  acceptedAnswers:
+    - Pars
+  hint: (go away, tu command)
+  grammarTags:
+    - verb
+    - imperative
+    - reflexive
+- id: french-b1-328
+  level: B1
+  frequencyRank: 328
+  situation: connectors
+  cardType: cloze
+  prompt: J'ai fermé la porte ___ le chat ne sorte pas.
+  answer: pour que
+  explanation: It takes the subjunctive.
+  lemma: pour que
+  target: pour que
+  sentence: J'ai fermé la porte pour que le chat ne sorte pas.
+  sentenceTranslation: I closed the door so that the cat doesn't get out.
+  acceptedAnswers:
+    - afin que
+  hint: (so that)
+  grammarTags:
+    - conjunction
+    - subjunctive
+- id: french-b1-329
+  level: B1
+  frequencyRank: 329
+  situation: opinions
+  cardType: recognition
+  prompt: remettre en question
+  answer: to call into question
+  explanation: Se remettre en question means to examine your own behaviour.
+  lemma: remettre en question
+  target: remettre en question
+  sentence: Il faut remettre en question nos habitudes.
+  sentenceTranslation: We need to question our habits.
+  acceptedAnswers:
+    - to question
+    - to challenge
+    - call into question
+    - challenge
+  grammarTags:
+    - expression
+- id: french-b1-330
+  level: B1
+  frequencyRank: 330
+  situation: work-study
+  cardType: recognition
+  prompt: la lettre de motivation
+  answer: the cover letter
+  explanation: Sent with un CV when applying for a job.
+  lemma: lettre de motivation
+  target: la lettre de motivation
+  sentence: La lettre de motivation tient sur une page.
+  sentenceTranslation: The cover letter fits on one page.
+  acceptedAnswers:
+    - the covering letter
+    - cover letter
+    - covering letter
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-331
+  level: B1
+  frequencyRank: 331
+  situation: shopping
+  cardType: production
+  prompt: I would like to make a complaint
+  answer: je voudrais faire une réclamation
+  explanation: Une réclamation is a formal complaint to a business.
+  lemma: je voudrais faire une réclamation
+  target: je voudrais faire une réclamation
+  sentence: Bonjour, je voudrais faire une réclamation.
+  sentenceTranslation: Hello, I would like to make a complaint.
+  acceptedAnswers:
+    - j'aimerais faire une réclamation
+    - je souhaite faire une réclamation
+    - je voudrais porter réclamation
+  hint: (formal, in a shop)
+  grammarTags:
+    - expression
+    - formal
+- id: french-b1-332
+  level: B1
+  frequencyRank: 332
+  situation: time-numbers
+  cardType: production
+  prompt: the decade
+  answer: la décennie
+  explanation: Une décade in careful French is ten days.
+  lemma: décennie
+  target: la décennie
+  sentence: La décennie a été difficile pour lui.
+  sentenceTranslation: The decade was difficult for him.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-333
+  level: B1
+  frequencyRank: 333
+  situation: daily-routine
+  cardType: cloze
+  prompt: Garde ce livre, tu ___ rendras plus tard.
+  answer: me le
+  explanation: Me, te, nous and vous come before le, la, les.
+  lemma: me le
+  target: me le
+  sentence: Garde ce livre, tu me le rendras plus tard.
+  sentenceTranslation: Keep this book, you'll give it back to me later.
+  hint: (it to me, both pronouns)
+  grammarTags:
+    - pronoun
+    - object
+- id: french-b1-334
+  level: B1
+  frequencyRank: 334
+  situation: health-help
+  cardType: recognition
+  prompt: je suis à bout
+  answer: I'm at the end of my tether
+  explanation: For patience or energy that has run out.
+  lemma: être à bout
+  target: je suis à bout
+  sentence: Aide-moi, je suis à bout.
+  sentenceTranslation: Help me, I'm at the end of my tether.
+  acceptedAnswers:
+    - I'm at breaking point
+    - I'm at the end of my rope
+    - I can't take any more
+  grammarTags:
+    - expression
+- id: french-b1-335
+  level: B1
+  frequencyRank: 335
+  situation: opinions
+  cardType: cloze
+  prompt: Je souhaite que tout le monde ___ content.
+  answer: soit
+  explanation: Souhaiter que takes the subjunctive, but espérer que does not.
+  lemma: souhaiter
+  target: soit
+  sentence: Je souhaite que tout le monde soit content.
+  sentenceTranslation: I want everyone to be happy.
+  hint: (be, in the subjunctive)
+  grammarTags:
+    - verb
+    - subjunctive
+- id: french-b1-336
+  level: B1
+  frequencyRank: 336
+  situation: connectors
+  cardType: cloze
+  prompt: Il est parti ___ je le voie.
+  answer: sans que
+  explanation: Use it when the two subjects differ. It takes the subjunctive.
+  lemma: sans que
+  target: sans que
+  sentence: Il est parti sans que je le voie.
+  sentenceTranslation: He left without me seeing him.
+  hint: (without, plus clause)
+  grammarTags:
+    - conjunction
+    - subjunctive
+- id: french-b1-337
+  level: B1
+  frequencyRank: 337
+  situation: food-dining
+  cardType: production
+  prompt: it needs more salt
+  answer: ça manque de sel
+  explanation: Manquer de means to lack something.
+  lemma: ça manque de sel
+  target: ça manque de sel
+  sentence: C'est bon, mais ça manque de sel.
+  sentenceTranslation: It's good, but it needs more salt.
+  acceptedAnswers:
+    - il manque du sel
+    - ça a besoin de sel
+    - il faut plus de sel
+  grammarTags:
+    - expression
+- id: french-b1-338
+  level: B1
+  frequencyRank: 338
+  situation: daily-routine
+  cardType: recognition
+  prompt: il fait la tête
+  answer: he's sulking
+  explanation: Bouder is the single verb for to sulk.
+  lemma: faire la tête
+  target: il fait la tête
+  sentence: Depuis ce matin, il fait la tête.
+  sentenceTranslation: He's been sulking since this morning.
+  acceptedAnswers:
+    - he is sulking
+    - he's in a mood
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-339
+  level: B1
+  frequencyRank: 339
+  situation: work-study
+  cardType: recognition
+  prompt: avoir le bac
+  answer: to have passed the baccalaureate
+  explanation: Le bac is the exam at the end of secondary school.
+  lemma: bac
+  target: avoir le bac
+  sentence: Il faut avoir le bac pour s'inscrire.
+  sentenceTranslation: You need the baccalaureate to enrol.
+  acceptedAnswers:
+    - to have the baccalaureate
+    - to have a high school diploma
+    - to pass the baccalaureate
+    - have passed the baccalaureate
+    - have the baccalaureate
+    - have a high school diploma
+    - pass the baccalaureate
+  grammarTags:
+    - expression
+- id: french-b1-340
+  level: B1
+  frequencyRank: 340
+  situation: travel
+  cardType: recognition
+  prompt: hors saison
+  answer: off-season
+  explanation: Hors means outside of. The opposite is en haute saison.
+  lemma: hors saison
+  target: hors saison
+  sentence: C'est moins cher de partir hors saison.
+  sentenceTranslation: It's cheaper to go off-season.
+  acceptedAnswers:
+    - out of season
+    - in the low season
+  grammarTags:
+    - expression
+- id: french-b1-341
+  level: B1
+  frequencyRank: 341
+  situation: opinions
+  cardType: cloze
+  prompt: J'___ qu'il a le droit de savoir.
+  answer: estime
+  explanation: A more formal alternative to penser.
+  lemma: estimer
+  target: estime
+  sentence: J'estime qu'il a le droit de savoir.
+  sentenceTranslation: I consider that he has the right to know.
+  hint: (consider, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-b1-342
+  level: B1
+  frequencyRank: 342
+  situation: greetings
+  cardType: production
+  prompt: make yourself at home
+  answer: fais comme chez toi
+  explanation: With vous it is faites comme chez vous.
+  lemma: faire comme chez soi
+  target: fais comme chez toi
+  sentence: Entre et fais comme chez toi !
+  sentenceTranslation: Come in and make yourself at home!
+  acceptedAnswers:
+    - mets-toi à l'aise
+  hint: (informal)
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-343
+  level: B1
+  frequencyRank: 343
+  situation: daily-routine
+  cardType: cloze
+  prompt: Si tu as froid, tu ___ fermer la fenêtre.
+  answer: n'as qu'à
+  explanation: Ne and que mean only here. The tone can sound impatient.
+  lemma: n'avoir qu'à
+  target: n'as qu'à
+  sentence: Si tu as froid, tu n'as qu'à fermer la fenêtre.
+  sentenceTranslation: If you're cold, just close the window.
+  hint: (only have to)
+  grammarTags:
+    - expression
+- id: french-b1-344
+  level: B1
+  frequencyRank: 344
+  situation: connectors
+  cardType: cloze
+  prompt: C'est une idée ___ je n'avais pas pensé.
+  answer: à laquelle
+  explanation: Penser à needs à before the relative pronoun.
+  lemma: à laquelle
+  target: à laquelle
+  sentence: C'est une idée à laquelle je n'avais pas pensé.
+  sentenceTranslation: It's an idea I hadn't thought of.
+  hint: (which, feminine after à)
+  grammarTags:
+    - pronoun
+    - relative
+    - feminine
+- id: french-b1-345
+  level: B1
+  frequencyRank: 345
+  situation: health-help
+  cardType: recognition
+  prompt: elle est tombée malade
+  answer: she fell ill
+  explanation: Tomber also gives tomber amoureux and tomber en panne.
+  lemma: tomber malade
+  target: elle est tombée malade
+  sentence: Pendant le voyage, elle est tombée malade.
+  sentenceTranslation: During the trip, she fell ill.
+  acceptedAnswers:
+    - she got sick
+    - she became ill
+    - she got ill
+    - she fell sick
+  grammarTags:
+    - expression
+- id: french-b1-346
+  level: B1
+  frequencyRank: 346
+  situation: work-study
+  cardType: cloze
+  prompt: J'___ de travailler à Berlin.
+  answer: ai eu l'occasion
+  explanation: A chance to do something is une occasion, not une chance.
+  lemma: avoir l'occasion
+  target: ai eu l'occasion
+  sentence: J'ai eu l'occasion de travailler à Berlin.
+  sentenceTranslation: I had the chance to work in Berlin.
+  acceptedAnswers:
+    - ai eu la chance
+    - ai eu l'opportunité
+  hint: (had the chance, je form)
+  grammarTags:
+    - expression
+- id: french-b1-347
+  level: B1
+  frequencyRank: 347
+  situation: travel
+  cardType: recognition
+  prompt: l'autoroute
+  answer: the motorway
+  explanation: Feminine like la route.
+  lemma: autoroute
+  target: l'autoroute
+  sentence: L'autoroute est fermée à cause du verglas.
+  sentenceTranslation: The motorway is closed because of black ice.
+  acceptedAnswers:
+    - the highway
+    - the freeway
+    - motorway
+    - highway
+    - freeway
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-348
+  level: B1
+  frequencyRank: 348
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je n'ai ___ dix minutes pour manger.
+  answer: que
+  explanation: Ne and que around the verb mean only. It is not a negative.
+  lemma: ne que
+  target: que
+  sentence: Je n'ai que dix minutes pour manger.
+  sentenceTranslation: I only have ten minutes to eat.
+  hint: (only)
+  grammarTags:
+    - adverb
+- id: french-b1-349
+  level: B1
+  frequencyRank: 349
+  situation: opinions
+  cardType: cloze
+  prompt: Peu ___ le prix, je le veux.
+  answer: importe
+  explanation: Peu importe can stand alone as an answer.
+  lemma: peu importe
+  target: importe
+  sentence: Peu importe le prix, je le veux.
+  sentenceTranslation: The price doesn't matter, I want it.
+  hint: (matters, with peu)
+  grammarTags:
+    - expression
+- id: french-b1-350
+  level: B1
+  frequencyRank: 350
+  situation: connectors
+  cardType: cloze
+  prompt: C'est exactement ___ j'ai besoin.
+  answer: ce dont
+  explanation: Used with verbs and phrases that take de, like avoir besoin de.
+  lemma: ce dont
+  target: ce dont
+  sentence: C'est exactement ce dont j'ai besoin.
+  sentenceTranslation: It's exactly what I need.
+  hint: (what, with de)
+  grammarTags:
+    - pronoun
+    - relative
+- id: french-b1-351
+  level: B1
+  frequencyRank: 351
+  situation: work-study
+  cardType: cloze
+  prompt: Il faut ___ du budget.
+  answer: tenir compte
+  explanation: Followed by de. Prendre en compte takes a direct object.
+  lemma: tenir compte
+  target: tenir compte
+  sentence: Il faut tenir compte du budget.
+  sentenceTranslation: You have to take the budget into account.
+  hint: (take into account)
+  grammarTags:
+    - expression
+- id: french-b1-352
+  level: B1
+  frequencyRank: 352
+  situation: daily-routine
+  cardType: recognition
+  prompt: on a l'embarras du choix
+  answer: we're spoilt for choice
+  explanation: Used when there are many good options.
+  lemma: avoir l'embarras du choix
+  target: on a l'embarras du choix
+  sentence: Ici, on a l'embarras du choix.
+  sentenceTranslation: Here we're spoilt for choice.
+  acceptedAnswers:
+    - we are spoilt for choice
+    - we're spoiled for choice
+    - we are spoiled for choice
+  grammarTags:
+    - expression
+- id: french-b1-353
+  level: B1
+  frequencyRank: 353
+  situation: shopping
+  cardType: recognition
+  prompt: se faire livrer
+  answer: to have something delivered
+  explanation: Se faire plus an infinitive means someone does it for you.
+  lemma: se faire livrer
+  target: se faire livrer
+  sentence: C'est pratique de se faire livrer à domicile.
+  sentenceTranslation: It's convenient to have things delivered to your home.
+  acceptedAnswers:
+    - to get a delivery
+    - to get something delivered
+    - have something delivered
+    - get a delivery
+    - get something delivered
+  grammarTags:
+    - expression
+- id: french-b1-354
+  level: B1
+  frequencyRank: 354
+  situation: health-help
+  cardType: cloze
+  prompt: Le médecin l'___ avec patience.
+  answer: a soigné
+  explanation: Soigner is medical care. Traiter is used for the illness itself.
+  lemma: soigner
+  target: a soigné
+  sentence: Le médecin l'a soigné avec patience.
+  sentenceTranslation: The doctor treated him patiently.
+  acceptedAnswers:
+    - a traité
+  hint: (treated)
+  grammarTags:
+    - verb
+    - passé-composé
+- id: french-b1-355
+  level: B1
+  frequencyRank: 355
+  situation: opinions
+  cardType: cloze
+  prompt: Ils sont ___ à cette réforme.
+  answer: opposés
+  explanation: Followed by à. Contre is the simpler option.
+  lemma: s'opposer
+  target: opposés
+  sentence: Ils sont opposés à cette réforme.
+  sentenceTranslation: They're opposed to this reform.
+  acceptedAnswers:
+    - hostiles
+  hint: (opposed to, plural)
+  grammarTags:
+    - adjective
+    - masculine
+    - plural
+- id: french-b1-356
+  level: B1
+  frequencyRank: 356
+  situation: time-numbers
+  cardType: cloze
+  prompt: Rends-moi le livre vendredi ___.
+  answer: au plus tard
+  explanation: The opposite is au plus tôt, at the earliest.
+  lemma: au plus tard
+  target: au plus tard
+  sentence: Rends-moi le livre vendredi au plus tard.
+  sentenceTranslation: Give me the book back by Friday at the latest.
+  hint: (at the latest)
+  grammarTags:
+    - expression
+- id: french-b1-357
+  level: B1
+  frequencyRank: 357
+  situation: travel
+  cardType: recognition
+  prompt: incontournable
+  answer: not to be missed
+  explanation: Literally impossible to go around.
+  lemma: incontournable
+  target: incontournable
+  sentence: Ce musée est vraiment incontournable.
+  sentenceTranslation: This museum is really not to be missed.
+  acceptedAnswers:
+    - unmissable
+    - must-see
+    - a must
+    - essential
+    - must
+  grammarTags:
+    - adjective
+    - singular
+- id: french-b1-358
+  level: B1
+  frequencyRank: 358
+  situation: food-dining
+  cardType: recognition
+  prompt: à volonté
+  answer: as much as you like
+  explanation: Un buffet à volonté is an all-you-can-eat buffet.
+  lemma: à volonté
+  target: à volonté
+  sentence: Le pain est à volonté ici.
+  sentenceTranslation: You can have as much bread as you like here.
+  acceptedAnswers:
+    - unlimited
+    - all you can eat
+  grammarTags:
+    - expression
+- id: french-b1-359
+  level: B1
+  frequencyRank: 359
+  situation: daily-routine
+  cardType: recognition
+  prompt: ça me change les idées
+  answer: it takes my mind off things
+  explanation: Se changer les idées means to do something to clear your head.
+  lemma: changer les idées
+  target: ça me change les idées
+  sentence: Je cours le soir, ça me change les idées.
+  sentenceTranslation: I run in the evening, it takes my mind off things.
+  acceptedAnswers:
+    - it clears my head
+    - it helps me think about something else
+  grammarTags:
+    - expression
+- id: french-b1-360
+  level: B1
+  frequencyRank: 360
+  situation: connectors
+  cardType: cloze
+  prompt: Lis un magazine ___.
+  answer: en attendant
+  explanation: Add de plus an infinitive for while waiting to do something.
+  lemma: en attendant
+  target: en attendant
+  sentence: Lis un magazine en attendant.
+  sentenceTranslation: Read a magazine in the meantime.
+  hint: (in the meantime)
+  grammarTags:
+    - adverb
+- id: french-b1-361
+  level: B1
+  frequencyRank: 361
+  situation: work-study
+  cardType: cloze
+  prompt: Nous ___ à un accord.
+  answer: sommes parvenus
+  explanation: Parvenir à takes être and means to reach or to manage.
+  lemma: parvenir
+  target: sommes parvenus
+  sentence: Nous sommes parvenus à un accord.
+  sentenceTranslation: We reached an agreement.
+  acceptedAnswers:
+    - sommes arrivés
+  hint: (reached, nous form)
+  grammarTags:
+    - verb
+    - passé-composé
+    - plural
+- id: french-b1-362
+  level: B1
+  frequencyRank: 362
+  situation: opinions
+  cardType: cloze
+  prompt: Cette photo me ___ de partir.
+  answer: donne envie
+  explanation: Donner envie à quelqu'un de plus an infinitive.
+  lemma: donner envie
+  target: donne envie
+  sentence: Cette photo me donne envie de partir.
+  sentenceTranslation: This photo makes me want to go away.
+  hint: (makes me want to)
+  grammarTags:
+    - expression
+- id: french-b1-363
+  level: B1
+  frequencyRank: 363
+  situation: daily-routine
+  cardType: recognition
+  prompt: on a fait connaissance
+  answer: we got to know each other
+  explanation: For a first meeting. Connaître is to already know someone.
+  lemma: faire connaissance
+  target: on a fait connaissance
+  sentence: On a fait connaissance pendant un stage.
+  sentenceTranslation: We got to know each other during an internship.
+  acceptedAnswers:
+    - we met
+    - we got acquainted
+  grammarTags:
+    - expression
+- id: french-b1-364
+  level: B1
+  frequencyRank: 364
+  situation: health-help
+  cardType: cloze
+  prompt: Il faut ___ ce que tu manges.
+  answer: faire attention à
+  explanation: Faire attention à ce que means to be careful about what.
+  lemma: faire attention
+  target: faire attention à
+  sentence: Il faut faire attention à ce que tu manges.
+  sentenceTranslation: You have to watch what you eat.
+  acceptedAnswers:
+    - surveiller
+  hint: (to watch, be careful about)
+  grammarTags:
+    - expression
+- id: french-b1-365
+  level: B1
+  frequencyRank: 365
+  situation: travel
+  cardType: cloze
+  prompt: Le bateau ___ vers le port.
+  answer: se dirige
+  explanation: Se diriger vers means to move in a direction.
+  lemma: se diriger
+  target: se dirige
+  sentence: Le bateau se dirige vers le port.
+  sentenceTranslation: The boat is heading towards the harbour.
+  acceptedAnswers:
+    - va
+    - avance
+  hint: (heads towards)
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-b1-366
+  level: B1
+  frequencyRank: 366
+  situation: connectors
+  cardType: recognition
+  prompt: certes
+  answer: admittedly
+  explanation: Concedes a point before a mais. Slightly formal.
+  lemma: certes
+  target: certes
+  sentence: C'est loin, certes, mais c'est magnifique.
+  sentenceTranslation: It's far, admittedly, but it's gorgeous.
+  acceptedAnswers:
+    - certainly
+    - granted
+    - "true"
+  grammarTags:
+    - adverb
+- id: french-b1-367
+  level: B1
+  frequencyRank: 367
+  situation: work-study
+  cardType: cloze
+  prompt: Je suis ___ finir ce rapport ce soir.
+  answer: censé
+  explanation: Être censé plus an infinitive takes no preposition.
+  lemma: être censé
+  target: censé
+  sentence: Je suis censé finir ce rapport ce soir.
+  sentenceTranslation: I'm supposed to finish this report tonight.
+  acceptedAnswers:
+    - supposé
+  hint: (supposed to)
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-368
+  level: B1
+  frequencyRank: 368
+  situation: daily-routine
+  cardType: production
+  prompt: I will do my best
+  answer: je ferai de mon mieux
+  explanation: Mon changes with the person, so fais de ton mieux.
+  lemma: je ferai de mon mieux
+  target: je ferai de mon mieux
+  sentence: C'est difficile, mais je ferai de mon mieux.
+  sentenceTranslation: It's hard, but I will do my best.
+  acceptedAnswers:
+    - je vais faire de mon mieux
+  grammarTags:
+    - expression
+- id: french-b1-369
+  level: B1
+  frequencyRank: 369
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ tu as compris, c'est facile.
+  answer: Une fois que
+  explanation: Followed by the indicative.
+  lemma: une fois que
+  target: Une fois que
+  sentence: Une fois que tu as compris, c'est facile.
+  sentenceTranslation: Once you've understood, it's easy.
+  acceptedAnswers:
+    - Dès que
+    - Quand
+  hint: (once, after)
+  grammarTags:
+    - conjunction
+- id: french-b1-370
+  level: B1
+  frequencyRank: 370
+  situation: opinions
+  cardType: recognition
+  prompt: je suis partagé
+  answer: I have mixed feelings
+  explanation: Literally divided. A woman writes partagée.
+  lemma: partagé
+  target: je suis partagé
+  sentence: Sur ce sujet, je suis partagé.
+  sentenceTranslation: On this subject, I have mixed feelings.
+  acceptedAnswers:
+    - I'm torn
+    - I am torn
+    - I'm in two minds
+  grammarTags:
+    - adjective
+    - masculine
+- id: french-b1-371
+  level: B1
+  frequencyRank: 371
+  situation: shopping
+  cardType: recognition
+  prompt: une bonne affaire
+  answer: a bargain
+  explanation: Affaire can also mean matter, case or business.
+  lemma: bonne affaire
+  target: une bonne affaire
+  sentence: Ce canapé d'occasion, c'est une bonne affaire.
+  sentenceTranslation: This second-hand sofa is a bargain.
+  acceptedAnswers:
+    - a good deal
+    - bargain
+    - good deal
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-372
+  level: B1
+  frequencyRank: 372
+  situation: food-dining
+  cardType: recognition
+  prompt: ça me met l'eau à la bouche
+  answer: it makes my mouth water
+  explanation: Works for food and for tempting news.
+  lemma: avoir l'eau à la bouche
+  target: ça me met l'eau à la bouche
+  sentence: Cette odeur, ça me met l'eau à la bouche.
+  sentenceTranslation: That smell makes my mouth water.
+  acceptedAnswers:
+    - that makes my mouth water
+  grammarTags:
+    - expression
+- id: french-b1-373
+  level: B1
+  frequencyRank: 373
+  situation: daily-routine
+  cardType: production
+  prompt: I didn't know what to say
+  answer: je ne savais pas quoi dire
+  explanation: Quoi comes before the infinitive in indirect questions.
+  lemma: je ne savais pas quoi dire
+  target: je ne savais pas quoi dire
+  sentence: Il pleurait, je ne savais pas quoi dire.
+  sentenceTranslation: He was crying, I didn't know what to say.
+  acceptedAnswers:
+    - je savais pas quoi dire
+    - je ne savais pas que dire
+  grammarTags:
+    - verb
+    - imparfait
+- id: french-b1-374
+  level: B1
+  frequencyRank: 374
+  situation: connectors
+  cardType: recognition
+  prompt: étant donné que
+  answer: given that
+  explanation: Gives a known fact as the reason.
+  lemma: étant donné que
+  target: étant donné que
+  sentence: Étant donné que tu conduis, bois de l'eau.
+  sentenceTranslation: Given that you're driving, drink water.
+  acceptedAnswers:
+    - seeing that
+    - since
+  grammarTags:
+    - conjunction
+- id: french-b1-375
+  level: B1
+  frequencyRank: 375
+  situation: work-study
+  cardType: cloze
+  prompt: Qui veut ___ de l'organisation ?
+  answer: se charger
+  explanation: Followed by de. A close synonym is s'occuper de.
+  lemma: se charger
+  target: se charger
+  sentence: Qui veut se charger de l'organisation ?
+  sentenceTranslation: Who wants to take care of the organisation?
+  acceptedAnswers:
+    - s'occuper
+  hint: (deal with, take on)
+  grammarTags:
+    - verb
+    - infinitive
+    - reflexive
+- id: french-b1-376
+  level: B1
+  frequencyRank: 376
+  situation: health-help
+  cardType: cloze
+  prompt: Venez ___ pour la prise de sang.
+  answer: à jeun
+  explanation: Jeûner is to fast. The petit-déjeuner literally breaks the fast.
+  lemma: à jeun
+  target: à jeun
+  sentence: Venez à jeun pour la prise de sang.
+  sentenceTranslation: Come on an empty stomach for the blood test.
+  hint: (on an empty stomach)
+  grammarTags:
+    - expression
+- id: french-b1-377
+  level: B1
+  frequencyRank: 377
+  situation: travel
+  cardType: cloze
+  prompt: On roulait ___ Toulouse quand il a neigé.
+  answer: vers
+  explanation: With a time, it means around.
+  lemma: vers
+  target: vers
+  sentence: On roulait vers Toulouse quand il a neigé.
+  sentenceTranslation: We were driving towards Toulouse when it snowed.
+  acceptedAnswers:
+    - en direction de
+  hint: (towards)
+  grammarTags:
+    - preposition
+- id: french-b1-378
+  level: B1
+  frequencyRank: 378
+  situation: opinions
+  cardType: recognition
+  prompt: bouleversant
+  answer: deeply moving
+  explanation: Stronger than émouvant. Bouleverser is to shake someone emotionally.
+  lemma: bouleversant
+  target: bouleversant
+  sentence: Ce témoignage est bouleversant, je pleure encore.
+  sentenceTranslation: This testimony is deeply moving, I'm still crying.
+  acceptedAnswers:
+    - very moving
+    - overwhelming
+    - upsetting
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-b1-379
+  level: B1
+  frequencyRank: 379
+  situation: daily-routine
+  cardType: production
+  prompt: there is no need
+  answer: ce n'est pas la peine
+  explanation: A polite way to turn down an offer.
+  lemma: ce n'est pas la peine
+  target: ce n'est pas la peine
+  sentence: M'accompagner ? Merci, ce n'est pas la peine.
+  sentenceTranslation: Come with me? Thanks, there is no need.
+  acceptedAnswers:
+    - c'est pas la peine
+    - pas la peine
+    - ce n'est pas nécessaire
+  grammarTags:
+    - expression
+- id: french-b1-380
+  level: B1
+  frequencyRank: 380
+  situation: greetings
+  cardType: recognition
+  prompt: à la tienne !
+  answer: cheers!
+  explanation: A toast to one friend. For a group say à la vôtre.
+  lemma: à la tienne
+  target: à la tienne !
+  sentence: Allez, bon anniversaire, à la tienne !
+  sentenceTranslation: Come on, happy birthday, cheers!
+  acceptedAnswers:
+    - cheers
+    - to your health!
+    - to your health
+    - your health!
+    - your health
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-381
+  level: B1
+  frequencyRank: 381
+  situation: connectors
+  cardType: production
+  prompt: more or less
+  answer: plus ou moins
+  explanation: The s of plus is silent, but it links as a z sound before ou.
+  lemma: plus ou moins
+  target: plus ou moins
+  sentence: J'ai plus ou moins compris la leçon.
+  sentenceTranslation: I more or less understood the lesson.
+  grammarTags:
+    - adverb
+- id: french-b1-382
+  level: B1
+  frequencyRank: 382
+  situation: work-study
+  cardType: recognition
+  prompt: faire le point
+  answer: to take stock
+  explanation: Very common in meetings and emails.
+  lemma: faire le point
+  target: faire le point
+  sentence: On se voit lundi pour faire le point.
+  sentenceTranslation: We'll meet on Monday to take stock.
+  acceptedAnswers:
+    - to review the situation
+    - to recap
+    - take stock
+    - review the situation
+    - recap
+  grammarTags:
+    - expression
+- id: french-b1-383
+  level: B1
+  frequencyRank: 383
+  situation: daily-routine
+  cardType: production
+  prompt: it slipped my mind
+  answer: ça m'est sorti de la tête
+  explanation: Literally it went out of my head.
+  lemma: sortir de la tête
+  target: ça m'est sorti de la tête
+  sentence: Ton rendez-vous ? Désolé, ça m'est sorti de la tête.
+  sentenceTranslation: Your appointment? Sorry, it slipped my mind.
+  acceptedAnswers:
+    - j'ai oublié
+    - ça m'a échappé
+    - j'ai complètement oublié
+  grammarTags:
+    - expression
+- id: french-b1-384
+  level: B1
+  frequencyRank: 384
+  situation: opinions
+  cardType: production
+  prompt: you should have told me
+  answer: tu aurais dû me le dire
+  explanation: Dire needs le for the thing said.
+  lemma: tu aurais dû me le dire
+  target: tu aurais dû me le dire
+  sentence: Je suis déçu, tu aurais dû me le dire.
+  sentenceTranslation: I'm disappointed, you should have told me.
+  acceptedAnswers:
+    - t'aurais dû me le dire
+    - tu aurais dû me dire
+  hint: (informal)
+  grammarTags:
+    - verb
+    - conditional-past
+- id: french-b1-385
+  level: B1
+  frequencyRank: 385
+  situation: health-help
+  cardType: recognition
+  prompt: le bien-être
+  answer: well-being
+  explanation: Literally being well. It has no plural.
+  lemma: bien-être
+  target: le bien-être
+  sentence: Le bien-être au travail est important.
+  sentenceTranslation: Well-being at work is important.
+  acceptedAnswers:
+    - wellbeing
+    - the well-being
+    - wellness
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-386
+  level: B1
+  frequencyRank: 386
+  situation: travel
+  cardType: cloze
+  prompt: ___ par Dijon, on évite les bouchons.
+  answer: En passant
+  explanation: The gerund can also explain how you do something.
+  lemma: passer
+  target: En passant
+  sentence: En passant par Dijon, on évite les bouchons.
+  sentenceTranslation: By going through Dijon, we avoid the traffic jams.
+  hint: (by going through)
+  grammarTags:
+    - verb
+    - gerund
+- id: french-b1-387
+  level: B1
+  frequencyRank: 387
+  situation: time-numbers
+  cardType: recognition
+  prompt: au jour le jour
+  answer: one day at a time
+  explanation: With money it means from hand to mouth.
+  lemma: au jour le jour
+  target: au jour le jour
+  sentence: Depuis l'accident, il vit au jour le jour.
+  sentenceTranslation: Since the accident, he's been living one day at a time.
+  acceptedAnswers:
+    - from day to day
+    - day by day
+    - day to day
+  grammarTags:
+    - expression
+- id: french-b1-388
+  level: B1
+  frequencyRank: 388
+  situation: daily-routine
+  cardType: production
+  prompt: can you give me a hand?
+  answer: tu peux me donner un coup de main ?
+  explanation: Un coup de main is casual help.
+  lemma: coup de main
+  target: tu peux me donner un coup de main ?
+  sentence: C'est lourd, tu peux me donner un coup de main ?
+  sentenceTranslation: It's heavy, can you give me a hand?
+  acceptedAnswers:
+    - tu peux me donner un coup de main
+    - tu peux m'aider ?
+    - tu peux m'aider
+    - peux-tu me donner un coup de main ?
+    - peux-tu me donner un coup de main
+    - tu me donnes un coup de main ?
+    - tu me donnes un coup de main
+  hint: (informal)
+  grammarTags:
+    - expression
+    - informal
+- id: french-b1-389
+  level: B1
+  frequencyRank: 389
+  situation: connectors
+  cardType: production
+  prompt: probably
+  answer: sans doute
+  explanation: A false friend. Without a doubt is sans aucun doute.
+  lemma: sans doute
+  target: sans doute
+  sentence: Il est sans doute déjà parti.
+  sentenceTranslation: He has probably already left.
+  acceptedAnswers:
+    - probablement
+    - sûrement
+  grammarTags:
+    - adverb
+- id: french-b1-390
+  level: B1
+  frequencyRank: 390
+  situation: opinions
+  cardType: production
+  prompt: I tend to agree
+  answer: je suis plutôt d'accord
+  explanation: Plutôt softens a statement. Plutôt que means rather than.
+  lemma: je suis plutôt d'accord
+  target: je suis plutôt d'accord
+  sentence: Sur ce point, je suis plutôt d'accord.
+  sentenceTranslation: On this point, I tend to agree.
+  acceptedAnswers:
+    - je suis assez d'accord
+  grammarTags:
+    - expression
+- id: french-b1-391
+  level: B1
+  frequencyRank: 391
+  situation: work-study
+  cardType: production
+  prompt: I am self-employed
+  answer: je travaille à mon compte
+  explanation: Mon changes with the person. Un freelance is also common.
+  lemma: je travaille à mon compte
+  target: je travaille à mon compte
+  sentence: Depuis un an, je travaille à mon compte.
+  sentenceTranslation: I have been self-employed for a year.
+  acceptedAnswers:
+    - je suis à mon compte
+    - je suis indépendant
+    - je suis indépendante
+    - je suis freelance
+  grammarTags:
+    - expression
+- id: french-b1-392
+  level: B1
+  frequencyRank: 392
+  situation: shopping
+  cardType: cloze
+  prompt: On ___ cent euros par mois.
+  answer: met de côté
+  explanation: Économiser is the single verb for to save money.
+  lemma: mettre de côté
+  target: met de côté
+  sentence: On met de côté cent euros par mois.
+  sentenceTranslation: We put aside a hundred euros a month.
+  acceptedAnswers:
+    - économise
+    - épargne
+  hint: (put aside, on form)
+  grammarTags:
+    - expression
+- id: french-b1-393
+  level: B1
+  frequencyRank: 393
+  situation: food-dining
+  cardType: cloze
+  prompt: Il ___ mal quand il est stressé.
+  answer: se nourrit
+  explanation: La nourriture is food in general.
+  lemma: se nourrir
+  target: se nourrit
+  sentence: Il se nourrit mal quand il est stressé.
+  sentenceTranslation: He eats badly when he is stressed.
+  acceptedAnswers:
+    - mange
+  hint: (eats, reflexive)
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-b1-394
+  level: B1
+  frequencyRank: 394
+  situation: daily-routine
+  cardType: recognition
+  prompt: débarrasser la table
+  answer: to clear the table
+  explanation: Se débarrasser de means to get rid of. To set the table is mettre la table.
+  lemma: débarrasser
+  target: débarrasser la table
+  sentence: Tu peux débarrasser la table ?
+  sentenceTranslation: Can you clear the table?
+  acceptedAnswers:
+    - clear the table
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-b1-395
+  level: B1
+  frequencyRank: 395
+  situation: health-help
+  cardType: recognition
+  prompt: les effets secondaires
+  answer: the side effects
+  explanation: Read about them on la notice, the leaflet in the box.
+  lemma: effet secondaire
+  target: les effets secondaires
+  sentence: Les effets secondaires sont assez rares.
+  sentenceTranslation: The side effects are quite rare.
+  acceptedAnswers:
+    - side effects
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: french-b1-396
+  level: B1
+  frequencyRank: 396
+  situation: travel
+  cardType: recognition
+  prompt: en cours de route
+  answer: along the way
+  explanation: It also means partway through a project.
+  lemma: en cours de route
+  target: en cours de route
+  sentence: On s'arrêtera manger en cours de route.
+  sentenceTranslation: We'll stop to eat along the way.
+  acceptedAnswers:
+    - on the way
+    - en route
+  grammarTags:
+    - expression
+- id: french-b1-397
+  level: B1
+  frequencyRank: 397
+  situation: opinions
+  cardType: production
+  prompt: the point of view
+  answer: le point de vue
+  explanation: From my point of view is de mon point de vue.
+  lemma: point de vue
+  target: le point de vue
+  sentence: Le point de vue de l'auteur est clair.
+  sentenceTranslation: The author's point of view is clear.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-b1-398
+  level: B1
+  frequencyRank: 398
+  situation: work-study
+  cardType: production
+  prompt: the scholarship
+  answer: la bourse
+  explanation: With a capital, la Bourse is the stock exchange.
+  lemma: bourse
+  target: la bourse
+  sentence: La bourse couvre les frais de logement.
+  sentenceTranslation: The scholarship covers housing costs.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-b1-399
+  level: B1
+  frequencyRank: 399
+  situation: connectors
+  cardType: recognition
+  prompt: du moins
+  answer: at least
+  explanation: Limits what was just said. For quantities use au moins.
+  lemma: du moins
+  target: du moins
+  sentence: Il est honnête, du moins je crois.
+  sentenceTranslation: He's honest, at least I think so.
+  grammarTags:
+    - adverb
+- id: french-b1-400
+  level: B1
+  frequencyRank: 400
+  situation: daily-routine
+  cardType: cloze
+  prompt: Elle ___ devant la télé.
+  answer: s'est endormie
+  explanation: Dormir is to sleep. S'endormir is to fall asleep.
+  lemma: s'endormir
+  target: s'est endormie
+  sentence: Elle s'est endormie devant la télé.
+  sentenceTranslation: She fell asleep in front of the TV.
+  acceptedAnswers:
+    - s'est assoupie
+  hint: (fell asleep, elle form)
+  grammarTags:
+    - verb
+    - passé-composé
+    - reflexive

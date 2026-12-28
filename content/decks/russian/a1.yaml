@@ -1,0 +1,5391 @@
+- id: russian-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  lemma: здравствуйте
+  target: Здравствуйте
+  prompt: здравствуйте
+  answer: hello
+  acceptedAnswers:
+    - good day
+  reading: zdrástvuyte
+  sentence: Здравствуйте, меня зовут Анна.
+  sentenceTranslation: Hello, my name is Anna.
+  grammarTags:
+    - interjection
+  explanation: Polite greeting for strangers, elders and groups. The first в is silent.
+- id: russian-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: greetings
+  cardType: cloze
+  lemma: привет
+  target: привет
+  prompt: Маша, ___! Как дела?
+  answer: привет
+  hint: (hi)
+  reading: privét
+  sentence: Маша, привет! Как дела?
+  sentenceTranslation: Masha, hi! How are things?
+  grammarTags:
+    - interjection
+  explanation: Casual greeting for friends and family. Do not use it with strangers.
+- id: russian-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: food-dining
+  cardType: recognition
+  lemma: спасибо
+  target: Спасибо
+  prompt: спасибо
+  answer: thank you
+  acceptedAnswers:
+    - thanks
+  reading: spasíbo
+  sentence: Спасибо, всё очень вкусно.
+  sentenceTranslation: Thank you, everything is very tasty.
+  grammarTags:
+    - interjection
+  explanation: Works in every situation, formal or informal.
+- id: russian-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: greetings
+  cardType: production
+  lemma: пожалуйста
+  target: пожалуйста
+  prompt: please
+  answer: пожалуйста
+  reading: pozháluysta
+  sentence: Дайте, пожалуйста, один билет.
+  sentenceTranslation: Please give me one ticket.
+  grammarTags:
+    - particle
+  explanation: Means both please and you're welcome. The middle syllable is swallowed in speech.
+- id: russian-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: travel
+  cardType: recognition
+  lemma: извинить
+  target: Извините
+  prompt: извините
+  answer: excuse me
+  acceptedAnswers:
+    - sorry
+    - I'm sorry
+  reading: izviníte
+  sentence: Извините, где здесь метро?
+  sentenceTranslation: Excuse me, where is the metro here?
+  grammarTags:
+    - verb
+    - perfective
+    - imperative
+    - plural
+  explanation: Polite way to stop someone or to apologise.
+- id: russian-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: connectors
+  cardType: cloze
+  lemma: нет
+  target: Нет
+  prompt: ___, спасибо, я не хочу.
+  answer: Нет
+  hint: (no)
+  reading: net
+  sentence: Нет, спасибо, я не хочу.
+  sentenceTranslation: No, thank you, I don't want to.
+  grammarTags:
+    - particle
+  explanation: Short answer no. It also means there is not when followed by the genitive.
+- id: russian-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: connectors
+  cardType: recognition
+  lemma: да
+  target: Да
+  prompt: да
+  answer: "yes"
+  reading: da
+  sentence: Да, это мой чемодан.
+  sentenceTranslation: Yes, this is my suitcase.
+  grammarTags:
+    - particle
+  explanation: The everyday word for yes.
+- id: russian-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: greetings
+  cardType: recognition
+  lemma: меня зовут
+  target: Меня зовут
+  prompt: меня зовут
+  answer: my name is
+  acceptedAnswers:
+    - I am called
+  reading: menyá zovút
+  sentence: Меня зовут Том, а вас?
+  sentenceTranslation: My name is Tom, and yours?
+  grammarTags:
+    - phrase
+  explanation: Literally they call me. Follow it directly with your name.
+- id: russian-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: health-help
+  cardType: cloze
+  lemma: помочь
+  target: Помогите
+  prompt: ___ мне, пожалуйста, мне плохо!
+  answer: Помогите
+  hint: (help)
+  reading: pomogíte
+  sentence: Помогите мне, пожалуйста, мне плохо!
+  sentenceTranslation: Help me, please, I feel ill!
+  grammarTags:
+    - verb
+    - perfective
+    - imperative
+    - plural
+  explanation: Polite or plural command. Shout it alone in an emergency.
+- id: russian-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: travel
+  cardType: production
+  lemma: где туалет?
+  target: где туалет
+  prompt: where is the toilet?
+  answer: где туалет?
+  acceptedAnswers:
+    - где здесь туалет?
+    - где находится туалет?
+    - где тут туалет?
+  reading: gde tualét?
+  sentence: Извините, где туалет в кафе?
+  sentenceTranslation: Excuse me, where is the toilet in the cafe?
+  grammarTags:
+    - phrase
+  explanation: Russian has no word for is here, so где plus the noun is enough.
+- id: russian-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: connectors
+  cardType: recognition
+  lemma: я не понимаю
+  target: я не понимаю
+  prompt: я не понимаю
+  answer: I don't understand
+  acceptedAnswers:
+    - I do not understand
+  reading: ya ne ponimáyu
+  sentence: Извините, я не понимаю вас.
+  sentenceTranslation: Sorry, I don't understand you.
+  grammarTags:
+    - phrase
+  explanation: Put не directly before the verb to make it negative.
+- id: russian-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: shopping
+  cardType: cloze
+  lemma: сколько
+  target: сколько
+  prompt: Скажите, ___ это стоит?
+  answer: сколько
+  hint: (how much)
+  reading: skól’ko
+  sentence: Скажите, сколько это стоит?
+  sentenceTranslation: Tell me, how much does this cost?
+  grammarTags:
+    - adverb
+  explanation: Asks about price or quantity. Counted nouns after it take the genitive.
+- id: russian-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: connectors
+  cardType: recognition
+  lemma: вы говорите по-английски?
+  target: вы говорите по-английски
+  prompt: вы говорите по-английски?
+  answer: do you speak English?
+  reading: vy govoríte po-anglíyski?
+  sentence: Здравствуйте, вы говорите по-английски?
+  sentenceTranslation: Hello, do you speak English?
+  grammarTags:
+    - phrase
+  explanation: Languages after говорить use the по form ending in ски.
+- id: russian-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: connectors
+  cardType: production
+  lemma: я не знаю
+  target: я не знаю
+  prompt: I don't know
+  answer: я не знаю
+  acceptedAnswers:
+    - не знаю
+  reading: ya ne znáyu
+  sentence: Извините, я не знаю.
+  sentenceTranslation: Sorry, I don't know.
+  grammarTags:
+    - phrase
+  explanation: Unstressed не is pronounced quickly with a reduced vowel before the verb.
+- id: russian-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: recognition
+  lemma: до свидания
+  target: до свидания
+  prompt: до свидания
+  answer: goodbye
+  reading: do svidániya
+  sentence: Спасибо за помощь, до свидания!
+  sentenceTranslation: Thank you for the help, goodbye!
+  grammarTags:
+    - phrase
+  explanation: Neutral and polite farewell. Literally until meeting.
+- id: russian-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: connectors
+  cardType: cloze
+  lemma: повторить
+  target: повторите
+  prompt: Я не понимаю, ___, пожалуйста.
+  answer: повторите
+  hint: (repeat)
+  reading: povtoríte
+  sentence: Я не понимаю, повторите, пожалуйста.
+  sentenceTranslation: I don't understand, please repeat.
+  grammarTags:
+    - verb
+    - perfective
+    - imperative
+    - plural
+  explanation: Polite command from повторить. Useful when speech is too fast.
+- id: russian-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: connectors
+  cardType: recognition
+  lemma: говорите медленнее
+  target: говорите медленнее
+  prompt: говорите медленнее
+  answer: speak more slowly
+  acceptedAnswers:
+    - speak slower
+  reading: govoríte médlenneye
+  sentence: Пожалуйста, говорите медленнее, я туристка.
+  sentenceTranslation: Please speak more slowly, I am a tourist.
+  grammarTags:
+    - phrase
+  explanation: Медленнее is the comparative of медленно.
+- id: russian-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: greetings
+  cardType: recognition
+  lemma: доброе утро
+  target: Доброе утро
+  prompt: доброе утро
+  answer: good morning
+  reading: dóbroye útro
+  sentence: Доброе утро, вы уже завтракали?
+  sentenceTranslation: Good morning, have you had breakfast already?
+  grammarTags:
+    - phrase
+  explanation: Утро is neuter, so the adjective is доброе.
+- id: russian-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: health-help
+  cardType: cloze
+  lemma: врач
+  target: врач
+  prompt: Мне плохо, мне нужен ___.
+  answer: врач
+  acceptedAnswers:
+    - доктор
+  hint: (doctor)
+  reading: vrach
+  sentence: Мне плохо, мне нужен врач.
+  sentenceTranslation: I feel ill, I need a doctor.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Use нужен because врач is masculine. Доктор is used when addressing one.
+- id: russian-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: greetings
+  cardType: production
+  lemma: как дела?
+  target: как дела
+  prompt: how are things?
+  answer: как дела?
+  acceptedAnswers:
+    - как твои дела?
+    - как ваши дела?
+  reading: kak delá?
+  sentence: Привет, Саша, как дела?
+  sentenceTranslation: Hi, Sasha, how are things?
+  grammarTags:
+    - phrase
+  explanation: Informal question. A common reply is нормально.
+- id: russian-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: shopping
+  cardType: recognition
+  lemma: сколько это стоит?
+  target: сколько это стоит
+  prompt: сколько это стоит?
+  answer: how much does this cost?
+  acceptedAnswers:
+    - how much is this?
+    - how much does it cost?
+  reading: skól’ko éto stóit?
+  sentence: Простите, сколько это стоит?
+  sentenceTranslation: Excuse me, how much does this cost?
+  grammarTags:
+    - phrase
+  explanation: Point at the item and ask. For plural items use стоят.
+- id: russian-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: food-dining
+  cardType: cloze
+  lemma: счёт
+  target: счёт
+  prompt: Можно нам ___, пожалуйста?
+  answer: счёт
+  acceptedAnswers:
+    - счет
+  hint: (bill)
+  reading: shchót
+  sentence: Можно нам счёт, пожалуйста?
+  sentenceTranslation: Can we have the bill, please?
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: In a restaurant счёт is the bill. Stress always falls on ё.
+- id: russian-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: connectors
+  cardType: recognition
+  lemma: можно
+  target: можно
+  prompt: можно
+  answer: may I
+  acceptedAnswers:
+    - is it allowed
+    - can I
+    - it is possible
+  reading: mózhno
+  sentence: Извините, можно здесь сесть?
+  sentenceTranslation: Excuse me, may I sit here?
+  grammarTags:
+    - predicative
+  explanation: Impersonal word for permission. Add an infinitive or a noun.
+- id: russian-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: greetings
+  cardType: production
+  lemma: очень приятно
+  target: очень приятно
+  prompt: nice to meet you
+  answer: очень приятно
+  acceptedAnswers:
+    - приятно познакомиться
+    - очень приятно познакомиться
+    - рад познакомиться
+    - рада познакомиться
+  reading: óchen’ priyátno
+  sentence: Меня зовут Олег, очень приятно.
+  sentenceTranslation: My name is Oleg, nice to meet you.
+  grammarTags:
+    - phrase
+  explanation: Said when introduced. Literally very pleasant.
+- id: russian-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: food-dining
+  cardType: recognition
+  lemma: я хочу
+  target: Я хочу
+  prompt: я хочу
+  answer: I want
+  reading: ya khochú
+  sentence: Я хочу чёрный кофе.
+  sentenceTranslation: I want a black coffee.
+  grammarTags:
+    - phrase
+  explanation: Хочу changes т to ч in the singular. Add a noun or an infinitive.
+- id: russian-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: health-help
+  cardType: cloze
+  lemma: больно
+  target: больно
+  prompt: Доктор, мне очень ___.
+  answer: больно
+  hint: (painful)
+  reading: ból’no
+  sentence: Доктор, мне очень больно.
+  sentenceTranslation: Doctor, it hurts a lot.
+  grammarTags:
+    - predicative
+  explanation: Мне больно means I am in pain. The person takes the dative.
+- id: russian-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: travel
+  cardType: recognition
+  lemma: я заблудился
+  target: я заблудился
+  prompt: я заблудился
+  answer: I'm lost
+  acceptedAnswers:
+    - I am lost
+    - I got lost
+  reading: ya zabludílsya
+  sentence: Помогите, пожалуйста, я заблудился!
+  sentenceTranslation: Help me please, I'm lost!
+  grammarTags:
+    - phrase
+  explanation: Said by a man. A woman says заблудилась.
+- id: russian-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: greetings
+  cardType: recognition
+  lemma: как вас зовут?
+  target: как вас зовут
+  prompt: как вас зовут?
+  answer: what is your name?
+  acceptedAnswers:
+    - what's your name?
+  reading: kak vas zovút?
+  sentence: Добрый день, как вас зовут?
+  sentenceTranslation: Good afternoon, what is your name?
+  grammarTags:
+    - phrase
+  explanation: Formal question. With friends say как тебя зовут.
+- id: russian-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: travel
+  cardType: cloze
+  lemma: билет
+  target: билет
+  prompt: Один ___ до Москвы, пожалуйста.
+  answer: билет
+  hint: (ticket)
+  reading: bilét
+  sentence: Один билет до Москвы, пожалуйста.
+  sentenceTranslation: One ticket to Moscow, please.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: Masculine noun, so one ticket is один билет.
+- id: russian-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: connectors
+  cardType: production
+  lemma: что это?
+  target: что это
+  prompt: what is this?
+  answer: что это?
+  acceptedAnswers:
+    - что это такое?
+    - это что?
+  reading: shto éto?
+  sentence: Скажите, пожалуйста, что это?
+  sentenceTranslation: Tell me, please, what is this?
+  grammarTags:
+    - phrase
+  explanation: The ч in что is pronounced sh.
+- id: russian-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: greetings
+  cardType: recognition
+  lemma: ничего страшного
+  target: Ничего страшного
+  prompt: ничего страшного
+  answer: it's okay
+  acceptedAnswers:
+    - no problem
+    - no big deal
+    - never mind
+  reading: nichevó stráshnovo
+  sentence: Ничего страшного, я подожду.
+  sentenceTranslation: It's okay, I'll wait.
+  grammarTags:
+    - phrase
+  explanation: Friendly reply to an apology. The г in both words sounds like v.
+- id: russian-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: travel
+  cardType: cloze
+  lemma: стоять
+  target: стойте
+  prompt: Подождите, ___, это моя сумка!
+  answer: стойте
+  hint: (stop)
+  reading: stóyte
+  sentence: Подождите, стойте, это моя сумка!
+  sentenceTranslation: Wait, stop, that is my bag!
+  grammarTags:
+    - verb
+    - imperfective
+    - imperative
+    - plural
+  explanation: Command form of стоять. It means stay where you are.
+- id: russian-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: food-dining
+  cardType: recognition
+  lemma: принесите, пожалуйста
+  target: Принесите, пожалуйста
+  prompt: принесите, пожалуйста
+  answer: please bring
+  acceptedAnswers:
+    - bring me please
+  reading: prinesíte, pozháluysta
+  sentence: Принесите, пожалуйста, меню и воду.
+  sentenceTranslation: Please bring the menu and some water.
+  grammarTags:
+    - phrase
+  explanation: The usual polite way to order from a waiter.
+- id: russian-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: greetings
+  cardType: production
+  lemma: добрый вечер
+  target: Добрый вечер
+  prompt: good evening
+  answer: добрый вечер
+  reading: dóbry vécher
+  sentence: Добрый вечер, у нас столик.
+  sentenceTranslation: Good evening, we have a table booked.
+  grammarTags:
+    - phrase
+  explanation: Вечер is masculine, so the adjective is добрый.
+- id: russian-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: travel
+  cardType: recognition
+  lemma: остановите здесь
+  target: Остановите здесь
+  prompt: остановите здесь
+  answer: stop here
+  reading: ostanovíte zdes’
+  sentence: Остановите здесь, пожалуйста, спасибо.
+  sentenceTranslation: Stop here, please, thank you.
+  grammarTags:
+    - phrase
+  explanation: Say this to a taxi driver.
+- id: russian-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: connectors
+  cardType: cloze
+  lemma: значить
+  target: значит
+  prompt: Скажите, что ___ это слово?
+  answer: значит
+  hint: (means)
+  reading: znáchit
+  sentence: Скажите, что значит это слово?
+  sentenceTranslation: Tell me, what does this word mean?
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+    - singular
+  explanation: Ask что значит plus any word you do not know.
+- id: russian-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: greetings
+  cardType: recognition
+  lemma: всё хорошо
+  target: всё хорошо
+  prompt: всё хорошо
+  answer: everything is fine
+  acceptedAnswers:
+    - all is well
+    - everything is good
+  reading: vsyó khoroshó
+  sentence: Не волнуйся, всё хорошо.
+  sentenceTranslation: Don't worry, everything is fine.
+  grammarTags:
+    - phrase
+  explanation: Handy answer to как дела.
+- id: russian-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: health-help
+  cardType: recognition
+  lemma: мне плохо
+  target: Мне плохо
+  prompt: мне плохо
+  answer: I feel ill
+  acceptedAnswers:
+    - I feel bad
+    - I feel sick
+    - I feel unwell
+  reading: mne plókho
+  sentence: Мне плохо, я хочу домой.
+  sentenceTranslation: I feel ill, I want to go home.
+  grammarTags:
+    - phrase
+  explanation: Dative person plus an adverb describes how someone feels.
+- id: russian-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: greetings
+  cardType: cloze
+  lemma: пока
+  target: пока
+  prompt: Мне пора, ___, до завтра!
+  answer: пока
+  hint: (bye)
+  reading: poká
+  sentence: Мне пора, пока, до завтра!
+  sentenceTranslation: I have to go, bye, see you tomorrow!
+  grammarTags:
+    - interjection
+  explanation: Informal goodbye. The same word can also mean while.
+- id: russian-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: food-dining
+  cardType: production
+  lemma: воду без газа
+  target: воду без газа
+  prompt: water without gas
+  answer: воду без газа
+  acceptedAnswers:
+    - вода без газа
+    - негазированная вода
+    - негазированную воду
+  reading: vódu bez gáza
+  sentence: Дайте, пожалуйста, воду без газа.
+  sentenceTranslation: Give me still water, please.
+  grammarTags:
+    - phrase
+  explanation: Без takes the genitive, so газ becomes газа.
+- id: russian-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: connectors
+  cardType: recognition
+  lemma: я
+  target: Я
+  prompt: я
+  answer: I
+  reading: ya
+  sentence: Я живу в большом городе.
+  sentenceTranslation: I live in a big city.
+  grammarTags:
+    - pronoun
+  explanation: Not capitalised in the middle of a sentence.
+- id: russian-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: connectors
+  cardType: cloze
+  lemma: это
+  target: это
+  prompt: Познакомьтесь, ___ мой муж Иван.
+  answer: это
+  hint: (this is)
+  reading: éto
+  sentence: Познакомьтесь, это мой муж Иван.
+  sentenceTranslation: Let me introduce you, this is my husband Ivan.
+  grammarTags:
+    - pronoun
+  explanation: Это introduces people and things and never changes in this use.
+- id: russian-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: daily-routine
+  cardType: recognition
+  lemma: жить
+  target: живу
+  prompt: живу
+  answer: I live
+  acceptedAnswers:
+    - live
+  reading: zhivú
+  sentence: Я живу здесь пять лет.
+  sentenceTranslation: I have lived here for five years.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: Russian uses the present tense for something that is still going on.
+- id: russian-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: daily-routine
+  cardType: production
+  lemma: дом
+  target: дом
+  prompt: house
+  answer: дом
+  reading: dom
+  sentence: Это старый, но красивый дом.
+  sentenceTranslation: It is an old but beautiful house.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Means both house and home. At home is дома.
+- id: russian-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: connectors
+  cardType: recognition
+  lemma: и
+  target: и
+  prompt: и
+  answer: and
+  reading: i
+  sentence: Мы пьём чай и кофе.
+  sentenceTranslation: We drink tea and coffee.
+  grammarTags:
+    - conjunction
+  explanation: Joins similar things. Use а when you contrast them.
+- id: russian-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: time-numbers
+  cardType: cloze
+  lemma: сегодня
+  target: сегодня
+  prompt: Какой ___ день недели?
+  answer: сегодня
+  hint: (today)
+  reading: sevódnya
+  sentence: Какой сегодня день недели?
+  sentenceTranslation: What day of the week is it today?
+  grammarTags:
+    - adverb
+  explanation: The г is pronounced v.
+- id: russian-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: greetings
+  cardType: recognition
+  lemma: друг
+  target: друг
+  prompt: друг
+  answer: friend
+  reading: drug
+  sentence: Мой друг живёт в Казани.
+  sentenceTranslation: My friend lives in Kazan.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: A close friend. The irregular plural is друзья.
+- id: russian-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: opinions
+  cardType: recognition
+  lemma: хорошо
+  target: хорошо
+  prompt: хорошо
+  answer: well
+  acceptedAnswers:
+    - good
+    - fine
+  reading: khoroshó
+  sentence: Ты очень хорошо говоришь по-русски.
+  sentenceTranslation: You speak Russian very well.
+  grammarTags:
+    - adverb
+  explanation: Adverb. It also works alone as okay.
+- id: russian-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: work-study
+  cardType: cloze
+  lemma: работать
+  target: работаю
+  prompt: Я ___ в большом офисе.
+  answer: работаю
+  hint: (work)
+  reading: rabótayu
+  sentence: Я работаю в большом офисе.
+  sentenceTranslation: I work in a big office.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: First person singular of the regular verb работать.
+- id: russian-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: time-numbers
+  cardType: production
+  lemma: один
+  target: один
+  prompt: one
+  answer: один
+  reading: odín
+  sentence: У меня есть только один вопрос.
+  sentenceTranslation: I have only one question.
+  grammarTags:
+    - numeral
+  explanation: Changes with gender. Feminine is одна and neuter is одно.
+- id: russian-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: daily-routine
+  cardType: recognition
+  lemma: у меня есть
+  target: У меня есть
+  prompt: у меня есть
+  answer: I have
+  reading: u menyá yest’
+  sentence: У меня есть брат и сестра.
+  sentenceTranslation: I have a brother and a sister.
+  grammarTags:
+    - phrase
+  explanation: Literally at me there is. The thing you have stays nominative.
+- id: russian-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: food-dining
+  cardType: cloze
+  lemma: вода
+  target: воду
+  prompt: Летом я пью холодную ___.
+  answer: воду
+  hint: (water)
+  reading: vódu
+  sentence: Летом я пью холодную воду.
+  sentenceTranslation: In summer I drink cold water.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+  explanation: Вода becomes воду as a direct object, and the stress shifts.
+- id: russian-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: travel
+  cardType: recognition
+  lemma: город
+  target: город
+  prompt: город
+  answer: city
+  acceptedAnswers:
+    - town
+  reading: górod
+  sentence: Мне очень нравится этот город.
+  sentenceTranslation: I really like this city.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Used for both cities and towns. Plural is города.
+- id: russian-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: greetings
+  cardType: production
+  lemma: моя мама
+  target: Моя мама
+  prompt: my mum
+  answer: моя мама
+  acceptedAnswers:
+    - моя мать
+  reading: moyá máma
+  sentence: Моя мама работает в школе.
+  sentenceTranslation: My mum works at a school.
+  grammarTags:
+    - phrase
+  explanation: Мама is feminine, so my is моя.
+- id: russian-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: connectors
+  cardType: recognition
+  lemma: но
+  target: но
+  prompt: но
+  answer: but
+  reading: "no"
+  sentence: Квартира маленькая, но очень светлая.
+  sentenceTranslation: The flat is small but very bright.
+  grammarTags:
+    - conjunction
+  explanation: Always put a comma before но.
+- id: russian-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: shopping
+  cardType: cloze
+  lemma: много
+  target: много
+  prompt: В этом магазине ___ людей.
+  answer: много
+  hint: (a lot of)
+  reading: mnógo
+  sentence: В этом магазине много людей.
+  sentenceTranslation: There are a lot of people in this shop.
+  grammarTags:
+    - adverb
+  explanation: Follow it with the genitive.
+- id: russian-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: time-numbers
+  cardType: recognition
+  lemma: два
+  target: два
+  prompt: два
+  answer: two
+  reading: dva
+  sentence: Мы ждём уже два часа.
+  sentenceTranslation: We have been waiting for two hours already.
+  grammarTags:
+    - numeral
+  explanation: Two takes the genitive singular. Use две with feminine nouns.
+- id: russian-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: daily-routine
+  cardType: recognition
+  lemma: сейчас
+  target: сейчас
+  prompt: сейчас
+  answer: now
+  acceptedAnswers:
+    - right now
+  reading: seychás
+  sentence: Папа сейчас на кухне.
+  sentenceTranslation: Dad is in the kitchen now.
+  grammarTags:
+    - adverb
+  explanation: In fast speech it sounds like shchas.
+- id: russian-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: opinions
+  cardType: cloze
+  lemma: нравиться
+  target: нравится
+  prompt: Мне ___ этот старый парк.
+  answer: нравится
+  hint: (like)
+  reading: nrávitsa
+  sentence: Мне нравится этот старый парк.
+  sentenceTranslation: I like this old park.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+    - singular
+  explanation: The thing liked is the subject and the person is in the dative.
+- id: russian-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: food-dining
+  cardType: production
+  lemma: хлеб
+  target: хлеб
+  prompt: bread
+  answer: хлеб
+  reading: khleb
+  sentence: На столе лежит свежий хлеб.
+  sentenceTranslation: There is fresh bread on the table.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: The final б is pronounced p.
+- id: russian-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: connectors
+  cardType: recognition
+  lemma: что
+  target: Что
+  prompt: что
+  answer: what
+  acceptedAnswers:
+    - that
+  reading: shto
+  sentence: Что ты делаешь сегодня вечером?
+  sentenceTranslation: What are you doing this evening?
+  grammarTags:
+    - pronoun
+  explanation: Pronounced shto. It also joins clauses as that.
+- id: russian-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: travel
+  cardType: cloze
+  lemma: куда
+  target: куда
+  prompt: Скажи, ___ ты идёшь?
+  answer: куда
+  hint: (where to)
+  reading: kudá
+  sentence: Скажи, куда ты идёшь?
+  sentenceTranslation: Tell me, where are you going?
+  grammarTags:
+    - adverb
+  explanation: Asks about direction. Где asks about location.
+- id: russian-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: greetings
+  cardType: recognition
+  lemma: как
+  target: Как
+  prompt: как
+  answer: how
+  reading: kak
+  sentence: Как вы сегодня себя чувствуете?
+  sentenceTranslation: How are you feeling today?
+  grammarTags:
+    - adverb
+  explanation: Also used to compare things, like as in English.
+- id: russian-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: connectors
+  cardType: production
+  lemma: кто
+  target: Кто
+  prompt: who
+  answer: кто
+  reading: kto
+  sentence: Кто этот высокий человек?
+  sentenceTranslation: Who is that tall man?
+  grammarTags:
+    - pronoun
+  explanation: Asks about people and animals. Takes masculine singular verbs.
+- id: russian-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: time-numbers
+  cardType: recognition
+  lemma: время
+  target: время
+  prompt: время
+  answer: time
+  reading: vrémya
+  sentence: У нас есть время на кофе.
+  sentenceTranslation: We have time for a coffee.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+  explanation: A neuter noun despite ending in мя. Genitive is времени.
+- id: russian-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: daily-routine
+  cardType: cloze
+  lemma: идти
+  target: иду
+  prompt: Пока, я уже ___ домой.
+  answer: иду
+  hint: (am going, on foot)
+  reading: idú
+  sentence: Пока, я уже иду домой.
+  sentenceTranslation: Bye, I'm going home now.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: Going on foot, one way, right now.
+- id: russian-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: work-study
+  cardType: recognition
+  lemma: школа
+  target: школа
+  prompt: школа
+  answer: school
+  reading: shkóla
+  sentence: Новая школа находится рядом с парком.
+  sentenceTranslation: The new school is next to the park.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: For children only. University is университет.
+- id: russian-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: opinions
+  cardType: recognition
+  lemma: большой
+  target: большой
+  prompt: большой
+  answer: big
+  acceptedAnswers:
+    - large
+  reading: bol’shóy
+  sentence: У них большой дом за городом.
+  sentenceTranslation: They have a big house out of town.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+    - nominative
+  explanation: Masculine form. The stress is always on the ending.
+- id: russian-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: health-help
+  cardType: cloze
+  lemma: нужный
+  target: нужна
+  prompt: Мне срочно ___ твоя помощь.
+  answer: нужна
+  hint: (need)
+  reading: nuzhná
+  sentence: Мне срочно нужна твоя помощь.
+  sentenceTranslation: I urgently need your help.
+  grammarTags:
+    - short-adjective
+    - feminine
+    - singular
+  explanation: Agrees with the thing needed. Помощь is feminine, so нужна.
+- id: russian-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: greetings
+  cardType: production
+  lemma: сестра
+  target: сестра
+  prompt: sister
+  answer: сестра
+  reading: sestrá
+  sentence: Моя сестра учится в Лондоне.
+  sentenceTranslation: My sister studies in London.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Plural is сёстры with stress on ё.
+- id: russian-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: daily-routine
+  cardType: recognition
+  lemma: делать
+  target: делаю
+  prompt: делаю
+  answer: I do
+  acceptedAnswers:
+    - I make
+    - I am doing
+  reading: délayu
+  sentence: По утрам я делаю зарядку.
+  sentenceTranslation: In the mornings I do exercises.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: Regular first conjugation verb.
+- id: russian-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: food-dining
+  cardType: cloze
+  lemma: пить
+  target: пью
+  prompt: Утром я всегда ___ чай.
+  answer: пью
+  hint: (drink)
+  reading: p’yu
+  sentence: Утром я всегда пью чай.
+  sentenceTranslation: In the morning I always drink tea.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: Пить is irregular, so learn я пью, ты пьёшь, он пьёт.
+- id: russian-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: travel
+  cardType: recognition
+  lemma: машина
+  target: машина
+  prompt: машина
+  answer: car
+  reading: mashína
+  sentence: У моего отца новая машина.
+  sentenceTranslation: My father has a new car.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Also means machine in some phrases.
+- id: russian-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: connectors
+  cardType: production
+  lemma: где
+  target: Где
+  prompt: where
+  answer: где
+  reading: gde
+  sentence: Где мои ключи и телефон?
+  sentenceTranslation: Where are my keys and phone?
+  grammarTags:
+    - adverb
+  explanation: Asks about location, not direction.
+- id: russian-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: time-numbers
+  cardType: recognition
+  lemma: завтра
+  target: Завтра
+  prompt: завтра
+  answer: tomorrow
+  reading: závtra
+  sentence: Завтра у нас нет уроков.
+  sentenceTranslation: We have no lessons tomorrow.
+  grammarTags:
+    - adverb
+  explanation: The в sounds like f before т.
+- id: russian-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: shopping
+  cardType: cloze
+  lemma: магазин
+  target: магазин
+  prompt: Этот ___ работает до девяти.
+  answer: магазин
+  hint: (shop)
+  reading: magazín
+  sentence: Этот магазин работает до девяти.
+  sentenceTranslation: This shop is open until nine.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: False friend. It does not mean magazine.
+- id: russian-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: opinions
+  cardType: recognition
+  lemma: красивый
+  target: красивый
+  prompt: красивый
+  answer: beautiful
+  acceptedAnswers:
+    - handsome
+    - pretty
+  reading: krasívy
+  sentence: Петербург очень красивый город.
+  sentenceTranslation: Saint Petersburg is a very beautiful city.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+    - nominative
+  explanation: Used for people and things.
+- id: russian-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: connectors
+  cardType: recognition
+  lemma: потому что
+  target: потому что
+  prompt: потому что
+  answer: because
+  reading: potomú shto
+  sentence: Я устал, потому что много работал.
+  sentenceTranslation: I'm tired because I worked a lot.
+  grammarTags:
+    - conjunction
+  explanation: Two words with a comma before them.
+- id: russian-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: work-study
+  cardType: cloze
+  lemma: учиться
+  target: учусь
+  prompt: Я ___ в университете в Москве.
+  answer: учусь
+  hint: (study)
+  reading: uchús’
+  sentence: Я учусь в университете в Москве.
+  sentenceTranslation: I study at a university in Moscow.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: Учиться means to be a student somewhere.
+- id: russian-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: health-help
+  cardType: production
+  lemma: голова
+  target: голова
+  prompt: head
+  answer: голова
+  reading: golová
+  sentence: У меня болит голова.
+  sentenceTranslation: I have a headache.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Accusative is голову with stress on the first syllable.
+- id: russian-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: greetings
+  cardType: recognition
+  lemma: мы
+  target: Мы
+  prompt: мы
+  answer: we
+  reading: my
+  sentence: Мы живём в одном доме.
+  sentenceTranslation: We live in the same building.
+  grammarTags:
+    - pronoun
+  explanation: My friend and I is often мы с другом.
+- id: russian-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: daily-routine
+  cardType: cloze
+  lemma: любить
+  target: люблю
+  prompt: Я ___ тебя, мой дорогой!
+  answer: люблю
+  hint: (love)
+  reading: lyublyú
+  sentence: Я люблю тебя, мой дорогой!
+  sentenceTranslation: I love you, my dear!
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: An л appears in the first person only.
+- id: russian-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: food-dining
+  cardType: recognition
+  lemma: чай
+  target: чай
+  prompt: чай
+  answer: tea
+  reading: chay
+  sentence: Бабушка пьёт чай с лимоном.
+  sentenceTranslation: Grandma drinks tea with lemon.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: Tea with lemon is a classic Russian order.
+- id: russian-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: time-numbers
+  cardType: production
+  lemma: три
+  target: три
+  prompt: three
+  answer: три
+  reading: tri
+  sentence: В квартире есть три комнаты.
+  sentenceTranslation: There are three rooms in the flat.
+  grammarTags:
+    - numeral
+  explanation: Three takes the genitive singular.
+- id: russian-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: travel
+  cardType: recognition
+  lemma: здесь
+  target: здесь
+  prompt: здесь
+  answer: here
+  reading: zdes’
+  sentence: Мой отец работает здесь.
+  sentenceTranslation: My father works here.
+  grammarTags:
+    - adverb
+  explanation: Тут is a more casual synonym.
+- id: russian-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: connectors
+  cardType: cloze
+  lemma: если
+  target: если
+  prompt: Позвони мне, ___ хочешь.
+  answer: если
+  hint: (if)
+  reading: yésli
+  sentence: Позвони мне, если хочешь.
+  sentenceTranslation: Call me if you like.
+  grammarTags:
+    - conjunction
+  explanation: Starts a condition. Put a comma before the clause.
+- id: russian-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: daily-routine
+  cardType: recognition
+  lemma: вечером
+  target: Вечером
+  prompt: вечером
+  answer: in the evening
+  reading: vécherom
+  sentence: Вечером мы смотрим телевизор.
+  sentenceTranslation: In the evening we watch TV.
+  grammarTags:
+    - adverb
+  explanation: Instrumental of вечер used as an adverb of time.
+- id: russian-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: shopping
+  cardType: recognition
+  lemma: дорого
+  target: дорого
+  prompt: дорого
+  answer: expensive
+  acceptedAnswers:
+    - it is expensive
+  reading: dórogo
+  sentence: Для меня это слишком дорого.
+  sentenceTranslation: That is too expensive for me.
+  grammarTags:
+    - adverb
+  explanation: Use it to talk about the price in general. The opposite is дёшево.
+- id: russian-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: food-dining
+  cardType: cloze
+  lemma: есть
+  target: ем
+  prompt: Я не ___ мясо и рыбу.
+  answer: ем
+  hint: (eat)
+  reading: yem
+  sentence: Я не ем мясо и рыбу.
+  sentenceTranslation: I don't eat meat or fish.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: Есть is irregular, so learn я ем, ты ешь, он ест.
+- id: russian-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: opinions
+  cardType: production
+  lemma: плохой
+  target: плохой
+  prompt: bad
+  answer: плохой
+  acceptedAnswers:
+    - нехороший
+  reading: plokhóy
+  sentence: Это очень плохой пример.
+  sentenceTranslation: This is a very bad example.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+    - nominative
+  explanation: Masculine form. The opposite is хороший.
+  hint: (adjective, masculine)
+- id: russian-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: greetings
+  cardType: recognition
+  lemma: он
+  target: Он
+  prompt: он
+  answer: he
+  acceptedAnswers:
+    - it
+  reading: "on"
+  sentence: Он мой старый друг.
+  sentenceTranslation: He is my old friend.
+  grammarTags:
+    - pronoun
+  explanation: Also means it for masculine nouns.
+- id: russian-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: greetings
+  cardType: cloze
+  lemma: она
+  target: она
+  prompt: Это Лена, ___ моя коллега.
+  answer: она
+  hint: (she)
+  reading: oná
+  sentence: Это Лена, она моя коллега.
+  sentenceTranslation: This is Lena, she is my colleague.
+  grammarTags:
+    - pronoun
+  explanation: Also means it for feminine nouns.
+- id: russian-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: daily-routine
+  cardType: recognition
+  lemma: утром
+  target: Утром
+  prompt: утром
+  answer: in the morning
+  reading: útrom
+  sentence: Утром папа читает газету.
+  sentenceTranslation: In the morning dad reads the newspaper.
+  grammarTags:
+    - adverb
+  explanation: Утро in the instrumental gives in the morning.
+- id: russian-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: shopping
+  cardType: production
+  lemma: деньга
+  target: деньги
+  prompt: money
+  answer: деньги
+  reading: dén’gi
+  sentence: Твои деньги лежат на столе.
+  sentenceTranslation: Your money is on the table.
+  grammarTags:
+    - noun
+    - plural-only
+    - nominative
+  explanation: Always plural in Russian, so the verb is plural too.
+- id: russian-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: travel
+  cardType: recognition
+  lemma: прямо
+  target: прямо
+  prompt: прямо
+  answer: straight ahead
+  acceptedAnswers:
+    - straight
+  reading: pryámo
+  sentence: Идите прямо, потом поверните налево.
+  sentenceTranslation: Go straight ahead, then turn left.
+  grammarTags:
+    - adverb
+  explanation: Basic word for directions.
+- id: russian-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: work-study
+  cardType: cloze
+  lemma: читать
+  target: читаю
+  prompt: По вечерам я ___ книги.
+  answer: читаю
+  hint: (read)
+  reading: chitáyu
+  sentence: По вечерам я читаю книги.
+  sentenceTranslation: In the evenings I read books.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: Regular first conjugation verb.
+- id: russian-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: time-numbers
+  cardType: recognition
+  lemma: час
+  target: час
+  prompt: час
+  answer: hour
+  acceptedAnswers:
+    - an hour
+  reading: chas
+  sentence: Поезд идёт только час.
+  sentenceTranslation: The train takes only an hour.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: Час alone can also mean one o'clock.
+- id: russian-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: health-help
+  cardType: recognition
+  lemma: болеть
+  target: болит
+  prompt: болит
+  answer: hurts
+  acceptedAnswers:
+    - is aching
+    - aches
+  reading: bolít
+  sentence: У него сильно болит спина.
+  sentenceTranslation: His back hurts badly.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+    - singular
+  explanation: The body part is the subject. The person follows у.
+- id: russian-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: opinions
+  cardType: cloze
+  lemma: хороший
+  target: хороший
+  prompt: Мне кажется, это ___ фильм.
+  answer: хороший
+  hint: (good)
+  reading: khoróshiy
+  sentence: Мне кажется, это хороший фильм.
+  sentenceTranslation: I think it is a good film.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+    - nominative
+  explanation: Masculine form. After ш write и and not ы.
+- id: russian-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: daily-routine
+  cardType: production
+  lemma: квартира
+  target: квартира
+  prompt: flat
+  answer: квартира
+  reading: kvartíra
+  sentence: У неё новая большая квартира.
+  sentenceTranslation: She has a big new flat.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: A flat or apartment. A single room is комната.
+- id: russian-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: greetings
+  cardType: recognition
+  lemma: она моя подруга
+  target: она моя подруга
+  prompt: она моя подруга
+  answer: she is my friend
+  acceptedAnswers:
+    - she's my friend
+  reading: oná moyá podrúga
+  sentence: Это Катя, она моя подруга.
+  sentenceTranslation: This is Katya, she is my friend.
+  grammarTags:
+    - phrase
+  explanation: Подруга is a female friend. Russian drops the verb to be in the present.
+- id: russian-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: food-dining
+  cardType: cloze
+  lemma: молоко
+  target: молоком
+  prompt: Я пью кофе с ___.
+  answer: молоком
+  hint: (milk)
+  reading: molokóm
+  sentence: Я пью кофе с молоком.
+  sentenceTranslation: I drink coffee with milk.
+  grammarTags:
+    - noun
+    - neuter
+    - instrumental
+    - singular
+  explanation: С meaning with takes the instrumental, so молоко becomes молоком.
+- id: russian-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: travel
+  cardType: recognition
+  lemma: поезд
+  target: поезд
+  prompt: поезд
+  answer: train
+  reading: póyezd
+  sentence: Наш поезд уходит в восемь.
+  sentenceTranslation: Our train leaves at eight.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: The д at the end sounds like t.
+- id: russian-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: daily-routine
+  cardType: production
+  lemma: семья
+  target: семья
+  prompt: family
+  answer: семья
+  reading: sem’yá
+  sentence: У нас большая и дружная семья.
+  sentenceTranslation: We have a big and close family.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: The stress is on the ending. Plural is семьи with stress on е.
+- id: russian-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: time-numbers
+  cardType: recognition
+  lemma: вчера
+  target: Вчера
+  prompt: вчера
+  answer: yesterday
+  reading: vcherá
+  sentence: Вчера мы были в театре.
+  sentenceTranslation: Yesterday we were at the theatre.
+  grammarTags:
+    - adverb
+  explanation: Use it with past tense verbs.
+- id: russian-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: shopping
+  cardType: cloze
+  lemma: купить
+  target: купить
+  prompt: Я хочу ___ новую куртку.
+  answer: купить
+  hint: (buy)
+  reading: kupít’
+  sentence: Я хочу купить новую куртку.
+  sentenceTranslation: I want to buy a new jacket.
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+  explanation: Perfective infinitive for one completed purchase.
+- id: russian-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: work-study
+  cardType: recognition
+  lemma: книга
+  target: книга
+  prompt: книга
+  answer: book
+  reading: kníga
+  sentence: Эта книга очень интересная.
+  sentenceTranslation: This book is very interesting.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Feminine noun. After г write и, so the plural is книги.
+- id: russian-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: health-help
+  cardType: recognition
+  lemma: аптека
+  target: аптека
+  prompt: аптека
+  answer: pharmacy
+  acceptedAnswers:
+    - chemist
+  reading: aptéka
+  sentence: Скажите, где находится ближайшая аптека?
+  sentenceTranslation: Tell me, where is the nearest pharmacy?
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Look for a green cross on the street.
+- id: russian-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: connectors
+  cardType: cloze
+  lemma: когда
+  target: когда
+  prompt: Скажите, ___ начинается фильм?
+  answer: когда
+  hint: (when)
+  reading: kogdá
+  sentence: Скажите, когда начинается фильм?
+  sentenceTranslation: Tell me, when does the film start?
+  grammarTags:
+    - adverb
+  explanation: Works in questions and also joins clauses.
+- id: russian-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: opinions
+  cardType: production
+  lemma: интересно
+  target: интересно
+  prompt: interesting
+  answer: интересно
+  reading: interésno
+  sentence: На уроке было очень интересно.
+  sentenceTranslation: The lesson was very interesting.
+  grammarTags:
+    - adverb
+  explanation: Adverb form. Мне интересно means I find it interesting.
+  hint: (adverb, as in 'it was interesting')
+- id: russian-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: greetings
+  cardType: recognition
+  lemma: муж
+  target: муж
+  prompt: муж
+  answer: husband
+  reading: muzh
+  sentence: Мой муж работает в банке.
+  sentenceTranslation: My husband works in a bank.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: The final ж sounds like sh. Plural is мужья.
+- id: russian-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: greetings
+  cardType: cloze
+  lemma: жена
+  target: жена
+  prompt: Моя ___ любит готовить.
+  answer: жена
+  hint: (wife)
+  reading: zhená
+  sentence: Моя жена любит готовить.
+  sentenceTranslation: My wife loves to cook.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Plural is жёны with stress on ё.
+- id: russian-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: food-dining
+  cardType: recognition
+  lemma: мясо
+  target: мясо
+  prompt: мясо
+  answer: meat
+  reading: myáso
+  sentence: Он не ест мясо уже год.
+  sentenceTranslation: He hasn't eaten meat for a year now.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+  explanation: The final о is unstressed and sounds like a.
+- id: russian-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: travel
+  cardType: production
+  lemma: улица
+  target: улица
+  prompt: street
+  answer: улица
+  reading: úlitsa
+  sentence: Это очень тихая улица.
+  sentenceTranslation: This is a very quiet street.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: On the street is на улице, which also means outside.
+- id: russian-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: daily-routine
+  cardType: recognition
+  lemma: вставать
+  target: встаю
+  prompt: встаю
+  answer: I get up
+  reading: vstayú
+  sentence: Я встаю в семь утра.
+  sentenceTranslation: I get up at seven in the morning.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: From вставать. The ва disappears in the present tense.
+- id: russian-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: time-numbers
+  cardType: cloze
+  lemma: пять
+  target: пять
+  prompt: Урок начинается в ___ часов.
+  answer: пять
+  hint: (five)
+  reading: pyat’
+  sentence: Урок начинается в пять часов.
+  sentenceTranslation: The lesson starts at five o'clock.
+  grammarTags:
+    - numeral
+  explanation: From five upwards nouns take the genitive plural.
+- id: russian-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: shopping
+  cardType: recognition
+  lemma: дёшево
+  target: дёшево
+  prompt: дёшево
+  answer: cheap
+  acceptedAnswers:
+    - cheaply
+    - inexpensive
+  reading: dyóshevo
+  sentence: На рынке фрукты стоят дёшево.
+  sentenceTranslation: Fruit is cheap at the market.
+  grammarTags:
+    - adverb
+  explanation: Talks about price in general. The opposite is дорого.
+- id: russian-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: work-study
+  cardType: recognition
+  lemma: учитель
+  target: учитель
+  prompt: учитель
+  answer: teacher
+  reading: uchítel’
+  sentence: Наш учитель говорит очень быстро.
+  sentenceTranslation: Our teacher speaks very fast.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Masculine. A female teacher is often called учительница.
+- id: russian-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: health-help
+  cardType: cloze
+  lemma: рука
+  target: рука
+  prompt: У меня болит правая ___.
+  answer: рука
+  hint: (hand)
+  reading: ruká
+  sentence: У меня болит правая рука.
+  sentenceTranslation: My right hand hurts.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Covers both hand and arm.
+- id: russian-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: connectors
+  cardType: production
+  lemma: почему
+  target: Почему
+  prompt: why
+  answer: почему
+  reading: pochemú
+  sentence: Почему ты так поздно пришёл?
+  sentenceTranslation: Why did you come so late?
+  grammarTags:
+    - adverb
+  explanation: Asks for a reason. Answer with потому что.
+- id: russian-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: opinions
+  cardType: recognition
+  lemma: маленький
+  target: маленький
+  prompt: маленький
+  answer: small
+  acceptedAnswers:
+    - little
+  reading: málen’kiy
+  sentence: У них маленький, но уютный дом.
+  sentenceTranslation: They have a small but cosy house.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+    - nominative
+  explanation: Masculine form. After к write и.
+- id: russian-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: greetings
+  cardType: cloze
+  lemma: звать
+  target: зовут
+  prompt: Мою собаку ___ Рекс.
+  answer: зовут
+  hint: (name is)
+  reading: zovút
+  sentence: Мою собаку зовут Рекс.
+  sentenceTranslation: My dog's name is Rex.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+    - plural
+  explanation: They call plus the accusative is how Russian gives names.
+- id: russian-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: food-dining
+  cardType: recognition
+  lemma: есть
+  target: есть
+  prompt: есть
+  answer: to eat
+  acceptedAnswers:
+    - eat
+  reading: yest’
+  sentence: Дети, вы хотите есть?
+  sentenceTranslation: Children, are you hungry?
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+  explanation: Identical to есть meaning there is. Context tells them apart.
+- id: russian-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: travel
+  cardType: production
+  lemma: метро
+  target: метро
+  prompt: metro
+  answer: метро
+  reading: metró
+  sentence: Скажите, далеко отсюда метро?
+  sentenceTranslation: Tell me, is the metro far from here?
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+  explanation: Borrowed neuter noun that never changes its form.
+- id: russian-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: daily-routine
+  cardType: recognition
+  lemma: спать
+  target: спать
+  prompt: спать
+  answer: to sleep
+  acceptedAnswers:
+    - sleep
+  reading: spat’
+  sentence: Я очень устал и хочу спать.
+  sentenceTranslation: I am very tired and want to sleep.
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+  explanation: Я сплю, ты спишь in the present.
+- id: russian-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: time-numbers
+  cardType: cloze
+  lemma: десять
+  target: десять
+  prompt: В нашем классе только ___ учеников.
+  answer: десять
+  hint: (ten)
+  reading: désyat’
+  sentence: В нашем классе только десять учеников.
+  sentenceTranslation: There are only ten pupils in our class.
+  grammarTags:
+    - numeral
+  explanation: After ten the noun is genitive plural.
+- id: russian-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: shopping
+  cardType: recognition
+  lemma: открытый
+  target: открыто
+  prompt: открыто
+  answer: open
+  acceptedAnswers:
+    - it is open
+  reading: otkrýto
+  sentence: Кафе уже открыто, идём туда!
+  sentenceTranslation: The cafe is already open, let's go there!
+  grammarTags:
+    - short-adjective
+    - neuter
+    - singular
+  explanation: A common door sign. The opposite is закрыто.
+- id: russian-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: work-study
+  cardType: recognition
+  lemma: студент
+  target: студент
+  prompt: студент
+  answer: student
+  reading: studént
+  sentence: Мой брат студент первого курса.
+  sentenceTranslation: My brother is a first-year student.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Only for university students. School pupils are ученики.
+- id: russian-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: connectors
+  cardType: cloze
+  lemma: или
+  target: или
+  prompt: Вы хотите чай ___ кофе?
+  answer: или
+  hint: (or)
+  reading: íli
+  sentence: Вы хотите чай или кофе?
+  sentenceTranslation: Do you want tea or coffee?
+  grammarTags:
+    - conjunction
+  explanation: Offers a choice. No comma is needed between two words.
+- id: russian-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: health-help
+  cardType: production
+  lemma: вызовите врача
+  target: вызовите врача
+  prompt: call a doctor
+  answer: вызовите врача
+  acceptedAnswers:
+    - вызовите доктора
+    - позовите врача
+  reading: výzovite vrachá
+  sentence: Пожалуйста, вызовите врача, ребёнок болен!
+  sentenceTranslation: Please call a doctor, the child is ill!
+  grammarTags:
+    - phrase
+  explanation: For an ambulance say вызовите скорую.
+- id: russian-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: greetings
+  cardType: recognition
+  lemma: ребёнок
+  target: дети
+  prompt: дети
+  answer: children
+  acceptedAnswers:
+    - kids
+  reading: déti
+  sentence: Наши дети играют во дворе.
+  sentenceTranslation: Our children are playing in the yard.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - plural
+  explanation: Plural of ребёнок, which has a different root.
+- id: russian-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: food-dining
+  cardType: cloze
+  lemma: чашка
+  target: чашка
+  prompt: На столе стоит ___ кофе.
+  answer: чашка
+  hint: (cup)
+  reading: cháshka
+  sentence: На столе стоит чашка кофе.
+  sentenceTranslation: There is a cup of coffee on the table.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: A cup for tea or coffee. A drinking glass is стакан.
+- id: russian-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: travel
+  cardType: recognition
+  lemma: автобус
+  target: автобус
+  prompt: автобус
+  answer: bus
+  reading: avtóbus
+  sentence: Этот автобус идёт в центр?
+  sentenceTranslation: Does this bus go to the centre?
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: In spoken Russian buses идут rather than едут on routes.
+- id: russian-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: daily-routine
+  cardType: production
+  lemma: дома
+  target: дома
+  prompt: at home
+  answer: дома
+  reading: dóma
+  sentence: Сегодня я весь день дома.
+  sentenceTranslation: Today I am at home all day.
+  grammarTags:
+    - adverb
+  explanation: Location. Going home is домой.
+- id: russian-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: time-numbers
+  cardType: recognition
+  lemma: неделя
+  target: неделя
+  prompt: неделя
+  answer: week
+  reading: nedélya
+  sentence: Осталась только одна неделя.
+  sentenceTranslation: There is only one week left.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Feminine. In a week is через неделю.
+- id: russian-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: shopping
+  cardType: cloze
+  lemma: цена
+  target: цена
+  prompt: Меня устраивает ___ квартиры.
+  answer: цена
+  hint: (price)
+  reading: tsená
+  sentence: Меня устраивает цена квартиры.
+  sentenceTranslation: I am happy with the price of the flat.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Feminine noun. Plural is цены with stress on е.
+- id: russian-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: work-study
+  cardType: recognition
+  lemma: работа
+  target: работа
+  prompt: работа
+  answer: work
+  acceptedAnswers:
+    - job
+  reading: rabóta
+  sentence: У неё очень трудная работа.
+  sentenceTranslation: She has a very hard job.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Covers both job and work in general.
+- id: russian-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: opinions
+  cardType: recognition
+  lemma: новый
+  target: новый
+  prompt: новый
+  answer: new
+  reading: nóvy
+  sentence: Тебе нравится мой новый телефон?
+  sentenceTranslation: Do you like my new phone?
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+    - nominative
+  explanation: Masculine form. Feminine is новая.
+- id: russian-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: connectors
+  cardType: cloze
+  lemma: тоже
+  target: тоже
+  prompt: Мой брат ___ любит футбол.
+  answer: тоже
+  hint: (also)
+  reading: tózhe
+  sentence: Мой брат тоже любит футбол.
+  sentenceTranslation: My brother also likes football.
+  grammarTags:
+    - adverb
+  explanation: Used when a second person does the same thing.
+- id: russian-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: greetings
+  cardType: production
+  lemma: брат
+  target: брат
+  prompt: brother
+  answer: брат
+  reading: brat
+  sentence: Мой старший брат живёт в Америке.
+  sentenceTranslation: My older brother lives in America.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Irregular plural братья.
+- id: russian-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: health-help
+  cardType: recognition
+  lemma: скорая помощь
+  target: Скорая помощь
+  prompt: скорая помощь
+  answer: ambulance
+  reading: skóraya pómoshch
+  sentence: Скорая помощь приехала через десять минут.
+  sentenceTranslation: The ambulance arrived in ten minutes.
+  grammarTags:
+    - phrase
+  explanation: Literally fast help. People often say just скорая.
+- id: russian-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: greetings
+  cardType: cloze
+  lemma: жить
+  target: живёшь
+  prompt: А в каком городе ты ___?
+  answer: живёшь
+  acceptedAnswers:
+    - живешь
+  hint: (live)
+  reading: zhivyósh
+  sentence: А в каком городе ты живёшь?
+  sentenceTranslation: And which city do you live in?
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - second-person
+    - singular
+  explanation: Informal form with ты. The polite form is живёте.
+- id: russian-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: food-dining
+  cardType: recognition
+  lemma: вкусно
+  target: вкусно
+  prompt: вкусно
+  answer: tasty
+  acceptedAnswers:
+    - delicious
+  reading: vkúsno
+  sentence: Большое спасибо, было очень вкусно!
+  sentenceTranslation: Thank you very much, it was delicious!
+  grammarTags:
+    - adverb
+  explanation: Say this to thank a cook.
+- id: russian-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: travel
+  cardType: production
+  lemma: вокзал
+  target: вокзал
+  prompt: station
+  answer: вокзал
+  acceptedAnswers:
+    - станция
+  hint: (large, for trains)
+  reading: vokzál
+  sentence: Нам нужен Казанский вокзал в Москве.
+  sentenceTranslation: We need Kazansky station in Moscow.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: A main railway station. A metro or small stop is станция.
+- id: russian-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: daily-routine
+  cardType: recognition
+  lemma: погода
+  target: погода
+  prompt: погода
+  answer: weather
+  reading: pogóda
+  sentence: Сегодня хорошая и тёплая погода.
+  sentenceTranslation: The weather is nice and warm today.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Always singular in Russian.
+- id: russian-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: time-numbers
+  cardType: cloze
+  lemma: год
+  target: год
+  prompt: Мы живём здесь уже ___.
+  answer: год
+  hint: (year)
+  reading: god
+  sentence: Мы живём здесь уже год.
+  sentenceTranslation: We have lived here for a year already.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: After five or more the word is лет instead.
+- id: russian-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: shopping
+  cardType: recognition
+  lemma: рубль
+  target: рубль
+  prompt: рубль
+  answer: ruble
+  acceptedAnswers:
+    - rouble
+  reading: rubl’
+  sentence: Один рубль лежит на полу.
+  sentenceTranslation: One ruble is lying on the floor.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: After two to four say рубля, after five say рублей.
+- id: russian-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: opinions
+  cardType: recognition
+  lemma: красиво
+  target: красиво
+  prompt: красиво
+  answer: beautiful
+  acceptedAnswers:
+    - beautifully
+  reading: krasívo
+  sentence: Зимой в лесу очень красиво.
+  sentenceTranslation: It is very beautiful in the forest in winter.
+  grammarTags:
+    - adverb
+  explanation: Adverb used to describe a scene.
+- id: russian-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: work-study
+  cardType: cloze
+  lemma: писать
+  target: пишу
+  prompt: Я ___ письмо своему другу.
+  answer: пишу
+  hint: (write)
+  reading: pishú
+  sentence: Я пишу письмо своему другу.
+  sentenceTranslation: I am writing a letter to my friend.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: From писать. The с changes to ш.
+- id: russian-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: connectors
+  cardType: production
+  lemma: очень
+  target: очень
+  prompt: very
+  answer: очень
+  reading: óchen’
+  sentence: Мне очень нравится твоя идея.
+  sentenceTranslation: I really like your idea.
+  grammarTags:
+    - adverb
+  explanation: Goes before the word it strengthens.
+- id: russian-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: greetings
+  cardType: recognition
+  lemma: ты
+  target: Ты
+  prompt: ты
+  answer: you
+  reading: ty
+  sentence: Ты уже говорил с мамой?
+  sentenceTranslation: Have you talked to mum yet?
+  grammarTags:
+    - pronoun
+  explanation: Informal singular. Use вы with strangers and groups.
+- id: russian-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: food-dining
+  cardType: cloze
+  lemma: рыба
+  target: рыбу
+  prompt: По пятницам мы едим ___.
+  answer: рыбу
+  hint: (fish)
+  reading: rýbu
+  sentence: По пятницам мы едим рыбу.
+  sentenceTranslation: On Fridays we eat fish.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+  explanation: Accusative of рыба after the verb to eat.
+- id: russian-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: travel
+  cardType: recognition
+  lemma: самолёт
+  target: самолёт
+  prompt: самолёт
+  answer: plane
+  acceptedAnswers:
+    - aeroplane
+    - airplane
+  reading: samolyót
+  sentence: Наш самолёт летит в Сочи.
+  sentenceTranslation: Our plane is flying to Sochi.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Literally self flyer.
+- id: russian-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: daily-routine
+  cardType: production
+  lemma: стол
+  target: стол
+  prompt: table
+  answer: стол
+  reading: stol
+  sentence: В комнате стоит большой стол.
+  sentenceTranslation: There is a big table in the room.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Stress moves to the ending in other forms, as in на столе.
+- id: russian-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: time-numbers
+  cardType: recognition
+  lemma: день
+  target: день
+  prompt: день
+  answer: day
+  reading: den’
+  sentence: Какой сегодня прекрасный день!
+  sentenceTranslation: What a wonderful day today!
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Masculine despite the soft sign. Genitive is дня.
+- id: russian-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: shopping
+  cardType: cloze
+  lemma: сумка
+  target: сумку
+  prompt: Она купила красную ___.
+  answer: сумку
+  hint: (bag)
+  reading: súmku
+  sentence: Она купила красную сумку.
+  sentenceTranslation: She bought a red bag.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+  explanation: Accusative of сумка.
+- id: russian-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: health-help
+  cardType: recognition
+  lemma: хочу пить
+  target: хочу пить
+  prompt: хочу пить
+  answer: I'm thirsty
+  acceptedAnswers:
+    - I am thirsty
+    - I want to drink
+  reading: khochú pit’
+  sentence: Мама, я очень хочу пить.
+  sentenceTranslation: Mum, I am very thirsty.
+  grammarTags:
+    - phrase
+  explanation: Literally I want to drink. Add я or leave it out.
+- id: russian-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: work-study
+  cardType: recognition
+  lemma: урок
+  target: урок
+  prompt: урок
+  answer: lesson
+  reading: urók
+  sentence: Первый урок начинается в девять.
+  sentenceTranslation: The first lesson starts at nine.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: School lesson. A university class is пара in slang.
+- id: russian-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: opinions
+  cardType: cloze
+  lemma: думать
+  target: думаю
+  prompt: Я ___, что он прав.
+  answer: думаю
+  hint: (think)
+  reading: dúmayu
+  sentence: Я думаю, что он прав.
+  sentenceTranslation: I think that he is right.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: Always put a comma before что.
+  acceptedAnswers:
+    - считаю
+- id: russian-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: greetings
+  cardType: production
+  lemma: давайте на ты
+  target: Давайте на ты
+  prompt: let's use the informal you
+  answer: давайте на ты
+  acceptedAnswers:
+    - давай на ты
+    - давайте перейдём на ты
+    - давайте перейдем на ты
+  reading: daváyte na ty
+  sentence: Давайте на ты, мы же коллеги.
+  sentenceTranslation: Let's use the informal you, we're colleagues after all.
+  grammarTags:
+    - phrase
+  explanation: Said to switch from polite вы to friendly ты.
+- id: russian-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: connectors
+  cardType: recognition
+  lemma: там
+  target: Там
+  prompt: там
+  answer: there
+  reading: tam
+  sentence: Там стоит моя машина.
+  sentenceTranslation: My car is parked there.
+  grammarTags:
+    - adverb
+  explanation: Location only. Movement to a place is туда.
+- id: russian-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: greetings
+  cardType: cloze
+  lemma: папа
+  target: папа
+  prompt: Мой ___ работает врачом.
+  answer: папа
+  hint: (dad)
+  reading: pápa
+  sentence: Мой папа работает врачом.
+  sentenceTranslation: My dad works as a doctor.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Ends in а but is masculine, so my is мой.
+- id: russian-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: food-dining
+  cardType: recognition
+  lemma: яблоко
+  target: яблоко
+  prompt: яблоко
+  answer: apple
+  reading: yábloko
+  sentence: Возьми это красное яблоко.
+  sentenceTranslation: Take this red apple.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+  explanation: Neuter. Plural is яблоки.
+- id: russian-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: travel
+  cardType: production
+  lemma: налево
+  target: налево
+  prompt: to the left
+  answer: налево
+  acceptedAnswers:
+    - влево
+  reading: nalévo
+  sentence: Идите сюда, потом поверните налево.
+  sentenceTranslation: Come this way, then turn left.
+  grammarTags:
+    - adverb
+  explanation: Movement to the left. Location is слева.
+- id: russian-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: daily-routine
+  cardType: recognition
+  lemma: комната
+  target: комната
+  prompt: комната
+  answer: room
+  reading: kómnata
+  sentence: Это светлая и тёплая комната.
+  sentenceTranslation: This is a bright and warm room.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: A room in a home. A hotel room is номер.
+- id: russian-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: time-numbers
+  cardType: cloze
+  lemma: месяц
+  target: месяц
+  prompt: Мы ждали ответа целый ___.
+  answer: месяц
+  hint: (month)
+  reading: mésyats
+  sentence: Мы ждали ответа целый месяц.
+  sentenceTranslation: We waited for an answer for a whole month.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: Also means moon in poetic language.
+- id: russian-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: shopping
+  cardType: recognition
+  lemma: можно картой?
+  target: Можно картой
+  prompt: можно картой?
+  answer: can I pay by card?
+  acceptedAnswers:
+    - may I pay by card?
+    - by card okay?
+  reading: mózhno kártoy?
+  sentence: Можно картой или только наличными?
+  sentenceTranslation: Can I pay by card or only in cash?
+  grammarTags:
+    - phrase
+  explanation: Short for можно заплатить картой.
+- id: russian-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: work-study
+  cardType: recognition
+  lemma: ручка
+  target: ручка
+  prompt: ручка
+  answer: pen
+  reading: rúchka
+  sentence: У тебя есть синяя ручка?
+  sentenceTranslation: Do you have a blue pen?
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Also means handle and little hand.
+- id: russian-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: connectors
+  cardType: cloze
+  lemma: уже
+  target: уже
+  prompt: Мы ___ купили билеты.
+  answer: уже
+  hint: (already)
+  reading: uzhé
+  sentence: Мы уже купили билеты.
+  sentenceTranslation: We have already bought the tickets.
+  grammarTags:
+    - adverb
+  explanation: Уже не means no longer.
+- id: russian-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: food-dining
+  cardType: production
+  lemma: сахар
+  target: сахар
+  prompt: sugar
+  answer: сахар
+  reading: sákhar
+  sentence: Передай мне, пожалуйста, сахар.
+  sentenceTranslation: Pass me the sugar, please.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: Without sugar is без сахара.
+- id: russian-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: greetings
+  cardType: recognition
+  lemma: девушка
+  target: девушка
+  prompt: девушка
+  answer: girl
+  acceptedAnswers:
+    - young woman
+    - girlfriend
+  reading: dévushka
+  sentence: Эта девушка живёт на втором этаже.
+  sentenceTranslation: This young woman lives on the first floor.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Also means girlfriend. Used to call a waitress or shop assistant. The Russian second floor is the British first floor.
+- id: russian-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: greetings
+  cardType: cloze
+  lemma: знакомиться
+  target: знакомьтесь
+  prompt: Друзья, ___, это наша Марина.
+  answer: знакомьтесь
+  hint: (meet)
+  reading: znakóm’tes’
+  sentence: Друзья, знакомьтесь, это наша Марина.
+  sentenceTranslation: Friends, meet our Marina.
+  grammarTags:
+    - verb
+    - imperfective
+    - imperative
+    - plural
+  explanation: Command used to introduce people.
+- id: russian-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: health-help
+  cardType: recognition
+  lemma: осторожно
+  target: Осторожно
+  prompt: осторожно
+  answer: careful
+  acceptedAnswers:
+    - carefully
+    - watch out
+  reading: ostorózhno
+  sentence: Осторожно, двери закрываются, следующая станция Арбатская.
+  sentenceTranslation: Careful, the doors are closing, next station Arbatskaya.
+  grammarTags:
+    - adverb
+  explanation: You will hear this in the Moscow metro.
+- id: russian-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: daily-routine
+  cardType: production
+  lemma: окно
+  target: окно
+  prompt: window
+  answer: окно
+  reading: oknó
+  sentence: Закрой, пожалуйста, окно на кухне.
+  sentenceTranslation: Please close the window in the kitchen.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+  explanation: Plural is окна with stress on the first syllable.
+- id: russian-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: travel
+  cardType: recognition
+  lemma: далеко
+  target: далеко
+  prompt: далеко
+  answer: far
+  acceptedAnswers:
+    - far away
+  reading: dalekó
+  sentence: Это далеко отсюда, возьмите такси.
+  sentenceTranslation: It is far from here, take a taxi.
+  grammarTags:
+    - adverb
+  explanation: The opposite is близко.
+- id: russian-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: time-numbers
+  cardType: cloze
+  lemma: первый
+  target: первый
+  prompt: Сегодня мой ___ день на работе.
+  answer: первый
+  hint: (first)
+  reading: pérvy
+  sentence: Сегодня мой первый день на работе.
+  sentenceTranslation: Today is my first day at work.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+    - nominative
+  explanation: Ordinal numbers change like adjectives.
+- id: russian-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: shopping
+  cardType: recognition
+  lemma: закрытый
+  target: закрыто
+  prompt: закрыто
+  answer: closed
+  acceptedAnswers:
+    - it is closed
+  reading: zakrýto
+  sentence: В воскресенье здесь всё закрыто.
+  sentenceTranslation: On Sunday everything is closed here.
+  grammarTags:
+    - short-adjective
+    - neuter
+    - singular
+  explanation: Common door sign. The opposite is открыто.
+- id: russian-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: work-study
+  cardType: recognition
+  lemma: язык
+  target: язык
+  prompt: язык
+  answer: language
+  acceptedAnswers:
+    - tongue
+  reading: yazýk
+  sentence: Русский язык трудный, но красивый.
+  sentenceTranslation: Russian is a difficult but beautiful language.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Also means tongue.
+- id: russian-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: connectors
+  cardType: cloze
+  lemma: потом
+  target: потом
+  prompt: Сначала поедим, ___ пойдём гулять.
+  answer: потом
+  hint: (then)
+  reading: potóm
+  sentence: Сначала поедим, потом пойдём гулять.
+  sentenceTranslation: First we'll eat, then we'll go for a walk.
+  grammarTags:
+    - adverb
+  explanation: Orders events. Do not confuse it with поэтому.
+- id: russian-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: opinions
+  cardType: production
+  lemma: правда
+  target: правда
+  prompt: truth
+  answer: правда
+  reading: právda
+  sentence: Нам нужна только правда.
+  sentenceTranslation: We need only the truth.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: As a question правда? means really?
+- id: russian-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: greetings
+  cardType: recognition
+  lemma: они
+  target: Они
+  prompt: они
+  answer: they
+  reading: oní
+  sentence: Они живут на первом этаже.
+  sentenceTranslation: They live on the ground floor.
+  grammarTags:
+    - pronoun
+  explanation: One form for any group.
+- id: russian-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: food-dining
+  cardType: cloze
+  lemma: суп
+  target: суп
+  prompt: На обед у нас горячий ___.
+  answer: суп
+  hint: (soup)
+  reading: sup
+  sentence: На обед у нас горячий суп.
+  sentenceTranslation: We have hot soup for lunch.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Russians eat soup, есть суп, rather than drink it.
+- id: russian-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: travel
+  cardType: recognition
+  lemma: гостиница
+  target: гостиница
+  prompt: гостиница
+  answer: hotel
+  reading: gostínitsa
+  sentence: Наша гостиница стоит у моря.
+  sentenceTranslation: Our hotel is by the sea.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Отель is a modern synonym.
+- id: russian-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: daily-routine
+  cardType: production
+  lemma: ключ
+  target: ключ
+  prompt: key
+  answer: ключ
+  reading: klyuch
+  sentence: Я не могу найти свой ключ.
+  sentenceTranslation: I can't find my key.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: Plural is ключи with stress on the ending.
+- id: russian-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: time-numbers
+  cardType: recognition
+  lemma: минута
+  target: минута
+  prompt: минута
+  answer: minute
+  reading: minúta
+  sentence: Подождите, осталась одна минута.
+  sentenceTranslation: Wait, there is one minute left.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: After two to four say минуты, after five say минут.
+- id: russian-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: shopping
+  cardType: cloze
+  lemma: размер
+  target: размер
+  prompt: Скажите, какой это ___?
+  answer: размер
+  hint: (size)
+  reading: razmér
+  sentence: Скажите, какой это размер?
+  sentenceTranslation: Tell me, what size is this?
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Used for clothes and shoes.
+- id: russian-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: daily-routine
+  cardType: recognition
+  lemma: душ
+  target: душ
+  prompt: душ
+  answer: shower
+  reading: dush
+  sentence: Утром я принимаю холодный душ.
+  sentenceTranslation: In the morning I take a cold shower.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: To take a shower is принимать душ.
+- id: russian-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: work-study
+  cardType: recognition
+  lemma: вопрос
+  target: вопрос
+  prompt: вопрос
+  answer: question
+  reading: voprós
+  sentence: Можно задать вам один вопрос?
+  sentenceTranslation: May I ask you one question?
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: The verb is задать вопрос, not спросить вопрос.
+- id: russian-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: health-help
+  cardType: cloze
+  lemma: холодно
+  target: холодно
+  prompt: Закрой дверь, мне ___.
+  answer: холодно
+  hint: (cold)
+  reading: khólodno
+  sentence: Закрой дверь, мне холодно.
+  sentenceTranslation: Close the door, I'm cold.
+  grammarTags:
+    - adverb
+  explanation: I am cold uses the dative мне plus the adverb.
+- id: russian-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: connectors
+  cardType: production
+  lemma: только
+  target: только
+  prompt: only
+  answer: только
+  acceptedAnswers:
+    - лишь
+  reading: tól’ko
+  sentence: У меня есть только пять минут.
+  sentenceTranslation: I have only five minutes.
+  grammarTags:
+    - adverb
+  explanation: Goes before the word it limits.
+- id: russian-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: opinions
+  cardType: recognition
+  lemma: вкусный
+  target: вкусный
+  prompt: вкусный
+  answer: tasty
+  acceptedAnswers:
+    - delicious
+  reading: vkúsny
+  sentence: Бабушка испекла очень вкусный пирог.
+  sentenceTranslation: Grandma baked a very tasty pie.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+    - accusative
+  explanation: Describes a masculine noun such as суп or пирог.
+- id: russian-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: greetings
+  cardType: cloze
+  lemma: вас
+  target: вас
+  prompt: Очень рад ___ видеть!
+  answer: вас
+  hint: (you, polite/plural)
+  reading: vas
+  sentence: Очень рад вас видеть!
+  sentenceTranslation: I'm very glad to see you!
+  grammarTags:
+    - pronoun
+  explanation: Accusative of polite or plural вы.
+- id: russian-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: food-dining
+  cardType: recognition
+  lemma: овощ
+  target: овощи
+  prompt: овощи
+  answer: vegetables
+  reading: óvoshchi
+  sentence: Ешьте свежие овощи каждый день.
+  sentenceTranslation: Eat fresh vegetables every day.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - plural
+  explanation: Singular овощ is rare in speech.
+- id: russian-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: travel
+  cardType: production
+  lemma: направо
+  target: направо
+  prompt: to the right
+  answer: направо
+  acceptedAnswers:
+    - вправо
+  reading: naprávo
+  sentence: У светофора поверните направо.
+  sentenceTranslation: Turn right at the traffic lights.
+  grammarTags:
+    - adverb
+  explanation: Movement to the right. Location is справа.
+- id: russian-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: daily-routine
+  cardType: recognition
+  lemma: дверь
+  target: дверь
+  prompt: дверь
+  answer: door
+  reading: dver’
+  sentence: Кто-то открыл дверь на балкон.
+  sentenceTranslation: Someone opened the door to the balcony.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+  explanation: Feminine noun ending in a soft sign.
+- id: russian-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: time-numbers
+  cardType: cloze
+  lemma: четыре
+  target: четыре
+  prompt: Осенью мне будет сорок ___.
+  answer: четыре
+  hint: (four)
+  reading: chetýre
+  sentence: Осенью мне будет сорок четыре.
+  sentenceTranslation: In autumn I will turn forty-four.
+  grammarTags:
+    - numeral
+  explanation: After four the noun is genitive singular.
+- id: russian-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: shopping
+  cardType: recognition
+  lemma: рынок
+  target: рынок
+  prompt: рынок
+  answer: market
+  reading: rýnok
+  sentence: По субботам мы ходим на рынок.
+  sentenceTranslation: On Saturdays we go to the market.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: Use на and not в with this word.
+- id: russian-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: work-study
+  cardType: recognition
+  lemma: компьютер
+  target: компьютер
+  prompt: компьютер
+  answer: computer
+  reading: komp’yúter
+  sentence: Мой старый компьютер работает медленно.
+  sentenceTranslation: My old computer runs slowly.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: The е after т is pronounced e, with a hard т.
+- id: russian-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: connectors
+  cardType: cloze
+  lemma: поэтому
+  target: поэтому
+  prompt: Идёт дождь, ___ мы дома.
+  answer: поэтому
+  hint: (so)
+  reading: poétomu
+  sentence: Идёт дождь, поэтому мы дома.
+  sentenceTranslation: It's raining, so we are at home.
+  grammarTags:
+    - adverb
+  explanation: Introduces a result, not a reason.
+- id: russian-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: health-help
+  cardType: production
+  lemma: температура
+  target: температура
+  prompt: temperature
+  answer: температура
+  reading: temperatúra
+  sentence: У ребёнка высокая температура.
+  sentenceTranslation: The child has a high temperature.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: У меня температура alone means I have a fever.
+- id: russian-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: greetings
+  cardType: recognition
+  lemma: приятного аппетита
+  target: приятного аппетита
+  prompt: приятного аппетита
+  answer: enjoy your meal
+  acceptedAnswers:
+    - bon appetit
+  reading: priyátnovo appetíta
+  sentence: Ваш борщ готов, приятного аппетита!
+  sentenceTranslation: Your borscht is ready, enjoy your meal!
+  grammarTags:
+    - phrase
+  explanation: Said at the start of a meal. It is in the genitive after a hidden желаю.
+- id: russian-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: greetings
+  cardType: cloze
+  lemma: рад
+  target: рада
+  prompt: Мама очень ___, что ты приехал.
+  answer: рада
+  hint: (glad)
+  reading: ráda
+  sentence: Мама очень рада, что ты приехал.
+  sentenceTranslation: Mum is very glad that you came.
+  grammarTags:
+    - short-adjective
+    - feminine
+    - singular
+  explanation: Short adjective. A man is рад and a woman is рада.
+- id: russian-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: food-dining
+  cardType: recognition
+  lemma: мне, пожалуйста, кофе
+  target: Мне, пожалуйста, кофе
+  prompt: мне, пожалуйста, кофе
+  answer: a coffee for me, please
+  acceptedAnswers:
+    - coffee for me please
+    - I'll have a coffee please
+  reading: mne, pozháluysta, kófe
+  sentence: Мне, пожалуйста, кофе и пирожное.
+  sentenceTranslation: A coffee and a cake for me, please.
+  grammarTags:
+    - phrase
+  explanation: Natural way to order. Start with мне and name the item.
+- id: russian-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: daily-routine
+  cardType: production
+  lemma: собака
+  target: собака
+  prompt: dog
+  answer: собака
+  reading: sobáka
+  sentence: У соседей большая чёрная собака.
+  sentenceTranslation: The neighbours have a big black dog.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Feminine even for a male dog.
+- id: russian-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: travel
+  cardType: recognition
+  lemma: остановка
+  target: остановка
+  prompt: остановка
+  answer: stop
+  acceptedAnswers:
+    - bus stop
+  reading: ostanóvka
+  sentence: Простите, какая это остановка?
+  sentenceTranslation: Excuse me, which stop is this?
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: For buses and trams. Metro stops are станции.
+- id: russian-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: time-numbers
+  cardType: cloze
+  lemma: час
+  target: часов
+  prompt: Мы встречаемся в шесть ___.
+  answer: часов
+  hint: (o'clock)
+  reading: chasóv
+  sentence: Мы встречаемся в шесть часов.
+  sentenceTranslation: We are meeting at six o'clock.
+  grammarTags:
+    - noun
+    - masculine
+    - genitive
+    - plural
+  explanation: Genitive plural of час used after five and above.
+- id: russian-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: shopping
+  cardType: recognition
+  lemma: подарок
+  target: подарок
+  prompt: подарок
+  answer: present
+  acceptedAnswers:
+    - gift
+  reading: podárok
+  sentence: Это маленький подарок для вас.
+  sentenceTranslation: This is a small present for you.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: The plural drops the о and becomes подарки.
+- id: russian-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: work-study
+  cardType: recognition
+  lemma: офис
+  target: офис
+  prompt: офис
+  answer: office
+  reading: ófis
+  sentence: Наш офис находится в центре.
+  sentenceTranslation: Our office is in the centre.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: At the office is в офисе.
+- id: russian-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: connectors
+  cardType: cloze
+  lemma: конечно
+  target: конечно
+  prompt: Да, ___, я вам помогу.
+  answer: конечно
+  hint: (of course)
+  reading: konéshno
+  sentence: Да, конечно, я вам помогу.
+  sentenceTranslation: Yes, of course, I'll help you.
+  grammarTags:
+    - adverb
+  explanation: Чн is pronounced shn here.
+- id: russian-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: opinions
+  cardType: production
+  lemma: я согласен
+  target: я согласен
+  prompt: I agree
+  answer: я согласен
+  acceptedAnswers:
+    - согласен
+  hint: (a man speaking)
+  reading: ya soglásen
+  sentence: Да, я согласен с вами.
+  sentenceTranslation: Yes, I agree with you.
+  grammarTags:
+    - phrase
+  explanation: Masculine speaker. Women say согласна.
+- id: russian-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: greetings
+  cardType: recognition
+  lemma: имя
+  target: имя
+  prompt: имя
+  answer: name
+  acceptedAnswers:
+    - first name
+  reading: ímya
+  sentence: У неё очень красивое имя.
+  sentenceTranslation: She has a very beautiful name.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+  explanation: Neuter noun like время. A surname is фамилия.
+- id: russian-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: food-dining
+  cardType: cloze
+  lemma: хотеть
+  target: хочешь
+  prompt: Ты ___ ещё чаю?
+  answer: хочешь
+  hint: (want)
+  reading: khóchesh
+  sentence: Ты хочешь ещё чаю?
+  sentenceTranslation: Do you want some more tea?
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - second-person
+    - singular
+  explanation: The singular forms of хотеть have ч.
+- id: russian-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: travel
+  cardType: recognition
+  lemma: ехать
+  target: еду
+  prompt: еду
+  answer: I am going
+  acceptedAnswers:
+    - I'm going
+    - I go
+  reading: yédu
+  sentence: Летом я еду в Петербург.
+  sentenceTranslation: In summer I am going to Saint Petersburg.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: Going by transport, one direction. On foot is иду.
+- id: russian-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: daily-routine
+  cardType: production
+  lemma: гулять
+  target: гулять
+  prompt: to go for a walk
+  answer: гулять
+  acceptedAnswers:
+    - погулять
+    - идти гулять
+    - пойти гулять
+  reading: gulyát’
+  sentence: Мы любим гулять в парке.
+  sentenceTranslation: We love to walk in the park.
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+  explanation: Imperfective. It means walking for pleasure.
+- id: russian-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: time-numbers
+  cardType: recognition
+  lemma: понедельник
+  target: Понедельник
+  prompt: понедельник
+  answer: Monday
+  reading: ponedél’nik
+  sentence: Понедельник трудный день для всех.
+  sentenceTranslation: Monday is a hard day for everyone.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Weekdays start with a small letter. On Monday is в понедельник.
+- id: russian-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: shopping
+  cardType: cloze
+  lemma: покупать
+  target: покупает
+  prompt: Она всегда ___ продукты здесь.
+  answer: покупает
+  hint: (buys)
+  reading: pokupáyet
+  sentence: Она всегда покупает продукты здесь.
+  sentenceTranslation: She always buys groceries here.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+    - singular
+  explanation: Imperfective for repeated actions.
+- id: russian-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: health-help
+  cardType: recognition
+  lemma: я устал
+  target: Я устал
+  prompt: я устал
+  answer: I'm tired
+  acceptedAnswers:
+    - I am tired
+  reading: ya ustál
+  sentence: Я устал и хочу отдохнуть.
+  sentenceTranslation: I am tired and want to rest.
+  grammarTags:
+    - phrase
+  explanation: Said by a man. Women say я устала.
+- id: russian-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: work-study
+  cardType: recognition
+  lemma: работать
+  target: работает
+  prompt: работает
+  answer: works
+  reading: rabótayet
+  sentence: Моя подруга работает в больнице.
+  sentenceTranslation: My friend works at a hospital.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+    - singular
+  explanation: Also used for machines and shops that are open.
+- id: russian-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: connectors
+  cardType: cloze
+  lemma: для
+  target: для
+  prompt: Этот подарок ___ моей дочери.
+  answer: для
+  hint: (for)
+  reading: dlya
+  sentence: Этот подарок для моей дочери.
+  sentenceTranslation: This present is for my daughter.
+  grammarTags:
+    - preposition
+  explanation: Takes the genitive.
+- id: russian-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: opinions
+  cardType: production
+  lemma: легко
+  target: легко
+  prompt: easy
+  answer: легко
+  acceptedAnswers:
+    - просто
+    - нетрудно
+  reading: lekhkó
+  sentence: Мне легко учить новые слова.
+  sentenceTranslation: It is easy for me to learn new words.
+  grammarTags:
+    - adverb
+  explanation: The г is pronounced kh. It also means easily and lightly.
+  hint: (adverb, it is easy)
+- id: russian-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: greetings
+  cardType: recognition
+  lemma: сын
+  target: сын
+  prompt: сын
+  answer: son
+  reading: syn
+  sentence: Мой сын ходит в детский сад.
+  sentenceTranslation: My son goes to nursery.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Irregular plural сыновья.
+- id: russian-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: greetings
+  cardType: cloze
+  lemma: дочь
+  target: дочь
+  prompt: Их младшая ___ учится в школе.
+  answer: дочь
+  acceptedAnswers:
+    - дочка
+  hint: (daughter)
+  reading: doch
+  sentence: Их младшая дочь учится в школе.
+  sentenceTranslation: Their younger daughter goes to school.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Other forms add ер, as in дочери. Дочка is affectionate.
+- id: russian-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: food-dining
+  cardType: recognition
+  lemma: сыр
+  target: сыр
+  prompt: сыр
+  answer: cheese
+  reading: syr
+  sentence: Я люблю чёрный хлеб и сыр.
+  sentenceTranslation: I love rye bread and cheese.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: Masculine. With cheese is с сыром.
+- id: russian-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: travel
+  cardType: production
+  lemma: билет
+  target: билет
+  prompt: ticket
+  answer: билет
+  reading: bilét
+  sentence: Я уже купил билет на поезд.
+  sentenceTranslation: I have already bought a train ticket.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: A ticket for the train is билет на поезд.
+- id: russian-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: daily-routine
+  cardType: recognition
+  lemma: завтракать
+  target: завтракаю
+  prompt: завтракаю
+  answer: I have breakfast
+  acceptedAnswers:
+    - I eat breakfast
+  reading: závtrakayu
+  sentence: Обычно я завтракаю в кафе.
+  sentenceTranslation: I usually have breakfast in a cafe.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - singular
+  explanation: One verb covers have breakfast.
+- id: russian-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: time-numbers
+  cardType: cloze
+  lemma: рано
+  target: рано
+  prompt: Завтра мне нужно встать ___.
+  answer: рано
+  hint: (early)
+  reading: ráno
+  sentence: Завтра мне нужно встать рано.
+  sentenceTranslation: Tomorrow I need to get up early.
+  grammarTags:
+    - adverb
+  explanation: The opposite is поздно.
+- id: russian-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: shopping
+  cardType: recognition
+  lemma: показать
+  target: Покажите
+  prompt: покажите
+  answer: show
+  acceptedAnswers:
+    - show me
+  reading: pokazhíte
+  sentence: Покажите, пожалуйста, эту рубашку.
+  sentenceTranslation: Please show me this shirt.
+  grammarTags:
+    - verb
+    - perfective
+    - imperative
+    - plural
+  explanation: Useful in shops where goods are behind a counter.
+- id: russian-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: work-study
+  cardType: recognition
+  lemma: друзья
+  target: друзья
+  prompt: друзья
+  answer: friends
+  reading: druz’yá
+  sentence: Мои друзья тоже учат русский.
+  sentenceTranslation: My friends are learning Russian too.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - plural
+  explanation: Irregular plural of друг.
+- id: russian-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: health-help
+  cardType: cloze
+  lemma: больной
+  target: болен
+  prompt: Папа ___ и лежит дома.
+  answer: болен
+  hint: (ill)
+  reading: bólen
+  sentence: Папа болен и лежит дома.
+  sentenceTranslation: Dad is ill and is lying in bed at home.
+  grammarTags:
+    - short-adjective
+    - masculine
+    - singular
+  explanation: Short adjective. A woman is больна.
+- id: russian-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: connectors
+  cardType: production
+  lemma: потому что я устал
+  target: потому что я устал
+  prompt: because I'm tired
+  answer: потому что я устал
+  acceptedAnswers:
+    - потому что устал
+  hint: (a man speaking)
+  reading: potomú shto ya ustál
+  sentence: Я не пойду, потому что я устал.
+  sentenceTranslation: I won't go because I'm tired.
+  grammarTags:
+    - phrase
+  explanation: Combine потому что with a full clause.
+- id: russian-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: opinions
+  cardType: recognition
+  lemma: какой
+  target: Какой
+  prompt: какой
+  answer: what
+  acceptedAnswers:
+    - which
+    - what kind of
+  reading: kakóy
+  sentence: Какой цвет тебе нравится?
+  sentenceTranslation: Which colour do you like?
+  grammarTags:
+    - pronoun
+  explanation: Masculine form. Feminine is какая.
+- id: russian-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: greetings
+  cardType: cloze
+  lemma: праздник
+  target: праздником
+  prompt: Дорогие друзья, с ___!
+  answer: праздником
+  hint: (holiday)
+  reading: prázdnikom
+  sentence: Дорогие друзья, с праздником!
+  sentenceTranslation: Dear friends, happy holiday!
+  grammarTags:
+    - noun
+    - masculine
+    - instrumental
+    - singular
+  explanation: С plus the instrumental makes a greeting for any holiday.
+- id: russian-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: food-dining
+  cardType: recognition
+  lemma: завтрак
+  target: Завтрак
+  prompt: завтрак
+  answer: breakfast
+  reading: závtrak
+  sentence: Завтрак уже готов, иди сюда!
+  sentenceTranslation: Breakfast is ready, come here!
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: The вт cluster is pronounced ft.
+- id: russian-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: travel
+  cardType: production
+  lemma: аэропорт
+  target: аэропорт
+  prompt: airport
+  answer: аэропорт
+  reading: aeropórt
+  sentence: Скажите, как доехать в аэропорт?
+  sentenceTranslation: Tell me, how do I get to the airport?
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: At the airport is в аэропорту with stress on the ending.
+- id: russian-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: daily-routine
+  cardType: recognition
+  lemma: телефон
+  target: телефон
+  prompt: телефон
+  answer: phone
+  acceptedAnswers:
+    - telephone
+  reading: telefón
+  sentence: Мой телефон лежит на столе.
+  sentenceTranslation: My phone is on the table.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Also means phone number in casual speech.
+- id: russian-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: time-numbers
+  cardType: cloze
+  lemma: суббота
+  target: суббота
+  prompt: Сегодня ___, а не пятница.
+  answer: суббота
+  hint: (Saturday)
+  reading: subbóta
+  sentence: Сегодня суббота, а не пятница.
+  sentenceTranslation: Today is Saturday, not Friday.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: On Saturday is в субботу.
+- id: russian-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: shopping
+  cardType: recognition
+  lemma: рубашка
+  target: рубашка
+  prompt: рубашка
+  answer: shirt
+  reading: rubáshka
+  sentence: Эта белая рубашка тебе идёт.
+  sentenceTranslation: This white shirt suits you.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Идёт with the dative means suits.
+- id: russian-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: work-study
+  cardType: recognition
+  lemma: экзамен
+  target: экзамен
+  prompt: экзамен
+  answer: exam
+  reading: ekzámen
+  sentence: Завтра у меня важный экзамен.
+  sentenceTranslation: Tomorrow I have an important exam.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: To take is сдавать and to pass is сдать.
+- id: russian-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: connectors
+  cardType: cloze
+  lemma: ещё
+  target: ещё
+  prompt: Бабушка ___ спит, говори тихо.
+  answer: ещё
+  acceptedAnswers:
+    - всё ещё
+    - еще
+    - все еще
+  hint: (still)
+  reading: yeshchó
+  sentence: Бабушка ещё спит, говори тихо.
+  sentenceTranslation: Grandma is still asleep, speak quietly.
+  grammarTags:
+    - adverb
+  explanation: Also means more or another. Ещё не means not yet.
+- id: russian-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: health-help
+  cardType: production
+  lemma: вода
+  target: вода
+  prompt: water
+  answer: вода
+  reading: vodá
+  sentence: В бутылке есть холодная вода.
+  sentenceTranslation: There is cold water in the bottle.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: As an object it becomes воду.
+- id: russian-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: greetings
+  cardType: recognition
+  lemma: с днём рождения
+  target: с днём рождения
+  prompt: с днём рождения
+  answer: happy birthday
+  reading: s dnyóm rozhdéniya
+  sentence: Дорогая Оля, с днём рождения!
+  sentenceTranslation: Dear Olya, happy birthday!
+  grammarTags:
+    - phrase
+  explanation: С plus the instrumental, with a hidden поздравляю.
+- id: russian-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: greetings
+  cardType: cloze
+  lemma: родитель
+  target: родители
+  prompt: Мои ___ живут в деревне.
+  answer: родители
+  hint: (parents)
+  reading: rodíteli
+  sentence: Мои родители живут в деревне.
+  sentenceTranslation: My parents live in a village.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - plural
+  explanation: Almost always used in the plural.
+- id: russian-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: food-dining
+  cardType: recognition
+  lemma: пить
+  target: пить
+  prompt: пить
+  answer: to drink
+  acceptedAnswers:
+    - drink
+  reading: pit’
+  sentence: Врач говорит пить больше воды.
+  sentenceTranslation: The doctor says to drink more water.
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+  explanation: Present tense is я пью, ты пьёшь.
+- id: russian-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: travel
+  cardType: production
+  lemma: мы едем
+  target: Мы едем
+  prompt: we are going
+  answer: мы едем
+  acceptedAnswers:
+    - едем
+  hint: (by transport)
+  reading: my yédem
+  sentence: Мы едем на море в июле.
+  sentenceTranslation: We are going to the seaside in July.
+  grammarTags:
+    - phrase
+  explanation: Едем shows travel by transport. On foot is идём.
+- id: russian-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: daily-routine
+  cardType: recognition
+  lemma: кухня
+  target: кухня
+  prompt: кухня
+  answer: kitchen
+  reading: kúkhnya
+  sentence: Наша кухня маленькая и светлая.
+  sentenceTranslation: Our kitchen is small and bright.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: In the kitchen is на кухне.
+- id: russian-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: time-numbers
+  cardType: cloze
+  lemma: лет
+  target: лет
+  prompt: Моему сыну восемь ___.
+  answer: лет
+  hint: (years)
+  reading: let
+  sentence: Моему сыну восемь лет.
+  sentenceTranslation: My son is eight years old.
+  grammarTags:
+    - noun
+    - masculine
+    - genitive
+    - plural
+  explanation: Age uses the dative person plus a number.
+- id: russian-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: shopping
+  cardType: recognition
+  lemma: молоко
+  target: молоко
+  prompt: молоко
+  answer: milk
+  reading: molokó
+  sentence: В холодильнике есть свежее молоко.
+  sentenceTranslation: There is fresh milk in the fridge.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+  explanation: Only the last о sounds like o. The others sound like a.
+- id: russian-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: work-study
+  cardType: recognition
+  lemma: слово
+  target: слово
+  prompt: слово
+  answer: word
+  reading: slóvo
+  sentence: Как пишется это слово?
+  sentenceTranslation: How is this word spelled?
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+  explanation: Plural is слова with stress on the ending.
+- id: russian-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: health-help
+  cardType: cloze
+  lemma: жарко
+  target: жарко
+  prompt: Сегодня очень ___, пойдём купаться!
+  answer: жарко
+  hint: (hot)
+  reading: zhárko
+  sentence: Сегодня очень жарко, пойдём купаться!
+  sentenceTranslation: It's very hot today, let's go swimming!
+  grammarTags:
+    - adverb
+  explanation: For weather and how you feel. Hot food is горячий.
+- id: russian-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: opinions
+  cardType: production
+  lemma: мне нравится
+  target: Мне нравится
+  prompt: I like
+  answer: мне нравится
+  acceptedAnswers:
+    - нравится
+  hint: (it, singular)
+  reading: mne nrávitsa
+  sentence: Мне нравится русская музыка.
+  sentenceTranslation: I like Russian music.
+  grammarTags:
+    - phrase
+  explanation: The person is in the dative. Use нравятся with plurals.
+- id: russian-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: connectors
+  cardType: recognition
+  lemma: чей
+  target: Чей
+  prompt: чей
+  answer: whose
+  reading: chey
+  sentence: Чей это чёрный зонт?
+  sentenceTranslation: Whose black umbrella is this?
+  grammarTags:
+    - pronoun
+  explanation: Masculine form. Others are чья, чьё and чьи.
+- id: russian-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: greetings
+  cardType: cloze
+  lemma: познакомиться
+  target: познакомиться
+  prompt: Я рад ___ с вами.
+  answer: познакомиться
+  hint: (meet)
+  reading: poznakómitsa
+  sentence: Я рад познакомиться с вами.
+  sentenceTranslation: I am glad to meet you.
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+  explanation: To meet for the first time. It takes с plus the instrumental.
+- id: russian-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: food-dining
+  cardType: recognition
+  lemma: картошка
+  target: картошка
+  prompt: картошка
+  answer: potatoes
+  acceptedAnswers:
+    - potato
+  reading: kartóshka
+  sentence: Сегодня на ужин жареная картошка.
+  sentenceTranslation: There are fried potatoes for dinner today.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Singular form for a mass of potatoes.
+- id: russian-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: daily-routine
+  cardType: production
+  lemma: кошка
+  target: кошка
+  prompt: cat
+  answer: кошка
+  acceptedAnswers:
+    - кот
+  reading: kóshka
+  sentence: Наша кошка спит на диване.
+  sentenceTranslation: Our cat sleeps on the sofa.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: General word for a cat. A tomcat is кот.
+- id: russian-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: travel
+  cardType: recognition
+  lemma: карта
+  target: карта
+  prompt: карта
+  answer: map
+  acceptedAnswers:
+    - card
+  reading: kárta
+  sentence: У вас есть карта города?
+  sentenceTranslation: Do you have a map of the city?
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Also means a bank card and a playing card.
+- id: russian-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: time-numbers
+  cardType: cloze
+  lemma: половина
+  target: половина
+  prompt: Уже ___ седьмого, вставай!
+  answer: половина
+  acceptedAnswers:
+    - пол
+  hint: (half)
+  reading: polovína
+  sentence: Уже половина седьмого, вставай!
+  sentenceTranslation: It's already half past six, get up!
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Half past counts toward the next hour, so this is half of the seventh.
+- id: russian-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: shopping
+  cardType: recognition
+  lemma: туфля
+  target: туфли
+  prompt: туфли
+  answer: shoes
+  reading: túfli
+  sentence: Эти туфли мне малы.
+  sentenceTranslation: These shoes are too small for me.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - plural
+  explanation: Dress shoes. The general word is обувь.
+- id: russian-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: work-study
+  cardType: recognition
+  lemma: письмо
+  target: письмо
+  prompt: письмо
+  answer: letter
+  reading: pis’mó
+  sentence: Я получил письмо от друга.
+  sentenceTranslation: I got a letter from a friend.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+  explanation: Also used for an email in work life.
+- id: russian-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: connectors
+  cardType: cloze
+  lemma: без
+  target: без
+  prompt: Я пью кофе ___ сахара.
+  answer: без
+  hint: (without)
+  reading: bez
+  sentence: Я пью кофе без сахара.
+  sentenceTranslation: I drink coffee without sugar.
+  grammarTags:
+    - preposition
+  explanation: Always followed by the genitive.
+- id: russian-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: health-help
+  cardType: production
+  lemma: нога
+  target: нога
+  prompt: leg
+  answer: нога
+  reading: nogá
+  sentence: У дедушки болит нога.
+  sentenceTranslation: Grandpa's leg hurts.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Covers both foot and leg.
+- id: russian-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: opinions
+  cardType: recognition
+  lemma: трудно
+  target: трудно
+  prompt: трудно
+  answer: difficult
+  acceptedAnswers:
+    - hard
+  reading: trúdno
+  sentence: Сначала мне было очень трудно.
+  sentenceTranslation: At first it was very hard for me.
+  grammarTags:
+    - adverb
+  explanation: Impersonal. The person is in the dative.
+- id: russian-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: greetings
+  cardType: cloze
+  lemma: спокойный
+  target: спокойной
+  prompt: Уже поздно, ___ ночи!
+  answer: спокойной
+  hint: (good)
+  reading: spokóynoy
+  sentence: Уже поздно, спокойной ночи!
+  sentenceTranslation: It's late already, good night!
+  grammarTags:
+    - adjective
+    - feminine
+    - singular
+    - genitive
+  explanation: Literally of a calm night, a genitive wish.
+- id: russian-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: food-dining
+  cardType: recognition
+  lemma: ужин
+  target: ужин
+  prompt: ужин
+  answer: dinner
+  acceptedAnswers:
+    - supper
+  reading: úzhin
+  sentence: Мама готовит ужин на кухне.
+  sentenceTranslation: Mum is cooking dinner in the kitchen.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: To have dinner is ужинать.
+- id: russian-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: daily-routine
+  cardType: production
+  lemma: стул
+  target: стул
+  prompt: chair
+  answer: стул
+  reading: stul
+  sentence: Это старый деревянный стул.
+  sentenceTranslation: This is an old wooden chair.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Irregular plural стулья.
+- id: russian-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: travel
+  cardType: recognition
+  lemma: приехать
+  target: приехал
+  prompt: приехал
+  answer: arrived
+  acceptedAnswers:
+    - came
+  reading: priyékhal
+  sentence: Мой друг приехал из Киева.
+  sentenceTranslation: My friend has arrived from Kyiv.
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - masculine
+    - singular
+  explanation: Arrived by transport. A woman приехала.
+- id: russian-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: time-numbers
+  cardType: cloze
+  lemma: воскресенье
+  target: воскресенье
+  prompt: В это ___ мы отдыхаем.
+  answer: воскресенье
+  hint: (Sunday)
+  reading: voskresén’ye
+  sentence: В это воскресенье мы отдыхаем.
+  sentenceTranslation: This Sunday we are resting.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+  explanation: Neuter. The religious word Воскресение differs by one letter.
+- id: russian-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: shopping
+  cardType: recognition
+  lemma: дать
+  target: Дайте
+  prompt: дайте
+  answer: give
+  acceptedAnswers:
+    - give me
+  reading: dáyte
+  sentence: Дайте мне килограмм яблок, пожалуйста.
+  sentenceTranslation: Give me a kilo of apples, please.
+  grammarTags:
+    - verb
+    - perfective
+    - imperative
+    - plural
+  explanation: Polite or plural command. Add пожалуйста.
+- id: russian-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: work-study
+  cardType: recognition
+  lemma: ученик
+  target: ученик
+  prompt: ученик
+  answer: pupil
+  acceptedAnswers:
+    - student
+    - schoolboy
+  reading: ucheník
+  sentence: Этот ученик всегда хорошо отвечает.
+  sentenceTranslation: This pupil always answers well.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: A girl is ученица.
+- id: russian-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: connectors
+  cardType: cloze
+  lemma: рядом
+  target: рядом
+  prompt: Моя школа ___ с метро.
+  answer: рядом
+  hint: (next to)
+  reading: ryádom
+  sentence: Моя школа рядом с метро.
+  sentenceTranslation: My school is next to the metro.
+  grammarTags:
+    - adverb
+  explanation: Followed by с and the instrumental.
+- id: russian-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: health-help
+  cardType: production
+  lemma: глаз
+  target: глаз
+  prompt: eye
+  answer: глаз
+  reading: glaz
+  sentence: У меня красный левый глаз.
+  sentenceTranslation: My left eye is red.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Plural is глаза with stress on the ending.
+- id: russian-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: health-help
+  cardType: recognition
+  lemma: мне лучше
+  target: мне лучше
+  prompt: мне лучше
+  answer: I feel better
+  acceptedAnswers:
+    - I'm better
+    - I am better
+  reading: mne lúchshe
+  sentence: Спасибо, сегодня мне лучше.
+  sentenceTranslation: Thank you, I feel better today.
+  grammarTags:
+    - phrase
+  explanation: Лучше is the comparative of хорошо.
+- id: russian-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: greetings
+  cardType: cloze
+  lemma: гость
+  target: гости
+  prompt: Сегодня вечером к нам придут ___.
+  answer: гости
+  hint: (guests)
+  reading: gósti
+  sentence: Сегодня вечером к нам придут гости.
+  sentenceTranslation: Guests are coming to our place this evening.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - plural
+  explanation: Plural of гость. To visit someone is идти в гости.
+- id: russian-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: opinions
+  cardType: recognition
+  lemma: старый
+  target: старый
+  prompt: старый
+  answer: old
+  reading: stáry
+  sentence: Этот старый мост очень известный.
+  sentenceTranslation: This old bridge is very famous.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+    - nominative
+  explanation: For things and people. The opposite for things is новый.
+- id: russian-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: daily-routine
+  cardType: production
+  lemma: цветок
+  target: цветы
+  prompt: flowers
+  answer: цветы
+  reading: tsvetý
+  sentence: На окне стоят красивые цветы.
+  sentenceTranslation: There are beautiful flowers on the windowsill.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - plural
+  explanation: Singular is цветок. Give an odd number of flowers as a gift.
+- id: russian-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: travel
+  cardType: recognition
+  lemma: быстро
+  target: быстро
+  prompt: быстро
+  answer: quickly
+  acceptedAnswers:
+    - fast
+  reading: býstro
+  sentence: Мы быстро доехали до центра.
+  sentenceTranslation: We got to the centre quickly.
+  grammarTags:
+    - adverb
+  explanation: The opposite is медленно.
+- id: russian-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: time-numbers
+  cardType: cloze
+  lemma: сколько лет
+  target: сколько
+  prompt: Девочка, скажи, ___ тебе лет?
+  answer: сколько
+  hint: (how many)
+  reading: skól’ko
+  sentence: Девочка, скажи, сколько тебе лет?
+  sentenceTranslation: Little girl, tell me, how old are you?
+  grammarTags:
+    - adverb
+  explanation: Literally how many years to you.
+- id: russian-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: shopping
+  cardType: recognition
+  lemma: магазин закрыт
+  target: магазин закрыт
+  prompt: магазин закрыт
+  answer: the shop is closed
+  reading: magazín zakrýt
+  sentence: Извините, магазин закрыт до утра.
+  sentenceTranslation: Sorry, the shop is closed until morning.
+  grammarTags:
+    - phrase
+  explanation: Закрыт is the short masculine form.
+- id: russian-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: work-study
+  cardType: recognition
+  lemma: читать
+  target: читать
+  prompt: читать
+  answer: to read
+  acceptedAnswers:
+    - read
+  reading: chitát’
+  sentence: Дочка учится читать и писать.
+  sentenceTranslation: Our daughter is learning to read and write.
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+  explanation: Imperfective. The perfective is прочитать.
+- id: russian-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: connectors
+  cardType: cloze
+  lemma: после
+  target: после
+  prompt: Мы пойдём в кино ___ ужина.
+  answer: после
+  hint: (after)
+  reading: pósle
+  sentence: Мы пойдём в кино после ужина.
+  sentenceTranslation: We'll go to the cinema after dinner.
+  grammarTags:
+    - preposition
+  explanation: Followed by the genitive.
+- id: russian-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: food-dining
+  cardType: production
+  lemma: кофе без молока
+  target: кофе без молока
+  prompt: coffee without milk
+  answer: кофе без молока
+  acceptedAnswers:
+    - чёрный кофе
+    - черный кофе
+  reading: kófe bez moloká
+  sentence: Мне, пожалуйста, кофе без молока.
+  sentenceTranslation: A coffee without milk for me, please.
+  grammarTags:
+    - phrase
+  explanation: Без takes the genitive. Кофе never changes.
+- id: russian-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: greetings
+  cardType: recognition
+  lemma: его
+  target: его
+  prompt: его
+  answer: him
+  acceptedAnswers:
+    - his
+  reading: yevó
+  sentence: Я хорошо знаю его.
+  sentenceTranslation: I know him well.
+  grammarTags:
+    - pronoun
+  explanation: The г sounds like v. It also means his and never changes in that sense.
+- id: russian-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: food-dining
+  cardType: cloze
+  lemma: голодный
+  target: голодный
+  prompt: Я сегодня не ___, спасибо.
+  answer: голодный
+  hint: (hungry, a man speaking)
+  reading: golódny
+  sentence: Я сегодня не голодный, спасибо.
+  sentenceTranslation: I'm not hungry today, thank you.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+    - nominative
+  explanation: Said by a man. Women say голодная.
+  acceptedAnswers:
+    - голоден
+- id: russian-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: travel
+  cardType: recognition
+  lemma: такси
+  target: Такси
+  prompt: такси
+  answer: taxi
+  reading: taksí
+  sentence: Такси уже ждёт у подъезда.
+  sentenceTranslation: The taxi is already waiting at the entrance.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+  explanation: Neuter noun that never changes its form.
+- id: russian-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: daily-routine
+  cardType: production
+  lemma: кровать
+  target: кровать
+  prompt: bed
+  answer: кровать
+  reading: krovát’
+  sentence: В спальне стоит удобная кровать.
+  sentenceTranslation: There is a comfortable bed in the bedroom.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: Feminine noun ending in a soft sign.
+- id: russian-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: time-numbers
+  cardType: recognition
+  lemma: полчаса
+  target: полчаса
+  prompt: полчаса
+  answer: half an hour
+  reading: polchasá
+  sentence: Мы ждали автобус целых полчаса.
+  sentenceTranslation: We waited half an hour for the bus.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: One word made from half and hour.
+- id: russian-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: shopping
+  cardType: cloze
+  lemma: другой
+  target: другой
+  prompt: Покажите мне, пожалуйста, ___ цвет.
+  answer: другой
+  hint: (different)
+  reading: drugóy
+  sentence: Покажите мне, пожалуйста, другой цвет.
+  sentenceTranslation: Please show me a different colour.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+    - accusative
+  explanation: Means other or different. Masculine form.
+- id: russian-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: work-study
+  cardType: recognition
+  lemma: начальник
+  target: начальник
+  prompt: начальник
+  answer: boss
+  acceptedAnswers:
+    - manager
+  reading: nachál’nik
+  sentence: Мой начальник сегодня очень занят.
+  sentenceTranslation: My boss is very busy today.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+  explanation: Masculine form is used for women too.
+- id: russian-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: health-help
+  cardType: recognition
+  lemma: больница
+  target: больница
+  prompt: больница
+  answer: hospital
+  reading: bol’nítsa
+  sentence: Эта больница работает круглые сутки.
+  sentenceTranslation: This hospital is open around the clock.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+  explanation: In the hospital is в больнице. A clinic is поликлиника.
+- id: russian-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: connectors
+  cardType: cloze
+  lemma: чтобы
+  target: чтобы
+  prompt: Я учу русский, ___ читать Чехова.
+  answer: чтобы
+  hint: (in order to)
+  reading: shtóby
+  sentence: Я учу русский, чтобы читать Чехова.
+  sentenceTranslation: I'm learning Russian in order to read Chekhov.
+  grammarTags:
+    - conjunction
+  explanation: Use an infinitive after it when the subject is the same.
+- id: russian-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: opinions
+  cardType: production
+  lemma: я думаю, что да
+  target: Я думаю, что да
+  prompt: I think so
+  answer: я думаю, что да
+  acceptedAnswers:
+    - думаю, что да
+    - думаю, да
+    - я думаю, да
+  reading: ya dúmayu, shto da
+  sentence: Он дома? Я думаю, что да.
+  sentenceTranslation: Is he at home? I think so.
+  grammarTags:
+    - phrase
+  explanation: Literally I think that yes. The negative is думаю, что нет.
+- id: russian-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: greetings
+  cardType: recognition
+  lemma: сосед
+  target: соседи
+  prompt: соседи
+  answer: neighbours
+  acceptedAnswers:
+    - neighbors
+  reading: sosédi
+  sentence: Наши соседи очень милые люди.
+  sentenceTranslation: Our neighbours are very nice people.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - plural
+  explanation: Singular is сосед. The plural has a soft ending.
+- id: russian-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: food-dining
+  cardType: cloze
+  lemma: вкусный
+  target: вкусная
+  prompt: Какая ___ рыба, спасибо!
+  answer: вкусная
+  hint: (tasty)
+  reading: vkúsnaya
+  sentence: Какая вкусная рыба, спасибо!
+  sentenceTranslation: What tasty fish, thank you!
+  grammarTags:
+    - adjective
+    - feminine
+    - singular
+    - nominative
+  explanation: Feminine to agree with рыба.
+- id: russian-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: travel
+  cardType: recognition
+  lemma: паспорт
+  target: паспорт
+  prompt: паспорт
+  answer: passport
+  reading: pásport
+  sentence: Покажите, пожалуйста, ваш паспорт.
+  sentenceTranslation: Please show your passport.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+  explanation: Russians also have an internal passport as an ID card.
+- id: russian-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: daily-routine
+  cardType: cloze
+  lemma: смотреть
+  target: смотрим
+  prompt: По вечерам мы ___ фильмы.
+  answer: смотрим
+  hint: (watch)
+  reading: smótrim
+  sentence: По вечерам мы смотрим фильмы.
+  sentenceTranslation: In the evenings we watch films.
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - plural
+  explanation: To watch something takes the accusative with no preposition.
+- id: russian-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: time-numbers
+  cardType: recognition
+  lemma: поздно
+  target: поздно
+  prompt: поздно
+  answer: late
+  acceptedAnswers:
+    - it is late
+  reading: pózdno
+  sentence: Уже поздно, дети должны спать.
+  sentenceTranslation: It's late already, the children should be asleep.
+  grammarTags:
+    - adverb
+  explanation: The д is silent.
+- id: russian-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: shopping
+  cardType: production
+  lemma: красное платье
+  target: красное платье
+  prompt: red dress
+  answer: красное платье
+  reading: krásnoye plát’ye
+  sentence: Ей очень идёт красное платье.
+  sentenceTranslation: The red dress really suits her.
+  grammarTags:
+    - phrase
+  explanation: Платье is neuter, so the adjective ends in ое.
+- id: russian-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: work-study
+  cardType: recognition
+  lemma: учить
+  target: учить
+  prompt: учить
+  answer: to learn
+  acceptedAnswers:
+    - learn
+    - to study
+    - to teach
+  reading: uchít’
+  sentence: Мне нравится учить русский язык.
+  sentenceTranslation: I like learning Russian.
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+  explanation: Used for learning facts and words, with the accusative.
+- id: russian-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: health-help
+  cardType: cloze
+  lemma: лекарство
+  target: лекарство
+  prompt: Принимайте это ___ после еды.
+  answer: лекарство
+  hint: (medicine)
+  reading: lekárstvo
+  sentence: Принимайте это лекарство после еды.
+  sentenceTranslation: Take this medicine after meals.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+  explanation: Neuter noun. To take medicine is принимать.
+- id: russian-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: opinions
+  cardType: recognition
+  lemma: лучше
+  target: лучше
+  prompt: лучше
+  answer: better
+  reading: lúchshe
+  sentence: Дома лучше, чем в гостях.
+  sentenceTranslation: It is better at home than visiting others.
+  grammarTags:
+    - adverb
+  explanation: Irregular comparative of хорошо and хороший. Than is чем.
+- id: russian-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: greetings
+  cardType: production
+  lemma: увидимся завтра
+  target: увидимся завтра
+  prompt: see you tomorrow
+  answer: увидимся завтра
+  acceptedAnswers:
+    - до завтра
+  reading: uvídimsya závtra
+  sentence: Мне пора домой, увидимся завтра!
+  sentenceTranslation: I have to go home, see you tomorrow!
+  grammarTags:
+    - phrase
+  explanation: Friendly goodbye. До завтра is the shortest version.

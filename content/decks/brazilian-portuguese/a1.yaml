@@ -1,0 +1,4443 @@
+- id: brazilian-portuguese-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  lemma: oi
+  target: Oi, tudo bem?
+  prompt: Oi, tudo bem?
+  answer: Hi, how are you?
+  acceptedAnswers: ["Hi, how's it going?", "Hi, all good?", "Hi, everything good?"]
+  sentence: Oi, tudo bem com você?
+  sentenceTranslation: Hi, how are you doing?
+  explanation: The everyday Brazilian greeting for friends and strangers alike.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: greetings
+  cardType: recognition
+  lemma: bom dia
+  target: Bom dia!
+  prompt: Bom dia!
+  answer: Good morning!
+  acceptedAnswers: [Good morning]
+  sentence: Bom dia, Ana, tudo bem?
+  sentenceTranslation: Good morning, Ana, how are you?
+  explanation: Used until about noon, also with strangers in shops and elevators.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: health-help
+  cardType: production
+  lemma: entender
+  target: Eu não entendo
+  prompt: I don't understand
+  answer: Eu não entendo
+  acceptedAnswers: [Não entendo, Eu não entendi, Não entendi]
+  sentence: Desculpa, eu não entendo português.
+  sentenceTranslation: Sorry, I don't understand Portuguese.
+  explanation: Put não right before the verb to make it negative.
+  grammarTags: [phrase, verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: greetings
+  cardType: production
+  lemma: obrigado
+  target: Obrigado
+  prompt: Thank you
+  answer: Obrigado
+  acceptedAnswers: [Obrigada, Muito obrigado, Muito obrigada, Valeu]
+  sentence: Muito obrigado pela ajuda, Ana.
+  sentenceTranslation: Thank you very much for the help, Ana.
+  explanation: Men say obrigado and women say obrigada, whoever they are thanking.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: health-help
+  cardType: recognition
+  lemma: falar
+  target: Você fala inglês?
+  prompt: Você fala inglês?
+  answer: Do you speak English?
+  sentence: Oi, você fala inglês ou espanhol?
+  sentenceTranslation: Hi, do you speak English or Spanish?
+  explanation: A rising tone alone turns a statement into a question.
+  grammarTags: [phrase, verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: greetings
+  cardType: recognition
+  lemma: por favor
+  target: Por favor
+  prompt: Por favor
+  answer: Please
+  sentence: Um café, por favor, moça.
+  sentenceTranslation: A coffee, please, miss.
+  explanation: Goes at the start or end of a request.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: shopping
+  cardType: recognition
+  lemma: custar
+  target: Quanto custa?
+  prompt: Quanto custa?
+  answer: How much does it cost?
+  acceptedAnswers: ["How much is it?", "How much?"]
+  sentence: Quanto custa essa camisa azul?
+  sentenceTranslation: How much does this blue shirt cost?
+  explanation: Point at an item and add isso or esse to be specific.
+  grammarTags: [phrase, verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: greetings
+  cardType: recognition
+  lemma: desculpa
+  target: Desculpa!
+  prompt: Desculpa!
+  answer: Sorry!
+  acceptedAnswers: [Sorry, I'm sorry, Excuse me]
+  sentence: Desculpa, eu não falo português.
+  sentenceTranslation: Sorry, I don't speak Portuguese.
+  explanation: Works for apologies and for getting attention. Desculpe is slightly more formal.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: travel
+  cardType: production
+  lemma: ficar
+  target: Onde fica o banheiro?
+  prompt: Where is the bathroom?
+  answer: Onde fica o banheiro?
+  acceptedAnswers: ["Onde é o banheiro?", "Onde está o banheiro?", "Onde tem um banheiro?"]
+  sentence: Com licença, onde fica o banheiro?
+  sentenceTranslation: Excuse me, where is the bathroom?
+  explanation: Ficar gives the location of things that do not move.
+  grammarTags: [phrase, verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: greetings
+  cardType: cloze
+  lemma: conhecer
+  target: conhecer
+  prompt: Prazer em ___ você, Pedro.
+  answer: conhecer
+  hint: (to meet)
+  sentence: Prazer em conhecer você, Pedro.
+  sentenceTranslation: Nice to meet you, Pedro.
+  explanation: The full form of the greeting. Just saying prazer is also common.
+  grammarTags: [phrase, verb, infinitive]
+
+- id: brazilian-portuguese-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: food-dining
+  cardType: production
+  lemma: conta
+  target: A conta, por favor
+  prompt: The bill, please
+  answer: A conta, por favor
+  acceptedAnswers: ["Por favor, a conta", "Me traz a conta, por favor"]
+  sentence: Moço, a conta, por favor.
+  sentenceTranslation: Waiter, the bill, please.
+  explanation: Waiters rarely bring the bill until you ask for it.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: greetings
+  cardType: recognition
+  lemma: com licença
+  target: Com licença
+  prompt: Com licença
+  answer: Excuse me
+  acceptedAnswers: [Pardon me]
+  sentence: Com licença, posso passar aqui?
+  sentenceTranslation: Excuse me, can I get by here?
+  explanation: Say this to pass through a crowd or enter a room.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: health-help
+  cardType: recognition
+  lemma: repetir
+  target: Pode repetir?
+  prompt: Pode repetir?
+  answer: Can you repeat that?
+  acceptedAnswers: ["Can you repeat?", "Could you repeat that?", "Can you say that again?"]
+  sentence: Desculpa, pode repetir mais devagar?
+  sentenceTranslation: Sorry, can you repeat that more slowly?
+  explanation: Pode plus a verb is the easiest polite request.
+  grammarTags: [phrase, verb, infinitive]
+
+- id: brazilian-portuguese-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: greetings
+  cardType: recognition
+  lemma: tchau
+  target: Tchau!
+  prompt: Tchau!
+  answer: Bye!
+  acceptedAnswers: [Bye, Goodbye]
+  sentence: Tchau, Ana, até amanhã!
+  sentenceTranslation: Bye, Ana, see you tomorrow!
+  explanation: The normal goodbye in Brazil, often doubled as tchau tchau.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: health-help
+  cardType: cloze
+  lemma: devagar
+  target: devagar
+  prompt: Você pode falar mais ___, por favor?
+  answer: devagar
+  hint: (slowly)
+  sentence: Você pode falar mais devagar, por favor?
+  sentenceTranslation: Can you speak more slowly, please?
+  explanation: Mais devagar is a lifesaver when people talk fast.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: greetings
+  cardType: cloze
+  lemma: chamar
+  target: chamo
+  prompt: Oi, eu me ___ Marina.
+  answer: chamo
+  hint: (am called)
+  sentence: Oi, eu me chamo Marina.
+  sentenceTranslation: Hi, my name is Marina.
+  explanation: Literally I call myself. Meu nome é works too.
+  grammarTags: [phrase, verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: health-help
+  cardType: production
+  lemma: socorro
+  target: Socorro!
+  prompt: Help!
+  answer: Socorro!
+  acceptedAnswers: [Me ajuda!, Ajuda!]
+  hint: (emergency)
+  sentence: Socorro, alguém chama a polícia!
+  sentenceTranslation: Help, someone call the police!
+  explanation: Only for real emergencies. For everyday help say me ajuda.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: greetings
+  cardType: recognition
+  lemma: de nada
+  target: De nada
+  prompt: De nada
+  answer: You're welcome
+  acceptedAnswers: [You are welcome, No problem]
+  sentence: De nada, Pedro, até logo.
+  sentenceTranslation: You're welcome, Pedro, see you later.
+  explanation: The standard reply to obrigado. Imagina is a warmer option.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: food-dining
+  cardType: cloze
+  lemma: querer
+  target: quero
+  prompt: Oi, eu ___ um café, por favor.
+  answer: quero
+  hint: (want)
+  sentence: Oi, eu quero um café, por favor.
+  sentenceTranslation: Hi, I want a coffee, please.
+  explanation: Quero is normal when ordering and does not sound rude with por favor.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: greetings
+  cardType: recognition
+  lemma: boa tarde
+  target: Boa tarde!
+  prompt: Boa tarde!
+  answer: Good afternoon!
+  acceptedAnswers: [Good afternoon]
+  sentence: Boa tarde, senhor, tudo bem?
+  sentenceTranslation: Good afternoon, sir, how are you?
+  explanation: Used from noon until it gets dark.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: shopping
+  cardType: recognition
+  lemma: cartão
+  target: Pode ser no cartão?
+  prompt: Pode ser no cartão?
+  answer: Can I pay by card?
+  acceptedAnswers: ["Is card okay?", "Can it be by card?"]
+  sentence: Moça, pode ser no cartão?
+  sentenceTranslation: Miss, can I pay by card?
+  explanation: Cards are accepted almost everywhere in Brazil, even at beach stands.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: greetings
+  cardType: recognition
+  lemma: boa noite
+  target: Boa noite!
+  prompt: Boa noite!
+  answer: Good evening!
+  acceptedAnswers: [Good night!, Good night, Good evening]
+  sentence: Boa noite, gente, até amanhã.
+  sentenceTranslation: Good night, everyone, see you tomorrow.
+  explanation: Both a hello after dark and a goodbye at bedtime.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: travel
+  cardType: cloze
+  lemma: precisar
+  target: preciso
+  prompt: Eu ___ de um táxi agora.
+  answer: preciso
+  hint: (need)
+  sentence: Eu preciso de um táxi agora.
+  sentenceTranslation: I need a taxi now.
+  explanation: Precisar takes de before a noun but not before a verb.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: greetings
+  cardType: recognition
+  lemma: nome
+  target: Qual é o seu nome?
+  prompt: Qual é o seu nome?
+  answer: What is your name?
+  acceptedAnswers: ["What's your name?"]
+  sentence: Oi, qual é o seu nome?
+  sentenceTranslation: Hi, what is your name?
+  explanation: Portuguese uses qual, not o que, to ask for a name.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: health-help
+  cardType: production
+  lemma: saber
+  target: Eu não sei
+  prompt: I don't know
+  answer: Eu não sei
+  acceptedAnswers: [Não sei, Sei não]
+  sentence: Desculpa, moça, eu não sei.
+  sentenceTranslation: Sorry, miss, I don't know.
+  explanation: In speech this often shrinks to sei não or não sei.
+  grammarTags: [phrase, verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: greetings
+  cardType: production
+  lemma: ser
+  target: Eu sou de Londres
+  prompt: I am from London
+  answer: Eu sou de Londres
+  acceptedAnswers: [Sou de Londres]
+  sentence: Eu sou de Londres, e você?
+  sentenceTranslation: I am from London, and you?
+  explanation: Ser de tells where someone comes from.
+  grammarTags: [phrase, verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: food-dining
+  cardType: recognition
+  lemma: água
+  target: Uma água sem gás
+  prompt: Uma água sem gás
+  answer: A still water
+  acceptedAnswers: [A water without gas, Still water, A non-sparkling water]
+  sentence: Uma água sem gás, por favor.
+  sentenceTranslation: A still water, please.
+  explanation: Com gás is sparkling. Waiters will often ask com ou sem gás.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: greetings
+  cardType: recognition
+  lemma: até logo
+  target: Até logo!
+  prompt: Até logo!
+  answer: See you later!
+  acceptedAnswers: [See you soon!, See you!]
+  sentence: Tchau, Pedro, até logo!
+  sentenceTranslation: Bye, Pedro, see you later!
+  explanation: Até means until, so many goodbyes start with it.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: shopping
+  cardType: cloze
+  lemma: só
+  target: só
+  prompt: Obrigada, eu ___ quero olhar.
+  answer: só
+  acceptedAnswers: [apenas]
+  hint: (just)
+  sentence: Obrigada, eu só quero olhar.
+  sentenceTranslation: Thanks, I just want to look.
+  explanation: A handy reply when a shop assistant approaches you.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: greetings
+  cardType: recognition
+  lemma: tá bom
+  target: Tá bom
+  prompt: Tá bom
+  answer: Okay
+  acceptedAnswers: [OK, All right, Alright, That's fine]
+  sentence: Tá bom, até amanhã então.
+  sentenceTranslation: Okay, see you tomorrow then.
+  explanation: Spoken form of está bom, used all day long to agree.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: travel
+  cardType: recognition
+  lemma: saída
+  target: Onde é a saída?
+  prompt: Onde é a saída?
+  answer: Where is the exit?
+  acceptedAnswers: ["Where's the exit?"]
+  sentence: Por favor, onde é a saída?
+  sentenceTranslation: Please, where is the exit?
+  explanation: Saída comes from sair, to leave. Look for it on signs.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: greetings
+  cardType: production
+  lemma: prazer
+  target: Prazer!
+  prompt: Nice to meet you!
+  answer: Prazer!
+  acceptedAnswers: [Muito prazer!, Prazer em conhecer você!]
+  hint: (one word)
+  sentence: Prazer, eu sou a Júlia.
+  sentenceTranslation: Nice to meet you, I'm Júlia.
+  explanation: Say it with a handshake or a kiss on the cheek.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: health-help
+  cardType: recognition
+  lemma: tudo certo
+  target: Tudo certo
+  prompt: Tudo certo
+  answer: Everything is fine
+  acceptedAnswers: [All good, All set, Everything's fine, Everything is OK]
+  sentence: Tudo certo com você, Pedro?
+  sentenceTranslation: Is everything fine with you, Pedro?
+  explanation: Works as a question, an answer or a confirmation of plans.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: greetings
+  cardType: recognition
+  lemma: você
+  target: E você?
+  prompt: E você?
+  answer: And you?
+  acceptedAnswers: ["What about you?", "How about you?"]
+  sentence: Eu sou de Recife, e você?
+  sentenceTranslation: I am from Recife, and you?
+  explanation: The simplest way to return any question.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: food-dining
+  cardType: production
+  lemma: açúcar
+  target: Sem açúcar, por favor
+  prompt: Without sugar, please
+  answer: Sem açúcar, por favor
+  acceptedAnswers: ["Por favor, sem açúcar"]
+  sentence: Um suco sem açúcar, por favor.
+  sentenceTranslation: A juice without sugar, please.
+  explanation: Juices and coffee often come sweet, so ask before they prepare it.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: greetings
+  cardType: cloze
+  lemma: semana
+  target: semana
+  prompt: Tchau, gente, bom fim de ___!
+  answer: semana
+  hint: (week)
+  sentence: Tchau, gente, bom fim de semana!
+  sentenceTranslation: Bye, everyone, have a good weekend!
+  explanation: Fim de semana is literally end of week.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: connectors
+  cardType: recognition
+  lemma: não
+  target: não
+  prompt: não
+  answer: "no"
+  acceptedAnswers: [not]
+  sentence: Não, obrigado, eu não quero.
+  sentenceTranslation: No, thank you, I don't want it.
+  explanation: One word covers both no and not.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: time-numbers
+  cardType: recognition
+  lemma: um
+  target: um
+  prompt: um
+  answer: one
+  acceptedAnswers: [a, an]
+  sentence: Eu tenho um irmão mais velho.
+  sentenceTranslation: I have one older brother.
+  explanation: Doubles as the article a. The feminine is uma.
+  grammarTags: [number, masculine]
+
+- id: brazilian-portuguese-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: greetings
+  cardType: cloze
+  lemma: ser
+  target: é
+  prompt: A Marina ___ minha amiga.
+  answer: é
+  hint: (is)
+  sentence: A Marina é minha amiga.
+  sentenceTranslation: Marina is my friend.
+  explanation: Ser is for identity and lasting qualities.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: connectors
+  cardType: cloze
+  lemma: com
+  target: com
+  prompt: Eu moro ___ minha mãe.
+  answer: com
+  hint: (with)
+  sentence: Eu moro com minha mãe.
+  sentenceTranslation: I live with my mother.
+  explanation: With me is comigo, a special fused form.
+  grammarTags: [preposition]
+
+- id: brazilian-portuguese-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: daily-routine
+  cardType: recognition
+  lemma: ter
+  target: eu tenho
+  prompt: eu tenho
+  answer: I have
+  sentence: Hoje eu tenho uma aula.
+  sentenceTranslation: Today I have a class.
+  explanation: Ter covers possession, age and obligation.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: time-numbers
+  cardType: production
+  lemma: agora
+  target: agora
+  prompt: now
+  answer: agora
+  sentence: Eu quero comer agora.
+  sentenceTranslation: I want to eat now.
+  explanation: For right now add mesmo, as in agora mesmo.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: connectors
+  cardType: recognition
+  lemma: mas
+  target: mas
+  prompt: mas
+  answer: but
+  sentence: Eu quero, mas não posso.
+  sentenceTranslation: I want to, but I can't.
+  explanation: Often sounds like mais in Brazilian speech.
+  grammarTags: [conjunction]
+
+- id: brazilian-portuguese-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: daily-routine
+  cardType: recognition
+  lemma: casa
+  target: a casa
+  prompt: a casa
+  answer: the house
+  acceptedAnswers: [the home, home, house]
+  sentence: A casa é muito grande.
+  sentenceTranslation: The house is very big.
+  explanation: Without the article, em casa means at home.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: opinions
+  cardType: recognition
+  lemma: bom
+  target: bom
+  prompt: bom
+  answer: good
+  sentence: O filme é muito bom.
+  sentenceTranslation: The movie is very good.
+  explanation: The feminine form is boa.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: connectors
+  cardType: recognition
+  lemma: isso
+  target: isso
+  prompt: isso
+  answer: that
+  acceptedAnswers: [this, it]
+  sentence: Isso é muito bom, Pedro.
+  sentenceTranslation: That is very good, Pedro.
+  explanation: Points to a thing or idea without naming it.
+  grammarTags: [pronoun]
+
+- id: brazilian-portuguese-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: time-numbers
+  cardType: recognition
+  lemma: dia
+  target: o dia
+  prompt: o dia
+  answer: the day
+  acceptedAnswers: [day]
+  sentence: O dia está muito bonito.
+  sentenceTranslation: The day is very beautiful.
+  explanation: Ends in a but is masculine.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: time-numbers
+  cardType: recognition
+  lemma: hoje
+  target: hoje
+  prompt: hoje
+  answer: today
+  sentence: Hoje é o meu aniversário.
+  sentenceTranslation: Today is my birthday.
+  explanation: The h is silent, so it starts with an o sound.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: connectors
+  cardType: recognition
+  lemma: como
+  target: como
+  prompt: como
+  answer: how
+  sentence: Como você vai para casa?
+  sentenceTranslation: How do you go home?
+  explanation: It can also mean like or as in comparisons.
+  grammarTags: [interrogative]
+
+- id: brazilian-portuguese-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: daily-routine
+  cardType: recognition
+  lemma: estar
+  target: eu estou
+  prompt: eu estou
+  answer: I am
+  acceptedAnswers: [I'm]
+  sentence: Hoje eu estou em casa.
+  sentenceTranslation: Today I am at home.
+  explanation: Estar is for states and locations that can change. Spoken as tô.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: time-numbers
+  cardType: production
+  lemma: dois
+  target: dois
+  prompt: two
+  answer: dois
+  hint: (masculine)
+  sentence: Eu quero dois pães, por favor.
+  sentenceTranslation: I want two bread rolls, please.
+  explanation: Two changes with gender, so feminine nouns take duas.
+  grammarTags: [number, masculine]
+
+- id: brazilian-portuguese-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: connectors
+  cardType: recognition
+  lemma: muito
+  target: muito
+  prompt: muito
+  answer: very
+  acceptedAnswers: [a lot, much]
+  sentence: O café está muito bom.
+  sentenceTranslation: The coffee is very good.
+  explanation: Means very before adjectives and a lot after verbs.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: travel
+  cardType: recognition
+  lemma: ir
+  target: eu vou
+  prompt: eu vou
+  answer: I go
+  acceptedAnswers: [I'm going, I am going, I will go]
+  sentence: Eu vou para o trabalho cedo.
+  sentenceTranslation: I go to work early.
+  explanation: Highly irregular verb. Vai is the form for você, ele and ela.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: daily-routine
+  cardType: cloze
+  lemma: ter
+  target: tem
+  prompt: O Pedro ___ dois filhos.
+  answer: tem
+  hint: (has)
+  sentence: O Pedro tem dois filhos.
+  sentenceTranslation: Pedro has two children.
+  explanation: Tem also means there is or there are in Brazil.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: connectors
+  cardType: recognition
+  lemma: para
+  target: para
+  prompt: para
+  answer: to
+  acceptedAnswers: [for, in order to]
+  sentence: Eu vou para o Rio amanhã.
+  sentenceTranslation: I'm going to Rio tomorrow.
+  explanation: Pronounced pra in everyday speech.
+  grammarTags: [preposition]
+
+- id: brazilian-portuguese-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: work-study
+  cardType: recognition
+  lemma: trabalho
+  target: o trabalho
+  prompt: o trabalho
+  answer: the work
+  acceptedAnswers: [the job, work, job]
+  sentence: O trabalho é perto de casa.
+  sentenceTranslation: Work is close to home.
+  explanation: Can mean a job, a workplace or a task.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: daily-routine
+  cardType: recognition
+  lemma: a gente
+  target: a gente
+  prompt: a gente
+  answer: we
+  acceptedAnswers: [us]
+  sentence: A gente mora em São Paulo.
+  sentenceTranslation: We live in São Paulo.
+  explanation: The everyday word for we. The verb stays in the ele or ela form.
+  grammarTags: [pronoun]
+
+- id: brazilian-portuguese-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: connectors
+  cardType: recognition
+  lemma: mais
+  target: mais
+  prompt: mais
+  answer: more
+  acceptedAnswers: [most]
+  sentence: Eu quero mais água, por favor.
+  sentenceTranslation: I want more water, please.
+  explanation: Also builds comparisons, as in mais caro.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: time-numbers
+  cardType: recognition
+  lemma: três
+  target: três
+  prompt: três
+  answer: three
+  sentence: Tem três pessoas na sala.
+  sentenceTranslation: There are three people in the room.
+  explanation: From three upward most numbers do not change for gender.
+  grammarTags: [number]
+
+- id: brazilian-portuguese-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: daily-routine
+  cardType: recognition
+  lemma: mãe
+  target: a mãe
+  prompt: a mãe
+  answer: the mother
+  acceptedAnswers: [the mom, the mum, mother, mom, mum]
+  sentence: A mãe da Júlia é professora.
+  sentenceTranslation: Júlia's mother is a teacher.
+  explanation: The ã is nasal, as if humming the vowel.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: connectors
+  cardType: production
+  lemma: aqui
+  target: aqui
+  prompt: here
+  answer: aqui
+  sentence: A minha casa é aqui.
+  sentenceTranslation: My house is here.
+  explanation: Close to the speaker. Aí is near the listener.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: travel
+  cardType: recognition
+  lemma: cidade
+  target: a cidade
+  prompt: a cidade
+  answer: the city
+  acceptedAnswers: [the town, city, town]
+  sentence: A cidade é grande e bonita.
+  sentenceTranslation: The city is big and beautiful.
+  explanation: Nouns ending in dade are always feminine.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: daily-routine
+  cardType: cloze
+  lemma: estar
+  target: está
+  prompt: A Ana ___ em casa hoje.
+  answer: está
+  acceptedAnswers: [tá]
+  hint: (is, right now)
+  sentence: A Ana está em casa hoje.
+  sentenceTranslation: Ana is at home today.
+  explanation: In speech it usually shortens to tá.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: connectors
+  cardType: recognition
+  lemma: o que
+  target: o que
+  prompt: o que
+  answer: what
+  sentence: O que você quer comer?
+  sentenceTranslation: What do you want to eat?
+  explanation: Often reinforced as o que é que in speech.
+  grammarTags: [interrogative]
+
+- id: brazilian-portuguese-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: time-numbers
+  cardType: recognition
+  lemma: ano
+  target: o ano
+  prompt: o ano
+  answer: the year
+  acceptedAnswers: [year]
+  sentence: O ano tem doze meses.
+  sentenceTranslation: The year has twelve months.
+  explanation: State age with ter plus anos.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: daily-routine
+  cardType: cloze
+  lemma: ir
+  target: vou
+  prompt: Hoje eu ___ para casa cedo.
+  answer: vou
+  hint: (am going)
+  sentence: Hoje eu vou para casa cedo.
+  sentenceTranslation: Today I'm going home early.
+  explanation: Vou plus another verb also makes the everyday future.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: connectors
+  cardType: cloze
+  lemma: também
+  target: também
+  prompt: Eu ___ gosto de café.
+  answer: também
+  hint: (too)
+  sentence: Eu também gosto de café.
+  sentenceTranslation: I like coffee too.
+  explanation: Usually sits before the verb. For me neither say eu também não.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: food-dining
+  cardType: production
+  lemma: água
+  target: a água
+  prompt: the water
+  answer: a água
+  sentence: A água está muito gelada.
+  sentenceTranslation: The water is very cold.
+  explanation: Drinking water in restaurants is sold bottled.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: daily-routine
+  cardType: recognition
+  lemma: pai
+  target: o pai
+  prompt: o pai
+  answer: the father
+  acceptedAnswers: [the dad, father, dad]
+  sentence: O pai do Pedro é médico.
+  sentenceTranslation: Pedro's father is a doctor.
+  explanation: The plural pais means parents.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: connectors
+  cardType: recognition
+  lemma: quem
+  target: quem
+  prompt: quem
+  answer: who
+  sentence: Quem é aquela mulher?
+  sentenceTranslation: Who is that woman?
+  explanation: Only used for people.
+  grammarTags: [interrogative]
+
+- id: brazilian-portuguese-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: opinions
+  cardType: production
+  lemma: grande
+  target: grande
+  prompt: big
+  answer: grande
+  sentence: O Brasil é muito grande.
+  sentenceTranslation: Brazil is very big.
+  explanation: Same form for masculine and feminine.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: daily-routine
+  cardType: recognition
+  lemma: filho
+  target: o filho
+  prompt: o filho
+  answer: the son
+  acceptedAnswers: [son]
+  sentence: O filho da Ana tem três anos.
+  sentenceTranslation: Ana's son is three years old.
+  explanation: The plural filhos means children of either gender.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: connectors
+  cardType: recognition
+  lemma: ele
+  target: ele
+  prompt: ele
+  answer: he
+  acceptedAnswers: [him, it]
+  sentence: Ele é meu irmão.
+  sentenceTranslation: He is my brother.
+  explanation: Also used for masculine things, where English says it.
+  grammarTags: [pronoun]
+
+- id: brazilian-portuguese-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: work-study
+  cardType: production
+  lemma: escola
+  target: a escola
+  prompt: the school
+  answer: a escola
+  sentence: A escola fica nessa rua.
+  sentenceTranslation: The school is on this street.
+  explanation: Used for primary and secondary school, not university.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: daily-routine
+  cardType: recognition
+  lemma: poder
+  target: você pode
+  prompt: você pode
+  answer: you can
+  acceptedAnswers: [you may]
+  sentence: Você pode entrar, Marina.
+  sentenceTranslation: You can come in, Marina.
+  explanation: Asks permission or makes requests with a following infinitive.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: connectors
+  cardType: recognition
+  lemma: onde
+  target: onde
+  prompt: onde
+  answer: where
+  sentence: Onde você mora agora?
+  sentenceTranslation: Where do you live now?
+  explanation: Use aonde or para onde with movement, though speech mixes them.
+  grammarTags: [interrogative]
+
+- id: brazilian-portuguese-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: greetings
+  cardType: recognition
+  lemma: amigo
+  target: o amigo
+  prompt: o amigo
+  answer: the friend
+  acceptedAnswers: [friend]
+  sentence: O amigo do Pedro mora aqui.
+  sentenceTranslation: Pedro's friend lives here.
+  explanation: A female friend is a amiga.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: time-numbers
+  cardType: cloze
+  lemma: ano
+  target: anos
+  prompt: O meu filho tem dez ___.
+  answer: anos
+  hint: (years)
+  sentence: O meu filho tem dez anos.
+  sentenceTranslation: My son is ten years old.
+  explanation: Age uses ter, so literally he has ten years.
+  grammarTags: [noun, masculine, plural]
+
+- id: brazilian-portuguese-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: connectors
+  cardType: cloze
+  lemma: quando
+  target: quando
+  prompt: Júlia, ___ você vai para o Brasil?
+  answer: quando
+  hint: (when)
+  sentence: Júlia, quando você vai para o Brasil?
+  sentenceTranslation: Júlia, when are you going to Brazil?
+  explanation: Works in questions and to join two sentences.
+  grammarTags: [interrogative]
+
+- id: brazilian-portuguese-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: daily-routine
+  cardType: recognition
+  lemma: filha
+  target: a filha
+  prompt: a filha
+  answer: the daughter
+  acceptedAnswers: [daughter]
+  sentence: A filha deles estuda aqui.
+  sentenceTranslation: Their daughter studies here.
+  explanation: The lh sounds like the lli in million.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: time-numbers
+  cardType: recognition
+  lemma: noite
+  target: a noite
+  prompt: a noite
+  answer: the night
+  acceptedAnswers: [the evening, night, evening]
+  sentence: A noite está muito quente.
+  sentenceTranslation: The night is very hot.
+  explanation: At night is de noite or à noite.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: connectors
+  cardType: cloze
+  lemma: porque
+  target: porque
+  prompt: Eu estou em casa ___ está chovendo.
+  answer: porque
+  hint: (because)
+  sentence: Eu estou em casa porque está chovendo.
+  sentenceTranslation: I'm at home because it's raining.
+  explanation: One word in answers. In questions it is written por que.
+  grammarTags: [conjunction]
+
+- id: brazilian-portuguese-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: daily-routine
+  cardType: recognition
+  lemma: rua
+  target: a rua
+  prompt: a rua
+  answer: the street
+  acceptedAnswers: [the road, street, road]
+  sentence: A rua está muito cheia hoje.
+  sentenceTranslation: The street is very crowded today.
+  explanation: The initial r sounds like an English h.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: time-numbers
+  cardType: recognition
+  lemma: semana
+  target: a semana
+  prompt: a semana
+  answer: the week
+  acceptedAnswers: [week]
+  sentence: A semana tem sete dias.
+  sentenceTranslation: The week has seven days.
+  explanation: Next week is semana que vem.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: connectors
+  cardType: cloze
+  lemma: meu
+  target: meu
+  prompt: O ___ pai mora em Salvador.
+  answer: meu
+  hint: (my)
+  sentence: O meu pai mora em Salvador.
+  sentenceTranslation: My father lives in Salvador.
+  explanation: Agrees with the thing owned, so it is minha with feminine nouns.
+  grammarTags: [pronoun, masculine]
+
+- id: brazilian-portuguese-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: shopping
+  cardType: recognition
+  lemma: dinheiro
+  target: o dinheiro
+  prompt: o dinheiro
+  answer: the money
+  acceptedAnswers: [the cash, money, cash]
+  sentence: O dinheiro está na bolsa.
+  sentenceTranslation: The money is in the bag.
+  explanation: Also means cash when you pay.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: time-numbers
+  cardType: cloze
+  lemma: hora
+  target: horas
+  prompt: São duas ___ da tarde.
+  answer: horas
+  hint: (hours)
+  sentence: São duas horas da tarde.
+  sentenceTranslation: It is two in the afternoon.
+  explanation: Use the plural with every hour except one.
+  grammarTags: [noun, feminine, plural]
+
+- id: brazilian-portuguese-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: connectors
+  cardType: recognition
+  lemma: ela
+  target: ela
+  prompt: ela
+  answer: she
+  acceptedAnswers: [her, it]
+  sentence: Ela mora com o pai.
+  sentenceTranslation: She lives with her father.
+  explanation: The first e is open, like the e in bed.
+  grammarTags: [pronoun]
+
+- id: brazilian-portuguese-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: health-help
+  cardType: cloze
+  lemma: poder
+  target: posso
+  prompt: Eu não ___ sair hoje à noite.
+  answer: posso
+  hint: (can)
+  sentence: Eu não posso sair hoje à noite.
+  sentenceTranslation: I can't go out tonight.
+  explanation: The eu form changes d to ss.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: time-numbers
+  cardType: recognition
+  lemma: quatro
+  target: quatro
+  prompt: quatro
+  answer: four
+  sentence: A minha filha tem quatro anos.
+  sentenceTranslation: My daughter is four years old.
+  explanation: Qua is pronounced kwa.
+  grammarTags: [number]
+
+- id: brazilian-portuguese-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: connectors
+  cardType: recognition
+  lemma: sim
+  target: sim
+  prompt: sim
+  answer: "yes"
+  sentence: Sim, eu falo inglês.
+  sentenceTranslation: Yes, I speak English.
+  explanation: Brazilians often answer by repeating the verb instead of saying sim.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: work-study
+  cardType: cloze
+  lemma: falar
+  target: falo
+  prompt: Eu ___ um pouco de português.
+  answer: falo
+  hint: (speak)
+  sentence: Eu falo um pouco de português.
+  sentenceTranslation: I speak a little Portuguese.
+  explanation: Languages take no article after falar.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: time-numbers
+  cardType: recognition
+  lemma: cinco
+  target: cinco
+  prompt: cinco
+  answer: five
+  sentence: São cinco horas da tarde.
+  sentenceTranslation: It is five in the afternoon.
+  explanation: From two onward, clock times take são.
+  grammarTags: [number]
+
+- id: brazilian-portuguese-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: connectors
+  cardType: recognition
+  lemma: e
+  target: e
+  prompt: e
+  answer: and
+  sentence: O Pedro e a Ana são amigos.
+  sentenceTranslation: Pedro and Ana are friends.
+  explanation: Pronounced like a short ee.
+  grammarTags: [conjunction]
+
+- id: brazilian-portuguese-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: travel
+  cardType: production
+  lemma: carro
+  target: o carro
+  prompt: the car
+  answer: o carro
+  sentence: O carro da Ana é vermelho.
+  sentenceTranslation: Ana's car is red.
+  explanation: Double r sounds like an English h.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: time-numbers
+  cardType: recognition
+  lemma: tarde
+  target: a tarde
+  prompt: a tarde
+  answer: the afternoon
+  acceptedAnswers: [afternoon]
+  sentence: A tarde aqui é muito quente.
+  sentenceTranslation: The afternoon here is very hot.
+  explanation: Tarde without the article means late.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: connectors
+  cardType: recognition
+  lemma: ou
+  target: ou
+  prompt: ou
+  answer: or
+  sentence: Você quer café ou chá?
+  sentenceTranslation: Do you want coffee or tea?
+  explanation: Sounds like a plain o in casual speech.
+  grammarTags: [conjunction]
+
+- id: brazilian-portuguese-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: food-dining
+  cardType: recognition
+  lemma: comida
+  target: a comida
+  prompt: a comida
+  answer: the food
+  acceptedAnswers: [food]
+  sentence: A comida aqui é muito boa.
+  sentenceTranslation: The food here is very good.
+  explanation: From comer, to eat.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: shopping
+  cardType: cloze
+  lemma: dinheiro
+  target: o dinheiro
+  prompt: Eu não tenho ___ do táxi.
+  answer: o dinheiro
+  hint: (the money)
+  sentence: Eu não tenho o dinheiro do táxi.
+  sentenceTranslation: I don't have the money for the taxi.
+  explanation: The nh sounds like the ny in canyon.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: connectors
+  cardType: recognition
+  lemma: bem
+  target: bem
+  prompt: bem
+  answer: well
+  sentence: Você fala português muito bem.
+  sentenceTranslation: You speak Portuguese very well.
+  explanation: Before an adjective it means quite or nice and.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: time-numbers
+  cardType: cloze
+  lemma: ontem
+  target: ontem
+  prompt: A Júlia não trabalhou ___.
+  answer: ontem
+  hint: (yesterday)
+  sentence: A Júlia não trabalhou ontem.
+  sentenceTranslation: Júlia didn't work yesterday.
+  explanation: Before yesterday is anteontem.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: health-help
+  cardType: recognition
+  lemma: ajuda
+  target: a ajuda
+  prompt: a ajuda
+  answer: the help
+  acceptedAnswers: [help]
+  sentence: A ajuda do Pedro é importante.
+  sentenceTranslation: Pedro's help is important.
+  explanation: The verb is ajudar.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: connectors
+  cardType: recognition
+  lemma: tudo
+  target: tudo
+  prompt: tudo
+  answer: everything
+  acceptedAnswers: [all]
+  sentence: Eu gosto de tudo aqui.
+  sentenceTranslation: I like everything here.
+  explanation: Do not confuse with todo, meaning every or whole.
+  grammarTags: [pronoun]
+
+- id: brazilian-portuguese-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: time-numbers
+  cardType: recognition
+  lemma: amanhã
+  target: amanhã
+  prompt: amanhã
+  answer: tomorrow
+  sentence: Amanhã eu não trabalho.
+  sentenceTranslation: Tomorrow I don't work.
+  explanation: Contains manhã, meaning morning.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: greetings
+  cardType: production
+  lemma: mulher
+  target: a mulher
+  prompt: the woman
+  answer: a mulher
+  sentence: A mulher de azul é médica.
+  sentenceTranslation: The woman in blue is a doctor.
+  explanation: Minha mulher means my wife.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: connectors
+  cardType: cloze
+  lemma: sem
+  target: sem
+  prompt: Eu quero um café ___ leite.
+  answer: sem
+  hint: (without)
+  sentence: Eu quero um café sem leite.
+  sentenceTranslation: I want a coffee without milk.
+  explanation: The opposite of com.
+  grammarTags: [preposition]
+
+- id: brazilian-portuguese-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: time-numbers
+  cardType: recognition
+  lemma: mês
+  target: o mês
+  prompt: o mês
+  answer: the month
+  acceptedAnswers: [month]
+  sentence: O mês de maio é bonito.
+  sentenceTranslation: The month of May is beautiful.
+  explanation: The plural meses loses the accent.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: work-study
+  cardType: recognition
+  lemma: fazer
+  target: eu faço
+  prompt: eu faço
+  answer: I do
+  acceptedAnswers: [I make, I'm doing, I'm making]
+  sentence: Eu faço comida para a família.
+  sentenceTranslation: I make food for the family.
+  explanation: Irregular eu form with ç.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: connectors
+  cardType: production
+  lemma: nada
+  target: nada
+  prompt: nothing
+  answer: nada
+  sentence: Eu não quero nada, obrigado.
+  sentenceTranslation: I don't want anything, thanks.
+  explanation: Portuguese keeps the double negative with não.
+  grammarTags: [pronoun]
+
+- id: brazilian-portuguese-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: time-numbers
+  cardType: production
+  lemma: seis
+  target: seis
+  prompt: six
+  answer: seis
+  sentence: O ônibus sai às seis.
+  sentenceTranslation: The bus leaves at six.
+  explanation: In phone numbers people say meia instead.
+  grammarTags: [number]
+
+- id: brazilian-portuguese-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: greetings
+  cardType: recognition
+  lemma: família
+  target: a família
+  prompt: a família
+  answer: the family
+  acceptedAnswers: [family]
+  sentence: A família dela é grande.
+  sentenceTranslation: Her family is big.
+  explanation: Takes a singular verb.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: connectors
+  cardType: recognition
+  lemma: então
+  target: então
+  prompt: então
+  answer: so
+  acceptedAnswers: [then]
+  sentence: Está tarde, então eu vou embora.
+  sentenceTranslation: It's late, so I'm leaving.
+  explanation: Also a common filler to start a sentence.
+  grammarTags: [conjunction]
+
+- id: brazilian-portuguese-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: time-numbers
+  cardType: production
+  lemma: manhã
+  target: a manhã
+  prompt: the morning
+  answer: a manhã
+  sentence: A manhã está fria hoje.
+  sentenceTranslation: The morning is cold today.
+  explanation: In the morning is de manhã.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: health-help
+  cardType: cloze
+  lemma: cabeça
+  target: a cabeça
+  prompt: Doutor, eu bati ___ ontem.
+  answer: a cabeça
+  hint: (the head)
+  sentence: Doutor, eu bati a cabeça ontem.
+  sentenceTranslation: Doctor, I hit my head yesterday.
+  explanation: Body parts take the article, not my.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: connectors
+  cardType: cloze
+  lemma: ninguém
+  target: ninguém
+  prompt: Não tem ___ em casa hoje.
+  answer: ninguém
+  hint: (nobody)
+  sentence: Não tem ninguém em casa hoje.
+  sentenceTranslation: There is nobody at home today.
+  explanation: The final em is nasal, like ayn.
+  grammarTags: [pronoun]
+
+- id: brazilian-portuguese-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: food-dining
+  cardType: recognition
+  lemma: café
+  target: o café
+  prompt: o café
+  answer: the coffee
+  acceptedAnswers: [coffee]
+  sentence: O café está muito quente.
+  sentenceTranslation: The coffee is very hot.
+  explanation: Café da manhã is breakfast.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: health-help
+  cardType: cloze
+  lemma: ajudar
+  target: ajudar
+  prompt: Você pode me ___, por favor?
+  answer: ajudar
+  hint: (help)
+  sentence: Você pode me ajudar, por favor?
+  sentenceTranslation: Can you help me, please?
+  explanation: Me goes before the verb in Brazil.
+  grammarTags: [verb, infinitive]
+
+- id: brazilian-portuguese-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: connectors
+  cardType: cloze
+  lemma: em
+  target: "no"
+  prompt: A minha família mora ___ Brasil.
+  answer: "no"
+  hint: (in, fused with the)
+  sentence: A minha família mora no Brasil.
+  sentenceTranslation: My family lives in Brazil.
+  explanation: Em plus o becomes no, and em plus a becomes na.
+  grammarTags: [preposition]
+
+- id: brazilian-portuguese-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: daily-routine
+  cardType: recognition
+  lemma: sempre
+  target: sempre
+  prompt: sempre
+  answer: always
+  sentence: Eu sempre acordo às seis.
+  sentenceTranslation: I always wake up at six.
+  explanation: Usually comes before the verb.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: food-dining
+  cardType: recognition
+  lemma: comer
+  target: eu como
+  prompt: eu como
+  answer: I eat
+  acceptedAnswers: [I'm eating]
+  sentence: Eu como arroz todo dia.
+  sentenceTranslation: I eat rice every day.
+  explanation: Looks the same as como meaning how, so rely on context.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: connectors
+  cardType: production
+  lemma: por que
+  target: por que
+  prompt: why
+  answer: por que
+  acceptedAnswers: [por quê]
+  sentence: Por que você está triste?
+  sentenceTranslation: Why are you sad?
+  explanation: Two words in questions, one word in answers.
+  grammarTags: [interrogative]
+
+- id: brazilian-portuguese-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: daily-routine
+  cardType: cloze
+  lemma: fazer
+  target: faz
+  prompt: O que você ___ de manhã?
+  answer: faz
+  hint: (do)
+  sentence: O que você faz de manhã?
+  sentenceTranslation: What do you do in the morning?
+  explanation: Fazer covers both do and make.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: greetings
+  cardType: recognition
+  lemma: pessoa
+  target: a pessoa
+  prompt: a pessoa
+  answer: the person
+  acceptedAnswers: [person]
+  sentence: A pessoa na foto é minha irmã.
+  sentenceTranslation: The person in the photo is my sister.
+  explanation: Always feminine, even for a man.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: connectors
+  cardType: recognition
+  lemma: aquele
+  target: aquele
+  prompt: aquele
+  answer: that one
+  acceptedAnswers: [that]
+  sentence: Aquele carro é do Pedro.
+  sentenceTranslation: That car over there is Pedro's.
+  explanation: For things far from both speakers. Feminine is aquela.
+  grammarTags: [pronoun, masculine]
+
+- id: brazilian-portuguese-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: daily-routine
+  cardType: cloze
+  lemma: nunca
+  target: nunca
+  prompt: Ele ___ come carne.
+  answer: nunca
+  acceptedAnswers: [jamais]
+  hint: (never)
+  sentence: Ele nunca come carne.
+  sentenceTranslation: He never eats meat.
+  explanation: Placed before the verb it needs no extra não.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: greetings
+  cardType: recognition
+  lemma: homem
+  target: o homem
+  prompt: o homem
+  answer: the man
+  acceptedAnswers: [man]
+  sentence: O homem na porta é meu pai.
+  sentenceTranslation: The man at the door is my father.
+  explanation: The plural is homens.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: health-help
+  cardType: production
+  lemma: bem
+  target: Eu estou bem
+  prompt: I am fine
+  answer: Eu estou bem
+  acceptedAnswers: [Estou bem, Tô bem, Eu tô bem]
+  sentence: Eu estou bem, obrigada, Ana.
+  sentenceTranslation: I'm fine, thank you, Ana.
+  explanation: Bem is the adverb, so do not use bom here.
+  grammarTags: [phrase, verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: work-study
+  cardType: recognition
+  lemma: livro
+  target: o livro
+  prompt: o livro
+  answer: the book
+  acceptedAnswers: [book]
+  sentence: O livro está na mesa.
+  sentenceTranslation: The book is on the table.
+  explanation: Livre with an e means free.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: opinions
+  cardType: cloze
+  lemma: melhor
+  target: melhor
+  prompt: O suco daqui é ___.
+  answer: melhor
+  hint: (better)
+  sentence: O suco daqui é melhor.
+  sentenceTranslation: The juice from here is better.
+  explanation: Never say mais bom.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: time-numbers
+  cardType: production
+  lemma: dez
+  target: dez
+  prompt: ten
+  answer: dez
+  sentence: Isso custa dez reais.
+  sentenceTranslation: That costs ten reais.
+  explanation: The z sounds like s, or like sh in Rio.
+  grammarTags: [number]
+
+- id: brazilian-portuguese-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: shopping
+  cardType: cloze
+  lemma: comprar
+  target: comprar
+  prompt: Eu quero ___ um presente.
+  answer: comprar
+  hint: (to buy)
+  sentence: Eu quero comprar um presente.
+  sentenceTranslation: I want to buy a gift.
+  explanation: After querer the second verb stays in the infinitive.
+  grammarTags: [verb, infinitive]
+
+- id: brazilian-portuguese-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: connectors
+  cardType: cloze
+  lemma: mas
+  target: mas
+  prompt: O hotel é bonito, ___ é caro.
+  answer: mas
+  hint: (but)
+  sentence: O hotel é bonito, mas é caro.
+  sentenceTranslation: The hotel is beautiful, but it's expensive.
+  explanation: Put a comma before it in writing.
+  grammarTags: [conjunction]
+
+- id: brazilian-portuguese-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: daily-routine
+  cardType: production
+  lemma: todo dia
+  target: todo dia
+  prompt: every day
+  answer: todo dia
+  acceptedAnswers: [todos os dias]
+  sentence: Eu tomo café todo dia.
+  sentenceTranslation: I drink coffee every day.
+  explanation: Todos os dias is equally common.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: food-dining
+  cardType: cloze
+  lemma: comer
+  target: come
+  prompt: A Júlia não ___ carne.
+  answer: come
+  hint: (eats)
+  sentence: A Júlia não come carne.
+  sentenceTranslation: Júlia doesn't eat meat.
+  explanation: Regular er verb, so the ending is e.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: time-numbers
+  cardType: recognition
+  lemma: sete
+  target: sete
+  prompt: sete
+  answer: seven
+  sentence: Eu acordo às sete horas.
+  sentenceTranslation: I wake up at seven o'clock.
+  explanation: The final te sounds like chee in most of Brazil.
+  grammarTags: [number]
+
+- id: brazilian-portuguese-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: daily-routine
+  cardType: production
+  lemma: querer
+  target: eu quero
+  prompt: I want
+  answer: eu quero
+  acceptedAnswers: [quero]
+  sentence: Eu quero um suco de laranja.
+  sentenceTranslation: I want an orange juice.
+  explanation: Follow it with a noun or directly with an infinitive.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: connectors
+  cardType: cloze
+  lemma: muito
+  target: muito
+  prompt: Eu gosto ___ de você.
+  answer: muito
+  hint: (a lot)
+  sentence: Eu gosto muito de você.
+  sentenceTranslation: I like you a lot.
+  explanation: After a verb it means a lot and never changes form.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: opinions
+  cardType: recognition
+  lemma: pequeno
+  target: pequeno
+  prompt: pequeno
+  answer: small
+  acceptedAnswers: [little]
+  sentence: O meu quarto é pequeno.
+  sentenceTranslation: My bedroom is small.
+  explanation: The feminine is pequena.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: daily-routine
+  cardType: recognition
+  lemma: trabalhar
+  target: eu trabalho
+  prompt: eu trabalho
+  answer: I work
+  acceptedAnswers: [I'm working]
+  sentence: Eu trabalho em um banco.
+  sentenceTranslation: I work at a bank.
+  explanation: Identical to the noun o trabalho.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: connectors
+  cardType: recognition
+  lemma: depois
+  target: depois
+  prompt: depois
+  answer: after
+  acceptedAnswers: [later, afterwards, then]
+  sentence: Depois a gente toma um café.
+  sentenceTranslation: Afterwards we'll have a coffee.
+  explanation: Depois de goes before a noun or infinitive.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: time-numbers
+  cardType: production
+  lemma: hora
+  target: Que horas são?
+  prompt: What time is it?
+  answer: Que horas são?
+  acceptedAnswers: ["Que hora é?", "Que horas são agora?"]
+  sentence: Oi, moço, que horas são?
+  sentenceTranslation: Hi, sir, what time is it?
+  explanation: Answer with são plus the number, or é uma hora.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: work-study
+  cardType: production
+  lemma: professor
+  target: o professor
+  prompt: the teacher
+  answer: o professor
+  hint: (male)
+  sentence: O professor chega às oito.
+  sentenceTranslation: The teacher arrives at eight.
+  explanation: A female teacher is a professora.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: connectors
+  cardType: cloze
+  lemma: eles
+  target: eles
+  prompt: O Pedro e a Ana, ___ moram aqui.
+  answer: eles
+  hint: (they)
+  sentence: O Pedro e a Ana, eles moram aqui.
+  sentenceTranslation: Pedro and Ana, they live here.
+  explanation: Groups with at least one man use the masculine.
+  grammarTags: [pronoun]
+
+- id: brazilian-portuguese-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: opinions
+  cardType: recognition
+  lemma: novo
+  target: novo
+  prompt: novo
+  answer: new
+  acceptedAnswers: [young]
+  sentence: O meu celular é novo.
+  sentenceTranslation: My cell phone is new.
+  explanation: For people it means young.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: health-help
+  cardType: production
+  lemma: hospital
+  target: o hospital
+  prompt: the hospital
+  answer: o hospital
+  sentence: O hospital fica no centro.
+  sentenceTranslation: The hospital is downtown.
+  explanation: The h is silent and the final l sounds like w.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: greetings
+  cardType: recognition
+  lemma: brasil
+  target: o Brasil
+  prompt: o Brasil
+  answer: Brazil
+  sentence: O Brasil tem praias lindas.
+  sentenceTranslation: Brazil has gorgeous beaches.
+  explanation: Most country names take an article.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: time-numbers
+  cardType: cloze
+  lemma: dia
+  target: dias
+  prompt: Eu vou ficar três ___ no Rio.
+  answer: dias
+  hint: (days)
+  sentence: Eu vou ficar três dias no Rio.
+  sentenceTranslation: I'm going to stay three days in Rio.
+  explanation: Vou ficar is the everyday future.
+  grammarTags: [noun, masculine, plural]
+
+- id: brazilian-portuguese-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: travel
+  cardType: cloze
+  lemma: chegar
+  target: chega
+  prompt: O avião ___ às nove da noite.
+  answer: chega
+  hint: (arrives)
+  sentence: O avião chega às nove da noite.
+  sentenceTranslation: The plane arrives at nine at night.
+  explanation: The eu form is chego.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: daily-routine
+  cardType: recognition
+  lemma: quarto
+  target: o quarto
+  prompt: o quarto
+  answer: the bedroom
+  acceptedAnswers: [the room, bedroom, room]
+  sentence: O quarto tem duas camas.
+  sentenceTranslation: The bedroom has two beds.
+  explanation: Also the ordinal fourth.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: greetings
+  cardType: cloze
+  lemma: senhor
+  target: senhor
+  prompt: Boa tarde, o ___ quer uma mesa?
+  answer: senhor
+  hint: (sir)
+  sentence: Boa tarde, o senhor quer uma mesa?
+  sentenceTranslation: Good afternoon, sir, would you like a table?
+  explanation: O senhor is the respectful you for older men and customers.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: travel
+  cardType: recognition
+  lemma: ônibus
+  target: o ônibus
+  prompt: o ônibus
+  answer: the bus
+  acceptedAnswers: [bus]
+  sentence: O ônibus passa às oito horas.
+  sentenceTranslation: The bus comes at eight o'clock.
+  explanation: Same form in the plural, os ônibus.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: work-study
+  cardType: cloze
+  lemma: trabalhar
+  target: trabalha
+  prompt: A minha mãe ___ em um hospital.
+  answer: trabalha
+  hint: (works)
+  sentence: A minha mãe trabalha em um hospital.
+  sentenceTranslation: My mother works at a hospital.
+  explanation: Regular ar verb, so the ending is a.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: connectors
+  cardType: recognition
+  lemma: qual
+  target: qual
+  prompt: qual
+  answer: which
+  acceptedAnswers: [what]
+  sentence: Qual camisa você quer?
+  sentenceTranslation: Which shirt do you want?
+  explanation: The plural is quais.
+  grammarTags: [interrogative]
+
+- id: brazilian-portuguese-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: travel
+  cardType: cloze
+  lemma: perto
+  target: perto
+  prompt: O hotel fica ___ da praia.
+  answer: perto
+  hint: (near)
+  sentence: O hotel fica perto da praia.
+  sentenceTranslation: The hotel is near the beach.
+  explanation: Followed by de, which fuses with the article.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: greetings
+  cardType: recognition
+  lemma: irmão
+  target: o irmão
+  prompt: o irmão
+  answer: the brother
+  acceptedAnswers: [brother]
+  sentence: O irmão da Ana é alto.
+  sentenceTranslation: Ana's brother is tall.
+  explanation: The feminine irmã means sister.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: daily-routine
+  cardType: cloze
+  lemma: música
+  target: a música
+  prompt: Eu gosto muito, mas ___ está alta.
+  answer: a música
+  hint: (the music)
+  sentence: Eu gosto muito, mas a música está alta.
+  sentenceTranslation: I like it a lot, but the music is loud.
+  explanation: Also means a song.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: time-numbers
+  cardType: recognition
+  lemma: oito
+  target: oito
+  prompt: oito
+  answer: eight
+  sentence: A aula começa às oito.
+  sentenceTranslation: The class starts at eight.
+  explanation: Oi sounds like the oy in boy.
+  grammarTags: [number]
+
+- id: brazilian-portuguese-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: connectors
+  cardType: recognition
+  lemma: nós
+  target: nós
+  prompt: nós
+  answer: we
+  acceptedAnswers: [us]
+  sentence: Nós somos do Brasil.
+  sentenceTranslation: We are from Brazil.
+  explanation: More careful than a gente, and the verb ends in mos.
+  grammarTags: [pronoun]
+
+- id: brazilian-portuguese-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: daily-routine
+  cardType: cloze
+  lemma: ver
+  target: vejo
+  prompt: Eu não ___ a minha família todo dia.
+  answer: vejo
+  hint: (see)
+  sentence: Eu não vejo a minha família todo dia.
+  sentenceTranslation: I don't see my family every day.
+  explanation: The eu form of ver keeps the j sound of vejo.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: greetings
+  cardType: recognition
+  lemma: criança
+  target: a criança
+  prompt: a criança
+  answer: the child
+  acceptedAnswers: [the kid, child, kid]
+  sentence: A criança quer dormir.
+  sentenceTranslation: The child wants to sleep.
+  explanation: Always feminine, even for a boy.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: connectors
+  cardType: production
+  lemma: antes
+  target: antes
+  prompt: before
+  answer: antes
+  sentence: Eu quero comer antes do filme.
+  sentenceTranslation: I want to eat before the movie.
+  explanation: Use antes de before nouns and infinitives.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: daily-routine
+  cardType: recognition
+  lemma: às vezes
+  target: às vezes
+  prompt: às vezes
+  answer: sometimes
+  sentence: Às vezes eu almoço em casa.
+  sentenceTranslation: Sometimes I have lunch at home.
+  explanation: Literally at the times.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: greetings
+  cardType: production
+  lemma: ano
+  target: Quantos anos você tem?
+  prompt: How old are you?
+  answer: Quantos anos você tem?
+  acceptedAnswers: ["Quantos anos tem?", "Qual é a sua idade?", "Qual a sua idade?"]
+  sentence: Oi, Júlia, quantos anos você tem?
+  sentenceTranslation: Hi, Júlia, how old are you?
+  explanation: Literally how many years do you have.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: travel
+  cardType: cloze
+  lemma: ônibus
+  target: o ônibus
+  prompt: Eu espero ___ nesta rua.
+  answer: o ônibus
+  hint: (the bus)
+  sentence: Eu espero o ônibus nesta rua.
+  sentenceTranslation: I wait for the bus on this street.
+  explanation: Esperar takes no preposition here, unlike wait for.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: daily-routine
+  cardType: cloze
+  lemma: casa
+  target: a casa
+  prompt: A minha mãe adora ___ da praia.
+  answer: a casa
+  hint: (the house)
+  sentence: A minha mãe adora a casa da praia.
+  sentenceTranslation: My mother loves the beach house.
+  explanation: Lar also means home but sounds poetic.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: connectors
+  cardType: production
+  lemma: quem
+  target: quem
+  prompt: who
+  answer: quem
+  sentence: Quem fala inglês aqui?
+  sentenceTranslation: Who speaks English here?
+  explanation: The final em is nasal.
+  grammarTags: [interrogative]
+
+- id: brazilian-portuguese-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: health-help
+  cardType: recognition
+  lemma: dor
+  target: a dor
+  prompt: a dor
+  answer: the pain
+  acceptedAnswers: [the ache, pain, ache]
+  sentence: A dor é muito forte.
+  sentenceTranslation: The pain is very strong.
+  explanation: Say estou com dor de plus the body part.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: opinions
+  cardType: cloze
+  lemma: gostar
+  target: gosto
+  prompt: Eu ___ muito de música brasileira.
+  answer: gosto
+  hint: (like)
+  sentence: Eu gosto muito de música brasileira.
+  sentenceTranslation: I like Brazilian music a lot.
+  explanation: Gostar always needs de before what you like.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: daily-routine
+  cardType: cloze
+  lemma: porta
+  target: a porta
+  prompt: Você pode abrir ___?
+  answer: a porta
+  hint: (the door)
+  sentence: Você pode abrir a porta?
+  sentenceTranslation: Can you open the door?
+  explanation: Pull or push on doors reads puxe and empurre.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: health-help
+  cardType: recognition
+  lemma: médico
+  target: o médico
+  prompt: o médico
+  answer: the doctor
+  acceptedAnswers: [the physician, doctor, physician]
+  sentence: O médico fala inglês.
+  sentenceTranslation: The doctor speaks English.
+  explanation: A female doctor is a médica.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: travel
+  cardType: recognition
+  lemma: longe
+  target: longe
+  prompt: longe
+  answer: far
+  acceptedAnswers: [far away]
+  sentence: O aeroporto é muito longe.
+  sentenceTranslation: The airport is very far.
+  explanation: Longe de means far from.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: connectors
+  cardType: recognition
+  lemma: quanto
+  target: quanto
+  prompt: quanto
+  answer: how much
+  sentence: Quanto você quer pagar?
+  sentenceTranslation: How much do you want to pay?
+  explanation: Agrees with nouns, so it can be quanta, quantos or quantas.
+  grammarTags: [interrogative]
+
+- id: brazilian-portuguese-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: opinions
+  cardType: cloze
+  lemma: achar
+  target: acho
+  prompt: Eu ___ que é muito caro.
+  answer: acho
+  hint: (think)
+  sentence: Eu acho que é muito caro.
+  sentenceTranslation: I think it's very expensive.
+  explanation: Acho que is the main way to give an opinion.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: food-dining
+  cardType: cloze
+  lemma: beber
+  target: bebo
+  prompt: Eu não ___ cerveja.
+  answer: bebo
+  acceptedAnswers: [tomo]
+  hint: (drink)
+  sentence: Eu não bebo cerveja.
+  sentenceTranslation: I don't drink beer.
+  explanation: Tomar is just as common for drinks.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: connectors
+  cardType: recognition
+  lemma: um pouco
+  target: um pouco
+  prompt: um pouco
+  answer: a little
+  acceptedAnswers: [a bit]
+  sentence: Eu falo um pouco de inglês.
+  sentenceTranslation: I speak a little English.
+  explanation: Um pouquinho makes it even smaller and friendlier.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: daily-routine
+  cardType: cloze
+  lemma: dormir
+  target: dormir
+  prompt: Eu quero ___ agora.
+  answer: dormir
+  hint: (to sleep)
+  sentence: Eu quero dormir agora.
+  sentenceTranslation: I want to sleep now.
+  explanation: The eu form is irregular, eu durmo.
+  grammarTags: [verb, infinitive]
+
+- id: brazilian-portuguese-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: food-dining
+  cardType: recognition
+  lemma: carne
+  target: a carne
+  prompt: a carne
+  answer: the meat
+  acceptedAnswers: [the beef, meat, beef]
+  sentence: A carne aqui é muito cara.
+  sentenceTranslation: The meat here is very expensive.
+  explanation: Usually means beef unless you say otherwise.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: travel
+  cardType: recognition
+  lemma: praia
+  target: a praia
+  prompt: a praia
+  answer: the beach
+  acceptedAnswers: [beach]
+  sentence: A praia fica perto do hotel.
+  sentenceTranslation: The beach is close to the hotel.
+  explanation: At the beach is na praia.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: shopping
+  cardType: recognition
+  lemma: loja
+  target: a loja
+  prompt: a loja
+  answer: the store
+  acceptedAnswers: [the shop, store, shop]
+  sentence: A loja abre às nove.
+  sentenceTranslation: The store opens at nine.
+  explanation: The j sounds like the s in measure.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: time-numbers
+  cardType: recognition
+  lemma: nove
+  target: nove
+  prompt: nove
+  answer: nine
+  sentence: São nove horas da noite.
+  sentenceTranslation: It is nine at night.
+  explanation: The final e sounds like a short ee.
+  grammarTags: [number]
+
+- id: brazilian-portuguese-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: food-dining
+  cardType: production
+  lemma: leite
+  target: o leite
+  prompt: the milk
+  answer: o leite
+  sentence: O leite está na geladeira.
+  sentenceTranslation: The milk is in the fridge.
+  explanation: In most accents the final te sounds like chee.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: greetings
+  cardType: cloze
+  lemma: irmã
+  target: a irmã
+  prompt: Esta é ___ do Pedro.
+  answer: a irmã
+  hint: (the sister)
+  sentence: Esta é a irmã do Pedro.
+  sentenceTranslation: This is Pedro's sister.
+  explanation: Only the final vowel separates it from the word for brother.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: time-numbers
+  cardType: production
+  lemma: hoje
+  target: hoje
+  prompt: today
+  answer: hoje
+  sentence: Hoje a gente vai à praia.
+  sentenceTranslation: Today we are going to the beach.
+  explanation: The j sounds like the s in measure.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: food-dining
+  cardType: recognition
+  lemma: pão
+  target: o pão
+  prompt: o pão
+  answer: the bread
+  acceptedAnswers: [bread]
+  sentence: O pão está quente e gostoso.
+  sentenceTranslation: The bread is warm and tasty.
+  explanation: Pão francês is the small crusty roll sold in every bakery.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: daily-routine
+  cardType: recognition
+  lemma: cama
+  target: a cama
+  prompt: a cama
+  answer: the bed
+  acceptedAnswers: [bed]
+  sentence: A cama é grande e boa.
+  sentenceTranslation: The bed is big and good.
+  explanation: A double bed is a cama de casal.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: opinions
+  cardType: recognition
+  lemma: bonito
+  target: bonito
+  prompt: bonito
+  answer: beautiful
+  acceptedAnswers: [handsome, pretty, good-looking]
+  sentence: O seu filho é muito bonito.
+  sentenceTranslation: Your son is very handsome.
+  explanation: Works for people, places and things.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: shopping
+  cardType: recognition
+  lemma: mercado
+  target: o mercado
+  prompt: o mercado
+  answer: the market
+  acceptedAnswers: [the supermarket, the grocery store, market, supermarket, grocery store]
+  sentence: O mercado fecha às dez.
+  sentenceTranslation: The market closes at ten.
+  explanation: Often short for supermercado.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: health-help
+  cardType: recognition
+  lemma: polícia
+  target: a polícia
+  prompt: a polícia
+  answer: the police
+  acceptedAnswers: [police]
+  sentence: A polícia está na rua.
+  sentenceTranslation: The police are on the street.
+  explanation: Singular in Portuguese. The emergency number is 190.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: connectors
+  cardType: cloze
+  lemma: saber
+  target: sabe
+  prompt: Você ___ onde fica a praia?
+  answer: sabe
+  hint: (know)
+  sentence: Você sabe onde fica a praia?
+  sentenceTranslation: Do you know where the beach is?
+  explanation: Saber is for facts and skills. Conhecer is for people and places.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: shopping
+  cardType: recognition
+  lemma: roupa
+  target: a roupa
+  prompt: a roupa
+  answer: the clothes
+  acceptedAnswers: [the clothing, clothes, clothing]
+  sentence: A roupa está muito barata.
+  sentenceTranslation: The clothes are very cheap.
+  explanation: Singular in Portuguese for clothing in general.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: work-study
+  cardType: production
+  lemma: trabalho
+  target: o trabalho
+  prompt: the work
+  answer: o trabalho
+  acceptedAnswers: [o emprego, o serviço]
+  sentence: O trabalho dela é difícil.
+  sentenceTranslation: Her work is difficult.
+  explanation: The informal word for a job is trampo in São Paulo.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: opinions
+  cardType: recognition
+  lemma: difícil
+  target: difícil
+  prompt: difícil
+  answer: difficult
+  acceptedAnswers: [hard]
+  sentence: O português não é difícil.
+  sentenceTranslation: Portuguese isn't difficult.
+  explanation: The plural is difíceis.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: travel
+  cardType: recognition
+  lemma: avião
+  target: o avião
+  prompt: o avião
+  answer: the airplane
+  acceptedAnswers: [the plane, airplane, plane]
+  sentence: O avião chega às dez.
+  sentenceTranslation: The plane arrives at ten.
+  explanation: The plural is aviões.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: time-numbers
+  cardType: recognition
+  lemma: segunda-feira
+  target: a segunda-feira
+  prompt: a segunda-feira
+  answer: Monday
+  sentence: A segunda-feira é um dia difícil.
+  sentenceTranslation: Monday is a hard day.
+  explanation: Literally second fair. Usually shortened to segunda.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: opinions
+  cardType: recognition
+  lemma: feliz
+  target: feliz
+  prompt: feliz
+  answer: happy
+  sentence: Eu estou muito feliz hoje.
+  sentenceTranslation: I'm very happy today.
+  explanation: The plural is felizes.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: food-dining
+  cardType: recognition
+  lemma: cerveja
+  target: a cerveja
+  prompt: a cerveja
+  answer: the beer
+  acceptedAnswers: [beer]
+  sentence: A cerveja está bem gelada.
+  sentenceTranslation: The beer is nice and cold.
+  explanation: Brazilians like it very cold and share large bottles.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: daily-routine
+  cardType: production
+  lemma: cedo
+  target: cedo
+  prompt: early
+  answer: cedo
+  sentence: Ele acorda muito cedo.
+  sentenceTranslation: He wakes up very early.
+  explanation: The opposite is tarde.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: opinions
+  cardType: production
+  lemma: fácil
+  target: fácil
+  prompt: easy
+  answer: fácil
+  sentence: Esse livro é muito fácil.
+  sentenceTranslation: This book is very easy.
+  explanation: Same form for both genders. The plural is fáceis.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: connectors
+  cardType: recognition
+  lemma: dela
+  target: dela
+  prompt: dela
+  answer: her
+  acceptedAnswers: [hers]
+  sentence: O carro dela é novo.
+  sentenceTranslation: Her car is new.
+  explanation: Comes after the noun. For his use dele.
+  grammarTags: [pronoun, feminine]
+
+- id: brazilian-portuguese-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: daily-routine
+  cardType: cloze
+  lemma: tomar
+  target: tomo
+  prompt: Eu sempre ___ banho de manhã.
+  answer: tomo
+  hint: (take)
+  sentence: Eu sempre tomo banho de manhã.
+  sentenceTranslation: I always take a shower in the morning.
+  explanation: Tomar goes with showers, drinks, medicine and buses in some regions.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: shopping
+  cardType: cloze
+  lemma: pagar
+  target: pagar
+  prompt: Eu posso ___ com cartão?
+  answer: pagar
+  hint: (to pay)
+  sentence: Eu posso pagar com cartão?
+  sentenceTranslation: Can I pay by card?
+  explanation: Pix, an instant bank transfer, is also everywhere.
+  grammarTags: [verb, infinitive]
+
+- id: brazilian-portuguese-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: work-study
+  cardType: recognition
+  lemma: aula
+  target: a aula
+  prompt: a aula
+  answer: the class
+  acceptedAnswers: [the lesson, class, lesson]
+  sentence: A aula de inglês é hoje.
+  sentenceTranslation: The English class is today.
+  explanation: Means a lesson. The group of students is a turma.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: opinions
+  cardType: recognition
+  lemma: legal
+  target: legal
+  prompt: legal
+  answer: cool
+  acceptedAnswers: [nice, great]
+  sentence: O seu irmão é muito legal.
+  sentenceTranslation: Your brother is really cool.
+  explanation: The top informal word of approval. It also means legal.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: shopping
+  cardType: recognition
+  lemma: branco
+  target: branco
+  prompt: branco
+  answer: white
+  sentence: Eu quero o vestido branco.
+  sentenceTranslation: I want the white dress.
+  explanation: Colors follow the noun and agree with it.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: travel
+  cardType: cloze
+  lemma: morar
+  target: mora
+  prompt: Meu irmão ___ no Rio de Janeiro.
+  answer: mora
+  acceptedAnswers: [vive]
+  hint: (lives)
+  sentence: Meu irmão mora no Rio de Janeiro.
+  sentenceTranslation: My brother lives in Rio de Janeiro.
+  explanation: Morar means to reside. Viver is to be alive or to live fully.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: greetings
+  cardType: cloze
+  lemma: brasileiro
+  target: brasileiro
+  prompt: O meu amigo é ___.
+  answer: brasileiro
+  hint: (Brazilian)
+  sentence: O meu amigo é brasileiro.
+  sentenceTranslation: My friend is Brazilian.
+  explanation: Nationalities are written in lower case.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: food-dining
+  cardType: production
+  lemma: arroz
+  target: o arroz
+  prompt: the rice
+  answer: o arroz
+  sentence: O arroz está na mesa.
+  sentenceTranslation: The rice is on the table.
+  explanation: Eaten with beans at most Brazilian lunches.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: shopping
+  cardType: cloze
+  lemma: verde
+  target: verde
+  prompt: Eu prefiro a camisa ___.
+  answer: verde
+  hint: (green)
+  sentence: Eu prefiro a camisa verde.
+  sentenceTranslation: I prefer the green shirt.
+  explanation: Same form for both genders.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: travel
+  cardType: cloze
+  lemma: esquerda
+  target: esquerda
+  prompt: O banco fica à ___ da farmácia.
+  answer: esquerda
+  hint: (left)
+  sentence: O banco fica à esquerda da farmácia.
+  sentenceTranslation: The bank is to the left of the pharmacy.
+  explanation: To the left is à esquerda.
+  grammarTags: [noun, feminine]
+
+- id: brazilian-portuguese-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: health-help
+  cardType: recognition
+  lemma: mão
+  target: a mão
+  prompt: a mão
+  answer: the hand
+  acceptedAnswers: [hand]
+  sentence: A mão dele está fria.
+  sentenceTranslation: His hand is cold.
+  explanation: Feminine although it ends in ão.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: work-study
+  cardType: recognition
+  lemma: ler
+  target: eu leio
+  prompt: eu leio
+  answer: I read
+  sentence: Eu leio um livro por mês.
+  sentenceTranslation: I read one book a month.
+  explanation: Irregular, with an extra i in the eu form.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: shopping
+  cardType: recognition
+  lemma: caro
+  target: caro
+  prompt: caro
+  answer: expensive
+  sentence: Esse restaurante é muito caro.
+  sentenceTranslation: This restaurant is very expensive.
+  explanation: The feminine is cara. Single r is a quick tap.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: time-numbers
+  cardType: recognition
+  lemma: sábado
+  target: o sábado
+  prompt: o sábado
+  answer: Saturday
+  sentence: O sábado é dia de praia.
+  sentenceTranslation: Saturday is beach day.
+  explanation: Weekend days are masculine, weekdays are feminine.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: daily-routine
+  cardType: cloze
+  lemma: sair
+  target: sai
+  prompt: Meu pai ___ de casa às sete.
+  answer: sai
+  hint: (leaves)
+  sentence: Meu pai sai de casa às sete.
+  sentenceTranslation: My father leaves home at seven.
+  explanation: The eu form is saio.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: shopping
+  cardType: recognition
+  lemma: camisa
+  target: a camisa
+  prompt: a camisa
+  answer: the shirt
+  acceptedAnswers: [shirt]
+  sentence: A camisa branca é minha.
+  sentenceTranslation: The white shirt is mine.
+  explanation: A T-shirt is a camiseta.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: work-study
+  cardType: production
+  lemma: palavra
+  target: a palavra
+  prompt: the word
+  answer: a palavra
+  sentence: A palavra é muito difícil.
+  sentenceTranslation: The word is very difficult.
+  explanation: Palavrão is a swear word.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: daily-routine
+  cardType: production
+  lemma: sol
+  target: o sol
+  prompt: the sun
+  answer: o sol
+  sentence: O sol está muito forte.
+  sentenceTranslation: The sun is very strong.
+  explanation: The final l sounds like w.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: food-dining
+  cardType: cloze
+  lemma: fome
+  target: fome
+  prompt: Eu estou com ___ agora.
+  answer: fome
+  hint: (hungry)
+  sentence: Eu estou com fome agora.
+  sentenceTranslation: I'm hungry now.
+  explanation: Literally I am with hunger.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: time-numbers
+  cardType: production
+  lemma: domingo
+  target: o domingo
+  prompt: Sunday
+  answer: o domingo
+  acceptedAnswers: [domingo]
+  sentence: O domingo é dia de família.
+  sentenceTranslation: Sunday is a family day.
+  explanation: On Sundays is aos domingos or no domingo.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: daily-routine
+  cardType: recognition
+  lemma: mesa
+  target: a mesa
+  prompt: a mesa
+  answer: the table
+  acceptedAnswers: [table]
+  sentence: A mesa é para quatro pessoas.
+  sentenceTranslation: The table is for four people.
+  explanation: The s between vowels sounds like z.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: travel
+  cardType: recognition
+  lemma: direita
+  target: direita
+  prompt: direita
+  answer: right
+  sentence: A escola fica à direita.
+  sentenceTranslation: The school is on the right.
+  explanation: Direito without the final a can mean straight or law.
+  grammarTags: [feminine]
+
+- id: brazilian-portuguese-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: food-dining
+  cardType: recognition
+  lemma: frango
+  target: o frango
+  prompt: o frango
+  answer: the chicken
+  acceptedAnswers: [chicken]
+  sentence: O frango está muito gostoso.
+  sentenceTranslation: The chicken is very tasty.
+  explanation: This is the food. The live hen is a galinha.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: shopping
+  cardType: recognition
+  lemma: preço
+  target: o preço
+  prompt: o preço
+  answer: the price
+  acceptedAnswers: [price]
+  sentence: O preço está muito bom.
+  sentenceTranslation: The price is very good.
+  explanation: The ç sounds like s.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: travel
+  cardType: production
+  lemma: hotel
+  target: o hotel
+  prompt: the hotel
+  answer: o hotel
+  sentence: O hotel tem café da manhã.
+  sentenceTranslation: The hotel has breakfast.
+  explanation: The h is silent.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: food-dining
+  cardType: production
+  lemma: sede
+  target: Estou com sede
+  prompt: I am thirsty
+  answer: Estou com sede
+  acceptedAnswers: [Eu estou com sede, Tô com sede, Eu tô com sede]
+  sentence: Estou com sede, quero uma água.
+  sentenceTranslation: I'm thirsty, I want a water.
+  explanation: Portuguese uses estar com for hunger, thirst, heat and cold.
+  grammarTags: [phrase, verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: work-study
+  cardType: recognition
+  lemma: estudar
+  target: eu estudo
+  prompt: eu estudo
+  answer: I study
+  acceptedAnswers: [I'm studying]
+  sentence: Eu estudo português de noite.
+  sentenceTranslation: I study Portuguese at night.
+  explanation: Regular ar verb.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: travel
+  cardType: production
+  lemma: chave
+  target: a chave
+  prompt: the key
+  answer: a chave
+  sentence: A chave do quarto está aqui.
+  sentenceTranslation: The room key is here.
+  explanation: The ch sounds like English sh.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: food-dining
+  cardType: recognition
+  lemma: feijão
+  target: o feijão
+  prompt: o feijão
+  answer: the beans
+  acceptedAnswers: [the bean, beans, bean]
+  sentence: O feijão da minha mãe é ótimo.
+  sentenceTranslation: My mother's beans are great.
+  explanation: Singular in Portuguese even though English uses the plural.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: work-study
+  cardType: recognition
+  lemma: banco
+  target: o banco
+  prompt: o banco
+  answer: the bank
+  acceptedAnswers: [the bench, bank, bench]
+  sentence: O banco abre às dez.
+  sentenceTranslation: The bank opens at ten.
+  explanation: Also means bench or seat.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: shopping
+  cardType: recognition
+  lemma: azul
+  target: azul
+  prompt: azul
+  answer: blue
+  sentence: O mar está azul hoje.
+  sentenceTranslation: The sea is blue today.
+  explanation: Same form for both genders. The plural is azuis.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: daily-routine
+  cardType: recognition
+  lemma: cozinha
+  target: a cozinha
+  prompt: a cozinha
+  answer: the kitchen
+  acceptedAnswers: [kitchen]
+  sentence: A cozinha é pequena mas bonita.
+  sentenceTranslation: The kitchen is small but pretty.
+  explanation: Also a form of cozinhar, to cook.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: work-study
+  cardType: cloze
+  lemma: livro
+  target: o livro
+  prompt: Você quer ler ___ do professor?
+  answer: o livro
+  hint: (the book)
+  sentence: Você quer ler o livro do professor?
+  sentenceTranslation: Do you want to read the teacher's book?
+  explanation: A bookstore is a livraria.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: greetings
+  cardType: cloze
+  lemma: amigo
+  target: amigos
+  prompt: Eu tenho muitos ___ no Brasil.
+  answer: amigos
+  hint: (friends)
+  sentence: Eu tenho muitos amigos no Brasil.
+  sentenceTranslation: I have many friends in Brazil.
+  explanation: Muitos and the noun both take the plural s.
+  grammarTags: [noun, masculine, plural]
+
+- id: brazilian-portuguese-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: daily-routine
+  cardType: recognition
+  lemma: televisão
+  target: a televisão
+  prompt: a televisão
+  answer: the television
+  acceptedAnswers: [the TV, television, TV]
+  sentence: A televisão da sala é nova.
+  sentenceTranslation: The living room television is new.
+  explanation: Usually shortened to TV, said teh-veh.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: shopping
+  cardType: cloze
+  lemma: barato
+  target: barato
+  prompt: Esse sapato é bonito e ___.
+  answer: barato
+  hint: (cheap)
+  sentence: Esse sapato é bonito e barato.
+  sentenceTranslation: This shoe is nice and cheap.
+  explanation: Mais barato means cheaper.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: time-numbers
+  cardType: cloze
+  lemma: sexta-feira
+  target: sexta-feira
+  prompt: A festa é na ___ à noite.
+  answer: sexta-feira
+  acceptedAnswers: [sexta]
+  hint: (Friday)
+  sentence: A festa é na sexta-feira à noite.
+  sentenceTranslation: The party is on Friday night.
+  explanation: Everyone says just sexta in conversation.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: travel
+  cardType: recognition
+  lemma: passagem
+  target: a passagem
+  prompt: a passagem
+  answer: the ticket
+  acceptedAnswers: [the fare, ticket, fare]
+  sentence: A passagem para o Rio é cara.
+  sentenceTranslation: The ticket to Rio is expensive.
+  explanation: For shows and games the word is ingresso.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: shopping
+  cardType: recognition
+  lemma: preto
+  target: preto
+  prompt: preto
+  answer: black
+  sentence: O meu gato é preto.
+  sentenceTranslation: My cat is black.
+  explanation: The feminine is preta.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: daily-routine
+  cardType: production
+  lemma: celular
+  target: o celular
+  prompt: the cell phone
+  answer: o celular
+  sentence: O celular está na mesa.
+  sentenceTranslation: The cell phone is on the table.
+  explanation: Short for telefone celular.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: travel
+  cardType: recognition
+  lemma: aeroporto
+  target: o aeroporto
+  prompt: o aeroporto
+  answer: the airport
+  acceptedAnswers: [airport]
+  sentence: O aeroporto fica longe do centro.
+  sentenceTranslation: The airport is far from downtown.
+  explanation: São Paulo has two big ones, Guarulhos and Congonhas.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: shopping
+  cardType: production
+  lemma: vermelho
+  target: vermelho
+  prompt: red
+  answer: vermelho
+  hint: (masculine)
+  sentence: O carro vermelho é do Pedro.
+  sentenceTranslation: The red car is Pedro's.
+  explanation: The color comes after the noun.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: production
+  lemma: rua
+  target: a rua
+  prompt: the street
+  answer: a rua
+  sentence: A rua do hotel é bonita.
+  sentenceTranslation: The hotel's street is pretty.
+  explanation: Addresses give the street name first and then the number.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: opinions
+  cardType: recognition
+  lemma: velho
+  target: velho
+  prompt: velho
+  answer: old
+  sentence: Esse carro é muito velho.
+  sentenceTranslation: This car is very old.
+  explanation: For people idoso is more polite.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: work-study
+  cardType: cloze
+  lemma: escrever
+  target: escrever
+  prompt: Você pode ___ o seu nome aqui?
+  answer: escrever
+  hint: (to write)
+  sentence: Você pode escrever o seu nome aqui?
+  sentenceTranslation: Can you write your name here?
+  explanation: Regular er verb in the present.
+  grammarTags: [verb, infinitive]
+
+- id: brazilian-portuguese-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: daily-routine
+  cardType: production
+  lemma: janela
+  target: a janela
+  prompt: the window
+  answer: a janela
+  sentence: A janela do quarto está aberta.
+  sentenceTranslation: The bedroom window is open.
+  explanation: The article a shows it is feminine.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: greetings
+  cardType: production
+  lemma: amigo
+  target: o amigo
+  prompt: the friend
+  answer: o amigo
+  hint: (male)
+  sentence: O amigo da Marina é médico.
+  sentenceTranslation: Marina's friend is a doctor.
+  explanation: Melhor amigo is best friend.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: travel
+  cardType: recognition
+  lemma: banheiro
+  target: o banheiro
+  prompt: o banheiro
+  answer: the bathroom
+  acceptedAnswers: [the restroom, the toilet, bathroom, restroom, toilet]
+  sentence: O banheiro fica à esquerda.
+  sentenceTranslation: The bathroom is on the left.
+  explanation: Used at home and in public places.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: shopping
+  cardType: recognition
+  lemma: sapato
+  target: o sapato
+  prompt: o sapato
+  answer: the shoe
+  acceptedAnswers: [shoe]
+  sentence: O sapato é pequeno para mim.
+  sentenceTranslation: The shoe is small for me.
+  explanation: Usually plural, os sapatos.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: health-help
+  cardType: recognition
+  lemma: pé
+  target: o pé
+  prompt: o pé
+  answer: the foot
+  acceptedAnswers: [foot]
+  sentence: O pé dela está doendo.
+  sentenceTranslation: Her foot hurts.
+  explanation: A pé means on foot.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: time-numbers
+  cardType: cloze
+  lemma: amanhã
+  target: amanhã
+  prompt: Tchau, a gente se vê ___!
+  answer: amanhã
+  hint: (tomorrow)
+  sentence: Tchau, a gente se vê amanhã!
+  sentenceTranslation: Bye, we'll see each other tomorrow!
+  explanation: A gente se vê is a friendly goodbye.
+  grammarTags: [adverb]
+
+- id: brazilian-portuguese-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: travel
+  cardType: production
+  lemma: viagem
+  target: a viagem
+  prompt: the trip
+  answer: a viagem
+  sentence: A viagem é longa mas bonita.
+  sentenceTranslation: The trip is long but beautiful.
+  explanation: Boa viagem means have a good trip.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: health-help
+  cardType: production
+  lemma: dor
+  target: Eu estou com dor de cabeça
+  prompt: I have a headache
+  answer: Eu estou com dor de cabeça
+  acceptedAnswers: [Estou com dor de cabeça, Tô com dor de cabeça, Eu tô com dor de cabeça]
+  sentence: Eu estou com dor de cabeça hoje.
+  sentenceTranslation: I have a headache today.
+  explanation: Swap cabeça for barriga or dente for other pains.
+  grammarTags: [phrase, verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: food-dining
+  cardType: recognition
+  lemma: almoço
+  target: o almoço
+  prompt: o almoço
+  answer: the lunch
+  acceptedAnswers: [lunch]
+  sentence: O almoço é ao meio-dia.
+  sentenceTranslation: Lunch is at noon.
+  explanation: Traditionally the main meal in Brazil.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: daily-routine
+  cardType: recognition
+  lemma: acordar
+  target: eu acordo
+  prompt: eu acordo
+  answer: I wake up
+  sentence: Eu acordo cedo todo dia.
+  sentenceTranslation: I wake up early every day.
+  explanation: Not reflexive in Portuguese.
+  grammarTags: [verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: health-help
+  cardType: recognition
+  lemma: farmácia
+  target: a farmácia
+  prompt: a farmácia
+  answer: the pharmacy
+  acceptedAnswers: [the drugstore, pharmacy, drugstore]
+  sentence: A farmácia fica ao lado do banco.
+  sentenceTranslation: The pharmacy is next to the bank.
+  explanation: Very common in Brazil and often open late.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: food-dining
+  cardType: cloze
+  lemma: jantar
+  target: jantar
+  prompt: A gente vai ___ às oito.
+  answer: jantar
+  hint: (to have dinner)
+  sentence: A gente vai jantar às oito.
+  sentenceTranslation: We are going to have dinner at eight.
+  explanation: The same word is a verb and a noun.
+  grammarTags: [verb, infinitive]
+
+- id: brazilian-portuguese-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: daily-routine
+  cardType: recognition
+  lemma: banho
+  target: o banho
+  prompt: o banho
+  answer: the shower
+  acceptedAnswers: [the bath, shower, bath]
+  sentence: O banho quente é muito bom.
+  sentenceTranslation: A hot shower is very nice.
+  explanation: Tomar banho is to shower. Many Brazilians do it twice a day.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: opinions
+  cardType: recognition
+  lemma: triste
+  target: triste
+  prompt: triste
+  answer: sad
+  sentence: A Ana está triste hoje.
+  sentenceTranslation: Ana is sad today.
+  explanation: Same form for both genders.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: shopping
+  cardType: production
+  lemma: bolsa
+  target: a bolsa
+  prompt: the bag
+  answer: a bolsa
+  hint: (handbag)
+  sentence: A bolsa da Ana é preta.
+  sentenceTranslation: Ana's bag is black.
+  explanation: A plastic shopping bag is a sacola.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: work-study
+  cardType: recognition
+  lemma: computador
+  target: o computador
+  prompt: o computador
+  answer: the computer
+  acceptedAnswers: [computer]
+  sentence: O computador novo é rápido.
+  sentenceTranslation: The new computer is fast.
+  explanation: A laptop is usually called notebook.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: opinions
+  cardType: production
+  lemma: ruim
+  target: ruim
+  prompt: bad
+  answer: ruim
+  acceptedAnswers: [mau, má]
+  sentence: O café daqui é ruim.
+  sentenceTranslation: The coffee here is bad.
+  explanation: Stress falls on the second syllable, hoo-EEN.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: daily-routine
+  cardType: recognition
+  lemma: frio
+  target: frio
+  prompt: frio
+  answer: cold
+  sentence: O café está frio, moço.
+  sentenceTranslation: The coffee is cold, sir.
+  explanation: To say you feel cold use estou com frio.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: food-dining
+  cardType: recognition
+  lemma: peixe
+  target: o peixe
+  prompt: o peixe
+  answer: the fish
+  acceptedAnswers: [fish]
+  sentence: O peixe com arroz é ótimo.
+  sentenceTranslation: The fish with rice is great.
+  explanation: The x sounds like sh.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: time-numbers
+  cardType: recognition
+  lemma: vinte
+  target: vinte
+  prompt: vinte
+  answer: twenty
+  sentence: O ônibus chega em vinte minutos.
+  sentenceTranslation: The bus arrives in twenty minutes.
+  explanation: Twenty-one is vinte e um.
+  grammarTags: [number]
+
+- id: brazilian-portuguese-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: daily-routine
+  cardType: recognition
+  lemma: chuva
+  target: a chuva
+  prompt: a chuva
+  answer: the rain
+  acceptedAnswers: [rain]
+  sentence: A chuva está forte hoje.
+  sentenceTranslation: The rain is heavy today.
+  explanation: Afternoon storms are common in summer.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: food-dining
+  cardType: cloze
+  lemma: restaurante
+  target: o restaurante
+  prompt: A gente adora ___ da praia.
+  answer: o restaurante
+  hint: (the restaurant)
+  sentence: A gente adora o restaurante da praia.
+  sentenceTranslation: We love the beach restaurant.
+  explanation: Many lunch places are por quilo, where you pay by weight.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: health-help
+  cardType: cloze
+  lemma: médico
+  target: o médico
+  prompt: Eu espero ___ na sala.
+  answer: o médico
+  hint: (the doctor)
+  sentence: Eu espero o médico na sala.
+  sentenceTranslation: I wait for the doctor in the room.
+  explanation: People address doctors as doutor or doutora.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: daily-routine
+  cardType: recognition
+  lemma: quente
+  target: quente
+  prompt: quente
+  answer: hot
+  acceptedAnswers: [warm]
+  sentence: A água está muito quente.
+  sentenceTranslation: The water is very hot.
+  explanation: For feeling hot say estou com calor.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: food-dining
+  cardType: production
+  lemma: ovo
+  target: o ovo
+  prompt: the egg
+  answer: o ovo
+  sentence: O ovo está na geladeira.
+  sentenceTranslation: The egg is in the fridge.
+  explanation: In the plural ovos the first o opens up.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: time-numbers
+  cardType: cloze
+  lemma: trinta
+  target: trinta
+  prompt: A minha irmã tem ___ anos.
+  answer: trinta
+  hint: (thirty)
+  sentence: A minha irmã tem trinta anos.
+  sentenceTranslation: My sister is thirty years old.
+  explanation: Tens from thirty to ninety end in enta or inta.
+  grammarTags: [number]
+
+- id: brazilian-portuguese-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: daily-routine
+  cardType: recognition
+  lemma: gato
+  target: o gato
+  prompt: o gato
+  answer: the cat
+  acceptedAnswers: [cat]
+  sentence: O gato está na janela.
+  sentenceTranslation: The cat is in the window.
+  explanation: Slang for a handsome man.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: food-dining
+  cardType: recognition
+  lemma: suco
+  target: o suco
+  prompt: o suco
+  answer: the juice
+  acceptedAnswers: [juice]
+  sentence: O suco de laranja é natural.
+  sentenceTranslation: The orange juice is fresh.
+  explanation: Suco natural means freshly made.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: time-numbers
+  cardType: recognition
+  lemma: cem
+  target: cem
+  prompt: cem
+  answer: one hundred
+  acceptedAnswers: [a hundred, hundred]
+  sentence: A camisa custa cem reais.
+  sentenceTranslation: The shirt costs one hundred reais.
+  explanation: From 101 on it becomes cento.
+  grammarTags: [number]
+
+- id: brazilian-portuguese-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: daily-routine
+  cardType: recognition
+  lemma: cachorro
+  target: o cachorro
+  prompt: o cachorro
+  answer: the dog
+  acceptedAnswers: [dog]
+  sentence: O cachorro dorme na sala.
+  sentenceTranslation: The dog sleeps in the living room.
+  explanation: Cachorro-quente is a hot dog.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: food-dining
+  cardType: recognition
+  lemma: fruta
+  target: a fruta
+  prompt: a fruta
+  answer: the fruit
+  acceptedAnswers: [fruit]
+  sentence: A fruta aqui é muito boa.
+  sentenceTranslation: The fruit here is very good.
+  explanation: Street markets called feiras have the best choice.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: travel
+  cardType: cloze
+  lemma: aberto
+  target: aberto
+  prompt: O museu está ___ hoje?
+  answer: aberto
+  hint: (open)
+  sentence: O museu está aberto hoje?
+  sentenceTranslation: Is the museum open today?
+  explanation: The opposite is fechado.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: greetings
+  cardType: production
+  lemma: bem-vindo
+  target: Bem-vindo!
+  prompt: Welcome!
+  answer: Bem-vindo!
+  acceptedAnswers: [Bem-vinda!, Bem-vindos!, Bem-vindas!, Seja bem-vindo!]
+  sentence: Bem-vindo ao Brasil, meu amigo!
+  sentenceTranslation: Welcome to Brazil, my friend!
+  explanation: Say bem-vinda to a woman and bem-vindos to a group.
+  grammarTags: [phrase]
+
+- id: brazilian-portuguese-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: food-dining
+  cardType: production
+  lemma: café
+  target: o café
+  prompt: the coffee
+  answer: o café
+  sentence: O café do hotel é ótimo.
+  sentenceTranslation: The hotel's coffee is great.
+  explanation: A small offered coffee is called cafezinho.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: travel
+  cardType: cloze
+  lemma: direita
+  target: direita
+  prompt: O senhor vira à ___ aqui.
+  answer: direita
+  hint: (right)
+  sentence: O senhor vira à direita aqui.
+  sentenceTranslation: You turn right here, sir.
+  explanation: À direita has a grave accent because two a sounds merge.
+  grammarTags: [noun, feminine]
+
+- id: brazilian-portuguese-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: health-help
+  cardType: recognition
+  lemma: doente
+  target: doente
+  prompt: doente
+  answer: sick
+  acceptedAnswers: [ill]
+  sentence: O meu filho está doente.
+  sentenceTranslation: My son is sick.
+  explanation: Use estar because it is a temporary state.
+  grammarTags: [adjective]
+
+- id: brazilian-portuguese-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: greetings
+  cardType: recognition
+  lemma: namorada
+  target: a namorada
+  prompt: a namorada
+  answer: the girlfriend
+  acceptedAnswers: [girlfriend]
+  sentence: A namorada dele é brasileira.
+  sentenceTranslation: His girlfriend is Brazilian.
+  explanation: The masculine is namorado.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: opinions
+  cardType: cloze
+  lemma: bonito
+  target: bonita
+  prompt: A sua casa é muito ___.
+  answer: bonita
+  acceptedAnswers: [linda]
+  hint: (beautiful)
+  sentence: A sua casa é muito bonita.
+  sentenceTranslation: Your house is very beautiful.
+  explanation: Ends in a because casa is feminine.
+  grammarTags: [adjective, feminine, singular]
+
+- id: brazilian-portuguese-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: health-help
+  cardType: cloze
+  lemma: cansado
+  target: cansado
+  prompt: O Pedro está muito ___ hoje.
+  answer: cansado
+  hint: (tired)
+  sentence: O Pedro está muito cansado hoje.
+  sentenceTranslation: Pedro is very tired today.
+  explanation: A woman says cansada.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: travel
+  cardType: production
+  lemma: trem
+  target: o trem
+  prompt: the train
+  answer: o trem
+  sentence: O trem chega às cinco.
+  sentenceTranslation: The train arrives at five.
+  explanation: City trains are common in São Paulo and Rio, long-distance ones are rare.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: opinions
+  cardType: cloze
+  lemma: gostoso
+  target: gostoso
+  prompt: O bolo da minha mãe é ___.
+  answer: gostoso
+  acceptedAnswers: [delicioso]
+  hint: (tasty)
+  sentence: O bolo da minha mãe é gostoso.
+  sentenceTranslation: My mother's cake is tasty.
+  explanation: Works for food and pleasant sensations.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: work-study
+  cardType: cloze
+  lemma: significar
+  target: significa
+  prompt: O que ___ essa palavra?
+  answer: significa
+  acceptedAnswers: [quer dizer]
+  hint: (mean)
+  sentence: O que significa essa palavra?
+  sentenceTranslation: What does this word mean?
+  explanation: Quer dizer is the most common alternative.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: travel
+  cardType: recognition
+  lemma: fechado
+  target: fechado
+  prompt: fechado
+  answer: closed
+  acceptedAnswers: [shut]
+  sentence: O banco está fechado hoje.
+  sentenceTranslation: The bank is closed today.
+  explanation: Agrees with the noun, so a loja is fechada.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: health-help
+  cardType: cloze
+  lemma: barriga
+  target: a barriga
+  prompt: Doutora, minha mãe está com ___ doendo.
+  answer: a barriga
+  hint: (the belly)
+  sentence: Doutora, minha mãe está com a barriga doendo.
+  sentenceTranslation: Doctor, my mother's belly hurts.
+  explanation: The informal word for stomach and tummy.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: food-dining
+  cardType: cloze
+  lemma: pão
+  target: o pão
+  prompt: Eu compro ___ de manhã.
+  answer: o pão
+  hint: (the bread)
+  sentence: Eu compro o pão de manhã.
+  sentenceTranslation: I buy the bread in the morning.
+  explanation: The ão ending is a nasal ow sound.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: opinions
+  cardType: production
+  lemma: adorar
+  target: Eu adoro o Brasil
+  prompt: I love Brazil
+  answer: Eu adoro o Brasil
+  acceptedAnswers: [Adoro o Brasil, Eu amo o Brasil, Amo o Brasil]
+  sentence: Eu adoro o Brasil e a comida.
+  sentenceTranslation: I love Brazil and the food.
+  explanation: Adorar is the usual word for loving things and activities.
+  grammarTags: [phrase, verb, present, first-person-singular]
+
+- id: brazilian-portuguese-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: health-help
+  cardType: cloze
+  lemma: remédio
+  target: o remédio
+  prompt: Você precisa tomar ___ agora.
+  answer: o remédio
+  hint: (the medicine)
+  sentence: Você precisa tomar o remédio agora.
+  sentenceTranslation: You need to take the medicine now.
+  explanation: Take medicine with tomar.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: work-study
+  cardType: cloze
+  lemma: estudar
+  target: estuda
+  prompt: A Júlia ___ inglês na escola.
+  answer: estuda
+  hint: (studies)
+  sentence: A Júlia estuda inglês na escola.
+  sentenceTranslation: Júlia studies English at school.
+  explanation: Only você, ele, ela and a gente use this form.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: travel
+  cardType: recognition
+  lemma: metrô
+  target: o metrô
+  prompt: o metrô
+  answer: the subway
+  acceptedAnswers: [the metro, subway, metro]
+  sentence: O metrô é rápido e barato.
+  sentenceTranslation: The subway is fast and cheap.
+  explanation: Stress is on the last syllable.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: food-dining
+  cardType: cloze
+  lemma: cerveja
+  target: a cerveja
+  prompt: Moço, ___ não está gelada.
+  answer: a cerveja
+  hint: (the beer)
+  sentence: Moço, a cerveja não está gelada.
+  sentenceTranslation: Sir, the beer isn't cold.
+  explanation: Draft beer is called chope.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: daily-routine
+  cardType: cloze
+  lemma: cachorro
+  target: o cachorro
+  prompt: A criança adora ___ da Ana.
+  answer: o cachorro
+  hint: (the dog)
+  sentence: A criança adora o cachorro da Ana.
+  sentenceTranslation: The child adores Ana's dog.
+  explanation: A puppy is called cachorrinho or filhote.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: travel
+  cardType: recognition
+  lemma: mala
+  target: a mala
+  prompt: a mala
+  answer: the suitcase
+  acceptedAnswers: [the bag, suitcase, bag]
+  sentence: A mala dela é muito grande.
+  sentenceTranslation: Her suitcase is very big.
+  explanation: Fazer a mala means to pack.
+  grammarTags: [noun, feminine, singular]
+
+- id: brazilian-portuguese-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: shopping
+  cardType: production
+  lemma: barato
+  target: barato
+  prompt: cheap
+  answer: barato
+  hint: (masculine)
+  sentence: O mercado aqui é barato.
+  sentenceTranslation: The market here is cheap.
+  explanation: Barata as a noun means cockroach, which amuses learners.
+  grammarTags: [adjective, masculine, singular]
+
+- id: brazilian-portuguese-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: opinions
+  cardType: cloze
+  lemma: preferir
+  target: prefere
+  prompt: A gente ___ ficar em casa.
+  answer: prefere
+  hint: (prefer)
+  sentence: A gente prefere ficar em casa.
+  sentenceTranslation: We prefer to stay home.
+  explanation: A gente takes the same form as ele and ela.
+  grammarTags: [verb, present, third-person-singular]
+
+- id: brazilian-portuguese-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: travel
+  cardType: cloze
+  lemma: bilhete
+  target: o bilhete
+  prompt: Você tem ___ do metrô?
+  answer: o bilhete
+  acceptedAnswers: [a passagem]
+  hint: (the ticket)
+  sentence: Você tem o bilhete do metrô?
+  sentenceTranslation: Do you have the subway ticket?
+  explanation: Common for metro and lottery tickets.
+  grammarTags: [noun, masculine, singular]
+
+- id: brazilian-portuguese-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: travel
+  cardType: cloze
+  lemma: reto
+  target: reto
+  prompt: Você vai ___ e vira à esquerda.
+  answer: reto
+  acceptedAnswers: [direto, em frente]
+  hint: (straight ahead)
+  sentence: Você vai reto e vira à esquerda.
+  sentenceTranslation: You go straight ahead and turn left.
+  explanation: Key word in street directions.
+  grammarTags: [adverb]

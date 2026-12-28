@@ -1,0 +1,5398 @@
+- id: arabic-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: السَّلَامُ عَلَيْكُم
+  answer: hello
+  lemma: السَّلَامُ عَلَيْكُم
+  target: السَّلَامُ عَلَيْكُم
+  sentence: السَّلَامُ عَلَيْكُمْ يَا أُسْتَاذ.
+  sentenceTranslation: Hello, professor.
+  acceptedAnswers:
+    - peace be upon you
+  reading: السَّلَامُ عَلَيْكُم (as-salāmu ʿalaykum)
+  explanation: The standard greeting at any hour. The usual reply is وَعَلَيْكُمُ السَّلَام (wa-ʿalaykumu s-salām). Read the sentence as as-salāmu ʿalaykum yā ustādh.
+  grammarTags:
+    - phrase
+- id: arabic-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: greetings
+  cardType: cloze
+  prompt: ___ جَزِيلًا يَا صَدِيقِي.
+  answer: شُكْرًا
+  lemma: شُكْرًا
+  target: شُكْرًا
+  hint: (thank you)
+  sentence: شُكْرًا جَزِيلًا يَا صَدِيقِي.
+  sentenceTranslation: Thank you very much, my friend.
+  acceptedAnswers:
+    - شكرا
+  reading: شُكْرًا (shukran)
+  explanation: Add جَزِيلًا (jazīlan) to make it stronger. Read the sentence as shukran jazīlan yā ṣadīqī.
+  grammarTags:
+    - phrase
+- id: arabic-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: travel
+  cardType: recognition
+  prompt: أَيْنَ الْحَمَّام؟
+  answer: where is the bathroom?
+  lemma: أَيْنَ الْحَمَّام؟
+  target: أَيْنَ الْحَمَّام؟
+  sentence: عَفْوًا، أَيْنَ الْحَمَّامُ هُنَا؟
+  sentenceTranslation: Excuse me, where is the bathroom here?
+  acceptedAnswers:
+    - where is the toilet?
+  reading: أَيْنَ الْحَمَّام؟ (ayna l-ḥammām?)
+  explanation: Swap in any place after أَيْنَ (ayna) to ask where it is. Read the sentence as ʿafwan, ayna l-ḥammāmu hunā?
+  grammarTags:
+    - phrase
+- id: arabic-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: greetings
+  cardType: recognition
+  prompt: مَرْحَبًا
+  answer: hello
+  lemma: مَرْحَبًا
+  target: مَرْحَبًا
+  sentence: مَرْحَبًا، اسْمِي سَارَةُ وَأَنَا طَالِبَة.
+  sentenceTranslation: Hi, my name is Sara and I am a student.
+  acceptedAnswers:
+    - hi
+    - welcome
+  reading: مَرْحَبًا (marḥaban)
+  explanation: A friendly and neutral greeting that suits anyone. Read the sentence as marḥaban, ismī sāratu wa-anā ṭāliba.
+  grammarTags:
+    - phrase
+- id: arabic-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: recognition
+  prompt: مِنْ فَضْلِكَ
+  answer: please (to a man)
+  lemma: مِنْ فَضْلِكَ
+  target: مِنْ فَضْلِكَ
+  sentence: قَهْوَةٌ وَاحِدَةٌ مِنْ فَضْلِكَ.
+  sentenceTranslation: One coffee, please.
+  acceptedAnswers:
+    - please
+  reading: مِنْ فَضْلِكَ (min faḍlika)
+  explanation: Say مِنْ فَضْلِكِ (min faḍliki) to a woman. Literally it means from your kindness. Read the sentence as qahwatun wāḥidatun min faḍlika.
+  grammarTags:
+    - phrase
+- id: arabic-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: greetings
+  cardType: production
+  prompt: "yes"
+  answer: نَعَم
+  lemma: نَعَم
+  target: نَعَم
+  sentence: نَعَم، أَنَا مِنْ لُنْدُن.
+  sentenceTranslation: Yes, I am from London.
+  acceptedAnswers:
+    - نعم
+  reading: نَعَم (naʿam)
+  explanation: The opposite is لَا (lā). Read the sentence as naʿam, anā min lundun.
+  grammarTags:
+    - particle
+- id: arabic-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: shopping
+  cardType: cloze
+  prompt: ___ هٰذَا الْقَمِيصُ مِنْ فَضْلِكَ؟
+  answer: بِكَمْ
+  lemma: بِكَم
+  target: بِكَمْ
+  hint: (how much)
+  sentence: بِكَمْ هٰذَا الْقَمِيصُ مِنْ فَضْلِكَ؟
+  sentenceTranslation: How much is this shirt, please?
+  acceptedAnswers:
+    - بكم
+  reading: بِكَمْ (bikam)
+  explanation: Use it to ask the price of anything. Read the sentence as bikam hādhā l-qamīṣu min faḍlika?
+  grammarTags:
+    - question-word
+- id: arabic-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: greetings
+  cardType: recognition
+  prompt: لَا
+  answer: "no"
+  lemma: لَا
+  target: لَا
+  sentence: لَا، شُكْرًا، أَنَا بِخَيْر.
+  sentenceTranslation: No thanks, I am fine.
+  acceptedAnswers:
+    - not
+  reading: لَا (lā)
+  explanation: The same word also makes present tense verbs negative. Read the sentence as lā, shukran, anā bikhayr.
+  grammarTags:
+    - particle
+- id: arabic-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: greetings
+  cardType: cloze
+  prompt: صَبَاحَ الْخَيْرِ يَا أَحْمَد، ___؟
+  answer: كَيْفَ حَالُكَ
+  lemma: كَيْفَ حَالُكَ
+  target: كَيْفَ حَالُكَ
+  hint: (how are you, to a man)
+  sentence: صَبَاحَ الْخَيْرِ يَا أَحْمَد، كَيْفَ حَالُكَ؟
+  sentenceTranslation: Good morning, Ahmad, how are you?
+  acceptedAnswers:
+    - كيف حالك
+  reading: كَيْفَ حَالُكَ (kayfa ḥāluka)
+  explanation: Say كَيْفَ حَالُكِ (kayfa ḥāluki) to a woman. The phrase asks about your condition. Read the sentence as ṣabāḥa l-khayri yā aḥmad, kayfa ḥāluka?
+  grammarTags:
+    - phrase
+- id: arabic-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: health-help
+  cardType: production
+  prompt: I need help
+  answer: أَحْتَاجُ إِلَى مُسَاعَدَة
+  lemma: أَحْتَاجُ إِلَى مُسَاعَدَة
+  target: أَحْتَاجُ إِلَى مُسَاعَدَة
+  sentence: أَنَا أَحْتَاجُ إِلَى مُسَاعَدَةٍ الْآن.
+  sentenceTranslation: I need help now.
+  acceptedAnswers:
+    - أحتاج إلى مساعدة
+    - احتاج الى مساعدة
+    - أُرِيدُ مُسَاعَدَة
+    - أريد مساعدة
+    - اريد مساعدة
+  reading: أَحْتَاجُ إِلَى مُسَاعَدَة (aḥtāju ilā musāʿada)
+  explanation: The verb أَحْتَاجُ (aḥtāju) always takes إِلَى (ilā) before the thing needed. Read the sentence as anā aḥtāju ilā musāʿadatin al-ʾān.
+  grammarTags:
+    - phrase
+- id: arabic-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: greetings
+  cardType: recognition
+  prompt: أَنَا بِخَيْر
+  answer: I am fine
+  lemma: أَنَا بِخَيْر
+  target: أَنَا بِخَيْر
+  sentence: أَنَا بِخَيْر، وَالْحَمْدُ لِلّٰه.
+  sentenceTranslation: I am fine, praise be to God.
+  acceptedAnswers:
+    - I'm well
+    - I am well
+    - I'm fine
+  reading: أَنَا بِخَيْر (anā bikhayr)
+  explanation: People often add الْحَمْدُ لِلّٰه (al-ḥamdu lillāh) whatever their beliefs. Read the sentence as anā bikhayr, wa-l-ḥamdu lillāh.
+  grammarTags:
+    - phrase
+- id: arabic-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: greetings
+  cardType: production
+  prompt: goodbye
+  answer: مَعَ السَّلَامَة
+  lemma: مَعَ السَّلَامَة
+  target: مَعَ السَّلَامَة
+  sentence: مَعَ السَّلَامَةِ يَا أَصْدِقَائِي.
+  sentenceTranslation: Goodbye, my friends.
+  acceptedAnswers:
+    - مع السلامة
+    - إِلَى اللِّقَاء
+    - إلى اللقاء
+    - الى اللقاء
+    - وَدَاعًا
+    - وداعا
+  reading: مَعَ السَّلَامَة (maʿa s-salāma)
+  explanation: Literally with safety. Read the sentence as maʿa s-salāmati yā aṣdiqāʾī.
+  grammarTags:
+    - phrase
+- id: arabic-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: connectors
+  cardType: cloze
+  prompt: أَنَا ___ هٰذَا الْمَكَان.
+  answer: لَا أَعْرِفُ
+  lemma: لَا أَعْرِف
+  target: لَا أَعْرِفُ
+  hint: (I don't know)
+  sentence: أَنَا لَا أَعْرِفُ هٰذَا الْمَكَان.
+  sentenceTranslation: I don't know this place.
+  acceptedAnswers:
+    - لا أعرف
+    - لا اعرف
+  reading: لَا أَعْرِفُ (lā aʿrifu)
+  explanation: This is the I form of عَرَفَ (ʿarafa) in the negative. Read the sentence as anā lā aʿrifu hādhā l-makān.
+  grammarTags:
+    - phrase
+- id: arabic-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: greetings
+  cardType: cloze
+  prompt: ___ خَالِدٌ وَأَنَا طَالِب.
+  answer: اِسْمِي
+  lemma: اِسْم
+  target: اِسْمِي
+  hint: (my name)
+  sentence: اِسْمِي خَالِدٌ وَأَنَا طَالِب.
+  sentenceTranslation: My name is Khalid and I am a student.
+  acceptedAnswers:
+    - اسمي
+  reading: اِسْمِي (ismī)
+  explanation: The ending ي (y) on a noun means my. Read the sentence as ismī khālidun wa-anā ṭālib.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: recognition
+  prompt: صَبَاحَ الْخَيْر
+  answer: good morning
+  lemma: صَبَاحَ الْخَيْر
+  target: صَبَاحَ الْخَيْر
+  sentence: صَبَاحَ الْخَيْرِ يَا أُمِّي.
+  sentenceTranslation: Good morning, Mum.
+  reading: صَبَاحَ الْخَيْر (ṣabāḥa l-khayr)
+  explanation: The usual reply is صَبَاحَ النُّور (ṣabāḥa n-nūr). Read the sentence as ṣabāḥa l-khayri yā ummī.
+  grammarTags:
+    - phrase
+- id: arabic-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: food-dining
+  cardType: production
+  prompt: the bill
+  answer: الْحِسَاب
+  lemma: الْحِسَاب
+  target: الْحِسَاب
+  hint: (in a restaurant)
+  sentence: الْحِسَابَ مِنْ فَضْلِكَ يَا سَيِّدِي.
+  sentenceTranslation: The bill, please, sir.
+  acceptedAnswers:
+    - الحساب
+    - الْفَاتُورَة
+    - الفاتورة
+  reading: الْحِسَاب (al-ḥisāb)
+  explanation: The same word also means account. Read the sentence as al-ḥisāba min faḍlika yā sayyidī.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: greetings
+  cardType: production
+  prompt: good evening
+  answer: مَسَاءَ الْخَيْر
+  lemma: مَسَاءَ الْخَيْر
+  target: مَسَاءَ الْخَيْر
+  sentence: مَسَاءَ الْخَيْرِ يَا دُكْتُور.
+  sentenceTranslation: Good evening, doctor.
+  acceptedAnswers:
+    - مساء الخير
+  reading: مَسَاءَ الْخَيْر (masāʾa l-khayr)
+  explanation: The usual reply is مَسَاءَ النُّور (masāʾa n-nūr). Read the sentence as masāʾa l-khayri yā duktūr.
+  grammarTags:
+    - phrase
+- id: arabic-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: greetings
+  cardType: recognition
+  prompt: عَفْوًا
+  answer: you're welcome
+  lemma: عَفْوًا
+  target: عَفْوًا
+  sentence: عَفْوًا، أَيْنَ الْمَكْتَبُ مِنْ فَضْلِكَ؟
+  sentenceTranslation: Excuse me, where is the office, please?
+  acceptedAnswers:
+    - excuse me
+    - pardon
+  reading: عَفْوًا (ʿafwan)
+  explanation: It answers thanks and also gets attention politely. Read the sentence as ʿafwan, ayna l-maktabu min faḍlika?
+  grammarTags:
+    - phrase
+- id: arabic-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: greetings
+  cardType: cloze
+  prompt: أَنَا ___ جِدًّا يَا أَبِي.
+  answer: آسِفٌ
+  lemma: آسِف
+  target: آسِفٌ
+  hint: (sorry, said by a man)
+  sentence: أَنَا آسِفٌ جِدًّا يَا أَبِي.
+  sentenceTranslation: I am very sorry, Dad.
+  acceptedAnswers:
+    - آسف
+    - اسف
+  reading: آسِفٌ (āsifun)
+  explanation: A woman says آسِفَة (āsifa). Read the sentence as anā āsifun jiddan yā abī.
+  grammarTags:
+    - adjective
+- id: arabic-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: connectors
+  cardType: cloze
+  prompt: قُلْ هٰذَا ___ مِنْ فَضْلِكَ.
+  answer: مَرَّةً أُخْرَى
+  lemma: مَرَّةً أُخْرَى
+  target: مَرَّةً أُخْرَى
+  hint: (again)
+  sentence: قُلْ هٰذَا مَرَّةً أُخْرَى مِنْ فَضْلِكَ.
+  sentenceTranslation: Say this again, please.
+  acceptedAnswers:
+    - مرة أخرى
+    - مرة اخرى
+  reading: مَرَّةً أُخْرَى (marratan ukhrā)
+  explanation: Literally another time. Read the sentence as qul hādhā marratan ukhrā min faḍlika.
+  grammarTags:
+    - phrase
+- id: arabic-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: recognition
+  prompt: لَا أَفْهَم
+  answer: I don't understand
+  lemma: لَا أَفْهَم
+  target: لَا أَفْهَم
+  sentence: عَفْوًا، أَنَا لَا أَفْهَمُ هٰذَا.
+  sentenceTranslation: Sorry, I do not understand this.
+  acceptedAnswers:
+    - I do not understand
+  reading: لَا أَفْهَم (lā afham)
+  explanation: Put لَا (lā) before a present tense verb to make it negative. Read the sentence as ʿafwan, anā lā afhamu hādhā.
+  grammarTags:
+    - phrase
+- id: arabic-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: greetings
+  cardType: recognition
+  prompt: هَلْ تَتَكَلَّمُ الْإِنْجِلِيزِيَّة؟
+  answer: do you speak English?
+  lemma: هَلْ تَتَكَلَّمُ الْإِنْجِلِيزِيَّة؟
+  target: هَلْ تَتَكَلَّمُ الْإِنْجِلِيزِيَّة؟
+  sentence: عَفْوًا، هَلْ تَتَكَلَّمُ الْإِنْجِلِيزِيَّةَ يَا أُسْتَاذ؟
+  sentenceTranslation: Excuse me, do you speak English, sir?
+  reading: هَلْ تَتَكَلَّمُ الْإِنْجِلِيزِيَّة؟ (hal tatakallamu l-ʾinjilīziyya?)
+  explanation: The word هَل (hal) turns a statement into a yes or no question. Say تَتَكَلَّمِينَ (tatakallamīna) to a woman. Read the sentence as ʿafwan, hal tatakallamu l-ʾinjilīziyyata yā ustādh?
+  grammarTags:
+    - phrase
+- id: arabic-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: health-help
+  cardType: recognition
+  prompt: اِتَّصِلْ بِالشُّرْطَة
+  answer: call the police
+  lemma: اِتَّصِلْ بِالشُّرْطَة
+  target: اِتَّصِلْ بِالشُّرْطَة
+  sentence: اِتَّصِلْ بِالشُّرْطَةِ الْآنَ مِنْ فَضْلِكَ.
+  sentenceTranslation: Call the police now, please.
+  reading: اِتَّصِلْ بِالشُّرْطَة (ittaṣil bi-sh-shurṭa)
+  explanation: This is a command to a man. Say اِتَّصِلِي (ittaṣilī) to a woman. Read the sentence as ittaṣil bi-sh-shurṭati l-ʾāna min faḍlika.
+  grammarTags:
+    - phrase
+- id: arabic-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: greetings
+  cardType: cloze
+  prompt: أَهْلًا يَا سَيِّدِي، ___ بِكَ.
+  answer: تَشَرَّفْنَا
+  lemma: تَشَرَّفْنَا
+  target: تَشَرَّفْنَا
+  hint: (pleased to meet you)
+  sentence: أَهْلًا يَا سَيِّدِي، تَشَرَّفْنَا بِكَ.
+  sentenceTranslation: Hello, sir, pleased to meet you.
+  acceptedAnswers:
+    - تشرفنا
+  reading: تَشَرَّفْنَا (tasharrafnā)
+  explanation: Literally we are honoured. Read the sentence as ahlan yā sayyidī, tasharrafnā bika.
+  grammarTags:
+    - phrase
+- id: arabic-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: greetings
+  cardType: recognition
+  prompt: أَهْلًا وَسَهْلًا
+  answer: welcome
+  lemma: أَهْلًا وَسَهْلًا
+  target: أَهْلًا وَسَهْلًا
+  sentence: أَهْلًا وَسَهْلًا فِي بَيْتِنَا.
+  sentenceTranslation: Welcome to our home.
+  acceptedAnswers:
+    - hello and welcome
+  reading: أَهْلًا وَسَهْلًا (ahlan wa-sahlan)
+  explanation: A warm greeting for guests. The reply is أَهْلًا بِكَ (ahlan bika). Read the sentence as ahlan wa-sahlan fī baytinā.
+  grammarTags:
+    - phrase
+- id: arabic-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: connectors
+  cardType: cloze
+  prompt: تَكَلَّمْ ___ مِنْ فَضْلِكَ، أَنَا لَا أَفْهَم.
+  answer: بِبُطْءٍ
+  lemma: بِبُطْء
+  target: بِبُطْءٍ
+  hint: (slowly)
+  sentence: تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ، أَنَا لَا أَفْهَم.
+  sentenceTranslation: Speak slowly, please, I do not understand.
+  acceptedAnswers:
+    - ببطء
+  reading: بِبُطْءٍ (bibuṭʾin)
+  explanation: The prefix بِ (bi) plus a noun often works like an English adverb. Read the sentence as takallam bibuṭʾin min faḍlika, anā lā afham.
+  grammarTags:
+    - adverb
+- id: arabic-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: recognition
+  prompt: إِلَى اللِّقَاء
+  answer: see you later
+  lemma: إِلَى اللِّقَاء
+  target: إِلَى اللِّقَاء
+  sentence: إِلَى اللِّقَاءِ يَا مَرْيَم.
+  sentenceTranslation: See you later, Maryam.
+  acceptedAnswers:
+    - goodbye
+    - until we meet again
+  reading: إِلَى اللِّقَاء (ilā l-liqāʾ)
+  explanation: Literally until the meeting. Read the sentence as ilā l-liqāʾi yā maryam.
+  grammarTags:
+    - phrase
+- id: arabic-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: greetings
+  cardType: cloze
+  prompt: أَنَا تَعْبَانُ يَا أَبِي، ___.
+  answer: تُصْبِحُ عَلَى خَيْر
+  lemma: تُصْبِحُ عَلَى خَيْر
+  target: تُصْبِحُ عَلَى خَيْر
+  hint: (good night, to a man)
+  sentence: أَنَا تَعْبَانُ يَا أَبِي، تُصْبِحُ عَلَى خَيْر.
+  sentenceTranslation: I am tired, Dad, good night.
+  acceptedAnswers:
+    - تصبح على خير
+  reading: تُصْبِحُ عَلَى خَيْر (tuṣbiḥu ʿalā khayr)
+  explanation: Say تُصْبِحِينَ عَلَى خَيْر (tuṣbiḥīna ʿalā khayr) to a woman. Read the sentence as anā taʿbānu yā abī, tuṣbiḥu ʿalā khayr.
+  grammarTags:
+    - phrase
+- id: arabic-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: connectors
+  cardType: production
+  prompt: what is this?
+  answer: مَا هٰذَا
+  lemma: مَا هٰذَا
+  target: مَا هٰذَا
+  sentence: مَا هٰذَا الشَّيْءُ يَا أُمِّي؟
+  sentenceTranslation: What is this thing, Mum?
+  acceptedAnswers:
+    - ما هذا
+  reading: مَا هٰذَا (mā hādhā)
+  explanation: Use مَا (mā) before nouns and مَاذَا (mādhā) before verbs. Read the sentence as mā hādhā sh-shayʾu yā ummī?
+  grammarTags:
+    - phrase
+- id: arabic-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: greetings
+  cardType: production
+  prompt: what is your name?
+  answer: مَا اسْمُكَ
+  lemma: مَا اسْمُكَ
+  target: مَا اسْمُكَ
+  hint: (to a man)
+  sentence: مَا اسْمُكَ يَا سَيِّدِي؟
+  sentenceTranslation: What is your name, sir?
+  acceptedAnswers:
+    - ما اسمك
+    - مَا اسْمُكِ
+  reading: مَا اسْمُكَ (mā smuka)
+  explanation: Say مَا اسْمُكِ (mā smuki) to a woman. Read the sentence as mā smuka yā sayyidī?
+  grammarTags:
+    - phrase
+- id: arabic-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: greetings
+  cardType: recognition
+  prompt: أَنَا مِن
+  answer: I am from
+  lemma: أَنَا مِن
+  target: أَنَا مِن
+  sentence: أَنَا مِنْ مَدِينَةٍ صَغِيرَة.
+  sentenceTranslation: I am from a small town.
+  acceptedAnswers:
+    - I'm from
+  reading: أَنَا مِن (anā min)
+  explanation: Arabic needs no word for am in the present. Read the sentence as anā min madīnatin ṣaghīra.
+  grammarTags:
+    - phrase
+- id: arabic-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: greetings
+  cardType: recognition
+  prompt: إِنْ شَاءَ اللّٰه
+  answer: God willing
+  lemma: إِنْ شَاءَ اللّٰه
+  target: إِنْ شَاءَ اللّٰه
+  sentence: نَذْهَبُ غَدًا إِنْ شَاءَ اللّٰه.
+  sentenceTranslation: We will go tomorrow, God willing.
+  acceptedAnswers:
+    - hopefully
+    - if God wills
+  reading: إِنْ شَاءَ اللّٰه (in shāʾa llāh)
+  explanation: Said about almost any future plan. Read the sentence as nadhhabu ghadan in shāʾa llāh.
+  grammarTags:
+    - phrase
+- id: arabic-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: connectors
+  cardType: recognition
+  prompt: طَبْعًا
+  answer: of course
+  lemma: طَبْعًا
+  target: طَبْعًا
+  sentence: طَبْعًا، أَنَا أَعْرِفُ هٰذَا الْبَيْت.
+  sentenceTranslation: Of course I know this house.
+  acceptedAnswers:
+    - certainly
+  reading: طَبْعًا (ṭabʿan)
+  explanation: A common confident yes. Read the sentence as ṭabʿan, anā aʿrifu hādhā l-bayt.
+  grammarTags:
+    - adverb
+- id: arabic-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: greetings
+  cardType: recognition
+  prompt: تَفَضَّل
+  answer: here you are
+  lemma: تَفَضَّل
+  target: تَفَضَّل
+  sentence: تَفَضَّل، هٰذَا هُوَ الشَّاي.
+  sentenceTranslation: Here you are, this is the tea.
+  acceptedAnswers:
+    - please go ahead
+    - please come in
+    - go ahead
+  reading: تَفَضَّل (tafaḍḍal)
+  explanation: Used when offering something to a man. Say تَفَضَّلِي (tafaḍḍalī) to a woman. Read the sentence as tafaḍḍal, hādhā huwa sh-shāy.
+  grammarTags:
+    - verb
+    - imperative
+- id: arabic-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: greetings
+  cardType: recognition
+  prompt: لَا بَأْس
+  answer: no problem
+  lemma: لَا بَأْس
+  target: لَا بَأْس
+  sentence: لَا بَأْسَ يَا أَخِي، أَنَا بِخَيْر.
+  sentenceTranslation: No problem, brother, I am fine.
+  acceptedAnswers:
+    - it's okay
+    - never mind
+    - no worries
+  reading: لَا بَأْس (lā baʾs)
+  explanation: A calm answer to an apology. Read the sentence as lā baʾsa yā akhī, anā bikhayr.
+  grammarTags:
+    - phrase
+- id: arabic-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: connectors
+  cardType: recognition
+  prompt: أَنَا
+  answer: I
+  lemma: أَنَا
+  target: أَنَا
+  sentence: أَنَا طَالِبٌ فِي الْجَامِعَة.
+  sentenceTranslation: I am a student at the university.
+  reading: أَنَا (anā)
+  explanation: Verbs already show the person, so this word is often dropped. Read the sentence as anā ṭālibun fī l-jāmiʿa.
+  grammarTags:
+    - pronoun
+- id: arabic-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: connectors
+  cardType: cloze
+  prompt: هَلْ ___ مِنْ هٰذِهِ الْمَدِينَة؟
+  answer: أَنْتَ
+  lemma: أَنْتَ
+  target: أَنْتَ
+  hint: (you, to a man)
+  sentence: هَلْ أَنْتَ مِنْ هٰذِهِ الْمَدِينَة؟
+  sentenceTranslation: Are you from this city?
+  acceptedAnswers:
+    - أنت
+    - انت
+  reading: أَنْتَ (anta)
+  explanation: Say أَنْتِ (anti) to a woman. Read the sentence as hal anta min hādhihi l-madīna?
+  grammarTags:
+    - pronoun
+- id: arabic-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: food-dining
+  cardType: production
+  prompt: water
+  answer: مَاء
+  lemma: مَاء
+  target: مَاء
+  sentence: أُرِيدُ كَأْسَ مَاءٍ مِنْ فَضْلِكَ.
+  sentenceTranslation: I want a glass of water, please.
+  acceptedAnswers:
+    - ماء
+    - الماء
+  reading: مَاء (māʾ)
+  explanation: Masculine even though it ends in a hamza. The plural is مِيَاه (miyāh). Read the sentence as urīdu kaʾsa māʾin min faḍlika.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: daily-routine
+  cardType: recognition
+  prompt: بَيْت
+  answer: house
+  lemma: بَيْت
+  target: بَيْت
+  sentence: بَيْتُ جَدِّي قَرِيبٌ مِنْ هُنَا.
+  sentenceTranslation: My grandfather's house is near here.
+  acceptedAnswers:
+    - home
+  reading: بَيْت (bayt)
+  explanation: The plural is بُيُوت (buyūt). Read the sentence as baytu jaddī qarībun min hunā.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: connectors
+  cardType: recognition
+  prompt: هُوَ
+  answer: he
+  lemma: هُوَ
+  target: هُوَ
+  sentence: هُوَ مُعَلِّمٌ فِي مَدْرَسَتِي.
+  sentenceTranslation: He is a teacher at my school.
+  acceptedAnswers:
+    - it
+  reading: هُوَ (huwa)
+  explanation: Also used for it with masculine nouns. Read the sentence as huwa muʿallimun fī madrasatī.
+  grammarTags:
+    - pronoun
+- id: arabic-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: food-dining
+  cardType: cloze
+  prompt: أَشْرَبُ ___ كُلَّ صَبَاح.
+  answer: الشَّايَ
+  lemma: شَاي
+  target: الشَّايَ
+  hint: (the tea)
+  sentence: أَشْرَبُ الشَّايَ كُلَّ صَبَاح.
+  sentenceTranslation: I drink tea every morning.
+  acceptedAnswers:
+    - الشاي
+    - شَايًا
+    - شايا
+  reading: الشَّايَ (ash-shāya)
+  explanation: Arabic often uses the article for things in general. Read the sentence as ashrabu sh-shāya kulla ṣabāḥ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: daily-routine
+  cardType: recognition
+  prompt: أُرِيد
+  answer: I want
+  lemma: أُرِيد
+  target: أُرِيد
+  sentence: أُرِيدُ أَنْ أَنَامَ الْآن.
+  sentenceTranslation: I want to sleep now.
+  acceptedAnswers:
+    - I would like
+  reading: أُرِيد (urīd)
+  explanation: From the verb أَرَادَ (arāda). Put أَن (an) before a following verb. Read the sentence as urīdu an anāma l-ʾān.
+  grammarTags:
+    - verb
+    - form-4
+- id: arabic-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: connectors
+  cardType: production
+  prompt: she
+  answer: هِيَ
+  lemma: هِيَ
+  target: هِيَ
+  sentence: هِيَ طَبِيبَةٌ فِي الْمُسْتَشْفَى.
+  sentenceTranslation: She is a doctor at the hospital.
+  acceptedAnswers:
+    - هي
+  reading: هِيَ (hiya)
+  explanation: Also used for it with feminine nouns. Read the sentence as hiya ṭabībatun fī l-mustashfā.
+  grammarTags:
+    - pronoun
+- id: arabic-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: work-study
+  cardType: recognition
+  prompt: كِتَاب
+  answer: book
+  lemma: كِتَاب
+  target: كِتَاب
+  sentence: عِنْدِي كِتَابٌ عَنِ التَّارِيخ.
+  sentenceTranslation: I have a book about history.
+  reading: كِتَاب (kitāb)
+  explanation: The plural is كُتُب (kutub). Read the sentence as ʿindī kitābun ʿani t-tārīkh.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: connectors
+  cardType: cloze
+  prompt: أَبِي ___ الْبَيْتِ الْآن.
+  answer: فِي
+  lemma: فِي
+  target: فِي
+  hint: (in)
+  sentence: أَبِي فِي الْبَيْتِ الْآن.
+  sentenceTranslation: My father is in the house now.
+  acceptedAnswers:
+    - في
+  reading: فِي (fī)
+  explanation: The noun after it takes a kasra ending. Read the sentence as abī fī l-bayti l-ʾān.
+  grammarTags:
+    - preposition
+- id: arabic-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: daily-routine
+  cardType: production
+  prompt: big
+  answer: كَبِير
+  lemma: كَبِير
+  target: كَبِير
+  hint: (masculine)
+  sentence: بَيْتُ عَمِّي كَبِيرٌ وَجَمِيل.
+  sentenceTranslation: My uncle's house is big and beautiful.
+  acceptedAnswers:
+    - كبير
+  reading: كَبِير (kabīr)
+  explanation: The opposite is صَغِير (ṣaghīr). The feminine is كَبِيرَة (kabīra). Read the sentence as baytu ʿammī kabīrun wa-jamīl.
+  grammarTags:
+    - adjective
+- id: arabic-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: connectors
+  cardType: recognition
+  prompt: مِن
+  answer: from
+  lemma: مِن
+  target: مِن
+  sentence: هٰذِهِ الرِّسَالَةُ مِنْ أُخْتِي.
+  sentenceTranslation: This letter is from my sister.
+  acceptedAnswers:
+    - of
+  reading: مِن (min)
+  explanation: It becomes مِنَ (mina) before the article. Read the sentence as hādhihi r-risālatu min ukhtī.
+  grammarTags:
+    - preposition
+- id: arabic-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: daily-routine
+  cardType: recognition
+  prompt: رَجُل
+  answer: man
+  lemma: رَجُل
+  target: رَجُل
+  sentence: الرَّجُلُ يَقْرَأُ فِي الْمَكْتَبَة.
+  sentenceTranslation: The man is reading in the library.
+  reading: رَجُل (rajul)
+  explanation: The plural is رِجَال (rijāl). Read the sentence as ar-rajulu yaqraʾu fī l-maktaba.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: connectors
+  cardType: cloze
+  prompt: هَلْ ___ الْكِتَابُ لَكَ؟
+  answer: هٰذَا
+  lemma: هٰذَا
+  target: هٰذَا
+  hint: (this, masculine)
+  sentence: هَلْ هٰذَا الْكِتَابُ لَكَ؟
+  sentenceTranslation: Is this book yours?
+  acceptedAnswers:
+    - هذا
+  reading: هٰذَا (hādhā)
+  explanation: The feminine form is هٰذِهِ (hādhihi). Read the sentence as hal hādhā l-kitābu laka?
+  grammarTags:
+    - pronoun
+- id: arabic-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ تَعْمَلُ فِي الْمُسْتَشْفَى.
+  answer: الْمَرْأَةُ
+  lemma: اِمْرَأَة
+  target: الْمَرْأَةُ
+  hint: (the woman)
+  sentence: الْمَرْأَةُ تَعْمَلُ فِي الْمُسْتَشْفَى.
+  sentenceTranslation: The woman works in the hospital.
+  acceptedAnswers:
+    - المرأة
+    - المراة
+  reading: الْمَرْأَةُ (al-marʾatu)
+  explanation: With the article the word changes from اِمْرَأَة (imraʾa) to الْمَرْأَة (al-marʾa). The plural is نِسَاء (nisāʾ). Read the sentence as al-marʾatu taʿmalu fī l-mustashfā.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: connectors
+  cardType: recognition
+  prompt: وَ
+  answer: and
+  lemma: وَ
+  target: وَ
+  sentence: أَنَا وَأَخِي فِي السُّوق.
+  sentenceTranslation: My brother and I are in the market.
+  reading: وَ (wa)
+  explanation: It is written joined to the next word. Read the sentence as anā wa-akhī fī s-sūq.
+  grammarTags:
+    - conjunction
+- id: arabic-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: time-numbers
+  cardType: recognition
+  prompt: وَاحِد
+  answer: one
+  lemma: وَاحِد
+  target: وَاحِد
+  sentence: عِنْدِي سُؤَالٌ وَاحِدٌ فَقَط.
+  sentenceTranslation: I have only one question.
+  reading: وَاحِد (wāḥid)
+  explanation: It follows its noun and agrees in gender. The feminine is وَاحِدَة (wāḥida). Read the sentence as ʿindī suʾālun wāḥidun faqaṭ.
+  grammarTags:
+    - number
+- id: arabic-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: daily-routine
+  cardType: production
+  prompt: girl
+  answer: بِنْت
+  lemma: بِنْت
+  target: بِنْت
+  sentence: بِنْتُ جَارِي فِي الْمَدْرَسَة.
+  sentenceTranslation: My neighbour's girl is at school.
+  acceptedAnswers:
+    - بنت
+    - فَتَاة
+    - فتاة
+    - البنت
+  reading: بِنْت (bint)
+  explanation: It also means daughter. The plural is بَنَات (banāt). Read the sentence as bintu jārī fī l-madrasa.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: connectors
+  cardType: production
+  prompt: what?
+  answer: مَاذَا
+  lemma: مَاذَا
+  target: مَاذَا
+  hint: (before a verb)
+  sentence: مَاذَا تَأْكُلُ فِي الصَّبَاح؟
+  sentenceTranslation: What do you eat in the morning?
+  acceptedAnswers:
+    - ماذا
+  reading: مَاذَا (mādhā)
+  explanation: Use مَا (mā) instead before a noun. Read the sentence as mādhā taʾkulu fī ṣ-ṣabāḥ?
+  grammarTags:
+    - question-word
+- id: arabic-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: time-numbers
+  cardType: recognition
+  prompt: اِثْنَان
+  answer: two
+  lemma: اِثْنَان
+  target: اِثْنَان
+  sentence: عِنْدِي وَلَدَانِ اثْنَانِ وَبِنْت.
+  sentenceTranslation: I have two boys and a girl.
+  reading: اِثْنَان (ithnān)
+  explanation: A noun with a dual ending already means two. Read the sentence as ʿindī waladāni thnāni wa-bint.
+  grammarTags:
+    - number
+- id: arabic-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: daily-routine
+  cardType: recognition
+  prompt: وَلَد
+  answer: boy
+  lemma: وَلَد
+  target: وَلَد
+  sentence: الْوَلَدُ يَلْعَبُ فِي الْحَدِيقَة.
+  sentenceTranslation: The boy is playing in the garden.
+  acceptedAnswers:
+    - child
+  reading: وَلَد (walad)
+  explanation: The plural is أَوْلَاد (awlād). Read the sentence as al-waladu yalʿabu fī l-ḥadīqa.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: connectors
+  cardType: cloze
+  prompt: ___ هٰذَا الرَّجُلُ فِي الصُّورَة؟
+  answer: مَنْ
+  lemma: مَن
+  target: مَنْ
+  hint: (who)
+  sentence: مَنْ هٰذَا الرَّجُلُ فِي الصُّورَة؟
+  sentenceTranslation: Who is this man in the picture?
+  acceptedAnswers:
+    - من
+  reading: مَنْ (man)
+  explanation: Do not confuse it with مِن (min), which means from. Read the sentence as man hādhā r-rajulu fī ṣ-ṣūra?
+  grammarTags:
+    - question-word
+- id: arabic-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: time-numbers
+  cardType: cloze
+  prompt: فِي الْغُرْفَةِ ___ كُتُبٍ جَدِيدَة.
+  answer: ثَلَاثَةُ
+  lemma: ثَلَاثَة
+  target: ثَلَاثَةُ
+  hint: (three)
+  sentence: فِي الْغُرْفَةِ ثَلَاثَةُ كُتُبٍ جَدِيدَة.
+  sentenceTranslation: There are three new books in the room.
+  acceptedAnswers:
+    - ثلاثة
+  reading: ثَلَاثَةُ (thalāthatu)
+  explanation: Numbers three to ten take the opposite gender of the noun and a plural noun. Read the sentence as fī l-ghurfati thalāthatu kutubin jadīda.
+  grammarTags:
+    - number
+- id: arabic-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: daily-routine
+  cardType: recognition
+  prompt: أَب
+  answer: father
+  lemma: أَب
+  target: أَب
+  sentence: سَمِيرٌ أَبٌ لِثَلَاثَةِ أَوْلَاد.
+  sentenceTranslation: Samir is a father of three children.
+  reading: أَب (ab)
+  explanation: It becomes أَبُو (abū) before another noun. The plural is آبَاء (ābāʾ). Read the sentence as samīrun abun lithalāthati awlād.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: connectors
+  cardType: recognition
+  prompt: عِنْدِي
+  answer: I have
+  lemma: عِنْدِي
+  target: عِنْدِي
+  sentence: عِنْدِي أَخٌ وَأُخْتَانِ فِي الْبَيْت.
+  sentenceTranslation: I have a brother and two sisters at home.
+  acceptedAnswers:
+    - I've got
+  reading: عِنْدِي (ʿindī)
+  explanation: Arabic says at me instead of using a verb for have. Read the sentence as ʿindī akhun wa-ukhtāni fī l-bayt.
+  grammarTags:
+    - phrase
+- id: arabic-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: time-numbers
+  cardType: production
+  prompt: today
+  answer: الْيَوْم
+  lemma: الْيَوْم
+  target: الْيَوْم
+  sentence: الْيَوْمَ أَنَا فِي الْبَيْت.
+  sentenceTranslation: Today I am at home.
+  acceptedAnswers:
+    - اليوم
+  reading: الْيَوْم (al-yawm)
+  explanation: Literally the day. The plural is أَيَّام (ayyām). Read the sentence as al-yawma anā fī l-bayt.
+  grammarTags:
+    - adverb
+- id: arabic-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ تَطْبُخُ فِي الْمَطْبَخ.
+  answer: أُمِّي
+  lemma: أُمّ
+  target: أُمِّي
+  hint: (my mother)
+  sentence: أُمِّي تَطْبُخُ فِي الْمَطْبَخ.
+  sentenceTranslation: My mother is cooking in the kitchen.
+  acceptedAnswers:
+    - أمي
+    - امي
+  reading: أُمِّي (ummī)
+  explanation: The plural is أُمَّهَات (ummahāt). Read the sentence as ummī taṭbukhu fī l-maṭbakh.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: connectors
+  cardType: recognition
+  prompt: أَيْنَ
+  answer: where
+  lemma: أَيْنَ
+  target: أَيْنَ
+  sentence: أَيْنَ سَيَّارَةُ أَبِي الْجَدِيدَة؟
+  sentenceTranslation: Where is my father's new car?
+  reading: أَيْنَ (ayna)
+  explanation: It becomes مِنْ أَيْنَ (min ayna) when asking where from. Read the sentence as ayna sayyāratu abī l-jadīda?
+  grammarTags:
+    - question-word
+- id: arabic-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: time-numbers
+  cardType: recognition
+  prompt: عَشَرَة
+  answer: ten
+  lemma: عَشَرَة
+  target: عَشَرَة
+  sentence: فِي الصَّفِّ عَشَرَةُ طُلَّاب.
+  sentenceTranslation: There are ten students in the class.
+  reading: عَشَرَة (ʿashara)
+  explanation: It becomes عَشْر (ʿashr) with feminine nouns. Read the sentence as fī ṣ-ṣaffi ʿasharatu ṭullāb.
+  grammarTags:
+    - number
+- id: arabic-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ الصَّغِيرَةُ فِي الصَّفِّ الْأَوَّل.
+  answer: أُخْتِي
+  lemma: أُخْت
+  target: أُخْتِي
+  hint: (my sister)
+  sentence: أُخْتِي الصَّغِيرَةُ فِي الصَّفِّ الْأَوَّل.
+  sentenceTranslation: My little sister is in first grade.
+  acceptedAnswers:
+    - أختي
+    - اختي
+  reading: أُخْتِي (ukhtī)
+  explanation: The plural is أَخَوَات (akhawāt). Read the sentence as ukhtī ṣ-ṣaghīratu fī ṣ-ṣaffi l-ʾawwal.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: connectors
+  cardType: cloze
+  prompt: اِجْلِسْ ___ مِنْ فَضْلِكَ يَا سَمِير.
+  answer: هُنَا
+  lemma: هُنَا
+  target: هُنَا
+  hint: (here)
+  sentence: اِجْلِسْ هُنَا مِنْ فَضْلِكَ يَا سَمِير.
+  sentenceTranslation: Sit here, please, Samir.
+  acceptedAnswers:
+    - هنا
+  reading: هُنَا (hunā)
+  explanation: The opposite is هُنَاكَ (hunāka). Read the sentence as ijlis hunā min faḍlika yā samīr.
+  grammarTags:
+    - adverb
+- id: arabic-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: time-numbers
+  cardType: recognition
+  prompt: الْآن
+  answer: now
+  lemma: الْآن
+  target: الْآن
+  sentence: أَنَا مَشْغُولٌ الْآنَ يَا بُنَيّ.
+  sentenceTranslation: I am busy now, my son.
+  reading: الْآن (al-ʾān)
+  explanation: It keeps a fatha ending inside a sentence. Read the sentence as anā mashghūlun al-ʾāna yā bunayy.
+  grammarTags:
+    - adverb
+- id: arabic-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: daily-routine
+  cardType: recognition
+  prompt: أَخ
+  answer: brother
+  lemma: أَخ
+  target: أَخ
+  sentence: لِي أَخٌ كَبِيرٌ فِي مِصْر.
+  sentenceTranslation: I have an older brother in Egypt.
+  reading: أَخ (akh)
+  explanation: The plural is إِخْوَة (ikhwa). Read the sentence as lī akhun kabīrun fī miṣr.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: food-dining
+  cardType: production
+  prompt: I drink
+  answer: أَشْرَبُ
+  lemma: شَرِبَ
+  target: أَشْرَبُ
+  sentence: أَشْرَبُ الْقَهْوَةَ فِي الْمَسَاء.
+  sentenceTranslation: I drink coffee in the evening.
+  acceptedAnswers:
+    - أشرب
+    - اشرب
+    - أنا أشرب
+  reading: أَشْرَبُ (ashrabu)
+  explanation: The past tense is شَرِبَ (shariba). Read the sentence as ashrabu l-qahwata fī l-masāʾ.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: connectors
+  cardType: recognition
+  prompt: هُنَاكَ
+  answer: there
+  lemma: هُنَاكَ
+  target: هُنَاكَ
+  sentence: الْمَحَطَّةُ هُنَاكَ، بَعْدَ الْبَنْك.
+  sentenceTranslation: The station is there, after the bank.
+  acceptedAnswers:
+    - there is
+  reading: هُنَاكَ (hunāka)
+  explanation: It can also introduce a sentence with the sense there is. Read the sentence as al-maḥaṭṭatu hunāka, baʿda l-bank.
+  grammarTags:
+    - adverb
+- id: arabic-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: daily-routine
+  cardType: production
+  prompt: friend
+  answer: صَدِيق
+  lemma: صَدِيق
+  target: صَدِيق
+  hint: (male)
+  sentence: عُمَرُ صَدِيقٌ مِنْ أَيَّامِ الْمَدْرَسَة.
+  sentenceTranslation: Omar is a friend from school days.
+  acceptedAnswers:
+    - صديق
+    - الصديق
+  reading: صَدِيق (ṣadīq)
+  explanation: The feminine is صَدِيقَة (ṣadīqa). The plural is أَصْدِقَاء (aṣdiqāʾ). Read the sentence as ʿumaru ṣadīqun min ayyāmi l-madrasa.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: time-numbers
+  cardType: cloze
+  prompt: أُسَافِرُ ___ إِلَى دُبَي.
+  answer: غَدًا
+  lemma: غَدًا
+  target: غَدًا
+  hint: (tomorrow)
+  sentence: أُسَافِرُ غَدًا إِلَى دُبَي.
+  sentenceTranslation: I am travelling to Dubai tomorrow.
+  acceptedAnswers:
+    - غدا
+  reading: غَدًا (ghadan)
+  explanation: The opposite is أَمْسِ (amsi). Read the sentence as usāfiru ghadan ilā dubay.
+  grammarTags:
+    - adverb
+- id: arabic-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: food-dining
+  cardType: recognition
+  prompt: أَكَلَ
+  answer: to eat
+  lemma: أَكَلَ
+  target: أَكَلَ
+  sentence: أَكَلَ الْوَلَدُ التُّفَّاحَةَ الْحَمْرَاء.
+  sentenceTranslation: The boy ate the red apple.
+  acceptedAnswers:
+    - he ate
+    - ate
+  reading: أَكَلَ (akala)
+  explanation: The present tense is يَأْكُلُ (yaʾkulu). Read the sentence as akala l-waladu t-tuffāḥata l-ḥamrāʾ.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: daily-routine
+  cardType: recognition
+  prompt: ذَهَبَ
+  answer: to go
+  lemma: ذَهَبَ
+  target: ذَهَبَ
+  sentence: ذَهَبَ أَبِي إِلَى الْعَمَل.
+  sentenceTranslation: My father went to work.
+  acceptedAnswers:
+    - he went
+    - went
+  reading: ذَهَبَ (dhahaba)
+  explanation: The present tense is يَذْهَبُ (yadhhabu). Arabic verbs are listed in the past he form. Read the sentence as dhahaba abī ilā l-ʿamal.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: connectors
+  cardType: cloze
+  prompt: الْبَيْتُ صَغِيرٌ ___ جَمِيل.
+  answer: لٰكِنَّهُ
+  lemma: لٰكِن
+  target: لٰكِنَّهُ
+  hint: (but it)
+  sentence: الْبَيْتُ صَغِيرٌ لٰكِنَّهُ جَمِيل.
+  sentenceTranslation: The house is small but it is beautiful.
+  acceptedAnswers:
+    - لكنه
+    - لَكِنَّهُ
+  reading: لٰكِنَّهُ (lākinnahu)
+  explanation: The form لٰكِنَّ (lākinna) takes an attached pronoun. Read the sentence as al-baytu ṣaghīrun lākinnahu jamīl.
+  grammarTags:
+    - conjunction
+- id: arabic-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: food-dining
+  cardType: cloze
+  prompt: أَشْتَرِي ___ مِنَ الْمَخْبَزِ كُلَّ يَوْم.
+  answer: الْخُبْزَ
+  lemma: خُبْز
+  target: الْخُبْزَ
+  hint: (the bread)
+  sentence: أَشْتَرِي الْخُبْزَ مِنَ الْمَخْبَزِ كُلَّ يَوْم.
+  sentenceTranslation: I buy bread from the bakery every day.
+  acceptedAnswers:
+    - الخبز
+    - خُبْزًا
+    - خبزا
+  reading: الْخُبْزَ (al-khubza)
+  explanation: The related word مَخْبَز (makhbaz) means bakery. Read the sentence as ashtarī l-khubza mina l-makhbazi kulla yawm.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: shopping
+  cardType: recognition
+  prompt: سُوق
+  answer: market
+  lemma: سُوق
+  target: سُوق
+  sentence: السُّوقُ الْقَدِيمُ فِي وَسَطِ الْمَدِينَة.
+  sentenceTranslation: The old market is in the city centre.
+  acceptedAnswers:
+    - souk
+  reading: سُوق (sūq)
+  explanation: The plural is أَسْوَاق (aswāq). Read the sentence as as-sūqu l-qadīmu fī wasaṭi l-madīna.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ إِلَى الْمَدْرَسَةِ بِالْحَافِلَة.
+  answer: أَذْهَبُ
+  lemma: ذَهَبَ
+  target: أَذْهَبُ
+  hint: (I go)
+  sentence: أَذْهَبُ إِلَى الْمَدْرَسَةِ بِالْحَافِلَة.
+  sentenceTranslation: I go to school by bus.
+  acceptedAnswers:
+    - أذهب
+    - اذهب
+  reading: أَذْهَبُ (adhhabu)
+  explanation: The prefix أَ (a) marks the I form of the present tense. Read the sentence as adhhabu ilā l-madrasati bi-l-ḥāfila.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: food-dining
+  cardType: recognition
+  prompt: قَهْوَة
+  answer: coffee
+  lemma: قَهْوَة
+  target: قَهْوَة
+  sentence: الْقَهْوَةُ الْعَرَبِيَّةُ لَذِيذَةٌ جِدًّا.
+  sentenceTranslation: Arabic coffee is very delicious.
+  reading: قَهْوَة (qahwa)
+  explanation: Saudi coffee is light in colour and flavoured with cardamom. Read the sentence as al-qahwatu l-ʿarabiyyatu ladhīdhatun jiddan.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: travel
+  cardType: recognition
+  prompt: سَيَّارَة
+  answer: car
+  lemma: سَيَّارَة
+  target: سَيَّارَة
+  sentence: سَيَّارَةُ أَخِي جَدِيدَةٌ وَسَرِيعَة.
+  sentenceTranslation: My brother's car is new and fast.
+  reading: سَيَّارَة (sayyāra)
+  explanation: The plural is سَيَّارَات (sayyārāt). Read the sentence as sayyāratu akhī jadīdatun wa-sarīʿa.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ مَفْتُوحٌ يَا أَبِي.
+  answer: الْبَابُ
+  lemma: بَاب
+  target: الْبَابُ
+  hint: (the door)
+  sentence: الْبَابُ مَفْتُوحٌ يَا أَبِي.
+  sentenceTranslation: The door is open, Dad.
+  acceptedAnswers:
+    - الباب
+  reading: الْبَابُ (al-bābu)
+  explanation: The plural is أَبْوَاب (abwāb). Read the sentence as al-bābu maftūḥun yā abī.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: work-study
+  cardType: recognition
+  prompt: مَدْرَسَة
+  answer: school
+  lemma: مَدْرَسَة
+  target: مَدْرَسَة
+  sentence: الْمَدْرَسَةُ قَرِيبَةٌ مِنْ بَيْتِنَا.
+  sentenceTranslation: The school is near our house.
+  reading: مَدْرَسَة (madrasa)
+  explanation: The plural is مَدَارِس (madāris). The root is about studying. Read the sentence as al-madrasatu qarībatun min baytinā.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: connectors
+  cardType: recognition
+  prompt: إِلَى
+  answer: to
+  lemma: إِلَى
+  target: إِلَى
+  sentence: نَذْهَبُ إِلَى الْبَحْرِ فِي الصَّيْف.
+  sentenceTranslation: We go to the sea in summer.
+  acceptedAnswers:
+    - towards
+  reading: إِلَى (ilā)
+  explanation: It becomes إِلَيْهِ (ilayhi) with the pronoun for him. Read the sentence as nadhhabu ilā l-baḥri fī ṣ-ṣayf.
+  grammarTags:
+    - preposition
+- id: arabic-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: daily-routine
+  cardType: production
+  prompt: room
+  answer: غُرْفَة
+  lemma: غُرْفَة
+  target: غُرْفَة
+  sentence: فِي بَيْتِنَا غُرْفَةٌ صَغِيرَة.
+  sentenceTranslation: There is a small room in our house.
+  acceptedAnswers:
+    - غرفة
+    - الغرفة
+  reading: غُرْفَة (ghurfa)
+  explanation: The plural is غُرَف (ghuraf). Read the sentence as fī baytinā ghurfatun ṣaghīra.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: opinions
+  cardType: recognition
+  prompt: جَيِّد
+  answer: good
+  lemma: جَيِّد
+  target: جَيِّد
+  sentence: هٰذَا الْمَطْعَمُ جَيِّدٌ وَرَخِيص.
+  sentenceTranslation: This restaurant is good and cheap.
+  reading: جَيِّد (jayyid)
+  explanation: The opposite is سَيِّئ (sayyiʾ). Read the sentence as hādhā l-maṭʿamu jayyidun wa-rakhīṣ.
+  grammarTags:
+    - adjective
+- id: arabic-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: connectors
+  cardType: cloze
+  prompt: الطَّقْسُ حَارٌّ ___ فِي الصَّيْف.
+  answer: جِدًّا
+  lemma: جِدًّا
+  target: جِدًّا
+  hint: (very)
+  sentence: الطَّقْسُ حَارٌّ جِدًّا فِي الصَّيْف.
+  sentenceTranslation: The weather is very hot in summer.
+  acceptedAnswers:
+    - جدا
+  reading: جِدًّا (jiddan)
+  explanation: It comes after the adjective. Read the sentence as aṭ-ṭaqsu ḥārrun jiddan fī ṣ-ṣayf.
+  grammarTags:
+    - adverb
+- id: arabic-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: daily-routine
+  cardType: production
+  prompt: new
+  answer: جَدِيد
+  lemma: جَدِيد
+  target: جَدِيد
+  hint: (masculine)
+  sentence: هٰذَا هَاتِفٌ جَدِيدٌ لِأُمِّي.
+  sentenceTranslation: This is a new phone for my mother.
+  acceptedAnswers:
+    - جديد
+  reading: جَدِيد (jadīd)
+  explanation: The opposite is قَدِيم (qadīm). The feminine is جَدِيدَة (jadīda). Read the sentence as hādhā hātifun jadīdun liʾummī.
+  grammarTags:
+    - adjective
+- id: arabic-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: travel
+  cardType: production
+  prompt: city
+  answer: مَدِينَة
+  lemma: مَدِينَة
+  target: مَدِينَة
+  sentence: الرِّيَاضُ مَدِينَةٌ كَبِيرَةٌ وَحَدِيثَة.
+  sentenceTranslation: Riyadh is a big and modern city.
+  acceptedAnswers:
+    - مدينة
+    - المدينة
+  reading: مَدِينَة (madīna)
+  explanation: The plural is مُدُن (mudun). Read the sentence as ar-riyāḍu madīnatun kabīratun wa-ḥadītha.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: work-study
+  cardType: recognition
+  prompt: عَمِلَ
+  answer: to work
+  lemma: عَمِلَ
+  target: عَمِلَ
+  sentence: عَمِلَ جَدِّي فِي الْمَزْرَعَة.
+  sentenceTranslation: My grandfather worked on the farm.
+  acceptedAnswers:
+    - he worked
+    - worked
+  reading: عَمِلَ (ʿamila)
+  explanation: The present tense is يَعْمَلُ (yaʿmalu). Read the sentence as ʿamila jaddī fī l-mazraʿa.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: daily-routine
+  cardType: cloze
+  prompt: عِنْدِي قِطٌّ ___ فِي الْبَيْت.
+  answer: صَغِيرٌ
+  lemma: صَغِير
+  target: صَغِيرٌ
+  hint: (small)
+  sentence: عِنْدِي قِطٌّ صَغِيرٌ فِي الْبَيْت.
+  sentenceTranslation: I have a small cat at home.
+  acceptedAnswers:
+    - صغير
+  reading: صَغِيرٌ (ṣaghīrun)
+  explanation: The adjective follows its noun. The opposite is كَبِير (kabīr). Read the sentence as ʿindī qiṭṭun ṣaghīrun fī l-bayt.
+  grammarTags:
+    - adjective
+- id: arabic-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: time-numbers
+  cardType: recognition
+  prompt: سَاعَة
+  answer: hour
+  lemma: سَاعَة
+  target: سَاعَة
+  sentence: السَّاعَةُ الْآنَ الْخَامِسَةُ مَسَاءً.
+  sentenceTranslation: It is five in the evening now.
+  acceptedAnswers:
+    - clock
+    - watch
+    - o'clock
+  reading: سَاعَة (sāʿa)
+  explanation: The plural is سَاعَات (sāʿāt). Read the sentence as as-sāʿatu l-ʾāna l-khāmisatu masāʾan.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: work-study
+  cardType: cloze
+  prompt: ___ فِي شَرِكَةٍ كَبِيرَة.
+  answer: أَعْمَلُ
+  lemma: عَمِلَ
+  target: أَعْمَلُ
+  hint: (I work)
+  sentence: أَعْمَلُ فِي شَرِكَةٍ كَبِيرَة.
+  sentenceTranslation: I work at a big company.
+  acceptedAnswers:
+    - أعمل
+    - اعمل
+  reading: أَعْمَلُ (aʿmalu)
+  explanation: The noun عَمَل (ʿamal) means work. Read the sentence as aʿmalu fī sharikatin kabīra.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: daily-routine
+  cardType: recognition
+  prompt: جَمِيل
+  answer: beautiful
+  lemma: جَمِيل
+  target: جَمِيل
+  sentence: هٰذَا مَنْظَرٌ جَمِيلٌ جِدًّا.
+  sentenceTranslation: This is a very beautiful view.
+  acceptedAnswers:
+    - pretty
+    - nice
+  reading: جَمِيل (jamīl)
+  explanation: The feminine is جَمِيلَة (jamīla). Read the sentence as hādhā manẓarun jamīlun jiddan.
+  grammarTags:
+    - adjective
+- id: arabic-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: time-numbers
+  cardType: recognition
+  prompt: كَم
+  answer: how many
+  lemma: كَم
+  target: كَم
+  sentence: كَمْ كِتَابًا فِي الْحَقِيبَة؟
+  sentenceTranslation: How many books are in the bag?
+  acceptedAnswers:
+    - how much
+  reading: كَم (kam)
+  explanation: A singular noun with an an ending follows it. Read the sentence as kam kitāban fī l-ḥaqība?
+  grammarTags:
+    - question-word
+- id: arabic-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: work-study
+  cardType: production
+  prompt: I write
+  answer: أَكْتُبُ
+  lemma: كَتَبَ
+  target: أَكْتُبُ
+  sentence: أَكْتُبُ رِسَالَةً إِلَى صَدِيقِي.
+  sentenceTranslation: I am writing a letter to my friend.
+  acceptedAnswers:
+    - أكتب
+    - اكتب
+    - أنا أكتب
+  reading: أَكْتُبُ (aktubu)
+  explanation: The past tense is كَتَبَ (kataba). Read the sentence as aktubu risālatan ilā ṣadīqī.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: health-help
+  cardType: production
+  prompt: doctor
+  answer: طَبِيب
+  lemma: طَبِيب
+  target: طَبِيب
+  hint: (male)
+  sentence: أَبِي طَبِيبٌ فِي هٰذَا الْمُسْتَشْفَى.
+  sentenceTranslation: My father is a doctor at this hospital.
+  acceptedAnswers:
+    - طبيب
+    - دُكْتُور
+    - دكتور
+    - الطبيب
+  reading: طَبِيب (ṭabīb)
+  explanation: The feminine is طَبِيبَة (ṭabība). The plural is أَطِبَّاء (aṭibbāʾ). Read the sentence as abī ṭabībun fī hādhā l-mustashfā.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ يَبْدَأُ الدَّرْسُ يَا أُسْتَاذ؟
+  answer: مَتَى
+  lemma: مَتَى
+  target: مَتَى
+  hint: (when)
+  sentence: مَتَى يَبْدَأُ الدَّرْسُ يَا أُسْتَاذ؟
+  sentenceTranslation: When does the lesson start, sir?
+  acceptedAnswers:
+    - متى
+  reading: مَتَى (matā)
+  explanation: It is only for questions. Use عِنْدَمَا (ʿindamā) to join sentences. Read the sentence as matā yabdaʾu d-darsu yā ustādh?
+  grammarTags:
+    - question-word
+- id: arabic-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: work-study
+  cardType: recognition
+  prompt: طَالِب
+  answer: student
+  lemma: طَالِب
+  target: طَالِب
+  sentence: الطَّالِبُ يَكْتُبُ فِي الدَّفْتَر.
+  sentenceTranslation: The student is writing in the notebook.
+  reading: طَالِب (ṭālib)
+  explanation: The feminine is طَالِبَة (ṭāliba). The plural is طُلَّاب (ṭullāb). Read the sentence as aṭ-ṭālibu yaktubu fī d-daftar.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: health-help
+  cardType: recognition
+  prompt: مُسْتَشْفَى
+  answer: hospital
+  lemma: مُسْتَشْفَى
+  target: مُسْتَشْفَى
+  sentence: الْمُسْتَشْفَى بَعِيدٌ عَنْ هُنَا.
+  sentenceTranslation: The hospital is far from here.
+  reading: مُسْتَشْفَى (mustashfā)
+  explanation: The plural is مُسْتَشْفَيَات (mustashfayāt). Read the sentence as al-mustashfā baʿīdun ʿan hunā.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: food-dining
+  cardType: production
+  prompt: milk
+  answer: حَلِيب
+  lemma: حَلِيب
+  target: حَلِيب
+  sentence: يَشْرَبُ الطِّفْلُ الْحَلِيبَ قَبْلَ النَّوْم.
+  sentenceTranslation: The child drinks milk before bed.
+  acceptedAnswers:
+    - حليب
+    - لَبَن
+    - لبن
+    - الحليب
+  reading: حَلِيب (ḥalīb)
+  explanation: In much of the Gulf لَبَن (laban) means a yogurt drink. Read the sentence as yashrabu ṭ-ṭiflu l-ḥalība qabla n-nawm.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: work-study
+  cardType: recognition
+  prompt: مُعَلِّم
+  answer: teacher
+  lemma: مُعَلِّم
+  target: مُعَلِّم
+  sentence: الْمُعَلِّمُ فِي الصَّفِّ الْآن.
+  sentenceTranslation: The teacher is in the classroom now.
+  reading: مُعَلِّم (muʿallim)
+  explanation: The feminine is مُعَلِّمَة (muʿallima). The word مُدَرِّس (mudarris) is also common. Read the sentence as al-muʿallimu fī ṣ-ṣaffi l-ʾān.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: health-help
+  cardType: cloze
+  prompt: أَخِي ___ الْيَوْمَ وَلَا يَعْمَل.
+  answer: مَرِيضٌ
+  lemma: مَرِيض
+  target: مَرِيضٌ
+  hint: (sick)
+  sentence: أَخِي مَرِيضٌ الْيَوْمَ وَلَا يَعْمَل.
+  sentenceTranslation: My brother is sick today and is not working.
+  acceptedAnswers:
+    - مريض
+  reading: مَرِيضٌ (marīḍun)
+  explanation: As a noun it means patient. The plural is مَرْضَى (marḍā). Read the sentence as akhī marīḍun al-yawma wa-lā yaʿmal.
+  grammarTags:
+    - adjective
+- id: arabic-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: food-dining
+  cardType: recognition
+  prompt: طَعَام
+  answer: food
+  lemma: طَعَام
+  target: طَعَام
+  sentence: طَعَامُ أُمِّي لَذِيذٌ جِدًّا.
+  sentenceTranslation: My mother's food is very delicious.
+  reading: طَعَام (ṭaʿām)
+  explanation: A close synonym is أَكْل (akl). Read the sentence as ṭaʿāmu ummī ladhīdhun jiddan.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: work-study
+  cardType: cloze
+  prompt: ___ الْجَرِيدَةَ فِي الصَّبَاح.
+  answer: أَقْرَأُ
+  lemma: قَرَأَ
+  target: أَقْرَأُ
+  hint: (I read)
+  sentence: أَقْرَأُ الْجَرِيدَةَ فِي الصَّبَاح.
+  sentenceTranslation: I read the newspaper in the morning.
+  acceptedAnswers:
+    - أقرأ
+    - اقرا
+  reading: أَقْرَأُ (aqraʾu)
+  explanation: The past tense is قَرَأَ (qaraʾa). Read the sentence as aqraʾu l-jarīdata fī ṣ-ṣabāḥ.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: connectors
+  cardType: cloze
+  prompt: أَسْكُنُ ___ عَائِلَتِي فِي جِدَّة.
+  answer: مَعَ
+  lemma: مَعَ
+  target: مَعَ
+  hint: (with)
+  sentence: أَسْكُنُ مَعَ عَائِلَتِي فِي جِدَّة.
+  sentenceTranslation: I live with my family in Jeddah.
+  acceptedAnswers:
+    - مع
+  reading: مَعَ (maʿa)
+  explanation: Use it for people and company. Use بِ (bi) for tools. Read the sentence as askunu maʿa ʿāʾilatī fī jidda.
+  grammarTags:
+    - preposition
+- id: arabic-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: food-dining
+  cardType: recognition
+  prompt: مَطْعَم
+  answer: restaurant
+  lemma: مَطْعَم
+  target: مَطْعَم
+  sentence: نَأْكُلُ فِي مَطْعَمٍ لُبْنَانِيّ.
+  sentenceTranslation: We are eating at a Lebanese restaurant.
+  reading: مَطْعَم (maṭʿam)
+  explanation: The plural is مَطَاعِم (maṭāʿim). Read the sentence as naʾkulu fī maṭʿamin lubnāniyy.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ كَبِيرَةٌ وَتَسْكُنُ فِي عَمَّان.
+  answer: عَائِلَتِي
+  lemma: عَائِلَة
+  target: عَائِلَتِي
+  hint: (my family)
+  sentence: عَائِلَتِي كَبِيرَةٌ وَتَسْكُنُ فِي عَمَّان.
+  sentenceTranslation: My family is big and lives in Amman.
+  acceptedAnswers:
+    - عائلتي
+  reading: عَائِلَتِي (ʿāʾilatī)
+  explanation: A close synonym is أُسْرَة (usra). The plural is عَائِلَات (ʿāʾilāt). Read the sentence as ʿāʾilatī kabīratun wa-taskunu fī ʿammān.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: connectors
+  cardType: production
+  prompt: "on"
+  answer: عَلَى
+  lemma: عَلَى
+  target: عَلَى
+  sentence: الْمِفْتَاحُ عَلَى الطَّاوِلَةِ الْكَبِيرَة.
+  sentenceTranslation: The key is on the big table.
+  acceptedAnswers:
+    - على
+  reading: عَلَى (ʿalā)
+  explanation: It becomes عَلَيْهِ (ʿalayhi) with the pronoun for him. Read the sentence as al-miftāḥu ʿalā ṭ-ṭāwilati l-kabīra.
+  grammarTags:
+    - preposition
+- id: arabic-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: food-dining
+  cardType: cloze
+  prompt: آكُلُ ___ بَعْدَ الْغَدَاء.
+  answer: تُفَّاحَةً
+  lemma: تُفَّاح
+  target: تُفَّاحَةً
+  hint: (an apple)
+  sentence: آكُلُ تُفَّاحَةً بَعْدَ الْغَدَاء.
+  sentenceTranslation: I eat an apple after lunch.
+  acceptedAnswers:
+    - تفاحة
+  reading: تُفَّاحَةً (tuffāḥatan)
+  explanation: The collective noun تُفَّاح (tuffāḥ) means apples. Add ة (ta marbuta) for one. Read the sentence as ākulu tuffāḥatan baʿda l-ghadāʾ.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: daily-routine
+  cardType: recognition
+  prompt: سَكَنَ
+  answer: to live (in a place)
+  lemma: سَكَنَ
+  target: سَكَنَ
+  sentence: سَكَنَ خَالِي فِي فَرَنْسَا.
+  sentenceTranslation: My uncle lived in France.
+  acceptedAnswers:
+    - he lived
+    - lived
+    - to reside
+  reading: سَكَنَ (sakana)
+  explanation: The present tense is يَسْكُنُ (yaskunu). Read the sentence as sakana khālī fī faransā.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: connectors
+  cardType: recognition
+  prompt: لِ
+  answer: for
+  lemma: لِ
+  target: لِ
+  sentence: هٰذِهِ الْهَدِيَّةُ لِأُمِّي الْحَبِيبَة.
+  sentenceTranslation: This gift is for my dear mother.
+  acceptedAnswers:
+    - to
+    - belonging to
+  reading: لِ (li)
+  explanation: It joins the next word and also shows ownership. Read the sentence as hādhihi l-hadiyyatu liʾummī l-ḥabība.
+  grammarTags:
+    - preposition
+- id: arabic-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: time-numbers
+  cardType: cloze
+  prompt: يَشْرَبُ جَدِّي الْقَهْوَةَ فِي ___.
+  answer: الصَّبَاح
+  lemma: صَبَاح
+  target: الصَّبَاح
+  hint: (the morning)
+  sentence: يَشْرَبُ جَدِّي الْقَهْوَةَ فِي الصَّبَاح.
+  sentenceTranslation: My grandfather drinks coffee in the morning.
+  acceptedAnswers:
+    - الصباح
+  reading: الصَّبَاح (aṣ-ṣabāḥ)
+  explanation: The opposite is مَسَاء (masāʾ). Read the sentence as yashrabu jaddī l-qahwata fī ṣ-ṣabāḥ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: food-dining
+  cardType: recognition
+  prompt: دَجَاج
+  answer: chicken
+  lemma: دَجَاج
+  target: دَجَاج
+  sentence: أُرِيدُ الدَّجَاجَ مَعَ الْأَرُزّ.
+  sentenceTranslation: I want the chicken with rice.
+  reading: دَجَاج (dajāj)
+  explanation: A single chicken is دَجَاجَة (dajāja). Read the sentence as urīdu d-dajāja maʿa l-ʾaruzz.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: daily-routine
+  cardType: recognition
+  prompt: نَوْم
+  answer: sleep
+  lemma: نَوْم
+  target: نَوْم
+  sentence: النَّوْمُ مُهِمٌّ جِدًّا لِلْأَطْفَال.
+  sentenceTranslation: Sleep is very important for children.
+  acceptedAnswers:
+    - sleeping
+  reading: نَوْم (nawm)
+  explanation: The verb is نَامَ (nāma). Read the sentence as an-nawmu muhimmun jiddan li-l-ʾaṭfāl.
+  grammarTags:
+    - noun
+    - verbal-noun
+- id: arabic-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: time-numbers
+  cardType: cloze
+  prompt: أَزُورُ جَدَّتِي كُلَّ ___ مَعَ أُخْتِي.
+  answer: أُسْبُوعٍ
+  lemma: أُسْبُوع
+  target: أُسْبُوعٍ
+  hint: (week)
+  sentence: أَزُورُ جَدَّتِي كُلَّ أُسْبُوعٍ مَعَ أُخْتِي.
+  sentenceTranslation: I visit my grandmother every week with my sister.
+  acceptedAnswers:
+    - أسبوع
+    - اسبوع
+  reading: أُسْبُوعٍ (usbūʿin)
+  explanation: The plural is أَسَابِيع (asābīʿ). Read the sentence as azūru jaddatī kulla usbūʿin maʿa ukhtī.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: food-dining
+  cardType: recognition
+  prompt: أَرُزّ
+  answer: rice
+  lemma: أَرُزّ
+  target: أَرُزّ
+  sentence: الْأَرُزُّ عَلَى النَّارِ الْآن.
+  sentenceTranslation: The rice is on the stove now.
+  reading: أَرُزّ (aruzz)
+  explanation: The spoken form in the Gulf is often رُزّ (ruzz). Read the sentence as al-ʾaruzzu ʿalā n-nāri l-ʾān.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: daily-routine
+  cardType: production
+  prompt: I sleep
+  answer: أَنَامُ
+  lemma: نَامَ
+  target: أَنَامُ
+  sentence: أَنَامُ فِي السَّاعَةِ الْعَاشِرَة.
+  sentenceTranslation: I sleep at ten o'clock.
+  acceptedAnswers:
+    - أنام
+    - انام
+    - أنا أنام
+  reading: أَنَامُ (anāmu)
+  explanation: The past tense is نَامَ (nāma). The middle alif is really a hidden root letter. Read the sentence as anāmu fī s-sāʿati l-ʿāshira.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: time-numbers
+  cardType: recognition
+  prompt: لَيْلَة
+  answer: night
+  lemma: لَيْلَة
+  target: لَيْلَة
+  sentence: كَانَتْ لَيْلَةً جَمِيلَةً مَعَ الْأَصْدِقَاء.
+  sentenceTranslation: It was a lovely night with friends.
+  reading: لَيْلَة (layla)
+  explanation: The general word for night time is لَيْل (layl). Read the sentence as kānat laylatan jamīlatan maʿa l-ʾaṣdiqāʾ.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: shopping
+  cardType: recognition
+  prompt: مَال
+  answer: money
+  lemma: مَال
+  target: مَال
+  sentence: لَيْسَ عِنْدِي مَالٌ الْيَوْم.
+  sentenceTranslation: I have no money today.
+  reading: مَال (māl)
+  explanation: The plural is أَمْوَال (amwāl). Everyday speech often uses فُلُوس (fulūs). Read the sentence as laysa ʿindī mālun al-yawm.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: travel
+  cardType: cloze
+  prompt: أُرِيدُ سَيَّارَةَ أُجْرَةٍ إِلَى ___ مِنْ فَضْلِكَ.
+  answer: الْمَطَارِ
+  lemma: مَطَار
+  target: الْمَطَارِ
+  hint: (the airport)
+  sentence: أُرِيدُ سَيَّارَةَ أُجْرَةٍ إِلَى الْمَطَارِ مِنْ فَضْلِكَ.
+  sentenceTranslation: I want a taxi to the airport, please.
+  acceptedAnswers:
+    - المطار
+  reading: الْمَطَارِ (al-maṭāri)
+  explanation: The plural is مَطَارَات (maṭārāt). It comes from the verb to fly. Read the sentence as urīdu sayyārata ujratin ilā l-maṭāri min faḍlika.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: time-numbers
+  cardType: recognition
+  prompt: يَوْم
+  answer: day
+  lemma: يَوْم
+  target: يَوْم
+  sentence: يَوْمُ الْجُمْعَةِ يَوْمُ رَاحَة.
+  sentenceTranslation: Friday is a day of rest.
+  reading: يَوْم (yawm)
+  explanation: The plural is أَيَّام (ayyām). Read the sentence as yawmu l-jumʿati yawmu rāḥa.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: shopping
+  cardType: recognition
+  prompt: اِشْتَرَى
+  answer: to buy
+  lemma: اِشْتَرَى
+  target: اِشْتَرَى
+  sentence: اِشْتَرَى أَبِي سَيَّارَةً جَدِيدَة.
+  sentenceTranslation: My father bought a new car.
+  acceptedAnswers:
+    - he bought
+    - bought
+  reading: اِشْتَرَى (ishtarā)
+  explanation: The present tense is يَشْتَرِي (yashtarī). Read the sentence as ishtarā abī sayyāratan jadīda.
+  grammarTags:
+    - verb
+    - form-8
+- id: arabic-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: travel
+  cardType: production
+  prompt: hotel
+  answer: فُنْدُق
+  lemma: فُنْدُق
+  target: فُنْدُق
+  sentence: أَنَا فِي فُنْدُقٍ قَرِيبٍ مِنَ الْبَحْر.
+  sentenceTranslation: I am in a hotel near the sea.
+  acceptedAnswers:
+    - فندق
+    - الفندق
+  reading: فُنْدُق (funduq)
+  explanation: The plural is فَنَادِق (fanādiq). Read the sentence as anā fī funduqin qarībin mina l-baḥr.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: time-numbers
+  cardType: production
+  prompt: month
+  answer: شَهْر
+  lemma: شَهْر
+  target: شَهْر
+  sentence: رَمَضَانُ شَهْرٌ مُهِمٌّ لِلْمُسْلِمِين.
+  sentenceTranslation: Ramadan is an important month for Muslims.
+  acceptedAnswers:
+    - شهر
+    - الشهر
+  reading: شَهْر (shahr)
+  explanation: The plural is أَشْهُر (ashhur). Read the sentence as ramaḍānu shahrun muhimmun li-l-muslimīn.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: shopping
+  cardType: cloze
+  prompt: هٰذَا الْقَمِيصُ ___ وَجَمِيلٌ جِدًّا.
+  answer: رَخِيصٌ
+  lemma: رَخِيص
+  target: رَخِيصٌ
+  hint: (cheap)
+  sentence: هٰذَا الْقَمِيصُ رَخِيصٌ وَجَمِيلٌ جِدًّا.
+  sentenceTranslation: This shirt is cheap and very pretty.
+  acceptedAnswers:
+    - رخيص
+  reading: رَخِيصٌ (rakhīṣun)
+  explanation: The opposite is غَالٍ (ghālin). Read the sentence as hādhā l-qamīṣu rakhīṣun wa-jamīlun jiddan.
+  grammarTags:
+    - adjective
+- id: arabic-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: travel
+  cardType: recognition
+  prompt: شَارِع
+  answer: street
+  lemma: شَارِع
+  target: شَارِع
+  sentence: هٰذَا الشَّارِعُ طَوِيلٌ وَجَمِيل.
+  sentenceTranslation: This street is long and beautiful.
+  reading: شَارِع (shāriʿ)
+  explanation: The plural is شَوَارِع (shawāriʿ). Read the sentence as hādhā sh-shāriʿu ṭawīlun wa-jamīl.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: time-numbers
+  cardType: cloze
+  prompt: عُمْرُ ابْنِي خَمْسُ ___ فَقَط.
+  answer: سَنَوَاتٍ
+  lemma: سَنَة
+  target: سَنَوَاتٍ
+  hint: (years)
+  sentence: عُمْرُ ابْنِي خَمْسُ سَنَوَاتٍ فَقَط.
+  sentenceTranslation: My son is only five years old.
+  acceptedAnswers:
+    - سنوات
+  reading: سَنَوَاتٍ (sanawātin)
+  explanation: The singular is سَنَة (sana). The synonym عَام (ʿām) is also common. Read the sentence as ʿumru bnī khamsu sanawātin faqaṭ.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: shopping
+  cardType: production
+  prompt: I want to buy
+  answer: أُرِيدُ أَنْ أَشْتَرِيَ
+  lemma: اِشْتَرَى
+  target: أُرِيدُ أَنْ أَشْتَرِيَ
+  sentence: أُرِيدُ أَنْ أَشْتَرِيَ هَدِيَّةً لِأُمِّي.
+  sentenceTranslation: I want to buy a gift for my mother.
+  acceptedAnswers:
+    - أريد أن أشتري
+    - اريد ان اشتري
+    - أنا أريد أن أشتري
+  reading: أُرِيدُ أَنْ أَشْتَرِيَ (urīdu an ashtariya)
+  explanation: After أَن (an) the verb takes a fatha ending. Read the sentence as urīdu an ashtariya hadiyyatan liʾummī.
+  grammarTags:
+    - verb
+    - form-8
+- id: arabic-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: travel
+  cardType: cloze
+  prompt: الْبَنْكُ ___ مِنْ هٰذَا الْمَكَان.
+  answer: قَرِيبٌ
+  lemma: قَرِيب
+  target: قَرِيبٌ
+  hint: (near)
+  sentence: الْبَنْكُ قَرِيبٌ مِنْ هٰذَا الْمَكَان.
+  sentenceTranslation: The bank is near this place.
+  acceptedAnswers:
+    - قريب
+  reading: قَرِيبٌ (qarībun)
+  explanation: It takes مِن (min). The opposite is بَعِيد (baʿīd). Read the sentence as al-banku qarībun min hādhā l-makān.
+  grammarTags:
+    - adjective
+- id: arabic-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: shopping
+  cardType: recognition
+  prompt: غَالٍ
+  answer: expensive
+  lemma: غَالٍ
+  target: غَالٍ
+  sentence: هٰذَا الْفُنْدُقُ غَالٍ وَأَنَا طَالِب.
+  sentenceTranslation: This hotel is expensive and I am a student.
+  acceptedAnswers:
+    - costly
+  reading: غَالٍ (ghālin)
+  explanation: With the article it is الْغَالِي (al-ghālī). The feminine is غَالِيَة (ghāliya). Read the sentence as hādhā l-funduqu ghālin wa-anā ṭālib.
+  grammarTags:
+    - adjective
+- id: arabic-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: connectors
+  cardType: cloze
+  prompt: ___ تَدْرُسُ اللُّغَةَ الْعَرَبِيَّة؟
+  answer: لِمَاذَا
+  lemma: لِمَاذَا
+  target: لِمَاذَا
+  hint: (why)
+  sentence: لِمَاذَا تَدْرُسُ اللُّغَةَ الْعَرَبِيَّة؟
+  sentenceTranslation: Why do you study Arabic?
+  acceptedAnswers:
+    - لماذا
+  reading: لِمَاذَا (limādhā)
+  explanation: It is لِ (li) plus مَاذَا (mādhā), so literally for what. Read the sentence as limādhā tadrusu l-lughata l-ʿarabiyya?
+  grammarTags:
+    - question-word
+- id: arabic-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: travel
+  cardType: recognition
+  prompt: بَعِيد
+  answer: far
+  lemma: بَعِيد
+  target: بَعِيد
+  sentence: الْمَطَارُ بَعِيدٌ عَنِ الْمَدِينَة.
+  sentenceTranslation: The airport is far from the city.
+  acceptedAnswers:
+    - distant
+  reading: بَعِيد (baʿīd)
+  explanation: It takes عَن (ʿan). The opposite is قَرِيب (qarīb). Read the sentence as al-maṭāru baʿīdun ʿani l-madīna.
+  grammarTags:
+    - adjective
+- id: arabic-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: shopping
+  cardType: recognition
+  prompt: مَحَلّ
+  answer: shop
+  lemma: مَحَلّ
+  target: مَحَلّ
+  sentence: الْمَحَلُّ مُغْلَقٌ يَوْمَ الْجُمْعَة.
+  sentenceTranslation: The shop is closed on Friday.
+  acceptedAnswers:
+    - store
+  reading: مَحَلّ (maḥall)
+  explanation: The plural is مَحَلَّات (maḥallāt). The word دُكَّان (dukkān) is also used for small shops. Read the sentence as al-maḥallu mughlaqun yawma l-jumʿa.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: connectors
+  cardType: production
+  prompt: because
+  answer: لِأَنَّ
+  lemma: لِأَنَّ
+  target: لِأَنَّ
+  sentence: لَا آكُلُ لِأَنَّ الطَّعَامَ بَارِد.
+  sentenceTranslation: I am not eating because the food is cold.
+  acceptedAnswers:
+    - لأن
+    - لان
+  reading: لِأَنَّ (liʾanna)
+  explanation: A noun or attached pronoun must follow it. Read the sentence as lā ākulu liʾanna ṭ-ṭaʿāma bārid.
+  grammarTags:
+    - conjunction
+- id: arabic-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: travel
+  cardType: recognition
+  prompt: طَائِرَة
+  answer: airplane
+  lemma: طَائِرَة
+  target: طَائِرَة
+  sentence: الطَّائِرَةُ فِي السَّمَاءِ الْآن.
+  sentenceTranslation: The plane is in the sky now.
+  acceptedAnswers:
+    - plane
+  reading: طَائِرَة (ṭāʾira)
+  explanation: The plural is طَائِرَات (ṭāʾirāt). Read the sentence as aṭ-ṭāʾiratu fī s-samāʾi l-ʾān.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: work-study
+  cardType: recognition
+  prompt: لُغَة
+  answer: language
+  lemma: لُغَة
+  target: لُغَة
+  sentence: الْعَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ وَقَدِيمَة.
+  sentenceTranslation: Arabic is a beautiful and old language.
+  reading: لُغَة (lugha)
+  explanation: The plural is لُغَات (lughāt). Read the sentence as al-ʿarabiyyatu lughatun jamīlatun wa-qadīma.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: connectors
+  cardType: cloze
+  prompt: ___ أَذْهَبُ إِلَى الْمُتْحَفِ مِنْ هُنَا؟
+  answer: كَيْفَ
+  lemma: كَيْفَ
+  target: كَيْفَ
+  hint: (how)
+  sentence: كَيْفَ أَذْهَبُ إِلَى الْمُتْحَفِ مِنْ هُنَا؟
+  sentenceTranslation: How do I go to the museum from here?
+  acceptedAnswers:
+    - كيف
+  reading: كَيْفَ (kayfa)
+  explanation: It never changes form. Read the sentence as kayfa adhhabu ilā l-mutḥafi min hunā?
+  grammarTags:
+    - question-word
+- id: arabic-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: travel
+  cardType: production
+  prompt: bus
+  answer: حَافِلَة
+  lemma: حَافِلَة
+  target: حَافِلَة
+  sentence: تَصِلُ الْحَافِلَةُ بَعْدَ خَمْسِ دَقَائِق.
+  sentenceTranslation: The bus arrives in five minutes.
+  acceptedAnswers:
+    - حافلة
+    - بَاص
+    - باص
+    - الحافلة
+  reading: حَافِلَة (ḥāfila)
+  explanation: People also say بَاص (bāṣ). The plural is حَافِلَات (ḥāfilāt). Read the sentence as taṣilu l-ḥāfilatu baʿda khamsi daqāʾiq.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: work-study
+  cardType: production
+  prompt: I study
+  answer: أَدْرُسُ
+  lemma: دَرَسَ
+  target: أَدْرُسُ
+  sentence: أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ كُلَّ يَوْم.
+  sentenceTranslation: I study Arabic every day.
+  acceptedAnswers:
+    - أدرس
+    - ادرس
+    - أنا أدرس
+  reading: أَدْرُسُ (adrusu)
+  explanation: The past tense is دَرَسَ (darasa). Read the sentence as adrusu l-lughata l-ʿarabiyyata kulla yawm.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: connectors
+  cardType: recognition
+  prompt: هَل
+  answer: question word for yes or no questions
+  lemma: هَل
+  target: هَل
+  sentence: هَلْ عِنْدَكَ وَقْتٌ الْيَوْم؟
+  sentenceTranslation: Do you have time today?
+  acceptedAnswers:
+    - question particle
+    - yes/no question marker
+  reading: هَل (hal)
+  explanation: It has no direct English word and begins the question. Read the sentence as hal ʿindaka waqtun al-yawm?
+  grammarTags:
+    - particle
+- id: arabic-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: travel
+  cardType: cloze
+  prompt: أُرِيدُ ___ إِلَى الْقَاهِرَةِ مِنْ فَضْلِكَ.
+  answer: تَذْكِرَةً
+  lemma: تَذْكِرَة
+  target: تَذْكِرَةً
+  hint: (a ticket)
+  sentence: أُرِيدُ تَذْكِرَةً إِلَى الْقَاهِرَةِ مِنْ فَضْلِكَ.
+  sentenceTranslation: I want a ticket to Cairo, please.
+  acceptedAnswers:
+    - تذكرة
+  reading: تَذْكِرَةً (tadhkiratan)
+  explanation: The plural is تَذَاكِر (tadhākir). Read the sentence as urīdu tadhkiratan ilā l-qāhirati min faḍlika.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: work-study
+  cardType: cloze
+  prompt: هَلْ مَعَكَ ___ أَزْرَقُ يَا أَحْمَد؟
+  answer: قَلَمٌ
+  lemma: قَلَم
+  target: قَلَمٌ
+  hint: (a pen)
+  sentence: هَلْ مَعَكَ قَلَمٌ أَزْرَقُ يَا أَحْمَد؟
+  sentenceTranslation: Do you have a blue pen with you, Ahmad?
+  acceptedAnswers:
+    - قلم
+  reading: قَلَمٌ (qalamun)
+  explanation: The plural is أَقْلَام (aqlām). Read the sentence as hal maʿaka qalamun azraqu yā aḥmad?
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: connectors
+  cardType: recognition
+  prompt: أَو
+  answer: or
+  lemma: أَو
+  target: أَو
+  sentence: هَلْ تُرِيدُ الشَّايَ أَوِ الْقَهْوَة؟
+  sentenceTranslation: Do you want tea or coffee?
+  reading: أَو (aw)
+  explanation: In formal either or questions you will also see أَم (am). Read the sentence as hal turīdu sh-shāya awi l-qahwa?
+  grammarTags:
+    - conjunction
+- id: arabic-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: travel
+  cardType: recognition
+  prompt: يَمِين
+  answer: right (direction)
+  lemma: يَمِين
+  target: يَمِين
+  sentence: الْبَنْكُ عَلَى الْيَمِينِ بَعْدَ الْمَسْجِد.
+  sentenceTranslation: The bank is on the right after the mosque.
+  acceptedAnswers:
+    - right
+  reading: يَمِين (yamīn)
+  explanation: The opposite is يَسَار (yasār). Read the sentence as al-banku ʿalā l-yamīni baʿda l-masjid.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: work-study
+  cardType: cloze
+  prompt: هٰذَا الِامْتِحَانُ ___ عَلَى الطُّلَّاب.
+  answer: صَعْبٌ
+  lemma: صَعْب
+  target: صَعْبٌ
+  hint: (difficult)
+  sentence: هٰذَا الِامْتِحَانُ صَعْبٌ عَلَى الطُّلَّاب.
+  sentenceTranslation: This exam is difficult for the students.
+  acceptedAnswers:
+    - صعب
+  reading: صَعْبٌ (ṣaʿbun)
+  explanation: The opposite is سَهْل (sahl). Read the sentence as hādhā l-imtiḥānu ṣaʿbun ʿalā ṭ-ṭullāb.
+  grammarTags:
+    - adjective
+- id: arabic-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: connectors
+  cardType: recognition
+  prompt: كُلّ
+  answer: every
+  lemma: كُلّ
+  target: كُلّ
+  sentence: كُلُّ الطُّلَّابِ فِي الصَّفّ.
+  sentenceTranslation: All the students are in class.
+  acceptedAnswers:
+    - all
+    - each
+  reading: كُلّ (kull)
+  explanation: With a definite plural it means all. With a singular it means every. Read the sentence as kullu ṭ-ṭullābi fī ṣ-ṣaff.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: travel
+  cardType: recognition
+  prompt: يَسَار
+  answer: left (direction)
+  lemma: يَسَار
+  target: يَسَار
+  sentence: اُدْخُلْ مِنَ الْبَابِ عَلَى الْيَسَار.
+  sentenceTranslation: Go in through the door on the left.
+  acceptedAnswers:
+    - left
+  reading: يَسَار (yasār)
+  explanation: The opposite is يَمِين (yamīn). Read the sentence as udkhul mina l-bābi ʿalā l-yasār.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: work-study
+  cardType: production
+  prompt: word
+  answer: كَلِمَة
+  lemma: كَلِمَة
+  target: كَلِمَة
+  sentence: هٰذِهِ كَلِمَةٌ جَدِيدَةٌ فِي الدَّرْس.
+  sentenceTranslation: This is a new word in the lesson.
+  acceptedAnswers:
+    - كلمة
+    - الكلمة
+  reading: كَلِمَة (kalima)
+  explanation: The plural is كَلِمَات (kalimāt). Read the sentence as hādhihi kalimatun jadīdatun fī d-dars.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: opinions
+  cardType: cloze
+  prompt: ___ هٰذِهِ الْأُغْنِيَةَ الْجَدِيدَةَ جِدًّا.
+  answer: أُحِبُّ
+  lemma: أَحَبَّ
+  target: أُحِبُّ
+  hint: (I love)
+  sentence: أُحِبُّ هٰذِهِ الْأُغْنِيَةَ الْجَدِيدَةَ جِدًّا.
+  sentenceTranslation: I love this new song very much.
+  acceptedAnswers:
+    - أحب
+    - احب
+  reading: أُحِبُّ (uḥibbu)
+  explanation: It covers both like and love. Read the sentence as uḥibbu hādhihi l-ʾughniyata l-jadīdata jiddan.
+  grammarTags:
+    - verb
+    - form-4
+- id: arabic-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: daily-routine
+  cardType: recognition
+  prompt: سَعِيد
+  answer: happy
+  lemma: سَعِيد
+  target: سَعِيد
+  sentence: أَنَا سَعِيدٌ لِأَنَّكَ هُنَا.
+  sentenceTranslation: I am happy because you are here.
+  reading: سَعِيد (saʿīd)
+  explanation: The opposite is حَزِين (ḥazīn). Read the sentence as anā saʿīdun liʾannaka hunā.
+  grammarTags:
+    - adjective
+- id: arabic-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: work-study
+  cardType: recognition
+  prompt: دَرْس
+  answer: lesson
+  lemma: دَرْس
+  target: دَرْس
+  sentence: الدَّرْسُ الْأَوَّلُ سَهْلٌ جِدًّا.
+  sentenceTranslation: The first lesson is very easy.
+  acceptedAnswers:
+    - class
+  reading: دَرْس (dars)
+  explanation: The plural is دُرُوس (durūs). Read the sentence as ad-darsu l-ʾawwalu sahlun jiddan.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: health-help
+  cardType: cloze
+  prompt: ___ يُؤْلِمُنِي مُنْذُ الصَّبَاح.
+  answer: رَأْسِي
+  lemma: رَأْس
+  target: رَأْسِي
+  hint: (my head)
+  sentence: رَأْسِي يُؤْلِمُنِي مُنْذُ الصَّبَاح.
+  sentenceTranslation: My head has been hurting since the morning.
+  acceptedAnswers:
+    - رأسي
+    - راسي
+  reading: رَأْسِي (raʾsī)
+  explanation: The plural is رُؤُوس (ruʾūs). Read the sentence as raʾsī yuʾlimunī mundhu ṣ-ṣabāḥ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: opinions
+  cardType: recognition
+  prompt: مُهِمّ
+  answer: important
+  lemma: مُهِمّ
+  target: مُهِمّ
+  sentence: هٰذَا كِتَابٌ مُهِمٌّ لِلطُّلَّاب.
+  sentenceTranslation: This is an important book for the students.
+  reading: مُهِمّ (muhimm)
+  explanation: The feminine is مُهِمَّة (muhimma). Read the sentence as hādhā kitābun muhimmun li-ṭ-ṭullāb.
+  grammarTags:
+    - adjective
+- id: arabic-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: work-study
+  cardType: recognition
+  prompt: سَهْل
+  answer: easy
+  lemma: سَهْل
+  target: سَهْل
+  sentence: السُّؤَالُ الْأَوَّلُ سَهْلٌ وَقَصِير.
+  sentenceTranslation: The first question is easy and short.
+  reading: سَهْل (sahl)
+  explanation: The opposite is صَعْب (ṣaʿb). Read the sentence as as-suʾālu l-ʾawwalu sahlun wa-qaṣīr.
+  grammarTags:
+    - adjective
+- id: arabic-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: daily-routine
+  cardType: production
+  prompt: tired
+  answer: تَعْبَان
+  lemma: تَعْبَان
+  target: تَعْبَان
+  hint: (masculine)
+  sentence: أَنَا تَعْبَانُ بَعْدَ يَوْمٍ طَوِيل.
+  sentenceTranslation: I am tired after a long day.
+  acceptedAnswers:
+    - تعبان
+    - مُتْعَب
+    - متعب
+  reading: تَعْبَان (taʿbān)
+  explanation: The more formal word is مُتْعَب (mutʿab). The feminine is تَعْبَانَة (taʿbāna). Read the sentence as anā taʿbānu baʿda yawmin ṭawīl.
+  grammarTags:
+    - adjective
+- id: arabic-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: health-help
+  cardType: recognition
+  prompt: يَد
+  answer: hand
+  lemma: يَد
+  target: يَد
+  sentence: يَدُ الطِّفْلِ صَغِيرَةٌ جِدًّا.
+  sentenceTranslation: The child's hand is very small.
+  reading: يَد (yad)
+  explanation: Body parts that come in pairs are feminine. The plural is أَيْدٍ (aydin). Read the sentence as yadu ṭ-ṭifli ṣaghīratun jiddan.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: food-dining
+  cardType: recognition
+  prompt: فَطُور
+  answer: breakfast
+  lemma: فَطُور
+  target: فَطُور
+  sentence: الْفَطُورُ جَاهِزٌ يَا أَوْلَاد.
+  sentenceTranslation: Breakfast is ready, children.
+  reading: فَطُور (faṭūr)
+  explanation: In Ramadan the fast is broken with إِفْطَار (ifṭār). Read the sentence as al-faṭūru jāhizun yā awlād.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: health-help
+  cardType: cloze
+  prompt: آخُذُ ___ بَعْدَ الْأَكْل.
+  answer: الدَّوَاءَ
+  lemma: دَوَاء
+  target: الدَّوَاءَ
+  hint: (the medicine)
+  sentence: آخُذُ الدَّوَاءَ بَعْدَ الْأَكْل.
+  sentenceTranslation: I take the medicine after eating.
+  acceptedAnswers:
+    - الدواء
+  reading: الدَّوَاءَ (ad-dawāʾa)
+  explanation: The plural is أَدْوِيَة (adwiya). Read the sentence as ākhudhu d-dawāʾa baʿda l-ʾakl.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: daily-routine
+  cardType: recognition
+  prompt: اِسْتَيْقَظَ
+  answer: to wake up
+  lemma: اِسْتَيْقَظَ
+  target: اِسْتَيْقَظَ
+  sentence: اِسْتَيْقَظَ الطِّفْلُ فِي الصَّبَاح.
+  sentenceTranslation: The child woke up in the morning.
+  acceptedAnswers:
+    - he woke up
+    - woke up
+  reading: اِسْتَيْقَظَ (istayqaẓa)
+  explanation: The present tense is يَسْتَيْقِظُ (yastayqiẓu). Read the sentence as istayqaẓa ṭ-ṭiflu fī ṣ-ṣabāḥ.
+  grammarTags:
+    - verb
+    - form-10
+- id: arabic-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: food-dining
+  cardType: recognition
+  prompt: غَدَاء
+  answer: lunch
+  lemma: غَدَاء
+  target: غَدَاء
+  sentence: الْغَدَاءُ فِي السَّاعَةِ الثَّانِيَة.
+  sentenceTranslation: Lunch is at two o'clock.
+  reading: غَدَاء (ghadāʾ)
+  explanation: Often the main meal of the day in Arab homes. Read the sentence as al-ghadāʾu fī s-sāʿati th-thāniya.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: health-help
+  cardType: production
+  prompt: pharmacy
+  answer: صَيْدَلِيَّة
+  lemma: صَيْدَلِيَّة
+  target: صَيْدَلِيَّة
+  sentence: هَلْ هُنَاكَ صَيْدَلِيَّةٌ قَرِيبَةٌ مِنْ هُنَا؟
+  sentenceTranslation: Is there a pharmacy near here?
+  acceptedAnswers:
+    - صيدلية
+    - الصيدلية
+  reading: صَيْدَلِيَّة (ṣaydaliyya)
+  explanation: The plural is صَيْدَلِيَّات (ṣaydaliyyāt). Read the sentence as hal hunāka ṣaydaliyyatun qarībatun min hunā?
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ فِي السَّاعَةِ السَّادِسَة.
+  answer: أَسْتَيْقِظُ
+  lemma: اِسْتَيْقَظَ
+  target: أَسْتَيْقِظُ
+  hint: (I wake up)
+  sentence: أَسْتَيْقِظُ فِي السَّاعَةِ السَّادِسَة.
+  sentenceTranslation: I wake up at six o'clock.
+  acceptedAnswers:
+    - أستيقظ
+    - استيقظ
+  reading: أَسْتَيْقِظُ (astayqiẓu)
+  explanation: Many verbs that start with اِسْتَ (ista) belong to form ten. Read the sentence as astayqiẓu fī s-sāʿati s-sādisa.
+  grammarTags:
+    - verb
+    - form-10
+- id: arabic-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: food-dining
+  cardType: production
+  prompt: dinner
+  answer: عَشَاء
+  lemma: عَشَاء
+  target: عَشَاء
+  sentence: الْعَشَاءُ مَعَ الْعَائِلَةِ جَمِيل.
+  sentenceTranslation: Dinner with the family is lovely.
+  acceptedAnswers:
+    - عشاء
+    - العشاء
+  reading: عَشَاء (ʿashāʾ)
+  explanation: Do not confuse it with عِشَاء (ʿishāʾ), the night prayer. Read the sentence as al-ʿashāʾu maʿa l-ʿāʾilati jamīl.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: health-help
+  cardType: recognition
+  prompt: عَيْن
+  answer: eye
+  lemma: عَيْن
+  target: عَيْن
+  sentence: عَيْنُ الْقِطَّةِ خَضْرَاءُ وَكَبِيرَة.
+  sentenceTranslation: The cat's eye is green and big.
+  reading: عَيْن (ʿayn)
+  explanation: The plural is عُيُون (ʿuyūn). Feminine like most paired body parts. Read the sentence as ʿaynu l-qiṭṭati khaḍrāʾu wa-kabīra.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: connectors
+  cardType: recognition
+  prompt: قَبْلَ
+  answer: before
+  lemma: قَبْلَ
+  target: قَبْلَ
+  sentence: اِغْسِلْ يَدَيْكَ قَبْلَ الْأَكْل.
+  sentenceTranslation: Wash your hands before eating.
+  reading: قَبْلَ (qabla)
+  explanation: The opposite is بَعْدَ (baʿda). Read the sentence as ighsil yadayka qabla l-ʾakl.
+  grammarTags:
+    - preposition
+- id: arabic-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: food-dining
+  cardType: cloze
+  prompt: أُخْتِي لَا تَأْكُلُ ___ وَلَا السَّمَك.
+  answer: اللَّحْمَ
+  lemma: لَحْم
+  target: اللَّحْمَ
+  hint: (the meat)
+  sentence: أُخْتِي لَا تَأْكُلُ اللَّحْمَ وَلَا السَّمَك.
+  sentenceTranslation: My sister eats neither meat nor fish.
+  acceptedAnswers:
+    - اللحم
+  reading: اللَّحْمَ (al-laḥma)
+  explanation: The plural is لُحُوم (luḥūm). Read the sentence as ukhtī lā taʾkulu l-laḥma wa-lā s-samak.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: travel
+  cardType: recognition
+  prompt: سَافَرَ
+  answer: to travel
+  lemma: سَافَرَ
+  target: سَافَرَ
+  sentence: سَافَرَ خَالِي إِلَى أَمْرِيكَا.
+  sentenceTranslation: My uncle travelled to America.
+  acceptedAnswers:
+    - he travelled
+    - travelled
+    - traveled
+  reading: سَافَرَ (sāfara)
+  explanation: The present tense is يُسَافِرُ (yusāfiru). Read the sentence as sāfara khālī ilā amrīkā.
+  grammarTags:
+    - verb
+    - form-3
+- id: arabic-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: connectors
+  cardType: cloze
+  prompt: نَلْعَبُ كُرَةَ الْقَدَمِ ___ الْمَدْرَسَة.
+  answer: بَعْدَ
+  lemma: بَعْدَ
+  target: بَعْدَ
+  hint: (after)
+  sentence: نَلْعَبُ كُرَةَ الْقَدَمِ بَعْدَ الْمَدْرَسَة.
+  sentenceTranslation: We play football after school.
+  acceptedAnswers:
+    - بعد
+  reading: بَعْدَ (baʿda)
+  explanation: The opposite is قَبْلَ (qabla). Read the sentence as nalʿabu kurata l-qadami baʿda l-madrasa.
+  grammarTags:
+    - preposition
+- id: arabic-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: food-dining
+  cardType: recognition
+  prompt: سَمَك
+  answer: fish
+  lemma: سَمَك
+  target: سَمَك
+  sentence: السَّمَكُ فِي هٰذَا الْمَطْعَمِ طَازَج.
+  sentenceTranslation: The fish at this restaurant is fresh.
+  reading: سَمَك (samak)
+  explanation: A single fish is سَمَكَة (samaka). Read the sentence as as-samaku fī hādhā l-maṭʿami ṭāzaj.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: travel
+  cardType: recognition
+  prompt: جَوَازُ سَفَر
+  answer: passport
+  lemma: جَوَازُ سَفَر
+  target: جَوَازُ سَفَر
+  sentence: أَيْنَ جَوَازُ سَفَرِكَ يَا سَيِّدِي؟
+  sentenceTranslation: Where is your passport, sir?
+  reading: جَوَازُ سَفَر (jawāzu safar)
+  explanation: The plural is جَوَازَاتُ سَفَر (jawāzātu safar). Read the sentence as ayna jawāzu safarika yā sayyidī?
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ أَبِي فِي الْعَمَلِ أَمْسِ.
+  answer: كَانَ
+  lemma: كَانَ
+  target: كَانَ
+  hint: (was, for he)
+  sentence: كَانَ أَبِي فِي الْعَمَلِ أَمْسِ.
+  sentenceTranslation: My father was at work yesterday.
+  acceptedAnswers:
+    - كان
+  reading: كَانَ (kāna)
+  explanation: Use كَانَت (kānat) for she. The predicate takes the an ending. Read the sentence as kāna abī fī l-ʿamali amsi.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: food-dining
+  cardType: recognition
+  prompt: فَاكِهَة
+  answer: fruit
+  lemma: فَاكِهَة
+  target: فَاكِهَة
+  sentence: الْبُرْتُقَالُ فَاكِهَةٌ مُفِيدَةٌ جِدًّا.
+  sentenceTranslation: Oranges are a very healthy fruit.
+  reading: فَاكِهَة (fākiha)
+  explanation: The plural is فَوَاكِه (fawākih). Read the sentence as al-burtuqālu fākihatun mufīdatun jiddan.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: travel
+  cardType: production
+  prompt: key
+  answer: مِفْتَاح
+  lemma: مِفْتَاح
+  target: مِفْتَاح
+  sentence: أَيْنَ مِفْتَاحُ الْغُرْفَةِ مِنْ فَضْلِكَ؟
+  sentenceTranslation: Where is the room key, please?
+  acceptedAnswers:
+    - مفتاح
+    - المفتاح
+  reading: مِفْتَاح (miftāḥ)
+  explanation: The plural is مَفَاتِيح (mafātīḥ). Read the sentence as ayna miftāḥu l-ghurfati min faḍlika?
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: time-numbers
+  cardType: recognition
+  prompt: أَمْسِ
+  answer: yesterday
+  lemma: أَمْسِ
+  target: أَمْسِ
+  sentence: كُنْتُ فِي الْمَكْتَبَةِ أَمْسِ مَسَاءً.
+  sentenceTranslation: I was in the library yesterday evening.
+  reading: أَمْسِ (amsi)
+  explanation: The opposite is غَدًا (ghadan). Read the sentence as kuntu fī l-maktabati amsi masāʾan.
+  grammarTags:
+    - adverb
+- id: arabic-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: food-dining
+  cardType: cloze
+  prompt: أُرِيدُ الْقَهْوَةَ بِدُونِ ___ مِنْ فَضْلِكَ.
+  answer: سُكَّرٍ
+  lemma: سُكَّر
+  target: سُكَّرٍ
+  hint: (sugar)
+  sentence: أُرِيدُ الْقَهْوَةَ بِدُونِ سُكَّرٍ مِنْ فَضْلِكَ.
+  sentenceTranslation: I want the coffee without sugar, please.
+  acceptedAnswers:
+    - سكر
+  reading: سُكَّرٍ (sukkarin)
+  explanation: The English word sugar comes from this word. Read the sentence as urīdu l-qahwata bidūni sukkarin min faḍlika.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: daily-routine
+  cardType: recognition
+  prompt: قَالَ
+  answer: to say
+  lemma: قَالَ
+  target: قَالَ
+  sentence: قَالَ الْمُعَلِّمُ كَلِمَةً جَدِيدَة.
+  sentenceTranslation: The teacher said a new word.
+  acceptedAnswers:
+    - he said
+    - said
+  reading: قَالَ (qāla)
+  explanation: The present tense is يَقُولُ (yaqūlu). Read the sentence as qāla l-muʿallimu kalimatan jadīda.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: time-numbers
+  cardType: recognition
+  prompt: أَوَّل
+  answer: first
+  lemma: أَوَّل
+  target: أَوَّل
+  sentence: هٰذَا أَوَّلُ يَوْمٍ فِي الْعَمَل.
+  sentenceTranslation: This is the first day at work.
+  reading: أَوَّل (awwal)
+  explanation: The feminine is أُولَى (ūlā). The opposite is آخِر (ākhir). Read the sentence as hādhā awwalu yawmin fī l-ʿamal.
+  grammarTags:
+    - adjective
+- id: arabic-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: food-dining
+  cardType: production
+  prompt: delicious
+  answer: لَذِيذ
+  lemma: لَذِيذ
+  target: لَذِيذ
+  hint: (masculine)
+  sentence: هٰذَا الطَّبَقُ لَذِيذٌ يَا أُمِّي.
+  sentenceTranslation: This dish is delicious, Mum.
+  acceptedAnswers:
+    - لذيذ
+  reading: لَذِيذ (ladhīdh)
+  explanation: The feminine is لَذِيذَة (ladhīdha). Read the sentence as hādhā ṭ-ṭabaqu ladhīdhun yā ummī.
+  grammarTags:
+    - adjective
+- id: arabic-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: connectors
+  cardType: cloze
+  prompt: هَلْ ___ سُؤَالٌ يَا يُوسُف؟
+  answer: عِنْدَكَ
+  lemma: عِنْدَ
+  target: عِنْدَكَ
+  hint: (have, literally with you)
+  sentence: هَلْ عِنْدَكَ سُؤَالٌ يَا يُوسُف؟
+  sentenceTranslation: Do you have a question, Yusuf?
+  acceptedAnswers:
+    - عندك
+    - لَدَيْكَ
+    - لديك
+  reading: عِنْدَكَ (ʿindaka)
+  explanation: The ending كَ (ka) means you for a man and كِ (ki) for a woman. Read the sentence as hal ʿindaka suʾālun yā yūsuf?
+  grammarTags:
+    - preposition
+- id: arabic-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: time-numbers
+  cardType: cloze
+  prompt: عِنْدِي ___ أَصْدِقَاءَ فِي الرِّيَاض.
+  answer: خَمْسَةُ
+  lemma: خَمْسَة
+  target: خَمْسَةُ
+  hint: (five)
+  sentence: عِنْدِي خَمْسَةُ أَصْدِقَاءَ فِي الرِّيَاض.
+  sentenceTranslation: I have five friends in Riyadh.
+  acceptedAnswers:
+    - خمسة
+  reading: خَمْسَةُ (khamsatu)
+  explanation: Numbers take the opposite gender of the noun. Read the sentence as ʿindī khamsatu aṣdiqāʾa fī r-riyāḍ.
+  grammarTags:
+    - number
+- id: arabic-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: daily-routine
+  cardType: recognition
+  prompt: لَعِبَ
+  answer: to play
+  lemma: لَعِبَ
+  target: لَعِبَ
+  sentence: لَعِبَ الْأَوْلَادُ فِي الشَّارِع.
+  sentenceTranslation: The boys played in the street.
+  acceptedAnswers:
+    - he played
+    - played
+  reading: لَعِبَ (laʿiba)
+  explanation: The present tense is يَلْعَبُ (yalʿabu). Read the sentence as laʿiba l-ʾawlādu fī sh-shāriʿ.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: time-numbers
+  cardType: production
+  prompt: minute
+  answer: دَقِيقَة
+  lemma: دَقِيقَة
+  target: دَقِيقَة
+  sentence: اِنْتَظِرْ دَقِيقَةً مِنْ فَضْلِكَ يَا أَخِي.
+  sentenceTranslation: Wait a minute, please, brother.
+  acceptedAnswers:
+    - دقيقة
+    - الدقيقة
+  reading: دَقِيقَة (daqīqa)
+  explanation: The plural is دَقَائِق (daqāʾiq). Read the sentence as intaẓir daqīqatan min faḍlika yā akhī.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: shopping
+  cardType: recognition
+  prompt: قَمِيص
+  answer: shirt
+  lemma: قَمِيص
+  target: قَمِيص
+  sentence: يَلْبَسُ الْوَلَدُ قَمِيصًا أَبْيَض.
+  sentenceTranslation: The boy is wearing a white shirt.
+  reading: قَمِيص (qamīṣ)
+  explanation: The plural is قُمْصَان (qumṣān). Read the sentence as yalbasu l-waladu qamīṣan abyaḍ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: daily-routine
+  cardType: recognition
+  prompt: شَاهَدَ
+  answer: to watch
+  lemma: شَاهَدَ
+  target: شَاهَدَ
+  sentence: شَاهَدَ أَخِي فِيلْمًا طَوِيلًا.
+  sentenceTranslation: My brother watched a long film.
+  acceptedAnswers:
+    - he watched
+    - watched
+  reading: شَاهَدَ (shāhada)
+  explanation: The present tense is يُشَاهِدُ (yushāhidu). Read the sentence as shāhada akhī fīlman ṭawīlan.
+  grammarTags:
+    - verb
+    - form-3
+- id: arabic-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: time-numbers
+  cardType: production
+  prompt: number
+  answer: رَقْم
+  lemma: رَقْم
+  target: رَقْم
+  sentence: رَقْمُ الْغُرْفَةِ عَلَى الْمِفْتَاح.
+  sentenceTranslation: The room number is on the key.
+  acceptedAnswers:
+    - رقم
+    - الرقم
+  reading: رَقْم (raqm)
+  explanation: The plural is أَرْقَام (arqām). Read the sentence as raqmu l-ghurfati ʿalā l-miftāḥ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: shopping
+  cardType: cloze
+  prompt: أُرِيدُ ___ أَسْوَدَ لِلْعَمَل.
+  answer: حِذَاءً
+  lemma: حِذَاء
+  target: حِذَاءً
+  hint: (shoes)
+  sentence: أُرِيدُ حِذَاءً أَسْوَدَ لِلْعَمَل.
+  sentenceTranslation: I want black shoes for work.
+  acceptedAnswers:
+    - حذاء
+  reading: حِذَاءً (ḥidhāʾan)
+  explanation: A singular noun covers the pair. The plural is أَحْذِيَة (aḥdhiya). Read the sentence as urīdu ḥidhāʾan aswada li-l-ʿamal.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: daily-routine
+  cardType: production
+  prompt: garden
+  answer: حَدِيقَة
+  lemma: حَدِيقَة
+  target: حَدِيقَة
+  sentence: خَلْفَ الْبَيْتِ حَدِيقَةٌ جَمِيلَة.
+  sentenceTranslation: Behind the house there is a beautiful garden.
+  acceptedAnswers:
+    - حديقة
+    - الحديقة
+  reading: حَدِيقَة (ḥadīqa)
+  explanation: It also means park. The plural is حَدَائِق (ḥadāʾiq). Read the sentence as khalfa l-bayti ḥadīqatun jamīla.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: shopping
+  cardType: recognition
+  prompt: أَبْيَض
+  answer: white
+  lemma: أَبْيَض
+  target: أَبْيَض
+  sentence: الْقِطُّ الْأَبْيَضُ نَائِمٌ الْآن.
+  sentenceTranslation: The white cat is asleep now.
+  reading: أَبْيَض (abyaḍ)
+  explanation: The feminine is بَيْضَاء (bayḍāʾ). Read the sentence as al-qiṭṭu l-ʾabyaḍu nāʾimun al-ʾān.
+  grammarTags:
+    - adjective
+- id: arabic-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: daily-routine
+  cardType: cloze
+  prompt: اِفْتَحِ ___ مِنْ فَضْلِكَ، الْغُرْفَةُ حَارَّة.
+  answer: النَّافِذَةَ
+  lemma: نَافِذَة
+  target: النَّافِذَةَ
+  hint: (the window)
+  sentence: اِفْتَحِ النَّافِذَةَ مِنْ فَضْلِكَ، الْغُرْفَةُ حَارَّة.
+  sentenceTranslation: Open the window, please, the room is hot.
+  acceptedAnswers:
+    - النافذة
+  reading: النَّافِذَةَ (an-nāfidhata)
+  explanation: The plural is نَوَافِذ (nawāfidh). The word شُبَّاك (shubbāk) is common in speech. Read the sentence as iftaḥi n-nāfidhata min faḍlika, al-ghurfatu ḥārra.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: shopping
+  cardType: recognition
+  prompt: أَسْوَد
+  answer: black
+  lemma: أَسْوَد
+  target: أَسْوَد
+  sentence: حَقِيبَتِي سَوْدَاءُ وَحِذَائِي أَسْوَد.
+  sentenceTranslation: My bag is black and my shoes are black.
+  reading: أَسْوَد (aswad)
+  explanation: The feminine is سَوْدَاء (sawdāʾ). Read the sentence as ḥaqībatī sawdāʾu wa-ḥidhāʾī aswad.
+  grammarTags:
+    - adjective
+- id: arabic-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: daily-routine
+  cardType: recognition
+  prompt: طَاوِلَة
+  answer: table
+  lemma: طَاوِلَة
+  target: طَاوِلَة
+  sentence: الْكُتُبُ عَلَى الطَّاوِلَةِ الْبَيْضَاء.
+  sentenceTranslation: The books are on the white table.
+  reading: طَاوِلَة (ṭāwila)
+  explanation: The plural is طَاوِلَات (ṭāwilāt). Read the sentence as al-kutubu ʿalā ṭ-ṭāwilati l-bayḍāʾ.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: shopping
+  cardType: production
+  prompt: red
+  answer: أَحْمَر
+  lemma: أَحْمَر
+  target: أَحْمَر
+  hint: (masculine)
+  sentence: عِنْدِي قَلَمٌ أَحْمَرُ وَقَلَمٌ أَزْرَق.
+  sentenceTranslation: I have a red pen and a blue pen.
+  acceptedAnswers:
+    - أحمر
+    - احمر
+  reading: أَحْمَر (aḥmar)
+  explanation: The feminine is حَمْرَاء (ḥamrāʾ). Read the sentence as ʿindī qalamun aḥmaru wa-qalamun azraq.
+  grammarTags:
+    - adjective
+- id: arabic-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: daily-routine
+  cardType: recognition
+  prompt: كُرْسِيّ
+  answer: chair
+  lemma: كُرْسِيّ
+  target: كُرْسِيّ
+  sentence: هٰذَا الْكُرْسِيُّ مُرِيحٌ جِدًّا.
+  sentenceTranslation: This chair is very comfortable.
+  reading: كُرْسِيّ (kursiyy)
+  explanation: The plural is كَرَاسِيّ (karāsiyy). Read the sentence as hādhā l-kursiyyu murīḥun jiddan.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: shopping
+  cardType: cloze
+  prompt: السَّمَاءُ ___ فِي الصَّيْف.
+  answer: زَرْقَاءُ
+  lemma: أَزْرَق
+  target: زَرْقَاءُ
+  hint: (blue)
+  sentence: السَّمَاءُ زَرْقَاءُ فِي الصَّيْف.
+  sentenceTranslation: The sky is blue in summer.
+  acceptedAnswers:
+    - زرقاء
+  reading: زَرْقَاءُ (zarqāʾu)
+  explanation: This is the feminine form. The masculine is أَزْرَق (azraq). Read the sentence as as-samāʾu zarqāʾu fī ṣ-ṣayf.
+  grammarTags:
+    - adjective
+- id: arabic-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: daily-routine
+  cardType: cloze
+  prompt: مَا رَقْمُ ___ يَا سَامِي؟
+  answer: هَاتِفِكَ
+  lemma: هَاتِف
+  target: هَاتِفِكَ
+  hint: (your phone, to a man)
+  sentence: مَا رَقْمُ هَاتِفِكَ يَا سَامِي؟
+  sentenceTranslation: What is your phone number, Sami?
+  acceptedAnswers:
+    - هاتفك
+  reading: هَاتِفِكَ (hātifika)
+  explanation: The plural is هَوَاتِف (hawātif). A mobile is often called جَوَّال (jawwāl) in Saudi Arabia. Read the sentence as mā raqmu hātifika yā sāmī?
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: connectors
+  cardType: recognition
+  prompt: قَلِيل
+  answer: a little
+  lemma: قَلِيل
+  target: قَلِيل
+  sentence: فِي الْكَأْسِ قَلِيلٌ مِنَ الْمَاء.
+  sentenceTranslation: There is a little water in the glass.
+  acceptedAnswers:
+    - few
+    - little
+  reading: قَلِيل (qalīl)
+  explanation: The opposite is كَثِير (kathīr). Read the sentence as fī l-kaʾsi qalīlun mina l-māʾ.
+  grammarTags:
+    - adjective
+- id: arabic-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: daily-routine
+  cardType: recognition
+  prompt: طَقْس
+  answer: weather
+  lemma: طَقْس
+  target: طَقْس
+  sentence: الطَّقْسُ بَارِدٌ فِي الشِّتَاء.
+  sentenceTranslation: The weather is cold in winter.
+  reading: طَقْس (ṭaqs)
+  explanation: Another common word is الْجَوّ (al-jaww). Read the sentence as aṭ-ṭaqsu bāridun fī sh-shitāʾ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: work-study
+  cardType: cloze
+  prompt: ___ الْعَرَبِيَّةَ قَلِيلًا فَقَط.
+  answer: أَتَكَلَّمُ
+  lemma: تَكَلَّمَ
+  target: أَتَكَلَّمُ
+  hint: (I speak)
+  sentence: أَتَكَلَّمُ الْعَرَبِيَّةَ قَلِيلًا فَقَط.
+  sentenceTranslation: I speak only a little Arabic.
+  acceptedAnswers:
+    - أتكلم
+    - اتكلم
+  reading: أَتَكَلَّمُ (atakallamu)
+  explanation: The past tense is تَكَلَّمَ (takallama). Read the sentence as atakallamu l-ʿarabiyyata qalīlan faqaṭ.
+  grammarTags:
+    - verb
+    - form-5
+- id: arabic-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: daily-routine
+  cardType: recognition
+  prompt: حَارّ
+  answer: hot
+  lemma: حَارّ
+  target: حَارّ
+  sentence: الشَّايُ حَارٌّ جِدًّا يَا أَبِي.
+  sentenceTranslation: The tea is very hot, Dad.
+  reading: حَارّ (ḥārr)
+  explanation: The opposite is بَارِد (bārid). Read the sentence as ash-shāyu ḥārrun jiddan yā abī.
+  grammarTags:
+    - adjective
+- id: arabic-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: connectors
+  cardType: recognition
+  prompt: كَثِير
+  answer: a lot
+  lemma: كَثِير
+  target: كَثِير
+  sentence: عِنْدِي عَمَلٌ كَثِيرٌ الْيَوْم.
+  sentenceTranslation: I have a lot of work today.
+  acceptedAnswers:
+    - many
+    - much
+  reading: كَثِير (kathīr)
+  explanation: The opposite is قَلِيل (qalīl). Read the sentence as ʿindī ʿamalun kathīrun al-yawm.
+  grammarTags:
+    - adjective
+- id: arabic-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: daily-routine
+  cardType: cloze
+  prompt: أُرِيدُ عَصِيرًا ___ مِنْ فَضْلِكَ.
+  answer: بَارِدًا
+  lemma: بَارِد
+  target: بَارِدًا
+  hint: (cold)
+  sentence: أُرِيدُ عَصِيرًا بَارِدًا مِنْ فَضْلِكَ.
+  sentenceTranslation: I want a cold juice, please.
+  acceptedAnswers:
+    - باردا
+  reading: بَارِدًا (bāridan)
+  explanation: The opposite is حَارّ (ḥārr). Read the sentence as urīdu ʿaṣīran bāridan min faḍlika.
+  grammarTags:
+    - adjective
+- id: arabic-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: greetings
+  cardType: cloze
+  prompt: صَبَاحَ الْخَيْرِ يَا ___، كَيْفَ حَالُكَ؟
+  answer: سَيِّدِي
+  lemma: سَيِّد
+  target: سَيِّدِي
+  hint: (sir)
+  sentence: صَبَاحَ الْخَيْرِ يَا سَيِّدِي، كَيْفَ حَالُكَ؟
+  sentenceTranslation: Good morning, sir, how are you?
+  acceptedAnswers:
+    - سيدي
+  reading: سَيِّدِي (sayyidī)
+  explanation: The feminine is سَيِّدَة (sayyida). Read the sentence as ṣabāḥa l-khayri yā sayyidī, kayfa ḥāluka?
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: connectors
+  cardType: production
+  prompt: also
+  answer: أَيْضًا
+  lemma: أَيْضًا
+  target: أَيْضًا
+  sentence: أَنَا أَيْضًا أُحِبُّ هٰذَا الْفِيلْم.
+  sentenceTranslation: I also love this film.
+  acceptedAnswers:
+    - أيضا
+    - ايضا
+    - كَذٰلِكَ
+    - كذلك
+  reading: أَيْضًا (ayḍan)
+  explanation: Another option is كَذٰلِكَ (kadhālika). Read the sentence as anā ayḍan uḥibbu hādhā l-fīlm.
+  grammarTags:
+    - adverb
+- id: arabic-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: daily-routine
+  cardType: production
+  prompt: sun
+  answer: شَمْس
+  lemma: شَمْس
+  target: شَمْس
+  sentence: الشَّمْسُ قَوِيَّةٌ فِي الظُّهْر.
+  sentenceTranslation: The sun is strong at noon.
+  acceptedAnswers:
+    - شمس
+    - الشمس
+  reading: شَمْس (shams)
+  explanation: Feminine without a feminine ending. Read the sentence as ash-shamsu qawiyyatun fī ẓ-ẓuhr.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: greetings
+  cardType: recognition
+  prompt: مُبَارَك
+  answer: congratulations
+  lemma: مُبَارَك
+  target: مُبَارَك
+  sentence: مُبَارَكٌ يَا مُنَى، هٰذَا خَبَرٌ جَمِيل.
+  sentenceTranslation: Congratulations, Muna, this is lovely news.
+  acceptedAnswers:
+    - blessed
+  reading: مُبَارَك (mubārak)
+  explanation: The reply is often بَارَكَ اللّٰهُ فِيكَ (bāraka llāhu fīka). Read the sentence as mubārakun yā munā, hādhā khabarun jamīl.
+  grammarTags:
+    - phrase
+- id: arabic-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: connectors
+  cardType: cloze
+  prompt: أُرِيدُ كُوبَ مَاءٍ ___، شُكْرًا.
+  answer: فَقَط
+  lemma: فَقَط
+  target: فَقَط
+  hint: (only)
+  sentence: أُرِيدُ كُوبَ مَاءٍ فَقَط، شُكْرًا.
+  sentenceTranslation: I only want a glass of water, thanks.
+  acceptedAnswers:
+    - فقط
+  reading: فَقَط (faqaṭ)
+  explanation: It comes after the thing it limits. Read the sentence as urīdu kūba māʾin faqaṭ, shukran.
+  grammarTags:
+    - adverb
+- id: arabic-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: daily-routine
+  cardType: recognition
+  prompt: مَطَر
+  answer: rain
+  lemma: مَطَر
+  target: مَطَر
+  sentence: الْمَطَرُ قَلِيلٌ فِي الصَّحْرَاء.
+  sentenceTranslation: Rain is scarce in the desert.
+  reading: مَطَر (maṭar)
+  explanation: The plural is أَمْطَار (amṭār). Read the sentence as al-maṭaru qalīlun fī ṣ-ṣaḥrāʾ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: greetings
+  cardType: recognition
+  prompt: جَار
+  answer: neighbour
+  lemma: جَار
+  target: جَار
+  sentence: جَارُنَا الْجَدِيدُ مِنْ تُونِس.
+  sentenceTranslation: Our new neighbour is from Tunisia.
+  acceptedAnswers:
+    - neighbor
+  reading: جَار (jār)
+  explanation: The plural is جِيرَان (jīrān). Read the sentence as jārunā l-jadīdu min tūnis.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: daily-routine
+  cardType: cloze
+  prompt: بَيْتُنَا قَرِيبٌ مِنَ ___ الْأَحْمَر.
+  answer: الْبَحْرِ
+  lemma: بَحْر
+  target: الْبَحْرِ
+  hint: (the sea)
+  sentence: بَيْتُنَا قَرِيبٌ مِنَ الْبَحْرِ الْأَحْمَر.
+  sentenceTranslation: Our house is near the Red Sea.
+  acceptedAnswers:
+    - البحر
+  reading: الْبَحْرِ (al-baḥri)
+  explanation: The plural is بِحَار (biḥār). Read the sentence as baytunā qarībun mina l-baḥri l-ʾaḥmar.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: connectors
+  cardType: recognition
+  prompt: ثُمَّ
+  answer: then
+  lemma: ثُمَّ
+  target: ثُمَّ
+  sentence: آكُلُ ثُمَّ أَذْهَبُ إِلَى الْعَمَل.
+  sentenceTranslation: I eat and then go to work.
+  reading: ثُمَّ (thumma)
+  explanation: It shows that one action follows another. Read the sentence as ākulu thumma adhhabu ilā l-ʿamal.
+  grammarTags:
+    - conjunction
+- id: arabic-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: greetings
+  cardType: production
+  prompt: guest
+  answer: ضَيْف
+  lemma: ضَيْف
+  target: ضَيْف
+  sentence: عِنْدَنَا ضَيْفٌ مِنَ الْمَغْرِبِ الْيَوْم.
+  sentenceTranslation: We have a guest from Morocco today.
+  acceptedAnswers:
+    - ضيف
+    - الضيف
+  reading: ضَيْف (ḍayf)
+  explanation: The plural is ضُيُوف (ḍuyūf). Read the sentence as ʿindanā ḍayfun mina l-maghribi l-yawm.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: daily-routine
+  cardType: recognition
+  prompt: عَرَفَ
+  answer: to know
+  lemma: عَرَفَ
+  target: عَرَفَ
+  sentence: عَرَفَ الطَّالِبُ الْجَوَابَ الصَّحِيح.
+  sentenceTranslation: The student knew the correct answer.
+  acceptedAnswers:
+    - he knew
+    - knew
+  reading: عَرَفَ (ʿarafa)
+  explanation: The present tense is يَعْرِفُ (yaʿrifu). Read the sentence as ʿarafa ṭ-ṭālibu l-jawāba ṣ-ṣaḥīḥ.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: work-study
+  cardType: recognition
+  prompt: شَرِكَة
+  answer: company
+  lemma: شَرِكَة
+  target: شَرِكَة
+  sentence: الشَّرِكَةُ فِي شَارِعِ الْمَلِك.
+  sentenceTranslation: The company is on King Street.
+  acceptedAnswers:
+    - business
+  reading: شَرِكَة (sharika)
+  explanation: The plural is شَرِكَات (sharikāt). Read the sentence as ash-sharikatu fī shāriʿi l-malik.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: greetings
+  cardType: cloze
+  prompt: ___ جَدَّنَا يَوْمَ الْجُمْعَة.
+  answer: نَزُورُ
+  lemma: زَارَ
+  target: نَزُورُ
+  hint: (we visit)
+  sentence: نَزُورُ جَدَّنَا يَوْمَ الْجُمْعَة.
+  sentenceTranslation: We visit our grandfather on Friday.
+  acceptedAnswers:
+    - نزور
+  reading: نَزُورُ (nazūru)
+  explanation: The past tense is زَارَ (zāra). Read the sentence as nazūru jaddanā yawma l-jumʿa.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: daily-routine
+  cardType: recognition
+  prompt: فَهِمَ
+  answer: to understand
+  lemma: فَهِمَ
+  target: فَهِمَ
+  sentence: فَهِمَ الطُّلَّابُ الدَّرْسَ الْجَدِيد.
+  sentenceTranslation: The students understood the new lesson.
+  acceptedAnswers:
+    - he understood
+    - understood
+  reading: فَهِمَ (fahima)
+  explanation: The present tense is يَفْهَمُ (yafhamu). Read the sentence as fahima ṭ-ṭullābu d-darsa l-jadīd.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: work-study
+  cardType: recognition
+  prompt: مَكْتَب
+  answer: office
+  lemma: مَكْتَب
+  target: مَكْتَب
+  sentence: مَكْتَبُ الْمُدِيرِ فِي الطَّابِقِ الثَّانِي.
+  sentenceTranslation: The manager's office is on the second floor.
+  acceptedAnswers:
+    - desk
+  reading: مَكْتَب (maktab)
+  explanation: The plural is مَكَاتِب (makātib). Read the sentence as maktabu l-mudīri fī ṭ-ṭābiqi th-thānī.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: daily-routine
+  cardType: production
+  prompt: I know
+  answer: أَعْرِفُ
+  lemma: عَرَفَ
+  target: أَعْرِفُ
+  sentence: أَعْرِفُ هٰذَا الرَّجُلَ مُنْذُ سَنَة.
+  sentenceTranslation: I have known this man for a year.
+  acceptedAnswers:
+    - أعرف
+    - اعرف
+    - أنا أعرف
+  reading: أَعْرِفُ (aʿrifu)
+  explanation: The past tense is عَرَفَ (ʿarafa). Read the sentence as aʿrifu hādhā r-rajula mundhu sana.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: health-help
+  cardType: cloze
+  prompt: ___ بِأَلَمٍ فِي بَطْنِي.
+  answer: أَشْعُرُ
+  lemma: شَعَرَ
+  target: أَشْعُرُ
+  hint: (I feel)
+  sentence: أَشْعُرُ بِأَلَمٍ فِي بَطْنِي.
+  sentenceTranslation: I feel pain in my stomach.
+  acceptedAnswers:
+    - أشعر
+    - اشعر
+  reading: أَشْعُرُ (ashʿuru)
+  explanation: It takes بِ (bi) before the feeling. Read the sentence as ashʿuru biʾalamin fī baṭnī.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: work-study
+  cardType: cloze
+  prompt: نَدْرُسُ فِي ___ بَعْدَ الظُّهْر.
+  answer: الْمَكْتَبَةِ
+  lemma: مَكْتَبَة
+  target: الْمَكْتَبَةِ
+  hint: (the library)
+  sentence: نَدْرُسُ فِي الْمَكْتَبَةِ بَعْدَ الظُّهْر.
+  sentenceTranslation: We study in the library in the afternoon.
+  acceptedAnswers:
+    - المكتبة
+  reading: الْمَكْتَبَةِ (al-maktabati)
+  explanation: It also means bookshop. The plural is مَكْتَبَات (maktabāt). Read the sentence as nadrusu fī l-maktabati baʿda ẓ-ẓuhr.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: health-help
+  cardType: recognition
+  prompt: أَلَم
+  answer: pain
+  lemma: أَلَم
+  target: أَلَم
+  sentence: عِنْدِي أَلَمٌ فِي ظَهْرِي.
+  sentenceTranslation: I have pain in my back.
+  acceptedAnswers:
+    - ache
+  reading: أَلَم (alam)
+  explanation: The plural is آلَام (ālām). Read the sentence as ʿindī alamun fī ẓahrī.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: work-study
+  cardType: production
+  prompt: university
+  answer: جَامِعَة
+  lemma: جَامِعَة
+  target: جَامِعَة
+  sentence: تَدْرُسُ أُخْتِي فِي جَامِعَةٍ مَشْهُورَة.
+  sentenceTranslation: My sister studies at a famous university.
+  acceptedAnswers:
+    - جامعة
+    - الجامعة
+  reading: جَامِعَة (jāmiʿa)
+  explanation: The plural is جَامِعَات (jāmiʿāt). Read the sentence as tadrusu ukhtī fī jāmiʿatin mashhūra.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: health-help
+  cardType: recognition
+  prompt: بَطْن
+  answer: stomach
+  lemma: بَطْن
+  target: بَطْن
+  sentence: بَطْنِي فَارِغٌ وَأُرِيدُ الطَّعَام.
+  sentenceTranslation: My stomach is empty and I want food.
+  acceptedAnswers:
+    - belly
+  reading: بَطْن (baṭn)
+  explanation: The plural is بُطُون (buṭūn). Read the sentence as baṭnī fārighun wa-urīdu ṭ-ṭaʿām.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: work-study
+  cardType: recognition
+  prompt: مُدِير
+  answer: manager
+  lemma: مُدِير
+  target: مُدِير
+  sentence: الْمُدِيرُ مَشْغُولٌ فِي اجْتِمَاع.
+  sentenceTranslation: The manager is busy in a meeting.
+  acceptedAnswers:
+    - director
+    - boss
+  reading: مُدِير (mudīr)
+  explanation: The feminine is مُدِيرَة (mudīra). The plural is مُدَرَاء (mudarāʾ). Read the sentence as al-mudīru mashghūlun fī jtimāʿ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: opinions
+  cardType: cloze
+  prompt: ___ الشَّايَ عَلَى الْقَهْوَة.
+  answer: أُفَضِّلُ
+  lemma: فَضَّلَ
+  target: أُفَضِّلُ
+  hint: (I prefer)
+  sentence: أُفَضِّلُ الشَّايَ عَلَى الْقَهْوَة.
+  sentenceTranslation: I prefer tea to coffee.
+  acceptedAnswers:
+    - أفضل
+    - افضل
+  reading: أُفَضِّلُ (ufaḍḍilu)
+  explanation: It takes عَلَى (ʿalā) before the less preferred thing. Read the sentence as ufaḍḍilu sh-shāya ʿalā l-qahwa.
+  grammarTags:
+    - verb
+    - form-2
+- id: arabic-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: health-help
+  cardType: cloze
+  prompt: ___ تُؤْلِمُنِي كَثِيرًا يَا دُكْتُور.
+  answer: سِنِّي
+  lemma: سِنّ
+  target: سِنِّي
+  hint: (my tooth)
+  sentence: سِنِّي تُؤْلِمُنِي كَثِيرًا يَا دُكْتُور.
+  sentenceTranslation: My tooth hurts a lot, doctor.
+  acceptedAnswers:
+    - سني
+  reading: سِنِّي (sinnī)
+  explanation: The plural is أَسْنَان (asnān). Read the sentence as sinnī tuʾlimunī kathīran yā duktūr.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: work-study
+  cardType: recognition
+  prompt: سُؤَال
+  answer: question
+  lemma: سُؤَال
+  target: سُؤَال
+  sentence: هٰذَا سُؤَالٌ جَيِّدٌ يَا لَيْلَى.
+  sentenceTranslation: This is a good question, Layla.
+  reading: سُؤَال (suʾāl)
+  explanation: The plural is أَسْئِلَة (asʾila). The opposite is جَوَاب (jawāb). Read the sentence as hādhā suʾālun jayyidun yā laylā.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: opinions
+  cardType: recognition
+  prompt: سَيِّئ
+  answer: bad
+  lemma: سَيِّئ
+  target: سَيِّئ
+  sentence: كَانَ الْفِيلْمُ سَيِّئًا وَطَوِيلًا.
+  sentenceTranslation: The film was bad and long.
+  reading: سَيِّئ (sayyiʾ)
+  explanation: The opposite is جَيِّد (jayyid). Read the sentence as kāna l-fīlmu sayyiʾan wa-ṭawīlan.
+  grammarTags:
+    - adjective
+- id: arabic-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: health-help
+  cardType: production
+  prompt: fever; temperature
+  answer: حَرَارَة
+  lemma: حَرَارَة
+  target: حَرَارَة
+  hint: (also heat)
+  sentence: عِنْدَ الطِّفْلِ حَرَارَةٌ عَالِيَة.
+  sentenceTranslation: The child has a high fever.
+  acceptedAnswers:
+    - حرارة
+    - الحرارة
+  reading: حَرَارَة (ḥarāra)
+  explanation: The word also covers heat in weather. Read the sentence as ʿinda ṭ-ṭifli ḥarāratun ʿāliya.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: work-study
+  cardType: cloze
+  prompt: خَالِي ___ فِي شَرِكَةِ السَّيَّارَات.
+  answer: مُهَنْدِسٌ
+  lemma: مُهَنْدِس
+  target: مُهَنْدِسٌ
+  hint: (an engineer)
+  sentence: خَالِي مُهَنْدِسٌ فِي شَرِكَةِ السَّيَّارَات.
+  sentenceTranslation: My uncle is an engineer at the car company.
+  acceptedAnswers:
+    - مهندس
+  reading: مُهَنْدِسٌ (muhandisun)
+  explanation: The plural is مُهَنْدِسُون (muhandisūn). Read the sentence as khālī muhandisun fī sharikati s-sayyārāt.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: opinions
+  cardType: recognition
+  prompt: مُمْتَاز
+  answer: excellent
+  lemma: مُمْتَاز
+  target: مُمْتَاز
+  sentence: هٰذَا عَمَلٌ مُمْتَازٌ يَا كَرِيم.
+  sentenceTranslation: This is excellent work, Karim.
+  acceptedAnswers:
+    - great
+  reading: مُمْتَاز (mumtāz)
+  explanation: A common word of praise at school. Read the sentence as hādhā ʿamalun mumtāzun yā karīm.
+  grammarTags:
+    - adjective
+- id: arabic-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: health-help
+  cardType: recognition
+  prompt: جَائِع
+  answer: hungry
+  lemma: جَائِع
+  target: جَائِع
+  sentence: الْوَلَدُ جَائِعٌ بَعْدَ الْمَدْرَسَة.
+  sentenceTranslation: The boy is hungry after school.
+  reading: جَائِع (jāʾiʿ)
+  explanation: The feminine is جَائِعَة (jāʾiʿa). Read the sentence as al-waladu jāʾiʿun baʿda l-madrasa.
+  grammarTags:
+    - adjective
+- id: arabic-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: work-study
+  cardType: production
+  prompt: I ask
+  answer: أَسْأَلُ
+  lemma: سَأَلَ
+  target: أَسْأَلُ
+  sentence: أَسْأَلُ الْمُعَلِّمَ عَنِ الدَّرْس.
+  sentenceTranslation: I ask the teacher about the lesson.
+  acceptedAnswers:
+    - أسأل
+    - اسال
+    - أنا أسأل
+  reading: أَسْأَلُ (asʾalu)
+  explanation: The past tense is سَأَلَ (saʾala). It takes عَن (ʿan) for the topic. Read the sentence as asʾalu l-muʿallima ʿani d-dars.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: opinions
+  cardType: cloze
+  prompt: جَوَابُكِ ___ يَا فَاطِمَة.
+  answer: صَحِيحٌ
+  lemma: صَحِيح
+  target: صَحِيحٌ
+  hint: (correct)
+  sentence: جَوَابُكِ صَحِيحٌ يَا فَاطِمَة.
+  sentenceTranslation: Your answer is correct, Fatima.
+  acceptedAnswers:
+    - صحيح
+  reading: صَحِيحٌ (ṣaḥīḥun)
+  explanation: The opposite is خَطَأ (khaṭaʾ). Read the sentence as jawābuki ṣaḥīḥun yā fāṭima.
+  grammarTags:
+    - adjective
+- id: arabic-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: health-help
+  cardType: cloze
+  prompt: أَنَا ___ وَأُرِيدُ مَاءً بَارِدًا.
+  answer: عَطْشَانُ
+  lemma: عَطْشَان
+  target: عَطْشَانُ
+  hint: (thirsty)
+  sentence: أَنَا عَطْشَانُ وَأُرِيدُ مَاءً بَارِدًا.
+  sentenceTranslation: I am thirsty and I want cold water.
+  acceptedAnswers:
+    - عطشان
+  reading: عَطْشَانُ (ʿaṭshānu)
+  explanation: The feminine is عَطْشَانَة (ʿaṭshāna) or formally عَطْشَى (ʿaṭshā). Read the sentence as anā ʿaṭshānu wa-urīdu māʾan bāridan.
+  grammarTags:
+    - adjective
+- id: arabic-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: work-study
+  cardType: recognition
+  prompt: جَوَاب
+  answer: answer
+  lemma: جَوَاب
+  target: جَوَاب
+  sentence: الْجَوَابُ فِي الصَّفْحَةِ الْأُولَى.
+  sentenceTranslation: The answer is on the first page.
+  acceptedAnswers:
+    - reply
+  reading: جَوَاب (jawāb)
+  explanation: A close synonym is إِجَابَة (ijāba). Read the sentence as al-jawābu fī ṣ-ṣafḥati l-ʾūlā.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: opinions
+  cardType: production
+  prompt: problem
+  answer: مُشْكِلَة
+  lemma: مُشْكِلَة
+  target: مُشْكِلَة
+  sentence: هُنَاكَ مُشْكِلَةٌ فِي الْحَاسُوب.
+  sentenceTranslation: There is a problem with the computer.
+  acceptedAnswers:
+    - مشكلة
+    - المشكلة
+  reading: مُشْكِلَة (mushkila)
+  explanation: The plural is مَشَاكِل (mashākil). Read the sentence as hunāka mushkilatun fī l-ḥāsūb.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: health-help
+  cardType: recognition
+  prompt: صِحَّة
+  answer: health
+  lemma: صِحَّة
+  target: صِحَّة
+  sentence: الرِّيَاضَةُ جَيِّدَةٌ جِدًّا لِلصِّحَّة.
+  sentenceTranslation: Sport is very good for health.
+  reading: صِحَّة (ṣiḥḥa)
+  explanation: People say صِحَّتَيْن (ṣiḥḥatayn) to mean enjoy your meal in some countries. Read the sentence as ar-riyāḍatu jayyidatun jiddan li-ṣ-ṣiḥḥa.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: travel
+  cardType: recognition
+  prompt: قِطَار
+  answer: train
+  lemma: قِطَار
+  target: قِطَار
+  sentence: الْقِطَارُ يَصِلُ فِي الْمَسَاء.
+  sentenceTranslation: The train arrives in the evening.
+  reading: قِطَار (qiṭār)
+  explanation: The plural is قِطَارَات (qiṭārāt). Read the sentence as al-qiṭāru yaṣilu fī l-masāʾ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: health-help
+  cardType: production
+  prompt: help me!
+  answer: سَاعِدْنِي
+  lemma: سَاعِدْنِي
+  target: سَاعِدْنِي
+  hint: (to a man)
+  sentence: سَاعِدْنِي مِنْ فَضْلِكَ يَا أَخِي.
+  sentenceTranslation: Help me, please, brother.
+  acceptedAnswers:
+    - ساعدني
+  reading: سَاعِدْنِي (sāʿidnī)
+  explanation: Say سَاعِدِينِي (sāʿidīnī) to a woman. Read the sentence as sāʿidnī min faḍlika yā akhī.
+  grammarTags:
+    - verb
+    - imperative
+- id: arabic-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: shopping
+  cardType: cloze
+  prompt: هَلِ الْمَحَلُّ ___ الْيَوْمَ يَا سَيِّدِي؟
+  answer: مَفْتُوحٌ
+  lemma: مَفْتُوح
+  target: مَفْتُوحٌ
+  hint: (open)
+  sentence: هَلِ الْمَحَلُّ مَفْتُوحٌ الْيَوْمَ يَا سَيِّدِي؟
+  sentenceTranslation: Is the shop open today, sir?
+  acceptedAnswers:
+    - مفتوح
+  reading: مَفْتُوحٌ (maftūḥun)
+  explanation: The opposite is مُغْلَق (mughlaq). Read the sentence as hali l-maḥallu maftūḥun al-yawma yā sayyidī?
+  grammarTags:
+    - adjective
+- id: arabic-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: travel
+  cardType: cloze
+  prompt: أَيْنَ ___ الْقِطَارِ مِنْ فَضْلِكَ؟
+  answer: مَحَطَّةُ
+  lemma: مَحَطَّة
+  target: مَحَطَّةُ
+  hint: (the station)
+  sentence: أَيْنَ مَحَطَّةُ الْقِطَارِ مِنْ فَضْلِكَ؟
+  sentenceTranslation: Where is the train station, please?
+  acceptedAnswers:
+    - محطة
+  reading: مَحَطَّةُ (maḥaṭṭatu)
+  explanation: The plural is مَحَطَّات (maḥaṭṭāt). Read the sentence as ayna maḥaṭṭatu l-qiṭāri min faḍlika?
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: health-help
+  cardType: recognition
+  prompt: سَاعَدَ
+  answer: to help
+  lemma: سَاعَدَ
+  target: سَاعَدَ
+  sentence: سَاعَدَ الشُّرْطِيُّ الْمَرْأَةَ الْعَجُوز.
+  sentenceTranslation: The policeman helped the old woman.
+  acceptedAnswers:
+    - he helped
+    - helped
+  reading: سَاعَدَ (sāʿada)
+  explanation: The present tense is يُسَاعِدُ (yusāʿidu). Read the sentence as sāʿada sh-shurṭiyyu l-marʾata l-ʿajūz.
+  grammarTags:
+    - verb
+    - form-3
+- id: arabic-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: shopping
+  cardType: production
+  prompt: closed
+  answer: مُغْلَق
+  lemma: مُغْلَق
+  target: مُغْلَق
+  hint: (masculine)
+  sentence: الْمُتْحَفُ مُغْلَقٌ يَوْمَ الِاثْنَيْن.
+  sentenceTranslation: The museum is closed on Monday.
+  acceptedAnswers:
+    - مغلق
+  reading: مُغْلَق (mughlaq)
+  explanation: The opposite is مَفْتُوح (maftūḥ). Read the sentence as al-mutḥafu mughlaqun yawma l-ithnayn.
+  grammarTags:
+    - adjective
+- id: arabic-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: travel
+  cardType: recognition
+  prompt: حَقِيبَة
+  answer: bag
+  lemma: حَقِيبَة
+  target: حَقِيبَة
+  sentence: حَقِيبَتِي ثَقِيلَةٌ جِدًّا، شُكْرًا لَكَ.
+  sentenceTranslation: My bag is very heavy, thank you.
+  acceptedAnswers:
+    - suitcase
+  reading: حَقِيبَة (ḥaqība)
+  explanation: The plural is حَقَائِب (ḥaqāʾib). Read the sentence as ḥaqībatī thaqīlatun jiddan, shukran laka.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: time-numbers
+  cardType: recognition
+  prompt: مِئَة
+  answer: hundred
+  lemma: مِئَة
+  target: مِئَة
+  sentence: فِي الْمَدْرَسَةِ مِئَةُ طَالِب.
+  sentenceTranslation: There are a hundred students in the school.
+  acceptedAnswers:
+    - one hundred
+  reading: مِئَة (miʾa)
+  explanation: A singular noun follows it. It is also spelled with a silent alif. Read the sentence as fī l-madrasati miʾatu ṭālib.
+  grammarTags:
+    - number
+- id: arabic-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: shopping
+  cardType: cloze
+  prompt: مَا ___ هٰذِهِ الْحَقِيبَةِ السَّوْدَاء؟
+  answer: ثَمَنُ
+  lemma: ثَمَن
+  target: ثَمَنُ
+  hint: (the price)
+  sentence: مَا ثَمَنُ هٰذِهِ الْحَقِيبَةِ السَّوْدَاء؟
+  sentenceTranslation: What is the price of this black bag?
+  acceptedAnswers:
+    - ثمن
+    - سِعْرُ
+    - سعر
+  reading: ثَمَنُ (thamanu)
+  explanation: A close synonym is سِعْر (siʿr). Read the sentence as mā thamanu hādhihi l-ḥaqībati s-sawdāʾ?
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: travel
+  cardType: recognition
+  prompt: بَلَد
+  answer: country
+  lemma: بَلَد
+  target: بَلَد
+  sentence: لُبْنَانُ بَلَدٌ صَغِيرٌ وَجَمِيل.
+  sentenceTranslation: Lebanon is a small and beautiful country.
+  reading: بَلَد (balad)
+  explanation: The plural is بِلَاد (bilād) or بُلْدَان (buldān). Read the sentence as lubnānu baladun ṣaghīrun wa-jamīl.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: time-numbers
+  cardType: production
+  prompt: half
+  answer: نِصْف
+  lemma: نِصْف
+  target: نِصْف
+  sentence: أَشْرَبُ نِصْفَ كُوبٍ مِنَ الْحَلِيب.
+  sentenceTranslation: I drink half a cup of milk.
+  acceptedAnswers:
+    - نصف
+    - النصف
+  reading: نِصْف (niṣf)
+  explanation: Used for half past in telling time. Read the sentence as ashrabu niṣfa kūbin mina l-ḥalīb.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: shopping
+  cardType: recognition
+  prompt: دَفَعَ
+  answer: to pay
+  lemma: دَفَعَ
+  target: دَفَعَ
+  sentence: دَفَعَ أَبِي ثَمَنَ الْعَشَاء.
+  sentenceTranslation: My father paid for dinner.
+  acceptedAnswers:
+    - he paid
+    - paid
+    - to push
+  reading: دَفَعَ (dafaʿa)
+  explanation: The present tense is يَدْفَعُ (yadfaʿu). Read the sentence as dafaʿa abī thamana l-ʿashāʾ.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: travel
+  cardType: production
+  prompt: map
+  answer: خَرِيطَة
+  lemma: خَرِيطَة
+  target: خَرِيطَة
+  sentence: أُرِيدُ خَرِيطَةَ الْمَدِينَةِ مِنْ فَضْلِكَ.
+  sentenceTranslation: I want a map of the city, please.
+  acceptedAnswers:
+    - خريطة
+    - الخريطة
+  reading: خَرِيطَة (kharīṭa)
+  explanation: The plural is خَرَائِط (kharāʾiṭ). Read the sentence as urīdu kharīṭata l-madīnati min faḍlika.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: time-numbers
+  cardType: cloze
+  prompt: هٰذِهِ أَوَّلُ ___ لِي فِي مِصْر.
+  answer: مَرَّةٍ
+  lemma: مَرَّة
+  target: مَرَّةٍ
+  hint: (time, as in one occasion)
+  sentence: هٰذِهِ أَوَّلُ مَرَّةٍ لِي فِي مِصْر.
+  sentenceTranslation: This is my first time in Egypt.
+  acceptedAnswers:
+    - مرة
+  reading: مَرَّةٍ (marratin)
+  explanation: The plural is مَرَّات (marrāt). Read the sentence as hādhihi awwalu marratin lī fī miṣr.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: shopping
+  cardType: recognition
+  prompt: رِيَال
+  answer: riyal
+  lemma: رِيَال
+  target: رِيَال
+  sentence: هٰذَا الْكِتَابُ بِعِشْرِينَ رِيَالًا.
+  sentenceTranslation: This book costs twenty riyals.
+  reading: رِيَال (riyāl)
+  explanation: The Saudi currency. The plural is رِيَالَات (riyālāt). Read the sentence as hādhā l-kitābu biʿishrīna riyālan.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: travel
+  cardType: cloze
+  prompt: ___ إِلَى الْفُنْدُقِ أَمْسِ.
+  answer: وَصَلْتُ
+  lemma: وَصَلَ
+  target: وَصَلْتُ
+  hint: (I arrived)
+  sentence: وَصَلْتُ إِلَى الْفُنْدُقِ أَمْسِ.
+  sentenceTranslation: I arrived at the hotel yesterday.
+  acceptedAnswers:
+    - وصلت
+  reading: وَصَلْتُ (waṣaltu)
+  explanation: The ending تُ (tu) marks I in the past tense. The present tense is يَصِلُ (yaṣilu). Read the sentence as waṣaltu ilā l-funduqi amsi.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: time-numbers
+  cardType: recognition
+  prompt: وَقْت
+  answer: time
+  lemma: وَقْت
+  target: وَقْت
+  sentence: لَيْسَ عِنْدِي وَقْتٌ الْيَوْم.
+  sentenceTranslation: I do not have time today.
+  reading: وَقْت (waqt)
+  explanation: The plural is أَوْقَات (awqāt). Read the sentence as laysa ʿindī waqtun al-yawm.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: connectors
+  cardType: recognition
+  prompt: لَيْسَ
+  answer: is not
+  lemma: لَيْسَ
+  target: لَيْسَ
+  sentence: هٰذَا الْجَوَابُ لَيْسَ صَحِيحًا.
+  sentenceTranslation: This answer is not correct.
+  acceptedAnswers:
+    - not
+    - isn't
+  reading: لَيْسَ (laysa)
+  explanation: The feminine is لَيْسَت (laysat). The word after it takes the an ending. Read the sentence as hādhā l-jawābu laysa ṣaḥīḥan.
+  grammarTags:
+    - particle
+- id: arabic-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: time-numbers
+  cardType: cloze
+  prompt: يَبْدَأُ الْأُسْبُوعُ ___ فِي بَلَدِي.
+  answer: يَوْمَ الْأَحَدِ
+  lemma: يَوْمُ الْأَحَد
+  target: يَوْمَ الْأَحَدِ
+  hint: (Sunday)
+  sentence: يَبْدَأُ الْأُسْبُوعُ يَوْمَ الْأَحَدِ فِي بَلَدِي.
+  sentenceTranslation: The week begins on Sunday in my country.
+  acceptedAnswers:
+    - يوم الأحد
+    - يوم الاحد
+    - الْأَحَدَ
+    - الأحد
+    - الاحد
+  reading: يَوْمَ الْأَحَدِ (yawma l-ʾaḥadi)
+  explanation: Its name comes from the number one. Read the sentence as yabdaʾu l-ʾusbūʿu yawma l-ʾaḥadi fī baladī.
+  grammarTags:
+    - phrase
+- id: arabic-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: travel
+  cardType: recognition
+  prompt: مَسْجِد
+  answer: mosque
+  lemma: مَسْجِد
+  target: مَسْجِد
+  sentence: الْمَسْجِدُ الْكَبِيرُ فِي وَسَطِ الْمَدِينَة.
+  sentenceTranslation: The big mosque is in the city centre.
+  reading: مَسْجِد (masjid)
+  explanation: The plural is مَسَاجِد (masājid). Read the sentence as al-masjidu l-kabīru fī wasaṭi l-madīna.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: connectors
+  cardType: cloze
+  prompt: ___ أَذْهَبَ إِلَى الْبَيْت.
+  answer: يَجِبُ أَنْ
+  lemma: يَجِبُ أَن
+  target: يَجِبُ أَنْ
+  hint: (must)
+  sentence: يَجِبُ أَنْ أَذْهَبَ إِلَى الْبَيْت.
+  sentenceTranslation: I must go home.
+  acceptedAnswers:
+    - يجب أن
+    - يجب ان
+    - عَلَيَّ أَنْ
+    - علي أن
+    - علي ان
+  reading: يَجِبُ أَنْ (yajibu an)
+  explanation: The verb after أَن (an) takes a fatha ending. Read the sentence as yajibu an adhhaba ilā l-bayt.
+  grammarTags:
+    - phrase
+- id: arabic-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: time-numbers
+  cardType: recognition
+  prompt: يَوْمُ الْجُمْعَة
+  answer: Friday
+  lemma: يَوْمُ الْجُمْعَة
+  target: يَوْمُ الْجُمْعَة
+  sentence: يَوْمُ الْجُمْعَةِ عُطْلَةٌ فِي بَلَدِي.
+  sentenceTranslation: Friday is a day off in my country.
+  reading: يَوْمُ الْجُمْعَة (yawmu l-jumʿa)
+  explanation: The weekend in Saudi Arabia is Friday and Saturday. Read the sentence as yawmu l-jumʿati ʿuṭlatun fī baladī.
+  grammarTags:
+    - phrase
+- id: arabic-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: travel
+  cardType: recognition
+  prompt: بَنْك
+  answer: bank
+  lemma: بَنْك
+  target: بَنْك
+  sentence: الْبَنْكُ مَفْتُوحٌ حَتَّى الظُّهْر.
+  sentenceTranslation: The bank is open until noon.
+  reading: بَنْك (bank)
+  explanation: The formal Arabic word is مَصْرِف (maṣrif). Read the sentence as al-banku maftūḥun ḥattā ẓ-ẓuhr.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: connectors
+  cardType: production
+  prompt: in front of
+  answer: أَمَامَ
+  lemma: أَمَامَ
+  target: أَمَامَ
+  sentence: السَّيَّارَةُ أَمَامَ الْبَيْتِ الْأَبْيَض.
+  sentenceTranslation: The car is in front of the white house.
+  acceptedAnswers:
+    - أمام
+    - امام
+  reading: أَمَامَ (amāma)
+  explanation: The opposite is خَلْفَ (khalfa) or وَرَاءَ (warāʾa). Read the sentence as as-sayyāratu amāma l-bayti l-ʾabyaḍ.
+  grammarTags:
+    - preposition
+- id: arabic-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: time-numbers
+  cardType: production
+  prompt: every day
+  answer: كُلَّ يَوْم
+  lemma: كُلَّ يَوْم
+  target: كُلَّ يَوْم
+  sentence: أَمْشِي فِي الْحَدِيقَةِ كُلَّ يَوْم.
+  sentenceTranslation: I walk in the park every day.
+  acceptedAnswers:
+    - كل يوم
+    - يَوْمِيًّا
+    - يوميا
+  reading: كُلَّ يَوْم (kulla yawm)
+  explanation: The single word يَوْمِيًّا (yawmiyyan) means daily. Read the sentence as amshī fī l-ḥadīqati kulla yawm.
+  grammarTags:
+    - phrase
+- id: arabic-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: daily-routine
+  cardType: cloze
+  prompt: أَبِي فِي ___ مَعَ أُمِّي.
+  answer: الْمَطْبَخِ
+  lemma: مَطْبَخ
+  target: الْمَطْبَخِ
+  hint: (the kitchen)
+  sentence: أَبِي فِي الْمَطْبَخِ مَعَ أُمِّي.
+  sentenceTranslation: My father is in the kitchen with my mother.
+  acceptedAnswers:
+    - المطبخ
+  reading: الْمَطْبَخِ (al-maṭbakhi)
+  explanation: The plural is مَطَابِخ (maṭābikh). Read the sentence as abī fī l-maṭbakhi maʿa ummī.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: connectors
+  cardType: recognition
+  prompt: يُمْكِنُ
+  answer: can
+  lemma: يُمْكِنُ
+  target: يُمْكِنُ
+  sentence: هَلْ يُمْكِنُ أَنْ أَجْلِسَ هُنَا؟
+  sentenceTranslation: Can I sit here?
+  acceptedAnswers:
+    - it is possible
+  reading: يُمْكِنُ (yumkinu)
+  explanation: It never changes for the person. Follow it with أَن (an). Read the sentence as hal yumkinu an ajlisa hunā?
+  grammarTags:
+    - verb
+    - form-4
+- id: arabic-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: time-numbers
+  cardType: recognition
+  prompt: أَرْبَعَة
+  answer: four
+  lemma: أَرْبَعَة
+  target: أَرْبَعَة
+  sentence: لِلطَّاوِلَةِ أَرْبَعُ أَرْجُلٍ طَوِيلَة.
+  sentenceTranslation: The table has four long legs.
+  reading: أَرْبَعَة (arbaʿa)
+  explanation: This form goes with masculine nouns. Feminine nouns take أَرْبَع (arbaʿ). Read the sentence as li-ṭ-ṭāwilati arbaʿu arjulin ṭawīla.
+  grammarTags:
+    - number
+- id: arabic-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: daily-routine
+  cardType: production
+  prompt: old
+  answer: قَدِيم
+  lemma: قَدِيم
+  target: قَدِيم
+  hint: (for things)
+  sentence: هٰذَا بَيْتٌ قَدِيمٌ فِي الْقَرْيَة.
+  sentenceTranslation: This is an old house in the village.
+  acceptedAnswers:
+    - قديم
+  reading: قَدِيم (qadīm)
+  explanation: It describes things, while people are كَبِيرٌ فِي السِّنّ (kabīrun fī s-sinn). The opposite is جَدِيد (jadīd). Read the sentence as hādhā baytun qadīmun fī l-qarya.
+  grammarTags:
+    - adjective
+- id: arabic-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: connectors
+  cardType: recognition
+  prompt: بَيْنَ
+  answer: between
+  lemma: بَيْنَ
+  target: بَيْنَ
+  sentence: الْمَحَلُّ بَيْنَ الْبَنْكِ وَالْمَسْجِد.
+  sentenceTranslation: The shop is between the bank and the mosque.
+  reading: بَيْنَ (bayna)
+  explanation: Repeat it when a pronoun is involved. Read the sentence as al-maḥallu bayna l-banki wa-l-masjid.
+  grammarTags:
+    - preposition
+- id: arabic-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: food-dining
+  cardType: recognition
+  prompt: بَيْضَة
+  answer: egg
+  lemma: بَيْضَة
+  target: بَيْضَة
+  sentence: آكُلُ بَيْضَةً وَاحِدَةً فِي الصَّبَاح.
+  sentenceTranslation: I eat one egg in the morning.
+  reading: بَيْضَة (bayḍa)
+  explanation: The collective noun for eggs is بَيْض (bayḍ). Read the sentence as ākulu bayḍatan wāḥidatan fī ṣ-ṣabāḥ.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: daily-routine
+  cardType: cloze
+  prompt: عِنْدَ جَارَتِي ___ بَيْضَاءُ صَغِيرَة.
+  answer: قِطَّةٌ
+  lemma: قِطَّة
+  target: قِطَّةٌ
+  hint: (a cat)
+  sentence: عِنْدَ جَارَتِي قِطَّةٌ بَيْضَاءُ صَغِيرَة.
+  sentenceTranslation: My neighbour has a small white cat.
+  acceptedAnswers:
+    - قطة
+  reading: قِطَّةٌ (qiṭṭatun)
+  explanation: A male cat is قِطّ (qiṭṭ). The plural is قِطَط (qiṭaṭ). Read the sentence as ʿinda jāratī qiṭṭatun bayḍāʾu ṣaghīra.
+  grammarTags:
+    - noun
+    - feminine
+- id: arabic-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: connectors
+  cardType: recognition
+  prompt: تَحْتَ
+  answer: under
+  lemma: تَحْتَ
+  target: تَحْتَ
+  sentence: الْقِطَّةُ نَائِمَةٌ تَحْتَ الطَّاوِلَة.
+  sentenceTranslation: The cat is asleep under the table.
+  acceptedAnswers:
+    - below
+    - beneath
+  reading: تَحْتَ (taḥta)
+  explanation: The opposite is فَوْقَ (fawqa). Read the sentence as al-qiṭṭatu nāʾimatun taḥta ṭ-ṭāwila.
+  grammarTags:
+    - preposition
+- id: arabic-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: travel
+  cardType: recognition
+  prompt: اِنْتَظَرَ
+  answer: to wait
+  lemma: اِنْتَظَرَ
+  target: اِنْتَظَرَ
+  sentence: اِنْتَظَرَ خَالِدٌ الْحَافِلَةَ طَوِيلًا.
+  sentenceTranslation: Khalid waited a long time for the bus.
+  acceptedAnswers:
+    - he waited
+    - waited
+    - to wait for
+  reading: اِنْتَظَرَ (intaẓara)
+  explanation: The present tense is يَنْتَظِرُ (yantaẓiru). It needs no preposition for the thing awaited. Read the sentence as intaẓara khālidun al-ḥāfilata ṭawīlan.
+  grammarTags:
+    - verb
+    - form-8
+- id: arabic-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: food-dining
+  cardType: cloze
+  prompt: آكُلُ الْخُبْزَ مَعَ ___ الْأَبْيَض.
+  answer: الْجُبْنِ
+  lemma: جُبْن
+  target: الْجُبْنِ
+  hint: (cheese)
+  sentence: آكُلُ الْخُبْزَ مَعَ الْجُبْنِ الْأَبْيَض.
+  sentenceTranslation: I eat bread with white cheese.
+  acceptedAnswers:
+    - الجبن
+  reading: الْجُبْنِ (al-jubni)
+  explanation: A single piece may be called جُبْنَة (jubna). Read the sentence as ākulu l-khubza maʿa l-jubni l-ʾabyaḍ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: daily-routine
+  cardType: recognition
+  prompt: جَلَسَ
+  answer: to sit
+  lemma: جَلَسَ
+  target: جَلَسَ
+  sentence: جَلَسَ الرَّجُلُ أَمَامَ التِّلْفَاز.
+  sentenceTranslation: The man sat in front of the television.
+  acceptedAnswers:
+    - he sat
+    - sat
+    - to sit down
+  reading: جَلَسَ (jalasa)
+  explanation: The present tense is يَجْلِسُ (yajlisu). Read the sentence as jalasa r-rajulu amāma t-tilfāz.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: shopping
+  cardType: production
+  prompt: clothes
+  answer: مَلَابِس
+  lemma: مَلَابِس
+  target: مَلَابِس
+  sentence: مَلَابِسُ الْأَطْفَالِ فِي الْحَقِيبَة.
+  sentenceTranslation: The children's clothes are in the bag.
+  acceptedAnswers:
+    - ملابس
+    - ثِيَاب
+    - ثياب
+    - الملابس
+  reading: مَلَابِس (malābis)
+  explanation: A synonym is ثِيَاب (thiyāb). Read the sentence as malābisu l-ʾaṭfāli fī l-ḥaqība.
+  grammarTags:
+    - noun
+    - plural
+- id: arabic-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: food-dining
+  cardType: recognition
+  prompt: عَصِير
+  answer: juice
+  lemma: عَصِير
+  target: عَصِير
+  sentence: عَصِيرُ الْبُرْتُقَالِ بَارِدٌ وَلَذِيذ.
+  sentenceTranslation: The orange juice is cold and delicious.
+  reading: عَصِير (ʿaṣīr)
+  explanation: The plural is عَصَائِر (ʿaṣāʾir). Read the sentence as ʿaṣīru l-burtuqāli bāridun wa-ladhīdh.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: daily-routine
+  cardType: recognition
+  prompt: فَتَحَ
+  answer: to open
+  lemma: فَتَحَ
+  target: فَتَحَ
+  sentence: فَتَحَ الْوَلَدُ بَابَ السَّيَّارَة.
+  sentenceTranslation: The boy opened the car door.
+  acceptedAnswers:
+    - he opened
+    - opened
+  reading: فَتَحَ (fataḥa)
+  explanation: The present tense is يَفْتَحُ (yaftaḥu). The opposite is أَغْلَقَ (aghlaqa). Read the sentence as fataḥa l-waladu bāba s-sayyāra.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: time-numbers
+  cardType: cloze
+  prompt: عُمْرُ أُخْتِي ___ سَنَةً الْيَوْم.
+  answer: عِشْرُونَ
+  lemma: عِشْرُون
+  target: عِشْرُونَ
+  hint: (twenty)
+  sentence: عُمْرُ أُخْتِي عِشْرُونَ سَنَةً الْيَوْم.
+  sentenceTranslation: My sister is twenty years old today.
+  acceptedAnswers:
+    - عشرون
+  reading: عِشْرُونَ (ʿishrūna)
+  explanation: From eleven to ninety nine the counted noun is singular with an an ending. Read the sentence as ʿumru ukhtī ʿishrūna sanatan al-yawm.
+  grammarTags:
+    - number
+- id: arabic-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: travel
+  cardType: recognition
+  prompt: هُنَا وَهُنَاك
+  answer: here and there
+  lemma: هُنَا وَهُنَاك
+  target: هُنَا وَهُنَاك
+  sentence: الْأَطْفَالُ يَلْعَبُونَ هُنَا وَهُنَاكَ فِي الْحَدِيقَة.
+  sentenceTranslation: The children are playing here and there in the park.
+  reading: هُنَا وَهُنَاك (hunā wa-hunāk)
+  explanation: It joins هُنَا (hunā) and هُنَاكَ (hunāka) just as in English. Read the sentence as al-ʾaṭfālu yalʿabūna hunā wa-hunāka fī l-ḥadīqa.
+  grammarTags:
+    - phrase
+- id: arabic-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: daily-routine
+  cardType: recognition
+  prompt: طِفْل
+  answer: child
+  lemma: طِفْل
+  target: طِفْل
+  sentence: الطِّفْلُ نَائِمٌ فِي غُرْفَتِهِ.
+  sentenceTranslation: The child is asleep in his room.
+  acceptedAnswers:
+    - baby
+  reading: طِفْل (ṭifl)
+  explanation: The plural is أَطْفَال (aṭfāl). Read the sentence as aṭ-ṭiflu nāʾimun fī ghurfatihi.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: work-study
+  cardType: cloze
+  prompt: أَكْتُبُ الدَّرْسَ عَلَى ___ فِي الْمَكْتَب.
+  answer: الْحَاسُوبِ
+  lemma: حَاسُوب
+  target: الْحَاسُوبِ
+  hint: (the computer)
+  sentence: أَكْتُبُ الدَّرْسَ عَلَى الْحَاسُوبِ فِي الْمَكْتَب.
+  sentenceTranslation: I write the lesson on the computer in the office.
+  acceptedAnswers:
+    - الحاسوب
+    - كُومْبْيُوتْر
+    - كومبيوتر
+    - الْكُمْبْيُوتَرِ
+    - الكمبيوتر
+    - الكومبيوتر
+    - الْحَاسِبِ
+    - الحاسب
+  reading: الْحَاسُوبِ (al-ḥāsūbi)
+  explanation: The plural is حَوَاسِيب (ḥawāsīb). Many people say كُومْبْيُوتْر (kūmbyūtr). Read the sentence as aktubu d-darsa ʿalā l-ḥāsūbi fī l-maktab.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: health-help
+  cardType: recognition
+  prompt: قَلْب
+  answer: heart
+  lemma: قَلْب
+  target: قَلْب
+  sentence: قَلْبُ جَدِّي قَوِيٌّ جِدًّا.
+  sentenceTranslation: My grandfather's heart is very strong.
+  reading: قَلْب (qalb)
+  explanation: The plural is قُلُوب (qulūb). Read the sentence as qalbu jaddī qawiyyun jiddan.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: daily-routine
+  cardType: recognition
+  prompt: طَوِيل
+  answer: long
+  lemma: طَوِيل
+  target: طَوِيل
+  sentence: أَخِي طَوِيلٌ وَأَنَا قَصِير.
+  sentenceTranslation: My brother is tall and I am short.
+  acceptedAnswers:
+    - tall
+  reading: طَوِيل (ṭawīl)
+  explanation: The opposite is قَصِير (qaṣīr). Read the sentence as akhī ṭawīlun wa-anā qaṣīr.
+  grammarTags:
+    - adjective
+- id: arabic-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: work-study
+  cardType: production
+  prompt: my book
+  answer: كِتَابِي
+  lemma: كِتَابِي
+  target: كِتَابِي
+  sentence: كِتَابِي عَلَى الطَّاوِلَةِ يَا أُمِّي.
+  sentenceTranslation: My book is on the table, Mum.
+  acceptedAnswers:
+    - كتابي
+  reading: كِتَابِي (kitābī)
+  explanation: The ending ي (y) is added to mean my. Read the sentence as kitābī ʿalā ṭ-ṭāwilati yā ummī.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: opinions
+  cardType: cloze
+  prompt: ___ الْأُمِّ لِلطِّفْلِ كَبِير.
+  answer: حُبُّ
+  lemma: حُبّ
+  target: حُبُّ
+  hint: (the love)
+  sentence: حُبُّ الْأُمِّ لِلطِّفْلِ كَبِير.
+  sentenceTranslation: The mother's love for the child is great.
+  acceptedAnswers:
+    - حب
+  reading: حُبُّ (ḥubbu)
+  explanation: The verb is أَحَبَّ (aḥabba). Read the sentence as ḥubbu l-ʾummi li-ṭ-ṭifli kabīr.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: daily-routine
+  cardType: recognition
+  prompt: رَأَى
+  answer: to see
+  lemma: رَأَى
+  target: رَأَى
+  sentence: رَأَى الْوَلَدُ طَائِرًا أَزْرَق.
+  sentenceTranslation: The boy saw a blue bird.
+  acceptedAnswers:
+    - he saw
+    - saw
+  reading: رَأَى (raʾā)
+  explanation: The present tense is يَرَى (yarā). Read the sentence as raʾā l-waladu ṭāʾiran azraq.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: work-study
+  cardType: recognition
+  prompt: فَصْل
+  answer: class
+  lemma: فَصْل
+  target: فَصْل
+  sentence: فِي الْفَصْلِ عِشْرُونَ طَالِبًا.
+  sentenceTranslation: There are twenty students in the class.
+  acceptedAnswers:
+    - season
+    - chapter
+    - classroom
+  reading: فَصْل (faṣl)
+  explanation: It means classroom, season or chapter depending on context. The plural is فُصُول (fuṣūl). Read the sentence as fī l-faṣli ʿishrūna ṭāliban.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: shopping
+  cardType: cloze
+  prompt: هٰذَا الْمَحَلُّ ___ الْفَوَاكِهَ الطَّازَجَة.
+  answer: يَبِيعُ
+  lemma: بَاعَ
+  target: يَبِيعُ
+  hint: (sells)
+  sentence: هٰذَا الْمَحَلُّ يَبِيعُ الْفَوَاكِهَ الطَّازَجَة.
+  sentenceTranslation: This shop sells fresh fruit.
+  acceptedAnswers:
+    - يبيع
+  reading: يَبِيعُ (yabīʿu)
+  explanation: The past tense is بَاعَ (bāʿa). The opposite is اِشْتَرَى (ishtarā). Read the sentence as hādhā l-maḥallu yabīʿu l-fawākiha ṭ-ṭāzaja.
+  grammarTags:
+    - verb
+    - form-1
+- id: arabic-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: travel
+  cardType: recognition
+  prompt: جَنُوب
+  answer: south
+  lemma: جَنُوب
+  target: جَنُوب
+  sentence: بَيْتُ جَدَّتِي فِي جَنُوبِ لُبْنَان.
+  sentenceTranslation: My grandmother's house is in the south of Lebanon.
+  reading: جَنُوب (janūb)
+  explanation: The opposite is شَمَال (shamāl). Read the sentence as baytu jaddatī fī janūbi lubnān.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: opinions
+  cardType: production
+  prompt: I like this
+  answer: أُحِبُّ هٰذَا
+  lemma: أُحِبُّ هٰذَا
+  target: أُحِبُّ هٰذَا
+  hint: (masculine thing)
+  sentence: أُحِبُّ هٰذَا الْكِتَابَ كَثِيرًا.
+  sentenceTranslation: I like this book a lot.
+  acceptedAnswers:
+    - أحب هذا
+    - احب هذا
+  reading: أُحِبُّ هٰذَا (uḥibbu hādhā)
+  explanation: Use هٰذِهِ (hādhihi) instead before a feminine noun. Read the sentence as uḥibbu hādhā l-kitāba kathīran.
+  grammarTags:
+    - phrase
+- id: arabic-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: shopping
+  cardType: recognition
+  prompt: كِيس
+  answer: bag (plastic or paper)
+  lemma: كِيس
+  target: كِيس
+  sentence: التُّفَّاحُ فِي الْكِيسِ الْأَبْيَض.
+  sentenceTranslation: The apples are in the white bag.
+  acceptedAnswers:
+    - bag
+    - sack
+  reading: كِيس (kīs)
+  explanation: The plural is أَكْيَاس (akyās). A suitcase or handbag is حَقِيبَة (ḥaqība). Read the sentence as at-tuffāḥu fī l-kīsi l-ʾabyaḍ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: greetings
+  cardType: recognition
+  prompt: اِسْم
+  answer: name
+  lemma: اِسْم
+  target: اِسْم
+  sentence: اِسْمُ أُخْتِي الصَّغِيرَةِ نُور.
+  sentenceTranslation: My little sister's name is Nour.
+  acceptedAnswers:
+    - noun
+  reading: اِسْم (ism)
+  explanation: The plural is أَسْمَاء (asmāʾ). It is also the grammar term for noun. Read the sentence as ismu ukhtī ṣ-ṣaghīrati nūr.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: opinions
+  cardType: cloze
+  prompt: هٰذِهِ الْمَدِينَةُ ___ فِي الرَّبِيع.
+  answer: جَمِيلَةٌ
+  lemma: جَمِيل
+  target: جَمِيلَةٌ
+  hint: (beautiful, feminine)
+  sentence: هٰذِهِ الْمَدِينَةُ جَمِيلَةٌ فِي الرَّبِيع.
+  sentenceTranslation: This city is beautiful in spring.
+  acceptedAnswers:
+    - جميلة
+  reading: جَمِيلَةٌ (jamīlatun)
+  explanation: The adjective takes ة (ta marbuta) because مَدِينَة (madīna) is feminine. Read the sentence as hādhihi l-madīnatu jamīlatun fī r-rabīʿ.
+  grammarTags:
+    - adjective
+- id: arabic-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: time-numbers
+  cardType: cloze
+  prompt: يَشْرَبُ أَخِي الْقَهْوَةَ ___ مَسَاءٍ مَعَ أَصْدِقَائِهِ.
+  answer: كُلَّ
+  lemma: كُلّ
+  target: كُلَّ
+  hint: (every)
+  sentence: يَشْرَبُ أَخِي الْقَهْوَةَ كُلَّ مَسَاءٍ مَعَ أَصْدِقَائِهِ.
+  sentenceTranslation: My brother drinks coffee every evening with his friends.
+  acceptedAnswers:
+    - كل
+  reading: كُلَّ (kulla)
+  explanation: It is followed by a singular noun when it means every. Read the sentence as yashrabu akhī l-qahwata kulla masāʾin maʿa aṣdiqāʾihi.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: food-dining
+  cardType: production
+  prompt: salt
+  answer: مِلْح
+  lemma: مِلْح
+  target: مِلْح
+  sentence: أُرِيدُ قَلِيلًا مِنَ الْمِلْحِ لِلطَّعَام.
+  sentenceTranslation: I want a little salt for the food.
+  acceptedAnswers:
+    - ملح
+    - الملح
+  reading: مِلْح (milḥ)
+  explanation: Something salty is مَالِح (māliḥ). Read the sentence as urīdu qalīlan mina l-milḥi li-ṭ-ṭaʿām.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: opinions
+  cardType: recognition
+  prompt: رَأْي
+  answer: opinion
+  lemma: رَأْي
+  target: رَأْي
+  sentence: مَا رَأْيُكَ فِي هٰذَا الْمَطْعَم؟
+  sentenceTranslation: What is your opinion of this restaurant?
+  acceptedAnswers:
+    - view
+  reading: رَأْي (raʾy)
+  explanation: The plural is آرَاء (ārāʾ). The question مَا رَأْيُكَ (mā raʾyuka) is a handy way to ask what someone thinks. Read the sentence as mā raʾyuka fī hādhā l-maṭʿam?
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: travel
+  cardType: recognition
+  prompt: شَمَال
+  answer: north
+  lemma: شَمَال
+  target: شَمَال
+  sentence: حَلَبُ مَدِينَةٌ فِي شَمَالِ سُورِيَّا.
+  sentenceTranslation: Aleppo is a city in northern Syria.
+  reading: شَمَال (shamāl)
+  explanation: The opposite is جَنُوب (janūb). Read the sentence as ḥalabu madīnatun fī shamāli sūriyyā.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: daily-routine
+  cardType: cloze
+  prompt: لَا أُشَاهِدُ ___ فِي الصَّبَاح.
+  answer: التِّلْفَازَ
+  lemma: تِلْفَاز
+  target: التِّلْفَازَ
+  hint: (the television)
+  sentence: لَا أُشَاهِدُ التِّلْفَازَ فِي الصَّبَاح.
+  sentenceTranslation: I do not watch television in the morning.
+  acceptedAnswers:
+    - التلفاز
+    - التِّلِفِزْيُونَ
+    - التلفزيون
+    - التليفزيون
+  reading: التِّلْفَازَ (at-tilfāza)
+  explanation: Many people say تِلِفِزْيُون (tilifizyūn). Read the sentence as lā ushāhidu t-tilfāza fī ṣ-ṣabāḥ.
+  grammarTags:
+    - noun
+    - masculine
+- id: arabic-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: opinions
+  cardType: recognition
+  prompt: أَحْسَن
+  answer: better
+  lemma: أَحْسَن
+  target: أَحْسَن
+  sentence: هٰذَا أَحْسَنُ مَطْعَمٍ فِي الْمَدِينَة.
+  sentenceTranslation: This is the best restaurant in the city.
+  acceptedAnswers:
+    - best
+  reading: أَحْسَن (aḥsan)
+  explanation: A close synonym is أَفْضَل (afḍal). Read the sentence as hādhā aḥsanu maṭʿamin fī l-madīna.
+  grammarTags:
+    - adjective
+- id: arabic-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: travel
+  cardType: production
+  prompt: where is the station?
+  answer: أَيْنَ الْمَحَطَّة
+  lemma: أَيْنَ الْمَحَطَّة
+  target: أَيْنَ الْمَحَطَّة
+  sentence: عَفْوًا، أَيْنَ الْمَحَطَّةُ مِنْ فَضْلِكَ؟
+  sentenceTranslation: Excuse me, where is the station, please?
+  acceptedAnswers:
+    - أين المحطة
+    - اين المحطة
+  reading: أَيْنَ الْمَحَطَّة (ayna l-maḥaṭṭa)
+  explanation: Put any place after أَيْنَ (ayna). Read the sentence as ʿafwan, ayna l-maḥaṭṭatu min faḍlika?
+  grammarTags:
+    - phrase
+- id: arabic-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: daily-routine
+  cardType: recognition
+  prompt: حَيَاة
+  answer: life
+  lemma: حَيَاة
+  target: حَيَاة
+  sentence: الْحَيَاةُ فِي الْقَرْيَةِ هَادِئَة.
+  sentenceTranslation: Life in the village is quiet.
+  reading: حَيَاة (ḥayāh)
+  explanation: The long vowel comes before the feminine ending. Read the sentence as al-ḥayātu fī l-qaryati hādiʾa.
+  grammarTags:
+    - noun
+    - feminine

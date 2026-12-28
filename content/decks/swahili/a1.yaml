@@ -1,0 +1,4775 @@
+- id: swahili-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: hujambo
+  answer: hello
+  lemma: hujambo
+  target: hujambo
+  sentence: Hujambo, mimi ni Asha.
+  sentenceTranslation: Hello, I am Asha.
+  acceptedAnswers:
+    - hi
+    - how are you
+  explanation: A polite greeting to one person. The usual reply is sijambo.
+  grammarTags:
+    - phrase
+- id: swahili-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: greetings
+  cardType: recognition
+  prompt: sijambo
+  answer: I am fine
+  lemma: sijambo
+  target: sijambo
+  sentence: Sijambo, asante sana, na wewe?
+  sentenceTranslation: I am fine, thank you very much, and you?
+  acceptedAnswers:
+    - I'm fine
+    - I am well
+  explanation: The set reply to hujambo. It literally says that nothing is wrong with you.
+  grammarTags:
+    - phrase
+- id: swahili-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: cloze
+  answer: habari
+  prompt: ___ za asubuhi, mama?
+  hint: (news, how are things)
+  lemma: habari
+  target: habari
+  sentence: Habari za asubuhi, mama?
+  sentenceTranslation: Good morning, ma'am?
+  explanation: Habari za plus a time or topic is the most common way to ask how things are.
+  grammarTags:
+    - phrase
+- id: swahili-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: greetings
+  cardType: recognition
+  prompt: nzuri
+  answer: good
+  lemma: -zuri
+  target: nzuri
+  sentence: Habari yako ni nzuri sana.
+  sentenceTranslation: Your news is very good.
+  acceptedAnswers:
+    - fine
+  explanation: The standard reply to habari. It takes n- because habari is a class 9 noun.
+  grammarTags:
+    - phrase
+- id: swahili-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: recognition
+  prompt: asante sana
+  answer: thank you very much
+  lemma: asante sana
+  target: asante sana
+  sentence: Asante sana kwa msaada wako.
+  sentenceTranslation: Thank you very much for your help.
+  acceptedAnswers:
+    - thanks a lot
+    - many thanks
+  explanation: Asante alone means thank you and sana makes it stronger.
+  grammarTags:
+    - phrase
+- id: swahili-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: greetings
+  cardType: production
+  answer: karibu
+  prompt: welcome
+  lemma: karibu
+  target: karibu
+  sentence: Karibu nyumbani kwetu, rafiki yangu.
+  sentenceTranslation: Welcome to our home, my friend.
+  explanation: Said to welcome someone and also as the reply to asante. Use karibuni for several people.
+  grammarTags:
+    - phrase
+- id: swahili-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: connectors
+  cardType: cloze
+  answer: tafadhali
+  prompt: Naomba maji baridi, ___.
+  hint: (please)
+  lemma: tafadhali
+  target: tafadhali
+  sentence: Naomba maji baridi, tafadhali.
+  sentenceTranslation: Cold water, please.
+  explanation: Makes a request more formal. In daily speech naomba is already polite by itself.
+  grammarTags:
+    - phrase
+- id: swahili-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: health-help
+  cardType: recognition
+  prompt: samahani
+  answer: excuse me
+  lemma: samahani
+  target: samahani
+  sentence: Samahani, choo kiko wapi?
+  sentenceTranslation: Excuse me, where is the toilet?
+  acceptedAnswers:
+    - sorry
+    - I am sorry
+  explanation: Use it to get attention or to apologise for a small mistake.
+  grammarTags:
+    - phrase
+- id: swahili-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: health-help
+  cardType: recognition
+  prompt: pole sana
+  answer: I am very sorry for you
+  lemma: pole sana
+  target: pole sana
+  sentence: Pole sana kwa ugonjwa wako.
+  sentenceTranslation: I am very sorry about your illness.
+  acceptedAnswers:
+    - very sorry
+    - so sorry
+  explanation: Expresses sympathy, not guilt. Use samahani when you are at fault.
+  grammarTags:
+    - phrase
+- id: swahili-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: connectors
+  cardType: production
+  answer: ndiyo
+  prompt: "yes"
+  lemma: ndiyo
+  target: ndiyo
+  sentence: Ndiyo, ninapenda chai ya maziwa.
+  sentenceTranslation: Yes, I like milk tea.
+  explanation: Confirms that a statement or question is correct.
+  grammarTags:
+    - phrase
+  acceptedAnswers:
+    - ndio
+- id: swahili-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: connectors
+  cardType: cloze
+  answer: hapana
+  prompt: ___, sitaki sukari kwenye chai.
+  hint: (no)
+  lemma: hapana
+  target: hapana
+  sentence: Hapana, sitaki sukari kwenye chai.
+  sentenceTranslation: No, I do not want sugar in the tea.
+  explanation: The plain word for no. Adding asante makes a refusal softer.
+  grammarTags:
+    - phrase
+- id: swahili-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: greetings
+  cardType: recognition
+  prompt: kwaheri
+  answer: goodbye
+  lemma: kwaheri
+  target: kwaheri
+  sentence: Kwaheri rafiki yangu, safari njema.
+  sentenceTranslation: Goodbye my friend, have a good trip.
+  acceptedAnswers:
+    - bye
+  explanation: Said to one person. Use kwaherini for a group.
+  grammarTags:
+    - phrase
+- id: swahili-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: cloze
+  answer: tutaonana
+  prompt: Kwaheri, ___ kesho asubuhi.
+  hint: (we will see each other, see you later)
+  lemma: kuonana
+  target: tutaonana
+  sentence: Kwaheri, tutaonana kesho asubuhi.
+  sentenceTranslation: Goodbye, see you tomorrow morning.
+  explanation: Tu- is we, -ta- is future and -onana means see each other.
+  grammarTags:
+    - phrase
+- id: swahili-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: greetings
+  cardType: recognition
+  prompt: jina langu ni
+  answer: my name is
+  lemma: jina langu ni
+  target: jina langu ni
+  sentence: Jina langu ni Juma Hassan.
+  sentenceTranslation: My name is Juma Hassan.
+  explanation: Jina is class 5, so my becomes langu.
+  grammarTags:
+    - phrase
+- id: swahili-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: production
+  answer: unaitwa nani?
+  prompt: what is your name?
+  hint: (use the verb be called)
+  lemma: kuitwa
+  target: unaitwa nani?
+  sentence: Samahani dada, unaitwa nani?
+  sentenceTranslation: Excuse me, sister, what is your name?
+  acceptedAnswers:
+    - jina lako nani?
+    - jina lako ni nani?
+  explanation: Literally you are called who. Jina lako nani is another common way to ask.
+  grammarTags:
+    - phrase
+- id: swahili-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: travel
+  cardType: recognition
+  prompt: ninatoka
+  answer: I come from
+  lemma: kutoka
+  target: ninatoka
+  sentence: Ninatoka Uingereza lakini ninaishi Arusha.
+  sentenceTranslation: I come from England but I live in Arusha.
+  acceptedAnswers:
+    - I am from
+  explanation: Ni- is I, -na- is present and -toka means come from. Follow it directly with a place name.
+  grammarTags:
+    - phrase
+- id: swahili-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: work-study
+  cardType: cloze
+  answer: kidogo
+  prompt: Ninazungumza Kiswahili ___ tu.
+  hint: (a little)
+  lemma: kidogo
+  target: kidogo
+  sentence: Ninazungumza Kiswahili kidogo tu.
+  sentenceTranslation: I speak only a little Swahili.
+  explanation: Comes after the word it limits. It also works alone as an answer.
+  grammarTags:
+    - phrase
+- id: swahili-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: work-study
+  cardType: recognition
+  prompt: sielewi
+  answer: I do not understand
+  lemma: kuelewa
+  target: sielewi
+  sentence: Samahani, sielewi swali lako.
+  sentenceTranslation: Sorry, I do not understand your question.
+  acceptedAnswers:
+    - I don't understand
+  explanation: The negative of ninaelewa. Si- replaces ni- and the final -a becomes -i.
+  grammarTags:
+    - phrase
+- id: swahili-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: work-study
+  cardType: production
+  answer: sema tena
+  prompt: say it again
+  lemma: kusema
+  target: sema tena
+  sentence: Tafadhali sema tena polepole.
+  sentenceTranslation: Please say it again slowly.
+  explanation: Sema is a direct command and tena means again.
+  grammarTags:
+    - phrase
+  acceptedAnswers:
+    - rudia
+    - rudia tena
+- id: swahili-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: work-study
+  cardType: recognition
+  prompt: polepole
+  answer: slowly
+  lemma: polepole
+  target: polepole
+  sentence: Tafadhali zungumza polepole kidogo.
+  sentenceTranslation: Please speak a little slowly.
+  acceptedAnswers:
+    - slow
+  explanation: Doubling the word pole gives the adverb slowly.
+  grammarTags:
+    - phrase
+- id: swahili-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: shopping
+  cardType: cloze
+  answer: ngapi
+  prompt: Hii ni shilingi ___?
+  hint: (how much, how many)
+  lemma: ngapi
+  target: ngapi
+  sentence: Hii ni shilingi ngapi?
+  sentenceTranslation: How much is this?
+  explanation: Asks for a number. For the price of goods, shilingi ngapi and bei gani are both common.
+  grammarTags:
+    - phrase
+- id: swahili-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: travel
+  cardType: recognition
+  prompt: iko wapi?
+  answer: where is it?
+  lemma: kuwa
+  target: iko wapi?
+  sentence: Hoteli ya Kilimanjaro iko wapi?
+  sentenceTranslation: Where is the Kilimanjaro Hotel?
+  acceptedAnswers:
+    - where is it
+  explanation: I- agrees with a class 9 noun and -ko shows general location.
+  grammarTags:
+    - phrase
+- id: swahili-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: shopping
+  cardType: production
+  answer: nataka hii
+  prompt: I want this
+  hint: (class 9 item)
+  lemma: kutaka
+  target: nataka hii
+  sentence: Nataka hii, si ile kubwa.
+  sentenceTranslation: I want this one, not that big one.
+  explanation: Nataka is the common short form of ninataka. Hii means this for class 9 nouns.
+  grammarTags:
+    - phrase
+  acceptedAnswers:
+    - ninataka hii
+- id: swahili-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: food-dining
+  cardType: recognition
+  prompt: naomba
+  answer: may I have
+  lemma: kuomba
+  target: naomba
+  sentence: Naomba chai na mkate, tafadhali.
+  sentenceTranslation: May I have tea and bread, please.
+  acceptedAnswers:
+    - I request
+    - I would like
+  explanation: The polite everyday way to ask for something. It is short for ninaomba.
+  grammarTags:
+    - phrase
+- id: swahili-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: health-help
+  cardType: recognition
+  prompt: nisaidie
+  answer: help me
+  lemma: kusaidia
+  target: nisaidie
+  sentence: Tafadhali nisaidie na mizigo hii.
+  sentenceTranslation: Please help me with this luggage.
+  explanation: Ni- here means me, and the final -e makes a polite request.
+  grammarTags:
+    - phrase
+- id: swahili-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: health-help
+  cardType: cloze
+  answer: msaada
+  prompt: Ninahitaji ___ wako sasa.
+  hint: (help, noun)
+  lemma: msaada
+  target: msaada
+  sentence: Ninahitaji msaada wako sasa.
+  sentenceTranslation: I need your help now.
+  explanation: M-MI class noun (3/4). Say msaada huu for one and misaada hii for more. Related to the verb kusaidia, to help.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: health-help
+  cardType: recognition
+  prompt: choo kiko wapi?
+  answer: where is the toilet?
+  lemma: choo
+  target: choo kiko wapi?
+  sentence: Samahani kaka, choo kiko wapi?
+  sentenceTranslation: Excuse me, brother, where is the toilet?
+  acceptedAnswers:
+    - where is the bathroom?
+    - where is the toilet
+  explanation: Choo is class 7, so the location word starts with ki-.
+  grammarTags:
+    - phrase
+- id: swahili-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: daily-routine
+  cardType: recognition
+  prompt: hakuna shida
+  answer: no problem
+  lemma: hakuna shida
+  target: hakuna shida
+  sentence: Hakuna shida, tutaonana kesho.
+  sentenceTranslation: No problem, we will see each other tomorrow.
+  acceptedAnswers:
+    - no worries
+  explanation: Hakuna means there is not. Tanzanians use this far more than hakuna matata.
+  grammarTags:
+    - phrase
+- id: swahili-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: opinions
+  cardType: cloze
+  answer: sawa
+  prompt: ___, tunaenda sokoni sasa.
+  hint: (okay)
+  lemma: sawa
+  target: sawa
+  sentence: Sawa, tunaenda sokoni sasa.
+  sentenceTranslation: Okay, we are going to the market now.
+  explanation: Shows agreement. Doubled as sawa sawa it sounds more relaxed.
+  grammarTags:
+    - phrase
+- id: swahili-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: greetings
+  cardType: recognition
+  prompt: shikamoo
+  answer: respectful greeting to an elder
+  lemma: shikamoo
+  target: shikamoo
+  sentence: Shikamoo bibi, habari za leo?
+  sentenceTranslation: Respectful greetings, grandmother, how is today?
+  acceptedAnswers:
+    - greeting to an elder
+  explanation: Use it for anyone clearly older than you. The elder replies marahaba.
+  grammarTags:
+    - phrase
+- id: swahili-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: greetings
+  cardType: cloze
+  answer: marahaba
+  prompt: ___ mwanangu, habari za shule?
+  hint: (reply to shikamoo)
+  lemma: marahaba
+  target: marahaba
+  sentence: Marahaba mwanangu, habari za shule?
+  sentenceTranslation: I accept your greeting, my child, how is school?
+  explanation: Only the older person says this, and only after shikamoo.
+  grammarTags:
+    - phrase
+- id: swahili-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: greetings
+  cardType: recognition
+  prompt: mambo
+  answer: what's up?
+  lemma: mambo
+  target: mambo
+  sentence: Mambo rafiki yangu, uko poa?
+  sentenceTranslation: What's up my friend, are you well?
+  acceptedAnswers:
+    - what's up
+    - how are things
+  explanation: An informal greeting among friends of a similar age. Common replies are poa and safi.
+  grammarTags:
+    - phrase
+- id: swahili-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: greetings
+  cardType: production
+  answer: poa
+  prompt: cool
+  hint: (reply to mambo)
+  lemma: poa
+  target: poa
+  sentence: Mimi niko poa, na wewe?
+  sentenceTranslation: I am cool, and you?
+  explanation: Informal slang for good. Avoid it with elders.
+  grammarTags:
+    - phrase
+- id: swahili-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: greetings
+  cardType: recognition
+  prompt: usiku mwema
+  answer: good night
+  lemma: usiku mwema
+  target: usiku mwema
+  sentence: Usiku mwema, tutaonana kesho asubuhi.
+  sentenceTranslation: Good night, see you tomorrow morning.
+  acceptedAnswers:
+    - goodnight
+  explanation: Usiku is a U class (11) noun that shares singular agreement with class 3, giving mwema from -ema, good.
+  grammarTags:
+    - phrase
+- id: swahili-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: greetings
+  cardType: recognition
+  prompt: nimefurahi kukutana nawe
+  answer: nice to meet you
+  lemma: kufurahi
+  target: nimefurahi kukutana nawe
+  sentence: Nimefurahi kukutana nawe leo.
+  sentenceTranslation: I am happy to meet you today.
+  acceptedAnswers:
+    - pleased to meet you
+    - I am happy to meet you
+  explanation: Nimefurahi means I have become happy. Nawe is short for na wewe.
+  grammarTags:
+    - phrase
+- id: swahili-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: health-help
+  cardType: recognition
+  prompt: sijui
+  answer: I do not know
+  lemma: kujua
+  target: sijui
+  sentence: Samahani, sijui jina lake.
+  sentenceTranslation: Sorry, I do not know his name.
+  acceptedAnswers:
+    - I don't know
+  explanation: The negative of ninajua. Si- replaces ni- and the final vowel becomes -i.
+  grammarTags:
+    - phrase
+- id: swahili-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: travel
+  cardType: cloze
+  answer: twende
+  prompt: Haya, ___ sokoni pamoja.
+  hint: (let us go, let's go)
+  lemma: twende
+  target: twende
+  sentence: Haya, twende sokoni pamoja.
+  sentenceTranslation: All right, let's go to the market together.
+  explanation: The subjunctive of kwenda with the subject we.
+  grammarTags:
+    - phrase
+- id: swahili-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: greetings
+  cardType: production
+  answer: mimi
+  prompt: I
+  hint: (emphatic pronoun)
+  lemma: mimi
+  target: mimi
+  sentence: Mimi ni mwalimu wa Kiingereza.
+  sentenceTranslation: I am an English teacher.
+  explanation: The verb prefix already shows I, so mimi mostly adds emphasis.
+  grammarTags:
+    - pronoun
+- id: swahili-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: greetings
+  cardType: recognition
+  prompt: wewe
+  answer: you
+  lemma: wewe
+  target: wewe
+  sentence: Wewe ni mgeni hapa?
+  sentenceTranslation: Are you a visitor here?
+  explanation: Used for emphasis or before ni. The plural is ninyi.
+  grammarTags:
+    - pronoun
+- id: swahili-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: connectors
+  cardType: recognition
+  prompt: na
+  answer: and
+  lemma: na
+  target: na
+  sentence: Nina kaka na dada.
+  sentenceTranslation: I have a brother and a sister.
+  acceptedAnswers:
+    - with
+  explanation: Joins nouns and also means with.
+  grammarTags:
+    - conjunction
+- id: swahili-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: connectors
+  cardType: recognition
+  prompt: ni
+  answer: is
+  target: ni
+  sentence: Huyu ni rafiki yangu Neema.
+  sentenceTranslation: This is my friend Neema.
+  acceptedAnswers:
+    - am
+    - are
+  explanation: The same form works for am, is and are. The negative is si.
+  grammarTags:
+    - phrase
+- id: swahili-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: greetings
+  cardType: recognition
+  prompt: yeye
+  answer: he
+  lemma: yeye
+  target: yeye
+  sentence: Yeye ni daktari wa watoto.
+  sentenceTranslation: She is a children's doctor.
+  acceptedAnswers:
+    - she
+    - him
+    - her
+  explanation: Swahili does not mark gender, so context tells you he or she.
+  grammarTags:
+    - pronoun
+- id: swahili-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: connectors
+  cardType: cloze
+  answer: lakini
+  prompt: Ninataka kwenda ___ nimechoka.
+  hint: (but)
+  lemma: lakini
+  target: lakini
+  sentence: Ninataka kwenda lakini nimechoka.
+  sentenceTranslation: I want to go but I am tired.
+  explanation: Joins two contrasting ideas, just like English but.
+  grammarTags:
+    - conjunction
+- id: swahili-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: connectors
+  cardType: production
+  answer: nini
+  prompt: what
+  lemma: nini
+  target: nini
+  sentence: Unataka kula nini leo?
+  sentenceTranslation: What do you want to eat today?
+  explanation: Usually stays at the end, where the answer would go.
+  grammarTags:
+    - question-word
+- id: swahili-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: travel
+  cardType: cloze
+  answer: wapi
+  prompt: Unakwenda ___ sasa hivi?
+  hint: (where)
+  lemma: wapi
+  target: wapi
+  sentence: Unakwenda wapi sasa hivi?
+  sentenceTranslation: Where are you going right now?
+  explanation: Normally comes after the verb, not at the start.
+  grammarTags:
+    - question-word
+- id: swahili-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: greetings
+  cardType: recognition
+  prompt: nani
+  answer: who
+  lemma: nani
+  target: nani
+  sentence: Yule mtu mrefu ni nani?
+  sentenceTranslation: Who is that tall person?
+  acceptedAnswers:
+    - whom
+  explanation: Asks about people. Ya nani and similar forms mean whose.
+  grammarTags:
+    - question-word
+- id: swahili-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: time-numbers
+  cardType: recognition
+  prompt: lini
+  answer: when
+  lemma: lini
+  target: lini
+  sentence: Wewe utarudi nyumbani lini?
+  sentenceTranslation: When will you return home?
+  explanation: Asks about a day or date. Use saa ngapi for clock time.
+  grammarTags:
+    - question-word
+- id: swahili-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: connectors
+  cardType: cloze
+  answer: kwa nini
+  prompt: ___ unacheka sasa?
+  hint: (why)
+  lemma: kwa nini
+  target: kwa nini
+  sentence: Kwa nini unacheka sasa?
+  sentenceTranslation: Why are you laughing now?
+  explanation: Often starts the question. Answer with kwa sababu, because.
+  grammarTags:
+    - question-word
+  acceptedAnswers:
+    - mbona
+- id: swahili-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: connectors
+  cardType: recognition
+  prompt: kwa sababu
+  answer: because
+  lemma: kwa sababu
+  target: kwa sababu
+  sentence: Ninakula kwa sababu nina njaa.
+  sentenceTranslation: I am eating because I am hungry.
+  explanation: Sababu means reason, so this is literally for the reason.
+  grammarTags:
+    - conjunction
+- id: swahili-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: opinions
+  cardType: production
+  answer: vipi
+  prompt: how
+  lemma: vipi
+  target: vipi
+  sentence: Utafika kazini vipi kesho?
+  sentenceTranslation: How will you get to work tomorrow?
+  explanation: In casual talk vipi alone also means how is it going.
+  grammarTags:
+    - question-word
+  acceptedAnswers:
+    - namna gani
+    - jinsi gani
+- id: swahili-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: daily-routine
+  cardType: cloze
+  answer: ninaenda
+  prompt: ___ kazini kila siku.
+  hint: (I am going)
+  lemma: kwenda
+  target: ninaenda
+  sentence: Ninaenda kazini kila siku.
+  sentenceTranslation: I go to work every day.
+  acceptedAnswers:
+    - naenda
+    - ninakwenda
+    - nakwenda
+  explanation: Built from ni- (I), -na- (present) and enda, from kwenda. Ninakwenda is an equally correct form.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: food-dining
+  cardType: recognition
+  prompt: ninakula
+  answer: I am eating
+  lemma: kula
+  target: ninakula
+  sentence: Ninakula wali na maharage.
+  sentenceTranslation: I am eating rice and beans.
+  acceptedAnswers:
+    - I eat
+  explanation: Built from ni- (I), -na- (present) and kula, from kula. Short verbs such as kula keep ku- in the present tense.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: food-dining
+  cardType: production
+  answer: ninakunywa
+  prompt: I am drinking
+  lemma: kunywa
+  target: ninakunywa
+  sentence: Ninakunywa maji mengi kila siku.
+  sentenceTranslation: I drink a lot of water every day.
+  acceptedAnswers:
+    - nakunywa
+  explanation: Built from ni- (I), -na- (present) and kunywa, from kunywa. Like kula, this short verb keeps ku-.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: shopping
+  cardType: recognition
+  prompt: ninataka
+  answer: I want
+  lemma: kutaka
+  target: ninataka
+  sentence: Ninataka kununua matunda sokoni.
+  sentenceTranslation: I want to buy fruit at the market.
+  explanation: Built from ni- (I), -na- (present) and taka, from kutaka. A second verb after it stays in the infinitive.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: opinions
+  cardType: cloze
+  answer: ninapenda
+  prompt: ___ muziki wa Tanzania sana.
+  hint: (I like, love)
+  lemma: kupenda
+  target: ninapenda
+  sentence: Ninapenda muziki wa Tanzania sana.
+  sentenceTranslation: I like Tanzanian music very much.
+  acceptedAnswers:
+    - napenda
+  explanation: Built from ni- (I), -na- (present) and penda, from kupenda. Covers both like and love.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: work-study
+  cardType: recognition
+  prompt: anafanya
+  answer: he is doing
+  lemma: kufanya
+  target: anafanya
+  sentence: Baba anafanya kazi mjini.
+  sentenceTranslation: Father works in town.
+  acceptedAnswers:
+    - he does
+    - he is making
+    - she is doing
+    - she does
+    - she is making
+  explanation: Built from a- (he or she), -na- (present) and fanya, from kufanya. Kufanya kazi means to work.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: daily-routine
+  cardType: recognition
+  prompt: ninaishi
+  answer: I live
+  lemma: kuishi
+  target: ninaishi
+  sentence: Ninaishi Dar es Salaam na familia.
+  sentenceTranslation: I live in Dar es Salaam with family.
+  acceptedAnswers:
+    - I am living
+  explanation: Built from ni- (I), -na- (present) and ishi, from kuishi. Follow it with a place name and no preposition.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: work-study
+  cardType: production
+  answer: ninasoma
+  prompt: I am reading
+  lemma: kusoma
+  target: ninasoma
+  sentence: Ninasoma kitabu cha Kiswahili.
+  sentenceTranslation: I am reading a Swahili book.
+  acceptedAnswers:
+    - nasoma
+  explanation: Built from ni- (I), -na- (present) and soma, from kusoma. The same verb means both read and study.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: food-dining
+  cardType: cloze
+  answer: maji
+  prompt: Naomba ___ ya kunywa.
+  hint: (water)
+  lemma: maji
+  target: maji
+  sentence: Naomba maji ya kunywa.
+  sentenceTranslation: May I have drinking water.
+  explanation: A class 6 noun that is always plural in form. Say maji haya.
+  grammarTags:
+    - noun
+    - class-6
+- id: swahili-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: food-dining
+  cardType: recognition
+  prompt: chai
+  answer: tea
+  lemma: chai
+  target: chai
+  sentence: Chai ya asubuhi ni tamu.
+  sentenceTranslation: The morning tea is sweet.
+  explanation: N class noun (9/10). With the word for this it becomes chai hii.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: daily-routine
+  cardType: recognition
+  prompt: nyumba
+  answer: house
+  lemma: nyumba
+  target: nyumba
+  sentence: Nyumba yetu ni ndogo.
+  sentenceTranslation: Our house is small.
+  acceptedAnswers:
+    - home
+  explanation: N class noun (9/10). Singular and plural look the same, so compare nyumba hii (one) with nyumba hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: food-dining
+  cardType: production
+  answer: kahawa
+  prompt: coffee
+  lemma: kahawa
+  target: kahawa
+  sentence: Kahawa hii ni ya moto.
+  sentenceTranslation: This coffee is hot.
+  explanation: N class noun (9/10). With the word for this it becomes kahawa hii.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: food-dining
+  cardType: recognition
+  prompt: chakula
+  answer: food
+  lemma: chakula
+  target: chakula
+  sentence: Chakula hiki ni kitamu sana.
+  sentenceTranslation: This food is very tasty.
+  acceptedAnswers:
+    - meal
+  explanation: KI-VI class noun (7/8). Say chakula hiki for one and vyakula hivi for more.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: work-study
+  cardType: cloze
+  answer: kazi
+  prompt: ___ yangu ni nzuri.
+  hint: (work, job)
+  lemma: kazi
+  target: kazi
+  sentence: Kazi yangu ni nzuri.
+  sentenceTranslation: My work is good.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare kazi hii (one) with kazi hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: work-study
+  cardType: production
+  answer: kitabu
+  prompt: book
+  lemma: kitabu
+  target: kitabu
+  sentence: Kitabu changu kiko mezani.
+  sentenceTranslation: My book is on the table.
+  explanation: KI-VI class noun (7/8). Say kitabu hiki for one and vitabu hivi for more.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: greetings
+  cardType: recognition
+  prompt: mtu
+  answer: person
+  lemma: mtu
+  target: mtu
+  sentence: Kuna mtu mmoja mlangoni.
+  sentenceTranslation: There is one person at the door.
+  acceptedAnswers:
+    - human being
+  explanation: M-WA class noun (1/2). Say mtu huyu for one and watu hawa for more.
+  grammarTags:
+    - noun
+    - class-1-2
+- id: swahili-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: daily-routine
+  cardType: cloze
+  answer: mtoto
+  prompt: ___ wangu ana miaka mitano.
+  hint: (child)
+  lemma: mtoto
+  target: mtoto
+  sentence: Mtoto wangu ana miaka mitano.
+  sentenceTranslation: My child is five years old.
+  explanation: M-WA class noun (1/2). Say mtoto huyu for one and watoto hawa for more.
+  grammarTags:
+    - noun
+    - class-1-2
+- id: swahili-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: greetings
+  cardType: recognition
+  prompt: rafiki
+  answer: friend
+  lemma: rafiki
+  target: rafiki
+  sentence: Rafiki yangu anaishi Mwanza.
+  sentenceTranslation: My friend lives in Mwanza.
+  explanation: A class 9/6 noun that takes animate agreement. Say rafiki huyu for one and marafiki hawa for more. Possessives use yangu in the singular, as in rafiki yangu.
+  grammarTags:
+    - noun
+    - class-5-6
+    - animate
+- id: swahili-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: daily-routine
+  cardType: production
+  answer: mama
+  prompt: mother
+  lemma: mama
+  target: mama
+  sentence: Mama yangu anapika chakula kizuri.
+  sentenceTranslation: My mother cooks good food.
+  explanation: N class noun (9/10) that takes animate agreement. Singular and plural look the same, so compare mama huyu (one) with mama hawa (several). Also a polite title for an adult woman.
+  grammarTags:
+    - noun
+    - class-9-10
+    - animate
+- id: swahili-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: daily-routine
+  cardType: recognition
+  prompt: baba
+  answer: father
+  lemma: baba
+  target: baba
+  sentence: Baba yake ni mkulima.
+  sentenceTranslation: His father is a farmer.
+  acceptedAnswers:
+    - dad
+  explanation: N class noun (9/10) that takes animate agreement. Singular and plural look the same, so compare baba huyu (one) with baba hawa (several). Family words of this group take yangu and yake for my and his or her.
+  grammarTags:
+    - noun
+    - class-9-10
+    - animate
+- id: swahili-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: time-numbers
+  cardType: recognition
+  prompt: siku
+  answer: day
+  lemma: siku
+  target: siku
+  sentence: Leo ni siku nzuri.
+  sentenceTranslation: Today is a good day.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare siku hii (one) with siku hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: daily-routine
+  cardType: cloze
+  answer: dada
+  prompt: ___ yangu anasoma chuo kikuu.
+  hint: (sister)
+  lemma: dada
+  target: dada
+  sentence: Dada yangu anasoma chuo kikuu.
+  sentenceTranslation: My sister studies at university.
+  explanation: N class noun (9/10) that takes animate agreement. Singular and plural look the same, so compare dada huyu (one) with dada hawa (several). Also a polite way to address a young woman.
+  grammarTags:
+    - noun
+    - class-9-10
+    - animate
+- id: swahili-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: daily-routine
+  cardType: recognition
+  prompt: kaka
+  answer: brother
+  lemma: kaka
+  target: kaka
+  sentence: Kaka yako ana gari jipya.
+  sentenceTranslation: Your brother has a new car.
+  explanation: N class noun (9/10) that takes animate agreement. Singular and plural look the same, so compare kaka huyu (one) with kaka hawa (several). Also a friendly way to address a young man.
+  grammarTags:
+    - noun
+    - class-9-10
+    - animate
+- id: swahili-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: time-numbers
+  cardType: cloze
+  answer: leo
+  prompt: ___ tunakula samaki na wali.
+  hint: (today)
+  lemma: leo
+  target: leo
+  sentence: Leo tunakula samaki na wali.
+  sentenceTranslation: Today we are eating fish and rice.
+  explanation: Usually comes first or last in the sentence.
+  grammarTags:
+    - adverb
+- id: swahili-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: time-numbers
+  cardType: production
+  answer: kesho
+  prompt: tomorrow
+  lemma: kesho
+  target: kesho
+  sentence: Kesho nitakwenda shuleni mapema.
+  sentenceTranslation: Tomorrow I will go to school early.
+  explanation: Use it with the future marker -ta-.
+  grammarTags:
+    - adverb
+- id: swahili-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: shopping
+  cardType: recognition
+  prompt: bei
+  answer: price
+  lemma: bei
+  target: bei
+  sentence: Bei ya nyanya hizi ni shilingi ngapi?
+  sentenceTranslation: What is the price of these tomatoes?
+  acceptedAnswers:
+    - cost
+  explanation: N class noun (9/10). Singular and plural look the same, so compare bei hii (one) with bei hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: time-numbers
+  cardType: recognition
+  prompt: jana
+  answer: yesterday
+  lemma: jana
+  target: jana
+  sentence: Jana nilikula ugali na samaki.
+  sentenceTranslation: Yesterday I ate ugali and fish.
+  explanation: Use it with the past marker -li-.
+  grammarTags:
+    - adverb
+- id: swahili-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: time-numbers
+  cardType: cloze
+  answer: sasa
+  prompt: ___ ninasoma habari za leo.
+  hint: (now)
+  lemma: sasa
+  target: sasa
+  sentence: Sasa ninasoma habari za leo.
+  sentenceTranslation: Now I am reading today's news.
+  explanation: Sasa hivi is stronger and means right now.
+  grammarTags:
+    - adverb
+- id: swahili-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: shopping
+  cardType: cloze
+  answer: pesa
+  prompt: Sina ___ za kutosha leo.
+  hint: (money)
+  lemma: pesa
+  target: pesa
+  sentence: Sina pesa za kutosha leo.
+  sentenceTranslation: I do not have enough money today.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare pesa hii (one) with pesa hizi (several). Usually treated as plural, so say pesa hizi and pesa nyingi.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: time-numbers
+  cardType: recognition
+  prompt: moja
+  answer: one
+  lemma: moja
+  target: moja
+  sentence: Nina swali moja tu.
+  sentenceTranslation: I have only one question.
+  explanation: With people it becomes mmoja, as in mtu mmoja.
+  grammarTags:
+    - number
+- id: swahili-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: time-numbers
+  cardType: production
+  answer: mbili
+  prompt: two
+  hint: (when counting)
+  lemma: -wili
+  target: mbili
+  sentence: Moja, mbili, tatu, nne.
+  sentenceTranslation: One, two, three, four.
+  explanation: This is the counting form. Before nouns it changes, as in watu wawili and vitabu viwili.
+  grammarTags:
+    - number
+- id: swahili-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: shopping
+  cardType: recognition
+  prompt: shilingi
+  answer: shilling
+  lemma: shilingi
+  target: shilingi
+  sentence: Mkate huu ni shilingi elfu mbili.
+  sentenceTranslation: This bread is two thousand shillings.
+  acceptedAnswers:
+    - shillings
+  explanation: N class noun (9/10). Singular and plural look the same, so compare shilingi hii (one) with shilingi hizi (several). The number always follows the word shilingi.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: time-numbers
+  cardType: recognition
+  prompt: tatu
+  answer: three
+  lemma: -tatu
+  target: tatu
+  sentence: Nina ndizi tatu na embe.
+  sentenceTranslation: I have three bananas and a mango.
+  explanation: Takes a prefix for most classes, as in watoto watatu.
+  grammarTags:
+    - number
+- id: swahili-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: time-numbers
+  cardType: cloze
+  answer: nne
+  prompt: Hesabu moja, mbili, tatu, ___.
+  hint: (four)
+  lemma: -nne
+  target: nne
+  sentence: Hesabu moja, mbili, tatu, nne.
+  sentenceTranslation: Count one, two, three, four.
+  explanation: The bare counting form. With vyumba it becomes vinne and with people wanne.
+  grammarTags:
+    - number
+- id: swahili-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: shopping
+  cardType: production
+  answer: duka
+  prompt: shop
+  hint: (store)
+  lemma: duka
+  target: duka
+  sentence: Duka hili linauza sabuni.
+  sentenceTranslation: This shop sells soap.
+  explanation: JI-MA class noun (5/6). Say duka hili for one and maduka haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: time-numbers
+  cardType: recognition
+  prompt: tano
+  answer: five
+  lemma: -tano
+  target: tano
+  sentence: Ninahitaji shilingi elfu tano.
+  sentenceTranslation: I need five thousand shillings.
+  explanation: Takes a prefix with most nouns, as in siku tano but watu watano.
+  grammarTags:
+    - number
+- id: swahili-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: time-numbers
+  cardType: production
+  answer: sita
+  prompt: six
+  lemma: sita
+  target: sita
+  sentence: Tuna viti sita nyumbani.
+  sentenceTranslation: We have six chairs at home.
+  explanation: Never changes, because it is a borrowed number from Arabic.
+  grammarTags:
+    - number
+- id: swahili-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: shopping
+  cardType: recognition
+  prompt: soko
+  answer: market
+  lemma: soko
+  target: soko
+  sentence: Soko kubwa liko karibu na hapa.
+  sentenceTranslation: The big market is near here.
+  explanation: JI-MA class noun (5/6). Say soko hili for one and masoko haya for more. Add -ni to say at the market, sokoni.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: time-numbers
+  cardType: recognition
+  prompt: saba
+  answer: seven
+  lemma: saba
+  target: saba
+  sentence: Wiki moja ina siku saba.
+  sentenceTranslation: One week has seven days.
+  explanation: Never takes a noun class prefix.
+  grammarTags:
+    - number
+- id: swahili-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: time-numbers
+  cardType: cloze
+  answer: nane
+  prompt: Nina ndizi ___ na embe moja.
+  hint: (eight)
+  lemma: -nane
+  target: nane
+  sentence: Nina ndizi nane na embe moja.
+  sentenceTranslation: I have eight bananas and one mango.
+  explanation: Takes a prefix in many classes, as in vitabu vinane.
+  grammarTags:
+    - number
+- id: swahili-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: travel
+  cardType: cloze
+  answer: basi
+  prompt: ___ la Moshi linaondoka saa mbili.
+  hint: (bus)
+  lemma: basi
+  target: basi
+  sentence: Basi la Moshi linaondoka saa mbili.
+  sentenceTranslation: The Moshi bus leaves at eight o'clock.
+  explanation: JI-MA class noun (5/6). Say basi hili for one and mabasi haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: time-numbers
+  cardType: recognition
+  prompt: tisa
+  answer: nine
+  lemma: tisa
+  target: tisa
+  sentence: Darasa lina wanafunzi tisa.
+  sentenceTranslation: The class has nine students.
+  explanation: Never changes with noun class.
+  grammarTags:
+    - number
+- id: swahili-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: time-numbers
+  cardType: production
+  answer: kumi
+  prompt: ten
+  lemma: kumi
+  target: kumi
+  sentence: Ninasubiri dakika kumi tu.
+  sentenceTranslation: I am waiting only ten minutes.
+  explanation: Join smaller numbers with na, as in kumi na moja for eleven.
+  grammarTags:
+    - number
+- id: swahili-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: travel
+  cardType: recognition
+  prompt: gari
+  answer: car
+  lemma: gari
+  target: gari
+  sentence: Gari lake ni jekundu.
+  sentenceTranslation: Her car is red.
+  acceptedAnswers:
+    - vehicle
+  explanation: JI-MA class noun (5/6). Say gari hili for one and magari haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: travel
+  cardType: production
+  answer: barabara
+  prompt: road
+  lemma: barabara
+  target: barabara
+  sentence: Barabara hii inaenda mjini.
+  sentenceTranslation: This road goes to town.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare barabara hii (one) with barabara hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: daily-routine
+  cardType: recognition
+  prompt: chumba
+  answer: room
+  lemma: chumba
+  target: chumba
+  sentence: Chumba changu kina madirisha mawili.
+  sentenceTranslation: My room has two windows.
+  explanation: KI-VI class noun (7/8). Say chumba hiki for one and vyumba hivi for more.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: travel
+  cardType: recognition
+  prompt: safari
+  answer: journey
+  lemma: safari
+  target: safari
+  sentence: Safari yetu ni ndefu.
+  sentenceTranslation: Our journey is long.
+  acceptedAnswers:
+    - trip
+    - travel
+  explanation: N class noun (9/10). Singular and plural look the same, so compare safari hii (one) with safari hizi (several). English borrowed this word. In Swahili it means any trip.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: travel
+  cardType: cloze
+  answer: hoteli
+  prompt: Tunalala katika ___ ndogo mjini.
+  hint: (hotel, also a simple restaurant)
+  lemma: hoteli
+  target: hoteli
+  sentence: Tunalala katika hoteli ndogo mjini.
+  sentenceTranslation: We are sleeping in a small hotel in town.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare hoteli hii (one) with hoteli hizi (several). In Tanzania a small hoteli may only serve food.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: daily-routine
+  cardType: cloze
+  answer: mlango
+  prompt: Tafadhali funga ___ sasa.
+  hint: (door)
+  lemma: mlango
+  target: mlango
+  sentence: Tafadhali funga mlango sasa.
+  sentenceTranslation: Please close the door now.
+  explanation: M-MI class noun (3/4). Say mlango huu for one and milango hii for more.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: travel
+  cardType: recognition
+  prompt: tiketi
+  answer: ticket
+  lemma: tiketi
+  target: tiketi
+  sentence: Tiketi moja ni bei gani?
+  sentenceTranslation: How much is one ticket?
+  explanation: N class noun (9/10). Singular and plural look the same, so compare tiketi hii (one) with tiketi hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: daily-routine
+  cardType: cloze
+  answer: dirisha
+  prompt: Fungua ___, kuna joto sana.
+  hint: (window)
+  lemma: dirisha
+  target: dirisha
+  sentence: Fungua dirisha, kuna joto sana.
+  sentenceTranslation: Open the window, it is very hot.
+  explanation: JI-MA class noun (5/6). Say dirisha hili for one and madirisha haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: daily-routine
+  cardType: recognition
+  prompt: meza
+  answer: table
+  lemma: meza
+  target: meza
+  sentence: Weka chakula juu ya meza.
+  sentenceTranslation: Put the food on the table.
+  acceptedAnswers:
+    - desk
+  explanation: N class noun (9/10). Singular and plural look the same, so compare meza hii (one) with meza hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: work-study
+  cardType: recognition
+  prompt: shule
+  answer: school
+  lemma: shule
+  target: shule
+  sentence: Shule yetu iko mbali sana.
+  sentenceTranslation: Our school is very far.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare shule hii (one) with shule hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: daily-routine
+  cardType: recognition
+  prompt: kiti
+  answer: chair
+  lemma: kiti
+  target: kiti
+  sentence: Naomba kiti kimoja, tafadhali.
+  sentenceTranslation: May I have one chair, please.
+  explanation: KI-VI class noun (7/8). Say kiti hiki for one and viti hivi for more.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: daily-routine
+  cardType: recognition
+  prompt: kitanda
+  answer: bed
+  lemma: kitanda
+  target: kitanda
+  sentence: Kitanda chake ni kikubwa.
+  sentenceTranslation: His bed is big.
+  explanation: KI-VI class noun (7/8). Say kitanda hiki for one and vitanda hivi for more.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: work-study
+  cardType: production
+  answer: mwalimu
+  prompt: teacher
+  lemma: mwalimu
+  target: mwalimu
+  sentence: Mwalimu wetu anafundisha vizuri.
+  sentenceTranslation: Our teacher teaches well.
+  explanation: M-WA class noun (1/2). Say mwalimu huyu for one and walimu hawa for more.
+  grammarTags:
+    - noun
+    - class-1-2
+- id: swahili-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: daily-routine
+  cardType: cloze
+  answer: simu
+  prompt: ___ yangu haina chaji.
+  hint: (phone)
+  lemma: simu
+  target: simu
+  sentence: Simu yangu haina chaji.
+  sentenceTranslation: My phone has no charge.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare simu hii (one) with simu hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: work-study
+  cardType: recognition
+  prompt: mwanafunzi
+  answer: student
+  lemma: mwanafunzi
+  target: mwanafunzi
+  sentence: Mwanafunzi huyu anasoma sana.
+  sentenceTranslation: This student studies a lot.
+  acceptedAnswers:
+    - pupil
+  explanation: M-WA class noun (1/2). Say mwanafunzi huyu for one and wanafunzi hawa for more.
+  grammarTags:
+    - noun
+    - class-1-2
+- id: swahili-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: health-help
+  cardType: cloze
+  answer: daktari
+  prompt: Ninahitaji kumwona ___ leo.
+  hint: (doctor)
+  lemma: daktari
+  target: daktari
+  sentence: Ninahitaji kumwona daktari leo.
+  sentenceTranslation: I need to see a doctor today.
+  explanation: JI-MA class noun (5/6) that takes animate agreement. Say daktari huyu for one and madaktari hawa for more.
+  grammarTags:
+    - noun
+    - class-5-6
+    - animate
+- id: swahili-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: health-help
+  cardType: production
+  answer: hospitali
+  prompt: hospital
+  lemma: hospitali
+  target: hospitali
+  sentence: Hospitali iko wapi, tafadhali?
+  sentenceTranslation: Where is the hospital, please?
+  explanation: N class noun (9/10). Singular and plural look the same, so compare hospitali hii (one) with hospitali hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: food-dining
+  cardType: production
+  answer: mkate
+  prompt: bread
+  lemma: mkate
+  target: mkate
+  sentence: Mkate na chai ni kifungua kinywa.
+  sentenceTranslation: Bread and tea are breakfast.
+  explanation: M-MI class noun (3/4). Say mkate huu for one and mikate hii for more.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: health-help
+  cardType: recognition
+  prompt: dawa
+  answer: medicine
+  lemma: dawa
+  target: dawa
+  sentence: Kunywa dawa hii mara mbili.
+  sentenceTranslation: Take this medicine twice.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare dawa hii (one) with dawa hizi (several). Swahili speakers drink medicine, using kunywa.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: health-help
+  cardType: recognition
+  prompt: kichwa
+  answer: head
+  lemma: kichwa
+  target: kichwa
+  sentence: Kichwa changu kinauma sana.
+  sentenceTranslation: My head hurts a lot.
+  explanation: KI-VI class noun (7/8). Say kichwa hiki for one and vichwa hivi for more.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: food-dining
+  cardType: recognition
+  prompt: wali
+  answer: cooked rice
+  lemma: wali
+  target: wali
+  sentence: Wali wa nazi ni mtamu.
+  sentenceTranslation: Coconut rice is tasty.
+  acceptedAnswers:
+    - rice
+  explanation: U class noun (11) that shares singular agreement with class 3. With the word for this it becomes wali huu. Raw rice from the shop is mchele, not wali.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: health-help
+  cardType: cloze
+  answer: tumbo
+  prompt: ___ la mtoto linauma.
+  hint: (stomach)
+  lemma: tumbo
+  target: tumbo
+  sentence: Tumbo la mtoto linauma.
+  sentenceTranslation: The child's stomach hurts.
+  explanation: JI-MA class noun (5/6). Say tumbo hili for one and matumbo haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: health-help
+  cardType: recognition
+  prompt: ninaumwa
+  answer: I am sick
+  lemma: kuumwa
+  target: ninaumwa
+  sentence: Leo ninaumwa kichwa na koo.
+  sentenceTranslation: Today I have a headache and a sore throat.
+  acceptedAnswers:
+    - I am ill
+    - I am in pain
+  explanation: Built from ni- (I), -na- (present) and umwa, from kuumwa. Name the body part right after the verb.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: food-dining
+  cardType: cloze
+  answer: ugali
+  prompt: Tunakula ___ na mboga.
+  hint: (stiff maize porridge)
+  lemma: ugali
+  target: ugali
+  sentence: Tunakula ugali na mboga.
+  sentenceTranslation: We are eating ugali and vegetables.
+  explanation: U class noun (14). With the word for this it becomes ugali huu. Tanzania's staple food, eaten by hand.
+  grammarTags:
+    - noun
+    - class-14
+- id: swahili-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: food-dining
+  cardType: recognition
+  prompt: samaki
+  answer: fish
+  lemma: samaki
+  target: samaki
+  sentence: Samaki wa Ziwa Victoria ni wakubwa.
+  sentenceTranslation: Fish from Lake Victoria are big.
+  explanation: N class noun (9/10) that takes animate agreement. Singular and plural look the same, so compare samaki huyu (one) with samaki hawa (several).
+  grammarTags:
+    - noun
+    - class-9-10
+    - animate
+- id: swahili-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: daily-routine
+  cardType: cloze
+  answer: ninalala
+  prompt: ___ saa nne usiku.
+  hint: (I sleep)
+  lemma: kulala
+  target: ninalala
+  sentence: Ninalala saa nne usiku.
+  sentenceTranslation: I sleep at ten at night.
+  acceptedAnswers:
+    - nalala
+  explanation: Built from ni- (I), -na- (present) and lala, from kulala. Saa nne usiku is ten at night because hours are counted from six.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: food-dining
+  cardType: production
+  answer: nyama
+  prompt: meat
+  lemma: nyama
+  target: nyama
+  sentence: Sili nyama ya ng'ombe.
+  sentenceTranslation: I do not eat beef.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare nyama hii (one) with nyama hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: food-dining
+  cardType: recognition
+  prompt: kuku
+  answer: chicken
+  lemma: kuku
+  target: kuku
+  sentence: Naomba kuku na chipsi, tafadhali.
+  sentenceTranslation: Chicken and chips, please.
+  explanation: N class noun (9/10) that takes animate agreement. Singular and plural look the same, so compare kuku huyu (one) with kuku hawa (several).
+  grammarTags:
+    - noun
+    - class-9-10
+    - animate
+- id: swahili-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: daily-routine
+  cardType: recognition
+  prompt: ninaamka
+  answer: I wake up
+  lemma: kuamka
+  target: ninaamka
+  sentence: Ninaamka mapema kila asubuhi.
+  sentenceTranslation: I wake up early every morning.
+  acceptedAnswers:
+    - I am waking up
+  explanation: Built from ni- (I), -na- (present) and amka, from kuamka.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: food-dining
+  cardType: cloze
+  answer: ndizi
+  prompt: ___ hizi ni tamu sana.
+  hint: (banana)
+  lemma: ndizi
+  target: ndizi
+  sentence: Ndizi hizi ni tamu sana.
+  sentenceTranslation: These bananas are very sweet.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare ndizi hii (one) with ndizi hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: food-dining
+  cardType: recognition
+  prompt: embe
+  answer: mango
+  lemma: embe
+  target: embe
+  sentence: Embe hili ni bivu.
+  sentenceTranslation: This mango is ripe.
+  explanation: JI-MA class noun (5/6). Say embe hili for one and maembe haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: daily-routine
+  cardType: production
+  answer: ninaoga
+  prompt: I am bathing
+  hint: (washing my body)
+  lemma: kuoga
+  target: ninaoga
+  sentence: Ninaoga kabla ya kwenda kazini.
+  sentenceTranslation: I bathe before going to work.
+  acceptedAnswers:
+    - naoga
+  explanation: Built from ni- (I), -na- (present) and oga, from kuoga. Used for washing the whole body. Use kunawa for hands and face.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: food-dining
+  cardType: production
+  answer: chungwa
+  prompt: orange
+  hint: (fruit)
+  lemma: chungwa
+  target: chungwa
+  sentence: Chungwa moja ni shilingi mia tatu.
+  sentenceTranslation: One orange is three hundred shillings.
+  explanation: JI-MA class noun (5/6). Say chungwa hili for one and machungwa haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: food-dining
+  cardType: recognition
+  prompt: maziwa
+  answer: milk
+  lemma: maziwa
+  target: maziwa
+  sentence: Mtoto anakunywa maziwa ya moto.
+  sentenceTranslation: The child is drinking hot milk.
+  explanation: A class 6 noun that is always plural in form. Say maziwa haya.
+  grammarTags:
+    - noun
+    - class-6
+- id: swahili-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: time-numbers
+  cardType: recognition
+  prompt: asubuhi
+  answer: morning
+  lemma: asubuhi
+  target: asubuhi
+  sentence: Asubuhi ninakunywa chai na mkate.
+  sentenceTranslation: In the morning I have tea and bread.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare asubuhi hii (one) with asubuhi hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: food-dining
+  cardType: cloze
+  answer: sukari
+  prompt: Chai yangu haina ___.
+  hint: (sugar)
+  lemma: sukari
+  target: sukari
+  sentence: Chai yangu haina sukari.
+  sentenceTranslation: My tea has no sugar.
+  explanation: N class noun (9/10). With the word for this it becomes sukari hii.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: food-dining
+  cardType: recognition
+  prompt: yai
+  answer: egg
+  lemma: yai
+  target: yai
+  sentence: Ninataka yai moja na mkate.
+  sentenceTranslation: I want one egg and bread.
+  explanation: JI-MA class noun (5/6). Say yai hili for one and mayai haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: time-numbers
+  cardType: cloze
+  answer: jioni
+  prompt: Tunacheza mpira kila ___.
+  hint: (evening)
+  lemma: jioni
+  target: jioni
+  sentence: Tunacheza mpira kila jioni.
+  sentenceTranslation: We play football every evening.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare jioni hii (one) with jioni hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: food-dining
+  cardType: production
+  answer: chumvi
+  prompt: salt
+  lemma: chumvi
+  target: chumvi
+  sentence: Supu hii inahitaji chumvi.
+  sentenceTranslation: This soup needs salt.
+  explanation: N class noun (9/10). With the word for this it becomes chumvi hii.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: food-dining
+  cardType: recognition
+  prompt: anapika
+  answer: she is cooking
+  lemma: kupika
+  target: anapika
+  sentence: Mama anapika wali na kuku.
+  sentenceTranslation: Mother is cooking rice and chicken.
+  acceptedAnswers:
+    - she cooks
+    - he is cooking
+    - he cooks
+  explanation: Built from a- (he or she), -na- (present) and pika, from kupika.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: time-numbers
+  cardType: recognition
+  prompt: mchana
+  answer: daytime
+  lemma: mchana
+  target: mchana
+  sentence: Mchana kuna jua kali sana.
+  sentenceTranslation: In the daytime the sun is very strong.
+  acceptedAnswers:
+    - afternoon
+    - midday
+  explanation: M-MI class noun (3/4). With the word for this it becomes mchana huu.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: time-numbers
+  cardType: production
+  answer: usiku
+  prompt: night
+  lemma: usiku
+  target: usiku
+  sentence: Mvua ilinyesha usiku wa jana.
+  sentenceTranslation: It rained last night.
+  explanation: U class noun (14). With the word for this it becomes usiku huu.
+  grammarTags:
+    - noun
+    - class-14
+- id: swahili-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: opinions
+  cardType: cloze
+  answer: nzuri
+  prompt: Hii ni nyumba ___ sana.
+  hint: (good, nice)
+  lemma: -zuri
+  target: nzuri
+  sentence: Hii ni nyumba nzuri sana.
+  sentenceTranslation: This is a very nice house.
+  explanation: The adjective stem -zuri, shown here in the form that goes with nyumba.
+  grammarTags:
+    - adjective
+    - class-9
+- id: swahili-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: time-numbers
+  cardType: recognition
+  prompt: saa
+  answer: hour
+  lemma: saa
+  target: saa
+  sentence: Sasa ni saa ngapi?
+  sentenceTranslation: What time is it now?
+  acceptedAnswers:
+    - clock
+    - watch
+    - time
+  explanation: N class noun (9/10). Singular and plural look the same, so compare saa hii (one) with saa hizi (several). Clock hours start at six, so saa moja asubuhi is seven in the morning.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: time-numbers
+  cardType: cloze
+  answer: dakika
+  prompt: Nisubiri ___ moja tu.
+  hint: (minute)
+  lemma: dakika
+  target: dakika
+  sentence: Nisubiri dakika moja tu.
+  sentenceTranslation: Wait for me just one minute.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare dakika hii (one) with dakika hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: opinions
+  cardType: recognition
+  prompt: mbaya
+  answer: bad
+  lemma: -baya
+  target: mbaya
+  sentence: Hali ya hewa ni mbaya leo.
+  sentenceTranslation: The weather is bad today.
+  acceptedAnswers:
+    - ugly
+  explanation: The adjective stem -baya, shown here in the form that goes with hali.
+  grammarTags:
+    - adjective
+    - class-9
+- id: swahili-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: time-numbers
+  cardType: recognition
+  prompt: wiki
+  answer: week
+  lemma: wiki
+  target: wiki
+  sentence: Wiki hii nina kazi nyingi.
+  sentenceTranslation: This week I have a lot of work.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare wiki hii (one) with wiki hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: time-numbers
+  cardType: production
+  answer: mwezi
+  prompt: month
+  hint: (also moon)
+  lemma: mwezi
+  target: mwezi
+  sentence: Mwezi huu ni Desemba.
+  sentenceTranslation: This month is December.
+  explanation: M-MI class noun (3/4). Say mwezi huu for one and miezi hii for more.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: opinions
+  cardType: production
+  answer: kubwa
+  prompt: big
+  hint: (class 9 noun)
+  lemma: -kubwa
+  target: kubwa
+  sentence: Wana nyumba kubwa mjini.
+  sentenceTranslation: They have a big house in town.
+  explanation: The adjective stem -kubwa, shown here in the form that goes with nyumba.
+  grammarTags:
+    - adjective
+    - class-9
+- id: swahili-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: time-numbers
+  cardType: recognition
+  prompt: mwaka
+  answer: year
+  lemma: mwaka
+  target: mwaka
+  sentence: Mwaka mmoja una miezi kumi na miwili.
+  sentenceTranslation: One year has twelve months.
+  explanation: M-MI class noun (3/4). Say mwaka huu for one and miaka hii for more.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: time-numbers
+  cardType: recognition
+  prompt: Jumatatu
+  answer: Monday
+  lemma: Jumatatu
+  target: Jumatatu
+  sentence: Jumatatu ninaanza kazi mpya.
+  sentenceTranslation: On Monday I start a new job.
+  explanation: N class noun (9/10). With the word for this it becomes Jumatatu hii. The name means the third day, because the week is counted from Saturday.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: opinions
+  cardType: recognition
+  prompt: ndogo
+  answer: small
+  lemma: -dogo
+  target: ndogo
+  sentence: Nina simu ndogo ya zamani.
+  sentenceTranslation: I have a small old phone.
+  acceptedAnswers:
+    - little
+  explanation: The adjective stem -dogo, shown here in the form that goes with simu.
+  grammarTags:
+    - adjective
+    - class-9
+- id: swahili-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: time-numbers
+  cardType: cloze
+  answer: Ijumaa
+  prompt: ___ jioni tunakula pamoja.
+  hint: (Friday)
+  lemma: Ijumaa
+  target: Ijumaa
+  sentence: Ijumaa jioni tunakula pamoja.
+  sentenceTranslation: On Friday evening we eat together.
+  explanation: N class noun (9/10). With the word for this it becomes Ijumaa hii. The Muslim day of prayer, borrowed from Arabic.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: time-numbers
+  cardType: recognition
+  prompt: Jumamosi
+  answer: Saturday
+  lemma: Jumamosi
+  target: Jumamosi
+  sentence: Jumamosi mimi huenda sokoni.
+  sentenceTranslation: On Saturdays I go to the market.
+  explanation: N class noun (9/10). With the word for this it becomes Jumamosi hii. The first day in Swahili counting, with mosi meaning one.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: opinions
+  cardType: cloze
+  answer: mpya
+  prompt: Amenunua simu ___ leo.
+  hint: (new)
+  lemma: -pya
+  target: mpya
+  sentence: Amenunua simu mpya leo.
+  sentenceTranslation: She has bought a new phone today.
+  explanation: The adjective stem -pya, shown here in the form that goes with simu.
+  grammarTags:
+    - adjective
+    - class-9
+- id: swahili-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: time-numbers
+  cardType: production
+  answer: Jumapili
+  prompt: Sunday
+  lemma: Jumapili
+  target: Jumapili
+  sentence: Jumapili tunakwenda kanisani asubuhi.
+  sentenceTranslation: On Sunday we go to church in the morning.
+  explanation: N class noun (9/10). With the word for this it becomes Jumapili hii. The second day in Swahili counting, with pili meaning second.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: opinions
+  cardType: recognition
+  prompt: baridi
+  answer: cold
+  lemma: baridi
+  target: baridi
+  sentence: Ninapenda maji baridi mchana.
+  sentenceTranslation: I like cold water in the daytime.
+  explanation: This adjective never changes its form.
+  grammarTags:
+    - adjective
+    - invariable
+- id: swahili-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: opinions
+  cardType: production
+  answer: sana
+  prompt: very
+  hint: (also a lot)
+  lemma: sana
+  target: sana
+  sentence: Asha anapenda ndizi sana.
+  sentenceTranslation: Asha likes bananas a lot.
+  explanation: Always comes after the word it strengthens.
+  grammarTags:
+    - adverb
+- id: swahili-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: connectors
+  cardType: recognition
+  prompt: tu
+  answer: only
+  lemma: tu
+  target: tu
+  sentence: Nina dakika mbili tu.
+  sentenceTranslation: I have only two minutes.
+  acceptedAnswers:
+    - just
+  explanation: Comes right after the word it limits.
+  grammarTags:
+    - adverb
+- id: swahili-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: connectors
+  cardType: cloze
+  answer: pia
+  prompt: Mimi ___ ninapenda kahawa.
+  hint: (also, too)
+  lemma: pia
+  target: pia
+  sentence: Mimi pia ninapenda kahawa.
+  sentenceTranslation: I also like coffee.
+  acceptedAnswers:
+    - vilevile
+  explanation: Can follow the subject or end the sentence.
+  grammarTags:
+    - adverb
+- id: swahili-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: travel
+  cardType: recognition
+  prompt: hapa
+  answer: here
+  lemma: hapa
+  target: hapa
+  sentence: Basi linasimama hapa kila siku.
+  sentenceTranslation: The bus stops here every day.
+  explanation: Points to a definite nearby place.
+  grammarTags:
+    - adverb
+- id: swahili-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: connectors
+  cardType: recognition
+  prompt: au
+  answer: or
+  lemma: au
+  target: au
+  sentence: Unataka chai au kahawa?
+  sentenceTranslation: Do you want tea or coffee?
+  explanation: Offers a choice between two things.
+  grammarTags:
+    - conjunction
+- id: swahili-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: travel
+  cardType: production
+  answer: pale
+  prompt: over there
+  hint: (a specific spot)
+  lemma: pale
+  target: pale
+  sentence: Duka la dawa liko pale.
+  sentenceTranslation: The pharmacy is over there.
+  explanation: Points to a definite place away from both speakers.
+  grammarTags:
+    - adverb
+- id: swahili-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: travel
+  cardType: cloze
+  answer: karibu na
+  prompt: Ninaishi ___ shule.
+  hint: (near)
+  lemma: karibu na
+  target: karibu na
+  sentence: Ninaishi karibu na shule.
+  sentenceTranslation: I live near the school.
+  explanation: Always keep na before the place.
+  grammarTags:
+    - adverb
+- id: swahili-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: shopping
+  cardType: recognition
+  prompt: ninanunua
+  answer: I am buying
+  lemma: kununua
+  target: ninanunua
+  sentence: Ninanunua mboga na matunda.
+  sentenceTranslation: I am buying vegetables and fruit.
+  acceptedAnswers:
+    - I buy
+  explanation: Built from ni- (I), -na- (present) and nunua, from kununua.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: travel
+  cardType: recognition
+  prompt: mbali
+  answer: far
+  lemma: mbali
+  target: mbali
+  sentence: Uwanja wa ndege uko mbali.
+  sentenceTranslation: The airport is far.
+  acceptedAnswers:
+    - far away
+  explanation: Add na or kutoka before the place you measure from.
+  grammarTags:
+    - adverb
+- id: swahili-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: travel
+  cardType: cloze
+  answer: kulia
+  prompt: Geuka ___ baada ya benki.
+  hint: (right, direction)
+  lemma: kulia
+  target: kulia
+  sentence: Geuka kulia baada ya benki.
+  sentenceTranslation: Turn right after the bank.
+  explanation: The word is linked to kula, because people eat with the right hand.
+  grammarTags:
+    - adverb
+- id: swahili-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: shopping
+  cardType: production
+  answer: anauza
+  prompt: she is selling
+  lemma: kuuza
+  target: anauza
+  sentence: Mama Neema anauza samaki sokoni.
+  sentenceTranslation: Mama Neema sells fish at the market.
+  explanation: Built from a- (he or she), -na- (present) and uza, from kuuza.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: travel
+  cardType: recognition
+  prompt: kushoto
+  answer: left
+  lemma: kushoto
+  target: kushoto
+  sentence: Hoteli iko upande wa kushoto.
+  sentenceTranslation: The hotel is on the left side.
+  acceptedAnswers:
+    - to the left
+  explanation: Pairs with kulia, right.
+  grammarTags:
+    - adverb
+- id: swahili-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: travel
+  cardType: cloze
+  answer: moja kwa moja
+  prompt: Nenda ___ hadi sokoni.
+  hint: (straight ahead)
+  lemma: moja kwa moja
+  target: moja kwa moja
+  sentence: Nenda moja kwa moja hadi sokoni.
+  sentenceTranslation: Go straight ahead to the market.
+  explanation: Also means directly or without stopping.
+  grammarTags:
+    - adverb
+- id: swahili-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: shopping
+  cardType: recognition
+  prompt: ghali
+  answer: expensive
+  lemma: ghali
+  target: ghali
+  sentence: Viatu hivi ni ghali sana.
+  sentenceTranslation: These shoes are very expensive.
+  explanation: An invariable adjective, so it never takes a class prefix.
+  grammarTags:
+    - phrase
+- id: swahili-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: shopping
+  cardType: cloze
+  answer: rahisi
+  prompt: Nyanya za soko hili ni ___.
+  hint: (cheap, also easy)
+  lemma: rahisi
+  target: rahisi
+  sentence: Nyanya za soko hili ni rahisi.
+  sentenceTranslation: The tomatoes at this market are cheap.
+  explanation: It never changes form. It means easy when you talk about tasks.
+  grammarTags:
+    - phrase
+- id: swahili-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: daily-routine
+  cardType: recognition
+  prompt: nina
+  answer: I have
+  lemma: kuwa na
+  target: nina
+  sentence: Nina kaka wawili na dada mmoja.
+  sentenceTranslation: I have two brothers and one sister.
+  explanation: Ni- plus na, literally I am with.
+  grammarTags:
+    - phrase
+- id: swahili-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: shopping
+  cardType: recognition
+  prompt: punguza bei
+  answer: lower the price
+  lemma: kupunguza
+  target: punguza bei
+  sentence: Tafadhali punguza bei kidogo, dada.
+  sentenceTranslation: Please lower the price a little, sister.
+  acceptedAnswers:
+    - reduce the price
+  explanation: A friendly bargaining phrase used in markets.
+  grammarTags:
+    - phrase
+- id: swahili-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: shopping
+  cardType: production
+  answer: nguo
+  prompt: clothes
+  lemma: nguo
+  target: nguo
+  sentence: Ninafua nguo kila Jumamosi.
+  sentenceTranslation: I wash clothes every Saturday.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare nguo hii (one) with nguo hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: food-dining
+  cardType: cloze
+  answer: una
+  prompt: Dada, ___ maziwa ya baridi?
+  hint: (you have)
+  lemma: kuwa na
+  target: una
+  sentence: Dada, una maziwa ya baridi?
+  sentenceTranslation: Sister, do you have cold milk?
+  explanation: U- plus na, literally you are with.
+  grammarTags:
+    - phrase
+- id: swahili-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: shopping
+  cardType: recognition
+  prompt: kiatu
+  answer: shoe
+  lemma: kiatu
+  target: kiatu
+  sentence: Kiatu kimoja kimepotea nyumbani.
+  sentenceTranslation: One shoe has got lost at home.
+  explanation: KI-VI class noun (7/8). Say kiatu hiki for one and viatu hivi for more.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: shopping
+  cardType: cloze
+  answer: sabuni
+  prompt: Ninahitaji ___ ya kufulia.
+  hint: (soap)
+  lemma: sabuni
+  target: sabuni
+  sentence: Ninahitaji sabuni ya kufulia.
+  sentenceTranslation: I need washing soap.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare sabuni hii (one) with sabuni hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: daily-routine
+  cardType: production
+  answer: sina
+  prompt: I do not have
+  lemma: kuwa na
+  target: sina
+  sentence: Samahani, sina pesa leo.
+  sentenceTranslation: Sorry, I do not have money today.
+  explanation: The negative of nina. Si- replaces ni-.
+  grammarTags:
+    - phrase
+- id: swahili-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: shopping
+  cardType: recognition
+  prompt: mfuko
+  answer: bag
+  lemma: mfuko
+  target: mfuko
+  sentence: Weka nyanya ndani ya mfuko.
+  sentenceTranslation: Put the tomatoes in the bag.
+  acceptedAnswers:
+    - pocket
+  explanation: M-MI class noun (3/4). Say mfuko huu for one and mifuko hii for more.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: daily-routine
+  cardType: recognition
+  prompt: ana
+  answer: he has
+  target: ana
+  sentence: Neema ana watoto watatu.
+  sentenceTranslation: Neema has three children.
+  acceptedAnswers:
+    - she has
+  explanation: A- plus na, literally he or she is with.
+  grammarTags:
+    - phrase
+- id: swahili-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: food-dining
+  cardType: cloze
+  answer: kuna
+  prompt: Leo ___ samaki na wali.
+  hint: (there is)
+  lemma: kuna
+  target: kuna
+  sentence: Leo kuna samaki na wali.
+  sentenceTranslation: Today there is fish and rice.
+  explanation: Works for singular and plural. The negative is hakuna.
+  grammarTags:
+    - phrase
+- id: swahili-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: travel
+  cardType: recognition
+  prompt: hakuna
+  answer: there is not
+  lemma: hakuna
+  target: hakuna
+  sentence: Hakuna basi la usiku leo.
+  sentenceTranslation: There is no night bus today.
+  acceptedAnswers:
+    - there is no
+    - there are no
+  explanation: The negative of kuna.
+  grammarTags:
+    - phrase
+- id: swahili-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: food-dining
+  cardType: production
+  answer: nina njaa
+  prompt: I am hungry
+  lemma: njaa
+  target: nina njaa
+  sentence: Nina njaa, tule chakula sasa.
+  sentenceTranslation: I am hungry, let's eat now.
+  explanation: Literally I have hunger.
+  grammarTags:
+    - phrase
+  acceptedAnswers:
+    - nasikia njaa
+    - ninasikia njaa
+- id: swahili-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: food-dining
+  cardType: recognition
+  prompt: nina kiu
+  answer: I am thirsty
+  lemma: kiu
+  target: nina kiu
+  sentence: Nina kiu, naomba maji baridi.
+  sentenceTranslation: I am thirsty, may I have cold water.
+  explanation: Literally I have thirst.
+  grammarTags:
+    - phrase
+- id: swahili-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: health-help
+  cardType: recognition
+  prompt: nimechoka
+  answer: I am tired
+  lemma: kuchoka
+  target: nimechoka
+  sentence: Nimechoka sana baada ya kazi.
+  sentenceTranslation: I am very tired after work.
+  explanation: Built from ni- (I), -me- (completed or resulting state) and choka, from kuchoka. The -me- tense describes a present state that results from a change.
+  grammarTags:
+    - verb
+    - perfect
+- id: swahili-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: opinions
+  cardType: cloze
+  answer: ninafurahi
+  prompt: ___ kukuona tena, rafiki.
+  hint: (I am happy)
+  target: ninafurahi
+  sentence: Ninafurahi kukuona tena, rafiki.
+  sentenceTranslation: I am happy to see you again, friend.
+  acceptedAnswers:
+    - nafurahi
+  explanation: Built from ni- (I), -na- (present) and furahi, from kufurahi.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: work-study
+  cardType: recognition
+  prompt: ninajua
+  answer: I know
+  target: ninajua
+  sentence: Ninajua jina la mwalimu wako.
+  sentenceTranslation: I know your teacher's name.
+  explanation: Built from ni- (I), -na- (present) and jua, from kujua.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: work-study
+  cardType: production
+  answer: ninaelewa
+  prompt: I understand
+  lemma: kuelewa
+  target: ninaelewa
+  sentence: Sasa ninaelewa swali lako.
+  sentenceTranslation: Now I understand your question.
+  acceptedAnswers:
+    - naelewa
+  explanation: Built from ni- (I), -na- (present) and elewa, from kuelewa.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: travel
+  cardType: production
+  answer: tunaenda
+  prompt: we are going
+  lemma: kwenda
+  target: tunaenda
+  sentence: Sisi tunaenda Zanzibar kesho.
+  sentenceTranslation: We are going to Zanzibar tomorrow.
+  acceptedAnswers:
+    - tunakwenda
+  explanation: Built from tu- (we), -na- (present) and enda, from kwenda. Tunakwenda is equally correct.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: work-study
+  cardType: recognition
+  prompt: ninajifunza
+  answer: I am learning
+  lemma: kujifunza
+  target: ninajifunza
+  sentence: Ninajifunza Kiswahili kila siku.
+  sentenceTranslation: I learn Swahili every day.
+  acceptedAnswers:
+    - I learn
+  explanation: Built from ni- (I), -na- (present) and jifunza, from kujifunza.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: work-study
+  cardType: cloze
+  answer: unasema
+  prompt: ___ Kiswahili vizuri sana.
+  hint: (you are saying, you speak)
+  lemma: kusema
+  target: unasema
+  sentence: Unasema Kiswahili vizuri sana.
+  sentenceTranslation: You speak Swahili very well.
+  explanation: Built from u- (you), -na- (present) and sema, from kusema.
+  grammarTags:
+    - verb
+    - present
+  acceptedAnswers:
+    - unazungumza
+    - unaongea
+- id: swahili-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: travel
+  cardType: recognition
+  prompt: wanakuja
+  answer: they are coming
+  lemma: kuja
+  target: wanakuja
+  sentence: Wageni wanakuja leo jioni.
+  sentenceTranslation: The guests are coming this evening.
+  acceptedAnswers:
+    - they come
+  explanation: Built from wa- (they), -na- (present) and kuja, from kuja. This short verb keeps ku-.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: work-study
+  cardType: recognition
+  prompt: anaandika
+  answer: he is writing
+  lemma: kuandika
+  target: anaandika
+  sentence: Juma anaandika barua kwa rafiki.
+  sentenceTranslation: Juma is writing a letter to a friend.
+  acceptedAnswers:
+    - he writes
+    - she is writing
+    - she writes
+  explanation: Built from a- (he or she), -na- (present) and andika, from kuandika.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: daily-routine
+  cardType: cloze
+  answer: tunacheza
+  prompt: Mimi na kaka ___ mpira.
+  hint: (we are playing)
+  lemma: kucheza
+  target: tunacheza
+  sentence: Mimi na kaka tunacheza mpira.
+  sentenceTranslation: My brother and I are playing football.
+  explanation: Built from tu- (we), -na- (present) and cheza, from kucheza.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: travel
+  cardType: recognition
+  prompt: nilifika
+  answer: I arrived
+  lemma: kufika
+  target: nilifika
+  sentence: Nilifika Dodoma jana usiku.
+  sentenceTranslation: I arrived in Dodoma last night.
+  explanation: Built from ni- (I), -li- (past) and fika, from kufika.
+  grammarTags:
+    - verb
+    - past
+- id: swahili-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: food-dining
+  cardType: production
+  answer: nilikula
+  prompt: I ate
+  lemma: kula
+  target: nilikula
+  sentence: Nilikula samaki jana jioni.
+  sentenceTranslation: I ate fish yesterday evening.
+  explanation: Built from ni- (I), -li- (past) and kula, from kula. Short verbs keep ku- after -li-.
+  grammarTags:
+    - verb
+    - past
+- id: swahili-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: travel
+  cardType: recognition
+  prompt: nitakuja
+  answer: I will come
+  target: nitakuja
+  sentence: Nitakuja nyumbani kwako kesho.
+  sentenceTranslation: I will come to your home tomorrow.
+  explanation: Built from ni- (I), -ta- (future) and kuja, from kuja. Short verbs keep ku- after -ta-.
+  grammarTags:
+    - verb
+    - future
+- id: swahili-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: travel
+  cardType: cloze
+  answer: tutasafiri
+  prompt: Mwezi ujao ___ kwenda Arusha.
+  hint: (we will travel)
+  lemma: kusafiri
+  target: tutasafiri
+  sentence: Mwezi ujao tutasafiri kwenda Arusha.
+  sentenceTranslation: Next month we will travel to Arusha.
+  explanation: Built from tu- (we), -ta- (future) and safiri, from kusafiri.
+  grammarTags:
+    - verb
+    - future
+- id: swahili-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: shopping
+  cardType: production
+  answer: nilinunua
+  prompt: I bought
+  lemma: kununua
+  target: nilinunua
+  sentence: Nilinunua viatu vipya jana.
+  sentenceTranslation: I bought new shoes yesterday.
+  explanation: Built from ni- (I), -li- (past) and nunua, from kununua.
+  grammarTags:
+    - verb
+    - past
+- id: swahili-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: travel
+  cardType: recognition
+  prompt: alikwenda
+  answer: he went
+  lemma: kwenda
+  target: alikwenda
+  sentence: Juma alikwenda Kenya mwaka jana.
+  sentenceTranslation: Juma went to Kenya last year.
+  acceptedAnswers:
+    - she went
+  explanation: Built from a- (he or she), -li- (past) and kwenda, from kwenda.
+  grammarTags:
+    - verb
+    - past
+- id: swahili-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: opinions
+  cardType: recognition
+  prompt: sipendi
+  answer: I do not like
+  lemma: kupenda
+  target: sipendi
+  sentence: Mimi sipendi chai bila sukari.
+  sentenceTranslation: I do not like tea without sugar.
+  acceptedAnswers:
+    - I don't like
+  explanation: Built from si- (I, negative) and pendi, from kupenda.
+  grammarTags:
+    - verb
+    - negative
+    - present
+- id: swahili-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: food-dining
+  cardType: cloze
+  answer: sitaki
+  prompt: Asante, ___ chakula zaidi.
+  hint: (I do not want)
+  lemma: kutaka
+  target: sitaki
+  sentence: Asante, sitaki chakula zaidi.
+  sentenceTranslation: Thanks, I do not want more food.
+  explanation: Built from si- (I, negative) and taki, from kutaka.
+  grammarTags:
+    - verb
+    - negative
+    - present
+- id: swahili-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: work-study
+  cardType: recognition
+  prompt: haelewi
+  answer: he does not understand
+  target: haelewi
+  sentence: Mtoto haelewi Kiingereza vizuri.
+  sentenceTranslation: The child does not understand English well.
+  acceptedAnswers:
+    - he doesn't understand
+    - she does not understand
+    - she doesn't understand
+  explanation: Built from ha- (he or she, negative) and elewi, from kuelewa.
+  grammarTags:
+    - verb
+    - negative
+    - present
+- id: swahili-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: health-help
+  cardType: production
+  answer: ninahitaji
+  prompt: I need
+  lemma: kuhitaji
+  target: ninahitaji
+  sentence: Ninahitaji kwenda hospitali sasa.
+  sentenceTranslation: I need to go to the hospital now.
+  acceptedAnswers:
+    - nahitaji
+  explanation: Built from ni- (I), -na- (present) and hitaji, from kuhitaji.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: health-help
+  cardType: recognition
+  prompt: subiri
+  answer: wait
+  lemma: kusubiri
+  target: subiri
+  sentence: Subiri hapa dakika tano.
+  sentenceTranslation: Wait here for five minutes.
+  explanation: A direct command to one person, from kusubiri. For several people say subirini.
+  grammarTags:
+    - verb
+    - imperative
+- id: swahili-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: travel
+  cardType: recognition
+  prompt: nenda
+  answer: go
+  target: nenda
+  sentence: Nenda sokoni ununue nyanya.
+  sentenceTranslation: Go to the market and buy tomatoes.
+  explanation: A direct command to one person, from kwenda. An irregular command. The plural is nendeni.
+  grammarTags:
+    - verb
+    - imperative
+- id: swahili-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: health-help
+  cardType: cloze
+  answer: njoo
+  prompt: ___ hapa haraka, tafadhali.
+  hint: (come, command)
+  lemma: kuja
+  target: njoo
+  sentence: Njoo hapa haraka, tafadhali.
+  sentenceTranslation: Come here quickly, please.
+  explanation: A direct command to one person, from kuja. An irregular command. The plural is njooni.
+  grammarTags:
+    - verb
+    - imperative
+- id: swahili-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: travel
+  cardType: production
+  answer: simama
+  prompt: stop
+  hint: (also stand up)
+  lemma: kusimama
+  target: simama
+  sentence: Simama hapa kwenye kona.
+  sentenceTranslation: Stop here at the corner.
+  explanation: A direct command to one person, from kusimama. Use shusha hapa to ask a driver to let you off.
+  grammarTags:
+    - verb
+    - imperative
+- id: swahili-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: daily-routine
+  cardType: recognition
+  prompt: keti
+  answer: sit
+  lemma: kuketi
+  target: keti
+  sentence: Karibu ndani, keti hapa.
+  sentenceTranslation: Welcome inside, sit here.
+  acceptedAnswers:
+    - sit down
+  explanation: A direct command to one person, from kuketi. Kaa is more common in casual speech and keti is more polite.
+  grammarTags:
+    - verb
+    - imperative
+- id: swahili-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: daily-routine
+  cardType: cloze
+  answer: funga
+  prompt: Tafadhali ___ dirisha, kuna baridi.
+  hint: (close, command)
+  lemma: kufunga
+  target: funga
+  sentence: Tafadhali funga dirisha, kuna baridi.
+  sentenceTranslation: Please close the window, it is cold.
+  explanation: A direct command to one person, from kufunga.
+  grammarTags:
+    - verb
+    - imperative
+- id: swahili-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: health-help
+  cardType: recognition
+  prompt: hatari
+  answer: danger
+  lemma: hatari
+  target: hatari
+  sentence: Hatari, usiende huko usiku!
+  sentenceTranslation: Danger, do not go there at night!
+  acceptedAnswers:
+    - dangerous
+  explanation: Common on warning signs. It works as a noun and as an adjective.
+  grammarTags:
+    - phrase
+- id: swahili-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: daily-routine
+  cardType: production
+  answer: fungua
+  prompt: open
+  hint: (command)
+  lemma: kufungua
+  target: fungua
+  sentence: Fungua kitabu chako, tafadhali.
+  sentenceTranslation: Open your book, please.
+  explanation: A direct command to one person, from kufungua. The -ua ending reverses kufunga, to close.
+  grammarTags:
+    - verb
+    - imperative
+- id: swahili-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: health-help
+  cardType: cloze
+  answer: polisi
+  prompt: Piga simu ___ sasa hivi!
+  hint: (police)
+  lemma: polisi
+  target: polisi
+  sentence: Piga simu polisi sasa hivi!
+  sentenceTranslation: Call the police right now!
+  explanation: N class noun (9/10) that takes animate agreement. Singular and plural look the same, so compare polisi huyu (one) with polisi hawa (several).
+  grammarTags:
+    - noun
+    - class-5-6
+    - animate
+- id: swahili-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: health-help
+  cardType: recognition
+  prompt: nimepotea
+  answer: I am lost
+  lemma: kupotea
+  target: nimepotea
+  sentence: Samahani, nimepotea, nisaidie tafadhali.
+  sentenceTranslation: Excuse me, I am lost, please help me.
+  acceptedAnswers:
+    - I have got lost
+  explanation: The -me- tense shows a completed change that still matters now.
+  grammarTags:
+    - phrase
+- id: swahili-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: travel
+  cardType: recognition
+  prompt: ndege
+  answer: airplane
+  lemma: ndege
+  target: ndege
+  sentence: Ndege ya Zanzibar inaondoka mchana.
+  sentenceTranslation: The Zanzibar plane leaves at midday.
+  acceptedAnswers:
+    - bird
+    - plane
+  explanation: N class noun (9/10). Singular and plural look the same, so compare ndege hii (one) with ndege hizi (several). When it means bird it takes animate agreement, ndege huyu.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: health-help
+  cardType: production
+  answer: jicho
+  prompt: eye
+  lemma: jicho
+  target: jicho
+  sentence: Jicho langu la kulia linauma.
+  sentenceTranslation: My right eye hurts.
+  explanation: JI-MA class noun (5/6). Say jicho hili for one and macho haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: health-help
+  cardType: recognition
+  prompt: mkono
+  answer: hand
+  lemma: mkono
+  target: mkono
+  sentence: Nawa mkono kabla ya kula.
+  sentenceTranslation: Wash your hand before eating.
+  acceptedAnswers:
+    - arm
+  explanation: M-MI class noun (3/4). Say mkono huu for one and mikono hii for more.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: travel
+  cardType: cloze
+  answer: teksi
+  prompt: Tunahitaji ___ kwenda mjini.
+  hint: (taxi)
+  lemma: teksi
+  target: teksi
+  sentence: Tunahitaji teksi kwenda mjini.
+  sentenceTranslation: We need a taxi to go to town.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare teksi hii (one) with teksi hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: health-help
+  cardType: cloze
+  answer: mguu
+  prompt: ___ wangu unauma sana leo.
+  hint: (leg, foot)
+  lemma: mguu
+  target: mguu
+  sentence: Mguu wangu unauma sana leo.
+  sentenceTranslation: My leg hurts a lot today.
+  explanation: M-MI class noun (3/4). Say mguu huu for one and miguu hii for more.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: health-help
+  cardType: recognition
+  prompt: jino
+  answer: tooth
+  lemma: jino
+  target: jino
+  sentence: Jino la mtoto limetoka.
+  sentenceTranslation: The child's tooth has come out.
+  explanation: JI-MA class noun (5/6). Say jino hili for one and meno haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: travel
+  cardType: recognition
+  prompt: mji
+  answer: town
+  lemma: mji
+  target: mji
+  sentence: Mji wa Moshi ni mzuri.
+  sentenceTranslation: The town of Moshi is nice.
+  acceptedAnswers:
+    - city
+  explanation: M-MI class noun (3/4). Say mji huu for one and miji hii for more.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: health-help
+  cardType: production
+  answer: homa
+  prompt: fever
+  lemma: homa
+  target: homa
+  sentence: Mtoto ana homa kali leo.
+  sentenceTranslation: The child has a high fever today.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare homa hii (one) with homa hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: travel
+  cardType: production
+  answer: nchi
+  prompt: country
+  lemma: nchi
+  target: nchi
+  sentence: Tanzania ni nchi kubwa.
+  sentenceTranslation: Tanzania is a big country.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare nchi hii (one) with nchi hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: travel
+  cardType: recognition
+  prompt: bahari
+  answer: sea
+  lemma: bahari
+  target: bahari
+  sentence: Watoto wanaogelea katika bahari.
+  sentenceTranslation: The children are swimming in the sea.
+  acceptedAnswers:
+    - ocean
+  explanation: N class noun (9/10). Singular and plural look the same, so compare bahari hii (one) with bahari hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: work-study
+  cardType: recognition
+  prompt: kalamu
+  answer: pen
+  lemma: kalamu
+  target: kalamu
+  sentence: Naomba kalamu yako kidogo.
+  sentenceTranslation: May I borrow your pen for a moment.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare kalamu hii (one) with kalamu hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: travel
+  cardType: cloze
+  answer: mlima
+  prompt: Kilimanjaro ni ___ mrefu sana.
+  hint: (mountain)
+  lemma: mlima
+  target: mlima
+  sentence: Kilimanjaro ni mlima mrefu sana.
+  sentenceTranslation: Kilimanjaro is a very tall mountain.
+  explanation: M-MI class noun (3/4). Say mlima huu for one and milima hii for more.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: travel
+  cardType: recognition
+  prompt: njia
+  answer: way
+  lemma: njia
+  target: njia
+  sentence: Njia ya kwenda stendi ni ipi?
+  sentenceTranslation: Which is the way to the bus station?
+  acceptedAnswers:
+    - path
+    - road
+  explanation: N class noun (9/10). Singular and plural look the same, so compare njia hii (one) with njia hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: work-study
+  cardType: cloze
+  answer: karatasi
+  prompt: Andika jina lako kwenye ___.
+  hint: (paper)
+  lemma: karatasi
+  target: karatasi
+  sentence: Andika jina lako kwenye karatasi.
+  sentenceTranslation: Write your name on the paper.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare karatasi hii (one) with karatasi hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: work-study
+  cardType: cloze
+  answer: swali
+  prompt: Nina ___ kuhusu kazi hii.
+  hint: (question)
+  lemma: swali
+  target: swali
+  sentence: Nina swali kuhusu kazi hii.
+  sentenceTranslation: I have a question about this work.
+  explanation: JI-MA class noun (5/6). Say swali hili for one and maswali haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: daily-routine
+  cardType: cloze
+  answer: familia
+  prompt: ___ yangu ni kubwa sana.
+  hint: (family)
+  lemma: familia
+  target: familia
+  sentence: Familia yangu ni kubwa sana.
+  sentenceTranslation: My family is very big.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare familia hii (one) with familia hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: work-study
+  cardType: recognition
+  prompt: jibu
+  answer: answer
+  lemma: jibu
+  target: jibu
+  sentence: Jibu lako ni sahihi.
+  sentenceTranslation: Your answer is correct.
+  acceptedAnswers:
+    - reply
+  explanation: JI-MA class noun (5/6). Say jibu hili for one and majibu haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: work-study
+  cardType: cloze
+  answer: neno
+  prompt: Sijui ___ hili kwa Kiswahili.
+  hint: (word)
+  lemma: neno
+  target: neno
+  sentence: Sijui neno hili kwa Kiswahili.
+  sentenceTranslation: I do not know this word in Swahili.
+  explanation: JI-MA class noun (5/6). Say neno hili for one and maneno haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: daily-routine
+  cardType: recognition
+  prompt: mke
+  answer: wife
+  lemma: mke
+  target: mke
+  sentence: Mke wake ni muuguzi.
+  sentenceTranslation: His wife is a nurse.
+  explanation: M-WA class noun (1/2). Say mke huyu for one and wake hawa for more.
+  grammarTags:
+    - noun
+    - class-1-2
+- id: swahili-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: work-study
+  cardType: recognition
+  prompt: lugha
+  answer: language
+  lemma: lugha
+  target: lugha
+  sentence: Kiswahili ni lugha rahisi.
+  sentenceTranslation: Swahili is an easy language.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare lugha hii (one) with lugha hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: work-study
+  cardType: production
+  answer: Kiingereza
+  prompt: English
+  hint: (language)
+  lemma: Kiingereza
+  target: Kiingereza
+  sentence: Je, unazungumza Kiingereza kidogo?
+  sentenceTranslation: Do you speak a little English?
+  explanation: KI-VI class noun (7/8). With the word for this it becomes Kiingereza hiki. Language names take the prefix ki-.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: daily-routine
+  cardType: production
+  answer: mume
+  prompt: husband
+  lemma: mume
+  target: mume
+  sentence: Mume wangu anafanya kazi benki.
+  sentenceTranslation: My husband works at a bank.
+  explanation: M-WA class noun (1/2). Say mume huyu for one and waume hawa for more.
+  grammarTags:
+    - noun
+    - class-1-2
+- id: swahili-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: work-study
+  cardType: production
+  answer: Kiswahili
+  prompt: Swahili
+  hint: (language)
+  lemma: Kiswahili
+  target: Kiswahili
+  sentence: Watu wengi wanazungumza Kiswahili hapa.
+  sentenceTranslation: Many people speak Swahili here.
+  explanation: KI-VI class noun (7/8). With the word for this it becomes Kiswahili hiki. Language names take the prefix ki-.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: greetings
+  cardType: recognition
+  prompt: mgeni
+  answer: guest
+  lemma: mgeni
+  target: mgeni
+  sentence: Mgeni wetu anatoka Kenya.
+  sentenceTranslation: Our guest comes from Kenya.
+  acceptedAnswers:
+    - visitor
+    - stranger
+  explanation: M-WA class noun (1/2). Say mgeni huyu for one and wageni hawa for more.
+  grammarTags:
+    - noun
+    - class-1-2
+- id: swahili-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: daily-routine
+  cardType: cloze
+  answer: mwanamke
+  prompt: Yule ___ ni mwalimu wangu.
+  hint: (woman)
+  lemma: mwanamke
+  target: mwanamke
+  sentence: Yule mwanamke ni mwalimu wangu.
+  sentenceTranslation: That woman is my teacher.
+  explanation: M-WA class noun (1/2). Say mwanamke huyu for one and wanawake hawa for more.
+  grammarTags:
+    - noun
+    - class-1-2
+- id: swahili-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: daily-routine
+  cardType: recognition
+  prompt: mwanamume
+  answer: man
+  lemma: mwanamume
+  target: mwanamume
+  sentence: Yule mwanamume anauza magazeti.
+  sentenceTranslation: That man sells newspapers.
+  explanation: M-WA class noun (1/2). Say mwanamume huyu for one and wanaume hawa for more.
+  grammarTags:
+    - noun
+    - class-1-2
+- id: swahili-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: opinions
+  cardType: recognition
+  prompt: rangi
+  answer: colour
+  lemma: rangi
+  target: rangi
+  sentence: Unapenda rangi gani zaidi?
+  sentenceTranslation: Which colour do you like more?
+  acceptedAnswers:
+    - color
+    - paint
+  explanation: N class noun (9/10). Singular and plural look the same, so compare rangi hii (one) with rangi hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: daily-routine
+  cardType: production
+  answer: babu
+  prompt: grandfather
+  lemma: babu
+  target: babu
+  sentence: Babu yangu ana miaka themanini.
+  sentenceTranslation: My grandfather is eighty years old.
+  explanation: N class noun (9/10) that takes animate agreement. Singular and plural look the same, so compare babu huyu (one) with babu hawa (several).
+  grammarTags:
+    - noun
+    - class-9-10
+    - animate
+- id: swahili-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: daily-routine
+  cardType: recognition
+  prompt: bibi
+  answer: grandmother
+  lemma: bibi
+  target: bibi
+  sentence: Bibi anapenda kusimulia hadithi.
+  sentenceTranslation: Grandmother likes telling stories.
+  acceptedAnswers:
+    - lady
+  explanation: N class noun (9/10) that takes animate agreement. Singular and plural look the same, so compare bibi huyu (one) with bibi hawa (several).
+  grammarTags:
+    - noun
+    - class-9-10
+    - animate
+- id: swahili-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: opinions
+  cardType: cloze
+  answer: nyeupe
+  prompt: Alivaa nguo ___ jana.
+  hint: (white, class 9 noun)
+  lemma: -eupe
+  target: nyeupe
+  sentence: Alivaa nguo nyeupe jana.
+  sentenceTranslation: She wore white clothes yesterday.
+  explanation: The adjective stem -eupe, shown here in the form that goes with nguo.
+  grammarTags:
+    - adjective
+    - class-9
+- id: swahili-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: daily-routine
+  cardType: cloze
+  answer: paka
+  prompt: ___ wetu analala kwenye kiti.
+  hint: (cat)
+  lemma: paka
+  target: paka
+  sentence: Paka wetu analala kwenye kiti.
+  sentenceTranslation: Our cat sleeps on the chair.
+  explanation: N class noun (9/10) that takes animate agreement. Singular and plural look the same, so compare paka huyu (one) with paka hawa (several).
+  grammarTags:
+    - noun
+    - class-9-10
+    - animate
+- id: swahili-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: daily-routine
+  cardType: recognition
+  prompt: mbwa
+  answer: dog
+  lemma: mbwa
+  target: mbwa
+  sentence: Mbwa wa jirani ni mkali.
+  sentenceTranslation: The neighbour's dog is fierce.
+  explanation: N class noun (9/10) that takes animate agreement. Singular and plural look the same, so compare mbwa huyu (one) with mbwa hawa (several).
+  grammarTags:
+    - noun
+    - class-9-10
+    - animate
+- id: swahili-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: opinions
+  cardType: recognition
+  prompt: nyeusi
+  answer: black
+  lemma: -eusi
+  target: nyeusi
+  sentence: Naomba kalamu nyeusi, tafadhali.
+  sentenceTranslation: May I have a black pen, please.
+  explanation: The adjective stem -eusi, shown here in the form that goes with kalamu.
+  grammarTags:
+    - adjective
+    - class-9
+- id: swahili-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: cloze
+  answer: umeme
+  prompt: Leo hakuna ___ nyumbani.
+  hint: (electricity)
+  lemma: umeme
+  target: umeme
+  sentence: Leo hakuna umeme nyumbani.
+  sentenceTranslation: Today there is no electricity at home.
+  explanation: U class noun (14). With the word for this it becomes umeme huu.
+  grammarTags:
+    - noun
+    - class-14
+- id: swahili-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: daily-routine
+  cardType: recognition
+  prompt: mvua
+  answer: rain
+  lemma: mvua
+  target: mvua
+  sentence: Mvua inanyesha sana leo.
+  sentenceTranslation: It is raining heavily today.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare mvua hii (one) with mvua hizi (several). Swahili says the rain falls, mvua inanyesha.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: opinions
+  cardType: cloze
+  answer: nyekundu
+  prompt: Nyanya ___ ni tamu zaidi.
+  hint: (red)
+  lemma: -ekundu
+  target: nyekundu
+  sentence: Nyanya nyekundu ni tamu zaidi.
+  sentenceTranslation: Red tomatoes are sweeter.
+  explanation: The adjective stem -ekundu, shown here in the form that goes with nyanya.
+  grammarTags:
+    - adjective
+    - class-9
+- id: swahili-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: daily-routine
+  cardType: cloze
+  answer: jua
+  prompt: Leo ___ ni kali sana.
+  hint: (sun)
+  lemma: jua
+  target: jua
+  sentence: Leo jua ni kali sana.
+  sentenceTranslation: Today the sun is very strong.
+  explanation: JI-MA class noun (5/6). With the word for this it becomes jua hili.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: opinions
+  cardType: recognition
+  prompt: kitamu
+  answer: tasty
+  lemma: -tamu
+  target: kitamu
+  sentence: Asante, chakula ni kitamu sana.
+  sentenceTranslation: Thank you, the food is very tasty.
+  acceptedAnswers:
+    - sweet
+    - delicious
+  explanation: The adjective stem -tamu, shown here in the form that goes with chakula.
+  grammarTags:
+    - adjective
+    - class-7
+- id: swahili-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: opinions
+  cardType: production
+  answer: kizuri
+  prompt: good
+  hint: (class 7 noun)
+  lemma: -zuri
+  target: kizuri
+  sentence: Hiki ni kitabu kizuri sana.
+  sentenceTranslation: This is a very good book.
+  explanation: The adjective stem -zuri, shown here in the form that goes with kitabu.
+  grammarTags:
+    - adjective
+    - class-7
+- id: swahili-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: greetings
+  cardType: recognition
+  prompt: sisi
+  answer: we
+  lemma: sisi
+  target: sisi
+  sentence: Sisi ni wanafunzi wa Kiswahili.
+  sentenceTranslation: We are students of Swahili.
+  acceptedAnswers:
+    - us
+  explanation: Used for emphasis. The verb prefix for we is tu-.
+  grammarTags:
+    - pronoun
+- id: swahili-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: opinions
+  cardType: recognition
+  prompt: mrefu
+  answer: tall
+  lemma: -refu
+  target: mrefu
+  sentence: Kaka yangu ni mtu mrefu.
+  sentenceTranslation: My brother is a tall person.
+  acceptedAnswers:
+    - long
+  explanation: The adjective stem -refu, shown here in the form that goes with mtu.
+  grammarTags:
+    - adjective
+    - class-1
+- id: swahili-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: opinions
+  cardType: cloze
+  answer: mfupi
+  prompt: Dada yangu ni ___ kuliko mimi.
+  hint: (short)
+  lemma: -fupi
+  target: mfupi
+  sentence: Dada yangu ni mfupi kuliko mimi.
+  sentenceTranslation: My sister is shorter than me.
+  explanation: The adjective stem -fupi, shown here in the animate form that goes with dada.
+  grammarTags:
+    - adjective
+    - class-1
+- id: swahili-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: greetings
+  cardType: production
+  answer: wao
+  prompt: they
+  hint: (people)
+  lemma: wao
+  target: wao
+  sentence: Wao ni marafiki wa Juma.
+  sentenceTranslation: They are Juma's friends.
+  explanation: Refers to people and animals only.
+  grammarTags:
+    - pronoun
+- id: swahili-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: greetings
+  cardType: recognition
+  prompt: ninyi
+  answer: you all
+  lemma: ninyi
+  target: ninyi
+  sentence: Ninyi ni wageni wetu leo.
+  sentenceTranslation: You are our guests today.
+  acceptedAnswers:
+    - you
+    - you (plural)
+  explanation: The plural of wewe. Nyinyi is a common spelling too.
+  grammarTags:
+    - pronoun
+- id: swahili-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: connectors
+  cardType: recognition
+  prompt: yangu
+  answer: my
+  lemma: -angu
+  target: yangu
+  sentence: Hii ni simu yangu mpya.
+  sentenceTranslation: This is my new phone.
+  acceptedAnswers:
+    - mine
+  explanation: The stem -angu takes y- with class 9 nouns such as simu.
+  grammarTags:
+    - pronoun
+- id: swahili-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: connectors
+  cardType: cloze
+  answer: yako
+  prompt: Je, hii ni kahawa ___?
+  hint: (your, class 9 item)
+  lemma: -ako
+  target: yako
+  sentence: Je, hii ni kahawa yako?
+  sentenceTranslation: Is this your coffee?
+  explanation: The stem -ako takes y- with class 9 nouns such as kahawa.
+  grammarTags:
+    - pronoun
+- id: swahili-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: time-numbers
+  cardType: recognition
+  prompt: mia moja
+  answer: one hundred
+  lemma: mia moja
+  target: mia moja
+  sentence: Kitabu kina kurasa mia moja.
+  sentenceTranslation: The book has one hundred pages.
+  acceptedAnswers:
+    - a hundred
+  explanation: Mia is hundred and the multiplier follows it.
+  grammarTags:
+    - number
+- id: swahili-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: connectors
+  cardType: production
+  answer: hiki
+  prompt: this
+  hint: (class 7 item)
+  lemma: hiki
+  target: hiki
+  sentence: Kiti hiki ni changu.
+  sentenceTranslation: This chair is mine.
+  explanation: This changes with noun class. Compare hiki for kiti, huyu for mtu and hii for nyumba.
+  grammarTags:
+    - pronoun
+- id: swahili-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: connectors
+  cardType: recognition
+  prompt: huyu
+  answer: this person
+  lemma: huyu
+  target: huyu
+  sentence: Mtoto huyu ni wa nani?
+  sentenceTranslation: Whose child is this?
+  acceptedAnswers:
+    - this
+    - this one
+  explanation: This for one person or animal. The plural is hawa.
+  grammarTags:
+    - pronoun
+- id: swahili-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: time-numbers
+  cardType: production
+  answer: elfu moja
+  prompt: one thousand
+  lemma: elfu moja
+  target: elfu moja
+  sentence: Maji haya ni shilingi elfu moja.
+  sentenceTranslation: This water is one thousand shillings.
+  explanation: Elfu is thousand and the multiplier follows it.
+  grammarTags:
+    - number
+- id: swahili-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: connectors
+  cardType: cloze
+  answer: kwenye
+  prompt: Vitabu viko ___ meza kubwa.
+  hint: (general location word for on, at, in)
+  lemma: kwenye
+  target: kwenye
+  sentence: Vitabu viko kwenye meza kubwa.
+  sentenceTranslation: The books are on the big table.
+  explanation: A flexible location word that covers on, in and at.
+  grammarTags:
+    - preposition
+  acceptedAnswers:
+    - katika
+- id: swahili-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: connectors
+  cardType: recognition
+  prompt: ndani ya
+  answer: inside
+  lemma: ndani ya
+  target: ndani ya
+  sentence: Funguo ziko ndani ya gari.
+  sentenceTranslation: The keys are inside the car.
+  acceptedAnswers:
+    - in
+  explanation: Always keep ya before the noun.
+  grammarTags:
+    - preposition
+- id: swahili-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: time-numbers
+  cardType: recognition
+  prompt: ishirini
+  answer: twenty
+  lemma: ishirini
+  target: ishirini
+  sentence: Nina miaka ishirini na mitano.
+  sentenceTranslation: I am twenty five years old.
+  explanation: The tens are borrowed from Arabic and never take class prefixes.
+  grammarTags:
+    - number
+- id: swahili-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: connectors
+  cardType: production
+  answer: juu ya
+  prompt: on top of
+  lemma: juu ya
+  target: juu ya
+  sentence: Paka yuko juu ya kabati.
+  sentenceTranslation: The cat is on top of the cupboard.
+  explanation: Also means about when you discuss a topic.
+  grammarTags:
+    - preposition
+- id: swahili-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: connectors
+  cardType: recognition
+  prompt: chini ya
+  answer: under
+  lemma: chini ya
+  target: chini ya
+  sentence: Mbwa analala chini ya meza.
+  sentenceTranslation: The dog is sleeping under the table.
+  acceptedAnswers:
+    - below
+    - beneath
+  explanation: The opposite of juu ya.
+  grammarTags:
+    - preposition
+- id: swahili-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: time-numbers
+  cardType: cloze
+  answer: hamsini
+  prompt: Safari ni kilomita ___ tu.
+  hint: (fifty)
+  lemma: hamsini
+  target: hamsini
+  sentence: Safari ni kilomita hamsini tu.
+  sentenceTranslation: The trip is only fifty kilometres.
+  explanation: Tens from twenty to ninety never change form.
+  grammarTags:
+    - number
+- id: swahili-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: connectors
+  cardType: cloze
+  answer: bila
+  prompt: Ninakunywa kahawa ___ maziwa.
+  hint: (without)
+  lemma: bila
+  target: bila
+  sentence: Ninakunywa kahawa bila maziwa.
+  sentenceTranslation: I drink coffee without milk.
+  explanation: Place it straight before the noun.
+  grammarTags:
+    - preposition
+- id: swahili-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: connectors
+  cardType: recognition
+  prompt: kwa
+  answer: by
+  lemma: kwa
+  target: kwa
+  sentence: Tunasafiri kwa basi kwenda Tanga.
+  sentenceTranslation: We are travelling by bus to Tanga.
+  acceptedAnswers:
+    - for
+    - with
+    - to
+  explanation: A flexible word for means of transport, purpose and direction to people.
+  grammarTags:
+    - preposition
+- id: swahili-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: time-numbers
+  cardType: recognition
+  prompt: saa moja asubuhi
+  answer: seven in the morning
+  lemma: saa moja
+  target: saa moja asubuhi
+  sentence: Ninaanza kazi saa moja asubuhi.
+  sentenceTranslation: I start work at seven in the morning.
+  acceptedAnswers:
+    - seven o'clock in the morning
+    - 7 am
+  explanation: Swahili counts hours from six, so add six to the spoken number.
+  grammarTags:
+    - phrase
+- id: swahili-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: connectors
+  cardType: production
+  answer: baada ya
+  prompt: after
+  lemma: baada ya
+  target: baada ya
+  sentence: Tutaonana baada ya kazi.
+  sentenceTranslation: We will see each other after work.
+  explanation: Follow it with a noun or an infinitive.
+  grammarTags:
+    - preposition
+- id: swahili-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: connectors
+  cardType: recognition
+  prompt: kabla ya
+  answer: before
+  lemma: kabla ya
+  target: kabla ya
+  sentence: Nawa mikono kabla ya kula.
+  sentenceTranslation: Wash your hands before eating.
+  explanation: Follow it with a noun or an infinitive.
+  grammarTags:
+    - preposition
+- id: swahili-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: time-numbers
+  cardType: cloze
+  answer: saa sita mchana
+  prompt: Tunakula chakula ___.
+  hint: (twelve noon, sixth hour of the day)
+  lemma: saa sita
+  target: saa sita mchana
+  sentence: Tunakula chakula saa sita mchana.
+  sentenceTranslation: We eat at twelve noon.
+  explanation: Subtract six from the English hour to get the Swahili hour.
+  grammarTags:
+    - phrase
+- id: swahili-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: connectors
+  cardType: cloze
+  answer: kila
+  prompt: Ninasoma kitabu ___ usiku.
+  hint: (every)
+  lemma: kila
+  target: kila
+  sentence: Ninasoma kitabu kila usiku.
+  sentenceTranslation: I read a book every night.
+  explanation: Always comes before a singular noun, unlike most Swahili modifiers.
+  grammarTags:
+    - adverb
+- id: swahili-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: time-numbers
+  cardType: production
+  answer: nusu
+  prompt: half
+  lemma: nusu
+  target: nusu
+  sentence: Sasa ni saa mbili na nusu.
+  sentenceTranslation: It is now half past eight.
+  explanation: Na nusu after the hour means half past.
+  grammarTags:
+    - phrase
+- id: swahili-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: time-numbers
+  cardType: recognition
+  prompt: robo
+  answer: quarter
+  lemma: robo
+  target: robo
+  sentence: Basi linafika saa tatu na robo.
+  sentenceTranslation: The bus arrives at quarter past nine.
+  acceptedAnswers:
+    - a quarter
+  explanation: Na robo is quarter past and kasorobo is quarter to.
+  grammarTags:
+    - phrase
+- id: swahili-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: food-dining
+  cardType: recognition
+  prompt: mboga
+  answer: vegetable
+  lemma: mboga
+  target: mboga
+  sentence: Mboga za majani ni nzuri kwa afya.
+  sentenceTranslation: Leafy vegetables are good for health.
+  acceptedAnswers:
+    - vegetables
+    - greens
+  explanation: N class noun (9/10). Singular and plural look the same, so compare mboga hii (one) with mboga hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: food-dining
+  cardType: cloze
+  answer: tunda
+  prompt: Embe ni ___ tamu sana.
+  hint: (fruit)
+  lemma: tunda
+  target: tunda
+  sentence: Embe ni tunda tamu sana.
+  sentenceTranslation: A mango is a very sweet fruit.
+  explanation: JI-MA class noun (5/6). Say tunda hili for one and matunda haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: daily-routine
+  cardType: recognition
+  prompt: maisha
+  answer: life
+  lemma: maisha
+  target: maisha
+  sentence: Maisha ya kijijini ni mazuri.
+  sentenceTranslation: Village life is good.
+  explanation: A class 6 noun that is always plural in form. Say maisha haya.
+  grammarTags:
+    - noun
+    - class-6
+- id: swahili-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: food-dining
+  cardType: recognition
+  prompt: sahani
+  answer: plate
+  lemma: sahani
+  target: sahani
+  sentence: Naomba sahani moja ya wali.
+  sentenceTranslation: May I have one plate of rice.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare sahani hii (one) with sahani hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: food-dining
+  cardType: production
+  answer: kijiko
+  prompt: spoon
+  lemma: kijiko
+  target: kijiko
+  sentence: Naomba kijiko kwa ajili ya supu.
+  sentenceTranslation: May I have a spoon for the soup.
+  explanation: KI-VI class noun (7/8). Say kijiko hiki for one and vijiko hivi for more.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: work-study
+  cardType: cloze
+  answer: kompyuta
+  prompt: Ninatumia ___ mpya kazini.
+  hint: (computer)
+  lemma: kompyuta
+  target: kompyuta
+  sentence: Ninatumia kompyuta mpya kazini.
+  sentenceTranslation: I use a new computer at work.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare kompyuta hii (one) with kompyuta hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: food-dining
+  cardType: recognition
+  prompt: kisu
+  answer: knife
+  lemma: kisu
+  target: kisu
+  sentence: Kisu hiki ni kikali sana.
+  sentenceTranslation: This knife is very sharp.
+  explanation: KI-VI class noun (7/8). Say kisu hiki for one and visu hivi for more.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: food-dining
+  cardType: cloze
+  answer: kikombe
+  prompt: Nataka ___ kimoja cha chai.
+  hint: (cup)
+  lemma: kikombe
+  target: kikombe
+  sentence: Nataka kikombe kimoja cha chai.
+  sentenceTranslation: I want one cup of tea.
+  explanation: KI-VI class noun (7/8). Say kikombe hiki for one and vikombe hivi for more.
+  grammarTags:
+    - noun
+    - class-7-8
+- id: swahili-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: work-study
+  cardType: recognition
+  prompt: ofisi
+  answer: office
+  lemma: ofisi
+  target: ofisi
+  sentence: Ofisi yetu iko karibu na benki.
+  sentenceTranslation: Our office is near the bank.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare ofisi hii (one) with ofisi hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: food-dining
+  cardType: recognition
+  prompt: bia
+  answer: beer
+  lemma: bia
+  target: bia
+  sentence: Naomba bia baridi moja.
+  sentenceTranslation: One cold beer, please.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare bia hii (one) with bia hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: food-dining
+  cardType: production
+  answer: bili
+  prompt: bill
+  lemma: bili
+  target: bili
+  sentence: Dada, naomba bili tafadhali.
+  sentenceTranslation: Sister, the bill please.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare bili hii (one) with bili hizi (several). In small eateries people simply ask shilingi ngapi.
+  grammarTags:
+    - noun
+    - class-9-10
+  acceptedAnswers:
+    - hesabu
+- id: swahili-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: shopping
+  cardType: recognition
+  prompt: benki
+  answer: bank
+  lemma: benki
+  target: benki
+  sentence: Benki inafunguliwa saa tatu asubuhi.
+  sentenceTranslation: The bank opens at nine in the morning.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare benki hii (one) with benki hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: travel
+  cardType: cloze
+  answer: pikipiki
+  prompt: Kaka anaendesha ___ kwenda kazini.
+  hint: (motorcycle)
+  lemma: pikipiki
+  target: pikipiki
+  sentence: Kaka anaendesha pikipiki kwenda kazini.
+  sentenceTranslation: My brother rides a motorcycle to work.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare pikipiki hii (one) with pikipiki hizi (several). Motorcycle taxis are called bodaboda.
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: travel
+  cardType: recognition
+  prompt: baiskeli
+  answer: bicycle
+  lemma: baiskeli
+  target: baiskeli
+  sentence: Mtoto wake ana baiskeli mpya.
+  sentenceTranslation: Her child has a new bicycle.
+  acceptedAnswers:
+    - bike
+  explanation: N class noun (9/10). Singular and plural look the same, so compare baiskeli hii (one) with baiskeli hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: daily-routine
+  cardType: cloze
+  answer: picha
+  prompt: Hii ni ___ ya familia yetu.
+  hint: (picture, photo)
+  lemma: picha
+  target: picha
+  sentence: Hii ni picha ya familia yetu.
+  sentenceTranslation: This is a picture of our family.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare picha hii (one) with picha hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: travel
+  cardType: cloze
+  answer: ramani
+  prompt: Je, una ___ ya mji huu?
+  hint: (map)
+  lemma: ramani
+  target: ramani
+  sentence: Je, una ramani ya mji huu?
+  sentenceTranslation: Do you have a map of this town?
+  explanation: N class noun (9/10). Singular and plural look the same, so compare ramani hii (one) with ramani hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: daily-routine
+  cardType: recognition
+  prompt: mti
+  answer: tree
+  lemma: mti
+  target: mti
+  sentence: Kuna mti mkubwa mbele ya nyumba.
+  sentenceTranslation: There is a big tree in front of the house.
+  explanation: M-MI class noun (3/4). Say mti huu for one and miti hii for more.
+  grammarTags:
+    - noun
+    - class-3-4
+- id: swahili-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: shopping
+  cardType: cloze
+  answer: kofia
+  prompt: Ninataka kununua ___ nyeusi.
+  hint: (hat)
+  lemma: kofia
+  target: kofia
+  sentence: Ninataka kununua kofia nyeusi.
+  sentenceTranslation: I want to buy a black hat.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare kofia hii (one) with kofia hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: daily-routine
+  cardType: cloze
+  answer: jirani
+  prompt: Huyu ni ___ yangu mpya.
+  hint: (neighbour)
+  lemma: jirani
+  target: jirani
+  sentence: Huyu ni jirani yangu mpya.
+  sentenceTranslation: This is my new neighbour.
+  explanation: A class 9/6 noun that takes animate agreement. Say jirani huyu for one and majirani hawa for more.
+  grammarTags:
+    - noun
+    - class-9-10
+    - animate
+- id: swahili-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: work-study
+  cardType: recognition
+  prompt: ninafundisha
+  answer: I teach
+  lemma: kufundisha
+  target: ninafundisha
+  sentence: Ninafundisha Kiingereza shuleni Arusha.
+  sentenceTranslation: I teach English at a school in Arusha.
+  acceptedAnswers:
+    - I am teaching
+  explanation: Built from ni- (I), -na- (present) and fundisha, from kufundisha. The -isha ending adds the idea of causing someone to learn.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: daily-routine
+  cardType: cloze
+  answer: ninasikia
+  prompt: ___ muziki kutoka kwa jirani.
+  hint: (I hear)
+  lemma: kusikia
+  target: ninasikia
+  sentence: Ninasikia muziki kutoka kwa jirani.
+  sentenceTranslation: I hear music from the neighbour's place.
+  acceptedAnswers:
+    - nasikia
+  explanation: Built from ni- (I), -na- (present) and sikia, from kusikia.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: daily-routine
+  cardType: cloze
+  answer: ninaona
+  prompt: ___ ndege juu ya mti.
+  hint: (I see)
+  lemma: kuona
+  target: ninaona
+  sentence: Ninaona ndege juu ya mti.
+  sentenceTranslation: I see a bird on top of the tree.
+  acceptedAnswers:
+    - naona
+  explanation: Built from ni- (I), -na- (present) and ona, from kuona.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: shopping
+  cardType: recognition
+  prompt: ninatafuta
+  answer: I am looking for
+  lemma: kutafuta
+  target: ninatafuta
+  sentence: Ninatafuta duka la vitabu.
+  sentenceTranslation: I am looking for a bookshop.
+  acceptedAnswers:
+    - I am searching for
+  explanation: Built from ni- (I), -na- (present) and tafuta, from kutafuta. The verb already includes the idea of for, so no extra word is needed.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: shopping
+  cardType: cloze
+  answer: ninalipa
+  prompt: Leo ___ kwa pesa taslimu.
+  hint: (I am paying)
+  lemma: kulipa
+  target: ninalipa
+  sentence: Leo ninalipa kwa pesa taslimu.
+  sentenceTranslation: Today I am paying in cash.
+  acceptedAnswers:
+    - nalipa
+  explanation: Built from ni- (I), -na- (present) and lipa, from kulipa.
+  grammarTags:
+    - verb
+    - present
+- id: swahili-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: health-help
+  cardType: cloze
+  answer: sikio
+  prompt: Mtoto ana maumivu kwenye ___.
+  hint: (ear)
+  lemma: sikio
+  target: sikio
+  sentence: Mtoto ana maumivu kwenye sikio.
+  sentenceTranslation: The child has pain in the ear.
+  explanation: JI-MA class noun (5/6). Say sikio hili for one and masikio haya for more.
+  grammarTags:
+    - noun
+    - class-5-6
+- id: swahili-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: food-dining
+  cardType: cloze
+  answer: juisi
+  prompt: Naomba ___ ya chungwa, tafadhali.
+  hint: (juice)
+  lemma: juisi
+  target: juisi
+  sentence: Naomba juisi ya chungwa, tafadhali.
+  sentenceTranslation: Orange juice, please.
+  explanation: N class noun (9/10). Singular and plural look the same, so compare juisi hii (one) with juisi hizi (several).
+  grammarTags:
+    - noun
+    - class-9-10
+- id: swahili-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: daily-routine
+  cardType: cloze
+  answer: uso
+  prompt: Ninanawa ___ kila asubuhi.
+  hint: (face)
+  lemma: uso
+  target: uso
+  sentence: Ninanawa uso kila asubuhi.
+  sentenceTranslation: I wash my face every morning.
+  explanation: U class noun (11/10). Say uso huu for one and nyuso hizi for more.
+  grammarTags:
+    - noun
+    - class-11-10

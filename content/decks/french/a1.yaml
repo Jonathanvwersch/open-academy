@@ -1,0 +1,5150 @@
+- id: french-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: bonjour
+  answer: hello
+  explanation: Say it every time you enter a shop or start talking to someone.
+  lemma: bonjour
+  target: bonjour
+  sentence: Bonjour, je voudrais un café.
+  sentenceTranslation: Hello, I would like a coffee.
+  acceptedAnswers:
+    - good morning
+    - good day
+  grammarTags:
+    - interjection
+- id: french-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: food-dining
+  cardType: cloze
+  prompt: Bonjour, je ___ un croissant.
+  answer: voudrais
+  explanation: Je voudrais is the polite way to order. Je veux sounds blunt.
+  lemma: vouloir
+  target: voudrais
+  sentence: Bonjour, je voudrais un croissant.
+  sentenceTranslation: Hello, I would like a croissant.
+  hint: (would like)
+  grammarTags:
+    - verb
+    - conditional
+- id: french-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: health-help
+  cardType: cloze
+  prompt: Vous pouvez ___, s'il vous plaît ?
+  answer: répéter
+  explanation: After vous pouvez, the next verb stays in the infinitive.
+  lemma: répéter
+  target: répéter
+  sentence: Vous pouvez répéter, s'il vous plaît ?
+  sentenceTranslation: Can you repeat that, please?
+  hint: (repeat, polite request)
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: greetings
+  cardType: production
+  prompt: good evening
+  answer: bonsoir
+  explanation: Replaces bonjour from about 6 p.m.
+  lemma: bonsoir
+  target: bonsoir
+  sentence: Bonsoir, une table pour deux personnes.
+  sentenceTranslation: Good evening, a table for two people.
+  hint: (greeting on arrival)
+  grammarTags:
+    - interjection
+- id: french-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: travel
+  cardType: recognition
+  prompt: où sont les toilettes ?
+  answer: where is the toilet?
+  explanation: Toilettes is always plural in France.
+  lemma: où sont les toilettes
+  target: où sont les toilettes ?
+  sentence: Pardon, où sont les toilettes ?
+  sentenceTranslation: Excuse me, where is the toilet?
+  acceptedAnswers:
+    - where is the toilet
+    - where are the toilets?
+    - where are the toilets
+    - where is the bathroom?
+    - where is the bathroom
+    - where is the restroom?
+    - where is the restroom
+  grammarTags:
+    - question
+- id: french-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: greetings
+  cardType: recognition
+  prompt: merci
+  answer: thank you
+  explanation: Add beaucoup to make it stronger.
+  lemma: merci
+  target: merci
+  sentence: Merci pour votre aide, madame.
+  sentenceTranslation: Thank you for your help, ma'am.
+  acceptedAnswers:
+    - thanks
+  grammarTags:
+    - interjection
+- id: french-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: shopping
+  cardType: recognition
+  prompt: c'est combien ?
+  answer: how much is it?
+  explanation: The most common spoken way to ask a price.
+  lemma: c'est combien
+  target: c'est combien ?
+  sentence: Ce sac, c'est combien ?
+  sentenceTranslation: How much is this bag?
+  acceptedAnswers:
+    - how much is it
+    - how much does it cost?
+    - how much does it cost
+    - how much is that?
+    - how much is that
+  grammarTags:
+    - question
+- id: french-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: greetings
+  cardType: production
+  prompt: hi
+  answer: salut
+  explanation: Works for both hi and bye with friends.
+  lemma: salut
+  target: salut
+  sentence: Salut Marie, tu vas bien ?
+  sentenceTranslation: Hi Marie, are you well?
+  acceptedAnswers:
+    - coucou
+  hint: (informal greeting)
+  grammarTags:
+    - interjection
+    - informal
+- id: french-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: health-help
+  cardType: recognition
+  prompt: je ne comprends pas
+  answer: I don't understand
+  explanation: In fast speech the ne often disappears, giving je comprends pas.
+  lemma: je ne comprends pas
+  target: je ne comprends pas
+  sentence: Désolé, je ne comprends pas.
+  sentenceTranslation: Sorry, I don't understand.
+  acceptedAnswers:
+    - I do not understand
+  grammarTags:
+    - verb
+    - present
+    - negation
+- id: french-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: greetings
+  cardType: cloze
+  prompt: Bonjour, je ___ Sophie.
+  answer: m'appelle
+  explanation: Je m'appelle literally means I call myself.
+  lemma: s'appeler
+  target: m'appelle
+  sentence: Bonjour, je m'appelle Sophie.
+  sentenceTranslation: Hello, my name is Sophie.
+  hint: (my name is)
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: connectors
+  cardType: recognition
+  prompt: d'accord
+  answer: okay
+  explanation: Used to agree or to show you have understood.
+  lemma: d'accord
+  target: d'accord
+  sentence: D'accord, on y va demain.
+  sentenceTranslation: Okay, we're going tomorrow.
+  acceptedAnswers:
+    - ok
+    - all right
+    - agreed
+  grammarTags:
+    - interjection
+- id: french-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: greetings
+  cardType: cloze
+  prompt: Est-ce que vous ___ anglais ?
+  answer: parlez
+  explanation: Verbs in er take the ending ez with vous.
+  lemma: parler
+  target: parlez
+  sentence: Est-ce que vous parlez anglais ?
+  sentenceTranslation: Do you speak English?
+  hint: (speak, vous form)
+  grammarTags:
+    - verb
+    - present
+    - formal
+- id: french-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: shopping
+  cardType: cloze
+  prompt: Est-ce que vous ___ une carte ?
+  answer: avez
+  explanation: Vous avez links with a z sound between the two words.
+  lemma: avoir
+  target: avez
+  sentence: Est-ce que vous avez une carte ?
+  sentenceTranslation: Do you have a card?
+  hint: (have, vous form)
+  grammarTags:
+    - verb
+    - present
+    - formal
+- id: french-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: greetings
+  cardType: production
+  prompt: see you tomorrow
+  answer: à demain
+  explanation: À followed by a day or time means see you then.
+  lemma: à demain
+  target: à demain
+  sentence: Bonne nuit et à demain !
+  sentenceTranslation: Good night and see you tomorrow!
+  grammarTags:
+    - expression
+- id: french-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: food-dining
+  cardType: recognition
+  prompt: l'addition, s'il vous plaît
+  answer: the bill, please
+  explanation: Waiters in France normally wait for you to ask for the bill.
+  lemma: l'addition, s'il vous plaît
+  target: l'addition, s'il vous plaît
+  sentence: Monsieur, l'addition, s'il vous plaît.
+  sentenceTranslation: Sir, the bill, please.
+  acceptedAnswers:
+    - the check, please
+    - the check please
+    - the bill please
+    - bill, please
+    - check, please
+    - check please
+    - bill please
+  grammarTags:
+    - expression
+- id: french-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: greetings
+  cardType: recognition
+  prompt: au revoir
+  answer: goodbye
+  explanation: The standard polite goodbye in any situation.
+  lemma: au revoir
+  target: au revoir
+  sentence: Merci et au revoir, monsieur.
+  sentenceTranslation: Thank you and goodbye, sir.
+  acceptedAnswers:
+    - bye
+  grammarTags:
+    - interjection
+- id: french-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: health-help
+  cardType: cloze
+  prompt: Désolé, je ne ___ pas.
+  answer: sais
+  explanation: In fast speech you will hear chais pas.
+  lemma: savoir
+  target: sais
+  sentence: Désolé, je ne sais pas.
+  sentenceTranslation: Sorry, I don't know.
+  hint: (know a fact, je form)
+  grammarTags:
+    - verb
+    - present
+    - negation
+- id: french-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: greetings
+  cardType: production
+  prompt: "yes"
+  answer: oui
+  explanation: In casual speech you will often hear ouais.
+  lemma: oui
+  target: oui
+  sentence: Oui, je parle un peu français.
+  sentenceTranslation: Yes, I speak a little French.
+  acceptedAnswers:
+    - ouais
+  grammarTags:
+    - interjection
+- id: french-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: greetings
+  cardType: recognition
+  prompt: excusez-moi
+  answer: excuse me
+  explanation: Use it to get a stranger's attention or to apologise politely.
+  lemma: excusez-moi
+  target: excusez-moi
+  sentence: Excusez-moi, où est la gare ?
+  sentenceTranslation: Excuse me, where is the station?
+  acceptedAnswers:
+    - sorry
+    - pardon me
+  grammarTags:
+    - verb
+    - imperative
+    - formal
+- id: french-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: travel
+  cardType: production
+  prompt: I am looking for the station
+  answer: je cherche la gare
+  explanation: Chercher already includes the idea of for, so no extra word is needed.
+  lemma: je cherche
+  target: je cherche la gare
+  sentence: Bonjour, je cherche la gare.
+  sentenceTranslation: Hello, I am looking for the station.
+  grammarTags:
+    - verb
+    - present
+  hint: (train station)
+- id: french-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: recognition
+  prompt: s'il vous plaît
+  answer: please
+  explanation: Use it with strangers, staff and groups.
+  lemma: s'il vous plaît
+  target: s'il vous plaît
+  sentence: Un café, s'il vous plaît.
+  sentenceTranslation: A coffee, please.
+  grammarTags:
+    - expression
+    - formal
+- id: french-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: health-help
+  cardType: recognition
+  prompt: j'ai besoin d'aide
+  answer: I need help
+  explanation: Avoir besoin de means to need, literally to have need of.
+  lemma: j'ai besoin d'aide
+  target: j'ai besoin d'aide
+  sentence: Excusez-moi, j'ai besoin d'aide.
+  sentenceTranslation: Excuse me, I need help.
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: greetings
+  cardType: cloze
+  prompt: Je ___ des États-Unis.
+  answer: viens
+  explanation: Venir de tells where you are from.
+  lemma: venir
+  target: viens
+  sentence: Je viens des États-Unis.
+  sentenceTranslation: I come from the United States.
+  hint: (come, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: greetings
+  cardType: recognition
+  prompt: ça va ?
+  answer: how's it going?
+  explanation: The same words without the question tone answer it and mean I'm fine.
+  lemma: ça va
+  target: ça va ?
+  sentence: Salut Paul, ça va ?
+  sentenceTranslation: Hi Paul, how's it going?
+  acceptedAnswers:
+    - how's it going
+    - how are you?
+    - how are you
+    - are you okay?
+    - are you okay
+    - how is it going?
+    - how is it going
+  grammarTags:
+    - question
+    - informal
+- id: french-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: shopping
+  cardType: cloze
+  prompt: Je peux payer par ___ ?
+  answer: carte
+  explanation: After par there is no article. On its own the word is la carte.
+  lemma: carte
+  target: carte
+  sentence: Je peux payer par carte ?
+  sentenceTranslation: Can I pay by card?
+  acceptedAnswers:
+    - carte bancaire
+    - carte bleue
+  hint: (the card)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: greetings
+  cardType: recognition
+  prompt: bonne journée
+  answer: have a good day
+  explanation: Said when leaving someone during the day.
+  lemma: bonne journée
+  target: bonne journée
+  sentence: Merci, bonne journée à vous !
+  sentenceTranslation: Thank you, have a good day!
+  acceptedAnswers:
+    - have a nice day
+  grammarTags:
+    - expression
+- id: french-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: production
+  prompt: good night
+  answer: bonne nuit
+  explanation: Only said before sleeping. Use bonne soirée when leaving earlier.
+  lemma: bonne nuit
+  target: bonne nuit
+  sentence: Bonne nuit, dors bien !
+  sentenceTranslation: Good night, sleep well!
+  hint: (before going to bed)
+  grammarTags:
+    - expression
+- id: french-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: health-help
+  cardType: recognition
+  prompt: au secours
+  answer: help
+  explanation: Only for emergencies. For ordinary help say j'ai besoin d'aide.
+  lemma: au secours
+  target: au secours
+  sentence: Au secours, appelez la police !
+  sentenceTranslation: Help, call the police!
+  grammarTags:
+    - interjection
+- id: french-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: greetings
+  cardType: cloze
+  prompt: Parlez plus ___, s'il vous plaît.
+  answer: lentement
+  explanation: Add plus before an adverb to say more.
+  lemma: lentement
+  target: lentement
+  sentence: Parlez plus lentement, s'il vous plaît.
+  sentenceTranslation: Speak more slowly, please.
+  acceptedAnswers:
+    - doucement
+  hint: (slowly)
+  grammarTags:
+    - adverb
+- id: french-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: food-dining
+  cardType: production
+  prompt: a table for two
+  answer: une table pour deux
+  explanation: Change the number to fit your group.
+  lemma: une table pour deux
+  target: une table pour deux
+  sentence: Bonsoir, une table pour deux, s'il vous plaît.
+  sentenceTranslation: Good evening, a table for two, please.
+  acceptedAnswers:
+    - une table pour deux personnes
+  grammarTags:
+    - expression
+- id: french-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: greetings
+  cardType: recognition
+  prompt: enchanté
+  answer: nice to meet you
+  explanation: A woman writes enchantée, but it sounds the same.
+  lemma: enchanté
+  target: enchanté
+  sentence: Enchanté, moi c'est Paul.
+  sentenceTranslation: Nice to meet you, I'm Paul.
+  acceptedAnswers:
+    - pleased to meet you
+  grammarTags:
+    - adjective
+    - masculine
+- id: french-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: travel
+  cardType: recognition
+  prompt: je suis perdu
+  answer: I am lost
+  explanation: A woman writes je suis perdue.
+  lemma: je suis perdu
+  target: je suis perdu
+  sentence: Aidez-moi, je suis perdu.
+  sentenceTranslation: Help me, I am lost.
+  acceptedAnswers:
+    - I'm lost
+  grammarTags:
+    - adjective
+    - masculine
+- id: french-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: greetings
+  cardType: cloze
+  prompt: Au revoir et bonne ___ !
+  answer: soirée
+  explanation: Bonne soirée is for leaving. Bonsoir is for greeting.
+  lemma: soirée
+  target: soirée
+  sentence: Au revoir et bonne soirée !
+  sentenceTranslation: Goodbye and have a good evening!
+  hint: (evening)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: greetings
+  cardType: recognition
+  prompt: de rien
+  answer: you're welcome
+  explanation: A casual reply to merci. The more formal reply is je vous en prie.
+  lemma: de rien
+  target: de rien
+  sentence: De rien, c'est normal.
+  sentenceTranslation: You're welcome, no problem.
+  acceptedAnswers:
+    - no problem
+    - you are welcome
+  grammarTags:
+    - expression
+    - informal
+- id: french-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: health-help
+  cardType: cloze
+  prompt: Comment on ___ ça en français ?
+  answer: dit
+  explanation: On works like a general you or people.
+  lemma: dire
+  target: dit
+  sentence: Comment on dit ça en français ?
+  sentenceTranslation: How do you say that in French?
+  hint: (say, on form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: greetings
+  cardType: recognition
+  prompt: à bientôt
+  answer: see you soon
+  explanation: À followed by a time word means see you then, as in à demain.
+  lemma: à bientôt
+  target: à bientôt
+  sentence: Merci Léa, à bientôt !
+  sentenceTranslation: Thanks Léa, see you soon!
+  grammarTags:
+    - expression
+- id: french-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: greetings
+  cardType: production
+  prompt: I am sorry
+  answer: je suis désolé
+  explanation: A woman writes désolée. The sound does not change.
+  lemma: désolé
+  target: je suis désolé
+  sentence: Je suis désolé pour le retard.
+  sentenceTranslation: I am sorry for the delay.
+  acceptedAnswers:
+    - je suis désolée
+    - désolé
+    - désolée
+    - je m'excuse
+  grammarTags:
+    - adjective
+    - masculine
+- id: french-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: greetings
+  cardType: recognition
+  prompt: pardon
+  answer: sorry
+  explanation: Good for bumping into someone or asking them to repeat something.
+  lemma: pardon
+  target: pardon
+  sentence: Oh, pardon, je suis désolée.
+  sentenceTranslation: Oh, sorry, I'm sorry.
+  acceptedAnswers:
+    - excuse me
+  grammarTags:
+    - interjection
+- id: french-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: greetings
+  cardType: cloze
+  prompt: Bonjour, je ___ américain.
+  answer: suis
+  explanation: Je suis comes from être, to be. Nationalities as adjectives take no capital.
+  lemma: être
+  target: suis
+  sentence: Bonjour, je suis américain.
+  sentenceTranslation: Hello, I am American.
+  hint: (am)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: greetings
+  cardType: recognition
+  prompt: on y va
+  answer: let's go
+  explanation: With a rising tone it asks shall we go.
+  lemma: on y va
+  target: on y va
+  sentence: Allez, on y va maintenant !
+  sentenceTranslation: Come on, let's go now!
+  acceptedAnswers:
+    - let us go
+    - we're going
+    - here we go
+  grammarTags:
+    - expression
+    - informal
+- id: french-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: daily-routine
+  cardType: recognition
+  prompt: c'est
+  answer: it is
+  explanation: Use c'est to identify or present people and things.
+  lemma: être
+  target: c'est
+  sentence: C'est mon frère Paul.
+  sentenceTranslation: It is my brother Paul.
+  acceptedAnswers:
+    - it's
+    - this is
+    - that is
+    - that's
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: travel
+  cardType: cloze
+  prompt: Je ___ à Paris demain.
+  answer: vais
+  explanation: Aller is irregular, with je vais, tu vas, il va.
+  lemma: aller
+  target: vais
+  sentence: Je vais à Paris demain.
+  sentenceTranslation: I'm going to Paris tomorrow.
+  hint: (go, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: connectors
+  cardType: recognition
+  prompt: et
+  answer: and
+  explanation: The t is never pronounced.
+  lemma: et
+  target: et
+  sentence: Je parle français et anglais.
+  sentenceTranslation: I speak French and English.
+  grammarTags:
+    - conjunction
+- id: french-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: food-dining
+  cardType: cloze
+  prompt: On ___ à midi.
+  answer: mange
+  explanation: On is the everyday way to say we. It takes the same form as il.
+  lemma: manger
+  target: mange
+  sentence: On mange à midi.
+  sentenceTranslation: We eat at noon.
+  acceptedAnswers:
+    - déjeune
+  hint: (eat, on form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: time-numbers
+  cardType: production
+  prompt: tomorrow
+  answer: demain
+  explanation: Après-demain is the day after tomorrow.
+  lemma: demain
+  target: demain
+  sentence: Demain, je vais au marché.
+  sentenceTranslation: Tomorrow I'm going to the market.
+  grammarTags:
+    - adverb
+- id: french-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: daily-routine
+  cardType: production
+  prompt: the father
+  answer: le père
+  explanation: Mon père means my father. Papa means dad.
+  lemma: père
+  target: le père
+  sentence: Le père de Julie est cuisinier.
+  sentenceTranslation: Julie's father is a cook.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: work-study
+  cardType: cloze
+  prompt: Je ___ dans un bureau.
+  answer: travaille
+  explanation: The ille ending sounds like the y in yes.
+  lemma: travailler
+  target: travaille
+  sentence: Je travaille dans un bureau.
+  sentenceTranslation: I work in an office.
+  hint: (work, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: opinions
+  cardType: production
+  prompt: I like that
+  answer: j'aime ça
+  explanation: Ça is the everyday word for that or it.
+  lemma: j'aime ça
+  target: j'aime ça
+  sentence: Le jazz, oui, j'aime ça !
+  sentenceTranslation: Jazz, yes, I like that!
+  acceptedAnswers:
+    - j'aime cela
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: daily-routine
+  cardType: recognition
+  prompt: j'ai
+  answer: I have
+  explanation: Je becomes j' before a vowel.
+  lemma: avoir
+  target: j'ai
+  sentence: J'ai deux enfants, un garçon et une fille.
+  sentenceTranslation: I have two children, a boy and a girl.
+  acceptedAnswers:
+    - I've
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: connectors
+  cardType: recognition
+  prompt: mais
+  answer: but
+  explanation: Sounds like the English word may.
+  lemma: mais
+  target: mais
+  sentence: C'est petit mais très joli.
+  sentenceTranslation: It's small but very pretty.
+  grammarTags:
+    - conjunction
+- id: french-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: food-dining
+  cardType: recognition
+  prompt: l'eau
+  answer: the water
+  explanation: Feminine, although the article l' hides it. Tap water is une carafe d'eau.
+  lemma: eau
+  target: l'eau
+  sentence: L'eau est froide ce matin.
+  sentenceTranslation: The water is cold this morning.
+  acceptedAnswers:
+    - water
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: shopping
+  cardType: cloze
+  prompt: Tu ___ une robe rouge ?
+  answer: veux
+  explanation: Je veux and tu veux sound the same. The x is silent.
+  lemma: vouloir (présent)
+  target: veux
+  sentence: Tu veux une robe rouge ?
+  sentenceTranslation: Do you want a red dress?
+  hint: (want, tu form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: health-help
+  cardType: production
+  prompt: the pharmacy
+  answer: la pharmacie
+  explanation: Look for the green cross sign.
+  lemma: pharmacie
+  target: la pharmacie
+  sentence: La pharmacie est ouverte le dimanche.
+  sentenceTranslation: The pharmacy is open on Sundays.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: daily-routine
+  cardType: recognition
+  prompt: il y a
+  answer: there is
+  explanation: It never changes, so it also means there are.
+  lemma: il y a
+  target: il y a
+  sentence: Il y a un chat dans le jardin.
+  sentenceTranslation: There is a cat in the garden.
+  acceptedAnswers:
+    - there are
+  grammarTags:
+    - expression
+- id: french-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: travel
+  cardType: recognition
+  prompt: la gare
+  answer: the train station
+  explanation: For trains. A bus station is la gare routière.
+  lemma: gare
+  target: la gare
+  sentence: La gare est près du musée.
+  sentenceTranslation: The train station is near the museum.
+  acceptedAnswers:
+    - station
+    - the station
+    - train station
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: time-numbers
+  cardType: recognition
+  prompt: aujourd'hui
+  answer: today
+  explanation: Spelled as one word with an apostrophe inside.
+  lemma: aujourd'hui
+  target: aujourd'hui
+  sentence: Aujourd'hui, je ne travaille pas.
+  sentenceTranslation: Today I'm not working.
+  grammarTags:
+    - adverb
+- id: french-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: daily-routine
+  cardType: cloze
+  prompt: J'___ à Lyon avec ma famille.
+  answer: habite
+  explanation: Use habiter for the place where you live.
+  lemma: habiter
+  target: habite
+  sentence: J'habite à Lyon avec ma famille.
+  sentenceTranslation: I live in Lyon with my family.
+  hint: (live, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: food-dining
+  cardType: recognition
+  prompt: le pain
+  answer: the bread
+  explanation: The final n is not pronounced. It is a nasal vowel.
+  lemma: pain
+  target: le pain
+  sentence: Le pain est sur la table.
+  sentenceTranslation: The bread is on the table.
+  acceptedAnswers:
+    - bread
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: connectors
+  cardType: cloze
+  prompt: Tu viens au cinéma ___ moi ?
+  answer: avec
+  explanation: After avec use moi, toi, lui, elle, nous, vous.
+  lemma: avec
+  target: avec
+  sentence: Tu viens au cinéma avec moi ?
+  sentenceTranslation: Are you coming to the cinema with me?
+  hint: (with)
+  grammarTags:
+    - preposition
+- id: french-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: opinions
+  cardType: cloze
+  prompt: J'___ beaucoup la musique.
+  answer: aime
+  explanation: With things, aimer beaucoup means to like a lot.
+  lemma: aimer
+  target: aime
+  sentence: J'aime beaucoup la musique.
+  sentenceTranslation: I like music a lot.
+  hint: (like, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: daily-routine
+  cardType: recognition
+  prompt: la maison
+  answer: the house
+  explanation: À la maison means at home.
+  lemma: maison
+  target: la maison
+  sentence: La maison est grande et belle.
+  sentenceTranslation: The house is big and beautiful.
+  acceptedAnswers:
+    - home
+    - the home
+    - house
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: travel
+  cardType: production
+  prompt: the car
+  answer: la voiture
+  explanation: En voiture means by car.
+  lemma: voiture
+  target: la voiture
+  sentence: La voiture est devant la maison.
+  sentenceTranslation: The car is in front of the house.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: time-numbers
+  cardType: recognition
+  prompt: le jour
+  answer: the day
+  explanation: Tous les jours means every day.
+  lemma: jour
+  target: le jour
+  sentence: Lundi est le jour du marché.
+  sentenceTranslation: Monday is market day.
+  acceptedAnswers:
+    - day
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: work-study
+  cardType: recognition
+  prompt: le travail
+  answer: work
+  explanation: Au travail means at work.
+  lemma: travail
+  target: le travail
+  sentence: Le travail commence à neuf heures.
+  sentenceTranslation: Work starts at nine o'clock.
+  acceptedAnswers:
+    - the work
+    - job
+    - the job
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: daily-routine
+  cardType: recognition
+  prompt: l'homme
+  answer: the man
+  explanation: The h is silent, so le becomes l'.
+  lemma: homme
+  target: l'homme
+  sentence: L'homme parle avec ma sœur.
+  sentenceTranslation: The man is talking with my sister.
+  acceptedAnswers:
+    - man
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: connectors
+  cardType: cloze
+  prompt: Je reste ici ___ je suis fatigué.
+  answer: parce que
+  explanation: It becomes parce qu' before a vowel.
+  lemma: parce que
+  target: parce que
+  sentence: Je reste ici parce que je suis fatigué.
+  sentenceTranslation: I'm staying here because I'm tired.
+  acceptedAnswers:
+    - car
+  hint: (because)
+  grammarTags:
+    - conjunction
+- id: french-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: shopping
+  cardType: recognition
+  prompt: le magasin
+  answer: the shop
+  explanation: A false friend. A magazine you read is un magazine.
+  lemma: magasin
+  target: le magasin
+  sentence: Le magasin ferme à midi.
+  sentenceTranslation: The shop closes at noon.
+  acceptedAnswers:
+    - the store
+    - shop
+    - store
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: food-dining
+  cardType: production
+  prompt: the tea
+  answer: le thé
+  explanation: The h is silent.
+  lemma: thé
+  target: le thé
+  sentence: Le thé est trop chaud.
+  sentenceTranslation: The tea is too hot.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: daily-routine
+  cardType: cloze
+  prompt: Qu'est-ce que tu ___ ce soir ?
+  answer: fais
+  explanation: Faire means both to do and to make.
+  lemma: faire
+  target: fais
+  sentence: Qu'est-ce que tu fais ce soir ?
+  sentenceTranslation: What are you doing tonight?
+  hint: (do, tu form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: health-help
+  cardType: recognition
+  prompt: le médecin
+  answer: the doctor
+  explanation: A false friend. Medicine you take is un médicament.
+  lemma: médecin
+  target: le médecin
+  sentence: Le médecin arrive dans dix minutes.
+  sentenceTranslation: The doctor is arriving in ten minutes.
+  acceptedAnswers:
+    - doctor
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: travel
+  cardType: cloze
+  prompt: Le chat dort ___ la voiture.
+  answer: dans
+  explanation: Use it for being inside something.
+  lemma: dans
+  target: dans
+  sentence: Le chat dort dans la voiture.
+  sentenceTranslation: The cat is sleeping in the car.
+  hint: (in or inside)
+  grammarTags:
+    - preposition
+- id: french-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: daily-routine
+  cardType: recognition
+  prompt: la femme
+  answer: the woman
+  explanation: Pronounced fam. Ma femme means my wife.
+  lemma: femme
+  target: la femme
+  sentence: La femme lit un livre.
+  sentenceTranslation: The woman is reading a book.
+  acceptedAnswers:
+    - the wife
+    - wife
+    - woman
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: opinions
+  cardType: recognition
+  prompt: bon
+  answer: good
+  explanation: It goes before the noun. The feminine is bonne.
+  lemma: bon
+  target: bon
+  sentence: C'est un bon restaurant.
+  sentenceTranslation: It's a good restaurant.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: connectors
+  cardType: production
+  prompt: or
+  answer: ou
+  explanation: With an accent, où means where.
+  lemma: ou
+  target: ou
+  sentence: Tu préfères le thé ou le café ?
+  sentenceTranslation: Do you prefer tea or coffee?
+  acceptedAnswers:
+    - ou bien
+  grammarTags:
+    - conjunction
+- id: french-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: food-dining
+  cardType: cloze
+  prompt: Le matin, je ___ du thé.
+  answer: bois
+  explanation: Use du, de la or des for an unspecified amount.
+  lemma: boire
+  target: bois
+  sentence: Le matin, je bois du thé.
+  sentenceTranslation: In the morning I drink tea.
+  acceptedAnswers:
+    - prends
+  hint: (drink, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: daily-routine
+  cardType: recognition
+  prompt: grand
+  answer: big
+  explanation: For people it means tall. The feminine is grande, with a d you can hear.
+  lemma: grand
+  target: grand
+  sentence: Mon frère est très grand.
+  sentenceTranslation: My brother is very tall.
+  acceptedAnswers:
+    - tall
+    - large
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: time-numbers
+  cardType: cloze
+  prompt: Excusez-moi, il est quelle ___ ?
+  answer: heure
+  explanation: Heure means hour and clock time. Temps is duration or weather.
+  lemma: heure
+  target: heure
+  sentence: Excusez-moi, il est quelle heure ?
+  sentenceTranslation: Excuse me, what time is it?
+  hint: (time of day)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: travel
+  cardType: recognition
+  prompt: ici
+  answer: here
+  explanation: Its opposite is là-bas, over there.
+  lemma: ici
+  target: ici
+  sentence: Le bus s'arrête ici.
+  sentenceTranslation: The bus stops here.
+  grammarTags:
+    - adverb
+- id: french-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: daily-routine
+  cardType: production
+  prompt: the mother
+  answer: la mère
+  explanation: Ma mère means my mother. Maman means mum.
+  lemma: mère
+  target: la mère
+  sentence: La mère de Paul est professeure.
+  sentenceTranslation: Paul's mother is a teacher.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: connectors
+  cardType: cloze
+  prompt: C'est un cadeau ___ ma mère.
+  answer: pour
+  explanation: Before a verb the same word means in order to.
+  lemma: pour
+  target: pour
+  sentence: C'est un cadeau pour ma mère.
+  sentenceTranslation: It's a present for my mother.
+  hint: (for)
+  grammarTags:
+    - preposition
+- id: french-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: food-dining
+  cardType: production
+  prompt: I am hungry
+  answer: j'ai faim
+  explanation: French uses avoir, so you literally have hunger.
+  lemma: j'ai faim
+  target: j'ai faim
+  sentence: On mange ? J'ai faim.
+  sentenceTranslation: Shall we eat? I am hungry.
+  grammarTags:
+    - expression
+- id: french-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: health-help
+  cardType: cloze
+  prompt: Docteur, j'ai ___ à la tête.
+  answer: mal
+  explanation: Avoir mal à plus a body part says where it hurts.
+  lemma: avoir mal
+  target: mal
+  sentence: Docteur, j'ai mal à la tête.
+  sentenceTranslation: Doctor, I have a headache.
+  hint: (hurt, have pain)
+  grammarTags:
+    - expression
+- id: french-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: daily-routine
+  cardType: recognition
+  prompt: petit
+  answer: small
+  explanation: It goes before the noun. The feminine is petite.
+  lemma: petit
+  target: petit
+  sentence: J'habite dans un petit village.
+  sentenceTranslation: I live in a small village.
+  acceptedAnswers:
+    - little
+    - short
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: shopping
+  cardType: production
+  prompt: it is too expensive
+  answer: c'est trop cher
+  explanation: Trop means too or too much. The feminine is chère.
+  lemma: cher
+  target: c'est trop cher
+  sentence: Non merci, c'est trop cher.
+  sentenceTranslation: No thanks, it is too expensive.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: opinions
+  cardType: recognition
+  prompt: très
+  answer: very
+  explanation: Do not use très with beaucoup.
+  lemma: très
+  target: très
+  sentence: Ce gâteau est très bon.
+  sentenceTranslation: This cake is very good.
+  grammarTags:
+    - adverb
+- id: french-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: work-study
+  cardType: recognition
+  prompt: l'école
+  answer: the school
+  explanation: Usually means primary school in France.
+  lemma: école
+  target: l'école
+  sentence: L'école est fermée le mercredi.
+  sentenceTranslation: The school is closed on Wednesdays.
+  acceptedAnswers:
+    - school
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: time-numbers
+  cardType: recognition
+  prompt: maintenant
+  answer: now
+  explanation: The final t is silent.
+  lemma: maintenant
+  target: maintenant
+  sentence: Je dois partir maintenant.
+  sentenceTranslation: I have to leave now.
+  grammarTags:
+    - adverb
+- id: french-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: daily-routine
+  cardType: recognition
+  prompt: l'enfant
+  answer: the child
+  explanation: Can be masculine or feminine with the same spelling.
+  lemma: enfant
+  target: l'enfant
+  sentence: L'enfant joue dans le parc.
+  sentenceTranslation: The child is playing in the park.
+  acceptedAnswers:
+    - the kid
+    - child
+    - kid
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: connectors
+  cardType: cloze
+  prompt: Un thé ___ sucre, merci.
+  answer: sans
+  explanation: No article is needed after it in most cases.
+  lemma: sans
+  target: sans
+  sentence: Un thé sans sucre, merci.
+  sentenceTranslation: A tea without sugar, thanks.
+  hint: (without)
+  grammarTags:
+    - preposition
+- id: french-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: food-dining
+  cardType: recognition
+  prompt: le café
+  answer: the coffee
+  explanation: Also the place where you drink it. By default you get an espresso.
+  lemma: café
+  target: le café
+  sentence: Le café est trop chaud.
+  sentenceTranslation: The coffee is too hot.
+  acceptedAnswers:
+    - the café
+    - the cafe
+    - coffee
+    - cafe
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: travel
+  cardType: recognition
+  prompt: la rue
+  answer: the street
+  explanation: Dans la rue means in the street.
+  lemma: rue
+  target: la rue
+  sentence: La rue est calme le soir.
+  sentenceTranslation: The street is quiet in the evening.
+  acceptedAnswers:
+    - the road
+    - street
+    - road
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: daily-routine
+  cardType: cloze
+  prompt: Voici ___ père et ma mère.
+  answer: mon
+  explanation: Mon goes with masculine nouns and ma with feminine nouns.
+  lemma: mon
+  target: mon
+  sentence: Voici mon père et ma mère.
+  sentenceTranslation: Here are my father and my mother.
+  hint: (my)
+  grammarTags:
+    - determiner
+    - possessive
+    - masculine
+- id: french-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: connectors
+  cardType: recognition
+  prompt: qui
+  answer: who
+  explanation: Also a relative pronoun meaning who or that.
+  lemma: qui
+  target: qui
+  sentence: Qui est cette personne ?
+  sentenceTranslation: Who is this person?
+  acceptedAnswers:
+    - whom
+  grammarTags:
+    - pronoun
+    - interrogative
+- id: french-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: daily-routine
+  cardType: production
+  prompt: the brother
+  answer: le frère
+  explanation: Mon petit frère is my younger brother.
+  lemma: frère
+  target: le frère
+  sentence: Le frère de Léa est drôle.
+  sentenceTranslation: Léa's brother is funny.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: food-dining
+  cardType: cloze
+  prompt: Je ___ le menu du jour.
+  answer: prends
+  explanation: Prendre is the usual verb for ordering food.
+  lemma: prendre
+  target: prends
+  sentence: Je prends le menu du jour.
+  sentenceTranslation: I'll have the set menu.
+  hint: (take or have, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: travel
+  cardType: cloze
+  prompt: Le bus ___ dans cinq minutes.
+  answer: part
+  explanation: Dans plus a time means that long from now.
+  lemma: partir
+  target: part
+  sentence: Le bus part dans cinq minutes.
+  sentenceTranslation: The bus leaves in five minutes.
+  hint: (leave, il form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: time-numbers
+  cardType: production
+  prompt: the morning
+  answer: le matin
+  explanation: Ce matin means this morning.
+  lemma: matin
+  target: le matin
+  sentence: Le matin, je bois un café.
+  sentenceTranslation: In the morning I drink a coffee.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: opinions
+  cardType: recognition
+  prompt: beau
+  answer: beautiful
+  explanation: Bel before a vowel and belle in the feminine. Il fait beau is about weather.
+  lemma: beau
+  target: beau
+  sentence: Il fait beau aujourd'hui.
+  sentenceTranslation: The weather is nice today.
+  acceptedAnswers:
+    - handsome
+    - nice
+    - lovely
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: shopping
+  cardType: cloze
+  prompt: Ça ___ combien, ce pull ?
+  answer: coûte
+  explanation: Ça coûte plus a price answers the question.
+  lemma: coûter
+  target: coûte
+  sentence: Ça coûte combien, ce pull ?
+  sentenceTranslation: How much does this jumper cost?
+  acceptedAnswers:
+    - fait
+  hint: (cost)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: work-study
+  cardType: cloze
+  prompt: J'___ le droit à Paris.
+  answer: étudie
+  explanation: Subjects of study take the definite article.
+  lemma: étudier
+  target: étudie
+  sentence: J'étudie le droit à Paris.
+  sentenceTranslation: I study law in Paris.
+  hint: (study, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: connectors
+  cardType: recognition
+  prompt: quoi
+  answer: what
+  explanation: Used at the end of casual questions.
+  lemma: quoi
+  target: quoi
+  sentence: Tu fais quoi ce week-end ?
+  sentenceTranslation: What are you doing this weekend?
+  grammarTags:
+    - pronoun
+    - interrogative
+    - informal
+- id: french-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: daily-routine
+  cardType: production
+  prompt: the sister
+  answer: la sœur
+  explanation: Written with the joined letters œ.
+  lemma: sœur
+  target: la sœur
+  sentence: La sœur de Marc habite ici.
+  sentenceTranslation: Marc's sister lives here.
+  acceptedAnswers:
+    - la soeur
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: travel
+  cardType: recognition
+  prompt: le train
+  answer: the train
+  explanation: En train or par le train means by train.
+  lemma: train
+  target: le train
+  sentence: Le train part à huit heures.
+  sentenceTranslation: The train leaves at eight o'clock.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: health-help
+  cardType: cloze
+  prompt: Je ___ aller chez le médecin.
+  answer: dois
+  explanation: Follow it directly with an infinitive.
+  lemma: devoir
+  target: dois
+  sentence: Je dois aller chez le médecin.
+  sentenceTranslation: I have to go to the doctor's.
+  hint: (must, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: food-dining
+  cardType: production
+  prompt: the wine
+  answer: le vin
+  explanation: Sounds the same as vingt, twenty.
+  lemma: vin
+  target: le vin
+  sentence: Le vin vient de Bordeaux.
+  sentenceTranslation: The wine comes from Bordeaux.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: greetings
+  cardType: cloze
+  prompt: Bonjour madame, comment ___-vous ?
+  answer: allez
+  explanation: The polite version of ça va.
+  lemma: aller bien
+  target: allez
+  sentence: Bonjour madame, comment allez-vous ?
+  sentenceTranslation: Hello ma'am, how are you?
+  hint: (go or be doing, vous form)
+  grammarTags:
+    - verb
+    - present
+    - formal
+- id: french-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: daily-routine
+  cardType: recognition
+  prompt: l'ami
+  answer: the friend
+  explanation: A female friend is une amie. It sounds the same.
+  lemma: ami
+  target: l'ami
+  sentence: Voici l'ami de ma sœur.
+  sentenceTranslation: Here is my sister's friend.
+  acceptedAnswers:
+    - friend
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: time-numbers
+  cardType: cloze
+  prompt: Le musée est fermé le ___.
+  answer: lundi
+  explanation: Le plus a day means every week on that day. Days take no capital.
+  lemma: lundi
+  target: lundi
+  sentence: Le musée est fermé le lundi.
+  sentenceTranslation: The museum is closed on Mondays.
+  hint: (Monday)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: travel
+  cardType: recognition
+  prompt: le billet
+  answer: the ticket
+  explanation: For trains and planes. A metro ticket is un ticket. Un billet is also a banknote.
+  lemma: billet
+  target: le billet
+  sentence: Le billet coûte vingt euros.
+  sentenceTranslation: The ticket costs twenty euros.
+  acceptedAnswers:
+    - the banknote
+    - ticket
+    - banknote
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: connectors
+  cardType: recognition
+  prompt: quand
+  answer: when
+  explanation: The d sounds like t before a vowel.
+  lemma: quand
+  target: quand
+  sentence: Tu arrives quand à Paris ?
+  sentenceTranslation: When do you arrive in Paris?
+  grammarTags:
+    - adverb
+    - interrogative
+- id: french-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: work-study
+  cardType: cloze
+  prompt: J'___ le français depuis un mois.
+  answer: apprends
+  explanation: Depuis with the present says how long something has been going on.
+  lemma: apprendre
+  target: apprends
+  sentence: J'apprends le français depuis un mois.
+  sentenceTranslation: I've been learning French for a month.
+  hint: (learn, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: shopping
+  cardType: production
+  prompt: the dress
+  answer: la robe
+  explanation: Colours come after the noun.
+  lemma: robe
+  target: la robe
+  sentence: La robe bleue est jolie.
+  sentenceTranslation: The blue dress is pretty.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: food-dining
+  cardType: recognition
+  prompt: le poulet
+  answer: the chicken
+  explanation: The food, or a young bird. The final t is silent.
+  lemma: poulet
+  target: le poulet
+  sentence: Le poulet est dans le four.
+  sentenceTranslation: The chicken is in the oven.
+  acceptedAnswers:
+    - chicken
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: opinions
+  cardType: production
+  prompt: I think so
+  answer: je pense que oui
+  explanation: The opposite is je pense que non.
+  lemma: je pense que oui
+  target: je pense que oui
+  sentence: Il vient ce soir ? Je pense que oui.
+  sentenceTranslation: Is he coming tonight? I think so.
+  acceptedAnswers:
+    - je crois que oui
+    - je crois
+    - je pense
+  grammarTags:
+    - expression
+- id: french-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: daily-routine
+  cardType: recognition
+  prompt: la chambre
+  answer: the bedroom
+  explanation: A room for sleeping, also in a hotel. Any other room is une pièce.
+  lemma: chambre
+  target: la chambre
+  sentence: La chambre est au premier étage.
+  sentenceTranslation: The bedroom is on the first floor.
+  acceptedAnswers:
+    - the room
+    - bedroom
+    - room
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: health-help
+  cardType: recognition
+  prompt: la tête
+  answer: the head
+  explanation: French often uses the article instead of his or her for body parts.
+  lemma: tête
+  target: la tête
+  sentence: Il a un chapeau sur la tête.
+  sentenceTranslation: He has a hat on his head.
+  acceptedAnswers:
+    - head
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: travel
+  cardType: production
+  prompt: the hotel
+  answer: l'hôtel
+  explanation: The h is silent, so the article is l'.
+  lemma: hôtel
+  target: l'hôtel
+  sentence: L'hôtel est près de la mer.
+  sentenceTranslation: The hotel is near the sea.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: connectors
+  cardType: recognition
+  prompt: pourquoi
+  answer: why
+  explanation: Answer with parce que.
+  lemma: pourquoi
+  target: pourquoi
+  sentence: Pourquoi tu apprends le français ?
+  sentenceTranslation: Why are you learning French?
+  grammarTags:
+    - adverb
+    - interrogative
+- id: french-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: time-numbers
+  cardType: recognition
+  prompt: la semaine
+  answer: the week
+  explanation: La semaine prochaine means next week.
+  lemma: semaine
+  target: la semaine
+  sentence: La semaine passe très vite.
+  sentenceTranslation: The week goes by very fast.
+  acceptedAnswers:
+    - week
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: work-study
+  cardType: recognition
+  prompt: le bureau
+  answer: the office
+  explanation: It also means desk.
+  lemma: bureau
+  target: le bureau
+  sentence: Le bureau est fermé le samedi.
+  sentenceTranslation: The office is closed on Saturdays.
+  acceptedAnswers:
+    - the desk
+    - office
+    - desk
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: daily-routine
+  cardType: cloze
+  prompt: Elle ___ seule à Marseille.
+  answer: vit
+  explanation: Habiter is about an address. Vivre is about living in general.
+  lemma: vivre
+  target: vit
+  sentence: Elle vit seule à Marseille.
+  sentenceTranslation: She lives alone in Marseille.
+  acceptedAnswers:
+    - habite
+  hint: (live, elle form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: food-dining
+  cardType: recognition
+  prompt: le fromage
+  answer: the cheese
+  explanation: Served after the main course and before dessert.
+  lemma: fromage
+  target: le fromage
+  sentence: J'adore le fromage de chèvre.
+  sentenceTranslation: I love goat's cheese.
+  acceptedAnswers:
+    - cheese
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: travel
+  cardType: production
+  prompt: straight ahead
+  answer: tout droit
+  explanation: The final t in droit is silent, unlike in droite.
+  lemma: tout droit
+  target: tout droit
+  sentence: Continuez tout droit, puis tournez à gauche.
+  sentenceTranslation: Continue straight ahead, then turn left.
+  hint: (direction)
+  grammarTags:
+    - adverb
+- id: french-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: shopping
+  cardType: recognition
+  prompt: l'argent
+  answer: the money
+  explanation: The same word also means silver.
+  lemma: argent
+  target: l'argent
+  sentence: L'argent est dans mon sac.
+  sentenceTranslation: The money is in my bag.
+  acceptedAnswers:
+    - money
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: connectors
+  cardType: cloze
+  prompt: Ce soir, on dîne ___ Marie.
+  answer: chez
+  explanation: Also used for professionals, as in chez le médecin.
+  lemma: chez
+  target: chez
+  sentence: Ce soir, on dîne chez Marie.
+  sentenceTranslation: Tonight we're having dinner at Marie's.
+  hint: (at the home of)
+  grammarTags:
+    - preposition
+- id: french-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: opinions
+  cardType: cloze
+  prompt: Je ___ le vin rouge.
+  answer: préfère
+  explanation: The second accent changes direction with je, tu, il and ils.
+  lemma: préférer
+  target: préfère
+  sentence: Je préfère le vin rouge.
+  sentenceTranslation: I prefer red wine.
+  hint: (prefer, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: health-help
+  cardType: recognition
+  prompt: malade
+  answer: ill
+  explanation: Same form for masculine and feminine.
+  lemma: malade
+  target: malade
+  sentence: Ma fille est malade aujourd'hui.
+  sentenceTranslation: My daughter is ill today.
+  acceptedAnswers:
+    - sick
+  grammarTags:
+    - adjective
+    - singular
+- id: french-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: time-numbers
+  cardType: recognition
+  prompt: le soir
+  answer: the evening
+  explanation: Ce soir means tonight. No preposition is needed for in the evening.
+  lemma: soir
+  target: le soir
+  sentence: Le soir, je regarde la télé.
+  sentenceTranslation: In the evening I watch TV.
+  acceptedAnswers:
+    - evening
+    - in the evening
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je ___ mes parents le dimanche.
+  answer: vois
+  explanation: Voir also means to visit people informally.
+  lemma: voir
+  target: vois
+  sentence: Je vois mes parents le dimanche.
+  sentenceTranslation: I see my parents on Sundays.
+  hint: (see, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: travel
+  cardType: recognition
+  prompt: à gauche
+  answer: on the left
+  explanation: Tournez à gauche means turn left.
+  lemma: à gauche
+  target: à gauche
+  sentence: La banque est à gauche.
+  sentenceTranslation: The bank is on the left.
+  acceptedAnswers:
+    - left
+    - to the left
+    - the left
+  grammarTags:
+    - adverb
+- id: french-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: work-study
+  cardType: recognition
+  prompt: le livre
+  answer: the book
+  explanation: Une livre, in the feminine, is a pound.
+  lemma: livre
+  target: le livre
+  sentence: Le livre est très intéressant.
+  sentenceTranslation: The book is very interesting.
+  acceptedAnswers:
+    - book
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: food-dining
+  cardType: production
+  prompt: I am thirsty
+  answer: j'ai soif
+  explanation: Like j'ai faim, it uses avoir.
+  lemma: j'ai soif
+  target: j'ai soif
+  sentence: Un verre d'eau ? Oui, j'ai soif.
+  sentenceTranslation: A glass of water? Yes, I am thirsty.
+  grammarTags:
+    - expression
+- id: french-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: connectors
+  cardType: recognition
+  prompt: comment
+  answer: how
+  explanation: On its own, comment asks someone to repeat, like what did you say.
+  lemma: comment
+  target: comment
+  sentence: Comment vont tes parents ?
+  sentenceTranslation: How are your parents?
+  grammarTags:
+    - adverb
+    - interrogative
+- id: french-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tu ___ fermer la porte ?
+  answer: peux
+  explanation: Follow it directly with an infinitive.
+  lemma: pouvoir
+  target: peux
+  sentence: Tu peux fermer la porte ?
+  sentenceTranslation: Can you close the door?
+  hint: (can, tu form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: travel
+  cardType: recognition
+  prompt: à droite
+  answer: on the right
+  explanation: Do not confuse it with tout droit, straight ahead.
+  lemma: à droite
+  target: à droite
+  sentence: Tournez à droite après le pont.
+  sentenceTranslation: Turn right after the bridge.
+  acceptedAnswers:
+    - right
+    - to the right
+    - the right
+  grammarTags:
+    - adverb
+- id: french-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: shopping
+  cardType: recognition
+  prompt: les vêtements
+  answer: the clothes
+  explanation: Usually plural. One item is un vêtement.
+  lemma: vêtement
+  target: les vêtements
+  sentence: Les vêtements sont dans la valise.
+  sentenceTranslation: The clothes are in the suitcase.
+  acceptedAnswers:
+    - clothes
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: french-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: health-help
+  cardType: recognition
+  prompt: fatigué
+  answer: tired
+  explanation: The feminine is fatiguée. It sounds the same.
+  lemma: fatigué
+  target: fatigué
+  sentence: Je suis fatigué ce soir.
+  sentenceTranslation: I'm tired tonight.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: opinions
+  cardType: recognition
+  prompt: trop
+  answer: too much
+  explanation: Before an adjective it means too, as in trop grand.
+  lemma: trop
+  target: trop
+  sentence: Tu travailles trop en ce moment.
+  sentenceTranslation: You're working too much at the moment.
+  acceptedAnswers:
+    - too
+    - too many
+  grammarTags:
+    - adverb
+- id: french-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: work-study
+  cardType: production
+  prompt: I am a student
+  answer: je suis étudiant
+  explanation: French drops the article before a job or role. A woman says étudiante.
+  lemma: je suis étudiant
+  target: je suis étudiant
+  sentence: Je suis étudiant à Paris.
+  sentenceTranslation: I am a student in Paris.
+  acceptedAnswers:
+    - je suis étudiante
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: food-dining
+  cardType: cloze
+  prompt: Je voudrais ___ fromage, s'il vous plaît.
+  answer: du
+  explanation: Du is de plus le. The feminine is de la.
+  lemma: du
+  target: du
+  sentence: Je voudrais du fromage, s'il vous plaît.
+  sentenceTranslation: I would like some cheese, please.
+  hint: (some, before a masculine noun)
+  grammarTags:
+    - determiner
+    - partitive
+    - masculine
+- id: french-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: time-numbers
+  cardType: recognition
+  prompt: hier
+  answer: yesterday
+  explanation: Hier soir means last night.
+  lemma: hier
+  target: hier
+  sentence: Hier, j'étais chez moi.
+  sentenceTranslation: Yesterday I was at home.
+  grammarTags:
+    - adverb
+- id: french-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: connectors
+  cardType: cloze
+  prompt: Tes clés sont ___ la table.
+  answer: sur
+  explanation: Its opposite is sous, under.
+  lemma: sur
+  target: sur
+  sentence: Tes clés sont sur la table.
+  sentenceTranslation: Your keys are on the table.
+  hint: (on)
+  grammarTags:
+    - preposition
+- id: french-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: travel
+  cardType: cloze
+  prompt: L'hôtel est ___ de la plage ?
+  answer: loin
+  explanation: Loin de means far from. The opposite is près de.
+  lemma: loin
+  target: loin
+  sentence: L'hôtel est loin de la plage ?
+  sentenceTranslation: Is the hotel far from the beach?
+  hint: (far)
+  grammarTags:
+    - adverb
+- id: french-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: daily-routine
+  cardType: recognition
+  prompt: toujours
+  answer: always
+  explanation: It can also mean still.
+  lemma: toujours
+  target: toujours
+  sentence: Elle est toujours en retard.
+  sentenceTranslation: She is always late.
+  acceptedAnswers:
+    - still
+  grammarTags:
+    - adverb
+- id: french-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: daily-routine
+  cardType: recognition
+  prompt: beaucoup
+  answer: a lot
+  explanation: Before a noun use beaucoup de, never des.
+  lemma: beaucoup
+  target: beaucoup
+  sentence: Il y a beaucoup de monde.
+  sentenceTranslation: There are a lot of people.
+  acceptedAnswers:
+    - lots
+    - much
+    - many
+    - lot
+  grammarTags:
+    - adverb
+- id: french-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: food-dining
+  cardType: production
+  prompt: the milk
+  answer: le lait
+  explanation: Un café au lait is coffee with milk.
+  lemma: lait
+  target: le lait
+  sentence: Le lait est dans le frigo.
+  sentenceTranslation: The milk is in the fridge.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: travel
+  cardType: cloze
+  prompt: J'habite ___ de la gare.
+  answer: près
+  explanation: Always followed by de before a place.
+  lemma: près
+  target: près
+  sentence: J'habite près de la gare.
+  sentenceTranslation: I live near the station.
+  hint: (near)
+  grammarTags:
+    - adverb
+- id: french-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: time-numbers
+  cardType: recognition
+  prompt: déjà
+  answer: already
+  explanation: In a question about experience it can mean ever.
+  lemma: déjà
+  target: déjà
+  sentence: Il est déjà minuit !
+  sentenceTranslation: It's already midnight!
+  acceptedAnswers:
+    - ever
+  grammarTags:
+    - adverb
+- id: french-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: shopping
+  cardType: production
+  prompt: the bag
+  answer: le sac
+  explanation: The final c is pronounced.
+  lemma: sac
+  target: le sac
+  sentence: Le sac noir est à moi.
+  sentenceTranslation: The black bag is mine.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: health-help
+  cardType: production
+  prompt: the hospital
+  answer: l'hôpital
+  explanation: The circumflex shows where an old s used to be.
+  lemma: hôpital
+  target: l'hôpital
+  sentence: L'hôpital est à cinq minutes.
+  sentenceTranslation: The hospital is five minutes away.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: work-study
+  cardType: cloze
+  prompt: Je ___ le travail à six heures.
+  answer: finis
+  explanation: Regular ir verbs take is, is, it, issons, issez, issent.
+  lemma: finir
+  target: finis
+  sentence: Je finis le travail à six heures.
+  sentenceTranslation: I finish work at six o'clock.
+  acceptedAnswers:
+    - termine
+  hint: (finish, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: daily-routine
+  cardType: recognition
+  prompt: un peu
+  answer: a little
+  explanation: Before a noun use un peu de.
+  lemma: un peu
+  target: un peu
+  sentence: Je parle un peu français.
+  sentenceTranslation: I speak a little French.
+  acceptedAnswers:
+    - a bit
+    - little
+    - bit
+  grammarTags:
+    - adverb
+- id: french-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: opinions
+  cardType: production
+  prompt: it is very good
+  answer: c'est très bon
+  explanation: For food use bon. For ideas and situations use bien.
+  lemma: c'est bon
+  target: c'est très bon
+  sentence: Votre gâteau, c'est très bon !
+  sentenceTranslation: Your cake, it is very good!
+  hint: (talking about food)
+  grammarTags:
+    - expression
+- id: french-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: travel
+  cardType: recognition
+  prompt: la ville
+  answer: the city
+  explanation: The double l is pronounced like a normal l.
+  lemma: ville
+  target: la ville
+  sentence: La ville est belle la nuit.
+  sentenceTranslation: The city is beautiful at night.
+  acceptedAnswers:
+    - the town
+    - city
+    - town
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: connectors
+  cardType: cloze
+  prompt: Appelle-moi ___ tu arrives.
+  answer: quand
+  explanation: Also used to ask when in questions.
+  lemma: quand
+  target: quand
+  sentence: Appelle-moi quand tu arrives.
+  sentenceTranslation: Call me when you arrive.
+  acceptedAnswers:
+    - dès que
+  hint: (when)
+  grammarTags:
+    - conjunction
+- id: french-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: food-dining
+  cardType: recognition
+  prompt: la viande
+  answer: the meat
+  explanation: Covers all kinds of meat. Rare is saignant and well done is bien cuit.
+  lemma: viande
+  target: la viande
+  sentence: La viande est trop cuite.
+  sentenceTranslation: The meat is overcooked.
+  acceptedAnswers:
+    - meat
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: shopping
+  cardType: cloze
+  prompt: Je ___ un cadeau pour mon père.
+  answer: cherche
+  explanation: No extra word for for is needed.
+  lemma: chercher
+  target: cherche
+  sentence: Je cherche un cadeau pour mon père.
+  sentenceTranslation: I'm looking for a present for my father.
+  hint: (look for, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: time-numbers
+  cardType: cloze
+  prompt: On fait la fête ___ soir.
+  answer: samedi
+  explanation: Without le, it means this coming Saturday.
+  lemma: samedi
+  target: samedi
+  sentence: On fait la fête samedi soir.
+  sentenceTranslation: We're having a party on Saturday evening.
+  hint: (Saturday)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: daily-routine
+  cardType: recognition
+  prompt: encore
+  answer: again
+  explanation: Depending on context it means again, still or more.
+  lemma: encore
+  target: encore
+  sentence: Il pleut encore ce matin.
+  sentenceTranslation: It's raining again this morning.
+  acceptedAnswers:
+    - still
+    - more
+  grammarTags:
+    - adverb
+- id: french-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: health-help
+  cardType: production
+  prompt: it hurts here
+  answer: j'ai mal ici
+  explanation: Say it while pointing to the painful place.
+  lemma: j'ai mal ici
+  target: j'ai mal ici
+  sentence: Docteur, j'ai mal ici.
+  sentenceTranslation: Doctor, it hurts here.
+  acceptedAnswers:
+    - ça fait mal ici
+    - ça me fait mal ici
+  grammarTags:
+    - expression
+- id: french-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: work-study
+  cardType: recognition
+  prompt: le professeur
+  answer: the teacher
+  explanation: Students often say prof.
+  lemma: professeur
+  target: le professeur
+  sentence: Le professeur parle trop vite.
+  sentenceTranslation: The teacher speaks too fast.
+  acceptedAnswers:
+    - the professor
+    - teacher
+    - professor
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: opinions
+  cardType: cloze
+  prompt: Elle ___ le froid.
+  answer: déteste
+  explanation: Use the definite article for things in general.
+  lemma: détester
+  target: déteste
+  sentence: Elle déteste le froid.
+  sentenceTranslation: She hates the cold.
+  hint: (hate, elle form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: travel
+  cardType: recognition
+  prompt: l'avion
+  answer: the plane
+  explanation: En avion means by plane.
+  lemma: avion
+  target: l'avion
+  sentence: L'avion arrive à dix heures.
+  sentenceTranslation: The plane arrives at ten o'clock.
+  acceptedAnswers:
+    - the airplane
+    - the aeroplane
+    - plane
+    - airplane
+    - aeroplane
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: food-dining
+  cardType: recognition
+  prompt: les légumes
+  answer: the vegetables
+  explanation: One vegetable is un légume.
+  lemma: légume
+  target: les légumes
+  sentence: Les légumes sont frais au marché.
+  sentenceTranslation: The vegetables are fresh at the market.
+  acceptedAnswers:
+    - vegetables
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: french-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: shopping
+  cardType: recognition
+  prompt: les chaussures
+  answer: the shoes
+  explanation: One shoe is une chaussure.
+  lemma: chaussure
+  target: les chaussures
+  sentence: Les chaussures sont trop petites.
+  sentenceTranslation: The shoes are too small.
+  acceptedAnswers:
+    - shoes
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+- id: french-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je ___ à sept heures.
+  answer: me lève
+  explanation: Reflexive verbs keep the pronoun me, te, se before the verb.
+  lemma: se lever
+  target: me lève
+  sentence: Je me lève à sept heures.
+  sentenceTranslation: I get up at seven o'clock.
+  hint: (get up, je form)
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: connectors
+  cardType: production
+  prompt: and then
+  answer: et puis
+  explanation: Puis links steps in a sequence.
+  lemma: puis
+  target: et puis
+  sentence: On mange, et puis on part.
+  sentenceTranslation: We eat, and then we leave.
+  acceptedAnswers:
+    - et ensuite
+    - et après
+    - puis
+  grammarTags:
+    - adverb
+- id: french-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: health-help
+  cardType: recognition
+  prompt: la main
+  answer: the hand
+  explanation: Feminine, even though it ends in a consonant.
+  lemma: main
+  target: la main
+  sentence: Donne-moi la main, s'il te plaît.
+  sentenceTranslation: Give me your hand, please.
+  acceptedAnswers:
+    - hand
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: time-numbers
+  cardType: cloze
+  prompt: Il est huit heures ___.
+  answer: trente
+  explanation: In conversation et demie is just as common.
+  lemma: trente
+  target: trente
+  sentence: Il est huit heures trente.
+  sentenceTranslation: It's eight thirty.
+  acceptedAnswers:
+    - et demie
+  hint: (half past, thirty)
+  grammarTags:
+    - number
+- id: french-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: work-study
+  cardType: recognition
+  prompt: la réunion
+  answer: the meeting
+  explanation: A work meeting, not a family reunion.
+  lemma: réunion
+  target: la réunion
+  sentence: La réunion commence dans une heure.
+  sentenceTranslation: The meeting starts in an hour.
+  acceptedAnswers:
+    - meeting
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: travel
+  cardType: recognition
+  prompt: le pays
+  answer: the country
+  explanation: Pronounced pay-ee. The final s is in the singular too.
+  lemma: pays
+  target: le pays
+  sentence: La France est le pays du fromage.
+  sentenceTranslation: France is the country of cheese.
+  acceptedAnswers:
+    - country
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: opinions
+  cardType: recognition
+  prompt: c'est vrai
+  answer: it's true
+  explanation: With a rising tone it means really.
+  lemma: vrai
+  target: c'est vrai
+  sentence: Oui, c'est vrai, il est tard.
+  sentenceTranslation: Yes, it's true, it's late.
+  acceptedAnswers:
+    - that's true
+    - that's right
+    - it is true
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: daily-routine
+  cardType: cloze
+  prompt: Le soir, on ___ un film.
+  answer: regarde
+  explanation: Regarder takes no preposition for at.
+  lemma: regarder
+  target: regarde
+  sentence: Le soir, on regarde un film.
+  sentenceTranslation: In the evening we watch a film.
+  hint: (watch, on form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: food-dining
+  cardType: recognition
+  prompt: le petit-déjeuner
+  answer: breakfast
+  explanation: Déjeuner is lunch and dîner is dinner in France.
+  lemma: petit-déjeuner
+  target: le petit-déjeuner
+  sentence: Le petit-déjeuner est à huit heures.
+  sentenceTranslation: Breakfast is at eight o'clock.
+  acceptedAnswers:
+    - the breakfast
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: shopping
+  cardType: recognition
+  prompt: le marché
+  answer: the market
+  explanation: Bon marché means cheap.
+  lemma: marché
+  target: le marché
+  sentence: Le marché est ouvert le samedi.
+  sentenceTranslation: The market is open on Saturdays.
+  acceptedAnswers:
+    - market
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: time-numbers
+  cardType: production
+  prompt: what time is it?
+  answer: quelle heure est-il ?
+  explanation: Il est quelle heure is more common in speech.
+  lemma: quelle heure
+  target: quelle heure est-il ?
+  sentence: Pardon, quelle heure est-il ?
+  sentenceTranslation: Excuse me, what time is it?
+  acceptedAnswers:
+    - quelle heure est-il
+    - il est quelle heure ?
+    - il est quelle heure
+  grammarTags:
+    - question
+- id: french-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: health-help
+  cardType: recognition
+  prompt: j'ai froid
+  answer: I am cold
+  explanation: Use avoir for how you feel and il fait froid for weather.
+  lemma: froid
+  target: j'ai froid
+  sentence: Ferme la fenêtre, j'ai froid.
+  sentenceTranslation: Close the window, I am cold.
+  acceptedAnswers:
+    - I'm cold
+  grammarTags:
+    - expression
+- id: french-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: daily-routine
+  cardType: cloze
+  prompt: Le bébé ___ dans sa chambre.
+  answer: dort
+  explanation: The French present covers both sleeps and is sleeping.
+  lemma: dormir
+  target: dort
+  sentence: Le bébé dort dans sa chambre.
+  sentenceTranslation: The baby is sleeping in his room.
+  hint: (sleep, il form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: work-study
+  cardType: recognition
+  prompt: l'ordinateur
+  answer: the computer
+  explanation: A laptop is un ordinateur portable.
+  lemma: ordinateur
+  target: l'ordinateur
+  sentence: L'ordinateur ne marche pas.
+  sentenceTranslation: The computer isn't working.
+  acceptedAnswers:
+    - computer
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: connectors
+  cardType: recognition
+  prompt: aussi
+  answer: also
+  explanation: Moi aussi means me too.
+  lemma: aussi
+  target: aussi
+  sentence: Moi aussi, j'aime danser.
+  sentenceTranslation: I like dancing too.
+  acceptedAnswers:
+    - too
+    - as well
+  grammarTags:
+    - adverb
+- id: french-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: travel
+  cardType: cloze
+  prompt: On ___ trois jours à Nice.
+  answer: reste
+  explanation: A false friend. To rest is se reposer.
+  lemma: rester
+  target: reste
+  sentence: On reste trois jours à Nice.
+  sentenceTranslation: We're staying three days in Nice.
+  acceptedAnswers:
+    - passe
+  hint: (stay, on form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: opinions
+  cardType: recognition
+  prompt: facile
+  answer: easy
+  explanation: Same form for masculine and feminine.
+  lemma: facile
+  target: facile
+  sentence: Cet exercice est très facile.
+  sentenceTranslation: This exercise is very easy.
+  grammarTags:
+    - adjective
+    - singular
+- id: french-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: shopping
+  cardType: cloze
+  prompt: Le magasin ___ à neuf heures.
+  answer: ouvre
+  explanation: Ouvrir ends like an er verb in the present.
+  lemma: ouvrir
+  target: ouvre
+  sentence: Le magasin ouvre à neuf heures.
+  sentenceTranslation: The shop opens at nine o'clock.
+  hint: (open)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: food-dining
+  cardType: cloze
+  prompt: Tu peux me passer ___ ?
+  answer: le sel
+  explanation: Le poivre is pepper.
+  lemma: sel
+  target: le sel
+  sentence: Tu peux me passer le sel ?
+  sentenceTranslation: Can you pass me the salt?
+  hint: (the salt)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: health-help
+  cardType: recognition
+  prompt: j'ai chaud
+  answer: I am hot
+  explanation: Use avoir here. Être chaud has other meanings in slang.
+  lemma: chaud
+  target: j'ai chaud
+  sentence: J'ai chaud avec ce manteau.
+  sentenceTranslation: I am hot in this coat.
+  acceptedAnswers:
+    - I'm hot
+    - I'm warm
+    - I am warm
+  grammarTags:
+    - expression
+- id: french-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: time-numbers
+  cardType: recognition
+  prompt: l'année
+  answer: the year
+  explanation: Use an after numbers, as in deux ans.
+  lemma: année
+  target: l'année
+  sentence: L'année commence en janvier.
+  sentenceTranslation: The year starts in January.
+  acceptedAnswers:
+    - year
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: daily-routine
+  cardType: production
+  prompt: the dog
+  answer: le chien
+  explanation: A female dog is une chienne.
+  lemma: chien
+  target: le chien
+  sentence: Le chien dort sous la table.
+  sentenceTranslation: The dog is sleeping under the table.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: work-study
+  cardType: production
+  prompt: the phone
+  answer: le téléphone
+  explanation: A mobile is often called un portable.
+  lemma: téléphone
+  target: le téléphone
+  sentence: Le téléphone sonne encore.
+  sentenceTranslation: The phone is ringing again.
+  acceptedAnswers:
+    - le portable
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: connectors
+  cardType: recognition
+  prompt: alors
+  answer: so
+  explanation: A common filler to open a sentence or draw a conclusion.
+  lemma: alors
+  target: alors
+  sentence: Alors, qu'est-ce qu'on fait ?
+  sentenceTranslation: So, what do we do?
+  acceptedAnswers:
+    - then
+    - well
+  grammarTags:
+    - adverb
+- id: french-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: travel
+  cardType: production
+  prompt: the airport
+  answer: l'aéroport
+  explanation: Pronounce a and é as two separate sounds.
+  lemma: aéroport
+  target: l'aéroport
+  sentence: L'aéroport est loin de la ville.
+  sentenceTranslation: The airport is far from the city.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: food-dining
+  cardType: cloze
+  prompt: Tu veux manger ___ ?
+  answer: quelque chose
+  explanation: Add de before an adjective, as in quelque chose de bon.
+  lemma: quelque chose
+  target: quelque chose
+  sentence: Tu veux manger quelque chose ?
+  sentenceTranslation: Do you want to eat something?
+  hint: (something)
+  grammarTags:
+    - pronoun
+- id: french-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: shopping
+  cardType: recognition
+  prompt: j'achète
+  answer: I buy
+  explanation: The accent appears with je, tu, il and ils but not with nous.
+  lemma: acheter
+  target: j'achète
+  sentence: J'achète du pain tous les jours.
+  sentenceTranslation: I buy bread every day.
+  acceptedAnswers:
+    - I am buying
+    - I'm buying
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: opinions
+  cardType: recognition
+  prompt: difficile
+  answer: difficult
+  explanation: In casual speech people often say dur.
+  lemma: difficile
+  target: difficile
+  sentence: Le français n'est pas difficile.
+  sentenceTranslation: French is not difficult.
+  acceptedAnswers:
+    - hard
+  grammarTags:
+    - adjective
+    - singular
+- id: french-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: health-help
+  cardType: cloze
+  prompt: Je ne ___ pas bien.
+  answer: me sens
+  explanation: Se sentir bien or mal describes your health or mood.
+  lemma: se sentir
+  target: me sens
+  sentence: Je ne me sens pas bien.
+  sentenceTranslation: I don't feel well.
+  hint: (feel, je form)
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: daily-routine
+  cardType: production
+  prompt: the cat
+  answer: le chat
+  explanation: The final t is silent.
+  lemma: chat
+  target: le chat
+  sentence: Le chat boit du lait.
+  sentenceTranslation: The cat is drinking milk.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: time-numbers
+  cardType: recognition
+  prompt: le mois
+  answer: the month
+  explanation: The s is there in the singular too.
+  lemma: mois
+  target: le mois
+  sentence: Décembre est le mois de Noël.
+  sentenceTranslation: December is the month of Christmas.
+  acceptedAnswers:
+    - month
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: daily-routine
+  cardType: recognition
+  prompt: la porte
+  answer: the door
+  explanation: An airport gate is also une porte.
+  lemma: porte
+  target: la porte
+  sentence: La porte est ouverte.
+  sentenceTranslation: The door is open.
+  acceptedAnswers:
+    - the gate
+    - door
+    - gate
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: food-dining
+  cardType: production
+  prompt: the egg
+  answer: l'œuf
+  explanation: The f is heard in the singular but silent in les œufs.
+  lemma: œuf
+  target: l'œuf
+  sentence: L'œuf est encore chaud.
+  sentenceTranslation: The egg is still hot.
+  acceptedAnswers:
+    - l'oeuf
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: travel
+  cardType: cloze
+  prompt: On prend ___ ou un taxi ?
+  answer: le métro
+  explanation: En métro means by metro.
+  lemma: métro
+  target: le métro
+  sentence: On prend le métro ou un taxi ?
+  sentenceTranslation: Shall we take the metro or a taxi?
+  hint: (the subway, underground)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: time-numbers
+  cardType: recognition
+  prompt: midi
+  answer: noon
+  explanation: Entre midi et deux is the typical lunch break.
+  lemma: midi
+  target: midi
+  sentence: On se retrouve à midi.
+  sentenceTranslation: We're meeting at noon.
+  acceptedAnswers:
+    - midday
+    - twelve o'clock
+    - 12 pm
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: shopping
+  cardType: production
+  prompt: the shirt
+  answer: la chemise
+  explanation: With a collar and buttons. A T-shirt is un tee-shirt.
+  lemma: chemise
+  target: la chemise
+  sentence: La chemise blanche est à Paul.
+  sentenceTranslation: The white shirt is Paul's.
+  hint: (with buttons)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: daily-routine
+  cardType: cloze
+  prompt: Le samedi, on ___ avec des amis.
+  answer: sort
+  explanation: It takes the pattern je sors, tu sors, il sort.
+  lemma: sortir
+  target: sort
+  sentence: Le samedi, on sort avec des amis.
+  sentenceTranslation: On Saturdays we go out with friends.
+  hint: (go out, on form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: work-study
+  cardType: production
+  prompt: I work here
+  answer: je travaille ici
+  explanation: The present also covers I am working here.
+  lemma: je travaille ici
+  target: je travaille ici
+  sentence: Oui, je travaille ici le samedi.
+  sentenceTranslation: Yes, I work here on Saturdays.
+  acceptedAnswers:
+    - je bosse ici
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: travel
+  cardType: cloze
+  prompt: Nous ___ à Lyon ce soir.
+  answer: arrivons
+  explanation: The nous form of er verbs ends in ons.
+  lemma: arriver
+  target: arrivons
+  sentence: Nous arrivons à Lyon ce soir.
+  sentenceTranslation: We arrive in Lyon tonight.
+  hint: (arrive, nous form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: time-numbers
+  cardType: recognition
+  prompt: cet après-midi
+  answer: this afternoon
+  explanation: Cet replaces ce before a vowel sound.
+  lemma: après-midi
+  target: cet après-midi
+  sentence: Tu es libre cet après-midi ?
+  sentenceTranslation: Are you free this afternoon?
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: health-help
+  cardType: production
+  prompt: I am ill
+  answer: je suis malade
+  explanation: Malade does not change between masculine and feminine.
+  lemma: je suis malade
+  target: je suis malade
+  sentence: Je reste au lit, je suis malade.
+  sentenceTranslation: I'm staying in bed, I am ill.
+  grammarTags:
+    - adjective
+    - singular
+- id: french-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: food-dining
+  cardType: cloze
+  prompt: Mon mari ___ très bien.
+  answer: cuisine
+  explanation: Faire la cuisine is a common alternative.
+  lemma: cuisiner
+  target: cuisine
+  sentence: Mon mari cuisine très bien.
+  sentenceTranslation: My husband cooks very well.
+  acceptedAnswers:
+    - fait la cuisine
+  hint: (cook, il form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: daily-routine
+  cardType: recognition
+  prompt: la fenêtre
+  answer: the window
+  explanation: A shop window is une vitrine.
+  lemma: fenêtre
+  target: la fenêtre
+  sentence: Ouvre la fenêtre, il fait chaud.
+  sentenceTranslation: Open the window, it's hot.
+  acceptedAnswers:
+    - window
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: opinions
+  cardType: production
+  prompt: I don't like that
+  answer: je n'aime pas ça
+  explanation: Ne and pas go around the verb.
+  lemma: je n'aime pas ça
+  target: je n'aime pas ça
+  sentence: Beurk, je n'aime pas ça !
+  sentenceTranslation: Yuck, I don't like that!
+  acceptedAnswers:
+    - j'aime pas ça
+    - je n'aime pas cela
+  grammarTags:
+    - verb
+    - present
+    - negation
+- id: french-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: shopping
+  cardType: cloze
+  prompt: Vous voulez ___ par carte ?
+  answer: payer
+  explanation: Pay for something is payer quelque chose, with no extra word.
+  lemma: payer
+  target: payer
+  sentence: Vous voulez payer par carte ?
+  sentenceTranslation: Would you like to pay by card?
+  acceptedAnswers:
+    - régler
+  hint: (to pay)
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: time-numbers
+  cardType: recognition
+  prompt: le temps
+  answer: time
+  explanation: It also means weather. The p and s are silent.
+  lemma: temps
+  target: le temps
+  sentence: Je n'ai pas le temps aujourd'hui.
+  sentenceTranslation: I don't have time today.
+  acceptedAnswers:
+    - the time
+    - the weather
+    - weather
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: travel
+  cardType: cloze
+  prompt: Demain, on ___ le château.
+  answer: visite
+  explanation: Only for places. To visit a person is rendre visite à.
+  lemma: visiter
+  target: visite
+  sentence: Demain, on visite le château.
+  sentenceTranslation: Tomorrow we're visiting the castle.
+  hint: (visit a place, on form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: daily-routine
+  cardType: recognition
+  prompt: la cuisine
+  answer: the kitchen
+  explanation: Also means cooking. Faire la cuisine means to cook.
+  lemma: cuisine
+  target: la cuisine
+  sentence: Papa est dans la cuisine.
+  sentenceTranslation: Dad is in the kitchen.
+  acceptedAnswers:
+    - the cooking
+    - cooking
+    - kitchen
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: food-dining
+  cardType: recognition
+  prompt: l'assiette
+  answer: the plate
+  explanation: Une assiette is the dish you eat from. Un plat is a course.
+  lemma: assiette
+  target: l'assiette
+  sentence: L'assiette est sur la table.
+  sentenceTranslation: The plate is on the table.
+  acceptedAnswers:
+    - plate
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: connectors
+  cardType: cloze
+  prompt: Viens ___ tu as le temps.
+  answer: si
+  explanation: It becomes s' only before il and ils.
+  lemma: si
+  target: si
+  sentence: Viens si tu as le temps.
+  sentenceTranslation: Come if you have time.
+  hint: (if)
+  grammarTags:
+    - conjunction
+- id: french-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: work-study
+  cardType: cloze
+  prompt: Vous ___ la question ?
+  answer: comprenez
+  explanation: It is conjugated like prendre.
+  lemma: comprendre
+  target: comprenez
+  sentence: Vous comprenez la question ?
+  sentenceTranslation: Do you understand the question?
+  hint: (understand, vous form)
+  grammarTags:
+    - verb
+    - present
+    - formal
+- id: french-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: time-numbers
+  cardType: recognition
+  prompt: premier
+  answer: first
+  explanation: The feminine is première. It goes before the noun.
+  lemma: premier
+  target: premier
+  sentence: C'est mon premier voyage en France.
+  sentenceTranslation: It's my first trip to France.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: daily-routine
+  cardType: recognition
+  prompt: le lit
+  answer: the bed
+  explanation: Au lit means in bed or time for bed.
+  lemma: lit
+  target: le lit
+  sentence: Le chat dort sur le lit.
+  sentenceTranslation: The cat sleeps on the bed.
+  acceptedAnswers:
+    - bed
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: travel
+  cardType: recognition
+  prompt: la route
+  answer: the road
+  explanation: Between towns use route. Inside a town use rue.
+  lemma: route
+  target: la route
+  sentence: La route est longue jusqu'à Nice.
+  sentenceTranslation: The road to Nice is long.
+  acceptedAnswers:
+    - road
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: shopping
+  cardType: cloze
+  prompt: Je peux ___ cette veste ?
+  answer: essayer
+  explanation: The fitting room is la cabine.
+  lemma: essayer
+  target: essayer
+  sentence: Je peux essayer cette veste ?
+  sentenceTranslation: Can I try on this jacket?
+  hint: (to try on)
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: health-help
+  cardType: cloze
+  prompt: Tu es malade, il faut ___.
+  answer: te reposer
+  explanation: The pronoun matches the person, so te goes with tu.
+  lemma: se reposer
+  target: te reposer
+  sentence: Tu es malade, il faut te reposer.
+  sentenceTranslation: You're ill, you need to rest.
+  hint: (to rest)
+  grammarTags:
+    - verb
+    - infinitive
+    - reflexive
+  acceptedAnswers:
+    - se reposer
+- id: french-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: food-dining
+  cardType: recognition
+  prompt: le verre
+  answer: the glass
+  explanation: Prendre un verre means to have a drink.
+  lemma: verre
+  target: le verre
+  sentence: Le verre est vide.
+  sentenceTranslation: The glass is empty.
+  acceptedAnswers:
+    - glass
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: daily-routine
+  cardType: recognition
+  prompt: la douche
+  answer: the shower
+  explanation: Prendre une douche means to take a shower.
+  lemma: douche
+  target: la douche
+  sentence: La douche est en haut.
+  sentenceTranslation: The shower is upstairs.
+  acceptedAnswers:
+    - shower
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: travel
+  cardType: recognition
+  prompt: la mer
+  answer: the sea
+  explanation: It sounds exactly like mère, mother.
+  lemma: mer
+  target: la mer
+  sentence: La mer est calme ce matin.
+  sentenceTranslation: The sea is calm this morning.
+  acceptedAnswers:
+    - sea
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: time-numbers
+  cardType: production
+  prompt: one minute
+  answer: une minute
+  explanation: Une minute is also used like just a moment.
+  lemma: minute
+  target: une minute
+  sentence: Attendez une minute, s'il vous plaît.
+  sentenceTranslation: Wait one minute, please.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: shopping
+  cardType: recognition
+  prompt: le prix
+  answer: the price
+  explanation: It also means prize. The x is silent.
+  lemma: prix
+  target: le prix
+  sentence: Le prix est sur l'étiquette.
+  sentenceTranslation: The price is on the label.
+  acceptedAnswers:
+    - the prize
+    - price
+    - prize
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: opinions
+  cardType: recognition
+  prompt: gentil
+  answer: kind
+  explanation: A false friend for gentle. The feminine is gentille.
+  lemma: gentil
+  target: gentil
+  sentence: Ton père est très gentil.
+  sentenceTranslation: Your father is very kind.
+  acceptedAnswers:
+    - nice
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: food-dining
+  cardType: recognition
+  prompt: le poisson
+  answer: the fish
+  explanation: Take care with the double s. Poison has only one.
+  lemma: poisson
+  target: le poisson
+  sentence: Le poisson est très frais ici.
+  sentenceTranslation: The fish is very fresh here.
+  acceptedAnswers:
+    - fish
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: daily-routine
+  cardType: production
+  prompt: the key
+  answer: la clé
+  explanation: Also spelled clef, with the same sound.
+  lemma: clé
+  target: la clé
+  sentence: La clé est sur la porte.
+  sentenceTranslation: The key is in the door.
+  acceptedAnswers:
+    - la clef
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: work-study
+  cardType: recognition
+  prompt: le collègue
+  answer: the colleague
+  explanation: For a woman say la collègue.
+  lemma: collègue
+  target: le collègue
+  sentence: Le collègue de Marie est gentil.
+  sentenceTranslation: Marie's colleague is nice.
+  acceptedAnswers:
+    - the coworker
+    - the co-worker
+    - colleague
+    - coworker
+    - co-worker
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: health-help
+  cardType: recognition
+  prompt: le ventre
+  answer: the belly
+  explanation: J'ai mal au ventre means I have a stomach ache.
+  lemma: ventre
+  target: le ventre
+  sentence: Le ventre du chat est blanc.
+  sentenceTranslation: The cat's belly is white.
+  acceptedAnswers:
+    - the stomach
+    - the tummy
+    - belly
+    - stomach
+    - tummy
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: travel
+  cardType: recognition
+  prompt: la valise
+  answer: the suitcase
+  explanation: Faire sa valise means to pack.
+  lemma: valise
+  target: la valise
+  sentence: La valise est très lourde.
+  sentenceTranslation: The suitcase is very heavy.
+  acceptedAnswers:
+    - suitcase
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: time-numbers
+  cardType: cloze
+  prompt: Ma fille a cinq ___.
+  answer: ans
+  explanation: Age uses avoir, and the word ans is required.
+  lemma: avoir ans
+  target: ans
+  sentence: Ma fille a cinq ans.
+  sentenceTranslation: My daughter is five years old.
+  hint: (years old)
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: french-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: connectors
+  cardType: cloze
+  prompt: Il pleut, ___ je reste ici.
+  answer: donc
+  explanation: The final c is pronounced.
+  lemma: donc
+  target: donc
+  sentence: Il pleut, donc je reste ici.
+  sentenceTranslation: It's raining, so I'm staying here.
+  acceptedAnswers:
+    - alors
+  hint: (so, therefore)
+  grammarTags:
+    - conjunction
+- id: french-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: daily-routine
+  cardType: production
+  prompt: the husband
+  answer: le mari
+  explanation: The feminine counterpart is la femme.
+  lemma: mari
+  target: le mari
+  sentence: Le mari de Sophie est italien.
+  sentenceTranslation: Sophie's husband is Italian.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: shopping
+  cardType: recognition
+  prompt: la taille
+  answer: the size
+  explanation: For clothes. Shoe size is la pointure.
+  lemma: taille
+  target: la taille
+  sentence: Quelle est la taille de ce pull ?
+  sentenceTranslation: What size is this jumper?
+  acceptedAnswers:
+    - the height
+    - the waist
+    - size
+    - height
+    - waist
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: food-dining
+  cardType: recognition
+  prompt: la pomme
+  answer: the apple
+  explanation: Une pomme de terre is a potato.
+  lemma: pomme
+  target: la pomme
+  sentence: Elle mange la pomme verte.
+  sentenceTranslation: She's eating the green apple.
+  acceptedAnswers:
+    - apple
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: travel
+  cardType: production
+  prompt: the beach
+  answer: la plage
+  explanation: À la plage means at or to the beach.
+  lemma: plage
+  target: la plage
+  sentence: La plage est à dix minutes.
+  sentenceTranslation: The beach is ten minutes away.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: time-numbers
+  cardType: cloze
+  prompt: Il faut partir ___ midi.
+  answer: avant
+  explanation: The opposite is après.
+  lemma: avant
+  target: avant
+  sentence: Il faut partir avant midi.
+  sentenceTranslation: We have to leave before noon.
+  hint: (before)
+  grammarTags:
+    - preposition
+- id: french-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je ___ vers onze heures.
+  answer: me couche
+  explanation: The opposite is se lever.
+  lemma: se coucher
+  target: me couche
+  sentence: Je me couche vers onze heures.
+  sentenceTranslation: I go to bed around eleven.
+  hint: (go to bed, je form)
+  grammarTags:
+    - verb
+    - present
+    - reflexive
+- id: french-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: opinions
+  cardType: recognition
+  prompt: bien sûr
+  answer: of course
+  explanation: A warm way to say yes.
+  lemma: bien sûr
+  target: bien sûr
+  sentence: Oui, bien sûr, entrez !
+  sentenceTranslation: Yes, of course, come in!
+  acceptedAnswers:
+    - certainly
+    - sure
+  grammarTags:
+    - expression
+- id: french-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: work-study
+  cardType: recognition
+  prompt: le mot
+  answer: the word
+  explanation: The final t is silent.
+  lemma: mot
+  target: le mot
+  sentence: Je ne connais pas le mot en anglais.
+  sentenceTranslation: I don't know the word in English.
+  acceptedAnswers:
+    - word
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: health-help
+  cardType: recognition
+  prompt: attention
+  answer: watch out
+  explanation: Faire attention means to be careful.
+  lemma: attention
+  target: attention
+  sentence: Attention, la rue est dangereuse !
+  sentenceTranslation: Watch out, the street is dangerous!
+  acceptedAnswers:
+    - careful
+    - be careful
+    - look out
+  grammarTags:
+    - interjection
+- id: french-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: shopping
+  cardType: recognition
+  prompt: ouvert
+  answer: open
+  explanation: The opposite is fermé.
+  lemma: ouvert
+  target: ouvert
+  sentence: Le café est ouvert ce soir ?
+  sentenceTranslation: Is the café open tonight?
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: food-dining
+  cardType: cloze
+  prompt: Il n'y a ___ lait ce matin.
+  answer: pas de
+  explanation: After a negative, du, de la, un and une become de.
+  lemma: pas de
+  target: pas de
+  sentence: Il n'y a pas de lait ce matin.
+  sentenceTranslation: There isn't any milk this morning.
+  acceptedAnswers:
+    - plus de
+  hint: (not any)
+  grammarTags:
+    - negation
+- id: french-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: time-numbers
+  cardType: production
+  prompt: Sunday
+  answer: dimanche
+  explanation: Many shops are closed on this day.
+  lemma: dimanche
+  target: dimanche
+  sentence: Dimanche, on mange chez mamie.
+  sentenceTranslation: On Sunday we're eating at Grandma's.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: travel
+  cardType: recognition
+  prompt: gratuit
+  answer: free
+  explanation: Free of charge. Free in the sense of available is libre.
+  lemma: gratuit
+  target: gratuit
+  sentence: Le musée est gratuit le dimanche.
+  sentenceTranslation: The museum is free on Sundays.
+  acceptedAnswers:
+    - free of charge
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: daily-routine
+  cardType: cloze
+  prompt: Elle ___ le journal le matin.
+  answer: lit
+  explanation: The t is silent. It looks like le lit, the bed.
+  lemma: lire
+  target: lit
+  sentence: Elle lit le journal le matin.
+  sentenceTranslation: She reads the newspaper in the morning.
+  hint: (read, elle form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: daily-routine
+  cardType: recognition
+  prompt: le voisin
+  answer: the neighbour
+  explanation: The feminine is la voisine.
+  lemma: voisin
+  target: le voisin
+  sentence: Le voisin a un gros chien.
+  sentenceTranslation: The neighbour has a big dog.
+  acceptedAnswers:
+    - the neighbor
+    - neighbour
+    - neighbor
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: food-dining
+  cardType: production
+  prompt: the butter
+  answer: le beurre
+  explanation: In Brittany it is usually salted, or demi-sel.
+  lemma: beurre
+  target: le beurre
+  sentence: Le beurre est dans le frigo.
+  sentenceTranslation: The butter is in the fridge.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: travel
+  cardType: cloze
+  prompt: J'___ le bus depuis dix minutes.
+  answer: attends
+  explanation: A false friend. To attend is assister à.
+  lemma: attendre
+  target: attends
+  sentence: J'attends le bus depuis dix minutes.
+  sentenceTranslation: I've been waiting for the bus for ten minutes.
+  hint: (wait for, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: shopping
+  cardType: production
+  prompt: the trousers
+  answer: le pantalon
+  explanation: Singular in French for one pair.
+  lemma: pantalon
+  target: le pantalon
+  sentence: Le pantalon gris est trop long.
+  sentenceTranslation: The grey trousers are too long.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: time-numbers
+  cardType: recognition
+  prompt: la nuit
+  answer: the night
+  explanation: Il fait nuit means it is dark.
+  lemma: nuit
+  target: la nuit
+  sentence: La nuit, la rue est calme.
+  sentenceTranslation: At night the street is quiet.
+  acceptedAnswers:
+    - at night
+    - night
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: daily-routine
+  cardType: cloze
+  prompt: Je ___ à la maison vers six heures.
+  answer: rentre
+  explanation: Rentrer means to go back to where you live or stay.
+  lemma: rentrer
+  target: rentre
+  sentence: Je rentre à la maison vers six heures.
+  sentenceTranslation: I go home around six o'clock.
+  acceptedAnswers:
+    - retourne
+  hint: (go back home, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: work-study
+  cardType: production
+  prompt: I am not working tomorrow
+  answer: je ne travaille pas demain
+  explanation: The present can express a planned future.
+  lemma: je ne travaille pas demain
+  target: je ne travaille pas demain
+  sentence: Super, je ne travaille pas demain !
+  sentenceTranslation: Great, I am not working tomorrow!
+  acceptedAnswers:
+    - demain, je ne travaille pas
+    - je travaille pas demain
+  grammarTags:
+    - verb
+    - present
+    - negation
+- id: french-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: greetings
+  cardType: cloze
+  prompt: Tu ___ mon ami Pierre ?
+  answer: connais
+  explanation: Connaître is for people and places. Savoir is for facts.
+  lemma: connaître
+  target: connais
+  sentence: Tu connais mon ami Pierre ?
+  sentenceTranslation: Do you know my friend Pierre?
+  hint: (know a person, tu form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: health-help
+  cardType: production
+  prompt: the tooth
+  answer: la dent
+  explanation: J'ai mal aux dents means I have toothache.
+  lemma: dent
+  target: la dent
+  sentence: La dent de lait est tombée.
+  sentenceTranslation: The baby tooth fell out.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: daily-routine
+  cardType: recognition
+  prompt: le jardin
+  answer: the garden
+  explanation: Un jardin public is a small park.
+  lemma: jardin
+  target: le jardin
+  sentence: Les enfants jouent dans le jardin.
+  sentenceTranslation: The children are playing in the garden.
+  acceptedAnswers:
+    - the yard
+    - garden
+    - yard
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: travel
+  cardType: cloze
+  prompt: Cet été, je vais ___ Italie.
+  answer: en
+  explanation: Use en for feminine countries and au for masculine ones.
+  lemma: en
+  target: en
+  sentence: Cet été, je vais en Italie.
+  sentenceTranslation: This summer I'm going to Italy.
+  hint: (to, before a feminine country)
+  grammarTags:
+    - preposition
+- id: french-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: connectors
+  cardType: cloze
+  prompt: On prend un café ___ le repas.
+  answer: après
+  explanation: The opposite is avant.
+  lemma: après
+  target: après
+  sentence: On prend un café après le repas.
+  sentenceTranslation: We have a coffee after the meal.
+  hint: (after)
+  grammarTags:
+    - preposition
+- id: french-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: time-numbers
+  cardType: recognition
+  prompt: bientôt
+  answer: soon
+  explanation: À bientôt means see you soon.
+  lemma: bientôt
+  target: bientôt
+  sentence: Le train arrive bientôt.
+  sentenceTranslation: The train is arriving soon.
+  grammarTags:
+    - adverb
+- id: french-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: opinions
+  cardType: production
+  prompt: it is a good idea
+  answer: c'est une bonne idée
+  explanation: Bonne comes before the noun and agrees with idée.
+  lemma: c'est une bonne idée
+  target: c'est une bonne idée
+  sentence: Un pique-nique ? Oui, c'est une bonne idée !
+  sentenceTranslation: A picnic? Yes, it is a good idea!
+  acceptedAnswers:
+    - bonne idée
+    - c'est une bonne idée !
+  grammarTags:
+    - expression
+- id: french-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: shopping
+  cardType: cloze
+  prompt: Est-ce que vous ___ des timbres ?
+  answer: vendez
+  explanation: Regular re verbs take ez with vous.
+  lemma: vendre
+  target: vendez
+  sentence: Est-ce que vous vendez des timbres ?
+  sentenceTranslation: Do you sell stamps?
+  hint: (sell, vous form)
+  grammarTags:
+    - verb
+    - present
+    - formal
+- id: french-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: daily-routine
+  cardType: recognition
+  prompt: nouveau
+  answer: new
+  explanation: Nouvel before a vowel and nouvelle in the feminine.
+  lemma: nouveau
+  target: nouveau
+  sentence: Tu aimes mon nouveau téléphone ?
+  sentenceTranslation: Do you like my new phone?
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: food-dining
+  cardType: recognition
+  prompt: le repas
+  answer: the meal
+  explanation: The final s is silent.
+  lemma: repas
+  target: le repas
+  sentence: Le repas est prêt.
+  sentenceTranslation: The meal is ready.
+  acceptedAnswers:
+    - meal
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: travel
+  cardType: recognition
+  prompt: la place
+  answer: the square
+  explanation: It also means a seat or space. Place in general is un endroit.
+  lemma: place
+  target: la place
+  sentence: Le café est sur la place.
+  sentenceTranslation: The café is on the square.
+  acceptedAnswers:
+    - the seat
+    - the space
+    - the room
+    - square
+    - seat
+    - space
+    - room
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: work-study
+  cardType: cloze
+  prompt: Tu peux ___ ton nom ici ?
+  answer: écrire
+  explanation: The present is j'écris, tu écris, il écrit.
+  lemma: écrire
+  target: écrire
+  sentence: Tu peux écrire ton nom ici ?
+  sentenceTranslation: Can you write your name here?
+  acceptedAnswers:
+    - mettre
+  hint: (to write)
+  grammarTags:
+    - verb
+    - infinitive
+- id: french-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: daily-routine
+  cardType: recognition
+  prompt: vieux
+  answer: old
+  explanation: Vieil before a vowel and vieille in the feminine.
+  lemma: vieux
+  target: vieux
+  sentence: C'est un vieux quartier.
+  sentenceTranslation: It's an old neighbourhood.
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: time-numbers
+  cardType: recognition
+  prompt: en retard
+  answer: late
+  explanation: For a person or train that is not on time. A late hour is tard.
+  lemma: en retard
+  target: en retard
+  sentence: Désolé, je suis en retard.
+  sentenceTranslation: Sorry, I'm late.
+  grammarTags:
+    - expression
+- id: french-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: health-help
+  cardType: cloze
+  prompt: Vite, ___ un médecin !
+  answer: appelez
+  explanation: Drop vous to make a command.
+  lemma: appeler
+  target: appelez
+  sentence: Vite, appelez un médecin !
+  sentenceTranslation: Quick, call a doctor!
+  hint: (call, vous command)
+  grammarTags:
+    - verb
+    - imperative
+    - formal
+- id: french-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: shopping
+  cardType: recognition
+  prompt: le vendeur
+  answer: the salesman
+  explanation: The feminine is la vendeuse.
+  lemma: vendeur
+  target: le vendeur
+  sentence: Le vendeur est très patient.
+  sentenceTranslation: The salesman is very patient.
+  acceptedAnswers:
+    - the shop assistant
+    - the seller
+    - the salesperson
+    - salesman
+    - shop assistant
+    - seller
+    - salesperson
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: connectors
+  cardType: cloze
+  prompt: J'habite ici ___ deux ans.
+  answer: depuis
+  explanation: Use the present tense because the action is still true.
+  lemma: depuis
+  target: depuis
+  sentence: J'habite ici depuis deux ans.
+  sentenceTranslation: I've lived here for two years.
+  hint: (for or since)
+  grammarTags:
+    - preposition
+- id: french-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: food-dining
+  cardType: production
+  prompt: the waiter
+  answer: le serveur
+  explanation: The feminine is la serveuse. Call him with monsieur, not garçon.
+  lemma: serveur
+  target: le serveur
+  sentence: Le serveur apporte les cafés.
+  sentenceTranslation: The waiter brings the coffees.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: daily-routine
+  cardType: recognition
+  prompt: seul
+  answer: alone
+  explanation: Before a noun it means only, as in un seul enfant.
+  lemma: seul
+  target: seul
+  sentence: Il habite seul à Paris.
+  sentenceTranslation: He lives alone in Paris.
+  acceptedAnswers:
+    - only
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: travel
+  cardType: recognition
+  prompt: le voyage
+  answer: the trip
+  explanation: Bon voyage means have a good trip.
+  lemma: voyage
+  target: le voyage
+  sentence: Le voyage dure trois heures.
+  sentenceTranslation: The trip lasts three hours.
+  acceptedAnswers:
+    - the journey
+    - trip
+    - journey
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: opinions
+  cardType: cloze
+  prompt: Qu'est-ce que tu ___ de ce film ?
+  answer: penses
+  explanation: Penser de asks for an opinion. Penser à means to think about.
+  lemma: penser
+  target: penses
+  sentence: Qu'est-ce que tu penses de ce film ?
+  sentenceTranslation: What do you think of this film?
+  hint: (think, tu form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: time-numbers
+  cardType: recognition
+  prompt: l'été
+  answer: summer
+  explanation: En été means in summer.
+  lemma: été
+  target: l'été
+  sentence: L'été, il fait très chaud ici.
+  sentenceTranslation: In summer it's very hot here.
+  acceptedAnswers:
+    - the summer
+    - in summer
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: daily-routine
+  cardType: recognition
+  prompt: souvent
+  answer: often
+  explanation: Goes right after the verb.
+  lemma: souvent
+  target: souvent
+  sentence: Je mange souvent au restaurant.
+  sentenceTranslation: I often eat at restaurants.
+  grammarTags:
+    - adverb
+- id: french-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: shopping
+  cardType: recognition
+  prompt: le manteau
+  answer: the coat
+  explanation: The plural is les manteaux.
+  lemma: manteau
+  target: le manteau
+  sentence: Le manteau noir est en solde.
+  sentenceTranslation: The black coat is on sale.
+  acceptedAnswers:
+    - coat
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: travel
+  cardType: production
+  prompt: the bridge
+  answer: le pont
+  explanation: Faire le pont means to take a long weekend.
+  lemma: pont
+  target: le pont
+  sentence: Le pont est très ancien.
+  sentenceTranslation: The bridge is very old.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: work-study
+  cardType: recognition
+  prompt: l'exercice
+  answer: the exercise
+  explanation: Masculine. Note the c where English has an s.
+  lemma: exercice
+  target: l'exercice
+  sentence: L'exercice est à la page dix.
+  sentenceTranslation: The exercise is on page ten.
+  acceptedAnswers:
+    - exercise
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: health-help
+  cardType: recognition
+  prompt: la jambe
+  answer: the leg
+  explanation: Avoir mal à la jambe means to have a sore leg.
+  lemma: jambe
+  target: la jambe
+  sentence: Elle a mal à la jambe gauche.
+  sentenceTranslation: Her left leg hurts.
+  acceptedAnswers:
+    - leg
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: daily-routine
+  cardType: production
+  prompt: the tree
+  answer: l'arbre
+  explanation: Almost all tree names are masculine too.
+  lemma: arbre
+  target: l'arbre
+  sentence: L'arbre est très vieux.
+  sentenceTranslation: The tree is very old.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: food-dining
+  cardType: recognition
+  prompt: la bière
+  answer: the beer
+  explanation: Une pression is a draught beer.
+  lemma: bière
+  target: la bière
+  sentence: La bière belge est excellente.
+  sentenceTranslation: Belgian beer is excellent.
+  acceptedAnswers:
+    - beer
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: french-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: connectors
+  cardType: recognition
+  prompt: peut-être
+  answer: maybe
+  explanation: Place it after the verb in simple sentences.
+  lemma: peut-être
+  target: peut-être
+  sentence: Il est peut-être au bureau.
+  sentenceTranslation: Maybe he's at the office.
+  acceptedAnswers:
+    - perhaps
+  grammarTags:
+    - adverb
+- id: french-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: greetings
+  cardType: production
+  prompt: see you later
+  answer: à tout à l'heure
+  explanation: Only for later the same day.
+  lemma: à tout à l'heure
+  target: à tout à l'heure
+  sentence: Je pars maintenant, à tout à l'heure !
+  sentenceTranslation: I'm leaving now, see you later!
+  acceptedAnswers:
+    - à plus tard
+    - à plus
+    - à toute
+  hint: (same day)
+  grammarTags:
+    - expression
+- id: french-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: shopping
+  cardType: cloze
+  prompt: Vous avez quelque chose de ___ cher ?
+  answer: moins
+  explanation: Moins cher is the usual way to say cheaper.
+  lemma: moins
+  target: moins
+  sentence: Vous avez quelque chose de moins cher ?
+  sentenceTranslation: Do you have something less expensive?
+  hint: (less)
+  grammarTags:
+    - adverb
+    - comparative
+- id: french-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: time-numbers
+  cardType: production
+  prompt: Friday
+  answer: vendredi
+  explanation: Days of the week are not capitalised inside a sentence.
+  lemma: vendredi
+  target: vendredi
+  sentence: Vendredi, je finis à midi.
+  sentenceTranslation: On Friday I finish at noon.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: daily-routine
+  cardType: recognition
+  prompt: jamais
+  answer: never
+  explanation: Used with ne, but ne is often dropped in speech.
+  lemma: jamais
+  target: jamais
+  sentence: Il ne boit jamais de café.
+  sentenceTranslation: He never drinks coffee.
+  acceptedAnswers:
+    - ever
+  grammarTags:
+    - adverb
+    - negation
+- id: french-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: travel
+  cardType: recognition
+  prompt: vite
+  answer: fast
+  explanation: An adverb. The adjective is rapide.
+  lemma: vite
+  target: vite
+  sentence: Tu marches trop vite !
+  sentenceTranslation: You walk too fast!
+  acceptedAnswers:
+    - quickly
+    - quick
+  grammarTags:
+    - adverb
+- id: french-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: opinions
+  cardType: recognition
+  prompt: content
+  answer: happy
+  explanation: The feminine is contente. Heureux is deeper happiness.
+  lemma: content
+  target: content
+  sentence: Je suis content de te voir.
+  sentenceTranslation: I'm happy to see you.
+  acceptedAnswers:
+    - glad
+    - pleased
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: daily-routine
+  cardType: cloze
+  prompt: J'___ la radio dans la voiture.
+  answer: écoute
+  explanation: No preposition is needed for listen to.
+  lemma: écouter
+  target: écoute
+  sentence: J'écoute la radio dans la voiture.
+  sentenceTranslation: I listen to the radio in the car.
+  hint: (listen to, je form)
+  grammarTags:
+    - verb
+    - present
+- id: french-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: work-study
+  cardType: recognition
+  prompt: les vacances
+  answer: the holidays
+  explanation: Always plural in this meaning.
+  lemma: vacances
+  target: les vacances
+  sentence: Les vacances commencent vendredi.
+  sentenceTranslation: The holidays start on Friday.
+  acceptedAnswers:
+    - the vacation
+    - the holiday
+    - holidays
+    - vacation
+    - holiday
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+- id: french-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: food-dining
+  cardType: cloze
+  prompt: Ce poulet est ___, merci !
+  answer: délicieux
+  explanation: The feminine is délicieuse.
+  lemma: délicieux
+  target: délicieux
+  sentence: Ce poulet est délicieux, merci !
+  sentenceTranslation: This chicken is delicious, thank you!
+  hint: (delicious)
+  grammarTags:
+    - adjective
+    - masculine
+    - singular
+- id: french-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: health-help
+  cardType: recognition
+  prompt: ça fait mal
+  answer: it hurts
+  explanation: Aïe is the French ouch.
+  lemma: ça fait mal
+  target: ça fait mal
+  sentence: Aïe, ça fait mal ici !
+  sentenceTranslation: Ouch, it hurts here!
+  acceptedAnswers:
+    - that hurts
+  grammarTags:
+    - expression
+- id: french-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: connectors
+  cardType: recognition
+  prompt: voilà
+  answer: here you are
+  explanation: Used when handing something over or concluding.
+  lemma: voilà
+  target: voilà
+  sentence: Voilà votre café, monsieur.
+  sentenceTranslation: Here you are, your coffee, sir.
+  acceptedAnswers:
+    - there you go
+    - here it is
+    - there it is
+    - here is
+  grammarTags:
+    - expression
+- id: french-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: time-numbers
+  cardType: cloze
+  prompt: Mon ___ est en mai.
+  answer: anniversaire
+  explanation: Bon anniversaire or joyeux anniversaire means happy birthday.
+  lemma: anniversaire
+  target: anniversaire
+  sentence: Mon anniversaire est en mai.
+  sentenceTranslation: My birthday is in May.
+  hint: (birthday)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: french-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: travel
+  cardType: production
+  prompt: I would like a ticket to Paris
+  answer: je voudrais un billet pour Paris
+  explanation: Pour introduces the destination of a ticket.
+  lemma: je voudrais un billet pour Paris
+  target: je voudrais un billet pour Paris
+  sentence: Bonjour, je voudrais un billet pour Paris.
+  sentenceTranslation: Hello, I would like a ticket to Paris.
+  acceptedAnswers:
+    - je voudrais un billet pour Paris, s'il vous plaît
+  grammarTags:
+    - expression
+- id: french-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: shopping
+  cardType: recognition
+  prompt: rouge
+  answer: red
+  explanation: Colours follow the noun.
+  lemma: rouge
+  target: rouge
+  sentence: Je cherche un sac rouge.
+  sentenceTranslation: I'm looking for a red bag.
+  grammarTags:
+    - adjective
+    - singular
+- id: french-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: daily-routine
+  cardType: cloze
+  prompt: Les enfants ___ dans le parc.
+  answer: jouent
+  explanation: The ent ending is silent.
+  lemma: jouer
+  target: jouent
+  sentence: Les enfants jouent dans le parc.
+  sentenceTranslation: The children are playing in the park.
+  acceptedAnswers:
+    - s'amusent
+  hint: (play, ils form)
+  grammarTags:
+    - verb
+    - present

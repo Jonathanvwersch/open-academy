@@ -1,0 +1,5927 @@
+- id: japanese-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: こんにちは
+  answer: hello
+  explanation: A daytime greeting. The final は is pronounced wa.
+  lemma: こんにちは
+  target: こんにちは
+  sentence: こんにちは、田中さん。お元気ですか。
+  sentenceTranslation: Hello, Tanaka. How are you?
+  acceptedAnswers:
+    - hi
+    - good afternoon
+  reading: こんにちは (Konnichiwa) | こんにちは、 たなか さん。 おげんき です か。 (Konnichiwa, Tanaka san. Ogenki desu ka.)
+  grammarTags:
+    - interjection
+
+- id: japanese-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: food-dining
+  cardType: production
+  prompt: please (when requesting something)
+  answer: お願いします
+  explanation: Place it after the thing you want. ください works after a noun too.
+  lemma: お願いします
+  target: お願いします
+  sentence: お水をお願いします。
+  sentenceTranslation: Water, please.
+  acceptedAnswers:
+    - おねがいします
+    - onegai shimasu
+    - onegaishimasu
+    - ください
+    - kudasai
+  reading: おねがい します (Onegai shimasu) | おみず を おねがい します。 (Omizu o onegai shimasu.)
+  grammarTags:
+    - expression
+    - polite
+
+- id: japanese-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: cloze
+  prompt: ___、駅はどこですか。
+  answer: すみません
+  explanation: Use it to get attention. It also works as a light apology.
+  lemma: すみません
+  target: すみません
+  sentence: すみません、駅はどこですか。
+  sentenceTranslation: Excuse me, where is the station?
+  acceptedAnswers:
+    - sumimasen
+    - すいません
+    - suimasen
+  hint: (excuse me)
+  reading: すみません (Sumimasen) | すみません、 えき は どこ です か。 (Sumimasen, eki wa doko desu ka.)
+  grammarTags:
+    - interjection
+
+- id: japanese-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: health-help
+  cardType: recognition
+  prompt: わかりません
+  answer: I don't understand
+  explanation: The negative of わかります. The thing not understood takes が.
+  lemma: わかる
+  target: わかりません
+  sentence: ごめんなさい、日本語がわかりません。
+  sentenceTranslation: Sorry, I don't understand Japanese.
+  acceptedAnswers:
+    - don't understand
+    - I do not understand
+    - do not understand
+    - I don't know
+  reading: わかりません (Wakarimasen) | ごめんなさい、 にほんご が わかりません。 (Gomennasai, Nihongo ga wakarimasen.)
+  grammarTags:
+    - verb
+    - godan
+    - negative
+    - polite
+
+- id: japanese-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: cloze
+  prompt: ___、学生ではありません。
+  answer: いいえ
+  explanation: Can sound firm. People often soften a refusal with ちょっと instead.
+  lemma: いいえ
+  target: いいえ
+  sentence: いいえ、学生ではありません。
+  sentenceTranslation: No, I am not a student.
+  acceptedAnswers:
+    - iie
+    - いえ
+    - ie
+  hint: (no)
+  reading: いいえ (Iie) | いいえ、 がくせい で は ありません。 (Iie, gakusei de wa arimasen.)
+  grammarTags:
+    - interjection
+
+- id: japanese-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: health-help
+  cardType: recognition
+  prompt: もう一度
+  answer: one more time
+  explanation: Combines もう (more) with 一度 (one time).
+  lemma: もう一度
+  target: もう一度
+  sentence: もう一度お願いします。
+  sentenceTranslation: One more time, please.
+  acceptedAnswers:
+    - once more
+    - again
+  reading: もう いちど (Mou ichido) | もう いちど おねがい します。 (Mou ichido onegai shimasu.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: greetings
+  cardType: production
+  prompt: good morning
+  answer: おはようございます
+  explanation: Say it until about ten or eleven. Friends just say おはよう.
+  lemma: おはようございます
+  target: おはようございます
+  sentence: おはようございます。今日は寒いですね。
+  sentenceTranslation: Good morning. It's cold today, isn't it?
+  acceptedAnswers:
+    - ohayou gozaimasu
+    - ohayougozaimasu
+    - おはよう
+    - ohayou
+  hint: (polite)
+  reading: おはよう ございます (Ohayou gozaimasu) | おはよう ございます。 きょう は さむい です ね。 (Ohayou gozaimasu. Kyou wa samui desu ne.)
+  grammarTags:
+    - interjection
+    - polite
+
+- id: japanese-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: health-help
+  cardType: cloze
+  prompt: もう少し___話してください。
+  answer: ゆっくり
+  explanation: A lifesaver when someone talks too fast.
+  lemma: ゆっくり
+  target: ゆっくり
+  sentence: もう少しゆっくり話してください。
+  sentenceTranslation: Please speak a little more slowly.
+  acceptedAnswers:
+    - yukkuri
+  hint: (slowly)
+  reading: ゆっくり (Yukkuri) | もう すこし ゆっくり はなして ください。 (Mou sukoshi yukkuri hanashite kudasai.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: greetings
+  cardType: recognition
+  prompt: ありがとうございます
+  answer: thank you
+  explanation: Drop ございます with friends and say just ありがとう.
+  lemma: ありがとうございます
+  target: ありがとうございます
+  sentence: どうもありがとうございます。
+  sentenceTranslation: Thank you very much.
+  acceptedAnswers:
+    - thank you very much
+    - thanks
+  reading: ありがとう ございます (Arigatou gozaimasu) | どうも ありがとう ございます。 (Doumo arigatou gozaimasu.)
+  grammarTags:
+    - interjection
+    - polite
+
+- id: japanese-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: travel
+  cardType: cloze
+  prompt: トイレは___ですか。
+  answer: どこ
+  explanation: The polite version is どちら.
+  lemma: どこ
+  target: どこ
+  sentence: トイレはどこですか。
+  sentenceTranslation: Where is the toilet?
+  acceptedAnswers:
+    - doko
+    - どちら
+    - dochira
+  hint: (where)
+  reading: どこ (Doko) | トイレ は どこ です か。 (Toire wa doko desu ka.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: greetings
+  cardType: recognition
+  prompt: はい
+  answer: "yes"
+  explanation: Also used to show that you are listening, not only to agree.
+  lemma: はい
+  target: はい
+  sentence: はい、わたしは学生です。
+  sentenceTranslation: Yes, I am a student.
+  reading: はい (Hai) | はい、 わたし は がくせい です。 (Hai, watashi wa gakusei desu.)
+  grammarTags:
+    - interjection
+
+- id: japanese-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: shopping
+  cardType: recognition
+  prompt: いくら
+  answer: how much
+  explanation: Asks about price. Point at an item and say これはいくらですか.
+  lemma: いくら
+  target: いくら
+  sentence: これはいくらですか。
+  sentenceTranslation: How much is this?
+  acceptedAnswers:
+    - how much is it
+  reading: いくら (Ikura) | これ は いくら です か。 (Kore wa ikura desu ka.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: production
+  prompt: goodbye
+  answer: さようなら
+  explanation: Suggests a longer parting. With friends じゃあね or またね is more usual.
+  lemma: さようなら
+  target: さようなら
+  sentence: さようなら、田中先生。お元気で。
+  sentenceTranslation: Goodbye, Professor Tanaka. Take care.
+  acceptedAnswers:
+    - sayounara
+    - さよなら
+    - sayonara
+  hint: (standard, for a longer parting)
+  reading: さようなら (Sayounara) | さようなら、 たなか せんせい。 おげんき で。 (Sayounara, Tanaka sensei. Ogenki de.)
+  grammarTags:
+    - interjection
+
+- id: japanese-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: health-help
+  cardType: recognition
+  prompt: 助けてください
+  answer: please help me
+  explanation: In an emergency shout just 助けて.
+  lemma: 助ける
+  target: 助けてください
+  sentence: だれか、助けてください。
+  sentenceTranslation: Someone, please help me.
+  acceptedAnswers:
+    - help me please
+    - help me
+    - please help
+  reading: たすけて ください (Tasukete kudasai) | だれか、 たすけて ください。 (Dareka, tasukete kudasai.)
+  grammarTags:
+    - expression
+
+- id: japanese-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: production
+  prompt: good night
+  answer: おやすみなさい
+  explanation: Said before sleeping or when parting late at night.
+  lemma: おやすみなさい
+  target: おやすみなさい
+  sentence: おやすみなさい。また明日会いましょう。
+  sentenceTranslation: Good night. Let's meet again tomorrow.
+  acceptedAnswers:
+    - oyasuminasai
+    - おやすみ
+    - oyasumi
+  hint: (polite)
+  reading: おやすみなさい (Oyasuminasai) | おやすみなさい。 また あした あいましょう。 (Oyasuminasai. Mata ashita aimashou.)
+  grammarTags:
+    - interjection
+    - polite
+
+- id: japanese-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: food-dining
+  cardType: recognition
+  prompt: ごちそうさまでした
+  answer: thank you for the meal
+  explanation: Said after eating, and to staff when you leave a restaurant.
+  lemma: ごちそうさまでした
+  target: ごちそうさまでした
+  sentence: ごちそうさまでした。とてもおいしかったです。
+  sentenceTranslation: Thank you for the meal. It was very tasty.
+  acceptedAnswers:
+    - thanks for the meal
+  reading: ごちそうさま でした (Gochisousama deshita) | ごちそうさま でした。 とても おいしかった です。 (Gochisousama deshita. Totemo oishikatta desu.)
+  grammarTags:
+    - expression
+
+- id: japanese-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: greetings
+  cardType: cloze
+  prompt: わたしの___はマリアです。
+  answer: 名前
+  explanation: To ask politely, add お and say お名前は.
+  lemma: 名前
+  target: 名前
+  sentence: わたしの名前はマリアです。
+  sentenceTranslation: My name is Maria.
+  acceptedAnswers:
+    - なまえ
+    - namae
+  hint: (name)
+  reading: なまえ (Namae) | わたし の なまえ は マリア です。 (Watashi no namae wa Maria desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: food-dining
+  cardType: production
+  prompt: What do you say right before eating?
+  answer: いただきます
+  explanation: Literally means I humbly receive. Everyone says it before a meal.
+  lemma: いただきます
+  target: いただきます
+  sentence: みなさん、いただきます。おいしいですね。
+  sentenceTranslation: Thanks for the meal, everyone. It's delicious, isn't it?
+  acceptedAnswers:
+    - itadakimasu
+  reading: いただきます (Itadakimasu) | みなさん、 いただきます。 おいしい です ね。 (Minasan, itadakimasu. Oishii desu ne.)
+  grammarTags:
+    - expression
+
+- id: japanese-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: greetings
+  cardType: recognition
+  prompt: はじめまして
+  answer: nice to meet you
+  explanation: Said only the first time you meet someone.
+  lemma: はじめまして
+  target: はじめまして
+  sentence: はじめまして。わたしはアンナです。
+  sentenceTranslation: Nice to meet you. I'm Anna.
+  acceptedAnswers:
+    - how do you do
+    - pleased to meet you
+  reading: はじめまして (Hajimemashite) | はじめまして。 わたし は アンナ です。 (Hajimemashite. Watashi wa Anna desu.)
+  grammarTags:
+    - interjection
+
+- id: japanese-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: health-help
+  cardType: cloze
+  prompt: すみません、___がわかりますか。
+  answer: 英語
+  explanation: Country name plus 語 usually gives the language. English is an exception.
+  lemma: 英語
+  target: 英語
+  sentence: すみません、英語がわかりますか。
+  sentenceTranslation: Excuse me, do you understand English?
+  acceptedAnswers:
+    - えいご
+    - eigo
+  hint: (English)
+  reading: えいご (Eigo) | すみません、 えいご が わかります か。 (Sumimasen, Eigo ga wakarimasu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: recognition
+  prompt: こんばんは
+  answer: good evening
+  explanation: Used after dark. The final は is pronounced wa.
+  lemma: こんばんは
+  target: こんばんは
+  sentence: こんばんは。今日は暑いですね。
+  sentenceTranslation: Good evening. It's hot today, isn't it?
+  reading: こんばんは (Konbanwa) | こんばんは。 きょう は あつい です ね。 (Konbanwa. Kyou wa atsui desu ne.)
+  grammarTags:
+    - interjection
+
+- id: japanese-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: health-help
+  cardType: production
+  prompt: to understand
+  answer: わかります
+  explanation: Takes が for the thing understood.
+  lemma: わかる
+  target: わかります
+  sentence: 日本語がわかりますか。
+  sentenceTranslation: Do you understand Japanese?
+  acceptedAnswers:
+    - wakarimasu
+    - わかる
+    - wakaru
+  hint: (polite form)
+  reading: わかります (Wakarimasu) | にほんご が わかります か。 (Nihongo ga wakarimasu ka.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: greetings
+  cardType: recognition
+  prompt: お元気ですか
+  answer: how are you
+  explanation: Use it with someone you have not seen for a while, not every day.
+  lemma: お元気ですか
+  target: お元気ですか
+  sentence: お元気ですか。わたしは元気です。
+  sentenceTranslation: How are you? I'm well.
+  acceptedAnswers:
+    - are you well
+    - how are you doing
+  reading: おげんき です か (Ogenki desu ka) | おげんき です か。 わたし は げんき です。 (Ogenki desu ka. Watashi wa genki desu.)
+  grammarTags:
+    - expression
+    - polite
+
+- id: japanese-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: food-dining
+  cardType: cloze
+  prompt: すみません、これを___。
+  answer: ください
+  explanation: Point at the menu and say this phrase to order.
+  lemma: ください
+  target: ください
+  sentence: すみません、これをください。
+  sentenceTranslation: Excuse me, I'll have this, please.
+  acceptedAnswers:
+    - kudasai
+    - お願いします
+    - おねがいします
+    - onegai shimasu
+    - onegaishimasu
+  hint: (please give me)
+  reading: ください (Kudasai) | すみません、 これ を ください。 (Sumimasen, kore o kudasai.)
+  grammarTags:
+    - expression
+
+- id: japanese-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: greetings
+  cardType: recognition
+  prompt: よろしくお願いします
+  answer: pleased to meet you
+  explanation: Closes a self introduction. It has no exact English match.
+  lemma: よろしくお願いします
+  target: よろしくお願いします
+  sentence: どうぞよろしくお願いします。
+  sentenceTranslation: Pleased to meet you.
+  acceptedAnswers:
+    - nice to meet you
+    - please treat me well
+  reading: よろしく おねがい します (Yoroshiku onegai shimasu) | どうぞ よろしく おねがい します。 (Douzo yoroshiku onegai shimasu.)
+  grammarTags:
+    - expression
+    - polite
+
+- id: japanese-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: health-help
+  cardType: recognition
+  prompt: 大丈夫
+  answer: OK
+  explanation: Can also mean no thank you when you are offered something.
+  lemma: 大丈夫
+  target: 大丈夫
+  sentence: わたしは大丈夫です。
+  sentenceTranslation: I'm OK.
+  acceptedAnswers:
+    - okay
+    - all right
+    - alright
+    - fine
+  reading: だいじょうぶ (Daijoubu) | わたし は だいじょうぶ です。 (Watashi wa daijoubu desu.)
+  grammarTags:
+    - na-adjective
+
+- id: japanese-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: production
+  prompt: I'm sorry
+  answer: ごめんなさい
+  explanation: Apologises to people you know. すみません suits strangers.
+  lemma: ごめんなさい
+  target: ごめんなさい
+  sentence: ごめんなさい、わかりません。
+  sentenceTranslation: I'm sorry, I don't understand.
+  acceptedAnswers:
+    - gomennasai
+    - ごめん
+    - gomen
+    - すみません
+    - sumimasen
+  hint: (apology to someone you know)
+  reading: ごめんなさい (Gomennasai) | ごめんなさい、 わかりません。 (Gomennasai, wakarimasen.)
+  grammarTags:
+    - interjection
+
+- id: japanese-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: travel
+  cardType: recognition
+  prompt: まで
+  answer: to
+  explanation: Marks an end point in space or time. Handy in taxis.
+  lemma: まで
+  target: まで
+  sentence: 東京までお願いします。
+  sentenceTranslation: To Tokyo, please.
+  acceptedAnswers:
+    - as far as
+    - until
+    - up to
+  reading: まで (Made) | とうきょう まで おねがい します。 (Toukyou made onegai shimasu.)
+  grammarTags:
+    - particle
+
+- id: japanese-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: greetings
+  cardType: cloze
+  prompt: ___、ここに座ってください。
+  answer: どうぞ
+  explanation: Offers something. For requests use ください or お願いします.
+  lemma: どうぞ
+  target: どうぞ
+  sentence: どうぞ、ここに座ってください。
+  sentenceTranslation: Please go ahead and sit here.
+  acceptedAnswers:
+    - douzo
+  hint: (please go ahead)
+  reading: どうぞ (Douzo) | どうぞ、 ここ に すわって ください。 (Douzo, koko ni suwatte kudasai.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: health-help
+  cardType: recognition
+  prompt: 何ですか
+  answer: what is it
+  explanation: Use this pattern to learn new words on the spot.
+  lemma: 何ですか
+  target: 何ですか
+  sentence: これは日本語で何ですか。
+  sentenceTranslation: What is this in Japanese?
+  acceptedAnswers:
+    - what is
+  reading: なん です か (Nan desu ka) | これ は にほんご で なん です か。 (Kore wa Nihongo de nan desu ka.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: shopping
+  cardType: production
+  prompt: this (thing near me)
+  answer: これ
+  explanation: Stands alone. Before a noun it becomes この.
+  lemma: これ
+  target: これ
+  sentence: すみません、これは何ですか。
+  sentenceTranslation: Excuse me, what is this?
+  acceptedAnswers:
+    - kore
+  reading: これ (Kore) | すみません、 これ は なん です か。 (Sumimasen, kore wa nan desu ka.)
+  grammarTags:
+    - pronoun
+
+- id: japanese-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: greetings
+  cardType: recognition
+  prompt: どういたしまして
+  answer: you're welcome
+  explanation: A textbook reply to thanks. In daily life いえいえ is common.
+  lemma: どういたしまして
+  target: どういたしまして
+  sentence: どういたしまして。また来てください。
+  sentenceTranslation: You're welcome. Please come again.
+  acceptedAnswers:
+    - you are welcome
+    - don't mention it
+  reading: どういたしまして (Douitashimashite) | どういたしまして。 また きて ください。 (Douitashimashite. Mata kite kudasai.)
+  grammarTags:
+    - interjection
+
+- id: japanese-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: shopping
+  cardType: cloze
+  prompt: カードで___。
+  answer: いいですか
+  explanation: A noun plus でいいですか asks if something is acceptable.
+  lemma: いい
+  target: いいですか
+  sentence: カードでいいですか。
+  sentenceTranslation: Is it OK to pay by card?
+  acceptedAnswers:
+    - ii desu ka
+    - iidesuka
+  hint: (is it OK?)
+  reading: いい です か (Ii desu ka) | カード で いい です か。 (Kaado de ii desu ka.)
+  grammarTags:
+    - expression
+
+- id: japanese-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: travel
+  cardType: recognition
+  prompt: から来ました
+  answer: came from
+  explanation: Say your country before から来ました.
+  lemma: 来る
+  target: から来ました
+  sentence: わたしはアメリカから来ました。
+  sentenceTranslation: I came from America.
+  acceptedAnswers:
+    - I came from
+    - I'm from
+    - am from
+  reading: から きました (Kara kimashita) | わたし は アメリカ から きました。 (Watashi wa Amerika kara kimashita.)
+  grammarTags:
+    - expression
+    - past
+
+- id: japanese-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: daily-routine
+  cardType: production
+  prompt: I'm home
+  answer: ただいま
+  explanation: Said on arriving home. The reply is おかえりなさい.
+  lemma: ただいま
+  target: ただいま
+  sentence: ただいま。今日は疲れました。
+  sentenceTranslation: I'm home. I'm tired today.
+  acceptedAnswers:
+    - tadaima
+  reading: ただいま (Tadaima) | ただいま。 きょう は つかれました。 (Tadaima. Kyou wa tsukaremashita.)
+  grammarTags:
+    - interjection
+
+- id: japanese-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: health-help
+  cardType: recognition
+  prompt: ちょっと待って
+  answer: wait a moment
+  explanation: Add ください to be polite.
+  lemma: 待つ
+  target: ちょっと待って
+  sentence: ちょっと待ってください。
+  sentenceTranslation: Please wait a moment.
+  acceptedAnswers:
+    - wait a minute
+    - wait a bit
+    - just a moment
+    - hold on
+  reading: ちょっと まって (Chotto matte) | ちょっと まって ください。 (Chotto matte kudasai.)
+  grammarTags:
+    - expression
+
+- id: japanese-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: greetings
+  cardType: cloze
+  prompt: じゃあ、___明日会いましょう。
+  answer: また
+  explanation: またね alone means see you.
+  lemma: また
+  target: また
+  sentence: じゃあ、また明日会いましょう。
+  sentenceTranslation: Well then, let's meet again tomorrow.
+  acceptedAnswers:
+    - mata
+  hint: (again)
+  reading: また (Mata) | じゃあ、 また あした あいましょう。 (Jaa, mata ashita aimashou.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: daily-routine
+  cardType: recognition
+  prompt: 行ってきます
+  answer: I'm off
+  explanation: Said when leaving home. The reply is 行ってらっしゃい.
+  lemma: 行ってきます
+  target: 行ってきます
+  sentence: 行ってきます。五時に帰ります。
+  sentenceTranslation: I'm off. I'll be home at five.
+  acceptedAnswers:
+    - I'm leaving
+    - I'm heading out
+    - see you later
+  reading: いって きます (Itte kimasu) | いって きます。 ごじ に かえります。 (Itte kimasu. Goji ni kaerimasu.)
+  grammarTags:
+    - expression
+
+- id: japanese-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: health-help
+  cardType: recognition
+  prompt: わかりました
+  answer: understood
+  explanation: Past form used when you have just grasped something.
+  lemma: わかりました
+  target: わかりました
+  sentence: わかりました。ありがとうございます。
+  sentenceTranslation: Understood. Thank you.
+  acceptedAnswers:
+    - I understand
+    - I understood
+    - got it
+  reading: わかりました (Wakarimashita) | わかりました。 ありがとう ございます。 (Wakarimashita. Arigatou gozaimasu.)
+  grammarTags:
+    - verb
+    - godan
+    - past
+    - polite
+
+- id: japanese-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___は毎日日本語を勉強します。
+  answer: わたし
+  explanation: Often left out when the context is clear.
+  lemma: わたし
+  target: わたし
+  sentence: わたしは毎日日本語を勉強します。
+  sentenceTranslation: I study Japanese every day.
+  acceptedAnswers:
+    - watashi
+    - 私
+  hint: (I)
+  reading: わたし (Watashi) | わたし は まいにち にほんご を べんきょう します。 (Watashi wa mainichi Nihongo o benkyou shimasu.)
+  grammarTags:
+    - pronoun
+
+- id: japanese-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: travel
+  cardType: recognition
+  prompt: ここ
+  answer: here
+  explanation: ここ is near the speaker, そこ near the listener.
+  lemma: ここ
+  target: ここ
+  sentence: ここは東京駅ですか。
+  sentenceTranslation: Is this Tokyo Station?
+  acceptedAnswers:
+    - this place
+  reading: ここ (Koko) | ここ は とうきょうえき です か。 (Koko wa Toukyoueki desu ka.)
+  grammarTags:
+    - pronoun
+
+- id: japanese-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: daily-routine
+  cardType: cloze
+  prompt: これ___わたしのかばんです。
+  answer: は
+  explanation: Marks the topic. Written は but pronounced wa.
+  lemma: は
+  target: は
+  sentence: これはわたしのかばんです。
+  sentenceTranslation: This is my bag.
+  acceptedAnswers:
+    - wa
+  hint: (topic marker)
+  reading: は (Wa) | これ は わたし の かばん です。 (Kore wa watashi no kaban desu.)
+  grammarTags:
+    - particle
+
+- id: japanese-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: food-dining
+  cardType: recognition
+  prompt: 水
+  answer: water
+  explanation: Cold water only. Hot water is お湯.
+  lemma: 水
+  target: 水
+  sentence: 水をください。とても暑いです。
+  sentenceTranslation: Water, please. It's very hot.
+  reading: みず (Mizu) | みず を ください。 とても あつい です。 (Mizu o kudasai. Totemo atsui desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: daily-routine
+  cardType: production
+  prompt: to eat
+  answer: 食べます
+  explanation: The food takes the object marker を.
+  lemma: 食べる
+  target: 食べます
+  sentence: 毎朝パンを食べます。
+  sentenceTranslation: I eat bread every morning.
+  acceptedAnswers:
+    - たべます
+    - tabemasu
+    - 食べる
+    - たべる
+    - taberu
+  hint: (polite form)
+  reading: たべます (Tabemasu) | まいあさ パン を たべます。 (Maiasa pan o tabemasu.)
+  grammarTags:
+    - verb
+    - ichidan
+    - polite
+
+- id: japanese-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: shopping
+  cardType: cloze
+  prompt: わたしはこの本___買います。
+  answer: を
+  explanation: Marks the thing acted on. Pronounced o.
+  lemma: を
+  target: を
+  sentence: わたしはこの本を買います。
+  sentenceTranslation: I'll buy this book.
+  acceptedAnswers:
+    - o
+  hint: (object marker)
+  reading: を (O) | わたし は この ほん を かいます。 (Watashi wa kono hon o kaimasu.)
+  grammarTags:
+    - particle
+
+- id: japanese-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: daily-routine
+  cardType: recognition
+  prompt: 行きます
+  answer: to go
+  explanation: The destination takes に or へ.
+  lemma: 行く
+  target: 行きます
+  sentence: 明日学校に行きます。
+  sentenceTranslation: I'm going to school tomorrow.
+  acceptedAnswers:
+    - go
+    - I go
+    - will go
+  reading: いきます (Ikimasu) | あした がっこう に いきます。 (Ashita gakkou ni ikimasu.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: work-study
+  cardType: production
+  prompt: school
+  answer: 学校
+  explanation: The small っ is a short pause before k.
+  lemma: 学校
+  target: 学校
+  sentence: 学校は駅の近くです。
+  sentenceTranslation: The school is near the station.
+  acceptedAnswers:
+    - がっこう
+    - gakkou
+  reading: がっこう (Gakkou) | がっこう は えき の ちかく です。 (Gakkou wa eki no chikaku desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: daily-routine
+  cardType: recognition
+  prompt: 見ます
+  answer: to see
+  explanation: Covers watching, looking and seeing.
+  lemma: 見る
+  target: 見ます
+  sentence: テレビを見ますか。
+  sentenceTranslation: Do you watch TV?
+  acceptedAnswers:
+    - to watch
+    - to look
+    - see
+    - watch
+    - look
+  reading: みます (Mimasu) | テレビ を みます か。 (Terebi o mimasu ka.)
+  grammarTags:
+    - verb
+    - ichidan
+    - polite
+
+- id: japanese-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: food-dining
+  cardType: cloze
+  prompt: 朝コーヒーを___。
+  answer: 飲みます
+  explanation: Also used for taking medicine.
+  lemma: 飲む
+  target: 飲みます
+  sentence: 朝コーヒーを飲みます。
+  sentenceTranslation: I drink coffee in the morning.
+  acceptedAnswers:
+    - のみます
+    - nomimasu
+  hint: (to drink)
+  reading: のみます (Nomimasu) | あさ コーヒー を のみます。 (Asa koohii o nomimasu.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: opinions
+  cardType: recognition
+  prompt: おいしい
+  answer: delicious
+  explanation: うまい is a rougher casual alternative.
+  lemma: おいしい
+  target: おいしい
+  sentence: このカレーはおいしいです。
+  sentenceTranslation: This curry is delicious.
+  acceptedAnswers:
+    - tasty
+    - good
+  reading: おいしい (Oishii) | この カレー は おいしい です。 (Kono karee wa oishii desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: daily-routine
+  cardType: cloze
+  prompt: 田中さん___うちは大きいです。
+  answer: の
+  explanation: Works like English apostrophe s. The owner comes first.
+  lemma: の
+  target: の
+  sentence: 田中さんのうちは大きいです。
+  sentenceTranslation: Tanaka's house is big.
+  acceptedAnswers:
+    - "no"
+  hint: (possessive marker)
+  reading: の (No) | たなか さん の うち は おおきい です。 (Tanaka san no uchi wa ookii desu.)
+  grammarTags:
+    - particle
+
+- id: japanese-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: time-numbers
+  cardType: recognition
+  prompt: 今
+  answer: now
+  explanation: Often comes first in the sentence with no particle.
+  lemma: 今
+  target: 今
+  sentence: 今何時ですか。
+  sentenceTranslation: What time is it now?
+  reading: いま (Ima) | いま なんじ です か。 (Ima nanji desu ka.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: travel
+  cardType: cloze
+  prompt: 電車___会社に行きます。
+  answer: で
+  explanation: Marks the means or tool. It also marks where an action happens.
+  lemma: で
+  target: で
+  sentence: 電車で会社に行きます。
+  sentenceTranslation: I go to work by train.
+  acceptedAnswers:
+    - de
+  hint: (by means of)
+  reading: で (De) | でんしゃ で かいしゃ に いきます。 (Densha de kaisha ni ikimasu.)
+  grammarTags:
+    - particle
+
+- id: japanese-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: work-study
+  cardType: recognition
+  prompt: 先生
+  answer: teacher
+  explanation: Add it after a name as a title. Do not use it about yourself in introductions.
+  lemma: 先生
+  target: 先生
+  sentence: 母は先生です。
+  sentenceTranslation: My mother is a teacher.
+  acceptedAnswers:
+    - professor
+  reading: せんせい (Sensei) | はは は せんせい です。 (Haha wa sensei desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: time-numbers
+  cardType: production
+  prompt: today
+  answer: 今日
+  explanation: The kanji for now and day share one special reading.
+  lemma: 今日
+  target: 今日
+  sentence: 今日は月曜日です。
+  sentenceTranslation: Today is Monday.
+  acceptedAnswers:
+    - きょう
+    - kyou
+  reading: きょう (Kyou) | きょう は げつようび です。 (Kyou wa getsuyoubi desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: health-help
+  cardType: recognition
+  prompt: 何
+  answer: what
+  explanation: Read なん before です and before counters.
+  lemma: 何
+  target: 何
+  sentence: 何を食べますか。
+  sentenceTranslation: What will you eat?
+  reading: なに (Nani) | なに を たべます か。 (Nani o tabemasu ka.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: opinions
+  cardType: production
+  prompt: big
+  answer: 大きい
+  explanation: Before a noun you may also hear 大きな.
+  lemma: 大きい
+  target: 大きい
+  sentence: この公園はとても大きいです。
+  sentenceTranslation: This park is very big.
+  acceptedAnswers:
+    - おおきい
+    - ookii
+  reading: おおきい (Ookii) | この こうえん は とても おおきい です。 (Kono kouen wa totemo ookii desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: greetings
+  cardType: recognition
+  prompt: 人
+  answer: person
+  explanation: あの人 is a neutral way to say he or she.
+  lemma: 人
+  target: 人
+  sentence: あの人はだれですか。
+  sentenceTranslation: Who is that person?
+  acceptedAnswers:
+    - people
+  reading: ひと (Hito) | あの ひと は だれ です か。 (Ano hito wa dare desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: daily-routine
+  cardType: cloze
+  prompt: うちに猫が___。
+  answer: います
+  explanation: Use it for people and animals. Things take あります.
+  lemma: いる
+  target: います
+  sentence: うちに猫がいます。
+  sentenceTranslation: I have a cat at home.
+  acceptedAnswers:
+    - imasu
+  hint: (there is (living things))
+  reading: います (Imasu) | うち に ねこ が います。 (Uchi ni neko ga imasu.)
+  grammarTags:
+    - verb
+    - ichidan
+    - polite
+
+- id: japanese-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: shopping
+  cardType: recognition
+  prompt: あります
+  answer: there is
+  explanation: Use it for things, plants and events, not for people or animals.
+  lemma: ある
+  target: あります
+  sentence: 近くにコンビニがありますか。
+  sentenceTranslation: Is there a convenience store nearby?
+  acceptedAnswers:
+    - to exist
+    - there are
+    - to have
+    - is there
+    - have
+    - exist
+  reading: あります (Arimasu) | ちかく に コンビニ が あります か。 (Chikaku ni konbini ga arimasu ka.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___日本に行きます。
+  answer: 明日
+  explanation: Formal speech uses あす or みょうにち.
+  lemma: 明日
+  target: 明日
+  sentence: 明日日本に行きます。
+  sentenceTranslation: I'm going to Japan tomorrow.
+  acceptedAnswers:
+    - あした
+    - ashita
+    - あす
+    - asu
+  hint: (the day after today)
+  reading: あした (Ashita) | あした にほん に いきます。 (Ashita Nihon ni ikimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: daily-routine
+  cardType: recognition
+  prompt: 帰ります
+  answer: to go home
+  explanation: Used for going back to where you belong. It ends in eru but is a godan verb.
+  lemma: 帰る
+  target: 帰ります
+  sentence: 妹は五時にうちに帰ります。
+  sentenceTranslation: My little sister goes home at five.
+  acceptedAnswers:
+    - to return
+    - to come home
+    - go home
+    - return
+    - return home
+    - come home
+  reading: かえります (Kaerimasu) | いもうと は ごじ に うち に かえります。 (Imouto wa goji ni uchi ni kaerimasu.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: travel
+  cardType: production
+  prompt: train
+  answer: 電車
+  explanation: The subway is 地下鉄 and the bullet train is 新幹線.
+  lemma: 電車
+  target: 電車
+  sentence: 電車は何時に来ますか。
+  sentenceTranslation: What time does the train come?
+  acceptedAnswers:
+    - でんしゃ
+    - densha
+  reading: でんしゃ (Densha) | でんしゃ は なんじ に きます か。 (Densha wa nanji ni kimasu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: opinions
+  cardType: recognition
+  prompt: いい
+  answer: good
+  explanation: Irregular. The negative is よくない and the past is よかった.
+  lemma: いい
+  target: いい
+  sentence: それはいいですね。
+  sentenceTranslation: That sounds good.
+  acceptedAnswers:
+    - nice
+    - fine
+  reading: いい (Ii) | それ は いい です ね。 (Sore wa ii desu ne.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: connectors
+  cardType: cloze
+  prompt: パン___卵を食べます。
+  answer: と
+  explanation: Joins nouns only. It cannot join two sentences.
+  lemma: と
+  target: と
+  sentence: パンと卵を食べます。
+  sentenceTranslation: I eat bread and eggs.
+  acceptedAnswers:
+    - to
+  hint: (and (between nouns))
+  reading: と (To) | パン と たまご を たべます。 (Pan to tamago o tabemasu.)
+  grammarTags:
+    - particle
+
+- id: japanese-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: travel
+  cardType: recognition
+  prompt: 駅
+  answer: station
+  explanation: Attach it to a place name as in 東京駅.
+  lemma: 駅
+  target: 駅
+  sentence: 駅はあそこです。
+  sentenceTranslation: The station is over there.
+  acceptedAnswers:
+    - train station
+  reading: えき (Eki) | えき は あそこ です。 (Eki wa asoko desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: time-numbers
+  cardType: production
+  prompt: the number 1
+  answer: 一
+  explanation: Counting objects uses 一つ instead.
+  lemma: 一
+  target: 一
+  sentence: 一から十まで日本語でお願いします。
+  sentenceTranslation: From one to ten in Japanese, please.
+  acceptedAnswers:
+    - いち
+    - ichi
+  reading: いち (Ichi) | いち から じゅう まで にほんご で おねがい します。 (Ichi kara juu made Nihongo de onegai shimasu.)
+  grammarTags:
+    - number
+
+- id: japanese-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: daily-routine
+  cardType: recognition
+  prompt: 友達
+  answer: friend
+  explanation: One word covers singular and plural.
+  lemma: 友達
+  target: 友達
+  sentence: 友達と映画を見ます。
+  sentenceTranslation: I watch a movie with a friend.
+  acceptedAnswers:
+    - friends
+  reading: ともだち (Tomodachi) | ともだち と えいが を みます。 (Tomodachi to eiga o mimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: time-numbers
+  cardType: cloze
+  prompt: 朝七時___起きます。
+  answer: に
+  explanation: Use it with clock times and dates, but not with 今日 or 明日.
+  lemma: に
+  target: に
+  sentence: 朝七時に起きます。
+  sentenceTranslation: I get up at seven in the morning.
+  acceptedAnswers:
+    - ni
+  hint: (at (a clock time))
+  reading: に (Ni) | あさ しちじ に おきます。 (Asa shichiji ni okimasu.)
+  grammarTags:
+    - particle
+
+- id: japanese-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: shopping
+  cardType: recognition
+  prompt: 買います
+  answer: to buy
+  explanation: The place of purchase takes で.
+  lemma: 買う
+  target: 買います
+  sentence: コンビニでお茶を買います。
+  sentenceTranslation: I buy tea at the convenience store.
+  acceptedAnswers:
+    - buy
+  reading: かいます (Kaimasu) | コンビニ で おちゃ を かいます。 (Konbini de ocha o kaimasu.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: daily-routine
+  cardType: cloze
+  prompt: 朝六時に___。
+  answer: 起きます
+  explanation: Covers both waking up and getting out of bed.
+  lemma: 起きる
+  target: 起きます
+  sentence: 朝六時に起きます。
+  sentenceTranslation: I wake up at six in the morning.
+  acceptedAnswers:
+    - おきます
+    - okimasu
+  hint: (to get up)
+  reading: おきます (Okimasu) | あさ ろくじ に おきます。 (Asa rokuji ni okimasu.)
+  grammarTags:
+    - verb
+    - ichidan
+    - polite
+
+- id: japanese-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: food-dining
+  cardType: recognition
+  prompt: お茶
+  answer: tea
+  explanation: Usually means green tea. Black tea is 紅茶.
+  lemma: お茶
+  target: お茶
+  sentence: お茶をください。
+  sentenceTranslation: Tea, please.
+  acceptedAnswers:
+    - green tea
+  reading: おちゃ (Ocha) | おちゃ を ください。 (Ocha o kudasai.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: daily-routine
+  cardType: production
+  prompt: to go to sleep
+  answer: 寝ます
+  explanation: Means both going to bed and sleeping.
+  lemma: 寝る
+  target: 寝ます
+  sentence: 夜十一時に寝ます。
+  sentenceTranslation: I go to bed at eleven at night.
+  acceptedAnswers:
+    - ねます
+    - nemasu
+    - 寝る
+    - ねる
+    - neru
+  hint: (polite form)
+  reading: ねます (Nemasu) | よる じゅういちじ に ねます。 (Yoru juuichiji ni nemasu.)
+  grammarTags:
+    - verb
+    - ichidan
+    - polite
+
+- id: japanese-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: time-numbers
+  cardType: recognition
+  prompt: 何時
+  answer: what time
+  explanation: Add に to ask at what time an action happens.
+  lemma: 何時
+  target: 何時
+  sentence: 学校は何時からですか。
+  sentenceTranslation: What time does school start?
+  acceptedAnswers:
+    - when
+  reading: なんじ (Nanji) | がっこう は なんじ から です か。 (Gakkou wa nanji kara desu ka.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: greetings
+  cardType: cloze
+  prompt: 田中___はどこですか。
+  answer: さん
+  explanation: Never add it to your own name.
+  lemma: さん
+  target: さん
+  sentence: 田中さんはどこですか。
+  sentenceTranslation: Where is Mr. Tanaka?
+  acceptedAnswers:
+    - san
+  hint: (polite title after a name)
+  reading: さん (San) | たなか さん は どこ です か。 (Tanaka san wa doko desu ka.)
+  grammarTags:
+    - suffix
+
+- id: japanese-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: work-study
+  cardType: recognition
+  prompt: 働きます
+  answer: to work
+  explanation: The workplace takes で.
+  lemma: 働く
+  target: 働きます
+  sentence: 姉は銀行で働きます。
+  sentenceTranslation: My older sister works at a bank.
+  acceptedAnswers:
+    - work
+  reading: はたらきます (Hatarakimasu) | あね は ぎんこう で はたらきます。 (Ane wa ginkou de hatarakimasu.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: shopping
+  cardType: production
+  prompt: cheap
+  answer: 安い
+  explanation: The opposite is 高い.
+  lemma: 安い
+  target: 安い
+  sentence: このシャツは安いですね。
+  sentenceTranslation: This shirt is cheap, isn't it?
+  acceptedAnswers:
+    - やすい
+    - yasui
+  reading: やすい (Yasui) | この シャツ は やすい です ね。 (Kono shatsu wa yasui desu ne.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: opinions
+  cardType: recognition
+  prompt: 高い
+  answer: expensive
+  explanation: Means expensive for prices and high for mountains or buildings.
+  lemma: 高い
+  target: 高い
+  sentence: この本は高いです。
+  sentenceTranslation: This book is expensive.
+  acceptedAnswers:
+    - high
+    - tall
+    - costly
+  reading: たかい (Takai) | この ほん は たかい です。 (Kono hon wa takai desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: connectors
+  cardType: cloze
+  prompt: この店は安いです。___、おいしいです。
+  answer: でも
+  explanation: Starts a new sentence. To join in one sentence use が or けど.
+  lemma: でも
+  target: でも
+  sentence: この店は安いです。でも、おいしいです。
+  sentenceTranslation: This place is cheap. But it's good.
+  acceptedAnswers:
+    - demo
+    - しかし
+    - shikashi
+    - だけど
+    - dakedo
+    - けど
+    - kedo
+  hint: (but (sentence opener))
+  reading: でも (Demo) | この みせ は やすい です。 でも、 おいしい です。 (Kono mise wa yasui desu. Demo, oishii desu.)
+  grammarTags:
+    - conjunction
+
+- id: japanese-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: health-help
+  cardType: recognition
+  prompt: 病院
+  answer: hospital
+  explanation: Do not confuse with 美容院, a hair salon.
+  lemma: 病院
+  target: 病院
+  sentence: 病院はどこですか。
+  sentenceTranslation: Where is the hospital?
+  acceptedAnswers:
+    - clinic
+  reading: びょういん (Byouin) | びょういん は どこ です か。 (Byouin wa doko desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: work-study
+  cardType: cloze
+  prompt: 図書館で日本語を___。
+  answer: 勉強します
+  explanation: A noun plus します makes a verb.
+  lemma: 勉強する
+  target: 勉強します
+  sentence: 図書館で日本語を勉強します。
+  sentenceTranslation: I study Japanese at the library.
+  acceptedAnswers:
+    - べんきょうします
+    - benkyou shimasu
+    - benkyoushimasu
+  hint: (to study)
+  reading: べんきょう します (Benkyou shimasu) | としょかん で にほんご を べんきょう します。 (Toshokan de Nihongo o benkyou shimasu.)
+  grammarTags:
+    - verb
+    - suru
+    - polite
+
+- id: japanese-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: daily-routine
+  cardType: recognition
+  prompt: 毎日
+  answer: every day
+  explanation: 毎 means every, as in 毎週 every week.
+  lemma: 毎日
+  target: 毎日
+  sentence: 毎日コーヒーを飲みます。
+  sentenceTranslation: I drink coffee every day.
+  acceptedAnswers:
+    - daily
+  reading: まいにち (Mainichi) | まいにち コーヒー を のみます。 (Mainichi koohii o nomimasu.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: food-dining
+  cardType: production
+  prompt: cooked rice
+  answer: ご飯
+  explanation: Also means a meal in general. Raw rice is 米.
+  lemma: ご飯
+  target: ご飯
+  sentence: ご飯をたくさん食べました。
+  sentenceTranslation: I ate a lot of rice.
+  acceptedAnswers:
+    - ごはん
+    - gohan
+    - ライス
+    - raisu
+  hint: (also means a meal)
+  reading: ごはん (Gohan) | ごはん を たくさん たべました。 (Gohan o takusan tabemashita.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: travel
+  cardType: recognition
+  prompt: バス
+  answer: bus
+  explanation: A loanword from English. The means of transport takes で.
+  lemma: バス
+  target: バス
+  sentence: 京都までバスで行きます。
+  sentenceTranslation: I'm going to Kyoto by bus.
+  reading: バス (Basu) | きょうと まで バス で いきます。 (Kyouto made basu de ikimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: opinions
+  cardType: cloze
+  prompt: この部屋は___です。
+  answer: 小さい
+  explanation: The opposite is 大きい.
+  lemma: 小さい
+  target: 小さい
+  sentence: この部屋は小さいです。
+  sentenceTranslation: This room is small.
+  acceptedAnswers:
+    - ちいさい
+    - chiisai
+  hint: (small)
+  reading: ちいさい (Chiisai) | この へや は ちいさい です。 (Kono heya wa chiisai desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: daily-routine
+  cardType: recognition
+  prompt: うち
+  answer: house
+  explanation: Refers to your own home. 家 is the building in general.
+  lemma: うち
+  target: うち
+  sentence: わたしのうちは小さいです。
+  sentenceTranslation: My house is small.
+  acceptedAnswers:
+    - home
+    - my home
+  reading: うち (Uchi) | わたし の うち は ちいさい です。 (Watashi no uchi wa chiisai desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: food-dining
+  cardType: cloze
+  prompt: 昼ご飯を友達と___。
+  answer: 食べました
+  explanation: Change ます to ました for the polite past.
+  lemma: 食べる
+  target: 食べました
+  sentence: 昼ご飯を友達と食べました。
+  sentenceTranslation: I ate lunch with a friend.
+  acceptedAnswers:
+    - たべました
+    - tabemashita
+  hint: (to eat, past)
+  reading: たべました (Tabemashita) | ひるごはん を ともだち と たべました。 (Hirugohan o tomodachi to tabemashita.)
+  grammarTags:
+    - verb
+    - ichidan
+    - past
+    - polite
+
+- id: japanese-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: greetings
+  cardType: recognition
+  prompt: だれ
+  answer: who
+  explanation: As a question subject it takes が, never は.
+  lemma: だれ
+  target: だれ
+  sentence: だれが来ますか。
+  sentenceTranslation: Who is coming?
+  reading: だれ (Dare) | だれ が きます か。 (Dare ga kimasu ka.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: time-numbers
+  cardType: production
+  prompt: yesterday
+  answer: 昨日
+  explanation: さくじつ is a formal reading of the same kanji.
+  lemma: 昨日
+  target: 昨日
+  sentence: 昨日何をしましたか。
+  sentenceTranslation: What did you do yesterday?
+  acceptedAnswers:
+    - きのう
+    - kinou
+  reading: きのう (Kinou) | きのう なに を しました か。 (Kinou nani o shimashita ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: work-study
+  cardType: recognition
+  prompt: 会社
+  answer: company
+  explanation: A person who works at one is a 会社員.
+  lemma: 会社
+  target: 会社
+  sentence: 父は会社に行きました。
+  sentenceTranslation: My father went to the office.
+  acceptedAnswers:
+    - office
+    - work
+    - workplace
+  reading: かいしゃ (Kaisha) | ちち は かいしゃ に いきました。 (Chichi wa kaisha ni ikimashita.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: health-help
+  cardType: cloze
+  prompt: すみません、おなかが___です。
+  answer: 痛い
+  explanation: Say just 痛い when something hurts suddenly.
+  lemma: 痛い
+  target: 痛い
+  sentence: すみません、おなかが痛いです。
+  sentenceTranslation: Excuse me, my stomach hurts.
+  acceptedAnswers:
+    - いたい
+    - itai
+  hint: (painful)
+  reading: いたい (Itai) | すみません、 おなか が いたい です。 (Sumimasen, onaka ga itai desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: time-numbers
+  cardType: recognition
+  prompt: 二つ
+  answer: two
+  explanation: The つ counters work for most objects from one to nine.
+  lemma: 二つ
+  target: 二つ
+  sentence: パンを二つください。
+  sentenceTranslation: Two pieces of bread, please.
+  acceptedAnswers:
+    - two things
+  reading: ふたつ (Futatsu) | パン を ふたつ ください。 (Pan o futatsu kudasai.)
+  grammarTags:
+    - counter
+
+- id: japanese-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: opinions
+  cardType: production
+  prompt: to like (something)
+  answer: 好き
+  explanation: Grammatically an adjective, so the liked thing takes が.
+  lemma: 好き
+  target: 好き
+  sentence: わたしは猫が好きです。
+  sentenceTranslation: I like cats.
+  acceptedAnswers:
+    - すき
+    - suki
+    - 好きです
+    - すきです
+    - suki desu
+    - sukidesu
+  reading: すき (Suki) | わたし は ねこ が すき です。 (Watashi wa neko ga suki desu.)
+  grammarTags:
+    - na-adjective
+
+- id: japanese-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: health-help
+  cardType: recognition
+  prompt: 頭
+  answer: head
+  explanation: Body part plus が痛い says what hurts.
+  lemma: 頭
+  target: 頭
+  sentence: 頭が痛いです。
+  sentenceTranslation: My head hurts.
+  reading: あたま (Atama) | あたま が いたい です。 (Atama ga itai desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: shopping
+  cardType: cloze
+  prompt: この___は何時までですか。
+  answer: 店
+  explanation: Covers stores, cafes and restaurants.
+  lemma: 店
+  target: 店
+  sentence: この店は何時までですか。
+  sentenceTranslation: What time is this shop open until?
+  acceptedAnswers:
+    - みせ
+    - mise
+  hint: (shop)
+  reading: みせ (Mise) | この みせ は なんじ まで です か。 (Kono mise wa nanji made desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: daily-routine
+  cardType: recognition
+  prompt: 本
+  answer: book
+  explanation: The same kanji is a counter for long thin objects.
+  lemma: 本
+  target: 本
+  sentence: これはわたしの本です。
+  sentenceTranslation: This is my book.
+  reading: ほん (Hon) | これ は わたし の ほん です。 (Kore wa watashi no hon desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: connectors
+  cardType: cloze
+  prompt: 今日は日曜日です。___休みです。
+  answer: だから
+  explanation: Links a reason to a result. Used in everyday speech.
+  lemma: だから
+  target: だから
+  sentence: 今日は日曜日です。だから休みです。
+  sentenceTranslation: Today is Sunday. So I'm off.
+  acceptedAnswers:
+    - dakara
+    - ですから
+    - desukara
+    - それで
+    - sorede
+  hint: (so (sentence opener))
+  reading: だから (Dakara) | きょう は にちようび です。 だから やすみ です。 (Kyou wa nichiyoubi desu. Dakara yasumi desu.)
+  grammarTags:
+    - conjunction
+
+- id: japanese-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: shopping
+  cardType: recognition
+  prompt: お金
+  answer: money
+  explanation: The お is polite and almost always present.
+  lemma: お金
+  target: お金
+  sentence: お金がありません。
+  sentenceTranslation: I have no money.
+  reading: おかね (Okane) | おかね が ありません。 (Okane ga arimasen.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: daily-routine
+  cardType: production
+  prompt: watched
+  answer: 見ました
+  explanation: The polite past of 見ます.
+  lemma: 見る
+  target: 見ました
+  sentence: 日曜日に映画を見ました。
+  sentenceTranslation: I watched a movie on Sunday.
+  acceptedAnswers:
+    - みました
+    - mimashita
+    - 見た
+    - みた
+    - mita
+  hint: (polite past)
+  reading: みました (Mimashita) | にちようび に えいが を みました。 (Nichiyoubi ni eiga o mimashita.)
+  grammarTags:
+    - verb
+    - ichidan
+    - past
+    - polite
+
+- id: japanese-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: time-numbers
+  cardType: recognition
+  prompt: 時間
+  answer: time
+  explanation: After a number it counts hours, as in 二時間.
+  lemma: 時間
+  target: 時間
+  sentence: 時間がありません。
+  sentenceTranslation: I don't have time.
+  acceptedAnswers:
+    - hours
+  reading: じかん (Jikan) | じかん が ありません。 (Jikan ga arimasen.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: travel
+  cardType: cloze
+  prompt: 空港まで___で行きます。
+  answer: タクシー
+  explanation: The back door opens by itself in Japan.
+  lemma: タクシー
+  target: タクシー
+  sentence: 空港までタクシーで行きます。
+  sentenceTranslation: I go to the airport by taxi.
+  acceptedAnswers:
+    - takushii
+  hint: (taxi)
+  reading: タクシー (Takushii) | くうこう まで タクシー で いきます。 (Kuukou made takushii de ikimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: opinions
+  cardType: recognition
+  prompt: おもしろい
+  answer: interesting
+  explanation: Can mean interesting or funny depending on context.
+  lemma: おもしろい
+  target: おもしろい
+  sentence: 日本語はおもしろいです。
+  sentenceTranslation: Japanese is interesting.
+  acceptedAnswers:
+    - funny
+    - fun
+  reading: おもしろい (Omoshiroi) | にほんご は おもしろい です。 (Nihongo wa omoshiroi desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: food-dining
+  cardType: production
+  prompt: meat
+  answer: 肉
+  explanation: Useful for vegetarians. Beef is 牛肉 and pork is 豚肉.
+  lemma: 肉
+  target: 肉
+  sentence: 肉を食べません。
+  sentenceTranslation: I don't eat meat.
+  acceptedAnswers:
+    - にく
+    - niku
+  reading: にく (Niku) | にく を たべません。 (Niku o tabemasen.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: travel
+  cardType: recognition
+  prompt: 地図
+  answer: map
+  explanation: Ask 地図はありますか at a tourist office.
+  lemma: 地図
+  target: 地図
+  sentence: これは東京の地図です。
+  sentenceTranslation: This is a map of Tokyo.
+  reading: ちず (Chizu) | これ は とうきょう の ちず です。 (Kore wa Toukyou no chizu desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: time-numbers
+  cardType: cloze
+  prompt: 会議は___からです。
+  answer: 三時
+  explanation: Number plus 時 gives the hour. Four o'clock is よじ.
+  lemma: 三時
+  target: 三時
+  sentence: 会議は三時からです。
+  sentenceTranslation: The meeting is from three o'clock.
+  acceptedAnswers:
+    - さんじ
+    - sanji
+    - 3時
+  hint: (three o'clock)
+  reading: さんじ (Sanji) | かいぎ は さんじ から です。 (Kaigi wa sanji kara desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: greetings
+  cardType: recognition
+  prompt: 家族
+  answer: family
+  explanation: Means your own family. Someone else's is ご家族.
+  lemma: 家族
+  target: 家族
+  sentence: 家族は四人です。
+  sentenceTranslation: There are four people in my family.
+  reading: かぞく (Kazoku) | かぞく は よにん です。 (Kazoku wa yonin desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: food-dining
+  cardType: cloze
+  prompt: ___と肉と、どちらが好きですか。
+  answer: 魚
+  explanation: Used for both the living animal and the food.
+  lemma: 魚
+  target: 魚
+  sentence: 魚と肉と、どちらが好きですか。
+  sentenceTranslation: Which do you like, fish or meat?
+  acceptedAnswers:
+    - さかな
+    - sakana
+  hint: (fish)
+  reading: さかな (Sakana) | さかな と にく と、 どちら が すき です か。 (Sakana to niku to, dochira ga suki desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: daily-routine
+  cardType: recognition
+  prompt: 聞きます
+  answer: to listen
+  explanation: Also means to ask when used with a person and に.
+  lemma: 聞く
+  target: 聞きます
+  sentence: 音楽を聞きます。
+  sentenceTranslation: I listen to music.
+  acceptedAnswers:
+    - to hear
+    - to ask
+    - listen
+    - hear
+    - ask
+  reading: ききます (Kikimasu) | おんがく を ききます。 (Ongaku o kikimasu.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: travel
+  cardType: production
+  prompt: Japan
+  answer: 日本
+  explanation: にっぽん is also correct and sounds more forceful.
+  lemma: 日本
+  target: 日本
+  sentence: わたしは日本が好きです。
+  sentenceTranslation: I like Japan.
+  acceptedAnswers:
+    - にほん
+    - nihon
+    - にっぽん
+    - nippon
+  reading: にほん (Nihon) | わたし は にほん が すき です。 (Watashi wa Nihon ga suki desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: work-study
+  cardType: recognition
+  prompt: 仕事
+  answer: work
+  explanation: To ask someone's job say お仕事は何ですか.
+  lemma: 仕事
+  target: 仕事
+  sentence: 仕事は九時からです。
+  sentenceTranslation: Work starts at nine.
+  acceptedAnswers:
+    - job
+  reading: しごと (Shigoto) | しごと は くじ から です。 (Shigoto wa kuji kara desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___はパンを食べます。
+  answer: 朝
+  explanation: Tomorrow morning is 明日の朝.
+  lemma: 朝
+  target: 朝
+  sentence: 朝はパンを食べます。
+  sentenceTranslation: In the morning I eat bread.
+  acceptedAnswers:
+    - あさ
+    - asa
+  hint: (morning)
+  reading: あさ (Asa) | あさ は パン を たべます。 (Asa wa pan o tabemasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: health-help
+  cardType: recognition
+  prompt: 薬
+  answer: medicine
+  explanation: Japanese drinks medicine, so use 飲む even for pills.
+  lemma: 薬
+  target: 薬
+  sentence: 薬を飲みます。
+  sentenceTranslation: I take medicine.
+  acceptedAnswers:
+    - drug
+    - pills
+  reading: くすり (Kusuri) | くすり を のみます。 (Kusuri o nomimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: time-numbers
+  cardType: production
+  prompt: the number 10
+  answer: 十
+  explanation: Combine it freely, so eleven is 十一 and twenty is 二十.
+  lemma: 十
+  target: 十
+  sentence: 十円です。安いですね。
+  sentenceTranslation: It's ten yen. That's cheap.
+  acceptedAnswers:
+    - じゅう
+    - juu
+  reading: じゅう (Juu) | じゅう えん です。 やすい です ね。 (Juu en desu. Yasui desu ne.)
+  grammarTags:
+    - number
+
+- id: japanese-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: daily-routine
+  cardType: recognition
+  prompt: 雨
+  answer: rain
+  explanation: To say it is raining use 雨が降っています.
+  lemma: 雨
+  target: 雨
+  sentence: 雨ですね。傘がありますか。
+  sentenceTranslation: It's raining. Do you have an umbrella?
+  reading: あめ (Ame) | あめ です ね。 かさ が あります か。 (Ame desu ne. Kasa ga arimasu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: shopping
+  cardType: cloze
+  prompt: ___シャツを見せてください。
+  answer: その
+  explanation: Must be followed by a noun. Alone, use それ.
+  lemma: その
+  target: その
+  sentence: そのシャツを見せてください。
+  sentenceTranslation: Please show me that shirt near you.
+  acceptedAnswers:
+    - sono
+  hint: (that (near you, before a noun))
+  reading: その (Sono) | その シャツ を みせて ください。 (Sono shatsu o misete kudasai.)
+  grammarTags:
+    - pronoun
+
+- id: japanese-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: opinions
+  cardType: recognition
+  prompt: 暑い
+  answer: hot
+  explanation: For weather only. Hot objects use 熱い, same sound and different kanji.
+  lemma: 暑い
+  target: 暑い
+  sentence: 今日はとても暑いです。
+  sentenceTranslation: It's very hot today.
+  acceptedAnswers:
+    - hot (weather)
+  reading: あつい (Atsui) | きょう は とても あつい です。 (Kyou wa totemo atsui desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: daily-routine
+  cardType: cloze
+  prompt: 今日は___です。冬ですね。
+  answer: 寒い
+  explanation: For weather only. Cold objects are 冷たい.
+  lemma: 寒い
+  target: 寒い
+  sentence: 今日は寒いです。冬ですね。
+  sentenceTranslation: It's cold today. It's winter, isn't it?
+  acceptedAnswers:
+    - さむい
+    - samui
+  hint: (cold (weather))
+  reading: さむい (Samui) | きょう は さむい です。 ふゆ です ね。 (Kyou wa samui desu. Fuyu desu ne.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: shopping
+  cardType: recognition
+  prompt: 赤い
+  answer: red
+  explanation: The noun is 赤.
+  lemma: 赤い
+  target: 赤い
+  sentence: 赤いかばんをください。
+  sentenceTranslation: The red bag, please.
+  reading: あかい (Akai) | あかい かばん を ください。 (Akai kaban o kudasai.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: greetings
+  cardType: production
+  prompt: my mother
+  answer: 母
+  explanation: Use it when talking about your own mother. Address her as お母さん.
+  lemma: 母
+  target: 母
+  sentence: 母は今うちにいます。
+  sentenceTranslation: My mother is at home now.
+  acceptedAnswers:
+    - はは
+    - haha
+    - お母さん
+    - おかあさん
+    - okaasan
+  reading: はは (Haha) | はは は いま うち に います。 (Haha wa ima uchi ni imasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: time-numbers
+  cardType: recognition
+  prompt: 百
+  answer: "100"
+  explanation: Watch the sound changes in さんびゃく 300 and ろっぴゃく 600.
+  lemma: 百
+  target: 百
+  sentence: このお茶は百円です。
+  sentenceTranslation: This tea is one hundred yen.
+  acceptedAnswers:
+    - hundred
+    - one hundred
+    - a hundred
+  reading: ひゃく (Hyaku) | この おちゃ は ひゃく えん です。 (Kono ocha wa hyaku en desu.)
+  grammarTags:
+    - number
+
+- id: japanese-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: work-study
+  cardType: cloze
+  prompt: ___ですか。会社員ですか。
+  answer: 学生
+  explanation: Mostly for university level. School pupils are 生徒.
+  lemma: 学生
+  target: 学生
+  sentence: 学生ですか。会社員ですか。
+  sentenceTranslation: Are you a student or an office worker?
+  acceptedAnswers:
+    - がくせい
+    - gakusei
+  hint: (student)
+  reading: がくせい (Gakusei) | がくせい です か。 かいしゃいん です か。 (Gakusei desu ka. Kaishain desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: greetings
+  cardType: recognition
+  prompt: お母さん
+  answer: mother
+  explanation: Used for someone else's mother or when calling your own.
+  lemma: お母さん
+  target: お母さん
+  sentence: お母さんはお元気ですか。
+  sentenceTranslation: Is your mother well?
+  acceptedAnswers:
+    - your mother
+    - mom
+    - mum
+  reading: おかあさん (Okaasan) | おかあさん は おげんき です か。 (Okaasan wa ogenki desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: work-study
+  cardType: production
+  prompt: to read
+  answer: 読みます
+  explanation: The dictionary form is 読む.
+  lemma: 読む
+  target: 読みます
+  sentence: 毎晩本を読みます。
+  sentenceTranslation: I read a book every night.
+  acceptedAnswers:
+    - よみます
+    - yomimasu
+    - 読む
+    - よむ
+    - yomu
+  hint: (polite form)
+  reading: よみます (Yomimasu) | まいばん ほん を よみます。 (Maiban hon o yomimasu.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: daily-routine
+  cardType: recognition
+  prompt: 新聞
+  answer: newspaper
+  explanation: 新 means new and 聞 means hear.
+  lemma: 新聞
+  target: 新聞
+  sentence: 朝新聞を読みます。
+  sentenceTranslation: I read the newspaper in the morning.
+  reading: しんぶん (Shinbun) | あさ しんぶん を よみます。 (Asa shinbun o yomimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: travel
+  cardType: cloze
+  prompt: 駅まで___かかりますか。
+  answer: 何分
+  explanation: The counter for minutes is ふん or ぷん depending on the number.
+  lemma: 何分
+  target: 何分
+  sentence: 駅まで何分かかりますか。
+  sentenceTranslation: How many minutes does it take to the station?
+  acceptedAnswers:
+    - なんぷん
+    - nanpun
+  hint: (how many minutes)
+  reading: なんぷん (Nanpun) | えき まで なんぷん かかります か。 (Eki made nanpun kakarimasu ka.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: work-study
+  cardType: recognition
+  prompt: 書いて
+  answer: write
+  explanation: The て form plus ください makes a polite request.
+  lemma: 書く
+  target: 書いて
+  sentence: ここに名前を書いてください。
+  sentenceTranslation: Please write your name here.
+  acceptedAnswers:
+    - please write
+    - writing
+  reading: かいて (Kaite) | ここ に なまえ を かいて ください。 (Koko ni namae o kaite kudasai.)
+  grammarTags:
+    - verb
+    - godan
+    - te-form
+
+- id: japanese-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: opinions
+  cardType: production
+  prompt: cute
+  answer: かわいい
+  explanation: One of the most used words in casual Japanese.
+  lemma: かわいい
+  target: かわいい
+  sentence: この犬はかわいいですね。
+  sentenceTranslation: This dog is cute, isn't it?
+  acceptedAnswers:
+    - kawaii
+    - 可愛い
+  reading: かわいい (Kawaii) | この いぬ は かわいい です ね。 (Kono inu wa kawaii desu ne.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: travel
+  cardType: recognition
+  prompt: 切符
+  answer: ticket
+  explanation: For transport. Event tickets are チケット.
+  lemma: 切符
+  target: 切符
+  sentence: 切符を二枚ください。
+  sentenceTranslation: Two tickets, please.
+  acceptedAnswers:
+    - tickets
+  reading: きっぷ (Kippu) | きっぷ を にまい ください。 (Kippu o nimai kudasai.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: greetings
+  cardType: cloze
+  prompt: スミスさん___学生ですか。
+  answer: も
+  explanation: Replaces は, が or を.
+  lemma: も
+  target: も
+  sentence: スミスさんも学生ですか。
+  sentenceTranslation: Is Smith also a student?
+  acceptedAnswers:
+    - mo
+  hint: (also)
+  reading: も (Mo) | スミス さん も がくせい です か。 (Sumisu san mo gakusei desu ka.)
+  grammarTags:
+    - particle
+
+- id: japanese-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: connectors
+  cardType: recognition
+  prompt: から
+  answer: because
+  explanation: Comes after the reason, unlike English because.
+  lemma: から
+  target: から
+  sentence: 暑いですから、水を飲みます。
+  sentenceTranslation: It's hot, so I drink water.
+  acceptedAnswers:
+    - so
+    - since
+  reading: から (Kara) | あつい です から、 みず を のみます。 (Atsui desu kara, mizu o nomimasu.)
+  grammarTags:
+    - conjunction
+
+- id: japanese-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: daily-routine
+  cardType: cloze
+  prompt: シャワーを___。それから寝ます。
+  answer: 浴びます
+  explanation: A fixed pair with シャワー.
+  lemma: 浴びる
+  target: 浴びます
+  sentence: シャワーを浴びます。それから寝ます。
+  sentenceTranslation: I take a shower. Then I sleep.
+  acceptedAnswers:
+    - あびます
+    - abimasu
+  hint: (to take (a shower))
+  reading: あびます (Abimasu) | シャワー を あびます。 それから ねます。 (Shawaa o abimasu. Sorekara nemasu.)
+  grammarTags:
+    - verb
+    - ichidan
+    - polite
+
+- id: japanese-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: shopping
+  cardType: recognition
+  prompt: 大きい
+  answer: big
+  explanation: The の here stands for one, as in the big one.
+  lemma: 大きい
+  target: 大きい
+  sentence: 大きいのをください。
+  sentenceTranslation: The big one, please.
+  acceptedAnswers:
+    - large
+  reading: おおきい (Ookii) | おおきい の を ください。 (Ookii no o kudasai.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: food-dining
+  cardType: production
+  prompt: egg
+  answer: 卵
+  explanation: Also written 玉子, especially for cooked dishes.
+  lemma: 卵
+  target: 卵
+  sentence: 卵を三つください。
+  sentenceTranslation: Three eggs, please.
+  acceptedAnswers:
+    - たまご
+    - tamago
+  reading: たまご (Tamago) | たまご を みっつ ください。 (Tamago o mittsu kudasai.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: daily-routine
+  cardType: recognition
+  prompt: 犬
+  answer: dog
+  explanation: Small animals are counted with 匹.
+  lemma: 犬
+  target: 犬
+  sentence: 犬が二匹います。
+  sentenceTranslation: There are two dogs.
+  acceptedAnswers:
+    - dogs
+  reading: いぬ (Inu) | いぬ が にひき います。 (Inu ga nihiki imasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: time-numbers
+  cardType: cloze
+  prompt: 土曜日と___は休みです。
+  answer: 日曜日
+  explanation: 日 means sun, matching the English name.
+  lemma: 日曜日
+  target: 日曜日
+  sentence: 土曜日と日曜日は休みです。
+  sentenceTranslation: Saturday and Sunday are days off.
+  acceptedAnswers:
+    - にちようび
+    - nichiyoubi
+  hint: (Sunday)
+  reading: にちようび (Nichiyoubi) | どようび と にちようび は やすみ です。 (Doyoubi to nichiyoubi wa yasumi desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: health-help
+  cardType: recognition
+  prompt: 気分
+  answer: feeling
+  explanation: 気分が悪い means feeling unwell.
+  lemma: 気分
+  target: 気分
+  sentence: 気分が悪いです。
+  sentenceTranslation: I feel sick.
+  acceptedAnswers:
+    - mood
+    - how one feels
+  reading: きぶん (Kibun) | きぶん が わるい です。 (Kibun ga warui desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: travel
+  cardType: production
+  prompt: right (direction)
+  answer: 右
+  explanation: The opposite is 左.
+  lemma: 右
+  target: 右
+  sentence: 右に行ってください。
+  sentenceTranslation: Please go right.
+  acceptedAnswers:
+    - みぎ
+    - migi
+  reading: みぎ (Migi) | みぎ に いって ください。 (Migi ni itte kudasai.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: time-numbers
+  cardType: recognition
+  prompt: いつ
+  answer: when
+  explanation: Takes no particle に.
+  lemma: いつ
+  target: いつ
+  sentence: 誕生日はいつですか。
+  sentenceTranslation: When is your birthday?
+  reading: いつ (Itsu) | たんじょうび は いつ です か。 (Tanjoubi wa itsu desu ka.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: travel
+  cardType: cloze
+  prompt: ___行って、右です。
+  answer: まっすぐ
+  explanation: A key word in directions.
+  lemma: まっすぐ
+  target: まっすぐ
+  sentence: まっすぐ行って、右です。
+  sentenceTranslation: Go straight, then it's on the right.
+  acceptedAnswers:
+    - massugu
+  hint: (straight ahead)
+  reading: まっすぐ (Massugu) | まっすぐ いって、 みぎ です。 (Massugu itte, migi desu.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: food-dining
+  cardType: recognition
+  prompt: 何か
+  answer: something
+  explanation: Question word plus か makes an indefinite word.
+  lemma: 何か
+  target: 何か
+  sentence: 何か飲みますか。
+  sentenceTranslation: Will you drink something?
+  acceptedAnswers:
+    - anything
+  reading: なにか (Nanika) | なにか のみます か。 (Nanika nomimasu ka.)
+  grammarTags:
+    - pronoun
+
+- id: japanese-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: daily-routine
+  cardType: production
+  prompt: shower
+  answer: シャワー
+  explanation: Pairs with the verb 浴びます.
+  lemma: シャワー
+  target: シャワー
+  sentence: 夜シャワーを浴びます。
+  sentenceTranslation: I take a shower at night.
+  acceptedAnswers:
+    - shawaa
+  reading: シャワー (Shawaa) | よる シャワー を あびます。 (Yoru shawaa o abimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: travel
+  cardType: recognition
+  prompt: 左
+  answer: left
+  explanation: Add に to give direction, as in 左に曲がる.
+  lemma: 左
+  target: 左
+  sentence: 銀行は左です。
+  sentenceTranslation: The bank is on the left.
+  reading: ひだり (Hidari) | ぎんこう は ひだり です。 (Ginkou wa hidari desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: opinions
+  cardType: cloze
+  prompt: 日本の冬は___ですか。
+  answer: どう
+  explanation: Asks for an impression or condition.
+  lemma: どう
+  target: どう
+  sentence: 日本の冬はどうですか。
+  sentenceTranslation: How is winter in Japan?
+  acceptedAnswers:
+    - dou
+    - いかが
+    - ikaga
+  hint: (how)
+  reading: どう (Dou) | にほん の ふゆ は どう です か。 (Nihon no fuyu wa dou desu ka.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: daily-routine
+  cardType: recognition
+  prompt: 出ます
+  answer: to leave
+  explanation: The place you leave takes を.
+  lemma: 出る
+  target: 出ます
+  sentence: 朝七時にうちを出ます。
+  sentenceTranslation: I leave home at seven in the morning.
+  acceptedAnswers:
+    - to go out
+    - leave
+    - go out
+    - to exit
+    - exit
+  reading: でます (Demasu) | あさ しちじ に うち を でます。 (Asa shichiji ni uchi o demasu.)
+  grammarTags:
+    - verb
+    - ichidan
+    - polite
+
+- id: japanese-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: food-dining
+  cardType: cloze
+  prompt: ___で晩ご飯を食べます。
+  answer: レストラン
+  explanation: Often Western style. A casual Japanese diner is 食堂.
+  lemma: レストラン
+  target: レストラン
+  sentence: レストランで晩ご飯を食べます。
+  sentenceTranslation: I have dinner at a restaurant.
+  acceptedAnswers:
+    - resutoran
+  hint: (restaurant)
+  reading: レストラン (Resutoran) | レストラン で ばんごはん を たべます。 (Resutoran de bangohan o tabemasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: work-study
+  cardType: recognition
+  prompt: 使います
+  answer: to use
+  explanation: The tool used takes を.
+  lemma: 使う
+  target: 使います
+  sentence: パソコンを使います。
+  sentenceTranslation: I use a computer.
+  acceptedAnswers:
+    - use
+  reading: つかいます (Tsukaimasu) | パソコン を つかいます。 (Pasokon o tsukaimasu.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: daily-routine
+  cardType: cloze
+  prompt: 友達と電話で___。
+  answer: 話します
+  explanation: The person you talk with takes と.
+  lemma: 話す
+  target: 話します
+  sentence: 友達と電話で話します。
+  sentenceTranslation: I talk with a friend on the phone.
+  acceptedAnswers:
+    - はなします
+    - hanashimasu
+  hint: (to talk)
+  reading: はなします (Hanashimasu) | ともだち と でんわ で はなします。 (Tomodachi to denwa de hanashimasu.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: greetings
+  cardType: recognition
+  prompt: 日本人
+  answer: Japanese person
+  explanation: Country plus 人 gives nationality.
+  lemma: 日本人
+  target: 日本人
+  sentence: 田中さんは日本人です。
+  sentenceTranslation: Tanaka is Japanese.
+  acceptedAnswers:
+    - Japanese
+    - a Japanese person
+  reading: にほんじん (Nihonjin) | たなか さん は にほんじん です。 (Tanaka san wa Nihonjin desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: work-study
+  cardType: production
+  prompt: Japanese language
+  answer: 日本語
+  explanation: Country plus 語 gives the language.
+  lemma: 日本語
+  target: 日本語
+  sentence: 日本語を少し話します。
+  sentenceTranslation: I speak a little Japanese.
+  acceptedAnswers:
+    - にほんご
+    - nihongo
+  reading: にほんご (Nihongo) | にほんご を すこし はなします。 (Nihongo o sukoshi hanashimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: health-help
+  cardType: recognition
+  prompt: 少し
+  answer: a little
+  explanation: ちょっと is the casual equivalent.
+  lemma: 少し
+  target: 少し
+  sentence: 少しわかります。
+  sentenceTranslation: I understand a little.
+  acceptedAnswers:
+    - little
+    - a bit
+    - a few
+    - bit
+    - few
+  reading: すこし (Sukoshi) | すこし わかります。 (Sukoshi wakarimasu.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: shopping
+  cardType: cloze
+  prompt: ___はいくらですか。とても大きいですね。
+  answer: あれ
+  explanation: For things far from both people.
+  lemma: あれ
+  target: あれ
+  sentence: あれはいくらですか。とても大きいですね。
+  sentenceTranslation: How much is that one over there? It's very big.
+  acceptedAnswers:
+    - are
+  hint: (that thing over there)
+  reading: あれ (Are) | あれ は いくら です か。 とても おおきい です ね。 (Are wa ikura desu ka. Totemo ookii desu ne.)
+  grammarTags:
+    - pronoun
+
+- id: japanese-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: travel
+  cardType: recognition
+  prompt: あそこ
+  answer: over there
+  explanation: Far from both speaker and listener.
+  lemma: あそこ
+  target: あそこ
+  sentence: あそこにコンビニがあります。
+  sentenceTranslation: There is a convenience store over there.
+  acceptedAnswers:
+    - that place over there
+  reading: あそこ (Asoko) | あそこ に コンビニ が あります。 (Asoko ni konbini ga arimasu.)
+  grammarTags:
+    - pronoun
+
+- id: japanese-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: time-numbers
+  cardType: production
+  prompt: next year
+  answer: 来年
+  explanation: Last year is 去年.
+  lemma: 来年
+  target: 来年
+  sentence: 来年大学に行きます。
+  sentenceTranslation: I'm going to university next year.
+  acceptedAnswers:
+    - らいねん
+    - rainen
+  reading: らいねん (Rainen) | らいねん だいがく に いきます。 (Rainen daigaku ni ikimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: daily-routine
+  cardType: recognition
+  prompt: 部屋
+  answer: room
+  explanation: Your own room is 自分の部屋.
+  lemma: 部屋
+  target: 部屋
+  sentence: 部屋にだれもいません。
+  sentenceTranslation: There is nobody in the room.
+  reading: へや (Heya) | へや に だれ も いません。 (Heya ni dare mo imasen.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: opinions
+  cardType: production
+  prompt: very
+  answer: とても
+  explanation: Goes before adjectives. Casual speech uses すごく.
+  lemma: とても
+  target: とても
+  sentence: 日本の夏はとても暑いです。
+  sentenceTranslation: Summer in Japan is very hot.
+  acceptedAnswers:
+    - totemo
+    - すごく
+    - sugoku
+    - 大変
+    - たいへん
+    - taihen
+  reading: とても (Totemo) | にほん の なつ は とても あつい です。 (Nihon no natsu wa totemo atsui desu.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: time-numbers
+  cardType: recognition
+  prompt: 来週
+  answer: next week
+  explanation: 来 means coming. Next month is 来月.
+  lemma: 来週
+  target: 来週
+  sentence: 来週日本に行きます。
+  sentenceTranslation: I'm going to Japan next week.
+  reading: らいしゅう (Raishuu) | らいしゅう にほん に いきます。 (Raishuu Nihon ni ikimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: daily-routine
+  cardType: cloze
+  prompt: 窓を___ください。
+  answer: 開けて
+  explanation: Someone opens it, so the object takes を.
+  lemma: 開ける
+  target: 開けて
+  sentence: 窓を開けてください。
+  sentenceTranslation: Please open the window.
+  acceptedAnswers:
+    - あけて
+    - akete
+  hint: (to open, request form)
+  reading: あけて (Akete) | まど を あけて ください。 (Mado o akete kudasai.)
+  grammarTags:
+    - verb
+    - ichidan
+    - te-form
+
+- id: japanese-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: food-dining
+  cardType: recognition
+  prompt: 熱い
+  answer: hot
+  explanation: For objects and liquids. Hot weather is 暑い.
+  lemma: 熱い
+  target: 熱い
+  sentence: このスープは熱いです。
+  sentenceTranslation: This soup is hot.
+  acceptedAnswers:
+    - hot (to the touch)
+  reading: あつい (Atsui) | この スープ は あつい です。 (Kono suupu wa atsui desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: work-study
+  cardType: cloze
+  prompt: 先生に___があります。
+  answer: 質問
+  explanation: 質問があります politely opens a question.
+  lemma: 質問
+  target: 質問
+  sentence: 先生に質問があります。
+  sentenceTranslation: I have a question for the teacher.
+  acceptedAnswers:
+    - しつもん
+    - shitsumon
+  hint: (question)
+  reading: しつもん (Shitsumon) | せんせい に しつもん が あります。 (Sensei ni shitsumon ga arimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: connectors
+  cardType: recognition
+  prompt: それから
+  answer: after that
+  explanation: Links actions in time order.
+  lemma: それから
+  target: それから
+  sentence: それから、シャワーを浴びます。
+  sentenceTranslation: After that, I take a shower.
+  acceptedAnswers:
+    - and then
+    - then
+    - also
+  reading: それから (Sorekara) | それから、 シャワー を あびます。 (Sorekara, shawaa o abimasu.)
+  grammarTags:
+    - conjunction
+
+- id: japanese-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: greetings
+  cardType: production
+  prompt: my father
+  answer: 父
+  explanation: Use it about your own father. Address him as お父さん.
+  lemma: 父
+  target: 父
+  sentence: 父は会社員です。
+  sentenceTranslation: My father is an office worker.
+  acceptedAnswers:
+    - ちち
+    - chichi
+    - お父さん
+    - おとうさん
+    - otousan
+  reading: ちち (Chichi) | ちち は かいしゃいん です。 (Chichi wa kaishain desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: work-study
+  cardType: recognition
+  prompt: 宿題
+  answer: homework
+  explanation: Use it with します.
+  lemma: 宿題
+  target: 宿題
+  sentence: 宿題をしましたか。
+  sentenceTranslation: Did you do your homework?
+  reading: しゅくだい (Shukudai) | しゅくだい を しました か。 (Shukudai o shimashita ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: travel
+  cardType: cloze
+  prompt: ___で沖縄に行きます。
+  answer: 飛行機
+  explanation: Literally a flying machine.
+  lemma: 飛行機
+  target: 飛行機
+  sentence: 飛行機で沖縄に行きます。
+  sentenceTranslation: I go to Okinawa by plane.
+  acceptedAnswers:
+    - ひこうき
+    - hikouki
+  hint: (airplane)
+  reading: ひこうき (Hikouki) | ひこうき で おきなわ に いきます。 (Hikouki de Okinawa ni ikimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: daily-routine
+  cardType: recognition
+  prompt: 手
+  answer: hand
+  explanation: The noun has no separate plural.
+  lemma: 手
+  target: 手
+  sentence: 手を洗います。
+  sentenceTranslation: I wash my hands.
+  acceptedAnswers:
+    - hands
+  reading: て (Te) | て を あらいます。 (Te o araimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: shopping
+  cardType: cloze
+  prompt: ___靴を買いました。
+  answer: 新しい
+  explanation: The opposite is 古い.
+  lemma: 新しい
+  target: 新しい
+  sentence: 新しい靴を買いました。
+  sentenceTranslation: I bought new shoes.
+  acceptedAnswers:
+    - あたらしい
+    - atarashii
+  hint: (new)
+  reading: あたらしい (Atarashii) | あたらしい くつ を かいました。 (Atarashii kutsu o kaimashita.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: daily-routine
+  cardType: recognition
+  prompt: 古い
+  answer: old
+  explanation: For things only, not for people's age.
+  lemma: 古い
+  target: 古い
+  sentence: この車は古いです。
+  sentenceTranslation: This car is old.
+  acceptedAnswers:
+    - not new
+  reading: ふるい (Furui) | この くるま は ふるい です。 (Kono kuruma wa furui desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: health-help
+  cardType: cloze
+  prompt: ___に電話してください。
+  answer: 警察
+  explanation: In Japan dial 110 for the police.
+  lemma: 警察
+  target: 警察
+  sentence: 警察に電話してください。
+  sentenceTranslation: Please call the police.
+  acceptedAnswers:
+    - けいさつ
+    - keisatsu
+  hint: (police)
+  reading: けいさつ (Keisatsu) | けいさつ に でんわ して ください。 (Keisatsu ni denwa shite kudasai.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: shopping
+  cardType: recognition
+  prompt: 安いの
+  answer: cheap one
+  explanation: An adjective plus の means one. もっと adds the sense of more.
+  lemma: 安い
+  target: 安いの
+  sentence: もっと安いのがありますか。
+  sentenceTranslation: Is there a cheaper one?
+  acceptedAnswers:
+    - a cheap one
+    - cheaper one
+    - a cheaper one
+  reading: やすいの (Yasuino) | もっと やすいの が あります か。 (Motto yasuino ga arimasu ka.)
+  grammarTags:
+    - expression
+
+- id: japanese-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: daily-routine
+  cardType: production
+  prompt: car
+  answer: 車
+  explanation: 自動車 is the formal word.
+  lemma: 車
+  target: 車
+  sentence: 車で行きましょう。
+  sentenceTranslation: Let's go by car.
+  acceptedAnswers:
+    - くるま
+    - kuruma
+    - 自動車
+    - じどうしゃ
+    - jidousha
+  reading: くるま (Kuruma) | くるま で いきましょう。 (Kuruma de ikimashou.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: health-help
+  cardType: recognition
+  prompt: 電話番号
+  answer: phone number
+  explanation: 番号 alone means number.
+  lemma: 電話番号
+  target: 電話番号
+  sentence: 電話番号は何番ですか。
+  sentenceTranslation: What's your phone number?
+  acceptedAnswers:
+    - telephone number
+  reading: でんわばんごう (Denwabangou) | でんわばんごう は なんばん です か。 (Denwabangou wa nanban desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: time-numbers
+  cardType: production
+  prompt: the number 1000
+  answer: 千
+  explanation: Three thousand changes to さんぜん.
+  lemma: 千
+  target: 千
+  sentence: この本は千円です。
+  sentenceTranslation: This book is one thousand yen.
+  acceptedAnswers:
+    - せん
+    - sen
+  reading: せん (Sen) | この ほん は せん えん です。 (Kono hon wa sen en desu.)
+  grammarTags:
+    - number
+
+- id: japanese-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: opinions
+  cardType: recognition
+  prompt: 難しい
+  answer: difficult
+  explanation: As a reply to a request it can be a soft no.
+  lemma: 難しい
+  target: 難しい
+  sentence: この問題は難しいです。
+  sentenceTranslation: This problem is difficult.
+  acceptedAnswers:
+    - hard
+  reading: むずかしい (Muzukashii) | この もんだい は むずかしい です。 (Kono mondai wa muzukashii desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: connectors
+  cardType: cloze
+  prompt: コーヒー___お茶を飲みましょう。
+  answer: か
+  explanation: Goes between two choices.
+  lemma: か
+  target: か
+  sentence: コーヒーかお茶を飲みましょう。
+  sentenceTranslation: Let's have coffee or tea.
+  acceptedAnswers:
+    - ka
+  hint: (or)
+  reading: か (Ka) | コーヒー か おちゃ を のみましょう。 (Koohii ka ocha o nomimashou.)
+  grammarTags:
+    - particle
+
+- id: japanese-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: food-dining
+  cardType: recognition
+  prompt: 晩ご飯
+  answer: dinner
+  explanation: 夕ご飯 means the same.
+  lemma: 晩ご飯
+  target: 晩ご飯
+  sentence: 晩ご飯は何を食べますか。
+  sentenceTranslation: What will you eat for dinner?
+  acceptedAnswers:
+    - evening meal
+    - supper
+  reading: ばんごはん (Bangohan) | ばんごはん は なに を たべます か。 (Bangohan wa nani o tabemasu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___を閉めてください。
+  answer: ドア
+  explanation: Traditional sliding doors are 戸.
+  lemma: ドア
+  target: ドア
+  sentence: ドアを閉めてください。
+  sentenceTranslation: Please close the door.
+  acceptedAnswers:
+    - doa
+  hint: (door)
+  reading: ドア (Doa) | ドア を しめて ください。 (Doa o shimete kudasai.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: travel
+  cardType: recognition
+  prompt: ホテル
+  answer: hotel
+  explanation: A traditional inn is 旅館.
+  lemma: ホテル
+  target: ホテル
+  sentence: ホテルは駅の前です。
+  sentenceTranslation: The hotel is in front of the station.
+  reading: ホテル (Hoteru) | ホテル は えき の まえ です。 (Hoteru wa eki no mae desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: food-dining
+  cardType: production
+  prompt: I'm hungry
+  answer: おなかがすきました
+  explanation: Literally my stomach has become empty.
+  lemma: おなかがすく
+  target: おなかがすきました
+  sentence: おなかがすきました。何か食べましょう。
+  sentenceTranslation: I'm hungry. Let's eat something.
+  acceptedAnswers:
+    - onaka ga sukimashita
+    - onakagasukimashita
+    - おなかがすいた
+    - onaka ga suita
+    - onakagasuita
+    - お腹が空きました
+  hint: (polite)
+  reading: おなか が すきました (Onaka ga sukimashita) | おなか が すきました。 なにか たべましょう。 (Onaka ga sukimashita. Nanika tabemashou.)
+  grammarTags:
+    - expression
+    - past
+
+- id: japanese-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: daily-routine
+  cardType: recognition
+  prompt: 子供
+  answer: child
+  explanation: People are counted with 人, but one is ひとり and two is ふたり.
+  lemma: 子供
+  target: 子供
+  sentence: 子供が三人います。
+  sentenceTranslation: I have three children.
+  acceptedAnswers:
+    - children
+    - kid
+    - kids
+  reading: こども (Kodomo) | こども が さんにん います。 (Kodomo ga sannin imasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___京都に行きました。
+  answer: 先週
+  explanation: 先 means previous. Last month is 先月.
+  lemma: 先週
+  target: 先週
+  sentence: 先週京都に行きました。
+  sentenceTranslation: I went to Kyoto last week.
+  acceptedAnswers:
+    - せんしゅう
+    - senshuu
+  hint: (last week)
+  reading: せんしゅう (Senshuu) | せんしゅう きょうと に いきました。 (Senshuu Kyouto ni ikimashita.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: opinions
+  cardType: recognition
+  prompt: きれいな
+  answer: beautiful
+  explanation: A な adjective despite ending in い. Also means clean.
+  lemma: きれい
+  target: きれいな
+  sentence: きれいな花ですね。
+  sentenceTranslation: What a beautiful flower.
+  acceptedAnswers:
+    - pretty
+    - clean
+    - lovely
+  reading: きれいな (Kireina) | きれいな はな です ね。 (Kireina hana desu ne.)
+  grammarTags:
+    - na-adjective
+
+- id: japanese-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: work-study
+  cardType: production
+  prompt: library
+  answer: 図書館
+  explanation: A room for books in a school is 図書室.
+  lemma: 図書館
+  target: 図書館
+  sentence: 図書館で本を読みます。
+  sentenceTranslation: I read books at the library.
+  acceptedAnswers:
+    - としょかん
+    - toshokan
+  reading: としょかん (Toshokan) | としょかん で ほん を よみます。 (Toshokan de hon o yomimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: time-numbers
+  cardType: recognition
+  prompt: 一時間
+  answer: one hour
+  explanation: Duration takes no particle.
+  lemma: 一時間
+  target: 一時間
+  sentence: 一時間待ちました。
+  sentenceTranslation: I waited one hour.
+  acceptedAnswers:
+    - an hour
+    - for one hour
+    - for an hour
+    - hour
+  reading: いちじかん (Ichijikan) | いちじかん まちました。 (Ichijikan machimashita.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: food-dining
+  cardType: cloze
+  prompt: 冷たい水が___です。
+  answer: 飲みたい
+  explanation: Replace ます with たい to say what you want to do.
+  lemma: 飲みたい
+  target: 飲みたい
+  sentence: 冷たい水が飲みたいです。
+  sentenceTranslation: I want to drink cold water.
+  acceptedAnswers:
+    - のみたい
+    - nomitai
+  hint: (want to drink)
+  reading: のみたい (Nomitai) | つめたい みず が のみたい です。 (Tsumetai mizu ga nomitai desu.)
+  grammarTags:
+    - verb
+    - godan
+    - desire
+
+- id: japanese-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: travel
+  cardType: recognition
+  prompt: 海
+  answer: sea
+  explanation: Covers the sea and the beach.
+  lemma: 海
+  target: 海
+  sentence: 海に行きたいです。
+  sentenceTranslation: I want to go to the sea.
+  acceptedAnswers:
+    - ocean
+    - beach
+  reading: うみ (Umi) | うみ に いきたい です。 (Umi ni ikitai desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: work-study
+  cardType: production
+  prompt: company
+  answer: 会社
+  explanation: Location with あります takes に.
+  lemma: 会社
+  target: 会社
+  sentence: 会社は東京にあります。
+  sentenceTranslation: The company is in Tokyo.
+  acceptedAnswers:
+    - かいしゃ
+    - kaisha
+  reading: かいしゃ (Kaisha) | かいしゃ は とうきょう に あります。 (Kaisha wa Toukyou ni arimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: daily-routine
+  cardType: recognition
+  prompt: つけて
+  answer: turn on
+  explanation: For lights and devices. The opposite is 消す.
+  lemma: つける
+  target: つけて
+  sentence: テレビをつけてください。
+  sentenceTranslation: Please turn on the TV.
+  acceptedAnswers:
+    - switch on
+    - please turn on
+  reading: つけて (Tsukete) | テレビ を つけて ください。 (Terebi o tsukete kudasai.)
+  grammarTags:
+    - verb
+    - ichidan
+    - te-form
+
+- id: japanese-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: greetings
+  cardType: cloze
+  prompt: ___は学生ですか。
+  answer: あなた
+  explanation: Rarely used in real life. Use the person's name with さん.
+  lemma: あなた
+  target: あなた
+  sentence: あなたは学生ですか。
+  sentenceTranslation: Are you a student?
+  acceptedAnswers:
+    - anata
+  hint: (you)
+  reading: あなた (Anata) | あなた は がくせい です か。 (Anata wa gakusei desu ka.)
+  grammarTags:
+    - pronoun
+
+- id: japanese-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: health-help
+  cardType: recognition
+  prompt: ここが
+  answer: here (as subject)
+  explanation: Point to the spot while speaking to a doctor.
+  lemma: ここが
+  target: ここが
+  sentence: ここが痛いです。
+  sentenceTranslation: It hurts here.
+  acceptedAnswers:
+    - here
+    - this part
+  reading: ここ が (Koko ga) | ここ が いたい です。 (Koko ga itai desu.)
+  grammarTags:
+    - expression
+
+- id: japanese-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___はとても暑いです。
+  answer: 昼
+  explanation: Also short for lunch in casual speech.
+  lemma: 昼
+  target: 昼
+  sentence: 昼はとても暑いです。
+  sentenceTranslation: It's very hot in the daytime.
+  acceptedAnswers:
+    - ひる
+    - hiru
+    - 昼間
+    - ひるま
+    - hiruma
+  hint: (daytime)
+  reading: ひる (Hiru) | ひる は とても あつい です。 (Hiru wa totemo atsui desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: greetings
+  cardType: recognition
+  prompt: お名前
+  answer: your name
+  explanation: The polite お makes it refer to the other person's name.
+  lemma: お名前
+  target: お名前
+  sentence: お名前は何ですか。
+  sentenceTranslation: What is your name?
+  acceptedAnswers:
+    - name
+  reading: おなまえ (Onamae) | おなまえ は なん です か。 (Onamae wa nan desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: food-dining
+  cardType: production
+  prompt: fruit
+  answer: 果物
+  explanation: フルーツ is also common.
+  lemma: 果物
+  target: 果物
+  sentence: 果物が大好きです。
+  sentenceTranslation: I love fruit.
+  acceptedAnswers:
+    - くだもの
+    - kudamono
+    - フルーツ
+    - furuutsu
+  reading: くだもの (Kudamono) | くだもの が だいすき です。 (Kudamono ga daisuki desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: opinions
+  cardType: recognition
+  prompt: 元気な
+  answer: lively
+  explanation: Add な before a noun.
+  lemma: 元気
+  target: 元気な
+  sentence: 元気な子供ですね。
+  sentenceTranslation: What a lively child.
+  acceptedAnswers:
+    - energetic
+    - healthy
+    - full of energy
+  reading: げんきな (Genkina) | げんきな こども です ね。 (Genkina kodomo desu ne.)
+  grammarTags:
+    - na-adjective
+
+- id: japanese-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: shopping
+  cardType: cloze
+  prompt: ___に聞きました。
+  answer: お店の人
+  explanation: An easy phrase. The formal word is 店員.
+  lemma: お店の人
+  target: お店の人
+  sentence: お店の人に聞きました。
+  sentenceTranslation: I asked the shop clerk.
+  acceptedAnswers:
+    - おみせのひと
+    - omise no hito
+    - omisenohito
+    - 店員
+    - てんいん
+    - ten'in
+    - tenin
+    - 店の人
+    - みせのひと
+    - mise no hito
+    - misenohito
+  hint: (person who works at the shop)
+  reading: おみせ の ひと (Omise no hito) | おみせ の ひと に ききました。 (Omise no hito ni kikimashita.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: food-dining
+  cardType: recognition
+  prompt: 野菜
+  answer: vegetable
+  explanation: Vegetable shop is 八百屋.
+  lemma: 野菜
+  target: 野菜
+  sentence: 野菜をたくさん食べます。
+  sentenceTranslation: I eat a lot of vegetables.
+  acceptedAnswers:
+    - vegetables
+  reading: やさい (Yasai) | やさい を たくさん たべます。 (Yasai o takusan tabemasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: travel
+  cardType: cloze
+  prompt: 京都___行きます。それから大阪です。
+  answer: へ
+  explanation: Pronounced e. Often interchangeable with に.
+  lemma: へ
+  target: へ
+  sentence: 京都へ行きます。それから大阪です。
+  sentenceTranslation: I'm going to Kyoto. Then Osaka.
+  acceptedAnswers:
+    - e
+    - に
+    - ni
+  hint: (toward (direction particle))
+  reading: へ (E) | きょうと へ いきます。 それから おおさか です。 (Kyouto e ikimasu. Sorekara Oosaka desu.)
+  grammarTags:
+    - particle
+
+- id: japanese-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: time-numbers
+  cardType: recognition
+  prompt: 何曜日
+  answer: what day of the week
+  explanation: The seven days all end in 曜日.
+  lemma: 何曜日
+  target: 何曜日
+  sentence: 今日は何曜日ですか。
+  sentenceTranslation: What day of the week is it today?
+  acceptedAnswers:
+    - which day
+    - what day
+    - which day of the week
+  reading: なんようび (Nan'youbi) | きょう は なんようび です か。 (Kyou wa nan'youbi desu ka.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: daily-routine
+  cardType: production
+  prompt: lunch
+  answer: 昼ご飯
+  explanation: ランチ is common for restaurant lunch sets.
+  lemma: 昼ご飯
+  target: 昼ご飯
+  sentence: 昼ご飯は十二時です。
+  sentenceTranslation: Lunch is at twelve.
+  acceptedAnswers:
+    - ひるごはん
+    - hirugohan
+    - お昼
+    - おひる
+    - ohiru
+    - ランチ
+    - ranchi
+  reading: ひるごはん (Hirugohan) | ひるごはん は じゅうにじ です。 (Hirugohan wa juuniji desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: shopping
+  cardType: recognition
+  prompt: 靴
+  answer: shoes
+  explanation: Take them off when entering a Japanese home.
+  lemma: 靴
+  target: 靴
+  sentence: 靴はどこにありますか。
+  sentenceTranslation: Where are the shoes?
+  acceptedAnswers:
+    - shoe
+  reading: くつ (Kutsu) | くつ は どこ に あります か。 (Kutsu wa doko ni arimasu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: daily-routine
+  cardType: cloze
+  prompt: 今日はうちで___。
+  answer: 休みます
+  explanation: Also means to be absent from work or school.
+  lemma: 休む
+  target: 休みます
+  sentence: 今日はうちで休みます。
+  sentenceTranslation: Today I'll rest at home.
+  acceptedAnswers:
+    - やすみます
+    - yasumimasu
+  hint: (to rest)
+  reading: やすみます (Yasumimasu) | きょう は うち で やすみます。 (Kyou wa uchi de yasumimasu.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: connectors
+  cardType: recognition
+  prompt: そして
+  answer: and
+  explanation: Joins sentences. Do not use it between nouns.
+  lemma: そして
+  target: そして
+  sentence: 本を読みます。そして、寝ます。
+  sentenceTranslation: I read a book. And then I sleep.
+  acceptedAnswers:
+    - and then
+  reading: そして (Soshite) | ほん を よみます。 そして、 ねます。 (Hon o yomimasu. Soshite, nemasu.)
+  grammarTags:
+    - conjunction
+
+- id: japanese-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: travel
+  cardType: production
+  prompt: airport
+  answer: 空港
+  explanation: Long vowels matter here in both syllables.
+  lemma: 空港
+  target: 空港
+  sentence: 空港は遠いですか。
+  sentenceTranslation: Is the airport far?
+  acceptedAnswers:
+    - くうこう
+    - kuukou
+  reading: くうこう (Kuukou) | くうこう は とおい です か。 (Kuukou wa tooi desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: daily-routine
+  cardType: recognition
+  prompt: 掃除します
+  answer: to clean
+  explanation: For rooms and houses. Washing clothes is 洗濯.
+  lemma: 掃除する
+  target: 掃除します
+  sentence: 日曜日に部屋を掃除します。
+  sentenceTranslation: I clean my room on Sundays.
+  acceptedAnswers:
+    - clean
+    - to clean up
+    - clean up
+  reading: そうじ します (Souji shimasu) | にちようび に へや を そうじ します。 (Nichiyoubi ni heya o souji shimasu.)
+  grammarTags:
+    - verb
+    - suru
+    - polite
+
+- id: japanese-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: travel
+  cardType: cloze
+  prompt: わたしの会社は___です。
+  answer: 遠い
+  explanation: The opposite is 近い.
+  lemma: 遠い
+  target: 遠い
+  sentence: わたしの会社は遠いです。
+  sentenceTranslation: My office is far away.
+  acceptedAnswers:
+    - とおい
+    - tooi
+  hint: (far)
+  reading: とおい (Tooi) | わたし の かいしゃ は とおい です。 (Watashi no kaisha wa tooi desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: food-dining
+  cardType: recognition
+  prompt: 牛乳
+  answer: milk
+  explanation: ミルク is used for coffee creamer and baby milk.
+  lemma: 牛乳
+  target: 牛乳
+  sentence: 牛乳を毎朝飲みます。
+  sentenceTranslation: I drink milk every morning.
+  acceptedAnswers:
+    - cow's milk
+  reading: ぎゅうにゅう (Gyuunyuu) | ぎゅうにゅう を まいあさ のみます。 (Gyuunyuu o maiasa nomimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: time-numbers
+  cardType: production
+  prompt: Monday
+  answer: 月曜日
+  explanation: 月 means moon, matching the English name.
+  lemma: 月曜日
+  target: 月曜日
+  sentence: 月曜日に会いましょう。
+  sentenceTranslation: Let's meet on Monday.
+  acceptedAnswers:
+    - げつようび
+    - getsuyoubi
+  reading: げつようび (Getsuyoubi) | げつようび に あいましょう。 (Getsuyoubi ni aimashou.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: travel
+  cardType: recognition
+  prompt: 近い
+  answer: near
+  explanation: The noun form 近く means the nearby area.
+  lemma: 近い
+  target: 近い
+  sentence: 駅は近いです。
+  sentenceTranslation: The station is close.
+  acceptedAnswers:
+    - close
+    - nearby
+  reading: ちかい (Chikai) | えき は ちかい です。 (Eki wa chikai desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: food-dining
+  cardType: cloze
+  prompt: ___が好きですか。ご飯が好きですか。
+  answer: パン
+  explanation: Came into Japanese from Portuguese.
+  lemma: パン
+  target: パン
+  sentence: パンが好きですか。ご飯が好きですか。
+  sentenceTranslation: Do you like bread or rice?
+  acceptedAnswers:
+    - pan
+  hint: (bread)
+  reading: パン (Pan) | パン が すき です か。 ごはん が すき です か。 (Pan ga suki desu ka. Gohan ga suki desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: health-help
+  cardType: recognition
+  prompt: 熱
+  answer: fever
+  explanation: Uses あります, just as English uses have.
+  lemma: 熱
+  target: 熱
+  sentence: 熱があります。
+  sentenceTranslation: I have a fever.
+  acceptedAnswers:
+    - temperature
+    - heat
+  reading: ねつ (Netsu) | ねつ が あります。 (Netsu ga arimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: shopping
+  cardType: cloze
+  prompt: この___が好きです。
+  answer: 色
+  explanation: Ask 何色 to find out which color.
+  lemma: 色
+  target: 色
+  sentence: この色が好きです。
+  sentenceTranslation: I like this color.
+  acceptedAnswers:
+    - いろ
+    - iro
+  hint: (color)
+  reading: いろ (Iro) | この いろ が すき です。 (Kono iro ga suki desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: opinions
+  cardType: recognition
+  prompt: 静か
+  answer: quiet
+  explanation: Becomes 静かな before a noun.
+  lemma: 静か
+  target: 静か
+  sentence: この部屋は静かです。
+  sentenceTranslation: This room is quiet.
+  acceptedAnswers:
+    - silent
+    - calm
+  reading: しずか (Shizuka) | この へや は しずか です。 (Kono heya wa shizuka desu.)
+  grammarTags:
+    - na-adjective
+
+- id: japanese-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: shopping
+  cardType: production
+  prompt: black
+  answer: 黒い
+  explanation: The noun is 黒.
+  lemma: 黒い
+  target: 黒い
+  sentence: 黒い靴がありますか。
+  sentenceTranslation: Do you have black shoes?
+  acceptedAnswers:
+    - くろい
+    - kuroi
+    - 黒
+    - くろ
+    - kuro
+  hint: (as an adjective)
+  reading: くろい (Kuroi) | くろい くつ が あります か。 (Kuroi kutsu ga arimasu ka.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: daily-routine
+  cardType: recognition
+  prompt: いつも
+  answer: always
+  explanation: Usually placed early in the sentence.
+  lemma: いつも
+  target: いつも
+  sentence: いつも七時に起きます。
+  sentenceTranslation: I always get up at seven.
+  acceptedAnswers:
+    - usually
+  reading: いつも (Itsumo) | いつも しちじ に おきます。 (Itsumo shichiji ni okimasu.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: opinions
+  cardType: cloze
+  prompt: 映画は___見ません。
+  answer: あまり
+  explanation: Always paired with a negative ending in this meaning.
+  lemma: あまり
+  target: あまり
+  sentence: 映画はあまり見ません。
+  sentenceTranslation: I don't watch movies much.
+  acceptedAnswers:
+    - amari
+  hint: (not much (needs a negative verb))
+  reading: あまり (Amari) | えいが は あまり みません。 (Eiga wa amari mimasen.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: shopping
+  cardType: recognition
+  prompt: 白い
+  answer: white
+  explanation: The noun is 白.
+  lemma: 白い
+  target: 白い
+  sentence: 白いシャツを買いました。
+  sentenceTranslation: I bought a white shirt.
+  reading: しろい (Shiroi) | しろい シャツ を かいました。 (Shiroi shatsu o kaimashita.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: food-dining
+  cardType: cloze
+  prompt: 母は___が上手です。
+  answer: 料理
+  explanation: Also means a dish or a cuisine.
+  lemma: 料理
+  target: 料理
+  sentence: 母は料理が上手です。
+  sentenceTranslation: My mother is good at cooking.
+  acceptedAnswers:
+    - りょうり
+    - ryouri
+  hint: (cooking)
+  reading: りょうり (Ryouri) | はは は りょうり が じょうず です。 (Haha wa ryouri ga jouzu desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: daily-routine
+  cardType: recognition
+  prompt: 時々
+  answer: sometimes
+  explanation: The mark 々 repeats the kanji before it.
+  lemma: 時々
+  target: 時々
+  sentence: 時々料理をします。
+  sentenceTranslation: I sometimes cook.
+  acceptedAnswers:
+    - occasionally
+  reading: ときどき (Tokidoki) | ときどき りょうり を します。 (Tokidoki ryouri o shimasu.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: greetings
+  cardType: production
+  prompt: my older brother
+  answer: 兄
+  explanation: Address him as お兄さん. A younger brother is 弟.
+  lemma: 兄
+  target: 兄
+  sentence: 兄は東京にいます。
+  sentenceTranslation: My older brother is in Tokyo.
+  acceptedAnswers:
+    - あに
+    - ani
+    - お兄さん
+    - おにいさん
+    - oniisan
+  reading: あに (Ani) | あに は とうきょう に います。 (Ani wa Toukyou ni imasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: health-help
+  cardType: recognition
+  prompt: 大変
+  answer: tough
+  explanation: Shows sympathy when someone is having a hard time.
+  lemma: 大変
+  target: 大変
+  sentence: 毎日仕事で大変ですね。
+  sentenceTranslation: Work every day. That sounds tough.
+  acceptedAnswers:
+    - hard
+    - terrible
+    - difficult
+    - serious
+  reading: たいへん (Taihen) | まいにち しごと で たいへん です ね。 (Mainichi shigoto de taihen desu ne.)
+  grammarTags:
+    - na-adjective
+
+- id: japanese-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ですか。わたしは二十歳です。
+  answer: 何歳
+  explanation: A politer way is おいくつですか. Twenty has the special reading はたち.
+  lemma: 何歳
+  target: 何歳
+  sentence: 何歳ですか。わたしは二十歳です。
+  sentenceTranslation: How old are you? I'm twenty.
+  acceptedAnswers:
+    - なんさい
+    - nansai
+    - いくつ
+    - ikutsu
+    - おいくつ
+    - oikutsu
+  hint: (how old)
+  reading: なんさい (Nansai) | なんさい です か。 わたし は はたち です。 (Nansai desu ka. Watashi wa hatachi desu.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: greetings
+  cardType: recognition
+  prompt: 姉
+  answer: older sister
+  explanation: Address her as お姉さん. A younger sister is 妹.
+  lemma: 姉
+  target: 姉
+  sentence: 姉は二十五歳です。
+  sentenceTranslation: My older sister is twenty-five.
+  acceptedAnswers:
+    - my older sister
+    - big sister
+  reading: あね (Ane) | あね は にじゅうごさい です。 (Ane wa nijuugosai desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: travel
+  cardType: cloze
+  prompt: このバスに___か。
+  answer: 乗ります
+  explanation: The vehicle takes に.
+  lemma: 乗る
+  target: 乗ります
+  sentence: このバスに乗りますか。
+  sentenceTranslation: Are you getting on this bus?
+  acceptedAnswers:
+    - のります
+    - norimasu
+  hint: (to get on)
+  reading: のります (Norimasu) | この バス に のります か。 (Kono basu ni norimasu ka.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: shopping
+  cardType: recognition
+  prompt: これと同じ
+  answer: the same as this
+  explanation: 同じ goes straight before a noun without な or の.
+  lemma: 同じ
+  target: これと同じ
+  sentence: これと同じものをください。
+  sentenceTranslation: The same as this, please.
+  acceptedAnswers:
+    - same as this
+  reading: これ と おなじ (Kore to onaji) | これ と おなじ もの を ください。 (Kore to onaji mono o kudasai.)
+  grammarTags:
+    - expression
+
+- id: japanese-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: travel
+  cardType: production
+  prompt: next (in order)
+  answer: 次
+  explanation: Add の before a noun.
+  lemma: 次
+  target: 次
+  sentence: 次の電車は何時ですか。
+  sentenceTranslation: What time is the next train?
+  acceptedAnswers:
+    - つぎ
+    - tsugi
+  reading: つぎ (Tsugi) | つぎ の でんしゃ は なんじ です か。 (Tsugi no densha wa nanji desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: shopping
+  cardType: cloze
+  prompt: このペンを___ください。
+  answer: 三本
+  explanation: The counter 本 changes sound to ぼん or ぽん after some numbers.
+  lemma: 三本
+  target: 三本
+  sentence: このペンを三本ください。
+  sentenceTranslation: Three of these pens, please.
+  acceptedAnswers:
+    - さんぼん
+    - sanbon
+    - 3本
+  hint: (three (long thin things))
+  reading: さんぼん (Sanbon) | この ペン を さんぼん ください。 (Kono pen o sanbon kudasai.)
+  grammarTags:
+    - counter
+
+- id: japanese-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: travel
+  cardType: recognition
+  prompt: 自転車
+  answer: bicycle
+  explanation: Riding takes に, as in 自転車に乗る.
+  lemma: 自転車
+  target: 自転車
+  sentence: 自転車で学校に行きます。
+  sentenceTranslation: I go to school by bicycle.
+  acceptedAnswers:
+    - bike
+  reading: じてんしゃ (Jitensha) | じてんしゃ で がっこう に いきます。 (Jitensha de gakkou ni ikimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: time-numbers
+  cardType: production
+  prompt: AM (before noon)
+  answer: 午前
+  explanation: Comes before the time.
+  lemma: 午前
+  target: 午前
+  sentence: 会議は午前九時からです。
+  sentenceTranslation: The meeting starts at nine in the morning.
+  acceptedAnswers:
+    - ごぜん
+    - gozen
+  reading: ごぜん (Gozen) | かいぎ は ごぜん くじ から です。 (Kaigi wa gozen kuji kara desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: travel
+  cardType: recognition
+  prompt: 降ります
+  answer: to get off
+  explanation: The opposite is 乗ります.
+  lemma: 降りる
+  target: 降ります
+  sentence: 次の駅で降ります。
+  sentenceTranslation: I get off at the next station.
+  acceptedAnswers:
+    - get off
+    - get off (transport)
+  reading: おります (Orimasu) | つぎ の えき で おります。 (Tsugi no eki de orimasu.)
+  grammarTags:
+    - verb
+    - ichidan
+    - polite
+
+- id: japanese-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: work-study
+  cardType: cloze
+  prompt: 父は大学で日本語を___。
+  answer: 教えます
+  explanation: Also means to tell someone information.
+  lemma: 教える
+  target: 教えます
+  sentence: 父は大学で日本語を教えます。
+  sentenceTranslation: My father teaches Japanese at a university.
+  acceptedAnswers:
+    - おしえます
+    - oshiemasu
+  hint: (to teach)
+  reading: おしえます (Oshiemasu) | ちち は だいがく で にほんご を おしえます。 (Chichi wa daigaku de Nihongo o oshiemasu.)
+  grammarTags:
+    - verb
+    - ichidan
+    - polite
+
+- id: japanese-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: time-numbers
+  cardType: recognition
+  prompt: 午後
+  answer: afternoon
+  explanation: Comes before the time, not after.
+  lemma: 午後
+  target: 午後
+  sentence: 午後二時に会いましょう。
+  sentenceTranslation: Let's meet at two in the afternoon.
+  acceptedAnswers:
+    - PM
+    - p.m.
+    - in the afternoon
+  reading: ごご (Gogo) | ごご にじ に あいましょう。 (Gogo niji ni aimashou.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: daily-routine
+  cardType: production
+  prompt: photo
+  answer: 写真
+  explanation: Taking a photo is 写真を撮る.
+  lemma: 写真
+  target: 写真
+  sentence: 写真を見ましたか。
+  sentenceTranslation: Did you see the photo?
+  acceptedAnswers:
+    - しゃしん
+    - shashin
+  reading: しゃしん (Shashin) | しゃしん を みました か。 (Shashin o mimashita ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: work-study
+  cardType: recognition
+  prompt: 英語
+  answer: English
+  explanation: 英 stands for England.
+  lemma: 英語
+  target: 英語
+  sentence: 英語を教えます。
+  sentenceTranslation: I teach English.
+  acceptedAnswers:
+    - the English language
+    - English language
+  reading: えいご (Eigo) | えいご を おしえます。 (Eigo o oshiemasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___を買いました。とてもきれいです。
+  answer: 花
+  explanation: 花見 means cherry blossom viewing.
+  lemma: 花
+  target: 花
+  sentence: 花を買いました。とてもきれいです。
+  sentenceTranslation: I bought a flower. It's very pretty.
+  acceptedAnswers:
+    - はな
+    - hana
+  hint: (flower)
+  reading: はな (Hana) | はな を かいました。 とても きれい です。 (Hana o kaimashita. Totemo kirei desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: health-help
+  cardType: recognition
+  prompt: 道
+  answer: way
+  explanation: Covers both a physical road and the way to a place.
+  lemma: 道
+  target: 道
+  sentence: 道がわかりません。
+  sentenceTranslation: I don't know the way.
+  acceptedAnswers:
+    - road
+    - street
+    - path
+  reading: みち (Michi) | みち が わかりません。 (Michi ga wakarimasen.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: daily-routine
+  cardType: production
+  prompt: weather
+  answer: 天気
+  explanation: A common topic for small talk. お天気 is softer.
+  lemma: 天気
+  target: 天気
+  sentence: 天気がいいですね。
+  sentenceTranslation: The weather is nice, isn't it?
+  acceptedAnswers:
+    - てんき
+    - tenki
+  reading: てんき (Tenki) | てんき が いい です ね。 (Tenki ga ii desu ne.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: travel
+  cardType: recognition
+  prompt: 写真を撮ってもいい
+  answer: may take a photo
+  explanation: The て form plus もいいですか asks permission.
+  lemma: 写真を撮る
+  target: 写真を撮ってもいい
+  sentence: ここで写真を撮ってもいいですか。
+  sentenceTranslation: May I take a photo here?
+  acceptedAnswers:
+    - is it OK to take a photo
+    - may I take a photo
+    - can I take a photo
+  reading: しゃしん を とって も いい (Shashin o totte mo ii) | ここ で しゃしん を とって も いい です か。 (Koko de shashin o totte mo ii desu ka.)
+  grammarTags:
+    - expression
+    - permission
+
+- id: japanese-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: connectors
+  cardType: cloze
+  prompt: ___、行きましょう。六時です。
+  answer: じゃあ
+  explanation: Casual form of では.
+  lemma: じゃあ
+  target: じゃあ
+  sentence: じゃあ、行きましょう。六時です。
+  sentenceTranslation: Well then, let's go. It's six.
+  acceptedAnswers:
+    - jaa
+    - では
+    - dewa
+    - じゃ
+    - ja
+    - それじゃ
+    - soreja
+    - それでは
+    - soredewa
+  hint: (well then)
+  reading: じゃあ (Jaa) | じゃあ、 いきましょう。 ろくじ です。 (Jaa, ikimashou. Rokuji desu.)
+  grammarTags:
+    - conjunction
+
+- id: japanese-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: opinions
+  cardType: recognition
+  prompt: よかった
+  answer: was good
+  explanation: The irregular past of いい.
+  lemma: よかった
+  target: よかった
+  sentence: 昨日の映画はよかったです。
+  sentenceTranslation: Yesterday's movie was good.
+  acceptedAnswers:
+    - good (past)
+    - it was good
+  reading: よかった (Yokatta) | きのう の えいが は よかった です。 (Kinou no eiga wa yokatta desu.)
+  grammarTags:
+    - i-adjective
+    - past
+
+- id: japanese-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: shopping
+  cardType: cloze
+  prompt: ___で五千円です。
+  answer: 全部
+  explanation: 全部で gives a total.
+  lemma: 全部
+  target: 全部
+  sentence: 全部で五千円です。
+  sentenceTranslation: It's five thousand yen in all.
+  acceptedAnswers:
+    - ぜんぶ
+    - zenbu
+  hint: (all of it)
+  reading: ぜんぶ (Zenbu) | ぜんぶ で ごせん えん です。 (Zenbu de gosen en desu.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: daily-routine
+  cardType: recognition
+  prompt: 水曜日
+  answer: Wednesday
+  explanation: 水 means water.
+  lemma: 水曜日
+  target: 水曜日
+  sentence: 水曜日は休みです。
+  sentenceTranslation: Wednesday is my day off.
+  reading: すいようび (Suiyoubi) | すいようび は やすみ です。 (Suiyoubi wa yasumi desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: shopping
+  cardType: production
+  prompt: bag
+  answer: かばん
+  explanation: バッグ is common for fashion items.
+  lemma: かばん
+  target: かばん
+  sentence: かばんがほしいです。
+  sentenceTranslation: I want a bag.
+  acceptedAnswers:
+    - kaban
+    - バッグ
+    - baggu
+    - 鞄
+  reading: かばん (Kaban) | かばん が ほしい です。 (Kaban ga hoshii desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: connectors
+  cardType: recognition
+  prompt: ですから
+  answer: therefore
+  explanation: The polite version of だから. Can sound impatient if stressed.
+  lemma: ですから
+  target: ですから
+  sentence: ですから、わかりません。
+  sentenceTranslation: That's why I don't understand.
+  acceptedAnswers:
+    - so
+    - that's why
+  reading: ですから (Desukara) | ですから、 わかりません。 (Desukara, wakarimasen.)
+  grammarTags:
+    - conjunction
+    - polite
+
+- id: japanese-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___が大きいですね。
+  answer: 目
+  explanation: Also an ordinal ending, as in 二つ目 for the second one.
+  lemma: 目
+  target: 目
+  sentence: 目が大きいですね。
+  sentenceTranslation: You have big eyes.
+  acceptedAnswers:
+    - め
+    - me
+  hint: (eye)
+  reading: め (Me) | め が おおきい です ね。 (Me ga ookii desu ne.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: shopping
+  cardType: recognition
+  prompt: レジ
+  answer: cash register
+  explanation: Shortened from English register.
+  lemma: レジ
+  target: レジ
+  sentence: レジはどこですか。
+  sentenceTranslation: Where is the cash register?
+  acceptedAnswers:
+    - checkout
+    - register
+    - till
+  reading: レジ (Reji) | レジ は どこ です か。 (Reji wa doko desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: health-help
+  cardType: production
+  prompt: doctor
+  answer: 医者
+  explanation: Address one as 先生. お医者さん is more polite.
+  lemma: 医者
+  target: 医者
+  sentence: 医者を呼んでください。
+  sentenceTranslation: Please call a doctor.
+  acceptedAnswers:
+    - いしゃ
+    - isha
+    - お医者さん
+    - おいしゃさん
+    - oishasan
+  hint: (medical)
+  reading: いしゃ (Isha) | いしゃ を よんで ください。 (Isha o yonde kudasai.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: shopping
+  cardType: recognition
+  prompt: ほしい
+  answer: want
+  explanation: An adjective, so the wanted thing takes が. For actions use たい.
+  lemma: ほしい
+  target: ほしい
+  sentence: 新しいスマホがほしいです。
+  sentenceTranslation: I want a new smartphone.
+  acceptedAnswers:
+    - to want
+  reading: ほしい (Hoshii) | あたらしい スマホ が ほしい です。 (Atarashii sumaho ga hoshii desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: food-dining
+  cardType: cloze
+  prompt: ___を見せてください。
+  answer: メニュー
+  explanation: Set meals are listed as 定食 or セット.
+  lemma: メニュー
+  target: メニュー
+  sentence: メニューを見せてください。
+  sentenceTranslation: Please show me the menu.
+  acceptedAnswers:
+    - menyuu
+  hint: (menu)
+  reading: メニュー (Menyuu) | メニュー を みせて ください。 (Menyuu o misete kudasai.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: health-help
+  cardType: recognition
+  prompt: 歯
+  answer: tooth
+  explanation: A dentist is 歯医者.
+  lemma: 歯
+  target: 歯
+  sentence: 歯が痛いです。
+  sentenceTranslation: I have a toothache.
+  acceptedAnswers:
+    - teeth
+  reading: は (Ha) | は が いたい です。 (Ha ga itai desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: food-dining
+  cardType: production
+  prompt: beer
+  answer: ビール
+  explanation: Keep the vowel long. ビル with a short vowel is a building.
+  lemma: ビール
+  target: ビール
+  sentence: ビールを二つください。
+  sentenceTranslation: Two beers, please.
+  acceptedAnswers:
+    - biiru
+  reading: ビール (Biiru) | ビール を ふたつ ください。 (Biiru o futatsu kudasai.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: daily-routine
+  cardType: recognition
+  prompt: お風呂
+  answer: bath
+  explanation: You enter a bath, so the verb is 入る.
+  lemma: お風呂
+  target: お風呂
+  sentence: 毎晩お風呂に入ります。
+  sentenceTranslation: I take a bath every night.
+  reading: おふろ (Ofuro) | まいばん おふろ に はいります。 (Maiban ofuro ni hairimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: food-dining
+  cardType: recognition
+  prompt: いらっしゃいませ
+  answer: welcome
+  explanation: Shop staff say it to customers. No reply is needed.
+  lemma: いらっしゃいませ
+  target: いらっしゃいませ
+  sentence: いらっしゃいませ。何名様ですか。
+  sentenceTranslation: Welcome. How many people?
+  acceptedAnswers:
+    - welcome to our store
+  reading: いらっしゃいませ (Irasshaimase) | いらっしゃいませ。 なんめい さま です か。 (Irasshaimase. Nanmei sama desu ka.)
+  grammarTags:
+    - interjection
+
+- id: japanese-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: daily-routine
+  cardType: cloze
+  prompt: 部屋に___ください。
+  answer: 入って
+  explanation: The place entered takes に.
+  lemma: 入る
+  target: 入って
+  sentence: 部屋に入ってください。
+  sentenceTranslation: Please come into the room.
+  acceptedAnswers:
+    - はいって
+    - haitte
+  hint: (to enter, request form)
+  reading: はいって (Haitte) | へや に はいって ください。 (Heya ni haitte kudasai.)
+  grammarTags:
+    - verb
+    - godan
+    - te-form
+
+- id: japanese-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: food-dining
+  cardType: recognition
+  prompt: お会計
+  answer: bill
+  explanation: In many places you pay at the register, not at the table.
+  lemma: お会計
+  target: お会計
+  sentence: お会計をお願いします。
+  sentenceTranslation: The bill, please.
+  acceptedAnswers:
+    - check
+    - the bill
+    - the check
+  reading: おかいけい (Okaikei) | おかいけい を おねがい します。 (Okaikei o onegai shimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: greetings
+  cardType: cloze
+  prompt: ___、こんにちは。アンナです。
+  answer: みなさん
+  explanation: Polite way to address a group.
+  lemma: みなさん
+  target: みなさん
+  sentence: みなさん、こんにちは。アンナです。
+  sentenceTranslation: Hello, everyone. I'm Anna.
+  acceptedAnswers:
+    - minasan
+    - 皆さん
+    - みんな
+    - minna
+  hint: (everyone)
+  reading: みなさん (Minasan) | みなさん、 こんにちは。 アンナ です。 (Minasan, konnichiwa. Anna desu.)
+  grammarTags:
+    - pronoun
+
+- id: japanese-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: health-help
+  cardType: recognition
+  prompt: 忘れました
+  answer: I forgot
+  explanation: Also used for leaving something behind.
+  lemma: 忘れる
+  target: 忘れました
+  sentence: 忘れました。すみません。
+  sentenceTranslation: I forgot. I'm sorry.
+  acceptedAnswers:
+    - forgot
+    - to forget
+    - forget
+  reading: わすれました (Wasuremashita) | わすれました。 すみません。 (Wasuremashita. Sumimasen.)
+  grammarTags:
+    - verb
+    - ichidan
+    - past
+    - polite
+
+- id: japanese-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: time-numbers
+  cardType: production
+  prompt: two people
+  answer: 二人
+  explanation: Irregular reading. From three on use にん.
+  lemma: 二人
+  target: 二人
+  sentence: 二人です。お願いします。
+  sentenceTranslation: There are two of us, please.
+  acceptedAnswers:
+    - ふたり
+    - futari
+    - 2人
+    - 二名
+    - にめい
+    - nimei
+  reading: ふたり (Futari) | ふたり です。 おねがい します。 (Futari desu. Onegai shimasu.)
+  grammarTags:
+    - counter
+
+- id: japanese-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: opinions
+  cardType: recognition
+  prompt: 本当
+  answer: "true"
+  explanation: Casual ほんと shows surprise, like really.
+  lemma: 本当
+  target: 本当
+  sentence: その話は本当ですか。
+  sentenceTranslation: Is that story true?
+  acceptedAnswers:
+    - really
+    - truth
+  reading: ほんとう (Hontou) | その はなし は ほんとう です か。 (Sono hanashi wa hontou desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: shopping
+  cardType: production
+  prompt: supermarket
+  answer: スーパー
+  explanation: Shortened from スーパーマーケット.
+  lemma: スーパー
+  target: スーパー
+  sentence: スーパーで野菜を買います。
+  sentenceTranslation: I buy vegetables at the supermarket.
+  acceptedAnswers:
+    - suupaa
+  reading: スーパー (Suupaa) | スーパー で やさい を かいます。 (Suupaa de yasai o kaimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: time-numbers
+  cardType: recognition
+  prompt: 一人
+  answer: one person
+  explanation: Irregular reading. Two people is ふたり.
+  lemma: 一人
+  target: 一人
+  sentence: 一人です。席がありますか。
+  sentenceTranslation: I'm alone. Do you have a seat?
+  acceptedAnswers:
+    - alone
+  reading: ひとり (Hitori) | ひとり です。 せき が あります か。 (Hitori desu. Seki ga arimasu ka.)
+  grammarTags:
+    - counter
+
+- id: japanese-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: opinions
+  cardType: cloze
+  prompt: わたしはコーヒーが___です。
+  answer: 嫌い
+  explanation: Strong. A softer choice is あまり好きじゃない.
+  lemma: 嫌い
+  target: 嫌い
+  sentence: わたしはコーヒーが嫌いです。
+  sentenceTranslation: I dislike coffee.
+  acceptedAnswers:
+    - きらい
+    - kirai
+  hint: (to dislike)
+  reading: きらい (Kirai) | わたし は コーヒー が きらい です。 (Watashi wa koohii ga kirai desu.)
+  grammarTags:
+    - na-adjective
+
+- id: japanese-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: daily-routine
+  cardType: recognition
+  prompt: 靴を脱いで
+  answer: take off your shoes
+  explanation: Look for a raised floor near the entrance.
+  lemma: 脱ぐ
+  target: 靴を脱いで
+  sentence: ここで靴を脱いでください。
+  sentenceTranslation: Please take off your shoes here.
+  acceptedAnswers:
+    - take off shoes
+    - take shoes off
+  reading: くつ を ぬいで (Kutsu o nuide) | ここ で くつ を ぬいで ください。 (Koko de kutsu o nuide kudasai.)
+  grammarTags:
+    - verb
+    - godan
+    - te-form
+
+- id: japanese-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: work-study
+  cardType: cloze
+  prompt: 今日は仕事が___です。
+  answer: 忙しい
+  explanation: Describes both people and periods of time.
+  lemma: 忙しい
+  target: 忙しい
+  sentence: 今日は仕事が忙しいです。
+  sentenceTranslation: Work is busy today.
+  acceptedAnswers:
+    - いそがしい
+    - isogashii
+  hint: (busy)
+  reading: いそがしい (Isogashii) | きょう は しごと が いそがしい です。 (Kyou wa shigoto ga isogashii desu.)
+  grammarTags:
+    - i-adjective
+
+- id: japanese-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: time-numbers
+  cardType: recognition
+  prompt: 今週
+  answer: this week
+  explanation: 今 means this or now in time words.
+  lemma: 今週
+  target: 今週
+  sentence: 今週は忙しいです。
+  sentenceTranslation: I'm busy this week.
+  reading: こんしゅう (Konshuu) | こんしゅう は いそがしい です。 (Konshuu wa isogashii desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: opinions
+  cardType: cloze
+  prompt: ___日本語を勉強しますか。
+  answer: なぜ
+  explanation: Conversation usually uses どうして or なんで.
+  lemma: なぜ
+  target: なぜ
+  sentence: なぜ日本語を勉強しますか。
+  sentenceTranslation: Why do you study Japanese?
+  acceptedAnswers:
+    - naze
+    - どうして
+    - doushite
+    - なんで
+    - nande
+  hint: (why)
+  reading: なぜ (Naze) | なぜ にほんご を べんきょう します か。 (Naze Nihongo o benkyou shimasu ka.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: connectors
+  cardType: recognition
+  prompt: たぶん
+  answer: probably
+  explanation: Often paired with でしょう at the end.
+  lemma: たぶん
+  target: たぶん
+  sentence: たぶん明日は雨です。
+  sentenceTranslation: It will probably rain tomorrow.
+  acceptedAnswers:
+    - maybe
+    - perhaps
+  reading: たぶん (Tabun) | たぶん あした は あめ です。 (Tabun ashita wa ame desu.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: travel
+  cardType: production
+  prompt: travel
+  answer: 旅行
+  explanation: Add します to make the verb.
+  lemma: 旅行
+  target: 旅行
+  sentence: 旅行が好きです。
+  sentenceTranslation: I like travel.
+  acceptedAnswers:
+    - りょこう
+    - ryokou
+  hint: (noun)
+  reading: りょこう (Ryokou) | りょこう が すき です。 (Ryokou ga suki desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: work-study
+  cardType: recognition
+  prompt: 大学
+  answer: university
+  explanation: A university student is 大学生.
+  lemma: 大学
+  target: 大学
+  sentence: 大学で何を勉強しましたか。
+  sentenceTranslation: What did you study at university?
+  acceptedAnswers:
+    - college
+  reading: だいがく (Daigaku) | だいがく で なに を べんきょう しました か。 (Daigaku de nani o benkyou shimashita ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: food-dining
+  cardType: cloze
+  prompt: 塩を___ください。
+  answer: 取って
+  explanation: 取る covers take, pick up and pass.
+  lemma: 取る
+  target: 取って
+  sentence: 塩を取ってください。
+  sentenceTranslation: Please pass me the salt.
+  acceptedAnswers:
+    - とって
+    - totte
+  hint: (to take or pass, request form)
+  reading: とって (Totte) | しお を とって ください。 (Shio o totte kudasai.)
+  grammarTags:
+    - verb
+    - godan
+    - te-form
+
+- id: japanese-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: travel
+  cardType: recognition
+  prompt: 新宿に止まります
+  answer: stops at Shinjuku
+  explanation: The stopping place takes に.
+  lemma: 止まる
+  target: 新宿に止まります
+  sentence: この電車は新宿に止まりますか。
+  sentenceTranslation: Does this train stop at Shinjuku?
+  acceptedAnswers:
+    - stop at Shinjuku
+    - to stop at Shinjuku
+  reading: しんじゅく に とまります (Shinjuku ni tomarimasu) | この でんしゃ は しんじゅく に とまります か。 (Kono densha wa Shinjuku ni tomarimasu ka.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: daily-routine
+  cardType: production
+  prompt: movie
+  answer: 映画
+  explanation: A movie theater is 映画館.
+  lemma: 映画
+  target: 映画
+  sentence: 映画を見ましょう。
+  sentenceTranslation: Let's watch a movie.
+  acceptedAnswers:
+    - えいが
+    - eiga
+  reading: えいが (Eiga) | えいが を みましょう。 (Eiga o mimashou.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: work-study
+  cardType: recognition
+  prompt: 机
+  answer: desk
+  explanation: A dining table is テーブル.
+  lemma: 机
+  target: 机
+  sentence: 机の上に本があります。
+  sentenceTranslation: There is a book on the desk.
+  reading: つくえ (Tsukue) | つくえ の うえ に ほん が あります。 (Tsukue no ue ni hon ga arimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: travel
+  cardType: cloze
+  prompt: 駅の___で会いましょう。
+  answer: 前
+  explanation: Place it after noun plus の. Also means before in time.
+  lemma: 前
+  target: 前
+  sentence: 駅の前で会いましょう。
+  sentenceTranslation: Let's meet in front of the station.
+  acceptedAnswers:
+    - まえ
+    - mae
+  hint: (in front of)
+  reading: まえ (Mae) | えき の まえ で あいましょう。 (Eki no mae de aimashou.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: daily-routine
+  cardType: recognition
+  prompt: 音楽
+  answer: music
+  explanation: A band's performance is a ライブ and a classical one is a コンサート.
+  lemma: 音楽
+  target: 音楽
+  sentence: 音楽が大好きです。
+  sentenceTranslation: I love music.
+  reading: おんがく (Ongaku) | おんがく が だいすき です。 (Ongaku ga daisuki desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: shopping
+  cardType: production
+  prompt: inside the station
+  answer: 駅の中
+  explanation: Noun plus の中 means inside that noun.
+  lemma: 駅の中
+  target: 駅の中
+  sentence: 駅の中にパン屋があります。
+  sentenceTranslation: There is a bakery inside the station.
+  acceptedAnswers:
+    - えきのなか
+    - eki no naka
+    - ekinonaka
+  reading: えき の なか (Eki no naka) | えき の なか に パンや が あります。 (Eki no naka ni pan'ya ga arimasu.)
+  grammarTags:
+    - expression
+
+- id: japanese-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: daily-routine
+  cardType: cloze
+  prompt: 毎晩___を聞きます。
+  answer: 音楽
+  explanation: Pairs with 聞きます.
+  lemma: 音楽
+  target: 音楽
+  sentence: 毎晩音楽を聞きます。
+  sentenceTranslation: I listen to music every night.
+  acceptedAnswers:
+    - おんがく
+    - ongaku
+  hint: (music)
+  reading: おんがく (Ongaku) | まいばん おんがく を ききます。 (Maiban ongaku o kikimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: travel
+  cardType: recognition
+  prompt: 隣
+  answer: next to
+  explanation: For two similar things side by side, such as buildings.
+  lemma: 隣
+  target: 隣
+  sentence: 銀行の隣は郵便局です。
+  sentenceTranslation: Next to the bank is the post office.
+  acceptedAnswers:
+    - next door
+    - beside
+    - neighbor
+  reading: となり (Tonari) | ぎんこう の となり は ゆうびんきょく です。 (Ginkou no tonari wa yuubinkyoku desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: daily-routine
+  cardType: cloze
+  prompt: 猫はテーブルの___にいます。
+  answer: 下
+  explanation: The opposite is 上.
+  lemma: 下
+  target: 下
+  sentence: 猫はテーブルの下にいます。
+  sentenceTranslation: The cat is under the table.
+  acceptedAnswers:
+    - した
+    - shita
+  hint: (under)
+  reading: した (Shita) | ねこ は テーブル の した に います。 (Neko wa teeburu no shita ni imasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: food-dining
+  cardType: recognition
+  prompt: 食べ物
+  answer: food
+  explanation: Verb stem plus 物 makes a thing noun. A drink is 飲み物.
+  lemma: 食べ物
+  target: 食べ物
+  sentence: 日本の食べ物が好きです。
+  sentenceTranslation: I like Japanese food.
+  reading: たべもの (Tabemono) | にほん の たべもの が すき です。 (Nihon no tabemono ga suki desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___日本に行きたいです。
+  answer: 今年
+  explanation: An irregular reading that you simply learn as a word.
+  lemma: 今年
+  target: 今年
+  sentence: 今年日本に行きたいです。
+  sentenceTranslation: I want to go to Japan this year.
+  acceptedAnswers:
+    - ことし
+    - kotoshi
+  hint: (this year)
+  reading: ことし (Kotoshi) | ことし にほん に いきたい です。 (Kotoshi Nihon ni ikitai desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: daily-routine
+  cardType: recognition
+  prompt: 椅子
+  answer: chair
+  explanation: Often written in kana as いす.
+  lemma: 椅子
+  target: 椅子
+  sentence: 椅子に座ってください。
+  sentenceTranslation: Please sit on the chair.
+  acceptedAnswers:
+    - seat
+  reading: いす (Isu) | いす に すわって ください。 (Isu ni suwatte kudasai.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: shopping
+  cardType: cloze
+  prompt: ___に行きます。
+  answer: 買い物
+  explanation: Noun of purpose plus に行く means go to do it.
+  lemma: 買い物
+  target: 買い物
+  sentence: 買い物に行きます。
+  sentenceTranslation: I'm going shopping.
+  acceptedAnswers:
+    - かいもの
+    - kaimono
+    - ショッピング
+    - shoppingu
+  hint: (shopping)
+  reading: かいもの (Kaimono) | かいもの に いきます。 (Kaimono ni ikimasu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: time-numbers
+  cardType: recognition
+  prompt: 毎週
+  answer: every week
+  explanation: 毎 attaches to time words to mean every.
+  lemma: 毎週
+  target: 毎週
+  sentence: 毎週土曜日に買い物をします。
+  sentenceTranslation: I go shopping every Saturday.
+  acceptedAnswers:
+    - weekly
+  reading: まいしゅう (Maishuu) | まいしゅう どようび に かいもの を します。 (Maishuu doyoubi ni kaimono o shimasu.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: work-study
+  cardType: cloze
+  prompt: 少し___。疲れましたね。
+  answer: 休みましょう
+  explanation: Replace ます with ましょう to say let's.
+  lemma: 休みましょう
+  target: 休みましょう
+  sentence: 少し休みましょう。疲れましたね。
+  sentenceTranslation: Let's rest a little. We're tired, aren't we?
+  acceptedAnswers:
+    - やすみましょう
+    - yasumimashou
+  hint: (let's rest)
+  reading: やすみましょう (Yasumimashou) | すこし やすみましょう。 つかれました ね。 (Sukoshi yasumimashou. Tsukaremashita ne.)
+  grammarTags:
+    - verb
+    - godan
+    - polite
+
+- id: japanese-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: health-help
+  cardType: recognition
+  prompt: 調子
+  answer: condition
+  explanation: 調子はどう asks how things are going.
+  lemma: 調子
+  target: 調子
+  sentence: 体の調子がいいです。
+  sentenceTranslation: I'm in good physical shape.
+  acceptedAnswers:
+    - state
+    - shape
+  reading: ちょうし (Choushi) | からだ の ちょうし が いい です。 (Karada no choushi ga ii desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: opinions
+  cardType: production
+  prompt: not difficult
+  answer: 難しくない
+  explanation: Drop the final い and add くない.
+  lemma: 難しい
+  target: 難しくない
+  sentence: 日本語は難しくないです。
+  sentenceTranslation: Japanese is not difficult.
+  acceptedAnswers:
+    - むずかしくない
+    - muzukashikunai
+    - 難しくないです
+    - むずかしくないです
+    - muzukashikunai desu
+    - muzukashikunaidesu
+    - 難しくありません
+    - むずかしくありません
+    - muzukashiku arimasen
+    - muzukashikuarimasen
+  reading: むずかしくない (Muzukashikunai) | にほんご は むずかしくない です。 (Nihongo wa muzukashikunai desu.)
+  grammarTags:
+    - i-adjective
+    - negative
+
+- id: japanese-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: work-study
+  cardType: recognition
+  prompt: 休み
+  answer: day off
+  explanation: Covers days off, holidays, breaks and absence.
+  lemma: 休み
+  target: 休み
+  sentence: 田中さんは今日休みです。
+  sentenceTranslation: Tanaka is off today.
+  acceptedAnswers:
+    - "off"
+    - holiday
+    - absent
+    - break
+  reading: やすみ (Yasumi) | たなか さん は きょう やすみ です。 (Tanaka san wa kyou yasumi desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___起きてください。
+  answer: 早く
+  explanation: Adjectives become adverbs by changing い to く.
+  lemma: 早い
+  target: 早く
+  sentence: 早く起きてください。
+  sentenceTranslation: Please get up early.
+  acceptedAnswers:
+    - はやく
+    - hayaku
+  hint: (early)
+  reading: はやく (Hayaku) | はやく おきて ください。 (Hayaku okite kudasai.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: opinions
+  cardType: recognition
+  prompt: 簡単
+  answer: easy
+  explanation: 簡単な before a noun. やさしい can also mean easy.
+  lemma: 簡単
+  target: 簡単
+  sentence: この本は簡単です。
+  sentenceTranslation: This book is easy.
+  acceptedAnswers:
+    - simple
+  reading: かんたん (Kantan) | この ほん は かんたん です。 (Kono hon wa kantan desu.)
+  grammarTags:
+    - na-adjective
+
+- id: japanese-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: travel
+  cardType: cloze
+  prompt: お___を買いました。
+  answer: 土産
+  explanation: Often sweets to share with coworkers after a trip.
+  lemma: 土産
+  target: 土産
+  sentence: お土産を買いました。
+  sentenceTranslation: I bought a souvenir.
+  acceptedAnswers:
+    - みやげ
+    - miyage
+  hint: (souvenir)
+  reading: みやげ (Miyage) | おみやげ を かいました。 (Omiyage o kaimashita.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: connectors
+  cardType: recognition
+  prompt: いつか
+  answer: someday
+  explanation: Question word いつ plus か.
+  lemma: いつか
+  target: いつか
+  sentence: いつか日本に行きたいです。
+  sentenceTranslation: I want to go to Japan someday.
+  acceptedAnswers:
+    - one day
+    - sometime
+  reading: いつか (Itsuka) | いつか にほん に いきたい です。 (Itsuka Nihon ni ikitai desu.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: shopping
+  cardType: cloze
+  prompt: ___がいいですか。三つあります。
+  answer: どれ
+  explanation: For a choice of two use どちら.
+  lemma: どれ
+  target: どれ
+  sentence: どれがいいですか。三つあります。
+  sentenceTranslation: Which one would you like? There are three.
+  acceptedAnswers:
+    - dore
+  hint: (which one (of three or more))
+  reading: どれ (Dore) | どれ が いい です か。 みっつ あります。 (Dore ga ii desu ka. Mittsu arimasu.)
+  grammarTags:
+    - question-word
+
+- id: japanese-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: health-help
+  cardType: recognition
+  prompt: 救急車
+  answer: ambulance
+  explanation: Dial 119 for an ambulance or the fire service.
+  lemma: 救急車
+  target: 救急車
+  sentence: 救急車を呼んでください。
+  sentenceTranslation: Please call an ambulance.
+  reading: きゅうきゅうしゃ (Kyuukyuusha) | きゅうきゅうしゃ を よんで ください。 (Kyuukyuusha o yonde kudasai.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: time-numbers
+  cardType: production
+  prompt: Friday
+  answer: 金曜日
+  explanation: 金 means gold or money.
+  lemma: 金曜日
+  target: 金曜日
+  sentence: 金曜日の夜に会いましょう。
+  sentenceTranslation: Let's meet on Friday night.
+  acceptedAnswers:
+    - きんようび
+    - kin'youbi
+    - kinyoubi
+  reading: きんようび (Kin'youbi) | きんようび の よる に あいましょう。 (Kin'youbi no yoru ni aimashou.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: food-dining
+  cardType: recognition
+  prompt: 飲み物
+  answer: drink
+  explanation: Staff often ask it when taking an order.
+  lemma: 飲み物
+  target: 飲み物
+  sentence: 飲み物は何がいいですか。
+  sentenceTranslation: What would you like to drink?
+  acceptedAnswers:
+    - drinks
+    - beverage
+    - something to drink
+  reading: のみもの (Nomimono) | のみもの は なに が いい です か。 (Nomimono wa nani ga ii desu ka.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: greetings
+  cardType: cloze
+  prompt: ___をどうぞ。わたしは山田です。
+  answer: 名刺
+  explanation: Offer and receive it with both hands.
+  lemma: 名刺
+  target: 名刺
+  sentence: 名刺をどうぞ。わたしは山田です。
+  sentenceTranslation: Here is my business card. I'm Yamada.
+  acceptedAnswers:
+    - めいし
+    - meishi
+  hint: (business card)
+  reading: めいし (Meishi) | めいし を どうぞ。 わたし は やまだ です。 (Meishi o douzo. Watashi wa Yamada desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: shopping
+  cardType: recognition
+  prompt: 一番
+  answer: most
+  explanation: Placed before an adjective to make a superlative.
+  lemma: 一番
+  target: 一番
+  sentence: 一番安いのはどれですか。
+  sentenceTranslation: Which is the cheapest?
+  acceptedAnswers:
+    - number one
+    - the most
+    - best
+    - first
+  reading: いちばん (Ichiban) | いちばん やすい の は どれ です か。 (Ichiban yasui no wa dore desu ka.)
+  grammarTags:
+    - adverb
+
+- id: japanese-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: work-study
+  cardType: production
+  prompt: work (one's job)
+  answer: 仕事
+  explanation: Finished work is 仕事が終わる.
+  lemma: 仕事
+  target: 仕事
+  sentence: 今日の仕事は終わりました。
+  sentenceTranslation: Today's work is finished.
+  acceptedAnswers:
+    - しごと
+    - shigoto
+    - お仕事
+    - おしごと
+    - oshigoto
+  reading: しごと (Shigoto) | きょう の しごと は おわりました。 (Kyou no shigoto wa owarimashita.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: time-numbers
+  cardType: recognition
+  prompt: 夜
+  answer: night
+  explanation: Tonight is 今夜 or 今晩.
+  lemma: 夜
+  target: 夜
+  sentence: 夜は涼しいです。
+  sentenceTranslation: It is cool at night.
+  acceptedAnswers:
+    - evening
+    - at night
+  reading: よる (Yoru) | よる は すずしい です。 (Yoru wa suzushii desu.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: travel
+  cardType: cloze
+  prompt: ___はどこですか。入口はここですね。
+  answer: 出口
+  explanation: Stations number their exits, so check which one you need.
+  lemma: 出口
+  target: 出口
+  sentence: 出口はどこですか。入口はここですね。
+  sentenceTranslation: Where is the exit? This is the entrance, right?
+  acceptedAnswers:
+    - でぐち
+    - deguchi
+  hint: (exit)
+  reading: でぐち (Deguchi) | でぐち は どこ です か。 いりぐち は ここ です ね。 (Deguchi wa doko desu ka. Iriguchi wa koko desu ne.)
+  grammarTags:
+    - noun
+
+- id: japanese-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: greetings
+  cardType: recognition
+  prompt: じゃあね
+  answer: bye
+  explanation: Casual goodbye between friends.
+  lemma: じゃあね
+  target: じゃあね
+  sentence: じゃあね。また明日会いましょう。
+  sentenceTranslation: Bye. Let's meet tomorrow.
+  acceptedAnswers:
+    - see you
+    - see ya
+    - see you later
+  reading: じゃあね (Jaane) | じゃあね。 また あした あいましょう。 (Jaane. Mata ashita aimashou.)
+  grammarTags:
+    - interjection
+    - casual
+
+- id: japanese-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: travel
+  cardType: recognition
+  prompt: 入口
+  answer: entrance
+  explanation: The exit is 出口.
+  lemma: 入口
+  target: 入口
+  sentence: 入口はあそこです。
+  sentenceTranslation: The entrance is over there.
+  acceptedAnswers:
+    - way in
+  reading: いりぐち (Iriguchi) | いりぐち は あそこ です。 (Iriguchi wa asoko desu.)
+  grammarTags:
+    - noun
