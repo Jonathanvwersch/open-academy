@@ -27,12 +27,18 @@ const contractions = new Map([
 export function recallKey(value: string) {
   const key = value
     .normalize('NFD')
-    // Strip Latin accents, Russian stress and Arabic vowel marks. Other marks
-    // can change the letter itself, as in Japanese か and が or Hindi क and कि.
-    .replace(
-      /(?<=\p{Script=Latin})\p{M}+|(?<=\p{Script=Cyrillic})\u0301|[\u064b-\u0652\u0670]/gu,
-      '',
+    // Fold Latin accents except the tilde in ñ. Dotted İ decomposes to I + dot.
+    .replace(/(\p{Script=Latin})(\p{M}+)/gu, (_, letter: string, marks: string) =>
+      letter.toLowerCase() === 'n' && marks.includes('\u0303') ? 'ñ' : letter,
     )
+    .replace(/ı/g, 'i')
+    // Greek accents can follow dialytika or a breathing mark. Keep those marks.
+    .replace(/\p{Script=Greek}\p{M}+/gu, (cluster) =>
+      cluster.replace(/[\u0300\u0301\u030d\u0342]/gu, ''),
+    )
+    .replace(/(?<=\p{Script=Cyrillic})\u0301/gu, '')
+    // Only combining marks in the Hebrew range, so punctuation still separates words.
+    .replace(/(?=[\u0591-\u05c7])\p{M}|[\u064b-\u0652\u0670]/gu, '')
     .normalize('NFC')
     .toLowerCase()
     .replace(/[’‘ʼ]/gu, "'")
