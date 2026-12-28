@@ -181,13 +181,28 @@ test.each([
   { prompt: '打开窗户。', answer: '窗户' },
   { prompt: 'What is (a+b)?', answer: '(a+b)' },
 ])('rejects answer leaks %j', (overrides) => {
-  expect(() => loadExample([{ ...windowCard, ...overrides }])).toThrow(/reveals/);
-});
-test.each(['ja', 'ko-KR', 'zh-CN', 'ar', 'ru', 'hi-IN'])('requires reading for %s', (language) => {
-  expect(() => loadExample([windowCard], { language })).toThrow(/requires reading/);
-  expect(loadExample([{ ...windowCard, reading: 'sound' }], { language }).cards[0].reading).toBe(
-    'sound',
+  expect(() => loadExample([{ ...windowCard, ...overrides }], { language: 'example' })).toThrow(
+    /reveals/,
   );
+});
+test.each([
+  ['ja', '窓'],
+  ['ko-KR', '창문'],
+  ['zh-CN', '窗户'],
+  ['ar', 'نافذة'],
+  ['ru', 'окно'],
+  ['hi-IN', 'खिड़की'],
+  ['el', 'παράθυρο'],
+  ['he', 'חלון'],
+  ['th', 'หน้าต่าง'],
+  ['uk', 'вікно'],
+])('requires reading for %s', (language, answer) => {
+  const item = { ...windowCard, answer };
+  expect(() => loadExample([item], { language })).toThrow(/requires reading/);
+  expect(loadExample([{ ...item, reading: 'sound' }], { language }).cards[0].reading).toBe('sound');
+  expect(() =>
+    loadExample([{ ...item, reading: 'sound', target: `${answer}x` }], { language }),
+  ).toThrow(/unexpected script/);
 });
 test.each([
   'comboio',
@@ -247,4 +262,20 @@ test('catalog failures back off before retrying and caching a recovered load', (
   } finally {
     now.mockRestore();
   }
+});
+
+test.each([
+  ['de', 'gross', 'groß'],
+  ['el', 'κοσμοσ', 'κόσμος'],
+  ['vi', 'duong', 'đường'],
+  ['ar', 'ه', 'ة'],
+  ['tr', 'hayir', 'hayır'],
+])('rejects %s grading equivalents in clues', (language, hint, answer) => {
+  expect(() => loadExample([{ ...windowCard, hint, answer }], { language })).toThrow(/reveals/);
+});
+test('rejects duplicate or ungradable answers', () => {
+  expect(() => loadExample([{ ...windowCard, acceptedAnswers: [windowCard.answer] }])).toThrow(
+    /duplicate/,
+  );
+  expect(() => loadExample([{ ...windowCard, answer: '?!' }])).toThrow(/gradable/);
 });

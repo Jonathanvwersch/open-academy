@@ -1503,19 +1503,15 @@
   level: A1
   frequencyRank: 90
   situation: food-dining
-  cardType: recognition
-  prompt: le café
-  answer: the coffee
+  cardType: production
+  prompt: the coffee
+  answer: le café
   explanation: Also the place where you drink it. By default you get an espresso.
   lemma: café
   target: le café
   sentence: Le café est trop chaud.
   sentenceTranslation: The coffee is too hot.
-  acceptedAnswers:
-    - the café
-    - the cafe
-    - coffee
-    - cafe
+  acceptedAnswers: ["café"]
   grammarTags:
     - noun
     - masculine

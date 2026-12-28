@@ -1,9 +1,11 @@
 import { checkAuthoredAnswers } from '@open-academy/engine/node';
+import { auditDecks } from './audit-decks.js';
 import { loadDecks } from './decks.js';
 import { ContentValidationError, loadContentReport } from './load.js';
 
 try {
-  console.log(`Validated ${loadDecks().length} flashcard decks.`);
+  const decks = loadDecks();
+  console.log(`Validated ${auditDecks(decks)} cards in ${decks.length} flashcard decks.`);
   const { content, warnings } = await loadContentReport();
   console.log(
     `Content valid: ${content.concepts.length} concepts, ${content.exercises.length} exercises, ${content.projects.length} projects`,

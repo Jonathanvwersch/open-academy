@@ -769,16 +769,15 @@
   level: A1
   frequencyRank: 49
   situation: connectors
-  cardType: recognition
-  prompt: för
-  answer: for
+  cardType: cloze
+  prompt: Den här boken är ___ dig.
+  hint: (intended recipient)
+  answer: för
   explanation: Before an adjective it means too, as in för dyrt.
   lemma: för
   target: för
   sentence: Den här boken är för dig.
   sentenceTranslation: This book is for you.
-  acceptedAnswers:
-    - too
   grammarTags:
     - preposition
 - id: swedish-a1-050

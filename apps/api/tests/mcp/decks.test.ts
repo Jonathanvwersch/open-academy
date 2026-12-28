@@ -470,3 +470,18 @@ test('Korean readings appear before grading only for recognition prompts', async
     await client.close();
   }
 });
+
+test('submit_answer resolves a saved deck UUID to its catalog grading policy', async () => {
+  const card = { ...decks[0].cards[0], prompt: 'large', answer: 'groß', hint: 'gross' };
+  const german = { ...decks[0], id: 'german', language: 'de', cards: [card] };
+  const client = await signed(server([german]));
+  try {
+    await data(client, 'start_deck', { deckId: german.id });
+    const turn = await data(client, 'get_next_activity', { deckId: german.id });
+    expect(turn.question.prompt).toBe('large');
+    const grade = await data(client, 'submit_answer', { target: turn.target, answer: 'gross' });
+    expect(grade.correct).toBe(1);
+  } finally {
+    await client.close();
+  }
+});

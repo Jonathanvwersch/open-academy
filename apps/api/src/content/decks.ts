@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
+import { languagePolicy, validTarget } from './language-policies.js';
 import { resolveContentDirectory } from './load.js';
 import { recallKey } from './recall-key.js';
 
@@ -94,20 +95,38 @@ function validateCard(item: z.infer<typeof card>, deck: z.infer<typeof metadata>
   if (item.cardType === 'cloze' && !hasOneBlank(item.prompt))
     throw new Error(`${label} needs exactly one ___ blank`);
   const displayedPrompt = [item.prompt, item.hint].filter(Boolean).join(' ');
-  if (
-    [item.answer, ...(item.acceptedAnswers ?? [])].some((answer) => {
-      if (leaks(displayedPrompt, answer)) return true;
-      // Check new grading equivalents without rejecting existing cognates like café/cafe.
-      const needsRecallCheck = /[ıİ\p{Script=Greek}\p{Script=Hebrew}]|[iI]\u0307/u;
-      return (
-        (needsRecallCheck.test(item.prompt) || needsRecallCheck.test(answer)) &&
-        leaks(item.prompt, answer, recallKey)
-      );
-    })
-  )
-    throw new Error(`${label} reveals an answer in its prompt`);
-  if (/^(ja|ko|zh|ar|ru|hi)(?:-|$)/i.test(deck.language) && !item.reading)
+  const policy = languagePolicy(deck.language);
+  const normalize = (value: string) => recallKey(value, policy?.language);
+  const answers = [item.answer, ...(item.acceptedAnswers ?? [])];
+  for (const answer of answers) {
+    if (!/[\p{L}\p{N}]/u.test(normalize(answer)))
+      throw new Error(`${label} needs a gradable answer`);
+    if (leaks(displayedPrompt, answer) || leaks(displayedPrompt, answer, normalize))
+      throw new Error(`${label} reveals an answer in its prompt`);
+  }
+  if (new Set(answers).size !== answers.length) throw new Error(`${label} has duplicate answers`);
+  if (policy && !policy.scripts.includes('Latin') && !item.reading)
     throw new Error(`${label} requires reading`);
+  if (policy) {
+    const bilingual = [item.explanation, item.hint, item.reading, item.sentenceTranslation];
+    if (item.cardType === 'recognition') bilingual.push(...answers);
+    if (item.cardType === 'production') bilingual.push(item.prompt);
+    for (const value of bilingual)
+      if (value && !validTarget(value, policy, true))
+        throw new Error(`${label} unexpected script in ${value}`);
+    const targetFields = [item.lemma, item.target, item.sentence];
+    if (item.cardType !== 'production') targetFields.push(item.prompt);
+    if (item.cardType !== 'recognition') {
+      targetFields.push(item.answer);
+      for (const answer of item.acceptedAnswers ?? []) {
+        if (policy.romanizedAnswers && /^[\p{Script=Latin}\p{P} 0-9]+$/u.test(answer)) continue;
+        targetFields.push(answer);
+      }
+    }
+    for (const value of targetFields)
+      if (value && !validTarget(value, policy))
+        throw new Error(`${label} unexpected script in ${value}`);
+  }
   if (deck.variant?.toLowerCase() === 'pt-br') {
     const fields = [
       item.prompt,

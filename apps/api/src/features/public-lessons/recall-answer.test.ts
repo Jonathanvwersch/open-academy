@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { clues, recallKey } from './recall-answer.js';
+import { clues, gradesCorrectly, recallKey } from './recall-answer.js';
 
 test.each([
   ['  HELP! ', 'help'],
@@ -128,3 +128,69 @@ test.each(['production', 'cloze', 'recognition', undefined])(
     ).toBeUndefined();
   },
 );
+
+test.each([
+  ['de', 'groß', 'gross'],
+  ['german', 'STRAẞE', 'strasse'],
+  ['pl', 'Łódź', 'lodz'],
+  ['sv', 'ø æ å ä ö', 'o ae a a o'],
+  ['norwegian', 'Ø Æ Å', 'o ae a'],
+  ['fr', 'œuf', 'oeuf'],
+  ['vi', 'đường', 'duong'],
+  ['tr-TR', 'İstanbul ı', 'istanbul i'],
+  ['el', 'κόσμος', 'κοσμοσ'],
+  ['he', 'שָׁלוֹם', 'שלום'],
+  ['ar', 'أَ إِ آ ة ى كـتاب', 'ا ا ا ه ي كتاب'],
+  ['ru', 'приве́т', 'привет'],
+  ['uk', 'мі́сто', 'місто'],
+  ['ja', 'ｶﾞ！', 'ガ'],
+  ['en', 'ＤＯＮ’Ｔ', 'do not'],
+  ['en', '-0.5', '-.5'],
+  ['en', '0.5', '.5'],
+  ['en', '−０.５', '-.5'],
+])('grades %s spelling %s as %s', (deck, answer, input) => {
+  expect(gradesCorrectly({ answer }, input, deck)).toBe(true);
+  expect(gradesCorrectly({ answer: 'other', acceptedAnswers: [input] }, answer, deck)).toBe(true);
+});
+
+test.each([
+  ['es', 'año', 'ano'],
+  ['spanish', 'pequeño', 'pequeno'],
+  ['th', 'เท่าไหร่', 'เทาไหร'],
+  ['ja', 'か', 'が'],
+  ['ja', 'は', 'ば'],
+  ['ja', 'ぱ', 'ば'],
+  ['ja', '猫', 'neko'],
+  ['he', 'שלום', 'שלומ'],
+  ['ru', 'й', 'и'],
+  ['hi', 'कि', 'क'],
+  ['ko', '가', '카'],
+  ['en', '-0.5', '.5'],
+  ['en', '-$2', '$2'],
+  ['en', '-5', '5'],
+  ['en', '10.5', '1.5'],
+  ['en', 'groß', 'gross'],
+  ['custom', '!!', '!!'],
+  ['custom', '', ''],
+])('rejects %s input for %s and %s', (deck, answer, input) => {
+  expect(gradesCorrectly({ answer }, input, deck)).toBe(false);
+});
+
+test('readings omit examples and hints use the grading policy', () => {
+  expect(
+    clues(
+      {
+        cardType: 'recognition',
+        prompt: '水',
+        target: '水',
+        answer: 'water',
+        reading: 'shuǐ · Hē shuǐ.',
+      },
+      'zh',
+    ).reading,
+  ).toBe('shuǐ');
+  expect(clues({ prompt: 'large', answer: 'groß', hint: 'Gross!' }, 'de').hint).toBeUndefined();
+  expect(gradesCorrectly({ answer: '猫', acceptedAnswers: ['ねこ', 'neko'] }, 'NEKO', 'ja')).toBe(
+    true,
+  );
+});

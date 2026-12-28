@@ -1,6 +1,6 @@
 # Flashcard catalog
 
-Run `pnpm content:check` from the workspace root. An absent or empty `content/decks/` is valid.
+Run `pnpm content:check` from the workspace root. The loader allows empty fixture directories. CI requires all 25 catalog decks and 1,100 cards per deck.
 The Vercel build stores the validated catalog alongside the lesson index in `content.bin`.
 
 ## One directory per language
@@ -70,12 +70,34 @@ Cards unlock in CEFR order, then by ascending positive integer `frequencyRank`.
 | `sentenceTranslation` | Natural English translation of the full sentence.                                                                                                         |
 | `acceptedAnswers`     | Array of strings graded like the canonical answer, ignoring case and normalizing whitespace and Unicode.                                                  |
 | `hint`                | Disambiguating cue such as `(informal)` or `(past)`, displayed with the prompt.                                                                           |
-| `reading`             | Pronunciation or transliteration. Required when `language` is `ja`, `ko`, `zh`, `ar`, `ru` or `hi`, including hyphenated tags such as `zh-CN`.            |
+| `reading`             | Pronunciation or transliteration. Required for every non-Latin policy, including regional tags such as `zh-CN`.                                           |
 | `grammarTags`         | Array of strings for grammatical features such as noun classes or tenses.                                                                                 |
 
 Both sentence fields allow 2000 characters each. Other optional strings and array elements
 allow 1000 each. Custom cards can supply the same details through `save_review_items` with
 `deckId` or `deckTitle`.
+
+## Grading and catalog audit
+
+`language-policies.ts` defines the scripts, spelling rules and optional marks for each
+deck. External checks can read the policy data as JSON by running this from the root.
+
+```sh
+node --input-type=module -e "import { policies, markPatterns } from './apps/api/src/content/language-policies.ts'; console.log(JSON.stringify({ policies, markPatterns }))"
+```
+
+The grader normalizes width, case, punctuation, whitespace, English contractions and
+Latin accents. Spanish and Tagalog retain ñ. Hebrew final letters remain distinct
+because they encode required word-final spelling. Japanese kana, kanji and romaji
+are interchangeable only when listed on the card. Thai tones and Japanese voicing
+marks remain significant. Unknown decks retain the original multilingual accent
+rules without new language-specific letter substitutions.
+
+`audit-decks.ts` exercises the production grader, clues and Anki export through
+`pnpm content:check`. The catalog requires both example fields and a target on
+every card. Repeated answer text on a card and repeated normalized prompt and
+answer pairs within a deck fail validation. Different prompts may teach the same
+answer, and explicit spelling or punctuation variants may grade identically.
 
 ## Review and export
 

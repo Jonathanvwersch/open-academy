@@ -4324,12 +4324,12 @@
   level: A1
   frequencyRank: 293
   situation: travel
-  cardType: recognition
+  cardType: production
   lemma: metrô
   target: o metrô
-  prompt: o metrô
-  answer: the subway
-  acceptedAnswers: [the metro, subway, metro]
+  prompt: the subway
+  answer: o metrô
+  acceptedAnswers: ["metrô"]
   sentence: O metrô é rápido e barato.
   sentenceTranslation: The subway is fast and cheap.
   explanation: Stress is on the last syllable.
