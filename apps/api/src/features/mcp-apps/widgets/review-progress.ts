@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { options, payload } from './exercise-card.js';
+import { payload } from './exercise-card.js';
 import { type Review, review } from './review-data.js';
 import { app } from './shell.js';
 
@@ -158,9 +158,12 @@ export async function checkReview(turn: Question, progress?: Progress): Promise<
   const activityId = progress?.activityId ?? turn.activityId;
   if (typeof app.callServerTool === 'function') {
     try {
+      // Some mobile hosts answer status checks without advertising tools.
+      // Give them a brief chance to reconcile a replay before falling back.
+      const timeout = app.getHostCapabilities()?.serverTools ? 2000 : 1000;
       const result = await app.callServerTool(
         { name: 'get_review_status', arguments: { sessionId, activityId } },
-        options,
+        { timeout },
       );
       const live = !result.isError && payload(result)?.reviewStatus;
       if (live === 'complete') return { complete: true, title: progress?.title ?? turn.title };
