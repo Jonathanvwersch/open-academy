@@ -4265,8 +4265,6 @@
   target: обслуживание
   prompt: В этом ресторане отличное ___.
   answer: обслуживание
-  acceptedAnswers:
-    - сервис
   hint: (service)
   reading: obslúzhivaniye
   sentence: В этом ресторане отличное обслуживание.
@@ -5650,9 +5648,7 @@
   target: отёк
   prompt: От холодного компресса ___ уменьшился.
   answer: отёк
-  acceptedAnswers:
-    - опухоль
-    - отек
+  acceptedAnswers: ["отек"]
   hint: (swelling)
   reading: otyók
   sentence: От холодного компресса отёк уменьшился.

@@ -19,7 +19,17 @@
   situation: time-numbers
   cardType: recognition
   prompt: still
-  answer: continuing until now
+  answer: "even now"
+  acceptedAnswers:
+    [
+      "even now.",
+      "up to now",
+      "up to now.",
+      "continuing",
+      "continuing.",
+      "continuing until now",
+      "continuing until now.",
+    ]
   explanation: It goes after be and before other verbs.
   lemma: still
   target: still
@@ -33,7 +43,26 @@
   situation: food-dining
   cardType: recognition
   prompt: to go
-  answer: packed to take with you and eat somewhere else
+  answer: "takeout"
+  acceptedAnswers:
+    [
+      "takeout.",
+      "takeaway",
+      "takeaway.",
+      "take-out",
+      "take-out.",
+      "take-away",
+      "take-away.",
+      "take away",
+      "take away.",
+      "for takeout",
+      "for takeout.",
+      "to take away",
+      "to take away.",
+      "packed to take with you and eat somewhere else",
+      "packed to take with you and eat somewhere else.",
+    ]
+  hint: "(ordering food at a restaurant)"
   explanation: The worker may ask, for here or to go.
   lemma: to go
   target: to go
@@ -62,13 +91,31 @@
   situation: time-numbers
   cardType: recognition
   prompt: take
-  answer: to need an amount of time
+  answer: "to require time"
+  acceptedAnswers:
+    [
+      "to require time.",
+      "require time",
+      "require time.",
+      "to need time",
+      "to need time.",
+      "need time",
+      "need time.",
+      "to last",
+      "to last.",
+      "last",
+      "last.",
+      "to need an amount of time",
+      "to need an amount of time.",
+      "need an amount of time",
+      "need an amount of time.",
+    ]
   explanation: Use it as the subject, as in it takes an hour.
   lemma: take
   target: take
   sentence: How long does it take?
   sentenceTranslation: How much time do I need for this?
-  hint: (time)
+  hint: "(duration)"
   grammarTags:
     - verb
 - id: english-a2-006
@@ -78,6 +125,7 @@
   cardType: cloze
   prompt: ___ color do you like best?
   answer: Which
+  acceptedAnswers: ["What"]
   explanation: Use it when there are only a few choices.
   lemma: which
   target: Which
@@ -92,7 +140,15 @@
   situation: connectors
   cardType: recognition
   prompt: so that
-  answer: for the purpose that
+  answer: "in order that"
+  acceptedAnswers:
+    [
+      "in order that.",
+      "in order to",
+      "in order to.",
+      "for the purpose that",
+      "for the purpose that.",
+    ]
   explanation: It gives the goal, not the result.
   lemma: so that
   target: so that
@@ -106,7 +162,19 @@
   situation: health-help
   cardType: recognition
   prompt: should
-  answer: a word for giving advice
+  answer: "ought to"
+  acceptedAnswers:
+    [
+      "ought to.",
+      "it is advisable to",
+      "it is advisable to.",
+      "it's advisable to",
+      "it's advisable to.",
+      "it’s advisable to",
+      "it’s advisable to.",
+      "a word for giving advice",
+      "a word for giving advice.",
+    ]
   explanation: Put a base verb after it. The l is silent.
   lemma: should
   target: should
@@ -135,7 +203,25 @@
   situation: travel
   cardType: recognition
   prompt: get off
-  answer: to leave a bus or train
+  answer: "to exit"
+  acceptedAnswers:
+    [
+      "to exit.",
+      "exit",
+      "exit.",
+      "to leave public transport",
+      "to leave public transport.",
+      "leave public transport",
+      "leave public transport.",
+      "to leave a train",
+      "to leave a train.",
+      "leave a train",
+      "leave a train.",
+      "to leave a bus or train",
+      "to leave a bus or train.",
+      "leave a bus or train",
+      "leave a bus or train.",
+    ]
   explanation: Use get out of for a car.
   lemma: get off
   target: get off
@@ -149,14 +235,30 @@
   situation: health-help
   cardType: recognition
   prompt: get well
-  answer: to become healthy again
+  answer: "to recover"
   explanation: People write get well soon on cards.
   lemma: get well
   target: get well
   sentence: I hope you get well soon.
   sentenceTranslation: I want you to be healthy again.
   acceptedAnswers:
-    - recover
+    [
+      "to recover.",
+      "recover",
+      "recover.",
+      "to feel better",
+      "to feel better.",
+      "feel better",
+      "feel better.",
+      "to get better",
+      "to get better.",
+      "get better",
+      "get better.",
+      "to become healthy again",
+      "to become healthy again.",
+      "become healthy again",
+      "become healthy again.",
+    ]
   grammarTags:
     - verb
 - id: english-a2-012
@@ -180,14 +282,22 @@
   situation: time-numbers
   cardType: recognition
   prompt: on time
-  answer: not late and not early
+  answer: "punctual"
   explanation: In time means early enough.
   lemma: on time
   target: on time
   sentence: The train arrived on time.
   sentenceTranslation: The train came at the correct minute.
   acceptedAnswers:
-    - punctual
+    [
+      "punctual.",
+      "as scheduled",
+      "as scheduled.",
+      "not late",
+      "not late.",
+      "not late and not early",
+      "not late and not early.",
+    ]
   grammarTags:
     - phrase
 - id: english-a2-014
@@ -196,7 +306,20 @@
   situation: food-dining
   cardType: recognition
   prompt: full
-  answer: having had enough to eat
+  answer: "not hungry anymore"
+  acceptedAnswers:
+    [
+      "not hungry anymore.",
+      "satisfied",
+      "satisfied.",
+      "I've eaten enough",
+      "I've eaten enough.",
+      "I’ve eaten enough",
+      "I’ve eaten enough.",
+      "having had enough to eat",
+      "having had enough to eat.",
+    ]
+  hint: "(after a meal)"
   explanation: A polite way to say no to more food.
   lemma: full
   target: full
@@ -225,7 +348,25 @@
   situation: opinions
   cardType: recognition
   prompt: believe
-  answer: to think that something is true
+  answer: "to think something is true"
+  acceptedAnswers:
+    [
+      "to think something is true.",
+      "think something is true",
+      "think something is true.",
+      "to accept as true",
+      "to accept as true.",
+      "accept as true",
+      "accept as true.",
+      "to trust",
+      "to trust.",
+      "trust",
+      "trust.",
+      "to think that something is true",
+      "to think that something is true.",
+      "think that something is true",
+      "think that something is true.",
+    ]
   explanation: I can't believe it shows surprise.
   lemma: believe
   target: believe
@@ -239,7 +380,22 @@
   situation: food-dining
   cardType: recognition
   prompt: order
-  answer: to ask for food in a restaurant
+  answer: "to ask for food"
+  acceptedAnswers:
+    [
+      "to ask for food.",
+      "ask for food",
+      "ask for food.",
+      "to request a meal",
+      "to request a meal.",
+      "request a meal",
+      "request a meal.",
+      "to ask for food in a restaurant",
+      "to ask for food in a restaurant.",
+      "ask for food in a restaurant",
+      "ask for food in a restaurant.",
+    ]
+  hint: "(at a restaurant)"
   explanation: The waiter says this after you read the menu.
   lemma: order
   target: order
@@ -268,7 +424,21 @@
   situation: greetings
   cardType: recognition
   prompt: look like
-  answer: to have the same appearance as
+  answer: "to resemble"
+  acceptedAnswers:
+    [
+      "to resemble.",
+      "resemble",
+      "resemble.",
+      "to appear similar to",
+      "to appear similar to.",
+      "appear similar to",
+      "appear similar to.",
+      "to have the same appearance as",
+      "to have the same appearance as.",
+      "have the same appearance as",
+      "have the same appearance as.",
+    ]
   explanation: What does he look like asks about appearance.
   lemma: look like
   target: look like
@@ -282,7 +452,15 @@
   situation: time-numbers
   cardType: recognition
   prompt: until
-  answer: up to a certain time
+  answer: "up to"
+  acceptedAnswers:
+    [
+      "up to.",
+      "up to the time when",
+      "up to the time when.",
+      "up to a certain time",
+      "up to a certain time.",
+    ]
   explanation: Till is a short form.
   lemma: until
   target: until
@@ -311,7 +489,9 @@
   situation: connectors
   cardType: recognition
   prompt: while
-  answer: during the time that
+  answer: "at the same time as"
+  acceptedAnswers:
+    ["at the same time as.", "during", "during.", "during the time that", "during the time that."]
   explanation: Put a subject and verb after it.
   lemma: while
   target: while
@@ -325,7 +505,23 @@
   situation: work-study
   cardType: recognition
   prompt: day off
-  answer: a day when you do not work
+  answer: "a day without work"
+  acceptedAnswers:
+    [
+      "a day without work.",
+      "a free day",
+      "a free day.",
+      "free day",
+      "free day.",
+      "a day of rest",
+      "a day of rest.",
+      "a day when you do not work",
+      "a day when you do not work.",
+      "a day when you don't work",
+      "a day when you don't work.",
+      "a day when you don’t work",
+      "a day when you don’t work.",
+    ]
   explanation: The plural is days off.
   lemma: day off
   target: day off
@@ -355,7 +551,19 @@
   situation: connectors
   cardType: recognition
   prompt: else
-  answer: other, in addition
+  answer: "other"
+  acceptedAnswers:
+    [
+      "other.",
+      "additional",
+      "additional.",
+      "in addition",
+      "in addition.",
+      "other, in addition",
+      "other, in addition.",
+      "other in addition",
+      "other in addition.",
+    ]
   explanation: It comes after words like what, who and anything.
   lemma: else
   target: else
@@ -400,14 +608,14 @@
   situation: opinions
   cardType: recognition
   prompt: mean
-  answer: not kind
+  answer: "unkind"
+  hint: "(describing a person)"
   explanation: As a verb, it is about what words say.
   lemma: mean
   target: mean
   sentence: Don't be mean to your sister.
   sentenceTranslation: Be nice to your sister.
-  acceptedAnswers:
-    - unkind
+  acceptedAnswers: ["unkind.", "nasty", "nasty.", "cruel", "cruel.", "not kind", "not kind."]
   grammarTags:
     - adjective
 - id: english-a2-029
@@ -431,7 +639,17 @@
   situation: travel
   cardType: recognition
   prompt: one-way
-  answer: going to a place but not back
+  answer: "without a return trip"
+  acceptedAnswers:
+    [
+      "without a return trip.",
+      "single",
+      "single.",
+      "not round trip",
+      "not round trip.",
+      "going to a place but not back",
+      "going to a place but not back.",
+    ]
   explanation: The opposite is round-trip.
   lemma: one-way
   target: one-way
@@ -460,14 +678,22 @@
   situation: connectors
   cardType: recognition
   prompt: although
-  answer: a word that shows a surprising difference
+  answer: "though"
   explanation: Do not add but in the same sentence.
   lemma: although
   target: Although
   sentence: Although it was late, we went out.
   sentenceTranslation: It was late, and still we left the house.
   acceptedAnswers:
-    - even though
+    [
+      "though.",
+      "even though",
+      "even though.",
+      "despite the fact that",
+      "despite the fact that.",
+      "a word that shows a surprising difference",
+      "a word that shows a surprising difference.",
+    ]
   grammarTags:
     - conjunction
 - id: english-a2-033
@@ -491,7 +717,33 @@
   situation: greetings
   cardType: recognition
   prompt: miss
-  answer: to feel sad because someone is not with you
+  answer: "to wish someone were here"
+  acceptedAnswers:
+    [
+      "to wish someone were here.",
+      "wish someone were here",
+      "wish someone were here.",
+      "to feel someone's absence",
+      "to feel someone's absence.",
+      "feel someone's absence",
+      "feel someone's absence.",
+      "to feel someone’s absence",
+      "to feel someone’s absence.",
+      "feel someone’s absence",
+      "feel someone’s absence.",
+      "to feel sad because someone is not with you",
+      "to feel sad because someone is not with you.",
+      "feel sad because someone is not with you",
+      "feel sad because someone is not with you.",
+      "to feel sad because someone isn't with you",
+      "to feel sad because someone isn't with you.",
+      "feel sad because someone isn't with you",
+      "feel sad because someone isn't with you.",
+      "to feel sad because someone isn’t with you",
+      "to feel sad because someone isn’t with you.",
+      "feel sad because someone isn’t with you",
+      "feel sad because someone isn’t with you.",
+    ]
   explanation: It can also mean not catch, as in miss the bus.
   lemma: miss
   target: miss
@@ -506,7 +758,15 @@
   situation: connectors
   cardType: recognition
   prompt: than
-  answer: a word used to compare two things
+  answer: "used for comparisons"
+  acceptedAnswers:
+    [
+      "used for comparisons.",
+      "used to compare",
+      "used to compare.",
+      "a word used to compare two things",
+      "a word used to compare two things.",
+    ]
   explanation: Do not mix it up with then.
   lemma: than
   target: than
@@ -535,7 +795,8 @@
   situation: time-numbers
   cardType: recognition
   prompt: ago
-  answer: before now
+  answer: "in the past"
+  acceptedAnswers: ["in the past.", "before now", "before now.", "earlier", "earlier."]
   explanation: It goes after the time and needs a past verb.
   lemma: ago
   target: ago
@@ -549,7 +810,17 @@
   situation: connectors
   cardType: recognition
   prompt: against
-  answer: touching something or not supporting it
+  answer: "opposed to"
+  acceptedAnswers:
+    [
+      "opposed to.",
+      "touching",
+      "touching.",
+      "in opposition to",
+      "in opposition to.",
+      "touching something or not supporting it",
+      "touching something or not supporting it.",
+    ]
   explanation: It is also used for the other team in sports.
   lemma: against
   target: against
@@ -579,7 +850,17 @@
   situation: work-study
   cardType: recognition
   prompt: due
-  answer: needing to be given or paid by a certain day
+  answer: "expected by a certain time"
+  acceptedAnswers:
+    [
+      "expected by a certain time.",
+      "payable",
+      "payable.",
+      "owed",
+      "owed.",
+      "needing to be given or paid by a certain day",
+      "needing to be given or paid by a certain day.",
+    ]
   explanation: It sounds like do.
   lemma: due
   target: due
@@ -624,6 +905,7 @@
   cardType: recognition
   prompt: online
   answer: on the internet
+  acceptedAnswers: ["on the internet.", "connected to the internet", "connected to the internet."]
   explanation: No on or in before it.
   lemma: online
   target: online
@@ -637,7 +919,17 @@
   situation: connectors
   cardType: recognition
   prompt: instead
-  answer: in place of that
+  answer: "as a replacement"
+  acceptedAnswers:
+    [
+      "as a replacement.",
+      "rather",
+      "rather.",
+      "in place of something",
+      "in place of something.",
+      "in place of that",
+      "in place of that.",
+    ]
   explanation: It often goes at the end. Add of before a noun.
   lemma: instead
   target: instead
@@ -667,7 +959,24 @@
   situation: work-study
   cardType: recognition
   prompt: break
-  answer: a short rest from work
+  answer: "a pause"
+  acceptedAnswers:
+    [
+      "a pause.",
+      "pause",
+      "pause.",
+      "a rest",
+      "a rest.",
+      "rest",
+      "rest.",
+      "a short rest",
+      "a short rest.",
+      "short rest",
+      "short rest.",
+      "a short rest from work",
+      "a short rest from work.",
+    ]
+  hint: "(at work, noun)"
   explanation: Say take one, not make one.
   lemma: break
   target: break
@@ -697,7 +1006,21 @@
   situation: daily-routine
   cardType: recognition
   prompt: take out
-  answer: to move something from inside to outside
+  answer: "to remove"
+  acceptedAnswers:
+    [
+      "to remove.",
+      "remove",
+      "remove.",
+      "to bring outside",
+      "to bring outside.",
+      "bring outside",
+      "bring outside.",
+      "to move something from inside to outside",
+      "to move something from inside to outside.",
+      "move something from inside to outside",
+      "move something from inside to outside.",
+    ]
   explanation: Take someone out means to go somewhere fun with them.
   lemma: take out
   target: take out
@@ -726,14 +1049,22 @@
   situation: connectors
   cardType: recognition
   prompt: at least
-  answer: not less than
+  answer: "no less than"
   explanation: It also introduces one good thing in a bad situation.
   lemma: at least
   target: at least
   sentence: You need at least two hours.
-  sentenceTranslation: Two hours or more will be enough.
+  sentenceTranslation: "You need two hours or more."
   acceptedAnswers:
-    - a minimum of
+    [
+      "no less than.",
+      "at a minimum",
+      "at a minimum.",
+      "a minimum of",
+      "a minimum of.",
+      "not less than",
+      "not less than.",
+    ]
   grammarTags:
     - phrase
 - id: english-a2-051
@@ -772,7 +1103,15 @@
   situation: connectors
   cardType: recognition
   prompt: between
-  answer: in the middle of two things
+  answer: "in the middle of"
+  acceptedAnswers:
+    [
+      "in the middle of.",
+      "in the space separating two things",
+      "in the space separating two things.",
+      "in the middle of two things",
+      "in the middle of two things.",
+    ]
   explanation: Use among for more than two in a group.
   lemma: between
   target: between
@@ -786,7 +1125,17 @@
   situation: time-numbers
   cardType: recognition
   prompt: soon
-  answer: in a short time from now
+  answer: "shortly"
+  acceptedAnswers:
+    [
+      "shortly.",
+      "in a little while",
+      "in a little while.",
+      "in a short time",
+      "in a short time.",
+      "in a short time from now",
+      "in a short time from now.",
+    ]
   explanation: As soon as means right when.
   lemma: soon
   target: soon
@@ -817,14 +1166,22 @@
   situation: daily-routine
   cardType: recognition
   prompt: usually
-  answer: on most days
+  answer: "normally"
   explanation: Say it with three parts, yoo-zhuh-lee.
   lemma: usually
   target: usually
   sentence: I usually get up at seven.
   sentenceTranslation: On most days, I leave my bed at seven.
   acceptedAnswers:
-    - normally
+    [
+      "normally.",
+      "generally",
+      "generally.",
+      "most of the time",
+      "most of the time.",
+      "on most days",
+      "on most days.",
+    ]
   grammarTags:
     - adverb
 - id: english-a2-057
@@ -864,7 +1221,15 @@
   situation: work-study
   cardType: recognition
   prompt: part-time
-  answer: for fewer hours than a normal job
+  answer: "less than full time"
+  acceptedAnswers:
+    [
+      "less than full time.",
+      "fewer than full-time hours",
+      "fewer than full-time hours.",
+      "for fewer hours than a normal job",
+      "for fewer hours than a normal job.",
+    ]
   explanation: The opposite is full-time.
   lemma: part-time
   target: part-time
@@ -908,7 +1273,17 @@
   situation: opinions
   cardType: recognition
   prompt: perfect
-  answer: as good as possible
+  answer: "flawless"
+  acceptedAnswers:
+    [
+      "flawless.",
+      "without mistakes",
+      "without mistakes.",
+      "ideal",
+      "ideal.",
+      "as good as possible",
+      "as good as possible.",
+    ]
   explanation: Alone, it also means that works for me.
   lemma: perfect
   target: perfect
@@ -937,14 +1312,26 @@
   situation: daily-routine
   cardType: recognition
   prompt: turn on
-  answer: to make a machine or light start
+  answer: "to switch on"
   explanation: The opposite is turn off.
   lemma: turn on
   target: turn on
   sentence: Can you turn on the light?
   sentenceTranslation: It is dark, so press the light switch.
   acceptedAnswers:
-    - switch on
+    [
+      "to switch on.",
+      "switch on",
+      "switch on.",
+      "to activate",
+      "to activate.",
+      "activate",
+      "activate.",
+      "to make a machine or light start",
+      "to make a machine or light start.",
+      "make a machine or light start",
+      "make a machine or light start.",
+    ]
   grammarTags:
     - phrasal-verb
 - id: english-a2-065
@@ -983,7 +1370,21 @@
   situation: daily-routine
   cardType: recognition
   prompt: stay up
-  answer: to not go to bed
+  answer: "to remain awake"
+  acceptedAnswers:
+    [
+      "to remain awake.",
+      "remain awake",
+      "remain awake.",
+      "to stay awake",
+      "to stay awake.",
+      "stay awake",
+      "stay awake.",
+      "to not go to bed",
+      "to not go to bed.",
+      "not go to bed",
+      "not go to bed.",
+    ]
   explanation: The past form is stayed up.
   lemma: stay up
   target: stay up
@@ -1012,7 +1413,20 @@
   situation: opinions
   cardType: recognition
   prompt: pretty good
-  answer: quite good, better than okay
+  answer: "quite good"
+  acceptedAnswers:
+    [
+      "quite good.",
+      "fairly good",
+      "fairly good.",
+      "not bad",
+      "not bad.",
+      "quite good, better than okay",
+      "quite good, better than okay.",
+      "quite good better than okay",
+      "quite good better than okay.",
+    ]
+  hint: "(informal assessment)"
   explanation: Pretty before an adjective means fairly.
   lemma: pretty good
   target: pretty good
@@ -1073,7 +1487,21 @@
   situation: daily-routine
   cardType: recognition
   prompt: used to
-  answer: did in the past, but not now
+  answer: "did regularly in the past"
+  acceptedAnswers:
+    [
+      "did regularly in the past.",
+      "a past habit",
+      "a past habit.",
+      "past habit",
+      "past habit.",
+      "previously did",
+      "previously did.",
+      "did in the past, but not now",
+      "did in the past, but not now.",
+      "did in the past but not now",
+      "did in the past but not now.",
+    ]
   explanation: The d is not heard, so it sounds like yoosta.
   lemma: used to
   target: used to
@@ -1087,7 +1515,21 @@
   situation: greetings
   cardType: recognition
   prompt: How have you been?
-  answer: tell me about your life since we last met
+  answer: "How are you doing?"
+  acceptedAnswers:
+    [
+      "How are you doing",
+      "How are you doing.",
+      "How are things",
+      "How are things.",
+      "How are things?",
+      "How have things been",
+      "How have things been.",
+      "How have things been?",
+      "tell me about your life since we last met",
+      "tell me about your life since we last met.",
+      "tell me about your life since we last met?",
+    ]
   explanation: Use it with someone you have not seen for a while.
   lemma: how have you been
   target: how have you been
@@ -1116,7 +1558,25 @@
   situation: work-study
   cardType: recognition
   prompt: practice
-  answer: to do something many times to get better
+  answer: "to train"
+  acceptedAnswers:
+    [
+      "to train.",
+      "train",
+      "train.",
+      "to rehearse",
+      "to rehearse.",
+      "rehearse",
+      "rehearse.",
+      "to repeat something to improve",
+      "to repeat something to improve.",
+      "repeat something to improve",
+      "repeat something to improve.",
+      "to do something many times to get better",
+      "to do something many times to get better.",
+      "do something many times to get better",
+      "do something many times to get better.",
+    ]
   explanation: Use an ing verb after it.
   lemma: practice
   target: practice
@@ -1130,7 +1590,19 @@
   situation: time-numbers
   cardType: recognition
   prompt: already
-  answer: before now, sooner than expected
+  answer: "by now"
+  acceptedAnswers:
+    [
+      "by now.",
+      "before now",
+      "before now.",
+      "sooner than expected",
+      "sooner than expected.",
+      "before now, sooner than expected",
+      "before now, sooner than expected.",
+      "before now sooner than expected",
+      "before now sooner than expected.",
+    ]
   explanation: It goes between have and the main verb.
   lemma: already
   target: already
@@ -1159,7 +1631,41 @@
   situation: opinions
   cardType: recognition
   prompt: I'm not sure.
-  answer: I do not know, but maybe
+  answer: "I don't know"
+  acceptedAnswers:
+    [
+      "I don't know.",
+      "I do not know",
+      "I do not know.",
+      "I don’t know",
+      "I don’t know.",
+      "I'm uncertain",
+      "I'm uncertain.",
+      "I am uncertain",
+      "I am uncertain.",
+      "I’m uncertain",
+      "I’m uncertain.",
+      "I am unsure",
+      "I am unsure.",
+      "I'm unsure",
+      "I'm unsure.",
+      "I’m unsure",
+      "I’m unsure.",
+      "maybe",
+      "maybe.",
+      "I do not know, but maybe",
+      "I do not know, but maybe.",
+      "I do not know but maybe",
+      "I do not know but maybe.",
+      "I don't know, but maybe",
+      "I don't know, but maybe.",
+      "I don't know but maybe",
+      "I don't know but maybe.",
+      "I don’t know, but maybe",
+      "I don’t know, but maybe.",
+      "I don’t know but maybe",
+      "I don’t know but maybe.",
+    ]
   explanation: Softer than I don't know.
   lemma: I'm not sure
   target: I'm not sure
@@ -1188,14 +1694,22 @@
   situation: connectors
   cardType: recognition
   prompt: finally
-  answer: after a long time
+  answer: "at last"
   explanation: It also introduces your last point.
   lemma: finally
   target: finally
   sentence: We finally found the hotel.
   sentenceTranslation: It took us a long time to find it.
   acceptedAnswers:
-    - at last
+    [
+      "at last.",
+      "eventually",
+      "eventually.",
+      "in the end",
+      "in the end.",
+      "after a long time",
+      "after a long time.",
+    ]
   grammarTags:
     - adverb
 - id: english-a2-082
@@ -1204,7 +1718,23 @@
   situation: work-study
   cardType: recognition
   prompt: the meeting
-  answer: a time when people come together to talk about work
+  answer: "a gathering"
+  acceptedAnswers:
+    [
+      "a gathering.",
+      "gathering",
+      "gathering.",
+      "a work discussion",
+      "a work discussion.",
+      "work discussion",
+      "work discussion.",
+      "a group discussion",
+      "a group discussion.",
+      "group discussion",
+      "group discussion.",
+      "a time when people come together to talk about work",
+      "a time when people come together to talk about work.",
+    ]
   explanation: You have one or go to one.
   lemma: meeting
   target: The meeting
@@ -1233,7 +1763,19 @@
   situation: travel
   cardType: recognition
   prompt: straight
-  answer: in a line, with no turns
+  answer: "directly"
+  acceptedAnswers:
+    [
+      "directly.",
+      "without turning",
+      "without turning.",
+      "in a straight line",
+      "in a straight line.",
+      "in a line, with no turns",
+      "in a line, with no turns.",
+      "in a line with no turns",
+      "in a line with no turns.",
+    ]
   explanation: The gh is silent.
   lemma: straight
   target: straight
@@ -1247,7 +1789,25 @@
   situation: daily-routine
   cardType: recognition
   prompt: charge
-  answer: to put power into a phone
+  answer: "to recharge"
+  acceptedAnswers:
+    [
+      "to recharge.",
+      "recharge",
+      "recharge.",
+      "to power up",
+      "to power up.",
+      "power up",
+      "power up.",
+      "to refill a battery",
+      "to refill a battery.",
+      "refill a battery",
+      "refill a battery.",
+      "to put power into a phone",
+      "to put power into a phone.",
+      "put power into a phone",
+      "put power into a phone.",
+    ]
   explanation: You do it with a charger.
   lemma: charge
   target: charge
@@ -1277,7 +1837,17 @@
   situation: time-numbers
   cardType: recognition
   prompt: century
-  answer: 100 years
+  answer: "a hundred years"
+  acceptedAnswers:
+    [
+      "a hundred years.",
+      "hundred years",
+      "hundred years.",
+      "one hundred years",
+      "one hundred years.",
+      "100 years",
+      "100 years.",
+    ]
   explanation: The plural is centuries.
   lemma: century
   target: century
@@ -1307,7 +1877,17 @@
   situation: opinions
   cardType: recognition
   prompt: funny
-  answer: making you laugh
+  answer: "amusing"
+  acceptedAnswers:
+    [
+      "amusing.",
+      "humorous",
+      "humorous.",
+      "hilarious",
+      "hilarious.",
+      "making you laugh",
+      "making you laugh.",
+    ]
   explanation: It can also mean strange.
   lemma: funny
   target: funny
@@ -1321,7 +1901,25 @@
   situation: shopping
   cardType: recognition
   prompt: return
-  answer: to take something back to the store
+  answer: "to take back"
+  acceptedAnswers:
+    [
+      "to take back.",
+      "take back",
+      "take back.",
+      "to bring back",
+      "to bring back.",
+      "bring back",
+      "bring back.",
+      "to give back",
+      "to give back.",
+      "give back",
+      "give back.",
+      "to take something back to the store",
+      "to take something back to the store.",
+      "take something back to the store",
+      "take something back to the store.",
+    ]
   explanation: You usually need the receipt.
   lemma: return
   target: return
@@ -1413,7 +2011,22 @@
   situation: time-numbers
   cardType: recognition
   prompt: date
-  answer: the day, month and year
+  answer: "a calendar day"
+  acceptedAnswers:
+    [
+      "a calendar day.",
+      "calendar day",
+      "calendar day.",
+      "a particular day",
+      "a particular day.",
+      "particular day",
+      "particular day.",
+      "the day, month and year",
+      "the day, month and year.",
+      "the day month and year",
+      "the day month and year.",
+    ]
+  hint: "(on a calendar)"
   explanation: Americans write the month first.
   lemma: date
   target: date
@@ -1443,7 +2056,33 @@
   situation: travel
   cardType: recognition
   prompt: get lost
-  answer: to stop knowing where you are
+  answer: "to lose your way"
+  acceptedAnswers:
+    [
+      "to lose your way.",
+      "lose your way",
+      "lose your way.",
+      "to lose one's way",
+      "to lose one's way.",
+      "lose one's way",
+      "lose one's way.",
+      "to lose one’s way",
+      "to lose one’s way.",
+      "lose one’s way",
+      "lose one’s way.",
+      "to stop knowing where you are",
+      "to stop knowing where you are.",
+      "stop knowing where you are",
+      "stop knowing where you are.",
+      "to stop knowing where you're",
+      "to stop knowing where you're.",
+      "stop knowing where you're",
+      "stop knowing where you're.",
+      "to stop knowing where you’re",
+      "to stop knowing where you’re.",
+      "stop knowing where you’re",
+      "stop knowing where you’re.",
+    ]
   explanation: Said to a person, it is rude and means go away.
   lemma: get lost
   target: get lost
@@ -1472,7 +2111,21 @@
   situation: shopping
   cardType: recognition
   prompt: spend
-  answer: to use money to buy things
+  answer: "to use money"
+  acceptedAnswers:
+    [
+      "to use money.",
+      "use money",
+      "use money.",
+      "to pay out money",
+      "to pay out money.",
+      "pay out money",
+      "pay out money.",
+      "to use money to buy things",
+      "to use money to buy things.",
+      "use money to buy things",
+      "use money to buy things.",
+    ]
   explanation: Use on after it. The past form is spent.
   lemma: spend
   target: spend
@@ -1516,7 +2169,17 @@
   situation: opinions
   cardType: recognition
   prompt: worst
-  answer: worse than all others
+  answer: "least good"
+  acceptedAnswers:
+    [
+      "least good.",
+      "poorest",
+      "poorest.",
+      "the least good",
+      "the least good.",
+      "worse than all others",
+      "worse than all others.",
+    ]
   explanation: It is the superlative of bad. Use the before it.
   lemma: worst
   target: worst
@@ -1566,14 +2229,32 @@
   situation: opinions
   cardType: recognition
   prompt: I guess
-  answer: I think so, but I do not feel strongly
+  answer: "I suppose"
   explanation: It makes an opinion softer.
   lemma: I guess
   target: I guess
   sentence: It's okay, I guess.
   sentenceTranslation: I think it is fine, but not great.
   acceptedAnswers:
-    - I suppose
+    [
+      "I suppose.",
+      "I think so",
+      "I think so.",
+      "maybe",
+      "maybe.",
+      "I think so, but I do not feel strongly",
+      "I think so, but I do not feel strongly.",
+      "I think so but I do not feel strongly",
+      "I think so but I do not feel strongly.",
+      "I think so, but I don't feel strongly",
+      "I think so, but I don't feel strongly.",
+      "I think so but I don't feel strongly",
+      "I think so but I don't feel strongly.",
+      "I think so, but I don’t feel strongly",
+      "I think so, but I don’t feel strongly.",
+      "I think so but I don’t feel strongly",
+      "I think so but I don’t feel strongly.",
+    ]
   grammarTags:
     - phrase
 - id: english-a2-107
@@ -1612,7 +2293,16 @@
   situation: travel
   cardType: recognition
   prompt: block
-  answer: the distance from one street to the next
+  answer: "the distance between two streets"
+  acceptedAnswers:
+    [
+      "the distance between two streets.",
+      "a section of a street",
+      "a section of a street.",
+      "the distance from one street to the next",
+      "the distance from one street to the next.",
+    ]
+  hint: "(distance in a city)"
   explanation: Americans often use this to say how far.
   lemma: block
   target: block
@@ -1657,7 +2347,19 @@
   situation: time-numbers
   cardType: recognition
   prompt: the winter
-  answer: the coldest season
+  answer: "the cold season"
+  acceptedAnswers:
+    [
+      "the cold season.",
+      "cold season",
+      "cold season.",
+      "the coldest time of year",
+      "the coldest time of year.",
+      "the coldest season",
+      "the coldest season.",
+      "coldest season",
+      "coldest season.",
+    ]
   explanation: The other three are spring, summer and fall.
   lemma: winter
   target: The winter
@@ -1694,7 +2396,21 @@
   situation: shopping
   cardType: recognition
   prompt: try on
-  answer: to put on clothes to see if they fit
+  answer: "to test the fit of clothes"
+  acceptedAnswers:
+    [
+      "to test the fit of clothes.",
+      "test the fit of clothes",
+      "test the fit of clothes.",
+      "to see if clothes fit",
+      "to see if clothes fit.",
+      "see if clothes fit",
+      "see if clothes fit.",
+      "to put on clothes to see if they fit",
+      "to put on clothes to see if they fit.",
+      "put on clothes to see if they fit",
+      "put on clothes to see if they fit.",
+    ]
   explanation: The place to do this is the fitting room.
   lemma: try on
   target: try on
@@ -1726,7 +2442,22 @@
   situation: travel
   cardType: recognition
   prompt: pick up
-  answer: to go and get someone in a car
+  answer: "to collect"
+  acceptedAnswers:
+    [
+      "to collect.",
+      "collect",
+      "collect.",
+      "to go and get someone",
+      "to go and get someone.",
+      "go and get someone",
+      "go and get someone.",
+      "to go and get someone in a car",
+      "to go and get someone in a car.",
+      "go and get someone in a car",
+      "go and get someone in a car.",
+    ]
+  hint: "(by car)"
   explanation: You can also say pick the kids up.
   lemma: pick up
   target: pick up
@@ -1740,7 +2471,17 @@
   situation: work-study
   cardType: recognition
   prompt: interview
-  answer: a talk where a company decides if it wants you
+  answer: "a job interview"
+  acceptedAnswers:
+    [
+      "a job interview.",
+      "job interview",
+      "job interview.",
+      "a formal meeting about a job",
+      "a formal meeting about a job.",
+      "a talk where a company decides if it wants you",
+      "a talk where a company decides if it wants you.",
+    ]
   explanation: The person asking is the interviewer.
   lemma: interview
   target: interview
@@ -1803,14 +2544,24 @@
   situation: connectors
   cardType: recognition
   prompt: except
-  answer: not including
+  answer: "apart from"
   explanation: For is optional after it.
   lemma: except
   target: except
   sentence: Everyone came except Tom.
   sentenceTranslation: All the people were there, but Tom was not.
   acceptedAnswers:
-    - but
+    [
+      "apart from.",
+      "other than",
+      "other than.",
+      "excluding",
+      "excluding.",
+      "not including",
+      "not including.",
+      "but",
+      "but.",
+    ]
   grammarTags:
     - preposition
 - id: english-a2-122
@@ -1850,7 +2601,17 @@
   situation: connectors
   cardType: recognition
   prompt: as soon as
-  answer: right after
+  answer: "immediately after"
+  acceptedAnswers:
+    [
+      "immediately after.",
+      "the moment that",
+      "the moment that.",
+      "moment that",
+      "moment that.",
+      "right after",
+      "right after.",
+    ]
   explanation: Use the present tense after it for the future.
   lemma: as soon as
   target: as soon as
@@ -1898,7 +2659,19 @@
   situation: shopping
   cardType: recognition
   prompt: brand
-  answer: the name of the company that makes a product
+  answer: "a product name"
+  acceptedAnswers:
+    [
+      "a product name.",
+      "product name",
+      "product name.",
+      "a company name",
+      "a company name.",
+      "company name",
+      "company name.",
+      "the name of the company that makes a product",
+      "the name of the company that makes a product.",
+    ]
   explanation: Brand new means completely new.
   lemma: brand
   target: brand
@@ -1929,6 +2702,7 @@
   cardType: recognition
   prompt: twice
   answer: two times
+  acceptedAnswers: ["two times.", "on two occasions", "on two occasions."]
   explanation: Once is one time. After two, say three times.
   lemma: twice
   target: twice
@@ -1957,7 +2731,45 @@
   situation: greetings
   cardType: recognition
   prompt: What's up?
-  answer: a relaxed way to ask about someone's news
+  answer: "How are you?"
+  acceptedAnswers:
+    [
+      "How are you",
+      "How are you.",
+      "What's new",
+      "What's new.",
+      "What's new?",
+      "what is new",
+      "what is new.",
+      "what is new?",
+      "What’s new",
+      "What’s new.",
+      "What’s new?",
+      "What's happening",
+      "What's happening.",
+      "What's happening?",
+      "what is happening",
+      "what is happening.",
+      "what is happening?",
+      "What’s happening",
+      "What’s happening.",
+      "What’s happening?",
+      "What's going on",
+      "What's going on.",
+      "What's going on?",
+      "what is going on",
+      "what is going on.",
+      "what is going on?",
+      "What’s going on",
+      "What’s going on.",
+      "What’s going on?",
+      "a relaxed way to ask about someone's news",
+      "a relaxed way to ask about someone's news.",
+      "a relaxed way to ask about someone's news?",
+      "a relaxed way to ask about someone’s news",
+      "a relaxed way to ask about someone’s news.",
+      "a relaxed way to ask about someone’s news?",
+    ]
   explanation: A common answer is not much.
   lemma: what's up
   target: what's up
@@ -1971,7 +2783,15 @@
   situation: travel
   cardType: recognition
   prompt: the traffic
-  answer: all the cars on the road
+  answer: "vehicles on the road"
+  acceptedAnswers:
+    [
+      "vehicles on the road.",
+      "cars on the road",
+      "cars on the road.",
+      "all the cars on the road",
+      "all the cars on the road.",
+    ]
   explanation: No plural. Say heavy or light with it.
   lemma: traffic
   target: The traffic
@@ -2001,6 +2821,17 @@
   cardType: recognition
   prompt: fit
   answer: to be the right size
+  acceptedAnswers:
+    [
+      "to be the right size.",
+      "be the right size",
+      "be the right size.",
+      "to be the correct size",
+      "to be the correct size.",
+      "be the correct size",
+      "be the correct size.",
+    ]
+  hint: "(clothing)"
   explanation: Fit is about size. Suit is about style.
   lemma: fit
   target: fit
@@ -2014,7 +2845,21 @@
   situation: greetings
   cardType: recognition
   prompt: get along
-  answer: to be friendly with each other
+  answer: "to get on well"
+  acceptedAnswers:
+    [
+      "to get on well.",
+      "get on well",
+      "get on well.",
+      "to have a good relationship",
+      "to have a good relationship.",
+      "have a good relationship",
+      "have a good relationship.",
+      "to be friendly with each other",
+      "to be friendly with each other.",
+      "be friendly with each other",
+      "be friendly with each other.",
+    ]
   explanation: Add with before a person.
   lemma: get along
   target: get along
@@ -2044,14 +2889,20 @@
   situation: opinions
   cardType: recognition
   prompt: lucky
-  answer: having good things happen by chance
+  answer: "fortunate"
   explanation: The noun is luck.
   lemma: lucky
   target: lucky
   sentence: You are so lucky to live here.
   sentenceTranslation: It is a great thing that this is your home.
   acceptedAnswers:
-    - fortunate
+    [
+      "fortunate.",
+      "having good luck",
+      "having good luck.",
+      "having good things happen by chance",
+      "having good things happen by chance.",
+    ]
   grammarTags:
     - adjective
 - id: english-a2-138
@@ -2108,14 +2959,26 @@
   situation: work-study
   cardType: recognition
   prompt: the boss
-  answer: the person who tells you what to do at work
+  answer: "a manager"
   explanation: Manager is more formal.
   lemma: boss
   target: The boss
   sentence: The boss wants to see you.
   sentenceTranslation: You must go and talk to the person in charge.
   acceptedAnswers:
-    - manager
+    [
+      "a manager.",
+      "manager",
+      "manager.",
+      "a supervisor",
+      "a supervisor.",
+      "supervisor",
+      "supervisor.",
+      "the person in charge",
+      "the person in charge.",
+      "the person who tells you what to do at work",
+      "the person who tells you what to do at work.",
+    ]
   grammarTags:
     - noun
 - id: english-a2-142
@@ -2139,7 +3002,17 @@
   situation: opinions
   cardType: recognition
   prompt: excited
-  answer: very happy about something that will happen
+  answer: "thrilled"
+  acceptedAnswers:
+    [
+      "thrilled.",
+      "eager",
+      "eager.",
+      "enthusiastic",
+      "enthusiastic.",
+      "very happy about something that will happen",
+      "very happy about something that will happen.",
+    ]
   explanation: You are excited. The trip is exciting.
   lemma: excited
   target: excited
@@ -2215,7 +3088,19 @@
   situation: health-help
   cardType: recognition
   prompt: emergency
-  answer: a dangerous event that needs fast help
+  answer: "a crisis"
+  acceptedAnswers:
+    [
+      "a crisis.",
+      "crisis",
+      "crisis.",
+      "an urgent situation",
+      "an urgent situation.",
+      "urgent situation",
+      "urgent situation.",
+      "a dangerous event that needs fast help",
+      "a dangerous event that needs fast help.",
+    ]
   explanation: The hospital area for this is called the ER.
   lemma: emergency
   target: emergency
@@ -2230,7 +3115,17 @@
   situation: food-dining
   cardType: recognition
   prompt: fresh
-  answer: made or picked a short time ago
+  answer: "recently made"
+  acceptedAnswers:
+    [
+      "recently made.",
+      "newly picked",
+      "newly picked.",
+      "not stale",
+      "not stale.",
+      "made or picked a short time ago",
+      "made or picked a short time ago.",
+    ]
   explanation: For fish and fruit, the opposite is frozen or old.
   lemma: fresh
   target: fresh
@@ -2261,7 +3156,19 @@
   situation: time-numbers
   cardType: recognition
   prompt: a couple of
-  answer: two, or a small number of
+  answer: "two"
+  acceptedAnswers:
+    [
+      "two.",
+      "a few",
+      "a few.",
+      "a small number of",
+      "a small number of.",
+      "two, or a small number of",
+      "two, or a small number of.",
+      "two or a small number of",
+      "two or a small number of.",
+    ]
   explanation: In relaxed speech it sounds like a coupla.
   lemma: a couple of
   target: a couple of
@@ -2309,7 +3216,25 @@
   situation: time-numbers
   cardType: recognition
   prompt: quarter
-  answer: 15 minutes, or one of four equal parts
+  answer: "one fourth"
+  acceptedAnswers:
+    [
+      "one fourth.",
+      "a fourth",
+      "a fourth.",
+      "fourth",
+      "fourth.",
+      "15 minutes",
+      "15 minutes.",
+      "fifteen minutes",
+      "fifteen minutes.",
+      "25%",
+      "25%.",
+      "15 minutes, or one of four equal parts",
+      "15 minutes, or one of four equal parts.",
+      "15 minutes or one of four equal parts",
+      "15 minutes or one of four equal parts.",
+    ]
   explanation: It is also a coin worth 25 cents.
   lemma: quarter
   target: quarter
@@ -2387,14 +3312,24 @@
   situation: opinions
   cardType: recognition
   prompt: terrible
-  answer: very, very bad
+  answer: "awful"
   explanation: It is strong, so use really with it, not very.
   lemma: terrible
   target: terrible
   sentence: The food was terrible.
   sentenceTranslation: I did not like the food at all.
   acceptedAnswers:
-    - awful
+    [
+      "awful.",
+      "horrible",
+      "horrible.",
+      "very bad",
+      "very bad.",
+      "very, very bad",
+      "very, very bad.",
+      "very very bad",
+      "very very bad.",
+    ]
   grammarTags:
     - adjective
 - id: english-a2-160
@@ -2436,14 +3371,26 @@
   situation: health-help
   cardType: recognition
   prompt: exercise
-  answer: to move your body to stay strong
+  answer: "to work out"
   explanation: It is also a noun.
   lemma: exercise
   target: exercise
   sentence: I exercise three times a week.
   sentenceTranslation: I work out on three days a week.
   acceptedAnswers:
-    - work out
+    [
+      "to work out.",
+      "work out",
+      "work out.",
+      "to do physical activity",
+      "to do physical activity.",
+      "do physical activity",
+      "do physical activity.",
+      "to move your body to stay strong",
+      "to move your body to stay strong.",
+      "move your body to stay strong",
+      "move your body to stay strong.",
+    ]
   grammarTags:
     - verb
 - id: english-a2-163
@@ -2467,14 +3414,14 @@
   situation: opinions
   cardType: recognition
   prompt: afraid
-  answer: feeling fear
+  answer: "scared"
   explanation: Use of after it.
   lemma: afraid
   target: afraid
   sentence: My son is afraid of dogs.
   sentenceTranslation: Dogs make my son feel fear.
   acceptedAnswers:
-    - scared
+    ["scared.", "frightened", "frightened.", "fearful", "fearful.", "feeling fear", "feeling fear."]
   grammarTags:
     - adjective
 - id: english-a2-165
@@ -2498,14 +3445,25 @@
   situation: work-study
   cardType: recognition
   prompt: grade
-  answer: a letter or number that shows how well you did
+  answer: "a mark"
+  hint: "(on a test)"
   explanation: It also means a school year, as in third grade.
   lemma: grade
   target: grade
   sentence: I got a good grade in math.
   sentenceTranslation: My math work was good.
   acceptedAnswers:
-    - mark
+    [
+      "a mark.",
+      "mark",
+      "mark.",
+      "a score",
+      "a score.",
+      "score",
+      "score.",
+      "a letter or number that shows how well you did",
+      "a letter or number that shows how well you did.",
+    ]
   grammarTags:
     - noun
     - no-article
@@ -2531,6 +3489,16 @@
   cardType: recognition
   prompt: feed
   answer: to give food to
+  acceptedAnswers:
+    [
+      "to give food to.",
+      "give food to",
+      "give food to.",
+      "to provide food for",
+      "to provide food for.",
+      "provide food for",
+      "provide food for.",
+    ]
   explanation: The past form is fed.
   lemma: feed
   target: feed
@@ -2544,7 +3512,17 @@
   situation: opinions
   cardType: recognition
   prompt: surprised
-  answer: feeling that you did not expect something
+  answer: "amazed"
+  acceptedAnswers:
+    [
+      "amazed.",
+      "astonished",
+      "astonished.",
+      "taken aback",
+      "taken aback.",
+      "feeling that you did not expect something",
+      "feeling that you did not expect something.",
+    ]
   explanation: Many people do not say the first r.
   lemma: surprised
   target: surprised
@@ -2625,14 +3603,20 @@
   situation: connectors
   cardType: recognition
   prompt: for example
-  answer: words you use before you give a sample
+  answer: "for instance"
   explanation: In writing you will see e.g.
   lemma: for example
   target: for example
   sentence: I like sports, for example, soccer.
   sentenceTranslation: Soccer is one of the sports I like.
   acceptedAnswers:
-    - for instance
+    [
+      "for instance.",
+      "such as",
+      "such as.",
+      "words you use before you give a sample",
+      "words you use before you give a sample.",
+    ]
   grammarTags:
     - phrase
 - id: english-a2-175
@@ -2674,14 +3658,22 @@
   situation: time-numbers
   cardType: recognition
   prompt: the schedule
-  answer: a plan that shows times for things
+  answer: "a timetable"
   explanation: Americans say SKEH-jool.
   lemma: schedule
   target: The schedule
   sentence: The schedule changed again this week.
   sentenceTranslation: The times are not the same as before.
   acceptedAnswers:
-    - timetable
+    [
+      "a timetable.",
+      "timetable",
+      "timetable.",
+      "a plan of events",
+      "a plan of events.",
+      "a plan that shows times for things",
+      "a plan that shows times for things.",
+    ]
   grammarTags:
     - noun
 - id: english-a2-178
@@ -2690,7 +3682,17 @@
   situation: greetings
   cardType: recognition
   prompt: friendly
-  answer: kind and easy to talk to
+  answer: "kind"
+  acceptedAnswers:
+    [
+      "kind.",
+      "nice",
+      "nice.",
+      "welcoming",
+      "welcoming.",
+      "kind and easy to talk to",
+      "kind and easy to talk to.",
+    ]
   explanation: It ends in ly, but it is an adjective.
   lemma: friendly
   target: friendly
@@ -2765,7 +3767,22 @@
   situation: health-help
   cardType: recognition
   prompt: lie down
-  answer: to put your body flat on a bed
+  answer: "to rest flat"
+  acceptedAnswers:
+    [
+      "to rest flat.",
+      "rest flat",
+      "rest flat.",
+      "to recline",
+      "to recline.",
+      "recline",
+      "recline.",
+      "to put your body flat on a bed",
+      "to put your body flat on a bed.",
+      "put your body flat on a bed",
+      "put your body flat on a bed.",
+    ]
+  hint: "(body position)"
   explanation: The past form is lay down.
   lemma: lie down
   target: lie down
@@ -2779,14 +3796,28 @@
   situation: shopping
   cardType: recognition
   prompt: the customer
-  answer: a person who buys things in a store
+  answer: "a buyer"
   explanation: A doctor has patients and a hotel has guests.
   lemma: customer
   target: The customer
   sentence: The customer wants her money back.
   sentenceTranslation: The person who bought it is not happy.
   acceptedAnswers:
-    - shopper
+    [
+      "a buyer.",
+      "buyer",
+      "buyer.",
+      "a shopper",
+      "a shopper.",
+      "shopper",
+      "shopper.",
+      "a client",
+      "a client.",
+      "client",
+      "client.",
+      "a person who buys things in a store",
+      "a person who buys things in a store.",
+    ]
   grammarTags:
     - noun
 - id: english-a2-185
@@ -2810,7 +3841,45 @@
   situation: greetings
   cardType: recognition
   prompt: Long time no see!
-  answer: we have not met for many months or years
+  answer: "It's been a while"
+  acceptedAnswers:
+    [
+      "It's been a while.",
+      "It's been a while!",
+      "it is been a while",
+      "it is been a while.",
+      "it is been a while!",
+      "It’s been a while",
+      "It’s been a while.",
+      "It’s been a while!",
+      "We haven't seen each other in ages",
+      "We haven't seen each other in ages.",
+      "We haven't seen each other in ages!",
+      "We have not seen each other in ages",
+      "We have not seen each other in ages.",
+      "We have not seen each other in ages!",
+      "We haven’t seen each other in ages",
+      "We haven’t seen each other in ages.",
+      "We haven’t seen each other in ages!",
+      "It's been ages",
+      "It's been ages.",
+      "It's been ages!",
+      "it is been ages",
+      "it is been ages.",
+      "it is been ages!",
+      "It’s been ages",
+      "It’s been ages.",
+      "It’s been ages!",
+      "we have not met for many months or years",
+      "we have not met for many months or years.",
+      "we have not met for many months or years!",
+      "we haven't met for many months or years",
+      "we haven't met for many months or years.",
+      "we haven't met for many months or years!",
+      "we haven’t met for many months or years",
+      "we haven’t met for many months or years.",
+      "we haven’t met for many months or years!",
+    ]
   explanation: A friendly fixed phrase. The grammar is unusual, but it is correct here.
   lemma: long time no see
   target: long time no see
@@ -2824,8 +3893,26 @@
   situation: work-study
   cardType: recognition
   prompt: take notes
-  answer: to write down important things you hear
-  explanation: Say take notes, not make notes.
+  answer: "to make notes"
+  acceptedAnswers:
+    [
+      "to make notes.",
+      "make notes",
+      "make notes.",
+      "to write things down",
+      "to write things down.",
+      "write things down",
+      "write things down.",
+      "to jot things down",
+      "to jot things down.",
+      "jot things down",
+      "jot things down.",
+      "to write down important things you hear",
+      "to write down important things you hear.",
+      "write down important things you hear",
+      "write down important things you hear.",
+    ]
+  explanation: "You can take notes or make notes during a class."
   lemma: take notes
   target: take notes
   sentence: I always take notes in class.
@@ -2929,7 +4016,17 @@
   situation: food-dining
   cardType: recognition
   prompt: the bottle
-  answer: a tall container for drinks
+  answer: "a container for liquids"
+  acceptedAnswers:
+    [
+      "a container for liquids.",
+      "a drink container",
+      "a drink container.",
+      "drink container",
+      "drink container.",
+      "a tall container for drinks",
+      "a tall container for drinks.",
+    ]
   explanation: Say a bottle of water.
   lemma: bottle
   target: The bottle
@@ -2958,7 +4055,21 @@
   situation: shopping
   cardType: recognition
   prompt: afford
-  answer: to have enough money for
+  answer: "to have enough money"
+  acceptedAnswers:
+    [
+      "to have enough money.",
+      "have enough money",
+      "have enough money.",
+      "to be able to pay for",
+      "to be able to pay for.",
+      "be able to pay for",
+      "be able to pay for.",
+      "to have enough money for",
+      "to have enough money for.",
+      "have enough money for",
+      "have enough money for.",
+    ]
   explanation: It usually comes after can or can't.
   lemma: afford
   target: afford
@@ -3024,7 +4135,18 @@
   situation: food-dining
   cardType: recognition
   prompt: the tip
-  answer: extra money you give for good service
+  answer: "a gratuity"
+  acceptedAnswers:
+    [
+      "a gratuity.",
+      "gratuity",
+      "gratuity.",
+      "extra money for service",
+      "extra money for service.",
+      "extra money you give for good service",
+      "extra money you give for good service.",
+    ]
+  hint: "(at a restaurant)"
   explanation: In the United States, 15 to 20 percent is usual.
   lemma: tip
   target: the tip
@@ -3061,14 +4183,22 @@
   situation: greetings
   cardType: recognition
   prompt: the guest
-  answer: a person who visits your home or stays at a hotel
+  answer: "a visitor"
   explanation: Be my guest is a friendly way to say go ahead.
   lemma: guest
   target: The guest
   sentence: The guest in room five is waiting.
   sentenceTranslation: The person staying in that room is waiting.
   acceptedAnswers:
-    - visitor
+    [
+      "a visitor.",
+      "visitor",
+      "visitor.",
+      "someone staying at a hotel",
+      "someone staying at a hotel.",
+      "a person who visits your home or stays at a hotel",
+      "a person who visits your home or stays at a hotel.",
+    ]
   grammarTags:
     - noun
 - id: english-a2-202
@@ -3092,14 +4222,30 @@
   situation: opinions
   cardType: recognition
   prompt: prefer
-  answer: to like one thing more than another
+  answer: "to like better"
   explanation: Use to, not than, between the two things.
   lemma: prefer
   target: prefer
   sentence: I prefer tea to coffee.
   sentenceTranslation: I like tea more than coffee.
   acceptedAnswers:
-    - like better
+    [
+      "to like better.",
+      "like better",
+      "like better.",
+      "to favor",
+      "to favor.",
+      "favor",
+      "favor.",
+      "to favour",
+      "to favour.",
+      "favour",
+      "favour.",
+      "to like one thing more than another",
+      "to like one thing more than another.",
+      "like one thing more than another",
+      "like one thing more than another.",
+    ]
   grammarTags:
     - verb
 - id: english-a2-204
@@ -3123,7 +4269,21 @@
   situation: food-dining
   cardType: recognition
   prompt: taste
-  answer: to have a certain flavor
+  answer: "to have a flavor"
+  acceptedAnswers:
+    [
+      "to have a flavor.",
+      "have a flavor",
+      "have a flavor.",
+      "to have a flavour",
+      "to have a flavour.",
+      "have a flavour",
+      "have a flavour.",
+      "to have a certain flavor",
+      "to have a certain flavor.",
+      "have a certain flavor",
+      "have a certain flavor.",
+    ]
   explanation: Use an adjective after it, not an adverb.
   lemma: taste
   target: taste
@@ -3137,7 +4297,19 @@
   situation: opinions
   cardType: recognition
   prompt: sounds good
-  answer: a relaxed way to say yes to a plan
+  answer: "okay"
+  acceptedAnswers:
+    [
+      "okay.",
+      "that works for me",
+      "that works for me.",
+      "good idea",
+      "good idea.",
+      "yes",
+      "yes.",
+      "a relaxed way to say yes to a plan",
+      "a relaxed way to say yes to a plan.",
+    ]
   explanation: Alone, it works as a full answer.
   lemma: sounds good
   target: sounds good
@@ -3167,7 +4339,15 @@
   situation: travel
   cardType: recognition
   prompt: the corner
-  answer: the place where two streets meet
+  answer: "where two streets meet"
+  acceptedAnswers:
+    [
+      "where two streets meet.",
+      "where two sides meet",
+      "where two sides meet.",
+      "the place where two streets meet",
+      "the place where two streets meet.",
+    ]
   explanation: Say on it for a street and in it for a room.
   lemma: corner
   target: The corner
@@ -3196,7 +4376,25 @@
   situation: work-study
   cardType: recognition
   prompt: quit
-  answer: to leave a job or stop doing something
+  answer: "to stop"
+  acceptedAnswers:
+    [
+      "to stop.",
+      "stop",
+      "stop.",
+      "to resign",
+      "to resign.",
+      "resign",
+      "resign.",
+      "to give up",
+      "to give up.",
+      "give up",
+      "give up.",
+      "to leave a job or stop doing something",
+      "to leave a job or stop doing something.",
+      "leave a job or stop doing something",
+      "leave a job or stop doing something.",
+    ]
   explanation: The past form is also quit.
   lemma: quit
   target: quit
@@ -3210,7 +4408,21 @@
   situation: greetings
   cardType: recognition
   prompt: say hi to
-  answer: to give someone your greeting for me
+  answer: "to give my regards to"
+  acceptedAnswers:
+    [
+      "to give my regards to.",
+      "give my regards to",
+      "give my regards to.",
+      "to say hello to",
+      "to say hello to.",
+      "say hello to",
+      "say hello to.",
+      "to give someone your greeting for me",
+      "to give someone your greeting for me.",
+      "give someone your greeting for me",
+      "give someone your greeting for me.",
+    ]
   explanation: You can also say tell your mom I said hi.
   lemma: say hi to
   target: say hi to
@@ -3239,7 +4451,17 @@
   situation: health-help
   cardType: recognition
   prompt: appointment
-  answer: a set time to see a doctor or other person
+  answer: "a scheduled meeting"
+  acceptedAnswers:
+    [
+      "a scheduled meeting.",
+      "scheduled meeting",
+      "scheduled meeting.",
+      "a set time to meet",
+      "a set time to meet.",
+      "a set time to see a doctor or other person",
+      "a set time to see a doctor or other person.",
+    ]
   explanation: Make one by phone or online.
   lemma: appointment
   target: appointment
@@ -3269,7 +4491,17 @@
   situation: connectors
   cardType: recognition
   prompt: suddenly
-  answer: quickly, when nobody expects it
+  answer: "unexpectedly"
+  acceptedAnswers:
+    [
+      "unexpectedly.",
+      "all of a sudden",
+      "all of a sudden.",
+      "quickly, when nobody expects it",
+      "quickly, when nobody expects it.",
+      "quickly when nobody expects it",
+      "quickly when nobody expects it.",
+    ]
   explanation: Common in stories.
   lemma: suddenly
   target: suddenly
@@ -3330,7 +4562,17 @@
   situation: shopping
   cardType: recognition
   prompt: out of stock
-  answer: not in the store now because all were sold
+  answer: "sold out"
+  acceptedAnswers:
+    [
+      "sold out.",
+      "unavailable",
+      "unavailable.",
+      "none left",
+      "none left.",
+      "not in the store now because all were sold",
+      "not in the store now because all were sold.",
+    ]
   explanation: The opposite is in stock.
   lemma: out of stock
   target: out of stock
@@ -3376,14 +4618,24 @@
   situation: greetings
   cardType: recognition
   prompt: relative
-  answer: a person in your family
+  answer: "a family member"
   explanation: It includes cousins, aunts and uncles.
   lemma: relative
   target: relative
   sentence: She has a relative in Chicago.
   sentenceTranslation: Someone in her family lives in Chicago.
   acceptedAnswers:
-    - family member
+    [
+      "a family member.",
+      "family member",
+      "family member.",
+      "a relation",
+      "a relation.",
+      "relation",
+      "relation.",
+      "a person in your family",
+      "a person in your family.",
+    ]
   grammarTags:
     - noun
     - no-article
@@ -3408,7 +4660,17 @@
   situation: shopping
   cardType: recognition
   prompt: on sale
-  answer: having a lower price than usual
+  answer: "discounted"
+  acceptedAnswers:
+    [
+      "discounted.",
+      "at a reduced price",
+      "at a reduced price.",
+      "cheaper than usual",
+      "cheaper than usual.",
+      "having a lower price than usual",
+      "having a lower price than usual.",
+    ]
   explanation: For sale only means someone wants to sell it.
   lemma: on sale
   target: on sale
@@ -3438,7 +4700,8 @@
   situation: connectors
   cardType: recognition
   prompt: unless
-  answer: if not
+  answer: "except if"
+  acceptedAnswers: ["except if.", "if not", "if not."]
   explanation: Do not add not after it.
   lemma: unless
   target: unless
@@ -3517,7 +4780,17 @@
   situation: connectors
   cardType: recognition
   prompt: anyway
-  answer: in spite of that
+  answer: "anyhow"
+  acceptedAnswers:
+    [
+      "anyhow.",
+      "in any case",
+      "in any case.",
+      "nevertheless",
+      "nevertheless.",
+      "in spite of that",
+      "in spite of that.",
+    ]
   explanation: It can also show you want to change the topic.
   lemma: anyway
   target: anyway
@@ -3562,14 +4835,22 @@
   situation: health-help
   cardType: recognition
   prompt: the stomach
-  answer: the part of your body where food goes
+  answer: "the organ that digests food"
   explanation: The ch sounds like k.
   lemma: stomach
   target: The stomach
   sentence: The stomach needs time after a big meal.
   sentenceTranslation: Your body must work on all that food.
   acceptedAnswers:
-    - belly
+    [
+      "the organ that digests food.",
+      "the belly",
+      "the belly.",
+      "belly",
+      "belly.",
+      "the part of your body where food goes",
+      "the part of your body where food goes.",
+    ]
   grammarTags:
     - noun
 - id: english-a2-235
@@ -3644,14 +4925,24 @@
   situation: work-study
   cardType: recognition
   prompt: skill
-  answer: something you can do well because you learned it
+  answer: "an ability"
   explanation: A person with one is skilled.
   lemma: skill
   target: skill
   sentence: Cooking is a useful skill.
   sentenceTranslation: It is good to know how to make food.
   acceptedAnswers:
-    - ability
+    [
+      "an ability.",
+      "ability",
+      "ability.",
+      "a learned ability",
+      "a learned ability.",
+      "learned ability",
+      "learned ability.",
+      "something you can do well because you learned it",
+      "something you can do well because you learned it.",
+    ]
   grammarTags:
     - noun
     - no-article
@@ -3694,14 +4985,26 @@
   situation: work-study
   cardType: recognition
   prompt: fill out
-  answer: to write information on a form
+  answer: "to complete"
   explanation: Fill in is for one blank.
   lemma: fill out
   target: fill out
   sentence: Please fill out this form.
   sentenceTranslation: Write your information on this paper.
   acceptedAnswers:
-    - complete
+    [
+      "to complete.",
+      "complete",
+      "complete.",
+      "to fill in",
+      "to fill in.",
+      "fill in",
+      "fill in.",
+      "to write information on a form",
+      "to write information on a form.",
+      "write information on a form",
+      "write information on a form.",
+    ]
   grammarTags:
     - phrasal-verb
 - id: english-a2-243
@@ -3753,14 +5056,24 @@
   situation: travel
   cardType: recognition
   prompt: abroad
-  answer: in or to a foreign country
+  answer: "overseas"
   explanation: No to before it.
   lemma: abroad
   target: abroad
   sentence: She wants to study abroad.
   sentenceTranslation: She hopes to go to school in a different country.
   acceptedAnswers:
-    - overseas
+    [
+      "overseas.",
+      "in another country",
+      "in another country.",
+      "to another country",
+      "to another country.",
+      "another country",
+      "another country.",
+      "in or to a foreign country",
+      "in or to a foreign country.",
+    ]
   grammarTags:
     - adverb
 - id: english-a2-246
@@ -3769,7 +5082,17 @@
   situation: greetings
   cardType: recognition
   prompt: cousin
-  answer: the child of your aunt or uncle
+  answer: "your aunt's or uncle's child"
+  acceptedAnswers:
+    [
+      "your aunt's or uncle's child.",
+      "your aunt’s or uncle’s child",
+      "your aunt’s or uncle’s child.",
+      "a child of your aunt or uncle",
+      "a child of your aunt or uncle.",
+      "the child of your aunt or uncle",
+      "the child of your aunt or uncle.",
+    ]
   explanation: One word for both boys and girls.
   lemma: cousin
   target: cousin
@@ -3817,7 +5140,18 @@
   situation: greetings
   cardType: recognition
   prompt: congratulations
-  answer: words for someone who has good news
+  answer: "congrats"
+  acceptedAnswers:
+    [
+      "congrats.",
+      "congrats!",
+      "well done",
+      "well done.",
+      "well done!",
+      "words for someone who has good news",
+      "words for someone who has good news.",
+      "words for someone who has good news!",
+    ]
   explanation: Use on before the good news. Always with s.
   lemma: congratulations
   target: Congratulations
@@ -3849,7 +5183,17 @@
   situation: shopping
   cardType: recognition
   prompt: the coat
-  answer: warm clothing you wear outside in winter
+  answer: "a warm outer garment"
+  acceptedAnswers:
+    [
+      "a warm outer garment.",
+      "a jacket",
+      "a jacket.",
+      "jacket",
+      "jacket.",
+      "warm clothing you wear outside in winter",
+      "warm clothing you wear outside in winter.",
+    ]
   explanation: A jacket is shorter and lighter.
   lemma: coat
   target: The coat
@@ -3897,7 +5241,19 @@
   situation: shopping
   cardType: recognition
   prompt: discount
-  answer: an amount taken off the price
+  answer: "a price reduction"
+  acceptedAnswers:
+    [
+      "a price reduction.",
+      "price reduction",
+      "price reduction.",
+      "money off",
+      "money off.",
+      "a reduction in price",
+      "a reduction in price.",
+      "an amount taken off the price",
+      "an amount taken off the price.",
+    ]
   explanation: Say get one or give one.
   lemma: discount
   target: discount
@@ -3945,7 +5301,25 @@
   situation: greetings
   cardType: recognition
   prompt: introduce
-  answer: to tell people each other's names
+  answer: "to present someone"
+  acceptedAnswers:
+    [
+      "to present someone.",
+      "present someone",
+      "present someone.",
+      "to tell people who someone is",
+      "to tell people who someone is.",
+      "tell people who someone is",
+      "tell people who someone is.",
+      "to tell people each other's names",
+      "to tell people each other's names.",
+      "tell people each other's names",
+      "tell people each other's names.",
+      "to tell people each other’s names",
+      "to tell people each other’s names.",
+      "tell people each other’s names",
+      "tell people each other’s names.",
+    ]
   explanation: Say introduce someone to someone.
   lemma: introduce
   target: introduce
@@ -3959,7 +5333,9 @@
   situation: food-dining
   cardType: recognition
   prompt: the beef
-  answer: meat from a cow
+  answer: "cow meat"
+  acceptedAnswers:
+    ["cow meat.", "meat from cattle", "meat from cattle.", "meat from a cow", "meat from a cow."]
   explanation: Meat from a pig is pork.
   lemma: beef
   target: The beef
@@ -3989,7 +5365,17 @@
   situation: travel
   cardType: recognition
   prompt: the passenger
-  answer: a person who rides but does not drive
+  answer: "a traveler in a vehicle"
+  acceptedAnswers:
+    [
+      "a traveler in a vehicle.",
+      "a rider",
+      "a rider.",
+      "rider",
+      "rider.",
+      "a person who rides but does not drive",
+      "a person who rides but does not drive.",
+    ]
   explanation: Used for cars, buses, trains and planes.
   lemma: passenger
   target: The passenger
@@ -4019,14 +5405,23 @@
   situation: daily-routine
   cardType: recognition
   prompt: the trash
-  answer: things you throw away
+  answer: "garbage"
+  hint: "(household items to discard)"
   explanation: Garbage is the same. The British say rubbish.
   lemma: trash
   target: The trash
   sentence: The trash smells bad.
   sentenceTranslation: We should take the old food outside.
   acceptedAnswers:
-    - garbage
+    [
+      "garbage.",
+      "rubbish",
+      "rubbish.",
+      "waste",
+      "waste.",
+      "things you throw away",
+      "things you throw away.",
+    ]
   grammarTags:
     - noun
 - id: english-a2-263
@@ -4133,7 +5528,19 @@
   situation: time-numbers
   cardType: recognition
   prompt: midnight
-  answer: 12 o'clock at night
+  answer: "12 am"
+  acceptedAnswers:
+    [
+      "12 am.",
+      "twelve at night",
+      "twelve at night.",
+      "12 a.m",
+      "12 a.m.",
+      "12 o'clock at night",
+      "12 o'clock at night.",
+      "12 o’clock at night",
+      "12 o’clock at night.",
+    ]
   explanation: A new day starts at this time.
   lemma: midnight
   target: midnight
@@ -4148,7 +5555,21 @@
   situation: greetings
   cardType: recognition
   prompt: invite
-  answer: to ask someone to come to an event
+  answer: "to ask someone to come"
+  acceptedAnswers:
+    [
+      "to ask someone to come.",
+      "ask someone to come",
+      "ask someone to come.",
+      "to ask someone to join",
+      "to ask someone to join.",
+      "ask someone to join",
+      "ask someone to join.",
+      "to ask someone to come to an event",
+      "to ask someone to come to an event.",
+      "ask someone to come to an event",
+      "ask someone to come to an event.",
+    ]
   explanation: The noun is invitation.
   lemma: invite
   target: invite
@@ -4210,7 +5631,15 @@
   situation: food-dining
   cardType: recognition
   prompt: the recipe
-  answer: instructions for making a dish
+  answer: "cooking instructions"
+  acceptedAnswers:
+    [
+      "cooking instructions.",
+      "instructions for preparing food",
+      "instructions for preparing food.",
+      "instructions for making a dish",
+      "instructions for making a dish.",
+    ]
   explanation: Say it with three parts, REH-suh-pee.
   lemma: recipe
   target: The recipe
@@ -4224,12 +5653,23 @@
   situation: travel
   cardType: recognition
   prompt: the directions
-  answer: instructions that tell you how to get to a place
+  answer: "instructions for getting somewhere"
+  acceptedAnswers:
+    [
+      "instructions for getting somewhere.",
+      "how to get somewhere",
+      "how to get somewhere.",
+      "the way",
+      "the way.",
+      "instructions that tell you how to get to a place",
+      "instructions that tell you how to get to a place.",
+    ]
+  hint: "(finding your way)"
   explanation: Say ask for or give them.
   lemma: directions
   target: the directions
   sentence: I asked a man for the directions.
-  sentenceTranslation: A man told me how to go there.
+  sentenceTranslation: "I asked a man how to get there."
   grammarTags:
     - noun
     - plural
@@ -4321,14 +5761,28 @@
   situation: health-help
   cardType: recognition
   prompt: fever
-  answer: a body temperature that is too high
+  answer: "a high temperature"
   explanation: Say have one or run one.
   lemma: fever
   target: fever
   sentence: The baby has a fever.
   sentenceTranslation: The baby's body is too hot.
   acceptedAnswers:
-    - temperature
+    [
+      "a high temperature.",
+      "high temperature",
+      "high temperature.",
+      "a high body temperature",
+      "a high body temperature.",
+      "a body temperature that is too high",
+      "a body temperature that is too high.",
+      "a body temperature that's too high",
+      "a body temperature that's too high.",
+      "a body temperature that’s too high",
+      "a body temperature that’s too high.",
+      "temperature",
+      "temperature.",
+    ]
   grammarTags:
     - noun
     - no-article
@@ -4338,7 +5792,17 @@
   situation: travel
   cardType: recognition
   prompt: delayed
-  answer: happening later than planned
+  answer: "late"
+  acceptedAnswers:
+    [
+      "late.",
+      "held up",
+      "held up.",
+      "postponed",
+      "postponed.",
+      "happening later than planned",
+      "happening later than planned.",
+    ]
   explanation: Canceled is worse, because there is no flight at all.
   lemma: delayed
   target: delayed
@@ -4371,7 +5835,21 @@
   situation: daily-routine
   cardType: recognition
   prompt: get dressed
-  answer: to put on your clothes
+  answer: "to put clothes on"
+  acceptedAnswers:
+    [
+      "to put clothes on.",
+      "put clothes on",
+      "put clothes on.",
+      "to put on clothes",
+      "to put on clothes.",
+      "put on clothes",
+      "put on clothes.",
+      "to put on your clothes",
+      "to put on your clothes.",
+      "put on your clothes",
+      "put on your clothes.",
+    ]
   explanation: Put on needs an object, but this phrase does not.
   lemma: get dressed
   target: get dressed
@@ -4421,7 +5899,17 @@
   situation: health-help
   cardType: recognition
   prompt: stressed
-  answer: worried and tired from too many problems
+  answer: "under pressure"
+  acceptedAnswers:
+    [
+      "under pressure.",
+      "tense",
+      "tense.",
+      "overwhelmed",
+      "overwhelmed.",
+      "worried and tired from too many problems",
+      "worried and tired from too many problems.",
+    ]
   explanation: Use about or by after it.
   lemma: stressed
   target: stressed
@@ -4619,14 +6107,26 @@
   situation: work-study
   cardType: recognition
   prompt: hire
-  answer: to give someone a job
+  answer: "to employ"
   explanation: The opposite is fire.
   lemma: hire
   target: hire
   sentence: They want to hire two cooks.
   sentenceTranslation: They have jobs for two cooks.
   acceptedAnswers:
-    - employ
+    [
+      "to employ.",
+      "employ",
+      "employ.",
+      "to take on",
+      "to take on.",
+      "take on",
+      "take on.",
+      "to give someone a job",
+      "to give someone a job.",
+      "give someone a job",
+      "give someone a job.",
+    ]
   grammarTags:
     - verb
 - id: english-a2-300
@@ -4668,7 +6168,15 @@
   situation: opinions
   cardType: recognition
   prompt: bored
-  answer: unhappy because nothing is interesting
+  answer: "uninterested"
+  acceptedAnswers:
+    [
+      "uninterested.",
+      "not interested",
+      "not interested.",
+      "unhappy because nothing is interesting",
+      "unhappy because nothing is interesting.",
+    ]
   explanation: You are bored. The movie is boring.
   lemma: bored
   target: bored
@@ -4700,7 +6208,15 @@
   situation: work-study
   cardType: recognition
   prompt: the homework
-  answer: school work you do at home
+  answer: "schoolwork done at home"
+  acceptedAnswers:
+    [
+      "schoolwork done at home.",
+      "assignments to do at home",
+      "assignments to do at home.",
+      "school work you do at home",
+      "school work you do at home.",
+    ]
   explanation: It has no plural. Say do it, not make it.
   lemma: homework
   target: The homework
@@ -4729,7 +6245,15 @@
   situation: food-dining
   cardType: recognition
   prompt: the fork
-  answer: the tool with points that you use to eat
+  answer: "an eating utensil with prongs"
+  acceptedAnswers:
+    [
+      "an eating utensil with prongs.",
+      "a utensil with points",
+      "a utensil with points.",
+      "the tool with points that you use to eat",
+      "the tool with points that you use to eat.",
+    ]
   explanation: You also need a knife and a spoon.
   lemma: fork
   target: The fork
@@ -4762,7 +6286,17 @@
   situation: health-help
   cardType: recognition
   prompt: the ambulance
-  answer: a vehicle that takes sick people to the hospital
+  answer: "an emergency vehicle"
+  acceptedAnswers:
+    [
+      "an emergency vehicle.",
+      "emergency vehicle",
+      "emergency vehicle.",
+      "a vehicle for taking patients to hospital",
+      "a vehicle for taking patients to hospital.",
+      "a vehicle that takes sick people to the hospital",
+      "a vehicle that takes sick people to the hospital.",
+    ]
   explanation: Say call one when someone is badly hurt.
   lemma: ambulance
   target: The ambulance
@@ -4792,7 +6326,23 @@
   situation: travel
   cardType: recognition
   prompt: the subway
-  answer: the train under a city
+  answer: "the underground"
+  acceptedAnswers:
+    [
+      "the underground.",
+      "underground",
+      "underground.",
+      "the metro",
+      "the metro.",
+      "metro",
+      "metro.",
+      "an underground train",
+      "an underground train.",
+      "underground train",
+      "underground train.",
+      "the train under a city",
+      "the train under a city.",
+    ]
   explanation: In London it is called the Tube.
   lemma: subway
   target: The subway
@@ -4824,7 +6374,17 @@
   situation: shopping
   cardType: recognition
   prompt: a pair of
-  answer: two things that go together
+  answer: "two matching things"
+  acceptedAnswers:
+    [
+      "two matching things.",
+      "two matching items",
+      "two matching items.",
+      "two",
+      "two.",
+      "two things that go together",
+      "two things that go together.",
+    ]
   explanation: Use it for shoes, gloves, pants and glasses.
   lemma: a pair of
   target: a pair of
@@ -4886,7 +6446,15 @@
   situation: greetings
   cardType: recognition
   prompt: the neighbor
-  answer: a person who lives next door or near you
+  answer: "someone who lives nearby"
+  acceptedAnswers:
+    [
+      "someone who lives nearby.",
+      "someone who lives next door",
+      "someone who lives next door.",
+      "a person who lives next door or near you",
+      "a person who lives next door or near you.",
+    ]
   explanation: American spelling has no u.
   lemma: neighbor
   target: The neighbor
@@ -4971,7 +6539,21 @@
   situation: health-help
   cardType: recognition
   prompt: prescription
-  answer: a doctor's note that lets you get medicine
+  answer: "a doctor's order for medicine"
+  acceptedAnswers:
+    [
+      "a doctor's order for medicine.",
+      "a doctor’s order for medicine",
+      "a doctor’s order for medicine.",
+      "a doctor's note for medication",
+      "a doctor's note for medication.",
+      "a doctor’s note for medication",
+      "a doctor’s note for medication.",
+      "a doctor's note that lets you get medicine",
+      "a doctor's note that lets you get medicine.",
+      "a doctor’s note that lets you get medicine",
+      "a doctor’s note that lets you get medicine.",
+    ]
   explanation: You fill it at a pharmacy.
   lemma: prescription
   target: prescription
@@ -5002,14 +6584,28 @@
   situation: food-dining
   cardType: recognition
   prompt: reservation
-  answer: a table or room that is saved for you
+  answer: "a booking"
   explanation: Say make one when you call the restaurant.
   lemma: reservation
   target: reservation
   sentence: I have a reservation for two.
   sentenceTranslation: A table for two people is waiting for me.
   acceptedAnswers:
-    - booking
+    [
+      "a booking.",
+      "booking",
+      "booking.",
+      "a reserved place",
+      "a reserved place.",
+      "reserved place",
+      "reserved place.",
+      "a table or room that is saved for you",
+      "a table or room that is saved for you.",
+      "a table or room that's saved for you",
+      "a table or room that's saved for you.",
+      "a table or room that’s saved for you",
+      "a table or room that’s saved for you.",
+    ]
   grammarTags:
     - noun
     - no-article
@@ -5034,7 +6630,21 @@
   situation: daily-routine
   cardType: recognition
   prompt: borrow
-  answer: to take something and give it back later
+  answer: "to take and return later"
+  acceptedAnswers:
+    [
+      "to take and return later.",
+      "take and return later",
+      "take and return later.",
+      "to use something temporarily",
+      "to use something temporarily.",
+      "use something temporarily",
+      "use something temporarily.",
+      "to take something and give it back later",
+      "to take something and give it back later.",
+      "take something and give it back later",
+      "take something and give it back later.",
+    ]
   explanation: You borrow from someone. The other person lends.
   lemma: borrow
   target: borrow
@@ -5084,7 +6694,21 @@
   situation: health-help
   cardType: recognition
   prompt: cough
-  answer: to push air out of your throat with a noise
+  answer: "to force air out of your lungs"
+  acceptedAnswers:
+    [
+      "to force air out of your lungs.",
+      "force air out of your lungs",
+      "force air out of your lungs.",
+      "to clear your throat noisily",
+      "to clear your throat noisily.",
+      "clear your throat noisily",
+      "clear your throat noisily.",
+      "to push air out of your throat with a noise",
+      "to push air out of your throat with a noise.",
+      "push air out of your throat with a noise",
+      "push air out of your throat with a noise.",
+    ]
   explanation: It rhymes with off.
   lemma: cough
   target: cough
@@ -5098,7 +6722,25 @@
   situation: daily-routine
   cardType: recognition
   prompt: relax
-  answer: to rest and stop worrying
+  answer: "to rest"
+  acceptedAnswers:
+    [
+      "to rest.",
+      "rest",
+      "rest.",
+      "to unwind",
+      "to unwind.",
+      "unwind",
+      "unwind.",
+      "to take it easy",
+      "to take it easy.",
+      "take it easy",
+      "take it easy.",
+      "to rest and stop worrying",
+      "to rest and stop worrying.",
+      "rest and stop worrying",
+      "rest and stop worrying.",
+    ]
   explanation: The adjective is relaxed or relaxing.
   lemma: relax
   target: relax
@@ -5129,7 +6771,17 @@
   situation: food-dining
   cardType: recognition
   prompt: snack
-  answer: a small amount of food between meals
+  answer: "a small meal"
+  acceptedAnswers:
+    [
+      "a small meal.",
+      "small meal",
+      "small meal.",
+      "a bite to eat",
+      "a bite to eat.",
+      "a small amount of food between meals",
+      "a small amount of food between meals.",
+    ]
   explanation: Chips, nuts and fruit are common ones.
   lemma: snack
   target: snack
@@ -5178,7 +6830,17 @@
   situation: shopping
   cardType: recognition
   prompt: refund
-  answer: money you get back from a store
+  answer: "money back"
+  acceptedAnswers:
+    [
+      "money back.",
+      "a repayment",
+      "a repayment.",
+      "repayment",
+      "repayment.",
+      "money you get back from a store",
+      "money you get back from a store.",
+    ]
   explanation: Ask for one when something is broken.
   lemma: refund
   target: refund
@@ -5193,14 +6855,24 @@
   situation: time-numbers
   cardType: recognition
   prompt: noon
-  answer: 12 o'clock in the middle of the day
+  answer: "midday"
   explanation: Say at with it.
   lemma: noon
   target: noon
   sentence: Let's meet at noon for lunch.
   sentenceTranslation: We can meet at twelve and eat.
   acceptedAnswers:
-    - midday
+    [
+      "midday.",
+      "12 pm",
+      "12 pm.",
+      "12 p.m",
+      "12 p.m.",
+      "12 o'clock in the middle of the day",
+      "12 o'clock in the middle of the day.",
+      "12 o’clock in the middle of the day",
+      "12 o’clock in the middle of the day.",
+    ]
   grammarTags:
     - noun
     - no-article
@@ -5260,7 +6932,15 @@
   situation: daily-routine
   cardType: recognition
   prompt: the laundry
-  answer: clothes that need to be washed
+  answer: "clothes to wash"
+  acceptedAnswers:
+    [
+      "clothes to wash.",
+      "dirty clothes",
+      "dirty clothes.",
+      "clothes that need to be washed",
+      "clothes that need to be washed.",
+    ]
   explanation: Say do the laundry for washing clothes.
   lemma: laundry
   target: The laundry
@@ -5290,7 +6970,15 @@
   situation: shopping
   cardType: recognition
   prompt: the receipt
-  answer: the paper that shows what you paid
+  answer: "proof of payment"
+  acceptedAnswers:
+    [
+      "proof of payment.",
+      "proof of purchase",
+      "proof of purchase.",
+      "the paper that shows what you paid",
+      "the paper that shows what you paid.",
+    ]
   explanation: The p is silent.
   lemma: receipt
   target: the receipt
@@ -5304,14 +6992,22 @@
   situation: daily-routine
   cardType: recognition
   prompt: messy
-  answer: not clean and not in order
+  answer: "untidy"
   explanation: The opposite is neat or tidy.
   lemma: messy
   target: messy
   sentence: My room is always messy.
   sentenceTranslation: There are things all over my floor.
   acceptedAnswers:
-    - untidy
+    [
+      "untidy.",
+      "disorganized",
+      "disorganized.",
+      "disorganised",
+      "disorganised.",
+      "not clean and not in order",
+      "not clean and not in order.",
+    ]
   grammarTags:
     - adjective
 - id: english-a2-343
@@ -5351,7 +7047,17 @@
   situation: food-dining
   cardType: recognition
   prompt: the dessert
-  answer: sweet food you eat after a meal
+  answer: "a sweet dish"
+  acceptedAnswers:
+    [
+      "a sweet dish.",
+      "sweet dish",
+      "sweet dish.",
+      "something sweet after a meal",
+      "something sweet after a meal.",
+      "sweet food you eat after a meal",
+      "sweet food you eat after a meal.",
+    ]
   explanation: Two s's here. One s makes desert, a dry place.
   lemma: dessert
   target: The dessert
@@ -5398,7 +7104,21 @@
   situation: food-dining
   cardType: recognition
   prompt: boil
-  answer: to heat water until it bubbles
+  answer: "to heat until bubbling"
+  acceptedAnswers:
+    [
+      "to heat until bubbling.",
+      "heat until bubbling",
+      "heat until bubbling.",
+      "to make water bubble",
+      "to make water bubble.",
+      "make water bubble",
+      "make water bubble.",
+      "to heat water until it bubbles",
+      "to heat water until it bubbles.",
+      "heat water until it bubbles",
+      "heat water until it bubbles.",
+    ]
   explanation: Food cooked this way is boiled.
   lemma: boil
   target: Boil
@@ -5461,14 +7181,22 @@
   situation: food-dining
   cardType: recognition
   prompt: spicy
-  answer: having a strong, hot taste
+  answer: "hot"
   explanation: Mild is the opposite.
   lemma: spicy
   target: spicy
   sentence: Is this soup spicy?
   sentenceTranslation: Will this soup burn my mouth?
   acceptedAnswers:
-    - hot
+    [
+      "hot.",
+      "hot and peppery",
+      "hot and peppery.",
+      "having a strong, hot taste",
+      "having a strong, hot taste.",
+      "having a strong hot taste",
+      "having a strong hot taste.",
+    ]
   grammarTags:
     - adjective
 - id: english-a2-353
@@ -5514,14 +7242,32 @@
   situation: health-help
   cardType: recognition
   prompt: the pharmacy
-  answer: a store that sells medicine
+  answer: "a drugstore"
   explanation: Americans also say drugstore.
   lemma: pharmacy
   target: The pharmacy
   sentence: The pharmacy is next to the bank.
   sentenceTranslation: You can buy medicine near the bank.
   acceptedAnswers:
-    - drugstore
+    [
+      "a drugstore.",
+      "drugstore",
+      "drugstore.",
+      "a chemist's",
+      "a chemist's.",
+      "chemist's",
+      "chemist's.",
+      "a chemist’s",
+      "a chemist’s.",
+      "chemist’s",
+      "chemist’s.",
+      "a medicine shop",
+      "a medicine shop.",
+      "medicine shop",
+      "medicine shop.",
+      "a store that sells medicine",
+      "a store that sells medicine.",
+    ]
   grammarTags:
     - noun
 - id: english-a2-356
@@ -5630,7 +7376,25 @@
   situation: daily-routine
   cardType: recognition
   prompt: roommate
-  answer: a person who shares your home but is not family
+  answer: "someone you live with"
+  acceptedAnswers:
+    [
+      "someone you live with.",
+      "a flatmate",
+      "a flatmate.",
+      "flatmate",
+      "flatmate.",
+      "a housemate",
+      "a housemate.",
+      "housemate",
+      "housemate.",
+      "a person who shares your home but is not family",
+      "a person who shares your home but is not family.",
+      "a person who shares your home but isn't family",
+      "a person who shares your home but isn't family.",
+      "a person who shares your home but isn’t family",
+      "a person who shares your home but isn’t family.",
+    ]
   explanation: It is used even when you have separate bedrooms.
   lemma: roommate
   target: roommate
@@ -5645,14 +7409,22 @@
   situation: travel
   cardType: recognition
   prompt: the luggage
-  answer: the bags you take on a trip
+  answer: "baggage"
   explanation: No plural. Say two pieces of it.
   lemma: luggage
   target: The luggage
   sentence: The luggage is still on the plane.
   sentenceTranslation: Our bags did not come off yet.
   acceptedAnswers:
-    - baggage
+    [
+      "baggage.",
+      "travel bags",
+      "travel bags.",
+      "suitcases",
+      "suitcases.",
+      "the bags you take on a trip",
+      "the bags you take on a trip.",
+    ]
   grammarTags:
     - noun
 - id: english-a2-364
@@ -5696,7 +7468,17 @@
   situation: daily-routine
   cardType: recognition
   prompt: downstairs
-  answer: on or to a lower floor
+  answer: "on a lower floor"
+  acceptedAnswers:
+    [
+      "on a lower floor.",
+      "to a lower floor",
+      "to a lower floor.",
+      "a lower floor",
+      "a lower floor.",
+      "on or to a lower floor",
+      "on or to a lower floor.",
+    ]
   explanation: The opposite is upstairs.
   lemma: downstairs
   target: downstairs
@@ -5728,7 +7510,15 @@
   situation: health-help
   cardType: recognition
   prompt: allergic
-  answer: getting sick from a certain food or thing
+  answer: "having a reaction to a substance"
+  acceptedAnswers:
+    [
+      "having a reaction to a substance.",
+      "sensitive to something",
+      "sensitive to something.",
+      "getting sick from a certain food or thing",
+      "getting sick from a certain food or thing.",
+    ]
   explanation: Use to after it.
   lemma: allergic
   target: allergic
@@ -5836,7 +7626,15 @@
   situation: travel
   cardType: recognition
   prompt: boarding pass
-  answer: the paper or phone ticket that lets you on a plane
+  answer: "a document that lets you board a plane"
+  acceptedAnswers:
+    [
+      "a document that lets you board a plane.",
+      "a pass to get on a plane",
+      "a pass to get on a plane.",
+      "the paper or phone ticket that lets you on a plane",
+      "the paper or phone ticket that lets you on a plane.",
+    ]
   explanation: You get it when you check in.
   lemma: boarding pass
   target: boarding pass
@@ -5866,7 +7664,17 @@
   situation: health-help
   cardType: recognition
   prompt: sore throat
-  answer: pain in the part inside your neck
+  answer: "a painful throat"
+  acceptedAnswers:
+    [
+      "a painful throat.",
+      "painful throat",
+      "painful throat.",
+      "throat pain",
+      "throat pain.",
+      "pain in the part inside your neck",
+      "pain in the part inside your neck.",
+    ]
   explanation: Sore means it hurts a little when used.
   lemma: sore throat
   target: sore throat
@@ -5932,7 +7740,17 @@
   situation: greetings
   cardType: recognition
   prompt: grandparents
-  answer: the parents of your mother or father
+  answer: "your parents' parents"
+  acceptedAnswers:
+    [
+      "your parents' parents.",
+      "your parents’ parents",
+      "your parents’ parents.",
+      "the parents of your parents",
+      "the parents of your parents.",
+      "the parents of your mother or father",
+      "the parents of your mother or father.",
+    ]
   explanation: Many Americans say grandma and grandpa.
   lemma: grandparents
   target: grandparents
@@ -5980,14 +7798,24 @@
   situation: food-dining
   cardType: recognition
   prompt: the waiter
-  answer: a man who brings food in a restaurant
+  answer: "a server"
   explanation: Server is a word for both men and women.
   lemma: waiter
   target: The waiter
   sentence: The waiter forgot our drinks.
   sentenceTranslation: The man serving us did not bring our drinks.
   acceptedAnswers:
-    - server
+    [
+      "a server.",
+      "server",
+      "server.",
+      "a restaurant server",
+      "a restaurant server.",
+      "restaurant server",
+      "restaurant server.",
+      "a man who brings food in a restaurant",
+      "a man who brings food in a restaurant.",
+    ]
   grammarTags:
     - noun
 - id: english-a2-384
@@ -6088,7 +7916,17 @@
   situation: health-help
   cardType: recognition
   prompt: dizzy
-  answer: feeling that everything is turning around
+  answer: "lightheaded"
+  acceptedAnswers:
+    [
+      "lightheaded.",
+      "light-headed",
+      "light-headed.",
+      "feeling like the room is spinning",
+      "feeling like the room is spinning.",
+      "feeling that everything is turning around",
+      "feeling that everything is turning around.",
+    ]
   explanation: Say feel or get before it.
   lemma: dizzy
   target: dizzy
@@ -6135,7 +7973,17 @@
   situation: shopping
   cardType: recognition
   prompt: the cashier
-  answer: the person who takes your money in a store
+  answer: "a person who takes payments"
+  acceptedAnswers:
+    [
+      "a person who takes payments.",
+      "a checkout worker",
+      "a checkout worker.",
+      "checkout worker",
+      "checkout worker.",
+      "the person who takes your money in a store",
+      "the person who takes your money in a store.",
+    ]
   explanation: Say the second part louder, ka-SHEER.
   lemma: cashier
   target: The cashier
@@ -6164,14 +8012,22 @@
   situation: daily-routine
   cardType: recognition
   prompt: the chores
-  answer: small jobs you do at home
+  answer: "housework"
   explanation: Use do with it, not make.
   lemma: chores
   target: the chores
   sentence: We do the chores on Saturday.
   sentenceTranslation: We clean and wash on Saturday.
   acceptedAnswers:
-    - housework
+    [
+      "housework.",
+      "household tasks",
+      "household tasks.",
+      "household jobs",
+      "household jobs.",
+      "small jobs you do at home",
+      "small jobs you do at home.",
+    ]
   grammarTags:
     - noun
     - plural
@@ -6214,14 +8070,22 @@
   situation: work-study
   cardType: recognition
   prompt: the coworker
-  answer: a person who works with you
+  answer: "a colleague"
   explanation: Colleague is more formal.
   lemma: coworker
   target: The coworker
   sentence: The coworker beside me is new.
   sentenceTranslation: The person at the next desk just started.
   acceptedAnswers:
-    - colleague
+    [
+      "a colleague.",
+      "colleague",
+      "colleague.",
+      "someone you work with",
+      "someone you work with.",
+      "a person who works with you",
+      "a person who works with you.",
+    ]
   grammarTags:
     - noun
 - id: english-a2-398
@@ -6264,7 +8128,15 @@
   situation: travel
   cardType: recognition
   prompt: sightseeing
-  answer: visiting famous places as a tourist
+  answer: "visiting tourist attractions"
+  acceptedAnswers:
+    [
+      "visiting tourist attractions.",
+      "seeing the sights",
+      "seeing the sights.",
+      "visiting famous places as a tourist",
+      "visiting famous places as a tourist.",
+    ]
   explanation: Use go before it.
   lemma: sightseeing
   target: sightseeing

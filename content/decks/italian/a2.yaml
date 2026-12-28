@@ -112,7 +112,7 @@
   cardType: cloze
   prompt: ___ in Puglia due settimane.
   answer: Siamo stati
-  acceptedAnswers: [Siamo rimasti]
+  acceptedAnswers: ["Siamo rimasti", "Siamo state", "Siamo rimaste"]
   hint: (we were, we have been)
   lemma: essere
   target: Siamo stati
@@ -281,7 +281,7 @@
   target: sono andato
   sentence: Sabato sono andato a Bologna in treno.
   sentenceTranslation: On Saturday I went to Bologna by train.
-  explanation: Verbs of movement take essere and the participle agrees with the subject.
+  explanation: "Andare takes essere in the passato prossimo. The participle agrees with the subject."
   grammarTags: [verb, passato-prossimo]
 
 - id: italian-a2-020
@@ -291,6 +291,7 @@
   cardType: production
   prompt: I had
   answer: avevo
+  hint: "(imperfetto)"
   acceptedAnswers: [io avevo]
   lemma: avere
   target: Avevo
@@ -620,6 +621,7 @@
   cardType: production
   prompt: I wanted
   answer: volevo
+  hint: "(imperfetto)"
   acceptedAnswers: [io volevo]
   lemma: volere
   target: Volevo
@@ -933,7 +935,7 @@
   cardType: production
   prompt: Can you help me?
   answer: mi può aiutare?
-  acceptedAnswers: ["Può aiutarmi?", mi può aiutare]
+  acceptedAnswers: ["Può aiutarmi?", "mi può aiutare", "Può aiutarmi"]
   hint: (formal)
   lemma: aiutare
   target: Mi può aiutare
@@ -3956,7 +3958,7 @@
   cardType: recognition
   prompt: Che cosa è successo?
   answer: What happened?
-  acceptedAnswers: ["What has happened?"]
+  acceptedAnswers: ["What has happened?", "What happened", "What has happened"]
   lemma: succedere
   target: Che cosa è successo?
   sentence: Che cosa è successo? Stai bene?
@@ -4639,7 +4641,7 @@
   cardType: cloze
   prompt: ___ di uscire stasera?
   answer: Ti andrebbe
-  acceptedAnswers: [Ti piacerebbe, Avresti voglia]
+  acceptedAnswers: ["Avresti voglia"]
   hint: (would you feel like, informal)
   target: Ti andrebbe
   sentence: Ti andrebbe di uscire stasera?
@@ -4746,7 +4748,7 @@
   cardType: recognition
   prompt: che vuol dire?
   answer: what does it mean?
-  acceptedAnswers: ["what does ... mean?", what does it mean]
+  acceptedAnswers: ["what does ... mean?", "what does it mean", "what does ... mean"]
   lemma: voler dire
   target: Che vuol dire
   sentence: Che vuol dire "magari"?
@@ -4868,7 +4870,16 @@
   cardType: production
   prompt: What's going on?
   answer: Che succede?
-  acceptedAnswers: ["Cosa succede?", "Che cosa succede?", "Cosa sta succedendo?"]
+  acceptedAnswers:
+    [
+      "Cosa succede?",
+      "Che cosa succede?",
+      "Cosa sta succedendo?",
+      "Che succede",
+      "Cosa succede",
+      "Che cosa succede",
+      "Cosa sta succedendo",
+    ]
   lemma: succedere
   target: Che succede?
   sentence: Che succede? Perché gridi?

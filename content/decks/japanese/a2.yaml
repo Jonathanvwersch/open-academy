@@ -124,6 +124,7 @@
   cardType: recognition
   prompt: 辛い
   answer: spicy
+  hint: "(からい, describing food)"
   explanation: Same first kanji as 辛い read つらい, which means painful or tough.
   lemma: 辛い
   target: 辛い
@@ -257,12 +258,7 @@
   target: 寝た
   sentence: 昨日は早く寝た。
   sentenceTranslation: I went to bed early yesterday.
-  acceptedAnswers:
-    - ねた
-    - neta
-    - 寝ました
-    - ねました
-    - nemashita
+  acceptedAnswers: ["ねた", "neta"]
   hint: (plain form)
   reading: ねた (Neta) | きのう は はやく ねた。 (Kinou wa hayaku neta.)
   grammarTags:
@@ -366,13 +362,7 @@
   target: 始まりました
   sentence: 会議はもう始まりましたか。
   sentenceTranslation: Has the meeting already started?
-  acceptedAnswers:
-    - began
-    - has started
-    - to start
-    - to begin
-    - start
-    - begin
+  acceptedAnswers: ["began", "has started", "has begun"]
   reading: はじまりました (Hajimarimashita) | かいぎ は もう はじまりました か。 (Kaigi wa mou hajimarimashita ka.)
   grammarTags:
     - verb
@@ -502,11 +492,7 @@
   target: 迷いました
   sentence: 道に迷いました。助けてください。
   sentenceTranslation: I got lost. Please help me.
-  acceptedAnswers:
-    - I got lost
-    - was lost
-    - to get lost
-    - get lost
+  acceptedAnswers: ["I got lost", "was lost"]
   reading: まよいました (Mayoimashita) | みち に まよいました。 たすけて ください。 (Michi ni mayoimashita. Tasukete kudasai.)
   grammarTags:
     - verb
@@ -755,10 +741,7 @@
   target: あげました
   sentence: 母に花をあげました。
   sentenceTranslation: I gave my mother flowers.
-  acceptedAnswers:
-    - to give
-    - I gave
-    - give
+  acceptedAnswers: ["I gave"]
   reading: あげました (Agemashita) | はは に はな を あげました。 (Haha ni hana o agemashita.)
   grammarTags:
     - verb
@@ -802,10 +785,7 @@
   target: もらいました
   sentence: 友達からプレゼントをもらいました。
   sentenceTranslation: I received a present from a friend.
-  acceptedAnswers:
-    - moraimashita
-    - もらった
-    - moratta
+  acceptedAnswers: ["moraimashita"]
   hint: (polite form)
   reading: もらいました (Moraimashita) | ともだち から プレゼント を もらいました。 (Tomodachi kara purezento o moraimashita.)
   grammarTags:
@@ -1207,14 +1187,7 @@
   target: 予約しました
   sentence: ホテルを予約しました。
   sentenceTranslation: I reserved a hotel.
-  acceptedAnswers:
-    - よやくしました
-    - yoyaku shimashita
-    - yoyakushimashita
-    - 予約した
-    - よやくした
-    - yoyaku shita
-    - yoyakushita
+  acceptedAnswers: ["よやくしました", "yoyaku shimashita", "yoyakushimashita"]
   hint: (polite form)
   reading: よやく しました (Yoyaku shimashita) | ホテル を よやく しました。 (Hoteru o yoyaku shimashita.)
   grammarTags:
@@ -1304,14 +1277,7 @@
   target: 掃除する
   sentence: 掃除するのは好きじゃない。
   sentenceTranslation: I don't like cleaning.
-  acceptedAnswers:
-    - そうじする
-    - souji suru
-    - soujisuru
-    - 掃除します
-    - そうじします
-    - souji shimasu
-    - soujishimasu
+  acceptedAnswers: ["そうじする", "souji suru", "soujisuru"]
   hint: (plain form)
   reading: そうじ する (Souji suru) | そうじ する の は すき じゃ ない。 (Souji suru no wa suki ja nai.)
   grammarTags:
@@ -1950,11 +1916,7 @@
   target: 鍵をかけました
   sentence: 鍵をかけましたか。
   sentenceTranslation: Did you lock the door?
-  acceptedAnswers:
-    - locked
-    - locked it
-    - locked the lock
-    - to lock
+  acceptedAnswers: ["locked", "locked it"]
   reading: かぎ を かけました (Kagi o kakemashita) | かぎ を かけました か。 (Kagi o kakemashita ka.)
   grammarTags:
     - verb
@@ -2076,9 +2038,7 @@
   target: 遊びました
   sentence: 子供のとき、よく川で遊びました。
   sentenceTranslation: When I was a child I often played at the river.
-  acceptedAnswers:
-    - to play
-    - play
+  acceptedAnswers: ["I played"]
   reading: あそびました (Asobimashita) | こども の とき、 よく かわ で あそびました。 (Kodomo no toki, yoku kawa de asobimashita.)
   grammarTags:
     - verb
@@ -2119,14 +2079,7 @@
   target: 散歩する
   sentence: 散歩するのが好きです。
   sentenceTranslation: I like taking walks.
-  acceptedAnswers:
-    - さんぽする
-    - sanpo suru
-    - sanposuru
-    - 散歩します
-    - さんぽします
-    - sanpo shimasu
-    - sanposhimasu
+  acceptedAnswers: ["さんぽする", "sanpo suru", "sanposuru"]
   hint: (plain form)
   reading: さんぽ する (Sanpo suru) | さんぽ する の が すき です。 (Sanpo suru no ga suki desu.)
   grammarTags:
@@ -2212,10 +2165,7 @@
   target: 慣れました
   sentence: 日本の生活に慣れましたか。
   sentenceTranslation: Have you gotten used to life in Japan?
-  acceptedAnswers:
-    - gotten used to
-    - become used to
-    - used to
+  acceptedAnswers: ["became used to", "have gotten used to"]
   reading: なれました (Naremashita) | にほん の せいかつ に なれました か。 (Nihon no seikatsu ni naremashita ka.)
   grammarTags:
     - verb
@@ -2864,14 +2814,7 @@
   target: 歯を磨きます
   sentence: 歯を磨きます。それから寝ます。
   sentenceTranslation: I brush my teeth. Then I sleep.
-  acceptedAnswers:
-    - はをみがきます
-    - ha o migakimasu
-    - haomigakimasu
-    - 歯を磨く
-    - はをみがく
-    - ha o migaku
-    - haomigaku
+  acceptedAnswers: ["はをみがきます", "ha o migakimasu", "haomigakimasu"]
   hint: (polite form)
   reading: は を みがきます (Ha o migakimasu) | は を みがきます。 それから ねます。 (Ha o migakimasu. Sorekara nemasu.)
   grammarTags:
@@ -3165,11 +3108,7 @@
   target: おめでとうございます
   sentence: おめでとうございます。よかったですね。
   sentenceTranslation: Congratulations. That's great.
-  acceptedAnswers:
-    - omedetou gozaimasu
-    - omedetougozaimasu
-    - おめでとう
-    - omedetou
+  acceptedAnswers: ["omedetou gozaimasu", "omedetougozaimasu"]
   hint: (polite)
   reading: おめでとう ございます (Omedetou gozaimasu) | おめでとう ございます。 よかった です ね。 (Omedetou gozaimasu. Yokatta desu ne.)
   grammarTags:
@@ -3384,13 +3323,7 @@
   target: 住みたい
   sentence: 京都に住みたいです。
   sentenceTranslation: I want to live in Kyoto.
-  acceptedAnswers:
-    - すみたい
-    - sumitai
-    - 住みたいです
-    - すみたいです
-    - sumitai desu
-    - sumitaidesu
+  acceptedAnswers: ["すみたい", "sumitai"]
   hint: (plain form)
   reading: すみたい (Sumitai) | きょうと に すみたい です。 (Kyouto ni sumitai desu.)
   grammarTags:
@@ -3798,14 +3731,7 @@
   target: 熱が下がりました
   sentence: 熱が下がりました。
   sentenceTranslation: My fever went down.
-  acceptedAnswers:
-    - ねつがさがりました
-    - netsu ga sagarimashita
-    - netsugasagarimashita
-    - 熱が下がった
-    - ねつがさがった
-    - netsu ga sagatta
-    - netsugasagatta
+  acceptedAnswers: ["ねつがさがりました", "netsu ga sagarimashita", "netsugasagarimashita"]
   hint: (polite form)
   reading: ねつ が さがりました (Netsu ga sagarimashita) | ねつ が さがりました。 (Netsu ga sagarimashita.)
   grammarTags:
@@ -3947,9 +3873,7 @@
   target: つまらなかった
   sentence: その映画はつまらなかったです。
   sentenceTranslation: That movie was boring.
-  acceptedAnswers:
-    - boring
-    - was dull
+  acceptedAnswers: ["was dull"]
   reading: つまらなかった (Tsumaranakatta) | その えいが は つまらなかった です。 (Sono eiga wa tsumaranakatta desu.)
   grammarTags:
     - i-adjective
@@ -3967,14 +3891,7 @@
   target: 練習する
   sentence: 練習する時間がありません。
   sentenceTranslation: I don't have time to practice.
-  acceptedAnswers:
-    - れんしゅうする
-    - renshuu suru
-    - renshuusuru
-    - 練習します
-    - れんしゅうします
-    - renshuu shimasu
-    - renshuushimasu
+  acceptedAnswers: ["れんしゅうする", "renshuu suru", "renshuusuru"]
   hint: (plain form)
   reading: れんしゅう する (Renshuu suru) | れんしゅう する じかん が ありません。 (Renshuu suru jikan ga arimasen.)
   grammarTags:
@@ -4453,11 +4370,7 @@
   target: 拾いました
   sentence: 道で財布を拾いました。
   sentenceTranslation: I found a wallet on the street.
-  acceptedAnswers:
-    - found
-    - found and picked up
-    - to pick up
-    - pick up
+  acceptedAnswers: ["found", "found and picked up"]
   reading: ひろいました (Hiroimashita) | みち で さいふ を ひろいました。 (Michi de saifu o hiroimashita.)
   grammarTags:
     - verb
@@ -4867,14 +4780,7 @@
   target: 起きていました
   sentence: 夜遅くまで起きていました。
   sentenceTranslation: I was awake until late at night.
-  acceptedAnswers:
-    - おきていました
-    - okite imashita
-    - okiteimashita
-    - 起きていた
-    - おきていた
-    - okite ita
-    - okiteita
+  acceptedAnswers: ["おきていました", "okite imashita", "okiteimashita"]
   hint: (polite form)
   reading: おきて いました (Okite imashita) | よる おそく まで おきて いました。 (Yoru osoku made okite imashita.)
   grammarTags:
@@ -5790,14 +5696,7 @@
   target: お土産を買う
   sentence: お土産を買う時間がない。
   sentenceTranslation: There's no time to buy souvenirs.
-  acceptedAnswers:
-    - おみやげをかう
-    - omiyage o kau
-    - omiyageokau
-    - お土産を買います
-    - おみやげをかいます
-    - omiyage o kaimasu
-    - omiyageokaimasu
+  acceptedAnswers: ["おみやげをかう", "omiyage o kau", "omiyageokau"]
   hint: (plain form)
   reading: おみやげ を かう (Omiyage o kau) | おみやげ を かう じかん が ない。 (Omiyage o kau jikan ga nai.)
   grammarTags:
@@ -6091,10 +5990,7 @@
   target: 借りました
   sentence: 図書館で本を借りました。
   sentenceTranslation: I borrowed a book from the library.
-  acceptedAnswers:
-    - to borrow
-    - rented
-    - borrow
+  acceptedAnswers: ["rented", "I borrowed"]
   reading: かりました (Karimashita) | としょかん で ほん を かりました。 (Toshokan de hon o karimashita.)
   grammarTags:
     - verb
@@ -6228,14 +6124,7 @@
   target: 紹介します
   sentence: 紹介します。こちらは田中さんです。
   sentenceTranslation: Let me introduce you. This is Tanaka.
-  acceptedAnswers:
-    - しょうかいします
-    - shoukai shimasu
-    - shoukaishimasu
-    - 紹介する
-    - しょうかいする
-    - shoukai suru
-    - shoukaisuru
+  acceptedAnswers: ["しょうかいします", "shoukai shimasu", "shoukaishimasu"]
   hint: (polite form)
   reading: しょうかい します (Shoukai shimasu) | しょうかい します。 こちら は たなか さん です。 (Shoukai shimasu. Kochira wa Tanaka san desu.)
   grammarTags:
@@ -6639,14 +6528,7 @@
   target: 目が覚めました
   sentence: 目が覚めました。
   sentenceTranslation: I woke up.
-  acceptedAnswers:
-    - めがさめました
-    - me ga samemashita
-    - megasamemashita
-    - 目が覚めた
-    - めがさめた
-    - me ga sameta
-    - megasameta
+  acceptedAnswers: ["めがさめました", "me ga samemashita", "megasamemashita"]
   hint: (polite past)
   reading: め が さめました (Me ga samemashita) | め が さめました。 (Me ga samemashita.)
   grammarTags:
@@ -6819,21 +6701,15 @@
   sentence: 楽しみにしています。
   sentenceTranslation: I'm looking forward to it.
   acceptedAnswers:
-    - たのしみにしています
-    - tanoshimi ni shite imasu
-    - tanoshiminishiteimasu
-    - 楽しみにしてる
-    - たのしみにしてる
-    - tanoshimi ni shiteru
-    - tanoshiminishiteru
-    - 楽しみです
-    - たのしみです
-    - tanoshimi desu
-    - tanoshimidesu
-    - 楽しみにしている
-    - たのしみにしている
-    - tanoshimi ni shite iru
-    - tanoshiminishiteiru
+    [
+      "たのしみにしています",
+      "tanoshimi ni shite imasu",
+      "tanoshiminishiteimasu",
+      "楽しみです",
+      "たのしみです",
+      "tanoshimi desu",
+      "tanoshimidesu",
+    ]
   hint: (polite)
   reading: たのしみ に して います (Tanoshimi ni shite imasu) | たのしみ に して います。 (Tanoshimi ni shite imasu.)
   grammarTags:
@@ -7386,12 +7262,7 @@
   target: 来ない
   sentence: たぶん来ないと思います。
   sentenceTranslation: I think he probably won't come.
-  acceptedAnswers:
-    - こない
-    - konai
-    - 来ません
-    - きません
-    - kimasen
+  acceptedAnswers: ["こない", "konai"]
   hint: (plain form)
   reading: こない (Konai) | たぶん こない と おもいます。 (Tabun konai to omoimasu.)
   grammarTags:
@@ -7961,14 +7832,7 @@
   target: ひげを剃ります
   sentence: 父は毎朝ひげを剃ります。
   sentenceTranslation: My father shaves every morning.
-  acceptedAnswers:
-    - ひげをそります
-    - hige o sorimasu
-    - higeosorimasu
-    - ひげを剃る
-    - ひげをそる
-    - hige o soru
-    - higeosoru
+  acceptedAnswers: ["ひげをそります", "hige o sorimasu", "higeosorimasu"]
   hint: (polite form)
   reading: ひげ を そります (Hige o sorimasu) | ちち は まいあさ ひげ を そります。 (Chichi wa maiasa hige o sorimasu.)
   grammarTags:
@@ -8314,13 +8178,7 @@
   target: 飲み過ぎました
   sentence: 飲み過ぎました。頭が痛いです。
   sentenceTranslation: I drank too much. My head hurts.
-  acceptedAnswers:
-    - のみすぎました
-    - nomisugimashita
-    - 飲みすぎました
-    - 飲み過ぎた
-    - のみすぎた
-    - nomisugita
+  acceptedAnswers: ["のみすぎました", "nomisugimashita", "飲みすぎました"]
   hint: (polite form)
   reading: のみすぎました (Nomisugimashita) | のみすぎました。 あたま が いたい です。 (Nomisugimashita. Atama ga itai desu.)
   grammarTags:

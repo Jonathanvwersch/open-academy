@@ -767,7 +767,6 @@
   prompt: わかりました
   answer: understood
   explanation: Past form used when you have just grasped something.
-  lemma: わかりました
   target: わかりました
   sentence: わかりました。ありがとうございます。
   sentenceTranslation: Understood. Thank you.
@@ -2561,9 +2560,7 @@
   target: から
   sentence: 暑いですから、水を飲みます。
   sentenceTranslation: It's hot, so I drink water.
-  acceptedAnswers:
-    - so
-    - since
+  acceptedAnswers: ["so", "since", "from"]
   reading: から (Kara) | あつい です から、 みず を のみます。 (Atsui desu kara, mizu o nomimasu.)
   grammarTags:
     - conjunction
@@ -2620,9 +2617,7 @@
   target: 卵
   sentence: 卵を三つください。
   sentenceTranslation: Three eggs, please.
-  acceptedAnswers:
-    - たまご
-    - tamago
+  acceptedAnswers: ["たまご", "tamago", "玉子"]
   reading: たまご (Tamago) | たまご を みっつ ください。 (Tamago o mittsu kudasai.)
   grammarTags:
     - noun
@@ -3584,7 +3579,6 @@
   prompt: 冷たい水が___です。
   answer: 飲みたい
   explanation: Replace ます with たい to say what you want to do.
-  lemma: 飲みたい
   target: 飲みたい
   sentence: 冷たい水が飲みたいです。
   sentenceTranslation: I want to drink cold water.
@@ -4674,7 +4668,6 @@
   prompt: よかった
   answer: was good
   explanation: The irregular past of いい.
-  lemma: よかった
   target: よかった
   sentence: 昨日の映画はよかったです。
   sentenceTranslation: Yesterday's movie was good.
@@ -5551,7 +5544,6 @@
   prompt: 少し___。疲れましたね。
   answer: 休みましょう
   explanation: Replace ます with ましょう to say let's.
-  lemma: 休みましょう
   target: 休みましょう
   sentence: 少し休みましょう。疲れましたね。
   sentenceTranslation: Let's rest a little. We're tired, aren't we?

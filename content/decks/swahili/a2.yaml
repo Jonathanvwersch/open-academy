@@ -533,9 +533,7 @@
   sentence: Teksi inatupeleka kwenye uwanja wa ndege.
   sentenceTranslation: The taxi is taking us to the airport.
   explanation: U class noun (11) with class 8 plural viwanja vya ndege. Literally field of planes.
-  grammarTags:
-    - noun
-    - class-11-10
+  grammarTags: ["noun", "class-11-8"]
 - id: swahili-a2-035
   level: A2
   frequencyRank: 35
@@ -1375,9 +1373,7 @@
   sentence: Gari la abiria limeharibika njiani.
   sentenceTranslation: The passenger vehicle has broken down on the way.
   explanation: JI-MA class noun phrase (5/6). The plural is magari ya abiria. Abiria means passenger, and agreement follows gari, class 5.
-  grammarTags:
-    - noun
-    - class-9-10
+  grammarTags: ["noun", "class-5-6"]
 - id: swahili-a2-086
   level: A2
   frequencyRank: 86
@@ -1823,6 +1819,7 @@
   cardType: recognition
   prompt: ua
   answer: flower
+  hint: "(plural maua)"
   lemma: ua
   target: ua
   sentence: Nimempa mama ua jekundu.
@@ -2036,10 +2033,7 @@
   sentence: Huyu ni mjomba wangu kutoka Tanga.
   sentenceTranslation: This is my uncle from Tanga.
   explanation: M-WA class noun (1/2). Say mjomba huyu for one and wajomba hawa for more. The mother's brother. The father's brother is baba mdogo or baba mkubwa.
-  grammarTags:
-    - noun
-    - class-9-10
-    - animate
+  grammarTags: ["noun", "class-1-2", "animate"]
 - id: swahili-a2-127
   level: A2
   frequencyRank: 127
@@ -3584,9 +3578,7 @@
   sentence: Babu anavaa miwani anaposoma.
   sentenceTranslation: Grandfather wears glasses when he reads.
   explanation: M-MI class noun (4), plural in form like glasses in English. Say miwani hii and miwani mipya.
-  grammarTags:
-    - noun
-    - class-9-10
+  grammarTags: ["noun", "class-4"]
 - id: swahili-a2-225
   level: A2
   frequencyRank: 225
@@ -4329,9 +4321,7 @@
   sentence: Nimefua nguo zote za watoto.
   sentenceTranslation: I have washed all the children's clothes.
   explanation: The adjective stem -ote, shown here in the form that goes with nguo. The stem -ote takes a pronoun style prefix. People take wote.
-  grammarTags:
-    - adjective
-    - class-9
+  grammarTags: ["adjective", "class-10"]
 - id: swahili-a2-271
   level: A2
   frequencyRank: 271
@@ -5191,9 +5181,7 @@
     - drugstore
     - chemist
   explanation: JI-MA class noun phrase (5/6). The plural is maduka ya dawa. Literally shop of medicine. Agreement follows duka, so say liko.
-  grammarTags:
-    - noun
-    - class-9-10
+  grammarTags: ["noun", "class-5-6"]
 - id: swahili-a2-325
   level: A2
   frequencyRank: 325
@@ -5701,6 +5689,7 @@
   cardType: recognition
   prompt: moto
   answer: fire
+  hint: "(noun, something that burns)"
   lemma: moto
   target: moto
   sentence: Kuna moto mkubwa kwenye jengo.

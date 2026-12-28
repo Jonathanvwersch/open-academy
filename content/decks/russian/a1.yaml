@@ -864,6 +864,7 @@
   target: один
   prompt: one
   answer: один
+  acceptedAnswers: ["одна", "одно"]
   reading: odín
   sentence: У меня есть только один вопрос.
   sentenceTranslation: I have only one question.
@@ -2155,8 +2156,7 @@
   target: есть
   prompt: есть
   answer: to eat
-  acceptedAnswers:
-    - eat
+  acceptedAnswers: ["eat", "there is", "there are", "to have", "to be"]
   reading: yest’
   sentence: Дети, вы хотите есть?
   sentenceTranslation: Children, are you hungry?
@@ -2974,6 +2974,7 @@
   target: ручка
   prompt: ручка
   answer: pen
+  acceptedAnswers: ["handle", "little hand"]
   reading: rúchka
   sentence: У тебя есть синяя ручка?
   sentenceTranslation: Do you have a blue pen?

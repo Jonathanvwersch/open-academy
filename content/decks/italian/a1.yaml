@@ -5,7 +5,7 @@
   cardType: recognition
   prompt: Ciao!
   answer: Hi!
-  acceptedAnswers: [Hello!, Bye!]
+  acceptedAnswers: ["Hello!", "Bye!", "Hi", "Hello", "Bye"]
   lemma: ciao
   target: Ciao!
   sentence: Ciao! Io sono Marco, e tu?
@@ -36,7 +36,8 @@
   cardType: recognition
   prompt: Grazie mille!
   answer: Thank you very much!
-  acceptedAnswers: [Thanks a lot!, Many thanks!]
+  acceptedAnswers:
+    ["Thanks a lot!", "Many thanks!", "Thank you very much", "Thanks a lot", "Many thanks"]
   lemma: grazie mille
   target: Grazie mille!
   sentence: Grazie mille! Lei è molto gentile.
@@ -66,6 +67,7 @@
   cardType: recognition
   prompt: come stai?
   answer: How are you?
+  acceptedAnswers: ["How are you"]
   hint: (informal)
   lemma: come stai
   target: come stai?
@@ -87,7 +89,7 @@
   target: Sto bene
   sentence: Sto bene, grazie, e tu?
   sentenceTranslation: I'm fine, thanks, and you?
-  explanation: Italian uses stare, not essere, to say how you feel.
+  explanation: "Use stare bene and stare male to say you feel well or unwell."
   grammarTags: [phrase]
 
 - id: italian-a1-007
@@ -112,7 +114,14 @@
   cardType: production
   prompt: What's your name?
   answer: come ti chiami?
-  acceptedAnswers: ["Tu come ti chiami?", "Qual è il tuo nome?"]
+  acceptedAnswers:
+    [
+      "Tu come ti chiami?",
+      "Qual è il tuo nome?",
+      "come ti chiami",
+      "Tu come ti chiami",
+      "Qual è il tuo nome",
+    ]
   hint: (informal)
   lemma: come ti chiami
   target: come ti chiami?
@@ -128,7 +137,8 @@
   cardType: recognition
   prompt: Piacere!
   answer: Nice to meet you!
-  acceptedAnswers: [Pleased to meet you!, A pleasure!]
+  acceptedAnswers:
+    ["Pleased to meet you!", "A pleasure!", "Nice to meet you", "Pleased to meet you", "A pleasure"]
   lemma: piacere
   target: Piacere!
   sentence: Piacere! Io sono il fratello di Paolo.
@@ -190,7 +200,14 @@
   cardType: recognition
   prompt: Può ripetere, per favore?
   answer: Can you repeat, please?
-  acceptedAnswers: ["Could you repeat, please?", "Can you say that again, please?"]
+  acceptedAnswers:
+    [
+      "Could you repeat, please?",
+      "Can you say that again, please?",
+      "Can you repeat, please",
+      "Could you repeat, please",
+      "Can you say that again, please",
+    ]
   lemma: può ripetere
   target: Può ripetere, per favore?
   sentence: Può ripetere, per favore? Non ho capito.
@@ -205,7 +222,14 @@
   cardType: production
   prompt: Where is the bathroom?
   answer: dov'è il bagno?
-  acceptedAnswers: ["Dove è il bagno?", "Dov'è la toilette?"]
+  acceptedAnswers:
+    [
+      "Dove è il bagno?",
+      "Dov'è la toilette?",
+      "dov'è il bagno",
+      "Dove è il bagno",
+      "Dov'è la toilette",
+    ]
   lemma: dov'è il bagno
   target: dov'è il bagno?
   sentence: Scusi, dov'è il bagno?
@@ -220,7 +244,7 @@
   cardType: recognition
   prompt: quanto costa?
   answer: How much does it cost?
-  acceptedAnswers: ["How much is it?"]
+  acceptedAnswers: ["How much is it?", "How much does it cost", "How much is it"]
   lemma: quanto costa
   target: quanto costa?
   sentence: Bella questa borsa, quanto costa?
@@ -266,7 +290,7 @@
   cardType: production
   prompt: Goodbye!
   answer: Arrivederci!
-  acceptedAnswers: [ArrivederLa!]
+  acceptedAnswers: ["ArrivederLa!", "Arrivederci", "ArrivederLa"]
   hint: (polite, neutral)
   lemma: arrivederci
   target: Arrivederci!
@@ -357,7 +381,7 @@
   cardType: production
   prompt: What time is it?
   answer: che ore sono?
-  acceptedAnswers: ["Che ora è?"]
+  acceptedAnswers: ["Che ora è?", "che ore sono", "Che ora è"]
   lemma: che ore sono
   target: che ore sono?
   sentence: Scusa, che ore sono?
@@ -372,6 +396,7 @@
   cardType: recognition
   prompt: Aiuto!
   answer: Help!
+  acceptedAnswers: ["Help"]
   lemma: aiuto
   target: Aiuto!
   sentence: Aiuto! C'è un ladro in casa!
@@ -401,6 +426,7 @@
   cardType: recognition
   prompt: buonanotte!
   answer: Good night!
+  acceptedAnswers: ["Good night"]
   lemma: buonanotte
   target: buonanotte!
   sentence: Vado a letto, buonanotte!
@@ -415,7 +441,7 @@
   cardType: production
   prompt: See you tomorrow!
   answer: a domani!
-  acceptedAnswers: [Ci vediamo domani!]
+  acceptedAnswers: ["Ci vediamo domani!", "a domani", "Ci vediamo domani"]
   lemma: a domani
   target: a domani!
   sentence: Ciao Luca, a domani!
@@ -613,7 +639,6 @@
   prompt: ha
   answer: he has
   acceptedAnswers: [she has, has, you have]
-  lemma: ha
   target: ha
   sentence: Luca ha due sorelle.
   sentenceTranslation: Luca has two sisters.
@@ -862,7 +887,6 @@
   prompt: sei
   answer: you are
   hint: (verb, informal)
-  lemma: sei
   target: sei
   sentence: Tu sei molto simpatico.
   sentenceTranslation: You are very nice.
@@ -1747,7 +1771,7 @@
   cardType: recognition
   prompt: solo
   answer: only
-  acceptedAnswers: [just]
+  acceptedAnswers: ["just", "alone", "by oneself"]
   lemma: solo
   target: solo
   sentence: Ho solo cinque euro.
@@ -2662,7 +2686,7 @@
   cardType: production
   prompt: Watch out!
   answer: Attenzione!
-  acceptedAnswers: [Attento!, Attenta!]
+  acceptedAnswers: ["Attento!", "Attenta!", "Attenzione", "Attento", "Attenta"]
   lemma: attenzione
   target: Attenzione!
   sentence: Attenzione! Il pavimento è bagnato.
@@ -3573,7 +3597,8 @@
   cardType: recognition
   prompt: Che bello!
   answer: How lovely!
-  acceptedAnswers: [How nice!, Great!, How beautiful!]
+  acceptedAnswers:
+    ["How nice!", "Great!", "How beautiful!", "How lovely", "How nice", "Great", "How beautiful"]
   lemma: che bello
   target: Che bello!
   sentence: Che bello! Andiamo in vacanza!
@@ -4316,6 +4341,7 @@
   cardType: recognition
   prompt: Buon compleanno!
   answer: Happy birthday!
+  acceptedAnswers: ["Happy birthday"]
   lemma: buon compleanno
   target: Buon compleanno!
   sentence: Buon compleanno! Quanti anni hai?

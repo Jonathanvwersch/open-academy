@@ -214,9 +214,7 @@
   sentence: हम कल आगरा जाएँगे।
   sentenceTranslation: We will go to Agra tomorrow.
   reading: ham kal āgrā jāẽge.
-  acceptedAnswers:
-    - जाएंगे
-    - जायेंगे
+  acceptedAnswers: ["जाएंगे", "जायेंगे", "जाएँगी", "जाएंगी", "जायेंगी"]
   hint: (will go, we)
   explanation: Future endings are -ऊँगा, -एगा, -ओगे and -एँगे.
   grammarTags:
@@ -3824,9 +3822,15 @@
   sentenceTranslation: As soon as he came, it rained.
   reading: vaise hī
   acceptedAnswers:
-    - right then
-    - at that very moment
-    - in the same way
+    [
+      "right then",
+      "at that very moment",
+      "in the same way",
+      "without any particular reason",
+      "for no particular reason",
+      "for no reason",
+      "just like that",
+    ]
   explanation: It pairs with जैसे ही to link two events that happen together.
   grammarTags:
     - conjunction
@@ -5419,8 +5423,7 @@
   sentence: हम कल सुबह निकलेंगे।
   sentenceTranslation: We will set off tomorrow morning.
   reading: niklẽge
-  acceptedAnswers:
-    - रवाना होंगे
+  acceptedAnswers: ["रवाना होंगे", "निकलेंगी", "रवाना होंगी"]
   hint: (leave a place)
   explanation: निकलना stresses leaving the starting place.
   grammarTags:
@@ -6174,8 +6177,7 @@
   sentenceTranslation: When will we meet again, mate?
   reading: phir kab milẽge
   acceptedAnswers:
-    - हम फिर कब मिलेंगे
-    - दोबारा कब मिलेंगे
+    ["हम फिर कब मिलेंगे", "दोबारा कब मिलेंगे", "फिर कब मिलेंगी", "हम फिर कब मिलेंगी", "दोबारा कब मिलेंगी"]
   explanation: यार is a very casual word for friend.
   grammarTags:
     - phrase

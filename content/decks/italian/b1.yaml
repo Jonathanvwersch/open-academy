@@ -304,7 +304,7 @@
   cardType: recognition
   prompt: Magari!
   answer: I wish!
-  acceptedAnswers: [If only!, Maybe!]
+  acceptedAnswers: ["If only!", "Maybe!", "I wish", "If only", "Maybe"]
   lemma: magari
   target: Magari!
   sentence: Magari! Mi piacerebbe tantissimo.
@@ -409,7 +409,7 @@
   cardType: recognition
   prompt: Ce l'ho fatta!
   answer: I made it!
-  acceptedAnswers: [I did it!]
+  acceptedAnswers: ["I did it!", "I made it", "I did it"]
   lemma: farcela
   target: Ce l'ho fatta!
   sentence: Ce l'ho fatta! Ho passato l'esame!
@@ -476,7 +476,7 @@
   target: semplicemente
   sentence: Non è pigro, è semplicemente stanco.
   sentenceTranslation: He's not lazy, he's simply tired.
-  explanation: Adjectives in e add mente directly.
+  explanation: "Add -mente to semplice to form semplicemente."
   grammarTags: [adverb]
 
 - id: italian-b1-033
@@ -611,7 +611,7 @@
   target: era già partito
   sentence: Quando siamo arrivati, il treno era già partito.
   sentenceTranslation: When we arrived, the train had already left.
-  explanation: Movement verbs use essere, here in the imperfetto.
+  explanation: "Partire takes essere. Here era is the imperfect form of the auxiliary in the trapassato prossimo."
   grammarTags: [verb, pluperfect]
 
 - id: italian-b1-042
@@ -847,7 +847,14 @@
   cardType: recognition
   prompt: Quanto fa in tutto?
   answer: How much is it altogether?
-  acceptedAnswers: ["How much is it in total?", "What's the total?"]
+  acceptedAnswers:
+    [
+      "How much is it in total?",
+      "What's the total?",
+      "How much is it altogether",
+      "How much is it in total",
+      "What's the total",
+    ]
   lemma: quanto fa
   target: Quanto fa in tutto?
   sentence: Quanto fa in tutto? Pago con la carta.
@@ -980,7 +987,7 @@
   cardType: recognition
   prompt: Quanto tempo!
   answer: Long time no see!
-  acceptedAnswers: [It's been ages!]
+  acceptedAnswers: ["It's been ages!", "Long time no see", "It's been ages"]
   lemma: quanto tempo
   target: Quanto tempo!
   sentence: Quanto tempo! Come te la passi?
@@ -1295,6 +1302,7 @@
   cardType: production
   prompt: the blood pressure
   answer: la pressione
+  acceptedAnswers: ["la pressione sanguigna"]
   lemma: la pressione
   target: la pressione
   sentence: Ho la pressione alta.
@@ -2318,7 +2326,8 @@
   cardType: recognition
   prompt: Hai cambiato idea?
   answer: Have you changed your mind?
-  acceptedAnswers: ["Did you change your mind?"]
+  acceptedAnswers:
+    ["Did you change your mind?", "Have you changed your mind", "Did you change your mind"]
   hint: (informal)
   lemma: cambiare idea
   target: Hai cambiato idea?
@@ -2638,7 +2647,7 @@
   target: vivrei
   sentence: Se potessi, vivrei in Sardegna.
   sentenceTranslation: If I could, I would live in Sardinia.
-  explanation: Never put the conditional right after se.
+  explanation: "In this hypothetical sentence, use the imperfect subjunctive in the se clause and the conditional in the result."
   grammarTags: [verb, conditional]
 
 - id: italian-b1-177
@@ -2648,7 +2657,14 @@
   cardType: recognition
   prompt: Mi prendi in giro?
   answer: Are you making fun of me?
-  acceptedAnswers: ["Are you kidding me?", "Are you teasing me?"]
+  acceptedAnswers:
+    [
+      "Are you kidding me?",
+      "Are you teasing me?",
+      "Are you making fun of me",
+      "Are you kidding me",
+      "Are you teasing me",
+    ]
   hint: (informal)
   lemma: prendere in giro
   target: Mi prendi in giro?
@@ -3416,7 +3432,14 @@
   cardType: recognition
   prompt: Cosa ci consiglia?
   answer: What do you recommend?
-  acceptedAnswers: ["What would you recommend?", "What do you recommend to us?"]
+  acceptedAnswers:
+    [
+      "What would you recommend?",
+      "What do you recommend to us?",
+      "What do you recommend",
+      "What would you recommend",
+      "What do you recommend to us",
+    ]
   hint: (formal)
   lemma: consigliare
   target: Cosa ci consiglia?
@@ -3524,6 +3547,7 @@
   cardType: recognition
   prompt: Buon appetito!
   answer: Enjoy your meal!
+  acceptedAnswers: ["Enjoy your meal"]
   lemma: buon appetito
   target: Buon appetito!
   sentence: Buon appetito! La pasta è servita.
@@ -3614,6 +3638,7 @@
   cardType: recognition
   prompt: Congratulazioni!
   answer: Congratulations!
+  acceptedAnswers: ["Congratulations"]
   lemma: congratulazioni
   target: Congratulazioni!
   sentence: Congratulazioni! Quando nasce il bambino?

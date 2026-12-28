@@ -123,10 +123,19 @@
   lemma: 괜찮다
   target: 괜찮아요
   acceptedAnswers:
-    - I'm okay
-    - It's fine
-    - I'm fine
-    - No problem
+    [
+      "I'm okay",
+      "It's fine",
+      "I'm fine",
+      "No problem",
+      "No thank you",
+      "No, thank you",
+      "No, thank you.",
+      "No thanks",
+      "No, thanks",
+      "I am okay",
+      "It is okay",
+    ]
   reading: gwaenchanayo
   grammarTags:
     - adjective
@@ -3693,9 +3702,7 @@
   target: 바빠요
   sentence: 이번 주는 일이 많아서 바빠요.
   sentenceTranslation: I am busy this week because I have a lot of work.
-  acceptedAnswers:
-    - busy
-    - am busy
+  acceptedAnswers: ["busy", "am busy", "I am busy", "I'm busy", "I am busy.", "I'm busy."]
   reading: bappayo
   grammarTags:
     - adjective
@@ -4568,9 +4575,7 @@
   target: 피곤해요
   sentence: 어제 늦게 자서 오늘 피곤해요.
   sentenceTranslation: I am tired today because I went to bed late.
-  acceptedAnswers:
-    - tired
-    - is tired
+  acceptedAnswers: ["tired", "is tired", "I am tired", "I'm tired", "I am tired.", "I'm tired."]
   reading: pigonhaeyo
   grammarTags:
     - adjective

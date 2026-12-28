@@ -293,7 +293,7 @@
   cardType: recognition
   prompt: j'ai oublié
   answer: I forgot
-  explanation: Passé composé is avoir in the present plus the past participle.
+  explanation: "Oublier forms the passé composé with the present tense of avoir and the past participle oublié."
   lemma: oublier
   target: j'ai oublié
   sentence: J'ai oublié mon parapluie au bureau.
@@ -1566,8 +1566,6 @@
   target: Comme
   sentence: Comme il pleut, on reste à la maison.
   sentenceTranslation: As it's raining, we're staying home.
-  acceptedAnswers:
-    - puisque
   hint: (as, since)
   grammarTags:
     - conjunction
@@ -6375,8 +6373,7 @@
   target: s'est rencontrés
   sentence: On s'est rencontrés à une fête.
   sentenceTranslation: We met at a party.
-  acceptedAnswers:
-    - s'est connus
+  acceptedAnswers: ["s'est connus", "s'est rencontrées", "s'est connues"]
   hint: (met, on form)
   grammarTags:
     - verb

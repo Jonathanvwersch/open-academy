@@ -548,6 +548,7 @@
   target: embora
   prompt: Ele foi trabalhar, ___ estivesse doente.
   answer: embora
+  acceptedAnswers: ["ainda que"]
   hint: (although)
   sentence: Ele foi trabalhar, embora estivesse doente.
   sentenceTranslation: He went to work, although he was sick.
@@ -865,6 +866,7 @@
   target: portanto
   prompt: O voo foi cancelado, ___ vamos ficar mais um dia.
   answer: portanto
+  acceptedAnswers: ["por isso"]
   hint: (therefore)
   sentence: O voo foi cancelado, portanto vamos ficar mais um dia.
   sentenceTranslation: The flight was canceled, therefore we'll stay one more day.
@@ -2807,7 +2809,7 @@
   hint: (noticed)
   sentence: Eu só percebi o erro no dia seguinte.
   sentenceTranslation: I only noticed the mistake the next day.
-  explanation: In Brazil it means notice, not understand.
+  explanation: "Here perceber means to notice a mistake. In other contexts it can mean to understand."
   grammarTags: [verb, preterite, first-person-singular]
 
 - id: brazilian-portuguese-b1-188

@@ -2982,8 +2982,6 @@
   target: habitué
   sentence: Je suis habitué à travailler seul.
   sentenceTranslation: I'm used to working alone.
-  acceptedAnswers:
-    - habituée
   hint: (used to, accustomed)
   grammarTags:
     - adjective
@@ -4474,8 +4472,7 @@
   target: chargé
   sentence: Je suis chargé du budget cette année.
   sentenceTranslation: I'm in charge of the budget this year.
-  acceptedAnswers:
-    - responsable
+  acceptedAnswers: ["responsable", "chargée"]
   hint: (in charge of)
   grammarTags:
     - adjective
@@ -6134,7 +6131,7 @@
   cardType: cloze
   prompt: J'___ de travailler à Berlin.
   answer: ai eu l'occasion
-  explanation: A chance to do something is une occasion, not une chance.
+  explanation: "Avoir l’occasion de means to have the opportunity to. Avoir la chance de emphasizes good fortune."
   lemma: avoir l'occasion
   target: ai eu l'occasion
   sentence: J'ai eu l'occasion de travailler à Berlin.
@@ -6506,8 +6503,7 @@
   target: censé
   sentence: Je suis censé finir ce rapport ce soir.
   sentenceTranslation: I'm supposed to finish this report tonight.
-  acceptedAnswers:
-    - supposé
+  acceptedAnswers: ["supposé", "censée", "supposée"]
   hint: (supposed to)
   grammarTags:
     - adjective
