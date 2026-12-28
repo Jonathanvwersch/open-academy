@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterEach, expect, test } from 'vitest';
 import { stringify } from 'yaml';
 import { repositoryPath } from '../paths.js';
-import { loadDecks } from './decks.js';
+import { lazyDecks, loadDecks } from './decks.js';
 
 const fixture = repositoryPath('apps/api/tests/fixtures');
 const roots: string[] = [];
@@ -211,4 +211,15 @@ test('Brazilian usage of estou a is allowed and sentence vocabulary is checked',
   expect(() =>
     loadExample([{ ...windowCard, sentence: 'Vou de comboio para casa.' }], deck),
   ).toThrow(/comboio/);
+});
+
+test('the catalog is loaded once on first access, including an empty catalog', () => {
+  let calls = 0;
+  const catalog = lazyDecks(() => {
+    calls++;
+    return [];
+  });
+  expect(calls).toBe(0);
+  expect(catalog()).toBe(catalog());
+  expect(calls).toBe(1);
 });

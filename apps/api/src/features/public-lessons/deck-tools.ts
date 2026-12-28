@@ -1,6 +1,8 @@
+import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
+import type { CatalogDeck } from '../../content/decks.js';
 import { idempotentWrite, read } from '../mcp-tool-annotations.js';
-import { deckId, startDeck } from './decks.js';
+import { catalogListing, deckId, deckOutputs, startDeck } from './decks.js';
 import type { StudyAccess } from './study-activity.js';
 import type { studyTool } from './study-tool-registry.js';
 export function registerDeckTools(tool: ReturnType<typeof studyTool>, access: StudyAccess) {
@@ -29,5 +31,27 @@ export function registerDeckTools(tool: ReturnType<typeof studyTool>, access: St
     z.strictObject({ deckId }),
     read,
     async (_, { deckId }) => decks?.exportAnki(deckId) ?? unavailable,
+  );
+}
+
+export function registerPublicDecks(server: McpServer, catalog: () => CatalogDeck[]) {
+  server.registerTool(
+    'list_decks',
+    {
+      title: 'List flashcard decks',
+      description:
+        'Use when browsing public flashcards. Returns available decks, levels and card counts. Do not use when checking personal progress.',
+      inputSchema: z.strictObject({}),
+      outputSchema: deckOutputs.list_decks,
+      annotations: read,
+      _meta: { securitySchemes: [{ type: 'noauth' }] },
+    },
+    async () => {
+      const result = { decks: catalogListing(catalog()) };
+      return {
+        content: [{ type: 'text', text: JSON.stringify(result) }],
+        structuredContent: result,
+      };
+    },
   );
 }

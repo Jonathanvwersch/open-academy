@@ -76,9 +76,9 @@ export function hasOneBlank(prompt: string) {
   return blanks?.length === 1 && blanks[0] === '___';
 }
 
-function leaks(prompt: string, answer: string) {
-  const value = key(answer);
-  const stem = key(prompt);
+export function leaks(prompt: string, answer: string, normalize = key) {
+  const value = normalize(answer);
+  const stem = normalize(prompt);
   if (!stem.includes(value)) return false;
   // A short answer such as "he" must not match inside "where".
   if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(value)) return true;
@@ -156,3 +156,10 @@ export function loadDecks(directory?: string): CatalogDeck[] {
       return { ...info, cards };
     });
 }
+
+export function lazyDecks(load: () => CatalogDeck[] = loadDecks) {
+  let catalog: CatalogDeck[] | undefined;
+  return () => (catalog ??= load());
+}
+
+export const defaultDecks = lazyDecks();

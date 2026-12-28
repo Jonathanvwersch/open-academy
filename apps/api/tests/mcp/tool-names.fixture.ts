@@ -80,6 +80,7 @@ export const legacyStudyToolNames = [
 export const publicToolNames = [
   'get_started',
   'list_courses',
+  'list_decks',
   'list_lessons',
   'read_course_authoring_guide',
   'read_lesson',

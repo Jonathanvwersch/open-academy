@@ -6,7 +6,7 @@ import { loadDecks } from '../../src/content/decks.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { reviewItems } from '../../src/db/review-item-schema.js';
-import { quizItems, quizRuns, reviewCards, users } from '../../src/db/schema.js';
+import { quizItems, quizRuns, users } from '../../src/db/schema.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
@@ -44,6 +44,12 @@ test('empty catalogs and signed-in boundaries', async () => {
     expect((await call(client, 'save_review_items', { deckTitle: 'Mine', items })).isError).toBe(
       true,
     );
+    for (const extra of [{ reading: 'hi' }, { level: 'A1' }, { cardType: 'recognition' }]) {
+      const result = await call(client, 'save_review_items', {
+        items: [{ ...items[0], ...extra }],
+      });
+      expect(JSON.stringify(result.content)).toContain('Sign in to use decks or save tagged cards');
+    }
     for (const tool of ['start_deck', 'export_deck_anki']) {
       expect(JSON.stringify(await call(client, tool, { deckId }))).toContain('Sign in');
     }
@@ -59,6 +65,12 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
   try {
     const list = async () => (await data(client, 'list_decks')).decks;
     expect(await list()).toMatchObject([{ deckId, variant: 'en-US', total: 18, started: false }]);
+    expect(JSON.stringify(await call(client, 'get_next_activity', { deckId }))).toContain(
+      'start_deck',
+    );
+    expect(
+      JSON.stringify(await call(client, 'get_next_activity', { deckId: 'klingon-999' })),
+    ).toContain('Choose a deck from list_decks');
     const start = () =>
       data(client, 'start_deck', { deckId, startLevel: 'A2', situation: 'travel' });
     const [first, retry] = await Promise.all([start(), start()]);
@@ -106,7 +118,7 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
         '"heer"',
         '"Here is the right stop."',
         '"This is the right stop."',
-        'level::A2 situation::travel type::cloze source::catalog',
+        'level::A2 situation::travel type::cloze source::catalog grammar::adverb',
         'Cloze',
       ].join('\t'),
     );
@@ -118,7 +130,7 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
       const turn = await next({ deckId, level: 'A2', situation: 'travel' });
       expect(turn.question.prompt).toContain('A2');
       if (i === 9) expect(await list()).toMatchObject([{ unlocked: 11, mastered: 9 }]);
-      const alternative = turn.question.prompt.includes('(place)');
+      const alternative = turn.question.hint === '(place)';
       if (alternative) expect(JSON.stringify(turn)).not.toContain('Right here');
       const grade = await data(client, 'submit_answer', {
         target: turn.target,
@@ -127,9 +139,9 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
       expect(grade.correct).toBe(1);
     }
     expect(await list()).toMatchObject([
-      { due: 3, currentLevel: 'B1', mastered: 10, total: 14, unlocked: 14 },
+      { due: 4, currentLevel: 'B1', mastered: 10, total: 14, unlocked: 14 },
     ]);
-    expect((await next({ deckId })).question.prompt).toContain('B1');
+    expect((await next({ deckId, level: 'B1' })).question.prompt).toContain('B1');
   } finally {
     await client.close();
     await other.close();
@@ -152,7 +164,7 @@ test('custom decks reuse titles, isolate receipts and export only owned cards', 
       await data(client, 'save_review_items', { deckTitle: 'my phrases', items }),
     ).toMatchObject(ref);
     expect((await data(client, 'list_decks')).decks).toMatchObject([
-      { ...ref, total: 2, due: 0, source: 'custom' },
+      { ...ref, total: 2, due: 2, source: 'custom' },
     ]);
     expect((await call(other, 'export_deck_anki', ref)).isError).toBe(true);
     expect((await call(other, 'save_review_items', { ...ref, items })).isError).toBe(true);
@@ -202,17 +214,41 @@ test('custom cards persist details for grading and safe Anki export', async () =
         '"win dow"',
         '"Please open the window."',
         '"Abra a janela, por favor."',
-        'level::A1 situation::daily-routine type::cloze source::custom',
+        'level::A1 situation::daily-routine type::cloze source::custom grammar::noun',
         'Cloze',
       ].join('\t'),
     ]);
-    await db.update(reviewCards).set({ dueAt: new Date() }).where(eq(reviewCards.id, saved.cardId));
     const turn = await data(client, 'get_next_activity', { deckId });
-    expect(turn.question.prompt).toBe('Open ___ (noun)');
+    expect(turn.question).toEqual({
+      id: turn.target.exerciseId,
+      type: 'text',
+      prompt: 'Open ___ (noun)',
+      hint: card.hint,
+      reading: card.reading,
+      cardType: card.cardType,
+    });
+    expect(await data(client, 'get_next_activity', { deckId, reviewNow: true })).toEqual(turn);
+    const { sessionId, activityId, exerciseId } = turn.target;
+    expect(await data(client, 'get_review_status', { sessionId, activityId })).toEqual({
+      reviewStatus: turn,
+    });
+    const args = { activityId, exerciseId, mode: 'review', stuck: true };
+    const hint = await data(client, 'get_practice_hint', args);
+    expect(hint).toMatchObject({ text: card.hint, reading: card.reading, revealedSolution: false });
+    expect(JSON.stringify(hint)).not.toContain('window');
+    expect((await call(client, 'get_practice_hint', { ...args, stuck: false })).isError).toBe(true);
     expect(JSON.stringify(turn)).not.toContain('window');
     expect(
-      await data(client, 'submit_answer', { target: turn.target, answer: 'A WINDOW' }),
-    ).toMatchObject({ correct: 1, correctAnswer: 'the window' });
+      await data(client, 'submit_answer', { target: turn.target, answer: ' A  WÍNDOW！' }),
+    ).toMatchObject({
+      correct: 1,
+      correctAnswer: 'the window',
+      reading: card.reading,
+      sentence: card.sentence,
+      sentenceTranslation: card.sentenceTranslation,
+      explanation: card.explanation,
+    });
+    expect((await call(client, 'get_practice_hint', args)).isError).toBe(true);
   } finally {
     await client.close();
   }
@@ -336,5 +372,57 @@ test('racing selections report the winner and reject conflicting retries', async
     ]);
   } finally {
     await client.close();
+  }
+});
+
+test('recall grades variants and withholds answers and example readings from clues', async () => {
+  const app = server([]);
+  const client = await signed(app);
+  const other = await signed(app);
+  try {
+    const cases = [
+      ['no', 'No.', 1],
+      ['где туалет?', 'где туалет', 1],
+      ['a commencé', 'a commence', 1],
+      ['I cannot go', 'I can’t go!', 1],
+      ['لَا', 'لا', 1],
+      ['help', 'helped', 0],
+      ['お願いします', 'onegai shimasu', 1],
+    ] as const;
+    for (const [answer, submitted, correct] of cases) {
+      const reading =
+        answer === 'お願いします' ? 'おねがい します (Onegai shimasu) | full example' : undefined;
+      const { deckId, dueAt } = await data(client, 'save_review_items', {
+        deckTitle: answer,
+        items: [
+          {
+            prompt: 'Translate',
+            answer,
+            reading,
+            acceptedAnswers: reading ? ['onegai shimasu'] : undefined,
+          },
+        ],
+      });
+      expect(Date.parse(dueAt)).toBeLessThanOrEqual(Date.now());
+      const { target, question } = await data(client, 'get_next_activity', { deckId });
+      expect(question.reading).toBeUndefined();
+      const { activityId, exerciseId } = target;
+      const args = { activityId, exerciseId, mode: 'review', stuck: true };
+      const hint = await data(client, 'get_practice_hint', args);
+      expect(hint).toMatchObject({
+        guidance: expect.stringContaining('dontRemember'),
+        revealedSolution: false,
+      });
+      expect(hint.reading).toBeUndefined();
+      expect((await call(other, 'get_practice_hint', args)).isError).toBe(true);
+      expect(await data(client, 'submit_answer', { target, answer: submitted })).toMatchObject({
+        correct,
+        ...(reading ? { reading } : {}),
+        graded_by: 'exact',
+      });
+    }
+  } finally {
+    await client.close();
+    await other.close();
   }
 });
