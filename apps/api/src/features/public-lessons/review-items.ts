@@ -19,10 +19,10 @@ import {
 import type { Database } from '../../db/client.js';
 import type { DrizzleConnection } from '../../db/learner-core-store.js';
 import { drizzleLearnerStore } from '../../db/learner-store.js';
-import { reviewItemReceipts, reviewItems } from '../../db/review-item-schema.js';
+import { reviewItemReceipts, reviewItems, userDecks } from '../../db/review-item-schema.js';
 import { diagnosticRuns, reviewCards, reviewLogs } from '../../db/schema.js';
 import { enqueue, filters, learnerDecks, missingDeck, signIn } from './decks.js';
-import { clues, recallKey } from './recall-answer.js';
+import { clues, gradesCorrectly } from './recall-answer.js';
 import { cardReply } from './tutoring.js';
 
 const field = (max: number) => z.string().trim().min(1).max(max);
@@ -69,7 +69,11 @@ type ExerciseTarget = {
   expectedAttempt: number;
   mode: string;
 };
-type Row = { card: typeof reviewCards.$inferSelect; item: typeof reviewItems.$inferSelect };
+type Row = {
+  catalogId: string | null;
+  card: typeof reviewCards.$inferSelect;
+  item: typeof reviewItems.$inferSelect;
+};
 const title = (row: typeof reviewItems.$inferSelect) => row.topic ?? 'Quick Recall';
 const ok = (body: unknown): EngineResult => ({ status: 200, body });
 const stale: EngineResult = {
@@ -77,8 +81,8 @@ const stale: EngineResult = {
   body: { error: 'This review is no longer due. Refresh the review queue.', staleTarget: true },
 };
 
-function turn({ card, item }: Row) {
-  const { hint, reading } = clues(item);
+function turn({ card, item, catalogId }: Row) {
+  const { hint, reading } = clues(item, catalogId);
   const target = {
     kind: 'exercise',
     mode: 'review',
@@ -138,9 +142,10 @@ export function learnerReviewItems(
   }
   function rows(connection: DrizzleConnection) {
     return connection
-      .select({ card: reviewCards, item: reviewItems })
+      .select({ card: reviewCards, item: reviewItems, catalogId: userDecks.catalogId })
       .from(reviewCards)
-      .innerJoin(reviewItems, eq(reviewItems.cardId, reviewCards.id));
+      .innerJoin(reviewItems, eq(reviewItems.cardId, reviewCards.id))
+      .leftJoin(userDecks, eq(userDecks.id, reviewItems.deckId));
   }
   async function first(
     connection: DrizzleConnection,
@@ -339,7 +344,7 @@ export function learnerReviewItems(
         ),
       );
       if (!row) return stale;
-      const { hint, reading } = clues(row.item);
+      const { hint, reading } = clues(row.item, row.catalogId);
       return ok({
         level: 1,
         text: hint,
@@ -390,15 +395,10 @@ export function learnerReviewItems(
               eq(reviewCards.conceptId, target.exerciseId),
             ),
           )
-          .for('update');
+          .for('update', { of: [reviewCards, reviewItems] });
         if (!row || row.card.reps + 1 !== target.expectedAttempt) return stale;
         const { card, item } = row;
-        const submitted = recallKey(String(answer));
-        const correct =
-          !forgot &&
-          [item.answer, ...(item.acceptedAnswers ?? [])].some(
-            (value) => recallKey(value) === submitted,
-          );
+        const correct = !forgot && gradesCorrectly(item, String(answer), row.catalogId);
         const scheduled = scheduleReviewWithDetails(
           card.fsrs as Card,
           now,

@@ -4,7 +4,23 @@ import type { reviewItems } from '../../db/review-item-schema.js';
 
 export { recallKey };
 
-export function clues(item: typeof reviewItems.$inferInsert) {
+type Item = Omit<typeof reviewItems.$inferInsert, 'cardId' | 'sessionId'>;
+export function gradesCorrectly(
+  item: Pick<Item, 'answer' | 'acceptedAnswers'>,
+  answer: string,
+  deck?: string | null,
+) {
+  const submitted = recallKey(answer, deck);
+  return (
+    /[\p{L}\p{N}]/u.test(submitted) &&
+    [item.answer, ...(item.acceptedAnswers ?? [])].some(
+      (value) => recallKey(value, deck) === submitted,
+    )
+  );
+}
+export function clues(item: Item, deck?: string | null) {
+  const normalize = (value: string) => recallKey(value, deck);
+
   const hidden = [
     item.answer,
     ...(item.acceptedAnswers ?? []),
@@ -13,14 +29,14 @@ export function clues(item: typeof reviewItems.$inferInsert) {
   ];
   function safe(value?: string | null) {
     if (!value) return;
-    if (!hidden.some((answer) => answer && leaks(value, answer, recallKey))) return value;
+    if (!hidden.some((answer) => answer && leaks(value, answer, normalize))) return value;
   }
   // A transliteration can spell out a missing answer without matching its script.
-  // Only recognition prompts show the word being read. Omit the example after |.
+  // Only recognition prompts show the word being read. Omit appended examples.
   const readsPrompt =
     item.cardType === 'recognition' && !!item.target && leaks(item.prompt, item.target);
   return {
     hint: safe(item.hint),
-    reading: readsPrompt ? safe(item.reading?.split('|', 1)[0].trim()) : undefined,
+    reading: readsPrompt ? safe(item.reading?.split(/\|| · /u, 1)[0].trim()) : undefined,
   };
 }

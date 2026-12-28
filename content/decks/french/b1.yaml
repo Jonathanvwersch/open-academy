@@ -2617,16 +2617,15 @@
   level: B1
   frequencyRank: 149
   situation: travel
-  cardType: recognition
-  prompt: un détour
-  answer: a detour
+  cardType: production
+  prompt: a roundabout route
+  answer: un détour
   explanation: Valoir le détour is a set phrase for places worth visiting.
   lemma: détour
   target: un détour
   sentence: Ce village vaut vraiment un détour.
   sentenceTranslation: This village is really worth a detour.
-  acceptedAnswers:
-    - detour
+  acceptedAnswers: ["détour"]
   grammarTags:
     - noun
     - masculine
@@ -4473,7 +4472,7 @@
   sentence: Je suis chargé du budget cette année.
   sentenceTranslation: I'm in charge of the budget this year.
   acceptedAnswers: ["responsable", "chargée"]
-  hint: (in charge of)
+  hint: (responsible for)
   grammarTags:
     - adjective
     - masculine
@@ -4887,24 +4886,15 @@
   level: B1
   frequencyRank: 277
   situation: travel
-  cardType: recognition
-  prompt: le gîte
-  answer: the holiday cottage
+  cardType: production
+  prompt: the holiday cottage
+  answer: le gîte
   explanation: A self-catering rental in the countryside.
   lemma: gîte
   target: le gîte
   sentence: Le gîte a une vue sur la vallée.
   sentenceTranslation: The holiday cottage has a view of the valley.
-  acceptedAnswers:
-    - the cottage
-    - the holiday rental
-    - the gite
-    - holiday cottage
-    - cottage
-    - holiday rental
-    - gite
-    - the vacation rental
-    - vacation rental
+  acceptedAnswers: ["gîte"]
   grammarTags:
     - noun
     - masculine

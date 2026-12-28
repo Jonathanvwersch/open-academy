@@ -4792,18 +4792,15 @@
   level: A1
   frequencyRank: 275
   situation: daily-routine
-  cardType: recognition
-  prompt: la televisión
-  answer: the television
+  cardType: production
+  prompt: the TV set
+  answer: la televisión
   explanation: Often shortened to la tele.
   lemma: televisión
   target: la televisión
   sentence: La televisión está en la sala.
   sentenceTranslation: The television is in the living room.
-  acceptedAnswers:
-    - television
-    - the TV
-    - TV
+  acceptedAnswers: ["televisión", "la tele", "tele"]
   grammarTags:
     - noun
     - feminine

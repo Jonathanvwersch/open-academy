@@ -1156,16 +1156,14 @@
   level: A1
   frequencyRank: 76
   situation: food-dining
-  cardType: recognition
-  prompt: phở
-  answer: pho
+  cardType: production
+  prompt: Vietnamese rice noodle soup
+  answer: phở
   explanation: Dipping tone. Usually a breakfast dish.
   lemma: phở
   target: phở
   sentence: Sáng nay tôi ăn phở bò.
   sentenceTranslation: This morning I ate beef pho.
-  acceptedAnswers:
-    - noodle soup
   grammarTags:
     - noun
 - id: vietnamese-a1-077
@@ -2707,13 +2705,13 @@
   frequencyRank: 178
   situation: connectors
   cardType: cloze
-  prompt: Tôi ___ đến Đà Nẵng.
+  prompt: Tôi ___ đến Hà Nội.
   answer: đã
   explanation: Optional when context already shows the past.
   lemma: đã
   target: đã
-  sentence: Tôi đã đến Đà Nẵng.
-  sentenceTranslation: I went to Da Nang.
+  sentence: Tôi đã đến Hà Nội.
+  sentenceTranslation: I went to Hanoi.
   hint: (already did, past tense marker)
   grammarTags:
     - particle
@@ -3966,7 +3964,7 @@
   frequencyRank: 261
   situation: shopping
   cardType: production
-  prompt: Vietnamese dong (currency)
+  prompt: the currency of Vietnam
   answer: đồng
   explanation: Written with the symbol đ after the number.
   lemma: đồng

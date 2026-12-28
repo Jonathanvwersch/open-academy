@@ -38,46 +38,14 @@
   situation: health-help
   cardType: recognition
   prompt: I don't understand.
-  answer: "I do not understand"
+  answer: I don't get it
   acceptedAnswers:
     [
-      "I do not understand.",
       "I do not know what that means",
-      "I do not know what that means.",
-      "I don't know what that means",
-      "I don't know what that means.",
-      "I don’t know what that means",
-      "I don’t know what that means.",
-      "I don't get it",
-      "I don't get it.",
-      "I do not get it",
-      "I do not get it.",
-      "I don’t get it",
-      "I don’t get it.",
-      "that is unclear to me",
-      "that is unclear to me.",
-      "that's unclear to me",
-      "that's unclear to me.",
-      "that’s unclear to me",
-      "that’s unclear to me.",
+      "That is unclear to me",
       "I cannot understand",
-      "I cannot understand.",
-      "I can't understand",
-      "I can't understand.",
-      "I can’t understand",
-      "I can’t understand.",
-      "I'm confused",
-      "I'm confused.",
       "I am confused",
-      "I am confused.",
-      "I’m confused",
-      "I’m confused.",
-      "the meaning is not clear to me",
-      "the meaning is not clear to me.",
-      "the meaning isn't clear to me",
-      "the meaning isn't clear to me.",
-      "the meaning isn’t clear to me",
-      "the meaning isn’t clear to me.",
+      "The meaning is not clear to me",
     ]
   explanation: Use it when the words or the idea are not clear.
   lemma: I don't understand
@@ -108,26 +76,7 @@
   cardType: recognition
   prompt: I don't know.
   answer: "I have no idea"
-  acceptedAnswers:
-    [
-      "I have no idea.",
-      "I do not know",
-      "I do not know.",
-      "I'm not sure",
-      "I'm not sure.",
-      "I am not sure",
-      "I am not sure.",
-      "I’m not sure",
-      "I’m not sure.",
-      "I don't have the answer",
-      "I don't have the answer.",
-      "I do not have the answer",
-      "I do not have the answer.",
-      "I don’t have the answer",
-      "I don’t have the answer.",
-      "no idea",
-      "no idea.",
-    ]
+  acceptedAnswers: ["I'm not sure", "I don't have the answer", "No idea"]
   explanation: In fast speech it often sounds like I dunno.
   lemma: I don't know
   target: I don't know
@@ -469,35 +418,7 @@
   target: where is the bathroom
   sentence: Hi, where is the bathroom?
   sentenceTranslation: I need to find the restroom.
-  acceptedAnswers:
-    [
-      "Where's the restroom",
-      "Where's the restroom.",
-      "where is the restroom",
-      "where is the restroom.",
-      "where is the restroom?",
-      "Where’s the restroom",
-      "Where’s the restroom.",
-      "Where’s the restroom?",
-      "Where is the toilet",
-      "Where is the toilet.",
-      "Where is the toilet?",
-      "where's the toilet",
-      "where's the toilet.",
-      "where's the toilet?",
-      "where’s the toilet",
-      "where’s the toilet.",
-      "where’s the toilet?",
-      "Where's the bathroom",
-      "Where's the bathroom.",
-      "Where's the bathroom?",
-      "Where’s the bathroom",
-      "Where’s the bathroom.",
-      "Where’s the bathroom?",
-      "I need the room with the toilet",
-      "I need the room with the toilet.",
-      "I need the room with the toilet?",
-    ]
+  acceptedAnswers: ["Where is the toilet?", "I need the room with the toilet"]
   grammarTags:
     - phrase
 - id: english-a1-020
