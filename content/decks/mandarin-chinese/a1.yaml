@@ -1,0 +1,5017 @@
+- id: mandarin-chinese-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: 你好
+  answer: hello
+  lemma: 你好
+  target: 你好
+  sentence: 你好，我是新来的学生。
+  sentenceTranslation: Hello, I am the new student.
+  explanation: Works with anyone at any time of day. Two third tones in a row, so the first is spoken as a rising tone.
+  acceptedAnswers:
+    - hi
+  reading: nǐ hǎo · Nǐ hǎo, wǒ shì xīn lái de xuésheng.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: health-help
+  cardType: recognition
+  prompt: 对不起
+  answer: sorry
+  lemma: 对不起
+  target: 对不起
+  sentence: 对不起，我今天来晚了。
+  sentenceTranslation: Sorry, I came late today.
+  explanation: Used for a real apology. To get attention or squeeze past someone, use 不好意思 or 请问.
+  acceptedAnswers:
+    - I'm sorry
+  reading: duìbuqǐ · Duìbuqǐ, wǒ jīntiān lái wǎn le.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: recognition
+  prompt: 谢谢
+  answer: thank you
+  lemma: 谢谢
+  target: 谢谢
+  sentence: 谢谢你今天来我家。
+  sentenceTranslation: Thank you for coming to my home today.
+  explanation: The second syllable is light and toneless. Add 你 or 您 to thank someone directly.
+  acceptedAnswers:
+    - thanks
+  reading: xièxie · Xièxie nǐ jīntiān lái wǒ jiā.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: travel
+  cardType: production
+  prompt: Where is the restroom?
+  answer: 洗手间在哪儿？
+  lemma: 洗手间在哪儿
+  target: 洗手间在哪儿？
+  sentence: 你好，洗手间在哪儿？
+  sentenceTranslation: Hello, where is the restroom?
+  explanation: Pattern is place plus 在哪儿. Swap in any place to ask where it is.
+  acceptedAnswers:
+    - 洗手间在哪里？
+    - 厕所在哪儿？
+    - 厕所在哪里？
+    - 卫生间在哪儿？
+    - 卫生间在哪里？
+    - 洗手间在哪儿
+    - 洗手间在哪里
+    - 厕所在哪儿
+    - 厕所在哪里
+    - 卫生间在哪儿
+    - 卫生间在哪里
+    - 洗手间在哪儿?
+    - 洗手间在哪里?
+    - 厕所在哪儿?
+    - 厕所在哪里?
+    - 卫生间在哪儿?
+    - 卫生间在哪里?
+  reading: Xǐshǒujiān zài nǎr? · Nǐ hǎo, xǐshǒujiān zài nǎr?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: production
+  prompt: you're welcome
+  answer: 不客气
+  lemma: 不客气
+  target: 不客气
+  sentence: 不客气，我们是好朋友。
+  sentenceTranslation: You're welcome, we are good friends.
+  explanation: The standard reply to 谢谢. Literally it means there is no need to be polite.
+  acceptedAnswers:
+    - 不用谢
+    - 不谢
+    - 别客气
+  reading: bú kèqi · Bú kèqi, wǒmen shì hǎo péngyou.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: shopping
+  cardType: production
+  prompt: How much is it?
+  answer: 多少钱？
+  lemma: 多少钱
+  target: 多少钱？
+  sentence: 请问，这个杯子多少钱？
+  sentenceTranslation: Excuse me, how much is this cup?
+  explanation: Point at the item and say 这个多少钱. It works in any shop.
+  acceptedAnswers:
+    - 这个多少钱？
+    - 多少钱
+    - 这个多少钱
+    - 多少钱?
+    - 这个多少钱?
+  reading: Duōshao qián? · Qǐngwèn, zhège bēizi duōshao qián?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: greetings
+  cardType: recognition
+  prompt: 没关系
+  answer: it doesn't matter
+  lemma: 没关系
+  target: 没关系
+  sentence: 没关系，你可以慢慢说。
+  sentenceTranslation: It's okay, you can take your time speaking.
+  explanation: The usual reply to 对不起. It tells the other person not to worry.
+  acceptedAnswers:
+    - no problem
+    - it's okay
+  reading: méi guānxi · Méi guānxi, nǐ kěyǐ mànmàn shuō.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: health-help
+  cardType: production
+  prompt: I don't understand.
+  answer: 我听不懂。
+  hint: (what I hear)
+  lemma: 我听不懂
+  target: 我听不懂。
+  sentence: 对不起，我听不懂中文。
+  sentenceTranslation: Sorry, I don't understand Chinese.
+  explanation: 听 is listen and 懂 is understand. The 不 in the middle means cannot.
+  acceptedAnswers:
+    - 我听不懂
+    - 听不懂
+    - 我没听懂
+  reading: Wǒ tīng bu dǒng. · Duìbuqǐ, wǒ tīng bu dǒng Zhōngwén.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: greetings
+  cardType: production
+  prompt: goodbye
+  answer: 再见
+  lemma: 再见
+  target: 再见
+  sentence: 老师再见，我们明天见。
+  sentenceTranslation: Goodbye teacher, see you tomorrow.
+  explanation: Literally means to see again. Among friends 拜拜 is also very common.
+  acceptedAnswers:
+    - 拜拜
+  reading: zàijiàn · Lǎoshī zàijiàn, wǒmen míngtiān jiàn.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: health-help
+  cardType: recognition
+  prompt: 请再说一遍
+  answer: please say it again
+  lemma: 请再说一遍
+  target: 请再说一遍
+  sentence: 我没听懂，请再说一遍。
+  sentenceTranslation: I didn't understand, please say it again.
+  explanation: 再 means again for something still to happen. 一遍 is one time from start to finish.
+  acceptedAnswers:
+    - please repeat that
+  reading: qǐng zài shuō yí biàn · Wǒ méi tīngdǒng, qǐng zài shuō yí biàn.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: greetings
+  cardType: recognition
+  prompt: 请问
+  answer: excuse me, may I ask
+  lemma: 请问
+  target: 请问
+  sentence: 请问，洗手间在哪儿？
+  sentenceTranslation: Excuse me, where is the restroom?
+  explanation: Put this before a question to a stranger. It sounds polite and natural.
+  acceptedAnswers:
+    - excuse me
+    - may I ask
+  reading: qǐngwèn · Qǐngwèn, xǐshǒujiān zài nǎr?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: health-help
+  cardType: recognition
+  prompt: 请说慢一点儿
+  answer: please speak a bit slower
+  lemma: 请说慢一点儿
+  target: 请说慢一点儿
+  sentence: 请说慢一点儿，我听不懂。
+  sentenceTranslation: Please speak a bit slower, I don't understand.
+  explanation: An adjective plus 一点儿 asks for a little more of that quality.
+  reading: qǐng shuō màn yìdiǎnr · Qǐng shuō màn yìdiǎnr, wǒ tīng bu dǒng.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: production
+  prompt: My name is ...
+  answer: 我叫……
+  lemma: 我叫
+  target: 我叫……
+  sentence: 你好，我叫小雨，你呢？
+  sentenceTranslation: Hello, my name is Xiaoyu, and you?
+  explanation: 叫 means to be called. Say your name right after it, with no 是.
+  acceptedAnswers:
+    - 我的名字是……
+    - 我叫
+  reading: wǒ jiào…… · Nǐ hǎo, wǒ jiào Xiǎoyǔ, nǐ ne?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: health-help
+  cardType: recognition
+  prompt: 我不知道
+  answer: I don't know
+  lemma: 我不知道
+  target: 我不知道
+  sentence: 对不起，我不知道他在哪儿。
+  sentenceTranslation: Sorry, I don't know where he is.
+  explanation: 知道 is for knowing facts. For knowing a person use 认识.
+  reading: wǒ bù zhīdào · Duìbuqǐ, wǒ bù zhīdào tā zài nǎr.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: recognition
+  prompt: 你叫什么名字
+  answer: what is your name
+  lemma: 你叫什么名字
+  target: 你叫什么名字
+  sentence: 你好，你叫什么名字？
+  sentenceTranslation: Hello, what is your name?
+  explanation: The question word 什么 stays where the answer will go. Chinese does not move it to the front.
+  acceptedAnswers:
+    - what's your name
+  reading: nǐ jiào shénme míngzi · Nǐ hǎo, nǐ jiào shénme míngzi?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: health-help
+  cardType: recognition
+  prompt: 救命
+  answer: help! (in an emergency)
+  lemma: 救命
+  target: 救命
+  sentence: 救命！有人掉到水里了！
+  sentenceTranslation: Help! Someone has fallen into the water!
+  explanation: Only for real danger. For ordinary help say 请帮帮我.
+  acceptedAnswers:
+    - help!
+    - help
+  reading: jiùmìng · Jiùmìng! Yǒu rén diào dào shuǐ lǐ le!
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: greetings
+  cardType: production
+  prompt: How are you?
+  answer: 你好吗？
+  lemma: 你好吗
+  target: 你好吗？
+  sentence: 好久没见，你好吗？
+  sentenceTranslation: Long time no see, how are you?
+  explanation: Adding 吗 turns a statement into a yes or no question. Friends more often ask 最近怎么样.
+  acceptedAnswers:
+    - 你好吗
+    - 你怎么样？
+    - 最近怎么样？
+    - 你怎么样
+    - 最近怎么样
+    - 你好吗?
+    - 你怎么样?
+    - 最近怎么样?
+  reading: Nǐ hǎo ma? · Hǎo jiǔ méi jiàn, nǐ hǎo ma?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: health-help
+  cardType: production
+  prompt: Please help me.
+  answer: 请帮帮我。
+  lemma: 请帮帮我
+  target: 请帮帮我。
+  sentence: 请帮帮我，我的手机不见了。
+  sentenceTranslation: Please help me, my phone is gone.
+  explanation: Doubling the verb 帮 makes the request sound softer.
+  acceptedAnswers:
+    - 请帮帮我
+    - 请帮我
+    - 请帮助我
+    - 帮帮我
+  reading: Qǐng bāngbang wǒ. · Qǐng bāngbang wǒ, wǒ de shǒujī bújiàn le.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: greetings
+  cardType: recognition
+  prompt: 很高兴认识你
+  answer: nice to meet you
+  lemma: 很高兴认识你
+  target: 很高兴认识你
+  sentence: 我叫大卫，很高兴认识你。
+  sentenceTranslation: My name is David, nice to meet you.
+  explanation: Said right after names are exchanged. You can reply 我也很高兴认识你.
+  acceptedAnswers:
+    - pleased to meet you
+  reading: hěn gāoxìng rènshi nǐ · Wǒ jiào Dàwèi, hěn gāoxìng rènshi nǐ.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: food-dining
+  cardType: production
+  prompt: I want this one.
+  answer: 我要这个。
+  lemma: 我要这个
+  target: 我要这个。
+  sentence: 你好，我要这个，不要那个。
+  sentenceTranslation: Hello, I want this one, not that one.
+  explanation: Very useful with a picture menu. Point and say 我要这个.
+  acceptedAnswers:
+    - 我要这个
+    - 我想要这个
+  reading: Wǒ yào zhège. · Nǐ hǎo, wǒ yào zhège, búyào nàge.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: production
+  prompt: I'm fine.
+  answer: 我很好。
+  lemma: 我很好
+  target: 我很好。
+  sentence: 我很好，谢谢，你呢？
+  sentenceTranslation: I'm fine, thanks, and you?
+  explanation: Adjectives follow 很 directly with no word for am.
+  acceptedAnswers:
+    - 我很好
+    - 我挺好的
+    - 挺好的
+    - 很好
+  reading: Wǒ hěn hǎo. · Wǒ hěn hǎo, xièxie, nǐ ne?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: food-dining
+  cardType: recognition
+  prompt: 买单
+  answer: the bill, please
+  lemma: 买单
+  target: 买单
+  sentence: 服务员，我们要买单。
+  sentenceTranslation: Waiter, we would like the bill.
+  explanation: Used at restaurants. 结账 means the same and works in shops and hotels too.
+  acceptedAnswers:
+    - the bill
+    - to pay the bill
+    - pay the bill
+    - check, please
+  reading: mǎidān · Fúwùyuán, wǒmen yào mǎidān.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: shopping
+  cardType: recognition
+  prompt: 太贵了
+  answer: too expensive
+  lemma: 太贵了
+  target: 太贵了
+  sentence: 太贵了，便宜一点儿吧。
+  sentenceTranslation: It's too expensive, make it a bit cheaper.
+  explanation: 太 plus adjective plus 了 means too much of something. Common when bargaining.
+  reading: tài guì le · Tài guì le, piányi yìdiǎnr ba.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: food-dining
+  cardType: recognition
+  prompt: 我不吃肉
+  answer: I don't eat meat
+  lemma: 我不吃肉
+  target: 我不吃肉
+  sentence: 我不吃肉，有青菜吗？
+  sentenceTranslation: I don't eat meat, do you have green vegetables?
+  explanation: Replace 肉 with any food you avoid. 不 plus a verb describes a habit.
+  reading: wǒ bù chī ròu · Wǒ bù chī ròu, yǒu qīngcài ma?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: travel
+  cardType: production
+  prompt: I'm lost.
+  answer: 我迷路了。
+  lemma: 我迷路了
+  target: 我迷路了。
+  sentence: 你好，我迷路了，怎么走？
+  sentenceTranslation: Hello, I'm lost, how do I go?
+  explanation: 了 marks a new situation. 迷路 means to lose the way.
+  acceptedAnswers:
+    - 我迷路了
+  reading: Wǒ mílù le. · Nǐ hǎo, wǒ mílù le, zěnme zǒu?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: shopping
+  cardType: recognition
+  prompt: 可以扫码吗
+  answer: can I pay by scanning a QR code
+  lemma: 可以扫码吗
+  target: 可以扫码吗
+  sentence: 你好，这里可以扫码吗？
+  sentenceTranslation: Hello, can I pay by QR code here?
+  explanation: Most shops in China take phone payment. 扫 is scan and 码 is code.
+  acceptedAnswers:
+    - can I scan to pay
+  reading: kěyǐ sǎomǎ ma · Nǐ hǎo, zhèlǐ kěyǐ sǎomǎ ma?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: travel
+  cardType: recognition
+  prompt: 我要去这里
+  answer: I want to go here
+  lemma: 我要去这里
+  target: 我要去这里
+  sentence: 师傅，我要去这里，谢谢。
+  sentenceTranslation: Driver, I want to go here, thanks.
+  explanation: Show the driver an address and say this. 师傅 is a polite way to address drivers.
+  reading: wǒ yào qù zhèlǐ · Shīfu, wǒ yào qù zhèlǐ, xièxie.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: health-help
+  cardType: recognition
+  prompt: 你会说英语吗
+  answer: do you speak English
+  lemma: 你会说英语吗
+  target: 你会说英语吗
+  sentence: 请问，你会说英语吗？
+  sentenceTranslation: Excuse me, do you speak English?
+  explanation: 会 is used for a learned skill such as a language.
+  acceptedAnswers:
+    - can you speak English
+  reading: nǐ huì shuō Yīngyǔ ma · Qǐngwèn, nǐ huì shuō Yīngyǔ ma?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: greetings
+  cardType: production
+  prompt: good morning
+  answer: 早上好
+  lemma: 早上好
+  target: 早上好
+  sentence: 早上好，你吃早饭了吗？
+  sentenceTranslation: Good morning, have you had breakfast?
+  explanation: Friends and colleagues often just say 早.
+  acceptedAnswers:
+    - 早
+    - 早安
+    - 早上好！
+    - 早上好!
+  reading: zǎoshang hǎo · Zǎoshang hǎo, nǐ chī zǎofàn le ma?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: health-help
+  cardType: recognition
+  prompt: 我会说一点儿中文
+  answer: I speak a little Chinese
+  lemma: 我会说一点儿中文
+  target: 我会说一点儿中文
+  sentence: 我会说一点儿中文，说得不好。
+  sentenceTranslation: I speak a little Chinese, not very well.
+  explanation: 一点儿 goes before the noun and means a little of something.
+  reading: wǒ huì shuō yìdiǎnr Zhōngwén · Wǒ huì shuō yìdiǎnr Zhōngwén, shuō de bù hǎo.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: work-study
+  cardType: recognition
+  prompt: 这个怎么说
+  answer: how do you say this
+  lemma: 这个怎么说
+  target: 这个怎么说
+  sentence: 老师，这个用中文怎么说？
+  sentenceTranslation: Teacher, how do you say this in Chinese?
+  explanation: 怎么 plus a verb asks how to do something.
+  reading: zhège zěnme shuō · Lǎoshī, zhège yòng Zhōngwén zěnme shuō?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: health-help
+  cardType: recognition
+  prompt: 不好意思
+  answer: excuse me
+  lemma: 不好意思
+  target: 不好意思
+  sentence: 不好意思，我可以坐这儿吗？
+  sentenceTranslation: Excuse me, may I sit here?
+  explanation: Lighter than 对不起. Good for small bother or getting attention.
+  acceptedAnswers:
+    - sorry
+    - pardon me
+  reading: bù hǎoyìsi · Bù hǎoyìsi, wǒ kěyǐ zuò zhèr ma?
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: greetings
+  cardType: production
+  prompt: see you tomorrow
+  answer: 明天见
+  lemma: 明天见
+  target: 明天见
+  sentence: 我先走了，我们明天见。
+  sentenceTranslation: I'm heading off, see you tomorrow.
+  explanation: A time word plus 见 makes a goodbye, such as 晚上见.
+  acceptedAnswers:
+    - 明天见！
+    - 明天见!
+  reading: míngtiān jiàn · Wǒ xiān zǒu le, wǒmen míngtiān jiàn.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: health-help
+  cardType: recognition
+  prompt: 小心
+  answer: be careful
+  lemma: 小心
+  target: 小心
+  sentence: 小心，路上有很多车。
+  sentenceTranslation: Be careful, there are many cars on the road.
+  explanation: Works alone as a warning. Literally means small heart.
+  acceptedAnswers:
+    - watch out
+  reading: xiǎoxīn · Xiǎoxīn, lùshàng yǒu hěn duō chē.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: greetings
+  cardType: recognition
+  prompt: 晚安
+  answer: good night
+  lemma: 晚安
+  target: 晚安
+  sentence: 我去睡觉了，晚安！
+  sentenceTranslation: I'm going to bed, good night!
+  explanation: Only said before sleeping. It is not an evening greeting.
+  reading: wǎn'ān · Wǒ qù shuìjiào le, wǎn'ān!
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: greetings
+  cardType: recognition
+  prompt: 没问题
+  answer: no problem
+  lemma: 没问题
+  target: 没问题
+  sentence: 没问题，我可以帮你。
+  sentenceTranslation: No problem, I can help you.
+  explanation: A friendly way to agree to a request. 问题 means problem or question.
+  acceptedAnswers:
+    - sure
+  reading: méi wèntí · Méi wèntí, wǒ kěyǐ bāng nǐ.
+  grammarTags:
+    - phrase
+- id: mandarin-chinese-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: connectors
+  cardType: cloze
+  prompt: 他是学生，我___是。
+  answer: 也
+  hint: (also, too)
+  lemma: 也
+  target: 也
+  sentence: 他是学生，我也是。
+  sentenceTranslation: He is a student, and so am I.
+  explanation: Always goes before the verb, never at the end of the sentence.
+  reading: yě · Tā shì xuésheng, wǒ yě shì.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: greetings
+  cardType: cloze
+  prompt: ___是新学生，你呢？
+  answer: 我
+  hint: (I, me)
+  lemma: 我
+  target: 我
+  sentence: 我是新学生，你呢？
+  sentenceTranslation: I am a new student, and you?
+  explanation: Does not change form, so the same word serves as I and me.
+  reading: wǒ · Wǒ shì xīn xuésheng, nǐ ne?
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: connectors
+  cardType: cloze
+  prompt: ___是我的手机。
+  answer: 这
+  hint: (this)
+  lemma: 这
+  target: 这
+  sentence: 这是我的手机。
+  sentenceTranslation: This is my phone.
+  explanation: Before a noun it needs a measure word, as in 这个人.
+  acceptedAnswers:
+    - 这个
+  reading: zhè · Zhè shì wǒ de shǒujī.
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: greetings
+  cardType: recognition
+  prompt: 他
+  answer: he, him
+  lemma: 他
+  target: 他
+  sentence: 他是我的中文老师。
+  sentenceTranslation: He is my Chinese teacher.
+  explanation: 他, 她 and 它 all sound the same. Only the written form shows the difference.
+  acceptedAnswers:
+    - he
+    - him
+  reading: tā · Tā shì wǒ de Zhōngwén lǎoshī.
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: work-study
+  cardType: cloze
+  prompt: 你中文___得很好。
+  answer: 说
+  hint: (to speak, to say)
+  lemma: 说
+  target: 说
+  sentence: 你中文说得很好。
+  sentenceTranslation: You speak Chinese very well.
+  explanation: Used with languages and with words spoken.
+  acceptedAnswers:
+    - 讲
+  reading: shuō · Nǐ Zhōngwén shuō de hěn hǎo.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: health-help
+  cardType: cloze
+  prompt: 我___坐在这儿吗？
+  answer: 可以
+  hint: (can, may, to be allowed to)
+  lemma: 可以
+  target: 可以
+  sentence: 我可以坐在这儿吗？
+  sentenceTranslation: May I sit here?
+  explanation: Asks for or gives permission. Alone it can mean okay.
+  acceptedAnswers:
+    - 能
+  reading: kěyǐ · Wǒ kěyǐ zuò zài zhèr ma?
+  grammarTags:
+    - modal-verb
+- id: mandarin-chinese-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: greetings
+  cardType: cloze
+  prompt: 这是我朋友___书。
+  answer: 的
+  hint: (possessive particle, like 's)
+  lemma: 的
+  target: 的
+  sentence: 这是我朋友的书。
+  sentenceTranslation: This is my friend's book.
+  explanation: Links an owner or a description to a noun. The noun always comes last.
+  reading: de · Zhè shì wǒ péngyou de shū.
+  grammarTags:
+    - particle
+- id: mandarin-chinese-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: daily-routine
+  cardType: production
+  prompt: to not have, there is not
+  answer: 没有
+  lemma: 没有
+  target: 没有
+  sentence: 我没有钱，也没有手机。
+  sentenceTranslation: I don't have money or a phone.
+  explanation: The only way to negate 有. In quick speech it is often shortened to 没.
+  acceptedAnswers:
+    - 没
+  reading: méiyǒu · Wǒ méiyǒu qián, yě méiyǒu shǒujī.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: health-help
+  cardType: cloze
+  prompt: 你今天___来吗？
+  answer: 能
+  hint: (can, be able to)
+  lemma: 能
+  target: 能
+  sentence: 你今天能来吗？
+  sentenceTranslation: Can you come today?
+  explanation: About whether circumstances allow it.
+  acceptedAnswers:
+    - 可以
+  reading: néng · Nǐ jīntiān néng lái ma?
+  grammarTags:
+    - modal-verb
+- id: mandarin-chinese-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: travel
+  cardType: cloze
+  prompt: 我妈妈今天不___家。
+  answer: 在
+  hint: (at, in, to be located at)
+  lemma: 在
+  target: 在
+  sentence: 我妈妈今天不在家。
+  sentenceTranslation: My mum is not at home today.
+  explanation: When it is the main verb no extra word for is appears.
+  reading: zài · Wǒ māma jīntiān bú zài jiā.
+  grammarTags:
+    - preposition
+    - verb
+- id: mandarin-chinese-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: greetings
+  cardType: cloze
+  prompt: ___是我妈妈，也是老师。
+  answer: 她
+  hint: (she, her)
+  lemma: 她
+  target: 她
+  sentence: 她是我妈妈，也是老师。
+  sentenceTranslation: She is my mum and also a teacher.
+  explanation: The left side 女 means woman. It sounds exactly like the word for he.
+  reading: tā · Tā shì wǒ māma, yě shì lǎoshī.
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: time-numbers
+  cardType: recognition
+  prompt: 时间
+  answer: time
+  lemma: 时间
+  target: 时间
+  sentence: 对不起，我今天没有时间。
+  sentenceTranslation: Sorry, I don't have time today.
+  explanation: An amount of time you have or need. A point in time is 时候.
+  reading: shíjiān · Duìbuqǐ, wǒ jīntiān méiyǒu shíjiān.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: opinions
+  cardType: cloze
+  prompt: 今天路上的车很___。
+  answer: 多
+  hint: (many, much, a lot)
+  lemma: 多
+  target: 多
+  sentence: 今天路上的车很多。
+  sentenceTranslation: There are many cars on the road today.
+  explanation: Before a noun it normally needs 很, as in 很多人.
+  reading: duō · Jīntiān lùshàng de chē hěn duō.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: greetings
+  cardType: recognition
+  prompt: 人
+  answer: person
+  lemma: 人
+  target: 人
+  sentence: 公园里有很多人。
+  sentenceTranslation: There are many people in the park.
+  explanation: A country plus 人 gives the nationality, as in 英国人.
+  acceptedAnswers:
+    - people
+  reading: rén · Gōngyuán lǐ yǒu hěn duō rén.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: opinions
+  cardType: cloze
+  prompt: 你说得___，我错了。
+  answer: 对
+  hint: (right, correct)
+  lemma: 对
+  target: 对
+  sentence: 你说得对，我错了。
+  sentenceTranslation: You are right, I was wrong.
+  explanation: Also the common spoken way to say yes, that's right.
+  reading: duì · Nǐ shuō de duì, wǒ cuò le.
+  grammarTags:
+    - adjective
+  acceptedAnswers:
+    - 没错
+- id: mandarin-chinese-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: connectors
+  cardType: cloze
+  prompt: 书在桌子___。
+  answer: 上
+  hint: (on, on top of)
+  lemma: 上
+  target: 上
+  sentence: 书在桌子上。
+  sentenceTranslation: The book is on the table.
+  explanation: After a noun it means on. Before a time it means last, as in 上个月.
+  acceptedAnswers:
+    - 上面
+    - 上边
+  reading: shàng · Shū zài zhuōzi shàng.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: greetings
+  cardType: cloze
+  prompt: 请问，你是中国人___？
+  answer: 吗
+  hint: (yes or no question particle)
+  lemma: 吗
+  target: 吗
+  sentence: 请问，你是中国人吗？
+  sentenceTranslation: Excuse me, are you Chinese?
+  explanation: Added to the end of a statement. The word order does not change.
+  reading: ma · Qǐngwèn, nǐ shì Zhōngguórén ma?
+  grammarTags:
+    - particle
+- id: mandarin-chinese-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: shopping
+  cardType: recognition
+  prompt: 这个
+  answer: this one
+  lemma: 这个
+  target: 这个
+  sentence: 这个很好，我要买。
+  sentenceTranslation: This one is great, I want to buy it.
+  explanation: 个 is the general measure word. In speech many people say zhèige.
+  reading: zhège · Zhège hěn hǎo, wǒ yào mǎi.
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: greetings
+  cardType: recognition
+  prompt: 他们
+  answer: they
+  lemma: 他们
+  target: 他们
+  sentence: 他们今天都不在家。
+  sentenceTranslation: None of them are at home today.
+  explanation: Used for a group of men or a mixed group. An all female group is written 她们.
+  acceptedAnswers:
+    - them
+  reading: tāmen · Tāmen jīntiān dōu bú zài jiā.
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: daily-routine
+  cardType: cloze
+  prompt: 我在门口___你。
+  answer: 等
+  hint: (to wait)
+  lemma: 等
+  target: 等
+  sentence: 我在门口等你。
+  sentenceTranslation: I'm waiting for you at the entrance.
+  explanation: The person you wait for follows directly with no word for for.
+  reading: děng · Wǒ zài ménkǒu děng nǐ.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: greetings
+  cardType: recognition
+  prompt: 我们
+  answer: we, us
+  lemma: 我们
+  target: 我们
+  sentence: 我们都是大学的学生。
+  sentenceTranslation: We are all university students.
+  explanation: 们 makes pronouns plural. The same form is used for we and us.
+  acceptedAnswers:
+    - we
+    - us
+  reading: wǒmen · Wǒmen dōu shì dàxué de xuésheng.
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: daily-routine
+  cardType: production
+  prompt: what
+  answer: 什么
+  lemma: 什么
+  target: 什么
+  sentence: 你喜欢吃什么？
+  sentenceTranslation: What do you like to eat?
+  explanation: Stays where the answer would be. 什么 plus a noun means what kind of.
+  acceptedAnswers:
+    - 啥
+  reading: shénme · Nǐ xǐhuan chī shénme?
+  grammarTags:
+    - question-word
+- id: mandarin-chinese-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: connectors
+  cardType: recognition
+  prompt: 都
+  answer: all, both
+  lemma: 都
+  target: 都
+  sentence: 我们都喜欢吃水果。
+  sentenceTranslation: We all like eating fruit.
+  explanation: Goes after the group it refers to and before the verb.
+  acceptedAnswers:
+    - all
+    - both
+  reading: dōu · Wǒmen dōu xǐhuan chī shuǐguǒ.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: greetings
+  cardType: cloze
+  prompt: 这___我的老师，王先生。
+  answer: 是
+  hint: (to be)
+  lemma: 是
+  target: 是
+  sentence: 这是我的老师，王先生。
+  sentenceTranslation: This is my teacher, Mr. Wang.
+  explanation: Links two nouns. Do not use it before a plain adjective, where 很 is used instead.
+  reading: shì · Zhè shì wǒ de lǎoshī, Wáng xiānsheng.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: connectors
+  cardType: cloze
+  prompt: 我___英国来。
+  answer: 从
+  hint: (from)
+  lemma: 从
+  target: 从
+  sentence: 我从英国来。
+  sentenceTranslation: I come from the UK.
+  explanation: Comes before the verb. Pairs with 到 to mean from one point to another.
+  reading: cóng · Wǒ cóng Yīngguó lái.
+  grammarTags:
+    - preposition
+- id: mandarin-chinese-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: greetings
+  cardType: cloze
+  prompt: 那个人是___？
+  answer: 谁
+  hint: (who)
+  lemma: 谁
+  target: 谁
+  sentence: 那个人是谁？
+  sentenceTranslation: Who is that person?
+  explanation: Commonly said as shéi in speech and shuí in careful reading.
+  reading: shéi · Nàge rén shì shéi?
+  grammarTags:
+    - question-word
+- id: mandarin-chinese-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: connectors
+  cardType: production
+  prompt: and
+  answer: 和
+  hint: (joins nouns)
+  lemma: 和
+  target: 和
+  sentence: 我喜欢猫和狗。
+  sentenceTranslation: I like cats and dogs.
+  explanation: Joins nouns, not whole sentences. To join two actions, use a comma or 也.
+  acceptedAnswers:
+    - 跟
+  reading: hé · Wǒ xǐhuan māo hé gǒu.
+  grammarTags:
+    - conjunction
+- id: mandarin-chinese-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: daily-routine
+  cardType: recognition
+  prompt: 做
+  answer: to do
+  lemma: 做
+  target: 做
+  sentence: 你星期天做什么？
+  sentenceTranslation: What do you do on Sunday?
+  explanation: Covers both doing and making, including 做饭, cook.
+  acceptedAnswers:
+    - do
+    - to make
+    - make
+  reading: zuò · Nǐ xīngqītiān zuò shénme?
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: connectors
+  cardType: cloze
+  prompt: 请问，___是谁的车？
+  answer: 那
+  hint: (that, then)
+  lemma: 那
+  target: 那
+  sentence: 请问，那是谁的车？
+  sentenceTranslation: Excuse me, whose car is that?
+  explanation: The pair of 这. At the start of a reply it can also mean in that case.
+  acceptedAnswers:
+    - 那个
+  reading: nà · Qǐngwèn, nà shì shéi de chē?
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: travel
+  cardType: cloze
+  prompt: 去地铁站___走？
+  answer: 怎么
+  hint: (how, how come)
+  lemma: 怎么
+  target: 怎么
+  sentence: 去地铁站怎么走？
+  sentenceTranslation: How do I get to the subway station?
+  explanation: 怎么 plus a verb asks the way of doing something.
+  reading: zěnme · Qù dìtiězhàn zěnme zǒu?
+  grammarTags:
+    - question-word
+- id: mandarin-chinese-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: connectors
+  cardType: cloze
+  prompt: 我买了___水果。
+  answer: 一些
+  hint: (some, a few)
+  lemma: 一些
+  target: 一些
+  sentence: 我买了一些水果。
+  sentenceTranslation: I bought some fruit.
+  explanation: For an unspecified amount. Works for things you can count and things you cannot.
+  reading: yìxiē · Wǒ mǎi le yìxiē shuǐguǒ.
+  grammarTags:
+    - numeral
+    - measure-word
+- id: mandarin-chinese-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: daily-routine
+  cardType: production
+  prompt: to use
+  answer: 用
+  lemma: 用
+  target: 用
+  sentence: 我可以用你的电脑吗？
+  sentenceTranslation: Can I use your computer?
+  explanation: Also introduces the tool, as in 用手机买东西.
+  acceptedAnswers:
+    - 使用
+  reading: yòng · Wǒ kěyǐ yòng nǐ de diànnǎo ma?
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: connectors
+  cardType: cloze
+  prompt: 我没去，___我病了。
+  answer: 因为
+  hint: (because)
+  lemma: 因为
+  target: 因为
+  sentence: 我没去，因为我病了。
+  sentenceTranslation: I didn't go because I was ill.
+  explanation: Often paired with 所以, even though English uses only one of them.
+  reading: yīnwèi · Wǒ méi qù, yīnwèi wǒ bìng le.
+  grammarTags:
+    - conjunction
+- id: mandarin-chinese-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: opinions
+  cardType: cloze
+  prompt: 我___学中文，你呢？
+  answer: 想
+  hint: (to want to, would like to)
+  lemma: 想
+  target: 想
+  sentence: 我想学中文，你呢？
+  sentenceTranslation: I would like to learn Chinese, and you?
+  explanation: Before a verb it means would like to. It is softer than 要.
+  acceptedAnswers:
+    - 要
+  reading: xiǎng · Wǒ xiǎng xué Zhōngwén, nǐ ne?
+  grammarTags:
+    - modal-verb
+- id: mandarin-chinese-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: connectors
+  cardType: cloze
+  prompt: 我今天___想喝咖啡。
+  answer: 不
+  hint: (not)
+  lemma: 不
+  target: 不
+  sentence: 我今天不想喝咖啡。
+  sentenceTranslation: I don't want to drink coffee today.
+  explanation: Goes before the verb. It changes to second tone before a fourth tone word.
+  reading: bù · Wǒ jīntiān bù xiǎng hē kāfēi.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: work-study
+  cardType: recognition
+  prompt: 工作
+  answer: to work
+  lemma: 工作
+  target: 工作
+  sentence: 你现在在哪儿工作？
+  sentenceTranslation: Where do you work now?
+  explanation: Both a verb and a noun. The place with 在 goes before the verb.
+  acceptedAnswers:
+    - work
+    - job
+  reading: gōngzuò · Nǐ xiànzài zài nǎr gōngzuò?
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: connectors
+  cardType: cloze
+  prompt: 他___在公司工作。
+  answer: 还
+  hint: (still, also, as well)
+  lemma: 还
+  target: 还
+  sentence: 他还在公司工作。
+  sentenceTranslation: He is still at the office working.
+  explanation: Means still going on, or in addition. As a verb it is huán, give back.
+  acceptedAnswers:
+    - 仍然
+  reading: hái · Tā hái zài gōngsī gōngzuò.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: opinions
+  cardType: cloze
+  prompt: 我___喜欢夏天。
+  answer: 最
+  hint: (most - superlative)
+  lemma: 最
+  target: 最
+  sentence: 我最喜欢夏天。
+  sentenceTranslation: I like summer the most.
+  explanation: Goes before adjectives and before verbs of feeling.
+  reading: zuì · Wǒ zuì xǐhuan xiàtiān.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: connectors
+  cardType: cloze
+  prompt: 你吃___北京烤鸭吗？
+  answer: 过
+  hint: (have done before - experience particle)
+  lemma: 过
+  target: 过
+  sentence: 你吃过北京烤鸭吗？
+  sentenceTranslation: Have you ever eaten Peking duck?
+  explanation: After a verb it shows life experience. The negative is 没 plus verb plus 过.
+  reading: guo · Nǐ chī guo Běijīng kǎoyā ma?
+  grammarTags:
+    - particle
+- id: mandarin-chinese-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: travel
+  cardType: recognition
+  prompt: 中国
+  answer: China
+  lemma: 中国
+  target: 中国
+  sentence: 我去过中国两次。
+  sentenceTranslation: I have been to China twice.
+  explanation: Literally middle country.
+  reading: Zhōngguó · Wǒ qù guo Zhōngguó liǎng cì.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: time-numbers
+  cardType: cloze
+  prompt: 我有三___中国朋友。
+  answer: 个
+  hint: (general measure word)
+  lemma: 个
+  target: 个
+  sentence: 我有三个中国朋友。
+  sentenceTranslation: I have three Chinese friends.
+  explanation: The safest measure word if you do not know the special one.
+  reading: gè · Wǒ yǒu sān gè Zhōngguó péngyou.
+  grammarTags:
+    - measure-word
+- id: mandarin-chinese-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: travel
+  cardType: cloze
+  prompt: 你什么时候___中国？
+  answer: 来
+  hint: (to come)
+  lemma: 来
+  target: 来
+  sentence: 你什么时候来中国？
+  sentenceTranslation: When are you coming to China?
+  explanation: Movement towards the speaker. It is the opposite of 去.
+  reading: lái · Nǐ shénme shíhou lái Zhōngguó?
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: time-numbers
+  cardType: recognition
+  prompt: 月
+  answer: month
+  lemma: 月
+  target: 月
+  sentence: 我下个月去中国。
+  sentenceTranslation: I'm going to China next month.
+  explanation: Number plus 月 names a month, so 三月 is March. With 个 it counts months.
+  acceptedAnswers:
+    - moon
+  reading: yuè · Wǒ xià gè yuè qù Zhōngguó.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: connectors
+  cardType: cloze
+  prompt: 我昨天买___两本书。
+  answer: 了
+  hint: (completed action particle)
+  lemma: 了
+  target: 了
+  sentence: 我昨天买了两本书。
+  sentenceTranslation: I bought two books yesterday.
+  explanation: After a verb it marks a finished action. It is not a past tense, so it can also be used for the future.
+  reading: le · Wǒ zuótiān mǎi le liǎng běn shū.
+  grammarTags:
+    - particle
+- id: mandarin-chinese-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: time-numbers
+  cardType: recognition
+  prompt: 三
+  answer: three
+  lemma: 三
+  target: 三
+  sentence: 桌子上有三个杯子。
+  sentenceTranslation: There are three cups on the table.
+  explanation: Written with three strokes. Numbers need a measure word before a noun.
+  reading: sān · Zhuōzi shàng yǒu sān gè bēizi.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: work-study
+  cardType: recognition
+  prompt: 问题
+  answer: question
+  lemma: 问题
+  target: 问题
+  sentence: 老师，我有一个问题。
+  sentenceTranslation: Teacher, I have a question.
+  explanation: Context shows whether it is a question or a trouble.
+  acceptedAnswers:
+    - problem
+  reading: wèntí · Lǎoshī, wǒ yǒu yí gè wèntí.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: opinions
+  cardType: cloze
+  prompt: 我买了一个___手机。
+  answer: 新
+  hint: (new)
+  lemma: 新
+  target: 新
+  sentence: 我买了一个新手机。
+  sentenceTranslation: I bought a new phone.
+  explanation: The opposite for things is 旧.
+  reading: xīn · Wǒ mǎi le yí gè xīn shǒujī.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: daily-routine
+  cardType: cloze
+  prompt: 我家___一只小猫。
+  answer: 有
+  hint: (to have, there is)
+  lemma: 有
+  target: 有
+  sentence: 我家有一只小猫。
+  sentenceTranslation: My family has a small cat.
+  explanation: Means both have and there is. The negative is always 没有 and never uses 不.
+  reading: yǒu · Wǒ jiā yǒu yì zhī xiǎo māo.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: time-numbers
+  cardType: recognition
+  prompt: 年
+  answer: year
+  lemma: 年
+  target: 年
+  sentence: 我在北京住了三年。
+  sentenceTranslation: I lived in Beijing for three years.
+  explanation: Does not take 个, so say 三年. Last year is 去年.
+  reading: nián · Wǒ zài Běijīng zhù le sān nián.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: health-help
+  cardType: recognition
+  prompt: 知道
+  answer: to know (a fact)
+  lemma: 知道
+  target: 知道
+  sentence: 你知道他住哪儿吗？
+  sentenceTranslation: Do you know where he lives?
+  explanation: The negative is 不知道, where 道 regains its full fourth tone.
+  acceptedAnswers:
+    - to know
+    - know (a fact)
+    - know
+  reading: zhīdao · Nǐ zhīdao tā zhù nǎr ma?
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: opinions
+  cardType: cloze
+  prompt: 北京今天的天气___好。
+  answer: 很
+  hint: (very - links a subject to an adjective)
+  lemma: 很
+  target: 很
+  sentence: 北京今天的天气很好。
+  sentenceTranslation: The weather in Beijing is good today.
+  explanation: In a neutral sentence it is often not translated. It simply joins the subject and adjective.
+  reading: hěn · Běijīng jīntiān de tiānqì hěn hǎo.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: travel
+  cardType: recognition
+  prompt: 去
+  answer: to go
+  lemma: 去
+  target: 去
+  sentence: 我明天想去北京。
+  sentenceTranslation: I want to go to Beijing tomorrow.
+  explanation: The place follows directly, with no word for to.
+  acceptedAnswers:
+    - go
+  reading: qù · Wǒ míngtiān xiǎng qù Běijīng.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: connectors
+  cardType: cloze
+  prompt: 小猫在床___。
+  answer: 下
+  hint: (under, below)
+  lemma: 下
+  target: 下
+  sentence: 小猫在床下睡觉。
+  sentenceTranslation: The kitten is sleeping under the bed.
+  explanation: After a noun it means under. Before a time word it means next.
+  acceptedAnswers:
+    - 下面
+    - 下边
+  reading: xià · Xiǎo māo zài chuáng xià shuì jiào.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: food-dining
+  cardType: cloze
+  prompt: 你好，我___一杯热水。
+  answer: 要
+  hint: (to want, to need, to be going to)
+  lemma: 要
+  target: 要
+  sentence: 你好，我要一杯热水。
+  sentenceTranslation: Hello, I want a cup of hot water.
+  explanation: Direct but not rude when ordering. Before a verb it can also show a firm plan.
+  acceptedAnswers:
+    - 想要
+  reading: yào · Nǐ hǎo, wǒ yào yì bēi rè shuǐ.
+  grammarTags:
+    - modal-verb
+- id: mandarin-chinese-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: connectors
+  cardType: cloze
+  prompt: 我们的手机___。
+  answer: 一样
+  hint: (the same, alike)
+  lemma: 一样
+  target: 一样
+  sentence: 我们的手机一样。
+  sentenceTranslation: Our phones are the same.
+  explanation: A 跟 B 一样 says two things are the same.
+  reading: yíyàng · Wǒmen de shǒujī yíyàng.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: work-study
+  cardType: production
+  prompt: to ask
+  answer: 问
+  hint: (a question)
+  lemma: 问
+  target: 问
+  sentence: 我想问老师一个问题。
+  sentenceTranslation: I want to ask the teacher a question.
+  explanation: Only for asking questions. To ask someone to do something use 请 or 让.
+  reading: wèn · Wǒ xiǎng wèn lǎoshī yí gè wèntí.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: connectors
+  cardType: cloze
+  prompt: 我到家___给你打电话。
+  answer: 就
+  hint: (then, just, right away)
+  lemma: 就
+  target: 就
+  sentence: 我到家就给你打电话。
+  sentenceTranslation: I'll call you as soon as I get home.
+  explanation: Links one action closely to the next. It also stresses exactly this one.
+  reading: jiù · Wǒ dào jiā jiù gěi nǐ dǎ diànhuà.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: greetings
+  cardType: cloze
+  prompt: 他们有两个___。
+  answer: 孩子
+  hint: (child, kid)
+  lemma: 孩子
+  target: 孩子
+  sentence: 他们有两个孩子。
+  sentenceTranslation: They have two children.
+  explanation: Can mean young children in general or someone's sons and daughters.
+  acceptedAnswers:
+    - 小孩
+    - 小孩儿
+  reading: háizi · Tāmen yǒu liǎng gè háizi.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: connectors
+  cardType: cloze
+  prompt: 我的手机在包___。
+  answer: 里
+  hint: (in, inside)
+  lemma: 里
+  target: 里
+  sentence: 我的手机在包里。
+  sentenceTranslation: My phone is in the bag.
+  explanation: Location words come after the noun, the reverse of English.
+  acceptedAnswers:
+    - 里面
+    - 里边
+  reading: lǐ · Wǒ de shǒujī zài bāo lǐ.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: opinions
+  cardType: recognition
+  prompt: 爱
+  answer: to love
+  lemma: 爱
+  target: 爱
+  sentence: 我爱我的家人。
+  sentenceTranslation: I love my family.
+  explanation: Stronger than 喜欢. Before a verb it can mean love doing something.
+  acceptedAnswers:
+    - love
+  reading: ài · Wǒ ài wǒ de jiārén.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: connectors
+  cardType: recognition
+  prompt: 一起
+  answer: together
+  lemma: 一起
+  target: 一起
+  sentence: 我们一起学中文吧。
+  sentenceTranslation: Let's study Chinese together.
+  explanation: Goes before the verb. Often with 和 plus a person.
+  reading: yìqǐ · Wǒmen yìqǐ xué Zhōngwén ba.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: greetings
+  cardType: cloze
+  prompt: 我们一起去吃饭___。
+  answer: 吧
+  hint: (suggestion particle, like let's)
+  lemma: 吧
+  target: 吧
+  sentence: 我们一起去吃饭吧。
+  sentenceTranslation: Let's go and eat together.
+  explanation: Softens a sentence into a suggestion or a guess.
+  reading: ba · Wǒmen yìqǐ qù chīfàn ba.
+  grammarTags:
+    - particle
+- id: mandarin-chinese-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: connectors
+  cardType: cloze
+  prompt: ___下雨，我就不去。
+  answer: 如果
+  hint: (if)
+  lemma: 如果
+  target: 如果
+  sentence: 如果下雨，我就不去。
+  sentenceTranslation: If it rains, I won't go.
+  explanation: Often followed by 就 in the second part.
+  acceptedAnswers:
+    - 要是
+  reading: rúguǒ · Rúguǒ xiàyǔ, wǒ jiù bú qù.
+  grammarTags:
+    - conjunction
+- id: mandarin-chinese-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: time-numbers
+  cardType: recognition
+  prompt: 一
+  answer: one
+  lemma: 一
+  target: 一
+  sentence: 我只有一个哥哥。
+  sentenceTranslation: I have only one older brother.
+  explanation: First tone alone. It becomes second tone before fourth tones and fourth tone before the others.
+  reading: yī · Wǒ zhǐyǒu yí gè gēge.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: connectors
+  cardType: cloze
+  prompt: 欢迎你___来北京。
+  answer: 再
+  hint: (again - in the future)
+  lemma: 再
+  target: 再
+  sentence: 欢迎你再来北京。
+  sentenceTranslation: You are welcome to come to Beijing again.
+  explanation: For something not yet repeated. If it already happened again use 又.
+  reading: zài · Huānyíng nǐ zài lái Běijīng.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: opinions
+  cardType: production
+  prompt: good, well
+  answer: 好
+  lemma: 好
+  target: 好
+  sentence: 我觉得这个想法很好。
+  sentenceTranslation: I think this idea is good.
+  explanation: Before some adjectives it means very, as in 好大.
+  acceptedAnswers:
+    - 不错
+  reading: hǎo · Wǒ juéde zhège xiǎngfa hěn hǎo.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: daily-routine
+  cardType: recognition
+  prompt: 事
+  answer: matter
+  lemma: 事
+  target: 事
+  sentence: 我今天有事，不能去。
+  sentenceTranslation: I have something to do today and can't go.
+  explanation: An affair or task, not a physical object, which is 东西.
+  acceptedAnswers:
+    - thing to do
+    - business
+  reading: shì · Wǒ jīntiān yǒu shì, bù néng qù.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: opinions
+  cardType: recognition
+  prompt: 大
+  answer: big
+  lemma: 大
+  target: 大
+  sentence: 这个城市真大。
+  sentenceTranslation: This city is really big.
+  explanation: Also used for age, as in 你多大, how old are you.
+  acceptedAnswers:
+    - large
+  reading: dà · Zhège chéngshì zhēn dà.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: daily-routine
+  cardType: cloze
+  prompt: 我在___我的手机。
+  answer: 找
+  hint: (to look for)
+  lemma: 找
+  target: 找
+  sentence: 我在找我的手机。
+  sentenceTranslation: I'm looking for my phone.
+  explanation: This is the searching. Success is 找到.
+  reading: zhǎo · Wǒ zài zhǎo wǒ de shǒujī.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: greetings
+  cardType: cloze
+  prompt: ___坐，喝点儿什么？
+  answer: 请
+  hint: (please, to invite)
+  lemma: 请
+  target: 请
+  sentence: 请坐，喝点儿什么？
+  sentenceTranslation: Please sit, what would you like to drink?
+  explanation: Starts a polite request. As a verb it means invite or treat someone.
+  reading: qǐng · Qǐng zuò, hē diǎnr shénme?
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: greetings
+  cardType: cloze
+  prompt: 我很忙，你___？
+  answer: 呢
+  hint: (and what about ... particle)
+  lemma: 呢
+  target: 呢
+  sentence: 我很忙，你呢？
+  sentenceTranslation: I'm very busy, and you?
+  explanation: A short way to throw the same question back. No need to repeat the whole sentence.
+  reading: ne · Wǒ hěn máng, nǐ ne?
+  grammarTags:
+    - particle
+- id: mandarin-chinese-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: time-numbers
+  cardType: recognition
+  prompt: 今天
+  answer: today
+  lemma: 今天
+  target: 今天
+  sentence: 今天我很忙。
+  sentenceTranslation: I am very busy today.
+  explanation: Time words go before the verb, either before or after the subject.
+  reading: jīntiān · Jīntiān wǒ hěn máng.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: greetings
+  cardType: recognition
+  prompt: 你
+  answer: you
+  lemma: 你
+  target: 你
+  sentence: 你是哪国人？我是英国人。
+  sentenceTranslation: What country are you from? I'm British.
+  explanation: Used for one person you know well or your own age. Use 您 to show respect.
+  reading: nǐ · Nǐ shì nǎ guó rén? Wǒ shì Yīngguórén.
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: connectors
+  cardType: cloze
+  prompt: 你___不去上班？
+  answer: 为什么
+  hint: (why)
+  lemma: 为什么
+  target: 为什么
+  sentence: 你为什么不去上班？
+  sentenceTranslation: Why aren't you going to work?
+  explanation: Usually goes after the subject. Answer with 因为.
+  acceptedAnswers:
+    - 怎么
+  reading: wèishénme · Nǐ wèishénme bú qù shàngbān?
+  grammarTags:
+    - question-word
+- id: mandarin-chinese-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: work-study
+  cardType: production
+  prompt: to study, to learn
+  answer: 学习
+  lemma: 学习
+  target: 学习
+  sentence: 我在大学学习中文。
+  sentenceTranslation: I study Chinese at university.
+  explanation: 学 alone is common in speech, as in 学中文.
+  acceptedAnswers:
+    - 学
+  reading: xuéxí · Wǒ zài dàxué xuéxí Zhōngwén.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: food-dining
+  cardType: cloze
+  prompt: 请___我一双筷子。
+  answer: 给
+  hint: (to give)
+  lemma: 给
+  target: 给
+  sentence: 请给我一双筷子。
+  sentenceTranslation: Please give me a pair of chopsticks.
+  explanation: The person comes first and the thing second. It also means for or to someone.
+  reading: gěi · Qǐng gěi wǒ yì shuāng kuàizi.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: connectors
+  cardType: cloze
+  prompt: 你喝茶___咖啡？
+  answer: 还是
+  hint: (or - in a question)
+  lemma: 还是
+  target: 还是
+  sentence: 你喝茶还是咖啡？
+  sentenceTranslation: Do you drink tea or coffee?
+  explanation: Only for questions with a choice. In statements use 或者.
+  reading: háishì · Nǐ hē chá háishì kāfēi?
+  grammarTags:
+    - conjunction
+- id: mandarin-chinese-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: time-numbers
+  cardType: cloze
+  prompt: 请给我___杯茶。
+  answer: 两
+  hint: (two - before a measure word)
+  lemma: 两
+  target: 两
+  sentence: 请给我两杯茶。
+  sentenceTranslation: Please give me two cups of tea.
+  explanation: Say 两个人 and 两点, never 二个人.
+  reading: liǎng · Qǐng gěi wǒ liǎng bēi chá.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: opinions
+  cardType: recognition
+  prompt: 高
+  answer: tall
+  lemma: 高
+  target: 高
+  sentence: 他很高，也很帅。
+  sentenceTranslation: He is tall and also handsome.
+  explanation: Used for people, buildings and prices.
+  acceptedAnswers:
+    - high
+  reading: gāo · Tā hěn gāo, yě hěn shuài.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: greetings
+  cardType: cloze
+  prompt: 你___我的老师吗？
+  answer: 认识
+  hint: (to know - a person)
+  lemma: 认识
+  target: 认识
+  sentence: 你认识我的老师吗？
+  sentenceTranslation: Do you know my teacher?
+  explanation: For people and places you are familiar with. Facts take 知道.
+  reading: rènshi · Nǐ rènshi wǒ de lǎoshī ma?
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: daily-routine
+  cardType: cloze
+  prompt: 我晚上喜欢___书。
+  answer: 看
+  hint: (to look, to watch, to read)
+  lemma: 看
+  target: 看
+  sentence: 我晚上喜欢看书。
+  sentenceTranslation: I like reading in the evening.
+  explanation: One verb covers looking, watching TV and reading silently.
+  reading: kàn · Wǒ wǎnshang xǐhuan kànshū.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: opinions
+  cardType: cloze
+  prompt: 我___中文很有意思。
+  answer: 觉得
+  hint: (to think, to feel)
+  lemma: 觉得
+  target: 觉得
+  sentence: 我觉得中文很有意思。
+  sentenceTranslation: I think Chinese is interesting.
+  explanation: Introduces a personal view. The 觉 here is jué.
+  reading: juéde · Wǒ juéde Zhōngwén hěn yǒu yìsi.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: greetings
+  cardType: recognition
+  prompt: 女人
+  answer: woman
+  lemma: 女人
+  target: 女人
+  sentence: 那个女人是我老师。
+  sentenceTranslation: That woman is my teacher.
+  explanation: 女 marks female, as in 女朋友.
+  reading: nǚrén · Nàge nǚrén shì wǒ lǎoshī.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: connectors
+  cardType: cloze
+  prompt: 中文很难，___很有意思。
+  answer: 但是
+  hint: (but, however)
+  lemma: 但是
+  target: 但是
+  sentence: 中文很难，但是很有意思。
+  sentenceTranslation: Chinese is hard but very interesting.
+  explanation: 可是 and 不过 are similar and a little softer.
+  acceptedAnswers:
+    - 可是
+    - 不过
+    - 但
+  reading: dànshì · Zhōngwén hěn nán, dànshì hěn yǒu yìsi.
+  grammarTags:
+    - conjunction
+- id: mandarin-chinese-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: work-study
+  cardType: cloze
+  prompt: 这___书很有意思。
+  answer: 本
+  hint: (measure word for books)
+  lemma: 本
+  target: 本
+  sentence: 这本书很有意思。
+  sentenceTranslation: This book is very interesting.
+  explanation: Used for bound things such as books, notebooks and magazines.
+  reading: běn · Zhè běn shū hěn yǒu yìsi.
+  grammarTags:
+    - measure-word
+- id: mandarin-chinese-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: time-numbers
+  cardType: cloze
+  prompt: 请问，___几点了？
+  answer: 现在
+  hint: (now)
+  lemma: 现在
+  target: 现在
+  sentence: 请问，现在几点了？
+  sentenceTranslation: Excuse me, what time is it now?
+  explanation: Goes before the verb. Very common when asking the time.
+  reading: xiànzài · Qǐngwèn, xiànzài jǐ diǎn le?
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: opinions
+  cardType: production
+  prompt: to like
+  answer: 喜欢
+  lemma: 喜欢
+  target: 喜欢
+  sentence: 我很喜欢中国菜。
+  sentenceTranslation: I really like Chinese food.
+  explanation: Can be followed by a noun or a verb with nothing in between.
+  reading: xǐhuan · Wǒ hěn xǐhuan Zhōngguó cài.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: travel
+  cardType: cloze
+  prompt: 我们下午两点___上海。
+  answer: 到
+  hint: (to arrive, to reach)
+  lemma: 到
+  target: 到
+  sentence: 我们下午两点到上海。
+  sentenceTranslation: We arrive in Shanghai at two in the afternoon.
+  explanation: As a verb it means arrive. After another verb it shows success.
+  acceptedAnswers:
+    - 到达
+  reading: dào · Wǒmen xiàwǔ liǎng diǎn dào Shànghǎi.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: work-study
+  cardType: recognition
+  prompt: 公司
+  answer: company
+  lemma: 公司
+  target: 公司
+  sentence: 我爸爸的公司在上海。
+  sentenceTranslation: My dad's company is in Shanghai.
+  explanation: People say 去公司 to mean go to the office.
+  acceptedAnswers:
+    - office
+  reading: gōngsī · Wǒ bàba de gōngsī zài Shànghǎi.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: time-numbers
+  cardType: recognition
+  prompt: 时候
+  answer: time
+  lemma: 时候
+  target: 时候
+  sentence: 我小时候住在上海。
+  sentenceTranslation: I lived in Shanghai when I was small.
+  explanation: Often comes after a clause with 的 to mean when something happens.
+  acceptedAnswers:
+    - moment
+  reading: shíhou · Wǒ xiǎoshíhou zhù zài Shànghǎi.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: daily-routine
+  cardType: production
+  prompt: mobile phone, cell phone
+  answer: 手机
+  lemma: 手机
+  target: 手机
+  sentence: 我的手机在桌子上。
+  sentenceTranslation: My phone is on the table.
+  explanation: Literally hand machine.
+  acceptedAnswers:
+    - 电话
+  reading: shǒujī · Wǒ de shǒujī zài zhuōzi shàng.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: time-numbers
+  cardType: cloze
+  prompt: 今天几___？我忘了。
+  answer: 号
+  hint: (date, number - day of the month)
+  lemma: 号
+  target: 号
+  sentence: 今天几号？我忘了。
+  sentenceTranslation: What's the date today? I forgot.
+  explanation: Spoken word for the day of the month. Writing uses 日.
+  acceptedAnswers:
+    - 日
+  reading: hào · Jīntiān jǐ hào? Wǒ wàng le.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: work-study
+  cardType: production
+  prompt: student
+  answer: 学生
+  lemma: 学生
+  target: 学生
+  sentence: 我不是学生，我工作了。
+  sentenceTranslation: I'm not a student, I work now.
+  explanation: 生 is light here. A university student is 大学生.
+  reading: xuésheng · Wǒ bú shì xuésheng, wǒ gōngzuò le.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: time-numbers
+  cardType: recognition
+  prompt: 第一
+  answer: first
+  lemma: 第一
+  target: 第一
+  sentence: 这是我第一次来中国。
+  sentenceTranslation: This is my first time coming to China.
+  explanation: 第 before any number makes it an ordinal.
+  acceptedAnswers:
+    - number one
+  reading: dì-yī · Zhè shì wǒ dì-yī cì lái Zhōngguó.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: daily-routine
+  cardType: cloze
+  prompt: 我和爸爸妈妈___在一起。
+  answer: 住
+  hint: (to live - in a place)
+  lemma: 住
+  target: 住
+  sentence: 我和爸爸妈妈住在一起。
+  sentenceTranslation: I live with my mum and dad.
+  explanation: Followed by 在 and the place. Also used for staying at a hotel.
+  reading: zhù · Wǒ hé bàba māma zhù zài yìqǐ.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: greetings
+  cardType: recognition
+  prompt: 男人
+  answer: man
+  lemma: 男人
+  target: 男人
+  sentence: 那个男人是谁？
+  sentenceTranslation: Who is that man?
+  explanation: 男 marks male before other nouns too, such as 男老师.
+  reading: nánrén · Nàge nánrén shì shéi?
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: work-study
+  cardType: cloze
+  prompt: 我姐姐___说三种语言。
+  answer: 会
+  hint: (can - learned skill, know how to)
+  lemma: 会
+  target: 会
+  sentence: 我姐姐会说三种语言。
+  sentenceTranslation: My older sister can speak three languages.
+  explanation: For skills you have learned. For being able in this situation use 能.
+  reading: huì · Wǒ jiějie huì shuō sān zhǒng yǔyán.
+  grammarTags:
+    - modal-verb
+- id: mandarin-chinese-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: work-study
+  cardType: recognition
+  prompt: 大学
+  answer: university
+  lemma: 大学
+  target: 大学
+  sentence: 我姐姐在大学工作。
+  sentenceTranslation: My older sister works at a university.
+  explanation: Going to university is 上大学.
+  acceptedAnswers:
+    - college
+  reading: dàxué · Wǒ jiějie zài dàxué gōngzuò.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: travel
+  cardType: cloze
+  prompt: 我们___吧，太晚了。
+  answer: 走
+  hint: (to walk, to leave)
+  lemma: 走
+  target: 走
+  sentence: 我们走吧，太晚了。
+  sentenceTranslation: Let's leave, it's too late.
+  explanation: Means walk or leave, but not go to a place, which is 去.
+  reading: zǒu · Wǒmen zǒu ba, tài wǎn le.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: opinions
+  cardType: recognition
+  prompt: 小
+  answer: small
+  lemma: 小
+  target: 小
+  sentence: 这双鞋太小了。
+  sentenceTranslation: This pair of shoes is too small.
+  explanation: Before a family name it is a friendly way to address someone younger.
+  acceptedAnswers:
+    - little
+  reading: xiǎo · Zhè shuāng xié tài xiǎo le.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: health-help
+  cardType: recognition
+  prompt: 医院
+  answer: hospital
+  lemma: 医院
+  target: 医院
+  sentence: 他病了，要去医院。
+  sentenceTranslation: He is ill and has to go to hospital.
+  explanation: People also go here for minor illness, not just emergencies.
+  reading: yīyuàn · Tā bìng le, yào qù yīyuàn.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: daily-routine
+  cardType: recognition
+  prompt: 吃
+  answer: to eat
+  lemma: 吃
+  target: 吃
+  sentence: 你想吃米饭吗？
+  sentenceTranslation: Do you want to eat rice?
+  explanation: Eating in general is 吃饭, even when there is no rice.
+  acceptedAnswers:
+    - eat
+  reading: chī · Nǐ xiǎng chī mǐfàn ma?
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: greetings
+  cardType: production
+  prompt: friend
+  answer: 朋友
+  lemma: 朋友
+  target: 朋友
+  sentence: 他是我最好的朋友。
+  sentenceTranslation: He is my best friend.
+  explanation: 男朋友 is boyfriend and 女朋友 is girlfriend.
+  acceptedAnswers:
+    - 好友
+  reading: péngyou · Tā shì wǒ zuìhǎo de péngyou.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: connectors
+  cardType: recognition
+  prompt: 太
+  answer: too, extremely
+  lemma: 太
+  target: 太
+  sentence: 这个菜太辣了。
+  sentenceTranslation: This dish is too spicy.
+  explanation: Often pairs with 了 at the end. With praise it means so or really.
+  acceptedAnswers:
+    - too
+    - extremely
+  reading: tài · Zhège cài tài là le.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: greetings
+  cardType: recognition
+  prompt: 先生
+  answer: Mr.
+  lemma: 先生
+  target: 先生
+  sentence: 王先生，请坐这儿。
+  sentenceTranslation: Mr Wang, please sit here.
+  explanation: The title follows the family name. 我先生 means my husband.
+  acceptedAnswers:
+    - sir
+    - husband
+  reading: xiānsheng · Wáng xiānsheng, qǐng zuò zhèr.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: shopping
+  cardType: recognition
+  prompt: 东西
+  answer: thing
+  lemma: 东西
+  target: 东西
+  sentence: 我今天想去超市买东西。
+  sentenceTranslation: I want to go to the supermarket to buy things today.
+  explanation: 西 is light. With full tones the same characters mean east and west.
+  acceptedAnswers:
+    - stuff
+  reading: dōngxi · Wǒ jīntiān xiǎng qù chāoshì mǎi dōngxi.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: connectors
+  cardType: cloze
+  prompt: 我很累，___想休息。
+  answer: 所以
+  hint: (so, therefore)
+  lemma: 所以
+  target: 所以
+  sentence: 我很累，所以想休息。
+  sentenceTranslation: I'm tired, so I want to rest.
+  explanation: Introduces the result. Starts the second half of the sentence.
+  reading: suǒyǐ · Wǒ hěn lèi, suǒyǐ xiǎng xiūxi.
+  grammarTags:
+    - conjunction
+- id: mandarin-chinese-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: greetings
+  cardType: recognition
+  prompt: 女儿
+  answer: daughter
+  lemma: 女儿
+  target: 女儿
+  sentence: 他女儿会说三种语言。
+  sentenceTranslation: His daughter can speak three languages.
+  explanation: Here 儿 is said as its own syllable, ér.
+  reading: nǚ'ér · Tā nǚ'ér huì shuō sān zhǒng yǔyán.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: work-study
+  cardType: recognition
+  prompt: 学校
+  answer: school
+  lemma: 学校
+  target: 学校
+  sentence: 我们的学校非常大。
+  sentenceTranslation: Our school is very big.
+  explanation: Covers any level from primary school to university.
+  reading: xuéxiào · Wǒmen de xuéxiào fēicháng dà.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: shopping
+  cardType: cloze
+  prompt: ___红色的多少钱？
+  answer: 那个
+  hint: (that one, that)
+  lemma: 那个
+  target: 那个
+  sentence: 那个红色的多少钱？
+  sentenceTranslation: How much is that red one?
+  explanation: Also used as a filler sound like um, often said as nèige.
+  reading: nàge · Nàge hóngsè de duōshao qián?
+  grammarTags:
+    - pronoun
+  acceptedAnswers:
+    - 那一个
+- id: mandarin-chinese-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: work-study
+  cardType: recognition
+  prompt: 写
+  answer: to write
+  lemma: 写
+  target: 写
+  sentence: 我会写你的名字。
+  sentenceTranslation: I can write your name.
+  explanation: Write characters is 写字.
+  acceptedAnswers:
+    - write
+  reading: xiě · Wǒ huì xiě nǐ de míngzi.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: daily-routine
+  cardType: production
+  prompt: name
+  answer: 名字
+  lemma: 名字
+  target: 名字
+  sentence: 你的名字怎么写？
+  sentenceTranslation: How do you write your name?
+  explanation: Family name comes first in Chinese, then the given name.
+  acceptedAnswers:
+    - 姓名
+  reading: míngzi · Nǐ de míngzi zěnme xiě?
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: greetings
+  cardType: recognition
+  prompt: 您
+  answer: you (polite)
+  lemma: 您
+  target: 您
+  sentence: 您好，您要喝什么茶？
+  sentenceTranslation: Hello, what tea would you like?
+  explanation: Use with elders, customers and strangers you respect. Written with 心, the heart, below 你.
+  acceptedAnswers:
+    - you
+  reading: nín · Nín hǎo, nín yào hē shénme chá?
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: travel
+  cardType: recognition
+  prompt: 飞机
+  answer: airplane
+  lemma: 飞机
+  target: 飞机
+  sentence: 这是我第一次坐飞机。
+  sentenceTranslation: This is my first time on a plane.
+  explanation: Literally flying machine.
+  acceptedAnswers:
+    - plane
+  reading: fēijī · Zhè shì wǒ dì-yī cì zuò fēijī.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: opinions
+  cardType: cloze
+  prompt: 你女儿___可爱！
+  answer: 真
+  hint: (really, truly)
+  lemma: 真
+  target: 真
+  sentence: 你女儿真可爱！
+  sentenceTranslation: Your daughter is really cute!
+  explanation: Used for exclamations. In a plain description use 很.
+  reading: zhēn · Nǐ nǚ'ér zhēn kě'ài!
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: daily-routine
+  cardType: recognition
+  prompt: 狗
+  answer: dog
+  lemma: 狗
+  target: 狗
+  sentence: 我朋友有一只大狗。
+  sentenceTranslation: My friend has a big dog.
+  explanation: The measure word is 只 or 条.
+  reading: gǒu · Wǒ péngyou yǒu yì zhī dà gǒu.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: time-numbers
+  cardType: cloze
+  prompt: 下课___我去买菜。
+  answer: 以后
+  hint: (after, afterwards, later)
+  lemma: 以后
+  target: 以后
+  sentence: 下课以后我去买菜。
+  sentenceTranslation: After class I'm going to buy groceries.
+  explanation: Comes after the event, the reverse of English word order.
+  acceptedAnswers:
+    - 之后
+    - 后
+  reading: yǐhòu · Xiàkè yǐhòu wǒ qù mǎi cài.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: travel
+  cardType: recognition
+  prompt: 北京
+  answer: Beijing
+  lemma: 北京
+  target: 北京
+  sentence: 北京的冬天很冷。
+  sentenceTranslation: Winter in Beijing is very cold.
+  explanation: The capital. The name means northern capital.
+  reading: Běijīng · Běijīng de dōngtiān hěn lěng.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: time-numbers
+  cardType: recognition
+  prompt: 四
+  answer: four
+  lemma: 四
+  target: 四
+  sentence: 我们今天下午四点下课。
+  sentenceTranslation: We finish class at four o'clock this afternoon.
+  explanation: Sounds close to 死, die, so some buildings skip the fourth floor.
+  reading: sì · Wǒmen jīntiān xiàwǔ sì diǎn xiàkè.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: shopping
+  cardType: recognition
+  prompt: 多少
+  answer: how many, how much
+  lemma: 多少
+  target: 多少
+  sentence: 你们学校有多少学生？
+  sentenceTranslation: How many students does your school have?
+  explanation: Used for larger or unknown numbers. For fewer than about ten, use 几.
+  acceptedAnswers:
+    - how many
+    - how much
+  reading: duōshao · Nǐmen xuéxiào yǒu duōshao xuésheng?
+  grammarTags:
+    - question-word
+- id: mandarin-chinese-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: time-numbers
+  cardType: cloze
+  prompt: 你家有___个人？
+  answer: 几
+  hint: (how many - small number)
+  lemma: 几
+  target: 几
+  sentence: 你家有几个人？
+  sentenceTranslation: How many people are in your family?
+  explanation: Expects a small number and needs a measure word after it.
+  reading: jǐ · Nǐ jiā yǒu jǐ gè rén?
+  grammarTags:
+    - question-word
+- id: mandarin-chinese-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: daily-routine
+  cardType: recognition
+  prompt: 电脑
+  answer: computer
+  lemma: 电脑
+  target: 电脑
+  sentence: 我用电脑工作。
+  sentenceTranslation: I use a computer for work.
+  explanation: Literally electric brain.
+  reading: diànnǎo · Wǒ yòng diànnǎo gōngzuò.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: time-numbers
+  cardType: recognition
+  prompt: 晚上
+  answer: evening, night
+  lemma: 晚上
+  target: 晚上
+  sentence: 你今天晚上做什么？
+  sentenceTranslation: What are you doing this evening?
+  explanation: 今天晚上 is tonight. 晚上好 is the evening greeting.
+  acceptedAnswers:
+    - evening
+    - night
+  reading: wǎnshang · Nǐ jīntiān wǎnshang zuò shénme?
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: shopping
+  cardType: recognition
+  prompt: 钱
+  answer: money
+  lemma: 钱
+  target: 钱
+  sentence: 我没带钱，怎么办？
+  sentenceTranslation: I didn't bring money, what should I do?
+  explanation: 钱 is also a family name.
+  reading: qián · Wǒ méi dài qián, zěnme bàn?
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: time-numbers
+  cardType: cloze
+  prompt: 我们晚上六___见面。
+  answer: 点
+  hint: (o'clock)
+  lemma: 点
+  target: 点
+  sentence: 我们晚上六点见面。
+  sentenceTranslation: We are meeting at six in the evening.
+  explanation: Number plus 点 gives the hour. Add 半 for half past.
+  reading: diǎn · Wǒmen wǎnshang liù diǎn jiànmiàn.
+  grammarTags:
+    - measure-word
+- id: mandarin-chinese-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: work-study
+  cardType: cloze
+  prompt: 我每天___中文歌。
+  answer: 听
+  hint: (to listen, to hear)
+  lemma: 听
+  target: 听
+  sentence: 我每天听中文歌。
+  sentenceTranslation: I listen to Chinese songs every day.
+  explanation: 听 is the effort of listening. Hearing something is 听到.
+  reading: tīng · Wǒ měitiān tīng Zhōngwén gē.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: time-numbers
+  cardType: recognition
+  prompt: 小时
+  answer: hour
+  lemma: 小时
+  target: 小时
+  sentence: 我每天学习一个小时中文。
+  sentenceTranslation: I study Chinese for one hour every day.
+  explanation: Counts how long. Usually takes 个, as in 两个小时.
+  reading: xiǎoshí · Wǒ měitiān xuéxí yí gè xiǎoshí Zhōngwén.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: travel
+  cardType: production
+  prompt: airport
+  answer: 机场
+  lemma: 机场
+  target: 机场
+  sentence: 从这儿到机场要一个小时。
+  sentenceTranslation: It takes an hour from here to the airport.
+  explanation: 机 is short for 飞机. The word for a field or ground is 场.
+  reading: jīchǎng · Cóng zhèr dào jīchǎng yào yí gè xiǎoshí.
+  grammarTags:
+    - noun
+  acceptedAnswers:
+    - 飞机场
+- id: mandarin-chinese-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: time-numbers
+  cardType: recognition
+  prompt: 二
+  answer: two (the digit)
+  lemma: 二
+  target: 二
+  sentence: 今天是二月二号，星期一。
+  sentenceTranslation: Today is Monday, the second of February.
+  explanation: Used in counting, dates and phone numbers. Before a measure word use 两.
+  acceptedAnswers:
+    - two
+  reading: èr · Jīntiān shì èr yuè èr hào, xīngqīyī.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: opinions
+  cardType: cloze
+  prompt: 星期一来的人很___。
+  answer: 少
+  hint: (few, little, less)
+  lemma: 少
+  target: 少
+  sentence: 星期一来的人很少。
+  sentenceTranslation: Few people come on Mondays.
+  explanation: Before a verb it means do less of it.
+  reading: shǎo · Xīngqīyī lái de rén hěn shǎo.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: time-numbers
+  cardType: production
+  prompt: tomorrow
+  answer: 明天
+  lemma: 明天
+  target: 明天
+  sentence: 明天你有时间吗？
+  sentenceTranslation: Do you have time tomorrow?
+  explanation: The verb does not change for the future. The time word is enough.
+  reading: míngtiān · Míngtiān nǐ yǒu shíjiān ma?
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: work-study
+  cardType: recognition
+  prompt: 书
+  answer: book
+  lemma: 书
+  target: 书
+  sentence: 我正在看一本中文书。
+  sentenceTranslation: I am reading a Chinese book.
+  explanation: The measure word is 本. A bookshop is 书店.
+  reading: shū · Wǒ zhèngzài kàn yì běn Zhōngwén shū.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: connectors
+  cardType: cloze
+  prompt: 我弟弟跑___非常快。
+  answer: 得
+  hint: (particle linking a verb to how it is done)
+  lemma: 得
+  target: 得
+  sentence: 我弟弟跑得非常快。
+  sentenceTranslation: My younger brother runs very fast.
+  explanation: Goes after the verb and before the description of how well or how fast.
+  reading: de · Wǒ dìdi pǎo de fēicháng kuài.
+  grammarTags:
+    - particle
+- id: mandarin-chinese-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: health-help
+  cardType: cloze
+  prompt: ___说话，孩子在睡觉。
+  answer: 别
+  hint: (don't - command)
+  lemma: 别
+  target: 别
+  sentence: 别说话，孩子在睡觉。
+  sentenceTranslation: Don't talk, the child is sleeping.
+  explanation: A direct but common way to tell someone not to do something.
+  acceptedAnswers:
+    - 不要
+  reading: bié · Bié shuōhuà, háizi zài shuìjiào.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: opinions
+  cardType: production
+  prompt: how is it, how about it
+  answer: 怎么样
+  lemma: 怎么样
+  target: 怎么样
+  sentence: 你觉得这家饭馆怎么样？
+  sentenceTranslation: What do you think of this restaurant?
+  explanation: Asks for an opinion. It also works after a plan to mean how about that.
+  acceptedAnswers:
+    - 如何
+  reading: zěnmeyàng · Nǐ juéde zhè jiā fànguǎn zěnmeyàng?
+  grammarTags:
+    - question-word
+- id: mandarin-chinese-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: health-help
+  cardType: recognition
+  prompt: 医生
+  answer: doctor
+  lemma: 医生
+  target: 医生
+  sentence: 医生说我要多休息。
+  sentenceTranslation: The doctor says I need to rest more.
+  explanation: 大夫 is another spoken word for doctor.
+  reading: yīshēng · Yīshēng shuō wǒ yào duō xiūxi.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: food-dining
+  cardType: recognition
+  prompt: 水
+  answer: water
+  lemma: 水
+  target: 水
+  sentence: 请给我一瓶水。
+  sentenceTranslation: Please give me a bottle of water.
+  explanation: Restaurants often serve it hot. Ask for 冰水 if you want it iced.
+  reading: shuǐ · Qǐng gěi wǒ yì píng shuǐ.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: time-numbers
+  cardType: recognition
+  prompt: 去年
+  answer: last year
+  lemma: 去年
+  target: 去年
+  sentence: 我们去年去了北京。
+  sentenceTranslation: We went to Beijing last year.
+  explanation: 去 here means the one that has gone by.
+  reading: qùnián · Wǒmen qùnián qù le Běijīng.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: greetings
+  cardType: cloze
+  prompt: 今天我很___。
+  answer: 高兴
+  hint: (happy, glad)
+  lemma: 高兴
+  target: 高兴
+  sentence: 今天我很高兴。
+  sentenceTranslation: I'm very happy today.
+  explanation: Describes feeling glad about something that has happened.
+  acceptedAnswers:
+    - 开心
+    - 快乐
+  reading: gāoxìng · Jīntiān wǒ hěn gāoxìng.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: work-study
+  cardType: recognition
+  prompt: 老师
+  answer: teacher
+  lemma: 老师
+  target: 老师
+  sentence: 我们的老师是上海人。
+  sentenceTranslation: Our teacher is from Shanghai.
+  explanation: Also used as a title after a family name, such as 王老师.
+  reading: lǎoshī · Wǒmen de lǎoshī shì Shànghǎirén.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: time-numbers
+  cardType: production
+  prompt: afternoon
+  answer: 下午
+  lemma: 下午
+  target: 下午
+  sentence: 下午三点我去买东西。
+  sentenceTranslation: I'm going shopping at three in the afternoon.
+  explanation: Say the part of the day before the clock time, so 下午三点.
+  reading: xiàwǔ · Xiàwǔ sān diǎn wǒ qù mǎi dōngxi.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: daily-routine
+  cardType: recognition
+  prompt: 家
+  answer: home
+  lemma: 家
+  target: 家
+  sentence: 我家离学校很近。
+  sentenceTranslation: My home is close to school.
+  explanation: Means both the place and the people. It is also a measure word for shops.
+  acceptedAnswers:
+    - family
+  reading: jiā · Wǒ jiā lí xuéxiào hěn jìn.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: travel
+  cardType: production
+  prompt: near, close
+  answer: 近
+  lemma: 近
+  target: 近
+  sentence: 我家离公司很近。
+  sentenceTranslation: My home is close to the office.
+  explanation: Pairs with 离 in the same pattern as far.
+  reading: jìn · Wǒ jiā lí gōngsī hěn jìn.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: greetings
+  cardType: recognition
+  prompt: 儿子
+  answer: son
+  lemma: 儿子
+  target: 儿子
+  sentence: 她儿子在学校学英语。
+  sentenceTranslation: Her son studies English at school.
+  explanation: 儿 is a full syllable here, not the r ending of 哪儿.
+  reading: érzi · Tā érzi zài xuéxiào xué Yīngyǔ.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: travel
+  cardType: recognition
+  prompt: 远
+  answer: far
+  lemma: 远
+  target: 远
+  sentence: 机场离这儿很远。
+  sentenceTranslation: The airport is far from here.
+  explanation: Use A 离 B 远 to say how far apart two places are.
+  reading: yuǎn · Jīchǎng lí zhèr hěn yuǎn.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: time-numbers
+  cardType: cloze
+  prompt: 我儿子今年八___了。
+  answer: 岁
+  hint: (years old)
+  lemma: 岁
+  target: 岁
+  sentence: 我儿子今年八岁了。
+  sentenceTranslation: My son is eight years old this year.
+  explanation: No word for is appears between the person and the age.
+  reading: suì · Wǒ érzi jīnnián bā suì le.
+  grammarTags:
+    - measure-word
+- id: mandarin-chinese-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: travel
+  cardType: recognition
+  prompt: 车
+  answer: car
+  lemma: 车
+  target: 车
+  sentence: 我的车在外面。
+  sentenceTranslation: My car is outside.
+  explanation: A general word for wheeled vehicles.
+  acceptedAnswers:
+    - vehicle
+  reading: chē · Wǒ de chē zài wàimiàn.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: daily-routine
+  cardType: recognition
+  prompt: 喝
+  answer: to drink
+  lemma: 喝
+  target: 喝
+  sentence: 你要多喝水，少喝咖啡。
+  sentenceTranslation: You should drink more water and less coffee.
+  explanation: Used for drinks and also for soup.
+  acceptedAnswers:
+    - drink
+  reading: hē · Nǐ yào duō hē shuǐ, shǎo hē kāfēi.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: time-numbers
+  cardType: production
+  prompt: this year
+  answer: 今年
+  lemma: 今年
+  target: 今年
+  sentence: 我女儿今年五岁了。
+  sentenceTranslation: My daughter is five this year.
+  explanation: Last year is 去年 and next year is 明年.
+  reading: jīnnián · Wǒ nǚ'ér jīnnián wǔ suì le.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: daily-routine
+  cardType: cloze
+  prompt: 请帮我___一下门。
+  answer: 开
+  hint: (to open, to turn on, to drive)
+  lemma: 开
+  target: 开
+  sentence: 请帮我开一下门。
+  sentenceTranslation: Please open the door for me.
+  explanation: For doors, lights, machines and cars.
+  reading: kāi · Qǐng bāng wǒ kāi yíxià mén.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: time-numbers
+  cardType: cloze
+  prompt: 请等我五___。
+  answer: 分钟
+  hint: (minute - length of time)
+  lemma: 分钟
+  target: 分钟
+  sentence: 请等我五分钟。
+  sentenceTranslation: Please wait for me for five minutes.
+  explanation: Used for how long. A clock time uses only 分.
+  reading: fēnzhōng · Qǐng děng wǒ wǔ fēnzhōng.
+  grammarTags:
+    - measure-word
+- id: mandarin-chinese-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: daily-routine
+  cardType: cloze
+  prompt: 他___洗澡，请等一下。
+  answer: 正在
+  hint: (in the middle of doing)
+  lemma: 正在
+  target: 正在
+  sentence: 他正在洗澡，请等一下。
+  sentenceTranslation: He is in the shower right now, please wait.
+  explanation: Placed before a verb for an action going on now. 在 alone also works.
+  acceptedAnswers:
+    - 在
+  reading: zhèngzài · Tā zhèngzài xǐzǎo, qǐng děng yíxià.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: time-numbers
+  cardType: recognition
+  prompt: 六
+  answer: six
+  lemma: 六
+  target: 六
+  sentence: 我弟弟今年六岁了。
+  sentenceTranslation: My younger brother is six this year.
+  explanation: A lucky number linked to things going smoothly.
+  reading: liù · Wǒ dìdi jīnnián liù suì le.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: daily-routine
+  cardType: cloze
+  prompt: 请___一下门，外面很冷。
+  answer: 关
+  hint: (to close, to turn off)
+  lemma: 关
+  target: 关
+  sentence: 请关一下门，外面很冷。
+  sentenceTranslation: Please close the door, it's cold outside.
+  explanation: The opposite of 开. Works for doors, lights and machines.
+  reading: guān · Qǐng guān yíxià mén, wàimiàn hěn lěng.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: work-study
+  cardType: production
+  prompt: Chinese language
+  answer: 中文
+  lemma: 中文
+  target: 中文
+  sentence: 你的中文说得真好！
+  sentenceTranslation: You speak Chinese really well!
+  explanation: 汉语 and 普通话 are close in meaning. 普通话 is standard spoken Mandarin.
+  acceptedAnswers:
+    - 汉语
+    - 普通话
+  reading: Zhōngwén · Nǐ de Zhōngwén shuō de zhēn hǎo!
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: daily-routine
+  cardType: production
+  prompt: door, gate
+  answer: 门
+  lemma: 门
+  target: 门
+  sentence: 请帮我开门，谢谢。
+  sentenceTranslation: Please open the door for me, thanks.
+  explanation: Also a measure word for school subjects.
+  reading: mén · Qǐng bāng wǒ kāimén, xièxie.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: time-numbers
+  cardType: recognition
+  prompt: 昨天
+  answer: yesterday
+  lemma: 昨天
+  target: 昨天
+  sentence: 昨天我没去学校。
+  sentenceTranslation: I didn't go to school yesterday.
+  explanation: To say something did not happen, use 没 rather than 不.
+  reading: zuótiān · Zuótiān wǒ méi qù xuéxiào.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: greetings
+  cardType: cloze
+  prompt: 我的小狗___豆豆。
+  answer: 叫
+  hint: (to be called)
+  lemma: 叫
+  target: 叫
+  sentence: 我的小狗叫豆豆。
+  sentenceTranslation: My puppy is called Doudou.
+  explanation: Can be used for people, pets and things. It also means to call out.
+  reading: jiào · Wǒ de xiǎogǒu jiào Dòudou.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: shopping
+  cardType: production
+  prompt: to buy
+  answer: 买
+  lemma: 买
+  target: 买
+  sentence: 我想买一件衣服。
+  sentenceTranslation: I want to buy a piece of clothing.
+  explanation: Third tone. The fourth tone 卖 means sell, so the tone matters.
+  reading: mǎi · Wǒ xiǎng mǎi yí jiàn yīfu.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: daily-routine
+  cardType: recognition
+  prompt: 穿
+  answer: to wear
+  lemma: 穿
+  target: 穿
+  sentence: 今天很冷，多穿衣服。
+  sentenceTranslation: It's cold today, put on more clothes.
+  explanation: For clothes, trousers and shoes. For hats and glasses use 戴.
+  acceptedAnswers:
+    - wear
+    - to put on
+    - put on
+  reading: chuān · Jīntiān hěn lěng, duō chuān yīfu.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: shopping
+  cardType: cloze
+  prompt: 这___衣服多少钱？
+  answer: 件
+  hint: (measure word for tops and matters)
+  lemma: 件
+  target: 件
+  sentence: 这件衣服多少钱？
+  sentenceTranslation: How much is this piece of clothing?
+  explanation: Counts shirts, coats, gifts and also matters, as in 一件事.
+  reading: jiàn · Zhè jiàn yīfu duōshao qián?
+  grammarTags:
+    - measure-word
+- id: mandarin-chinese-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: opinions
+  cardType: recognition
+  prompt: 漂亮
+  answer: pretty
+  lemma: 漂亮
+  target: 漂亮
+  sentence: 你的新衣服很漂亮。
+  sentenceTranslation: Your new clothes are pretty.
+  explanation: For women, clothes, places and things. For a man say 帅.
+  acceptedAnswers:
+    - beautiful
+  reading: piàoliang · Nǐ de xīn yīfu hěn piàoliang.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: daily-routine
+  cardType: recognition
+  prompt: 每天
+  answer: every day
+  lemma: 每天
+  target: 每天
+  sentence: 我每天六点起床。
+  sentenceTranslation: I get up at six every day.
+  explanation: Often followed by 都 to stress that there is no exception.
+  reading: měitiān · Wǒ měitiān liù diǎn qǐchuáng.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: opinions
+  cardType: recognition
+  prompt: 快
+  answer: fast
+  lemma: 快
+  target: 快
+  sentence: 火车比汽车快。
+  sentenceTranslation: Trains are faster than cars.
+  explanation: Before a verb with 了 it means soon.
+  acceptedAnswers:
+    - quick
+  reading: kuài · Huǒchē bǐ qìchē kuài.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: health-help
+  cardType: cloze
+  prompt: 你能___我拿一下吗？
+  answer: 帮
+  hint: (to help)
+  lemma: 帮
+  target: 帮
+  sentence: 你能帮我拿一下吗？
+  sentenceTranslation: Can you help me hold this?
+  explanation: The person follows, then the action. 帮助 is more formal.
+  reading: bāng · Nǐ néng bāng wǒ ná yíxià ma?
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: greetings
+  cardType: recognition
+  prompt: 哥哥
+  answer: older brother
+  lemma: 哥哥
+  target: 哥哥
+  sentence: 我哥哥比我高。
+  sentenceTranslation: My older brother is taller than me.
+  explanation: Chinese always shows whether a sibling is older or younger.
+  reading: gēge · Wǒ gēge bǐ wǒ gāo.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: work-study
+  cardType: recognition
+  prompt: 同学
+  answer: classmate
+  lemma: 同学
+  target: 同学
+  sentence: 他是我的大学同学。
+  sentenceTranslation: He is my university classmate.
+  explanation: Teachers also use it to address students.
+  reading: tóngxué · Tā shì wǒ de dàxué tóngxué.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: opinions
+  cardType: recognition
+  prompt: 难
+  answer: difficult
+  lemma: 难
+  target: 难
+  sentence: 写汉字很难。
+  sentenceTranslation: Writing characters is hard.
+  explanation: Before a verb it can mean unpleasant to, as in 难吃.
+  acceptedAnswers:
+    - hard
+  reading: nán · Xiě Hànzì hěn nán.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: health-help
+  cardType: cloze
+  prompt: 我___了，今天不上班。
+  answer: 病
+  hint: (ill, sick, illness)
+  lemma: 病
+  target: 病
+  sentence: 我病了，今天不上班。
+  sentenceTranslation: I'm ill and not working today.
+  explanation: 病了 means became ill. 生病 is the full verb.
+  acceptedAnswers:
+    - 生病
+  reading: bìng · Wǒ bìng le, jīntiān bú shàngbān.
+  grammarTags:
+    - verb
+    - noun
+- id: mandarin-chinese-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: shopping
+  cardType: recognition
+  prompt: 衣服
+  answer: clothes
+  lemma: 衣服
+  target: 衣服
+  sentence: 这件衣服太小了。
+  sentenceTranslation: This piece of clothing is too small.
+  explanation: The measure word for a top or jacket is 件.
+  acceptedAnswers:
+    - clothing
+  reading: yīfu · Zhè jiàn yīfu tài xiǎo le.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: greetings
+  cardType: recognition
+  prompt: 爸爸
+  answer: dad
+  lemma: 爸爸
+  target: 爸爸
+  sentence: 我爸爸在医院工作。
+  sentenceTranslation: My dad works in a hospital.
+  explanation: 的 is usually dropped with family, so 我爸爸.
+  acceptedAnswers:
+    - father
+  reading: bàba · Wǒ bàba zài yīyuàn gōngzuò.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: shopping
+  cardType: recognition
+  prompt: 卖
+  answer: to sell
+  lemma: 卖
+  target: 卖
+  sentence: 这家店卖水果吗？
+  sentenceTranslation: Does this shop sell fruit?
+  explanation: It has a small extra top compared with 买.
+  acceptedAnswers:
+    - sell
+  reading: mài · Zhè jiā diàn mài shuǐguǒ ma?
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: opinions
+  cardType: production
+  prompt: busy
+  answer: 忙
+  lemma: 忙
+  target: 忙
+  sentence: 他工作很忙。
+  sentenceTranslation: He is busy with work.
+  explanation: A common reason to say no politely, as in 我最近很忙.
+  reading: máng · Tā gōngzuò hěn máng.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: travel
+  cardType: recognition
+  prompt: 后面
+  answer: behind
+  lemma: 后面
+  target: 后面
+  sentence: 学校后面有一个公园。
+  sentenceTranslation: There is a park behind the school.
+  explanation: The reference place comes first, so school then behind.
+  acceptedAnswers:
+    - at the back
+    - back
+  reading: hòumiàn · Xuéxiào hòumiàn yǒu yí gè gōngyuán.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: work-study
+  cardType: recognition
+  prompt: 字
+  answer: Chinese character
+  lemma: 字
+  target: 字
+  sentence: 这个字怎么读？
+  sentenceTranslation: How do you read this character?
+  explanation: A word can have one or more of these. 汉字 is the full term.
+  reading: zì · Zhège zì zěnme dú?
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: greetings
+  cardType: production
+  prompt: older sister
+  answer: 姐姐
+  lemma: 姐姐
+  target: 姐姐
+  sentence: 我姐姐在北京上大学。
+  sentenceTranslation: My older sister goes to university in Beijing.
+  explanation: The second syllable is light. A younger sister is 妹妹.
+  acceptedAnswers:
+    - 姐
+  reading: jiějie · Wǒ jiějie zài Běijīng shàng dàxué.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: work-study
+  cardType: recognition
+  prompt: 读
+  answer: to read aloud
+  lemma: 读
+  target: 读
+  sentence: 请你读这个字。
+  sentenceTranslation: Please read this character aloud.
+  explanation: Often means reading aloud in class. Silent reading is usually 看.
+  acceptedAnswers:
+    - read aloud
+    - to read
+    - read
+  reading: dú · Qǐng nǐ dú zhège zì.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: food-dining
+  cardType: recognition
+  prompt: 肉
+  answer: meat
+  lemma: 肉
+  target: 肉
+  sentence: 我不太喜欢吃肉。
+  sentenceTranslation: I don't really like eating meat.
+  explanation: On its own in a dish name it normally means pork.
+  reading: ròu · Wǒ bú tài xǐhuan chī ròu.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: daily-routine
+  cardType: production
+  prompt: weather
+  answer: 天气
+  lemma: 天气
+  target: 天气
+  sentence: 北京明天的天气怎么样？
+  sentenceTranslation: What's the weather like in Beijing tomorrow?
+  explanation: A safe small talk topic. Starts with 天, sky or day.
+  reading: tiānqì · Běijīng míngtiān de tiānqì zěnmeyàng?
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: time-numbers
+  cardType: recognition
+  prompt: 九
+  answer: nine
+  lemma: 九
+  target: 九
+  sentence: 他的女儿九岁了。
+  sentenceTranslation: His daughter is nine now.
+  explanation: Third tone. It sounds the same as 久, a long time.
+  reading: jiǔ · Tā de nǚ'ér jiǔ suì le.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: work-study
+  cardType: recognition
+  prompt: 英语
+  answer: English
+  lemma: 英语
+  target: 英语
+  sentence: 她在学校教英语。
+  sentenceTranslation: She teaches English at school.
+  explanation: 英文 is also used. 语 points to spoken language.
+  acceptedAnswers:
+    - English language
+  reading: Yīngyǔ · Tā zài xuéxiào jiāo Yīngyǔ.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: time-numbers
+  cardType: recognition
+  prompt: 星期
+  answer: week
+  lemma: 星期
+  target: 星期
+  sentence: 下个星期我要去上海。
+  sentenceTranslation: I'm going to Shanghai next week.
+  explanation: 周 is a shorter word with the same meaning. Days are 星期 plus a number.
+  reading: xīngqī · Xià gè xīngqī wǒ yào qù Shànghǎi.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: health-help
+  cardType: production
+  prompt: medicine
+  answer: 药
+  lemma: 药
+  target: 药
+  sentence: 我今天吃了三次药。
+  sentenceTranslation: I took medicine three times today.
+  explanation: In Chinese you eat medicine, so use 吃.
+  reading: yào · Wǒ jīntiān chī le sān cì yào.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: time-numbers
+  cardType: recognition
+  prompt: 五
+  answer: five
+  lemma: 五
+  target: 五
+  sentence: 我一个星期工作五天。
+  sentenceTranslation: I work five days a week.
+  explanation: Tell it apart from 我, which starts with a w and has a wider vowel.
+  reading: wǔ · Wǒ yí gè xīngqī gōngzuò wǔ tiān.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: daily-routine
+  cardType: recognition
+  prompt: 回家
+  answer: to go home
+  lemma: 回家
+  target: 回家
+  sentence: 我下班以后就回家。
+  sentenceTranslation: I go home after work.
+  explanation: 回 means return. No extra word for to is needed.
+  acceptedAnswers:
+    - go home
+  reading: huíjiā · Wǒ xiàbān yǐhòu jiù huíjiā.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: time-numbers
+  cardType: recognition
+  prompt: 七
+  answer: seven
+  lemma: 七
+  target: 七
+  sentence: 一个星期有七天。
+  sentenceTranslation: There are seven days in a week.
+  explanation: First tone, high and level.
+  reading: qī · Yí gè xīngqī yǒu qī tiān.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: opinions
+  cardType: production
+  prompt: hot
+  answer: 热
+  lemma: 热
+  target: 热
+  sentence: 今天太热了，不想出去。
+  sentenceTranslation: It's too hot today, I don't want to go out.
+  explanation: For weather, food and drinks. Spicy hot is a different word, 辣.
+  reading: rè · Jīntiān tài rè le, bù xiǎng chūqù.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: time-numbers
+  cardType: recognition
+  prompt: 早上
+  answer: morning
+  lemma: 早上
+  target: 早上
+  sentence: 我早上七点起床。
+  sentenceTranslation: I get up at seven in the morning.
+  explanation: Early morning until about nine. Late morning is 上午.
+  acceptedAnswers:
+    - early morning
+  reading: zǎoshang · Wǒ zǎoshang qī diǎn qǐchuáng.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: daily-routine
+  cardType: recognition
+  prompt: 休息
+  answer: to rest
+  lemma: 休息
+  target: 休息
+  sentence: 你太累了，休息一下吧。
+  sentenceTranslation: You're too tired, have a rest.
+  explanation: Also used for a day off work.
+  acceptedAnswers:
+    - rest
+    - to take a break
+    - take a break
+  reading: xiūxi · Nǐ tài lèi le, xiūxi yíxià ba.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: time-numbers
+  cardType: production
+  prompt: half
+  answer: 半
+  lemma: 半
+  target: 半
+  sentence: 我每天早上六点半起床。
+  sentenceTranslation: I get up at half past six every morning.
+  explanation: After an hour it means half past. Half an hour is 半个小时.
+  reading: bàn · Wǒ měitiān zǎoshang liù diǎn bàn qǐchuáng.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: travel
+  cardType: recognition
+  prompt: 坐
+  answer: to sit
+  lemma: 坐
+  target: 坐
+  sentence: 我坐地铁去上班。
+  sentenceTranslation: I take the subway to work.
+  explanation: Used for riding any vehicle you sit in, including planes.
+  acceptedAnswers:
+    - sit
+    - to take (transport)
+    - to take
+    - take (transport)
+    - take
+  reading: zuò · Wǒ zuò dìtiě qù shàngbān.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: time-numbers
+  cardType: recognition
+  prompt: 什么时候
+  answer: when
+  lemma: 什么时候
+  target: 什么时候
+  sentence: 你们今天什么时候回家？
+  sentenceTranslation: When are you going home today?
+  explanation: Goes before the verb, in the same slot as any time word.
+  acceptedAnswers:
+    - what time
+  reading: shénme shíhou · Nǐmen jīntiān shénme shíhou huíjiā?
+  grammarTags:
+    - question-word
+- id: mandarin-chinese-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: greetings
+  cardType: recognition
+  prompt: 妈妈
+  answer: mum
+  lemma: 妈妈
+  target: 妈妈
+  sentence: 妈妈做的饭很好吃。
+  sentenceTranslation: The food mum makes is delicious.
+  explanation: The second syllable is light. Watch the tone, since 马 is horse.
+  acceptedAnswers:
+    - mother
+    - mom
+  reading: māma · Māma zuò de fàn hěn hǎochī.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: food-dining
+  cardType: cloze
+  prompt: 我想喝一___热咖啡。
+  answer: 杯
+  hint: (cup of, glass of)
+  lemma: 杯
+  target: 杯
+  sentence: 我想喝一杯热咖啡。
+  sentenceTranslation: I want to drink a cup of hot coffee.
+  explanation: Measures drinks by the cup. Add 子 to get the object itself, 杯子.
+  reading: bēi · Wǒ xiǎng hē yì bēi rè kāfēi.
+  grammarTags:
+    - measure-word
+- id: mandarin-chinese-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: time-numbers
+  cardType: recognition
+  prompt: 八
+  answer: eight
+  lemma: 八
+  target: 八
+  sentence: 我八点去上班。
+  sentenceTranslation: I go to work at eight.
+  explanation: The luckiest number because it sounds close to 发, get rich.
+  reading: bā · Wǒ bā diǎn qù shàngbān.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: food-dining
+  cardType: recognition
+  prompt: 苹果
+  answer: apple
+  lemma: 苹果
+  target: 苹果
+  sentence: 妈妈买的苹果很甜。
+  sentenceTranslation: The apples Mum bought are very sweet.
+  explanation: Also the Chinese name of the phone brand.
+  reading: píngguǒ · Māma mǎi de píngguǒ hěn tián.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: daily-routine
+  cardType: recognition
+  prompt: 打电话
+  answer: to make a phone call, to call
+  lemma: 打电话
+  target: 打电话
+  sentence: 我晚上给你打电话。
+  sentenceTranslation: I'll call you this evening.
+  explanation: The person comes earlier with 给, so 给你打电话.
+  acceptedAnswers:
+    - to make a phone call
+    - make a phone call
+    - to call
+    - call
+  reading: dǎ diànhuà · Wǒ wǎnshang gěi nǐ dǎ diànhuà.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: shopping
+  cardType: cloze
+  prompt: 这种苹果五___钱一斤。
+  answer: 块
+  hint: (yuan - spoken)
+  lemma: 块
+  target: 块
+  sentence: 这种苹果五块钱一斤。
+  sentenceTranslation: This kind of apple is five yuan for half a kilo.
+  explanation: The everyday spoken word for yuan. Price tags show 元 instead.
+  acceptedAnswers:
+    - 元
+  reading: kuài · Zhè zhǒng píngguǒ wǔ kuài qián yì jīn.
+  grammarTags:
+    - measure-word
+- id: mandarin-chinese-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: travel
+  cardType: recognition
+  prompt: 火车
+  answer: train
+  lemma: 火车
+  target: 火车
+  sentence: 我们坐火车去北京。
+  sentenceTranslation: We are going to Beijing by train.
+  explanation: Literally fire vehicle. The fast trains are called 高铁.
+  reading: huǒchē · Wǒmen zuò huǒchē qù Běijīng.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: time-numbers
+  cardType: recognition
+  prompt: 生日
+  answer: birthday
+  lemma: 生日
+  target: 生日
+  sentence: 今天是我妈妈的生日。
+  sentenceTranslation: Today is my mum's birthday.
+  explanation: Happy birthday is 生日快乐.
+  reading: shēngrì · Jīntiān shì wǒ māma de shēngrì.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: food-dining
+  cardType: recognition
+  prompt: 咖啡
+  answer: coffee
+  lemma: 咖啡
+  target: 咖啡
+  sentence: 这杯咖啡太热了。
+  sentenceTranslation: This cup of coffee is too hot.
+  explanation: Borrowed by sound from the Western word.
+  reading: kāfēi · Zhè bēi kāfēi tài rè le.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: shopping
+  cardType: production
+  prompt: expensive
+  answer: 贵
+  lemma: 贵
+  target: 贵
+  sentence: 这个手机不贵。
+  sentenceTranslation: This phone is not expensive.
+  explanation: Also used politely in 您贵姓, asking for a family name.
+  reading: guì · Zhège shǒujī bú guì.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: opinions
+  cardType: recognition
+  prompt: 冷
+  answer: cold
+  lemma: 冷
+  target: 冷
+  sentence: 外面很冷，多穿点儿。
+  sentenceTranslation: It's cold outside, wear a bit more.
+  explanation: For weather and feeling cold. Drinks with ice are 冰的.
+  reading: lěng · Wàimiàn hěn lěng, duō chuān diǎnr.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: food-dining
+  cardType: production
+  prompt: tea
+  answer: 茶
+  lemma: 茶
+  target: 茶
+  sentence: 中国人喜欢喝热茶。
+  sentenceTranslation: Chinese people like drinking hot tea.
+  explanation: 绿茶 is green tea. Black tea is called 红茶, red tea.
+  reading: chá · Zhōngguórén xǐhuan hē rè chá.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: opinions
+  cardType: recognition
+  prompt: 慢
+  answer: slow
+  lemma: 慢
+  target: 慢
+  sentence: 这个电脑太慢了。
+  sentenceTranslation: This computer is too slow.
+  explanation: 慢走 is a polite phrase to a guest who is leaving.
+  reading: màn · Zhège diànnǎo tài màn le.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: recognition
+  prompt: 上班
+  answer: to go to work
+  lemma: 上班
+  target: 上班
+  sentence: 我妈妈八点上班。
+  sentenceTranslation: My mum starts work at eight.
+  explanation: Being on duty at a job. Finishing for the day is 下班.
+  acceptedAnswers:
+    - go to work
+    - to be at work
+    - be at work
+  reading: shàngbān · Wǒ māma bā diǎn shàngbān.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: shopping
+  cardType: production
+  prompt: shop, store
+  answer: 商店
+  lemma: 商店
+  target: 商店
+  sentence: 请问，这家商店几点开门？
+  sentenceTranslation: Excuse me, what time does this shop open?
+  explanation: 店 alone attaches to many shop types, such as 书店.
+  acceptedAnswers:
+    - 店
+  reading: shāngdiàn · Qǐngwèn, zhè jiā shāngdiàn jǐ diǎn kāimén?
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: travel
+  cardType: recognition
+  prompt: 外面
+  answer: outside
+  lemma: 外面
+  target: 外面
+  sentence: 外面在下雨，别出去。
+  sentenceTranslation: It's raining outside, don't go out.
+  explanation: The opposite is 里面, inside.
+  reading: wàimiàn · Wàimiàn zài xiàyǔ, bié chūqù.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: food-dining
+  cardType: cloze
+  prompt: 我___了，想吃饭。
+  answer: 饿
+  hint: (hungry)
+  lemma: 饿
+  target: 饿
+  sentence: 我饿了，想吃饭。
+  sentenceTranslation: I'm hungry and want to eat.
+  explanation: 了 shows the feeling has just started.
+  reading: è · Wǒ è le, xiǎng chīfàn.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: travel
+  cardType: production
+  prompt: to drive
+  answer: 开车
+  lemma: 开车
+  target: 开车
+  sentence: 他每天开车去公司。
+  sentenceTranslation: He drives to the office every day.
+  explanation: 开 also means open and turn on.
+  reading: kāichē · Tā měitiān kāichē qù gōngsī.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: shopping
+  cardType: recognition
+  prompt: 便宜
+  answer: cheap
+  lemma: 便宜
+  target: 便宜
+  sentence: 这里的水果很便宜。
+  sentenceTranslation: The fruit here is cheap.
+  explanation: 便 is read pián in this word only.
+  acceptedAnswers:
+    - inexpensive
+  reading: piányi · Zhèlǐ de shuǐguǒ hěn piányi.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: travel
+  cardType: cloze
+  prompt: 你今天想去___？
+  answer: 哪儿
+  hint: (where)
+  lemma: 哪儿
+  target: 哪儿
+  sentence: 你今天想去哪儿？
+  sentenceTranslation: Where do you want to go today?
+  explanation: Stays in the place of the answer. 哪里 is the same word used across China.
+  acceptedAnswers:
+    - 哪里
+    - 什么地方
+  reading: nǎr · Nǐ jīntiān xiǎng qù nǎr?
+  grammarTags:
+    - question-word
+- id: mandarin-chinese-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: time-numbers
+  cardType: recognition
+  prompt: 千
+  answer: thousand
+  lemma: 千
+  target: 千
+  sentence: 这个手机要三千块钱。
+  sentenceTranslation: This phone costs three thousand yuan.
+  explanation: Goes after a number, as in 两千. The next unit up is 万, ten thousand.
+  reading: qiān · Zhège shǒujī yào sān qiān kuài qián.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: travel
+  cardType: cloze
+  prompt: 我们在___等他吧。
+  answer: 这儿
+  hint: (here)
+  lemma: 这儿
+  target: 这儿
+  sentence: 我们在这儿等他吧。
+  sentenceTranslation: Let's wait for him here.
+  explanation: The northern form. 这里 means the same and is used everywhere.
+  acceptedAnswers:
+    - 这里
+  reading: zhèr · Wǒmen zài zhèr děng tā ba.
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: greetings
+  cardType: recognition
+  prompt: 妹妹
+  answer: younger sister
+  lemma: 妹妹
+  target: 妹妹
+  sentence: 她妹妹今年十岁。
+  sentenceTranslation: Her younger sister is ten this year.
+  explanation: Second syllable is light. Both have the woman part 女.
+  reading: mèimei · Tā mèimei jīnnián shí suì.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: food-dining
+  cardType: recognition
+  prompt: 水果
+  answer: fruit
+  lemma: 水果
+  target: 水果
+  sentence: 我每天都吃水果。
+  sentenceTranslation: I eat fruit every day.
+  explanation: A general word. Literally water fruit.
+  reading: shuǐguǒ · Wǒ měitiān dōu chī shuǐguǒ.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: time-numbers
+  cardType: recognition
+  prompt: 中午
+  answer: noon
+  lemma: 中午
+  target: 中午
+  sentence: 中午我们一起吃饭吧。
+  sentenceTranslation: Let's eat together at noon.
+  explanation: Roughly eleven to one. Many people rest after lunch at this time.
+  acceptedAnswers:
+    - midday
+  reading: zhōngwǔ · Zhōngwǔ wǒmen yìqǐ chīfàn ba.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: daily-routine
+  cardType: production
+  prompt: to sleep, to go to bed
+  answer: 睡觉
+  lemma: 睡觉
+  target: 睡觉
+  sentence: 孩子们都睡觉了。
+  sentenceTranslation: The children are all asleep.
+  explanation: 觉 is jiào here. To sleep eight hours is 睡八个小时.
+  acceptedAnswers:
+    - 睡
+  reading: shuìjiào · Háizimen dōu shuìjiào le.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: time-numbers
+  cardType: recognition
+  prompt: 十
+  answer: ten
+  lemma: 十
+  target: 十
+  sentence: 这个杯子只要十块钱。
+  sentenceTranslation: This cup is only ten yuan.
+  explanation: Eleven is 十一 and twenty is 二十. Numbers build up logically.
+  reading: shí · Zhège bēizi zhǐyào shí kuài qián.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: travel
+  cardType: production
+  prompt: there, over there
+  answer: 那儿
+  lemma: 那儿
+  target: 那儿
+  sentence: 你的书在那儿。
+  sentenceTranslation: Your book is over there.
+  explanation: Change the tone to third and it becomes where, 哪儿.
+  acceptedAnswers:
+    - 那里
+    - 那边
+  reading: nàr · Nǐ de shū zài nàr.
+  grammarTags:
+    - pronoun
+- id: mandarin-chinese-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: time-numbers
+  cardType: recognition
+  prompt: 明年
+  answer: next year
+  lemma: 明年
+  target: 明年
+  sentence: 他明年要去中国工作。
+  sentenceTranslation: He is going to work in China next year.
+  explanation: Follows the same pattern as 明天, tomorrow.
+  reading: míngnián · Tā míngnián yào qù Zhōngguó gōngzuò.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: food-dining
+  cardType: production
+  prompt: milk
+  answer: 牛奶
+  lemma: 牛奶
+  target: 牛奶
+  sentence: 我的孩子早上喜欢喝牛奶。
+  sentenceTranslation: My child likes to drink milk in the morning.
+  explanation: Literally cow milk. Often shortened in 奶茶, milk tea.
+  acceptedAnswers:
+    - 奶
+  reading: niúnǎi · Wǒ de háizi zǎoshang xǐhuan hē niúnǎi.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: shopping
+  cardType: recognition
+  prompt: 超市
+  answer: supermarket
+  lemma: 超市
+  target: 超市
+  sentence: 我去超市买牛奶。
+  sentenceTranslation: I'm going to the supermarket to buy milk.
+  explanation: Short for 超级市场.
+  reading: chāoshì · Wǒ qù chāoshì mǎi niúnǎi.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: daily-routine
+  cardType: recognition
+  prompt: 猫
+  answer: cat
+  lemma: 猫
+  target: 猫
+  sentence: 那只猫是白色的。
+  sentenceTranslation: That cat is white.
+  explanation: First tone. The measure word is 只.
+  reading: māo · Nà zhī māo shì báisè de.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: travel
+  cardType: production
+  prompt: taxi
+  answer: 出租车
+  lemma: 出租车
+  target: 出租车
+  sentence: 我们坐出租车去吧。
+  sentenceTranslation: Let's go by taxi.
+  explanation: Taking a taxi is also 打车.
+  acceptedAnswers:
+    - 的士
+  reading: chūzūchē · Wǒmen zuò chūzūchē qù ba.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: daily-routine
+  cardType: recognition
+  prompt: 房间
+  answer: room
+  lemma: 房间
+  target: 房间
+  sentence: 我的房间在二楼。
+  sentenceTranslation: My room is on the second floor.
+  explanation: Used at home and in hotels.
+  reading: fángjiān · Wǒ de fángjiān zài èr lóu.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: travel
+  cardType: recognition
+  prompt: 地铁
+  answer: subway, metro
+  lemma: 地铁
+  target: 地铁
+  sentence: 我觉得坐地铁很方便。
+  sentenceTranslation: I think taking the subway is convenient.
+  explanation: Short for underground railway. A station is 地铁站.
+  acceptedAnswers:
+    - subway
+    - metro
+  reading: dìtiě · Wǒ juéde zuò dìtiě hěn fāngbiàn.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: time-numbers
+  cardType: production
+  prompt: Monday
+  answer: 星期一
+  lemma: 星期一
+  target: 星期一
+  sentence: 星期一我不想上班。
+  sentenceTranslation: I don't want to work on Monday.
+  explanation: Monday to Saturday are 星期 plus one to six.
+  acceptedAnswers:
+    - 周一
+    - 礼拜一
+  reading: xīngqīyī · Xīngqīyī wǒ bù xiǎng shàngbān.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: food-dining
+  cardType: production
+  prompt: egg
+  answer: 鸡蛋
+  lemma: 鸡蛋
+  target: 鸡蛋
+  sentence: 我早上吃了一个鸡蛋。
+  sentenceTranslation: I ate an egg this morning.
+  explanation: Literally chicken egg. 鸡 on its own is chicken.
+  acceptedAnswers:
+    - 蛋
+  reading: jīdàn · Wǒ zǎoshang chī le yí gè jīdàn.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: travel
+  cardType: recognition
+  prompt: 前面
+  answer: in front
+  lemma: 前面
+  target: 前面
+  sentence: 请问，银行就在前面吗？
+  sentenceTranslation: Excuse me, is the bank just ahead?
+  explanation: The opposite is 后面. 面 can be replaced by 边.
+  acceptedAnswers:
+    - ahead
+    - front
+  reading: qiánmiàn · Qǐngwèn, yínháng jiù zài qiánmiàn ma?
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: daily-routine
+  cardType: recognition
+  prompt: 起床
+  answer: to get up
+  lemma: 起床
+  target: 起床
+  sentence: 他星期天十点起床。
+  sentenceTranslation: He gets up at ten on Sundays.
+  explanation: 床 means bed. This is about leaving bed, not simply waking.
+  acceptedAnswers:
+    - get up
+    - to get out of bed
+    - get out of bed
+  reading: qǐchuáng · Tā xīngqītiān shí diǎn qǐchuáng.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: travel
+  cardType: cloze
+  prompt: 医院___有药店。
+  answer: 旁边
+  hint: (beside, next to)
+  lemma: 旁边
+  target: 旁边
+  sentence: 医院旁边有药店。
+  sentenceTranslation: There is a pharmacy next to the hospital.
+  explanation: Said after the thing it is next to.
+  acceptedAnswers:
+    - 边上
+  reading: pángbiān · Yīyuàn pángbiān yǒu yàodiàn.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: food-dining
+  cardType: cloze
+  prompt: 我要买两___水。
+  answer: 瓶
+  hint: (bottle of)
+  lemma: 瓶
+  target: 瓶
+  sentence: 我要买两瓶水。
+  sentenceTranslation: I want to buy two bottles of water.
+  explanation: The object itself is 瓶子.
+  reading: píng · Wǒ yào mǎi liǎng píng shuǐ.
+  grammarTags:
+    - measure-word
+- id: mandarin-chinese-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: travel
+  cardType: production
+  prompt: hotel
+  answer: 酒店
+  lemma: 酒店
+  target: 酒店
+  sentence: 我们的酒店在火车站旁边。
+  sentenceTranslation: Our hotel is next to the train station.
+  explanation: Literally wine shop, but it means hotel. 宾馆 is similar.
+  acceptedAnswers:
+    - 宾馆
+    - 旅馆
+    - 饭店
+  reading: jiǔdiàn · Wǒmen de jiǔdiàn zài huǒchēzhàn pángbiān.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: time-numbers
+  cardType: recognition
+  prompt: 上午
+  answer: morning (before noon)
+  lemma: 上午
+  target: 上午
+  sentence: 明天上午我有课。
+  sentenceTranslation: I have class tomorrow morning.
+  explanation: Covers the working part of the morning until noon.
+  acceptedAnswers:
+    - morning
+    - late morning
+  reading: shàngwǔ · Míngtiān shàngwǔ wǒ yǒu kè.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: work-study
+  cardType: recognition
+  prompt: 上课
+  answer: to have class
+  lemma: 上课
+  target: 上课
+  sentence: 我们星期二上午上课。
+  sentenceTranslation: We have class on Tuesday morning.
+  explanation: For both the student and the teacher. The end of class is 下课.
+  acceptedAnswers:
+    - have class
+    - to go to class
+    - go to class
+  reading: shàngkè · Wǒmen xīngqī èr shàngwǔ shàngkè.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: time-numbers
+  cardType: recognition
+  prompt: 一百
+  answer: one hundred
+  lemma: 一百
+  target: 一百
+  sentence: 这件衣服一百块钱。
+  sentenceTranslation: This piece of clothing is one hundred yuan.
+  explanation: 百 needs a number before it, so say 一百 and not just 百.
+  reading: yìbǎi · Zhè jiàn yīfu yìbǎi kuài qián.
+  grammarTags:
+    - numeral
+- id: mandarin-chinese-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: daily-routine
+  cardType: production
+  prompt: to finish work, to get off work
+  answer: 下班
+  lemma: 下班
+  target: 下班
+  sentence: 你今天晚上几点下班？
+  sentenceTranslation: What time do you finish work this evening?
+  explanation: Adding 了 means already finished, as in 我下班了.
+  reading: xiàbān · Nǐ jīntiān wǎnshang jǐ diǎn xiàbān?
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: travel
+  cardType: recognition
+  prompt: 右边
+  answer: right side, the right
+  lemma: 右边
+  target: 右边
+  sentence: 超市在银行右边。
+  sentenceTranslation: The supermarket is to the right of the bank.
+  explanation: Contains 口, mouth, which helps you tell it from the word for left.
+  acceptedAnswers:
+    - right side
+    - the right
+  reading: yòubiān · Chāoshì zài yínháng yòubiān.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: daily-routine
+  cardType: production
+  prompt: to rain
+  answer: 下雨
+  lemma: 下雨
+  target: 下雨
+  sentence: 外面下雨了，你别走。
+  sentenceTranslation: It has started raining outside, don't leave.
+  explanation: Literally falls rain. No word for it is needed as a subject.
+  reading: xiàyǔ · Wàimiàn xiàyǔ le, nǐ bié zǒu.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: food-dining
+  cardType: production
+  prompt: to cook
+  answer: 做饭
+  lemma: 做饭
+  target: 做饭
+  sentence: 我爸爸每天做饭。
+  sentenceTranslation: My dad cooks every day.
+  explanation: Literally make rice or meal. 饭 can stand for any meal.
+  acceptedAnswers:
+    - 烧饭
+    - 煮饭
+  reading: zuòfàn · Wǒ bàba měitiān zuòfàn.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: daily-routine
+  cardType: recognition
+  prompt: 桌子
+  answer: table
+  lemma: 桌子
+  target: 桌子
+  sentence: 我的桌子上有一本书。
+  sentenceTranslation: There is a book on my table.
+  explanation: 子 is a light noun ending with no meaning of its own.
+  acceptedAnswers:
+    - desk
+  reading: zhuōzi · Wǒ de zhuōzi shàng yǒu yì běn shū.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: food-dining
+  cardType: production
+  prompt: dinner, evening meal
+  answer: 晚饭
+  lemma: 晚饭
+  target: 晚饭
+  sentence: 我们每天七点吃晚饭。
+  sentenceTranslation: We eat dinner at seven every day.
+  explanation: 晚 means late or evening, the same as in 晚上.
+  acceptedAnswers:
+    - 晚餐
+  reading: wǎnfàn · Wǒmen měitiān qī diǎn chī wǎnfàn.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: time-numbers
+  cardType: production
+  prompt: Sunday
+  answer: 星期天
+  lemma: 星期天
+  target: 星期天
+  sentence: 星期天我们去公园。
+  sentenceTranslation: We go to the park on Sunday.
+  explanation: The odd one out because it does not use a number. 星期日 is more formal.
+  acceptedAnswers:
+    - 星期日
+    - 周日
+    - 礼拜天
+  reading: xīngqītiān · Xīngqītiān wǒmen qù gōngyuán.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: food-dining
+  cardType: cloze
+  prompt: 这个___有点儿辣。
+  answer: 菜
+  hint: (dish, vegetable)
+  lemma: 菜
+  target: 菜
+  sentence: 这个菜有点儿辣。
+  sentenceTranslation: This dish is a little spicy.
+  explanation: Means vegetables, a dish on the table, or a whole cuisine.
+  reading: cài · Zhège cài yǒudiǎnr là.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: connectors
+  cardType: recognition
+  prompt: 一点儿
+  answer: a little
+  lemma: 一点儿
+  target: 一点儿
+  sentence: 我想喝一点儿水。
+  sentenceTranslation: I want to drink a little water.
+  explanation: Goes before a noun or after an adjective. Before an adjective use 有点儿.
+  acceptedAnswers:
+    - a bit
+  reading: yìdiǎnr · Wǒ xiǎng hē yìdiǎnr shuǐ.
+  grammarTags:
+    - numeral
+    - measure-word
+- id: mandarin-chinese-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: shopping
+  cardType: recognition
+  prompt: 杯子
+  answer: cup
+  lemma: 杯子
+  target: 杯子
+  sentence: 这个杯子真漂亮。
+  sentenceTranslation: This cup is really pretty.
+  explanation: The object itself. 一杯 is a cupful of drink.
+  acceptedAnswers:
+    - glass
+  reading: bēizi · Zhège bēizi zhēn piàoliang.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: food-dining
+  cardType: recognition
+  prompt: 面条
+  answer: noodles
+  lemma: 面条
+  target: 面条
+  sentence: 他中午吃了面条。
+  sentenceTranslation: He ate noodles at noon.
+  explanation: In dish names it is shortened to 面, as in 牛肉面.
+  reading: miàntiáo · Tā zhōngwǔ chī le miàntiáo.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: opinions
+  cardType: cloze
+  prompt: 我觉得今天___冷。
+  answer: 有点儿
+  hint: (a bit, somewhat - unwelcome)
+  lemma: 有点儿
+  target: 有点儿
+  sentence: 我觉得今天有点儿冷。
+  sentenceTranslation: I feel it's a bit cold today.
+  explanation: Goes before an adjective and usually hints at something you do not like.
+  acceptedAnswers:
+    - 有一点儿
+    - 有点
+    - 有一点
+  reading: yǒudiǎnr · Wǒ juéde jīntiān yǒudiǎnr lěng.
+  grammarTags:
+    - adverb
+- id: mandarin-chinese-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: food-dining
+  cardType: recognition
+  prompt: 好吃
+  answer: delicious
+  lemma: 好吃
+  target: 好吃
+  sentence: 妈妈做的面条真好吃。
+  sentenceTranslation: The noodles mum makes are really tasty.
+  explanation: 好 plus a sense verb means nice to. For drinks say 好喝.
+  acceptedAnswers:
+    - tasty
+  reading: hǎochī · Māma zuò de miàntiáo zhēn hǎochī.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: daily-routine
+  cardType: recognition
+  prompt: 玩儿
+  answer: to play
+  lemma: 玩儿
+  target: 玩儿
+  sentence: 孩子们在公园玩儿。
+  sentenceTranslation: The children are playing in the park.
+  explanation: Adults use it too, for hanging out or visiting a place for fun.
+  acceptedAnswers:
+    - play
+    - to have fun
+    - have fun
+    - to hang out
+    - hang out
+  reading: wánr · Háizimen zài gōngyuán wánr.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: food-dining
+  cardType: cloze
+  prompt: 我很___，想喝水。
+  answer: 渴
+  hint: (thirsty)
+  lemma: 渴
+  target: 渴
+  sentence: 我很渴，想喝水。
+  sentenceTranslation: I'm thirsty and want to drink water.
+  explanation: Has the water part on the left. Do not confuse it with 喝, drink.
+  reading: kě · Wǒ hěn kě, xiǎng hē shuǐ.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: opinions
+  cardType: cloze
+  prompt: 今天走了很多路，很___。
+  answer: 累
+  hint: (tired)
+  lemma: 累
+  target: 累
+  sentence: 今天走了很多路，很累。
+  sentenceTranslation: I walked a lot today and I'm tired.
+  explanation: Covers both body and mind. Sleepy is 困.
+  reading: lèi · Jīntiān zǒu le hěn duō lù, hěn lèi.
+  grammarTags:
+    - adjective
+- id: mandarin-chinese-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: greetings
+  cardType: recognition
+  prompt: 弟弟
+  answer: younger brother
+  lemma: 弟弟
+  target: 弟弟
+  sentence: 我弟弟喜欢打篮球。
+  sentenceTranslation: My younger brother likes playing basketball.
+  explanation: Brothers and sisters together are 兄弟姐妹.
+  reading: dìdi · Wǒ dìdi xǐhuan dǎ lánqiú.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: daily-routine
+  cardType: recognition
+  prompt: 洗澡
+  answer: to take a shower, to take a bath
+  lemma: 洗澡
+  target: 洗澡
+  sentence: 我晚上睡觉前洗澡。
+  sentenceTranslation: I take a shower before bed at night.
+  explanation: Covers both shower and bath. 洗 alone is wash.
+  acceptedAnswers:
+    - to take a shower
+    - take a shower
+    - to take a bath
+    - take a bath
+    - to shower
+    - shower
+  reading: xǐzǎo · Wǒ wǎnshang shuìjiào qián xǐzǎo.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: travel
+  cardType: production
+  prompt: left side, the left
+  answer: 左边
+  lemma: 左边
+  target: 左边
+  sentence: 你好，洗手间在左边。
+  sentenceTranslation: Hello, the restroom is on the left.
+  explanation: Turn left is 左转 or 往左走.
+  acceptedAnswers:
+    - 左
+    - 左面
+  reading: zuǒbiān · Nǐ hǎo, xǐshǒujiān zài zuǒbiān.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: daily-routine
+  cardType: production
+  prompt: chair
+  answer: 椅子
+  lemma: 椅子
+  target: 椅子
+  sentence: 这把椅子是新的。
+  sentenceTranslation: This chair is new.
+  explanation: The measure word is 把, used for things with a handle or back.
+  reading: yǐzi · Zhè bǎ yǐzi shì xīn de.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: food-dining
+  cardType: production
+  prompt: waiter, waitress
+  answer: 服务员
+  lemma: 服务员
+  target: 服务员
+  sentence: 服务员，请给我菜单。
+  sentenceTranslation: Waiter, please give me the menu.
+  explanation: Calling this out loudly in a restaurant is normal in China.
+  reading: fúwùyuán · Fúwùyuán, qǐng gěi wǒ càidān.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: daily-routine
+  cardType: recognition
+  prompt: 洗
+  answer: to wash
+  lemma: 洗
+  target: 洗
+  sentence: 吃饭以前要洗手。
+  sentenceTranslation: Wash your hands before eating.
+  explanation: Washing clothes is 洗衣服 and washing hands is 洗手.
+  acceptedAnswers:
+    - wash
+  reading: xǐ · Chīfàn yǐqián yào xǐshǒu.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: food-dining
+  cardType: recognition
+  prompt: 菜单
+  answer: menu
+  lemma: 菜单
+  target: 菜单
+  sentence: 这个菜单没有英文。
+  sentenceTranslation: This menu has no English.
+  explanation: 单 means a list. Many places now use a code on the table instead.
+  reading: càidān · Zhège càidān méiyǒu Yīngwén.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: daily-routine
+  cardType: recognition
+  prompt: 看电视
+  answer: to watch TV
+  lemma: 看电视
+  target: 看电视
+  sentence: 我爷爷每天晚上都看电视。
+  sentenceTranslation: My grandpa watches TV every evening.
+  explanation: 电视 is made of electric and look.
+  acceptedAnswers:
+    - watch TV
+    - to watch television
+    - watch television
+  reading: kàn diànshì · Wǒ yéye měitiān wǎnshang dōu kàn diànshì.
+  grammarTags:
+    - verb
+- id: mandarin-chinese-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: food-dining
+  cardType: production
+  prompt: cooked rice
+  answer: 米饭
+  lemma: 米饭
+  target: 米饭
+  sentence: 服务员，我要两碗米饭。
+  sentenceTranslation: Waiter, I want two bowls of rice.
+  explanation: In restaurants people often just say 饭. Uncooked rice is 大米.
+  acceptedAnswers:
+    - 饭
+    - 白饭
+  reading: mǐfàn · Fúwùyuán, wǒ yào liǎng wǎn mǐfàn.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: food-dining
+  cardType: recognition
+  prompt: 早饭
+  answer: breakfast
+  lemma: 早饭
+  target: 早饭
+  sentence: 我早饭吃鸡蛋和面包。
+  sentenceTranslation: I eat eggs and bread for breakfast.
+  explanation: Lunch is 午饭 and dinner is 晚饭.
+  reading: zǎofàn · Wǒ zǎofàn chī jīdàn hé miànbāo.
+  grammarTags:
+    - noun
+- id: mandarin-chinese-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: food-dining
+  cardType: recognition
+  prompt: 饭馆
+  answer: restaurant
+  lemma: 饭馆
+  target: 饭馆
+  sentence: 我家附近有一家饭馆。
+  sentenceTranslation: There is a restaurant near my home.
+  explanation: A casual place. 餐厅 is a little smarter or inside a building.
+  reading: fànguǎn · Wǒ jiā fùjìn yǒu yì jiā fànguǎn.
+  grammarTags:
+    - noun
