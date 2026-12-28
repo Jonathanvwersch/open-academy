@@ -77,6 +77,7 @@ const receipt = z.object({
   reviewTitle: text,
   saved: z.boolean().optional().catch(undefined),
   activityCompleted: z.boolean().optional().catch(undefined),
+  graded_by: text,
   feedback: text,
   correctAnswer: text,
   solution: text,
@@ -103,6 +104,10 @@ function substantive(value?: string | null) {
 export function reviewDisplay(grade: NonNullable<ReturnType<typeof gradedReview>>, forgot = false) {
   const outcome = forgot || grade.dontRemember ? 'review' : grade.outcome;
   const answer = grade.correctAnswer?.trim() || grade.exemplar?.trim();
+  if (grade.graded_by === 'exact' && outcome !== 'correct' && !grade.retryAllowed && answer) {
+    const detail = grade.explanation?.trim();
+    return { outcome, explanation: detail && detail !== answer ? `${answer}\n${detail}` : answer };
+  }
   const explanation = [grade.solution, grade.explanation, grade.feedback]
     .map(substantive)
     .find((text) => text && text !== answer);

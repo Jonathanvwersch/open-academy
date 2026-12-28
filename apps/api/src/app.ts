@@ -6,7 +6,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
 import { env, normalizeOpenaiAppsChallenge } from './config.js';
-import { type CatalogDeck, loadDecks } from './content/decks.js';
+import { type CatalogDeck, defaultDecks } from './content/decks.js';
 import type { Database } from './db/client.js';
 import { drizzleLearnerStore } from './db/learner-store.js';
 import { registerAdminEvents } from './features/admin/events.js';
@@ -81,7 +81,7 @@ export function createApp(deps: {
   openaiAppsChallenge?: string | null;
 }) {
   const app = new Hono<ApiEnv>();
-  const decks = deps.decks ?? loadDecks();
+  const decks = () => deps.decks ?? defaultDecks();
   if (process.env.NODE_ENV === 'production') app.use('*', securityHeaders);
   const demo = deps.demo ?? null;
   const loadPaperPdf = createPaperPdfLoader(deps.db, deps.paperFetcher);
@@ -153,6 +153,7 @@ export function createApp(deps: {
                   origin: connectorOrigin(context, connector.origin),
                   db: deps.db,
                   endpoint: 'public',
+                  decks,
                   rateLimitKey: requestIp(context),
                 }).fetch(request),
               };

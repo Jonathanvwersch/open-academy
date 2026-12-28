@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { cardType } from '../../../content/decks.js';
 import { placementAnswer, timedQuiz } from './assessments.js';
 import { args, exercise, next, nextStep, rubric, savedWork, tutoring } from './common.js';
 import { papers, project } from './coursework.js';
@@ -52,13 +53,18 @@ const activityRef = {
 };
 const activity = z.object({ ...activityRef, next });
 const error = z.object({ error: z.string() });
+const question = exercise.extend({
+  reading: z.string().optional(),
+  hint: z.string().optional(),
+  cardType: cardType.optional(),
+});
 const questionTurn = activity.extend({
   stage: z.enum(['question', 'explain_it']),
   questionNumber: z.number().optional(),
   totalQuestions: z.number().optional(),
   tutoring,
   context: context.optional(),
-  question: exercise,
+  question,
   target,
   upNext: preview,
 });
@@ -149,6 +155,10 @@ const feedback = {
 };
 const attempt = z.looseObject({
   ...feedback,
+  sentence: z.string().optional(),
+  sentenceTranslation: z.string().optional(),
+  reading: z.string().optional(),
+  explanation: z.string().optional(),
   reviewTitle: z.string().optional(),
   title: z.string().nullish(),
   status: z.literal('graded'),
@@ -178,7 +188,7 @@ const attempt = z.looseObject({
   next: next.optional(),
   arguments: args.optional(),
   upNext: preview.optional(),
-  question: exercise.optional(),
+  question: question.optional(),
   target: target.optional(),
   tutoring: tutoring.optional(),
   context: context.optional(),

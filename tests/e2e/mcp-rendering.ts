@@ -8,6 +8,22 @@ async function expectReviewFont(heading: Locator) {
 }
 
 export function renderingTests() {
+  for (const dontRemember of [true, false]) {
+    test(`A missed flashcard shows its answer and explanation with dontRemember ${dontRemember}`, async ({
+      page,
+    }) => {
+      const { frame } = await mount(page, 'review', {
+        outcome: 'incorrect',
+        graded_by: 'exact',
+        dontRemember,
+        correctAnswer: 'hello',
+        explanation: 'A daytime greeting.',
+        feedback: 'hello\nA daytime greeting.',
+      });
+      await expect(frame.locator('#card > p')).toHaveText(['hello A daytime greeting.']);
+    });
+  }
+
   test('an empty filtered review offers deck counts in chat', async ({ page }) => {
     const { frame, button, calls } = await mount(page, 'review', {
       stage: 'no_due_cards',

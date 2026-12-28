@@ -82,7 +82,10 @@ allow 1000 each. Custom cards can supply the same details through `save_review_i
 A subscription skips earlier levels and applies its situation filter to both scheduling
 and export. Ten catalog cards become due immediately. Reviewing every active card once
 unlocks the next batch. A card counts toward mastery when its latest answer was correct.
-Custom additions are due the next day and never block the next catalog batch.
+Custom deck additions are due immediately and never block the next catalog batch.
+Standalone cards saved without a deck become due at the next local midnight.
+Only recognition cards with a visible `target` can show a reading before grading.
+The full reading and example sentences are available after grading.
 
 Starting a deck returns the effective `startLevel` and `situation` alongside the current
 level and unlocked count. Omission selects the first declared level and all situations

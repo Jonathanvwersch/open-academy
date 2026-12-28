@@ -2,11 +2,13 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import type { ContentIndex } from '@open-academy/engine';
 import { z } from 'zod';
 import { env } from '../../config.js';
+import { type CatalogDeck, defaultDecks } from '../../content/decks.js';
 import { unknownPublicCourseMessage } from '../../content/messages.js';
 import type { Database } from '../../db/client.js';
 import { registerAppResources } from '../mcp-apps/resources.js';
 import { read as annotations, write } from '../mcp-tool-annotations.js';
 import { courseAuthoringGuideUri, readCourseAuthoringGuide } from './course-authoring-guide.js';
+import { registerPublicDecks } from './deck-tools.js';
 import { registerFeedbackTool } from './feedback-tool.js';
 import { registerGetStarted } from './get-started.js';
 import {
@@ -92,6 +94,7 @@ export function createPublicLessonsMcp(
     extend,
     origin,
     signedIn = false,
+    decks = defaultDecks,
     db,
     endpoint,
     rateLimitKey,
@@ -100,6 +103,7 @@ export function createPublicLessonsMcp(
     clientName,
   }: {
     study?: StudyAccess;
+    decks?: () => CatalogDeck[];
     extend?: (server: McpServer) => void;
     origin?: string;
     signedIn?: boolean;
@@ -430,6 +434,7 @@ export function createPublicLessonsMcp(
         clientName,
         security,
       });
+      if (!study) registerPublicDecks(server, decks);
       extend?.(server);
       if (study) {
         registerAppResources(server);

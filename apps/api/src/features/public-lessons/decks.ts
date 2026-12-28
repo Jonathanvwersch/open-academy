@@ -53,7 +53,7 @@ export const deckOutputs = {
 };
 export const signIn = {
   status: 403 as const,
-  body: { error: 'Sign in to save or export a deck.' },
+  body: { error: 'Sign in to use decks or save tagged cards.' },
 };
 export const missingDeck = {
   status: 404 as const,
@@ -102,7 +102,7 @@ function locked(deck: Deck, catalog: CatalogDeck | undefined, ids: (string | nul
   return selected(deck, catalog).filter((card) => !seen.has(card.id));
 }
 
-function anki(title: string, items: Item[]) {
+export function anki(title: string, items: Item[]) {
   // Anki file directives keep column names out of the first note.
   const field = (s?: string | null) =>
     s ? `"${s.replace(/[\t\r\n]+/g, ' ').replaceAll('"', '""')}"` : '';
@@ -123,6 +123,7 @@ function anki(title: string, items: Item[]) {
       item.situation && `situation::${item.situation}`,
       item.cardType && `type::${item.cardType}`,
       item.source && `source::${item.source}`,
+      ...(item.grammarTags ?? []).map((tag) => `grammar::${tag.replace(/\s+/gu, '_')}`),
     ]
       .filter(Boolean)
       .join(' ');
@@ -164,11 +165,11 @@ export function learnerDecks(
   userId: string,
   clock: () => Date,
   timeZone: string,
-  catalog: CatalogDeck[],
+  catalog: () => CatalogDeck[],
   signedIn: boolean,
 ) {
   const owner = eq(userDecks.userId, userId);
-  const find = (id: string) => catalog.find((d) => d.id === id);
+  const find = (id: string) => catalog().find((d) => d.id === id);
   async function lookup(tx: DrizzleConnection, id: string) {
     const [deck] = await tx
       .select()
@@ -265,7 +266,7 @@ export function learnerDecks(
       else byDeck.set(row.id, [row]);
     }
     const decks = owned.map((deck) => {
-      const info = catalog.find((c) => c.id === deck.catalogId);
+      const info = deck.catalogId ? find(deck.catalogId) : undefined;
       const cards = byDeck.get(deck.id) ?? [];
       return {
         deckId: deck.catalogId ?? deck.id,
@@ -292,18 +293,9 @@ export function learnerDecks(
         mastered: cards.filter((c) => c.mastered).length,
       };
     });
-    const available = catalog
-      .filter((c) => !owned.some((d) => d.catalogId === c.id))
-      .map(({ cards, id, ...meta }) => ({
-        ...meta,
-        deckId: id,
-        source: 'catalog',
-        started: false,
-        total: cards.length,
-        unlocked: 0,
-        due: 0,
-        mastered: 0,
-      }));
+    const available = catalogListing(
+      catalog().filter((c) => !owned.some((d) => d.catalogId === c.id)),
+    );
     return ok({ decks: [...decks, ...available] });
   }
   async function start({ deckId, startLevel, situation }: z.infer<typeof startDeck>) {
@@ -383,5 +375,29 @@ export function learnerDecks(
       .where(and(owner, eq(userDecks.customKey, customKey)));
     return deck;
   }
-  return { start, list, exportAnki, advance, lookup, custom };
+  function notStarted(id: string) {
+    if (!find(id)) return missingDeck;
+    return {
+      status: 409 as const,
+      body: {
+        error: signedIn
+          ? 'Use start_deck first to begin this deck.'
+          : 'Sign in and use start_deck first.',
+      },
+    };
+  }
+  return { start, list, exportAnki, advance, lookup, custom, notStarted };
+}
+
+export function catalogListing(catalog: CatalogDeck[]) {
+  return catalog.map(({ cards, id, ...meta }) => ({
+    ...meta,
+    deckId: id,
+    source: 'catalog',
+    started: false,
+    total: cards.length,
+    unlocked: 0,
+    due: 0,
+    mastered: 0,
+  }));
 }

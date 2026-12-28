@@ -228,6 +228,7 @@ export const lessonOutputs = {
     next: next.optional(),
   }),
   get_practice_hint: z.object({
+    reading: z.string().optional(),
     level: z.number(),
     text: z.string().optional(),
     hasMore: z.boolean().optional(),

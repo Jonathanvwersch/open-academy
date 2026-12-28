@@ -2,6 +2,7 @@ import { cursorInstallUrl, vscodeInstallUrl } from '@academy/shared/mcp-install'
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { expect, test, vi } from 'vitest';
 import { createApp } from '../../app.js';
+import { loadDecks } from '../../content/decks.js';
 import { loadContent } from '../../content/load.js';
 import type { Database } from '../../db/client.js';
 import { createPublicLessonsMcp } from './mcp.js';
@@ -41,7 +42,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
   'an MCP client discovers and reads public lessons (%j)',
   async (mode) => {
     const content = await fixture;
-    const app = createApp({ db, content, demo: { ttlHours: 24 }, tutorProvider: null });
+    const app = createApp({
+      db,
+      content,
+      decks: loadDecks('apps/api/tests/fixtures'),
+      demo: { ttlHours: 24 },
+      tutorProvider: null,
+    });
     const client = new Client(
       { name: 'academy-reader-test', version: '1.0' },
       { versionNegotiation: { mode } },
@@ -82,6 +89,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(tools.map((tool) => tool.name).sort()).toEqual([
         'get_started',
         'list_courses',
+        'list_decks',
         'list_lessons',
         'read_course_authoring_guide',
         'read_lesson',
@@ -99,6 +107,11 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
         idempotentHint: false,
         openWorldHint: false,
       });
+      const catalog = await client.callTool({ name: 'list_decks', arguments: {} });
+      expect(catalog.structuredContent).toMatchObject({
+        decks: [{ deckId: 'example', source: 'catalog', started: false, due: 0, total: 18 }],
+      });
+      expect(JSON.stringify(catalog)).not.toContain('Where is stop');
       const { resources } = await client.listResources();
       expect(resources).toMatchObject([
         { uri: 'academy://guides/build-a-course', mimeType: 'text/markdown' },
@@ -459,4 +472,26 @@ test('a public MCP POST closes the response body instead of leaving a stream ope
   expect(Date.now() - started).toBeLessThan(1_000);
   expect(response.status).toBe(200);
   expect(body.length).toBeGreaterThan(0);
+});
+
+test('public catalog failures never disclose file paths or card text', async () => {
+  const server = createPublicLessonsMcp(() => fixture, {
+    decks: () => {
+      throw new Error('/private/decks/a1.yaml has duplicate secret prompt');
+    },
+  });
+  const client = new Client({ name: 'catalog-test', version: '1.0' });
+  try {
+    await client.connect(
+      new StreamableHTTPClientTransport(endpoint, {
+        fetch: (input, init) => server.fetch(new Request(input, init)),
+      }),
+    );
+    const result = await client.callTool({ name: 'list_decks', arguments: {} });
+    expect(result.isError).toBe(true);
+    expect(JSON.stringify(result)).toContain('temporarily unavailable');
+    expect(JSON.stringify(result)).not.toMatch(/private|yaml|secret prompt/);
+  } finally {
+    await client.close();
+  }
 });
