@@ -24,9 +24,19 @@ import {
 } from './authorization.js';
 
 const base = '/api/mcp/oauth';
+export const registrationPath = `${base}/register`;
 export const authorizePath = `${base}/authorize`;
 export const metadataPath = '/.well-known/oauth-protected-resource/api/mcp/study';
 type Dependencies = { db: Database; origin?: string; now: () => Date; ip: (c: Context) => string };
+
+export function createRegistrationLogger(now: () => Date) {
+  const warningLimit = rateLimit(10, 60_000);
+  return (reason: 'invalid_json' | z.ZodIssue['code']) => {
+    const invalidJson = reason === 'invalid_json';
+    if (invalidJson && !warningLimit(registrationPath, +now())) return;
+    console.warn('mcp oauth registration rejected', { reason, invalidJson });
+  };
+}
 
 export function connectorOrigin(c: Context, configured?: string) {
   if (configured) return configured;
@@ -51,7 +61,10 @@ export function rateLimit(max: number, interval: number) {
   };
 }
 
-export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies) {
+export function registerConnectorDiscovery(
+  app: Hono<ApiEnv>,
+  deps: Dependencies & { logRegistrationRejection: ReturnType<typeof createRegistrationLogger> },
+) {
   const registrationLimit = rateLimit(30, 3600_000);
   const tokenLimit = rateLimit(120, 60_000);
   const resourceMetadata = (c: Context) => {
@@ -75,7 +88,7 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
       authorization_response_iss_parameter_supported: true,
       authorization_endpoint: origin + authorizePath,
       token_endpoint: `${origin + base}/token`,
-      registration_endpoint: `${origin + base}/register`,
+      registration_endpoint: origin + registrationPath,
       revocation_endpoint: `${origin + base}/revoke`,
       response_types_supported: ['code'],
       grant_types_supported: ['authorization_code', 'refresh_token'],
@@ -107,9 +120,10 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
     });
   }
   let nextRegistrationCleanup = 0;
-  app.post(`${base}/register`, async (c) => {
+  app.post(registrationPath, async (c) => {
     if (!registrationLimit(deps.ip(c), +deps.now()))
       return c.json({ error: 'temporarily_unavailable' }, 429, { 'Retry-After': '3600' });
+    const body = await c.req.json<unknown>().catch(() => undefined);
     const registration = z
       .object({
         client_name: z.string().trim().min(1).max(120).default('MCP client'),
@@ -119,8 +133,15 @@ export function registerConnectorDiscovery(app: Hono<ApiEnv>, deps: Dependencies
         response_types: z.array(z.literal('code')).optional(),
         scope: z.literal(studyScope).optional(),
       })
-      .safeParse(await c.req.json().catch(() => null));
-    if (!registration.success) return c.json({ error: 'invalid_client_metadata' }, 400);
+      .safeParse(body);
+    if (!registration.success) {
+      deps.logRegistrationRejection(
+        body === undefined
+          ? 'invalid_json'
+          : (registration.error.issues[0]?.code ?? 'invalid_type'),
+      );
+      return c.json({ error: 'invalid_client_metadata' }, 400);
+    }
     if (!(await requestBudget(deps.db, 'mcp-registration', 400, 3_600_000)))
       return c.json({ error: 'temporarily_unavailable' }, 429, { 'Retry-After': '3600' });
     const now = +deps.now();

@@ -9,7 +9,20 @@ export type PublicLesson = {
   description: string;
 };
 
+const aiQueries = [
+  'ai',
+  'artificial intelligence',
+  'ai engineering',
+  'artificial intelligence engineering',
+];
+const aiTopics = [
+  ['ml', 'machine learning'],
+  ['dl', 'deep learning'],
+  ['llm', 'large language model'],
+];
+
 const synonymGroups = [
+  ...aiTopics,
   ['bayes', 'bayesian'],
   ['flashattention', 'flash attention'],
   ['vllm'],
@@ -66,7 +79,17 @@ export function searchLessons(
   const matches = sequences.length
     ? rows.filter((row) => sequences.some((sequence) => rowMatches(row, sequence)))
     : [];
-  if (matches.length) return { matches: [...matches] };
+  if (
+    normalizeText(trimmed) === 'python' &&
+    matches.length === 1 &&
+    matches[0]?.lessonId === 'pytorch-basics'
+  ) {
+    return {
+      matches,
+      hint: 'This lesson assumes Python experience and covers training loops. For beginner Python, offer a 10-minute Socratic session in chat. Start by asking what a simple variable assignment does.',
+    };
+  }
+  if (matches.length) return { matches };
   const otherCourses =
     scope && sequences.length
       ? matchingCourseIds(
@@ -231,14 +254,20 @@ function near(left: string, right: string) {
   );
 }
 
+const maxSequences = 32;
+
 function querySequences(query: string) {
   const normalized = normalizeText(query);
   const sequences = new Map<string, string[]>();
   const add = (tokens: string[]) => {
-    if (!tokens.length || sequences.size >= 32) return;
+    if (!tokens.length || sequences.size >= maxSequences) return;
     sequences.set(tokens.join('\0'), tokens);
   };
   add(tokenize(normalized));
+  // Expand broad AI searches without widening requests for individual topics.
+  if (aiQueries.includes(normalized)) {
+    for (const phrase of [...aiQueries, ...aiTopics.flat()]) add(tokenize(phrase));
+  }
   for (const phrase of synonymPhrases(normalized)) add(tokenize(phrase));
   const choices = tokenize(normalized).map((token) => {
     const phrases = [token, ...synonymPhrases(token)];
@@ -255,8 +284,9 @@ function cartesian(choices: string[][][]) {
     for (const combo of combos) {
       for (const option of choice) {
         next.push([...combo, ...option]);
-        if (next.length >= 32) return next;
+        if (next.length >= maxSequences) break;
       }
+      if (next.length >= maxSequences) break;
     }
     combos = next;
   }

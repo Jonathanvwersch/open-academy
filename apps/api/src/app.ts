@@ -40,10 +40,12 @@ import { trackMcpRequest } from './features/public-lessons/mcp-telemetry.js';
 import {
   authorizePath,
   connectorOrigin,
+  createRegistrationLogger,
   metadataPath,
   rateLimit,
   registerConnectorConsent,
   registerConnectorDiscovery,
+  registrationPath,
 } from './features/public-lessons/oauth-routes.js';
 import type { TutorProvider } from './features/tutor/provider.js';
 import type { ApiEnv } from './http/context.js';
@@ -93,6 +95,7 @@ export function createApp(deps: {
   const mcpPath = '/api/mcp';
   const clock = deps.authClock ?? (() => new Date());
   const connector = { db: deps.db, origin: env.ACADEMY_MCP_ORIGIN, now: clock, ip: requestIp };
+  const logRegistrationRejection = createRegistrationLogger(clock);
   const publicLimit = rateLimit(180, 60_000);
   const studyLimit = rateLimit(180, 60_000);
   app.use('/api/*', async (context, next) => {
@@ -263,6 +266,9 @@ export function createApp(deps: {
           const body = await context.req.text();
           if (body.length > 0) await context.req.json();
         } catch {
+          if (demo && context.req.method === 'POST' && path === registrationPath) {
+            logRegistrationRejection('invalid_json');
+          }
           return context.json({ error: 'Invalid JSON request body.' }, 400);
         }
       }
@@ -272,7 +278,7 @@ export function createApp(deps: {
   registerAdminStats(app, deps.db);
   registerAdminEvents(app, deps.db);
   registerReleaseRoutes(app, deps.db);
-  if (demo) registerConnectorDiscovery(app, connector);
+  if (demo) registerConnectorDiscovery(app, { ...connector, logRegistrationRejection });
   app.get('/.well-known/openai-apps-challenge', (context) => {
     const token =
       deps.openaiAppsChallenge === undefined

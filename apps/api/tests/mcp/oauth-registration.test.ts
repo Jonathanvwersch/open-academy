@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { inArray } from 'drizzle-orm';
-import { afterAll, expect, test } from 'vitest';
+import { afterAll, expect, test, vi } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { createDb } from '../../src/db/client.js';
@@ -159,3 +159,104 @@ function pkce() {
   const challenge = createHash('sha256').update(verifier).digest('base64url');
   return { verifier, challenge };
 }
+
+test.each([
+  ['{"client_name":"private"', true, 'Invalid JSON request body.'],
+  ['', true, 'invalid_client_metadata'],
+  ['null', false, 'invalid_client_metadata'],
+  [
+    JSON.stringify({
+      client_name: 'private',
+      redirect_uris: 'private@example.org',
+      token: 'secret',
+    }),
+    false,
+    'invalid_client_metadata',
+  ],
+] as const)(
+  'logs only safe registration rejection details for case %#',
+  async (body, invalidJson, error) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const response = await app.request('/api/mcp/oauth/register', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body,
+      });
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error });
+      expect(warn.mock.calls).toEqual([
+        [
+          'mcp oauth registration rejected',
+          { invalidJson, reason: invalidJson ? 'invalid_json' : 'invalid_type' },
+        ],
+      ]);
+    } finally {
+      warn.mockRestore();
+    }
+  },
+);
+
+test('limits malformed JSON warnings without changing responses or using the registration quota', async () => {
+  let now = Date.now();
+  const limited = createApp({ db, demo: { ttlHours: 24 }, authClock: () => new Date(now) });
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const post = (body: string) =>
+    limited.request('/api/mcp/oauth/register', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body,
+    });
+  try {
+    for (let i = 0; i < 31; i++) {
+      const response = await post('{');
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'Invalid JSON request body.' });
+    }
+    expect(warn).toHaveBeenCalledTimes(10);
+    const metadata = await post('{}');
+    expect(metadata.status).toBe(400);
+    expect(await metadata.json()).toEqual({ error: 'invalid_client_metadata' });
+    expect(warn).toHaveBeenCalledTimes(11);
+    now += 60_000;
+    expect((await post('{')).status).toBe(400);
+    expect(warn).toHaveBeenCalledTimes(12);
+  } finally {
+    warn.mockRestore();
+  }
+});
+
+test('empty bodies share the malformed JSON warning limit and still count toward registration quota', async () => {
+  const limited = createApp({ db, demo: { ttlHours: 24 } });
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const post = (body: string) =>
+    limited.request('/api/mcp/oauth/register', { method: 'POST', body });
+  try {
+    await post('{');
+    for (let i = 0; i < 30; i++) {
+      const response = await post('');
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'invalid_client_metadata' });
+    }
+    expect(warn).toHaveBeenCalledTimes(10);
+    expect((await post('')).status).toBe(429);
+  } finally {
+    warn.mockRestore();
+  }
+});
+
+test('malformed JSON does not log a registration rejection when the connector is disabled', async () => {
+  const disabled = createApp({ db, demo: null });
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  try {
+    const response = await disabled.request('/api/mcp/oauth/register', {
+      method: 'POST',
+      body: '{',
+    });
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'Invalid JSON request body.' });
+    expect(warn).not.toHaveBeenCalled();
+  } finally {
+    warn.mockRestore();
+  }
+});

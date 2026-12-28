@@ -118,3 +118,27 @@ test('switching during a session hands off an unlocked foundation with its ownin
     await client.close();
   }
 });
+
+test('list_lessons finds AI topics and guides Python beginners before study', async () => {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const learner = await connect(app);
+  const client = await learner.open();
+  try {
+    for (const query of ['AI', 'artificial intelligence', 'AI engineering']) {
+      const page = await data(client, 'list_lessons', { query });
+      expect(page.lessons).toContainEqual(expect.objectContaining({ lessonId: 'what-is-ml' }));
+      expect(page.nextOffset).toBe(40);
+    }
+    const python = await data(client, 'list_lessons', { query: 'python' });
+    expect(python.lessons).toMatchObject([{ lessonId: 'pytorch-basics' }]);
+    expect(python.hint).toMatch(/beginner Python.*Socratic session/);
+    expect(python.hint).not.toMatch(/[:—]/);
+  } finally {
+    await client.close();
+  }
+});
