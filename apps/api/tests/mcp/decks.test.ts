@@ -224,7 +224,6 @@ test('custom cards persist details for grading and safe Anki export', async () =
       type: 'text',
       prompt: 'Open ___ (noun)',
       hint: card.hint,
-      reading: card.reading,
       cardType: card.cardType,
     });
     expect(await data(client, 'get_next_activity', { deckId, reviewNow: true })).toEqual(turn);
@@ -234,7 +233,8 @@ test('custom cards persist details for grading and safe Anki export', async () =
     });
     const args = { activityId, exerciseId, mode: 'review', stuck: true };
     const hint = await data(client, 'get_practice_hint', args);
-    expect(hint).toMatchObject({ text: card.hint, reading: card.reading, revealedSolution: false });
+    expect(hint).toMatchObject({ text: card.hint, revealedSolution: false });
+    expect(hint).not.toHaveProperty('reading');
     expect(JSON.stringify(hint)).not.toContain('window');
     expect((await call(client, 'get_practice_hint', { ...args, stuck: false })).isError).toBe(true);
     expect(JSON.stringify(turn)).not.toContain('window');
@@ -387,6 +387,7 @@ test('recall grades variants and withholds answers and example readings from clu
       ['I cannot go', 'I can’t go!', 1],
       ['لَا', 'لا', 1],
       ['help', 'helped', 0],
+      ['が', 'か', 0],
       ['お願いします', 'onegai shimasu', 1],
     ] as const;
     for (const [answer, submitted, correct] of cases) {
@@ -424,5 +425,45 @@ test('recall grades variants and withholds answers and example readings from clu
   } finally {
     await client.close();
     await other.close();
+  }
+});
+
+test('Korean readings appear before grading only for recognition prompts', async () => {
+  const client = await signed(server([]));
+  try {
+    const reading = 'joesonghamnida';
+    for (const cardType of ['recognition', 'production', 'cloze']) {
+      const recognition = cardType === 'recognition';
+      const card = {
+        cardType,
+        reading,
+        target: '죄송합니다',
+        prompt: recognition ? '죄송합니다' : cardType === 'cloze' ? '정말 ___.' : 'I am sorry',
+        answer: recognition ? 'I am sorry' : '죄송합니다',
+        hint: '(formal)',
+      };
+      const { deckId } = await data(client, 'save_review_items', {
+        deckTitle: cardType,
+        items: [card],
+      });
+      const turn = await data(client, 'get_next_activity', { deckId });
+      const { sessionId, activityId, exerciseId } = turn.target;
+      const status = await data(client, 'get_review_status', { sessionId, activityId });
+      const hint = await data(client, 'get_practice_hint', {
+        activityId,
+        exerciseId,
+        mode: 'review',
+        stuck: true,
+      });
+      for (const clue of [turn.question, status.reviewStatus.question, hint]) {
+        expect(clue.reading).toBe(recognition ? reading : undefined);
+      }
+      if (!recognition) expect(JSON.stringify([turn, status, hint])).not.toContain(reading);
+      expect(
+        await data(client, 'submit_answer', { target: turn.target, answer: card.answer }),
+      ).toMatchObject({ correct: 1, reading });
+    }
+  } finally {
+    await client.close();
   }
 });

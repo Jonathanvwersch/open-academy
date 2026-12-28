@@ -27,7 +27,13 @@ const contractions = new Map([
 export function recallKey(value: string) {
   const key = value
     .normalize('NFD')
-    .replace(/\p{M}/gu, '')
+    // Strip Latin accents, Russian stress and Arabic vowel marks. Other marks
+    // can change the letter itself, as in Japanese か and が or Hindi क and कि.
+    .replace(
+      /(?<=\p{Script=Latin})\p{M}+|(?<=\p{Script=Cyrillic})\u0301|[\u064b-\u0652\u0670]/gu,
+      '',
+    )
+    .normalize('NFC')
     .toLowerCase()
     .replace(/[’‘ʼ]/gu, "'")
     .replace(/\b[a-z]+'[a-z]+\b/g, (word) => contractions.get(word) ?? word)
@@ -58,6 +64,12 @@ export function clues(item: typeof reviewItems.$inferInsert) {
     if (!value) return;
     if (!hidden.some((answer) => answer && leaks(value, answer, recallKey))) return value;
   }
-  // Japanese readings also include a pronunciation of the complete example.
-  return { hint: safe(item.hint), reading: safe(item.reading?.split('|', 1)[0].trim()) };
+  // A transliteration can spell out a missing answer without matching its script.
+  // Only recognition prompts show the word being read. Omit the example after |.
+  const readsPrompt =
+    item.cardType === 'recognition' && (!item.target || leaks(item.prompt, item.target));
+  return {
+    hint: safe(item.hint),
+    reading: readsPrompt ? safe(item.reading?.split('|', 1)[0].trim()) : undefined,
+  };
 }

@@ -6,6 +6,8 @@ test.each([
   ['“Where is the bathroom?”', 'where is the bathroom'],
   ['где туалет?', 'где туалет'],
   ['لَا؟', 'لا'],
+  ['か\u3099', 'が'],
+  ['здра\u0301вствуйте', 'здравствуйте'],
   ['a commencé', 'a commence'],
   ['Yes,  please。', 'yes please'],
   ["don't", 'do not'],
@@ -34,6 +36,11 @@ test.each([
 });
 
 test.each([
+  ['が', 'か'],
+  ['パ', 'ハ'],
+  ['ぱ', 'ば'],
+  ['कि', 'क'],
+  ['й', 'и'],
   ['help', 'helped'],
   ['can', 'cannot'],
   ['were', "we're"],
@@ -49,6 +56,7 @@ test('reading clues omit example sentences, solutions and accepted variants', ()
   const item = {
     cardId: 'card',
     sessionId: 'session',
+    cardType: 'recognition',
     prompt: 'ありがとうございます',
     answer: 'thank you',
     acceptedAnswers: ['thanks'],
@@ -69,3 +77,22 @@ test('reading clues omit example sentences, solutions and accepted variants', ()
   }
   expect(clues({ ...item, answer: 'he', hint: 'Where is it?' }).hint).toBe('Where is it?');
 });
+
+test.each(['production', 'cloze', undefined])(
+  'withholds transliterations for %s cards',
+  (cardType) => {
+    const item = {
+      cardId: 'card',
+      sessionId: 'session',
+      cardType,
+      prompt: '정말 ___.',
+      answer: '죄송합니다',
+      reading: 'joesonghamnida',
+      hint: '(am sorry, formal)',
+    };
+    expect(clues(item)).toEqual({ hint: item.hint, reading: undefined });
+    expect(
+      clues({ ...item, cardType: 'recognition', target: item.answer }).reading,
+    ).toBeUndefined();
+  },
+);
