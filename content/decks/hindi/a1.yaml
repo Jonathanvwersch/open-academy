@@ -1,0 +1,5165 @@
+- id: hindi-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: नमस्ते
+  answer: hello
+  lemma: नमस्ते
+  target: नमस्ते
+  sentence: नमस्ते, आप कैसे हैं?
+  sentenceTranslation: Hello, how are you?
+  reading: namaste
+  acceptedAnswers:
+    - hi
+    - greetings
+  explanation: Polite greeting for any time of day. It also works as goodbye.
+  grammarTags:
+    - interjection
+- id: hindi-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: health-help
+  cardType: recognition
+  prompt: माफ़ कीजिए
+  answer: sorry
+  lemma: माफ़ कीजिए
+  target: माफ़ कीजिए
+  sentence: माफ़ कीजिए, मुझे देर हो गई।
+  sentenceTranslation: Sorry, I am late.
+  reading: māf kījie
+  acceptedAnswers:
+    - excuse me
+    - I'm sorry
+    - forgive me
+  explanation: Polite request form of माफ़ करना. It works for apologies and to get attention.
+  grammarTags:
+    - phrase
+- id: hindi-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: cloze
+  prompt: आप ___ हैं, राहुल जी?
+  answer: कैसे
+  lemma: कैसा
+  target: कैसे
+  sentence: आप कैसे हैं, राहुल जी?
+  sentenceTranslation: How are you, Rahul?
+  reading: āp kaise haĩ, rāhul jī?
+  hint: (how, to a man politely)
+  explanation: कैसा becomes कैसे when you speak respectfully to a man. Use कैसी to a woman.
+  grammarTags:
+    - question-word
+    - oblique-plural
+- id: hindi-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: health-help
+  cardType: recognition
+  prompt: मुझे समझ नहीं आया
+  answer: I did not understand
+  lemma: मुझे समझ नहीं आया
+  target: मुझे समझ नहीं आया
+  sentence: मुझे समझ नहीं आया, फिर से बोलिए।
+  sentenceTranslation: I did not understand, say it again.
+  reading: mujhe samajh nahī̃ āyā
+  acceptedAnswers:
+    - I didn't understand
+    - I didn't get it
+  explanation: Hindi uses मुझे here, so understanding comes to you.
+  grammarTags:
+    - phrase
+- id: hindi-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: recognition
+  prompt: मैं ठीक हूँ
+  answer: I am fine
+  lemma: मैं ठीक हूँ
+  target: मैं ठीक हूँ
+  sentence: मैं ठीक हूँ, और आप?
+  sentenceTranslation: I am fine, and you?
+  reading: maĩ ṭhīk hū̃
+  acceptedAnswers:
+    - I'm fine
+    - I am okay
+    - I'm okay
+  explanation: Standard reply to आप कैसे हैं. Add धन्यवाद to be extra polite.
+  grammarTags:
+    - phrase
+- id: hindi-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: health-help
+  cardType: cloze
+  prompt: क्या आप अंग्रेज़ी ___ हैं?
+  answer: बोलते
+  lemma: बोलना
+  target: बोलते
+  sentence: क्या आप अंग्रेज़ी बोलते हैं?
+  sentenceTranslation: Do you speak English?
+  reading: kyā āp angrezī bolte haĩ?
+  hint: (speak, to a man politely)
+  explanation: Use बोलती when you ask a woman.
+  grammarTags:
+    - verb
+    - habitual
+- id: hindi-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: food-dining
+  cardType: cloze
+  prompt: मुझे पानी ___, भैया।
+  answer: चाहिए
+  lemma: चाहिए
+  target: चाहिए
+  sentence: मुझे पानी चाहिए, भैया।
+  sentenceTranslation: I want water, brother.
+  reading: mujhe pānī chāhie, bhaiyā.
+  acceptedAnswers:
+    - चाहिये
+  hint: (is wanted or needed)
+  explanation: Use मुझे plus a thing plus चाहिए to ask for something. चाहिए does not change with the person.
+  grammarTags:
+    - verb
+- id: hindi-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: shopping
+  cardType: recognition
+  prompt: कितने की है
+  answer: how much is it
+  lemma: कितने की है
+  target: कितने की है
+  sentence: यह कमीज़ कितने की है?
+  sentenceTranslation: How much is this shirt?
+  reading: kitne kī hai
+  acceptedAnswers:
+    - how much does it cost
+    - how much is this
+  explanation: Say कितने का for masculine items and कितने की for feminine ones.
+  grammarTags:
+    - phrase
+- id: hindi-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: greetings
+  cardType: production
+  prompt: thank you
+  answer: धन्यवाद
+  lemma: धन्यवाद
+  target: धन्यवाद
+  sentence: आपकी मदद के लिए धन्यवाद।
+  sentenceTranslation: Thank you for your help.
+  reading: dhanyavād
+  acceptedAnswers:
+    - शुक्रिया
+    - थैंक्यू
+  hint: (Sanskrit-based, polite)
+  explanation: The formal word. In casual talk many people say शुक्रिया or simply thanks.
+  grammarTags:
+    - interjection
+- id: hindi-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: health-help
+  cardType: recognition
+  prompt: धीरे बोलिए
+  answer: speak slowly
+  lemma: धीरे बोलिए
+  target: धीरे बोलिए
+  sentence: ज़रा धीरे बोलिए, मैं हिंदी सीख रहा हूँ।
+  sentenceTranslation: Please speak slowly, I am learning Hindi.
+  reading: dhīre bolie
+  acceptedAnswers:
+    - please speak slowly
+  explanation: The ending -इए makes a polite request, so no separate word for please is needed.
+  grammarTags:
+    - phrase
+- id: hindi-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: travel
+  cardType: production
+  prompt: where is it
+  answer: कहाँ है
+  lemma: कहाँ है
+  target: कहाँ है
+  sentence: स्टेशन कहाँ है, भाई साहब?
+  sentenceTranslation: Where is the station, sir?
+  reading: kahā̃ hai
+  acceptedAnswers:
+    - कहां है
+  explanation: Put the place first, then कहाँ है.
+  grammarTags:
+    - phrase
+- id: hindi-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: greetings
+  cardType: recognition
+  prompt: जी हाँ
+  answer: "yes"
+  lemma: जी हाँ
+  target: जी हाँ
+  sentence: जी हाँ, मैं तैयार हूँ।
+  sentenceTranslation: Yes, I am ready.
+  reading: jī hā̃
+  acceptedAnswers:
+    - yes, politely
+    - yes (polite)
+  explanation: जी adds respect to a plain हाँ. Use it with elders and strangers.
+  grammarTags:
+    - phrase
+- id: hindi-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: health-help
+  cardType: recognition
+  prompt: मेरी मदद कीजिए
+  answer: please help me
+  lemma: मेरी मदद कीजिए
+  target: मेरी मदद कीजिए
+  sentence: मेरी मदद कीजिए, मेरा बैग खो गया।
+  sentenceTranslation: Please help me, my bag is lost.
+  reading: merī madad kījie
+  acceptedAnswers:
+    - help me
+  explanation: मदद is feminine, so my is मेरी.
+  grammarTags:
+    - phrase
+- id: hindi-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: travel
+  cardType: cloze
+  prompt: बाथरूम ___ है, दीदी?
+  answer: कहाँ
+  lemma: कहाँ
+  target: कहाँ
+  sentence: बाथरूम कहाँ है, दीदी?
+  sentenceTranslation: Where is the bathroom, sister?
+  reading: bāthrūm kahā̃ hai, dīdī?
+  acceptedAnswers:
+    - कहां
+  hint: (where)
+  explanation: Question words usually sit right before the verb.
+  grammarTags:
+    - question-word
+- id: hindi-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: cloze
+  prompt: जी ___, मैं छात्र हूँ।
+  answer: नहीं
+  lemma: नहीं
+  target: नहीं
+  sentence: जी नहीं, मैं छात्र हूँ।
+  sentenceTranslation: No, I am a student.
+  reading: jī nahī̃, maĩ chhātra hū̃.
+  hint: (no)
+  explanation: नहीं means both no and not. Here it answers a question.
+  grammarTags:
+    - particle
+- id: hindi-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: food-dining
+  cardType: recognition
+  prompt: एक चाय दीजिए
+  answer: one tea, please
+  lemma: एक चाय दीजिए
+  target: एक चाय दीजिए
+  sentence: एक चाय दीजिए, चीनी कम।
+  sentenceTranslation: One tea please, less sugar.
+  reading: ek chāy dījie
+  acceptedAnswers:
+    - please give one tea
+    - give me one tea
+  explanation: दीजिए is the polite request form of देना, to give.
+  grammarTags:
+    - phrase
+- id: hindi-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: daily-routine
+  cardType: production
+  prompt: no problem
+  answer: कोई बात नहीं
+  lemma: कोई बात नहीं
+  target: कोई बात नहीं
+  sentence: कोई बात नहीं, कल मिलते हैं।
+  sentenceTranslation: No problem, let us meet tomorrow.
+  reading: koī bāt nahī̃
+  hint: (reply to an apology, it does not matter)
+  explanation: Literally there is no matter. Use it when someone says sorry.
+  grammarTags:
+    - phrase
+- id: hindi-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: health-help
+  cardType: recognition
+  prompt: मुझे नहीं पता
+  answer: I do not know
+  lemma: मुझे नहीं पता
+  target: मुझे नहीं पता
+  sentence: मुझे नहीं पता, माँ से पूछो।
+  sentenceTranslation: I do not know, ask Mom.
+  reading: mujhe nahī̃ patā
+  acceptedAnswers:
+    - I don't know
+  explanation: Literally it is not known to me. मुझे नहीं मालूम means the same.
+  grammarTags:
+    - phrase
+- id: hindi-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: greetings
+  cardType: cloze
+  prompt: मेरा ___ अनिता है।
+  answer: नाम
+  lemma: नाम
+  target: नाम
+  sentence: मेरा नाम अनिता है।
+  sentenceTranslation: My name is Anita.
+  reading: merā nām anitā hai.
+  hint: (name)
+  explanation: Say मेरा नाम, then your name, then है. The verb comes last in Hindi.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: shopping
+  cardType: recognition
+  prompt: बहुत महंगा है
+  answer: it is very expensive
+  lemma: बहुत महंगा है
+  target: बहुत महंगा है
+  sentence: बहुत महंगा है, थोड़ा कम कीजिए।
+  sentenceTranslation: It is very expensive, lower it a bit.
+  reading: bahut mahangā hai
+  acceptedAnswers:
+    - it's very expensive
+    - very expensive
+    - too expensive
+  explanation: A handy opening line for bargaining in markets.
+  grammarTags:
+    - phrase
+- id: hindi-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: travel
+  cardType: cloze
+  prompt: मुझे स्टेशन ___ है।
+  answer: जाना
+  lemma: जाना
+  target: जाना
+  sentence: मुझे स्टेशन जाना है।
+  sentenceTranslation: I have to go to the station.
+  reading: mujhe sṭeshan jānā hai.
+  hint: (to go)
+  explanation: मुझे plus an infinitive plus है says that you have to or want to do something.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: health-help
+  cardType: cloze
+  prompt: मुझे ___ के पास जाना है।
+  answer: डॉक्टर
+  lemma: डॉक्टर
+  target: डॉक्टर
+  sentence: मुझे डॉक्टर के पास जाना है।
+  sentenceTranslation: I need to go to the doctor.
+  reading: mujhe ḍŏkṭar ke pās jānā hai.
+  hint: (physician)
+  explanation: के पास जाना is used for going to a person.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: greetings
+  cardType: recognition
+  prompt: आपका नाम क्या है
+  answer: what is your name
+  lemma: आपका नाम क्या है
+  target: आपका नाम क्या है
+  sentence: आपका नाम क्या है?
+  sentenceTranslation: What is your name?
+  reading: āpkā nām kyā hai
+  acceptedAnswers:
+    - what's your name
+  explanation: Literally your name what is. आपका is the polite word for your.
+  grammarTags:
+    - phrase
+- id: hindi-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: daily-routine
+  cardType: recognition
+  prompt: चलिए
+  answer: let's go
+  lemma: चलना
+  target: चलिए
+  sentence: चलिए, खाना तैयार है।
+  sentenceTranslation: Come on, the food is ready.
+  reading: chalie
+  acceptedAnswers:
+    - come on
+    - let us go
+  explanation: Polite form of चलना. With friends say चलो.
+  grammarTags:
+    - verb
+    - polite-imperative
+- id: hindi-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: food-dining
+  cardType: production
+  prompt: I do not want more
+  answer: और नहीं चाहिए
+  lemma: और नहीं चाहिए
+  target: और नहीं चाहिए
+  sentence: बस भैया, और नहीं चाहिए।
+  sentenceTranslation: That is enough, brother, I do not want more.
+  reading: aur nahī̃ chāhie
+  acceptedAnswers:
+    - मुझे और नहीं चाहिए
+  explanation: Useful when a host keeps serving you. और means more here.
+  grammarTags:
+    - phrase
+- id: hindi-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: health-help
+  cardType: cloze
+  prompt: ___ रुकिए, मैं आता हूँ।
+  answer: ज़रा
+  lemma: ज़रा
+  target: ज़रा
+  sentence: ज़रा रुकिए, मैं आता हूँ।
+  sentenceTranslation: Just wait a moment, I am coming.
+  reading: zarā rukie, maĩ ātā hū̃.
+  acceptedAnswers:
+    - जरा
+  hint: (softener, just or a little)
+  explanation: ज़रा softens a request, much like just a moment in English.
+  grammarTags:
+    - particle
+- id: hindi-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: production
+  prompt: nice to meet you
+  answer: आपसे मिलकर खुशी हुई
+  lemma: आपसे मिलकर खुशी हुई
+  target: आपसे मिलकर खुशी हुई
+  sentence: आपसे मिलकर खुशी हुई, अनिता जी।
+  sentenceTranslation: Nice to meet you, Anita.
+  reading: āpse milkar khushī huī
+  acceptedAnswers:
+    - आप से मिलकर खुशी हुई
+    - आपसे मिलकर अच्छा लगा
+  hint: (polite)
+  explanation: Literally having met you, happiness happened. Use it at a first meeting.
+  grammarTags:
+    - phrase
+- id: hindi-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: travel
+  cardType: recognition
+  prompt: सीधे जाइए
+  answer: go straight
+  lemma: सीधे जाइए
+  target: सीधे जाइए
+  sentence: सीधे जाइए, फिर बाएँ मुड़िए।
+  sentenceTranslation: Go straight, then turn left.
+  reading: sīdhe jāie
+  acceptedAnswers:
+    - please go straight
+  explanation: जाइए is the polite request form of जाना.
+  grammarTags:
+    - phrase
+- id: hindi-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: health-help
+  cardType: recognition
+  prompt: क्या हुआ
+  answer: what happened
+  lemma: क्या हुआ
+  target: क्या हुआ
+  sentence: क्या हुआ, तुम ठीक हो?
+  sentenceTranslation: What happened, are you okay?
+  reading: kyā huā
+  acceptedAnswers:
+    - what's wrong
+    - what is wrong
+  explanation: Ask this when someone looks upset or hurt.
+  grammarTags:
+    - phrase
+- id: hindi-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: greetings
+  cardType: production
+  prompt: see you again
+  answer: फिर मिलेंगे
+  lemma: फिर मिलेंगे
+  target: फिर मिलेंगे
+  sentence: अच्छा, फिर मिलेंगे, नमस्ते!
+  sentenceTranslation: Okay, see you again, bye!
+  reading: phir milẽge
+  acceptedAnswers:
+    - फिर मिलते हैं
+  hint: (we will meet again)
+  explanation: Literally we will meet again. It is friendly and fits most partings.
+  grammarTags:
+    - phrase
+- id: hindi-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: daily-routine
+  cardType: recognition
+  prompt: ठीक है
+  answer: okay
+  lemma: ठीक है
+  target: ठीक है
+  sentence: ठीक है, मैं आ रहा हूँ।
+  sentenceTranslation: Okay, I am coming.
+  reading: ṭhīk hai
+  acceptedAnswers:
+    - OK
+    - all right
+    - alright
+  explanation: The most common way to agree or accept in spoken Hindi.
+  grammarTags:
+    - phrase
+- id: hindi-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: food-dining
+  cardType: cloze
+  prompt: खाना बहुत ___ है, आंटी।
+  answer: अच्छा
+  lemma: अच्छा
+  target: अच्छा
+  sentence: खाना बहुत अच्छा है, आंटी।
+  sentenceTranslation: The food is very good, auntie.
+  reading: khānā bahut achchhā hai, ānṭī.
+  hint: (good)
+  explanation: Adjectives ending in -आ change to -ई for feminine nouns and -ए for plural.
+  grammarTags:
+    - adjective
+    - masculine
+- id: hindi-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: health-help
+  cardType: production
+  prompt: I need help
+  answer: मुझे मदद चाहिए
+  lemma: मुझे मदद चाहिए
+  target: मुझे मदद चाहिए
+  sentence: मुझे मदद चाहिए, जल्दी आइए।
+  sentenceTranslation: I need help, come quickly.
+  reading: mujhe madad chāhie
+  acceptedAnswers:
+    - मुझे मदद चाहिये
+  explanation: मदद is the everyday word for help. Pair it with चाहिए.
+  grammarTags:
+    - phrase
+- id: hindi-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: greetings
+  cardType: recognition
+  prompt: अलविदा
+  answer: goodbye
+  lemma: अलविदा
+  target: अलविदा
+  sentence: अलविदा दोस्त, अपना ख़याल रखना।
+  sentenceTranslation: Goodbye friend, take care of yourself.
+  reading: alvidā
+  acceptedAnswers:
+    - farewell
+  explanation: A rather final goodbye. For everyday partings फिर मिलेंगे is more common.
+  grammarTags:
+    - interjection
+- id: hindi-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: opinions
+  cardType: recognition
+  prompt: मुझे पसंद है
+  answer: I like it
+  lemma: मुझे पसंद है
+  target: मुझे पसंद है
+  sentence: मुझे पसंद है, बहुत सुंदर है।
+  sentenceTranslation: I like it, it is very beautiful.
+  reading: mujhe pasand hai
+  acceptedAnswers:
+    - I like this
+  explanation: Literally it is pleasing to me. The thing you like is the subject.
+  grammarTags:
+    - phrase
+- id: hindi-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: greetings
+  cardType: cloze
+  prompt: मैं दिल्ली ___ हूँ।
+  answer: से
+  lemma: से
+  target: से
+  sentence: मैं दिल्ली से हूँ।
+  sentenceTranslation: I am from Delhi.
+  reading: maĩ dillī se hū̃.
+  hint: (from)
+  explanation: Hindi puts words like from after the noun, so they are called postpositions.
+  grammarTags:
+    - postposition
+- id: hindi-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: daily-routine
+  cardType: recognition
+  prompt: मैं
+  answer: I
+  lemma: मैं
+  target: मैं
+  sentence: मैं घर पर हूँ।
+  sentenceTranslation: I am at home.
+  reading: maĩ
+  explanation: Drop it when the verb already makes the person clear.
+  grammarTags:
+    - pronoun
+- id: hindi-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: greetings
+  cardType: recognition
+  prompt: आप कहाँ से हैं
+  answer: where are you from
+  lemma: आप कहाँ से हैं
+  target: आप कहाँ से हैं
+  sentence: आप कहाँ से हैं, अमित जी?
+  sentenceTranslation: Where are you from, Amit?
+  reading: āp kahā̃ se haĩ
+  acceptedAnswers:
+    - where do you come from
+  explanation: से means from. The answer is मैं plus place plus से हूँ.
+  grammarTags:
+    - phrase
+- id: hindi-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ मेरा घर है।
+  answer: यह
+  lemma: यह
+  target: यह
+  sentence: यह मेरा घर है।
+  sentenceTranslation: This is my house.
+  reading: yah merā ghar hai.
+  acceptedAnswers:
+    - ये
+  hint: (this)
+  explanation: यह points to something near. In speech it often sounds like ye.
+  grammarTags:
+    - pronoun
+- id: hindi-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: greetings
+  cardType: recognition
+  prompt: शुभ रात्रि
+  answer: good night
+  lemma: शुभ रात्रि
+  target: शुभ रात्रि
+  sentence: शुभ रात्रि, कल सुबह मिलेंगे।
+  sentenceTranslation: Good night, see you tomorrow morning.
+  reading: shubh rātri
+  explanation: A formal phrase. Many speakers just say the English good night.
+  grammarTags:
+    - phrase
+- id: hindi-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: shopping
+  cardType: cloze
+  prompt: उस दुकान में ___ है?
+  answer: क्या
+  lemma: क्या
+  target: क्या
+  sentence: उस दुकान में क्या है?
+  sentenceTranslation: What is in that shop?
+  reading: us dukān mẽ kyā hai?
+  hint: (what)
+  explanation: At the start of a sentence क्या instead turns a statement into a yes or no question.
+  grammarTags:
+    - question-word
+- id: hindi-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: daily-routine
+  cardType: recognition
+  prompt: वह
+  answer: he
+  lemma: वह
+  target: वह
+  sentence: वह मेरा भाई है।
+  sentenceTranslation: He is my brother.
+  reading: vah
+  acceptedAnswers:
+    - she
+    - that
+    - it
+    - he or she
+  explanation: Hindi does not mark he or she here. In speech it often sounds like vo.
+  grammarTags:
+    - pronoun
+- id: hindi-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: food-dining
+  cardType: production
+  prompt: water
+  answer: पानी
+  lemma: पानी
+  target: पानी
+  sentence: मुझे ठंडा पानी दीजिए।
+  sentenceTranslation: Give me cold water.
+  reading: pānī
+  acceptedAnswers:
+    - जल
+  explanation: Masculine even though it ends in -ई.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: greetings
+  cardType: cloze
+  prompt: मैं ___ हिंदी बोलता हूँ।
+  answer: थोड़ी
+  lemma: थोड़ा
+  target: थोड़ी
+  sentence: मैं थोड़ी हिंदी बोलता हूँ।
+  sentenceTranslation: I speak a little Hindi.
+  reading: maĩ thoṛī hindī boltā hū̃.
+  hint: (a little, feminine)
+  explanation: It agrees with हिंदी, which is feminine.
+  grammarTags:
+    - adjective
+    - feminine
+- id: hindi-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: work-study
+  cardType: recognition
+  prompt: दोस्त
+  answer: friend
+  lemma: दोस्त
+  target: दोस्त
+  sentence: मेरा दोस्त दिल्ली में है।
+  sentenceTranslation: My friend is in Delhi.
+  reading: dost
+  explanation: Used for men and women. Another word for a female friend is सहेली.
+  grammarTags:
+    - noun
+- id: hindi-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: daily-routine
+  cardType: recognition
+  prompt: हम
+  answer: we
+  lemma: हम
+  target: हम
+  sentence: हम बाज़ार जा रहे हैं।
+  sentenceTranslation: We are going to the market.
+  reading: ham
+  acceptedAnswers:
+    - us
+  explanation: In some regions people also say हम for I.
+  grammarTags:
+    - pronoun
+- id: hindi-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: travel
+  cardType: cloze
+  prompt: मैं बस ___ हूँ।
+  answer: में
+  lemma: में
+  target: में
+  sentence: मैं बस में हूँ।
+  sentenceTranslation: I am on the bus.
+  reading: maĩ bas mẽ hū̃.
+  hint: (in or inside)
+  explanation: Hindi says in the bus where English says on the bus.
+  grammarTags:
+    - postposition
+- id: hindi-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: greetings
+  cardType: production
+  prompt: welcome
+  answer: आपका स्वागत है
+  lemma: आपका स्वागत है
+  target: आपका स्वागत है
+  sentence: आपका स्वागत है, अंदर आइए।
+  sentenceTranslation: You are welcome here, come in.
+  reading: āpkā svāgat hai
+  acceptedAnswers:
+    - स्वागत है
+  hint: (to a guest, full phrase)
+  explanation: A warm phrase for guests. It is less used as a reply to thanks.
+  grammarTags:
+    - phrase
+- id: hindi-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: time-numbers
+  cardType: recognition
+  prompt: एक
+  answer: one
+  lemma: एक
+  target: एक
+  sentence: मेरा एक भाई दिल्ली में है।
+  sentenceTranslation: One of my brothers is in Delhi.
+  reading: ek
+  acceptedAnswers:
+    - a
+    - an
+  explanation: It also works like the English a or an.
+  grammarTags:
+    - numeral
+- id: hindi-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: daily-routine
+  cardType: recognition
+  prompt: घर
+  answer: house
+  lemma: घर
+  target: घर
+  sentence: मेरा घर बहुत छोटा है।
+  sentenceTranslation: My house is very small.
+  reading: ghar
+  acceptedAnswers:
+    - home
+  explanation: The word covers both house and home.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: food-dining
+  cardType: cloze
+  prompt: मैं रोज़ चाय ___ हूँ।
+  answer: पीता
+  lemma: पीना
+  target: पीता
+  sentence: मैं रोज़ चाय पीता हूँ।
+  sentenceTranslation: I drink tea every day.
+  reading: maĩ roz chāy pītā hū̃.
+  hint: (drink, said by a man)
+  explanation: Stem plus -ता, -ते or -ती plus होना makes the everyday present.
+  grammarTags:
+    - verb
+    - habitual
+- id: hindi-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: greetings
+  cardType: cloze
+  prompt: मैं भारत में रहता ___।
+  answer: हूँ
+  lemma: होना
+  target: हूँ
+  sentence: मैं भारत में रहता हूँ।
+  sentenceTranslation: I live in India.
+  reading: maĩ bhārat mẽ rahtā hū̃.
+  acceptedAnswers:
+    - हूं
+  hint: (am, helper verb with I)
+  explanation: हूँ goes only with मैं.
+  grammarTags:
+    - verb
+    - present
+- id: hindi-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: time-numbers
+  cardType: production
+  prompt: two
+  answer: दो
+  lemma: दो
+  target: दो
+  sentence: मुझे दो टिकट चाहिए।
+  sentenceTranslation: I need two tickets.
+  reading: do
+  hint: (number)
+  explanation: Many nouns look the same in singular and plural after numbers.
+  grammarTags:
+    - numeral
+- id: hindi-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: work-study
+  cardType: cloze
+  prompt: मैं स्कूल में ___ हूँ।
+  answer: पढ़ती
+  lemma: पढ़ना
+  target: पढ़ती
+  sentence: मैं स्कूल में पढ़ती हूँ।
+  sentenceTranslation: I study at school.
+  reading: maĩ skūl mẽ paṛhtī hū̃.
+  hint: (study, said by a woman)
+  explanation: पढ़ना means both to read and to study.
+  grammarTags:
+    - verb
+    - habitual
+    - feminine
+- id: hindi-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: food-dining
+  cardType: recognition
+  prompt: खाना
+  answer: food
+  lemma: खाना
+  target: खाना
+  sentence: मुझे खाना बनाना पसंद है।
+  sentenceTranslation: I like cooking food.
+  reading: khānā
+  acceptedAnswers:
+    - to eat
+    - meal
+  explanation: As a noun it means food. As a verb the same form means to eat.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: greetings
+  cardType: recognition
+  prompt: आप
+  answer: you, politely
+  lemma: आप
+  target: आप
+  sentence: आप क्या करते हैं?
+  sentenceTranslation: What do you do?
+  reading: āp
+  acceptedAnswers:
+    - you
+    - you (formal)
+  explanation: Use आप with strangers and elders. The verb takes the plural form हैं.
+  grammarTags:
+    - pronoun
+    - formal
+- id: hindi-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: daily-routine
+  cardType: production
+  prompt: father
+  answer: पिता
+  lemma: पिता
+  target: पिता
+  sentence: मेरे पिता जी दफ़्तर में हैं।
+  sentenceTranslation: My father is at the office.
+  reading: pitā
+  acceptedAnswers:
+    - पिताजी
+    - पिता जी
+  hint: (respectful, not Dad)
+  explanation: Usually said with जी for respect. Children often say पापा.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: time-numbers
+  cardType: recognition
+  prompt: तीन
+  answer: three
+  lemma: तीन
+  target: तीन
+  sentence: मेज़ पर तीन किताबें हैं।
+  sentenceTranslation: There are three books on the table.
+  reading: tīn
+  explanation: Feminine nouns like किताब add -एँ in the plural.
+  grammarTags:
+    - numeral
+- id: hindi-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: travel
+  cardType: recognition
+  prompt: बस
+  answer: bus
+  lemma: बस
+  target: बस
+  sentence: यह बस कहाँ जाती है?
+  sentenceTranslation: Where does this bus go?
+  reading: bas
+  hint: (transport)
+  explanation: Borrowed from English and feminine in Hindi.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: greetings
+  cardType: production
+  prompt: you
+  answer: तुम
+  lemma: तुम
+  target: तुम
+  sentence: तुम कहाँ जा रहे हो?
+  sentenceTranslation: Where are you going?
+  reading: tum
+  hint: (to a friend)
+  explanation: Friendly level between polite आप and very intimate तू. It goes with हो.
+  grammarTags:
+    - pronoun
+    - informal
+- id: hindi-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: daily-routine
+  cardType: recognition
+  prompt: माँ
+  answer: mother
+  lemma: माँ
+  target: माँ
+  sentence: मेरी माँ घर पर हैं।
+  sentenceTranslation: My mother is at home.
+  reading: mā̃
+  acceptedAnswers:
+    - mom
+    - mum
+  explanation: Speakers use the plural हैं to show respect to parents.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: time-numbers
+  cardType: recognition
+  prompt: आज
+  answer: today
+  lemma: आज
+  target: आज
+  sentence: मैं आज काम नहीं करूँगा।
+  sentenceTranslation: I will not work today.
+  reading: āj
+  explanation: It needs no word for on.
+  grammarTags:
+    - adverb
+- id: hindi-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: travel
+  cardType: cloze
+  prompt: यह ट्रेन मुंबई ___ है।
+  answer: जाती
+  target: जाती
+  sentence: यह ट्रेन मुंबई जाती है।
+  sentenceTranslation: This train goes to Mumbai.
+  reading: yah ṭren mumbaī jātī hai.
+  hint: (goes, feminine)
+  explanation: ट्रेन is feminine, so the verb ends in -ती.
+  grammarTags:
+    - verb
+    - habitual
+    - feminine
+- id: hindi-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: work-study
+  cardType: cloze
+  prompt: मुझे आज बहुत ___ है।
+  answer: काम
+  lemma: काम
+  target: काम
+  sentence: मुझे आज बहुत काम है।
+  sentenceTranslation: I have a lot of work today.
+  reading: mujhe āj bahut kām hai.
+  hint: (work)
+  explanation: काम करना means to work.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: shopping
+  cardType: recognition
+  prompt: दुकान
+  answer: shop
+  lemma: दुकान
+  target: दुकान
+  sentence: यह दुकान कब खुलती है?
+  sentenceTranslation: When does this shop open?
+  reading: dukān
+  acceptedAnswers:
+    - store
+  explanation: The shopkeeper is दुकानदार.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: time-numbers
+  cardType: production
+  prompt: tomorrow
+  answer: कल
+  lemma: कल
+  target: कल
+  sentence: हम कल सुबह जाएँगे।
+  sentenceTranslation: We will go tomorrow morning.
+  reading: kal
+  hint: (same word as yesterday)
+  explanation: It means both tomorrow and yesterday. The verb tense tells you which.
+  grammarTags:
+    - adverb
+- id: hindi-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: daily-routine
+  cardType: cloze
+  prompt: मेरे ___ गाड़ी नहीं है।
+  answer: पास
+  lemma: पास
+  target: पास
+  sentence: मेरे पास गाड़ी नहीं है।
+  sentenceTranslation: I do not have a car.
+  reading: mere pās gāṛī nahī̃ hai.
+  hint: (near, used for having things)
+  explanation: Hindi has no verb to have. Say मेरे पास for objects you own.
+  grammarTags:
+    - postposition
+- id: hindi-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: work-study
+  cardType: recognition
+  prompt: किताब
+  answer: book
+  lemma: किताब
+  target: किताब
+  sentence: यह किताब बहुत अच्छी है।
+  sentenceTranslation: This book is very good.
+  reading: kitāb
+  explanation: The plural is किताबें.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: food-dining
+  cardType: production
+  prompt: tea
+  answer: चाय
+  lemma: चाय
+  target: चाय
+  sentence: मुझे चाय बहुत पसंद है।
+  sentenceTranslation: I like tea a lot.
+  reading: chāy
+  hint: (the drink)
+  explanation: Feminine, so good tea is अच्छी चाय.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: time-numbers
+  cardType: recognition
+  prompt: अभी
+  answer: right now
+  lemma: अभी
+  target: अभी
+  sentence: मुझे अभी जाना है।
+  sentenceTranslation: I have to go right now.
+  reading: abhī
+  acceptedAnswers:
+    - now
+    - just now
+  explanation: Stronger than अब. It stresses this very moment.
+  grammarTags:
+    - adverb
+- id: hindi-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: connectors
+  cardType: recognition
+  prompt: और
+  answer: and
+  lemma: और
+  target: और
+  sentence: राम और सीता घर जाते हैं।
+  sentenceTranslation: Ram and Sita go home.
+  reading: aur
+  acceptedAnswers:
+    - more
+  explanation: Before a noun it can also mean more, as in और चाय.
+  grammarTags:
+    - conjunction
+- id: hindi-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: daily-routine
+  cardType: cloze
+  prompt: मेरी बहन ___ आ रही है।
+  answer: भी
+  lemma: भी
+  target: भी
+  sentence: मेरी बहन भी आ रही है।
+  sentenceTranslation: My sister is coming too.
+  reading: merī bahan bhī ā rahī hai.
+  hint: (also)
+  explanation: It comes right after the word it adds.
+  grammarTags:
+    - particle
+- id: hindi-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: opinions
+  cardType: recognition
+  prompt: बहुत
+  answer: very
+  lemma: बहुत
+  target: बहुत
+  sentence: यह गाना बहुत अच्छा है।
+  sentenceTranslation: This song is very good.
+  reading: bahut
+  acceptedAnswers:
+    - a lot
+    - much
+    - many
+  explanation: Works before adjectives and nouns alike.
+  grammarTags:
+    - adverb
+- id: hindi-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: shopping
+  cardType: recognition
+  prompt: सस्ता
+  answer: cheap
+  lemma: सस्ता
+  target: सस्ता
+  sentence: यह कपड़ा बहुत सस्ता है।
+  sentenceTranslation: This cloth is very cheap.
+  reading: sastā
+  acceptedAnswers:
+    - inexpensive
+  explanation: Feminine सस्ती and plural सस्ते.
+  grammarTags:
+    - adjective
+- id: hindi-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: connectors
+  cardType: cloze
+  prompt: मैं आना चाहता हूँ, ___ काम है।
+  answer: लेकिन
+  lemma: लेकिन
+  target: लेकिन
+  sentence: मैं आना चाहता हूँ, लेकिन काम है।
+  sentenceTranslation: I want to come, but I have work.
+  reading: maĩ ānā chāhtā hū̃, lekin kām hai.
+  acceptedAnswers:
+    - मगर
+    - पर
+    - परंतु
+  hint: (but)
+  explanation: पर and मगर mean the same and are also common.
+  grammarTags:
+    - conjunction
+- id: hindi-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: daily-routine
+  cardType: production
+  prompt: brother
+  answer: भाई
+  lemma: भाई
+  target: भाई
+  sentence: मेरा भाई स्कूल जाता है।
+  sentenceTranslation: My brother goes to school.
+  reading: bhāī
+  explanation: Also a friendly way to address a man.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: opinions
+  cardType: cloze
+  prompt: मुझे यह रंग ___ है।
+  answer: पसंद
+  lemma: पसंद
+  target: पसंद
+  sentence: मुझे यह रंग पसंद है।
+  sentenceTranslation: I like this colour.
+  reading: mujhe yah rang pasand hai.
+  hint: (liked, pleasing)
+  explanation: मुझे plus thing plus पसंद है means I like it.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: shopping
+  cardType: production
+  prompt: big
+  answer: बड़ा
+  lemma: बड़ा
+  target: बड़ा
+  sentence: वह कमरा बहुत बड़ा है।
+  sentenceTranslation: That room is very big.
+  reading: baṛā
+  hint: (masculine)
+  explanation: Also used for older, as in बड़ा भाई.
+  grammarTags:
+    - adjective
+- id: hindi-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: connectors
+  cardType: recognition
+  prompt: या
+  answer: or
+  lemma: या
+  target: या
+  sentence: चाय या कॉफ़ी, क्या लेंगे?
+  sentenceTranslation: Tea or coffee, what will you have?
+  reading: yā
+  explanation: It joins two choices just as in English.
+  grammarTags:
+    - conjunction
+- id: hindi-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: daily-routine
+  cardType: recognition
+  prompt: बहन
+  answer: sister
+  lemma: बहन
+  target: बहन
+  sentence: मेरी बहन डॉक्टर है।
+  sentenceTranslation: My sister is a doctor.
+  reading: bahan
+  explanation: An elder sister is called दीदी.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: travel
+  cardType: cloze
+  prompt: होटल यहाँ से ___ नहीं है।
+  answer: दूर
+  lemma: दूर
+  target: दूर
+  sentence: होटल यहाँ से दूर नहीं है।
+  sentenceTranslation: The hotel is not far from here.
+  reading: hoṭal yahā̃ se dūr nahī̃ hai.
+  hint: (far)
+  explanation: Pair it with से for far from.
+  grammarTags:
+    - adverb
+- id: hindi-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: greetings
+  cardType: recognition
+  prompt: कौन
+  answer: who
+  lemma: कौन
+  target: कौन
+  sentence: कौन आ रहा है?
+  sentenceTranslation: Who is coming?
+  reading: kaun
+  explanation: It becomes किस before a postposition.
+  grammarTags:
+    - question-word
+- id: hindi-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: time-numbers
+  cardType: production
+  prompt: when
+  answer: कब
+  lemma: कब
+  target: कब
+  sentence: ट्रेन कब आती है?
+  sentenceTranslation: When does the train come?
+  reading: kab
+  hint: (question)
+  explanation: It comes near the verb, not at the start.
+  grammarTags:
+    - question-word
+- id: hindi-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: daily-routine
+  cardType: recognition
+  prompt: छोटा
+  answer: small
+  lemma: छोटा
+  target: छोटा
+  sentence: यह बच्चा बहुत छोटा है।
+  sentenceTranslation: This child is very small.
+  reading: chhoṭā
+  acceptedAnswers:
+    - little
+    - short
+    - young
+  explanation: Also used for younger, as in छोटा भाई.
+  grammarTags:
+    - adjective
+- id: hindi-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: travel
+  cardType: recognition
+  prompt: यहाँ
+  answer: here
+  lemma: यहाँ
+  target: यहाँ
+  sentence: आप यहाँ बैठिए, सर।
+  sentenceTranslation: Please sit here, sir.
+  reading: yahā̃
+  explanation: Compare वहाँ, there, and कहाँ, where.
+  grammarTags:
+    - adverb
+- id: hindi-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: health-help
+  cardType: production
+  prompt: child
+  answer: बच्चा
+  lemma: बच्चा
+  target: बच्चा
+  sentence: मेरा बच्चा बीमार है।
+  sentenceTranslation: My child is ill.
+  reading: bachchā
+  hint: (boy or general)
+  explanation: A girl is बच्ची. The plural is बच्चे.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: time-numbers
+  cardType: cloze
+  prompt: आपके ___ बच्चे हैं?
+  answer: कितने
+  lemma: कितना
+  target: कितने
+  sentence: आपके कितने बच्चे हैं?
+  sentenceTranslation: How many children do you have?
+  reading: āpke kitne bachche haĩ?
+  hint: (how many, masculine plural)
+  explanation: कितना means how much and कितने means how many.
+  grammarTags:
+    - question-word
+- id: hindi-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: daily-routine
+  cardType: recognition
+  prompt: लड़का
+  answer: boy
+  lemma: लड़का
+  target: लड़का
+  sentence: वह लड़का क्रिकेट खेलता है।
+  sentenceTranslation: That boy plays cricket.
+  reading: laṛkā
+  explanation: The plural is लड़के.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: travel
+  cardType: cloze
+  prompt: वह गाड़ी ___ खड़ी है।
+  answer: वहाँ
+  lemma: वहाँ
+  target: वहाँ
+  sentence: वह गाड़ी वहाँ खड़ी है।
+  sentenceTranslation: That car is standing there.
+  reading: vah gāṛī vahā̃ khaṛī hai.
+  acceptedAnswers:
+    - वहां
+  hint: (there)
+  explanation: य words are near, व words are far, क words ask questions.
+  grammarTags:
+    - adverb
+- id: hindi-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: health-help
+  cardType: recognition
+  prompt: क्यों
+  answer: why
+  lemma: क्यों
+  target: क्यों
+  sentence: आप क्यों रो रहे हैं?
+  sentenceTranslation: Why are you crying?
+  reading: kyõ
+  explanation: Answer with क्योंकि, because.
+  grammarTags:
+    - question-word
+- id: hindi-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: connectors
+  cardType: recognition
+  prompt: इसलिए
+  answer: so
+  lemma: इसलिए
+  target: इसलिए
+  sentence: आज बहुत गरमी है, इसलिए पानी पियो।
+  sentenceTranslation: It is very hot today, so drink water.
+  reading: islie
+  acceptedAnswers:
+    - therefore
+    - that is why
+  explanation: Use it to give a result.
+  grammarTags:
+    - conjunction
+- id: hindi-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: daily-routine
+  cardType: cloze
+  prompt: वह ___ गाना गाती है।
+  answer: लड़की
+  lemma: लड़की
+  target: लड़की
+  sentence: वह लड़की गाना गाती है।
+  sentenceTranslation: That girl sings a song.
+  reading: vah laṛkī gānā gātī hai.
+  hint: (girl)
+  explanation: The plural is लड़कियाँ.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: work-study
+  cardType: recognition
+  prompt: शिक्षक
+  answer: teacher
+  lemma: शिक्षक
+  target: शिक्षक
+  sentence: मेरे शिक्षक बहुत अच्छे हैं।
+  sentenceTranslation: My teacher is very good.
+  reading: shikṣak
+  explanation: A female teacher is शिक्षिका. In class children say sir or madam.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: food-dining
+  cardType: recognition
+  prompt: दूध
+  answer: milk
+  lemma: दूध
+  target: दूध
+  sentence: मैं दूध नहीं पीता।
+  sentenceTranslation: I do not drink milk.
+  reading: dūdh
+  explanation: हूँ is often dropped in negative sentences.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: time-numbers
+  cardType: cloze
+  prompt: मैं ___ छह बजे उठता हूँ।
+  answer: सुबह
+  lemma: सुबह
+  target: सुबह
+  sentence: मैं सुबह छह बजे उठता हूँ।
+  sentenceTranslation: I get up at six in the morning.
+  reading: maĩ subah chhah baje uṭhtā hū̃.
+  hint: (morning)
+  explanation: Time words like सुबह need no postposition.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: daily-routine
+  cardType: recognition
+  prompt: सीखना
+  answer: to learn
+  lemma: सीखना
+  target: सीखना
+  sentence: मुझे हिंदी सीखना पसंद है।
+  sentenceTranslation: I like learning Hindi.
+  reading: sīkhnā
+  acceptedAnswers:
+    - learning
+  explanation: After मुझे and before पसंद है, the infinitive works like English learning.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: work-study
+  cardType: cloze
+  prompt: मैं दफ़्तर में काम ___ हूँ।
+  answer: करता
+  lemma: करना
+  target: करता
+  sentence: मैं दफ़्तर में काम करता हूँ।
+  sentenceTranslation: I work in an office.
+  reading: maĩ daftar mẽ kām kartā hū̃.
+  hint: (do, said by a man)
+  explanation: करना joins with nouns to make many verbs, like काम करना.
+  grammarTags:
+    - verb
+    - habitual
+- id: hindi-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: food-dining
+  cardType: production
+  prompt: flatbread
+  answer: रोटी
+  lemma: रोटी
+  target: रोटी
+  sentence: मैं सुबह रोटी खाता हूँ।
+  sentenceTranslation: I eat flatbread in the morning.
+  reading: roṭī
+  acceptedAnswers:
+    - चपाती
+  hint: (everyday Indian bread)
+  explanation: The daily bread of North India. चपाती is another name.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: time-numbers
+  cardType: recognition
+  prompt: रोज़
+  answer: every day
+  lemma: रोज़
+  target: रोज़
+  sentence: मैं रोज़ योग करती हूँ।
+  sentenceTranslation: I do yoga every day.
+  reading: roz
+  acceptedAnswers:
+    - daily
+  explanation: हर दिन means the same.
+  grammarTags:
+    - adverb
+- id: hindi-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: daily-routine
+  cardType: cloze
+  prompt: मेज़ ___ एक फ़ोन है।
+  answer: पर
+  lemma: पर
+  target: पर
+  sentence: मेज़ पर एक फ़ोन है।
+  sentenceTranslation: There is a phone on the table.
+  reading: mez par ek fon hai.
+  hint: (on)
+  explanation: It comes after the noun, unlike English on.
+  grammarTags:
+    - postposition
+- id: hindi-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: work-study
+  cardType: recognition
+  prompt: लिखना
+  answer: to write
+  lemma: लिखना
+  target: लिखना
+  sentence: मुझे यह शब्द लिखना है।
+  sentenceTranslation: I have to write this word.
+  reading: likhnā
+  acceptedAnswers:
+    - writing
+  explanation: The stem is लिख. Add -ता, -ते or -ती for the habitual form.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: food-dining
+  cardType: recognition
+  prompt: सब्ज़ी
+  answer: vegetable
+  lemma: सब्ज़ी
+  target: सब्ज़ी
+  sentence: मेरे लिए सब्ज़ी मत बनाओ।
+  sentenceTranslation: Do not make vegetables for me.
+  reading: sabzī
+  acceptedAnswers:
+    - vegetables
+    - vegetable dish
+  explanation: It means raw vegetables and also the cooked dish.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: time-numbers
+  cardType: production
+  prompt: night
+  answer: रात
+  lemma: रात
+  target: रात
+  sentence: मैं रात को दूध पीता हूँ।
+  sentenceTranslation: I drink milk at night.
+  reading: rāt
+  explanation: रात को means at night.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: daily-routine
+  cardType: cloze
+  prompt: यह राम ___ घर है।
+  answer: का
+  lemma: का
+  target: का
+  sentence: यह राम का घर है।
+  sentenceTranslation: This is Ram's house.
+  reading: yah rām kā ghar hai.
+  hint: (of or 's, masculine)
+  explanation: It agrees with the thing owned. घर is masculine, so use का.
+  grammarTags:
+    - postposition
+    - possessive
+- id: hindi-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: travel
+  cardType: recognition
+  prompt: गाड़ी
+  answer: car
+  lemma: गाड़ी
+  target: गाड़ी
+  sentence: मेरी गाड़ी बाहर खड़ी है।
+  sentenceTranslation: My car is parked outside.
+  reading: gāṛī
+  acceptedAnswers:
+    - vehicle
+  explanation: It can mean any vehicle, including a train.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: food-dining
+  cardType: production
+  prompt: rice
+  answer: चावल
+  lemma: चावल
+  target: चावल
+  sentence: दाल और चावल तैयार है।
+  sentenceTranslation: The lentils and rice are ready.
+  reading: chāval
+  hint: (cooked or raw)
+  explanation: Often treated as singular when it means the cooked food.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: time-numbers
+  cardType: recognition
+  prompt: शाम
+  answer: evening
+  lemma: शाम
+  target: शाम
+  sentence: हम शाम को मिलेंगे।
+  sentenceTranslation: We will meet in the evening.
+  reading: shām
+  explanation: शाम को means in the evening.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: daily-routine
+  cardType: cloze
+  prompt: यह सीता ___ किताब है।
+  answer: की
+  lemma: की
+  target: की
+  sentence: यह सीता की किताब है।
+  sentenceTranslation: This is Sita's book.
+  reading: yah sītā kī kitāb hai.
+  hint: (of or 's, feminine)
+  explanation: किताब is feminine, so का becomes की.
+  grammarTags:
+    - postposition
+    - possessive
+- id: hindi-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: health-help
+  cardType: recognition
+  prompt: सिर
+  answer: head
+  lemma: सिर
+  target: सिर
+  sentence: मेरे सिर में दर्द है।
+  sentenceTranslation: I have a headache.
+  reading: sir
+  explanation: Hindi says there is pain in my head.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: shopping
+  cardType: recognition
+  prompt: पैसा
+  answer: money
+  lemma: पैसा
+  target: पैसा
+  sentence: मेरे पास पैसा नहीं है।
+  sentenceTranslation: I do not have money.
+  reading: paisā
+  acceptedAnswers:
+    - paisa
+  explanation: A paisa is also one hundredth of a rupee.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: time-numbers
+  cardType: production
+  prompt: four
+  answer: चार
+  lemma: चार
+  target: चार
+  sentence: उनके चार बेटे हैं।
+  sentenceTranslation: They have four sons.
+  reading: chār
+  hint: (number)
+  explanation: A crossroads is चौराहा, from the same root.
+  grammarTags:
+    - numeral
+- id: hindi-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: health-help
+  cardType: cloze
+  prompt: मेरे पेट में ___ है।
+  answer: दर्द
+  lemma: दर्द
+  target: दर्द
+  sentence: मेरे पेट में दर्द है।
+  sentenceTranslation: I have a stomach ache.
+  reading: mere peṭ mẽ dard hai.
+  hint: (pain)
+  explanation: Name the body part, then में दर्द है.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: shopping
+  cardType: cloze
+  prompt: यह दस ___ का है।
+  answer: रुपये
+  lemma: रुपया
+  target: रुपये
+  sentence: यह दस रुपये का है।
+  sentenceTranslation: This costs ten rupees.
+  reading: yah das rupaye kā hai.
+  acceptedAnswers:
+    - रुपए
+    - रूपये
+  hint: (Indian money, plural)
+  explanation: The singular is रुपया. Prices use का, की or के.
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: hindi-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: time-numbers
+  cardType: recognition
+  prompt: पाँच
+  answer: five
+  lemma: पाँच
+  target: पाँच
+  sentence: मैं पाँच बजे आऊँगा।
+  sentenceTranslation: I will come at five o'clock.
+  reading: pā̃ch
+  explanation: बजे after a number gives the hour.
+  grammarTags:
+    - numeral
+- id: hindi-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: health-help
+  cardType: recognition
+  prompt: आँख
+  answer: eye
+  lemma: आँख
+  target: आँख
+  sentence: मेरी आँख लाल है।
+  sentenceTranslation: My eye is red.
+  reading: ā̃kh
+  explanation: The plural is आँखें.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: time-numbers
+  cardType: production
+  prompt: ten
+  answer: दस
+  lemma: दस
+  target: दस
+  sentence: मेरी बेटी दस साल की है।
+  sentenceTranslation: My daughter is ten years old.
+  reading: das
+  hint: (number)
+  explanation: Age uses का, की or के after साल.
+  grammarTags:
+    - numeral
+- id: hindi-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: shopping
+  cardType: recognition
+  prompt: खरीदना
+  answer: to buy
+  lemma: खरीदना
+  target: खरीदना
+  sentence: मुझे यह बैग खरीदना है।
+  sentenceTranslation: I have to buy this bag.
+  reading: kharīdnā
+  acceptedAnswers:
+    - buying
+    - to purchase
+  explanation: Both खरीदना and ख़रीदना are seen in print.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: connectors
+  cardType: recognition
+  prompt: क्योंकि
+  answer: because
+  lemma: क्योंकि
+  target: क्योंकि
+  sentence: मैं नहीं आया क्योंकि मैं बीमार था।
+  sentenceTranslation: I did not come because I was ill.
+  reading: kyõki
+  explanation: It answers a क्यों question.
+  grammarTags:
+    - conjunction
+- id: hindi-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: health-help
+  cardType: production
+  prompt: hand
+  answer: हाथ
+  lemma: हाथ
+  target: हाथ
+  sentence: उसका हाथ बहुत ठंडा है।
+  sentenceTranslation: His hand is very cold.
+  reading: hāth
+  hint: (body part)
+  explanation: The plural looks the same as the singular.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: time-numbers
+  cardType: recognition
+  prompt: साल
+  answer: year
+  lemma: साल
+  target: साल
+  sentence: एक साल में बारह महीने होते हैं।
+  sentenceTranslation: There are twelve months in a year.
+  reading: sāl
+  explanation: Next year is अगले साल.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: connectors
+  cardType: cloze
+  prompt: ___ बारिश हुई, तो नहीं जाएँगे।
+  answer: अगर
+  lemma: अगर
+  target: अगर
+  sentence: अगर बारिश हुई, तो नहीं जाएँगे।
+  sentenceTranslation: If it rains, we will not go.
+  reading: agar bārish huī, to nahī̃ jāẽge.
+  acceptedAnswers:
+    - यदि
+  hint: (if)
+  explanation: The second half usually begins with तो.
+  grammarTags:
+    - conjunction
+- id: hindi-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: health-help
+  cardType: recognition
+  prompt: दवा
+  answer: medicine
+  lemma: दवा
+  target: दवा
+  sentence: मुझे दवा लेनी है।
+  sentenceTranslation: I have to take medicine.
+  reading: davā
+  acceptedAnswers:
+    - medication
+    - drug
+  explanation: Hindi speakers take medicine with लेना or eat it with खाना.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: opinions
+  cardType: production
+  prompt: right
+  answer: सही
+  lemma: सही
+  target: सही
+  sentence: आप सही कह रहे हैं।
+  sentenceTranslation: You are saying it right.
+  reading: sahī
+  acceptedAnswers:
+    - ठीक
+  hint: (correct, not a direction)
+  explanation: People say सही on its own to mean cool or great.
+  grammarTags:
+    - adjective
+- id: hindi-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: time-numbers
+  cardType: cloze
+  prompt: आप ___ बजे आएँगे?
+  answer: कितने
+  target: कितने
+  sentence: आप कितने बजे आएँगे?
+  sentenceTranslation: At what time will you come?
+  reading: āp kitne baje āẽge?
+  hint: (how many, for the hour)
+  explanation: कितने बजे means at what time.
+  grammarTags:
+    - question-word
+- id: hindi-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: connectors
+  cardType: recognition
+  prompt: फिर
+  answer: then
+  lemma: फिर
+  target: फिर
+  sentence: पहले खाओ, फिर खेलो।
+  sentenceTranslation: Eat first, then play.
+  reading: phir
+  acceptedAnswers:
+    - again
+  explanation: It means then in a sequence and again on its own.
+  grammarTags:
+    - adverb
+- id: hindi-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: health-help
+  cardType: cloze
+  prompt: मेरी बहन आज ___ है।
+  answer: बीमार
+  lemma: बीमार
+  target: बीमार
+  sentence: मेरी बहन आज बीमार है।
+  sentenceTranslation: My sister is ill today.
+  reading: merī bahan āj bīmār hai.
+  hint: (ill)
+  explanation: It never changes its ending.
+  grammarTags:
+    - adjective
+- id: hindi-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: opinions
+  cardType: recognition
+  prompt: गलत
+  answer: wrong
+  lemma: गलत
+  target: गलत
+  sentence: यह जवाब गलत है।
+  sentenceTranslation: This answer is wrong.
+  reading: galat
+  acceptedAnswers:
+    - incorrect
+  explanation: The opposite is सही. It does not change its ending.
+  grammarTags:
+    - adjective
+- id: hindi-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: time-numbers
+  cardType: recognition
+  prompt: दिन
+  answer: day
+  lemma: दिन
+  target: दिन
+  sentence: एक दिन में चार क्लास हैं।
+  sentenceTranslation: There are four classes in one day.
+  reading: din
+  explanation: The plural after a number is also दिन.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: connectors
+  cardType: cloze
+  prompt: मैं माँ के ___ रहती हूँ।
+  answer: साथ
+  lemma: साथ
+  target: साथ
+  sentence: मैं माँ के साथ रहती हूँ।
+  sentenceTranslation: I live with my mother.
+  reading: maĩ mā̃ ke sāth rahtī hū̃.
+  hint: (with, together)
+  explanation: The full form is के साथ.
+  grammarTags:
+    - postposition
+- id: hindi-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: food-dining
+  cardType: recognition
+  prompt: गरम
+  answer: hot
+  lemma: गरम
+  target: गरम
+  sentence: आज खाना बहुत गरम है।
+  sentenceTranslation: The food is very hot today.
+  reading: garam
+  acceptedAnswers:
+    - warm
+  explanation: It is for temperature. Spicy food is तीखा.
+  grammarTags:
+    - adjective
+- id: hindi-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: opinions
+  cardType: cloze
+  prompt: यह जगह बहुत ___ है।
+  answer: सुंदर
+  lemma: सुंदर
+  target: सुंदर
+  sentence: यह जगह बहुत सुंदर है।
+  sentenceTranslation: This place is very beautiful.
+  reading: yah jagah bahut sundar hai.
+  acceptedAnswers:
+    - ख़ूबसूरत
+    - खूबसूरत
+  hint: (beautiful)
+  explanation: It stays the same for masculine and feminine.
+  grammarTags:
+    - adjective
+- id: hindi-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: time-numbers
+  cardType: production
+  prompt: time
+  answer: समय
+  lemma: समय
+  target: समय
+  sentence: आपके पास समय है?
+  sentenceTranslation: Do you have time?
+  reading: samay
+  acceptedAnswers:
+    - वक़्त
+    - वक्त
+    - टाइम
+  hint: (Sanskrit-based word)
+  explanation: वक़्त is the Urdu-based word and is just as common.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: connectors
+  cardType: recognition
+  prompt: लिए
+  answer: for
+  lemma: लिए
+  target: लिए
+  sentence: यह तोहफ़ा तुम्हारे लिए है।
+  sentenceTranslation: This gift is for you.
+  reading: lie
+  explanation: The full form is के लिए, but मेरे and तुम्हारे drop के.
+  grammarTags:
+    - postposition
+- id: hindi-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: food-dining
+  cardType: cloze
+  prompt: मुझे ___ दूध पसंद है।
+  answer: ठंडा
+  lemma: ठंडा
+  target: ठंडा
+  sentence: मुझे ठंडा दूध पसंद है।
+  sentenceTranslation: I like cold milk.
+  reading: mujhe ṭhanḍā dūdh pasand hai.
+  hint: (cold, masculine)
+  explanation: ठंड is the noun cold and ठंडा is the adjective.
+  grammarTags:
+    - adjective
+- id: hindi-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: opinions
+  cardType: recognition
+  prompt: नया
+  answer: new
+  lemma: नया
+  target: नया
+  sentence: मेरा नया फ़ोन अच्छा है।
+  sentenceTranslation: My new phone is good.
+  reading: nayā
+  explanation: Feminine नई and plural नए.
+  grammarTags:
+    - adjective
+- id: hindi-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: travel
+  cardType: recognition
+  prompt: पैदल
+  answer: on foot
+  lemma: पैदल
+  target: पैदल
+  sentence: वह पैदल स्कूल जाता है।
+  sentenceTranslation: He goes to school on foot.
+  reading: paidal
+  acceptedAnswers:
+    - by foot
+    - walking
+  explanation: पैदल जाना means to walk somewhere.
+  grammarTags:
+    - adverb
+- id: hindi-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: food-dining
+  cardType: cloze
+  prompt: मुझे बहुत ___ लगी है।
+  answer: प्यास
+  lemma: प्यास
+  target: प्यास
+  sentence: मुझे बहुत प्यास लगी है।
+  sentenceTranslation: I am very thirsty.
+  reading: mujhe bahut pyās lagī hai.
+  hint: (thirst)
+  explanation: Hunger and thirst both use लगना, to strike.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: opinions
+  cardType: production
+  prompt: old
+  answer: पुराना
+  lemma: पुराना
+  target: पुराना
+  sentence: यह घर बहुत पुराना है।
+  sentenceTranslation: This house is very old.
+  reading: purānā
+  hint: (for things, masculine)
+  explanation: Only for things. An old person is बूढ़ा.
+  grammarTags:
+    - adjective
+- id: hindi-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: travel
+  cardType: cloze
+  prompt: अगली गली से ___ मुड़िए।
+  answer: बाएँ
+  lemma: बाएँ
+  target: बाएँ
+  sentence: अगली गली से बाएँ मुड़िए।
+  sentenceTranslation: Turn left at the next lane.
+  reading: aglī galī se bāẽ muṛie.
+  acceptedAnswers:
+    - बायें
+  hint: (the opposite of right)
+  explanation: Right is दाएँ. The two sound alike, so listen to the first letter.
+  grammarTags:
+    - adverb
+- id: hindi-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: food-dining
+  cardType: recognition
+  prompt: भूख
+  answer: hunger
+  lemma: भूख
+  target: भूख
+  sentence: मुझे भूख लगी है।
+  sentenceTranslation: I am hungry.
+  reading: bhūkh
+  explanation: Literally hunger has struck me.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: travel
+  cardType: recognition
+  prompt: सामने
+  answer: in front
+  lemma: सामने
+  target: सामने
+  sentence: बैंक के सामने होटल है।
+  sentenceTranslation: The hotel is in front of the bank.
+  reading: sāmne
+  acceptedAnswers:
+    - in front of
+    - opposite
+    - facing
+  explanation: The full form is के सामने. It also means opposite.
+  grammarTags:
+    - postposition
+- id: hindi-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: food-dining
+  cardType: production
+  prompt: mango
+  answer: आम
+  lemma: आम
+  target: आम
+  sentence: मुझे एक मीठा आम दो।
+  sentenceTranslation: Give me a sweet mango.
+  reading: ām
+  explanation: आम as an adjective means ordinary.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: travel
+  cardType: production
+  prompt: right-hand direction
+  answer: दाएँ
+  lemma: दाएँ
+  target: दाएँ
+  sentence: स्टेशन से दाएँ मुड़िए, भैया।
+  sentenceTranslation: Turn right from the station, brother.
+  reading: dāẽ
+  acceptedAnswers:
+    - दाईं
+    - दायें
+    - दाहिने
+  explanation: दाएँ मुड़िए means turn right. Use दाईं तरफ़ for on the right side.
+  grammarTags:
+    - adverb
+- id: hindi-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: food-dining
+  cardType: recognition
+  prompt: फल
+  answer: fruit
+  lemma: फल
+  target: फल
+  sentence: रोज़ एक फल खाना चाहिए।
+  sentenceTranslation: One should eat a fruit every day.
+  reading: phal
+  explanation: Infinitive plus चाहिए means one should.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: daily-routine
+  cardType: cloze
+  prompt: तुम कहाँ ___ हो?
+  answer: रहते
+  lemma: रहना
+  target: रहते
+  sentence: तुम कहाँ रहते हो?
+  sentenceTranslation: Where do you live?
+  reading: tum kahā̃ rahte ho?
+  hint: (live, said to a male friend)
+  explanation: रहना means both to live and to stay.
+  grammarTags:
+    - verb
+    - habitual
+- id: hindi-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: travel
+  cardType: recognition
+  prompt: रास्ता
+  answer: road
+  lemma: रास्ता
+  target: रास्ता
+  sentence: यह रास्ता कहाँ जाता है?
+  sentenceTranslation: Where does this road go?
+  reading: rāstā
+  acceptedAnswers:
+    - way
+    - path
+    - route
+  explanation: It also means way in a general sense.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: daily-routine
+  cardType: recognition
+  prompt: सोना
+  answer: to sleep
+  lemma: सोना
+  target: सोना
+  sentence: मुझे अब सोना है।
+  sentenceTranslation: I have to sleep now.
+  reading: sonā
+  acceptedAnswers:
+    - sleeping
+    - gold
+  explanation: The same word as a noun means gold.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: travel
+  cardType: cloze
+  prompt: मेरे घर के ___ बाग है।
+  answer: पीछे
+  lemma: पीछे
+  target: पीछे
+  sentence: मेरे घर के पीछे बाग है।
+  sentenceTranslation: There is a garden behind my house.
+  reading: mere ghar ke pīchhe bāg hai.
+  hint: (behind)
+  explanation: The full form is के पीछे. The opposite is के आगे.
+  grammarTags:
+    - postposition
+- id: hindi-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: daily-routine
+  cardType: production
+  prompt: to get up
+  answer: उठना
+  lemma: उठना
+  target: उठना
+  sentence: मुझे जल्दी उठना है।
+  sentenceTranslation: I have to get up early.
+  reading: uṭhnā
+  hint: (from bed)
+  explanation: जल्दी means early here and quickly elsewhere.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: travel
+  cardType: recognition
+  prompt: ट्रेन
+  answer: train
+  lemma: ट्रेन
+  target: ट्रेन
+  sentence: मेरी ट्रेन रात को है।
+  sentenceTranslation: My train is at night.
+  reading: ṭren
+  explanation: रेलगाड़ी is the formal word but few people say it.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: daily-routine
+  cardType: recognition
+  prompt: खिड़की
+  answer: window
+  lemma: खिड़की
+  target: खिड़की
+  sentence: वह खिड़की बंद है।
+  sentenceTranslation: That window is closed.
+  reading: khiṛkī
+  explanation: The plural is खिड़कियाँ.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: travel
+  cardType: cloze
+  prompt: हम ___ स्टेशन पर उतरेंगे।
+  answer: अगले
+  lemma: अगला
+  target: अगले
+  sentence: हम अगले स्टेशन पर उतरेंगे।
+  sentenceTranslation: We will get off at the next station.
+  reading: ham agle sṭeshan par utrẽge.
+  hint: (next)
+  explanation: अगला becomes अगले because a postposition follows the noun.
+  grammarTags:
+    - adjective
+    - oblique
+- id: hindi-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: daily-routine
+  cardType: cloze
+  prompt: बाहर ठंड है, ___ बंद करो।
+  answer: दरवाज़ा
+  lemma: दरवाज़ा
+  target: दरवाज़ा
+  sentence: बाहर ठंड है, दरवाज़ा बंद करो।
+  sentenceTranslation: It is cold outside, shut the door.
+  reading: bāhar ṭhanḍ hai, darvāzā band karo.
+  acceptedAnswers:
+    - दरवाजा
+  hint: (door)
+  explanation: बंद करना means to close and खोलना means to open.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: travel
+  cardType: recognition
+  prompt: टिकट
+  answer: ticket
+  lemma: टिकट
+  target: टिकट
+  sentence: मुझे एक टिकट चाहिए।
+  sentenceTranslation: I need one ticket.
+  reading: ṭikaṭ
+  explanation: Speakers differ on its gender, though masculine is common.
+  grammarTags:
+    - noun
+- id: hindi-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: daily-routine
+  cardType: recognition
+  prompt: कमरा
+  answer: room
+  lemma: कमरा
+  target: कमरा
+  sentence: मेरा कमरा ऊपर है।
+  sentenceTranslation: My room is upstairs.
+  reading: kamrā
+  explanation: A bedroom is सोने का कमरा or simply bedroom.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: travel
+  cardType: production
+  prompt: city
+  answer: शहर
+  lemma: शहर
+  target: शहर
+  sentence: यह शहर बहुत बड़ा है।
+  sentenceTranslation: This city is very big.
+  reading: shahar
+  explanation: A village is गाँव.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: daily-routine
+  cardType: cloze
+  prompt: वह ___ सो रहा है।
+  answer: ऊपर
+  lemma: ऊपर
+  target: ऊपर
+  sentence: वह ऊपर सो रहा है।
+  sentenceTranslation: He is sleeping upstairs.
+  reading: vah ūpar so rahā hai.
+  hint: (upstairs or above)
+  explanation: The opposite is नीचे.
+  grammarTags:
+    - adverb
+- id: hindi-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: work-study
+  cardType: recognition
+  prompt: कलम
+  answer: pen
+  lemma: कलम
+  target: कलम
+  sentence: मुझे एक कलम दीजिए।
+  sentenceTranslation: Please give me a pen.
+  reading: kalam
+  explanation: Many people simply say pen.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: travel
+  cardType: recognition
+  prompt: गाँव
+  answer: village
+  lemma: गाँव
+  target: गाँव
+  sentence: मेरा गाँव बहुत दूर है।
+  sentenceTranslation: My village is very far.
+  reading: gā̃v
+  explanation: People often ask about your गाँव to learn your family roots.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: daily-routine
+  cardType: production
+  prompt: wife
+  answer: पत्नी
+  lemma: पत्नी
+  target: पत्नी
+  sentence: मेरी पत्नी घर पर है।
+  sentenceTranslation: My wife is at home.
+  reading: patnī
+  acceptedAnswers:
+    - बीवी
+  hint: (standard word)
+  explanation: बीवी is the more casual word.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: work-study
+  cardType: cloze
+  prompt: हमारा ___ बहुत पुराना है।
+  answer: स्कूल
+  lemma: स्कूल
+  target: स्कूल
+  sentence: हमारा स्कूल बहुत पुराना है।
+  sentenceTranslation: Our school is very old.
+  reading: hamārā skūl bahut purānā hai.
+  hint: (place where children study)
+  explanation: विद्यालय is the formal word seen on signs.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: daily-routine
+  cardType: recognition
+  prompt: नीचे
+  answer: under
+  lemma: नीचे
+  target: नीचे
+  sentence: चाबी मेज़ के नीचे है।
+  sentenceTranslation: The key is under the table.
+  reading: nīche
+  acceptedAnswers:
+    - below
+    - down
+    - downstairs
+  explanation: With a noun use के नीचे. Alone it means downstairs.
+  grammarTags:
+    - postposition
+- id: hindi-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: work-study
+  cardType: recognition
+  prompt: सवाल
+  answer: question
+  lemma: सवाल
+  target: सवाल
+  sentence: आपका सवाल अच्छा है।
+  sentenceTranslation: Your question is good.
+  reading: savāl
+  explanation: प्रश्न is the formal word used in exams.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: daily-routine
+  cardType: cloze
+  prompt: उनका ___ स्कूल जाता है।
+  answer: बेटा
+  lemma: बेटा
+  target: बेटा
+  sentence: उनका बेटा स्कूल जाता है।
+  sentenceTranslation: Their son goes to school.
+  reading: unkā beṭā skūl jātā hai.
+  hint: (son)
+  explanation: Parents may also call a daughter बेटा with affection.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: work-study
+  cardType: cloze
+  prompt: मुझे इसका ___ नहीं पता।
+  answer: जवाब
+  lemma: जवाब
+  target: जवाब
+  sentence: मुझे इसका जवाब नहीं पता।
+  sentenceTranslation: I do not know the answer to this.
+  reading: mujhe iskā javāb nahī̃ patā.
+  acceptedAnswers:
+    - उत्तर
+  hint: (answer or reply)
+  explanation: जवाब देना means to reply.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: greetings
+  cardType: recognition
+  prompt: लोग
+  answer: people
+  lemma: लोग
+  target: लोग
+  sentence: वे मेरे लोग हैं।
+  sentenceTranslation: They are my people.
+  reading: log
+  explanation: हम लोग and आप लोग make the plural clear.
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: hindi-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: daily-routine
+  cardType: recognition
+  prompt: पति
+  answer: husband
+  lemma: पति
+  target: पति
+  sentence: मेरे पति बैंक में हैं।
+  sentenceTranslation: My husband is at the bank.
+  reading: pati
+  explanation: The plural verb हैं shows respect.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: work-study
+  cardType: production
+  prompt: easy
+  answer: आसान
+  lemma: आसान
+  target: आसान
+  sentence: हिंदी बहुत आसान है।
+  sentenceTranslation: Hindi is very easy.
+  reading: āsān
+  acceptedAnswers:
+    - सरल
+  hint: (not difficult)
+  explanation: The opposite is मुश्किल.
+  grammarTags:
+    - adjective
+- id: hindi-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: greetings
+  cardType: production
+  prompt: country
+  answer: देश
+  lemma: देश
+  target: देश
+  sentence: आपका देश बहुत सुंदर है।
+  sentenceTranslation: Your country is very beautiful.
+  reading: desh
+  acceptedAnswers:
+    - मुल्क
+  hint: (nation)
+  explanation: भारत is the name of India in Hindi.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: daily-routine
+  cardType: recognition
+  prompt: बेटी
+  answer: daughter
+  lemma: बेटी
+  target: बेटी
+  sentence: मेरी बेटी छोटी है।
+  sentenceTranslation: My daughter is small.
+  reading: beṭī
+  explanation: The plural is बेटियाँ.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: work-study
+  cardType: recognition
+  prompt: शब्द
+  answer: word
+  lemma: शब्द
+  target: शब्द
+  sentence: यह शब्द मुश्किल है।
+  sentenceTranslation: This word is difficult.
+  reading: shabd
+  explanation: The plural is the same in the direct case.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: daily-routine
+  cardType: production
+  prompt: family
+  answer: परिवार
+  lemma: परिवार
+  target: परिवार
+  sentence: मेरा परिवार भारत में है।
+  sentenceTranslation: My family is in India.
+  reading: parivār
+  explanation: It often includes grandparents, uncles and aunts.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: shopping
+  cardType: recognition
+  prompt: लाल
+  answer: red
+  lemma: लाल
+  target: लाल
+  sentence: मुझे लाल रंग पसंद है।
+  sentenceTranslation: I like the colour red.
+  reading: lāl
+  explanation: Colours that end in a consonant never change.
+  grammarTags:
+    - adjective
+- id: hindi-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: work-study
+  cardType: recognition
+  prompt: मुश्किल
+  answer: difficult
+  lemma: मुश्किल
+  target: मुश्किल
+  sentence: यह काम बहुत मुश्किल है।
+  sentenceTranslation: This work is very difficult.
+  reading: mushkil
+  acceptedAnswers:
+    - hard
+  explanation: कठिन is a more formal choice.
+  grammarTags:
+    - adjective
+- id: hindi-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: daily-routine
+  cardType: cloze
+  prompt: क्या यह ___ बैग है?
+  answer: तुम्हारा
+  lemma: तुम्हारा
+  target: तुम्हारा
+  sentence: क्या यह तुम्हारा बैग है?
+  sentenceTranslation: Is this your bag?
+  reading: kyā yah tumhārā baig hai?
+  hint: (your, to a friend, masculine)
+  explanation: It goes with तुम. Use आपका with आप.
+  grammarTags:
+    - pronoun
+    - possessive
+- id: hindi-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: shopping
+  cardType: production
+  prompt: green
+  answer: हरी
+  lemma: हरा
+  target: हरी
+  sentence: उसकी साड़ी हरी है।
+  sentenceTranslation: Her sari is green.
+  reading: harī
+  hint: (feminine)
+  explanation: The masculine form is हरा.
+  grammarTags:
+    - adjective
+    - feminine
+- id: hindi-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: work-study
+  cardType: cloze
+  prompt: हम हिंदी ___ रहे हैं।
+  answer: सीख
+  lemma: सीखना
+  target: सीख
+  sentence: हम हिंदी सीख रहे हैं।
+  sentenceTranslation: We are learning Hindi.
+  reading: ham hindī sīkh rahe haĩ.
+  hint: (learn, bare stem)
+  explanation: Stem plus रहा, रहे or रही plus होना means doing it right now.
+  grammarTags:
+    - verb
+    - progressive
+- id: hindi-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: daily-routine
+  cardType: recognition
+  prompt: मेरा
+  answer: my
+  lemma: मेरा
+  target: मेरा
+  sentence: मेरा फ़ोन कहाँ है?
+  sentenceTranslation: Where is my phone?
+  reading: merā
+  acceptedAnswers:
+    - mine
+  explanation: Use मेरी for feminine nouns and मेरे for plurals.
+  grammarTags:
+    - pronoun
+    - possessive
+- id: hindi-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: shopping
+  cardType: recognition
+  prompt: काला
+  answer: black
+  lemma: काला
+  target: काला
+  sentence: यह काला जूता किसका है?
+  sentenceTranslation: Whose black shoe is this?
+  reading: kālā
+  explanation: Feminine काली and plural काले.
+  grammarTags:
+    - adjective
+- id: hindi-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ नाम रवि है।
+  answer: उसका
+  lemma: उसका
+  target: उसका
+  sentence: उसका नाम रवि है।
+  sentenceTranslation: His name is Ravi.
+  reading: uskā nām ravi hai.
+  hint: (his or her, masculine)
+  explanation: उसका covers his and her. The ending matches the thing owned.
+  grammarTags:
+    - pronoun
+    - possessive
+- id: hindi-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: time-numbers
+  cardType: recognition
+  prompt: सौ
+  answer: hundred
+  lemma: सौ
+  target: सौ
+  sentence: मुझे सौ रुपये दो।
+  sentenceTranslation: Give me a hundred rupees.
+  reading: sau
+  acceptedAnswers:
+    - one hundred
+  explanation: Two hundred is दो सौ.
+  grammarTags:
+    - numeral
+- id: hindi-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: shopping
+  cardType: cloze
+  prompt: मुझे ___ कमीज़ चाहिए।
+  answer: सफ़ेद
+  lemma: सफ़ेद
+  target: सफ़ेद
+  sentence: मुझे सफ़ेद कमीज़ चाहिए।
+  sentenceTranslation: I need a white shirt.
+  reading: mujhe safed kamīz chāhie.
+  acceptedAnswers:
+    - सफेद
+  hint: (the colour of milk)
+  explanation: It does not change for gender.
+  grammarTags:
+    - adjective
+- id: hindi-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: daily-routine
+  cardType: recognition
+  prompt: हमारा
+  answer: our
+  lemma: हमारा
+  target: हमारा
+  sentence: हमारा घर पास में है।
+  sentenceTranslation: Our house is nearby.
+  reading: hamārā
+  acceptedAnswers:
+    - ours
+  explanation: Use हमारी for feminine nouns.
+  grammarTags:
+    - pronoun
+    - possessive
+- id: hindi-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: time-numbers
+  cardType: cloze
+  prompt: एक ___ में दस सौ होते हैं।
+  answer: हज़ार
+  lemma: हज़ार
+  target: हज़ार
+  sentence: एक हज़ार में दस सौ होते हैं।
+  sentenceTranslation: There are ten hundreds in a thousand.
+  reading: ek hazār mẽ das sau hote haĩ.
+  acceptedAnswers:
+    - हजार
+  hint: (1000)
+  explanation: Bigger numbers use लाख for a hundred thousand.
+  grammarTags:
+    - numeral
+- id: hindi-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: shopping
+  cardType: recognition
+  prompt: नीला
+  answer: blue
+  lemma: नीला
+  target: नीला
+  sentence: आसमान नीला है, देखो।
+  sentenceTranslation: Look, the sky is blue.
+  reading: nīlā
+  explanation: Feminine नीली and plural नीले.
+  grammarTags:
+    - adjective
+- id: hindi-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: time-numbers
+  cardType: recognition
+  prompt: छह
+  answer: six
+  lemma: छह
+  target: छह
+  sentence: मेरे छह दोस्त आ रहे हैं।
+  sentenceTranslation: Six of my friends are coming.
+  reading: chhah
+  explanation: You will also see छः and hear chhe.
+  grammarTags:
+    - numeral
+- id: hindi-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: shopping
+  cardType: cloze
+  prompt: मुझे यह ___, भैया।
+  answer: दिखाइए
+  lemma: दिखाना
+  target: दिखाइए
+  sentence: मुझे यह दिखाइए, भैया।
+  sentenceTranslation: Please show me this, brother.
+  reading: mujhe yah dikhāie, bhaiyā.
+  acceptedAnswers:
+    - दिखाइये
+  hint: (please show)
+  explanation: A very useful word in shops. The stem दिखा means show.
+  grammarTags:
+    - verb
+    - polite-imperative
+- id: hindi-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: health-help
+  cardType: recognition
+  prompt: थका
+  answer: tired
+  lemma: थकना
+  target: थका
+  sentence: मैं बहुत थका हूँ।
+  sentenceTranslation: I am very tired.
+  reading: thakā
+  explanation: A woman says थकी हूँ.
+  grammarTags:
+    - adjective
+- id: hindi-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: time-numbers
+  cardType: production
+  prompt: seven
+  answer: सात
+  lemma: सात
+  target: सात
+  sentence: हफ़्ते में सात दिन हैं।
+  sentenceTranslation: There are seven days in a week.
+  reading: sāt
+  hint: (number)
+  explanation: हफ़्ता, week, comes from the Persian word for seven.
+  grammarTags:
+    - numeral
+- id: hindi-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: shopping
+  cardType: recognition
+  prompt: कपड़ा
+  answer: cloth
+  lemma: कपड़ा
+  target: कपड़ा
+  sentence: नया कपड़ा बहुत अच्छा है।
+  sentenceTranslation: The new cloth is very good.
+  reading: kapṛā
+  acceptedAnswers:
+    - fabric
+    - garment
+  explanation: The plural कपड़े means clothes.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: health-help
+  cardType: production
+  prompt: hospital
+  answer: अस्पताल
+  lemma: अस्पताल
+  target: अस्पताल
+  sentence: मुझे अस्पताल जाना है।
+  sentenceTranslation: I need to go to the hospital.
+  reading: aspatāl
+  acceptedAnswers:
+    - हॉस्पिटल
+  explanation: It comes from the English word hospital.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: time-numbers
+  cardType: recognition
+  prompt: आठ
+  answer: eight
+  lemma: आठ
+  target: आठ
+  sentence: मैं आठ घंटे सोता हूँ।
+  sentenceTranslation: I sleep for eight hours.
+  reading: āṭh
+  explanation: No word for for is needed with a length of time.
+  grammarTags:
+    - numeral
+- id: hindi-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: shopping
+  cardType: production
+  prompt: market
+  answer: बाज़ार
+  lemma: बाज़ार
+  target: बाज़ार
+  sentence: मैं बाज़ार जा रही हूँ।
+  sentenceTranslation: I am going to the market.
+  reading: bāzār
+  acceptedAnswers:
+    - बाजार
+    - मार्केट
+  hint: (shopping area)
+  explanation: The English word bazaar has the same Persian source.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: daily-routine
+  cardType: recognition
+  prompt: देखना
+  answer: to see
+  lemma: देखना
+  target: देखना
+  sentence: मुझे टीवी देखना है।
+  sentenceTranslation: I want to watch TV.
+  reading: dekhnā
+  acceptedAnswers:
+    - to watch
+    - to look
+  explanation: One verb covers see, watch and look.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: health-help
+  cardType: recognition
+  prompt: पुलिस
+  answer: police
+  lemma: पुलिस
+  target: पुलिस
+  sentence: पुलिस को बुलाओ, जल्दी!
+  sentenceTranslation: Call the police, quickly!
+  reading: pulis
+  explanation: Emergency services in India answer on 112.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: time-numbers
+  cardType: cloze
+  prompt: आठ के बाद ___ आता है।
+  answer: नौ
+  lemma: नौ
+  target: नौ
+  sentence: आठ के बाद नौ आता है।
+  sentenceTranslation: After eight comes nine.
+  reading: āṭh ke bād nau ātā hai.
+  hint: (9)
+  explanation: Do not mix it up with नया, new.
+  grammarTags:
+    - numeral
+- id: hindi-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: daily-routine
+  cardType: cloze
+  prompt: वह रेडियो ___ है।
+  answer: सुनता
+  lemma: सुनना
+  target: सुनता
+  sentence: वह रेडियो सुनता है।
+  sentenceTranslation: He listens to the radio.
+  reading: vah reḍiyo suntā hai.
+  hint: (listens, masculine)
+  explanation: सुनना means both to hear and to listen.
+  grammarTags:
+    - verb
+    - habitual
+- id: hindi-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: travel
+  cardType: recognition
+  prompt: आना
+  answer: to come
+  lemma: आना
+  target: आना
+  sentence: हमें अब घर आना है।
+  sentenceTranslation: We have to come home now.
+  reading: ānā
+  acceptedAnswers:
+    - coming
+  explanation: The opposite is जाना.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: health-help
+  cardType: cloze
+  prompt: मेरा फ़ोन ___ गया है।
+  answer: खो
+  lemma: खोना
+  target: खो
+  sentence: मेरा फ़ोन खो गया है।
+  sentenceTranslation: My phone has been lost.
+  reading: merā fon kho gayā hai.
+  hint: (lose, bare stem)
+  explanation: खो जाना means to get lost.
+  grammarTags:
+    - verb
+    - compound
+- id: hindi-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: time-numbers
+  cardType: recognition
+  prompt: हफ़्ते
+  answer: week
+  lemma: हफ़्ता
+  target: हफ़्ते
+  sentence: अगले हफ़्ते मैं दिल्ली जाऊँगा।
+  sentenceTranslation: Next week I will go to Delhi.
+  reading: hafte
+  acceptedAnswers:
+    - weeks
+  explanation: The basic form is हफ़्ता. It changes to हफ़्ते in time phrases.
+  grammarTags:
+    - noun
+    - masculine
+    - oblique
+- id: hindi-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: daily-routine
+  cardType: recognition
+  prompt: कहना
+  answer: to say
+  lemma: कहना
+  target: कहना
+  sentence: मुझे तुमसे कुछ कहना है।
+  sentenceTranslation: I have to say something to you.
+  reading: kahnā
+  acceptedAnswers:
+    - to tell
+  explanation: The person you speak to takes से.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: greetings
+  cardType: cloze
+  prompt: मुझे अपना नंबर ___।
+  answer: दो
+  lemma: देना
+  target: दो
+  sentence: मुझे अपना नंबर दो।
+  sentenceTranslation: Give me your number.
+  reading: mujhe apnā nambar do.
+  hint: (give, to a friend)
+  explanation: This form also looks like the number two. Context makes it clear.
+  grammarTags:
+    - verb
+    - imperative
+- id: hindi-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: health-help
+  cardType: recognition
+  prompt: खतरा
+  answer: danger
+  lemma: खतरा
+  target: खतरा
+  sentence: यहाँ रुको, खतरा है।
+  sentenceTranslation: Stop here, there is danger.
+  reading: khatrā
+  acceptedAnswers:
+    - risk
+  explanation: You will see it on warning signs.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: time-numbers
+  cardType: cloze
+  prompt: इस ___ में बहुत काम है।
+  answer: महीने
+  lemma: महीना
+  target: महीने
+  sentence: इस महीने में बहुत काम है।
+  sentenceTranslation: There is a lot of work this month.
+  reading: is mahīne mẽ bahut kām hai.
+  hint: (month)
+  explanation: महीना becomes महीने before a postposition.
+  grammarTags:
+    - noun
+    - masculine
+    - oblique
+- id: hindi-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: daily-routine
+  cardType: production
+  prompt: to meet
+  answer: मिलना
+  lemma: मिलना
+  target: मिलना
+  sentence: मुझे राम से मिलना है।
+  sentenceTranslation: I have to meet Ram.
+  reading: milnā
+  hint: (someone)
+  explanation: The person you meet takes से.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: shopping
+  cardType: recognition
+  prompt: लेना
+  answer: to take
+  lemma: लेना
+  target: लेना
+  sentence: मुझे एक फ़ोन लेना है।
+  sentenceTranslation: I have to get a phone.
+  reading: lenā
+  acceptedAnswers:
+    - to get
+    - to buy
+  explanation: It means take, and in shops it also means buy.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: health-help
+  cardType: production
+  prompt: fever
+  answer: बुखार
+  lemma: बुखार
+  target: बुखार
+  sentence: बच्चे को बुखार है।
+  sentenceTranslation: The child has a fever.
+  reading: bukhār
+  explanation: Hindi puts को after the person who has the illness.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: travel
+  cardType: recognition
+  prompt: रुकना
+  answer: to stop
+  lemma: रुकना
+  target: रुकना
+  sentence: यहाँ रुकना मना है।
+  sentenceTranslation: Stopping here is forbidden.
+  reading: ruknā
+  acceptedAnswers:
+    - to wait
+    - to stay
+    - stopping
+  explanation: मना है means it is not allowed.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: daily-routine
+  cardType: cloze
+  prompt: माँ खाना ___ रही हैं।
+  answer: बना
+  lemma: बनाना
+  target: बना
+  sentence: माँ खाना बना रही हैं।
+  sentenceTranslation: Mother is making food.
+  reading: mā̃ khānā banā rahī haĩ.
+  hint: (make, bare stem)
+  explanation: खाना बनाना is the usual way to say cook.
+  grammarTags:
+    - verb
+    - progressive
+- id: hindi-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: time-numbers
+  cardType: recognition
+  prompt: हमेशा
+  answer: always
+  lemma: हमेशा
+  target: हमेशा
+  sentence: मैं हमेशा चाय पीता हूँ।
+  sentenceTranslation: I always drink tea.
+  reading: hameshā
+  explanation: It usually sits before the object or the verb.
+  grammarTags:
+    - adverb
+- id: hindi-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: health-help
+  cardType: production
+  prompt: to ask
+  answer: पूछना
+  lemma: पूछना
+  target: पूछना
+  sentence: मुझे डॉक्टर से पूछना है।
+  sentenceTranslation: I have to ask the doctor.
+  reading: pūchhnā
+  hint: (a question)
+  explanation: The person you ask takes से.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: travel
+  cardType: cloze
+  prompt: मैं बस से दफ़्तर ___ हूँ।
+  answer: जाता
+  target: जाता
+  sentence: मैं बस से दफ़्तर जाता हूँ।
+  sentenceTranslation: I go to the office by bus.
+  reading: maĩ bas se daftar jātā hū̃.
+  hint: (go, said by a man)
+  explanation: से after a vehicle means by.
+  grammarTags:
+    - verb
+    - habitual
+- id: hindi-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: daily-routine
+  cardType: recognition
+  prompt: करना
+  answer: to do
+  lemma: करना
+  target: करना
+  sentence: अब मुझे काम करना है।
+  sentenceTranslation: Now I have to work.
+  reading: karnā
+  acceptedAnswers:
+    - doing
+  explanation: The most useful verb in Hindi because it joins with so many nouns.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: time-numbers
+  cardType: cloze
+  prompt: वह ___ झूठ नहीं बोलता।
+  answer: कभी
+  lemma: कभी
+  target: कभी
+  sentence: वह कभी झूठ नहीं बोलता।
+  sentenceTranslation: He never tells lies.
+  reading: vah kabhī jhūṭh nahī̃ boltā.
+  hint: (ever, makes never with नहीं)
+  explanation: कभी plus नहीं means never.
+  grammarTags:
+    - adverb
+- id: hindi-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: work-study
+  cardType: recognition
+  prompt: आती
+  answer: comes
+  target: आती
+  sentence: मुझे थोड़ी हिंदी आती है।
+  sentenceTranslation: I know a little Hindi.
+  reading: ātī
+  acceptedAnswers:
+    - is known
+    - know
+  explanation: For skills, Hindi says the skill comes to me.
+  grammarTags:
+    - verb
+    - habitual
+    - feminine
+- id: hindi-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: daily-routine
+  cardType: recognition
+  prompt: बाहर
+  answer: outside
+  lemma: बाहर
+  target: बाहर
+  sentence: वे बच्चे बाहर खेल रहे हैं।
+  sentenceTranslation: Those children are playing outside.
+  reading: bāhar
+  acceptedAnswers:
+    - out
+  explanation: The opposite is अंदर.
+  grammarTags:
+    - adverb
+- id: hindi-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: greetings
+  cardType: cloze
+  prompt: मैं तुम्हें ___ हूँ।
+  answer: जानता
+  lemma: जानना
+  target: जानता
+  sentence: मैं तुम्हें जानता हूँ।
+  sentenceTranslation: I know you.
+  reading: maĩ tumhẽ jāntā hū̃.
+  hint: (know, said by a man)
+  explanation: जानना works for people and facts.
+  grammarTags:
+    - verb
+    - habitual
+- id: hindi-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: time-numbers
+  cardType: recognition
+  prompt: कभी-कभी
+  answer: sometimes
+  lemma: कभी-कभी
+  target: कभी-कभी
+  sentence: मैं कभी-कभी मांस खाता हूँ।
+  sentenceTranslation: I sometimes eat meat.
+  reading: kabhī-kabhī
+  explanation: Hindi often repeats a word to spread its meaning.
+  grammarTags:
+    - adverb
+- id: hindi-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: work-study
+  cardType: cloze
+  prompt: क्या आप ___ जानते हैं?
+  answer: अंग्रेज़ी
+  lemma: अंग्रेज़ी
+  target: अंग्रेज़ी
+  sentence: क्या आप अंग्रेज़ी जानते हैं?
+  sentenceTranslation: Do you know English?
+  reading: kyā āp angrezī jānte haĩ?
+  acceptedAnswers:
+    - अंग्रेजी
+  hint: (language of London)
+  explanation: All language names are feminine.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: daily-routine
+  cardType: production
+  prompt: inside
+  answer: अंदर
+  lemma: अंदर
+  target: अंदर
+  sentence: बारिश है, अंदर आओ।
+  sentenceTranslation: It is raining, come inside.
+  reading: andar
+  acceptedAnswers:
+    - भीतर
+  hint: (not outside)
+  explanation: With a noun use के अंदर.
+  grammarTags:
+    - adverb
+- id: hindi-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: opinions
+  cardType: recognition
+  prompt: चाहता
+  answer: want
+  lemma: चाहना
+  target: चाहता
+  sentence: मैं घर जाना चाहता हूँ।
+  sentenceTranslation: I want to go home.
+  reading: chāhtā
+  acceptedAnswers:
+    - wants
+  explanation: Infinitive plus चाहना means want to. A woman says चाहती.
+  grammarTags:
+    - verb
+    - habitual
+- id: hindi-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: time-numbers
+  cardType: cloze
+  prompt: हमारी क्लास दो ___ शुरू होती है।
+  answer: बजे
+  lemma: बजना
+  target: बजे
+  sentence: हमारी क्लास दो बजे शुरू होती है।
+  sentenceTranslation: Our class starts at two o'clock.
+  reading: hamārī klās do baje shurū hotī hai.
+  hint: (o'clock)
+  explanation: It comes from बजना, to ring or strike.
+  grammarTags:
+    - adverb
+- id: hindi-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: work-study
+  cardType: recognition
+  prompt: पता
+  answer: known
+  lemma: पता
+  target: पता
+  sentence: मुझे सब पता है।
+  sentenceTranslation: I know everything.
+  reading: patā
+  acceptedAnswers:
+    - address
+  explanation: पता also means address, so check the context.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: connectors
+  cardType: recognition
+  prompt: नहीं
+  answer: not
+  lemma: नहीं
+  target: नहीं
+  sentence: मैं आज नहीं जाऊँगा।
+  sentenceTranslation: I will not go today.
+  reading: nahī̃
+  acceptedAnswers:
+    - "no"
+  explanation: It goes right before the verb.
+  grammarTags:
+    - particle
+- id: hindi-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: opinions
+  cardType: production
+  prompt: bad
+  answer: बुरी
+  lemma: बुरा
+  target: बुरी
+  sentence: यह फ़िल्म बहुत बुरी है।
+  sentenceTranslation: This film is very bad.
+  reading: burī
+  acceptedAnswers:
+    - ख़राब
+    - खराब
+  hint: (feminine)
+  explanation: The masculine form is बुरा. ख़राब is also common for things.
+  grammarTags:
+    - adjective
+    - feminine
+- id: hindi-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: time-numbers
+  cardType: recognition
+  prompt: घंटे
+  answer: hour
+  lemma: घंटा
+  target: घंटे
+  sentence: मैं एक घंटे में आऊँगा।
+  sentenceTranslation: I will come in one hour.
+  reading: ghanṭe
+  acceptedAnswers:
+    - hours
+  explanation: The basic form is घंटा. It changes before में.
+  grammarTags:
+    - noun
+    - masculine
+    - oblique
+- id: hindi-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: connectors
+  cardType: cloze
+  prompt: ___ मैं छोटा था, गाँव में रहता था।
+  answer: जब
+  lemma: जब
+  target: जब
+  sentence: जब मैं छोटा था, गाँव में रहता था।
+  sentenceTranslation: When I was small, I lived in a village.
+  reading: jab maĩ chhoṭā thā, gā̃v mẽ rahtā thā.
+  hint: (when, not a question)
+  explanation: Use जब to join sentences and कब to ask questions.
+  grammarTags:
+    - conjunction
+- id: hindi-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: opinions
+  cardType: recognition
+  prompt: खुश
+  answer: happy
+  lemma: खुश
+  target: खुश
+  sentence: मैं आज बहुत खुश हूँ।
+  sentenceTranslation: I am very happy today.
+  reading: khush
+  acceptedAnswers:
+    - glad
+  explanation: Often said with a soft kh sound as khush.
+  grammarTags:
+    - adjective
+- id: hindi-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: time-numbers
+  cardType: production
+  prompt: minute
+  answer: मिनट
+  lemma: मिनट
+  target: मिनट
+  sentence: बस पाँच मिनट रुको।
+  sentenceTranslation: Wait just five minutes.
+  reading: minaṭ
+  hint: (unit of time)
+  explanation: It stays the same in the plural.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: connectors
+  cardType: recognition
+  prompt: वैसे
+  answer: otherwise
+  lemma: वैसे
+  target: वैसे
+  sentence: मैं वैसे ठीक हूँ, बस थका हूँ।
+  sentenceTranslation: I am fine otherwise, just tired.
+  reading: vaise
+  acceptedAnswers:
+    - by the way
+    - anyway
+  explanation: At the start of a sentence it means by the way.
+  grammarTags:
+    - adverb
+- id: hindi-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: opinions
+  cardType: cloze
+  prompt: तुम इतने ___ क्यों हो?
+  answer: दुखी
+  lemma: दुखी
+  target: दुखी
+  sentence: तुम इतने दुखी क्यों हो?
+  sentenceTranslation: Why are you so sad?
+  reading: tum itne dukhī kyõ ho?
+  acceptedAnswers:
+    - उदास
+  hint: (sad)
+  explanation: दुख is the noun sorrow.
+  grammarTags:
+    - adjective
+- id: hindi-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: connectors
+  cardType: production
+  prompt: only
+  answer: सिर्फ़
+  lemma: सिर्फ़
+  target: सिर्फ़
+  sentence: वह सिर्फ़ हिंदी बोलता है।
+  sentenceTranslation: He speaks only Hindi.
+  reading: sirf
+  acceptedAnswers:
+    - सिर्फ
+    - केवल
+    - बस
+  hint: (Urdu-based word)
+  explanation: It goes before the word it limits.
+  grammarTags:
+    - adverb
+- id: hindi-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: opinions
+  cardType: recognition
+  prompt: लगता
+  answer: seems
+  lemma: लगना
+  target: लगता
+  sentence: मुझे लगता है वह आएगा।
+  sentenceTranslation: I think he will come.
+  reading: lagtā
+  acceptedAnswers:
+    - feels
+    - think
+  explanation: मुझे लगता है is the most natural way to say I think.
+  grammarTags:
+    - verb
+    - habitual
+- id: hindi-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: food-dining
+  cardType: recognition
+  prompt: चीनी
+  answer: sugar
+  lemma: चीनी
+  target: चीनी
+  sentence: मेरी चाय में चीनी मत डालो।
+  sentenceTranslation: Do not put sugar in my tea.
+  reading: chīnī
+  acceptedAnswers:
+    - Chinese
+  explanation: The same word also means Chinese.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: connectors
+  cardType: cloze
+  prompt: मैंने ___ नहीं खाया।
+  answer: कुछ
+  lemma: कुछ
+  target: कुछ
+  sentence: मैंने कुछ नहीं खाया।
+  sentenceTranslation: I did not eat anything.
+  reading: maĩne kuchh nahī̃ khāyā.
+  hint: (something or anything)
+  explanation: कुछ means something. With नहीं it means nothing.
+  grammarTags:
+    - pronoun
+- id: hindi-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: opinions
+  cardType: production
+  prompt: "true"
+  answer: सच
+  lemma: सच
+  target: सच
+  sentence: यह बात सच है, दोस्त।
+  sentenceTranslation: This is true, friend.
+  reading: sach
+  hint: (also the noun truth)
+  explanation: सच में means really.
+  grammarTags:
+    - noun
+- id: hindi-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: food-dining
+  cardType: cloze
+  prompt: दाल में ___ कम है।
+  answer: नमक
+  lemma: नमक
+  target: नमक
+  sentence: दाल में नमक कम है।
+  sentenceTranslation: There is too little salt in the lentils.
+  reading: dāl mẽ namak kam hai.
+  hint: (salt)
+  explanation: कम here means less than needed.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: connectors
+  cardType: recognition
+  prompt: कुछ नहीं
+  answer: nothing
+  lemma: कुछ नहीं
+  target: कुछ नहीं
+  sentence: डरो मत, कुछ नहीं हुआ।
+  sentenceTranslation: Do not be scared, nothing happened.
+  reading: kuchh nahī̃
+  explanation: कुछ is something and adding नहीं makes it nothing.
+  grammarTags:
+    - phrase
+- id: hindi-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: food-dining
+  cardType: recognition
+  prompt: तीखी
+  answer: spicy
+  lemma: तीखा
+  target: तीखी
+  sentence: यह सब्ज़ी बहुत तीखी है।
+  sentenceTranslation: This vegetable dish is very spicy.
+  reading: tīkhī
+  acceptedAnswers:
+    - hot
+  explanation: Ask for कम तीखा if you want mild food.
+  grammarTags:
+    - adjective
+    - feminine
+- id: hindi-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: connectors
+  cardType: cloze
+  prompt: उसके ___ हम सो गए।
+  answer: बाद
+  lemma: बाद
+  target: बाद
+  sentence: उसके बाद हम सो गए।
+  sentenceTranslation: After that we went to sleep.
+  reading: uske bād ham so gae.
+  hint: (after)
+  explanation: The full form is के बाद.
+  grammarTags:
+    - postposition
+- id: hindi-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: food-dining
+  cardType: production
+  prompt: eggs
+  answer: अंडे
+  lemma: अंडा
+  target: अंडे
+  sentence: मुझे दो अंडे दीजिए।
+  sentenceTranslation: Please give me two eggs.
+  reading: anḍe
+  explanation: One egg is अंडा.
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: hindi-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: connectors
+  cardType: recognition
+  prompt: कोई
+  answer: someone
+  lemma: कोई
+  target: कोई
+  sentence: कमरे में कोई है।
+  sentenceTranslation: Someone is in the room.
+  reading: koī
+  acceptedAnswers:
+    - anyone
+    - some
+  explanation: कोई नहीं means nobody.
+  grammarTags:
+    - pronoun
+- id: hindi-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: food-dining
+  cardType: recognition
+  prompt: दाल
+  answer: lentils
+  lemma: दाल
+  target: दाल
+  sentence: यह दाल बहुत स्वादिष्ट है।
+  sentenceTranslation: These lentils are very tasty.
+  reading: dāl
+  acceptedAnswers:
+    - dal
+    - lentil
+  explanation: Dal is singular in Hindi even though English uses lentils.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: connectors
+  cardType: production
+  prompt: until
+  answer: तक
+  lemma: तक
+  target: तक
+  sentence: सुबह से रात तक काम है।
+  sentenceTranslation: There is work from morning until night.
+  reading: tak
+  hint: (up to, comes after the noun)
+  explanation: से and तक together mean from and to.
+  grammarTags:
+    - postposition
+- id: hindi-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: travel
+  cardType: recognition
+  prompt: हवाई अड्डा
+  answer: airport
+  lemma: हवाई अड्डा
+  target: हवाई अड्डा
+  sentence: हवाई अड्डा यहाँ से दूर है।
+  sentenceTranslation: The airport is far from here.
+  reading: havāī aḍḍā
+  explanation: Many people simply say airport.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: food-dining
+  cardType: cloze
+  prompt: मुझे एक ___ पानी दो।
+  answer: गिलास
+  lemma: गिलास
+  target: गिलास
+  sentence: मुझे एक गिलास पानी दो।
+  sentenceTranslation: Give me a glass of water.
+  reading: mujhe ek gilās pānī do.
+  hint: (drinking container)
+  explanation: Hindi puts the container right before the thing, with no word for of.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: connectors
+  cardType: recognition
+  prompt: पहले
+  answer: before
+  lemma: पहले
+  target: पहले
+  sentence: खाने से पहले हाथ धोओ।
+  sentenceTranslation: Wash your hands before eating.
+  reading: pahle
+  acceptedAnswers:
+    - first
+    - earlier
+  explanation: से पहले means before. पहले alone means first or earlier.
+  grammarTags:
+    - postposition
+- id: hindi-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: travel
+  cardType: cloze
+  prompt: रिक्शा यहाँ ___, भैया।
+  answer: रोकिए
+  lemma: रोकना
+  target: रोकिए
+  sentence: रिक्शा यहाँ रोकिए, भैया।
+  sentenceTranslation: Stop the rickshaw here, brother.
+  reading: rikshā yahā̃ rokie, bhaiyā.
+  hint: (please stop it)
+  explanation: रोकना is to stop something. रुकना is to stop oneself.
+  grammarTags:
+    - verb
+    - polite-imperative
+- id: hindi-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: food-dining
+  cardType: recognition
+  prompt: नाश्ता
+  answer: breakfast
+  lemma: नाश्ता
+  target: नाश्ता
+  sentence: मैं नाश्ता नहीं करता।
+  sentenceTranslation: I do not have breakfast.
+  reading: nāshtā
+  acceptedAnswers:
+    - snack
+  explanation: नाश्ता करना means to have breakfast.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: travel
+  cardType: recognition
+  prompt: जगह
+  answer: place
+  lemma: जगह
+  target: जगह
+  sentence: यह जगह किसकी है?
+  sentenceTranslation: Whose place is this?
+  reading: jagah
+  acceptedAnswers:
+    - space
+    - seat
+    - spot
+  explanation: It also means free space or a seat.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: food-dining
+  cardType: cloze
+  prompt: मेज़ पर ___ नहीं है।
+  answer: चम्मच
+  lemma: चम्मच
+  target: चम्मच
+  sentence: मेज़ पर चम्मच नहीं है।
+  sentenceTranslation: There is no spoon on the table.
+  reading: mez par chammach nahī̃ hai.
+  hint: (tool for soup)
+  explanation: Many Indian meals are eaten with the right hand instead.
+  grammarTags:
+    - noun
+- id: hindi-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: travel
+  cardType: cloze
+  prompt: बैंक दुकान के ___ है।
+  answer: पास
+  target: पास
+  sentence: बैंक दुकान के पास है।
+  sentenceTranslation: The bank is near the shop.
+  reading: baink dukān ke pās hai.
+  hint: (near)
+  explanation: The full form is के पास.
+  grammarTags:
+    - postposition
+- id: hindi-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: food-dining
+  cardType: recognition
+  prompt: मिठाई
+  answer: sweet
+  lemma: मिठाई
+  target: मिठाई
+  sentence: यह मिठाई किसने बनाई?
+  sentenceTranslation: Who made this sweet?
+  reading: miṭhāī
+  acceptedAnswers:
+    - dessert
+    - sweets
+    - candy
+  explanation: People offer it to share good news.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: shopping
+  cardType: recognition
+  prompt: कितना
+  answer: how much
+  lemma: कितना
+  target: कितना
+  sentence: यह बैग कितना बड़ा है?
+  sentenceTranslation: How big is this bag?
+  reading: kitnā
+  acceptedAnswers:
+    - how
+  explanation: Before an adjective it means how.
+  grammarTags:
+    - question-word
+- id: hindi-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: travel
+  cardType: production
+  prompt: key
+  answer: चाबी
+  lemma: चाबी
+  target: चाबी
+  sentence: होटल की चाबी कहाँ है?
+  sentenceTranslation: Where is the hotel key?
+  reading: chābī
+  hint: (for a lock)
+  explanation: The plural is चाबियाँ.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: food-dining
+  cardType: production
+  prompt: meat
+  answer: मांस
+  lemma: मांस
+  target: मांस
+  sentence: मैं मांस नहीं खाता।
+  sentenceTranslation: I do not eat meat.
+  reading: mā̃s
+  acceptedAnswers:
+    - मीट
+    - गोश्त
+  explanation: Vegetarian food is शाकाहारी.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: shopping
+  cardType: cloze
+  prompt: मुझे ___ रंग दिखाइए।
+  answer: दूसरा
+  lemma: दूसरा
+  target: दूसरा
+  sentence: मुझे दूसरा रंग दिखाइए।
+  sentenceTranslation: Please show me another colour.
+  reading: mujhe dūsrā rang dikhāie.
+  hint: (another or second)
+  explanation: It means both second and other.
+  grammarTags:
+    - adjective
+- id: hindi-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: travel
+  cardType: recognition
+  prompt: दिल्ली
+  answer: Delhi
+  lemma: दिल्ली
+  target: दिल्ली
+  sentence: मुझे दिल्ली बहुत पसंद है।
+  sentenceTranslation: I like Delhi a lot.
+  reading: dillī
+  explanation: The capital city of India.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: shopping
+  cardType: recognition
+  prompt: जूते
+  answer: shoes
+  lemma: जूता
+  target: जूते
+  sentence: मेरे जूते नए हैं।
+  sentenceTranslation: My shoes are new.
+  reading: jūte
+  explanation: One shoe is जूता.
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: hindi-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: travel
+  cardType: cloze
+  prompt: आसमान में बहुत ___ हैं।
+  answer: बादल
+  lemma: बादल
+  target: बादल
+  sentence: आसमान में बहुत बादल हैं।
+  sentenceTranslation: There are many clouds in the sky.
+  reading: āsmān mẽ bahut bādal haĩ.
+  hint: (clouds)
+  explanation: Singular and plural look the same.
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: hindi-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: shopping
+  cardType: production
+  prompt: shirt
+  answer: कमीज़
+  lemma: कमीज़
+  target: कमीज़
+  sentence: यह कमीज़ मेरी है।
+  sentenceTranslation: This shirt is mine.
+  reading: kamīz
+  acceptedAnswers:
+    - कमीज
+    - शर्ट
+  hint: (classic Hindi word)
+  explanation: Borrowed long ago from Arabic.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: travel
+  cardType: recognition
+  prompt: समुद्र
+  answer: sea
+  lemma: समुद्र
+  target: समुद्र
+  sentence: हम कल समुद्र देखेंगे।
+  sentenceTranslation: We will see the sea tomorrow.
+  reading: samudra
+  acceptedAnswers:
+    - ocean
+  explanation: The beach is समुद्र तट or simply beach.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: shopping
+  cardType: recognition
+  prompt: बड़ी
+  answer: big
+  lemma: बड़ा
+  target: बड़ी
+  sentence: यह दुकान बहुत बड़ी है।
+  sentenceTranslation: This shop is very big.
+  reading: baṛī
+  acceptedAnswers:
+    - large
+  explanation: The form बड़ी goes with feminine nouns like दुकान.
+  grammarTags:
+    - adjective
+    - feminine
+- id: hindi-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: travel
+  cardType: production
+  prompt: weather
+  answer: मौसम
+  lemma: मौसम
+  target: मौसम
+  sentence: आज मौसम बहुत अच्छा है।
+  sentenceTranslation: The weather is very good today.
+  reading: mausam
+  explanation: It also means season.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: greetings
+  cardType: recognition
+  prompt: सुनिए
+  answer: excuse me
+  lemma: सुनना
+  target: सुनिए
+  sentence: सुनिए, यह सीट खाली है?
+  sentenceTranslation: Excuse me, is this seat free?
+  reading: sunie
+  acceptedAnswers:
+    - listen
+    - please listen
+  explanation: A polite way to get a stranger's attention.
+  grammarTags:
+    - verb
+    - polite-imperative
+- id: hindi-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: shopping
+  cardType: cloze
+  prompt: मुझे यह कपड़ा ___ नहीं है।
+  answer: पसंद
+  target: पसंद
+  sentence: मुझे यह कपड़ा पसंद नहीं है।
+  sentenceTranslation: I do not like this cloth.
+  reading: mujhe yah kapṛā pasand nahī̃ hai.
+  hint: (liked)
+  explanation: Put नहीं before है to say you do not like something.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: travel
+  cardType: recognition
+  prompt: बारिश
+  answer: rain
+  lemma: बारिश
+  target: बारिश
+  sentence: आज बारिश हो रही है।
+  sentenceTranslation: It is raining today.
+  reading: bārish
+  explanation: Literally rain is happening.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: greetings
+  cardType: cloze
+  prompt: मुझे ___ करो, दोस्त।
+  answer: माफ़
+  lemma: माफ़
+  target: माफ़
+  sentence: मुझे माफ़ करो, दोस्त।
+  sentenceTranslation: Forgive me, friend.
+  reading: mujhe māf karo, dost.
+  acceptedAnswers:
+    - माफ
+  hint: (forgiven)
+  explanation: माफ़ करना means to forgive.
+  grammarTags:
+    - adjective
+- id: hindi-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: shopping
+  cardType: recognition
+  prompt: बेचते
+  answer: sell
+  lemma: बेचना
+  target: बेचते
+  sentence: आप क्या बेचते हैं?
+  sentenceTranslation: What do you sell?
+  reading: bechte
+  explanation: The opposite is खरीदना, to buy.
+  grammarTags:
+    - verb
+    - habitual
+- id: hindi-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: greetings
+  cardType: recognition
+  prompt: शाबाश
+  answer: well done
+  lemma: शाबाश
+  target: शाबाश
+  sentence: शाबाश, बहुत अच्छा काम किया!
+  sentenceTranslation: Well done, you did very good work!
+  reading: shābāsh
+  acceptedAnswers:
+    - bravo
+    - good job
+  explanation: Mostly said to children and younger people.
+  grammarTags:
+    - interjection
+- id: hindi-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: work-study
+  cardType: cloze
+  prompt: मेरा भाई ___ ढूँढ रहा है।
+  answer: नौकरी
+  lemma: नौकरी
+  target: नौकरी
+  sentence: मेरा भाई नौकरी ढूँढ रहा है।
+  sentenceTranslation: My brother is looking for a job.
+  reading: merā bhāī naukrī ḍhū̃ḍh rahā hai.
+  hint: (job)
+  explanation: काम is work in general and नौकरी is a paid job.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: shopping
+  cardType: cloze
+  prompt: कुल ___ हुआ, भैया?
+  answer: कितना
+  target: कितना
+  sentence: कुल कितना हुआ, भैया?
+  sentenceTranslation: How much did it come to in total, brother?
+  reading: kul kitnā huā, bhaiyā?
+  hint: (how much, asking for a total)
+  explanation: Say this when you are ready to pay.
+  grammarTags:
+    - question-word
+- id: hindi-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: greetings
+  cardType: production
+  prompt: happy birthday
+  answer: जन्मदिन मुबारक
+  lemma: जन्मदिन मुबारक
+  target: जन्मदिन मुबारक
+  sentence: जन्मदिन मुबारक, प्यारे भाई!
+  sentenceTranslation: Happy birthday, dear brother!
+  reading: janmdin mubārak
+  acceptedAnswers:
+    - जन्मदिन की शुभकामनाएँ
+    - जन्मदिन मुबारक हो
+  explanation: मुबारक also works with festivals, as in ईद मुबारक.
+  grammarTags:
+    - phrase
+- id: hindi-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: work-study
+  cardType: recognition
+  prompt: परीक्षा
+  answer: exam
+  lemma: परीक्षा
+  target: परीक्षा
+  sentence: मेरी परीक्षा कल है।
+  sentenceTranslation: My exam is tomorrow.
+  reading: parīkṣā
+  acceptedAnswers:
+    - test
+    - examination
+  explanation: परीक्षा देना, to give an exam, means to take one.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: shopping
+  cardType: recognition
+  prompt: पैसे
+  answer: money
+  target: पैसे
+  sentence: आप पूरे पैसे अभी दीजिए।
+  sentenceTranslation: Give the full money now.
+  reading: paise
+  acceptedAnswers:
+    - money (plural form)
+    - paise
+  explanation: Hindi usually uses the plural पैसे for a sum of money.
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: hindi-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: greetings
+  cardType: cloze
+  prompt: माँ को मेरा नमस्ते ___।
+  answer: कहना
+  target: कहना
+  sentence: माँ को मेरा नमस्ते कहना।
+  sentenceTranslation: Say hello to your mother from me.
+  reading: mā̃ ko merā namaste kahnā.
+  hint: (say, infinitive used as a request)
+  explanation: An infinitive can work as a gentle command for later.
+  grammarTags:
+    - verb
+    - infinitive
+- id: hindi-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: work-study
+  cardType: production
+  prompt: office
+  answer: दफ़्तर
+  lemma: दफ़्तर
+  target: दफ़्तर
+  sentence: मेरा दफ़्तर पास में है।
+  sentenceTranslation: My office is nearby.
+  reading: daftar
+  acceptedAnswers:
+    - दफ्तर
+    - ऑफ़िस
+    - ऑफिस
+    - कार्यालय
+  hint: (Urdu-based word)
+  explanation: ऑफ़िस is also very common.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: shopping
+  cardType: production
+  prompt: expensive
+  answer: महंगा
+  lemma: महंगा
+  target: महंगा
+  sentence: यह बहुत महंगा है।
+  sentenceTranslation: This is very expensive.
+  reading: mahangā
+  acceptedAnswers:
+    - महँगा
+  hint: (masculine)
+  explanation: The opposite is सस्ता.
+  grammarTags:
+    - adjective
+- id: hindi-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: greetings
+  cardType: recognition
+  prompt: बैठिए
+  answer: please sit
+  lemma: बैठना
+  target: बैठिए
+  sentence: बैठिए, एक चाय लीजिए।
+  sentenceTranslation: Please sit, have a tea.
+  reading: baiṭhie
+  acceptedAnswers:
+    - sit
+    - sit down
+    - have a seat
+  explanation: Guests are nearly always offered a seat and tea.
+  grammarTags:
+    - verb
+    - polite-imperative
+- id: hindi-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: health-help
+  cardType: recognition
+  prompt: पैर
+  answer: foot
+  lemma: पैर
+  target: पैर
+  sentence: मेरा पैर दर्द कर रहा है।
+  sentenceTranslation: My foot is hurting.
+  reading: pair
+  acceptedAnswers:
+    - leg
+  explanation: It can cover the whole leg in everyday speech.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: work-study
+  cardType: cloze
+  prompt: यह वाक्य ___ और लिखो।
+  answer: पढ़ो
+  target: पढ़ो
+  sentence: यह वाक्य पढ़ो और लिखो।
+  sentenceTranslation: Read this sentence and write.
+  reading: yah vākya paṛho aur likho.
+  hint: (read, to a friend)
+  explanation: Stem plus -ओ gives a friendly command.
+  grammarTags:
+    - verb
+    - imperative
+- id: hindi-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: greetings
+  cardType: recognition
+  prompt: मेहमान
+  answer: guest
+  lemma: मेहमान
+  target: मेहमान
+  sentence: मेहमान आ गए हैं।
+  sentenceTranslation: The guests have arrived.
+  reading: mehmān
+  acceptedAnswers:
+    - guests
+  explanation: An old saying treats a guest like a god.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: health-help
+  cardType: cloze
+  prompt: तुम्हारे ___ बहुत सफ़ेद हैं।
+  answer: दाँत
+  lemma: दाँत
+  target: दाँत
+  sentence: तुम्हारे दाँत बहुत सफ़ेद हैं।
+  sentenceTranslation: Your teeth are very white.
+  reading: tumhāre dā̃t bahut safed haĩ.
+  acceptedAnswers:
+    - दांत
+  hint: (teeth)
+  explanation: Singular and plural look the same.
+  grammarTags:
+    - noun
+    - masculine
+    - plural
+- id: hindi-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: work-study
+  cardType: recognition
+  prompt: छात्र
+  answer: student
+  lemma: छात्र
+  target: छात्र
+  sentence: वह एक अच्छा छात्र है।
+  sentenceTranslation: He is a good student.
+  reading: chhātra
+  acceptedAnswers:
+    - pupil
+  explanation: A female student is छात्रा.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: health-help
+  cardType: recognition
+  prompt: महसूस
+  answer: feel
+  lemma: महसूस
+  target: महसूस
+  sentence: आप कैसा महसूस कर रहे हैं?
+  sentenceTranslation: How are you feeling?
+  reading: mahsūs
+  acceptedAnswers:
+    - felt
+    - feeling
+  explanation: महसूस करना means to feel.
+  grammarTags:
+    - adjective
+- id: hindi-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: work-study
+  cardType: cloze
+  prompt: यह शब्द हिंदी में ___ लिखते हैं?
+  answer: कैसे
+  lemma: कैसे
+  target: कैसे
+  sentence: यह शब्द हिंदी में कैसे लिखते हैं?
+  sentenceTranslation: How do you write this word in Hindi?
+  reading: yah shabd hindī mẽ kaise likhte haĩ?
+  hint: (in what way)
+  explanation: कैसे as an adverb never changes.
+  grammarTags:
+    - question-word
+- id: hindi-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: health-help
+  cardType: cloze
+  prompt: आप ___ कीजिए, चाचा जी।
+  answer: आराम
+  lemma: आराम
+  target: आराम
+  sentence: आप आराम कीजिए, चाचा जी।
+  sentenceTranslation: Please rest, uncle.
+  reading: āp ārām kījie, chāchā jī.
+  hint: (rest)
+  explanation: आराम से means calmly or without hurry.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: daily-routine
+  cardType: recognition
+  prompt: नहाता
+  answer: bathe
+  lemma: नहाना
+  target: नहाता
+  sentence: मैं ठंडे पानी से नहाता हूँ।
+  sentenceTranslation: I bathe with cold water.
+  reading: nahātā
+  acceptedAnswers:
+    - bathes
+    - shower
+  explanation: से marks the thing you use.
+  grammarTags:
+    - verb
+    - habitual
+- id: hindi-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: work-study
+  cardType: recognition
+  prompt: कंप्यूटर
+  answer: computer
+  lemma: कंप्यूटर
+  target: कंप्यूटर
+  sentence: क्या तुम कंप्यूटर चलाते हो?
+  sentenceTranslation: Do you use a computer?
+  reading: kampyūṭar
+  explanation: चलाना means to drive or to operate.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: health-help
+  cardType: production
+  prompt: ear
+  answer: कान
+  lemma: कान
+  target: कान
+  sentence: मेरे कान में दर्द है।
+  sentenceTranslation: I have pain in my ear.
+  reading: kān
+  hint: (body part)
+  explanation: The plural looks the same.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: daily-routine
+  cardType: production
+  prompt: dog
+  answer: कुत्ता
+  lemma: कुत्ता
+  target: कुत्ता
+  sentence: मेरे पास एक कुत्ता है।
+  sentenceTranslation: I have a dog.
+  reading: kuttā
+  explanation: A female dog is कुतिया, which can sound rude.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: work-study
+  cardType: recognition
+  prompt: कागज़
+  answer: paper
+  lemma: कागज़
+  target: कागज़
+  sentence: मुझे एक खाली कागज़ दो।
+  sentenceTranslation: Give me a blank paper.
+  reading: kāgaz
+  acceptedAnswers:
+    - sheet of paper
+  explanation: The plural कागज़ात means documents.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: health-help
+  cardType: recognition
+  prompt: दिल
+  answer: heart
+  lemma: दिल
+  target: दिल
+  sentence: उसका दिल कमज़ोर है।
+  sentenceTranslation: His heart is weak.
+  reading: dil
+  explanation: Used for the body and for feelings.
+  grammarTags:
+    - noun
+    - masculine
+- id: hindi-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: daily-routine
+  cardType: cloze
+  prompt: वे लोग क्या कर ___ हैं?
+  answer: रहे
+  target: रहे
+  sentence: वे लोग क्या कर रहे हैं?
+  sentenceTranslation: What are those people doing?
+  reading: ve log kyā kar rahe haĩ?
+  hint: (are in the middle of, plural)
+  explanation: रहा, रहे and रही mark an action in progress.
+  grammarTags:
+    - verb
+    - progressive
+- id: hindi-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: work-study
+  cardType: production
+  prompt: small
+  answer: छोटा
+  lemma: छोटा
+  target: छोटा
+  sentence: मेरा एक छोटा सा सवाल है।
+  sentenceTranslation: I have one small question.
+  reading: chhoṭā
+  hint: (masculine)
+  explanation: Adding सा makes it softer, like smallish.
+  grammarTags:
+    - adjective
+- id: hindi-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: health-help
+  cardType: recognition
+  prompt: मत
+  answer: do not
+  lemma: मत
+  target: मत
+  sentence: तुम मत डरो, मैं हूँ।
+  sentenceTranslation: Do not be afraid, I am here.
+  reading: mat
+  acceptedAnswers:
+    - don't
+  explanation: Use मत only with commands.
+  grammarTags:
+    - particle
+- id: hindi-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: daily-routine
+  cardType: recognition
+  prompt: बिल्ली
+  answer: cat
+  lemma: बिल्ली
+  target: बिल्ली
+  sentence: वह बिल्ली बहुत प्यारी है।
+  sentenceTranslation: That cat is very cute.
+  reading: billī
+  explanation: The feminine word is used for cats in general.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: health-help
+  cardType: cloze
+  prompt: डॉक्टर को ___, जल्दी!
+  answer: बुलाओ
+  lemma: बुलाना
+  target: बुलाओ
+  sentence: डॉक्टर को बुलाओ, जल्दी!
+  sentenceTranslation: Call the doctor, quickly!
+  reading: ḍŏkṭar ko bulāo, jaldī!
+  hint: (call, to a friend)
+  explanation: बुलाना means to call someone to come.
+  grammarTags:
+    - verb
+    - imperative
+- id: hindi-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: daily-routine
+  cardType: recognition
+  prompt: कुर्सी
+  answer: chair
+  lemma: कुर्सी
+  target: कुर्सी
+  sentence: यह कुर्सी टूटी हुई है।
+  sentenceTranslation: This chair is broken.
+  reading: kursī
+  explanation: The plural is कुर्सियाँ.
+  grammarTags:
+    - noun
+    - feminine
+- id: hindi-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: daily-routine
+  cardType: production
+  prompt: sleep
+  answer: नींद
+  lemma: नींद
+  target: नींद
+  sentence: मुझे बहुत नींद आ रही है।
+  sentenceTranslation: I am feeling very sleepy.
+  reading: nīnd
+  hint: (noun)
+  explanation: Literally sleep is coming to me.
+  grammarTags:
+    - noun
+    - feminine

@@ -1,0 +1,6422 @@
+- id: english-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: hello
+  answer: "hi"
+  explanation: Works at any time of day, with friends or strangers.
+  lemma: hello
+  target: Hello
+  sentence: Hello, my name is Anna.
+  sentenceTranslation: Hi, I am Anna.
+  acceptedAnswers:
+    [
+      "hi.",
+      "hi!",
+      "greetings",
+      "greetings.",
+      "greetings!",
+      "a greeting",
+      "a greeting.",
+      "a greeting!",
+      "greeting",
+      "greeting.",
+      "greeting!",
+      "hey",
+      "hey.",
+      "hey!",
+      "a friendly word you say when you meet someone",
+      "a friendly word you say when you meet someone.",
+      "a friendly word you say when you meet someone!",
+    ]
+  grammarTags:
+    - interjection
+- id: english-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: health-help
+  cardType: recognition
+  prompt: I don't understand.
+  answer: "I do not understand"
+  acceptedAnswers:
+    [
+      "I do not understand.",
+      "I do not know what that means",
+      "I do not know what that means.",
+      "I don't know what that means",
+      "I don't know what that means.",
+      "I don’t know what that means",
+      "I don’t know what that means.",
+      "I don't get it",
+      "I don't get it.",
+      "I do not get it",
+      "I do not get it.",
+      "I don’t get it",
+      "I don’t get it.",
+      "that is unclear to me",
+      "that is unclear to me.",
+      "that's unclear to me",
+      "that's unclear to me.",
+      "that’s unclear to me",
+      "that’s unclear to me.",
+      "I cannot understand",
+      "I cannot understand.",
+      "I can't understand",
+      "I can't understand.",
+      "I can’t understand",
+      "I can’t understand.",
+      "I'm confused",
+      "I'm confused.",
+      "I am confused",
+      "I am confused.",
+      "I’m confused",
+      "I’m confused.",
+      "the meaning is not clear to me",
+      "the meaning is not clear to me.",
+      "the meaning isn't clear to me",
+      "the meaning isn't clear to me.",
+      "the meaning isn’t clear to me",
+      "the meaning isn’t clear to me.",
+    ]
+  explanation: Use it when the words or the idea are not clear.
+  lemma: I don't understand
+  target: I don't understand
+  sentence: Sorry, I don't understand.
+  sentenceTranslation: I do not know what that means.
+  grammarTags:
+    - phrase
+- id: english-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: cloze
+  prompt: Two coffees with milk, ___.
+  answer: please
+  explanation: Put please at the end of a short request to sound polite.
+  lemma: please
+  target: please
+  sentence: Two coffees with milk, please.
+  sentenceTranslation: I would like two coffees with milk.
+  hint: (makes a request polite, p...)
+  grammarTags:
+    - adverb
+- id: english-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: work-study
+  cardType: recognition
+  prompt: I don't know.
+  answer: "I have no idea"
+  acceptedAnswers:
+    [
+      "I have no idea.",
+      "I do not know",
+      "I do not know.",
+      "I'm not sure",
+      "I'm not sure.",
+      "I am not sure",
+      "I am not sure.",
+      "I’m not sure",
+      "I’m not sure.",
+      "I don't have the answer",
+      "I don't have the answer.",
+      "I do not have the answer",
+      "I do not have the answer.",
+      "I don’t have the answer",
+      "I don’t have the answer.",
+      "no idea",
+      "no idea.",
+    ]
+  explanation: In fast speech it often sounds like I dunno.
+  lemma: I don't know
+  target: I don't know
+  sentence: Sorry, I don't know the answer.
+  sentenceTranslation: I cannot tell you, because I do not have the answer.
+  grammarTags:
+    - phrase
+- id: english-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: recognition
+  prompt: thank you
+  answer: "thanks"
+  explanation: A common short form is thanks.
+  lemma: thank you
+  target: Thank you
+  sentence: Thank you for your help.
+  sentenceTranslation: I am happy that you helped me.
+  acceptedAnswers:
+    [
+      "thanks.",
+      "thanks!",
+      "many thanks",
+      "many thanks.",
+      "many thanks!",
+      "I appreciate it",
+      "I appreciate it.",
+      "I appreciate it!",
+      "an expression of gratitude",
+      "an expression of gratitude.",
+      "an expression of gratitude!",
+      "words you say when someone helps you or gives you something",
+      "words you say when someone helps you or gives you something.",
+      "words you say when someone helps you or gives you something!",
+    ]
+  grammarTags:
+    - interjection
+- id: english-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: health-help
+  cardType: cloze
+  prompt: Can you ___ me, please?
+  answer: help
+  explanation: Can you help me is polite and works in any place.
+  lemma: help
+  target: help
+  sentence: Can you help me, please?
+  sentenceTranslation: I need you to do something for me.
+  hint: (do something to make it easier for someone, h...)
+  grammarTags:
+    - verb
+- id: english-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: greetings
+  cardType: recognition
+  prompt: "yes"
+  answer: "I agree"
+  explanation: In relaxed speech you will often hear yeah.
+  lemma: "yes"
+  target: "Yes"
+  sentence: Yes, I live here.
+  sentenceTranslation: That is right, this is my home.
+  acceptedAnswers:
+    [
+      "I agree.",
+      "that's right",
+      "that's right.",
+      "that is right",
+      "that is right.",
+      "that’s right",
+      "that’s right.",
+      "affirmative",
+      "affirmative.",
+      "correct",
+      "correct.",
+      "the word you use to agree or say something is true",
+      "the word you use to agree or say something is true.",
+      "yeah",
+      "yeah.",
+    ]
+  grammarTags:
+    - interjection
+- id: english-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: work-study
+  cardType: recognition
+  prompt: What does this mean?
+  answer: "Can you explain this?"
+  acceptedAnswers:
+    [
+      "Can you explain this",
+      "Can you explain this.",
+      "What is the meaning of this",
+      "What is the meaning of this.",
+      "What is the meaning of this?",
+      "what's the meaning of this",
+      "what's the meaning of this.",
+      "what's the meaning of this?",
+      "what’s the meaning of this",
+      "what’s the meaning of this.",
+      "what’s the meaning of this?",
+      "What is this saying",
+      "What is this saying.",
+      "What is this saying?",
+      "what's this saying",
+      "what's this saying.",
+      "what's this saying?",
+      "what’s this saying",
+      "what’s this saying.",
+      "what’s this saying?",
+      "please explain this word or thing to me",
+      "please explain this word or thing to me.",
+      "please explain this word or thing to me?",
+    ]
+  explanation: Point at a word and ask this question.
+  lemma: what does this mean
+  target: what does this mean
+  sentence: Excuse me, what does this mean?
+  sentenceTranslation: Please explain this to me.
+  grammarTags:
+    - phrase
+- id: english-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: greetings
+  cardType: cloze
+  prompt: I'm ___, I am late.
+  answer: sorry
+  explanation: Use I'm sorry for a mistake and excuse me to get attention.
+  lemma: sorry
+  target: sorry
+  sentence: I'm sorry, I am late.
+  sentenceTranslation: I feel bad that I did not come on time.
+  hint: (you feel bad about a mistake, s...)
+  grammarTags:
+    - adjective
+- id: english-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: health-help
+  cardType: production
+  prompt: You did not hear someone. Ask them to say the words again.
+  answer: Can you repeat that?
+  explanation: A shorter choice is say that again, please.
+  lemma: can you repeat that
+  target: can you repeat that
+  sentence: Sorry, can you repeat that?
+  sentenceTranslation: Please say it one more time.
+  acceptedAnswers:
+    - Can you repeat that
+    - Could you repeat that?
+    - Could you repeat that
+    - Can you say that again?
+    - Can you say that again
+    - Could you say that again?
+    - Could you say that again
+    - Can you repeat that, please?
+    - Can you repeat that, please
+  hint: (c... 4 words)
+  grammarTags:
+    - phrase
+- id: english-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: greetings
+  cardType: recognition
+  prompt: excuse me
+  answer: "pardon me"
+  explanation: Say it before a question to a stranger or to pass someone.
+  lemma: excuse me
+  target: Excuse me
+  sentence: Excuse me, where is the bathroom?
+  sentenceTranslation: Sorry to bother you, I need the bathroom.
+  acceptedAnswers:
+    [
+      "pardon me.",
+      "sorry",
+      "sorry.",
+      "may I have your attention",
+      "may I have your attention.",
+      "may I have your attention?",
+      "a polite way to get someone's attention",
+      "a polite way to get someone's attention.",
+      "a polite way to get someone’s attention",
+      "a polite way to get someone’s attention.",
+    ]
+  grammarTags:
+    - interjection
+- id: english-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: work-study
+  cardType: production
+  prompt: You do not know the English word for something. Start your question.
+  answer: How do you say...?
+  explanation: Finish with in English when you show an object or a word.
+  lemma: how do you say
+  target: How do you say
+  sentence: How do you say this in English?
+  sentenceTranslation: What is the English word for this?
+  acceptedAnswers:
+    - How do you say
+  hint: (h... 4 words)
+  grammarTags:
+    - phrase
+- id: english-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: production
+  prompt: You want to tell someone what people call you. Start the sentence.
+  answer: My name is
+  explanation: In relaxed speech, most Americans just say I'm Carlos.
+  lemma: my name is
+  target: My name is
+  sentence: My name is Carlos.
+  sentenceTranslation: People call me Carlos.
+  acceptedAnswers:
+    - My name's
+    - My name’s
+  hint: (m... 3 words)
+  grammarTags:
+    - phrase
+- id: english-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: health-help
+  cardType: cloze
+  prompt: Please ___, I am new here.
+  answer: speak slowly
+  explanation: Slowly tells how you speak, so it ends in ly.
+  lemma: speak slowly
+  target: speak slowly
+  sentence: Please speak slowly, I am new here.
+  sentenceTranslation: Do not talk fast, because I just came here.
+  hint: (talk in a way that is not fast, s... 2 words)
+  grammarTags:
+    - phrase
+- id: english-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: recognition
+  prompt: Nice to meet you.
+  answer: "Pleased to meet you"
+  acceptedAnswers:
+    [
+      "Pleased to meet you.",
+      "It's nice to meet you",
+      "It's nice to meet you.",
+      "it is nice to meet you",
+      "it is nice to meet you.",
+      "It’s nice to meet you",
+      "It’s nice to meet you.",
+      "Glad to meet you",
+      "Glad to meet you.",
+      "I am happy to see you for the first time",
+      "I am happy to see you for the first time.",
+      "I'm happy to see you for the first time",
+      "I'm happy to see you for the first time.",
+      "I’m happy to see you for the first time",
+      "I’m happy to see you for the first time.",
+    ]
+  explanation: Say it only the first time. After that, say nice to see you.
+  lemma: nice to meet you
+  target: nice to meet you
+  sentence: Hi Sam, nice to meet you.
+  sentenceTranslation: I am happy to see you for the first time, Sam.
+  grammarTags:
+    - phrase
+- id: english-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: travel
+  cardType: cloze
+  prompt: Excuse me, ___ is the train station?
+  answer: where
+  explanation: Where asks about a place, and when asks about a time.
+  lemma: where
+  target: where
+  sentence: Excuse me, where is the train station?
+  sentenceTranslation: I am looking for the train station.
+  hint: (asks about a place, w...)
+  grammarTags:
+    - question-word
+- id: english-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: greetings
+  cardType: cloze
+  prompt: Hi Maria, ___?
+  answer: how are you
+  explanation: The usual answer is good, thanks, even on a normal day.
+  lemma: how are you
+  target: how are you
+  sentence: Hi Maria, how are you?
+  sentenceTranslation: Hello Maria, are you well?
+  hint: (asking if someone is well, h... 3 words)
+  grammarTags:
+    - phrase
+- id: english-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: shopping
+  cardType: production
+  prompt: You are in a store, holding a shirt. Ask for its price.
+  answer: How much is this?
+  explanation: Use how much are these for two or more things.
+  lemma: how much is this
+  target: how much is this
+  sentence: Excuse me, how much is this?
+  sentenceTranslation: What is the price of this?
+  acceptedAnswers:
+    - How much is this
+    - How much is it?
+    - How much is it
+    - How much does this cost?
+    - How much does this cost
+    - How much does it cost?
+    - How much does it cost
+    - How much is this shirt?
+    - How much is this shirt
+  hint: (h... 4 words)
+  grammarTags:
+    - phrase
+- id: english-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: travel
+  cardType: recognition
+  prompt: Where is the bathroom?
+  answer: "Where's the restroom?"
+  explanation: In public places Americans also say restroom.
+  lemma: where is the bathroom
+  target: where is the bathroom
+  sentence: Hi, where is the bathroom?
+  sentenceTranslation: I need to find the restroom.
+  acceptedAnswers:
+    [
+      "Where's the restroom",
+      "Where's the restroom.",
+      "where is the restroom",
+      "where is the restroom.",
+      "where is the restroom?",
+      "Where’s the restroom",
+      "Where’s the restroom.",
+      "Where’s the restroom?",
+      "Where is the toilet",
+      "Where is the toilet.",
+      "Where is the toilet?",
+      "where's the toilet",
+      "where's the toilet.",
+      "where's the toilet?",
+      "where’s the toilet",
+      "where’s the toilet.",
+      "where’s the toilet?",
+      "Where's the bathroom",
+      "Where's the bathroom.",
+      "Where's the bathroom?",
+      "Where’s the bathroom",
+      "Where’s the bathroom.",
+      "Where’s the bathroom?",
+      "I need the room with the toilet",
+      "I need the room with the toilet.",
+      "I need the room with the toilet?",
+    ]
+  grammarTags:
+    - phrase
+- id: english-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: greetings
+  cardType: recognition
+  prompt: I'm fine, thanks.
+  answer: "I'm well, thank you"
+  acceptedAnswers:
+    [
+      "I'm well, thank you.",
+      "I'm well thank you",
+      "I'm well thank you.",
+      "I am well, thank you",
+      "I am well, thank you.",
+      "I am well thank you",
+      "I am well thank you.",
+      "I’m well, thank you",
+      "I’m well, thank you.",
+      "I’m well thank you",
+      "I’m well thank you.",
+      "I'm good, thanks",
+      "I'm good, thanks.",
+      "I'm good thanks",
+      "I'm good thanks.",
+      "I am good, thanks",
+      "I am good, thanks.",
+      "I am good thanks",
+      "I am good thanks.",
+      "I’m good, thanks",
+      "I’m good, thanks.",
+      "I’m good thanks",
+      "I’m good thanks.",
+      "I'm fine, thank you",
+      "I'm fine, thank you.",
+      "I'm fine thank you",
+      "I'm fine thank you.",
+      "I am fine, thank you",
+      "I am fine, thank you.",
+      "I am fine thank you",
+      "I am fine thank you.",
+      "I’m fine, thank you",
+      "I’m fine, thank you.",
+      "I’m fine thank you",
+      "I’m fine thank you.",
+      "I am well thanks",
+      "I am well thanks.",
+      "I'm well thanks",
+      "I'm well thanks.",
+      "I’m well thanks",
+      "I’m well thanks.",
+      "I am well, and it is kind of you to ask",
+      "I am well, and it is kind of you to ask.",
+      "I am well and it is kind of you to ask",
+      "I am well and it is kind of you to ask.",
+      "I'm well, and it is kind of you to ask",
+      "I'm well, and it is kind of you to ask.",
+      "I am well, and it's kind of you to ask",
+      "I am well, and it's kind of you to ask.",
+      "I'm well and it is kind of you to ask",
+      "I'm well and it is kind of you to ask.",
+      "I am well and it's kind of you to ask",
+      "I am well and it's kind of you to ask.",
+      "I’m well, and it is kind of you to ask",
+      "I’m well, and it is kind of you to ask.",
+      "I am well, and it’s kind of you to ask",
+      "I am well, and it’s kind of you to ask.",
+      "I’m well and it is kind of you to ask",
+      "I’m well and it is kind of you to ask.",
+      "I am well and it’s kind of you to ask",
+      "I am well and it’s kind of you to ask.",
+    ]
+  explanation: Good, thanks is even more common in the United States.
+  lemma: I'm fine, thanks
+  target: I'm fine, thanks
+  sentence: I'm fine, thanks, and you?
+  sentenceTranslation: I am well. Are you well too?
+  grammarTags:
+    - phrase
+- id: english-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: food-dining
+  cardType: cloze
+  prompt: I ___ a glass of water.
+  answer: would like
+  explanation: I'd like is the short form and sounds natural when you order.
+  lemma: would like
+  target: would like
+  sentence: I would like a glass of water.
+  sentenceTranslation: Please give me some water.
+  hint: (a polite way to say want, w... 2 words)
+  grammarTags:
+    - verb
+- id: english-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: shopping
+  cardType: recognition
+  prompt: I'm just looking.
+  answer: "I'm just browsing"
+  acceptedAnswers:
+    [
+      "I'm just browsing.",
+      "I am just browsing",
+      "I am just browsing.",
+      "I’m just browsing",
+      "I’m just browsing.",
+      "I'm browsing",
+      "I'm browsing.",
+      "I am browsing",
+      "I am browsing.",
+      "I’m browsing",
+      "I’m browsing.",
+      "I don't need help",
+      "I don't need help.",
+      "I do not need help",
+      "I do not need help.",
+      "I don’t need help",
+      "I don’t need help.",
+      "I'm only looking",
+      "I'm only looking.",
+      "I am only looking",
+      "I am only looking.",
+      "I’m only looking",
+      "I’m only looking.",
+      "I do not need help in this store now",
+      "I do not need help in this store now.",
+      "I don't need help in this store now",
+      "I don't need help in this store now.",
+      "I don’t need help in this store now",
+      "I don’t need help in this store now.",
+    ]
+  explanation: A friendly answer when a store worker offers to help.
+  lemma: I'm just looking
+  target: I'm just looking
+  sentence: Thanks, I'm just looking.
+  sentenceTranslation: I do not need help right now.
+  grammarTags:
+    - phrase
+- id: english-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: greetings
+  cardType: production
+  prompt: You are leaving a friend and will meet again soon. Say goodbye with 3 words.
+  answer: See you later.
+  explanation: You can also say see you tomorrow or see you Monday.
+  lemma: see you later
+  target: See you later
+  sentence: I have to go. See you later.
+  sentenceTranslation: I must leave now. We will meet again soon.
+  acceptedAnswers:
+    - See you later
+    - See you soon
+    - See you later!
+    - See you soon.
+    - See you soon!
+  hint: (s... 3 words)
+  grammarTags:
+    - phrase
+- id: english-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: food-dining
+  cardType: recognition
+  prompt: The check, please.
+  answer: "Can I have the bill?"
+  acceptedAnswers:
+    [
+      "Can I have the bill",
+      "Can I have the bill.",
+      "The bill, please",
+      "The bill, please.",
+      "The bill please",
+      "The bill please.",
+      "Can we get the check",
+      "Can we get the check.",
+      "Can we get the check?",
+      "May I have the bill",
+      "May I have the bill.",
+      "May I have the bill?",
+      "bring me the paper that shows what I must pay",
+      "bring me the paper that shows what I must pay.",
+    ]
+  hint: "(at a restaurant)"
+  explanation: Americans say check in a restaurant, and the British say bill.
+  lemma: the check, please
+  target: the check, please
+  sentence: Excuse me, the check, please.
+  sentenceTranslation: We are ready to pay for our food.
+  grammarTags:
+    - phrase
+- id: english-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: greetings
+  cardType: recognition
+  prompt: good morning
+  answer: "a morning greeting"
+  acceptedAnswers:
+    [
+      "a morning greeting.",
+      "a morning greeting!",
+      "morning greeting",
+      "morning greeting.",
+      "morning greeting!",
+      "hello in the morning",
+      "hello in the morning.",
+      "hello in the morning!",
+      "a greeting for the early part of the day",
+      "a greeting for the early part of the day.",
+      "a greeting for the early part of the day!",
+    ]
+  explanation: Use it until about noon.
+  lemma: good morning
+  target: Good morning
+  sentence: Good morning, did you sleep well?
+  sentenceTranslation: Hello, was your night good?
+  grammarTags:
+    - interjection
+- id: english-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: health-help
+  cardType: cloze
+  prompt: I ___ a doctor now.
+  answer: need
+  explanation: Need is stronger than want.
+  lemma: need
+  target: need
+  sentence: I need a doctor now.
+  sentenceTranslation: A doctor must see me now.
+  hint: (must have something, n...)
+  grammarTags:
+    - verb
+- id: english-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: cloze
+  prompt: Thank you! You're ___!
+  answer: welcome
+  explanation: You're welcome is the standard answer to thank you.
+  lemma: welcome
+  target: welcome
+  sentence: Thank you! You're welcome!
+  sentenceTranslation: I am happy that I could help you.
+  hint: (the polite answer to thanks, w...)
+  grammarTags:
+    - adjective
+- id: english-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: health-help
+  cardType: recognition
+  prompt: Call 911.
+  answer: "call emergency services"
+  acceptedAnswers:
+    [
+      "call emergency services.",
+      "call for help",
+      "call for help.",
+      "dial 911",
+      "dial 911.",
+      "call the emergency number",
+      "call the emergency number.",
+      "dial the emergency number for police, fire, or an ambulance",
+      "dial the emergency number for police, fire, or an ambulance.",
+      "dial the emergency number for police fire or an ambulance",
+      "dial the emergency number for police fire or an ambulance.",
+    ]
+  explanation: Say each number alone, nine one one.
+  lemma: call 911
+  target: call 911
+  sentence: Please help us and call 911!
+  sentenceTranslation: Dial the emergency number for us.
+  grammarTags:
+    - phrase
+- id: english-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: greetings
+  cardType: recognition
+  prompt: no problem
+  answer: "that's okay"
+  acceptedAnswers:
+    [
+      "that's okay.",
+      "that is okay",
+      "that is okay.",
+      "that’s okay",
+      "that’s okay.",
+      "no worries",
+      "no worries.",
+      "you're welcome",
+      "you're welcome.",
+      "you are welcome",
+      "you are welcome.",
+      "you’re welcome",
+      "you’re welcome.",
+      "it's fine",
+      "it's fine.",
+      "it is fine",
+      "it is fine.",
+      "it’s fine",
+      "it’s fine.",
+      "it is okay, it was easy for me",
+      "it is okay, it was easy for me.",
+      "it is okay it was easy for me",
+      "it is okay it was easy for me.",
+      "it's okay, it was easy for me",
+      "it's okay, it was easy for me.",
+      "it's okay it was easy for me",
+      "it's okay it was easy for me.",
+      "it’s okay, it was easy for me",
+      "it’s okay, it was easy for me.",
+      "it’s okay it was easy for me",
+      "it’s okay it was easy for me.",
+    ]
+  explanation: A relaxed answer to thank you or sorry.
+  lemma: no problem
+  target: No problem
+  sentence: No problem, I can wait.
+  sentenceTranslation: It is okay for me to wait.
+  grammarTags:
+    - phrase
+- id: english-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: time-numbers
+  cardType: cloze
+  prompt: Excuse me, what ___ is it?
+  answer: time
+  explanation: Answer with it's, as in it's three thirty.
+  lemma: time
+  target: time
+  sentence: Excuse me, what time is it?
+  sentenceTranslation: Please tell me the hour.
+  hint: (hours and minutes, t...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: health-help
+  cardType: production
+  prompt: Your friend falls down. Ask if they are hurt or feel fine.
+  answer: Are you okay?
+  explanation: Okay is also written OK, and both sound the same.
+  lemma: are you okay
+  target: Are you okay
+  sentence: You look tired. Are you okay?
+  sentenceTranslation: I see you are tired. Is something wrong?
+  acceptedAnswers:
+    - Are you okay
+    - Are you OK?
+    - Are you OK
+    - Are you all right?
+    - Are you all right
+    - Are you alright?
+    - Are you alright
+  hint: (a... 3 words)
+  grammarTags:
+    - phrase
+- id: english-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: greetings
+  cardType: production
+  prompt: Someone asks about your home country. Start your answer.
+  answer: I'm from
+  explanation: Say the country name after from, with no extra word for most countries.
+  lemma: I'm from
+  target: I'm from
+  sentence: I'm from Brazil. Where are you from?
+  sentenceTranslation: Brazil is my home country. What about you?
+  acceptedAnswers:
+    - I am from
+    - I come from
+    - I’m from
+  hint: (i... 2 words)
+  grammarTags:
+    - phrase
+- id: english-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: work-study
+  cardType: recognition
+  prompt: I speak a little English.
+  answer: "I know a bit of English"
+  acceptedAnswers:
+    [
+      "I know a bit of English.",
+      "I know some English",
+      "I know some English.",
+      "I can speak some English",
+      "I can speak some English.",
+      "I know some English words, but not many",
+      "I know some English words, but not many.",
+      "I know some English words but not many",
+      "I know some English words but not many.",
+    ]
+  explanation: A little means some, but not much.
+  lemma: I speak a little English
+  target: I speak a little English
+  sentence: Hi, I speak a little English.
+  sentenceTranslation: I can say some things in English.
+  grammarTags:
+    - phrase
+- id: english-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: travel
+  cardType: cloze
+  prompt: Can I sit ___?
+  answer: here
+  explanation: Here is near you, and there is far from you.
+  lemma: here
+  target: here
+  sentence: Can I sit here?
+  sentenceTranslation: Is it okay to use this chair?
+  hint: (in this place, h...)
+  grammarTags:
+    - adverb
+- id: english-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: greetings
+  cardType: recognition
+  prompt: Have a nice day.
+  answer: "Enjoy your day"
+  explanation: Store workers say this often. Answer with you too.
+  lemma: have a nice day
+  target: have a nice day
+  sentence: Goodbye, and have a nice day!
+  sentenceTranslation: I hope today is good for you.
+  acceptedAnswers:
+    [
+      "Enjoy your day.",
+      "Have a good day",
+      "Have a good day.",
+      "I hope you have a good day",
+      "I hope you have a good day.",
+      "I hope the rest of today is good for you",
+      "I hope the rest of today is good for you.",
+    ]
+  grammarTags:
+    - phrase
+- id: english-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: health-help
+  cardType: production
+  prompt: You are in a new city and do not know where you are. Tell someone in 2 words.
+  answer: I'm lost.
+  explanation: Lost also describes a thing you cannot find.
+  lemma: I'm lost
+  target: I'm lost
+  sentence: Can you help me? I'm lost.
+  sentenceTranslation: I do not know where I am. Please help.
+  acceptedAnswers:
+    - I'm lost
+    - I am lost
+    - I’m lost.
+    - I’m lost
+    - I am lost.
+  hint: (i... 2 words)
+  grammarTags:
+    - phrase
+- id: english-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: daily-routine
+  cardType: recognition
+  prompt: be
+  answer: "to exist"
+  acceptedAnswers:
+    [
+      "to exist.",
+      "exist",
+      "exist.",
+      "to have a quality",
+      "to have a quality.",
+      "have a quality",
+      "have a quality.",
+      "to exist or have a quality",
+      "to exist or have a quality.",
+      "exist or have a quality",
+      "exist or have a quality.",
+    ]
+  explanation: The most common verb. Forms are am, is, are, was and were.
+  lemma: be
+  target: be
+  sentence: I want to be a doctor.
+  sentenceTranslation: A doctor's job is what I wish to do.
+  grammarTags:
+    - verb
+- id: english-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: time-numbers
+  cardType: recognition
+  prompt: one
+  answer: "1"
+  explanation: It sounds the same as won.
+  lemma: one
+  target: one
+  sentence: I have one question.
+  sentenceTranslation: There is a single thing I want to ask.
+  acceptedAnswers:
+    [
+      "1.",
+      "a single unit",
+      "a single unit.",
+      "single unit",
+      "single unit.",
+      "a single thing",
+      "a single thing.",
+      "single thing",
+      "single thing.",
+      "the number 1",
+      "the number 1.",
+      "number 1",
+      "number 1.",
+    ]
+  grammarTags:
+    - number
+- id: english-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: connectors
+  cardType: cloze
+  prompt: This gift is ___ you.
+  answer: for
+  explanation: For shows who gets something.
+  lemma: for
+  target: for
+  sentence: This gift is for you.
+  sentenceTranslation: I want you to have this.
+  hint: (to give to someone, f...)
+  grammarTags:
+    - preposition
+- id: english-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: travel
+  cardType: recognition
+  prompt: in
+  answer: "within"
+  acceptedAnswers: ["within.", "inside of", "inside of.", "inside", "inside."]
+  explanation: Use in for rooms, cities, months and years.
+  lemma: in
+  target: in
+  sentence: The keys are in my bag.
+  sentenceTranslation: My bag has the keys inside it.
+  grammarTags:
+    - preposition
+- id: english-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: time-numbers
+  cardType: recognition
+  prompt: first
+  answer: "before all others"
+  acceptedAnswers:
+    [
+      "before all others.",
+      "number one",
+      "number one.",
+      "earliest",
+      "earliest.",
+      "coming before all others",
+      "coming before all others.",
+    ]
+  explanation: The opposite is last.
+  lemma: first
+  target: first
+  sentence: This is my first day here.
+  sentenceTranslation: I have never been here before today.
+  grammarTags:
+    - adjective
+- id: english-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: connectors
+  cardType: cloze
+  prompt: I live ___ my sister.
+  answer: with
+  explanation: The opposite is without.
+  lemma: with
+  target: with
+  sentence: I live with my sister.
+  sentenceTranslation: My sister and I have the same home.
+  hint: (together, not alone, w...)
+  grammarTags:
+    - preposition
+- id: english-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: shopping
+  cardType: recognition
+  prompt: new
+  answer: "recently made"
+  acceptedAnswers:
+    [
+      "recently made.",
+      "not old",
+      "not old.",
+      "unused",
+      "unused.",
+      "just made or bought",
+      "just made or bought.",
+    ]
+  explanation: The opposite is old.
+  lemma: new
+  target: new
+  sentence: I have a new job.
+  sentenceTranslation: I started different work a short time ago.
+  grammarTags:
+    - adjective
+- id: english-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: daily-routine
+  cardType: recognition
+  prompt: have
+  answer: "to own"
+  explanation: Use has with he, she and it.
+  lemma: have
+  target: have
+  sentence: I have two cats.
+  sentenceTranslation: Two cats live with me.
+  acceptedAnswers:
+    [
+      "to own.",
+      "own",
+      "own.",
+      "to possess",
+      "to possess.",
+      "possess",
+      "possess.",
+      "to hold",
+      "to hold.",
+      "hold",
+      "hold.",
+      "to own or hold something",
+      "to own or hold something.",
+      "own or hold something",
+      "own or hold something.",
+    ]
+  grammarTags:
+    - verb
+- id: english-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: connectors
+  cardType: cloze
+  prompt: Call me ___ you need help.
+  answer: if
+  explanation: If introduces a condition.
+  lemma: if
+  target: if
+  sentence: Call me if you need help.
+  sentenceTranslation: Give me a call when you need help.
+  hint: (when it is possible that, i...)
+  grammarTags:
+    - conjunction
+- id: english-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: time-numbers
+  cardType: recognition
+  prompt: many
+  answer: "a lot of"
+  explanation: Use it with things you can count. Use much with water or time.
+  lemma: many
+  target: many
+  sentence: There are many people here.
+  sentenceTranslation: This place is full of people.
+  acceptedAnswers:
+    [
+      "a lot of.",
+      "lots of",
+      "lots of.",
+      "numerous",
+      "numerous.",
+      "a large number of",
+      "a large number of.",
+    ]
+  grammarTags:
+    - determiner
+- id: english-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: greetings
+  cardType: recognition
+  prompt: people
+  answer: "persons"
+  acceptedAnswers:
+    [
+      "persons.",
+      "humans",
+      "humans.",
+      "human beings",
+      "human beings.",
+      "more than one person",
+      "more than one person.",
+    ]
+  explanation: People is plural, so say people are.
+  lemma: people
+  target: people
+  sentence: Many people live in this city.
+  sentenceTranslation: This city is home to a lot of men and women.
+  grammarTags:
+    - noun
+    - no-article
+    - plural
+- id: english-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: connectors
+  cardType: cloze
+  prompt: This letter is ___ my mother.
+  answer: from
+  explanation: From shows the start and to shows the end.
+  lemma: from
+  target: from
+  sentence: This letter is from my mother.
+  sentenceTranslation: My mother sent this letter.
+  hint: (shows the place where something starts, f...)
+  grammarTags:
+    - preposition
+- id: english-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: work-study
+  cardType: recognition
+  prompt: why
+  answer: "for what reason?"
+  acceptedAnswers:
+    [
+      "for what reason",
+      "for what reason.",
+      "what is the reason",
+      "what is the reason.",
+      "what is the reason?",
+      "what's the reason",
+      "what's the reason.",
+      "what's the reason?",
+      "what’s the reason",
+      "what’s the reason.",
+      "what’s the reason?",
+      "the question word for a reason",
+      "the question word for a reason.",
+    ]
+  explanation: Start your answer with because.
+  lemma: why
+  target: Why
+  sentence: Why are you here?
+  sentenceTranslation: Tell me the reason you came.
+  grammarTags:
+    - question-word
+- id: english-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: opinions
+  cardType: recognition
+  prompt: really
+  answer: "very"
+  explanation: As a question, really means is that true.
+  lemma: really
+  target: really
+  sentence: I really like this city.
+  sentenceTranslation: I like this city a lot.
+  acceptedAnswers:
+    [
+      "very.",
+      "truly",
+      "truly.",
+      "actually",
+      "actually.",
+      "a word that makes your feeling stronger",
+      "a word that makes your feeling stronger.",
+    ]
+  grammarTags:
+    - adverb
+- id: english-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: greetings
+  cardType: cloze
+  prompt: My parents are old, but ___ are strong.
+  answer: they
+  explanation: It can also mean one person when you do not know if it is a man or woman.
+  lemma: they
+  target: they
+  sentence: My parents are old, but they are strong.
+  sentenceTranslation: My mom and dad have many years but good health.
+  hint: (talks about two or more people, t...)
+  grammarTags:
+    - pronoun
+- id: english-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: connectors
+  cardType: recognition
+  prompt: to
+  answer: "toward"
+  acceptedAnswers:
+    [
+      "toward.",
+      "towards",
+      "towards.",
+      "in the direction of",
+      "in the direction of.",
+      "in the direction of a place",
+      "in the direction of a place.",
+    ]
+  explanation: No to before home or here.
+  lemma: to
+  target: to
+  sentence: I walk to the park.
+  sentenceTranslation: The park is where I go on foot.
+  grammarTags:
+    - preposition
+- id: english-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: opinions
+  cardType: recognition
+  prompt: like
+  answer: "to enjoy"
+  explanation: Add to before a verb, as in I like to dance.
+  lemma: like
+  target: like
+  sentence: I like your new shoes.
+  sentenceTranslation: I think your new shoes are nice.
+  acceptedAnswers:
+    [
+      "to enjoy.",
+      "enjoy",
+      "enjoy.",
+      "to be fond of",
+      "to be fond of.",
+      "be fond of",
+      "be fond of.",
+      "to enjoy something or think it is good",
+      "to enjoy something or think it is good.",
+      "enjoy something or think it is good",
+      "enjoy something or think it is good.",
+      "to enjoy something or think it's good",
+      "to enjoy something or think it's good.",
+      "enjoy something or think it's good",
+      "enjoy something or think it's good.",
+      "to enjoy something or think it’s good",
+      "to enjoy something or think it’s good.",
+      "enjoy something or think it’s good",
+      "enjoy something or think it’s good.",
+    ]
+  grammarTags:
+    - verb
+- id: english-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: greetings
+  cardType: production
+  prompt: The person I am talking to
+  answer: you
+  explanation: One word for one person or for many people.
+  lemma: you
+  target: you
+  sentence: Do you like music?
+  sentenceTranslation: Tell me if music makes you happy.
+  hint: (y...)
+  grammarTags:
+    - pronoun
+- id: english-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: connectors
+  cardType: recognition
+  prompt: and
+  answer: "plus"
+  acceptedAnswers:
+    [
+      "plus.",
+      "as well as",
+      "as well as.",
+      "also",
+      "also.",
+      "a word that joins two things",
+      "a word that joins two things.",
+    ]
+  explanation: In fast speech it often sounds like n.
+  lemma: and
+  target: and
+  sentence: I like tea and coffee.
+  sentenceTranslation: I like both of these drinks.
+  grammarTags:
+    - conjunction
+- id: english-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: opinions
+  cardType: recognition
+  prompt: right
+  answer: "correct"
+  explanation: The opposite here is wrong.
+  lemma: right
+  target: right
+  sentence: Yes, that is right.
+  sentenceTranslation: What you said is true.
+  acceptedAnswers:
+    [
+      "correct.",
+      "true",
+      "true.",
+      "accurate",
+      "accurate.",
+      "correct, true",
+      "correct, true.",
+      "correct true",
+      "correct true.",
+    ]
+  hint: "(describing an answer)"
+  grammarTags:
+    - adjective
+- id: english-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: work-study
+  cardType: production
+  prompt: The question word for a person
+  answer: who
+  explanation: The w is silent.
+  lemma: who
+  target: Who
+  sentence: Who is that man?
+  sentenceTranslation: Tell me the name of that man.
+  hint: (w...)
+  grammarTags:
+    - question-word
+- id: english-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: connectors
+  cardType: recognition
+  prompt: but
+  answer: "however"
+  acceptedAnswers:
+    [
+      "however.",
+      "yet",
+      "yet.",
+      "although",
+      "although.",
+      "a word that joins two different ideas",
+      "a word that joins two different ideas.",
+    ]
+  explanation: Put a comma before but when it joins two full sentences.
+  lemma: but
+  target: but
+  sentence: I am tired, but I am happy.
+  sentenceTranslation: I need sleep, and I still feel good.
+  grammarTags:
+    - conjunction
+- id: english-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: travel
+  cardType: recognition
+  prompt: come
+  answer: "to approach"
+  acceptedAnswers:
+    [
+      "to approach.",
+      "approach",
+      "approach.",
+      "to move here",
+      "to move here.",
+      "move here",
+      "move here.",
+      "to move closer",
+      "to move closer.",
+      "move closer",
+      "move closer.",
+      "to move to the place where I am",
+      "to move to the place where I am.",
+      "move to the place where I am",
+      "move to the place where I am.",
+      "to move to the place where I'm",
+      "to move to the place where I'm.",
+      "move to the place where I'm",
+      "move to the place where I'm.",
+      "to move to the place where I’m",
+      "to move to the place where I’m.",
+      "move to the place where I’m",
+      "move to the place where I’m.",
+    ]
+  explanation: Come is toward me, and go is away from me.
+  lemma: come
+  target: come
+  sentence: Can you come to my house?
+  sentenceTranslation: I want you to visit my home.
+  grammarTags:
+    - verb
+- id: english-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: opinions
+  cardType: cloze
+  prompt: I ___ it is a good idea.
+  answer: think
+  explanation: The past form is thought.
+  lemma: think
+  target: think
+  sentence: I think it is a good idea.
+  sentenceTranslation: In my mind, the idea is good.
+  hint: (have an idea in your mind, t...)
+  grammarTags:
+    - verb
+- id: english-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: time-numbers
+  cardType: recognition
+  prompt: more
+  answer: "a greater amount"
+  acceptedAnswers:
+    [
+      "a greater amount.",
+      "greater amount",
+      "greater amount.",
+      "extra",
+      "extra.",
+      "additional",
+      "additional.",
+      "a larger amount",
+      "a larger amount.",
+      "larger amount",
+      "larger amount.",
+    ]
+  explanation: It also makes long adjectives compare, as in more beautiful.
+  lemma: more
+  target: more
+  sentence: Can I have more rice?
+  sentenceTranslation: I would like some extra rice.
+  grammarTags:
+    - determiner
+- id: english-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: daily-routine
+  cardType: recognition
+  prompt: get
+  answer: "to receive"
+  explanation: One of the most used verbs, with many meanings.
+  lemma: get
+  target: get
+  sentence: I get a lot of email.
+  sentenceTranslation: Many emails come to me.
+  acceptedAnswers:
+    [
+      "to receive.",
+      "receive",
+      "receive.",
+      "to obtain",
+      "to obtain.",
+      "obtain",
+      "obtain.",
+      "to acquire",
+      "to acquire.",
+      "acquire",
+      "acquire.",
+      "to receive or obtain something",
+      "to receive or obtain something.",
+      "receive or obtain something",
+      "receive or obtain something.",
+    ]
+  grammarTags:
+    - verb
+- id: english-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: work-study
+  cardType: cloze
+  prompt: I ___ her phone number.
+  answer: know
+  explanation: The k is silent. The past form is knew.
+  lemma: know
+  target: know
+  sentence: I know her phone number.
+  sentenceTranslation: I can tell you the number to call her.
+  hint: (have information in your mind, k...)
+  grammarTags:
+    - verb
+- id: english-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: opinions
+  cardType: recognition
+  prompt: want
+  answer: "to desire"
+  acceptedAnswers:
+    [
+      "to desire.",
+      "desire",
+      "desire.",
+      "to wish for",
+      "to wish for.",
+      "wish for",
+      "wish for.",
+      "would like",
+      "would like.",
+      "to wish to have or do something",
+      "to wish to have or do something.",
+      "wish to have or do something",
+      "wish to have or do something.",
+    ]
+  explanation: To order politely, say I'd like instead of I want.
+  lemma: want
+  target: want
+  sentence: I want a new phone.
+  sentenceTranslation: I wish to have a new phone.
+  grammarTags:
+    - verb
+- id: english-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: connectors
+  cardType: recognition
+  prompt: or
+  answer: "a choice"
+  acceptedAnswers:
+    [
+      "a choice.",
+      "choice",
+      "choice.",
+      "an alternative",
+      "an alternative.",
+      "alternative",
+      "alternative.",
+      "either of two options",
+      "either of two options.",
+      "a word that gives a choice",
+      "a word that gives a choice.",
+    ]
+  explanation: Your voice goes up on the first choice and down on the last.
+  lemma: or
+  target: or
+  sentence: Do you want tea or coffee?
+  sentenceTranslation: Choose one of these two drinks.
+  grammarTags:
+    - conjunction
+- id: english-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: daily-routine
+  cardType: cloze
+  prompt: I want to go ___ now.
+  answer: home
+  explanation: Say go home, never go to home.
+  lemma: home
+  target: home
+  sentence: I want to go home now.
+  sentenceTranslation: I would like to be at my house.
+  hint: (the place where you live, h...)
+  grammarTags:
+    - adverb
+- id: english-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: opinions
+  cardType: recognition
+  prompt: need to
+  answer: "must"
+  acceptedAnswers:
+    [
+      "must.",
+      "have to",
+      "have to.",
+      "be required to",
+      "be required to.",
+      "must do something",
+      "must do something.",
+    ]
+  explanation: Put a base verb after it.
+  lemma: need to
+  target: need to
+  sentence: I need to go now.
+  sentenceTranslation: I must leave at this moment.
+  grammarTags:
+    - verb
+- id: english-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: time-numbers
+  cardType: recognition
+  prompt: now
+  answer: "right away"
+  acceptedAnswers:
+    [
+      "right away.",
+      "at present",
+      "at present.",
+      "currently",
+      "currently.",
+      "at this moment",
+      "at this moment.",
+    ]
+  explanation: Right now is stronger.
+  lemma: now
+  target: now
+  sentence: I am busy now.
+  sentenceTranslation: I cannot talk at this moment.
+  grammarTags:
+    - adverb
+- id: english-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: connectors
+  cardType: cloze
+  prompt: It is cold, ___ I need a coat.
+  answer: so
+  explanation: So comes before the result.
+  lemma: so
+  target: so
+  sentence: It is cold, so I need a coat.
+  sentenceTranslation: I need a coat because of the cold.
+  hint: (for this reason, s...)
+  grammarTags:
+    - conjunction
+- id: english-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: opinions
+  cardType: recognition
+  prompt: great
+  answer: "excellent"
+  explanation: It sounds the same as grate.
+  lemma: great
+  target: great
+  sentence: That is a great idea!
+  sentenceTranslation: I like your idea a lot.
+  acceptedAnswers:
+    [
+      "excellent.",
+      "very good",
+      "very good.",
+      "wonderful",
+      "wonderful.",
+      "very, very good",
+      "very, very good.",
+      "very very good",
+      "very very good.",
+    ]
+  grammarTags:
+    - adjective
+- id: english-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: time-numbers
+  cardType: recognition
+  prompt: the day
+  answer: "24 hours"
+  acceptedAnswers:
+    [
+      "24 hours.",
+      "twenty-four hours",
+      "twenty-four hours.",
+      "a period of 24 hours",
+      "a period of 24 hours.",
+    ]
+  explanation: Say every day for something that happens again and again.
+  lemma: day
+  target: The day
+  sentence: The day was long and hot.
+  sentenceTranslation: It felt like many hours, and it was not cool.
+  grammarTags:
+    - noun
+- id: english-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: shopping
+  cardType: cloze
+  prompt: This car is very ___.
+  answer: old
+  explanation: For age, say I am ten years old.
+  lemma: old
+  target: old
+  sentence: This car is very old.
+  sentenceTranslation: They made this car many years ago.
+  hint: (not new, o...)
+  grammarTags:
+    - adjective
+- id: english-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: work-study
+  cardType: recognition
+  prompt: work
+  answer: to do a job
+  acceptedAnswers:
+    [
+      "to do a job.",
+      "do a job",
+      "do a job.",
+      "to earn a living",
+      "to earn a living.",
+      "earn a living",
+      "earn a living.",
+      "to be employed",
+      "to be employed.",
+      "be employed",
+      "be employed.",
+    ]
+  explanation: It is also a noun, as in go to work.
+  lemma: work
+  target: work
+  sentence: I work in a bank.
+  sentenceTranslation: My job is at a bank.
+  grammarTags:
+    - verb
+- id: english-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: connectors
+  cardType: recognition
+  prompt: after
+  answer: "following"
+  acceptedAnswers:
+    [
+      "following.",
+      "later",
+      "later.",
+      "later than something",
+      "later than something.",
+      "later than",
+      "later than.",
+    ]
+  explanation: The opposite is before.
+  lemma: after
+  target: after
+  sentence: We can talk after class.
+  sentenceTranslation: When class ends, we can talk.
+  grammarTags:
+    - preposition
+- id: english-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: opinions
+  cardType: cloze
+  prompt: The baby is ___ small.
+  answer: very
+  explanation: Put very before an adjective, not before a verb.
+  lemma: very
+  target: very
+  sentence: The baby is very small.
+  sentenceTranslation: The baby is really little.
+  hint: (makes a word stronger, v...)
+  grammarTags:
+    - adverb
+- id: english-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: shopping
+  cardType: recognition
+  prompt: big
+  answer: "large"
+  explanation: Double the g in bigger and biggest.
+  lemma: big
+  target: big
+  sentence: They have a big house.
+  sentenceTranslation: Their home has a lot of space.
+  acceptedAnswers:
+    [
+      "large.",
+      "huge",
+      "huge.",
+      "not small",
+      "not small.",
+      "large, not small",
+      "large, not small.",
+      "large not small",
+      "large not small.",
+    ]
+  grammarTags:
+    - adjective
+- id: english-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: travel
+  cardType: recognition
+  prompt: there
+  answer: in that place
+  acceptedAnswers:
+    ["in that place.", "at that place", "at that place.", "over there", "over there."]
+  explanation: It sounds the same as their and they're.
+  lemma: there
+  target: there
+  sentence: My keys are over there.
+  sentenceTranslation: You can see my keys in that place.
+  grammarTags:
+    - adverb
+- id: english-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: connectors
+  cardType: cloze
+  prompt: I have ___ five dollars.
+  answer: only
+  explanation: Say it with a long o, like own-ly.
+  lemma: only
+  target: only
+  sentence: I have only five dollars.
+  sentenceTranslation: Five dollars is all the money I have.
+  hint: (no more than, o...)
+  grammarTags:
+    - adverb
+- id: english-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: time-numbers
+  cardType: recognition
+  prompt: year
+  answer: "12 months"
+  acceptedAnswers: ["12 months.", "twelve months", "twelve months.", "365 days", "365 days."]
+  explanation: Say in 2020, with no the.
+  lemma: year
+  target: year
+  sentence: I moved here last year.
+  sentenceTranslation: I came to live here about twelve months ago.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: work-study
+  cardType: recognition
+  prompt: can
+  answer: "be able to"
+  acceptedAnswers:
+    [
+      "be able to.",
+      "to have the ability to",
+      "to have the ability to.",
+      "have the ability to",
+      "have the ability to.",
+      "to be able to",
+      "to be able to.",
+    ]
+  explanation: No to after it. The negative is can't.
+  lemma: can
+  target: can
+  sentence: I can swim very well.
+  sentenceTranslation: I am good at moving in water.
+  grammarTags:
+    - modal
+- id: english-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: opinions
+  cardType: cloze
+  prompt: We have the ___ phone.
+  answer: same
+  explanation: Always say the before it.
+  lemma: same
+  target: same
+  sentence: We have the same phone.
+  sentenceTranslation: My phone and yours are of one kind.
+  hint: (not different, s...)
+  grammarTags:
+    - adjective
+- id: english-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: daily-routine
+  cardType: recognition
+  prompt: see
+  answer: "to look at"
+  acceptedAnswers:
+    [
+      "to look at.",
+      "look at",
+      "look at.",
+      "to notice with your eyes",
+      "to notice with your eyes.",
+      "notice with your eyes",
+      "notice with your eyes.",
+      "to perceive with your eyes",
+      "to perceive with your eyes.",
+      "perceive with your eyes",
+      "perceive with your eyes.",
+      "to use your eyes",
+      "to use your eyes.",
+      "use your eyes",
+      "use your eyes.",
+    ]
+  explanation: The past form is saw.
+  lemma: see
+  target: see
+  sentence: I can see the moon.
+  sentenceTranslation: The moon is in front of my eyes.
+  grammarTags:
+    - verb
+- id: english-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: travel
+  cardType: recognition
+  prompt: go
+  answer: "to travel"
+  acceptedAnswers:
+    [
+      "to travel.",
+      "travel",
+      "travel.",
+      "to leave",
+      "to leave.",
+      "leave",
+      "leave.",
+      "to move",
+      "to move.",
+      "move",
+      "move.",
+      "to move to another place",
+      "to move to another place.",
+      "move to another place",
+      "move to another place.",
+    ]
+  explanation: The past form is went.
+  lemma: go
+  target: go
+  sentence: I go to school by bus.
+  sentenceTranslation: A bus takes me to school.
+  grammarTags:
+    - verb
+- id: english-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: time-numbers
+  cardType: cloze
+  prompt: I have ___ brothers.
+  answer: two
+  explanation: It sounds the same as to and too.
+  lemma: two
+  target: two
+  sentence: I have two brothers.
+  sentenceTranslation: There are two other boys in my family.
+  acceptedAnswers:
+    - "2"
+  hint: (the number after one, t...)
+  grammarTags:
+    - number
+- id: english-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: daily-routine
+  cardType: recognition
+  prompt: the house
+  answer: "a home"
+  acceptedAnswers:
+    [
+      "a home.",
+      "home",
+      "home.",
+      "a building people live in",
+      "a building people live in.",
+      "a place to live",
+      "a place to live.",
+      "a building where one family lives",
+      "a building where one family lives.",
+    ]
+  explanation: House is the building. Home is where you belong.
+  lemma: house
+  target: The house
+  sentence: The house has a red door.
+  sentenceTranslation: You will see a red door on my home.
+  grammarTags:
+    - noun
+- id: english-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: health-help
+  cardType: recognition
+  prompt: feel
+  answer: "to experience"
+  acceptedAnswers:
+    [
+      "to experience.",
+      "experience",
+      "experience.",
+      "to sense",
+      "to sense.",
+      "sense",
+      "sense.",
+      "to have a feeling",
+      "to have a feeling.",
+      "have a feeling",
+      "have a feeling.",
+      "to have an emotion or a body state",
+      "to have an emotion or a body state.",
+      "have an emotion or a body state",
+      "have an emotion or a body state.",
+    ]
+  explanation: The past form is felt.
+  lemma: feel
+  target: feel
+  sentence: I feel better today.
+  sentenceTranslation: I am not as sick as before.
+  grammarTags:
+    - verb
+- id: english-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: time-numbers
+  cardType: cloze
+  prompt: I read at ___.
+  answer: night
+  explanation: Say at with this word, not in.
+  lemma: night
+  target: night
+  sentence: I read at night.
+  sentenceTranslation: I look at books when it is dark.
+  hint: (the dark part of the day, n...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: work-study
+  cardType: recognition
+  prompt: school
+  answer: "a place to learn"
+  acceptedAnswers:
+    [
+      "a place to learn.",
+      "a place where students learn",
+      "a place where students learn.",
+      "a place where children learn",
+      "a place where children learn.",
+    ]
+  explanation: No the when you go there to learn.
+  lemma: school
+  target: school
+  sentence: My kids are at school.
+  sentenceTranslation: My children are in class now.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: travel
+  cardType: recognition
+  prompt: live
+  answer: "to reside"
+  acceptedAnswers:
+    [
+      "to reside.",
+      "reside",
+      "reside.",
+      "to make your home",
+      "to make your home.",
+      "make your home",
+      "make your home.",
+      "to have your home in a place",
+      "to have your home in a place.",
+      "have your home in a place",
+      "have your home in a place.",
+    ]
+  explanation: Say live in a city and live on a street.
+  lemma: live
+  target: live
+  sentence: I live in New York.
+  sentenceTranslation: New York is my home.
+  grammarTags:
+    - verb
+- id: english-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: daily-routine
+  cardType: cloze
+  prompt: I ___ my homework after dinner.
+  answer: do
+  explanation: It also helps make questions and negatives.
+  lemma: do
+  target: do
+  sentence: I do my homework after dinner.
+  sentenceTranslation: I finish my school work when we have eaten.
+  hint: (perform an activity, d...)
+  grammarTags:
+    - verb
+- id: english-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: opinions
+  cardType: recognition
+  prompt: love
+  answer: "to adore"
+  acceptedAnswers:
+    [
+      "to adore.",
+      "adore",
+      "adore.",
+      "to like very much",
+      "to like very much.",
+      "like very much",
+      "like very much.",
+      "to like very, very much",
+      "to like very, very much.",
+      "like very, very much",
+      "like very, very much.",
+      "to like very very much",
+      "to like very very much.",
+    ]
+  explanation: You can love people, food, places and things.
+  lemma: love
+  target: love
+  sentence: We love this song.
+  sentenceTranslation: This song makes us very happy.
+  grammarTags:
+    - verb
+- id: english-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: connectors
+  cardType: recognition
+  prompt: about
+  answer: "concerning"
+  acceptedAnswers:
+    ["concerning.", "regarding", "regarding.", "on the subject of", "on the subject of."]
+  explanation: Before a number, about means close to.
+  lemma: about
+  target: about
+  sentence: This book is about dogs.
+  sentenceTranslation: Dogs are the subject of this book.
+  grammarTags:
+    - preposition
+- id: english-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ at this picture.
+  answer: Look
+  explanation: Use at before the thing you see.
+  lemma: look
+  target: Look
+  sentence: Look at this picture.
+  sentenceTranslation: Use your eyes to see this photo.
+  hint: (turn your eyes to something, l...)
+  grammarTags:
+    - verb
+- id: english-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: travel
+  cardType: recognition
+  prompt: left
+  answer: "opposite of right"
+  acceptedAnswers:
+    [
+      "opposite of right.",
+      "the opposite of right",
+      "the opposite of right.",
+      "the side opposite to right",
+      "the side opposite to right.",
+    ]
+  explanation: It is also the past form of leave.
+  lemma: left
+  target: left
+  sentence: Turn left at the bank.
+  sentenceTranslation: At the bank, change direction to that side.
+  hint: (direction)
+  grammarTags:
+    - adverb
+- id: english-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: connectors
+  cardType: recognition
+  prompt: then
+  answer: "next"
+  explanation: Do not mix it up with than, which compares things.
+  lemma: then
+  target: then
+  sentence: I eat, and then I go to work.
+  sentenceTranslation: I go to work after I eat.
+  acceptedAnswers:
+    [
+      "next.",
+      "after that",
+      "after that.",
+      "afterwards",
+      "afterwards.",
+      "after that, next",
+      "after that, next.",
+      "after that next",
+      "after that next.",
+    ]
+  grammarTags:
+    - adverb
+- id: english-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: daily-routine
+  cardType: cloze
+  prompt: I ___ breakfast for my kids.
+  answer: make
+  explanation: You make food and plans, but you do homework.
+  lemma: make
+  target: make
+  sentence: I make breakfast for my kids.
+  sentenceTranslation: I prepare the morning meal for my children.
+  hint: (create or prepare, m...)
+  grammarTags:
+    - verb
+- id: english-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: food-dining
+  cardType: recognition
+  prompt: the food
+  answer: "what you eat"
+  acceptedAnswers:
+    [
+      "what you eat.",
+      "something to eat",
+      "something to eat.",
+      "things to eat",
+      "things to eat.",
+      "things you eat",
+      "things you eat.",
+    ]
+  explanation: Usually has no plural when you talk in general.
+  lemma: food
+  target: The food
+  sentence: The food here is great.
+  sentenceTranslation: I like what we eat in this place.
+  grammarTags:
+    - noun
+- id: english-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: connectors
+  cardType: recognition
+  prompt: again
+  answer: "once more"
+  explanation: It goes at the end of the sentence.
+  lemma: again
+  target: again
+  sentence: Please say it again.
+  sentenceTranslation: I want to hear it one more time.
+  acceptedAnswers:
+    ["once more.", "another time", "another time.", "one more time", "one more time."]
+  grammarTags:
+    - adverb
+- id: english-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: greetings
+  cardType: cloze
+  prompt: What is your ___, please?
+  answer: name
+  explanation: Your first one is personal and your last one is from your family.
+  lemma: name
+  target: name
+  sentence: What is your name, please?
+  sentenceTranslation: Tell me what people call you.
+  hint: (what people call you, n...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: health-help
+  cardType: recognition
+  prompt: hand
+  answer: "the body part with fingers"
+  acceptedAnswers:
+    [
+      "the body part with fingers.",
+      "the part at the end of your arm",
+      "the part at the end of your arm.",
+      "the part of your body with five fingers",
+      "the part of your body with five fingers.",
+    ]
+  explanation: Shake hands when you meet someone at work.
+  lemma: hand
+  target: hand
+  sentence: Give me your hand.
+  sentenceTranslation: Let me hold your fingers.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: opinions
+  cardType: recognition
+  prompt: good
+  answer: "nice"
+  acceptedAnswers:
+    [
+      "nice.",
+      "high quality",
+      "high quality.",
+      "of high quality",
+      "of high quality.",
+      "nice, of high quality",
+      "nice, of high quality.",
+      "nice of high quality",
+      "nice of high quality.",
+    ]
+  explanation: The opposite is bad. The adverb is well.
+  lemma: good
+  target: good
+  sentence: This soup is very good.
+  sentenceTranslation: I enjoy this soup.
+  grammarTags:
+    - adjective
+- id: english-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: time-numbers
+  cardType: cloze
+  prompt: I will see you next ___.
+  answer: week
+  explanation: No the before next here.
+  lemma: week
+  target: week
+  sentence: I will see you next week.
+  sentenceTranslation: We will meet in about seven days.
+  hint: (seven days, w...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: shopping
+  cardType: recognition
+  prompt: how much
+  answer: "what price?"
+  acceptedAnswers:
+    [
+      "what price",
+      "what price.",
+      "what amount",
+      "what amount.",
+      "what amount?",
+      "what does it cost",
+      "what does it cost.",
+      "what does it cost?",
+      "words that ask about a price or an amount",
+      "words that ask about a price or an amount.",
+    ]
+  explanation: Use how many for things you can count.
+  lemma: how much
+  target: How much
+  sentence: How much does the coffee cost?
+  sentenceTranslation: Tell me the price of the coffee.
+  grammarTags:
+    - question-word
+- id: english-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: work-study
+  cardType: recognition
+  prompt: read
+  answer: "to understand written words"
+  acceptedAnswers:
+    [
+      "to understand written words.",
+      "understand written words",
+      "understand written words.",
+      "to look at written words",
+      "to look at written words.",
+      "look at written words",
+      "look at written words.",
+      "to look at words and understand them",
+      "to look at words and understand them.",
+      "look at words and understand them",
+      "look at words and understand them.",
+    ]
+  explanation: The past is spelled the same but sounds like red.
+  lemma: read
+  target: read
+  sentence: I read before bed.
+  sentenceTranslation: I look at a book before I sleep.
+  grammarTags:
+    - verb
+- id: english-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: time-numbers
+  cardType: production
+  prompt: The question word for time
+  answer: when
+  explanation: Answer with a day, a date or an hour.
+  lemma: when
+  target: When
+  sentence: When is your birthday?
+  sentenceTranslation: Tell me the date you were born.
+  hint: (w...)
+  grammarTags:
+    - question-word
+- id: english-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: health-help
+  cardType: recognition
+  prompt: problem
+  answer: "a difficulty"
+  acceptedAnswers:
+    [
+      "a difficulty.",
+      "difficulty",
+      "difficulty.",
+      "an issue",
+      "an issue.",
+      "issue",
+      "issue.",
+      "trouble",
+      "trouble.",
+      "something that is difficult or wrong",
+      "something that is difficult or wrong.",
+      "something that's difficult or wrong",
+      "something that's difficult or wrong.",
+      "something that’s difficult or wrong",
+      "something that’s difficult or wrong.",
+    ]
+  explanation: No problem means it is okay.
+  lemma: problem
+  target: problem
+  sentence: I have a problem with my phone.
+  sentenceTranslation: Something is wrong with my phone.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: work-study
+  cardType: recognition
+  prompt: understand
+  answer: "to comprehend"
+  acceptedAnswers:
+    [
+      "to comprehend.",
+      "comprehend",
+      "comprehend.",
+      "to grasp",
+      "to grasp.",
+      "grasp",
+      "grasp.",
+      "to get the meaning",
+      "to get the meaning.",
+      "get the meaning",
+      "get the meaning.",
+      "to know what something means",
+      "to know what something means.",
+      "know what something means",
+      "know what something means.",
+    ]
+  explanation: The past form is understood.
+  lemma: understand
+  target: understand
+  sentence: I understand you very well.
+  sentenceTranslation: Your words are clear to me.
+  grammarTags:
+    - verb
+- id: english-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: time-numbers
+  cardType: cloze
+  prompt: This is the ___ bus tonight.
+  answer: last
+  explanation: Last night means the night before today.
+  lemma: last
+  target: last
+  sentence: This is the last bus tonight.
+  sentenceTranslation: There are no more buses after this one.
+  hint: (coming after all others, l...)
+  grammarTags:
+    - adjective
+- id: english-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: opinions
+  cardType: recognition
+  prompt: different
+  answer: not the same
+  acceptedAnswers: ["not the same.", "unlike", "unlike.", "distinct", "distinct."]
+  explanation: Say it with two parts, dif-rent.
+  lemma: different
+  target: different
+  sentence: My sister and I are very different.
+  sentenceTranslation: We are not like each other.
+  grammarTags:
+    - adjective
+- id: english-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: connectors
+  cardType: recognition
+  prompt: other
+  answer: "another"
+  acceptedAnswers:
+    [
+      "another.",
+      "different",
+      "different.",
+      "alternative",
+      "alternative.",
+      "different from this one",
+      "different from this one.",
+    ]
+  explanation: Use another, one word, for one more.
+  lemma: other
+  target: other
+  sentence: Where is the other shoe?
+  sentenceTranslation: I have one shoe and need the second one.
+  grammarTags:
+    - adjective
+- id: english-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: health-help
+  cardType: cloze
+  prompt: I hope you get ___ soon.
+  answer: better
+  explanation: It is the comparative form of good, not gooder.
+  lemma: better
+  target: better
+  sentence: I hope you get better soon.
+  sentenceTranslation: I want you to be well again.
+  hint: (feeling healthier or improved, b...)
+  grammarTags:
+    - adjective
+- id: english-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: opinions
+  cardType: recognition
+  prompt: happy
+  answer: "glad"
+  explanation: The opposite is sad.
+  lemma: happy
+  target: happy
+  sentence: The children are happy today.
+  sentenceTranslation: The kids feel good.
+  acceptedAnswers:
+    [
+      "glad.",
+      "pleased",
+      "pleased.",
+      "joyful",
+      "joyful.",
+      "feeling good inside",
+      "feeling good inside.",
+    ]
+  grammarTags:
+    - adjective
+- id: english-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: greetings
+  cardType: recognition
+  prompt: the family
+  answer: "relatives"
+  acceptedAnswers:
+    [
+      "relatives.",
+      "your relatives",
+      "your relatives.",
+      "parents and children",
+      "parents and children.",
+      "your parents, children, brothers and sisters",
+      "your parents, children, brothers and sisters.",
+      "your parents children brothers and sisters",
+      "your parents children brothers and sisters.",
+    ]
+  explanation: My family is one group, so say my family is.
+  lemma: family
+  target: The family
+  sentence: The family next door has two dogs.
+  sentenceTranslation: The people in the next house own two dogs.
+  grammarTags:
+    - noun
+- id: english-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: work-study
+  cardType: cloze
+  prompt: She has a good ___.
+  answer: job
+  explanation: It is countable. Work is not.
+  lemma: job
+  target: job
+  sentence: She has a good job.
+  sentenceTranslation: She likes her work and gets paid well.
+  hint: (work that you do for money, j...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: time-numbers
+  cardType: recognition
+  prompt: the morning
+  answer: "before noon"
+  acceptedAnswers:
+    [
+      "before noon.",
+      "the start of the day",
+      "the start of the day.",
+      "the early part of the day",
+      "the early part of the day.",
+    ]
+  explanation: Say in it, but at night.
+  lemma: morning
+  target: the morning
+  sentence: I run in the morning.
+  sentenceTranslation: I go for a run early in the day.
+  grammarTags:
+    - noun
+- id: english-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: food-dining
+  cardType: recognition
+  prompt: the water
+  answer: "a clear liquid"
+  acceptedAnswers:
+    [
+      "a clear liquid.",
+      "clear liquid",
+      "clear liquid.",
+      "H2O",
+      "H2O.",
+      "a liquid you drink",
+      "a liquid you drink.",
+      "the clear drink that comes from rain and rivers",
+      "the clear drink that comes from rain and rivers.",
+    ]
+  explanation: Americans say the t like a soft d.
+  lemma: water
+  target: The water
+  sentence: The water is cold and clean.
+  sentenceTranslation: You can drink this, and it is not hot.
+  grammarTags:
+    - noun
+- id: english-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: connectors
+  cardType: cloze
+  prompt: I drink tea ___ bed.
+  answer: before
+  explanation: The opposite is after.
+  lemma: before
+  target: before
+  sentence: I drink tea before bed.
+  sentenceTranslation: I have tea, and then I sleep.
+  hint: (earlier than, b...)
+  grammarTags:
+    - preposition
+- id: english-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: daily-routine
+  cardType: recognition
+  prompt: open
+  answer: "to let someone in"
+  acceptedAnswers:
+    [
+      "to let someone in.",
+      "let someone in",
+      "let someone in.",
+      "to move a door out of the way",
+      "to move a door out of the way.",
+      "move a door out of the way",
+      "move a door out of the way.",
+      "to move a door so people can go in",
+      "to move a door so people can go in.",
+      "move a door so people can go in",
+      "move a door so people can go in.",
+    ]
+  explanation: It is also an adjective, as in the store is open.
+  lemma: open
+  target: open
+  sentence: Can you open the box?
+  sentenceTranslation: I want to see inside the box.
+  grammarTags:
+    - verb
+- id: english-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: work-study
+  cardType: recognition
+  prompt: question
+  answer: something you ask
+  acceptedAnswers:
+    [
+      "something you ask.",
+      "a request for information",
+      "a request for information.",
+      "an inquiry",
+      "an inquiry.",
+      "inquiry",
+      "inquiry.",
+    ]
+  explanation: Say ask a question, not make a question.
+  lemma: question
+  target: question
+  sentence: Can I ask a question?
+  sentenceTranslation: I want to know something. Is it okay?
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ kids do you have?
+  answer: How many
+  explanation: Use it with plural nouns. Use how much with money.
+  lemma: how many
+  target: How many
+  sentence: How many kids do you have?
+  sentenceTranslation: Tell me the number of your children.
+  hint: (asks about a number, h... 2 words)
+  grammarTags:
+    - question-word
+- id: english-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: daily-routine
+  cardType: recognition
+  prompt: put
+  answer: "to place"
+  explanation: The past form is also put.
+  lemma: put
+  target: Put
+  sentence: Put your bag on the chair.
+  sentenceTranslation: Place your bag there.
+  acceptedAnswers:
+    [
+      "to place.",
+      "place",
+      "place.",
+      "to set",
+      "to set.",
+      "set",
+      "set.",
+      "to position",
+      "to position.",
+      "position",
+      "position.",
+      "to move a thing to a place",
+      "to move a thing to a place.",
+      "move a thing to a place",
+      "move a thing to a place.",
+    ]
+  grammarTags:
+    - verb
+- id: english-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: travel
+  cardType: recognition
+  prompt: far
+  answer: "a long way"
+  acceptedAnswers:
+    [
+      "a long way.",
+      "long way",
+      "long way.",
+      "distant",
+      "distant.",
+      "not near",
+      "not near.",
+      "a long way away",
+      "a long way away.",
+    ]
+  explanation: Use it mostly in questions and negative sentences.
+  lemma: far
+  target: far
+  sentence: Is the station far from here?
+  sentenceTranslation: Do I need a lot of time to get there?
+  grammarTags:
+    - adverb
+- id: english-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: opinions
+  cardType: cloze
+  prompt: I ___ you feel better soon.
+  answer: hope
+  explanation: Use hope for things that can really happen.
+  lemma: hope
+  target: hope
+  sentence: I hope you feel better soon.
+  sentenceTranslation: I want you to be well again soon.
+  hint: (want something good to happen, h...)
+  grammarTags:
+    - verb
+- id: english-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: shopping
+  cardType: recognition
+  prompt: red
+  answer: "the colour of blood"
+  acceptedAnswers:
+    [
+      "the colour of blood.",
+      "the color of a tomato",
+      "the color of a tomato.",
+      "the color of blood",
+      "the color of blood.",
+    ]
+  explanation: In English, the color goes before the noun.
+  lemma: red
+  target: red
+  sentence: She has a red car.
+  sentenceTranslation: Her car has the color of a tomato.
+  grammarTags:
+    - adjective
+- id: english-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: travel
+  cardType: recognition
+  prompt: turn
+  answer: to change direction
+  acceptedAnswers:
+    [
+      "to change direction.",
+      "change direction",
+      "change direction.",
+      "to go in a different direction",
+      "to go in a different direction.",
+      "go in a different direction",
+      "go in a different direction.",
+    ]
+  explanation: As a noun, my turn means it is time for me.
+  lemma: turn
+  target: Turn
+  sentence: Turn right at the light.
+  sentenceTranslation: Go to the right side when you reach the light.
+  grammarTags:
+    - verb
+- id: english-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ your coat, it is cold.
+  answer: Take
+  explanation: The past form is took.
+  lemma: take
+  target: Take
+  sentence: Take your coat, it is cold.
+  sentenceTranslation: Bring your coat when you go out.
+  hint: (move something with you, t...)
+  grammarTags:
+    - verb
+- id: english-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: health-help
+  cardType: recognition
+  prompt: the police
+  answer: "law enforcement"
+  acceptedAnswers:
+    [
+      "law enforcement.",
+      "police officers",
+      "police officers.",
+      "officers who prevent crime",
+      "officers who prevent crime.",
+      "people who stop crime",
+      "people who stop crime.",
+    ]
+  explanation: Always plural, so say are, not is.
+  lemma: police
+  target: The police
+  sentence: The police are here now.
+  sentenceTranslation: The people who protect us came.
+  grammarTags:
+    - noun
+    - plural
+- id: english-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: work-study
+  cardType: recognition
+  prompt: start
+  answer: to begin
+  explanation: The opposite is finish or stop.
+  lemma: start
+  target: start
+  sentence: We start at nine every day.
+  sentenceTranslation: Nine is when our work begins.
+  acceptedAnswers:
+    ["to begin.", "begin", "begin.", "to commence", "to commence.", "commence", "commence."]
+  grammarTags:
+    - verb
+- id: english-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: travel
+  cardType: cloze
+  prompt: The cat is ___ the bed.
+  answer: under
+  explanation: The opposite is over or on top of.
+  lemma: under
+  target: under
+  sentence: The cat is under the bed.
+  sentenceTranslation: The cat is on the floor below the bed.
+  hint: (below something, u...)
+  grammarTags:
+    - preposition
+- id: english-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: shopping
+  cardType: recognition
+  prompt: pay
+  answer: "to give money"
+  acceptedAnswers:
+    [
+      "to give money.",
+      "give money",
+      "give money.",
+      "to give someone money",
+      "to give someone money.",
+      "give someone money",
+      "give someone money.",
+      "to give money for something",
+      "to give money for something.",
+      "give money for something",
+      "give money for something.",
+    ]
+  explanation: The past form is paid. Say pay for the food.
+  lemma: pay
+  target: pay
+  sentence: Can I pay by card?
+  sentenceTranslation: Is it okay not to use cash?
+  grammarTags:
+    - verb
+- id: english-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: time-numbers
+  cardType: recognition
+  prompt: sometimes
+  answer: "occasionally"
+  acceptedAnswers:
+    [
+      "occasionally.",
+      "at times",
+      "at times.",
+      "now and then",
+      "now and then.",
+      "not always, but on some days",
+      "not always, but on some days.",
+      "not always but on some days",
+      "not always but on some days.",
+    ]
+  explanation: It can go at the start, middle or end.
+  lemma: sometimes
+  target: Sometimes
+  sentence: Sometimes I work at home.
+  sentenceTranslation: On some days I do not go to the office.
+  grammarTags:
+    - adverb
+- id: english-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: travel
+  cardType: cloze
+  prompt: ___ is in front of the house.
+  answer: The car
+  explanation: Say by car for how you travel.
+  lemma: car
+  target: The car
+  sentence: The car is in front of the house.
+  sentenceTranslation: You can see the vehicle near the door.
+  hint: (a machine with four wheels that people drive, the c...)
+  grammarTags:
+    - noun
+- id: english-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: greetings
+  cardType: recognition
+  prompt: the child
+  answer: "a kid"
+  explanation: The plural is children, not childs.
+  lemma: child
+  target: The child
+  sentence: The child is playing outside.
+  sentenceTranslation: A little boy or girl is having fun outdoors.
+  acceptedAnswers:
+    [
+      "a kid.",
+      "kid",
+      "kid.",
+      "a young person",
+      "a young person.",
+      "young person",
+      "young person.",
+      "a very young person",
+      "a very young person.",
+    ]
+  grammarTags:
+    - noun
+- id: english-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: time-numbers
+  cardType: recognition
+  prompt: today
+  answer: "the current day"
+  acceptedAnswers: ["the current day.", "current day", "current day.", "this day", "this day."]
+  explanation: No on before it.
+  lemma: today
+  target: Today
+  sentence: Today is my birthday.
+  sentenceTranslation: I was born on this day.
+  grammarTags:
+    - adverb
+- id: english-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: shopping
+  cardType: cloze
+  prompt: The coffee here is ___.
+  answer: free
+  explanation: Free time is time when you are not busy.
+  lemma: free
+  target: free
+  sentence: The coffee here is free.
+  sentenceTranslation: You do not pay for coffee here.
+  hint: (costing no money, f...)
+  grammarTags:
+    - adjective
+- id: english-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: daily-routine
+  cardType: recognition
+  prompt: give
+  answer: "to hand over"
+  acceptedAnswers:
+    [
+      "to hand over.",
+      "hand over",
+      "hand over.",
+      "to offer",
+      "to offer.",
+      "offer",
+      "offer.",
+      "to pass to someone",
+      "to pass to someone.",
+      "pass to someone",
+      "pass to someone.",
+      "to put something in someone's hands to keep",
+      "to put something in someone's hands to keep.",
+      "put something in someone's hands to keep",
+      "put something in someone's hands to keep.",
+      "to put something in someone’s hands to keep",
+      "to put something in someone’s hands to keep.",
+      "put something in someone’s hands to keep",
+      "put something in someone’s hands to keep.",
+    ]
+  explanation: The past form is gave.
+  lemma: give
+  target: give
+  sentence: Can you give me that pen?
+  sentenceTranslation: I want you to pass me the pen.
+  grammarTags:
+    - verb
+- id: english-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: opinions
+  cardType: recognition
+  prompt: bad
+  answer: "poor"
+  acceptedAnswers: ["poor.", "awful", "awful.", "not good", "not good."]
+  explanation: Compare with worse, not badder.
+  lemma: bad
+  target: bad
+  sentence: The weather is bad today.
+  sentenceTranslation: It is not a nice day outside.
+  grammarTags:
+    - adjective
+- id: english-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: time-numbers
+  cardType: cloze
+  prompt: I ___ have coffee at breakfast.
+  answer: always
+  explanation: It goes before the main verb but after be.
+  lemma: always
+  target: always
+  sentence: I always have coffee at breakfast.
+  sentenceTranslation: I never start the day without coffee.
+  hint: (every time, a...)
+  grammarTags:
+    - adverb
+- id: english-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: work-study
+  cardType: recognition
+  prompt: word
+  answer: "a unit of language"
+  acceptedAnswers:
+    [
+      "a unit of language.",
+      "a unit of meaning",
+      "a unit of meaning.",
+      "a group of letters with a meaning",
+      "a group of letters with a meaning.",
+    ]
+  explanation: A group of them makes a sentence.
+  lemma: word
+  target: word
+  sentence: What does this word mean?
+  sentenceTranslation: Please explain this to me.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: travel
+  cardType: recognition
+  prompt: the city
+  answer: "a large town"
+  acceptedAnswers:
+    [
+      "a large town.",
+      "large town",
+      "large town.",
+      "a big town",
+      "a big town.",
+      "big town",
+      "big town.",
+      "an urban area",
+      "an urban area.",
+      "urban area",
+      "urban area.",
+      "a very big town",
+      "a very big town.",
+    ]
+  explanation: The t sounds like a soft d in American speech.
+  lemma: city
+  target: The city
+  sentence: The city is loud and busy.
+  sentenceTranslation: There are many people and a lot of noise.
+  grammarTags:
+    - noun
+- id: english-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: greetings
+  cardType: cloze
+  prompt: ___ at the door is my uncle.
+  answer: The man
+  explanation: The plural is men.
+  lemma: man
+  target: The man
+  sentence: The man at the door is my uncle.
+  sentenceTranslation: My uncle is standing at the entrance.
+  hint: (not a woman, the m...)
+  grammarTags:
+    - noun
+- id: english-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: daily-routine
+  cardType: recognition
+  prompt: play
+  answer: "to have fun"
+  acceptedAnswers:
+    [
+      "to have fun.",
+      "have fun",
+      "have fun.",
+      "to take part in a game",
+      "to take part in a game.",
+      "take part in a game",
+      "take part in a game.",
+      "to do a game or sport for fun",
+      "to do a game or sport for fun.",
+      "do a game or sport for fun",
+      "do a game or sport for fun.",
+    ]
+  explanation: You also play music and instruments.
+  lemma: play
+  target: play
+  sentence: The kids play soccer after school.
+  sentenceTranslation: Soccer is their game in the afternoon.
+  grammarTags:
+    - verb
+- id: english-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: time-numbers
+  cardType: recognition
+  prompt: three
+  answer: "3"
+  explanation: Put your tongue between your teeth for th.
+  lemma: three
+  target: three
+  sentence: The room has three beds.
+  sentenceTranslation: Two beds and one more are in the room.
+  acceptedAnswers:
+    [
+      "3.",
+      "the number 3",
+      "the number 3.",
+      "number 3",
+      "number 3.",
+      "the number after two",
+      "the number after two.",
+    ]
+  grammarTags:
+    - number
+- id: english-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: work-study
+  cardType: cloze
+  prompt: You can ___ me anything.
+  answer: ask
+  explanation: Say ask me, not ask to me.
+  lemma: ask
+  target: ask
+  sentence: You can ask me anything.
+  sentenceTranslation: I will answer all your questions.
+  hint: (say a question, a...)
+  grammarTags:
+    - verb
+- id: english-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: shopping
+  cardType: recognition
+  prompt: the price
+  answer: "the cost"
+  explanation: Say high or low, not expensive, with this word.
+  lemma: price
+  target: The price
+  sentence: The price is on the box.
+  sentenceTranslation: You can see how much it costs there.
+  acceptedAnswers:
+    [
+      "the cost.",
+      "cost",
+      "cost.",
+      "how much something costs",
+      "how much something costs.",
+      "the money you must pay for something",
+      "the money you must pay for something.",
+    ]
+  grammarTags:
+    - noun
+- id: english-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: health-help
+  cardType: recognition
+  prompt: the fire
+  answer: "flames"
+  acceptedAnswers:
+    [
+      "flames.",
+      "something burning",
+      "something burning.",
+      "something hot and bright that burns",
+      "something hot and bright that burns.",
+    ]
+  explanation: Shout this word if a building is burning.
+  lemma: fire
+  target: The fire
+  sentence: The fire is very hot.
+  sentenceTranslation: Do not go near the flames.
+  grammarTags:
+    - noun
+- id: english-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: time-numbers
+  cardType: production
+  prompt: Not at any time
+  answer: never
+  explanation: Do not add not. Never is already negative.
+  lemma: never
+  target: never
+  sentence: I never eat fish.
+  sentenceTranslation: I do not have fish at all.
+  hint: (n...)
+  grammarTags:
+    - adverb
+- id: english-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: opinions
+  cardType: recognition
+  prompt: easy
+  answer: "simple"
+  explanation: The opposite is hard or difficult.
+  lemma: easy
+  target: easy
+  sentence: This game is easy.
+  sentenceTranslation: I can play this game with no problem.
+  acceptedAnswers:
+    [
+      "simple.",
+      "not difficult",
+      "not difficult.",
+      "not hard",
+      "not hard.",
+      "not hard to do",
+      "not hard to do.",
+    ]
+  grammarTags:
+    - adjective
+- id: english-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: greetings
+  cardType: recognition
+  prompt: good night
+  answer: "sleep well"
+  acceptedAnswers:
+    [
+      "sleep well.",
+      "sleep well!",
+      "sweet dreams",
+      "sweet dreams.",
+      "sweet dreams!",
+      "a bedtime farewell",
+      "a bedtime farewell.",
+      "a bedtime farewell!",
+      "bedtime farewell",
+      "bedtime farewell.",
+      "bedtime farewell!",
+      "words you say before sleep",
+      "words you say before sleep.",
+      "words you say before sleep!",
+    ]
+  explanation: Use good evening to greet and good night to leave or sleep.
+  lemma: good night
+  target: Good night
+  sentence: Good night, sleep well.
+  sentenceTranslation: I am going to bed. I hope you rest.
+  grammarTags:
+    - interjection
+- id: english-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: daily-routine
+  cardType: cloze
+  prompt: Please ___ your books.
+  answer: close
+  explanation: As a verb the s sounds like z.
+  lemma: close
+  target: close
+  sentence: Please close your books.
+  sentenceTranslation: Stop reading and put the pages together.
+  acceptedAnswers:
+    - shut
+  hint: (the opposite of open, c...)
+  grammarTags:
+    - verb
+- id: english-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: work-study
+  cardType: recognition
+  prompt: learn
+  answer: "to gain knowledge"
+  acceptedAnswers:
+    [
+      "to gain knowledge.",
+      "gain knowledge",
+      "gain knowledge.",
+      "to find out",
+      "to find out.",
+      "find out",
+      "find out.",
+      "to get new knowledge",
+      "to get new knowledge.",
+      "get new knowledge",
+      "get new knowledge.",
+    ]
+  explanation: You learn as a student. A teacher teaches.
+  lemma: learn
+  target: learn
+  sentence: I want to learn English.
+  sentenceTranslation: I wish to know how to speak English.
+  grammarTags:
+    - verb
+- id: english-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: shopping
+  cardType: recognition
+  prompt: the money
+  answer: "cash"
+  acceptedAnswers:
+    [
+      "cash.",
+      "currency",
+      "currency.",
+      "coins and bills",
+      "coins and bills.",
+      "coins and paper used to pay",
+      "coins and paper used to pay.",
+    ]
+  explanation: It has no plural. Say how much, not how many.
+  lemma: money
+  target: The money
+  sentence: The money is in my wallet.
+  sentenceTranslation: My wallet has my cash inside.
+  grammarTags:
+    - noun
+- id: english-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: travel
+  cardType: cloze
+  prompt: The bank is ___ the school.
+  answer: next to
+  explanation: Always keep to after next here.
+  lemma: next to
+  target: next to
+  sentence: The bank is next to the school.
+  sentenceTranslation: The bank and the school are side by side.
+  hint: (at the side of, n... 2 words)
+  grammarTags:
+    - preposition
+- id: english-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: daily-routine
+  cardType: recognition
+  prompt: the dog
+  answer: "an animal that barks"
+  acceptedAnswers:
+    [
+      "an animal that barks.",
+      "a pet that barks",
+      "a pet that barks.",
+      "a canine",
+      "a canine.",
+      "canine",
+      "canine.",
+      "an animal that barks and lives with people",
+      "an animal that barks and lives with people.",
+    ]
+  explanation: Baby ones are called puppies.
+  lemma: dog
+  target: The dog
+  sentence: The dog wants to go out.
+  sentenceTranslation: Our pet would like a walk.
+  grammarTags:
+    - noun
+- id: english-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: connectors
+  cardType: recognition
+  prompt: because
+  answer: "since"
+  acceptedAnswers:
+    [
+      "since.",
+      "for the reason that",
+      "for the reason that.",
+      "as",
+      "as.",
+      "a word that gives the reason",
+      "a word that gives the reason.",
+    ]
+  explanation: It answers the question why.
+  lemma: because
+  target: because
+  sentence: I eat because I am hungry.
+  sentenceTranslation: Hunger is the reason I eat.
+  grammarTags:
+    - conjunction
+- id: english-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: opinions
+  cardType: cloze
+  prompt: Sorry, this answer is ___.
+  answer: wrong
+  explanation: The w is silent.
+  lemma: wrong
+  target: wrong
+  sentence: Sorry, this answer is wrong.
+  sentenceTranslation: This answer has a mistake.
+  hint: (not correct, w...)
+  grammarTags:
+    - adjective
+- id: english-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: travel
+  cardType: recognition
+  prompt: drive
+  answer: "to operate a car"
+  acceptedAnswers:
+    [
+      "to operate a car.",
+      "operate a car",
+      "operate a car.",
+      "to control a vehicle",
+      "to control a vehicle.",
+      "control a vehicle",
+      "control a vehicle.",
+      "to make a car go",
+      "to make a car go.",
+      "make a car go",
+      "make a car go.",
+    ]
+  explanation: The past form is drove.
+  lemma: drive
+  target: drive
+  sentence: I drive to work every day.
+  sentenceTranslation: I go to work in my car.
+  grammarTags:
+    - verb
+- id: english-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: greetings
+  cardType: recognition
+  prompt: the woman
+  answer: "an adult female"
+  acceptedAnswers:
+    [
+      "an adult female.",
+      "adult female",
+      "adult female.",
+      "a female adult",
+      "a female adult.",
+      "female adult",
+      "female adult.",
+    ]
+  explanation: The plural is women, which sounds like wimmin.
+  lemma: woman
+  target: The woman
+  sentence: The woman in red is my boss.
+  sentenceTranslation: I work for the lady in red clothes.
+  grammarTags:
+    - noun
+- id: english-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: opinions
+  cardType: cloze
+  prompt: The party was a lot of ___.
+  answer: fun
+  explanation: Say it was fun, not it was funny, for a good time.
+  lemma: fun
+  target: fun
+  sentence: The party was a lot of fun.
+  sentenceTranslation: We had a really good time at the party.
+  hint: (something that makes you happy, f...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: daily-routine
+  cardType: recognition
+  prompt: the door
+  answer: "a movable entrance"
+  acceptedAnswers:
+    [
+      "a movable entrance.",
+      "movable entrance",
+      "movable entrance.",
+      "a panel that opens and closes",
+      "a panel that opens and closes.",
+      "the part of a room or house that you open to go in",
+      "the part of a room or house that you open to go in.",
+    ]
+  explanation: Someone knocks on it before coming in.
+  lemma: door
+  target: the door
+  sentence: Please close the door.
+  sentenceTranslation: Do not leave the entrance open.
+  grammarTags:
+    - noun
+- id: english-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: travel
+  cardType: production
+  prompt: End a movement, not go
+  answer: stop
+  explanation: As a noun, it is a place where a bus picks people up.
+  lemma: stop
+  target: stop
+  sentence: Please stop the car here.
+  sentenceTranslation: Do not drive more. I want to get out.
+  acceptedAnswers:
+    - to stop
+  hint: (s...)
+  grammarTags:
+    - verb
+- id: english-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: greetings
+  cardType: recognition
+  prompt: brother
+  answer: "a male sibling"
+  acceptedAnswers:
+    [
+      "a male sibling.",
+      "male sibling",
+      "male sibling.",
+      "a sibling who is male",
+      "a sibling who is male.",
+      "a boy or man with the same parents as you",
+      "a boy or man with the same parents as you.",
+    ]
+  explanation: A girl with the same parents is your sister.
+  lemma: brother
+  target: brother
+  sentence: My brother is ten years old.
+  sentenceTranslation: My parents have a son who is ten.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: health-help
+  cardType: recognition
+  prompt: the hospital
+  answer: "a place for sick people"
+  acceptedAnswers:
+    [
+      "a place for sick people.",
+      "a place where doctors treat patients",
+      "a place where doctors treat patients.",
+      "a big building for sick or hurt people",
+      "a big building for sick or hurt people.",
+    ]
+  explanation: Americans say in the hospital.
+  lemma: hospital
+  target: The hospital
+  sentence: The hospital is open all night.
+  sentenceTranslation: You can get medical help at any hour.
+  grammarTags:
+    - noun
+- id: english-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: shopping
+  cardType: cloze
+  prompt: I need a ___ shirt.
+  answer: white
+  explanation: The opposite is black.
+  lemma: white
+  target: white
+  sentence: I need a white shirt.
+  sentenceTranslation: My shirt must be the color of milk.
+  hint: (the color of snow, w...)
+  grammarTags:
+    - adjective
+- id: english-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: daily-routine
+  cardType: recognition
+  prompt: sleep
+  answer: "to rest at night"
+  acceptedAnswers:
+    [
+      "to rest at night.",
+      "rest at night",
+      "rest at night.",
+      "to be asleep",
+      "to be asleep.",
+      "be asleep",
+      "be asleep.",
+      "to rest with your eyes closed at night",
+      "to rest with your eyes closed at night.",
+      "rest with your eyes closed at night",
+      "rest with your eyes closed at night.",
+    ]
+  explanation: The past form is slept.
+  lemma: sleep
+  target: sleep
+  sentence: I sleep eight hours a night.
+  sentenceTranslation: I rest in bed for eight hours.
+  grammarTags:
+    - verb
+- id: english-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: health-help
+  cardType: cloze
+  prompt: My ___ hurts today.
+  answer: head
+  explanation: A pain in it is a headache.
+  lemma: head
+  target: head
+  sentence: My head hurts today.
+  sentenceTranslation: I have pain in the top part of my body.
+  hint: (the top part of your body, h...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: shopping
+  cardType: recognition
+  prompt: buy
+  answer: "to purchase"
+  explanation: The past form is bought.
+  lemma: buy
+  target: buy
+  sentence: I want to buy a hat.
+  sentenceTranslation: I would like to pay for a hat and have it.
+  acceptedAnswers:
+    [
+      "to purchase.",
+      "purchase",
+      "purchase.",
+      "to pay for",
+      "to pay for.",
+      "pay for",
+      "pay for.",
+      "to pay money and get something",
+      "to pay money and get something.",
+      "pay money and get something",
+      "pay money and get something.",
+    ]
+  grammarTags:
+    - verb
+- id: english-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: greetings
+  cardType: cloze
+  prompt: I want you to ___ my wife.
+  answer: meet
+  explanation: The past form is met.
+  lemma: meet
+  target: meet
+  sentence: I want you to meet my wife.
+  sentenceTranslation: Come and say hello to my wife.
+  hint: (see someone for the first time, m...)
+  grammarTags:
+    - verb
+- id: english-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: connectors
+  cardType: recognition
+  prompt: also
+  answer: "too"
+  explanation: Also goes before the main verb. Too goes at the end.
+  lemma: also
+  target: also
+  sentence: She sings, and she also dances.
+  sentenceTranslation: She does both things.
+  acceptedAnswers:
+    [
+      "too.",
+      "in addition",
+      "in addition.",
+      "as well",
+      "as well.",
+      "too, in addition",
+      "too, in addition.",
+      "too in addition",
+      "too in addition.",
+    ]
+  grammarTags:
+    - adverb
+- id: english-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: shopping
+  cardType: recognition
+  prompt: the card
+  answer: "a payment card"
+  acceptedAnswers:
+    [
+      "a payment card.",
+      "payment card",
+      "payment card.",
+      "a credit card",
+      "a credit card.",
+      "credit card",
+      "credit card.",
+      "a debit card",
+      "a debit card.",
+      "debit card",
+      "debit card.",
+      "the plastic thing you use to pay",
+      "the plastic thing you use to pay.",
+    ]
+  hint: "(paying at a store)"
+  explanation: Short for credit card or debit card.
+  lemma: card
+  target: The card
+  sentence: The card doesn't work.
+  sentenceTranslation: My bank card is not working.
+  grammarTags:
+    - noun
+- id: english-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: work-study
+  cardType: cloze
+  prompt: I don't know ___.
+  answer: the answer
+  explanation: The w is silent.
+  lemma: answer
+  target: the answer
+  sentence: I don't know the answer.
+  sentenceTranslation: I cannot tell you what is correct.
+  hint: (what you say after a question, the a...)
+  grammarTags:
+    - noun
+- id: english-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: greetings
+  cardType: recognition
+  prompt: parents
+  answer: "mother and father"
+  acceptedAnswers:
+    [
+      "mother and father.",
+      "mom and dad",
+      "mom and dad.",
+      "mum and dad",
+      "mum and dad.",
+      "your mother and father",
+      "your mother and father.",
+    ]
+  explanation: It means only these two people, not all your family.
+  lemma: parents
+  target: parents
+  sentence: My parents live in Mexico.
+  sentenceTranslation: Mom and Dad have a home in Mexico.
+  grammarTags:
+    - noun
+    - no-article
+    - plural
+- id: english-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: shopping
+  cardType: cloze
+  prompt: I need ___ shoes for work.
+  answer: black
+  explanation: The opposite is white.
+  lemma: black
+  target: black
+  sentence: I need black shoes for work.
+  sentenceTranslation: My work shoes must be very dark.
+  hint: (the darkest color, b...)
+  grammarTags:
+    - adjective
+- id: english-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: work-study
+  cardType: recognition
+  prompt: speak
+  answer: "to talk"
+  acceptedAnswers:
+    [
+      "to talk.",
+      "talk",
+      "talk.",
+      "to say something",
+      "to say something.",
+      "say something",
+      "say something.",
+      "to say words in a language",
+      "to say words in a language.",
+      "say words in a language",
+      "say words in a language.",
+    ]
+  explanation: The past form is spoke.
+  lemma: speak
+  target: speak
+  sentence: Do you speak English?
+  sentenceTranslation: Can you talk in English?
+  grammarTags:
+    - verb
+- id: english-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: health-help
+  cardType: recognition
+  prompt: cold
+  answer: "a common illness"
+  acceptedAnswers:
+    [
+      "a common illness.",
+      "common illness",
+      "common illness.",
+      "a respiratory infection",
+      "a respiratory infection.",
+      "respiratory infection",
+      "respiratory infection.",
+      "an illness with a runny nose",
+      "an illness with a runny nose.",
+      "a common sickness with a runny nose",
+      "a common sickness with a runny nose.",
+    ]
+  explanation: Say have or catch a cold.
+  lemma: cold
+  target: cold
+  sentence: I have a cold.
+  sentenceTranslation: I am a little sick, and my nose is wet.
+  hint: (sickness)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: time-numbers
+  cardType: cloze
+  prompt: The bus is ten minutes ___.
+  answer: late
+  explanation: The opposite is early.
+  lemma: late
+  target: late
+  sentence: The bus is ten minutes late.
+  sentenceTranslation: The bus should have come ten minutes ago.
+  hint: (after the correct time, l...)
+  grammarTags:
+    - adjective
+- id: english-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: food-dining
+  cardType: recognition
+  prompt: hot
+  answer: "very warm"
+  acceptedAnswers:
+    [
+      "very warm.",
+      "high in temperature",
+      "high in temperature.",
+      "having a high temperature",
+      "having a high temperature.",
+    ]
+  explanation: For food, it can also mean spicy.
+  lemma: hot
+  target: hot
+  sentence: Be careful, the plate is hot.
+  sentenceTranslation: Do not touch the plate.
+  grammarTags:
+    - adjective
+- id: english-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: daily-routine
+  cardType: recognition
+  prompt: the sun
+  answer: "the star that lights Earth"
+  acceptedAnswers:
+    [
+      "the star that lights Earth.",
+      "our star",
+      "our star.",
+      "the bright star we see in the day",
+      "the bright star we see in the day.",
+    ]
+  explanation: It sounds the same as son.
+  lemma: sun
+  target: The sun
+  sentence: The sun is very strong today.
+  sentenceTranslation: It is hot and bright outside.
+  grammarTags:
+    - noun
+- id: english-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: travel
+  cardType: cloze
+  prompt: My hotel is ___ the beach.
+  answer: near
+  explanation: No to after it. Say near the park.
+  lemma: near
+  target: near
+  sentence: My hotel is near the beach.
+  sentenceTranslation: I can walk from my hotel to the sea.
+  hint: (not far from, n...)
+  grammarTags:
+    - preposition
+- id: english-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: greetings
+  cardType: recognition
+  prompt: married
+  answer: "having a spouse"
+  acceptedAnswers: ["having a spouse.", "having a husband or wife", "having a husband or wife."]
+  explanation: Say married to, not married with.
+  lemma: married
+  target: married
+  sentence: My brother is married.
+  sentenceTranslation: My brother has a wife.
+  grammarTags:
+    - adjective
+- id: english-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: work-study
+  cardType: recognition
+  prompt: the student
+  answer: "a learner"
+  acceptedAnswers:
+    [
+      "a learner.",
+      "learner",
+      "learner.",
+      "a pupil",
+      "a pupil.",
+      "pupil",
+      "pupil.",
+      "a person who learns at a school",
+      "a person who learns at a school.",
+    ]
+  explanation: Americans use it for children and adults.
+  lemma: student
+  target: The student
+  sentence: The student has a question.
+  sentenceTranslation: A person in the class wants to ask something.
+  grammarTags:
+    - noun
+- id: english-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: connectors
+  cardType: production
+  prompt: It is possible, but you are not sure. Say one word.
+  answer: maybe
+  explanation: It usually starts the sentence.
+  lemma: maybe
+  target: Maybe
+  sentence: Maybe she is at home.
+  sentenceTranslation: It is possible that she is in her house.
+  acceptedAnswers:
+    - perhaps
+  hint: (m...)
+  grammarTags:
+    - adverb
+- id: english-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: greetings
+  cardType: recognition
+  prompt: the baby
+  answer: "an infant"
+  acceptedAnswers:
+    [
+      "an infant.",
+      "infant",
+      "infant.",
+      "a very young child",
+      "a very young child.",
+      "a very young child who cannot walk yet",
+      "a very young child who cannot walk yet.",
+      "a very young child who can't walk yet",
+      "a very young child who can't walk yet.",
+      "a very young child who can’t walk yet",
+      "a very young child who can’t walk yet.",
+    ]
+  explanation: The plural is babies.
+  lemma: baby
+  target: The baby
+  sentence: The baby is sleeping now.
+  sentenceTranslation: Please be quiet, the little one is in bed.
+  grammarTags:
+    - noun
+- id: english-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: time-numbers
+  cardType: recognition
+  prompt: half
+  answer: "50 percent"
+  acceptedAnswers:
+    [
+      "50 percent.",
+      "50%",
+      "50%.",
+      "one out of two equal parts",
+      "one out of two equal parts.",
+      "one of two equal parts",
+      "one of two equal parts.",
+    ]
+  explanation: The l is silent.
+  lemma: half
+  target: half
+  sentence: You can have half of my sandwich.
+  sentenceTranslation: I will cut my sandwich in two and share it.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: health-help
+  cardType: production
+  prompt: Stay in a place until something happens
+  answer: wait
+  explanation: Use for before the person or thing.
+  lemma: wait
+  target: wait
+  sentence: Please wait for me.
+  sentenceTranslation: Do not go before I come.
+  acceptedAnswers:
+    - to wait
+  hint: (w...)
+  grammarTags:
+    - verb
+- id: english-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: greetings
+  cardType: recognition
+  prompt: the friend
+  answer: "a pal"
+  acceptedAnswers:
+    [
+      "a pal.",
+      "pal",
+      "pal.",
+      "a buddy",
+      "a buddy.",
+      "buddy",
+      "buddy.",
+      "someone you like",
+      "someone you like.",
+      "a person you like and know well",
+      "a person you like and know well.",
+    ]
+  explanation: The i is silent, so it sounds like frend.
+  lemma: friend
+  target: The friend
+  sentence: The friend on my left is Leo.
+  sentenceTranslation: Leo is next to me, and I know him well.
+  grammarTags:
+    - noun
+- id: english-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: time-numbers
+  cardType: production
+  prompt: The number of fingers on one hand
+  answer: five
+  explanation: The number fifteen changes the sound to fif.
+  lemma: five
+  target: five
+  sentence: We have five minutes to eat.
+  sentenceTranslation: There is very little time for our meal.
+  acceptedAnswers:
+    - "5"
+  hint: (f...)
+  grammarTags:
+    - number
+- id: english-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: opinions
+  cardType: recognition
+  prompt: agree
+  answer: "to share an opinion"
+  acceptedAnswers:
+    [
+      "to share an opinion.",
+      "share an opinion",
+      "share an opinion.",
+      "to think the same",
+      "to think the same.",
+      "think the same",
+      "think the same.",
+      "to have the same opinion as someone else",
+      "to have the same opinion as someone else.",
+      "have the same opinion as someone else",
+      "have the same opinion as someone else.",
+    ]
+  explanation: Say I agree, not I am agree.
+  lemma: agree
+  target: agree
+  sentence: I agree with you.
+  sentenceTranslation: I think the same thing as you.
+  grammarTags:
+    - verb
+- id: english-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: travel
+  cardType: cloze
+  prompt: We can ___ to the park.
+  answer: walk
+  explanation: The l is silent.
+  lemma: walk
+  target: walk
+  sentence: We can walk to the park.
+  sentenceTranslation: We do not need a car to get there.
+  hint: (go on foot, w...)
+  grammarTags:
+    - verb
+- id: english-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: food-dining
+  cardType: recognition
+  prompt: the coffee
+  answer: "a caffeinated drink"
+  acceptedAnswers:
+    [
+      "a caffeinated drink.",
+      "caffeinated drink",
+      "caffeinated drink.",
+      "a drink made from roasted beans",
+      "a drink made from roasted beans.",
+      "a hot brown drink that helps you wake up",
+      "a hot brown drink that helps you wake up.",
+    ]
+  explanation: You can order a coffee, meaning one cup.
+  lemma: coffee
+  target: The coffee
+  sentence: The coffee is too hot.
+  sentenceTranslation: I cannot drink it yet.
+  grammarTags:
+    - noun
+- id: english-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: opinions
+  cardType: production
+  prompt: Having great value or meaning a lot
+  answer: important
+  explanation: Use an before it.
+  lemma: important
+  target: important
+  sentence: This meeting is very important.
+  sentenceTranslation: This meeting matters a lot.
+  hint: (i...)
+  grammarTags:
+    - adjective
+- id: english-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: travel
+  cardType: production
+  prompt: France, Japan or Mexico, for example
+  answer: country
+  explanation: The country can also mean land outside the city.
+  lemma: country
+  target: country
+  sentence: Canada is a big country.
+  sentenceTranslation: Canada has a lot of land.
+  acceptedAnswers:
+    - nation
+    - the country
+  hint: (c...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: time-numbers
+  cardType: recognition
+  prompt: weekend
+  answer: "the end of the week"
+  acceptedAnswers: ["the end of the week.", "Saturday and Sunday", "Saturday and Sunday."]
+  explanation: Americans say on the weekend, not at.
+  lemma: weekend
+  target: weekend
+  sentence: What are you doing this weekend?
+  sentenceTranslation: Tell me your plans for Saturday and Sunday.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: shopping
+  cardType: production
+  prompt: Not large
+  answer: small
+  explanation: Little is close in meaning but sounds more personal.
+  lemma: small
+  target: small
+  sentence: I want a small coffee, please.
+  sentenceTranslation: Give me a little cup of coffee.
+  acceptedAnswers:
+    - little
+  hint: (s...)
+  grammarTags:
+    - adjective
+- id: english-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: food-dining
+  cardType: cloze
+  prompt: I would like a ___ of tea.
+  answer: cup
+  explanation: A cold drink comes in a glass.
+  lemma: cup
+  target: cup
+  sentence: I would like a cup of tea.
+  sentenceTranslation: Please give me some hot tea.
+  hint: (you drink coffee from it, c...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: health-help
+  cardType: recognition
+  prompt: hurt
+  answer: "to cause pain"
+  acceptedAnswers:
+    [
+      "to cause pain.",
+      "cause pain",
+      "cause pain.",
+      "to feel pain",
+      "to feel pain.",
+      "feel pain",
+      "feel pain.",
+      "to ache",
+      "to ache.",
+      "ache",
+      "ache.",
+      "to cause or feel pain",
+      "to cause or feel pain.",
+      "cause or feel pain",
+      "cause or feel pain.",
+    ]
+  explanation: The past form is also hurt.
+  lemma: hurt
+  target: hurt
+  sentence: My feet really hurt.
+  sentenceTranslation: I have a lot of pain in my feet.
+  grammarTags:
+    - verb
+- id: english-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: travel
+  cardType: cloze
+  prompt: ___ is quiet at night.
+  answer: The street
+  explanation: Use on with it, as in on my street.
+  lemma: street
+  target: The street
+  sentence: The street is quiet at night.
+  sentenceTranslation: There is no noise outside after dark.
+  hint: (a road in a city with houses or stores, the s...)
+  grammarTags:
+    - noun
+- id: english-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: daily-routine
+  cardType: recognition
+  prompt: the weather
+  answer: "conditions outside"
+  acceptedAnswers:
+    [
+      "conditions outside.",
+      "atmospheric conditions",
+      "atmospheric conditions.",
+      "sun, rain, wind or snow outside",
+      "sun, rain, wind or snow outside.",
+      "sun rain wind or snow outside",
+      "sun rain wind or snow outside.",
+    ]
+  explanation: Ask how's the weather, with no a.
+  lemma: weather
+  target: The weather
+  sentence: The weather is nice today.
+  sentenceTranslation: It is sunny and warm outside.
+  grammarTags:
+    - noun
+- id: english-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: work-study
+  cardType: cloze
+  prompt: Do you have some ___?
+  answer: paper
+  explanation: A sheet of it is one piece.
+  lemma: paper
+  target: paper
+  sentence: Do you have some paper?
+  sentenceTranslation: I need something to write on.
+  hint: (you write or print on it, p...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: shopping
+  cardType: cloze
+  prompt: Do you have a bigger ___?
+  answer: size
+  explanation: Clothes use small, medium and large.
+  lemma: size
+  target: size
+  sentence: Do you have a bigger size?
+  sentenceTranslation: This is too small for me.
+  hint: (how big something is, s...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: health-help
+  cardType: recognition
+  prompt: the doctor
+  answer: "a physician"
+  acceptedAnswers:
+    [
+      "a physician.",
+      "physician",
+      "physician.",
+      "a medical professional",
+      "a medical professional.",
+      "medical professional",
+      "medical professional.",
+      "a person who helps sick people",
+      "a person who helps sick people.",
+    ]
+  explanation: Say Doctor Lee when you talk to one.
+  lemma: doctor
+  target: The doctor
+  sentence: The doctor can see you now.
+  sentenceTranslation: It is your turn at the clinic.
+  grammarTags:
+    - noun
+- id: english-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: travel
+  cardType: recognition
+  prompt: the trip
+  answer: "a journey"
+  acceptedAnswers:
+    [
+      "a journey.",
+      "journey",
+      "journey.",
+      "an excursion",
+      "an excursion.",
+      "excursion",
+      "excursion.",
+      "a journey to a place and back",
+      "a journey to a place and back.",
+    ]
+  explanation: Say go on a trip or take a trip.
+  lemma: trip
+  target: The trip
+  sentence: The trip was long but fun.
+  sentenceTranslation: We traveled for many hours and enjoyed it.
+  grammarTags:
+    - noun
+- id: english-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: daily-routine
+  cardType: production
+  prompt: Songs and sounds that people play
+  answer: the music
+  explanation: It has no plural. Say some music, not a music.
+  lemma: music
+  target: The music
+  sentence: The music is too loud.
+  sentenceTranslation: Please make the songs quieter.
+  acceptedAnswers:
+    - music
+  hint: (the m...)
+  grammarTags:
+    - noun
+- id: english-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: food-dining
+  cardType: recognition
+  prompt: the apple
+  answer: "a round fruit"
+  acceptedAnswers:
+    [
+      "a round fruit.",
+      "round fruit",
+      "round fruit.",
+      "a red or green fruit",
+      "a red or green fruit.",
+      "a round red or green fruit",
+      "a round red or green fruit.",
+    ]
+  explanation: Use an before it because of the vowel sound.
+  lemma: apple
+  target: The apple
+  sentence: The apple is red and sweet.
+  sentenceTranslation: This round fruit tastes nice.
+  grammarTags:
+    - noun
+- id: english-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: greetings
+  cardType: cloze
+  prompt: ___ is holding her baby.
+  answer: The mother
+  explanation: Children usually say mom.
+  lemma: mother
+  target: The mother
+  sentence: The mother is holding her baby.
+  sentenceTranslation: A woman has her child in her arms.
+  hint: (a woman who has a child, the m...)
+  grammarTags:
+    - noun
+- id: english-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: work-study
+  cardType: cloze
+  prompt: Please ___ your name here.
+  answer: write
+  explanation: The w is silent. The past form is wrote.
+  lemma: write
+  target: write
+  sentence: Please write your name here.
+  sentenceTranslation: Put your name on this line.
+  hint: (put words on paper, w...)
+  grammarTags:
+    - verb
+- id: english-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: opinions
+  cardType: production
+  prompt: Very nice to look at
+  answer: beautiful
+  explanation: Use it for places, women, music and days.
+  lemma: beautiful
+  target: beautiful
+  sentence: What a beautiful day!
+  sentenceTranslation: The day is very nice.
+  hint: (b...)
+  grammarTags:
+    - adjective
+- id: english-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: food-dining
+  cardType: recognition
+  prompt: eat
+  answer: "to have food"
+  acceptedAnswers:
+    [
+      "to have food.",
+      "have food",
+      "have food.",
+      "to consume food",
+      "to consume food.",
+      "consume food",
+      "consume food.",
+      "to put food in your mouth and swallow it",
+      "to put food in your mouth and swallow it.",
+      "put food in your mouth and swallow it",
+      "put food in your mouth and swallow it.",
+    ]
+  explanation: The past form is ate.
+  lemma: eat
+  target: eat
+  sentence: We eat at seven o'clock.
+  sentenceTranslation: Seven is the time of our meal.
+  grammarTags:
+    - verb
+- id: english-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: health-help
+  cardType: production
+  prompt: You see with these two parts of your face
+  answer: eyes
+  explanation: One is an eye. It sounds the same as I.
+  lemma: eyes
+  target: eyes
+  sentence: She has green eyes.
+  sentenceTranslation: The color of her eyes is green.
+  hint: (e...)
+  grammarTags:
+    - noun
+    - no-article
+    - plural
+- id: english-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: shopping
+  cardType: recognition
+  prompt: the bag
+  answer: "a container for carrying things"
+  acceptedAnswers:
+    [
+      "a container for carrying things.",
+      "a sack",
+      "a sack.",
+      "sack",
+      "sack.",
+      "something you carry things in",
+      "something you carry things in.",
+    ]
+  explanation: At the store, say do you want a bag.
+  lemma: bag
+  target: The bag
+  sentence: The bag is very heavy.
+  sentenceTranslation: It has too many things inside.
+  grammarTags:
+    - noun
+- id: english-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: travel
+  cardType: recognition
+  prompt: the airport
+  answer: "where planes land"
+  acceptedAnswers:
+    [
+      "where planes land.",
+      "where planes take off and land",
+      "where planes take off and land.",
+      "the place where planes land",
+      "the place where planes land.",
+    ]
+  explanation: Say at it when you are waiting there.
+  lemma: airport
+  target: The airport
+  sentence: The airport is far from here.
+  sentenceTranslation: It takes a long time to get to the planes.
+  grammarTags:
+    - noun
+- id: english-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: greetings
+  cardType: production
+  prompt: The woman a man is married to
+  answer: wife
+  explanation: The plural is wives.
+  lemma: wife
+  target: wife
+  sentence: My wife works at a hospital.
+  sentenceTranslation: I am married to a woman who has a hospital job.
+  acceptedAnswers:
+    - the wife
+  hint: (w...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: shopping
+  cardType: cloze
+  prompt: Do you take ___?
+  answer: cash
+  explanation: Some places say card only.
+  lemma: cash
+  target: cash
+  sentence: Do you take cash?
+  sentenceTranslation: Is it okay to give you paper money?
+  hint: (coins and paper money, c...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: time-numbers
+  cardType: cloze
+  prompt: I was at home ___.
+  answer: yesterday
+  explanation: Use the past tense with it.
+  lemma: yesterday
+  target: yesterday
+  sentence: I was at home yesterday.
+  sentenceTranslation: I stayed at home the day before today.
+  hint: (the day before today, y...)
+  grammarTags:
+    - adverb
+- id: english-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: daily-routine
+  cardType: recognition
+  prompt: the table
+  answer: "a flat surface with legs"
+  acceptedAnswers:
+    [
+      "a flat surface with legs.",
+      "a piece of furniture with a flat top",
+      "a piece of furniture with a flat top.",
+      "furniture with a flat top and legs",
+      "furniture with a flat top and legs.",
+    ]
+  explanation: Set it means put plates and forks on it.
+  lemma: table
+  target: the table
+  sentence: Put the plates on the table.
+  sentenceTranslation: Place the plates where we eat.
+  grammarTags:
+    - noun
+- id: english-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: travel
+  cardType: recognition
+  prompt: the bus
+  answer: "a large passenger vehicle"
+  acceptedAnswers:
+    [
+      "a large passenger vehicle.",
+      "a vehicle for many passengers",
+      "a vehicle for many passengers.",
+      "a big vehicle that carries many people in a city",
+      "a big vehicle that carries many people in a city.",
+    ]
+  explanation: Get on it and get off it.
+  lemma: bus
+  target: The bus
+  sentence: The bus is late again.
+  sentenceTranslation: It did not come on time.
+  grammarTags:
+    - noun
+- id: english-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: opinions
+  cardType: cloze
+  prompt: Blue is my ___ color.
+  answer: favorite
+  explanation: American spelling has no u in this word.
+  lemma: favorite
+  target: favorite
+  sentence: Blue is my favorite color.
+  sentenceTranslation: I like blue more than all other colors.
+  hint: (the one you like best, f...)
+  grammarTags:
+    - adjective
+- id: english-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: food-dining
+  cardType: recognition
+  prompt: the sugar
+  answer: "a sweetener"
+  acceptedAnswers:
+    [
+      "a sweetener.",
+      "sweetener",
+      "sweetener.",
+      "sweet crystals",
+      "sweet crystals.",
+      "the sweet white food you put in coffee",
+      "the sweet white food you put in coffee.",
+    ]
+  explanation: It starts with a sh sound.
+  lemma: sugar
+  target: The sugar
+  sentence: The sugar is on the table.
+  sentenceTranslation: The sweet white food is there for your coffee.
+  grammarTags:
+    - noun
+- id: english-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: travel
+  cardType: cloze
+  prompt: ___ is full of people.
+  answer: The beach
+  explanation: Say it with a long e.
+  lemma: beach
+  target: The beach
+  sentence: The beach is full of people.
+  sentenceTranslation: A lot of people are on the sand by the sea.
+  hint: (the sand next to the sea, the b...)
+  grammarTags:
+    - noun
+- id: english-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: work-study
+  cardType: production
+  prompt: Spend time with books before a test
+  answer: study
+  explanation: With he or she, change y to ies.
+  lemma: study
+  target: study
+  sentence: I study in the library.
+  sentenceTranslation: I go to a quiet place to learn.
+  acceptedAnswers:
+    - to study
+  hint: (s...)
+  grammarTags:
+    - verb
+- id: english-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: time-numbers
+  cardType: production
+  prompt: 60 minutes
+  answer: hour
+  explanation: The h is silent, so say an hour.
+  lemma: hour
+  target: hour
+  sentence: The trip takes one hour.
+  sentenceTranslation: You get there in 60 minutes.
+  acceptedAnswers:
+    - the hour
+  hint: (h...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: food-dining
+  cardType: cloze
+  prompt: I ___ milk every day.
+  answer: drink
+  explanation: The past form is drank.
+  lemma: drink
+  target: drink
+  sentence: I drink milk every day.
+  sentenceTranslation: I have a glass of milk each day.
+  hint: (have water, juice or milk, d...)
+  grammarTags:
+    - verb
+- id: english-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: shopping
+  cardType: cloze
+  prompt: These shoes ___ forty dollars.
+  answer: cost
+  explanation: The past form is also cost.
+  lemma: cost
+  target: cost
+  sentence: These shoes cost forty dollars.
+  sentenceTranslation: You must pay forty dollars for these shoes.
+  hint: (have a price of, c...)
+  grammarTags:
+    - verb
+- id: english-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: time-numbers
+  cardType: production
+  prompt: One of twelve parts of a year
+  answer: month
+  explanation: Say in with it, as in in May.
+  lemma: month
+  target: month
+  sentence: My birthday is this month.
+  sentenceTranslation: I turn a year older in these four weeks.
+  acceptedAnswers:
+    - the month
+  hint: (m...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: daily-routine
+  cardType: production
+  prompt: Use your ears to pay attention
+  answer: listen
+  explanation: Use to after it. The t is silent.
+  lemma: listen
+  target: listen
+  sentence: I listen to music at night.
+  sentenceTranslation: I play songs in the evening.
+  acceptedAnswers:
+    - to listen
+  hint: (l...)
+  grammarTags:
+    - verb
+- id: english-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: health-help
+  cardType: cloze
+  prompt: I have a ___ in my leg.
+  answer: pain
+  explanation: It sounds the same as pane.
+  lemma: pain
+  target: pain
+  sentence: I have a pain in my leg.
+  sentenceTranslation: My leg hurts.
+  hint: (a bad feeling in your body, p...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: food-dining
+  cardType: recognition
+  prompt: meat
+  answer: "animal flesh"
+  acceptedAnswers:
+    [
+      "animal flesh.",
+      "flesh used as food",
+      "flesh used as food.",
+      "food that comes from animals",
+      "food that comes from animals.",
+    ]
+  explanation: It sounds exactly like meet.
+  lemma: meat
+  target: meat
+  sentence: I don't eat meat.
+  sentenceTranslation: I do not have beef, pork or chicken.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: travel
+  cardType: recognition
+  prompt: the map
+  answer: "a drawing of an area"
+  acceptedAnswers:
+    [
+      "a drawing of an area.",
+      "a diagram of a place",
+      "a diagram of a place.",
+      "a picture that shows streets and places",
+      "a picture that shows streets and places.",
+    ]
+  explanation: Say on it, not in it.
+  lemma: map
+  target: the map
+  sentence: Look at the map on your phone.
+  sentenceTranslation: Your phone can show you where to go.
+  grammarTags:
+    - noun
+- id: english-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: work-study
+  cardType: cloze
+  prompt: ___ is very kind.
+  answer: The teacher
+  explanation: Say Mr. or Ms. and the last name to one in the United States.
+  lemma: teacher
+  target: The teacher
+  sentence: The teacher is very kind.
+  sentenceTranslation: She is good to her students.
+  hint: (a person who helps students learn, the t...)
+  grammarTags:
+    - noun
+- id: english-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: shopping
+  cardType: cloze
+  prompt: They ___ fresh fruit here.
+  answer: sell
+  explanation: The past form is sold.
+  lemma: sell
+  target: sell
+  sentence: They sell fresh fruit here.
+  sentenceTranslation: You can buy good fruit in this place.
+  hint: (give something for money, s...)
+  grammarTags:
+    - verb
+- id: english-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: daily-routine
+  cardType: recognition
+  prompt: the key
+  answer: "something that opens a lock"
+  acceptedAnswers:
+    [
+      "something that opens a lock.",
+      "a tool for opening a lock",
+      "a tool for opening a lock.",
+      "a small metal thing that opens a lock",
+      "a small metal thing that opens a lock.",
+    ]
+  explanation: Say key to the door, not key of the door.
+  lemma: key
+  target: The key
+  sentence: The key is under the mat.
+  sentenceTranslation: You can open the lock with what is under the mat.
+  grammarTags:
+    - noun
+- id: english-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: work-study
+  cardType: production
+  prompt: You read its pages
+  answer: the book
+  explanation: As a verb, it means reserve.
+  lemma: book
+  target: The book
+  sentence: The book is on my desk.
+  sentenceTranslation: You can find my reading there.
+  acceptedAnswers:
+    - book
+    - a book
+  hint: (the b...)
+  grammarTags:
+    - noun
+- id: english-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: time-numbers
+  cardType: production
+  prompt: The number after nine
+  answer: ten
+  explanation: Count by tens like ten, twenty, thirty.
+  lemma: ten
+  target: ten
+  sentence: The baby is ten months old.
+  sentenceTranslation: The baby was born less than one year ago.
+  acceptedAnswers:
+    - "10"
+  hint: (t...)
+  grammarTags:
+    - number
+- id: english-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: health-help
+  cardType: cloze
+  prompt: I am ___ and can't work today.
+  answer: sick
+  explanation: Americans say sick, and the British say ill.
+  lemma: sick
+  target: sick
+  sentence: I am sick and can't work today.
+  sentenceTranslation: I do not feel well, so I will stay home.
+  acceptedAnswers:
+    - ill
+  hint: (not well, s...)
+  grammarTags:
+    - adjective
+- id: english-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: food-dining
+  cardType: recognition
+  prompt: breakfast
+  answer: "a morning meal"
+  acceptedAnswers:
+    [
+      "a morning meal.",
+      "morning meal",
+      "morning meal.",
+      "the first meal",
+      "the first meal.",
+      "first meal",
+      "first meal.",
+      "the first meal of the day",
+      "the first meal of the day.",
+    ]
+  explanation: Use have or eat, with no the.
+  lemma: breakfast
+  target: breakfast
+  sentence: I have eggs for breakfast.
+  sentenceTranslation: I eat eggs in the morning.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: opinions
+  cardType: production
+  prompt: Not easy, a longer word than hard
+  answer: difficult
+  explanation: Hard is shorter and more common in speech.
+  lemma: difficult
+  target: difficult
+  sentence: English is not difficult.
+  sentenceTranslation: English is not hard to learn.
+  hint: (d...)
+  grammarTags:
+    - adjective
+- id: english-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: time-numbers
+  cardType: production
+  prompt: The day after this one
+  answer: tomorrow
+  explanation: One m and two r's.
+  lemma: tomorrow
+  target: tomorrow
+  sentence: I will call you tomorrow.
+  sentenceTranslation: I will call you the day after today.
+  hint: (t...)
+  grammarTags:
+    - adverb
+- id: english-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: food-dining
+  cardType: cloze
+  prompt: The soup is ___ now.
+  answer: cold
+  explanation: A cold is also a common sickness.
+  lemma: cold
+  target: cold
+  sentence: The soup is cold now.
+  sentenceTranslation: The soup is not warm anymore.
+  hint: (having a low temperature, c...)
+  grammarTags:
+    - adjective
+- id: english-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: daily-routine
+  cardType: cloze
+  prompt: Please open ___.
+  answer: the window
+  explanation: Americans often sit by it on a plane.
+  lemma: window
+  target: the window
+  sentence: Please open the window.
+  sentenceTranslation: Let some air into the room.
+  hint: (glass part of a wall, the w...)
+  grammarTags:
+    - noun
+- id: english-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: shopping
+  cardType: recognition
+  prompt: cheap
+  answer: "inexpensive"
+  explanation: It can also mean low quality.
+  lemma: cheap
+  target: cheap
+  sentence: This shirt is really cheap.
+  sentenceTranslation: I do not need much money for this shirt.
+  acceptedAnswers:
+    [
+      "inexpensive.",
+      "low-priced",
+      "low-priced.",
+      "not expensive",
+      "not expensive.",
+      "not costing much money",
+      "not costing much money.",
+    ]
+  grammarTags:
+    - adjective
+- id: english-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: food-dining
+  cardType: recognition
+  prompt: the fruit
+  answer: "edible plant produce"
+  acceptedAnswers:
+    [
+      "edible plant produce.",
+      "apples and bananas",
+      "apples and bananas.",
+      "sweet food from trees and plants, such as bananas",
+      "sweet food from trees and plants, such as bananas.",
+      "sweet food from trees and plants such as bananas",
+      "sweet food from trees and plants such as bananas.",
+    ]
+  explanation: Usually has no s, even for many pieces.
+  lemma: fruit
+  target: The fruit
+  sentence: The fruit at this store is cheap.
+  sentenceTranslation: Apples and bananas do not cost much here.
+  grammarTags:
+    - noun
+- id: english-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: production
+  prompt: The furniture you sleep on
+  answer: the bed
+  explanation: Say in bed when you are sleeping.
+  lemma: bed
+  target: The bed
+  sentence: The bed is soft and warm.
+  sentenceTranslation: I sleep well on it.
+  acceptedAnswers:
+    - bed
+    - a bed
+  hint: (the b...)
+  grammarTags:
+    - noun
+- id: english-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: time-numbers
+  cardType: production
+  prompt: 60 seconds
+  answer: minute
+  explanation: The second part sounds like it.
+  lemma: minute
+  target: minute
+  sentence: Please wait a minute.
+  sentenceTranslation: Stay here for a short time.
+  acceptedAnswers:
+    - the minute
+    - a minute
+  hint: (m...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: food-dining
+  cardType: recognition
+  prompt: the rice
+  answer: "a grain"
+  acceptedAnswers:
+    [
+      "a grain.",
+      "grain",
+      "grain.",
+      "a cereal grain",
+      "a cereal grain.",
+      "cereal grain",
+      "cereal grain.",
+      "small white grains that people cook and eat",
+      "small white grains that people cook and eat.",
+    ]
+  explanation: It has no plural.
+  lemma: rice
+  target: The rice
+  sentence: The rice is almost ready.
+  sentenceTranslation: The white grains need a little more cooking.
+  grammarTags:
+    - noun
+- id: english-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: shopping
+  cardType: recognition
+  prompt: the shoes
+  answer: "footwear"
+  acceptedAnswers:
+    [
+      "footwear.",
+      "things you wear on your feet",
+      "things you wear on your feet.",
+      "things you wear on your feet to walk outside",
+      "things you wear on your feet to walk outside.",
+    ]
+  explanation: One is a shoe. Say a pair of for two.
+  lemma: shoes
+  target: The shoes
+  sentence: The shoes are under the bed.
+  sentenceTranslation: You will find them there for your feet.
+  grammarTags:
+    - noun
+    - plural
+- id: english-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: greetings
+  cardType: cloze
+  prompt: ___ plays with his son.
+  answer: The father
+  explanation: Children usually say dad.
+  lemma: father
+  target: The father
+  sentence: The father plays with his son.
+  sentenceTranslation: A man and his boy are playing.
+  hint: (a man who has a child, the f...)
+  grammarTags:
+    - noun
+- id: english-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: opinions
+  cardType: production
+  prompt: The opposite of boring
+  answer: interesting
+  explanation: Use an before it because it starts with a vowel sound.
+  lemma: interesting
+  target: interesting
+  sentence: This is an interesting book.
+  sentenceTranslation: I want to read more of this book.
+  hint: (i...)
+  grammarTags:
+    - adjective
+- id: english-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: food-dining
+  cardType: recognition
+  prompt: the bread
+  answer: "a baked food made from flour"
+  acceptedAnswers:
+    [
+      "a baked food made from flour.",
+      "a food made from dough",
+      "a food made from dough.",
+      "a food made from flour, used for sandwiches",
+      "a food made from flour, used for sandwiches.",
+      "a food made from flour used for sandwiches",
+      "a food made from flour used for sandwiches.",
+    ]
+  explanation: Count it with a piece of or a loaf of.
+  lemma: bread
+  target: The bread
+  sentence: The bread is fresh today.
+  sentenceTranslation: They made it this morning.
+  grammarTags:
+    - noun
+- id: english-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ is ringing.
+  answer: The phone
+  explanation: In daily speech it means a cell phone.
+  lemma: phone
+  target: The phone
+  sentence: The phone is ringing.
+  sentenceTranslation: Someone is calling us.
+  hint: (you use it to call people, the p...)
+  grammarTags:
+    - noun
+- id: english-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: shopping
+  cardType: production
+  prompt: The color of the sky on a clear day
+  answer: blue
+  explanation: It sounds the same as blew.
+  lemma: blue
+  target: blue
+  sentence: He is wearing blue pants.
+  sentenceTranslation: His pants have the color of the sky.
+  hint: (b...)
+  grammarTags:
+    - adjective
+- id: english-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: food-dining
+  cardType: production
+  prompt: The big meal you eat in the evening
+  answer: dinner
+  explanation: Some families say supper.
+  lemma: dinner
+  target: dinner
+  sentence: What do you want for dinner?
+  sentenceTranslation: Choose the food for this evening.
+  acceptedAnswers:
+    - supper
+    - the dinner
+  hint: (d...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ stopped an hour ago.
+  answer: The rain
+  explanation: As a verb, say it's raining.
+  lemma: rain
+  target: The rain
+  sentence: The rain stopped an hour ago.
+  sentenceTranslation: It has been dry outside for one hour.
+  hint: (water that falls from the sky, the r...)
+  grammarTags:
+    - noun
+- id: english-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: travel
+  cardType: production
+  prompt: It carries people and moves on rails
+  answer: the train
+  explanation: Say take it, not make it, when you travel.
+  lemma: train
+  target: The train
+  sentence: The train leaves at nine.
+  sentenceTranslation: It goes from the station at nine.
+  acceptedAnswers:
+    - train
+    - a train
+  hint: (the t...)
+  grammarTags:
+    - noun
+- id: english-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: work-study
+  cardType: production
+  prompt: A machine with a screen and a keyboard
+  answer: the computer
+  explanation: One you can carry is a laptop.
+  lemma: computer
+  target: The computer
+  sentence: The computer is very slow.
+  sentenceTranslation: This machine takes a long time to work.
+  acceptedAnswers:
+    - computer
+    - a computer
+  hint: (the c...)
+  grammarTags:
+    - noun
+- id: english-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ opens at five.
+  answer: The restaurant
+  explanation: Many people say it with two parts, res-trahnt.
+  lemma: restaurant
+  target: The restaurant
+  sentence: The restaurant opens at five.
+  sentenceTranslation: You can go there to eat after five.
+  hint: (a place where you pay to eat, the r...)
+  grammarTags:
+    - noun
+- id: english-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: health-help
+  cardType: recognition
+  prompt: tired
+  answer: "sleepy"
+  explanation: Use be with it, or feel.
+  lemma: tired
+  target: tired
+  sentence: I am tired after work.
+  sentenceTranslation: I need rest when my job is done.
+  acceptedAnswers:
+    [
+      "sleepy.",
+      "exhausted",
+      "exhausted.",
+      "needing rest",
+      "needing rest.",
+      "needing rest or sleep",
+      "needing rest or sleep.",
+    ]
+  grammarTags:
+    - adjective
+- id: english-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: shopping
+  cardType: production
+  prompt: The color of grass
+  answer: green
+  explanation: It also means good for the earth.
+  lemma: green
+  target: green
+  sentence: She has a green coat.
+  sentenceTranslation: Her coat is the color of leaves.
+  hint: (g...)
+  grammarTags:
+    - adjective
+- id: english-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: greetings
+  cardType: production
+  prompt: The man a woman is married to
+  answer: husband
+  explanation: The matching word for a woman is wife.
+  lemma: husband
+  target: husband
+  sentence: My husband is a teacher.
+  sentenceTranslation: I am married to a man who teaches.
+  acceptedAnswers:
+    - the husband
+  hint: (h...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: time-numbers
+  cardType: cloze
+  prompt: I start work on ___.
+  answer: Monday
+  explanation: Days take on and a capital letter.
+  lemma: Monday
+  target: Monday
+  sentence: I start work on Monday.
+  sentenceTranslation: My job begins the day after Sunday.
+  hint: (the day after Sunday, m...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: travel
+  cardType: recognition
+  prompt: the plane
+  answer: "an airplane"
+  explanation: It is short for airplane.
+  lemma: plane
+  target: The plane
+  sentence: The plane leaves in one hour.
+  sentenceTranslation: Our flight goes in 60 minutes.
+  acceptedAnswers:
+    [
+      "an airplane.",
+      "airplane",
+      "airplane.",
+      "an aircraft",
+      "an aircraft.",
+      "aircraft",
+      "aircraft.",
+      "an aeroplane",
+      "an aeroplane.",
+      "aeroplane",
+      "aeroplane.",
+      "a machine that flies and carries people",
+      "a machine that flies and carries people.",
+    ]
+  grammarTags:
+    - noun
+- id: english-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: health-help
+  cardType: cloze
+  prompt: This is a ___ place to swim.
+  answer: safe
+  explanation: The opposite is dangerous.
+  lemma: safe
+  target: safe
+  sentence: This is a safe place to swim.
+  sentenceTranslation: Nothing bad will happen to you in this water.
+  hint: (not in danger, s...)
+  grammarTags:
+    - adjective
+- id: english-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: daily-routine
+  cardType: recognition
+  prompt: the shower
+  answer: "a spray of water for washing"
+  acceptedAnswers:
+    [
+      "a spray of water for washing.",
+      "a way to wash your body",
+      "a way to wash your body.",
+      "water that falls on you to get you clean",
+      "water that falls on you to get you clean.",
+    ]
+  explanation: Americans take one. The British have one.
+  lemma: shower
+  target: The shower
+  sentence: The shower is broken.
+  sentenceTranslation: We have no water to wash our bodies.
+  grammarTags:
+    - noun
+- id: english-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: food-dining
+  cardType: production
+  prompt: Make food hot and ready to eat
+  answer: cook
+  explanation: A person who does this is also a cook, not a cooker.
+  lemma: cook
+  target: cook
+  sentence: I cook for my family.
+  sentenceTranslation: I make the meals at home.
+  acceptedAnswers:
+    - to cook
+  hint: (c...)
+  grammarTags:
+    - verb
+- id: english-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: travel
+  cardType: production
+  prompt: A building where travelers pay to sleep
+  answer: the hotel
+  explanation: Say the second part louder, ho-TEL.
+  lemma: hotel
+  target: The hotel
+  sentence: The hotel has a pool.
+  sentenceTranslation: You can swim where we are staying.
+  acceptedAnswers:
+    - hotel
+    - a hotel
+  hint: (the h...)
+  grammarTags:
+    - noun
+- id: english-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: time-numbers
+  cardType: cloze
+  prompt: The ticket is one ___ dollars.
+  answer: hundred
+  explanation: No s after a number, as in two hundred.
+  lemma: hundred
+  target: hundred
+  sentence: The ticket is one hundred dollars.
+  sentenceTranslation: I must pay 100 for the ticket.
+  hint: (the number 100, h...)
+  grammarTags:
+    - number
+- id: english-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: food-dining
+  cardType: recognition
+  prompt: delicious
+  answer: "tasty"
+  acceptedAnswers:
+    [
+      "tasty.",
+      "very tasty",
+      "very tasty.",
+      "really good",
+      "really good.",
+      "tasting very, very good",
+      "tasting very, very good.",
+      "tasting very very good",
+      "tasting very very good.",
+    ]
+  explanation: It is already strong, so do not say very with it.
+  lemma: delicious
+  target: delicious
+  sentence: This cake is delicious!
+  sentenceTranslation: I love how this cake tastes.
+  grammarTags:
+    - adjective
+- id: english-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: greetings
+  cardType: production
+  prompt: A girl or woman with the same parents as you
+  answer: sister
+  explanation: Use my, your or her before this word.
+  lemma: sister
+  target: sister
+  sentence: My sister lives in Boston.
+  sentenceTranslation: My parents' daughter has her home in Boston.
+  acceptedAnswers:
+    - the sister
+  hint: (s...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: shopping
+  cardType: cloze
+  prompt: ___ closes at nine.
+  answer: The store
+  explanation: Americans say store, and the British say shop.
+  lemma: store
+  target: The store
+  sentence: The store closes at nine.
+  sentenceTranslation: You cannot buy things there after nine.
+  hint: (a place that sells things, the s...)
+  grammarTags:
+    - noun
+- id: english-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: food-dining
+  cardType: production
+  prompt: A farm bird that people eat
+  answer: the chicken
+  explanation: The same word names the animal and the meat.
+  lemma: chicken
+  target: the chicken
+  sentence: I want the chicken with rice.
+  sentenceTranslation: I would like to order chicken and rice.
+  acceptedAnswers:
+    - chicken
+    - a chicken
+  hint: (the c...)
+  grammarTags:
+    - noun
+- id: english-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: daily-routine
+  cardType: recognition
+  prompt: wash
+  answer: "to clean"
+  explanation: Say wash the dishes or do the dishes.
+  lemma: wash
+  target: wash
+  sentence: I wash my hands before lunch.
+  sentenceTranslation: I clean my hands before I eat.
+  acceptedAnswers:
+    [
+      "to clean.",
+      "clean",
+      "clean.",
+      "to rinse",
+      "to rinse.",
+      "rinse",
+      "rinse.",
+      "to clean with water",
+      "to clean with water.",
+      "clean with water",
+      "clean with water.",
+    ]
+  grammarTags:
+    - verb
+- id: english-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: work-study
+  cardType: production
+  prompt: Having a lot of things to do
+  answer: busy
+  explanation: The u sounds like i in bit.
+  lemma: busy
+  target: busy
+  sentence: I am busy this week.
+  sentenceTranslation: I have no free time for some days.
+  hint: (b...)
+  grammarTags:
+    - adjective
+- id: english-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: food-dining
+  cardType: cloze
+  prompt: We eat ___ at noon.
+  answer: lunch
+  explanation: Say at noon or at lunch for the time.
+  lemma: lunch
+  target: lunch
+  sentence: We eat lunch at noon.
+  sentenceTranslation: We have a meal at twelve.
+  hint: (the meal in the middle of the day, l...)
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: health-help
+  cardType: production
+  prompt: Something you take to get well
+  answer: the medicine
+  explanation: Say take it, not eat or drink it.
+  lemma: medicine
+  target: the medicine
+  sentence: Take the medicine after you eat.
+  sentenceTranslation: Have your pills when your meal is finished.
+  acceptedAnswers:
+    - medicine
+    - a medicine
+  hint: (the m...)
+  grammarTags:
+    - noun
+- id: english-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: time-numbers
+  cardType: production
+  prompt: The time between noon and evening
+  answer: the afternoon
+  explanation: To greet people, say good with it.
+  lemma: afternoon
+  target: the afternoon
+  sentence: I work in the afternoon.
+  sentenceTranslation: My job starts after lunch.
+  acceptedAnswers:
+    - afternoon
+    - an afternoon
+  hint: (the a...)
+  grammarTags:
+    - noun
+- id: english-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ is still warm.
+  answer: The egg
+  explanation: Use an, not a, before this word.
+  lemma: egg
+  target: The egg
+  sentence: The egg is still warm.
+  sentenceTranslation: It was just cooked.
+  hint: (a food that comes from a chicken, the e...)
+  grammarTags:
+    - noun
+- id: english-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: opinions
+  cardType: production
+  prompt: Not happy
+  answer: sad
+  explanation: Short a, as in cat.
+  lemma: sad
+  target: sad
+  sentence: She is sad because her cat is sick.
+  sentenceTranslation: Her cat is not well, so she feels bad.
+  acceptedAnswers:
+    - unhappy
+  hint: (s...)
+  grammarTags:
+    - adjective
+- id: english-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: daily-routine
+  cardType: production
+  prompt: The room where you make food
+  answer: the kitchen
+  explanation: The t is silent.
+  lemma: kitchen
+  target: The kitchen
+  sentence: The kitchen is small but clean.
+  sentenceTranslation: There is not much space to make food.
+  acceptedAnswers:
+    - kitchen
+    - a kitchen
+  hint: (the k...)
+  grammarTags:
+    - noun
+- id: english-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: food-dining
+  cardType: cloze
+  prompt: I am ___, let's eat.
+  answer: hungry
+  explanation: Use be with it, not have.
+  lemma: hungry
+  target: hungry
+  sentence: I am hungry, let's eat.
+  sentenceTranslation: I want some food now.
+  hint: (needing to eat, h...)
+  grammarTags:
+    - adjective
+- id: english-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: shopping
+  cardType: production
+  prompt: Costing a lot of money
+  answer: expensive
+  explanation: The opposite is cheap.
+  lemma: expensive
+  target: expensive
+  sentence: This watch is too expensive.
+  sentenceTranslation: I need too much money for this watch.
+  acceptedAnswers:
+    - costly
+  hint: (e...)
+  grammarTags:
+    - adjective
+- id: english-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: connectors
+  cardType: recognition
+  prompt: without
+  answer: "lacking"
+  acceptedAnswers:
+    ["lacking.", "not having", "not having.", "not having something", "not having something."]
+  explanation: It is made from with and out.
+  lemma: without
+  target: without
+  sentence: I drink coffee without sugar.
+  sentenceTranslation: I do not put sugar in my coffee.
+  grammarTags:
+    - preposition
+- id: english-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: food-dining
+  cardType: production
+  prompt: A white drink that comes from cows
+  answer: the milk
+  explanation: No plural in normal use.
+  lemma: milk
+  target: The milk
+  sentence: The milk is in the fridge.
+  sentenceTranslation: You can find the milk in the refrigerator.
+  acceptedAnswers:
+    - milk
+  hint: (the m...)
+  grammarTags:
+    - noun
+- id: english-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: daily-routine
+  cardType: production
+  prompt: Furniture for one person to sit on
+  answer: the chair
+  explanation: Sit in it or on it are both correct.
+  lemma: chair
+  target: The chair
+  sentence: The chair is next to the desk.
+  sentenceTranslation: You can sit beside the desk.
+  acceptedAnswers:
+    - chair
+    - a chair
+  hint: (the c...)
+  grammarTags:
+    - noun
+- id: english-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: shopping
+  cardType: recognition
+  prompt: the clothes
+  answer: "clothing"
+  acceptedAnswers:
+    [
+      "clothing.",
+      "what you wear",
+      "what you wear.",
+      "garments",
+      "garments.",
+      "things you wear, such as shirts and pants",
+      "things you wear, such as shirts and pants.",
+      "things you wear such as shirts and pants",
+      "things you wear such as shirts and pants.",
+    ]
+  explanation: Always plural. It sounds almost like close.
+  lemma: clothes
+  target: The clothes
+  sentence: The clothes are still wet.
+  sentenceTranslation: My shirts and pants are not dry.
+  grammarTags:
+    - noun
+    - plural
+- id: english-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: time-numbers
+  cardType: production
+  prompt: Before the usual time
+  answer: early
+  explanation: The opposite is late.
+  lemma: early
+  target: early
+  sentence: I get up early on Mondays.
+  sentenceTranslation: I leave my bed before the usual hour on Mondays.
+  hint: (e...)
+  grammarTags:
+    - adverb
+- id: english-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: travel
+  cardType: cloze
+  prompt: I have ___ in my bag.
+  answer: the ticket
+  explanation: Police can also give you one for parking badly.
+  lemma: ticket
+  target: the ticket
+  sentence: I have the ticket in my bag.
+  sentenceTranslation: My bag has the paper I need to get in.
+  hint: (a paper you buy to ride or enter, the t...)
+  grammarTags:
+    - noun
+- id: english-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: work-study
+  cardType: production
+  prompt: You write it on a computer and send it to someone
+  answer: the email
+  explanation: It is also a verb, as in email me.
+  lemma: email
+  target: the email
+  sentence: I sent the email this morning.
+  sentenceTranslation: My message went out a few hours ago.
+  acceptedAnswers:
+    - email
+    - an email
+  hint: (the e...)
+  grammarTags:
+    - noun
+- id: english-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: food-dining
+  cardType: recognition
+  prompt: the menu
+  answer: "a list of dishes"
+  acceptedAnswers:
+    [
+      "a list of dishes.",
+      "a list of food and drinks",
+      "a list of food and drinks.",
+      "the list of food in a restaurant",
+      "the list of food in a restaurant.",
+    ]
+  explanation: Ask for this first when you sit down.
+  lemma: menu
+  target: the menu
+  sentence: Can I see the menu, please?
+  sentenceTranslation: Show me the list of food you have.
+  grammarTags:
+    - noun
+- id: english-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: health-help
+  cardType: cloze
+  prompt: Be ___, the floor is wet.
+  answer: careful
+  explanation: Be careful is a common warning.
+  lemma: careful
+  target: careful
+  sentence: Be careful, the floor is wet.
+  sentenceTranslation: Watch your step or you may fall.
+  hint: (trying not to make a mistake or get hurt, c...)
+  grammarTags:
+    - adjective
+- id: english-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: daily-routine
+  cardType: production
+  prompt: A small pet that says meow
+  answer: the cat
+  explanation: Baby ones are called kittens.
+  lemma: cat
+  target: The cat
+  sentence: The cat is on the sofa.
+  sentenceTranslation: Our pet is resting on the couch.
+  acceptedAnswers:
+    - cat
+    - a cat
+  hint: (the c...)
+  grammarTags:
+    - noun
+- id: english-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: food-dining
+  cardType: production
+  prompt: Needing water
+  answer: thirsty
+  explanation: Use be with it, not have.
+  lemma: thirsty
+  target: thirsty
+  sentence: The dog is thirsty.
+  sentenceTranslation: The dog wants some water.
+  hint: (t...)
+  grammarTags:
+    - adjective
+- id: english-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: connectors
+  cardType: cloze
+  prompt: I like pizza ___.
+  answer: too
+  explanation: Too at the end means also. Before an adjective it means more than is good.
+  lemma: too
+  target: too
+  sentence: I like pizza too.
+  sentenceTranslation: I enjoy pizza, and so do you.
+  hint: (also, at the end of a sentence, t...)
+  grammarTags:
+    - adverb
+- id: english-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: shopping
+  cardType: production
+  prompt: Clothing for the top of your body, often with buttons
+  answer: the shirt
+  explanation: One without buttons and a collar is a t-shirt.
+  lemma: shirt
+  target: The shirt
+  sentence: The shirt is too small for me.
+  sentenceTranslation: I need this top in a bigger size.
+  acceptedAnswers:
+    - shirt
+    - a shirt
+  hint: (the s...)
+  grammarTags:
+    - noun
+- id: english-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: time-numbers
+  cardType: recognition
+  prompt: birthday
+  answer: "the day you were born"
+  acceptedAnswers:
+    [
+      "the day you were born.",
+      "the anniversary of your birth",
+      "the anniversary of your birth.",
+      "the day of the year when you were born",
+      "the day of the year when you were born.",
+    ]
+  explanation: People say happy birthday and often give a gift.
+  lemma: birthday
+  target: birthday
+  sentence: Happy birthday, Lisa! How old are you?
+  sentenceTranslation: Today you are one year older, Lisa.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: travel
+  cardType: production
+  prompt: The room with a toilet and a sink
+  answer: the bathroom
+  explanation: Americans use this word even when there is no bath.
+  lemma: bathroom
+  target: The bathroom
+  sentence: The bathroom is on the left.
+  sentenceTranslation: You will find the toilet on that side.
+  acceptedAnswers:
+    - restroom
+    - the restroom
+    - bathroom
+    - a bathroom
+  hint: (the b...)
+  grammarTags:
+    - noun
+- id: english-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: daily-routine
+  cardType: cloze
+  prompt: I ___ at six.
+  answer: wake up
+  explanation: Wake up is opening your eyes. Get up is leaving the bed.
+  lemma: wake up
+  target: wake up
+  sentence: I wake up at six.
+  sentenceTranslation: I open my eyes at six.
+  hint: (stop sleeping, w... 2 words)
+  grammarTags:
+    - phrasal-verb
+- id: english-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: work-study
+  cardType: recognition
+  prompt: pen
+  answer: "an ink writing tool"
+  acceptedAnswers:
+    [
+      "an ink writing tool.",
+      "a writing instrument that uses ink",
+      "a writing instrument that uses ink.",
+      "a thing you write with, using ink",
+      "a thing you write with, using ink.",
+      "a thing you write with using ink",
+      "a thing you write with using ink.",
+    ]
+  explanation: Many Americans say it almost like pin.
+  lemma: pen
+  target: pen
+  sentence: Can I use your pen?
+  sentenceTranslation: I need something to write with.
+  grammarTags:
+    - noun
+    - no-article
+- id: english-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: opinions
+  cardType: production
+  prompt: Not interesting at all
+  answer: boring
+  explanation: The thing is boring, and you feel bored.
+  lemma: boring
+  target: boring
+  sentence: This movie is so boring.
+  sentenceTranslation: I want to stop watching this.
+  hint: (b...)
+  grammarTags:
+    - adjective
+- id: english-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: greetings
+  cardType: recognition
+  prompt: goodbye
+  answer: "bye"
+  explanation: With friends, bye is more common.
+  lemma: goodbye
+  target: goodbye
+  sentence: She said goodbye and left.
+  sentenceTranslation: She told us she was going and went away.
+  acceptedAnswers:
+    [
+      "bye.",
+      "bye!",
+      "see you",
+      "see you.",
+      "see you!",
+      "see you later",
+      "see you later.",
+      "see you later!",
+      "farewell",
+      "farewell.",
+      "farewell!",
+      "a word you say when you leave",
+      "a word you say when you leave.",
+      "a word you say when you leave!",
+    ]
+  grammarTags:
+    - interjection
+- id: english-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: food-dining
+  cardType: cloze
+  prompt: Eat ___ on your plate.
+  answer: the vegetables
+  explanation: Say it with three parts, vej-tuh-buls.
+  lemma: vegetables
+  target: the vegetables
+  sentence: Eat the vegetables on your plate.
+  sentenceTranslation: Finish your carrots and beans.
+  hint: (carrots, onions and other plant foods, the v...)
+  grammarTags:
+    - noun
+    - plural
+- id: english-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: health-help
+  cardType: production
+  prompt: A hard white thing in your mouth
+  answer: tooth
+  explanation: The plural is teeth.
+  lemma: tooth
+  target: tooth
+  sentence: My tooth hurts a lot.
+  sentenceTranslation: I have bad pain in my mouth.
+  acceptedAnswers:
+    - the tooth
+  hint: (t...)
+  grammarTags:
+    - noun
+    - no-article

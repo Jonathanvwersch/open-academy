@@ -1,0 +1,6004 @@
+- id: italian-a2-001
+  level: A2
+  frequencyRank: 1
+  situation: daily-routine
+  cardType: production
+  prompt: I did
+  answer: ho fatto
+  acceptedAnswers: [io ho fatto]
+  lemma: fare
+  target: Ho fatto
+  sentence: Ho fatto la spesa stamattina.
+  sentenceTranslation: I did the shopping this morning.
+  explanation: The participle fatto is irregular.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-002
+  level: A2
+  frequencyRank: 2
+  situation: work-study
+  cardType: recognition
+  prompt: hai detto
+  answer: you said
+  acceptedAnswers: [did you say, you have said]
+  hint: (informal)
+  lemma: dire
+  target: hai detto
+  sentence: Che cosa hai detto? Non ho sentito.
+  sentenceTranslation: What did you say? I didn't hear.
+  explanation: Detto is the irregular participle of dire.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-003
+  level: A2
+  frequencyRank: 3
+  situation: time-numbers
+  cardType: cloze
+  prompt: Sono arrivato due giorni ___.
+  answer: fa
+  hint: (ago)
+  lemma: fa
+  target: fa
+  sentence: Sono arrivato due giorni fa.
+  sentenceTranslation: I arrived two days ago.
+  explanation: Always follows the time expression.
+  grammarTags: [adverb, time]
+
+- id: italian-a2-004
+  level: A2
+  frequencyRank: 4
+  situation: opinions
+  cardType: cloze
+  prompt: ___ un bel film ieri sera.
+  answer: Ho visto
+  acceptedAnswers: [Ho veduto, Ho guardato]
+  hint: (I saw)
+  lemma: vedere
+  target: Ho visto
+  sentence: Ho visto un bel film ieri sera.
+  sentenceTranslation: I saw a good film last night.
+  explanation: Visto is far more common than the regular veduto.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-005
+  level: A2
+  frequencyRank: 5
+  situation: travel
+  cardType: recognition
+  prompt: c'era
+  answer: there was
+  acceptedAnswers: [there were]
+  lemma: esserci
+  target: C'era
+  sentence: C'era molta gente in spiaggia.
+  sentenceTranslation: There were a lot of people on the beach.
+  explanation: Gente is grammatically singular in Italian.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-006
+  level: A2
+  frequencyRank: 6
+  situation: time-numbers
+  cardType: production
+  prompt: second (in order)
+  answer: secondo
+  hint: (masculine)
+  lemma: secondo
+  target: secondo
+  sentence: Abito al secondo piano.
+  sentenceTranslation: I live on the second floor.
+  explanation: Il primo piano is one floor above street level.
+  grammarTags: [number, ordinal]
+
+- id: italian-a2-007
+  level: A2
+  frequencyRank: 7
+  situation: health-help
+  cardType: recognition
+  prompt: mi sono fatto male
+  answer: I hurt myself
+  acceptedAnswers: [I got hurt]
+  lemma: farsi male
+  target: Mi sono fatto male
+  sentence: Mi sono fatto male al ginocchio.
+  sentenceTranslation: I hurt my knee.
+  explanation: Reflexive verbs always take essere. A woman says fatta.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-008
+  level: A2
+  frequencyRank: 8
+  situation: travel
+  cardType: cloze
+  prompt: ___ in Puglia due settimane.
+  answer: Siamo stati
+  acceptedAnswers: ["Siamo rimasti", "Siamo state", "Siamo rimaste"]
+  hint: (we were, we have been)
+  lemma: essere
+  target: Siamo stati
+  sentence: Siamo stati in Puglia due settimane.
+  sentenceTranslation: We were in Puglia for two weeks.
+  explanation: Essere and stare share the participle stato.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-009
+  level: A2
+  frequencyRank: 9
+  situation: time-numbers
+  cardType: production
+  prompt: the time
+  answer: il tempo
+  acceptedAnswers: [tempo]
+  lemma: il tempo
+  target: tempo
+  sentence: Non ho tempo per cucinare.
+  sentenceTranslation: I don't have time to cook.
+  explanation: Tempo also means weather.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-010
+  level: A2
+  frequencyRank: 10
+  situation: work-study
+  cardType: cloze
+  prompt: ___ una mail al mio capo.
+  answer: Ho scritto
+  hint: (I wrote)
+  lemma: scrivere
+  target: Ho scritto
+  sentence: Ho scritto una mail al mio capo.
+  sentenceTranslation: I wrote an email to my boss.
+  explanation: The participle scritto is irregular like letto and detto.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-011
+  level: A2
+  frequencyRank: 11
+  situation: travel
+  cardType: production
+  prompt: it was
+  answer: era
+  lemma: essere
+  target: era
+  sentence: L'albergo era vicino al mare.
+  sentenceTranslation: The hotel was near the sea.
+  explanation: Descriptions in the past take the imperfetto.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-012
+  level: A2
+  frequencyRank: 12
+  situation: time-numbers
+  cardType: production
+  prompt: for three years (and still now)
+  answer: da tre anni
+  acceptedAnswers: [da 3 anni]
+  lemma: da tre anni
+  target: da tre anni
+  sentence: Vivo a Roma da tre anni.
+  sentenceTranslation: I've been living in Rome for three years.
+  explanation: Use the present with da for something still going on.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-013
+  level: A2
+  frequencyRank: 13
+  situation: food-dining
+  cardType: recognition
+  prompt: ha preso
+  answer: took
+  acceptedAnswers: [has taken, he took, she took]
+  lemma: prendere
+  target: ha preso
+  sentence: Chi ha preso il mio dolce?
+  sentenceTranslation: Who took my dessert?
+  explanation: Chi always takes a singular verb.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-014
+  level: A2
+  frequencyRank: 14
+  situation: connectors
+  cardType: recognition
+  prompt: mentre
+  answer: while
+  lemma: mentre
+  target: Mentre
+  sentence: Mentre cucinavo è arrivato Luca.
+  sentenceTranslation: While I was cooking Luca arrived.
+  explanation: Long action in the imperfetto, sudden event in the passato prossimo.
+  grammarTags: [conjunction]
+
+- id: italian-a2-015
+  level: A2
+  frequencyRank: 15
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ mangio al ristorante.
+  answer: Ogni tanto
+  acceptedAnswers: [Di tanto in tanto, Qualche volta]
+  hint: (every now and then)
+  lemma: ogni tanto
+  target: Ogni tanto
+  sentence: Ogni tanto mangio al ristorante.
+  sentenceTranslation: Every now and then I eat at a restaurant.
+  explanation: Similar to qualche volta.
+  grammarTags: [adverb, frequency]
+
+- id: italian-a2-016
+  level: A2
+  frequencyRank: 16
+  situation: greetings
+  cardType: recognition
+  prompt: gli ho detto
+  answer: I told him
+  acceptedAnswers: [I said to him]
+  lemma: dirgli
+  target: Gli ho detto
+  sentence: Gli ho detto la verità.
+  sentenceTranslation: I told him the truth.
+  explanation: Gli means to him and in speech also to them.
+  grammarTags: [verb, indirect-object]
+
+- id: italian-a2-017
+  level: A2
+  frequencyRank: 17
+  situation: daily-routine
+  cardType: production
+  prompt: I lost
+  answer: ho perso
+  acceptedAnswers: [io ho perso, ho perduto]
+  lemma: perdere
+  target: Ho perso
+  sentence: Ho perso le chiavi di casa.
+  sentenceTranslation: I lost my house keys.
+  explanation: Perso is irregular. Perduto exists but is rarer.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-018
+  level: A2
+  frequencyRank: 18
+  situation: time-numbers
+  cardType: recognition
+  prompt: il primo
+  answer: the first
+  lemma: il primo
+  target: il primo
+  sentence: Il mio compleanno è il primo maggio.
+  sentenceTranslation: My birthday is the first of May.
+  explanation: Only the first of the month uses an ordinal number.
+  grammarTags: [number, ordinal]
+
+- id: italian-a2-019
+  level: A2
+  frequencyRank: 19
+  situation: travel
+  cardType: cloze
+  prompt: Sabato ___ a Bologna in treno.
+  answer: sono andato
+  hint: (I went, male speaker)
+  lemma: andare
+  target: sono andato
+  sentence: Sabato sono andato a Bologna in treno.
+  sentenceTranslation: On Saturday I went to Bologna by train.
+  explanation: "Andare takes essere in the passato prossimo. The participle agrees with the subject."
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-020
+  level: A2
+  frequencyRank: 20
+  situation: daily-routine
+  cardType: production
+  prompt: I had
+  answer: avevo
+  hint: "(imperfetto)"
+  acceptedAnswers: [io avevo]
+  lemma: avere
+  target: Avevo
+  sentence: Avevo sei anni quando è nato mio fratello.
+  sentenceTranslation: I was six when my brother was born.
+  explanation: Age in the past always takes the imperfetto.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-021
+  level: A2
+  frequencyRank: 21
+  situation: time-numbers
+  cardType: cloze
+  prompt: È la prima ___ che vengo qui.
+  answer: volta
+  hint: (time, occasion)
+  lemma: la volta
+  target: volta
+  sentence: È la prima volta che vengo qui.
+  sentenceTranslation: It's the first time I've come here.
+  explanation: Volta counts occasions while tempo is time in general.
+  grammarTags: [noun, feminine]
+
+- id: italian-a2-022
+  level: A2
+  frequencyRank: 22
+  situation: travel
+  cardType: production
+  prompt: we missed (the train)
+  answer: abbiamo perso
+  acceptedAnswers: [noi abbiamo perso]
+  lemma: perdere il treno
+  target: Abbiamo perso
+  sentence: Abbiamo perso il treno per due minuti.
+  sentenceTranslation: We missed the train by two minutes.
+  explanation: Perdere means both to lose and to miss transport.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-023
+  level: A2
+  frequencyRank: 23
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ piccolo vivevo in campagna.
+  answer: Quando ero
+  hint: (when I was)
+  target: Quando ero
+  sentence: Quando ero piccolo vivevo in campagna.
+  sentenceTranslation: When I was little I lived in the countryside.
+  explanation: Ero is the imperfetto of essere for background descriptions.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-024
+  level: A2
+  frequencyRank: 24
+  situation: time-numbers
+  cardType: production
+  prompt: all day
+  answer: tutto il giorno
+  acceptedAnswers: [tutta la giornata]
+  lemma: tutto il giorno
+  target: tutto il giorno
+  sentence: Ho lavorato tutto il giorno.
+  sentenceTranslation: I worked all day.
+  explanation: The article stays between tutto and the noun.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-025
+  level: A2
+  frequencyRank: 25
+  situation: work-study
+  cardType: cloze
+  prompt: ___ i compiti, posso uscire?
+  answer: Ho finito
+  acceptedAnswers: [Ho terminato]
+  hint: (I've finished)
+  lemma: finire
+  target: Ho finito
+  sentence: Ho finito i compiti, posso uscire?
+  sentenceTranslation: I've finished my homework, can I go out?
+  explanation: Regular -ire verbs form the participle in ito.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-026
+  level: A2
+  frequencyRank: 26
+  situation: daily-routine
+  cardType: recognition
+  prompt: è nato
+  answer: he was born
+  acceptedAnswers: [was born]
+  lemma: nascere
+  target: è nato
+  sentence: Marco è nato a Palermo nel 1990.
+  sentenceTranslation: Marco was born in Palermo in 1990.
+  explanation: Italian uses the passato prossimo, literally is born.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-027
+  level: A2
+  frequencyRank: 27
+  situation: time-numbers
+  cardType: recognition
+  prompt: tra poco
+  answer: soon
+  acceptedAnswers: [in a little while, shortly]
+  lemma: tra poco
+  target: tra poco
+  sentence: Arrivo tra poco, aspettami.
+  sentenceTranslation: I'll be there soon, wait for me.
+  explanation: Fra poco is identical in meaning.
+  grammarTags: [adverb, time]
+
+- id: italian-a2-028
+  level: A2
+  frequencyRank: 28
+  situation: work-study
+  cardType: cloze
+  prompt: Il capo ___ un giorno libero.
+  answer: ci ha dato
+  hint: (he gave us)
+  lemma: darci
+  target: ci ha dato
+  sentence: Il capo ci ha dato un giorno libero.
+  sentenceTranslation: The boss gave us a day off.
+  explanation: Here ci means to us.
+  grammarTags: [verb, indirect-object]
+
+- id: italian-a2-029
+  level: A2
+  frequencyRank: 29
+  situation: connectors
+  cardType: recognition
+  prompt: più
+  answer: more
+  lemma: più
+  target: più
+  sentence: È più alto di suo padre.
+  sentenceTranslation: He's taller than his father.
+  explanation: Più plus adjective makes the comparative, with di for than.
+  grammarTags: [adverb, comparative]
+
+- id: italian-a2-030
+  level: A2
+  frequencyRank: 30
+  situation: time-numbers
+  cardType: production
+  prompt: often
+  answer: spesso
+  lemma: spesso
+  target: spesso
+  sentence: Vado spesso in piscina.
+  sentenceTranslation: I often go to the swimming pool.
+  explanation: Usually goes right after the verb.
+  grammarTags: [adverb, frequency]
+
+- id: italian-a2-031
+  level: A2
+  frequencyRank: 31
+  situation: opinions
+  cardType: recognition
+  prompt: ci penso io
+  answer: I'll take care of it
+  acceptedAnswers: [I'll see to it, leave it to me, I will take care of it, I will see to it]
+  lemma: pensarci
+  target: Ci penso io
+  sentence: Ci penso io, non ti preoccupare.
+  sentenceTranslation: I'll take care of it, don't worry.
+  explanation: Placing io after the verb stresses who will do it.
+  grammarTags: [phrase]
+
+- id: italian-a2-032
+  level: A2
+  frequencyRank: 32
+  situation: connectors
+  cardType: cloze
+  prompt: Lei corre ___ un treno.
+  answer: come
+  hint: (like, as)
+  lemma: come
+  target: come
+  sentence: Lei corre come un treno.
+  sentenceTranslation: She runs like a train.
+  explanation: Also introduces how questions.
+  grammarTags: [adverb, comparative]
+
+- id: italian-a2-033
+  level: A2
+  frequencyRank: 33
+  situation: time-numbers
+  cardType: recognition
+  prompt: di solito
+  answer: usually
+  acceptedAnswers: [normally]
+  lemma: di solito
+  target: Di solito
+  sentence: Di solito ceno verso le otto.
+  sentenceTranslation: I usually have dinner around eight.
+  explanation: Often placed at the start of the sentence.
+  grammarTags: [adverb, frequency]
+
+- id: italian-a2-034
+  level: A2
+  frequencyRank: 34
+  situation: greetings
+  cardType: production
+  prompt: I met, for the first time
+  answer: ho conosciuto
+  acceptedAnswers: [io ho conosciuto]
+  lemma: conoscere
+  target: Ho conosciuto
+  sentence: Ho conosciuto Paolo a una festa.
+  sentenceTranslation: I met Paolo at a party.
+  explanation: In the passato prossimo conoscere means to meet for the first time.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-035
+  level: A2
+  frequencyRank: 35
+  situation: connectors
+  cardType: cloze
+  prompt: Parlo ___ faccio errori.
+  answer: anche se
+  acceptedAnswers: [pure se]
+  hint: (even if)
+  lemma: anche se
+  target: anche se
+  sentence: Parlo anche se faccio errori.
+  sentenceTranslation: I speak even if I make mistakes.
+  explanation: Takes the normal indicative in most everyday sentences.
+  grammarTags: [conjunction]
+
+- id: italian-a2-036
+  level: A2
+  frequencyRank: 36
+  situation: time-numbers
+  cardType: recognition
+  prompt: la settimana prossima
+  answer: next week
+  lemma: la settimana prossima
+  target: la settimana prossima
+  sentence: Ci vediamo la settimana prossima.
+  sentenceTranslation: See you next week.
+  explanation: Prossimo usually goes after the time noun.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-037
+  level: A2
+  frequencyRank: 37
+  situation: health-help
+  cardType: recognition
+  prompt: mi serve
+  answer: I need
+  acceptedAnswers: [it is useful to me]
+  lemma: servire
+  target: Mi serve
+  sentence: Mi serve una medicina per la tosse.
+  sentenceTranslation: I need medicine for a cough.
+  explanation: Works like mi piace. For plural things say mi servono.
+  grammarTags: [verb, indirect-object]
+
+- id: italian-a2-038
+  level: A2
+  frequencyRank: 38
+  situation: connectors
+  cardType: cloze
+  prompt: Resto a casa ___ piove.
+  answer: perché
+  acceptedAnswers: [poiché, dato che]
+  hint: (because)
+  lemma: perché
+  target: perché
+  sentence: Resto a casa perché piove.
+  sentenceTranslation: I'm staying home because it's raining.
+  explanation: The accent on the final é is closed.
+  grammarTags: [conjunction]
+
+- id: italian-a2-039
+  level: A2
+  frequencyRank: 39
+  situation: travel
+  cardType: recognition
+  prompt: siete arrivati
+  answer: you arrived
+  acceptedAnswers: [did you arrive, you have arrived]
+  hint: (plural)
+  lemma: arrivare
+  target: siete arrivati
+  sentence: A che ora siete arrivati?
+  sentenceTranslation: What time did you arrive?
+  explanation: The ending in i shows a plural subject.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-040
+  level: A2
+  frequencyRank: 40
+  situation: daily-routine
+  cardType: recognition
+  prompt: ci vado
+  answer: I go there
+  acceptedAnswers: [I'm going there, I am going there]
+  lemma: andarci
+  target: Ci vado
+  sentence: Ci vado ogni domenica con mio figlio.
+  sentenceTranslation: I go there every Sunday with my son.
+  explanation: Ci replaces a place already mentioned.
+  grammarTags: [verb, particle-ci]
+
+- id: italian-a2-041
+  level: A2
+  frequencyRank: 41
+  situation: connectors
+  cardType: production
+  prompt: so, in this way
+  answer: così
+  lemma: così
+  target: così
+  sentence: Studio molto, così imparo in fretta.
+  sentenceTranslation: I study a lot, so I learn quickly.
+  explanation: Also used before adjectives to mean so.
+  grammarTags: [adverb]
+
+- id: italian-a2-042
+  level: A2
+  frequencyRank: 42
+  situation: shopping
+  cardType: production
+  prompt: I wanted
+  answer: volevo
+  hint: "(imperfetto)"
+  acceptedAnswers: [io volevo]
+  lemma: volere
+  target: Volevo
+  sentence: Volevo provare questi pantaloni.
+  sentenceTranslation: I wanted to try on these trousers.
+  explanation: In shops the imperfetto sounds softer than voglio.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-043
+  level: A2
+  frequencyRank: 43
+  situation: opinions
+  cardType: recognition
+  prompt: meglio
+  answer: better
+  lemma: meglio
+  target: meglio
+  sentence: Oggi mi sento meglio.
+  sentenceTranslation: Today I feel better.
+  explanation: Meglio goes with verbs, migliore with nouns.
+  grammarTags: [adverb, comparative]
+
+- id: italian-a2-044
+  level: A2
+  frequencyRank: 44
+  situation: connectors
+  cardType: recognition
+  prompt: perché no
+  answer: why not
+  lemma: perché no
+  target: perché no
+  sentence: Prendo l'ombrello, perché no?
+  sentenceTranslation: I'll take the umbrella, why not?
+  explanation: Also a friendly way to accept an invitation.
+  grammarTags: [phrase]
+
+- id: italian-a2-045
+  level: A2
+  frequencyRank: 45
+  situation: travel
+  cardType: cloze
+  prompt: Quanto tempo ___ per arrivare?
+  answer: ci vuole
+  hint: (does it take)
+  lemma: volerci
+  target: ci vuole
+  sentence: Quanto tempo ci vuole per arrivare?
+  sentenceTranslation: How long does it take to get there?
+  explanation: Use ci vogliono with plural amounts of time.
+  grammarTags: [verb, particle-ci]
+
+- id: italian-a2-046
+  level: A2
+  frequencyRank: 46
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ freddo e nevicava.
+  answer: Faceva
+  hint: (it was, weather)
+  lemma: fare
+  target: Faceva
+  sentence: Faceva freddo e nevicava.
+  sentenceTranslation: It was cold and snowing.
+  explanation: Weather in the past uses the imperfetto of fare.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-047
+  level: A2
+  frequencyRank: 47
+  situation: connectors
+  cardType: production
+  prompt: according to
+  answer: secondo
+  acceptedAnswers: [stando a]
+  target: Secondo
+  sentence: Secondo il giornale, domani piove.
+  sentenceTranslation: According to the newspaper, it will rain tomorrow.
+  explanation: The same word also means second.
+  grammarTags: [preposition]
+
+- id: italian-a2-048
+  level: A2
+  frequencyRank: 48
+  situation: greetings
+  cardType: production
+  prompt: I'll wait for you
+  answer: vi aspetto
+  acceptedAnswers: [io vi aspetto, vi aspetterò]
+  hint: (plural)
+  lemma: aspettare
+  target: Vi aspetto
+  sentence: Vi aspetto davanti al cinema.
+  sentenceTranslation: I'll wait for you in front of the cinema.
+  explanation: Vi is the pronoun for you in the plural.
+  grammarTags: [verb, direct-object]
+
+- id: italian-a2-049
+  level: A2
+  frequencyRank: 49
+  situation: time-numbers
+  cardType: recognition
+  prompt: nel frattempo
+  answer: in the meantime
+  acceptedAnswers: [meanwhile]
+  lemma: nel frattempo
+  target: Nel frattempo
+  sentence: Nel frattempo preparo la tavola.
+  sentenceTranslation: In the meantime I'll set the table.
+  explanation: Intanto is a shorter alternative.
+  grammarTags: [adverb, time]
+
+- id: italian-a2-050
+  level: A2
+  frequencyRank: 50
+  situation: connectors
+  cardType: cloze
+  prompt: Questo hotel è ___ caro dell'altro.
+  answer: meno
+  hint: (less)
+  lemma: meno
+  target: meno
+  sentence: Questo hotel è meno caro dell'altro.
+  sentenceTranslation: This hotel is less expensive than the other one.
+  explanation: Than is di, which joins the article as dell'.
+  grammarTags: [adverb, comparative]
+
+- id: italian-a2-051
+  level: A2
+  frequencyRank: 51
+  situation: travel
+  cardType: cloze
+  prompt: C'è un parcheggio ___ il museo.
+  answer: dietro
+  hint: (behind)
+  lemma: dietro
+  target: dietro
+  sentence: C'è un parcheggio dietro il museo.
+  sentenceTranslation: There's a car park behind the museum.
+  explanation: Takes the article directly in most cases.
+  grammarTags: [preposition, place]
+
+- id: italian-a2-052
+  level: A2
+  frequencyRank: 52
+  situation: time-numbers
+  cardType: recognition
+  prompt: un quarto
+  answer: a quarter
+  lemma: un quarto
+  target: un quarto
+  sentence: Sono le nove meno un quarto.
+  sentenceTranslation: It's a quarter to nine.
+  explanation: Quarter past is e un quarto.
+  grammarTags: [number, time]
+
+- id: italian-a2-053
+  level: A2
+  frequencyRank: 53
+  situation: connectors
+  cardType: recognition
+  prompt: però
+  answer: but
+  acceptedAnswers: [however, though]
+  lemma: però
+  target: però
+  sentence: Non è italiano, però parla benissimo.
+  sentenceTranslation: He isn't Italian, but he speaks very well.
+  explanation: Stronger than ma and can also come at the end.
+  grammarTags: [conjunction]
+
+- id: italian-a2-054
+  level: A2
+  frequencyRank: 54
+  situation: opinions
+  cardType: production
+  prompt: better (adjective)
+  answer: migliore
+  acceptedAnswers: [più buono]
+  lemma: migliore
+  target: migliore
+  sentence: Questo vino è migliore.
+  sentenceTranslation: This wine is better.
+  explanation: Più buono is also common for food.
+  grammarTags: [adjective, comparative]
+
+- id: italian-a2-055
+  level: A2
+  frequencyRank: 55
+  situation: food-dining
+  cardType: recognition
+  prompt: il cibo
+  answer: the food
+  acceptedAnswers: [food]
+  lemma: il cibo
+  target: Il cibo
+  sentence: Il cibo qui è ottimo.
+  sentenceTranslation: The food here is excellent.
+  explanation: Il mangiare is a casual alternative.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-056
+  level: A2
+  frequencyRank: 56
+  situation: connectors
+  cardType: production
+  prompt: instead
+  answer: invece
+  lemma: invece
+  target: invece
+  sentence: Vengo invece di telefonare.
+  sentenceTranslation: I'm coming instead of calling.
+  explanation: Alone it marks contrast. Before a noun or verb add di.
+  grammarTags: [adverb]
+
+- id: italian-a2-057
+  level: A2
+  frequencyRank: 57
+  situation: opinions
+  cardType: production
+  prompt: I was thinking
+  answer: pensavo
+  acceptedAnswers: [io pensavo, stavo pensando]
+  lemma: pensare
+  target: Pensavo
+  sentence: Pensavo a te ieri sera.
+  sentenceTranslation: I was thinking of you last night.
+  explanation: Also introduces a wrong belief, as in I thought.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-058
+  level: A2
+  frequencyRank: 58
+  situation: travel
+  cardType: cloze
+  prompt: Il bar è ___ alla chiesa.
+  answer: di fronte
+  acceptedAnswers: [davanti]
+  hint: (opposite, facing)
+  lemma: di fronte
+  target: di fronte
+  sentence: Il bar è di fronte alla chiesa.
+  sentenceTranslation: The café is opposite the church.
+  explanation: Followed by a and the article.
+  grammarTags: [adverb, place]
+
+- id: italian-a2-059
+  level: A2
+  frequencyRank: 59
+  situation: greetings
+  cardType: recognition
+  prompt: la conosco
+  answer: I know her
+  acceptedAnswers: [I've known her]
+  lemma: conoscerla
+  target: La conosco
+  sentence: Maria? La conosco da anni.
+  sentenceTranslation: Maria? I've known her for years.
+  explanation: La replaces a feminine singular person or thing.
+  grammarTags: [verb, direct-object]
+
+- id: italian-a2-060
+  level: A2
+  frequencyRank: 60
+  situation: connectors
+  cardType: recognition
+  prompt: soprattutto
+  answer: especially
+  acceptedAnswers: [above all]
+  lemma: soprattutto
+  target: soprattutto
+  sentence: Mi piace soprattutto la cucina siciliana.
+  sentenceTranslation: I especially like Sicilian cooking.
+  explanation: Written as one word with double t.
+  grammarTags: [adverb]
+
+- id: italian-a2-061
+  level: A2
+  frequencyRank: 61
+  situation: shopping
+  cardType: cloze
+  prompt: ___ un regalo per mia madre.
+  answer: Ho comprato
+  acceptedAnswers: [Ho preso]
+  hint: (I bought)
+  lemma: comprare
+  target: Ho comprato
+  sentence: Ho comprato un regalo per mia madre.
+  sentenceTranslation: I bought a present for my mother.
+  explanation: Regular -are verbs form the participle in ato.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-062
+  level: A2
+  frequencyRank: 62
+  situation: travel
+  cardType: recognition
+  prompt: davanti
+  answer: in front
+  acceptedAnswers: [in front of]
+  lemma: davanti
+  target: davanti
+  sentence: Aspettami davanti al teatro.
+  sentenceTranslation: Wait for me in front of the theatre.
+  explanation: Followed by a and the article.
+  grammarTags: [adverb, place]
+
+- id: italian-a2-063
+  level: A2
+  frequencyRank: 63
+  situation: health-help
+  cardType: production
+  prompt: Can you help me?
+  answer: mi può aiutare?
+  acceptedAnswers: ["Può aiutarmi?", "mi può aiutare", "Può aiutarmi"]
+  hint: (formal)
+  lemma: aiutare
+  target: Mi può aiutare
+  sentence: Mi può aiutare con la valigia?
+  sentenceTranslation: Can you help me with the suitcase?
+  explanation: The pronoun can also attach to the infinitive.
+  grammarTags: [verb, direct-object]
+
+- id: italian-a2-064
+  level: A2
+  frequencyRank: 64
+  situation: time-numbers
+  cardType: cloze
+  prompt: Il treno è ___ di venti minuti.
+  answer: in ritardo
+  hint: (late, behind schedule)
+  lemma: in ritardo
+  target: in ritardo
+  sentence: Il treno è in ritardo di venti minuti.
+  sentenceTranslation: The train is twenty minutes late.
+  explanation: Use tardi for the hour and in ritardo for people and trains.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-065
+  level: A2
+  frequencyRank: 65
+  situation: opinions
+  cardType: recognition
+  prompt: il più bello
+  answer: the most beautiful
+  acceptedAnswers: [the nicest]
+  lemma: bello
+  target: il più bello
+  sentence: È il più bello di tutti.
+  sentenceTranslation: It's the most beautiful of all.
+  explanation: Article plus più makes the superlative.
+  grammarTags: [adjective, superlative]
+
+- id: italian-a2-066
+  level: A2
+  frequencyRank: 66
+  situation: health-help
+  cardType: cloze
+  prompt: ___ e sono rimasto a casa.
+  answer: Stavo male
+  hint: (I was feeling ill)
+  lemma: stare male
+  target: Stavo male
+  sentence: Stavo male e sono rimasto a casa.
+  sentenceTranslation: I was feeling ill and stayed at home.
+  explanation: A past state goes in the imperfetto.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-067
+  level: A2
+  frequencyRank: 67
+  situation: shopping
+  cardType: recognition
+  prompt: il numero
+  answer: the number
+  acceptedAnswers: [number, the shoe size, shoe size]
+  lemma: il numero
+  target: numero
+  sentence: Che numero di scarpe porta?
+  sentenceTranslation: What shoe size do you take?
+  explanation: Shoe sizes use numero and clothes use taglia.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-068
+  level: A2
+  frequencyRank: 68
+  situation: time-numbers
+  cardType: recognition
+  prompt: dal lunedì al venerdì
+  answer: from Monday to Friday
+  lemma: dal lunedì al venerdì
+  target: dal lunedì al venerdì
+  sentence: Lavoro dal lunedì al venerdì.
+  sentenceTranslation: I work from Monday to Friday.
+  explanation: Da and a mark the start and the end.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-069
+  level: A2
+  frequencyRank: 69
+  situation: travel
+  cardType: production
+  prompt: the journey
+  answer: il viaggio
+  lemma: il viaggio
+  target: Il viaggio
+  sentence: Il viaggio è stato lungo.
+  sentenceTranslation: The journey was long.
+  explanation: Buon viaggio wishes someone a good trip.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-070
+  level: A2
+  frequencyRank: 70
+  situation: daily-routine
+  cardType: recognition
+  prompt: ho mangiato
+  answer: I ate
+  acceptedAnswers: [I have eaten]
+  lemma: mangiare
+  target: ho mangiato
+  sentence: Ieri ho mangiato una pizza enorme.
+  sentenceTranslation: Yesterday I ate a huge pizza.
+  explanation: Passato prossimo with avere plus the past participle in ato.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-071
+  level: A2
+  frequencyRank: 71
+  situation: time-numbers
+  cardType: cloze
+  prompt: Il negozio apre ___.
+  answer: alle nove e mezza
+  acceptedAnswers: [alle nove e mezzo, alle nove e trenta, "alle 9:30"]
+  hint: (at half past nine)
+  lemma: le nove e mezza
+  target: alle nove e mezza
+  sentence: Il negozio apre alle nove e mezza.
+  sentenceTranslation: The shop opens at half past nine.
+  explanation: The preposition a joins the article le to form alle.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-072
+  level: A2
+  frequencyRank: 72
+  situation: food-dining
+  cardType: recognition
+  prompt: mi passi
+  answer: can you pass me
+  acceptedAnswers: [you pass me, will you pass me]
+  hint: (informal)
+  lemma: passare
+  target: Mi passi
+  sentence: Mi passi il sale, per favore?
+  sentenceTranslation: Can you pass me the salt, please?
+  explanation: A present tense question is a natural request in Italian.
+  grammarTags: [verb, indirect-object]
+
+- id: italian-a2-073
+  level: A2
+  frequencyRank: 73
+  situation: travel
+  cardType: cloze
+  prompt: Mi sono ___, può aiutarmi?
+  answer: perso
+  hint: (lost, male)
+  lemma: perdersi
+  target: perso
+  sentence: Mi sono perso, può aiutarmi?
+  sentenceTranslation: I'm lost, can you help me?
+  explanation: From perdersi, to get lost. A woman says persa.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-074
+  level: A2
+  frequencyRank: 74
+  situation: time-numbers
+  cardType: recognition
+  prompt: stamattina
+  answer: this morning
+  lemma: stamattina
+  target: Stamattina
+  sentence: Stamattina ho fatto una corsa.
+  sentenceTranslation: This morning I went for a run.
+  explanation: Short for questa mattina.
+  grammarTags: [adverb, time]
+
+- id: italian-a2-075
+  level: A2
+  frequencyRank: 75
+  situation: shopping
+  cardType: production
+  prompt: the need
+  answer: il bisogno
+  acceptedAnswers: [bisogno]
+  lemma: il bisogno
+  target: bisogno
+  sentence: Ho bisogno di un paio di occhiali.
+  sentenceTranslation: I need a pair of glasses.
+  explanation: Fixed phrase avere bisogno di.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-076
+  level: A2
+  frequencyRank: 76
+  situation: work-study
+  cardType: recognition
+  prompt: sapevo
+  answer: I knew
+  acceptedAnswers: [I used to know]
+  lemma: sapere
+  target: sapevo
+  sentence: Non sapevo che eri insegnante.
+  sentenceTranslation: I didn't know you were a teacher.
+  explanation: The passato prossimo ho saputo means I found out.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-077
+  level: A2
+  frequencyRank: 77
+  situation: daily-routine
+  cardType: cloze
+  prompt: Dove sono le chiavi? ___ più.
+  answer: Non le trovo
+  hint: (I can't find them)
+  lemma: trovarle
+  target: Non le trovo
+  sentence: Dove sono le chiavi? Non le trovo più.
+  sentenceTranslation: Where are the keys? I can't find them any more.
+  explanation: Italian often leaves out can with verbs of perception.
+  grammarTags: [verb, direct-object]
+
+- id: italian-a2-078
+  level: A2
+  frequencyRank: 78
+  situation: travel
+  cardType: recognition
+  prompt: andata e ritorno
+  answer: return
+  acceptedAnswers: [round trip]
+  lemma: andata e ritorno
+  target: andata e ritorno
+  sentence: Un biglietto di andata e ritorno per Pisa.
+  sentenceTranslation: A return ticket to Pisa.
+  explanation: A single ticket is solo andata.
+  grammarTags: [phrase]
+
+- id: italian-a2-079
+  level: A2
+  frequencyRank: 79
+  situation: work-study
+  cardType: cloze
+  prompt: Cerco ___ a tempo pieno.
+  answer: un lavoro
+  acceptedAnswers: [un impiego, un posto]
+  hint: (a job)
+  lemma: il lavoro
+  target: un lavoro
+  sentence: Cerco un lavoro a tempo pieno.
+  sentenceTranslation: I'm looking for a full-time job.
+  explanation: Part time is usually said in English.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-080
+  level: A2
+  frequencyRank: 80
+  situation: greetings
+  cardType: recognition
+  prompt: eravamo
+  answer: we were
+  acceptedAnswers: [we used to be]
+  lemma: essere
+  target: Eravamo
+  sentence: Eravamo compagni di scuola.
+  sentenceTranslation: We were schoolmates.
+  explanation: Stress falls on va, eraVAmo.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-081
+  level: A2
+  frequencyRank: 81
+  situation: connectors
+  cardType: recognition
+  prompt: finalmente
+  answer: at last
+  acceptedAnswers: [finally]
+  lemma: finalmente
+  target: Finalmente
+  sentence: Finalmente sei arrivato, ti aspettavo!
+  sentenceTranslation: You're here at last, I was waiting for you!
+  explanation: Expresses relief after a wait.
+  grammarTags: [adverb]
+
+- id: italian-a2-082
+  level: A2
+  frequencyRank: 82
+  situation: shopping
+  cardType: production
+  prompt: the price
+  answer: il prezzo
+  lemma: il prezzo
+  target: Il prezzo
+  sentence: Il prezzo è troppo alto.
+  sentenceTranslation: The price is too high.
+  explanation: A fixed price is prezzo fisso.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-083
+  level: A2
+  frequencyRank: 83
+  situation: greetings
+  cardType: cloze
+  prompt: È il compleanno di Anna, ___ un libro.
+  answer: le regalo
+  hint: (I'm giving her, as a gift)
+  lemma: regalarle
+  target: le regalo
+  sentence: È il compleanno di Anna, le regalo un libro.
+  sentenceTranslation: It's Anna's birthday, I'm giving her a book.
+  explanation: Le means to her. Regalare is to give as a present.
+  grammarTags: [verb, indirect-object]
+
+- id: italian-a2-084
+  level: A2
+  frequencyRank: 84
+  situation: travel
+  cardType: production
+  prompt: the flight
+  answer: il volo
+  lemma: il volo
+  target: Il volo
+  sentence: Il volo è stato cancellato.
+  sentenceTranslation: The flight has been cancelled.
+  explanation: From the verb volare, to fly.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-085
+  level: A2
+  frequencyRank: 85
+  situation: shopping
+  cardType: recognition
+  prompt: il resto
+  answer: the change
+  acceptedAnswers: [change]
+  lemma: il resto
+  target: il resto
+  sentence: Ecco il resto, signora.
+  sentenceTranslation: Here's your change, madam.
+  explanation: Money returned after you pay.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-086
+  level: A2
+  frequencyRank: 86
+  situation: time-numbers
+  cardType: cloze
+  prompt: Sei arrivato ___, non sono pronto.
+  answer: in anticipo
+  acceptedAnswers: [presto]
+  hint: (early, ahead of time)
+  lemma: in anticipo
+  target: in anticipo
+  sentence: Sei arrivato in anticipo, non sono pronto.
+  sentenceTranslation: You've arrived early, I'm not ready.
+  explanation: The opposite is in ritardo.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-087
+  level: A2
+  frequencyRank: 87
+  situation: connectors
+  cardType: cloze
+  prompt: Prima cuciniamo, ___ mangiamo tutti.
+  answer: infine
+  acceptedAnswers: [alla fine, poi]
+  hint: (finally, lastly)
+  lemma: infine
+  target: infine
+  sentence: Prima cuciniamo, infine mangiamo tutti.
+  sentenceTranslation: First we cook, and finally we all eat.
+  explanation: Closes a list of steps. Finalmente means at last.
+  grammarTags: [adverb]
+
+- id: italian-a2-088
+  level: A2
+  frequencyRank: 88
+  situation: health-help
+  cardType: recognition
+  prompt: gli occhi
+  answer: the eyes
+  acceptedAnswers: [eyes]
+  lemma: l'occhio
+  target: Gli occhi
+  sentence: Gli occhi sono rossi e stanchi.
+  sentenceTranslation: My eyes are red and tired.
+  explanation: Body parts normally take the article, not a possessive.
+  grammarTags: [noun, masculine, plural]
+
+- id: italian-a2-089
+  level: A2
+  frequencyRank: 89
+  situation: shopping
+  cardType: cloze
+  prompt: Vorrei ___ questa camicia, è piccola.
+  answer: cambiare
+  hint: (to exchange, to change)
+  lemma: cambiare
+  target: cambiare
+  sentence: Vorrei cambiare questa camicia, è piccola.
+  sentenceTranslation: I'd like to exchange this shirt, it's small.
+  explanation: The noun is il cambio.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-090
+  level: A2
+  frequencyRank: 90
+  situation: travel
+  cardType: recognition
+  prompt: il traffico
+  answer: the traffic
+  lemma: il traffico
+  target: Il traffico
+  sentence: Il traffico è terribile la mattina.
+  sentenceTranslation: The traffic is terrible in the morning.
+  explanation: C'è traffico means the roads are busy.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-091
+  level: A2
+  frequencyRank: 91
+  situation: opinions
+  cardType: recognition
+  prompt: sarà
+  answer: he must be
+  acceptedAnswers: [he will be, she will be, it will be]
+  target: sarà
+  sentence: Marco non risponde, sarà occupato.
+  sentenceTranslation: Marco isn't answering, he must be busy.
+  explanation: The future can express a guess about the present.
+  grammarTags: [verb, future]
+
+- id: italian-a2-092
+  level: A2
+  frequencyRank: 92
+  situation: food-dining
+  cardType: cloze
+  prompt: Che buoni i biscotti! ___ due.
+  answer: Ne prendo
+  acceptedAnswers: [Ne mangio, Ne voglio]
+  hint: (I'll take ... of them)
+  lemma: prenderne
+  target: Ne prendo
+  sentence: Che buoni i biscotti! Ne prendo due.
+  sentenceTranslation: What good biscuits! I'll take two of them.
+  explanation: Ne is required when a quantity replaces the noun.
+  grammarTags: [verb, particle-ne]
+
+- id: italian-a2-093
+  level: A2
+  frequencyRank: 93
+  situation: work-study
+  cardType: recognition
+  prompt: il capo
+  answer: the boss
+  acceptedAnswers: [boss]
+  lemma: il capo
+  target: Il capo
+  sentence: Il capo è in riunione.
+  sentenceTranslation: The boss is in a meeting.
+  explanation: Capo also means head in some set phrases.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-094
+  level: A2
+  frequencyRank: 94
+  situation: health-help
+  cardType: recognition
+  prompt: mi sento
+  answer: I feel
+  acceptedAnswers: [I'm feeling, I am feeling]
+  lemma: sentirsi
+  target: Mi sento
+  sentence: Mi sento molto debole oggi.
+  sentenceTranslation: I feel very weak today.
+  explanation: Sentire without the pronoun means to hear or to feel something.
+  grammarTags: [verb, reflexive]
+
+- id: italian-a2-095
+  level: A2
+  frequencyRank: 95
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ d'oliva è fondamentale in cucina.
+  answer: L'olio
+  hint: (the oil)
+  lemma: l'olio
+  target: L'olio
+  sentence: L'olio d'oliva è fondamentale in cucina.
+  sentenceTranslation: Olive oil is essential in cooking.
+  explanation: Italian usually specifies d'oliva or di semi.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-096
+  level: A2
+  frequencyRank: 96
+  situation: shopping
+  cardType: cloze
+  prompt: Queste scarpe sono belle, ___.
+  answer: le prendo
+  acceptedAnswers: [le compro]
+  hint: (I'll take them)
+  lemma: prenderle
+  target: le prendo
+  sentence: Queste scarpe sono belle, le prendo.
+  sentenceTranslation: These shoes are nice, I'll take them.
+  explanation: Le replaces a feminine plural noun.
+  grammarTags: [verb, direct-object]
+
+- id: italian-a2-097
+  level: A2
+  frequencyRank: 97
+  situation: health-help
+  cardType: production
+  prompt: the police
+  answer: la polizia
+  lemma: la polizia
+  target: la polizia
+  sentence: Devo chiamare la polizia.
+  sentenceTranslation: I have to call the police.
+  explanation: Takes a singular verb in Italian.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-098
+  level: A2
+  frequencyRank: 98
+  situation: travel
+  cardType: production
+  prompt: the bridge
+  answer: il ponte
+  lemma: il ponte
+  target: Il ponte
+  sentence: Il ponte è molto antico.
+  sentenceTranslation: The bridge is very old.
+  explanation: Fare il ponte means to take a long weekend.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-099
+  level: A2
+  frequencyRank: 99
+  situation: shopping
+  cardType: cloze
+  prompt: Questa giacca ___ in rete.
+  answer: costa meno
+  hint: (it costs less)
+  lemma: costare meno
+  target: costa meno
+  sentence: Questa giacca costa meno in rete.
+  sentenceTranslation: This jacket costs less online.
+  explanation: Più and meno follow the verb directly.
+  grammarTags: [verb, present]
+
+- id: italian-a2-100
+  level: A2
+  frequencyRank: 100
+  situation: health-help
+  cardType: recognition
+  prompt: potevo
+  answer: I could
+  acceptedAnswers: [I was able to]
+  lemma: potere
+  target: potevo
+  sentence: Non potevo parlare, avevo mal di gola.
+  sentenceTranslation: I couldn't speak, I had a sore throat.
+  explanation: Describes an ongoing situation, not a single event.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-101
+  level: A2
+  frequencyRank: 101
+  situation: travel
+  cardType: recognition
+  prompt: accanto
+  answer: next to
+  acceptedAnswers: [beside]
+  lemma: accanto
+  target: accanto
+  sentence: La banca è accanto alla posta.
+  sentenceTranslation: The bank is next to the post office.
+  explanation: Takes a before the noun.
+  grammarTags: [adverb, place]
+
+- id: italian-a2-102
+  level: A2
+  frequencyRank: 102
+  situation: shopping
+  cardType: cloze
+  prompt: ___ troppo questo mese.
+  answer: Ho speso
+  hint: (I spent, money)
+  lemma: spendere
+  target: Ho speso
+  sentence: Ho speso troppo questo mese.
+  sentenceTranslation: I spent too much this month.
+  explanation: Only for money. For time use passare.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-103
+  level: A2
+  frequencyRank: 103
+  situation: daily-routine
+  cardType: recognition
+  prompt: dovevo
+  answer: I was supposed to
+  acceptedAnswers: [I had to]
+  lemma: dovere
+  target: Dovevo
+  sentence: Dovevo chiamarti, ma ho dimenticato.
+  sentenceTranslation: I was supposed to call you, but I forgot.
+  explanation: Often suggests that the plan did not happen.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-104
+  level: A2
+  frequencyRank: 104
+  situation: health-help
+  cardType: cloze
+  prompt: Lavati ___ prima di mangiare.
+  answer: le mani
+  hint: (the hands)
+  lemma: la mano
+  target: le mani
+  sentence: Lavati le mani prima di mangiare.
+  sentenceTranslation: Wash your hands before eating.
+  explanation: Mano ends in o but is feminine.
+  grammarTags: [noun, feminine, plural]
+
+- id: italian-a2-105
+  level: A2
+  frequencyRank: 105
+  situation: shopping
+  cardType: recognition
+  prompt: provare
+  answer: to try on
+  acceptedAnswers: [to try, try on, try]
+  lemma: provare
+  target: provare
+  sentence: Posso provare questa gonna?
+  sentenceTranslation: Can I try on this skirt?
+  explanation: Il camerino is the fitting room.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-106
+  level: A2
+  frequencyRank: 106
+  situation: food-dining
+  cardType: production
+  prompt: we drank
+  answer: abbiamo bevuto
+  acceptedAnswers: [noi abbiamo bevuto]
+  lemma: bere
+  target: Abbiamo bevuto
+  sentence: Abbiamo bevuto un vino buonissimo.
+  sentenceTranslation: We drank a really good wine.
+  explanation: Bevuto comes from the stem bev.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-107
+  level: A2
+  frequencyRank: 107
+  situation: opinions
+  cardType: production
+  prompt: I liked it
+  answer: mi è piaciuto
+  hint: (masculine thing)
+  lemma: piacere
+  target: Mi è piaciuto
+  sentence: Il film? Mi è piaciuto molto.
+  sentenceTranslation: The film? I liked it a lot.
+  explanation: Piacere takes essere and agrees with the thing liked.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-108
+  level: A2
+  frequencyRank: 108
+  situation: health-help
+  cardType: recognition
+  prompt: ho dormito
+  answer: I slept
+  acceptedAnswers: [I have slept]
+  lemma: dormire
+  target: Ho dormito
+  sentence: Ho dormito male stanotte.
+  sentenceTranslation: I slept badly last night.
+  explanation: Stanotte can mean last night or tonight.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-109
+  level: A2
+  frequencyRank: 109
+  situation: greetings
+  cardType: production
+  prompt: I'll call you
+  answer: ti chiamo
+  acceptedAnswers: [io ti chiamo, ti chiamerò, ti telefono]
+  hint: (informal)
+  lemma: chiamare
+  target: Ti chiamo
+  sentence: Ti chiamo più tardi.
+  sentenceTranslation: I'll call you later.
+  explanation: Ti covers both you and to you.
+  grammarTags: [verb, direct-object]
+
+- id: italian-a2-110
+  level: A2
+  frequencyRank: 110
+  situation: food-dining
+  cardType: recognition
+  prompt: le uova
+  answer: the eggs
+  acceptedAnswers: [eggs]
+  lemma: l'uovo
+  target: Le uova
+  sentence: Le uova sono nel frigorifero.
+  sentenceTranslation: The eggs are in the fridge.
+  explanation: Irregular noun, masculine in the singular and feminine in the plural.
+  grammarTags: [noun, feminine, plural]
+
+- id: italian-a2-111
+  level: A2
+  frequencyRank: 111
+  situation: shopping
+  cardType: production
+  prompt: the bank
+  answer: la banca
+  acceptedAnswers: [banca]
+  lemma: la banca
+  target: banca
+  sentence: Devo andare in banca.
+  sentenceTranslation: I have to go to the bank.
+  explanation: Do not confuse it with banco, a desk or counter.
+  grammarTags: [noun, feminine]
+
+- id: italian-a2-112
+  level: A2
+  frequencyRank: 112
+  situation: greetings
+  cardType: production
+  prompt: my son
+  answer: mio figlio
+  lemma: il figlio
+  target: Mio figlio
+  sentence: Mio figlio ha tre anni.
+  sentenceTranslation: My son is three years old.
+  explanation: Mia figlia is my daughter.
+  grammarTags: [noun, masculine, singular, possessive]
+
+- id: italian-a2-113
+  level: A2
+  frequencyRank: 113
+  situation: travel
+  cardType: recognition
+  prompt: ci metto
+  answer: it takes me
+  acceptedAnswers: [I take]
+  lemma: metterci
+  target: Ci metto
+  sentence: Ci metto mezz'ora per arrivare al lavoro.
+  sentenceTranslation: It takes me half an hour to get to work.
+  explanation: Metterci is personal while ci vuole is impersonal.
+  grammarTags: [verb, particle-ci]
+
+- id: italian-a2-114
+  level: A2
+  frequencyRank: 114
+  situation: food-dining
+  cardType: cloze
+  prompt: Preferisco le cose ___.
+  answer: dolci
+  hint: (sweet)
+  lemma: dolce
+  target: dolci
+  sentence: Preferisco le cose dolci.
+  sentenceTranslation: I prefer sweet things.
+  explanation: As a noun il dolce is dessert.
+  grammarTags: [adjective]
+
+- id: italian-a2-115
+  level: A2
+  frequencyRank: 115
+  situation: daily-routine
+  cardType: recognition
+  prompt: il tempo
+  answer: the weather
+  acceptedAnswers: [the time, weather, time]
+  lemma: il tempo
+  target: Il tempo
+  sentence: Il tempo è bello oggi.
+  sentenceTranslation: The weather is nice today.
+  explanation: Context tells you if it means time or weather.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-116
+  level: A2
+  frequencyRank: 116
+  situation: travel
+  cardType: production
+  prompt: to turn
+  answer: girare
+  acceptedAnswers: [svoltare]
+  lemma: girare
+  target: girare
+  sentence: Dobbiamo girare al semaforo.
+  sentenceTranslation: We have to turn at the traffic light.
+  explanation: Also means to go around and to shoot a film.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-117
+  level: A2
+  frequencyRank: 117
+  situation: work-study
+  cardType: production
+  prompt: the manager
+  answer: il direttore
+  acceptedAnswers: [il responsabile, il manager]
+  hint: (male)
+  lemma: il direttore
+  target: Il direttore
+  sentence: Il direttore è molto severo.
+  sentenceTranslation: The manager is very strict.
+  explanation: The feminine is la direttrice.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-118
+  level: A2
+  frequencyRank: 118
+  situation: opinions
+  cardType: cloze
+  prompt: La situazione è ___ di prima.
+  answer: peggiore
+  hint: (worse, adjective)
+  lemma: peggiore
+  target: peggiore
+  sentence: La situazione è peggiore di prima.
+  sentenceTranslation: The situation is worse than before.
+  explanation: The adverb is peggio.
+  grammarTags: [adjective, comparative]
+
+- id: italian-a2-119
+  level: A2
+  frequencyRank: 119
+  situation: greetings
+  cardType: production
+  prompt: the neighbour
+  answer: il vicino
+  acceptedAnswers: [il vicino di casa]
+  hint: (male)
+  lemma: il vicino
+  target: Il vicino
+  sentence: Il vicino di casa è rumoroso.
+  sentenceTranslation: The neighbour is noisy.
+  explanation: Often said in full as il vicino di casa.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-120
+  level: A2
+  frequencyRank: 120
+  situation: connectors
+  cardType: recognition
+  prompt: tranne
+  answer: except
+  acceptedAnswers: [apart from]
+  lemma: tranne
+  target: tranne
+  sentence: Vengono tutti tranne Giulio.
+  sentenceTranslation: Everyone is coming except Giulio.
+  explanation: Eccetto and a parte are close alternatives.
+  grammarTags: [preposition]
+
+- id: italian-a2-121
+  level: A2
+  frequencyRank: 121
+  situation: food-dining
+  cardType: recognition
+  prompt: la torta
+  answer: the cake
+  acceptedAnswers: [the pie, cake, pie]
+  lemma: la torta
+  target: La torta
+  sentence: La torta di mele è ancora calda.
+  sentenceTranslation: The apple cake is still warm.
+  explanation: Covers both cakes and sweet pies.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-122
+  level: A2
+  frequencyRank: 122
+  situation: travel
+  cardType: cloze
+  prompt: Dobbiamo ___ alla prossima fermata.
+  answer: scendere
+  hint: (to get off, to go down)
+  lemma: scendere
+  target: scendere
+  sentence: Dobbiamo scendere alla prossima fermata.
+  sentenceTranslation: We have to get off at the next stop.
+  explanation: The opposite is salire.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-123
+  level: A2
+  frequencyRank: 123
+  situation: daily-routine
+  cardType: recognition
+  prompt: mi sono alzata
+  answer: I got up
+  lemma: alzarsi
+  target: mi sono alzata
+  sentence: Stamattina mi sono alzata tardi.
+  sentenceTranslation: This morning I got up late.
+  explanation: The final a shows that the speaker is a woman.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-124
+  level: A2
+  frequencyRank: 124
+  situation: greetings
+  cardType: cloze
+  prompt: ___ vivono in Francia.
+  answer: I miei genitori
+  hint: (my parents)
+  lemma: i genitori
+  target: I miei genitori
+  sentence: I miei genitori vivono in Francia.
+  sentenceTranslation: My parents live in France.
+  explanation: Parenti means relatives, a false friend.
+  grammarTags: [noun, masculine, plural]
+
+- id: italian-a2-125
+  level: A2
+  frequencyRank: 125
+  situation: travel
+  cardType: recognition
+  prompt: la mappa
+  answer: the map
+  lemma: la mappa
+  target: La mappa
+  sentence: La mappa è sul telefono.
+  sentenceTranslation: The map is on the phone.
+  explanation: A city map can also be called la cartina.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-126
+  level: A2
+  frequencyRank: 126
+  situation: connectors
+  cardType: cloze
+  prompt: Non mangio ___.
+  answer: né carne né pesce
+  hint: (neither meat nor fish)
+  lemma: né
+  target: né carne né pesce
+  sentence: Non mangio né carne né pesce.
+  sentenceTranslation: I eat neither meat nor fish.
+  explanation: The accent separates it from the pronoun ne.
+  grammarTags: [conjunction]
+
+- id: italian-a2-127
+  level: A2
+  frequencyRank: 127
+  situation: greetings
+  cardType: production
+  prompt: tall
+  answer: alto
+  hint: (masculine)
+  lemma: alto
+  target: alto
+  sentence: È alto e magro.
+  sentenceTranslation: He is tall and thin.
+  explanation: Also means high and loud in volume.
+  grammarTags: [adjective]
+
+- id: italian-a2-128
+  level: A2
+  frequencyRank: 128
+  situation: work-study
+  cardType: production
+  prompt: the students
+  answer: gli studenti
+  acceptedAnswers: [le studentesse]
+  lemma: lo studente
+  target: Gli studenti
+  sentence: Gli studenti sono in aula.
+  sentenceTranslation: The students are in the classroom.
+  explanation: Gli is the plural of lo.
+  grammarTags: [noun, masculine, plural]
+
+- id: italian-a2-129
+  level: A2
+  frequencyRank: 129
+  situation: opinions
+  cardType: recognition
+  prompt: ti va
+  answer: do you fancy
+  acceptedAnswers: [do you feel like, would you like]
+  hint: (informal)
+  lemma: andare
+  target: Ti va
+  sentence: Ti va un gelato?
+  sentenceTranslation: Do you fancy an ice cream?
+  explanation: Informal invitation, literally does it go to you.
+  grammarTags: [verb, indirect-object]
+
+- id: italian-a2-130
+  level: A2
+  frequencyRank: 130
+  situation: greetings
+  cardType: production
+  prompt: he was called
+  answer: si chiamava
+  lemma: chiamarsi
+  target: si chiamava
+  sentence: Come si chiamava il tuo cane?
+  sentenceTranslation: What was your dog called?
+  explanation: Reflexive pronouns stay before the verb in every tense.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-131
+  level: A2
+  frequencyRank: 131
+  situation: work-study
+  cardType: recognition
+  prompt: un errore
+  answer: a mistake
+  acceptedAnswers: [an error, mistake]
+  lemma: l'errore
+  target: un errore
+  sentence: Ho fatto un errore nel test.
+  sentenceTranslation: I made a mistake in the test.
+  explanation: The matching verb is fare, to make.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-132
+  level: A2
+  frequencyRank: 132
+  situation: opinions
+  cardType: production
+  prompt: it seems to me
+  answer: mi sembra
+  acceptedAnswers: [mi pare]
+  lemma: sembrare
+  target: Mi sembra
+  sentence: Mi sembra una buona idea.
+  sentenceTranslation: It seems like a good idea to me.
+  explanation: Works like mi piace.
+  grammarTags: [verb, indirect-object]
+
+- id: italian-a2-133
+  level: A2
+  frequencyRank: 133
+  situation: greetings
+  cardType: recognition
+  prompt: ci sentiamo
+  answer: we'll be in touch
+  acceptedAnswers: [we'll talk, talk to you]
+  target: Ci sentiamo
+  sentence: Ci sentiamo la settimana prossima.
+  sentenceTranslation: We'll be in touch next week.
+  explanation: Literally we hear each other, a common way to end a call.
+  grammarTags: [verb, reciprocal]
+
+- id: italian-a2-134
+  level: A2
+  frequencyRank: 134
+  situation: food-dining
+  cardType: cloze
+  prompt: Mi porta ___ pulito, per favore?
+  answer: un bicchiere
+  hint: (a glass)
+  lemma: il bicchiere
+  target: un bicchiere
+  sentence: Mi porta un bicchiere pulito, per favore?
+  sentenceTranslation: Could you bring me a clean glass, please?
+  explanation: Un bicchiere is for drinking. The material is il vetro.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-135
+  level: A2
+  frequencyRank: 135
+  situation: opinions
+  cardType: recognition
+  prompt: credo di sì
+  answer: I think so
+  acceptedAnswers: [I believe so]
+  lemma: credere
+  target: Credo di sì
+  sentence: Credo di sì, ma non sono sicuro.
+  sentenceTranslation: I think so, but I'm not sure.
+  explanation: The negative reply is credo di no.
+  grammarTags: [phrase]
+
+- id: italian-a2-136
+  level: A2
+  frequencyRank: 136
+  situation: greetings
+  cardType: production
+  prompt: let me know
+  answer: fammi sapere
+  hint: (informal)
+  lemma: fare sapere
+  target: Fammi sapere
+  sentence: Fammi sapere a che ora arrivi.
+  sentenceTranslation: Let me know what time you arrive.
+  explanation: Fa plus mi becomes fammi with double m.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-137
+  level: A2
+  frequencyRank: 137
+  situation: travel
+  cardType: production
+  prompt: to visit (a place)
+  answer: visitare
+  lemma: visitare
+  target: visitare
+  sentence: Voglio visitare il castello.
+  sentenceTranslation: I want to visit the castle.
+  explanation: For people say andare a trovare.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-138
+  level: A2
+  frequencyRank: 138
+  situation: work-study
+  cardType: cloze
+  prompt: Domani ho ___ di storia.
+  answer: un esame
+  hint: (an exam)
+  lemma: l'esame
+  target: un esame
+  sentence: Domani ho un esame di storia.
+  sentenceTranslation: Tomorrow I have a history exam.
+  explanation: To take an exam is dare or fare un esame.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-139
+  level: A2
+  frequencyRank: 139
+  situation: food-dining
+  cardType: production
+  prompt: the bottle
+  answer: la bottiglia
+  lemma: la bottiglia
+  target: La bottiglia
+  sentence: La bottiglia è vuota.
+  sentenceTranslation: The bottle is empty.
+  explanation: Una bottiglia di vino is a bottle of wine.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-140
+  level: A2
+  frequencyRank: 140
+  situation: daily-routine
+  cardType: cloze
+  prompt: Cosa ___ in questo momento?
+  answer: stai facendo
+  acceptedAnswers: [fai, tu stai facendo]
+  hint: (are you doing, informal)
+  target: stai facendo
+  sentence: Cosa stai facendo in questo momento?
+  sentenceTranslation: What are you doing at the moment?
+  explanation: The gerund facendo comes from the old stem fac.
+  grammarTags: [verb, gerund]
+
+- id: italian-a2-141
+  level: A2
+  frequencyRank: 141
+  situation: time-numbers
+  cardType: cloze
+  prompt: Partiamo per Roma ___ all'alba.
+  answer: dopodomani
+  acceptedAnswers: [dopo domani]
+  hint: (the day after tomorrow)
+  lemma: dopodomani
+  target: dopodomani
+  sentence: Partiamo per Roma dopodomani all'alba.
+  sentenceTranslation: We're leaving for Rome the day after tomorrow at dawn.
+  explanation: One single word in Italian.
+  grammarTags: [adverb, time]
+
+- id: italian-a2-142
+  level: A2
+  frequencyRank: 142
+  situation: health-help
+  cardType: production
+  prompt: an appointment
+  answer: un appuntamento
+  lemma: l'appuntamento
+  target: un appuntamento
+  sentence: Ho un appuntamento con il medico.
+  sentenceTranslation: I have an appointment with the doctor.
+  explanation: Also used for a romantic date.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-143
+  level: A2
+  frequencyRank: 143
+  situation: work-study
+  cardType: cloze
+  prompt: Il professore ___ la grammatica.
+  answer: spiega
+  hint: (he explains)
+  lemma: spiegare
+  target: spiega
+  sentence: Il professore spiega la grammatica.
+  sentenceTranslation: The teacher explains the grammar.
+  explanation: The h appears in tu spieghi.
+  grammarTags: [verb, present]
+
+- id: italian-a2-144
+  level: A2
+  frequencyRank: 144
+  situation: food-dining
+  cardType: cloze
+  prompt: Buono questo pane, ___ sempre qui.
+  answer: lo compro
+  acceptedAnswers: [lo prendo]
+  hint: (I buy it)
+  lemma: comprarlo
+  target: lo compro
+  sentence: Buono questo pane, lo compro sempre qui.
+  sentenceTranslation: This bread is good, I always buy it here.
+  explanation: Lo replaces a masculine singular noun such as il pane.
+  grammarTags: [verb, direct-object]
+
+- id: italian-a2-145
+  level: A2
+  frequencyRank: 145
+  situation: health-help
+  cardType: recognition
+  prompt: il braccio
+  answer: the arm
+  acceptedAnswers: [arm]
+  lemma: il braccio
+  target: il braccio
+  sentence: Mi sono rotto il braccio.
+  sentenceTranslation: I broke my arm.
+  explanation: The plural is irregular and feminine, le braccia.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-146
+  level: A2
+  frequencyRank: 146
+  situation: work-study
+  cardType: production
+  prompt: to learn
+  answer: imparare
+  lemma: imparare
+  target: imparare
+  sentence: Voglio imparare bene l'italiano.
+  sentenceTranslation: I want to learn Italian well.
+  explanation: Before a verb it takes a, as in imparare a nuotare.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-147
+  level: A2
+  frequencyRank: 147
+  situation: greetings
+  cardType: cloze
+  prompt: Lei è ___ del dottore.
+  answer: la figlia
+  hint: (the daughter)
+  lemma: la figlia
+  target: la figlia
+  sentence: Lei è la figlia del dottore.
+  sentenceTranslation: She's the doctor's daughter.
+  explanation: The plural is le figlie.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-148
+  level: A2
+  frequencyRank: 148
+  situation: shopping
+  cardType: cloze
+  prompt: Mi piace ___ nella vetrina.
+  answer: quel vestito
+  acceptedAnswers: [quell'abito]
+  hint: (that dress)
+  lemma: il vestito
+  target: quel vestito
+  sentence: Mi piace quel vestito nella vetrina.
+  sentenceTranslation: I like that dress in the shop window.
+  explanation: Il vestito can be a dress or a man's suit.
+  grammarTags: [noun, masculine, singular, possessive]
+
+- id: italian-a2-149
+  level: A2
+  frequencyRank: 149
+  situation: food-dining
+  cardType: production
+  prompt: the chicken
+  answer: il pollo
+  lemma: il pollo
+  target: Il pollo
+  sentence: Il pollo arrosto è pronto.
+  sentenceTranslation: The roast chicken is ready.
+  explanation: A live hen is una gallina.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-150
+  level: A2
+  frequencyRank: 150
+  situation: greetings
+  cardType: recognition
+  prompt: non ti preoccupare
+  answer: don't worry
+  hint: (informal)
+  lemma: preoccuparsi
+  target: Non ti preoccupare
+  sentence: Non ti preoccupare, va tutto bene.
+  sentenceTranslation: Don't worry, everything's fine.
+  explanation: A negative tu command uses non plus the infinitive.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-151
+  level: A2
+  frequencyRank: 151
+  situation: shopping
+  cardType: production
+  prompt: to sell
+  answer: vendere
+  lemma: vendere
+  target: vendere
+  sentence: Vorrei vendere la mia bicicletta.
+  sentenceTranslation: I'd like to sell my bicycle.
+  explanation: Regular -ere verb with the participle venduto.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-152
+  level: A2
+  frequencyRank: 152
+  situation: work-study
+  cardType: cloze
+  prompt: Mentre ___, ascoltavo la radio.
+  answer: lavoravo
+  acceptedAnswers: [stavo lavorando]
+  hint: (I was working)
+  lemma: lavorare
+  target: lavoravo
+  sentence: Mentre lavoravo, ascoltavo la radio.
+  sentenceTranslation: While I was working, I was listening to the radio.
+  explanation: Mentre is normally followed by the imperfetto.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-153
+  level: A2
+  frequencyRank: 153
+  situation: opinions
+  cardType: recognition
+  prompt: non vedo l'ora
+  answer: I can't wait
+  acceptedAnswers: [I'm looking forward to it, I am looking forward to it]
+  lemma: non vedere l'ora
+  target: Non vedo l'ora
+  sentence: Non vedo l'ora di partire!
+  sentenceTranslation: I can't wait to leave!
+  explanation: Literally I don't see the hour. Add di before a verb.
+  grammarTags: [phrase]
+
+- id: italian-a2-154
+  level: A2
+  frequencyRank: 154
+  situation: food-dining
+  cardType: production
+  prompt: the knife
+  answer: il coltello
+  lemma: il coltello
+  target: Il coltello
+  sentence: Il coltello non taglia bene.
+  sentenceTranslation: The knife doesn't cut well.
+  explanation: The plural is i coltelli.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-155
+  level: A2
+  frequencyRank: 155
+  situation: daily-routine
+  cardType: recognition
+  prompt: giocavo
+  answer: I used to play
+  acceptedAnswers: [I played, I was playing]
+  lemma: giocare
+  target: giocavo
+  sentence: Da piccolo giocavo sempre a calcio.
+  sentenceTranslation: As a child I always played football.
+  explanation: The imperfetto describes past habits.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-156
+  level: A2
+  frequencyRank: 156
+  situation: opinions
+  cardType: cloze
+  prompt: Non sono ___, devo controllare.
+  answer: sicuro
+  acceptedAnswers: [certo]
+  hint: (sure, male)
+  lemma: sicuro
+  target: sicuro
+  sentence: Non sono sicuro, devo controllare.
+  sentenceTranslation: I'm not sure, I have to check.
+  explanation: Also means safe. A woman says sicura.
+  grammarTags: [adjective]
+
+- id: italian-a2-157
+  level: A2
+  frequencyRank: 157
+  situation: work-study
+  cardType: production
+  prompt: the colleague
+  answer: il collega
+  hint: (male)
+  lemma: il collega
+  target: Il collega
+  sentence: Il collega di Anna è in ferie.
+  sentenceTranslation: Anna's colleague is on holiday.
+  explanation: The feminine is la collega and plurals are colleghi and colleghe.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-158
+  level: A2
+  frequencyRank: 158
+  situation: shopping
+  cardType: recognition
+  prompt: la cassa
+  answer: the till
+  acceptedAnswers: [the cash desk, the checkout, till, cash desk, checkout]
+  lemma: la cassa
+  target: La cassa
+  sentence: La cassa è in fondo al negozio.
+  sentenceTranslation: The till is at the back of the shop.
+  explanation: In many bars you pay at the cassa first.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-159
+  level: A2
+  frequencyRank: 159
+  situation: time-numbers
+  cardType: production
+  prompt: I will make
+  answer: farò
+  acceptedAnswers: [io farò, preparerò]
+  target: farò
+  sentence: Domenica farò una torta.
+  sentenceTranslation: On Sunday I'll make a cake.
+  explanation: Fare keeps the a in the future, farò.
+  grammarTags: [verb, future]
+
+- id: italian-a2-160
+  level: A2
+  frequencyRank: 160
+  situation: work-study
+  cardType: cloze
+  prompt: Mi puoi dare ___?
+  answer: il tuo numero
+  hint: (your number, informal)
+  lemma: il numero
+  target: il tuo numero
+  sentence: Mi puoi dare il tuo numero?
+  sentenceTranslation: Can you give me your number?
+  explanation: Possessives keep the article, unlike with family members.
+  grammarTags: [noun, masculine, singular, possessive]
+
+- id: italian-a2-161
+  level: A2
+  frequencyRank: 161
+  situation: greetings
+  cardType: recognition
+  prompt: i capelli
+  answer: the hair
+  acceptedAnswers: [hair]
+  lemma: i capelli
+  target: i capelli
+  sentence: Ho i capelli corti e neri.
+  sentenceTranslation: I have short black hair.
+  explanation: Always plural for the hair on the head.
+  grammarTags: [noun, masculine, plural]
+
+- id: italian-a2-162
+  level: A2
+  frequencyRank: 162
+  situation: connectors
+  cardType: recognition
+  prompt: tutti
+  answer: everyone
+  acceptedAnswers: [everybody, all]
+  lemma: tutti
+  target: Tutti
+  sentence: Tutti parlano allo stesso tempo.
+  sentenceTranslation: Everyone is talking at the same time.
+  explanation: Takes a plural verb, unlike English everyone.
+  grammarTags: [pronoun]
+
+- id: italian-a2-163
+  level: A2
+  frequencyRank: 163
+  situation: work-study
+  cardType: production
+  prompt: replied
+  answer: risposto
+  hint: (past participle)
+  lemma: rispondere
+  target: risposto
+  sentence: Ho già risposto alla mail.
+  sentenceTranslation: I've already replied to the email.
+  explanation: Rispondere takes a before the person or thing.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-164
+  level: A2
+  frequencyRank: 164
+  situation: health-help
+  cardType: cloze
+  prompt: Ho ___, è terribile.
+  answer: mal di denti
+  hint: (toothache)
+  lemma: il mal di denti
+  target: mal di denti
+  sentence: Ho mal di denti, è terribile.
+  sentenceTranslation: I have toothache, it's terrible.
+  explanation: Mal di works with testa, gola, pancia and schiena.
+  grammarTags: [phrase]
+
+- id: italian-a2-165
+  level: A2
+  frequencyRank: 165
+  situation: shopping
+  cardType: cloze
+  prompt: C'è ___ per studenti?
+  answer: uno sconto
+  hint: (a discount)
+  lemma: lo sconto
+  target: uno sconto
+  sentence: C'è uno sconto per studenti?
+  sentenceTranslation: Is there a discount for students?
+  explanation: Uno is used before s plus consonant.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-166
+  level: A2
+  frequencyRank: 166
+  situation: work-study
+  cardType: production
+  prompt: the photo
+  answer: la foto
+  lemma: la foto
+  target: La foto
+  sentence: La foto è bellissima.
+  sentenceTranslation: The photo is gorgeous.
+  explanation: Short for fotografia, so it is feminine and invariable.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-167
+  level: A2
+  frequencyRank: 167
+  situation: health-help
+  cardType: recognition
+  prompt: la ricetta
+  answer: the prescription
+  acceptedAnswers: [the recipe, prescription, recipe]
+  lemma: la ricetta
+  target: La ricetta
+  sentence: La ricetta del medico è in borsa.
+  sentenceTranslation: The doctor's prescription is in the bag.
+  explanation: The same word is used for cooking recipes.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-168
+  level: A2
+  frequencyRank: 168
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ogni estate ___ al lago.
+  answer: andavamo
+  hint: (we used to go)
+  target: andavamo
+  sentence: Ogni estate andavamo al lago.
+  sentenceTranslation: Every summer we used to go to the lake.
+  explanation: Regular in the imperfetto although irregular in the present.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-169
+  level: A2
+  frequencyRank: 169
+  situation: work-study
+  cardType: recognition
+  prompt: la biblioteca
+  answer: the library
+  acceptedAnswers: [library]
+  lemma: la biblioteca
+  target: La biblioteca
+  sentence: La biblioteca chiude alle sei.
+  sentenceTranslation: The library closes at six.
+  explanation: La libreria is a bookshop, a classic false friend.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-170
+  level: A2
+  frequencyRank: 170
+  situation: greetings
+  cardType: recognition
+  prompt: abitavano
+  answer: they lived
+  acceptedAnswers: [they used to live]
+  lemma: abitare
+  target: abitavano
+  sentence: I miei nonni abitavano in montagna.
+  sentenceTranslation: My grandparents lived in the mountains.
+  explanation: The stress falls on the third last syllable, abiTAvano.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-171
+  level: A2
+  frequencyRank: 171
+  situation: connectors
+  cardType: cloze
+  prompt: ___ studente ha un libro.
+  answer: Ogni
+  acceptedAnswers: [Ciascuno]
+  hint: (every, each)
+  lemma: ogni
+  target: Ogni
+  sentence: Ogni studente ha un libro.
+  sentenceTranslation: Every student has a book.
+  explanation: Invariable and always followed by a singular noun.
+  grammarTags: [adjective, indefinite]
+
+- id: italian-a2-172
+  level: A2
+  frequencyRank: 172
+  situation: travel
+  cardType: recognition
+  prompt: l'orologio
+  answer: the clock
+  acceptedAnswers: [the watch, clock, watch]
+  lemma: l'orologio
+  target: L'orologio
+  sentence: L'orologio della stazione è fermo.
+  sentenceTranslation: The station clock has stopped.
+  explanation: Covers both wall clocks and wristwatches.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-173
+  level: A2
+  frequencyRank: 173
+  situation: work-study
+  cardType: cloze
+  prompt: Se vedi Luca, ___ di chiamarmi.
+  answer: digli
+  hint: (tell him, informal)
+  lemma: dire
+  target: digli
+  sentence: Se vedi Luca, digli di chiamarmi.
+  sentenceTranslation: If you see Luca, tell him to call me.
+  explanation: Short imperatives double the pronoun consonant, except with gli.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-174
+  level: A2
+  frequencyRank: 174
+  situation: greetings
+  cardType: cloze
+  prompt: ___ niente a Marco, è una sorpresa.
+  answer: Non dire
+  hint: (don't say, informal)
+  target: Non dire
+  sentence: Non dire niente a Marco, è una sorpresa.
+  sentenceTranslation: Don't say anything to Marco, it's a surprise.
+  explanation: Non plus infinitive for a negative tu command.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-175
+  level: A2
+  frequencyRank: 175
+  situation: travel
+  cardType: recognition
+  prompt: la coincidenza
+  answer: the connection
+  acceptedAnswers:
+    [the connecting train, the coincidence, connection, connecting train, coincidence]
+  lemma: la coincidenza
+  target: La coincidenza
+  sentence: La coincidenza parte tra dieci minuti.
+  sentenceTranslation: The connecting train leaves in ten minutes.
+  explanation: In stations it means a connection.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-176
+  level: A2
+  frequencyRank: 176
+  situation: opinions
+  cardType: production
+  prompt: do you feel like
+  answer: hai voglia
+  acceptedAnswers: [tu hai voglia]
+  hint: (informal, with avere)
+  lemma: avere voglia
+  target: Hai voglia
+  sentence: Hai voglia di un caffè?
+  sentenceTranslation: Do you feel like a coffee?
+  explanation: Followed by di and a noun or infinitive.
+  grammarTags: [verb, phrase]
+
+- id: italian-a2-177
+  level: A2
+  frequencyRank: 177
+  situation: food-dining
+  cardType: production
+  prompt: the cook
+  answer: il cuoco
+  acceptedAnswers: [lo chef]
+  hint: (male)
+  lemma: il cuoco
+  target: Il cuoco
+  sentence: Il cuoco prepara un piatto speciale.
+  sentenceTranslation: The cook is preparing a special dish.
+  explanation: A professional head chef is lo chef.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-178
+  level: A2
+  frequencyRank: 178
+  situation: greetings
+  cardType: recognition
+  prompt: il suo
+  answer: his
+  acceptedAnswers: [her, your]
+  lemma: suo
+  target: il suo
+  sentence: Luigi ama il suo lavoro.
+  sentenceTranslation: Luigi loves his job.
+  explanation: Suo means his, her or formal your.
+  grammarTags: [adjective, possessive]
+
+- id: italian-a2-179
+  level: A2
+  frequencyRank: 179
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ieri a quest'ora ___ ancora.
+  answer: dormivo
+  acceptedAnswers: [stavo dormendo]
+  hint: (I was sleeping)
+  lemma: dormire
+  target: dormivo
+  sentence: Ieri a quest'ora dormivo ancora.
+  sentenceTranslation: Yesterday at this time I was still asleep.
+  explanation: Marks an action in progress at a past moment.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-180
+  level: A2
+  frequencyRank: 180
+  situation: food-dining
+  cardType: recognition
+  prompt: prenotare
+  answer: to book
+  acceptedAnswers: [to reserve, book, reserve]
+  lemma: prenotare
+  target: prenotare
+  sentence: Vorrei prenotare un tavolo per stasera.
+  sentenceTranslation: I'd like to book a table for tonight.
+  explanation: Works for tables, rooms, flights and visits.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-181
+  level: A2
+  frequencyRank: 181
+  situation: shopping
+  cardType: recognition
+  prompt: altro
+  answer: other
+  acceptedAnswers: [another]
+  lemma: altro
+  target: altro
+  sentence: Vorrei un altro caffè, per favore.
+  sentenceTranslation: I'd like another coffee, please.
+  explanation: Un altro means another. Never write un'altro.
+  grammarTags: [adjective]
+
+- id: italian-a2-182
+  level: A2
+  frequencyRank: 182
+  situation: daily-routine
+  cardType: cloze
+  prompt: Stasera ___ a casa dopo le nove.
+  answer: sarò
+  acceptedAnswers: [io sarò]
+  hint: (I will be)
+  target: sarò
+  sentence: Stasera sarò a casa dopo le nove.
+  sentenceTranslation: Tonight I'll be home after nine.
+  explanation: The future of essere is built on the stem sar.
+  grammarTags: [verb, future]
+
+- id: italian-a2-183
+  level: A2
+  frequencyRank: 183
+  situation: food-dining
+  cardType: cloze
+  prompt: Da bambina non ___ la verdura.
+  answer: mangiavo
+  hint: (I used to eat)
+  lemma: mangiare
+  target: mangiavo
+  sentence: Da bambina non mangiavo la verdura.
+  sentenceTranslation: As a girl I didn't eat vegetables.
+  explanation: Regular -are verbs take avo with io.
+  grammarTags: [verb, imperfect]
+
+- id: italian-a2-184
+  level: A2
+  frequencyRank: 184
+  situation: work-study
+  cardType: recognition
+  prompt: un problema
+  answer: a problem
+  lemma: il problema
+  target: un problema
+  sentence: Ho un problema con il computer.
+  sentenceTranslation: I have a problem with the computer.
+  explanation: Many nouns in ma are masculine. The plural is i problemi.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-185
+  level: A2
+  frequencyRank: 185
+  situation: connectors
+  cardType: cloze
+  prompt: È lo ___ problema di ieri.
+  answer: stesso
+  hint: (same)
+  lemma: stesso
+  target: stesso
+  sentence: È lo stesso problema di ieri.
+  sentenceTranslation: It's the same problem as yesterday.
+  explanation: Also means self, as in io stesso.
+  grammarTags: [adjective]
+
+- id: italian-a2-186
+  level: A2
+  frequencyRank: 186
+  situation: health-help
+  cardType: recognition
+  prompt: la schiena
+  answer: the back
+  acceptedAnswers: [back]
+  lemma: la schiena
+  target: la schiena
+  sentence: Mi fa male la schiena.
+  sentenceTranslation: My back hurts.
+  explanation: Mal di schiena is backache.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-187
+  level: A2
+  frequencyRank: 187
+  situation: work-study
+  cardType: cloze
+  prompt: Mi puoi ___ il documento?
+  answer: mandare
+  acceptedAnswers: [inviare, spedire]
+  hint: (to send)
+  lemma: mandare
+  target: mandare
+  sentence: Mi puoi mandare il documento?
+  sentenceTranslation: Can you send me the document?
+  explanation: Inviare is slightly more formal.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-188
+  level: A2
+  frequencyRank: 188
+  situation: shopping
+  cardType: recognition
+  prompt: qualche
+  answer: a few
+  acceptedAnswers: [some]
+  lemma: qualche
+  target: qualche
+  sentence: Ho letto qualche libro in italiano.
+  sentenceTranslation: I've read a few books in Italian.
+  explanation: Always followed by a singular noun even with a plural meaning.
+  grammarTags: [adjective, indefinite]
+
+- id: italian-a2-189
+  level: A2
+  frequencyRank: 189
+  situation: food-dining
+  cardType: recognition
+  prompt: l'aglio
+  answer: the garlic
+  acceptedAnswers: [garlic]
+  lemma: l'aglio
+  target: L'aglio
+  sentence: L'aglio ha un odore forte.
+  sentenceTranslation: Garlic has a strong smell.
+  explanation: Gli has the soft ly sound here.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-190
+  level: A2
+  frequencyRank: 190
+  situation: work-study
+  cardType: cloze
+  prompt: Cerca le informazioni sul ___.
+  answer: sito
+  hint: (website)
+  lemma: il sito
+  target: sito
+  sentence: Cerca le informazioni sul sito.
+  sentenceTranslation: Look for the information on the website.
+  explanation: Full form il sito web.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-191
+  level: A2
+  frequencyRank: 191
+  situation: time-numbers
+  cardType: cloze
+  prompt: Ci siamo conosciuti ___.
+  answer: due anni fa
+  acceptedAnswers: [2 anni fa]
+  hint: (two years ago)
+  lemma: due anni fa
+  target: due anni fa
+  sentence: Ci siamo conosciuti due anni fa.
+  sentenceTranslation: We met two years ago.
+  explanation: Fa comes after the period of time.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-192
+  level: A2
+  frequencyRank: 192
+  situation: food-dining
+  cardType: recognition
+  prompt: il cucchiaio
+  answer: the spoon
+  acceptedAnswers: [spoon]
+  lemma: il cucchiaio
+  target: Il cucchiaio
+  sentence: Il cucchiaio è caduto per terra.
+  sentenceTranslation: The spoon fell on the floor.
+  explanation: A teaspoon is un cucchiaino.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-193
+  level: A2
+  frequencyRank: 193
+  situation: shopping
+  cardType: recognition
+  prompt: questi
+  answer: these
+  lemma: questo
+  target: Questi
+  sentence: Questi occhiali sono di mio padre.
+  sentenceTranslation: These glasses are my father's.
+  explanation: Italian has no apostrophe s, so use di.
+  grammarTags: [adjective, demonstrative]
+
+- id: italian-a2-194
+  level: A2
+  frequencyRank: 194
+  situation: health-help
+  cardType: production
+  prompt: dangerous
+  answer: pericoloso
+  hint: (masculine)
+  lemma: pericoloso
+  target: pericoloso
+  sentence: È pericoloso nuotare qui.
+  sentenceTranslation: It's dangerous to swim here.
+  explanation: The noun is il pericolo.
+  grammarTags: [adjective]
+
+- id: italian-a2-195
+  level: A2
+  frequencyRank: 195
+  situation: work-study
+  cardType: recognition
+  prompt: ho superato
+  answer: I passed
+  lemma: superare
+  target: Ho superato
+  sentence: Ho superato l'esame di guida!
+  sentenceTranslation: I passed the driving test!
+  explanation: Passare un esame is common too.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-196
+  level: A2
+  frequencyRank: 196
+  situation: opinions
+  cardType: recognition
+  prompt: per fortuna
+  answer: luckily
+  acceptedAnswers: [fortunately, thankfully]
+  lemma: per fortuna
+  target: Per fortuna
+  sentence: Per fortuna non è successo niente.
+  sentenceTranslation: Luckily nothing happened.
+  explanation: The opposite is purtroppo.
+  grammarTags: [adverb]
+
+- id: italian-a2-197
+  level: A2
+  frequencyRank: 197
+  situation: time-numbers
+  cardType: cloze
+  prompt: Fino a ___ siete aperti?
+  answer: che ora
+  hint: (what time)
+  lemma: che ora
+  target: che ora
+  sentence: Fino a che ora siete aperti?
+  sentenceTranslation: Until what time are you open?
+  explanation: Fino a means until.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-198
+  level: A2
+  frequencyRank: 198
+  situation: daily-routine
+  cardType: production
+  prompt: the team
+  answer: la squadra
+  lemma: la squadra
+  target: La squadra
+  sentence: La squadra gioca in casa.
+  sentenceTranslation: The team is playing at home.
+  explanation: Tifare per una squadra is to support a team.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-199
+  level: A2
+  frequencyRank: 199
+  situation: shopping
+  cardType: recognition
+  prompt: i pantaloni
+  answer: the trousers
+  acceptedAnswers: [the pants, trousers, pants]
+  lemma: i pantaloni
+  target: I pantaloni
+  sentence: I pantaloni sono troppo lunghi.
+  sentenceTranslation: The trousers are too long.
+  explanation: Plural in Italian just as in English.
+  grammarTags: [noun, masculine, plural]
+
+- id: italian-a2-200
+  level: A2
+  frequencyRank: 200
+  situation: work-study
+  cardType: cloze
+  prompt: Ho ___ alle dieci.
+  answer: una riunione
+  hint: (a meeting)
+  lemma: la riunione
+  target: una riunione
+  sentence: Ho una riunione alle dieci.
+  sentenceTranslation: I have a meeting at ten.
+  explanation: To be in a meeting is essere in riunione.
+  grammarTags: [noun, feminine, singular, indefinite-article]
+
+- id: italian-a2-201
+  level: A2
+  frequencyRank: 201
+  situation: travel
+  cardType: cloze
+  prompt: Da quale ___ parte il treno?
+  answer: binario
+  hint: (platform)
+  lemma: il binario
+  target: binario
+  sentence: Da quale binario parte il treno?
+  sentenceTranslation: Which platform does the train leave from?
+  explanation: Station boards show it as bin.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-202
+  level: A2
+  frequencyRank: 202
+  situation: food-dining
+  cardType: recognition
+  prompt: salata
+  answer: salty
+  lemma: salato
+  target: salata
+  sentence: La zuppa è troppo salata.
+  sentenceTranslation: The soup is too salty.
+  explanation: Salato can also mean savoury or overpriced.
+  grammarTags: [adjective]
+
+- id: italian-a2-203
+  level: A2
+  frequencyRank: 203
+  situation: connectors
+  cardType: cloze
+  prompt: C'è ___ latte nel frigo.
+  answer: un po' di
+  acceptedAnswers: [del]
+  hint: (a bit of)
+  lemma: un po' di
+  target: un po' di
+  sentence: C'è un po' di latte nel frigo.
+  sentenceTranslation: There's a bit of milk in the fridge.
+  explanation: Po' is short for poco and needs an apostrophe.
+  grammarTags: [phrase, quantity]
+
+- id: italian-a2-204
+  level: A2
+  frequencyRank: 204
+  situation: health-help
+  cardType: production
+  prompt: the throat
+  answer: la gola
+  lemma: la gola
+  target: la gola
+  sentence: Mi fa male la gola.
+  sentenceTranslation: My throat hurts.
+  explanation: Mal di gola is a sore throat.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-205
+  level: A2
+  frequencyRank: 205
+  situation: food-dining
+  cardType: cloze
+  prompt: Compro ___ di pomodori.
+  answer: un chilo
+  hint: (a kilo)
+  lemma: il chilo
+  target: un chilo
+  sentence: Compro un chilo di pomodori.
+  sentenceTranslation: I'm buying a kilo of tomatoes.
+  explanation: Un etto is a hundred grams, used for ham and cheese.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-206
+  level: A2
+  frequencyRank: 206
+  situation: connectors
+  cardType: production
+  prompt: someone
+  answer: qualcuno
+  lemma: qualcuno
+  target: Qualcuno
+  sentence: Qualcuno ha bussato alla porta.
+  sentenceTranslation: Someone knocked on the door.
+  explanation: The opposite is nessuno.
+  grammarTags: [pronoun]
+
+- id: italian-a2-207
+  level: A2
+  frequencyRank: 207
+  situation: shopping
+  cardType: production
+  prompt: the shirt
+  answer: la camicia
+  lemma: la camicia
+  target: La camicia
+  sentence: La camicia è di cotone.
+  sentenceTranslation: The shirt is made of cotton.
+  explanation: The plural keeps the i, le camicie.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-208
+  level: A2
+  frequencyRank: 208
+  situation: food-dining
+  cardType: cloze
+  prompt: Sono ___, non mangio carne.
+  answer: vegetariana
+  hint: (vegetarian, female)
+  lemma: vegetariano
+  target: vegetariana
+  sentence: Sono vegetariana, non mangio carne.
+  sentenceTranslation: I'm vegetarian, I don't eat meat.
+  explanation: Vegano and vegana are the words for vegan.
+  grammarTags: [adjective]
+
+- id: italian-a2-209
+  level: A2
+  frequencyRank: 209
+  situation: opinions
+  cardType: cloze
+  prompt: ___ i biglietti sono finiti.
+  answer: Purtroppo
+  acceptedAnswers: [Sfortunatamente]
+  hint: (unfortunately)
+  lemma: purtroppo
+  target: Purtroppo
+  sentence: Purtroppo i biglietti sono finiti.
+  sentenceTranslation: Unfortunately the tickets are sold out.
+  explanation: Usually opens the sentence.
+  grammarTags: [adverb]
+
+- id: italian-a2-210
+  level: A2
+  frequencyRank: 210
+  situation: connectors
+  cardType: production
+  prompt: ours
+  answer: nostro
+  acceptedAnswers: [il nostro]
+  hint: (masculine)
+  lemma: nostro
+  target: nostro
+  sentence: Il cane è nostro.
+  sentenceTranslation: The dog is ours.
+  explanation: Agrees with the thing owned, not the owner.
+  grammarTags: [adjective, possessive]
+
+- id: italian-a2-211
+  level: A2
+  frequencyRank: 211
+  situation: food-dining
+  cardType: recognition
+  prompt: piccante
+  answer: spicy
+  acceptedAnswers: [hot]
+  lemma: piccante
+  target: piccante
+  sentence: Mi piace il cibo piccante.
+  sentenceTranslation: I like spicy food.
+  explanation: Use caldo only for temperature.
+  grammarTags: [adjective]
+
+- id: italian-a2-212
+  level: A2
+  frequencyRank: 212
+  situation: work-study
+  cardType: cloze
+  prompt: ___ attenzione alla grammatica.
+  answer: Fai
+  acceptedAnswers: [Fa']
+  hint: (pay, attention, informal)
+  target: Fai
+  sentence: Fai attenzione alla grammatica.
+  sentenceTranslation: Pay attention to the grammar.
+  explanation: Fare attenzione means to pay attention.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-213
+  level: A2
+  frequencyRank: 213
+  situation: shopping
+  cardType: cloze
+  prompt: Fa freddo, metti ___.
+  answer: la giacca
+  acceptedAnswers: [il giubbotto]
+  hint: (the jacket)
+  lemma: la giacca
+  target: la giacca
+  sentence: Fa freddo, metti la giacca.
+  sentenceTranslation: It's cold, put your jacket on.
+  explanation: Italian uses the article instead of your with clothes.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-214
+  level: A2
+  frequencyRank: 214
+  situation: food-dining
+  cardType: production
+  prompt: allergic
+  answer: allergico
+  hint: (masculine)
+  lemma: allergico
+  target: allergico
+  sentence: Sono allergico alle noci.
+  sentenceTranslation: I'm allergic to nuts.
+  explanation: Followed by a plus the article.
+  grammarTags: [adjective]
+
+- id: italian-a2-215
+  level: A2
+  frequencyRank: 215
+  situation: opinions
+  cardType: recognition
+  prompt: interessante
+  answer: interesting
+  lemma: interessante
+  target: interessante
+  sentence: Il corso è interessante ma difficile.
+  sentenceTranslation: The course is interesting but difficult.
+  explanation: One form for both genders.
+  grammarTags: [adjective]
+
+- id: italian-a2-216
+  level: A2
+  frequencyRank: 216
+  situation: daily-routine
+  cardType: recognition
+  prompt: il cielo
+  answer: the sky
+  acceptedAnswers: [heaven, sky]
+  lemma: il cielo
+  target: Il cielo
+  sentence: Il cielo è nuvoloso.
+  sentenceTranslation: The sky is cloudy.
+  explanation: Also used in exclamations.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-217
+  level: A2
+  frequencyRank: 217
+  situation: food-dining
+  cardType: cloze
+  prompt: Vuoi ___ il mio risotto?
+  answer: assaggiare
+  acceptedAnswers: [provare]
+  hint: (to taste, to try food)
+  lemma: assaggiare
+  target: assaggiare
+  sentence: Vuoi assaggiare il mio risotto?
+  sentenceTranslation: Do you want to taste my risotto?
+  explanation: For trying clothes on use provare.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-218
+  level: A2
+  frequencyRank: 218
+  situation: greetings
+  cardType: cloze
+  prompt: È questa ___ macchina?
+  answer: la tua
+  hint: (your, informal)
+  lemma: tuo
+  target: la tua
+  sentence: È questa la tua macchina?
+  sentenceTranslation: Is this your car?
+  explanation: Possessives normally need the article.
+  grammarTags: [adjective, possessive]
+
+- id: italian-a2-219
+  level: A2
+  frequencyRank: 219
+  situation: work-study
+  cardType: recognition
+  prompt: guarda
+  answer: look at
+  acceptedAnswers: [look, watch]
+  hint: (informal)
+  lemma: guardare
+  target: Guarda
+  sentence: Guarda questa vecchia foto!
+  sentenceTranslation: Look at this old photo!
+  explanation: Regular -are verbs end in a in the tu imperative.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-220
+  level: A2
+  frequencyRank: 220
+  situation: food-dining
+  cardType: cloze
+  prompt: Come ___ prendiamo il prosciutto.
+  answer: antipasto
+  hint: (starter)
+  lemma: l'antipasto
+  target: antipasto
+  sentence: Come antipasto prendiamo il prosciutto.
+  sentenceTranslation: As a starter we'll have the ham.
+  explanation: Literally before the meal.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-221
+  level: A2
+  frequencyRank: 221
+  situation: shopping
+  cardType: cloze
+  prompt: Ho comprato ___ cose al mercato.
+  answer: alcune
+  acceptedAnswers: [delle]
+  hint: (some, a few)
+  lemma: alcuni
+  target: alcune
+  sentence: Ho comprato alcune cose al mercato.
+  sentenceTranslation: I bought a few things at the market.
+  explanation: Alcuni and alcune go with plural nouns.
+  grammarTags: [adjective, indefinite]
+
+- id: italian-a2-222
+  level: A2
+  frequencyRank: 222
+  situation: work-study
+  cardType: recognition
+  prompt: lo stipendio
+  answer: the salary
+  acceptedAnswers: [the wages, the pay, salary, wages, pay]
+  lemma: lo stipendio
+  target: Lo stipendio
+  sentence: Lo stipendio arriva il ventisette.
+  sentenceTranslation: The salary arrives on the twenty-seventh.
+  explanation: Lo is needed before st.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-223
+  level: A2
+  frequencyRank: 223
+  situation: health-help
+  cardType: recognition
+  prompt: respiro
+  answer: I breathe
+  acceptedAnswers: [breath]
+  lemma: respirare
+  target: respiro
+  sentence: Fa male quando respiro.
+  sentenceTranslation: It hurts when I breathe.
+  explanation: Il respiro is also the noun for breath.
+  grammarTags: [verb, present]
+
+- id: italian-a2-224
+  level: A2
+  frequencyRank: 224
+  situation: food-dining
+  cardType: production
+  prompt: could I
+  answer: potrei
+  acceptedAnswers: [io potrei]
+  lemma: potere
+  target: Potrei
+  sentence: Potrei avere un po' d'acqua?
+  sentenceTranslation: Could I have some water?
+  explanation: A very polite way to ask for something.
+  grammarTags: [verb, conditional]
+
+- id: italian-a2-225
+  level: A2
+  frequencyRank: 225
+  situation: daily-routine
+  cardType: recognition
+  prompt: la partita
+  answer: the match
+  acceptedAnswers: [the game, match, game]
+  lemma: la partita
+  target: La partita
+  sentence: La partita comincia alle nove meno un quarto.
+  sentenceTranslation: The match starts at a quarter to nine.
+  explanation: Used for sports, cards and board games.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-226
+  level: A2
+  frequencyRank: 226
+  situation: time-numbers
+  cardType: production
+  prompt: once
+  answer: una volta
+  lemma: una volta
+  target: Una volta
+  sentence: Una volta ho visto un orso.
+  sentenceTranslation: Once I saw a bear.
+  explanation: C'era una volta opens fairy tales.
+  grammarTags: [adverb, time]
+
+- id: italian-a2-227
+  level: A2
+  frequencyRank: 227
+  situation: work-study
+  cardType: recognition
+  prompt: sono occupato
+  answer: I'm busy
+  acceptedAnswers: [I am busy]
+  lemma: essere occupato
+  target: Sono occupato
+  sentence: Sono occupato, ti richiamo dopo.
+  sentenceTranslation: I'm busy, I'll call you back later.
+  explanation: A toilet or a phone line can also be occupato.
+  grammarTags: [verb, phrase]
+
+- id: italian-a2-228
+  level: A2
+  frequencyRank: 228
+  situation: greetings
+  cardType: production
+  prompt: the message
+  answer: il messaggio
+  lemma: il messaggio
+  target: Il messaggio
+  sentence: Il messaggio è arrivato ieri.
+  sentenceTranslation: The message arrived yesterday.
+  explanation: A voice message is un vocale in casual speech.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-229
+  level: A2
+  frequencyRank: 229
+  situation: health-help
+  cardType: cloze
+  prompt: ___ il mio portafoglio!
+  answer: Hanno rubato
+  hint: (they've stolen)
+  lemma: rubare
+  target: Hanno rubato
+  sentence: Hanno rubato il mio portafoglio!
+  sentenceTranslation: They've stolen my wallet!
+  explanation: The subject they can stay unspecified, like someone.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-230
+  level: A2
+  frequencyRank: 230
+  situation: connectors
+  cardType: production
+  prompt: almost
+  answer: quasi
+  lemma: quasi
+  target: quasi
+  sentence: Il pranzo è quasi pronto.
+  sentenceTranslation: Lunch is almost ready.
+  explanation: Goes directly before the word it modifies.
+  grammarTags: [adverb]
+
+- id: italian-a2-231
+  level: A2
+  frequencyRank: 231
+  situation: opinions
+  cardType: cloze
+  prompt: ___ parlare più piano?
+  answer: Potresti
+  acceptedAnswers: [Tu potresti]
+  hint: (could you, informal)
+  lemma: potere
+  target: Potresti
+  sentence: Potresti parlare più piano?
+  sentenceTranslation: Could you speak more slowly?
+  explanation: More polite than puoi.
+  grammarTags: [verb, conditional]
+
+- id: italian-a2-232
+  level: A2
+  frequencyRank: 232
+  situation: greetings
+  cardType: cloze
+  prompt: Mio ___ vive in Argentina.
+  answer: zio
+  hint: (uncle)
+  lemma: lo zio
+  target: zio
+  sentence: Mio zio vive in Argentina.
+  sentenceTranslation: My uncle lives in Argentina.
+  explanation: With an article it takes lo.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-233
+  level: A2
+  frequencyRank: 233
+  situation: shopping
+  cardType: recognition
+  prompt: in saldo
+  answer: on sale
+  lemma: in saldo
+  target: in saldo
+  sentence: I vestiti sono in saldo a gennaio.
+  sentenceTranslation: The clothes are on sale in January.
+  explanation: In vendita means available to buy, not discounted.
+  grammarTags: [phrase]
+
+- id: italian-a2-234
+  level: A2
+  frequencyRank: 234
+  situation: opinions
+  cardType: recognition
+  prompt: una bella serata
+  answer: a lovely evening
+  acceptedAnswers:
+    [a nice evening, a beautiful evening, lovely evening, nice evening, beautiful evening]
+  lemma: la serata
+  target: una bella serata
+  sentence: È stata una bella serata.
+  sentenceTranslation: It was a lovely evening.
+  explanation: Serata stresses the time spent, sera the time of day.
+  grammarTags: [noun, feminine, singular, indefinite-article]
+
+- id: italian-a2-235
+  level: A2
+  frequencyRank: 235
+  situation: time-numbers
+  cardType: cloze
+  prompt: Il negozio è aperto ___.
+  answer: tutti i giorni
+  acceptedAnswers: [ogni giorno]
+  hint: (every day)
+  lemma: tutti i giorni
+  target: tutti i giorni
+  sentence: Il negozio è aperto tutti i giorni.
+  sentenceTranslation: The shop is open every day.
+  explanation: Ogni giorno is a perfect synonym.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-236
+  level: A2
+  frequencyRank: 236
+  situation: greetings
+  cardType: recognition
+  prompt: i parenti
+  answer: the relatives
+  acceptedAnswers: [relatives]
+  lemma: il parente
+  target: I parenti
+  sentence: I parenti arrivano per Natale.
+  sentenceTranslation: The relatives are coming for Christmas.
+  explanation: Not parents, which are i genitori.
+  grammarTags: [noun, masculine, plural]
+
+- id: italian-a2-237
+  level: A2
+  frequencyRank: 237
+  situation: opinions
+  cardType: cloze
+  prompt: È ___, non risponde mai.
+  answer: strano
+  hint: (strange)
+  lemma: strano
+  target: strano
+  sentence: È strano, non risponde mai.
+  sentenceTranslation: It's strange, he never answers.
+  explanation: The noun is la stranezza.
+  grammarTags: [adjective]
+
+- id: italian-a2-238
+  level: A2
+  frequencyRank: 238
+  situation: shopping
+  cardType: production
+  prompt: enough
+  answer: abbastanza
+  lemma: abbastanza
+  target: abbastanza
+  sentence: C'è abbastanza pane per tutti?
+  sentenceTranslation: Is there enough bread for everyone?
+  explanation: Invariable. Before adjectives it means quite.
+  grammarTags: [adverb, quantity]
+
+- id: italian-a2-239
+  level: A2
+  frequencyRank: 239
+  situation: greetings
+  cardType: recognition
+  prompt: ci vedremo
+  answer: we'll see each other
+  acceptedAnswers: [we will see each other]
+  lemma: vedersi
+  target: Ci vedremo
+  sentence: Ci vedremo presto, te lo prometto.
+  sentenceTranslation: We'll see each other soon, I promise you.
+  explanation: Vedere drops a vowel in the future, vedrò.
+  grammarTags: [verb, future]
+
+- id: italian-a2-240
+  level: A2
+  frequencyRank: 240
+  situation: daily-routine
+  cardType: cloze
+  prompt: Abbiamo ___ pieno di fiori.
+  answer: un giardino
+  hint: (a garden)
+  lemma: il giardino
+  target: un giardino
+  sentence: Abbiamo un giardino pieno di fiori.
+  sentenceTranslation: We have a garden full of flowers.
+  explanation: A vegetable garden is un orto.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-241
+  level: A2
+  frequencyRank: 241
+  situation: shopping
+  cardType: cloze
+  prompt: Posso pagare ___?
+  answer: in contanti
+  hint: (in cash)
+  lemma: in contanti
+  target: in contanti
+  sentence: Posso pagare in contanti?
+  sentenceTranslation: Can I pay in cash?
+  explanation: The alternative is con la carta.
+  grammarTags: [phrase]
+
+- id: italian-a2-242
+  level: A2
+  frequencyRank: 242
+  situation: greetings
+  cardType: recognition
+  prompt: mio nonno
+  answer: my grandfather
+  acceptedAnswers: [my grandpa]
+  lemma: il nonno
+  target: Mio nonno
+  sentence: Mio nonno ha novant'anni.
+  sentenceTranslation: My grandfather is ninety.
+  explanation: I nonni means the grandparents.
+  grammarTags: [noun, masculine, singular, possessive]
+
+- id: italian-a2-243
+  level: A2
+  frequencyRank: 243
+  situation: time-numbers
+  cardType: recognition
+  prompt: avrò
+  answer: I will have
+  acceptedAnswers: [I'll have]
+  lemma: avere
+  target: avrò
+  sentence: Quando avrò tempo, ti scriverò.
+  sentenceTranslation: When I have time, I'll write to you.
+  explanation: Italian uses the future after quando for future events.
+  grammarTags: [verb, future]
+
+- id: italian-a2-244
+  level: A2
+  frequencyRank: 244
+  situation: travel
+  cardType: cloze
+  prompt: Vorrei ___ una macchina per tre giorni.
+  answer: noleggiare
+  hint: (to hire, to rent, a vehicle)
+  lemma: noleggiare
+  target: noleggiare
+  sentence: Vorrei noleggiare una macchina per tre giorni.
+  sentenceTranslation: I'd like to hire a car for three days.
+  explanation: Affittare is used for flats.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-245
+  level: A2
+  frequencyRank: 245
+  situation: connectors
+  cardType: cloze
+  prompt: Ho ___ amici, ma buoni.
+  answer: pochi
+  hint: (few)
+  lemma: poco
+  target: pochi
+  sentence: Ho pochi amici, ma buoni.
+  sentenceTranslation: I have few friends, but good ones.
+  explanation: The plural of poco takes an h.
+  grammarTags: [adjective, quantity]
+
+- id: italian-a2-246
+  level: A2
+  frequencyRank: 246
+  situation: greetings
+  cardType: recognition
+  prompt: ti manco?
+  answer: do you miss me?
+  acceptedAnswers: [do you miss me]
+  lemma: mancare
+  target: Ti manco
+  sentence: Ti manco un po'?
+  sentenceTranslation: Do you miss me a bit?
+  explanation: Works backwards from English, literally am I lacking to you.
+  grammarTags: [verb, indirect-object]
+
+- id: italian-a2-247
+  level: A2
+  frequencyRank: 247
+  situation: opinions
+  cardType: production
+  prompt: free, no cost
+  answer: gratis
+  acceptedAnswers: [gratuito]
+  lemma: gratis
+  target: gratis
+  sentence: Il museo è gratis oggi.
+  sentenceTranslation: The museum is free today.
+  explanation: Libero means free in the sense of available.
+  grammarTags: [adjective]
+
+- id: italian-a2-248
+  level: A2
+  frequencyRank: 248
+  situation: time-numbers
+  cardType: production
+  prompt: twice a day
+  answer: due volte al giorno
+  lemma: due volte al giorno
+  target: due volte al giorno
+  sentence: Prendo la medicina due volte al giorno.
+  sentenceTranslation: I take the medicine twice a day.
+  explanation: A joins the article to mean per day.
+  grammarTags: [phrase, frequency]
+
+- id: italian-a2-249
+  level: A2
+  frequencyRank: 249
+  situation: daily-routine
+  cardType: recognition
+  prompt: rotto
+  answer: broken
+  lemma: rotto
+  target: rotto
+  sentence: L'ascensore è rotto, prendiamo le scale.
+  sentenceTranslation: The lift is broken, let's take the stairs.
+  explanation: Participle of rompere, to break.
+  grammarTags: [adjective]
+
+- id: italian-a2-250
+  level: A2
+  frequencyRank: 250
+  situation: opinions
+  cardType: production
+  prompt: it depends
+  answer: dipende
+  lemma: dipendere
+  target: dipende
+  sentence: Non lo so, dipende dal tempo.
+  sentenceTranslation: I don't know, it depends on the weather.
+  explanation: Always followed by da, never by su.
+  grammarTags: [verb, present]
+
+- id: italian-a2-251
+  level: A2
+  frequencyRank: 251
+  situation: time-numbers
+  cardType: recognition
+  prompt: il fine settimana
+  answer: the weekend
+  acceptedAnswers: [at the weekend, weekend]
+  lemma: il fine settimana
+  target: Il fine settimana
+  sentence: Il fine settimana riposo sempre.
+  sentenceTranslation: At the weekend I always rest.
+  explanation: Masculine here. La fine means the end.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-252
+  level: A2
+  frequencyRank: 252
+  situation: greetings
+  cardType: cloze
+  prompt: Posso ___ un messaggio?
+  answer: lasciare
+  hint: (to leave something)
+  lemma: lasciare
+  target: lasciare
+  sentence: Posso lasciare un messaggio?
+  sentenceTranslation: Can I leave a message?
+  explanation: To leave a place is partire or andare via.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-253
+  level: A2
+  frequencyRank: 253
+  situation: daily-routine
+  cardType: cloze
+  prompt: Abito in ___ al terzo piano.
+  answer: un appartamento
+  hint: (a flat)
+  lemma: l'appartamento
+  target: un appartamento
+  sentence: Abito in un appartamento al terzo piano.
+  sentenceTranslation: I live in a flat on the third floor.
+  explanation: Double p and a single r.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-254
+  level: A2
+  frequencyRank: 254
+  situation: health-help
+  cardType: recognition
+  prompt: dovresti
+  answer: you should
+  acceptedAnswers: [you ought to]
+  hint: (informal)
+  target: Dovresti
+  sentence: Dovresti andare dal medico.
+  sentenceTranslation: You should go to the doctor.
+  explanation: The conditional of dovere gives advice.
+  grammarTags: [verb, conditional]
+
+- id: italian-a2-255
+  level: A2
+  frequencyRank: 255
+  situation: opinions
+  cardType: production
+  prompt: extremely good (one word)
+  answer: buonissima
+  acceptedAnswers: [ottima]
+  hint: (feminine)
+  lemma: buono
+  target: buonissima
+  sentence: Questa torta è buonissima!
+  sentenceTranslation: This cake is extremely good!
+  explanation: The ending issimo adds the idea of very.
+  grammarTags: [adjective, superlative]
+
+- id: italian-a2-256
+  level: A2
+  frequencyRank: 256
+  situation: work-study
+  cardType: recognition
+  prompt: in ferie
+  answer: on holiday
+  acceptedAnswers: [on vacation, on leave]
+  lemma: in ferie
+  target: in ferie
+  sentence: Vado in ferie ad agosto.
+  sentenceTranslation: I'm going on holiday in August.
+  explanation: Ferie means time off work, vacanza is the holiday itself.
+  grammarTags: [phrase]
+
+- id: italian-a2-257
+  level: A2
+  frequencyRank: 257
+  situation: health-help
+  cardType: recognition
+  prompt: il portafoglio
+  answer: the wallet
+  acceptedAnswers: [wallet]
+  lemma: il portafoglio
+  target: Il portafoglio
+  sentence: Il portafoglio era nella giacca.
+  sentenceTranslation: The wallet was in the jacket.
+  explanation: Literally something that carries sheets.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-258
+  level: A2
+  frequencyRank: 258
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ arrivo, ti chiamo.
+  answer: Appena
+  acceptedAnswers: [Non appena]
+  hint: (as soon as)
+  lemma: appena
+  target: Appena
+  sentence: Appena arrivo, ti chiamo.
+  sentenceTranslation: As soon as I arrive, I'll call you.
+  explanation: Also means just, as in ho appena mangiato.
+  grammarTags: [conjunction, time]
+
+- id: italian-a2-259
+  level: A2
+  frequencyRank: 259
+  situation: opinions
+  cardType: recognition
+  prompt: mi piacerebbe
+  answer: I would like
+  acceptedAnswers: [I'd like]
+  lemma: piacere
+  target: Mi piacerebbe
+  sentence: Mi piacerebbe vivere al mare.
+  sentenceTranslation: I would like to live by the sea.
+  explanation: The conditional expresses a wish more softly.
+  grammarTags: [verb, conditional]
+
+- id: italian-a2-260
+  level: A2
+  frequencyRank: 260
+  situation: greetings
+  cardType: recognition
+  prompt: pronto
+  answer: hello (on the phone)
+  acceptedAnswers: [hello, ready]
+  lemma: pronto
+  target: Pronto
+  sentence: Pronto, con chi parlo?
+  sentenceTranslation: Hello, who am I speaking to?
+  explanation: Only for answering the phone. As an adjective it means ready.
+  grammarTags: [interjection]
+
+- id: italian-a2-261
+  level: A2
+  frequencyRank: 261
+  situation: time-numbers
+  cardType: cloze
+  prompt: È passato ___ dal tuo messaggio.
+  answer: un mese
+  hint: (a month)
+  lemma: il mese
+  target: un mese
+  sentence: È passato un mese dal tuo messaggio.
+  sentenceTranslation: A month has passed since your message.
+  explanation: Da also marks the starting point in time.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-262
+  level: A2
+  frequencyRank: 262
+  situation: travel
+  cardType: recognition
+  prompt: arriverà
+  answer: it will arrive
+  acceptedAnswers: [will arrive, he will arrive, she will arrive]
+  target: arriverà
+  sentence: Il treno arriverà con un'ora di ritardo.
+  sentenceTranslation: The train will arrive an hour late.
+  explanation: Regular -are verbs change a to e before the future endings.
+  grammarTags: [verb, future]
+
+- id: italian-a2-263
+  level: A2
+  frequencyRank: 263
+  situation: daily-routine
+  cardType: cloze
+  prompt: Fuori c'è ___, metti la sciarpa.
+  answer: vento
+  hint: (wind)
+  lemma: il vento
+  target: vento
+  sentence: Fuori c'è vento, metti la sciarpa.
+  sentenceTranslation: It's windy outside, put your scarf on.
+  explanation: C'è vento means it's windy.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-264
+  level: A2
+  frequencyRank: 264
+  situation: time-numbers
+  cardType: recognition
+  prompt: appena
+  answer: just
+  acceptedAnswers: [only just]
+  lemma: appena
+  target: appena
+  sentence: Ho appena mangiato, grazie.
+  sentenceTranslation: I've just eaten, thanks.
+  explanation: Sits between avere and the participle.
+  grammarTags: [adverb, time]
+
+- id: italian-a2-265
+  level: A2
+  frequencyRank: 265
+  situation: health-help
+  cardType: recognition
+  prompt: Che cosa è successo?
+  answer: What happened?
+  acceptedAnswers: ["What has happened?", "What happened", "What has happened"]
+  lemma: succedere
+  target: Che cosa è successo?
+  sentence: Che cosa è successo? Stai bene?
+  sentenceTranslation: What happened? Are you OK?
+  explanation: Succedere takes essere.
+  grammarTags: [phrase]
+
+- id: italian-a2-266
+  level: A2
+  frequencyRank: 266
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ sul balcone sono gialli.
+  answer: I fiori
+  hint: (the flowers)
+  lemma: il fiore
+  target: I fiori
+  sentence: I fiori sul balcone sono gialli.
+  sentenceTranslation: The flowers on the balcony are yellow.
+  explanation: Do not confuse the plural fiori with fuori, outside.
+  grammarTags: [noun, masculine, plural]
+
+- id: italian-a2-267
+  level: A2
+  frequencyRank: 267
+  situation: greetings
+  cardType: recognition
+  prompt: hai sbagliato
+  answer: you got wrong
+  acceptedAnswers: [you made a mistake, you were wrong]
+  hint: (informal)
+  lemma: sbagliare
+  target: Hai sbagliato
+  sentence: Hai sbagliato numero, mi dispiace.
+  sentenceTranslation: You've got the wrong number, sorry.
+  explanation: Sbagliare can take a direct object.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-268
+  level: A2
+  frequencyRank: 268
+  situation: time-numbers
+  cardType: production
+  prompt: the day before yesterday
+  answer: l'altro ieri
+  acceptedAnswers: [ieri l'altro, avantieri]
+  lemma: l'altro ieri
+  target: L'altro ieri
+  sentence: L'altro ieri sono andato a teatro.
+  sentenceTranslation: The day before yesterday I went to the theatre.
+  explanation: Literally the other yesterday.
+  grammarTags: [adverb, time]
+
+- id: italian-a2-269
+  level: A2
+  frequencyRank: 269
+  situation: shopping
+  cardType: recognition
+  prompt: quanti
+  answer: how many
+  lemma: quanto
+  target: quanti
+  sentence: Tu quanti fratelli hai?
+  sentenceTranslation: How many brothers and sisters do you have?
+  explanation: Masculine plural. Fratelli can cover both brothers and sisters.
+  grammarTags: [adjective, question]
+
+- id: italian-a2-270
+  level: A2
+  frequencyRank: 270
+  situation: health-help
+  cardType: recognition
+  prompt: riposare
+  answer: to rest
+  acceptedAnswers: [rest]
+  lemma: riposare
+  target: riposare
+  sentence: Lei deve riposare qualche giorno.
+  sentenceTranslation: You must rest for a few days.
+  explanation: The reflexive riposarsi is also common.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-271
+  level: A2
+  frequencyRank: 271
+  situation: greetings
+  cardType: production
+  prompt: good luck
+  answer: buona fortuna
+  acceptedAnswers: [in bocca al lupo]
+  lemma: buona fortuna
+  target: Buona fortuna
+  sentence: Buona fortuna per l'esame!
+  sentenceTranslation: Good luck with the exam!
+  explanation: Italians usually say in bocca al lupo instead.
+  grammarTags: [phrase]
+
+- id: italian-a2-272
+  level: A2
+  frequencyRank: 272
+  situation: time-numbers
+  cardType: recognition
+  prompt: ormai
+  answer: by now
+  acceptedAnswers: [by this point]
+  lemma: ormai
+  target: Ormai
+  sentence: Ormai è troppo tardi per telefonare.
+  sentenceTranslation: By now it's too late to call.
+  explanation: Suggests that nothing can change any more.
+  grammarTags: [adverb, time]
+
+- id: italian-a2-273
+  level: A2
+  frequencyRank: 273
+  situation: health-help
+  cardType: production
+  prompt: it doesn't work
+  answer: non funziona
+  acceptedAnswers: [non va]
+  lemma: non funzionare
+  target: non funziona
+  sentence: L'aria condizionata non funziona.
+  sentenceTranslation: The air conditioning doesn't work.
+  explanation: Lavorare is only for people working.
+  grammarTags: [verb, phrase]
+
+- id: italian-a2-274
+  level: A2
+  frequencyRank: 274
+  situation: daily-routine
+  cardType: recognition
+  prompt: la primavera
+  answer: the spring
+  acceptedAnswers: [spring]
+  lemma: la primavera
+  target: primavera
+  sentence: In primavera tutto è verde.
+  sentenceTranslation: In spring everything is green.
+  explanation: Seasons take in with no article.
+  grammarTags: [noun, feminine]
+
+- id: italian-a2-275
+  level: A2
+  frequencyRank: 275
+  situation: work-study
+  cardType: cloze
+  prompt: Hai ___ del wifi?
+  answer: la password
+  hint: (the password)
+  lemma: la password
+  target: la password
+  sentence: Hai la password del wifi?
+  sentenceTranslation: Do you have the wifi password?
+  explanation: Most tech words are borrowed directly from English.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-276
+  level: A2
+  frequencyRank: 276
+  situation: greetings
+  cardType: recognition
+  prompt: fidanzato
+  answer: engaged
+  acceptedAnswers: [in a relationship]
+  lemma: fidanzato
+  target: fidanzato
+  sentence: Sono fidanzato con una ragazza greca.
+  sentenceTranslation: I'm engaged to a Greek girl.
+  explanation: Il fidanzato can mean fiancé or steady boyfriend.
+  grammarTags: [adjective]
+
+- id: italian-a2-277
+  level: A2
+  frequencyRank: 277
+  situation: shopping
+  cardType: recognition
+  prompt: la commessa
+  answer: the shop assistant
+  acceptedAnswers: [the saleswoman, shop assistant, saleswoman]
+  lemma: la commessa
+  target: La commessa
+  sentence: La commessa è stata molto gentile.
+  sentenceTranslation: The shop assistant was very kind.
+  explanation: The masculine is il commesso.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-278
+  level: A2
+  frequencyRank: 278
+  situation: work-study
+  cardType: cloze
+  prompt: Che cosa ___ dopo l'università?
+  answer: farai
+  acceptedAnswers: [tu farai]
+  hint: (will you do, informal)
+  target: farai
+  sentence: Che cosa farai dopo l'università?
+  sentenceTranslation: What will you do after university?
+  explanation: The tu ending of the future is rai.
+  grammarTags: [verb, future]
+
+- id: italian-a2-279
+  level: A2
+  frequencyRank: 279
+  situation: greetings
+  cardType: production
+  prompt: I will tell you
+  answer: ti dirò
+  acceptedAnswers: [io ti dirò, ti racconterò]
+  hint: (informal)
+  lemma: dire
+  target: Ti dirò
+  sentence: Ti dirò tutto domani.
+  sentenceTranslation: I'll tell you everything tomorrow.
+  explanation: Dire keeps its i in the future.
+  grammarTags: [verb, future]
+
+- id: italian-a2-280
+  level: A2
+  frequencyRank: 280
+  situation: shopping
+  cardType: recognition
+  prompt: lo scontrino
+  answer: the receipt
+  acceptedAnswers: [receipt]
+  lemma: lo scontrino
+  target: lo scontrino
+  sentence: Conservi lo scontrino per il cambio.
+  sentenceTranslation: Keep the receipt for an exchange.
+  explanation: La ricevuta is a more formal receipt.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-281
+  level: A2
+  frequencyRank: 281
+  situation: health-help
+  cardType: cloze
+  prompt: Devo andare dal ___ domani.
+  answer: dentista
+  hint: (dentist)
+  lemma: il dentista
+  target: dentista
+  sentence: Devo andare dal dentista domani.
+  sentenceTranslation: I have to go to the dentist tomorrow.
+  explanation: To a person's place is da plus the article.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-282
+  level: A2
+  frequencyRank: 282
+  situation: time-numbers
+  cardType: recognition
+  prompt: andrò
+  answer: I will go
+  acceptedAnswers: [I'll go]
+  target: andrò
+  sentence: Domani andrò dal parrucchiere.
+  sentenceTranslation: Tomorrow I'll go to the hairdresser.
+  explanation: Andare drops a vowel in the future, andrò not anderò.
+  grammarTags: [verb, future]
+
+- id: italian-a2-283
+  level: A2
+  frequencyRank: 283
+  situation: daily-routine
+  cardType: production
+  prompt: the mountain
+  answer: la montagna
+  lemma: la montagna
+  target: La montagna
+  sentence: La montagna è bella in autunno.
+  sentenceTranslation: The mountain is beautiful in autumn.
+  explanation: In montagna means in the mountains.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-284
+  level: A2
+  frequencyRank: 284
+  situation: health-help
+  cardType: production
+  prompt: the cough
+  answer: la tosse
+  lemma: la tosse
+  target: la tosse
+  sentence: Ho la tosse da una settimana.
+  sentenceTranslation: I've had a cough for a week.
+  explanation: The verb is tossire.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-285
+  level: A2
+  frequencyRank: 285
+  situation: travel
+  cardType: recognition
+  prompt: permesso
+  answer: excuse me
+  acceptedAnswers: [may I get past, may I come in]
+  lemma: permesso
+  target: permesso
+  sentence: Mi scusi, permesso, devo scendere.
+  sentenceTranslation: Excuse me, may I get past, I have to get off.
+  explanation: Said to get past people or when entering someone's home.
+  grammarTags: [interjection]
+
+- id: italian-a2-286
+  level: A2
+  frequencyRank: 286
+  situation: daily-routine
+  cardType: production
+  prompt: the rent
+  answer: l'affitto
+  lemma: l'affitto
+  target: L'affitto
+  sentence: L'affitto è molto caro.
+  sentenceTranslation: The rent is very expensive.
+  explanation: To rent a flat is affittare un appartamento.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-287
+  level: A2
+  frequencyRank: 287
+  situation: health-help
+  cardType: cloze
+  prompt: Presto, chiamate subito ___!
+  answer: un'ambulanza
+  hint: (an ambulance)
+  lemma: l'ambulanza
+  target: un'ambulanza
+  sentence: Presto, chiamate subito un'ambulanza!
+  sentenceTranslation: Quick, call an ambulance right away!
+  explanation: The emergency number in Italy is 112.
+  grammarTags: [noun, feminine, singular, indefinite-article]
+
+- id: italian-a2-288
+  level: A2
+  frequencyRank: 288
+  situation: time-numbers
+  cardType: production
+  prompt: half (of a group)
+  answer: la metà
+  lemma: la metà
+  target: La metà
+  sentence: La metà degli studenti è assente.
+  sentenceTranslation: Half of the students are absent.
+  explanation: Mezzo is used before a noun, metà takes di.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-289
+  level: A2
+  frequencyRank: 289
+  situation: shopping
+  cardType: cloze
+  prompt: Non ho ___, solo una banconota.
+  answer: spiccioli
+  acceptedAnswers: [monete]
+  hint: (small change, coins)
+  lemma: gli spiccioli
+  target: spiccioli
+  sentence: Non ho spiccioli, solo una banconota.
+  sentenceTranslation: I have no small change, only a banknote.
+  explanation: Resto is the change you get back.
+  grammarTags: [noun, plural]
+
+- id: italian-a2-290
+  level: A2
+  frequencyRank: 290
+  situation: health-help
+  cardType: cloze
+  prompt: Ho preso ___ in montagna.
+  answer: il raffreddore
+  hint: (the cold, illness)
+  lemma: il raffreddore
+  target: il raffreddore
+  sentence: Ho preso il raffreddore in montagna.
+  sentenceTranslation: I caught a cold in the mountains.
+  explanation: Being cold is avere freddo.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-291
+  level: A2
+  frequencyRank: 291
+  situation: time-numbers
+  cardType: production
+  prompt: the century
+  answer: il secolo
+  lemma: il secolo
+  target: Il secolo
+  sentence: Il secolo scorso è finito nel 2000.
+  sentenceTranslation: The last century ended in 2000.
+  explanation: The 1900s are called il Novecento.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-292
+  level: A2
+  frequencyRank: 292
+  situation: daily-routine
+  cardType: recognition
+  prompt: il divano
+  answer: the sofa
+  acceptedAnswers: [the couch, sofa, couch]
+  lemma: il divano
+  target: Il divano
+  sentence: Il divano è molto comodo.
+  sentenceTranslation: The sofa is very comfortable.
+  explanation: A sofa bed is un divano letto.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-293
+  level: A2
+  frequencyRank: 293
+  situation: health-help
+  cardType: production
+  prompt: it doesn't matter
+  answer: non importa
+  acceptedAnswers: [fa niente, non fa niente]
+  lemma: non importare
+  target: Non importa
+  sentence: Non importa, grazie lo stesso.
+  sentenceTranslation: It doesn't matter, thanks anyway.
+  explanation: Fa niente is a casual alternative.
+  grammarTags: [phrase]
+
+- id: italian-a2-294
+  level: A2
+  frequencyRank: 294
+  situation: work-study
+  cardType: cloze
+  prompt: Devo ___ questi fogli.
+  answer: stampare
+  hint: (to print)
+  lemma: stampare
+  target: stampare
+  sentence: Devo stampare questi fogli.
+  sentenceTranslation: I have to print these sheets.
+  explanation: The printer is la stampante.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-295
+  level: A2
+  frequencyRank: 295
+  situation: greetings
+  cardType: cloze
+  prompt: ___, non sono ancora pronto!
+  answer: Aspetta
+  hint: (wait, informal)
+  lemma: aspettare
+  target: Aspetta
+  sentence: Aspetta, non sono ancora pronto!
+  sentenceTranslation: Wait, I'm not ready yet!
+  explanation: Regular -are verbs end in a.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-296
+  level: A2
+  frequencyRank: 296
+  situation: health-help
+  cardType: production
+  prompt: I will be able to
+  answer: potrò
+  acceptedAnswers: [io potrò]
+  target: Potrò
+  sentence: Potrò camminare tra una settimana.
+  sentenceTranslation: I'll be able to walk in a week.
+  explanation: Potere drops a vowel in the future.
+  grammarTags: [verb, future]
+
+- id: italian-a2-297
+  level: A2
+  frequencyRank: 297
+  situation: work-study
+  cardType: cloze
+  prompt: ___ questa parola in inglese?
+  answer: Cosa significa
+  acceptedAnswers: [Che cosa significa, Che significa, Cosa vuol dire]
+  hint: (what does it mean)
+  lemma: significare
+  target: Cosa significa
+  sentence: Cosa significa questa parola in inglese?
+  sentenceTranslation: What does this word mean in English?
+  explanation: Vuol dire is a common alternative.
+  grammarTags: [phrase]
+
+- id: italian-a2-298
+  level: A2
+  frequencyRank: 298
+  situation: daily-routine
+  cardType: recognition
+  prompt: l'albero
+  answer: the tree
+  acceptedAnswers: [tree]
+  lemma: l'albero
+  target: L'albero
+  sentence: L'albero davanti a casa è altissimo.
+  sentenceTranslation: The tree in front of the house is very tall.
+  explanation: Also the Christmas tree, l'albero di Natale.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-299
+  level: A2
+  frequencyRank: 299
+  situation: health-help
+  cardType: recognition
+  prompt: non ti sento
+  answer: I can't hear you
+  acceptedAnswers: [I don't hear you]
+  lemma: sentire
+  target: Non ti sento
+  sentence: Non ti sento bene, parla più forte.
+  sentenceTranslation: I can't hear you well, speak louder.
+  explanation: Sentire covers hearing, feeling and smelling.
+  grammarTags: [verb, direct-object]
+
+- id: italian-a2-300
+  level: A2
+  frequencyRank: 300
+  situation: greetings
+  cardType: production
+  prompt: let's go
+  answer: andiamo
+  lemma: andare
+  target: Andiamo
+  sentence: Andiamo, è già tardi!
+  sentenceTranslation: Let's go, it's already late!
+  explanation: The noi form doubles as let's.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-301
+  level: A2
+  frequencyRank: 301
+  situation: work-study
+  cardType: recognition
+  prompt: laureata
+  answer: graduated
+  lemma: laurearsi
+  target: laureata
+  sentence: Mi sono laureata in economia.
+  sentenceTranslation: I graduated in economics.
+  explanation: A woman is speaking. Used only for university.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-302
+  level: A2
+  frequencyRank: 302
+  situation: travel
+  cardType: cloze
+  prompt: Vorrei una stanza ___.
+  answer: con vista mare
+  acceptedAnswers: [con vista sul mare]
+  hint: (with a sea view)
+  lemma: con vista mare
+  target: con vista mare
+  sentence: Vorrei una stanza con vista mare.
+  sentenceTranslation: I'd like a room with a sea view.
+  explanation: Hotels also advertise vista lago and vista città.
+  grammarTags: [phrase]
+
+- id: italian-a2-303
+  level: A2
+  frequencyRank: 303
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ aspettare fino a lunedì.
+  answer: Dovremo
+  acceptedAnswers: [noi dovremo]
+  hint: (we will have to)
+  lemma: dovere
+  target: Dovremo
+  sentence: Dovremo aspettare fino a lunedì.
+  sentenceTranslation: We will have to wait until Monday.
+  explanation: Future stem dovr plus emo.
+  grammarTags: [verb, future]
+
+- id: italian-a2-304
+  level: A2
+  frequencyRank: 304
+  situation: daily-routine
+  cardType: production
+  prompt: the chair
+  answer: la sedia
+  lemma: la sedia
+  target: La sedia
+  sentence: La sedia è rotta.
+  sentenceTranslation: The chair is broken.
+  explanation: An armchair is una poltrona.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-305
+  level: A2
+  frequencyRank: 305
+  situation: travel
+  cardType: cloze
+  prompt: ___ sempre dritto e poi a destra.
+  answer: Vada
+  hint: (go, polite command, formal)
+  target: Vada
+  sentence: Vada sempre dritto e poi a destra.
+  sentenceTranslation: Go straight on and then right.
+  explanation: Formal command used by strangers giving directions.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-306
+  level: A2
+  frequencyRank: 306
+  situation: time-numbers
+  cardType: recognition
+  prompt: mille
+  answer: a thousand
+  acceptedAnswers: [one thousand, "1000"]
+  lemma: mille
+  target: mille
+  sentence: Ho mille cose da fare.
+  sentenceTranslation: I have a thousand things to do.
+  explanation: The plural is mila, as in duemila.
+  grammarTags: [number]
+
+- id: italian-a2-307
+  level: A2
+  frequencyRank: 307
+  situation: daily-routine
+  cardType: production
+  prompt: to run
+  answer: correre
+  lemma: correre
+  target: correre
+  sentence: Mi piace correre nel parco.
+  sentenceTranslation: I like running in the park.
+  explanation: The past participle is corso.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-308
+  level: A2
+  frequencyRank: 308
+  situation: greetings
+  cardType: cloze
+  prompt: Mia sorella ___ a giugno.
+  answer: si è sposata
+  hint: (she got married)
+  lemma: sposarsi
+  target: si è sposata
+  sentence: Mia sorella si è sposata a giugno.
+  sentenceTranslation: My sister got married in June.
+  explanation: Reflexive verb with essere, so the participle agrees.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-309
+  level: A2
+  frequencyRank: 309
+  situation: time-numbers
+  cardType: recognition
+  prompt: fino a tardi
+  answer: until late
+  acceptedAnswers: [till late]
+  lemma: fino a tardi
+  target: fino a tardi
+  sentence: Lavoro fino a tardi il giovedì.
+  sentenceTranslation: I work until late on Thursdays.
+  explanation: Fino a also works for places, as far as.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-310
+  level: A2
+  frequencyRank: 310
+  situation: daily-routine
+  cardType: cloze
+  prompt: Mi piace camminare nel ___.
+  answer: bosco
+  hint: (woods)
+  lemma: il bosco
+  target: bosco
+  sentence: Mi piace camminare nel bosco.
+  sentenceTranslation: I like walking in the woods.
+  explanation: The plural is i boschi.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-311
+  level: A2
+  frequencyRank: 311
+  situation: greetings
+  cardType: cloze
+  prompt: ___ di uscire stasera?
+  answer: Ti andrebbe
+  acceptedAnswers: ["Avresti voglia"]
+  hint: (would you feel like, informal)
+  target: Ti andrebbe
+  sentence: Ti andrebbe di uscire stasera?
+  sentenceTranslation: Would you feel like going out tonight?
+  explanation: Followed by di and an infinitive.
+  grammarTags: [verb, conditional]
+
+- id: italian-a2-312
+  level: A2
+  frequencyRank: 312
+  situation: travel
+  cardType: recognition
+  prompt: avete una camera?
+  answer: do you have a room?
+  acceptedAnswers: ["have you got a room?", do you have a room, have you got a room]
+  lemma: avere una camera
+  target: Avete una camera
+  sentence: Avete una camera libera per stanotte?
+  sentenceTranslation: Do you have a room available for tonight?
+  explanation: The voi form addresses the hotel staff in general.
+  grammarTags: [phrase]
+
+- id: italian-a2-313
+  level: A2
+  frequencyRank: 313
+  situation: daily-routine
+  cardType: production
+  prompt: the snow
+  answer: la neve
+  lemma: la neve
+  target: La neve
+  sentence: La neve è alta in montagna.
+  sentenceTranslation: The snow is deep in the mountains.
+  explanation: To snow is nevicare.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-314
+  level: A2
+  frequencyRank: 314
+  situation: work-study
+  cardType: cloze
+  prompt: Ho ___ la password di nuovo.
+  answer: dimenticato
+  acceptedAnswers: [scordato]
+  hint: (forgotten)
+  lemma: dimenticare
+  target: dimenticato
+  sentence: Ho dimenticato la password di nuovo.
+  sentenceTranslation: I've forgotten the password again.
+  explanation: Before a verb use dimenticare di.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-315
+  level: A2
+  frequencyRank: 315
+  situation: health-help
+  cardType: cloze
+  prompt: Prenda ___ dopo i pasti.
+  answer: una pastiglia
+  acceptedAnswers: [una compressa, una pillola]
+  hint: (a tablet)
+  lemma: la pastiglia
+  target: una pastiglia
+  sentence: Prenda una pastiglia dopo i pasti.
+  sentenceTranslation: Take one tablet after meals.
+  explanation: Pillola and compressa are very similar.
+  grammarTags: [noun, feminine, singular, indefinite-article]
+
+- id: italian-a2-316
+  level: A2
+  frequencyRank: 316
+  situation: daily-routine
+  cardType: recognition
+  prompt: la spazzatura
+  answer: the rubbish
+  acceptedAnswers: [the trash, the garbage, rubbish, trash, garbage]
+  lemma: la spazzatura
+  target: la spazzatura
+  sentence: Chi porta fuori la spazzatura?
+  sentenceTranslation: Who's taking out the rubbish?
+  explanation: I rifiuti is more formal.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-317
+  level: A2
+  frequencyRank: 317
+  situation: greetings
+  cardType: production
+  prompt: come here
+  answer: vieni qui
+  acceptedAnswers: [vieni qua]
+  hint: (informal)
+  lemma: venire
+  target: Vieni qui
+  sentence: Vieni qui, ti devo parlare.
+  sentenceTranslation: Come here, I have to talk to you.
+  explanation: The tu imperative is the same as the present here.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-318
+  level: A2
+  frequencyRank: 318
+  situation: work-study
+  cardType: recognition
+  prompt: che vuol dire?
+  answer: what does it mean?
+  acceptedAnswers: ["what does ... mean?", "what does it mean", "what does ... mean"]
+  lemma: voler dire
+  target: Che vuol dire
+  sentence: Che vuol dire "magari"?
+  sentenceTranslation: What does "magari" mean?
+  explanation: Literally what does it want to say.
+  grammarTags: [phrase]
+
+- id: italian-a2-319
+  level: A2
+  frequencyRank: 319
+  situation: daily-routine
+  cardType: cloze
+  prompt: Mi sono ___ a Milano l'anno scorso.
+  answer: trasferito
+  acceptedAnswers: [trasferita]
+  hint: (moved to live elsewhere)
+  lemma: trasferirsi
+  target: trasferito
+  sentence: Mi sono trasferito a Milano l'anno scorso.
+  sentenceTranslation: I moved to Milan last year.
+  explanation: Muoversi is for body movement, trasferirsi for changing home.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-320
+  level: A2
+  frequencyRank: 320
+  situation: greetings
+  cardType: recognition
+  prompt: la cugina
+  answer: the cousin
+  acceptedAnswers: [the female cousin, cousin, female cousin]
+  lemma: la cugina
+  target: La cugina
+  sentence: La cugina di Sara studia legge.
+  sentenceTranslation: Sara's cousin studies law.
+  explanation: A male cousin is il cugino.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-321
+  level: A2
+  frequencyRank: 321
+  situation: opinions
+  cardType: cloze
+  prompt: Hai ___, la capitale è Canberra.
+  answer: torto
+  hint: (wrong)
+  lemma: il torto
+  target: torto
+  sentence: Hai torto, la capitale è Canberra.
+  sentenceTranslation: You're wrong, the capital is Canberra.
+  explanation: Avere torto is the opposite of avere ragione.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-322
+  level: A2
+  frequencyRank: 322
+  situation: daily-routine
+  cardType: production
+  prompt: I shave (my face)
+  answer: mi faccio la barba
+  acceptedAnswers: [mi rado]
+  lemma: farsi la barba
+  target: Mi faccio la barba
+  sentence: Mi faccio la barba ogni mattina.
+  sentenceTranslation: I shave every morning.
+  explanation: Literally I do myself the beard. Radersi is more formal.
+  grammarTags: [verb, reflexive]
+
+- id: italian-a2-323
+  level: A2
+  frequencyRank: 323
+  situation: greetings
+  cardType: cloze
+  prompt: Paola è molto ___, mi fa ridere.
+  answer: simpatica
+  acceptedAnswers: [divertente]
+  hint: (likeable, good company)
+  lemma: simpatico
+  target: simpatica
+  sentence: Paola è molto simpatica, mi fa ridere.
+  sentenceTranslation: Paola is very likeable, she makes me laugh.
+  explanation: Simpatico is not the same as sympathetic.
+  grammarTags: [adjective]
+
+- id: italian-a2-324
+  level: A2
+  frequencyRank: 324
+  situation: work-study
+  cardType: recognition
+  prompt: la connessione
+  answer: the connection
+  acceptedAnswers: [the internet connection, connection, internet connection]
+  lemma: la connessione
+  target: La connessione
+  sentence: La connessione è lenta oggi.
+  sentenceTranslation: The connection is slow today.
+  explanation: Internet itself is used without an article.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-325
+  level: A2
+  frequencyRank: 325
+  situation: daily-routine
+  cardType: recognition
+  prompt: pulire
+  answer: to clean
+  acceptedAnswers: [clean]
+  lemma: pulire
+  target: pulire
+  sentence: Devo pulire tutta la casa.
+  sentenceTranslation: I have to clean the whole house.
+  explanation: An -isc verb, io pulisco.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-326
+  level: A2
+  frequencyRank: 326
+  situation: health-help
+  cardType: production
+  prompt: What's going on?
+  answer: Che succede?
+  acceptedAnswers:
+    [
+      "Cosa succede?",
+      "Che cosa succede?",
+      "Cosa sta succedendo?",
+      "Che succede",
+      "Cosa succede",
+      "Che cosa succede",
+      "Cosa sta succedendo",
+    ]
+  lemma: succedere
+  target: Che succede?
+  sentence: Che succede? Perché gridi?
+  sentenceTranslation: What's going on? Why are you shouting?
+  explanation: Cosa sta succedendo is a longer version.
+  grammarTags: [phrase]
+
+- id: italian-a2-327
+  level: A2
+  frequencyRank: 327
+  situation: greetings
+  cardType: production
+  prompt: I miss you
+  answer: mi manchi
+  acceptedAnswers: [tu mi manchi]
+  hint: (informal)
+  lemma: mancare
+  target: Mi manchi
+  sentence: Mi manchi molto, torna presto.
+  sentenceTranslation: I miss you a lot, come back soon.
+  explanation: The missed person is the subject, literally you are lacking to me.
+  grammarTags: [verb, indirect-object]
+
+- id: italian-a2-328
+  level: A2
+  frequencyRank: 328
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ due volte alla settimana.
+  answer: Vado in palestra
+  hint: (I go to the gym)
+  lemma: andare in palestra
+  target: Vado in palestra
+  sentence: Vado in palestra due volte alla settimana.
+  sentenceTranslation: I go to the gym twice a week.
+  explanation: In is used without an article here.
+  grammarTags: [verb, phrase]
+
+- id: italian-a2-329
+  level: A2
+  frequencyRank: 329
+  situation: travel
+  cardType: recognition
+  prompt: arrivati
+  answer: arrived
+  target: arrivati
+  sentence: Ragazzi, siamo quasi arrivati.
+  sentenceTranslation: Guys, we've nearly arrived.
+  explanation: Quasi means almost.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-330
+  level: A2
+  frequencyRank: 330
+  situation: greetings
+  cardType: cloze
+  prompt: Siamo ___ nello stesso quartiere.
+  answer: cresciuti
+  hint: (grew up)
+  lemma: crescere
+  target: cresciuti
+  sentence: Siamo cresciuti nello stesso quartiere.
+  sentenceTranslation: We grew up in the same neighbourhood.
+  explanation: Crescere takes essere when it means to grow up.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-331
+  level: A2
+  frequencyRank: 331
+  situation: work-study
+  cardType: cloze
+  prompt: Un giorno ___ bene l'italiano.
+  answer: parlerò
+  acceptedAnswers: [io parlerò]
+  hint: (I will speak)
+  lemma: parlare
+  target: parlerò
+  sentence: Un giorno parlerò bene l'italiano.
+  sentenceTranslation: One day I'll speak Italian well.
+  explanation: Parlare becomes parler plus the ending.
+  grammarTags: [verb, future]
+
+- id: italian-a2-332
+  level: A2
+  frequencyRank: 332
+  situation: time-numbers
+  cardType: recognition
+  prompt: dura
+  answer: it lasts
+  acceptedAnswers: [lasts]
+  lemma: durare
+  target: dura
+  sentence: Il corso dura sei settimane.
+  sentenceTranslation: The course lasts six weeks.
+  explanation: No preposition is needed before the length of time.
+  grammarTags: [verb, present]
+
+- id: italian-a2-333
+  level: A2
+  frequencyRank: 333
+  situation: greetings
+  cardType: production
+  prompt: to invite
+  answer: invitare
+  lemma: invitare
+  target: invitare
+  sentence: Voglio invitare tutti gli amici.
+  sentenceTranslation: I want to invite all my friends.
+  explanation: The noun is l'invito.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-334
+  level: A2
+  frequencyRank: 334
+  situation: daily-routine
+  cardType: cloze
+  prompt: Puoi ___ i piatti, per favore?
+  answer: lavare
+  acceptedAnswers: [fare]
+  hint: (to wash)
+  lemma: lavare
+  target: lavare
+  sentence: Puoi lavare i piatti, per favore?
+  sentenceTranslation: Can you wash the dishes, please?
+  explanation: Non reflexive because you wash something else.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-335
+  level: A2
+  frequencyRank: 335
+  situation: work-study
+  cardType: recognition
+  prompt: lo schermo
+  answer: the screen
+  acceptedAnswers: [screen]
+  lemma: lo schermo
+  target: Lo schermo
+  sentence: Lo schermo del portatile è rotto.
+  sentenceTranslation: The laptop screen is broken.
+  explanation: Lo before s plus consonant.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-336
+  level: A2
+  frequencyRank: 336
+  situation: greetings
+  cardType: recognition
+  prompt: verrai
+  answer: you will come
+  acceptedAnswers: [will you come]
+  hint: (informal)
+  lemma: venire
+  target: Verrai
+  sentence: Verrai al mio matrimonio?
+  sentenceTranslation: Will you come to my wedding?
+  explanation: Venire has the irregular future stem verr.
+  grammarTags: [verb, future]
+
+- id: italian-a2-337
+  level: A2
+  frequencyRank: 337
+  situation: daily-routine
+  cardType: cloze
+  prompt: Sai ___ la chitarra?
+  answer: suonare
+  hint: (to play an instrument)
+  lemma: suonare
+  target: suonare
+  sentence: Sai suonare la chitarra?
+  sentenceTranslation: Can you play the guitar?
+  explanation: Giocare is for games and sports only.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-338
+  level: A2
+  frequencyRank: 338
+  situation: travel
+  cardType: cloze
+  prompt: Il mio bagaglio ___.
+  answer: non è arrivato
+  hint: (it hasn't arrived)
+  lemma: arrivare
+  target: non è arrivato
+  sentence: Il mio bagaglio non è arrivato.
+  sentenceTranslation: My luggage hasn't arrived.
+  explanation: Non goes before the auxiliary.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-339
+  level: A2
+  frequencyRank: 339
+  situation: greetings
+  cardType: recognition
+  prompt: vi presento
+  answer: let me introduce to you
+  acceptedAnswers: [I introduce to you, may I introduce]
+  lemma: presentare
+  target: Vi presento
+  sentence: Vi presento la mia ragazza.
+  sentenceTranslation: Let me introduce my girlfriend to you.
+  explanation: Vi addresses more than one person.
+  grammarTags: [verb, indirect-object]
+
+- id: italian-a2-340
+  level: A2
+  frequencyRank: 340
+  situation: daily-routine
+  cardType: recognition
+  prompt: mi sto preparando
+  answer: I'm getting ready
+  acceptedAnswers: [I am getting ready]
+  lemma: prepararsi
+  target: Mi sto preparando
+  sentence: Mi sto preparando, arrivo subito.
+  sentenceTranslation: I'm getting ready, I'll be right there.
+  explanation: Stare plus gerund stresses what is happening right now.
+  grammarTags: [verb, gerund]
+
+- id: italian-a2-341
+  level: A2
+  frequencyRank: 341
+  situation: work-study
+  cardType: production
+  prompt: how do you spell
+  answer: come si scrive
+  lemma: come si scrive
+  target: Come si scrive
+  sentence: Come si scrive il tuo cognome?
+  sentenceTranslation: How do you spell your surname?
+  explanation: Literally how does one write.
+  grammarTags: [phrase]
+
+- id: italian-a2-342
+  level: A2
+  frequencyRank: 342
+  situation: shopping
+  cardType: cloze
+  prompt: Lo ___ quando sarà in saldo.
+  answer: comprerò
+  acceptedAnswers: [prenderò]
+  hint: (I will buy)
+  target: comprerò
+  sentence: Lo comprerò quando sarà in saldo.
+  sentenceTranslation: I'll buy it when it's on sale.
+  explanation: Both verbs are in the future in Italian.
+  grammarTags: [verb, future]
+
+- id: italian-a2-343
+  level: A2
+  frequencyRank: 343
+  situation: daily-routine
+  cardType: cloze
+  prompt: In ___ cadono le foglie.
+  answer: autunno
+  hint: (autumn)
+  lemma: l'autunno
+  target: autunno
+  sentence: In autunno cadono le foglie.
+  sentenceTranslation: In autumn the leaves fall.
+  explanation: The adjective is autunnale, with double n.
+  grammarTags: [noun, masculine]
+
+- id: italian-a2-344
+  level: A2
+  frequencyRank: 344
+  situation: work-study
+  cardType: production
+  prompt: to download
+  answer: scaricare
+  lemma: scaricare
+  target: scaricare
+  sentence: Devo scaricare un file.
+  sentenceTranslation: I have to download a file.
+  explanation: The opposite is caricare, to upload.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-345
+  level: A2
+  frequencyRank: 345
+  situation: opinions
+  cardType: cloze
+  prompt: Che ___, questo film non finisce mai!
+  answer: noia
+  hint: (boredom)
+  lemma: la noia
+  target: noia
+  sentence: Che noia, questo film non finisce mai!
+  sentenceTranslation: What a bore, this film never ends!
+  explanation: The adjective is noioso, boring.
+  grammarTags: [noun, feminine]
+
+- id: italian-a2-346
+  level: A2
+  frequencyRank: 346
+  situation: daily-routine
+  cardType: recognition
+  prompt: ti vesti
+  answer: you get dressed
+  acceptedAnswers: [you dress, do you get dressed, do you dress]
+  hint: (informal)
+  lemma: vestirsi
+  target: Ti vesti
+  sentence: Ti vesti sempre di nero?
+  sentenceTranslation: Do you always dress in black?
+  explanation: Di introduces the colour or style.
+  grammarTags: [verb, reflexive]
+
+- id: italian-a2-347
+  level: A2
+  frequencyRank: 347
+  situation: greetings
+  cardType: recognition
+  prompt: pigro
+  answer: lazy
+  lemma: pigro
+  target: pigro
+  sentence: Mio fratello è pigro ma intelligente.
+  sentenceTranslation: My brother is lazy but intelligent.
+  explanation: The noun is la pigrizia.
+  grammarTags: [adjective]
+
+- id: italian-a2-348
+  level: A2
+  frequencyRank: 348
+  situation: travel
+  cardType: production
+  prompt: we will leave
+  answer: partiremo
+  acceptedAnswers: [noi partiremo]
+  lemma: partire
+  target: partiremo
+  sentence: Domani mattina partiremo all'alba.
+  sentenceTranslation: Tomorrow morning we will leave at dawn.
+  explanation: The noi ending of the future is remo.
+  grammarTags: [verb, future]
+
+- id: italian-a2-349
+  level: A2
+  frequencyRank: 349
+  situation: daily-routine
+  cardType: cloze
+  prompt: Secondo le previsioni domani ___.
+  answer: pioverà
+  hint: (it will rain)
+  lemma: piovere
+  target: pioverà
+  sentence: Secondo le previsioni domani pioverà.
+  sentenceTranslation: According to the forecast it will rain tomorrow.
+  explanation: Regular future ending with stress on the last vowel.
+  grammarTags: [verb, future]
+
+- id: italian-a2-350
+  level: A2
+  frequencyRank: 350
+  situation: health-help
+  cardType: recognition
+  prompt: stai attento
+  answer: be careful
+  acceptedAnswers: [watch out, pay attention]
+  hint: (informal)
+  lemma: stare attento
+  target: Stai attento
+  sentence: Stai attento quando attraversi la strada.
+  sentenceTranslation: Be careful when you cross the road.
+  explanation: To a woman say stai attenta.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-351
+  level: A2
+  frequencyRank: 351
+  situation: work-study
+  cardType: recognition
+  prompt: comincerò
+  answer: I will start
+  acceptedAnswers: [I'll start, I will begin, I'll begin]
+  lemma: cominciare
+  target: Comincerò
+  sentence: Comincerò il nuovo lavoro a marzo.
+  sentenceTranslation: I'll start the new job in March.
+  explanation: Iniziare is a synonym.
+  grammarTags: [verb, future]
+
+- id: italian-a2-352
+  level: A2
+  frequencyRank: 352
+  situation: daily-routine
+  cardType: production
+  prompt: the fridge
+  answer: il frigorifero
+  acceptedAnswers: [il frigo]
+  lemma: il frigorifero
+  target: Il frigorifero
+  sentence: Il frigorifero è vuoto.
+  sentenceTranslation: The fridge is empty.
+  explanation: Usually shortened to il frigo.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-353
+  level: A2
+  frequencyRank: 353
+  situation: health-help
+  cardType: recognition
+  prompt: scarica
+  answer: dead
+  acceptedAnswers: [flat, empty, out of charge]
+  lemma: scarico
+  target: scarica
+  sentence: La batteria è scarica.
+  sentenceTranslation: The battery is dead.
+  explanation: The opposite is carica, charged.
+  grammarTags: [adjective]
+
+- id: italian-a2-354
+  level: A2
+  frequencyRank: 354
+  situation: food-dining
+  cardType: production
+  prompt: we will eat
+  answer: mangeremo
+  acceptedAnswers: [noi mangeremo]
+  lemma: mangiare
+  target: Mangeremo
+  sentence: Mangeremo fuori sabato sera.
+  sentenceTranslation: We will eat out on Saturday evening.
+  explanation: The i of mangiare disappears before e.
+  grammarTags: [verb, future]
+
+- id: italian-a2-355
+  level: A2
+  frequencyRank: 355
+  situation: daily-routine
+  cardType: recognition
+  prompt: resterò
+  answer: I will stay
+  acceptedAnswers: [I'll stay]
+  lemma: restare
+  target: Resterò
+  sentence: Resterò a casa questo fine settimana.
+  sentenceTranslation: I'll stay at home this weekend.
+  explanation: Rimarrò, from rimanere, means the same.
+  grammarTags: [verb, future]
+
+- id: italian-a2-356
+  level: A2
+  frequencyRank: 356
+  situation: travel
+  cardType: cloze
+  prompt: ___ a destra al prossimo incrocio.
+  answer: Giri
+  acceptedAnswers: [Svolti]
+  hint: (turn, polite command, formal)
+  lemma: girare
+  target: Giri
+  sentence: Giri a destra al prossimo incrocio.
+  sentenceTranslation: Turn right at the next junction.
+  explanation: Formal -are verbs switch their ending to i.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-357
+  level: A2
+  frequencyRank: 357
+  situation: work-study
+  cardType: recognition
+  prompt: mi dia
+  answer: give me
+  acceptedAnswers: [let me have]
+  hint: (formal)
+  lemma: dare
+  target: Mi dia
+  sentence: Mi dia i documenti, prego.
+  sentenceTranslation: Give me your documents, please.
+  explanation: Formal command where the pronoun stays in front.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-358
+  level: A2
+  frequencyRank: 358
+  situation: daily-routine
+  cardType: recognition
+  prompt: una passeggiata
+  answer: a walk
+  acceptedAnswers: [a stroll, walk, stroll]
+  lemma: la passeggiata
+  target: una passeggiata
+  sentence: Faccio una passeggiata dopo cena.
+  sentenceTranslation: I go for a walk after dinner.
+  explanation: The evening stroll is a social ritual in Italy.
+  grammarTags: [noun, feminine, singular, indefinite-article]
+
+- id: italian-a2-359
+  level: A2
+  frequencyRank: 359
+  situation: travel
+  cardType: production
+  prompt: the next train
+  answer: il prossimo treno
+  lemma: il prossimo treno
+  target: il prossimo treno
+  sentence: A che ora parte il prossimo treno?
+  sentenceTranslation: What time does the next train leave?
+  explanation: Before the noun prossimo means next in a sequence.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-360
+  level: A2
+  frequencyRank: 360
+  situation: health-help
+  cardType: recognition
+  prompt: non toccare
+  answer: don't touch
+  hint: (informal)
+  lemma: toccare
+  target: Non toccare
+  sentence: Non toccare, è caldo!
+  sentenceTranslation: Don't touch, it's hot!
+  explanation: Negative command to one friend uses the infinitive.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-361
+  level: A2
+  frequencyRank: 361
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tra un anno ___ in Australia.
+  answer: vivranno
+  acceptedAnswers: [abiteranno]
+  hint: (they will live)
+  lemma: vivere
+  target: vivranno
+  sentence: Tra un anno vivranno in Australia.
+  sentenceTranslation: In a year they'll be living in Australia.
+  explanation: Vivere drops a vowel, giving vivrò.
+  grammarTags: [verb, future]
+
+- id: italian-a2-362
+  level: A2
+  frequencyRank: 362
+  situation: opinions
+  cardType: cloze
+  prompt: ___ la verità, per favore.
+  answer: Dimmi
+  acceptedAnswers: [Raccontami]
+  hint: (tell me, informal)
+  target: Dimmi
+  sentence: Dimmi la verità, per favore.
+  sentenceTranslation: Tell me the truth, please.
+  explanation: Di plus mi doubles the m.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-363
+  level: A2
+  frequencyRank: 363
+  situation: greetings
+  cardType: recognition
+  prompt: il cognome
+  answer: the surname
+  acceptedAnswers: [the last name, the family name, surname, last name, family name]
+  lemma: il cognome
+  target: Il cognome
+  sentence: Il cognome si scrive con due elle.
+  sentenceTranslation: The surname is spelled with two Ls.
+  explanation: Il nome is the first name.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-364
+  level: A2
+  frequencyRank: 364
+  situation: daily-routine
+  cardType: recognition
+  prompt: sta dormendo
+  answer: is sleeping
+  acceptedAnswers: [he is sleeping, she is sleeping, it is sleeping]
+  target: sta dormendo
+  sentence: Il gatto sta dormendo sul letto.
+  sentenceTranslation: The cat is sleeping on the bed.
+  explanation: Regular -ire and -ere verbs form the gerund in endo.
+  grammarTags: [verb, gerund]
+
+- id: italian-a2-365
+  level: A2
+  frequencyRank: 365
+  situation: connectors
+  cardType: cloze
+  prompt: Vengo ___, grazie dell'invito!
+  answer: volentieri
+  acceptedAnswers: [con piacere]
+  hint: (gladly)
+  lemma: volentieri
+  target: volentieri
+  sentence: Vengo volentieri, grazie dell'invito!
+  sentenceTranslation: I'd gladly come, thanks for the invitation!
+  explanation: On its own it means yes, I'd love to.
+  grammarTags: [adverb]
+
+- id: italian-a2-366
+  level: A2
+  frequencyRank: 366
+  situation: greetings
+  cardType: cloze
+  prompt: ___ tua madre quando la vedi.
+  answer: Salutami
+  hint: (say hello for me to, informal)
+  lemma: salutare
+  target: Salutami
+  sentence: Salutami tua madre quando la vedi.
+  sentenceTranslation: Say hello to your mother for me when you see her.
+  explanation: Literally greet your mother for me.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-367
+  level: A2
+  frequencyRank: 367
+  situation: daily-routine
+  cardType: recognition
+  prompt: in bicicletta
+  answer: by bike
+  acceptedAnswers: [by bicycle]
+  lemma: in bicicletta
+  target: in bicicletta
+  sentence: Vado in bicicletta al lavoro.
+  sentenceTranslation: I go to work by bike.
+  explanation: Usually shortened to in bici.
+  grammarTags: [phrase]
+
+- id: italian-a2-368
+  level: A2
+  frequencyRank: 368
+  situation: connectors
+  cardType: recognition
+  prompt: lentamente
+  answer: slowly
+  lemma: lentamente
+  target: lentamente
+  sentence: Parla lentamente, per favore.
+  sentenceTranslation: Speak slowly, please.
+  explanation: Mente is added to the feminine adjective, like English ly.
+  grammarTags: [adverb]
+
+- id: italian-a2-369
+  level: A2
+  frequencyRank: 369
+  situation: greetings
+  cardType: cloze
+  prompt: Ti ___ tra cinque minuti.
+  answer: richiamo
+  hint: (I call back)
+  lemma: richiamare
+  target: richiamo
+  sentence: Ti richiamo tra cinque minuti.
+  sentenceTranslation: I'll call you back in five minutes.
+  explanation: The prefix ri means again or back.
+  grammarTags: [verb, present]
+
+- id: italian-a2-370
+  level: A2
+  frequencyRank: 370
+  situation: daily-routine
+  cardType: cloze
+  prompt: Andiamo a ___ sabato sera?
+  answer: ballare
+  acceptedAnswers: [danzare]
+  hint: (to dance)
+  lemma: ballare
+  target: ballare
+  sentence: Andiamo a ballare sabato sera?
+  sentenceTranslation: Shall we go dancing on Saturday night?
+  explanation: After andare put a before the infinitive.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-371
+  level: A2
+  frequencyRank: 371
+  situation: work-study
+  cardType: recognition
+  prompt: il telefonino
+  answer: the mobile phone
+  acceptedAnswers: [the cell phone, the mobile, mobile phone, cell phone, mobile]
+  lemma: il telefonino
+  target: Il telefonino
+  sentence: Il telefonino non prende qui.
+  sentenceTranslation: The mobile phone has no signal here.
+  explanation: Prendere is used colloquially for having a signal.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-372
+  level: A2
+  frequencyRank: 372
+  situation: health-help
+  cardType: cloze
+  prompt: Hai ___ per questo telefono?
+  answer: un caricatore
+  acceptedAnswers: [un caricabatterie]
+  hint: (a charger)
+  lemma: il caricatore
+  target: un caricatore
+  sentence: Hai un caricatore per questo telefono?
+  sentenceTranslation: Do you have a charger for this phone?
+  explanation: From the verb caricare, to load or charge.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-373
+  level: A2
+  frequencyRank: 373
+  situation: daily-routine
+  cardType: recognition
+  prompt: accendi
+  answer: turn on
+  acceptedAnswers: [switch on, you turn on]
+  hint: (informal)
+  lemma: accendere
+  target: Accendi
+  sentence: Accendi la luce, non vedo niente.
+  sentenceTranslation: Turn on the light, I can't see anything.
+  explanation: Also used for lighting a fire or a cigarette.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-374
+  level: A2
+  frequencyRank: 374
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ brindiamo tutti insieme.
+  answer: A mezzanotte
+  hint: (at midnight)
+  lemma: a mezzanotte
+  target: A mezzanotte
+  sentence: A mezzanotte brindiamo tutti insieme.
+  sentenceTranslation: At midnight we all toast together.
+  explanation: No article with mezzanotte or mezzogiorno.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-375
+  level: A2
+  frequencyRank: 375
+  situation: health-help
+  cardType: production
+  prompt: close
+  answer: chiudi
+  hint: (command, informal)
+  lemma: chiudere
+  target: Chiudi
+  sentence: Chiudi la porta, per favore.
+  sentenceTranslation: Close the door, please.
+  explanation: Regular -ere and -ire verbs end in i for tu.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-376
+  level: A2
+  frequencyRank: 376
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ la televisione, è tardi.
+  answer: Spegni
+  hint: (turn off, informal)
+  lemma: spegnere
+  target: Spegni
+  sentence: Spegni la televisione, è tardi.
+  sentenceTranslation: Turn off the television, it's late.
+  explanation: The opposite is accendere.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-377
+  level: A2
+  frequencyRank: 377
+  situation: work-study
+  cardType: cloze
+  prompt: ___ non ha più carta.
+  answer: La stampante
+  hint: (the printer)
+  lemma: la stampante
+  target: La stampante
+  sentence: La stampante non ha più carta.
+  sentenceTranslation: The printer has run out of paper.
+  explanation: Non più means no longer or no more.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-378
+  level: A2
+  frequencyRank: 378
+  situation: greetings
+  cardType: recognition
+  prompt: divertiti
+  answer: have fun
+  acceptedAnswers: [enjoy yourself]
+  hint: (informal)
+  lemma: divertirsi
+  target: Divertiti
+  sentence: Divertiti alla festa stasera!
+  sentenceTranslation: Have fun at the party tonight!
+  explanation: To a group say divertitevi.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-379
+  level: A2
+  frequencyRank: 379
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ogni sera ___ sul divano.
+  answer: mi addormento
+  hint: (I fall asleep)
+  lemma: addormentarsi
+  target: mi addormento
+  sentence: Ogni sera mi addormento sul divano.
+  sentenceTranslation: Every evening I fall asleep on the sofa.
+  explanation: Dormire is to sleep, addormentarsi is the moment of falling asleep.
+  grammarTags: [verb, reflexive]
+
+- id: italian-a2-380
+  level: A2
+  frequencyRank: 380
+  situation: health-help
+  cardType: cloze
+  prompt: ___ il telefono in metropolitana.
+  answer: Mi hanno rubato
+  hint: (they stole from me)
+  target: Mi hanno rubato
+  sentence: Mi hanno rubato il telefono in metropolitana.
+  sentenceTranslation: My phone was stolen on the underground.
+  explanation: Mi shows who suffered the theft.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-381
+  level: A2
+  frequencyRank: 381
+  situation: connectors
+  cardType: production
+  prompt: suddenly
+  answer: all'improvviso
+  acceptedAnswers: [improvvisamente, d'improvviso]
+  lemma: all'improvviso
+  target: all'improvviso
+  sentence: È successo tutto all'improvviso.
+  sentenceTranslation: It all happened suddenly.
+  explanation: Improvvisamente also works.
+  grammarTags: [adverb]
+
+- id: italian-a2-382
+  level: A2
+  frequencyRank: 382
+  situation: daily-routine
+  cardType: production
+  prompt: I am cooking (right now)
+  answer: sto cucinando
+  acceptedAnswers: [io sto cucinando, cucino]
+  lemma: cucinare
+  target: Sto cucinando
+  sentence: Sto cucinando, ti chiamo dopo.
+  sentenceTranslation: I'm cooking, I'll call you later.
+  explanation: Regular -are verbs form the gerund in ando.
+  grammarTags: [verb, gerund]
+
+- id: italian-a2-383
+  level: A2
+  frequencyRank: 383
+  situation: health-help
+  cardType: cloze
+  prompt: Ho lasciato la borsa ___.
+  answer: sull'autobus
+  hint: (on the bus)
+  lemma: l'autobus
+  target: sull'autobus
+  sentence: Ho lasciato la borsa sull'autobus.
+  sentenceTranslation: I left my bag on the bus.
+  explanation: Su plus l' becomes sull'.
+  grammarTags: [phrase, place]
+
+- id: italian-a2-384
+  level: A2
+  frequencyRank: 384
+  situation: work-study
+  cardType: cloze
+  prompt: Come si ___ questa parola?
+  answer: pronuncia
+  hint: (pronounces)
+  lemma: pronunciare
+  target: pronuncia
+  sentence: Come si pronuncia questa parola?
+  sentenceTranslation: How do you pronounce this word?
+  explanation: Impersonal si takes the third person verb.
+  grammarTags: [verb, present]
+
+- id: italian-a2-385
+  level: A2
+  frequencyRank: 385
+  situation: daily-routine
+  cardType: production
+  prompt: to swim
+  answer: nuotare
+  lemma: nuotare
+  target: nuotare
+  sentence: Mi piace nuotare nel lago.
+  sentenceTranslation: I like swimming in the lake.
+  explanation: After mi piace use an infinitive.
+  grammarTags: [verb, infinitive]
+
+- id: italian-a2-386
+  level: A2
+  frequencyRank: 386
+  situation: health-help
+  cardType: cloze
+  prompt: Sono ___, posso prendere questo farmaco?
+  answer: incinta
+  hint: (pregnant)
+  lemma: incinta
+  target: incinta
+  sentence: Sono incinta, posso prendere questo farmaco?
+  sentenceTranslation: I'm pregnant, can I take this medicine?
+  explanation: The plural is incinte.
+  grammarTags: [adjective]
+
+- id: italian-a2-387
+  level: A2
+  frequencyRank: 387
+  situation: travel
+  cardType: recognition
+  prompt: siediti
+  answer: sit down
+  acceptedAnswers: [sit]
+  hint: (informal)
+  lemma: sedersi
+  target: Siediti
+  sentence: Siediti qui accanto a me.
+  sentenceTranslation: Sit down here next to me.
+  explanation: Reflexive imperative with the pronoun attached.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-388
+  level: A2
+  frequencyRank: 388
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ una mano con queste borse.
+  answer: Dammi
+  hint: (give me, informal)
+  lemma: dare
+  target: Dammi
+  sentence: Dammi una mano con queste borse.
+  sentenceTranslation: Give me a hand with these bags.
+  explanation: Dare una mano means to help.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-389
+  level: A2
+  frequencyRank: 389
+  situation: food-dining
+  cardType: recognition
+  prompt: assaggia
+  answer: taste
+  acceptedAnswers: [try]
+  hint: (informal)
+  lemma: assaggiare
+  target: Assaggia
+  sentence: Assaggia questa salsa, è squisita.
+  sentenceTranslation: Taste this sauce, it's delicious.
+  explanation: The noun is un assaggio, a taste.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-390
+  level: A2
+  frequencyRank: 390
+  situation: travel
+  cardType: recognition
+  prompt: si accomodi
+  answer: have a seat
+  acceptedAnswers: [come in, make yourself comfortable]
+  hint: (formal)
+  lemma: accomodarsi
+  target: Si accomodi
+  sentence: Si accomodi, il dottore arriva subito.
+  sentenceTranslation: Have a seat, the doctor will be right with you.
+  explanation: Formal invitation to sit or come in.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-391
+  level: A2
+  frequencyRank: 391
+  situation: daily-routine
+  cardType: production
+  prompt: hurry up
+  answer: sbrigati
+  acceptedAnswers: [muoviti]
+  hint: (informal)
+  lemma: sbrigarsi
+  target: Sbrigati
+  sentence: Sbrigati, siamo in ritardo!
+  sentenceTranslation: Hurry up, we're late!
+  explanation: Reflexive imperative.
+  grammarTags: [verb, imperative]
+
+- id: italian-a2-392
+  level: A2
+  frequencyRank: 392
+  situation: health-help
+  cardType: recognition
+  prompt: un bancomat
+  answer: a cash machine
+  acceptedAnswers: [an ATM, a cashpoint, cash machine, ATM, cashpoint]
+  lemma: il bancomat
+  target: un bancomat
+  sentence: Dove posso trovare un bancomat?
+  sentenceTranslation: Where can I find a cash machine?
+  explanation: Bancomat also refers to the debit card itself.
+  grammarTags: [noun, masculine, singular, indefinite-article]
+
+- id: italian-a2-393
+  level: A2
+  frequencyRank: 393
+  situation: travel
+  cardType: recognition
+  prompt: la dogana
+  answer: the customs
+  acceptedAnswers: [customs]
+  lemma: la dogana
+  target: La dogana
+  sentence: La dogana è dopo il controllo passaporti.
+  sentenceTranslation: Customs is after passport control.
+  explanation: Singular in Italian.
+  grammarTags: [noun, feminine, singular]
+
+- id: italian-a2-394
+  level: A2
+  frequencyRank: 394
+  situation: time-numbers
+  cardType: cloze
+  prompt: La casa costa ___ euro.
+  answer: duecentomila
+  hint: (two hundred thousand)
+  lemma: duecentomila
+  target: duecentomila
+  sentence: La casa costa duecentomila euro.
+  sentenceTranslation: The house costs two hundred thousand euros.
+  explanation: Mille becomes mila in the plural, written as one word.
+  grammarTags: [number]
+
+- id: italian-a2-395
+  level: A2
+  frequencyRank: 395
+  situation: daily-routine
+  cardType: recognition
+  prompt: dipingo
+  answer: I paint
+  acceptedAnswers: [I am painting, I'm painting]
+  lemma: dipingere
+  target: dipingo
+  sentence: Nel tempo libero dipingo.
+  sentenceTranslation: In my free time I paint.
+  explanation: For painting walls use pitturare or imbiancare.
+  grammarTags: [verb, present]
+
+- id: italian-a2-396
+  level: A2
+  frequencyRank: 396
+  situation: travel
+  cardType: production
+  prompt: the umbrella
+  answer: l'ombrello
+  lemma: l'ombrello
+  target: L'ombrello
+  sentence: L'ombrello è vicino alla porta.
+  sentenceTranslation: The umbrella is near the door.
+  explanation: A beach umbrella is un ombrellone.
+  grammarTags: [noun, masculine, singular]
+
+- id: italian-a2-397
+  level: A2
+  frequencyRank: 397
+  situation: time-numbers
+  cardType: recognition
+  prompt: trent'anni
+  answer: thirty years
+  acceptedAnswers: [thirty]
+  lemma: trent'anni
+  target: trent'anni
+  sentence: Compio trent'anni a dicembre.
+  sentenceTranslation: I turn thirty in December.
+  explanation: Compiere anni means to turn an age.
+  grammarTags: [number, time]
+
+- id: italian-a2-398
+  level: A2
+  frequencyRank: 398
+  situation: health-help
+  cardType: recognition
+  prompt: ha vomitato
+  answer: he vomited
+  acceptedAnswers: [she vomited, has vomited, threw up, vomited]
+  lemma: vomitare
+  target: ha vomitato
+  sentence: Mio figlio ha vomitato tutta la notte.
+  sentenceTranslation: My son vomited all night.
+  explanation: Useful phrase when you speak to a doctor.
+  grammarTags: [verb, passato-prossimo]
+
+- id: italian-a2-399
+  level: A2
+  frequencyRank: 399
+  situation: time-numbers
+  cardType: recognition
+  prompt: nel millenovecentonovanta
+  answer: in 1990
+  acceptedAnswers: [in nineteen ninety]
+  lemma: nel 1990
+  target: nel millenovecentonovanta
+  sentence: Sono nato nel millenovecentonovanta.
+  sentenceTranslation: I was born in 1990.
+  explanation: Years take nel and are read as one long number.
+  grammarTags: [phrase, time]
+
+- id: italian-a2-400
+  level: A2
+  frequencyRank: 400
+  situation: health-help
+  cardType: production
+  prompt: I fainted
+  answer: sono svenuto
+  acceptedAnswers: [sono svenuta, io sono svenuto]
+  lemma: svenire
+  target: Sono svenuto
+  sentence: Sono svenuto in palestra.
+  sentenceTranslation: I fainted at the gym.
+  explanation: Takes essere. A woman says sono svenuta.
+  grammarTags: [verb, passato-prossimo]

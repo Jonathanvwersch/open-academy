@@ -1,0 +1,7017 @@
+- id: korean-a2-001
+  level: A2
+  frequencyRank: 1
+  situation: daily-routine
+  cardType: recognition
+  prompt: 가고 싶어요
+  answer: want to go
+  explanation: Verb stem plus 고 싶어요 says what you want to do.
+  lemma: -고 싶다
+  target: 가고 싶어요
+  sentence: 이번 휴가에 바다에 가고 싶어요.
+  sentenceTranslation: I want to go to the sea this vacation.
+  acceptedAnswers:
+    - I want to go
+  reading: gago sipeoyo
+  grammarTags:
+    - grammar
+- id: korean-a2-002
+  level: A2
+  frequencyRank: 2
+  situation: travel
+  cardType: cloze
+  prompt: 여기에서 공항까지 버스로 ___.
+  answer: 갈 수 있어요
+  explanation: Verb stem plus ㄹ or 을 수 있어요 means can.
+  lemma: -(으)ㄹ 수 있다
+  target: 갈 수 있어요
+  sentence: 여기에서 공항까지 버스로 갈 수 있어요.
+  sentenceTranslation: You can go to the airport from here by bus.
+  acceptedAnswers:
+    - 갈 수 있습니다
+  hint: (can go, polite)
+  reading: gal su isseoyo
+  grammarTags:
+    - grammar
+- id: korean-a2-003
+  level: A2
+  frequencyRank: 3
+  situation: food-dining
+  cardType: recognition
+  prompt: 주문해요
+  answer: order
+  explanation: Slightly more formal than 시키다. Dictionary form 주문하다.
+  lemma: 주문하다
+  target: 주문해요
+  sentence: 우리는 피자를 자주 주문해요.
+  sentenceTranslation: We often order pizza.
+  acceptedAnswers:
+    - to order
+  reading: jumunhaeyo
+  grammarTags:
+    - verb
+- id: korean-a2-004
+  level: A2
+  frequencyRank: 4
+  situation: greetings
+  cardType: production
+  prompt: Long time no see
+  answer: 오랜만이에요
+  explanation: A warm greeting for someone you have not met for a while.
+  lemma: 오랜만이에요
+  target: 오랜만이에요
+  acceptedAnswers:
+    - 오랜만입니다
+    - 오래간만이에요
+    - 오랜만이네요
+  hint: (polite)
+  reading: oraenmanieyo
+  grammarTags:
+    - expression
+- id: korean-a2-005
+  level: A2
+  frequencyRank: 5
+  situation: health-help
+  cardType: cloze
+  prompt: 이 약은 식사 후에 ___.
+  answer: 먹어야 해요
+  explanation: Verb stem plus 아야 or 어야 하다 expresses duty.
+  lemma: -아/어야 하다
+  target: 먹어야 해요
+  sentence: 이 약은 식사 후에 먹어야 해요.
+  sentenceTranslation: You have to take this medicine after a meal.
+  acceptedAnswers:
+    - 먹어야 돼요
+    - 먹어야 됩니다
+    - 먹어야 합니다
+  hint: (have to take (medicine), polite)
+  reading: meogeoya haeyo
+  grammarTags:
+    - grammar
+- id: korean-a2-006
+  level: A2
+  frequencyRank: 6
+  situation: shopping
+  cardType: recognition
+  prompt: 할인
+  answer: discount
+  explanation: 세일 is a sale event and this word is the price cut.
+  lemma: 할인
+  target: 할인
+  sentence: 이 카드로 사면 할인을 받아요.
+  sentenceTranslation: You get a discount if you pay with this card.
+  acceptedAnswers:
+    - price cut
+  reading: harin
+  grammarTags:
+    - noun
+- id: korean-a2-007
+  level: A2
+  frequencyRank: 7
+  situation: connectors
+  cardType: cloze
+  prompt: 내일 비가 ___ 집에 있을 거예요.
+  answer: 오면
+  explanation: Verb stem plus 면 or 으면 means if or when.
+  lemma: -(으)면
+  target: 오면
+  sentence: 내일 비가 오면 집에 있을 거예요.
+  sentenceTranslation: If it rains tomorrow, I will stay home.
+  hint: (if it rains)
+  reading: omyeon
+  grammarTags:
+    - grammar
+- id: korean-a2-008
+  level: A2
+  frequencyRank: 8
+  situation: work-study
+  cardType: production
+  prompt: meeting
+  answer: 회의
+  explanation: 회의실 is a meeting room.
+  lemma: 회의
+  target: 회의
+  sentence: 오늘 오후에 중요한 회의가 있어요.
+  sentenceTranslation: There is an important meeting this afternoon.
+  acceptedAnswers:
+    - 미팅
+  hint: (at work)
+  reading: hoeui
+  grammarTags:
+    - noun
+- id: korean-a2-009
+  level: A2
+  frequencyRank: 9
+  situation: time-numbers
+  cardType: recognition
+  prompt: 모레
+  answer: the day after tomorrow
+  explanation: Then comes 글피, three days from now.
+  lemma: 모레
+  target: 모레
+  sentence: 모레까지 보고서를 끝낼 거예요.
+  sentenceTranslation: I will finish the report by the day after tomorrow.
+  acceptedAnswers:
+    - day after tomorrow
+  reading: more
+  grammarTags:
+    - noun
+- id: korean-a2-010
+  level: A2
+  frequencyRank: 10
+  situation: opinions
+  cardType: cloze
+  prompt: 이 신발은 가볍고 정말 ___.
+  answer: 편해요
+  explanation: Also means convenient or at ease. Dictionary form 편하다.
+  lemma: 편하다
+  target: 편해요
+  sentence: 이 신발은 가볍고 정말 편해요.
+  sentenceTranslation: These shoes are light and really comfortable.
+  acceptedAnswers:
+    - 편안해요
+    - 편합니다
+  hint: (is comfortable, polite)
+  reading: pyeonhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-011
+  level: A2
+  frequencyRank: 11
+  situation: daily-routine
+  cardType: recognition
+  prompt: 세탁기
+  answer: washing machine
+  explanation: 세탁 means laundry and 기 means machine.
+  lemma: 세탁기
+  target: 세탁기
+  sentence: 세탁기가 고장 나서 손으로 빨았어요.
+  sentenceTranslation: The washing machine broke, so I washed by hand.
+  acceptedAnswers:
+    - washer
+  reading: setakgi
+  grammarTags:
+    - noun
+- id: korean-a2-012
+  level: A2
+  frequencyRank: 12
+  situation: travel
+  cardType: production
+  prompt: traffic light
+  answer: 신호등
+  explanation: The green light is called 초록불.
+  lemma: 신호등
+  target: 신호등
+  sentence: 신호등이 빨간색이니까 조금만 기다리세요.
+  sentenceTranslation: The traffic light is red, so please wait a moment.
+  acceptedAnswers:
+    - 교통 신호등
+  reading: sinhodeung
+  grammarTags:
+    - noun
+- id: korean-a2-013
+  level: A2
+  frequencyRank: 13
+  situation: greetings
+  cardType: cloze
+  prompt: 제 친구를 ___, 이름은 지은이에요.
+  answer: 소개할게요
+  explanation: The ending ㄹ게요 announces what you are about to do. Dictionary form 소개하다.
+  lemma: 소개하다
+  target: 소개할게요
+  sentence: 제 친구를 소개할게요, 이름은 지은이에요.
+  sentenceTranslation: Let me introduce my friend, her name is Jieun.
+  acceptedAnswers:
+    - 소개해 드릴게요
+  hint: (introduce, I will, polite)
+  reading: sogaehalgeyo
+  grammarTags:
+    - verb
+- id: korean-a2-014
+  level: A2
+  frequencyRank: 14
+  situation: food-dining
+  cardType: recognition
+  prompt: 싱거워요
+  answer: is bland
+  explanation: The opposite is 짜요, salty. Dictionary form 싱겁다.
+  lemma: 싱겁다
+  target: 싱거워요
+  sentence: 국이 좀 싱거워요, 소금 주세요.
+  sentenceTranslation: The soup is a bit bland, please pass the salt.
+  acceptedAnswers:
+    - bland
+    - not salty enough
+  reading: singgeowoyo
+  grammarTags:
+    - adjective
+- id: korean-a2-015
+  level: A2
+  frequencyRank: 15
+  situation: work-study
+  cardType: cloze
+  prompt: 저는 작년에 대학교를 ___.
+  answer: 졸업했어요
+  explanation: The school takes 을 or 를. Dictionary form 졸업하다.
+  lemma: 졸업하다
+  target: 졸업했어요
+  sentence: 저는 작년에 대학교를 졸업했어요.
+  sentenceTranslation: I graduated from university last year.
+  acceptedAnswers:
+    - 졸업했습니다
+  hint: (graduated, past, polite)
+  reading: joreophaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-016
+  level: A2
+  frequencyRank: 16
+  situation: health-help
+  cardType: production
+  prompt: cough
+  answer: 기침
+  explanation: 기침이 나다 is to have one and 기침하다 is to cough.
+  lemma: 기침
+  target: 기침
+  sentence: 밤에 기침이 나서 못 잤어요.
+  sentenceTranslation: I coughed at night and could not sleep.
+  reading: gichim
+  grammarTags:
+    - noun
+- id: korean-a2-017
+  level: A2
+  frequencyRank: 17
+  situation: connectors
+  cardType: recognition
+  prompt: 비싸서
+  answer: because it is expensive
+  explanation: Gives a reason. It cannot lead into a command.
+  lemma: -아/어서
+  target: 비싸서
+  sentence: 가방이 너무 비싸서 안 샀어요.
+  sentenceTranslation: I did not buy the bag because it was too expensive.
+  acceptedAnswers:
+    - because it was expensive
+    - expensive so
+  reading: bissaseo
+  grammarTags:
+    - grammar
+- id: korean-a2-018
+  level: A2
+  frequencyRank: 18
+  situation: shopping
+  cardType: cloze
+  prompt: 이 치마 한번 ___ 돼요?
+  answer: 입어 봐도
+  explanation: 아 or 어 보다 means to try doing something. Dictionary form 입어 보다.
+  lemma: 입어 보다
+  target: 입어 봐도
+  sentence: 이 치마 한번 입어 봐도 돼요?
+  sentenceTranslation: Can I try on this skirt?
+  hint: (try on)
+  reading: ibeo bwado
+  grammarTags:
+    - verb
+- id: korean-a2-019
+  level: A2
+  frequencyRank: 19
+  situation: travel
+  cardType: recognition
+  prompt: 갈아타요
+  answer: transfer
+  explanation: The new line takes 로 or 으로. Dictionary form 갈아타다.
+  lemma: 갈아타다
+  target: 갈아타요
+  sentence: 시청역에서 이 호선으로 갈아타요.
+  sentenceTranslation: I transfer to line 2 at City Hall Station.
+  acceptedAnswers:
+    - change trains
+    - to transfer
+  reading: garatayo
+  grammarTags:
+    - verb
+- id: korean-a2-020
+  level: A2
+  frequencyRank: 20
+  situation: daily-routine
+  cardType: production
+  prompt: laundry
+  answer: 빨래
+  explanation: 빨래하다 is to do it.
+  lemma: 빨래
+  target: 빨래
+  sentence: 주말에는 빨래하고 청소를 해요.
+  sentenceTranslation: On weekends I do laundry and clean.
+  acceptedAnswers:
+    - 세탁
+  reading: ppallae
+  grammarTags:
+    - noun
+- id: korean-a2-021
+  level: A2
+  frequencyRank: 21
+  situation: time-numbers
+  cardType: recognition
+  prompt: 작년
+  answer: last year
+  explanation: 올해 is this year and 내년 is next year.
+  lemma: 작년
+  target: 작년
+  sentence: 작년에는 눈이 많이 왔어요.
+  sentenceTranslation: It snowed a lot last year.
+  reading: jangnyeon
+  grammarTags:
+    - noun
+- id: korean-a2-022
+  level: A2
+  frequencyRank: 22
+  situation: opinions
+  cardType: cloze
+  prompt: 이 식당이 제일 ___.
+  answer: 좋은 것 같아요
+  explanation: Softens an opinion, much like I think.
+  lemma: -(으)ㄴ/는 것 같다
+  target: 좋은 것 같아요
+  sentence: 이 식당이 제일 좋은 것 같아요.
+  sentenceTranslation: I think this restaurant is the best.
+  acceptedAnswers:
+    - 좋은 것 같습니다
+  hint: (seems to be good, polite)
+  reading: joeun geot gatayo
+  grammarTags:
+    - grammar
+- id: korean-a2-023
+  level: A2
+  frequencyRank: 23
+  situation: greetings
+  cardType: recognition
+  prompt: 부탁했어요
+  answer: asked a favor
+  explanation: 부탁이 있어요 means I have a favor to ask. Dictionary form 부탁하다.
+  lemma: 부탁하다
+  target: 부탁했어요
+  sentence: 회사 선배한테 도움을 부탁했어요.
+  sentenceTranslation: I asked a senior at work for help.
+  acceptedAnswers:
+    - asked for
+    - requested
+    - ask a favor
+  reading: butakhaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-024
+  level: A2
+  frequencyRank: 24
+  situation: food-dining
+  cardType: production
+  prompt: sugar
+  answer: 설탕
+  explanation: 소금 is salt.
+  lemma: 설탕
+  target: 설탕
+  sentence: 커피에 설탕은 넣지 마세요.
+  sentenceTranslation: Please do not put sugar in the coffee.
+  reading: seoltang
+  grammarTags:
+    - noun
+- id: korean-a2-025
+  level: A2
+  frequencyRank: 25
+  situation: travel
+  cardType: cloze
+  prompt: 저기 횡단보도에서 길을 ___.
+  answer: 건너세요
+  explanation: 건너편 means the opposite side. Dictionary form 건너다.
+  lemma: 건너다
+  target: 건너세요
+  sentence: 저기 횡단보도에서 길을 건너세요.
+  sentenceTranslation: Cross the street at the crosswalk over there.
+  acceptedAnswers:
+    - 건너가세요
+  hint: (cross, request, polite)
+  reading: geonneoseyo
+  grammarTags:
+    - verb
+- id: korean-a2-026
+  level: A2
+  frequencyRank: 26
+  situation: health-help
+  cardType: recognition
+  prompt: 다쳤어요
+  answer: got hurt
+  explanation: The injured body part takes 을 or 를. Dictionary form 다치다.
+  lemma: 다치다
+  target: 다쳤어요
+  sentence: 축구를 하다가 다리를 다쳤어요.
+  sentenceTranslation: I hurt my leg while playing soccer.
+  acceptedAnswers:
+    - was injured
+    - hurt
+    - injured
+  reading: dachyeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-027
+  level: A2
+  frequencyRank: 27
+  situation: daily-routine
+  cardType: cloze
+  prompt: 저는 지금 드라마를 ___.
+  answer: 보고 있어요
+  explanation: Verb stem plus 고 있다 shows an action in progress.
+  lemma: -고 있다
+  target: 보고 있어요
+  sentence: 저는 지금 드라마를 보고 있어요.
+  sentenceTranslation: I am watching a drama now.
+  acceptedAnswers:
+    - 보고 있습니다
+  hint: (am watching, polite)
+  reading: bogo isseoyo
+  grammarTags:
+    - grammar
+- id: korean-a2-028
+  level: A2
+  frequencyRank: 28
+  situation: work-study
+  cardType: production
+  prompt: coworker
+  answer: 동료
+  explanation: 직장 동료 is a full way to say it.
+  lemma: 동료
+  target: 동료
+  sentence: 회사 동료들하고 점심을 먹어요.
+  sentenceTranslation: I eat lunch with my coworkers.
+  acceptedAnswers:
+    - 직장 동료
+    - 회사 동료
+  reading: dongnyo
+  grammarTags:
+    - noun
+- id: korean-a2-029
+  level: A2
+  frequencyRank: 29
+  situation: shopping
+  cardType: recognition
+  prompt: 영수증
+  answer: receipt
+  explanation: Cashiers often ask 영수증 드릴까요.
+  lemma: 영수증
+  target: 영수증
+  sentence: 교환하려면 영수증이 꼭 필요해요.
+  sentenceTranslation: You need the receipt to exchange it.
+  reading: yeongsujeung
+  grammarTags:
+    - noun
+- id: korean-a2-030
+  level: A2
+  frequencyRank: 30
+  situation: connectors
+  cardType: cloze
+  prompt: 제 방은 ___ 아주 밝아요.
+  answer: 작지만
+  explanation: Attaches to the stem and joins two contrasting ideas.
+  lemma: -지만
+  target: 작지만
+  sentence: 제 방은 작지만 아주 밝아요.
+  sentenceTranslation: My room is small but very bright.
+  acceptedAnswers:
+    - 작은데
+  hint: (is small but)
+  reading: jakjiman
+  grammarTags:
+    - grammar
+- id: korean-a2-031
+  level: A2
+  frequencyRank: 31
+  situation: time-numbers
+  cardType: recognition
+  prompt: 매주
+  answer: every week
+  explanation: 매 plus a time word means every.
+  lemma: 매주
+  target: 매주
+  sentence: 저는 매주 수요일에 수영을 배워요.
+  sentenceTranslation: I learn swimming every Wednesday.
+  acceptedAnswers:
+    - weekly
+    - each week
+  reading: maeju
+  grammarTags:
+    - adverb
+- id: korean-a2-032
+  level: A2
+  frequencyRank: 32
+  situation: health-help
+  cardType: production
+  prompt: surgery
+  answer: 수술
+  explanation: 수술을 받다 is to have an operation.
+  lemma: 수술
+  target: 수술
+  sentence: 할아버지는 어제 무릎 수술을 받으셨어요.
+  sentenceTranslation: My grandfather had knee surgery yesterday.
+  reading: susul
+  grammarTags:
+    - noun
+- id: korean-a2-033
+  level: A2
+  frequencyRank: 33
+  situation: food-dining
+  cardType: cloze
+  prompt: 많이 먹어서 너무 ___.
+  answer: 배불러요
+  explanation: 르 changes to ㄹ러 before a vowel ending. Dictionary form 배부르다.
+  lemma: 배부르다
+  target: 배불러요
+  sentence: 많이 먹어서 너무 배불러요.
+  sentenceTranslation: I ate a lot, so I am very full.
+  acceptedAnswers:
+    - 배가 불러요
+    - 배부릅니다
+  hint: (am full, after eating, polite)
+  reading: baebulleoyo
+  grammarTags:
+    - adjective
+- id: korean-a2-034
+  level: A2
+  frequencyRank: 34
+  situation: daily-routine
+  cardType: recognition
+  prompt: 늦잠
+  answer: sleeping in
+  explanation: 늦잠을 자다 is to oversleep or sleep late.
+  lemma: 늦잠
+  target: 늦잠
+  sentence: 일요일에는 보통 늦잠을 자요.
+  sentenceTranslation: I usually sleep in on Sundays.
+  acceptedAnswers:
+    - oversleeping
+    - late sleep
+  reading: neutjam
+  grammarTags:
+    - noun
+- id: korean-a2-035
+  level: A2
+  frequencyRank: 35
+  situation: travel
+  cardType: cloze
+  prompt: 인터넷으로 호텔 방을 ___.
+  answer: 예약했어요
+  explanation: 예약 is a reservation for hotels, tables or doctors. Dictionary form 예약하다.
+  lemma: 예약하다
+  target: 예약했어요
+  sentence: 인터넷으로 호텔 방을 예약했어요.
+  sentenceTranslation: I booked a hotel room online.
+  acceptedAnswers:
+    - 예약했습니다
+  hint: (booked, past, polite)
+  reading: yeyakhaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-036
+  level: A2
+  frequencyRank: 36
+  situation: opinions
+  cardType: production
+  prompt: need
+  answer: 필요해요
+  explanation: The thing needed takes 이 or 가, not 을. Dictionary form 필요하다.
+  lemma: 필요하다
+  target: 필요해요
+  sentence: 저는 새 노트북이 필요해요.
+  sentenceTranslation: I need a new laptop.
+  acceptedAnswers:
+    - 필요합니다
+  hint: (present, polite)
+  reading: piryohaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-037
+  level: A2
+  frequencyRank: 37
+  situation: work-study
+  cardType: recognition
+  prompt: 지각했어요
+  answer: was late
+  explanation: For being late to school or work. Dictionary form 지각하다.
+  lemma: 지각하다
+  target: 지각했어요
+  sentence: 길이 막혀서 회사에 지각했어요.
+  sentenceTranslation: I was late for work because of traffic.
+  acceptedAnswers:
+    - came late
+    - arrived late
+  reading: jigakhaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-038
+  level: A2
+  frequencyRank: 38
+  situation: shopping
+  cardType: cloze
+  prompt: 파란색이 손님한테 잘 ___.
+  answer: 어울려요
+  explanation: A common compliment from shop staff. Dictionary form 어울리다.
+  lemma: 어울리다
+  target: 어울려요
+  sentence: 파란색이 손님한테 잘 어울려요.
+  sentenceTranslation: Blue suits you well.
+  acceptedAnswers:
+    - 어울립니다
+  hint: (suits, polite)
+  reading: eoullyeoyo
+  grammarTags:
+    - verb
+- id: korean-a2-039
+  level: A2
+  frequencyRank: 39
+  situation: connectors
+  cardType: recognition
+  prompt: 먹으러
+  answer: in order to eat
+  explanation: Used with 가다 and 오다 to give the purpose.
+  lemma: -(으)러
+  target: 먹으러
+  sentence: 친구하고 냉면을 먹으러 갔어요.
+  sentenceTranslation: I went with a friend to eat cold noodles.
+  acceptedAnswers:
+    - to eat
+  reading: meogeureo
+  grammarTags:
+    - grammar
+- id: korean-a2-040
+  level: A2
+  frequencyRank: 40
+  situation: greetings
+  cardType: production
+  prompt: Happy birthday
+  answer: 생일 축하해요
+  explanation: Use 생신 축하드려요 for elders.
+  lemma: 생일 축하해요
+  target: 생일 축하해요
+  acceptedAnswers: ["생일 축하합니다", "생일 축하드려요"]
+  hint: (polite)
+  reading: saengil chukhahaeyo
+  grammarTags:
+    - expression
+- id: korean-a2-041
+  level: A2
+  frequencyRank: 41
+  situation: food-dining
+  cardType: recognition
+  prompt: 반찬
+  answer: side dish
+  explanation: You can usually ask for more at no charge.
+  lemma: 반찬
+  target: 반찬
+  sentence: 한국 식당은 반찬을 무료로 줘요.
+  sentenceTranslation: Korean restaurants give side dishes for free.
+  acceptedAnswers:
+    - side dishes
+  reading: banchan
+  grammarTags:
+    - noun
+- id: korean-a2-042
+  level: A2
+  frequencyRank: 42
+  situation: health-help
+  cardType: cloze
+  prompt: 위험하니까 이거 ___.
+  answer: 만지지 마세요
+  explanation: Verb stem plus 지 마세요 is a polite prohibition.
+  lemma: -지 마세요
+  target: 만지지 마세요
+  sentence: 위험하니까 이거 만지지 마세요.
+  sentenceTranslation: It is dangerous, so please do not touch this.
+  hint: (please do not touch, polite)
+  reading: manjiji maseyo
+  grammarTags:
+    - grammar
+- id: korean-a2-043
+  level: A2
+  frequencyRank: 43
+  situation: daily-routine
+  cardType: recognition
+  prompt: 외출해요
+  answer: go out
+  explanation: More formal than 나가다. Dictionary form 외출하다.
+  lemma: 외출하다
+  target: 외출해요
+  sentence: 주말에는 보통 가족하고 외출해요.
+  sentenceTranslation: On weekends I usually go out with my family.
+  acceptedAnswers:
+    - to go out
+    - leave home
+  reading: oechulhaeyo
+  grammarTags:
+    - verb
+- id: korean-a2-044
+  level: A2
+  frequencyRank: 44
+  situation: time-numbers
+  cardType: production
+  prompt: season
+  answer: 계절
+  explanation: 봄, 여름, 가을 and 겨울 are the four.
+  lemma: 계절
+  target: 계절
+  sentence: 제가 제일 좋아하는 계절은 가을이에요.
+  sentenceTranslation: My favorite season is autumn.
+  acceptedAnswers:
+    - 철
+  hint: (of the year)
+  reading: gyejeol
+  grammarTags:
+    - noun
+- id: korean-a2-045
+  level: A2
+  frequencyRank: 45
+  situation: work-study
+  cardType: cloze
+  prompt: 저는 세 회사에 ___.
+  answer: 지원했어요
+  explanation: The place you apply to takes 에. Dictionary form 지원하다.
+  lemma: 지원하다
+  target: 지원했어요
+  sentence: 저는 세 회사에 지원했어요.
+  sentenceTranslation: I applied to three companies.
+  acceptedAnswers:
+    - 지원했습니다
+  hint: (applied, past, polite)
+  reading: jiwonhaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-046
+  level: A2
+  frequencyRank: 46
+  situation: travel
+  cardType: recognition
+  prompt: 출구
+  answer: exit
+  explanation: Seoul subway exits are numbered and used as meeting points.
+  lemma: 출구
+  target: 출구
+  sentence: 삼 번 출구에서 만나요, 우리.
+  sentenceTranslation: Let's meet at exit 3.
+  acceptedAnswers:
+    - way out
+  reading: chulgu
+  grammarTags:
+    - noun
+- id: korean-a2-047
+  level: A2
+  frequencyRank: 47
+  situation: opinions
+  cardType: cloze
+  prompt: 이 앱은 정말 ___.
+  answer: 쓰기 쉬워요
+  explanation: Verb stem plus 기 쉽다 means easy to do.
+  lemma: -기 쉽다
+  target: 쓰기 쉬워요
+  sentence: 이 앱은 정말 쓰기 쉬워요.
+  sentenceTranslation: This app is really easy to use.
+  acceptedAnswers:
+    - 사용하기 쉬워요
+    - 쓰기 쉽습니다
+  hint: (easy to use, polite)
+  reading: sseugi swiwoyo
+  grammarTags:
+    - grammar
+- id: korean-a2-048
+  level: A2
+  frequencyRank: 48
+  situation: shopping
+  cardType: production
+  prompt: cash
+  answer: 현금
+  explanation: 현금 영수증 is a tax receipt for cash payments.
+  lemma: 현금
+  target: 현금
+  sentence: 요즘은 현금을 거의 안 써요.
+  sentenceTranslation: I hardly use cash these days.
+  reading: hyeongeum
+  grammarTags:
+    - noun
+- id: korean-a2-049
+  level: A2
+  frequencyRank: 49
+  situation: connectors
+  cardType: recognition
+  prompt: 추우니까
+  answer: because it is cold
+  explanation: Unlike 아서, it can lead into a command or suggestion.
+  lemma: -(으)니까
+  target: 추우니까
+  sentence: 밖이 추우니까 코트를 입으세요.
+  sentenceTranslation: It is cold outside, so wear a coat.
+  acceptedAnswers:
+    - since it is cold
+    - because it's cold
+  reading: chuunikka
+  grammarTags:
+    - grammar
+- id: korean-a2-050
+  level: A2
+  frequencyRank: 50
+  situation: daily-routine
+  cardType: cloze
+  prompt: 어제 지하철에서 지갑을 ___.
+  answer: 잃어버렸어요
+  explanation: For objects. 잊어버리다 is to forget. Dictionary form 잃어버리다.
+  lemma: 잃어버리다
+  target: 잃어버렸어요
+  sentence: 어제 지하철에서 지갑을 잃어버렸어요.
+  sentenceTranslation: I lost my wallet on the subway yesterday.
+  acceptedAnswers:
+    - 잃어버렸습니다
+  hint: (lost, past, polite)
+  reading: ireobeoryeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-051
+  level: A2
+  frequencyRank: 51
+  situation: greetings
+  cardType: recognition
+  prompt: 선배
+  answer: senior
+  explanation: Someone who entered your school or job before you.
+  lemma: 선배
+  target: 선배
+  sentence: 대학교 선배가 이 회사를 소개해 줬어요.
+  sentenceTranslation: A senior from my university introduced me to this company.
+  acceptedAnswers:
+    - upperclassman
+    - senior colleague
+  reading: seonbae
+  grammarTags:
+    - noun
+- id: korean-a2-052
+  level: A2
+  frequencyRank: 52
+  situation: health-help
+  cardType: production
+  prompt: Be careful not to catch a cold
+  answer: 감기 조심하세요
+  explanation: A common friendly farewell when the weather is cold.
+  lemma: 감기 조심하세요
+  target: 감기 조심하세요
+  acceptedAnswers:
+    - 감기 조심해요
+    - 감기 걸리지 않게 조심하세요
+  hint: (polite)
+  reading: gamgi josimhaseyo
+  grammarTags:
+    - expression
+- id: korean-a2-053
+  level: A2
+  frequencyRank: 53
+  situation: food-dining
+  cardType: cloze
+  prompt: 이 찌개는 물을 안 넣어서 ___.
+  answer: 짜요
+  explanation: 싱거워요 is the opposite. Dictionary form 짜다.
+  lemma: 짜다
+  target: 짜요
+  sentence: 이 찌개는 물을 안 넣어서 짜요.
+  sentenceTranslation: This stew is salty because no water was added.
+  acceptedAnswers:
+    - 짭니다
+  hint: (is salty, polite)
+  reading: jjayo
+  grammarTags:
+    - adjective
+- id: korean-a2-054
+  level: A2
+  frequencyRank: 54
+  situation: time-numbers
+  cardType: recognition
+  prompt: 평일
+  answer: weekday
+  explanation: 주말 is the weekend and 공휴일 is a public holiday.
+  lemma: 평일
+  target: 평일
+  sentence: 박물관은 평일에 사람이 적어요.
+  sentenceTranslation: The museum has fewer people on weekdays.
+  acceptedAnswers:
+    - weekdays
+  reading: pyeongil
+  grammarTags:
+    - noun
+- id: korean-a2-055
+  level: A2
+  frequencyRank: 55
+  situation: travel
+  cardType: cloze
+  prompt: 저는 제주도에 ___.
+  answer: 간 적이 있어요
+  explanation: Past modifier plus 적이 있다 describes experience.
+  lemma: -(으)ㄴ 적이 있다
+  target: 간 적이 있어요
+  sentence: 저는 제주도에 간 적이 있어요.
+  sentenceTranslation: I have been to Jeju Island.
+  acceptedAnswers:
+    - 가 본 적이 있어요
+    - 가 봤어요
+    - 간 적이 있습니다
+  hint: (have been to, polite)
+  reading: gan jeogi isseoyo
+  grammarTags:
+    - grammar
+- id: korean-a2-056
+  level: A2
+  frequencyRank: 56
+  situation: daily-routine
+  cardType: production
+  prompt: mirror
+  answer: 거울
+  explanation: Do not confuse it with 겨울, winter.
+  lemma: 거울
+  target: 거울
+  sentence: 나가기 전에 거울을 한번 봐요.
+  sentenceTranslation: I look in the mirror once before going out.
+  reading: geoul
+  grammarTags:
+    - noun
+- id: korean-a2-057
+  level: A2
+  frequencyRank: 57
+  situation: work-study
+  cardType: recognition
+  prompt: 경험
+  answer: experience
+  explanation: 경험이 많다 is to be experienced.
+  lemma: 경험
+  target: 경험
+  sentence: 이 일은 경험이 없어도 괜찮아요.
+  sentenceTranslation: This job is fine even without experience.
+  reading: gyeongheom
+  grammarTags:
+    - noun
+- id: korean-a2-058
+  level: A2
+  frequencyRank: 58
+  situation: opinions
+  cardType: cloze
+  prompt: 한국말을 잘해서 정말 ___.
+  answer: 부러워요
+  explanation: Said openly in Korean as a compliment. Dictionary form 부럽다.
+  lemma: 부럽다
+  target: 부러워요
+  sentence: 한국말을 잘해서 정말 부러워요.
+  sentenceTranslation: You speak Korean so well, I am envious.
+  acceptedAnswers:
+    - 부럽습니다
+  hint: (am envious, polite)
+  reading: bureowoyo
+  grammarTags:
+    - adjective
+- id: korean-a2-059
+  level: A2
+  frequencyRank: 59
+  situation: shopping
+  cardType: recognition
+  prompt: 교환
+  answer: exchange
+  explanation: 환불 is a refund.
+  lemma: 교환
+  target: 교환
+  sentence: 교환은 일주일 안에 가능해요.
+  sentenceTranslation: Exchanges are possible within a week.
+  acceptedAnswers:
+    - swap
+  reading: gyohwan
+  grammarTags:
+    - noun
+- id: korean-a2-060
+  level: A2
+  frequencyRank: 60
+  situation: connectors
+  cardType: production
+  prompt: because
+  answer: 왜냐하면
+  explanation: In careful speech the sentence ends with 때문이에요.
+  lemma: 왜냐하면
+  target: 왜냐하면
+  sentence: 저는 집에 있어요. 왜냐하면 너무 피곤해요.
+  sentenceTranslation: I am staying home. Because I am too tired.
+  acceptedAnswers:
+    - 왜냐면
+  hint: (starts a sentence)
+  reading: waenyahamyeon
+  grammarTags:
+    - conjunction
+- id: korean-a2-061
+  level: A2
+  frequencyRank: 61
+  situation: food-dining
+  cardType: recognition
+  prompt: 구워요
+  answer: grill
+  explanation: ㅂ changes to 우. Also used for baking bread. Dictionary form 굽다.
+  lemma: 굽다
+  target: 구워요
+  sentence: 우리는 마당에서 고기를 구워요.
+  sentenceTranslation: We grill meat in the yard.
+  acceptedAnswers:
+    - bake
+    - roast
+    - to grill
+  reading: guwoyo
+  grammarTags:
+    - verb
+- id: korean-a2-062
+  level: A2
+  frequencyRank: 62
+  situation: greetings
+  cardType: cloze
+  prompt: 내일 몇 시에 ___?
+  answer: 만날까요
+  explanation: A gentle way to suggest or ask for an opinion.
+  lemma: -(으)ㄹ까요
+  target: 만날까요
+  sentence: 내일 몇 시에 만날까요?
+  sentenceTranslation: What time shall we meet tomorrow?
+  hint: (shall we meet, polite)
+  reading: mannalkkayo
+  grammarTags:
+    - grammar
+- id: korean-a2-063
+  level: A2
+  frequencyRank: 63
+  situation: daily-routine
+  cardType: recognition
+  prompt: 버려요
+  answer: throw away
+  explanation: Korea sorts trash strictly into recycling and food waste. Dictionary form 버리다.
+  lemma: 버리다
+  target: 버려요
+  sentence: 쓰레기는 꼭 쓰레기통에 버려요.
+  sentenceTranslation: I always throw trash away in the trash can.
+  acceptedAnswers:
+    - discard
+    - to throw away
+  reading: beoryeoyo
+  grammarTags:
+    - verb
+- id: korean-a2-064
+  level: A2
+  frequencyRank: 64
+  situation: travel
+  cardType: production
+  prompt: passport
+  answer: 여권
+  explanation: Pronounced with a tense ㄲ sound in the second syllable.
+  lemma: 여권
+  target: 여권
+  sentence: 공항에 갈 때 여권을 꼭 챙기세요.
+  sentenceTranslation: Be sure to bring your passport when you go to the airport.
+  acceptedAnswers:
+    - 패스포트
+  reading: yeogwon
+  grammarTags:
+    - noun
+- id: korean-a2-065
+  level: A2
+  frequencyRank: 65
+  situation: health-help
+  cardType: cloze
+  prompt: 갑자기 일어나면 머리가 ___.
+  answer: 어지러워요
+  explanation: Also describes a messy room. Dictionary form 어지럽다.
+  lemma: 어지럽다
+  target: 어지러워요
+  sentence: 갑자기 일어나면 머리가 어지러워요.
+  sentenceTranslation: I get dizzy when I stand up suddenly.
+  acceptedAnswers:
+    - 어지럽습니다
+  hint: (am dizzy, polite)
+  reading: eojireowoyo
+  grammarTags:
+    - adjective
+- id: korean-a2-066
+  level: A2
+  frequencyRank: 66
+  situation: time-numbers
+  cardType: recognition
+  prompt: 방금
+  answer: just now
+  explanation: For something that finished a moment ago.
+  lemma: 방금
+  target: 방금
+  sentence: 저는 방금 집에 도착했어요.
+  sentenceTranslation: I just got home.
+  acceptedAnswers:
+    - a moment ago
+    - just
+  reading: banggeum
+  grammarTags:
+    - adverb
+- id: korean-a2-067
+  level: A2
+  frequencyRank: 67
+  situation: work-study
+  cardType: cloze
+  prompt: 매일 단어를 열 개씩 ___.
+  answer: 외워요
+  explanation: 씩 means each or at a time. Dictionary form 외우다.
+  lemma: 외우다
+  target: 외워요
+  sentence: 매일 단어를 열 개씩 외워요.
+  sentenceTranslation: I memorize ten words every day.
+  acceptedAnswers:
+    - 암기해요
+    - 외웁니다
+  hint: (memorize, polite)
+  reading: oewoyo
+  grammarTags:
+    - verb
+- id: korean-a2-068
+  level: A2
+  frequencyRank: 68
+  situation: opinions
+  cardType: production
+  prompt: is quiet
+  answer: 조용해요
+  explanation: The opposite is 시끄러워요. Dictionary form 조용하다.
+  lemma: 조용하다
+  target: 조용해요
+  sentence: 이 카페는 아침에 조용해요.
+  sentenceTranslation: This cafe is quiet in the morning.
+  acceptedAnswers:
+    - 조용합니다
+  hint: (polite)
+  reading: joyonghaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-069
+  level: A2
+  frequencyRank: 69
+  situation: shopping
+  cardType: recognition
+  prompt: 주인
+  answer: owner
+  explanation: 서비스 means something given for free.
+  lemma: 주인
+  target: 주인
+  sentence: 가게 주인이 서비스로 귤을 줬어요.
+  sentenceTranslation: The shop owner gave me tangerines for free.
+  acceptedAnswers:
+    - master
+    - host
+  reading: juin
+  grammarTags:
+    - noun
+- id: korean-a2-070
+  level: A2
+  frequencyRank: 70
+  situation: connectors
+  cardType: cloze
+  prompt: 차를 ___ 돈을 모으고 있어요.
+  answer: 사려고
+  explanation: States an intention. It works with any verb of action.
+  lemma: -(으)려고
+  target: 사려고
+  sentence: 차를 사려고 돈을 모으고 있어요.
+  sentenceTranslation: I am saving money to buy a car.
+  acceptedAnswers:
+    - 사기 위해
+    - 사기 위해서
+  hint: (in order to buy)
+  reading: saryeogo
+  grammarTags:
+    - grammar
+- id: korean-a2-071
+  level: A2
+  frequencyRank: 71
+  situation: greetings
+  cardType: recognition
+  prompt: 초대했어요
+  answer: invited
+  explanation: The event takes 에. Dictionary form 초대하다.
+  lemma: 초대하다
+  target: 초대했어요
+  sentence: 친구를 생일 파티에 초대했어요.
+  sentenceTranslation: I invited a friend to my birthday party.
+  reading: chodaehaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-072
+  level: A2
+  frequencyRank: 72
+  situation: daily-routine
+  cardType: production
+  prompt: kitchen
+  answer: 부엌
+  explanation: 주방 is common in restaurants and apartments.
+  lemma: 부엌
+  target: 부엌
+  sentence: 엄마는 지금 부엌에서 요리하세요.
+  sentenceTranslation: Mom is cooking in the kitchen now.
+  acceptedAnswers:
+    - 주방
+  reading: bueok
+  grammarTags:
+    - noun
+- id: korean-a2-073
+  level: A2
+  frequencyRank: 73
+  situation: travel
+  cardType: cloze
+  prompt: 퇴근 시간에는 길이 많이 ___.
+  answer: 막혀요
+  explanation: 차가 막혀요 is another common way to say it. Dictionary form 막히다.
+  lemma: 막히다
+  target: 막혀요
+  sentence: 퇴근 시간에는 길이 많이 막혀요.
+  sentenceTranslation: The roads are very jammed at rush hour.
+  acceptedAnswers:
+    - 막힙니다
+  hint: (is jammed, polite)
+  reading: makhyeoyo
+  grammarTags:
+    - verb
+- id: korean-a2-074
+  level: A2
+  frequencyRank: 74
+  situation: food-dining
+  cardType: recognition
+  prompt: 냄새
+  answer: smell
+  explanation: 냄새가 나다 is to smell.
+  lemma: 냄새
+  target: 냄새
+  sentence: 부엌에서 맛있는 냄새가 나요.
+  sentenceTranslation: There is a delicious smell coming from the kitchen.
+  acceptedAnswers:
+    - scent
+    - odor
+  reading: naemsae
+  grammarTags:
+    - noun
+- id: korean-a2-075
+  level: A2
+  frequencyRank: 75
+  situation: health-help
+  cardType: cloze
+  prompt: 열이 있으면 집에서 ___.
+  answer: 쉬는 게 좋아요
+  explanation: A soft way to give advice.
+  lemma: -는 게 좋다
+  target: 쉬는 게 좋아요
+  sentence: 열이 있으면 집에서 쉬는 게 좋아요.
+  sentenceTranslation: If you have a fever, you had better rest at home.
+  acceptedAnswers:
+    - 쉬는 것이 좋아요
+    - 쉬는 게 좋습니다
+  hint: (had better rest, polite)
+  reading: swineun ge joayo
+  grammarTags:
+    - grammar
+- id: korean-a2-076
+  level: A2
+  frequencyRank: 76
+  situation: time-numbers
+  cardType: production
+  prompt: this year
+  answer: 올해
+  explanation: 금년 is the formal word.
+  lemma: 올해
+  target: 올해
+  sentence: 올해 여름은 정말 더웠어요.
+  sentenceTranslation: Summer this year was really hot.
+  acceptedAnswers:
+    - 금년
+    - 이번 해
+  reading: olhae
+  grammarTags:
+    - noun
+- id: korean-a2-077
+  level: A2
+  frequencyRank: 77
+  situation: work-study
+  cardType: recognition
+  prompt: 발표
+  answer: presentation
+  explanation: 발표하다 is to present or announce.
+  lemma: 발표
+  target: 발표
+  sentence: 내일 발표가 있어서 긴장돼요.
+  sentenceTranslation: I am nervous because I have a presentation tomorrow.
+  acceptedAnswers:
+    - announcement
+  reading: balpyo
+  grammarTags:
+    - noun
+- id: korean-a2-078
+  level: A2
+  frequencyRank: 78
+  situation: opinions
+  cardType: cloze
+  prompt: 옆집이 밤마다 너무 ___.
+  answer: 시끄러워요
+  explanation: 시끄러워 alone can mean Be quiet, so use it with care. Dictionary form 시끄럽다.
+  lemma: 시끄럽다
+  target: 시끄러워요
+  sentence: 옆집이 밤마다 너무 시끄러워요.
+  sentenceTranslation: The neighbors are too noisy every night.
+  acceptedAnswers:
+    - 시끄럽습니다
+  hint: (is noisy, polite)
+  reading: sikkeureowoyo
+  grammarTags:
+    - adjective
+- id: korean-a2-079
+  level: A2
+  frequencyRank: 79
+  situation: connectors
+  cardType: recognition
+  prompt: 먹기 전에
+  answer: before eating
+  explanation: Verb stem plus 기 전에 means before doing.
+  lemma: -기 전에
+  target: 먹기 전에
+  sentence: 밥을 먹기 전에 손을 씻으세요.
+  sentenceTranslation: Wash your hands before eating.
+  acceptedAnswers:
+    - before I eat
+    - before you eat
+  reading: meokgi jeone
+  grammarTags:
+    - grammar
+- id: korean-a2-080
+  level: A2
+  frequencyRank: 80
+  situation: shopping
+  cardType: production
+  prompt: bag (at checkout) / envelope
+  answer: 봉투
+  explanation: Stores charge a small fee for a plastic one.
+  lemma: 봉투
+  target: 봉투
+  sentence: 봉투 하나 주세요, 담아 갈게요.
+  sentenceTranslation: One bag please, I will carry these in it.
+  acceptedAnswers:
+    - 봉지
+    - 비닐봉투
+  reading: bongtu
+  grammarTags:
+    - noun
+- id: korean-a2-081
+  level: A2
+  frequencyRank: 81
+  situation: travel
+  cardType: recognition
+  prompt: 버스 정류장
+  answer: bus stop
+  explanation: 정류장 alone also works.
+  lemma: 버스 정류장
+  target: 버스 정류장
+  sentence: 버스 정류장에서 십 분 기다렸어요.
+  sentenceTranslation: I waited ten minutes at the bus stop.
+  acceptedAnswers:
+    - bus station
+  reading: beoseu jeongnyujang
+  grammarTags:
+    - noun
+- id: korean-a2-082
+  level: A2
+  frequencyRank: 82
+  situation: daily-routine
+  cardType: cloze
+  prompt: 어두우니까 불을 좀 ___ 주세요.
+  answer: 켜
+  explanation: The opposite is 끄다. Dictionary form 켜다.
+  lemma: 켜다
+  target: 켜
+  sentence: 어두우니까 불을 좀 켜 주세요.
+  sentenceTranslation: It is dark, so please turn on the light.
+  hint: (turn on)
+  reading: kyeo
+  grammarTags:
+    - verb
+- id: korean-a2-083
+  level: A2
+  frequencyRank: 83
+  situation: greetings
+  cardType: recognition
+  prompt: 이웃
+  answer: neighbor
+  explanation: Sharing rice cakes after moving is an old custom.
+  lemma: 이웃
+  target: 이웃
+  sentence: 새 이웃에게 떡을 드렸어요.
+  sentenceTranslation: I gave rice cakes to my new neighbor.
+  acceptedAnswers:
+    - neighbour
+    - neighbors
+  reading: iut
+  grammarTags:
+    - noun
+- id: korean-a2-084
+  level: A2
+  frequencyRank: 84
+  situation: food-dining
+  cardType: production
+  prompt: vegetables
+  answer: 채소
+  explanation: 야채 is equally common in speech.
+  lemma: 채소
+  target: 채소
+  sentence: 비빔밥에는 여러 가지 채소가 들어가요.
+  sentenceTranslation: Various vegetables go into bibimbap.
+  acceptedAnswers:
+    - 야채
+  reading: chaeso
+  grammarTags:
+    - noun
+- id: korean-a2-085
+  level: A2
+  frequencyRank: 85
+  situation: time-numbers
+  cardType: cloze
+  prompt: 저는 ___ 시골에 살았어요.
+  answer: 어릴 때
+  explanation: Stem plus ㄹ or 을 때 means when.
+  lemma: -(으)ㄹ 때
+  target: 어릴 때
+  sentence: 저는 어릴 때 시골에 살았어요.
+  sentenceTranslation: I lived in the countryside when I was young.
+  acceptedAnswers:
+    - 어렸을 때
+  hint: (when I was young)
+  reading: eoril ttae
+  grammarTags:
+    - grammar
+- id: korean-a2-086
+  level: A2
+  frequencyRank: 86
+  situation: health-help
+  cardType: recognition
+  prompt: 주사
+  answer: injection
+  explanation: 주사를 맞다 is to get a shot.
+  lemma: 주사
+  target: 주사
+  sentence: 병원에서 주사를 맞고 약을 받았어요.
+  sentenceTranslation: I got an injection and medicine at the hospital.
+  acceptedAnswers:
+    - shot
+  reading: jusa
+  grammarTags:
+    - noun
+- id: korean-a2-087
+  level: A2
+  frequencyRank: 87
+  situation: work-study
+  cardType: cloze
+  prompt: 일이 끝났으면 먼저 ___.
+  answer: 가도 돼요
+  explanation: Stem plus 아도 or 어도 되다 gives permission.
+  lemma: -아/어도 되다
+  target: 가도 돼요
+  sentence: 일이 끝났으면 먼저 가도 돼요.
+  sentenceTranslation: If your work is done, you may leave first.
+  acceptedAnswers:
+    - 가도 됩니다
+  hint: (may leave, polite)
+  reading: gado dwaeyo
+  grammarTags:
+    - grammar
+- id: korean-a2-088
+  level: A2
+  frequencyRank: 88
+  situation: opinions
+  cardType: production
+  prompt: is kind
+  answer: 친절하세요
+  explanation: The syllable 시 shows respect for the person. Dictionary form 친절하다.
+  lemma: 친절하다
+  target: 친절하세요
+  sentence: 우리 옆집 아주머니는 아주 친절하세요.
+  sentenceTranslation: The lady next door is very kind.
+  acceptedAnswers:
+    - 친절해요
+    - 친절하십니다
+  hint: (honorific, polite)
+  reading: chinjeolhaseyo
+  grammarTags:
+    - adjective
+- id: korean-a2-089
+  level: A2
+  frequencyRank: 89
+  situation: shopping
+  cardType: recognition
+  prompt: 계산할게요
+  answer: I will pay the bill
+  explanation: Also means to calculate. Treating others is common in Korea. Dictionary form 계산하다.
+  lemma: 계산하다
+  target: 계산할게요
+  sentence: 제가 계산할게요, 걱정하지 마세요.
+  sentenceTranslation: I will pay the bill, do not worry.
+  acceptedAnswers:
+    - pay the bill
+    - I will pay
+    - pay
+  reading: gyesanhalgeyo
+  grammarTags:
+    - verb
+- id: korean-a2-090
+  level: A2
+  frequencyRank: 90
+  situation: connectors
+  cardType: cloze
+  prompt: 주말에는 책을 읽거나 영화를 ___ 해요.
+  answer: 보거나
+  explanation: Joins verbs. To join nouns use 이나 or 나.
+  lemma: -거나
+  target: 보거나
+  sentence: 주말에는 책을 읽거나 영화를 보거나 해요.
+  sentenceTranslation: On weekends I read books or watch movies.
+  hint: (or watch (a movie))
+  reading: bogeona
+  grammarTags:
+    - grammar
+- id: korean-a2-091
+  level: A2
+  frequencyRank: 91
+  situation: travel
+  cardType: recognition
+  prompt: 고속버스
+  answer: express bus
+  explanation: Runs between cities from large terminals.
+  lemma: 고속버스
+  target: 고속버스
+  sentence: 고속버스가 기차보다 더 싸요.
+  sentenceTranslation: The express bus is cheaper than the train.
+  acceptedAnswers:
+    - intercity bus
+    - highway bus
+  reading: gosokbeoseu
+  grammarTags:
+    - noun
+- id: korean-a2-092
+  level: A2
+  frequencyRank: 92
+  situation: greetings
+  cardType: production
+  prompt: hobby
+  answer: 취미
+  explanation: 취미가 뭐예요 is a classic small talk question.
+  lemma: 취미
+  target: 취미
+  sentence: 제 취미는 사진을 찍는 거예요.
+  sentenceTranslation: My hobby is taking photos.
+  reading: chwimi
+  grammarTags:
+    - noun
+- id: korean-a2-093
+  level: A2
+  frequencyRank: 93
+  situation: daily-routine
+  cardType: cloze
+  prompt: 배터리가 없어서 휴대폰이 ___.
+  answer: 꺼졌어요
+  explanation: It happens by itself. 끄다 is to turn something off. Dictionary form 꺼지다.
+  lemma: 꺼지다
+  target: 꺼졌어요
+  sentence: 배터리가 없어서 휴대폰이 꺼졌어요.
+  sentenceTranslation: My phone turned off because the battery died.
+  acceptedAnswers:
+    - 꺼졌습니다
+  hint: (turned off, past, polite)
+  reading: kkeojyeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-094
+  level: A2
+  frequencyRank: 94
+  situation: food-dining
+  cardType: recognition
+  prompt: 달아요
+  answer: is sweet
+  explanation: 달콤해요 is a nicer sounding sweet. Dictionary form 달다.
+  lemma: 달다
+  target: 달아요
+  sentence: 이 케이크는 너무 달아요.
+  sentenceTranslation: This cake is too sweet.
+  acceptedAnswers:
+    - sweet
+  reading: darayo
+  grammarTags:
+    - adjective
+- id: korean-a2-095
+  level: A2
+  frequencyRank: 95
+  situation: health-help
+  cardType: cloze
+  prompt: 푹 쉬어서 감기가 다 ___.
+  answer: 나았어요
+  explanation: ㅅ drops before a vowel ending. Dictionary form 낫다.
+  lemma: 낫다
+  target: 나았어요
+  sentence: 푹 쉬어서 감기가 다 나았어요.
+  sentenceTranslation: I rested well and my cold is completely better.
+  acceptedAnswers:
+    - 나았습니다
+  hint: (got better, past, polite)
+  reading: naasseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-096
+  level: A2
+  frequencyRank: 96
+  situation: time-numbers
+  cardType: production
+  prompt: later
+  answer: 나중에
+  explanation: 나중에 봐요 means see you later.
+  lemma: 나중에
+  target: 나중에
+  sentence: 지금 바쁘니까 나중에 전화할게요.
+  sentenceTranslation: I am busy now, so I will call later.
+  acceptedAnswers:
+    - 이따가
+    - 이따
+  reading: najunge
+  grammarTags:
+    - adverb
+- id: korean-a2-097
+  level: A2
+  frequencyRank: 97
+  situation: work-study
+  cardType: recognition
+  prompt: 출근해요
+  answer: go to work
+  explanation: 퇴근하다 is to leave work. Dictionary form 출근하다.
+  lemma: 출근하다
+  target: 출근해요
+  sentence: 저는 매일 여덟 시에 출근해요.
+  sentenceTranslation: I go to work at eight every day.
+  acceptedAnswers:
+    - to go to work
+    - commute
+  reading: chulgeunhaeyo
+  grammarTags:
+    - verb
+- id: korean-a2-098
+  level: A2
+  frequencyRank: 98
+  situation: opinions
+  cardType: cloze
+  prompt: 하늘을 보니까 비가 ___.
+  answer: 올 것 같아요
+  explanation: A guess about the future.
+  lemma: -(으)ㄹ 것 같다
+  target: 올 것 같아요
+  sentence: 하늘을 보니까 비가 올 것 같아요.
+  sentenceTranslation: From the sky, it looks like it will rain.
+  acceptedAnswers:
+    - 올 것 같습니다
+  hint: (looks like it will rain, polite)
+  reading: ol geot gatayo
+  grammarTags:
+    - grammar
+- id: korean-a2-099
+  level: A2
+  frequencyRank: 99
+  situation: connectors
+  cardType: recognition
+  prompt: 보다
+  answer: than
+  explanation: Attaches to the thing you compare against.
+  lemma: 보다
+  target: 보다
+  sentence: 오늘이 어제보다 훨씬 따뜻해요.
+  sentenceTranslation: Today is much warmer than yesterday.
+  acceptedAnswers:
+    - compared to
+  hint: (particle for comparing)
+  reading: boda
+  grammarTags:
+    - particle
+- id: korean-a2-100
+  level: A2
+  frequencyRank: 100
+  situation: shopping
+  cardType: production
+  prompt: ring
+  answer: 반지
+  explanation: Couples often wear matching ones after 100 days.
+  lemma: 반지
+  target: 반지
+  sentence: 남자 친구가 커플 반지를 사 줬어요.
+  sentenceTranslation: My boyfriend bought me a couple ring.
+  acceptedAnswers:
+    - 링
+  hint: (jewelry)
+  reading: banji
+  grammarTags:
+    - noun
+- id: korean-a2-101
+  level: A2
+  frequencyRank: 101
+  situation: travel
+  cardType: recognition
+  prompt: 주차장
+  answer: parking lot
+  explanation: 주차하다 is to park.
+  lemma: 주차장
+  target: 주차장
+  sentence: 건물 뒤에 주차장이 있어요.
+  sentenceTranslation: There is a parking lot behind the building.
+  acceptedAnswers:
+    - car park
+    - parking garage
+  reading: juchajang
+  grammarTags:
+    - noun
+- id: korean-a2-102
+  level: A2
+  frequencyRank: 102
+  situation: daily-routine
+  cardType: cloze
+  prompt: 내일은 회의가 있어서 ___ 나가야 해요.
+  answer: 일찍
+  explanation: The opposite is 늦게.
+  lemma: 일찍
+  target: 일찍
+  sentence: 내일은 회의가 있어서 일찍 나가야 해요.
+  sentenceTranslation: I have a meeting tomorrow, so I have to leave early.
+  acceptedAnswers:
+    - 빨리
+  hint: (early)
+  reading: iljjik
+  grammarTags:
+    - adverb
+- id: korean-a2-103
+  level: A2
+  frequencyRank: 103
+  situation: health-help
+  cardType: recognition
+  prompt: 쓰러졌어요
+  answer: collapsed
+  explanation: Call 119 for an ambulance in Korea. Dictionary form 쓰러지다.
+  lemma: 쓰러지다
+  target: 쓰러졌어요
+  sentence: 어떤 할아버지가 길에서 쓰러졌어요.
+  sentenceTranslation: An elderly man collapsed on the street.
+  acceptedAnswers:
+    - fell down
+    - fainted
+  reading: sseureojyeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-104
+  level: A2
+  frequencyRank: 104
+  situation: food-dining
+  cardType: production
+  prompt: soy sauce
+  answer: 간장
+  explanation: 된장 is soybean paste and 고추장 is chili paste.
+  lemma: 간장
+  target: 간장
+  sentence: 만두를 간장에 찍어 드세요.
+  sentenceTranslation: Dip the dumplings in soy sauce.
+  reading: ganjang
+  grammarTags:
+    - noun
+- id: korean-a2-105
+  level: A2
+  frequencyRank: 105
+  situation: greetings
+  cardType: cloze
+  prompt: 친구가 문법을 쉽게 ___.
+  answer: 설명해 줬어요
+  explanation: 아 or 어 주다 shows an action done as a favor.
+  lemma: -아/어 주다
+  target: 설명해 줬어요
+  sentence: 친구가 문법을 쉽게 설명해 줬어요.
+  sentenceTranslation: My friend explained the grammar for me in an easy way.
+  acceptedAnswers:
+    - 설명해 줬습니다
+  hint: (explained for me, past, polite)
+  reading: seolmyeonghae jwosseoyo
+  grammarTags:
+    - grammar
+- id: korean-a2-106
+  level: A2
+  frequencyRank: 106
+  situation: time-numbers
+  cardType: recognition
+  prompt: 벌써
+  answer: already
+  explanation: Often shows surprise that it happened so soon.
+  lemma: 벌써
+  target: 벌써
+  sentence: 벌써 열두 시예요, 자야 해요.
+  sentenceTranslation: It is already twelve, I have to sleep.
+  reading: beolsseo
+  grammarTags:
+    - adverb
+- id: korean-a2-107
+  level: A2
+  frequencyRank: 107
+  situation: work-study
+  cardType: cloze
+  prompt: 제 동생이 드디어 은행에 ___.
+  answer: 취직했어요
+  explanation: The workplace takes 에. Dictionary form 취직하다.
+  lemma: 취직하다
+  target: 취직했어요
+  sentence: 제 동생이 드디어 은행에 취직했어요.
+  sentenceTranslation: My younger sibling finally got a job at a bank.
+  acceptedAnswers:
+    - 취업했어요
+    - 취직했습니다
+  hint: (got a job, past, polite)
+  reading: chwijikhaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-108
+  level: A2
+  frequencyRank: 108
+  situation: shopping
+  cardType: production
+  prompt: price
+  answer: 가격
+  explanation: 값 is a shorter native word.
+  lemma: 가격
+  target: 가격
+  sentence: 같은 물건인데 가격이 달라요.
+  sentenceTranslation: It is the same item, but the price is different.
+  acceptedAnswers:
+    - 값
+  reading: gagyeok
+  grammarTags:
+    - noun
+- id: korean-a2-109
+  level: A2
+  frequencyRank: 109
+  situation: opinions
+  cardType: recognition
+  prompt: 훌륭해요
+  answer: is excellent
+  explanation: Praise for skill, work or character. Dictionary form 훌륭하다.
+  lemma: 훌륭하다
+  target: 훌륭해요
+  sentence: 선생님의 연주는 정말 훌륭해요.
+  sentenceTranslation: The teacher's playing is truly excellent.
+  acceptedAnswers:
+    - excellent
+    - great
+    - outstanding
+  reading: hullyunghaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-110
+  level: A2
+  frequencyRank: 110
+  situation: connectors
+  cardType: cloze
+  prompt: 숙제를 ___ 게임을 했어요.
+  answer: 끝낸 후에
+  explanation: Past modifier plus 후에. 다음에 can replace 후에.
+  lemma: -(으)ㄴ 후에
+  target: 끝낸 후에
+  sentence: 숙제를 끝낸 후에 게임을 했어요.
+  sentenceTranslation: I played games after finishing my homework.
+  acceptedAnswers:
+    - 끝낸 다음에
+    - 끝낸 뒤에
+  hint: (after finishing)
+  reading: kkeunnaen hue
+  grammarTags:
+    - grammar
+- id: korean-a2-111
+  level: A2
+  frequencyRank: 111
+  situation: daily-routine
+  cardType: recognition
+  prompt: 이사했어요
+  answer: moved
+  explanation: 이사를 가다 is also common. Dictionary form 이사하다.
+  lemma: 이사하다
+  target: 이사했어요
+  sentence: 지난달에 새 아파트로 이사했어요.
+  sentenceTranslation: I moved to a new apartment last month.
+  acceptedAnswers:
+    - moved house
+    - to move
+  reading: isahaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-112
+  level: A2
+  frequencyRank: 112
+  situation: travel
+  cardType: production
+  prompt: gas (fuel) / oil
+  answer: 기름
+  explanation: Also means cooking oil.
+  lemma: 기름
+  target: 기름
+  sentence: 차에 기름을 넣어야 해요.
+  sentenceTranslation: I have to put gas in the car.
+  acceptedAnswers:
+    - 휘발유
+    - 오일
+  reading: gireum
+  grammarTags:
+    - noun
+- id: korean-a2-113
+  level: A2
+  frequencyRank: 113
+  situation: food-dining
+  cardType: cloze
+  prompt: 양파를 얇게 ___ 주세요.
+  answer: 썰어
+  explanation: 자르다 is the general word to cut. Dictionary form 썰다.
+  lemma: 썰다
+  target: 썰어
+  sentence: 양파를 얇게 썰어 주세요.
+  sentenceTranslation: Please slice the onion thinly.
+  acceptedAnswers:
+    - 잘라
+  hint: (slice)
+  reading: sseoreo
+  grammarTags:
+    - verb
+- id: korean-a2-114
+  level: A2
+  frequencyRank: 114
+  situation: greetings
+  cardType: recognition
+  prompt: 사귀었어요
+  answer: made friends
+  explanation: With a romantic partner it means to date. Dictionary form 사귀다.
+  lemma: 사귀다
+  target: 사귀었어요
+  sentence: 동아리에서 친구를 많이 사귀었어요.
+  sentenceTranslation: I made many friends in the club.
+  acceptedAnswers: ["dated", "I dated", "I made friends"]
+  reading: sagwieosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-115
+  level: A2
+  frequencyRank: 115
+  situation: health-help
+  cardType: cloze
+  prompt: 스키를 타다가 팔이 ___.
+  answer: 부러졌어요
+  explanation: For long hard things such as bones and branches. Dictionary form 부러지다.
+  lemma: 부러지다
+  target: 부러졌어요
+  sentence: 스키를 타다가 팔이 부러졌어요.
+  sentenceTranslation: My arm broke while I was skiing.
+  acceptedAnswers:
+    - 부러졌습니다
+  hint: (broke, past, polite)
+  reading: bureojyeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-116
+  level: A2
+  frequencyRank: 116
+  situation: time-numbers
+  cardType: production
+  prompt: dawn
+  answer: 새벽
+  explanation: Covers the hours from midnight to sunrise.
+  lemma: 새벽
+  target: 새벽
+  sentence: 그는 새벽 다섯 시에 일어나요.
+  sentenceTranslation: He gets up at five at dawn.
+  hint: (early hours)
+  reading: saebyeok
+  grammarTags:
+    - noun
+- id: korean-a2-117
+  level: A2
+  frequencyRank: 117
+  situation: work-study
+  cardType: recognition
+  prompt: 월급
+  answer: monthly salary
+  explanation: The day it arrives is called 월급날.
+  lemma: 월급
+  target: 월급
+  sentence: 월급을 받으면 부모님께 선물할 거예요.
+  sentenceTranslation: When I get my monthly salary, I will buy my parents a gift.
+  acceptedAnswers:
+    - salary
+    - pay
+    - monthly pay
+  reading: wolgeup
+  grammarTags:
+    - noun
+- id: korean-a2-118
+  level: A2
+  frequencyRank: 118
+  situation: opinions
+  cardType: cloze
+  prompt: 드라마의 끝이 정말 ___.
+  answer: 궁금해요
+  explanation: Use it to say you want to know something. Dictionary form 궁금하다.
+  lemma: 궁금하다
+  target: 궁금해요
+  sentence: 드라마의 끝이 정말 궁금해요.
+  sentenceTranslation: I am really curious about how the drama ends.
+  acceptedAnswers:
+    - 궁금합니다
+  hint: (am curious, polite)
+  reading: gunggeumhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-119
+  level: A2
+  frequencyRank: 119
+  situation: shopping
+  cardType: recognition
+  prompt: 배송
+  answer: delivery
+  explanation: For parcels. Food delivery is 배달.
+  lemma: 배송
+  target: 배송
+  sentence: 주문하면 배송은 이틀쯤 걸려요.
+  sentenceTranslation: Delivery takes about two days after you order.
+  acceptedAnswers:
+    - shipping
+  reading: baesong
+  grammarTags:
+    - noun
+- id: korean-a2-120
+  level: A2
+  frequencyRank: 120
+  situation: connectors
+  cardType: production
+  prompt: for example
+  answer: 예를 들면
+  explanation: 예 means example and 들다 means to raise.
+  lemma: 예를 들면
+  target: 예를 들면
+  sentence: 매운 음식, 예를 들면 떡볶이를 좋아해요.
+  sentenceTranslation: I like spicy food, for example tteokbokki.
+  acceptedAnswers:
+    - 예를 들어
+    - 예를 들어서
+  reading: yereul deulmyeon
+  grammarTags:
+    - expression
+- id: korean-a2-121
+  level: A2
+  frequencyRank: 121
+  situation: time-numbers
+  cardType: recognition
+  prompt: 이틀
+  answer: two days
+  explanation: 하루, 이틀, 사흘 and 나흘 count one to four days.
+  lemma: 이틀
+  target: 이틀
+  sentence: 비가 이틀 동안 계속 왔어요.
+  sentenceTranslation: It rained for two days straight.
+  reading: iteul
+  grammarTags:
+    - noun
+- id: korean-a2-122
+  level: A2
+  frequencyRank: 122
+  situation: travel
+  cardType: cloze
+  prompt: ___ 사진을 많이 찍었어요.
+  answer: 여행하는 동안
+  explanation: Verb stem plus 는 동안 means during that time.
+  lemma: -는 동안
+  target: 여행하는 동안
+  sentence: 여행하는 동안 사진을 많이 찍었어요.
+  sentenceTranslation: I took many photos while traveling.
+  acceptedAnswers:
+    - 여행 중에
+    - 여행하면서
+    - 여행할 때
+  hint: (while traveling)
+  reading: yeohaenghaneun dongan
+  grammarTags:
+    - grammar
+- id: korean-a2-123
+  level: A2
+  frequencyRank: 123
+  situation: food-dining
+  cardType: recognition
+  prompt: 끓여요
+  answer: boil
+  explanation: 끓다 is what the water does by itself. Dictionary form 끓이다.
+  lemma: 끓이다
+  target: 끓여요
+  sentence: 저는 주말에 라면을 자주 끓여요.
+  sentenceTranslation: I often boil ramyeon on weekends.
+  acceptedAnswers:
+    - to boil
+    - boils
+  reading: kkeuryeoyo
+  grammarTags:
+    - verb
+- id: korean-a2-124
+  level: A2
+  frequencyRank: 124
+  situation: health-help
+  cardType: production
+  prompt: headache
+  answer: 두통
+  explanation: 머리가 아파요 is the everyday way to say you have one.
+  lemma: 두통
+  target: 두통
+  sentence: 두통이 심해서 일찍 퇴근했어요.
+  sentenceTranslation: I left work early because of a bad headache.
+  reading: dutong
+  grammarTags:
+    - noun
+- id: korean-a2-125
+  level: A2
+  frequencyRank: 125
+  situation: daily-routine
+  cardType: cloze
+  prompt: 집에 오면 편한 옷으로 ___.
+  answer: 갈아입어요
+  explanation: 갈다 means to replace. Dictionary form 갈아입다.
+  lemma: 갈아입다
+  target: 갈아입어요
+  sentence: 집에 오면 편한 옷으로 갈아입어요.
+  sentenceTranslation: When I get home I change into comfortable clothes.
+  acceptedAnswers:
+    - 갈아입습니다
+  hint: (change (clothes), polite)
+  reading: garaibeoyo
+  grammarTags:
+    - verb
+- id: korean-a2-126
+  level: A2
+  frequencyRank: 126
+  situation: work-study
+  cardType: recognition
+  prompt: 전공
+  answer: major
+  explanation: 전공하다 is to major in.
+  lemma: 전공
+  target: 전공
+  sentence: 제 전공은 경제학이에요, 재미있어요.
+  sentenceTranslation: My major is economics, and it is interesting.
+  acceptedAnswers:
+    - field of study
+  reading: jeongong
+  grammarTags:
+    - noun
+- id: korean-a2-127
+  level: A2
+  frequencyRank: 127
+  situation: greetings
+  cardType: cloze
+  prompt: 저는 아버지를 많이 ___.
+  answer: 닮았어요
+  explanation: Korean uses the past form for this present state. Dictionary form 닮다.
+  lemma: 닮다
+  target: 닮았어요
+  sentence: 저는 아버지를 많이 닮았어요.
+  sentenceTranslation: I resemble my father a lot.
+  acceptedAnswers:
+    - 닮았습니다
+  hint: (resemble, polite)
+  reading: dalmasseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-128
+  level: A2
+  frequencyRank: 128
+  situation: opinions
+  cardType: production
+  prompt: is scary
+  answer: 무서워요
+  explanation: Also means to be scared. Dictionary form 무섭다.
+  lemma: 무섭다
+  target: 무서워요
+  sentence: 그 영화는 밤에 보면 무서워요.
+  sentenceTranslation: That movie is scary if you watch it at night.
+  acceptedAnswers:
+    - 무섭습니다
+  hint: (polite)
+  reading: museowoyo
+  grammarTags:
+    - adjective
+- id: korean-a2-129
+  level: A2
+  frequencyRank: 129
+  situation: shopping
+  cardType: recognition
+  prompt: 유행
+  answer: trend
+  explanation: 유행하다 also describes a spreading illness.
+  lemma: 유행
+  target: 유행
+  sentence: 요즘 이런 바지가 유행이에요.
+  sentenceTranslation: Pants like these are in fashion these days.
+  acceptedAnswers:
+    - fashion
+    - in fashion
+  reading: yuhaeng
+  grammarTags:
+    - noun
+- id: korean-a2-130
+  level: A2
+  frequencyRank: 130
+  situation: connectors
+  cardType: cloze
+  prompt: 시험 ___ 스트레스를 많이 받아요.
+  answer: 때문에
+  explanation: Follows a noun directly.
+  lemma: 때문에
+  target: 때문에
+  sentence: 시험 때문에 스트레스를 많이 받아요.
+  sentenceTranslation: I am very stressed because of exams.
+  hint: (because of)
+  reading: ttaemune
+  grammarTags:
+    - expression
+- id: korean-a2-131
+  level: A2
+  frequencyRank: 131
+  situation: daily-routine
+  cardType: recognition
+  prompt: 쓰레기
+  answer: trash
+  explanation: 쓰레기통 is a trash can.
+  lemma: 쓰레기
+  target: 쓰레기
+  sentence: 쓰레기는 밤에 밖에 내놓으세요.
+  sentenceTranslation: Put the trash outside at night.
+  acceptedAnswers:
+    - garbage
+    - rubbish
+  reading: sseuregi
+  grammarTags:
+    - noun
+- id: korean-a2-132
+  level: A2
+  frequencyRank: 132
+  situation: travel
+  cardType: production
+  prompt: tourist
+  answer: 관광객
+  explanation: 관광 means sightseeing and 객 means guest.
+  lemma: 관광객
+  target: 관광객
+  sentence: 명동에는 외국인 관광객이 많아요.
+  sentenceTranslation: There are many foreign tourists in Myeongdong.
+  acceptedAnswers:
+    - 여행객
+    - 여행자
+  reading: gwangwanggaek
+  grammarTags:
+    - noun
+- id: korean-a2-133
+  level: A2
+  frequencyRank: 133
+  situation: time-numbers
+  cardType: cloze
+  prompt: 한국에 ___ 벌써 일 년 됐어요.
+  answer: 온 지
+  explanation: Past modifier plus 지 plus a length of time plus 되다.
+  lemma: -(으)ㄴ 지
+  target: 온 지
+  sentence: 한국에 온 지 벌써 일 년 됐어요.
+  sentenceTranslation: It has already been a year since I came to Korea.
+  hint: (since I came)
+  reading: on ji
+  grammarTags:
+    - grammar
+- id: korean-a2-134
+  level: A2
+  frequencyRank: 134
+  situation: health-help
+  cardType: recognition
+  prompt: 응급실
+  answer: emergency room
+  explanation: 응급 means emergency.
+  lemma: 응급실
+  target: 응급실
+  sentence: 밤에 배가 아파서 응급실에 갔어요.
+  sentenceTranslation: My stomach hurt at night, so I went to the emergency room.
+  acceptedAnswers:
+    - ER
+  reading: eunggeupsil
+  grammarTags:
+    - noun
+- id: korean-a2-135
+  level: A2
+  frequencyRank: 135
+  situation: food-dining
+  cardType: cloze
+  prompt: 이 떡 정말 맛있으니까 ___.
+  answer: 먹어 보세요
+  explanation: A friendly way to recommend something.
+  lemma: -아/어 보다
+  target: 먹어 보세요
+  sentence: 이 떡 정말 맛있으니까 먹어 보세요.
+  sentenceTranslation: This rice cake is really tasty, so try eating some.
+  acceptedAnswers:
+    - 드셔 보세요
+  hint: (try eating, polite)
+  reading: meogeo boseyo
+  grammarTags:
+    - grammar
+- id: korean-a2-136
+  level: A2
+  frequencyRank: 136
+  situation: work-study
+  cardType: production
+  prompt: resume
+  answer: 이력서
+  explanation: 자기소개서 is the personal essay that goes with it.
+  lemma: 이력서
+  target: 이력서
+  sentence: 어제 회사에 이력서를 보냈어요.
+  sentenceTranslation: I sent my resume to the company yesterday.
+  acceptedAnswers:
+    - CV
+  reading: iryeokseo
+  grammarTags:
+    - noun
+- id: korean-a2-137
+  level: A2
+  frequencyRank: 137
+  situation: opinions
+  cardType: recognition
+  prompt: 답답해요
+  answer: am frustrated
+  explanation: Also describes a stuffy room or a tight chest. Dictionary form 답답하다.
+  lemma: 답답하다
+  target: 답답해요
+  sentence: 말이 안 통해서 너무 답답해요.
+  sentenceTranslation: I am so frustrated because we cannot communicate.
+  acceptedAnswers:
+    - frustrated
+    - stuffy
+    - is stuffy
+  reading: dapdaphaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-138
+  level: A2
+  frequencyRank: 138
+  situation: shopping
+  cardType: cloze
+  prompt: 이 신발을 ___ 싶은데요.
+  answer: 환불하고
+  explanation: The ending 은데요 softens a request. Dictionary form 환불하다.
+  lemma: 환불하다
+  target: 환불하고
+  sentence: 이 신발을 환불하고 싶은데요.
+  sentenceTranslation: I would like to get a refund for these shoes.
+  acceptedAnswers:
+    - 환불받고
+  hint: (refund)
+  reading: hwanbulhago
+  grammarTags:
+    - verb
+- id: korean-a2-139
+  level: A2
+  frequencyRank: 139
+  situation: connectors
+  cardType: recognition
+  prompt: 그러면
+  answer: then
+  explanation: 그럼 is the short form.
+  lemma: 그러면
+  target: 그러면
+  sentence: 버튼을 누르세요. 그러면 문이 열려요.
+  sentenceTranslation: Press the button. Then the door opens.
+  acceptedAnswers:
+    - in that case
+    - if so
+  reading: geureomyeon
+  grammarTags:
+    - conjunction
+- id: korean-a2-140
+  level: A2
+  frequencyRank: 140
+  situation: greetings
+  cardType: production
+  prompt: Don't mention it
+  answer: 별말씀을요
+  explanation: A humble reply to thanks or praise.
+  lemma: 별말씀을요
+  target: 별말씀을요
+  acceptedAnswers:
+    - 천만에요
+    - 아니에요
+    - 뭘요
+  hint: (polite reply to thanks)
+  reading: byeolmalsseumeuryo
+  grammarTags:
+    - expression
+- id: korean-a2-141
+  level: A2
+  frequencyRank: 141
+  situation: travel
+  cardType: recognition
+  prompt: 횡단보도
+  answer: crosswalk
+  explanation: Useful for telling a taxi driver where to stop.
+  lemma: 횡단보도
+  target: 횡단보도
+  sentence: 횡단보도 앞에서 세워 주세요.
+  sentenceTranslation: Please stop in front of the crosswalk.
+  acceptedAnswers:
+    - pedestrian crossing
+    - zebra crossing
+  reading: hoengdanbodo
+  grammarTags:
+    - noun
+- id: korean-a2-142
+  level: A2
+  frequencyRank: 142
+  situation: health-help
+  cardType: cloze
+  prompt: 이 약을 먹을 때 술을 ___.
+  answer: 마시면 안 돼요
+  explanation: Literally it will not do if you drink.
+  lemma: -(으)면 안 되다
+  target: 마시면 안 돼요
+  sentence: 이 약을 먹을 때 술을 마시면 안 돼요.
+  sentenceTranslation: You must not drink alcohol when taking this medicine.
+  acceptedAnswers:
+    - 마시면 안 됩니다
+  hint: (must not drink, polite)
+  reading: masimyeon an dwaeyo
+  grammarTags:
+    - grammar
+- id: korean-a2-143
+  level: A2
+  frequencyRank: 143
+  situation: daily-routine
+  cardType: recognition
+  prompt: 알람
+  answer: alarm
+  explanation: 알람을 맞추다 is to set one.
+  lemma: 알람
+  target: 알람
+  sentence: 알람을 못 들어서 늦게 일어났어요.
+  sentenceTranslation: I did not hear the alarm, so I got up late.
+  acceptedAnswers:
+    - alarm clock
+  reading: allam
+  grammarTags:
+    - noun
+- id: korean-a2-144
+  level: A2
+  frequencyRank: 144
+  situation: time-numbers
+  cardType: production
+  prompt: first time
+  answer: 처음
+  explanation: 처음 뵙겠습니다 is a formal How do you do.
+  lemma: 처음
+  target: 처음
+  sentence: 저는 비행기를 처음 탔어요.
+  sentenceTranslation: I took a plane for the first time.
+  acceptedAnswers:
+    - 첫 번째
+  reading: cheoeum
+  grammarTags:
+    - noun
+- id: korean-a2-145
+  level: A2
+  frequencyRank: 145
+  situation: food-dining
+  cardType: cloze
+  prompt: 배가 불러서 밥을 조금 ___.
+  answer: 남겼어요
+  explanation: 남다 is to be left over. Dictionary form 남기다.
+  lemma: 남기다
+  target: 남겼어요
+  sentence: 배가 불러서 밥을 조금 남겼어요.
+  sentenceTranslation: I was full, so I left a little rice.
+  acceptedAnswers:
+    - 남겼습니다
+  hint: (leave (uneaten), past, polite)
+  reading: namgyeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-146
+  level: A2
+  frequencyRank: 146
+  situation: work-study
+  cardType: recognition
+  prompt: 방학
+  answer: school vacation
+  explanation: For students only. Workers take 휴가.
+  lemma: 방학
+  target: 방학
+  sentence: 방학 동안 아르바이트를 할 거예요.
+  sentenceTranslation: I will work part time during the school vacation.
+  acceptedAnswers:
+    - school break
+    - vacation
+  reading: banghak
+  grammarTags:
+    - noun
+- id: korean-a2-147
+  level: A2
+  frequencyRank: 147
+  situation: connectors
+  cardType: cloze
+  prompt: 비가 ___ 우산이 없어요.
+  answer: 오는데
+  explanation: Sets up the background for what comes next.
+  lemma: -는데
+  target: 오는데
+  sentence: 비가 오는데 우산이 없어요.
+  sentenceTranslation: It is raining, but I do not have an umbrella.
+  acceptedAnswers:
+    - 오지만
+  hint: (is raining but)
+  reading: oneunde
+  grammarTags:
+    - grammar
+- id: korean-a2-148
+  level: A2
+  frequencyRank: 148
+  situation: opinions
+  cardType: production
+  prompt: am bored
+  answer: 심심해요
+  explanation: For people with nothing to do. A dull book is 재미없다. Dictionary form 심심하다.
+  lemma: 심심하다
+  target: 심심해요
+  sentence: 할 일이 없어서 심심해요.
+  sentenceTranslation: I am bored because I have nothing to do.
+  acceptedAnswers:
+    - 지루해요
+    - 따분해요
+    - 심심합니다
+  hint: (nothing to do, polite)
+  reading: simsimhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-149
+  level: A2
+  frequencyRank: 149
+  situation: shopping
+  cardType: recognition
+  prompt: 세일
+  answer: sale
+  explanation: 세일 기간 is the sale period.
+  lemma: 세일
+  target: 세일
+  sentence: 백화점이 다음 주부터 세일을 해요.
+  sentenceTranslation: The department store has a sale from next week.
+  reading: seil
+  grammarTags:
+    - noun
+- id: korean-a2-150
+  level: A2
+  frequencyRank: 150
+  situation: greetings
+  cardType: cloze
+  prompt: 아이들이 선생님께 큰 소리로 ___.
+  answer: 인사해요
+  explanation: Koreans usually bow slightly when they do this. Dictionary form 인사하다.
+  lemma: 인사하다
+  target: 인사해요
+  sentence: 아이들이 선생님께 큰 소리로 인사해요.
+  sentenceTranslation: The children greet the teacher in a loud voice.
+  acceptedAnswers:
+    - 인사합니다
+  hint: (greet, polite)
+  reading: insahaeyo
+  grammarTags:
+    - verb
+- id: korean-a2-151
+  level: A2
+  frequencyRank: 151
+  situation: travel
+  cardType: recognition
+  prompt: 국내
+  answer: domestic
+  explanation: 해외 is overseas.
+  lemma: 국내
+  target: 국내
+  sentence: 이번에는 국내 여행을 하고 싶어요.
+  sentenceTranslation: This time I want to travel within the country.
+  acceptedAnswers:
+    - within the country
+  reading: gungnae
+  grammarTags:
+    - noun
+- id: korean-a2-152
+  level: A2
+  frequencyRank: 152
+  situation: health-help
+  cardType: production
+  prompt: brush teeth
+  answer: 이를 닦아요
+  explanation: 양치하다 and 양치질하다 are also common. Dictionary form 이를 닦다.
+  lemma: 이를 닦다
+  target: 이를 닦아요
+  sentence: 저는 하루에 세 번 이를 닦아요.
+  sentenceTranslation: I brush my teeth three times a day.
+  acceptedAnswers:
+    - 양치해요
+    - 양치질해요
+    - 이 닦아요
+    - 이를 닦습니다
+  hint: (polite)
+  reading: ireul dakkayo
+  grammarTags:
+    - verb
+- id: korean-a2-153
+  level: A2
+  frequencyRank: 153
+  situation: daily-routine
+  cardType: cloze
+  prompt: 천둥소리 때문에 잠에서 ___.
+  answer: 깼어요
+  explanation: With 을 it means to break glass or dishes. Dictionary form 깨다.
+  lemma: 깨다
+  target: 깼어요
+  sentence: 천둥소리 때문에 잠에서 깼어요.
+  sentenceTranslation: I woke up because of the thunder.
+  acceptedAnswers:
+    - 깼습니다
+  hint: (woke up, past, polite)
+  reading: kkaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-154
+  level: A2
+  frequencyRank: 154
+  situation: time-numbers
+  cardType: recognition
+  prompt: 요즘
+  answer: these days
+  explanation: 에 빠지다 means to be hooked on.
+  lemma: 요즘
+  target: 요즘
+  sentence: 요즘 한국 드라마에 빠졌어요.
+  sentenceTranslation: I am hooked on Korean dramas these days.
+  acceptedAnswers:
+    - nowadays
+    - lately
+    - recently
+  reading: yojeum
+  grammarTags:
+    - adverb
+- id: korean-a2-155
+  level: A2
+  frequencyRank: 155
+  situation: work-study
+  cardType: cloze
+  prompt: 시험에서 문제를 두 개 ___.
+  answer: 틀렸어요
+  explanation: Do not use it for different, which is 다르다. Dictionary form 틀리다.
+  lemma: 틀리다
+  target: 틀렸어요
+  sentence: 시험에서 문제를 두 개 틀렸어요.
+  sentenceTranslation: I got two questions wrong on the exam.
+  acceptedAnswers:
+    - 틀렸습니다
+  hint: (got wrong, past, polite)
+  reading: teullyeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-156
+  level: A2
+  frequencyRank: 156
+  situation: food-dining
+  cardType: production
+  prompt: chopsticks
+  answer: 젓가락
+  explanation: Korean ones are usually metal. 숟가락 is a spoon.
+  lemma: 젓가락
+  target: 젓가락
+  sentence: 젓가락 한 벌 더 주세요.
+  sentenceTranslation: One more pair of chopsticks, please.
+  reading: jeotgarak
+  grammarTags:
+    - noun
+- id: korean-a2-157
+  level: A2
+  frequencyRank: 157
+  situation: connectors
+  cardType: recognition
+  prompt: 처럼
+  answer: like, as
+  explanation: 같이 can also be used in this sense.
+  lemma: 처럼
+  target: 처럼
+  sentence: 언니는 가수처럼 노래를 잘해요.
+  sentenceTranslation: My older sister sings well, like a singer.
+  acceptedAnswers:
+    - like
+    - as
+  hint: (particle for comparison)
+  reading: cheoreom
+  grammarTags:
+    - particle
+- id: korean-a2-158
+  level: A2
+  frequencyRank: 158
+  situation: opinions
+  cardType: cloze
+  prompt: 사투리는 외국인이 ___.
+  answer: 이해하기 어려워요
+  explanation: Verb stem plus 기 어렵다 means hard to do.
+  lemma: -기 어렵다
+  target: 이해하기 어려워요
+  sentence: 사투리는 외국인이 이해하기 어려워요.
+  sentenceTranslation: Dialect is hard for foreigners to understand.
+  acceptedAnswers:
+    - 이해하기 힘들어요
+    - 이해하기 어렵습니다
+  hint: (hard to understand, polite)
+  reading: ihaehagi eoryeowoyo
+  grammarTags:
+    - grammar
+- id: korean-a2-159
+  level: A2
+  frequencyRank: 159
+  situation: shopping
+  cardType: recognition
+  prompt: 단추
+  answer: button
+  explanation: For clothes. A button on a machine is 버튼.
+  lemma: 단추
+  target: 단추
+  sentence: 셔츠 단추가 하나 떨어졌어요.
+  sentenceTranslation: One button fell off my shirt.
+  reading: danchu
+  grammarTags:
+    - noun
+- id: korean-a2-160
+  level: A2
+  frequencyRank: 160
+  situation: daily-routine
+  cardType: production
+  prompt: refrigerator
+  answer: 냉장고
+  explanation: 냉동실 is the freezer.
+  lemma: 냉장고
+  target: 냉장고
+  sentence: 남은 음식은 냉장고에 넣으세요.
+  sentenceTranslation: Put the leftover food in the refrigerator.
+  reading: naengjanggo
+  grammarTags:
+    - noun
+- id: korean-a2-161
+  level: A2
+  frequencyRank: 161
+  situation: travel
+  cardType: recognition
+  prompt: 돌아가요
+  answer: go back
+  explanation: 돌아오다 is to come back here. Dictionary form 돌아가다.
+  lemma: 돌아가다
+  target: 돌아가요
+  sentence: 다음 달에 고향으로 돌아가요.
+  sentenceTranslation: I go back to my hometown next month.
+  acceptedAnswers:
+    - return
+    - to go back
+  reading: doragayo
+  grammarTags:
+    - verb
+- id: korean-a2-162
+  level: A2
+  frequencyRank: 162
+  situation: greetings
+  cardType: cloze
+  prompt: 두 사람은 작년에 ___.
+  answer: 헤어졌어요
+  explanation: Also used when friends part after meeting. Dictionary form 헤어지다.
+  lemma: 헤어지다
+  target: 헤어졌어요
+  sentence: 두 사람은 작년에 헤어졌어요.
+  sentenceTranslation: The two of them broke up last year.
+  acceptedAnswers:
+    - 헤어졌습니다
+  hint: (broke up, past, polite)
+  reading: heeojyeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-163
+  level: A2
+  frequencyRank: 163
+  situation: health-help
+  cardType: recognition
+  prompt: 부었어요
+  answer: is swollen
+  explanation: ㅅ drops before a vowel ending. Dictionary form 붓다.
+  lemma: 붓다
+  target: 부었어요
+  sentence: 어제 울어서 눈이 부었어요.
+  sentenceTranslation: My eyes are swollen because I cried yesterday.
+  acceptedAnswers:
+    - swollen
+    - got swollen
+  reading: bueosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-164
+  level: A2
+  frequencyRank: 164
+  situation: time-numbers
+  cardType: production
+  prompt: last
+  answer: 마지막
+  explanation: The opposite is 처음.
+  lemma: 마지막
+  target: 마지막
+  sentence: 오늘이 이번 학기 마지막 수업이에요.
+  sentenceTranslation: Today is the last class of this semester.
+  acceptedAnswers:
+    - 최후
+  hint: (final one)
+  reading: majimak
+  grammarTags:
+    - noun
+- id: korean-a2-165
+  level: A2
+  frequencyRank: 165
+  situation: food-dining
+  cardType: cloze
+  prompt: 저는 ___ 매운 라면이 좋아요.
+  answer: 덜
+  explanation: 더 is more.
+  lemma: 덜
+  target: 덜
+  sentence: 저는 덜 매운 라면이 좋아요.
+  sentenceTranslation: I like ramyeon that is less spicy.
+  hint: (less)
+  reading: deol
+  grammarTags:
+    - adverb
+- id: korean-a2-166
+  level: A2
+  frequencyRank: 166
+  situation: work-study
+  cardType: recognition
+  prompt: 복사해요
+  answer: copy
+  explanation: 복사기 is a copy machine. Dictionary form 복사하다.
+  lemma: 복사하다
+  target: 복사해요
+  sentence: 사무실에서 서류를 세 장 복사해요.
+  sentenceTranslation: I photocopy three pages of the document at the office.
+  acceptedAnswers:
+    - photocopy
+    - to copy
+  reading: boksahaeyo
+  grammarTags:
+    - verb
+- id: korean-a2-167
+  level: A2
+  frequencyRank: 167
+  situation: opinions
+  cardType: cloze
+  prompt: 와, 여기 경치가 정말 ___!
+  answer: 예쁘네요
+  explanation: 네요 reacts to something you just noticed.
+  lemma: -네요
+  target: 예쁘네요
+  sentence: 와, 여기 경치가 정말 예쁘네요!
+  sentenceTranslation: Wow, the scenery here is really pretty!
+  acceptedAnswers:
+    - 아름답네요
+  hint: (is pretty (I notice), polite)
+  reading: yeppeuneyo
+  grammarTags:
+    - grammar
+- id: korean-a2-168
+  level: A2
+  frequencyRank: 168
+  situation: connectors
+  cardType: production
+  prompt: suddenly
+  answer: 갑자기
+  explanation: For anything unexpected.
+  lemma: 갑자기
+  target: 갑자기
+  sentence: 갑자기 비가 와서 옷이 젖었어요.
+  sentenceTranslation: It suddenly rained and my clothes got wet.
+  acceptedAnswers:
+    - 별안간
+  reading: gapjagi
+  grammarTags:
+    - adverb
+- id: korean-a2-169
+  level: A2
+  frequencyRank: 169
+  situation: daily-routine
+  cardType: recognition
+  prompt: 수건
+  answer: towel
+  explanation: 타월 is the loanword.
+  lemma: 수건
+  target: 수건
+  sentence: 욕실에 깨끗한 수건이 있어요.
+  sentenceTranslation: There are clean towels in the bathroom.
+  reading: sugeon
+  grammarTags:
+    - noun
+- id: korean-a2-170
+  level: A2
+  frequencyRank: 170
+  situation: travel
+  cardType: cloze
+  prompt: 낯선 동네에서 길을 ___.
+  answer: 잃었어요
+  explanation: 길을 잃다 is literally to lose the road.
+  lemma: 잃다
+  target: 잃었어요
+  sentence: 낯선 동네에서 길을 잃었어요.
+  sentenceTranslation: I got lost in an unfamiliar neighborhood.
+  acceptedAnswers:
+    - 잃어버렸어요
+    - 잃었습니다
+  hint: (got lost, past, polite)
+  reading: ireosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-171
+  level: A2
+  frequencyRank: 171
+  situation: shopping
+  cardType: recognition
+  prompt: 지갑
+  answer: wallet
+  explanation: 두고 오다 means to leave something behind.
+  lemma: 지갑
+  target: 지갑
+  sentence: 지갑을 집에 두고 왔어요.
+  sentenceTranslation: I left my wallet at home.
+  acceptedAnswers:
+    - purse
+  reading: jigap
+  grammarTags:
+    - noun
+- id: korean-a2-172
+  level: A2
+  frequencyRank: 172
+  situation: greetings
+  cardType: production
+  prompt: promise / appointment
+  answer: 약속
+  explanation: Covers both promises and plans to meet.
+  lemma: 약속
+  target: 약속
+  sentence: 저녁에 친구하고 약속이 있어요.
+  sentenceTranslation: I have plans with a friend in the evening.
+  reading: yaksok
+  grammarTags:
+    - noun
+- id: korean-a2-173
+  level: A2
+  frequencyRank: 173
+  situation: health-help
+  cardType: cloze
+  prompt: 상처에 연고를 ___ 주세요.
+  answer: 발라
+  explanation: 르 changes to ㄹ라 before a vowel ending. Dictionary form 바르다.
+  lemma: 바르다
+  target: 발라
+  sentence: 상처에 연고를 발라 주세요.
+  sentenceTranslation: Please apply ointment to the wound.
+  hint: (apply (ointment))
+  reading: balla
+  grammarTags:
+    - verb
+- id: korean-a2-174
+  level: A2
+  frequencyRank: 174
+  situation: time-numbers
+  cardType: recognition
+  prompt: 동안
+  answer: for, during
+  explanation: Follows a length of time.
+  lemma: 동안
+  target: 동안
+  sentence: 한 달 동안 한국에 있을 거예요.
+  sentenceTranslation: I will be in Korea for a month.
+  acceptedAnswers:
+    - for
+    - during
+    - while
+  reading: dongan
+  grammarTags:
+    - noun
+- id: korean-a2-175
+  level: A2
+  frequencyRank: 175
+  situation: work-study
+  cardType: cloze
+  prompt: 시험에 ___ 열심히 해야 해요.
+  answer: 합격하려면
+  explanation: Intention plus if.
+  lemma: -(으)려면
+  target: 합격하려면
+  sentence: 시험에 합격하려면 열심히 해야 해요.
+  sentenceTranslation: If you want to pass the exam, you have to work hard.
+  acceptedAnswers:
+    - 붙으려면
+  hint: (if you want to pass)
+  reading: hapgyeokharyeomyeon
+  grammarTags:
+    - grammar
+- id: korean-a2-176
+  level: A2
+  frequencyRank: 176
+  situation: food-dining
+  cardType: production
+  prompt: food delivery
+  answer: 배달
+  explanation: 배달하다 is to deliver.
+  lemma: 배달
+  target: 배달
+  sentence: 오늘은 배달 음식을 먹읍시다.
+  sentenceTranslation: Let's eat delivery food today.
+  acceptedAnswers:
+    - 음식 배달
+  reading: baedal
+  grammarTags:
+    - noun
+- id: korean-a2-177
+  level: A2
+  frequencyRank: 177
+  situation: opinions
+  cardType: recognition
+  prompt: 솔직히
+  answer: honestly
+  explanation: 솔직히 말하면 is a fuller version.
+  lemma: 솔직히
+  target: 솔직히
+  sentence: 솔직히 저는 그 영화가 별로였어요.
+  sentenceTranslation: Honestly, I did not like that movie much.
+  acceptedAnswers:
+    - frankly
+    - to be honest
+  reading: soljiki
+  grammarTags:
+    - adverb
+- id: korean-a2-178
+  level: A2
+  frequencyRank: 178
+  situation: connectors
+  cardType: cloze
+  prompt: 지갑에 천 원___ 없어요.
+  answer: 밖에
+  explanation: Always used with a negative verb.
+  lemma: 밖에
+  target: 밖에
+  sentence: 지갑에 천 원밖에 없어요.
+  sentenceTranslation: I only have a thousand won in my wallet.
+  hint: (only, with a negative verb)
+  reading: bakke
+  grammarTags:
+    - particle
+- id: korean-a2-179
+  level: A2
+  frequencyRank: 179
+  situation: daily-routine
+  cardType: recognition
+  prompt: 설거지
+  answer: washing dishes
+  explanation: 설거지하다 is to do them.
+  lemma: 설거지
+  target: 설거지
+  sentence: 제가 요리하고 남편이 설거지를 해요.
+  sentenceTranslation: I cook and my husband washes the dishes.
+  acceptedAnswers:
+    - dishes
+    - dishwashing
+    - doing the dishes
+  reading: seolgeoji
+  grammarTags:
+    - noun
+- id: korean-a2-180
+  level: A2
+  frequencyRank: 180
+  situation: travel
+  cardType: production
+  prompt: convenience store
+  answer: 편의점
+  explanation: Most are open 24 hours and serve hot food.
+  lemma: 편의점
+  target: 편의점
+  sentence: 편의점에서 교통 카드를 샀어요.
+  sentenceTranslation: I bought a transit card at the convenience store.
+  reading: pyeonuijeom
+  grammarTags:
+    - noun
+- id: korean-a2-181
+  level: A2
+  frequencyRank: 181
+  situation: health-help
+  cardType: recognition
+  prompt: 체온
+  answer: body temperature
+  explanation: 재다 is to measure.
+  lemma: 체온
+  target: 체온
+  sentence: 간호사가 제 체온을 쟀어요.
+  sentenceTranslation: The nurse took my body temperature.
+  acceptedAnswers:
+    - temperature
+  reading: che-on
+  grammarTags:
+    - noun
+- id: korean-a2-182
+  level: A2
+  frequencyRank: 182
+  situation: greetings
+  cardType: cloze
+  prompt: 선생님이 제 발음을 ___.
+  answer: 칭찬했어요
+  explanation: 칭찬 is a compliment. Dictionary form 칭찬하다.
+  lemma: 칭찬하다
+  target: 칭찬했어요
+  sentence: 선생님이 제 발음을 칭찬했어요.
+  sentenceTranslation: The teacher praised my pronunciation.
+  acceptedAnswers:
+    - 칭찬하셨어요
+    - 칭찬했습니다
+  hint: (praised, past, polite)
+  reading: chingchanhaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-183
+  level: A2
+  frequencyRank: 183
+  situation: work-study
+  cardType: recognition
+  prompt: 신입 사원
+  answer: new employee
+  explanation: 신입 alone is common in offices.
+  lemma: 신입 사원
+  target: 신입 사원
+  sentence: 우리 팀에 신입 사원이 들어왔어요.
+  sentenceTranslation: A new employee joined our team.
+  acceptedAnswers:
+    - new hire
+    - new recruit
+  reading: sinip sawon
+  grammarTags:
+    - noun
+- id: korean-a2-184
+  level: A2
+  frequencyRank: 184
+  situation: time-numbers
+  cardType: production
+  prompt: last night
+  answer: 어젯밤
+  explanation: 어제저녁 is yesterday evening.
+  lemma: 어젯밤
+  target: 어젯밤
+  sentence: 어젯밤에 잠을 잘 못 잤어요.
+  sentenceTranslation: I did not sleep well last night.
+  acceptedAnswers:
+    - 어제 밤
+    - 간밤
+  reading: eojetbam
+  grammarTags:
+    - noun
+- id: korean-a2-185
+  level: A2
+  frequencyRank: 185
+  situation: shopping
+  cardType: cloze
+  prompt: 아저씨, 조금만 ___ 주세요.
+  answer: 깎아
+  explanation: Fine at markets, not in department stores. Also to peel or trim. Dictionary form 깎다.
+  lemma: 깎다
+  target: 깎아
+  sentence: 아저씨, 조금만 깎아 주세요.
+  sentenceTranslation: Sir, please lower the price a little.
+  hint: (lower (the price))
+  reading: kkakka
+  grammarTags:
+    - verb
+- id: korean-a2-186
+  level: A2
+  frequencyRank: 186
+  situation: food-dining
+  cardType: recognition
+  prompt: 국물
+  answer: broth
+  explanation: The liquid part of any soup or stew.
+  lemma: 국물
+  target: 국물
+  sentence: 날이 추울 때 국물이 생각나요.
+  sentenceTranslation: When it is cold I crave hot broth.
+  acceptedAnswers:
+    - soup
+    - soup broth
+  reading: gungmul
+  grammarTags:
+    - noun
+- id: korean-a2-187
+  level: A2
+  frequencyRank: 187
+  situation: opinions
+  cardType: cloze
+  prompt: 십일월이 되니까 날씨가 ___.
+  answer: 추워졌어요
+  explanation: Adjective plus 아지다 or 어지다 shows a change.
+  lemma: -아/어지다
+  target: 추워졌어요
+  sentence: 십일월이 되니까 날씨가 추워졌어요.
+  sentenceTranslation: Now that it is November, the weather has gotten colder.
+  acceptedAnswers:
+    - 추워졌습니다
+  hint: (has gotten colder, past, polite)
+  reading: chuwojyeosseoyo
+  grammarTags:
+    - grammar
+- id: korean-a2-188
+  level: A2
+  frequencyRank: 188
+  situation: daily-routine
+  cardType: production
+  prompt: stairs
+  answer: 계단
+  explanation: 층계 is an older word.
+  lemma: 계단
+  target: 계단
+  sentence: 엘리베이터가 고장 나서 계단으로 갔어요.
+  sentenceTranslation: The elevator broke, so I took the stairs.
+  acceptedAnswers:
+    - 층계
+  reading: gyedan
+  grammarTags:
+    - noun
+- id: korean-a2-189
+  level: A2
+  frequencyRank: 189
+  situation: travel
+  cardType: recognition
+  prompt: 경치
+  answer: scenery
+  explanation: 풍경 is similar and can also describe a scene.
+  lemma: 경치
+  target: 경치
+  sentence: 기차에서 본 경치가 아름다웠어요.
+  sentenceTranslation: The scenery from the train was beautiful.
+  acceptedAnswers:
+    - view
+    - landscape
+  reading: gyeongchi
+  grammarTags:
+    - noun
+- id: korean-a2-190
+  level: A2
+  frequencyRank: 190
+  situation: connectors
+  cardType: cloze
+  prompt: 아침에 우유___ 주스를 마셔요.
+  answer: 나
+  explanation: 나 follows a vowel and 이나 a consonant.
+  lemma: (이)나
+  target: 나
+  sentence: 아침에 우유나 주스를 마셔요.
+  sentenceTranslation: I drink milk or juice in the morning.
+  hint: (or, particle joining nouns)
+  reading: na
+  grammarTags:
+    - particle
+- id: korean-a2-191
+  level: A2
+  frequencyRank: 191
+  situation: greetings
+  cardType: recognition
+  prompt: 어른
+  answer: adult
+  explanation: Also means an older person who deserves respect.
+  lemma: 어른
+  target: 어른
+  sentence: 한국에서는 어른이 먼저 식사하세요.
+  sentenceTranslation: In Korea the elders eat first.
+  acceptedAnswers:
+    - elder
+    - grown-up
+  reading: eoreun
+  grammarTags:
+    - noun
+- id: korean-a2-192
+  level: A2
+  frequencyRank: 192
+  situation: health-help
+  cardType: production
+  prompt: glasses
+  answer: 안경
+  explanation: Wear them with 쓰다 or 끼다.
+  lemma: 안경
+  target: 안경
+  sentence: 책을 읽을 때 안경을 써요.
+  sentenceTranslation: I wear glasses when I read.
+  hint: (for the eyes)
+  reading: angyeong
+  grammarTags:
+    - noun
+- id: korean-a2-193
+  level: A2
+  frequencyRank: 193
+  situation: time-numbers
+  cardType: recognition
+  prompt: 금방
+  answer: soon
+  explanation: Also means a moment ago, like 방금.
+  lemma: 금방
+  target: 금방
+  sentence: 택시가 금방 올 거예요.
+  sentenceTranslation: The taxi will come soon.
+  acceptedAnswers:
+    - right away
+    - in a moment
+    - shortly
+  reading: geumbang
+  grammarTags:
+    - adverb
+- id: korean-a2-194
+  level: A2
+  frequencyRank: 194
+  situation: daily-routine
+  cardType: cloze
+  prompt: 나가기 전에 불을 꼭 ___.
+  answer: 끄세요
+  explanation: The opposite is 켜다. Dictionary form 끄다.
+  lemma: 끄다
+  target: 끄세요
+  sentence: 나가기 전에 불을 꼭 끄세요.
+  sentenceTranslation: Be sure to turn off the lights before you leave.
+  hint: (turn off, request, polite)
+  reading: kkeuseyo
+  grammarTags:
+    - verb
+- id: korean-a2-195
+  level: A2
+  frequencyRank: 195
+  situation: travel
+  cardType: recognition
+  prompt: 요금
+  answer: fare
+  explanation: Used for transport, phone and utility charges.
+  lemma: 요금
+  target: 요금
+  sentence: 버스 요금이 조금 올랐어요.
+  sentenceTranslation: The bus fare went up a little.
+  acceptedAnswers:
+    - fee
+    - charge
+    - rate
+  reading: yogeum
+  grammarTags:
+    - noun
+- id: korean-a2-196
+  level: A2
+  frequencyRank: 196
+  situation: food-dining
+  cardType: production
+  prompt: spicy flavor
+  answer: 매운맛
+  explanation: 순한맛 is mild flavor. Seen on snack and ramyeon packs.
+  lemma: 매운맛
+  target: 매운맛
+  sentence: 이 라면은 매운맛이 정말 강해요.
+  sentenceTranslation: This ramyeon has a really strong spicy flavor.
+  acceptedAnswers:
+    - 매운 맛
+  hint: (as on a ramyeon pack)
+  reading: maeunmat
+  grammarTags:
+    - noun
+- id: korean-a2-197
+  level: A2
+  frequencyRank: 197
+  situation: work-study
+  cardType: cloze
+  prompt: 형이 운전면허 시험에 ___.
+  answer: 합격했어요
+  explanation: The exam takes 에. The opposite is 떨어지다. Dictionary form 합격하다.
+  lemma: 합격하다
+  target: 합격했어요
+  sentence: 형이 운전면허 시험에 합격했어요.
+  sentenceTranslation: My older brother passed his driving test.
+  acceptedAnswers:
+    - 붙었어요
+    - 합격했습니다
+  hint: (passed, past, polite)
+  reading: hapgyeokhaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-198
+  level: A2
+  frequencyRank: 198
+  situation: greetings
+  cardType: recognition
+  prompt: 그냥
+  answer: just, for no reason
+  explanation: A handy answer when you have no special reason.
+  lemma: 그냥
+  target: 그냥
+  sentence: 왜 전화했어요? 그냥 했어요.
+  sentenceTranslation: Why did you call? I just did.
+  acceptedAnswers:
+    - just
+    - just because
+    - for no reason
+  reading: geunyang
+  grammarTags:
+    - adverb
+- id: korean-a2-199
+  level: A2
+  frequencyRank: 199
+  situation: connectors
+  cardType: cloze
+  prompt: 음악을 ___ 숙제를 해요.
+  answer: 들으면서
+  explanation: One person doing two things at the same time.
+  lemma: -(으)면서
+  target: 들으면서
+  sentence: 음악을 들으면서 숙제를 해요.
+  sentenceTranslation: I do homework while listening to music.
+  hint: (while listening to)
+  reading: deureumyeonseo
+  grammarTags:
+    - grammar
+- id: korean-a2-200
+  level: A2
+  frequencyRank: 200
+  situation: health-help
+  cardType: production
+  prompt: stress
+  answer: 스트레스
+  explanation: 스트레스를 풀다 is to relieve it.
+  lemma: 스트레스
+  target: 스트레스
+  sentence: 일이 많아서 스트레스를 받아요.
+  sentenceTranslation: I get stressed because I have a lot of work.
+  reading: seuteureseu
+  grammarTags:
+    - noun
+- id: korean-a2-201
+  level: A2
+  frequencyRank: 201
+  situation: shopping
+  cardType: recognition
+  prompt: 품절
+  answer: sold out
+  explanation: You will see it often in online shops.
+  lemma: 품절
+  target: 품절
+  sentence: 그 신발은 이미 품절이에요.
+  sentenceTranslation: Those shoes are already sold out.
+  acceptedAnswers:
+    - out of stock
+  reading: pumjeol
+  grammarTags:
+    - noun
+- id: korean-a2-202
+  level: A2
+  frequencyRank: 202
+  situation: opinions
+  cardType: cloze
+  prompt: 오늘은 봄처럼 날씨가 ___.
+  answer: 따뜻해요
+  explanation: For weather, drinks and kind hearts. Dictionary form 따뜻하다.
+  lemma: 따뜻하다
+  target: 따뜻해요
+  sentence: 오늘은 봄처럼 날씨가 따뜻해요.
+  sentenceTranslation: The weather is warm like spring today.
+  acceptedAnswers:
+    - 따뜻합니다
+  hint: (is warm, polite)
+  reading: ttatteuthaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-203
+  level: A2
+  frequencyRank: 203
+  situation: daily-routine
+  cardType: recognition
+  prompt: 이불
+  answer: blanket
+  explanation: 덮다 is to cover yourself with it.
+  lemma: 이불
+  target: 이불
+  sentence: 추워서 이불을 두 개 덮었어요.
+  sentenceTranslation: I was cold, so I used two blankets.
+  acceptedAnswers:
+    - duvet
+    - quilt
+    - comforter
+  reading: ibul
+  grammarTags:
+    - noun
+- id: korean-a2-204
+  level: A2
+  frequencyRank: 204
+  situation: travel
+  cardType: production
+  prompt: hometown
+  answer: 고향
+  explanation: Many people travel there at Chuseok and Lunar New Year.
+  lemma: 고향
+  target: 고향
+  sentence: 제 고향은 바다가 있는 작은 도시예요.
+  sentenceTranslation: My hometown is a small city by the sea.
+  reading: gohyang
+  grammarTags:
+    - noun
+- id: korean-a2-205
+  level: A2
+  frequencyRank: 205
+  situation: work-study
+  cardType: cloze
+  prompt: 아저씨가 컴퓨터를 금방 ___.
+  answer: 고쳤어요
+  explanation: Also used for correcting mistakes and curing illness. Dictionary form 고치다.
+  lemma: 고치다
+  target: 고쳤어요
+  sentence: 아저씨가 컴퓨터를 금방 고쳤어요.
+  sentenceTranslation: The man fixed the computer quickly.
+  acceptedAnswers:
+    - 수리했어요
+    - 고쳤습니다
+  hint: (fixed, past, polite)
+  reading: gochyeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-206
+  level: A2
+  frequencyRank: 206
+  situation: greetings
+  cardType: recognition
+  prompt: 후배
+  answer: junior
+  explanation: Someone who entered your school or job after you.
+  lemma: 후배
+  target: 후배
+  sentence: 저는 후배들하고 자주 밥을 먹어요.
+  sentenceTranslation: I often eat with my juniors.
+  acceptedAnswers:
+    - junior colleague
+    - underclassman
+  reading: hubae
+  grammarTags:
+    - noun
+- id: korean-a2-207
+  level: A2
+  frequencyRank: 207
+  situation: food-dining
+  cardType: cloze
+  prompt: 비빔밥은 잘 ___ 드세요.
+  answer: 섞어서
+  explanation: 비비다 is used for mixing rice with sauce. Dictionary form 섞다.
+  lemma: 섞다
+  target: 섞어서
+  sentence: 비빔밥은 잘 섞어서 드세요.
+  sentenceTranslation: Mix the bibimbap well before you eat it.
+  acceptedAnswers:
+    - 비벼서
+  hint: (mix, and then)
+  reading: seokkeoseo
+  grammarTags:
+    - verb
+- id: korean-a2-208
+  level: A2
+  frequencyRank: 208
+  situation: time-numbers
+  cardType: production
+  prompt: all day long
+  answer: 하루 종일
+  explanation: 하루 is one day and 종일 is the whole day.
+  lemma: 하루 종일
+  target: 하루 종일
+  sentence: 어제는 하루 종일 비가 왔어요.
+  sentenceTranslation: It rained all day long yesterday.
+  acceptedAnswers:
+    - 종일
+    - 온종일
+  reading: haru jongil
+  grammarTags:
+    - expression
+- id: korean-a2-209
+  level: A2
+  frequencyRank: 209
+  situation: opinions
+  cardType: recognition
+  prompt: 중요해요
+  answer: is important
+  explanation: The important thing takes 이 or 가. Dictionary form 중요하다.
+  lemma: 중요하다
+  target: 중요해요
+  sentence: 외국어는 연습이 제일 중요해요.
+  sentenceTranslation: Practice is the most important thing for a foreign language.
+  acceptedAnswers:
+    - important
+    - matters
+  reading: jungyohaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-210
+  level: A2
+  frequencyRank: 210
+  situation: travel
+  cardType: cloze
+  prompt: 기차가 오 분 후에 ___.
+  answer: 출발해요
+  explanation: The opposite is 도착하다. Dictionary form 출발하다.
+  lemma: 출발하다
+  target: 출발해요
+  sentence: 기차가 오 분 후에 출발해요.
+  sentenceTranslation: The train departs in five minutes.
+  acceptedAnswers:
+    - 떠나요
+    - 출발합니다
+  hint: (departs, polite)
+  reading: chulbalhaeyo
+  grammarTags:
+    - verb
+- id: korean-a2-211
+  level: A2
+  frequencyRank: 211
+  situation: health-help
+  cardType: recognition
+  prompt: 부상
+  answer: injury
+  explanation: Common in sports news. In daily talk use 다치다.
+  lemma: 부상
+  target: 부상
+  sentence: 그 선수는 부상 때문에 못 뛰어요.
+  sentenceTranslation: That player cannot play because of an injury.
+  acceptedAnswers:
+    - wound
+  reading: busang
+  grammarTags:
+    - noun
+- id: korean-a2-212
+  level: A2
+  frequencyRank: 212
+  situation: connectors
+  cardType: production
+  prompt: first, ahead of others
+  answer: 먼저
+  explanation: 먼저 갈게요 is what you say when leaving early.
+  lemma: 먼저
+  target: 먼저
+  sentence: 먼저 가세요, 저는 조금 늦어요.
+  sentenceTranslation: Please go first, I will be a bit late.
+  acceptedAnswers:
+    - 우선
+  reading: meonjeo
+  grammarTags:
+    - adverb
+- id: korean-a2-213
+  level: A2
+  frequencyRank: 213
+  situation: daily-routine
+  cardType: recognition
+  prompt: 습관
+  answer: habit
+  explanation: 버릇 is a more personal quirk.
+  lemma: 습관
+  target: 습관
+  sentence: 일찍 일어나는 습관을 만들고 싶어요.
+  sentenceTranslation: I want to build a habit of getting up early.
+  reading: seupgwan
+  grammarTags:
+    - noun
+- id: korean-a2-214
+  level: A2
+  frequencyRank: 214
+  situation: shopping
+  cardType: cloze
+  prompt: 마음에 드는 색을 ___.
+  answer: 고르세요
+  explanation: 마음에 들다 means to be to your liking. Dictionary form 고르다.
+  lemma: 고르다
+  target: 고르세요
+  sentence: 마음에 드는 색을 고르세요.
+  sentenceTranslation: Please choose a color you like.
+  acceptedAnswers:
+    - 선택하세요
+  hint: (choose, request, polite)
+  reading: goreuseyo
+  grammarTags:
+    - verb
+- id: korean-a2-215
+  level: A2
+  frequencyRank: 215
+  situation: time-numbers
+  cardType: recognition
+  prompt: 마다
+  answer: every
+  explanation: Attaches to the time noun.
+  lemma: -마다
+  target: 마다
+  sentence: 저는 아침마다 신문을 읽어요.
+  sentenceTranslation: I read the newspaper every morning.
+  acceptedAnswers:
+    - each
+  hint: (particle after a time word)
+  reading: mada
+  grammarTags:
+    - particle
+- id: korean-a2-216
+  level: A2
+  frequencyRank: 216
+  situation: work-study
+  cardType: production
+  prompt: part-time job
+  answer: 아르바이트
+  explanation: From German Arbeit. Often shortened to 알바.
+  lemma: 아르바이트
+  target: 아르바이트
+  sentence: 저는 주말에 카페에서 아르바이트를 해요.
+  sentenceTranslation: I have a part-time job at a cafe on weekends.
+  acceptedAnswers:
+    - 알바
+    - 파트타임
+  reading: areubaiteu
+  grammarTags:
+    - noun
+- id: korean-a2-217
+  level: A2
+  frequencyRank: 217
+  situation: travel
+  cardType: cloze
+  prompt: 시간이 없으니까 택시를 ___.
+  answer: 타고 가요
+  explanation: 타고 plus 가다 or 오다 tells how you travel. Dictionary form 타고 가다.
+  lemma: 타고 가다
+  target: 타고 가요
+  sentence: 시간이 없으니까 택시를 타고 가요.
+  sentenceTranslation: We have no time, so let's go by taxi.
+  acceptedAnswers:
+    - 타고 갑니다
+  hint: (go by riding, polite)
+  reading: tago gayo
+  grammarTags:
+    - verb
+- id: korean-a2-218
+  level: A2
+  frequencyRank: 218
+  situation: food-dining
+  cardType: recognition
+  prompt: 삼겹살
+  answer: pork belly
+  explanation: Wrapped in lettuce with garlic and ssamjang.
+  lemma: 삼겹살
+  target: 삼겹살
+  sentence: 친구들하고 삼겹살을 구워 먹었어요.
+  sentenceTranslation: I grilled pork belly with my friends.
+  acceptedAnswers:
+    - grilled pork belly
+  reading: samgyeopsal
+  grammarTags:
+    - noun
+- id: korean-a2-219
+  level: A2
+  frequencyRank: 219
+  situation: greetings
+  cardType: cloze
+  prompt: 늦어서 정말 ___, 많이 기다렸어요?
+  answer: 미안해요
+  explanation: For friends and equals. Use 죄송합니다 for elders. Dictionary form 미안하다.
+  lemma: 미안하다
+  target: 미안해요
+  sentence: 늦어서 정말 미안해요, 많이 기다렸어요?
+  sentenceTranslation: I am really sorry I am late, did you wait long?
+  acceptedAnswers:
+    - 죄송해요
+  hint: (am sorry, polite)
+  reading: mianhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-220
+  level: A2
+  frequencyRank: 220
+  situation: health-help
+  cardType: production
+  prompt: vitamin
+  answer: 비타민
+  explanation: A popular gift for parents and elders.
+  lemma: 비타민
+  target: 비타민
+  sentence: 겨울에는 비타민을 매일 먹어요.
+  sentenceTranslation: I take vitamins every day in winter.
+  reading: bitamin
+  grammarTags:
+    - noun
+- id: korean-a2-221
+  level: A2
+  frequencyRank: 221
+  situation: connectors
+  cardType: recognition
+  prompt: 혹시
+  answer: by any chance
+  explanation: Makes a question to a stranger softer.
+  lemma: 혹시
+  target: 혹시
+  sentence: 혹시 이 근처에 우체국 있어요?
+  sentenceTranslation: Is there a post office near here by any chance?
+  acceptedAnswers:
+    - maybe
+    - perhaps
+  reading: hoksi
+  grammarTags:
+    - adverb
+- id: korean-a2-222
+  level: A2
+  frequencyRank: 222
+  situation: daily-routine
+  cardType: cloze
+  prompt: 아이들이 공원에서 하루 종일 ___.
+  answer: 놀았어요
+  explanation: For adults it means to hang out or relax. Dictionary form 놀다.
+  lemma: 놀다
+  target: 놀았어요
+  sentence: 아이들이 공원에서 하루 종일 놀았어요.
+  sentenceTranslation: The children played in the park all day.
+  acceptedAnswers:
+    - 놀았습니다
+  hint: (played, past, polite)
+  reading: norasseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-223
+  level: A2
+  frequencyRank: 223
+  situation: opinions
+  cardType: recognition
+  prompt: 특별해요
+  answer: is special
+  explanation: 특별히 means especially. Dictionary form 특별하다.
+  lemma: 특별하다
+  target: 특별해요
+  sentence: 이 사진은 저한테 아주 특별해요.
+  sentenceTranslation: This photo is very special to me.
+  acceptedAnswers:
+    - special
+  reading: teukbyeolhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-224
+  level: A2
+  frequencyRank: 224
+  situation: shopping
+  cardType: production
+  prompt: earrings
+  answer: 귀걸이
+  explanation: 귀 is ear. 목걸이 is a necklace.
+  lemma: 귀걸이
+  target: 귀걸이
+  sentence: 언니 생일에 귀걸이를 선물했어요.
+  sentenceTranslation: I gave my older sister earrings for her birthday.
+  acceptedAnswers:
+    - 귀고리
+  reading: gwigeori
+  grammarTags:
+    - noun
+- id: korean-a2-225
+  level: A2
+  frequencyRank: 225
+  situation: work-study
+  cardType: recognition
+  prompt: 연습해요
+  answer: practice
+  explanation: 연습 is the noun. Dictionary form 연습하다.
+  lemma: 연습하다
+  target: 연습해요
+  sentence: 매일 거울 앞에서 발음을 연습해요.
+  sentenceTranslation: I practice pronunciation in front of a mirror every day.
+  acceptedAnswers:
+    - to practice
+  reading: yeonseuphaeyo
+  grammarTags:
+    - verb
+- id: korean-a2-226
+  level: A2
+  frequencyRank: 226
+  situation: time-numbers
+  cardType: cloze
+  prompt: 저는 내일 오후에 친구를 ___.
+  answer: 만날 거예요
+  explanation: The most common way to talk about future plans.
+  lemma: -(으)ㄹ 거예요
+  target: 만날 거예요
+  sentence: 저는 내일 오후에 친구를 만날 거예요.
+  sentenceTranslation: I am going to meet a friend tomorrow afternoon.
+  acceptedAnswers:
+    - 만날 겁니다
+  hint: (am going to meet, polite)
+  reading: mannal geoyeyo
+  grammarTags:
+    - grammar
+- id: korean-a2-227
+  level: A2
+  frequencyRank: 227
+  situation: travel
+  cardType: recognition
+  prompt: 해외
+  answer: overseas
+  explanation: 해외여행 is a trip abroad.
+  lemma: 해외
+  target: 해외
+  sentence: 저는 아직 해외에 못 가 봤어요.
+  sentenceTranslation: I have never been overseas.
+  acceptedAnswers:
+    - abroad
+    - foreign countries
+  reading: haeoe
+  grammarTags:
+    - noun
+- id: korean-a2-228
+  level: A2
+  frequencyRank: 228
+  situation: food-dining
+  cardType: cloze
+  prompt: 시장 생선이 마트보다 더 ___.
+  answer: 신선해요
+  explanation: 싱싱하다 is a common word for fresh fish and vegetables. Dictionary form 신선하다.
+  lemma: 신선하다
+  target: 신선해요
+  sentence: 시장 생선이 마트보다 더 신선해요.
+  sentenceTranslation: Fish at the market is fresher than at the supermarket.
+  acceptedAnswers:
+    - 싱싱해요
+    - 신선합니다
+  hint: (is fresh, polite)
+  reading: sinseonhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-229
+  level: A2
+  frequencyRank: 229
+  situation: daily-routine
+  cardType: production
+  prompt: diary
+  answer: 일기
+  explanation: 일기 예보 is the weather forecast, a different word.
+  lemma: 일기
+  target: 일기
+  sentence: 자기 전에 일기를 써요.
+  sentenceTranslation: I write in my diary before bed.
+  acceptedAnswers:
+    - 다이어리
+  reading: ilgi
+  grammarTags:
+    - noun
+- id: korean-a2-230
+  level: A2
+  frequencyRank: 230
+  situation: greetings
+  cardType: recognition
+  prompt: 사이
+  answer: relationship
+  explanation: Also means the space between two things.
+  lemma: 사이
+  target: 사이
+  sentence: 두 사람은 아주 친한 사이예요.
+  sentenceTranslation: The two of them are very close.
+  acceptedAnswers:
+    - between
+    - gap
+  reading: sai
+  grammarTags:
+    - noun
+- id: korean-a2-231
+  level: A2
+  frequencyRank: 231
+  situation: opinions
+  cardType: cloze
+  prompt: 저는 그때 큰 행복을 ___.
+  answer: 느꼈어요
+  explanation: Takes 을 or 를 with a feeling or sensation. Dictionary form 느끼다.
+  lemma: 느끼다
+  target: 느꼈어요
+  sentence: 저는 그때 큰 행복을 느꼈어요.
+  sentenceTranslation: I felt great happiness at that time.
+  acceptedAnswers:
+    - 느꼈습니다
+  hint: (felt, past, polite)
+  reading: neukkyeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-232
+  level: A2
+  frequencyRank: 232
+  situation: opinions
+  cardType: production
+  prompt: In my opinion
+  answer: 제 생각에는
+  explanation: 생각 means thought.
+  lemma: 제 생각에는
+  target: 제 생각에는
+  sentence: 제 생각에는 이 방법이 더 좋아요.
+  sentenceTranslation: In my opinion, this method is better.
+  acceptedAnswers:
+    - 제 생각엔
+    - 내 생각에는
+    - 내 생각엔
+  reading: je saenggageneun
+  grammarTags:
+    - expression
+- id: korean-a2-233
+  level: A2
+  frequencyRank: 233
+  situation: work-study
+  cardType: recognition
+  prompt: 바로
+  answer: right away
+  explanation: Also means exactly, as in 바로 여기.
+  lemma: 바로
+  target: 바로
+  sentence: 메일을 받으면 바로 답장할게요.
+  sentenceTranslation: I will reply right away when I get the email.
+  acceptedAnswers:
+    - immediately
+    - straight away
+  reading: baro
+  grammarTags:
+    - adverb
+- id: korean-a2-234
+  level: A2
+  frequencyRank: 234
+  situation: connectors
+  cardType: cloze
+  prompt: 저는 여기에서 ___, 천천히 오세요.
+  answer: 기다릴게요
+  explanation: A promise or offer that affects the listener.
+  lemma: -(으)ㄹ게요
+  target: 기다릴게요
+  sentence: 저는 여기에서 기다릴게요, 천천히 오세요.
+  sentenceTranslation: I will wait here, so take your time.
+  acceptedAnswers:
+    - 기다리겠습니다
+  hint: (will wait, polite)
+  reading: gidarilgeyo
+  grammarTags:
+    - grammar
+- id: korean-a2-235
+  level: A2
+  frequencyRank: 235
+  situation: shopping
+  cardType: recognition
+  prompt: 종류
+  answer: kind, type
+  explanation: 두 종류 is two kinds.
+  lemma: 종류
+  target: 종류
+  sentence: 이 가게는 빵 종류가 정말 많아요.
+  sentenceTranslation: This shop has many kinds of bread.
+  acceptedAnswers:
+    - kind
+    - type
+    - sort
+    - variety
+  reading: jongnyu
+  grammarTags:
+    - noun
+- id: korean-a2-236
+  level: A2
+  frequencyRank: 236
+  situation: time-numbers
+  cardType: production
+  prompt: sometimes
+  answer: 가끔
+  explanation: Often comes before the object.
+  lemma: 가끔
+  target: 가끔
+  sentence: 저는 가끔 혼자 영화를 봐요.
+  sentenceTranslation: I sometimes watch movies alone.
+  acceptedAnswers:
+    - 때때로
+    - 종종
+  reading: gakkeum
+  grammarTags:
+    - adverb
+- id: korean-a2-237
+  level: A2
+  frequencyRank: 237
+  situation: travel
+  cardType: cloze
+  prompt: 방학에 유럽에 ___.
+  answer: 가려고 해요
+  explanation: An intention that is not yet fixed.
+  lemma: -(으)려고 하다
+  target: 가려고 해요
+  sentence: 방학에 유럽에 가려고 해요.
+  sentenceTranslation: I am planning to go to Europe during the vacation.
+  acceptedAnswers:
+    - 갈 계획이에요
+    - 가려고 합니다
+  hint: (am planning to go, polite)
+  reading: garyeogo haeyo
+  grammarTags:
+    - grammar
+- id: korean-a2-238
+  level: A2
+  frequencyRank: 238
+  situation: food-dining
+  cardType: recognition
+  prompt: 식사
+  answer: meal
+  explanation: Polite word for eating, more formal than 밥.
+  lemma: 식사
+  target: 식사
+  sentence: 손님, 식사는 맛있게 하셨어요?
+  sentenceTranslation: Did you enjoy your meal, sir?
+  reading: siksa
+  grammarTags:
+    - noun
+- id: korean-a2-239
+  level: A2
+  frequencyRank: 239
+  situation: daily-routine
+  cardType: cloze
+  prompt: 책을 가방 안에 ___.
+  answer: 넣었어요
+  explanation: The opposite is 꺼내다, to take out. Dictionary form 넣다.
+  lemma: 넣다
+  target: 넣었어요
+  sentence: 책을 가방 안에 넣었어요.
+  sentenceTranslation: I put the book in the bag.
+  acceptedAnswers:
+    - 넣었습니다
+  hint: (put in, past, polite)
+  reading: neoeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-240
+  level: A2
+  frequencyRank: 240
+  situation: health-help
+  cardType: production
+  prompt: finger
+  answer: 손가락
+  explanation: 발가락 is a toe.
+  lemma: 손가락
+  target: 손가락
+  sentence: 칼에 손가락을 조금 베었어요.
+  sentenceTranslation: I cut my finger a little on a knife.
+  reading: songarak
+  grammarTags:
+    - noun
+- id: korean-a2-241
+  level: A2
+  frequencyRank: 241
+  situation: greetings
+  cardType: recognition
+  prompt: 혼자
+  answer: alone
+  explanation: 혼밥 is slang for eating alone.
+  lemma: 혼자
+  target: 혼자
+  sentence: 저는 혼자 사는 것이 편해요.
+  sentenceTranslation: Living alone is comfortable for me.
+  acceptedAnswers:
+    - by oneself
+    - by myself
+  reading: honja
+  grammarTags:
+    - adverb
+- id: korean-a2-242
+  level: A2
+  frequencyRank: 242
+  situation: opinions
+  cardType: cloze
+  prompt: 비가 빨리 ___.
+  answer: 그치면 좋겠어요
+  explanation: Stem plus 으면 좋겠다 expresses a wish.
+  lemma: -(으)면 좋겠다
+  target: 그치면 좋겠어요
+  sentence: 비가 빨리 그치면 좋겠어요.
+  sentenceTranslation: I hope the rain stops soon.
+  acceptedAnswers:
+    - 그쳤으면 좋겠어요
+    - 그치면 좋겠습니다
+  hint: (hope it stops, polite)
+  reading: geuchimyeon jokesseoyo
+  grammarTags:
+    - grammar
+- id: korean-a2-243
+  level: A2
+  frequencyRank: 243
+  situation: work-study
+  cardType: recognition
+  prompt: 서류
+  answer: documents
+  explanation: Used for office and official papers.
+  lemma: 서류
+  target: 서류
+  sentence: 이 서류에 사인해 주세요.
+  sentenceTranslation: Please sign this document.
+  acceptedAnswers:
+    - document
+    - paperwork
+    - papers
+  reading: seoryu
+  grammarTags:
+    - noun
+- id: korean-a2-244
+  level: A2
+  frequencyRank: 244
+  situation: shopping
+  cardType: production
+  prompt: password
+  answer: 비밀번호
+  explanation: 비번 is a common short form.
+  lemma: 비밀번호
+  target: 비밀번호
+  sentence: 카드 비밀번호를 눌러 주세요.
+  sentenceTranslation: Please enter your card PIN.
+  acceptedAnswers:
+    - 비번
+    - 패스워드
+  reading: bimilbeonho
+  grammarTags:
+    - noun
+- id: korean-a2-245
+  level: A2
+  frequencyRank: 245
+  situation: daily-routine
+  cardType: cloze
+  prompt: 할머니가 낮에 아기를 ___.
+  answer: 돌보세요
+  explanation: For people and pets. Dictionary form 돌보다.
+  lemma: 돌보다
+  target: 돌보세요
+  sentence: 할머니가 낮에 아기를 돌보세요.
+  sentenceTranslation: My grandmother takes care of the baby during the day.
+  acceptedAnswers:
+    - 봐 주세요
+  hint: (takes care of, honorific, polite)
+  reading: dolboseyo
+  grammarTags:
+    - verb
+- id: korean-a2-246
+  level: A2
+  frequencyRank: 246
+  situation: travel
+  cardType: recognition
+  prompt: 안내
+  answer: guidance
+  explanation: 안내소 is an information desk.
+  lemma: 안내
+  target: 안내
+  sentence: 역 안내 방송을 잘 들으세요.
+  sentenceTranslation: Listen carefully to the station announcements.
+  acceptedAnswers:
+    - information
+  reading: annae
+  grammarTags:
+    - noun
+- id: korean-a2-247
+  level: A2
+  frequencyRank: 247
+  situation: connectors
+  cardType: cloze
+  prompt: 좀 ___ 이 가방을 사고 싶어요.
+  answer: 비싸도
+  explanation: Stem plus 아도 or 어도 means even if.
+  lemma: -아/어도
+  target: 비싸도
+  sentence: 좀 비싸도 이 가방을 사고 싶어요.
+  sentenceTranslation: I want to buy this bag even if it is a bit expensive.
+  acceptedAnswers:
+    - 비싸더라도
+  hint: (even if it is expensive)
+  reading: bissado
+  grammarTags:
+    - grammar
+- id: korean-a2-248
+  level: A2
+  frequencyRank: 248
+  situation: time-numbers
+  cardType: production
+  prompt: usual times
+  answer: 평소
+  explanation: 평소에 works as usually.
+  lemma: 평소
+  target: 평소
+  sentence: 오늘은 평소보다 사람이 많네요.
+  sentenceTranslation: There are more people than usual today.
+  acceptedAnswers:
+    - 보통 때
+    - 평상시
+  hint: (noun, as in than usual)
+  reading: pyeongso
+  grammarTags:
+    - noun
+- id: korean-a2-249
+  level: A2
+  frequencyRank: 249
+  situation: food-dining
+  cardType: recognition
+  prompt: 저어요
+  answer: stir
+  explanation: ㅅ drops before a vowel ending. Dictionary form 젓다.
+  lemma: 젓다
+  target: 저어요
+  sentence: 커피에 설탕을 넣고 잘 저어요.
+  sentenceTranslation: I add sugar to the coffee and stir it well.
+  acceptedAnswers:
+    - to stir
+  reading: jeoeoyo
+  grammarTags:
+    - verb
+- id: korean-a2-250
+  level: A2
+  frequencyRank: 250
+  situation: health-help
+  cardType: cloze
+  prompt: 아기가 밤새 열이 많이 ___.
+  answer: 났어요
+  explanation: Fever, cough, smell and anger all use this verb. Dictionary form 나다.
+  lemma: 나다
+  target: 났어요
+  sentence: 아기가 밤새 열이 많이 났어요.
+  sentenceTranslation: The baby had a high fever all night.
+  acceptedAnswers:
+    - 났습니다
+  hint: (have (a fever), past, polite)
+  reading: nasseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-251
+  level: A2
+  frequencyRank: 251
+  situation: greetings
+  cardType: recognition
+  prompt: 데이트
+  answer: date
+  explanation: Only for romantic meetings.
+  lemma: 데이트
+  target: 데이트
+  sentence: 주말에 여자 친구하고 데이트를 했어요.
+  sentenceTranslation: I went on a date with my girlfriend at the weekend.
+  reading: deiteu
+  grammarTags:
+    - noun
+- id: korean-a2-252
+  level: A2
+  frequencyRank: 252
+  situation: work-study
+  cardType: production
+  prompt: hard, diligently
+  answer: 열심히
+  explanation: 열심히 하세요 is an encouragement to work hard.
+  lemma: 열심히
+  target: 열심히
+  sentence: 저는 한국어를 열심히 공부하고 있어요.
+  sentenceTranslation: I am studying Korean hard.
+  acceptedAnswers:
+    - 부지런히
+  reading: yeolsimhi
+  grammarTags:
+    - adverb
+- id: korean-a2-253
+  level: A2
+  frequencyRank: 253
+  situation: work-study
+  cardType: recognition
+  prompt: 단어
+  answer: word
+  explanation: 단어장 is a vocabulary notebook.
+  lemma: 단어
+  target: 단어
+  sentence: 모르는 단어는 사전에서 찾아요.
+  sentenceTranslation: I look up words I do not know in the dictionary.
+  acceptedAnswers:
+    - vocabulary
+  reading: daneo
+  grammarTags:
+    - noun
+- id: korean-a2-254
+  level: A2
+  frequencyRank: 254
+  situation: shopping
+  cardType: cloze
+  prompt: 가게에서 구두를 ___.
+  answer: 신어 봤어요
+  explanation: For anything worn on the feet. Dictionary form 신다.
+  lemma: 신다
+  target: 신어 봤어요
+  sentence: 가게에서 구두를 신어 봤어요.
+  sentenceTranslation: I tried on dress shoes at the store.
+  acceptedAnswers:
+    - 신어 봤습니다
+  hint: (tried on (shoes), past, polite)
+  reading: sineo bwasseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-255
+  level: A2
+  frequencyRank: 255
+  situation: opinions
+  cardType: recognition
+  prompt: 복잡해요
+  answer: is complicated
+  explanation: Also means crowded. Dictionary form 복잡하다.
+  lemma: 복잡하다
+  target: 복잡해요
+  sentence: 서울 지하철은 처음에 좀 복잡해요.
+  sentenceTranslation: The Seoul subway is a bit complicated at first.
+  acceptedAnswers:
+    - complicated
+    - complex
+    - crowded
+  reading: bokjaphaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-256
+  level: A2
+  frequencyRank: 256
+  situation: travel
+  cardType: production
+  prompt: address
+  answer: 주소
+  explanation: 이메일 주소 is an email address.
+  lemma: 주소
+  target: 주소
+  sentence: 기사님께 주소를 보여 주세요.
+  sentenceTranslation: Show the driver the address.
+  reading: juso
+  grammarTags:
+    - noun
+- id: korean-a2-257
+  level: A2
+  frequencyRank: 257
+  situation: connectors
+  cardType: cloze
+  prompt: 우리는 세 시에 역에서 ___.
+  answer: 만나기로 했어요
+  explanation: Stem plus 기로 하다 is for decisions and plans.
+  lemma: -기로 하다
+  target: 만나기로 했어요
+  sentence: 우리는 세 시에 역에서 만나기로 했어요.
+  sentenceTranslation: We decided to meet at the station at three.
+  acceptedAnswers:
+    - 만나기로 했습니다
+  hint: (decided to meet, polite)
+  reading: mannagiro haesseoyo
+  grammarTags:
+    - grammar
+- id: korean-a2-258
+  level: A2
+  frequencyRank: 258
+  situation: time-numbers
+  cardType: recognition
+  prompt: 드디어
+  answer: finally
+  explanation: For something long awaited.
+  lemma: 드디어
+  target: 드디어
+  sentence: 드디어 시험이 다 끝났어요!
+  sentenceTranslation: The exams are finally over!
+  acceptedAnswers:
+    - at last
+  reading: deudieo
+  grammarTags:
+    - adverb
+- id: korean-a2-259
+  level: A2
+  frequencyRank: 259
+  situation: food-dining
+  cardType: cloze
+  prompt: 국이 다 ___, 다시 데울게요.
+  answer: 식었어요
+  explanation: For hot things that lose their heat. Dictionary form 식다.
+  lemma: 식다
+  target: 식었어요
+  sentence: 국이 다 식었어요, 다시 데울게요.
+  sentenceTranslation: The soup has gone cold, I will heat it again.
+  acceptedAnswers:
+    - 식었습니다
+  hint: (has gone cold, past, polite)
+  reading: sigeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-260
+  level: A2
+  frequencyRank: 260
+  situation: greetings
+  cardType: production
+  prompt: nickname
+  answer: 별명
+  explanation: 별명을 짓다 is to make one up.
+  lemma: 별명
+  target: 별명
+  sentence: 제 어릴 때 별명은 토끼였어요.
+  sentenceTranslation: My childhood nickname was Rabbit.
+  acceptedAnswers:
+    - 닉네임
+    - 애칭
+  reading: byeolmyeong
+  grammarTags:
+    - noun
+- id: korean-a2-261
+  level: A2
+  frequencyRank: 261
+  situation: health-help
+  cardType: recognition
+  prompt: 증상
+  answer: symptom
+  explanation: A question doctors and pharmacists ask.
+  lemma: 증상
+  target: 증상
+  sentence: 지금 어떤 증상이 있으세요?
+  sentenceTranslation: What symptoms do you have now?
+  acceptedAnswers:
+    - symptoms
+  reading: jeungsang
+  grammarTags:
+    - noun
+- id: korean-a2-262
+  level: A2
+  frequencyRank: 262
+  situation: daily-routine
+  cardType: cloze
+  prompt: 버스를 놓쳐서 삼십 분 ___.
+  answer: 늦었어요
+  explanation: 늦게 is the adverb, late. Dictionary form 늦다.
+  lemma: 늦다
+  target: 늦었어요
+  sentence: 버스를 놓쳐서 삼십 분 늦었어요.
+  sentenceTranslation: I missed the bus and was thirty minutes late.
+  acceptedAnswers:
+    - 늦었습니다
+  hint: (was late, past, polite)
+  reading: neujeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-263
+  level: A2
+  frequencyRank: 263
+  situation: work-study
+  cardType: recognition
+  prompt: 사장님
+  answer: boss
+  explanation: Also used to address any shop or restaurant owner.
+  lemma: 사장님
+  target: 사장님
+  sentence: 사장님은 지금 회의 중이세요.
+  sentenceTranslation: The boss is in a meeting now.
+  acceptedAnswers:
+    - company president
+    - CEO
+    - owner
+  reading: sajangnim
+  grammarTags:
+    - noun
+- id: korean-a2-264
+  level: A2
+  frequencyRank: 264
+  situation: opinions
+  cardType: production
+  prompt: fun
+  answer: 재미
+  explanation: 재미로 means for fun.
+  lemma: 재미
+  target: 재미
+  sentence: 요즘 요리하는 재미를 알게 됐어요.
+  sentenceTranslation: I have discovered the fun of cooking lately.
+  acceptedAnswers:
+    - 즐거움
+  hint: (noun)
+  reading: jaemi
+  grammarTags:
+    - noun
+- id: korean-a2-265
+  level: A2
+  frequencyRank: 265
+  situation: shopping
+  cardType: cloze
+  prompt: 이거 선물이니까 예쁘게 ___ 주세요.
+  answer: 포장해
+  explanation: In restaurants it means takeout. Dictionary form 포장하다.
+  lemma: 포장하다
+  target: 포장해
+  sentence: 이거 선물이니까 예쁘게 포장해 주세요.
+  sentenceTranslation: This is a gift, so please wrap it nicely.
+  acceptedAnswers:
+    - 싸
+  hint: (wrap / pack to go)
+  reading: pojanghae
+  grammarTags:
+    - verb
+- id: korean-a2-266
+  level: A2
+  frequencyRank: 266
+  situation: travel
+  cardType: recognition
+  prompt: 편도
+  answer: one-way
+  explanation: 왕복 is round trip.
+  lemma: 편도
+  target: 편도
+  sentence: 부산까지 편도 표 한 장 주세요.
+  sentenceTranslation: A one-way ticket to Busan, please.
+  acceptedAnswers:
+    - one way
+  reading: pyeondo
+  grammarTags:
+    - noun
+- id: korean-a2-267
+  level: A2
+  frequencyRank: 267
+  situation: connectors
+  cardType: cloze
+  prompt: 저는 운전하는 것보다 ___ 더 좋아요.
+  answer: 걷는 게
+  explanation: 는 것 turns a verb into a noun. 게 is short for 것이.
+  lemma: -는 게
+  target: 걷는 게
+  sentence: 저는 운전하는 것보다 걷는 게 더 좋아요.
+  sentenceTranslation: I like walking more than driving.
+  acceptedAnswers:
+    - 걷는 것이
+  hint: (walking (as a thing))
+  reading: geonneun ge
+  grammarTags:
+    - grammar
+- id: korean-a2-268
+  level: A2
+  frequencyRank: 268
+  situation: time-numbers
+  cardType: production
+  prompt: at the same time
+  answer: 동시에
+  explanation: 동시 is the noun and 통역 follows it for simultaneous interpreting.
+  lemma: 동시에
+  target: 동시에
+  sentence: 두 사람이 동시에 대답했어요.
+  sentenceTranslation: The two people answered at the same time.
+  acceptedAnswers:
+    - 한꺼번에
+  reading: dongsie
+  grammarTags:
+    - adverb
+- id: korean-a2-269
+  level: A2
+  frequencyRank: 269
+  situation: food-dining
+  cardType: recognition
+  prompt: 간식
+  answer: snack
+  explanation: 야식 is a late night snack.
+  lemma: 간식
+  target: 간식
+  sentence: 오후에는 간식으로 과일을 먹어요.
+  sentenceTranslation: I eat fruit as a snack in the afternoon.
+  acceptedAnswers:
+    - snacks
+  reading: gansik
+  grammarTags:
+    - noun
+- id: korean-a2-270
+  level: A2
+  frequencyRank: 270
+  situation: greetings
+  cardType: cloze
+  prompt: 선생님, 결혼 정말 ___!
+  answer: 축하드려요
+  explanation: 드리다 makes it humble toward the listener. Dictionary form 축하드리다.
+  lemma: 축하드리다
+  target: 축하드려요
+  sentence: 선생님, 결혼 정말 축하드려요!
+  sentenceTranslation: Congratulations on your wedding, teacher!
+  acceptedAnswers:
+    - 축하합니다
+    - 축하해요
+    - 축하드립니다
+  hint: (congratulate (humble), to an elder, polite)
+  reading: chukhadeuryeoyo
+  grammarTags:
+    - verb
+- id: korean-a2-271
+  level: A2
+  frequencyRank: 271
+  situation: daily-routine
+  cardType: recognition
+  prompt: 나가요
+  answer: go out
+  explanation: 나오다 is to come out. Dictionary form 나가다.
+  lemma: 나가다
+  target: 나가요
+  sentence: 저는 보통 아침 여덟 시에 나가요.
+  sentenceTranslation: I usually go out at eight in the morning.
+  acceptedAnswers:
+    - leave
+    - to go out
+  reading: nagayo
+  grammarTags:
+    - verb
+- id: korean-a2-272
+  level: A2
+  frequencyRank: 272
+  situation: health-help
+  cardType: production
+  prompt: wound
+  answer: 상처
+  explanation: Also used for emotional hurt.
+  lemma: 상처
+  target: 상처
+  sentence: 넘어져서 무릎에 상처가 났어요.
+  sentenceTranslation: I fell and got a wound on my knee.
+  acceptedAnswers:
+    - 부상
+  reading: sangcheo
+  grammarTags:
+    - noun
+- id: korean-a2-273
+  level: A2
+  frequencyRank: 273
+  situation: shopping
+  cardType: recognition
+  prompt: 계산대
+  answer: checkout counter
+  explanation: 계산 is paying or calculating.
+  lemma: 계산대
+  target: 계산대
+  sentence: 계산대는 일 층에 있습니다.
+  sentenceTranslation: The checkout counter is on the first floor.
+  acceptedAnswers:
+    - cash register
+    - checkout
+    - register
+  reading: gyesandae
+  grammarTags:
+    - noun
+- id: korean-a2-274
+  level: A2
+  frequencyRank: 274
+  situation: work-study
+  cardType: cloze
+  prompt: 이 단어는 뉴스에서 자주 ___.
+  answer: 쓰여요
+  explanation: Passive form of 쓰다. Dictionary form 쓰이다.
+  lemma: 쓰이다
+  target: 쓰여요
+  sentence: 이 단어는 뉴스에서 자주 쓰여요.
+  sentenceTranslation: This word is often used in the news.
+  acceptedAnswers:
+    - 사용돼요
+    - 쓰입니다
+  hint: (is used, polite)
+  reading: sseuyeoyo
+  grammarTags:
+    - verb
+- id: korean-a2-275
+  level: A2
+  frequencyRank: 275
+  situation: connectors
+  cardType: recognition
+  prompt: 아마
+  answer: probably
+  explanation: Pairs with ㄹ 거예요 for a guess.
+  lemma: 아마
+  target: 아마
+  sentence: 아마 내일은 비가 올 거예요.
+  sentenceTranslation: It will probably rain tomorrow.
+  acceptedAnswers:
+    - maybe
+    - perhaps
+  reading: ama
+  grammarTags:
+    - adverb
+- id: korean-a2-276
+  level: A2
+  frequencyRank: 276
+  situation: travel
+  cardType: production
+  prompt: beach
+  answer: 바닷가
+  explanation: 바다 plus 가, the edge of something.
+  lemma: 바닷가
+  target: 바닷가
+  sentence: 우리는 아침에 바닷가에서 산책했어요.
+  sentenceTranslation: We took a walk on the beach in the morning.
+  acceptedAnswers:
+    - 해변
+    - 해수욕장
+  reading: badatga
+  grammarTags:
+    - noun
+- id: korean-a2-277
+  level: A2
+  frequencyRank: 277
+  situation: food-dining
+  cardType: cloze
+  prompt: 운동해서 목이 너무 ___.
+  answer: 말라요
+  explanation: 목이 마르다 is literally the throat is dry.
+  lemma: 마르다
+  target: 말라요
+  sentence: 운동해서 목이 너무 말라요.
+  sentenceTranslation: I am so thirsty from exercising.
+  acceptedAnswers:
+    - 마릅니다
+  hint: (am thirsty, with 목이, polite)
+  reading: mallayo
+  grammarTags:
+    - verb
+- id: korean-a2-278
+  level: A2
+  frequencyRank: 278
+  situation: time-numbers
+  cardType: recognition
+  prompt: 오래
+  answer: for a long time
+  explanation: 오래된 means old, for things.
+  lemma: 오래
+  target: 오래
+  sentence: 친구하고 전화로 오래 이야기했어요.
+  sentenceTranslation: I talked with my friend on the phone for a long time.
+  acceptedAnswers:
+    - long
+    - a long time
+  reading: orae
+  grammarTags:
+    - adverb
+- id: korean-a2-279
+  level: A2
+  frequencyRank: 279
+  situation: opinions
+  cardType: cloze
+  prompt: 이 강아지는 정말 작고 ___.
+  answer: 귀여워요
+  explanation: ㅂ changes to 우 before a vowel ending. Dictionary form 귀엽다.
+  lemma: 귀엽다
+  target: 귀여워요
+  sentence: 이 강아지는 정말 작고 귀여워요.
+  sentenceTranslation: This puppy is really small and cute.
+  acceptedAnswers:
+    - 귀엽습니다
+  hint: (is cute, polite)
+  reading: gwiyeowoyo
+  grammarTags:
+    - adjective
+- id: korean-a2-280
+  level: A2
+  frequencyRank: 280
+  situation: daily-routine
+  cardType: production
+  prompt: wash one's hair
+  answer: 머리를 감아요
+  explanation: 감다 is used only for hair. The body uses 씻다. Dictionary form 머리를 감다.
+  lemma: 머리를 감다
+  target: 머리를 감아요
+  sentence: 저는 아침마다 머리를 감아요.
+  sentenceTranslation: I wash my hair every morning.
+  acceptedAnswers:
+    - 머리 감아요
+    - 머리를 감습니다
+  hint: (present tense, polite)
+  reading: meorireul gamayo
+  grammarTags:
+    - verb
+- id: korean-a2-281
+  level: A2
+  frequencyRank: 281
+  situation: greetings
+  cardType: recognition
+  prompt: 사랑해요
+  answer: love
+  explanation: Used more sparingly than the English word. Dictionary form 사랑하다.
+  lemma: 사랑하다
+  target: 사랑해요
+  sentence: 저는 우리 가족을 정말 사랑해요.
+  sentenceTranslation: I really love my family.
+  acceptedAnswers:
+    - to love
+    - I love you
+  reading: saranghaeyo
+  grammarTags:
+    - verb
+- id: korean-a2-282
+  level: A2
+  frequencyRank: 282
+  situation: health-help
+  cardType: cloze
+  prompt: 저는 다른 사람보다 혈압이 ___.
+  answer: 낮아요
+  explanation: The opposite is 높다. Do not confuse it with 낫다. Dictionary form 낮다.
+  lemma: 낮다
+  target: 낮아요
+  sentence: 저는 다른 사람보다 혈압이 낮아요.
+  sentenceTranslation: My blood pressure is lower than other people's.
+  acceptedAnswers:
+    - 낮습니다
+  hint: (is low, polite)
+  reading: najayo
+  grammarTags:
+    - adjective
+- id: korean-a2-283
+  level: A2
+  frequencyRank: 283
+  situation: work-study
+  cardType: recognition
+  prompt: 성적
+  answer: grades
+  explanation: 성적표 is a report card.
+  lemma: 성적
+  target: 성적
+  sentence: 이번 학기 성적이 많이 올랐어요.
+  sentenceTranslation: My grades went up a lot this semester.
+  acceptedAnswers:
+    - grade
+    - academic results
+  reading: seongjeok
+  grammarTags:
+    - noun
+- id: korean-a2-284
+  level: A2
+  frequencyRank: 284
+  situation: shopping
+  cardType: production
+  prompt: coin
+  answer: 동전
+  explanation: 지폐 is a banknote.
+  lemma: 동전
+  target: 동전
+  sentence: 동전이 없어서 자판기를 못 써요.
+  sentenceTranslation: I have no coins, so I cannot use the vending machine.
+  reading: dongjeon
+  grammarTags:
+    - noun
+- id: korean-a2-285
+  level: A2
+  frequencyRank: 285
+  situation: travel
+  cardType: cloze
+  prompt: 저 신호등에서 왼쪽으로 ___.
+  answer: 도세요
+  explanation: ㄹ drops before 세요. Dictionary form 돌다.
+  lemma: 돌다
+  target: 도세요
+  sentence: 저 신호등에서 왼쪽으로 도세요.
+  sentenceTranslation: Turn left at that traffic light.
+  acceptedAnswers:
+    - 가세요
+  hint: (turn, request, polite)
+  reading: doseyo
+  grammarTags:
+    - verb
+- id: korean-a2-286
+  level: A2
+  frequencyRank: 286
+  situation: time-numbers
+  cardType: recognition
+  prompt: 곧
+  answer: soon
+  explanation: A little more formal than 금방.
+  lemma: 곧
+  target: 곧
+  sentence: 영화가 곧 시작할 거예요.
+  sentenceTranslation: The movie will start soon.
+  acceptedAnswers:
+    - shortly
+    - before long
+  reading: got
+  grammarTags:
+    - adverb
+- id: korean-a2-287
+  level: A2
+  frequencyRank: 287
+  situation: connectors
+  cardType: cloze
+  prompt: 디자인은 ___ 값이 비싸요.
+  answer: 예쁜데
+  explanation: Adjectives take ㄴ데 or 은데. Verbs take 는데.
+  lemma: -(으)ㄴ데
+  target: 예쁜데
+  sentence: 디자인은 예쁜데 값이 비싸요.
+  sentenceTranslation: The design is pretty, but the price is high.
+  acceptedAnswers:
+    - 예쁘지만
+  hint: (is pretty but)
+  reading: yeppeunde
+  grammarTags:
+    - grammar
+- id: korean-a2-288
+  level: A2
+  frequencyRank: 288
+  situation: food-dining
+  cardType: production
+  prompt: spoon
+  answer: 숟가락
+  explanation: Koreans eat rice with it as well.
+  lemma: 숟가락
+  target: 숟가락
+  sentence: 한국에서도 국은 숟가락으로 먹어요.
+  sentenceTranslation: In Korea too, you eat soup with a spoon.
+  acceptedAnswers:
+    - 수저
+  reading: sutgarak
+  grammarTags:
+    - noun
+- id: korean-a2-289
+  level: A2
+  frequencyRank: 289
+  situation: daily-routine
+  cardType: recognition
+  prompt: 평범해요
+  answer: is ordinary
+  explanation: 평범한 사람 is an ordinary person. Dictionary form 평범하다.
+  lemma: 평범하다
+  target: 평범해요
+  sentence: 제 하루는 아주 평범해요.
+  sentenceTranslation: My day is very ordinary.
+  acceptedAnswers:
+    - ordinary
+    - normal
+    - plain
+  reading: pyeongbeomhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-290
+  level: A2
+  frequencyRank: 290
+  situation: greetings
+  cardType: cloze
+  prompt: 할머니, 여기에 ___, 자리 있어요.
+  answer: 앉으세요
+  explanation: Polite request with respect built in.
+  lemma: -(으)세요
+  target: 앉으세요
+  sentence: 할머니, 여기에 앉으세요, 자리 있어요.
+  sentenceTranslation: Please sit here, ma'am, there is a seat.
+  acceptedAnswers:
+    - 앉으십시오
+  hint: (please sit, polite)
+  reading: anjeuseyo
+  grammarTags:
+    - grammar
+- id: korean-a2-291
+  level: A2
+  frequencyRank: 291
+  situation: health-help
+  cardType: recognition
+  prompt: 병문안
+  answer: visit to a sick person
+  explanation: 입원하다 is to be hospitalized.
+  lemma: 병문안
+  target: 병문안
+  sentence: 친구가 입원해서 병문안을 갔어요.
+  sentenceTranslation: My friend was in the hospital, so I went to visit.
+  acceptedAnswers:
+    - hospital visit
+  reading: byeongmunan
+  grammarTags:
+    - noun
+- id: korean-a2-292
+  level: A2
+  frequencyRank: 292
+  situation: work-study
+  cardType: production
+  prompt: eraser
+  answer: 지우개
+  explanation: 지우다 is to erase.
+  lemma: 지우개
+  target: 지우개
+  sentence: 지우개 좀 빌려줄 수 있어요?
+  sentenceTranslation: Can you lend me an eraser?
+  reading: jiugae
+  grammarTags:
+    - noun
+- id: korean-a2-293
+  level: A2
+  frequencyRank: 293
+  situation: travel
+  cardType: recognition
+  prompt: 여행사
+  answer: travel agency
+  explanation: 사 here means company.
+  lemma: 여행사
+  target: 여행사
+  sentence: 여행사에서 비행기 표를 샀어요.
+  sentenceTranslation: I bought a plane ticket at a travel agency.
+  acceptedAnswers:
+    - travel agent
+  reading: yeohaengsa
+  grammarTags:
+    - noun
+- id: korean-a2-294
+  level: A2
+  frequencyRank: 294
+  situation: shopping
+  cardType: cloze
+  prompt: 이 색이 제일 마음에 ___.
+  answer: 들어요
+  explanation: 마음에 들다 is a set phrase, literally to enter the heart.
+  lemma: 들다
+  target: 들어요
+  sentence: 이 색이 제일 마음에 들어요.
+  sentenceTranslation: I like this color the most.
+  acceptedAnswers:
+    - 듭니다
+  hint: (like (to one's taste), with 마음에, polite)
+  reading: deureoyo
+  grammarTags:
+    - verb
+- id: korean-a2-295
+  level: A2
+  frequencyRank: 295
+  situation: opinions
+  cardType: recognition
+  prompt: 지루했어요
+  answer: was boring
+  explanation: For slow and dull things. Dictionary form 지루하다.
+  lemma: 지루하다
+  target: 지루했어요
+  sentence: 강의가 길어서 좀 지루했어요.
+  sentenceTranslation: The lecture was long, so it was a bit boring.
+  acceptedAnswers: ["was bored", "I was bored", "it was boring", "was tedious"]
+  reading: jiruhaesseoyo
+  grammarTags:
+    - adjective
+- id: korean-a2-296
+  level: A2
+  frequencyRank: 296
+  situation: connectors
+  cardType: production
+  prompt: still, not yet
+  answer: 아직
+  explanation: With a negative it means yet.
+  lemma: 아직
+  target: 아직
+  sentence: 저는 아직 저녁을 안 먹었어요.
+  sentenceTranslation: I have not had dinner yet.
+  acceptedAnswers:
+    - 아직도
+    - 여전히
+  reading: ajik
+  grammarTags:
+    - adverb
+- id: korean-a2-297
+  level: A2
+  frequencyRank: 297
+  situation: daily-routine
+  cardType: cloze
+  prompt: 들어올 때 신발을 ___.
+  answer: 벗으세요
+  explanation: For clothes, shoes, hats and glasses. Dictionary form 벗다.
+  lemma: 벗다
+  target: 벗으세요
+  sentence: 들어올 때 신발을 벗으세요.
+  sentenceTranslation: Take off your shoes when you come in.
+  hint: (take off, request, polite)
+  reading: beoseuseyo
+  grammarTags:
+    - verb
+- id: korean-a2-298
+  level: A2
+  frequencyRank: 298
+  situation: time-numbers
+  cardType: recognition
+  prompt: 지난달
+  answer: last month
+  explanation: 지난주 is last week.
+  lemma: 지난달
+  target: 지난달
+  sentence: 저는 지난달에 한국에 왔어요.
+  sentenceTranslation: I came to Korea last month.
+  reading: jinandal
+  grammarTags:
+    - noun
+- id: korean-a2-299
+  level: A2
+  frequencyRank: 299
+  situation: food-dining
+  cardType: cloze
+  prompt: 할머니는 아침에 죽을 ___.
+  answer: 드세요
+  explanation: Respectful form of both 먹다 and 마시다. Dictionary form 드시다.
+  lemma: 드시다
+  target: 드세요
+  sentence: 할머니는 아침에 죽을 드세요.
+  sentenceTranslation: My grandmother eats rice porridge in the morning.
+  acceptedAnswers:
+    - 잡수세요
+  hint: (eat (honorific), polite)
+  reading: deuseyo
+  grammarTags:
+    - verb
+- id: korean-a2-300
+  level: A2
+  frequencyRank: 300
+  situation: greetings
+  cardType: production
+  prompt: Good work today
+  answer: 수고하셨습니다
+  explanation: Said to coworkers when work ends. Avoid it with your superiors.
+  lemma: 수고하셨습니다
+  target: 수고하셨습니다
+  acceptedAnswers:
+    - 수고하셨어요
+    - 고생하셨습니다
+    - 고생하셨어요
+  hint: (polite, at the end of work)
+  reading: sugohasyeotseumnida
+  grammarTags:
+    - expression
+- id: korean-a2-301
+  level: A2
+  frequencyRank: 301
+  situation: health-help
+  cardType: recognition
+  prompt: 구급차
+  answer: ambulance
+  explanation: Dial 119 in Korea.
+  lemma: 구급차
+  target: 구급차
+  sentence: 빨리 구급차를 불러 주세요.
+  sentenceTranslation: Please call an ambulance quickly.
+  reading: gugeupcha
+  grammarTags:
+    - noun
+- id: korean-a2-302
+  level: A2
+  frequencyRank: 302
+  situation: work-study
+  cardType: cloze
+  prompt: 도서관에서 소설책을 세 권 ___.
+  answer: 빌렸어요
+  explanation: 빌려주다 is to lend. Dictionary form 빌리다.
+  lemma: 빌리다
+  target: 빌렸어요
+  sentence: 도서관에서 소설책을 세 권 빌렸어요.
+  sentenceTranslation: I borrowed three novels from the library.
+  acceptedAnswers:
+    - 대출했어요
+    - 빌렸습니다
+  hint: (borrowed, past, polite)
+  reading: billyeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-303
+  level: A2
+  frequencyRank: 303
+  situation: travel
+  cardType: recognition
+  prompt: 좌석
+  answer: seat
+  explanation: Formal word for a seat on transport or in a theater.
+  lemma: 좌석
+  target: 좌석
+  sentence: 가능하면 창가 좌석으로 부탁드립니다.
+  sentenceTranslation: A window seat, please, if possible.
+  acceptedAnswers:
+    - seats
+  reading: jwaseok
+  grammarTags:
+    - noun
+- id: korean-a2-304
+  level: A2
+  frequencyRank: 304
+  situation: daily-routine
+  cardType: production
+  prompt: bath
+  answer: 목욕
+  explanation: 목욕탕 is a public bathhouse.
+  lemma: 목욕
+  target: 목욕
+  sentence: 아기가 저녁마다 목욕을 해요.
+  sentenceTranslation: The baby has a bath every evening.
+  reading: mogyok
+  grammarTags:
+    - noun
+- id: korean-a2-305
+  level: A2
+  frequencyRank: 305
+  situation: connectors
+  cardType: cloze
+  prompt: 엄마가 해 준 음식을 ___ 먹었어요.
+  answer: 맛있게
+  explanation: Adjective stem plus 게 makes an adverb.
+  lemma: -게
+  target: 맛있게
+  sentence: 엄마가 해 준 음식을 맛있게 먹었어요.
+  sentenceTranslation: I enjoyed the food my mom made.
+  hint: (deliciously, adverb form)
+  reading: masitge
+  grammarTags:
+    - grammar
+- id: korean-a2-306
+  level: A2
+  frequencyRank: 306
+  situation: shopping
+  cardType: recognition
+  prompt: 무료
+  answer: free of charge
+  explanation: 공짜 is the casual word.
+  lemma: 무료
+  target: 무료
+  sentence: 이 박물관은 입장이 무료예요.
+  sentenceTranslation: Entry to this museum is free.
+  acceptedAnswers:
+    - free
+    - for free
+  reading: muryo
+  grammarTags:
+    - noun
+- id: korean-a2-307
+  level: A2
+  frequencyRank: 307
+  situation: time-numbers
+  cardType: cloze
+  prompt: 벌써 일주일이 ___, 시간이 빨라요.
+  answer: 지났어요
+  explanation: For time or a place that goes by. Dictionary form 지나다.
+  lemma: 지나다
+  target: 지났어요
+  sentence: 벌써 일주일이 지났어요, 시간이 빨라요.
+  sentenceTranslation: A week has already passed, time flies.
+  acceptedAnswers:
+    - 흘렀어요
+    - 지났습니다
+  hint: (has passed, past, polite)
+  reading: jinasseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-308
+  level: A2
+  frequencyRank: 308
+  situation: opinions
+  cardType: production
+  prompt: the best
+  answer: 최고
+  explanation: Koreans often say it with a thumbs up.
+  lemma: 최고
+  target: 최고
+  sentence: 우리 엄마 음식이 최고예요.
+  sentenceTranslation: My mom's food is the best.
+  acceptedAnswers:
+    - 제일
+    - 으뜸
+  hint: (noun, one word)
+  reading: choego
+  grammarTags:
+    - noun
+- id: korean-a2-309
+  level: A2
+  frequencyRank: 309
+  situation: food-dining
+  cardType: recognition
+  prompt: 냉면
+  answer: cold noodles
+  explanation: Served in icy broth or with a spicy sauce.
+  lemma: 냉면
+  target: 냉면
+  sentence: 여름에는 시원한 냉면이 인기예요.
+  sentenceTranslation: Cold noodles are popular in summer.
+  acceptedAnswers:
+    - cold buckwheat noodles
+    - naengmyeon
+  reading: naengmyeon
+  grammarTags:
+    - noun
+- id: korean-a2-310
+  level: A2
+  frequencyRank: 310
+  situation: work-study
+  cardType: cloze
+  prompt: 저는 요즘 면접을 ___ 있어요.
+  answer: 준비하고
+  explanation: 준비 is preparation. Dictionary form 준비하다.
+  lemma: 준비하다
+  target: 준비하고
+  sentence: 저는 요즘 면접을 준비하고 있어요.
+  sentenceTranslation: I am preparing for a job interview these days.
+  hint: (am preparing)
+  reading: junbihago
+  grammarTags:
+    - verb
+- id: korean-a2-311
+  level: A2
+  frequencyRank: 311
+  situation: greetings
+  cardType: recognition
+  prompt: 파티
+  answer: party
+  explanation: 생일 파티 is the most common kind.
+  lemma: 파티
+  target: 파티
+  sentence: 친구 집에서 작은 파티를 했어요.
+  sentenceTranslation: We had a small party at a friend's place.
+  reading: pati
+  grammarTags:
+    - noun
+- id: korean-a2-312
+  level: A2
+  frequencyRank: 312
+  situation: health-help
+  cardType: production
+  prompt: lower back / waist
+  answer: 허리
+  explanation: 등 is the upper back.
+  lemma: 허리
+  target: 허리
+  sentence: 오래 앉아 있어서 허리가 아파요.
+  sentenceTranslation: My lower back hurts from sitting for a long time.
+  reading: heori
+  grammarTags:
+    - noun
+- id: korean-a2-313
+  level: A2
+  frequencyRank: 313
+  situation: daily-routine
+  cardType: recognition
+  prompt: 햇빛
+  answer: sunlight
+  explanation: 햇볕 is the warmth of the sun.
+  lemma: 햇빛
+  target: 햇빛
+  sentence: 햇빛이 강하니까 모자를 쓰세요.
+  sentenceTranslation: The sunlight is strong, so wear a hat.
+  acceptedAnswers:
+    - sunshine
+    - sun
+  reading: haetbit
+  grammarTags:
+    - noun
+- id: korean-a2-314
+  level: A2
+  frequencyRank: 314
+  situation: travel
+  cardType: cloze
+  prompt: 늦게 일어나서 기차를 ___.
+  answer: 놓쳤어요
+  explanation: For transport, chances and calls. Dictionary form 놓치다.
+  lemma: 놓치다
+  target: 놓쳤어요
+  sentence: 늦게 일어나서 기차를 놓쳤어요.
+  sentenceTranslation: I got up late and missed the train.
+  acceptedAnswers:
+    - 놓쳤습니다
+  hint: (missed, past, polite)
+  reading: nochyeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-315
+  level: A2
+  frequencyRank: 315
+  situation: connectors
+  cardType: recognition
+  prompt: 이랑
+  answer: and, with
+  explanation: The most casual of 하고, 와 and this one.
+  lemma: -(이)랑
+  target: 이랑
+  sentence: 동생이랑 같이 게임을 했어요.
+  sentenceTranslation: I played games with my younger sibling.
+  acceptedAnswers:
+    - with
+    - and
+  hint: (particle in casual speech)
+  reading: irang
+  grammarTags:
+    - particle
+- id: korean-a2-316
+  level: A2
+  frequencyRank: 316
+  situation: time-numbers
+  cardType: production
+  prompt: next week
+  answer: 다음 주
+  explanation: 지난주 is last week and 이번 주 this week.
+  lemma: 다음 주
+  target: 다음 주
+  sentence: 다음 주에 한국으로 돌아가요.
+  sentenceTranslation: I go back to Korea next week.
+  acceptedAnswers:
+    - 다음주
+    - 내주
+  reading: daeum ju
+  grammarTags:
+    - noun
+- id: korean-a2-317
+  level: A2
+  frequencyRank: 317
+  situation: opinions
+  cardType: cloze
+  prompt: 마술이 너무 ___, 어떻게 했어요?
+  answer: 신기해요
+  explanation: For things that make you curious and surprised. Dictionary form 신기하다.
+  lemma: 신기하다
+  target: 신기해요
+  sentence: 마술이 너무 신기해요, 어떻게 했어요?
+  sentenceTranslation: The magic trick is so amazing, how did you do it?
+  acceptedAnswers:
+    - 놀라워요
+  hint: (is amazing, polite)
+  reading: singihaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-318
+  level: A2
+  frequencyRank: 318
+  situation: work-study
+  cardType: recognition
+  prompt: 방법
+  answer: method
+  explanation: Verb stem plus 는 방법 means how to do.
+  lemma: 방법
+  target: 방법
+  sentence: 더 쉬운 방법을 알려 주세요.
+  sentenceTranslation: Please tell me an easier method.
+  acceptedAnswers:
+    - way
+  reading: bangbeop
+  grammarTags:
+    - noun
+- id: korean-a2-319
+  level: A2
+  frequencyRank: 319
+  situation: shopping
+  cardType: cloze
+  prompt: 가게 전화번호가 지난주에 ___.
+  answer: 바뀌었어요
+  explanation: It changes by itself. 바꾸다 is to change something. Dictionary form 바뀌다.
+  lemma: 바뀌다
+  target: 바뀌었어요
+  sentence: 가게 전화번호가 지난주에 바뀌었어요.
+  sentenceTranslation: The shop's phone number was changed last week.
+  acceptedAnswers:
+    - 변경됐어요
+    - 바뀌었습니다
+  hint: (was changed, past, polite)
+  reading: bakkwieosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-320
+  level: A2
+  frequencyRank: 320
+  situation: food-dining
+  cardType: production
+  prompt: chef
+  answer: 요리사
+  explanation: 셰프 is common for restaurant chefs.
+  lemma: 요리사
+  target: 요리사
+  sentence: 제 꿈은 유명한 요리사가 되는 거예요.
+  sentenceTranslation: My dream is to become a famous chef.
+  acceptedAnswers:
+    - 셰프
+    - 주방장
+  reading: yorisa
+  grammarTags:
+    - noun
+- id: korean-a2-321
+  level: A2
+  frequencyRank: 321
+  situation: greetings
+  cardType: recognition
+  prompt: 서로
+  answer: each other
+  explanation: Can also act as a noun, as in 서로를.
+  lemma: 서로
+  target: 서로
+  sentence: 우리는 서로 많이 도와줘요.
+  sentenceTranslation: We help each other a lot.
+  acceptedAnswers:
+    - one another
+  reading: seoro
+  grammarTags:
+    - adverb
+- id: korean-a2-322
+  level: A2
+  frequencyRank: 322
+  situation: health-help
+  cardType: cloze
+  prompt: 저 감기에 ___.
+  answer: 걸린 것 같아요
+  explanation: Past modifier plus 것 같다 is a guess about something done.
+  lemma: -(으)ㄴ 것 같다
+  target: 걸린 것 같아요
+  sentence: 저 감기에 걸린 것 같아요.
+  sentenceTranslation: I think I have caught a cold.
+  acceptedAnswers:
+    - 걸린 것 같습니다
+  hint: (seem to have caught, polite)
+  reading: geollin geot gatayo
+  grammarTags:
+    - grammar
+- id: korean-a2-323
+  level: A2
+  frequencyRank: 323
+  situation: daily-routine
+  cardType: recognition
+  prompt: 주로
+  answer: mainly
+  explanation: Good for describing routines.
+  lemma: 주로
+  target: 주로
+  sentence: 저는 주말에 주로 집에서 쉬어요.
+  sentenceTranslation: I mainly rest at home on weekends.
+  acceptedAnswers:
+    - mostly
+    - usually
+  reading: juro
+  grammarTags:
+    - adverb
+- id: korean-a2-324
+  level: A2
+  frequencyRank: 324
+  situation: travel
+  cardType: production
+  prompt: by the window
+  answer: 창가
+  explanation: 통로 is the aisle.
+  lemma: 창가
+  target: 창가
+  sentence: 창가 자리로 하나 주세요.
+  sentenceTranslation: One seat by the window, please.
+  acceptedAnswers:
+    - 창문 옆
+    - 창 쪽
+  hint: (seat position)
+  reading: changga
+  grammarTags:
+    - noun
+- id: korean-a2-325
+  level: A2
+  frequencyRank: 325
+  situation: work-study
+  cardType: cloze
+  prompt: 형이 지난달에 회사를 ___.
+  answer: 그만뒀어요
+  explanation: For jobs, school and habits. Dictionary form 그만두다.
+  lemma: 그만두다
+  target: 그만뒀어요
+  sentence: 형이 지난달에 회사를 그만뒀어요.
+  sentenceTranslation: My older brother quit his job last month.
+  acceptedAnswers:
+    - 그만두었어요
+    - 관뒀어요
+    - 그만뒀습니다
+  hint: (quit, past, polite)
+  reading: geumandwosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-326
+  level: A2
+  frequencyRank: 326
+  situation: time-numbers
+  cardType: recognition
+  prompt: 순간
+  answer: moment
+  explanation: 순간적으로 means instantly.
+  lemma: 순간
+  target: 순간
+  sentence: 그 순간 전화가 울렸어요.
+  sentenceTranslation: At that moment the phone rang.
+  acceptedAnswers:
+    - instant
+  reading: sungan
+  grammarTags:
+    - noun
+- id: korean-a2-327
+  level: A2
+  frequencyRank: 327
+  situation: connectors
+  cardType: cloze
+  prompt: 집에 ___ 친구를 만났어요.
+  answer: 가다가
+  explanation: One action is interrupted by another.
+  lemma: -다가
+  target: 가다가
+  sentence: 집에 가다가 친구를 만났어요.
+  sentenceTranslation: I ran into a friend on my way home.
+  acceptedAnswers:
+    - 가는 길에
+  hint: (while going (interrupted))
+  reading: gadaga
+  grammarTags:
+    - grammar
+- id: korean-a2-328
+  level: A2
+  frequencyRank: 328
+  situation: shopping
+  cardType: production
+  prompt: merchandise
+  answer: 상품
+  explanation: The neutral word used in shops and online stores.
+  lemma: 상품
+  target: 상품
+  sentence: 이 상품은 오늘만 할인해요.
+  sentenceTranslation: This product is discounted only today.
+  acceptedAnswers:
+    - 제품
+    - 물건
+    - 물품
+  hint: (item for sale)
+  reading: sangpum
+  grammarTags:
+    - noun
+- id: korean-a2-329
+  level: A2
+  frequencyRank: 329
+  situation: opinions
+  cardType: recognition
+  prompt: 아름다워요
+  answer: is beautiful
+  explanation: More poetic than 예쁘다. Dictionary form 아름답다.
+  lemma: 아름답다
+  target: 아름다워요
+  sentence: 가을 산은 정말 아름다워요.
+  sentenceTranslation: The mountains in autumn are really beautiful.
+  acceptedAnswers:
+    - beautiful
+  reading: areumdawoyo
+  grammarTags:
+    - adjective
+- id: korean-a2-330
+  level: A2
+  frequencyRank: 330
+  situation: food-dining
+  cardType: cloze
+  prompt: 양파를 먼저 오 분 동안 ___.
+  answer: 볶으세요
+  explanation: 볶음밥 is fried rice. Dictionary form 볶다.
+  lemma: 볶다
+  target: 볶으세요
+  sentence: 양파를 먼저 오 분 동안 볶으세요.
+  sentenceTranslation: First stir-fry the onions for five minutes.
+  hint: (stir-fry, request, polite)
+  reading: bokkeuseyo
+  grammarTags:
+    - verb
+- id: korean-a2-331
+  level: A2
+  frequencyRank: 331
+  situation: greetings
+  cardType: recognition
+  prompt: 관심
+  answer: interest
+  explanation: The topic takes 에.
+  lemma: 관심
+  target: 관심
+  sentence: 저는 한국 역사에 관심이 많아요.
+  sentenceTranslation: I am very interested in Korean history.
+  acceptedAnswers:
+    - attention
+  reading: gwansim
+  grammarTags:
+    - noun
+- id: korean-a2-332
+  level: A2
+  frequencyRank: 332
+  situation: daily-routine
+  cardType: production
+  prompt: a walk, stroll
+  answer: 산책
+  explanation: 산책하다 is to take one.
+  lemma: 산책
+  target: 산책
+  sentence: 저녁을 먹고 산책을 해요.
+  sentenceTranslation: I go for a walk after dinner.
+  reading: sanchaek
+  grammarTags:
+    - noun
+- id: korean-a2-333
+  level: A2
+  frequencyRank: 333
+  situation: health-help
+  cardType: recognition
+  prompt: 재채기
+  answer: sneeze
+  explanation: Koreans do not have a set phrase like bless you.
+  lemma: 재채기
+  target: 재채기
+  sentence: 봄이 되면 재채기가 자주 나요.
+  sentenceTranslation: I sneeze often in spring.
+  acceptedAnswers:
+    - sneezing
+  reading: jaechaegi
+  grammarTags:
+    - noun
+- id: korean-a2-334
+  level: A2
+  frequencyRank: 334
+  situation: travel
+  cardType: cloze
+  prompt: 이건 파리에서 ___ 사진이에요.
+  answer: 찍은
+  explanation: Verb stem plus ㄴ or 은 modifies a noun in the past.
+  lemma: -(으)ㄴ
+  target: 찍은
+  sentence: 이건 파리에서 찍은 사진이에요.
+  sentenceTranslation: This is a photo taken in Paris.
+  hint: (taken (in Paris), past modifier)
+  reading: jjigeun
+  grammarTags:
+    - grammar
+- id: korean-a2-335
+  level: A2
+  frequencyRank: 335
+  situation: work-study
+  cardType: recognition
+  prompt: 문제
+  answer: problem
+  explanation: Also a question on a test.
+  lemma: 문제
+  target: 문제
+  sentence: 이 문제는 너무 어려워서 못 풀겠어요.
+  sentenceTranslation: This problem is so hard that I cannot solve it.
+  acceptedAnswers:
+    - question
+    - issue
+  reading: munje
+  grammarTags:
+    - noun
+- id: korean-a2-336
+  level: A2
+  frequencyRank: 336
+  situation: connectors
+  cardType: production
+  prompt: supposing, if
+  answer: 만약
+  explanation: Comes first in the clause and pairs with 면.
+  lemma: 만약
+  target: 만약
+  sentence: 만약 복권에 당첨되면 뭐 할 거예요?
+  sentenceTranslation: If you won the lottery, what would you do?
+  acceptedAnswers:
+    - 만약에
+    - 만일
+  hint: (adverb that opens an if clause)
+  reading: manyak
+  grammarTags:
+    - adverb
+- id: korean-a2-337
+  level: A2
+  frequencyRank: 337
+  situation: time-numbers
+  cardType: cloze
+  prompt: 부산에서 ___ 동안 여행했어요.
+  answer: 일주일
+  explanation: 일 plus 주일. Two weeks is 이 주일 or 이 주.
+  lemma: 일주일
+  target: 일주일
+  sentence: 부산에서 일주일 동안 여행했어요.
+  sentenceTranslation: I traveled in Busan for a week.
+  acceptedAnswers:
+    - 한 주
+  hint: (one week)
+  reading: iljuil
+  grammarTags:
+    - noun
+- id: korean-a2-338
+  level: A2
+  frequencyRank: 338
+  situation: shopping
+  cardType: recognition
+  prompt: 수선
+  answer: clothing alteration
+  explanation: 맡기다 is to leave something with someone.
+  lemma: 수선
+  target: 수선
+  sentence: 바지가 길어서 수선을 맡겼어요.
+  sentenceTranslation: The pants were long, so I had them altered.
+  acceptedAnswers:
+    - alteration
+    - mending
+    - alterations
+  reading: suseon
+  grammarTags:
+    - noun
+- id: korean-a2-339
+  level: A2
+  frequencyRank: 339
+  situation: opinions
+  cardType: cloze
+  prompt: 이 음식을 버리면 너무 ___.
+  answer: 아까워요
+  explanation: For something too good to lose or waste. Dictionary form 아깝다.
+  lemma: 아깝다
+  target: 아까워요
+  sentence: 이 음식을 버리면 너무 아까워요.
+  sentenceTranslation: It is such a waste to throw this food away.
+  acceptedAnswers:
+    - 아깝습니다
+  hint: (is a waste, polite)
+  reading: akkawoyo
+  grammarTags:
+    - adjective
+- id: korean-a2-340
+  level: A2
+  frequencyRank: 340
+  situation: food-dining
+  cardType: production
+  prompt: nutrition
+  answer: 영양
+  explanation: 영양제 is a dietary supplement.
+  lemma: 영양
+  target: 영양
+  sentence: 두부는 영양이 많은 음식이에요.
+  sentenceTranslation: Tofu is a food with a lot of nutrition.
+  acceptedAnswers:
+    - 영양분
+    - 영양소
+  reading: yeongyang
+  grammarTags:
+    - noun
+- id: korean-a2-341
+  level: A2
+  frequencyRank: 341
+  situation: greetings
+  cardType: recognition
+  prompt: 덕분에
+  answer: thanks to
+  explanation: 덕분에요 is a gracious reply to a compliment.
+  lemma: 덕분에
+  target: 덕분에
+  sentence: 선생님 덕분에 한국어가 늘었어요.
+  sentenceTranslation: My Korean improved thanks to my teacher.
+  acceptedAnswers:
+    - thanks to you
+  reading: deokbune
+  grammarTags:
+    - expression
+- id: korean-a2-342
+  level: A2
+  frequencyRank: 342
+  situation: daily-routine
+  cardType: cloze
+  prompt: 손이 미끄러워서 컵을 ___.
+  answer: 떨어뜨렸어요
+  explanation: 떨어지다 is to fall by itself. Dictionary form 떨어뜨리다.
+  lemma: 떨어뜨리다
+  target: 떨어뜨렸어요
+  sentence: 손이 미끄러워서 컵을 떨어뜨렸어요.
+  sentenceTranslation: My hands were slippery and I dropped the cup.
+  acceptedAnswers:
+    - 떨어트렸어요
+    - 떨어뜨렸습니다
+  hint: (dropped, past, polite)
+  reading: tteoreotteuryeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-343
+  level: A2
+  frequencyRank: 343
+  situation: travel
+  cardType: recognition
+  prompt: 국제
+  answer: international
+  explanation: Comes before another noun.
+  lemma: 국제
+  target: 국제
+  sentence: 인천은 큰 국제 공항이 있어요.
+  sentenceTranslation: Incheon has a big international airport.
+  reading: gukje
+  grammarTags:
+    - noun
+- id: korean-a2-344
+  level: A2
+  frequencyRank: 344
+  situation: health-help
+  cardType: production
+  prompt: blood type
+  answer: 혈액형
+  explanation: A popular small talk topic tied to personality.
+  lemma: 혈액형
+  target: 혈액형
+  sentence: 제 혈액형은 엄마처럼 오형이에요.
+  sentenceTranslation: My blood type is O, like my mom's.
+  reading: hyeoraekhyeong
+  grammarTags:
+    - noun
+- id: korean-a2-345
+  level: A2
+  frequencyRank: 345
+  situation: work-study
+  cardType: cloze
+  prompt: 수학 문제를 다 ___.
+  answer: 풀었어요
+  explanation: Also used for stress, knots and anger. Dictionary form 풀다.
+  lemma: 풀다
+  target: 풀었어요
+  sentence: 수학 문제를 다 풀었어요.
+  sentenceTranslation: I solved all the math problems.
+  acceptedAnswers:
+    - 해결했어요
+    - 풀었습니다
+  hint: (solve, past, polite)
+  reading: pureosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-346
+  level: A2
+  frequencyRank: 346
+  situation: connectors
+  cardType: recognition
+  prompt: 특히
+  answer: especially
+  explanation: Singles out one example.
+  lemma: 특히
+  target: 특히
+  sentence: 저는 과일, 특히 딸기를 좋아해요.
+  sentenceTranslation: I like fruit, especially strawberries.
+  acceptedAnswers:
+    - particularly
+    - in particular
+  reading: teuki
+  grammarTags:
+    - adverb
+- id: korean-a2-347
+  level: A2
+  frequencyRank: 347
+  situation: shopping
+  cardType: cloze
+  prompt: 그냥 ___ 있어요, 감사합니다.
+  answer: 구경하고
+  explanation: A polite reply to shop staff. Also to go sightseeing. Dictionary form 구경하다.
+  lemma: 구경하다
+  target: 구경하고
+  sentence: 그냥 구경하고 있어요, 감사합니다.
+  sentenceTranslation: I am just looking, thank you.
+  acceptedAnswers:
+    - 둘러보고
+  hint: (just looking)
+  reading: gugyeonghago
+  grammarTags:
+    - verb
+- id: korean-a2-348
+  level: A2
+  frequencyRank: 348
+  situation: time-numbers
+  cardType: production
+  prompt: for quite a while
+  answer: 한참
+  explanation: Feels long to the speaker.
+  lemma: 한참
+  target: 한참
+  sentence: 추운데 버스를 한참 기다렸어요.
+  sentenceTranslation: I waited quite a while for the bus in the cold.
+  acceptedAnswers:
+    - 오랫동안
+    - 오래
+  reading: hancham
+  grammarTags:
+    - noun
+- id: korean-a2-349
+  level: A2
+  frequencyRank: 349
+  situation: opinions
+  cardType: recognition
+  prompt: 당연해요
+  answer: is natural, of course
+  explanation: 당연하죠 means Of course! Dictionary form 당연하다.
+  lemma: 당연하다
+  target: 당연해요
+  sentence: 처음에는 실수하는 게 당연해요.
+  sentenceTranslation: It is natural to make mistakes at first.
+  acceptedAnswers:
+    - is natural
+    - of course
+    - obvious
+  reading: dangyeonhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-350
+  level: A2
+  frequencyRank: 350
+  situation: greetings
+  cardType: cloze
+  prompt: 그동안 ___? 정말 보고 싶었어요.
+  answer: 잘 지냈어요
+  explanation: The standard way to ask how someone has been. Dictionary form 잘 지내다.
+  lemma: 잘 지내다
+  target: 잘 지냈어요
+  sentence: 그동안 잘 지냈어요? 정말 보고 싶었어요.
+  sentenceTranslation: Have you been well? I really missed you.
+  acceptedAnswers:
+    - 잘 지내셨어요
+  hint: (have been well, past, polite)
+  reading: jal jinaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-351
+  level: A2
+  frequencyRank: 351
+  situation: daily-routine
+  cardType: recognition
+  prompt: 정리했어요
+  answer: organized
+  explanation: Also means to sum up or wrap up. Dictionary form 정리하다.
+  lemma: 정리하다
+  target: 정리했어요
+  sentence: 지난 일요일에 옷장을 정리했어요.
+  sentenceTranslation: I organized my closet last Sunday.
+  acceptedAnswers: ["tidied up", "arranged", "organised"]
+  reading: jeongnihaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-352
+  level: A2
+  frequencyRank: 352
+  situation: travel
+  cardType: production
+  prompt: visa
+  answer: 비자
+  explanation: The formal Korean word is 사증.
+  lemma: 비자
+  target: 비자
+  sentence: 한국에서 일하려면 비자가 필요해요.
+  sentenceTranslation: You need a visa to work in Korea.
+  acceptedAnswers:
+    - 사증
+  reading: bija
+  grammarTags:
+    - noun
+- id: korean-a2-353
+  level: A2
+  frequencyRank: 353
+  situation: food-dining
+  cardType: recognition
+  prompt: 튀겨요
+  answer: deep-fry
+  explanation: 튀김 is anything deep-fried. Dictionary form 튀기다.
+  lemma: 튀기다
+  target: 튀겨요
+  sentence: 닭을 기름에 두 번 튀겨요.
+  sentenceTranslation: You deep-fry the chicken in oil twice.
+  acceptedAnswers:
+    - fry
+    - to deep-fry
+  reading: twigyeoyo
+  grammarTags:
+    - verb
+- id: korean-a2-354
+  level: A2
+  frequencyRank: 354
+  situation: health-help
+  cardType: cloze
+  prompt: 피곤해서 ___을 한 시간 잤어요.
+  answer: 낮잠
+  explanation: 낮 is daytime and 잠 is sleep.
+  lemma: 낮잠
+  target: 낮잠
+  sentence: 피곤해서 낮잠을 한 시간 잤어요.
+  sentenceTranslation: I was tired, so I took a one hour nap.
+  hint: (nap)
+  reading: natjam
+  grammarTags:
+    - noun
+- id: korean-a2-355
+  level: A2
+  frequencyRank: 355
+  situation: opinions
+  cardType: recognition
+  prompt: 똑똑해요
+  answer: is smart
+  explanation: For people and animals. Dictionary form 똑똑하다.
+  lemma: 똑똑하다
+  target: 똑똑해요
+  sentence: 우리 집 고양이는 정말 똑똑해요.
+  sentenceTranslation: Our cat is really smart.
+  acceptedAnswers:
+    - smart
+    - clever
+    - intelligent
+  reading: ttokttokhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-356
+  level: A2
+  frequencyRank: 356
+  situation: travel
+  cardType: production
+  prompt: bus terminal
+  answer: 터미널
+  explanation: 버스 터미널 is the full form.
+  lemma: 터미널
+  target: 터미널
+  sentence: 터미널에서 부산 가는 고속버스를 탔어요.
+  sentenceTranslation: I took an express bus to Busan at the bus terminal.
+  acceptedAnswers:
+    - 버스 터미널
+    - 버스터미널
+  reading: teomineol
+  grammarTags:
+    - noun
+- id: korean-a2-357
+  level: A2
+  frequencyRank: 357
+  situation: work-study
+  cardType: cloze
+  prompt: 선생님이 문법을 자세히 ___.
+  answer: 설명했어요
+  explanation: 설명서 is an instruction manual. Dictionary form 설명하다.
+  lemma: 설명하다
+  target: 설명했어요
+  sentence: 선생님이 문법을 자세히 설명했어요.
+  sentenceTranslation: The teacher explained the grammar in detail.
+  acceptedAnswers:
+    - 설명하셨어요
+    - 설명했습니다
+  hint: (explained, past, polite)
+  reading: seolmyeonghaesseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-358
+  level: A2
+  frequencyRank: 358
+  situation: time-numbers
+  cardType: recognition
+  prompt: 최근
+  answer: recently
+  explanation: Slightly more formal than 요즘.
+  lemma: 최근
+  target: 최근
+  sentence: 최근에 새로운 카페가 생겼어요.
+  sentenceTranslation: A new cafe opened recently.
+  acceptedAnswers:
+    - lately
+    - recent times
+  reading: choegeun
+  grammarTags:
+    - noun
+- id: korean-a2-359
+  level: A2
+  frequencyRank: 359
+  situation: connectors
+  cardType: cloze
+  prompt: 이 식당은 ___ 아주 맛있어요.
+  answer: 싸고
+  explanation: Verb or adjective stem plus 고 simply lists facts.
+  lemma: -고
+  target: 싸고
+  sentence: 이 식당은 싸고 아주 맛있어요.
+  sentenceTranslation: This restaurant is cheap and very tasty.
+  acceptedAnswers:
+    - 저렴하고
+  hint: (cheap and)
+  reading: ssago
+  grammarTags:
+    - grammar
+- id: korean-a2-360
+  level: A2
+  frequencyRank: 360
+  situation: shopping
+  cardType: production
+  prompt: necklace
+  answer: 목걸이
+  explanation: 목 is neck and 걸다 is to hang.
+  lemma: 목걸이
+  target: 목걸이
+  sentence: 작년 생일에 목걸이를 받았어요.
+  sentenceTranslation: I got a necklace for my birthday last year.
+  reading: mokgeori
+  grammarTags:
+    - noun
+- id: korean-a2-361
+  level: A2
+  frequencyRank: 361
+  situation: greetings
+  cardType: recognition
+  prompt: 농담
+  answer: joke
+  explanation: 농담하다 is to joke.
+  lemma: 농담
+  target: 농담
+  sentence: 미안해요, 그냥 농담이었어요, 화내지 마세요.
+  sentenceTranslation: Sorry, it was just a joke, do not be angry.
+  acceptedAnswers:
+    - kidding
+  reading: nongdam
+  grammarTags:
+    - noun
+- id: korean-a2-362
+  level: A2
+  frequencyRank: 362
+  situation: daily-routine
+  cardType: cloze
+  prompt: 친구 생일을 완전히 ___.
+  answer: 잊어버렸어요
+  explanation: For memory. 잃어버리다 is to lose an object. Dictionary form 잊어버리다.
+  lemma: 잊어버리다
+  target: 잊어버렸어요
+  sentence: 친구 생일을 완전히 잊어버렸어요.
+  sentenceTranslation: I completely forgot my friend's birthday.
+  acceptedAnswers:
+    - 까먹었어요
+    - 잊었어요
+    - 잊어버렸습니다
+  hint: (forgot, past, polite)
+  reading: ijeobeoryeosseoyo
+  grammarTags:
+    - verb
+- id: korean-a2-363
+  level: A2
+  frequencyRank: 363
+  situation: health-help
+  cardType: recognition
+  prompt: 소화
+  answer: digestion
+  explanation: 소화제 is medicine for an upset stomach.
+  lemma: 소화
+  target: 소화
+  sentence: 저녁을 늦게 먹으면 소화가 안 돼요.
+  sentenceTranslation: If I eat dinner late, I cannot digest it well.
+  reading: sohwa
+  grammarTags:
+    - noun
+- id: korean-a2-364
+  level: A2
+  frequencyRank: 364
+  situation: food-dining
+  cardType: production
+  prompt: soybean paste stew
+  answer: 된장찌개
+  explanation: 찌개 is a thick stew and 국 a lighter soup.
+  lemma: 된장찌개
+  target: 된장찌개
+  sentence: 저는 된장찌개를 자주 끓여요.
+  sentenceTranslation: I often make soybean paste stew.
+  reading: doenjangjjigae
+  grammarTags:
+    - noun
+- id: korean-a2-365
+  level: A2
+  frequencyRank: 365
+  situation: travel
+  cardType: cloze
+  prompt: 이거 강남역 ___ 버스 맞아요?
+  answer: 가는
+  explanation: Verb stem plus 는 modifies a noun in the present.
+  lemma: -는
+  target: 가는
+  sentence: 이거 강남역 가는 버스 맞아요?
+  sentenceTranslation: Is this the bus going to Gangnam Station?
+  hint: (bound for (going to), present modifier)
+  reading: ganeun
+  grammarTags:
+    - grammar
+- id: korean-a2-366
+  level: A2
+  frequencyRank: 366
+  situation: work-study
+  cardType: recognition
+  prompt: 사전
+  answer: dictionary
+  explanation: 사전을 찾다 is to look something up.
+  lemma: 사전
+  target: 사전
+  sentence: 모르는 말은 사전에서 찾아보세요.
+  sentenceTranslation: Look up words you do not know in the dictionary.
+  reading: sajeon
+  grammarTags:
+    - noun
+- id: korean-a2-367
+  level: A2
+  frequencyRank: 367
+  situation: opinions
+  cardType: cloze
+  prompt: 네, 그 말이 ___, 저도 봤어요.
+  answer: 맞아요
+  explanation: 맞아요 alone means That's right. Dictionary form 맞다.
+  lemma: 맞다
+  target: 맞아요
+  sentence: 네, 그 말이 맞아요, 저도 봤어요.
+  sentenceTranslation: Yes, that is right, I saw it too.
+  acceptedAnswers:
+    - 옳아요
+    - 맞습니다
+  hint: (is right, polite)
+  reading: majayo
+  grammarTags:
+    - verb
+- id: korean-a2-368
+  level: A2
+  frequencyRank: 368
+  situation: time-numbers
+  cardType: production
+  prompt: one day
+  answer: 하루
+  explanation: 하루에 means per day.
+  lemma: 하루
+  target: 하루
+  sentence: 비타민을 하루에 한 번 먹어요.
+  sentenceTranslation: I take a vitamin once a day.
+  acceptedAnswers:
+    - 일일
+    - 1일
+  hint: (native Korean word)
+  reading: haru
+  grammarTags:
+    - noun
+- id: korean-a2-369
+  level: A2
+  frequencyRank: 369
+  situation: shopping
+  cardType: recognition
+  prompt: 거스름돈
+  answer: change (money)
+  explanation: 잔돈 is small change in general.
+  lemma: 거스름돈
+  target: 거스름돈
+  sentence: 여기 거스름돈 삼천 원입니다.
+  sentenceTranslation: Here is your change, three thousand won.
+  acceptedAnswers:
+    - change
+  reading: geoseureumdon
+  grammarTags:
+    - noun
+- id: korean-a2-370
+  level: A2
+  frequencyRank: 370
+  situation: connectors
+  cardType: cloze
+  prompt: 실례지만, 이 자리 ___?
+  answer: 빈 자리인가요
+  explanation: ㄴ가요 makes a softer question than 예요.
+  lemma: -(으)ㄴ가요
+  target: 빈 자리인가요
+  sentence: 실례지만, 이 자리 빈 자리인가요?
+  sentenceTranslation: Excuse me, is this seat free?
+  acceptedAnswers:
+    - 빈 자리예요
+    - 빈자리인가요
+    - 빈자리예요
+  hint: (is it an empty seat, soft question)
+  reading: bin jariingayo
+  grammarTags:
+    - grammar
+- id: korean-a2-371
+  level: A2
+  frequencyRank: 371
+  situation: daily-routine
+  cardType: recognition
+  prompt: 이용해요
+  answer: use (a service)
+  explanation: For services and facilities. 사용하다 is for objects. Dictionary form 이용하다.
+  lemma: 이용하다
+  target: 이용해요
+  sentence: 저는 출근할 때 지하철을 이용해요.
+  sentenceTranslation: I use the subway to get to work.
+  acceptedAnswers:
+    - use
+    - to use
+  reading: iyonghaeyo
+  grammarTags:
+    - verb
+- id: korean-a2-372
+  level: A2
+  frequencyRank: 372
+  situation: greetings
+  cardType: production
+  prompt: Welcome! (glad to have you)
+  answer: 환영해요
+  explanation: 어서 오세요 is the welcome you hear in shops. Dictionary form 환영하다.
+  lemma: 환영하다
+  target: 환영해요
+  sentence: 우리 팀에 온 것을 환영해요!
+  sentenceTranslation: Welcome to our team!
+  acceptedAnswers:
+    - 환영합니다
+  hint: (verb form, polite)
+  reading: hwanyeonghaeyo
+  grammarTags:
+    - verb
+- id: korean-a2-373
+  level: A2
+  frequencyRank: 373
+  situation: food-dining
+  cardType: recognition
+  prompt: 비려요
+  answer: tastes fishy
+  explanation: For the smell or taste of raw fish. Dictionary form 비리다.
+  lemma: 비리다
+  target: 비려요
+  sentence: 이 생선은 좀 비려요.
+  sentenceTranslation: This fish smells a bit fishy.
+  acceptedAnswers:
+    - smells fishy
+    - fishy
+    - is fishy
+  reading: biryeoyo
+  grammarTags:
+    - adjective
+- id: korean-a2-374
+  level: A2
+  frequencyRank: 374
+  situation: health-help
+  cardType: cloze
+  prompt: 여기는 ___ 구역이니까 담배를 끄세요.
+  answer: 금연
+  explanation: 금 means forbid and 연 means smoke.
+  lemma: 금연
+  target: 금연
+  sentence: 여기는 금연 구역이니까 담배를 끄세요.
+  sentenceTranslation: This is a no smoking area, so put out your cigarette.
+  hint: (no smoking)
+  reading: geumyeon
+  grammarTags:
+    - noun
+- id: korean-a2-375
+  level: A2
+  frequencyRank: 375
+  situation: opinions
+  cardType: recognition
+  prompt: 완벽해요
+  answer: is perfect
+  explanation: 완벽하게 is perfectly. Dictionary form 완벽하다.
+  lemma: 완벽하다
+  target: 완벽해요
+  sentence: 오늘 날씨는 소풍에 완벽해요.
+  sentenceTranslation: Today's weather is perfect for a picnic.
+  acceptedAnswers:
+    - perfect
+  reading: wanbyeokhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-376
+  level: A2
+  frequencyRank: 376
+  situation: travel
+  cardType: production
+  prompt: itinerary, schedule
+  answer: 일정
+  explanation: 스케줄 is also common.
+  lemma: 일정
+  target: 일정
+  sentence: 여행 일정을 다시 확인하세요.
+  sentenceTranslation: Check the travel itinerary again.
+  acceptedAnswers:
+    - 스케줄
+    - 계획
+  reading: iljeong
+  grammarTags:
+    - noun
+- id: korean-a2-377
+  level: A2
+  frequencyRank: 377
+  situation: work-study
+  cardType: cloze
+  prompt: 숙제는 이번 주 금요일까지 ___.
+  answer: 제출하세요
+  explanation: More formal than 내다. Dictionary form 제출하다.
+  lemma: 제출하다
+  target: 제출하세요
+  sentence: 숙제는 이번 주 금요일까지 제출하세요.
+  sentenceTranslation: Submit your homework by this Friday.
+  acceptedAnswers:
+    - 내세요
+  hint: (submit, request, polite)
+  reading: jechulhaseyo
+  grammarTags:
+    - verb
+- id: korean-a2-378
+  level: A2
+  frequencyRank: 378
+  situation: time-numbers
+  cardType: recognition
+  prompt: 연휴
+  answer: long holiday
+  explanation: Several days off in a row.
+  lemma: 연휴
+  target: 연휴
+  sentence: 추석 연휴에는 고향에 갈 거예요.
+  sentenceTranslation: I will go to my hometown for the Chuseok holiday.
+  acceptedAnswers:
+    - holiday period
+    - holidays
+    - consecutive holidays
+  reading: yeonhyu
+  grammarTags:
+    - noun
+- id: korean-a2-379
+  level: A2
+  frequencyRank: 379
+  situation: connectors
+  cardType: cloze
+  prompt: 이 식당은 생각보다 ___.
+  answer: 비싸지 않아요
+  explanation: A longer form of 안, common in writing too.
+  lemma: -지 않다
+  target: 비싸지 않아요
+  sentence: 이 식당은 생각보다 비싸지 않아요.
+  sentenceTranslation: This restaurant is not as expensive as I thought.
+  acceptedAnswers:
+    - 안 비싸요
+    - 비싸지 않습니다
+  hint: (is not expensive, polite)
+  reading: bissaji anayo
+  grammarTags:
+    - grammar
+- id: korean-a2-380
+  level: A2
+  frequencyRank: 380
+  situation: shopping
+  cardType: production
+  prompt: clock / watch
+  answer: 시계
+  explanation: 손목시계 is a wristwatch in particular.
+  lemma: 시계
+  target: 시계
+  sentence: 아버지께 좋은 시계를 선물했어요.
+  sentenceTranslation: I gave my father a nice watch.
+  acceptedAnswers:
+    - 손목시계
+  reading: sigye
+  grammarTags:
+    - noun
+- id: korean-a2-381
+  level: A2
+  frequencyRank: 381
+  situation: greetings
+  cardType: recognition
+  prompt: 예의
+  answer: manners
+  explanation: 예의가 바르다 is to be well mannered.
+  lemma: 예의
+  target: 예의
+  sentence: 두 손으로 드리는 게 예의예요.
+  sentenceTranslation: It is good manners to give things with both hands.
+  acceptedAnswers:
+    - etiquette
+    - politeness
+    - courtesy
+  reading: yeui
+  grammarTags:
+    - noun
+- id: korean-a2-382
+  level: A2
+  frequencyRank: 382
+  situation: daily-routine
+  cardType: cloze
+  prompt: 방을 청소해서 이제 아주 ___.
+  answer: 깨끗해요
+  explanation: The opposite is 더러워요. Dictionary form 깨끗하다.
+  lemma: 깨끗하다
+  target: 깨끗해요
+  sentence: 방을 청소해서 이제 아주 깨끗해요.
+  sentenceTranslation: I cleaned the room, so now it is very clean.
+  acceptedAnswers:
+    - 깨끗합니다
+  hint: (is clean, polite)
+  reading: kkaekkeuthaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-383
+  level: A2
+  frequencyRank: 383
+  situation: health-help
+  cardType: recognition
+  prompt: 튼튼해요
+  answer: is strong, sturdy
+  explanation: For bodies and well made objects. Dictionary form 튼튼하다.
+  lemma: 튼튼하다
+  target: 튼튼해요
+  sentence: 운동을 해서 다리가 튼튼해요.
+  sentenceTranslation: My legs are strong because I exercise.
+  acceptedAnswers:
+    - strong
+    - sturdy
+    - robust
+  reading: teunteunhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-384
+  level: A2
+  frequencyRank: 384
+  situation: food-dining
+  cardType: production
+  prompt: red chili paste
+  answer: 고추장
+  explanation: Fermented, slightly sweet and spicy.
+  lemma: 고추장
+  target: 고추장
+  sentence: 비빔밥에 고추장을 넣어서 비비세요.
+  sentenceTranslation: Add red chili paste to the bibimbap and mix.
+  reading: gochujang
+  grammarTags:
+    - noun
+- id: korean-a2-385
+  level: A2
+  frequencyRank: 385
+  situation: travel
+  cardType: cloze
+  prompt: 기사님, 저 앞에서 ___ 주세요.
+  answer: 세워
+  explanation: 기사님 is the polite way to address a driver. Dictionary form 세우다.
+  lemma: 세우다
+  target: 세워
+  sentence: 기사님, 저 앞에서 세워 주세요.
+  sentenceTranslation: Driver, please stop up ahead.
+  hint: (stop (a vehicle))
+  reading: sewo
+  grammarTags:
+    - verb
+- id: korean-a2-386
+  level: A2
+  frequencyRank: 386
+  situation: work-study
+  cardType: recognition
+  prompt: 수업료
+  answer: tuition
+  explanation: 등록금 is university tuition.
+  lemma: 수업료
+  target: 수업료
+  sentence: 이 학원은 수업료가 비싸요.
+  sentenceTranslation: Tuition at this academy is expensive.
+  acceptedAnswers:
+    - tuition fee
+    - course fee
+  reading: sueomnyo
+  grammarTags:
+    - noun
+- id: korean-a2-387
+  level: A2
+  frequencyRank: 387
+  situation: opinions
+  cardType: cloze
+  prompt: 커피 ___, 아니면 물 드릴까요?
+  answer: 마실래요
+  explanation: Asks what the listener feels like doing.
+  lemma: -(으)ㄹ래요
+  target: 마실래요
+  sentence: 커피 마실래요, 아니면 물 드릴까요?
+  sentenceTranslation: Do you want to drink coffee, or shall I get you water?
+  acceptedAnswers:
+    - 드실래요
+  hint: (want to drink (casual offer), polite)
+  reading: masillaeyo
+  grammarTags:
+    - grammar
+- id: korean-a2-388
+  level: A2
+  frequencyRank: 388
+  situation: time-numbers
+  cardType: production
+  prompt: end of the year
+  answer: 연말
+  explanation: 연초 is the start of the year.
+  lemma: 연말
+  target: 연말
+  sentence: 연말에는 모임이 정말 많아요.
+  sentenceTranslation: There are so many gatherings at the end of the year.
+  reading: yeonmal
+  grammarTags:
+    - noun
+- id: korean-a2-389
+  level: A2
+  frequencyRank: 389
+  situation: shopping
+  cardType: recognition
+  prompt: 주문
+  answer: order
+  explanation: 주문하시겠어요 is what waiters say.
+  lemma: 주문
+  target: 주문
+  sentence: 주문하시겠어요, 아니면 조금 이따 할까요?
+  sentenceTranslation: Would you like to order, or in a little while?
+  acceptedAnswers:
+    - an order
+  reading: jumun
+  grammarTags:
+    - noun
+- id: korean-a2-390
+  level: A2
+  frequencyRank: 390
+  situation: connectors
+  cardType: cloze
+  prompt: 이 의자는 ___.
+  answer: 나무로 만들었어요
+  explanation: 로 marks the material.
+  lemma: (으)로 만들다
+  target: 나무로 만들었어요
+  sentence: 이 의자는 나무로 만들었어요.
+  sentenceTranslation: This chair is made of wood.
+  acceptedAnswers:
+    - 나무로 만든 거예요
+    - 나무로 만들어졌어요
+    - 나무로 만들었습니다
+  hint: (made of wood, past)
+  reading: namuro mandeureosseoyo
+  grammarTags:
+    - expression
+- id: korean-a2-391
+  level: A2
+  frequencyRank: 391
+  situation: daily-routine
+  cardType: recognition
+  prompt: 서랍
+  answer: drawer
+  explanation: 옷장 is a wardrobe.
+  lemma: 서랍
+  target: 서랍
+  sentence: 양말은 두 번째 서랍에 있어요.
+  sentenceTranslation: The socks are in the second drawer.
+  reading: seorap
+  grammarTags:
+    - noun
+- id: korean-a2-392
+  level: A2
+  frequencyRank: 392
+  situation: greetings
+  cardType: production
+  prompt: in the meantime
+  answer: 그동안
+  explanation: Used when meeting after a gap.
+  lemma: 그동안
+  target: 그동안
+  sentence: 정말 오랜만이에요, 그동안 어떻게 지냈어요?
+  sentenceTranslation: Long time no see, how have you been in the meantime?
+  acceptedAnswers:
+    - 그 사이에
+    - 그사이
+  reading: geudongan
+  grammarTags:
+    - adverb
+- id: korean-a2-393
+  level: A2
+  frequencyRank: 393
+  situation: food-dining
+  cardType: recognition
+  prompt: 유통 기한
+  answer: expiration date
+  explanation: 소비 기한, use by date, now appears on packaging too.
+  lemma: 유통 기한
+  target: 유통 기한
+  sentence: 우유의 유통 기한을 확인하세요.
+  sentenceTranslation: Check the expiration date on the milk.
+  acceptedAnswers:
+    - expiry date
+    - sell-by date
+  reading: yutong gihan
+  grammarTags:
+    - noun
+- id: korean-a2-394
+  level: A2
+  frequencyRank: 394
+  situation: health-help
+  cardType: cloze
+  prompt: 어젯밤에는 아주 ___ 잤어요.
+  answer: 푹
+  explanation: Goes with 자다 and 쉬다.
+  lemma: 푹
+  target: 푹
+  sentence: 어젯밤에는 아주 푹 잤어요.
+  sentenceTranslation: I slept very soundly last night.
+  acceptedAnswers:
+    - 깊이
+  hint: (soundly, deeply, one syllable)
+  reading: puk
+  grammarTags:
+    - adverb
+- id: korean-a2-395
+  level: A2
+  frequencyRank: 395
+  situation: opinions
+  cardType: recognition
+  prompt: 착해요
+  answer: is good-hearted
+  explanation: For kind people. 착한 가격 is a playful good price. Dictionary form 착하다.
+  lemma: 착하다
+  target: 착해요
+  sentence: 제 동생은 정말 착해요.
+  sentenceTranslation: My younger sibling is really good-hearted.
+  acceptedAnswers:
+    - kind
+    - nice
+    - is kind
+  reading: chakhaeyo
+  grammarTags:
+    - adjective
+- id: korean-a2-396
+  level: A2
+  frequencyRank: 396
+  situation: travel
+  cardType: production
+  prompt: round trip
+  answer: 왕복
+  explanation: 편도 is one-way.
+  lemma: 왕복
+  target: 왕복
+  sentence: 왕복 표가 더 싸요?
+  sentenceTranslation: Is a round trip ticket cheaper?
+  reading: wangbok
+  grammarTags:
+    - noun
+- id: korean-a2-397
+  level: A2
+  frequencyRank: 397
+  situation: work-study
+  cardType: cloze
+  prompt: 이 편지를 영어로 ___ 주세요.
+  answer: 번역해
+  explanation: For writing. 통역하다 is to interpret speech. Dictionary form 번역하다.
+  lemma: 번역하다
+  target: 번역해
+  sentence: 이 편지를 영어로 번역해 주세요.
+  sentenceTranslation: Please translate this letter into English.
+  hint: (translate)
+  reading: beonyeokhae
+  grammarTags:
+    - verb
+- id: korean-a2-398
+  level: A2
+  frequencyRank: 398
+  situation: time-numbers
+  cardType: recognition
+  prompt: 밤새
+  answer: all night
+  explanation: 밤을 새우다 is to stay up all night.
+  lemma: 밤새
+  target: 밤새
+  sentence: 시험 때문에 밤새 공부했어요.
+  sentenceTranslation: I studied all night because of the exam.
+  acceptedAnswers:
+    - overnight
+    - all night long
+  reading: bamsae
+  grammarTags:
+    - adverb
+- id: korean-a2-399
+  level: A2
+  frequencyRank: 399
+  situation: shopping
+  cardType: cloze
+  prompt: 돈이 천 원 ___, 빌려줄 수 있어요?
+  answer: 모자라요
+  explanation: The thing lacking takes 이 or 가. Dictionary form 모자라다.
+  lemma: 모자라다
+  target: 모자라요
+  sentence: 돈이 천 원 모자라요, 빌려줄 수 있어요?
+  sentenceTranslation: I am a thousand won short, can you lend it to me?
+  acceptedAnswers:
+    - 부족해요
+  hint: (is short, not enough, polite)
+  reading: mojarayo
+  grammarTags:
+    - verb
+- id: korean-a2-400
+  level: A2
+  frequencyRank: 400
+  situation: connectors
+  cardType: production
+  prompt: separately
+  answer: 따로
+  explanation: 따로따로 stresses each one apart.
+  lemma: 따로
+  target: 따로
+  sentence: 저희 계산은 따로 할게요.
+  sentenceTranslation: We will pay separately.
+  acceptedAnswers:
+    - 각각
+    - 각자
+    - 따로따로
+  reading: ttaro
+  grammarTags:
+    - adverb
