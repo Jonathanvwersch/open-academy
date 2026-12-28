@@ -95,6 +95,8 @@ export function createApp(deps: {
   const mcpPath = '/api/mcp';
   const clock = deps.authClock ?? (() => new Date());
   const connector = { db: deps.db, origin: env.ACADEMY_MCP_ORIGIN, now: clock, ip: requestIp };
+  // Malformed JSON is rejected before the registration quota applies.
+  const registrationWarningLimit = rateLimit(10, 60_000);
   const publicLimit = rateLimit(180, 60_000);
   const studyLimit = rateLimit(180, 60_000);
   app.use('/api/*', async (context, next) => {
@@ -265,7 +267,11 @@ export function createApp(deps: {
           const body = await context.req.text();
           if (body.length > 0) await context.req.json();
         } catch {
-          if (context.req.method === 'POST' && path === registrationPath) {
+          if (
+            context.req.method === 'POST' &&
+            path === registrationPath &&
+            registrationWarningLimit(registrationPath, +clock())
+          ) {
             logRegistrationRejection('invalid_json');
           }
           return context.json({ error: 'Invalid JSON request body.' }, 400);

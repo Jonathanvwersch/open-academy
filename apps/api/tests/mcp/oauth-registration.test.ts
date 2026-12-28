@@ -196,3 +196,32 @@ test.each([
     }
   },
 );
+
+test('limits malformed JSON warnings without changing responses or using the registration quota', async () => {
+  let now = Date.now();
+  const limited = createApp({ db, demo: { ttlHours: 24 }, authClock: () => new Date(now) });
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const post = (body: string) =>
+    limited.request('/api/mcp/oauth/register', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body,
+    });
+  try {
+    for (let i = 0; i < 31; i++) {
+      const response = await post('{');
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: 'Invalid JSON request body.' });
+    }
+    expect(warn).toHaveBeenCalledTimes(10);
+    const metadata = await post('{}');
+    expect(metadata.status).toBe(400);
+    expect(await metadata.json()).toEqual({ error: 'invalid_client_metadata' });
+    expect(warn).toHaveBeenCalledTimes(11);
+    now += 60_000;
+    expect((await post('{')).status).toBe(400);
+    expect(warn).toHaveBeenCalledTimes(12);
+  } finally {
+    warn.mockRestore();
+  }
+});
