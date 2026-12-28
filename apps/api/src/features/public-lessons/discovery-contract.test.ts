@@ -78,7 +78,7 @@ test.each(['public', 'guest', 'signed-in'] as const)(
           ? [...publicToolNames, ...legacyPublicToolNames]
           : [...studyToolNames, ...legacyStudyToolNames];
       expect(registered).toEqual(new Set(expected));
-      expect(registered.size).toBe(access === 'public' ? 8 : 83);
+      expect(registered.size).toBe(access === 'public' ? 9 : 83);
     } finally {
       register.mockRestore();
     }
@@ -248,14 +248,16 @@ function checkDiscovery(
     const uri = widgets.get(name);
     expect(_meta?.ui, name).toEqual(
       name === 'get_review_status'
-        ? { visibility: ['app'] }
+        ? { visibility: ['model', 'app'] }
         : uri
           ? { resourceUri: uri }
           : undefined,
     );
     expect(_meta?.['ui/resourceUri'], name).toBe(uri);
   }
-  expect(envelopes).toBe(names.length - publicToolNames.length);
+  // The study version of list_decks includes learner counts in the study data envelope.
+  const shared = publicToolNames.filter((name) => name !== 'list_decks');
+  expect(envelopes).toBe(study ? names.length - shared.length : 0);
   // UTF-8 bytes of the compact tools/list result (excluding JSON-RPC framing),
   // the tools array alone for comparison with audit dumps, and the raw instructions.
   return {
@@ -266,11 +268,11 @@ function checkDiscovery(
 }
 
 test.each(['legacy', { pin: '2026-07-28' }] as const)(
-  '/api/mcp keeps all seven public tools and hints only get_started (%j)',
+  '/api/mcp keeps all eight public tools and hints only get_started (%j)',
   async (mode) => {
     expect(checkDiscovery(await discover('public', mode), publicToolNames, false)).toEqual({
-      result: mode === 'legacy' ? 12_161 : 12_306,
-      tools: 12_151,
+      result: mode === 'legacy' ? 13_789 : 13_934,
+      tools: 13_779,
       instructions: 2_413,
     });
   },
@@ -287,13 +289,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(signedIn.instructions).toEqual(full.instructions);
     expect(full.list.tools).toHaveLength(66);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 381_875 : 382_020,
-      tools: 381_865,
+      result: mode === 'legacy' ? 382_678 : 382_823,
+      tools: 382_668,
       instructions: 5_999,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 52, 342_405],
-      ['signed-in', signedInToolNames, 57, 355_448],
+      ['guest', guestToolNames, 52, 343_208],
+      ['signed-in', signedInToolNames, 57, 356_251],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);

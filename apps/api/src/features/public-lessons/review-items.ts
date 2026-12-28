@@ -22,6 +22,7 @@ import { drizzleLearnerStore } from '../../db/learner-store.js';
 import { reviewItemReceipts, reviewItems } from '../../db/review-item-schema.js';
 import { diagnosticRuns, reviewCards, reviewLogs } from '../../db/schema.js';
 import { enqueue, filters, learnerDecks, missingDeck, signIn } from './decks.js';
+import { clues, recallKey } from './recall-answer.js';
 import { cardReply } from './tutoring.js';
 
 const field = (max: number) => z.string().trim().min(1).max(max);
@@ -77,6 +78,7 @@ const stale: EngineResult = {
 };
 
 function turn({ card, item }: Row) {
+  const { hint, reading } = clues(item);
   const target = {
     kind: 'exercise',
     mode: 'review',
@@ -94,7 +96,11 @@ function turn({ card, item }: Row) {
     question: {
       id: card.conceptId,
       type: 'text',
-      prompt: [item.prompt, item.hint].filter(Boolean).join(' '),
+      // The review widget renders only the prompt.
+      prompt: [item.prompt, hint].filter(Boolean).join(' '),
+      cardType: item.cardType ?? undefined,
+      hint,
+      reading,
     },
     tutoring: {
       mode: 'review',
@@ -106,8 +112,8 @@ function turn({ card, item }: Row) {
   };
 }
 
-function normalize(value: string) {
-  return value.normalize('NFC').trim().replace(/\s+/gu, ' ').toLowerCase();
+export function firstReviewDue(now: Date, timeZone: string, inDeck: boolean) {
+  return inDeck ? now : startOfNextCalendarDay(now, timeZone);
 }
 
 export type ReviewFilters = { deckId?: string; level?: string; situation?: string };
@@ -116,7 +122,7 @@ export function learnerReviewItems(
   userId: string,
   clock: () => Date,
   timeZone: string,
-  catalog: CatalogDeck[],
+  catalog: () => CatalogDeck[],
   signedIn: boolean,
 ) {
   const decks = learnerDecks(db, userId, clock, timeZone, catalog, signedIn);
@@ -182,7 +188,9 @@ export function learnerReviewItems(
             Object.keys(cardDetails).some((name) => name in i),
         )
       )
-        return { status: 400, body: { error: 'Choose a deck for tagged cards.' } };
+        return signedIn
+          ? { status: 400, body: { error: 'Choose a deck for tagged cards.' } }
+          : signIn;
       const ids = items.flatMap((i) => (i.diagnosticId ? [i.diagnosticId] : []));
       if (ids.length) {
         const maps = await db
@@ -206,7 +214,7 @@ export function learnerReviewItems(
             };
         }
       }
-      const dueAt = startOfNextCalendarDay(clock(), timeZone);
+      const dueAt = firstReviewDue(clock(), timeZone, Boolean(deckId || deckTitle));
       return db.transaction(async (tx): Promise<EngineResult> => {
         let deck = deckId ? await decks.lookup(tx, deckId) : undefined;
         if (deckId && !deck) return missingDeck;
@@ -295,7 +303,7 @@ export function learnerReviewItems(
       if (topicId && !isReviewItem(topicId)) return;
       const now = clock();
       const deck = filter?.deckId ? await decks.lookup(db, filter.deckId) : undefined;
-      if (filter?.deckId && !deck) return missingDeck;
+      if (filter?.deckId && !deck) return decks.notStarted(filter.deckId);
       const row = await first(db, now, sessionId, topicId, { ...filter, deckId: deck?.id });
       if (row && !explicit && (await paused(db, now)))
         return ok({
@@ -306,6 +314,43 @@ export function learnerReviewItems(
         });
       if (row) return ok(turn(row));
       if (topicId) return stale;
+    },
+
+    async hint({
+      activityId,
+      exerciseId,
+      stuck,
+    }: {
+      activityId: string;
+      exerciseId: string;
+      stuck: boolean;
+    }): Promise<EngineResult> {
+      if (!stuck)
+        return {
+          status: 400,
+          body: { error: 'Confirm that you are stuck before requesting review help.' },
+        };
+      const [row] = await rows(db).where(
+        and(
+          owned,
+          due(clock()),
+          eq(reviewCards.id, activityId),
+          eq(reviewCards.conceptId, exerciseId),
+        ),
+      );
+      if (!row) return stale;
+      const { hint, reading } = clues(row.item);
+      return ok({
+        level: 1,
+        text: hint,
+        reading,
+        hasMore: false,
+        revealedSolution: false,
+        hintRecorded: false,
+        guidance: hint
+          ? undefined
+          : 'Try recalling the context where you would use this phrase. If still stuck, submit dontRemember without an answer.',
+      });
     },
 
     async status({ sessionId, activityId }: { sessionId: string; activityId: string }) {
@@ -348,11 +393,11 @@ export function learnerReviewItems(
           .for('update');
         if (!row || row.card.reps + 1 !== target.expectedAttempt) return stale;
         const { card, item } = row;
-        const submitted = normalize(String(answer));
+        const submitted = recallKey(String(answer));
         const correct =
           !forgot &&
           [item.answer, ...(item.acceptedAnswers ?? [])].some(
-            (value) => normalize(value) === submitted,
+            (value) => recallKey(value) === submitted,
           );
         const scheduled = scheduleReviewWithDetails(
           card.fsrs as Card,
@@ -399,6 +444,10 @@ export function learnerReviewItems(
             .filter(Boolean)
             .join('\n'),
           correctAnswer: item.answer,
+          sentence: item.sentence ?? undefined,
+          sentenceTranslation: item.sentenceTranslation ?? undefined,
+          reading: item.reading ?? undefined,
+          explanation: item.explanation ?? undefined,
           graded_by: 'exact',
           attemptId,
           attemptNo: next.reps,

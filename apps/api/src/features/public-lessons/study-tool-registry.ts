@@ -80,7 +80,7 @@ export function studyTool(server: McpServer, access: StudyAccess) {
     run: (learner: EngineLearner, args: z.output<T>) => Promise<EngineResult>,
   ) {
     const meta = {
-      ...(name === 'get_review_status' ? { ui: { visibility: ['app'] } } : {}),
+      ...(name === 'get_review_status' ? { ui: { visibility: ['model', 'app'] } } : {}),
       securitySchemes: [{ type: 'oauth2', scopes: ['study'] }],
     };
     const resourceUri =

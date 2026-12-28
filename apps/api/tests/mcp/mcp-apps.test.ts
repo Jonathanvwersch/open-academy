@@ -27,7 +27,7 @@ test('only the activity, answer, quiz and progress tools advertise their self-co
     await client.connect(transport);
     const { tools } = await client.listTools();
     const status = tools.find(({ name }) => name === 'get_review_status');
-    expect(status?._meta).toEqual({ securitySchemes, ui: { visibility: ['app'] } });
+    expect(status?._meta).toEqual({ securitySchemes, ui: { visibility: ['model', 'app'] } });
     expect(status?.annotations?.readOnlyHint).toBe(true);
     const bound = tools.filter(
       ({ _meta }) =>

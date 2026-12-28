@@ -50,7 +50,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'save_review_items',
     'Save review items',
-    'Use when saving phrases, vocabulary, formulas or facts for spaced review. Returns the number saved and first due date tomorrow. Do not use when saving tutoring notes.',
+    'Use when saving phrases, vocabulary, formulas or facts for spaced review. Returns the number saved and first due date. Deck cards are due immediately and standalone cards tomorrow. Do not use when saving tutoring notes.',
     saveReviewItems,
     write,
     async (_, args) =>
@@ -379,7 +379,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
   tool(
     'get_practice_hint',
     'Get a practice hint',
-    'Use when a learner requests help with practice or review. Returns the hint level, available text or fallback guidance and solution status. For review, set stuck to true only after the learner confirms they are stuck. Hints are recorded and can reduce credit. If no hint is available, follow the guidance to record a short fallbackHint or stop at the limit. Set revealSolution only on request. It reveals the answer and records that help. Do not use when helping with lesson checks. Use explain_lesson_problem.',
+    'Use when a learner requests help with practice or review. Returns the hint level, available text or fallback guidance and solution status. For review, set stuck to true only after the learner confirms they are stuck. Saved flashcards return clues without recording help or revealing answers. Other hints are recorded and can reduce credit. If no hint is available, follow the guidance to record a short fallbackHint or stop at the limit. Set revealSolution only on request. It reveals the answer and records that help. Do not use when helping with lesson checks. Use explain_lesson_problem.',
     z.strictObject({
       exerciseId: id.describe('Exercise ID from the current practice or review target.'),
       activityId,
@@ -398,6 +398,8 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
     }),
     write,
     async (l, a) => {
+      if (access.reviewItems && a.mode === 'review' && isReviewItem(a.exerciseId))
+        return access.reviewItems.hint(a);
       const result = await l.hint({ body: { ...a, authoredOnly: true } });
       if (result.status >= 400) return result;
       const hint = result.body as { level: number; text?: string };

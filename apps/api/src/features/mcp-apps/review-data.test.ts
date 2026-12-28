@@ -167,3 +167,19 @@ test('reads text-only receipts with empty feedback and isolates the next target'
     expect(payload({ content: [{ text }] })).toBeUndefined();
   }
 });
+
+test.each([false, true])(
+  'exact review shows the answer and explanation after a miss with forgot=%s',
+  (forgot) => {
+    const grade = gradedReview({
+      graded_by: 'exact',
+      outcome: 'incorrect',
+      correctAnswer: 'hello',
+      explanation: 'A daytime greeting.',
+      feedback: 'hello\nA daytime greeting.',
+      dontRemember: forgot,
+    });
+    if (!grade) throw new Error('Missing grade');
+    expect(reviewDisplay(grade).explanation).toBe('hello\nA daytime greeting.');
+  },
+);

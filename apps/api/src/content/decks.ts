@@ -76,9 +76,9 @@ export function hasOneBlank(prompt: string) {
   return blanks?.length === 1 && blanks[0] === '___';
 }
 
-function leaks(prompt: string, answer: string) {
-  const value = key(answer);
-  const stem = key(prompt);
+export function leaks(prompt: string, answer: string, normalize = key) {
+  const value = normalize(answer);
+  const stem = normalize(prompt);
   if (!stem.includes(value)) return false;
   // A short answer such as "he" must not match inside "where".
   if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(value)) return true;
@@ -156,3 +156,22 @@ export function loadDecks(directory?: string): CatalogDeck[] {
       return { ...info, cards };
     });
 }
+
+export function lazyDecks(load: () => CatalogDeck[] = loadDecks) {
+  let catalog: CatalogDeck[] | undefined;
+  let retryAfter = 0;
+  return () => {
+    if (catalog) return catalog;
+    // A broken catalog must not trigger a full synchronous parse on every request.
+    if (Date.now() < retryAfter) throw new Error('Flashcard catalog unavailable');
+    try {
+      catalog = load();
+      return catalog;
+    } catch (error) {
+      retryAfter = Date.now() + 60_000;
+      throw error;
+    }
+  };
+}
+
+export const defaultDecks = lazyDecks();

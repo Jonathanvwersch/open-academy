@@ -50,7 +50,7 @@ export function getStartedScript(connected: boolean, suggestion?: string) {
           'Browse flashcards with list_decks. Sign in to start_deck, add cards with deckId or deckTitle, or use export_deck_anki.',
           'Use save_review_items for concrete phrases, vocabulary, formulas or facts instead of handoff notes.',
         ]
-      : []),
+      : ['Browse public flashcards with list_decks. Sign in to study a deck.']),
     diagnosticStart,
     'Show the initial map and let the learner change the proposed starting skill. Use built-in choice controls when available.',
     teachingLoop,
