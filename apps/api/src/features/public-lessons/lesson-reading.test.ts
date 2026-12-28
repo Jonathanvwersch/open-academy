@@ -111,7 +111,7 @@ test('read_lesson selects a course and reports step navigation', async () => {
     );
     expect(elsewhere.lessons).toEqual([]);
     expect(elsewhere.hint).toContain('fixture-course');
-    expect(elsewhere.hint).not.toMatch(/[:—]/);
+    expect(elsewhere.hint).not.toMatch(/[:—]|no ready-made course/);
     const empty = structured<{ lessons: unknown[]; hint: string }>(
       await client.callTool({ name: 'list_lessons', arguments: { query: 'underwater basket' } }),
     );

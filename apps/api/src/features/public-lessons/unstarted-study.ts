@@ -18,6 +18,7 @@ export type UnstartedDiagnostic = {
 export type UnstartedWork = {
   drafts: UnstartedDraft[];
   diagnostic?: UnstartedDiagnostic;
+  suggestion?: string;
 };
 
 export async function applyUnstartedStudy(
@@ -25,6 +26,7 @@ export async function applyUnstartedStudy(
   view: string,
   result: EngineResult,
   listDrafts?: StudyAccess['listDrafts'],
+  interests?: StudyAccess['interests'],
 ): Promise<EngineResult> {
   if (result.status >= 400 || !isRecord(result.body)) return result;
   if (await hasEnrolledStudy(learner, view, result.body)) return result;
@@ -34,9 +36,14 @@ export async function applyUnstartedStudy(
     if (
       (view === 'progress' || view === 'plan') &&
       !result.body.activeSessionId &&
-      dueCount(result.body) === 0 &&
-      (await hasCompletedCourse(learner))
+      dueCount(result.body) === 0
     ) {
+      const suggestion = await interests?.suggestion();
+      if (suggestion) {
+        const body = presentUnstartedBody(view, result.body, { drafts: [], suggestion });
+        return { ...result, body };
+      }
+      if (!(await hasCompletedCourse(learner))) return result;
       const body = {
         ...result.body,
         nextStep: 'You finished a course. Call get_course_progress to choose what to study next.',
@@ -91,6 +98,7 @@ export function unstartedNextStep(work: UnstartedWork): string {
   if (lesson) {
     return `Open the saved private lesson ${lesson.title} with id ${lesson.id} using open_draft.`;
   }
+  if (work.suggestion) return work.suggestion;
   return 'Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.';
 }
 
@@ -212,6 +220,10 @@ function presentUnstartedBody(
     presented.objective = work.diagnostic?.topic ?? work.drafts[0]?.title ?? '';
     if (isRecord(presented.plan)) presented.plan = { ...presented.plan, activities: [] };
     delete presented.nextLesson;
+    if (work.suggestion) {
+      delete presented.next;
+      delete presented.arguments;
+    }
   }
   if (view === 'week') presented.units = [];
   if (view === 'courses') {

@@ -5,11 +5,17 @@ import { env } from '../../config.js';
 import { unknownPublicCourseMessage } from '../../content/messages.js';
 import type { Database } from '../../db/client.js';
 import { registerAppResources } from '../mcp-apps/resources.js';
-import { read as annotations } from '../mcp-tool-annotations.js';
+import { read as annotations, write } from '../mcp-tool-annotations.js';
 import { courseAuthoringGuideUri, readCourseAuthoringGuide } from './course-authoring-guide.js';
 import { registerFeedbackTool } from './feedback-tool.js';
 import { registerGetStarted } from './get-started.js';
-import { nextLessonId, publicLessonRows, resolveCourseId, searchLessons } from './lesson-search.js';
+import {
+  nextLessonId,
+  publicCourseRows,
+  publicLessonRows,
+  resolveCourseId,
+  searchLessons,
+} from './lesson-search.js';
 import {
   publicMcpRequestBodyLimit,
   rewriteMcpBodyTooLarge,
@@ -145,7 +151,11 @@ export function createPublicLessonsMcp(
       const security = {
         securitySchemes: study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
       };
-      registerGetStarted(server, { connected: Boolean(study), security });
+      registerGetStarted(server, {
+        connected: Boolean(study),
+        security,
+        suggestion: study?.interests?.suggestion,
+      });
       server.registerResource(
         'course-authoring-guide',
         courseAuthoringGuideUri,
@@ -206,6 +216,7 @@ export function createPublicLessonsMcp(
           _meta: security,
           description:
             'Find a published lesson. Use when the learner wants to learn a topic. Search by title, description, unit or ID, or pass a case-insensitive courseId to browse in unit order. Pass nextOffset as offset for more results. Check the hint when available. Returns lesson IDs, titles, units and nextOffset. Do not use when fetching text. Use read_lesson.' +
+            (study?.interests ? ' Unmatched searches are saved as study interests.' : '') +
             (study
               ? ' For published practice use the returned study_topic arguments. If no course matches, courseId can be your private series ID. Use open_draft with a private lessonId as id.'
               : ''),
@@ -233,7 +244,7 @@ export function createPublicLessonsMcp(
                 'Zero-based nextOffset from the previous page. Defaults to zero. Pages contain up to 40 lessons.',
               ),
           }),
-          annotations,
+          annotations: study?.interests ? write : annotations,
         },
         async ({ courseId, query, offset = 0 }) => {
           const index = await loadLibrary();
@@ -263,9 +274,10 @@ export function createPublicLessonsMcp(
           const found = searchLessons(
             candidates,
             query,
-            resolved ? { allRows: rows, courseId: resolved } : undefined,
+            courseId ? { allRows: rows, courseId: resolved ?? courseId } : undefined,
             !study,
           );
+          if (query && !found.matches.length) await study?.interests?.remember(query);
           const end = offset + pageSize;
           const first = found.matches[offset];
           const page = {
@@ -475,21 +487,4 @@ function configureToolDiscovery(
     }
     return register(...args);
   }) as McpServer['registerTool'];
-}
-
-function publicCourseRows(index: ContentIndex) {
-  const lessons = publicLessonRows(index);
-  return index.courses.map((course, position) => {
-    const courseLessons = lessons.filter((lesson) => lesson.courseId === course.id);
-    return {
-      courseId: course.id,
-      title: course.title,
-      description: course.description,
-      entrySkills: course.entrySkills,
-      outcomes: course.outcomes,
-      lessonCount: courseLessons.length,
-      firstLessonId: courseLessons[0]?.lessonId ?? null,
-      order: position + 1,
-    };
-  });
 }

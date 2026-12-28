@@ -42,7 +42,7 @@ export function getStartedInstruction(connected: boolean) {
   ].join(' ');
 }
 
-export function getStartedScript(connected: boolean) {
+export function getStartedScript(connected: boolean, suggestion?: string) {
   return [
     learningRoutes(connected),
     ...(connected
@@ -55,9 +55,13 @@ export function getStartedScript(connected: boolean) {
     teachingLoop,
     quickCommands,
     'If they ask you to explain a codebase, teach from the code in chat. If they ask you to turn notes or a video into a lesson, use the supplied material.',
-    'Only if they have neither a goal nor unfinished work, ask what they want to learn and offer two ways to start.',
-    '1. Try a quick 10-minute tutoring session on any subject.',
-    '2. Create or study courses and lessons. Browse with list_courses. The study connection supports reviews, timed quizzes and placement tests.',
+    ...(suggestion
+      ? [`Only if they have neither a goal nor unfinished work, use this suggestion. ${suggestion}`]
+      : [
+          'Only if they have neither a goal nor unfinished work, ask what they want to learn and offer two ways to start.',
+          '1. Try a quick 10-minute tutoring session on any subject.',
+          '2. Create or study courses and lessons. Browse with list_courses. The study connection supports reviews, timed quizzes and placement tests.',
+        ]),
     connected
       ? 'Use save_private_lesson for a requested private lesson or series. For a custom course, call read_course_authoring_guide and ask for missing details before drafting.'
       : 'Use read_course_authoring_guide to plan a course. Call sign_up to get the study connection for saved lessons or courses. A guest study connection can save course drafts. Publishing requires sign-in.',
@@ -72,9 +76,11 @@ export function registerGetStarted(
   server: McpServer,
   {
     connected,
+    suggestion,
     security,
   }: {
     connected: boolean;
+    suggestion?: () => Promise<string | undefined>;
     security: { securitySchemes: { type: string; scopes?: string[] }[] };
   },
 ) {
@@ -169,7 +175,7 @@ export function registerGetStarted(
       _meta: security,
     },
     async () => {
-      const script = getStartedScript(connected);
+      const script = getStartedScript(connected, await suggestion?.());
       return {
         content: [{ type: 'text' as const, text: script }],
         structuredContent: { script },

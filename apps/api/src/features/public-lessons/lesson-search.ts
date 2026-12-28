@@ -130,12 +130,12 @@ function searchHint(
   guest = false,
 ) {
   const topic = `“${query}”`;
-  const guide = 'For a custom course, call read_course_authoring_guide with no arguments.';
+  const intro = otherCourses.length
+    ? 'Offer'
+    : 'There’s no ready-made course for this topic yet, so offer';
   const offer = guest
-    ? 'For a 10-minute Socratic session, call get_started with no arguments and teach this topic in chat. ' +
-      guide +
-      ' Call sign_up to connect and save a draft.'
-    : `For a 10-minute Socratic session, call read_tutoring_memory with topic ${topic}, then read_skill_map with topic ${topic}. ${guide} After agreeing on the plan, call save_course_draft with title ${topic} and files containing the course YAML.`;
+    ? `${intro} a 10-minute Socratic session, a custom course, or flashcards in chat. Call sign_up to connect before saving.`
+    : `${intro} a quick Socratic chat, a custom course, or flashcards via save_review_items.`;
   const inCourse = courseId ? ` in ${courseId}` : '';
   const elsewhere = otherCourses.length
     ? ` Matching lessons appear in ${joinList(otherCourses)}.`
@@ -380,4 +380,21 @@ function editDistance(left: string, right: string) {
   }
   const distance = at(left.length, right.length);
   return distance > 1 ? 2 : distance;
+}
+
+export function publicCourseRows(index: ContentIndex) {
+  const lessons = publicLessonRows(index);
+  return index.courses.map((course, position) => {
+    const courseLessons = lessons.filter((lesson) => lesson.courseId === course.id);
+    return {
+      courseId: course.id,
+      title: course.title,
+      description: course.description,
+      entrySkills: course.entrySkills,
+      outcomes: course.outcomes,
+      lessonCount: courseLessons.length,
+      firstLessonId: courseLessons[0]?.lessonId ?? null,
+      order: position + 1,
+    };
+  });
 }

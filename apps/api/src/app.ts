@@ -48,6 +48,7 @@ import {
   registrationPath,
 } from './features/public-lessons/oauth-routes.js';
 import { learnerReviewItems } from './features/public-lessons/review-items.js';
+import { learnerTopicInterests } from './features/public-lessons/topic-interests.js';
 import type { TutorProvider } from './features/tutor/provider.js';
 import type { ApiEnv } from './http/context.js';
 import { createApiEngine } from './http/engine.js';
@@ -237,6 +238,9 @@ export function createApp(deps: {
                   ),
                 learner,
                 timeZone: identity.timeZone,
+                interests: identity.author
+                  ? learnerTopicInterests(deps.db, identity.id)
+                  : undefined,
                 reviewItems: learnerReviewItems(deps.db, identity.id, clock, identity.timeZone),
                 activeQuiz: async () =>
                   (
